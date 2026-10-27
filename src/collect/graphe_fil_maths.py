@@ -36,6 +36,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from src.collect.inclusion import Inclusion
 from src.collect.insertion import ORDRE_PROMOS, CalculInsertion, norme_libelle
 
 RACINE = Path(__file__).resolve().parents[2]
@@ -48,13 +49,13 @@ PDF = REFERENCES / "sources/bo_esr_2026_29_annexe_compat_licence_master.pdf"
 LIENS_DECIDES = REFERENCES / "liens_fil_decides.csv"
 URL_PDF = "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf"
 CLE_AFFICHAGE = "dom:aff:maths"
-# Couverture, lot 1 (ordre 2026-10-07-1611, conception `docs/couverture/CONCEPTION-lots-1-2.md`, validée par Jarvis) : la
-# même règle s'applique aux licences et aux masters dont le rangement principal s'affiche « Informatique » (libellé relu
-# par Matteo, 11302).
-# Domaine économie-gestion, lot 1 (ordre 2026-10-22-1450, contrat docs/domaines/eco_gestion/, sections 3 et 4) : même
-# règle pour les fiches dont le rangement principal s'affiche « Économie et gestion » (libellé relu, Matteo 11302).
-CLES_PERIMETRE = (CLE_AFFICHAGE, "dom:aff:info", "dom:aff:eco_gestion")
-CLES_VUE_PERIMETRE = ("maths", "info", "eco_gestion")
+# Périmètre du fil licence-master : les clés d'affichage marquées `fil_licence_master = oui` dans la table d'inclusion
+# (lot L0 de la couverture totale, ordre 2026-10-27-0900). Elle reprend les décisions d'avant : les maths (F2), puis
+# l'informatique (couverture, lot 1, ordre 2026-10-07-1611, conception `docs/couverture/CONCEPTION-lots-1-2.md`) et
+# l'économie-gestion (lot 1, ordre 2026-10-22-1450, contrat docs/domaines/eco_gestion/, sections 3 et 4), libellés relus
+# par Matteo (11302). La santé n'y est pas : ses diplômes ont leur propre règle (graphe_metiers.Sante).
+CLES_VUE_PERIMETRE = Inclusion.charger().cles_fil()
+CLES_PERIMETRE = tuple(f"dom:aff:{c}" for c in CLES_VUE_PERIMETRE)
 EXPOSES = ("exact_code", "valide")
 # Raison posée à la construction sur l'insertion de tout master (base_etape_c), d'avant le graphe. Fausse depuis que
 # l'insertion des masters passe par ce module (453 des 480 masters ont une ligne, mesure du 12/10 sur 68ab218c61f8).

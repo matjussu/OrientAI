@@ -1,0 +1,111 @@
+"""Contrôles bloquants d'un lot de couverture, génériques (lot L0 de la couverture totale, ordre 2026-10-27-0900), tirés
+des contrôles du lot 1 éco-gestion (`controles_eco.py`, contrat docs/domaines/eco_gestion/, section 7).
+
+Un lot = une ligne de `data/reference/domaines/controles_lots.csv` (code, domaine, clé d'affichage, trois listes) et ses
+trois listes dans `data/reference/domaines/`. Pour un lot de code X :
+- T-X-PERIMETRE : les fiches du domaine sont exactement celles de la liste attendue (`perimetre`, tirée d'un oracle
+  indépendant de la table A), et toute fiche de la liste est dans la base, quel que soit son domaine ;
+- T-X-RECOUVREMENT : chaque fiche de la base d'avant (`avant`) est encore là avec le même domaine, sauf les changements
+  décidés (`changements`), qui doivent avoir lieu ;
+- T-X-AFFICHAGE : toute fiche du domaine a au moins un rangement principal affiché sous la clé du lot ;
+- T-X-METIER : aucun lien métier exposé depuis un diplôme qu'atteint une fiche du domaine sans que sa référence relue le
+  permette (R4 du contrat Métiers).
+Une liste vide est refusée : la preuve porterait sur zéro fiche. Les leviers de sabotage restent propres à chaque lot
+(`controles_eco.SABOTAGES`).
+"""
+from __future__ import annotations
+
+import csv
+import sqlite3
+from dataclasses import dataclass
+from pathlib import Path
+
+REFERENCES = Path(__file__).resolve().parents[2] / "data/reference/domaines"
+TABLE_LOTS = REFERENCES / "controles_lots.csv"
+EXPOSES = ("exact_code", "valide")
+
+
+def _lire(chemin: Path) -> list[dict]:
+    with chemin.open(encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh, delimiter=";"))
+
+
+@dataclass(frozen=True)
+class ControlesDomaine:
+    code: str
+    domaine: str
+    affichage: str
+    perimetre: str
+    avant: str
+    changements: str
+    references: Path = REFERENCES
+
+    def controler(self, con: sqlite3.Connection) -> dict[str, list]:
+        q = lambda sql, *a: [tuple(r) for r in con.execute(sql, a).fetchall()]  # noqa: E731
+        t = f"T-{self.code}"
+        attendus = {x["id"] for x in _lire(self.references / self.perimetre)}
+        if not attendus:
+            raise ValueError(f"{self.perimetre} vide : la preuve porterait sur zéro fiche")
+        en_base = {r[0] for r in q("SELECT id FROM formation")}
+        du_domaine = {r[0] for r in q("SELECT id FROM formation WHERE domaine = ?", self.domaine)}
+        fautes: dict[str, list] = {
+            f"{t}-PERIMETRE": ([(i, "attendue, absente de la base") for i in sorted(attendus - en_base)]
+                               + [(i, f"{self.libelle_domaine()}, hors de la liste attendue")
+                                  for i in sorted(du_domaine - attendus)])[:5],
+        }
+        avant = {x["id"]: x["domaine"] for x in _lire(self.references / self.avant)}
+        changes = {x["id"]: x for x in _lire(self.references / self.changements)}
+        if not avant:
+            raise ValueError(f"{self.avant} vide : la preuve porterait sur zéro fiche")
+        domaine = dict(q("SELECT id, domaine FROM formation"))
+        recouvrement = []
+        for fid, dom in sorted(avant.items()):
+            c = changes.get(fid)
+            attendu = c["apres"] if c and c["avant"] == dom else dom
+            if domaine.get(fid) != attendu:
+                recouvrement.append((fid, dom, domaine.get(fid, "absente"), "décidé" if c else "non décidé"))
+        fautes[f"{t}-RECOUVREMENT"] = recouvrement[:5]
+        from src.collect.graphe_domaines import AFFICHE
+        sans = q(f"""{AFFICHE} SELECT f.id FROM formation f WHERE f.domaine = ? AND NOT EXISTS (
+            SELECT 1 FROM lien l JOIN affiche a ON a.poste = l.vers WHERE l.de = f.id AND l.nature = 'rangee_dans'
+            AND l.role = 'principal' AND l.statut <> 'rejete' AND a.aff = ?) ORDER BY f.id""",
+                 self.domaine, f"dom:aff:{self.affichage}")
+        fautes[f"{t}-AFFICHAGE"] = sans[:5]
+        from src.collect import graphe_metiers
+        refs = graphe_metiers.ReferencesMetiers.charger()
+        exposes = q(f"""SELECT DISTINCT l.de, l.vers FROM lien l WHERE l.nature = 'accessible_avec'
+            AND l.statut IN ({', '.join(repr(s) for s in EXPOSES)}) AND l.de LIKE 'dn:%' AND EXISTS (
+                SELECT 1 FROM lien r JOIN formation f ON f.id = r.de WHERE r.vers = l.de AND r.nature = 'releve_de'
+                AND f.domaine = ?)""", self.domaine)
+        metier = []
+        for de, vers in exposes:
+            attendu = graphe_metiers.statut_lien_mention(refs, de, de in refs.alias, vers)["statut"]
+            if attendu not in EXPOSES:
+                metier.append((de, vers, attendu))
+        fautes[f"{t}-METIER"] = metier[:5]
+        if not exposes:
+            fautes[f"{t}-METIER"] = [("aucun lien métier exposé depuis le domaine : la preuve porterait sur zéro lien",)]
+        return {k: v for k, v in fautes.items() if v}
+
+    def libelle_domaine(self) -> str:
+        # Libellé des fautes d'avant la généralisation, gardé à l'identique pour l'éco-gestion.
+        return "éco-gestion" if self.domaine == "eco_gestion" else self.domaine
+
+
+def lots(chemin: Path = TABLE_LOTS) -> list[ControlesDomaine]:
+    out = [ControlesDomaine(r["code"], r["domaine"], r["affichage"], r["perimetre"], r["avant"], r["changements"])
+           for r in _lire(chemin)]
+    if len({c.code for c in out}) != len(out):
+        raise ValueError(f"{chemin.name} : code de lot en double")
+    return out
+
+
+def par_code(code: str) -> ControlesDomaine:
+    return next(c for c in lots() if c.code == code)
+
+
+def controler_tous(con: sqlite3.Connection) -> dict[str, list]:
+    fautes: dict[str, list] = {}
+    for c in lots():
+        fautes.update(c.controler(con))
+    return fautes

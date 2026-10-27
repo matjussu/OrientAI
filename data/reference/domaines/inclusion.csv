@@ -1,0 +1,28 @@
+id;etape;critere;valeur;effet;domaine;affichage;fil_licence_master;statut;decision;note
+P01;postbac;domaine;informatique;inclure;informatique;info;oui;valide;contrat étape C §2, décisions Q2 et Q3 de Matteo;ex-DOMAINES_DIRECTS (base_etape_c.py)
+P02;postbac;domaine;cyber;inclure;cyber;info;oui;valide;contrat étape C §2, décisions Q2 et Q3 de Matteo;ex-DOMAINES_DIRECTS
+P03;postbac;domaine;data_ia;inclure;data_ia;info;oui;valide;contrat étape C §2, décisions Q2 et Q3 de Matteo;ex-DOMAINES_DIRECTS
+P04;postbac;domaine;sante;inclure;sante;sante;non;valide;contrat étape C §2, décisions Q2 et Q3 de Matteo;ex-DOMAINES_DIRECTS, les diplômes de santé ont leur propre règle (graphe_metiers.Sante), hors fil licence-master
+P05;postbac;regle;M01;inclure;sciences_fondamentales;maths;oui;valide;contrat étape C §2, décisions Q2 et Q3 de Matteo;ex-REGLES_MATHS
+P06;postbac;regle;M02;inclure;sciences_fondamentales;maths;oui;valide;contrat étape C §2, décisions Q2 et Q3 de Matteo;ex-REGLES_MATHS
+P07;postbac;regle;M03;inclure;sciences_fondamentales;maths;oui;valide;contrat étape C §2, décisions Q2 et Q3 de Matteo;ex-REGLES_MATHS
+P08;postbac;regle;E01;inclure;eco_gestion;eco_gestion;oui;valide;lot 1 éco-gestion, ordre 2026-10-22-1450, Matteo 13369;ex-REGLES_ECO : seules les règles E font entrer une fiche (les BTS du domaine, lot 2, restent dehors)
+P09;postbac;regle;E02;inclure;eco_gestion;eco_gestion;oui;valide;lot 1 éco-gestion, ordre 2026-10-22-1450, Matteo 13369;ex-REGLES_ECO
+P10;postbac;regle;E03;inclure;eco_gestion;eco_gestion;oui;valide;lot 1 éco-gestion, ordre 2026-10-22-1450, Matteo 13369;ex-REGLES_ECO
+P11;postbac;regle;E04;inclure;eco_gestion;eco_gestion;oui;valide;lot 1 éco-gestion, ordre 2026-10-22-1450, Matteo 13369;ex-REGLES_ECO
+P12;postbac;regle;E05;inclure;eco_gestion;eco_gestion;oui;valide;lot 1 éco-gestion, ordre 2026-10-22-1450, Matteo 13369;ex-REGLES_ECO
+P13;postbac;regle;E06;inclure;eco_gestion;eco_gestion;oui;valide;lot 1 éco-gestion, ordre 2026-10-22-1450, Matteo 13369;ex-REGLES_ECO
+P14;postbac;regle;E07;inclure;eco_gestion;eco_gestion;oui;valide;lot 1 éco-gestion, ordre 2026-10-22-1450, Matteo 13369;ex-REGLES_ECO
+P15;postbac;regle;E08;inclure;eco_gestion;eco_gestion;oui;valide;lot 1 éco-gestion, ordre 2026-10-22-1450, Matteo 13369;ex-REGLES_ECO
+P16;postbac;regle;E09;inclure;eco_gestion;eco_gestion;oui;valide;lot 1 éco-gestion, ordre 2026-10-22-1450, Matteo 13369;ex-REGLES_ECO
+X01;postbac;regle_filiere_prefixe;M01|Ecole normale supérieure Paris Saclay;exclure;;;;valide;contrat v0.1 §2, exclusion écrite et comptée (ex-EXCLUSIONS, 5 fiches le 23/09/2026);préparation ENS arts et design classée en prépa scientifique par la règle M01 (défaut de la table A)
+M01;master;secteur_sise;Informatique;inclure;informatique;info;oui;valide;contrat étape C §2;ex-SECTEURS_MASTERS
+M02;master;secteur_sise;Mathématique et informatique;inclure;informatique;info;oui;valide;contrat étape C §2;ex-SECTEURS_MASTERS
+M03;master;secteur_sise;Mathématiques;inclure;sciences_fondamentales;maths;oui;valide;contrat étape C §2;ex-SECTEURS_MASTERS
+M04;master;secteur_sise;Mathématiques appliquées et sciences sociales;inclure;sciences_fondamentales;maths;oui;valide;contrat étape C §2;ex-SECTEURS_MASTERS
+M05;master;secteur_sise;Sciences économiques;inclure;eco_gestion;eco_gestion;oui;valide;lot 1 éco-gestion, Matteo 13369;ex-SECTEURS_MASTERS (mesure du 22/10, docs/domaines/eco_gestion/mesures/perimetre_2026-10-22.json)
+M06;master;secteur_sise;Sciences de gestion;inclure;eco_gestion;eco_gestion;oui;valide;lot 1 éco-gestion, Matteo 13369;ex-SECTEURS_MASTERS
+M07;master;secteur_sise;Pluridisciplinaire sciences économiques et gestion;inclure;eco_gestion;eco_gestion;oui;valide;lot 1 éco-gestion, Matteo 13369;ex-SECTEURS_MASTERS
+M08;master;secteur_sise;Administration économique et sociale;inclure;eco_gestion;eco_gestion;oui;valide;lot 1 éco-gestion, Matteo 13369;ex-SECTEURS_MASTERS
+M09;master;secteur_sise;Pluridisciplinaire droit, sciences économiques, AES;inclure;eco_gestion;eco_gestion;oui;valide;lot 1 éco-gestion, Matteo 13369;ex-SECTEURS_MASTERS
+X02;master;secteur_mention;Pluridisciplinaire droit, sciences économiques, AES|ADMINISTRATION ET ECHANGES INTERNATIONAUX;exclure;;;;valide;Matteo 13369, Q2 (AEI exclu, à rouvrir avec le droit);ex-MENTIONS_MASTERS_EXCLUES (10 parcours au 22/10)

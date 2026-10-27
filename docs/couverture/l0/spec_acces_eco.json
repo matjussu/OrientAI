@@ -1,0 +1,1194 @@
+{
+ "lot": "éco-gestion lot 1 (transcription de acces_eco.py)",
+ "categories": {
+  "licence éco": "domaine_regle IN ('E01','E02','E03') AND type='licence'",
+  "BUT": "domaine_regle='E04'",
+  "CPGE éco": "domaine_regle='E05'",
+  "école": "domaine_regle='E06'",
+  "DCG": "domaine_regle='E07'",
+  "Dauphine": "domaine_regle='E08'",
+  "prépa éco": "domaine_regle='E09'",
+  "master éco": "type='master' AND domaine='eco_gestion'",
+  "PCSI": "type = 'cpge' AND filiere = 'PCSI'",
+  "AES": "filiere IN ('Administration économique et sociale', 'ADMINISTRATION ECONOMIQUE ET SOCIALE')"
+ },
+ "temoins": {
+  "lic_eco": "domaine_regle='E02' AND filiere='Economie' AND espace='psup'",
+  "lic_gestion": "domaine_regle='E02' AND filiere='Gestion' AND espace='psup'",
+  "lic_aes": "domaine_regle='E03'",
+  "but_gea": "domaine_regle='E04' AND filiere LIKE 'Gestion des entreprises%'",
+  "but_tc": "domaine_regle='E04' AND filiere LIKE 'Techniques de comm%'",
+  "ecg": "domaine_regle='E05' AND filiere LIKE 'ECG%'",
+  "ect": "domaine_regle='E05' AND filiere LIKE 'ECT%'",
+  "ecole": "domaine_regle='E06' AND espace='psup'",
+  "dcg": "domaine_regle='E07' AND espace='psup'",
+  "dauphine": "domaine_regle='E08'",
+  "master_cca": "type='master' AND filiere LIKE 'COMPTABILIT%'",
+  "master_mbfa": "type='master' AND filiere='MONNAIE, BANQUE, FINANCE, ASSURANCE'"
+ },
+ "standard": [],
+ "cas": [
+  {
+   "type": "licence d'économie",
+   "formulation": "nom complet",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "économie"
+   },
+   "vise": "licence éco"
+  },
+  {
+   "type": "licence d'économie",
+   "formulation": "type + domaine",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "licence"
+    ],
+    "domaines": [
+     "eco_gestion"
+    ]
+   },
+   "vise": "licence éco"
+  },
+  {
+   "type": "licence d'économie",
+   "formulation": "sigle",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "licence éco"
+   },
+   "vise": "licence éco"
+  },
+  {
+   "type": "licence d'économie",
+   "formulation": "nom complet",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "licence d'économie"
+   },
+   "vise": "licence éco"
+  },
+  {
+   "type": "licence d'économie",
+   "formulation": "« c'est quoi » (fiche)",
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "$temoin:lic_eco",
+    "detail": true
+   },
+   "vise": "licence éco"
+  },
+  {
+   "type": "licence d'économie",
+   "formulation": "« ça mène où » (mention)",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "licence Économie"
+   },
+   "vise": null
+  },
+  {
+   "type": "licence d'économie",
+   "formulation": "« ça mène où » (fiche)",
+   "outil": "metiers",
+   "arguments": {
+    "id": "$temoin:lic_eco"
+   },
+   "vise": null
+  },
+  {
+   "type": "licence d'économie",
+   "formulation": "« et après » (suites)",
+   "outil": "suites",
+   "arguments": {
+    "mention": "Économie"
+   },
+   "vise": null
+  },
+  {
+   "type": "licence de gestion",
+   "formulation": "nom complet",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "gestion"
+   },
+   "vise": "licence éco"
+  },
+  {
+   "type": "licence de gestion",
+   "formulation": "type + domaine",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "licence"
+    ],
+    "domaines": [
+     "eco_gestion"
+    ]
+   },
+   "vise": "licence éco"
+  },
+  {
+   "type": "licence de gestion",
+   "formulation": "sigle",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "licence gestion"
+   },
+   "vise": "licence éco"
+  },
+  {
+   "type": "licence de gestion",
+   "formulation": "nom complet",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "licence de gestion"
+   },
+   "vise": "licence éco"
+  },
+  {
+   "type": "licence de gestion",
+   "formulation": "« c'est quoi » (fiche)",
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "$temoin:lic_gestion",
+    "detail": true
+   },
+   "vise": "licence éco"
+  },
+  {
+   "type": "licence de gestion",
+   "formulation": "« ça mène où » (mention)",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "licence Gestion"
+   },
+   "vise": null
+  },
+  {
+   "type": "licence de gestion",
+   "formulation": "« ça mène où » (fiche)",
+   "outil": "metiers",
+   "arguments": {
+    "id": "$temoin:lic_gestion"
+   },
+   "vise": null
+  },
+  {
+   "type": "licence de gestion",
+   "formulation": "« et après » (suites)",
+   "outil": "suites",
+   "arguments": {
+    "mention": "Gestion"
+   },
+   "vise": null
+  },
+  {
+   "type": "licence administration économique et sociale",
+   "formulation": "nom complet",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "administration économique et sociale"
+   },
+   "vise": "licence éco"
+  },
+  {
+   "type": "licence administration économique et sociale",
+   "formulation": "type + domaine",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "licence"
+    ],
+    "domaines": [
+     "eco_gestion"
+    ]
+   },
+   "vise": "licence éco"
+  },
+  {
+   "type": "licence administration économique et sociale",
+   "formulation": "sigle",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "AES"
+   },
+   "vise": "AES"
+  },
+  {
+   "type": "licence administration économique et sociale",
+   "formulation": "« licence AES »",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "licence AES"
+   },
+   "vise": "licence éco"
+  },
+  {
+   "type": "licence administration économique et sociale",
+   "formulation": "nom complet",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "licence administration économique et sociale"
+   },
+   "vise": "licence éco"
+  },
+  {
+   "type": "licence administration économique et sociale",
+   "formulation": "« c'est quoi » (fiche)",
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "$temoin:lic_aes",
+    "detail": true
+   },
+   "vise": "licence éco"
+  },
+  {
+   "type": "licence administration économique et sociale",
+   "formulation": "« ça mène où » (mention)",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "licence Administration économique et sociale"
+   },
+   "vise": null
+  },
+  {
+   "type": "licence administration économique et sociale",
+   "formulation": "« ça mène où » (fiche)",
+   "outil": "metiers",
+   "arguments": {
+    "id": "$temoin:lic_aes"
+   },
+   "vise": null
+  },
+  {
+   "type": "licence administration économique et sociale",
+   "formulation": "« et après » (suites)",
+   "outil": "suites",
+   "arguments": {
+    "mention": "Administration économique et sociale"
+   },
+   "vise": null
+  },
+  {
+   "type": "BUT gestion des entreprises et des administrations",
+   "formulation": "nom complet",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "but"
+    ],
+    "intitule_contient": "gestion des entreprises et des administrations"
+   },
+   "vise": "BUT"
+  },
+  {
+   "type": "BUT gestion des entreprises et des administrations",
+   "formulation": "sigle",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "but"
+    ],
+    "intitule_contient": "GEA"
+   },
+   "vise": "BUT"
+  },
+  {
+   "type": "BUT gestion des entreprises et des administrations",
+   "formulation": "sigle",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "BUT GEA"
+   },
+   "vise": "BUT"
+  },
+  {
+   "type": "BUT gestion des entreprises et des administrations",
+   "formulation": "nom complet",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "BUT gestion des entreprises et des administrations"
+   },
+   "vise": "BUT"
+  },
+  {
+   "type": "BUT gestion des entreprises et des administrations",
+   "formulation": "« ça mène où » (mention)",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BUT gestion des entreprises et des administrations"
+   },
+   "vise": null
+  },
+  {
+   "type": "BUT gestion des entreprises et des administrations",
+   "formulation": "« c'est quoi » (fiche)",
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "$temoin:but_gea",
+    "detail": true
+   },
+   "vise": "BUT"
+  },
+  {
+   "type": "BUT gestion des entreprises et des administrations",
+   "formulation": "« ça mène où » (fiche)",
+   "outil": "metiers",
+   "arguments": {
+    "id": "$temoin:but_gea"
+   },
+   "vise": null
+  },
+  {
+   "type": "BUT techniques de commercialisation",
+   "formulation": "nom complet",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "but"
+    ],
+    "intitule_contient": "techniques de commercialisation"
+   },
+   "vise": "BUT"
+  },
+  {
+   "type": "BUT techniques de commercialisation",
+   "formulation": "sigle",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "but"
+    ],
+    "intitule_contient": "TC"
+   },
+   "vise": "BUT"
+  },
+  {
+   "type": "BUT techniques de commercialisation",
+   "formulation": "sigle",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "BUT TC"
+   },
+   "vise": "BUT"
+  },
+  {
+   "type": "BUT techniques de commercialisation",
+   "formulation": "nom complet",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "BUT techniques de commercialisation"
+   },
+   "vise": "BUT"
+  },
+  {
+   "type": "BUT techniques de commercialisation",
+   "formulation": "« ça mène où » (mention)",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BUT techniques de commercialisation"
+   },
+   "vise": null
+  },
+  {
+   "type": "BUT techniques de commercialisation",
+   "formulation": "« c'est quoi » (fiche)",
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "$temoin:but_tc",
+    "detail": true
+   },
+   "vise": "BUT"
+  },
+  {
+   "type": "BUT techniques de commercialisation",
+   "formulation": "« ça mène où » (fiche)",
+   "outil": "metiers",
+   "arguments": {
+    "id": "$temoin:but_tc"
+   },
+   "vise": null
+  },
+  {
+   "type": "BUT gestion administrative et commerciale des organisations",
+   "formulation": "nom complet",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "but"
+    ],
+    "intitule_contient": "gestion administrative et commerciale des organisations"
+   },
+   "vise": "BUT"
+  },
+  {
+   "type": "BUT gestion administrative et commerciale des organisations",
+   "formulation": "sigle",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "but"
+    ],
+    "intitule_contient": "GACO"
+   },
+   "vise": "BUT"
+  },
+  {
+   "type": "BUT gestion administrative et commerciale des organisations",
+   "formulation": "sigle",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "BUT GACO"
+   },
+   "vise": "BUT"
+  },
+  {
+   "type": "BUT gestion administrative et commerciale des organisations",
+   "formulation": "nom complet",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "BUT gestion administrative et commerciale des organisations"
+   },
+   "vise": "BUT"
+  },
+  {
+   "type": "BUT gestion administrative et commerciale des organisations",
+   "formulation": "« ça mène où » (mention)",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BUT gestion administrative et commerciale des organisations"
+   },
+   "vise": null
+  },
+  {
+   "type": "classe préparatoire économique et commerciale ECG",
+   "formulation": "sigle",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "prépa ECG"
+   },
+   "vise": "CPGE éco"
+  },
+  {
+   "type": "classe préparatoire économique et commerciale ECG",
+   "formulation": "type cpge + sigle",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "cpge"
+    ],
+    "intitule_contient": "ECG"
+   },
+   "vise": "CPGE éco"
+  },
+  {
+   "type": "classe préparatoire économique et commerciale ECG",
+   "formulation": "type cpge + domaine",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "cpge"
+    ],
+    "domaines": [
+     "eco_gestion"
+    ]
+   },
+   "vise": "CPGE éco"
+  },
+  {
+   "type": "classe préparatoire économique et commerciale ECG",
+   "formulation": "sigle",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "prépa ECG"
+   },
+   "vise": "CPGE éco"
+  },
+  {
+   "type": "classe préparatoire économique et commerciale ECG",
+   "formulation": "nom complet",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "classe préparatoire économique et commerciale ECG"
+   },
+   "vise": "CPGE éco"
+  },
+  {
+   "type": "classe préparatoire économique et commerciale ECG",
+   "formulation": "« ça mène où » (mention)",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "prépa ECG"
+   },
+   "vise": null
+  },
+  {
+   "type": "classe préparatoire économique et commerciale ECG",
+   "formulation": "« et après » (suites)",
+   "outil": "suites",
+   "arguments": {
+    "mention": "ECG"
+   },
+   "vise": null
+  },
+  {
+   "type": "classe préparatoire économique et commerciale ECG",
+   "formulation": "« c'est quoi » (fiche)",
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "$temoin:ecg",
+    "detail": true
+   },
+   "vise": "CPGE éco"
+  },
+  {
+   "type": "prépa économique et commerciale voie technologique",
+   "formulation": "sigle",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "prépa ECT"
+   },
+   "vise": "CPGE éco"
+  },
+  {
+   "type": "prépa économique et commerciale voie technologique",
+   "formulation": "type cpge + sigle",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "cpge"
+    ],
+    "intitule_contient": "ECT"
+   },
+   "vise": "CPGE éco"
+  },
+  {
+   "type": "prépa économique et commerciale voie technologique",
+   "formulation": "type cpge + domaine",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "cpge"
+    ],
+    "domaines": [
+     "eco_gestion"
+    ]
+   },
+   "vise": "CPGE éco"
+  },
+  {
+   "type": "prépa économique et commerciale voie technologique",
+   "formulation": "sigle",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "prépa ECT"
+   },
+   "vise": "CPGE éco"
+  },
+  {
+   "type": "prépa économique et commerciale voie technologique",
+   "formulation": "nom complet",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "prépa économique et commerciale voie technologique"
+   },
+   "vise": "CPGE éco"
+  },
+  {
+   "type": "prépa économique et commerciale voie technologique",
+   "formulation": "« ça mène où » (mention)",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "prépa ECT"
+   },
+   "vise": null
+  },
+  {
+   "type": "prépa économique et commerciale voie technologique",
+   "formulation": "« et après » (suites)",
+   "outil": "suites",
+   "arguments": {
+    "mention": "ECT"
+   },
+   "vise": null
+  },
+  {
+   "type": "prépa économique et commerciale voie technologique",
+   "formulation": "« c'est quoi » (fiche)",
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "$temoin:ect",
+    "detail": true
+   },
+   "vise": "CPGE éco"
+  },
+  {
+   "type": "prépa ENS D2 économie gestion",
+   "formulation": "sigle",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "prépa D2"
+   },
+   "vise": "CPGE éco"
+  },
+  {
+   "type": "prépa ENS D2 économie gestion",
+   "formulation": "type cpge + sigle",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "cpge"
+    ],
+    "intitule_contient": "D2"
+   },
+   "vise": "CPGE éco"
+  },
+  {
+   "type": "prépa ENS D2 économie gestion",
+   "formulation": "type cpge + domaine",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "cpge"
+    ],
+    "domaines": [
+     "eco_gestion"
+    ]
+   },
+   "vise": "CPGE éco"
+  },
+  {
+   "type": "prépa ENS D2 économie gestion",
+   "formulation": "sigle",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "prépa D2"
+   },
+   "vise": "CPGE éco"
+  },
+  {
+   "type": "prépa ENS D2 économie gestion",
+   "formulation": "nom complet",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "prépa ENS D2 économie gestion"
+   },
+   "vise": "CPGE éco"
+  },
+  {
+   "type": "prépa ENS D2 économie gestion",
+   "formulation": "« ça mène où » (mention)",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "prépa D2"
+   },
+   "vise": null
+  },
+  {
+   "type": "prépa ENS D2 économie gestion",
+   "formulation": "« et après » (suites)",
+   "outil": "suites",
+   "arguments": {
+    "mention": "D2"
+   },
+   "vise": null
+  },
+  {
+   "type": "prépa école de commerce",
+   "formulation": "nom courant",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "prépa école de commerce"
+   },
+   "vise": "CPGE éco"
+  },
+  {
+   "type": "prépa école de commerce",
+   "formulation": "« prépa éco »",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "prépa éco"
+   },
+   "vise": "CPGE éco"
+  },
+  {
+   "type": "classe préparatoire économique et commerciale ECG",
+   "formulation": "« prépa ECG ça mène où » (témoin B118)",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "prépa ECG"
+   },
+   "vise": null
+  },
+  {
+   "type": "prépa école de commerce",
+   "formulation": "nom courant",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "prépa école de commerce"
+   },
+   "vise": "CPGE éco"
+  },
+  {
+   "type": "école de commerce",
+   "formulation": "nom courant",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "école de commerce"
+   },
+   "vise": "école"
+  },
+  {
+   "type": "école de commerce",
+   "formulation": "domaine",
+   "outil": "chercher_formations",
+   "arguments": {
+    "domaines": [
+     "eco_gestion"
+    ],
+    "communes": [
+     "Lyon"
+    ]
+   },
+   "vise": "école"
+  },
+  {
+   "type": "école de commerce",
+   "formulation": "nom courant",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "école de commerce"
+   },
+   "vise": "école"
+  },
+  {
+   "type": "école de commerce",
+   "formulation": "« bachelor école de commerce »",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "bachelor école de commerce",
+    "commune": "Paris"
+   },
+   "vise": "école"
+  },
+  {
+   "type": "école de commerce",
+   "formulation": "« programme grande école »",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "grande école"
+   },
+   "vise": "école"
+  },
+  {
+   "type": "école de commerce",
+   "formulation": "« c'est quoi » (fiche)",
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "$temoin:ecole",
+    "detail": true
+   },
+   "vise": "école"
+  },
+  {
+   "type": "école de commerce",
+   "formulation": "« ça mène où » (fiche)",
+   "outil": "metiers",
+   "arguments": {
+    "id": "$temoin:ecole"
+   },
+   "vise": null
+  },
+  {
+   "type": "DCG",
+   "formulation": "sigle",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "DCG"
+   },
+   "vise": "DCG"
+  },
+  {
+   "type": "DCG",
+   "formulation": "nom complet",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "diplôme de comptabilité et de gestion"
+   },
+   "vise": "DCG"
+  },
+  {
+   "type": "DCG",
+   "formulation": "sigle",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "DCG"
+   },
+   "vise": "DCG"
+  },
+  {
+   "type": "DCG",
+   "formulation": "nom complet",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "diplôme de comptabilité et de gestion"
+   },
+   "vise": "DCG"
+  },
+  {
+   "type": "DCG",
+   "formulation": "« c'est quoi » (fiche)",
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "$temoin:dcg",
+    "detail": true
+   },
+   "vise": "DCG"
+  },
+  {
+   "type": "DCG",
+   "formulation": "« ça mène où » (mention)",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "DCG"
+   },
+   "vise": null
+  },
+  {
+   "type": "DCG",
+   "formulation": "« ça mène où » (fiche)",
+   "outil": "metiers",
+   "arguments": {
+    "id": "$temoin:dcg"
+   },
+   "vise": null
+  },
+  {
+   "type": "DCG",
+   "formulation": "« expert-comptable » (métier)",
+   "outil": "metiers",
+   "arguments": {
+    "metier": "expert-comptable"
+   },
+   "vise": null
+  },
+  {
+   "type": "DCG",
+   "formulation": "« et après » (DSCG)",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "DSCG"
+   },
+   "vise": null
+  },
+  {
+   "type": "Dauphine",
+   "formulation": "nom",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "sciences des organisations"
+   },
+   "vise": "Dauphine"
+  },
+  {
+   "type": "Dauphine",
+   "formulation": "établissement",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "Dauphine sciences des organisations"
+   },
+   "vise": "Dauphine"
+  },
+  {
+   "type": "Dauphine",
+   "formulation": "« c'est quoi » (fiche)",
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "$temoin:dauphine",
+    "detail": true
+   },
+   "vise": "Dauphine"
+  },
+  {
+   "type": "master finance",
+   "formulation": "nom complet",
+   "outil": "chercher_masters",
+   "arguments": {
+    "mention_contient": "Finance"
+   },
+   "vise": "master éco"
+  },
+  {
+   "type": "master finance",
+   "formulation": "domaine",
+   "outil": "chercher_masters",
+   "arguments": {
+    "domaines": [
+     "eco_gestion"
+    ],
+    "mention_contient": "Finance"
+   },
+   "vise": "master éco"
+  },
+  {
+   "type": "master finance",
+   "formulation": "nom complet",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "master finance"
+   },
+   "vise": "master éco"
+  },
+  {
+   "type": "master finance",
+   "formulation": "« ça mène où » (mention)",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "master Finance"
+   },
+   "vise": null
+  },
+  {
+   "type": "master comptabilité contrôle audit",
+   "formulation": "nom complet",
+   "outil": "chercher_masters",
+   "arguments": {
+    "mention_contient": "Comptabilité"
+   },
+   "vise": "master éco"
+  },
+  {
+   "type": "master comptabilité contrôle audit",
+   "formulation": "domaine",
+   "outil": "chercher_masters",
+   "arguments": {
+    "domaines": [
+     "eco_gestion"
+    ],
+    "mention_contient": "Comptabilité"
+   },
+   "vise": "master éco"
+  },
+  {
+   "type": "master comptabilité contrôle audit",
+   "formulation": "nom complet",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "master comptabilité contrôle audit"
+   },
+   "vise": "master éco"
+  },
+  {
+   "type": "master comptabilité contrôle audit",
+   "formulation": "« ça mène où » (mention)",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "master Comptabilité - contrôle - audit"
+   },
+   "vise": null
+  },
+  {
+   "type": "master comptabilité contrôle audit",
+   "formulation": "« c'est quoi » (fiche)",
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "$temoin:master_cca",
+    "detail": true
+   },
+   "vise": "master éco"
+  },
+  {
+   "type": "master comptabilité contrôle audit",
+   "formulation": "« ça mène où » (fiche)",
+   "outil": "metiers",
+   "arguments": {
+    "id": "$temoin:master_cca"
+   },
+   "vise": null
+  },
+  {
+   "type": "master monnaie banque finance assurance",
+   "formulation": "nom complet",
+   "outil": "chercher_masters",
+   "arguments": {
+    "mention_contient": "Monnaie"
+   },
+   "vise": "master éco"
+  },
+  {
+   "type": "master monnaie banque finance assurance",
+   "formulation": "domaine",
+   "outil": "chercher_masters",
+   "arguments": {
+    "domaines": [
+     "eco_gestion"
+    ],
+    "mention_contient": "Monnaie"
+   },
+   "vise": "master éco"
+  },
+  {
+   "type": "master monnaie banque finance assurance",
+   "formulation": "nom complet",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "master monnaie banque finance assurance"
+   },
+   "vise": "master éco"
+  },
+  {
+   "type": "master monnaie banque finance assurance",
+   "formulation": "« ça mène où » (mention)",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "master Monnaie, banque, finance, assurance"
+   },
+   "vise": null
+  },
+  {
+   "type": "master monnaie banque finance assurance",
+   "formulation": "« c'est quoi » (fiche)",
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "$temoin:master_mbfa",
+    "detail": true
+   },
+   "vise": "master éco"
+  },
+  {
+   "type": "master monnaie banque finance assurance",
+   "formulation": "« ça mène où » (fiche)",
+   "outil": "metiers",
+   "arguments": {
+    "id": "$temoin:master_mbfa"
+   },
+   "vise": null
+  },
+  {
+   "type": "master management",
+   "formulation": "nom complet",
+   "outil": "chercher_masters",
+   "arguments": {
+    "mention_contient": "Management"
+   },
+   "vise": "master éco"
+  },
+  {
+   "type": "master management",
+   "formulation": "domaine",
+   "outil": "chercher_masters",
+   "arguments": {
+    "domaines": [
+     "eco_gestion"
+    ],
+    "mention_contient": "Management"
+   },
+   "vise": "master éco"
+  },
+  {
+   "type": "master management",
+   "formulation": "nom complet",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "master management"
+   },
+   "vise": "master éco"
+  },
+  {
+   "type": "master management",
+   "formulation": "« ça mène où » (mention)",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "master Management"
+   },
+   "vise": null
+  },
+  {
+   "type": "prépa PCSI (témoin B132)",
+   "formulation": "{\"intitule_contient\": \"prépa PCSI\"}",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "prépa PCSI"
+   },
+   "vise": "PCSI"
+  },
+  {
+   "type": "prépa PCSI (témoin B132)",
+   "formulation": "{\"intitule_contient\": \"prépa physique-chimie\"}",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "prépa physique-chimie"
+   },
+   "vise": "PCSI"
+  },
+  {
+   "type": "prépa PCSI (témoin B132)",
+   "formulation": "{\"texte\": \"PCSI\"}",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "PCSI"
+   },
+   "vise": "PCSI"
+  },
+  {
+   "type": "prépa PCSI (témoin B132)",
+   "formulation": "{\"mention\": \"PCSI\"}",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "PCSI"
+   },
+   "vise": null
+  },
+  {
+   "type": "prépa PCSI (témoin B132)",
+   "formulation": "{\"mention\": \"PCSI\"}",
+   "outil": "suites",
+   "arguments": {
+    "mention": "PCSI"
+   },
+   "vise": null
+  },
+  {
+   "type": "droit (hors périmètre)",
+   "formulation": "« licence de droit »",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "droit",
+    "types": [
+     "licence"
+    ]
+   },
+   "vise": null
+  },
+  {
+   "type": "droit (hors périmètre)",
+   "formulation": "« licence de droit »",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "licence de droit"
+   },
+   "vise": null
+  },
+  {
+   "type": "droit (hors périmètre)",
+   "formulation": "« avocat » (métier)",
+   "outil": "metiers",
+   "arguments": {
+    "metier": "avocat"
+   },
+   "vise": null
+  }
+ ],
+ "acceptes": [
+  {
+   "type": "école de commerce",
+   "outil": "metiers",
+   "decision": "Matteo 13393 : écoles de commerce sans métiers dans ce lot (école par école, contrat section 3)"
+  }
+ ],
+ "hors_perimetre": [
+  "droit"
+ ]
+}

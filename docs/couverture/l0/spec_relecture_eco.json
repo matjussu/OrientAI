@@ -1,0 +1,15 @@
+{
+ "lot": "éco-gestion lot 1 (paramètres de relecture_lot1.py)",
+ "domaine": "eco_gestion",
+ "affichage": "eco_gestion",
+ "libelle": "Économie et gestion",
+ "regles_par_type_prefixe": "EG-",
+ "doubles_note": "lot 1 éco-gestion",
+ "graine": 20261022,
+ "taille": 30,
+ "correspondance_for": [
+  {"niveau": "dcg"},
+  {"niveau": "but", "filieres": ["Gestion des entreprises et des administrations", "Techniques de commercialisation",
+                                  "Gestion administrative et commerciale des organisations"]}
+ ]
+}

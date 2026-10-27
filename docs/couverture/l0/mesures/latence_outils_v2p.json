@@ -1,0 +1,95 @@
+{
+ "base": "data/processed/base_etape_c.sqlite",
+ "ouverture_s": 0.43,
+ "requetes": [
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "licence"
+    ],
+    "communes": [
+     "Lyon"
+    ]
+   },
+   "mediane_ms": 31.9,
+   "max_ms": 114.6,
+   "taille_reponse": 4211,
+   "erreur": null
+  },
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "droit"
+   },
+   "mediane_ms": 53.8,
+   "max_ms": 96.5,
+   "taille_reponse": 4565,
+   "erreur": null
+  },
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "bts"
+    ],
+    "intitule_contient": "commerce"
+   },
+   "mediane_ms": 10.4,
+   "max_ms": 10.7,
+   "taille_reponse": 483,
+   "erreur": null
+  },
+  {
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "BTS management commercial opérationnel"
+   },
+   "mediane_ms": 11.5,
+   "max_ms": 12.7,
+   "taille_reponse": 3047,
+   "erreur": null
+  },
+  {
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "licence de psychologie à Bordeaux"
+   },
+   "mediane_ms": 9.4,
+   "max_ms": 11.0,
+   "taille_reponse": 2128,
+   "erreur": null
+  },
+  {
+   "outil": "chercher_masters",
+   "arguments": {
+    "mention_contient": "droit"
+   },
+   "mediane_ms": 17.5,
+   "max_ms": 44.6,
+   "taille_reponse": 6845,
+   "erreur": null
+  },
+  {
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "psup:10005",
+    "detail": true
+   },
+   "mediane_ms": 0.7,
+   "max_ms": 5.0,
+   "taille_reponse": 10773,
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "licence Informatique"
+   },
+   "mediane_ms": 26.2,
+   "max_ms": 28.2,
+   "taille_reponse": 8104,
+   "erreur": null
+  }
+ ]
+}
