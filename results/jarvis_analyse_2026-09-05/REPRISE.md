@@ -16,6 +16,27 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 27/10/2026, ~21h15 Paris : lot L4 (formations spécifiques) LIVRÉ en PR brouillon #297, rien en prod depuis la v2p
+
+**Suite : relecture groupée L4 chez Matteo (`docs/couverture/l4/RELECTURE-l4.md`, via Jarvis), à recopier avec son
+numéro ; la version P1 de `src/v2` attend B220 (chaînes), B221 (types neufs, domaines d'affichage), B227 (sigles), avec
+B180, B212, B215.**
+
+- Ordre 2026-10-27-1555. Branche `feat/couverture-l4-specifiques` (worktree `~/projets/OrientIA-wt-couv`), PR brouillon
+  #297 vers #293 (pile : #290 L1, #291 L2, #293 L3, #297 L4 ; re-cibler chaque base sur `main` avant son merge).
+- Relecture L3 validée par Matteo (13655) recopiée dans L4 : mentions tranchées (`mention_decidee.csv`), licence
+  Sciences et technologies en ingénieur ET maths, CPGE littéraires (rangement et affichage), 258 doubles (121 relus un par
+  un), alias de suite licence (`alias_mention_licence.csv`), métiers des 91 diplômes (R1). B181 réglé.
+- Base L4 : 33 087 formations, fichier a664df8297eb (passe 4), corpus 8b4c63e7f491 ; dans `data/processed/` du worktree ;
+  base L3 archivée dans `/tmp/claude-1000/-home-matteo-linux-projets/2ecb7616-6b3f-437d-a885-96a212a79f8f/scratchpad/l4/l3_base/`. Faits de L3, P1, v2p
+  inchangés à chaque passe (`docs/couverture/l4/attendus_derive_l4.json`). Référence de dérive : 41 077 faits.
+- 2 977 formations spécifiques entrées par `specifiques_nsf.csv` (poste par type, ou spécialité rapprochée du RNCP), toutes
+  proposées ; 459 fiches des types du lot et 394 « autres » dehors, comptées. Rapport : `docs/couverture/l4/RAPPORT-L4.md` ;
+  BACKLOG B220 à B229.
+- Bruts des chaînes hors git : `data/raw/couverture_l4/` (sha dans `chaines/construire_chaines.py`).
+- Disque et mémoire : `df -h /mnt/c` ET `free -m` avant chaque construction (règle de Jarvis, 27/10) ; construction L4 :
+  3,4 Go de pic, 5 à 10 min.
+
 ## 27/10/2026, ~15h45 Paris : CHECKPOINT avant /clear, couverture totale L0 à L3 (Clairière, P1), rien en prod depuis la v2p
 
 **Suite : réponse de Matteo à la relecture L3 (13653, recos de Jarvis), à recopier avec son numéro ; puis lot L4
