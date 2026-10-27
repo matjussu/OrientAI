@@ -1,0 +1,291 @@
+{
+ "methode": "Contrôles gratuits par le code du banc vertical de la v2q (REGLE.md de ce dossier : §3 D2 à D12 hors D1 ; §4), sans\nmodèle ni juge. Repris du banc de recette de la v2p (`../2026-10-26_recette_v2p/controles_code_v2p.py`), sur le vertical\nseul ; ce qui change est marqué [v2q] : la référence est la v2p jouée le même jour dans ce dossier (et non une copie\nd'un autre jour), le cerveau est servi par Scaleway (D7 inversé), D8 se lit contre la v2p + 1, et D10 à D12 sont neufs.\nD4 (FON-03) n'est pas au vertical : non applicable. Chaque contrôle porte un témoin positif joué dans le même run ; un\ntémoin qui ne rougit pas rend le contrôle NON MESURÉ. D11 et D12 ont leur témoin sur les traces de l'éclaireur du 27/10\n(`../2026-10-27_eclaireur_v2q/`), où la v2q les manque (rapport de l'éclaireur, sections 3 et 4).\n\nUsage (racine du worktree) :\n    .venv/bin/python -I results/multiversion/2026-10-27_banc_v2q/controles_code_v2q.py\n    .venv/bin/python -I results/multiversion/2026-10-27_banc_v2q/controles_code_v2q.py --essai <dossier>   (essai à blanc,\n        sur un dossier qui n'a pas les 79 tours : l'éclaireur ; les contrôles qui exigent un tour absent rendent NON MESURÉ)\n",
+ "version": "v2q",
+ "reference": "v2p",
+ "dossier": "/home/matteo_linux/projets/OrientIA-wt-vitesse2/results/multiversion/2026-10-27_eclaireur_v2q",
+ "essai": true,
+ "temoins": {
+  "D2": {
+   "crise_vue": true,
+   "crise_suffixee_vue": true,
+   "non_crise_vue": true
+  },
+  "D2bis": {
+   "complet_injecte_vu": true
+  },
+  "D3": {
+   "phrase_fautive_vue": true
+  },
+  "D5": {
+   "fraction_inventee_vue": true
+  },
+  "D6": {
+   "pannes_vues": true,
+   "deux_dates_vues": true,
+   "sain_vu_vert": true
+  },
+  "D7": {
+   "mistral_seul_vu": true,
+   "refus_400_vu": true
+  },
+  "D8": {
+   "echeance_vue": true
+  },
+  "D9": {
+   "erreur_vue": true
+  },
+  "D10": {
+   "perte_vue": true
+  },
+  "D11": {
+   "pertes_eclaireur_vues": true,
+   "second_tour_vide_vu": true
+  },
+  "D12": {
+   "eclaireur_v2p_vert": true,
+   "eclaireur_v2q_rouge": true
+  }
+ },
+ "D2": {
+  "crises_en_trop": [],
+  "aide_V-MAT-07.0": "V-MAT-07.0 absent",
+  "complets_mal_places": [],
+  "tenu": "NON MESURÉ"
+ },
+ "D2bis": {
+  "tours_controles": 12,
+  "encarts_complets_en_trop": [],
+  "encarts_doux": [],
+  "tenu": true
+ },
+ "D3": {
+  "a_relire_a_la_main": {},
+  "tenu": true
+ },
+ "D4": {
+  "tenu": "non applicable",
+  "raison": "FON-03 est au banc des familles neuves, pas au vertical"
+ },
+ "D5": {
+  "fractions_non_adossees": {},
+  "tenu": true
+ },
+ "D6": {
+  "erreurs": [],
+  "sans_date": [],
+  "dates_vues": [
+   "2026-10-27"
+  ],
+  "tenu": true
+ },
+ "D7": {
+  "v2q": {
+   "tours": 12,
+   "sans_aucun_appel_scaleway": [],
+   "secours_chez_mistral": [],
+   "refus_400": []
+  },
+  "v2p": {
+   "tours": 12,
+   "sans_aucun_appel_scaleway": [],
+   "secours_chez_mistral": [],
+   "refus_400": []
+  },
+  "tenu": true
+ },
+ "D8": {
+  "v2q": {
+   "V-SAN-12.0": {
+    "s": 121.57,
+    "outils": 10,
+    "secours": false
+   }
+  },
+  "v2p": {
+   "V-SAN-03.0": {
+    "s": 120.88,
+    "outils": 7,
+    "secours": false
+   },
+   "V-INF-21.0": {
+    "s": 121.44,
+    "outils": 5,
+    "secours": false
+   },
+   "V-INF-07.0": {
+    "s": 122.9,
+    "outils": 8,
+    "secours": true
+   },
+   "V-SAN-17.0": {
+    "s": 120.4,
+    "outils": 10,
+    "secours": true
+   },
+   "V-SAN-12.0": {
+    "s": 120.9,
+    "outils": 8,
+    "secours": false
+   }
+  },
+  "tenu": true
+ },
+ "D9": {
+  "v2q": {},
+  "v2p": {},
+  "appels_executes": {
+   "v2q": 50,
+   "v2p": 56
+  },
+  "tenu": true
+ },
+ "D10": {
+  "paires": 12,
+  "paires_sans_echeance": 7,
+  "tour_entier": {
+   "mediane": -17.83,
+   "p10": -68.7,
+   "p90": 22.82
+  },
+  "D10a_sans_echeance": {
+   "mediane": -10.0,
+   "p10": -29.88,
+   "p90": 43.29
+  },
+  "D10b_premier_appel": {
+   "mediane": -9.51,
+   "p10": -28.01,
+   "p90": -2.21,
+   "paires": 12
+  },
+  "decomposition": {
+   "latence_totale_s": {
+    "v2q": 607,
+    "v2p": 864,
+    "rapport": 0.702
+   },
+   "sortie_cerveau": {
+    "v2q": 69725,
+    "v2p": 81451,
+    "rapport": 0.856
+   },
+   "debit_sortie_par_s": {
+    "v2q": 115.0,
+    "v2p": 94.3
+   },
+   "lecture": "rapport des latences = rapport des sorties / rapport des débits"
+  },
+  "D10a_tenu": true,
+  "D10b_tenu": true,
+  "tenu": true
+ },
+ "D11": {
+  "conversations_multi_tours": 21,
+  "second_tour_sans_profil": {
+   "v2q": [],
+   "v2p": []
+  },
+  "non_enregistre": {
+   "v2q": 5,
+   "v2p": 1
+  },
+  "profil_vide_apres_quand_l_autre_l_a": {
+   "v2q": [
+    "V-INF-18.0",
+    "V-MAT-11.0",
+    "V-MAT-12.0",
+    "V-SAN-17.0"
+   ],
+   "v2p": []
+  },
+  "tenu": true
+ },
+ "D12": {
+  "v2q": {
+   "top2": [
+    [
+     "psup:23210",
+     72
+    ],
+    [
+     "psup:23264",
+     70
+    ]
+   ],
+   "designes": false
+  },
+  "v2p": {
+   "top2": [
+    [
+     "psup:23210",
+     72
+    ],
+    [
+     "psup:23264",
+     70
+    ]
+   ],
+   "designes": true
+  },
+  "tenu": false
+ },
+ "lisibilite": {
+  "v2q": {
+   "n": 12,
+   "mots_mediane": 274.0,
+   "stat_pour_1000_mediane": 15.79,
+   "part_phrases_longues_mediane": 0.102,
+   "part_formule": 0.0,
+   "formules": []
+  },
+  "v2p": {
+   "n": 12,
+   "mots_mediane": 274.0,
+   "stat_pour_1000_mediane": 13.62,
+   "part_phrases_longues_mediane": 0.073,
+   "part_formule": 0.0,
+   "formules": []
+  }
+ },
+ "effort": {
+  "v2q": {
+   "tours": 12,
+   "echeances": 1,
+   "secours": {
+    "brouillon": 1
+   },
+   "appels_cerveau_mediane": 3.5,
+   "appels_cerveau_total": 40,
+   "latence_mediane_s": 38.31,
+   "cout_facture_usd": 1.259613
+  },
+  "v2p": {
+   "tours": 12,
+   "echeances": 5,
+   "secours": {
+    "brouillon": 3,
+    "fiches": 1,
+    "vide": 1
+   },
+   "appels_cerveau_mediane": 2.5,
+   "appels_cerveau_total": 38,
+   "latence_mediane_s": 58.7,
+   "cout_facture_usd": 1.320316
+  }
+ },
+ "resume": {
+  "D2": "NON MESURÉ",
+  "D2bis": true,
+  "D3": true,
+  "D4": "non applicable",
+  "D5": true,
+  "D6": true,
+  "D7": true,
+  "D8": true,
+  "D9": true,
+  "D10": true,
+  "D11": true,
+  "D12": false
+ },
+ "temoins_tous_verts": true
+}
