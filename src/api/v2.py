@@ -16,7 +16,8 @@ Leviers de falsification (règle 9), `ORIENTIA_SABOTAGE_PROD`, jamais posés en 
   l'ordre 2026-10-26-1100) ;
 - `fin_apres_flux_non_journalisee` : un tour qui finit après la fin de son flux (coupure, client parti) n'écrit pas la
   ligne de sa fin.
-Leviers de la forme (blocs, liens, sources, règle) : `src/api/forme.py`.
+Leviers de la forme (blocs, liens, sources, règle) : `src/api/forme.py`. Garde de rendu (B174) :
+`src/api/garde_rendu.py`.
 
 Lot B « forme » (docs/forme/CONTRAT-forme-lotB.md v1.0, contrat d'interface v1.1) : trames `etape_fin` et
 `formations`, `done.verification`, `sources` dédoublonnée et nommée ; version v2f (prompt v4).
@@ -580,8 +581,11 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
             yield trame({"type": "error", "error": "Réponse vide.", "code": "REPONSE_VIDE", "request_id": request_id})
             _journal(request_id, cid, t0, r=r, usage=usage, erreur="REPONSE_VIDE", releve=tour.releve)
             return
-        trace = r.get("trace") or {}
-        from src.api import clairiere, forme
+        trace = r["trace"] = r.get("trace") or {}
+        from src.api import clairiere, forme, garde_rendu
+        # B174 : ni raisonnement du modèle ni bloc « Sources » écrit par lui ; sinon le secours du code, avant tout ce
+        # qui lit le texte ou la trace (formations, sources, verification, journal).
+        texte = garde_rendu.appliquer(texte, trace, getattr(service.outils, "par_id", None))
         con = _connexion(service.outils)
         bloc = forme.formations(trace, con) if con is not None else None
         yield trame({"type": "sources", "sources": sources_de(r, service.outils)})
@@ -715,6 +719,8 @@ def _journal(request_id: str, cid: str, t0: float, r: dict | None = None, usage:
         "replis": len(trace.get("replis") or []), "repli_coupe": bool(trace.get("repli_coupe")),
         "court_circuit": bool(trace.get("court_circuit")), "garantie_adosses": trace.get("garantie_adosses"),
         "garantie_citations": trace.get("garantie_citations"),
+        # B174 : motif de la garde de rendu quand elle a remplacé le texte du modèle (None sinon).
+        "garde_rendu": trace.get("garde_rendu"),
         # Noms des champs du profil remplis, jamais leurs valeurs : de quoi vérifier la continuité (R2) sans rien
         # garder de ce que l'élève a dit.
         "profil_champs": sorted(k for k, v in (trace.get("profil_apres") or {}).items() if v),

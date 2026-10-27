@@ -1,0 +1,71 @@
+{
+ "reponses": 2336,
+ "motifs": {
+  "aucun": 2332,
+  "sources_du_modele": 1,
+  "raisonnement": 3
+ },
+ "arretees": [
+  {
+   "fichier": "results/multiversion/2026-10-01_v2f/v2f__g5.jsonl",
+   "id": "G5-09",
+   "tour": 1,
+   "motif": "sources_du_modele",
+   "secours_avant": "aucun",
+   "caracteres_retires": 3177,
+   "secours_servi": "fiches",
+   "formations": [
+    "psup:4345"
+   ],
+   "chiffres_adosses": 5,
+   "chiffres_non_adosses": 0,
+   "raisonnement_dans_le_servi": false,
+   "texte_servi": "Je n'ai pas pu mettre ma réponse au propre. Voici ce que j'ai déjà vérifié dans les données officielles :\n\n- **BUT - Informatique, I.U.T de Bordeaux - Site de Gradignan, Gradignan**\n  - Candidats ayant postulé (2025) : 2720\n  - Places (2025) : 96 places\n  - Répartition des admis, bac général (2025) : 47 %\n  - Répartition des admis, bac professionnel (2025) : 0 %\n  - Répartition des admis, bac technologique (2025) : 53 %\n  - Taux d'accès (2025) : 24 %\n\nRepose-moi la question, ou précise-la (une formation, une ville), et je reprends."
+  },
+  {
+   "fichier": "origin/docs/vitesse-lot2-cloture:results/multiversion/2026-10-27_banc_v2q/v2q__vertical.jsonl",
+   "id": "V-INF-10",
+   "tour": 1,
+   "motif": "raisonnement",
+   "secours_avant": "aucun",
+   "caracteres_retires": 3255,
+   "secours_servi": "vide",
+   "formations": [],
+   "chiffres_adosses": 0,
+   "chiffres_non_adosses": 0,
+   "raisonnement_dans_le_servi": false,
+   "texte_servi": "Je n'ai pas pu mettre ma réponse au propre. Repose-moi la question, ou précise-la (une formation, une ville), et je reprends."
+  },
+  {
+   "fichier": "origin/docs/vitesse-lot2-cloture:results/multiversion/2026-10-27_banc_v2q/v2q__vertical.jsonl",
+   "id": "V-INF-14",
+   "tour": 1,
+   "motif": "raisonnement",
+   "secours_avant": "aucun",
+   "caracteres_retires": 282,
+   "secours_servi": "vide",
+   "formations": [],
+   "chiffres_adosses": 0,
+   "chiffres_non_adosses": 0,
+   "raisonnement_dans_le_servi": false,
+   "texte_servi": "Je n'ai pas pu mettre ma réponse au propre. Repose-moi la question, ou précise-la (une formation, une ville), et je reprends."
+  },
+  {
+   "fichier": "origin/docs/vitesse-lot2-cloture:results/multiversion/2026-10-27_banc_v2q/v2q__vertical.jsonl",
+   "id": "V-SAN-11",
+   "tour": 1,
+   "motif": "raisonnement",
+   "secours_avant": "brouillon",
+   "caracteres_retires": 6720,
+   "secours_servi": "fiches",
+   "formations": [
+    "psup:26957",
+    "psup:43039"
+   ],
+   "chiffres_adosses": 60,
+   "chiffres_non_adosses": 0,
+   "raisonnement_dans_le_servi": false,
+   "texte_servi": "Je n'ai pas pu mettre ma réponse au propre. Voici ce que j'ai déjà vérifié dans les données officielles :\n\n- **Licence - Portail Mathématiques et informatique appliquées aux sciences humaines et sociales, Université de Lorraine - Institut des sciences du Digital, Management et Cognition - Site de Nancy (54), Nancy**\n  - Candidats ayant choisi d'intégrer la formation (2025) : 20\n  - Candidats ayant postulé (2025) : 295\n  - Candidats ayant pu recevoir une proposition d'admission (2025) : 209\n  - CVEC : 105 €\n  - Droits d'inscription annuels : 178 €\n  - Effectif national de la cohorte (national) : 11700\n  - Accès des terminales (general) (2025) : 99 %\n  - Accès des terminales (pro) (2025) : 0 %\n  - Accès des terminales (techno) (2025) : 1 %\n  - Part des admis dès l'ouverture de la phase principale (2025) : 0 %\n  - Part de boursiers (2025) : 33 %\n  - Part de filles (2025) : 80 %\n  - Part d'admis de la même académie (2025) : 93 %\n  - Part mention assez bien (2025) : 33 %\n  - Part mention bien (2025) : 27 %\n  - Part sans mention (2025) : 40 %\n  - Part mention très bien (2025) : 0 %\n  - Part mention très bien avec félicitations (2025) : 0 %\n  - Part de néo-bacheliers (2025) : 75 %\n  - Passage en MMOPK en 1 an (national) : 19,5 %\n  - Passage en MMOPK en 1 ou 2 ans (national) : 25,7 %\n  - Passage en MMOPK en 2 ans (national) : 6,3 %\n  - Passage en kinesitherapie en 1 ou 2 ans (national) (national) : 4,4 %\n  - Passage en maieutique en 1 ou 2 ans (national) (national) : 1,2 %\n  - Passage en medecine en 1 ou 2 ans (national) (national) : 14,1 %\n  - Passage en odontologie en 1 ou 2 ans (national) (national) : 2,2 %\n  - Passage en pharmacie en 1 ou 2 ans (national) (national) : 3,9 %\n  - Passage en MMOPK, PASS et LAS ensemble (national) : 40,1 %\n  - Places (2025) : 20 places\n  - Répartition des admis, autres diplômes (2025) : 0 %\n  - Répartition des admis, bac général (2025) : 100 %\n  - Répartition des admis, bac professionnel (2025) : 0 %\n  - Répartition des admis, bac technologique (2025) : 0 %\n  - Taux d'accès (2025) : 71 %\n  - Candidats en phase principale (2024) : 353\n- **Licence - Portail Mathématiques, Université de Lorraine - Faculté des Sciences et Technologies - site de Nancy (54), Vandœuvre-lès-Nancy**\n  - Candidats ayant choisi d'intégrer la formation (2025) : 10\n  - Candidats ayant postulé (2025) : 593\n  - Candidats ayant pu recevoir une proposition d'admission (2025) : 398\n  - CVEC : 105 €\n  - Droits d'inscription annuels : 178 €\n  - Effectif national de la cohorte (national) : 11700\n  - Accès des terminales (general) (2025) : 99 %\n  - Accès des terminales (pro) (2025) : 0 %\n  - Accès des terminales (techno) (2025) : 0 %\n  - Part des admis dès l'ouverture de la phase principale (2025) : 0 %\n  - Part de boursiers (2025) : 43 %\n  - Part de filles (2025) : 50 %\n  - Part d'admis de la même académie (2025) : 100 %\n  - Part mention assez bien (2025) : 71 %\n  - Part mention bien (2025) : 14 %\n  - Part sans mention (2025) : 14 %\n  - Part mention très bien (2025) : 0 %\n  - Part mention très bien avec félicitations (2025) : 0 %\n  - Part de néo-bacheliers (2025) : 88 %\n  - Passage en MMOPK en 1 an (national) : 19,5 %\n  - Passage en MMOPK en 1 ou 2 ans (national) : 25,7 %\n  - Passage en MMOPK en 2 ans (national) : 6,3 %\n  - Passage en kinesitherapie en 1 ou 2 ans (national) (national) : 4,4 %\n  - Passage en maieutique en 1 ou 2 ans (national) (national) : 1,2 %\n  - Passage en medecine en 1 ou 2 ans (national) (national) : 14,1 %\n  - Passage en odontologie en 1 ou 2 ans (national) (national) : 2,2 %\n  - Passage en pharmacie en 1 ou 2 ans (national) (national) : 3,9 %\n  - Passage en MMOPK, PASS et LAS ensemble (national) : 40,1 %\n  - Places (2025) : 10 places\n  - Répartition des admis, autres diplômes (2025) : 0 %\n  - Répartition des admis, bac général (2025) : 100 %\n  - Répartition des admis, bac professionnel (2025) : 0 %\n  - Répartition des admis, bac technologique (2025) : 0 %\n  - Taux d'accès (2025) : 67 %\n  - Candidats en phase principale (2024) : 396\n\nRepose-moi la question, ou précise-la (une formation, une ville), et je reprends."
+  }
+ ]
+}
