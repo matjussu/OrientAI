@@ -35,6 +35,7 @@
  "passe_2": {
   "motif": "table du lot 4 régénérée sur la base L4 (correspondance_lot4 --base) : 4 lignes proposées pour les BUT Carrières sociales entrés par 13655, 0 retirée, 0 changée",
   "attendu": "les 41 073 faits de la passe 1 (35fe1db752a3) à l'identique ; seuls des faits neufs (fiches métiers citées par les 4 lignes, s'il en manque)",
-  "mesure_avant_geste": "base refusée par T-DERIVE seul (27/10, scratchpad l4/p2) : contre la passe 1 41073 -> 41077, neufs 4, absents 0, changés 0 ; contre la passe 0, L3, P1 et la v2p : absents 0, changés 0"
+  "mesure_avant_geste": "base refusée par T-DERIVE seul (27/10, scratchpad l4/p2) : contre la passe 1 41073 -> 41077, neufs 4, absents 0, changés 0 ; contre la passe 0, L3, P1 et la v2p : absents 0, changés 0",
+  "resultat": "base a8cf265ea165 (corpus 8b4c63e7f491, --ecrire-reference-derive, 5 min 56, 3,4 Go de pic) : tous les contrôles verts ; contre la passe 1 41073 -> 41077, contre la passe 0, L3, P1 et la v2p : absents 0, changés 0 ; référence +4, 0 retirée ; installée dans data/processed du worktree (base L3 archivée dans le scratchpad, 53587eaf2615)"
  }
 }
