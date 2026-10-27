@@ -1,0 +1,56 @@
+{
+ "date": "2026-10-27T19:04:20+0100",
+ "paires": [
+  [
+   {
+    "flux": false,
+    "secondes": 16.15,
+    "sortie": 600,
+    "debit": 37.2,
+    "fin": "length"
+   },
+   {
+    "flux": true,
+    "secondes": 14.13,
+    "sortie": 600,
+    "debit": 42.5,
+    "fin": "length",
+    "premier_octet_s": 0.474
+   }
+  ],
+  [
+   {
+    "flux": true,
+    "secondes": 10.42,
+    "sortie": 600,
+    "debit": 57.6,
+    "fin": "length",
+    "premier_octet_s": 0.45
+   },
+   {
+    "flux": false,
+    "secondes": 14.96,
+    "sortie": 600,
+    "debit": 40.1,
+    "fin": "length"
+   }
+  ],
+  [
+   {
+    "flux": false,
+    "secondes": 14.62,
+    "sortie": 600,
+    "debit": 41.0,
+    "fin": "length"
+   },
+   {
+    "flux": true,
+    "secondes": 10.52,
+    "sortie": 600,
+    "debit": 57.0,
+    "fin": "length",
+    "premier_octet_s": 0.575
+   }
+  ]
+ ]
+}
