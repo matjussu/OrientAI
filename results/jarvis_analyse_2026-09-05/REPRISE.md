@@ -1,4 +1,4 @@
-# Point de reprise OrientAI, ecrit le 05/09/2026 (Jarvis), mis a jour le 02/10/2026 (Claudette)
+# Point de reprise OrientAI, ecrit le 05/09/2026 (Jarvis), mis a jour le 27/10/2026 (Claudette)
 
 > **Plan de référence du cerveau v2 (depuis le 25/09/2026)** : `docs/cerveau/` - contrat v1.2
 > (`CONTRAT-cerveau.md`, feuille de route section 13, méthode section 14), gate F
@@ -15,6 +15,41 @@
 > **Lot du panneau (depuis le 02/10/2026, contrat v1.0 validé par Matteo, 11143)** : `docs/panneau/CONTRAT-panneau.md` - panneau de
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
+
+## 27/10/2026, ~15h45 Paris : CHECKPOINT avant /clear, couverture totale L0 à L3 (Clairière, P1), rien en prod depuis la v2p
+
+**Suite : réponse de Matteo à la relecture L3 (13653, recos de Jarvis), à recopier avec son numéro ; puis lot L4
+(formations spécifiques), sur ordre de Jarvis. La version P1 de `src/v2` attend le verdict de la v2q.**
+
+- Prod inchangée depuis le 26/10 (v2p, `src_v2_sha 1fdc4860dbb1`, cerveau Scaleway). L0 seul est fusionné (#289,
+  merge 8788143e, déploiement 39af41b0, /health inchangé) ; `src/v2` intact dans L1, L2 et L3.
+- PR brouillons empilées, CI verte (pytest déterministe) :
+  - #290 L1, BTS, `feat/couverture-l1-bts` vers `main`, tête d8199e38 ;
+  - #291 L2, masters, `feat/couverture-l2-masters` vers #290, tête e694b41f ;
+  - #293 L3, licences, BUT, CPGE littéraires, `feat/couverture-l3-licences-but` vers #291, tête de ce commit.
+  Les relectures BTS et masters validées par Matteo (13645) sont recopiées dans #293 (341e7e06), pas dans #290 et #291 :
+  fusionner la pile entière, en re-ciblant chaque base sur `main` avant son merge (CLAUDE.md, section 8).
+- Bases, worktree `~/projets/OrientIA-wt-couv` (hors git) :
+  - L3 : `data/processed/base_etape_c.sqlite`, canonique d85f7f1d4d0c, fichier 53587eaf2615, 30 043 formations ;
+    corpus `data/processed/formations_etape_b2.json` d6454263d177 ; copie dans `/tmp/claude-1000/-home-matteo-linux-projets/812a0fe3-4acb-4776-aec4-38473ed584a8/scratchpad/l3/c6/` ;
+  - P1 (L0 + L1 + L2) : `/tmp/claude-1000/-home-matteo-linux-projets/812a0fe3-4acb-4776-aec4-38473ed584a8/scratchpad/l3/p1/`, canonique b820966e8e45, fichier 63eca724a17b, 24 975 formations, avec son corpus
+    (cc12a97b9265) ;
+  - L1 : `/tmp/claude-1000/-home-matteo-linux-projets/812a0fe3-4acb-4776-aec4-38473ed584a8/scratchpad/l2/l1/` (fichier 01b9d5a55dd2) ; v2p : `/tmp/claude-1000/-home-matteo-linux-projets/812a0fe3-4acb-4776-aec4-38473ed584a8/scratchpad/l1/v2p/` (fichier 2389eda134b9).
+  Faits de P1 et de la v2p inchangés dans L3 (0 absent, 0 changé, `docs/couverture/l1/verifier_faits_inchanges.py`).
+- Rapports : `docs/couverture/l1/RAPPORT-L1.md`, `l2/RAPPORT-L2.md`, `l3/RAPPORT-L3.md` ; relecture L3 en attente :
+  `docs/couverture/l3/RELECTURE-l3.md` ; BACKLOG B190 à B219.
+- Ce qui attend la version P1 de `src/v2` (rien n'y est touché avant) :
+  - B180 et B215 : `perimetre.json`, lignes `inclusion` (lettres_com, sciences_humaines des CPGE littéraires, et les
+    clés d'affichage NSF et SISE) et phrases des 5 domaines neufs (tourisme_hotellerie, transport_logistique,
+    coiffure_esthetique, securite, enseignement) ; `DomaineCle`, `TypeFormationEco` ;
+  - B194 : sigles (BTS MCO, BUT GEII, hypokhâgne...) ;
+  - B195 et B205, B218 : une requête par fiche dans `_las_secondaires` ; recherches par domaine jusqu'à 333,7 ms sur L3,
+    `trouver_formation` 171,6 ms ;
+  - B212 : chaîne des prépas réservée aux voies scientifiques (bloquant avant recette) ;
+  - B219 : huit tests du rendu de `src/v2` rouges sur la base L3, verts sur la v2p (témoins à re-tirer, plafond de
+    longueur à décider), deux rouges dès P1.
+- Disque : C: mesuré par `df -h /mnt/c` ; tests qui construisent des bases joués un par un, `--basetemp` dans le
+  scratchpad, vidé après (6,5 à 7,1 Go chacun) ; 15 Go minimum à deux avec Claudette 2.
 
 ## 13/10/2026, 22h40 Paris : v2l EN PROD (ordre 2026-10-13-1305), tous témoins verts
 
