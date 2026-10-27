@@ -1,0 +1,73 @@
+{
+ "licence": {
+  "fiches": 2479,
+  "exige": "SMI",
+  "construit": {
+   "S": 1650,
+   "M_direct": 1527,
+   "M_0710": 1650,
+   "I": 1372,
+   "manque_exige": {
+    "I": 1107,
+    "S": 829,
+    "M": 952
+   }
+  },
+  "expose": {
+   "S": 1650,
+   "M_direct": 1028,
+   "M_0710": 1650,
+   "I": 1208,
+   "manque_exige": {
+    "I": 1271,
+    "S": 829,
+    "M": 1451
+   }
+  }
+ },
+ "but": {
+  "fiches": 535,
+  "exige": "MI",
+  "construit": {
+   "S": 0,
+   "M_direct": 535,
+   "M_0710": 535,
+   "I": 156,
+   "manque_exige": {
+    "I": 379
+   }
+  },
+  "expose": {
+   "S": 0,
+   "M_direct": 0,
+   "M_0710": 0,
+   "I": 156,
+   "manque_exige": {
+    "M": 535,
+    "I": 379
+   }
+  }
+ },
+ "cpge_litteraire": {
+  "fiches": 136,
+  "exige": "S",
+  "construit": {
+   "S": 0,
+   "M_direct": 0,
+   "M_0710": 0,
+   "I": 0,
+   "manque_exige": {
+    "S": 136
+   }
+  },
+  "expose": {
+   "S": 0,
+   "M_direct": 0,
+   "M_0710": 0,
+   "I": 0,
+   "manque_exige": {
+    "S": 136
+   }
+  }
+ }
+}

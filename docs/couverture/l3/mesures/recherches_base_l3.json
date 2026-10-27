@@ -1,0 +1,141 @@
+[
+ {
+  "outil": "chercher_formations",
+  "arguments": {
+   "types": [
+    "licence"
+   ],
+   "communes": [
+    "Lyon"
+   ]
+  },
+  "mediane_ms": 3.6,
+  "premiere_ligne": "114 formation(s) trouvée(s), liste tronquée aux 20 premières"
+ },
+ {
+  "outil": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "droit"
+  },
+  "mediane_ms": 73.6,
+  "premiere_ligne": "347 formation(s) trouvée(s), liste tronquée aux 20 premières"
+ },
+ {
+  "outil": "chercher_formations",
+  "arguments": {
+   "types": [
+    "bts"
+   ],
+   "intitule_contient": "commerce"
+  },
+  "mediane_ms": 55.3,
+  "premiere_ligne": "284 formation(s) trouvée(s), liste tronquée aux 20 premières"
+ },
+ {
+  "outil": "chercher_formations",
+  "arguments": {
+   "domaines": [
+    "info"
+   ],
+   "departements": [
+    "33"
+   ]
+  },
+  "mediane_ms": 140.2,
+  "premiere_ligne": "23 formation(s) trouvée(s), liste tronquée aux 20 premières"
+ },
+ {
+  "outil": "chercher_formations",
+  "arguments": {
+   "domaines": [
+    "sante"
+   ],
+   "regions": [
+    "Bretagne"
+   ]
+  },
+  "mediane_ms": 256.1,
+  "premiere_ligne": "118 formation(s) trouvée(s), liste tronquée aux 20 premières"
+ },
+ {
+  "outil": "chercher_formations",
+  "arguments": {
+   "types": [
+    "but"
+   ],
+   "departements": [
+    "75",
+    "92"
+   ]
+  },
+  "mediane_ms": 5.9,
+  "premiere_ligne": "22 formation(s) trouvée(s), liste tronquée aux 20 premières"
+ },
+ {
+  "outil": "chercher_formations",
+  "arguments": {
+   "domaines": [
+    "eco_gestion"
+   ],
+   "communes": [
+    "Paris"
+   ],
+   "types": [
+    "licence"
+   ]
+  },
+  "mediane_ms": 333.7,
+  "premiere_ligne": "25 formation(s) trouvée(s), liste tronquée aux 20 premières"
+ },
+ {
+  "outil": "chercher_formations",
+  "arguments": {
+   "types": [
+    "cpge"
+   ],
+   "regions": [
+    "Occitanie"
+   ],
+   "apprentissage": false
+  },
+  "mediane_ms": 23.2,
+  "premiere_ligne": "74 formation(s) trouvée(s), liste tronquée aux 20 premières"
+ },
+ {
+  "outil": "chercher_masters",
+  "arguments": {
+   "mention_contient": "droit"
+  },
+  "mediane_ms": 63.4,
+  "premiere_ligne": "898 formation(s) trouvée(s), liste tronquée aux 20 premières"
+ },
+ {
+  "outil": "chercher_masters",
+  "arguments": {
+   "domaines": [
+    "maths"
+   ],
+   "regions": [
+    "Île-de-France"
+   ]
+  },
+  "mediane_ms": 0.1,
+  "premiere_ligne": "erreur : paramètres invalides : regions : paramètre inconnu ; paramètres admis proches : ['regions_academiques']"
+ },
+ {
+  "outil": "trouver_formation",
+  "arguments": {
+   "texte": "BTS management commercial opérationnel"
+  },
+  "mediane_ms": 171.6,
+  "premiere_ligne": "- [psup:10032] BTS - Services - Management Commercial Opérationnel (spécialité Management Commercial Opérationnel) | Lycée Le Corbusier | Poissy (score 1.0)"
+ },
+ {
+  "outil": "trouver_formation",
+  "arguments": {
+   "texte": "licence de psychologie à Bordeaux"
+  },
+  "mediane_ms": 48.3,
+  "premiere_ligne": "- [psup:26835] Licence - Parcours d'Accès Spécifique Santé (PASS) (option Psychologie) | Université de Bordeaux - Bordeaux Métropole | Talence (score 1.0)"
+ }
+]

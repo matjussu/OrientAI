@@ -1,0 +1,301 @@
+{
+ "lot": "L3, licences, BUT, CPGE littéraires (ordre 2026-10-27-1345)",
+ "perimetre": false,
+ "categories": {
+  "licence LLCER": "f.type = 'licence' AND f.filiere = 'Langues, littératures et civilisations étrangères et régionales'",
+  "licence droit": "f.type = 'licence' AND f.filiere = 'Droit' AND f.domaine_regle LIKE 'MENTION:%'",
+  "licence psychologie": "f.type = 'licence' AND f.filiere = 'Psychologie'",
+  "licence STAPS": "f.type = 'licence' AND f.filiere = 'Sciences et Techniques des Activités Physiques et Sportives'",
+  "licence histoire": "f.type = 'licence' AND f.filiere = 'Histoire'",
+  "licence information-communication": "f.type = 'licence' AND f.filiere = 'Information et communication'",
+  "BUT GEII": "f.type = 'but' AND f.filiere = 'Génie électrique et informatique industrielle'",
+  "BUT carrières juridiques": "f.type = 'but' AND f.filiere = 'Carrières juridiques'",
+  "BUT MMI": "f.type = 'but' AND f.filiere = 'Métiers du multimédia et de l''internet'",
+  "BUT génie civil": "f.type = 'but' AND f.filiere = 'Génie civil - Construction durable'",
+  "BUT chimie": "f.type = 'but' AND f.filiere = 'Chimie'",
+  "CPGE A/L": "f.domaine_regle = 'L01'",
+  "CPGE B/L": "f.domaine_regle = 'L02'",
+  "licences en droit": "f.type = 'licence' AND f.domaine = 'droit'",
+  "licences en lettres_com": "f.type = 'licence' AND f.domaine = 'lettres_com'",
+  "licences en sciences_humaines": "f.type = 'licence' AND f.domaine = 'sciences_humaines'",
+  "licences en sport": "f.type = 'licence' AND f.domaine = 'sport'",
+  "licences en arts": "f.type = 'licence' AND f.domaine = 'arts'",
+  "buts en ingenieur": "f.type = 'but' AND f.domaine = 'ingenieur'",
+  "buts en vie": "f.type = 'but' AND f.domaine = 'vie'"
+ },
+ "temoins": {
+  "t0": "f.type = 'licence' AND f.filiere = 'Langues, littératures et civilisations étrangères et régionales'",
+  "t1": "f.type = 'licence' AND f.filiere = 'Droit' AND f.domaine_regle LIKE 'MENTION:%'",
+  "t2": "f.type = 'licence' AND f.filiere = 'Psychologie'",
+  "t3": "f.type = 'licence' AND f.filiere = 'Sciences et Techniques des Activités Physiques et Sportives'",
+  "t4": "f.type = 'licence' AND f.filiere = 'Histoire'",
+  "t5": "f.type = 'licence' AND f.filiere = 'Information et communication'",
+  "t6": "f.type = 'but' AND f.filiere = 'Génie électrique et informatique industrielle'",
+  "t7": "f.type = 'but' AND f.filiere = 'Carrières juridiques'",
+  "t8": "f.type = 'but' AND f.filiere = 'Métiers du multimédia et de l''internet'",
+  "t9": "f.type = 'but' AND f.filiere = 'Génie civil - Construction durable'",
+  "t10": "f.type = 'but' AND f.filiere = 'Chimie'",
+  "t11": "f.domaine_regle = 'L01'",
+  "t12": "f.domaine_regle = 'L02'"
+ },
+ "standard": [
+  {
+   "type": "licence LLCER",
+   "nom": "licence langues littératures et civilisations étrangères et régionales",
+   "sigle": "licence LLCER",
+   "categorie": "licence LLCER",
+   "temoin": "t0",
+   "mention": "licence Langues, littératures et civilisations étrangères et régionales",
+   "filtre_types": [
+    "licence"
+   ],
+   "intitule_contient": "Langues, littératures"
+  },
+  {
+   "type": "licence droit",
+   "nom": "licence de droit",
+   "sigle": "licence droit",
+   "categorie": "licence droit",
+   "temoin": "t1",
+   "mention": "licence Droit",
+   "filtre_types": [
+    "licence"
+   ],
+   "intitule_contient": "Droit"
+  },
+  {
+   "type": "licence psychologie",
+   "nom": "licence de psychologie",
+   "sigle": "licence psycho",
+   "categorie": "licence psychologie",
+   "temoin": "t2",
+   "mention": "licence Psychologie",
+   "filtre_types": [
+    "licence"
+   ],
+   "intitule_contient": "Psychologie"
+  },
+  {
+   "type": "licence STAPS",
+   "nom": "licence sciences et techniques des activités physiques et sportives",
+   "sigle": "licence STAPS",
+   "categorie": "licence STAPS",
+   "temoin": "t3",
+   "mention": "licence STAPS",
+   "filtre_types": [
+    "licence"
+   ],
+   "intitule_contient": "Activités Physiques"
+  },
+  {
+   "type": "licence histoire",
+   "nom": "licence d'histoire",
+   "sigle": "licence histoire",
+   "categorie": "licence histoire",
+   "temoin": "t4",
+   "mention": "licence Histoire",
+   "filtre_types": [
+    "licence"
+   ],
+   "intitule_contient": "Histoire"
+  },
+  {
+   "type": "licence information-communication",
+   "nom": "licence information et communication",
+   "sigle": "licence info-com",
+   "categorie": "licence information-communication",
+   "temoin": "t5",
+   "mention": "licence Information et communication",
+   "filtre_types": [
+    "licence"
+   ],
+   "intitule_contient": "Information et communication"
+  },
+  {
+   "type": "BUT GEII",
+   "nom": "BUT génie électrique et informatique industrielle",
+   "sigle": "BUT GEII",
+   "categorie": "BUT GEII",
+   "temoin": "t6",
+   "mention": "BUT Génie électrique et informatique industrielle",
+   "filtre_types": [
+    "but"
+   ],
+   "intitule_contient": "Génie électrique"
+  },
+  {
+   "type": "BUT carrières juridiques",
+   "nom": "BUT carrières juridiques",
+   "sigle": "BUT CJ",
+   "categorie": "BUT carrières juridiques",
+   "temoin": "t7",
+   "mention": "BUT Carrières juridiques",
+   "filtre_types": [
+    "but"
+   ],
+   "intitule_contient": "Carrières juridiques"
+  },
+  {
+   "type": "BUT MMI",
+   "nom": "BUT métiers du multimédia et de l'internet",
+   "sigle": "BUT MMI",
+   "categorie": "BUT MMI",
+   "temoin": "t8",
+   "mention": "BUT Métiers du multimédia et de l'internet",
+   "filtre_types": [
+    "but"
+   ],
+   "intitule_contient": "multimédia"
+  },
+  {
+   "type": "BUT génie civil",
+   "nom": "BUT génie civil construction durable",
+   "sigle": "BUT GCCD",
+   "categorie": "BUT génie civil",
+   "temoin": "t9",
+   "mention": "BUT Génie civil - construction durable",
+   "filtre_types": [
+    "but"
+   ],
+   "intitule_contient": "Génie civil"
+  },
+  {
+   "type": "BUT chimie",
+   "nom": "BUT chimie",
+   "sigle": "BUT chimie",
+   "categorie": "BUT chimie",
+   "temoin": "t10",
+   "mention": "BUT Chimie",
+   "filtre_types": [
+    "but"
+   ],
+   "intitule_contient": "Chimie"
+  },
+  {
+   "type": "CPGE A/L",
+   "nom": "classe préparatoire littéraire A/L",
+   "sigle": "hypokhâgne",
+   "categorie": "CPGE A/L",
+   "temoin": "t11",
+   "mention": "hypokhâgne",
+   "filtre_types": [
+    "cpge"
+   ],
+   "intitule_contient": "Lettres"
+  },
+  {
+   "type": "CPGE B/L",
+   "nom": "classe préparatoire B/L lettres et sciences sociales",
+   "sigle": "prépa B/L",
+   "categorie": "CPGE B/L",
+   "temoin": "t12",
+   "mention": "prépa B/L",
+   "filtre_types": [
+    "cpge"
+   ],
+   "intitule_contient": "B/L"
+  }
+ ],
+ "cas": [
+  {
+   "type": "filtre domaine droit (licence)",
+   "formulation": "« licences en droit »",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "licence"
+    ],
+    "domaines": [
+     "droit"
+    ]
+   },
+   "vise": "licences en droit"
+  },
+  {
+   "type": "filtre domaine lettres_com (licence)",
+   "formulation": "« licences en lettres_com »",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "licence"
+    ],
+    "domaines": [
+     "lettres_com"
+    ]
+   },
+   "vise": "licences en lettres_com"
+  },
+  {
+   "type": "filtre domaine sciences_humaines (licence)",
+   "formulation": "« licences en sciences_humaines »",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "licence"
+    ],
+    "domaines": [
+     "sciences_humaines"
+    ]
+   },
+   "vise": "licences en sciences_humaines"
+  },
+  {
+   "type": "filtre domaine sport (licence)",
+   "formulation": "« licences en sport »",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "licence"
+    ],
+    "domaines": [
+     "sport"
+    ]
+   },
+   "vise": "licences en sport"
+  },
+  {
+   "type": "filtre domaine arts (licence)",
+   "formulation": "« licences en arts »",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "licence"
+    ],
+    "domaines": [
+     "arts"
+    ]
+   },
+   "vise": "licences en arts"
+  },
+  {
+   "type": "filtre domaine ingenieur (but)",
+   "formulation": "« buts en ingenieur »",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "but"
+    ],
+    "domaines": [
+     "ingenieur"
+    ]
+   },
+   "vise": "buts en ingenieur"
+  },
+  {
+   "type": "filtre domaine vie (but)",
+   "formulation": "« buts en vie »",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "but"
+    ],
+    "domaines": [
+     "vie"
+    ]
+   },
+   "vise": "buts en vie"
+  }
+ ],
+ "acceptes": [],
+ "hors_perimetre": []
+}
