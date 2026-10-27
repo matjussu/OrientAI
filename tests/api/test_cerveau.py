@@ -325,7 +325,7 @@ def test_b5_sante_dit_le_fournisseur_et_le_secours_en_dernier():
     assert list(s)[0] == "ok" and list(s)[-1] == "cerveau"
     assert s["cerveau"] == {"actif": "scaleway", "modele": "glm-5.3", "serveur": cerveau.SERVEUR_SCALEWAY,
                             "secours": {"fournisseur": "mistral", "modele": MODELE, "serveur": SERVEUR},
-                            "demande": "scaleway", "anomalie": None, "sabotage": None}
+                            "silence_s": 15.0, "demande": "scaleway", "anomalie": None, "sabotage": None}
     assert _service({"demande": "mistral", "actif": "mistral", "anomalie": None}).sante()["cerveau"]["secours"] is None
 
 

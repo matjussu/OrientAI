@@ -14,6 +14,12 @@ pipeline. On bascule sur une erreur HTTP de `STATUTS_BASCULE` ou une erreur rés
 (règle P1 du lot C, `src/v2/pipeline.py` : même demande, même emballement) ni sur un 400 ou un 422 (la demande est la
 nôtre : l'autre fournisseur la refuserait aussi, et la bascule cacherait le défaut).
 
+B172 (ordre 2026-10-27-1515, amendement de P1, `docs/fiabilite/b172/CONTRAT-P1-amendement.md`) : l'appel à Scaleway
+passe en flux (`src/api/flux_scaleway.py`), et un fournisseur qui ne rend AUCUN octet pendant `SILENCE_S` lève
+`FournisseurMuet`, qui bascule : ce n'est pas un emballement, rien n'est écrit. Un flux qui écrit jusqu'à l'échéance
+reste un dépassement de temps, sans bascule. Panne du 27/10, 11h00-11h34 : chaque tour attendait 120 s pour un secours
+vide.
+
 Le pipeline contrôle que le modèle rendu est celui demandé (`glm-5.3` en mode Scaleway). Quand Mistral sert le secours,
 ce client fait le même contrôle avec le nom de Mistral (`zai-glm-5-3`), puis présente la réponse sous le nom demandé ;
 le fournisseur réel de chaque appel est relevé à part (`Releve.fournisseurs`, journal du tour) et le comptage des jetons
@@ -26,7 +32,8 @@ canary rougit) :
 - `depassement_rejoue` : un dépassement de temps chez Scaleway bascule aussi (viole P1) ;
 - `modele_secours_non_controle` : le nom du modèle rendu par Mistral en secours n'est plus contrôlé ;
 - `appel_sans_cache` : l'entrée d'un appel abouti perd son cache (journal par appel, ordre 2026-10-26-1100) ;
-- `appel_non_journalise` : un appel abouti chez Scaleway n'écrit pas son entrée.
+- `appel_non_journalise` : un appel abouti chez Scaleway n'écrit pas son entrée ;
+- `silence_ignoree` : le silence de Scaleway n'est plus surveillé, l'appel attend l'échéance sans basculer (B172).
 
 Journal par appel (ordre 2026-10-26-1100, go de Matteo 13470) : chaque entrée de `Releve.fournisseurs` porte aussi les
 jetons de la réponse (`comptage.detail_appel` : entree, cache, sortie, raisonnement, fin, et cache_cree chez Scaleway).
@@ -49,7 +56,7 @@ FOURNISSEURS = ("mistral", "scaleway")
 # signalé à Jarvis au point d'étape).
 STATUTS_BASCULE = frozenset({401, 403, 423, 429})
 SABOTAGES = ("scaleway_en_panne", "bascule_absente", "depassement_rejoue", "modele_secours_non_controle",
-             "appel_sans_cache", "appel_non_journalise")
+             "appel_sans_cache", "appel_non_journalise", "silence_ignoree")
 
 
 def _sabotage() -> str | None:
@@ -73,8 +80,9 @@ def sante(c: dict) -> dict:
     """Bloc `cerveau` de `/health` : le fournisseur actif, son modèle et son serveur, le secours."""
     from src.v2.pipeline import MODELE, SERVEUR
     if c["actif"] == "scaleway":
+        from src.api.flux_scaleway import SILENCE_S
         actif = {"actif": "scaleway", "modele": MODELE_SCALEWAY, "serveur": SERVEUR_SCALEWAY,
-                 "secours": {"fournisseur": "mistral", "modele": MODELE, "serveur": SERVEUR}}
+                 "secours": {"fournisseur": "mistral", "modele": MODELE, "serveur": SERVEUR}, "silence_s": SILENCE_S}
     else:
         actif = {"actif": "mistral", "modele": MODELE, "serveur": SERVEUR, "secours": None}
     return {**actif, "demande": c["demande"], "anomalie": c["anomalie"], "sabotage": _sabotage()}
@@ -82,6 +90,9 @@ def sante(c: dict) -> dict:
 
 def doit_basculer(e: Exception) -> bool:
     """Erreur de Scaleway qui justifie de rejouer l'appel chez Mistral."""
+    from src.api.flux_scaleway import FournisseurMuet
+    if isinstance(e, FournisseurMuet):
+        return True                                     # B172 : aucun octet, rien d'écrit, pas un emballement
     if isinstance(e, httpx.TimeoutException):
         return _sabotage() == "depassement_rejoue"
     if isinstance(e, httpx.TransportError):
@@ -132,11 +143,11 @@ class _ChatCerveau:
                 raise panne_simulee()
             r = c.scaleway.chat.complete(**kw)
             if _sabotage() != "appel_non_journalise":
-                c.releve.fournisseurs.append(entree_appel("scaleway", c.horloge() - t0, r))
+                c.releve.fournisseurs.append(entree_appel("scaleway", c.horloge() - t0, r, **c.mesure_flux()))
             return r
         except Exception as e:  # noqa: BLE001 - trié par doit_basculer, sinon remonté tel quel au pipeline
             ecoule = c.horloge() - t0
-            c.releve.fournisseurs.append(entree_appel("scaleway", ecoule, echec=_motif(e)))
+            c.releve.fournisseurs.append(entree_appel("scaleway", ecoule, echec=_motif(e), **c.mesure_flux()))
             if _sabotage() == "bascule_absente" or not doit_basculer(e):
                 raise
             erreur = e
@@ -167,14 +178,25 @@ class ClientCerveau:
     """Client du fil quand le cerveau est servi par Scaleway : même interface que `ClientCompte` (chat, embeddings,
     `nouveau_releve`). Deux `ClientCompte` partagent un seul relevé, chacun compte sous le nom de son fournisseur."""
 
-    def __init__(self, sdk_mistral, sdk_scaleway, horloge: Callable[[], float] = time.monotonic):
+    def __init__(self, sdk_mistral, sdk_scaleway, horloge: Callable[[], float] = time.monotonic, flux=None):
         from src.eval.multiversion.comptage import ClientCompte
         self.mistral = ClientCompte(sdk_mistral)
         self.scaleway = ClientCompte(sdk_scaleway)
         self.horloge = horloge
+        self.flux = flux          # `flux_scaleway.TransportFlux` sous le SDK de Scaleway (B172), ou None
+        if flux is not None:
+            flux.mesure = None
         self.chat = _ChatCerveau(self)
         self.embeddings = self.mistral.embeddings
         self.nouveau_releve()
+
+    def mesure_flux(self) -> dict:
+        """Premier octet et plus long silence du dernier appel à Scaleway (B172), puis remis à zéro : un appel qui
+        n'est pas passé par le transport n'hérite pas de la mesure du précédent."""
+        m = getattr(self.flux, "mesure", None) or {}
+        if self.flux is not None:
+            self.flux.mesure = None
+        return {k: m[k] for k in ("premier_octet_s", "silence_max_s") if k in m}
 
     def nouveau_releve(self):
         from src.eval.multiversion.comptage import Releve
