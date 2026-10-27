@@ -131,12 +131,14 @@ class Alternance:
         return self.ref.disponible(valeur, SOURCE_ID, MILLESIME, RATTACHEMENT)
 
     # ── fiches des formations d'apprentissage ───────────────────────────────────────────────
-    def fiches(self, regles: list, domaines=_PAR_DEFAUT) -> list[dict]:
+    def fiches(self, regles: list, domaines=_PAR_DEFAUT, filis=_PAR_DEFAUT) -> list[dict]:
         """Fiches `parcoursup_apprentissage` des domaines du périmètre (`domaines`, par défaut ceux de la table
-        d'inclusion ; None = tous), dans l'ordre du jeu."""
-        if domaines is _PAR_DEFAUT:
+        d'inclusion ; None = tous) et de ses filières entières (`filis`, lot L1 : les BTS), dans l'ordre du jeu."""
+        if domaines is _PAR_DEFAUT or filis is _PAR_DEFAUT:
             from src.collect.inclusion import Inclusion
-            domaines = Inclusion.charger().domaines_apprentissage()
+            inc = Inclusion.charger()
+            domaines = inc.domaines_apprentissage() if domaines is _PAR_DEFAUT else domaines
+            filis = inc.filis_apprentissage() if filis is _PAR_DEFAUT else filis
         source, collecte = self.ref.source(SOURCE_ID)
         sortie = []
         for ligne in self.lignes:
@@ -146,7 +148,7 @@ class Alternance:
             intitule = " ".join(x for x in (nom, _texte(ligne.get("detail_forma"))) if x)
             classe = classer(regles, fili, ligne.get("form_lib_voe_acc"), intitule,
                              _SUFFIXE.sub("", filiere_detaillee or ""))
-            if domaines is None:
+            if domaines is None or fili in (filis or ()):
                 classe = classe or DOMAINE_HORS_TABLE
             elif not classe or classe[0] not in domaines:
                 continue

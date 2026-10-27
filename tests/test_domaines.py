@@ -203,10 +203,16 @@ def test_bloc_domaines_des_cas_de_matteo():
 def test_aucun_secondaire_ne_repete_un_principal():
     from src.api import domaines
     con = lecture(VRAIE_BASE)
-    blocs = domaines.lire(con, [r[0] for r in con.execute("SELECT id FROM formation")])
-    assert len(blocs) == 6530 and all(blocs.values())      # 3 945 + 2 585 du lot 1 éco-gestion (base 83e045a43393)
+    ids = [r[0] for r in con.execute("SELECT id FROM formation")]
+    blocs = domaines.lire(con, ids)
+    # Lot L1 (27/10) : les BTS entrés par leur groupe NSF (domaine_regle « NSF:... ») n'ont pas de bloc tant que leur
+    # ligne de bts_nsf.csv n'est pas validée (relecture groupée de Matteo) ; toute autre fiche en a un. Avant le lot :
+    # 6 530 fiches, toutes avec un bloc (base 83e045a43393).
+    par_nsf = {r[0] for r in con.execute("SELECT id FROM formation WHERE domaine_regle LIKE 'NSF:%'")}
+    assert len(blocs) == len(ids) and {i for i, b in blocs.items() if not b} <= par_nsf
     for b in blocs.values():
-        assert not {p["cle"] for p in b["principaux"]} & {s["cle"] for s in b["secondaires"]}
+        if b:
+            assert not {p["cle"] for p in b["principaux"]} & {s["cle"] for s in b["secondaires"]}
 
 
 @SANS_VUE

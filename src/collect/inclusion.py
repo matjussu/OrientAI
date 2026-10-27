@@ -12,6 +12,9 @@ Une ligne par critère, `effet` = inclure ou exclure :
   - `domaine` : le domaine de la fiche (posé par la table A à l'étape A) vaut `valeur` ;
   - `regle` : la règle de la table A qui a classé la fiche vaut `valeur`, et son domaine vaut `domaine` ;
   - `regle_filiere_prefixe` (exclure) : `regle|préfixe` de la filière détaillée ;
+  - `fili` : la filière très agrégée Parcoursup (BTS...) vaut `valeur` ; `domaine` = « nsf » : le domaine de la fiche est
+    la clé d'affichage de son groupe NSF (`nsf_bts.GroupesBTS`), et une fiche sans groupe ni clé reste dehors, comptée
+    (lot L1, ordre 2026-10-27-1200). Les lignes `domaine` et `regle` passent avant (le domaine posé par la table A gagne) ;
   - `tout` : toute fiche, sous son domaine du corpus (construction à blanc seulement, jamais dans la table servie) ;
 - étape `master` (MonMaster) :
   - `secteur_sise` : le secteur disciplinaire SISE du parcours vaut `valeur`, rangé sous `domaine` ;
@@ -31,7 +34,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 TABLE = Path(__file__).resolve().parents[2] / "data/reference/domaines/inclusion.csv"
-ETAPES = {"postbac": {"domaine", "regle", "regle_filiere_prefixe", "tout"},
+ETAPES = {"postbac": {"domaine", "regle", "regle_filiere_prefixe", "fili", "tout"},
           "master": {"secteur_sise", "secteur_mention", "tout"}}
 COLONNES = ("id", "etape", "critere", "valeur", "effet", "domaine", "affichage", "fil_licence_master", "statut",
             "decision", "note")
@@ -46,6 +49,7 @@ class Inclusion:
     exclusions_postbac: list[dict] = field(default_factory=list)
     secteurs_masters: dict[str, str] = field(default_factory=dict)
     mentions_exclues: set[tuple[str, str]] = field(default_factory=set)
+    filis_postbac: dict[str, str] = field(default_factory=dict)
     postbac_tout: bool = False
     master_tout: str | None = None
 
@@ -78,6 +82,8 @@ class Inclusion:
                     inc.domaines_postbac.add(valeur)
                 elif critere == "regle":
                     inc.regles_postbac[valeur] = l["domaine"]
+                elif critere == "fili":
+                    inc.filis_postbac[valeur] = l["domaine"]
                 elif critere == "regle_filiere_prefixe":
                     regle, prefixe = valeur.split("|", 1)
                     inc.exclusions_postbac.append({"regle": regle, "filiere_commence_par": prefixe, "motif": l["note"]})
@@ -94,7 +100,10 @@ class Inclusion:
         return inc
 
     # ── étape C
-    def postbac(self, domaine: str | None, regle: str | None) -> bool:
+    def postbac(self, domaine: str | None, regle: str | None, fili: str | None = None) -> bool:
+        return self.par_domaine_ou_regle(domaine, regle) or (fili is not None and fili in self.filis_postbac)
+
+    def par_domaine_ou_regle(self, domaine: str | None, regle: str | None) -> bool:
         return (self.postbac_tout or domaine in self.domaines_postbac
                 or (regle in self.regles_postbac and self.regles_postbac[regle] == domaine))
 
@@ -111,6 +120,10 @@ class Inclusion:
         return (secteur, mention) in self.mentions_exclues
 
     # ── étape B : domaines dont les formations d'apprentissage deviennent des fiches
+    def filis_apprentissage(self) -> frozenset[str]:
+        """Filières dont toutes les formations d'apprentissage deviennent des fiches, quel que soit leur domaine."""
+        return frozenset(self.filis_postbac)
+
     def domaines_apprentissage(self) -> frozenset[str] | None:
         """None = tous (construction à blanc)."""
         if self.postbac_tout:
@@ -122,7 +135,7 @@ class Inclusion:
         """Domaine d'inclusion -> clé d'affichage, une seule par domaine."""
         out: dict[str, str] = {}
         for l in self.lignes:
-            if l["effet"] == "inclure" and l["critere"] != "tout":
+            if l["effet"] == "inclure" and l["critere"] not in ("tout", "fili"):
                 if out.setdefault(l["domaine"], l["affichage"]) != l["affichage"]:
                     raise ValueError(f"{l['id']} : le domaine {l['domaine']!r} a deux clés d'affichage")
         return out
@@ -165,3 +178,14 @@ def affichages_sans_phrase(affichage_csv: Path, phrases: set[str]) -> set[str]:
     if not valides or not phrases:
         raise ValueError("ensemble vide : le contrôle porterait sur zéro élément")
     return valides - phrases
+
+
+def domaines_nsf_sans_inclusion(affiche_comme_csv: Path, perimetre_inclusion: dict[str, str]) -> set[str]:
+    """Lot L1 : domaines qu'une ligne `fili` en mode « nsf » peut poser (toute clé d'affichage d'une ligne NSF de
+    `affiche_comme.csv`, quel que soit son statut) et que la table `inclusion` de `src/v2/perimetre.json` ne connaît pas :
+    le code servi refuserait d'ouvrir une base qui en porte (« raison d'inclusion sans domaine d'affichage »)."""
+    with Path(affiche_comme_csv).open(encoding="utf-8") as fh:
+        cles = {l["affichage"] for l in csv.DictReader(fh, delimiter=";") if l["nomenclature"] == "nsf"}
+    if not cles or not perimetre_inclusion:
+        raise ValueError("ensemble vide : le contrôle porterait sur zéro élément")
+    return cles - set(perimetre_inclusion)

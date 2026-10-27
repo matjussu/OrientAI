@@ -15,7 +15,8 @@ from typing import get_args
 import pytest
 
 from src.collect import alternance, graphe_fil_maths
-from src.collect.inclusion import TABLE, Inclusion, affichages_sans_phrase, ecarts_avec_src_v2
+from src.collect.inclusion import (TABLE, Inclusion, affichages_sans_phrase, domaines_nsf_sans_inclusion,
+                                   ecarts_avec_src_v2)
 
 RACINE = Path(__file__).resolve().parents[1]
 
@@ -141,14 +142,17 @@ def test_fiches_apprentissage_suivent_les_domaines_donnes():
                 _ligne("1_BTS", "Management Commercial Opérationnel - en apprentissage", "2")]
     a.communes, a.ref = Communes(), Ref()
     try:
-        par_table = a.fiches(regles, frozenset({"informatique"}))
-        tous = a.fiches(regles, None)
+        par_table = a.fiches(regles, frozenset({"informatique"}), frozenset())
+        tous = a.fiches(regles, None, frozenset())
+        par_filiere = a.fiches(regles, frozenset(), frozenset({"BTS"}))   # lot L1 : la filière entière
     except (AttributeError, KeyError) as e:   # le reste de la fiche lit des colonnes que ce faux jeu n'a pas
         pytest.skip(f"faux jeu insuffisant pour construire la fiche : {e}")
     assert [f["cod_aff_form"] for f in par_table] == ["1"]
     assert [(f["cod_aff_form"], f["domaine"]) for f in tous] == [("1", "informatique"),
                                                                  ("2", alternance.DOMAINE_HORS_TABLE[0])]
-    assert a.fiches(regles, frozenset()) == []
+    assert a.fiches(regles, frozenset(), frozenset()) == []
+    assert [(f["cod_aff_form"], f["domaine"]) for f in par_filiere] == [("1", "informatique"),
+                                                                        ("2", alternance.DOMAINE_HORS_TABLE[0])]
 
 
 # Domaines d'affichage décidés par Matteo (13615-13616, 13619) et entrés dans affichage.csv au lot L0, dont la phrase de
@@ -167,3 +171,24 @@ def test_affichages_sans_phrase_rougit_sur_un_oubli(tmp_path):
     assert "droit" in affichages_sans_phrase(RACINE / "data/reference/domaines/affichage.csv", phrases - {"droit"})
     with pytest.raises(ValueError, match="zéro"):
         affichages_sans_phrase(RACINE / "data/reference/domaines/affichage.csv", set())
+
+
+def test_bts_entrent_par_filiere_et_gardent_leur_domaine_s_il_existe():
+    """Lot L1 : la ligne `fili` BTS fait entrer tout BTS ; un BTS déjà entré par son domaine (informatique) le garde."""
+    i = Inclusion.charger()
+    assert i.filis_postbac == {"BTS": "nsf"} and i.filis_apprentissage() == frozenset({"BTS"})
+    assert i.postbac("anterieur_quelconque", "anterieur", "BTS") and not i.postbac("droit", "anterieur", "Licence")
+    assert i.par_domaine_ou_regle("informatique", "I05") and not i.par_domaine_ou_regle("eco_gestion", "anterieur")
+
+
+def test_domaines_nsf_sans_inclusion_attendus_par_p1():
+    """Les domaines que les BTS posent par leur groupe NSF (clés d'affichage) sans ligne dans perimetre.json : à ajouter
+    dans la version de P1 (B180). Une base BTS n'ouvre pas avec le code v2p tant qu'ils manquent."""
+    perimetre = json.loads((RACINE / "src/v2/perimetre.json").read_text(encoding="utf-8"))["inclusion"]
+    affichage = RACINE / "data/reference/domaines/affichage.csv"
+    attendus = domaines_nsf_sans_inclusion(RACINE / "data/reference/domaines/affiche_comme.csv", perimetre)
+    with affichage.open(encoding="utf-8") as fh:
+        cles = {l["cle"] for l in __import__("csv").DictReader(fh, delimiter=";")}
+    assert attendus and attendus <= cles                      # que des clés d'affichage relues
+    assert {"eco_gestion", "sante"}.isdisjoint(attendus)      # déjà dans perimetre.json
+    assert {"ingenieur", "tourisme_hotellerie", "transport_logistique", "coiffure_esthetique", "securite"} <= attendus

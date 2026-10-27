@@ -50,13 +50,14 @@ def lire_csv(chemin: Path) -> list[dict]:
 
 class ConstructeurEtapeB1:
     def __init__(self, cout: CalculCout, alternance: Alternance, insertion: CalculInsertion, regles: list,
-                 domaines_apprentissage=_PAR_DEFAUT) -> None:
+                 domaines_apprentissage=_PAR_DEFAUT, filis_apprentissage=_PAR_DEFAUT) -> None:
         self.cout = cout
         self.alternance = alternance
         self.insertion = insertion
         self.regles = regles
         # Par défaut ceux de la table d'inclusion ; None = tous les domaines (construction à blanc).
         self.domaines_apprentissage = domaines_apprentissage
+        self.filis_apprentissage = filis_apprentissage
 
     @classmethod
     def depuis_sources(cls, inclusion: Path = TABLE_INCLUSION) -> ConstructeurEtapeB1:
@@ -76,6 +77,7 @@ class ConstructeurEtapeB1:
             ),
             regles=charger_table(),
             domaines_apprentissage=Inclusion.charger(inclusion).domaines_apprentissage(),
+            filis_apprentissage=Inclusion.charger(inclusion).filis_apprentissage(),
         )
 
     def construire(self, entree: list[dict]) -> list[dict]:
@@ -87,7 +89,7 @@ class ConstructeurEtapeB1:
                 fiche["alternance"] = self.alternance.rattacher(fiche)
                 fiche["insertion"] = self.insertion.calculer(fiche)
             sortie.append(fiche)
-        for fiche in self.alternance.fiches(self.regles, self.domaines_apprentissage):
+        for fiche in self.alternance.fiches(self.regles, self.domaines_apprentissage, self.filis_apprentissage):
             fiche["cout"] = self.cout.calculer(fiche)
             fiche["insertion"] = self.insertion.calculer(fiche)
             sortie.append(fiche)
