@@ -1,0 +1,107 @@
+{
+ "base": "data/processed/base_etape_c.sqlite",
+ "manque_total": 3912,
+ "par_filiere": {
+  "psup|Autre formation": 1397,
+  "psup_app|7_Certificat de spécialisation (dont agricole)": 624,
+  "psup_app|5_Formation professionnelle": 604,
+  "psup|Ecole d'Ingénieur": 545,
+  "psup|EFTS": 243,
+  "psup_app|4_EFTS": 207,
+  "psup_app|10_Autres": 109,
+  "psup_app|3_DEUST": 102,
+  "psup|BUT": 45,
+  "psup|Licence": 29,
+  "psup|CPGE": 5,
+  "psup_app|2_BUT": 2
+ },
+ "par_type": {
+  "psup_app|10_Autres": {
+   "BPJEPS": 69,
+   "BTS - Services": 10,
+   "Diplôme de spécialisation professionnelle": 9,
+   "DN MADE": 9,
+   "Formations  des écoles d'ingénieurs": 5,
+   "Licence - Sciences - technologies - santé": 2,
+   "Formation professionnelle": 1,
+   "LP - Droit-économie-gestion": 1,
+   "Diplôme d'Etablissement": 1,
+   "DEJEPS": 1,
+   "LP - Sciences - technologies - santé": 1
+  },
+  "psup_app|2_BUT": {
+   "BUT - Service": 2
+  },
+  "psup_app|3_DEUST": {
+   "DEUST": 102
+  },
+  "psup_app|4_EFTS": {
+   "D.E secteur social": 207
+  },
+  "psup_app|5_Formation professionnelle": {
+   "Formation professionnelle": 604
+  },
+  "psup_app|7_Certificat de spécialisation (dont agricole)": {
+   "Certificat de Spécialisation": 383,
+   "Certificat de Spécialisation Agricole": 241
+  },
+  "psup|Autre formation": {
+   "DN MADE": 320,
+   "Certificat de Spécialisation": 308,
+   "FCIL": 102,
+   "BPJEPS": 79,
+   "Mise à niveau": 59,
+   "C.M.I - Cursus Master en Ingénierie": 59,
+   "Diplôme National d'Art": 57,
+   "DEUST": 56,
+   "Sciences politiques": 46,
+   "Diplôme d'Etablissement": 45,
+   "Formations Bac + 5": 42,
+   "Diplôme d'Université": 41,
+   "Classe préparatoire aux études supérieures": 39,
+   "Formation des écoles supérieures d'art": 36,
+   "Année préparatoire": 26,
+   "CPES": 20,
+   "Formation des écoles supérieures de cuisine": 15,
+   "LP - Droit-économie-gestion": 12,
+   "Diplôme de spécialisation professionnelle": 9,
+   "LP - Sciences - technologies - santé": 9,
+   "LP -  Sciences Humaines et Sociales": 6,
+   "Formation valant grade de licence": 3,
+   "Formation professionnelle": 3,
+   "DEJEPS": 2,
+   "Formations Bac + 3": 1,
+   "Diplôme d'établissement": 1,
+   "CUPGE - Arts Lettres Langues": 1
+  },
+  "psup|BUT": {
+   "BUT - Service": 45
+  },
+  "psup|CPGE": {
+   "Classe préparatoire scientifique": 5
+  },
+  "psup|EFTS": {
+   "D.E secteur social": 243
+  },
+  "psup|Ecole d'Ingénieur": {
+   "Formations  des écoles d'ingénieurs": 545
+  },
+  "psup|Licence": {
+   "Licence - Sciences - technologies - santé": 22,
+   "Licence - Droit-économie-gestion": 6,
+   "Licence - Arts-lettres-langues": 1
+  }
+ },
+ "ingenieurs": {
+  "manquants": 545,
+  "par_niveau": {
+   "Formation d'ingénieur Bac + 5": 499,
+   "Formation Bac + 3": 46
+  },
+  "diplomes_onisep_a_l_uai": {
+   "1": 318,
+   "2+": 102,
+   "0": 125
+  }
+ }
+}
