@@ -29,6 +29,6 @@
  "passe_1": {
   "motif": "formations spécifiques du lot L4 : 2 977 fiches entrées par specifiques_nsf.csv (corpus affb89405402 : A 5a0b20469a0d à l'octet, B ajoute 1 646 fiches d'apprentissage, 0 retirée) ; types neufs T15 à T25 ; ligne 13655 des secondes mentions de L3",
   "attendu": "les 40 856 faits de la passe 0 (17590f051469) à l'identique, toutes colonnes ; 0 absent, 0 changé ; seuls des faits neufs entrent (insertion des écoles d'ingénieurs à un seul diplôme InserSup, faits des fiches neuves) ; aucune fiche déjà en base ne change de type (T-B31-PREFIXE) ni de domaine (T-*-RECOUVREMENT)",
-  "mesure_avant_geste": "à remplir"
+  "mesure_avant_geste": "base refusée par T-DERIVE seul (27/10, scratchpad l4/p1) : contre la passe 0 40856 -> 41073, neufs 217, absents 0, changés 0 ; contre L3 40812, P1 37160 et la v2p 9245 : absents 0, changés 0 ; formations 30110 -> 33087 (+2977, la liste L4) ; aucune fiche d'avant ne change de type ni de domaine (13 fiches déjà en base gardent leur type, TYPES_L4)"
  }
 }

@@ -33,7 +33,7 @@ PAR_INTITULE_DE_TYPE = {
     "Diplôme de spécialisation professionnelle": "dsp",
     "FCIL": "fcil",
 }
-_APPRENTISSAGE = re.compile(r"\s*-\s*en apprentissage\s*$", re.I)
+_APPRENTISSAGE = re.compile(r"(\s*-\s*en apprentissage)+\s*$", re.I)   # parfois en double dans le brut
 
 
 def _espaces(t: str | None) -> str:

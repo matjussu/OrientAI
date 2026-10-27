@@ -47,6 +47,9 @@ RESULTATS = RACINE / "results/donnee_etape_c"
 TABLE_DOMAINES = RACINE / "data/reference/domaines_parcoursup.csv"
 TABLE_TYPES = RACINE / "data/reference/types_etape_c.csv"
 TABLE_CHAMPS = RACINE / "data/reference/champs_etape_c.csv"
+# Lot L4 (ordre 2026-10-27-1555) : types neufs de la table des types (T15 à T25), posés sur les seules fiches entrées par le
+# lot (domaine_regle « SPEC: »).
+TYPES_L4 = frozenset({"efts", "deust", "dn_made", "dna", "ecole_art", "bpjeps", "dejeps", "fcil", "iep", "dsp"})
 
 # ── Périmètre : table `data/reference/domaines/inclusion.csv` (lot L0 de la couverture totale, ordre 2026-10-27-0900).
 # Elle reprend ligne pour ligne les anciennes constantes (DOMAINES_DIRECTS, REGLES_MATHS, REGLES_ECO, EXCLUSIONS,
@@ -568,6 +571,13 @@ class Constructeur:
         cod = f["cod_aff_form"]
         id_ = f"{espace}:{cod}"
         regle = regle_de_type(self.types, f.get("fili_code"), f.get("type_formation"), f.get("nom"))
+        if regle.type in TYPES_L4 and not (f.get("domaine_regle") or "").startswith("SPEC:"):
+            # Lot L4 : une fiche entrée par un autre lot garde son type d'avant (13 fiches de la base de la passe 0, mesure
+            # du 27/10 : FCIL de secrétariat médical, DEUST, DN MADE...). Leurs rangements sont des règles validées pour le
+            # type « autre » (regles_par_type.csv) ; leur retypage est une question de la relecture, pas un effet du lot.
+            self.l.compte(f"types_l4_non_appliques:{regle.type}")
+            regle = regle_de_type([r for r in self.types if r.type not in TYPES_L4], f.get("fili_code"),
+                                  f.get("type_formation"), f.get("nom"))
         type_ = regle.type
         if regle.motif_intitule is not None:
             # B31 : une règle sur l'intitulé ne doit typer qu'une fiche que les autres règles rangent en « autre ».

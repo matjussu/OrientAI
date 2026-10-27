@@ -35,7 +35,7 @@ from pathlib import Path
 from src.collect import domaines as table_a
 from src.collect.insertion import norme_libelle
 from src.collect.mentions_decidees import MentionsDecidees
-from src.collect.specifiques import Specifiques
+from src.collect.specifiques import Specifiques, specialite as specialite_l4
 from src.collect.nsf_bts import GroupesBTS, cle_specialite
 
 RACINE = Path(__file__).resolve().parents[2]
@@ -267,7 +267,7 @@ class Rangement:
             # Lot L4 (ordre 2026-10-27-1555) : poste écrit par la construction (« SPEC:type:nomenclature:niveau:code »),
             # statut de la ligne de specifiques_nsf.csv (type d'un bloc, sinon spécialité), comme les BTS (bts_nsf.csv).
             _, type_l4, n, niv, code = f["domaine_regle"].split(":")
-            spe = "*" if (type_l4, "*") in self.refs.specifiques.lignes else (f.get("filiere") or "")
+            spe = "*" if (type_l4, "*") in self.refs.specifiques.lignes else specialite_l4(f.get("filiere"))
             x = self.refs.specifiques.lignes.get((type_l4, spe))
             if x is None:
                 raise ValueError(f"{fid} : entrée par specifiques_nsf.csv sans ligne ({type_l4}, {spe!r})")
