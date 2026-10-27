@@ -343,7 +343,10 @@ def fabrique_mistral(outils, choix_cerveau: dict | None = None) -> Callable[[], 
     Scaleway, passé au paramètre `modele` du pipeline ; `src/v2` ne change pas. Chez Mistral : le client d'avant."""
     from mistralai.client import Mistral
 
+    import httpx
+
     from src.api import cerveau
+    from src.api.flux_scaleway import TransportFlux
     from src.eval.multiversion.comptage import ClientCompte
     from src.v2.pipeline import ECHEANCE_S, MODELE, PLAFOND_ACTIF, PLAFOND_SORTIE, SERVEUR, TIMEOUT_MS, Pipeline
 
@@ -356,8 +359,12 @@ def fabrique_mistral(outils, choix_cerveau: dict | None = None) -> Callable[[], 
     def fabriquer():
         sdk = Mistral(api_key=cle, server_url=SERVEUR, timeout_ms=TIMEOUT_MS)
         if scaleway:
+            # B172 : l'appel à Scaleway passe en flux sous le SDK, pour basculer sur un fournisseur muet.
+            flux = TransportFlux()
             client = cerveau.ClientCerveau(sdk, Mistral(api_key=cle_scaleway, server_url=cerveau.SERVEUR_SCALEWAY,
-                                                        timeout_ms=TIMEOUT_MS))
+                                                        timeout_ms=TIMEOUT_MS,
+                                                        client=httpx.Client(follow_redirects=True, transport=flux)),
+                                           flux=flux)
         else:
             client = ClientCompte(sdk)
         return client, Pipeline(client, outils=outils, prompt=prompt_version(), echeance_s=ECHEANCE_S, connaissance=True,
