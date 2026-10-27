@@ -360,7 +360,8 @@ class Pipeline:
                  horloge: Callable[[], float] = time.time, connaissance: bool = False, conversation: bool = False,
                  fil: bool = False, metiers: bool = False, sources_par_lien: bool = False, routeur_v2j: bool = False,
                  lecture_office: bool = False, date_du_jour: Callable[[], date] | None = None,
-                 compact: bool = False, plafond_sortie: int | None = None):
+                 compact: bool = False, plafond_sortie: int | None = None,
+                 effort_premier_appel: str | None = None):
         from src.rag.scope_classifier import ScopeClassifier
         from src.v2.routeur import RouteurV2j
         self.client = client
@@ -398,6 +399,11 @@ class Pipeline:
         self.prompt = prompt
         # D3 (Matteo 10808) : « none » testé au palier 0 puis sur le gate F ; None = paramètre non envoyé.
         self.reasoning_effort = reasoning_effort
+        # v2q, lot vitesse 2, piste 1 (ordre 2026-10-27-0735) : `reasoning_effort` du premier appel du tour seulement,
+        # qui cherche dans 352 tours sur 356 des bancs (docs/vitesse/lot2/RAPPORT-analyse-vitesse-2.md, section 5).
+        # Chez Scaleway, « none » rend 0 jeton de réflexion sur glm-5.3 (sonde du 26/10, B152) ; Mistral le refuse
+        # (B148) : la fabrique ne le pose que chez Scaleway. None : rien de changé.
+        self.effort_premier_appel = effort_premier_appel
         # None : comportement de l'étape 4 (timeout du client par appel, 3 essais y compris après un dépassement).
         self.echeance_s = echeance_s
         self.horloge = horloge
@@ -408,6 +414,9 @@ class Pipeline:
         kw = {"tools": self.catalogue, "tool_choice": "auto"} if outils else {}
         if self.reasoning_effort:
             kw["reasoning_effort"] = self.reasoning_effort
+        if self.effort_premier_appel and not trace["appels_modele"] and not repli:
+            kw["reasoning_effort"] = self.effort_premier_appel     # un nouvel essai de cet appel le garde (même kw)
+            trace["effort_premier_appel"] = self.effort_premier_appel
         plafond = (REPLI_SORTIE if repli else self.plafond_sortie) if self.plafond_sortie else None
         if plafond:
             kw["max_tokens"] = plafond
