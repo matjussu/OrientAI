@@ -52,12 +52,13 @@ def _base_factice(n: int) -> sqlite3.Connection:
 
 
 def test_le_controle_du_compte_sait_rougir(corpus):
-    assert cn.ecart_compte_fiche(corpus, _base_factice(3345)) is None
-    assert cn.ecart_compte_fiche(corpus, _base_factice(3408)) == "la fiche cite 3345 formations, la base en range 3408"
+    # Train P1 (13687) : la fiche cite 29 649 formations (17 domaines, base L3).
+    assert cn.ecart_compte_fiche(corpus, _base_factice(29649)) is None
+    assert cn.ecart_compte_fiche(corpus, _base_factice(29712)) == "la fiche cite 29649 formations, la base en range 29712"
 
 
 def test_une_fiche_a_deux_domaines_compte_une_fois(corpus):
-    con = _base_factice(3345)
+    con = _base_factice(29649)
     con.execute("INSERT INTO rangement_lu VALUES ('psup:0', 'principal', 'maths')")      # même fiche, second domaine
     assert cn.ecart_compte_fiche(corpus, con) is None
 

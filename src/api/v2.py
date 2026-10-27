@@ -202,10 +202,11 @@ ATTENDU_V2O = {**ATTENDU_V2L, "src_v2_sha": "0e6125b541dd"}
 # rien d'autre (docs/domaines/eco_gestion/lot1/mesures/attendus_reconstruction_13521.json).
 ATTENDU_V2P = {**ATTENDU_V2N, "src_v2_sha": "1fdc4860dbb1",
                "base_sha256": "2389eda134b9aac080a6b92d94db74934b0150017b2efe9469968c82bf6a215e"}
-# Empreintes de la v2r : prompt v8 et corpus de la v2p ; base L3 de Claudette 1 (lot L3, ordre 2026-10-27-1345,
+# Empreintes de la v2r : prompt v8 de la v2p ; corpus NEUF (fiche « Comment je fonctionne » relue en 13687 : domaines,
+# compte, Scaleway ; index recalculé le 28/10, docs/couverture/p1/mesures/index_13687.json) ; base L3 de Claudette 1 (lot L3, ordre 2026-10-27-1345,
 # canonique d85f7f1d4d0c, docs/couverture/l3/RAPPORT-L3.md : faits de P1 et de la v2p inchangés) ; code relevé sur le
 # code final du lot (docs/couverture/p1/RAPPORT-P1.md).
-ATTENDU_V2R = {**ATTENDU_V2P, "src_v2_sha": "74a5be189e19",
+ATTENDU_V2R = {**ATTENDU_V2P, "src_v2_sha": "bcfb243c8b67", "corpus_sha": "7854a6a1a048",
                "base_sha256": "53587eaf261573a97067fac14acd964d7d10761675f93ab47994908364c09e12"}
 ATTENDU = ATTENDU_V2R   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code

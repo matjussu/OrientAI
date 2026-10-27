@@ -167,3 +167,12 @@ def test_compte_de_la_fiche_sur_la_base_l3():
     from src.v2 import connaissance as cn
     with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
         assert cn.compte_base(con) == 29649
+
+
+# ── Relecture P1 (Matteo 13687) : phrase fixe sur les écoles spécifiques, à retirer en P2 (B235) ──────────────────
+def test_phrase_fixe_des_ecoles_specifiques():
+    from src.v2.perimetre import FIXE, Perimetre
+    p = Perimetre(couverts=("info", "arts"), non_couverts=(), libelles={"info": "Informatique", "arts": "Arts"})
+    assert p.phrase().endswith(FIXE["prompt"]) and FIXE["vide"] in p.phrase_vide()
+    # « pas encore toutes » : la base L3 porte déjà 256 écoles de commerce post-bac (compté le 28/10).
+    assert "pas encore toutes" in FIXE["prompt"] and "pas encore toutes" in FIXE["vide"]

@@ -21,6 +21,8 @@ from pathlib import Path
 
 REGLES = json.loads(Path(__file__).with_name("perimetre.json").read_text(encoding="utf-8"))
 EMPLACEMENT = "{{PERIMETRE}}"
+# Relecture P1 (Matteo 13687) : phrase fixe sur les écoles spécifiques, ajoutée aux deux phrases ; à retirer en P2 (B235).
+FIXE = {k: v for k, v in REGLES.get("fixe_p1", {}).items() if not k.startswith("_")}
 # La phrase de la v7.1 (prompt l. 59, PERIMETRE_VIDE de la v2l), rendue par le levier `perimetre_fige`.
 FIGEE = "Tes sources couvrent en détail les maths, l'informatique, le numérique et la santé."
 
@@ -137,15 +139,16 @@ class Perimetre:
                     "que par des formations rattachées à ceux-là"
                     + (f", par exemple {exemples}" if exemples else "")
                     + ". Pour ces autres domaines, ce n'est jamais la liste complète.")
-        return txt
+        return f"{txt} {FIXE['prompt']}" if FIXE else txt
 
     def phrase_vide(self) -> str:
         """`PERIMETRE_VIDE` de la v2n : la phrase d'une recherche qui ne rend rien."""
         couverts = ("l'informatique, le numérique, la santé et les maths" if _sabotage() == "perimetre_fige"
                     else _liste([REGLES["phrase"][k] for k in self.couverts]))
+        fixe = f" {FIXE['vide']}" if FIXE else ""
         return (f"0 dans la base ne veut pas dire 0 en réalité : la base couvre en détail {couverts}, et l'apprentissage "
-                "seulement en partie. Élargis ou reformule la recherche ; sinon dis « je n'en trouve pas dans ma base », "
-                "jamais « il n'en existe pas ».")
+                f"seulement en partie.{fixe} Élargis ou reformule la recherche ; sinon dis « je n'en trouve pas dans ma "
+                "base », jamais « il n'en existe pas ».")
 
     def nommes(self, texte: str | None) -> list[str]:
         """Domaines non couverts dont la demande écrit le libellé relu en entier (« droit », « sport »)."""

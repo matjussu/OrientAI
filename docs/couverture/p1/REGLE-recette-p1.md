@@ -133,8 +133,8 @@ Coûts mesurés chez Mistral au banc v2p du 26/10 (facturés, cache compté) : �
 Les estimations [E] des questions neuves reposent sur le coût par tour du vertical (+20 %, supposé) ; celles des trois
 bancs anciens sur leur coût du 26/10 (la base plus grande n'est pas supposée changer leur coût : ils touchent les
 domaines d'avant, faits inchangés). Le juge tourne sur abonnement : 0 USD. Réserve de garde 0,42 USD par conversation
-(13521). Si un plafond arrête un banc : non concluant sur ce banc, rien de rejoué sans go. Disque : C: au-dessus de 10 Go
-pendant la génération.
+(13521). Si un plafond arrête un banc : non concluant sur ce banc, rien de rejoué sans go. Disque : C: au-dessus de 15 Go
+pendant la génération (seuil de Jarvis, 13687 ; arrêt en dessous).
 
 ## 9. Déroulé
 

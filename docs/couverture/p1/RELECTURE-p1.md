@@ -1,5 +1,23 @@
 # Relecture groupée de la version P1 (v2r) : une séance (27/10/2026)
 
+> **Validée par Matteo le 28/10 (13687, « go reco recette et P1 »), avec les recommandations de Jarvis, recopiées :**
+> 1. Les 5 phrases de domaine : telles quelles.
+> 2. « En détail » : une phrase fixe ajoutée au prompt et à la phrase d'une recherche vide, à retirer en P2 (B235) :
+>    « Les écoles spécifiques (art, architecture, et d'autres écoles post-bac) ne sont pas encore toutes dans tes
+>    sources. » Écart à la formulation proposée par Jarvis (« commerce post-bac ») : la base L3 porte déjà 256 écoles de
+>    commerce post-bac (type « autre », compté le 28/10), d'où « d'autres écoles post-bac » et « pas encore toutes ».
+> 3. Les 37 sigles BTS et BUT : validés ; STAPS gardé ; sigles à deux lectures inchangés.
+> 4. Plafond du test `metiers` « licence Mathématiques » : 5 500 (B232).
+> 5. Fiche 01, 02 et 05 : brouillons de la section 5, plus, en 05, ce que dit la doc officielle de Scaleway (page
+>    « Understand the Generative APIs Privacy Policy », validation du 03/10/2025, dépôt officiel
+>    https://raw.githubusercontent.com/scaleway/docs-content/main/pages/generative-apis/reference-content/data-privacy.mdx,
+>    copie lue le 27/10) : « By default we apply a Zero Data Retention Policy » ; « Your data is not used for training,
+>    retraining, or improving the base models » ; en cas d'erreur 500 ou d'abus, le contenu des requêtes peut être
+>    gardé « for up to two weeks ». La doc ne dit pas « ne conserve pas » sans réserve : la phrase écrite le dit avec sa
+>    réserve. Texte recopié par `recopier_fiche_13687.py`.
+> 6. Dépenses autorisées : index (0,05 USD au plus ; dépensé 0,0084 USD, `mesures/index_13687.json`), puis recette
+>    selon `REGLE-recette-p1.md`, plafond total 20,20 USD.
+
 Ordre 2026-10-27-1915 (Jarvis). À relire par Matteo avant la recette ; réponses recopiées avec leur numéro. Tout ce qui
 suit est déjà branché dans `src/v2` sous forme de brouillon, et peut changer sans toucher au reste : chaque ligne est une
 donnée (`src/v2/perimetre.json`, `src/v2/sigles.json`).
