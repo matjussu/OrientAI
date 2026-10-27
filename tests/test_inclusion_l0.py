@@ -15,7 +15,7 @@ from typing import get_args
 import pytest
 
 from src.collect import alternance, graphe_fil_maths
-from src.collect.inclusion import TABLE, Inclusion, ecarts_avec_src_v2
+from src.collect.inclusion import TABLE, Inclusion, affichages_sans_phrase, ecarts_avec_src_v2
 
 RACINE = Path(__file__).resolve().parents[1]
 
@@ -149,3 +149,21 @@ def test_fiches_apprentissage_suivent_les_domaines_donnes():
     assert [(f["cod_aff_form"], f["domaine"]) for f in tous] == [("1", "informatique"),
                                                                  ("2", alternance.DOMAINE_HORS_TABLE[0])]
     assert a.fiches(regles, frozenset()) == []
+
+
+# Domaines d'affichage décidés par Matteo (13615-13616, 13619) et entrés dans affichage.csv au lot L0, dont la phrase de
+# périmètre vit dans src/v2/perimetre.json, laissé intact par L0 : elle part avec la version du train P1 (BACKLOG B180).
+# Une base qui porte ces clés n'ouvre pas avec le code v2p (mesuré le 27/10 : « libellé d'affichage sans forme de phrase »).
+EN_ATTENTE_P1 = {"tourisme_hotellerie", "transport_logistique", "coiffure_esthetique", "securite"}
+
+
+def test_affichages_sans_phrase_exactement_ceux_attendus_par_p1():
+    phrases = set(json.loads((RACINE / "src/v2/perimetre.json").read_text(encoding="utf-8"))["phrase"])
+    assert affichages_sans_phrase(RACINE / "data/reference/domaines/affichage.csv", phrases) == EN_ATTENTE_P1
+
+
+def test_affichages_sans_phrase_rougit_sur_un_oubli(tmp_path):
+    phrases = set(json.loads((RACINE / "src/v2/perimetre.json").read_text(encoding="utf-8"))["phrase"])
+    assert "droit" in affichages_sans_phrase(RACINE / "data/reference/domaines/affichage.csv", phrases - {"droit"})
+    with pytest.raises(ValueError, match="zéro"):
+        affichages_sans_phrase(RACINE / "data/reference/domaines/affichage.csv", set())

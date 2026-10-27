@@ -155,3 +155,13 @@ def ecarts_avec_src_v2(inclusion: Inclusion, perimetre_inclusion: dict[str, str]
     ecarts += [f"type {t!r} : posé par la construction, ni filtrable ni exclu nommément dans src/v2/outils.py"
                for t in sorted(types_table - types_filtrables - types_exclus)]
     return ecarts
+
+
+def affichages_sans_phrase(affichage_csv: Path, phrases: set[str]) -> set[str]:
+    """Clés d'affichage validées (`affichage.csv`) sans forme de phrase dans `src/v2/perimetre.json` : le code servi
+    refuserait d'ouvrir une base qui les porte (`src/v2/perimetre.py`, `Perimetre.depuis_base`). Liste vide refusée."""
+    with Path(affichage_csv).open(encoding="utf-8") as fh:
+        valides = {l["cle"] for l in csv.DictReader(fh, delimiter=";") if l["statut"] == "valide"}
+    if not valides or not phrases:
+        raise ValueError("ensemble vide : le contrôle porterait sur zéro élément")
+    return valides - phrases
