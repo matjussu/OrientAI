@@ -90,7 +90,7 @@ Joués un fichier à la fois, hors ligne, `--basetemp` dans le scratchpad, vidé
 touchent `src/v2`, la base ou les versions (liste dans la série du 27/10) : tous verts sur le code final, sauf les 5
 rouges de B239 (ci-dessous). Non joués : `test_domaines` et `test_socle_debouches` (construction de bases, 6,5 et 7 Go de
 basetemp, côté données ; Claudette 1 jouait `test_domaines` au même moment) et `test_etape_c` (idem). CI de la PR #296 :
-verte (job `pytest deterministe`, 4 283 réussis au premier passage rouge, puis vert après les vecteurs SSE et la taille du
+verte (job `pytest deterministe` : 4 276 réussis et 7 rouges au premier passage, vert après les vecteurs SSE et la taille du
 catalogue).
 
 Témoins de rendu choisis sur la v2p, re-tirés de la base L3 :
