@@ -205,7 +205,7 @@ ATTENDU_V2P = {**ATTENDU_V2N, "src_v2_sha": "1fdc4860dbb1",
 # Empreintes de la v2r : prompt v8 et corpus de la v2p ; base L3 de Claudette 1 (lot L3, ordre 2026-10-27-1345,
 # canonique d85f7f1d4d0c, docs/couverture/l3/RAPPORT-L3.md : faits de P1 et de la v2p inchangés) ; code relevé sur le
 # code final du lot (docs/couverture/p1/RAPPORT-P1.md).
-ATTENDU_V2R = {**ATTENDU_V2P, "src_v2_sha": "6ff82d9b93f0",
+ATTENDU_V2R = {**ATTENDU_V2P, "src_v2_sha": "74a5be189e19",
                "base_sha256": "53587eaf261573a97067fac14acd964d7d10761675f93ab47994908364c09e12"}
 ATTENDU = ATTENDU_V2R   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code

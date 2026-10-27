@@ -143,3 +143,27 @@ def test_perimetre_s_ouvre_vite():
         t0 = time.perf_counter()
         Perimetre.depuis_base(con)
         assert time.perf_counter() - t0 < 20
+
+
+# ── B239 : le compte de la fiche « Comment je fonctionne » sur les 17 domaines ──────────────────────────────────
+def test_compte_de_la_fiche_sur_les_dix_sept_domaines(monkeypatch):
+    """Go de Jarvis du 27/10 : fiches distinctes rangées en principal dans les 17 domaines. Témoin : une fiche d'un
+    domaine neuf compte ; avec les trois domaines d'avant (levier par injection), elle ne comptait pas."""
+    from src.v2 import connaissance as cn
+    assert len(cn.DOMAINES_FICHE) == 17 and {"tourisme_hotellerie", "maths", "info", "sante"} <= set(cn.DOMAINES_FICHE)
+    con = sqlite3.connect(":memory:")
+    con.execute("CREATE TABLE rangement_lu (id, role, cle)")
+    con.executemany("INSERT INTO rangement_lu VALUES (?, 'principal', ?)",
+                    [("psup:1", "info"), ("psup:1", "maths"), ("psup:2", "tourisme_hotellerie"), ("psup:3", "droit")])
+    con.execute("INSERT INTO rangement_lu VALUES ('psup:4', 'secondaire', 'sante')")
+    assert cn.compte_base(con) == 3
+    monkeypatch.setattr(cn, "DOMAINES_FICHE", ("maths", "info", "sante"))
+    assert cn.compte_base(con) == 1
+
+
+@SANS_BASE_P1
+def test_compte_de_la_fiche_sur_la_base_l3():
+    """Mesure du 27/10 sur la base L3 : 29 649 (4 002 dans les trois domaines d'avant)."""
+    from src.v2 import connaissance as cn
+    with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
+        assert cn.compte_base(con) == 29649
