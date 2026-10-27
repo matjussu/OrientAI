@@ -47,9 +47,10 @@ def test_la_table_reprend_les_anciennes_constantes():
     assert [(e["regle"], e["filiere_commence_par"]) for e in i.exclusions_postbac] == [
         ("M01", "Ecole normale supérieure Paris Saclay")]
     assert set(i.domaines_apprentissage()) == AVANT_DOMAINES_DEMO
-    assert set(graphe_fil_maths.CLES_VUE_PERIMETRE) == AVANT_CLES_FIL
-    assert set(graphe_fil_maths.CLES_PERIMETRE) == {f"dom:aff:{c}" for c in AVANT_CLES_FIL}
-    assert not i.postbac_tout and i.master_tout is None
+    # Lot L2 : la ligne « sise » des masters élargit le fil à toutes les clés d'affichage SISE ; celles d'avant restent.
+    assert AVANT_CLES_FIL <= set(graphe_fil_maths.CLES_VUE_PERIMETRE)
+    assert {f"dom:aff:{c}" for c in AVANT_CLES_FIL} <= set(graphe_fil_maths.CLES_PERIMETRE)
+    assert not i.postbac_tout and i.master_tout is None and i.master_sise
 
 
 def test_selection_comme_avant():
@@ -61,7 +62,7 @@ def test_selection_comme_avant():
     assert not i.postbac("droit", "anterieur")
     assert i.exclusion("M01", "Ecole normale supérieure Paris Saclay - arts") is not None
     assert i.exclusion("M02", "Ecole normale supérieure Paris Saclay - arts") is None
-    assert i.domaine_master("Sciences de gestion") == "eco_gestion" and i.domaine_master("Droit privé") is None
+    assert i.domaine_master("Sciences de gestion") == "eco_gestion" and i.domaine_master("Droit privé") == "sise"
 
 
 def _src_v2() -> tuple[dict, set, set, set]:

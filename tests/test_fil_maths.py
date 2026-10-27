@@ -118,7 +118,10 @@ def test_insertion_des_masters_rendue_par_ses_seuls_liens_valides():
     par = {qui: {r[0] for r in con.execute("SELECT de FROM lien WHERE regle_id = 'paysage_mention_master' AND statut = "
                                            "'valide' AND relu_par = ?", (qui,))}
            for qui in ("Matteo (11360)", "Matteo (11784)", "Matteo (13521)")}
-    assert len(par["Matteo (11360)"]) == 172 and len(par["Matteo (11784)"]) == 281
+    # Lot L2 (27/10) : 93 masters neufs rangés « Maths » par leur secteur SISE (pluridisciplinaire sciences fondamentales)
+    # entrent dans le périmètre maths et lisent la relecture 11360 de ce périmètre : 172 + 93 = 265. Point soumis à Matteo
+    # dans la relecture groupée du lot (la décision visait le périmètre, ces masters n'y étaient pas encore).
+    assert len(par["Matteo (11360)"]) == 265 and len(par["Matteo (11784)"]) == 281
     # Éco-gestion (13521, 26/10) : 1 111 masters, mesurés sur la base 2389eda134b9 reconstruite avec la décision (1 829 liens).
     assert len(par["Matteo (13521)"]) == 1111, len(par["Matteo (13521)"])
     rattaches = par["Matteo (11360)"] | par["Matteo (11784)"] | par["Matteo (13521)"]

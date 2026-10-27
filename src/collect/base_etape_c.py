@@ -240,6 +240,10 @@ class Constructeur:
         self.sabotage = sabotage
         self.inclusion = inclusion or Inclusion.charger()
         self.groupes_bts = None   # lot L1 : chargés à la première fiche entrée par sa filière
+        # Lot L2 : (niveau SISE, code) -> clé d'affichage, toutes lignes SISE de affiche_comme.csv (quel que soit le statut).
+        self.affichage_sise = {(r["niveau"], r["code"]): r["affichage"]
+                               for r in lire_csv(RACINE / "data/reference/domaines/affiche_comme.csv")
+                               if r["nomenclature"] == "sise"}
         self.types = charger_types(sabotage=sabotage)
         self.types_sans_intitule = [r for r in charger_types() if r.motif_intitule is None]
         self.champs = charger_champs()
@@ -805,6 +809,15 @@ class Constructeur:
             if self.inclusion.master_exclu(m.get("secteur_disci_lib"), m.get("mention")):
                 self.l.compte(f"masters_exclus:{m.get('mention')}")
                 continue
+            if dom == "sise":
+                # Lot L2 (ordre 2026-10-27-1310) : clé d'affichage du secteur SISE, sinon de la discipline.
+                cle = self.affichage_sise.get(("sect", m.get("secteur_disci"))) or \
+                    self.affichage_sise.get(("disc", m.get("discipline")))
+                if cle is None:
+                    self.l.compte("masters_exclus:sans_affichage_sise")
+                    continue
+                dom = cle
+                self.l.compte(f"masters_par_sise:{dom}")
             id_ = f"mm:{m['ifc']}"
             self.l.formation.append({
                 "id": id_, "espace": "mm", "identifiant_source": m["ifc"],

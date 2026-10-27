@@ -17,7 +17,9 @@ Une ligne par critère, `effet` = inclure ou exclure :
     (lot L1, ordre 2026-10-27-1200). Les lignes `domaine` et `regle` passent avant (le domaine posé par la table A gagne) ;
   - `tout` : toute fiche, sous son domaine du corpus (construction à blanc seulement, jamais dans la table servie) ;
 - étape `master` (MonMaster) :
-  - `secteur_sise` : le secteur disciplinaire SISE du parcours vaut `valeur`, rangé sous `domaine` ;
+  - `secteur_sise` : le secteur disciplinaire SISE du parcours vaut `valeur`, rangé sous `domaine` ; `valeur` « * » et
+    `domaine` « sise » (lot L2, ordre 2026-10-27-1310) : tout parcours, au domaine de la clé d'affichage de son secteur
+    SISE, sinon de sa discipline (`affiche_comme.csv`) ; les lignes de secteur nommé passent avant ;
   - `secteur_mention` (exclure) : `secteur|mention` ;
   - `tout` : tout parcours, sous `domaine` (construction à blanc seulement).
 `affichage` : la clé d'affichage du domaine (`affichage.csv`), que `src/v2/perimetre.json` doit reprendre à l'identique
@@ -52,6 +54,7 @@ class Inclusion:
     filis_postbac: dict[str, str] = field(default_factory=dict)
     postbac_tout: bool = False
     master_tout: str | None = None
+    master_sise: bool = False
 
     @classmethod
     def charger(cls, chemin: Path = TABLE) -> "Inclusion":
@@ -90,7 +93,11 @@ class Inclusion:
                 else:
                     inc.postbac_tout = True
             else:
-                if critere == "secteur_sise":
+                if critere == "secteur_sise" and valeur == "*":
+                    if l["domaine"] != "sise":
+                        raise ValueError(f"{l['id']} : secteur « * » exige le domaine « sise »")
+                    inc.master_sise = True
+                elif critere == "secteur_sise":
                     inc.secteurs_masters[valeur] = l["domaine"]
                 elif critere == "secteur_mention":
                     secteur, mention = valeur.split("|", 1)
@@ -114,7 +121,8 @@ class Inclusion:
         return None
 
     def domaine_master(self, secteur: str | None) -> str | None:
-        return self.secteurs_masters.get(secteur) or self.master_tout
+        """Domaine d'un parcours, ou « sise » (le constructeur le remplace par la clé d'affichage SISE), ou None."""
+        return self.secteurs_masters.get(secteur) or ("sise" if self.master_sise else self.master_tout)
 
     def master_exclu(self, secteur: str | None, mention: str | None) -> bool:
         return (secteur, mention) in self.mentions_exclues
@@ -135,16 +143,23 @@ class Inclusion:
         """Domaine d'inclusion -> clé d'affichage, une seule par domaine."""
         out: dict[str, str] = {}
         for l in self.lignes:
-            if l["effet"] == "inclure" and l["critere"] not in ("tout", "fili"):
+            if l["effet"] == "inclure" and l["critere"] not in ("tout", "fili") and l["valeur"] != "*":
                 if out.setdefault(l["domaine"], l["affichage"]) != l["affichage"]:
                     raise ValueError(f"{l['id']} : le domaine {l['domaine']!r} a deux clés d'affichage")
         return out
 
     def cles_fil(self) -> tuple[str, ...]:
-        """Clés d'affichage du périmètre du fil licence-master, dans l'ordre de la table."""
+        """Clés d'affichage du périmètre du fil licence-master, dans l'ordre de la table. Une ligne « sise » y met toutes
+        les clés d'affichage des lignes SISE de `affiche_comme.csv` (lot L2)."""
         cles: list[str] = []
         for l in self.lignes:
-            if l["effet"] == "inclure" and l["fil_licence_master"] == "oui" and l["affichage"] not in cles:
+            if l["effet"] != "inclure" or l["fil_licence_master"] != "oui":
+                continue
+            if l["affichage"] == "sise":
+                with (TABLE.parent / "affiche_comme.csv").open(encoding="utf-8") as fh:
+                    sise = [r["affichage"] for r in csv.DictReader(fh, delimiter=";") if r["nomenclature"] == "sise"]
+                cles += [c for c in dict.fromkeys(sise) if c not in cles]
+            elif l["affichage"] not in cles:
                 cles.append(l["affichage"])
         return tuple(cles)
 
@@ -181,11 +196,12 @@ def affichages_sans_phrase(affichage_csv: Path, phrases: set[str]) -> set[str]:
 
 
 def domaines_nsf_sans_inclusion(affiche_comme_csv: Path, perimetre_inclusion: dict[str, str]) -> set[str]:
-    """Lot L1 : domaines qu'une ligne `fili` en mode « nsf » peut poser (toute clé d'affichage d'une ligne NSF de
-    `affiche_comme.csv`, quel que soit son statut) et que la table `inclusion` de `src/v2/perimetre.json` ne connaît pas :
+    """Lots L1 et L2 : domaines qu'une ligne `fili` « nsf » ou une ligne de masters « sise » peut poser (toute clé
+    d'affichage d'une ligne NSF ou SISE de `affiche_comme.csv`, quel que soit son statut) et que la table `inclusion`
+    de `src/v2/perimetre.json` ne connaît pas :
     le code servi refuserait d'ouvrir une base qui en porte (« raison d'inclusion sans domaine d'affichage »)."""
     with Path(affiche_comme_csv).open(encoding="utf-8") as fh:
-        cles = {l["affichage"] for l in csv.DictReader(fh, delimiter=";") if l["nomenclature"] == "nsf"}
+        cles = {l["affichage"] for l in csv.DictReader(fh, delimiter=";") if l["nomenclature"] in ("nsf", "sise")}
     if not cles or not perimetre_inclusion:
         raise ValueError("ensemble vide : le contrôle porterait sur zéro élément")
     return cles - set(perimetre_inclusion)
