@@ -39,8 +39,12 @@ def cas_standard(t: dict) -> list[dict]:
     """Les quatre formulations de METHODE.md (règle 1), et leurs variantes d'outil, pour un type."""
     vise, nom, sigle = t["categorie"], t["nom"], t.get("sigle")
     filtre = {"types": t["filtre_types"]} if t.get("filtre_types") else {}
-    c = [{"formulation": "nom complet", "outil": "chercher_formations",
-          "arguments": {**filtre, "intitule_contient": t.get("intitule_contient", nom)}, "vise": vise},
+    # Lot L2 : un master se cherche par `chercher_masters` et sa mention (`"masters": true` dans la spécification).
+    recherche = ({"formulation": "nom complet", "outil": "chercher_masters",
+                  "arguments": {"mention_contient": t.get("intitule_contient", nom)}, "vise": vise} if t.get("masters") else
+                 {"formulation": "nom complet", "outil": "chercher_formations",
+                  "arguments": {**filtre, "intitule_contient": t.get("intitule_contient", nom)}, "vise": vise})
+    c = [recherche,
          {"formulation": "nom complet", "outil": "trouver_formation", "arguments": {"texte": nom}, "vise": vise}]
     if sigle:
         c.append({"formulation": "sigle", "outil": "trouver_formation", "arguments": {"texte": sigle}, "vise": vise})
