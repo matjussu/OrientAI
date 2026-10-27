@@ -31,15 +31,20 @@ TABLE_LOTS = REFERENCES / "controles_lots.csv"
 EXPOSES = ("exact_code", "valide")
 SABOTAGES = {
     "bts_mauvais_domaine": "T-BTS-PERIMETRE : un BTS d'éco-gestion (groupe NSF 31x) rangé en sciences de l'ingénieur",
+    "mm_mauvais_domaine": "T-MM-PERIMETRE : un master de droit (secteur SISE) rangé en sciences humaines",
 }
 
 
 def saboter(con: sqlite3.Connection, nom: str) -> None:
-    if nom != "bts_mauvais_domaine":
+    if nom == "bts_mauvais_domaine":
+        fid = con.execute("SELECT id FROM formation WHERE domaine_regle LIKE 'NSF:31%' AND domaine = 'eco_gestion' "
+                          "ORDER BY id").fetchone()[0]
+        con.execute("UPDATE formation SET domaine = 'ingenieur' WHERE id = ?", (fid,))
+    elif nom == "mm_mauvais_domaine":
+        fid = con.execute("SELECT id FROM formation WHERE espace = 'mm' AND domaine = 'droit' ORDER BY id").fetchone()[0]
+        con.execute("UPDATE formation SET domaine = 'sciences_humaines' WHERE id = ?", (fid,))
+    else:
         raise ValueError(f"sabotage {nom!r} inconnu")
-    fid = con.execute("SELECT id FROM formation WHERE domaine_regle LIKE 'NSF:31%' AND domaine = 'eco_gestion' "
-                      "ORDER BY id").fetchone()[0]
-    con.execute("UPDATE formation SET domaine = 'ingenieur' WHERE id = ?", (fid,))
     con.commit()
 
 
@@ -60,6 +65,9 @@ class ControlesDomaine:
     # « admis » : aucun lien métier exposé n'est pas une faute, parce que les métiers du lot attendent leur relecture
     # (colonne `metier_vide` du registre, avec sa raison) ; par défaut, zéro lien exposé est une faute.
     metier_vide: str = "faute"
+    # Lot « * » : condition SQL sur `formation f` des fiches qui doivent toutes être dans la liste (BTS : entrées par
+    # groupe NSF ; masters : tout l'espace mm). Colonne `selection` du registre.
+    selection: str = "f.domaine_regle LIKE 'NSF:%'"
 
     def lignes_attendues(self) -> dict[str, dict]:
         out: dict[str, dict] = {}
@@ -79,12 +87,12 @@ class ControlesDomaine:
         en_base = {r[0] for r in q("SELECT id FROM formation")}
         if self.domaine == "*":
             domaine_base = dict(q("SELECT id, domaine FROM formation"))
-            par_nsf = {r[0] for r in q("SELECT id FROM formation WHERE domaine_regle LIKE 'NSF:%'")}
+            par_nsf = {r[0] for r in q(f"SELECT f.id FROM formation f WHERE {self.selection}")}
             fautes: dict[str, list] = {f"{t}-PERIMETRE": (
                 [(i, "attendue, absente de la base") for i in sorted(attendus - en_base)]
                 + [(i, f"domaine {domaine_base[i]!r}, attendu {lignes[i]['domaine']!r}") for i in sorted(attendus & en_base)
                    if domaine_base[i] != lignes[i]["domaine"]]
-                + [(i, "entrée par groupe NSF, hors de la liste attendue") for i in sorted(par_nsf - attendus)])[:5]}
+                + [(i, "fiche du lot hors de la liste attendue") for i in sorted(par_nsf - attendus)])[:5]}
         else:
             du_domaine = {r[0] for r in q("SELECT id FROM formation WHERE domaine = ?", self.domaine)}
             fautes = {
@@ -109,7 +117,9 @@ class ControlesDomaine:
             valides = sorted(i for i, x in lignes.items() if x.get("statut_affichage") == "valide" and i in en_base)
             affiches = {(r[0], r[1]) for r in q(f"""{AFFICHE} SELECT l.de, a.aff FROM lien l JOIN affiche a ON a.poste = l.vers
                 WHERE l.nature = 'rangee_dans' AND l.role = 'principal' AND l.statut <> 'rejete'""")}
-            sans = [(i,) for i in valides if (i, f"dom:aff:{lignes[i]['domaine']}") not in affiches]
+            # Colonne `affichage` de la liste quand le domaine n'est pas une clé d'affichage (informatique -> info).
+            sans = [(i,) for i in valides
+                    if (i, f"dom:aff:{lignes[i].get('affichage') or lignes[i]['domaine']}") not in affiches]
         else:
             sans = q(f"""{AFFICHE} SELECT f.id FROM formation f WHERE f.domaine = ? AND NOT EXISTS (
                 SELECT 1 FROM lien l JOIN affiche a ON a.poste = l.vers WHERE l.de = f.id AND l.nature = 'rangee_dans'
@@ -118,7 +128,7 @@ class ControlesDomaine:
         fautes[f"{t}-AFFICHAGE"] = sans[:5]
         from src.collect import graphe_metiers
         refs = graphe_metiers.ReferencesMetiers.charger()
-        condition = ("f.domaine_regle LIKE 'NSF:%'", ()) if self.domaine == "*" else ("f.domaine = ?", (self.domaine,))
+        condition = (self.selection, ()) if self.domaine == "*" else ("f.domaine = ?", (self.domaine,))
         exposes = q(f"""SELECT DISTINCT l.de, l.vers FROM lien l WHERE l.nature = 'accessible_avec'
             AND l.statut IN ({', '.join(repr(s) for s in EXPOSES)}) AND l.de LIKE 'dn:%' AND EXISTS (
                 SELECT 1 FROM lien r JOIN formation f ON f.id = r.de WHERE r.vers = l.de AND r.nature = 'releve_de'
@@ -140,7 +150,8 @@ class ControlesDomaine:
 
 def lots(chemin: Path = TABLE_LOTS) -> list[ControlesDomaine]:
     out = [ControlesDomaine(r["code"], r["domaine"], r["affichage"], r["perimetre"], r["avant"], r["changements"],
-                            metier_vide=r.get("metier_vide") or "faute")
+                            metier_vide=r.get("metier_vide") or "faute",
+                            selection=r.get("selection") or "f.domaine_regle LIKE 'NSF:%'")
            for r in _lire(chemin)]
     if len({c.code for c in out}) != len(out):
         raise ValueError(f"{chemin.name} : code de lot en double")
