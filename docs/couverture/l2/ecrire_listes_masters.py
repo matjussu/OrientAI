@@ -33,10 +33,12 @@ def main(base_avant: str) -> int:
         (DOM / "affiche_comme.csv").open(encoding="utf-8"), delimiter=";") if r["nomenclature"] == "sise"}
     lignes = []
     for m in json.loads((RACINE / "data/raw/monmaster_2025.json").read_text(encoding="utf-8")):
-        dom = inc.domaine_master(m.get("secteur_disci_lib"))
+        dom = inc.domaine_master(m.get("secteur_disci_lib"), m.get("mention"))
         if dom is None or inc.master_exclu(m.get("secteur_disci_lib"), m.get("mention")):
             continue
         a = aff.get(("sect", m["secteur_disci"])) or aff.get(("disc", m["discipline"]))
+        if (m.get("secteur_disci_lib"), m.get("mention")) in inc.mentions_incluses:
+            a = (dom, "valide")                           # relectures 13645 : ligne de mention de inclusion.csv, relue
         if dom == "sise":
             if a is None:
                 continue

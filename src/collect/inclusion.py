@@ -20,7 +20,8 @@ Une ligne par critère, `effet` = inclure ou exclure :
   - `secteur_sise` : le secteur disciplinaire SISE du parcours vaut `valeur`, rangé sous `domaine` ; `valeur` « * » et
     `domaine` « sise » (lot L2, ordre 2026-10-27-1310) : tout parcours, au domaine de la clé d'affichage de son secteur
     SISE, sinon de sa discipline (`affiche_comme.csv`) ; les lignes de secteur nommé passent avant ;
-  - `secteur_mention` (exclure) : `secteur|mention` ;
+  - `secteur_mention` : `secteur|mention` ; exclure, ou inclure sous `domaine` (relectures 13645 : MEEF en « Enseignement
+    et éducation », AEI en droit), avant toute ligne de secteur ;
   - `tout` : tout parcours, sous `domaine` (construction à blanc seulement).
 `affichage` : la clé d'affichage du domaine (`affichage.csv`), que `src/v2/perimetre.json` doit reprendre à l'identique
 (test de cohérence) ; `fil_licence_master` : le domaine entre dans le périmètre du fil licence-master
@@ -51,6 +52,7 @@ class Inclusion:
     exclusions_postbac: list[dict] = field(default_factory=list)
     secteurs_masters: dict[str, str] = field(default_factory=dict)
     mentions_exclues: set[tuple[str, str]] = field(default_factory=set)
+    mentions_incluses: dict[tuple[str, str], str] = field(default_factory=dict)
     filis_postbac: dict[str, str] = field(default_factory=dict)
     postbac_tout: bool = False
     master_tout: str | None = None
@@ -101,7 +103,10 @@ class Inclusion:
                     inc.secteurs_masters[valeur] = l["domaine"]
                 elif critere == "secteur_mention":
                     secteur, mention = valeur.split("|", 1)
-                    inc.mentions_exclues.add((secteur, mention))
+                    if effet == "exclure":
+                        inc.mentions_exclues.add((secteur, mention))
+                    else:
+                        inc.mentions_incluses[(secteur, mention)] = l["domaine"]
                 else:
                     inc.master_tout = l["domaine"]
         return inc
@@ -120,9 +125,11 @@ class Inclusion:
                 return e
         return None
 
-    def domaine_master(self, secteur: str | None) -> str | None:
-        """Domaine d'un parcours, ou « sise » (le constructeur le remplace par la clé d'affichage SISE), ou None."""
-        return self.secteurs_masters.get(secteur) or ("sise" if self.master_sise else self.master_tout)
+    def domaine_master(self, secteur: str | None, mention: str | None = None) -> str | None:
+        """Domaine d'un parcours, ou « sise » (le constructeur le remplace par la clé d'affichage SISE), ou None. Une
+        ligne de mention passe avant les lignes de secteur."""
+        return (self.mentions_incluses.get((secteur, mention)) or self.secteurs_masters.get(secteur)
+                or ("sise" if self.master_sise else self.master_tout))
 
     def master_exclu(self, secteur: str | None, mention: str | None) -> bool:
         return (secteur, mention) in self.mentions_exclues

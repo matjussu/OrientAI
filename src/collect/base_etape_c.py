@@ -803,7 +803,7 @@ class Constructeur:
     # ── masters (brut MonMaster 2025 verrouillé)
     def masters(self) -> None:
         for m in self.masters_bruts:
-            dom = self.inclusion.domaine_master(m.get("secteur_disci_lib"))
+            dom = self.inclusion.domaine_master(m.get("secteur_disci_lib"), m.get("mention"))
             if dom is None:
                 continue
             if self.inclusion.master_exclu(m.get("secteur_disci_lib"), m.get("mention")):
