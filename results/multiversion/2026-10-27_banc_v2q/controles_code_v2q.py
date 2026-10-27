@@ -239,10 +239,16 @@ def main(dossier: Path = ICI, essai: bool = False, sortie: Path | None = None) -
     val = valeurs_par_tour(vert)
     frac = {tour(r): f for r in vert for f in [fractions_non_adossees(r["answer"], val[(r["id"], r["turn"])])] if f}
     r0 = vert[0]
-    # Forme de la table de rendu (le vérificateur ne lit pas « 3 sur 7 », essai du 27/10) ; celle du témoin du banc v2p.
-    t5 = bool(fractions_non_adossees("Dans cette formation, 9 sur 10 des candidats ont reçu une proposition en 2025.",
-                                     val[(r0["id"], r0["turn"])]))
+    # Formes de la table de rendu (le vérificateur ne lit pas « 3 sur 7 », essai du 27/10). Corrigé après le banc (27/10) :
+    # « 9 sur 10 » seul était aveugle sur V-INF-01.0 de la v2q, dont une fiche porte réellement 90 % (part_acces_general) :
+    # la fraction y est adossée. Le témoin prend la première forme que les valeurs du tour n'adossent pas, et la nomme.
+    v0 = val[(r0["id"], r0["turn"])]
+    forme = next((f for f in ("1 sur 3", "3 sur 4", "9 sur 10", "la moitié")
+                  if fractions_non_adossees(f"Dans cette formation, {f} des candidats ont reçu une proposition en 2025.", [])
+                  and fractions_non_adossees(f"Dans cette formation, {f} des candidats ont reçu une proposition en 2025.", v0)), None)
+    t5 = forme is not None
     res["temoins"]["D5"] = {"fraction_inventee_vue": t5}
+    res["temoins_detail"] = {"D5_forme": forme, "D5_tour": f"{r0['id']}.{r0['turn']}"}
     res["D5"] = {"fractions_non_adossees": frac, "tenu": (not frac) if t5 else "NON MESURÉ"}
 
     # ─── D6 : pannes et date figée, au plus 10 % ; une seule date dans tout le banc ───
