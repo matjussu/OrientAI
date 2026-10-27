@@ -36,7 +36,8 @@ def main(corpus: str, base_avant: str) -> int:
     for f in json.loads(Path(corpus).read_text(encoding="utf-8")):
         if f.get("source") not in ("parcoursup", "parcoursup_apprentissage"):
             continue
-        if inc.par_domaine_ou_regle(f.get("domaine"), f.get("domaine_regle")) or f.get("fili_code") not in inc.filis_postbac:
+        # Lot L3 : la table a aussi des filières de mode « mention » (licences, BUT) ; seules celles de mode « nsf » ici.
+        if inc.par_domaine_ou_regle(f.get("domaine"), f.get("domaine_regle")) or inc.filis_postbac.get(f.get("fili_code")) != "nsf":
             continue
         grp, source, _ = g.groupe(f.get("filiere_detaillee"))
         aff = g.cle_affichage(grp) if grp else None

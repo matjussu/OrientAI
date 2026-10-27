@@ -125,6 +125,7 @@ class Rangement:
         # d'écoles d'ingénieurs n'y ont que « Formation Bac + 3 » (mesuré le 03/10). Lus par les règles par type.
         self.details = details or {}
         self.regle_type: dict[str, dict] = {}
+        self.doubles_a_relire: list[str] = []   # lot L3 : doubles diplômes rangés en « propose » (B182)
 
     # ── Nomenclatures ──────────────────────────────────────────────────────────────────────
     def _noeud(self, noeud_id: str, libelle: str, regle: str, attributs: dict) -> None:
@@ -159,6 +160,26 @@ class Rangement:
                 if n is None or norme_libelle(n["libelle"]) != norme_libelle(libelle):
                     raise ValueError(f"MonMaster ifc {ifc} : {niveau} {code} « {libelle} » absent d'InserSup ou "
                                      "de libellé différent")
+
+    def nomenclature_mentions(self) -> None:
+        """Relectures 13645 : un poste par ligne `secteur_mention` incluse de `inclusion.csv` (MEEF, AEI), sous le secteur
+        SISE de la ligne (sous sa discipline : la hiérarchie compte deux niveaux au plus, T-HIERARCHIE). Le master de cette mention y est rangé (règle exacte : c'est sa mention MonMaster), et la ligne
+        `sise;mention;<id>` de `affiche_comme.csv` porte l'affichage décidé par Matteo, qui passe avant celui du
+        secteur (la ligne d'affichage la plus proche gagne)."""
+        from src.collect.inclusion import Inclusion
+        secteurs = {r["secteur_disci_lib"]: r["discipline"] for r in self.monmaster.values()}
+        self.postes_mention: dict[tuple[str, str], str] = {}
+        for l in Inclusion.charger().lignes:
+            if l["critere"] != "secteur_mention" or l["effet"] != "inclure":
+                continue
+            secteur, mention = l["valeur"].split("|", 1)
+            if secteur not in secteurs:
+                raise ValueError(f"inclusion.csv {l['id']} : secteur {secteur!r} absent de MonMaster")
+            poste = id_poste("sise", "mention", l["id"])
+            self._noeud(poste, mention, "nomenclature_sise",
+                        {"nomenclature": "sise", "niveau": "mention", "code": l["id"], "source": "inclusion.csv"})
+            self._lien(poste, id_poste("sise", "disc", secteurs[secteur]), "sous_domaine_de", "nomenclature_sise")
+            self.postes_mention[(secteur, mention)] = poste
 
     def nomenclature_nsf(self) -> None:
         for r in self.refs.nsf:
@@ -234,18 +255,33 @@ class Rangement:
                     out.append({"poste": p[0], "regle": "domaine_double_licence", "statut": d["statut"],
                                 "relu_par": d["relu_par"], "relu_le": d["relu_le"], "preuve": p[2].get("preuve"),
                                 "motif": d["note"] or None})
-                return out
+                # Lot L3 : deux mentions d'un même secteur SISE (droit et droit des affaires...) donnent un seul
+                # rangement : un double diplôme au sens des domaines est un diplôme de deux domaines.
+                return out[:1] if out[0]["poste"] == out[1]["poste"] else out
+            a_relire = False
             if EST_DOUBLE.search(f.get("intitule") or "") and (not d or d["classe"] != "licence_plus_autre"):
-                raise ValueError(f"{fid} : intitulé de double diplôme absent de doubles_licences.csv ou non classé "
-                                 f"({d['classe'] if d else 'absent'})")
+                # Lot L3 (ordre 2026-10-27-1345, B182) : un double diplôme absent de la table ou « a_relire » est rangé
+                # par la mention de sa fiche (principal de « licence_plus_autre », décision Q6 de Matteo 11295), en
+                # « propose » jusqu'à la relecture ; avant le lot, la construction s'arrêtait (258 fiches sur la première base
+                # L3 du 27/10, règle domaine_double_a_relire).
+                self.doubles_a_relire.append(fid)
+                a_relire = True
             # Lot 1 éco-gestion : une licence du jeu apprentissage (typée par son intitulé, T14) n'a pas de spécialité, sa
             # mention est dans la filière (mesure du 22/10 : 0 licence sans spécialité dans la base de prod).
             p = self._mention(sans_prefixe(f.get("specialite") or f.get("filiere"), "mention"))
             if p:
+                if a_relire:
+                    return [{"poste": p[0], **p[2], "regle": "domaine_double_a_relire", "statut": "propose",
+                             "relu_par": None, "relu_le": None,
+                             "motif": "double diplôme à relire (doubles_licences.csv) : rangé par la mention de la fiche"}]
                 return [{"poste": p[0], "regle": p[1], "statut": "exact_code", **p[2]}]
         elif t == "master":
             r = self.monmaster.get(str(f["identifiant_source"]))
             if r:
+                poste = self.postes_mention.get((r["secteur_disci_lib"], r["mention"]))
+                if poste:
+                    return [{"poste": poste, "regle": "domaine_secteur_monmaster", "statut": "exact_code",
+                             "preuve": f"monmaster:ifc={r['ifc']}"}]
                 return [{"poste": id_poste("sise", "sect", r["secteur_disci"]), "regle": "domaine_secteur_monmaster",
                          "statut": "exact_code", "preuve": f"monmaster:ifc={r['ifc']}"}]
         elif t == "but":
@@ -356,6 +392,7 @@ class Rangement:
 
     def construire(self) -> None:
         self.nomenclature_sise()
+        self.nomenclature_mentions()
         self.nomenclature_nsf()
         self.affichage()
         self.mentions = self._secteur_par_libelle(("Licence générale",))
@@ -452,6 +489,8 @@ def regle_relue(refs: ReferencesDomaines, de: str, vers: str, nature: str, regle
         return de_ligne(refs.principal_supplementaire.get(preuve.split(":", 1)[1]))
     if regle == "domaine_double_licence":
         return de_ligne(refs.doubles.get(de))
+    if regle == "domaine_double_a_relire":
+        return ("propose", None, None)                    # lot L3 (B182) : aucune ligne relue ne le porte encore
     if regle in ("domaine_secondaire_inclusion", "domaine_secondaire_intitule"):
         return de_ligne(refs.secondaires.get((preuve.split() or [""])[-1]))
     if regle in ("domaine_mention_alias", "domaine_secondaire_mention"):

@@ -32,6 +32,7 @@ EXPOSES = ("exact_code", "valide")
 SABOTAGES = {
     "bts_mauvais_domaine": "T-BTS-PERIMETRE : un BTS d'éco-gestion (groupe NSF 31x) rangé en sciences de l'ingénieur",
     "mm_mauvais_domaine": "T-MM-PERIMETRE : un master de droit (secteur SISE) rangé en sciences humaines",
+    "l3_mauvais_domaine": "T-L3-PERIMETRE : une licence de droit (secteur SISE de sa mention) rangée en sciences humaines",
 }
 
 
@@ -42,6 +43,10 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
         con.execute("UPDATE formation SET domaine = 'ingenieur' WHERE id = ?", (fid,))
     elif nom == "mm_mauvais_domaine":
         fid = con.execute("SELECT id FROM formation WHERE espace = 'mm' AND domaine = 'droit' ORDER BY id").fetchone()[0]
+        con.execute("UPDATE formation SET domaine = 'sciences_humaines' WHERE id = ?", (fid,))
+    elif nom == "l3_mauvais_domaine":
+        fid = con.execute("SELECT id FROM formation WHERE type = 'licence' AND domaine_regle LIKE 'MENTION:%' "
+                          "AND domaine = 'droit' ORDER BY id").fetchone()[0]
         con.execute("UPDATE formation SET domaine = 'sciences_humaines' WHERE id = ?", (fid,))
     else:
         raise ValueError(f"sabotage {nom!r} inconnu")
@@ -134,8 +139,13 @@ class ControlesDomaine:
                 SELECT 1 FROM lien r JOIN formation f ON f.id = r.de WHERE r.vers = l.de AND r.nature = 'releve_de'
                 AND {condition[0]})""", *condition[1])
         metier = []
+        # Un lien ajouté sur un texte officiel (`liens_metiers_ajoutes.csv`, lot 4) a sa propre ligne relue, lue par
+        # `statut_ajout` comme à la construction (lot L3 : deux BUT Science des données d'apprentissage le rendaient
+        # « propose » ici alors que la ligne est validée en 11821).
+        ajouts = {(x["de"], x["vers"]): x for x in refs.ajouts}
         for de, vers in exposes:
-            attendu = graphe_metiers.statut_lien_mention(refs, de, de in refs.alias, vers)["statut"]
+            attendu = (graphe_metiers.statut_ajout(refs, ajouts[(de, vers)]) if (de, vers) in ajouts
+                       else graphe_metiers.statut_lien_mention(refs, de, de in refs.alias, vers))["statut"]
             if attendu not in EXPOSES:
                 metier.append((de, vers, attendu))
         fautes[f"{t}-METIER"] = metier[:5]

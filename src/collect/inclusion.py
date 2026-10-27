@@ -12,7 +12,8 @@ Une ligne par critère, `effet` = inclure ou exclure :
   - `domaine` : le domaine de la fiche (posé par la table A à l'étape A) vaut `valeur` ;
   - `regle` : la règle de la table A qui a classé la fiche vaut `valeur`, et son domaine vaut `domaine` ;
   - `regle_filiere_prefixe` (exclure) : `regle|préfixe` de la filière détaillée ;
-  - `fili` : la filière très agrégée Parcoursup (BTS...) vaut `valeur` ; `domaine` = « nsf » : le domaine de la fiche est
+  - `fili` : la filière très agrégée Parcoursup (BTS...) vaut `valeur` ; `domaine` = « mention » (lot L3 : licences et
+    BUT) : clé d'affichage du secteur SISE de la mention (InserSup ; alias relu pour une licence) ; `domaine` = « nsf » : le domaine de la fiche est
     la clé d'affichage de son groupe NSF (`nsf_bts.GroupesBTS`), et une fiche sans groupe ni clé reste dehors, comptée
     (lot L1, ordre 2026-10-27-1200). Les lignes `domaine` et `regle` passent avant (le domaine posé par la table A gagne) ;
   - `tout` : toute fiche, sous son domaine du corpus (construction à blanc seulement, jamais dans la table servie) ;
@@ -162,6 +163,8 @@ class Inclusion:
         for l in self.lignes:
             if l["effet"] != "inclure" or l["fil_licence_master"] != "oui":
                 continue
+            if l["affichage"] in ("nsf", "mention"):
+                continue                                  # clé par fiche ; les clés SISE viennent de la ligne « sise »
             if l["affichage"] == "sise":
                 with (TABLE.parent / "affiche_comme.csv").open(encoding="utf-8") as fh:
                     sise = [r["affichage"] for r in csv.DictReader(fh, delimiter=";") if r["nomenclature"] == "sise"]
@@ -181,7 +184,11 @@ def ecarts_avec_src_v2(inclusion: Inclusion, perimetre_inclusion: dict[str, str]
     - `types_filtrables` / `types_exclus` : `TypeFormationEco` et `EXCLUS_DU_FILTRE` des outils (avec « master »).
     Une liste vide ne prouve rien si l'un des ensembles est vide : il est refusé.
     """
-    table = inclusion.affichage()
+    # Un domaine posé seulement par des lignes de mention de master (relectures 13645 : MEEF, AEI) est une clé
+    # d'affichage, comme les domaines des lignes « sise » : contrôlé avec elles par `domaines_nsf_sans_inclusion`.
+    par_mention = {l["domaine"] for l in inclusion.lignes if l["critere"] == "secteur_mention" and l["effet"] == "inclure"}
+    autres = {l["domaine"] for l in inclusion.lignes if l["critere"] != "secteur_mention" and l["effet"] == "inclure"}
+    table = {d: a for d, a in inclusion.affichage().items() if d not in par_mention - autres}
     if not table or not perimetre_inclusion or not types_table or not types_filtrables:
         raise ValueError("ensemble vide : le contrôle porterait sur zéro élément")
     ecarts = [f"domaine {d!r} : affichage {a!r} dans la table, {perimetre_inclusion.get(d)!r} dans perimetre.json"

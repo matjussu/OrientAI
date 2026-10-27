@@ -240,6 +240,7 @@ class Constructeur:
         self.sabotage = sabotage
         self.inclusion = inclusion or Inclusion.charger()
         self.groupes_bts = None   # lot L1 : chargés à la première fiche entrée par sa filière
+        self.sise_mentions = None  # lot L3 : secteurs SISE des mentions InserSup, chargés à la première licence ou au premier BUT
         # Lot L2 : (niveau SISE, code) -> clé d'affichage, toutes lignes SISE de affiche_comme.csv (quel que soit le statut).
         self.affichage_sise = {(r["niveau"], r["code"]): r["affichage"]
                                for r in lire_csv(RACINE / "data/reference/domaines/affiche_comme.csv")
@@ -435,6 +436,8 @@ class Constructeur:
         if self.inclusion.par_domaine_ou_regle(f.get("domaine"), f.get("domaine_regle")):
             return f
         mode = self.inclusion.filis_postbac.get(f.get("fili_code"))
+        if mode == "mention":
+            return self.domaine_par_mention(f)
         if mode != "nsf":
             raise ValueError(f"inclusion : mode {mode!r} inconnu pour la filière {f.get('fili_code')!r}")
         if self.groupes_bts is None:
@@ -448,6 +451,38 @@ class Constructeur:
             return None
         self.l.compte(f"entrees_par_filiere:{f.get('fili_code')}:{source}")
         return {**f, "domaine": cle[0], "domaine_regle": f"NSF:{grp}"}
+
+    def domaine_par_mention(self, f: dict) -> dict | None:
+        """Lot L3 (ordre 2026-10-27-1345) : licence ou BUT entré par sa filière, au domaine de la clé d'affichage du secteur
+        SISE de sa mention (libellé InserSup « Licence générale » ou « Bachelor universitaire de technologie », comme le
+        rangement de graphe_domaines ; alias relu pour une licence) ; None si aucun secteur unique ou aucune clé (comptée)."""
+        if self.sise_mentions is None:
+            from collections import defaultdict
+            from src.collect.insertion import norme_libelle
+            self._norme = norme_libelle
+            self.sise_mentions = {"Licence": defaultdict(set), "BUT": defaultdict(set)}
+            self.sise_parent = {}
+            types = {"Licence générale": "Licence", "Bachelor universitaire de technologie": "BUT"}
+            for r in lire_csv(chemin_verifie("insersup")):
+                if r["sectdis"] not in ("", "all"):
+                    self.sise_parent[r["sectdis"]] = r["discipli"]
+                    if r["type_diplome_long"] in types:
+                        self.sise_mentions[types[r["type_diplome_long"]]][norme_libelle(r["libelle_diplome"])].add(r["sectdis"])
+            self.alias_mention = {x["mention"]: x for x in lire_csv(RACINE / "data/reference/domaines/alias_mention.csv")}
+        fili = f.get("fili_code")
+        mention = re.sub(r"\s*-\s*en apprentissage\s*$", "", f.get("filiere_detaillee") or "", flags=re.I)
+        sect = self.sise_mentions[fili].get(self._norme(mention), set())
+        if not sect and fili == "Licence" and mention in self.alias_mention:
+            sect = self.sise_mentions["Licence"].get(self._norme(self.alias_mention[mention]["libelle_insersup"]), set())
+        cle = None
+        if len(sect) == 1:
+            code = next(iter(sect))
+            cle = self.affichage_sise.get(("sect", code)) or self.affichage_sise.get(("disc", self.sise_parent.get(code)))
+        if not cle:
+            self.l.compte(f"exclues:{fili}:{'sans_affichage' if len(sect) == 1 else 'secteur_' + str(len(sect))}")
+            return None
+        self.l.compte(f"entrees_par_filiere:{fili}:mention")
+        return {**f, "domaine": cle, "domaine_regle": f"MENTION:{next(iter(sect))}"}
 
     def exclusion(self, f: dict) -> dict | None:
         return self.inclusion.exclusion(f.get("domaine_regle"), f.get("filiere_detaillee"))

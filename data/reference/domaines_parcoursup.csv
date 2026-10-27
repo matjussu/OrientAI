@@ -27,3 +27,6 @@ E06;*;^Formation des écoles de commerce et de management$;*;eco_gestion;École 
 E07;Autre formation;*;*;eco_gestion;Diplôme de comptabilité et de gestion (DCG), le DSCG n'a pas de fiche (décision Matteo 13369, Q5);^Diplôme de Comptabilité et de Gestion$
 E08;Autre formation;*;Formation valant grade de licence - Sciences des Organisations;eco_gestion;Grade de licence Sciences des organisations (Université Paris-Dauphine, Paris, Madrid, Londres);*
 E09;Autre formation;*;*;eco_gestion;Prépa éco hors CPGE : CPES économie, CUPGE et préparations aux concours des écoles de commerce (décision Matteo 13369, Q2);Classe préparatoire aux études supérieures - (Sciences économiques|Economie-Gestion)|Préparation aux concours des écoles de commerce|Grandes Écoles de commerce|Cycle pluridisciplinaire d'Études Supérieures - (Economie|Sciences pour l'ingénieur - Economie)
+L01;CPGE;*;*;lettres_com;Classe préparatoire littéraire A/L (lettres), lot L3 (ordre 2026-10-27-1345), domaine à relire;^Lettres$
+L02;CPGE;*;*;sciences_humaines;Classe préparatoire B/L (lettres et sciences sociales), lot L3, domaine à relire;^B/L
+L03;CPGE;*;*;sciences_humaines;Option lettres et sciences humaines (Saint-Cyr) et École nationale des chartes, lot L3, domaine à relire;^(Option lettres et sciences humaines|Ecole nationale des Chartes)
