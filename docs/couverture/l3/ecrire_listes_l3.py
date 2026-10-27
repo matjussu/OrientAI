@@ -26,6 +26,7 @@ from pathlib import Path
 from src.collect.graphe_domaines import EST_DOUBLE
 from src.collect.inclusion import Inclusion
 from src.collect.insertion import norme_libelle
+from src.collect.mentions_decidees import MentionsDecidees
 from src.collect.sources_officielles import chemin_verifie
 
 RACINE = Path(__file__).resolve().parents[3]
@@ -60,6 +61,7 @@ def main(corpus: str, base_avant: str) -> int:
     aff = {(r["niveau"], r["code"]): (r["affichage"], r["statut"]) for r in lire(DOM / "affiche_comme.csv")
            if r["nomenclature"] == "sise"}
     doubles = {x["id"]: x for x in lire(DOM / "doubles_licences.csv")}
+    decidees = MentionsDecidees.charger()     # lot L4 : mentions tranchées par Matteo (relecture L3, 13655)
     domaine_regle = {l["valeur"]: l for l in inc.lignes if l["critere"] == "regle" and l["valeur"] in REGLES_L3}
     lignes, exclues, exclues_fil = [], defaultdict(int), defaultdict(int)
     for f in json.loads(Path(corpus).read_text(encoding="utf-8")):
@@ -77,6 +79,8 @@ def main(corpus: str, base_avant: str) -> int:
         sect = mentions[fili].get(norme_libelle(mention), set())
         if not sect and fili == "Licence" and mention in alias:
             sect = mentions["Licence"].get(norme_libelle(alias[mention]), set())
+        if len(sect) != 1 and (d := decidees.ligne(fili, mention)) and d["statut"] == "valide" and d["niveau"] == "sect":
+            sect = {d["code"]}
         if len(sect) != 1:
             exclues[f"{fili}:secteur_{len(sect)}"] += 1
             exclues_fil[(fili, f"secteur_{len(sect)}", mention, ",".join(sorted(sect)))] += 1

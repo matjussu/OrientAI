@@ -1,0 +1,27 @@
+{
+ "ordre": "2026-10-27-1555 (lot L4, formations spécifiques ; relecture L3 recopiée, 13655)",
+ "ecrit_avant_le_geste": "--ecrire-reference-derive, sur le modèle de L1 et L3 (go de Jarvis déjà donné pour ce geste)",
+ "bases_avant": {
+  "L3": {
+   "empreinte_canonique": "d85f7f1d4d0c",
+   "sha256_fichier": "53587eaf2615",
+   "faits": 40812
+  },
+  "P1": {
+   "empreinte_canonique": "b820966e8e45",
+   "sha256_fichier": "63eca724a17b",
+   "faits": 37160
+  },
+  "v2p": {
+   "sha256_fichier": "2389eda134b9",
+   "faits": 9245
+  }
+ },
+ "temoin": "docs/couverture/l1/verifier_faits_inchanges.py <base_avant> <base_apres> : code 0 attendu contre L3, P1 et la v2p",
+ "si_ecart": "arrêt, envoi à Jarvis, aucune correction au jugé",
+ "passe_0": {
+  "motif": "recopie de la relecture L3 (13655) : 67 fiches neuves par les mentions tranchées (47 BUT Carrières sociales, 16 licences Sciences et technologies, 4 licences Sciences de la transition écologique et sociétale) ; statuts validés (CPGE littéraires, 258 doubles, métiers des 91 diplômes, R1) ; alias de suite LLCER, information-communication, STAPS par parcours",
+  "attendu": "les 40 812 faits de la base L3 à l'identique, toutes colonnes ; 0 absent, 0 changé ; seuls des faits neufs entrent (insertion des 67 fiches neuves, et des liens validés s'ils en portent) ; une validation change des statuts de liens, jamais un fait",
+  "mesure_avant_geste": "à remplir : base refusée par T-DERIVE seul"
+ }
+}

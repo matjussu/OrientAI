@@ -38,6 +38,7 @@ from src.collect import (controles_eco, graphe_debouches, graphe_domaines, graph
 from src.collect.communes import ReferentielCommunes, cle_nom
 from src.collect.sources_officielles import RACINE, charger_verrou, chemin_verifie
 from src.collect.inclusion import TABLE as TABLE_INCLUSION, Inclusion
+from src.collect.mentions_decidees import MentionsDecidees
 from src.collect.valeur_sourcee import SOURCES_LUES
 
 CORPUS_DEFAUT = RACINE / "data/processed/formations_etape_b2.json"
@@ -469,11 +470,18 @@ class Constructeur:
                     if r["type_diplome_long"] in types:
                         self.sise_mentions[types[r["type_diplome_long"]]][norme_libelle(r["libelle_diplome"])].add(r["sectdis"])
             self.alias_mention = {x["mention"]: x for x in lire_csv(RACINE / "data/reference/domaines/alias_mention.csv")}
+            self.mention_decidee = MentionsDecidees.charger()
         fili = f.get("fili_code")
         mention = re.sub(r"\s*-\s*en apprentissage\s*$", "", f.get("filiere_detaillee") or "", flags=re.I)
         sect = self.sise_mentions[fili].get(self._norme(mention), set())
         if not sect and fili == "Licence" and mention in self.alias_mention:
             sect = self.sise_mentions["Licence"].get(self._norme(self.alias_mention[mention]["libelle_insersup"]), set())
+        if len(sect) != 1:
+            # Lot L4, relecture L3 (Matteo 13655) : une mention à secteur SISE absent ou multiple, tranchée par Matteo, entre
+            # au poste écrit dans mention_decidee.csv (ligne validée seulement).
+            d = self.mention_decidee.ligne(fili, mention)
+            if d and d["statut"] == "valide" and d["niveau"] == "sect":
+                sect = {d["code"]}
         cle = None
         if len(sect) == 1:
             code = next(iter(sect))

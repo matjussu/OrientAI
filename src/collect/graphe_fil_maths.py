@@ -47,6 +47,7 @@ SOURCE_SALAIRES_2022 = "insersup_salaires_2022"
 PAIRES = REFERENCES / "sources/compat_licence_master_2026.csv"
 PDF = REFERENCES / "sources/bo_esr_2026_29_annexe_compat_licence_master.pdf"
 LIENS_DECIDES = REFERENCES / "liens_fil_decides.csv"
+ALIAS_LICENCE = REFERENCES / "alias_mention_licence.csv"
 URL_PDF = "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf"
 CLE_AFFICHAGE = "dom:aff:maths"
 # Périmètre du fil licence-master : les clés d'affichage marquées `fil_licence_master = oui` dans la table d'inclusion
@@ -104,6 +105,9 @@ class ReferencesFil:
     # Décisions de Matteo sur un lien nommé (de, vers, règle) : priment sur la ligne de sa règle (11360 : 6 liens de
     # seconde mention retirés).
     decides: dict[tuple, dict] = field(default_factory=dict)
+    # Lot L4, relecture L3 (13655) : mention Parcoursup d'une licence vers sa graphie de l'annexe (LLCER, info-com, STAPS
+    # par parcours). Une ligne à motif ne vaut que pour une fiche dont l'intitulé le porte.
+    alias_licence: dict[str, list[dict]] = field(default_factory=dict)
 
     @classmethod
     def charger(cls) -> "ReferencesFil":
@@ -132,6 +136,14 @@ class ReferencesFil:
         if manquantes:
             raise ValueError(f"regles_relues_fil.csv : règles sans ligne {sorted(manquantes)}")
         r.doubles = {x["id"]: x for x in lire_csv(DOMAINES / "doubles_licences.csv")}
+        graphies = {p["licence"] for p in r.paires}
+        r.alias_licence = defaultdict(list)
+        for a in lire_csv(ALIAS_LICENCE):
+            if a["graphie_annexe"] not in graphies:
+                raise ValueError(f"alias_mention_licence.csv : graphie absente de l'annexe {a['graphie_annexe']!r}")
+            re.compile(a["motif"])
+            r.alias_licence[a["mention"]].append(a)
+        r.alias_licence = dict(r.alias_licence)
         for d in lire_csv(LIENS_DECIDES):
             if not d["relu_par"] or not d["relu_le"]:
                 raise ValueError(f"liens_fil_decides.csv : décision sans relecteur {d['de']} -> {d['vers']}")
@@ -141,7 +153,12 @@ class ReferencesFil:
     @staticmethod
     def fichiers() -> list[Path]:
         return [PAIRES, PDF, REFERENCES / "alias_mention_master.csv", REFERENCES / "regles_relues_fil.csv",
-                LIENS_DECIDES]
+                LIENS_DECIDES, ALIAS_LICENCE]
+
+    def graphies_licence(self, mention: str, intitule: str) -> list[dict]:
+        """Lignes d'alias d'une mention Parcoursup de licence qui valent pour cette fiche (motif vide, ou porté par
+        l'intitulé)."""
+        return [a for a in self.alias_licence.get(mention, []) if not a["motif"] or re.search(a["motif"], intitule or "")]
 
     def mention_master(self, graphie: str) -> tuple[str, dict | None]:
         """(mention de master, ligne d'alias ou None) d'une graphie de l'annexe."""
@@ -245,21 +262,41 @@ class FilMaths:
         for fid in fiches:
             f = self.formations[fid]
             noeud = id_mention("licence", f["filiere"])
-            if noeud not in licences_annexe:
-                self.alarmes.append(f"licence sans mention dans l'annexe 2026 : {fid} « {f['filiere']} »")
-                self.comptes["licences_sans_mention_annexe"] += 1
-                continue
-            self._lien(fid, noeud, "releve_de", "mention_licence_annexe_2026", source_id="parcoursup_2025",
-                       preuve=f"filière Parcoursup « {f['filiere']} »")
-            atteintes.add(noeud)
+            if noeud in licences_annexe:
+                self._lien(fid, noeud, "releve_de", "mention_licence_annexe_2026", source_id="parcoursup_2025",
+                           preuve=f"filière Parcoursup « {f['filiere']} »")
+                atteintes.add(noeud)
+            else:
+                alias = [a for a in self.refs.graphies_licence(f["filiere"], f.get("intitule"))
+                         if id_mention("licence", a["graphie_annexe"]) in licences_annexe]
+                if not alias:
+                    self.alarmes.append(f"licence sans mention dans l'annexe 2026 : {fid} « {f['filiere']} »")
+                    self.comptes["licences_sans_mention_annexe"] += 1
+                    continue
+                for a in alias:
+                    vers = id_mention("licence", a["graphie_annexe"])
+                    self._lien(fid, vers, "releve_de", "mention_licence_annexe_2026_alias", source_id="parcoursup_2025",
+                               preuve=f"filière Parcoursup « {f['filiere']} » ; alias_mention_licence.csv:"
+                                      f"{a['mention']}|{a['graphie_annexe']}",
+                               statut=a["statut"], relu_par=a["relu_par"], relu_le=a["relu_le"], motif=a["note"])
+                    if a["statut"] != "rejete":
+                        atteintes.add(vers)
+                self.comptes["licences_reliees_par_alias"] += 1
+                noeud = id_mention("licence", alias[0]["graphie_annexe"])
             self.comptes["licences_reliees"] += 1
             d = self.refs.doubles.get(fid)
             if not d or d["classe"] != "double_licence":
                 continue
-            autres = {sans_tiret_final(m) for m in (d["mention_1"], d["mention_2"])} - {""}
-            autres = {m for m in autres if id_mention("licence", m) != noeud}
+            autres = {sans_tiret_final(m) for m in (d["mention_1"], d["mention_2"])} - {"", f["filiere"]}
             for m in sorted(autres):
                 second = id_mention("licence", m)
+                if second not in licences_annexe:
+                    # Lot L4 (13655) : la seconde mention passe par la même table d'alias que la mention de la fiche.
+                    alias = [id_mention("licence", a["graphie_annexe"])
+                             for a in self.refs.graphies_licence(m, f.get("intitule"))]
+                    second = next((x for x in alias if x in licences_annexe), second)
+                if second == noeud:
+                    continue
                 if second not in licences_annexe:
                     self.alarmes.append(f"double licence : seconde mention hors de l'annexe 2026 : {fid} « {m} »")
                     continue
@@ -557,6 +594,10 @@ def regle_relue(refs: ReferencesFil, regle: str, preuve: str | None, de: str = "
         return ("exact_code", None, None)
     if regle in REGLES_RELUES:
         return statut_relu(refs.relues[regle], de, par_cle or {})
+    if regle == "mention_licence_annexe_2026_alias":
+        mention, graphie = (preuve or "").rsplit("alias_mention_licence.csv:", 1)[-1].split("|", 1)
+        a = next((x for x in refs.alias_licence.get(mention, []) if x["graphie_annexe"] == graphie), None)
+        return (a["statut"], a["relu_par"] or None, a["relu_le"] or None) if a else ("alias absent", None, None)
     if regle == "compat_annexe_2026_alias":
         graphie = (preuve or "").rsplit("alias_mention_master.csv:", 1)[-1]
         a = refs.alias.get(graphie)
@@ -568,7 +609,7 @@ def controler(con: sqlite3.Connection, refs: ReferencesFil | None = None) -> dic
     from src.collect.graphe_debouches import LICENCES_EXPOSEES
     refs = refs or ReferencesFil.charger()
     q = lambda sql, *a: [tuple(r) for r in con.execute(sql, a).fetchall()]  # noqa: E731
-    regles = REGLES_EXACTES + REGLES_RELUES + ("compat_annexe_2026_alias",)
+    regles = REGLES_EXACTES + REGLES_RELUES + ("compat_annexe_2026_alias", "mention_licence_annexe_2026_alias")
     marques = ", ".join(f"'{r}'" for r in regles)
     texte = refs.paires_texte()
     par_cle: dict[str, set] = defaultdict(set)
