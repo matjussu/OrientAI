@@ -81,8 +81,12 @@ def test_table_relue_11824_et_decisions_11821():
     # B16 : lignes cs à part ; lot 1 éco-gestion : ses 14 lignes (BUT éco, DCG), relues en 13393, à part aussi.
     eco = [x for x in _lire("correspondance_for_lot4.csv") if x["message"] == "13393"]
     assert len(eco) == 14 and {(x["statut"], x["relu_par"]) for x in eco} == {("valide", "Matteo")}
-    table = [x for x in _lire("correspondance_for_lot4.csv") if x["niveau"] != "cs" and x["message"] != "13393"]
+    autres = [x for x in _lire("correspondance_for_lot4.csv") if x["niveau"] != "cs" and x["message"] != "13393"]
+    table = [x for x in autres if x["message"] == "11824"]
     assert len(table) == 15 and {(x["statut"], x["relu_par"], x["message"]) for x in table} == {("valide", "Matteo", "11824")}
+    # Lot L1 (27/10) : les BTS entrés par groupe NSF, lignes proposées jusqu'à la relecture groupée de Matteo.
+    l1 = [x for x in autres if x["message"] != "11824"]
+    assert len(l1) == 71 and {(x["niveau"], x["statut"]) for x in l1} == {("bts", "propose")}
     noeuds = {x["noeud"] for x in table}
     d = [x for x in _lire("liens_metiers_decides.csv") if x["mention_noeud"] in noeuds]
     assert len(d) == 80 and sum(x["statut"] == "valide" for x in d) == 46 and {x["message"] for x in d} == {"11821"}
@@ -213,11 +217,14 @@ def test_sans_relecture_de_la_table_rien_du_lot_n_est_lisible(tmp_path):
 @SANS_BASE
 def test_chaque_option_et_parcours_garde_un_metier_et_les_rejetes_sont_injoignables():
     con = lecture()
-    for x in _lire("correspondance_for_lot4.csv"):
+    # Lot L1 (27/10) : les lignes des BTS neufs sont proposées (aucun métier exposé avant la relecture groupée) ; seules
+    # les lignes relues sont tenues de garder un métier. À revoir à la recopie de la relecture des BTS.
+    relues = [x for x in _lire("correspondance_for_lot4.csv") if x["statut"] == "valide"]
+    for x in relues:
         assert con.execute("SELECT 1 FROM metier_lu WHERE de = ?", (x["noeud"],)).fetchone(), x["noeud"]
     # Injoignables depuis les noeuds du lot 4 (informatique) ; depuis le lot 1 éco-gestion, MET.489 est atteint par une
     # mention éco relue en 13393, ce qui ne dit rien de ce rejet.
-    info = [x["noeud"] for x in _lire("correspondance_for_lot4.csv") if x["message"] != "13393"]
+    info = [x["noeud"] for x in relues if x["message"] != "13393"]
     lus = {r[0] for r in con.execute("SELECT DISTINCT metier FROM metier_lu WHERE de IN (%s)" % ",".join("?" * len(info)),
                                      info)}
     for m in ("met:MET.404", "met:MET.489", "met:MET.520", "met:MET.543", "met:MET.7994"):
