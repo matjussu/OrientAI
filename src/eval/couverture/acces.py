@@ -10,7 +10,10 @@ Un lot écrit une SPÉCIFICATION (JSON) au lieu d'un script :
 - `cas` : cas écrits à la main, `{"type", "formulation", "outil", "arguments", "vise"}` ; dans `arguments`, la chaîne
   « $temoin:NOM » est remplacée par l'id du témoin ;
 - `acceptes` : `[{"type", "outil", "decision"}]`, les cases « pas encore relié » explicitement acceptées ;
-- `hors_perimetre` : préfixes de type pour lesquels une recherche doit porter la note de domaine non couvert.
+- `hors_perimetre` : préfixes de type pour lesquels une recherche doit porter la note de domaine non couvert ;
+- `types_neufs` (lot L4) : la base porte des types que `src/v2` ne connaît pas encore (ni filtrables ni exclus) et
+  refuserait d'ouvrir (`outils.verifier_types`) ; `true` pose le levier existant `ORIENTIA_SABOTAGE_V2=types_figes` pour
+  ce jeu seulement, et l'écrit dans la sortie. Un cas ne filtre jamais par un type neuf (le schéma le refuserait).
 
 Verdicts (écrits avant de lire les sorties, ceux du test éco) :
 - recherche ou fiche (un type visé) : VERT si au moins une fiche du type visé est rendue, ROUGE sinon ou sur erreur ;
@@ -25,6 +28,7 @@ Verdicts (écrits avant de lire les sorties, ceux du test éco) :
 from __future__ import annotations
 
 import json
+import os
 import re
 import sqlite3
 import sys
@@ -101,6 +105,8 @@ def jouer(spec_chemin: str, base: str, sortie: str) -> int:
     spec = json.loads(Path(spec_chemin).read_text(encoding="utf-8"))
     con = sqlite3.connect(f"file:{base}?mode=ro", uri=True)
     cat, tem, cas, non_joues = preparer(spec, con)
+    if spec.get("types_neufs"):
+        os.environ["ORIENTIA_SABOTAGE_V2"] = "types_figes"
     o = outils_servis(base, spec.get("perimetre", True))
     out = []
     for c in cas:
@@ -118,7 +124,7 @@ def jouer(spec_chemin: str, base: str, sortie: str) -> int:
     racine = str(Path(mod.__file__).parents[2])
     Path(sortie).write_text(json.dumps(
         {"lot": spec.get("lot"), "code": mod.__file__.replace(racine, "<racine>"), "base": base, "temoins": tem,
-         "perimetre_active": spec.get("perimetre", True),
+         "perimetre_active": spec.get("perimetre", True), "types_neufs": bool(spec.get("types_neufs")),
          "categories": {k: len(v) for k, v in cat.items()}, "cas": out,
          "non_joues": [{"type": c["type"], "formulation": c["formulation"], "outil": c["outil"]} for c in non_joues]},
         ensure_ascii=False, indent=1), encoding="utf-8")
