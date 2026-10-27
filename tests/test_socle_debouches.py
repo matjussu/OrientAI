@@ -154,8 +154,10 @@ def test_vue_ne_rend_aucun_lien_a_relire():
     # Les liens du fil des maths (v1.5) sont comptés à part : leurs règles sont dans graphe_fil_maths.
     # Couverture, lot 2 (07/10) : les fiches de santé vers leur diplôme (correspondance_for_sante_2026), sans fait, aussi.
     # Couverture, lot 4 (08/10) : les fiches de BTS et de BUT vers leurs options et parcours, sans fait, aussi.
-    fil = "('mention_licence_annexe_2026', 'seconde_mention_double_licence', 'mention_master_annexe_2026', " \
-          "'paysage_mention_master', 'correspondance_for_sante_2026', 'correspondance_for_lot4_2026')"
+    # Lot L4 : l'alias de suite d'une licence (13655) est du fil, comme la mention qu'il remplace.
+    fil = "('mention_licence_annexe_2026', 'mention_licence_annexe_2026_alias', 'seconde_mention_double_licence', " \
+          "'mention_master_annexe_2026', 'paysage_mention_master', 'correspondance_for_sante_2026', " \
+          "'correspondance_for_lot4_2026')"
     caches = {r[0] for r in con.execute("SELECT de FROM lien WHERE statut IN ('propose', 'rejete') "
                                         f"AND nature = 'releve_de' AND regle_id NOT IN {fil}")}
     valides = {r[0] for r in con.execute("SELECT de FROM lien WHERE statut = 'valide' AND nature = 'releve_de' "
@@ -174,7 +176,10 @@ def test_vue_ne_rend_aucun_lien_a_relire():
     # Lot L3 (mesuré le 27/10 sur la base L3 4993962823f9) : + 164 rattachements d'établissement proposés pour les licences
     # et BUT entrés par leur mention, cachés jusqu'à la relecture ; fil : + 33 masters « Pluridisciplinaire sciences »
     # sous 11360 et 4 816 masters des domaines neufs validés en 13645, 0 caché.
-    assert len(caches) == 34 + 47 + 164 and len(valides) == 5 and len(caches_fil) == 0
+    # Lot L4 (mesuré le 27/10 sur la base L4 a664df8297eb) : + 140 écoles d'ingénieurs reliées au diplôme unique de leur
+    # établissement (diplome_unique_ecole_ingenieur), proposées jusqu'à la relecture L4 ; les 164 doubles de L3 restent
+    # proposés (motif « intitulé de double diplôme », levé lien par lien seulement).
+    assert len(caches) == 34 + 47 + 164 + 140 and len(valides) == 5 and len(caches_fil) == 0
     assert len(valides_fil) == 298 + 281 + 1111 + 4816
     rendus = {r[0] for r in con.execute("SELECT DISTINCT id FROM insertion_lue")}
     assert not caches & rendus and valides <= rendus and valides_fil <= rendus and not caches_fil & rendus

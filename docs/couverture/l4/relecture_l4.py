@@ -162,6 +162,9 @@ def main(base: str) -> int:
                "supplémentaire sur une double : ils restent rangés par la mention de leur fiche, proposés, jusqu'à ta "
                "réponse.", "", tableau(l6b, ["id", "intitule", "reco"]), "", "Réponse : ok / autre.", ""]
 
+    n_doubles_ins = q("SELECT count(DISTINCT de) FROM lien WHERE regle_id = 'paysage_etablissement' AND statut = 'propose' "
+                      "AND motif LIKE '%intitule_double_diplome%' AND de IN (SELECT id FROM formation WHERE domaine_regle "
+                      "LIKE 'MENTION:%')")[0][0]
     # 7. Constats sans décision.
     md += ["## 7. Constats sans décision (BACKLOG)", "",
            "- Suite et métiers : aucun lien pour les types du lot (complétude, `mesures/completude_l4.json`) ; métiers par la "
@@ -169,7 +172,12 @@ def main(base: str) -> int:
            "- Insertion : aucune source ouverte par formation pour l'EFTS, le DN MADE, le DNA, les écoles d'art, les IEP, le "
            "BPJEPS ; apprentissage absent des jeux utilisés (CS, titres pro, DEUST, EFTS).",
            "- « Droit et maths » (13655) : aucune double licence Droit-Mathématiques dans Parcoursup 2025 (0 intitulé, mesure "
-           "du 27/10) ; ce que les outils rendent est au test d'accès.", ""]
+           "du 27/10) ; ce que les outils rendent est au test d'accès.",
+           f"- Insertion des doubles de L3 : {n_doubles_ins} fiches gardent leur rattachement d'établissement proposé après la "
+           "recopie de 13655, qui portait sur leur rangement. La règle de prudence (« la ligne de la source ne décrit "
+           "peut-être qu'une des deux mentions ») ne se lève que lien par lien (`liens_releves.csv`). La relecture L3 "
+           "(section 6) l'annonçait levée par la recopie : c'était imprécis. Question pour toi : valider ces rattachements, "
+           "ou les garder cachés (B217).", ""]
     (ICI / "RELECTURE-l4.md").write_text("\n".join(md), encoding="utf-8")
     print(json.dumps({"bloc": len(l1), "specialites": len(l2), "dehors": len(l3), "retypage": len(l6), "ingenieur_unique": n_ing},
                      ensure_ascii=False))
