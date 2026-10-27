@@ -61,7 +61,7 @@ def main(corpus: str, base_avant: str) -> int:
            if r["nomenclature"] == "sise"}
     doubles = {x["id"]: x for x in lire(DOM / "doubles_licences.csv")}
     domaine_regle = {l["valeur"]: l for l in inc.lignes if l["critere"] == "regle" and l["valeur"] in REGLES_L3}
-    lignes, exclues = [], defaultdict(int)
+    lignes, exclues, exclues_fil = [], defaultdict(int), defaultdict(int)
     for f in json.loads(Path(corpus).read_text(encoding="utf-8")):
         if f.get("source") not in ("parcoursup", "parcoursup_apprentissage"):
             continue
@@ -79,6 +79,7 @@ def main(corpus: str, base_avant: str) -> int:
             sect = mentions["Licence"].get(norme_libelle(alias[mention]), set())
         if len(sect) != 1:
             exclues[f"{fili}:secteur_{len(sect)}"] += 1
+            exclues_fil[(fili, f"secteur_{len(sect)}", mention, ",".join(sorted(sect)))] += 1
             continue
         code = next(iter(sect))
         a = aff.get(("sect", code)) or aff.get(("disc", parent.get(code)))
@@ -95,6 +96,10 @@ def main(corpus: str, base_avant: str) -> int:
     if not lignes:
         raise ValueError("liste vide : la preuve porterait sur zéro fiche")
     lignes.sort(key=lambda x: x["id"])
+    with (RACINE / "docs/couverture/l3/mesures/l3_exclues.csv").open("w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh, delimiter=";", lineterminator="\n")
+        w.writerow(["fili", "cause", "mention", "secteurs", "formations"])
+        w.writerows([*k, n] for k, n in sorted(exclues_fil.items()))
     ecrire("l3_perimetre.csv", ["id", "domaine", "affichage", "source", "statut_affichage"], lignes)
     con = sqlite3.connect(f"file:{base_avant}?mode=ro&immutable=1", uri=True)
     avant = [{"id": i, "domaine": d} for i, d in con.execute("SELECT id, domaine FROM formation ORDER BY id")]

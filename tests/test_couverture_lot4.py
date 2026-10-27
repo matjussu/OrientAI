@@ -88,8 +88,10 @@ def test_table_relue_11824_et_decisions_11821():
     # lignes neuves, proposées, pour les BTS des 27 groupes donnés et des groupes 343 et 345 (table régénérée le 27/10).
     l1 = [x for x in autres if x["message"] == "13645"]
     assert len(l1) == 71 and {(x["niveau"], x["statut"]) for x in l1} == {("bts", "valide")}
+    # et 54 lignes de BUT entrés par leur mention (« *MENTION », 23 filières, 535 fiches), proposées aussi.
     l3 = [x for x in autres if x["message"] not in ("11824", "13645")]
-    assert len(l3) == 18 and {(x["niveau"], x["statut"]) for x in l3} == {("bts", "propose")}
+    assert len(l3) == 18 + 54 and {(x["niveau"], x["statut"]) for x in l3} == {("bts", "propose"), ("but", "propose")}
+    assert sum(x["niveau"] == "but" for x in l3) == 54
     noeuds = {x["noeud"] for x in table}
     d = [x for x in _lire("liens_metiers_decides.csv") if x["mention_noeud"] in noeuds]
     assert len(d) == 80 and sum(x["statut"] == "valide" for x in d) == 46 and {x["message"] for x in d} == {"11821"}

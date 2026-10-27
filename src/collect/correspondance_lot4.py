@@ -54,7 +54,11 @@ PERIMETRE = (("bts", "Services informatiques aux organisations"),
              ("dcg", "Diplôme de Comptabilité et de Gestion"),
              # Lot L1 (ordre 2026-10-27-1200) : tout BTS entré par son groupe NSF (domaine_regle « NSF:... »). Une filière
              # sans FOR trouvée n'arrête pas la table : elle est rendue par `sans_for` pour la relecture.
-             ("bts", "*NSF"))
+             ("bts", "*NSF"),
+             # Lot L3 (ordre 2026-10-27-1345) : tout BUT entré par sa mention (domaine_regle « MENTION:... »), mode
+             # parcours ; une spécialité sans FOR « BUT <spécialité> parcours ... » est rendue par `sans_for`.
+             ("but", "*MENTION"))
+ENTREES_TABLE = {"*NSF": "NSF:", "*MENTION": "MENTION:"}   # entrée générique -> préfixe de domaine_regle
 TYPES = {"bts": ("bts", "autre"), "but": ("but",), "cs": ("autre",), "dcg": ("autre",)}  # deux BTS en apprentissage typés « autre » (08/10)
 INTITULE_CS = "Certificat de Spécialisation"   # B16 : un CS se lit aussi à son intitulé (graphe_metiers.INTITULE_CS)
 MOTS_VIDES = {"DE", "D", "DU", "DES", "LA", "LE", "LES", "L", "EN", "ET"}
@@ -86,15 +90,16 @@ def lignes(con: sqlite3.Connection, for_libelle: dict[str, str]) -> list[dict]:
         for niv, debut in PERIMETRE:
             if niv == "cs" and not (intitule or "").startswith(INTITULE_CS):
                 continue
-            if debut == "*NSF":
-                if typ in TYPES[niv] and (regle or "").startswith("NSF:") and (typ, fil) not in sante and not any(
-                        fil == d or (d.endswith("Option") and (fil or "").startswith(d)) for n, d in PERIMETRE if d != "*NSF"):
+            if debut in ENTREES_TABLE:
+                if typ in TYPES[niv] and (regle or "").startswith(ENTREES_TABLE[debut]) and (typ, fil) not in sante \
+                        and not any(fil == d or (d.endswith("Option") and (fil or "").startswith(d))
+                                    for n, d in PERIMETRE if d not in ENTREES_TABLE):
                     fiches[(niv, fil)] += 1
                     nsf.add((niv, fil))
             elif typ in TYPES[niv] and (fil == debut or (debut.endswith("Option") and (fil or "").startswith(debut))):
                 fiches[(niv, fil)] += 1
     for niv, debut in PERIMETRE:
-        if debut != "*NSF" and not any(n == niv and (f == debut or f.startswith(debut)) for n, f in fiches):
+        if debut not in ENTREES_TABLE and not any(n == niv and (f == debut or f.startswith(debut)) for n, f in fiches):
             raise ValueError(f"périmètre : aucune fiche pour {niv} « {debut} »")
     SANS_FOR.clear()
     out = []
@@ -106,6 +111,11 @@ def lignes(con: sqlite3.Connection, for_libelle: dict[str, str]) -> list[dict]:
             fos = [fo for fo, lib in for_libelle.items() if mots(lib) == cible]
         elif niv == "bts" and m:
             mode, cible = "option_filiere", mots(f"BTS {m.group(1)} option {m.group(2)} {m.group(3)}")
+            fos = [fo for fo, lib in for_libelle.items() if mots(lib) == cible]
+        elif niv == "but" and (p := re.fullmatch(r"(.*?) [Pp]arcours (.*)", fil or "")):
+            # Lot L3 : filière Parcoursup qui nomme son parcours (« Génie biologique Parcours agronomie ») : la seule FOR
+            # « BUT <spécialité> parcours <parcours> », mêmes mots, comme une option de BTS.
+            mode, cible = "option_filiere", mots(f"BUT {p.group(1)} parcours {p.group(2)}")
             fos = [fo for fo, lib in for_libelle.items() if mots(lib) == cible]
         elif niv == "bts" and (niv, fil) in nsf and [fo for fo, lib in for_libelle.items()
                                                       if mots(lib) in (mots(f"BTS {fil}"), mots(f"BTSA {fil}"))]:
