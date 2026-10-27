@@ -1,0 +1,82 @@
+{
+ "_commande": "python3 -I docs/couverture/l4/chaines/construire_chaines.py",
+ "sources": {
+  "cnb_conditions": {
+   "organisme": "Conseil national des barreaux",
+   "libelle": "Toutes les conditions d'accès à la profession",
+   "url": "https://www.cnb.avocat.fr/fr/toutes-les-conditions-dacces-la-profession",
+   "licence": "citation courte, lien",
+   "releve": "2026-10-27",
+   "bruts": {
+    "cnb-conditions-acces-profession-releve-2026-10-27.html": "020ca0a9f9a465d9c40f8aeadda1172f32a3a8b04a768e5549894a904ebdf076"
+   }
+  },
+  "cnb_examen": {
+   "organisme": "Conseil national des barreaux",
+   "libelle": "L'examen d'accès au CRFPA",
+   "url": "https://www.cnb.avocat.fr/l-examen-d-acces-au-crfpa",
+   "licence": "citation courte, lien",
+   "releve": "2026-10-27",
+   "bruts": {
+    "cnb-examen-acces-crfpa-releve-2026-10-27.html": "5bb6263115ea768a2f780690a42677d4378492ee4ae8420e42c804e60326b45b"
+   }
+  },
+  "enm_etudiant": {
+   "organisme": "École nationale de la magistrature",
+   "libelle": "Je suis étudiant (conditions d'accès)",
+   "url": "https://www.enm.justice.fr/je-suis-etudiant-",
+   "licence": "citation courte, lien",
+   "releve": "2026-10-27",
+   "bruts": {
+    "enm-je-suis-etudiant-releve-2026-10-27.html": "564001d6854e95fb86ef7b346a128526c7a39fae9018d0c14c6fbb8dbd70072e"
+   }
+  },
+  "justice_enm": {
+   "organisme": "Ministère de la Justice",
+   "libelle": "Magistrat : les inscriptions au concours d'accès à l'ENM sont ouvertes",
+   "url": "https://www.justice.gouv.fr/actualites/actualite/magistrat-inscriptions-au-concours-dacces-lenm-sont-ouvertes",
+   "licence": "etalab-2.0 (site du ministère)",
+   "releve": "2026-10-27",
+   "bruts": {
+    "justice-concours-enm-releve-2026-10-27.html": "3d315e04b3e412b3474343ec3ebbcc10f89fe8a5cfd9eaed7c8ec78d648efa74"
+   }
+  }
+ },
+ "regles": [
+  {
+   "cle": "crfpa_m1",
+   "phrase": "L'examen d'accès au CRFPA (école d'avocats) exige les 60 premiers crédits d'un master en droit (M1)",
+   "source": "cnb_examen",
+   "article": null,
+   "citation": "Il doit justifier de l’obtention des 60 premiers crédits d’un master en droit (c’est-à-dire d’un « Master 1 ») ou d’un titre ou diplôme reconnu comme équivalent, avant le 1er août de l’année de l’examen."
+  },
+  {
+   "cle": "avocat_m2",
+   "phrase": "La profession d'avocat est réservée aux titulaires d'un master 2 en droit depuis le 1er janvier 2025 et du CAPA",
+   "source": "cnb_conditions",
+   "article": null,
+   "citation": "La profession d’avocat est en principe réservée aux titulaires d’un Master (M2) en droit depuis le 1 er janvier 2025 ou d'un titre ou diplôme reconnu comme équivalent par l'arrêté du 31 décembre 2024 et du certificat d’aptitude à la profession d’avocat (CAPA) délivré par un centre régional de formation professionnelle d’avocats (CRFPA)."
+  },
+  {
+   "cle": "crfpa_18_mois",
+   "phrase": "La formation au CRFPA dure 18 mois et se termine par le CAPA",
+   "source": "cnb_conditions",
+   "article": null,
+   "citation": "La formation initiale obligatoire se déroule sur une période de 18 mois . Elle est sanctionnée par l'examen du CAPA"
+  },
+  {
+   "cle": "enm_bac4",
+   "phrase": "Le premier concours de l'ENM (magistrat) est ouvert aux titulaires d'un bac + 4",
+   "source": "enm_etudiant",
+   "article": null,
+   "citation": "Le 1 er concours est ouvert aux personnes titulaires d’un Bac +4, âgés de moins de 50 ans et 5 mois au 1er janvier de l’année du concours."
+  },
+  {
+   "cle": "enm_31_mois",
+   "phrase": "Les lauréats deviennent auditeurs de justice : formation rémunérée de 31 mois",
+   "source": "justice_enm",
+   "article": null,
+   "citation": "Les lauréats aux concours deviennent auditeurs de justice. Ils suivent une formation rémunérée d’une durée de 31 mois à l’ École nationale de la magistrature"
+  }
+ ]
+}
