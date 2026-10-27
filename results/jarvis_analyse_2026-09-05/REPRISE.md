@@ -16,7 +16,7 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
-## 27/10/2026, ~21h15 Paris : lot L4 (formations spécifiques) LIVRÉ en PR brouillon #297, rien en prod depuis la v2p
+## 27/10/2026, ~20h55 Paris : lot L4 (formations spécifiques) LIVRÉ en PR brouillon #297, rien en prod depuis la v2p
 
 **Suite : relecture groupée L4 chez Matteo (`docs/couverture/l4/RELECTURE-l4.md`, via Jarvis), à recopier avec son
 numéro ; la version P1 de `src/v2` attend B220 (chaînes), B221 (types neufs, domaines d'affichage), B227 (sigles), avec
