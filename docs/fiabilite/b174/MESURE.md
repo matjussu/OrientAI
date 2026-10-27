@@ -55,6 +55,9 @@ v2q lus en lecture seule dans `origin/docs/vitesse-lot2-cloture` (a7e8dd94, PR #
 | v2q V-SAN-11.1 | raisonnement | brouillon | fiches : `psup:26957`, `psup:43039` | 60 / 0 |
 | v2f G5-09 (01/10) | sources_du_modele | aucun | fiches : `psup:4345` | 5 / 0 |
 
+Rejeu du 27/10 au soir, après la phrase décidée par Matteo (13669) et la fusion de #292 : 2 366 réponses (56
+fichiers, l'éclaireur v2q en plus), les mêmes 4 arrêts et eux seuls ; `mesure_b174.json` est la sortie de ce rejeu.
+
 Les 3 cas du banc v2q, et eux seuls parmi les réponses à balise, sont arrêtés ; aucune réponse de la v2p (prod depuis
 le 26/10) ne déclenche la garde. Texte servi de chaque cas : `mesure_b174.json`, champ `texte_servi`.
 
@@ -69,7 +72,7 @@ Témoin rouge (règle 9) : `ORIENTIA_SABOTAGE_PROD=garde_rendu_absente`, le text
    suivant, le modèle relit son propre raisonnement, l'élève ne l'a pas vu. Corriger demande de toucher `src/v2`
    (nouvelle version) : proposé au BACKLOG.
 3. Un bloc « Sources » écrit par le modèle, seul dans le texte, n'est pas distingué de celui du code.
-4. **Formulation à valider par Matteo** : « Je n'ai pas pu mettre ma réponse au propre. » (avec fiches : « ... Voici
-   ce que j'ai déjà vérifié dans les données officielles : »), puis la fin du secours de l'échéance.
+4. **Formulation décidée par Matteo (13669, 27/10)** : « Désolée, je n'ai pas réussi à finaliser ma réponse. Tu peux
+   reposer ta question ? » ; avec des fiches lues, la liste du code s'insère entre les deux phrases.
 5. La v2p n'a jamais servi de balise (0 sur ses bancs et sa recette) : en prod, la garde est un filet, son effet mesuré
    aujourd'hui est nul sur la version servie.

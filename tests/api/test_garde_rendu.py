@@ -12,7 +12,6 @@ import logging
 import pytest
 
 from src.api import garde_rendu as gr
-from src.v2.pipeline import SECOURS_FIN
 from tests.api.test_v2_route import api, poster, trames  # noqa: F401 (fixture)
 
 V_INF_14_1 = ("Je n'ai pas pas pu terminer ma réponse à temps. fois 2. Repose-moi la question, ou précise-la (une "
@@ -55,7 +54,7 @@ def test_motif(texte, attendu):
 def test_sans_fiche_lue_la_phrase_fixe():
     trace = {"secours": None, "designees": ["psup:999"]}
     servi = gr.appliquer(V_INF_14_1, trace)
-    assert servi == f"{gr.GARDE_RIEN} {SECOURS_FIN}"
+    assert servi == "Désolée, je n'ai pas réussi à finaliser ma réponse. Tu peux reposer ta question ?"
     assert trace["secours"] == "vide" and trace["designees"] == [] and trace["designees_par"] == "garde"
     assert trace["garde_rendu"] == {"motif": "raisonnement", "secours_avant": "aucun",
                                     "caracteres_retires": len(V_INF_14_1)}
@@ -65,7 +64,7 @@ def test_avec_fiches_lues_les_chiffres_du_code_et_rien_du_modele():
     trace = {"secours": "brouillon", "outils": OUTILS_LUS}
     servi = gr.appliquer(V_INF_10_1, trace, {"psup:12345": {"intitule": "BTS CIEL", "etablissement": "Lycée X",
                                                             "commune": "Lille"}})
-    assert servi.startswith(gr.GARDE_TETE) and servi.endswith(SECOURS_FIN)
+    assert servi.startswith(gr.GARDE_TETE) and servi.endswith("Tu peux reposer ta question ?")
     assert "**BTS CIEL, Lycée X, Lille**" in servi and "Taux d'accès (2025) : 71 %" in servi
     assert "think" not in servi and "porte d'entrée" not in servi
     assert trace["secours"] == "fiches" and trace["designees"] == ["psup:12345"]
@@ -93,7 +92,7 @@ def test_route_ne_sert_jamais_le_raisonnement(api, monkeypatch, caplog, levier):
     fin = t[-1]
     journal = [json.loads(r.getMessage()) for r in caplog.records if r.getMessage().startswith('{"route"')][-1]
     if levier is None:
-        assert "</think>" not in texte and texte == f"{gr.GARDE_RIEN} {SECOURS_FIN}"
+        assert "</think>" not in texte and texte == "Désolée, je n'ai pas réussi à finaliser ma réponse. Tu peux reposer ta question ?"
         assert fin["secours"] == "vide"
         assert journal["garde_rendu"]["motif"] == "raisonnement"
     else:

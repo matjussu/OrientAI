@@ -8,7 +8,7 @@ modèle (liens inventés, relevés datés de 2027). Rien dans le rendu ne les ar
 
 Ce que la garde fait : sur l'un de ces motifs, le texte entier est remplacé par le secours du code, construit comme
 celui de l'échéance (`src/v2/pipeline.py`, `_secours`) : les fiches lues dans le tour, chaque chiffre avec son libellé
-et son année, sinon la phrase fixe. Couper avant « </think> » ne suffit pas : sur V-SAN-11.1, la partie qui suit la
+et son année, sinon la phrase fixe (décision de Matteo 13669). Couper avant « </think> » ne suffit pas : sur V-SAN-11.1, la partie qui suit la
 balise affirme que la LAS maths de Nancy n'existe pas et conseille d'abandonner la médecine, ce que la partie qui la
 précède contredit (banc du 27/10, réponse servie). Le texte écrit par le modèle après sa balise n'est pas plus sûr que
 celui d'avant.
@@ -32,9 +32,11 @@ SABOTAGES = ("garde_rendu_absente",)
 RAISONNEMENT = re.compile(r"</?\s*think\s*>", re.IGNORECASE)
 # En-tête de bloc « Sources : », seul ou en début de ligne de liste (« - Sources : ... » de V-SAN-11.1), gras compris.
 TETE_SOURCES = re.compile(r"^[ \t]*(?:[-*•][ \t]*)?\**[ \t]*Sources[ \t]*\**[ \t]*:", re.MULTILINE)
-# Formulation proposée, à valider par Matteo (texte vu par l'élève) ; la fin reprend celle du secours de l'échéance.
-GARDE_TETE = "Je n'ai pas pu mettre ma réponse au propre. Voici ce que j'ai déjà vérifié dans les données officielles :"
-GARDE_RIEN = "Je n'ai pas pu mettre ma réponse au propre."
+# Phrase vue par l'élève : décision de Matteo 13669 (27/10), « Désolée, je n'ai pas réussi à finaliser ma réponse. Tu
+# peux reposer ta question ? ». Avec des fiches lues, la liste du code s'insère entre ses deux phrases.
+GARDE_RIEN = "Désolée, je n'ai pas réussi à finaliser ma réponse."
+GARDE_FIN = "Tu peux reposer ta question ?"
+GARDE_TETE = f"{GARDE_RIEN} Voici ce que j'ai déjà vérifié dans les données officielles :"
 
 
 def _sabotage() -> str | None:
@@ -70,16 +72,16 @@ def _nom(id_: str, par_id: dict) -> str:
 
 def remplacement(trace: dict, par_id: dict | None = None) -> tuple[str, list[str], list[dict]]:
     """Texte du code, formations qu'il nomme, valeurs qui portent ses chiffres. Aucun appel au modèle."""
-    from src.v2.pipeline import SECOURS_FIN, SECOURS_MAX_FORMATIONS, _chiffres_du_secours
+    from src.v2.pipeline import SECOURS_MAX_FORMATIONS, _chiffres_du_secours
     lues = _fiches_lues(trace)
     ids = list(lues)[:SECOURS_MAX_FORMATIONS]
     if not ids:
-        return f"{GARDE_RIEN} {SECOURS_FIN}", [], []
+        return f"{GARDE_RIEN} {GARDE_FIN}", [], []
     lignes = []
     for id_ in ids:
         lignes.append(f"- **{_nom(id_, {} if par_id is None else par_id)}**")
         lignes += [f"  - {x}" for x in _chiffres_du_secours(lues[id_])]
-    return "\n".join([GARDE_TETE, "", *lignes, "", SECOURS_FIN]), ids, [v for i in ids for v in lues[i]]
+    return "\n".join([GARDE_TETE, "", *lignes, "", GARDE_FIN]), ids, [v for i in ids for v in lues[i]]
 
 
 def appliquer(texte: str, trace: dict, par_id: dict | None = None) -> str:

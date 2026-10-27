@@ -92,5 +92,5 @@ Pendant un build, l'ancien déploiement sert jusqu'au SUCCESS du nouveau (lots p
 - Qu'une panne comme celle du 27/10 ne rende aucun octet en flux (supposé ; la panne n'est pas rejouable).
 - `prompt_tokens_details` : Scaleway l'omet parfois dans l'usage du flux (1 cas sur 2 à la sonde du 27/10), le champ
   `cache` du journal vaut alors None ; coût inchangé (pas de tarif cache pour `glm-5.3`).
-- La formulation du secours de la garde (« Je n'ai pas pu mettre ma réponse au propre. ») : proposée, à valider par
-  Matteo.
+- Rien sur la formulation : décidée par Matteo (13669), « Désolée, je n'ai pas réussi à finaliser ma réponse. Tu peux
+  reposer ta question ? ».
