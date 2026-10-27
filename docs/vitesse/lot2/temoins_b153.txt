@@ -1,0 +1,18 @@
+Témoins de B153 (la bascule vers Mistral ne rejoue pas « none »), 27/10, ordre 2026-10-27-0735, go de Jarvis.
+
+Tests : tests/test_vitesse_lot2.py, test_b153_* (4). Mistral factice qui refuse « none » par un 400, comme mesuré par la
+sonde du 26/10 (docs/vitesse/lot1/sondes/repli_mistral.json, BACKLOG B148 ; « low » accepté).
+
+1. Version fautive (src/api/cerveau.py avant la correction, l'arbre de travail au commit 1e3658d6), tests écrits avant
+   la correction : 2 failed, 14 passed
+   - test_b153_secours_retire_none : mistralai SDKError (Mistral a reçu « none » et l'a refusé)
+   - test_b153_tour_v2q_aboutit_quand_scaleway_tombe : le tour ne va pas au bout
+2. Version corrigée : 16 passed (tests/test_vitesse_lot2.py), et 55 passed avec tests/api/test_cerveau.py.
+3. Levier explicite (règle 9) : ORIENTIA_SABOTAGE_CERVEAU=secours_rejoue_effort remet l'ancien rejeu tel quel ;
+   test_b153_falsification_secours_rejoue_effort exige alors l'échec (SDKError, échec « HTTP 400 » relevé chez Mistral).
+
+Seul « none » est retiré (EFFORTS_REFUSES_MISTRAL) : « low » passe tel quel (test_b153_secours_garde_un_effort_admis).
+Le relevé des fournisseurs porte effort_retire = « none » sur le secours concerné. src_v2_sha inchangé (b330b527aef3) :
+cerveau.py est dans src/api, hors de l'empreinte.
+
+Suite complète après la correction, base de la v2p : 4984 passed, 51 skipped, 0 failed, 548 s.
