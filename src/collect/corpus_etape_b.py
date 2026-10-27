@@ -28,10 +28,11 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from src.collect.alternance import Alternance
+from src.collect.alternance import _PAR_DEFAUT, Alternance
 from src.collect.communes import ReferentielCommunes
 from src.collect.couts import CalculCout
 from src.collect.domaines import charger_table
+from src.collect.inclusion import TABLE as TABLE_INCLUSION, Inclusion
 from src.collect.insertion import CalculInsertion
 from src.collect.sources_officielles import RACINE, charger_verrou, chemin_verifie
 from src.collect.valeur_sourcee import Referentiel
@@ -48,14 +49,17 @@ def lire_csv(chemin: Path) -> list[dict]:
 
 
 class ConstructeurEtapeB1:
-    def __init__(self, cout: CalculCout, alternance: Alternance, insertion: CalculInsertion, regles: list) -> None:
+    def __init__(self, cout: CalculCout, alternance: Alternance, insertion: CalculInsertion, regles: list,
+                 domaines_apprentissage=_PAR_DEFAUT) -> None:
         self.cout = cout
         self.alternance = alternance
         self.insertion = insertion
         self.regles = regles
+        # Par défaut ceux de la table d'inclusion ; None = tous les domaines (construction à blanc).
+        self.domaines_apprentissage = domaines_apprentissage
 
     @classmethod
-    def depuis_sources(cls) -> ConstructeurEtapeB1:
+    def depuis_sources(cls, inclusion: Path = TABLE_INCLUSION) -> ConstructeurEtapeB1:
         ref = Referentiel()
         communes = ReferentielCommunes(chemin_verifie("insee_cog_communes_2025"), chemin_verifie("insee_cog_comer_2025"))
         paysage = {
@@ -71,6 +75,7 @@ class ConstructeurEtapeB1:
                 inserjeunes_cfa=lire_csv(chemin_verifie("inserjeunes_cfa_bts")),
             ),
             regles=charger_table(),
+            domaines_apprentissage=Inclusion.charger(inclusion).domaines_apprentissage(),
         )
 
     def construire(self, entree: list[dict]) -> list[dict]:
@@ -82,7 +87,7 @@ class ConstructeurEtapeB1:
                 fiche["alternance"] = self.alternance.rattacher(fiche)
                 fiche["insertion"] = self.insertion.calculer(fiche)
             sortie.append(fiche)
-        for fiche in self.alternance.fiches(self.regles):
+        for fiche in self.alternance.fiches(self.regles, self.domaines_apprentissage):
             fiche["cout"] = self.cout.calculer(fiche)
             fiche["insertion"] = self.insertion.calculer(fiche)
             sortie.append(fiche)
@@ -124,12 +129,14 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Construit le corpus de l'étape B-1 (donnée verticale).")
     ap.add_argument("--entree", type=Path, default=ENTREE)
     ap.add_argument("--sortie", type=Path, default=SORTIE)
+    ap.add_argument("--inclusion", type=Path, default=TABLE_INCLUSION,
+                    help="table du périmètre (défaut : data/reference/domaines/inclusion.csv)")
     args = ap.parse_args(argv)
     if args.sortie.resolve() == args.entree.resolve():
         ap.error("la sortie doit être distincte du corpus d'entrée")
 
     entree = json.loads(args.entree.read_text(encoding="utf-8"))
-    corpus = ConstructeurEtapeB1.depuis_sources().construire(entree)
+    corpus = ConstructeurEtapeB1.depuis_sources(args.inclusion).construire(entree)
 
     args.sortie.parent.mkdir(parents=True, exist_ok=True)
     args.sortie.write_text(json.dumps(corpus, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -139,6 +146,7 @@ def main(argv: list[str] | None = None) -> int:
         "entree": {"chemin": str(args.entree), "sha256": _sha256(args.entree), "fiches": len(entree)},
         "sortie": {"chemin": str(args.sortie), "sha256": _sha256(args.sortie), "fiches": len(corpus)},
         "sources": {k: v.get("sha256") for k, v in charger_verrou().items()},
+        "table_inclusion": {"chemin": str(args.inclusion), "sha256": _sha256(args.inclusion)},
         "fiches_apprentissage": sum(1 for f in corpus if f.get("source") == "parcoursup_apprentissage"),
         "remplissage": remplissage(corpus),
         "rattachements": rattachements(corpus),

@@ -30,10 +30,13 @@ SOURCE_ID = "parcoursup_apprentissage_2025"
 MILLESIME = "session 2025"
 RATTACHEMENT = "meme_diplome_meme_uai_ou_meme_commune"
 
-# Domaines de la démo (table `data/reference/domaines_parcoursup.csv`) pour lesquels une fiche
-# d'apprentissage est créée. Les autres formations d'apprentissage servent seulement au
-# rattachement des fiches scolaires.
-DOMAINES_DEMO = frozenset({"informatique", "cyber", "data_ia", "sante", "sciences_fondamentales", "eco_gestion"})
+# Domaines pour lesquels une fiche d'apprentissage est créée : ceux du périmètre de la base, lus dans la table
+# `data/reference/domaines/inclusion.csv` (lot L0 de la couverture totale, ordre 2026-10-27-0900 ; avant, la constante
+# DOMAINES_DEMO). Les autres formations d'apprentissage servent seulement au rattachement des fiches scolaires.
+# Hors table A, une formation n'a pas de domaine : la construction à blanc (`None`, tous les domaines) la range dans
+# DOMAINE_HORS_TABLE.
+DOMAINE_HORS_TABLE = ("autre", "hors_table")
+_PAR_DEFAUT = object()
 
 # Filière très agrégée du jeu apprentissage -> vocabulaire `fili_code` des fiches de l'étape A.
 # Les autres filières du jeu (formation professionnelle, certificat de spécialisation, DEUST, DCG,
@@ -128,8 +131,12 @@ class Alternance:
         return self.ref.disponible(valeur, SOURCE_ID, MILLESIME, RATTACHEMENT)
 
     # ── fiches des formations d'apprentissage ───────────────────────────────────────────────
-    def fiches(self, regles: list) -> list[dict]:
-        """Fiches `parcoursup_apprentissage` des domaines de la démo, dans l'ordre du jeu."""
+    def fiches(self, regles: list, domaines=_PAR_DEFAUT) -> list[dict]:
+        """Fiches `parcoursup_apprentissage` des domaines du périmètre (`domaines`, par défaut ceux de la table
+        d'inclusion ; None = tous), dans l'ordre du jeu."""
+        if domaines is _PAR_DEFAUT:
+            from src.collect.inclusion import Inclusion
+            domaines = Inclusion.charger().domaines_apprentissage()
         source, collecte = self.ref.source(SOURCE_ID)
         sortie = []
         for ligne in self.lignes:
@@ -139,7 +146,9 @@ class Alternance:
             intitule = " ".join(x for x in (nom, _texte(ligne.get("detail_forma"))) if x)
             classe = classer(regles, fili, ligne.get("form_lib_voe_acc"), intitule,
                              _SUFFIXE.sub("", filiere_detaillee or ""))
-            if not classe or classe[0] not in DOMAINES_DEMO:
+            if domaines is None:
+                classe = classe or DOMAINE_HORS_TABLE
+            elif not classe or classe[0] not in domaines:
                 continue
             type_formation = decrire(fili, nom, None, _SUFFIXE.sub("", filiere_detaillee or ""))
             niveau, niveau_origine = niveau_vise(fili, nom)

@@ -37,6 +37,7 @@ from src.collect import (controles_eco, graphe_debouches, graphe_domaines, graph
                          graphe_metiers)
 from src.collect.communes import ReferentielCommunes, cle_nom
 from src.collect.sources_officielles import RACINE, charger_verrou, chemin_verifie
+from src.collect.inclusion import TABLE as TABLE_INCLUSION, Inclusion
 from src.collect.valeur_sourcee import SOURCES_LUES
 
 CORPUS_DEFAUT = RACINE / "data/processed/formations_etape_b2.json"
@@ -46,35 +47,9 @@ TABLE_DOMAINES = RACINE / "data/reference/domaines_parcoursup.csv"
 TABLE_TYPES = RACINE / "data/reference/types_etape_c.csv"
 TABLE_CHAMPS = RACINE / "data/reference/champs_etape_c.csv"
 
-# ── Périmètre (contrat §2, décisions Q2 et Q3 de Matteo) ─────────────────────────────────────
-DOMAINES_DIRECTS = {"informatique", "cyber", "data_ia", "sante"}
-REGLES_MATHS = {"M01", "M02", "M03"}
-# Domaine économie-gestion, lot 1 (ordre 2026-10-22-1450, contrat docs/domaines/eco_gestion/, décisions de Matteo 13369) :
-# seules les règles E de la table A font entrer une fiche. Le corpus porte aussi `eco_gestion` par héritage du corpus v1
-# (`anterieur`, `cascade`), BTS compris (lot 2) : ces fiches restent dehors.
-REGLES_ECO = {"E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08", "E09"}
-# Exclusion écrite et comptée (contrat v0.1 §2) : la règle M01 de la table A range dans les prépas
-# scientifiques une préparation « ENS Paris-Saclay arts et design » (5 fiches le 23/09/2026).
-# Défaut de la table A, à corriger dans la table ; en attendant, exclu ici.
-EXCLUSIONS = (
-    {"regle": "M01", "filiere_commence_par": "Ecole normale supérieure Paris Saclay",
-     "motif": "préparation ENS arts et design classée en prépa scientifique par la règle M01 (défaut de la table A)"},
-)
-SECTEURS_MASTERS = {
-    "Informatique": "informatique", "Mathématique et informatique": "informatique",
-    "Mathématiques": "sciences_fondamentales", "Mathématiques appliquées et sciences sociales": "sciences_fondamentales",
-    # Lot 1 éco-gestion : secteurs SISE de MonMaster 2025 (1 127 parcours au coeur, 20 AES, 90 MBFA ; mesure du 22/10,
-    # docs/domaines/eco_gestion/mesures/perimetre_2026-10-22.json, `monmaster_2025`).
-    "Sciences économiques": "eco_gestion", "Sciences de gestion": "eco_gestion",
-    "Pluridisciplinaire sciences économiques et gestion": "eco_gestion",
-    "Administration économique et sociale": "eco_gestion",
-    "Pluridisciplinaire droit, sciences économiques, AES": "eco_gestion",
-}
-# Mentions d'un secteur retenu qui restent dehors, comptées à la construction (décision Matteo 13369, Q2 : AEI exclu, à
-# rouvrir avec le droit ; 10 parcours au 22/10).
-MENTIONS_MASTERS_EXCLUES = {
-    ("Pluridisciplinaire droit, sciences économiques, AES", "ADMINISTRATION ET ECHANGES INTERNATIONAUX"),
-}
+# ── Périmètre : table `data/reference/domaines/inclusion.csv` (lot L0 de la couverture totale, ordre 2026-10-27-0900).
+# Elle reprend ligne pour ligne les anciennes constantes (DOMAINES_DIRECTS, REGLES_MATHS, REGLES_ECO, EXCLUSIONS,
+# SECTEURS_MASTERS, MENTIONS_MASTERS_EXCLUES), avec la décision qui fonde chacune ; ajouter un domaine = des lignes.
 SUFFIXE_APPRENTISSAGE = " - en apprentissage"
 
 # ── Pages publiques (concordance, contrat results/concordance/CONTRAT.md) ───────────────────
@@ -257,9 +232,11 @@ def _num(x):
 
 # ── Construction ───────────────────────────────────────────────────────────────────────────
 class Constructeur:
-    def __init__(self, corpus: list[dict], sabotage: str | None = None, avec_verrou: bool = True):
+    def __init__(self, corpus: list[dict], sabotage: str | None = None, avec_verrou: bool = True,
+                 inclusion: Inclusion | None = None):
         self.corpus = corpus
         self.sabotage = sabotage
+        self.inclusion = inclusion or Inclusion.charger()
         self.types = charger_types(sabotage=sabotage)
         self.types_sans_intitule = [r for r in charger_types() if r.motif_intitule is None]
         self.champs = charger_champs()
@@ -443,15 +420,10 @@ class Constructeur:
     def dans_perimetre(self, f: dict) -> bool:
         if f.get("source") not in ("parcoursup", "parcoursup_apprentissage"):
             return False
-        dom, regle = f.get("domaine"), f.get("domaine_regle")
-        return (dom in DOMAINES_DIRECTS or (dom == "sciences_fondamentales" and regle in REGLES_MATHS)
-                or (dom == "eco_gestion" and regle in REGLES_ECO))
+        return self.inclusion.postbac(f.get("domaine"), f.get("domaine_regle"))
 
     def exclusion(self, f: dict) -> dict | None:
-        for e in EXCLUSIONS:
-            if f.get("domaine_regle") == e["regle"] and (f.get("filiere_detaillee") or "").startswith(e["filiere_commence_par"]):
-                return e
-        return None
+        return self.inclusion.exclusion(f.get("domaine_regle"), f.get("filiere_detaillee"))
 
     def selection(self) -> list[dict]:
         if self.sabotage == "perimetre":
@@ -802,10 +774,10 @@ class Constructeur:
     # ── masters (brut MonMaster 2025 verrouillé)
     def masters(self) -> None:
         for m in self.masters_bruts:
-            dom = SECTEURS_MASTERS.get(m.get("secteur_disci_lib"))
+            dom = self.inclusion.domaine_master(m.get("secteur_disci_lib"))
             if dom is None:
                 continue
-            if (m.get("secteur_disci_lib"), m.get("mention")) in MENTIONS_MASTERS_EXCLUES:
+            if self.inclusion.master_exclu(m.get("secteur_disci_lib"), m.get("mention")):
                 self.l.compte(f"masters_exclus:{m.get('mention')}")
                 continue
             id_ = f"mm:{m['ifc']}"
@@ -1139,6 +1111,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--corpus", type=Path, default=CORPUS_DEFAUT)
     ap.add_argument("--sortie", type=Path, default=SORTIE_DEFAUT)
     ap.add_argument("--sans-copie-resultats", action="store_true", help="ne recopie pas le manifeste dans results/")
+    ap.add_argument("--inclusion", type=Path, default=TABLE_INCLUSION,
+                    help="table du périmètre (défaut : data/reference/domaines/inclusion.csv)")
     ap.add_argument("--ecrire-reference-derive", action="store_true",
                     help="geste nommé : fige les faits de cette construction comme référence du contrôle de dérive "
                          "(data/reference/debouches/derive_reference.csv)")
@@ -1156,7 +1130,7 @@ def main(argv: list[str] | None = None) -> int:
 
     corpus_octets = args.corpus.read_bytes()
     corpus = json.loads(corpus_octets)
-    c = Constructeur(corpus, sabotage=sabotage)
+    c = Constructeur(corpus, sabotage=sabotage, inclusion=Inclusion.charger(args.inclusion))
     lignes = c.construire()
     refs = graphe_debouches.References.charger()
     sources = graphe_debouches.colonnes_source(c.table_sources() + [graphe_fil_maths.source_annexe(),
@@ -1204,6 +1178,7 @@ def main(argv: list[str] | None = None) -> int:
         "table_domaines": {"sha256": sha256_fichier(TABLE_DOMAINES)},
         "table_types": {"sha256": sha256_fichier(TABLE_TYPES)},
         "table_champs": {"sha256": sha256_fichier(TABLE_CHAMPS)},
+        "table_inclusion": {"chemin": str(args.inclusion), "sha256": sha256_fichier(args.inclusion)},
         "bruts": {k: c.verrou[k]["sha256"] for k in ("parcoursup_2025", "parcoursup_apprentissage_2025",
                                                      "monmaster_2025", "geo_api_communes", "insee_cog_communes_2025",
                                                      "insersup", "insersup_salaires_2022", "inserjeunes_bts",
@@ -1221,7 +1196,7 @@ def main(argv: list[str] | None = None) -> int:
     }
     meta = {"commande": "python -m src.collect.base_etape_c", "contrat": "results/donnee_etape_c/CONTRACT.md v1.2",
             "sabotage": sabotage, "entrees": entrees, "comptes_construction": dict(sorted(lignes.comptes.items())),
-            "exclusions": list(EXCLUSIONS), "fil_maths": fil.meta(),
+            "exclusions": c.inclusion.exclusions_postbac, "fil_maths": fil.meta(),
             "metiers": metiers.meta(), "insertion_nationale": nationale.meta()}
     # Construction dans un fichier provisoire : une base refusée par un contrôle bloquant ne prend jamais la place
     # de la base attendue (contrat 1 : « rejeté par construction », la construction s'arrête).
