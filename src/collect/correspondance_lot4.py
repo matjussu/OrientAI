@@ -51,10 +51,14 @@ PERIMETRE = (("bts", "Services informatiques aux organisations"),
              # Lot 1 éco-gestion (ordre 2026-10-22-1450, contrat section 3 : 13 parcours de BUT, DCG) : mêmes règles.
              ("but", "Gestion des entreprises et des administrations"), ("but", "Techniques de commercialisation"),
              ("but", "Gestion administrative et commerciale des organisations"),
-             ("dcg", "Diplôme de Comptabilité et de Gestion"))
+             ("dcg", "Diplôme de Comptabilité et de Gestion"),
+             # Lot L1 (ordre 2026-10-27-1200) : tout BTS entré par son groupe NSF (domaine_regle « NSF:... »). Une filière
+             # sans FOR trouvée n'arrête pas la table : elle est rendue par `sans_for` pour la relecture.
+             ("bts", "*NSF"))
 TYPES = {"bts": ("bts", "autre"), "but": ("but",), "cs": ("autre",), "dcg": ("autre",)}  # deux BTS en apprentissage typés « autre » (08/10)
 INTITULE_CS = "Certificat de Spécialisation"   # B16 : un CS se lit aussi à son intitulé (graphe_metiers.INTITULE_CS)
 MOTS_VIDES = {"DE", "D", "DU", "DES", "LA", "LE", "LES", "L", "EN", "ET"}
+SANS_FOR: list[dict] = []   # lot L1 : filières de BTS du périmètre NSF sans FOR unique, rendues à la relecture
 
 
 def norme(texte: str) -> str:
@@ -75,15 +79,24 @@ def noeud(niveau: str, libelle_for: str) -> str:
 
 def lignes(con: sqlite3.Connection, for_libelle: dict[str, str]) -> list[dict]:
     fiches = Counter()
-    for typ, fil, intitule in con.execute("SELECT type, filiere, intitule FROM formation"):
+    nsf = set()
+    # Lot L1 : une filière qui a déjà sa ligne de correspondance santé (lot 2, relue) garde celle-là.
+    sante = {(x["type"], x["filiere"]) for x in lire(TABLE.with_name("correspondance_for_sante.csv"))}
+    for typ, fil, intitule, regle in con.execute("SELECT type, filiere, intitule, domaine_regle FROM formation"):
         for niv, debut in PERIMETRE:
             if niv == "cs" and not (intitule or "").startswith(INTITULE_CS):
                 continue
-            if typ in TYPES[niv] and (fil == debut or (debut.endswith("Option") and (fil or "").startswith(debut))):
+            if debut == "*NSF":
+                if typ in TYPES[niv] and (regle or "").startswith("NSF:") and (typ, fil) not in sante and not any(
+                        fil == d or (d.endswith("Option") and (fil or "").startswith(d)) for n, d in PERIMETRE if d != "*NSF"):
+                    fiches[(niv, fil)] += 1
+                    nsf.add((niv, fil))
+            elif typ in TYPES[niv] and (fil == debut or (debut.endswith("Option") and (fil or "").startswith(debut))):
                 fiches[(niv, fil)] += 1
     for niv, debut in PERIMETRE:
-        if not any(n == niv and (f == debut or f.startswith(debut)) for n, f in fiches):
+        if debut != "*NSF" and not any(n == niv and (f == debut or f.startswith(debut)) for n, f in fiches):
             raise ValueError(f"périmètre : aucune fiche pour {niv} « {debut} »")
+    SANS_FOR.clear()
     out = []
     for (niv, fil), n in sorted(fiches.items()):
         m = re.fullmatch(r"(.*) - Option ([A-Z]) : (.*)", fil)
@@ -94,12 +107,20 @@ def lignes(con: sqlite3.Connection, for_libelle: dict[str, str]) -> list[dict]:
         elif niv == "bts" and m:
             mode, cible = "option_filiere", mots(f"BTS {m.group(1)} option {m.group(2)} {m.group(3)}")
             fos = [fo for fo, lib in for_libelle.items() if mots(lib) == cible]
+        elif niv == "bts" and (niv, fil) in nsf and [fo for fo, lib in for_libelle.items()
+                                                      if mots(lib) in (mots(f"BTS {fil}"), mots(f"BTSA {fil}"))]:
+            # Lot L1 : BTS sans option, la seule FOR « BTS <filière> » (ou BTSA), mêmes mots.
+            mode = "diplome"
+            fos = [fo for fo, lib in for_libelle.items() if mots(lib) in (mots(f"BTS {fil}"), mots(f"BTSA {fil}"))]
         elif niv == "bts":
             mode, debut = "options_toutes", mots(f"BTS {fil} option")
             fos = [fo for fo, lib in for_libelle.items() if mots(lib)[:len(debut)] == debut]
         else:
             mode, debut = "parcours_fl", mots(f"BUT {fil} parcours")
             fos = [fo for fo, lib in for_libelle.items() if mots(lib)[:len(debut)] == debut]
+        if (niv, fil) in nsf and (not fos or (mode in ("option_filiere", "diplome") and len(fos) != 1)):
+            SANS_FOR.append({"niveau": niv, "filiere": fil, "fiches": n, "mode": mode, "fos": sorted(fos)})
+            continue
         if not fos or (mode in ("option_filiere", "diplome") and len(fos) != 1):
             raise ValueError(f"{niv} « {fil} » : FOR {sorted(fos)} (règle : une seule pour une option, au moins une sinon)")
         for fo in sorted(fos):
@@ -156,6 +177,7 @@ def main() -> int:
             return 1
         return 0
     ecrire(neuves)
+    print(f"lot L1 : {len(SANS_FOR)} filières de BTS sans FOR unique ({sum(x['fiches'] for x in SANS_FOR)} fiches)")
     print(f"{len(neuves)} lignes, {len({x['filiere'] for x in neuves})} filières, "
           f"{sum(int(x['fiches']) for x in {x['filiere']: x for x in neuves}.values())} fiches")
     return 0
