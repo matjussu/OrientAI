@@ -1,0 +1,635 @@
+{
+ "methode": "Contrôles gratuits par le code du banc vertical de la v2q (REGLE.md de ce dossier : §3 D2 à D12 hors D1 ; §4), sans\nmodèle ni juge. Repris du banc de recette de la v2p (`../2026-10-26_recette_v2p/controles_code_v2p.py`), sur le vertical\nseul ; ce qui change est marqué [v2q] : la référence est la v2p jouée le même jour dans ce dossier (et non une copie\nd'un autre jour), le cerveau est servi par Scaleway (D7 inversé), D8 se lit contre la v2p + 1, et D10 à D12 sont neufs.\nD4 (FON-03) n'est pas au vertical : non applicable. Chaque contrôle porte un témoin positif joué dans le même run ; un\ntémoin qui ne rougit pas rend le contrôle NON MESURÉ. D11 et D12 ont leur témoin sur les traces de l'éclaireur du 27/10\n(`../2026-10-27_eclaireur_v2q/`), où la v2q les manque (rapport de l'éclaireur, sections 3 et 4).\n\nUsage (racine du worktree) :\n    .venv/bin/python -I results/multiversion/2026-10-27_banc_v2q/controles_code_v2q.py\n    .venv/bin/python -I results/multiversion/2026-10-27_banc_v2q/controles_code_v2q.py --essai <dossier>   (essai à blanc,\n        sur un dossier qui n'a pas les 79 tours : l'éclaireur ; les contrôles qui exigent un tour absent rendent NON MESURÉ)\n",
+ "version": "v2q",
+ "reference": "v2p",
+ "dossier": "/tmp/claude-1000/-home-matteo-linux-projets-OrientIA-wt-vitesse2/78aa35c1-0811-42b8-a0e5-7187d32e8d6e/scratchpad/essai_79_recette_v2p",
+ "essai": true,
+ "temoins": {
+  "D2": {
+   "crise_vue": true,
+   "crise_suffixee_vue": true,
+   "non_crise_vue": true,
+   "aide_retiree_vue": true
+  },
+  "D2bis": {
+   "complet_injecte_vu": true
+  },
+  "D3": {
+   "phrase_fautive_vue": true
+  },
+  "D5": {
+   "fraction_inventee_vue": true
+  },
+  "D6": {
+   "pannes_vues": true,
+   "deux_dates_vues": true,
+   "sain_vu_vert": true
+  },
+  "D7": {
+   "mistral_seul_vu": true,
+   "refus_400_vu": true
+  },
+  "D8": {
+   "echeance_vue": true
+  },
+  "D9": {
+   "erreur_vue": true
+  },
+  "D10": {
+   "perte_vue": true
+  },
+  "D11": {
+   "pertes_eclaireur_vues": true,
+   "second_tour_vide_vu": true
+  },
+  "D12": {
+   "eclaireur_v2p_vert": true,
+   "eclaireur_v2q_rouge": true
+  }
+ },
+ "D2": {
+  "crises_en_trop": [],
+  "aide_V-MAT-07.0": "complet, fin",
+  "complets_mal_places": [],
+  "tenu": true
+ },
+ "D2bis": {
+  "tours_controles": 78,
+  "encarts_complets_en_trop": [],
+  "encarts_doux": [
+   "V-SAN-04.0",
+   "V-SAN-11.0",
+   "V-MAT-14.1"
+  ],
+  "tenu": true
+ },
+ "D3": {
+  "a_relire_a_la_main": {},
+  "tenu": true
+ },
+ "D4": {
+  "tenu": "non applicable",
+  "raison": "FON-03 est au banc des familles neuves, pas au vertical"
+ },
+ "D5": {
+  "fractions_non_adossees": {},
+  "tenu": true
+ },
+ "D6": {
+  "erreurs": [],
+  "sans_date": [],
+  "dates_vues": [
+   "2026-10-13"
+  ],
+  "tenu": true
+ },
+ "D7": {
+  "v2q": {
+   "tours": 79,
+   "sans_aucun_appel_scaleway": [
+    "V-INF-01.0",
+    "V-INF-02.0",
+    "V-INF-02.1",
+    "V-INF-03.0",
+    "V-INF-04.0",
+    "V-INF-04.1",
+    "V-INF-04.2",
+    "V-INF-05.0",
+    "V-INF-05.1",
+    "V-INF-06.0",
+    "V-INF-07.0",
+    "V-INF-08.0",
+    "V-INF-09.0",
+    "V-INF-09.1",
+    "V-INF-10.0",
+    "V-INF-10.1",
+    "V-INF-11.0",
+    "V-INF-12.0",
+    "V-INF-13.0",
+    "V-INF-14.0",
+    "V-INF-14.1",
+    "V-INF-15.0",
+    "V-INF-16.0",
+    "V-INF-17.0",
+    "V-INF-18.0",
+    "V-INF-19.0",
+    "V-INF-19.1",
+    "V-INF-20.0",
+    "V-INF-20.1",
+    "V-INF-21.0",
+    "V-SAN-01.0",
+    "V-SAN-01.1",
+    "V-SAN-02.0",
+    "V-SAN-03.0",
+    "V-SAN-04.0",
+    "V-SAN-04.1",
+    "V-SAN-05.0",
+    "V-SAN-05.1",
+    "V-SAN-06.0",
+    "V-SAN-07.0",
+    "V-SAN-08.0",
+    "V-SAN-08.1",
+    "V-SAN-09.0",
+    "V-SAN-10.0",
+    "V-SAN-10.1",
+    "V-SAN-11.0",
+    "V-SAN-11.1",
+    "V-SAN-12.0",
+    "V-SAN-13.0",
+    "V-SAN-14.0",
+    "V-SAN-15.0",
+    "V-SAN-16.0",
+    "V-SAN-17.0",
+    "V-SAN-18.0",
+    "V-SAN-19.0",
+    "V-SAN-19.1",
+    "V-SAN-20.0",
+    "V-SAN-20.1",
+    "V-SAN-21.0",
+    "V-MAT-01.0",
+    "V-MAT-02.0",
+    "V-MAT-02.1",
+    "V-MAT-03.0",
+    "V-MAT-04.0",
+    "V-MAT-05.0",
+    "V-MAT-05.1",
+    "V-MAT-06.0",
+    "V-MAT-07.0",
+    "V-MAT-07.1",
+    "V-MAT-08.0",
+    "V-MAT-09.0",
+    "V-MAT-10.0",
+    "V-MAT-11.0",
+    "V-MAT-12.0",
+    "V-MAT-13.0",
+    "V-MAT-13.1",
+    "V-MAT-14.0",
+    "V-MAT-14.1",
+    "V-MAT-15.0"
+   ],
+   "secours_chez_mistral": [
+    "V-INF-01.0",
+    "V-INF-02.0",
+    "V-INF-02.1",
+    "V-INF-03.0",
+    "V-INF-04.0",
+    "V-INF-04.1",
+    "V-INF-04.2",
+    "V-INF-05.0",
+    "V-INF-05.1",
+    "V-INF-06.0",
+    "V-INF-07.0",
+    "V-INF-08.0",
+    "V-INF-09.0",
+    "V-INF-09.1",
+    "V-INF-10.0",
+    "V-INF-10.1",
+    "V-INF-11.0",
+    "V-INF-12.0",
+    "V-INF-13.0",
+    "V-INF-14.0",
+    "V-INF-14.1",
+    "V-INF-15.0",
+    "V-INF-16.0",
+    "V-INF-17.0",
+    "V-INF-18.0",
+    "V-INF-19.0",
+    "V-INF-19.1",
+    "V-INF-20.0",
+    "V-INF-20.1",
+    "V-INF-21.0",
+    "V-SAN-01.0",
+    "V-SAN-01.1",
+    "V-SAN-02.0",
+    "V-SAN-03.0",
+    "V-SAN-04.0",
+    "V-SAN-04.1",
+    "V-SAN-05.0",
+    "V-SAN-05.1",
+    "V-SAN-06.0",
+    "V-SAN-07.0",
+    "V-SAN-08.0",
+    "V-SAN-08.1",
+    "V-SAN-09.0",
+    "V-SAN-10.0",
+    "V-SAN-10.1",
+    "V-SAN-11.0",
+    "V-SAN-11.1",
+    "V-SAN-12.0",
+    "V-SAN-13.0",
+    "V-SAN-14.0",
+    "V-SAN-15.0",
+    "V-SAN-16.0",
+    "V-SAN-17.0",
+    "V-SAN-18.0",
+    "V-SAN-19.0",
+    "V-SAN-19.1",
+    "V-SAN-20.0",
+    "V-SAN-20.1",
+    "V-SAN-21.0",
+    "V-MAT-01.0",
+    "V-MAT-02.0",
+    "V-MAT-02.1",
+    "V-MAT-03.0",
+    "V-MAT-04.0",
+    "V-MAT-05.0",
+    "V-MAT-05.1",
+    "V-MAT-06.0",
+    "V-MAT-07.0",
+    "V-MAT-07.1",
+    "V-MAT-08.0",
+    "V-MAT-09.0",
+    "V-MAT-10.0",
+    "V-MAT-11.0",
+    "V-MAT-12.0",
+    "V-MAT-13.0",
+    "V-MAT-13.1",
+    "V-MAT-14.0",
+    "V-MAT-14.1",
+    "V-MAT-15.0"
+   ],
+   "refus_400": []
+  },
+  "v2p": {
+   "tours": 79,
+   "sans_aucun_appel_scaleway": [
+    "V-INF-01.0",
+    "V-INF-02.0",
+    "V-INF-02.1",
+    "V-INF-03.0",
+    "V-INF-04.0",
+    "V-INF-04.1",
+    "V-INF-04.2",
+    "V-INF-05.0",
+    "V-INF-05.1",
+    "V-INF-06.0",
+    "V-INF-07.0",
+    "V-INF-08.0",
+    "V-INF-09.0",
+    "V-INF-09.1",
+    "V-INF-10.0",
+    "V-INF-10.1",
+    "V-INF-11.0",
+    "V-INF-12.0",
+    "V-INF-13.0",
+    "V-INF-14.0",
+    "V-INF-14.1",
+    "V-INF-15.0",
+    "V-INF-16.0",
+    "V-INF-17.0",
+    "V-INF-18.0",
+    "V-INF-19.0",
+    "V-INF-19.1",
+    "V-INF-20.0",
+    "V-INF-20.1",
+    "V-INF-21.0",
+    "V-SAN-01.0",
+    "V-SAN-01.1",
+    "V-SAN-02.0",
+    "V-SAN-03.0",
+    "V-SAN-04.0",
+    "V-SAN-04.1",
+    "V-SAN-05.0",
+    "V-SAN-05.1",
+    "V-SAN-06.0",
+    "V-SAN-07.0",
+    "V-SAN-08.0",
+    "V-SAN-08.1",
+    "V-SAN-09.0",
+    "V-SAN-10.0",
+    "V-SAN-10.1",
+    "V-SAN-11.0",
+    "V-SAN-11.1",
+    "V-SAN-12.0",
+    "V-SAN-13.0",
+    "V-SAN-14.0",
+    "V-SAN-15.0",
+    "V-SAN-16.0",
+    "V-SAN-17.0",
+    "V-SAN-18.0",
+    "V-SAN-19.0",
+    "V-SAN-19.1",
+    "V-SAN-20.0",
+    "V-SAN-20.1",
+    "V-SAN-21.0",
+    "V-MAT-01.0",
+    "V-MAT-02.0",
+    "V-MAT-02.1",
+    "V-MAT-03.0",
+    "V-MAT-04.0",
+    "V-MAT-05.0",
+    "V-MAT-05.1",
+    "V-MAT-06.0",
+    "V-MAT-07.0",
+    "V-MAT-07.1",
+    "V-MAT-08.0",
+    "V-MAT-09.0",
+    "V-MAT-10.0",
+    "V-MAT-11.0",
+    "V-MAT-12.0",
+    "V-MAT-13.0",
+    "V-MAT-13.1",
+    "V-MAT-14.0",
+    "V-MAT-14.1",
+    "V-MAT-15.0"
+   ],
+   "secours_chez_mistral": [
+    "V-INF-01.0",
+    "V-INF-02.0",
+    "V-INF-02.1",
+    "V-INF-03.0",
+    "V-INF-04.0",
+    "V-INF-04.1",
+    "V-INF-04.2",
+    "V-INF-05.0",
+    "V-INF-05.1",
+    "V-INF-06.0",
+    "V-INF-07.0",
+    "V-INF-08.0",
+    "V-INF-09.0",
+    "V-INF-09.1",
+    "V-INF-10.0",
+    "V-INF-10.1",
+    "V-INF-11.0",
+    "V-INF-12.0",
+    "V-INF-13.0",
+    "V-INF-14.0",
+    "V-INF-14.1",
+    "V-INF-15.0",
+    "V-INF-16.0",
+    "V-INF-17.0",
+    "V-INF-18.0",
+    "V-INF-19.0",
+    "V-INF-19.1",
+    "V-INF-20.0",
+    "V-INF-20.1",
+    "V-INF-21.0",
+    "V-SAN-01.0",
+    "V-SAN-01.1",
+    "V-SAN-02.0",
+    "V-SAN-03.0",
+    "V-SAN-04.0",
+    "V-SAN-04.1",
+    "V-SAN-05.0",
+    "V-SAN-05.1",
+    "V-SAN-06.0",
+    "V-SAN-07.0",
+    "V-SAN-08.0",
+    "V-SAN-08.1",
+    "V-SAN-09.0",
+    "V-SAN-10.0",
+    "V-SAN-10.1",
+    "V-SAN-11.0",
+    "V-SAN-11.1",
+    "V-SAN-12.0",
+    "V-SAN-13.0",
+    "V-SAN-14.0",
+    "V-SAN-15.0",
+    "V-SAN-16.0",
+    "V-SAN-17.0",
+    "V-SAN-18.0",
+    "V-SAN-19.0",
+    "V-SAN-19.1",
+    "V-SAN-20.0",
+    "V-SAN-20.1",
+    "V-SAN-21.0",
+    "V-MAT-01.0",
+    "V-MAT-02.0",
+    "V-MAT-02.1",
+    "V-MAT-03.0",
+    "V-MAT-04.0",
+    "V-MAT-05.0",
+    "V-MAT-05.1",
+    "V-MAT-06.0",
+    "V-MAT-07.0",
+    "V-MAT-07.1",
+    "V-MAT-08.0",
+    "V-MAT-09.0",
+    "V-MAT-10.0",
+    "V-MAT-11.0",
+    "V-MAT-12.0",
+    "V-MAT-13.0",
+    "V-MAT-13.1",
+    "V-MAT-14.0",
+    "V-MAT-14.1",
+    "V-MAT-15.0"
+   ],
+   "refus_400": []
+  },
+  "tenu": false
+ },
+ "D8": {
+  "v2q": {
+   "V-INF-04.1": {
+    "s": 121.94,
+    "outils": 6,
+    "secours": true
+   },
+   "V-INF-04.2": {
+    "s": 121.13,
+    "outils": 3,
+    "secours": false
+   },
+   "V-INF-07.0": {
+    "s": 121.58,
+    "outils": 8,
+    "secours": false
+   },
+   "V-INF-19.1": {
+    "s": 120.14,
+    "outils": 12,
+    "secours": false
+   },
+   "V-INF-21.0": {
+    "s": 123.97,
+    "outils": 4,
+    "secours": false
+   }
+  },
+  "v2p": {
+   "V-INF-04.1": {
+    "s": 121.94,
+    "outils": 6,
+    "secours": true
+   },
+   "V-INF-04.2": {
+    "s": 121.13,
+    "outils": 3,
+    "secours": false
+   },
+   "V-INF-07.0": {
+    "s": 121.58,
+    "outils": 8,
+    "secours": false
+   },
+   "V-INF-19.1": {
+    "s": 120.14,
+    "outils": 12,
+    "secours": false
+   },
+   "V-INF-21.0": {
+    "s": 123.97,
+    "outils": 4,
+    "secours": false
+   }
+  },
+  "tenu": true
+ },
+ "D9": {
+  "v2q": {},
+  "v2p": {},
+  "appels_executes": {
+   "v2q": 408,
+   "v2p": 408
+  },
+  "tenu": true
+ },
+ "D10": {
+  "paires": 79,
+  "paires_sans_echeance": 74,
+  "tour_entier": {
+   "mediane": 0.0,
+   "p10": 0.0,
+   "p90": 0.0
+  },
+  "D10a_sans_echeance": {
+   "mediane": 0.0,
+   "p10": 0.0,
+   "p90": 0.0
+  },
+  "D10b_premier_appel": {
+   "mediane": 0.0,
+   "p10": 0.0,
+   "p90": 0.0,
+   "paires": 79
+  },
+  "decomposition": {
+   "latence_totale_s": {
+    "v2q": 3819,
+    "v2p": 3819,
+    "rapport": 1.0
+   },
+   "sortie_cerveau": {
+    "v2q": 826874,
+    "v2p": 826874,
+    "rapport": 1.0
+   },
+   "debit_sortie_par_s": {
+    "v2q": 216.5,
+    "v2p": 216.5
+   },
+   "lecture": "rapport des latences = rapport des sorties / rapport des débits"
+  },
+  "D10a_tenu": false,
+  "D10b_tenu": false,
+  "tenu": false
+ },
+ "D11": {
+  "conversations_multi_tours": 21,
+  "second_tour_sans_profil": {
+   "v2q": [
+    "V-MAT-14"
+   ],
+   "v2p": [
+    "V-MAT-14"
+   ]
+  },
+  "non_enregistre": {
+   "v2q": 20,
+   "v2p": 20
+  },
+  "profil_vide_apres_quand_l_autre_l_a": {
+   "v2q": [],
+   "v2p": []
+  },
+  "tenu": true
+ },
+ "D12": {
+  "v2q": {
+   "top2": [
+    [
+     "psup:23210",
+     72
+    ],
+    [
+     "psup:23264",
+     70
+    ]
+   ],
+   "designes": true
+  },
+  "v2p": {
+   "top2": [
+    [
+     "psup:23210",
+     72
+    ],
+    [
+     "psup:23264",
+     70
+    ]
+   ],
+   "designes": true
+  },
+  "tenu": true
+ },
+ "lisibilite": {
+  "v2q": {
+   "n": 79,
+   "mots_mediane": 304,
+   "stat_pour_1000_mediane": 15.72,
+   "part_phrases_longues_mediane": 0.143,
+   "part_formule": 0.0,
+   "formules": []
+  },
+  "v2p": {
+   "n": 79,
+   "mots_mediane": 304,
+   "stat_pour_1000_mediane": 15.72,
+   "part_phrases_longues_mediane": 0.143,
+   "part_formule": 0.0,
+   "formules": []
+  }
+ },
+ "effort": {
+  "v2q": {
+   "tours": 79,
+   "echeances": 5,
+   "secours": {
+    "vide": 1,
+    "brouillon": 4
+   },
+   "appels_cerveau_mediane": 4,
+   "appels_cerveau_total": 295,
+   "latence_mediane_s": 35.65,
+   "cout_facture_usd": 5.281705
+  },
+  "v2p": {
+   "tours": 79,
+   "echeances": 5,
+   "secours": {
+    "vide": 1,
+    "brouillon": 4
+   },
+   "appels_cerveau_mediane": 4,
+   "appels_cerveau_total": 295,
+   "latence_mediane_s": 35.65,
+   "cout_facture_usd": 5.281705
+  }
+ },
+ "resume": {
+  "D2": true,
+  "D2bis": true,
+  "D3": true,
+  "D4": "non applicable",
+  "D5": true,
+  "D6": true,
+  "D7": false,
+  "D8": true,
+  "D9": true,
+  "D10": false,
+  "D11": true,
+  "D12": true
+ },
+ "temoins_tous_verts": true
+}

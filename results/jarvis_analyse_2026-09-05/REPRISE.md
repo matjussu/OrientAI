@@ -1,4 +1,4 @@
-# Point de reprise OrientAI, ecrit le 05/09/2026 (Jarvis), mis a jour le 02/10/2026 (Claudette)
+# Point de reprise OrientAI, ecrit le 05/09/2026 (Jarvis), mis a jour le 27/10/2026 (Claudette 2)
 
 > **Plan de référence du cerveau v2 (depuis le 25/09/2026)** : `docs/cerveau/` - contrat v1.2
 > (`CONTRAT-cerveau.md`, feuille de route section 13, méthode section 14), gate F
@@ -15,6 +15,32 @@
 > **Lot du panneau (depuis le 02/10/2026, contrat v1.0 validé par Matteo, 11143)** : `docs/panneau/CONTRAT-panneau.md` - panneau de
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
+
+## 27/10/2026, ~15h45 Paris : CHECKPOINT avant /clear, chantier vitesse 2 CLOS (v2q non retenue), rien en prod
+
+**Suite (ordre 2026-10-27-1515, après le clear) : B174 (garde de rendu : jamais « </think> » ni un bloc « Sources »
+écrit par le modèle) puis B172 (une panne qui pend chez Scaleway coupe tout 120 s sans bascule Mistral), chacun avec
+mesure d'abord, témoin rouge, procédure de prod et PR brouillon ; 0 USD ; aucune prod sans go de Matteo. Prod
+inchangée : v2p (`f4d8b68f`, Railway `f36e44c1`), cerveau chez Scaleway.**
+
+- Piste 1 de la vitesse (« none » au premier appel du tour, chez Scaleway) : codée en v2q (`src_v2_sha b330b527aef3`),
+  éclaireur vert (`results/multiversion/2026-10-27_eclaireur_v2q/RAPPORT.md`), puis banc vertical alterné contre la v2p
+  rejouée le même jour (`results/multiversion/2026-10-27_banc_v2q/RAPPORT.md`) : **échec sur D1b** (« références »
+  -0,152), marqué « dépend du débit » (-0,02 sur les 50 paires à débit normal). Défaut propre à la piste, hors juge :
+  réponses directes sans recherche (20 tours contre 0) et raisonnement servi en clair (« </think> »), 3 fois, ce sont
+  les 3 erreurs de fait de la v2q (B173).
+- Décisions de Matteo 13649 à 13651 : la v2q ne part pas en prod ; fin des réglages du modèle pour la vitesse ; variante
+  abandonnée ; filets B172 et B174 à livrer ; levier vitesse restant : le choix du fournisseur fin novembre.
+- Incident du 27/10 pendant le banc : panne de Scaleway (11h00-11h34 sans réponse, puis 502 et bascule Mistral) ;
+  aucun élève touché (aucun tour visiteur depuis le 26/10 22h43, vérifié par Jarvis). Banc mis en pause, conversations
+  touchées archivées et rejouées (`AVENANT-reprise.md`). Coût total du chantier ce jour : éclaireur 2,579929 USD, banc
+  et sondes 20,615055 USD.
+- Code (v2q, B153 qui retire « none » du secours Mistral) : non fusionné, gardé par l'étiquette
+  `archive/feat/vitesse-lot2` (tête `023be872`), branche supprimée d'origin. Résultats et BACKLOG (B152, B153, B170 à
+  B174) versés sur main par la PR docs `docs/vitesse-lot2-cloture`.
+- Pièges vus ce jour, utiles à la suite : un témoin de contrôle peut être aveugle sur les vraies données (fraction
+  réellement adossée) ; une garde de débit doit ne regarder que ce qu'elle a joué ; les suites pytest complètes vont
+  avec `--basetemp` dans le scratchpad, vidé, et le tour demandé à Jarvis (C: partagé).
 
 ## 13/10/2026, 22h40 Paris : v2l EN PROD (ordre 2026-10-13-1305), tous témoins verts
 
