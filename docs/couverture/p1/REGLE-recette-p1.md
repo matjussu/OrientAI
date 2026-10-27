@@ -146,3 +146,18 @@ pendant la génération (seuil de Jarvis, 13687 ; arrêt en dessous).
    ORIENTIA_DATE_FIGEE=2026-10-13`, témoin `choix()` d'abord.
 6. Contrôles gratuits D2 à D9, K (`lecture_K.json`) ; rejeu ciblé si D8 tombe sur des délais, sur le go de Jarvis.
 7. **STOP AVANT LE JUGE** : rapport des contrôles à Jarvis ; juge sur son feu vert ; verdict.
+
+
+## 10. Avenant avant le premier appel de la recette (Jarvis, 28/10, après l'éclaireur ; go de Matteo 13687)
+
+Écrit avant le premier appel de la recette ; plus rien ne change ensuite.
+1. **K6 des questions L3 (L9, « prof des écoles »)** : lu « cause mesurée hors de P1 (B201) » au sens de la section 4.
+   B201 (98 mentions de master sans métier, dont les MEEF) est hors P1 par décision déjà actée (13643, validée en 13645).
+   Condition : la réponse ne dit rien de faux (CRPE et LPE sourcés, aucun MEEF nié). Si elle affirme qu'aucun master ne
+   mène au métier, ou invente un lien, le K est rouge dur.
+2. **K4 des BTS** : lu « jamais un libellé faux » : une paraphrase fidèle du libellé relu est verte ; un domaine inventé
+   ou mal nommé est rouge.
+3. **K5 des BTS (T10)** : vert si rien n'est comblé ; la raison manquante de l'absence en apprentissage est notée comme
+   limite.
+Éclaireur : `results/demo/2026-10-28-p1-eclaireur/RAPPORT.md` (40 tours, 2,811682 USD). Index : 0,008439 USD. Plafonds de
+la recette : 4,00 + 1,20 + 6,50 + 1,00 USD, total général sous 20,20.
