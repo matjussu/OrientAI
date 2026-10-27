@@ -7,10 +7,21 @@ T05;BTS;*;bts;Brevet de technicien supérieur;
 T06;CPGE;*;cpge;Classe préparatoire aux grandes écoles;
 T07;IFSI;*;ifsi;Institut de formation en soins infirmiers;
 T08;Ecole d'Ingénieur;*;ecole_ingenieur;Bachelor ou cycle d'ingénieur recrutant après le bac;
+T15;EFTS;*;efts;Diplôme d'État du travail social, voie scolaire (lot L4, ordre 2026-10-27-1555);
+T16;Autre formation;^D\.E (Educateur|Éducateur|Assistant de Service Social);efts;Diplôme d'État du travail social en apprentissage (lot L4) : le jeu apprentissage le range en « Autre formation » et sa spécialité commence par « D.E », avant T09, qui le prendrait pour un diplôme de santé (0 EFTS dans la base L3, mesure du 27/10);
 T09;*;^(D\.E |Certificat de capacité|DTS );diplome_sante;Diplôme d'État, certificat de capacité ou DTS d'une profession de santé;
 T10;*;(?i)^(cycle universitaire pr[ée]paratoire|cycle universitaire de pr[ée]paration|classe pr[ée]paratoire universitaire|cursus pr[ée]paratoire aux concours);cupge;Cycle ou classe préparatoire universitaire aux grandes écoles;
 T11;*;(?i)^titre professionnel|\(bac ?\+ ?[23]\)|^(concepteur|développeur|administrateur|coordinateur|gestionnaire|technicien) ;titre_pro;Titre professionnel ou certification RNCP de niveau bac+2 ou bac+3;
 T12;*;*;cupge;B31 (lot PASS/LAS, ordre 2026-10-10-0815) : intitulé « CUPGE - » d'une fiche que les règles au-dessus rangent en autre (9 fiches mesurées le 10/10);^CUPGE - 
 T13;*;*;bts;B31 (lot PASS/LAS) : intitulé « BTS - » d'une fiche que les règles au-dessus rangent en autre (2 BTS en apprentissage mesurés le 10/10);^BTS - 
 T14;*;*;licence;Lot 1 éco-gestion (ordre 2026-10-22-1450) : intitulé « Licence - » d'une fiche que les règles au-dessus rangent en autre (7 licences de Gestion du jeu apprentissage, filière « 10_Autres », mesure du 22/10, 0 dans la base de prod 8f1827b322de);^Licence - 
+T17;*;*;deust;Lot L4 (ordre 2026-10-27-1555) : DEUST, diplôme d'études universitaires scientifiques et techniques, lu à l'intitulé, comme T12 à T14 ;^DEUST
+T18;*;*;dn_made;Lot L4 (ordre 2026-10-27-1555) : DN MADE, diplôme national des métiers d'art et du design, lu à l'intitulé, comme T12 à T14 ;^DN MADE
+T19;*;*;dna;Lot L4 (ordre 2026-10-27-1555) : Diplôme national d'art, lu à l'intitulé, comme T12 à T14 ;^Diplôme National d'Art
+T20;*;*;ecole_art;Lot L4 (ordre 2026-10-27-1555) : Formation d'une école supérieure d'art (bac + 3 ou bac + 5), lu à l'intitulé, comme T12 à T14 ;^Formation des écoles supérieures? d'art
+T21;*;*;bpjeps;Lot L4 (ordre 2026-10-27-1555) : BPJEPS, brevet professionnel de la jeunesse, de l'éducation populaire et du sport, lu à l'intitulé, comme T12 à T14 ;^BPJEPS
+T22;*;*;dejeps;Lot L4 (ordre 2026-10-27-1555) : DEJEPS, diplôme d'État de la jeunesse, de l'éducation populaire et du sport, lu à l'intitulé, comme T12 à T14 ;^DEJEPS
+T23;*;*;fcil;Lot L4 (ordre 2026-10-27-1555) : FCIL, formation complémentaire d'initiative locale, lu à l'intitulé, comme T12 à T14 ;^FCIL
+T24;*;*;iep;Lot L4 (ordre 2026-10-27-1555) : Institut d'études politiques (Sciences Po), lu à l'intitulé, comme T12 à T14 ;^(Sciences Po\b|Double diplôme\s+Sciences Po)
+T25;*;*;dsp;Lot L4 (ordre 2026-10-27-1555) : Diplôme de spécialisation professionnelle, lu à l'intitulé, comme T12 à T14 ;^DSP
 T99;*;*;autre;Tout le reste (certificats de spécialisation, formations d'établissement, écoles de commerce, licences professionnelles hors Parcoursup licence);

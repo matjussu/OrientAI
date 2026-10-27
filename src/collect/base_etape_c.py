@@ -241,6 +241,7 @@ class Constructeur:
         self.sabotage = sabotage
         self.inclusion = inclusion or Inclusion.charger()
         self.groupes_bts = None   # lot L1 : chargés à la première fiche entrée par sa filière
+        self.specifiques = None   # lot L4 : table des formations spécifiques, chargée à la première fiche du lot
         self.sise_mentions = None  # lot L3 : secteurs SISE des mentions InserSup, chargés à la première licence ou au premier BUT
         # Lot L2 : (niveau SISE, code) -> clé d'affichage, toutes lignes SISE de affiche_comme.csv (quel que soit le statut).
         self.affichage_sise = {(r["niveau"], r["code"]): r["affichage"]
@@ -439,6 +440,8 @@ class Constructeur:
         mode = self.inclusion.filis_postbac.get(f.get("fili_code"))
         if mode == "mention":
             return self.domaine_par_mention(f)
+        if mode == "specifique":
+            return self.domaine_specifique(f)
         if mode != "nsf":
             raise ValueError(f"inclusion : mode {mode!r} inconnu pour la filière {f.get('fili_code')!r}")
         if self.groupes_bts is None:
@@ -452,6 +455,33 @@ class Constructeur:
             return None
         self.l.compte(f"entrees_par_filiere:{f.get('fili_code')}:{source}")
         return {**f, "domaine": cle[0], "domaine_regle": f"NSF:{grp}"}
+
+    def domaine_specifique(self, f: dict) -> dict | None:
+        """Lot L4 (ordre 2026-10-27-1555) : formation spécifique entrée par sa filière, au domaine de la clé d'affichage du
+        poste de sa ligne de `specifiques_nsf.csv` (type d'un bloc, sinon spécialité rapprochée du RNCP) ; None si la fiche
+        n'a pas de ligne ou que le poste n'a pas de clé (comptée par type)."""
+        if self.specifiques is None:
+            from src.collect.nsf_bts import GroupesBTS
+            from src.collect.specifiques import Specifiques
+            self.specifiques = Specifiques.charger()
+            self.affichage_nsf = GroupesBTS.charger([], [])     # affichage et parents de la nomenclature NSF seuls
+        from src.collect.specifiques import type_l4
+        t = type_l4(f.get("form_lib_voe_acc")) or "hors_lot"
+        ligne = self.specifiques.ligne(f.get("form_lib_voe_acc"), f.get("filiere_detaillee"))
+        if ligne is None:
+            self.l.compte(f"exclues:{f.get('fili_code')}:specifique:{t}:sans_ligne")
+            return None
+        n, niv, code = ligne["nomenclature"], ligne["niveau"], ligne["code"]
+        if n == "nsf":
+            a = self.affichage_nsf.cle_affichage(code) if niv == "grp" else self.affichage_nsf.affichage.get(f"{niv}:{code}")
+            cle = a[0] if a else None
+        else:
+            cle = self.affichage_sise.get((niv, code))
+        if not cle:
+            self.l.compte(f"exclues:{f.get('fili_code')}:specifique:{t}:sans_affichage")
+            return None
+        self.l.compte(f"entrees_par_filiere:{f.get('fili_code')}:specifique:{t}")
+        return {**f, "domaine": cle, "domaine_regle": f"SPEC:{t}:{n}:{niv}:{code}"}
 
     def domaine_par_mention(self, f: dict) -> dict | None:
         """Lot L3 (ordre 2026-10-27-1345) : licence ou BUT entré par sa filière, au domaine de la clé d'affichage du secteur

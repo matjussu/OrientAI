@@ -35,6 +35,7 @@ from pathlib import Path
 from src.collect import domaines as table_a
 from src.collect.insertion import norme_libelle
 from src.collect.mentions_decidees import MentionsDecidees
+from src.collect.specifiques import Specifiques
 from src.collect.nsf_bts import GroupesBTS, cle_specialite
 
 RACINE = Path(__file__).resolve().parents[2]
@@ -83,6 +84,7 @@ class ReferencesDomaines:
     bts_nsf: dict[str, dict] = field(default_factory=dict)
     principal_supplementaire: dict[str, dict] = field(default_factory=dict)
     mentions_decidees: MentionsDecidees = field(default_factory=MentionsDecidees)
+    specifiques: Specifiques = field(default_factory=Specifiques)
 
     @classmethod
     def charger(cls, dossier: Path = REFERENCES) -> "ReferencesDomaines":
@@ -101,6 +103,7 @@ class ReferencesDomaines:
         r.bts_nsf = {cle_specialite(x["specialite"]): x for x in lire_csv(dossier / "bts_nsf.csv")}
         r.principal_supplementaire = {x["filiere"]: x for x in lire_csv(dossier / "principal_supplementaire.csv")}
         r.mentions_decidees = MentionsDecidees.charger(dossier / "mention_decidee.csv")
+        r.specifiques = Specifiques.charger(dossier / "specifiques_nsf.csv")
         return r
 
     def fichiers(self) -> list[Path]:
@@ -260,6 +263,17 @@ class Rangement:
     def principaux(self, f: dict) -> list[dict]:
         """Liens principaux d'une formation : [{poste, regle, statut, ...}]."""
         t, fid = f["type"], f["id"]
+        if (f.get("domaine_regle") or "").startswith("SPEC:"):
+            # Lot L4 (ordre 2026-10-27-1555) : poste écrit par la construction (« SPEC:type:nomenclature:niveau:code »),
+            # statut de la ligne de specifiques_nsf.csv (type d'un bloc, sinon spécialité), comme les BTS (bts_nsf.csv).
+            _, type_l4, n, niv, code = f["domaine_regle"].split(":")
+            spe = "*" if (type_l4, "*") in self.refs.specifiques.lignes else (f.get("filiere") or "")
+            x = self.refs.specifiques.lignes.get((type_l4, spe))
+            if x is None:
+                raise ValueError(f"{fid} : entrée par specifiques_nsf.csv sans ligne ({type_l4}, {spe!r})")
+            return [{"poste": id_poste(n, niv, code), "regle": "domaine_specifique", "statut": x["statut"],
+                     "relu_par": x["relu_par"] or None, "relu_le": x["relu_le"] or None,
+                     "preuve": f"specifiques_nsf.csv:{type_l4}|{spe}", "motif": x["note"] or None}]
         if t == "licence":
             d = self.refs.doubles.get(fid)
             if d and d["classe"] == "double_licence":
@@ -506,6 +520,8 @@ def regle_relue(refs: ReferencesDomaines, de: str, vers: str, nature: str, regle
         return de_ligne(next((r for r in refs.par_type if r["id"] == preuve.split(":", 1)[1]), None))
     if preuve.startswith("bts_nsf.csv:"):
         return de_ligne(refs.bts_nsf.get(cle_specialite(preuve.split(":", 1)[1])))
+    if preuve.startswith("specifiques_nsf.csv:"):
+        return de_ligne(refs.specifiques.lignes.get(tuple(preuve.split(":", 1)[1].split("|", 1))))
     if preuve.startswith("principal_supplementaire.csv:"):
         return de_ligne(refs.principal_supplementaire.get(preuve.split(":", 1)[1]))
     if regle == "domaine_double_licence":

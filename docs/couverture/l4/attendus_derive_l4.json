@@ -25,5 +25,10 @@
   "mesure_avant_geste": "base refusée par T-DERIVE seul (27/10, scratchpad l4/r0, corpus 39de9af5c31a rejoué depuis A 5a0b20469a0d, B 0eaa33a76538 avec B181) : contre L3 40812 -> 40856, neufs 44, absents 0, changés 0 ; contre P1 37160 -> 40856, absents 0, changés 0 ; contre la v2p 9245 -> 40856, absents 0, changés 0",
   "b181": "corpus rejoué : témoin A et B du code d'avant (git archive 0bb398cc) à l'octet de L3 (5a0b20469a0d, 0b445351a7fe) ; B du lot : 31 fiches changées, champ insertion seul, toutes des BUT Carrières sociales (non disponible, raison « plusieurs lignes, une par secteur disciplinaire »), dont 5 qui recevaient une ligne prise au hasard",
   "resultat": "base 17590f051469 (scratchpad l4/r1, --ecrire-reference-derive, 3 min 36, 3,26 Go de pic) : tous les contrôles verts ; 30 110 formations (+67) ; référence +44 lignes, 0 retirée ; liens : domaine_mention_decidee 65 valides, alias de licence 548 valides, doubles 456 principaux valides ; 126 secondes mentions encore proposées (aucune ligne de regles_relues_fil.csv pour les domaines de L3) : ligne 13655 ajoutée après la passe, vérifiée par la construction suivante"
+ },
+ "passe_1": {
+  "motif": "formations spécifiques du lot L4 : 2 977 fiches entrées par specifiques_nsf.csv (corpus affb89405402 : A 5a0b20469a0d à l'octet, B ajoute 1 646 fiches d'apprentissage, 0 retirée) ; types neufs T15 à T25 ; ligne 13655 des secondes mentions de L3",
+  "attendu": "les 40 856 faits de la passe 0 (17590f051469) à l'identique, toutes colonnes ; 0 absent, 0 changé ; seuls des faits neufs entrent (insertion des écoles d'ingénieurs à un seul diplôme InserSup, faits des fiches neuves) ; aucune fiche déjà en base ne change de type (T-B31-PREFIXE) ni de domaine (T-*-RECOUVREMENT)",
+  "mesure_avant_geste": "à remplir"
  }
 }
