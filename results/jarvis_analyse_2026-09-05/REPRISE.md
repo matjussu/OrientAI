@@ -22,14 +22,27 @@
 numéro ; la version P1 de `src/v2` attend B220 (chaînes), B221 (types neufs, domaines d'affichage), B227 (sigles), avec
 B180, B212, B215.**
 
-- Ordre 2026-10-27-1555. Branche `feat/couverture-l4-specifiques` (worktree `~/projets/OrientIA-wt-couv`), PR brouillon
-  #297 vers #293 (pile : #290 L1, #291 L2, #293 L3, #297 L4 ; re-cibler chaque base sur `main` avant son merge).
+- Ordre 2026-10-27-1555 (order-done envoyé, CI verte run 40573428185). Branche `feat/couverture-l4-specifiques` (worktree
+  `~/projets/OrientIA-wt-couv`). Pile, toutes en brouillon, aucune fusionnée depuis L0 (#289) :
+  - #290 L1 BTS (`feat/couverture-l1-bts` -> `main`), #291 L2 masters (-> #290), #293 L3 licences, BUT, CPGE (-> #291) ;
+  - sur #293, deux sœurs : **#296** (Claudette 2, `feat/v2r-moteur-p1`, version P1 de `src/v2` qui sert la base L3) et
+    **#297** (ce lot, L4). #296 ne connaît pas les types ni les domaines neufs de L4 (B221) : la P1 qui servira L4 devra les
+    reprendre. Re-cibler chaque base sur `main` avant son merge (CLAUDE.md, section 8).
 - Relecture L3 validée par Matteo (13655) recopiée dans L4 : mentions tranchées (`mention_decidee.csv`), licence
   Sciences et technologies en ingénieur ET maths, CPGE littéraires (rangement et affichage), 258 doubles (121 relus un par
   un), alias de suite licence (`alias_mention_licence.csv`), métiers des 91 diplômes (R1). B181 réglé.
-- Base L4 : 33 087 formations, fichier a664df8297eb (passe 4), corpus 8b4c63e7f491 ; dans `data/processed/` du worktree ;
-  base L3 archivée dans `/tmp/claude-1000/-home-matteo-linux-projets/2ecb7616-6b3f-437d-a885-96a212a79f8f/scratchpad/l4/l3_base/`. Faits de L3, P1, v2p
-  inchangés à chaque passe (`docs/couverture/l4/attendus_derive_l4.json`). Référence de dérive : 41 077 faits.
+- Bases :
+  - **L4** : 33 087 formations, empreinte canonique 92be44487f57, fichier a664df8297eb (passe 4), corpus 8b4c63e7f491 ; dans
+    `data/processed/` du worktree (avec son corpus) ; référence de dérive : 41 077 faits ;
+  - **L3** : 30 043 formations, canonique d85f7f1d4d0c, fichier 53587eaf2615, corpus d6454263d177 ; copie dans
+    `/tmp/claude-1000/-home-matteo-linux-projets/2ecb7616-6b3f-437d-a885-96a212a79f8f/scratchpad/l4/l3_base/` (et dans le scratchpad L3 d'avant) ;
+  - P1 (b820966e8e45 / 63eca724a17b) et v2p (2389eda134b9) : scratchpad de la session L3, voir l'entrée de 15h45.
+  Faits de L3, P1 et v2p inchangés à chaque passe (`docs/couverture/l4/attendus_derive_l4.json`).
+- Attend la version P1 ou P2 : B220 (chaînes dans `src/v2`), B221 (types neufs et domaines tourisme, transport, sécurité :
+  une base L4 n'ouvre pas avec `src/v2` d'aujourd'hui), B225 (suite et métiers des formations spécifiques, table Onisep par
+  spécialité), B229 (« droit et maths » : aucune double Droit-Mathématiques, Matteo décide ce que l'outil rend). Relecture L4
+  chez Matteo demain matin (Jarvis), avec trois questions : Droit-Maths, insertion des 164 doubles L3, règle du diplôme
+  unique des écoles d'ingénieurs.
 - 2 977 formations spécifiques entrées par `specifiques_nsf.csv` (poste par type, ou spécialité rapprochée du RNCP), toutes
   proposées ; 459 fiches des types du lot et 394 « autres » dehors, comptées. Rapport : `docs/couverture/l4/RAPPORT-L4.md` ;
   BACKLOG B220 à B229.
