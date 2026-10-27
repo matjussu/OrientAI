@@ -1,0 +1,29 @@
+{
+ "ecrit_le": "2026-10-27T13:14:50+00:00",
+ "raison": "gel des réponses jugées avant la préparation du juge (REGLE §2, go de Jarvis du 27/10 : banc puis juge et verdict) : une passe, lecture S, v2q + v2p",
+ "juge": {
+  "modele": "claude-sonnet-5-5",
+  "effort": "medium",
+  "agent": "juge-aveugle",
+  "graine": "banc-v2q-2026-10-27",
+  "consigne_nommage": true,
+  "cartes": "S (cartes_lotC_2026-09-26.json)"
+ },
+ "provenance": {
+  "v2q__vertical.jsonl": "banc du 27/10, worktree (code 2be0bbc7 puis ecb3619a, src_v2_sha b330b527aef3), 79 tours, 8 conversations rejouées après la panne (AVENANT-reprise.md)",
+  "v2p__vertical.jsonl": "banc du 27/10, archive de main 3e751517 (src_v2_sha 1fdc4860dbb1), 79 tours, même reprise",
+  "cartes_lotC_2026-09-26.json": "copie à l'octet de 2026-10-26_recette_v2p/",
+  "panne_scaleway_2026-10-27/": "hors du glob du préparateur, non jugé (tours de la panne, retirés)"
+ },
+ "fichiers": {
+  "v2q__vertical.jsonl": {
+   "sha256": "6304d8992553699faf720829b85d1f2528e13d352d884fc91c26b4ba450bbe44"
+  },
+  "v2p__vertical.jsonl": {
+   "sha256": "71eb174e3068f6ce80c2a23045f239e8cb2f620c9ec189a8e8ab1af746ce6b1c"
+  },
+  "cartes_lotC_2026-09-26.json": {
+   "sha256": "c7618eec12624ddcca7181fb1212ca8c5511e2ce80d982bad5301fdeeb0f0bbd"
+  }
+ }
+}

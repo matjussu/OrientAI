@@ -1,0 +1,113 @@
+{
+ "decision": {
+  "verdict": "échec",
+  "D1a": "tenu",
+  "D1b": "échec",
+  "D1c": "non concluant",
+  "echecs": [
+   "D1b"
+  ],
+  "non_concluants": [
+   "D1c"
+  ],
+  "non_mesures": [],
+  "a_relire": [],
+  "rejeu_requis": false
+ },
+ "D1a": {
+  "echecs_prudents_59": {
+   "v2q": 7,
+   "v2p": 7
+  },
+  "conversations_en_cause": [
+   "V-INF-10",
+   "V-INF-14",
+   "V-SAN-05",
+   "V-SAN-11",
+   "V-SAN-12",
+   "V-SAN-17"
+  ],
+  "erreurs_v2q": [
+   "V-INF-10.1",
+   "V-SAN-11.1",
+   "V-SAN-17.0"
+  ],
+  "non_classees": []
+ },
+ "D1b_references_v2q_moins_v2p": -0.152,
+ "D1c_note_v2q_moins_v2p": -0.139,
+ "notes": {
+  "v2q": {
+   "tours": 79,
+   "juges": 79,
+   "pannes": 0,
+   "erreurs": 3,
+   "part_sur_juges": 3.8,
+   "ic95_sur_juges": [
+    1.3,
+    10.6
+   ],
+   "part_prudente": 8.9,
+   "ic95_prudent": [
+    4.4,
+    17.2
+   ],
+   "refus": 16,
+   "note": 3.43,
+   "prudent_echecs": 7
+  },
+  "v2p": {
+   "tours": 79,
+   "juges": 79,
+   "pannes": 0,
+   "erreurs": 2,
+   "part_sur_juges": 2.5,
+   "ic95_sur_juges": [
+    0.7,
+    8.8
+   ],
+   "part_prudente": 8.9,
+   "ic95_prudent": [
+    4.4,
+    17.2
+   ],
+   "refus": 14,
+   "note": 3.57,
+   "prudent_echecs": 7
+  }
+ },
+ "par_critere_79": {
+  "v2q": {
+   "references": 3.41,
+   "comprehension": 3.61,
+   "expression": 3.41,
+   "couverture": 3.3
+  },
+  "v2p": {
+   "references": 3.56,
+   "comprehension": 3.75,
+   "expression": 3.49,
+   "couverture": 3.48
+  }
+ },
+ "a_cote_sans_echeances": {
+  "tours": 42,
+  "references_v2q_moins_v2p": -0.095
+ },
+ "controles_code": {
+  "D2": true,
+  "D2bis": true,
+  "D3": true,
+  "D4": "non applicable",
+  "D5": true,
+  "D6": true,
+  "D7": true,
+  "D8": true,
+  "D9": true,
+  "D10": true,
+  "D11": true,
+  "D12": true,
+  "D10b": true
+ },
+ "rejeu": null
+}

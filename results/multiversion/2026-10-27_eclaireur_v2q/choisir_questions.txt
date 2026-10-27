@@ -1,0 +1,14 @@
+ 1 V-INF-01  sonde du 26/10                         0.123 USD
+ 2 V-INF-17  sonde du 26/10                         0.053 USD
+ 3 V-SAN-03  sonde du 26/10                         0.137 USD
+ 4 V-INF-21  échéance au banc v2p                   0.142 USD
+ 5 V-INF-07  échéance au banc v2p                   0.166 USD
+ 6 V-INF-18  0 recherche au banc v2p                0.054 USD
+ 7 V-MAT-12  0 recherche au banc v2p                0.054 USD
+ 8 V-MAT-11  1 recherche au banc v2p                0.077 USD
+ 9 V-SAN-17  plus longue restante de son domaine    0.137 USD
+10 V-MAT-10  plus longue restante de son domaine    0.150 USD
+11 V-SAN-12  plus longue restante de son domaine    0.181 USD
+12 V-MAT-09  plus longue restante de son domaine    0.153 USD
+{"tours_un_seul": 36, "estime_par_version_usd": 1.427, "estime_deux_versions_usd": 2.854, "max_selection_usd": 0.181, "mediane_36_usd": 0.138, "max_36_usd": 0.25}
+LIMITE=V-INF-01,V-INF-17,V-SAN-03,V-INF-21,V-INF-07,V-INF-18,V-MAT-12,V-MAT-11,V-SAN-17,V-MAT-10,V-SAN-12,V-MAT-09
