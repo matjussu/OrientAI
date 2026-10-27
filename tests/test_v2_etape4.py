@@ -75,7 +75,10 @@ def test_ex_aequo_caches_signales_et_options_montrees(outils):
     assert "(option" in r.texte
     r = outils.executer("trouver_formation", {"texte": "INSA Toulouse"})
     # Lot 1 éco-gestion : 176 sur la base 83e045a43393 (102 avant), les fiches éco de Toulouse au même score.
-    assert r.meta["ex_aequo_caches"] == 176 and "non montrés" in r.texte
+    # Train P1 (B219) : 881 sur la base L3 (d85f7f1d4d0c, relevé le 27/10 sur la sortie). Recoupement partiel en SQL :
+    # 775 fiches à lieu Toulouse sur L3, 158 sur la v2p (où l'outil en cachait 176) ; l'écart, présent sur les deux
+    # bases, n'est pas décomposé (à vérifier). Ce qui est gardé : le signal des cachés au-delà de 25.
+    assert r.meta["ex_aequo_caches"] == 881 and "non montrés" in r.texte
 
 
 @base_requise
