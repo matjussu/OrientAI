@@ -56,7 +56,7 @@ def test_liste_vide_refusee(tmp_path):
 
 def test_registre_des_lots():
     lots = controles_domaine.lots()
-    assert [l.code for l in lots] == ["ECO", "BTS"]
+    assert [l.code for l in lots] == ["ECO", "BTS", "MM", "L3"]
     for l in lots:
         for nom in (*l.perimetre.split("+"), l.avant, l.changements):
             assert (controles_domaine.REFERENCES / nom).exists(), nom

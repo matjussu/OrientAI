@@ -41,12 +41,21 @@ AVANT_CLES_FIL = {"maths", "info", "eco_gestion"}
 def test_la_table_reprend_les_anciennes_constantes():
     i = Inclusion.charger()
     assert i.domaines_postbac == AVANT_DOMAINES_DIRECTS
-    assert i.regles_postbac == AVANT_REGLES
+    # Lot L3 : les CPGE littéraires (règles L01 à L03 de la table A) s'ajoutent ; celles d'avant restent identiques.
+    assert {r: d for r, d in i.regles_postbac.items() if r not in ("L01", "L02", "L03")} == AVANT_REGLES
+    assert {r: i.regles_postbac[r] for r in ("L01", "L02", "L03")} == {
+        "L01": "lettres_com", "L02": "sciences_humaines", "L03": "sciences_humaines"}
     assert i.secteurs_masters == AVANT_SECTEURS
-    assert i.mentions_exclues == AVANT_MENTIONS_EXCLUES
+    # Relectures 13645 : l'AEI n'est plus exclue, elle entre en droit, et les quatre mentions MEEF en « enseignement ».
+    assert not i.mentions_exclues
+    aei = next(iter(AVANT_MENTIONS_EXCLUES))
+    assert i.mentions_incluses[aei] == "droit"
+    assert sorted(set(i.mentions_incluses.values())) == ["droit", "enseignement"] and len(i.mentions_incluses) == 5
+    assert i.domaine_master(*aei) == "droit"
     assert [(e["regle"], e["filiere_commence_par"]) for e in i.exclusions_postbac] == [
         ("M01", "Ecole normale supérieure Paris Saclay")]
-    assert set(i.domaines_apprentissage()) == AVANT_DOMAINES_DEMO
+    # Lot L3 : les domaines des CPGE littéraires (L01 à L03) reçoivent aussi leurs fiches d'apprentissage.
+    assert set(i.domaines_apprentissage()) == AVANT_DOMAINES_DEMO | {"lettres_com", "sciences_humaines"}
     # Lot L2 : la ligne « sise » des masters élargit le fil à toutes les clés d'affichage SISE ; celles d'avant restent.
     assert AVANT_CLES_FIL <= set(graphe_fil_maths.CLES_VUE_PERIMETRE)
     assert {f"dom:aff:{c}" for c in AVANT_CLES_FIL} <= set(graphe_fil_maths.CLES_PERIMETRE)
@@ -75,7 +84,11 @@ def _src_v2() -> tuple[dict, set, set, set]:
 
 
 def test_table_coherente_avec_src_v2():
-    assert ecarts_avec_src_v2(Inclusion.charger(), *_src_v2()) == []
+    # Lot L3 : les CPGE littéraires (L10 à L12) posent lettres_com et sciences_humaines par une ligne de règle ; leur
+    # ligne de perimetre.json part avec la version P1 de src/v2 (B180), qui reste intact dans ce lot. Exactement elles.
+    assert ecarts_avec_src_v2(Inclusion.charger(), *_src_v2()) == [
+        "domaine 'lettres_com' : affichage 'lettres_com' dans la table, None dans perimetre.json",
+        "domaine 'sciences_humaines' : affichage 'sciences_humaines' dans la table, None dans perimetre.json"]
 
 
 def test_coherence_src_v2_rougit_sur_un_domaine_ou_un_type_oublie(tmp_path):
@@ -159,7 +172,8 @@ def test_fiches_apprentissage_suivent_les_domaines_donnes():
 # Domaines d'affichage décidés par Matteo (13615-13616, 13619) et entrés dans affichage.csv au lot L0, dont la phrase de
 # périmètre vit dans src/v2/perimetre.json, laissé intact par L0 : elle part avec la version du train P1 (BACKLOG B180).
 # Une base qui porte ces clés n'ouvre pas avec le code v2p (mesuré le 27/10 : « libellé d'affichage sans forme de phrase »).
-EN_ATTENTE_P1 = {"tourisme_hotellerie", "transport_logistique", "coiffure_esthetique", "securite"}
+# Relectures 13645 : « enseignement » (MEEF) attend sa phrase de périmètre dans la version P1, comme les quatre autres.
+EN_ATTENTE_P1 = {"tourisme_hotellerie", "transport_logistique", "coiffure_esthetique", "securite", "enseignement"}
 
 
 def test_affichages_sans_phrase_exactement_ceux_attendus_par_p1():
@@ -175,10 +189,13 @@ def test_affichages_sans_phrase_rougit_sur_un_oubli(tmp_path):
 
 
 def test_bts_entrent_par_filiere_et_gardent_leur_domaine_s_il_existe():
-    """Lot L1 : la ligne `fili` BTS fait entrer tout BTS ; un BTS déjà entré par son domaine (informatique) le garde."""
+    """Lot L1 : la ligne `fili` BTS fait entrer tout BTS ; un BTS déjà entré par son domaine (informatique) le garde.
+    Lot L3 : les licences et les BUT entrent de même par leur filière (mode « mention »)."""
     i = Inclusion.charger()
-    assert i.filis_postbac == {"BTS": "nsf"} and i.filis_apprentissage() == frozenset({"BTS"})
-    assert i.postbac("anterieur_quelconque", "anterieur", "BTS") and not i.postbac("droit", "anterieur", "Licence")
+    assert i.filis_postbac == {"BTS": "nsf", "Licence": "mention", "BUT": "mention"}
+    assert i.filis_apprentissage() == frozenset({"BTS", "Licence", "BUT"})
+    assert i.postbac("anterieur_quelconque", "anterieur", "BTS") and i.postbac("droit", "anterieur", "Licence")
+    assert not i.postbac("droit", "anterieur", "DN MADE")
     assert i.par_domaine_ou_regle("informatique", "I05") and not i.par_domaine_ou_regle("eco_gestion", "anterieur")
 
 

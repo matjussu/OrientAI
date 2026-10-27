@@ -161,8 +161,12 @@ def test_doubles_licences_couvre_exactement_les_intitules_de_double():
                 if gdom.EST_DOUBLE.search(intitule or "")}
     with (RACINE / "data/reference/domaines/doubles_licences.csv").open(encoding="utf-8") as fh:
         lignes = list(csv.DictReader(fh, delimiter=";"))
-    assert {r["id"] for r in lignes} == attendus and len(attendus) == 120      # 58 + 62 du lot 1 éco-gestion
-    assert {r["classe"] for r in lignes} == {"double_licence", "licence_plus_autre"}
+    # 58 + 62 du lot 1 éco-gestion, relues ; lot L3 (B182) : 258 doubles des licences entrées par leur mention, écrits par
+    # docs/domaines/doubles_licences.py sur la base L3 du 27/10 (137 double_licence, 121 a_relire), proposés.
+    assert {r["id"] for r in lignes} == attendus and len(attendus) == 378
+    assert {r["classe"] for r in lignes} == {"double_licence", "licence_plus_autre", "a_relire"}
+    assert {r["statut"] for r in lignes if r["classe"] == "a_relire"} == {"propose"}
+    assert sum(r["statut"] == "valide" for r in lignes) == 120
 
 
 def test_nsf_extraite_aux_comptes_du_decret():
@@ -208,8 +212,12 @@ def test_aucun_secondaire_ne_repete_un_principal():
     # Lot L1 (27/10) : les BTS entrés par leur groupe NSF (domaine_regle « NSF:... ») n'ont pas de bloc tant que leur
     # ligne de bts_nsf.csv n'est pas validée (relecture groupée de Matteo) ; toute autre fiche en a un. Avant le lot :
     # 6 530 fiches, toutes avec un bloc (base 83e045a43393).
-    par_nsf = {r[0] for r in con.execute("SELECT id FROM formation WHERE domaine_regle LIKE 'NSF:%'")}
-    assert len(blocs) == len(ids) and {i for i, b in blocs.items() if not b} <= par_nsf
+    # Relectures 13645 : tous les groupes des BTS sont validés, chaque BTS a son bloc. Lot L3 : n'en ont pas, et elles
+    # seules, les fiches dont le rangement attend la relecture (doubles diplômes B182, CPGE littéraires), c'est-à-dire
+    # les lignes « propose » de l3_perimetre.csv (394 le 27/10, base L3 4993962823f9).
+    with (RACINE / "data/reference/domaines/l3_perimetre.csv").open(encoding="utf-8") as fh:
+        a_relire = {x["id"] for x in csv.DictReader(fh, delimiter=";") if x["statut_affichage"] == "propose"}
+    assert len(blocs) == len(ids) and {i for i, b in blocs.items() if not b} == a_relire
     for b in blocs.values():
         if b:
             assert not {p["cle"] for p in b["principaux"]} & {s["cle"] for s in b["secondaires"]}
