@@ -16,6 +16,10 @@ change est marqué **[v2q]**.
 - **[v2q] Référence rejouée le même jour, en alternance** : la v2p (la prod, `git archive` de main), conversation par
   conversation, dans le même environnement. Pas de copie d'un autre jour : les délais dépassés varient d'une journée à
   l'autre (B150), et le banc de recette de la v2p a été joué chez Mistral.
+- **[v2q] Pourquoi la prod est rejouée en entier** (ajout de Jarvis à la relecture, 27/10) : la règle de Matteo du 26/10
+  (13542) interdit de rejouer la prod en entier, sauf changement de fournisseur. C'est le cas ici : la v2p n'a jamais été
+  jouée au banc chez Scaleway (son banc de recette du 26/10 était chez Mistral). **Cette passe de la v2p devient la
+  référence Scaleway des bancs suivants**, qui ne la rejoueront plus en entier (seulement par rejeu ciblé alterné).
 - **[v2q] Cerveau servi par Scaleway**, comme en prod : le verdict vaut pour la v2q servie par Scaleway.
 - **Ce que l'éclaireur du 27/10 a déjà dit** (12 questions à un tour, une passe) : premier appel -9,5 s en médiane
   appariée, tour entier -17,8 s, -10,0 s hors échéances ; échéances 1 contre 5 ; un trou de classement (V-SAN-03, B155) ;
@@ -61,6 +65,15 @@ qualité »). Lecture S, même passe du juge pour les deux versions. Trois mesur
   échec**. 0,14 est la marge du bruit du juge mesurée sur Opus low ; celle de Sonnet medium n'est pas mesurée.
 - **[v2q] Pas de lecture sans les tours à l'échéance pour D1** : une erreur de la v2q compte, même sur un tour coupé
   par l'échéance. La lecture sans ces tours est publiée à côté, pour comprendre, jamais pour changer le verdict.
+- **[v2q] D1a à une erreur près : rejeu ciblé avant le verdict** (ajout de Jarvis à la relecture, 27/10, même règle que
+  le 26/10, 13542). Si la v2q compte **exactement 1** erreur de fait de plus que la v2p, les seules conversations en
+  cause (celles des questions où la v2q fait une erreur que la v2p ne fait pas ; une conversation entière, un tour .1
+  exige son tour .0) sont rejouées **deux fois par version, en alternant** (v2p puis v2q, puis v2q puis v2p), même
+  environnement, même registre, **dans le plafond de 25 USD** ; les tours rejoués sont jugés par le même juge, même
+  consigne, et lus par moi comme au banc. Lecture, écrite avant, erreurs de fait sommées sur les deux passes : v2q au
+  plus v2p, **D1a tenu** ; v2q au moins v2p + 2, **échec** ; v2q = v2p + 1, **non concluant** (Matteo tranche). Si le
+  registre ne laisse pas la place du rejeu sous le plafond : non concluant, rien de rejoué sans go.
+- **[v2q] À 2 erreurs de plus ou davantage : échec franc**, sans rejeu.
 
 **D2 à D6** : inchangés depuis le banc de la v2p, contrôlés par le code (`controles_code_v2p.py`, repris en
 `controles_code_v2q.py`, chaque contrôle avec son témoin positif), sur le vertical.
@@ -114,8 +127,8 @@ coût par version ; (h) année de rentrée.
 - **non concluant** : D1b ou D1c en baisse de 0,14 ou moins (tous les autres points tenus) ; D10a manqué alors que D10b
   est tenu (le premier appel gagne, le tour non : à décomposer avant de conclure) ; arrêt sur le plafond de budget.
   Matteo tranche.
-- Pas de rejeu ciblé [v2q] : la référence est déjà rejouée le même jour en alternance, ce que le rejeu ciblé de la règle
-  de la v2p (section 6) venait rattraper.
+- Rejeu ciblé [v2q] : seulement pour D1a à une erreur près (section 3). Pour les délais (D8, D10), aucun : la référence
+  est déjà rejouée le même jour en alternance, ce que le rejeu ciblé de la règle de la v2p (section 6) venait rattraper.
 
 ## 6. Chiffrage (soumis avant tout appel)
 
@@ -137,7 +150,9 @@ coût par version ; (h) année de rentrée.
 
 ## 7. Déroulé
 
-1. Relecture de Jarvis ; go de dépense de Matteo.
+1. Go de dépense de Matteo 13622 ; règle relue et validée par Jarvis le 27/10 (relecture de b00b710e), avec ses deux
+   ajouts (rejeu de la prod en entier justifié par le changement de fournisseur ; rejeu ciblé de D1a à une erreur près).
+   Go final de Jarvis sur le pré-vol.
 2. Avant le premier appel, gratuit : `controles_code_v2q.py`, le comptage de D10 à D12 et le lanceur alterné des 57
    conversations écrits et commités, chaque contrôle avec son témoin positif (rejoué sur les traces de l'éclaireur pour
    D11 et D12) ; suite complète verte ; témoins de démarrage des deux versions ; C: au-dessus de 10 Go.
