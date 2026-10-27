@@ -1,0 +1,170 @@
+{
+ "base": "data/processed/base_etape_c.sqlite",
+ "regle": "- candidats : actions Onisep à la même UAI, dont le type Onisep est l'un de ceux du type Parcoursup (`TYPES_ONISEP`) ;\n- 1 candidat : rattachée ; plusieurs : départagés par le libellé (mots de la spécialité Parcoursup tous présents dans le\n  libellé Onisep, mots de 4 lettres ou plus) ; toujours plusieurs ou aucun : non rattachée, comptée.",
+ "types_onisep_absents_du_fichier": [
+  "certificat de qualification professionnelle",
+  "diplôme d'institut d'études politiques",
+  "titre certifié"
+ ],
+ "rattachement": {
+  "BPJEPS": {
+   "0": 118,
+   "2+": 17,
+   "1": 13
+  },
+  "Certificat de Spécialisation": {
+   "0": 304,
+   "1": 358,
+   "2+": 29
+  },
+  "Certificat de Spécialisation Agricole": {
+   "0": 241
+  },
+  "DEJEPS": {
+   "1": 1,
+   "0": 2
+  },
+  "DEUST": {
+   "0": 146,
+   "1": 12
+  },
+  "DN MADE": {
+   "0": 21,
+   "1": 308
+  },
+  "Diplôme National d'Art": {
+   "1": 25,
+   "2+": 30,
+   "0": 2
+  },
+  "EFTS": {
+   "1": 375,
+   "2+": 33,
+   "0": 42
+  },
+  "Ecole d'Ingénieur": {
+   "2+": 401,
+   "1": 47,
+   "0": 97
+  },
+  "FCIL": {
+   "1": 58,
+   "2+": 19,
+   "0": 25
+  },
+  "Formation des écoles supérieures d'art": {
+   "1": 3,
+   "0": 4,
+   "2+": 29
+  },
+  "Formation professionnelle": {
+   "0": 515,
+   "1": 55,
+   "2+": 38
+  },
+  "Sciences politiques": {
+   "1": 44,
+   "2+": 2
+  }
+ },
+ "domaine_onisep_des_rattachees": {
+  "BPJEPS": {
+   "santé, social, sport": 7,
+   "arts, culture, artisanat": 6
+  },
+  "Certificat de Spécialisation": {
+   "hôtellerie-restauration, tourisme": 114,
+   "mécanique": 105,
+   "électricité, électronique, robotique": 51,
+   "santé, social, sport": 38,
+   "commerce, marketing, vente": 22,
+   "informatique, Internet": 8,
+   "environnement, énergies, propreté": 8,
+   "matières premières, fabrication, industries": 8,
+   "arts, culture, artisanat": 4
+  },
+  "DEJEPS": {
+   "santé, social, sport": 1
+  },
+  "DEUST": {
+   "santé, social, sport": 6,
+   "arts, culture, artisanat": 3,
+   "informatique, Internet": 2,
+   "matières premières, fabrication, industries": 1
+  },
+  "DN MADE": {
+   "arts, culture, artisanat": 308
+  },
+  "Diplôme National d'Art": {
+   "arts, culture, artisanat": 25
+  },
+  "EFTS": {
+   "santé, social, sport": 375
+  },
+  "Ecole d'Ingénieur": {
+   "gestion des entreprises, comptabilité": 11,
+   "sciences": 9,
+   "environnement, énergies, propreté": 7,
+   "mécanique": 6,
+   "électricité, électronique, robotique": 6,
+   "matières premières, fabrication, industries": 4,
+   "agriculture, animaux": 2,
+   "commerce, marketing, vente": 2
+  },
+  "FCIL": {
+   "arts, culture, artisanat": 11,
+   "mécanique": 9,
+   "armée, sécurité": 9,
+   "construction, architecture, travaux publics": 4,
+   "matières premières, fabrication, industries": 4,
+   "gestion des entreprises, comptabilité": 4,
+   "commerce, marketing, vente": 4,
+   "information-communication, audiovisuel": 4,
+   "hôtellerie-restauration, tourisme": 2,
+   "environnement, énergies, propreté": 2,
+   "économie, droit, politique": 1,
+   "sciences": 1,
+   "électricité, électronique, robotique": 1,
+   "santé, social, sport": 1,
+   "logistique, transport": 1
+  },
+  "Formation des écoles supérieures d'art": {
+   "arts, culture, artisanat": 3
+  },
+  "Formation professionnelle": {
+   "gestion des entreprises, comptabilité": 19,
+   "informatique, Internet": 13,
+   "information-communication, audiovisuel": 5,
+   "sciences": 4,
+   "arts, culture, artisanat": 4,
+   "commerce, marketing, vente": 3,
+   "logistique, transport": 2,
+   "environnement, énergies, propreté": 2,
+   "hôtellerie-restauration, tourisme": 2,
+   "mécanique": 1
+  },
+  "Sciences politiques": {
+   "économie, droit, politique": 24,
+   "gestion des entreprises, comptabilité": 7,
+   "information-communication, audiovisuel": 7,
+   "arts, culture, artisanat": 6
+  }
+ },
+ "lien_rncp_des_rattachees": {
+  "BPJEPS|avec": 13,
+  "Certificat de Spécialisation|avec": 358,
+  "DEJEPS|avec": 1,
+  "DEUST|sans": 1,
+  "DEUST|avec": 11,
+  "DN MADE|avec": 308,
+  "Diplôme National d'Art|avec": 25,
+  "EFTS|avec": 375,
+  "Ecole d'Ingénieur|sans": 21,
+  "Ecole d'Ingénieur|avec": 26,
+  "FCIL|sans": 58,
+  "Formation des écoles supérieures d'art|avec": 3,
+  "Formation professionnelle|avec": 55,
+  "Sciences politiques|sans": 21,
+  "Sciences politiques|avec": 23
+ }
+}
