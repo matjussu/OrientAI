@@ -108,3 +108,22 @@ cas sans fiche avant le lot (le moteur les compte rouges des deux côtés) ; ce 
 - **Tests qui lisent la base** (ignorés en CI) : `test_lot_insertion::test_d1_masters_sans_ligne_portent_leur_cause_mesuree`
   attend les comptes des masters de la v2p (142) et rougit sur la base L3 (1 590), avant ce lot ; `test_couverture_lot4::test_c5_*`
   et tout test qui ouvre la base L4 par `src/v2` rougissent sur les types neufs (B221).
+
+## 9. Tests
+
+Joués un par un en local sur la base L4 du worktree (a664df8297eb), basetemp dans le scratchpad, vidé après chacun ; suite
+complète par la CI de la PR (la plupart des tests qui lisent la base y sont ignorés, base absente).
+- Verts : `test_inclusion_l0`, `test_controles_domaine`, `test_acces_couverture`, `test_prompt_inclusion`,
+  `test_derive_couverture`, `test_decisions_13521`, `test_etape_b1`, `test_build_voie_pre_bac_corpus`, `test_narrative_query`,
+  `test_pass_las_base`, `test_etape_c` (57), `test_domaines` (30), `test_socle_debouches` (29), `test_chaines_l4` (neuf, 3).
+- Attendus mis à jour, chacun avec sa mesure (commits 8ee40bf8, f4e8f0fa, cd575a84, et suivants) : écarts avec `src/v2` lus
+  dans `TYPES_L4`, falsification sur un type qui n'existe nulle part ; lot L4 au registre ; filières d'inclusion ; table du
+  lot 4 (72 lignes 13655, 4 parcours proposés) ; second principal lu dans `principal_supplementaire.csv` ; garantie de
+  métier des CS bornée aux 82 d'avant, et aucun CS du lot relié sans relecture ; secondes mentions valides (215, par
+  relecteur) ; doubles (380) ; fiches sans bloc = lignes proposées de L3 et L4 ; liens cachés (+140 écoles d'ingénieurs) ;
+  mentions relues (+91) et métiers lisibles (+315, les 1 398 d'avant présents).
+- Rouges restants, aucun du code du lot :
+  - **B221**, base L4 illisible par `src/v2` (types neufs) : 23 erreurs et 3 échecs de `test_metiers`, `test_couverture_b16_b17`
+    (4 recherches de CS), `test_couverture_lot4::test_c5_*`, `test_eco_gestion_lot1` (7 erreurs, déjà sur la base L3 pour B180) ;
+  - d'avant ce lot : `test_couverture_lots12::test_double_llcer_hors_annexe_reste_en_alarme` (B219),
+    `test_lot_insertion::test_d1_masters_sans_ligne_portent_leur_cause_mesuree` (comptes de la v2p, rouge sur la base L3).

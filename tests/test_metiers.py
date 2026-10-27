@@ -125,8 +125,10 @@ def test_relecture_11546_recopiee():
     # Les 23 mentions de 11546 ; les 21 de la couverture (11782, 11784) sont dans tests/test_couverture_lots12.py.
     d11546 = [x for x in refs.relecture.values() if x["message"] == "11546"]
     # 44 avant le lot 1 éco-gestion ; + 54 mentions relues en 13393 (40 de licence et master, 14 BUT et DCG) ; + 215
-    # relues en 13645 (71 BTS du lot L1, 144 mentions de master du lot L2).
-    assert len(d11546) == 23 and len(refs.relecture) == 98 + 215
+    # relues en 13645 (71 BTS du lot L1, 144 mentions de master du lot L2) ; + 91 relues en 13655 (lot L3 : 17 BTS, 54
+    # parcours de BUT, 20 mentions de licence ; recopie du lot L4).
+    assert len(d11546) == 23 and len(refs.relecture) == 98 + 215 + 91
+    assert sum(x["message"] == "13655" for x in refs.relecture.values()) == 91
     assert sum(x["message"] == "13645" for x in refs.relecture.values()) == 215
     assert {(x["statut"], x["relu_par"]) for x in d11546} == {("valide", "Matteo")}
     assert {(x["FOR"], x["statut"], x["relu_par"]) for x in refs.alias.values()} == {
@@ -148,8 +150,10 @@ def test_seul_ce_qui_est_relu_est_lisible():
     # + 37 liens des BUT TC et GACO (R1 ne s'applique pas aux BUT, Matteo, 22/10), mesure du 22/10 sur 3bf1c42f6f27.
     # Relectures 13645 (27/10, base L3 d85f7f1d4d0c) : + 211 liens des 71 BTS relus (339 proposés, 128 rejets R1) et
     # + 590 des 144 mentions de master relues (594, 4 rejets R1) ; les 597 d'avant inchangés.
+    # Relecture L3 13655 (recopiée par le lot L4, mesure du 27/10 sur la base L4 a664df8297eb) : + 315 liens des 91 diplômes
+    # (397 proposés, 82 rejets R1) ; les 1 398 d'avant inchangés.
     assert lus == valides
-    assert len(lus) == 597 + 211 + 590, len(lus)
+    assert len(lus) == 597 + 211 + 590 + 315, len(lus)
     assert (gm.ETAPES["m2e_nsi"], "met:MET.51") in lus                   # L8 relue (11812)
     assert ("dn:licence:INFORMATIQUE", "met:MET.554") not in lus          # retiré (R1)
     assert (gm.ETAPES["doctorat"], "met:MET.880") in lus                  # L5 relue (11551)
