@@ -86,9 +86,13 @@ def _src_v2() -> tuple[dict, set, set, set]:
 def test_table_coherente_avec_src_v2():
     # Lot L3 : les CPGE littéraires (L10 à L12) posent lettres_com et sciences_humaines par une ligne de règle ; leur
     # ligne de perimetre.json part avec la version P1 de src/v2 (B180), qui reste intact dans ce lot. Exactement elles.
+    # Lot L4 : les types neufs de la table des types (TYPES_L4), que src/v2 apprend avec la version P1 (B221). Exactement eux.
+    from src.collect.base_etape_c import TYPES_L4
     assert ecarts_avec_src_v2(Inclusion.charger(), *_src_v2()) == [
         "domaine 'lettres_com' : affichage 'lettres_com' dans la table, None dans perimetre.json",
-        "domaine 'sciences_humaines' : affichage 'sciences_humaines' dans la table, None dans perimetre.json"]
+        "domaine 'sciences_humaines' : affichage 'sciences_humaines' dans la table, None dans perimetre.json"] + [
+        f"type {t!r} : posé par la construction, ni filtrable ni exclu nommément dans src/v2/outils.py"
+        for t in sorted(TYPES_L4)]
 
 
 def test_coherence_src_v2_rougit_sur_un_domaine_ou_un_type_oublie(tmp_path):
@@ -97,8 +101,10 @@ def test_coherence_src_v2_rougit_sur_un_domaine_ou_un_type_oublie(tmp_path):
     copie = tmp_path / "inclusion.csv"
     copie.write_text(TABLE.read_text(encoding="utf-8").rstrip("\n")
                      + "\nP99;postbac;domaine;droit;inclure;droit;droit;oui;propose;essai;essai\n", encoding="utf-8")
-    ecarts = ecarts_avec_src_v2(Inclusion.charger(copie), perimetre, types_table | {"dn_made"}, filtrables, exclus)
-    assert any("'droit'" in e for e in ecarts) and any("'dn_made'" in e for e in ecarts)
+    # Lot L4 : « dn_made » est désormais posé par la table ; le type injecté ne doit exister nulle part.
+    assert "type_oublie" not in types_table
+    ecarts = ecarts_avec_src_v2(Inclusion.charger(copie), perimetre, types_table | {"type_oublie"}, filtrables, exclus)
+    assert any("'droit'" in e for e in ecarts) and any("'type_oublie'" in e for e in ecarts)
     with pytest.raises(ValueError, match="zéro"):
         ecarts_avec_src_v2(Inclusion.charger(), {}, types_table, filtrables, exclus)
 
@@ -190,10 +196,13 @@ def test_affichages_sans_phrase_rougit_sur_un_oubli(tmp_path):
 
 def test_bts_entrent_par_filiere_et_gardent_leur_domaine_s_il_existe():
     """Lot L1 : la ligne `fili` BTS fait entrer tout BTS ; un BTS déjà entré par son domaine (informatique) le garde.
-    Lot L3 : les licences et les BUT entrent de même par leur filière (mode « mention »)."""
+    Lot L3 : les licences et les BUT entrent de même par leur filière (mode « mention »). Lot L4 : les écoles
+    d'ingénieurs, l'EFTS et la filière « Autre formation » (formations spécifiques, mode « specifique »)."""
     i = Inclusion.charger()
-    assert i.filis_postbac == {"BTS": "nsf", "Licence": "mention", "BUT": "mention"}
-    assert i.filis_apprentissage() == frozenset({"BTS", "Licence", "BUT"})
+    assert i.filis_postbac == {"BTS": "nsf", "Licence": "mention", "BUT": "mention", "Ecole d'Ingénieur": "specifique",
+                               "EFTS": "specifique", "Autre formation": "specifique"}
+    assert i.filis_apprentissage() == frozenset({"BTS", "Licence", "BUT", "Ecole d'Ingénieur", "EFTS", "Autre formation"})
+    assert i.postbac("anterieur_quelconque", "anterieur", "Autre formation")
     assert i.postbac("anterieur_quelconque", "anterieur", "BTS") and i.postbac("droit", "anterieur", "Licence")
     assert not i.postbac("droit", "anterieur", "DN MADE")
     assert i.par_domaine_ou_regle("informatique", "I05") and not i.par_domaine_ou_regle("eco_gestion", "anterieur")

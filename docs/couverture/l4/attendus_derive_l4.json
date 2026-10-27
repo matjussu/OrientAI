@@ -31,5 +31,10 @@
   "attendu": "les 40 856 faits de la passe 0 (17590f051469) à l'identique, toutes colonnes ; 0 absent, 0 changé ; seuls des faits neufs entrent (insertion des écoles d'ingénieurs à un seul diplôme InserSup, faits des fiches neuves) ; aucune fiche déjà en base ne change de type (T-B31-PREFIXE) ni de domaine (T-*-RECOUVREMENT)",
   "mesure_avant_geste": "base refusée par T-DERIVE seul (27/10, scratchpad l4/p1) : contre la passe 0 40856 -> 41073, neufs 217, absents 0, changés 0 ; contre L3 40812, P1 37160 et la v2p 9245 : absents 0, changés 0 ; formations 30110 -> 33087 (+2977, la liste L4) ; aucune fiche d'avant ne change de type ni de domaine (13 fiches déjà en base gardent leur type, TYPES_L4)",
   "resultat": "base 35fe1db752a3 (scratchpad l4/p1, corpus 8b4c63e7f491, 6 min, 3,4 Go de pic) : tous les contrôles verts ; faits : contre la passe 0 40856 -> 41073, absents 0, changés 0 (L3, P1, v2p idem) ; référence +217, 0 retirée ; domaine_specifique 2977 proposés ; diplome_unique_ecole_ingenieur 140 proposés (règle neuve, T-INGENIEUR-UNIQUE) ; secondes mentions des doubles : 215 valides, 12 rejetées. Écart de ma main, corrigé : T-COHERENCE rouge à la construction précédente, masqué par mon filtre « grep -v ^alarme » (ligne de contrôle collée à une alarme sans retour à la ligne)"
+ },
+ "passe_2": {
+  "motif": "table du lot 4 régénérée sur la base L4 (correspondance_lot4 --base) : 4 lignes proposées pour les BUT Carrières sociales entrés par 13655, 0 retirée, 0 changée",
+  "attendu": "les 41 073 faits de la passe 1 (35fe1db752a3) à l'identique ; seuls des faits neufs (fiches métiers citées par les 4 lignes, s'il en manque)",
+  "mesure_avant_geste": "à remplir"
  }
 }
