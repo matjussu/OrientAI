@@ -2,11 +2,24 @@
  "ordre": "2026-10-27-1345 (lot L3, licences, BUT, CPGE littéraires ; relectures 13645 recopiées)",
  "ecrit_avant_le_geste": "--ecrire-reference-derive (go de Jarvis donné pour ce geste : « même modèle que L1, go déjà donné »)",
  "bases_avant": {
-  "v2p": {"sha256_fichier": "2389eda134b9", "faits": 9245},
-  "P1": {"empreinte_canonique": "b820966e8e45", "sha256_fichier": "63eca724a17b", "faits": 37160}
+  "v2p": {
+   "sha256_fichier": "2389eda134b9",
+   "faits": 9245
+  },
+  "P1": {
+   "empreinte_canonique": "b820966e8e45",
+   "sha256_fichier": "63eca724a17b",
+   "faits": 37160
+  }
  },
  "attendu": "les 37 160 faits de la base P1 (dont les 9 245 de la v2p) se retrouvent à l'identique, toutes colonnes ; 0 absent, 0 changé ; seuls des faits neufs entrent (insertion des licences et BUT neufs, BTS des 27 groupes donnés et des groupes 343 et 345, masters AEI)",
  "mesure_avant_geste": "base refusée par T-DERIVE seul (27/10, scratchpad l3/c2) : contre P1 37160 -> 40724, neufs 3564, absents 0, changés 0 ; contre la v2p 9245 -> 40724, absents 0, changés 0",
  "temoin": "docs/couverture/l1/verifier_faits_inchanges.py <base_avant> <base_apres> : code 0 attendu",
- "si_ecart": "arrêt, envoi à Jarvis, aucune correction au jugé"
+ "si_ecart": "arrêt, envoi à Jarvis, aucune correction au jugé",
+ "passe_1": "base d9ea37d57361 (scratchpad l3/c3) : P1 37160 -> 40724, neufs 3564, absents 0, changés 0 ; contre la v2p absents 0, changés 0 ; référence +3564 lignes, 0 retirée",
+ "passe_2": {
+  "motif": "table du lot 4 régénérée sur la base L3 : 18 lignes proposées pour les BTS nouvellement rangés (27 groupes donnés, 343, 345) ; faits des fiches métiers neuves",
+  "attendu": "les 40 724 faits de la passe 1 à l'identique ; seuls des faits neufs",
+  "mesure_avant_geste": "base refusée par T-DERIVE seul (scratchpad l3/c4) : contre la passe 1 40724 -> 40784, neufs 60, absents 0, changés 0 ; contre P1 37160 -> 40784, absents 0, changés 0"
+ }
 }
