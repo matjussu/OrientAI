@@ -41,7 +41,7 @@ chaque chiffre cite sa mesure.
 | `doubles_licences.csv` | 258 lignes neuves (script `docs/domaines/doubles_licences.py`), 120 relues inchangées | c9c211fc |
 | `controles_lots.csv`, `controles_domaine.py` | lot L3 par fiche (`l3_perimetre.csv`, 3 150 fiches), témoin `l3_mauvais_domaine` ; T-X-METIER lit un lien ajouté par `statut_ajout` | c9c211fc |
 | `graphe_metiers.py` | T-LOT4-RELEVE accepte les deux graphies Parcoursup d'une spécialité (espace insécable) | c9c211fc |
-| `correspondance_lot4.py`, `correspondance_for_lot4.csv` | 18 lignes BTS nouvellement rangés ; BUT entrés par leur mention (`*MENTION`), 54 lignes, 23 filières, 535 fiches, proposées | c9c211fc, à ce commit |
+| `correspondance_lot4.py`, `correspondance_for_lot4.csv` | 18 lignes BTS nouvellement rangés ; BUT entrés par leur mention (`*MENTION`), 54 lignes, 23 filières, 535 fiches, proposées | c9c211fc, 81d0de28 |
 
 ## 2. Témoins
 
