@@ -32,7 +32,12 @@ DEPLIAGE_TYPES = {"licence": ("licence", "las")}
 # les fiches que lien_lu relie par releve_de à un diplôme dn:cs: ; elles gardent le type « autre » dans la base, qui
 # en compte 140 dont 58 sans rapport avec les CS (docs/couverture/outils/mesures/etat_autre_943d.json : 82 CS sur
 # 943d7a1d9d2d). Seule la v2i expose ce type à son modèle.
-TYPES_CALCULES = {"cs": "f.id IN (SELECT de FROM lien_lu WHERE nature = 'releve_de' AND vers LIKE 'dn:cs:%')"}
+TYPES_CALCULES = {"cs": "f.id IN (SELECT de FROM lien_lu WHERE nature = 'releve_de' AND vers LIKE 'dn:cs:%')",
+                  # Lot 1 éco-gestion (ordre 2026-10-22-1450) : les DCG gardent le type « autre » (fili Parcoursup « Autre
+                  # formation ») ; leur règle d'entrée E07 de la table A les désigne. Mesure du 22/10 (C6,
+                  # tests/test_couverture_menage.py) : sans ce type, 200 DCG reliés à des métiers relus n'étaient
+                  # atteignables par aucun type filtrable.
+                  "dcg": "f.domaine_regle = 'E07'"}
 # Les tris et les seuils peuvent porter sur un champ non montré (open data gardée pour les filtres, contrat de
 # concordance du 25/09) ; sa valeur n'est jamais renvoyée.
 TRIS_POSTBAC = ("taux_acces", "places", "candidats_ont_postule", "part_bac_general_neobacheliers_bilan_final",

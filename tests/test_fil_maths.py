@@ -85,7 +85,7 @@ def test_vue_cache_les_liens_rejetes_et_la_source_non_etablie(tmp_path):
     assert caches == 12, "les liens retirés doivent exister en rejete : sinon le filtre ne serait pas éprouvé"
     assert con.execute("SELECT count(*) FROM lien_lu WHERE regle_id = 'seconde_mention_double_licence'").fetchone()[0] \
         == con.execute("SELECT count(*) FROM lien WHERE regle_id = 'seconde_mention_double_licence' "
-                       "AND statut = 'valide'").fetchone()[0] == 40
+                       "AND statut = 'valide'").fetchone()[0] == 87   # + 47 doubles éco-gestion relues (13393), mesuré le 22/10 sur 83e045a43393 et 3bf1c42f6f27
     copie = tmp_path / "base.sqlite"
     shutil.copyfile(VRAIE_BASE, copie)
     c = sqlite3.connect(copie)
@@ -116,9 +116,12 @@ def test_insertion_des_masters_rendue_par_ses_seuls_liens_valides():
     # masters rattachés lisent leur insertion, et eux seuls parmi les masters ; chacun porte la relecture de SON périmètre.
     con = lecture(VRAIE_BASE)
     par = {qui: {r[0] for r in con.execute("SELECT de FROM lien WHERE regle_id = 'paysage_mention_master' AND statut = "
-                                           "'valide' AND relu_par = ?", (qui,))} for qui in ("Matteo (11360)", "Matteo (11784)")}
+                                           "'valide' AND relu_par = ?", (qui,))}
+           for qui in ("Matteo (11360)", "Matteo (11784)", "Matteo (13521)")}
     assert len(par["Matteo (11360)"]) == 172 and len(par["Matteo (11784)"]) == 281
-    rattaches = par["Matteo (11360)"] | par["Matteo (11784)"]
+    # Éco-gestion (13521, 26/10) : 1 111 masters, mesurés sur la base 2389eda134b9 reconstruite avec la décision (1 829 liens).
+    assert len(par["Matteo (13521)"]) == 1111, len(par["Matteo (13521)"])
+    rattaches = par["Matteo (11360)"] | par["Matteo (11784)"] | par["Matteo (13521)"]
     lus = {r[0] for r in con.execute("SELECT DISTINCT i.id FROM insertion_lue i JOIN formation f ON f.id = i.id "
                                      "WHERE f.type = 'master'")}
     assert lus == rattaches

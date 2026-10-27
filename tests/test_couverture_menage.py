@@ -138,7 +138,8 @@ def test_c3_types_lus_dans_la_base(base_type_neuf):
         with pytest.raises(bc.FiltreInvalide, match="bachelor"):
             bc.chercher_formations(b, types=["bachelor"])
         assert set(bc.types_admis(b)) == {"pass", "las", "licence", "but", "bts", "cpge", "cupge", "ifsi",
-                                          "diplome_sante", "ecole_ingenieur", "titre_pro", "master", "autre", "cs"}
+                                          "diplome_sante", "ecole_ingenieur", "titre_pro", "master", "autre", "cs",
+                                          "dcg"}      # dcg : type calculé du lot 1 éco-gestion
     finally:
         b.fermer()
 
@@ -196,12 +197,15 @@ def test_c5_lister_valeurs_type_v2h(v2h):
 def test_c5_levier_types_figes(v2i, levier):
     levier("types_figes")
     v = _valeurs_type(v2i)
-    assert v["autre"] == 129 and v["master"] == 480     # B31 (lot PASS/LAS) : 140 - 11 fiches retypées
+    # B31 (lot PASS/LAS) : 140 - 11 fiches retypées ; lot 1 éco-gestion (base 83e045a43393) : + 470 « autre » (écoles
+    # 259, DCG 200, prépas éco 6, Dauphine 5) et + 1 236 masters comptés (1 237 en base : lister_valeurs joint `lieu`, et
+    # mm:1502754D1GNV, double diplôme avec Roma III, n'a aucun lieu lisible, compte `masters_sans_lieu` = 1).
+    assert v["autre"] == 599 and v["master"] == 1716
 
 
 # ── C6 (T2) : chaque fiche d'un diplôme relié est atteignable par un type filtrable ───────
 def _hors_filtre(calcules: dict[str, str]) -> set[str]:
-    filtrables = set(get_args(o.TypeFormationCs))
+    filtrables = set(get_args(o.TypeFormationEco))      # la version servie, v2n (lot 1 éco-gestion : type « dcg »)
     stockes = {x for t in filtrables if t not in calcules for x in bc.DEPLIAGE_TYPES.get(t, (t,))}
     conds = [f"f.type IN ({','.join('?' * len(stockes))})", "f.espace = 'mm'"] + \
         [c for t, c in calcules.items() if t in filtrables]
@@ -217,7 +221,7 @@ def test_c6_fiches_reliees_atteignables():
 
 
 def test_c6_temoin_sans_type_calcule():
-    assert len(_hors_filtre({}) - EXCEPTIONS_TYPE_RELIE) == 82
+    assert len(_hors_filtre({}) - EXCEPTIONS_TYPE_RELIE) == 282     # 82 CS + 200 DCG (lot 1 éco-gestion)
 
 
 # ── C9 (T3) : refus générique de metiers avec les diplômes proches ────────────────────────
@@ -257,7 +261,8 @@ def test_c9_niveau_toujours_dit(v2i):
 
 def test_c9_rien_de_proche_dit_ce_qui_est_relie(v2i):
     # « MPSI » servait d'exemple jusqu'au lot prépas ; c'est maintenant une prépa (sa chaîne, test_prepas.py).
-    t = _refus(v2i, "Sociologie")
+    # « Sociologie » a des diplômes proches depuis le lot 1 éco-gestion (doubles licences) ; mesure du 22/10.
+    t = _refus(v2i, "Psychologie")
     assert "diplômes proches" not in t and "sont reliés, après relecture : des licences" in t
 
 

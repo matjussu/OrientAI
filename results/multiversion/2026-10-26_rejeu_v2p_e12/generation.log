@@ -1,0 +1,9 @@
+Skipped 2 service variables that can execute code in a local process: ENV, PYTHONPATH
+v2p passe 1 E12.1 : 0.030407 USD facturés (0.074275 au tarif plein), 13.7 s
+passe 1 : 0.0304 USD facturés (0.0743 au tarif plein) -> reponses_rejeu_e12_v2p_passe1.json
+v2p passe 2 E12.1 : 0.015283 USD facturés (0.045765 au tarif plein), 5.6 s
+passe 2 : 0.0153 USD facturés (0.0458 au tarif plein) -> reponses_rejeu_e12_v2p_passe2.json
+v2p passe 3 E12.1 : 0.027093 USD facturés (0.078058 au tarif plein), 14.4 s
+passe 3 : 0.0271 USD facturés (0.0781 au tarif plein) -> reponses_rejeu_e12_v2p_passe3.json
+total : 0.0728 USD facturés, dont 0.0000 avant cette commande
+exit=0

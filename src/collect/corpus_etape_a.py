@@ -150,7 +150,7 @@ class ConstructeurEtapeA:
         fiche["phase"] = "initial"
 
         intitule = " ".join(x for x in (fiche.get("nom"), intitule_complet, _clean_str(ligne.get("detail_forma"))) if x)
-        classe = classer(self.regles, ligne.get("fili"), filiere, intitule)
+        classe = classer(self.regles, ligne.get("fili"), filiere, intitule, filiere_detaillee)
         ancien = fiche.get("domaine")
         if classe:
             fiche["domaine"], fiche["domaine_regle"] = classe

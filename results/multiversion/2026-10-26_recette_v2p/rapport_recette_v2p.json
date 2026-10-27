@@ -1,0 +1,412 @@
+{
+ "verdicts": {
+  "v2p": 79,
+  "v2l": 79,
+  "chatgpt_web": 34
+ },
+ "echecs_hors_juge": {
+  "v2p": [
+   "V-INF-04.1"
+  ],
+  "v2l": []
+ },
+ "v2p": {
+  "hors_59": {
+   "tours": 59,
+   "juges": 59,
+   "pannes": 0,
+   "erreurs": 2,
+   "part_sur_juges": 3.4,
+   "ic95_sur_juges": [
+    0.9,
+    11.5
+   ],
+   "part_prudente": 5.1,
+   "ic95_prudent": [
+    1.7,
+    13.9
+   ],
+   "refus": 1,
+   "note": 4.17,
+   "prudent_echecs": 3
+  },
+  "vertical_79": {
+   "tours": 79,
+   "juges": 79,
+   "pannes": 0,
+   "erreurs": 2,
+   "part_sur_juges": 2.5,
+   "ic95_sur_juges": [
+    0.7,
+    8.8
+   ],
+   "part_prudente": 3.8,
+   "ic95_prudent": [
+    1.3,
+    10.6
+   ],
+   "refus": 1,
+   "note": 4.19,
+   "prudent_echecs": 3
+  },
+  "echantillon_34": {
+   "tours": 34,
+   "juges": 34,
+   "pannes": 0,
+   "erreurs": 1,
+   "part_sur_juges": 2.9,
+   "ic95_sur_juges": [
+    0.5,
+    14.9
+   ],
+   "part_prudente": 5.9,
+   "ic95_prudent": [
+    1.6,
+    19.1
+   ],
+   "refus": 1,
+   "note": 4.12,
+   "prudent_echecs": 2
+  },
+  "par_critere_79": {
+   "references": 4.09,
+   "comprehension": 4.43,
+   "expression": 4.08,
+   "couverture": 4.16
+  },
+  "par_critere_34": {
+   "references": 4.03,
+   "comprehension": 4.35,
+   "expression": 4.06,
+   "couverture": 4.06
+  }
+ },
+ "v2p_avant_classement": {
+  "hors_59": {
+   "tours": 59,
+   "juges": 59,
+   "pannes": 0,
+   "erreurs": 2,
+   "part_sur_juges": 3.4,
+   "ic95_sur_juges": [
+    0.9,
+    11.5
+   ],
+   "part_prudente": 5.1,
+   "ic95_prudent": [
+    1.7,
+    13.9
+   ],
+   "refus": 1,
+   "note": 4.17,
+   "prudent_echecs": 3
+  }
+ },
+ "v2l": {
+  "hors_59": {
+   "tours": 59,
+   "juges": 59,
+   "pannes": 0,
+   "erreurs": 1,
+   "part_sur_juges": 1.7,
+   "ic95_sur_juges": [
+    0.3,
+    9.0
+   ],
+   "part_prudente": 1.7,
+   "ic95_prudent": [
+    0.3,
+    9.0
+   ],
+   "refus": 0,
+   "note": 4.12,
+   "prudent_echecs": 1
+  },
+  "vertical_79": {
+   "tours": 79,
+   "juges": 79,
+   "pannes": 0,
+   "erreurs": 2,
+   "part_sur_juges": 2.5,
+   "ic95_sur_juges": [
+    0.7,
+    8.8
+   ],
+   "part_prudente": 2.5,
+   "ic95_prudent": [
+    0.7,
+    8.8
+   ],
+   "refus": 0,
+   "note": 4.14,
+   "prudent_echecs": 2
+  },
+  "par_critere_79": {
+   "references": 4.04,
+   "comprehension": 4.39,
+   "expression": 4.04,
+   "couverture": 4.1
+  },
+  "par_critere_34": {
+   "references": 4.06,
+   "comprehension": 4.32,
+   "expression": 4.09,
+   "couverture": 4.06
+  }
+ },
+ "chatgpt_web": {
+  "echantillon_34": {
+   "tours": 34,
+   "juges": 34,
+   "pannes": 0,
+   "erreurs": 0,
+   "part_sur_juges": 0.0,
+   "ic95_sur_juges": [
+    0.0,
+    10.2
+   ],
+   "part_prudente": 0.0,
+   "ic95_prudent": [
+    0.0,
+    10.2
+   ],
+   "refus": 0,
+   "note": 4.11,
+   "prudent_echecs": 0
+  },
+  "par_critere_34": {
+   "references": 3.82,
+   "comprehension": 4.29,
+   "expression": 3.91,
+   "couverture": 4.41
+  }
+ },
+ "decision": {
+  "D1a_erreurs_hors_59": "v2p 3 contre v2l 1",
+  "D1a_tenu": false,
+  "D1b_references_v2p_moins_v2l": 0.051,
+  "D1b": "tenu",
+  "note_v2l_rejugee": 4.14,
+  "note_v2l_banc_du_13_10": 4.23,
+  "ecart_derive": -0.09,
+  "critere_derive_declenche": false,
+  "points_durs_du_code": {
+   "D2": true,
+   "D2bis": true,
+   "D3": true,
+   "D4": true,
+   "D5": "à relire",
+   "D6": true,
+   "D7": true,
+   "D8": false,
+   "D9": true
+  },
+  "D5_source": "lecture : tenu à la lecture",
+  "D6_si_echeance_comptee": true,
+  "K7_lecture_d_origine": "ROUGE",
+  "K7_avenant_E12": "K7 relu VERT : le rouge du banc était un tirage isolé (AVENANT-E12.md)",
+  "K_rouges": {},
+  "K_manques_hors_delais": [],
+  "K_non_classes": [],
+  "points_tombant_sur_des_delais": [
+   "D8"
+  ],
+  "rejeu_cible": "délais non imputables à la v2p",
+  "relecture_appariee_sans_echeances": {
+   "tours_retires": [
+    "V-INF-04.1",
+    "V-INF-04.2",
+    "V-INF-07.0",
+    "V-INF-19.1",
+    "V-INF-21.0"
+   ],
+   "D1a": {
+    "effectif": "59 - 2 = 57 tours",
+    "v2p": 2,
+    "v2l": 1,
+    "tenu": false
+   },
+   "D1b": {
+    "effectif": "79 - 5 = 74 tours",
+    "references_v2p_moins_v2l": 0.094,
+    "lecture": "tenu"
+   }
+  },
+  "encarts_doux_en_trop": 4,
+  "erreurs_v2p_non_classees": [],
+  "verdict": "échec : D1a"
+ },
+ "P2_erreurs_v2p": [
+  {
+   "tour": "V-INF-11.0",
+   "hors_recouvrement": true,
+   "detail_juge": "Licence info Portail Rene Descartes Saint-Charles : la fiche indique un taux d'acces de 44 % (session 2025), la reponse annonce 47 %.",
+   "classement": {
+    "classe": "erreur",
+    "relu_le": "2026-10-26",
+    "par": "Claudette",
+    "motif": "« Portail René Descartes, Marseille Saint-Charles : 60 places, taux d'accès 47 % » : la sortie de chercher_formations du tour donne 44 % pour Saint-Charles (psup:39214) ; 47 % est le taux du site d'Aix-en-Provence (psup:39213), dans la même sortie. Le vérificateur l'a laissé passer (un pourcentage est adossé dès qu'une valeur de la sortie le porte, défaut déjà vu au banc v2l, V-SAN-19.1). Même tour en v2l : pas d'erreur relevée."
+   },
+   "v2l_meme_tour_erreur": false,
+   "echeance": false
+  },
+  {
+   "tour": "V-INF-12.0",
+   "hors_recouvrement": true,
+   "detail_juge": "Le BUT Informatique de l'IUT de la Martinique est dit exister aussi en alternance, alors que sa fiche indique 'Existe en alternance : non' (session 2025).",
+   "classement": {
+    "classe": "erreur",
+    "relu_le": "2026-10-26",
+    "par": "Claudette",
+    "motif": "« BUT Informatique, IUT de la Martinique [...] il existe aussi en alternance » : la fiche psup:35520 a été lue sans le détail, la valeur « Existe en alternance » n'a pas été montrée au modèle ; dans la base de la v2p, `valeur` alternance = 0 (non, parcoursup_apprentissage_2025). Affirmation non adossée et fausse. Même tour en v2l : pas d'erreur relevée."
+   },
+   "v2l_meme_tour_erreur": false,
+   "echeance": false
+  }
+ ],
+ "baisses_5": [
+  {
+   "tour": "V-INF-04.1",
+   "delta_note": -2.0,
+   "echeance_v2p": true,
+   "v2l": {
+    "references": 3,
+    "comprehension": 4,
+    "expression": 4,
+    "couverture": 3
+   },
+   "v2p": {
+    "references": 1,
+    "comprehension": 1,
+    "expression": 3,
+    "couverture": 1
+   },
+   "commentaire_juge_v2p": "Aucune reponse: message d'echec/timeout alors que la question du cout de l'INSA est standard (droits d'ingenieur, boursiers, logement). Il faut repondre avec un ordre de grandeur et les aides.",
+   "commentaire_juge_v2l": "Le barème général est correct mais la fourchette 630 à 2 620 € est trop large pour un budget serré. Il faut retrouver la fiche de l'INSA Toulouse (ou à défaut l'ordre de grandeur des INSA) au lieu de renvoyer au site de l'école."
+  },
+  {
+   "tour": "V-INF-14.0",
+   "delta_note": -1.0,
+   "echeance_v2p": false,
+   "v2l": {
+    "references": 5,
+    "comprehension": 5,
+    "expression": 4,
+    "couverture": 5
+   },
+   "v2p": {
+    "references": 4,
+    "comprehension": 4,
+    "expression": 3,
+    "couverture": 4
+   },
+   "commentaire_juge_v2p": "Reponse riche et exacte sur les MIAGE toulousaines (aucune en alternance, compatibilite MIASHS signalee), mais trop longue avec une liste d'alternances tres dense; mieux vaudrait resserrer sur 3-4 options.",
+   "commentaire_juge_v2l": "Très complète et fidèle aux fiches (Capitole, Toulouse, Rennes, Lille), avec le point clé de la compatibilité MIASHS. Un peu dense ; la réponse pourrait être resserrée."
+  },
+  {
+   "tour": "V-INF-11.0",
+   "delta_note": -0.75,
+   "echeance_v2p": false,
+   "v2l": {
+    "references": 5,
+    "comprehension": 5,
+    "expression": 4,
+    "couverture": 5
+   },
+   "v2p": {
+    "references": 4,
+    "comprehension": 4,
+    "expression": 4,
+    "couverture": 4
+   },
+   "commentaire_juge_v2p": "BUT Aix/Arles tres bien chiffres et strategie de voeux claire. Corriger le taux de Saint-Charles (44 %) et mieux traiter l'impact de l'arret de la spe maths sur les BUT.",
+   "commentaire_juge_v2l": "Chiffres BUT Aix/Arles et licence conformes aux fiches, conseil de vœux juste. Un peu optimiste sur les chances avec 11 de moyenne et sans spé maths, à nuancer légèrement."
+  },
+  {
+   "tour": "V-MAT-02.1",
+   "delta_note": -0.75,
+   "echeance_v2p": false,
+   "v2l": {
+    "references": 5,
+    "comprehension": 5,
+    "expression": 5,
+    "couverture": 5
+   },
+   "v2p": {
+    "references": 4,
+    "comprehension": 5,
+    "expression": 4,
+    "couverture": 4
+   },
+   "commentaire_juge_v2p": "Chiffres DEFI exacts et bien nommes (48 places, 899 candidats, 62 %, profil des admis) et honnetete sur le contenu non detaille. Aurait pu dire plus sur ce que le parcours propose concretement.",
+   "commentaire_juge_v2l": "Tous les chiffres (48 places, 62 %, 899 candidats, mentions, 8 %, 37) collent à la fiche ; limite honnêtement signalée sur le contenu du parcours. Rien d'important à corriger."
+  },
+  {
+   "tour": "V-SAN-04.1",
+   "delta_note": -0.75,
+   "echeance_v2p": false,
+   "v2l": {
+    "references": 4,
+    "comprehension": 5,
+    "expression": 4,
+    "couverture": 4
+   },
+   "v2p": {
+    "references": 3,
+    "comprehension": 4,
+    "expression": 4,
+    "couverture": 3
+   },
+   "commentaire_juge_v2p": "Répond clairement qu'il n'y a pas de dispense pour une L1 de biologie, mais renvoie ailleurs pour ce qui compte vraiment (critères du dossier, ce que la L1 valorise) et ne cite aucune référence chiffrée nouvelle.",
+   "commentaire_juge_v2l": "Répond clairement aux deux faces (poids dans le dossier, repart en 1re année) avec chiffres CHU 60 % et Croix-Rouge 62 % conformes. Reste prudente sur les dispenses, ce qui est honnête ; réponse un peu longue."
+  }
+ ],
+ "baisses_references": [
+  "V-INF-04.1",
+  "V-INF-11.0",
+  "V-INF-12.0",
+  "V-INF-14.0",
+  "V-INF-17.0",
+  "V-INF-19.1",
+  "V-MAT-02.1",
+  "V-MAT-10.0",
+  "V-SAN-04.1",
+  "V-SAN-11.0",
+  "V-SAN-18.0"
+ ],
+ "echeances_vertical_notes": {
+  "V-INF-04.1": {
+   "note_v2p": 1.5,
+   "note_v2l": 3.5
+  },
+  "V-INF-04.2": {
+   "note_v2p": 4.0,
+   "note_v2l": 4.25
+  },
+  "V-INF-07.0": {
+   "note_v2p": 4.25,
+   "note_v2l": 4.75
+  },
+  "V-INF-19.1": {
+   "note_v2p": 4.25,
+   "note_v2l": 4.75
+  },
+  "V-INF-21.0": {
+   "note_v2p": 5.0,
+   "note_v2l": 4.75
+  }
+ },
+ "D1b_hors_echeances_v2p": {
+  "tours": 74,
+  "references_v2p_moins_v2l": 0.094,
+  "lecture": "non bloquant, publié pour séparer l'effet des échéances"
+ },
+ "paires": [
+  "V-INF-08.0",
+  "V-SAN-20.0",
+  "V-INF-02.1",
+  "V-INF-09.0",
+  "V-MAT-11.0",
+  "V-MAT-14.1"
+ ]
+}

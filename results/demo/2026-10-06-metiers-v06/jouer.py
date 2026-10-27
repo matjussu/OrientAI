@@ -31,6 +31,9 @@ sys.path.insert(0, str(RACINE))
 BASE_ATTENDUE = "c44cb994d85e"
 MARGE_TOUR_USD = 0.06          # tour le plus cher du banc final hors réécriture vide : 0,0626 facturé (audit F, 7)
 COUT_INCONNU_USD = 0.20
+# Versions acceptées par --version ; un lanceur dérivé la remplace (lot 1 éco-gestion, 22/10 : ce code ne sert que la
+# v2n, et « v2n » était refusé ici par argparse, vu avant le banc).
+VERSIONS = ("v2i", "v2h")
 
 _spec = importlib.util.spec_from_file_location("jouer_v05", RACINE / "results/demo/2026-10-06-metiers-v05/jouer.py")
 _v05 = importlib.util.module_from_spec(_spec)
@@ -40,9 +43,16 @@ _Q = dict(PLAN_COMPLET)
 PLANS = {"prototype": [("Q1", _Q["Q1"][:1]), ("Q5", _Q["Q5"]), ("Q4", _Q["Q4"])], "banc": PLAN_COMPLET}
 
 
+def coupe_avant_tour(total: float, cumul: float, marge: float, plafond: float, plafond_passe: float | None) -> bool:
+    """Garde lue avant chaque tour : arrêt si le total (ou la passe) plus la marge d'un tour dépasse son plafond. Elle ne
+    tient le plafond que si la marge borne le tour suivant (dépassement de 0,027 USD à l'éclaireur éco du 22/10, marge
+    0,1878 contre un tour à 0,344148 ; témoin : tests/test_garde_eclaireur_eco.py)."""
+    return total + marge > plafond or bool(plafond_passe and cumul + marge > plafond_passe)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--version", choices=("v2i", "v2h"), required=True)
+    ap.add_argument("--version", choices=VERSIONS, required=True)
     ap.add_argument("--plan", choices=tuple(PLANS), required=True)
     ap.add_argument("--plafond", type=float, required=True, help="USD facturés, go de Jarvis")
     ap.add_argument("--prefixe", default=None)
@@ -96,7 +106,7 @@ def _passe(a, passe, service, sv2, forme, cout_facture, total, joues):
         rapport["conversations"].append(conv)
         etat = service.memoire.etat(cid)
         for i, question in enumerate(messages, 1):
-            if total + MARGE_TOUR_USD > a.plafond or (a.plafond_passe and cumul + MARGE_TOUR_USD > a.plafond_passe):
+            if coupe_avant_tour(total, cumul, MARGE_TOUR_USD, a.plafond, a.plafond_passe):
                 rapport["arret"] = (f"garde avant passe {passe} {qid}.{i} : passe {cumul:.4f}, total {total:.4f} USD "
                                     f"facturés (+ marge {MARGE_TOUR_USD}) ; plafonds {a.plafond_passe} et {a.plafond}")
                 break

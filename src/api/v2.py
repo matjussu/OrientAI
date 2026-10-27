@@ -54,13 +54,18 @@ RACINE = Path(__file__).resolve().parents[2]
 # v2l (Matteo 12368, décisions de Jarvis du 13/10) : la v2k après son banc (échec D1b) : consigne v7.1, période d'un
 # montant lue dans sa proposition, note de date, absences (fiches non lues, absence d'une valeur). Ce code sert la v2l,
 # et elle seule : la v2k refuse de démarrer (`src_v2_sha` et prompt changés).
-# v2o (lot vitesse, ordre 2026-10-26-1425, go de Matteo 13512 ; « v2m » et « v2n » sont pris) : la v2l plus la liste
-# d'outils compactée (L2, B119) et le plafond de sortie par appel avec repli (L3). Ce code sert la v2o, et elle seule :
-# la v2l refuse de démarrer (`src_v2_sha` changé) ; son retour arrière est le revert du merge, aucune variable.
-VERSIONS = ("v2f", "v2g", "v2h", "v2i", "v2j", "v2k", "v2l", "v2o")
-VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2o"
+# v2n (lot 1 éco-gestion, ordre 2026-10-22-1450 ; « v2m » est pris par le chantier en pause de la PR #274, décision de
+# Jarvis du 22/10) : la v2l plus le domaine économie-gestion (base neuve), la phrase de périmètre calculée depuis la base
+# (prompt v8, B119) et les voies de prépa éco (B118).
+# v2o (lot vitesse, ordre 2026-10-26-1425, go de Matteo 13512) : la v2l plus la liste d'outils compactée (L2, B145) et le
+# plafond de sortie par appel avec repli (L3, éteint depuis son banc du 26/10 : PLAFOND_ACTIF).
+# v2p (ordre 2026-10-26-1800, option A de Matteo 13542-13543) : la v2n plus L2, L3 éteint, base reconstruite avec les
+# décisions 13521. Ce code sert la v2p, et elle seule : la v2l, la v2n et la v2o refusent de démarrer (`src_v2_sha` changé) ;
+# son retour arrière est le revert du merge, plus la variable de base.
+VERSIONS = ("v2f", "v2g", "v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p")
+VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2p"
 # Prompt de la v2i : v6 (le v5 corrigé sur trois lignes, Matteo 11746, ordre 2026-10-07-1423). v2j : v7 (Matteo 12313).
-PROMPTS = {"v2i": "v6", "v2j": "v7", "v2k": "v7", "v2l": "v7.1", "v2o": "v7.1"}
+PROMPTS = {"v2i": "v6", "v2j": "v7", "v2k": "v7", "v2l": "v7.1", "v2n": "v8", "v2o": "v7.1", "v2p": "v8"}
 
 
 def prompt_version() -> str:
@@ -179,12 +184,20 @@ ATTENDU_V2K = {**ATTENDU_V2J, "src_v2_sha": "d590950cd67d"}
 # (88db754d, 3bc80f7b, a7aca8e7, fb5e69f3), avant le banc.
 ATTENDU_V2L = {**ATTENDU_V2K, "src_v2_sha": "d10e3f72768e", "prompt_fichier_sha": "e1c46652af9e"}
 # (La v2l servie depuis le 13/10 à 22h40 ; ce code ne la sert plus.)
-# Empreintes de la v2o (lot vitesse) : prompt, base et corpus de la v2l ; code relevé le 26/10 sur le code du lot
-# (`sha_src_v2()`), avant le banc. À relever de nouveau si `src/v2` change encore.
-# Banc vertical du 26/10 joué sur 5da9d893b4fe (L3 allumé) : échec sur D8. L3 éteint ensuite (PLAFOND_ACTIF), code relevé
-# de nouveau : 0e6125b541dd (la v2o « L2 seule » du rejeu ciblé).
+# Empreintes de la v2n (lot 1 éco-gestion) : corpus de la v2j ; prompt v8 (6cc3df7891b4, validé par Matteo le 22/10) ;
+# base NEUVE relue (13393), R1 retirée des BUT (Matteo, 22/10), canonique 3bf1c42f6f27 ; code relevé le 22/10 après le
+# gel du v8 et la régénération des sigles tirés de la base (73ce94059c41). Banc de recette du 26/10 : échec sur D1a.
+ATTENDU_V2N = {**ATTENDU_V2L, "src_v2_sha": "73ce94059c41", "prompt_fichier_sha": "6cc3df7891b4",
+               "base_sha256": "2e84c02478c29380326a39cb24204821f1b48154b7dc4e6331129704bee0d877"}
+# Empreintes de la v2o (lot vitesse) : prompt, base et corpus de la v2l ; banc vertical du 26/10 joué sur 5da9d893b4fe
+# (L3 allumé) : échec sur D8 ; L3 éteint ensuite (PLAFOND_ACTIF), code relevé de nouveau : 0e6125b541dd.
 ATTENDU_V2O = {**ATTENDU_V2L, "src_v2_sha": "0e6125b541dd"}
-ATTENDU = ATTENDU_V2O   # la version servie par ce code
+# Empreintes de la v2p : prompt v8 et corpus de la v2n ; code relevé sur l'arbre fusionné a4a3974a ; base reconstruite
+# le 26/10 avec les décisions 13521 (canonique 1fe4c7040102), diff contre 2e84c02478c2 : 1 829 liens et 1 111 insertions,
+# rien d'autre (docs/domaines/eco_gestion/lot1/mesures/attendus_reconstruction_13521.json).
+ATTENDU_V2P = {**ATTENDU_V2N, "src_v2_sha": "1fdc4860dbb1",
+               "base_sha256": "2389eda134b9aac080a6b92d94db74934b0150017b2efe9469968c82bf6a215e"}
+ATTENDU = ATTENDU_V2P   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
 # refuse de démarrer ici (B1). Gardées pour la trace et pour que le refus nomme ce qu'il attendait.
@@ -193,34 +206,39 @@ ATTENDU_V2H = {**ATTENDU_V2I, "src_v2_sha": "1bcaad534375", "prompt_fichier_sha"
 
 def avec_fil() -> bool:
     """Filtre domaines, suites, C4 : v2g à v2j. Lu à l'appel (une version changée en test doit être vue)."""
-    return VERSION in ("v2g", "v2h", "v2i", "v2j", "v2k", "v2l", "v2o")
+    return VERSION in ("v2g", "v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p")
 
 
 def avec_metiers() -> bool:
     """Outil metiers : v2h à v2j."""
-    return VERSION in ("v2h", "v2i", "v2j", "v2k", "v2l", "v2o")
+    return VERSION in ("v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p")
 
 
 def avec_sources_par_lien() -> bool:
     """Contrat Métiers v0.6 : enregistrements cités [[id]], rendus par le code, contrôles de fait : v2i et v2j."""
-    return VERSION in ("v2i", "v2j", "v2k", "v2l", "v2o")
+    return VERSION in ("v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p")
 
 
 def avec_lot_v2() -> bool:
     """Lot v2 : routeur à trois niveaux et aide ajoutée par le code (12275, 12305), lecture d'office (M5) : v2j."""
-    return VERSION in ("v2j", "v2k", "v2l", "v2o")
+    return VERSION in ("v2j", "v2k", "v2l", "v2n", "v2o", "v2p")
+
+
+def avec_perimetre() -> bool:
+    """v2n et v2p (lot 1 éco-gestion, B119) : phrase de périmètre calculée depuis la base, prompt v8."""
+    return VERSION in ("v2n", "v2p")
 
 
 def avec_vitesse() -> bool:
-    """v2o (lot vitesse) : liste d'outils compactée (L2) ; le plafond avec repli (L3) seulement si `PLAFOND_ACTIF`
+    """v2o et v2p (lot vitesse) : liste d'outils compactée (L2) ; le plafond avec repli (L3) seulement si `PLAFOND_ACTIF`
     (éteint depuis le banc du 26/10)."""
-    return VERSION == "v2o"
+    return VERSION in ("v2o", "v2p")
 
 
 def horloge_date():
     """v2l, C1 : l'horloge de la note de date (None avant la v2l : pas de note). La date du jour à Paris ; figée par
     ORIENTIA_DATE_FIGEE (AAAA-MM-JJ) pour un banc, qui l'écrit dans sa REGLE. Jamais posée en prod."""
-    if VERSION not in ("v2l", "v2o"):
+    if VERSION not in ("v2l", "v2n", "v2o", "v2p"):
         return None
     from datetime import date
 
@@ -236,7 +254,7 @@ def attendu() -> dict:
     """Les empreintes exigées de la version servie."""
     if VERSION not in VERSIONS:
         raise V2Indisponible(f"ORIENTIA_V2_VERSION={VERSION!r} inconnue ; connues : {', '.join(VERSIONS)}")
-    return {"v2o": ATTENDU_V2O, "v2l": ATTENDU_V2L, "v2k": ATTENDU_V2K, "v2j": ATTENDU_V2J, "v2i": ATTENDU_V2I, "v2h": ATTENDU_V2H, "v2g": ATTENDU_V2G, "v2f": ATTENDU_V2F}[VERSION]
+    return {"v2p": ATTENDU_V2P, "v2o": ATTENDU_V2O, "v2n": ATTENDU_V2N, "v2l": ATTENDU_V2L, "v2k": ATTENDU_V2K, "v2j": ATTENDU_V2J, "v2i": ATTENDU_V2I, "v2h": ATTENDU_V2H, "v2g": ATTENDU_V2G, "v2f": ATTENDU_V2F}[VERSION]
 
 
 ID_CONVERSATION = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
@@ -416,6 +434,8 @@ def demarrer() -> ServiceV2:
         outils.activer_metiers(v06=avec_sources_par_lien())
     if avec_lot_v2():
         outils.activer_lot_v2()
+    if avec_perimetre():
+        outils.activer_perimetre()
     outils.corpus.index_semantique()          # refuse un index d'une autre version du corpus (comme v2e6)
     empreinte = {"modele": MODELE, "modele_filtre": MODELE_FILTRE, "serveur": SERVEUR, "prompt": prompt_version(),
                  "prompt_fichier_sha": mesure["prompt_fichier_sha"], "src_v2_sha": mesure["src_v2_sha"],
@@ -701,7 +721,7 @@ def _journal(request_id: str, cid: str, t0: float, r: dict | None = None, usage:
         "usage": usage,
         "cout_usd": cout_usd(usage) if usage else None,
         # Au tarif facturé, l'entrée en cache au tarif cache (`config.PRICES_CACHE`). Aucun tarif cache pour glm-5.3 :
-        # page des prix Scaleway relue le 26/10 (BACKLOG B117), le cache y est donc compté au plein tarif.
+        # page des prix Scaleway relue le 26/10 (BACKLOG B143), le cache y est donc compté au plein tarif.
         "cout_facture_usd": cout_facture(instantane) if instantane is not None and instantane.appels else None,
         "erreur": erreur,
         # Ordre 2026-10-20-1015 : fournisseur de chaque appel au cerveau, échecs et secours compris (None : Mistral seul).

@@ -1,0 +1,93 @@
+{
+ "ecarts": 474,
+ "sorties_comparees": 19819,
+ "par_regle": {
+  "fiche_decidee_ou_fil_eco": 30,
+  "fiches_lot_decidees": 2,
+  "masters_eco_compatibles": 216,
+  "mention_relue_13393_fiche_avant": 1,
+  "perimetre_vide": 1,
+  "phrase_relies_dcg": 220,
+  "recherche_ajouts": 4
+ },
+ "inattendus": [],
+ "fiches_decidees_ou_fil_eco": [
+  "psup:10451",
+  "psup:14513",
+  "psup:15246",
+  "psup:17173",
+  "psup:19679",
+  "psup:24465",
+  "psup:24753",
+  "psup:24759",
+  "psup:24762",
+  "psup:24858",
+  "psup:25349",
+  "psup:27089",
+  "psup:27233",
+  "psup:27790",
+  "psup:28849",
+  "psup:33455",
+  "psup:35342",
+  "psup:35901",
+  "psup:36106",
+  "psup:36114",
+  "psup:36409",
+  "psup:39937",
+  "psup:40511",
+  "psup:4139",
+  "psup:43106",
+  "psup:45550",
+  "psup:47172",
+  "psup:47187",
+  "psup:47248",
+  "psup:48615",
+  "psup:48695",
+  "psup:50085",
+  "psup:8067",
+  "psup_app:45792"
+ ],
+ "fiches_avant_mention_13393": [
+  "psup:47244"
+ ],
+ "temoin_inattendu": true,
+ "exemples": {
+  "recherche_ajouts": [
+   "chercher|04|chercher_formations",
+   "chercher|05|chercher_formations",
+   "chercher|09|chercher_formations",
+   "chercher|10|chercher_masters"
+  ],
+  "perimetre_vide": [
+   "chercher|15|chercher_formations"
+  ],
+  "fiches_lot_decidees": [
+   "fiches|00500",
+   "fiches|02800"
+  ],
+  "masters_eco_compatibles": [
+   "metiers|psup:10203",
+   "metiers|psup:10204",
+   "metiers|psup:10310",
+   "metiers|psup:10311",
+   "metiers|psup:10372"
+  ],
+  "phrase_relies_dcg": [
+   "metiers|psup:10356",
+   "metiers|psup:10358",
+   "metiers|psup:10924",
+   "metiers|psup:11510",
+   "metiers|psup:11512"
+  ],
+  "fiche_decidee_ou_fil_eco": [
+   "metiers|psup:10451",
+   "metiers|psup:14513",
+   "metiers|psup:15246",
+   "metiers|psup:17173",
+   "metiers|psup:19679"
+  ],
+  "mention_relue_13393_fiche_avant": [
+   "metiers|psup:47244"
+  ]
+ }
+}

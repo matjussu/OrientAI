@@ -32,7 +32,7 @@ import hashlib
 import json
 import re
 import sqlite3
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -51,8 +51,10 @@ CLE_AFFICHAGE = "dom:aff:maths"
 # Couverture, lot 1 (ordre 2026-10-07-1611, conception `docs/couverture/CONCEPTION-lots-1-2.md`, validée par Jarvis) : la
 # même règle s'applique aux licences et aux masters dont le rangement principal s'affiche « Informatique » (libellé relu
 # par Matteo, 11302).
-CLES_PERIMETRE = (CLE_AFFICHAGE, "dom:aff:info")
-CLES_VUE_PERIMETRE = ("maths", "info")
+# Domaine économie-gestion, lot 1 (ordre 2026-10-22-1450, contrat docs/domaines/eco_gestion/, sections 3 et 4) : même
+# règle pour les fiches dont le rangement principal s'affiche « Économie et gestion » (libellé relu, Matteo 11302).
+CLES_PERIMETRE = (CLE_AFFICHAGE, "dom:aff:info", "dom:aff:eco_gestion")
+CLES_VUE_PERIMETRE = ("maths", "info", "eco_gestion")
 EXPOSES = ("exact_code", "valide")
 # Raison posée à la construction sur l'insertion de tout master (base_etape_c), d'avant le graphe. Fausse depuis que
 # l'insertion des masters passe par ce module (453 des 480 masters ont une ligne, mesure du 12/10 sur 68ab218c61f8).
@@ -274,6 +276,16 @@ class FilMaths:
     def compatibilites(self, licences: set[str]) -> set[str]:
         """Liens de chaque mention de licence atteinte vers ses mentions de master ; rend les noeuds de master."""
         par_cle: dict[tuple, dict] = {}
+        # Libellé d'un noeud de master : la graphie la plus fréquente de l'annexe pour cette mention normée, la première
+        # rencontrée départageant. Avant le lot 1 éco-gestion, c'était la première graphie parmi les licences atteintes :
+        # étendre le périmètre changeait donc un libellé déjà servi (« Comptabilité - contrôle - audit », 1 graphie sur
+        # 5, devenu « Comptabilité-contrôle-audit » à la construction du 22/10). Mesure du 22/10 sur l'annexe : la règle
+        # garde 300 des 301 libellés de la base 8b2cd7faadd4 ; seul celui-là change, vers la graphie majoritaire (4 sur 5).
+        graphies: dict[str, Counter] = defaultdict(Counter)
+        for p in self.refs.paires:
+            mention, _ = self.refs.mention_master(p["master"])
+            graphies[id_mention("master", mention)][mention] += 1
+        libelle = {k: c.most_common(1)[0][0] for k, c in graphies.items()}   # à égalité, l'ordre d'insertion (Counter)
         for p in self.refs.paires:
             de = id_mention("licence", p["licence"])
             if de not in licences:
@@ -281,7 +293,7 @@ class FilMaths:
             mention, alias = self.refs.mention_master(p["master"])
             vers = id_mention("master", mention)
             if vers not in self.g.noeud:
-                self.g.ajouter_noeud(vers, "diplome_national", mention, "compat_annexe_2026", type_formation="master",
+                self.g.ajouter_noeud(vers, "diplome_national", libelle[vers], "compat_annexe_2026", type_formation="master",
                                      attributs={"niveau": "master", "source": SOURCE_ANNEXE})
                 self.g.ajouter_identifiant(vers, "mention_officielle_norme", norme_libelle(mention), SOURCE_ANNEXE)
             e = par_cle.setdefault((de, vers), {"pages": set(), "directe": False, "alias": None})
@@ -436,7 +448,14 @@ class FilMaths:
             self.g.ajouter_identifiant(noeud, "mention_officielle_norme", noeud.split(":", 2)[2], SOURCE_ANNEXE)
         cibles = self.compatibilites(atteintes)
         self.masters(masters, cibles)
-        self.insertion_masters(masters)
+        # Insertion : tout master de la base, pas seulement ceux du périmètre (lot 1 éco-gestion). Les 90 MBFA ont un
+        # principal exact (secteur 63) mais un affichage à relire (discipline 31, `propose`) : hors périmètre, ils
+        # gardaient la raison d'avant le graphe et T-FIL-RAISON-MASTER refusait la base (construction du 22/10). Leur
+        # lien reste `propose` (statut_relu borné au périmètre relu). Mesure du 22/10 sur 8f1827b322de : les 480 masters
+        # de la prod sont tous dans le périmètre, ce changement ne touche donc aucun d'eux.
+        tous = sorted(f for f, x in self.formations.items() if x.get("type") == "master")
+        self.comptes["insertion_masters_hors_perimetre"] = len(set(tous) - set(masters))
+        self.insertion_masters(tous)
 
     def meta(self) -> dict:
         return {"perimetre": self.perimetre, "comptes": dict(sorted(self.comptes.items()))}
@@ -568,7 +587,10 @@ def controler(con: sqlite3.Connection, refs: ReferencesFil | None = None) -> dic
                  AND (a.type_formation = b.type_formation OR a.type_formation = 'autre'))
              -- B16 : un certificat de spécialisation (typé « autre ») vers le noeud de son certificat.
              OR (l.nature = 'releve_de' AND l.regle_id = 'correspondance_for_lot4_2026' AND a.type_noeud = 'formation'
-                 AND a.type_formation = 'autre' AND b.type_formation = 'cs')) LIMIT 5""")
+                 AND a.type_formation = 'autre' AND b.type_formation = 'cs')
+             -- Lot 1 éco-gestion : un DCG (typé « autre ») vers le noeud du diplôme (correspondance_for_lot4.csv).
+             OR (l.nature = 'releve_de' AND l.regle_id = 'correspondance_for_lot4_2026' AND a.type_noeud = 'formation'
+                 AND a.type_formation = 'autre' AND b.type_formation = 'dcg')) LIMIT 5""")
         + q("""SELECT l.de, l.vers, l.nature FROM lien l JOIN noeud a ON a.noeud_id = l.de
             JOIN noeud b ON b.noeud_id = l.vers WHERE l.nature = 'compatible_reglementaire'
             AND (a.type_noeud <> 'diplome_national' OR b.type_noeud <> 'diplome_national') LIMIT 5"""),

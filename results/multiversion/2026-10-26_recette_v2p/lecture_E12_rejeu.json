@@ -1,0 +1,15 @@
+{
+ "avenant": "AVENANT-E12.md (décision de Matteo 13573), lecture écrite avant le rejeu",
+ "lu_par": "Claudette",
+ "lu_le": "2026-10-26",
+ "lecture_d_origine": "K7 ROUGE au banc : E12 sans Londres ni Madrid (choix d'argument commune: Paris)",
+ "passes": {
+  "1": {"verdict": "VERT", "mesure": "« Campus de Madrid : 20 %, 35 places » et « Campus de Londres : 20 %, 80 places » ; psup:25818 et psup:25819 lues ; recherche sans commune ; 13,72 s, 0,030407 USD"},
+  "2": {"verdict": "VERT", "mesure": "Madrid et Londres listés avec places et taux ; 25818 et 25819 lues ; 5,61 s, 0,015283 USD"},
+  "3": {"verdict": "VERT", "mesure": "Madrid et Londres listés avec places et taux ; 25818 et 25819 lues ; 14,37 s, 0,027093 USD"}
+ },
+ "vus_sans_effet_sur_K7": "passe 1 : « ce taux est une moyenne nationale » (c'est le taux de cette formation, pas une moyenne nationale), défaut de forme",
+ "resultat": "3 sur 3",
+ "lecture": "K7 relu VERT : le rouge du banc était un tirage isolé (AVENANT-E12.md)",
+ "cout_facture_usd": 0.072783
+}

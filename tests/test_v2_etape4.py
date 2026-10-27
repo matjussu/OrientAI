@@ -74,12 +74,14 @@ def test_ex_aequo_caches_signales_et_options_montrees(outils):
     r = outils.executer("trouver_formation", {"texte": "PASS", "commune": "Lille", "types": ["pass"]})
     assert "(option" in r.texte
     r = outils.executer("trouver_formation", {"texte": "INSA Toulouse"})
-    assert r.meta["ex_aequo_caches"] == 102 and "non montrés" in r.texte
+    # Lot 1 éco-gestion : 176 sur la base 83e045a43393 (102 avant), les fiches éco de Toulouse au même score.
+    assert r.meta["ex_aequo_caches"] == 176 and "non montrés" in r.texte
 
 
 @base_requise
 def test_resultat_vide_dit_le_perimetre(outils):
-    r = outils.executer("chercher_formations", {"types": ["but"], "apprentissage": True,
+    # Lot 1 éco-gestion : 2 BUT éco en apprentissage près de Lille (base 83e045a43393) ; le vide se mesure sur l'info.
+    r = outils.executer("chercher_formations", {"types": ["but"], "apprentissage": True, "intitule_contient": "informatique",
                                                 "pres_de": {"commune": "Lille", "rayon_km": 20}})
     assert r.meta["nb_resultats"] == 0 and PERIMETRE_VIDE in r.texte
 

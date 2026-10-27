@@ -78,7 +78,10 @@ def metier(con, nom: str) -> str:
 
 # ── Références ─────────────────────────────────────────────────────────────────────────────
 def test_table_relue_11824_et_decisions_11821():
-    table = [x for x in _lire("correspondance_for_lot4.csv") if x["niveau"] != "cs"]     # B16 : lignes cs à part
+    # B16 : lignes cs à part ; lot 1 éco-gestion : ses 14 lignes (BUT éco, DCG), relues en 13393, à part aussi.
+    eco = [x for x in _lire("correspondance_for_lot4.csv") if x["message"] == "13393"]
+    assert len(eco) == 14 and {(x["statut"], x["relu_par"]) for x in eco} == {("valide", "Matteo")}
+    table = [x for x in _lire("correspondance_for_lot4.csv") if x["niveau"] != "cs" and x["message"] != "13393"]
     assert len(table) == 15 and {(x["statut"], x["relu_par"], x["message"]) for x in table} == {("valide", "Matteo", "11824")}
     noeuds = {x["noeud"] for x in table}
     d = [x for x in _lire("liens_metiers_decides.csv") if x["mention_noeud"] in noeuds]
@@ -133,10 +136,12 @@ def test_recherche_info_rend_le_ciel_a_pas_le_ciel_b():
 def test_chaque_fiche_du_lot_atteint_un_metier():
     con = lecture()
     # B16 : les certificats (noeuds dn:cs:) passent par la même règle ; ils ont leurs comptes dans test_couverture_b16_b17.
-    fiches = {r[0] for r in con.execute("SELECT DISTINCT de FROM lien_lu WHERE regle_id = ? AND vers NOT LIKE 'dn:cs:%'",
-                                        (gm.REGLE_LOT4,))}
+    # Lot 1 éco-gestion : ses BUT et DCG passent par la même table ; le compte du lot 4 reste celui de l'informatique.
+    hors_eco = "AND l.de IN (SELECT id FROM formation WHERE domaine <> 'eco_gestion')"
+    fiches = {r[0] for r in con.execute("SELECT DISTINCT de FROM lien_lu l WHERE regle_id = ? AND vers NOT LIKE 'dn:cs:%' "
+                                        + hors_eco, (gm.REGLE_LOT4,))}
     avec = {r[0] for r in con.execute("SELECT DISTINCT l.de FROM lien_lu l JOIN metier_lu m ON m.de = l.vers WHERE "
-                                      "l.regle_id = ? AND l.vers NOT LIKE 'dn:cs:%'", (gm.REGLE_LOT4,))}
+                                      "l.regle_id = ? AND l.vers NOT LIKE 'dn:cs:%' " + hors_eco, (gm.REGLE_LOT4,))}
     par = dict(con.execute("SELECT filiere, count(*) FROM formation WHERE id IN (%s) GROUP BY filiere"
                            % ",".join("?" * len(avec)), sorted(avec)).fetchall())
     assert len(fiches) == len(avec) == 977
@@ -210,7 +215,11 @@ def test_chaque_option_et_parcours_garde_un_metier_et_les_rejetes_sont_injoignab
     con = lecture()
     for x in _lire("correspondance_for_lot4.csv"):
         assert con.execute("SELECT 1 FROM metier_lu WHERE de = ?", (x["noeud"],)).fetchone(), x["noeud"]
-    lus = {r[0] for r in con.execute("SELECT DISTINCT metier FROM metier_lu")}
+    # Injoignables depuis les noeuds du lot 4 (informatique) ; depuis le lot 1 éco-gestion, MET.489 est atteint par une
+    # mention éco relue en 13393, ce qui ne dit rien de ce rejet.
+    info = [x["noeud"] for x in _lire("correspondance_for_lot4.csv") if x["message"] != "13393"]
+    lus = {r[0] for r in con.execute("SELECT DISTINCT metier FROM metier_lu WHERE de IN (%s)" % ",".join("?" * len(info)),
+                                     info)}
     for m in ("met:MET.404", "met:MET.489", "met:MET.520", "met:MET.543", "met:MET.7994"):
         assert con.execute("SELECT 1 FROM noeud WHERE noeud_id = ?", (m,)).fetchone() and m not in lus
 

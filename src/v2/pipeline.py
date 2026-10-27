@@ -389,9 +389,10 @@ class Pipeline:
         self.sources_par_lien = sources_par_lien
         if routeur_v2j and connaissance and not getattr(self.outils, "lot_v2", False):
             raise ValueError("routeur_v2j=True demande des outils dont activer_lot_v2 a été appelé")
-        # v2o, lot vitesse : L2 (catalogue compacté) et L3 (plafond de sortie par appel, None : aucun plafond envoyé).
+        # v2n : outils du lot éco ; v2o, lot vitesse : L2 (catalogue compacté) et L3 (plafond de sortie par appel, None :
+        # aucun plafond envoyé).
         self.catalogue = catalogue(connaissance, conversation, fil, metiers, sources_par_lien, lot_v2=routeur_v2j,
-                                   compact=compact)
+                                   eco=getattr(self.outils, "perimetre", None) is not None, compact=compact)
         self.plafond_sortie = plafond_sortie
         self.sommeil = sommeil
         self.prompt = prompt
@@ -683,7 +684,10 @@ class Pipeline:
 
     def _cerveau(self, message: str, etat: EtatConversation, eleve, trace: dict,
                  on_etape: Callable[[dict], None] | None, historique: list[dict]) -> str:
-        systeme = prompts.systeme(etat.profil.pour_le_modele(), self.prompt)
+        # v8 (lot 1 éco-gestion, B119) : la phrase de périmètre vient des outils, calculée depuis la base.
+        perimetre = getattr(self.outils, "perimetre", None)
+        systeme = prompts.systeme(etat.profil.pour_le_modele(), self.prompt,
+                                  perimetre.phrase() if perimetre is not None else None)
         if self.date_du_jour is not None:
             jour = self.date_du_jour()
             trace["date_du_jour"] = jour.isoformat()

@@ -224,7 +224,7 @@ def test_gc5_4_aucun_fichier_de_src_v2_ne_change():
     l'historique est là (sauté en clone superficiel, avec la raison : il ne dit jamais « changé » pour un commit absent)."""
     if subprocess.run(["git", "-C", str(RACINE), "cat-file", "-e", f"{REF}^{{commit}}"], capture_output=True).returncode:
         pytest.skip(f"{REF} absent de l'historique (clone superficiel)")
-    # Bornée à l'intervalle du lot C5 (fusionné en e1ecab20) : un lot suivant peut toucher src/v2 (lot vitesse, v2o).
+    # Bornée à l'intervalle du lot C5 (fusionné en e1ecab20) : un lot suivant peut toucher src/v2 (lot 1 éco-gestion et lot vitesse, v2p).
     if subprocess.run(["git", "-C", str(RACINE), "cat-file", "-e", f"{FIN_C5}^{{commit}}"], capture_output=True).returncode:
         pytest.skip(f"{FIN_C5} absent de l'historique (clone superficiel)")
     r = subprocess.run(["git", "-C", str(RACINE), "diff", "--quiet", REF, FIN_C5, "--", "src/v2"], capture_output=True)

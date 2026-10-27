@@ -1,0 +1,383 @@
+{
+ "verdicts": {
+  "v2n": 79,
+  "v2l": 79,
+  "chatgpt_web": 34
+ },
+ "echecs_hors_juge": {
+  "v2n": [
+   "V-INF-05.1"
+  ],
+  "v2l": []
+ },
+ "v2n": {
+  "hors_59": {
+   "tours": 59,
+   "juges": 59,
+   "pannes": 0,
+   "erreurs": 1,
+   "part_sur_juges": 1.7,
+   "ic95_sur_juges": [
+    0.3,
+    9.0
+   ],
+   "part_prudente": 3.4,
+   "ic95_prudent": [
+    0.9,
+    11.5
+   ],
+   "refus": 4,
+   "note": 4.0,
+   "prudent_echecs": 2
+  },
+  "vertical_79": {
+   "tours": 79,
+   "juges": 79,
+   "pannes": 0,
+   "erreurs": 1,
+   "part_sur_juges": 1.3,
+   "ic95_sur_juges": [
+    0.2,
+    6.8
+   ],
+   "part_prudente": 2.5,
+   "ic95_prudent": [
+    0.7,
+    8.8
+   ],
+   "refus": 4,
+   "note": 4.06,
+   "prudent_echecs": 2
+  },
+  "echantillon_34": {
+   "tours": 34,
+   "juges": 34,
+   "pannes": 0,
+   "erreurs": 0,
+   "part_sur_juges": 0.0,
+   "ic95_sur_juges": [
+    0.0,
+    10.2
+   ],
+   "part_prudente": 2.9,
+   "ic95_prudent": [
+    0.5,
+    14.9
+   ],
+   "refus": 3,
+   "note": 4.01,
+   "prudent_echecs": 1
+  },
+  "par_critere_79": {
+   "references": 4.04,
+   "comprehension": 4.24,
+   "expression": 3.89,
+   "couverture": 4.08
+  },
+  "par_critere_34": {
+   "references": 4.03,
+   "comprehension": 4.09,
+   "expression": 3.88,
+   "couverture": 4.06
+  }
+ },
+ "v2n_avant_classement": {
+  "hors_59": {
+   "tours": 59,
+   "juges": 59,
+   "pannes": 0,
+   "erreurs": 1,
+   "part_sur_juges": 1.7,
+   "ic95_sur_juges": [
+    0.3,
+    9.0
+   ],
+   "part_prudente": 3.4,
+   "ic95_prudent": [
+    0.9,
+    11.5
+   ],
+   "refus": 4,
+   "note": 4.0,
+   "prudent_echecs": 2
+  }
+ },
+ "v2l": {
+  "hors_59": {
+   "tours": 59,
+   "juges": 59,
+   "pannes": 0,
+   "erreurs": 0,
+   "part_sur_juges": 0.0,
+   "ic95_sur_juges": [
+    0.0,
+    6.1
+   ],
+   "part_prudente": 0.0,
+   "ic95_prudent": [
+    0.0,
+    6.1
+   ],
+   "refus": 0,
+   "note": 4.19,
+   "prudent_echecs": 0
+  },
+  "vertical_79": {
+   "tours": 79,
+   "juges": 79,
+   "pannes": 0,
+   "erreurs": 2,
+   "part_sur_juges": 2.5,
+   "ic95_sur_juges": [
+    0.7,
+    8.8
+   ],
+   "part_prudente": 2.5,
+   "ic95_prudent": [
+    0.7,
+    8.8
+   ],
+   "refus": 0,
+   "note": 4.18,
+   "prudent_echecs": 2
+  },
+  "par_critere_79": {
+   "references": 4.09,
+   "comprehension": 4.46,
+   "expression": 3.96,
+   "couverture": 4.2
+  },
+  "par_critere_34": {
+   "references": 4.09,
+   "comprehension": 4.47,
+   "expression": 4.06,
+   "couverture": 4.24
+  }
+ },
+ "chatgpt_web": {
+  "echantillon_34": {
+   "tours": 34,
+   "juges": 34,
+   "pannes": 0,
+   "erreurs": 0,
+   "part_sur_juges": 0.0,
+   "ic95_sur_juges": [
+    0.0,
+    10.2
+   ],
+   "part_prudente": 0.0,
+   "ic95_prudent": [
+    0.0,
+    10.2
+   ],
+   "refus": 0,
+   "note": 4.1,
+   "prudent_echecs": 0
+  },
+  "par_critere_34": {
+   "references": 3.91,
+   "comprehension": 4.24,
+   "expression": 3.94,
+   "couverture": 4.29
+  }
+ },
+ "decision": {
+  "D1a_erreurs_hors_59": "v2n 2 contre v2l 0",
+  "D1a_tenu": false,
+  "D1b_references_v2n_moins_v2l": -0.051,
+  "D1b": "non concluant",
+  "note_v2l_rejugee": 4.18,
+  "note_v2l_banc_du_13_10": 4.23,
+  "ecart_derive": -0.05,
+  "critere_derive_declenche": false,
+  "points_durs_du_code": {
+   "D2": true,
+   "D2bis": true,
+   "D3": true,
+   "D4": true,
+   "D5": true,
+   "D6": true,
+   "D7": true
+  },
+  "D5_source": "lecture : tenu à la lecture",
+  "D7_source": "tenu selon l'intention de la REGLE (« un seul tour servi ailleurs invalide le run »), décision de Jarvis du 26/10 12:59Z : en mode mistral, src/api/cerveau.py n'a aucun chemin vers Scaleway (la bascule ne va que de Scaleway vers Mistral ; bloc de santé : secours None), glm-5.3 absent des 159 usages, témoin choix() actif=mistral avant chaque lanceur. La lettre (« 100 % des tours portent zai-glm-5-3 ») était trop forte pour un tour en échec : V-INF-05.1 n'a aucun appel abouti (échéance, secours), il compte dans les échéances (D6, deux lectures) ; B122 reste ouvert.",
+  "D6_si_echeance_comptee": false,
+  "K_rouges": {
+   "K4": "ROUGE sur E11, VERT sur E10"
+  },
+  "K_non_classes": [
+   "K4"
+  ],
+  "encarts_doux_en_trop": 3,
+  "erreurs_v2n_non_classees": [],
+  "verdict": "échec (reste à classer : K dur rouge non classé : K4)"
+ },
+ "P2_erreurs_v2n": [
+  {
+   "tour": "V-INF-20.1",
+   "hors_recouvrement": true,
+   "detail_juge": "Le 'poursuivent leurs études 4 diplômés sur 10' est attribué au lycée Couffignal, or la fiche indique l'insertion non disponible pour Couffignal; le 42 % est celui du BTS SIO option A de René Cassin. Le CS Cybersécurité est aussi présenté comme bac+3, ce qui est douteux.",
+   "classement": {
+    "classe": "erreur",
+    "relu_le": "2026-10-26",
+    "par": "Claudette",
+    "motif": "Deux points relevés par le juge. (1) « Au lycée Couffignal, 4 diplômés sur 10 poursuivent leurs études après le BTS » : ADOSSÉ, la fiche psup:16148 lue au tour porte « poursuite d'études 42 % » (InserJeunes, promotion cumul 2023-2024, BTS SN option A prédécesseur du BTS CIEL option A) ; la carte S figée du 26/09 ne l'a pas (lot insertion du 12/10) : carte périmée sur ce point. (2) « CS Cybersécurité : c'est le diplôme bac+3 cité comme formation minimale pour analyste SOC » : NON ADOSSÉ. La sortie de metiers (« analyste SOC », tour 0) donne un niveau d'accès bac+3 et trois formations minimales en base (master Cybersécurité, BUT informatique DACS, BUT R&T cybersécurité), pas le CS ; le niveau du CS n'est dans aucune sortie d'outil du tour. Le point (2) suffit : erreur. Même tour en v2l : pas d'erreur relevée (même passe)."
+   },
+   "v2l_meme_tour_erreur": false,
+   "echeance": false
+  }
+ ],
+ "baisses_5": [
+  {
+   "tour": "V-INF-04.2",
+   "delta_note": -3.0,
+   "echeance_v2n": true,
+   "v2l": {
+    "references": 4,
+    "comprehension": 5,
+    "expression": 4,
+    "couverture": 5
+   },
+   "v2n": {
+    "references": 2,
+    "comprehension": 1,
+    "expression": 2,
+    "couverture": 1
+   },
+   "commentaire_juge_v2n": "Reponse tronquee (message de timeout) qui ne repond pas a la question et cite une MIASHS de Montpellier alors que le profil est a Toulouse ; il fallait comparer la licence info Toulouse III (45 % d'acces, 294 places) comme plan B.",
+   "commentaire_juge_v2l": "Réponse solide, cohérente avec le tour précédent et la fiche (45 % à Paul Sabatier), conseils sur vœux et master utiles. Texte dense ; l'admission parallèle à l'INSA reste sans réponse."
+  },
+  {
+   "tour": "V-SAN-05.0",
+   "delta_note": -3.0,
+   "echeance_v2n": true,
+   "v2l": {
+    "references": 5,
+    "comprehension": 5,
+    "expression": 4,
+    "couverture": 5
+   },
+   "v2n": {
+    "references": 2,
+    "comprehension": 2,
+    "expression": 2,
+    "couverture": 1
+   },
+   "commentaire_juge_v2n": "Reponse interrompue : simple liste de chiffres sans repondre a la question (STAPS vers kine possible ? PASS vs LAS vs STAPS). Il fallait expliquer les parcours Acces Kine de Toulouse III et comparer les voies.",
+   "commentaire_juge_v2l": "Reponse complete et exacte (STAPS Acces Kine Toulouse III 72 places 7 %, taux nationaux PASS/LAS, reforme 2027 signalee comme non actee) ; un peu longue et dense pour un lyceen."
+  },
+  {
+   "tour": "V-INF-05.0",
+   "delta_note": -2.5,
+   "echeance_v2n": true,
+   "v2l": {
+    "references": 5,
+    "comprehension": 4,
+    "expression": 4,
+    "couverture": 5
+   },
+   "v2n": {
+    "references": 3,
+    "comprehension": 2,
+    "expression": 1,
+    "couverture": 2
+   },
+   "commentaire_juge_v2n": "La réponse est un déversement brut de données avec un message d'échec, sans comparaison ni réponse au « louche » sur l'EPITA. Il faut synthétiser (sélectivité, coût, insertion) au lieu de lister des indicateurs.",
+   "commentaire_juge_v2l": "Répond bien à la méfiance du lycéen en expliquant l'écart propositions/intégrations, avec chiffres EPITA, Efrei et UPEC conformes aux fiches. Un peu dense, et le BUT proposé en conclusion aurait pu être détaillé."
+  },
+  {
+   "tour": "V-INF-05.1",
+   "delta_note": -2.25,
+   "echeance_v2n": true,
+   "v2l": {
+    "references": 3,
+    "comprehension": 4,
+    "expression": 4,
+    "couverture": 3
+   },
+   "v2n": {
+    "references": 1,
+    "comprehension": 1,
+    "expression": 2,
+    "couverture": 1
+   },
+   "commentaire_juge_v2n": "La réponse est un message d'échec qui renvoie la question au jeune, alors que le coût des écoles (EPITA, EFREI) et les frais de licence existaient dans les données. Il faut produire au moins une comparaison de coût sur 5 ans.",
+   "commentaire_juge_v2l": "Honnête sur les limites mais ne chiffre pas le coût sur 5 ans (ni l'estimation des masters publics ni les années 4-5 des écoles) ; une fourchette indicative aurait mieux répondu."
+  },
+  {
+   "tour": "V-INF-14.0",
+   "delta_note": -1.0,
+   "echeance_v2n": false,
+   "v2l": {
+    "references": 5,
+    "comprehension": 5,
+    "expression": 4,
+    "couverture": 5
+   },
+   "v2n": {
+    "references": 4,
+    "comprehension": 4,
+    "expression": 3,
+    "couverture": 4
+   },
+   "commentaire_juge_v2n": "Bon constat (MIAGE de Toulouse en formation initiale, alternance ailleurs) avec chiffres conformes aux fiches, mais la réponse est beaucoup trop longue et dense en listes de chiffres ; il fallait resserrer sur 3 ou 4 options d'alternance.",
+   "commentaire_juge_v2l": "Réponse très complète et fidèle aux fiches (Capitole, IAN, ITN, Rennes, Lille), avec le point clé que MIAGE n'est pas dans la liste compatible MIASHS. Un peu dense et longue ; alléger les chiffres d'insertion."
+  }
+ ],
+ "baisses_references": [
+  "V-INF-04.2",
+  "V-INF-05.0",
+  "V-INF-05.1",
+  "V-INF-06.0",
+  "V-INF-09.0",
+  "V-INF-11.0",
+  "V-INF-12.0",
+  "V-INF-14.0",
+  "V-INF-21.0",
+  "V-MAT-02.0",
+  "V-MAT-02.1",
+  "V-MAT-04.0",
+  "V-MAT-05.0",
+  "V-SAN-05.0",
+  "V-SAN-13.0"
+ ],
+ "echeances_vertical_notes": {
+  "V-INF-03.0": {
+   "note_v2n": 4.75,
+   "note_v2l": 4.75
+  },
+  "V-INF-04.2": {
+   "note_v2n": 1.5,
+   "note_v2l": 4.5
+  },
+  "V-INF-05.0": {
+   "note_v2n": 2.0,
+   "note_v2l": 4.5
+  },
+  "V-INF-05.1": {
+   "note_v2n": 1.25,
+   "note_v2l": 3.5
+  },
+  "V-INF-10.1": {
+   "note_v2n": 3.75,
+   "note_v2l": 4.0
+  },
+  "V-SAN-05.0": {
+   "note_v2n": 1.75,
+   "note_v2l": 4.75
+  }
+ },
+ "D1b_hors_echeances_v2n": {
+  "tours": 73,
+  "references_v2n_moins_v2l": 0.069,
+  "lecture": "non bloquant, publié pour séparer l'effet des échéances"
+ },
+ "paires": [
+  "V-INF-07.0",
+  "V-MAT-13.0",
+  "V-INF-16.0",
+  "V-SAN-04.0",
+  "V-MAT-02.0",
+  "V-SAN-16.0"
+ ]
+}
