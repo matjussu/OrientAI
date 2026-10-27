@@ -150,6 +150,18 @@ def main(base: str) -> int:
            "type d'une fiche servie : avec la version P1 de src/v2, qui apprend les types neufs.", "",
            tableau(l6, ["id", "type_actuel", "intitule", "reco"]), "", "Réponse : ok / non.", ""]
 
+    # 6 bis. Doubles neufs (licences entrées par les mentions tranchées en 13655).
+    l6b = [{"id": x["id"], "intitule": x["intitule"][:90], "note": x["note"][:160],
+            "reco": "double Sciences et technologies + Musicologie : deux principaux, sans le principal supplémentaire "
+                    "(maths) de la licence Sciences et technologies" if "Musicologie" in x["intitule"] else "à trancher"}
+           for x in lire(DOM / "doubles_licences.csv") if x["classe"] == "a_relire" and x["statut"] == "propose"]
+    if l6b:
+        ecrire("6b_doubles_neufs.csv", l6b)
+        md += [f"## 6 bis. Doubles neufs : {len(l6b)}", "",
+               "Entrés avec les licences Sciences et technologies tranchées en 13655. Le rangement refuse un principal "
+               "supplémentaire sur une double : ils restent rangés par la mention de leur fiche, proposés, jusqu'à ta "
+               "réponse.", "", tableau(l6b, ["id", "intitule", "reco"]), "", "Réponse : ok / autre.", ""]
+
     # 7. Constats sans décision.
     md += ["## 7. Constats sans décision (BACKLOG)", "",
            "- Suite et métiers : aucun lien pour les types du lot (complétude, `mesures/completude_l4.json`) ; métiers par la "

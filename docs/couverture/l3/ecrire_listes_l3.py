@@ -78,8 +78,9 @@ def main(corpus: str, base_avant: str) -> int:
             continue
         fid = f"{'psup' if f['source'] == 'parcoursup' else 'psup_app'}:{f['cod_aff_form']}"
         if f.get("domaine_regle") in domaine_regle and f.get("domaine") == domaine_regle[f["domaine_regle"]]["domaine"]:
+            # Lot L4 : statut de la ligne d'inclusion de la voie (validée en 13655), et non plus « propose » écrit ici.
             lignes.append({"id": fid, "domaine": f["domaine"], "affichage": domaine_regle[f["domaine_regle"]]["affichage"],
-                           "source": f["domaine_regle"], "statut_affichage": "propose"})
+                           "source": f["domaine_regle"], "statut_affichage": domaine_regle[f["domaine_regle"]]["statut"]})
             continue
         fili = f.get("fili_code")
         if inc.par_domaine_ou_regle(f.get("domaine"), f.get("domaine_regle")) or inc.filis_postbac.get(fili) != "mention":

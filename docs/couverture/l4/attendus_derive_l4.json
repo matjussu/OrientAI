@@ -37,5 +37,10 @@
   "attendu": "les 41 073 faits de la passe 1 (35fe1db752a3) à l'identique ; seuls des faits neufs (fiches métiers citées par les 4 lignes, s'il en manque)",
   "mesure_avant_geste": "base refusée par T-DERIVE seul (27/10, scratchpad l4/p2) : contre la passe 1 41073 -> 41077, neufs 4, absents 0, changés 0 ; contre la passe 0, L3, P1 et la v2p : absents 0, changés 0",
   "resultat": "base a8cf265ea165 (corpus 8b4c63e7f491, --ecrire-reference-derive, 5 min 56, 3,4 Go de pic) : tous les contrôles verts ; contre la passe 1 41073 -> 41077, contre la passe 0, L3, P1 et la v2p : absents 0, changés 0 ; référence +4, 0 retirée ; installée dans data/processed du worktree (base L3 archivée dans le scratchpad, 53587eaf2615)"
+ },
+ "passe_3": {
+  "motif": "tables alignées sur la base L4 : doubles_licences.csv (2 doubles neufs, à relire) et liste L3 (statut des CPGE littéraires lu dans leur ligne d'inclusion, validée en 13655) ; aucun rangement ne change (un double absent de la table et un double « a_relire » sont rangés de même)",
+  "attendu": "les 41 077 faits de la passe 2 (a8cf265ea165) à l'identique, 0 neuf ; contrôles verts sans geste",
+  "mesure": "à remplir"
  }
 }
