@@ -133,6 +133,11 @@ Matteo a donné le domaine des 27 spécialités ; le groupe NSF est choisi dans 
   champs par ligne) a été vidé par l'écriture CSV. Les fichiers déjà écrits ont été remis à leur état d'avant par
   `git checkout` (tous inchangés depuis HEAD avant le script). Le script retient maintenant toutes ses écritures jusqu'à
   la fin, et vérifie les colonnes avant d'écrire ; `regles.csv` est édité à la ligne.
+- **Tests sur la base, après la première CI** : deux tests de recopie (`test_couverture_lots12`, `test_metiers`)
+  attendaient l'état d'avant 13645 ; la CI de #293 les a montrés rouges, je ne les avais pas rejoués (ils lisent les
+  tables par les modules, pas par le nom de fichier, et mon inventaire cherchait les noms). Corrigés, puis tous les tests
+  qui lisent ces tables rejoués un par un en local. Huit tests du rendu de `src/v2` restent rouges sur la base L3 et
+  verts sur la v2p : non modifiés, inscrits en B219 pour la version P1.
 - **Disque** : `test_domaines` et `test_socle_debouches` écrivent 6,5 et 7,1 Go de basetemp. Lancés un par un et
   vidés aussitôt ; le disque est descendu à 13 Go juste après la suppression, puis remonté à 20 Go (la place se libère
   avec retard).

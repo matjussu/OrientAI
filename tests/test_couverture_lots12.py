@@ -186,6 +186,8 @@ def test_relecture_11784_recopiee():
         ("met:MET.7819", "rejete"), ("met:MET.44", "rejete")}
     f = fil.ReferencesFil.charger()
     assert {(x["perimetre"], x["relu_par"]) for x in f.relues["paysage_mention_master"]} == {
-        ("maths", "Matteo (11360)"), ("info", "Matteo (11784)"), ("eco_gestion", "Matteo (13521)")}   # 13521 : 26/10
+        ("maths", "Matteo (11360)"), ("info", "Matteo (11784)"), ("eco_gestion", "Matteo (13521)"),   # 13521 : 26/10
+        # Relectures 13645 (27/10) : les domaines neufs des masters du lot L2, en une ligne.
+        ("arts,droit,ingenieur,lettres_com,physique_chimie,sciences_humaines,sport,vie,enseignement", "Matteo (13645)")}
     d = [x for x in f.decides.values() if x["relu_par"] == "Matteo (11784)"]
     assert len(d) == 10 and sum(x["statut"] == "rejete" for x in d) == 6
