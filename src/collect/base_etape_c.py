@@ -34,7 +34,7 @@ from src.base_c import (
     ALIAS_REGIONS, CLES, CLES_GRAPHE, REGIONS, SANS_SESSION, SCHEMA, SCHEMA_GRAPHE, normaliser_departement,
 )
 from src.collect import (controles_eco, graphe_debouches, graphe_domaines, graphe_fil_maths, graphe_insertion_nationale,
-                         graphe_metiers)
+                         graphe_metiers, controles_domaine)
 from src.collect.communes import ReferentielCommunes, cle_nom
 from src.collect.sources_officielles import RACINE, charger_verrou, chemin_verifie
 from src.collect.inclusion import TABLE as TABLE_INCLUSION, Inclusion
@@ -1212,7 +1212,7 @@ def main(argv: list[str] | None = None) -> int:
         if sabotage in controles_eco.SABOTAGES:
             controles_eco.saboter(con, sabotage)
         fautes, alarmes = graphe_debouches.controler(con, refs)
-        fautes.update(controles_eco.controler(con))                            # lot 1 éco-gestion
+        fautes.update(controles_domaine.controler_tous(con))   # un lot par ligne de controles_lots.csv (L0), dont l'éco
         fautes.update({k: v[:5] for k, v in c.fautes_lot.items() if v})       # lot PASS/LAS : B31, bloc santé
         alarmes = constructeur_graphe.alarmes + rangement.alarmes + fil.alarmes + metiers.alarmes + alarmes
         if not refs.derive:
