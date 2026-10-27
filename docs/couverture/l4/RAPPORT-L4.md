@@ -6,7 +6,7 @@ Ordre 2026-10-27-1555 (train P2). 0 USD, aucun banc. Branche `feat/couverture-l4
 
 ## 0. En bref
 
-- **Base L4** : 33 087 formations (L3 : 30 043) ; fichier a0c0e2320fa1 (corpus 8b4c63e7f491, passe 3) ; tous les contrôles bloquants verts ; les 41 073
+- **Base L4** : 33 087 formations (L3 : 30 043) ; fichier a664df8297eb (corpus 8b4c63e7f491, passe 4) ; tous les contrôles bloquants verts ; les 41 073
   faits de la passe 1, les 40 812 de L3, les 37 160 de P1 et les 9 245 de la v2p inchangés (0 absent, 0 changé).
 - **Recopie de 13655** (passe 0) : 67 fiches neuves par les mentions tranchées, CPGE littéraires et 258 doubles validés,
   121 doubles relus un par un (8 vraies doubles cachées, 113 licence plus autre chose), alias de suite LLCER, info-com et
@@ -41,6 +41,7 @@ Ordre 2026-10-27-1555 (train P2). 0 USD, aucun banc. Branche `feat/couverture-l4
 | Corpus rejoué (A, B, B2) | témoin du code d'avant (copie jetable de 0bb398cc) : A et B à l'octet de L3 (5a0b20469a0d, 0b445351a7fe) ; B du lot : B181 change 31 fiches (BUT Carrières sociales, champ insertion seul), les lignes d'inclusion ajoutent 1 646 fiches d'apprentissage, 0 retirée ; la règle du diplôme unique renomme le rattachement de 140 fiches |
 | Passe 0, faits (attendu écrit avant, `attendus_derive_l4.json`) | contre L3 40 812 -> 40 856, 0 absent, 0 changé ; P1 et v2p idem ; référence +44 |
 | Passe 1 | contre la passe 0 40 856 -> 41 073, 0 absent, 0 changé ; L3, P1, v2p idem ; référence +217 ; aucune fiche d'avant ne change de type ni de domaine |
+| Passe 4 (affichage des CPGE littéraires validé en 13655 : groupes NSF 130, 120, 126) | 0 fait neuf, absent ni changé ; `diff_bases.py` : les 3 liens d'affichage et la ligne `entrees` de `meta`, rien d'autre |
 | Passe 3 (tables alignées : doubles neufs, statut des CPGE littéraires) | contre la passe 2 41 077 -> 41 077, 0 neuf, 0 absent, 0 changé ; seule la ligne `entrees` de `meta` diffère (`diff_bases.py`) |
 | Passe 2 | contre la passe 1 41 073 -> 41 077, 0 absent, 0 changé ; contre L3, P1 et la v2p idem ; référence +4 ; base finale acceptée (3,4 Go de pic, 6 min) |
 | Témoin rouge `ORIENTIA_SABOTAGE_C=l4_mauvais_domaine` | un EFTS rangé en éco-gestion : construction refusée, T-L4-PERIMETRE (psup:23429), et les contrôles éco (`mesures/temoin_rouge_l4.txt`) |
@@ -96,6 +97,9 @@ cas sans fiche avant le lot (le moteur les compte rouges des deux côtés) ; ce 
   BLOQUANT » était collée à la fin d'une ligne « alarme : ... » sans retour à la ligne, et je lisais le journal par
   `grep -v "^alarme"`. Vu à la construction suivante, réglé par une règle à part (section 1). Depuis, les refus sont lus
   par `grep -o "CONTRÔLE BLOQUANT ..."`, sans exclusion. La passe 0 n'est pas touchée (code de sortie 0).
+- **Affichage des CPGE littéraires oublié à la recopie de 13655** : j'avais validé leur règle de rangement, pas l'affichage de
+  leurs groupes NSF (sous-domaines 12 et 13 encore proposés) ; vu par `test_domaines` (136 CPGE sans bloc), réglé en passe 4
+  par trois lignes de groupe.
 - **Retypage des fiches d'avant** : la première passe 1 retypait 13 fiches déjà en base (FCIL de secrétariat médical...)
   et leur faisait perdre leur rangement validé (T-PRINCIPAL). Les types neufs sont désormais réservés aux fiches du lot ;
   les 13 sont dans la relecture (section 6).
