@@ -506,15 +506,16 @@ def regle_relue(refs: ReferencesDomaines, de: str, vers: str, nature: str, regle
         return de_ligne(next((r for r in refs.par_type if r["id"] == preuve.split(":", 1)[1]), None))
     if preuve.startswith("bts_nsf.csv:"):
         return de_ligne(refs.bts_nsf.get(cle_specialite(preuve.split(":", 1)[1])))
-    if preuve.startswith("mention_decidee.csv:"):
-        fili, mention = preuve.split(":", 2)[1:]
-        return de_ligne(refs.mentions_decidees.ligne(fili, mention))
     if preuve.startswith("principal_supplementaire.csv:"):
         return de_ligne(refs.principal_supplementaire.get(preuve.split(":", 1)[1]))
     if regle == "domaine_double_licence":
         return de_ligne(refs.doubles.get(de))
     if regle == "domaine_double_a_relire":
         return ("propose", None, None)                    # lot L3 (B182) : aucune ligne relue ne le porte encore
+    if regle == "domaine_mention_decidee":
+        # Lot L4 (13655) : après les règles des doubles, dont la preuve peut aussi nommer la mention tranchée.
+        fili, mention = preuve.removeprefix("mention_decidee.csv:").split(":", 1)
+        return de_ligne(refs.mentions_decidees.ligne(fili, mention))
     if regle in ("domaine_secondaire_inclusion", "domaine_secondaire_intitule"):
         return de_ligne(refs.secondaires.get((preuve.split() or [""])[-1]))
     if regle in ("domaine_mention_alias", "domaine_secondaire_mention"):

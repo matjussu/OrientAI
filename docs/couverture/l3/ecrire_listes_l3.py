@@ -63,6 +63,15 @@ def main(corpus: str, base_avant: str) -> int:
     doubles = {x["id"]: x for x in lire(DOM / "doubles_licences.csv")}
     decidees = MentionsDecidees.charger()     # lot L4 : mentions tranchées par Matteo (relecture L3, 13655)
     domaine_regle = {l["valeur"]: l for l in inc.lignes if l["critere"] == "regle" and l["valeur"] in REGLES_L3}
+    def secteur(fili: str, mention: str) -> str | None:
+        """Secteur SISE unique d'une mention (InserSup, alias relu, puis mention tranchée), ou None."""
+        sect = mentions[fili].get(norme_libelle(mention), set())
+        if not sect and fili == "Licence" and mention in alias:
+            sect = mentions["Licence"].get(norme_libelle(alias[mention]), set())
+        if len(sect) != 1 and (d := decidees.ligne(fili, mention)) and d["statut"] == "valide" and d["niveau"] == "sect":
+            sect = {d["code"]}
+        return next(iter(sect)) if len(sect) == 1 else None
+
     lignes, exclues, exclues_fil = [], defaultdict(int), defaultdict(int)
     for f in json.loads(Path(corpus).read_text(encoding="utf-8")):
         if f.get("source") not in ("parcoursup", "parcoursup_apprentissage"):
@@ -90,12 +99,21 @@ def main(corpus: str, base_avant: str) -> int:
         if not a:
             exclues[f"{fili}:sans_affichage"] += 1
             continue
-        statut = a[1]
+        statut, affichage = a[1], a[0]
         if fili == "Licence" and EST_DOUBLE.search(f.get("nom") or ""):
             d = doubles.get(fid)
             statut = d["statut"] if d and d["classe"] in ("double_licence", "licence_plus_autre") else "propose"
             statut = statut if statut != "valide" else a[1]
-        lignes.append({"id": fid, "domaine": a[0], "affichage": a[0], "source": f"MENTION:{code}",
+            if d and d["classe"] == "double_licence":
+                # Lot L4 (13655) : une double validée s'affiche sous ses deux mentions ; on attend au moins celle de sa
+                # première mention, qui n'est pas toujours celle de la filière (« Chimie, Sciences de la vie », secteur 70
+                # affiché Maths, rangée en chimie et en sciences de la vie).
+                s1 = secteur(fili, d["mention_1"])
+                a1 = (aff.get(("sect", s1)) or aff.get(("disc", parent.get(s1)))) if s1 else None
+                if not a1:
+                    raise ValueError(f"{fid} : première mention {d['mention_1']!r} sans affichage")
+                affichage = a1[0]
+        lignes.append({"id": fid, "domaine": a[0], "affichage": affichage, "source": f"MENTION:{code}",
                        "statut_affichage": statut})
     if not lignes:
         raise ValueError("liste vide : la preuve porterait sur zéro fiche")
