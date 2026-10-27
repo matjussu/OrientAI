@@ -76,8 +76,32 @@ _CONTEXTE_D = re.compile(r"\b(ens|cpge|prepas?|classes? preparatoires?)\b")
 _PREPA_ECO = re.compile(r"\b(prepas?|cpge|classes? preparatoires?)\b.*\b(eco|economiques?|commerce|commerciales?|hec|"
                         r"ecoles? de commerce|business)\b")
 VOIES_ECO = ("ECG", "ECT", "D1", "D2", "ECO")
+# B212 (train P1) : une voie littéraire nommée sans fiche. Mesure du test d'accès L3 (27/10, base L3) : « prépa B/L »
+# était lu comme une prépa sans voie et recevait les classes étoilées et les banques scientifiques ; « hypokhâgne »
+# était refusé. Noms des voies : filières Parcoursup de la base L3 (Lettres, B/L - Lettres et sciences sociales, Option
+# lettres et sciences humaines (St Cyr), Ecole nationale des Chartes) et leurs noms d'usage ; « A/L » et « B/L » (deux
+# lettres une fois normalisés) ne se lisent qu'à côté d'un mot de prépa, comme D1 et D2.
+_VOIES_LITT = re.compile(r"\b(hypo ?)?khagnes?\b|\bprepas? (litteraires?|lettres)\b|classes? preparatoires? litteraires?")
+_LITT_EN_CONTEXTE = re.compile(r"\b[ab] l\b|\bchartes\b|lettres et sciences (sociales|humaines)")
 HORS_LOT_ECO = ("La suite de cette voie (2e année, concours des écoles de commerce, banques BCE et Ecricome, écoles) "
                 "n'est pas encore relue dans ma base : sont relues les voies MPSI et MP2I, et les CUPGE par leur fiche.")
+
+
+# B212 (train P1, ordre 2026-10-27-1915) : la chaîne générique d'une fiche (classes étoilées, banques de la filière
+# scientifique) ne vaut que pour une prépa entrée par une règle scientifique de la table A. Mesure du 27/10 sur la base L3
+# (d85f7f1d4d0c, `SELECT filiere, domaine_regle FROM formation WHERE type = 'cpge'`) : M01 porte PCSI, MPSI, PTSI, BCPST,
+# TSI, TB et TPC, I10 porte MP2I ; L01 à L03 les CPGE littéraires (Lettres, B/L, Saint-Cyr lettres, Chartes), E05 les
+# voies éco. Test d'accès L3 (docs/couverture/l3/mesures/ACCES-l3.md) : psup:10024 (Lettres) et psup:11017 (B/L)
+# recevaient MP*, PSI* et les banques X-ENS, Mines-Ponts. Une voie hors de ces règles et hors éco n'est pas relue.
+REGLES_SCIENTIFIQUES = ("M01", "I10")
+HORS_LOT_AUTRE = ("La suite de cette voie (2e année, concours, écoles) n'est pas encore relue dans ma base : sont relues "
+                  "les voies MPSI et MP2I, et les CUPGE par leur fiche.")
+
+
+def voie_non_scientifique(fiche: dict | None) -> bool:
+    """Une fiche de CPGE qui n'est ni d'une voie scientifique (règle M01 ou I10) ni d'une voie éco."""
+    return (bool(fiche) and fiche.get("type") == "cpge" and fiche.get("domaine_regle") not in REGLES_SCIENTIFIQUES
+            and not voie_eco_fiche(fiche))
 
 
 def voie_eco_fiche(fiche: dict | None) -> str | None:
@@ -109,6 +133,9 @@ def voie_demandee(texte: str | None) -> str | None:
                 return voie
         if _PREPA_ECO.search(n):
             return "ECO"
+    if sabotage() != "prepa_litteraire_ignoree" and (
+            _VOIES_LITT.search(n) or (_LITT_EN_CONTEXTE.search(n) and _CONTEXTE_D.search(n))):
+        return "LITT"
     m = _DEUXIEME.search(n)
     if m and (len(n.split()) <= 3 or _CPGE.search(n)):
         return f"2e:{m.group(1).upper()}"
@@ -226,12 +253,15 @@ def chaine(voie: str, fid: str | None = None, fiche: dict | None = None,
     valeurs: list[dict] = []
     quoi = f"[{fid}] {fiche['intitule']}" if fid and fiche else {"CPGE": "classe préparatoire (CPGE), voie non précisée",
                                                                   "CUPGE": "cycle universitaire préparatoire (CUPGE)",
-                                                                  "ECO": "classe préparatoire économique et commerciale"
+                                                                  "ECO": "classe préparatoire économique et commerciale",
+                                                                  "LITT": "classe préparatoire littéraire"
                                                                   }.get(voie, voie.replace("2e:", "2e année "))
     if voie == "CUPGE":
         return _chaine_cupge(fid, [f"Suite d'études : {quoi}.", PHRASE_CUPGE], enrs)
     if (voie in VOIES_ECO or voie_eco_fiche(fiche)) and sabotage() != "prepa_eco_ignoree":
         return _chaine_eco(quoi, enrs)
+    if voie == "LITT" or (voie_non_scientifique(fiche) and sabotage() != "prepa_voie_non_scientifique_ignoree"):
+        return _chaine_autre(quoi, fiche, enrs)
     lignes = [f"Suite d'études : {quoi}.", PHRASE_PREPA]
     m = CHAINE["ministere"]
     if voie in ("MPSI", "MP2I"):
@@ -301,6 +331,20 @@ def _chaine_eco(quoi: str, enrs: dict) -> tuple[str, dict, list[dict]]:
               f"2. Cursus et après la prépa sans concours [[{t['id']}]] : « {m['troisieme_annee']} »"]
     return "\n".join(lignes), {"prepa": "ECO", "enregistrements": enrs, "nb": 0, "mentions_master": [], "scei": False,
                                "deuxiemes_annees": []}, []
+
+
+def _chaine_autre(quoi: str, fiche: dict | None, enrs: dict) -> tuple[str, dict, list[dict]]:
+    """B212 : une prépa d'une voie ni scientifique ni éco reçoit la phrase des CPGE et le cursus du ministère (page
+    générale des CPGE, toutes voies, comme `_chaine_eco`), jamais les classes étoilées ni les banques scientifiques."""
+    m = CHAINE["ministere"]
+    t = _enr("esr|troisieme_annee", "troisieme_annee", "esr_cpge", m["troisieme_annee"])
+    enrs[t["id"]] = t
+    lignes = [f"Suite d'études : {quoi}.", PHRASE_PREPA,
+              (f"1. Voie de cette fiche : {fiche.get('filiere') or '?'}. {HORS_LOT_AUTRE}" if fiche
+               else f"1. {HORS_LOT_AUTRE}"),
+              f"2. Cursus et après la prépa sans concours [[{t['id']}]] : « {m['troisieme_annee']} »"]
+    return "\n".join(lignes), {"prepa": "LITT" if fiche is None else "AUTRE", "enregistrements": enrs, "nb": 0,
+                                "mentions_master": [], "scei": False, "deuxiemes_annees": []}, []
 
 
 def _chaine_cupge(fid: str | None, lignes: list[str], enrs: dict) -> tuple[str, dict, list[dict]]:

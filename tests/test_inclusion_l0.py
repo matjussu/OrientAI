@@ -84,11 +84,9 @@ def _src_v2() -> tuple[dict, set, set, set]:
 
 
 def test_table_coherente_avec_src_v2():
-    # Lot L3 : les CPGE littéraires (L10 à L12) posent lettres_com et sciences_humaines par une ligne de règle ; leur
-    # ligne de perimetre.json part avec la version P1 de src/v2 (B180), qui reste intact dans ce lot. Exactement elles.
-    assert ecarts_avec_src_v2(Inclusion.charger(), *_src_v2()) == [
-        "domaine 'lettres_com' : affichage 'lettres_com' dans la table, None dans perimetre.json",
-        "domaine 'sciences_humaines' : affichage 'sciences_humaines' dans la table, None dans perimetre.json"]
+    # Lot L3 : les CPGE littéraires (L10 à L12) posent lettres_com et sciences_humaines par une ligne de règle. Train P1
+    # (B180, B215) : leur ligne de perimetre.json est écrite ; plus aucun écart.
+    assert ecarts_avec_src_v2(Inclusion.charger(), *_src_v2()) == []
 
 
 def test_coherence_src_v2_rougit_sur_un_domaine_ou_un_type_oublie(tmp_path):
@@ -96,9 +94,15 @@ def test_coherence_src_v2_rougit_sur_un_domaine_ou_un_type_oublie(tmp_path):
     perimetre, types_table, filtrables, exclus = _src_v2()
     copie = tmp_path / "inclusion.csv"
     copie.write_text(TABLE.read_text(encoding="utf-8").rstrip("\n")
-                     + "\nP99;postbac;domaine;droit;inclure;droit;droit;oui;propose;essai;essai\n", encoding="utf-8")
+                     + "\nP99;postbac;domaine;zoologie;inclure;zoologie;vie;oui;propose;essai;essai\n", encoding="utf-8")
+    # Train P1 : « droit » a sa ligne dans perimetre.json ; le domaine ajouté n'en a aucune.
+    assert "zoologie" not in perimetre
     ecarts = ecarts_avec_src_v2(Inclusion.charger(copie), perimetre, types_table | {"dn_made"}, filtrables, exclus)
-    assert any("'droit'" in e for e in ecarts) and any("'dn_made'" in e for e in ecarts)
+    assert any("'zoologie'" in e for e in ecarts) and any("'dn_made'" in e for e in ecarts)
+    # Une ligne de perimetre.json qui n'est ni dans la table ni une clé d'affichage écrite pour elle-même : signalée.
+    fantomes = ecarts_avec_src_v2(Inclusion.charger(), {**perimetre, "fantome": "fantome", "droit": "eco_gestion"},
+                                  types_table, filtrables, exclus)
+    assert any("'fantome'" in e for e in fantomes) and any("'droit'" in e for e in fantomes)
     with pytest.raises(ValueError, match="zéro"):
         ecarts_avec_src_v2(Inclusion.charger(), {}, types_table, filtrables, exclus)
 
@@ -173,7 +177,8 @@ def test_fiches_apprentissage_suivent_les_domaines_donnes():
 # périmètre vit dans src/v2/perimetre.json, laissé intact par L0 : elle part avec la version du train P1 (BACKLOG B180).
 # Une base qui porte ces clés n'ouvre pas avec le code v2p (mesuré le 27/10 : « libellé d'affichage sans forme de phrase »).
 # Relectures 13645 : « enseignement » (MEEF) attend sa phrase de périmètre dans la version P1, comme les quatre autres.
-EN_ATTENTE_P1 = {"tourisme_hotellerie", "transport_logistique", "coiffure_esthetique", "securite", "enseignement"}
+# Train P1 (ordre 2026-10-27-1915) : les cinq phrases sont écrites (brouillons à relire par Matteo) ; plus aucune attente.
+EN_ATTENTE_P1: set[str] = set()
 
 
 def test_affichages_sans_phrase_exactement_ceux_attendus_par_p1():
@@ -207,6 +212,10 @@ def test_domaines_nsf_sans_inclusion_attendus_par_p1():
     attendus = domaines_nsf_sans_inclusion(RACINE / "data/reference/domaines/affiche_comme.csv", perimetre)
     with affichage.open(encoding="utf-8") as fh:
         cles = {l["cle"] for l in __import__("csv").DictReader(fh, delimiter=";")}
-    assert attendus and attendus <= cles                      # que des clés d'affichage relues
-    assert {"eco_gestion", "sante"}.isdisjoint(attendus)      # déjà dans perimetre.json
-    assert {"ingenieur", "tourisme_hotellerie", "transport_logistique", "coiffure_esthetique", "securite"} <= attendus
+    # Train P1 (B180) : toutes les clés posées par les lignes NSF et SISE ont leur ligne ; témoin rouge : la même table
+    # sans quatre d'entre elles les redonne exactement.
+    assert attendus == set()
+    retirees = {"ingenieur", "tourisme_hotellerie", "transport_logistique", "securite"}
+    sans = {k: v for k, v in perimetre.items() if k not in retirees}
+    assert domaines_nsf_sans_inclusion(RACINE / "data/reference/domaines/affiche_comme.csv", sans) == retirees
+    assert retirees <= cles                                   # que des clés d'affichage relues

@@ -90,8 +90,13 @@ class Perimetre:
         evoques = set().union(*(_racines(aff[k][0]) for k in non_couverts)) if non_couverts else set()
         rattaches = []
         groupes: dict[tuple, list] = {}
+        # Train P1 (B195) : la vue récursive lue une fois. Mesure du 27/10 sur la base L3 (30 043 formations) : une
+        # requête par formation prenait 175 s à l'ouverture, la vue entière se lit en 0,9 s ; même ensemble par fiche.
+        principaux: dict[str, set[str]] = {}
+        for fid, cle in con.execute("SELECT id, cle FROM rangement_lu WHERE role = 'principal'"):
+            principaux.setdefault(fid, set()).add(cle)
         for fid, dom, regle, typ, fil in con.execute("SELECT id, domaine, domaine_regle, type, filiere FROM formation"):
-            ps = {r[0] for r in con.execute("SELECT cle FROM rangement_lu WHERE id = ? AND role = 'principal'", (fid,))}
+            ps = principaux.get(fid, set())
             g = groupes.setdefault((REGLES["inclusion"][dom], regle), [0, 0, {}, set()])
             g[0] += 1
             g[1] += bool(ps - couverts)

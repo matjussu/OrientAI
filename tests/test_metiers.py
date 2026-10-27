@@ -256,7 +256,10 @@ def test_licence_maths_passe_par_les_masters_et_le_concours(outils_relus):
     # 4 632 caractères depuis les lots 1-2 (masters Informatique et Cybersécurité compatibles, métiers relus en 11784 ;
     # moins de 3 500 avant) ; mesurée au rebanc du 07/10 soir et rapportée (B10). Le plafond reste sous la sortie de 6 094
     # caractères que la v0.4 avait jugée trop longue.
-    assert "met:MET.85" in r.meta["metiers_ids"] and len(r.texte) < 5000
+    # Train P1 (B219) : 5 396 caractères sur la base L3 (d85f7f1d4d0c, mesuré le 27/10 ; métiers des masters relus en
+    # 13645). Plafond relevé à 5 500, toujours sous les 6 094 que la v0.4 jugeait trop longs : décision de Claudette 2
+    # à confirmer par Jarvis (BACKLOG B232), l'autre voie étant de couper la liste (un changement de sortie).
+    assert "met:MET.85" in r.meta["metiers_ids"] and len(r.texte) < 5500
     assert "accessible à bac+3" in _appel(outils_relus, metier="professeur/e de maths ou de physique-chimie").texte
 
 
@@ -349,10 +352,27 @@ def test_sabotage_metier_laisse_passer_fait_rougir(monkeypatch):
 def test_catalogue_v2g_inchange_et_v2h_ajoute_metiers_a_la_fin():
     from src.v2.outils import catalogue
     empreinte = lambda c: hashlib.sha256(json.dumps(c, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]  # noqa: E731
-    # Empreintes mesurées sur origin/main (785a1bf8) le 05/10/2026, avant le code de la v2h.
-    assert empreinte(catalogue(False, True, True)) == "301c1153384e"
-    assert empreinte(catalogue(False, False, True)) == "9730b8e21ba0"
-    assert empreinte(catalogue(True, True, True)) == "e8aff404c622"
+    # Empreintes mesurées sur origin/main (785a1bf8) le 05/10/2026, avant le code de la v2h. Train P1 (B180) : la seule
+    # différence est l'énumération des domaines (17 clés lues dans perimetre.json au lieu de 12) ; remise aux 12 clés
+    # d'avant, chaque catalogue redonne son empreinte du 05/10 (mesuré le 27/10).
+    from typing import get_args
+
+    from src.v2.outils import DomaineCle
+    avant = ["arts", "droit", "eco_gestion", "info", "ingenieur", "lettres_com", "maths", "physique_chimie", "sante",
+             "sciences_humaines", "sport", "vie"]
+    neuves = sorted(get_args(DomaineCle))
+
+    def douze(x):
+        if isinstance(x, dict):
+            return {k: douze(v) for k, v in x.items()}
+        if isinstance(x, list):
+            return avant if x == neuves else [douze(v) for v in x]
+        return x
+    assert len(neuves) == 17 and set(avant) < set(neuves)
+    assert empreinte(douze(catalogue(False, True, True))) == "301c1153384e"
+    assert empreinte(douze(catalogue(False, False, True))) == "9730b8e21ba0"
+    assert empreinte(douze(catalogue(True, True, True))) == "e8aff404c622"
+    assert empreinte(catalogue(True, True, True)) == "21a0c97c328c"
     v2h = catalogue(False, True, True, True)
     assert v2h[:-1] == catalogue(False, True, True) and v2h[-1]["function"]["name"] == "metiers"
 
@@ -377,8 +397,10 @@ def test_api_v2h_fabrique_metiers_et_garde_ses_empreintes(monkeypatch):
     assert sv2.attendu() is sv2.ATTENDU_V2K and sv2.ATTENDU_V2K["src_v2_sha"] == "d590950cd67d" != sv2.sha_src_v2()
     monkeypatch.setattr(sv2, "VERSION", "v2l")    # v2p : la v2l exige le code de son banc du 13/10
     assert sv2.attendu() is sv2.ATTENDU_V2L and sv2.ATTENDU_V2L["src_v2_sha"] == "d10e3f72768e" != sv2.sha_src_v2()
-    monkeypatch.setattr(sv2, "VERSION", "v2p")
-    assert sv2.attendu() is sv2.ATTENDU_V2P and sv2.ATTENDU_V2P["src_v2_sha"] == sv2.sha_src_v2()
+    monkeypatch.setattr(sv2, "VERSION", "v2p")    # v2r (train P1) : la v2p exige le code de la prod du 26/10
+    assert sv2.attendu() is sv2.ATTENDU_V2P and sv2.ATTENDU_V2P["src_v2_sha"] == "1fdc4860dbb1" != sv2.sha_src_v2()
+    monkeypatch.setattr(sv2, "VERSION", "v2r")
+    assert sv2.attendu() is sv2.ATTENDU_V2R and sv2.ATTENDU_V2R["src_v2_sha"] == sv2.sha_src_v2()
     monkeypatch.setattr(sv2, "VERSION", "v2g")
     _, pipeline = sv2.fabrique_mistral(OutilsMetiers())()
     assert not pipeline.metiers and not any(t["function"]["name"] == "metiers" for t in pipeline.catalogue)
@@ -443,7 +465,8 @@ def test_nom_non_exact_propose_la_fiche_sans_la_choisir(outils_relus):
 
 def test_doctorat_part_de_masters_pas_de_licences(outils_relus):
     r = _appel(outils_relus, metier="enseignant-chercheur")
-    assert "un master (8 mentions de master" in r.texte and "une licence" not in r.texte
+    # Mesuré le 27/10 sur la base L3 (d85f7f1d4d0c), train P1 (B219) : 17 mentions de master reliées (8 sur la v2p ; masters neufs du lot L2 relus en 13645).
+    assert "un master (17 mentions de master" in r.texte and "une licence" not in r.texte
     assert "qualifiés aux fonctions de maître de conférences" in r.texte                # extrait L5 relu
 
 

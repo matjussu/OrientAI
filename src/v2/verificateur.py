@@ -92,7 +92,8 @@ SABOTAGES = ("fraction_laisse_passer", "fraction_sans_notion", "intro_ignoree", 
              "limite_redite", "periode_a_la_ligne", "motif_lecture_ignore",
              "absence_valeur_laisse_passer",
              # Lot 1 éco-gestion (ordre 2026-10-22-1450) : les voies de prépa éco ne sont plus reconnues (B118).
-             "prepa_eco_ignoree", "dcg_mention_ignoree", "perimetre_fige", "perimetre_sans_droit",
+             "prepa_eco_ignoree", "prepa_voie_non_scientifique_ignoree", "prepa_litteraire_ignoree", "sigle_metiers_ignore",
+             "diplomes_au_pluriel", "dcg_mention_ignoree", "perimetre_fige", "perimetre_sans_droit",
              "perimetre_sans_rattaches")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
@@ -1251,7 +1252,19 @@ class AnalyseC5:
     même paragraphe, et pour une ligne de liste, la ligne d'introduction de la liste."""
 
     def __init__(self, texte: str, lexique: dict[str, tuple[str, str]], diplomes: dict | None = None):
-        self.texte, self.lexique, self.diplomes = texte or "", lexique, diplomes or {}
+        self.texte, self.lexique = texte or "", lexique
+        # Train P1 (B219, ordre 2026-10-27-1915) : le texte est mis au singulier selon le vocabulaire des métiers
+        # (`_norme_c5`), les formes de diplôme doivent l'être de même. Mesure du 27/10 sur la base L3 : « application »
+        # entre dans le vocabulaire des métiers, le texte devient « MATHEMATIQUES ET APPLICATION » et la forme du master
+        # « MATHEMATIQUES ET APPLICATIONS » ne s'y lisait plus ; la chaîne d'énumération s'arrêtait là et C5 ne voyait
+        # plus « Informatique » (réponse de prod data scientist, test_metiers_v05). Levier `diplomes_au_pluriel`.
+        vocab = _vocab(lexique) if lexique and _sabotage() != "diplomes_au_pluriel" else set()
+        self.diplomes: dict = {}
+        self._vocab_diplomes = vocab     # le même pour les textes rendus par l'outil (`diplomes_du_texte`)
+        for forme, par_niveau in (diplomes or {}).items():
+            cible = self.diplomes.setdefault(_singulariser(forme, vocab) if vocab else forme, {})
+            for niveau, mentions in par_niveau.items():
+                cible.setdefault(niveau, set()).update(mentions)
         self.unites: list[dict] = []
         para, intro = 0, None
         for ligne in self.texte.split("\n"):
@@ -1370,8 +1383,9 @@ class AnalyseC5:
         """(niveau, forme) des diplômes écrits dans un texte rendu par l'outil (déjà normé)."""
         if tx not in self._lus:
             out = set()
-            for m in (self._alt_d.finditer(tx) if self._alt_d else ()):
-                niveaux = _NIVEAU_MOT.findall(tx[:m.start()])
+            lu = _singulariser(tx, self._vocab_diplomes) if self._vocab_diplomes else tx
+            for m in (self._alt_d.finditer(lu) if self._alt_d else ()):
+                niveaux = _NIVEAU_MOT.findall(lu[:m.start()])
                 if niveaux:
                     out.add((niveaux[-1].rstrip("S").lower(), m.group(1)))
             self._lus[tx] = out

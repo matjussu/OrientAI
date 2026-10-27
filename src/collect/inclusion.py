@@ -193,7 +193,13 @@ def ecarts_avec_src_v2(inclusion: Inclusion, perimetre_inclusion: dict[str, str]
         raise ValueError("ensemble vide : le contrôle porterait sur zéro élément")
     ecarts = [f"domaine {d!r} : affichage {a!r} dans la table, {perimetre_inclusion.get(d)!r} dans perimetre.json"
               for d, a in sorted(table.items()) if perimetre_inclusion.get(d) != a]
-    ecarts += [f"domaine {d!r} : dans perimetre.json, absent de la table" for d in sorted(set(perimetre_inclusion) - set(table))]
+    # Train P1 (B180, ordre 2026-10-27-1915) : une clé d'affichage écrite pour elle-même (`d -> d`) est la raison
+    # d'inclusion des fiches entrées par une ligne `fili` (nsf, mention) ou « sise », qui posent la clé par fiche ; elle
+    # n'a pas de ligne dans cette table et se contrôle par `domaines_nsf_sans_inclusion`.
+    with (TABLE.parent / "affichage.csv").open(encoding="utf-8") as fh:
+        cles_affichage = {l["cle"] for l in csv.DictReader(fh, delimiter=";")}
+    ecarts += [f"domaine {d!r} : dans perimetre.json, absent de la table" for d in sorted(set(perimetre_inclusion) - set(table))
+               if not (perimetre_inclusion[d] == d and d in cles_affichage)]
     ecarts += [f"type {t!r} : posé par la construction, ni filtrable ni exclu nommément dans src/v2/outils.py"
                for t in sorted(types_table - types_filtrables - types_exclus)]
     return ecarts
