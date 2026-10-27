@@ -83,10 +83,15 @@ def test_extrait_de_l_arrete_porte_les_options_a_vers_a_et_b_vers_b():
 @SANS_BASE
 def test_m_82_certificats_sur_82_avec_un_metier():
     con = lecture()
-    cs = {r[0] for r in con.execute("SELECT id FROM formation WHERE intitule LIKE 'Certificat de Spécialisation%'")}
+    # Lot L4 : la garantie porte sur les CS d'avant le lot ; les CS entrés par le lot (domaine_regle « SPEC: ») n'ont encore
+    # aucun métier (B225, relecture) : aucun ne doit en recevoir sans ligne relue.
+    cs = {r[0] for r in con.execute("SELECT id FROM formation WHERE intitule LIKE 'Certificat de Spécialisation%' "
+                                    "AND coalesce(domaine_regle, '') NOT LIKE 'SPEC:%'")}
     avec = {r[0] for r in con.execute("SELECT DISTINCT l.de FROM lien_lu l JOIN metier_lu m ON m.de = l.vers "
                                       "WHERE l.nature = 'releve_de' AND l.vers LIKE 'dn:cs:%'")}
-    assert len(cs) == 82 and avec == cs
+    du_lot = {r[0] for r in con.execute("SELECT id FROM formation WHERE intitule LIKE 'Certificat de Spécialisation%' "
+                                        "AND domaine_regle LIKE 'SPEC:%'")}
+    assert len(cs) == 82 and avec == cs and not (avec & du_lot)
 
 
 @SANS_BASE

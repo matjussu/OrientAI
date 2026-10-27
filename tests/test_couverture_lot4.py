@@ -94,10 +94,13 @@ def test_table_relue_11824_et_decisions_11821():
     l1 = [x for x in autres if x["message"] == "13645"]
     assert len(l1) == 71 and {(x["niveau"], x["statut"]) for x in l1} == {("bts", "valide")}
     # et 54 lignes de BUT entrés par leur mention (« *MENTION », 23 filières, 535 fiches), proposées aussi.
-    l3 = [x for x in autres if x["message"] not in ("11824", "13645")]
+    l3 = [x for x in autres if x["message"] == "13655"]
     # Lot L4 : les 72 lignes du lot L3 validées par Matteo en 13655 (recopie docs/couverture/l4/recopier_relecture_13655.py).
-    assert len(l3) == 18 + 54 and {(x["niveau"], x["statut"], x["message"]) for x in l3} == {
-        ("bts", "valide", "13655"), ("but", "valide", "13655")}
+    assert len(l3) == 18 + 54 and {(x["niveau"], x["statut"]) for x in l3} == {("bts", "valide"), ("but", "valide")}
+    # Et les 4 parcours de BUT Carrières sociales entrés par 13655, proposés par la table régénérée sur la base L4.
+    l4 = [x for x in autres if x["message"] not in ("11824", "13645", "13655")]
+    assert len(l4) == 4 and {(x["niveau"], x["statut"]) for x in l4} == {("but", "propose")}
+    assert all(x["filiere"].startswith("Carrières sociales") for x in l4)
     assert sum(x["niveau"] == "but" for x in l3) == 54
     noeuds = {x["noeud"] for x in table}
     d = [x for x in _lire("liens_metiers_decides.csv") if x["mention_noeud"] in noeuds]
