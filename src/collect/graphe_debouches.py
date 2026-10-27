@@ -34,7 +34,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from src.base_c import CLES_GRAPHE, SCHEMA_GRAPHE  # noqa: F401 - réexportés pour la construction
-from src.collect.insertion import (CIEL, INSERJEUNES_CFA, PREDECESSEURS, RATTACHEMENT_CFA,
+from src.collect.insertion import (CIEL, INSERJEUNES_CFA, PREDECESSEURS, RATTACHEMENT_CFA, RATTACHEMENT_INGENIEUR,
                                    RATTACHEMENT_CFA_PREDECESSEUR, RATTACHEMENT_PREDECESSEUR, SUFFIXE_APPRENTISSAGE,
                                    norme_libelle)
 
@@ -266,9 +266,9 @@ class Graphe:
         self._une_fois(self.fait, base["fait_id"], base, "fait")
 
     def ajouter_lien(self, de: str, vers: str, regle: str, version: str, *, ordre=None, preuve=None,
-                     nature: str = "releve_de") -> None:
+                     nature: str = "releve_de", statut: str = "exact_code") -> None:
         self._une_fois(self.lien, (de, vers, nature), {
-            "de": de, "vers": vers, "nature": nature, "statut": "exact_code", "regle_id": regle,
+            "de": de, "vers": vers, "nature": nature, "statut": statut, "regle_id": regle,
             "regle_version": version, "relu_par": None, "relu_le": None, "preuve": preuve, "motif": None,
             "ordre": ordre, "raison_affichee": None, "role": None, "source_id": None}, "lien")
 
@@ -421,7 +421,10 @@ class ConstructeurGraphe:
             else:
                 raise ValueError(f"{fid} : dispositif {ligne['dispositif']!r} inconnu")
             self._faits_ligne(noeud, ligne, communs, effectifs)
-            self.g.ajouter_lien(fid, noeud, regle, self.version(regle), ordre=ligne["rang"], preuve=communs["origine"])
+            # Lot L4 : le diplôme unique d'une école d'ingénieurs est une inférence (un seul diplôme d'ingénieur InserSup à
+            # l'établissement) : proposée, montrée après la relecture de la règle (T-INGENIEUR-UNIQUE la vérifie).
+            self.g.ajouter_lien(fid, noeud, regle, self.version(regle), ordre=ligne["rang"], preuve=communs["origine"],
+                                statut="propose" if regle == RATTACHEMENT_INGENIEUR else "exact_code")
 
     # santé : taux nationaux, concept, capacités
     def sante(self) -> list[dict]:
@@ -881,11 +884,20 @@ def controler(con: sqlite3.Connection, refs: References) -> tuple[dict[str, list
             LEFT JOIN identifiant a ON a.noeud_id = l.de AND a.systeme = 'cle_fine'
             LEFT JOIN identifiant b ON b.noeud_id = l.vers AND b.systeme = 'libelle_officiel_norme'
             WHERE (l.statut = 'exact_code' OR (l.statut = 'valide' AND v.type_formation IN ({coherence})))
-            AND l.regle_id NOT IN ('{RATTACHEMENT_PREDECESSEUR}', '{RATTACHEMENT_CFA}', '{RATTACHEMENT_CFA_PREDECESSEUR}')
+            AND l.regle_id NOT IN ('{RATTACHEMENT_PREDECESSEUR}', '{RATTACHEMENT_CFA}', '{RATTACHEMENT_CFA_PREDECESSEUR}',
+                                   '{RATTACHEMENT_INGENIEUR}')
             AND (a.valeur IS NULL OR b.valeur IS NULL OR a.valeur <> b.valeur OR NOT EXISTS (
                 SELECT 1 FROM identifiant x JOIN identifiant y ON y.noeud_id = l.vers AND y.systeme = x.systeme
                 AND y.valeur = x.valeur WHERE x.noeud_id = l.de
                 AND x.systeme = CASE WHEN l.vers LIKE 'de:insersup:%' THEN 'paysage' ELSE 'uai' END)) LIMIT 5"""),
+        # Lot L4 : une école d'ingénieurs reliée au diplôme d'ingénieur InserSup de son MÊME établissement (paysage), seul
+        # de son type à cet établissement ; jamais exposée sans relecture (statut propose, ou valide avec relecteur).
+        "T-INGENIEUR-UNIQUE": q(f"""SELECT l.de, l.vers, l.statut FROM lien l JOIN formation f ON f.id = l.de
+            JOIN noeud v ON v.noeud_id = l.vers WHERE l.regle_id = '{RATTACHEMENT_INGENIEUR}' AND (
+                f.type <> 'ecole_ingenieur' OR v.type_formation <> 'Formation ingénieur'
+                OR l.statut NOT IN ('propose', 'valide') OR NOT EXISTS (
+                    SELECT 1 FROM identifiant x JOIN identifiant y ON y.noeud_id = l.vers AND y.systeme = 'paysage'
+                    AND y.valeur = x.valeur WHERE x.noeud_id = l.de AND x.systeme = 'paysage')) LIMIT 5"""),
         "T-PORTEE": q("""SELECT f.fait_id, n.type_noeud, i.type_portee FROM fait f JOIN noeud n ON n.noeud_id = f.portee
             JOIN indicateur i ON i.indicateur = f.indicateur WHERE n.type_noeud <> i.type_portee LIMIT 5"""),
         "T-ORIGINE": q("""SELECT fait_id FROM fait WHERE source_id IS NULL OR origine IS NULL OR origine = ''

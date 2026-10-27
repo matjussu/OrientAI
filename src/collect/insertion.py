@@ -96,6 +96,9 @@ PREDECESSEURS = {
 # des formations en apprentissage, l'UAI de Parcoursup est celui du formateur, sous lequel InserJeunes range ses lignes.
 # Jamais la ligne de la voie scolaire du même UAI (elle décrit des élèves, pas des apprentis ; critère K0-3).
 INSERJEUNES_CFA = "inserjeunes_cfa_bts"
+# Lot L4 (ordre 2026-10-27-1555) : école d'ingénieurs post-bac reliée au seul diplôme d'ingénieur InserSup de son
+# établissement (paysage) ; intitulés différents par construction, donc hors T-COHERENCE, sous T-INGENIEUR-UNIQUE.
+RATTACHEMENT_INGENIEUR = "diplome_unique_ecole_ingenieur"
 RATTACHEMENT_CFA = "uai_specialite_apprentissage"
 RATTACHEMENT_CFA_PREDECESSEUR = "uai_specialite_apprentissage_predecesseur"
 SUFFIXE_APPRENTISSAGE = re.compile(r"\s+EN APPRENTISSAGE$")
@@ -264,7 +267,11 @@ class CalculInsertion:
                 "établissement de la formation non identifié dans la cartographie Parcoursup",
                 INSERSUP, rattachement="paysage_etablissement",
             )
+        rattachement = "paysage_etablissement"
         if fili == "Ecole d'Ingénieur":
+            # Lot L4 : la fiche post-bac d'une école ne nomme pas le diplôme ; le seul diplôme d'ingénieur InserSup de
+            # l'établissement est relié par une règle à part, proposée à la relecture (graphe_debouches, T-INGENIEUR-UNIQUE).
+            rattachement = RATTACHEMENT_INGENIEUR
             lignes = self.ingenieur_par_paysage.get(pid, [])
             if len(lignes) != 1:
                 raison = (
@@ -304,7 +311,7 @@ class CalculInsertion:
             )
         valeur = {"dispositif": "InserSup", "promotion": ligne.get("promo"), "regime": "ensemble",
                   "lignes": [publiee]}
-        return self.ref.disponible(valeur, INSERSUP, f"promotion {ligne.get('promo')}", "paysage_etablissement")
+        return self.ref.disponible(valeur, INSERSUP, f"promotion {ligne.get('promo')}", rattachement)
 
     # ── InserJeunes ───────────────────────────────────────────────────────────────────────
     @staticmethod
