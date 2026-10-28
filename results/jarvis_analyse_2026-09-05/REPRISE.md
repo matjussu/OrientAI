@@ -1,4 +1,4 @@
-# Point de reprise OrientAI, ecrit le 05/09/2026 (Jarvis), mis a jour le 27/10/2026 (Claudette)
+# Point de reprise OrientAI, ecrit le 05/09/2026 (Jarvis), mis a jour le 28/10/2026 (Claudette)
 
 > **Plan de référence du cerveau v2 (depuis le 25/09/2026)** : `docs/cerveau/` - contrat v1.2
 > (`CONTRAT-cerveau.md`, feuille de route section 13, méthode section 14), gate F
@@ -15,6 +15,30 @@
 > **Lot du panneau (depuis le 02/10/2026, contrat v1.0 validé par Matteo, 11143)** : `docs/panneau/CONTRAT-panneau.md` - panneau de
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
+
+## 28/10/2026, ~08h30 Paris : P1 EN PROD (v2r, Claudette 2), pile L1 à L3 dans main, #297 (L4) re-ciblée sur main, PAUSE
+
+**Suite : PAUSE demandée par Matteo après P1, aucun ordre ouvert. Le train P2 sera dispatché par Jarvis. #297 est en
+conflit avec `main` : la mettre à jour sous ordre seulement (annonce au peer avant, règle 12).**
+
+- Source : session-resume de Jarvis (28/10, 07h16 UTC) et annonces de Claudette 2 ; état des PR relu par `gh` à 08h30.
+- P1 en prod depuis 08h05 : fusion de #296 (`feat/v2r-moteur-p1`, Claudette 2) = 90624c9f, déploiement 78416130, témoins
+  verts (#298, `main` = 7f25ae76). La pile est entrée dans `main` : #290 (L1) MERGED (d8199e38, 07h00 UTC) ; #291 (L2) et
+  #293 (L3) CLOSED sans fusion, leur contenu est dans `main` par #296 ; branches conservées. Plus rien à pousser sur
+  `feat/couverture-l1-bts`, `l2-masters`, `l3-licences-but`.
+- **#297 (L4)**, relue par `gh` le 28/10 vers 08h30 : brouillon, base `main` (re-ciblée par Claudette 2, `gh api` PATCH,
+  base seulement), tête 8b0ca585 (checkpoint d'hier soir, avant ce commit), CI verte (pytest déterministe, run
+  40573954623 ; gate golden sautée). `mergeable` = CONFLICTING (DIRTY) : 39 commits de retard sur `main`, 24 d'avance,
+  merge-base 258d461a. Fusion à sec (`git merge-tree origin/main HEAD`) : 3 conflits, `docs/couverture/BACKLOG.md`,
+  `tests/test_inclusion_l0.py`, ce `REPRISE.md` ; `src/collect/inclusion.py` et `tests/test_metiers.py` fusionnent seuls
+  en merge (Claudette 2 attendait un conflit sur `inclusion.py` au rebase : à revoir au geste). **Il faut la mettre à jour
+  avec `main` avant toute fusion** ; pas fait, sur instruction de Jarvis. Rebaser ou fusionner `main` dans la branche :
+  à trancher dans l'ordre P2 (la branche est poussée, un rebase demande un push forcé, donc l'accord de Matteo).
+- Ce qui reste vrai de l'entrée de 20h55 : la P1 en prod ne connaît pas les types ni les domaines neufs de L4 (B221), une
+  base L4 n'ouvre pas avec `src/v2` d'aujourd'hui ; B220, B225, B227, B229 attendent P2.
+- **Relecture L4 validée par Matteo (13693, 07h17)**, à recopier dans `docs/couverture/l4/RELECTURE-l4.md` au prochain
+  ordre : a) Droit-Maths, constat compris ; b) les 164 doubles de L3 gardent leur insertion cachée (B217), à débloquer en
+  P2 lien par lien ; c) la règle du diplôme d'ingénieur unique (140 fiches, T-INGENIEUR-UNIQUE) est validée.
 
 ## 27/10/2026, ~20h55 Paris : lot L4 (formations spécifiques) LIVRÉ en PR brouillon #297, rien en prod depuis la v2p
 
