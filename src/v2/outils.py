@@ -110,7 +110,7 @@ SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine",
              "domaines_figes",
              # B195 : la requête par fiche sur rangement_lu d'avant la table lue à l'ouverture (mesure avant/après).
              "rangements_par_requete",
-             # Train P2 (B247) : la note « on n'entre pas en pharmacie après le bac » malgré un filtre de types sans PASS ni LAS.
+             # Train P2 (B260) : la note « on n'entre pas en pharmacie après le bac » malgré un filtre de types sans PASS ni LAS.
              "note_sante_sur_types",
              # Train P2 (B240) : la recherche par commune sans les fiches du même établissement hors de la commune.
              "ailleurs_ignore")
@@ -1141,7 +1141,7 @@ class Outils:
         if sante and not voie_sante(p.intitule_contient):
             # Une filière seule (« médecine », « sage-femme ») : la recherche d'avant, plus la phrase qui oriente vers
             # PASS et LAS (rendre les 800 fiches serait trop large ; mesure du 10/10 sur le test C1 du lot ménage).
-            # Train P2 (B247) : pas quand le filtre de types écarte PASS et LAS. Test d'accès P2 du 28/10 : « pharmacie »
+            # Train P2 (B260) : pas quand le filtre de types écarte PASS et LAS. Test d'accès P2 du 28/10 : « pharmacie »
             # avec types ["deust"] (DEUST préparateur en pharmacie) recevait « on n'entre pas directement en pharmacie ».
             garder = not (p.types and not set(p.types) & {"pass", "las"}) or sabotage() == "note_sante_sur_types"
             sante, note_filiere = None, (sante[2] + " Pour les voir : types [\"pass\", \"las\"]." if garder else None)

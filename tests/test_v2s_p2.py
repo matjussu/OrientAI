@@ -104,7 +104,7 @@ def test_filtre_par_type_l4_rend_toutes_les_fiches_du_type():
         assert (f"{comptes[t]} formation(s) trouvée(s)" in r.texte), (t, r.texte[:200])
 
 
-# ── B247 : pas de note PASS-LAS quand le filtre de types les écarte ─────────────────────────────
+# ── B260 : pas de note PASS-LAS quand le filtre de types les écarte ─────────────────────────────
 @SANS_BASE_L4
 @pytest.mark.parametrize("sabotage", [None, "note_sante_sur_types"])
 def test_deust_pharmacie_sans_note_pass_las(monkeypatch, sabotage):
