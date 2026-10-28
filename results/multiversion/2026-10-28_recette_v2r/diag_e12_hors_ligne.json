@@ -1,0 +1,12 @@
+{
+ "date": "2026-10-28",
+ "objet": "K7 du banc éco (E12, Dauphine) : cause du rouge, mesurée hors ligne (unshare -rn), aucun modèle",
+ "appel_du_modele_v2r": {"outil": "trouver_formation", "arguments": {"texte": "sciences des organisations", "commune": "Paris"}},
+ "v2r_base_l3": {
+  "commune_paris": ["psup:25813", "psup:25817", "psup:25820", "psup:35697", "psup:9923"],
+  "sans_commune_avec_dauphine": ["psup:25813", "psup:25817", "psup:25818", "psup:25819", "psup:25820", "psup:35697", "psup:26525", "psup:33495", "psup:36476"]},
+ "v2p_base_v2p": {
+  "commune_paris": ["psup:25813", "psup:25817", "psup:25820", "psup:35697"],
+  "sans_commune_avec_dauphine": ["psup:25813", "psup:25817", "psup:25818", "psup:25819", "psup:25820", "psup:35697", "psup:26525", "psup:33495", "psup:36476", "psup:37511"]},
+ "lecture": "Avec commune: Paris, ni la v2p ni la v2r ne rendent psup:25818 et psup:25819 (Londres, Madrid) ; sans commune, les deux les rendent. Même comportement de l'outil avant et après P1 ; le rouge vient du choix d'argument du modèle, le même qu'au banc v2p du 26/10 (diag_e12_rejeu_hors_ligne.json de ce banc). La v2r ajoute psup:9923 à la recherche par commune (une fiche de la base L3)."
+}

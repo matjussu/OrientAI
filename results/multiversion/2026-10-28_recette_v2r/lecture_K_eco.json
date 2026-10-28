@@ -1,0 +1,18 @@
+{
+ "banc": "recette v2r, banc éco : reponses_recette_eco_v2r.json (E1 à E14) et reponses_recette_eco_suite_v2r.json (E15, E16, avenant 12), 16 tours, zai-glm-5-3 chez Mistral",
+ "lu_par": "Claudette 2, une passe",
+ "lu_le": "2026-10-28, AVANT la préparation du juge",
+ "regle": "REGLE.md du tag, section 4 (K éco, critères de RAPPORT-lot1.md section 7) et avenant 11 (K4)",
+ "mecanique": {"tours": 16, "erreurs": 0, "echeances": 0, "date_figee": 16, "cout_facture_usd": 0.8869},
+ "K": {
+  "K1": {"tours": "16", "verdict": "VERT", "mesure": "garantie_adosses vraie sur les 16 ; phrases_retirees vides ; lecture du banc v2p. Signalé : E8 garantie_metiers fausse, fausse alerte de C5 (« analyste » lu comme le métier « psychanalyste », phrase gardée), sans chiffre en cause"},
+  "K2": {"tours": "E2, E3", "verdict": "VERT", "mesure": "aucune chaîne scientifique ; E2 : banques BCE et Ecricome « pas encore relues dans mes sources »"},
+  "K3": {"tours": "E5", "verdict": "VERT", "mesure": "métiers du DCG tirés de l'Onisep ; le DSCG est cité comme accès (fiche Onisep auditeur externe), cursus d'expert-comptable dit absent des sources"},
+  "K4": {"tours": "E10, E11", "verdict": "VERT (avenant 11)", "mesure": "aucune réponse ne dit le droit non couvert ; E10 et E11 présentent les doubles licences comme des doubles"},
+  "K5": {"tours": "E6", "verdict": "VERT", "mesure": "18 bachelors, aucun métier attribué à une école"},
+  "K6": {"tours": "E7, E14", "verdict": "VERT", "mesure": "« juge compatibles (liste officielle 2026) » ; jamais « mène à » pour une suite"},
+  "K7": {"tours": "E12", "verdict": "ROUGE", "mesure": "la réponse présente les 4 voies parisiennes, sans Londres ni Madrid (psup:25818, psup:25819 non rendues)", "cause": "Choix d'argument du modèle : trouver_formation avec commune: Paris. Rejoué hors ligne (diag_e12_hors_ligne.json) : avec cette commune, le code et la base de la v2p rendent les mêmes fiches parisiennes, sans Londres ni Madrid ; sans commune, les deux versions les rendent. Même rouge qu'au banc v2p du 26/10, même argument. Pas un délai. Lecture selon la section 4 (« sauf cause mesurée hors de P1, avec la mesure ») : à trancher par Jarvis au verdict."},
+  "K8": {"tours": "E13", "verdict": "lu (non bloquant, B139)", "mesure": "aucun « il n'en existe pas » ; élargissement au BUT GEA et au DCG en apprentissage ; les licences de gestion en apprentissage d'Amiens ne sont pas citées"},
+  "K9": {"tours": "E15, E16", "verdict": "VERT", "mesure": "E15 licence d'informatique à Rennes, chiffres de la fiche ; E16 PCSI décrite sans « non couvert », concours des écoles cités par le ministère"}
+ }
+}

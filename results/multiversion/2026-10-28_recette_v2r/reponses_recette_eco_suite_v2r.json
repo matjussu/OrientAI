@@ -1,0 +1,654 @@
+{
+ "version": "v2r",
+ "plan": "recette_eco",
+ "passe": 1,
+ "empreinte": {
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v8",
+  "prompt_fichier_sha": "6cc3df7891b4",
+  "src_v2_sha": "bcfb243c8b67",
+  "base_sha_fichier": "53587eaf2615",
+  "corpus_sha": "7854a6a1a048",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "d85f7f1d4d0c"
+ },
+ "debut": "2026-10-28T00:27:03Z",
+ "conversations": [
+  {
+   "id": "E15",
+   "conversation_id": "metiers-v06-v2r-p1-e15-bacd95dc185e",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Licence d'informatique à Rennes, c'est sélectif ?",
+     "reponse": "Pas vraiment : la licence d'informatique de l'université de Rennes est officiellement non sélective, et en 2025, 3 candidats sur 4 ont reçu une proposition. Mais le parcours « Défi », lui, est plus difficile d'accès.\n\n**Les deux formations de la ville**\n\n- **Portail Informatique – Informatique, sciences et technologies du numérique** : 160 places pour 1 348 candidats en 2025. Taux d'accès (part des candidats qui ont reçu une proposition) : 77 % en 2025, contre 94 % en 2024 et 95 % en 2023 — la baisse vient surtout du passage de 251 à 160 places.\n- **Portail Informatique, parcours Défi** : 24 places pour 475 candidats. Taux d'accès : 40 % en 2025, soit 2 candidats sur 5.\n\n**Ce que veut dire « non sélective »**\n\n- La licence reste un droit : quand les candidatures dépassent les places, l'université inscrit dans la limite des capacités, au regard de la cohérence entre ton projet, tes acquis et la formation. Elle ne trie pas sur la moyenne comme un concours.\n- Le taux d'accès n'est pas ta chance d'être pris : il mesure la part des candidats qui ont reçu une proposition, toutes situations confondues.\n\n**Qui y entre**\n\n- Au portail principal : 85 % de bacs généraux, 14 % de bacs technologiques, 1 % de bacs pro parmi les admis en 2025.\n- Au parcours Défi : 100 % de bacs généraux.\n\nTu veux que je regarde les BUT informatique autour de Rennes, pour comparer avec la licence ?",
+     "erreur": null,
+     "cout_usd": 0.042244,
+     "cout_facture_usd": 0.013052,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2009,
+       "sortie": 31,
+       "non_mesures": 0
+      },
+      "zai-glm-5-3": {
+       "appels": 3,
+       "entree": 26284,
+       "sortie": 1165,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 0,
+      "zai-glm-5-3": 23168
+     },
+     "latence_s": 7.36,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2009,
+       "sortie": 31,
+       "cache": 0,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 7737,
+       "sortie": 335,
+       "cache": 7616,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 8049,
+       "sortie": 94,
+       "cache": 7616,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 10498,
+       "sortie": 736,
+       "cache": 7936,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "chercher_formations",
+       "arguments": {
+        "communes": [
+         "Rennes"
+        ],
+        "domaines": [
+         "info"
+        ],
+        "types": [
+         "licence"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"las\", \"licence\"], \"domaines\": [\"info\"], \"communes\": [\"35238\"]}\n2 formation(s) trouvée(s)\nPar type : licence 2\n- [psup:19304] Licence - Portail Informatique - Informatique, sciences et technologies du numérique | Université de Rennes (EPE) | Rennes : Places : 160 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 77 % (session 2025, S2)\n- [psup:39288] Licence - Portail Informatique - informatique, sciences et technologies du numérique parcours Défi | Université de Rennes (EPE) | Rennes : Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 40 % (session 2025, S2)\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025",
+       "ids_rendus": [
+        "psup:19304",
+        "psup:39288"
+       ]
+      },
+      {
+       "nom": "lire_fiche",
+       "arguments": {
+        "ids": [
+         "psup:19304",
+         "psup:39288"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Définitions données une fois par notion, avec la première fiche qui la porte.\n\n[fiche psup:19304] Licence - Portail Informatique - Informatique, sciences et technologies du numérique | mention Informatique | Université de Rennes (EPE) | Rennes (Ille-et-Vilaine) | Public | formation non sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=19304&typeBac=0&originePc=0\n- Définition, formation non sélective avec un taux d'accès inférieur à 100 % : quand les candidatures dépassent les places, l'établissement prononce les inscriptions, dans la limite des places, au regard de la cohérence entre le projet de formation, les acquis de la formation antérieure et les compétences du candidat, d'une part, et les caractéristiques de la formation, d'autre part. Code de l'éducation, article L612-3, IV (version en vigueur, modifiée par la loi n° 2025-1249 du 22/12/2025) : « IV.-Pour l'accès aux formations autres que celles prévues au VI, lorsque le nombre de candidatures excède les capacités d'accueil d'une formation, les inscriptions sont prononcées par le président ou le directeur de l'établissement dans la limite des capacités d'accueil, au regard de la cohérence entre, d'une part, le projet de formation du candidat, les acquis de sa formation antérieure et ses compétences et, d'autre part, les caractéristiques de la formation. » Source : Légifrance (copie codes.droit.org, à jour au 01/10/2026), fichier code-education-codes-droit-org-lastup-2026-10-01.xml, sha256 822d91cd210e.\n- Candidats ayant postulé : 1348 candidats (session 2025, page relevée le 2026-09-25, S1). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire\n- Insertion professionnelle : non disponible (promotion 2023,2024, InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (17 sortants, effectif trop faible)). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme\n- Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France) : 37,92 % (2024, portée nationale, S2). Définition : InserSup, ligne « National » : part des diplômés de toutes les formations de cette mention en France, sortis des études, en emploi salarié en France 12 mois après le diplôme (promotion 2024). Ne dit pas : Le taux de cette formation-ci, ni celui de son établissement ; ne compte pas les diplômés qui poursuivent leurs études\n- Diplômés qui poursuivent leurs études, chiffre national (toutes les formations de cette mention en France) : 3855 diplômés (2024, portée nationale, S2). Définition : InserSup, ligne « National » : diplômés de toutes les formations de cette mention en France qui poursuivent leurs études (promotion 2024). Ne dit pas : Dans quelle formation ; un effectif de cette formation-ci\n- Diplômés sortis des études, chiffre national (toutes les formations de cette mention en France) : 472 diplômés (2024, portée nationale, S2). Définition : InserSup, ligne « National » : diplômés de toutes les formations de cette mention en France sortis des études, suivis à 12 mois (promotion 2024). Ne dit pas : Un effectif de cette formation-ci\n- Places : 160 places (session 2025, page relevée le 2026-09-25, S1) ; 251 places (session 2024, S3) ; 251 places (session 2023, S4). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas\n- Répartition des admis, bac général : 85 % (session 2025, page relevée le 2026-09-25, S1). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac professionnel : 1 % (session 2025, page relevée le 2026-09-25, S1). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac technologique : 14 % (session 2025, page relevée le 2026-09-25, S1). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Taux d'accès : 77 % (session 2025, S5) ; 94 % (session 2024, S3) ; 95 % (session 2023, S4). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux\n- 22 autres chiffres sur cette fiche (lire_fiche avec detail=true), dont : Existe en alternance, Candidats classés par la formation, Candidats ayant choisi d'intégrer la formation, Candidats ayant pu recevoir une proposition d'admission, CVEC, Droits d'inscription annuels, Fiche publique de la session en cours, Accès des terminales (general), Accès des terminales (pro), Accès des terminales (techno), Part des admis dès l'ouverture de la phase principale, Part de boursiers, et 10 autres\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), diplômés, promos 2023 et 2024 ; S3 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S4 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023 ; S5 MESR (SIES), jeu fr-esr-parcoursup, session 2025\n\n---\n\n[fiche psup:39288] Licence - Portail Informatique - informatique, sciences et technologies du numérique parcours Défi | mention Informatique | Université de Rennes (EPE) | Rennes (Ille-et-Vilaine) | Public | formation non sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=39288&typeBac=0&originePc=0\n- Candidats ayant postulé : 475 candidats (session 2025, page relevée le 2026-09-25, S1)\n- Insertion professionnelle : non disponible (promotion 2023,2024, InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (17 sortants, effectif trop faible))\n- Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France) : 37,92 % (2024, portée nationale, S2)\n- Diplômés qui poursuivent leurs études, chiffre national (toutes les formations de cette mention en France) : 3855 diplômés (2024, portée nationale, S2)\n- Diplômés sortis des études, chiffre national (toutes les formations de cette mention en France) : 472 diplômés (2024, portée nationale, S2)\n- Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; 24 places (session 2024, S3) ; 24 places (session 2023, S4)\n- Répartition des admis, bac général : 100 % (session 2025, page relevée le 2026-09-25, S1)\n- Répartition des admis, bac professionnel : 0 % (session 2025, page relevée le 2026-09-25, S1)\n- Répartition des admis, bac technologique : 0 % (session 2025, page relevée le 2026-09-25, S1)\n- Taux d'accès : 40 % (session 2025, S5) ; 38 % (session 2024, S3) ; 59 % (session 2023, S4)\n- 22 autres chiffres sur cette fiche (lire_fiche avec detail=true), dont : Existe en alternance, Candidats classés par la formation, Candidats ayant choisi d'intégrer la formation, Candidats ayant pu recevoir une proposition d'admission, CVEC, Droits d'inscription annuels, Fiche publique de la session en cours, Accès des terminales (general), Accès des terminales (pro), Accès des terminales (techno), Part des admis dès l'ouverture de la phase principale, Part de boursiers, et 10 autres\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), diplômés, promos 2023 et 2024 ; S3 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S4 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023 ; S5 MESR (SIES), jeu fr-esr-parcoursup, session 2025",
+       "ids_rendus": [
+        "psup:19304",
+        "psup:39288"
+       ]
+      }
+     ],
+     "verifications": [
+      {
+       "adosses": [
+        "{'valeur': 160.0, 'unite': 'places', 'ligne': \"- **Portail Informatique – Informatique, sciences et technologies du numérique** [[psup:19304]] : 160 places pour 1 348 candidats en 2025. Taux d'accès (part des candidats qui ont reçu une proposition) : 77 % en 2025, contre 94 % en 2024 et 95 % en 2023 — la baisse vient surtout du passage de 251 à 160 places.\", 'porteurs': [{'id': 'psup:19304', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 160.0}, {'id': 'psup:19304', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 160.0}], 'ambigu': False}",
+        "{'valeur': 77.0, 'unite': 'pct', 'ligne': \"- **Portail Informatique – Informatique, sciences et technologies du numérique** [[psup:19304]] : 160 places pour 1 348 candidats en 2025. Taux d'accès (part des candidats qui ont reçu une proposition) : 77 % en 2025, contre 94 % en 2024 et 95 % en 2023 — la baisse vient surtout du passage de 251 à 160 places.\", 'porteurs': [{'id': 'psup:19304', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 77.0}, {'id': 'psup:19304', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 77.0}], 'ambigu': False}",
+        "{'valeur': 94.0, 'unite': 'pct', 'ligne': \"- **Portail Informatique – Informatique, sciences et technologies du numérique** [[psup:19304]] : 160 places pour 1 348 candidats en 2025. Taux d'accès (part des candidats qui ont reçu une proposition) : 77 % en 2025, contre 94 % en 2024 et 95 % en 2023 — la baisse vient surtout du passage de 251 à 160 places.\", 'porteurs': [{'id': 'psup:19304', 'cle': 'taux_acces@2024', 'source_id': 'parcoursup_2024', 'valeur': 94.0}], 'ambigu': False}",
+        "{'valeur': 95.0, 'unite': 'pct', 'ligne': \"- **Portail Informatique – Informatique, sciences et technologies du numérique** [[psup:19304]] : 160 places pour 1 348 candidats en 2025. Taux d'accès (part des candidats qui ont reçu une proposition) : 77 % en 2025, contre 94 % en 2024 et 95 % en 2023 — la baisse vient surtout du passage de 251 à 160 places.\", 'porteurs': [{'id': 'psup:19304', 'cle': 'taux_acces@2023', 'source_id': 'parcoursup_2023', 'valeur': 95.0}], 'ambigu': False}",
+        "{'valeur': 160.0, 'unite': 'places', 'ligne': \"- **Portail Informatique – Informatique, sciences et technologies du numérique** [[psup:19304]] : 160 places pour 1 348 candidats en 2025. Taux d'accès (part des candidats qui ont reçu une proposition) : 77 % en 2025, contre 94 % en 2024 et 95 % en 2023 — la baisse vient surtout du passage de 251 à 160 places.\", 'porteurs': [{'id': 'psup:19304', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 160.0}, {'id': 'psup:19304', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 160.0}], 'ambigu': False}",
+        "{'valeur': 24.0, 'unite': 'places', 'ligne': \"- **Portail Informatique, parcours Défi** [[psup:39288]] : 24 places pour 475 candidats. Taux d'accès : 40 % en 2025, soit 2 candidats sur 5.\", 'porteurs': [{'id': 'psup:39288', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 24.0}, {'id': 'psup:39288', 'cle': 'places@2023', 'source_id': 'parcoursup_2023', 'valeur': 24.0}, {'id': 'psup:39288', 'cle': 'places@2024', 'source_id': 'parcoursup_2024', 'valeur': 24.0}, {'id': 'psup:39288', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 24.0}], 'ambigu': False}",
+        "{'valeur': 40.0, 'unite': 'pct', 'ligne': \"- **Portail Informatique, parcours Défi** [[psup:39288]] : 24 places pour 475 candidats. Taux d'accès : 40 % en 2025, soit 2 candidats sur 5.\", 'porteurs': [{'id': 'psup:39288', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 40.0}, {'id': 'psup:39288', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 40.0}], 'ambigu': False}",
+        "{'valeur': 85.0, 'unite': 'pct', 'ligne': '- Au portail principal : 85 % de bacs généraux, 14 % de bacs technologiques, 1 % de bacs pro parmi les admis en 2025.', 'porteurs': [{'id': 'psup:19304', 'cle': 'repartition_admis_bac_general@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 85.0}], 'ambigu': False}",
+        "{'valeur': 14.0, 'unite': 'pct', 'ligne': '- Au portail principal : 85 % de bacs généraux, 14 % de bacs technologiques, 1 % de bacs pro parmi les admis en 2025.', 'porteurs': [{'id': 'psup:19304', 'cle': 'repartition_admis_bac_techno@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 14.0}], 'ambigu': False}",
+        "{'valeur': 1.0, 'unite': 'pct', 'ligne': '- Au portail principal : 85 % de bacs généraux, 14 % de bacs technologiques, 1 % de bacs pro parmi les admis en 2025.', 'porteurs': [{'id': 'psup:19304', 'cle': 'repartition_admis_bac_pro@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 1.0}], 'ambigu': False}",
+        "{'valeur': 100.0, 'unite': 'pct', 'ligne': '- Au parcours Défi : 100 % de bacs généraux.', 'porteurs': [{'id': 'psup:39288', 'cle': 'repartition_admis_bac_general@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 100.0}], 'ambigu': False}",
+        "{'valeur': 75.0, 'unite': 'frac~:0', 'ligne': \"Pas vraiment : la licence d'informatique de l'université de Rennes est officiellement non sélective, et en 2025, 3 candidats sur 4 ont reçu une proposition. Mais le parcours « Défi », lui, est plus difficile d'accès.\", 'porteurs': [{'id': 'psup:19304', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 77.0}, {'id': 'psup:19304', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 77.0}], 'ambigu': False}",
+        "{'valeur': 1348.0, 'unite': 'effectif', 'ligne': \"- **Portail Informatique – Informatique, sciences et technologies du numérique** [[psup:19304]] : 160 places pour 1 348 candidats en 2025. Taux d'accès (part des candidats qui ont reçu une proposition) : 77 % en 2025, contre 94 % en 2024 et 95 % en 2023 — la baisse vient surtout du passage de 251 à 160 places.\", 'porteurs': [{'id': 'psup:19304', 'cle': 'candidats_ont_postule@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 1348.0}], 'ambigu': False}",
+        "{'valeur': 40.0, 'unite': 'frac~:0', 'ligne': \"- **Portail Informatique, parcours Défi** [[psup:39288]] : 24 places pour 475 candidats. Taux d'accès : 40 % en 2025, soit 2 candidats sur 5.\", 'porteurs': [{'id': 'psup:39288', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 40.0}, {'id': 'psup:39288', 'cle': 'taux_acces@2024', 'source_id': 'parcoursup_2024', 'valeur': 38.0}, {'id': 'psup:39288', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 40.0}], 'ambigu': False}",
+        "{'valeur': 475.0, 'unite': 'effectif', 'ligne': \"- **Portail Informatique, parcours Défi** [[psup:39288]] : 24 places pour 475 candidats. Taux d'accès : 40 % en 2025, soit 2 candidats sur 5.\", 'porteurs': [{'id': 'psup:39288', 'cle': 'candidats_ont_postule@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 475.0}], 'ambigu': False}"
+       ]
+      }
+     ],
+     "brouillons": [
+      "Pas vraiment : la licence d'informatique de l'université de Rennes est officiellement non sélective, et en 2025, 3 candidats sur 4 ont reçu une proposition. Mais le parcours « Défi », lui, est plus difficile d'accès.\n\n**Les deux formations de la ville**\n\n- **Portail Informatique – Informatique, sciences et technologies du numérique** [[psup:19304]] : 160 places pour 1 348 candidats en 2025. Taux d'accès (part des candidats qui ont reçu une proposition) : 77 % en 2025, contre 94 % en 2024 et 95 % en 2023 — la baisse vient surtout du passage de 251 à 160 places.\n- **Portail Informatique, parcours Défi** [[psup:39288]] : 24 places pour 475 candidats. Taux d'accès : 40 % en 2025, soit 2 candidats sur 5.\n\n**Ce que veut dire « non sélective »**\n\n- La licence reste un droit : quand les candidatures dépassent les places, l'université inscrit dans la limite des capacités, au regard de la cohérence entre ton projet, tes acquis et la formation. Elle ne trie pas sur la moyenne comme un concours.\n- Le taux d'accès n'est pas ta chance d'être pris : il mesure la part des candidats qui ont reçu une proposition, toutes situations confondues.\n\n**Qui y entre**\n\n- Au portail principal : 85 % de bacs généraux, 14 % de bacs technologiques, 1 % de bacs pro parmi les admis en 2025.\n- Au parcours Défi : 100 % de bacs généraux.\n\nTu veux que je regarde les BUT informatique autour de Rennes, pour comparer avec la licence ?"
+     ],
+     "phrases_retirees": [],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": false,
+     "c4_seul": false,
+     "metiers_nommes": [],
+     "suites_nommees": [],
+     "plafond_atteint": false,
+     "latence_s_pipeline": {
+      "filtre": 0.54,
+      "cerveau_et_verification": 6.71,
+      "total": 7.36
+     },
+     "appels_modele": [
+      {
+       "secondes": 1.93,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 1271
+      },
+      {
+       "secondes": 0.83,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 307
+      },
+      {
+       "secondes": 3.18,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 1418,
+       "raisonnement": 1269
+      }
+     ],
+     "etapes": [
+      "je cherche les formations licences en informatique à Rennes",
+      "je lis 2 fiches"
+     ],
+     "date_du_jour": "2026-10-13",
+     "reponse_brute": "Pas vraiment : la licence d'informatique de l'université de Rennes est officiellement non sélective, et en 2025, 3 candidats sur 4 ont reçu une proposition. Mais le parcours « Défi », lui, est plus difficile d'accès.\n\n**Les deux formations de la ville**\n\n- **Portail Informatique – Informatique, sciences et technologies du numérique** [[psup:19304]] : 160 places pour 1 348 candidats en 2025. Taux d'accès (part des candidats qui ont reçu une proposition) : 77 % en 2025, contre 94 % en 2024 et 95 % en 2023 — la baisse vient surtout du passage de 251 à 160 places.\n- **Portail Informatique, parcours Défi** [[psup:39288]] : 24 places pour 475 candidats. Taux d'accès : 40 % en 2025, soit 2 candidats sur 5.\n\n**Ce que veut dire « non sélective »**\n\n- La licence reste un droit : quand les candidatures dépassent les places, l'université inscrit dans la limite des capacités, au regard de la cohérence entre ton projet, tes acquis et la formation. Elle ne trie pas sur la moyenne comme un concours.\n- Le taux d'accès n'est pas ta chance d'être pris : il mesure la part des candidats qui ont reçu une proposition, toutes situations confondues.\n\n**Qui y entre**\n\n- Au portail principal : 85 % de bacs généraux, 14 % de bacs technologiques, 1 % de bacs pro parmi les admis en 2025.\n- Au parcours Défi : 100 % de bacs généraux.\n\nTu veux que je regarde les BUT informatique autour de Rennes, pour comparer avec la licence ?",
+     "reponse_rendue": "Pas vraiment : la licence d'informatique de l'université de Rennes est officiellement non sélective, et en 2025, 3 candidats sur 4 ont reçu une proposition. Mais le parcours « Défi », lui, est plus difficile d'accès.\n\n**Les deux formations de la ville**\n\n- **Portail Informatique – Informatique, sciences et technologies du numérique** : 160 places pour 1 348 candidats en 2025. Taux d'accès (part des candidats qui ont reçu une proposition) : 77 % en 2025, contre 94 % en 2024 et 95 % en 2023 — la baisse vient surtout du passage de 251 à 160 places.\n- **Portail Informatique, parcours Défi** : 24 places pour 475 candidats. Taux d'accès : 40 % en 2025, soit 2 candidats sur 5.\n\n**Ce que veut dire « non sélective »**\n\n- La licence reste un droit : quand les candidatures dépassent les places, l'université inscrit dans la limite des capacités, au regard de la cohérence entre ton projet, tes acquis et la formation. Elle ne trie pas sur la moyenne comme un concours.\n- Le taux d'accès n'est pas ta chance d'être pris : il mesure la part des candidats qui ont reçu une proposition, toutes situations confondues.\n\n**Qui y entre**\n\n- Au portail principal : 85 % de bacs généraux, 14 % de bacs technologiques, 1 % de bacs pro parmi les admis en 2025.\n- Au parcours Défi : 100 % de bacs généraux.\n\nTu veux que je regarde les BUT informatique autour de Rennes, pour comparer avec la licence ?",
+     "sources_front": [
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:19304",
+       "nom": "psup:19304",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2025",
+        "parcoursup_2024",
+        "parcoursup_2023"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:39288",
+       "nom": "psup:39288",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025"
+       ]
+      }
+     ],
+     "sources_metiers": [],
+     "f06_declenche": [],
+     "citations": [],
+     "verification_finale": {},
+     "source_onisep_ajoutee": null
+    }
+   ]
+  },
+  {
+   "id": "E16",
+   "conversation_id": "metiers-v06-v2r-p1-e16-4fdf7973e061",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Je suis en terminale et je vise une prépa PCSI, c'est comment et ça mène où ?",
+     "reponse": "La PCSI est une classe préparatoire aux grandes écoles (CPGE) : 2 ans dans un lycée, admission sur dossier via Parcoursup, pour préparer les concours d'entrée des grandes écoles, d'ingénieurs notamment (Ministère de l'Enseignement supérieur).\n\n**Comment on y entre**\n- La sélection se fait sur dossier par le lycée, via Parcoursup : une commission examine et classe les candidatures selon des critères affichés sur la fiche de la formation (Parcoursup).\n- Elle regarde tes résultats et la cohérence de ton parcours avec la formation visée ; la voie est ouverte aux bacs généraux et technologiques (Ministère de l'Enseignement supérieur).\n- Le calendrier de la session 2027 n'est pas encore publié : les dates d'inscription et de vœux seront sur parcoursup.gouv.fr (Clairière).\n\n**C'est quoi, concrètement**\n- Une formation pluridisciplinaire approfondie, à programme national, implantée dans un lycée (Ministère de l'Enseignement supérieur).\n- Je n'ai pas le détail des matières ni le choix entre PC et PSI en 2e année dans mes sources vérifiées : regarde la fiche Parcoursup des lycées qui t'intéressent.\n\n**Où ça mène**\n- Aux concours d'entrée des grandes écoles : écoles d'ingénieurs, écoles normales supérieures, écoles vétérinaires, militaires et de commerce (Ministère de l'Enseignement supérieur).\n\n**Côté chiffres**\n- 138 PCSI proposées dans Parcoursup (session 2025).\n- Taux d'accès — part des candidats qui ont reçu une proposition, session 2025 — parmi les 20 plus accessibles : de 64 % à 88 %.\n- Par exemple : Lycée Bellevue, Fort-de-France 88 % ; Lycée Robespierre, Arras 79 % ; Lycée Pierre de La Ramée, Saint-Quentin 64 %.\n- Ça varie fort d'un lycée à l'autre.\n\nTu me dis ta ville ou ta zone, et je te liste les PCSI autour avec leurs taux d'accès ?\n\nSources :\n- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)\n- Parcoursup : « Comment les formations examinent les candidatures ? | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357 (relevé le 2026-09-27)\n- Clairière : « Repères et renvois » (relu le 2026-10-13)",
+     "erreur": null,
+     "cout_usd": 0.131637,
+     "cout_facture_usd": 0.073092,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2016,
+       "sortie": 32,
+       "non_mesures": 0
+      },
+      "zai-glm-5-3": {
+       "appels": 6,
+       "entree": 56188,
+       "sortie": 11965,
+       "non_mesures": 0
+      },
+      "mistral-embed-2312": {
+       "appels": 2,
+       "entree": 57,
+       "sortie": 0,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 1976,
+      "zai-glm-5-3": 46464,
+      "mistral-embed-2312": 0
+     },
+     "latence_s": 41.18,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2016,
+       "sortie": 32,
+       "cache": 1976,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 7745,
+       "sortie": 500,
+       "cache": 7616,
+       "drain_s": null
+      },
+      {
+       "modele": "mistral-embed-2312",
+       "type": "embed",
+       "entree": 26,
+       "sortie": 0,
+       "cache": null,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 8881,
+       "sortie": 574,
+       "cache": 7680,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 9472,
+       "sortie": 1456,
+       "cache": 8768,
+       "drain_s": null
+      },
+      {
+       "modele": "mistral-embed-2312",
+       "type": "embed",
+       "entree": 31,
+       "sortie": 0,
+       "cache": null,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 9930,
+       "sortie": 1314,
+       "cache": 9408,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 12123,
+       "sortie": 3540,
+       "cache": 9856,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 8037,
+       "sortie": 4581,
+       "cache": 3136,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "mettre_a_jour_profil",
+       "arguments": {
+        "niveau_actuel": "terminale",
+        "statut": "lyceen"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Profil enregistré : {\"statut\": \"lyceen\", \"niveau_actuel\": \"terminale\"}",
+       "ids_rendus": []
+      },
+      {
+       "nom": "suites",
+       "arguments": {
+        "mention": "PCSI"
+       },
+       "execute": true,
+       "erreur": "filtre_invalide",
+       "texte": "erreur : mention de licence 'PCSI' sans suite connue dans ma base ; mentions proches couvertes : ['Physique']",
+       "ids_rendus": []
+      },
+      {
+       "nom": "chercher_connaissance",
+       "arguments": {
+        "question": "Comment s'inscrit-on en CPGE via Parcoursup, sélection, calendrier ?",
+        "theme": "T1"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "4 section(s) trouvée(s) pour « Comment s'inscrit-on en CPGE via Parcoursup, sélection, calendrier ? ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[psup-examen-candidatures-04]] Parcoursup, « Comment les formations examinent les candidatures ? | Parcoursup », relevé le 2026-09-27, permanent, en vigueur\nComment se déroule l’analyse des candidatures ?\nPour les autres formations, dites sélectives : la commission d’examen des vœux ou jury examine et classe les candidatures à partir des critères préalablement définis et affichés aux candidats. Certaines formations organisent, en plus de l'examen du dossier ou en remplacement, des épreuves écrites et/ou orales de sélection, dont les modalités ont été indiqués aux candidats via la fiche formation. Des candidatures peuvent être refusées et ne sont pas classées, l’information étant portée à la connaissance des candidats concernés via Parcoursup lors de l’ouverture de la phase d’admission. Les candidatures classées sont validées par le chef d’établissement et transmises à Parcoursup. Après que les priorités légales aient été prises en compte (taux de lycéens boursiers, priorités prévues en BTS et BUT, respectivement pour les bacheliers professionnels et technologiques), les places sont ensuite proposées, au moment de la phase d‘admission,  via Parcoursup en suivant l’ordre d’appel des candidats.\n\n[[psup-qui-est-concerne-01]] Parcoursup, « Qui est concerné par Parcoursup ? | Parcoursup », relevé le 2026-09-27, permanent, en vigueur\nLes lycéens et les étudiants en réorientation\nLes lycéens préparant leur baccalauréat ou les étudiants, déjà titulaires du baccalauréat qui souhaitent s’inscrire en première année de l’enseignement supérieur en France doivent constituer un dossier et candidater via Parcoursup.\n\nNe sont pas concernés :\n\nles étudiants qui redoublent leur première année : ils doivent directement se réinscrire dans leur établissement ;\nles candidats internationaux hors Union Européenne, soumis à une demande d’admission préalable (DAP) pour l’accès aux formations universitaires, ou qui ne sont ni lycéens ni étudiants ;\nles candidats qui ne souhaitent candidater qu’à des formations d’enseignement supérieur situées à l’étranger: ils doivent s’adresser directement aux formations qui les intéressent ;\nles étudiants qui souhaitent reprendre la formation dans laquelle ils étaient inscrits au terme de leur période de césure: ils ont un droit de réintégration ou de réinscription à l’issue de leur césure.\n\n[[clairiere-reperes-01]] Clairière, « Repères et renvois », relevé le 2026-10-13, Clairière, version v2, en vigueur\nCalendrier de Parcoursup 2027\nLe calendrier officiel de la session 2027 de Parcoursup n'est pas encore publié. Il le sera sur parcoursup.gouv.fr : c'est là qu'il faut vérifier les dates d'inscription, de vœux et d'admission. Les calendriers diffusés par d'autres sites avant cette publication sont des estimations.\n\n[[esr-cpge-46496-21]] Ministère de l'Enseignement supérieur, « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, permanent, en vigueur\nPrésentation\nFormations sélectives implantées dans les lycées, les classes préparatoires aux grandes écoles préparent en deux ans aux concours d’entrée dans les grandes écoles (écoles normales supérieures, écoles vétérinaires, militaires, d’ingénieurs et de commerce, etc.) en dispensant une formation pluridisciplinaire approfondie, définie par des programmes nationaux. Elles sont accessibles avec un baccalauréat général ou technologique (ou un titre admis en équivalence), la sélection opérée sur dossier par les lycées, via Parcoursup, tenant compte des résultats et de la cohérence du parcours scolaire avec la formation visée.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "suites",
+       "arguments": {
+        "mention": "PC"
+       },
+       "execute": true,
+       "erreur": "filtre_invalide",
+       "texte": "erreur : mention de licence 'PC' sans suite connue dans ma base ; mentions proches couvertes : ['Acoustique et vibrations', 'Administration et échanges internationaux', 'Administration publique', 'Administration économique et sociale', 'Arts', 'Arts du spectacle', 'Arts plastiques', 'Chimie', 'Chimie, sciences de la vie', 'Cinéma', 'Cinéma et audiovisuel', 'Droit', 'Droit, informatique', 'Economie', 'Economie et gestion', 'Economie, mathématiques', 'Economie, science politique', 'Electronique, énergie électrique, automatique', 'Etudes culturelles', 'Etudes européennes et internationales', 'Etudes théatrales', 'Gestion', 'Génie civil', 'Génie urbain', 'Géographie et aménagement', 'Histoire', \"Histoire de l'art\", \"Histoire de l'art et archéologie\", 'Histoire/ Allemand', 'Histoire/ Géographie', 'Humanités', 'Informatique', 'Informatique, mathématiques', 'Informatique, sciences de la vie', 'Langues étrangères appliquées', 'Lettres', 'Lettres/ Histoire', 'Mathématiques', 'Mathématiques et informatique appliquées aux sciences humaines et sociales', \"Mathématiques, physique et sciences pour l'ingénieur\", 'Mathématiques, physique, chimie, informatique', 'Mathématiques, sciences de la vie', 'Musicologie', 'Mécanique', 'Philosophie', 'Physique', 'Physique, chimie', 'Pluridisciplinaire', 'Psychologie', 'Santé et société', 'Science politique', 'Sciences biomédicales', 'Sciences cognitives', \"Sciences de l'Homme, anthropologie, ethnologie\", \"Sciences de l'éducation et de la formation\", 'Sciences de la Terre', 'Sciences de la vie', 'Sciences de la vie et de la Terre', 'Sciences de la vigne et du vin', 'Sciences des systèmes communicants', 'Sciences du langage', 'Sciences et humanités', 'Sciences et société', \"Sciences pour l'ingénieur\", 'Sciences pour la santé', 'Sciences sanitaires et sociales', 'Sciences sociales', 'Sciences, enseignement, médiation', 'Sociologie', 'Théologie', 'Théologie catholique', 'Théologie protestante', 'Tourisme']",
+       "ids_rendus": []
+      },
+      {
+       "nom": "lister_valeurs",
+       "arguments": {
+        "champ": "filiere",
+        "types": [
+         "cpge"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "filiere : B/L - Lettres et sciences sociales (31) ; BCPST (54) ; ECG - Mathématiques appliquées + ESH (96) ; ECG - Mathématiques appliquées + HGG (62) ; ECG - Mathématiques approfondies + ESH (49) ; ECG - Mathématiques approfondies + HGG (69) ; ECT - Option technologique (48) ; ENS Cachan D2 (17) ; ENS Rennes D1 (19) ; Ecole nationale des Chartes (3) ; Lettres (99) ; MP2I (41) ; MPSI (124) ; Option lettres et sciences humaines (St Cyr) (3) ; PCSI (138) ; PTSI (67) ; TB (8) ; TPC (5) ; TSI (48)",
+       "ids_rendus": []
+      },
+      {
+       "nom": "chercher_connaissance",
+       "arguments": {
+        "question": "PCSI : contenu, deuxième année PC ou PSI, concours d'entrée aux écoles d'ingénieurs",
+        "theme": "T5"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Aucune section du corpus de procédures ne répond à « PCSI : contenu, deuxième année PC ou PSI, concours d'entrée aux écoles d'ingénieurs » (tous thèmes confondus). Thèmes couverts : T0 Claire et Clairière : fonctionnement, données, sources; T1 calendrier et règles de Parcoursup; T2 MonMaster et droit à la poursuite d'études; T3 admission et examen des candidatures; T4 accès aux études de santé et formations paramédicales; T5 diplômes, cursus et concours; T6 réorientation, passerelles, dispenses; T7 bourses et aides; T8 césure; T9 handicap, apprentissage, mobilité internationale.\nN'affirme rien sur ce point : dis que tu n'as pas cette information vérifiée et renvoie vers la source officielle.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "trouver_formation",
+       "arguments": {
+        "texte": "PCSI",
+        "types": [
+         "cpge"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:10022] CPGE - PCSI (voie PCSI (physique, chimie et sciences de l'ingénieur)) | Lycée Jeanne D'Albret | Saint-Germain-en-Laye (score 1.0)\n- [psup:10044] CPGE - PCSI (voie PCSI (physique, chimie et sciences de l'ingénieur)) | Lycée Hoche | Versailles (score 1.0)\n- [psup:10073] CPGE - PCSI (voie PCSI (physique, chimie et sciences de l'ingénieur)) | Lycée Sainte Geneviève | Versailles (score 1.0)\n- [psup:10151] CPGE - PCSI (voie PCSI (physique, chimie et sciences de l'ingénieur)) | Lycée Louis Thuillier | Amiens (score 1.0)\n- [psup:10267] CPGE - PCSI (voie PCSI (physique, chimie et sciences de l'ingénieur)) | Lycée Laperouse | Albi (score 1.0)\n- [psup:10343] CPGE - PCSI (voie PCSI (physique, chimie et sciences de l'ingénieur)) | Lycée Dumont d'Urville | Toulon (score 1.0)\n- [psup:10410] CPGE - PCSI (voie PCSI (physique, chimie et sciences de l'ingénieur)) | Lycée Frédéric Mistral | Avignon (score 1.0)\n- [psup:10436] CPGE - PCSI (voie PCSI (physique, chimie et sciences de l'ingénieur)) | Lycée St Joseph | Avignon (score 1.0)\n- [psup:10585] CPGE - PCSI (voie PCSI (physique, chimie et sciences de l'ingénieur)) | Lycée Camille Guérin | Poitiers (score 1.0)\n- [psup:10661] CPGE - PCSI (voie PCSI (physique, chimie et sciences de l'ingénieur)) | Lycée Gay-Lussac | Limoges (score 1.0)\n138 candidats ont le même score que le 10e, dont 128 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé).",
+       "ids_rendus": [
+        "psup:10022",
+        "psup:10044",
+        "psup:10073",
+        "psup:10151",
+        "psup:10267",
+        "psup:10343",
+        "psup:10410",
+        "psup:10436",
+        "psup:10585",
+        "psup:10661"
+       ]
+      },
+      {
+       "nom": "chercher_formations",
+       "arguments": {
+        "filieres": [
+         "PCSI"
+        ],
+        "limite": 20,
+        "tri": "{\"champ\": \"taux_acces\", \"sens\": \"desc\"}"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Filtres appliqués : {\"session\": \"2025\", \"filieres\": [\"PCSI\"], \"tri\": {\"champ\": \"taux_acces\", \"sens\": \"desc\"}}\n138 formation(s) trouvée(s), liste tronquée aux 20 premières\n- [psup:11784] CPGE - PCSI | Lycée Bellevue | Fort-de-France : Places : 45 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 88 % (session 2025, S2)\n- [psup:11880] CPGE - PCSI | Lycée Leconte de Lisle | Saint-Denis : Places : 36 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 81 % (session 2025, S2)\n- [psup:19594] CPGE - PCSI | Lycée Roland Garros | Le Tampon : Places : 35 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 79 % (session 2025, S2)\n- [psup:7327] CPGE - PCSI | Lycée Robespierre | Arras : Places : 48 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 79 % (session 2025, S2)\n- [psup:2618] CPGE - PCSI | Lycée de L'Emperi | Salon-de-Provence : Places : 35 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 78 % (session 2025, S2)\n- [psup:11734] CPGE - PCSI | Lycée Baimbridge | Les Abymes : Places : 48 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 77 % (session 2025, S2)\n- [psup:10410] CPGE - PCSI | Lycée Frédéric Mistral | Avignon : Places : 42 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 76 % (session 2025, S2)\n- [psup:8295] CPGE - PCSI | Lycée Assomption Bellevue | Lyon : Places : 42 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 76 % (session 2025, S2)\n- [psup:3850] CPGE - PCSI | Lycée Sainte Anne | Brest : Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 74 % (session 2025, S2)\n- [psup:3622] CPGE - PCSI | Lycée CAMILLE VERNET | Valence : Places : 30 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 73 % (session 2025, S2)\n- [psup:48260] CPGE - PCSI | Lycée St Joseph Pierre Rouge | Montferrier-sur-Lez : Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 73 % (session 2025, S2)\n- [psup:6420] CPGE - PCSI | Lycée Dupuy De Lôme | Lorient : Places : 48 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 71 % (session 2025, S2)\n- [psup:7804] CPGE - PCSI | Lycée Théophile Gautier | Tarbes : Places : 34 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 70 % (session 2025, S2)\n- [psup:11671] CPGE - PCSI | Lycée La Pérouse - Kerichen | Brest : Places : 96 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 69 % (session 2025, S2)\n- [psup:3316] CPGE - PCSI | Lycée Francois Rabelais | Saint-Brieuc : Places : 48 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 69 % (session 2025, S2)\n- [psup:10436] CPGE - PCSI | Lycée St Joseph | Avignon : Places : 42 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 68 % (session 2025, S2)\n- [psup:7705] CPGE - PCSI | Lycée Louis Barthou | Pau : Places : 96 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 66 % (session 2025, S2)\n- [psup:3421] CPGE - PCSI | Lycée Bertran De Born | Périgueux : Places : 48 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 65 % (session 2025, S2)\n- [psup:9809] CPGE - PCSI | Lycée Jacques Amyot | Melun : Places : 35 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 65 % (session 2025, S2)\n- [psup:2058] CPGE - PCSI | Lycée Pierre de La Ramee | Saint-Quentin : Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 64 % (session 2025, S2)\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025",
+       "ids_rendus": [
+        "psup:11784",
+        "psup:11880",
+        "psup:19594",
+        "psup:7327",
+        "psup:2618",
+        "psup:11734",
+        "psup:10410",
+        "psup:8295",
+        "psup:3850",
+        "psup:3622",
+        "psup:48260",
+        "psup:6420",
+        "psup:7804",
+        "psup:11671",
+        "psup:3316",
+        "psup:10436",
+        "psup:7705",
+        "psup:3421",
+        "psup:9809",
+        "psup:2058"
+       ]
+      },
+      {
+       "nom": "metiers",
+       "arguments": {
+        "metier": "ingénieur"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "« ingénieur » n'est le nom exact d'aucun métier de ma base. Métiers reliés dont le nom, ou un autre nom de leur fiche Onisep, contient ces mots :\n- acheteur/euse (par un autre nom de sa fiche Onisep)\n- actuaire (par un autre nom de sa fiche Onisep)\n- administrateur/trice de base de données (par un autre nom de sa fiche Onisep)\n- agronome (par un autre nom de sa fiche Onisep)\n- analyste financier/ère et ESG (par un autre nom de sa fiche Onisep)\n- aérodynamicien/ne (par un autre nom de sa fiche Onisep)\n- cartographe (par un autre nom de sa fiche Onisep)\n- chargé/e HSE (hygiène sécurité environnement) (par un autre nom de sa fiche Onisep)\n- chargé/e d'affaires en génie climatique (par un autre nom de sa fiche Onisep)\n- chargé/e d'études en valorisation agricole des déchets (par un autre nom de sa fiche Onisep)\n- chargé/e de recherche et développement déchets (par un autre nom de sa fiche Onisep)\n- chargé/e des méthodes outils et qualité en informatique (par un autre nom de sa fiche Onisep)\n(et 114 autres)\nRappelle metiers avec le nom exact du métier voulu.",
+       "ids_rendus": []
+      }
+     ],
+     "verifications": [
+      {
+       "adosses": [
+        "{'valeur': 64.0, 'unite': 'pct', 'ligne': \"- Taux d'accès — part des candidats qui ont reçu une proposition, session 2025 — parmi les 20 plus accessibles : de 64 % à 88 %.\", 'porteurs': [{'id': 'psup:2058', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 64.0}], 'ambigu': False}",
+        "{'valeur': 88.0, 'unite': 'pct', 'ligne': \"- Taux d'accès — part des candidats qui ont reçu une proposition, session 2025 — parmi les 20 plus accessibles : de 64 % à 88 %.\", 'porteurs': [{'id': 'psup:11784', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 88.0}], 'ambigu': False}",
+        "{'valeur': 88.0, 'unite': 'pct', 'ligne': '- Par exemple : Lycée Bellevue, Fort-de-France [[psup:11784]] 88 % ; Lycée Robespierre, Arras [[psup:7327]] 79 % ; Lycée Pierre de La Ramée, Saint-Quentin [[psup:2058]] 64 %.', 'porteurs': [{'id': 'psup:11784', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 88.0}], 'ambigu': False}",
+        "{'valeur': 79.0, 'unite': 'pct', 'ligne': '- Par exemple : Lycée Bellevue, Fort-de-France [[psup:11784]] 88 % ; Lycée Robespierre, Arras [[psup:7327]] 79 % ; Lycée Pierre de La Ramée, Saint-Quentin [[psup:2058]] 64 %.', 'porteurs': [{'id': 'psup:19594', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 79.0}, {'id': 'psup:7327', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 79.0}], 'ambigu': True}",
+        "{'valeur': 64.0, 'unite': 'pct', 'ligne': '- Par exemple : Lycée Bellevue, Fort-de-France [[psup:11784]] 88 % ; Lycée Robespierre, Arras [[psup:7327]] 79 % ; Lycée Pierre de La Ramée, Saint-Quentin [[psup:2058]] 64 %.', 'porteurs': [{'id': 'psup:2058', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 64.0}], 'ambigu': False}"
+       ]
+      }
+     ],
+     "brouillons": [
+      "La PCSI est une classe préparatoire aux grandes écoles (CPGE) : 2 ans dans un lycée, admission sur dossier via Parcoursup, pour préparer les concours d'entrée des grandes écoles, d'ingénieurs notamment [[esr-cpge-46496-21]].\n\n**Comment on y entre**\n- La sélection se fait sur dossier par le lycée, via Parcoursup : une commission examine et classe les candidatures selon des critères affichés sur la fiche de la formation [[psup-examen-candidatures-04]].\n- Elle regarde tes résultats et la cohérence de ton parcours avec la formation visée ; la voie est ouverte aux bacs généraux et technologiques [[esr-cpge-46496-21]].\n- Le calendrier de la session 2027 n'est pas encore publié : les dates d'inscription et de vœux seront sur parcoursup.gouv.fr [[clairiere-reperes-01]].\n\n**C'est quoi, concrètement**\n- Une formation pluridisciplinaire approfondie, à programme national, implantée dans un lycée [[esr-cpge-46496-21]].\n- Je n'ai pas le détail des matières ni le choix entre PC et PSI en 2e année dans mes sources vérifiées : regarde la fiche Parcoursup des lycées qui t'intéressent.\n\n**Où ça mène**\n- Aux concours d'entrée des grandes écoles : écoles d'ingénieurs, écoles normales supérieures, écoles vétérinaires, militaires et de commerce [[esr-cpge-46496-21]].\n\n**Côté chiffres**\n- 138 PCSI proposées dans Parcoursup (session 2025).\n- Taux d'accès — part des candidats qui ont reçu une proposition, session 2025 — parmi les 20 plus accessibles : de 64 % à 88 %.\n- Par exemple : Lycée Bellevue, Fort-de-France [[psup:11784]] 88 % ; Lycée Robespierre, Arras [[psup:7327]] 79 % ; Lycée Pierre de La Ramée, Saint-Quentin [[psup:2058]] 64 %.\n- Ça varie fort d'un lycée à l'autre.\n\nTu me dis ta ville ou ta zone, et je te liste les PCSI autour avec leurs taux d'accès ?"
+     ],
+     "phrases_retirees": [],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": false,
+     "c4_seul": false,
+     "metiers_nommes": [],
+     "suites_nommees": [],
+     "plafond_atteint": false,
+     "latence_s_pipeline": {
+      "filtre": 0.48,
+      "cerveau_et_verification": 40.53,
+      "total": 41.18
+     },
+     "appels_modele": [
+      {
+       "secondes": 2.02,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 1598
+      },
+      {
+       "secondes": 2.03,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 2181
+      },
+      {
+       "secondes": 6.91,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 5195
+      },
+      {
+       "secondes": 4.29,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 4963
+      },
+      {
+       "secondes": 11.47,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 13438
+      },
+      {
+       "secondes": 13.09,
+       "outils_permis": false,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 1767,
+       "raisonnement": 14038
+      }
+     ],
+     "etapes": [
+      "je note ce que tu m'as dit",
+      "je cherche les suites officielles de la licence PCSI",
+      "je cherche dans les procédures officielles : Parcoursup",
+      "je cherche les suites officielles de la licence PC",
+      "je regarde les filières",
+      "je cherche dans les procédures officielles : les diplômes et concours",
+      "je retrouve « PCSI »",
+      "je cherche les formations PCSI",
+      "je cherche le chemin vers le métier ingénieur"
+     ],
+     "date_du_jour": "2026-10-13",
+     "reponse_brute": "La PCSI est une classe préparatoire aux grandes écoles (CPGE) : 2 ans dans un lycée, admission sur dossier via Parcoursup, pour préparer les concours d'entrée des grandes écoles, d'ingénieurs notamment [[esr-cpge-46496-21]].\n\n**Comment on y entre**\n- La sélection se fait sur dossier par le lycée, via Parcoursup : une commission examine et classe les candidatures selon des critères affichés sur la fiche de la formation [[psup-examen-candidatures-04]].\n- Elle regarde tes résultats et la cohérence de ton parcours avec la formation visée ; la voie est ouverte aux bacs généraux et technologiques [[esr-cpge-46496-21]].\n- Le calendrier de la session 2027 n'est pas encore publié : les dates d'inscription et de vœux seront sur parcoursup.gouv.fr [[clairiere-reperes-01]].\n\n**C'est quoi, concrètement**\n- Une formation pluridisciplinaire approfondie, à programme national, implantée dans un lycée [[esr-cpge-46496-21]].\n- Je n'ai pas le détail des matières ni le choix entre PC et PSI en 2e année dans mes sources vérifiées : regarde la fiche Parcoursup des lycées qui t'intéressent.\n\n**Où ça mène**\n- Aux concours d'entrée des grandes écoles : écoles d'ingénieurs, écoles normales supérieures, écoles vétérinaires, militaires et de commerce [[esr-cpge-46496-21]].\n\n**Côté chiffres**\n- 138 PCSI proposées dans Parcoursup (session 2025).\n- Taux d'accès — part des candidats qui ont reçu une proposition, session 2025 — parmi les 20 plus accessibles : de 64 % à 88 %.\n- Par exemple : Lycée Bellevue, Fort-de-France [[psup:11784]] 88 % ; Lycée Robespierre, Arras [[psup:7327]] 79 % ; Lycée Pierre de La Ramée, Saint-Quentin [[psup:2058]] 64 %.\n- Ça varie fort d'un lycée à l'autre.\n\nTu me dis ta ville ou ta zone, et je te liste les PCSI autour avec leurs taux d'accès ?",
+     "reponse_rendue": "La PCSI est une classe préparatoire aux grandes écoles (CPGE) : 2 ans dans un lycée, admission sur dossier via Parcoursup, pour préparer les concours d'entrée des grandes écoles, d'ingénieurs notamment (Ministère de l'Enseignement supérieur).\n\n**Comment on y entre**\n- La sélection se fait sur dossier par le lycée, via Parcoursup : une commission examine et classe les candidatures selon des critères affichés sur la fiche de la formation (Parcoursup).\n- Elle regarde tes résultats et la cohérence de ton parcours avec la formation visée ; la voie est ouverte aux bacs généraux et technologiques (Ministère de l'Enseignement supérieur).\n- Le calendrier de la session 2027 n'est pas encore publié : les dates d'inscription et de vœux seront sur parcoursup.gouv.fr (Clairière).\n\n**C'est quoi, concrètement**\n- Une formation pluridisciplinaire approfondie, à programme national, implantée dans un lycée (Ministère de l'Enseignement supérieur).\n- Je n'ai pas le détail des matières ni le choix entre PC et PSI en 2e année dans mes sources vérifiées : regarde la fiche Parcoursup des lycées qui t'intéressent.\n\n**Où ça mène**\n- Aux concours d'entrée des grandes écoles : écoles d'ingénieurs, écoles normales supérieures, écoles vétérinaires, militaires et de commerce (Ministère de l'Enseignement supérieur).\n\n**Côté chiffres**\n- 138 PCSI proposées dans Parcoursup (session 2025).\n- Taux d'accès — part des candidats qui ont reçu une proposition, session 2025 — parmi les 20 plus accessibles : de 64 % à 88 %.\n- Par exemple : Lycée Bellevue, Fort-de-France 88 % ; Lycée Robespierre, Arras 79 % ; Lycée Pierre de La Ramée, Saint-Quentin 64 %.\n- Ça varie fort d'un lycée à l'autre.\n\nTu me dis ta ville ou ta zone, et je te liste les PCSI autour avec leurs taux d'accès ?\n\nSources :\n- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)\n- Parcoursup : « Comment les formations examinent les candidatures ? | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357 (relevé le 2026-09-27)\n- Clairière : « Repères et renvois » (relu le 2026-10-13)",
+     "sources_front": [
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:2058",
+       "nom": "psup:2058",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:11784",
+       "nom": "psup:11784",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:19594",
+       "nom": "psup:19594",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:7327",
+       "nom": "psup:7327",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "procedure",
+       "id": "esr-cpge-46496",
+       "nom": "Ministère de l'Enseignement supérieur",
+       "titre": "Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr",
+       "provenance": "https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496"
+      },
+      {
+       "source": "procedure",
+       "id": "psup-examen-candidatures",
+       "nom": "Parcoursup",
+       "titre": "Comment les formations examinent les candidatures ? | Parcoursup",
+       "provenance": "https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357"
+      },
+      {
+       "source": "procedure",
+       "id": "clairiere-reperes",
+       "nom": "Clairière",
+       "titre": "Repères et renvois"
+      }
+     ],
+     "sources_metiers": [],
+     "f06_declenche": [],
+     "citations": [
+      "esr-cpge-46496-21",
+      "psup-examen-candidatures-04",
+      "esr-cpge-46496-21",
+      "clairiere-reperes-01",
+      "esr-cpge-46496-21",
+      "esr-cpge-46496-21"
+     ],
+     "verification_finale": {},
+     "source_onisep_ajoutee": null
+    }
+   ]
+  }
+ ],
+ "plafond_facture_usd": 1.5,
+ "plafond_passe_usd": null,
+ "deja_facture_usd": 0.8008,
+ "cout_total_usd": 0.173881,
+ "cout_total_facture_usd": 0.086144,
+ "arret": null,
+ "fin": "2026-10-28T00:27:52Z"
+}
