@@ -154,8 +154,11 @@ def test_beaune_fraction_collective_ecrite_a_la_main_est_un_chiffre_libre():
 
 
 def test_fourchette_generalisee_ecrite_a_la_main_est_un_chiffre_libre():
-    t = "Les formations publiques coûtent entre 175 et 178 € par an."
-    assert ch.controler(t, VALEURS, None, IDS, PAR_ID)["chiffres_libres"]
+    # cas réel V-SAN-20.0 (v2r) : un frais de scolarité de fiche (Onisep), pas le barème national
+    vals = VALEURS + [V(BEAUNE, "cout.scolarite_annuel_eur", 175, "eur", "Frais de scolarité par an",
+                        source="onisep_ideo_actions_es")]
+    t = "Les formations paramédicales publiques coûtent entre 0 et 175 € par an."
+    assert ch.controler(t, vals, None, IDS, PAR_ID)["chiffres_libres"]
 
 
 def test_sabotage_chiffre_libre_laisse_fait_rougir(monkeypatch):
@@ -371,3 +374,11 @@ def test_trames_avec_valeur_dans_la_phrase():
     assert "proposition à 44 % des candidats" in r["reponse"] and "[[" not in r["reponse"]
     assert r["trace"]["designees"] == [SC] and r["trace"]["garantie_adosses"]
     assert forme.verification(r["trace"], r["reponse"])["chiffres_verifies"] == 1
+
+
+def test_bareme_national_des_droits_et_cvec_reste_libre():
+    """Risque de Matteo 13723, mesure du 28/10 : « 178 € de droits + 105 € de CVEC » dit en général est juste et n'est
+    pas un chiffre d'une formation (sources nationales) ; un frais d'école reste un chiffre de formation."""
+    assert ch.controler("Dans le public : 178 € de droits et 105 € de CVEC par an.", VALEURS, None, IDS,
+                        PAR_ID)["chiffres_libres"] == []
+    assert ch.controler("Aix : 175 € de droits.", VALEURS, None, IDS, PAR_ID)["chiffres_libres"]

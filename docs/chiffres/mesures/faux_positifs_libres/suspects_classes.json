@@ -1,0 +1,25 @@
+{
+ "chiffres": {
+  "fourchette_ou_ensemble": 9,
+  "fiche_hors_reponse": 91,
+  "definition": 1
+ },
+ "lignes": {
+  "fourchette_ou_ensemble": 6,
+  "fiche_hors_reponse": 50,
+  "definition": 1
+ },
+ "a_relire": {
+  "fourchette_ou_ensemble": [
+   "- C'est encore plus serré qu'ailleurs : parmi les centres d'orthophonie en France (j'en ai trouvé 22 et regardé 20), les taux d'accès vont de 4 % à 16 %.",
+   "- J'en trouve 245 dans mes sources (session 2025), répartis dans toute la France, dans des lycées et des CFA, avec des promotions de 3 à 40 places.",
+   "- La demande monte d'ailleurs : 319 candidats en 2023, 432 en 2025, et le taux d'accès est passé de 95 % à 81 %.",
+   "Il n'existe pas de salaire national de la MIAGE dans mes sources : InserSup le publie université par université, et pour les 16 universités qui le publient, il va de 2 370 € à 2 900 € net par mois.",
+   "Il n'existe pas de salaire national du MIAGE dans mes sources : les salaires sont publiés université par université. Parmi les 39 masters MIAGE trouvés, j'en ai regardé 17 : leurs salaires vont de 2 370 € à 2 900 € net par mois.",
+   "J'en ai trouvé 11 dans un rayon de 100 km ; le taux le plus haut est à Angoulême (72 %) mais c'est à 90 km."
+  ],
+  "definition": [
+   "- C'est une médiane : la moitié des diplômés en emploi salarié gagne plus, l'autre moins."
+  ]
+ }
+}

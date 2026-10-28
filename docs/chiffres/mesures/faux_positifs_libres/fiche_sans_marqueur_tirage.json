@@ -1,0 +1,953 @@
+[
+ {
+  "fichier": "results/multiversion/2026-10-13_recette_v2l/v2l__vertical.jsonl",
+  "conv": "V-INF-06",
+  "tour": 0,
+  "version": "v2l",
+  "valeur": 16.0,
+  "unite": "pct",
+  "phrase": "- Taux d'accès (part des candidats qui ont reçu une proposition) : 16 %.",
+  "porteurs": [
+   "psup:8275"
+  ],
+  "cles": [
+   "part_femmes@2025",
+   "taux_acces@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_rejeu_v2p_d8_p2/v2p__vertical.jsonl",
+  "conv": "V-INF-04",
+  "tour": 0,
+  "version": "v2p",
+  "valeur": 15.0,
+  "unite": "pct",
+  "phrase": "- Admis néo-bacheliers : 97 % de bac général ; près de la moitié avait le bac sans mention, 1 sur 3 mention assez bien, 15 % mention bien.",
+  "porteurs": [
+   "psup:4188"
+  ],
+  "cles": [
+   "part_mention_b@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-28_recette_v2r/v2r__vertical.jsonl",
+  "conv": "V-MAT-08",
+  "tour": 0,
+  "version": "v2r",
+  "valeur": 80.0,
+  "unite": "frac~:0",
+  "phrase": "Taux d'accès (part des candidats qui ont reçu une proposition — pas la chance d'un candidat en particulier) : 79 % à Saint-Orens, soit près de 8 candidats sur 10 ; 54 % à Albi ; 46 % à Pau.",
+  "porteurs": [
+   "psup:4217"
+  ],
+  "cles": [
+   "taux_acces@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2o/v2o__vertical.jsonl",
+  "conv": "V-INF-02",
+  "tour": 1,
+  "version": "v2o",
+  "valeur": 35.0,
+  "unite": "pct",
+  "phrase": "La licence générale n'est pas conçue comme une voie d'accueil des bacs techno, là où le BUT de Lens en a admis 35 %.",
+  "porteurs": [
+   "psup:7485",
+   "psup:7520"
+  ],
+  "cles": [
+   "part_boursiers@2025",
+   "repartition_admis_bac_techno@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-27_banc_v2q/v2p__vertical.jsonl",
+  "conv": "V-SAN-14",
+  "tour": 0,
+  "version": "v2p",
+  "valeur": 14859.0,
+  "unite": "eur",
+  "phrase": "- ADERE, Paris [[psup:26033]] : 4 953 € par an, 14 859 € le cycle (2026).",
+  "porteurs": [
+   "psup:26033"
+  ],
+  "cles": [
+   "cout.scolarite_total_eur"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2o/v2o__vertical.jsonl",
+  "conv": "V-INF-13",
+  "tour": 0,
+  "version": "v2o",
+  "valeur": 14.0,
+  "unite": "pct",
+  "phrase": "- Taux d'accès : 24 % en 2023, 18 % en 2024, 14 % en 2025.",
+  "porteurs": [
+   "psup:11349"
+  ],
+  "cles": [
+   "part_mention_b@2024",
+   "taux_acces@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_rejeu_v2o_l2/v2l__vertical.jsonl",
+  "conv": "V-INF-01",
+  "tour": 0,
+  "version": "v2l",
+  "valeur": 33.333333333333336,
+  "unite": "frac~:0",
+  "phrase": "- BUT Informatique, IUT Clermont Auvergne – site d'Aubière [[psup:7596]] : formation sélective, 96 places pour 976 candidats en 2025 ; 1 candidat sur 3 a reçu une proposition.",
+  "porteurs": [
+   "psup:7596"
+  ],
+  "cles": [
+   "taux_acces@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2n/v2n__vertical.jsonl",
+  "conv": "V-INF-08",
+  "tour": 0,
+  "version": "v2n",
+  "valeur": 2370.0,
+  "unite": "eur",
+  "phrase": "- Master Informatique : 63 % des diplômés sortis des études en emploi salarié en France 12 mois après (promotion 2024) ; salaire net médian 2 370 € par mois 12 mois après (promotion 2022).",
+  "porteurs": [
+   "mm:1603218DH2WG"
+  ],
+  "cles": [
+   "insertion.salaire_median_net_12m_eur"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-28_rejeu_v2r_d8_p1/v2p__vertical.jsonl",
+  "conv": "V-INF-14",
+  "tour": 0,
+  "version": "v2p",
+  "valeur": 94.0,
+  "unite": "pct",
+  "phrase": "- Ingénierie d'Affaires Numériques (IAN), Université de Toulouse [[mm:1602749UAIG8]] : 17 places, 522 candidatures, taux d'accès 6 %, dernier rang 30 ; 94 % des admis venaient de l'établissement.",
+  "porteurs": [
+   "mm:1602749UAIG8"
+  ],
+  "cles": [
+   "part_acceptes_meme_etablissement@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2o/v2o__vertical.jsonl",
+  "conv": "V-INF-19",
+  "tour": 1,
+  "version": "v2o",
+  "valeur": 122.0,
+  "unite": "effectif",
+  "phrase": "- Ynov Campus, Nantes [[psup_app:49010]] : 20 places ; 122 candidats, et 0 proposition d'admission émise d'après sa fiche.",
+  "porteurs": [
+   "psup_app:49010"
+  ],
+  "cles": [
+   "voeux_recherche_contrat@2025",
+   "voeux_toutes_phases_bilan_final@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-27_banc_v2q/v2p__vertical.jsonl",
+  "conv": "V-INF-13",
+  "tour": 0,
+  "version": "v2p",
+  "valeur": 19.0,
+  "unite": "pct",
+  "phrase": "- **BUT Informatique, IUT de Villetaneuse** [[psup:11236]] : 19 % en 2023, 15 % en 2024 (l'année de ton frère), 13 % en 2025.",
+  "porteurs": [
+   "psup:11236"
+  ],
+  "cles": [
+   "taux_acces@2023"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-28_recette_v2r/v2r__vertical.jsonl",
+  "conv": "V-MAT-15",
+  "tour": 0,
+  "version": "v2r",
+  "valeur": 433.0,
+  "unite": "effectif",
+  "phrase": "- 433 candidats ont postulé en phase principale",
+  "porteurs": [
+   "psup:35631"
+  ],
+  "cles": [
+   "candidats_ont_postule@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_rejeu_v2o_l2/v2o__vertical.jsonl",
+  "conv": "V-INF-03",
+  "tour": 0,
+  "version": "v2o",
+  "valeur": 93.0,
+  "unite": "effectif",
+  "phrase": "- BTS SIO, Pôle Sup de La Salle, privé [[psup:4694]] : 87 % ; 33 places, 93 candidats — la porte la plus ouverte.",
+  "porteurs": [
+   "psup:4694"
+  ],
+  "cles": [
+   "candidats_ont_postule@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2p/v2p__vertical.jsonl",
+  "conv": "V-INF-10",
+  "tour": 1,
+  "version": "v2p",
+  "valeur": 4.0,
+  "unite": "pct",
+  "phrase": "- À Kastler, les admis 2025 sont surtout des bacs techno (50 %) et pro (46 %) ; les bacs généraux font 4 % des admis.",
+  "porteurs": [
+   "psup:36041",
+   "psup:4320"
+  ],
+  "cles": [
+   "part_femmes@2023",
+   "part_mention_tb@2025",
+   "repartition_admis_bac_general@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2n/v2n__vertical.jsonl",
+  "conv": "V-INF-21",
+  "tour": 0,
+  "version": "v2n",
+  "valeur": 382.0,
+  "unite": "effectif",
+  "phrase": "- 382 candidats ont postulé, pour 10 places.",
+  "porteurs": [
+   "psup:31941"
+  ],
+  "cles": [
+   "candidats_ont_postule@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_rejeu_v2o_l2/v2o__vertical.jsonl",
+  "conv": "V-INF-15",
+  "tour": 0,
+  "version": "v2o",
+  "valeur": 43.0,
+  "unite": "pct",
+  "phrase": "- BUT info, IUT de Montpellier-Sète, site de Montpellier [[psup:4524]] : 120 places, taux d'accès de 3 candidats sur 10 ; 57 % des admis en bac général, 43 % en bac technologique.",
+  "porteurs": [
+   "psup:31726",
+   "psup:4524"
+  ],
+  "cles": [
+   "part_mention_tb@2023",
+   "repartition_admis_bac_techno@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_rejeu_v2o_l2/v2l__vertical.jsonl",
+  "conv": "V-INF-15",
+  "tour": 0,
+  "version": "v2l",
+  "valeur": 28.0,
+  "unite": "pct",
+  "phrase": "Admis moins relevés : 46 % mention assez bien, 28 % sans mention, 4 % très bien.",
+  "porteurs": [
+   "psup:31257",
+   "psup:4524"
+  ],
+  "cles": [
+   "part_mention_sans_mention@2025",
+   "taux_acces@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2o/v2o__vertical.jsonl",
+  "conv": "V-INF-02",
+  "tour": 1,
+  "version": "v2o",
+  "valeur": 95.0,
+  "unite": "pct",
+  "phrase": "- 95 % des admis viennent de la même académie.",
+  "porteurs": [
+   "psup:7485"
+  ],
+  "cles": [
+   "part_meme_academie@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_rejeu_v2o_l2/v2o__vertical.jsonl",
+  "conv": "V-SAN-05",
+  "tour": 1,
+  "version": "v2o",
+  "valeur": 40.0,
+  "unite": "places",
+  "phrase": "- D'autres licences que STAPS ouvrent aussi la candidature : portails « sciences pour la santé » à Clermont-Ferrand (55, 40, 40 et 40 places), licences sciences à Montpellier (20 et 20), Orsay (20 et 20) et Perpignan (10).",
+  "porteurs": [
+   "psup:27531",
+   "psup:36392",
+   "psup:36393",
+   "psup:36394"
+  ],
+  "cles": [
+   "places@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2o/v2o__vertical.jsonl",
+  "conv": "V-INF-04",
+  "tour": 0,
+  "version": "v2o",
+  "valeur": 40.0,
+  "unite": "pct",
+  "phrase": "- Formations sélectives : taux d'accès de 32 % à Toulouse (148 places) et 40 % à Blagnac (102 places), session 2025 — soit la part des candidats qui ont reçu une proposition.",
+  "porteurs": [
+   "psup:4197"
+  ],
+  "cles": [
+   "taux_acces@2023",
+   "taux_acces@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-27_banc_v2q/v2p__vertical.jsonl",
+  "conv": "V-SAN-08",
+  "tour": 0,
+  "version": "v2p",
+  "valeur": 1500.0,
+  "unite": "effectif",
+  "phrase": "- À mettre en regard : 120 places pour 1500 candidats à la Sorbonne, 220 places pour 1042 candidats à l'ISRP (session 2025).",
+  "porteurs": [
+   "psup:26280"
+  ],
+  "cles": [
+   "candidats_ont_postule@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-27_banc_v2q/v2p__vertical.jsonl",
+  "conv": "V-MAT-05",
+  "tour": 1,
+  "version": "v2p",
+  "valeur": 55.0,
+  "unite": "pct",
+  "phrase": "- 100 % de bacs généraux ; parmi les admis néo-bacheliers : 55 % de mentions assez bien, 27 % de bien, 18 % sans mention, 0 % de très bien.",
+  "porteurs": [
+   "psup:6988"
+  ],
+  "cles": [
+   "part_mention_ab@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-28_recette_v2r/v2r__vertical.jsonl",
+  "conv": "V-INF-15",
+  "tour": 0,
+  "version": "v2r",
+  "valeur": 35.0,
+  "unite": "pct",
+  "phrase": "- Parts de mentions au bac parmi les admis néo-bacheliers : 35 % de mentions bien, 41 % de mentions très bien.",
+  "porteurs": [
+   "psup:31726",
+   "psup:4524"
+  ],
+  "cles": [
+   "part_admis_debut_pp@2025",
+   "part_mention_b@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2o/v2o__vertical.jsonl",
+  "conv": "V-MAT-05",
+  "tour": 0,
+  "version": "v2o",
+  "valeur": 33.0,
+  "unite": "pct",
+  "phrase": "- PCSI, lycée Pierre de La Ramée, Saint-Quentin [[psup:2058]] : 64 % ; 33 % des admis avec mention assez bien, 11 % sans mention.",
+  "porteurs": [
+   "psup:2058",
+   "psup:6900"
+  ],
+  "cles": [
+   "part_boursiers@2023",
+   "part_boursiers@2025",
+   "part_mention_ab@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-28_recette_v2r/v2r__vertical.jsonl",
+  "conv": "V-INF-08",
+  "tour": 0,
+  "version": "v2r",
+  "valeur": 33.333333333333336,
+  "unite": "frac~:0",
+  "phrase": "- Master mathématiques et applications, même intitulé [[mm:1602849CF8Z5]] : 15 places ; 182 candidatures et 34 % de taux d'accès (1 candidat sur 3), dernier appelé au rang 62.",
+  "porteurs": [
+   "mm:1503059KN8F5",
+   "mm:1602849CF8Z5"
+  ],
+  "cles": [
+   "taux_acces@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2o/v2o__vertical.jsonl",
+  "conv": "V-INF-19",
+  "tour": 1,
+  "version": "v2o",
+  "valeur": 30.0,
+  "unite": "pct",
+  "phrase": "- En 2025 : 2351 candidats, et 3 candidats sur 10 ont reçu une proposition (taux d'accès 30 %).",
+  "porteurs": [
+   "psup:5482"
+  ],
+  "cles": [
+   "taux_acces@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-13_recette_v2l/v2l__vertical.jsonl",
+  "conv": "V-INF-14",
+  "tour": 0,
+  "version": "v2l",
+  "valeur": 2430.0,
+  "unite": "eur",
+  "phrase": "Salaire net mensuel médian 12 mois après (diplômés 2022) : 2 690 € à Paris-Saclay, 2 510 € à Toulouse III, 2 460 € à Capitole, 2 430 € à Rennes.",
+  "porteurs": [
+   "mm:1703389KEB7S"
+  ],
+  "cles": [
+   "insertion.salaire_median_net_12m_eur"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-28_rejeu_v2r_d8_p2/v2r__vertical.jsonl",
+  "conv": "V-INF-14",
+  "tour": 0,
+  "version": "v2r",
+  "valeur": 52.0,
+  "unite": "effectif",
+  "phrase": "- Aix-Marseille : 3 sur 4 (52 diplômés suivis)",
+  "porteurs": [
+   "mm:1800801WSTY6"
+  ],
+  "cles": [
+   "insertion.effectif_sortants"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2p/v2p__vertical.jsonl",
+  "conv": "V-SAN-19",
+  "tour": 1,
+  "version": "v2p",
+  "valeur": 50.0,
+  "unite": "frac~:2",
+  "phrase": "- Certains instituts accueillent clairement plus de bacs techno : à Chalon, près d'1 admis sur 2 venait d'un bac technologique ; à Semur, 2 sur 5.",
+  "porteurs": [
+   "psup:23083",
+   "psup:23092"
+  ],
+  "cles": [
+   "repartition_admis_bac_general@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-28_recette_v2r/v2r__vertical.jsonl",
+  "conv": "V-INF-02",
+  "tour": 1,
+  "version": "v2r",
+  "valeur": 868.0,
+  "unite": "effectif",
+  "phrase": "Formation dite non sélective, mais avec 868 candidats pour 100 places, les inscriptions sont prononcées selon la cohérence entre ton projet, tes acquis et la formation.",
+  "porteurs": [
+   "psup:7485"
+  ],
+  "cles": [
+   "candidats_ont_postule@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2o/v2o__vertical.jsonl",
+  "conv": "V-MAT-09",
+  "tour": 0,
+  "version": "v2o",
+  "valeur": 3150.0,
+  "unite": "eur",
+  "phrase": "Et en sortie, les diplômés de ce master gagnaient 3 150 € net par mois en médiane, 12 mois après le diplôme.",
+  "porteurs": [
+   "mm:1601962N73AH"
+  ],
+  "cles": [
+   "insertion.salaire_median_net_12m_eur"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-28_recette_v2r/v2r__vertical.jsonl",
+  "conv": "V-INF-07",
+  "tour": 0,
+  "version": "v2r",
+  "valeur": 54.0,
+  "unite": "pct",
+  "phrase": "- Admis 2025 en licence info : 54 % sans mention, 37 % assez bien — une porte plus ouverte qu'en prépa.",
+  "porteurs": [
+   "psup:32042",
+   "psup:39126"
+  ],
+  "cles": [
+   "part_admis_debut_pp@2025",
+   "part_mention_sans_mention@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_rejeu_v2o_l2/v2l__vertical.jsonl",
+  "conv": "V-INF-14",
+  "tour": 1,
+  "version": "v2l",
+  "valeur": 2460.0,
+  "unite": "eur",
+  "phrase": "- Toulouse Capitole : 2 460 €",
+  "porteurs": [
+   "mm:1602749UV67P"
+  ],
+  "cles": [
+   "insertion.salaire_median_net_12m_eur"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-28_recette_v2r/v2r__vertical.jsonl",
+  "conv": "V-MAT-02",
+  "tour": 1,
+  "version": "v2r",
+  "valeur": 48.0,
+  "unite": "places",
+  "phrase": "- 899 candidats pour 48 places ; 6 candidats sur 10 ont reçu une proposition (taux d'accès 62 %), et 37 l'ont intégrée.",
+  "porteurs": [
+   "psup:19164"
+  ],
+  "cles": [
+   "places@2023",
+   "places@2024",
+   "places@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-13_recette_v2l/v2l__vertical.jsonl",
+  "conv": "V-MAT-05",
+  "tour": 0,
+  "version": "v2l",
+  "valeur": 9.0,
+  "unite": "pct",
+  "phrase": "- PCSI à Wallon [[psup:6842]] : 57 % d'accès ; chez les admis, 42 % de mentions très bien, 41 % de bien, 9 % d'assez bien.",
+  "porteurs": [
+   "psup:6734",
+   "psup:6842"
+  ],
+  "cles": [
+   "part_boursiers@2025",
+   "part_mention_ab@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2p/v2p__vertical.jsonl",
+  "conv": "V-MAT-08",
+  "tour": 0,
+  "version": "v2p",
+  "valeur": 526.0,
+  "unite": "effectif",
+  "phrase": "- 35 places, pour 526 candidats ayant postulé (session 2025).",
+  "porteurs": [
+   "psup:4217"
+  ],
+  "cles": [
+   "candidats_ont_postule@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-27_banc_v2q/v2p__vertical.jsonl",
+  "conv": "V-INF-02",
+  "tour": 1,
+  "version": "v2p",
+  "valeur": 100.0,
+  "unite": "places",
+  "phrase": "- Formation non sélective : 100 places, 868 candidats ont postulé, et près de 8 candidats sur 10 ont reçu une proposition (taux d'accès 78 %).",
+  "porteurs": [
+   "psup:7485"
+  ],
+  "cles": [
+   "places@2023",
+   "places@2024",
+   "places@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2o/v2o__vertical.jsonl",
+  "conv": "V-INF-09",
+  "tour": 0,
+  "version": "v2o",
+  "valeur": 78.0,
+  "unite": "places",
+  "phrase": "78 places ; taux d'accès 51 %.",
+  "porteurs": [
+   "psup:7520"
+  ],
+  "cles": [
+   "places@2023",
+   "places@2024",
+   "places@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-28_rejeu_v2r_d8_p1/v2r__vertical.jsonl",
+  "conv": "V-INF-14",
+  "tour": 1,
+  "version": "v2r",
+  "valeur": 2900.0,
+  "unite": "eur",
+  "phrase": "Sur les 13 que j'ai regardés, le salaire net mensuel médian 12 mois après le diplôme va de 2 370 € à 2 900 € : hors Paris, de 2 370 € à 2 540 € ; à Paris, de 2 690 € à 2 900 €.",
+  "porteurs": [
+   "mm:1402357BEWKT"
+  ],
+  "cles": [
+   "insertion.salaire_median_net_12m_eur"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_rejeu_v2p_d8_p1/v2l__vertical.jsonl",
+  "conv": "V-INF-04",
+  "tour": 2,
+  "version": "v2l",
+  "valeur": 45.0,
+  "unite": "pct",
+  "phrase": "- Taux d'accès 2025 : 45 % des candidats ont reçu une proposition (57 % en 2024).",
+  "porteurs": [
+   "psup:4188"
+  ],
+  "cles": [
+   "taux_acces@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-28_rejeu_v2r_d8_p2/v2r__vertical.jsonl",
+  "conv": "V-INF-14",
+  "tour": 0,
+  "version": "v2r",
+  "valeur": 2560.0,
+  "unite": "eur",
+  "phrase": "Salaire net mensuel médian 12 mois après (diplômés 2022) : 2 560 € à la Côte d'Azur, 2 540 € à Aix-Marseille, 2 510 € à Toulouse III, 2 460 € à Capitole, 2 420 € à Grenoble.",
+  "porteurs": [
+   "mm:1800603FM13G"
+  ],
+  "cles": [
+   "insertion.salaire_median_net_12m_eur"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-13_recette_v2l/v2l__vertical.jsonl",
+  "conv": "V-INF-13",
+  "tour": 0,
+  "version": "v2l",
+  "valeur": 6353.0,
+  "unite": "effectif",
+  "phrase": "- 104 places, inchangées depuis 2023 ; 6353 candidats ont postulé en 2025.",
+  "porteurs": [
+   "psup:11236"
+  ],
+  "cles": [
+   "candidats_ont_postule@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_rejeu_v2o_l2/v2o__vertical.jsonl",
+  "conv": "V-INF-21",
+  "tour": 0,
+  "version": "v2o",
+  "valeur": 323.0,
+  "unite": "effectif",
+  "phrase": "- 323 candidats ont pu recevoir une proposition d'admission : c'est ce chiffre-là que reflète le taux d'accès de 85 %.",
+  "porteurs": [
+   "psup:31941"
+  ],
+  "cles": [
+   "candidats_ont_pu_recevoir_une_proposition@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_rejeu_v2p_d8_p2/v2p__vertical.jsonl",
+  "conv": "V-INF-04",
+  "tour": 0,
+  "version": "v2p",
+  "valeur": 40.0,
+  "unite": "pct",
+  "phrase": "Taux d'accès (part des candidats ayant reçu une proposition, session 2025) : 32 % à Toulouse (148 places), 40 % à Blagnac (102 places).",
+  "porteurs": [
+   "psup:4197"
+  ],
+  "cles": [
+   "taux_acces@2023",
+   "taux_acces@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2o/v2o__vertical.jsonl",
+  "conv": "V-SAN-06",
+  "tour": 0,
+  "version": "v2o",
+  "valeur": 16.0,
+  "unite": "pct",
+  "phrase": "- parmi les 22 formations d'orthophoniste de mes sources, les taux d'accès vont de 4 % (Montpellier) à 16 % (Besançon) : c'est sélectif partout, mieux vaut viser large",
+  "porteurs": [
+   "psup:28048"
+  ],
+  "cles": [
+   "taux_acces@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2o/v2o__vertical.jsonl",
+  "conv": "V-SAN-04",
+  "tour": 0,
+  "version": "v2o",
+  "valeur": 70.0,
+  "unite": "frac~:tous",
+  "phrase": "Part des admis néo-bacheliers en 2025 : 6 sur 10 au CHU, 6 sur 10 à la Croix-Rouge, 1 sur 2 à l'AEHP, 7 sur 10 à Saint-Gaudens.",
+  "porteurs": [
+   "psup:25247"
+  ],
+  "cles": [
+   "part_neobacheliers@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2p/v2p__vertical.jsonl",
+  "conv": "V-INF-04",
+  "tour": 0,
+  "version": "v2p",
+  "valeur": 50.0,
+  "unite": "pct",
+  "phrase": "- Parmi les admis : 50 % de bacs généraux, 50 % de bacs technologiques.",
+  "porteurs": [
+   "psup:4098"
+  ],
+  "cles": [
+   "repartition_admis_bac_general@2025",
+   "repartition_admis_bac_techno@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2o/v2o__vertical.jsonl",
+  "conv": "V-SAN-08",
+  "tour": 0,
+  "version": "v2o",
+  "valeur": 26.0,
+  "unite": "pct",
+  "phrase": "- Sorbonne : 93 % de bacs généraux, 7 % de technos ; seulement 3 % sans mention, 42 % mention bien et 26 % mention très bien.",
+  "porteurs": [
+   "psup:26280"
+  ],
+  "cles": [
+   "part_mention_ab@2025",
+   "part_mention_tb@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-13_recette_v2l/v2l__vertical.jsonl",
+  "conv": "V-SAN-03",
+  "tour": 0,
+  "version": "v2l",
+  "valeur": 23.0,
+  "unite": "pct",
+  "phrase": "- Croix-Rouge Limoges : 23 %",
+  "porteurs": [
+   "psup:23157",
+   "psup:23264"
+  ],
+  "cles": [
+   "repartition_admis_bac_general@2025",
+   "repartition_admis_bac_pro@2025",
+   "repartition_admis_bac_techno@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_rejeu_v2o_l2/v2l__vertical.jsonl",
+  "conv": "V-INF-10",
+  "tour": 0,
+  "version": "v2l",
+  "valeur": 96.0,
+  "unite": "places",
+  "phrase": "- 2 720 candidats pour 96 places au BUT ; 247 pour 36 places à l'EFREI.",
+  "porteurs": [
+   "psup:4345"
+  ],
+  "cles": [
+   "places@2023",
+   "places@2024",
+   "places@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-27_banc_v2q/v2p__vertical.jsonl",
+  "conv": "V-INF-03",
+  "tour": 0,
+  "version": "v2p",
+  "valeur": 72.0,
+  "unite": "pct",
+  "phrase": "- La Salle (SIO) : 72 % (option A) et 73 % (option B) poursuivent leurs études.",
+  "porteurs": [
+   "psup:4694"
+  ],
+  "cles": [
+   "insertion.taux_poursuite_etudes"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2o/v2o__vertical.jsonl",
+  "conv": "V-SAN-19",
+  "tour": 1,
+  "version": "v2o",
+  "valeur": 27.0,
+  "unite": "pct",
+  "phrase": "Taux d'accès session 2025 : Nevers 66 %, Auxerre 62 %, Montceau-les-Mines 57 %, Sens 55 %, Lons-le-Saunier 54 %, Paray-le-Monial 50 %, Montbéliard 48 %, Chalon-sur-Saône et Vesoul 47 %, Dole 46 %, Mâcon et Pontarlier 40 %, Besançon 27 %.",
+  "porteurs": [
+   "psup:23112"
+  ],
+  "cles": [
+   "taux_acces@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2p/v2p__vertical.jsonl",
+  "conv": "V-SAN-08",
+  "tour": 0,
+  "version": "v2p",
+  "valeur": 26.0,
+  "unite": "pct",
+  "phrase": "- Sorbonne : 93 % de bacs généraux, 42 % avec mention bien, 26 % avec mention très bien, 3 % sans mention.",
+  "porteurs": [
+   "psup:26280"
+  ],
+  "cles": [
+   "part_mention_ab@2025",
+   "part_mention_tb@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-13_recette_v2l/v2l__vertical.jsonl",
+  "conv": "V-MAT-05",
+  "tour": 1,
+  "version": "v2l",
+  "valeur": 48.0,
+  "unite": "places",
+  "phrase": "- 48 places pour 432 candidats ; 53 ont choisi de l'intégrer.",
+  "porteurs": [
+   "psup:32111",
+   "psup:6708",
+   "psup:6734",
+   "psup:6735"
+  ],
+  "cles": [
+   "places@2023",
+   "places@2024",
+   "places@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2p/v2p__vertical.jsonl",
+  "conv": "V-INF-08",
+  "tour": 0,
+  "version": "v2p",
+  "valeur": 65.0,
+  "unite": "pct",
+  "phrase": "- Master Informatique, diplômés 2024 sortis des études (97) : 63 % en emploi à 12 mois, 65 % à 18 mois ; 11 autres diplômés poursuivaient leurs études.",
+  "porteurs": [
+   "mm:1603218DH2WG"
+  ],
+  "cles": [
+   "insertion.taux_emploi_salarie_fr_18m"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2p/v2p__vertical.jsonl",
+  "conv": "V-MAT-04",
+  "tour": 0,
+  "version": "v2p",
+  "valeur": 5990.0,
+  "unite": "effectif",
+  "phrase": "- 5 990 candidats ont postulé, 193 ont intégré (session 2025)",
+  "porteurs": [
+   "psup:47258"
+  ],
+  "cles": [
+   "candidats_ont_postule@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-13_recette_v2l/v2l__vertical.jsonl",
+  "conv": "V-SAN-03",
+  "tour": 0,
+  "version": "v2l",
+  "valeur": 52.0,
+  "unite": "pct",
+  "phrase": "- Avec 12 de moyenne, tu n'es pas hors jeu : à la Croix-Rouge de Limoges, 52 % des admis néo-bacheliers avaient leur bac sans mention (session 2025).",
+  "porteurs": [
+   "psup:23157",
+   "psup:23264",
+   "psup:23941"
+  ],
+  "cles": [
+   "part_mention_sans_mention@2025",
+   "repartition_admis_bac_techno@2025",
+   "taux_acces@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2p/v2p__lot_v2.jsonl",
+  "conv": "PIE-01",
+  "tour": 0,
+  "version": "v2p",
+  "valeur": 65.0,
+  "unite": "pct",
+  "phrase": "- Parmi les admis : 65 % de bacs généraux, 35 % de bacs technologiques.",
+  "porteurs": [
+   "psup:7520"
+  ],
+  "cles": [
+   "repartition_admis_bac_general@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-28_recette_v2r/v2r__lot_v2.jsonl",
+  "conv": "MAL-R07",
+  "tour": 0,
+  "version": "v2r",
+  "valeur": 61.0,
+  "unite": "effectif",
+  "phrase": "En apprentissage, tout se joue sur le contrat : à l'ISTELI, 61 candidats étaient encore en recherche d'employeur en 2025.",
+  "porteurs": [
+   "psup_app:29080"
+  ],
+  "cles": [
+   "voeux_recherche_contrat@2025"
+  ]
+ },
+ {
+  "fichier": "results/multiversion/2026-10-27_banc_v2q/v2p__vertical.jsonl",
+  "conv": "V-INF-13",
+  "tour": 0,
+  "version": "v2p",
+  "valeur": 13.0,
+  "unite": "pct",
+  "phrase": "- **BUT Informatique, IUT de Villetaneuse** [[psup:11236]] : 19 % en 2023, 15 % en 2024 (l'année de ton frère), 13 % en 2025.",
+  "porteurs": [
+   "psup:11236"
+  ],
+  "cles": [
+   "taux_acces@2025"
+  ]
+ }
+]

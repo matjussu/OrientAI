@@ -12,13 +12,13 @@
 | `src/v2/pipeline.py` | `self.chiffres` lié au prompt (`prompt in PROMPTS_CHIFFRES`) ; dérivés ajoutés à la lecture (`_completer`, boucle et lecture d'office) ; `_controler` masque les jetons pour les autres contrôles ; message de réécriture ; retrait par phrase dans `_nettoyer` ; **rendu au début de `_fin`, avant toute vérification finale, sources, cartes et trames** |
 | `src/v2/designation.py` | `MARQUEUR` lit aussi l'identifiant d'un jeton (lecture d'office du brouillon) ; un texte sans « \| » se lit comme avant |
 | `src/v2/prompt.py`, `Dockerfile`, `.dockerignore` | prompt v9 déclaré et copié dans l'image (`test_image_prompts` vert) ; **sha hors de `VALIDES` tant que Matteo ne l'a pas validé** |
-| `docs/cerveau/v2/v9_depuis_v8.py` → `prompt_conseiller_v9.txt` | v8 à l'octet, 3 remplacements (l. 7-8, l. 22, section « Désigner une formation et ses chiffres ») ; sha256 **`fc7ca7d75157`** (après l'ajout de la forme dans la phrase), 1 275 octets de plus que la v8 |
+| `docs/cerveau/v2/v9_depuis_v8.py` → `prompt_conseiller_v9.txt` | v8 à l'octet, 3 remplacements (l. 7-8, l. 22, section « Désigner une formation et ses chiffres ») ; sha256 **`cf2db0d6adbe`** (après la forme dans la phrase et la mesure des faux positifs : barème national, comptes, calculs), 1 275 octets de plus que la v8 |
 
 Ni `src/v2/outils.py` ni `src/api/v2.py`. Le mécanisme ne joue qu'avec le prompt v9 ; avec la v8, le pipeline est
 inchangé (`test_prompt_v8_inchange_sans_rendu`).
 
 **`src_v2_sha` change** (relevé sur l'arbre de travail : d015356b8340) : sur cette branche, la v2r refuse de démarrer,
-comme pour tout lot qui touche `src/v2`. Après l'ajout de la forme dans la phrase : 2e0987f6f459. L'empreinte se relève sur `git archive` à la déclaration de la v2s (Claudette
+comme pour tout lot qui touche `src/v2`. Après l'ajout de la forme dans la phrase : 2e0987f6f459 ; après la correction du barème national : b3e5b3e690ca. L'empreinte se relève sur `git archive` à la déclaration de la v2s (Claudette
 1, sur le signal de Jarvis).
 
 ## 1 bis. Forme de valeur dans la phrase et nom court (exigence de Matteo 13716, relayée par Jarvis le 28/10)
@@ -44,6 +44,11 @@ comme pour tout lot qui touche `src/v2`. Après l'ajout de la forme dans la phra
   médiane 98 → 82 caractères, 90e centile 150 → 146. Gain modeste : la vraie réponse à la lourdeur est la forme dans la
   phrase, où le modèle écrit le nom lui-même.
 
+## 1 ter. Faux positifs du contrôle « aucun chiffre libre » (risque de Matteo 13723)
+
+Mesure à part : `MESURE-faux-positifs-libres.md`. Sur 8 461 phrases servies d'octobre, après correction du barème
+national (droits, CVEC : 119 phrases relevées à tort avant), 3 à 5 phrases justes relevées à tort (0,04 à 0,06 %).
+
 ## 2. Les trois points de Jarvis
 
 - **Le flux.** Le texte servi part en une trame `token` après la fin du tour (`src/api/v2.py`, `flux`). Le flux
@@ -67,7 +72,7 @@ comme pour tout lot qui touche `src/v2`. Après l'ajout de la forme dans la phra
 
 ## 3. Tests
 
-`tests/test_chiffres_designes.py` : **40 verts** (31, puis 9 pour la forme dans la phrase et le nom court). Ils couvrent :
+`tests/test_chiffres_designes.py` : **41 verts** (31, puis 9 pour la forme dans la phrase et le nom court, puis 1 pour le barème national). Ils couvrent :
 - le rendu, l'année, les arrondis, la fourchette ;
 - les jetons invalides ;
 - les 4 erreurs des bancs ;

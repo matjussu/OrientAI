@@ -448,9 +448,20 @@ def masquer(texte: str) -> str:
     return PLAGE.sub(" ", VALEUR.sub(marqueur, JETON.sub(marqueur, texte or "")))
 
 
+# Montants nationaux par nature, portés dans la base par chaque fiche publique : barème des droits d'inscription et
+# CVEC. Les citer en général (« 178 € de droits + 105 € de CVEC ») n'est pas un chiffre d'une formation. Mesure du 28/10
+# (`docs/chiffres/mesures/faux_positifs_libres/`, risque de Matteo 13723) : c'est la seule classe de phrases justes que
+# le contrôle relevait sans qu'un jeton puisse les écrire naturellement ; sources relevées sur les traces d'octobre
+# (cout.droits_inscription_eur : tableau_droits_2026_2027 823 fois, service_public_f36520 87 ; cout.cvec_eur :
+# service_public_f36520 801).
+SOURCES_NATIONALES = ("tableau_droits_2026_2027", "service_public_f36520")
+
+
 def _de_formation(p: dict, valeurs_par_cle: dict) -> bool:
     v = valeurs_par_cle.get((p["id"], p["cle"]))
     portee = (v or {}).get("portee")
+    if p.get("source_id") in SOURCES_NATIONALES:
+        return False
     return (p["id"] or "").split(":")[0] in ESPACES_FORMATION and portee in ("formation", None)
 
 

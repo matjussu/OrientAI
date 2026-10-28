@@ -1,0 +1,1163 @@
+{
+ "compteurs": {
+  "chiffres_adosses_formation": 4843,
+  "porteur_designe_dans_la_reponse": 4625,
+  "suspects": 101,
+  "porteur_nomme_par_son_lieu": 117
+ },
+ "suspects": [
+  {
+   "version": "v2l",
+   "conv": "MAL-03",
+   "tour": 0,
+   "valeur": 40.0,
+   "unite": "places",
+   "cles": [
+    "places@2025"
+   ],
+   "ligne": "- J'en trouve 245 dans mes sources (session 2025), répartis dans toute la France, dans des lycées et des CFA, avec des promotions de 3 à 40 places."
+  },
+  {
+   "version": "v2l",
+   "conv": "V-INF-02",
+   "tour": 1,
+   "valeur": 2.0,
+   "unite": "pct",
+   "cles": [
+    "part_acces_pro@2025",
+    "part_femmes@2025",
+    "part_mention_tb@2024"
+   ],
+   "ligne": "Non, je ne peux pas confirmer ce qu'on t'a dit : je n'ai pas de chiffres vérifiés sur la réussite des bacs techno en licence. Mais les chiffres d'Artois montrent autre chose de concret : cette licence admet très peu de bacs techno — 2 % des admis en 2025."
+  },
+  {
+   "version": "v2l",
+   "conv": "V-INF-02",
+   "tour": 1,
+   "valeur": 47.0,
+   "unite": "pct",
+   "cles": [
+    "part_mention_sans_mention@2025"
+   ],
+   "ligne": "- Niveau des admis néo-bacheliers : 47 % sans mention, 29 % avec assez bien. Le niveau n'est pas élitiste, mais le profil est quasi exclusivement général."
+  },
+  {
+   "version": "v2l",
+   "conv": "V-INF-02",
+   "tour": 1,
+   "valeur": 29.0,
+   "unite": "pct",
+   "cles": [
+    "part_boursiers@2023",
+    "part_mention_ab@2025"
+   ],
+   "ligne": "- Niveau des admis néo-bacheliers : 47 % sans mention, 29 % avec assez bien. Le niveau n'est pas élitiste, mais le profil est quasi exclusivement général."
+  },
+  {
+   "version": "v2l",
+   "conv": "V-INF-04",
+   "tour": 2,
+   "valeur": 45.0,
+   "unite": "pct",
+   "cles": [
+    "taux_acces@2025"
+   ],
+   "ligne": "- À Paul Sabatier, 45 % des candidats ont reçu une proposition (session 2025) : ce plan B est réaliste à obtenir, pas théorique."
+  },
+  {
+   "version": "v2l",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 23.0,
+   "unite": "pct",
+   "cles": [
+    "taux_acces@2025"
+   ],
+   "ligne": "La double licence est une formation sélective qui mène aux deux licences ; le portail est l'entrée commune aux maths et à l'info, avec le choix de la mention ensuite. Elles sont à peu près aussi difficiles d'accès l'une que l'autre (23 % et 21 % de taux d'accès en 2025), mais la double licence recru"
+  },
+  {
+   "version": "v2l",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 21.0,
+   "unite": "pct",
+   "cles": [
+    "part_admis_debut_pp@2025",
+    "taux_acces@2025"
+   ],
+   "ligne": "La double licence est une formation sélective qui mène aux deux licences ; le portail est l'entrée commune aux maths et à l'info, avec le choix de la mention ensuite. Elles sont à peu près aussi difficiles d'accès l'une que l'autre (23 % et 21 % de taux d'accès en 2025), mais la double licence recru"
+  },
+  {
+   "version": "v2l",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 57.0,
+   "unite": "places",
+   "cles": [
+    "places@2025"
+   ],
+   "ligne": "- Sélective : 57 places pour 3 390 candidats en 2025."
+  },
+  {
+   "version": "v2l",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 3390.0,
+   "unite": "effectif",
+   "cles": [
+    "candidats_ont_postule@2025"
+   ],
+   "ligne": "- Sélective : 57 places pour 3 390 candidats en 2025."
+  },
+  {
+   "version": "v2l",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 200.0,
+   "unite": "places",
+   "cles": [
+    "places@2025"
+   ],
+   "ligne": "- Non sélectif : 200 places pour 5 990 candidats ; quand les candidatures dépassent les places, l'université inscrit au regard de la cohérence entre ton projet, tes acquis et la formation."
+  },
+  {
+   "version": "v2l",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 5990.0,
+   "unite": "effectif",
+   "cles": [
+    "candidats_ont_postule@2025"
+   ],
+   "ligne": "- Non sélectif : 200 places pour 5 990 candidats ; quand les candidatures dépassent les places, l'université inscrit au regard de la cohérence entre ton projet, tes acquis et la formation."
+  },
+  {
+   "version": "v2l",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 23.0,
+   "unite": "pct",
+   "cles": [
+    "taux_acces@2025"
+   ],
+   "ligne": "- Taux d'accès, part des candidats qui ont reçu une proposition (session 2025) : 23 % pour la double licence, 21 % pour le portail — quasi ex æquo."
+  },
+  {
+   "version": "v2l",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 21.0,
+   "unite": "pct",
+   "cles": [
+    "part_admis_debut_pp@2025",
+    "taux_acces@2025"
+   ],
+   "ligne": "- Taux d'accès, part des candidats qui ont reçu une proposition (session 2025) : 23 % pour la double licence, 21 % pour le portail — quasi ex æquo."
+  },
+  {
+   "version": "v2l",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 38.0,
+   "unite": "pct",
+   "cles": [
+    "part_mention_tb@2025"
+   ],
+   "ligne": "- Mais la double licence recrute plus haut : parmi ses admis néo-bacheliers, 38 % avaient mention très bien et 2 % pas de mention ; au portail, 11 % et 19 %."
+  },
+  {
+   "version": "v2l",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 2.0,
+   "unite": "pct",
+   "cles": [
+    "part_mention_sans_mention@2025"
+   ],
+   "ligne": "- Mais la double licence recrute plus haut : parmi ses admis néo-bacheliers, 38 % avaient mention très bien et 2 % pas de mention ; au portail, 11 % et 19 %."
+  },
+  {
+   "version": "v2l",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 11.0,
+   "unite": "pct",
+   "cles": [
+    "part_mention_tb@2025"
+   ],
+   "ligne": "- Mais la double licence recrute plus haut : parmi ses admis néo-bacheliers, 38 % avaient mention très bien et 2 % pas de mention ; au portail, 11 % et 19 %."
+  },
+  {
+   "version": "v2l",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 19.0,
+   "unite": "pct",
+   "cles": [
+    "part_mention_sans_mention@2025"
+   ],
+   "ligne": "- Mais la double licence recrute plus haut : parmi ses admis néo-bacheliers, 38 % avaient mention très bien et 2 % pas de mention ; au portail, 11 % et 19 %."
+  },
+  {
+   "version": "v2l",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 85.0,
+   "unite": "pct",
+   "cles": [
+    "part_neobacheliers@2025"
+   ],
+   "ligne": "- Elle prend aussi ses admis plus souvent directement du bac : 85 % de néo-bacheliers, contre 57 % au portail."
+  },
+  {
+   "version": "v2l",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 57.0,
+   "unite": "pct",
+   "cles": [
+    "part_neobacheliers@2025"
+   ],
+   "ligne": "- Elle prend aussi ses admis plus souvent directement du bac : 85 % de néo-bacheliers, contre 57 % au portail."
+  },
+  {
+   "version": "v2n",
+   "conv": "V-INF-19",
+   "tour": 1,
+   "valeur": 20.0,
+   "unite": "places",
+   "cles": [
+    "places@2025"
+   ],
+   "ligne": "- BTS Services informatiques aux organisations (SIO) : Ynov Campus (20 places), CFA Saint-Félix La Salle (16), Diderot Education (20), Pigier à Saint-Herblain (25), Carcouët (2), Fab'Academy UIMM à Bouguenais (16)."
+  },
+  {
+   "version": "v2n",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 57.0,
+   "unite": "places",
+   "cles": [
+    "places@2025"
+   ],
+   "ligne": "- Formation sélective : 57 places pour 3390 candidats (session 2025)"
+  },
+  {
+   "version": "v2n",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 3390.0,
+   "unite": "effectif",
+   "cles": [
+    "candidats_ont_postule@2025"
+   ],
+   "ligne": "- Formation sélective : 57 places pour 3390 candidats (session 2025)"
+  },
+  {
+   "version": "v2n",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 23.0,
+   "unite": "pct",
+   "cles": [
+    "taux_acces@2025"
+   ],
+   "ligne": "- Taux d'accès (part des candidats ayant reçu une proposition) : 23 %, soit environ 1 candidat sur 4"
+  },
+  {
+   "version": "v2n",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 25.0,
+   "unite": "frac~:0",
+   "cles": [
+    "taux_acces@2025"
+   ],
+   "ligne": "- Taux d'accès (part des candidats ayant reçu une proposition) : 23 %, soit environ 1 candidat sur 4"
+  },
+  {
+   "version": "v2n",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 38.0,
+   "unite": "pct",
+   "cles": [
+    "part_mention_tb@2025"
+   ],
+   "ligne": "- Parmi les admis : 38 % en mention très bien, 6 % en très bien avec félicitations, 46 % en mention bien, 2 % sans mention ; tous venaient de bac général"
+  },
+  {
+   "version": "v2n",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 6.0,
+   "unite": "pct",
+   "cles": [
+    "part_mention_tbf@2025"
+   ],
+   "ligne": "- Parmi les admis : 38 % en mention très bien, 6 % en très bien avec félicitations, 46 % en mention bien, 2 % sans mention ; tous venaient de bac général"
+  },
+  {
+   "version": "v2n",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 46.0,
+   "unite": "pct",
+   "cles": [
+    "part_mention_b@2025"
+   ],
+   "ligne": "- Parmi les admis : 38 % en mention très bien, 6 % en très bien avec félicitations, 46 % en mention bien, 2 % sans mention ; tous venaient de bac général"
+  },
+  {
+   "version": "v2n",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 2.0,
+   "unite": "pct",
+   "cles": [
+    "part_mention_sans_mention@2025"
+   ],
+   "ligne": "- Parmi les admis : 38 % en mention très bien, 6 % en très bien avec félicitations, 46 % en mention bien, 2 % sans mention ; tous venaient de bac général"
+  },
+  {
+   "version": "v2n",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 200.0,
+   "unite": "places",
+   "cles": [
+    "places@2025"
+   ],
+   "ligne": "- Non sélectif sur le principe, mais avec 5990 candidats pour 200 places, l'université choisit au regard de la cohérence entre ton projet, tes acquis et la formation"
+  },
+  {
+   "version": "v2n",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 5990.0,
+   "unite": "effectif",
+   "cles": [
+    "candidats_ont_postule@2025"
+   ],
+   "ligne": "- Non sélectif sur le principe, mais avec 5990 candidats pour 200 places, l'université choisit au regard de la cohérence entre ton projet, tes acquis et la formation"
+  },
+  {
+   "version": "v2n",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 21.0,
+   "unite": "pct",
+   "cles": [
+    "part_admis_debut_pp@2025",
+    "taux_acces@2025"
+   ],
+   "ligne": "- Taux d'accès : 21 %, soit environ 1 candidat sur 5"
+  },
+  {
+   "version": "v2n",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 20.0,
+   "unite": "frac~:0",
+   "cles": [
+    "taux_acces@2025"
+   ],
+   "ligne": "- Taux d'accès : 21 %, soit environ 1 candidat sur 5"
+  },
+  {
+   "version": "v2n",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 11.0,
+   "unite": "pct",
+   "cles": [
+    "part_mention_tb@2025"
+   ],
+   "ligne": "- Parmi les admis : 11 % en mention très bien, 39 % en bien, 32 % en assez bien, 19 % sans mention"
+  },
+  {
+   "version": "v2n",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 39.0,
+   "unite": "pct",
+   "cles": [
+    "part_mention_b@2025"
+   ],
+   "ligne": "- Parmi les admis : 11 % en mention très bien, 39 % en bien, 32 % en assez bien, 19 % sans mention"
+  },
+  {
+   "version": "v2n",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 32.0,
+   "unite": "pct",
+   "cles": [
+    "part_boursiers@2025",
+    "part_mention_ab@2025"
+   ],
+   "ligne": "- Parmi les admis : 11 % en mention très bien, 39 % en bien, 32 % en assez bien, 19 % sans mention"
+  },
+  {
+   "version": "v2n",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 19.0,
+   "unite": "pct",
+   "cles": [
+    "part_mention_sans_mention@2025"
+   ],
+   "ligne": "- Parmi les admis : 11 % en mention très bien, 39 % en bien, 32 % en assez bien, 19 % sans mention"
+  },
+  {
+   "version": "v2n",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 23.0,
+   "unite": "pct",
+   "cles": [
+    "taux_acces@2025"
+   ],
+   "ligne": "- Sur le taux d'accès, quasi-égalité : 23 % contre 21 %."
+  },
+  {
+   "version": "v2n",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 21.0,
+   "unite": "pct",
+   "cles": [
+    "part_admis_debut_pp@2025",
+    "taux_acces@2025"
+   ],
+   "ligne": "- Sur le taux d'accès, quasi-égalité : 23 % contre 21 %."
+  },
+  {
+   "version": "v2n",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 38.0,
+   "unite": "pct",
+   "cles": [
+    "part_mention_tb@2025"
+   ],
+   "ligne": "- En pratique, la double licence attend le dossier le plus solide : 38 % de ses admis avaient mention très bien au bac (6 % avec félicitations en plus), contre 11 % au portail. C'est la plus exigeante, surtout en maths."
+  },
+  {
+   "version": "v2n",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 6.0,
+   "unite": "pct",
+   "cles": [
+    "part_mention_tbf@2025"
+   ],
+   "ligne": "- En pratique, la double licence attend le dossier le plus solide : 38 % de ses admis avaient mention très bien au bac (6 % avec félicitations en plus), contre 11 % au portail. C'est la plus exigeante, surtout en maths."
+  },
+  {
+   "version": "v2n",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 11.0,
+   "unite": "pct",
+   "cles": [
+    "part_mention_tb@2025"
+   ],
+   "ligne": "- En pratique, la double licence attend le dossier le plus solide : 38 % de ses admis avaient mention très bien au bac (6 % avec félicitations en plus), contre 11 % au portail. C'est la plus exigeante, surtout en maths."
+  },
+  {
+   "version": "v2n",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 20.0,
+   "unite": "frac~:2",
+   "cles": [
+    "part_admis_debut_pp@2025",
+    "part_femmes@2025",
+    "part_mention_sans_mention@2025"
+   ],
+   "ligne": "- Le portail recrute des profils plus variés (1 admis sur 5 sans mention) : avec 16 de moyenne, c'est la plus accessible des deux."
+  },
+  {
+   "version": "v2o",
+   "conv": "V-INF-02",
+   "tour": 1,
+   "valeur": 47.0,
+   "unite": "pct",
+   "cles": [
+    "part_mention_sans_mention@2025"
+   ],
+   "ligne": "- La mention n'y filtre presque pas : 47 % des admis n'en avaient aucune."
+  },
+  {
+   "version": "v2o",
+   "conv": "V-INF-02",
+   "tour": 1,
+   "valeur": 95.0,
+   "unite": "pct",
+   "cles": [
+    "part_meme_academie@2025"
+   ],
+   "ligne": "- 95 % des admis viennent de la même académie."
+  },
+  {
+   "version": "v2o",
+   "conv": "V-MAT-04",
+   "tour": 0,
+   "valeur": 50.0,
+   "unite": "frac~:tous",
+   "cles": [
+    "taux_acces@2025"
+   ],
+   "ligne": "- Portail : 39 % bien, 11 % très bien, 19 % sans mention — 1 sur 2 avec bien ou mieux. 57 % des admis sont néo-bacheliers."
+  },
+  {
+   "version": "v2o",
+   "conv": "V-MAT-05",
+   "tour": 1,
+   "valeur": 50.0,
+   "unite": "frac~:tous",
+   "cles": [
+    "part_mention_ab@2025",
+    "part_mention_b@2023",
+    "part_mention_tb@2024"
+   ],
+   "ligne": "- Parmi les admis néo-bacheliers : 55 % mention assez bien (plus d'1 sur 2), 27 % mention bien, 18 % sans mention, 0 % mention très bien. Avec 12 de moyenne, tu es pile dans le cœur de ce profil."
+  },
+  {
+   "version": "v2p",
+   "conv": "V-INF-04",
+   "tour": 2,
+   "valeur": 29.0,
+   "unite": "pct",
+   "cles": [
+    "taux_acces@2025"
+   ],
+   "ligne": "- Avec 16 en maths, il est bien armé pour une L1 réussie ; la double licence Maths-Info de l'UT3, plus sélective (taux d'accès 29 %), prépare encore mieux aux masters demandés si son dossier le permet."
+  },
+  {
+   "version": "v2p",
+   "conv": "V-INF-14",
+   "tour": 1,
+   "valeur": 2370.0,
+   "unite": "eur",
+   "cles": [
+    "insertion.salaire_median_net_12m_eur"
+   ],
+   "ligne": "Il n'existe pas de salaire national de la MIAGE dans mes sources : InserSup le publie université par université, et pour les 16 universités qui le publient, il va de 2 370 € à 2 900 € net par mois."
+  },
+  {
+   "version": "v2p",
+   "conv": "V-INF-14",
+   "tour": 1,
+   "valeur": 2900.0,
+   "unite": "eur",
+   "cles": [
+    "insertion.salaire_median_net_12m_eur"
+   ],
+   "ligne": "Il n'existe pas de salaire national de la MIAGE dans mes sources : InserSup le publie université par université, et pour les 16 universités qui le publient, il va de 2 370 € à 2 900 € net par mois."
+  },
+  {
+   "version": "v2p",
+   "conv": "V-INF-14",
+   "tour": 1,
+   "valeur": 2690.0,
+   "unite": "eur",
+   "cles": [
+    "insertion.salaire_median_net_12m_eur"
+   ],
+   "ligne": "- Paris-Saclay : 2 690 €"
+  },
+  {
+   "version": "v2p",
+   "conv": "V-INF-14",
+   "tour": 1,
+   "valeur": 2560.0,
+   "unite": "eur",
+   "cles": [
+    "insertion.salaire_median_net_12m_eur"
+   ],
+   "ligne": "- Côte d'Azur : 2 560 €"
+  },
+  {
+   "version": "v2p",
+   "conv": "V-INF-14",
+   "tour": 1,
+   "valeur": 2540.0,
+   "unite": "eur",
+   "cles": [
+    "insertion.salaire_median_net_12m_eur"
+   ],
+   "ligne": "- Aix-Marseille : 2 540 €"
+  },
+  {
+   "version": "v2p",
+   "conv": "V-INF-14",
+   "tour": 1,
+   "valeur": 2450.0,
+   "unite": "eur",
+   "cles": [
+    "insertion.salaire_median_net_12m_eur"
+   ],
+   "ligne": "- Bordeaux : 2 450 €"
+  },
+  {
+   "version": "v2p",
+   "conv": "V-INF-14",
+   "tour": 1,
+   "valeur": 2370.0,
+   "unite": "eur",
+   "cles": [
+    "insertion.salaire_median_net_12m_eur"
+   ],
+   "ligne": "- Lille : 2 370 €"
+  },
+  {
+   "version": "v2p",
+   "conv": "V-INF-14",
+   "tour": 1,
+   "valeur": 50.0,
+   "unite": "frac~:1",
+   "cles": [
+    "insertion.taux_emploi_salarie_fr_12m",
+    "insertion.taux_emploi_salarie_fr_18m",
+    "insertion.taux_emploi_salarie_fr_6m"
+   ],
+   "ligne": "- C'est une médiane : la moitié des diplômés en emploi salarié gagne plus, l'autre moins."
+  },
+  {
+   "version": "v2p",
+   "conv": "V-MAT-05",
+   "tour": 1,
+   "valeur": 10.0,
+   "unite": "pct",
+   "cles": [
+    "part_boursiers@2023",
+    "part_boursiers@2025",
+    "taux_acces@2025"
+   ],
+   "ligne": "- Une prépa privée à 3 950 € le cycle attire moins de candidats qu'un Faidherbe (10 % d'accès) : moins de pression, taux plus haut. Ce n'est pas un signal de mauvaise qualité en soi."
+  },
+  {
+   "version": "v2p",
+   "conv": "V-MAT-05",
+   "tour": 1,
+   "valeur": 50.0,
+   "unite": "frac~:tous",
+   "cles": [
+    "part_mention_ab@2025",
+    "part_mention_b@2025",
+    "taux_acces@2024"
+   ],
+   "ligne": "- Profils des admis en 2025 : plus d'1 sur 2 avec mention assez bien, 1 sur 4 avec mention bien, près d'1 sur 5 sans mention, aucun avec mention très bien. Avec 12 de moyenne, tu es pile dans le profil recruté."
+  },
+  {
+   "version": "v2p",
+   "conv": "V-SAN-06",
+   "tour": 0,
+   "valeur": 16.0,
+   "unite": "pct",
+   "cles": [
+    "taux_acces@2025"
+   ],
+   "ligne": "- C'est encore plus serré qu'ailleurs : parmi les centres d'orthophonie en France (j'en ai trouvé 22 et regardé 20), les taux d'accès vont de 4 % à 16 %."
+  },
+  {
+   "version": "v2l",
+   "conv": "V-INF-14",
+   "tour": 1,
+   "valeur": 2370.0,
+   "unite": "eur",
+   "cles": [
+    "insertion.salaire_median_net_12m_eur"
+   ],
+   "ligne": "Il n'existe pas de salaire national du MIAGE dans mes sources : les salaires sont publiés université par université. Parmi les 39 masters MIAGE trouvés, j'en ai regardé 17 : leurs salaires vont de 2 370 € à 2 900 € net par mois."
+  },
+  {
+   "version": "v2l",
+   "conv": "V-INF-14",
+   "tour": 1,
+   "valeur": 2900.0,
+   "unite": "eur",
+   "cles": [
+    "insertion.salaire_median_net_12m_eur"
+   ],
+   "ligne": "Il n'existe pas de salaire national du MIAGE dans mes sources : les salaires sont publiés université par université. Parmi les 39 masters MIAGE trouvés, j'en ai regardé 17 : leurs salaires vont de 2 370 € à 2 900 € net par mois."
+  },
+  {
+   "version": "v2l",
+   "conv": "V-INF-14",
+   "tour": 1,
+   "valeur": 2690.0,
+   "unite": "eur",
+   "cles": [
+    "insertion.salaire_median_net_12m_eur"
+   ],
+   "ligne": "- Paris-Saclay : 2 690 €"
+  },
+  {
+   "version": "v2l",
+   "conv": "V-INF-14",
+   "tour": 1,
+   "valeur": 2450.0,
+   "unite": "eur",
+   "cles": [
+    "insertion.salaire_median_net_12m_eur"
+   ],
+   "ligne": "- Bordeaux : 2 450 €"
+  },
+  {
+   "version": "v2l",
+   "conv": "V-INF-14",
+   "tour": 1,
+   "valeur": 2420.0,
+   "unite": "eur",
+   "cles": [
+    "insertion.salaire_median_net_12m_eur"
+   ],
+   "ligne": "- Grenoble Alpes : 2 420 €"
+  },
+  {
+   "version": "v2l",
+   "conv": "V-INF-14",
+   "tour": 1,
+   "valeur": 2370.0,
+   "unite": "eur",
+   "cles": [
+    "insertion.salaire_median_net_12m_eur"
+   ],
+   "ligne": "- Lille : 2 370 €"
+  },
+  {
+   "version": "v2l",
+   "conv": "V-INF-04",
+   "tour": 2,
+   "valeur": 45.0,
+   "unite": "pct",
+   "cles": [
+    "taux_acces@2025"
+   ],
+   "ligne": "- Taux d'accès 2025 : 45 % des candidats ont reçu une proposition (57 % en 2024). 294 places, 3054 candidats."
+  },
+  {
+   "version": "v2l",
+   "conv": "V-INF-04",
+   "tour": 2,
+   "valeur": 57.0,
+   "unite": "pct",
+   "cles": [
+    "taux_acces@2024"
+   ],
+   "ligne": "- Taux d'accès 2025 : 45 % des candidats ont reçu une proposition (57 % en 2024). 294 places, 3054 candidats."
+  },
+  {
+   "version": "v2l",
+   "conv": "V-INF-04",
+   "tour": 2,
+   "valeur": 294.0,
+   "unite": "places",
+   "cles": [
+    "places@2023",
+    "places@2024",
+    "places@2025"
+   ],
+   "ligne": "- Taux d'accès 2025 : 45 % des candidats ont reçu une proposition (57 % en 2024). 294 places, 3054 candidats."
+  },
+  {
+   "version": "v2l",
+   "conv": "V-INF-04",
+   "tour": 2,
+   "valeur": 3054.0,
+   "unite": "effectif",
+   "cles": [
+    "candidats_ont_postule@2025"
+   ],
+   "ligne": "- Taux d'accès 2025 : 45 % des candidats ont reçu une proposition (57 % en 2024). 294 places, 3054 candidats."
+  },
+  {
+   "version": "v2l",
+   "conv": "V-INF-04",
+   "tour": 2,
+   "valeur": 49.0,
+   "unite": "pct",
+   "cles": [
+    "part_mention_sans_mention@2025"
+   ],
+   "ligne": "- Le profil des admis est varié — 49 % des admis néo-bacheliers avaient le bac sans mention — et 68 % venaient de la même académie : votre fils y est, c'est un repère, pas une garantie."
+  },
+  {
+   "version": "v2l",
+   "conv": "V-INF-04",
+   "tour": 2,
+   "valeur": 68.0,
+   "unite": "pct",
+   "cles": [
+    "part_meme_academie@2025"
+   ],
+   "ligne": "- Le profil des admis est varié — 49 % des admis néo-bacheliers avaient le bac sans mention — et 68 % venaient de la même académie : votre fils y est, c'est un repère, pas une garantie."
+  },
+  {
+   "version": "v2l",
+   "conv": "V-INF-21",
+   "tour": 0,
+   "valeur": 215.0,
+   "unite": "places",
+   "cles": [
+    "places@2023",
+    "places@2024",
+    "places@2025"
+   ],
+   "ligne": "Tu veux que je compare avec le portail IMA sans accès santé, qui propose 215 places ?"
+  },
+  {
+   "version": "v2p",
+   "conv": "V-INF-04",
+   "tour": 2,
+   "valeur": 45.0,
+   "unite": "pct",
+   "cles": [
+    "taux_acces@2025"
+   ],
+   "ligne": "- La licence demande de l'autonomie dès la L1 : l'entrée y est moins disputée qu'au BUT (45 % de taux d'accès à Sabatier, contre 32 à 40 % pour les BUT toulousains), le tri se fait dans le cursus."
+  },
+  {
+   "version": "v2p",
+   "conv": "V-INF-04",
+   "tour": 2,
+   "valeur": 40.0,
+   "unite": "pct",
+   "cles": [
+    "taux_acces@2023",
+    "taux_acces@2025"
+   ],
+   "ligne": "- La licence demande de l'autonomie dès la L1 : l'entrée y est moins disputée qu'au BUT (45 % de taux d'accès à Sabatier, contre 32 à 40 % pour les BUT toulousains), le tri se fait dans le cursus."
+  },
+  {
+   "version": "v2p",
+   "conv": "V-INF-04",
+   "tour": 0,
+   "valeur": 45.0,
+   "unite": "pct",
+   "cles": [
+    "taux_acces@2025"
+   ],
+   "ligne": "- 16 en maths situe un bon niveau pour candidater à toutes trois, sans rien garantir : sur les formations que j'ai pu lire, 32 à 45 % des candidats ont reçu une proposition en 2025."
+  },
+  {
+   "version": "v2p",
+   "conv": "V-INF-04",
+   "tour": 2,
+   "valeur": 45.0,
+   "unite": "pct",
+   "cles": [
+    "taux_acces@2025"
+   ],
+   "ligne": "- À Sabatier, 45 % des candidats ont reçu une proposition en 2025 — la plus ouverte des formations que j'ai pu lire."
+  },
+  {
+   "version": "v2p",
+   "conv": "V-INF-10",
+   "tour": 1,
+   "valeur": 47.0,
+   "unite": "pct",
+   "cles": [
+    "part_mention_b@2023",
+    "repartition_admis_bac_general@2025"
+   ],
+   "ligne": "Pour toi, bac général maths + SI : tu serais minoritaire dans ces BTS publics, très majoritairement techno et pro — pas rédhibitoire, mais le BUT info, où 47 % des admis sont bacs généraux, colle plus à ton profil. Les deux restent des vœux compatibles sur Parcoursup."
+  },
+  {
+   "version": "v2p",
+   "conv": "V-MAT-09",
+   "tour": 0,
+   "valeur": 18.0,
+   "unite": "pct",
+   "cles": [
+    "taux_acces@2025"
+   ],
+   "ligne": "- Le taux d'accès de 18 % est la part des candidats qui ont reçu une proposition — ce n'est pas ta chance à toi, qui dépend de ton dossier."
+  },
+  {
+   "version": "v2r",
+   "conv": "V-INF-02",
+   "tour": 1,
+   "valeur": 100.0,
+   "unite": "places",
+   "cles": [
+    "places@2023",
+    "places@2024",
+    "places@2025"
+   ],
+   "ligne": "- 100 places, pour 868 candidats ayant postulé. Formation dite non sélective, mais avec 868 candidats pour 100 places, les inscriptions sont prononcées selon la cohérence entre ton projet, tes acquis et la formation."
+  },
+  {
+   "version": "v2r",
+   "conv": "V-INF-02",
+   "tour": 1,
+   "valeur": 100.0,
+   "unite": "places",
+   "cles": [
+    "places@2023",
+    "places@2024",
+    "places@2025"
+   ],
+   "ligne": "- 100 places, pour 868 candidats ayant postulé. Formation dite non sélective, mais avec 868 candidats pour 100 places, les inscriptions sont prononcées selon la cohérence entre ton projet, tes acquis et la formation."
+  },
+  {
+   "version": "v2r",
+   "conv": "V-INF-02",
+   "tour": 1,
+   "valeur": 868.0,
+   "unite": "effectif",
+   "cles": [
+    "candidats_ont_postule@2025"
+   ],
+   "ligne": "- 100 places, pour 868 candidats ayant postulé. Formation dite non sélective, mais avec 868 candidats pour 100 places, les inscriptions sont prononcées selon la cohérence entre ton projet, tes acquis et la formation."
+  },
+  {
+   "version": "v2r",
+   "conv": "V-INF-02",
+   "tour": 1,
+   "valeur": 868.0,
+   "unite": "effectif",
+   "cles": [
+    "candidats_ont_postule@2025"
+   ],
+   "ligne": "- 100 places, pour 868 candidats ayant postulé. Formation dite non sélective, mais avec 868 candidats pour 100 places, les inscriptions sont prononcées selon la cohérence entre ton projet, tes acquis et la formation."
+  },
+  {
+   "version": "v2r",
+   "conv": "V-INF-02",
+   "tour": 1,
+   "valeur": 98.0,
+   "unite": "pct",
+   "cles": [
+    "repartition_admis_bac_general@2025"
+   ],
+   "ligne": "- Répartition des admis : 98 % bac général, 2 % bac techno, 0 % bac pro. Parmi les candidats en position de recevoir une proposition, 8 % étaient en techno."
+  },
+  {
+   "version": "v2r",
+   "conv": "V-INF-02",
+   "tour": 1,
+   "valeur": 2.0,
+   "unite": "pct",
+   "cles": [
+    "part_mention_tb@2024",
+    "repartition_admis_bac_techno@2025"
+   ],
+   "ligne": "- Répartition des admis : 98 % bac général, 2 % bac techno, 0 % bac pro. Parmi les candidats en position de recevoir une proposition, 8 % étaient en techno."
+  },
+  {
+   "version": "v2r",
+   "conv": "V-INF-02",
+   "tour": 1,
+   "valeur": 0.0,
+   "unite": "pct",
+   "cles": [
+    "part_acces_pro@2025",
+    "part_mention_tbf@2025",
+    "repartition_admis_autres@2025"
+   ],
+   "ligne": "- Répartition des admis : 98 % bac général, 2 % bac techno, 0 % bac pro. Parmi les candidats en position de recevoir une proposition, 8 % étaient en techno."
+  },
+  {
+   "version": "v2r",
+   "conv": "V-INF-02",
+   "tour": 1,
+   "valeur": 8.0,
+   "unite": "pct",
+   "cles": [
+    "part_acces_techno@2025",
+    "part_femmes@2025"
+   ],
+   "ligne": "- Répartition des admis : 98 % bac général, 2 % bac techno, 0 % bac pro. Parmi les candidats en position de recevoir une proposition, 8 % étaient en techno."
+  },
+  {
+   "version": "v2r",
+   "conv": "V-INF-02",
+   "tour": 1,
+   "valeur": 47.0,
+   "unite": "pct",
+   "cles": [
+    "part_mention_sans_mention@2025"
+   ],
+   "ligne": "- Niveau des admis : 47 % sans mention, 29 % mention assez bien — pas un public élitiste, mais un public quasi exclusivement généraliste."
+  },
+  {
+   "version": "v2r",
+   "conv": "V-INF-02",
+   "tour": 1,
+   "valeur": 29.0,
+   "unite": "pct",
+   "cles": [
+    "part_mention_ab@2025"
+   ],
+   "ligne": "- Niveau des admis : 47 % sans mention, 29 % mention assez bien — pas un public élitiste, mais un public quasi exclusivement généraliste."
+  },
+  {
+   "version": "v2r",
+   "conv": "V-INF-02",
+   "tour": 1,
+   "valeur": 95.0,
+   "unite": "pct",
+   "cles": [
+    "part_meme_academie@2025"
+   ],
+   "ligne": "- 95 % des admis venaient de la même académie."
+  },
+  {
+   "version": "v2r",
+   "conv": "V-INF-05",
+   "tour": 1,
+   "valeur": 26500.0,
+   "unite": "eur",
+   "cles": [
+    "cout.scolarite_total_eur"
+   ],
+   "ligne": "Sur 5 ans, la fac se paie en droits publiés : 178 € par an en licence, 255 € par an en master, plus 105 € de CVEC chaque année ; côté écoles privées, seules les 3 premières années ont un prix publié — 30 260 € à l'EPITA, 26 500 € à l'Efrei — et je n'ai rien pour leurs années 4 et 5."
+  },
+  {
+   "version": "v2r",
+   "conv": "V-MAT-05",
+   "tour": 1,
+   "valeur": 3950.0,
+   "unite": "eur",
+   "cles": [
+    "cout.scolarite_total_eur"
+   ],
+   "ligne": "- C'est un privé payant : « Frais de scolarité du cycle » 3 950 € pour tout le cycle (2026), contre 178 € de droits dans le public. Les frais freinent la demande : 432 candidats pour 48 places."
+  },
+  {
+   "version": "v2r",
+   "conv": "V-MAT-05",
+   "tour": 1,
+   "valeur": 48.0,
+   "unite": "places",
+   "cles": [
+    "places@2023",
+    "places@2024",
+    "places@2025"
+   ],
+   "ligne": "- C'est un privé payant : « Frais de scolarité du cycle » 3 950 € pour tout le cycle (2026), contre 178 € de droits dans le public. Les frais freinent la demande : 432 candidats pour 48 places."
+  },
+  {
+   "version": "v2r",
+   "conv": "V-MAT-05",
+   "tour": 1,
+   "valeur": 432.0,
+   "unite": "effectif",
+   "cles": [
+    "candidats_ont_postule@2025"
+   ],
+   "ligne": "- C'est un privé payant : « Frais de scolarité du cycle » 3 950 € pour tout le cycle (2026), contre 178 € de droits dans le public. Les frais freinent la demande : 432 candidats pour 48 places."
+  },
+  {
+   "version": "v2r",
+   "conv": "V-MAT-05",
+   "tour": 1,
+   "valeur": 355.0,
+   "unite": "effectif",
+   "cles": [
+    "candidats_classes@2025"
+   ],
+   "ligne": "- La formation a classé 355 candidats sur 432 : elle propose à presque tous ceux qui la demandent."
+  },
+  {
+   "version": "v2r",
+   "conv": "V-MAT-05",
+   "tour": 1,
+   "valeur": 352.0,
+   "unite": "effectif",
+   "cles": [
+    "candidats_ont_pu_recevoir_une_proposition@2025"
+   ],
+   "ligne": "- Mais sur les 352 candidats qui ont pu recevoir une proposition, seuls 53 ont intégré la formation : la plupart des candidats vont ailleurs. Beaucoup la mettent en vœu de secours — c'est le signe d'une prépa de repli, pas d'un piège."
+  },
+  {
+   "version": "v2r",
+   "conv": "V-MAT-05",
+   "tour": 1,
+   "valeur": 95.0,
+   "unite": "pct",
+   "cles": [
+    "taux_acces@2023",
+    "taux_acces@2024"
+   ],
+   "ligne": "- La demande monte d'ailleurs : 319 candidats en 2023, 432 en 2025, et le taux d'accès est passé de 95 % à 81 %."
+  },
+  {
+   "version": "v2r",
+   "conv": "V-MAT-05",
+   "tour": 1,
+   "valeur": 319.0,
+   "unite": "effectif",
+   "cles": [
+    "voeux_phase_principale@2023"
+   ],
+   "ligne": "- La demande monte d'ailleurs : 319 candidats en 2023, 432 en 2025, et le taux d'accès est passé de 95 % à 81 %."
+  },
+  {
+   "version": "v2r",
+   "conv": "V-MAT-05",
+   "tour": 1,
+   "valeur": 55.0,
+   "unite": "pct",
+   "cles": [
+    "part_mention_ab@2025",
+    "part_mention_b@2024",
+    "part_mention_tb@2023"
+   ],
+   "ligne": "- 55 % avaient mention assez bien, 27 % mention bien, 18 % sans mention, aucun mention très bien."
+  },
+  {
+   "version": "v2r",
+   "conv": "V-MAT-05",
+   "tour": 1,
+   "valeur": 27.0,
+   "unite": "pct",
+   "cles": [
+    "part_boursiers@2025",
+    "part_femmes@2024",
+    "part_femmes@2025"
+   ],
+   "ligne": "- 55 % avaient mention assez bien, 27 % mention bien, 18 % sans mention, aucun mention très bien."
+  },
+  {
+   "version": "v2r",
+   "conv": "V-MAT-05",
+   "tour": 1,
+   "valeur": 18.0,
+   "unite": "pct",
+   "cles": [
+    "part_boursiers@2023",
+    "part_boursiers@2024",
+    "part_femmes@2023"
+   ],
+   "ligne": "- 55 % avaient mention assez bien, 27 % mention bien, 18 % sans mention, aucun mention très bien."
+  },
+  {
+   "version": "v2r",
+   "conv": "V-MAT-05",
+   "tour": 1,
+   "valeur": 22.0,
+   "unite": "pct",
+   "cles": [
+    "part_neobacheliers@2025",
+    "taux_acces@2025"
+   ],
+   "ligne": "- Seuls 22 % des admis étaient néo-bacheliers : la majorité arrive après une première année ailleurs (réorientation, licence...)."
+  },
+  {
+   "version": "v2r",
+   "conv": "V-SAN-03",
+   "tour": 0,
+   "valeur": 72.0,
+   "unite": "pct",
+   "cles": [
+    "taux_acces@2025"
+   ],
+   "ligne": "J'en ai trouvé 11 dans un rayon de 100 km ; le taux le plus haut est à Angoulême (72 %) mais c'est à 90 km."
+  }
+ ]
+}

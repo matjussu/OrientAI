@@ -60,8 +60,10 @@ REMPLACEMENTS = [
      "[[psup:2495|Places|Taux d'accès]] ; le code écrit le nom de la formation, son établissement et ces valeurs. "
      "Pour une fourchette sur plusieurs formations lues : [[plage:psup:2495,psup:2701|Taux d'accès]] ; le code écrit « de "
      "... à ... (sur ces 2 formations) ». Ne dis jamais qu'une fourchette vaut pour des formations que tu n'as pas lues.\n"
-     "- Un chiffre national ou tiré d'une section de procédure s'écrit comme l'outil le donne, avec sa portée ; un "
-     "chiffre donné par l'élève peut être repris."),
+     "- Un chiffre national (InserSup national, études de santé, barème des droits d'inscription, CVEC) ou tiré d'une "
+     "section de procédure s'écrit comme l'outil le donne, avec sa portée ; un compte de ta recherche (« j'en ai trouvé "
+     "22 ») aussi ; un chiffre donné par l'élève peut être repris. Un chiffre que tu calculerais toi-même ne s'écrit "
+     "pas : désigne la valeur calculée par Clairière quand l'outil la donne."),
 ]
 
 
