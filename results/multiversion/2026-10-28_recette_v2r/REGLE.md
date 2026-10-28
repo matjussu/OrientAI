@@ -172,3 +172,10 @@ la recette : 4,00 + 1,20 + 6,50 + 1,00 USD, total général sous 20,20.
     garde. E15 et E16 sont joués seuls (`--questions E15 E16 --deja-facture 0.8008`, fichier `reponses_recette_eco_suite_v2r.json`),
     plafond de l'éco porté à 1,50 ; puis vertical (6,50) et lot v2 (cumul 7,50) sans changement. Total au plus 14,01 USD,
     17,51 avec un rejeu, sous 20,20.
+
+13. **Avenant 13, décision de Jarvis après le juge (28/10, 01h50 ; issue (a))** : K7 du banc éco (E12, Dauphine) est
+    inscrit au verdict « rouge, cause hors P1, mesurée » et n'est pas compté comme un vert. Références :
+    `diag_e12_hors_ligne.json` (même comportement de l'outil en v2p et en v2r avec `commune: Paris`) et lecture de la
+    `reponse_rendue` de E12 par Jarvis (01h50 : réponse incomplète, rien de faux, aucune liste dite complète). D1b tombe
+    sur des délais : rejeu ciblé alterné joué selon la section 7 (`../2026-10-28_rejeu_v2r_d8/`, écrit avant le premier
+    appel du rejeu), plafond 3,50 USD ; puis verdict de la règle tel quel.
