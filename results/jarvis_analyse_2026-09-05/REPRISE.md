@@ -1,4 +1,4 @@
-# Point de reprise OrientAI, ecrit le 05/09/2026 (Jarvis), mis a jour le 28/10/2026 (Claudette)
+# Point de reprise OrientAI, ecrit le 05/09/2026 (Jarvis), mis a jour le 28/10/2026 (Claudette 1 et Claudette 2)
 
 > **Plan de référence du cerveau v2 (depuis le 25/09/2026)** : `docs/cerveau/` - contrat v1.2
 > (`CONTRAT-cerveau.md`, feuille de route section 13, méthode section 14), gate F
@@ -40,6 +40,31 @@ conflit avec `main` : la mettre à jour sous ordre seulement (annonce au peer av
   ordre : a) Droit-Maths, constat compris ; b) les 164 doubles de L3 gardent leur insertion cachée (B217), à débloquer en
   P2 lien par lien ; c) la règle du diplôme d'ingénieur unique (140 fiches, T-INGENIEUR-UNIQUE) est validée.
 
+## 28/10/2026, 08h05 Paris : v2r (P1, base L3) EN PROD (ordre 2026-10-28-0720), tous témoins verts
+
+**Suite : PAUSE demandée par Matteo après P1 ; AUCUN ORDRE ACTIF (28/10, 08h20 Paris). Prochain chantier probable : le
+vérificateur des chiffres à faire monter dans P2 (proposé par Jarvis, pas encore ordonné : rien à commencer sans ordre).
+Ouverts pour P2 : B240 (priorité haute), B241,
+B242 à B246. Retour arrière si besoin : revert de `90624c9f` ET `ORIENTIA_BASE_C_PATH` remise sur
+`data/embeddings/base_c_20261026_v2p/base_etape_c.sqlite`, d'un bloc (`docs/prod/PROCEDURE-prod-v2r.md`, section 7).**
+
+- Prod : v2r, `src_v2_sha` bcfb243c8b67, prompt v8 6cc3df7891b4, corpus 7854a6a1a048, base 53587eaf2615 / d85f7f1d4d0c
+  dans `data/embeddings/base_c_20261028_v2r/` (30 043 formations, 17 domaines), cerveau Scaleway avec secours Mistral,
+  filets B172 et B174 compris. Fusion de #296 `90624c9f` (re-ciblée sur `main`, elle portait #290, #291 et #293),
+  déploiement `78416130` SUCCESS à 07:05:19Z. #295 (témoins des filets) fusionnée avant, `ecef39be`, SKIPPED.
+- Avant la prod : `main` fusionnée dans la branche (7d012276, `src_v2_sha` inchangé) ; suite complète une fois (5 070
+  verts, 6 rouges tous antérieurs à la fusion, B245 et B246, `results/demo/2026-10-28-v2r-rejeu-fusion/SUITE.md`) ;
+  témoin d'image positif et négatif ; rejeu court de 5 tours chez Scaleway, VERT, 0,667 USD ; base sur le volume,
+  empreinte relue après retéléchargement ; retour arrière joué à sec.
+- Témoins (`results/demo/2026-10-28-v2r-prod-temoins/RAPPORT.md`) : `/health` 9 sur 9, filets VERTS, canary vert,
+  3 questions VERTES (0,378 USD), lignes de journal VERTES ; mémoire 312 Mo en moyenne, pic 561 Mo sur 24 576.
+- #297 (L4, Claudette 1) re-ciblée sur `main`, toujours ouverte. #290 MERGED d'elle-même ; #291 et #293 FERMÉES sans
+  fusion le 28/10 (go de Matteo 13701 : têtes e694b41f et 258d461a ancêtres de `main`, branches gardées, #297 descend de
+  `feat/couverture-l3-licences-but`). #298 (ces docs) fusionnée : `7f25ae76`, déploiement SKIPPED, `/health` v2r.
+- Coût de l'ordre : 0,667238 (rejeu court) + 0,378281 (témoins) = 1,045519 USD.
+- Pièges vus ce jour : une suite d'un seul tenant copie la base de 348 Mo dans chaque dossier temporaire (2,4 Go en 4
+  min) : un fichier à la fois, dossier vidé après chacun ; `git revert` ne connaît pas `-q`.
+
 ## 27/10/2026, ~20h55 Paris : lot L4 (formations spécifiques) LIVRÉ en PR brouillon #297, rien en prod depuis la v2p
 
 **Suite : relecture groupée L4 chez Matteo (`docs/couverture/l4/RELECTURE-l4.md`, via Jarvis), à recopier avec son
@@ -73,6 +98,54 @@ B180, B212, B215.**
 - Bruts des chaînes hors git : `data/raw/couverture_l4/` (sha dans `chaines/construire_chaines.py`).
 - Disque et mémoire : `df -h /mnt/c` ET `free -m` avant chaque construction (règle de Jarvis, 27/10) ; construction L4 :
   3,4 Go de pic, 5 à 10 min.
+
+## 27/10/2026, vers 18h57 Paris : filets B172 et B174 EN PROD (ordre 2026-10-27-1515), tous témoins verts
+
+**Suite : rien d'ouvert sur ce lot ; B175 à B179 au BACKLOG. Retour arrière si besoin : revert de `fd84ccac`
+(`docs/prod/PROCEDURE-prod-filets.md`, section 5), aucune variable.**
+
+- B174 (garde de rendu, `src/api/garde_rendu.py`) : un texte avec `<think>`/`</think>` ou plus d'un en-tête « Sources : »
+  est remplacé par le secours du code ; phrase décidée par Matteo (13669) : « Désolée, je n'ai pas réussi à finaliser
+  ma réponse. Tu peux reposer ta question ? ». Mesure : `docs/fiabilite/b174/MESURE.md` (arrête les 3 cas du banc v2q
+  et G5-09 de la v2f, rien d'autre).
+- B172 (`src/api/flux_scaleway.py`) : appel à Scaleway en flux ; aucun octet pendant 15 s bascule chez Mistral, un flux
+  qui écrit reste sous P1 (amendement `docs/fiabilite/b172/CONTRAT-P1-amendement.md`). Mesure :
+  `docs/fiabilite/b172/MESURE.md`. Sondes : 0,075 USD (au-dessus du plafond de 0,05 de Jarvis, faute de `max_tokens`)
+  puis 0,023 USD (sonde appariée).
+- Fusions : #292 `c80d8cb4` (Railway SKIPPED), #294 `fd84ccac` (Railway `90768cda` SUCCESS). `src_v2_sha` inchangé
+  (1fdc4860dbb1, v2p). Témoins : `results/demo/2026-10-28-filets-prod-temoins/RAPPORT.md` (/health, canary, 3 tours
+  réels 0,22 USD, lignes de journal avec premier octet par appel).
+- Latence des témoins 2 à 3 fois celle du 26/10 : Scaleway lent ce soir-là, pas le flux (sonde appariée : avec flux 42
+  à 58 jetons/s, sans flux 37 à 41).
+- Pièges : une suite pytest complète lancée sans demander le tour (8,8 Go de basetemp, RAM saturée pendant une
+  construction de Claudette 1) ; dans le journal Railway brut, les guillemets du JSON sont échappés (filtrer après
+  décodage du message).
+
+## 27/10/2026, ~15h45 Paris : CHECKPOINT avant /clear, chantier vitesse 2 CLOS (v2q non retenue), rien en prod
+
+**Suite (ordre 2026-10-27-1515, après le clear) : B174 (garde de rendu : jamais « </think> » ni un bloc « Sources »
+écrit par le modèle) puis B172 (une panne qui pend chez Scaleway coupe tout 120 s sans bascule Mistral), chacun avec
+mesure d'abord, témoin rouge, procédure de prod et PR brouillon ; 0 USD ; aucune prod sans go de Matteo. Prod
+inchangée : v2p (`f4d8b68f`, Railway `f36e44c1`), cerveau chez Scaleway.**
+
+- Piste 1 de la vitesse (« none » au premier appel du tour, chez Scaleway) : codée en v2q (`src_v2_sha b330b527aef3`),
+  éclaireur vert (`results/multiversion/2026-10-27_eclaireur_v2q/RAPPORT.md`), puis banc vertical alterné contre la v2p
+  rejouée le même jour (`results/multiversion/2026-10-27_banc_v2q/RAPPORT.md`) : **échec sur D1b** (« références »
+  -0,152), marqué « dépend du débit » (-0,02 sur les 50 paires à débit normal). Défaut propre à la piste, hors juge :
+  réponses directes sans recherche (20 tours contre 0) et raisonnement servi en clair (« </think> »), 3 fois, ce sont
+  les 3 erreurs de fait de la v2q (B173).
+- Décisions de Matteo 13649 à 13651 : la v2q ne part pas en prod ; fin des réglages du modèle pour la vitesse ; variante
+  abandonnée ; filets B172 et B174 à livrer ; levier vitesse restant : le choix du fournisseur fin novembre.
+- Incident du 27/10 pendant le banc : panne de Scaleway (11h00-11h34 sans réponse, puis 502 et bascule Mistral) ;
+  aucun élève touché (aucun tour visiteur depuis le 26/10 22h43, vérifié par Jarvis). Banc mis en pause, conversations
+  touchées archivées et rejouées (`AVENANT-reprise.md`). Coût total du chantier ce jour : éclaireur 2,579929 USD, banc
+  et sondes 20,615055 USD.
+- Code (v2q, B153 qui retire « none » du secours Mistral) : non fusionné, gardé par l'étiquette
+  `archive/feat/vitesse-lot2` (tête `023be872`), branche supprimée d'origin. Résultats et BACKLOG (B152, B153, B170 à
+  B174) versés sur main par la PR docs `docs/vitesse-lot2-cloture`.
+- Pièges vus ce jour, utiles à la suite : un témoin de contrôle peut être aveugle sur les vraies données (fraction
+  réellement adossée) ; une garde de débit doit ne regarder que ce qu'elle a joué ; les suites pytest complètes vont
+  avec `--basetemp` dans le scratchpad, vidé, et le tour demandé à Jarvis (C: partagé).
 
 ## 27/10/2026, ~15h45 Paris : CHECKPOINT avant /clear, couverture totale L0 à L3 (Clairière, P1), rien en prod depuis la v2p
 

@@ -1,0 +1,258 @@
+2026-10-28T07:26:48+01:00
+0 tests/api/test_cerveau.py 39 passed in 0.65s
+0 tests/api/test_clairiere.py 22 passed in 0.15s
+0 tests/api/test_controle_cle.py 5 passed in 0.05s
+0 tests/api/test_fiches_c5_base.py 9 passed in 6.22s
+0 tests/api/test_fiches_route.py 18 passed in 0.53s
+0 tests/api/test_flux_scaleway.py 19 passed in 5.68s
+0 tests/api/test_forme_route.py 31 passed in 0.45s
+0 tests/api/test_garde_rendu.py 17 passed in 0.43s
+0 tests/api/test_image_fichiers.py 2 passed in 0.43s
+0 tests/api/test_image_prompts.py 3 passed in 0.07s
+0 tests/api/test_journal_par_appel.py 13 passed in 3.46s
+0 tests/api/test_lot3_retrait_v1.py 14 passed in 3.41s
+0 tests/api/test_signalements.py 20 passed in 0.71s
+0 tests/api/test_v2_route.py 24 passed in 5.67s
+0 tests/api/test_v2g_instance.py 5 passed in 2.95s
+0 tests/eval_battery/test_corpus.py 4 passed in 0.03s
+0 tests/eval_battery/test_numbers.py 14 passed in 0.14s
+0 tests/eval_battery/test_numbers_tableaux.py 6 passed in 0.04s
+0 tests/eval_battery/test_report.py 3 passed in 0.05s
+0 tests/eval_battery/test_runner_judge.py 12 passed in 0.07s
+0 tests/eval_multiversion/test_comptage.py 7 passed in 0.04s
+0 tests/eval_multiversion/test_export.py 2 passed in 0.04s
+0 tests/eval_multiversion/test_lanceur.py 12 passed in 0.18s
+0 tests/eval_multiversion/test_mesures.py 4 passed in 0.36s
+0 tests/eval_multiversion/test_v2i_recette.py 14 passed in 5.77s
+0 tests/test_3_corpora_aggreges.py 17 passed in 0.07s
+0 tests/test_ab_appels_v05.py 3 passed in 13.08s
+0 tests/test_absence_lecture_v2l.py 11 passed in 0.05s
+0 tests/test_acces_couverture.py 9 passed in 0.28s
+0 tests/test_agent_cache.py 15 passed in 0.21s
+0 tests/test_agent_fetch_stat.py 24 passed in 0.19s
+0 tests/test_agent_loop.py 7 passed in 0.22s
+0 tests/test_agent_parallel.py 10 passed in 0.86s
+0 tests/test_agent_profile_clarifier.py 40 passed in 0.22s
+0 tests/test_agent_query_reformuler.py 23 passed in 0.19s
+0 tests/test_agent_retry.py 18 passed in 0.32s
+0 tests/test_agent_streaming.py 8 passed in 0.18s
+0 tests/test_agent_tool.py 12 passed in 0.18s
+0 tests/test_analyze.py 5 passed in 0.03s
+0 tests/test_anti_hallu_sprint7.py 29 passed in 0.20s
+0 tests/test_apec_regions.py 24 passed in 0.04s
+0 tests/test_audit_signature.py 10 passed in 0.05s
+0 tests/test_b15_capes_nsi.py 11 passed in 10.74s
+0 tests/test_b183_recherche.py 8 passed in 5.25s
+0 tests/test_b23_correctif1.py 6 passed in 2.83s
+0 tests/test_b47_effectif_cohorte.py 11 passed in 0.06s
+0 tests/test_b72_enrichissement.py 29 passed in 10.29s
+0 tests/test_backfill_legacy_phase.py 10 passed in 0.06s
+0 tests/test_backstop_soft_annotator.py 44 passed in 0.09s
+0 tests/test_banc_metiers_cible2_decideur.py 3 passed in 0.08s
+0 tests/test_banc_metiers_cible_decideur.py 6 passed in 0.64s
+0 tests/test_banc_metiers_decideur.py 4 passed in 0.07s
+0 tests/test_banc_metiers_v05_decideur.py 4 passed in 8.90s
+0 tests/test_bm25_index.py 19 passed, 3 skipped in 0.15s
+0 tests/test_build_corrections_factuelles_corpus.py 13 passed in 0.04s
+0 tests/test_build_dares_corpus.py 24 passed in 0.06s
+0 tests/test_build_domtom_corpus.py 23 passed in 0.06s
+0 tests/test_build_financement_corpus.py 21 passed in 0.10s
+0 tests/test_build_france_comp_blocs_corpus.py 17 passed in 0.10s
+0 tests/test_build_inserjeunes_lycee_pro_corpus.py 28 passed in 0.09s
+0 tests/test_build_metiers_corpus.py 24 passed in 0.11s
+0 tests/test_build_phase_b_finition.py 31 passed in 0.99s
+0 tests/test_build_quad_subindexes.py 26 passed, 3 skipped, 3 warnings in 0.35s
+0 tests/test_build_rome_corpus.py 32 passed in 0.10s
+0 tests/test_build_voie_pre_bac_corpus.py 17 passed in 0.09s
+0 tests/test_canary_health.py 11 passed in 0.34s
+0 tests/test_cereq.py 23 passed in 0.07s
+0 tests/test_cereq_xlsx.py 10 passed, 1 warning in 0.36s
+0 tests/test_cfa_merger_integration.py 6 passed in 0.31s
+0 tests/test_citation_check.py 30 passed, 3 warnings in 0.46s
+0 tests/test_classify_piege_response_v3.py 13 passed, 3 warnings in 0.38s
+0 tests/test_concordance.py 4 passed in 1.10s
+0 tests/test_config.py 2 passed in 0.04s
+0 tests/test_controles_domaine.py 3 passed in 13.69s
+0 tests/test_corpus_v2.py 14 passed in 2.28s
+0 tests/test_couverture_b16_b17.py 42 passed in 43.12s
+0 tests/test_couverture_b26_b30.py 15 passed in 8.86s
+0 tests/test_couverture_correctifs_rebanc.py 6 passed in 16.50s
+0 tests/test_couverture_lot4.py 31 passed in 39.35s
+0 tests/test_couverture_lots12.py 12 passed in 7.65s
+0 tests/test_couverture_menage.py 44 passed in 28.96s
+0 tests/test_couverture_metiers.py 2 passed in 7.58s
+0 tests/test_critere_d.py 6 passed in 0.08s
+0 tests/test_crous.py 28 passed in 0.05s
+0 tests/test_dares_metiers_2030.py 20 passed in 0.36s
+0 tests/test_data_integrity.py 21 passed, 1 skipped in 1.68s
+0 tests/test_decisions_13521.py 2 passed in 0.09s
+0 tests/test_dedup_parcoursup.py 8 passed in 0.49s
+0 tests/test_derive_couverture.py 2 passed in 0.05s
+0 tests/test_derive_fields.py 38 passed in 0.05s
+0 tests/test_domaines.py 30 passed in 172.35s (0:02:52)
+0 tests/test_eco_gestion_lot1.py 20 passed in 88.15s (0:01:28)
+0 tests/test_embeddings.py 27 passed in 0.61s
+0 tests/test_etape_a_corpus.py 13 passed in 0.94s
+0 tests/test_etape_a_referentiels.py 46 passed in 0.09s
+0 tests/test_etape_a_texte.py 29 passed in 0.33s
+0 tests/test_etape_b1.py 91 passed in 0.93s
+0 tests/test_etape_b2.py 49 passed in 0.28s
+0 tests/test_etape_c.py 57 passed in 7.35s
+0 tests/test_extract_school.py 5 passed in 0.16s
+0 tests/test_fact_card.py 89 passed in 0.09s
+0 tests/test_fact_card_multi_domain.py 83 passed, 12 skipped in 0.37s
+0 tests/test_fact_check.py 21 passed in 0.05s
+0 tests/test_fact_check_claude.py 10 passed in 0.05s
+0 tests/test_fact_checker_rag.py 24 passed in 0.24s
+0 tests/test_factory_step8.py 11 passed, 1 skipped, 3 warnings in 0.48s
+0 tests/test_fallback_response.py 11 passed in 0.04s
+0 tests/test_fiche_to_text_v3.py 15 passed in 0.24s
+0 tests/test_fiches_non_trouvees.py 16 passed in 13.03s
+0 tests/test_fil_maths.py 21 passed in 111.45s (0:01:51)
+0 tests/test_format_d.py 14 passed in 14.92s
+1 tests/test_forme_pipeline.py 1 failed, 36 passed in 2.73s
+0 tests/test_ft_scaffolds.py 20 passed in 0.42s
+0 tests/test_fumee_v2.py 5 passed, 2 warnings in 4.43s
+0 tests/test_garde_eclaireur_eco.py 3 passed in 0.09s
+0 tests/test_generator.py 28 passed in 0.26s
+0 tests/test_geo_coherence.py 18 passed in 0.05s
+0 tests/test_golden_60_schema_v3.py 18 passed in 0.23s
+0 tests/test_golden_ci.py 1 skipped in 0.03s
+0 tests/test_grid_search.py 5 passed, 3 warnings in 0.94s
+0 tests/test_grille_e.py 3 passed in 0.40s
+0 tests/test_hierarchical_archi.py 37 passed, 3 warnings in 0.36s
+0 tests/test_hors_ligne.py 1 passed in 0.03s
+0 tests/test_ideo_fiches.py 25 passed in 0.05s
+0 tests/test_inclusion_l0.py 14 passed in 0.54s
+0 tests/test_index.py 2 passed, 3 warnings in 0.16s
+0 tests/test_insee_emploi.py 7 passed in 0.37s
+0 tests/test_insee_salaan.py 8 passed in 0.04s
+0 tests/test_insee_scaffold.py 22 passed in 0.36s
+0 tests/test_inserjeunes.py 29 passed in 0.15s
+0 tests/test_insersup.py 26 passed in 0.06s
+0 tests/test_insersup_api.py 28 passed in 0.15s
+0 tests/test_insersup_attach.py 27 passed in 0.06s
+0 tests/test_insersup_salary.py 17 passed in 0.05s
+0 tests/test_intent.py 40 passed in 0.06s
+0 tests/test_intent_format.py 15 passed in 0.06s
+0 tests/test_intent_sprint7_routing.py 60 passed in 0.08s
+0 tests/test_ip_doc_doctorat.py 26 passed in 0.12s
+0 tests/test_jouer_v05.py 4 passed in 12.42s
+0 tests/test_judge.py 12 passed in 0.51s
+0 tests/test_judge_faithfulness.py 24 passed, 8 skipped in 0.09s
+0 tests/test_judge_openai.py 5 passed in 0.58s
+0 tests/test_judge_v2.py 8 passed in 0.05s
+0 tests/test_juge_d.py 5 passed in 0.05s
+0 tests/test_juge_e.py 4 passed in 0.04s
+0 tests/test_labonnealternance.py 8 passed in 0.14s
+0 tests/test_lecture_office_v2j.py 7 passed in 0.34s
+1 tests/test_lot_insertion.py 1 failed, 9 passed in 68.39s (0:01:08)
+0 tests/test_merge.py 34 passed in 0.62s
+0 tests/test_merge_extended_v2.py 10 passed in 0.35s
+0 tests/test_metadata_filter.py 86 passed in 0.08s
+0 tests/test_metadata_filter_step6.py 23 passed in 0.05s
+0 tests/test_metiers.py 67 passed in 138.16s (0:02:18)
+0 tests/test_metiers_fiches.py 4 passed, 1 skipped in 1.14s
+0 tests/test_metiers_v05.py 70 passed, 1 skipped in 16.73s
+0 tests/test_metiers_v06.py 29 passed in 5.49s
+0 tests/test_metiers_v06_correctif.py 25 passed in 6.43s
+1 tests/test_metiers_v06_prototype.py 2 failed, 16 passed in 13.43s
+0 tests/test_metrics_det.py 21 passed in 0.04s
+0 tests/test_mmr.py 10 passed in 0.18s
+0 tests/test_models_pins.py 8 passed in 0.30s
+0 tests/test_monmaster.py 20 passed in 0.19s
+0 tests/test_monmaster_dedup.py 9 passed in 0.14s
+0 tests/test_multi_corpus.py 26 passed in 0.08s
+0 tests/test_narrative_detect.py 14 passed in 0.05s
+0 tests/test_narrative_format.py 20 passed in 0.25s
+0 tests/test_narrative_generation_1d.py 22 passed, 3 warnings in 0.45s
+0 tests/test_narrative_pipeline_wiring.py 15 passed, 3 warnings in 0.37s
+0 tests/test_narrative_query.py 31 passed, 3 warnings in 0.37s
+0 tests/test_narrative_route.py 18 passed in 0.23s
+0 tests/test_narrative_structured.py 20 passed in 0.33s
+0 tests/test_niveau.py 8 passed in 0.06s
+0 tests/test_normalize.py 3 passed in 0.05s
+0 tests/test_normalize_frontmatter.py 97 passed in 5.69s
+5 tests/test_observability_usage_combine.py 1 skipped in 0.22s
+0 tests/test_onisep.py 2 passed in 0.15s
+0 tests/test_onisep_metiers.py 17 passed in 0.14s
+0 tests/test_pages_publiques.py 6 passed in 3.12s
+0 tests/test_parcours_bacheliers.py 22 passed in 0.05s
+0 tests/test_parcoursup.py 24 passed in 0.42s
+0 tests/test_pass_las.py 63 passed, 2 skipped in 13.61s
+0 tests/test_pass_las_base.py 10 passed in 1.68s
+0 tests/test_pass_las_lanceur.py 3 passed in 0.18s
+0 tests/test_pipeline.py 5 passed, 3 warnings in 1.07s
+0 tests/test_pipeline_annex_quota.py 7 passed, 3 warnings in 0.49s
+0 tests/test_pipeline_buffer_history.py 11 passed, 3 warnings in 0.52s
+0 tests/test_pipeline_concurrency.py 4 passed, 3 warnings in 1.76s
+0 tests/test_pipeline_golden_qa.py 20 passed, 3 warnings in 0.48s
+0 tests/test_pipeline_metadata_filter.py 13 passed, 3 warnings in 0.41s
+0 tests/test_pipeline_metadata_filter_e2e.py 11 passed in 5.41s
+0 tests/test_pipeline_select_integration.py 5 passed, 3 warnings in 0.39s
+0 tests/test_pipeline_with_router.py 6 passed, 3 warnings in 0.58s
+0 tests/test_post_process_sprint8.py 33 passed in 0.05s
+0 tests/test_prepas.py 42 passed in 6.74s
+0 tests/test_prompt_inclusion.py 23 passed in 0.42s
+0 tests/test_prompt_system_sprint11_p0.py 48 passed in 0.67s
+0 tests/test_prompt_v6.py 3 passed in 0.10s
+0 tests/test_quad_subindexes.py 11 passed, 3 warnings in 0.95s
+0 tests/test_questions.py 11 passed in 0.09s
+0 tests/test_rapport_d.py 3 passed in 0.09s
+0 tests/test_rate_limit.py 7 passed in 6.16s
+0 tests/test_relecture_couverture.py 2 passed in 0.25s
+0 tests/test_relevance_metrics.py 11 passed in 0.04s
+0 tests/test_rendu_propre.py 38 passed in 9.59s
+0 tests/test_repere_date_v2l.py 10 passed in 0.51s
+0 tests/test_reranker.py 16 passed in 0.04s
+0 tests/test_reranker_domain_aware.py 36 passed in 0.06s
+0 tests/test_retriever.py 2 passed, 3 warnings in 0.30s
+0 tests/test_retry_with_hint.py 18 passed, 3 warnings in 0.43s
+0 tests/test_rncp.py 14 passed, 1 skipped in 0.14s
+0 tests/test_rome.py 5 passed, 4 skipped in 0.35s
+0 tests/test_rome_api.py 12 passed in 8.53s
+0 tests/test_rome_mobilite.py 7 passed, 1 skipped in 0.04s
+0 tests/test_router_fallback.py 46 passed in 0.22s
+0 tests/test_router_llm.py 48 passed in 0.22s
+0 tests/test_routeur_v2j.py 46 passed in 0.23s
+0 tests/test_run_merge_v3.py 32 passed, 2 skipped in 0.35s
+0 tests/test_runner.py 7 passed in 0.05s
+0 tests/test_scope_classifier.py 51 passed in 0.06s
+0 tests/test_secnumedu.py 1 passed in 0.03s
+0 tests/test_sigle_expand.py 16 passed in 0.04s
+0 tests/test_socle_debouches.py 29 passed in 223.64s (0:03:43)
+0 tests/test_sprint7_queries.py 26 passed in 0.06s
+0 tests/test_step11_7_chantier3_fiche_to_text.py 24 passed in 0.41s
+0 tests/test_step11_7_chantier4.py 28 passed in 1.47s
+0 tests/test_step11_7_urls_cliquables.py 12 passed in 0.04s
+0 tests/test_structured_select.py 65 passed in 0.19s
+0 tests/test_system_prompt.py 28 passed in 0.07s
+0 tests/test_system_prompt_tier2.py 10 passed, 5 skipped in 0.06s
+0 tests/test_system_v4_strict_r7.py 13 passed, 3 warnings in 1.13s
+0 tests/test_systems.py 9 passed, 3 warnings in 0.84s
+0 tests/test_systems_step12.py 8 passed, 3 warnings in 1.58s
+0 tests/test_textualize_formations.py 106 passed, 5 skipped in 0.10s
+0 tests/test_trends.py 15 passed in 0.05s
+0 tests/test_user_level.py 48 passed in 0.06s
+1 tests/test_v2.py 1 failed, 77 passed in 5.98s
+0 tests/test_v2_etape4.py 24 passed in 7.14s
+0 tests/test_v2_etape5.py 24 passed in 7.10s
+0 tests/test_v2_etape6.py 47 passed in 7.51s
+0 tests/test_v2_fil.py 25 passed in 27.78s
+0 tests/test_v2_lotC.py 22 passed in 33.43s
+0 tests/test_v2r_p1.py 38 passed in 11.43s
+0 tests/test_validator/test_corpus_check.py 10 passed in 0.05s
+0 tests/test_validator/test_golden_hallucinations.py 12 passed in 0.05s
+0 tests/test_validator/test_layer3.py 10 passed in 0.05s
+0 tests/test_validator/test_phase_projet.py 11 passed in 0.04s
+0 tests/test_validator/test_policy.py 18 passed in 0.05s
+0 tests/test_validator/test_presence.py 11 passed in 0.05s
+0 tests/test_validator/test_rules.py 21 passed in 0.05s
+0 tests/test_validator/test_rules_v2.py 26 passed in 0.05s
+0 tests/test_validator/test_validator_integration.py 10 passed, 3 warnings in 0.39s
+0 tests/test_verificateur_periode_v2l.py 11 passed in 0.05s
+0 tests/test_verificateur_voix_a.py 20 passed in 0.06s
+1 tests/test_visite_de_la_base.py 1 failed, 3 passed in 120.69s (0:02:00)
+0 tests/test_vitesse_lot1.py 19 passed in 0.88s
+2026-10-28T07:53:30+01:00
+C:\             238G  219G   19G  93% /mnt/c

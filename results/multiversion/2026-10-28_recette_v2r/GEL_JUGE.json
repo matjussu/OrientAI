@@ -1,0 +1,34 @@
+{
+ "ecrit_le": "2026-10-28T01:27:41+00:00",
+ "raison": "gel des réponses jugées avant la préparation du juge (REGLE §4, go 13687) : une passe, lecture S, v2r + v2p + ChatGPT",
+ "juge": {
+  "modele": "claude-sonnet-5-5",
+  "effort": "medium",
+  "agent": "juge-aveugle",
+  "graine": "recette-v2r-2026-10-28",
+  "consigne_nommage": true,
+  "cartes": "S (cartes_lotC_2026-09-26.json)"
+ },
+ "provenance": {
+  "v2r__vertical.jsonl": "run v2r du 28/10 (commit 3cb9b08f), 79 tours, non retouché",
+  "v2p__vertical.jsonl": "copie à l'octet du banc v2p du 26/10",
+  "chatgpt_web__vertical.jsonl": "copie à l'octet de la référence du 25/09, 34 tours",
+  "cartes_lotC_2026-09-26.json": "copie à l'octet du banc v2p",
+  "v2r__lot_v2.jsonl, v2p__lot_v2.jsonl": "hors du banc jugé (vertical seulement)",
+  "reponses_recette_*": "hors du glob du préparateur, non jugés (critères K)"
+ },
+ "fichiers": {
+  "v2r__vertical.jsonl": {
+   "sha256": "33067d6dfd9409861f4a47ddfbf92fc0ab11d12db9cdf9ba54bf9fe4f8f5a892"
+  },
+  "v2p__vertical.jsonl": {
+   "sha256": "cfe772c491717b03016f88f80ea355633ee10cbc563f150ede1f27b5dc0c2883"
+  },
+  "chatgpt_web__vertical.jsonl": {
+   "sha256": "5879659956069d845ddb7a0fec18cb66f07b4ed1980bfb40036d8cd6cf00279c"
+  },
+  "cartes_lotC_2026-09-26.json": {
+   "sha256": "c7618eec12624ddcca7181fb1212ca8c5511e2ce80d982bad5301fdeeb0f0bbd"
+  }
+ }
+}

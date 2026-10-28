@@ -97,7 +97,11 @@ SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine",
              # B77 (ordre 2026-10-13-1117) : comparer sans le coût par défaut (l'ancien défaut).
              "comparer_sans_cout",
              # Lot vitesse, L2 (ordre 2026-10-26-1425) : le catalogue part tel que pydantic le produit.
-             "catalogue_non_compacte")
+             "catalogue_non_compacte",
+             # Train P1 (ordre 2026-10-27-1915, B180) : l'ouverture ne compare plus les domaines de la base à DomaineCle.
+             "domaines_figes",
+             # B195 : la requête par fiche sur rangement_lu d'avant la table lue à l'ouverture (mesure avant/après).
+             "rangements_par_requete")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -298,7 +302,13 @@ SCHEMAS_LOT_V2: dict[str, type[BaseModel]] = {"chercher_connaissance": ChercherC
 # ── Fil des maths, marche F2 (version v2g seulement) ───────────────────────────────────────
 # Ordre 2026-10-04-1548, choix A de Matteo (outil « suites », 04/10). Clés : les 12 domaines principaux de la vue
 # rangement_lu, extraites de la base a49826ee3c9f par script le 04/10 (SELECT DISTINCT cle ... role = 'principal').
-DomaineCle = Literal["arts", "droit", "eco_gestion", "info", "ingenieur", "lettres_com", "maths", "physique_chimie", "sante", "sciences_humaines", "sport", "vie"]
+# Train P1 (B180, ordre 2026-10-27-1915) : les clés sont lues dans `perimetre.json` (formes de phrase des libellés
+# d'affichage relus), plus tapées ici. Mesure du 27/10 sur la base L3 (d85f7f1d4d0c) : 17 clés principales dans
+# rangement_lu, égales aux 17 formes de phrase. L'ouverture refuse une base dont un domaine principal manque ici
+# (`activer_fil`) : un domaine que le modèle ne peut pas demander serait invisible au filtre.
+from src.v2.perimetre import REGLES as _REGLES_PERIMETRE  # noqa: E402
+
+DomaineCle = Literal[tuple(sorted(_REGLES_PERIMETRE["phrase"]))]
 DESCRIPTION_DOMAINES = ("domaines PRINCIPAUX de la formation, ex. « maths » ; le résultat donne aussi le nombre de "
                         "formations par type")
 
@@ -677,6 +687,17 @@ class Outils:
             vues = {r[0] for r in b.con.execute("SELECT name FROM sqlite_master WHERE type = 'view'")}
             if not {"lien_lu", "rangement_lu"} <= vues:
                 raise ValueError(f"base sans lien_lu ou rangement_lu ({self.chemin}) : la v2g demande la base F1")
+            principaux = {r[0] for r in b.con.execute("SELECT DISTINCT cle FROM rangement_lu WHERE role = 'principal'")}
+            hors = sorted(principaux - set(get_args(DomaineCle)))
+            if hors and sabotage() != "domaines_figes":
+                raise ValueError(f"domaines principaux de la base absents de DomaineCle ({hors}) : leur forme de phrase "
+                                 "manque dans src/v2/perimetre.json")
+            # Train P1 (B195) : rôles de rangement par fiche et par clé, lus une fois dans la vue récursive. Mesure du 27/10
+            # (profil sur la v2p, docs/couverture/l1/RAPPORT-L1.md) : une requête par fiche faisait 83 ms des 121 ms
+            # d'une recherche éco à Paris ; mesure avant/après sur la base L3 : docs/couverture/p1/mesures/.
+            self.rangements: dict[str, dict[str, set[str]]] = {}
+            for fid, role, cle in b.con.execute("SELECT id, role, cle FROM rangement_lu"):
+                self.rangements.setdefault(fid, {}).setdefault(cle, set()).add(role)
             self.lexique_masters = lexique_masters(b)
             self.mention_de = {r[0]: r[1] for r in b.con.execute(
                 "SELECT id, filiere FROM formation WHERE espace = 'mm' AND filiere IS NOT NULL")}
@@ -764,8 +785,8 @@ class Outils:
         for r in b.con.execute("SELECT id, commune, code_insee, lat, lon FROM lieu ORDER BY id, rang"):
             lieux.setdefault(r["id"], []).append(dict(r))
         out = []
-        for f in b.con.execute("SELECT id, intitule, etablissement, filiere, specialite, type, type_libelle, espace "
-                               "FROM formation ORDER BY id"):
+        for f in b.con.execute("SELECT id, intitule, etablissement, filiere, specialite, type, type_libelle, espace, "
+                               "domaine_regle FROM formation ORDER BY id"):
             ls = lieux.get(f["id"], [])
             botte = " ".join(filter(None, [f["intitule"], f["etablissement"], f["filiere"], f["specialite"], f["type"],
                                            f["type_libelle"], *[x["commune"] for x in ls]]))
@@ -777,7 +798,7 @@ class Outils:
                         "enrichi_norm": enrichi, "mots_enrichis": mots | set(enrichi.split()),
                         "coords": [(x["lat"], x["lon"]) for x in ls if x["lat"] is not None],
                         "etab_norm": normaliser(f["etablissement"] or ""), "specialite": f["specialite"],
-                        "filiere": f["filiere"],
+                        "filiere": f["filiere"], "domaine_regle": f["domaine_regle"],   # B212 (prepas.py)
                         "intitule_norm": normaliser(f["intitule"] or "")})
         return out
 
@@ -975,8 +996,7 @@ class Outils:
         for x in tous:
             if x["id"] in deja:
                 continue
-            roles = {r[0] for r in self.base.con.execute(
-                f"SELECT role FROM rangement_lu WHERE id = ? AND cle IN ({','.join('?' * len(cles))})", (x["id"], *cles))}
+            roles = self._roles(x["id"], cles)
             if roles == {"secondaire"}:
                 fil = self.par_id[x["id"]].get("filiere") or x["type"]
                 par_fil[fil] = par_fil.get(fil, 0) + 1
@@ -1004,6 +1024,15 @@ class Outils:
                 "limite": p.limite, "ecartees_non_disponible": res["ecartees_non_disponible"],
                 "resultats": gardes[:p.limite], "sources": res["sources"]}
 
+    def _roles(self, fid: str, cles) -> set[str]:
+        """Rôles (principal, secondaire) de la fiche dans ces domaines ; même ensemble que la requête par fiche sur
+        rangement_lu qu'elle remplace (levier `rangements_par_requete` : l'ancienne requête, pour la mesure avant)."""
+        if sabotage() == "rangements_par_requete":
+            return {r[0] for r in self.base.con.execute(
+                f"SELECT role FROM rangement_lu WHERE id = ? AND cle IN ({','.join('?' * len(cles))})", (fid, *cles))}
+        par_cle = self.rangements.get(fid, {})
+        return set().union(*(par_cle.get(c, set()) for c in cles))
+
     def _las_secondaires(self, p, kw: dict, res: dict) -> str | None:
         """Lot PASS/LAS (A4) : une LAS est une licence de sa discipline, rangée en santé en principal et dans sa
         discipline en secondaire. Mesure du 10/10 : « LAS maths à Poitiers » par `domaines` rendait 0, et la LAS de
@@ -1019,8 +1048,7 @@ class Outils:
         for x in tous:
             if x["id"] in deja:
                 continue
-            roles = {r[0] for r in self.base.con.execute(
-                f"SELECT role FROM rangement_lu WHERE id = ? AND cle IN ({','.join('?' * len(cles))})", (x["id"], *cles))}
+            roles = self._roles(x["id"], cles)
             if "secondaire" in roles and "principal" not in roles:
                 trouvees.append(x)
         if not trouvees:

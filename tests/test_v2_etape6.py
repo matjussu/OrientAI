@@ -142,7 +142,10 @@ def test_rappel_lexical_rejoue_la_mesure_publiee():
     # « Alternance en BUT » (clairiere-reperes-02), pertinente pour la question. v1 et v2 (le repli lexical servi) ne
     # bougent pas ; le rappel servi (mixte, page) reste 18/25 (docs/v2/mesures/rappel_g6_corpus_v2.txt). Sur le corpus
     # fd3d2ac321f1 d'avant : 14/25, 15/25, 16/25.
-    assert [r["variantes"][v]["rappel_4"] for v in ("v1", "v2", "v3")] == ["14/25", "15/25", "15/25"]
+    # Train P1 (corpus 7854a6a1a048, fiche relue en 13687, mesuré le 28/10) : v2 et v3 perdent G6-ADM-04, dont la section
+    # attendue passe de la 4e à la 5e place (fréquences BM25 changées par le texte de la fiche, qui n'est elle-même jamais
+    # rendue hors question sur Claire) ; le rappel servi (mixte, page) reste 18/25, hors corpus 5/5, seuil 0,82.
+    assert [r["variantes"][v]["rappel_4"] for v in ("v1", "v2", "v3")] == ["14/25", "14/25", "14/25"]
     assert "G6-CUR-01" in r["variantes"]["v3"]["rates"]
 
 

@@ -1,0 +1,102 @@
+{
+ "base": "data/processed/base_etape_c.sqlite",
+ "cibles": {
+  "T1": {
+   "type": "bts",
+   "condition": "f.filiere LIKE 'Management Commercial Opérationnel%' AND f.apprentissage = 1",
+   "lieu": "commune = 'Lyon'",
+   "fiches": 20
+  },
+  "T5": {
+   "type": null,
+   "condition": "f.domaine = 'tourisme_hotellerie'",
+   "lieu": "region = 'Bretagne'",
+   "fiches": 32
+  },
+  "T9": {
+   "type": "bts",
+   "condition": "f.filiere LIKE 'Electrotechnique%'",
+   "lieu": "commune = 'Marseille'",
+   "fiches": 7
+  },
+  "T10": {
+   "type": "bts",
+   "condition": "f.filiere LIKE 'Bâtiment%' AND f.apprentissage = 1",
+   "lieu": null,
+   "fiches": 58
+  },
+  "T14": {
+   "type": "bts",
+   "condition": "f.filiere LIKE 'Aménagements paysagers%'",
+   "lieu": "code_departement = '44'",
+   "fiches": 3
+  },
+  "T15": {
+   "type": "licence",
+   "condition": "f.filiere = 'Informatique'",
+   "lieu": "code_departement = '33'",
+   "fiches": 2
+  },
+  "M2": {
+   "type": "master",
+   "condition": "f.filiere LIKE '%affaires%' AND f.filiere LIKE '%roit%'",
+   "lieu": "commune = 'Lyon'",
+   "fiches": 20
+  },
+  "M5": {
+   "type": "master",
+   "condition": "(f.filiere LIKE '%cologie%' OR f.filiere LIKE '%iodiversit%')",
+   "lieu": "region IN ('Occitanie', 'Provence-Alpes-Côte d''Azur', 'Nouvelle-Aquitaine')",
+   "fiches": 42
+  },
+  "M8": {
+   "type": "master",
+   "condition": "f.filiere LIKE '%cience politique%'",
+   "lieu": "commune = 'Paris'",
+   "fiches": 10
+  },
+  "M10": {
+   "type": "master",
+   "condition": "f.filiere LIKE 'Chimie%'",
+   "lieu": "commune = 'Montpellier'",
+   "fiches": 9
+  },
+  "M11": {
+   "type": "master",
+   "condition": "f.filiere LIKE '%SCIENCES HUMAINES ET SOCIALES%MIASHS%'",
+   "lieu": "commune = 'Angers'",
+   "fiches": 4
+  },
+  "M12": {
+   "type": "master",
+   "condition": "(f.filiere LIKE '%onnaie%' OR f.filiere LIKE '%inance%')",
+   "lieu": "commune = 'Nanterre'",
+   "fiches": 13
+  },
+  "L1": {
+   "type": "licence",
+   "condition": "f.filiere LIKE 'Langues, littératures et civilisations étrangères%'",
+   "lieu": "commune = 'Lyon'",
+   "fiches": 13
+  },
+  "L6": {
+   "type": "but",
+   "condition": "f.filiere LIKE 'Génie électrique et informatique industrielle%'",
+   "lieu": "commune = 'Toulouse'",
+   "fiches": 1
+  },
+  "L8": {
+   "type": "licence",
+   "condition": "f.domaine = 'sciences_humaines'",
+   "lieu": "commune = 'Bordeaux'",
+   "fiches": 4
+  },
+  "L12": {
+   "type": "licence",
+   "condition": "f.filiere = 'Mathématiques'",
+   "lieu": "commune = 'Paris'",
+   "fiches": 6
+  }
+ },
+ "a_zero": []
+}

@@ -61,6 +61,10 @@ class Base:
     # B183 (lot L1, 27/10) : clé de comparaison de chaque intitulé, calculée une fois par connexion (la base est en
     # lecture seule) au lieu d'une fois par fiche et par recherche.
     cles_intitule: dict[str, str] | None = field(default=None, repr=False)
+    # Train P1 (B195, ordre 2026-10-27-1915) : clés de domaine principal admises, lues une fois par connexion. Mesure du
+    # 27/10 sur la base L3 : la requête DISTINCT sur la vue récursive rangement_lu prend 53 ms (12 ms sur la v2p), et
+    # chaque recherche par domaine la rejouait.
+    domaines_admis: list[str] | None = field(default=None, repr=False)
 
     def cle_intitule(self, id_: str, intitule: str | None) -> str:
         if self.cles_intitule is None:
@@ -248,8 +252,10 @@ def _rechercher(base: Base, *, espaces: tuple[str, ...], types, filieres, intitu
         # Domaines (marche M3, ordre 2026-10-04-1548) : le rangement PRINCIPAL lu par la vue rangement_lu (P5), jamais
         # un secondaire. Mesure du 04/10 sur la base a49826ee3c9f : « maths » en principal = 554 fiches, 740 avec les
         # secondaires, dont 58 LAS et 23 PASS.
-        admis = [r[0] for r in base.con.execute(
-            "SELECT DISTINCT cle FROM rangement_lu WHERE role = 'principal' ORDER BY cle")]
+        if base.domaines_admis is None:
+            base.domaines_admis = [r[0] for r in base.con.execute(
+                "SELECT DISTINCT cle FROM rangement_lu WHERE role = 'principal' ORDER BY cle")]
+        admis = base.domaines_admis
         inconnus = [d for d in domaines if d not in admis]
         if inconnus:
             raise FiltreInvalide(f"domaines inconnus {inconnus} ; admis : {', '.join(admis)}")

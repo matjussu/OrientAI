@@ -21,6 +21,8 @@ from pathlib import Path
 
 REGLES = json.loads(Path(__file__).with_name("perimetre.json").read_text(encoding="utf-8"))
 EMPLACEMENT = "{{PERIMETRE}}"
+# Relecture P1 (Matteo 13687) : phrase fixe sur les écoles spécifiques, ajoutée aux deux phrases ; à retirer en P2 (B235).
+FIXE = {k: v for k, v in REGLES.get("fixe_p1", {}).items() if not k.startswith("_")}
 # La phrase de la v7.1 (prompt l. 59, PERIMETRE_VIDE de la v2l), rendue par le levier `perimetre_fige`.
 FIGEE = "Tes sources couvrent en détail les maths, l'informatique, le numérique et la santé."
 
@@ -90,8 +92,13 @@ class Perimetre:
         evoques = set().union(*(_racines(aff[k][0]) for k in non_couverts)) if non_couverts else set()
         rattaches = []
         groupes: dict[tuple, list] = {}
+        # Train P1 (B195) : la vue récursive lue une fois. Mesure du 27/10 sur la base L3 (30 043 formations) : une
+        # requête par formation prenait 175 s à l'ouverture, la vue entière se lit en 0,9 s ; même ensemble par fiche.
+        principaux: dict[str, set[str]] = {}
+        for fid, cle in con.execute("SELECT id, cle FROM rangement_lu WHERE role = 'principal'"):
+            principaux.setdefault(fid, set()).add(cle)
         for fid, dom, regle, typ, fil in con.execute("SELECT id, domaine, domaine_regle, type, filiere FROM formation"):
-            ps = {r[0] for r in con.execute("SELECT cle FROM rangement_lu WHERE id = ? AND role = 'principal'", (fid,))}
+            ps = principaux.get(fid, set())
             g = groupes.setdefault((REGLES["inclusion"][dom], regle), [0, 0, {}, set()])
             g[0] += 1
             g[1] += bool(ps - couverts)
@@ -132,15 +139,16 @@ class Perimetre:
                     "que par des formations rattachées à ceux-là"
                     + (f", par exemple {exemples}" if exemples else "")
                     + ". Pour ces autres domaines, ce n'est jamais la liste complète.")
-        return txt
+        return f"{txt} {FIXE['prompt']}" if FIXE else txt
 
     def phrase_vide(self) -> str:
         """`PERIMETRE_VIDE` de la v2n : la phrase d'une recherche qui ne rend rien."""
         couverts = ("l'informatique, le numérique, la santé et les maths" if _sabotage() == "perimetre_fige"
                     else _liste([REGLES["phrase"][k] for k in self.couverts]))
+        fixe = f" {FIXE['vide']}" if FIXE else ""
         return (f"0 dans la base ne veut pas dire 0 en réalité : la base couvre en détail {couverts}, et l'apprentissage "
-                "seulement en partie. Élargis ou reformule la recherche ; sinon dis « je n'en trouve pas dans ma base », "
-                "jamais « il n'en existe pas ».")
+                f"seulement en partie.{fixe} Élargis ou reformule la recherche ; sinon dis « je n'en trouve pas dans ma "
+                "base », jamais « il n'en existe pas ».")
 
     def nommes(self, texte: str | None) -> list[str]:
         """Domaines non couverts dont la demande écrit le libellé relu en entier (« droit », « sport »)."""

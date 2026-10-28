@@ -110,7 +110,7 @@ def test_v1_nominal_ordre_et_champs(api):
                                   "sources_ids": ["parcoursup:2025"]}
     assert t[3]["content"] == "Près de Lille, voici ..."
     fin = t[4]
-    assert fin["version"] == sv2.VERSION == "v2p" and fin["secours"] == "aucun" and fin["court_circuit"] is False
+    assert fin["version"] == sv2.VERSION == "v2r" and fin["secours"] == "aucun" and fin["court_circuit"] is False
     assert fin["conversation_id"] == "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90" and fin["latency_ms"] >= 0
 
 
@@ -247,7 +247,7 @@ def test_c4_historique_client_repris_seulement_si_etat_neuf(api):
 def test_sante_v2(api):
     c, s, _ = api({"reponse": "ok"})
     v2 = c.get("/health").json()["v2"]
-    assert v2["ok"] is True and v2["version"] == "v2p" and v2["instances_attendues"] == 1
+    assert v2["ok"] is True and v2["version"] == "v2r" and v2["instances_attendues"] == 1
     assert v2["src_v2_sha"] == "e7a56e1904ce" and "conversations_actives" in v2
 
 

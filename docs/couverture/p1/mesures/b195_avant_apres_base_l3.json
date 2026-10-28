@@ -1,0 +1,330 @@
+{
+ "base": "data/processed/base_etape_c.sqlite",
+ "ouverture_s": 2.99,
+ "appels": [
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "licence"
+    ],
+    "communes": [
+     "Lyon"
+    ]
+   },
+   "avant_ms": 6.2,
+   "apres_ms": 4.0,
+   "sortie_identique": true,
+   "longueur": 4627,
+   "secondaires": false
+  },
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "droit"
+   },
+   "avant_ms": 76.3,
+   "apres_ms": 79.9,
+   "sortie_identique": true,
+   "longueur": 4286,
+   "secondaires": false
+  },
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "bts"
+    ],
+    "intitule_contient": "commerce"
+   },
+   "avant_ms": 56.6,
+   "apres_ms": 58.1,
+   "sortie_identique": true,
+   "longueur": 3838,
+   "secondaires": false
+  },
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "domaines": [
+     "info"
+    ],
+    "departements": [
+     "33"
+    ]
+   },
+   "avant_ms": 100.3,
+   "apres_ms": 66.3,
+   "sortie_identique": true,
+   "longueur": 4710,
+   "secondaires": false
+  },
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "domaines": [
+     "sante"
+    ],
+    "regions": [
+     "Bretagne"
+    ]
+   },
+   "avant_ms": 257.5,
+   "apres_ms": 98.7,
+   "sortie_identique": true,
+   "longueur": 4132,
+   "secondaires": false
+  },
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "but"
+    ],
+    "departements": [
+     "75",
+     "92"
+    ]
+   },
+   "avant_ms": 6.0,
+   "apres_ms": 5.7,
+   "sortie_identique": true,
+   "longueur": 4467,
+   "secondaires": false
+  },
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "domaines": [
+     "eco_gestion"
+    ],
+    "communes": [
+     "Paris"
+    ],
+    "types": [
+     "licence"
+    ]
+   },
+   "avant_ms": 376.1,
+   "apres_ms": 106.9,
+   "sortie_identique": true,
+   "longueur": 4928,
+   "secondaires": true
+  },
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "cpge"
+    ],
+    "regions": [
+     "Occitanie"
+    ],
+    "apprentissage": false
+   },
+   "avant_ms": 24.2,
+   "apres_ms": 24.0,
+   "sortie_identique": true,
+   "longueur": 3663,
+   "secondaires": false
+  },
+  {
+   "outil": "chercher_masters",
+   "arguments": {
+    "mention_contient": "droit"
+   },
+   "avant_ms": 55.0,
+   "apres_ms": 55.1,
+   "sortie_identique": true,
+   "longueur": 7895,
+   "secondaires": false
+  },
+  {
+   "outil": "chercher_masters",
+   "arguments": {
+    "domaines": [
+     "maths"
+    ],
+    "regions": [
+     "Île-de-France"
+    ]
+   },
+   "avant_ms": 0.1,
+   "apres_ms": 0.1,
+   "sortie_identique": true,
+   "longueur": 112,
+   "secondaires": false
+  },
+  {
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "BTS management commercial opérationnel"
+   },
+   "avant_ms": 65.9,
+   "apres_ms": 66.0,
+   "sortie_identique": true,
+   "longueur": 1915,
+   "secondaires": false
+  },
+  {
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "licence de psychologie à Bordeaux"
+   },
+   "avant_ms": 42.8,
+   "apres_ms": 43.9,
+   "sortie_identique": true,
+   "longueur": 1747,
+   "secondaires": false
+  },
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "domaines": [
+     "maths"
+    ],
+    "communes": [
+     "Poitiers"
+    ]
+   },
+   "avant_ms": 141.0,
+   "apres_ms": 81.5,
+   "sortie_identique": true,
+   "longueur": 1081,
+   "secondaires": true
+  },
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "domaines": [
+     "vie"
+    ],
+    "types": [
+     "licence"
+    ],
+    "regions": [
+     "Bretagne"
+    ]
+   },
+   "avant_ms": 268.2,
+   "apres_ms": 122.9,
+   "sortie_identique": true,
+   "longueur": 3705,
+   "secondaires": true
+  },
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "domaines": [
+     "droit"
+    ],
+    "communes": [
+     "Lyon"
+    ]
+   },
+   "avant_ms": 71.1,
+   "apres_ms": 63.1,
+   "sortie_identique": true,
+   "longueur": 3780,
+   "secondaires": true
+  },
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "domaines": [
+     "sciences_humaines"
+    ],
+    "types": [
+     "licence",
+     "las"
+    ]
+   },
+   "avant_ms": 2343.1,
+   "apres_ms": 120.7,
+   "sortie_identique": true,
+   "longueur": 5326,
+   "secondaires": true
+  },
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "domaines": [
+     "info"
+    ],
+    "types": [
+     "cpge"
+    ]
+   },
+   "avant_ms": 5016.8,
+   "apres_ms": 124.1,
+   "sortie_identique": true,
+   "longueur": 974,
+   "secondaires": true
+  },
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "domaines": [
+     "maths"
+    ],
+    "types": [
+     "cpge"
+    ],
+    "regions": [
+     "Île-de-France"
+    ]
+   },
+   "avant_ms": 1840.2,
+   "apres_ms": 193.2,
+   "sortie_identique": true,
+   "longueur": 4157,
+   "secondaires": true
+  },
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "domaines": [
+     "physique_chimie"
+    ],
+    "types": [
+     "licence"
+    ]
+   },
+   "avant_ms": 4499.9,
+   "apres_ms": 130.6,
+   "sortie_identique": true,
+   "longueur": 6037,
+   "secondaires": true
+  },
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "domaines": [
+     "tourisme_hotellerie"
+    ],
+    "regions": [
+     "Bretagne"
+    ]
+   },
+   "avant_ms": 346.1,
+   "apres_ms": 126.1,
+   "sortie_identique": true,
+   "longueur": 3683,
+   "secondaires": false
+  },
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "domaines": [
+     "enseignement"
+    ]
+   },
+   "avant_ms": 3713.4,
+   "apres_ms": 126.1,
+   "sortie_identique": true,
+   "longueur": 754,
+   "secondaires": false
+  }
+ ],
+ "sorties_differentes": 0
+}

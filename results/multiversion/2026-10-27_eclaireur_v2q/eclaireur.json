@@ -1,0 +1,170 @@
+{
+ "v2q": {
+  "tours": 12,
+  "erreurs": [],
+  "pannes_b153": [],
+  "servis_en_partie_par_mistral": [],
+  "latence_mediane_s": 38.31,
+  "latence_p90_s": 103.98,
+  "premier_appel_s_mediane": 0.99,
+  "premier_appel_raisonnement": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "effort_premier_appel": [
+   "none"
+  ],
+  "appels_par_tour_mediane": 3.5,
+  "appels_total": 40,
+  "recherches_par_tour_mediane": 4.0,
+  "sans_recherche": [
+   "V-INF-18",
+   "V-MAT-12",
+   "V-MAT-11"
+  ],
+  "echeances": [
+   "V-SAN-12"
+  ],
+  "secours": {
+   "V-SAN-12": "brouillon"
+  },
+  "garanties_rouges": {},
+  "cout_facture_usd": 1.259613,
+  "cout_facture_inconnu": [],
+  "cout_par_tour_mediane": 0.1,
+  "cout_par_tour_max": 0.212833
+ },
+ "v2p": {
+  "tours": 12,
+  "erreurs": [],
+  "pannes_b153": [],
+  "servis_en_partie_par_mistral": [],
+  "latence_mediane_s": 58.7,
+  "latence_p90_s": 121.44,
+  "premier_appel_s_mediane": 10.48,
+  "premier_appel_raisonnement": [
+   945,
+   1623,
+   1905,
+   706,
+   379,
+   960,
+   1249,
+   1772,
+   9060,
+   998,
+   4070,
+   850
+  ],
+  "effort_premier_appel": [
+   "None"
+  ],
+  "appels_par_tour_mediane": 2.5,
+  "appels_total": 38,
+  "recherches_par_tour_mediane": 5.0,
+  "sans_recherche": [
+   "V-INF-18",
+   "V-MAT-12",
+   "V-MAT-11"
+  ],
+  "echeances": [
+   "V-SAN-03",
+   "V-INF-21",
+   "V-INF-07",
+   "V-SAN-17",
+   "V-SAN-12"
+  ],
+  "secours": {
+   "V-SAN-03": "brouillon",
+   "V-INF-21": "brouillon",
+   "V-INF-07": "fiches",
+   "V-SAN-17": "vide",
+   "V-SAN-12": "brouillon"
+  },
+  "garanties_rouges": {},
+  "cout_facture_usd": 1.320316,
+  "cout_facture_inconnu": [],
+  "cout_par_tour_mediane": 0.1,
+  "cout_par_tour_max": 0.218954
+ },
+ "apparie": {
+  "paires": 12,
+  "ids": [
+   "V-INF-01",
+   "V-INF-17",
+   "V-SAN-03",
+   "V-INF-21",
+   "V-INF-07",
+   "V-INF-18",
+   "V-MAT-12",
+   "V-MAT-11",
+   "V-SAN-17",
+   "V-MAT-10",
+   "V-SAN-12",
+   "V-MAT-09"
+  ],
+  "ecart_latence_s": {
+   "mediane": -17.83,
+   "p10": -68.69999999999999,
+   "p90": 22.819999999999993,
+   "par_question": {
+    "V-INF-01": 43.3,
+    "V-INF-17": -5.4,
+    "V-SAN-03": -97.0,
+    "V-INF-21": -68.7,
+    "V-INF-07": -18.9,
+    "V-INF-18": -10.0,
+    "V-MAT-12": -16.7,
+    "V-MAT-11": -29.9,
+    "V-SAN-17": -52.5,
+    "V-MAT-10": 22.8,
+    "V-SAN-12": 0.7,
+    "V-MAT-09": -25.2
+   }
+  },
+  "ecart_premier_appel_s": {
+   "mediane": -9.51,
+   "p10": -28.01,
+   "p90": -2.21
+  },
+  "ecart_appels_par_tour": {
+   "V-INF-01": 2,
+   "V-INF-17": 1,
+   "V-SAN-03": -1,
+   "V-INF-21": 1,
+   "V-INF-07": 2,
+   "V-INF-18": -1,
+   "V-MAT-12": -1,
+   "V-MAT-11": -1,
+   "V-SAN-17": 1,
+   "V-MAT-10": 1,
+   "V-SAN-12": -1,
+   "V-MAT-09": -1
+  },
+  "sans_recherche_v2q_seule": [],
+  "moins_de_recherches_v2q": {
+   "V-SAN-03": [
+    3,
+    6
+   ]
+  },
+  "ecart_cout_usd": {
+   "v2q": 1.259613,
+   "v2p": 1.320316
+  }
+ },
+ "budget_registre_usd": {
+  "mistral": 2.579929
+ },
+ "recompte_usd": 2.579929
+}

@@ -63,7 +63,20 @@ def test_catalogue_v2g_ajoute_suites_et_domaines():
 def test_cles_de_domaines_egales_a_la_vue():
     with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
         cles = {r[0] for r in con.execute("SELECT DISTINCT cle FROM rangement_lu WHERE role = 'principal'")}
-    assert set(o.DomaineCle.__args__) == cles and len(cles) == 12
+    # Train P1 (B180) : 17 clés sur la base L3 (12 sur la v2p), lues dans perimetre.json.
+    assert set(o.DomaineCle.__args__) == cles and len(cles) == 17
+
+
+@SANS_BASE
+def test_ouverture_refuse_un_domaine_absent_de_domainecle(monkeypatch):
+    """B180 : un domaine principal de la base que le modèle ne peut pas demander serait invisible au filtre ; l'ouverture
+    le refuse. Falsification : le levier `domaines_figes` retire le contrôle, et la même ouverture passe."""
+    from typing import Literal
+    monkeypatch.setattr(o, "DomaineCle", Literal[tuple(sorted(set(o.DomaineCle.__args__) - {"securite"}))])
+    with pytest.raises(ValueError, match="securite"):
+        o.Outils(fil=True)
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "domaines_figes")
+    o.Outils(fil=True)
 
 
 @SANS_BASE
@@ -79,10 +92,12 @@ def test_outils_v2f_refusent_suites_et_domaines():
 def test_domaines_filtre_le_principal_et_decompte_par_type(fil):
     r = fil.executer("chercher_formations", {"domaines": ["maths"], "limite": 5})
     assert r.erreur is None and r.meta["nb_resultats"] == sum(r.meta["par_type"].values())
-    assert r.meta["par_type"]["licence"] == 165 and r.meta["par_type"]["cpge"] == 165 and "las" not in r.meta["par_type"]
+    # Base L3 (train P1, mesuré le 27/10) : 182 licences (165 sur la v2p, que le code v2r redonne sur la base v2p), 165
+    # CPGE ; masters 313 (180).
+    assert r.meta["par_type"]["licence"] == 182 and r.meta["par_type"]["cpge"] == 165 and "las" not in r.meta["par_type"]
     assert "Par type : " in r.texte
     m = fil.executer("chercher_masters", {"domaines": ["maths"], "limite": 5})
-    assert m.meta["par_type"] == {"master": 180}
+    assert m.meta["par_type"] == {"master": 313}
     assert fil.executer("chercher_formations", {"domaines": ["math"]}).erreur == "parametres_invalides"
 
 

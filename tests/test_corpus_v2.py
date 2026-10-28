@@ -52,12 +52,13 @@ def _base_factice(n: int) -> sqlite3.Connection:
 
 
 def test_le_controle_du_compte_sait_rougir(corpus):
-    assert cn.ecart_compte_fiche(corpus, _base_factice(3345)) is None
-    assert cn.ecart_compte_fiche(corpus, _base_factice(3408)) == "la fiche cite 3345 formations, la base en range 3408"
+    # Train P1 (13687) : la fiche cite 29 649 formations (17 domaines, base L3).
+    assert cn.ecart_compte_fiche(corpus, _base_factice(29649)) is None
+    assert cn.ecart_compte_fiche(corpus, _base_factice(29712)) == "la fiche cite 29649 formations, la base en range 29712"
 
 
 def test_une_fiche_a_deux_domaines_compte_une_fois(corpus):
-    con = _base_factice(3345)
+    con = _base_factice(29649)
     con.execute("INSERT INTO rangement_lu VALUES ('psup:0', 'principal', 'maths')")      # même fiche, second domaine
     assert cn.ecart_compte_fiche(corpus, con) is None
 
@@ -127,15 +128,15 @@ def test_levier_fiche_au_seuil(monkeypatch):
 
 
 @pytest.mark.skipif(not BASE.exists(), reason="base de l'étape C absente")
-def test_demarrage_v2p_refuse_une_fiche_au_compte_faux(monkeypatch):
+def test_demarrage_v2r_refuse_une_fiche_au_compte_faux(monkeypatch):
     """Matteo 12283, appliqué au démarrage : une fiche qui ne cite plus le compte de la base servie arrête la version
-    servie (v2p depuis l'ordre 2026-10-26-1800)."""
+    servie (v2r depuis l'ordre 2026-10-27-1915)."""
     from src.api import v2 as sv2
     for k in ("ORIENTIA_SABOTAGE_PROD", "ORIENTIA_SABOTAGE_V2", "ORIENTIA_SABOTAGE_ROUTEUR", "ORIENTIA_BASE_C_PATH"):
         monkeypatch.delenv(k, raising=False)
-    monkeypatch.setattr(sv2, "VERSION", "v2p")
-    if sv2._sha256_fichier(BASE) != sv2.ATTENDU_V2P["base_sha256"]:
-        pytest.skip("la base locale n'est pas la base de la v2p mesurée")
+    monkeypatch.setattr(sv2, "VERSION", "v2r")
+    if sv2._sha256_fichier(BASE) != sv2.ATTENDU_V2R["base_sha256"]:
+        pytest.skip("la base locale n'est pas la base de la v2r mesurée")
     sv2.verifier_empreintes(BASE)                                          # témoin : la vraie fiche passe
     monkeypatch.setattr(cn, "ecart_compte_fiche", lambda c, con: "la fiche cite 3408 formations, la base en range 3345")
     with pytest.raises(sv2.V2Indisponible, match="Comment je fonctionne"):
