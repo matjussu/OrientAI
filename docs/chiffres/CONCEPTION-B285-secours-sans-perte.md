@@ -73,3 +73,19 @@ non nulle : écartée. Un chiffre libre reste retiré.
   - Libellé proposé, qui dit ce qu'il mesure : « Part des terminales générales parmi les candidats pouvant recevoir une
     proposition » (et techno, pro).
   - Le jeton se résout sur le libellé affiché : le modèle recopiera le nouveau, rien à changer de mon côté.
+
+## 7. Codé (28/10, 59eb6a45), et ce qui a changé par rapport à la conception
+
+- Repère d'un jeton invalide : « (chiffre à vérifier sur sa fiche officielle) » (texte de Jarvis), au lieu de « (à lire
+  sur sa fiche officielle) ». Un identifiant jamais rendu reste retiré : désigner une formation que l'outil n'a pas
+  rendue n'est pas une valeur manquante.
+- Contrôle d'année étendu : une année écrite qui contredit celle de la valeur rend la paire suspecte, que la formation
+  soit désignée ou non (avant, le cas non désigné sautait ce contrôle).
+- Un jeton invalide n'est pas nommé : le repère suffit, il n'y a pas de paire à prouver.
+- Jeton de citation (réserve de Jarvis, forme validée le 28/10) : `[[id#Texte publié par la source]]`, rendu par le texte
+  du bloc `[fiche id]` recopié à l'octet, « (selon l'Onisep, EPITA Paris, 2024) » ; coupe au-delà de 300 caractères
+  marquée « […] ». Levier `citation_autre_fiche` rouge.
+- Preuve livrée : levier `nom_secours_autre_formation` (5 tests rouges) ; témoin Saint-Charles retiré avec et sans
+  échéance (dépassement httpx réel dans le pipeline à doublures) ; secours sans aucune phrase retirée ; rejeu des 24
+  tours (`mesures/rejeu_b285.py`) : 16 phrases retirées avant, 3 après (chiffres libres), 17 paires contrôlées par un
+  calcul indépendant, 0 fausse.
