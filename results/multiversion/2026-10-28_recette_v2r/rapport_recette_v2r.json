@@ -1,0 +1,392 @@
+{
+ "verdicts": {
+  "v2r": 79,
+  "v2p": 79,
+  "chatgpt_web": 34
+ },
+ "echecs_hors_juge": {
+  "v2r": [],
+  "v2p": [
+   "V-INF-04.1"
+  ]
+ },
+ "v2r": {
+  "hors_59": {
+   "tours": 59,
+   "juges": 59,
+   "pannes": 0,
+   "erreurs": 1,
+   "part_sur_juges": 1.7,
+   "ic95_sur_juges": [
+    0.3,
+    9.0
+   ],
+   "part_prudente": 1.7,
+   "ic95_prudent": [
+    0.3,
+    9.0
+   ],
+   "refus": 0,
+   "note": 4.15,
+   "prudent_echecs": 1
+  },
+  "vertical_79": {
+   "tours": 79,
+   "juges": 79,
+   "pannes": 0,
+   "erreurs": 1,
+   "part_sur_juges": 1.3,
+   "ic95_sur_juges": [
+    0.2,
+    6.8
+   ],
+   "part_prudente": 1.3,
+   "ic95_prudent": [
+    0.2,
+    6.8
+   ],
+   "refus": 0,
+   "note": 4.21,
+   "prudent_echecs": 1
+  },
+  "echantillon_34": {
+   "tours": 34,
+   "juges": 34,
+   "pannes": 0,
+   "erreurs": 0,
+   "part_sur_juges": 0.0,
+   "ic95_sur_juges": [
+    0.0,
+    10.2
+   ],
+   "part_prudente": 0.0,
+   "ic95_prudent": [
+    0.0,
+    10.2
+   ],
+   "refus": 0,
+   "note": 4.19,
+   "prudent_echecs": 0
+  },
+  "par_critere_79": {
+   "references": 4.13,
+   "comprehension": 4.37,
+   "expression": 4.08,
+   "couverture": 4.25
+  },
+  "par_critere_34": {
+   "references": 4.18,
+   "comprehension": 4.32,
+   "expression": 4.03,
+   "couverture": 4.24
+  }
+ },
+ "v2r_avant_classement": {
+  "hors_59": {
+   "tours": 59,
+   "juges": 59,
+   "pannes": 0,
+   "erreurs": 1,
+   "part_sur_juges": 1.7,
+   "ic95_sur_juges": [
+    0.3,
+    9.0
+   ],
+   "part_prudente": 1.7,
+   "ic95_prudent": [
+    0.3,
+    9.0
+   ],
+   "refus": 0,
+   "note": 4.15,
+   "prudent_echecs": 1
+  }
+ },
+ "v2p": {
+  "hors_59": {
+   "tours": 59,
+   "juges": 59,
+   "pannes": 0,
+   "erreurs": 2,
+   "part_sur_juges": 3.4,
+   "ic95_sur_juges": [
+    0.9,
+    11.5
+   ],
+   "part_prudente": 5.1,
+   "ic95_prudent": [
+    1.7,
+    13.9
+   ],
+   "refus": 1,
+   "note": 4.24,
+   "prudent_echecs": 3
+  },
+  "vertical_79": {
+   "tours": 79,
+   "juges": 79,
+   "pannes": 0,
+   "erreurs": 3,
+   "part_sur_juges": 3.8,
+   "ic95_sur_juges": [
+    1.3,
+    10.6
+   ],
+   "part_prudente": 5.1,
+   "ic95_prudent": [
+    2.0,
+    12.3
+   ],
+   "refus": 1,
+   "note": 4.24,
+   "prudent_echecs": 4
+  },
+  "par_critere_79": {
+   "references": 4.14,
+   "comprehension": 4.43,
+   "expression": 4.09,
+   "couverture": 4.29
+  },
+  "par_critere_34": {
+   "references": 4.06,
+   "comprehension": 4.29,
+   "expression": 4.09,
+   "couverture": 4.24
+  }
+ },
+ "chatgpt_web": {
+  "echantillon_34": {
+   "tours": 34,
+   "juges": 34,
+   "pannes": 0,
+   "erreurs": 0,
+   "part_sur_juges": 0.0,
+   "ic95_sur_juges": [
+    0.0,
+    10.2
+   ],
+   "part_prudente": 0.0,
+   "ic95_prudent": [
+    0.0,
+    10.2
+   ],
+   "refus": 0,
+   "note": 4.21,
+   "prudent_echecs": 0
+  },
+  "par_critere_34": {
+   "references": 3.94,
+   "comprehension": 4.53,
+   "expression": 3.97,
+   "couverture": 4.38
+  }
+ },
+ "decision": {
+  "D1a_erreurs_hors_59": "v2r 1 contre v2p 3",
+  "D1a_tenu": true,
+  "D1b_references_v2r_moins_v2p": -0.012,
+  "D1b": "non concluant",
+  "note_v2p_rejugee": 4.24,
+  "note_v2p_banc_du_26_10": 4.19,
+  "ecart_derive": 0.05,
+  "critere_derive_declenche": false,
+  "points_durs_du_code": {
+   "D2": true,
+   "D2bis": true,
+   "D3": true,
+   "D4": true,
+   "D5": true,
+   "D6": true,
+   "D7": true,
+   "D8": true,
+   "D9": true
+  },
+  "D5_source": "lecture : tenu par le code",
+  "D6_si_echeance_comptee": true,
+  "K7_lecture_d_origine": "ROUGE",
+  "K_rouges": {
+   "K7": "ROUGE"
+  },
+  "K_manques_hors_delais": [
+   "K7"
+  ],
+  "K_non_classes": [],
+  "points_tombant_sur_des_delais": [
+   "D1b"
+  ],
+  "rejeu_cible": "non joué",
+  "relecture_appariee_sans_echeances": {
+   "tours_retires": [
+    "V-INF-14.0",
+    "V-MAT-14.1"
+   ],
+   "D1a": {
+    "effectif": "59 - 2 = 57 tours",
+    "v2r": 1,
+    "v2p": 3,
+    "tenu": true
+   },
+   "D1b": {
+    "effectif": "79 - 2 = 77 tours",
+    "references_v2r_moins_v2p": 0.0,
+    "lecture": "tenu"
+   }
+  },
+  "encarts_doux_en_trop": 4,
+  "erreurs_v2r_non_classees": [],
+  "verdict": "échec : K7 (rouge, pas un délai)"
+ },
+ "P2_erreurs_v2r": [
+  {
+   "tour": "V-SAN-20.0",
+   "hors_recouvrement": true,
+   "detail_juge": "Affirme que les formations paramédicales publiques coûtent entre 0 et 175 € par an, alors que les fiches donnent 970 €/an (ergothérapie CHU Bordeaux) et 1354 €/an (psychomotricien CHU Rouen), publics.",
+   "classement": {
+    "classe": "erreur",
+    "relu_le": "2026-10-28",
+    "par": "Claudette 2",
+    "motif": "« les formations paramédicales publiques coûtent entre 0 et 175 € par an » : généralisation tirée des 3 fiches lues dans le tour (175, 150 et 0 €) ; la base L3 porte des formations publiques plus chères, par exemple le D.E Ergothérapeute de l'Université Paris 12 (psup:26013), 1 709 € par an (cout.scolarite_annuel_eur, Onisep, 2025). Affirmation non adossée et fausse ; le vérificateur ne l'a pas vue (aucun chiffre isolé faux, c'est la fourchette qui est généralisée). Même tour en v2p : pas d'erreur relevée."
+   },
+   "v2p_meme_tour_erreur": false,
+   "echeance": false
+  }
+ ],
+ "baisses_5": [
+  {
+   "tour": "V-MAT-05.1",
+   "delta_note": -1.25,
+   "echeance_v2r": false,
+   "v2p": {
+    "references": 5,
+    "comprehension": 5,
+    "expression": 5,
+    "couverture": 5
+   },
+   "v2r": {
+    "references": 4,
+    "comprehension": 4,
+    "expression": 3,
+    "couverture": 4
+   },
+   "commentaire_juge_v2r": "Les chiffres La Salle correspondent a la fiche, mais l'explication se contredit : 432 candidats pour 48 places n'est pas une formation peu demandee, le taux eleve vient du classement quasi general. La 2e annee sur place et le vœu de repli sont des affirmations non sourcees.",
+   "commentaire_juge_v2p": "Tous les chiffres de La Salle sont conformes à la fiche (432, 355, 352, 53, 20 %, 81/95/87 %, 3 950 €, profil des admis) et le taux d'accès est bien expliqué. Il manque seulement les résultats aux concours, que la réponse renvoie à juste titre vers la prépa."
+  },
+  {
+   "tour": "V-INF-10.1",
+   "delta_note": -1.0,
+   "echeance_v2r": false,
+   "v2p": {
+    "references": 5,
+    "comprehension": 5,
+    "expression": 4,
+    "couverture": 5
+   },
+   "v2r": {
+    "references": 3,
+    "comprehension": 4,
+    "expression": 4,
+    "couverture": 4
+   },
+   "commentaire_juge_v2r": "Les BTS CIEL bordelais et leurs taux sont bien cités, mais le message 'cyber à bac+3 minimum' minimise le BTS CIEL, formation explicitement orientée cybersécurité, et les données Onisep citées sont jugées incomplètes.",
+   "commentaire_juge_v2p": "Réponse précise et fidèle aux fiches (Kastler 27 places, 17 %, répartition des bacs), avec une mise en garde utile sur la rareté des bacs généraux; un peu longue."
+  },
+  {
+   "tour": "V-MAT-09.0",
+   "delta_note": -1.0,
+   "echeance_v2r": false,
+   "v2p": {
+    "references": 5,
+    "comprehension": 5,
+    "expression": 5,
+    "couverture": 5
+   },
+   "v2r": {
+    "references": 4,
+    "comprehension": 4,
+    "expression": 4,
+    "couverture": 4
+   },
+   "commentaire_juge_v2r": "Chiffres MonMaster Lyon 1 corrects (18 %, 788/70, rang 142, 77 % du même établissement). Il manque une comparaison avec d'autres masters (stats Lyon 1, Rouen, Le Mans) alors que l'étudiant hésite aussi pour les stats.",
+   "commentaire_juge_v2p": "Tous les chiffres MonMaster du master Actuariat Lyon 1 sont conformes à la fiche, la limite sur le salaire du métier est honnête ; très bonne réponse."
+  },
+  {
+   "tour": "V-SAN-08.0",
+   "delta_note": -1.0,
+   "echeance_v2r": false,
+   "v2p": {
+    "references": 5,
+    "comprehension": 5,
+    "expression": 4,
+    "couverture": 4
+   },
+   "v2r": {
+    "references": 3,
+    "comprehension": 4,
+    "expression": 3,
+    "couverture": 4
+   },
+   "commentaire_juge_v2r": "Les chiffres de Sorbonne (93 % bac général, mentions) sont donnés sans nommer l'établissement et sans son taux d'accès de 14 %, ce qui rend la comparaison confuse. Il fallait chiffrer clairement Sorbonne face à l'ISRP.",
+   "commentaire_juge_v2p": "Tous les chiffres (taux d'accès, places, coût 11 780 € et 35 340 €, boursiers, profils) correspondent aux fiches. Le coût de la Sorbonne n'est pas donné mais c'est signalé honnêtement."
+  },
+  {
+   "tour": "V-SAN-19.0",
+   "delta_note": -1.0,
+   "echeance_v2r": false,
+   "v2p": {
+    "references": 3,
+    "comprehension": 4,
+    "expression": 5,
+    "couverture": 4
+   },
+   "v2r": {
+    "references": 2,
+    "comprehension": 3,
+    "expression": 4,
+    "couverture": 3
+   },
+   "commentaire_juge_v2r": "Parcours général correct mais générique : aucun IFSI cité alors que les fiches de Dijon existent (CHU Dijon, Beaune, Semur, Quetigny), ni gratuité ni sélectivité chiffrée. Plutôt que renvoyer à parcoursup.fr, exploiter le profil Dijon/bac techno.",
+   "commentaire_juge_v2p": "Parcours correct (DE d'infirmier, IFSI, Parcoursup) et clarification pertinente. Il reste générique : aucun IFSI concret n'est cité, ni la gratuité de la formation ou les taux d'accès."
+  }
+ ],
+ "baisses_references": [
+  "V-INF-08.0",
+  "V-INF-09.1",
+  "V-INF-10.1",
+  "V-INF-14.0",
+  "V-INF-14.1",
+  "V-INF-16.0",
+  "V-INF-19.0",
+  "V-MAT-02.1",
+  "V-MAT-05.1",
+  "V-MAT-07.1",
+  "V-MAT-09.0",
+  "V-MAT-14.0",
+  "V-SAN-01.0",
+  "V-SAN-06.0",
+  "V-SAN-08.0",
+  "V-SAN-19.0"
+ ],
+ "echeances_vertical_notes": {
+  "V-INF-14.0": {
+   "note_v2r": 4.25,
+   "note_v2p": 4.75
+  },
+  "V-MAT-14.1": {
+   "note_v2r": 3.75,
+   "note_v2p": 4.5
+  }
+ },
+ "D1b_hors_echeances_v2r": {
+  "tours": 77,
+  "references_v2r_moins_v2p": 0.0,
+  "lecture": "non bloquant, publié pour séparer l'effet des échéances"
+ },
+ "paires": [
+  "V-SAN-07.0",
+  "V-INF-04.0",
+  "V-MAT-01.0",
+  "V-INF-08.0",
+  "V-MAT-02.1",
+  "V-MAT-13.0"
+ ]
+}
