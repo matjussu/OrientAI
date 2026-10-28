@@ -1,0 +1,15 @@
+2026-10-28T07:05:32+00:00
+/health v2 contre empreintes_attendues.json de main : 9 sur 9 écarts []
+{"ok": true, "version": "v2r", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v8", "prompt_fichier_sha": "6cc3df7891b4", "src_v2_sha": "bcfb243c8b67", "base_sha_fichier": "53587eaf2615", "corpus_sha": "7854a6a1a048", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "d85f7f1d4d0c", "memoire_ttl_s": 7200.0, "conversations_actives": 0, "instances_attendues": 1, "cerveau": {"actif": "scaleway", "modele": "glm-5.3", "serveur": "https://api.scaleway.ai", "secours": {"fournisseur": "mistral", "modele": "zai-glm-5-3", "serveur": "https://api.eu.mistral.ai"}, "silence_s": 15.0, "demande": "scaleway", "anomalie": null, "sabotage": null}}
+mistral_cle {'actif': True, 'ok': True, 'statut': 200, 'il_y_a_s': 0.0}
+== temoins_filets sante
+{"actif": "scaleway", "modele": "glm-5.3", "serveur": "https://api.scaleway.ai", "secours": {"fournisseur": "mistral", "modele": "zai-glm-5-3", "serveur": "https://api.eu.mistral.ai"}, "silence_s": 15.0, "demande": "scaleway", "anomalie": null, "sabotage": null}
+VERT
+== commit du déploiement
+78416130 SUCCESS 2026-10-28T07:00:10.489Z 90624c9f4768e469f7f176c4c3b2a604392ad0d1
+d821beda SKIPPED 2026-10-28T06:20:46.702Z ecef39bee26cce8aafec9543c777930a1dad2db6
+90768cda REMOVED 2026-10-27T17:52:51.676Z fd84ccac5c69b84a5707023026ecbd903551c8a2
+src/api/garde_rendu.py présent dans 90624c9f
+src/api/flux_scaleway.py présent dans 90624c9f
+1
+SILENCE_S = 15.0
