@@ -16,6 +16,18 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 28/10/2026, ~13h20 Paris : train P2, relecture P2 recopiée (13739), B232 B225 B269 B261 codés, attente du tour
+
+**Suite : construction FINALE dès que Jarvis rend le tour (Claudette 2 joue son éclaireur) ; puis diff contre la base L4,
+B261 (recopie du compte dans la fiche, corpus et index, GO de Jarvis, plafond 0,05 USD), B246 (témoins figés re-tirés),
+suite complète au tour, test d'accès P2 rejoué, empreintes sur git archive, rapport des prérequis à Jarvis.**
+
+- Tête a458f33b, CI verte. 13739 recopiée par `docs/couverture/p2/recopier_relecture_13739.py` (B263 avec les 28 choix
+  et 240 « domaine non précisé », mécanisme interne ; B225 validé, R1 ; B217 26 liens ; B201 ; B235). Textes B225 et
+  B269 validés par Jarvis (à montrer à Matteo à la recette). B232 : métiers par famille ROME, paramètre `famille`.
+- Bases du scratchpad (session ad9c7417) : `base_l4/` (référence) et `p2b2/` (passe 2, sans 13739 ni B232) ; le
+  worktree sert encore la base L4 : les tests qui lisent la base restent rouges sur T-METIER-DECIDE jusqu'à la base finale.
+
 ## 28/10/2026, ~12h15 Paris : train P2 (v2s) en cours, ordre 2026-10-28-0840, attente de la relecture P2 (13736)
 
 **Suite : recopier la réponse de Matteo à `docs/couverture/p2/RELECTURE-p2.md` (13736, relayée par Jarvis avec ses choix
