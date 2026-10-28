@@ -7,6 +7,11 @@ Question : sur les réponses d'octobre (dernier brouillon de chaque tour, versio
   fraction d'un message de l'élève (même N/D ; pourcentage à 0,5 point de N/D) n'est plus un chiffre libre ;
 - B282, compte de vœux : un effectif « N vœux » n'est plus un chiffre libre si N est le nombre de formations distinctes
   désignées dans sa phrase (marqueurs, jetons, identifiants d'une fourchette).
+- B281, fraction après « de ses » ou « de nos » : chaque fraction en mots ainsi écrite, que le contrôle ne lisait pas,
+  est rendue avec sa phrase (ce que le contrôle relèvera de plus).
+Joué sur une copie `git archive` du code d'avant (54c1810e), où `chiffres.libres` n'a pas encore les règles ; rejoué
+ensuite sur le code de 5224cee7, où les exemptions comptées ici doivent être déjà faites (0 de plus) : c'est le témoin
+que le code applique la règle mesurée, et elle seule.
 Chaque exemption est rendue avec sa phrase et, pour B283, le message de l'élève, pour relecture une à une : une
 exemption qui couvre un chiffre faux (fraction inventée qui coïncide, compte qui ne compte pas les formations dites)
 est une paire fausse acceptée, et la règle tombe.
@@ -29,6 +34,8 @@ from src.v2 import verificateur as vf  # noqa: E402
 
 VERSIONS = ("v2l", "v2n", "v2o", "v2p", "v2r", "v2r9")     # v2r9 : les deux cas de l'éclaireur (témoins positifs)
 SORTIE = Path(__file__).resolve().parent / "rejeu_b282_b283.json"
+SES = re.compile(vf._QUALIF + r"\b(?:la\s+)?(?P<f>" + "|".join(vf._VALEUR_MOT) + r")\s+(?:de ses|de nos)\s+"
+                 r"(?:\w+\s+)?(?P<nom>" + vf._PERSONNES + r")\b", re.IGNORECASE)
 VOEUX = re.compile(r"(?<![\d.,])(\d+)\s+v(?:oe|œ)ux\b", re.IGNORECASE)
 
 
@@ -76,6 +83,11 @@ def main() -> int:
             eleve = vf.chiffres_eleve(messages)
             frac = fractions_eleve(messages)
             n["tours"] += 1
+            for ligne in ch.masquer(b[-1]).splitlines():
+                for m in SES.finditer(ligne):
+                    n["lus_B281"] += 1
+                    exemptes.append({"regle": "B281", "fichier": fichier, "tour": f"{cid}.{x.get('turn')}",
+                                     "chiffre": m.group(0), "ligne": ligne, "eleve": None})
             for c in ch.libres(b[-1], valeurs, eleve):
                 n["chiffres_libres"] += 1
                 for regle, ok in (("B283", b283(c, frac)), ("B282", b282(c, c.get("ligne") or ""))):
