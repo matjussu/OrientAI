@@ -1,7 +1,9 @@
 # Point de reprise de Claudette 2 : train P1 (v2r), 28/10/2026
 
 > **Clos le 28/10 à 08h05 Paris : la v2r est en prod** (fusion de #296 `90624c9f`, déploiement `78416130`, filets
-> compris ; `results/demo/2026-10-28-v2r-prod-temoins/RAPPORT.md`). Ce qui suit est l'état d'avant, gardé tel quel.
+> compris ; `results/demo/2026-10-28-v2r-prod-temoins/RAPPORT.md`). PAUSE demandée par Matteo, aucun ordre actif ;
+> prochain chantier probable : le vérificateur des chiffres dans P2 (proposé, pas ordonné). Point de reprise à jour :
+> `results/jarvis_analyse_2026-09-05/REPRISE.md`, entrée du 28/10. Ce qui suit est l'état d'avant, gardé tel quel.
 
 Écrit avant un /clear, à la demande de Jarvis, après le go de Matteo 13691 (mise en prod de P1 et fusion de #295).
 **Aucun geste de prod n'a été fait.** Tout ce qui suit a été relevé le 28/10 (commandes citées) ; ce qui n'est pas

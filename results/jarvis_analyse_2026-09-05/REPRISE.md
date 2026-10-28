@@ -18,7 +18,9 @@
 
 ## 28/10/2026, 08h05 Paris : v2r (P1, base L3) EN PROD (ordre 2026-10-28-0720), tous témoins verts
 
-**Suite : PAUSE demandée par Matteo après P1 ; rien d'autre commencé. Ouverts pour P2 : B240 (priorité haute), B241,
+**Suite : PAUSE demandée par Matteo après P1 ; AUCUN ORDRE ACTIF (28/10, 08h20 Paris). Prochain chantier probable : le
+vérificateur des chiffres à faire monter dans P2 (proposé par Jarvis, pas encore ordonné : rien à commencer sans ordre).
+Ouverts pour P2 : B240 (priorité haute), B241,
 B242 à B246. Retour arrière si besoin : revert de `90624c9f` ET `ORIENTIA_BASE_C_PATH` remise sur
 `data/embeddings/base_c_20261026_v2p/base_etape_c.sqlite`, d'un bloc (`docs/prod/PROCEDURE-prod-v2r.md`, section 7).**
 
@@ -32,8 +34,9 @@ B242 à B246. Retour arrière si besoin : revert de `90624c9f` ET `ORIENTIA_BASE
   empreinte relue après retéléchargement ; retour arrière joué à sec.
 - Témoins (`results/demo/2026-10-28-v2r-prod-temoins/RAPPORT.md`) : `/health` 9 sur 9, filets VERTS, canary vert,
   3 questions VERTES (0,378 USD), lignes de journal VERTES ; mémoire 312 Mo en moyenne, pic 561 Mo sur 24 576.
-- #297 (L4, Claudette 1) re-ciblée sur `main` ; #291 et #293 restent ouvertes (leurs commits sont dans `main`), #290
-  MERGED d'elle-même : à fermer ou non, décision de Jarvis.
+- #297 (L4, Claudette 1) re-ciblée sur `main`, toujours ouverte. #290 MERGED d'elle-même ; #291 et #293 FERMÉES sans
+  fusion le 28/10 (go de Matteo 13701 : têtes e694b41f et 258d461a ancêtres de `main`, branches gardées, #297 descend de
+  `feat/couverture-l3-licences-but`). #298 (ces docs) fusionnée : `7f25ae76`, déploiement SKIPPED, `/health` v2r.
 - Coût de l'ordre : 0,667238 (rejeu court) + 0,378281 (témoins) = 1,045519 USD.
 - Pièges vus ce jour : une suite d'un seul tenant copie la base de 348 Mo dans chaque dossier temporaire (2,4 Go en 4
   min) : un fichier à la fois, dossier vidé après chacun ; `git revert` ne connaît pas `-q`.
