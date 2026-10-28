@@ -827,10 +827,13 @@ def vers_parcours(con, table: TableNoms, metier: str, niveau_eleve: str | None =
         lignes = [PLUSIEURS_FICHES.format(metier=metier)]
         for x in noeuds:
             if x in table.libelle:
-                lignes.append(f"- {table.libelle[x]} : relié à ma base.")
+                # Train P2 (B269, textes validés par Jarvis le 28/10, logique de 13739) : ni « relié » ni « base ».
+                lignes.append(f"- {table.libelle[x]} : des formations y mènent dans les sources de Clairière (appelle "
+                              "metiers avec ce nom exact).")
             else:
                 nom = next(v[0] for d in table.autres.values() for k, v in d.items() if k == x)
-                lignes.append(f"- {nom} : pas encore relié à ma base.")
+                lignes.append(f"- {nom} : aucune formation dans les sources de Clairière pour ce métier (information "
+                              "interne ; pour l'élève, la fiche Onisep du métier ou un conseiller).")
         return "\n".join([*lignes, RAPPELER]), _meta(con, [], False, candidats=[table.libelle.get(x, x) for x in noeuds])
     if quoi == "aucun":
         proches = _proches(table, metier)

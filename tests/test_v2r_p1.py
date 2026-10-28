@@ -153,6 +153,7 @@ def test_compte_de_la_fiche_sur_les_dix_sept_domaines(monkeypatch):
     assert len(cn.DOMAINES_FICHE) == 17 and {"tourisme_hotellerie", "maths", "info", "sante"} <= set(cn.DOMAINES_FICHE)
     con = sqlite3.connect(":memory:")
     con.execute("CREATE TABLE rangement_lu (id, role, cle)")
+    con.execute("CREATE TABLE formation (id, domaine)")
     con.executemany("INSERT INTO rangement_lu VALUES (?, 'principal', ?)",
                     [("psup:1", "info"), ("psup:1", "maths"), ("psup:2", "tourisme_hotellerie"), ("psup:3", "droit")])
     con.execute("INSERT INTO rangement_lu VALUES ('psup:4', 'secondaire', 'sante')")

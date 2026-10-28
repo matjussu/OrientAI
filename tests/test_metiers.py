@@ -460,7 +460,9 @@ def test_data_scientist_trouve_et_chercheur_liste_ses_fiches(outils_relus):
     assert r.meta["metiers_ids"] == ["met:MET.512"] and "master « Science des données »" in r.texte
     r = _appel(outils_relus, metier="chercheur")
     assert r.meta["nb"] == 0 and mt.PLUSIEURS_FICHES.format(metier="chercheur").split(";")[0] in r.texte
-    assert "enseignant/e-chercheur/euse : relié à ma base" in r.texte and "pas encore relié" in r.texte
+    # Train P2 (B269) : textes internes sans « relié » ni « base ».
+    assert ("enseignant/e-chercheur/euse : des formations y mènent dans les sources de Clairière" in r.texte
+            and "aucune formation dans les sources de Clairière pour ce métier" in r.texte)
 
 
 def test_nom_non_exact_propose_la_fiche_sans_la_choisir(outils_relus):

@@ -47,6 +47,7 @@ def test_fiche_cite_le_compte_de_la_base_servie(corpus):
 def _base_factice(n: int) -> sqlite3.Connection:
     con = sqlite3.connect(":memory:")
     con.execute("CREATE TABLE rangement_lu (id, role, cle)")
+    con.execute("CREATE TABLE formation (id, domaine)")
     con.executemany("INSERT INTO rangement_lu VALUES (?, 'principal', 'info')", [(f"psup:{k}",) for k in range(n)])
     return con
 

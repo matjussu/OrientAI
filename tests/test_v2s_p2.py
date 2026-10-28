@@ -327,3 +327,22 @@ def test_licence_maths_sortie_bornee_et_famille_complete(monkeypatch, sabotage):
 def test_famille_refusee_avec_un_metier():
     with pytest.raises(ValueError):
         o.MetiersL4.model_validate({"metier": "actuaire", "famille": "Z"})
+
+
+# ── B261 : la fiche « Comment je fonctionne » compte les fiches servies sans domaine ──────────────────────────────
+def test_compte_de_la_fiche_compte_les_fiches_sans_domaine(monkeypatch):
+    """Accord de Jarvis du 28/10 : fiches rangées en principal + fiches à raison interne « non_precise » (B263). Témoin
+    rouge par injection : sans elles, le compte baisse et le contrôle du démarrage rougit."""
+    from types import SimpleNamespace
+    from src.v2 import connaissance as cn
+    con = sqlite3.connect(":memory:")
+    con.execute("CREATE TABLE rangement_lu (id, role, cle)")
+    con.execute("CREATE TABLE formation (id, domaine)")
+    con.executemany("INSERT INTO rangement_lu VALUES (?, 'principal', 'info')", [("psup:1",), ("psup:2",)])
+    con.executemany("INSERT INTO formation VALUES (?, ?)", [("psup:1", "info"), ("psup:2", "info"),
+                                                             ("psup:3", "non_precise")])
+    fiche = SimpleNamespace(par_id={cn.FICHE_COMPTE: {"texte": "Je connais 3 formations, tirées de Parcoursup"}})
+    assert cn.compte_base(con) == 3 and cn.ecart_compte_fiche(fiche, con) is None
+    monkeypatch.setattr(cn, "NON_PRECISE", "valeur_absente")
+    assert cn.compte_base(con) == 2
+    assert cn.ecart_compte_fiche(fiche, con) == "la fiche cite 3 formations, la base en range 2"
