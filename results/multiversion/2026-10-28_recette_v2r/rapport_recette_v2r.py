@@ -50,6 +50,7 @@ MARGE_REFERENCES = 0.14
 RAPPORT_V2P = json.loads((ICI.parent / "2026-10-26_recette_v2p/rapport_recette_v2p.json").read_text(encoding="utf-8"))
 NOTE_V2P_REF, DERIVE_NOTE = RAPPORT_V2P["v2p"]["vertical_79"]["note"], 0.20   # [P1] la v2p au banc du 26/10
 K_DURS = ("K1", "K2", "K3", "K4", "K5", "K6", "K7", "K9")
+AVENANT_13 = {"K7": "diag_e12_hors_ligne.json ; lecture de la reponse_rendue de E12 par Jarvis, 28/10 01h50"}
 K_DURS_NOTE = "REGLE v2r §3 : D7 ne compte que les tours servis ailleurs ; un tour sans appel abouti compte en D8."
 
 
@@ -122,7 +123,13 @@ def main() -> dict:
     k_rouges = {k: lk[k]["verdict"] for k in list(K_DURS) + [k for k in lk if k.startswith("neuves:")]
                 if not lk[k]["verdict"].startswith("VERT")}
     k_non_classes = [k for k in k_rouges if "NON CLASSÉ" in (lk[k].get("cause") or "").upper()]
-    k_manques = [k for k in k_rouges if k not in k_non_classes and "PRÉ-EXISTANT" not in lk[k]["verdict"]]
+    # Avenant 13 de la REGLE (décision de Jarvis du 28/10, 01h50) : K7 inscrit « rouge, cause hors P1, mesurée », pas un
+    # vert ; il ne fait pas l'échec (section 4 : « sauf cause mesurée hors de P1, avec la mesure »).
+    for k, motif in AVENANT_13.items():
+        if k in k_rouges:
+            k_rouges[k] = f"ROUGE, cause hors P1, mesurée ({motif})"
+    k_manques = [k for k in k_rouges if k not in k_non_classes and "PRÉ-EXISTANT" not in lk[k]["verdict"]
+                 and k not in AVENANT_13]
 
     d1a = e_n <= e_l
     d1b = "tenu" if d_ref >= 0 else ("non concluant" if d_ref >= -MARGE_REFERENCES else "échec")

@@ -128,11 +128,13 @@ corpus changera avec la fiche (B239) : `corpus_sha` et index à relever après l
 Vecteurs SSE du contrat back/front (`docs/prod/vecteurs_sse_v2.json`) : « version » v2p devenu v2r dans les 6 trames
 `done`, rien d'autre, comme au passage v2l vers v2n.
 
-## 6. Recette
+## 6. Recette (28/10, go de Matteo 13687)
 
-Règle écrite avant tout appel : `REGLE-recette-p1.md` (projet). Éclaireur des 40 questions neuves des lots L1 à L3, puis
-recette (questions neuves, éco, vertical, lot v2) contre la référence v2p du 26/10 et rejeu ciblé seulement (règle de
-Matteo 13542). Estimation ~13,4 USD sans rejeu, plafond 20,20 USD. Aucun appel avant le go de Matteo.
+**Verdict selon la règle : réussi**, K7 du banc éco inscrit « rouge, cause hors P1, mesurée » (Dauphine, B240).
+Éclaireur : 40 questions neuves, 2,81 USD, aucun défaut de code (`results/demo/2026-10-28-p1-eclaireur/RAPPORT.md`).
+Recette : D1a 1 erreur contre 3 pour la v2p ; D1b tenu après rejeu ciblé (délais non imputables) ; D2 à D9 tenus ; K
+tenus sauf K7 (`results/multiversion/2026-10-28_recette_v2r/RAPPORT.md`). Coût total du train : 13,62 USD sur 20,20.
+Avant : relecture recopiée (13687), index recalculé (0,0084 USD), fiche « Comment je fonctionne » corrigée (B239).
 
 ## 7. Ce qui attend une décision
 

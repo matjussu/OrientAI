@@ -30,6 +30,9 @@ from src.v2 import routeur as rt  # noqa: E402
 VERSION = "v2r"
 REF = "v2p"                      # [P1] référence : la v2p du 26/10
 PARAMETRES_INVALIDES = "paramètres invalides"     # préfixe de `outils._erreur_validation` (D9)
+# [P1] Les lanceurs des bancs éco et des questions neuves notent le code d'erreur, pas le texte : le contrôle d'origine ne
+# voyait pas cette forme (recompté à la main le 28/10 : 1 refus, L1 des questions neuves). Témoin rouge ajouté pour elle.
+PARAMETRES_INVALIDES_CODE = "parametres_invalides"
 D9_SEUIL = 2
 DATE_FIGEE = "2026-10-13"
 CERVEAU = "zai-glm-5-3"          # REGLE §0 : servi par Mistral
@@ -102,7 +105,7 @@ def erreurs_parametres(rs: list[dict]) -> dict:
     out = {}
     for r in rs:
         e = [o["nom"] for o in (r.get("trace") or {}).get("outils") or []
-             if o.get("execute") and str(o.get("erreur") or "").startswith(PARAMETRES_INVALIDES)]
+             if o.get("execute") and str(o.get("erreur") or "").startswith((PARAMETRES_INVALIDES, PARAMETRES_INVALIDES_CODE))]
         if e:
             out[tour(r)] = e
     return out
@@ -289,7 +292,9 @@ def main() -> int:
     # ─── D9 : paramètres d'outil invalides, vertical et éco réunis, au plus D9_SEUIL ───
     t9 = [{"id": "X", "turn": 0, "answer": "x", "trace": {"outils": [
         {"nom": "lire_fiche", "execute": True, "erreur": "paramètres invalides : ids : Field required"}]}}]
-    res["temoins"]["D9"] = {"erreur_vue": bool(erreurs_parametres(t9))}
+    t9c = [{"id": "X", "turn": 0, "answer": "x", "trace": {"outils": [
+        {"nom": "chercher_formations", "execute": True, "erreur": "parametres_invalides"}]}}]
+    res["temoins"]["D9"] = {"erreur_vue": bool(erreurs_parametres(t9)), "erreur_code_vue": bool(erreurs_parametres(t9c))}
     p_v, p_e, p_n = erreurs_parametres(vert), erreurs_parametres(eco), erreurs_parametres(neuves)
     res["D9"] = {"vertical": {VERSION: p_v, REF: erreurs_parametres(ref_vert),
                               "appels_executes": {VERSION: appels_executes(vert), REF: appels_executes(ref_vert)}},

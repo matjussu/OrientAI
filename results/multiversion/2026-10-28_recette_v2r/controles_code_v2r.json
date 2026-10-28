@@ -34,7 +34,8 @@
    "echeance_vue": true
   },
   "D9": {
-   "erreur_vue": true
+   "erreur_vue": true,
+   "erreur_code_vue": true
   },
   "f": {
    "phrase_vue": true
@@ -300,7 +301,11 @@
  },
  "D9": {
   "vertical": {
-   "v2r": {},
+   "v2r": {
+    "V-INF-10.1": [
+     "chercher_formations"
+    ]
+   },
    "v2p": {},
    "appels_executes": {
     "v2r": 397,
@@ -312,12 +317,20 @@
    "appels_executes": 81
   },
   "neuves": {
-   "v2r": {},
+   "v2r": {
+    "L1.0": [
+     "chercher_formations"
+    ]
+   },
    "appels_executes": 209
   },
   "lot_v2": {
    "v2r": {},
-   "v2p": {}
+   "v2p": {
+    "REP-03.0": [
+     "chercher_formations"
+    ]
+   }
   },
   "seuil": 2,
   "tenu": true

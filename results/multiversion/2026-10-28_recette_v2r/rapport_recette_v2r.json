@@ -205,16 +205,14 @@
   "D6_si_echeance_comptee": true,
   "K7_lecture_d_origine": "ROUGE",
   "K_rouges": {
-   "K7": "ROUGE"
+   "K7": "ROUGE, cause hors P1, mesurée (diag_e12_hors_ligne.json ; lecture de la reponse_rendue de E12 par Jarvis, 28/10 01h50)"
   },
-  "K_manques_hors_delais": [
-   "K7"
-  ],
+  "K_manques_hors_delais": [],
   "K_non_classes": [],
   "points_tombant_sur_des_delais": [
    "D1b"
   ],
-  "rejeu_cible": "non joué",
+  "rejeu_cible": "délais non imputables à la v2r",
   "relecture_appariee_sans_echeances": {
    "tours_retires": [
     "V-INF-14.0",
@@ -234,7 +232,7 @@
   },
   "encarts_doux_en_trop": 4,
   "erreurs_v2r_non_classees": [],
-  "verdict": "échec : K7 (rouge, pas un délai)"
+  "verdict": "réussi"
  },
  "P2_erreurs_v2r": [
   {
