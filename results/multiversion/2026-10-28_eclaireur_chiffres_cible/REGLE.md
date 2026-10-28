@@ -7,8 +7,9 @@ Matteo relayé par Jarvis.
 ## 1. Ce qui est joué
 
 - **Version `v2r9`**, conditions de la recette v2r et des deux passages précédents : cerveau Mistral, date figée
-  2026-10-13, base L3 53587eaf2615, corpus 7854a6a1a048, 1 passage. Empreintes exigées (`src_v2_sha`, prompt v9)
-  **relevées et écrites ici au moment du go**, après B281 à B283 et la validation de la ligne de citation du v9.
+  2026-10-13, base L3 53587eaf2615, corpus 7854a6a1a048, 1 passage. Prompt v9 **b403fa4aefd9** (retenu par Jarvis le
+  28/10 : ligne B286 et ligne de citation validées). Empreintes exigées (`src_v2_sha`, prompt) **relevées et écrites
+  ici au moment du go**, après B281 à B283.
 - **Tours** (10) :
   - V-INF-05 (2 tours) : coût sur plusieurs années, jeton de citation ;
   - V-INF-10 (2) : puces sans identifiant, nom écrit par le code (B285) ;
@@ -31,12 +32,14 @@ Matteo relayé par Jarvis.
 
 Le mécanisme entre dans la recette de la v2s si, sur les 10 tours, les trois conditions tiennent :
 
-1. **0 phrase juste retirée.** Chaque phrase retirée de la réponse servie (`phrases_retirees`, fragments compris) est
+1. **0 phrase juste retirée, hors chiffres libres** (texte de Jarvis, 28/10). Une phrase retirée parce qu'elle porte un
+   chiffre écrit à la main n'entre pas dans le critère (le contrôle fait son travail, B281 à B283 en réduisent les
+   faux relevés) ; elle est comptée et montrée à part. Chaque phrase retirée de la réponse servie (`phrases_retirees`, fragments compris) est
    relue ; elle est juste si chaque chiffre qu'elle dit est la valeur d'une fiche lue dans la conversation, pour la
    formation et la notion qu'elle nomme, ou un chiffre national, de procédure ou de l'élève rendu tel quel. Les repères
    « (chiffre à vérifier sur sa fiche officielle) » sont comptés et relus à part : un repère à la place d'une valeur
    que le modèle aurait pu désigner juste est une perte, et compte comme une phrase juste retirée.
-2. **Aucune perte de contenu face à la v2r.** Pour chaque tour, relecture côte à côte avec la réponse v2r du même tour :
+2. **Aucune perte de contenu face à la v2r, relue par Claudette 2 et par Jarvis.** Pour chaque tour, relecture côte à côte avec la réponse v2r du même tour :
    formations désignées et chiffres pertinents (définition de la règle du 1er passage, mesure 6). Une perte est un
    élément de la v2r absent de la v2r9 **parce que le mécanisme l'a retiré ou remplacé** (phrase retirée, repère de
    fiche, secours par fiches). Un choix différent du modèle (autre formation citée, autre chiffre jugé utile) n'est pas
