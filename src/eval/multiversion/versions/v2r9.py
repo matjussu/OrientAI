@@ -11,8 +11,8 @@ from __future__ import annotations
 
 from src.eval.multiversion.versions.v2j import PART_ERREURS_MAX, TOURS_PREVUS, V2J  # noqa: F401
 
-# Relevés le 28/10 sur l'arbre de travail du commit qui porte ce fichier (`sha_src_v2()`, `prompt.SHAS_FICHIER`).
-SRC_V2_SHA = "b3e5b3e690ca"
+# Relevés le 28/10 sur l'arbre de travail (B243 compris, avant le premier appel) (`sha_src_v2()`, `prompt.SHAS_FICHIER`).
+SRC_V2_SHA = "559080b4ded4"
 PROMPT_V9_SHA = "cf2db0d6adbe"
 
 

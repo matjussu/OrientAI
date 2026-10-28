@@ -898,6 +898,7 @@ class Pipeline:
     def _fin(self, message: str, reponse: str, etat: EtatConversation, trace: dict, t0: float,
              court_circuit: bool = False) -> dict:
         eleve = chiffres_eleve(etat.messages_eleve)
+        reponse = des.normaliser_marqueurs(reponse)       # B243 : « [psup:X] », « [[mm:X] » ramenés à [[id]]
         if self.chiffres and not court_circuit and trace.get("secours") != "fiches":
             # Chiffres désignés : rendu des jetons AVANT tout ce qui lit le texte final (garanties, sources, cartes) ;
             # les valeurs écrites par le code sont les chiffres adossés, les chiffres libres restants sont relevés.

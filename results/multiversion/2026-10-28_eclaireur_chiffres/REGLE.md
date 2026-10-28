@@ -10,7 +10,7 @@ mécanisme coûte, pour la recette de la v2s.
 ## 1. Ce qui est joué
 
 - **Version `v2r9`** (`src/eval/multiversion/versions/v2r9.py`) : la v2r de la recette du 28/10, mais avec le prompt v9
-  et le code de la branche. Empreintes exigées au démarrage : `src_v2_sha` b3e5b3e690ca, prompt `cf2db0d6adbe`, base L3
+  et le code de la branche. Empreintes exigées au démarrage : `src_v2_sha` 559080b4ded4 (b3e5b3e690ca au premier commit de cette règle, puis B243, marqueur mal fermé, ajouté avant le premier appel), prompt `cf2db0d6adbe`, base L3
   53587eaf2615 (`data/processed/base_etape_c.sqlite` de ce worktree), corpus 7854a6a1a048.
 - **Conditions de la recette v2r** : cerveau Mistral (`ORIENTIA_CERVEAU=mistral`), date figée au 2026-10-13
   (`ORIENTIA_DATE_FIGEE`), même lanceur multiversion, 1 passage.

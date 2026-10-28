@@ -382,3 +382,25 @@ def test_bareme_national_des_droits_et_cvec_reste_libre():
     assert ch.controler("Dans le public : 178 € de droits et 105 € de CVEC par an.", VALEURS, None, IDS,
                         PAR_ID)["chiffres_libres"] == []
     assert ch.controler("Aix : 175 € de droits.", VALEURS, None, IDS, PAR_ID)["chiffres_libres"]
+
+
+# ── B243 : marqueur mal fermé ─────────────────────────────────────────────────────────────────
+
+def test_b243_marqueur_mal_ferme_ramene_au_marqueur():
+    from src.v2 import designation as des
+    t = "A [[mm:1406214EXJZQ] et B [psup:48327], C [[psup:1]], D [[psup:2|Places]], E [[psup:3#Places]]."
+    assert des.normaliser_marqueurs(t) == ("A [[mm:1406214EXJZQ]] et B [[psup:48327]], C [[psup:1]], D [[psup:2|Places]], "
+                                          "E [[psup:3#Places]].")
+
+
+def test_b243_pipeline_ne_sert_jamais_un_marqueur_mal_ferme():
+    r, _ = _tour([_msg(appels=[("lire_fiche", {"ids": [SC]})]), _msg("La licence de Saint-Charles [psup:39214] est proche.")],
+                 prompt="v8")
+    assert "[" not in r["reponse"] and r["trace"]["designees"] == [SC]
+
+
+def test_sabotage_marqueur_mal_ferme_garde_fait_rougir(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "marqueur_mal_ferme_garde")
+    r, _ = _tour([_msg(appels=[("lire_fiche", {"ids": [SC]})]), _msg("La licence de Saint-Charles [psup:39214] est proche.")],
+                 prompt="v8")
+    assert "[psup:39214]" in r["reponse"]

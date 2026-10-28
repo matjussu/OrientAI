@@ -31,7 +31,7 @@ import os
 import re
 
 SABOTAGES = ("marqueur_garde", "designation_sans_controle", "designation_du_brouillon", "nom_efface",
-             "separateurs_laisses")
+             "separateurs_laisses", "marqueur_mal_ferme_garde")
 _ID = r"(?:psup|psup_app|mm):[A-Za-z0-9_.-]+"
 # Chiffres désignés (ordre 2026-10-28-0840, `src/v2/chiffres.py`) : un jeton `[[psup:2495|Places]]` ou
 # `[[psup:2495#Places]]` désigne aussi sa formation (lecture d'office, M5, sur le brouillon). Un texte sans « | » ni
@@ -56,6 +56,20 @@ _SEPARATEUR = re.compile(r"^\s*\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?\s*$")
 def _sabotage() -> str | None:
     s = os.environ.get("ORIENTIA_SABOTAGE_V2") or None
     return s if s in SABOTAGES else None
+
+
+# B243 : marqueur mal formé, crochets simples ou un seul crochet fermant (« [psup:48327] », « [[mm:1406214EXJZQ] ») :
+# aucun motif ne le lisait, il partait brut chez l'élève. Mesure du 28/10 (`docs/chiffres/mesures/
+# b243_marqueurs_mal_fermes.txt`) : 22 dans 2 444 réponses d'octobre, 19 en crochets simples, 3 à un seul crochet
+# fermant. Ramené au marqueur `[[id]]`, il est ensuite désigné ou retiré comme les autres. Levier
+# `marqueur_mal_ferme_garde`.
+MAL_FORME = re.compile(rf"(?<!\[)\[\[?({_ID})\]\]?(?!\])")
+
+
+def normaliser_marqueurs(texte: str) -> str:
+    if _sabotage() == "marqueur_mal_ferme_garde":
+        return texte
+    return MAL_FORME.sub(lambda m: f"[[{m.group(1)}]]", texte or "")
 
 
 def ecrits(texte: str) -> list[str]:
