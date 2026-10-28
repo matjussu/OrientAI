@@ -1,0 +1,40 @@
+{
+ "v2r9_chiffres_ecrits_par_le_code": {
+  "chiffres": 149,
+  "non_pertinents": 1,
+  "part_pertinente": 0.993,
+  "detail": {
+   "V-INF-10.1 cout.droits_inscription_eur": 1
+  }
+ },
+ "v2r_chiffres_adosses": {
+  "chiffres": 1069,
+  "non_pertinents": 29,
+  "part_pertinente": 0.973,
+  "detail": {
+   "PIE-02.0 part_acceptes_femmes": 1,
+   "PIE-02.0 part_acceptes_meme_etablissement": 3,
+   "V-INF-02.0 part_acces_pro": 1,
+   "V-INF-02.0 part_meme_academie": 1,
+   "V-INF-02.1 part_acces_pro": 1,
+   "V-INF-02.1 part_femmes": 1,
+   "V-INF-02.1 part_meme_academie": 1,
+   "V-INF-05.0 insertion_nationale_emploi_salarie_fr": 1,
+   "V-INF-05.0 insertion_nationale_poursuivants": 1,
+   "V-INF-05.0 part_admis_debut_pp": 2,
+   "V-INF-05.0 part_femmes": 1,
+   "V-INF-10.0 insertion_nationale_sortants": 1,
+   "V-INF-10.0 part_meme_academie": 1,
+   "V-INF-10.1 part_boursiers": 1,
+   "V-INF-11.0 insertion.taux_emploi_salarie_fr_6m": 1,
+   "V-INF-11.0 insertion_nationale_emploi_salarie_fr": 2,
+   "V-INF-11.0 part_admis_debut_pp": 2,
+   "V-MAT-02.0 insertion_nationale_emploi_salarie_fr": 1,
+   "V-MAT-02.0 insertion_nationale_poursuivants": 1,
+   "V-MAT-04.0 part_acces_general": 1,
+   "V-MAT-04.0 part_admis_debut_pp": 2,
+   "V-SAN-20.1 part_acces_techno": 1,
+   "V-SAN-20.1 part_femmes": 1
+  }
+ }
+}

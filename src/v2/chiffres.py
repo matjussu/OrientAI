@@ -425,21 +425,24 @@ def jetons(texte: str, valeurs: list[dict], ids_rendus) -> tuple[list[dict], lis
     return valides, invalides
 
 
-_NOMBRE_ECRIT = re.compile(r"(?:environ )?\d(?:[\d  ]*\d)?(?:,\d)?")
+_UNITE_ECRITE = re.compile(r"\s(?:%|€|places?)$")
 
 
-def _ecrire_plage(j: dict) -> str:
+def _ecrire_plage(j: dict, unite_ecrite_apres: bool = False) -> str:
+    """« de 32 à 36 % (sur ces 3 formations) » : les valeurs seules, la notion est dans la phrase du modèle (reprise de
+    l'éclaireur du 28/10, V-INF-11.0 : « va de part sans mention : de 32 à 36 % »). L'unité ne s'écrit qu'une fois."""
     vals = sorted(j["valeurs"], key=lambda v: v["valeur"])
-    bas, haut = dict(vals[0]), dict(vals[-1])
     d = dict(j["demande"], fraction=False)
-    a, b = ecrire(bas, d, False), ecrire(haut, d, False)
-    # « de 0 à 175 € » : la notion et l'unité ne s'écrivent qu'une fois, sur la borne haute.
-    na, nb = _NOMBRE_ECRIT.search(a), _NOMBRE_ECRIT.search(b)
-    if na and nb:
-        texte = b[:nb.start()] + f"de {na.group(0).strip()} à {nb.group(0).strip()}" + b[nb.end():]
-    else:
-        texte = f"de {a} à {b}"
-    return f"{texte} (sur ces {len(j['ids'])} formations)"
+    a, b = ecrire_valeur(vals[0], d, False), ecrire_valeur(vals[-1], d, False)
+    a = _UNITE_ECRITE.sub("", a) if _UNITE_ECRITE.search(b) else a
+    if unite_ecrite_apres:
+        b = _UNITE_ECRITE.sub("", b)
+    return f"de {a} à {b} (sur ces {len(j['ids'])} formations)"
+
+
+# Le modèle écrit parfois l'unité après le jeton (« [[id#Places]] places ») : le code ne la redouble pas (reprise de
+# l'éclaireur du 28/10, V-INF-11.0 : « 56 places places »).
+_UNITE_APRES = re.compile(r"^\s*(?:places?\b|%|€)")
 
 
 def rendre(texte: str, valeurs: list[dict], ids_rendus, par_id: dict) -> tuple[str, list[dict], list[dict]]:
@@ -463,7 +466,7 @@ def rendre(texte: str, valeurs: list[dict], ids_rendus, par_id: dict) -> tuple[s
                 return m.group(0)
             if j.get("plage"):
                 ecrites.extend(_record(v, ligne) for v in j["valeurs"])
-                return _ecrire_plage(j)
+                return _ecrire_plage(j, bool(_UNITE_APRES.match(ligne[m.end():])))
             if j.get("ensemble"):
                 e, borne = j["ensemble"], j.get("borne")
                 ecrites.extend(_record(e[b], ligne) for b in ((borne,) if borne else ("min", "max")))
@@ -471,7 +474,8 @@ def rendre(texte: str, valeurs: list[dict], ids_rendus, par_id: dict) -> tuple[s
             ecrites.extend(_record(v, ligne) for _, v, _ in j["valeurs"])
             if j.get("seule"):
                 d, v, plus = j["valeurs"][0]
-                return ecrire_valeur(v, d, plus)
+                txt = ecrire_valeur(v, d, plus)
+                return _UNITE_ECRITE.sub("", txt) if _UNITE_APRES.match(ligne[m.end():]) else txt
             corps = ", ".join(ecrire(v, d, plus) for d, v, plus in j["valeurs"])
             f = par_id.get(j["id"])
             court = (f is not None and not _leve("nom_toujours_complet") and nom_court(f)
@@ -642,7 +646,10 @@ def valeurs_hors_phrase(texte: str, valeurs: list[dict] | None = None) -> list[d
                 continue
             noms = _designes(prop)
             tous = noms | {m.group(1) for m in vals}
-            hors = VALEUR.sub(" ", JETON.sub(" ", prop))
+            # L'année écrite juste après un jeton de cette année (« [[id#Taux d'accès@2024]] en 2024 ») est la sienne :
+            # elle ne contredit pas les autres jetons (reprise de l'éclaireur du 28/10, V-INF-11.0 : 4 refus à tort).
+            sans_dates = re.sub(r"\[\[[^\]]*@(\d{4})[^\]]*\]\]\s*[),]?\s*(?:en\s+)?\1\b", " ", prop)
+            hors = VALEUR.sub(" ", JETON.sub(" ", sans_dates))
             for m in vals:
                 motif = None
                 if m.group(1) not in noms:

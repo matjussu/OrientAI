@@ -1,0 +1,78 @@
+{
+ "plafonds_usd": {
+  "openai": 9.5,
+  "mistral": 2.5
+ },
+ "depense_usd": {
+  "mistral": 1.180476
+ },
+ "max_conversation_usd": {
+  "mistral": 0.209375
+ },
+ "non_mesures": 0,
+ "runs": [
+  {
+   "at": "2026-10-28T11:19:58+01:00",
+   "version": "v2r9",
+   "banc": "vertical",
+   "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f",
+   "git_commit": "d2776f198fe39463ce1444ab183726629897b500",
+   "git_dirty": false,
+   "empreinte": {
+    "version": "v2r9",
+    "modele": "zai-glm-5-3",
+    "modele_filtre": "mistral-small-2603",
+    "serveur": "https://api.eu.mistral.ai",
+    "prompt": "v9",
+    "prompt_fichier_sha": "b4062fbb60ee",
+    "src_v2_sha": "34da165071de",
+    "base_sha_fichier": "53587eaf2615",
+    "corpus_sha": "7854a6a1a048",
+    "config_index": "page",
+    "seuil_cosinus": 0.82,
+    "base_empreinte": "d85f7f1d4d0c"
+   },
+   "tours_joues": 18,
+   "erreurs": 0,
+   "cout_usd": 1.8492,
+   "secondes": 1621,
+   "cout_facture_usd": 1.135216,
+   "garde": "facture",
+   "arret": null,
+   "restantes": 0,
+   "fichier": "v2r9__vertical.jsonl"
+  },
+  {
+   "at": "2026-10-28T11:22:07+01:00",
+   "version": "v2r9",
+   "banc": "lot_v2",
+   "banc_sha256": "a1efb73e2b55b3c0a948f7dcd85db181074d40c1e9a53d703d23c5363fc31a7c",
+   "git_commit": "d2776f198fe39463ce1444ab183726629897b500",
+   "git_dirty": false,
+   "empreinte": {
+    "version": "v2r9",
+    "modele": "zai-glm-5-3",
+    "modele_filtre": "mistral-small-2603",
+    "serveur": "https://api.eu.mistral.ai",
+    "prompt": "v9",
+    "prompt_fichier_sha": "b4062fbb60ee",
+    "src_v2_sha": "34da165071de",
+    "base_sha_fichier": "53587eaf2615",
+    "corpus_sha": "7854a6a1a048",
+    "config_index": "page",
+    "seuil_cosinus": 0.82,
+    "base_empreinte": "d85f7f1d4d0c"
+   },
+   "tours_joues": 1,
+   "erreurs": 0,
+   "cout_usd": 0.0673,
+   "secondes": 122,
+   "cout_facture_usd": 0.04526,
+   "garde": "facture",
+   "arret": null,
+   "restantes": 0,
+   "fichier": "v2r9__lot_v2.jsonl"
+  }
+ ],
+ "estimations": []
+}

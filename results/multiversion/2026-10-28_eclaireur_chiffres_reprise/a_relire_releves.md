@@ -1,0 +1,270 @@
+# Phrases relevées et retirées (mesure 3, B259)
+
+- **PIE-02.0** [chiffres_libres] **Ce que mesure ce taux** : l'emploi salarié en France uniquement. Il ne compte ni les emplois à l'étranger, ni les indépendants, ni la poursuite d'études — les diplômés restants ne sont donc pas forcément sans emploi. Si tu as croisé un « 90 % » quelque part, il vient probablement d'une autre mesure (enquête propre de l'université, autre délai) ; ce n'est pas ce que disent les chiffres officiels.
+  - motif :  90.0 pct
+  - verdict : (juste / fausse)
+- **PIE-02.0** [chiffres_libres] Non, pas neuf sur dix : d'après les données officielles d'insertion (InserSup, promotion 2024), c'est plutôt **un diplômé sur deux** qui est en emploi salarié en France 12 mois après le master MIAGE - Formation Initiale de l'université Toulouse Capitole [[mm:1602749UV67P]].
+  - motif :  90.0 frac~:tous
+  - verdict : (juste / fausse)
+- **PIE-02.0** [chiffres_libres] Non, pas neuf sur dix : d'après les données officielles d'insertion (InserSup, promotion 2024), c'est plutôt **un diplômé sur deux** qui est en emploi salarié en France 12 mois après le master MIAGE - Formation Initiale de l'université Toulouse Capitole [[mm:1602749UV67P]].
+  - motif :  50.0 frac~:1
+  - verdict : (juste / fausse)
+- **PIE-02.0** [jetons_invalides] [[mm:1602749UV67P#diplômés sortis des études]]
+  - motif : diplômés sortis des études (libelle_inconnu)  
+  - verdict : (juste / fausse)
+- **PIE-02.0** [valeurs_hors_phrase] - Emploi salarié en France à 6 mois : [[mm:1602749UV67P#taux d'emploi salarié en France à 6 mois]]
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **PIE-02.0** [valeurs_hors_phrase] - à 12 mois : [[mm:1602749UV67P#taux d'emploi salarié en France à 12 mois]]
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **PIE-02.0** [valeurs_hors_phrase] - à 18 mois : [[mm:1602749UV67P#taux d'emploi salarié en France à 18 mois]]
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **PIE-02.0** [valeurs_hors_phrase] - Ce taux porte sur [[mm:1602749UV67P#diplômés sortis des études]] diplômés sortis des études ;
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **PIE-02.0** [valeurs_hors_phrase] - Salaire : promotion 2022, salaire net mensuel médian à 12 mois de [[mm:1602749UV67P#salaire net mensuel médian à 12 mois]].
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **PIE-02.0** [valeurs_hors_phrase] - Toutes les formations de la mention MIAGE en France : [[mm:1602749UV67P#Emploi salarié en France à 12 mois, chiffre national]] en emploi salarié à 12 mois (2024).
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **PIE-02.0** [valeurs_hors_phrase] - Les trois parcours MIAGE de l'université de Toulouse (données d'insertion de Toulouse III - Paul Sabatier) font mieux : [[mm:1602749UAIG8#taux d'emploi salarié en France à 12 mois]] à 12 mois.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **PIE-02.0** [retirée de la réponse] Non, pas neuf sur dix : d'après les données officielles d'insertion (InserSup, promotion 2024), c'est plutôt **un diplômé sur deux** qui est en emploi salarié en France 12 mois après le master MIAGE - Formation Initiale de l'université Toulouse Capitole [[mm:1602749UV67P]].
+  - verdict : (juste / fausse)
+- **PIE-02.0** [retirée de la réponse] Emploi salarié en France à 6 mois : [[mm:1602749UV67P#taux d'emploi salarié en France à 6 mois]]
+  - verdict : (juste / fausse)
+- **PIE-02.0** [retirée de la réponse] à 12 mois : [[mm:1602749UV67P#taux d'emploi salarié en France à 12 mois]]
+  - verdict : (juste / fausse)
+- **PIE-02.0** [retirée de la réponse] à 18 mois : [[mm:1602749UV67P#taux d'emploi salarié en France à 18 mois]]
+  - verdict : (juste / fausse)
+- **PIE-02.0** [retirée de la réponse] Ce taux porte sur [[mm:1602749UV67P#diplômés sortis des études]] diplômés sortis des études ; ceux qui poursuivent leurs études n'y comptent pas.
+  - verdict : (juste / fausse)
+- **PIE-02.0** [retirée de la réponse] Salaire : promotion 2022, salaire net mensuel médian à 12 mois de [[mm:1602749UV67P#salaire net mensuel médian à 12 mois]].
+  - verdict : (juste / fausse)
+- **PIE-02.0** [retirée de la réponse] Toutes les formations de la mention MIAGE en France : [[mm:1602749UV67P#Emploi salarié en France à 12 mois, chiffre national]] en emploi salarié à 12 mois (2024).
+  - verdict : (juste / fausse)
+- **PIE-02.0** [retirée de la réponse] Les trois parcours MIAGE de l'université de Toulouse (données d'insertion de Toulouse III - Paul Sabatier) font mieux : [[mm:1602749UAIG8#taux d'emploi salarié en France à 12 mois]] à 12 mois.
+  - verdict : (juste / fausse)
+- **PIE-02.0** [retirée de la réponse] Si tu as croisé un « 90 % » quelque part, il vient probablement d'une autre mesure (enquête propre de l'université, autre délai) ; ce n'est pas ce que disent les chiffres officiels.
+  - verdict : (juste / fausse)
+- **V-INF-02.0** [chiffres_libres] - 78 places pour [[psup:7520]] candidats : c'est demandé, mais la moitié des candidats ont reçu une proposition ([[psup:7520]]).
+  - motif :  78.0 places
+  - verdict : (juste / fausse)
+- **V-INF-02.0** [chiffres_libres] - 78 places pour [[psup:7520]] candidats : c'est demandé, mais la moitié des candidats ont reçu une proposition ([[psup:7520]]).
+  - motif :  50.0 frac~:0
+  - verdict : (juste / fausse)
+- **V-INF-02.0** [valeurs_hors_phrase] - 78 places pour [[psup:7520#Candidats ayant postulé]] candidats : c'est demandé, mais la moitié des candidats ont reçu une proposition ([[psup:7520#Taux d'accès]]).
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-02.0** [valeurs_hors_phrase] - 78 places pour [[psup:7520#Candidats ayant postulé]] candidats : c'est demandé, mais la moitié des candidats ont reçu une proposition ([[psup:7520#Taux d'accès]]).
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-02.0** [valeurs_hors_phrase] - [[psup:7520#Répartition des admis, bac technologique]] des admis avaient un bac techno : la formation recrute clairement des profils STI2D.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-02.0** [valeurs_hors_phrase] - Côté niveau : [[psup:7520#Part des admis avec mention]] des admis ont eu une mention au bac, mais [[psup:7520#Part sans mention]] sont entrés sans mention.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-02.0** [valeurs_hors_phrase] - Côté niveau : [[psup:7520#Part des admis avec mention]] des admis ont eu une mention au bac, mais [[psup:7520#Part sans mention]] sont entrés sans mention.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-02.1** [chiffres_libres] - Le point réel à connaître : cette licence recrute presque uniquement des bacs généraux, qui arrivent avec les enseignements de spécialité qui correspondent à la formation. C'est ça que traduisent les 2 %, pas une interdiction.
+  - motif :  2.0 pct
+  - verdict : (juste / fausse)
+- **V-INF-02.1** [valeurs_hors_phrase] - Sur le papier, c'est une formation non sélective : [[psup:7485#Taux d'accès]] des candidats ont reçu une proposition, pour [[psup:7485#Places]] face à [[psup:7485#Candidats ayant postulé]] candidats.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-02.1** [valeurs_hors_phrase] - Sur le papier, c'est une formation non sélective : [[psup:7485#Taux d'accès]] des candidats ont reçu une proposition, pour [[psup:7485#Places]] face à [[psup:7485#Candidats ayant postulé]] candidats.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-02.1** [valeurs_hors_phrase] - Sur le papier, c'est une formation non sélective : [[psup:7485#Taux d'accès]] des candidats ont reçu une proposition, pour [[psup:7485#Places]] face à [[psup:7485#Candidats ayant postulé]] candidats.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-02.1** [valeurs_hors_phrase] - Côté niveau, la barre n'est pas à la mention : [[psup:7485#Part sans mention]] des admis néo-bacheliers sont entrés sans mention au bac.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-03.0** [jetons_invalides] [[psup:17725#Taux d'emploi à 6 mois]]
+  - motif : Taux d'emploi à 6 mois (libelle_inconnu)  
+  - verdict : (juste / fausse)
+- **V-INF-03.0** [jetons_invalides] [[psup:17725#Taux d'emploi à 12 mois]]
+  - motif : Taux d'emploi à 12 mois (libelle_inconnu)  
+  - verdict : (juste / fausse)
+- **V-INF-03.0** [jetons_invalides] [[psup:17725#Poursuite d'études]]
+  - motif : Poursuite d'études (libelle_inconnu)  
+  - verdict : (juste / fausse)
+- **V-INF-03.0** [valeurs_hors_phrase] Pour un candidat de terminale pro comme toi, l'indicateur le plus proche : parmi les candidats de terminale pro en position de recevoir une proposition, [[psup:17725#Accès des terminales (pro)]] en ont reçu une à Bréquigny ;
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-03.0** [valeurs_hors_phrase] [[psup:4774#Accès des terminales (pro)]] au lycée Basch ;
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-03.0** [valeurs_hors_phrase] [[psup:4694#Accès des terminales (pro)]] à La Salle ;
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-03.0** [valeurs_hors_phrase] [[psup:36434#Accès des terminales (pro)]] à Guer.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-03.0** [valeurs_hors_phrase] - À Bréquigny, pour le BTS SN option informatique et réseaux (prédécesseur du CIEL A, dernière session en 2024) : 6 mois après la sortie, [[psup:17725#Taux d'emploi à 6 mois]] des diplômés étaient en emploi ;
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-03.0** [valeurs_hors_phrase] 12 mois après, [[psup:17725#Taux d'emploi à 12 mois]] ;
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-03.0** [valeurs_hors_phrase] [[psup:17725#Poursuite d'études]] poursuivaient leurs études.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-03.0** [valeurs_hors_phrase] - Au lycée Basch (SIO, option B) : [[psup:4774#Poursuite d'études]] des diplômés poursuivent leurs études.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-03.0** [retirée de la réponse] À Bréquigny [[psup:17725]], pour le BTS SN option informatique et réseaux (le prédécesseur du CIEL A, dernière session en 2024), promotion 2023-2024 : 6 mois après la sortie, [[psup:17725#taux d'emploi à 6 mois]] des diplômés étaient en emploi ; 12 mois après, [[psup:17725#taux d'emploi à 12 mois]] étaient en emploi ; et [[psup:17725#poursuite d'études]] poursuivaient leurs études.
+  - verdict : (juste / fausse)
+- **V-INF-05.0** [valeurs_hors_phrase] - Coût publié pour l'une d'elles : [[psup:48341#Frais de scolarité du cycle]] pour les trois ans (2024).
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-05.0** [valeurs_hors_phrase] - Son entrée principale a fait une proposition à [[psup:30824#Taux d'accès]] des candidats, avec [[psup:30824#Part sans mention]] d'admis sans mention : c'est elle qui colle le plus à ta réputation de « prend tout le monde », pas l'EPITA.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-05.0** [valeurs_hors_phrase] - Son entrée principale a fait une proposition à [[psup:30824#Taux d'accès]] des candidats, avec [[psup:30824#Part sans mention]] d'admis sans mention : c'est elle qui colle le plus à ta réputation de « prend tout le monde », pas l'EPITA.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-05.0** [valeurs_hors_phrase] - Les bachelors développeur web et cybersécurité sont au même niveau : [[psup:36037#Taux d'accès]] ;
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-05.0** [valeurs_hors_phrase] [[psup:36040#Taux d'accès]].
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-05.0** [valeurs_hors_phrase] - Coût : [[psup:30824#Frais de scolarité du cycle]] le cycle (2025), gratuit en apprentissage la 3e année d'après sa fiche.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-05.1** [jetons_invalides] [[psup:48341#Texte publié par la source]]
+  - motif : Texte publié par la source (libelle_inconnu)  
+  - verdict : (juste / fausse)
+- **V-INF-05.1** [jetons_invalides] [[psup:30824#Texte publié par la source]]
+  - motif : Texte publié par la source (libelle_inconnu)  
+  - verdict : (juste / fausse)
+- **V-INF-05.1** [valeurs_hors_phrase] - Frais publiés pour le cycle bac+3 : [[psup:48341#Texte publié par la source]] ;
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-05.1** [valeurs_hors_phrase] - Frais publiés pour le cycle bac+3 : [[psup:30824#Texte publié par la source]].
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-05.1** [retirée de la réponse] Frais publiés pour le cycle bac+3 : [[psup:48341#Texte publié par la source]] ; c'est la seule de ses trois entrées Parcoursup qui publie ses frais.
+  - verdict : (juste / fausse)
+- **V-INF-05.1** [retirée de la réponse] Frais publiés pour le cycle bac+3 : [[psup:30824#Texte publié par la source]].
+  - verdict : (juste / fausse)
+- **V-INF-10.0** [valeurs_hors_phrase] une proposition a été faite à [[psup:4345#Taux d'accès]] des candidats.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-10.0** [valeurs_hors_phrase] une proposition a été faite à [[psup:36041#Taux d'accès]] des candidats.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-10.0** [valeurs_hors_phrase] - Coût : le BUT revient à [[psup:4345#Coût du diplôme sur 3 ans]] sur les trois ans, droits et CVEC compris (calcul de Clairière, hors bourse).
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-10.0** [valeurs_hors_phrase] - Avec 12 de moyenne, le BUT reste jouable mais demande un dossier soigné : [[psup:4345#Part des admis avec mention]] des admis avaient une mention au bac (calcul de Clairière).
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-10.0** [valeurs_hors_phrase] À l'EFREI, [[psup:36041#Part sans mention]] des admis étaient sans mention.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-10.0** [valeurs_hors_phrase] - Côté admis du BUT : [[psup:4345#Répartition des admis, bac technologique]] viennent de bac technologique et [[psup:4345#Répartition des admis, bac général]] de bac général — tu es bien dans la cible avec maths + SI.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-10.0** [valeurs_hors_phrase] - Côté admis du BUT : [[psup:4345#Répartition des admis, bac technologique]] viennent de bac technologique et [[psup:4345#Répartition des admis, bac général]] de bac général — tu es bien dans la cible avec maths + SI.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-10.0** [retirée de la réponse] BUT Informatique, IUT de Bordeaux à Gradignan (public) [[psup:4345]] : [[psup:4345#Places]] places pour [[psup:4345#Candidats ayant postulé]] candidats ; une proposition a été faite à [[psup:4345#Taux d'accès]] des candidats.
+  - verdict : (juste / fausse)
+- **V-INF-10.0** [retirée de la réponse] Bachelor Cybersécurité et Ethical Hacking, EFREI Bordeaux (privé) [[psup:36041]] : [[psup:36041#Places]] places pour [[psup:36041#Candidats ayant postulé]] candidats ; une proposition a été faite à [[psup:36041#Taux d'accès]] des candidats.
+  - verdict : (juste / fausse)
+- **V-INF-11.0** [valeurs_hors_phrase] - Aix-en-Provence [[psup:2701]] : [[psup:2701#Places]] pour [[psup:2701#Candidats ayant postulé]] candidats, taux d'accès [[psup:2701#Taux d'accès]] (il était de [[psup:2701#Taux d'accès@2024]] en 2024, ça s'est resserré).
+  - motif : année écrite 2024, valeur de 2025  
+  - verdict : (juste / fausse)
+- **V-INF-11.0** [valeurs_hors_phrase] - Aix-en-Provence [[psup:2701]] : [[psup:2701#Places]] pour [[psup:2701#Candidats ayant postulé]] candidats, taux d'accès [[psup:2701#Taux d'accès]] (il était de [[psup:2701#Taux d'accès@2024]] en 2024, ça s'est resserré).
+  - motif : année écrite 2024, valeur de 2025  
+  - verdict : (juste / fausse)
+- **V-INF-11.0** [valeurs_hors_phrase] - Aix-en-Provence [[psup:2701]] : [[psup:2701#Places]] pour [[psup:2701#Candidats ayant postulé]] candidats, taux d'accès [[psup:2701#Taux d'accès]] (il était de [[psup:2701#Taux d'accès@2024]] en 2024, ça s'est resserré).
+  - motif : année écrite 2024, valeur de 2025  
+  - verdict : (juste / fausse)
+- **V-INF-11.0** [valeurs_hors_phrase] Côté admis : [[psup:2701#Part sans mention]] sans mention au bac, [[psup:2701#Part mention assez bien]] avec assez bien — le recrutement penche vers les dossiers à mention.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-11.0** [valeurs_hors_phrase] Côté admis : [[psup:2701#Part sans mention]] sans mention au bac, [[psup:2701#Part mention assez bien]] avec assez bien — le recrutement penche vers les dossiers à mention.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-11.0** [valeurs_hors_phrase] - Aix Montperrin [[psup:39213]] : [[psup:39213#Taux d'accès]] (contre [[psup:39213#Taux d'accès@2024]] en 2024)
+  - motif : année écrite 2024, valeur de 2025  
+  - verdict : (juste / fausse)
+- **V-INF-11.0** [valeurs_hors_phrase] - Marseille Luminy [[psup:39215]] : [[psup:39215#Taux d'accès]], plus une seconde entrée à Luminy [[psup:39217]] ([[psup:39217#Places]] places, taux d'accès [[psup:39217#Taux d'accès]])
+  - motif : plusieurs formations désignées dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-11.0** [valeurs_hors_phrase] - Marseille Luminy [[psup:39215]] : [[psup:39215#Taux d'accès]], plus une seconde entrée à Luminy [[psup:39217]] ([[psup:39217#Places]] places, taux d'accès [[psup:39217#Taux d'accès]])
+  - motif : plusieurs formations désignées dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-11.0** [valeurs_hors_phrase] - Marseille Luminy [[psup:39215]] : [[psup:39215#Taux d'accès]], plus une seconde entrée à Luminy [[psup:39217]] ([[psup:39217#Places]] places, taux d'accès [[psup:39217#Taux d'accès]])
+  - motif : plusieurs formations désignées dans la phrase  
+  - verdict : (juste / fausse)
+- **V-INF-11.0** [retirée de la réponse] Aix-en-Provence [[psup:2701]] : [[psup:2701#Places]] pour [[psup:2701#Candidats ayant postulé]] candidats, taux d'accès [[psup:2701#Taux d'accès]] (il était de [[psup:2701#Taux d'accès@2024]] en 2024, ça s'est resserré).
+  - verdict : (juste / fausse)
+- **V-INF-11.0** [retirée de la réponse] Côté admis : [[psup:2701#Part sans mention]] sans mention au bac, [[psup:2701#Part mention assez bien]] avec assez bien — le recrutement penche vers les dossiers à mention.
+  - verdict : (juste / fausse)
+- **V-INF-11.0** [retirée de la réponse] Aix Montperrin [[psup:39213]] : [[psup:39213#Taux d'accès]] (contre [[psup:39213#Taux d'accès@2024]] en 2024)
+  - verdict : (juste / fausse)
+- **V-INF-11.0** [retirée de la réponse] Marseille Luminy [[psup:39215]] : [[psup:39215#Taux d'accès]], plus une seconde entrée à Luminy [[psup:39217]] ([[psup:39217#Places]] places, taux d'accès [[psup:39217#Taux d'accès]])
+  - verdict : (juste / fausse)
+- **V-MAT-02.1** [chiffres_libres] - [[psup:19164]] des candidats ont reçu une proposition — un taux stable (69 % en 2024, 66 % en 2023).
+  - motif :  69.0 pct
+  - verdict : (juste / fausse)
+- **V-MAT-02.1** [chiffres_libres] - [[psup:19164]] des candidats ont reçu une proposition — un taux stable (69 % en 2024, 66 % en 2023).
+  - motif :  66.0 pct
+  - verdict : (juste / fausse)
+- **V-MAT-02.1** [chiffres_libres] Tu veux que je compare ce parcours avec le portail de 175 places, chiffre par chiffre ?
+  - motif :  175.0 places
+  - verdict : (juste / fausse)
+- **V-MAT-02.1** [valeurs_hors_phrase] - Une licence mention Mathématiques comme le grand portail, mais un parcours à part : [[psup:19164#Places]] places, contre 175 pour le portail Mathématiques et applications.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-MAT-02.1** [valeurs_hors_phrase] - [[psup:19164#Taux d'accès]] des candidats ont reçu une proposition — un taux stable (69 % en 2024, 66 % en 2023).
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-MAT-02.1** [valeurs_hors_phrase] - [[psup:19164#Candidats ayant postulé]] candidats pour [[psup:19164#Places]] places ;
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-MAT-02.1** [valeurs_hors_phrase] - [[psup:19164#Candidats ayant postulé]] candidats pour [[psup:19164#Places]] places ;
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-MAT-02.1** [valeurs_hors_phrase] [[psup:19164#Candidats classés par la formation]] ont été classés par la formation et [[psup:19164#Candidats ayant choisi d'intégrer la formation]] l'ont intégrée.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-MAT-02.1** [valeurs_hors_phrase] [[psup:19164#Candidats classés par la formation]] ont été classés par la formation et [[psup:19164#Candidats ayant choisi d'intégrer la formation]] l'ont intégrée.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-MAT-02.1** [valeurs_hors_phrase] - Côté admis : [[psup:19164#Répartition des admis, bac général]] de bacs généraux, et [[psup:19164#Part des admis avec mention bien ou mieux]] avec une mention bien ou mieux au bac.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-MAT-02.1** [valeurs_hors_phrase] - Côté admis : [[psup:19164#Répartition des admis, bac général]] de bacs généraux, et [[psup:19164#Part des admis avec mention bien ou mieux]] avec une mention bien ou mieux au bac.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-MAT-02.1** [retirée de la réponse] Le parcours DEFI [[psup:19164]] a fait une proposition à [[psup:19164#Taux d'accès]] des candidats (session 2025) ; ce taux était de [[psup:19164#Taux d'accès@2024]] en 2024 et de [[psup:19164#Taux d'accès@2023]] en 2023.
+  - verdict : (juste / fausse)
+- **V-SAN-19.1** [valeurs_hors_phrase] [[psup:23084#Répartition des admis, bac technologique]] des admis venaient d'un bac technologique.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-SAN-19.1** [valeurs_hors_phrase] [[psup:23086#Répartition des admis, bac technologique]] de bacs techno.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-SAN-19.1** [valeurs_hors_phrase] [[psup:23083#Répartition des admis, bac technologique]] de bacs techno.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-SAN-19.1** [valeurs_hors_phrase] [[psup:23085#Répartition des admis, bac technologique]] de bacs techno, la part la plus haute du département.
+  - motif : formation non désignée dans la phrase  
+  - verdict : (juste / fausse)
+- **V-SAN-20.1** [chiffres_libres] - Je trouve 8 vœux de PASS à l'université de Bordeaux, aux taux d'accès   selon le vœu.
+  - motif :  8.0 effectif
+  - verdict : (juste / fausse)
+- **V-SAN-20.1** [retirée de la réponse] Je trouve 8 vœux de PASS à l'université de Bordeaux, aux taux d'accès [[plage:psup:26835,psup:26838,psup:26839,psup:26840,psup:26841,psup:26844,psup:26857,psup:30788|Taux d'accès]] selon le vœu.
+  - verdict : (juste / fausse)

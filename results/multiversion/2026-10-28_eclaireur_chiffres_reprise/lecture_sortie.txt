@@ -1,0 +1,79 @@
+{
+ "tours": 24,
+ "tours_v2r_appaires": 24,
+ "cout_usd_prix_public": 2.745702,
+ "cout_v2r_prix_public_memes_tours": 2.582634,
+ "cout_facture_usd": 1.735847,
+ "cout_facture_v2r_memes_tours": 1.566568,
+ "erreurs": 0,
+ "secours": 11,
+ "reecrits": 9,
+ "tours_avec_chiffre_libre_b1": 5,
+ "chiffres_libres_b1": 10,
+ "jetons_invalides_b1": 6,
+ "lieux_concurrents_b1": 0,
+ "valeurs_hors_phrase_b1": 60,
+ "tours_reecrits_seule_regle_meme_proposition": 4,
+ "phrases_retirees": 20,
+ "chiffres_rendus": 149,
+ "fragments_retires": 0,
+ "formes": {
+  "valeur_dans_la_phrase": 107,
+  "jeton_de_fiche": 28,
+  "fourchette": 5
+ },
+ "latence_mediane_s": 102.4,
+ "latence_mediane_v2r_s": 27.2,
+ "latence_questions_cout": [
+  {
+   "tour": "V-INF-05.0",
+   "latence_s": 76.03,
+   "latence_v2r": 62.2
+  },
+  {
+   "tour": "V-INF-05.1",
+   "latence_s": 120.76,
+   "latence_v2r": 45.35
+  },
+  {
+   "tour": "V-INF-16.0",
+   "latence_s": 122.64,
+   "latence_v2r": 21.99
+  }
+ ],
+ "mots_medians": 317.0,
+ "mots_medians_v2r": 303.5,
+ "garanties_rouges": [],
+ "par_partie": {
+  "1er passage": {
+   "tours": 5,
+   "cout_facture_usd": 0.555371,
+   "cout_facture_v2r_memes_tours": 0.354764,
+   "reecrits": 4,
+   "tours_avec_releve_b1": 5,
+   "releves_b1": {
+    "chiffres_libres": 3,
+    "jetons_invalides": 5,
+    "lieux_concurrents": 0,
+    "valeurs_hors_phrase": 25
+   },
+   "phrases_retirees": 3,
+   "secours": 1
+  },
+  "reprise": {
+   "tours": 19,
+   "cout_facture_usd": 1.180476,
+   "cout_facture_v2r_memes_tours": 1.211804,
+   "reecrits": 5,
+   "tours_avec_releve_b1": 6,
+   "releves_b1": {
+    "chiffres_libres": 7,
+    "jetons_invalides": 1,
+    "lieux_concurrents": 0,
+    "valeurs_hors_phrase": 35
+   },
+   "phrases_retirees": 17,
+   "secours": 10
+  }
+ }
+}

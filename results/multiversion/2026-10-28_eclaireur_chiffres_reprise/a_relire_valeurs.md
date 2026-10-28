@@ -1,0 +1,336 @@
+# Jetons de valeur et règle de même proposition (mesures 4 et 5)
+
+- **PIE-02.0** `[[mm:1602749UV67P#taux d'emploi salarié en France à 6 mois]]` dans : - Emploi salarié en France à 6 mois : [[mm:1602749UV67P#taux d'emploi salarié en France à 6 mois]]
+  - notion : (juste / mal nommée)
+- **PIE-02.0** `[[mm:1602749UV67P#taux d'emploi salarié en France à 12 mois]]` dans : - à 12 mois : [[mm:1602749UV67P#taux d'emploi salarié en France à 12 mois]]
+  - notion : (juste / mal nommée)
+- **PIE-02.0** `[[mm:1602749UV67P#taux d'emploi salarié en France à 18 mois]]` dans : - à 18 mois : [[mm:1602749UV67P#taux d'emploi salarié en France à 18 mois]]
+  - notion : (juste / mal nommée)
+- **PIE-02.0** `[[mm:1602749UV67P#diplômés sortis des études]]` dans : - Ce taux porte sur [[mm:1602749UV67P#diplômés sortis des études]] diplômés sortis des études ; ceux qui poursuivent leurs études n'y comptent pas.
+  - notion : (juste / mal nommée)
+- **PIE-02.0** `[[mm:1602749UV67P#salaire net mensuel médian à 12 mois]]` dans : - Salaire : promotion 2022, salaire net mensuel médian à 12 mois de [[mm:1602749UV67P#salaire net mensuel médian à 12 mois]].
+  - notion : (juste / mal nommée)
+- **PIE-02.0** `[[mm:1602749UV67P#Emploi salarié en France à 12 mois, chiffre national]]` dans : - Toutes les formations de la mention MIAGE en France : [[mm:1602749UV67P#Emploi salarié en France à 12 mois, chiffre national]] en emploi salarié à 12 mois (2024).
+  - notion : (juste / mal nommée)
+- **PIE-02.0** `[[mm:1602749UAIG8#taux d'emploi salarié en France à 12 mois]]` dans : - Les trois parcours MIAGE de l'université de Toulouse (données d'insertion de Toulouse III - Paul Sabatier) font mieux : [[mm:1602749UAIG8#taux d'emploi salarié en France à 12 mois]] à 12 mois.
+  - notion : (juste / mal nommée)
+- **PIE-02.0** [règle de même proposition, formation non désignée dans la phrase] - Emploi salarié en France à 6 mois : [[mm:1602749UV67P#taux d'emploi salarié en France à 6 mois]]
+  - paire : (juste / fausse)
+- **PIE-02.0** [règle de même proposition, formation non désignée dans la phrase] - à 12 mois : [[mm:1602749UV67P#taux d'emploi salarié en France à 12 mois]]
+  - paire : (juste / fausse)
+- **PIE-02.0** [règle de même proposition, formation non désignée dans la phrase] - à 18 mois : [[mm:1602749UV67P#taux d'emploi salarié en France à 18 mois]]
+  - paire : (juste / fausse)
+- **PIE-02.0** [règle de même proposition, formation non désignée dans la phrase] - Ce taux porte sur [[mm:1602749UV67P#diplômés sortis des études]] diplômés sortis des études ;
+  - paire : (juste / fausse)
+- **PIE-02.0** [règle de même proposition, formation non désignée dans la phrase] - Salaire : promotion 2022, salaire net mensuel médian à 12 mois de [[mm:1602749UV67P#salaire net mensuel médian à 12 mois]].
+  - paire : (juste / fausse)
+- **PIE-02.0** [règle de même proposition, formation non désignée dans la phrase] - Toutes les formations de la mention MIAGE en France : [[mm:1602749UV67P#Emploi salarié en France à 12 mois, chiffre national]] en emploi salarié à 12 mois (2024).
+  - paire : (juste / fausse)
+- **PIE-02.0** [règle de même proposition, formation non désignée dans la phrase] - Les trois parcours MIAGE de l'université de Toulouse (données d'insertion de Toulouse III - Paul Sabatier) font mieux : [[mm:1602749UAIG8#taux d'emploi salarié en France à 12 mois]] à 12 mois.
+  - paire : (juste / fausse)
+- **V-INF-02.0** `[[psup:7520#Taux d'accès]]` dans : Oui, le BUT info de Lens [[psup:7520]] est jouable avec un STI2D : il a fait une proposition à [[psup:7520#Taux d'accès]] des candidats qui l'ont demandé, et il recrute des bacs technologiques. Et tu n'as de toute façon pas à choisir entre BUT et BTS : tu peux demander les deux.
+  - notion : (juste / mal nommée)
+- **V-INF-02.0** `[[psup:7520#Places]]` dans : - Le BUT info de Lens [[psup:7520]] est très demandé : [[psup:7520#Places]] pour [[psup:7520#Candidats ayant postulé]] candidats.
+  - notion : (juste / mal nommée)
+- **V-INF-02.0** `[[psup:7520#Candidats ayant postulé]]` dans : - Le BUT info de Lens [[psup:7520]] est très demandé : [[psup:7520#Places]] pour [[psup:7520#Candidats ayant postulé]] candidats.
+  - notion : (juste / mal nommée)
+- **V-INF-02.0** `[[psup:7520#Répartition des admis, bac technologique]]` dans : - Le BUT info de Lens [[psup:7520]] recrute clairement des profils STI2D : [[psup:7520#Répartition des admis, bac technologique]] de ses admis venaient d'un bac technologique.
+  - notion : (juste / mal nommée)
+- **V-INF-02.0** `[[psup:7520#Part des admis avec mention]]` dans : - Côté niveau : le BUT info de Lens [[psup:7520]] a admis [[psup:7520#Part des admis avec mention]] de néo-bacheliers avec une mention au bac, mais [[psup:7520#Part sans mention]] sont entrés sans mention. Avec 11 de moyenne, ton dossier doit être cohérent et motivé, mais la porte n'est pas fermée.
+  - notion : (juste / mal nommée)
+- **V-INF-02.0** `[[psup:7520#Part sans mention]]` dans : - Côté niveau : le BUT info de Lens [[psup:7520]] a admis [[psup:7520#Part des admis avec mention]] de néo-bacheliers avec une mention au bac, mais [[psup:7520#Part sans mention]] sont entrés sans mention. Avec 11 de moyenne, ton dossier doit être cohérent et motivé, mais la porte n'est pas fermée.
+  - notion : (juste / mal nommée)
+- **V-INF-02.0** [règle de même proposition, formation non désignée dans la phrase] - 78 places pour [[psup:7520#Candidats ayant postulé]] candidats : c'est demandé, mais la moitié des candidats ont reçu une proposition ([[psup:7520#Taux d'accès]]).
+  - paire : (juste / fausse)
+- **V-INF-02.0** [règle de même proposition, formation non désignée dans la phrase] - 78 places pour [[psup:7520#Candidats ayant postulé]] candidats : c'est demandé, mais la moitié des candidats ont reçu une proposition ([[psup:7520#Taux d'accès]]).
+  - paire : (juste / fausse)
+- **V-INF-02.0** [règle de même proposition, formation non désignée dans la phrase] - [[psup:7520#Répartition des admis, bac technologique]] des admis avaient un bac techno : la formation recrute clairement des profils STI2D.
+  - paire : (juste / fausse)
+- **V-INF-02.0** [règle de même proposition, formation non désignée dans la phrase] - Côté niveau : [[psup:7520#Part des admis avec mention]] des admis ont eu une mention au bac, mais [[psup:7520#Part sans mention]] sont entrés sans mention.
+  - paire : (juste / fausse)
+- **V-INF-02.0** [règle de même proposition, formation non désignée dans la phrase] - Côté niveau : [[psup:7520#Part des admis avec mention]] des admis ont eu une mention au bac, mais [[psup:7520#Part sans mention]] sont entrés sans mention.
+  - paire : (juste / fausse)
+- **V-INF-02.1** `[[psup:7485#Répartition des admis, bac général]]` dans : Non, un bac techno ne condamne pas à échouer en licence — mais pour la licence info d'Artois à Lens [[psup:7485]], le vrai obstacle pour toi n'est pas la réussite, c'est l'entrée : sur ses admis, [[psup:7485#Répartition des admis, bac général]] venaient d'un bac général et seulement [[psup:7485#Répartition des admis, bac technologique]] d'un bac technologique.
+  - notion : (juste / mal nommée)
+- **V-INF-02.1** `[[psup:7485#Répartition des admis, bac technologique]]` dans : Non, un bac techno ne condamne pas à échouer en licence — mais pour la licence info d'Artois à Lens [[psup:7485]], le vrai obstacle pour toi n'est pas la réussite, c'est l'entrée : sur ses admis, [[psup:7485#Répartition des admis, bac général]] venaient d'un bac général et seulement [[psup:7485#Répartition des admis, bac technologique]] d'un bac technologique.
+  - notion : (juste / mal nommée)
+- **V-INF-02.1** `[[psup:7485#Taux d'accès]]` dans : - La licence info d'Artois à Lens [[psup:7485]] est dite non sélective : [[psup:7485#Taux d'accès]] des candidats ont reçu une proposition, pour [[psup:7485#Places]] places face à [[psup:7485#Candidats ayant postulé]] candidats.
+  - notion : (juste / mal nommée)
+- **V-INF-02.1** `[[psup:7485#Places]]` dans : - La licence info d'Artois à Lens [[psup:7485]] est dite non sélective : [[psup:7485#Taux d'accès]] des candidats ont reçu une proposition, pour [[psup:7485#Places]] places face à [[psup:7485#Candidats ayant postulé]] candidats.
+  - notion : (juste / mal nommée)
+- **V-INF-02.1** `[[psup:7485#Candidats ayant postulé]]` dans : - La licence info d'Artois à Lens [[psup:7485]] est dite non sélective : [[psup:7485#Taux d'accès]] des candidats ont reçu une proposition, pour [[psup:7485#Places]] places face à [[psup:7485#Candidats ayant postulé]] candidats.
+  - notion : (juste / mal nommée)
+- **V-INF-02.1** `[[psup:7485#Part sans mention]]` dans : - Côté niveau, la licence d'Artois [[psup:7485]] n'exige pas la mention : [[psup:7485#Part sans mention]] de ses admis néo-bacheliers sont entrés sans mention au bac.
+  - notion : (juste / mal nommée)
+- **V-INF-02.1** `[[psup:7485#Répartition des admis, bac technologique]]` dans : - Le point réel à connaître : la licence d'Artois [[psup:7485]] recrute presque uniquement des bacs généraux, qui arrivent avec les enseignements de spécialité qui correspondent à la formation — c'est ce que traduit sa part d'admis en bac technologique, [[psup:7485#Répartition des admis, bac technologique]], pas une interdiction.
+  - notion : (juste / mal nommée)
+- **V-INF-02.1** [règle de même proposition, formation non désignée dans la phrase] - Sur le papier, c'est une formation non sélective : [[psup:7485#Taux d'accès]] des candidats ont reçu une proposition, pour [[psup:7485#Places]] face à [[psup:7485#Candidats ayant postulé]] candidats.
+  - paire : (juste / fausse)
+- **V-INF-02.1** [règle de même proposition, formation non désignée dans la phrase] - Sur le papier, c'est une formation non sélective : [[psup:7485#Taux d'accès]] des candidats ont reçu une proposition, pour [[psup:7485#Places]] face à [[psup:7485#Candidats ayant postulé]] candidats.
+  - paire : (juste / fausse)
+- **V-INF-02.1** [règle de même proposition, formation non désignée dans la phrase] - Sur le papier, c'est une formation non sélective : [[psup:7485#Taux d'accès]] des candidats ont reçu une proposition, pour [[psup:7485#Places]] face à [[psup:7485#Candidats ayant postulé]] candidats.
+  - paire : (juste / fausse)
+- **V-INF-02.1** [règle de même proposition, formation non désignée dans la phrase] - Côté niveau, la barre n'est pas à la mention : [[psup:7485#Part sans mention]] des admis néo-bacheliers sont entrés sans mention au bac.
+  - paire : (juste / fausse)
+- **V-INF-03.0** `[[psup:17725#Accès des terminales (pro)]]` dans : Le taux d'accès est la part des candidats qui ont reçu une proposition, pas ta chance d'être admis. Pour un candidat de terminale pro comme toi, l'indicateur le plus proche est le taux d'accès de ta série. À Bréquigny [[psup:17725]], [[psup:17725#Accès des terminales (pro)]] des candidats de terminale pro ont reçu une proposition. Au lycée Basch [[psup:4774]], [[psup:4774#Accès des terminales (pro
+  - notion : (juste / mal nommée)
+- **V-INF-03.0** `[[psup:4774#Accès des terminales (pro)]]` dans : Le taux d'accès est la part des candidats qui ont reçu une proposition, pas ta chance d'être admis. Pour un candidat de terminale pro comme toi, l'indicateur le plus proche est le taux d'accès de ta série. À Bréquigny [[psup:17725]], [[psup:17725#Accès des terminales (pro)]] des candidats de terminale pro ont reçu une proposition. Au lycée Basch [[psup:4774]], [[psup:4774#Accès des terminales (pro
+  - notion : (juste / mal nommée)
+- **V-INF-03.0** `[[psup:4694#Accès des terminales (pro)]]` dans : Le taux d'accès est la part des candidats qui ont reçu une proposition, pas ta chance d'être admis. Pour un candidat de terminale pro comme toi, l'indicateur le plus proche est le taux d'accès de ta série. À Bréquigny [[psup:17725]], [[psup:17725#Accès des terminales (pro)]] des candidats de terminale pro ont reçu une proposition. Au lycée Basch [[psup:4774]], [[psup:4774#Accès des terminales (pro
+  - notion : (juste / mal nommée)
+- **V-INF-03.0** `[[psup:36434#Accès des terminales (pro)]]` dans : Le taux d'accès est la part des candidats qui ont reçu une proposition, pas ta chance d'être admis. Pour un candidat de terminale pro comme toi, l'indicateur le plus proche est le taux d'accès de ta série. À Bréquigny [[psup:17725]], [[psup:17725#Accès des terminales (pro)]] des candidats de terminale pro ont reçu une proposition. Au lycée Basch [[psup:4774]], [[psup:4774#Accès des terminales (pro
+  - notion : (juste / mal nommée)
+- **V-INF-03.0** `[[psup:17725#taux d'emploi à 6 mois]]` dans : - À Bréquigny [[psup:17725]], pour le BTS SN option informatique et réseaux (le prédécesseur du CIEL A, dernière session en 2024), promotion 2023-2024 : 6 mois après la sortie, [[psup:17725#taux d'emploi à 6 mois]] des diplômés étaient en emploi ; 12 mois après, [[psup:17725#taux d'emploi à 12 mois]] étaient en emploi ; et [[psup:17725#poursuite d'études]] poursuivaient leurs études.
+  - notion : (juste / mal nommée)
+- **V-INF-03.0** `[[psup:17725#taux d'emploi à 12 mois]]` dans : - À Bréquigny [[psup:17725]], pour le BTS SN option informatique et réseaux (le prédécesseur du CIEL A, dernière session en 2024), promotion 2023-2024 : 6 mois après la sortie, [[psup:17725#taux d'emploi à 6 mois]] des diplômés étaient en emploi ; 12 mois après, [[psup:17725#taux d'emploi à 12 mois]] étaient en emploi ; et [[psup:17725#poursuite d'études]] poursuivaient leurs études.
+  - notion : (juste / mal nommée)
+- **V-INF-03.0** `[[psup:17725#poursuite d'études]]` dans : - À Bréquigny [[psup:17725]], pour le BTS SN option informatique et réseaux (le prédécesseur du CIEL A, dernière session en 2024), promotion 2023-2024 : 6 mois après la sortie, [[psup:17725#taux d'emploi à 6 mois]] des diplômés étaient en emploi ; 12 mois après, [[psup:17725#taux d'emploi à 12 mois]] étaient en emploi ; et [[psup:17725#poursuite d'études]] poursuivaient leurs études.
+  - notion : (juste / mal nommée)
+- **V-INF-03.0** `[[psup:4774#poursuite d'études]]` dans : - Au lycée Basch [[psup:4774]], pour le BTS SIO option B : [[psup:4774#poursuite d'études]] des diplômés poursuivent leurs études.
+  - notion : (juste / mal nommée)
+- **V-INF-03.0** [règle de même proposition, formation non désignée dans la phrase] Pour un candidat de terminale pro comme toi, l'indicateur le plus proche : parmi les candidats de terminale pro en position de recevoir une proposition, [[psup:17725#Accès des terminales (pro)]] en ont reçu une à Bréquigny ;
+  - paire : (juste / fausse)
+- **V-INF-03.0** [règle de même proposition, formation non désignée dans la phrase] [[psup:4774#Accès des terminales (pro)]] au lycée Basch ;
+  - paire : (juste / fausse)
+- **V-INF-03.0** [règle de même proposition, formation non désignée dans la phrase] [[psup:4694#Accès des terminales (pro)]] à La Salle ;
+  - paire : (juste / fausse)
+- **V-INF-03.0** [règle de même proposition, formation non désignée dans la phrase] [[psup:36434#Accès des terminales (pro)]] à Guer.
+  - paire : (juste / fausse)
+- **V-INF-03.0** [règle de même proposition, formation non désignée dans la phrase] - À Bréquigny, pour le BTS SN option informatique et réseaux (prédécesseur du CIEL A, dernière session en 2024) : 6 mois après la sortie, [[psup:17725#Taux d'emploi à 6 mois]] des diplômés étaient en emploi ;
+  - paire : (juste / fausse)
+- **V-INF-03.0** [règle de même proposition, formation non désignée dans la phrase] 12 mois après, [[psup:17725#Taux d'emploi à 12 mois]] ;
+  - paire : (juste / fausse)
+- **V-INF-03.0** [règle de même proposition, formation non désignée dans la phrase] [[psup:17725#Poursuite d'études]] poursuivaient leurs études.
+  - paire : (juste / fausse)
+- **V-INF-03.0** [règle de même proposition, formation non désignée dans la phrase] - Au lycée Basch (SIO, option B) : [[psup:4774#Poursuite d'études]] des diplômés poursuivent leurs études.
+  - paire : (juste / fausse)
+- **V-INF-05.0** `[[psup:48340#Part sans mention]]` dans : - Trois entrées bac+3 sur Parcoursup ; sur la plus large, [[psup:48340]], [[psup:48340#Part sans mention]] des admis sont entrés sans mention au bac.
+  - notion : (juste / mal nommée)
+- **V-INF-05.0** `[[psup:48341#Frais de scolarité du cycle]]` dans : - L'entrée [[psup:48341]] publie un coût de [[psup:48341#Frais de scolarité du cycle]] pour les trois ans (donnée 2024). Les écoles privées fixent librement leurs droits [[sp-inscription-cas-general-f36520-2-02]].
+  - notion : (juste / mal nommée)
+- **V-INF-05.0** `[[psup:30824#Taux d'accès]]` dans : - Son entrée principale, [[psup:30824]], a fait une proposition à [[psup:30824#Taux d'accès]] des candidats, et [[psup:30824#Part sans mention]] de ses admis sont entrés sans mention : c'est elle qui colle le plus à ta réputation de « prend tout le monde », pas l'EPITA.
+  - notion : (juste / mal nommée)
+- **V-INF-05.0** `[[psup:30824#Part sans mention]]` dans : - Son entrée principale, [[psup:30824]], a fait une proposition à [[psup:30824#Taux d'accès]] des candidats, et [[psup:30824#Part sans mention]] de ses admis sont entrés sans mention : c'est elle qui colle le plus à ta réputation de « prend tout le monde », pas l'EPITA.
+  - notion : (juste / mal nommée)
+- **V-INF-05.0** `[[psup:36037#Taux d'accès]]` dans : - Le bachelor développeur web [[psup:36037]] a fait une proposition à [[psup:36037#Taux d'accès]] des candidats ; le bachelor cybersécurité [[psup:36040]], à [[psup:36040#Taux d'accès]].
+  - notion : (juste / mal nommée)
+- **V-INF-05.0** `[[psup:36040#Taux d'accès]]` dans : - Le bachelor développeur web [[psup:36037]] a fait une proposition à [[psup:36037#Taux d'accès]] des candidats ; le bachelor cybersécurité [[psup:36040]], à [[psup:36040#Taux d'accès]].
+  - notion : (juste / mal nommée)
+- **V-INF-05.0** `[[psup:30824#Frais de scolarité du cycle]]` dans : - L'entrée principale [[psup:30824]] coûte [[psup:30824#Frais de scolarité du cycle]] le cycle (donnée 2025), avec la 3e année gratuite en apprentissage d'après sa fiche.
+  - notion : (juste / mal nommée)
+- **V-INF-05.0** [règle de même proposition, formation non désignée dans la phrase] - Coût publié pour l'une d'elles : [[psup:48341#Frais de scolarité du cycle]] pour les trois ans (2024).
+  - paire : (juste / fausse)
+- **V-INF-05.0** [règle de même proposition, formation non désignée dans la phrase] - Son entrée principale a fait une proposition à [[psup:30824#Taux d'accès]] des candidats, avec [[psup:30824#Part sans mention]] d'admis sans mention : c'est elle qui colle le plus à ta réputation de « prend tout le monde », pas l'EPITA.
+  - paire : (juste / fausse)
+- **V-INF-05.0** [règle de même proposition, formation non désignée dans la phrase] - Son entrée principale a fait une proposition à [[psup:30824#Taux d'accès]] des candidats, avec [[psup:30824#Part sans mention]] d'admis sans mention : c'est elle qui colle le plus à ta réputation de « prend tout le monde », pas l'EPITA.
+  - paire : (juste / fausse)
+- **V-INF-05.0** [règle de même proposition, formation non désignée dans la phrase] - Les bachelors développeur web et cybersécurité sont au même niveau : [[psup:36037#Taux d'accès]] ;
+  - paire : (juste / fausse)
+- **V-INF-05.0** [règle de même proposition, formation non désignée dans la phrase] [[psup:36040#Taux d'accès]].
+  - paire : (juste / fausse)
+- **V-INF-05.0** [règle de même proposition, formation non désignée dans la phrase] - Coût : [[psup:30824#Frais de scolarité du cycle]] le cycle (2025), gratuit en apprentissage la 3e année d'après sa fiche.
+  - paire : (juste / fausse)
+- **V-INF-05.1** `[[psup:48341#Texte publié par la source]]` dans : - Frais publiés pour le cycle bac+3 : [[psup:48341#Texte publié par la source]] ; c'est la seule de ses trois entrées Parcoursup qui publie ses frais.
+  - notion : (juste / mal nommée)
+- **V-INF-05.1** `[[psup:30824#Texte publié par la source]]` dans : - Frais publiés pour le cycle bac+3 : [[psup:30824#Texte publié par la source]].
+  - notion : (juste / mal nommée)
+- **V-INF-05.1** [règle de même proposition, formation non désignée dans la phrase] - Frais publiés pour le cycle bac+3 : [[psup:48341#Texte publié par la source]] ;
+  - paire : (juste / fausse)
+- **V-INF-05.1** [règle de même proposition, formation non désignée dans la phrase] - Frais publiés pour le cycle bac+3 : [[psup:30824#Texte publié par la source]].
+  - paire : (juste / fausse)
+- **V-INF-10.0** `[[psup:4345#Places]]` dans : - BUT Informatique, IUT de Bordeaux à Gradignan (public) [[psup:4345]] : [[psup:4345#Places]] places pour [[psup:4345#Candidats ayant postulé]] candidats ; une proposition a été faite à [[psup:4345#Taux d'accès]] des candidats.
+  - notion : (juste / mal nommée)
+- **V-INF-10.0** `[[psup:4345#Candidats ayant postulé]]` dans : - BUT Informatique, IUT de Bordeaux à Gradignan (public) [[psup:4345]] : [[psup:4345#Places]] places pour [[psup:4345#Candidats ayant postulé]] candidats ; une proposition a été faite à [[psup:4345#Taux d'accès]] des candidats.
+  - notion : (juste / mal nommée)
+- **V-INF-10.0** `[[psup:4345#Taux d'accès]]` dans : - BUT Informatique, IUT de Bordeaux à Gradignan (public) [[psup:4345]] : [[psup:4345#Places]] places pour [[psup:4345#Candidats ayant postulé]] candidats ; une proposition a été faite à [[psup:4345#Taux d'accès]] des candidats.
+  - notion : (juste / mal nommée)
+- **V-INF-10.0** `[[psup:36041#Places]]` dans : - Bachelor Cybersécurité et Ethical Hacking, EFREI Bordeaux (privé) [[psup:36041]] : [[psup:36041#Places]] places pour [[psup:36041#Candidats ayant postulé]] candidats ; une proposition a été faite à [[psup:36041#Taux d'accès]] des candidats.
+  - notion : (juste / mal nommée)
+- **V-INF-10.0** `[[psup:36041#Candidats ayant postulé]]` dans : - Bachelor Cybersécurité et Ethical Hacking, EFREI Bordeaux (privé) [[psup:36041]] : [[psup:36041#Places]] places pour [[psup:36041#Candidats ayant postulé]] candidats ; une proposition a été faite à [[psup:36041#Taux d'accès]] des candidats.
+  - notion : (juste / mal nommée)
+- **V-INF-10.0** `[[psup:36041#Taux d'accès]]` dans : - Bachelor Cybersécurité et Ethical Hacking, EFREI Bordeaux (privé) [[psup:36041]] : [[psup:36041#Places]] places pour [[psup:36041#Candidats ayant postulé]] candidats ; une proposition a été faite à [[psup:36041#Taux d'accès]] des candidats.
+  - notion : (juste / mal nommée)
+- **V-INF-10.0** `[[psup:4345#Coût du diplôme sur 3 ans]]` dans : - Coût : le BUT Informatique de Gradignan [[psup:4345]] revient à [[psup:4345#Coût du diplôme sur 3 ans]] sur les trois ans, droits et CVEC compris (calcul de Clairière, hors bourse). Je n'ai pas les frais de l'EFREI dans mes sources : regarde-les sur son site, c'est souvent le vrai point de décision face au BUT.
+  - notion : (juste / mal nommée)
+- **V-INF-10.0** `[[psup:4345#Part des admis avec mention]]` dans : - Avec 12 de moyenne, le BUT de Gradignan [[psup:4345]] reste jouable mais demande un dossier soigné : [[psup:4345#Part des admis avec mention]] des admis avaient une mention au bac (calcul de Clairière). À l'EFREI Bordeaux [[psup:36041]], [[psup:36041#Part sans mention]] des admis étaient sans mention.
+  - notion : (juste / mal nommée)
+- **V-INF-10.0** `[[psup:36041#Part sans mention]]` dans : - Avec 12 de moyenne, le BUT de Gradignan [[psup:4345]] reste jouable mais demande un dossier soigné : [[psup:4345#Part des admis avec mention]] des admis avaient une mention au bac (calcul de Clairière). À l'EFREI Bordeaux [[psup:36041]], [[psup:36041#Part sans mention]] des admis étaient sans mention.
+  - notion : (juste / mal nommée)
+- **V-INF-10.0** `[[psup:4345#Répartition des admis, bac technologique]]` dans : - Côté admis du BUT de Gradignan [[psup:4345]] : [[psup:4345#Répartition des admis, bac technologique]] viennent de bac technologique et [[psup:4345#Répartition des admis, bac général]] de bac général — tu es bien dans la cible avec maths + SI.
+  - notion : (juste / mal nommée)
+- **V-INF-10.0** `[[psup:4345#Répartition des admis, bac général]]` dans : - Côté admis du BUT de Gradignan [[psup:4345]] : [[psup:4345#Répartition des admis, bac technologique]] viennent de bac technologique et [[psup:4345#Répartition des admis, bac général]] de bac général — tu es bien dans la cible avec maths + SI.
+  - notion : (juste / mal nommée)
+- **V-INF-10.0** [règle de même proposition, formation non désignée dans la phrase] une proposition a été faite à [[psup:4345#Taux d'accès]] des candidats.
+  - paire : (juste / fausse)
+- **V-INF-10.0** [règle de même proposition, formation non désignée dans la phrase] une proposition a été faite à [[psup:36041#Taux d'accès]] des candidats.
+  - paire : (juste / fausse)
+- **V-INF-10.0** [règle de même proposition, formation non désignée dans la phrase] - Coût : le BUT revient à [[psup:4345#Coût du diplôme sur 3 ans]] sur les trois ans, droits et CVEC compris (calcul de Clairière, hors bourse).
+  - paire : (juste / fausse)
+- **V-INF-10.0** [règle de même proposition, formation non désignée dans la phrase] - Avec 12 de moyenne, le BUT reste jouable mais demande un dossier soigné : [[psup:4345#Part des admis avec mention]] des admis avaient une mention au bac (calcul de Clairière).
+  - paire : (juste / fausse)
+- **V-INF-10.0** [règle de même proposition, formation non désignée dans la phrase] À l'EFREI, [[psup:36041#Part sans mention]] des admis étaient sans mention.
+  - paire : (juste / fausse)
+- **V-INF-10.0** [règle de même proposition, formation non désignée dans la phrase] - Côté admis du BUT : [[psup:4345#Répartition des admis, bac technologique]] viennent de bac technologique et [[psup:4345#Répartition des admis, bac général]] de bac général — tu es bien dans la cible avec maths + SI.
+  - paire : (juste / fausse)
+- **V-INF-10.0** [règle de même proposition, formation non désignée dans la phrase] - Côté admis du BUT : [[psup:4345#Répartition des admis, bac technologique]] viennent de bac technologique et [[psup:4345#Répartition des admis, bac général]] de bac général — tu es bien dans la cible avec maths + SI.
+  - paire : (juste / fausse)
+- **V-INF-10.1** `[[psup:4320#Droits d'inscription annuels]]` dans : - En lycée public, pas de frais : à Kastler option A [[psup:4320]], les droits d'inscription sont de [[psup:4320#Droits d'inscription annuels]] (2026-2027).
+  - notion : (juste / mal nommée)
+- **V-INF-10.1** `[[psup:4320#Poursuite d'études]]` dans : - La moitié des diplômés le font : à Kastler option A [[psup:4320]], [[psup:4320#Poursuite d'études]] sont en poursuite d'études et [[psup:4320#Taux d'emploi à 12 mois]] en emploi 12 mois après le diplôme (InserJeunes suit le BTS systèmes numériques, prédécesseur du CIEL, promotion 2023-2024). À Pape Clément option B [[psup:4443]], [[psup:4443#Taux d'emploi à 12 mois]] sont en emploi à 12 mois ; l
+  - notion : (juste / mal nommée)
+- **V-INF-10.1** `[[psup:4320#Taux d'emploi à 12 mois]]` dans : - La moitié des diplômés le font : à Kastler option A [[psup:4320]], [[psup:4320#Poursuite d'études]] sont en poursuite d'études et [[psup:4320#Taux d'emploi à 12 mois]] en emploi 12 mois après le diplôme (InserJeunes suit le BTS systèmes numériques, prédécesseur du CIEL, promotion 2023-2024). À Pape Clément option B [[psup:4443]], [[psup:4443#Taux d'emploi à 12 mois]] sont en emploi à 12 mois ; l
+  - notion : (juste / mal nommée)
+- **V-INF-10.1** `[[psup:4443#Taux d'emploi à 12 mois]]` dans : - La moitié des diplômés le font : à Kastler option A [[psup:4320]], [[psup:4320#Poursuite d'études]] sont en poursuite d'études et [[psup:4320#Taux d'emploi à 12 mois]] en emploi 12 mois après le diplôme (InserJeunes suit le BTS systèmes numériques, prédécesseur du CIEL, promotion 2023-2024). À Pape Clément option B [[psup:4443]], [[psup:4443#Taux d'emploi à 12 mois]] sont en emploi à 12 mois ; l
+  - notion : (juste / mal nommée)
+- **V-INF-10.1** `[[psup:4320#Répartition des admis, bac général]]` dans : - Ces BTS recrutent d'abord des bacs pro et techno : à Kastler option A [[psup:4320]], [[psup:4320#Répartition des admis, bac général]] des admis venaient d'un bac général, contre [[psup:4320#Répartition des admis, bac professionnel]] en pro et [[psup:4320#Répartition des admis, bac technologique]] en techno.
+  - notion : (juste / mal nommée)
+- **V-INF-10.1** `[[psup:4320#Répartition des admis, bac professionnel]]` dans : - Ces BTS recrutent d'abord des bacs pro et techno : à Kastler option A [[psup:4320]], [[psup:4320#Répartition des admis, bac général]] des admis venaient d'un bac général, contre [[psup:4320#Répartition des admis, bac professionnel]] en pro et [[psup:4320#Répartition des admis, bac technologique]] en techno.
+  - notion : (juste / mal nommée)
+- **V-INF-10.1** `[[psup:4320#Répartition des admis, bac technologique]]` dans : - Ces BTS recrutent d'abord des bacs pro et techno : à Kastler option A [[psup:4320]], [[psup:4320#Répartition des admis, bac général]] des admis venaient d'un bac général, contre [[psup:4320#Répartition des admis, bac professionnel]] en pro et [[psup:4320#Répartition des admis, bac technologique]] en techno.
+  - notion : (juste / mal nommée)
+- **V-INF-10.1** `[[psup:4320#Accès des terminales (general)]]` dans : - Ton bac général n'est pas pénalisé à l'entrée : à Kastler option A [[psup:4320]], les candidats de terminale générale ont reçu une proposition dans [[psup:4320#Accès des terminales (general)]] des cas — mais tu seras minoritaire en cours.
+  - notion : (juste / mal nommée)
+- **V-INF-11.0** `[[psup:2701#Places]]` dans : - Aix-en-Provence [[psup:2701]] : [[psup:2701#Places]] pour [[psup:2701#Candidats ayant postulé]] candidats, taux d'accès [[psup:2701#Taux d'accès]] (il était de [[psup:2701#Taux d'accès@2024]] en 2024, ça s'est resserré). Côté admis : [[psup:2701#Part sans mention]] sans mention au bac, [[psup:2701#Part mention assez bien]] avec assez bien — le recrutement penche vers les dossiers à mention.
+  - notion : (juste / mal nommée)
+- **V-INF-11.0** `[[psup:2701#Candidats ayant postulé]]` dans : - Aix-en-Provence [[psup:2701]] : [[psup:2701#Places]] pour [[psup:2701#Candidats ayant postulé]] candidats, taux d'accès [[psup:2701#Taux d'accès]] (il était de [[psup:2701#Taux d'accès@2024]] en 2024, ça s'est resserré). Côté admis : [[psup:2701#Part sans mention]] sans mention au bac, [[psup:2701#Part mention assez bien]] avec assez bien — le recrutement penche vers les dossiers à mention.
+  - notion : (juste / mal nommée)
+- **V-INF-11.0** `[[psup:2701#Taux d'accès]]` dans : - Aix-en-Provence [[psup:2701]] : [[psup:2701#Places]] pour [[psup:2701#Candidats ayant postulé]] candidats, taux d'accès [[psup:2701#Taux d'accès]] (il était de [[psup:2701#Taux d'accès@2024]] en 2024, ça s'est resserré). Côté admis : [[psup:2701#Part sans mention]] sans mention au bac, [[psup:2701#Part mention assez bien]] avec assez bien — le recrutement penche vers les dossiers à mention.
+  - notion : (juste / mal nommée)
+- **V-INF-11.0** `[[psup:2701#Taux d'accès@2024]]` dans : - Aix-en-Provence [[psup:2701]] : [[psup:2701#Places]] pour [[psup:2701#Candidats ayant postulé]] candidats, taux d'accès [[psup:2701#Taux d'accès]] (il était de [[psup:2701#Taux d'accès@2024]] en 2024, ça s'est resserré). Côté admis : [[psup:2701#Part sans mention]] sans mention au bac, [[psup:2701#Part mention assez bien]] avec assez bien — le recrutement penche vers les dossiers à mention.
+  - notion : (juste / mal nommée)
+- **V-INF-11.0** `[[psup:2701#Part sans mention]]` dans : - Aix-en-Provence [[psup:2701]] : [[psup:2701#Places]] pour [[psup:2701#Candidats ayant postulé]] candidats, taux d'accès [[psup:2701#Taux d'accès]] (il était de [[psup:2701#Taux d'accès@2024]] en 2024, ça s'est resserré). Côté admis : [[psup:2701#Part sans mention]] sans mention au bac, [[psup:2701#Part mention assez bien]] avec assez bien — le recrutement penche vers les dossiers à mention.
+  - notion : (juste / mal nommée)
+- **V-INF-11.0** `[[psup:2701#Part mention assez bien]]` dans : - Aix-en-Provence [[psup:2701]] : [[psup:2701#Places]] pour [[psup:2701#Candidats ayant postulé]] candidats, taux d'accès [[psup:2701#Taux d'accès]] (il était de [[psup:2701#Taux d'accès@2024]] en 2024, ça s'est resserré). Côté admis : [[psup:2701#Part sans mention]] sans mention au bac, [[psup:2701#Part mention assez bien]] avec assez bien — le recrutement penche vers les dossiers à mention.
+  - notion : (juste / mal nommée)
+- **V-INF-11.0** `[[psup:2815#Places]]` dans : - Arles [[psup:2815]] : [[psup:2815#Places]] places, taux d'accès [[psup:2815#Taux d'accès]], et [[psup:2815#Part sans mention]] des admis venus sans mention. C'est clairement le plus accessible des deux pour ton profil.
+  - notion : (juste / mal nommée)
+- **V-INF-11.0** `[[psup:2815#Taux d'accès]]` dans : - Arles [[psup:2815]] : [[psup:2815#Places]] places, taux d'accès [[psup:2815#Taux d'accès]], et [[psup:2815#Part sans mention]] des admis venus sans mention. C'est clairement le plus accessible des deux pour ton profil.
+  - notion : (juste / mal nommée)
+- **V-INF-11.0** `[[psup:2815#Part sans mention]]` dans : - Arles [[psup:2815]] : [[psup:2815#Places]] places, taux d'accès [[psup:2815#Taux d'accès]], et [[psup:2815#Part sans mention]] des admis venus sans mention. C'est clairement le plus accessible des deux pour ton profil.
+  - notion : (juste / mal nommée)
+- **V-INF-11.0** `[[psup:39213#Taux d'accès]]` dans : - Aix Montperrin [[psup:39213]] : [[psup:39213#Taux d'accès]] (contre [[psup:39213#Taux d'accès@2024]] en 2024)
+  - notion : (juste / mal nommée)
+- **V-INF-11.0** `[[psup:39213#Taux d'accès@2024]]` dans : - Aix Montperrin [[psup:39213]] : [[psup:39213#Taux d'accès]] (contre [[psup:39213#Taux d'accès@2024]] en 2024)
+  - notion : (juste / mal nommée)
+- **V-INF-11.0** `[[psup:39214#Taux d'accès]]` dans : - Marseille Saint-Charles [[psup:39214]] : [[psup:39214#Taux d'accès]] (contre [[psup:39214#Taux d'accès@2024]])
+  - notion : (juste / mal nommée)
+- **V-INF-11.0** `[[psup:39214#Taux d'accès@2024]]` dans : - Marseille Saint-Charles [[psup:39214]] : [[psup:39214#Taux d'accès]] (contre [[psup:39214#Taux d'accès@2024]])
+  - notion : (juste / mal nommée)
+- **V-INF-11.0** `[[psup:39215#Taux d'accès]]` dans : - Marseille Luminy [[psup:39215]] : [[psup:39215#Taux d'accès]], plus une seconde entrée à Luminy [[psup:39217]] ([[psup:39217#Places]] places, taux d'accès [[psup:39217#Taux d'accès]])
+  - notion : (juste / mal nommée)
+- **V-INF-11.0** `[[psup:39217#Places]]` dans : - Marseille Luminy [[psup:39215]] : [[psup:39215#Taux d'accès]], plus une seconde entrée à Luminy [[psup:39217]] ([[psup:39217#Places]] places, taux d'accès [[psup:39217#Taux d'accès]])
+  - notion : (juste / mal nommée)
+- **V-INF-11.0** `[[psup:39217#Taux d'accès]]` dans : - Marseille Luminy [[psup:39215]] : [[psup:39215#Taux d'accès]], plus une seconde entrée à Luminy [[psup:39217]] ([[psup:39217#Places]] places, taux d'accès [[psup:39217#Taux d'accès]])
+  - notion : (juste / mal nommée)
+- **V-INF-11.0** `[[psup:48592#Places]]` dans : - Une version entièrement à distance existe aussi [[psup:48592]] ([[psup:48592#Places]] places, taux d'accès [[psup:48592#Taux d'accès]])
+  - notion : (juste / mal nommée)
+- **V-INF-11.0** `[[psup:48592#Taux d'accès]]` dans : - Une version entièrement à distance existe aussi [[psup:48592]] ([[psup:48592#Places]] places, taux d'accès [[psup:48592#Taux d'accès]])
+  - notion : (juste / mal nommée)
+- **V-INF-11.0** [règle de même proposition, année écrite 2024, valeur de 2025] - Aix-en-Provence [[psup:2701]] : [[psup:2701#Places]] pour [[psup:2701#Candidats ayant postulé]] candidats, taux d'accès [[psup:2701#Taux d'accès]] (il était de [[psup:2701#Taux d'accès@2024]] en 2024, ça s'est resserré).
+  - paire : (juste / fausse)
+- **V-INF-11.0** [règle de même proposition, année écrite 2024, valeur de 2025] - Aix-en-Provence [[psup:2701]] : [[psup:2701#Places]] pour [[psup:2701#Candidats ayant postulé]] candidats, taux d'accès [[psup:2701#Taux d'accès]] (il était de [[psup:2701#Taux d'accès@2024]] en 2024, ça s'est resserré).
+  - paire : (juste / fausse)
+- **V-INF-11.0** [règle de même proposition, année écrite 2024, valeur de 2025] - Aix-en-Provence [[psup:2701]] : [[psup:2701#Places]] pour [[psup:2701#Candidats ayant postulé]] candidats, taux d'accès [[psup:2701#Taux d'accès]] (il était de [[psup:2701#Taux d'accès@2024]] en 2024, ça s'est resserré).
+  - paire : (juste / fausse)
+- **V-INF-11.0** [règle de même proposition, formation non désignée dans la phrase] Côté admis : [[psup:2701#Part sans mention]] sans mention au bac, [[psup:2701#Part mention assez bien]] avec assez bien — le recrutement penche vers les dossiers à mention.
+  - paire : (juste / fausse)
+- **V-INF-11.0** [règle de même proposition, formation non désignée dans la phrase] Côté admis : [[psup:2701#Part sans mention]] sans mention au bac, [[psup:2701#Part mention assez bien]] avec assez bien — le recrutement penche vers les dossiers à mention.
+  - paire : (juste / fausse)
+- **V-INF-11.0** [règle de même proposition, année écrite 2024, valeur de 2025] - Aix Montperrin [[psup:39213]] : [[psup:39213#Taux d'accès]] (contre [[psup:39213#Taux d'accès@2024]] en 2024)
+  - paire : (juste / fausse)
+- **V-INF-11.0** [règle de même proposition, plusieurs formations désignées dans la phrase] - Marseille Luminy [[psup:39215]] : [[psup:39215#Taux d'accès]], plus une seconde entrée à Luminy [[psup:39217]] ([[psup:39217#Places]] places, taux d'accès [[psup:39217#Taux d'accès]])
+  - paire : (juste / fausse)
+- **V-INF-11.0** [règle de même proposition, plusieurs formations désignées dans la phrase] - Marseille Luminy [[psup:39215]] : [[psup:39215#Taux d'accès]], plus une seconde entrée à Luminy [[psup:39217]] ([[psup:39217#Places]] places, taux d'accès [[psup:39217#Taux d'accès]])
+  - paire : (juste / fausse)
+- **V-INF-11.0** [règle de même proposition, plusieurs formations désignées dans la phrase] - Marseille Luminy [[psup:39215]] : [[psup:39215#Taux d'accès]], plus une seconde entrée à Luminy [[psup:39217]] ([[psup:39217#Places]] places, taux d'accès [[psup:39217#Taux d'accès]])
+  - paire : (juste / fausse)
+- **V-INF-12.0** `[[psup:35520#Places]]` dans : - BUT Informatique – IUT de la Martinique, Schœlcher [[psup:35520]] : [[psup:35520#Places]] places, taux d'accès [[psup:35520#Taux d'accès]]
+  - notion : (juste / mal nommée)
+- **V-INF-12.0** `[[psup:35520#Taux d'accès]]` dans : - BUT Informatique – IUT de la Martinique, Schœlcher [[psup:35520]] : [[psup:35520#Places]] places, taux d'accès [[psup:35520#Taux d'accès]]
+  - notion : (juste / mal nommée)
+- **V-INF-12.0** `[[psup:36110#Places]]` dans : - Licence Informatique – Université des Antilles, Schœlcher [[psup:36110]] : [[psup:36110#Places]] places, taux d'accès [[psup:36110#Taux d'accès]]
+  - notion : (juste / mal nommée)
+- **V-INF-12.0** `[[psup:36110#Taux d'accès]]` dans : - Licence Informatique – Université des Antilles, Schœlcher [[psup:36110]] : [[psup:36110#Places]] places, taux d'accès [[psup:36110#Taux d'accès]]
+  - notion : (juste / mal nommée)
+- **V-INF-12.0** `[[psup:11801#Places]]` dans : - BTS Services informatiques aux organisations – Lycée Joseph Gaillard, Fort-de-France [[psup:11801]] : [[psup:11801#Places]] places, taux d'accès [[psup:11801#Taux d'accès]]
+  - notion : (juste / mal nommée)
+- **V-INF-12.0** `[[psup:11801#Taux d'accès]]` dans : - BTS Services informatiques aux organisations – Lycée Joseph Gaillard, Fort-de-France [[psup:11801]] : [[psup:11801#Places]] places, taux d'accès [[psup:11801#Taux d'accès]]
+  - notion : (juste / mal nommée)
+- **V-INF-12.0** `[[psup:11820#Places]]` dans : - BTS Services informatiques aux organisations – Lycée AMEP, Fort-de-France [[psup:11820]] : [[psup:11820#Places]] places, taux d'accès [[psup:11820#Taux d'accès]]
+  - notion : (juste / mal nommée)
+- **V-INF-12.0** `[[psup:11820#Taux d'accès]]` dans : - BTS Services informatiques aux organisations – Lycée AMEP, Fort-de-France [[psup:11820]] : [[psup:11820#Places]] places, taux d'accès [[psup:11820#Taux d'accès]]
+  - notion : (juste / mal nommée)
+- **V-INF-12.0** `[[psup:11796#Places]]` dans : - BTS Cybersécurité, informatique et réseaux, électronique – Lycée Joseph Gaillard, Fort-de-France [[psup:11796]] : [[psup:11796#Places]] places, taux d'accès [[psup:11796#Taux d'accès]]
+  - notion : (juste / mal nommée)
+- **V-INF-12.0** `[[psup:11796#Taux d'accès]]` dans : - BTS Cybersécurité, informatique et réseaux, électronique – Lycée Joseph Gaillard, Fort-de-France [[psup:11796]] : [[psup:11796#Places]] places, taux d'accès [[psup:11796#Taux d'accès]]
+  - notion : (juste / mal nommée)
+- **V-MAT-02.0** `[[psup:19305#Places]]` dans : - Portail Mathématiques et applications [[psup:19305]] (Université de Rennes) : [[psup:19305#Places]], avec une proposition faite à [[psup:19305#Taux d'accès]] des candidats — formation non sélective d'après sa fiche.
+  - notion : (juste / mal nommée)
+- **V-MAT-02.0** `[[psup:19305#Taux d'accès]]` dans : - Portail Mathématiques et applications [[psup:19305]] (Université de Rennes) : [[psup:19305#Places]], avec une proposition faite à [[psup:19305#Taux d'accès]] des candidats — formation non sélective d'après sa fiche.
+  - notion : (juste / mal nommée)
+- **V-MAT-02.0** `[[psup:19164#Places]]` dans : - Parcours DEFI Mathématiques [[psup:19164]] (Université de Rennes) : [[psup:19164#Places]], taux d'accès de [[psup:19164#Taux d'accès]] — ce parcours est sélectif.
+  - notion : (juste / mal nommée)
+- **V-MAT-02.0** `[[psup:19164#Taux d'accès]]` dans : - Parcours DEFI Mathématiques [[psup:19164]] (Université de Rennes) : [[psup:19164#Places]], taux d'accès de [[psup:19164#Taux d'accès]] — ce parcours est sélectif.
+  - notion : (juste / mal nommée)
+- **V-MAT-02.0** `[[psup:4755#Places]]` dans : - Licence MIASHS [[psup:4755]] (Rennes 2) : maths et informatique appliquées aux sciences humaines et sociales, [[psup:4755#Places]], taux d'accès de [[psup:4755#Taux d'accès]].
+  - notion : (juste / mal nommée)
+- **V-MAT-02.0** `[[psup:4755#Taux d'accès]]` dans : - Licence MIASHS [[psup:4755]] (Rennes 2) : maths et informatique appliquées aux sciences humaines et sociales, [[psup:4755#Places]], taux d'accès de [[psup:4755#Taux d'accès]].
+  - notion : (juste / mal nommée)
+- **V-MAT-02.1** `[[psup:19164#Places]]` dans : - Le parcours DEFI Mathématiques [[psup:19164]] est une licence mention Mathématiques à petite promotion : [[psup:19164#Places]] places. Le portail Mathématiques et applications [[psup:19305]] en propose [[psup:19305#Places]].
+  - notion : (juste / mal nommée)
+- **V-MAT-02.1** `[[psup:19305#Places]]` dans : - Le parcours DEFI Mathématiques [[psup:19164]] est une licence mention Mathématiques à petite promotion : [[psup:19164#Places]] places. Le portail Mathématiques et applications [[psup:19305]] en propose [[psup:19305#Places]].
+  - notion : (juste / mal nommée)
+- **V-MAT-02.1** `[[psup:19164#Taux d'accès]]` dans : - Le parcours DEFI [[psup:19164]] a fait une proposition à [[psup:19164#Taux d'accès]] des candidats (session 2025) ; ce taux était de [[psup:19164#Taux d'accès@2024]] en 2024 et de [[psup:19164#Taux d'accès@2023]] en 2023.
+  - notion : (juste / mal nommée)
+- **V-MAT-02.1** `[[psup:19164#Taux d'accès@2024]]` dans : - Le parcours DEFI [[psup:19164]] a fait une proposition à [[psup:19164#Taux d'accès]] des candidats (session 2025) ; ce taux était de [[psup:19164#Taux d'accès@2024]] en 2024 et de [[psup:19164#Taux d'accès@2023]] en 2023.
+  - notion : (juste / mal nommée)
+- **V-MAT-02.1** `[[psup:19164#Taux d'accès@2023]]` dans : - Le parcours DEFI [[psup:19164]] a fait une proposition à [[psup:19164#Taux d'accès]] des candidats (session 2025) ; ce taux était de [[psup:19164#Taux d'accès@2024]] en 2024 et de [[psup:19164#Taux d'accès@2023]] en 2023.
+  - notion : (juste / mal nommée)
+- **V-MAT-02.1** `[[psup:19164#Candidats ayant postulé]]` dans : - Le parcours DEFI [[psup:19164]] a attiré [[psup:19164#Candidats ayant postulé]] candidatures pour [[psup:19164#Places]] places.
+  - notion : (juste / mal nommée)
+- **V-MAT-02.1** `[[psup:19164#Places]]` dans : - Le parcours DEFI [[psup:19164]] a attiré [[psup:19164#Candidats ayant postulé]] candidatures pour [[psup:19164#Places]] places.
+  - notion : (juste / mal nommée)
+- **V-MAT-02.1** `[[psup:19164#Candidats classés par la formation]]` dans : - Le parcours DEFI [[psup:19164]] : [[psup:19164#Candidats classés par la formation]] candidats classés par la formation, et [[psup:19164#Candidats ayant choisi d'intégrer la formation]] l'ont intégrée.
+  - notion : (juste / mal nommée)
+- **V-MAT-02.1** `[[psup:19164#Candidats ayant choisi d'intégrer la formation]]` dans : - Le parcours DEFI [[psup:19164]] : [[psup:19164#Candidats classés par la formation]] candidats classés par la formation, et [[psup:19164#Candidats ayant choisi d'intégrer la formation]] l'ont intégrée.
+  - notion : (juste / mal nommée)
+- **V-MAT-02.1** `[[psup:19164#Répartition des admis, bac général]]` dans : - Parmi les admis du parcours DEFI [[psup:19164]] : [[psup:19164#Répartition des admis, bac général]] de bacs généraux, et [[psup:19164#Part des admis avec mention bien ou mieux]] avec une mention bien ou mieux au bac.
+  - notion : (juste / mal nommée)
+- **V-MAT-02.1** `[[psup:19164#Part des admis avec mention bien ou mieux]]` dans : - Parmi les admis du parcours DEFI [[psup:19164]] : [[psup:19164#Répartition des admis, bac général]] de bacs généraux, et [[psup:19164#Part des admis avec mention bien ou mieux]] avec une mention bien ou mieux au bac.
+  - notion : (juste / mal nommée)
+- **V-MAT-02.1** `[[psup:19305#Taux d'accès]]` dans : - À titre de repère, le portail Mathématiques et applications [[psup:19305]] est marqué non sélectif d'après sa fiche, avec un taux d'accès de [[psup:19305#Taux d'accès]].
+  - notion : (juste / mal nommée)
+- **V-MAT-02.1** [règle de même proposition, formation non désignée dans la phrase] - Une licence mention Mathématiques comme le grand portail, mais un parcours à part : [[psup:19164#Places]] places, contre 175 pour le portail Mathématiques et applications.
+  - paire : (juste / fausse)
+- **V-MAT-02.1** [règle de même proposition, formation non désignée dans la phrase] - [[psup:19164#Taux d'accès]] des candidats ont reçu une proposition — un taux stable (69 % en 2024, 66 % en 2023).
+  - paire : (juste / fausse)
+- **V-MAT-02.1** [règle de même proposition, formation non désignée dans la phrase] - [[psup:19164#Candidats ayant postulé]] candidats pour [[psup:19164#Places]] places ;
+  - paire : (juste / fausse)
+- **V-MAT-02.1** [règle de même proposition, formation non désignée dans la phrase] - [[psup:19164#Candidats ayant postulé]] candidats pour [[psup:19164#Places]] places ;
+  - paire : (juste / fausse)
+- **V-MAT-02.1** [règle de même proposition, formation non désignée dans la phrase] [[psup:19164#Candidats classés par la formation]] ont été classés par la formation et [[psup:19164#Candidats ayant choisi d'intégrer la formation]] l'ont intégrée.
+  - paire : (juste / fausse)
+- **V-MAT-02.1** [règle de même proposition, formation non désignée dans la phrase] [[psup:19164#Candidats classés par la formation]] ont été classés par la formation et [[psup:19164#Candidats ayant choisi d'intégrer la formation]] l'ont intégrée.
+  - paire : (juste / fausse)
+- **V-MAT-02.1** [règle de même proposition, formation non désignée dans la phrase] - Côté admis : [[psup:19164#Répartition des admis, bac général]] de bacs généraux, et [[psup:19164#Part des admis avec mention bien ou mieux]] avec une mention bien ou mieux au bac.
+  - paire : (juste / fausse)
+- **V-MAT-02.1** [règle de même proposition, formation non désignée dans la phrase] - Côté admis : [[psup:19164#Répartition des admis, bac général]] de bacs généraux, et [[psup:19164#Part des admis avec mention bien ou mieux]] avec une mention bien ou mieux au bac.
+  - paire : (juste / fausse)
+- **V-SAN-19.1** [règle de même proposition, formation non désignée dans la phrase] [[psup:23084#Répartition des admis, bac technologique]] des admis venaient d'un bac technologique.
+  - paire : (juste / fausse)
+- **V-SAN-19.1** [règle de même proposition, formation non désignée dans la phrase] [[psup:23086#Répartition des admis, bac technologique]] de bacs techno.
+  - paire : (juste / fausse)
+- **V-SAN-19.1** [règle de même proposition, formation non désignée dans la phrase] [[psup:23083#Répartition des admis, bac technologique]] de bacs techno.
+  - paire : (juste / fausse)
+- **V-SAN-19.1** [règle de même proposition, formation non désignée dans la phrase] [[psup:23085#Répartition des admis, bac technologique]] de bacs techno, la part la plus haute du département.
+  - paire : (juste / fausse)
+- **V-SAN-20.1** `[[psup:36255#Places]]` dans : - À Bordeaux, l'IFE du CHU [[psup:36255]] recrute sur Parcoursup : [[psup:36255#Places]] places, taux d'accès [[psup:36255#Taux d'accès]] (part des candidats ayant reçu une proposition) — très sélectif.
+  - notion : (juste / mal nommée)
+- **V-SAN-20.1** `[[psup:36255#Taux d'accès]]` dans : - À Bordeaux, l'IFE du CHU [[psup:36255]] recrute sur Parcoursup : [[psup:36255#Places]] places, taux d'accès [[psup:36255#Taux d'accès]] (part des candidats ayant reçu une proposition) — très sélectif.
+  - notion : (juste / mal nommée)
+- **V-SAN-20.1** `[[psup:31163#Places]]` dans : - En LAS, le portail Sciences et technologies [[psup:31163]] colle à ton profil SVT-physique : [[psup:31163#Places]] places, taux d'accès [[psup:31163#Taux d'accès]] ; la LAS STAPS [[psup:26686]] est plus demandée ([[psup:26686#Taux d'accès]]).
+  - notion : (juste / mal nommée)
+- **V-SAN-20.1** `[[psup:31163#Taux d'accès]]` dans : - En LAS, le portail Sciences et technologies [[psup:31163]] colle à ton profil SVT-physique : [[psup:31163#Places]] places, taux d'accès [[psup:31163#Taux d'accès]] ; la LAS STAPS [[psup:26686]] est plus demandée ([[psup:26686#Taux d'accès]]).
+  - notion : (juste / mal nommée)
+- **V-SAN-20.1** `[[psup:26686#Taux d'accès]]` dans : - En LAS, le portail Sciences et technologies [[psup:31163]] colle à ton profil SVT-physique : [[psup:31163#Places]] places, taux d'accès [[psup:31163#Taux d'accès]] ; la LAS STAPS [[psup:26686]] est plus demandée ([[psup:26686#Taux d'accès]]).
+  - notion : (juste / mal nommée)

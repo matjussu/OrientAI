@@ -1,0 +1,491 @@
+{
+ "comptes": {
+  "1er passage | puce_sous_intertitre_sans_marqueur": 25,
+  "reprise | annee_ecrite_pour_un_autre_jeton": 4,
+  "reprise | apres_point_virgule": 8,
+  "reprise | deux_formations": 3,
+  "reprise | puce_sous_intertitre_sans_marqueur": 20
+ },
+ "refus": [
+  {
+   "partie": "1er passage",
+   "tour": "V-INF-02.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:7520#Candidats ayant postulé]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- 78 places pour [[psup:7520#Candidats ayant postulé]] candidats : c'est demandé, mais la moitié des candidats ont reçu une proposition ([[psup:7520#Taux d'accès]])."
+  },
+  {
+   "partie": "1er passage",
+   "tour": "V-INF-02.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:7520#Taux d'accès]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- 78 places pour [[psup:7520#Candidats ayant postulé]] candidats : c'est demandé, mais la moitié des candidats ont reçu une proposition ([[psup:7520#Taux d'accès]])."
+  },
+  {
+   "partie": "1er passage",
+   "tour": "V-INF-02.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:7520#Répartition des admis, bac technologique]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- [[psup:7520#Répartition des admis, bac technologique]] des admis avaient un bac techno : la formation recrute clairement des profils STI2D."
+  },
+  {
+   "partie": "1er passage",
+   "tour": "V-INF-02.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:7520#Part des admis avec mention]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Côté niveau : [[psup:7520#Part des admis avec mention]] des admis ont eu une mention au bac, mais [[psup:7520#Part sans mention]] sont entrés sans mention. Avec 11 de moyenne, ton dossier doit être cohérent et motivé, mais la porte n'est pas fermée."
+  },
+  {
+   "partie": "1er passage",
+   "tour": "V-INF-02.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:7520#Part sans mention]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Côté niveau : [[psup:7520#Part des admis avec mention]] des admis ont eu une mention au bac, mais [[psup:7520#Part sans mention]] sont entrés sans mention. Avec 11 de moyenne, ton dossier doit être cohérent et motivé, mais la porte n'est pas fermée."
+  },
+  {
+   "partie": "1er passage",
+   "tour": "V-INF-02.1",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:7485#Taux d'accès]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Sur le papier, c'est une formation non sélective : [[psup:7485#Taux d'accès]] des candidats ont reçu une proposition, pour [[psup:7485#Places]] face à [[psup:7485#Candidats ayant postulé]] candidats."
+  },
+  {
+   "partie": "1er passage",
+   "tour": "V-INF-02.1",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:7485#Places]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Sur le papier, c'est une formation non sélective : [[psup:7485#Taux d'accès]] des candidats ont reçu une proposition, pour [[psup:7485#Places]] face à [[psup:7485#Candidats ayant postulé]] candidats."
+  },
+  {
+   "partie": "1er passage",
+   "tour": "V-INF-02.1",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:7485#Candidats ayant postulé]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Sur le papier, c'est une formation non sélective : [[psup:7485#Taux d'accès]] des candidats ont reçu une proposition, pour [[psup:7485#Places]] face à [[psup:7485#Candidats ayant postulé]] candidats."
+  },
+  {
+   "partie": "1er passage",
+   "tour": "V-INF-02.1",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:7485#Part sans mention]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Côté niveau, la barre n'est pas à la mention : [[psup:7485#Part sans mention]] des admis néo-bacheliers sont entrés sans mention au bac."
+  },
+  {
+   "partie": "1er passage",
+   "tour": "V-INF-03.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:17725#Accès des terminales (pro)]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "Le taux d'accès est la part des candidats qui ont reçu une proposition, pas ta chance d'être admis. Pour un candidat de terminale pro comme toi, l'indicateur le plus proche : parmi les candidats de terminale pro en position de recevoir une proposition, [[psup:17725#Accès des terminales (pro)]] en ont reçu une à Bréquigny ; [[psup:4774#Accès des terminales (pro)]] au lycée Basch ; [[psup:4694#Accès"
+  },
+  {
+   "partie": "1er passage",
+   "tour": "V-INF-03.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:4774#Accès des terminales (pro)]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "Le taux d'accès est la part des candidats qui ont reçu une proposition, pas ta chance d'être admis. Pour un candidat de terminale pro comme toi, l'indicateur le plus proche : parmi les candidats de terminale pro en position de recevoir une proposition, [[psup:17725#Accès des terminales (pro)]] en ont reçu une à Bréquigny ; [[psup:4774#Accès des terminales (pro)]] au lycée Basch ; [[psup:4694#Accès"
+  },
+  {
+   "partie": "1er passage",
+   "tour": "V-INF-03.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:4694#Accès des terminales (pro)]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "Le taux d'accès est la part des candidats qui ont reçu une proposition, pas ta chance d'être admis. Pour un candidat de terminale pro comme toi, l'indicateur le plus proche : parmi les candidats de terminale pro en position de recevoir une proposition, [[psup:17725#Accès des terminales (pro)]] en ont reçu une à Bréquigny ; [[psup:4774#Accès des terminales (pro)]] au lycée Basch ; [[psup:4694#Accès"
+  },
+  {
+   "partie": "1er passage",
+   "tour": "V-INF-03.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:36434#Accès des terminales (pro)]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "Le taux d'accès est la part des candidats qui ont reçu une proposition, pas ta chance d'être admis. Pour un candidat de terminale pro comme toi, l'indicateur le plus proche : parmi les candidats de terminale pro en position de recevoir une proposition, [[psup:17725#Accès des terminales (pro)]] en ont reçu une à Bréquigny ; [[psup:4774#Accès des terminales (pro)]] au lycée Basch ; [[psup:4694#Accès"
+  },
+  {
+   "partie": "1er passage",
+   "tour": "V-INF-03.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:17725#Taux d'emploi à 6 mois]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- À Bréquigny, pour le BTS SN option informatique et réseaux (prédécesseur du CIEL A, dernière session en 2024) : 6 mois après la sortie, [[psup:17725#Taux d'emploi à 6 mois]] des diplômés étaient en emploi ; 12 mois après, [[psup:17725#Taux d'emploi à 12 mois]] ; [[psup:17725#Poursuite d'études]] poursuivaient leurs études."
+  },
+  {
+   "partie": "1er passage",
+   "tour": "V-INF-03.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:17725#Taux d'emploi à 12 mois]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- À Bréquigny, pour le BTS SN option informatique et réseaux (prédécesseur du CIEL A, dernière session en 2024) : 6 mois après la sortie, [[psup:17725#Taux d'emploi à 6 mois]] des diplômés étaient en emploi ; 12 mois après, [[psup:17725#Taux d'emploi à 12 mois]] ; [[psup:17725#Poursuite d'études]] poursuivaient leurs études."
+  },
+  {
+   "partie": "1er passage",
+   "tour": "V-INF-03.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:17725#Poursuite d'études]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- À Bréquigny, pour le BTS SN option informatique et réseaux (prédécesseur du CIEL A, dernière session en 2024) : 6 mois après la sortie, [[psup:17725#Taux d'emploi à 6 mois]] des diplômés étaient en emploi ; 12 mois après, [[psup:17725#Taux d'emploi à 12 mois]] ; [[psup:17725#Poursuite d'études]] poursuivaient leurs études."
+  },
+  {
+   "partie": "1er passage",
+   "tour": "V-INF-03.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:4774#Poursuite d'études]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Au lycée Basch (SIO, option B) : [[psup:4774#Poursuite d'études]] des diplômés poursuivent leurs études."
+  },
+  {
+   "partie": "1er passage",
+   "tour": "V-INF-05.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:48341#Frais de scolarité du cycle]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Coût publié pour l'une d'elles : [[psup:48341#Frais de scolarité du cycle]] pour les trois ans (2024). Les écoles privées fixent librement leurs droits [[sp-inscription-cas-general-f36520-2-02]]."
+  },
+  {
+   "partie": "1er passage",
+   "tour": "V-INF-05.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:30824#Taux d'accès]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Son entrée principale a fait une proposition à [[psup:30824#Taux d'accès]] des candidats, avec [[psup:30824#Part sans mention]] d'admis sans mention : c'est elle qui colle le plus à ta réputation de « prend tout le monde », pas l'EPITA."
+  },
+  {
+   "partie": "1er passage",
+   "tour": "V-INF-05.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:30824#Part sans mention]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Son entrée principale a fait une proposition à [[psup:30824#Taux d'accès]] des candidats, avec [[psup:30824#Part sans mention]] d'admis sans mention : c'est elle qui colle le plus à ta réputation de « prend tout le monde », pas l'EPITA."
+  },
+  {
+   "partie": "1er passage",
+   "tour": "V-INF-05.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:36037#Taux d'accès]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Les bachelors développeur web et cybersécurité sont au même niveau : [[psup:36037#Taux d'accès]] ; [[psup:36040#Taux d'accès]]."
+  },
+  {
+   "partie": "1er passage",
+   "tour": "V-INF-05.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:36040#Taux d'accès]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Les bachelors développeur web et cybersécurité sont au même niveau : [[psup:36037#Taux d'accès]] ; [[psup:36040#Taux d'accès]]."
+  },
+  {
+   "partie": "1er passage",
+   "tour": "V-INF-05.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:30824#Frais de scolarité du cycle]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Coût : [[psup:30824#Frais de scolarité du cycle]] le cycle (2025), gratuit en apprentissage la 3e année d'après sa fiche."
+  },
+  {
+   "partie": "1er passage",
+   "tour": "V-INF-05.1",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:48341#Texte publié par la source]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Frais publiés pour le cycle bac+3 : [[psup:48341#Texte publié par la source]] ; c'est la seule de ses trois entrées Parcoursup qui publie ses frais."
+  },
+  {
+   "partie": "1er passage",
+   "tour": "V-INF-05.1",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:30824#Texte publié par la source]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Frais publiés pour le cycle bac+3 : [[psup:30824#Texte publié par la source]]."
+  },
+  {
+   "partie": "reprise",
+   "tour": "V-INF-10.0",
+   "classe": "apres_point_virgule",
+   "jeton": "[[psup:4345#Taux d'accès]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- BUT Informatique, IUT de Bordeaux à Gradignan (public) [[psup:4345]] : [[psup:4345#Places]] places pour [[psup:4345#Candidats ayant postulé]] candidats ; une proposition a été faite à [[psup:4345#Taux d'accès]] des candidats."
+  },
+  {
+   "partie": "reprise",
+   "tour": "V-INF-10.0",
+   "classe": "apres_point_virgule",
+   "jeton": "[[psup:36041#Taux d'accès]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Bachelor Cybersécurité et Ethical Hacking, EFREI Bordeaux (privé) [[psup:36041]] : [[psup:36041#Places]] places pour [[psup:36041#Candidats ayant postulé]] candidats ; une proposition a été faite à [[psup:36041#Taux d'accès]] des candidats."
+  },
+  {
+   "partie": "reprise",
+   "tour": "V-INF-10.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:4345#Coût du diplôme sur 3 ans]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Coût : le BUT revient à [[psup:4345#Coût du diplôme sur 3 ans]] sur les trois ans, droits et CVEC compris (calcul de Clairière, hors bourse). Je n'ai pas les frais de l'EFREI dans mes sources : regarde-les sur son site, c'est souvent le vrai point de décision face au BUT."
+  },
+  {
+   "partie": "reprise",
+   "tour": "V-INF-10.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:4345#Part des admis avec mention]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Avec 12 de moyenne, le BUT reste jouable mais demande un dossier soigné : [[psup:4345#Part des admis avec mention]] des admis avaient une mention au bac (calcul de Clairière). À l'EFREI, [[psup:36041#Part sans mention]] des admis étaient sans mention."
+  },
+  {
+   "partie": "reprise",
+   "tour": "V-INF-10.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:36041#Part sans mention]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Avec 12 de moyenne, le BUT reste jouable mais demande un dossier soigné : [[psup:4345#Part des admis avec mention]] des admis avaient une mention au bac (calcul de Clairière). À l'EFREI, [[psup:36041#Part sans mention]] des admis étaient sans mention."
+  },
+  {
+   "partie": "reprise",
+   "tour": "V-INF-10.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:4345#Répartition des admis, bac technologique]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Côté admis du BUT : [[psup:4345#Répartition des admis, bac technologique]] viennent de bac technologique et [[psup:4345#Répartition des admis, bac général]] de bac général — tu es bien dans la cible avec maths + SI."
+  },
+  {
+   "partie": "reprise",
+   "tour": "V-INF-10.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:4345#Répartition des admis, bac général]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Côté admis du BUT : [[psup:4345#Répartition des admis, bac technologique]] viennent de bac technologique et [[psup:4345#Répartition des admis, bac général]] de bac général — tu es bien dans la cible avec maths + SI."
+  },
+  {
+   "partie": "reprise",
+   "tour": "V-INF-11.0",
+   "classe": "annee_ecrite_pour_un_autre_jeton",
+   "jeton": "[[psup:2701#Places]]",
+   "motif": "année écrite 2024, valeur de 2025",
+   "ligne": "- Aix-en-Provence [[psup:2701]] : [[psup:2701#Places]] pour [[psup:2701#Candidats ayant postulé]] candidats, taux d'accès [[psup:2701#Taux d'accès]] (il était de [[psup:2701#Taux d'accès@2024]] en 2024, ça s'est resserré). Côté admis : [[psup:2701#Part sans mention]] sans mention au bac, [[psup:2701#Part mention assez bien]] avec assez bien — le recrutement penche vers les dossiers à mention."
+  },
+  {
+   "partie": "reprise",
+   "tour": "V-INF-11.0",
+   "classe": "annee_ecrite_pour_un_autre_jeton",
+   "jeton": "[[psup:2701#Candidats ayant postulé]]",
+   "motif": "année écrite 2024, valeur de 2025",
+   "ligne": "- Aix-en-Provence [[psup:2701]] : [[psup:2701#Places]] pour [[psup:2701#Candidats ayant postulé]] candidats, taux d'accès [[psup:2701#Taux d'accès]] (il était de [[psup:2701#Taux d'accès@2024]] en 2024, ça s'est resserré). Côté admis : [[psup:2701#Part sans mention]] sans mention au bac, [[psup:2701#Part mention assez bien]] avec assez bien — le recrutement penche vers les dossiers à mention."
+  },
+  {
+   "partie": "reprise",
+   "tour": "V-INF-11.0",
+   "classe": "annee_ecrite_pour_un_autre_jeton",
+   "jeton": "[[psup:2701#Taux d'accès]]",
+   "motif": "année écrite 2024, valeur de 2025",
+   "ligne": "- Aix-en-Provence [[psup:2701]] : [[psup:2701#Places]] pour [[psup:2701#Candidats ayant postulé]] candidats, taux d'accès [[psup:2701#Taux d'accès]] (il était de [[psup:2701#Taux d'accès@2024]] en 2024, ça s'est resserré). Côté admis : [[psup:2701#Part sans mention]] sans mention au bac, [[psup:2701#Part mention assez bien]] avec assez bien — le recrutement penche vers les dossiers à mention."
+  },
+  {
+   "partie": "reprise",
+   "tour": "V-INF-11.0",
+   "classe": "apres_point_virgule",
+   "jeton": "[[psup:2701#Part sans mention]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Aix-en-Provence [[psup:2701]] : [[psup:2701#Places]] pour [[psup:2701#Candidats ayant postulé]] candidats, taux d'accès [[psup:2701#Taux d'accès]] (il était de [[psup:2701#Taux d'accès@2024]] en 2024, ça s'est resserré). Côté admis : [[psup:2701#Part sans mention]] sans mention au bac, [[psup:2701#Part mention assez bien]] avec assez bien — le recrutement penche vers les dossiers à mention."
+  },
+  {
+   "partie": "reprise",
+   "tour": "V-INF-11.0",
+   "classe": "apres_point_virgule",
+   "jeton": "[[psup:2701#Part mention assez bien]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Aix-en-Provence [[psup:2701]] : [[psup:2701#Places]] pour [[psup:2701#Candidats ayant postulé]] candidats, taux d'accès [[psup:2701#Taux d'accès]] (il était de [[psup:2701#Taux d'accès@2024]] en 2024, ça s'est resserré). Côté admis : [[psup:2701#Part sans mention]] sans mention au bac, [[psup:2701#Part mention assez bien]] avec assez bien — le recrutement penche vers les dossiers à mention."
+  },
+  {
+   "partie": "reprise",
+   "tour": "V-INF-11.0",
+   "classe": "annee_ecrite_pour_un_autre_jeton",
+   "jeton": "[[psup:39213#Taux d'accès]]",
+   "motif": "année écrite 2024, valeur de 2025",
+   "ligne": "- Aix Montperrin [[psup:39213]] : [[psup:39213#Taux d'accès]] (contre [[psup:39213#Taux d'accès@2024]] en 2024)"
+  },
+  {
+   "partie": "reprise",
+   "tour": "V-INF-11.0",
+   "classe": "deux_formations",
+   "jeton": "[[psup:39215#Taux d'accès]]",
+   "motif": "plusieurs formations désignées dans la phrase",
+   "ligne": "- Marseille Luminy [[psup:39215]] : [[psup:39215#Taux d'accès]], plus une seconde entrée à Luminy [[psup:39217]] ([[psup:39217#Places]] places, taux d'accès [[psup:39217#Taux d'accès]])"
+  },
+  {
+   "partie": "reprise",
+   "tour": "V-INF-11.0",
+   "classe": "deux_formations",
+   "jeton": "[[psup:39217#Places]]",
+   "motif": "plusieurs formations désignées dans la phrase",
+   "ligne": "- Marseille Luminy [[psup:39215]] : [[psup:39215#Taux d'accès]], plus une seconde entrée à Luminy [[psup:39217]] ([[psup:39217#Places]] places, taux d'accès [[psup:39217#Taux d'accès]])"
+  },
+  {
+   "partie": "reprise",
+   "tour": "V-INF-11.0",
+   "classe": "deux_formations",
+   "jeton": "[[psup:39217#Taux d'accès]]",
+   "motif": "plusieurs formations désignées dans la phrase",
+   "ligne": "- Marseille Luminy [[psup:39215]] : [[psup:39215#Taux d'accès]], plus une seconde entrée à Luminy [[psup:39217]] ([[psup:39217#Places]] places, taux d'accès [[psup:39217#Taux d'accès]])"
+  },
+  {
+   "partie": "reprise",
+   "tour": "V-SAN-19.1",
+   "classe": "apres_point_virgule",
+   "jeton": "[[psup:23084#Répartition des admis, bac technologique]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- IFSI du CHU de Dijon [[psup:23084]] : [[psup:23084#Places]], taux d'accès de [[psup:23084#Taux d'accès]] ; [[psup:23084#Répartition des admis, bac technologique]] des admis venaient d'un bac technologique."
+  },
+  {
+   "partie": "reprise",
+   "tour": "V-SAN-19.1",
+   "classe": "apres_point_virgule",
+   "jeton": "[[psup:23086#Répartition des admis, bac technologique]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- IFSI Croix-Rouge de Quetigny [[psup:23086]] : [[psup:23086#Places]], taux d'accès de [[psup:23086#Taux d'accès]] ; [[psup:23086#Répartition des admis, bac technologique]] de bacs techno."
+  },
+  {
+   "partie": "reprise",
+   "tour": "V-SAN-19.1",
+   "classe": "apres_point_virgule",
+   "jeton": "[[psup:23083#Répartition des admis, bac technologique]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- IFSI de Beaune [[psup:23083]] : [[psup:23083#Places]], taux d'accès de [[psup:23083#Taux d'accès]] ; [[psup:23083#Répartition des admis, bac technologique]] de bacs techno."
+  },
+  {
+   "partie": "reprise",
+   "tour": "V-SAN-19.1",
+   "classe": "apres_point_virgule",
+   "jeton": "[[psup:23085#Répartition des admis, bac technologique]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- IFSI de Semur-en-Auxois [[psup:23085]] : [[psup:23085#Places]], taux d'accès de [[psup:23085#Taux d'accès]] ; [[psup:23085#Répartition des admis, bac technologique]] de bacs techno, la part la plus haute du département."
+  },
+  {
+   "partie": "reprise",
+   "tour": "V-MAT-02.1",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:19164#Places]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Une licence mention Mathématiques comme le grand portail, mais un parcours à part : [[psup:19164#Places]] places, contre 175 pour le portail Mathématiques et applications."
+  },
+  {
+   "partie": "reprise",
+   "tour": "V-MAT-02.1",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:19164#Taux d'accès]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- [[psup:19164#Taux d'accès]] des candidats ont reçu une proposition — un taux stable (69 % en 2024, 66 % en 2023)."
+  },
+  {
+   "partie": "reprise",
+   "tour": "V-MAT-02.1",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:19164#Candidats ayant postulé]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- [[psup:19164#Candidats ayant postulé]] candidats pour [[psup:19164#Places]] places ; [[psup:19164#Candidats classés par la formation]] ont été classés par la formation et [[psup:19164#Candidats ayant choisi d'intégrer la formation]] l'ont intégrée."
+  },
+  {
+   "partie": "reprise",
+   "tour": "V-MAT-02.1",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:19164#Places]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- [[psup:19164#Candidats ayant postulé]] candidats pour [[psup:19164#Places]] places ; [[psup:19164#Candidats classés par la formation]] ont été classés par la formation et [[psup:19164#Candidats ayant choisi d'intégrer la formation]] l'ont intégrée."
+  },
+  {
+   "partie": "reprise",
+   "tour": "V-MAT-02.1",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:19164#Candidats classés par la formation]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- [[psup:19164#Candidats ayant postulé]] candidats pour [[psup:19164#Places]] places ; [[psup:19164#Candidats classés par la formation]] ont été classés par la formation et [[psup:19164#Candidats ayant choisi d'intégrer la formation]] l'ont intégrée."
+  },
+  {
+   "partie": "reprise",
+   "tour": "V-MAT-02.1",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:19164#Candidats ayant choisi d'intégrer la formation]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- [[psup:19164#Candidats ayant postulé]] candidats pour [[psup:19164#Places]] places ; [[psup:19164#Candidats classés par la formation]] ont été classés par la formation et [[psup:19164#Candidats ayant choisi d'intégrer la formation]] l'ont intégrée."
+  },
+  {
+   "partie": "reprise",
+   "tour": "V-MAT-02.1",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:19164#Répartition des admis, bac général]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Côté admis : [[psup:19164#Répartition des admis, bac général]] de bacs généraux, et [[psup:19164#Part des admis avec mention bien ou mieux]] avec une mention bien ou mieux au bac."
+  },
+  {
+   "partie": "reprise",
+   "tour": "V-MAT-02.1",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[psup:19164#Part des admis avec mention bien ou mieux]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Côté admis : [[psup:19164#Répartition des admis, bac général]] de bacs généraux, et [[psup:19164#Part des admis avec mention bien ou mieux]] avec une mention bien ou mieux au bac."
+  },
+  {
+   "partie": "reprise",
+   "tour": "PIE-02.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[mm:1602749UV67P#taux d'emploi salarié en France à 6 mois]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Emploi salarié en France à 6 mois : [[mm:1602749UV67P#taux d'emploi salarié en France à 6 mois]]"
+  },
+  {
+   "partie": "reprise",
+   "tour": "PIE-02.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[mm:1602749UV67P#taux d'emploi salarié en France à 12 mois]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- à 12 mois : [[mm:1602749UV67P#taux d'emploi salarié en France à 12 mois]]"
+  },
+  {
+   "partie": "reprise",
+   "tour": "PIE-02.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[mm:1602749UV67P#taux d'emploi salarié en France à 18 mois]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- à 18 mois : [[mm:1602749UV67P#taux d'emploi salarié en France à 18 mois]]"
+  },
+  {
+   "partie": "reprise",
+   "tour": "PIE-02.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[mm:1602749UV67P#diplômés sortis des études]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Ce taux porte sur [[mm:1602749UV67P#diplômés sortis des études]] diplômés sortis des études ; ceux qui poursuivent leurs études n'y comptent pas."
+  },
+  {
+   "partie": "reprise",
+   "tour": "PIE-02.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[mm:1602749UV67P#salaire net mensuel médian à 12 mois]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Salaire : promotion 2022, salaire net mensuel médian à 12 mois de [[mm:1602749UV67P#salaire net mensuel médian à 12 mois]]."
+  },
+  {
+   "partie": "reprise",
+   "tour": "PIE-02.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[mm:1602749UV67P#Emploi salarié en France à 12 mois, chiffre national]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Toutes les formations de la mention MIAGE en France : [[mm:1602749UV67P#Emploi salarié en France à 12 mois, chiffre national]] en emploi salarié à 12 mois (2024)."
+  },
+  {
+   "partie": "reprise",
+   "tour": "PIE-02.0",
+   "classe": "puce_sous_intertitre_sans_marqueur",
+   "jeton": "[[mm:1602749UAIG8#taux d'emploi salarié en France à 12 mois]]",
+   "motif": "formation non désignée dans la phrase",
+   "ligne": "- Les trois parcours MIAGE de l'université de Toulouse (données d'insertion de Toulouse III - Paul Sabatier) font mieux : [[mm:1602749UAIG8#taux d'emploi salarié en France à 12 mois]] à 12 mois."
+  }
+ ]
+}

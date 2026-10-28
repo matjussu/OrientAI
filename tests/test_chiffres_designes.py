@@ -90,7 +90,7 @@ def test_sabotage_arrondi_hors_regle_fait_rougir(monkeypatch):
 
 def test_plage_ecrit_sa_portee():
     t = rendu("Le public coûte [[plage:psup:39214,psup:39213|Droits d'inscription annuels]].")
-    assert t == "Le public coûte droits d'inscription de 175 à 178 € par an (sur ces 2 formations)."
+    assert t == "Le public coûte de 175 à 178 € (sur ces 2 formations)."
 
 
 @pytest.mark.parametrize("jeton, motif", [
@@ -477,3 +477,22 @@ def test_sabotage_portee_absente_fait_rougir(monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "portee_absente")
     t = ch.rendre(f"Le privé coûte [[{ENS}#coût de scolarité annuel]].", VALS_ENS, IDS, PAR_ID)[0]
     assert "sur les 245 formations" not in t
+
+
+def test_annee_d_un_jeton_date_ne_contredit_pas_les_autres():
+    """Reprise de l'éclaireur du 28/10, V-INF-11.0 : « [[id#Taux d'accès]] (il était de [[id#Taux d'accès@2024]] en
+    2024) » était refusé ; une année écrite sans jeton de cette année reste relevée."""
+    ok = ("La licence [[psup:39214]] : taux d'accès [[psup:39214#Taux d'accès]] (il était de "
+          "[[psup:39214#Taux d'accès@2024]] en 2024).")
+    assert ch.valeurs_hors_phrase(ok, VALEURS) == []
+    faux = "La licence [[psup:39214]] avait en 2024 un taux d'accès de [[psup:39214#Taux d'accès]]."
+    assert "2024" in ch.valeurs_hors_phrase(faux, VALEURS)[0]["motif"]
+
+
+def test_unite_jamais_redoublee():
+    """Reprise de l'éclaireur du 28/10, V-INF-11.0 : « 56 places places », « va de part sans mention : de 32 à 36 % »."""
+    assert rendu("Arles [[psup:39213]] : [[psup:39213#Places]] places.") == "Arles [[psup:39213]] : 50 places."
+    assert rendu("Arles [[psup:39213]] : [[psup:39213#Places]].") == "Arles [[psup:39213]] : 50 places."
+    assert rendu("Arles [[psup:39213]] : [[psup:39213#Taux d'accès]] %.") == "Arles [[psup:39213]] : 47 %."
+    t = rendu("Le taux va [[plage:psup:39214,psup:39213|Taux d'accès]] selon le site.")
+    assert t == "Le taux va de 44 à 47 % (sur ces 2 formations) selon le site."

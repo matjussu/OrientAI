@@ -1,0 +1,28 @@
+avant vertical : C: 18 Go, mémoire disponible 3832 Mo
+Skipped 2 service variables that can execute code in a local process: ENV, PYTHONPATH
+[v2r9 x vertical] 12 conversations à jouer (0 déjà faites)
+  ok  V-INF-10.0 88.76s 3424c fiches=4 0.1678$
+  ok  V-INF-10.1 92.77s 2967c fiches=12 0.1511$
+  ok  V-INF-11.0 121.23s 1941c fiches=9 0.1529$
+  ok  V-INF-12.0 68.02s 4025c fiches=13 0.1564$
+  ok  V-INF-14.0 121.38s 8050c fiches=17 0.1360$
+  ok  V-INF-14.1 122.37s 14111c fiches=34 0.1164$
+  ok  V-INF-16.0 122.64s 125c fiches=0 0.0003$
+  ok  V-INF-21.0 121.34s 2306c fiches=7 0.0954$
+  ok  V-SAN-04.0 122.11s 1443c fiches=7 0.0721$
+  ok  V-SAN-04.1 42.14s 2432c fiches=0 0.0484$
+  ok  V-SAN-12.0 122.88s 125c fiches=0 0.0755$
+  ok  V-SAN-19.0 15.54s 1292c fiches=0 0.0358$
+  ok  V-SAN-19.1 40.96s 2056c fiches=22 0.1053$
+  ok  V-SAN-20.0 74.01s 2795c fiches=1 0.1295$
+  ok  V-SAN-20.1 120.42s 4037c fiches=5 0.1408$
+  ok  V-MAT-02.0 51.39s 1608c fiches=8 0.0734$
+  ok  V-MAT-02.1 50.26s 1080c fiches=4 0.1223$
+  ok  V-MAT-04.0 122.96s 3795c fiches=20 0.0697$
+{"at": "2026-10-28T11:19:58+01:00", "version": "v2r9", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "d2776f198fe39463ce1444ab183726629897b500", "git_dirty": false, "empreinte": {"version": "v2r9", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v9", "prompt_fichier_sha": "b4062fbb60ee", "src_v2_sha": "34da165071de", "base_sha_fichier": "53587eaf2615", "corpus_sha": "7854a6a1a048", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "d85f7f1d4d0c"}, "tours_joues": 18, "erreurs": 0, "cout_usd": 1.8492, "secondes": 1621, "cout_facture_usd": 1.135216, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2r9__vertical.jsonl"}
+avant lot_v2 : C: 18 Go, mémoire disponible 3769 Mo
+Skipped 2 service variables that can execute code in a local process: ENV, PYTHONPATH
+[v2r9 x lot_v2] 1 conversations à jouer (0 déjà faites)
+  ok  PIE-02.0 122.05s 405c fiches=0 0.0673$
+{"at": "2026-10-28T11:22:07+01:00", "version": "v2r9", "banc": "lot_v2", "banc_sha256": "a1efb73e2b55b3c0a948f7dcd85db181074d40c1e9a53d703d23c5363fc31a7c", "git_commit": "d2776f198fe39463ce1444ab183726629897b500", "git_dirty": false, "empreinte": {"version": "v2r9", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v9", "prompt_fichier_sha": "b4062fbb60ee", "src_v2_sha": "34da165071de", "base_sha_fichier": "53587eaf2615", "corpus_sha": "7854a6a1a048", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "d85f7f1d4d0c"}, "tours_joues": 1, "erreurs": 0, "cout_usd": 0.0673, "secondes": 122, "cout_facture_usd": 0.04526, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2r9__lot_v2.jsonl"}
+fini
