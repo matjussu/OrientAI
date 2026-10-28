@@ -76,6 +76,14 @@ AUTRES_MAX = 12
 # les formations de l'Université Grenoble Alpes sont à Saint-Martin-d'Hères, l'élève et le modèle écrivent « Grenoble »
 # (F-NINF-21 et F-NSAN-10 : 0 candidat). Amendement v2 du contrat, section 3.
 RAYON_COMMUNE_KM = 20.0
+# Train P2 (B240) : une commune française ne désigne jamais un campus à l'étranger. Avec une commune, les fiches À
+# L'ÉTRANGER (lieu en département « 99 ») du MÊME établissement (identifiant Paysage, jamais le nom ni l'UAI) qu'une fiche
+# montrée, toutes deux au score plein, sont signalées, au plus AILLEURS_MAX. Mesure du 28/10 (recette P1, E12) :
+# `commune: Paris` écartait les campus de Londres et de Madrid de Dauphine (psup:25819, psup:25818), d'UAI et de nom
+# différents, de même Paysage C6Ps7. Étendu aux autres communes de France, le signal partait sur 30 des 171 appels réels
+# avec commune des bancs d'octobre (« BUT informatique » à Montreuil : Orsay, Cergy, Fontainebleau), où le filtre fait ce
+# que l'élève demande (docs/couverture/p2/mesures/b240_appels_reels.json).
+AILLEURS_MAX = 5
 SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine", "ex_aequo_coupes", "libelles_absents",
              "appel_entier_refuse", "zone_ignoree", "portee_insertion_absente", "effectifs_juxtaposes",
              "compte_candidats_rendu", "cs_intitule_prefiltre", "fiche_sans_nature", "cs_non_filtrable", "cs_voisin_tu",
@@ -103,7 +111,9 @@ SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine",
              # B195 : la requête par fiche sur rangement_lu d'avant la table lue à l'ouverture (mesure avant/après).
              "rangements_par_requete",
              # Train P2 (B247) : la note « on n'entre pas en pharmacie après le bac » malgré un filtre de types sans PASS ni LAS.
-             "note_sante_sur_types")
+             "note_sante_sur_types",
+             # Train P2 (B240) : la recherche par commune sans les fiches du même établissement hors de la commune.
+             "ailleurs_ignore")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -725,6 +735,13 @@ class Outils:
         # Lot 1 éco-gestion : fiches du type calculé « dcg » (bc.TYPES_CALCULES), pour trouver_formation et lister_valeurs.
         self.dcg_ids = frozenset(r[0] for r in b.con.execute(
             f"SELECT f.id FROM formation f WHERE {bc.TYPES_CALCULES['dcg']}"))
+        # B240 : établissement Paysage de chaque fiche (cartographie Parcoursup, MonMaster), quand la base le porte ; et
+        # les fiches à l'étranger qui en ont un (3 sur 21 sur la base L4, mesure du 28/10).
+        self.paysage_de = dict(b.con.execute(
+            "SELECT i.noeud_id, i.valeur FROM identifiant i JOIN formation f ON f.id = i.noeud_id "
+            "WHERE i.systeme = 'paysage'"))
+        self.etranger_paysage = frozenset(r[0] for r in b.con.execute(
+            "SELECT id FROM lieu WHERE rang = 1 AND code_departement = '99'") if r[0] in self.paysage_de)
         b.fermer()
         if fil:
             self.activer_fil()
@@ -1676,7 +1693,7 @@ class Outils:
             d = [bc.haversine_km(la, lo, c[0], c[1]) for la, lo in f["coords"] for c in centres]
             return min(d) if d and min(d) <= RAYON_COMMUNE_KM else None
 
-        cands, par_enrichi = [], set()
+        cands, par_enrichi, hors = [], set(), []
         enrichir = sabotage() != "enrichissement_ignore"
         for f in self.index:
             mots = f["mots_enrichis"] if enrichir and f["enrichi_norm"] else f["mots"]
@@ -1688,6 +1705,10 @@ class Outils:
                 continue
             dist = distance(f)
             if dist is None:
+                if ts and f["id"] in self.etranger_paysage:     # B240 : campus à l'étranger, jugé après la sélection
+                    trouves = [t for t in ts if any(all(m in mots for m in lec) for lec in t)]
+                    if trouves:
+                        hors.append((len(trouves) / len(ts), f))
                 continue
             if not ts:                     # lot PASS/LAS : rien d'autre que la voie, toutes les fiches du type
                 cands.append((1.0, f, [], dist))
@@ -1734,6 +1755,15 @@ class Outils:
         lignes += [f"- [{c['id']}] {c['intitule']}{_option(self.par_id[c['id']])} | {c['etablissement']} | "
                    f"{c['commune']}" + (f" ({str(c['distance_km']).replace('.', ',')} km)" if c["distance_km"] else "")
                    + f" (score {c['score']})" for c in out]
+        ailleurs = self._ailleurs(garde, hors)
+        if ailleurs:
+            lignes.append("À l'étranger, le même établissement propose aussi cette formation (une commune française ne "
+                          "désigne pas ces campus), non comptée ci-dessus :")
+            lignes += [f"- [{f['id']}] {f['intitule']}{_option(self.par_id[f['id']])} | {f['etablissement']} | "
+                       f"{f['commune']}" for f in ailleurs[:AILLEURS_MAX]]
+            if len(ailleurs) > AILLEURS_MAX:
+                lignes.append(f"et {len(ailleurs) - AILLEURS_MAX} autres de ces établissements à l'étranger.")
+            meta["ailleurs"] = [f["id"] for f in ailleurs]
         # T2 (CONTRAT-etape4, section 7) : des ex æquo coupés par la limite sont dits. Mesure du 26/09 (V-SAN-02) :
         # 13 PASS de Lille à score égal, 10 montrés, le PASS à 6 % (psup:36433) parmi les 3 non montrés.
         if len(cands) > n and cands[n - 1][0] == cands[n][0]:
@@ -1742,8 +1772,17 @@ class Outils:
             lignes.append(f"{egaux} candidats ont le même score que le 10e, dont {caches} non montrés : pour les voir "
                           "tous, utilise chercher_formations avec des filtres (type, commune, intitulé).")
             meta["ex_aequo_caches"] = caches
-        return self._avec_cs_voisins(Resultat(texte="\n".join(lignes), ids=[c["id"] for c in out],
+        return self._avec_cs_voisins(Resultat(texte="\n".join(lignes),
+                                              ids=[c["id"] for c in out] + [f["id"] for f in ailleurs[:AILLEURS_MAX]],
                                               meta=meta | {"candidats": out}), p.types, None, p.texte, voisins)
+
+    def _ailleurs(self, garde: list, hors: list) -> list[dict]:
+        """B240 : fiches à l'étranger, au score plein, d'un établissement (Paysage) dont une fiche est montrée au score
+        plein ; triées par id. Vide sans commune (`hors` est vide)."""
+        if not hors or sabotage() == "ailleurs_ignore":
+            return []
+        pleins = {self.paysage_de[f["id"]] for s, f, _, _ in garde if s >= 1.0 and f["id"] in self.paysage_de}
+        return sorted((f for s, f in hors if s >= 1.0 and self.paysage_de[f["id"]] in pleins), key=lambda f: f["id"])
 
     def _las_sur_place(self, sante, distance) -> str:
         """Lot PASS/LAS : un PASS cherché là où il n'y en a pas, mais où il y a des LAS (Poitiers, Strasbourg : leurs

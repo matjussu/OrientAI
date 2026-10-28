@@ -119,3 +119,53 @@ def test_deust_pharmacie_sans_note_pass_las(monkeypatch, sabotage):
     # Sans filtre de types, la note reste : « pharmacie » seul oriente vers PASS et LAS.
     r = outils.executer("chercher_formations", {"intitule_contient": "pharmacie"}, EtatConversation())
     assert "Lu comme une demande" in r.texte
+
+
+# ── B240 : campus à l'étranger du même établissement, hors d'une commune française ──────────────
+class _Stub:
+    paysage_de = {"a": "P1", "b": "P1", "c": "P2", "d": "P1", "x": "P2"}
+
+
+def _f(i):
+    return {"id": i}
+
+
+@pytest.mark.parametrize("sabotage", [None, "ailleurs_ignore"])
+def test_ailleurs_garde_le_meme_paysage_au_score_plein(monkeypatch, sabotage):
+    if sabotage:
+        monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", sabotage)
+    garde = [(1.0, _f("a"), [], 0.0), (0.5, _f("c"), [], 0.0)]
+    hors = [(1.0, _f("d")), (0.5, _f("b")), (1.0, _f("x"))]
+    rendus = [f["id"] for f in o.Outils._ailleurs(_Stub(), garde, hors)]
+    # « b » : score partiel ; « x » : son établissement (P2) n'a qu'une fiche montrée partielle.
+    assert rendus == ([] if sabotage else ["d"])
+    assert o.Outils._ailleurs(_Stub(), garde, []) == []          # sans commune, rien
+
+
+@SANS_BASE_L4
+@pytest.mark.parametrize("sabotage", [None, "ailleurs_ignore"])
+def test_e12_dauphine_londres_et_madrid_rendus_avec_commune_paris(monkeypatch, sabotage):
+    """Recette P1, E12 (diag_e12_hors_ligne.json) : l'appel du modèle, rejoué hors ligne."""
+    from src.eval.couverture.acces import outils_servis
+    if sabotage:
+        monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", sabotage)
+    outils = outils_servis(str(BASE), True)
+    with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
+        etranger = [r[0] for r in con.execute(
+            "SELECT f.id FROM formation f JOIN lieu l ON l.id = f.id AND l.rang = 1 WHERE l.code_departement = '99' "
+            "AND f.etablissement LIKE '%Dauphine%' ORDER BY f.id")]
+    assert len(etranger) == 2                 # Madrid et Londres, tirés de la base (règle 13 iii)
+    r = outils.executer("trouver_formation", {"texte": "sciences des organisations", "commune": "Paris"},
+                        EtatConversation())
+    assert all((i in r.ids) != bool(sabotage) for i in etranger)
+    assert ("À l'étranger, le même établissement" in r.texte) != bool(sabotage)
+
+
+@SANS_BASE_L4
+def test_commune_francaise_ne_signale_pas_les_autres_sites_en_france():
+    """Contrôle négatif : 30 des 171 appels réels déclenchaient le signal étendu à la France (mesure du 28/10)."""
+    from src.eval.couverture.acces import outils_servis
+    outils = outils_servis(str(BASE), True)
+    r = outils.executer("trouver_formation", {"texte": "BUT informatique", "commune": "Montreuil", "types": ["but"]},
+                        EtatConversation())
+    assert r.erreur is None and "ailleurs" not in r.meta and "À l'étranger" not in r.texte
