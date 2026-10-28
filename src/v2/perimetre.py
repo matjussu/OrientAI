@@ -23,6 +23,7 @@ REGLES = json.loads(Path(__file__).with_name("perimetre.json").read_text(encodin
 EMPLACEMENT = "{{PERIMETRE}}"
 # Relecture P1 (Matteo 13687) : phrase fixe sur les écoles spécifiques, ajoutée aux deux phrases ; à retirer en P2 (B235).
 FIXE = {k: v for k, v in REGLES.get("fixe_p1", {}).items() if not k.startswith("_")}
+NON_PRECISE = "non_precise"        # src/collect/base_etape_c.DOMAINE_NON_PRECISE, raison interne (B263)
 # La phrase de la v7.1 (prompt l. 59, PERIMETRE_VIDE de la v2l), rendue par le levier `perimetre_fige`.
 FIGEE = "Tes sources couvrent en détail les maths, l'informatique, le numérique et la santé."
 
@@ -76,7 +77,9 @@ class Perimetre:
             a = json.loads(attributs or "{}")
             if a.get("statut") == "valide":
                 aff[noeud.removeprefix("dom:aff:")] = (libelle, int(a["ordre"]))
-        inclusions = {r[0] for r in con.execute("SELECT DISTINCT domaine FROM formation")}
+        # Train P2 (B263, Matteo 13739) : « non_precise » est la raison INTERNE d'une formation sans domaine sûr ; elle
+        # n'entre ni dans la phrase ni dans les rattachements (aucune phrase élève sur le domaine).
+        inclusions = {r[0] for r in con.execute("SELECT DISTINCT domaine FROM formation")} - {NON_PRECISE}
         inconnues = inclusions - set(REGLES["inclusion"])
         if inconnues:
             raise ValueError(f"perimetre.json : raison d'inclusion sans domaine d'affichage {sorted(inconnues)}")
@@ -98,6 +101,8 @@ class Perimetre:
         for fid, cle in con.execute("SELECT id, cle FROM rangement_lu WHERE role = 'principal'"):
             principaux.setdefault(fid, set()).add(cle)
         for fid, dom, regle, typ, fil in con.execute("SELECT id, domaine, domaine_regle, type, filiere FROM formation"):
+            if dom == NON_PRECISE:
+                continue
             ps = principaux.get(fid, set())
             g = groupes.setdefault((REGLES["inclusion"][dom], regle), [0, 0, {}, set()])
             g[0] += 1
@@ -118,7 +123,7 @@ class Perimetre:
             if not (_racines(nom) & evoques) or _sabotage() == "perimetre_sans_rattaches":
                 continue
             par = {}
-            for (dom,) in con.execute("SELECT domaine FROM formation WHERE type = ?", (typ,)):
+            for (dom,) in con.execute("SELECT domaine FROM formation WHERE type = ? AND domaine <> ?", (typ, NON_PRECISE)):
                 cle = REGLES["inclusion"][dom]
                 par[cle] = par.get(cle, 0) + 1
             if par:

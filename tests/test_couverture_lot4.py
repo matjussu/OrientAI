@@ -88,7 +88,7 @@ def test_table_relue_11824_et_decisions_11821():
     assert len(eco) == 14 and {(x["statut"], x["relu_par"]) for x in eco} == {("valide", "Matteo")}
     # Train P2 (B225) : 71 lignes des formations spécifiques du lot L4, proposées le 28/10 (b225_ecrire_table.py).
     p2 = [x for x in _lire("correspondance_for_lot4.csv") if x["note"].startswith("B225")]
-    assert len(p2) == 71 and {x["statut"] for x in p2} == {"propose"}
+    assert len(p2) == 71 and {(x["statut"], x["message"]) for x in p2} == {("valide", "13739")}   # Matteo 13739
     autres = [x for x in _lire("correspondance_for_lot4.csv") if x["niveau"] != "cs" and x["message"] != "13393"
               and not x["note"].startswith("B225")]
     table = [x for x in autres if x["message"] == "11824"]
@@ -116,7 +116,9 @@ def test_table_relue_11824_et_decisions_11821():
 
 @SANS_BASE
 def test_table_extraite_a_jour():
-    assert [{k: str(v) for k, v in x.items()} for x in c4.construire(BASE)] == _lire("correspondance_for_lot4.csv")
+    # Train P2 : les lignes B225 viennent de docs/couverture/p2/b225_ecrire_table.py, pas de ce script.
+    assert [{k: str(v) for k, v in x.items()} for x in c4.construire(BASE)] == [
+        x for x in _lire("correspondance_for_lot4.csv") if not x["note"].startswith("B225")]
 
 
 def test_elements_fl_ne_coupent_pas_un_parcours_a_virgules():
@@ -257,6 +259,15 @@ def test_chaque_option_et_parcours_garde_un_metier_et_les_rejetes_sont_injoignab
         encoding="utf-8"), delimiter=";")}
     attendus |= {x["noeud"] for x in relues if x["message"] == "13655"
                  and relecture_l3[x["libelle_for"]]["metiers"] == relecture_l3[x["libelle_for"]]["sous_bac2"]}
+    # Train P2 (13739) : même règle, lue dans le décompte par diplôme de la relecture P2 (tiré de la base P2 passe 2) ;
+    # seulement quand la base porte ces diplômes (base construite après la recopie).
+    relecture_p2 = {x["noeud"]: x for x in csv.DictReader((RACINE / "docs/couverture/p2/relecture/"
+                                                            "2b_b225_metiers_par_diplome.csv").open(encoding="utf-8"), delimiter=";")}
+    if con.execute("SELECT 1 FROM noeud WHERE noeud_id LIKE 'dn:efts:%'").fetchone():
+        attendus |= {x["noeud"] for x in relues if x["message"] == "13739"
+                     and relecture_p2[x["noeud"]]["metiers"] == relecture_p2[x["noeud"]]["sous_bac2"]}
+    else:
+        sans -= {x["noeud"] for x in relues if x["message"] == "13739"}
     assert attendus and sans == attendus
     # Injoignables depuis les noeuds du lot 4 (informatique) ; depuis le lot 1 éco-gestion, MET.489 est atteint par une
     # mention éco relue en 13393, ce qui ne dit rien de ce rejet.

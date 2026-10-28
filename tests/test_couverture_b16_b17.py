@@ -66,7 +66,7 @@ def test_c1_c2_relues_11874_et_l1_l3_relus_11869():
     assert [(x["noeud"], x["FOR"], x["mode"], x["statut"], x["message"]) for x in cs] == [
         (CS_CYBER, "FOR.8513", "diplome", "valide", "11874"), (CS_SNO, "FOR.6826", "diplome", "valide", "11874")]
     d = sorted((x["mention_noeud"], x["metier"], x["statut"], x["message"]) for x in _lire("liens_metiers_decides.csv")
-               if x["mention_noeud"].startswith("dn:cs:"))
+               if x["mention_noeud"].startswith("dn:cs:") and x["message"] != "13739")   # P2 : CS du lot L4 à part
     assert d == [(CS_CYBER, "met:MET.298", "valide", "11869"), (CS_CYBER, "met:MET.554", "valide", "11869"),
                  (CS_SNO, "met:MET.554", "valide", "11869")]
 

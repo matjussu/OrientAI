@@ -277,6 +277,11 @@ class Rangement:
             x = self.refs.specifiques.lignes.get((type_l4, spe))
             if x is None:
                 raise ValueError(f"{fid} : entrée par specifiques_nsf.csv sans ligne ({type_l4}, {spe!r})")
+            if n == "aucun":
+                # Train P2 (B263, 13739) : domaine non précisé, aucun rangement ; la fiche est marquée (T-PRINCIPAL).
+                if x["nomenclature"] != "aucun" or x["statut"] != "valide":
+                    raise ValueError(f"{fid} : entrée sans domaine sans ligne « aucun » validée ({type_l4}, {spe!r})")
+                return []
             return [{"poste": id_poste(n, niv, code), "regle": "domaine_specifique", "statut": x["statut"],
                      "relu_par": x["relu_par"] or None, "relu_le": x["relu_le"] or None,
                      "preuve": f"specifiques_nsf.csv:{type_l4}|{spe}", "motif": x["note"] or None}]
@@ -449,6 +454,8 @@ class Rangement:
         for f in self.formations:
             ps = self.principaux(f)
             marque = "double_diplome" if len(ps) == 2 else None
+            if not ps and (f.get("domaine_regle") or "").startswith("SPEC:") and ":aucun:" in f["domaine_regle"]:
+                marque = "domaine_non_precise"         # B263 : exemptée de T-PRINCIPAL, elle seule
             sup = self.refs.principal_supplementaire.get(f.get("filiere") or "")
             if sup and marque and (self.refs.doubles.get(f["id"]) or {}).get("statut") == "valide":
                 # Relecture L4, section 6 bis (Matteo 13712) : une double relue garde ses deux principaux, sans le principal
@@ -564,7 +571,10 @@ def controler(con: sqlite3.Connection, refs: ReferencesDomaines | None = None) -
     fautes = {
         "T-PRINCIPAL": q(f"""SELECT f.id, count(l.vers), json_extract(n.attributs_json, '$.double_diplome')
             FROM formation f JOIN noeud n ON n.noeud_id = f.id LEFT JOIN lien l ON l.de = f.id AND {principal('l')}
-            GROUP BY f.id HAVING count(l.vers) = 0 OR count(l.vers) > 2
+            GROUP BY f.id HAVING (count(l.vers) = 0
+                                  AND coalesce(json_extract(n.attributs_json, '$.domaine_non_precise'), 0) <> 1)
+            OR (count(l.vers) > 0 AND coalesce(json_extract(n.attributs_json, '$.domaine_non_precise'), 0) = 1)
+            OR count(l.vers) > 2
             OR (count(l.vers) = 2) <> ((coalesce(json_extract(n.attributs_json, '$.double_diplome'), 0) = 1)
                                        + (coalesce(json_extract(n.attributs_json, '$.principal_supplementaire'), 0) = 1)
                                        = 1)

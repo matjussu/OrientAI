@@ -53,6 +53,11 @@ def main(corpus: str, base_avant: str) -> int:
         if x is None:
             dehors[f"{t}:sans_ligne"] += 1
             continue
+        if x["nomenclature"] == "aucun":
+            # Train P2 (B263, 13739) : domaine non précisé, aucun affichage attendu (statut « sans_domaine »).
+            lignes.append({"id": fid, "domaine": "non_precise", "affichage": "", "source": f"SPEC:{t}:aucun:-:-",
+                           "statut_affichage": "sans_domaine"})
+            continue
         a = (nsf.cle_affichage(x["code"]) if x["niveau"] == "grp" else nsf.affichage.get(f"{x['niveau']}:{x['code']}")) \
             if x["nomenclature"] == "nsf" else sise.get((x["niveau"], x["code"]))
         if not a:

@@ -50,6 +50,10 @@ TABLE_CHAMPS = RACINE / "data/reference/champs_etape_c.csv"
 # Lot L4 (ordre 2026-10-27-1555) : types neufs de la table des types (T15 à T25), posés sur les seules fiches entrées par le
 # lot (domaine_regle « SPEC: »).
 TYPES_L4 = frozenset({"efts", "deust", "dn_made", "dna", "ecole_art", "bpjeps", "dejeps", "fcil", "iep", "dsp"})
+# Train P2 (B263, Matteo 13739) : raison d'inclusion d'une formation spécifique sans domaine sûr (ligne « aucun » de
+# specifiques_nsf.csv). Étiquette INTERNE : la fiche entre sans rangement, se trouve par son nom, son type et son lieu,
+# jamais par un filtre de domaine, et rien ne la dit à l'élève (src/v2/perimetre.py, src/api/fiches.py).
+DOMAINE_NON_PRECISE = "non_precise"
 
 # ── Périmètre : table `data/reference/domaines/inclusion.csv` (lot L0 de la couverture totale, ordre 2026-10-27-0900).
 # Elle reprend ligne pour ligne les anciennes constantes (DOMAINES_DIRECTS, REGLES_MATHS, REGLES_ECO, EXCLUSIONS,
@@ -475,6 +479,9 @@ class Constructeur:
             self.l.compte(f"exclues:{f.get('fili_code')}:specifique:{t}:sans_ligne")
             return None
         n, niv, code = ligne["nomenclature"], ligne["niveau"], ligne["code"]
+        if n == "aucun":
+            self.l.compte(f"entrees_par_filiere:{f.get('fili_code')}:specifique:{t}:domaine_non_precise")
+            return {**f, "domaine": DOMAINE_NON_PRECISE, "domaine_regle": f"SPEC:{t}:aucun:-:-"}
         if n == "nsf":
             a = self.affichage_nsf.cle_affichage(code) if niv == "grp" else self.affichage_nsf.affichage.get(f"{niv}:{code}")
             cle = a[0] if a else None

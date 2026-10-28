@@ -155,7 +155,7 @@ def formations(trace: dict, con: sqlite3.Connection) -> dict | None:
                                       # v1.2 (lot du panneau, contrat section 4) : de quoi ranger la formation sur
                                       # la frise dès l'enregistrement, sans appel réseau.
                                       "type": f.get("type"), "type_libelle": f.get("type_libelle"),
-                                      "domaine": f.get("domaine"),
+                                      "domaine": None if f.get("domaine") == "non_precise" else f.get("domaine"),
                                       **({"domaines": rangements[f["id"]]} if rangements.get(f["id"]) else {}),
                                       **ajouts.get(f["id"], {}),
                                       "chiffres": chiffres(con, f, valeurs, toutes=fo == "fiche")[

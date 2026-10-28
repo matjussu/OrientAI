@@ -50,7 +50,9 @@ def type_l4(form_lib_voe_acc: str | None) -> str | None:
 
 
 def specialite(filiere_detaillee: str | None) -> str:
-    return _APPRENTISSAGE.sub("", filiere_detaillee or "").strip()
+    """Spécialité, suffixe d'apprentissage retiré, espaces normés. Train P2 (B263, 28/10) : « Designer numérique  (Bac+3) »
+    porte deux espaces dans le jeu scolaire et une dans le jeu apprentissage (4 fiches restées sans ligne)."""
+    return _espaces(_APPRENTISSAGE.sub("", filiere_detaillee or ""))
 
 
 @dataclass
@@ -62,7 +64,7 @@ class Specifiques:
         r = cls()
         with Path(chemin).open(encoding="utf-8", newline="") as fh:
             for x in csv.DictReader(fh, delimiter=";"):
-                k = (x["type"], x["specialite"])
+                k = (x["type"], _espaces(x["specialite"]))
                 if k in r.lignes:
                     raise ValueError(f"specifiques_nsf.csv : ligne en double {k}")
                 if x["statut"] == "valide" and (not x["relu_par"] or not x["relu_le"]):
