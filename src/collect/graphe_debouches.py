@@ -320,6 +320,18 @@ class ConstructeurGraphe:
         return self.refs.regles[regle]["version"]
 
     # formations
+    @property
+    def campus_etranger(self) -> dict[str, str]:
+        """B262 : fiche -> Paysage de son établissement en France, lignes validées de campus_etranger.csv seulement."""
+        if not hasattr(self, "_campus"):
+            chemin = REFERENCES.parent / "domaines/campus_etranger.csv"
+            lignes = lire_csv(chemin) if chemin.exists() else []
+            for x in lignes:
+                if x["statut"] == "valide" and not (x["relu_par"] and x["relu_le"] and x["paysage"] and x["extrait"]):
+                    raise ValueError(f"campus_etranger.csv : {x['id']} validée sans relecteur, paysage ou extrait")
+            self._campus = {x["id"]: x["paysage"] for x in lignes if x["statut"] == "valide"}
+        return self._campus
+
     def formations_noeuds(self) -> None:
         for fid, f in sorted(self.formations.items()):
             self.g.ajouter_noeud(fid, "formation", f["intitule"], "formation_de_la_base", type_formation=type_matrice(f),
@@ -332,6 +344,10 @@ class ConstructeurGraphe:
                 self.g.ajouter_identifiant(fid, "cle_fine", norme_libelle(fiche["filiere_detaillee"]))
             if f["espace"] == "psup" and self.paysage.get(f["identifiant_source"]):
                 self.g.ajouter_identifiant(fid, "paysage", self.paysage[f["identifiant_source"]])
+            elif fid in self.campus_etranger:
+                # B262 (train P2) : campus à l'étranger relié à son établissement en France par une ligne relue de
+                # campus_etranger.csv (page officielle de l'école) ; lu par la recherche par commune (B240).
+                self.g.ajouter_identifiant(fid, "paysage", self.campus_etranger[fid])
 
     # insertion
     def _faits_ligne(self, noeud: str, ligne: dict, communs: dict, effectifs: dict) -> None:

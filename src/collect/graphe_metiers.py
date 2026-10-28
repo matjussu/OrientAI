@@ -58,7 +58,10 @@ REGLE_SANTE = "correspondance_for_sante_2026"
 # (correspondance_lot4.py). Raisons écrites dans la preuve du lien, lues par l'outil `metiers`.
 REGLE_LOT4 = "correspondance_for_lot4_2026"
 REGLE_AJOUT = "programme_national_metier"
-TYPES_LOT4 = {"bts": ("bts", "autre"), "but": ("but",), "cs": ("autre",), "dcg": ("autre",)}
+TYPES_LOT4 = {"bts": ("bts", "autre"), "but": ("but",), "cs": ("autre",), "dcg": ("autre",),
+              # B225 (train P2) : formations spécifiques du lot L4, par leur type stocké (correspondance proposée le 28/10).
+              "efts": ("efts",), "dn_made": ("dn_made",), "dna": ("dna",), "deust": ("deust",), "dejeps": ("dejeps",),
+              "titre_pro": ("titre_pro",), "iep": ("iep",)}
 # B16 (ordre 2026-10-08-1350) : un certificat de spécialisation se reconnaît aussi à son intitulé Parcoursup (la filière
 # « Cybersécurité » seule ne suffit pas à le dire, d'autres types la portent).
 INTITULE_CS = "Certificat de Spécialisation"

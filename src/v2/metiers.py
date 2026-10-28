@@ -49,7 +49,11 @@ PAS_RELIE_MODELE = "je n'ai pas encore relié cette formation à des métiers (s
 LIBELLES_RELIES = {"licence": "des licences", "master": "des masters", "doctorat": "des doctorats", "but": "des BUT",
                    "bts": "des BTS", "cs": "des certificats de spécialisation", "diplome_etat": "des diplômes de santé",
                    "certificat_capacite": "des diplômes de santé", "dts": "des diplômes de santé",
-                   "dcg": "le DCG"}   # lot 1 éco-gestion : le diplôme de comptabilité et de gestion
+                   "dcg": "le DCG",   # lot 1 éco-gestion : le diplôme de comptabilité et de gestion
+                   # Train P2 (B225) : formations spécifiques du lot L4, reliées après la relecture de Matteo.
+                   "efts": "des diplômes du travail social", "dn_made": "des DN MADE", "dna": "des DNA",
+                   "deust": "des DEUST", "dejeps": "des DEJEPS", "titre_pro": "des titres professionnels",
+                   "iep": "des IEP"}
 SANS_METIER_DIRECT = "l'Onisep ne décrit pas de métier pour cette mention seule"
 METIER_PAS_RELIE = ("« {metier} » : je n'ai pas encore relié ce métier aux formations de ma base (sont reliés, après "
                     "relecture : {relies}).")
