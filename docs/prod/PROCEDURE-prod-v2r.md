@@ -187,5 +187,6 @@ Pendant un build, l'ancien déploiement sert jusqu'au SUCCESS du nouveau (lots p
 - La durée du démarrage sur Railway : 14 s en local (dont le hachage des 364 Mo) ; sur le volume Railway, non mesurée.
 - La recette a mesuré la v2r chez Mistral sans les filets ; la combinaison servie (v2r, filets, Scaleway) n'a que les
   5 tours du rejeu court et les 3 témoins de la section 6.
-- Suite locale sur l'arbre fusionné : trois fichiers rouges, figés sur les comptes de la base v2p et lus sur la base L3
-  posée au chemin par défaut (section « suite » du rapport de l'ordre) ; la CI, sans base, les saute.
+- Suite locale sur l'arbre fusionné (`results/demo/2026-10-28-v2r-rejeu-fusion/SUITE.md`) : 5 070 verts, 6 rouges dans
+  5 fichiers, tous rouges avant la fusion aussi ; 5 sont figés sur les comptes de la base v2p (verts sur elle, B246), 1
+  est un écart des sigles de B194 (B245). La CI, sans base, les saute.
