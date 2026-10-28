@@ -1,4 +1,5 @@
-"""Chaînes de procédure du lot L4 (docs/couverture/l4/chaines/) : chaque citation est extraite de son brut, jamais tapée.
+"""Chaînes de procédure du lot L4 (construites par docs/couverture/l4/chaines/, posées dans src/v2 par le train P2, B220) :
+chaque citation est extraite de son brut, jamais tapée.
 
 Les bruts sont hors git (data/raw/couverture_l4/) : sans eux, seule la falsification de l'extracteur est jouée.
 """
@@ -12,7 +13,8 @@ RACINE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RACINE / "docs/couverture/l4/chaines"))
 import construire_chaines as cc  # noqa: E402
 
-CHAINES = sorted((RACINE / "docs/couverture/l4/chaines").glob("*_chaine.json"))
+NOMS = ("droit", "ecoles_art", "iep", "travail_social")
+CHAINES = sorted(p for p in cc.SORTIE.glob("*_chaine.json") if p.name.removesuffix("_chaine.json") in NOMS)
 BRUTS_LA = all((cc.RAW / nom).exists() for nom, _ in cc.BRUTS.values())
 
 
