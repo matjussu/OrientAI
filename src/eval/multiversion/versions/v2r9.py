@@ -11,9 +11,11 @@ from __future__ import annotations
 
 from src.eval.multiversion.versions.v2j import PART_ERREURS_MAX, TOURS_PREVUS, V2J  # noqa: F401
 
-# Relevés le 28/10 sur l'arbre de travail (B243 compris, avant le premier appel) (`sha_src_v2()`, `prompt.SHAS_FICHIER`).
-SRC_V2_SHA = "559080b4ded4"
-PROMPT_V9_SHA = "cf2db0d6adbe"
+# Relevés le 28/10 sur l'arbre de travail (`sha_src_v2()`, `prompt.SHAS_FICHIER`), avant le premier appel de chaque
+# passage. 1er passage (tag 2026-10-28_eclaireur_chiffres, 5 tours) : 559080b4ded4 et cf2db0d6adbe. Reprise (tag
+# 2026-10-28_eclaireur_chiffres_reprise, go de Matteo 13739) : code et v9 corrigés après le diagnostic.
+SRC_V2_SHA = "34da165071de"
+PROMPT_V9_SHA = "b4062fbb60ee"
 
 
 class V2R9(V2J):
@@ -25,7 +27,7 @@ class V2R9(V2J):
         from src.v2 import prompt as prompts
         if prompts.SHAS_FICHIER["v9"][:12] != PROMPT_V9_SHA:
             raise SystemExit(f"prompt v9 {prompts.SHAS_FICHIER['v9'][:12]} : ce n'est pas le texte validé "
-                             f"({PROMPT_V9_SHA}, Matteo 13732)")
+                             f"({PROMPT_V9_SHA}, Matteo 13739)")
         sv2.PROMPTS["v2r"] = "v9"
         sv2.ATTENDU_V2R.update({"src_v2_sha": SRC_V2_SHA, "prompt_fichier_sha": PROMPT_V9_SHA})
         super().__init__()
