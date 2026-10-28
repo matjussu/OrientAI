@@ -174,5 +174,7 @@ def test_phrase_fixe_des_ecoles_specifiques():
     from src.v2.perimetre import FIXE, Perimetre
     p = Perimetre(couverts=("info", "arts"), non_couverts=(), libelles={"info": "Informatique", "arts": "Arts"})
     assert p.phrase().endswith(FIXE["prompt"]) and FIXE["vide"] in p.phrase_vide()
-    # « pas encore toutes » : la base L3 porte déjà 256 écoles de commerce post-bac (compté le 28/10).
-    assert "pas encore toutes" in FIXE["prompt"] and "pas encore toutes" in FIXE["vide"]
+    # Train P2 (B235, 13739) : la phrase nomme ce qui reste dehors (écoles d'architecture, formations d'établissement),
+    # plus « les écoles spécifiques » que la base P2 porte désormais.
+    assert "architecture" in FIXE["prompt"] and "écoles spécifiques" not in FIXE["prompt"]
+    assert "architecture" in FIXE["vide"] and "écoles spécifiques" not in FIXE["vide"]
