@@ -652,3 +652,51 @@ def test_pipeline_citation_rendue_apres_les_controles():
     assert len(modele.recus) == 2                         # aucune réécriture
     assert "« 30260 euros en 2024 (10400 euros en 1re année" in r["reponse"]
     assert "(selon l'Onisep, EPITA Paris, 2024)" in r["reponse"] and r["trace"]["chiffres_designes"]["citations"] == 1
+
+
+# ── B281 à B283 : chiffres libres lus ou exemptés (reprise de l'éclaireur du 28/10) ───────────
+
+def test_b281_fraction_apres_de_ses_lue():
+    t = "La licence [[psup:39214]] : un tiers de ses admis viennent d'un bac technologique."
+    assert ch.controler(t, VALEURS, None, IDS, PAR_ID)["chiffres_libres"]
+    assert ch.controler(t.replace("de ses", "des"), VALEURS, None, IDS, PAR_ID)["chiffres_libres"]   # déjà lu avant
+
+
+def test_sabotage_fraction_de_ses_ignoree_fait_rougir(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "fraction_de_ses_ignoree")
+    t = "La licence [[psup:39214]] : un tiers de ses admis viennent d'un bac technologique."
+    assert ch.controler(t, VALEURS, None, IDS, PAR_ID)["chiffres_libres"] == []
+
+
+ELEVE_9_SUR_10 = [(90.0, "frac~:1")]       # vf.chiffres_eleve(["On m'a dit que 9 diplômés sur 10 ont un emploi"])
+
+
+def test_b283_fraction_redite_de_l_eleve_exemptee_et_fraction_inventee_relevee():
+    from src.v2 import verificateur as vf
+    assert vf.chiffres_eleve(["On m'a dit que 9 diplômés sur 10 ont un emploi, c'est vrai ?"]) == ELEVE_9_SUR_10
+    redite = "Non, pas neuf sur dix ; si tu as lu « 90 % », c'est une autre mesure."
+    assert ch.libres(redite, VALEURS, ELEVE_9_SUR_10) == []
+    inventee = "Non, plutôt sept sur dix."
+    assert ch.libres(inventee, VALEURS, ELEVE_9_SUR_10)                       # l'élève n'a pas dit 7 sur 10
+    assert ch.libres(redite, VALEURS, [])                                       # ni rien
+
+
+def test_sabotage_fraction_eleve_large_fait_rougir(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "fraction_eleve_large")
+    assert ch.libres("Non, plutôt sept sur dix.", VALEURS, ELEVE_9_SUR_10) == []
+
+
+def test_b282_compte_de_voeux_egal_aux_formations_listees_exempte():
+    vals = VALEURS + [V("psup:26835", "taux_acces@2025", 30, "pct", "Taux d'accès"),
+                      V("psup:26838", "taux_acces@2025", 40, "pct", "Taux d'accès")]
+    ids = IDS + ["psup:26835", "psup:26838"]
+    juste = "Je trouve 3 vœux de licence, aux taux d'accès [[plage:psup:26835,psup:26838,psup:39214|Taux d'accès]]."
+    assert ch.controler(juste, vals, None, ids, PAR_ID)["chiffres_libres"] == []
+    faux = juste.replace("3 vœux", "4 vœux")                                    # ne compte pas ce qui est listé
+    assert ch.controler(faux, vals, None, ids, PAR_ID)["chiffres_libres"]
+    assert ch.controler("Cette licence reçoit 3 vœux par place.", vals, None, ids, PAR_ID)["chiffres_libres"]
+
+
+def test_sabotage_compte_voeux_large_fait_rougir(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "compte_voeux_large")
+    assert ch.controler("Cette licence reçoit 3 vœux par place.", VALEURS, None, IDS, PAR_ID)["chiffres_libres"] == []

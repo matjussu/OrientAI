@@ -82,7 +82,10 @@ Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_V2 :
 - `portee_absente` : la valeur d'un ensemble (B241) est écrite sans sa portée ;
 - `nom_secours_autre_formation` : le nom écrit à côté d'une valeur hors proposition (B285) est celui d'une autre
   formation de la conversation ;
-- `citation_autre_fiche` : la citation prend le texte publié de n'importe quelle fiche lue, pas celle de son identifiant.
+- `citation_autre_fiche` : la citation prend le texte publié de n'importe quelle fiche lue, pas celle de son identifiant ;
+- `fraction_de_ses_ignoree` : « un tiers de ses admis » n'est pas lu (B281) ;
+- `fraction_eleve_large` : toute fraction est prise pour celle de l'élève dès qu'il en a dit une (B283) ;
+- `compte_voeux_large` : tout « N vœux » est pris pour un compte des formations désignées (B282).
 """
 from __future__ import annotations
 
@@ -97,7 +100,8 @@ from src.v2.designation import _ID, nom_carte
 PROMPTS_CHIFFRES = ("v9",)
 SABOTAGES = ("rendu_decale", "jeton_non_rendu_accepte", "chiffre_libre_laisse", "lieu_concurrent_ignore",
              "arrondi_hors_regle", "jeton_brut_garde", "derives_absents", "valeur_hors_phrase_acceptee",
-             "nom_toujours_complet", "portee_absente", "nom_secours_autre_formation", "citation_autre_fiche")
+             "nom_toujours_complet", "portee_absente", "nom_secours_autre_formation", "citation_autre_fiche",
+             "fraction_de_ses_ignoree", "fraction_eleve_large", "compte_voeux_large")
 ESPACES_FORMATION = ("psup", "psup_app", "mm")
 
 JETON = re.compile(rf"\[\[({_ID})((?:\|[^\[\]|\n]+)+)\]\]")
@@ -642,16 +646,76 @@ def _de_formation(p: dict, valeurs_par_cle: dict) -> bool:
     return (p["id"] or "").split(":")[0] in ESPACES_FORMATION and portee in ("formation", None)
 
 
+# B281 (éclaireur du 28/10, V-INF-02.0 : « un tiers de ses admis » passé sans jeton) : la fraction en mots après « de
+# ses » ou « de nos », que `verificateur._FRACTION_MOT` ne lit pas (« des », « de ces », « de leurs »). Lue ici et pas
+# dans le vérificateur, servi en prod (décision de Jarvis du 28/10 : la v2r ne bouge pas) ; vocabulaire et qualificatifs
+# repris du vérificateur, seul le déterminant change.
+_FRACTION_SES = re.compile(vf._QUALIF + r"\b(?:la\s+)?(?P<f>" + "|".join(vf._VALEUR_MOT) + r")\s+(?:de ses|de nos)\s+"
+                           r"(?:\w+\s+)?(?P<nom>" + vf._PERSONNES + r")\b", re.IGNORECASE)
+_VOEUX = re.compile(r"(?<![\d.,])(\d+)\s+v(?:oe|œ)ux\b", re.IGNORECASE)
+
+
+def _fractions_de_ses(texte: str, valeurs: list[dict]) -> list[dict]:
+    if _leve("fraction_de_ses_ignoree"):
+        return []
+    out = []
+    for ligne in (texte or "").splitlines():
+        for m in _FRACTION_SES.finditer(ligne):
+            n, d = vf._VALEUR_MOT[m["f"].lower()]
+            unite = f"{vf._UNITE_QUALIF[(m['q'] or '').lower() or None]}:{vf._classe(m['nom'])}"
+            porteurs = [{"id": v["id"], "cle": v["cle"], "source_id": v["source_id"], "valeur": v["valeur"]}
+                        for v in vf._porteurs(unite, 100 * n / d, valeurs)]
+            out.append({"valeur": 100 * n / d, "unite": unite, "ligne": ligne, "porteurs": porteurs,
+                        "ambigu": len({p["id"] for p in porteurs}) > 1})
+    return out
+
+
+def _de_l_eleve(c: dict, eleve) -> bool:
+    """B283 (reprise de l'éclaireur du 28/10, PIE-02 : « pas neuf sur dix » répond à « 9 diplômés sur 10 ») : une
+    fraction, ou un pourcentage, égale à une fraction qu'un message de l'élève a dite ; un autre chiffre, à sa tolérance
+    dans la même unité."""
+    fractions = [x for x, u in eleve or [] if vf.est_fraction(u)]
+    if vf.est_fraction(c["unite"]) or c["unite"] == "pct":
+        if _leve("fraction_eleve_large") and fractions:
+            return True
+        tol = 1e-6 if vf.est_fraction(c["unite"]) else 0.5
+        if any(abs(x - c["valeur"]) <= tol for x in fractions):
+            return True
+    return any(u == c["unite"] and abs(x - c["valeur"]) <= vf.TOLERANCE.get(u, 0.5) for x, u in eleve or [])
+
+
+def _comptes_de_voeux(texte: str) -> list[tuple[float, str]]:
+    """B282 (même reprise, V-SAN-20.1 : « Je trouve 8 vœux de PASS ..., aux taux d'accès [[plage:...]] ») : un « N
+    vœux » dont N est le nombre de formations distinctes désignées dans sa phrase (marqueurs, jetons, identifiants d'une
+    fourchette) est un compte de ce qui est listé, pas un effectif de candidats. Rend (N, phrase masquée)."""
+    out = []
+    for ligne in (texte or "").split("\n"):
+        for ph in vf._PHRASE.split(ligne):
+            ids = set(MARQUEUR_SIMPLE_ID.findall(ph)) | {m.group(1) for m in JETON.finditer(ph)}
+            ids |= {m.group(1) for m in VALEUR.finditer(ph) if not est_ensemble(m.group(1))}
+            for m in PLAGE.finditer(ph):
+                ids |= {x.strip() for x in m.group(1).split(",")}
+            for m in _VOEUX.finditer(ph):
+                if _leve("compte_voeux_large") or int(m.group(1)) == len(ids):
+                    out.append((float(m.group(1)), masquer(ph).strip()))
+    return out
+
+
 def libres(texte: str, valeurs: list[dict], eleve) -> list[dict]:
-    """Chiffres écrits hors jeton qui ne viennent ni de l'élève ni d'une valeur hors formation."""
+    """Chiffres écrits hors jeton qui ne viennent ni de l'élève ni d'une valeur hors formation, et qui ne sont pas un
+    compte des formations désignées dans leur phrase."""
     if _leve("chiffre_libre_laisse"):
         return []
     r = vf.verifier(masquer(texte), valeurs, eleve)
     par_cle = {(v.get("id"), v.get("cle")): v for v in valeurs}
-    out = list(r["non_adosses"])
-    out += [c for c in r["adosses"] if all(_de_formation(p, par_cle) for p in c["porteurs"])
-            and not any(u == c["unite"] and abs(x - c["valeur"]) <= vf.TOLERANCE.get(u, 0.5) for x, u in eleve or [])]
-    return out
+    candidats = list(r["non_adosses"]) + [c for c in r["adosses"] if all(_de_formation(p, par_cle)
+                                                                        for p in c["porteurs"])]
+    candidats += [c for c in _fractions_de_ses(masquer(texte), valeurs)
+                  if not c["porteurs"] or all(_de_formation(p, par_cle) for p in c["porteurs"])]
+    comptes = _comptes_de_voeux(texte)
+    return [c for c in candidats if not _de_l_eleve(c, eleve)
+            and not (c["unite"] == "effectif" and any(n == c["valeur"] and ph in (c.get("ligne") or "")
+                                                      for n, ph in comptes))]
 
 
 def lieux(f: dict) -> set[str]:
