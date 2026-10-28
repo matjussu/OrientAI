@@ -1,0 +1,331 @@
+{
+ "date": "2026-10-27T18:13:13+0100",
+ "serveur": "https://api.scaleway.ai",
+ "A_sans_flux_outil": {
+  "secondes": 0.89,
+  "forme": {
+   "id": "str",
+   "object": "str",
+   "model": "str",
+   "usage": {
+    "prompt_tokens": "int",
+    "completion_tokens": "int",
+    "total_tokens": "int",
+    "prompt_tokens_details": {
+     "cached_tokens": "int",
+     "created_cache_tokens": "int",
+     "multimodal_tokens": "NoneType"
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": "int"
+    }
+   },
+   "created": "int",
+   "choices": [
+    {
+     "index": "int",
+     "finish_reason": "str",
+     "message": {
+      "role": "str",
+      "content": "NoneType",
+      "tool_calls": [
+       {
+        "function": {
+         "name": "str",
+         "arguments": "str"
+        },
+        "id": "str",
+        "type": "str",
+        "index": "int"
+       }
+      ],
+      "prefix": "bool"
+     }
+    }
+   ]
+  },
+  "detail": {
+   "entree": 183,
+   "cache": 0,
+   "sortie": 49,
+   "raisonnement": 31,
+   "fin": "tool_calls",
+   "cache_cree": 128
+  },
+  "fin": "tool_calls",
+  "texte_caracteres": null,
+  "outils": [
+   [
+    "lire_fiche",
+    "{\"id\": \"psup:12345\"}"
+   ]
+  ]
+ },
+ "B_flux_outil": {
+  "secondes": 4.51,
+  "forme": {
+   "id": "str",
+   "object": "str",
+   "model": "str",
+   "usage": {
+    "prompt_tokens": "int",
+    "completion_tokens": "int",
+    "total_tokens": "int",
+    "completion_tokens_details": {
+     "reasoning_tokens": "int"
+    }
+   },
+   "created": "int",
+   "choices": [
+    {
+     "index": "int",
+     "finish_reason": "str",
+     "message": {
+      "role": "str",
+      "content": "str",
+      "tool_calls": [
+       {
+        "function": {
+         "name": "str",
+         "arguments": "str"
+        },
+        "id": "str",
+        "type": "str",
+        "index": "int"
+       }
+      ],
+      "prefix": "bool"
+     }
+    }
+   ]
+  },
+  "detail": {
+   "entree": 183,
+   "cache": null,
+   "sortie": 48,
+   "raisonnement": 30,
+   "fin": "tool_calls"
+  },
+  "fin": "tool_calls",
+  "texte_caracteres": 0,
+  "outils": [
+   [
+    "lire_fiche",
+    "{\"id\": \"psup:12345\"}"
+   ]
+  ],
+  "mesure": {
+   "premier_octet_s": 4.279,
+   "silence_max_s": 4.279,
+   "secondes": 4.506
+  }
+ },
+ "B_morceaux": {
+  "nombre": 16,
+  "premiers": [
+   {
+    "id": "str",
+    "object": "str",
+    "created": "int",
+    "model": "str",
+    "choices": [
+     {
+      "index": "int",
+      "delta": {
+       "role": "str",
+       "content": "str"
+      },
+      "logprobs": "NoneType",
+      "finish_reason": "NoneType"
+     }
+    ],
+    "usage": "NoneType"
+   },
+   {
+    "id": "str",
+    "object": "str",
+    "created": "int",
+    "model": "str",
+    "choices": [
+     {
+      "index": "int",
+      "delta": {
+       "reasoning": "str"
+      },
+      "logprobs": "NoneType",
+      "finish_reason": "NoneType",
+      "token_ids": "NoneType"
+     }
+    ],
+    "usage": "NoneType"
+   },
+   {
+    "id": "str",
+    "object": "str",
+    "created": "int",
+    "model": "str",
+    "choices": [
+     {
+      "index": "int",
+      "delta": {
+       "reasoning": "str"
+      },
+      "logprobs": "NoneType",
+      "finish_reason": "NoneType",
+      "token_ids": "NoneType"
+     }
+    ],
+    "usage": "NoneType"
+   }
+  ],
+  "avec_outil": [
+   {
+    "id": "str",
+    "object": "str",
+    "created": "int",
+    "model": "str",
+    "choices": [
+     {
+      "index": "int",
+      "delta": {
+       "tool_calls": [
+        {
+         "id": "str",
+         "type": "str",
+         "index": "int",
+         "function": {
+          "name": "str"
+         }
+        }
+       ]
+      },
+      "logprobs": "NoneType",
+      "finish_reason": "NoneType",
+      "token_ids": "NoneType"
+     }
+    ],
+    "usage": "NoneType"
+   },
+   {
+    "id": "str",
+    "object": "str",
+    "created": "int",
+    "model": "str",
+    "choices": [
+     {
+      "index": "int",
+      "delta": {
+       "tool_calls": [
+        {
+         "index": "int",
+         "function": {
+          "arguments": "str"
+         }
+        }
+       ]
+      },
+      "logprobs": "NoneType",
+      "finish_reason": "NoneType",
+      "token_ids": "NoneType"
+     }
+    ],
+    "usage": "NoneType"
+   }
+  ],
+  "derniers": [
+   {
+    "id": "str",
+    "object": "str",
+    "created": "int",
+    "model": "str",
+    "choices": [
+     {
+      "index": "int",
+      "delta": {
+       "tool_calls": [
+        {
+         "index": "int",
+         "function": {
+          "arguments": "str"
+         }
+        }
+       ]
+      },
+      "logprobs": "NoneType",
+      "finish_reason": "str",
+      "stop_reason": "int",
+      "token_ids": "NoneType"
+     }
+    ],
+    "usage": "NoneType"
+   },
+   {
+    "id": "str",
+    "object": "str",
+    "created": "int",
+    "model": "str",
+    "choices": [],
+    "usage": {
+     "prompt_tokens": "int",
+     "total_tokens": "int",
+     "completion_tokens": "int",
+     "completion_tokens_details": {
+      "reasoning_tokens": "int"
+     }
+    },
+    "system_fingerprint": "NoneType"
+   }
+  ],
+  "fin_done": true
+ },
+ "C_flux_raisonnement": {
+  "secondes": 95.41,
+  "forme": {
+   "id": "str",
+   "object": "str",
+   "model": "str",
+   "usage": {
+    "prompt_tokens": "int",
+    "completion_tokens": "int",
+    "total_tokens": "int",
+    "prompt_tokens_details": {
+     "cached_tokens": "int",
+     "created_cache_tokens": "int"
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": "int"
+    }
+   },
+   "created": "int",
+   "choices": [
+    {
+     "index": "int",
+     "finish_reason": "str",
+     "message": {
+      "role": "str",
+      "content": "str",
+      "tool_calls": "NoneType",
+      "prefix": "bool"
+     }
+    }
+   ]
+  },
+  "detail": {
+   "entree": 89,
+   "cache": 0,
+   "sortie": 12020,
+   "raisonnement": 11191,
+   "fin": "stop",
+   "cache_cree": 64
+  },
+  "fin": "stop",
+  "texte_caracteres": 1877,
+  "outils": [],
+  "mesure": {
+   "premier_octet_s": 0.225,
+   "silence_max_s": 0.677,
+   "secondes": 95.342
+  }
+ },
+ "egalite_forme_A_B": false
+}

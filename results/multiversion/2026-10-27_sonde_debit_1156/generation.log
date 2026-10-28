@@ -1,0 +1,6 @@
+Skipped 2 service variables that can execute code in a local process: ENV, PYTHONPATH
+[v2p x vertical] 3 conversations à jouer (0 déjà faites)
+  ok  V-INF-17.0 67.07s 2093c fiches=0 0.0997$
+  ok  V-INF-18.0 45.2s 1549c fiches=0 0.0638$
+  ok  V-MAT-11.0 41.25s 1816c fiches=0 0.0661$
+{"at": "2026-10-27T11:59:44+01:00", "version": "v2p", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "", "git_dirty": false, "empreinte": {"version": "v2p", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v8", "prompt_fichier_sha": "6cc3df7891b4", "src_v2_sha": "1fdc4860dbb1", "base_sha_fichier": "2389eda134b9", "corpus_sha": "d23a444806cd", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "1fe4c7040102"}, "tours_joues": 3, "erreurs": 0, "cout_usd": 0.2297, "secondes": 154, "cout_facture_usd": 0.229652, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2p__vertical.jsonl", "latence_mediane": 45.2, "latence_p90": 67.07, "secondes_par_k_sortie_mediane": null, "appels_mesures": 0, "tours_ecartes": 3}

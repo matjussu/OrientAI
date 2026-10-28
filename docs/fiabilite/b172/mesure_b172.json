@@ -1,0 +1,151 @@
+{
+ "rejeu_20_10": {
+  "tours_essai-q1.jsonl": {
+   "fournisseur": "mistral",
+   "premier_jeton_s": {
+    "n": 2,
+    "mediane": 1.242,
+    "max": 1.558,
+    "p90": 1.558
+   },
+   "duree_appel_s": {
+    "n": 2,
+    "mediane": 49.764,
+    "max": 63.735,
+    "p90": 63.735
+   }
+  },
+  "tours_zai-glm-5-3-defaut.jsonl": {
+   "fournisseur": "mistral",
+   "premier_jeton_s": {
+    "n": 22,
+    "mediane": 0.632,
+    "max": 12.004,
+    "p90": 0.864
+   },
+   "duree_appel_s": {
+    "n": 22,
+    "mediane": 5.812,
+    "max": 75.393,
+    "p90": 22.186
+   }
+  },
+  "tours_zai-glm-5-3-low.jsonl": {
+   "fournisseur": "mistral",
+   "premier_jeton_s": {
+    "n": 14,
+    "mediane": 0.708,
+    "max": 2.724,
+    "p90": 2.613
+   },
+   "duree_appel_s": {
+    "n": 14,
+    "mediane": 1.829,
+    "max": 4.268,
+    "p90": 3.351
+   }
+  },
+  "tours_mistral-p1.jsonl": {
+   "fournisseur": "mistral",
+   "premier_jeton_s": {
+    "n": 20,
+    "mediane": 0.671,
+    "max": 4.006,
+    "p90": 3.099
+   },
+   "duree_appel_s": {
+    "n": 20,
+    "mediane": 6.415,
+    "max": 58.594,
+    "p90": 24.491
+   }
+  },
+  "tours_mistral-p2.jsonl": {
+   "fournisseur": "mistral",
+   "premier_jeton_s": {
+    "n": 17,
+    "mediane": 0.617,
+    "max": 3.756,
+    "p90": 3.599
+   },
+   "duree_appel_s": {
+    "n": 17,
+    "mediane": 7.249,
+    "max": 45.628,
+    "p90": 45.106
+   }
+  },
+  "tours_scaleway-p1.jsonl": {
+   "fournisseur": "scaleway",
+   "premier_jeton_s": {
+    "n": 20,
+    "mediane": 0.563,
+    "max": 1.984,
+    "p90": 1.554
+   },
+   "duree_appel_s": {
+    "n": 20,
+    "mediane": 7.523,
+    "max": 51.086,
+    "p90": 46.707
+   }
+  },
+  "tours_scaleway-p2.jsonl": {
+   "fournisseur": "scaleway",
+   "premier_jeton_s": {
+    "n": 17,
+    "mediane": 0.513,
+    "max": 1.653,
+    "p90": 1.527
+   },
+   "duree_appel_s": {
+    "n": 17,
+    "mediane": 8.21,
+    "max": 49.258,
+    "p90": 22.416
+   }
+  }
+ },
+ "panne_27_10": {
+  "v2p__vertical.jsonl": {
+   "tours": 12,
+   "appels_coupes_readtimeout_s": [
+    57.49,
+    78.42,
+    121.9,
+    122.59,
+    122.6,
+    122.6,
+    122.61,
+    122.75
+   ]
+  },
+  "v2q__vertical.jsonl": {
+   "tours": 12,
+   "appels_coupes_readtimeout_s": [
+    0.6,
+    101.97,
+    121.05,
+    121.24,
+    121.28,
+    122.18,
+    122.49,
+    122.58,
+    122.76,
+    122.8
+   ]
+  }
+ },
+ "sonde_27_10": {
+  "B_flux_outil": {
+   "secondes": 4.506,
+   "premier_octet_s": 4.279,
+   "silence_max_s": 4.279
+  },
+  "C_flux_raisonnement": {
+   "secondes": 95.342,
+   "premier_octet_s": 0.225,
+   "silence_max_s": 0.677
+  }
+ }
+}

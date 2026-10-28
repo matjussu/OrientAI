@@ -1,0 +1,23 @@
+Témoins positifs de tests/test_vitesse_lot2.py (règle 13, i), joués le 27/10 sur des copies jetables du worktree
+(git ls-files de src, tests, scripts, docs/prod, docs/cerveau, docs/vitesse, prompts, dans le scratchpad), jamais dans
+l'arbre de travail. Chaque version fautive d'abord, la version corrigée ensuite.
+
+Version fautive a : src/v2/pipeline.py, condition « premier appel » retirée
+  (`if self.effort_premier_appel and not repli:`, « none » envoyé à chaque appel)
+  6 failed, 6 passed : test_none_au_premier_appel_seulement, test_reecriture_garde_la_reflexion,
+  test_chaque_tour_repart_sans_reflexion, test_nouvel_essai_du_premier_appel_garde_none,
+  test_reglage_general_garde_hors_premier_appel, test_le_sdk_scaleway_recoit_none_puis_rien
+  (exemple : assert ['none', 'none', 'none'] == ['none', None, None])
+
+Version fautive b : src/api/v2.py, condition « chez Scaleway » retirée
+  (`effort_premier_appel="none" if avec_premier_sans_reflexion() else None`)
+  2 failed, 10 passed : test_fabrique_v2q_mistral_n_envoie_rien,
+  test_fabrique_v2q_scaleway_tombee_sur_mistral_n_envoie_rien (assert 'none' is None)
+
+Version corrigée (le worktree) : 12 passed.
+
+Premier essai écarté : sans scripts/ dans la copie, test_le_sdk_scaleway_recoit_none_puis_rien rougissait aussi dans la
+copie b, par ModuleNotFoundError (tests/api/test_cerveau importe scripts.prod.canary_health) et non par une assertion.
+Un rouge pour une autre raison ne prouve rien : copies refaites avec scripts/, résultats ci-dessus.
+
+Suite complète sur le worktree, base de la v2p (2389eda134b9) : 4977 passed, 51 skipped, 0 failed, 369 s.

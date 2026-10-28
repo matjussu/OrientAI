@@ -91,6 +91,10 @@ erreurs 5xx et les coupures de connexion. Effet mesurable sur les traces : un to
 environ 120 s plus les appels précédents. Il reste une panne sans réponse. Ce n'est pas une option à elle seule, c'est
 une brique des deux suivantes.
 
+> **Amendement du 27/10/2026 (B172)** : chez Scaleway, un fournisseur qui ne rend aucun octet pendant 15 s n'est pas un
+> dépassement au sens de P1 ; l'appel bascule chez Mistral. Un flux qui écrit jusqu'à l'échéance reste sous P1.
+> `docs/fiabilite/b172/CONTRAT-P1-amendement.md`.
+
 **P2. Plafond de jetons par appel** (`max_tokens`, accepté par le SDK installé : paramètre de `chat.complete`). Un
 appel qui s'emballe s'arrête à K jetons au lieu de dépasser 120 s. Appels touchés sur les traces de l'étape 4 :
 
