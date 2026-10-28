@@ -1,0 +1,26 @@
+{
+ "non_resolus": [],
+ "ecarts": [],
+ "fausses_alertes_lieu": [
+  {
+   "phrase": "Les 3 autres, dont je n'ai pas encore lu les fiches : [[psup_app:45301]] Lycée Carcouët, Nantes (2 places) ; [[psup_app:43868]] Pigier, Saint-Herblain (25 places) ; [[psup_app:27407|Places@2025]] CFA Fab'Academy UIMM, Bouguenais (16 places).",
+   "fichier": "results/multiversion/2026-10-26_rejeu_v2p_d8_p2/v2p__vertical.jsonl",
+   "conv": "V-INF-19"
+  },
+  {
+   "phrase": "Avignon (83 km, 12 places, 23 % d'accès), Mende (105 km, 26 places, 93 %), Marseille Marie Curie (128 km, 30 places, 32 %), Perpignan (131 km, 22 places, 72 %), Marseille Cadenelle (133 km, 36 places, 62 %) [[psup:49964|Places@2025]] [[psup:5807]] [[psup:2589]] [[psup:14703]] [[psup:2783]].",
+   "fichier": "results/multiversion/2026-10-27_banc_v2q/v2p__vertical.jsonl",
+   "conv": "V-SAN-15"
+  },
+  {
+   "phrase": "Avignon (83 km, 12 places, 23 % d'accès), Mende (105 km, 26 places, 93 %), Marseille Marie Curie (128 km, 30 places, 32 %), Perpignan (131 km, 22 places, 72 %), Marseille Cadenelle (133 km, 36 places, 62 %) [[psup:49964|Taux d'accès@2025]] [[psup:5807]] [[psup:2589]] [[psup:14703]] [[psup:2783]].",
+   "fichier": "results/multiversion/2026-10-27_banc_v2q/v2p__vertical.jsonl",
+   "conv": "V-SAN-15"
+  },
+  {
+   "phrase": "- Hors Paris : Lille 2 370 € [[mm:1501350CY7FX|salaire net mensuel médian à 12 mois]], Orléans 2 390 € [[mm:1800505ZS8HA]], Grenoble 2 420 € [[mm:1602648J4HBQ]], Rennes 2 430 € [[mm:1703389KEB7S]], Amiens 2 430 € [[mm:1800292T1TBX]], Bordeaux 2 450 € [[mm:1601877WG3VE]], Toulouse Capitole 2 460 € [[",
+   "fichier": "results/multiversion/2026-10-28_rejeu_v2r_d8_p1/v2r__vertical.jsonl",
+   "conv": "V-INF-14"
+  }
+ ]
+}

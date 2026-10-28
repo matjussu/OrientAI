@@ -33,6 +33,7 @@ import httpx
 from src.eval.grille_d import texte_reponse
 from src.rag.models import MISTRAL_SMALL
 from src.v2 import prompt as prompts
+from src.v2 import chiffres as ch
 from src.v2 import designation as des
 from src.v2 import verificateur as vf
 from src.v2.connaissance import MODELE_EMBED, embedder
@@ -394,6 +395,9 @@ class Pipeline:
         self.catalogue = catalogue(connaissance, conversation, fil, metiers, sources_par_lien, lot_v2=routeur_v2j,
                                    eco=getattr(self.outils, "perimetre", None) is not None, compact=compact)
         self.plafond_sortie = plafond_sortie
+        # Chiffres désignés (ordre 2026-10-28-0840) : liés au prompt qui les enseigne ; l'un sans l'autre servirait des
+        # jetons bruts, ou un rendu que rien ne déclenche.
+        self.chiffres = prompt in ch.PROMPTS_CHIFFRES
         self.sommeil = sommeil
         self.prompt = prompt
         # D3 (Matteo 10808) : « none » testé au palier 0 puis sur le gate F ; None = paramètre non envoyé.
@@ -533,6 +537,7 @@ class Pipeline:
                         etat.sections.update({i: self.outils.corpus.par_id[i] for i in res.meta.get("sections", [])})
                 else:
                     res = self.outils.executer(nom, brut, etat)
+                self._completer(nom, res)
                 noter_resultat(nom, res, etat, self.fil, self.metiers)
                 # B74 : seules les recherches exécutées sans erreur comptent ; le profil et les erreurs sont gratuits,
                 # au plus GRATUITS_MAX par message (levier `plafond_compte_tout` : l'ancien compte, tout appel compte).
@@ -554,8 +559,23 @@ class Pipeline:
                     on_etape({"moment": "fin", "n": n, "trouve": nb, "erreur": res.erreur, "texte": detail["texte_fin"]})
                 msgs.append({"role": "tool", "name": nom, "tool_call_id": tc.id, "content": res.texte})
 
+    def _completer(self, nom: str, res) -> None:
+        """Chiffres désignés : valeurs calculées par le code à la lecture d'une fiche, ajoutées aux valeurs et au texte
+        que le modèle lit (`chiffres.derives`, table fermée)."""
+        if not self.chiffres or nom not in ("lire_fiche", "comparer") or res.erreur:
+            return
+        nouvelles, lignes = ch.derives(res.valeurs, getattr(self.outils, "par_id", None) or {})
+        if nouvelles:
+            res.valeurs = res.valeurs + nouvelles
+            res.texte = f"{res.texte}\n\nValeurs calculées par Clairière :\n" + "\n".join(lignes)
+
     def _controler(self, texte: str, etat: EtatConversation, eleve, trace: dict) -> dict:
-        """Vérification d'un brouillon : chiffres (étape 3), libellés et absences (CONTRAT-etape4, 6.1 et 6.2)."""
+        """Vérification d'un brouillon : chiffres (étape 3), libellés et absences (CONTRAT-etape4, 6.1 et 6.2). Chiffres
+        désignés : les autres contrôles lisent le texte masqué (jetons ramenés à leur marqueur), les chiffres sont
+        contrôlés par `chiffres.controler` (chiffre libre, jeton invalide, lieu concurrent)."""
+        brut = texte
+        if self.chiffres:
+            texte = ch.masquer(texte)
         v = verifier(texte, etat.valeurs, eleve)
         v["mal_nommes"] = vf.mal_nommes(texte, v["adosses"], etat.valeurs)
         motif = vf.motif_incomplet(trace["outils"])
@@ -575,6 +595,9 @@ class Pipeline:
             v["comptes_non_adosses"] = vf.comptes_non_adosses(texte, [o.get("texte") or "" for o in trace["outils"]])
         elif self.metiers:
             v.update(self._c5(texte, etat))
+        if self.chiffres:
+            v.update(ch.controler(brut, etat.valeurs, eleve, etat.ids_rendus, getattr(self.outils, "par_id", None) or {}))
+            v["non_adosses"], v["mal_nommes"] = [], []      # couverts par chiffres_libres, et le libellé est écrit
         trace["verifications"].append(v)
         return v
 
@@ -730,7 +753,7 @@ class Pipeline:
             procedure = " ".join(filter(None, [procedure, c5]))
             trace["c5_declenche"] = bool(c5)
         office = self._lecture_office(brouillon, etat, trace)
-        procedure = " ".join(filter(None, [procedure, office]))
+        procedure = " ".join(filter(None, [procedure, office, ch.message(v) if self.chiffres else ""]))
         if v["non_adosses"] or v["mal_nommes"] or v["absences"] or procedure:
             msgs += [{"role": "assistant", "content": brouillon},
                      {"role": "user", "content": message_reecriture(v["non_adosses"], v["mal_nommes"], v["absences"],
@@ -760,6 +783,7 @@ class Pipeline:
         t0 = time.time()
         args = {"ids": ids, "detail": True}
         res = self.outils.executer("lire_fiche", json.dumps(args), etat)
+        self._completer("lire_fiche", res)
         noter_resultat("lire_fiche", res, etat, self.fil, self.metiers)
         trace["outils"].append({"nom": "lire_fiche", "arguments": args, "execute": True, "par_le_code": True,
                                 "ids_rendus": res.ids, "valeurs": res.valeurs, "meta": res.meta, "texte": res.texte,
@@ -807,6 +831,12 @@ class Pipeline:
             trace["phrases_retirees"] = retirees
             if not texte.strip():
                 texte = REPONSE_VIDE
+        if self.chiffres:
+            texte, retirees = ch.retirer_phrases_marquees(texte, ch.phrases_a_retirer(v, etat.valeurs, eleve))
+            if retirees:
+                trace["phrases_retirees"] = (trace.get("phrases_retirees") or []) + retirees
+                if not texte.strip():
+                    texte = REPONSE_VIDE
         if self.metiers and not self.sources_par_lien:
             # Contrat Métiers v0.4, 6.5 (et v0.4 bis, 11562) : la source et la phrase de sens sont celles que l'outil a
             # rendues, reprises telles quelles (« formation minimale »), jamais rédigées ici. Les phrases « suffisante »
@@ -868,8 +898,26 @@ class Pipeline:
     def _fin(self, message: str, reponse: str, etat: EtatConversation, trace: dict, t0: float,
              court_circuit: bool = False) -> dict:
         eleve = chiffres_eleve(etat.messages_eleve)
-        vfin = verifier(reponse, etat.valeurs, eleve)
-        vfin["mal_nommes"] = vf.mal_nommes(reponse, vfin["adosses"], etat.valeurs)
+        if self.chiffres and not court_circuit and trace.get("secours") != "fiches":
+            # Chiffres désignés : rendu des jetons AVANT tout ce qui lit le texte final (garanties, sources, cartes) ;
+            # les valeurs écrites par le code sont les chiffres adossés, les chiffres libres restants sont relevés.
+            masque = ch.masquer(reponse)
+            vfin = verifier(masque, etat.valeurs, eleve)
+            vfin["chiffres_libres"] = ch.libres(reponse, etat.valeurs, eleve)
+            reponse, ecrites, invalides = ch.rendre(reponse, etat.valeurs, etat.ids_rendus,
+                                                     getattr(self.outils, "par_id", None) or {})
+            reponse, fragments = ch.retirer_fragments(reponse)
+            vfin["adosses"] = vfin["adosses"] + ecrites
+            vfin["non_adosses"] = vfin["non_adosses"] + [c for c in vfin["chiffres_libres"]
+                                                         if c not in vfin["non_adosses"]]
+            vfin["mal_nommes"] = []
+            trace["chiffres_designes"] = {"ecrits": len(ecrites), "jetons_invalides": invalides,
+                                          "fragments_retires": fragments}
+            if not reponse.strip():
+                reponse = REPONSE_VIDE
+        else:
+            vfin = verifier(reponse, etat.valeurs, eleve)
+            vfin["mal_nommes"] = vf.mal_nommes(reponse, vfin["adosses"], etat.valeurs)
         vfin["absences"] = vf.absences(reponse) if vf.motif_incomplet(trace["outils"]) else []
         trace["verification_finale"] = vfin
         trace["garantie_adosses"] = not vfin["non_adosses"]

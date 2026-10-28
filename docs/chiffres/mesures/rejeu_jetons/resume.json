@@ -1,0 +1,52 @@
+{
+ "compteurs": {
+  "A_egaux": 3514,
+  "A_jetons": 3514,
+  "E_ambigu": 24,
+  "E_ok": 56352,
+  "E_valeurs": 56376,
+  "L_fausses_alertes": 4,
+  "L_phrases": 3514
+ },
+ "phrases_fautives": {
+  "saint_charles_v2p": {
+   "phrase": "- Portail René Descartes, Marseille Saint-Charles [[psup:39214]] : 60 places, taux d'accès 47 % — la plus proche de chez toi.",
+   "chiffres_libres_tel_quel": [
+    [
+     60.0,
+     "places"
+    ],
+    [
+     47.0,
+     "pct"
+    ]
+   ],
+   "phrase_avec_jeton_d_aix": "- Portail René Descartes, Marseille Saint-Charles [[psup:39213|Places|Taux d'accès]] — la plus proche de chez toi.",
+   "lieu_concurrent_jeton_d_aix": true,
+   "rendu_jeton_saint_charles": "Licence - Informatique - Portail René Descartes, Aix-Marseille Université - Site de Marseille Saint Charles [[psup:39214]] (60 places, taux d'accès 44 %)"
+  },
+  "beaune_v2l": {
+   "phrase": "Avec un bac ST2S, tu es exactement le public que ces formations accueillent — à Semur-en-Auxois et Beaune, plus d'un admis sur 3 venait d'un bac techno.",
+   "chiffres_libres_tel_quel": [
+    [
+     33.333333333333336,
+     "frac~:2"
+    ]
+   ]
+  },
+  "fourchette_v2r": {
+   "phrase": "Un budget serré n'empêche pas ce projet : les formations paramédicales publiques coûtent entre 0 et 175 € par an, et les études sanitaires ont des bourses qui leur sont propres, versées par les Régions.",
+   "chiffres_libres_tel_quel": [
+    [
+     175.0,
+     "eur"
+    ]
+   ]
+  }
+ },
+ "longueur_du_nom_ecrit_par_le_code": {
+  "mediane": 98,
+  "p90": 150,
+  "max": 334
+ }
+}

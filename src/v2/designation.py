@@ -33,7 +33,9 @@ import re
 SABOTAGES = ("marqueur_garde", "designation_sans_controle", "designation_du_brouillon", "nom_efface",
              "separateurs_laisses")
 _ID = r"(?:psup|psup_app|mm):[A-Za-z0-9_.-]+"
-MARQUEUR = re.compile(rf"\[\[({_ID})\]\]")
+# Chiffres désignés (ordre 2026-10-28-0840, `src/v2/chiffres.py`) : un jeton `[[psup:2495|Places]]` désigne aussi sa
+# formation (lecture d'office, M5, sur le brouillon). Un texte sans « | » se lit exactement comme avant.
+MARQUEUR = re.compile(rf"\[\[({_ID})(?:\|[^\[\]\n]*)?\]\]")
 # Un groupe de marqueurs collés ou séparés par des blancs, « , » ou « ; » (R2), avec les blancs qui le précèdent sur
 # la ligne.
 GROUPE = re.compile(rf"[ \t]*(?:\[\[{_ID}\]\][ \t]*(?:[,;][ \t]*)?)*\[\[{_ID}\]\]")
