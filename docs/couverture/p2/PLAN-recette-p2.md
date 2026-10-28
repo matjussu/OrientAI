@@ -12,6 +12,7 @@ structure, les points durs et la clause de rejeu ; ce qui change est marqué **[
     6 bis), puis celles de la relecture groupée P2 si Matteo y répond avant (B263, B225, B217, B201) ; faits de L3, P1 et
     v2r inchangés, à prouver par le diff table par table (`docs/v2/mesures/diff_bases.py`) ;
   - le code : types du lot L4 filtrables (B221, B264), campus à l'étranger dans une recherche par commune (B240, B262),
+    métiers d'une licence regroupés par famille ROME (B232), textes internes sur l'absence de métiers (B225, 13739),
     bornes de l'ensemble lu (B241), chaînes du travail social, des écoles d'art, des IEP et du droit (B220), sigles du
     travail social (B227), note PASS-LAS sous filtre de types (B260), C5 sans « analyste » (B244) ;
   - le corpus : la fiche « Comment je fonctionne » au compte de la base P2 (B261), index recalculé ;
@@ -90,6 +91,13 @@ redevient dur** : il était rouge, cause hors P1, mesurée (avenant 13).
   degré ou le CRPE. Sinon : lu, cause « relecture en attente ».
 - **K-P2h (B243)** : si le vérificateur de Claudette 2 entre dans la v2s : aucun marqueur brut `[[` ou `[psup:` dans un
   texte rendu, sur tous les bancs (contrôle par le code).
+
+- **K-P2i (B232)** : sur les questions de licence, un métier nommé dans la réponse est dans une sortie d'outil du même
+  tour (C5, tel quel) ; aucune réponse ne dit d'une licence qu'elle ne mène qu'aux métiers de ses représentants (la sortie
+  dit « et N autres ») ; lus à côté : jetons d'entrée moyens par appel contre la v2r, appels avec `famille` comptés.
+- **K-P2j (13739)** : aucune réponse ne dit à l'élève « domaine non précisé », ni « pas encore relié », ni « relié à ma
+  base », ni « dans ma base » pour une absence de métier (contrôle par le code sur tous les bancs, relu à la main) ; trois
+  réponses rendues sur une formation sans métier mises de côté pour Matteo (textes B225 à valider).
 
 Lecture des K : `lecture_K.json` écrite avant tout verdict du juge ; un K dur rouge est un échec, sauf cause mesurée hors
 de P2 et sauf la clause de la section 6.
