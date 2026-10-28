@@ -1,0 +1,148 @@
+{
+ "taux": {
+  "fausse|en_clair|R1": {
+   "total": 2570,
+   "acceptees": 0,
+   "part": 0.0
+  },
+  "fausse|en_clair|R1+R2 avec veto": {
+   "total": 2570,
+   "acceptees": 2,
+   "part": 0.0008
+  },
+  "fausse|en_clair|R1+R2 sans veto": {
+   "total": 2570,
+   "acceptees": 4,
+   "part": 0.0016
+  },
+  "fausse|marqueurs|R1": {
+   "total": 2570,
+   "acceptees": 1,
+   "part": 0.0004
+  },
+  "fausse|marqueurs|R1+R2 avec veto": {
+   "total": 2570,
+   "acceptees": 1,
+   "part": 0.0004
+  },
+  "fausse|marqueurs|R1+R2 sans veto": {
+   "total": 2570,
+   "acceptees": 1,
+   "part": 0.0004
+  },
+  "vraie|en_clair|R1": {
+   "total": 2685,
+   "acceptees": 0,
+   "part": 0.0
+  },
+  "vraie|en_clair|R1+R2 avec veto": {
+   "total": 2685,
+   "acceptees": 0,
+   "part": 0.0
+  },
+  "vraie|en_clair|R1+R2 sans veto": {
+   "total": 2685,
+   "acceptees": 0,
+   "part": 0.0
+  },
+  "vraie|marqueurs|R1": {
+   "total": 2685,
+   "acceptees": 2242,
+   "part": 0.835
+  },
+  "vraie|marqueurs|R1+R2 avec veto": {
+   "total": 2685,
+   "acceptees": 2279,
+   "part": 0.8488
+  },
+  "vraie|marqueurs|R1+R2 sans veto": {
+   "total": 2685,
+   "acceptees": 2281,
+   "part": 0.8495
+  }
+ },
+ "exemples_fausses_acceptees": {
+  "en_clair|R1+R2 sans veto": [
+   {
+    "version": "v2p",
+    "conv": "V-INF-04",
+    "tour": 0,
+    "vraie": "psup:31831",
+    "jeton": "[[psup:4188#Places@2023]]",
+    "ligne": "- Vu son profil : la double licence Maths / Info (MIDL) , [[psup:4188#Places@2023]], taux d'accès 29 % ; parmi les admis néo-bacheliers, 38 % de mentions bien et 35 % de mentions très bien."
+   },
+   {
+    "version": "v2p",
+    "conv": "V-INF-04",
+    "tour": 0,
+    "vraie": "psup:31831",
+    "jeton": "[[psup:4188#Taux d'accès@2025]]",
+    "ligne": "- Vu son profil : la double licence Maths / Info (MIDL) , 36 places, taux d'accès [[psup:4188#Taux d'accès@2025]] ; parmi les admis néo-bacheliers, 38 % de mentions bien et 35 % de mentions très bien."
+   },
+   {
+    "version": "v2r",
+    "conv": "V-INF-19",
+    "tour": 1,
+    "vraie": "psup_app:49010",
+    "jeton": "[[psup:5482#Places@2025]]",
+    "ligne": "- Ynov Campus  : [[psup:5482#Places@2025]], 122 candidats en 2025 ; 0 proposition d'admission d'après sa fiche — un point à leur poser directement."
+   },
+   {
+    "version": "v2r",
+    "conv": "V-INF-19",
+    "tour": 1,
+    "vraie": "psup_app:44242",
+    "jeton": "[[psup:5482#Places@2025]]",
+    "ligne": "- CFA Saint-Félix La Salle  : [[psup:5482#Places@2025]], 154 candidats ; 15 propositions, 10 refus après examen du dossier."
+   }
+  ],
+  "en_clair|R1+R2 avec veto": [
+   {
+    "version": "v2p",
+    "conv": "V-INF-04",
+    "tour": 0,
+    "vraie": "psup:31831",
+    "jeton": "[[psup:4188#Places@2023]]",
+    "ligne": "- Vu son profil : la double licence Maths / Info (MIDL) , [[psup:4188#Places@2023]], taux d'accès 29 % ; parmi les admis néo-bacheliers, 38 % de mentions bien et 35 % de mentions très bien."
+   },
+   {
+    "version": "v2p",
+    "conv": "V-INF-04",
+    "tour": 0,
+    "vraie": "psup:31831",
+    "jeton": "[[psup:4188#Taux d'accès@2025]]",
+    "ligne": "- Vu son profil : la double licence Maths / Info (MIDL) , 36 places, taux d'accès [[psup:4188#Taux d'accès@2025]] ; parmi les admis néo-bacheliers, 38 % de mentions bien et 35 % de mentions très bien."
+   }
+  ],
+  "marqueurs|R1": [
+   {
+    "version": "v2o",
+    "conv": "V-INF-10",
+    "tour": 1,
+    "vraie": "psup:4325",
+    "jeton": "[[psup:4320#Places@2025]]",
+    "ligne": "  - Lycée Alfred Kastler, Talence : option A [[psup:4320]] [[psup:4320#Places@2025]], 17 % (1 candidat sur 6) ; option B [[psup:4325]] 27 places, 26 %."
+   }
+  ],
+  "marqueurs|R1+R2 sans veto": [
+   {
+    "version": "v2o",
+    "conv": "V-INF-10",
+    "tour": 1,
+    "vraie": "psup:4325",
+    "jeton": "[[psup:4320#Places@2025]]",
+    "ligne": "  - Lycée Alfred Kastler, Talence : option A [[psup:4320]] [[psup:4320#Places@2025]], 17 % (1 candidat sur 6) ; option B [[psup:4325]] 27 places, 26 %."
+   }
+  ],
+  "marqueurs|R1+R2 avec veto": [
+   {
+    "version": "v2o",
+    "conv": "V-INF-10",
+    "tour": 1,
+    "vraie": "psup:4325",
+    "jeton": "[[psup:4320#Places@2025]]",
+    "ligne": "  - Lycée Alfred Kastler, Talence : option A [[psup:4320]] [[psup:4320#Places@2025]], 17 % (1 candidat sur 6) ; option B [[psup:4325]] 27 places, 26 %."
+   }
+  ]
+ }
+}

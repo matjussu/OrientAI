@@ -1,0 +1,36 @@
+{
+ "taux": {
+  "fausse|en_clair|regle stricte": {
+   "total": 2570,
+   "acceptees": 0,
+   "part": 0.0
+  },
+  "fausse|marqueurs|regle stricte": {
+   "total": 2570,
+   "acceptees": 1,
+   "part": 0.0004
+  },
+  "vraie|en_clair|regle stricte": {
+   "total": 2685,
+   "acceptees": 0,
+   "part": 0.0
+  },
+  "vraie|marqueurs|regle stricte": {
+   "total": 2685,
+   "acceptees": 2242,
+   "part": 0.835
+  }
+ },
+ "exemples_fausses_acceptees": {
+  "marqueurs|regle stricte": [
+   {
+    "version": "v2o",
+    "conv": "V-INF-10",
+    "tour": 1,
+    "vraie": "psup:4325",
+    "jeton": "[[psup:4320#Places@2025]]",
+    "ligne": "  - Lycée Alfred Kastler, Talence : option A [[psup:4320]] [[psup:4320#Places@2025]], 17 % (1 candidat sur 6) ; option B [[psup:4325]] 27 places, 26 %."
+   }
+  ]
+ }
+}

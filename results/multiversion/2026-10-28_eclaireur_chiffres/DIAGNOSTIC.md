@@ -98,3 +98,43 @@ construit indépendamment du code. Tests du lot : 50 verts, chaque levier rouge.
   - les 5 premiers tours restent mesurés sous l'ancien code ;
   - budget au coût facturé : 19 tours coûtaient 1,211804 USD en v2r ; x 1,57 (hausse observée sur les 5 tours, avec
     réécritures) = 1,90 USD ; marge de 30 % ; **plafond 2,50 USD**.
+
+## 5. Test de falsification des tolérances (arbitrage de Jarvis, point 2) et décision
+
+`docs/chiffres/mesures/falsification_paires.py`, 0 USD.
+
+**Matériau** : sur les derniers brouillons v2l à v2r, chaque chiffre à paire juste est remplacé par un jeton de valeur,
+soit de sa formation (paire vraie, 2 685), soit d'une autre formation désignée dans la même réponse qui porte le même
+libellé et la même année (paire fausse, 2 570). Deux situations : la ligne garde ses marqueurs, ou on les retire.
+
+Paires FAUSSES acceptées, marqueurs retirés de la ligne :
+
+| Règle | Fausses acceptées |
+|---|---|
+| R1 stricte (la proposition désigne la formation, et elle seule) | **0** |
+| R1 + désignation au-dessus (toute ligne précédente) | 326 (12,7 %) : des puces sœurs, chacune sur une autre formation |
+| R1 + au-dessus + « nommée en clair » | 807 (31,4 %) |
+| R1 + au-dessus restreint (intertitre, ligne d'introduction, puce parente) | 4 (0,16 %), et 2 (0,08 %) avec un veto sur les noms d'autres formations |
+
+Les 2 qui restent sont réelles. Sous une ligne d'introduction qui désigne une licence, une puce parle de la double
+licence MIDL, nommée seulement par son intitulé, avec le jeton de la licence.
+
+Ligne avec ses marqueurs : 1 paire fausse acceptée dans toutes les configurations. C'est un artefact de fabrication : le
+jeton est tombé juste après le marqueur de sa propre formation (« option A [[psup:4320]] [[psup:4320#Places]] »).
+
+**Décision** : la règle stricte seule est gardée. Les deux tolérances sont retirées du code, avec leurs leviers, sans
+code orphelin : la proportion de paires fausses acceptées n'est pas nulle (critère de Jarvis), et la tolérance
+restreinte ne sauvait aucun des 25 refus de l'éclaireur (le modèle n'y désignait jamais la formation par un
+intertitre). Paires vraies acceptées par la règle stricte : 83,5 % quand le marqueur est dans la ligne ; les autres
+sont des propositions qui désignent deux formations.
+
+**Le coût passe par le texte du v9** (sha **b4062fbb60ee**, diff exact contre cf2db0d6adbe :
+`docs/chiffres/DIFF-v9-cf2db0d6adbe-b4062fbb60ee.txt`) : chaque puce qui porte un chiffre reprend l'identifiant, avec un
+exemple ; un intertitre ou une phrase précédente ne suffit pas ; « Texte publié par la source » n'est pas une valeur.
+Le correctif du libellé à parenthèse imbriquée reste, puisque c'est un défaut du code.
+
+**Rejeu des 5 brouillons sur le code final** : valeurs hors phrase 25 (inchangé, le modèle n'avait pas mis
+l'identifiant dans ses puces) ; jetons invalides 5 → 2 ; chiffres libres 3. Le gain attendu dépend désormais du respect
+de la nouvelle ligne du v9 : c'est ce que la reprise mesurera.
+
+Rejeu A et B des archives : tenus. Tests du lot : 46 verts.

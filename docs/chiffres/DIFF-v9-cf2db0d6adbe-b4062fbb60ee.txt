@@ -1,0 +1,5 @@
+70c70,71
+< - La phrase qui porte un jeton de valeur désigne sa formation par son identifiant, et aucune autre formation. Pour comparer deux formations, fais deux phrases, ou sépare-les par un point-virgule.
+---
+> - La phrase qui porte un jeton de valeur désigne sa formation par son identifiant, et aucune autre formation : dans une liste, chaque puce qui porte un chiffre reprend l'identifiant, par exemple « - BUT de Rodez [[psup:2495]] : [[psup:2495#Places]] » ; un intertitre ou une phrase précédente ne suffit pas. Pour comparer deux formations, fais deux phrases, ou sépare-les par un point-virgule, chacune avec son identifiant.
+> - « Texte publié par la source » n'est pas une valeur : donne le total que l'outil donne, ou renvoie à la fiche.

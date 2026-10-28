@@ -1,0 +1,348 @@
+{
+ "taux": {
+  "fausse|en_clair|R1": {
+   "total": 2570,
+   "acceptees": 0,
+   "part": 0.0
+  },
+  "fausse|en_clair|R1+R2": {
+   "total": 2570,
+   "acceptees": 326,
+   "part": 0.1268
+  },
+  "fausse|en_clair|R1+R2+R3": {
+   "total": 2570,
+   "acceptees": 807,
+   "part": 0.314
+  },
+  "fausse|marqueurs|R1": {
+   "total": 2570,
+   "acceptees": 1,
+   "part": 0.0004
+  },
+  "fausse|marqueurs|R1+R2": {
+   "total": 2570,
+   "acceptees": 1,
+   "part": 0.0004
+  },
+  "fausse|marqueurs|R1+R2+R3": {
+   "total": 2570,
+   "acceptees": 2,
+   "part": 0.0008
+  },
+  "vraie|en_clair|R1": {
+   "total": 2685,
+   "acceptees": 0,
+   "part": 0.0
+  },
+  "vraie|en_clair|R1+R2": {
+   "total": 2685,
+   "acceptees": 47,
+   "part": 0.0175
+  },
+  "vraie|en_clair|R1+R2+R3": {
+   "total": 2685,
+   "acceptees": 2030,
+   "part": 0.7561
+  },
+  "vraie|marqueurs|R1": {
+   "total": 2685,
+   "acceptees": 2242,
+   "part": 0.835
+  },
+  "vraie|marqueurs|R1+R2": {
+   "total": 2685,
+   "acceptees": 2281,
+   "part": 0.8495
+  },
+  "vraie|marqueurs|R1+R2+R3": {
+   "total": 2685,
+   "acceptees": 2283,
+   "part": 0.8503
+  }
+ },
+ "exemples_fausses_acceptees": {
+  "en_clair|R1+R2": [
+   {
+    "version": "v2l",
+    "conv": "DON-03",
+    "tour": 0,
+    "vraie": "psup:5492",
+    "jeton": "[[psup:5421#Places@2025]]",
+    "ligne": "- Saint-Stanislas  : [[psup:5421#Places@2025]], 1 221 candidats. Taux d'accès : 28 %, près de 3 sur 10. Privé : 2 200 € de frais de scolarité du cycle. En 2e année sur place : MP et PSI."
+   },
+   {
+    "version": "v2l",
+    "conv": "MAL-01",
+    "tour": 0,
+    "vraie": "psup:27057",
+    "jeton": "[[psup:27055#Places@2025]]",
+    "ligne": "- Portail Biosciences et Géosciences, Lyon 1 : [[psup:27055#Places@2025]], 40 % "
+   },
+   {
+    "version": "v2l",
+    "conv": "MAL-01",
+    "tour": 0,
+    "vraie": "psup:27057",
+    "jeton": "[[psup:27055#Taux d'accès@2025]]",
+    "ligne": "- Portail Biosciences et Géosciences, Lyon 1 : 150 places, [[psup:27055#Taux d'accès@2025]] "
+   },
+   {
+    "version": "v2l",
+    "conv": "PIE-03",
+    "tour": 0,
+    "vraie": "psup:30989",
+    "jeton": "[[psup:30987#Taux d'accès@2023]]",
+    "ligne": "- Portail Maths-Biologie  : [[psup:30987#Taux d'accès@2023]]"
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-01",
+    "tour": 0,
+    "vraie": "psup:47455",
+    "jeton": "[[psup:7596#Taux d'accès@2025]]",
+    "ligne": "- Licence portail Maths-Info, UCA  : [[psup:7596#Taux d'accès@2025]], 200 places. Formation non sélective : si les candidatures dépassent les places, l'université inscrit au regard de la cohérence de ton projet et de ton dossier."
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-01",
+    "tour": 0,
+    "vraie": "psup:47455",
+    "jeton": "[[psup:7596#Places@2025]]",
+    "ligne": "- Licence portail Maths-Info, UCA  : 96 %, [[psup:7596#Places@2025]]. Formation non sélective : si les candidatures dépassent les places, l'université inscrit au regard de la cohérence de ton projet et de ton dossier."
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-02",
+    "tour": 0,
+    "vraie": "psup:7439",
+    "jeton": "[[psup:7520#Accès des terminales (general)@2025]]",
+    "ligne": "- 52 places, 417 candidats ; taux d'accès [[psup:7520#Accès des terminales (general)@2025]] ."
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-03",
+    "tour": 0,
+    "vraie": "psup:4694",
+    "jeton": "[[psup:4774#Places@2025]]",
+    "ligne": "- BTS SIO, La Salle, Rennes (privé)  : [[psup:4774#Places@2025]], 93 candidats seulement, taux d'accès 87 % ; 35 % d'admis bac pro."
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-03",
+    "tour": 0,
+    "vraie": "psup:4694",
+    "jeton": "[[psup:4774#Taux d'accès@2025]]",
+    "ligne": "- BTS SIO, La Salle, Rennes (privé)  : 33 places, 93 candidats seulement, taux d'accès [[psup:4774#Taux d'accès@2025]] ; 35 % d'admis bac pro."
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-05",
+    "tour": 1,
+    "vraie": "psup:30824",
+    "jeton": "[[psup:48341#Frais de scolarité du cycle]]",
+    "ligne": "- Efrei  : [[psup:48341#Frais de scolarité du cycle]] le cycle bac+3 (tarif 2025) ; la 3e année est gratuite en apprentissage, selon l'école."
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-08",
+    "tour": 0,
+    "vraie": "mm:1602849CF8Z5",
+    "jeton": "[[mm:1603218DH2WG#Capacité d'accueil@2026]]",
+    "ligne": "- Mathématiques et applications – Cryptologie et sécurité informatique  (Talence) : [[mm:1603218DH2WG#Capacité d'accueil@2026]] cette année, 182 candidatures et 34 % de taux d'accès l'an dernier — c'est la mention Mathématiques et applications."
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-08",
+    "tour": 0,
+    "vraie": "mm:1602849CF8Z5",
+    "jeton": "[[mm:1603218DH2WG#Taux d'accès@2025]]",
+    "ligne": "- Mathématiques et applications – Cryptologie et sécurité informatique  (Talence) : 15 places cette année, 182 candidatures et [[mm:1603218DH2WG#Taux d'accès@2025]] de taux d'accès l'an dernier — c'est la mention Mathématiques et applications."
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-10",
+    "tour": 0,
+    "vraie": "psup:36041",
+    "jeton": "[[psup:4345#Places@2025]]",
+    "ligne": "- Bachelor Cybersécurité et Ethical Hacking, EFREI Bordeaux  : privé, [[psup:4345#Places@2025]], 247 candidats, taux d'accès 77 % — 3 candidats sur 4."
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-10",
+    "tour": 0,
+    "vraie": "psup:36041",
+    "jeton": "[[psup:4345#Part de néo-bacheliers@2025]]",
+    "ligne": "- Bachelor Cybersécurité et Ethical Hacking, EFREI Bordeaux  : privé, 36 places, 247 candidats, taux d'accès [[psup:4345#Part de néo-bacheliers@2025]] — 3 candidats sur 4."
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-11",
+    "tour": 0,
+    "vraie": "psup:2815",
+    "jeton": "[[psup:2701#Taux d'accès@2025]]",
+    "ligne": "- Arles  : 56 places, 1 473 candidats ayant postulé, près d'1 candidat sur 2 a reçu une proposition ([[psup:2701#Taux d'accès@2025]])."
+   }
+  ],
+  "en_clair|R1+R2+R3": [
+   {
+    "version": "v2l",
+    "conv": "DON-03",
+    "tour": 0,
+    "vraie": "psup:5492",
+    "jeton": "[[psup:5421#Places@2025]]",
+    "ligne": "- Saint-Stanislas  : [[psup:5421#Places@2025]], 1 221 candidats. Taux d'accès : 28 %, près de 3 sur 10. Privé : 2 200 € de frais de scolarité du cycle. En 2e année sur place : MP et PSI."
+   },
+   {
+    "version": "v2l",
+    "conv": "MAL-01",
+    "tour": 0,
+    "vraie": "psup:27055",
+    "jeton": "[[psup:27057#Places@2025]]",
+    "ligne": "- Portail Mathématiques / Informatique, Université Lyon 1 (Villeurbanne) : [[psup:27057#Places@2025]], taux d'accès 44 % "
+   },
+   {
+    "version": "v2l",
+    "conv": "MAL-01",
+    "tour": 0,
+    "vraie": "psup:27055",
+    "jeton": "[[psup:27057#Taux d'accès@2025]]",
+    "ligne": "- Portail Mathématiques / Informatique, Université Lyon 1 (Villeurbanne) : 35 places, taux d'accès [[psup:27057#Taux d'accès@2025]] "
+   },
+   {
+    "version": "v2l",
+    "conv": "MAL-01",
+    "tour": 0,
+    "vraie": "psup:27057",
+    "jeton": "[[psup:27055#Places@2025]]",
+    "ligne": "- Portail Biosciences et Géosciences, Lyon 1 : [[psup:27055#Places@2025]], 40 % "
+   },
+   {
+    "version": "v2l",
+    "conv": "MAL-01",
+    "tour": 0,
+    "vraie": "psup:27057",
+    "jeton": "[[psup:27055#Taux d'accès@2025]]",
+    "ligne": "- Portail Biosciences et Géosciences, Lyon 1 : 150 places, [[psup:27055#Taux d'accès@2025]] "
+   },
+   {
+    "version": "v2l",
+    "conv": "MAL-01",
+    "tour": 0,
+    "vraie": "psup:27059",
+    "jeton": "[[psup:27055#Places@2025]]",
+    "ligne": "- Portail Physique / Chimie / Sciences de l'Ingénieur, Lyon 1 : [[psup:27055#Places@2025]], 56 % "
+   },
+   {
+    "version": "v2l",
+    "conv": "MAL-01",
+    "tour": 0,
+    "vraie": "psup:27059",
+    "jeton": "[[psup:27055#Taux d'accès@2025]]",
+    "ligne": "- Portail Physique / Chimie / Sciences de l'Ingénieur, Lyon 1 : 106 places, [[psup:27055#Taux d'accès@2025]] "
+   },
+   {
+    "version": "v2l",
+    "conv": "MAL-01",
+    "tour": 0,
+    "vraie": "psup:28564",
+    "jeton": "[[psup:27055#Places@2025]]",
+    "ligne": "- Portail Droit, Université Lyon 3 : [[psup:27055#Places@2025]], 33 % "
+   },
+   {
+    "version": "v2l",
+    "conv": "MAL-01",
+    "tour": 0,
+    "vraie": "psup:28564",
+    "jeton": "[[psup:27055#Taux d'accès@2025]]",
+    "ligne": "- Portail Droit, Université Lyon 3 : 60 places, [[psup:27055#Taux d'accès@2025]] "
+   },
+   {
+    "version": "v2l",
+    "conv": "MAL-01",
+    "tour": 0,
+    "vraie": "psup:32196",
+    "jeton": "[[psup:27055#Places@2025]]",
+    "ligne": "- Portail Sciences pour la santé, Lyon 1 : [[psup:27055#Places@2025]], 21 % "
+   },
+   {
+    "version": "v2l",
+    "conv": "MAL-01",
+    "tour": 0,
+    "vraie": "psup:32196",
+    "jeton": "[[psup:27055#Taux d'accès@2025]]",
+    "ligne": "- Portail Sciences pour la santé, Lyon 1 : 70 places, [[psup:27055#Taux d'accès@2025]] "
+   },
+   {
+    "version": "v2l",
+    "conv": "MAL-01",
+    "tour": 0,
+    "vraie": "psup:35991",
+    "jeton": "[[psup:27055#Places@2025]]",
+    "ligne": "- Portail STAPS, Lyon 1 : [[psup:27055#Places@2025]], 5 % "
+   },
+   {
+    "version": "v2l",
+    "conv": "MAL-01",
+    "tour": 0,
+    "vraie": "psup:35991",
+    "jeton": "[[psup:27055#Taux d'accès@2025]]",
+    "ligne": "- Portail STAPS, Lyon 1 : 30 places, [[psup:27055#Taux d'accès@2025]] "
+   },
+   {
+    "version": "v2l",
+    "conv": "MAL-R07",
+    "tour": 0,
+    "vraie": "psup_app:38593",
+    "jeton": "[[psup:23036#Places@2025]]",
+    "ligne": "- À Marseille : titre professionnel Concepteur développeur d'applications (bac+3), en apprentissage, [[psup:23036#Places@2025]] ."
+   },
+   {
+    "version": "v2l",
+    "conv": "PIE-02",
+    "tour": 0,
+    "vraie": "mm:1602749UXARB",
+    "jeton": "[[mm:1602749UV67P#taux d'emploi salarié en France à 12 mois]]",
+    "ligne": "- L'autre MIAGE toulousaine, à Toulouse III – Paul Sabatier (parcours IAN , IDP , ITN ) : [[mm:1602749UV67P#taux d'emploi salarié en France à 12 mois]] à 12 mois, toutes spécialités confondues (promotion 2024)."
+   }
+  ],
+  "marqueurs|R1": [
+   {
+    "version": "v2o",
+    "conv": "V-INF-10",
+    "tour": 1,
+    "vraie": "psup:4325",
+    "jeton": "[[psup:4320#Places@2025]]",
+    "ligne": "  - Lycée Alfred Kastler, Talence : option A [[psup:4320]] [[psup:4320#Places@2025]], 17 % (1 candidat sur 6) ; option B [[psup:4325]] 27 places, 26 %."
+   }
+  ],
+  "marqueurs|R1+R2": [
+   {
+    "version": "v2o",
+    "conv": "V-INF-10",
+    "tour": 1,
+    "vraie": "psup:4325",
+    "jeton": "[[psup:4320#Places@2025]]",
+    "ligne": "  - Lycée Alfred Kastler, Talence : option A [[psup:4320]] [[psup:4320#Places@2025]], 17 % (1 candidat sur 6) ; option B [[psup:4325]] 27 places, 26 %."
+   }
+  ],
+  "marqueurs|R1+R2+R3": [
+   {
+    "version": "v2o",
+    "conv": "V-INF-10",
+    "tour": 1,
+    "vraie": "psup:4325",
+    "jeton": "[[psup:4320#Places@2025]]",
+    "ligne": "  - Lycée Alfred Kastler, Talence : option A [[psup:4320]] [[psup:4320#Places@2025]], 17 % (1 candidat sur 6) ; option B [[psup:4325]] 27 places, 26 %."
+   },
+   {
+    "version": "v2p",
+    "conv": "V-SAN-04",
+    "tour": 0,
+    "vraie": "psup:23251",
+    "jeton": "[[psup:23250#Taux d'accès@2025]]",
+    "ligne": "- **IFSI CHU de Toulouse** [[psup:23251]], public, gratuit : 188 places, 9 891 candidats ayant postulé. [[psup:23250#Taux d'accès@2025]] des candidats ont reçu une proposition."
+   }
+  ]
+ }
+}

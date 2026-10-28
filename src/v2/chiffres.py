@@ -58,9 +58,7 @@ Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_V2 :
 - `jeton_brut_garde` : un jeton mal formé ou tronqué reste dans le texte ;
 - `derives_absents` : aucune valeur calculée n'est ajoutée à la lecture d'une fiche.
 - `valeur_hors_phrase_acceptee` : un jeton de valeur est accepté dans n'importe quelle phrase ;
-- `nom_toujours_complet` : le nom court n'est jamais écrit (B253) ;
-- `nom_en_clair_ignore` : une valeur dont la formation est nommée en clair (sans marqueur) est refusée comme avant
-  l'éclaireur du 28/10.
+- `nom_toujours_complet` : le nom court n'est jamais écrit (B253).
 """
 from __future__ import annotations
 
@@ -75,7 +73,7 @@ from src.v2.designation import _ID, nom_carte
 PROMPTS_CHIFFRES = ("v9",)
 SABOTAGES = ("rendu_decale", "jeton_non_rendu_accepte", "chiffre_libre_laisse", "lieu_concurrent_ignore",
              "arrondi_hors_regle", "jeton_brut_garde", "derives_absents", "valeur_hors_phrase_acceptee",
-             "nom_toujours_complet", "nom_en_clair_ignore")
+             "nom_toujours_complet")
 ESPACES_FORMATION = ("psup", "psup_app", "mm")
 
 JETON = re.compile(rf"\[\[({_ID})((?:\|[^\[\]|\n]+)+)\]\]")
@@ -102,9 +100,14 @@ REECRITURE_LIEUX = ("Dans ces phrases, le jeton ne désigne pas la formation que
                     "jeton de la bonne formation, ou retire le nom.")
 
 
-def _sabotage() -> str | None:
-    s = os.environ.get("ORIENTIA_SABOTAGE_V2") or None
-    return s if s in SABOTAGES else None
+def _leviers() -> set[str]:
+    """Leviers posés : un nom, ou plusieurs séparés par des virgules (le test de falsification des tolérances en
+    coupe deux à la fois)."""
+    return {x.strip() for x in (os.environ.get("ORIENTIA_SABOTAGE_V2") or "").split(",")} & set(SABOTAGES)
+
+
+def _leve(nom: str) -> bool:
+    return nom in _leviers()
 
 
 def norme(s: str) -> str:
@@ -193,7 +196,7 @@ def _fraction(pct: float) -> tuple[int, int] | None:
         if not 0 < n < d:
             continue
         ecart = abs(100 * n / d - pct)
-        if (ecart <= TOLERANCE_FRACTION or _sabotage() == "arrondi_hors_regle") and (
+        if (ecart <= TOLERANCE_FRACTION or _leve("arrondi_hors_regle")) and (
                 meilleur is None or ecart < meilleur[0] - 1e-9):
             meilleur = (ecart, n, d)
     return (meilleur[1], meilleur[2]) if meilleur else None
@@ -229,7 +232,7 @@ FRACTIONS = {
 
 def ecrire(v: dict, demande: dict, plusieurs_annees: bool) -> str:
     """La valeur selon les règles d'arrondi, avec sa notion."""
-    val = v["valeur"] + (1 if _sabotage() == "rendu_decale" else 0)
+    val = v["valeur"] + (1 if _leve("rendu_decale") else 0)
     notion, unite = _notion(v["cle"]), v["unite"]
     libelle = sans_parenthese_finale(v.get("libelle") or notion)
     if notion.startswith("derive.") and unite == "eur":
@@ -258,7 +261,7 @@ def ecrire(v: dict, demande: dict, plusieurs_annees: bool) -> str:
 def ecrire_valeur(v: dict, demande: dict, plusieurs_annees: bool) -> str:
     """La valeur seule, pour le jeton placé dans la phrase : « 44 % », « 2 sur 5 », « 60 places », « 178 € »,
     « environ 2 900 » ; la notion est dans la phrase du modèle."""
-    val = v["valeur"] + (1 if _sabotage() == "rendu_decale" else 0)
+    val = v["valeur"] + (1 if _leve("rendu_decale") else 0)
     notion, unite = _notion(v["cle"]), v["unite"]
     if unite == "pct":
         f = _fraction(val) if demande.get("fraction") else None
@@ -336,7 +339,7 @@ def jetons(texte: str, valeurs: list[dict], ids_rendus) -> tuple[list[dict], lis
     valides, invalides = [], []
     for m in JETON.finditer(texte or ""):
         id_, demandes = m.group(1), analyser(m.group(2))
-        if id_ not in rendus and _sabotage() != "jeton_non_rendu_accepte":
+        if id_ not in rendus and not _leve("jeton_non_rendu_accepte"):
             invalides.append({"jeton": m.group(0), "motif": "non_rendu"})
             continue
         res = [(d, *resoudre(id_, d, valeurs)) for d in demandes]
@@ -347,7 +350,7 @@ def jetons(texte: str, valeurs: list[dict], ids_rendus) -> tuple[list[dict], lis
             valides.append({"jeton": m.group(0), "id": id_, "valeurs": [(d, v, plus) for d, v, _, plus in res]})
     for m in VALEUR.finditer(texte or ""):
         id_, d = m.group(1), analyser(m.group(2))[0]
-        if id_ not in rendus and _sabotage() != "jeton_non_rendu_accepte":
+        if id_ not in rendus and not _leve("jeton_non_rendu_accepte"):
             invalides.append({"jeton": m.group(0), "motif": "non_rendu"})
             continue
         v, motif, plus = resoudre(id_, d, valeurs)
@@ -360,7 +363,7 @@ def jetons(texte: str, valeurs: list[dict], ids_rendus) -> tuple[list[dict], lis
         d = analyser(m.group(2))[0]
         res = [(i, *resoudre(i, d, valeurs)) for i in ids]
         fautes = [f"{i} ({motif})" for i, _, motif, _ in res if motif]
-        if any(i not in rendus for i in ids) and _sabotage() != "jeton_non_rendu_accepte":
+        if any(i not in rendus for i in ids) and not _leve("jeton_non_rendu_accepte"):
             fautes.append("identifiant non rendu")
         if fautes or len(ids) < 2:
             invalides.append({"jeton": m.group(0), "motif": "; ".join(fautes) or "une seule formation"})
@@ -414,7 +417,7 @@ def rendre(texte: str, valeurs: list[dict], ids_rendus, par_id: dict) -> tuple[s
                 return ecrire_valeur(v, d, plus)
             corps = ", ".join(ecrire(v, d, plus) for d, v, plus in j["valeurs"])
             f = par_id.get(j["id"])
-            court = (f is not None and _sabotage() != "nom_toujours_complet" and nom_court(f)
+            court = (f is not None and not _leve("nom_toujours_complet") and nom_court(f)
                      and len(courts.get(norme(nom_court(f)), ())) == 1 and _type_dit(f, _contexte(lignes, k, m.start())))
             return f"{nom_court(f) if court else nom(j['id'], par_id)} [[{j['id']}]] ({corps})"
         sortie.append(PLAGE.sub(un, VALEUR.sub(un, JETON.sub(un, ligne))))
@@ -451,7 +454,7 @@ def retirer_phrases_marquees(texte: str, a_retirer) -> tuple[str, list[str]]:
 
 def retirer_fragments(texte: str) -> tuple[str, list[str]]:
     """Garde du flux : aucune phrase ne part avec un reste de jeton (mal formé, invalide resté, tronqué)."""
-    if _sabotage() == "jeton_brut_garde" or not FRAGMENT.search(texte or ""):
+    if _leve("jeton_brut_garde") or not FRAGMENT.search(texte or ""):
         return texte, []
     return retirer_phrases_marquees(texte, lambda ph: bool(FRAGMENT.search(ph)))
 
@@ -484,7 +487,7 @@ def _de_formation(p: dict, valeurs_par_cle: dict) -> bool:
 
 def libres(texte: str, valeurs: list[dict], eleve) -> list[dict]:
     """Chiffres écrits hors jeton qui ne viennent ni de l'élève ni d'une valeur hors formation."""
-    if _sabotage() == "chiffre_libre_laisse":
+    if _leve("chiffre_libre_laisse"):
         return []
     r = vf.verifier(masquer(texte), valeurs, eleve)
     par_cle = {(v.get("id"), v.get("cle")): v for v in valeurs}
@@ -518,7 +521,7 @@ AVANT_JETON = 80     # caractères lus devant un jeton : la place du nom que le 
 def lieux_concurrents(texte: str, ids_rendus, par_id: dict) -> list[dict]:
     """Jetons précédés, dans leur phrase et depuis le jeton ou le marqueur précédent, du lieu d'une autre formation
     rendue et d'aucun des leurs (« à Saint-Charles, [[psup:39213|Taux d'accès]] »)."""
-    if _sabotage() == "lieu_concurrent_ignore":
+    if _leve("lieu_concurrent_ignore"):
         return []
     autres = {i: lieux(par_id[i]) for i in (ids_rendus or []) if i in par_id}
     out = []
@@ -560,71 +563,19 @@ def _designes(texte: str) -> set[str]:
     return set(MARQUEUR_SIMPLE_ID.findall(texte)) | {m.group(1) for m in JETON.finditer(texte)}
 
 
-# Mots d'un nom d'établissement qui ne le distinguent pas (formes de `norme`).
-MOTS_GENERIQUES = {"lycee", "lycees", "universite", "institut", "ecole", "campus", "site", "prive", "privee", "public",
-                   "publique", "general", "generale", "technologique", "professionnel", "polyvalent", "superieur",
-                   "superieure", "centre", "formation", "formations", "saint", "sainte", "notre", "dame", "pole",
-                   "france", "national", "nationale", "regional", "academie", "groupe", "faculte", "etudes", "sciences",
-                   "technologie", "metiers", "enseignement", "lettres"}
+def valeurs_hors_phrase(texte: str, valeurs: list[dict] | None = None) -> list[dict]:
+    """Jetons de valeur dont la proposition (phrase, ou partie entre deux « ; ») ne désigne pas leur formation par son
+    marqueur ou son jeton de nom, ou en désigne une autre, ou écrit une autre année que celle de la valeur.
 
-
-def noms_en_clair(f: dict) -> set[str]:
-    """Ce par quoi le texte nomme une formation sans marqueur : ses lieux (commune, site) et les mots distinctifs de
-    son établissement (« brequigny », « basch », « efrei »)."""
-    mots = {m for m in re.findall(r"[a-z0-9]+", norme(f.get("etablissement") or "").replace("-", " "))
-            if len(m) >= 4 and m not in MOTS_GENERIQUES and not m.isdigit()}
-    return lieux(f) | mots
-
-
-def _nomme(noms: set[str], texte_norme: str) -> set[str]:
-    return {x for x in noms if f" {x} " in texte_norme}
-
-
-def _intertitre(lignes: list[str], k: int) -> str:
-    """L'intertitre ou la ligne d'introduction du bloc au-dessus de la ligne k (8 lignes au plus)."""
-    for j in range(k - 1, max(-1, k - 9), -1):
-        s = lignes[j].strip()
-        if s.startswith("#") or (s.startswith("**") and s.rstrip(" :").endswith("**")) or s.endswith(":"):
-            return s
-    return ""
-
-
-def _designation_au_dessus(lignes: list[str], k: int, avant: str) -> set[str]:
-    """La désignation la plus proche au-dessus d'une proposition : les propositions précédentes de sa ligne, sinon la
-    dernière ligne de son bloc qui désigne une formation (au plus 8 lignes, lignes vides sautées, arrêt sur un
-    intertitre qui n'en désigne aucune)."""
-    if _designes(avant):
-        return _designes(avant)
-    for j in range(k - 1, max(-1, k - 9), -1):
-        s = lignes[j].strip()
-        if not s:
-            continue
-        d = _designes(s)
-        if d:
-            return d
-        if s.startswith("#"):
-            return set()
-    return set()
-
-
-def valeurs_hors_phrase(texte: str, valeurs: list[dict] | None = None, ids_rendus=None,
-                        par_id: dict | None = None) -> list[dict]:
-    """Jetons de valeur dont la formation n'est pas celle que le texte désigne à cet endroit. Accepté : la proposition
-    (phrase, ou partie entre deux « ; ») désigne sa formation et elle seule ; ou elle n'en désigne aucune et la
-    désignation la plus proche au-dessus (propositions précédentes de la ligne, ligne ou intertitre du bloc) est sa
-    formation et elle seule (« **BUT de Lens** [[psup:7520]] » puis « - [[psup:7520#Places]] »). Refusé : la valeur
-    d'Aix dans une phrase qui désigne Saint-Charles, ou après elle (« Elle accepte [[psup:39213#Taux d'accès]] »).
-    Éclaireur du 28/10 : la règle limitée à la proposition refusait 25 des 37 relevés des 1ers brouillons, des puces
-    sous l'intertitre de leur formation."""
-    if _sabotage() == "valeur_hors_phrase_acceptee":
+    Règle stricte, sans tolérance. Test de falsification du 28/10 (`docs/chiffres/mesures/falsification_paires/`,
+    arbitrage de Jarvis : une tolérance qui accepte des paires fausses en proportion non nulle est retirée) : sur 2 570
+    paires fausses fabriquées, la formation « nommée en clair » en acceptait 31,4 %, la désignation « au-dessus »
+    12,7 % (puces sœurs), puis 0,08 % restreinte à l'intertitre ; la règle stricte, 0."""
+    if _leve("valeur_hors_phrase_acceptee"):
         return []
     out = []
-    lignes = (texte or "").split("\n")
-    for k, ligne in enumerate(lignes):
-        debut = 0
+    for ligne in (texte or "").split("\n"):
         for prop in _PROPOSITION.split(ligne):
-            pos = ligne.find(prop, debut)
-            avant, debut = ligne[:max(pos, 0)], max(pos, 0) + len(prop)
             vals = list(VALEUR.finditer(prop))
             if not vals:
                 continue
@@ -633,39 +584,10 @@ def valeurs_hors_phrase(texte: str, valeurs: list[dict] | None = None, ids_rendu
             hors = VALEUR.sub(" ", JETON.sub(" ", prop))
             for m in vals:
                 motif = None
-                if noms:
-                    if m.group(1) not in noms:
-                        motif = "formation non désignée dans la phrase"
-                    elif len(tous) > 1:
-                        motif = "plusieurs formations désignées dans la phrase"
-                else:
-                    dessus = _designation_au_dessus(lignes, k, avant)
-                    if dessus != {m.group(1)} or len({x.group(1) for x in vals}) > 1:
-                        motif = ("formation non désignée dans la phrase ni au-dessus" if m.group(1) not in dessus
-                                 else "plusieurs formations désignées au-dessus")
-                        # Nommée en clair (éclaireur du 28/10 : les 15 refus restants après la règle de bloc étaient
-                        # des paires justes, « à Bréquigny [[psup:17725#...]] », « **Efrei (privé)** » puis « Son
-                        # entrée principale [[psup:30824#...]] ») : acceptée si le texte local nomme la formation du
-                        # jeton et aucune autre formation rendue, mots partagés exclus.
-                        if motif and par_id is not None and m.group(1) in par_id and \
-                                _sabotage() != "nom_en_clair_ignore":
-                            siens = noms_en_clair(par_id[m.group(1)])
-                            tete = _intertitre(lignes, k)
-
-                            def lecture(texte_local: str) -> tuple[set, set]:
-                                t = " " + re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]", " ", norme(
-                                    VALEUR.sub(" ", JETON.sub(" ", texte_local))).replace("-", " "))) + " "
-                                return _nomme(siens, t), {x for i in (ids_rendus or []) if i != m.group(1)
-                                                         and i in par_id for x in _nomme(noms_en_clair(par_id[i])
-                                                                                         - siens, t)}
-                            # La proposition d'abord (« ; [[...]] au lycée Basch ; ») ; ce qui la précède sur sa ligne
-                            # seulement si elle ne nomme rien.
-                            a_soi, a_autres = lecture(prop)
-                            if not a_soi and not a_autres:
-                                a_soi, a_autres = lecture(f"{avant} {prop}")
-                            t_soi, t_autres = lecture(tete)
-                            if (a_soi or t_soi) and not a_autres and not (t_autres and not a_soi):
-                                motif = None
+                if m.group(1) not in noms:
+                    motif = "formation non désignée dans la phrase"
+                elif len(tous) > 1:
+                    motif = "plusieurs formations désignées dans la phrase"
                 if motif is None and valeurs is not None:
                     v, _, _ = resoudre(m.group(1), analyser(m.group(2))[0], valeurs)
                     ecrites = set(_ANNEE_ECRITE.findall(hors))
@@ -680,7 +602,7 @@ def controler(texte: str, valeurs: list[dict], eleve, ids_rendus, par_id: dict) 
     valides, invalides = jetons(texte, valeurs, ids_rendus)
     return {"chiffres_libres": libres(texte, valeurs, eleve), "jetons_invalides": invalides,
             "lieux_concurrents": lieux_concurrents(texte, ids_rendus, par_id),
-            "valeurs_hors_phrase": valeurs_hors_phrase(texte, valeurs, ids_rendus, par_id), "jetons": len(valides)}
+            "valeurs_hors_phrase": valeurs_hors_phrase(texte, valeurs), "jetons": len(valides)}
 
 
 def message(v: dict) -> str:
@@ -714,7 +636,7 @@ def phrases_a_retirer(v: dict, valeurs: list[dict], eleve):
 
 def derives(valeurs: list[dict], par_id: dict) -> tuple[list[dict], list[str]]:
     """Valeurs calculées par le code (table fermée) et leurs lignes de texte, par fiche lue."""
-    if _sabotage() == "derives_absents":
+    if _leve("derives_absents"):
         return [], []
     nouvelles, lignes = [], []
     par_id_vals: dict[str, dict[str, dict]] = {}
