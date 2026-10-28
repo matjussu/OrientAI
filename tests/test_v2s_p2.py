@@ -7,6 +7,7 @@ tests de base. Hors ligne.
 from __future__ import annotations
 
 import hashlib
+import re
 import json
 import sqlite3
 from pathlib import Path
@@ -44,11 +45,12 @@ def test_catalogue_v2r_inchange_a_l_octet():
     assert _sha(o.catalogue(**PARAMS_V2R)) == "e302e7365452506090ad404cf14ae7d9a26e51c6511ce98ef546f7b06d41f6c7"
 
 
-def test_catalogue_v2s_change_les_seuls_trois_outils_qui_filtrent_par_type():
+def test_catalogue_v2s_change_les_outils_qui_filtrent_par_type_et_metiers():
     avant = {f["function"]["name"]: f for f in o.catalogue(**PARAMS_V2R)}
     apres = {f["function"]["name"]: f for f in o.catalogue(**PARAMS_V2R, l4=True)}
     assert list(avant) == list(apres)
-    assert sorted(n for n in avant if avant[n] != apres[n]) == ["chercher_formations", "lister_valeurs",
+    # B232 : metiers reçoit `famille` (liste complète d'une famille ROME).
+    assert sorted(n for n in avant if avant[n] != apres[n]) == ["chercher_formations", "lister_valeurs", "metiers",
                                                                  "trouver_formation"]
 
 
@@ -291,3 +293,37 @@ def test_c5_ne_lit_plus_analyste_comme_psychanalyste(monkeypatch):
         assert "ANALYSTE" not in mt.lexique(con)
         monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "pluriels_et_formes")    # levier existant : liste d'exclusion ignorée
         assert mt.lexique(con).get("ANALYSTE", (None,))[0] == "met:MET.279"
+
+
+# ── B232 : métiers des masters compatibles regroupés par famille ROME ────────────────────────────
+def test_familles_rome_tirees_du_brut():
+    from src.v2 import metiers as mt
+    assert len(mt.FAMILLES) == 14 and mt.FAMILLES["M"] == "Support à l'entreprise"
+    assert set(o.MetiersL4.model_fields["famille"].annotation.__args__[0].__args__) == {*mt.FAMILLES, "autres"}
+
+
+@SANS_BASE_L4
+@pytest.mark.parametrize("sabotage", [None, "metiers_non_regroupes"])
+def test_licence_maths_sortie_bornee_et_famille_complete(monkeypatch, sabotage):
+    from src.eval.couverture.acces import outils_servis
+    from src.v2 import metiers as mt
+    if sabotage:
+        monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", sabotage)
+    outils = outils_servis(str(BASE), True)
+    r = outils.executer("metiers", {"mention": "licence Mathématiques"}, EtatConversation())
+    if sabotage:
+        assert "grands domaines du ROME" not in r.texte and "Masters compatibles avec cette licence" in r.texte
+        return
+    assert "grands domaines du ROME" in r.texte and "`famille`" in r.texte
+    familles = [ligne for ligne in r.texte.splitlines() if ligne.startswith("- ") and ", code " in ligne]
+    assert 2 <= len(familles) <= 9
+    code = familles[0].split(", code ")[1].split(")")[0]
+    f = outils.executer("metiers", {"mention": "licence Mathématiques", "famille": code}, EtatConversation())
+    assert f.erreur is None and mt.V06_FAMILLE_TETE.split("{")[0] in f.texte
+    cites = {i for i in re.findall(r"\[\[(m-[0-9a-f]+)\]\]", f.texte)}
+    assert cites and cites <= set(f.meta["enregistrements"])              # chaque métier rendu est citable
+
+
+def test_famille_refusee_avec_un_metier():
+    with pytest.raises(ValueError):
+        o.MetiersL4.model_validate({"metier": "actuaire", "famille": "Z"})

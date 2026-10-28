@@ -113,7 +113,8 @@ def test_extraits_releves_se_relisent_dans_leur_page():
     etapes = gm.ReferencesMetiers.charger().etapes
     # 15 lignes relues (11546, 11551) ; 12 lignes de la voie NSI (B15, ordre 2026-10-08-0820), relues en 11812.
     b15 = {"L6", "L7", "L8", *(f"F{i}" for i in range(11, 20))}
-    assert len(etapes) == 27 and b15 <= {e["ligne_id"] for e in etapes}
+    # Train P2 (B201, 13739) : 4 lignes de la voie du professorat des écoles (L9, L10, F20, F21).
+    assert len(etapes) == 27 + 4 and b15 <= {e["ligne_id"] for e in etapes}
     for e in etapes:
         assert e["extrait"] in gm.texte_source(e["page"], gm.Sources.charger_pages()), e["ligne_id"]
         assert (e["statut"], e["relu_par"]) == ("valide", "Matteo"), e["ligne_id"]
@@ -127,7 +128,8 @@ def test_relecture_11546_recopiee():
     # 44 avant le lot 1 éco-gestion ; + 54 mentions relues en 13393 (40 de licence et master, 14 BUT et DCG) ; + 215
     # relues en 13645 (71 BTS du lot L1, 144 mentions de master du lot L2) ; + 91 relues en 13655 (lot L3 : 17 BTS, 54
     # parcours de BUT, 20 mentions de licence ; recopie du lot L4).
-    assert len(d11546) == 23 and len(refs.relecture) == 98 + 215 + 91
+    # Train P2 (B225, 13739) : 59 diplômes des formations spécifiques du lot L4.
+    assert len(d11546) == 23 and len(refs.relecture) == 98 + 215 + 91 + 59
     assert sum(x["message"] == "13655" for x in refs.relecture.values()) == 91
     assert sum(x["message"] == "13645" for x in refs.relecture.values()) == 215
     assert {(x["statut"], x["relu_par"]) for x in d11546} == {("valide", "Matteo")}
@@ -307,7 +309,7 @@ def test_metier_hors_fil_refus_explicite(outils_relus):
         "SELECT libelle FROM noeud WHERE type_noeud = 'metier' AND noeud_id NOT IN (SELECT metier FROM metier_lu) "
         "ORDER BY noeud_id LIMIT 1").fetchone()
     r = _appel(outils_relus, metier=nom)
-    assert "pas encore relié ce métier" in r.texte and r.meta["nb"] == 0
+    assert "n'est relié à aucune formation dans les sources de Clairière" in r.texte and r.meta["nb"] == 0   # P2, B225
 
 
 def test_aucun_montant_pour_un_metier(outils_relus):

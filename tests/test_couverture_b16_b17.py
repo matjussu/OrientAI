@@ -417,7 +417,8 @@ def test_b3a_la_phrase_nomme_ce_que_la_base_relie():
     # avant (docs/domaines/eco_gestion/lot1/RAPPORT-lot1.md, section 5). Mesuré le 22/10 sur 83e045a43393 et 3bf1c42f6f27.
     assert mt.phrase_relies(con) == ("des licences, des masters, des doctorats, des BUT, des BTS, des certificats de "
                                      "spécialisation, des diplômes de santé et le DCG")
-    assert mt.phrase_relies(con) in mt.pas_relie(con)
+    # Train P2 (B225, 13739) : la phrase n'est plus montrée au modèle (jargon de base) ; elle reste calculée et vérifiée.
+    assert mt.pas_relie(con) == mt.PAS_DE_METIERS and "relié" not in mt.PAS_DE_METIERS.split("ni de")[0]
 
 
 @SANS_BASE
@@ -435,4 +436,4 @@ def test_b3c_un_type_relie_sans_libelle_fait_echouer_l_ouverture(tmp_path):
 def test_b3d_levier_relies_fige(monkeypatch):
     con = sqlite3.connect(f"file:{BASE}?mode=ro", uri=True)
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "relies_fige")
-    assert mt.pas_relie(con) == mt.PAS_RELIE
+    assert mt.phrase_relies(con) == mt.RELIES

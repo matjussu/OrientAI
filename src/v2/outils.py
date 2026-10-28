@@ -129,7 +129,9 @@ SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine",
              # Train P2 (B241) : recherche et lecture sans les bornes de l'ensemble.
              "bornes_ignorees",
              # Train P2 (B220) : aucune chaîne de procédure du lot L4.
-             "chaines_l4_ignorees")
+             "chaines_l4_ignorees",
+             # Train P2 (B232) : la sortie de metiers d'une licence liste chaque master compatible et ses métiers.
+             "metiers_non_regroupes")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -502,8 +504,21 @@ class ListerValeursL4(ListerValeursEco):
     types: list[TypeFormationL4] | None = Field(None, description=DESCRIPTION_TYPES_L4)
 
 
+# Train P2 (B232) : `famille` donne la liste complète d'une famille de métiers (grand domaine du ROME 4.0) d'une licence.
+FamilleRome = Literal[tuple(sorted({*json.loads((Path(__file__).with_name("rome_familles.json")).read_text(
+    encoding="utf-8"))["grands_domaines"], "autres"}))]
+
+
+class MetiersL4(MetiersV06):
+    __doc__ = MetiersV06.__doc__
+    model_config = {**MetiersV06.model_config, "title": "Metiers"}
+    famille: FamilleRome | None = Field(None, description="avec `mention` ou `id` d'une licence : la liste complète des "
+                                                          "métiers de cette famille (code donné par la sortie)")
+
+
 SCHEMAS_L4: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormationsL4,
                                           "trouver_formation": TrouverFormationL4, "lister_valeurs": ListerValeursL4}
+SCHEMAS_METIERS_L4: dict[str, type[BaseModel]] = {"metiers": MetiersL4}
 # Lot prépas (D2, Matteo 11993) : `suites` s'étend aux prépas en v2i seulement, les autres versions gardent leur schéma.
 SCHEMAS_CS: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormationsCs,
                                           "trouver_formation": TrouverFormationCs, "lister_valeurs": ListerValeursCs,
@@ -591,6 +606,8 @@ def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool 
         schemas.update(SCHEMAS_ECO)
         if l4:                      # v2s (train P2, B221) : types du lot L4, chaque outil à sa place
             schemas.update(SCHEMAS_L4)
+            if "metiers" in schemas:    # B232 : paramètre `famille`
+                schemas.update(SCHEMAS_METIERS_L4)
     cat = [{"type": "function", "function": {"name": nom, "description": (m.__doc__ or "").strip(),
                                              "parameters": m.model_json_schema()}}
            for nom, m in schemas.items()]
@@ -896,7 +913,8 @@ class Outils:
         if getattr(self, "lot_v2", False):
             connus = {**connus, **SCHEMAS_LOT_V2}
         if self.perimetre is not None and self.metiers_v06:
-            connus = {**connus, **SCHEMAS_ECO, **(SCHEMAS_L4 if self.l4 else {})}
+            connus = {**connus, **SCHEMAS_ECO, **(SCHEMAS_L4 if self.l4 else {}),
+                      **(SCHEMAS_METIERS_L4 if self.l4 and self.metiers_actif else {})}
         if nom not in connus:
             proches = difflib.get_close_matches(nom, list(connus), n=3, cutoff=0.4)
             return Resultat(texte=f"erreur : outil {nom!r} inconnu ; outils proches : {proches}", erreur="outil_inconnu")
@@ -1552,6 +1570,8 @@ class Outils:
         from src.v2 import metiers as mt
         if sum(bool(x) for x in (p.id, p.mention, p.metier)) != 1:
             raise bc.FiltreInvalide("donne soit « id » (fiche), soit « mention » (niveau et mention), soit « metier »")
+        if getattr(p, "famille", None) and p.metier:
+            raise bc.FiltreInvalide("« famille » s'emploie avec la mention ou la fiche d'une licence, pas avec un métier")
         con = self.base.con
         if getattr(self, "metiers_v06", False):           # v2i (contrat Métiers v0.6, section 2)
             if not p.metier and sabotage() != "prepa_metiers":
@@ -1579,7 +1599,8 @@ class Outils:
                 niveau = getattr(getattr(etat, "profil", None), "niveau_actuel", None)
                 texte, meta, valeurs = mt.vers_parcours_v06(con, self.table_metiers, p.metier, niveau)
             else:
-                texte, meta, valeurs = mt.depuis_formation_v06(con, self.par_id, p.id, p.mention)
+                texte, meta, valeurs = mt.depuis_formation_v06(con, self.par_id, p.id, p.mention, regroupe=self.l4,
+                                                               famille=getattr(p, "famille", None))
                 # B220 : la chaîne de procédure d'une fiche du lot L4 (pas celle du droit : ses métiers suffisent ici).
                 chaine = self._chaine_l4(p.id) if p.id else None
                 if chaine is not None and chaine.meta["chaine_l4"] != "droit":

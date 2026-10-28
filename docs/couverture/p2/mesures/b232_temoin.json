@@ -1,0 +1,482 @@
+{
+ "couples": 63,
+ "dans_la_sortie_bornee": 41,
+ "atteignables_en_un_appel": 63,
+ "longueurs": {
+  "licence Administration économique et sociale": {
+   "avant": 14293,
+   "apres": 5349
+  },
+  "licence Droit": {
+   "avant": 9722,
+   "apres": 3722
+  },
+  "licence Information et communication": {
+   "avant": 265,
+   "apres": 265
+  },
+  "licence Information-communication": {
+   "avant": 5509,
+   "apres": 3297
+  },
+  "licence Informatique": {
+   "avant": 11750,
+   "apres": 5695
+  },
+  "licence Langues étrangères appliquées": {
+   "avant": 6240,
+   "apres": 3662
+  },
+  "licence Langues, littératures et civilisations étrangères et régionales": {
+   "avant": 272,
+   "apres": 272
+  },
+  "licence Mathématiques": {
+   "avant": 6750,
+   "apres": 4061
+  }
+ },
+ "detail": [
+  {
+   "mention": "licence Administration économique et sociale",
+   "metier": "administrateur/trice territorial/e",
+   "famille": "autres",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Administration économique et sociale",
+   "metier": "agent/e de développement local",
+   "famille": "K",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Administration économique et sociale",
+   "metier": "assistant/e de gestion en PME",
+   "famille": "M",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Administration économique et sociale",
+   "metier": "assistant/e en ressources humaines",
+   "famille": "M",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Administration économique et sociale",
+   "metier": "attaché/e d'administration de l'État",
+   "famille": "autres",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Administration économique et sociale",
+   "metier": "attaché/e territorial/e",
+   "famille": "K",
+   "dans_la_sortie_bornee": false,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Administration économique et sociale",
+   "metier": "chargé/e de clientèle banque",
+   "famille": "C",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Administration économique et sociale",
+   "metier": "consultant/e",
+   "famille": "K",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Administration économique et sociale",
+   "metier": "contrôleur/euse de gestion",
+   "famille": "M",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Administration économique et sociale",
+   "metier": "gestionnaire de patrimoine",
+   "famille": "C",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Administration économique et sociale",
+   "metier": "juriste en droit social",
+   "famille": "K",
+   "dans_la_sortie_bornee": false,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Administration économique et sociale",
+   "metier": "responsable des ressources humaines",
+   "famille": "M",
+   "dans_la_sortie_bornee": false,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Administration économique et sociale",
+   "metier": "responsable du recrutement",
+   "famille": "M",
+   "dans_la_sortie_bornee": false,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Administration économique et sociale",
+   "metier": "urbaniste",
+   "famille": "K",
+   "dans_la_sortie_bornee": false,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Droit",
+   "metier": "attaché/e d'administration de l'État",
+   "famille": "autres",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Droit",
+   "metier": "attaché/e parlementaire",
+   "famille": "K",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Droit",
+   "metier": "attaché/e territorial/e",
+   "famille": "K",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Droit",
+   "metier": "directeur/trice des services pénitentiaires",
+   "famille": "K",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Droit",
+   "metier": "greffier/ère administratif/ve",
+   "famille": "K",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Droit",
+   "metier": "juriste contentieux",
+   "famille": "K",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Droit",
+   "metier": "juriste d'entreprise",
+   "famille": "K",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Droit",
+   "metier": "secrétaire juridique",
+   "famille": "M",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Information-communication",
+   "metier": "chargé/e des relations publiques",
+   "famille": "E",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Informatique",
+   "metier": "chef/fe de projet informatique",
+   "famille": "M",
+   "dans_la_sortie_bornee": false,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Informatique",
+   "metier": "data scientist (experte en mégadonnées)",
+   "famille": "M",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Informatique",
+   "metier": "développeur/euse informatique",
+   "famille": "M",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Informatique",
+   "metier": "ingénieur/e logiciel",
+   "famille": "M",
+   "dans_la_sortie_bornee": false,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Informatique",
+   "metier": "ingénieur/e système",
+   "famille": "M",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Langues étrangères appliquées",
+   "metier": "attaché/e de presse",
+   "famille": "E",
+   "dans_la_sortie_bornee": false,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Langues étrangères appliquées",
+   "metier": "chargé/e d'études en marketing (mercatique)",
+   "famille": "M",
+   "dans_la_sortie_bornee": false,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Langues étrangères appliquées",
+   "metier": "chargé/e de communication interne",
+   "famille": "E",
+   "dans_la_sortie_bornee": false,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Langues étrangères appliquées",
+   "metier": "chargé/e des relations publiques",
+   "famille": "E",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Langues étrangères appliquées",
+   "metier": "chef/fe de produit marketing (mercatique)",
+   "famille": "M",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Langues étrangères appliquées",
+   "metier": "chef/fe des ventes",
+   "famille": "D",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Langues étrangères appliquées",
+   "metier": "commercial/e export",
+   "famille": "D",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Langues étrangères appliquées",
+   "metier": "directeur/trice d'office de tourisme",
+   "famille": "G",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Langues étrangères appliquées",
+   "metier": "guide-conférencier/ière",
+   "famille": "G",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Langues étrangères appliquées",
+   "metier": "journaliste",
+   "famille": "E",
+   "dans_la_sortie_bornee": false,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Langues étrangères appliquées",
+   "metier": "linguiste",
+   "famille": "K",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Langues étrangères appliquées",
+   "metier": "responsable des ressources humaines",
+   "famille": "M",
+   "dans_la_sortie_bornee": false,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Langues étrangères appliquées",
+   "metier": "rédacteur/trice technique",
+   "famille": "H",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Langues étrangères appliquées",
+   "metier": "traducteur/trice-interprète",
+   "famille": "E",
+   "dans_la_sortie_bornee": false,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Mathématiques",
+   "metier": "actuaire",
+   "famille": "C",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Mathématiques",
+   "metier": "analyste de crédit",
+   "famille": "C",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Mathématiques",
+   "metier": "biostatisticien/ne",
+   "famille": "K",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Mathématiques",
+   "metier": "chargé/e d'études économiques",
+   "famille": "M",
+   "dans_la_sortie_bornee": false,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Mathématiques",
+   "metier": "cogniticien/ne",
+   "famille": "autres",
+   "dans_la_sortie_bornee": false,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Mathématiques",
+   "metier": "cryptologue",
+   "famille": "autres",
+   "dans_la_sortie_bornee": false,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Mathématiques",
+   "metier": "data analyst (analyste de données)",
+   "famille": "M",
+   "dans_la_sortie_bornee": false,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Mathématiques",
+   "metier": "data manager (gestionnaire des données)",
+   "famille": "M",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Mathématiques",
+   "metier": "data scientist (experte en mégadonnées)",
+   "famille": "M",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Mathématiques",
+   "metier": "démographe",
+   "famille": "K",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Mathématiques",
+   "metier": "gestionnaire actif/passif",
+   "famille": "C",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Mathématiques",
+   "metier": "ingénieur/e financier/ère",
+   "famille": "autres",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Mathématiques",
+   "metier": "ingénieur/e machine learning (apprentissage automatique)",
+   "famille": "autres",
+   "dans_la_sortie_bornee": false,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Mathématiques",
+   "metier": "ingénieur/e traitement de l'image",
+   "famille": "autres",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Mathématiques",
+   "metier": "médiateur/trice scientifique",
+   "famille": "autres",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Mathématiques",
+   "metier": "professeur/e de maths ou de physique-chimie",
+   "famille": "K",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Mathématiques",
+   "metier": "souscripteur/trice",
+   "famille": "C",
+   "dans_la_sortie_bornee": false,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Mathématiques",
+   "metier": "statisticien/ne",
+   "famille": "M",
+   "dans_la_sortie_bornee": true,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Mathématiques",
+   "metier": "statisticien/ne en géomarketing",
+   "famille": "M",
+   "dans_la_sortie_bornee": false,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Mathématiques",
+   "metier": "statisticien/ne industriel/le",
+   "famille": "M",
+   "dans_la_sortie_bornee": false,
+   "dans_sa_famille": true
+  },
+  {
+   "mention": "licence Mathématiques",
+   "metier": "économètre statisticien/ne",
+   "famille": "M",
+   "dans_la_sortie_bornee": false,
+   "dans_sa_famille": true
+  }
+ ]
+}

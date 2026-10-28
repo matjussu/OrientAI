@@ -124,7 +124,7 @@ def jouer(spec_chemin: str, base: str, sortie: str) -> int:
         out.append({**c, "erreur": err, "fiches_rendues": len(rendus),
                     "du_type_vise": len(rendus & cat[c["vise"]]) if c["vise"] else None,
                     "dit_voies_scientifiques": bool(VOIES_SCIENTIFIQUES.search(t)),
-                    "note_domaine_non_couvert": NOTE_NON_COUVERT in t, "pas_encore_relie": "pas encore relié" in t,
+                    "note_domaine_non_couvert": NOTE_NON_COUVERT in t, "pas_encore_relie": "pas encore relié" in t or "Pas de métiers dans les sources" in t,
                     "texte": t})
     racine = str(Path(mod.__file__).parents[2])
     Path(sortie).write_text(json.dumps(
