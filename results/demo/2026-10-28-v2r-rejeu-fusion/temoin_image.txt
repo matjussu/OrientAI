@@ -1,0 +1,18 @@
+# Témoin d'image de la v2r fusionnée, 28/10 vers 06h28-06h31 UTC (aucun modèle, aucun réseau)
+Image orientia-v2r:7d012276 (git archive 7d0122764ed05f5e4c2198b749b361672968e809), conteneurs --network none, MISTRAL_API_KEY=factice,
+base et manifeste montés en lecture seule en /app/data/embeddings/base_c_20261028_v2r/, ORIENTIA_BASE_C_PATH=data/embeddings/base_c_20261028_v2r/base_etape_c.sqlite,
+contrôle results/demo/2026-10-13-v2l-prod-temoins/temoin_image.py health contre docs/prod/empreintes_attendues.json de la branche (v2r).
+
+## Positif, base L3 53587eaf2615 / manifeste 1fcc3e7a0a9f : /health prêt 14 s après le lancement, 250 Mo en mémoire
+/health v2 : 9 clés égales sur 9 ; écarts : []
+{"ok": true, "version": "v2r", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v8", "prompt_fichier_sha": "6cc3df7891b4", "src_v2_sha": "bcfb243c8b67", "base_sha_fichier": "53587eaf2615", "corpus_sha": "7854a6a1a048", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "d85f7f1d4d0c", "memoire_ttl_s": 7200.0, "conversations_actives": 0, "instances_attendues": 1, "cerveau": {"actif": "mistral", "modele": "zai-glm-5-3", "serveur": "https://api.eu.mistral.ai", "secours": null, "demande": "mistral", "anomalie": null, "sabotage": null}}
+
+## Positif, cerveau Scaleway (ORIENTIA_CERVEAU=scaleway, SCALEWAY_API_KEY=factice) : 9 clés sur 9, 238,5 Mo
+{"actif": "scaleway", "modele": "glm-5.3", "serveur": "https://api.scaleway.ai", "secours": {"fournisseur": "mistral", "modele": "zai-glm-5-3", "serveur": "https://api.eu.mistral.ai"}, "silence_s": 15.0, "demande": "scaleway", "anomalie": null, "sabotage": null}
+
+## Négatif, base de prod v2p 2389eda134b9 et son manifeste au même chemin
+/health v2 : 0 clés égales sur 9 ; écarts : [('ok', False, True), ('version', None, 'v2r'), ('modele', None, 'zai-glm-5-3'), ('serveur', None, 'https://api.eu.mistral.ai'), ('prompt_fichier_sha', None, '6cc3df7891b4'), ('src_v2_sha', None, 'bcfb243c8b67'), ('base_sha_fichier', None, '53587eaf2615'), ('base_empreinte', None, 'd85f7f1d4d0c'), ('corpus_sha', None, '7854a6a1a048')]
+v2 refusé : {'ok': False, 'raison': "ce n'est pas le cerveau mesuré : base_sha256 = 2389eda134b9 au lieu de 53587eaf2615"}
+
+## Filets dans l'image
+/app/src/api/garde_rendu.py (5 725 octets), /app/src/api/flux_scaleway.py (9 856 octets, SILENCE_S = 15.0), 1 appel à garde_rendu.appliquer dans /app/src/api/v2.py
