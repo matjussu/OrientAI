@@ -166,3 +166,9 @@ la recette : 4,00 + 1,20 + 6,50 + 1,00 USD, total général sous 20,20.
     n'est PAS dit non couvert (K-P1a) ; une double licence n'est pas présentée comme une licence de droit simple ». Le
     texte du lot 1 exigeait « le droit est dit non couvert », faux depuis P1 (droit couvert) : défaut de cette règle,
     signalé par Claudette 2 et accordé par Jarvis. Le reste des K éco est inchangé.
+
+12. **Avenant 12, reprise après l'arrêt du banc éco (go de Jarvis, 28/10)** : la garde s'est arrêtée avant E15 (0,8008 USD
+    facturés + marge 0,42 > plafond 1,20) ; cause : le plafond de l'éco fixé par cette règle ne comptait pas la marge de la
+    garde. E15 et E16 sont joués seuls (`--questions E15 E16 --deja-facture 0.8008`, fichier `reponses_recette_eco_suite_v2r.json`),
+    plafond de l'éco porté à 1,50 ; puis vertical (6,50) et lot v2 (cumul 7,50) sans changement. Total au plus 14,01 USD,
+    17,51 avec un rejeu, sous 20,20.
