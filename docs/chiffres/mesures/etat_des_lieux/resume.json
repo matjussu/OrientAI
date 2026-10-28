@@ -1,0 +1,305 @@
+{
+ "corpus": {
+  "fichiers": 40,
+  "tours": 1188,
+  "reecrits": 343,
+  "phrases_retirees": 95,
+  "tours_sans_brouillon": 339,
+  "doublons": 961
+ },
+ "archives_sans_valeurs_verdicts_enregistres": {
+  "fichiers": 65,
+  "tours": 936,
+  "b1_adosses": 4379,
+  "b1_non_adosses": 68,
+  "dernier_non_adosses": 32
+ },
+ "statut_chiffres": {
+  "b1": {
+   "adosses": 11176,
+   "eleve": 5,
+   "non_adosses": 408
+  },
+  "dernier": {
+   "adosses": 11928,
+   "eleve": 5,
+   "non_adosses": 86
+  },
+  "servi": {
+   "adosses": 11834,
+   "eleve": 5,
+   "non_adosses": 1
+  }
+ },
+ "unites": {
+  "b1": {
+   "places": 2875,
+   "pct": 5256,
+   "effectif": 1166,
+   "eur": 1254,
+   "fraction": 1038
+  },
+  "dernier": {
+   "places": 2943,
+   "pct": 5619,
+   "effectif": 1210,
+   "eur": 1277,
+   "fraction": 970
+  }
+ },
+ "tours_avec_non_adosse": {
+  "b1": 218,
+  "dernier": 49,
+  "servi": 1
+ },
+ "temps_reecriture": {
+  "cerveau_secondes_tous_tours": 42331.4,
+  "tours_avec_appels": 1188,
+  "reecriture_sans_non_adosse_b1_tours": 152,
+  "reecriture_sans_non_adosse_b1_secondes": 3144.2,
+  "reecriture_avec_non_adosse_b1_tours": 191,
+  "reecriture_avec_non_adosse_b1_secondes": 3286.0
+ },
+ "familles_non_adosses_b1": {
+  "texte_outil": 123,
+  "arrondi": 80,
+  "total_calcule": 79,
+  "fraction_hors_regle": 70,
+  "inexplique": 46,
+  "annee": 10
+ },
+ "paires_b1": {
+  "juste": 4689,
+  "drapeau_ambigue": 279,
+  "sans_marqueur": 5213,
+  "fausse": 77,
+  "nationale": 468
+ },
+ "paires_dernier_brouillon": {
+  "juste": 4878,
+  "drapeau_ambigue": 282,
+  "sans_marqueur": 5755,
+  "fausse": 71,
+  "fausse_servie": 69,
+  "nationale": 495,
+  "fausse_retiree": 2
+ },
+ "nombres_libres_dernier_brouillon": {
+  "annee": 4340,
+  "autre": 4059,
+  "duree": 1904,
+  "rang": 831,
+  "ects": 385,
+  "niveau_bac_plus": 342,
+  "liste_numerotee": 144,
+  "date": 97,
+  "note_sur_20": 79,
+  "unite_controlee_non_lue": 29
+ },
+ "par_version": {
+  "v2c": {
+   "tours": 73,
+   "b1_chiffres": 886,
+   "b1_non_adosses": 9,
+   "dernier_chiffres": 893,
+   "dernier_non_adosses": 1,
+   "paire_sans_marqueur": 731,
+   "paire_drapeau_ambigue": 0,
+   "servi_chiffres": 884,
+   "servi_non_adosses": 1
+  },
+  "v2e5": {
+   "tours": 32,
+   "b1_chiffres": 418,
+   "b1_non_adosses": 1,
+   "dernier_chiffres": 417,
+   "dernier_non_adosses": 0,
+   "paire_sans_marqueur": 294,
+   "paire_drapeau_ambigue": 0,
+   "servi_chiffres": 417,
+   "servi_non_adosses": 0,
+   "paire_nationale": 1
+  },
+  "v2f": {
+   "tours": 80,
+   "b1_chiffres": 1222,
+   "b1_non_adosses": 4,
+   "dernier_chiffres": 1234,
+   "dernier_non_adosses": 0,
+   "servi_chiffres": 1231,
+   "servi_non_adosses": 0,
+   "paire_juste": 603,
+   "paire_drapeau_ambigue": 63,
+   "paire_sans_marqueur": 335,
+   "paire_fausse": 6,
+   "paire_nationale": 3
+  },
+  "v2i": {
+   "tours": 80,
+   "b1_chiffres": 956,
+   "b1_non_adosses": 16,
+   "dernier_chiffres": 975,
+   "dernier_non_adosses": 6,
+   "paire_sans_marqueur": 399,
+   "paire_drapeau_ambigue": 43,
+   "paire_juste": 355,
+   "servi_chiffres": 961,
+   "servi_non_adosses": 0,
+   "paire_nationale": 56,
+   "paire_fausse": 8
+  },
+  "v2j": {
+   "tours": 120,
+   "b1_chiffres": 661,
+   "b1_non_adosses": 27,
+   "dernier_chiffres": 698,
+   "dernier_non_adosses": 0,
+   "servi_chiffres": 692,
+   "servi_non_adosses": 0,
+   "paire_juste": 349,
+   "paire_drapeau_ambigue": 5,
+   "paire_sans_marqueur": 294,
+   "paire_nationale": 52,
+   "paire_fausse": 2
+  },
+  "v2k": {
+   "tours": 23,
+   "b1_chiffres": 101,
+   "b1_non_adosses": 3,
+   "dernier_chiffres": 103,
+   "dernier_non_adosses": 0,
+   "servi_chiffres": 103,
+   "servi_non_adosses": 0,
+   "paire_juste": 57,
+   "paire_drapeau_ambigue": 6,
+   "paire_sans_marqueur": 38,
+   "paire_nationale": 6
+  },
+  "v2l": {
+   "tours": 148,
+   "b1_chiffres": 1346,
+   "b1_non_adosses": 64,
+   "dernier_chiffres": 1423,
+   "dernier_non_adosses": 3,
+   "servi_chiffres": 1420,
+   "servi_non_adosses": 0,
+   "paire_juste": 633,
+   "paire_drapeau_ambigue": 36,
+   "paire_sans_marqueur": 671,
+   "paire_nationale": 109,
+   "paire_fausse": 7
+  },
+  "v2n": {
+   "tours": 116,
+   "b1_chiffres": 872,
+   "b1_non_adosses": 34,
+   "dernier_chiffres": 926,
+   "dernier_non_adosses": 8,
+   "servi_chiffres": 907,
+   "servi_non_adosses": 0,
+   "paire_sans_marqueur": 419,
+   "paire_drapeau_ambigue": 14,
+   "paire_juste": 437,
+   "paire_nationale": 59,
+   "paire_fausse": 3
+  },
+  "v2o": {
+   "tours": 86,
+   "b1_chiffres": 1046,
+   "b1_non_adosses": 53,
+   "dernier_chiffres": 1059,
+   "dernier_non_adosses": 17,
+   "paire_sans_marqueur": 523,
+   "paire_drapeau_ambigue": 22,
+   "paire_juste": 468,
+   "servi_chiffres": 1023,
+   "servi_non_adosses": 0,
+   "paire_fausse": 11,
+   "paire_nationale": 40
+  },
+  "v2p": {
+   "tours": 224,
+   "b1_chiffres": 2109,
+   "b1_non_adosses": 89,
+   "dernier_chiffres": 2208,
+   "dernier_non_adosses": 18,
+   "servi_chiffres": 2167,
+   "servi_non_adosses": 0,
+   "paire_juste": 991,
+   "paire_drapeau_ambigue": 33,
+   "paire_sans_marqueur": 1067,
+   "paire_nationale": 100,
+   "paire_fausse": 22
+  },
+  "v2q": {
+   "tours": 79,
+   "b1_chiffres": 819,
+   "b1_non_adosses": 52,
+   "dernier_chiffres": 842,
+   "dernier_non_adosses": 25,
+   "paire_sans_marqueur": 393,
+   "paire_drapeau_ambigue": 13,
+   "paire_juste": 389,
+   "servi_chiffres": 808,
+   "servi_non_adosses": 0,
+   "paire_fausse": 7,
+   "paire_nationale": 28
+  },
+  "v2r": {
+   "tours": 127,
+   "b1_chiffres": 1153,
+   "b1_non_adosses": 56,
+   "dernier_chiffres": 1241,
+   "dernier_non_adosses": 8,
+   "servi_chiffres": 1227,
+   "servi_non_adosses": 0,
+   "paire_juste": 596,
+   "paire_drapeau_ambigue": 47,
+   "paire_nationale": 41,
+   "paire_sans_marqueur": 591,
+   "paire_fausse": 5
+  }
+ },
+ "par_fichier": {
+  "results/multiversion/2026-10-01_v2f/palier0/v2f__g5.jsonl": 3,
+  "results/multiversion/2026-10-01_v2f/palier0/v2f__gatef.jsonl": 5,
+  "results/multiversion/2026-10-01_v2f/palier0/v2f__vertical.jsonl": 1,
+  "results/multiversion/2026-10-01_v2f/v2f__g5.jsonl": 41,
+  "results/multiversion/2026-10-01_v2f/v2f__gatef.jsonl": 30,
+  "results/multiversion/2026-10-01_v2f_juge/v2e5__gatef.jsonl": 32,
+  "results/multiversion/2026-10-12_recette_v2i/v2c__vertical.jsonl": 73,
+  "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl": 78,
+  "results/multiversion/2026-10-13_recette_v2j/run_v2j/v2j__lot_v2.jsonl": 41,
+  "results/multiversion/2026-10-13_recette_v2j/run_v2j/v2j__vertical.jsonl": 79,
+  "results/multiversion/2026-10-13_recette_v2j/v2k__lot_v2.jsonl": 6,
+  "results/multiversion/2026-10-13_recette_v2j/v2k__vertical.jsonl": 17,
+  "results/multiversion/2026-10-13_recette_v2l/v2l__lot_v2.jsonl": 41,
+  "results/multiversion/2026-10-13_recette_v2l/v2l__vertical.jsonl": 79,
+  "results/multiversion/2026-10-13_temoins_fiches/v2i__vertical.jsonl": 2,
+  "results/multiversion/2026-10-26_recette_v2n/v2n__lot_v2.jsonl": 41,
+  "results/multiversion/2026-10-26_recette_v2n/v2n__vertical.jsonl": 75,
+  "results/multiversion/2026-10-26_recette_v2o/v2o__vertical.jsonl": 69,
+  "results/multiversion/2026-10-26_recette_v2p/v2p__lot_v2.jsonl": 40,
+  "results/multiversion/2026-10-26_recette_v2p/v2p__vertical.jsonl": 78,
+  "results/multiversion/2026-10-26_rejeu_v2o_l2/v2l__vertical.jsonl": 15,
+  "results/multiversion/2026-10-26_rejeu_v2o_l2/v2o__vertical.jsonl": 17,
+  "results/multiversion/2026-10-26_rejeu_v2p_d8_p1/v2l__vertical.jsonl": 6,
+  "results/multiversion/2026-10-26_rejeu_v2p_d8_p1/v2p__vertical.jsonl": 7,
+  "results/multiversion/2026-10-26_rejeu_v2p_d8_p2/v2l__vertical.jsonl": 7,
+  "results/multiversion/2026-10-26_rejeu_v2p_d8_p2/v2p__vertical.jsonl": 7,
+  "results/multiversion/2026-10-27_banc_v2q/panne_scaleway_2026-10-27/v2p__vertical.jsonl": 4,
+  "results/multiversion/2026-10-27_banc_v2q/panne_scaleway_2026-10-27/v2q__vertical.jsonl": 3,
+  "results/multiversion/2026-10-27_banc_v2q/v2p__vertical.jsonl": 64,
+  "results/multiversion/2026-10-27_banc_v2q/v2q__vertical.jsonl": 64,
+  "results/multiversion/2026-10-27_eclaireur_v2q/v2p__vertical.jsonl": 10,
+  "results/multiversion/2026-10-27_eclaireur_v2q/v2q__vertical.jsonl": 12,
+  "results/multiversion/2026-10-27_sonde_debit_1156/v2p__vertical.jsonl": 3,
+  "results/multiversion/2026-10-27_sonde_debit_1400/v2p__vertical.jsonl": 3,
+  "results/multiversion/2026-10-28_recette_v2r/v2r__lot_v2.jsonl": 40,
+  "results/multiversion/2026-10-28_recette_v2r/v2r__vertical.jsonl": 79,
+  "results/multiversion/2026-10-28_rejeu_v2r_d8_p1/v2p__vertical.jsonl": 4,
+  "results/multiversion/2026-10-28_rejeu_v2r_d8_p1/v2r__vertical.jsonl": 4,
+  "results/multiversion/2026-10-28_rejeu_v2r_d8_p2/v2p__vertical.jsonl": 4,
+  "results/multiversion/2026-10-28_rejeu_v2r_d8_p2/v2r__vertical.jsonl": 4
+ }
+}

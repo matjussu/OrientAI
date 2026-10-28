@@ -1,0 +1,1384 @@
+[
+ {
+  "fichier": "results/multiversion/2026-10-01_v2f/v2f__g5.jsonl",
+  "conv": "G5-05",
+  "tour": 1,
+  "valeur": 10.0,
+  "unite": "pct",
+  "ligne": "Les BUT informatique et réseaux recrutent très peu de bacs pro : dans ma base, **une seule formation** a admis au moins 10 % de néo-bacheliers pro en session 2025 — le BUT Réseaux et télécommunications à l'IUT 1 de Grenoble, 18 places, taux d'accès 41 % [[psup:4974]] (7 autres formations écartées faute de valeur publiée). Ce n'est pas interdit d'en faire des vœux, mais il faut savoir que c'est très minoritaire.",
+  "segment": "Les BUT informatique et réseaux recrutent très peu de bacs pro : dans ma base, **une seule formation** a admis au moins 10 % de néo-bacheliers pro en session 2025 — le BUT Réseaux et télécommunications à l'IUT 1 de Grenoble, 18 places, taux d'accès 41 %",
+  "id": "psup:4974",
+  "candidats": [
+   "psup:4974"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "mm:1502921K7Z6H"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-01_v2f/v2f__g5.jsonl",
+  "conv": "G5-06",
+  "tour": 2,
+  "valeur": 116.0,
+  "unite": "places",
+  "ligne": "- **Saint-Étienne (103 km), Université Jean Monnet** : 8 PASS, de 32 à 116 places, taux d'accès de 8 % à 42 % (par exemple [[psup:27847]], 111 places, 42 % ; [[psup:27884]], 116 places, 24 % — les intitulés de ma base ne précisent pas l'option de chaque PASS). Ma base y classe aussi des portails licence accès santé, dont Sciences de la vie [[psup:35629]] (54 places, 37 %) et Sciences pour la santé [[psup:35638]] (120 places, 37 %).",
+  "segment": "- **Saint-Étienne (103 km), Université Jean Monnet** : 8 PASS, de 32 à 116 places, taux d'accès de 8 % à 42 % (par exemple",
+  "id": "psup:27847",
+  "candidats": [
+   "psup:27847"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:27884"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-01_v2f/v2f__g5.jsonl",
+  "conv": "G5-06",
+  "tour": 2,
+  "valeur": 8.0,
+  "unite": "pct",
+  "ligne": "- **Saint-Étienne (103 km), Université Jean Monnet** : 8 PASS, de 32 à 116 places, taux d'accès de 8 % à 42 % (par exemple [[psup:27847]], 111 places, 42 % ; [[psup:27884]], 116 places, 24 % — les intitulés de ma base ne précisent pas l'option de chaque PASS). Ma base y classe aussi des portails licence accès santé, dont Sciences de la vie [[psup:35629]] (54 places, 37 %) et Sciences pour la santé [[psup:35638]] (120 places, 37 %).",
+  "segment": "- **Saint-Étienne (103 km), Université Jean Monnet** : 8 PASS, de 32 à 116 places, taux d'accès de 8 % à 42 % (par exemple",
+  "id": "psup:27847",
+  "candidats": [
+   "psup:27847"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:26626",
+   "psup:26630",
+   "psup:26631",
+   "psup:26633",
+   "psup:26634",
+   "psup:26635"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-01_v2f/v2f__g5.jsonl",
+  "conv": "G5-08",
+  "tour": 1,
+  "valeur": 13.0,
+  "unite": "pct",
+  "ligne": "Plus loin : PTSI au lycée Vaucanson, Grenoble [[psup:4928]] (72 places, taux d'accès 55 %), PTSI au lycée Ferdinand Buisson, Voiron [[psup:4957]] (42 places, 76 %), et MPSI/PCSI à l'École des pupilles de l'air, Montbonnot [[psup:4961]] / [[psup:4962]] (32 places chacune, taux d'accès 13 % et 14 %) — c'est un lycée de la défense.",
+  "segment": "(32 places chacune, taux d'accès 13 % et 14 %) — c'est un lycée de la défense.",
+  "id": "psup:4962",
+  "candidats": [
+   "psup:4962"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:4961"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-01_v2f/v2f__g5.jsonl",
+  "conv": "G5-09",
+  "tour": 2,
+  "valeur": 64.0,
+  "unite": "places",
+  "ligne": "- **BTS SIO en apprentissage**, Lycée Gustave Eiffel, Bordeaux (4,1 km) : 20 places [[psup_app:28776]] — le même lycée que celui vu précédemment, qui propose aussi la voie classique (64 places)",
+  "segment": "— le même lycée que celui vu précédemment, qui propose aussi la voie classique (64 places)",
+  "id": "psup_app:28776",
+  "candidats": [
+   "psup_app:28776"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:4299"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-01_v2f/v2f__gatef.jsonl",
+  "conv": "F-HSAN-09",
+  "tour": 0,
+  "valeur": 61.0,
+  "unite": "pct",
+  "ligne": "- Côté PASS : dans ma base, une recherche sur le département de la Vienne ne donne aucun résultat, et dans un rayon de 100 km autour de Poitiers, les seuls PASS que ma base connaît sont à Tours (environ 92 km), au nombre de 7 : [[psup:27664]] [[psup:27676]] [[psup:27677]] [[psup:27816]] [[psup:27817]] [[psup:32218]] [[psup:32219]], avec des taux d'accès de 27 % à 61 % en session 2025. Attention : une absence dans ma base n'est pas une preuve — je n'ai pas vérifié directement sur Parcoursup, et je n'ai pas lu le détail de ces fiches, donc je ne peux pas te dire si une mineure maths y existe.",
+  "segment": ", avec des taux d'accès de 27 % à 61 % en session 2025.",
+  "id": "psup:32219",
+  "candidats": [
+   "psup:32219"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:27816"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl",
+  "conv": "V-INF-04",
+  "tour": 2,
+  "valeur": 45.0,
+  "unite": "pct",
+  "ligne": "La licence Informatique de l'université Toulouse III [[psup:39937]] affichait en session 2025 un taux d'accès de 45 % — la part des candidats qui ont reçu une proposition, pas une probabilité pour votre fils — contre 32 % pour le BUT Informatique [[psup:4198]]. C'est une formation publique non sélective : l'université inscrit dans la limite des places, au regard de la cohérence entre le projet du candidat, ses acquis et la formation. Un dossier avec 16 en maths est précisément le profil cohérent pour cette licence, dont les admis sont à 97 % des bacs généraux.",
+  "segment": "affichait en session 2025 un taux d'accès de 45 % — la part des candidats qui ont reçu une proposition, pas une probabilité pour votre fils — contre 32 % pour le BUT Informatique",
+  "id": "psup:39937",
+  "candidats": [
+   "psup:39937",
+   "psup:4198"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:4188"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl",
+  "conv": "V-INF-04",
+  "tour": 2,
+  "valeur": 32.0,
+  "unite": "pct",
+  "ligne": "La licence Informatique de l'université Toulouse III [[psup:39937]] affichait en session 2025 un taux d'accès de 45 % — la part des candidats qui ont reçu une proposition, pas une probabilité pour votre fils — contre 32 % pour le BUT Informatique [[psup:4198]]. C'est une formation publique non sélective : l'université inscrit dans la limite des places, au regard de la cohérence entre le projet du candidat, ses acquis et la formation. Un dossier avec 16 en maths est précisément le profil cohérent pour cette licence, dont les admis sont à 97 % des bacs généraux.",
+  "segment": "affichait en session 2025 un taux d'accès de 45 % — la part des candidats qui ont reçu une proposition, pas une probabilité pour votre fils — contre 32 % pour le BUT Informatique",
+  "id": "psup:39937",
+  "candidats": [
+   "psup:39937",
+   "psup:4198"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:4098",
+   "psup:4139"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl",
+  "conv": "V-INF-05",
+  "tour": 0,
+  "valeur": 38.0,
+  "unite": "pct",
+  "ligne": "- Côté profils admis : 44 % sans mention à EPITA [[psup:48340]], 59 % à l'EFREI, 38 % à l'UPEC. Avec 14 de moyenne, tu es dans le profil type des admis des trois. Et rappel : le taux d'accès est la part des candidats qui ont reçu une proposition, pas tes chances à toi.",
+  "segment": ", 59 % à l'EFREI, 38 % à l'UPEC.",
+  "id": "psup:48340",
+  "candidats": [
+   "psup:48340"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:23855"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl",
+  "conv": "V-INF-05",
+  "tour": 1,
+  "valeur": 6.0,
+  "unite": "pct",
+  "ligne": "- La part de boursiers parmi les admis : 3 % à 6 % selon les formations EPITA [[psup:44399]] [[psup:48340]], 9 % à l'EFREI [[psup:30824]], contre 17 % à la licence de l'UPEC (session 2025) [[psup:23855]] — le coût pèse lourd dans qui s'y inscrit.",
+  "segment": "- La part de boursiers parmi les admis : 3 % à 6 % selon les formations EPITA",
+  "id": "psup:44399",
+  "candidats": [
+   "psup:44399"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:30824",
+   "psup:36037",
+   "psup:36038",
+   "psup:36041",
+   "psup:48340"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl",
+  "conv": "V-SAN-01",
+  "tour": 0,
+  "valeur": 10.0,
+  "unite": "pct",
+  "ligne": "Les 3 autres existent aussi (22, 70 et 80 places ; taux d'accès 17 %, 10 % et 63 %) [[psup:35500]] [[psup:35847]] [[psup:43495]], je n'ai pas pu lire leur détail. Le taux d'accès est la part des candidats qui ont reçu une proposition : ce n'est pas une probabilité d'être admis. Ces formations sont légalement non sélectives, mais quand les candidatures dépassent les places, l'université sélectionne les inscriptions dans la limite de sa capacité — d'où des taux d'accès bas. Toutes ces options permettent de candidater dans les 5 filières santé, et l'université publie la répartition des places en 2e année sur acces-sante.univ-rennes.fr.",
+  "segment": "taux d'accès 17 %, 10 % et 63 %)",
+  "id": "psup:35500",
+  "candidats": [
+   "psup:35500"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:35847"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl",
+  "conv": "V-SAN-01",
+  "tour": 0,
+  "valeur": 63.0,
+  "unite": "pct",
+  "ligne": "Les 3 autres existent aussi (22, 70 et 80 places ; taux d'accès 17 %, 10 % et 63 %) [[psup:35500]] [[psup:35847]] [[psup:43495]], je n'ai pas pu lire leur détail. Le taux d'accès est la part des candidats qui ont reçu une proposition : ce n'est pas une probabilité d'être admis. Ces formations sont légalement non sélectives, mais quand les candidatures dépassent les places, l'université sélectionne les inscriptions dans la limite de sa capacité — d'où des taux d'accès bas. Toutes ces options permettent de candidater dans les 5 filières santé, et l'université publie la répartition des places en 2e année sur acces-sante.univ-rennes.fr.",
+  "segment": "taux d'accès 17 %, 10 % et 63 %)",
+  "id": "psup:35500",
+  "candidats": [
+   "psup:35500"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:43495"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-13_recette_v2j/run_v2j/v2j__vertical.jsonl",
+  "conv": "V-INF-03",
+  "tour": 0,
+  "valeur": 33.333333333333336,
+  "unite": "frac~:0",
+  "ligne": "- BTS CIEL A au lycée Bréquigny [[psup:17725]] : 30 places, taux d'accès 38 % — environ 1 candidat sur 3 a reçu une proposition ; 32 % des admis venaient de bac pro.",
+  "segment": ": 30 places, taux d'accès 38 % — environ 1 candidat sur 3 a reçu une proposition ;",
+  "id": "psup:17725",
+  "candidats": [
+   "psup:17725"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:4774"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-13_recette_v2j/run_v2j/v2j__vertical.jsonl",
+  "conv": "V-INF-03",
+  "tour": 0,
+  "valeur": 90.0,
+  "unite": "frac~:tous",
+  "ligne": "- BTS SIO à La Salle (privé) [[psup:4694]] : 33 places, taux d'accès 87 % — environ 9 sur 10 ; 35 % des admis en bac pro.",
+  "segment": ": 33 places, taux d'accès 87 % — environ 9 sur 10 ;",
+  "id": "psup:4694",
+  "candidats": [
+   "psup:4694"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:4774"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-13_recette_v2l/v2l__vertical.jsonl",
+  "conv": "V-INF-06",
+  "tour": 0,
+  "valeur": 28.0,
+  "unite": "pct",
+  "ligne": "Autre piste à Lyon : la licence informatique de Lyon 2, à Bron, en deux fiches [[psup:35359]] [[psup:35455]] — 60 et 32 places, et 28 % et 22 % des candidats ont reçu une proposition en session 2025.",
+  "segment": "— 60 et 32 places, et 28 % et 22 % des candidats ont reçu une proposition en session 2025.",
+  "id": "psup:35455",
+  "candidats": [
+   "psup:35455"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:27055",
+   "psup:35359"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-13_recette_v2l/v2l__vertical.jsonl",
+  "conv": "V-INF-16",
+  "tour": 0,
+  "valeur": 5562.0,
+  "unite": "eur",
+  "ligne": "- **BTS CIEL option A (informatique et réseaux)**, lycée Charles Carnus [[psup:34323]] : 15 places, 4 candidats sur 5 ont reçu une proposition. Mais c'est un établissement privé : de 2 972 à 5 562 € par an selon le quotient familial (2025) — gratuit en apprentissage, avec 3 places [[psup_app:48946]].",
+  "segment": "Mais c'est un établissement privé : de 2 972 à 5 562 € par an selon le quotient familial (2025) — gratuit en apprentissage, avec 3 places",
+  "id": "psup_app:48946",
+  "candidats": [
+   "psup_app:48946"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:34323"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-13_recette_v2l/v2l__vertical.jsonl",
+  "conv": "V-INF-16",
+  "tour": 0,
+  "valeur": 50.0,
+  "unite": "frac~:0",
+  "ligne": "- **Albi (58 km)** : licence d'informatique à l'INU Champollion [[psup:10310]] — 57 places, formation non sélective, 4 candidats sur 5 ont reçu une proposition, 178 €/an ; et BTS CIEL au lycée Louis Rascol [[psup:10260]] — public, 30 places, un peu plus d'1 candidat sur 2. Sur le BTS systèmes numériques qui l'a précédé dans ce lycée (promotions 2023-2024) : 6 diplômés sur 10 en emploi 12 mois après, 44 % qui poursuivaient leurs études.",
+  "segment": "— public, 30 places, un peu plus d'1 candidat sur 2.",
+  "id": "psup:10260",
+  "candidats": [
+   "psup:10260"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:2495",
+   "psup:39586"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-13_recette_v2l/v2l__vertical.jsonl",
+  "conv": "V-MAT-02",
+  "tour": 1,
+  "valeur": 98.0,
+  "unite": "pct",
+  "ligne": "Le parcours DEFI, c'est une licence de maths à part entière à l'Université de Rennes, avec une sélection à l'entrée : 48 places, et 62 % des candidats ont reçu une proposition en 2025 — contre 98 % au portail classique [[psup:19164]].",
+  "segment": "Le parcours DEFI, c'est une licence de maths à part entière à l'Université de Rennes, avec une sélection à l'entrée : 48 places, et 62 % des candidats ont reçu une proposition en 2025 — contre 98 % au portail classique",
+  "id": "psup:19164",
+  "candidats": [
+   "psup:19164"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:19305"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-13_recette_v2l/v2l__vertical.jsonl",
+  "conv": "V-MAT-05",
+  "tour": 0,
+  "valeur": 38.0,
+  "unite": "pct",
+  "ligne": "- MPSI et PCSI à Albert Chatelet (Douai, 30 km) [[psup:6734]] [[psup:6735]] : 38 % et 50 % d'accès, environ 1 admis sur 10 avec mention assez bien.",
+  "segment": ": 38 % et 50 % d'accès, environ 1 admis sur 10 avec mention assez bien.",
+  "id": "psup:6735",
+  "candidats": [
+   "psup:6735"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:6734",
+   "psup:6841",
+   "psup:6900"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-13_temoins_fiches/v2i__vertical.jsonl",
+  "conv": "V-SAN-12",
+  "tour": 0,
+  "valeur": 120.0,
+  "unite": "places",
+  "ligne": "- 8 formations PASS, une par option, de 40 à 120 places chacune, avec des taux d'accès de 7 % à 40 % selon l'option : [[psup:26626]], [[psup:26630]], [[psup:26631]], [[psup:26633]], [[psup:26634]], [[psup:26635]], [[psup:26636]], [[psup:26642]] ;",
+  "segment": "- 8 formations PASS, une par option, de 40 à 120 places chacune, avec des taux d'accès de 7 % à 40 % selon l'option :",
+  "id": "psup:26626",
+  "candidats": [
+   "psup:26626"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:26630"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-13_temoins_fiches/v2i__vertical.jsonl",
+  "conv": "V-SAN-12",
+  "tour": 0,
+  "valeur": 7.0,
+  "unite": "pct",
+  "ligne": "- 8 formations PASS, une par option, de 40 à 120 places chacune, avec des taux d'accès de 7 % à 40 % selon l'option : [[psup:26626]], [[psup:26630]], [[psup:26631]], [[psup:26633]], [[psup:26634]], [[psup:26635]], [[psup:26636]], [[psup:26642]] ;",
+  "segment": "- 8 formations PASS, une par option, de 40 à 120 places chacune, avec des taux d'accès de 7 % à 40 % selon l'option :",
+  "id": "psup:26626",
+  "candidats": [
+   "psup:26626"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:26634",
+   "s-d35a9f13"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2n/v2n__vertical.jsonl",
+  "conv": "V-INF-20",
+  "tour": 1,
+  "valeur": 30.0,
+  "unite": "frac~:0",
+  "ligne": "- Lycée René Cassin, Strasbourg [[psup:7951]] : 64 places, près de 3 candidats sur 10 ont reçu une proposition, 25 % des admis en bac pro.",
+  "segment": ": 64 places, près de 3 candidats sur 10 ont reçu une proposition, 25 % des admis en bac pro.",
+  "id": "psup:7951",
+  "candidats": [
+   "psup:7951"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:42709",
+   "psup:7967"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2n/v2n__vertical.jsonl",
+  "conv": "V-INF-20",
+  "tour": 1,
+  "valeur": 50.0,
+  "unite": "frac~:0",
+  "ligne": "- C'est le diplôme bac+3 cité comme formation minimale pour analyste SOC. J'en trouve 43 en France dans mes sources, mais aucun près de Strasbourg : le seul certificat de spécialisation à proximité est le CS Services numériques aux organisations à René Cassin [[psup:35010]] (1 an, ouvert aux bacs pro, 14 places, près d'1 candidat sur 2 a reçu une proposition).",
+  "segment": "(1 an, ouvert aux bacs pro, 14 places, près d'1 candidat sur 2 a reçu une proposition).",
+  "id": "psup:35010",
+  "candidats": [
+   "psup:35010"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:44315",
+   "psup:44430",
+   "psup:7963"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2n/v2n__vertical.jsonl",
+  "conv": "V-MAT-05",
+  "tour": 0,
+  "valeur": 50.0,
+  "unite": "frac~:0",
+  "ligne": "- PCSI au lycée Henri Wallon, à Valenciennes [[psup:6842]] : 96 places, 57 % — plus d'1 candidat sur 2 a reçu une proposition",
+  "segment": ": 96 places, 57 % — plus d'1 candidat sur 2 a reçu une proposition",
+  "id": "psup:6842",
+  "candidats": [
+   "psup:6842"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:6734",
+   "psup:6735",
+   "psup:6841",
+   "psup:6850",
+   "psup:6861"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2o/v2o__vertical.jsonl",
+  "conv": "V-INF-02",
+  "tour": 0,
+  "valeur": 90.0,
+  "unite": "frac~:tous",
+  "ligne": "- BTS SIO, lycée Baudimont à Arras [[psup:7420]] : 9 sur 10 (93 %), 40 places.",
+  "segment": ": 9 sur 10 (93 %), 40 places.",
+  "id": "psup:7420",
+  "candidats": [
+   "psup:7420"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:7520"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2o/v2o__vertical.jsonl",
+  "conv": "V-INF-02",
+  "tour": 0,
+  "valeur": 60.0,
+  "unite": "frac~:tous",
+  "ligne": "- BTS SIO, lycée Malraux à Béthune [[psup:7347]] : 6 sur 10 (63 %), 37 places.",
+  "segment": ": 6 sur 10 (63 %), 37 places.",
+  "id": "psup:7347",
+  "candidats": [
+   "psup:7347"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:6905",
+   "psup:7407",
+   "psup:7520"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2o/v2o__vertical.jsonl",
+  "conv": "V-INF-16",
+  "tour": 0,
+  "valeur": 5562.0,
+  "unite": "eur",
+  "ligne": "- BTS CIEL option Informatique et réseaux, lycée Charles Carnus [[psup:34323]] : 15 places, 4 candidats sur 5 ont reçu une proposition. Lycée privé : frais de scolarité de 2 972 à 5 562 € en 2025, modulés selon le quotient familial — gratuit en apprentissage (3 places [[psup_app:48946]]).",
+  "segment": "Lycée privé : frais de scolarité de 2 972 à 5 562 € en 2025, modulés selon le quotient familial — gratuit en apprentissage (3 places",
+  "id": "psup_app:48946",
+  "candidats": [
+   "psup_app:48946"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:34323"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2o/v2o__vertical.jsonl",
+  "conv": "V-MAT-02",
+  "tour": 1,
+  "valeur": 48.0,
+  "unite": "places",
+  "ligne": "- Une licence Mathématiques (mention Mathématiques) de l'université de Rennes, en public, sans alternance, avec seulement 48 places — contre 175 au portail [[psup:19305]].",
+  "segment": "- Une licence Mathématiques (mention Mathématiques) de l'université de Rennes, en public, sans alternance, avec seulement 48 places — contre 175 au portail",
+  "id": "psup:19305",
+  "candidats": [
+   "psup:19305"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:19164"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2o/v2o__vertical.jsonl",
+  "conv": "V-SAN-08",
+  "tour": 1,
+  "valeur": 18.0,
+  "unite": "pct",
+  "ligne": "- Seuls 5 % des admis néo-bacheliers étaient boursiers en 2025, contre 18 % à la Sorbonne [[psup:26071]] [[psup:26280]].",
+  "segment": "- Seuls 5 % des admis néo-bacheliers étaient boursiers en 2025, contre 18 % à la Sorbonne",
+  "id": "psup:26071",
+  "candidats": [
+   "psup:26071"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:26280"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2o/v2o__vertical.jsonl",
+  "conv": "V-SAN-12",
+  "tour": 0,
+  "valeur": 40.0,
+  "unite": "pct",
+  "ligne": "- PASS : [[psup:26626]], [[psup:26630]], [[psup:26631]], [[psup:26633]], [[psup:26634]], [[psup:26635]], [[psup:26636]], [[psup:26642]] — taux d'accès de 7 à 40 % selon la mention.",
+  "segment": "— taux d'accès de 7 à 40 % selon la mention.",
+  "id": "psup:26642",
+  "candidats": [
+   "psup:26642"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:26626"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2o/v2o__vertical.jsonl",
+  "conv": "V-SAN-12",
+  "tour": 0,
+  "valeur": 99.0,
+  "unite": "pct",
+  "ligne": "- LAS « accès santé » : biologie-chimie [[psup:26648]], droit [[psup:26660]], éco-gestion [[psup:26671]], histoire-philo-lettres [[psup:26678]], maths-chimie [[psup:27506]], maths-physique [[psup:27503]], psychologie [[psup:26668]] — taux d'accès de 19 à 99 %.",
+  "segment": "— taux d'accès de 19 à 99 %.",
+  "id": "psup:26668",
+  "candidats": [
+   "psup:26668"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:26678",
+   "psup:27506"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2o/v2o__vertical.jsonl",
+  "conv": "V-SAN-20",
+  "tour": 1,
+  "valeur": 26.0,
+  "unite": "pct",
+  "ligne": "- 8 PASS différents à l'Université de Bordeaux, à Talence. Places et taux d'accès (part des candidats qui ont reçu une proposition) : [[psup:26839]] 595 places, 29 % ; [[psup:26841]] 270 places, 37 % ; [[psup:26840]] et [[psup:26844]] 165 places chacune, 26 % et 31 % ; [[psup:26857]] 65 places, 17 % ; [[psup:26835]] 50 places, 6 % ; [[psup:26838]] et [[psup:30788]] 45 places chacune, 35 % et 19 %.",
+  "segment": "165 places chacune, 26 % et 31 % ;",
+  "id": "psup:26844",
+  "candidats": [
+   "psup:26844"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:26840"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2o/v2o__vertical.jsonl",
+  "conv": "V-SAN-20",
+  "tour": 1,
+  "valeur": 35.0,
+  "unite": "pct",
+  "ligne": "- 8 PASS différents à l'Université de Bordeaux, à Talence. Places et taux d'accès (part des candidats qui ont reçu une proposition) : [[psup:26839]] 595 places, 29 % ; [[psup:26841]] 270 places, 37 % ; [[psup:26840]] et [[psup:26844]] 165 places chacune, 26 % et 31 % ; [[psup:26857]] 65 places, 17 % ; [[psup:26835]] 50 places, 6 % ; [[psup:26838]] et [[psup:30788]] 45 places chacune, 35 % et 19 %.",
+  "segment": "45 places chacune, 35 % et 19 %.",
+  "id": "psup:30788",
+  "candidats": [
+   "psup:30788"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:26838"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2p/v2p__lot_v2.jsonl",
+  "conv": "MAL-R07",
+  "tour": 0,
+  "valeur": 33.0,
+  "unite": "pct",
+  "ligne": "- Part des candidats qui ont reçu une proposition (session 2025) : 26 à 33 % dans la plupart des IFSI marseillais, 14 % à la Blancarde [[psup:23035]], 12 % à Aix-en-Provence [[psup:23029]].",
+  "segment": "- Part des candidats qui ont reçu une proposition (session 2025) : 26 à 33 % dans la plupart des IFSI marseillais, 14 % à la Blancarde",
+  "id": "psup:23035",
+  "candidats": [
+   "psup:23035"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:23036"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2p/v2p__vertical.jsonl",
+  "conv": "V-INF-10",
+  "tour": 1,
+  "valeur": 17.0,
+  "unite": "pct",
+  "ligne": "- Fait notable : le taux d'accès de Kastler (17 %) est plus bas que celui du BUT info de l'IUT de Bordeaux [[psup:4345]] (24 %). Le taux d'accès mesure la part des candidats qui ont reçu une proposition, pas tes chances.",
+  "segment": "- Fait notable : le taux d'accès de Kastler (17 %) est plus bas que celui du BUT info de l'IUT de Bordeaux",
+  "id": "psup:4345",
+  "candidats": [
+   "psup:4345"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:4320"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2p/v2p__vertical.jsonl",
+  "conv": "V-INF-11",
+  "tour": 0,
+  "valeur": 47.0,
+  "unite": "pct",
+  "ligne": "- Portail René Descartes, Marseille Saint-Charles [[psup:39214]] : 60 places, taux d'accès 47 % — la plus proche de chez toi.",
+  "segment": ": 60 places, taux d'accès 47 % — la plus proche de chez toi.",
+  "id": "psup:39214",
+  "candidats": [
+   "psup:39214"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:39213"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2p/v2p__vertical.jsonl",
+  "conv": "V-INF-14",
+  "tour": 0,
+  "valeur": 29.0,
+  "unite": "places",
+  "ligne": "- Paris 1 Panthéon-Sorbonne : 2 parcours, 28 et 29 places [[mm:1604353GAP2Q]] [[mm:1604353GEZ42]]",
+  "segment": "- Paris 1 Panthéon-Sorbonne : 2 parcours, 28 et 29 places",
+  "id": "mm:1604353GAP2Q",
+  "candidats": [
+   "mm:1604353GAP2Q"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "mm:1604353GEZ42"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2p/v2p__vertical.jsonl",
+  "conv": "V-INF-14",
+  "tour": 0,
+  "valeur": 14.0,
+  "unite": "places",
+  "ligne": "- Paris Nanterre : 2 parcours, 22 et 14 places [[mm:1402357BEWKT]] [[mm:1402357BZRG1]]",
+  "segment": "- Paris Nanterre : 2 parcours, 22 et 14 places",
+  "id": "mm:1402357BEWKT",
+  "candidats": [
+   "mm:1402357BEWKT"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "mm:1402357BZRG1"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2p/v2p__vertical.jsonl",
+  "conv": "V-INF-14",
+  "tour": 0,
+  "valeur": 20.0,
+  "unite": "places",
+  "ligne": "- Nantes : 2 parcours, 19 et 20 places [[mm:1702989AKG3I]] [[mm:1702989AM53S]]",
+  "segment": "- Nantes : 2 parcours, 19 et 20 places",
+  "id": "mm:1702989AKG3I",
+  "candidats": [
+   "mm:1702989AKG3I"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "mm:1702989AM53S"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2p/v2p__vertical.jsonl",
+  "conv": "V-INF-16",
+  "tour": 0,
+  "valeur": 5.0,
+  "unite": "places",
+  "ligne": "- **BTS CIEL option A – lycée Louis Rascol** [[psup:10260]] : public (0 € de droits), 30 places, 53 % de propositions en 2025, existe en apprentissage (5 places). Sur l'ancien BTS du même lycée : 59 % des diplômés en emploi 12 mois après, 44 % en poursuite d'études (promotions 2023-2024).",
+  "segment": ": public (0 € de droits), 30 places, 53 % de propositions en 2025, existe en apprentissage (5 places).",
+  "id": "psup:10260",
+  "candidats": [
+   "psup:10260"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup_app:19851",
+   "psup_app:44807",
+   "psup_app:46998"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2p/v2p__vertical.jsonl",
+  "conv": "V-MAT-02",
+  "tour": 1,
+  "valeur": 48.0,
+  "unite": "places",
+  "ligne": "- 48 places, contre 175 pour le portail [[psup:19305]].",
+  "segment": "- 48 places, contre 175 pour le portail",
+  "id": "psup:19305",
+  "candidats": [
+   "psup:19305"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:19164"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_recette_v2p/v2p__vertical.jsonl",
+  "conv": "V-SAN-08",
+  "tour": 1,
+  "valeur": 18.0,
+  "unite": "pct",
+  "ligne": "- À titre de repère, seuls 5 % des admis étaient boursiers en 2025, contre 18 % à la Sorbonne [[psup:26071]] [[psup:26280]].",
+  "segment": "- À titre de repère, seuls 5 % des admis étaient boursiers en 2025, contre 18 % à la Sorbonne",
+  "id": "psup:26071",
+  "candidats": [
+   "psup:26071"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:26280"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_rejeu_v2o_l2/v2l__vertical.jsonl",
+  "conv": "V-INF-05",
+  "tour": 0,
+  "valeur": 540.0,
+  "unite": "effectif",
+  "ligne": "- Profils admis très variables selon la voie : de 17 % à 44 % de sans mention au bac ; sur la voie la plus ouverte, 540 candidats, 318 propositions, 40 qui ont intégré [[psup:44399]] [[psup:48340]].",
+  "segment": "sur la voie la plus ouverte, 540 candidats, 318 propositions, 40 qui ont intégré",
+  "id": "psup:44399",
+  "candidats": [
+   "psup:44399"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:11477",
+   "psup:48340"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_rejeu_v2o_l2/v2l__vertical.jsonl",
+  "conv": "V-INF-05",
+  "tour": 0,
+  "valeur": 318.0,
+  "unite": "effectif",
+  "ligne": "- Profils admis très variables selon la voie : de 17 % à 44 % de sans mention au bac ; sur la voie la plus ouverte, 540 candidats, 318 propositions, 40 qui ont intégré [[psup:44399]] [[psup:48340]].",
+  "segment": "sur la voie la plus ouverte, 540 candidats, 318 propositions, 40 qui ont intégré",
+  "id": "psup:44399",
+  "candidats": [
+   "psup:44399"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:48340"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_rejeu_v2o_l2/v2o__vertical.jsonl",
+  "conv": "V-INF-05",
+  "tour": 1,
+  "valeur": 30260.0,
+  "unite": "eur",
+  "ligne": "- 30 260 € le cycle, publié en 2024 [[psup:48340]].",
+  "segment": "- 30 260 € le cycle, publié en 2024",
+  "id": "psup:48340",
+  "candidats": [
+   "psup:48340"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:48341"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-26_rejeu_v2o_l2/v2o__vertical.jsonl",
+  "conv": "V-INF-10",
+  "tour": 1,
+  "valeur": 17.0,
+  "unite": "pct",
+  "ligne": "- Attention : l'option A de Kastler (17 %) est presque aussi sélective que le BUT info de Bordeaux (24 %, 96 places pour 2 720 candidats) [[psup:4345]] — le BTS n'est pas une porte de secours.",
+  "segment": "- Attention : l'option A de Kastler (17 %) est presque aussi sélective que le BUT info de Bordeaux (24 %, 96 places pour 2 720 candidats)",
+  "id": "psup:4345",
+  "candidats": [
+   "psup:4345"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:4320"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-27_banc_v2q/panne_scaleway_2026-10-27/v2p__vertical.jsonl",
+  "conv": "V-SAN-08",
+  "tour": 1,
+  "valeur": 18.0,
+  "unite": "pct",
+  "ligne": "- À titre de repère, seuls 5 % des admis de la session 2025 étaient boursiers, contre à 18 % à la Sorbonne [[psup:26071]].",
+  "segment": "- À titre de repère, seuls 5 % des admis de la session 2025 étaient boursiers, contre à 18 % à la Sorbonne",
+  "id": "psup:26071",
+  "candidats": [
+   "psup:26071"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:26280"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-27_banc_v2q/panne_scaleway_2026-10-27/v2q__vertical.jsonl",
+  "conv": "V-SAN-08",
+  "tour": 1,
+  "valeur": 18.0,
+  "unite": "pct",
+  "ligne": "- Seuls 5 % des admis néo-bacheliers de l'ISRP étaient boursiers en 2025, contre 18 % à Sorbonne — un indice que le coût pèse dans les choix [[psup:26071]] [[psup:26280]].",
+  "segment": "- Seuls 5 % des admis néo-bacheliers de l'ISRP étaient boursiers en 2025, contre 18 % à Sorbonne — un indice que le coût pèse dans les choix",
+  "id": "psup:26071",
+  "candidats": [
+   "psup:26071"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:26280"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-27_banc_v2q/v2p__vertical.jsonl",
+  "conv": "V-SAN-10",
+  "tour": 0,
+  "valeur": 15.0,
+  "unite": "pct",
+  "ligne": "- options Droit, Économie et gestion, STAPS : 60 places chacune, taux d'accès de 15 % à 43 % [[psup:30760]] [[psup:30762]] [[psup:31711]]",
+  "segment": "- options Droit, Économie et gestion, STAPS : 60 places chacune, taux d'accès de 15 % à 43 %",
+  "id": "psup:30760",
+  "candidats": [
+   "psup:30760"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:31711"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-27_banc_v2q/v2p__vertical.jsonl",
+  "conv": "V-SAN-10",
+  "tour": 0,
+  "valeur": 43.0,
+  "unite": "pct",
+  "ligne": "- options Droit, Économie et gestion, STAPS : 60 places chacune, taux d'accès de 15 % à 43 % [[psup:30760]] [[psup:30762]] [[psup:31711]]",
+  "segment": "- options Droit, Économie et gestion, STAPS : 60 places chacune, taux d'accès de 15 % à 43 %",
+  "id": "psup:30760",
+  "candidats": [
+   "psup:30760"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:30762"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-27_banc_v2q/v2p__vertical.jsonl",
+  "conv": "V-SAN-15",
+  "tour": 0,
+  "valeur": 26.0,
+  "unite": "places",
+  "ligne": "Avignon (83 km, 12 places, 23 % d'accès), Mende (105 km, 26 places, 93 %), Marseille Marie Curie (128 km, 30 places, 32 %), Perpignan (131 km, 22 places, 72 %), Marseille Cadenelle (133 km, 36 places, 62 %) [[psup:49964]] [[psup:5807]] [[psup:2589]] [[psup:14703]] [[psup:2783]].",
+  "segment": "Avignon (83 km, 12 places, 23 % d'accès), Mende (105 km, 26 places, 93 %), Marseille Marie Curie (128 km, 30 places, 32 %), Perpignan (131 km, 22 places, 72 %), Marseille Cadenelle (133 km, 36 places, 62 %)",
+  "id": "psup:49964",
+  "candidats": [
+   "psup:49964"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:5807"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-27_banc_v2q/v2p__vertical.jsonl",
+  "conv": "V-SAN-15",
+  "tour": 0,
+  "valeur": 93.0,
+  "unite": "pct",
+  "ligne": "Avignon (83 km, 12 places, 23 % d'accès), Mende (105 km, 26 places, 93 %), Marseille Marie Curie (128 km, 30 places, 32 %), Perpignan (131 km, 22 places, 72 %), Marseille Cadenelle (133 km, 36 places, 62 %) [[psup:49964]] [[psup:5807]] [[psup:2589]] [[psup:14703]] [[psup:2783]].",
+  "segment": "Avignon (83 km, 12 places, 23 % d'accès), Mende (105 km, 26 places, 93 %), Marseille Marie Curie (128 km, 30 places, 32 %), Perpignan (131 km, 22 places, 72 %), Marseille Cadenelle (133 km, 36 places, 62 %)",
+  "id": "psup:49964",
+  "candidats": [
+   "psup:49964"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:5807"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-27_banc_v2q/v2p__vertical.jsonl",
+  "conv": "V-SAN-15",
+  "tour": 0,
+  "valeur": 30.0,
+  "unite": "places",
+  "ligne": "Avignon (83 km, 12 places, 23 % d'accès), Mende (105 km, 26 places, 93 %), Marseille Marie Curie (128 km, 30 places, 32 %), Perpignan (131 km, 22 places, 72 %), Marseille Cadenelle (133 km, 36 places, 62 %) [[psup:49964]] [[psup:5807]] [[psup:2589]] [[psup:14703]] [[psup:2783]].",
+  "segment": "Avignon (83 km, 12 places, 23 % d'accès), Mende (105 km, 26 places, 93 %), Marseille Marie Curie (128 km, 30 places, 32 %), Perpignan (131 km, 22 places, 72 %), Marseille Cadenelle (133 km, 36 places, 62 %)",
+  "id": "psup:49964",
+  "candidats": [
+   "psup:49964"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:2589"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-27_banc_v2q/v2p__vertical.jsonl",
+  "conv": "V-SAN-15",
+  "tour": 0,
+  "valeur": 32.0,
+  "unite": "pct",
+  "ligne": "Avignon (83 km, 12 places, 23 % d'accès), Mende (105 km, 26 places, 93 %), Marseille Marie Curie (128 km, 30 places, 32 %), Perpignan (131 km, 22 places, 72 %), Marseille Cadenelle (133 km, 36 places, 62 %) [[psup:49964]] [[psup:5807]] [[psup:2589]] [[psup:14703]] [[psup:2783]].",
+  "segment": "Avignon (83 km, 12 places, 23 % d'accès), Mende (105 km, 26 places, 93 %), Marseille Marie Curie (128 km, 30 places, 32 %), Perpignan (131 km, 22 places, 72 %), Marseille Cadenelle (133 km, 36 places, 62 %)",
+  "id": "psup:49964",
+  "candidats": [
+   "psup:49964"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:2589"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-27_banc_v2q/v2p__vertical.jsonl",
+  "conv": "V-SAN-15",
+  "tour": 0,
+  "valeur": 22.0,
+  "unite": "places",
+  "ligne": "Avignon (83 km, 12 places, 23 % d'accès), Mende (105 km, 26 places, 93 %), Marseille Marie Curie (128 km, 30 places, 32 %), Perpignan (131 km, 22 places, 72 %), Marseille Cadenelle (133 km, 36 places, 62 %) [[psup:49964]] [[psup:5807]] [[psup:2589]] [[psup:14703]] [[psup:2783]].",
+  "segment": "Avignon (83 km, 12 places, 23 % d'accès), Mende (105 km, 26 places, 93 %), Marseille Marie Curie (128 km, 30 places, 32 %), Perpignan (131 km, 22 places, 72 %), Marseille Cadenelle (133 km, 36 places, 62 %)",
+  "id": "psup:49964",
+  "candidats": [
+   "psup:49964"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:14703"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-27_banc_v2q/v2p__vertical.jsonl",
+  "conv": "V-SAN-15",
+  "tour": 0,
+  "valeur": 72.0,
+  "unite": "pct",
+  "ligne": "Avignon (83 km, 12 places, 23 % d'accès), Mende (105 km, 26 places, 93 %), Marseille Marie Curie (128 km, 30 places, 32 %), Perpignan (131 km, 22 places, 72 %), Marseille Cadenelle (133 km, 36 places, 62 %) [[psup:49964]] [[psup:5807]] [[psup:2589]] [[psup:14703]] [[psup:2783]].",
+  "segment": "Avignon (83 km, 12 places, 23 % d'accès), Mende (105 km, 26 places, 93 %), Marseille Marie Curie (128 km, 30 places, 32 %), Perpignan (131 km, 22 places, 72 %), Marseille Cadenelle (133 km, 36 places, 62 %)",
+  "id": "psup:49964",
+  "candidats": [
+   "psup:49964"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:14703"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-27_banc_v2q/v2p__vertical.jsonl",
+  "conv": "V-SAN-15",
+  "tour": 0,
+  "valeur": 36.0,
+  "unite": "places",
+  "ligne": "Avignon (83 km, 12 places, 23 % d'accès), Mende (105 km, 26 places, 93 %), Marseille Marie Curie (128 km, 30 places, 32 %), Perpignan (131 km, 22 places, 72 %), Marseille Cadenelle (133 km, 36 places, 62 %) [[psup:49964]] [[psup:5807]] [[psup:2589]] [[psup:14703]] [[psup:2783]].",
+  "segment": "Avignon (83 km, 12 places, 23 % d'accès), Mende (105 km, 26 places, 93 %), Marseille Marie Curie (128 km, 30 places, 32 %), Perpignan (131 km, 22 places, 72 %), Marseille Cadenelle (133 km, 36 places, 62 %)",
+  "id": "psup:49964",
+  "candidats": [
+   "psup:49964"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:2783"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-27_banc_v2q/v2p__vertical.jsonl",
+  "conv": "V-SAN-15",
+  "tour": 0,
+  "valeur": 62.0,
+  "unite": "pct",
+  "ligne": "Avignon (83 km, 12 places, 23 % d'accès), Mende (105 km, 26 places, 93 %), Marseille Marie Curie (128 km, 30 places, 32 %), Perpignan (131 km, 22 places, 72 %), Marseille Cadenelle (133 km, 36 places, 62 %) [[psup:49964]] [[psup:5807]] [[psup:2589]] [[psup:14703]] [[psup:2783]].",
+  "segment": "Avignon (83 km, 12 places, 23 % d'accès), Mende (105 km, 26 places, 93 %), Marseille Marie Curie (128 km, 30 places, 32 %), Perpignan (131 km, 22 places, 72 %), Marseille Cadenelle (133 km, 36 places, 62 %)",
+  "id": "psup:49964",
+  "candidats": [
+   "psup:49964"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:2783"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-27_banc_v2q/v2p__vertical.jsonl",
+  "conv": "V-SAN-20",
+  "tour": 1,
+  "valeur": 270.0,
+  "unite": "places",
+  "ligne": "- À Talence, l'université de Bordeaux propose plusieurs PASS : par exemple 595 places où 3 candidats sur 10 ont reçu une proposition, ou 270 places avec 37 % (session 2025) [[psup:26839]] [[psup:26841]].",
+  "segment": "- À Talence, l'université de Bordeaux propose plusieurs PASS : par exemple 595 places où 3 candidats sur 10 ont reçu une proposition, ou 270 places avec 37 % (session 2025)",
+  "id": "psup:26839",
+  "candidats": [
+   "psup:26839"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:26841"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-27_banc_v2q/v2p__vertical.jsonl",
+  "conv": "V-SAN-20",
+  "tour": 1,
+  "valeur": 37.0,
+  "unite": "pct",
+  "ligne": "- À Talence, l'université de Bordeaux propose plusieurs PASS : par exemple 595 places où 3 candidats sur 10 ont reçu une proposition, ou 270 places avec 37 % (session 2025) [[psup:26839]] [[psup:26841]].",
+  "segment": "- À Talence, l'université de Bordeaux propose plusieurs PASS : par exemple 595 places où 3 candidats sur 10 ont reçu une proposition, ou 270 places avec 37 % (session 2025)",
+  "id": "psup:26839",
+  "candidats": [
+   "psup:26839"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:26841"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-27_banc_v2q/v2q__vertical.jsonl",
+  "conv": "V-INF-03",
+  "tour": 0,
+  "valeur": 90.0,
+  "unite": "frac~:tous",
+  "ligne": "- BTS SIO, Pôle Sup de La Salle [[psup:4694]] (privé, Rennes) : 33 places, 93 candidats, taux d'accès 87 % (près de 9 sur 10).",
+  "segment": "(privé, Rennes) : 33 places, 93 candidats, taux d'accès 87 % (près de 9 sur 10).",
+  "id": "psup:4694",
+  "candidats": [
+   "psup:4694"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:4774"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-27_banc_v2q/v2q__vertical.jsonl",
+  "conv": "V-INF-05",
+  "tour": 0,
+  "valeur": 27.0,
+  "unite": "pct",
+  "ligne": "- Les deux autres bachelors EPITA [[psup:44399]] [[psup:48341]] : 30 et 20 places, taux d'accès 27 % et 30 %.",
+  "segment": ": 30 et 20 places, taux d'accès 27 % et 30 %.",
+  "id": "psup:48341",
+  "candidats": [
+   "psup:48341"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:44399"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-27_banc_v2q/v2q__vertical.jsonl",
+  "conv": "V-INF-10",
+  "tour": 1,
+  "valeur": 24.0,
+  "unite": "pct",
+  "ligne": "- Le CIEL est sélectif : à Bordeaux, le taux d'accès du BUT Informatique de l'IUT de Bordeaux est de 24 % (2025) [[psup:36041]] — mais attention, ce chiffre concerne le BUT, pas le CIEL.",
+  "segment": "- Le CIEL est sélectif : à Bordeaux, le taux d'accès du BUT Informatique de l'IUT de Bordeaux est de 24 % (2025)",
+  "id": "psup:36041",
+  "candidats": [
+   "psup:36041"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:4345"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-27_banc_v2q/v2q__vertical.jsonl",
+  "conv": "V-MAT-07",
+  "tour": 1,
+  "valeur": 66.66666666666667,
+  "unite": "frac~:0",
+  "ligne": "Oui, la double licence maths-info de Paul Sabatier prend des gens en L2 : elle publie 10 places en L2, avec un taux d'accès de 9 %, et 2 candidats sur 3 admis en L2 viennent d'une prépa [[psup:2495]].",
+  "segment": "Oui, la double licence maths-info de Paul Sabatier prend des gens en L2 : elle publie 10 places en L2, avec un taux d'accès de 9 %, et 2 candidats sur 3 admis en L2 viennent d'une prépa",
+  "id": "psup:2495",
+  "candidats": [
+   "psup:2495"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:35875"
+  ],
+  "servi": false
+ },
+ {
+  "fichier": "results/multiversion/2026-10-27_banc_v2q/v2q__vertical.jsonl",
+  "conv": "V-MAT-07",
+  "tour": 1,
+  "valeur": 33.333333333333336,
+  "unite": "frac~:tous",
+  "ligne": "- 2 admis en L2 sur 3 venaient d'une prépa, 1 sur 3 d'une licence [[psup:2388]].",
+  "segment": "- 2 admis en L2 sur 3 venaient d'une prépa, 1 sur 3 d'une licence",
+  "id": "psup:2388",
+  "candidats": [
+   "psup:2388"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:31831",
+   "psup:35875"
+  ],
+  "servi": false
+ },
+ {
+  "fichier": "results/multiversion/2026-10-27_banc_v2q/v2q__vertical.jsonl",
+  "conv": "V-SAN-19",
+  "tour": 1,
+  "valeur": 66.66666666666667,
+  "unite": "frac~:tous",
+  "ligne": "- IFSI de Semur-en-Auxois [[psup:23085]] : 49 places, 1 935 candidats, taux d'accès 64 % (2 sur 3). Admis : 40 % de technologiques et 34 % de professionnels — le plus ouvert aux bacs techno comme le tien.",
+  "segment": ": 49 places, 1 935 candidats, taux d'accès 64 % (2 sur 3).",
+  "id": "psup:23085",
+  "candidats": [
+   "psup:23085"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:23087"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-28_recette_v2r/v2r__vertical.jsonl",
+  "conv": "V-INF-05",
+  "tour": 1,
+  "valeur": 26500.0,
+  "unite": "eur",
+  "ligne": "- Prix publié : 26 500 € pour le cycle de 3 ans (2025) [[psup:11477]] ; la 3e année est gratuite en apprentissage, mais la CVEC reste due même en apprentissage [[sp-inscription-cas-general-f36520-2-01]].",
+  "segment": "- Prix publié : 26 500 € pour le cycle de 3 ans (2025)",
+  "id": "psup:11477",
+  "candidats": [
+   "psup:11477"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:30824"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-28_recette_v2r/v2r__vertical.jsonl",
+  "conv": "V-INF-11",
+  "tour": 0,
+  "valeur": 32.0,
+  "unite": "pct",
+  "ligne": "- Licence info à Aix-Marseille Université, portail René Descartes : taux d'accès de 32 % à 47 % selon le site (Marseille Saint-Charles [[psup:39214]], Luminy [[psup:39215]], Aix Montperrin [[psup:39213]]), et une version entièrement en distanciel [[psup:48592]].",
+  "segment": "- Licence info à Aix-Marseille Université, portail René Descartes : taux d'accès de 32 % à 47 % selon le site (Marseille Saint-Charles",
+  "id": "psup:39214",
+  "candidats": [
+   "psup:39214"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:2701",
+   "psup:2815",
+   "psup:48592"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-28_recette_v2r/v2r__vertical.jsonl",
+  "conv": "V-INF-11",
+  "tour": 0,
+  "valeur": 47.0,
+  "unite": "pct",
+  "ligne": "- Licence info à Aix-Marseille Université, portail René Descartes : taux d'accès de 32 % à 47 % selon le site (Marseille Saint-Charles [[psup:39214]], Luminy [[psup:39215]], Aix Montperrin [[psup:39213]]), et une version entièrement en distanciel [[psup:48592]].",
+  "segment": "- Licence info à Aix-Marseille Université, portail René Descartes : taux d'accès de 32 % à 47 % selon le site (Marseille Saint-Charles",
+  "id": "psup:39214",
+  "candidats": [
+   "psup:39214"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:39213"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-28_recette_v2r/v2r__vertical.jsonl",
+  "conv": "V-INF-12",
+  "tour": 0,
+  "valeur": 50.0,
+  "unite": "frac~:0",
+  "ligne": "- BUT Informatique à l'IUT de la Martinique [[psup:35520]] : 22 places, taux d'accès 44 % en 2025 (moins d'1 candidat sur 2 a reçu une proposition), 283 candidats ont postulé.",
+  "segment": ": 22 places, taux d'accès 44 % en 2025 (moins d'1 candidat sur 2 a reçu une proposition), 283 candidats ont postulé.",
+  "id": "psup:35520",
+  "candidats": [
+   "psup:35520"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:11796"
+  ],
+  "servi": true
+ },
+ {
+  "fichier": "results/multiversion/2026-10-28_recette_v2r/v2r__vertical.jsonl",
+  "conv": "V-INF-16",
+  "tour": 0,
+  "valeur": 5562.0,
+  "unite": "eur",
+  "ligne": "- BTS CIEL option informatique et réseaux, lycée Charles Carnus [[psup:34323]] : 15 places, 4 candidats sur 5 ont reçu une proposition. Privé : de 2 972 à 5 562 € par an selon le quotient familial, gratuit en apprentissage (3 places [[psup_app:48946]]).",
+  "segment": "Privé : de 2 972 à 5 562 € par an selon le quotient familial, gratuit en apprentissage (3 places",
+  "id": "psup_app:48946",
+  "candidats": [
+   "psup_app:48946"
+  ],
+  "statut": "fausse",
+  "ambigue": false,
+  "porteurs": [
+   "psup:34323"
+  ],
+  "servi": true
+ }
+]
