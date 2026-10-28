@@ -16,6 +16,28 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 28/10/2026, ~12h15 Paris : train P2 (v2s) en cours, ordre 2026-10-28-0840, attente de la relecture P2 (13736)
+
+**Suite : recopier la réponse de Matteo à `docs/couverture/p2/RELECTURE-p2.md` (13736, relayée par Jarvis avec ses choix
+pour les 28 « à trancher » de B263), puis construction FINALE (tour à demander à Jarvis), puis prérequis gratuits du
+plan de recette (`docs/couverture/p2/PLAN-recette-p2.md`, section 1). 0 USD dépensé.**
+
+- Branche `feat/couverture-l4-specifiques` (#297, brouillon, base main), worktree `~/projets/OrientIA-wt-couv`, tête
+  068f09a0, CI verte. Fusion de main (a0726e11) faite en 78426391 (fusion, pas de rebase, annoncée et validée).
+- Version P2 déclarée « v2s » dans `src/api/v2.py` (arbitrage de Jarvis : Claudette 1 porte la déclaration ; le
+  vérificateur des chiffres de Claudette 2 y entre si son éclaireur passe, intégration orchestrée par Jarvis).
+  Empreintes PROVISOIRES par `docs/couverture/p2/relever_empreintes.py` (base L4 du worktree).
+- Faits : B221 (types L4 filtrables, B264 motif T25 réparé), B240 (campus à l'étranger), B241 (bornes de l'ensemble,
+  format transmis à Claudette 2), B220 (chaînes, `src/v2/chaines_l4.py`), B227, B242 (données), B244, B245, B260,
+  B262 (table validée par Jarvis), B212 et B229 fermés, B219 et B236 fermés pour P2. Relectures 13693 et 13712
+  recopiées (`docs/couverture/l4/recopier_relecture_13712.py`, `data/reference/debouches/regles_relues.csv`).
+- Proposés, en relecture P2 : B263 (459 dehors, mécanisme « domaine non précisé »), B225 (71 lignes dans
+  `correspondance_for_lot4.csv`, statut propose), B217 (164 liens), B201 (voie CRPE en propose), B235 (phrase).
+- Décision attendue de Jarvis : B232 (sortie `metiers` de licence à 6 750 caractères sur L4 et P2).
+- Bases (scratchpad de la session ad9c7417, hors git) : copie de la base L4 (`base_l4/`, a664df8297eb) et base P2 passe
+  2 acceptée (`p2b2/`, a40046bc5f9c, canonique c99d753e2c83) ; le worktree sert toujours la base L4.
+- Plages BACKLOG : B260-B279 pour ce train (B247-B259 et B280-B299 : Claudette 2).
+
 ## 28/10/2026, ~08h30 Paris : P1 EN PROD (v2r, Claudette 2), pile L1 à L3 dans main, #297 (L4) re-ciblée sur main, PAUSE
 
 **Suite : PAUSE demandée par Matteo après P1, aucun ordre ouvert. Le train P2 sera dispatché par Jarvis. #297 est en
