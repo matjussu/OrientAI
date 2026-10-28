@@ -163,6 +163,8 @@ class References:
     liens_releves: list[dict] = field(default_factory=list)
     derive: list[dict] = field(default_factory=list)
     acquittements: list[dict] = field(default_factory=list)
+    # Train P2 : règles d'inférence validées par une relecture (regle_id -> ligne : statut, relu_par, relu_le, note).
+    regles_relues: dict[str, dict] = field(default_factory=dict)
 
     @classmethod
     def charger(cls, dossier: Path = REFERENCES) -> "References":
@@ -176,6 +178,13 @@ class References:
         r.liens_releves = lire_csv(dossier / "liens_releves.csv")
         r.derive = lire_csv(dossier / "derive_reference.csv") if (dossier / "derive_reference.csv").exists() else []
         r.acquittements = lire_csv(dossier / "acquittements.csv")
+        # Absente (copie de références d'un test) : aucune règle relue, les liens restent proposés (le sens prudent).
+        for x in (lire_csv(dossier / "regles_relues.csv") if (dossier / "regles_relues.csv").exists() else []):
+            if x["regle_id"] in r.regles_relues or x["regle_id"] not in r.regles:
+                raise ValueError(f"regles_relues.csv : règle {x['regle_id']!r} en double ou absente de regles.csv")
+            if x["statut"] not in ("propose", "valide") or (x["statut"] == "valide" and not (x["relu_par"] and x["relu_le"])):
+                raise ValueError(f"regles_relues.csv : {x['regle_id']} au statut {x['statut']!r} ou validée sans relecteur")
+            r.regles_relues[x["regle_id"]] = x
         return r
 
     def fichiers(self) -> list[Path]:
@@ -266,10 +275,10 @@ class Graphe:
         self._une_fois(self.fait, base["fait_id"], base, "fait")
 
     def ajouter_lien(self, de: str, vers: str, regle: str, version: str, *, ordre=None, preuve=None,
-                     nature: str = "releve_de", statut: str = "exact_code") -> None:
+                     nature: str = "releve_de", statut: str = "exact_code", relu_par=None, relu_le=None) -> None:
         self._une_fois(self.lien, (de, vers, nature), {
             "de": de, "vers": vers, "nature": nature, "statut": statut, "regle_id": regle,
-            "regle_version": version, "relu_par": None, "relu_le": None, "preuve": preuve, "motif": None,
+            "regle_version": version, "relu_par": relu_par, "relu_le": relu_le, "preuve": preuve, "motif": None,
             "ordre": ordre, "raison_affichee": None, "role": None, "source_id": None}, "lien")
 
 
@@ -422,9 +431,12 @@ class ConstructeurGraphe:
                 raise ValueError(f"{fid} : dispositif {ligne['dispositif']!r} inconnu")
             self._faits_ligne(noeud, ligne, communs, effectifs)
             # Lot L4 : le diplôme unique d'une école d'ingénieurs est une inférence (un seul diplôme d'ingénieur InserSup à
-            # l'établissement) : proposée, montrée après la relecture de la règle (T-INGENIEUR-UNIQUE la vérifie).
+            # l'établissement) : proposée, montrée après la relecture de la règle (T-INGENIEUR-UNIQUE la vérifie). Train P2 :
+            # statut et relecteur lus dans regles_relues.csv (validée par Matteo, 13693 c).
+            relue = self.refs.regles_relues.get(regle, {}) if regle == RATTACHEMENT_INGENIEUR else {}
             self.g.ajouter_lien(fid, noeud, regle, self.version(regle), ordre=ligne["rang"], preuve=communs["origine"],
-                                statut="propose" if regle == RATTACHEMENT_INGENIEUR else "exact_code")
+                                statut=(relue.get("statut") or "propose") if regle == RATTACHEMENT_INGENIEUR else "exact_code",
+                                relu_par=relue.get("relu_par") or None, relu_le=relue.get("relu_le") or None)
 
     # santé : taux nationaux, concept, capacités
     def sante(self) -> list[dict]:

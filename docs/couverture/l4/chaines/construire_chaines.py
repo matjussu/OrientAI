@@ -1,6 +1,7 @@
 """Chaînes de procédure du lot L4 (ordre 2026-10-27-1555) : droit, travail social, écoles d'art, IEP. Données nationales,
-écrites dans `docs/couverture/l4/chaines/*.json` (consigne du lot : rien dans `src/v2` ; elles y passent avec la version
-P1, B220), au format de `src/v2/sante_chaine.json` (sources, règles citées).
+écrites d'abord dans `docs/couverture/l4/chaines/` (consigne du lot L4 : rien dans `src/v2`), posées dans `src/v2` par le
+train P2 (B220, ordre 2026-10-28-0840 ; lues par `src/v2/chaines_l4.py`), au format de `src/v2/sante_chaine.json`
+(sources, règles citées).
 
 Comme `src/collect/sante_chaine.py` : chaque brut est vérifié par son sha256 avant lecture (`BRUTS`) ; chaque citation est
 extraite de son texte entre un début et une fin écrits ici, et la construction échoue si le passage n'y est pas. Rien
@@ -19,6 +20,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parents[4]
 RAW = RACINE / "data/raw/couverture_l4"
 ICI = Path(__file__).resolve().parent
+SORTIE = RACINE / "src/v2"        # B220 (train P2) : à plat dans src/v2, sous src_v2_sha
 RELEVE = "2026-10-27"
 
 BRUTS = {
@@ -166,7 +168,7 @@ def chaines() -> dict[str, dict]:
 
 def main() -> int:
     for nom, c in chaines().items():
-        (ICI / f"{nom}_chaine.json").write_text(json.dumps(c, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        (SORTIE / f"{nom}_chaine.json").write_text(json.dumps(c, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(nom, len(c["regles"]), "règles,", len(c["sources"]), "sources")
     return 0
 

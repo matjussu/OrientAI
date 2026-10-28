@@ -142,4 +142,17 @@ Recopiée le 28/10 (ordre 2026-10-28-0840), texte de Jarvis dans le session-resu
 - **b) Insertion des 164 doubles de L3** (section 7, quatrième constat) : gardés cachés (B217) ; à débloquer en P2 lien par lien (`liens_releves.csv`), jamais en bloc.
 - **c) Règle du diplôme d'ingénieur unique** (section 5, 140 fiches, T-INGENIEUR-UNIQUE) : validée. Recopie dans la construction : statut `valide` et relecteur « Matteo (13693) » sur les liens de la règle `diplome_unique_ecole_ingenieur`, à la base de P2 (B224).
 
-Sections 1, 2, 3, 4, 6 et 6 bis : la réponse relayée ne les nomme pas. Question posée à Jarvis le 28/10 ; tant qu'elle n'a pas de réponse, leurs lignes restent proposées.
+Sections 1, 2, 3, 4, 6 et 6 bis : la réponse relayée ne les nomme pas (Jarvis : son point 13690 n'avait présenté que a, b et c) ; posées à Matteo le 28/10, réponse ci-dessous.
+
+## Réponse de Matteo (13712, 28/10/2026, 08h54, « Ok 1-6 », sur les recos de Jarvis 13711), relayée par Jarvis
+
+Recopiée le 28/10 dans les tables par `recopier_relecture_13712.py` (état d'avant vérifié ligne par ligne) :
+
+1. **Types rangés d'un bloc** (1 018) : validés tels quels (DN MADE, DNA, écoles d'art en Arts, design et image ; écoles d'ingénieurs en Sciences de l'ingénieur ; IEP en Droit). `specifiques_nsf.csv`, 5 lignes.
+2. **Spécialités RNCP** : les 117 « valider » validées. Les 20 « à trancher » : les 19 du groupe 335 en Sport (ligne d'affichage `nsf;grp;335` validée), SAUF « BPJEPS Spécialité Animateur - Mention Animation socio-éducative ou culturelle » (1 fiche) en Sciences humaines (poste décidé : groupe 332, affiché en Sciences humaines) ; « Titre Professionnel - Formateur Professionnel d'Adultes (Bac + 2) » (2 fiches) en Enseignement et éducation (ligne `nsf;grp;333`). Mesure du 28/10 sur la base L4 : les groupes 335 et 333 ne rangent que les fiches de ces lignes (264 et 2).
+3. **Les 459 dehors ne restent pas dehors** (couverture totale) : un rangement proposé pour chacune pendant P2, relecture groupée soumise à Matteo par Jarvis ; les FCIL sans domaine sûr entrent avec « domaine non précisé », jamais un domaine deviné. BACKLOG B263.
+4. **Spécialité des écoles d'ingénieurs** (550) : validée (un diplôme : affiché ; plusieurs : tous listés sans choix ; aucun : dit). Entre avec les suites des formations spécifiques (B225).
+6. **Les 13 fiches « autre »** : retypées dans la version P2 (v2s), rangement inchangé (`base_etape_c.fiche_postbac`, `graphe_domaines._par_type`).
+6 bis. **psup:19206 et psup:28459** : deux principaux (Sciences et technologies + Musicologie), sans le principal supplémentaire maths (`doubles_licences.csv`).
+
+La section 5 (règle du diplôme d'ingénieur unique) est validée par 13693 c, ci-dessus : `data/reference/debouches/regles_relues.csv`.

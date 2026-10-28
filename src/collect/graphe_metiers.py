@@ -73,7 +73,8 @@ ETAPES = {"concours": "etape:capes_externe:mathematiques",
           "m2e": "etape:m2e:professeur_second_degre",
           "doctorat": "etape:doctorat:mathematiques",
           "concours_nsi": "etape:capes_externe:numerique_sciences_informatiques",
-          "m2e_nsi": "etape:m2e:professeur_second_degre:numerique_sciences_informatiques"}
+          "m2e_nsi": "etape:m2e:professeur_second_degre:numerique_sciences_informatiques",
+          "crpe": "etape:crpe_externe"}
 NOEUDS_ETAPES = {
     ETAPES["concours"]: ("concours", "Concours externe du CAPES, section mathématiques", None),
     ETAPES["m2e"]: ("master", "Master M2E, mention Professeur du second degré", "master"),
@@ -83,7 +84,13 @@ NOEUDS_ETAPES = {
     # `_bloc_etapes` ne suit que le premier prédécesseur d'une étape (src/v2/metiers.py, `cur[0]`).
     ETAPES["concours_nsi"]: ("concours", "Concours externe du CAPES, section numérique et sciences informatiques", None),
     ETAPES["m2e_nsi"]: ("master", "Master M2E, mention Professeur du second degré", "master"),
+    # B201 (train P2, ordre 2026-10-28-0840) : la voie du professorat des écoles (devenirenseignant.gouv.fr, relevé du
+    # 28/10), proposée à la relecture de Matteo.
+    ETAPES["crpe"]: ("concours", "Concours externe de recrutement de professeurs des écoles (CRPE)", None),
 }
+# B201 : masters reliés au CRPE (« *masters_meef_1er_degre ») : les mentions MEEF 1er degré de l'affichage Enseignement
+# et éducation. Mesure du 28/10 sur la base L4 : une mention, 169 masters.
+MENTION_MEEF_1 = "MEEF 1ER DEGRE"
 # B15 : licences reliées au CAPES NSI (« *licences_informatique ») : celles des affichages maths et info dont la mention
 # porte un mot qui commence par INFORMATI. Mesure du 08/10 sur la base de prod fd46fb1a0ff4 : 6 mentions (Informatique,
 # Informatique Mathématiques, Informatique Sciences de la vie, Droit Informatique, MIASHS, Mathématiques Physique
@@ -460,7 +467,8 @@ class Metiers:
                     self.comptes["liens_rncp_vise"] += 1
 
     def etapes(self, mentions: dict[str, tuple[str, str]],
-               informatique: dict[str, tuple[str, str]] | None = None) -> None:
+               informatique: dict[str, tuple[str, str]] | None = None,
+               enseignement: dict[str, tuple[str, str]] | None = None) -> None:
         for noeud, (nature, libelle, type_formation) in NOEUDS_ETAPES.items():
             if noeud not in self.g.noeud:
                 self.g.ajouter_noeud(noeud, "etape", libelle, "etape_generique", type_formation=type_formation,
@@ -468,12 +476,17 @@ class Metiers:
         licences = sorted(k for k, (niv, _) in mentions.items() if niv == "licence")
         masters = sorted(k for k, (niv, _) in mentions.items() if niv == "master")
         licences_info = licences_informatique(informatique or {})
-        ensembles = {"*licences_fil": licences, "*masters_fil": masters, "*licences_informatique": licences_info}
+        meef_1 = sorted(k for k, (niv, men) in (enseignement or {}).items() if niv == "master" and MENTION_MEEF_1 in men)
+        ensembles = {"*licences_fil": licences, "*masters_fil": masters, "*licences_informatique": licences_info,
+                     "*masters_meef_1er_degre": meef_1}
         for e in self.refs.etapes:
             st = {"statut": e["statut"], "relu_par": e["relu_par"] or None, "relu_le": e["relu_le"] or None}
             preuve = f"{e['page']} : « {e['extrait']} »"
             if e["objet"] == "lien":
                 des = ensembles.get(e["de"], [e["de"]])
+                if not des:
+                    # B201 : un ensemble vide ferait passer la ligne sans aucun lien (preuve sur zéro).
+                    raise ValueError(f"etapes_relevees.csv {e['ligne_id']} : ensemble {e['de']!r} vide")
                 vers = e["vers"]
                 nature = "accessible_avec" if vers.startswith("met:") else "poursuite_possible"
                 if nature == "accessible_avec":
@@ -583,7 +596,8 @@ class Metiers:
         # doctorat en mathématiques, et les licences Droit ou Lettres le CAPES de mathématiques.
         # B15 : le CAPES NSI part des licences des affichages maths et info dont la mention porte « informatique ».
         from src.collect.graphe_fil_maths import CLE_AFFICHAGE
-        self.etapes(self.mentions((CLE_AFFICHAGE,)), self.mentions((CLE_AFFICHAGE, CLE_INFO)))
+        self.etapes(self.mentions((CLE_AFFICHAGE,)), self.mentions((CLE_AFFICHAGE, CLE_INFO)),
+                    self.mentions(("dom:aff:enseignement",)))
         sante = self.sante()
         self.comptes["sante_diplomes"] = len(sante)
         self.mention_vers_metiers(sante)

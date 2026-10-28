@@ -254,8 +254,14 @@ class Rangement:
     def _par_type(self, f: dict) -> dict | None:
         texte = " | ".join(x for x in (f.get("intitule"), f.get("filiere"), f.get("specialite"),
                                        self.details.get(f["id"])) if x)
+        # Relecture L4, section 6 (Matteo 13712) : une fiche d'un autre lot retypée vers un type du lot L4 (hors entrée
+        # SPEC:) garde la règle validée de son type d'avant, « autre » ; son rangement ne change pas. Import local :
+        # base_etape_c importe ce module.
+        from src.collect.base_etape_c import TYPES_L4
+        types = (f["type"], "autre") if f["type"] in TYPES_L4 and not (f.get("domaine_regle") or "").startswith("SPEC:") \
+            else (f["type"],)
         for r in self.refs.par_type:
-            if r["type"] == f["type"] and r["domaine_regle"] in ("*", f.get("domaine_regle")) \
+            if r["type"] in types and r["domaine_regle"] in ("*", f.get("domaine_regle")) \
                     and re.search(r["motif"], texte, re.I):
                 return r
         return None
@@ -439,10 +445,17 @@ class Rangement:
             if nat == "affiche_comme":
                 aff[de].add(vers)
         self.aff = {k: frozenset(v) for k, v in aff.items()}
+        self.sans_supplementaire: list[str] = []
         for f in self.formations:
             ps = self.principaux(f)
             marque = "double_diplome" if len(ps) == 2 else None
             sup = self.refs.principal_supplementaire.get(f.get("filiere") or "")
+            if sup and marque and (self.refs.doubles.get(f["id"]) or {}).get("statut") == "valide":
+                # Relecture L4, section 6 bis (Matteo 13712) : une double relue garde ses deux principaux, sans le principal
+                # supplémentaire de sa filière (licence Sciences et technologies : maths). Une double non relue arrête
+                # toujours la construction (ci-dessous).
+                self.sans_supplementaire.append(f["id"])
+                sup = None
             if sup:
                 # Lot 4 (Matteo 11815, 11817) : second principal par filière exacte, après le principal du diplôme.
                 if marque:

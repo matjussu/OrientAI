@@ -572,12 +572,10 @@ class Constructeur:
         id_ = f"{espace}:{cod}"
         regle = regle_de_type(self.types, f.get("fili_code"), f.get("type_formation"), f.get("nom"))
         if regle.type in TYPES_L4 and not (f.get("domaine_regle") or "").startswith("SPEC:"):
-            # Lot L4 : une fiche entrée par un autre lot garde son type d'avant (13 fiches de la base de la passe 0, mesure
-            # du 27/10 : FCIL de secrétariat médical, DEUST, DN MADE...). Leurs rangements sont des règles validées pour le
-            # type « autre » (regles_par_type.csv) ; leur retypage est une question de la relecture, pas un effet du lot.
-            self.l.compte(f"types_l4_non_appliques:{regle.type}")
-            regle = regle_de_type([r for r in self.types if r.type not in TYPES_L4], f.get("fili_code"),
-                                  f.get("type_formation"), f.get("nom"))
+            # Lot L4 : une fiche entrée par un autre lot (FCIL de secrétariat médical, DEUST, DN MADE...) gardait son type
+            # d'avant ; relecture L4, section 6 (Matteo 13712, relayé par Jarvis) : retypée dans la version P2. Son
+            # rangement reste la règle validée pour « autre » (graphe_domaines._par_type), seul le type change.
+            self.l.compte(f"types_l4_retypes_13712:{regle.type}")
         type_ = regle.type
         if regle.motif_intitule is not None:
             # B31 : une règle sur l'intitulé ne doit typer qu'une fiche que les autres règles rangent en « autre ».

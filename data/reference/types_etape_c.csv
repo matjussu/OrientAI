@@ -23,5 +23,5 @@ T21;*;*;bpjeps;Lot L4 (ordre 2026-10-27-1555) : BPJEPS, brevet professionnel de 
 T22;*;*;dejeps;Lot L4 (ordre 2026-10-27-1555) : DEJEPS, diplôme d'État de la jeunesse, de l'éducation populaire et du sport, lu à l'intitulé, comme T12 à T14 ;^DEJEPS
 T23;*;*;fcil;Lot L4 (ordre 2026-10-27-1555) : FCIL, formation complémentaire d'initiative locale, lu à l'intitulé, comme T12 à T14 ;^FCIL
 T24;*;*;iep;Lot L4 (ordre 2026-10-27-1555) : Institut d'études politiques (Sciences Po), lu à l'intitulé, comme T12 à T14 ;^(Sciences Po\b|Double diplôme\s+Sciences Po)
-T25;*;*;dsp;Lot L4 (ordre 2026-10-27-1555) : Diplôme de spécialisation professionnelle, lu à l'intitulé, comme T12 à T14 ;^DSP
+T25;*;*;dsp;Lot L4 (ordre 2026-10-27-1555) : Diplôme de spécialisation professionnelle, lu à l'intitulé, comme T12 à T14 ;^DSP\b
 T99;*;*;autre;Tout le reste (certificats de spécialisation, formations d'établissement, écoles de commerce, licences professionnelles hors Parcoursup licence);
