@@ -1,0 +1,21 @@
+# Contrôle à sec de temoins_prod.py lignes (28/10, aucun appel)
+## lignes v2r du rejeu court (conteneur de l'image 7d012276, Scaleway) : attendu VERT
+== T9 (conversation 97d1ee88)
+VERT
+== M10 (conversation 0545f768)
+VERT
+== L6 (conversation 43480729)
+VERT
+== E5 (conversation 0c09030a)
+VERT
+== V-INF-02 (conversation e058f630)
+VERT
+rc=0
+## lignes v2p de la prod du 27/10 (filets) : attendu ROUGE sur la version
+== hors_eco (conversation 560393d9)
+ROUGE : ['version v2p']
+== eco (conversation 35e6b02c)
+ROUGE : ['version v2p']
+== master_eco_emploi (conversation 3e0f9e5f)
+ROUGE : ['version v2p']
+rc=1

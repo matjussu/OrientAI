@@ -11,7 +11,13 @@ trois listes dans `data/reference/domaines/`. Pour un lot de code X :
 - T-X-METIER : aucun lien métier exposé depuis un diplôme qu'atteint une fiche du domaine sans que sa référence relue le
   permette (R4 du contrat Métiers).
 Une liste vide est refusée : la preuve porterait sur zéro fiche. Les leviers de sabotage restent propres à chaque lot
-(`controles_eco.SABOTAGES`).
+(`controles_eco.SABOTAGES`, `SABOTAGES` ci-dessous pour le lot BTS).
+
+Lot L1 (ordre 2026-10-27-1200) : `perimetre` peut joindre plusieurs listes par « + » ; une liste qui porte une colonne
+`domaine` ne donne à un lot d'un seul domaine que ses lignes de ce domaine (l'éco reçoit ainsi ses BTS). Un lot de
+domaine « * » (les BTS, rangés par groupe NSF) contrôle PAR FICHE : chaque fiche de la liste est en base avec le domaine
+de sa ligne ; toute fiche entrée par groupe NSF (`domaine_regle` « NSF:... ») est dans la liste ; AFFICHAGE ne porte que
+sur les fiches dont la ligne d'affichage est validée (les autres attendent la relecture).
 """
 from __future__ import annotations
 
@@ -23,6 +29,28 @@ from pathlib import Path
 REFERENCES = Path(__file__).resolve().parents[2] / "data/reference/domaines"
 TABLE_LOTS = REFERENCES / "controles_lots.csv"
 EXPOSES = ("exact_code", "valide")
+SABOTAGES = {
+    "bts_mauvais_domaine": "T-BTS-PERIMETRE : un BTS d'éco-gestion (groupe NSF 31x) rangé en sciences de l'ingénieur",
+    "mm_mauvais_domaine": "T-MM-PERIMETRE : un master de droit (secteur SISE) rangé en sciences humaines",
+    "l3_mauvais_domaine": "T-L3-PERIMETRE : une licence de droit (secteur SISE de sa mention) rangée en sciences humaines",
+}
+
+
+def saboter(con: sqlite3.Connection, nom: str) -> None:
+    if nom == "bts_mauvais_domaine":
+        fid = con.execute("SELECT id FROM formation WHERE domaine_regle LIKE 'NSF:31%' AND domaine = 'eco_gestion' "
+                          "ORDER BY id").fetchone()[0]
+        con.execute("UPDATE formation SET domaine = 'ingenieur' WHERE id = ?", (fid,))
+    elif nom == "mm_mauvais_domaine":
+        fid = con.execute("SELECT id FROM formation WHERE espace = 'mm' AND domaine = 'droit' ORDER BY id").fetchone()[0]
+        con.execute("UPDATE formation SET domaine = 'sciences_humaines' WHERE id = ?", (fid,))
+    elif nom == "l3_mauvais_domaine":
+        fid = con.execute("SELECT id FROM formation WHERE type = 'licence' AND domaine_regle LIKE 'MENTION:%' "
+                          "AND domaine = 'droit' ORDER BY id").fetchone()[0]
+        con.execute("UPDATE formation SET domaine = 'sciences_humaines' WHERE id = ?", (fid,))
+    else:
+        raise ValueError(f"sabotage {nom!r} inconnu")
+    con.commit()
 
 
 def _lire(chemin: Path) -> list[dict]:
@@ -39,20 +67,44 @@ class ControlesDomaine:
     avant: str
     changements: str
     references: Path = REFERENCES
+    # « admis » : aucun lien métier exposé n'est pas une faute, parce que les métiers du lot attendent leur relecture
+    # (colonne `metier_vide` du registre, avec sa raison) ; par défaut, zéro lien exposé est une faute.
+    metier_vide: str = "faute"
+    # Lot « * » : condition SQL sur `formation f` des fiches qui doivent toutes être dans la liste (BTS : entrées par
+    # groupe NSF ; masters : tout l'espace mm). Colonne `selection` du registre.
+    selection: str = "f.domaine_regle LIKE 'NSF:%'"
+
+    def lignes_attendues(self) -> dict[str, dict]:
+        out: dict[str, dict] = {}
+        for nom in self.perimetre.split("+"):
+            for x in _lire(self.references / nom):
+                if self.domaine == "*" or "domaine" not in x or x["domaine"] == self.domaine:
+                    out[x["id"]] = x
+        if not out:
+            raise ValueError(f"{self.perimetre} vide : la preuve porterait sur zéro fiche")
+        return out
 
     def controler(self, con: sqlite3.Connection) -> dict[str, list]:
         q = lambda sql, *a: [tuple(r) for r in con.execute(sql, a).fetchall()]  # noqa: E731
         t = f"T-{self.code}"
-        attendus = {x["id"] for x in _lire(self.references / self.perimetre)}
-        if not attendus:
-            raise ValueError(f"{self.perimetre} vide : la preuve porterait sur zéro fiche")
+        lignes = self.lignes_attendues()
+        attendus = set(lignes)
         en_base = {r[0] for r in q("SELECT id FROM formation")}
-        du_domaine = {r[0] for r in q("SELECT id FROM formation WHERE domaine = ?", self.domaine)}
-        fautes: dict[str, list] = {
-            f"{t}-PERIMETRE": ([(i, "attendue, absente de la base") for i in sorted(attendus - en_base)]
-                               + [(i, f"{self.libelle_domaine()}, hors de la liste attendue")
-                                  for i in sorted(du_domaine - attendus)])[:5],
-        }
+        if self.domaine == "*":
+            domaine_base = dict(q("SELECT id, domaine FROM formation"))
+            par_nsf = {r[0] for r in q(f"SELECT f.id FROM formation f WHERE {self.selection}")}
+            fautes: dict[str, list] = {f"{t}-PERIMETRE": (
+                [(i, "attendue, absente de la base") for i in sorted(attendus - en_base)]
+                + [(i, f"domaine {domaine_base[i]!r}, attendu {lignes[i]['domaine']!r}") for i in sorted(attendus & en_base)
+                   if domaine_base[i] != lignes[i]["domaine"]]
+                + [(i, "fiche du lot hors de la liste attendue") for i in sorted(par_nsf - attendus)])[:5]}
+        else:
+            du_domaine = {r[0] for r in q("SELECT id FROM formation WHERE domaine = ?", self.domaine)}
+            fautes = {
+                f"{t}-PERIMETRE": ([(i, "attendue, absente de la base") for i in sorted(attendus - en_base)]
+                                   + [(i, f"{self.libelle_domaine()}, hors de la liste attendue")
+                                      for i in sorted(du_domaine - attendus)])[:5],
+            }
         avant = {x["id"]: x["domaine"] for x in _lire(self.references / self.avant)}
         changes = {x["id"]: x for x in _lire(self.references / self.changements)}
         if not avant:
@@ -66,24 +118,38 @@ class ControlesDomaine:
                 recouvrement.append((fid, dom, domaine.get(fid, "absente"), "décidé" if c else "non décidé"))
         fautes[f"{t}-RECOUVREMENT"] = recouvrement[:5]
         from src.collect.graphe_domaines import AFFICHE
-        sans = q(f"""{AFFICHE} SELECT f.id FROM formation f WHERE f.domaine = ? AND NOT EXISTS (
-            SELECT 1 FROM lien l JOIN affiche a ON a.poste = l.vers WHERE l.de = f.id AND l.nature = 'rangee_dans'
-            AND l.role = 'principal' AND l.statut <> 'rejete' AND a.aff = ?) ORDER BY f.id""",
-                 self.domaine, f"dom:aff:{self.affichage}")
+        if self.domaine == "*":
+            valides = sorted(i for i, x in lignes.items() if x.get("statut_affichage") == "valide" and i in en_base)
+            affiches = {(r[0], r[1]) for r in q(f"""{AFFICHE} SELECT l.de, a.aff FROM lien l JOIN affiche a ON a.poste = l.vers
+                WHERE l.nature = 'rangee_dans' AND l.role = 'principal' AND l.statut <> 'rejete'""")}
+            # Colonne `affichage` de la liste quand le domaine n'est pas une clé d'affichage (informatique -> info).
+            sans = [(i,) for i in valides
+                    if (i, f"dom:aff:{lignes[i].get('affichage') or lignes[i]['domaine']}") not in affiches]
+        else:
+            sans = q(f"""{AFFICHE} SELECT f.id FROM formation f WHERE f.domaine = ? AND NOT EXISTS (
+                SELECT 1 FROM lien l JOIN affiche a ON a.poste = l.vers WHERE l.de = f.id AND l.nature = 'rangee_dans'
+                AND l.role = 'principal' AND l.statut <> 'rejete' AND a.aff = ?) ORDER BY f.id""",
+                     self.domaine, f"dom:aff:{self.affichage}")
         fautes[f"{t}-AFFICHAGE"] = sans[:5]
         from src.collect import graphe_metiers
         refs = graphe_metiers.ReferencesMetiers.charger()
+        condition = (self.selection, ()) if self.domaine == "*" else ("f.domaine = ?", (self.domaine,))
         exposes = q(f"""SELECT DISTINCT l.de, l.vers FROM lien l WHERE l.nature = 'accessible_avec'
             AND l.statut IN ({', '.join(repr(s) for s in EXPOSES)}) AND l.de LIKE 'dn:%' AND EXISTS (
                 SELECT 1 FROM lien r JOIN formation f ON f.id = r.de WHERE r.vers = l.de AND r.nature = 'releve_de'
-                AND f.domaine = ?)""", self.domaine)
+                AND {condition[0]})""", *condition[1])
         metier = []
+        # Un lien ajouté sur un texte officiel (`liens_metiers_ajoutes.csv`, lot 4) a sa propre ligne relue, lue par
+        # `statut_ajout` comme à la construction (lot L3 : deux BUT Science des données d'apprentissage le rendaient
+        # « propose » ici alors que la ligne est validée en 11821).
+        ajouts = {(x["de"], x["vers"]): x for x in refs.ajouts}
         for de, vers in exposes:
-            attendu = graphe_metiers.statut_lien_mention(refs, de, de in refs.alias, vers)["statut"]
+            attendu = (graphe_metiers.statut_ajout(refs, ajouts[(de, vers)]) if (de, vers) in ajouts
+                       else graphe_metiers.statut_lien_mention(refs, de, de in refs.alias, vers))["statut"]
             if attendu not in EXPOSES:
                 metier.append((de, vers, attendu))
         fautes[f"{t}-METIER"] = metier[:5]
-        if not exposes:
+        if not exposes and self.metier_vide != "admis":
             fautes[f"{t}-METIER"] = [("aucun lien métier exposé depuis le domaine : la preuve porterait sur zéro lien",)]
         return {k: v for k, v in fautes.items() if v}
 
@@ -93,7 +159,9 @@ class ControlesDomaine:
 
 
 def lots(chemin: Path = TABLE_LOTS) -> list[ControlesDomaine]:
-    out = [ControlesDomaine(r["code"], r["domaine"], r["affichage"], r["perimetre"], r["avant"], r["changements"])
+    out = [ControlesDomaine(r["code"], r["domaine"], r["affichage"], r["perimetre"], r["avant"], r["changements"],
+                            metier_vide=r.get("metier_vide") or "faute",
+                            selection=r.get("selection") or "f.domaine_regle LIKE 'NSF:%'")
            for r in _lire(chemin)]
     if len({c.code for c in out}) != len(out):
         raise ValueError(f"{chemin.name} : code de lot en double")

@@ -83,6 +83,8 @@ SABOTAGES = {
     "sante_bloc_h4_seul": "lot PASS/LAS : bloc « Accès santé » lu sur le titre h4 seul (64 pages perdues au 10/10)",
     # Lot 1 éco-gestion (ordre 2026-10-22-1450) : src.collect.controles_eco.
     **controles_eco.SABOTAGES,
+    # Lot L1 (ordre 2026-10-27-1200) : src.collect.controles_domaine (contrôle par fiche des BTS).
+    **controles_domaine.SABOTAGES,
 }
 
 # Noms officiels des enveloppes d'insertion du corpus (contrat B v1.2) : InserJeunes (lycée pro, BTS) et
@@ -237,6 +239,12 @@ class Constructeur:
         self.corpus = corpus
         self.sabotage = sabotage
         self.inclusion = inclusion or Inclusion.charger()
+        self.groupes_bts = None   # lot L1 : chargés à la première fiche entrée par sa filière
+        self.sise_mentions = None  # lot L3 : secteurs SISE des mentions InserSup, chargés à la première licence ou au premier BUT
+        # Lot L2 : (niveau SISE, code) -> clé d'affichage, toutes lignes SISE de affiche_comme.csv (quel que soit le statut).
+        self.affichage_sise = {(r["niveau"], r["code"]): r["affichage"]
+                               for r in lire_csv(RACINE / "data/reference/domaines/affiche_comme.csv")
+                               if r["nomenclature"] == "sise"}
         self.types = charger_types(sabotage=sabotage)
         self.types_sans_intitule = [r for r in charger_types() if r.motif_intitule is None]
         self.champs = charger_champs()
@@ -420,7 +428,61 @@ class Constructeur:
     def dans_perimetre(self, f: dict) -> bool:
         if f.get("source") not in ("parcoursup", "parcoursup_apprentissage"):
             return False
-        return self.inclusion.postbac(f.get("domaine"), f.get("domaine_regle"))
+        return self.inclusion.postbac(f.get("domaine"), f.get("domaine_regle"), f.get("fili_code"))
+
+    def domaine_par_filiere(self, f: dict) -> dict | None:
+        """Lot L1 : fiche entrée par sa filière entière (ligne `fili` de la table d'inclusion) et non par son domaine :
+        copie au domaine de son groupe NSF (clé d'affichage), ou None si la fiche n'a ni groupe ni clé (comptée)."""
+        if self.inclusion.par_domaine_ou_regle(f.get("domaine"), f.get("domaine_regle")):
+            return f
+        mode = self.inclusion.filis_postbac.get(f.get("fili_code"))
+        if mode == "mention":
+            return self.domaine_par_mention(f)
+        if mode != "nsf":
+            raise ValueError(f"inclusion : mode {mode!r} inconnu pour la filière {f.get('fili_code')!r}")
+        if self.groupes_bts is None:
+            from src.collect.nsf_bts import GroupesBTS
+            self.groupes_bts = GroupesBTS.charger(lire_csv(chemin_verifie("inserjeunes_bts")),
+                                                  lire_csv(chemin_verifie("inserjeunes_cfa_bts")))
+        grp, source, _ = self.groupes_bts.groupe(f.get("filiere_detaillee"))
+        cle = self.groupes_bts.cle_affichage(grp) if grp else None
+        if not cle:
+            self.l.compte(f"exclues:{f.get('fili_code')}:{'sans_affichage' if grp else source}")
+            return None
+        self.l.compte(f"entrees_par_filiere:{f.get('fili_code')}:{source}")
+        return {**f, "domaine": cle[0], "domaine_regle": f"NSF:{grp}"}
+
+    def domaine_par_mention(self, f: dict) -> dict | None:
+        """Lot L3 (ordre 2026-10-27-1345) : licence ou BUT entré par sa filière, au domaine de la clé d'affichage du secteur
+        SISE de sa mention (libellé InserSup « Licence générale » ou « Bachelor universitaire de technologie », comme le
+        rangement de graphe_domaines ; alias relu pour une licence) ; None si aucun secteur unique ou aucune clé (comptée)."""
+        if self.sise_mentions is None:
+            from collections import defaultdict
+            from src.collect.insertion import norme_libelle
+            self._norme = norme_libelle
+            self.sise_mentions = {"Licence": defaultdict(set), "BUT": defaultdict(set)}
+            self.sise_parent = {}
+            types = {"Licence générale": "Licence", "Bachelor universitaire de technologie": "BUT"}
+            for r in lire_csv(chemin_verifie("insersup")):
+                if r["sectdis"] not in ("", "all"):
+                    self.sise_parent[r["sectdis"]] = r["discipli"]
+                    if r["type_diplome_long"] in types:
+                        self.sise_mentions[types[r["type_diplome_long"]]][norme_libelle(r["libelle_diplome"])].add(r["sectdis"])
+            self.alias_mention = {x["mention"]: x for x in lire_csv(RACINE / "data/reference/domaines/alias_mention.csv")}
+        fili = f.get("fili_code")
+        mention = re.sub(r"\s*-\s*en apprentissage\s*$", "", f.get("filiere_detaillee") or "", flags=re.I)
+        sect = self.sise_mentions[fili].get(self._norme(mention), set())
+        if not sect and fili == "Licence" and mention in self.alias_mention:
+            sect = self.sise_mentions["Licence"].get(self._norme(self.alias_mention[mention]["libelle_insersup"]), set())
+        cle = None
+        if len(sect) == 1:
+            code = next(iter(sect))
+            cle = self.affichage_sise.get(("sect", code)) or self.affichage_sise.get(("disc", self.sise_parent.get(code)))
+        if not cle:
+            self.l.compte(f"exclues:{fili}:{'sans_affichage' if len(sect) == 1 else 'secteur_' + str(len(sect))}")
+            return None
+        self.l.compte(f"entrees_par_filiere:{fili}:mention")
+        return {**f, "domaine": cle, "domaine_regle": f"MENTION:{next(iter(sect))}"}
 
     def exclusion(self, f: dict) -> dict | None:
         return self.inclusion.exclusion(f.get("domaine_regle"), f.get("filiere_detaillee"))
@@ -436,7 +498,9 @@ class Constructeur:
             if e:
                 self.l.compte(f"exclues:{e['regle']}:{e['filiere_commence_par']}")
                 continue
-            retenues.append(f)
+            f = self.domaine_par_filiere(f)
+            if f is not None:
+                retenues.append(f)
         return retenues
 
     def _selection_explorateur(self) -> list[dict]:
@@ -774,12 +838,21 @@ class Constructeur:
     # ── masters (brut MonMaster 2025 verrouillé)
     def masters(self) -> None:
         for m in self.masters_bruts:
-            dom = self.inclusion.domaine_master(m.get("secteur_disci_lib"))
+            dom = self.inclusion.domaine_master(m.get("secteur_disci_lib"), m.get("mention"))
             if dom is None:
                 continue
             if self.inclusion.master_exclu(m.get("secteur_disci_lib"), m.get("mention")):
                 self.l.compte(f"masters_exclus:{m.get('mention')}")
                 continue
+            if dom == "sise":
+                # Lot L2 (ordre 2026-10-27-1310) : clé d'affichage du secteur SISE, sinon de la discipline.
+                cle = self.affichage_sise.get(("sect", m.get("secteur_disci"))) or \
+                    self.affichage_sise.get(("disc", m.get("discipline")))
+                if cle is None:
+                    self.l.compte("masters_exclus:sans_affichage_sise")
+                    continue
+                dom = cle
+                self.l.compte(f"masters_par_sise:{dom}")
             id_ = f"mm:{m['ifc']}"
             self.l.formation.append({
                 "id": id_, "espace": "mm", "identifiant_source": m["ifc"],
@@ -1150,7 +1223,8 @@ def main(argv: list[str] | None = None) -> int:
         json.loads(chemin_verifie("monmaster_2025").read_text(encoding="utf-8")),
         lire_csv(chemin_verifie("inserjeunes_bts")), refs_domaines, constructeur_graphe.version,
         {f"psup:{f['cod_aff_form']}": " ".join(str(f.get(k) or "") for k in ("intitule_officiel", "detail"))
-         for f in corpus if f.get("source") == "parcoursup" and f.get("cod_aff_form")})
+         for f in corpus if f.get("source") == "parcoursup" and f.get("cod_aff_form")},
+        inserjeunes_cfa=lire_csv(chemin_verifie("inserjeunes_cfa_bts")))
     rangement.construire()
     # Fil des maths (ordre 2026-10-04-1315, F1) : liens licence vers master et insertion des masters, lus par rien.
     refs_fil = graphe_fil_maths.ReferencesFil.charger()
@@ -1211,6 +1285,8 @@ def main(argv: list[str] | None = None) -> int:
             graphe_debouches.saboter(con, sabotage_socle)
         if sabotage in controles_eco.SABOTAGES:
             controles_eco.saboter(con, sabotage)
+        if sabotage in controles_domaine.SABOTAGES:
+            controles_domaine.saboter(con, sabotage)
         fautes, alarmes = graphe_debouches.controler(con, refs)
         fautes.update(controles_domaine.controler_tous(con))   # un lot par ligne de controles_lots.csv (L0), dont l'éco
         fautes.update({k: v[:5] for k, v in c.fautes_lot.items() if v})       # lot PASS/LAS : B31, bloc santé

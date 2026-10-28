@@ -1,5 +1,104 @@
-specialite;groupe;statut;relu_par;relu_le;note
-Cybersécurité, Informatique et réseaux, ELectronique;201;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;"groupe lu en positions 7 à 9 du MEFSTAT11 (InserJeunes) ; la position reste supposée, le classement est relu"
-Opticien-Lunetier;331;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;"groupe lu en positions 7 à 9 du MEFSTAT11 (InserJeunes) ; la position reste supposée, le classement est relu"
-Prothésiste dentaire;331;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;"groupe lu en positions 7 à 9 du MEFSTAT11 (InserJeunes) ; la position reste supposée, le classement est relu"
-Services informatiques aux organisations;326;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;"groupe lu en positions 7 à 9 du MEFSTAT11 (InserJeunes) ; la position reste supposée, le classement est relu"
+specialite;groupe;source;cle_affichage;statut_affichage;formations;statut;relu_par;relu_le;note
+Agronomie et cultures durables;211;relecture;vie;valide;65;valide;Matteo;2026-10-27;groupe choisi par Claudette sur le domaine donné en 13645 : productions végétales , groupe lu parmi 210, 211
+Aménagements paysagers;214;inserjeunes;vie;valide;128;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Analyse, conduite et stratégie de l'entreprise agricole, option Territoires métropolitains;210;relecture;vie;valide;213;valide;Matteo;2026-10-27;groupe choisi par Claudette sur le domaine donné en 13645 : spécialités plurivalentes de l'agronomie et de l'agriculture
+Analyses biologiques, biotechnologiques, agricoles et environnementales;112;relecture;vie;valide;51;valide;Matteo;2026-10-27;groupe choisi par Claudette sur le domaine donné en 13645 : chimie-biologie, biochimie (hors sous-domaine 21 de l'agriculture, aucun de ses groupes ne décrit l'analyse biologique)
+Aquaculture;212;inserjeunes;vie;valide;12;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Architectures en Métal : conception et Réalisation;254;inserjeunes;ingenieur;valide;29;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Assistance technique d'ingénieur;250;inserjeunes;ingenieur;valide;95;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Assurance;313;inserjeunes;eco_gestion;valide;189;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Aéronautique;253;inserjeunes;ingenieur;valide;24;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Banque;313;rncp;eco_gestion;valide;163;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Bioanalyses en laboratoire de contrôle;222;rncp;ingenieur;valide;57;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Biologie médicale;331;rncp;sante;valide;62;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Bioqualité;221;inserjeunes;ingenieur;valide;30;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Biotechnologie en recherche et en production;222;rncp;ingenieur;valide;31;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Bâtiment;230;inserjeunes;ingenieur;valide;109;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Collaborateur juriste notarial;345;inserjeunes;droit;valide;145;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Commerce International;312;inserjeunes;eco_gestion;valide;284;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Communication;320;inserjeunes;lettres_com;valide;410;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Comptabilité et gestion;314;inserjeunes;eco_gestion;valide;854;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Conception de processus de découpe et d'emboutissage;251;relecture;ingenieur;valide;6;valide;Matteo;2026-10-27;groupe choisi par Claudette sur le domaine donné en 13645 : mécanique générale et de précision, formage
+Conception de produits industriels;200;relecture;ingenieur;valide;152;valide;Matteo;2026-10-27;groupe choisi par Claudette sur le domaine donné en 13645 : technologies industrielles fondamentales (génie industriel)
+Conception des processus de réalisation de produits (1ère année commune);223;inserjeunes;ingenieur;valide;211;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Conception et Réalisation de Systèmes Automatiques;201;rncp;ingenieur;valide;187;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Conception et industrialisation en construction navale;254;inserjeunes;ingenieur;valide;4;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Conception et industrialisation en microtechniques;250;inserjeunes;ingenieur;valide;40;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Conception et réalisation en chaudronnerie industrielle;254;inserjeunes;ingenieur;valide;122;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Conseil et commercialisation de solutions techniques;312;inserjeunes;eco_gestion;valide;255;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Construction et aménagement de véhicules;254;relecture;ingenieur;valide;12;valide;Matteo;2026-10-27;groupe choisi par Claudette sur le domaine donné en 13645 : structures métalliques, carrosserie , groupe lu parmi 250, 252, 254
+Contrôle industriel et régulation automatique;201;inserjeunes;ingenieur;valide;68;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Cybersécurité, Informatique et réseaux, ELectronique;201;inserjeunes;ingenieur;valide;458;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;"groupe lu en positions 7 à 9 du MEFSTAT11 (InserJeunes) ; la position reste supposée, le classement est relu"
+Diététique et nutrition;331;rncp;sante;valide;87;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Développement et Réalisation Bois;234;inserjeunes;ingenieur;valide;43;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Développement et animation de projets territoriaux;332;relecture;sciences_humaines;valide;56;valide;Matteo;2026-10-27;groupe choisi par Claudette sur le domaine donné en 13645 : travail social (sciences humaines en 13645) , groupe lu parmi 332, 340, 341 , 341 n'a aucune ligne d'affichage
+Economie sociale familiale;332;rncp;sciences_humaines;valide;223;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Edition;322;inserjeunes;lettres_com;valide;12;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Electrotechnique;255;inserjeunes;ingenieur;valide;417;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Enveloppe des bâtiments : conception et réalisation;232;inserjeunes;ingenieur;valide;35;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Environnement nucléaire;343;inserjeunes;vie;valide;14;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Etude et réalisation d'agencement;233;inserjeunes;ingenieur;valide;64;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Etudes de réalisation d'un projet de communication - 1ère année commune;322;inserjeunes;lettres_com;valide;53;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Europlastics et composites à référentiel commun européen;225;relecture;ingenieur;valide;58;valide;Matteo;2026-10-27;groupe choisi par Claudette sur le domaine donné en 13645 : plasturgie, matériaux composites
+Finitions, aménagement des bâtiments: conception et réalisation;233;inserjeunes;ingenieur;valide;29;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Fluide, énergie, domotique;227;relecture;ingenieur;valide;256;valide;Matteo;2026-10-27;groupe choisi par Claudette sur le domaine donné en 13645 : énergie, génie climatique
+Fonderie;223;inserjeunes;ingenieur;valide;12;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Forge;254;inserjeunes;ingenieur;valide;2;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Gestion de la PME;314;inserjeunes;eco_gestion;valide;1065;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Gestion des transports et logistique associée;311;inserjeunes;transport_logistique;valide;256;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Gestion et maitrise de l'eau;343;inserjeunes;vie;valide;49;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Gestion et protection de la nature;213;inserjeunes;vie;valide;59;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Gestion et protection de la nature / DE d'alpinisme-accompagnateur en moyenne montagne;213;relecture;vie;valide;2;valide;Matteo;2026-10-27;groupe choisi par Claudette sur le domaine donné en 13645 : comme le BTSA Gestion et protection de la nature
+Gestion forestière;213;inserjeunes;vie;valide;39;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Génie des équipements agricoles;210;inserjeunes;vie;valide;39;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Géologie appliquée;231;inserjeunes;ingenieur;valide;3;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Industries céramiques;224;inserjeunes;ingenieur;valide;3;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Innovations textiles;241;relecture;ingenieur;valide;6;valide;Matteo;2026-10-27;groupe choisi par Claudette sur le domaine donné en 13645 : textile
+Maintenance des matériels de construction et de manutention;252;inserjeunes;ingenieur;valide;32;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Maintenance des systèmes;250;inserjeunes;ingenieur;valide;448;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Maintenance des systèmes électro-navals;250;relecture;ingenieur;valide;4;valide;Matteo;2026-10-27;groupe choisi par Claudette sur le domaine donné en 13645 : pluritechnologique mécanique-électricité, comme Mécatronique navale
+Maintenance des véhicules option voitures particulières;252;inserjeunes;ingenieur;valide;231;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Management Commercial Opérationnel;312;inserjeunes;eco_gestion;valide;1511;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Management en hôtellerie restauration;334;inserjeunes;tourisme_hotellerie;valide;247;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Management opérationnel de la sécurité;344;inserjeunes;securite;valide;122;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Management économique de la construction;230;inserjeunes;ingenieur;valide;93;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Motorisations toutes énergies;252;inserjeunes;ingenieur;valide;16;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Mécatronique Navale;250;inserjeunes;ingenieur;valide;5;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Métiers de l'audio-visuel opt : montage et post-production;323;relecture;arts;valide;259;valide;Matteo;2026-10-27;groupe choisi par Claudette sur le domaine donné en 13645 : techniques de l'image et du son
+Métiers de l'eau;343;relecture;vie;valide;35;valide;Matteo;2026-10-27;groupe choisi par Claudette sur le domaine donné en 13645 : nettoyage, assainissement, protection de l'environnement (vie en 13645) , groupe lu parmi 201, 341, 343
+Métiers de l'esthétique-cosmétique-parfumerie;336;inserjeunes;coiffure_esthetique;valide;193;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Métiers de l'élevage: développement, production et conseil;212;relecture;vie;valide;86;valide;Matteo;2026-10-27;groupe choisi par Claudette sur le domaine donné en 13645 : productions animales, élevage
+Métiers de la chimie;222;inserjeunes;ingenieur;valide;46;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Métiers de la coiffure;336;inserjeunes;coiffure_esthetique;valide;64;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Métiers de la mesure;201;inserjeunes;ingenieur;valide;27;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Métiers de la mode-chaussure et maroquinerie;243;inserjeunes;ingenieur;valide;13;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Métiers de la mode-vêtements;242;inserjeunes;ingenieur;valide;46;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Métiers des Services à l'environnement;343;inserjeunes;vie;valide;48;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Métiers du Végétal : Alimentation, Ornement, Environnement;211;relecture;vie;valide;49;valide;Matteo;2026-10-27;groupe choisi par Claudette sur le domaine donné en 13645 : productions végétales
+Métiers du géomètre-topographe et de la modélisation numérique;231;inserjeunes;ingenieur;valide;49;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Négociation et digitalisation de la Relation Client;312;inserjeunes;eco_gestion;valide;1199;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Opticien-Lunetier;331;inserjeunes;sante;valide;140;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;"groupe lu en positions 7 à 9 du MEFSTAT11 (InserJeunes) ; la position reste supposée, le classement est relu"
+Orthoprothésiste;331;rncp;sante;valide;8;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Photographie;323;inserjeunes;arts;valide;21;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Photonique : technologies et sciences de la lumière;255;relecture;ingenieur;valide;12;valide;Matteo;2026-10-27;groupe choisi par Claudette sur le domaine donné en 13645 : électricité, électronique , groupe lu parmi 115, 255, 326 (115 rangerait en physique-chimie)
+Pilotage des procédés;220;relecture;ingenieur;valide;35;valide;Matteo;2026-10-27;groupe choisi par Claudette sur le domaine donné en 13645 : spécialités pluritechnologiques des transformations
+Podo-orthésiste;331;inserjeunes;sante;valide;4;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Professions immobilières;313;inserjeunes;eco_gestion;valide;331;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Prothésiste dentaire;331;inserjeunes;sante;valide;31;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;"groupe lu en positions 7 à 9 du MEFSTAT11 (InserJeunes) ; la position reste supposée, le classement est relu"
+Pêche et gestion de l'environnement marin;213;relecture;vie;valide;10;valide;Matteo;2026-10-27;groupe choisi par Claudette sur le domaine donné en 13645 : forêt, espaces naturels, faune sauvage, pêche
+QUalité, ALimentation, Innovation et Maîtrise Sanitaire (BioQUALIM) aliments et processus technologiques;221;relecture;ingenieur;valide;61;valide;Matteo;2026-10-27;groupe choisi par Claudette sur le domaine donné en 13645 : agro-alimentaire, comme le BTS Bioqualité
+QUalité, ALimentation, Innovation et Maîtrise Sanitaire (BioQUALIM) produits laitiers;221;relecture;ingenieur;valide;9;valide;Matteo;2026-10-27;groupe choisi par Claudette sur le domaine donné en 13645 : agro-alimentaire, comme le BTS Bioqualité
+Services et prestations des secteurs sanitaire et social;330;inserjeunes;sante;valide;286;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Services informatiques aux organisations;326;inserjeunes;info;valide;416;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;"groupe lu en positions 7 à 9 du MEFSTAT11 (InserJeunes) ; la position reste supposée, le classement est relu"
+Support à l'action managériale;324;inserjeunes;eco_gestion;valide;578;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Systèmes constructifs bois et habitat;234;inserjeunes;ingenieur;valide;59;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Technico-commercial - Spécialité alimentation et boisson;312;relecture;eco_gestion;valide;56;valide;Matteo;2026-10-27;groupe choisi par Claudette sur le domaine donné en 13645 : commerce, vente
+Technico-commercial - Spécialité biens et services pour l'agriculture;312;relecture;eco_gestion;valide;25;valide;Matteo;2026-10-27;groupe choisi par Claudette sur le domaine donné en 13645 : commerce, vente
+Technico-commercial - Spécialité produit de la filière bois;312;relecture;eco_gestion;valide;10;valide;Matteo;2026-10-27;groupe choisi par Claudette sur le domaine donné en 13645 : commerce, vente
+Technico-commercial - Spécialité univers jardins et animaux de compagnie;312;relecture;eco_gestion;valide;68;valide;Matteo;2026-10-27;groupe choisi par Claudette sur le domaine donné en 13645 : commerce, vente
+Technico-commercial - Spécialité vins, bières et spiritueux;312;relecture;eco_gestion;valide;42;valide;Matteo;2026-10-27;groupe choisi par Claudette sur le domaine donné en 13645 : commerce, vente
+Techniques et services en matériels agricoles;252;inserjeunes;ingenieur;valide;41;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Tourisme;334;inserjeunes;tourisme_hotellerie;valide;349;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Traitement des matériaux;223;relecture;ingenieur;valide;14;valide;Matteo;2026-10-27;groupe choisi par Claudette sur le domaine donné en 13645 : métallurgie (traitements thermiques et de surface des métaux)
+Travaux publics;231;inserjeunes;ingenieur;valide;79;valide;Matteo;2026-10-27;groupe lu validé en 13645
+Viticulture-Oenologie;211;inserjeunes;vie;valide;42;valide;Matteo;2026-10-27;groupe lu validé en 13645

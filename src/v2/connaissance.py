@@ -288,15 +288,21 @@ def _perimee(section: dict, jour: dt.date) -> bool:
     return dt.date.fromisoformat(section["date_reverification"]) < jour
 
 
-DOMAINES_FICHE = ("maths", "info", "sante")
+# Train P1 (ordre 2026-10-27-1915, go de Jarvis du 27/10, B239) : les domaines de la fiche sont les 17 clés d'affichage
+# de `perimetre.json` (formes de phrase), et non plus les trois tapées ici. Mesure du 27/10 : sur la base L3
+# (d85f7f1d4d0c), 29 649 fiches distinctes rangées en principal dans ces 17 domaines (4 002 dans les trois d'avant,
+# 3 345 sur la base v2p).
+DOMAINES_FICHE = tuple(sorted(
+    json.loads(Path(__file__).with_name("perimetre.json").read_text(encoding="utf-8"))["phrase"]))
 FICHE_COMPTE = "clairiere-fonctionnement-02"
 _COMPTE_FICHE = re.compile(r"Je connais (\d[\d\s\u00a0\u202f]*) formations")
 
 
 def compte_base(con: sqlite3.Connection) -> int:
-    """Fiches DISTINCTES rangées en principal dans les trois domaines servis. Mesure du 13/10 sur la base 9b47dad5f5e5 :
-    3 345 ; les 3 408 de `docs/LIMITES-v1.md` (2.1) additionnent les domaines (559 + 1 409 + 1 440), et 63 masters rangés
-    en principal à la fois en maths et en info y comptent deux fois (`docs/v2/mesures/compte_fiche.txt`)."""
+    """Fiches DISTINCTES rangées en principal dans les domaines servis (17 depuis P1). Mesure du 13/10 sur la base
+    9b47dad5f5e5 : 3 345 ; les 3 408 de `docs/LIMITES-v1.md` (2.1) additionnent les domaines (559 + 1 409 + 1 440), et
+    63 masters rangés en principal à la fois en maths et en info y comptent deux fois
+    (`docs/v2/mesures/compte_fiche.txt`)."""
     marques = ",".join("?" * len(DOMAINES_FICHE))
     return con.execute(f"SELECT count(DISTINCT id) FROM rangement_lu WHERE role = 'principal' AND cle IN ({marques})",
                        DOMAINES_FICHE).fetchone()[0]

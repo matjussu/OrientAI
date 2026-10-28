@@ -1,25 +1,83 @@
 {
  "_regle": "Chaque lecture s'extrait de la base, jamais à la main : un intitulé ou une spécialité qui écrit « forme longue (SIGLE) » donne le sigle et sa lecture, la plus courte fin de la forme longue dont les initiales des mots pleins (hors mots vides) forment le sigle. Une lecture n'est gardée que si elle est écrite d'un seul tenant dans l'intitulé ou la spécialité d'au moins une fiche (la règle de `sigles.json`). Un sigle déjà dans `sigles.json` (table relue à la main) est laissé à elle. Un sigle écrit seul (hors de sa parenthèse) dans plus d'intitulés que sa forme longue désigne d'abord autre chose : il est écarté et tracé (mesure du 13/10 sur la base 9b47dad5f5e5 : « PCSI » seul dans 139 intitulés de CPGE, sa forme longue dans 8 licences ; ajouté, il aurait fait sortir ces licences pour un élève qui demande la prépa).",
- "_base": "2e84c02478c2",
+ "_base": "53587eaf2615",
  "_ecartes": {
-  "isi": {
+  "cadre": {
+   "seul": 4,
+   "forme_longue": 1
+  },
+  "cid": {
+   "seul": 7,
+   "forme_longue": 1
+  },
+  "dei": {
    "seul": 2,
    "forme_longue": 1
   },
+  "eme": {
+   "seul": 9,
+   "forme_longue": 1
+  },
   "mer": {
-   "seul": 3,
+   "seul": 19,
    "forme_longue": 1
   },
   "mpsi": {
    "seul": 124,
    "forme_longue": 1
   },
+  "mti": {
+   "seul": 4,
+   "forme_longue": 2
+  },
   "pcsi": {
-   "seul": 139,
-   "forme_longue": 8
+   "seul": 141,
+   "forme_longue": 12
+  },
+  "terre": {
+   "seul": 203,
+   "forme_longue": 1
+  },
+  "the": {
+   "seul": 8,
+   "forme_longue": 2
+  },
+  "tsi": {
+   "seul": 48,
+   "forme_longue": 1
   }
  },
  "sigles": {
+  "aaq": {
+   "lectures": [
+    "analyse et assurance qualite"
+   ],
+   "vu_dans": {
+    "analyse et assurance qualite": [
+     "mm:1501718CSCAI"
+    ]
+   }
+  },
+  "abi": {
+   "lectures": [
+    "agroressources biomolecules et innovations"
+   ],
+   "vu_dans": {
+    "agroressources biomolecules et innovations": [
+     "mm:1601517EKPUN"
+    ]
+   }
+  },
+  "aca": {
+   "lectures": [
+    "alimentation et cultures alimentaires"
+   ],
+   "vu_dans": {
+    "alimentation et cultures alimentaires": [
+     "mm:2500026DC4GZ"
+    ]
+   }
+  },
   "acmp": {
    "lectures": [
     "audit controle et management public"
@@ -27,6 +85,109 @@
    "vu_dans": {
     "audit controle et management public": [
      "mm:1604301AQ3SL"
+    ]
+   }
+  },
+  "acq": {
+   "lectures": [
+    "analyse controle qualite"
+   ],
+   "vu_dans": {
+    "analyse controle qualite": [
+     "mm:1800317VHQX1",
+     "mm:1800317VX65M"
+    ]
+   }
+  },
+  "acs": {
+   "lectures": [
+    "analyse chimique et spectroscopie"
+   ],
+   "vu_dans": {
+    "analyse chimique et spectroscopie": [
+     "mm:1800885NCWXA",
+     "mm:1800885NDIAN"
+    ]
+   }
+  },
+  "act": {
+   "lectures": [
+    "amenagement et collectivites territoriales"
+   ],
+   "vu_dans": {
+    "amenagement et collectivites territoriales": [
+     "mm:1701812WPKQY"
+    ]
+   }
+  },
+  "acv": {
+   "lectures": [
+    "arts et cultures visuelles"
+   ],
+   "vu_dans": {
+    "arts et cultures visuelles": [
+     "mm:1602191M51XA"
+    ]
+   }
+  },
+  "addt": {
+   "lectures": [
+    "amenagement et developpement durable des territoires"
+   ],
+   "vu_dans": {
+    "amenagement et developpement durable des territoires": [
+     "mm:1601226NZMAE"
+    ]
+   }
+  },
+  "adfle": {
+   "lectures": [
+    "apprentissage et didactique du francais langue etrangere"
+   ],
+   "vu_dans": {
+    "apprentissage et didactique du francais langue etrangere": [
+     "mm:1603333D38CF"
+    ]
+   }
+  },
+  "adns": {
+   "lectures": [
+    "alimentation droit nutrition sante"
+   ],
+   "vu_dans": {
+    "alimentation droit nutrition sante": [
+     "mm:1701951X5VR4"
+    ]
+   }
+  },
+  "agi": {
+   "lectures": [
+    "amenagement geotechnique ingenierie"
+   ],
+   "vu_dans": {
+    "amenagement geotechnique ingenierie": [
+     "mm:1800559HRYP1"
+    ]
+   }
+  },
+  "agt": {
+   "lectures": [
+    "amenagement et gouvernance des territoires"
+   ],
+   "vu_dans": {
+    "amenagement et gouvernance des territoires": [
+     "mm:1703379Z52DJ"
+    ]
+   }
+  },
+  "aic": {
+   "lectures": [
+    "administration des institutions culturelles"
+   ],
+   "vu_dans": {
+    "administration des institutions culturelles": [
+     "mm:1800849Y6VCS",
+     "mm:1800849YQSA8"
     ]
    }
   },
@@ -50,13 +211,64 @@
     ]
    }
   },
+  "alm": {
+   "lectures": [
+    "amenagement du littoral et de la mer"
+   ],
+   "vu_dans": {
+    "amenagement du littoral et de la mer": [
+     "mm:1703379ZW21L"
+    ]
+   }
+  },
+  "alpi": {
+   "lectures": [
+    "amerique latine et peninsule iberique"
+   ],
+   "vu_dans": {
+    "amerique latine et peninsule iberique": [
+     "mm:1702327FPRMC"
+    ]
+   }
+  },
   "apas": {
    "lectures": [
     "activites physiques adaptees et sante"
    ],
    "vu_dans": {
     "activites physiques adaptees et sante": [
+     "psup:36150",
      "psup:36152"
+    ]
+   }
+  },
+  "app": {
+   "lectures": [
+    "apprentissage par probleme"
+   ],
+   "vu_dans": {
+    "apprentissage par probleme": [
+     "psup:31728"
+    ]
+   }
+  },
+  "appcm": {
+   "lectures": [
+    "approche pluridisciplinaire des pathologies chroniques et motrices"
+   ],
+   "vu_dans": {
+    "approche pluridisciplinaire des pathologies chroniques et motrices": [
+     "mm:1702623C6GN5"
+    ]
+   }
+  },
+  "apvv": {
+   "lectures": [
+    "adaptation protection valorisation du vegetal"
+   ],
+   "vu_dans": {
+    "adaptation protection valorisation du vegetal": [
+     "mm:1701901TLD7V"
     ]
    }
   },
@@ -90,6 +302,36 @@
     ]
    }
   },
+  "asc": {
+   "lectures": [
+    "analyse des societes contemporaines"
+   ],
+   "vu_dans": {
+    "analyse des societes contemporaines": [
+     "mm:1602336VSI5A"
+    ]
+   }
+  },
+  "asep": {
+   "lectures": [
+    "astrophysique sciences de l espace et planetologie"
+   ],
+   "vu_dans": {
+    "astrophysique sciences de l espace et planetologie": [
+     "mm:1601031BMVXQ"
+    ]
+   }
+  },
+  "asi": {
+   "lectures": [
+    "automatique et systemes intelligents"
+   ],
+   "vu_dans": {
+    "automatique et systemes intelligents": [
+     "mm:1800765GWCIV"
+    ]
+   }
+  },
   "atal": {
    "lectures": [
     "apprentissage et traitement automatique de la langue"
@@ -100,24 +342,155 @@
     ]
    }
   },
+  "atl": {
+   "lectures": [
+    "analyse et traitements linguistiques"
+   ],
+   "vu_dans": {
+    "analyse et traitements linguistiques": [
+     "mm:1800479WEVYA"
+    ]
+   }
+  },
+  "atn": {
+   "lectures": [
+    "archeologie textes numerique"
+   ],
+   "vu_dans": {
+    "archeologie textes numerique": [
+     "mm:1601126EP4MH"
+    ]
+   }
+  },
+  "atnd": {
+   "lectures": [
+    "autres troubles neuro developpementaux"
+   ],
+   "vu_dans": {
+    "autres troubles neuro developpementaux": [
+     "mm:1602242T5WSN"
+    ]
+   }
+  },
+  "bapt": {
+   "lectures": [
+    "biotechnologie et amelioration des plantes tropicales"
+   ],
+   "vu_dans": {
+    "biotechnologie et amelioration des plantes tropicales": [
+     "mm:1501396CJQK5"
+    ]
+   }
+  },
+  "bbc": {
+   "lectures": [
+    "bioinformatique et biologie computationnelle"
+   ],
+   "vu_dans": {
+    "bioinformatique et biologie computationnelle": [
+     "mm:1800530BS5QF"
+    ]
+   }
+  },
+  "bbs": {
+   "lectures": [
+    "bioinformatique et biologie des systemes",
+    "biotechnologies biologie et sante"
+   ],
+   "vu_dans": {
+    "bioinformatique et biologie des systemes": [
+     "mm:1601193CNDBZ"
+    ],
+    "biotechnologies biologie et sante": [
+     "mm:1800481YJWYM"
+    ]
+   }
+  },
   "bcst": {
    "lectures": [
     "biologie chimie sciences de la terre"
    ],
    "vu_dans": {
     "biologie chimie sciences de la terre": [
+     "psup:10914",
      "psup:28474",
      "psup:39183"
     ]
    }
   },
+  "beeb": {
+   "lectures": [
+    "bioevaluation des ecosystemes et expertise de la biodiversite"
+   ],
+   "vu_dans": {
+    "bioevaluation des ecosystemes et expertise de la biodiversite": [
+     "mm:1603387MHEWP",
+     "mm:1603387MSF25"
+    ]
+   }
+  },
+  "bge": {
+   "lectures": [
+    "bioinformatique et genomique environnementale"
+   ],
+   "vu_dans": {
+    "bioinformatique et genomique environnementale": [
+     "mm:1601193CY827",
+     "mm:1603077AVJZX"
+    ]
+   }
+  },
   "bim": {
    "lectures": [
-    "bio informatique et modelisation"
+    "bio informatique et modelisation",
+    "bio inspired materials"
    ],
    "vu_dans": {
     "bio informatique et modelisation": [
      "mm:1900276A3F74"
+    ],
+    "bio inspired materials": [
+     "mm:1601194DXQBR"
+    ]
+   }
+  },
+  "bip": {
+   "lectures": [
+    "biologie integrative et physiopathologie"
+   ],
+   "vu_dans": {
+    "biologie integrative et physiopathologie": [
+     "mm:1702739DZ6N1"
+    ]
+   }
+  },
+  "birab": {
+   "lectures": [
+    "bio ingenierie recherche et application biomedicale"
+   ],
+   "vu_dans": {
+    "bio ingenierie recherche et application biomedicale": [
+     "mm:1602144LA1K5"
+    ]
+   }
+  },
+  "bmb": {
+   "lectures": [
+    "biochimie microbiologie et biotechnique"
+   ],
+   "vu_dans": {
+    "biochimie microbiologie et biotechnique": [
+     "mm:2200127PXFRS"
+    ]
+   }
+  },
+  "bmc": {
+   "lectures": [
+    "biologie moleculaire et cellulaire"
+   ],
+   "vu_dans": {
+    "biologie moleculaire et cellulaire": [
+     "mm:1603281XWCYT"
     ]
    }
   },
@@ -152,13 +525,44 @@
     ]
    }
   },
+  "bpma": {
+   "lectures": [
+    "biologie des plantes et microorganismes associes"
+   ],
+   "vu_dans": {
+    "biologie des plantes et microorganismes associes": [
+     "mm:1602127TN1WG"
+    ]
+   }
+  },
   "bss": {
    "lectures": [
     "bsa sciences de la sante"
    ],
    "vu_dans": {
     "bsa sciences de la sante": [
+     "psup:11742",
      "psup:27414"
+    ]
+   }
+  },
+  "btcg": {
+   "lectures": [
+    "biotherapies tissulaires cellulaires et geniques"
+   ],
+   "vu_dans": {
+    "biotherapies tissulaires cellulaires et geniques": [
+     "mm:1501956LWACM"
+    ]
+   }
+  },
+  "bvbe": {
+   "lectures": [
+    "biologie vegetale et biotechnologies environnementales"
+   ],
+   "vu_dans": {
+    "biologie vegetale et biotechnologies environnementales": [
+     "mm:1801063F5ZQG"
     ]
    }
   },
@@ -170,16 +574,6 @@
     "controle audit conseil": [
      "mm:1801128B7K85",
      "mm:1801128BEYUV"
-    ]
-   }
-  },
-  "cadre": {
-   "lectures": [
-    "commerce affaires developpement des relations economiques"
-   ],
-   "vu_dans": {
-    "commerce affaires developpement des relations economiques": [
-     "psup:16833"
     ]
    }
   },
@@ -195,6 +589,16 @@
     ]
    }
   },
+  "cctma": {
+   "lectures": [
+    "chimie computationnelle theorie modelisation et applications"
+   ],
+   "vu_dans": {
+    "chimie computationnelle theorie modelisation et applications": [
+     "mm:1602106VGMAL"
+    ]
+   }
+  },
   "cdl": {
    "lectures": [
     "conception de dispositifs ludiques"
@@ -205,6 +609,79 @@
     ]
    }
   },
+  "cdpi": {
+   "lectures": [
+    "conception et developpement de produits industriels"
+   ],
+   "vu_dans": {
+    "conception et developpement de produits industriels": [
+     "mm:1501547S8DLB",
+     "mm:1501547SNXPM"
+    ]
+   }
+  },
+  "cee": {
+   "lectures": [
+    "controle de l efficacite energetique"
+   ],
+   "vu_dans": {
+    "controle de l efficacite energetique": [
+     "mm:1800159YQ8WY",
+     "mm:1800159YZKCA"
+    ]
+   }
+  },
+  "cei": {
+   "lectures": [
+    "communication des entreprises et des institutions"
+   ],
+   "vu_dans": {
+    "communication des entreprises et des institutions": [
+     "mm:1900122HCK1X"
+    ]
+   }
+  },
+  "cess": {
+   "lectures": [
+    "coordination et expertise en sport sante"
+   ],
+   "vu_dans": {
+    "coordination et expertise en sport sante": [
+     "mm:1800827ZUB8V"
+    ]
+   }
+  },
+  "cfc": {
+   "lectures": [
+    "cancerologie fondamentale et clinique"
+   ],
+   "vu_dans": {
+    "cancerologie fondamentale et clinique": [
+     "mm:1603019MUZ3W",
+     "mm:2100206Z6NLW"
+    ]
+   }
+  },
+  "cge": {
+   "lectures": [
+    "cartographie et gestion de l environnement"
+   ],
+   "vu_dans": {
+    "cartographie et gestion de l environnement": [
+     "mm:2200069A7T2B"
+    ]
+   }
+  },
+  "cgmp": {
+   "lectures": [
+    "conseiller en genetique et medecine predictive"
+   ],
+   "vu_dans": {
+    "conseiller en genetique et medecine predictive": [
+     "mm:1603281XP7GE"
+    ]
+   }
+  },
   "cgpp": {
    "lectures": [
     "controle de gestion et pilotage de la performance"
@@ -212,6 +689,58 @@
    "vu_dans": {
     "controle de gestion et pilotage de la performance": [
      "mm:1604301A85VW"
+    ]
+   }
+  },
+  "ciip": {
+   "lectures": [
+    "communication interculturelle et ingenierie de projets"
+   ],
+   "vu_dans": {
+    "communication interculturelle et ingenierie de projets": [
+     "mm:1900122HEDQN"
+    ]
+   }
+  },
+  "cila": {
+   "lectures": [
+    "commerce international et langues appliquees"
+   ],
+   "vu_dans": {
+    "commerce international et langues appliquees": [
+     "mm:2200194M87MS",
+     "mm:2200194MDWLJ",
+     "mm:2200194MI67F"
+    ]
+   }
+  },
+  "cise": {
+   "lectures": [
+    "communication information en sante et environnement"
+   ],
+   "vu_dans": {
+    "communication information en sante et environnement": [
+     "mm:1900122HZRVD"
+    ]
+   }
+  },
+  "cits": {
+   "lectures": [
+    "cadres d intervention en terrains sensibles"
+   ],
+   "vu_dans": {
+    "cadres d intervention en terrains sensibles": [
+     "mm:1402117RPSKU"
+    ]
+   }
+  },
+  "cmd": {
+   "lectures": [
+    "cursus master doctorat"
+   ],
+   "vu_dans": {
+    "cursus master doctorat": [
+     "mm:1703372STW8A"
     ]
    }
   },
@@ -227,6 +756,16 @@
     ]
    }
   },
+  "cmp": {
+   "lectures": [
+    "culture memoire et politique"
+   ],
+   "vu_dans": {
+    "culture memoire et politique": [
+     "mm:1900365XZITH"
+    ]
+   }
+  },
   "cmsi": {
    "lectures": [
     "conseil et management strategique international"
@@ -234,6 +773,72 @@
    "vu_dans": {
     "conseil et management strategique international": [
      "mm:1604333KEHVB"
+    ]
+   }
+  },
+  "cmt": {
+   "lectures": [
+    "chimie moleculaire et therapeutique"
+   ],
+   "vu_dans": {
+    "chimie moleculaire et therapeutique": [
+     "mm:1701879U7BJP"
+    ]
+   }
+  },
+  "cnad": {
+   "lectures": [
+    "communication numerique et analyse de donnees"
+   ],
+   "vu_dans": {
+    "communication numerique et analyse de donnees": [
+     "mm:1900122HLVYT"
+    ]
+   }
+  },
+  "coab": {
+   "lectures": [
+    "conception des ouvrages d art et des batiments"
+   ],
+   "vu_dans": {
+    "conception des ouvrages d art et des batiments": [
+     "mm:1601853VJ5DL"
+    ]
+   }
+  },
+  "cosic": {
+   "lectures": [
+    "changement organisationnel et social insertion et conseil"
+   ],
+   "vu_dans": {
+    "changement organisationnel et social insertion et conseil": [
+     "mm:1800148MQZT3",
+     "mm:1800148MVD7L"
+    ]
+   }
+  },
+  "cot": {
+   "lectures": [
+    "chimie organique et therapeutique"
+   ],
+   "vu_dans": {
+    "chimie organique et therapeutique": [
+     "mm:2400058P5D17"
+    ]
+   }
+  },
+  "cpe": {
+   "lectures": [
+    "conseiller principal d education",
+    "conseillers principaux d education"
+   ],
+   "vu_dans": {
+    "conseiller principal d education": [
+     "mm:1302549P35RQ",
+     "mm:1602315XCRYM"
+    ],
+    "conseillers principaux d education": [
+     "mm:1501454RUFTB"
     ]
    }
   },
@@ -257,13 +862,55 @@
     ]
    }
   },
+  "cpre": {
+   "lectures": [
+    "chimie pollutions risques environnements"
+   ],
+   "vu_dans": {
+    "chimie pollutions risques environnements": [
+     "mm:1800503XDTVQ"
+    ]
+   }
+  },
+  "crb": {
+   "lectures": [
+    "conception et realisation de batiments"
+   ],
+   "vu_dans": {
+    "conception et realisation de batiments": [
+     "mm:1702098GVEZX"
+    ]
+   }
+  },
   "creea": {
    "lectures": [
     "commerce et relations economiques europe asie"
    ],
    "vu_dans": {
     "commerce et relations economiques europe asie": [
+     "mm:1702327FP81R",
      "mm:2200098GKQ7X"
+    ]
+   }
+  },
+  "crn": {
+   "lectures": [
+    "concepteur de ressources numeriques"
+   ],
+   "vu_dans": {
+    "concepteur de ressources numeriques": [
+     "mm:1602294ZG2XU",
+     "mm:1602294ZZ3B6"
+    ]
+   }
+  },
+  "crt": {
+   "lectures": [
+    "cancerologie et recherche translationnelle"
+   ],
+   "vu_dans": {
+    "cancerologie et recherche translationnelle": [
+     "mm:1800530BBQ4F"
     ]
    }
   },
@@ -277,13 +924,90 @@
     ]
    }
   },
+  "csc": {
+   "lectures": [
+    "construction des societes contemporaines"
+   ],
+   "vu_dans": {
+    "construction des societes contemporaines": [
+     "mm:1602758DAX1P",
+     "mm:1602758DFW2V",
+     "mm:1602758DHRUP"
+    ]
+   }
+  },
+  "csec": {
+   "lectures": [
+    "conception de systemes electroniques et communicants"
+   ],
+   "vu_dans": {
+    "conception de systemes electroniques et communicants": [
+     "mm:1800159YJB2Z",
+     "mm:1800159YP127"
+    ]
+   }
+  },
+  "csils": {
+   "lectures": [
+    "complex systems in life science"
+   ],
+   "vu_dans": {
+    "complex systems in life science": [
+     "mm:1603019M1432",
+     "mm:2100206ZV463"
+    ]
+   }
+  },
+  "csir": {
+   "lectures": [
+    "changement social intervention et regulation"
+   ],
+   "vu_dans": {
+    "changement social intervention et regulation": [
+     "mm:1900289QXGNJ"
+    ]
+   }
+  },
   "csv": {
    "lectures": [
     "chimie sciences de la vie"
    ],
    "vu_dans": {
     "chimie sciences de la vie": [
+     "psup:23659",
      "psup:27025"
+    ]
+   }
+  },
+  "ctdn": {
+   "lectures": [
+    "commerce trilingue durable et numerique"
+   ],
+   "vu_dans": {
+    "commerce trilingue durable et numerique": [
+     "mm:1900191HKBW1",
+     "mm:1900191HKXF6",
+     "mm:1900191HMZEB"
+    ]
+   }
+  },
+  "cti": {
+   "lectures": [
+    "cooperation transfrontaliere et interterritoriale"
+   ],
+   "vu_dans": {
+    "cooperation transfrontaliere et interterritoriale": [
+     "mm:1601608DTK3F"
+    ]
+   }
+  },
+  "ctm": {
+   "lectures": [
+    "chimie theorique modelisation"
+   ],
+   "vu_dans": {
+    "chimie theorique modelisation": [
+     "mm:1501477RC7K2"
     ]
    }
   },
@@ -298,6 +1022,146 @@
     ]
    }
   },
+  "dccl": {
+   "lectures": [
+    "droit et contentieux des contrats et des libertes"
+   ],
+   "vu_dans": {
+    "droit et contentieux des contrats et des libertes": [
+     "mm:1601642R6SFP"
+    ]
+   }
+  },
+  "dcdf": {
+   "lectures": [
+    "droit constitutionnel et droits fondamentaux"
+   ],
+   "vu_dans": {
+    "droit constitutionnel et droits fondamentaux": [
+     "mm:1604316SAEM8"
+    ]
+   }
+  },
+  "dean": {
+   "lectures": [
+    "droit europeen des affaires et du numerique"
+   ],
+   "vu_dans": {
+    "droit europeen des affaires et du numerique": [
+     "mm:1601608DWE62"
+    ]
+   }
+  },
+  "deap": {
+   "lectures": [
+    "droit europeen de l action publique"
+   ],
+   "vu_dans": {
+    "droit europeen de l action publique": [
+     "mm:1601608DTCS7"
+    ]
+   }
+  },
+  "deue": {
+   "lectures": [
+    "droit economique de l union europeenne"
+   ],
+   "vu_dans": {
+    "droit economique de l union europeenne": [
+     "mm:1800553BKH5L"
+    ]
+   }
+  },
+  "dfles": {
+   "lectures": [
+    "didactique du francais langue etrangere et seconde"
+   ],
+   "vu_dans": {
+    "didactique du francais langue etrangere et seconde": [
+     "mm:1502513SK1Y2"
+    ]
+   }
+  },
+  "diec": {
+   "lectures": [
+    "droits international europeens et compare"
+   ],
+   "vu_dans": {
+    "droits international europeens et compare": [
+     "mm:2200249W345Q"
+    ]
+   }
+  },
+  "diem": {
+   "lectures": [
+    "droit interne et europeen des mineurs"
+   ],
+   "vu_dans": {
+    "droit interne et europeen des mineurs": [
+     "mm:1601608DMP1V"
+    ]
+   }
+  },
+  "dmam": {
+   "lectures": [
+    "droit de la mer et des activites maritimes"
+   ],
+   "vu_dans": {
+    "droit de la mer et des activites maritimes": [
+     "mm:1800553B374K"
+    ]
+   }
+  },
+  "dpaci": {
+   "lectures": [
+    "developpement de projets artistiques et culturels internationaux"
+   ],
+   "vu_dans": {
+    "developpement de projets artistiques et culturels internationaux": [
+     "mm:1603274P57QR"
+    ]
+   }
+  },
+  "dpai": {
+   "lectures": [
+    "droit du patrimoine et des activites immobilieres"
+   ],
+   "vu_dans": {
+    "droit du patrimoine et des activites immobilieres": [
+     "mm:2200079MVJB1"
+    ]
+   }
+  },
+  "dpci": {
+   "lectures": [
+    "droit et pratique du commerce international"
+   ],
+   "vu_dans": {
+    "droit et pratique du commerce international": [
+     "mm:1800553BDLAI"
+    ]
+   }
+  },
+  "dpei": {
+   "lectures": [
+    "droit penal europeen et international"
+   ],
+   "vu_dans": {
+    "droit penal europeen et international": [
+     "mm:1601608D4YDJ"
+    ]
+   }
+  },
+  "dpf": {
+   "lectures": [
+    "droit public fondamental"
+   ],
+   "vu_dans": {
+    "droit public fondamental": [
+     "mm:1604316S35C8"
+    ]
+   }
+  },
   "dsc": {
    "lectures": [
     "donnees et sytemes connectes"
@@ -305,6 +1169,26 @@
    "vu_dans": {
     "donnees et sytemes connectes": [
      "mm:1601916NEJ7U"
+    ]
+   }
+  },
+  "dsem": {
+   "lectures": [
+    "didactique des sciences experimentales et des mathematiques"
+   ],
+   "vu_dans": {
+    "didactique des sciences experimentales et des mathematiques": [
+     "mm:1602809JJ7Z3"
+    ]
+   }
+  },
+  "dsi": {
+   "lectures": [
+    "domaine scientifique et industriel"
+   ],
+   "vu_dans": {
+    "domaine scientifique et industriel": [
+     "mm:1302893N6B42"
     ]
    }
   },
@@ -329,6 +1213,87 @@
     ]
    }
   },
+  "dssae": {
+   "lectures": [
+    "droit de la securite sanitaire alimentaire et environnementale"
+   ],
+   "vu_dans": {
+    "droit de la securite sanitaire alimentaire et environnementale": [
+     "mm:1900185BP4DM"
+    ]
+   }
+  },
+  "dtae": {
+   "lectures": [
+    "developpement des territoires amenagement et environnement"
+   ],
+   "vu_dans": {
+    "developpement des territoires amenagement et environnement": [
+     "mm:1501030E7K2Q"
+    ]
+   }
+  },
+  "eal": {
+   "lectures": [
+    "english applied linguistics"
+   ],
+   "vu_dans": {
+    "english applied linguistics": [
+     "mm:2500003D2RQC"
+    ]
+   }
+  },
+  "eapp": {
+   "lectures": [
+    "enquetes et analyse des processus politiques"
+   ],
+   "vu_dans": {
+    "enquetes et analyse des processus politiques": [
+     "mm:1602831HM1JS"
+    ]
+   }
+  },
+  "eav": {
+   "lectures": [
+    "enfance adolescence et vieillissement"
+   ],
+   "vu_dans": {
+    "enfance adolescence et vieillissement": [
+     "mm:2400053HZ1IQ"
+    ]
+   }
+  },
+  "ebm": {
+   "lectures": [
+    "ecosystemes et bioproduction marine"
+   ],
+   "vu_dans": {
+    "ecosystemes et bioproduction marine": [
+     "mm:2200069AESHN"
+    ]
+   }
+  },
+  "ecc": {
+   "lectures": [
+    "ethologie et cognition comparees"
+   ],
+   "vu_dans": {
+    "ethologie et cognition comparees": [
+     "mm:2100209C2VJZ"
+    ]
+   }
+  },
+  "ecm": {
+   "lectures": [
+    "elaboration et caracterisation des materiaux"
+   ],
+   "vu_dans": {
+    "elaboration et caracterisation des materiaux": [
+     "mm:1800184A1EVS",
+     "mm:1800184A4HZT"
+    ]
+   }
+  },
   "edti": {
    "lectures": [
     "economie du developpement touristique international"
@@ -337,6 +1302,77 @@
     "economie du developpement touristique international": [
      "mm:1604339S37TW",
      "mm:1604339SNCMJ"
+    ]
+   }
+  },
+  "eef": {
+   "lectures": [
+    "ecologie evolutive et fonctionnelle"
+   ],
+   "vu_dans": {
+    "ecologie evolutive et fonctionnelle": [
+     "mm:1900311PPR8X"
+    ]
+   }
+  },
+  "eeg": {
+   "lectures": [
+    "ecologie evolution genomique"
+   ],
+   "vu_dans": {
+    "ecologie evolution genomique": [
+     "mm:1603387MYSVB"
+    ]
+   }
+  },
+  "efce": {
+   "lectures": [
+    "ecologie fonctionnelle comportementale et evolutive"
+   ],
+   "vu_dans": {
+    "ecologie fonctionnelle comportementale et evolutive": [
+     "mm:1701616HPDIM"
+    ]
+   }
+  },
+  "efec": {
+   "lectures": [
+    "education formation enseignement culture"
+   ],
+   "vu_dans": {
+    "education formation enseignement culture": [
+     "psup:17345",
+     "psup:18641"
+    ]
+   }
+  },
+  "efhisi": {
+   "lectures": [
+    "ergonomie facteurs humains et ingenierie des systemes d information"
+   ],
+   "vu_dans": {
+    "ergonomie facteurs humains et ingenierie des systemes d information": [
+     "mm:1800813JKLD1"
+    ]
+   }
+  },
+  "efisee": {
+   "lectures": [
+    "education familiale et interventions socio educatives en europe"
+   ],
+   "vu_dans": {
+    "education familiale et interventions socio educatives en europe": [
+     "mm:1402117RWQGY"
+    ]
+   }
+  },
+  "egen": {
+   "lectures": [
+    "ecologie et gestion des ecosystemes naturels"
+   ],
+   "vu_dans": {
+    "ecologie et gestion des ecosystemes naturels": [
+     "mm:1501316RJR1F"
     ]
    }
   },
@@ -350,6 +1386,16 @@
     ]
    }
   },
+  "egpr": {
+   "lectures": [
+    "expression genique et proteines recombinantes"
+   ],
+   "vu_dans": {
+    "expression genique et proteines recombinantes": [
+     "mm:1602144L71SZ"
+    ]
+   }
+  },
   "egr": {
    "lectures": [
     "economie et gouvernance des risques"
@@ -360,6 +1406,80 @@
     ]
    }
   },
+  "egtp": {
+   "lectures": [
+    "evaluation gestion et traitement des pollutions"
+   ],
+   "vu_dans": {
+    "evaluation gestion et traitement des pollutions": [
+     "mm:1602999RQ5KH"
+    ]
+   }
+  },
+  "ehha": {
+   "lectures": [
+    "etudes hispaniques et hispano americaines"
+   ],
+   "vu_dans": {
+    "etudes hispaniques et hispano americaines": [
+     "mm:1900116BFCTV"
+    ]
+   }
+  },
+  "eie": {
+   "lectures": [
+    "etudes interculturelles europeennes"
+   ],
+   "vu_dans": {
+    "etudes interculturelles europeennes": [
+     "mm:1702629J8JG6",
+     "mm:1702629JCEJ3",
+     "mm:1702629JF2RJ"
+    ]
+   }
+  },
+  "eiffale": {
+   "lectures": [
+    "enseignement et ingenierie de formation en francais et anglais langues etrangeres"
+   ],
+   "vu_dans": {
+    "enseignement et ingenierie de formation en francais et anglais langues etrangeres": [
+     "mm:2100183ZX64J"
+    ]
+   }
+  },
+  "eips": {
+   "lectures": [
+    "evaluation et ingenierie de la performance sportive"
+   ],
+   "vu_dans": {
+    "evaluation et ingenierie de la performance sportive": [
+     "mm:1603170BBJD8"
+    ]
+   }
+  },
+  "elf": {
+   "lectures": [
+    "etude de la langue francaise"
+   ],
+   "vu_dans": {
+    "etude de la langue francaise": [
+     "psup:28937",
+     "psup:44434"
+    ]
+   }
+  },
+  "emcc": {
+   "lectures": [
+    "education musicale et chant choral"
+   ],
+   "vu_dans": {
+    "education musicale et chant choral": [
+     "mm:1502794XIA6J",
+     "mm:1502794XRSN8"
+    ]
+   }
+  },
   "emdm": {
    "lectures": [
     "etudes de marche et decision marketing"
@@ -367,16 +1487,6 @@
    "vu_dans": {
     "etudes de marche et decision marketing": [
      "mm:1604334M4HMT"
-    ]
-   }
-  },
-  "eme": {
-   "lectures": [
-    "economie et management de l environnement"
-   ],
-   "vu_dans": {
-    "economie et management de l environnement": [
-     "mm:2200090YG3MU"
     ]
    }
   },
@@ -408,6 +1518,37 @@
    "vu_dans": {
     "economie et management des industries du commerce et de la distribution": [
      "mm:1800546UAQHY"
+    ]
+   }
+  },
+  "emo": {
+   "lectures": [
+    "etudes moyen orientales"
+   ],
+   "vu_dans": {
+    "etudes moyen orientales": [
+     "mm:2200133VSDHF"
+    ]
+   }
+  },
+  "emois": {
+   "lectures": [
+    "education management des organisations et ingenierie en sante"
+   ],
+   "vu_dans": {
+    "education management des organisations et ingenierie en sante": [
+     "mm:1801074T43AH",
+     "mm:1801074TR1HY"
+    ]
+   }
+  },
+  "emp": {
+   "lectures": [
+    "ergonomie mouvement prevention"
+   ],
+   "vu_dans": {
+    "ergonomie mouvement prevention": [
+     "mm:1800152RYDUS"
     ]
    }
   },
@@ -443,6 +1584,131 @@
     ]
    }
   },
+  "epfh": {
+   "lectures": [
+    "ergonomie psychologie des facteurs humains"
+   ],
+   "vu_dans": {
+    "ergonomie psychologie des facteurs humains": [
+     "mm:1701740T36KA"
+    ]
+   }
+  },
+  "epgsr": {
+   "lectures": [
+    "enjeux des pouvoirs des guerres des savoirs et des religions"
+   ],
+   "vu_dans": {
+    "enjeux des pouvoirs des guerres des savoirs et des religions": [
+     "mm:1800199S1GZI"
+    ]
+   }
+  },
+  "eppmop": {
+   "lectures": [
+    "expert en preparation physique et mentale et optimisation de la performance"
+   ],
+   "vu_dans": {
+    "expert en preparation physique et mentale et optimisation de la performance": [
+     "mm:1603251P4ZHJ"
+    ]
+   }
+  },
+  "eprp": {
+   "lectures": [
+    "evaluation et prevention des risques professionnels"
+   ],
+   "vu_dans": {
+    "evaluation et prevention des risques professionnels": [
+     "mm:1701951X8PWE"
+    ]
+   }
+  },
+  "eps": {
+   "lectures": [
+    "education physique et sportive"
+   ],
+   "vu_dans": {
+    "education physique et sportive": [
+     "mm:1302615LWSNT",
+     "mm:1302652BRQBY",
+     "mm:1302893N2V1G"
+    ]
+   }
+  },
+  "eric": {
+   "lectures": [
+    "europe et relations internationales contemporaines"
+   ],
+   "vu_dans": {
+    "europe et relations internationales contemporaines": [
+     "mm:1800199S6QXA"
+    ]
+   }
+  },
+  "eset": {
+   "lectures": [
+    "electronique des systemes embarques et telecommunications"
+   ],
+   "vu_dans": {
+    "electronique des systemes embarques et telecommunications": [
+     "mm:1603154J4X7G"
+    ]
+   }
+  },
+  "esps": {
+   "lectures": [
+    "economie science politique sociologie"
+   ],
+   "vu_dans": {
+    "economie science politique sociologie": [
+     "psup:32867",
+     "psup:39967",
+     "psup:47449"
+    ]
+   }
+  },
+  "eta": {
+   "lectures": [
+    "environnements territoire acteurs"
+   ],
+   "vu_dans": {
+    "environnements territoire acteurs": [
+     "mm:1702594W84U7"
+    ]
+   }
+  },
+  "etcc": {
+   "lectures": [
+    "etudes theatrales choregraphiques et circassiennes"
+   ],
+   "vu_dans": {
+    "etudes theatrales choregraphiques et circassiennes": [
+     "mm:1602820WUFGZ"
+    ]
+   }
+  },
+  "etpa": {
+   "lectures": [
+    "education therapeutique du patient et addictologie"
+   ],
+   "vu_dans": {
+    "education therapeutique du patient et addictologie": [
+     "mm:1701951XTQUI"
+    ]
+   }
+  },
+  "ettap": {
+   "lectures": [
+    "environnement territoires en transitions amenagement et participation"
+   ],
+   "vu_dans": {
+    "environnement territoires en transitions amenagement et participation": [
+     "mm:1702703PWZB5",
+     "mm:1702703PYPLG"
+    ]
+   }
+  },
   "fam": {
    "lectures": [
     "finance et asset management"
@@ -450,6 +1716,36 @@
    "vu_dans": {
     "finance et asset management": [
      "mm:1604326CZFCS"
+    ]
+   }
+  },
+  "fle": {
+   "lectures": [
+    "francais langue etrangere"
+   ],
+   "vu_dans": {
+    "francais langue etrangere": [
+     "mm:1702407TWX2P"
+    ]
+   }
+  },
+  "fles": {
+   "lectures": [
+    "francais langue etrangere et seconde"
+   ],
+   "vu_dans": {
+    "francais langue etrangere et seconde": [
+     "psup:39071"
+    ]
+   }
+  },
+  "fru": {
+   "lectures": [
+    "francais au royaume uni"
+   ],
+   "vu_dans": {
+    "francais au royaume uni": [
+     "mm:1502513SKFZP"
     ]
    }
   },
@@ -463,6 +1759,36 @@
     ]
    }
   },
+  "geci": {
+   "lectures": [
+    "gestion editoriale et communication internet"
+   ],
+   "vu_dans": {
+    "gestion editoriale et communication internet": [
+     "mm:1603158N6QLW"
+    ]
+   }
+  },
+  "geps": {
+   "lectures": [
+    "genre egalite et politiques sociales"
+   ],
+   "vu_dans": {
+    "genre egalite et politiques sociales": [
+     "mm:1603167Y3FP2"
+    ]
+   }
+  },
+  "gfd": {
+   "lectures": [
+    "gouvernance et financement du developpement"
+   ],
+   "vu_dans": {
+    "gouvernance et financement du developpement": [
+     "mm:1800553BQYK5"
+    ]
+   }
+  },
   "gff": {
    "lectures": [
     "gestion financiere et fiscalite"
@@ -470,6 +1796,16 @@
    "vu_dans": {
     "gestion financiere et fiscalite": [
      "mm:1604326C75UE"
+    ]
+   }
+  },
+  "ggb": {
+   "lectures": [
+    "genetique genomique et biotechnologies"
+   ],
+   "vu_dans": {
+    "genetique genomique et biotechnologies": [
+     "mm:1701951XUDTK"
     ]
    }
   },
@@ -483,6 +1819,16 @@
     ]
    }
   },
+  "ghbv": {
+   "lectures": [
+    "gestion des habitats et des bassins versants"
+   ],
+   "vu_dans": {
+    "gestion des habitats et des bassins versants": [
+     "mm:2200091ZDYUN"
+    ]
+   }
+  },
   "gig": {
    "lectures": [
     "geometrie et informatique graphique"
@@ -490,6 +1836,36 @@
    "vu_dans": {
     "geometrie et informatique graphique": [
      "mm:1800865R47AQ"
+    ]
+   }
+  },
+  "giss": {
+   "lectures": [
+    "gestion des institutions et services de sante"
+   ],
+   "vu_dans": {
+    "gestion des institutions et services de sante": [
+     "mm:1601790BCUJA"
+    ]
+   }
+  },
+  "gizmat": {
+   "lectures": [
+    "gestion integree des zoonoses et maladies animales tropicales"
+   ],
+   "vu_dans": {
+    "gestion integree des zoonoses et maladies animales tropicales": [
+     "mm:1603019M4K3C"
+    ]
+   }
+  },
+  "glc": {
+   "lectures": [
+    "genre litteratures cultures"
+   ],
+   "vu_dans": {
+    "genre litteratures cultures": [
+     "mm:1601586EXCSY"
     ]
    }
   },
@@ -501,6 +1877,27 @@
     "gestion des littoraux et des mers": [
      "mm:1501696DNB7Q",
      "mm:1501696DVJXH"
+    ]
+   }
+  },
+  "gms": {
+   "lectures": [
+    "geomatique et modelisation spatiale"
+   ],
+   "vu_dans": {
+    "geomatique et modelisation spatiale": [
+     "mm:1800863PW6GM"
+    ]
+   }
+  },
+  "gpf": {
+   "lectures": [
+    "genie des produits formules"
+   ],
+   "vu_dans": {
+    "genie des produits formules": [
+     "mm:1800317V6WLC",
+     "mm:1800317VGQB6"
     ]
    }
   },
@@ -524,6 +1921,26 @@
     ]
    }
   },
+  "grt": {
+   "lectures": [
+    "geologie des ressources et des territoires"
+   ],
+   "vu_dans": {
+    "geologie des ressources et des territoires": [
+     "mm:1800860KIPXW"
+    ]
+   }
+  },
+  "gvcs": {
+   "lectures": [
+    "gastronomie vins cultures et societes"
+   ],
+   "vu_dans": {
+    "gastronomie vins cultures et societes": [
+     "mm:1602550CIXPN"
+    ]
+   }
+  },
   "gvtp": {
    "lectures": [
     "gestion et valorisation touristique des patrimoines"
@@ -532,6 +1949,66 @@
     "gestion et valorisation touristique des patrimoines": [
      "mm:1604339S8BU7",
      "mm:1604339SR7Q6"
+    ]
+   }
+  },
+  "hamc": {
+   "lectures": [
+    "histoire de l art moderne et contemporain"
+   ],
+   "vu_dans": {
+    "histoire de l art moderne et contemporain": [
+     "mm:1601414T4MHT"
+    ]
+   }
+  },
+  "hhge": {
+   "lectures": [
+    "hydrologie hydrogeologie geochimie environnementale"
+   ],
+   "vu_dans": {
+    "hydrologie hydrogeologie geochimie environnementale": [
+     "mm:1801055XNX1F"
+    ]
+   }
+  },
+  "hiap": {
+   "lectures": [
+    "histoire innovation et affaires publiques"
+   ],
+   "vu_dans": {
+    "histoire innovation et affaires publiques": [
+     "mm:1900252Z1UI8"
+    ]
+   }
+  },
+  "hmm": {
+   "lectures": [
+    "histoire memoire medias"
+   ],
+   "vu_dans": {
+    "histoire memoire medias": [
+     "mm:1602758D5MSW"
+    ]
+   }
+  },
+  "hpjm": {
+   "lectures": [
+    "histoire de la pensee juridique moderne"
+   ],
+   "vu_dans": {
+    "histoire de la pensee juridique moderne": [
+     "mm:1604316S8LP3"
+    ]
+   }
+  },
+  "htar": {
+   "lectures": [
+    "histoire et technologie de l art et de la restauration"
+   ],
+   "vu_dans": {
+    "histoire et technologie de l art et de la restauration": [
+     "mm:1604341UVCYM"
     ]
    }
   },
@@ -566,6 +2043,67 @@
     ]
    }
   },
+  "icbm": {
+   "lectures": [
+    "interface chimie biologie medicament"
+   ],
+   "vu_dans": {
+    "interface chimie biologie medicament": [
+     "mm:1603097XADSL"
+    ]
+   }
+  },
+  "icfi": {
+   "lectures": [
+    "industries culturelles france italie"
+   ],
+   "vu_dans": {
+    "industries culturelles france italie": [
+     "mm:1900116BNEX8"
+    ]
+   }
+  },
+  "icmp": {
+   "lectures": [
+    "industries creatives et management de projets"
+   ],
+   "vu_dans": {
+    "industries creatives et management de projets": [
+     "mm:1900156VVCYT"
+    ]
+   }
+  },
+  "icsi": {
+   "lectures": [
+    "international chimie aux surfaces et aux interfaces"
+   ],
+   "vu_dans": {
+    "international chimie aux surfaces et aux interfaces": [
+     "mm:1602106V5L1M"
+    ]
+   }
+  },
+  "idbci": {
+   "lectures": [
+    "ingenierie durable des batiments communicants intelligents"
+   ],
+   "vu_dans": {
+    "ingenierie durable des batiments communicants intelligents": [
+     "mm:2400196PG2ID"
+    ]
+   }
+  },
+  "idim": {
+   "lectures": [
+    "ingenierie du diagnostic de l instrumentation et de la mesure"
+   ],
+   "vu_dans": {
+    "ingenierie du diagnostic de l instrumentation et de la mesure": [
+     "mm:1603002UFBGX",
+     "mm:1603002UJBS1"
+    ]
+   }
+  },
   "idl": {
    "lectures": [
     "ingenierie du developpement logiciel"
@@ -586,6 +2124,17 @@
     ]
    }
   },
+  "ieen": {
+   "lectures": [
+    "ingenierie environnementale et energie nouvelles"
+   ],
+   "vu_dans": {
+    "ingenierie environnementale et energie nouvelles": [
+     "mm:1800741FCATL",
+     "mm:1800741FYFLH"
+    ]
+   }
+  },
   "ief": {
    "lectures": [
     "ingenierie economique et financiere"
@@ -593,6 +2142,46 @@
    "vu_dans": {
     "ingenierie economique et financiere": [
      "mm:1702022Z6D82"
+    ]
+   }
+  },
+  "iemh": {
+   "lectures": [
+    "ingenierie et ergonomie du mouvement humain"
+   ],
+   "vu_dans": {
+    "ingenierie et ergonomie du mouvement humain": [
+     "mm:1800830C28BN"
+    ]
+   }
+  },
+  "iffa": {
+   "lectures": [
+    "ingenieur de formation et formateur d adultes"
+   ],
+   "vu_dans": {
+    "ingenieur de formation et formateur d adultes": [
+     "mm:1302358GK538"
+    ]
+   }
+  },
+  "ifmn": {
+   "lectures": [
+    "ingenierie de la formation et medias numeriques"
+   ],
+   "vu_dans": {
+    "ingenierie de la formation et medias numeriques": [
+     "mm:1603001TUAEY"
+    ]
+   }
+  },
+  "ifv": {
+   "lectures": [
+    "ingenierie des filieres vegetales"
+   ],
+   "vu_dans": {
+    "ingenierie des filieres vegetales": [
+     "mm:1801063FNTM3"
     ]
    }
   },
@@ -604,6 +2193,16 @@
     "interactions homme machine": [
      "mm:1602488KCNQ2",
      "mm:1602488KQKHT"
+    ]
+   }
+  },
+  "ills": {
+   "lectures": [
+    "italie litterature langue et societe"
+   ],
+   "vu_dans": {
+    "italie litterature langue et societe": [
+     "mm:1900116BDS8Q"
     ]
    }
   },
@@ -633,6 +2232,17 @@
     ]
    }
   },
+  "imeca": {
+   "lectures": [
+    "ingenierie des materiaux elaboration caracterisation applications"
+   ],
+   "vu_dans": {
+    "ingenierie des materiaux elaboration caracterisation applications": [
+     "mm:1601194DLBFH",
+     "mm:1601194DRLVI"
+    ]
+   }
+  },
   "imepp": {
    "lectures": [
     "ingenierie management et evaluation des politiques publiques"
@@ -640,6 +2250,16 @@
    "vu_dans": {
     "ingenierie management et evaluation des politiques publiques": [
      "mm:1702506AIMJ4"
+    ]
+   }
+  },
+  "imhe": {
+   "lectures": [
+    "interactions microorganismes hotes environnements"
+   ],
+   "vu_dans": {
+    "interactions microorganismes hotes environnements": [
+     "mm:1501396CCH5K"
     ]
    }
   },
@@ -654,6 +2274,77 @@
     ]
    }
   },
+  "ipa": {
+   "lectures": [
+    "ingenierie de la production alimentaire"
+   ],
+   "vu_dans": {
+    "ingenierie de la production alimentaire": [
+     "mm:1801063FSH3D"
+    ]
+   }
+  },
+  "ipc": {
+   "lectures": [
+    "ingenierie psychosociale et cognitive"
+   ],
+   "vu_dans": {
+    "ingenierie psychosociale et cognitive": [
+     "mm:1701740TV6AX"
+    ]
+   }
+  },
+  "ipfa": {
+   "lectures": [
+    "ingenierie pedagogique en formation d adultes"
+   ],
+   "vu_dans": {
+    "ingenierie pedagogique en formation d adultes": [
+     "mm:1402117RQGBD"
+    ]
+   }
+  },
+  "ipm": {
+   "lectures": [
+    "interactions plantes microorganismes"
+   ],
+   "vu_dans": {
+    "interactions plantes microorganismes": [
+     "mm:1501396CDHJC"
+    ]
+   }
+  },
+  "ipn": {
+   "lectures": [
+    "ingenierie pedagogique et numerique"
+   ],
+   "vu_dans": {
+    "ingenierie pedagogique et numerique": [
+     "mm:1702052G5YEC"
+    ]
+   }
+  },
+  "irhpm": {
+   "lectures": [
+    "ingenierie de la reeducation du handicap et de la performance motrice"
+   ],
+   "vu_dans": {
+    "ingenierie de la reeducation du handicap et de la performance motrice": [
+     "mm:1801074T2C7G",
+     "mm:1801074TAMGE"
+    ]
+   }
+  },
+  "irp": {
+   "lectures": [
+    "initiation a la recherche en philosophie"
+   ],
+   "vu_dans": {
+    "initiation a la recherche en philosophie": [
+     "mm:1702466GSEC7"
+    ]
+   }
+  },
   "isads": {
    "lectures": [
     "ingenierie statistique actuariat et data science"
@@ -661,6 +2352,51 @@
    "vu_dans": {
     "ingenierie statistique actuariat et data science": [
      "mm:1501354GXU15"
+    ]
+   }
+  },
+  "ishm": {
+   "lectures": [
+    "ingenierie des systemes humain machine"
+   ],
+   "vu_dans": {
+    "ingenierie des systemes humain machine": [
+     "mm:1800159Y6UIL",
+     "mm:1800159Y7FB1"
+    ]
+   }
+  },
+  "isi": {
+   "lectures": [
+    "ingenierie de la securite incendie",
+    "ingenierie de la statistique et informatique"
+   ],
+   "vu_dans": {
+    "ingenierie de la securite incendie": [
+     "mm:1800847WA178"
+    ],
+    "ingenierie de la statistique et informatique": [
+     "psup:48585"
+    ]
+   }
+  },
+  "isme": {
+   "lectures": [
+    "information scientifique et mediation en environnement"
+   ],
+   "vu_dans": {
+    "information scientifique et mediation en environnement": [
+     "mm:1800874ANW4X"
+    ]
+   }
+  },
+  "istr": {
+   "lectures": [
+    "ingenierie des systemes temps reel"
+   ],
+   "vu_dans": {
+    "ingenierie des systemes temps reel": [
+     "mm:1603154J2LSA"
     ]
    }
   },
@@ -674,6 +2410,110 @@
     ]
    }
   },
+  "jet": {
+   "lectures": [
+    "journalisme environnemental de la transition"
+   ],
+   "vu_dans": {
+    "journalisme environnemental de la transition": [
+     "mm:2400147KZ745"
+    ]
+   }
+  },
+  "jma": {
+   "lectures": [
+    "jazz et musiques actuelles"
+   ],
+   "vu_dans": {
+    "jazz et musiques actuelles": [
+     "psup:32133"
+    ]
+   }
+  },
+  "laci": {
+   "lectures": [
+    "langues affaires commerce international"
+   ],
+   "vu_dans": {
+    "langues affaires commerce international": [
+     "mm:1800509D32GU"
+    ]
+   }
+  },
+  "lacs": {
+   "lectures": [
+    "linguistique appliquee et communication specialisee"
+   ],
+   "vu_dans": {
+    "linguistique appliquee et communication specialisee": [
+     "mm:2200232CGDA1",
+     "mm:2200232CGDFN",
+     "mm:2200232CGEAV"
+    ]
+   }
+  },
+  "lea": {
+   "lectures": [
+    "langues etrangeres appliquee",
+    "langues etrangeres appliquees"
+   ],
+   "vu_dans": {
+    "langues etrangeres appliquee": [
+     "psup:14680"
+    ],
+    "langues etrangeres appliquees": [
+     "psup:23565",
+     "psup:3072",
+     "psup:3075"
+    ]
+   }
+  },
+  "lfa": {
+   "lectures": [
+    "licence franco allemande"
+   ],
+   "vu_dans": {
+    "licence franco allemande": [
+     "psup:32089"
+    ]
+   }
+  },
+  "litl": {
+   "lectures": [
+    "linguistique informatique technologies du langage"
+   ],
+   "vu_dans": {
+    "linguistique informatique technologies du langage": [
+     "mm:1602694JZ6JI"
+    ]
+   }
+  },
+  "llca": {
+   "lectures": [
+    "langues litteratures et cultures de l antiquite"
+   ],
+   "vu_dans": {
+    "langues litteratures et cultures de l antiquite": [
+     "mm:1601126EFV3W"
+    ]
+   }
+  },
+  "llcer": {
+   "lectures": [
+    "langues litteratures et civilisations etrangeres et regionales",
+    "langues litteratures et cultures etrangeres et regionales"
+   ],
+   "vu_dans": {
+    "langues litteratures et civilisations etrangeres et regionales": [
+     "psup:24466",
+     "psup:24467",
+     "psup:24468"
+    ],
+    "langues litteratures et cultures etrangeres et regionales": [
+     "psup:23565"
+    ]
+   }
+  },
   "lmd": {
    "lectures": [
     "logistique marketing distribution"
@@ -681,6 +2521,31 @@
    "vu_dans": {
     "logistique marketing distribution": [
      "mm:1604334MPMTK"
+    ]
+   }
+  },
+  "lsf": {
+   "lectures": [
+    "langue des signes francaise",
+    "langues des signes francaise"
+   ],
+   "vu_dans": {
+    "langue des signes francaise": [
+     "mm:1502513SX27K"
+    ],
+    "langues des signes francaise": [
+     "psup:39070",
+     "psup:39071"
+    ]
+   }
+  },
+  "lstl": {
+   "lectures": [
+    "linguistique et stylistique des textes litteraires"
+   ],
+   "vu_dans": {
+    "linguistique et stylistique des textes litteraires": [
+     "mm:1602346FRWAN"
     ]
    }
   },
@@ -694,13 +2559,37 @@
     ]
    }
   },
+  "lttac": {
+   "lectures": [
+    "lexicographie terminographie et traitement automatique de corpus"
+   ],
+   "vu_dans": {
+    "lexicographie terminographie et traitement automatique de corpus": [
+     "mm:1502513SCGTD"
+    ]
+   }
+  },
+  "mab": {
+   "lectures": [
+    "man and biosphere"
+   ],
+   "vu_dans": {
+    "man and biosphere": [
+     "mm:1603077ABUEY"
+    ]
+   }
+  },
   "mac": {
    "lectures": [
-    "management de l art et de la culture"
+    "management de l art et de la culture",
+    "mediation artistique et culturelle"
    ],
    "vu_dans": {
     "management de l art et de la culture": [
      "mm:2400145HMLJ4"
+    ],
+    "mediation artistique et culturelle": [
+     "mm:2100183ZXJDE"
     ]
    }
   },
@@ -714,6 +2603,16 @@
     ]
    }
   },
+  "man": {
+   "lectures": [
+    "materiaux avances et nanaomateriaux"
+   ],
+   "vu_dans": {
+    "materiaux avances et nanaomateriaux": [
+     "mm:1502605SB2DQ"
+    ]
+   }
+  },
   "mass": {
    "lectures": [
     "mathematiques appliquees et sciences sociales"
@@ -724,6 +2623,16 @@
     ]
    }
   },
+  "mca": {
+   "lectures": [
+    "mediation et creation artistique"
+   ],
+   "vu_dans": {
+    "mediation et creation artistique": [
+     "mm:1900336R3P1S"
+    ]
+   }
+  },
   "mcrm": {
    "lectures": [
     "metiers du conseil et de la recherche en marketing"
@@ -731,6 +2640,50 @@
    "vu_dans": {
     "metiers du conseil et de la recherche en marketing": [
      "mm:1604334MBQLC"
+    ]
+   }
+  },
+  "mdomc": {
+   "lectures": [
+    "management et droit des organisations et des manifestations culturelles"
+   ],
+   "vu_dans": {
+    "management et droit des organisations et des manifestations culturelles": [
+     "mm:1800849YBPKW"
+    ]
+   }
+  },
+  "meci": {
+   "lectures": [
+    "metiers des etudes du conseil et de l intervention"
+   ],
+   "vu_dans": {
+    "metiers des etudes du conseil et de l intervention": [
+     "mm:0900929K8ZER",
+     "mm:0900929KEB1Y",
+     "mm:0900929KLQCU"
+    ]
+   }
+  },
+  "mects": {
+   "lectures": [
+    "materiaux elaboration caracterisation et traitements des surfaces"
+   ],
+   "vu_dans": {
+    "materiaux elaboration caracterisation et traitements des surfaces": [
+     "mm:1603204NGTDW"
+    ]
+   }
+  },
+  "meef": {
+   "lectures": [
+    "metiers de l enseignement de l education et de la formation"
+   ],
+   "vu_dans": {
+    "metiers de l enseignement de l education et de la formation": [
+     "mm:1301043C2B68",
+     "mm:1301043C5TWK",
+     "mm:1301048HV4GJ"
     ]
    }
   },
@@ -754,13 +2707,49 @@
     ]
    }
   },
+  "mesem": {
+   "lectures": [
+    "metiers de l edition du scenario et des ecritures mediatiques"
+   ],
+   "vu_dans": {
+    "metiers de l edition du scenario et des ecritures mediatiques": [
+     "mm:1900247UKGWJ"
+    ]
+   }
+  },
+  "met": {
+   "lectures": [
+    "modelisation environnement travail"
+   ],
+   "vu_dans": {
+    "modelisation environnement travail": [
+     "mm:1701558V23TC",
+     "mm:1701558V8ZEC",
+     "mm:1701558VXBRI"
+    ]
+   }
+  },
+  "mev": {
+   "lectures": [
+    "management et experimentation vegetale"
+   ],
+   "vu_dans": {
+    "management et experimentation vegetale": [
+     "mm:1501396CJ27N"
+    ]
+   }
+  },
   "mfa": {
    "lectures": [
-    "mathematiques fondamentales et appliquees"
+    "mathematiques fondamentales et appliquees",
+    "musicologie fondamentale appliquee"
    ],
    "vu_dans": {
     "mathematiques fondamentales et appliquees": [
      "mm:1800531CWU34"
+    ],
+    "musicologie fondamentale appliquee": [
+     "mm:1602895CHIEG"
     ]
    }
   },
@@ -771,16 +2760,6 @@
    "vu_dans": {
     "management de l hotellerie internationale": [
      "mm:2400145H1JVQ"
-    ]
-   }
-  },
-  "mhr": {
-   "lectures": [
-    "management en hotellerie restauration"
-   ],
-   "vu_dans": {
-    "management en hotellerie restauration": [
-     "mm:1601315KID3Q"
     ]
    }
   },
@@ -826,6 +2805,16 @@
     ]
    }
   },
+  "mirc": {
+   "lectures": [
+    "management et ingenierie de la restauration collective"
+   ],
+   "vu_dans": {
+    "management et ingenierie de la restauration collective": [
+     "mm:1602550CZYTB"
+    ]
+   }
+  },
   "mit": {
    "lectures": [
     "management et ingenierie du tourisme"
@@ -843,6 +2832,16 @@
    "vu_dans": {
     "management international du transport aerien et du tourisme": [
      "mm:1602783FKD3I"
+    ]
+   }
+  },
+  "mmp": {
+   "lectures": [
+    "mediations musees et patrimoines"
+   ],
+   "vu_dans": {
+    "mediations musees et patrimoines": [
+     "mm:1801059BKW84"
     ]
    }
   },
@@ -906,6 +2905,16 @@
     ]
    }
   },
+  "moui": {
+   "lectures": [
+    "maitrise d ouvrage urbaine et immobiliere"
+   ],
+   "vu_dans": {
+    "maitrise d ouvrage urbaine et immobiliere": [
+     "mm:1701812WF6HE"
+    ]
+   }
+  },
   "mpad": {
    "lectures": [
     "management de projet aeronautique digital"
@@ -928,6 +2937,16 @@
     ]
    }
   },
+  "mpe": {
+   "lectures": [
+    "mediation du patrimoine et de l exposition"
+   ],
+   "vu_dans": {
+    "mediation du patrimoine et de l exposition": [
+     "mm:1900336R261X"
+    ]
+   }
+  },
   "mpn": {
    "lectures": [
     "management de projets numeriques"
@@ -935,6 +2954,36 @@
    "vu_dans": {
     "management de projets numeriques": [
      "mm:1601674A56LU"
+    ]
+   }
+  },
+  "mpnc": {
+   "lectures": [
+    "matieres premieres naturelles en cosmetique"
+   ],
+   "vu_dans": {
+    "matieres premieres naturelles en cosmetique": [
+     "mm:1502393LRKU3"
+    ]
+   }
+  },
+  "mpp": {
+   "lectures": [
+    "modelisation pharmacocinetique pharmacodynamique"
+   ],
+   "vu_dans": {
+    "modelisation pharmacocinetique pharmacodynamique": [
+     "mm:2100117CJB4S"
+    ]
+   }
+  },
+  "mps": {
+   "lectures": [
+    "metrologie performance sante"
+   ],
+   "vu_dans": {
+    "metrologie performance sante": [
+     "mm:1800152RR74Q"
     ]
    }
   },
@@ -989,6 +3038,37 @@
     ]
    }
   },
+  "mse": {
+   "lectures": [
+    "modelisation des systemes ecologiques"
+   ],
+   "vu_dans": {
+    "modelisation des systemes ecologiques": [
+     "mm:1603077ANWSR"
+    ]
+   }
+  },
+  "msi": {
+   "lectures": [
+    "metiers de la scolarisation inclusive"
+   ],
+   "vu_dans": {
+    "metiers de la scolarisation inclusive": [
+     "mm:1603001TYHNU"
+    ]
+   }
+  },
+  "msme": {
+   "lectures": [
+    "modelisation et simulation en mecanique et energetique"
+   ],
+   "vu_dans": {
+    "modelisation et simulation en mecanique et energetique": [
+     "mm:1602910U7BAW",
+     "mm:1602910UVMKF"
+    ]
+   }
+  },
   "mso": {
    "lectures": [
     "marketing strategique et operationnel"
@@ -996,6 +3076,28 @@
    "vu_dans": {
     "marketing strategique et operationnel": [
      "mm:1701377YM2N7"
+    ]
+   }
+  },
+  "mtpc": {
+   "lectures": [
+    "management trilingue des projets culturels"
+   ],
+   "vu_dans": {
+    "management trilingue des projets culturels": [
+     "mm:1900191H3I54",
+     "mm:1900191H6PYQ",
+     "mm:1900191H7AWC"
+    ]
+   }
+  },
+  "muse": {
+   "lectures": [
+    "mediation usage savoirs et expertises"
+   ],
+   "vu_dans": {
+    "mediation usage savoirs et expertises": [
+     "mm:1603158N7WS4"
     ]
    }
   },
@@ -1010,6 +3112,20 @@
     ]
    }
   },
+  "nci": {
+   "lectures": [
+    "neurosciences cellulaires et integrees",
+    "neurosciences cognitives et integrees"
+   ],
+   "vu_dans": {
+    "neurosciences cellulaires et integrees": [
+     "mm:2400152RCPFW"
+    ],
+    "neurosciences cognitives et integrees": [
+     "mm:2100209CKIDN"
+    ]
+   }
+  },
   "nes": {
    "lectures": [
     "nouvelle economie sociale"
@@ -1017,6 +3133,16 @@
    "vu_dans": {
     "nouvelle economie sociale": [
      "mm:1603433MPVL8"
+    ]
+   }
+  },
+  "nnc": {
+   "lectures": [
+    "neuropsychologie et neurosciences cliniques"
+   ],
+   "vu_dans": {
+    "neuropsychologie et neurosciences cliniques": [
+     "mm:2100209CLNH3"
     ]
    }
   },
@@ -1030,6 +3156,46 @@
     ]
    }
   },
+  "nsi": {
+   "lectures": [
+    "numeriques et sciences informatiques"
+   ],
+   "vu_dans": {
+    "numeriques et sciences informatiques": [
+     "mm:1603145ZLFWM"
+    ]
+   }
+  },
+  "oam": {
+   "lectures": [
+    "ondes atomes matiere"
+   ],
+   "vu_dans": {
+    "ondes atomes matiere": [
+     "mm:1800572X3T8A"
+    ]
+   }
+  },
+  "oic": {
+   "lectures": [
+    "orientation insertion conseil"
+   ],
+   "vu_dans": {
+    "orientation insertion conseil": [
+     "mm:2400053HY3AK"
+    ]
+   }
+  },
+  "oppi": {
+   "lectures": [
+    "optimisation de la production et pilotage intelligent"
+   ],
+   "vu_dans": {
+    "optimisation de la production et pilotage intelligent": [
+     "mm:1702051FPRUY"
+    ]
+   }
+  },
   "oro": {
    "lectures": [
     "optimisation en recherche operationnelle"
@@ -1040,6 +3206,46 @@
     ]
    }
   },
+  "pae": {
+   "lectures": [
+    "production audiovisuelle et editorialisation"
+   ],
+   "vu_dans": {
+    "production audiovisuelle et editorialisation": [
+     "mm:1900207A2ECT"
+    ]
+   }
+  },
+  "paj": {
+   "lectures": [
+    "pratique des activites juridiques"
+   ],
+   "vu_dans": {
+    "pratique des activites juridiques": [
+     "mm:2000257EUNLP"
+    ]
+   }
+  },
+  "pam": {
+   "lectures": [
+    "patrimoine architecture mondialisation"
+   ],
+   "vu_dans": {
+    "patrimoine architecture mondialisation": [
+     "mm:1602191MLN8E"
+    ]
+   }
+  },
+  "pasv": {
+   "lectures": [
+    "production et accompagnement du spectacle vivant"
+   ],
+   "vu_dans": {
+    "production et accompagnement du spectacle vivant": [
+     "mm:1900135X3QBU"
+    ]
+   }
+  },
   "pcav": {
    "lectures": [
     "prepa concours agro veto"
@@ -1047,6 +3253,16 @@
    "vu_dans": {
     "prepa concours agro veto": [
      "psup:48673"
+    ]
+   }
+  },
+  "pcm": {
+   "lectures": [
+    "politiques conflits memoires"
+   ],
+   "vu_dans": {
+    "politiques conflits memoires": [
+     "mm:1800199SMQHD"
     ]
    }
   },
@@ -1062,14 +3278,49 @@
     ]
    }
   },
+  "pcp": {
+   "lectures": [
+    "psychologie clinique et psychopathologie"
+   ],
+   "vu_dans": {
+    "psychologie clinique et psychopathologie": [
+     "mm:1602977SET4V"
+    ]
+   }
+  },
+  "pcs": {
+   "lectures": [
+    "psychologie clinique de la sante",
+    "psychopathologie clinique et sante"
+   ],
+   "vu_dans": {
+    "psychologie clinique de la sante": [
+     "mm:1602242TTSJ6"
+    ],
+    "psychopathologie clinique et sante": [
+     "mm:1701501H7VG2"
+    ]
+   }
+  },
   "pcst": {
    "lectures": [
     "physique chimie sciences de la terre"
    ],
    "vu_dans": {
     "physique chimie sciences de la terre": [
+     "psup:10915",
      "psup:27922",
      "psup:39184"
+    ]
+   }
+  },
+  "pcsti": {
+   "lectures": [
+    "physique chimie sciences de la terre et ingenierie"
+   ],
+   "vu_dans": {
+    "physique chimie sciences de la terre et ingenierie": [
+     "psup:32498"
     ]
    }
   },
@@ -1079,6 +3330,7 @@
    ],
    "vu_dans": {
     "physique chimie sciences de la terre et mecanique": [
+     "psup:26776",
      "psup:26778"
     ]
    }
@@ -1093,6 +3345,139 @@
     ]
    }
   },
+  "pdea": {
+   "lectures": [
+    "psychologie du developpement de l enfant et de l adolescent"
+   ],
+   "vu_dans": {
+    "psychologie du developpement de l enfant et de l adolescent": [
+     "mm:1602138EJVE6"
+    ]
+   }
+  },
+  "peapea": {
+   "lectures": [
+    "psychologie de l enfant et de l adolescent prevention evaluation et accompagnement"
+   ],
+   "vu_dans": {
+    "psychologie de l enfant et de l adolescent prevention evaluation et accompagnement": [
+     "mm:1701501HWDFQ"
+    ]
+   }
+  },
+  "pei": {
+   "lectures": [
+    "pratiques de l education inclusive"
+   ],
+   "vu_dans": {
+    "pratiques de l education inclusive": [
+     "mm:1302913KKE81"
+    ]
+   }
+  },
+  "pej": {
+   "lectures": [
+    "politique enfance jeunesse"
+   ],
+   "vu_dans": {
+    "politique enfance jeunesse": [
+     "mm:1602933UJZ7T"
+    ]
+   }
+  },
+  "peod": {
+   "lectures": [
+    "psychologie de l education orientation et developpement"
+   ],
+   "vu_dans": {
+    "psychologie de l education orientation et developpement": [
+     "mm:1601646VGNR5"
+    ]
+   }
+  },
+  "peps": {
+   "lectures": [
+    "politique environnementale et pratiques sociales"
+   ],
+   "vu_dans": {
+    "politique environnementale et pratiques sociales": [
+     "mm:1602145MU2A5"
+    ]
+   }
+  },
+  "pfa": {
+   "lectures": [
+    "physique fondamentale et applications"
+   ],
+   "vu_dans": {
+    "physique fondamentale et applications": [
+     "mm:1702923DA4GF",
+     "mm:1702923DHIL5",
+     "mm:1702923DYWM7"
+    ]
+   }
+  },
+  "pfiqmc": {
+   "lectures": [
+    "physique fondamentale ingenierie quantique et matiere condensee"
+   ],
+   "vu_dans": {
+    "physique fondamentale ingenierie quantique et matiere condensee": [
+     "mm:1603002UD6FW"
+    ]
+   }
+  },
+  "piat": {
+   "lectures": [
+    "politique internationale et analyse des transitions"
+   ],
+   "vu_dans": {
+    "politique internationale et analyse des transitions": [
+     "mm:1602831HV65P"
+    ]
+   }
+  },
+  "pipc": {
+   "lectures": [
+    "psychopathologie integrative et psychologie clinique"
+   ],
+   "vu_dans": {
+    "psychopathologie integrative et psychologie clinique": [
+     "mm:2400030H2PLU"
+    ]
+   }
+  },
+  "pmv": {
+   "lectures": [
+    "physique et mecanique du vivant"
+   ],
+   "vu_dans": {
+    "physique et mecanique du vivant": [
+     "mm:1602910UBE2N",
+     "mm:1603002UMAB3"
+    ]
+   }
+  },
+  "pnb": {
+   "lectures": [
+    "patrimoine naturel et biodiversite"
+   ],
+   "vu_dans": {
+    "patrimoine naturel et biodiversite": [
+     "mm:1701616HU47K"
+    ]
+   }
+  },
+  "ppe": {
+   "lectures": [
+    "philosophie politique et economie"
+   ],
+   "vu_dans": {
+    "philosophie politique et economie": [
+     "psup:39204"
+    ]
+   }
+  },
   "ppmo": {
    "lectures": [
     "politiques publiques et management des organisations"
@@ -1103,15 +3488,84 @@
     ]
    }
   },
+  "ppp": {
+   "lectures": [
+    "paleontologie paleoenvironnements patrimoine"
+   ],
+   "vu_dans": {
+    "paleontologie paleoenvironnements patrimoine": [
+     "mm:1702741FS1C5"
+    ]
+   }
+  },
   "pppe": {
    "lectures": [
+    "parcours preparatoire au professorat de ecoles",
     "parcours preparatoire au professorat des ecoles"
    ],
    "vu_dans": {
+    "parcours preparatoire au professorat de ecoles": [
+     "psup:45810"
+    ],
     "parcours preparatoire au professorat des ecoles": [
+     "psup:31807",
      "psup:32075",
-     "psup:32417",
-     "psup:32675"
+     "psup:32168"
+    ]
+   }
+  },
+  "ppqps": {
+   "lectures": [
+    "procedes de production et qualite des produits de sante"
+   ],
+   "vu_dans": {
+    "procedes de production et qualite des produits de sante": [
+     "mm:2100117CGDTB"
+    ]
+   }
+  },
+  "ppr": {
+   "lectures": [
+    "preparation physique et reathletisation"
+   ],
+   "vu_dans": {
+    "preparation physique et reathletisation": [
+     "mm:1900346BFSIM",
+     "mm:1900346BQWBK"
+    ]
+   }
+  },
+  "psei": {
+   "lectures": [
+    "paris sienne etudes italiennes"
+   ],
+   "vu_dans": {
+    "paris sienne etudes italiennes": [
+     "mm:1900116BDS8Q"
+    ]
+   }
+  },
+  "psi": {
+   "lectures": [
+    "photonique signal imagerie",
+    "produits sante et innovation"
+   ],
+   "vu_dans": {
+    "photonique signal imagerie": [
+     "mm:1701303TLU3D"
+    ],
+    "produits sante et innovation": [
+     "mm:1702739DKILJ"
+    ]
+   }
+  },
+  "psl": {
+   "lectures": [
+    "paris sciences et lettres"
+   ],
+   "vu_dans": {
+    "paris sciences et lettres": [
+     "mm:1900135XWVX4"
     ]
    }
   },
@@ -1122,6 +3576,46 @@
    "vu_dans": {
     "politiques sociales protection sociale": [
      "mm:1604299YLRIX"
+    ]
+   }
+  },
+  "psri": {
+   "lectures": [
+    "psychologie de la socialisation recherche intervention"
+   ],
+   "vu_dans": {
+    "psychologie de la socialisation recherche intervention": [
+     "mm:1602138EADN7"
+    ]
+   }
+  },
+  "pss": {
+   "lectures": [
+    "psychologie sociale de la sante"
+   ],
+   "vu_dans": {
+    "psychologie sociale de la sante": [
+     "mm:2400029GH6W8"
+    ]
+   }
+  },
+  "psto": {
+   "lectures": [
+    "psychologie sociale du travail et des organisations"
+   ],
+   "vu_dans": {
+    "psychologie sociale du travail et des organisations": [
+     "mm:2400029GMYWZ"
+    ]
+   }
+  },
+  "qsa": {
+   "lectures": [
+    "qualite et securite en alimentaire"
+   ],
+   "vu_dans": {
+    "qualite et securite en alimentaire": [
+     "mm:1801063F5HZL"
     ]
    }
   },
@@ -1136,6 +3630,86 @@
     ]
    }
   },
+  "qspsa": {
+   "lectures": [
+    "qualite et securite des produits de sante et des aliments"
+   ],
+   "vu_dans": {
+    "qualite et securite des produits de sante et des aliments": [
+     "mm:1602144L4UZ1"
+    ]
+   }
+  },
+  "rbc": {
+   "lectures": [
+    "restauration des biens culturels"
+   ],
+   "vu_dans": {
+    "restauration des biens culturels": [
+     "mm:1604341UQB5N"
+    ]
+   }
+  },
+  "reef": {
+   "lectures": [
+    "recherche et expertise en education et formation"
+   ],
+   "vu_dans": {
+    "recherche et expertise en education et formation": [
+     "mm:1602933USE3G"
+    ]
+   }
+  },
+  "ref": {
+   "lectures": [
+    "recherche en education et formation"
+   ],
+   "vu_dans": {
+    "recherche en education et formation": [
+     "mm:1702683TYVXU"
+    ]
+   }
+  },
+  "rfi": {
+   "lectures": [
+    "relations franco italiennes"
+   ],
+   "vu_dans": {
+    "relations franco italiennes": [
+     "mm:1800594W5DWT"
+    ]
+   }
+  },
+  "rives": {
+   "lectures": [
+    "recherches inegalites villes espaces et societes"
+   ],
+   "vu_dans": {
+    "recherches inegalites villes espaces et societes": [
+     "mm:1701812WDNVB"
+    ]
+   }
+  },
+  "roif": {
+   "lectures": [
+    "responsable d organisme et d ingenierie de formation"
+   ],
+   "vu_dans": {
+    "responsable d organisme et d ingenierie de formation": [
+     "mm:1302913K5SNA"
+    ]
+   }
+  },
+  "rsef": {
+   "lectures": [
+    "recherche en sciences de l education et de la formation"
+   ],
+   "vu_dans": {
+    "recherche en sciences de l education et de la formation": [
+     "mm:1302358GWEXS"
+    ]
+   }
+  },
   "rssi": {
    "lectures": [
     "responsable de la securite des systemes d information"
@@ -1143,6 +3717,17 @@
    "vu_dans": {
     "responsable de la securite des systemes d information": [
      "mm:2500103NGP4C"
+    ]
+   }
+  },
+  "rts": {
+   "lectures": [
+    "risques technologiques securite"
+   ],
+   "vu_dans": {
+    "risques technologiques securite": [
+     "mm:1800741FAMBK",
+     "mm:1800741FSN8M"
     ]
    }
   },
@@ -1156,6 +3741,27 @@
     ]
    }
   },
+  "sbep": {
+   "lectures": [
+    "scolarisation et besoins educatifs particuliers"
+   ],
+   "vu_dans": {
+    "scolarisation et besoins educatifs particuliers": [
+     "mm:1702052GLWGC"
+    ]
+   }
+  },
+  "scio": {
+   "lectures": [
+    "strategies de communication institutionnelle des organisations"
+   ],
+   "vu_dans": {
+    "strategies de communication institutionnelle des organisations": [
+     "mm:1800163C5MLN",
+     "mm:1800163CQCE7"
+    ]
+   }
+  },
   "scpn": {
    "lectures": [
     "strategie commerciale et politiques de negociation"
@@ -1166,6 +3772,17 @@
     ]
    }
   },
+  "sdhc": {
+   "lectures": [
+    "sciences des donnees histoire et culture"
+   ],
+   "vu_dans": {
+    "sciences des donnees histoire et culture": [
+     "mm:1604346ZY4ZD",
+     "mm:2500069A1A6N"
+    ]
+   }
+  },
   "sdin": {
    "lectures": [
     "strategies digitales et innovation numerique"
@@ -1173,6 +3790,26 @@
    "vu_dans": {
     "strategies digitales et innovation numerique": [
      "mm:1702979PS4WY"
+    ]
+   }
+  },
+  "sdo": {
+   "lectures": [
+    "sociologie et diagnostic des organisations"
+   ],
+   "vu_dans": {
+    "sociologie et diagnostic des organisations": [
+     "mm:1602336V4RCA"
+    ]
+   }
+  },
+  "sdpv": {
+   "lectures": [
+    "sciences et durabilite des productions vegetales"
+   ],
+   "vu_dans": {
+    "sciences et durabilite des productions vegetales": [
+     "mm:1801063FRVH5"
     ]
    }
   },
@@ -1197,6 +3834,28 @@
     ]
    }
   },
+  "sep": {
+   "lectures": [
+    "systematique evolution paleontologie"
+   ],
+   "vu_dans": {
+    "systematique evolution paleontologie": [
+     "mm:1900311PW6XK"
+    ]
+   }
+  },
+  "ses": {
+   "lectures": [
+    "sciences economiques et sociales"
+   ],
+   "vu_dans": {
+    "sciences economiques et sociales": [
+     "mm:1302652B64KB",
+     "mm:1302893NSZ51",
+     "mm:1502363DFDVX"
+    ]
+   }
+  },
   "sesi": {
    "lectures": [
     "systemes electroniques systemes informatiques"
@@ -1204,6 +3863,16 @@
    "vu_dans": {
     "systemes electroniques systemes informatiques": [
      "mm:1900276AXW7E"
+    ]
+   }
+  },
+  "sha": {
+   "lectures": [
+    "sciences humaines appliquees"
+   ],
+   "vu_dans": {
+    "sciences humaines appliquees": [
+     "psup:16994"
     ]
    }
   },
@@ -1220,6 +3889,48 @@
      "mm:1601717XBMNU",
      "mm:1601717XPJZ1",
      "mm:1602488KCQ1J"
+    ]
+   }
+  },
+  "sidie": {
+   "lectures": [
+    "securite internationale defense intelligence economique"
+   ],
+   "vu_dans": {
+    "securite internationale defense intelligence economique": [
+     "mm:1800553BSFP1"
+    ]
+   }
+  },
+  "sifa": {
+   "lectures": [
+    "strategies et ingenieries en formation d adultes"
+   ],
+   "vu_dans": {
+    "strategies et ingenieries en formation d adultes": [
+     "mm:1702683T5NKG",
+     "mm:1702683TURBV"
+    ]
+   }
+  },
+  "sigat": {
+   "lectures": [
+    "systeme d information geographique et analyse des territoires"
+   ],
+   "vu_dans": {
+    "systeme d information geographique et analyse des territoires": [
+     "mm:1701516Z6Q52"
+    ]
+   }
+  },
+  "sii": {
+   "lectures": [
+    "sciences industrielles de l ingenieur"
+   ],
+   "vu_dans": {
+    "sciences industrielles de l ingenieur": [
+     "mm:1303346FW67G",
+     "mm:1603145ZDZU7"
     ]
    }
   },
@@ -1243,6 +3954,16 @@
     ]
    }
   },
+  "sipi": {
+   "lectures": [
+    "societe inclusive professionnalites et interprofessionnalites"
+   ],
+   "vu_dans": {
+    "societe inclusive professionnalites et interprofessionnalites": [
+     "mm:1501722GFHEM"
+    ]
+   }
+  },
   "sirh": {
    "lectures": [
     "systemes d information ressources humaines"
@@ -1253,6 +3974,26 @@
     ]
    }
   },
+  "smc": {
+   "lectures": [
+    "systemes mecaniques complexes"
+   ],
+   "vu_dans": {
+    "systemes mecaniques complexes": [
+     "mm:1201497AYD35"
+    ]
+   }
+  },
+  "sme": {
+   "lectures": [
+    "systemes et microsystemes embarques"
+   ],
+   "vu_dans": {
+    "systemes et microsystemes embarques": [
+     "mm:1603154JPLI8"
+    ]
+   }
+  },
   "smms": {
    "lectures": [
     "sciences du management et metiers du sport"
@@ -1260,6 +4001,26 @@
    "vu_dans": {
     "sciences du management et metiers du sport": [
      "mm:1503282C7FUQ"
+    ]
+   }
+  },
+  "soap": {
+   "lectures": [
+    "sociologie des organisations et de l action publique"
+   ],
+   "vu_dans": {
+    "sociologie des organisations et de l action publique": [
+     "mm:1602550C2HSN"
+    ]
+   }
+  },
+  "ssaa": {
+   "lectures": [
+    "sciences sociales appliquees a l alimentation"
+   ],
+   "vu_dans": {
+    "sciences sociales appliquees a l alimentation": [
+     "mm:1602550CXHUV"
     ]
    }
   },
@@ -1283,15 +4044,27 @@
     ]
    }
   },
-  "staps": {
+  "sst": {
    "lectures": [
-    "sciences et techniques des activites physiques et sportives"
+    "sante securite travail"
    ],
    "vu_dans": {
-    "sciences et techniques des activites physiques et sportives": [
-     "psup:27531",
-     "psup:28411",
-     "psup:31004"
+    "sante securite travail": [
+     "mm:1800197QHSZ3"
+    ]
+   }
+  },
+  "sti": {
+   "lectures": [
+    "sciences et techniques industrielles",
+    "sciences techniques industrielles"
+   ],
+   "vu_dans": {
+    "sciences et techniques industrielles": [
+     "mm:1303346FW67G"
+    ],
+    "sciences techniques industrielles": [
+     "mm:1301582N4AVB"
     ]
    }
   },
@@ -1302,6 +4075,26 @@
    "vu_dans": {
     "science et technologie du logiciel": [
      "mm:1900276AVT8D"
+    ]
+   }
+  },
+  "stms": {
+   "lectures": [
+    "sciences et techniques medico sociales"
+   ],
+   "vu_dans": {
+    "sciences et techniques medico sociales": [
+     "mm:1603145ZV4C7"
+    ]
+   }
+  },
+  "stp": {
+   "lectures": [
+    "sciences et technologies des plasmas"
+   ],
+   "vu_dans": {
+    "sciences et technologies des plasmas": [
+     "mm:1601554VI485"
     ]
    }
   },
@@ -1321,9 +4114,73 @@
    ],
    "vu_dans": {
     "sciences de la vie sciences de l environnement": [
+     "psup:31261",
      "psup:31265",
-     "psup:32430",
-     "psup:48673"
+     "psup:32430"
+    ]
+   }
+  },
+  "svt": {
+   "lectures": [
+    "sciences de la vie et de la terre"
+   ],
+   "vu_dans": {
+    "sciences de la vie et de la terre": [
+     "mm:1302652B342N",
+     "mm:1302893N5VD3",
+     "mm:1501998GI1GW"
+    ]
+   }
+  },
+  "svte": {
+   "lectures": [
+    "sciences de la vie de la terre et de l environnement"
+   ],
+   "vu_dans": {
+    "sciences de la vie de la terre et de l environnement": [
+     "psup:16549"
+    ]
+   }
+  },
+  "taf": {
+   "lectures": [
+    "travail activite formation"
+   ],
+   "vu_dans": {
+    "travail activite formation": [
+     "mm:1703362FPSZN"
+    ]
+   }
+  },
+  "tedi": {
+   "lectures": [
+    "transitions environnement developpement inegalites"
+   ],
+   "vu_dans": {
+    "transitions environnement developpement inegalites": [
+     "mm:1900362US4UF"
+    ]
+   }
+  },
+  "tee": {
+   "lectures": [
+    "terre eau environnement"
+   ],
+   "vu_dans": {
+    "terre eau environnement": [
+     "psup:31266"
+    ]
+   }
+  },
+  "tel": {
+   "lectures": [
+    "traduction et edition litteraires"
+   ],
+   "vu_dans": {
+    "traduction et edition litteraires": [
+     "mm:2200232C4WD3",
+     "mm:2200232C8QRL",
+     "mm:2200232CCJBF"
     ]
    }
   },
@@ -1337,6 +4194,62 @@
     ]
    }
   },
+  "test": {
+   "lectures": [
+    "transitions environnementales societe territoire"
+   ],
+   "vu_dans": {
+    "transitions environnementales societe territoire": [
+     "mm:1601935J1SWD"
+    ]
+   }
+  },
+  "tha": {
+   "lectures": [
+    "tourisme hotellerie alimentation"
+   ],
+   "vu_dans": {
+    "tourisme hotellerie alimentation": [
+     "psup:31754"
+    ]
+   }
+  },
+  "tifat": {
+   "lectures": [
+    "travail ingenierie de la formation et accompagnement des transitions"
+   ],
+   "vu_dans": {
+    "travail ingenierie de la formation et accompagnement des transitions": [
+     "mm:1900842RT7MK"
+    ]
+   }
+  },
+  "tilde": {
+   "lectures": [
+    "traitement informatique et linguistique des documents ecrits"
+   ],
+   "vu_dans": {
+    "traitement informatique et linguistique des documents ecrits": [
+     "mm:1405681ALW8H"
+    ]
+   }
+  },
+  "tim": {
+   "lectures": [
+    "technologie informatique et multimedia",
+    "traduction interpretation mediation"
+   ],
+   "vu_dans": {
+    "technologie informatique et multimedia": [
+     "mm:2200127PLR34"
+    ],
+    "traduction interpretation mediation": [
+     "mm:2100029GM5SZ",
+     "mm:2100029GRGWX",
+     "mm:2100029GWBTM"
+    ]
+   }
+  },
   "tld": {
    "lectures": [
     "transport et logistique durables"
@@ -1344,6 +4257,129 @@
    "vu_dans": {
     "transport et logistique durables": [
      "mm:2200090YMC8Y"
+    ]
+   }
+  },
+  "top": {
+   "lectures": [
+    "travail des organisations et du personnel"
+   ],
+   "vu_dans": {
+    "travail des organisations et du personnel": [
+     "mm:1900289QRKXP"
+    ]
+   }
+  },
+  "tpm": {
+   "lectures": [
+    "travaux publics et maritimes"
+   ],
+   "vu_dans": {
+    "travaux publics et maritimes": [
+     "mm:1702702NCQI2"
+    ]
+   }
+  },
+  "tsa": {
+   "lectures": [
+    "territoires societe amenagement"
+   ],
+   "vu_dans": {
+    "territoires societe amenagement": [
+     "mm:1800863PV8PS"
+    ]
+   }
+  },
+  "tse": {
+   "lectures": [
+    "transitions socio environnementales"
+   ],
+   "vu_dans": {
+    "transitions socio environnementales": [
+     "mm:1900365XQ523"
+    ]
+   }
+  },
+  "tst": {
+   "lectures": [
+    "traductions scientifiques et techniques"
+   ],
+   "vu_dans": {
+    "traductions scientifiques et techniques": [
+     "mm:1800718FK1PC"
+    ]
+   }
+  },
+  "ttd": {
+   "lectures": [
+    "traduction terminologie documentation"
+   ],
+   "vu_dans": {
+    "traduction terminologie documentation": [
+     "mm:1601411P2H4G"
+    ]
+   }
+  },
+  "ttjf": {
+   "lectures": [
+    "traduction trilingue juridique et financiere"
+   ],
+   "vu_dans": {
+    "traduction trilingue juridique et financiere": [
+     "mm:1900191H165X",
+     "mm:1900191H7PV6",
+     "mm:1900191HAIWF"
+    ]
+   }
+  },
+  "unic": {
+   "lectures": [
+    "usages du numerique innovation communication"
+   ],
+   "vu_dans": {
+    "usages du numerique innovation communication": [
+     "mm:1900167GU237"
+    ]
+   }
+  },
+  "vmpa": {
+   "lectures": [
+    "valorisation et mediation du patrimoine archeologique"
+   ],
+   "vu_dans": {
+    "valorisation et mediation du patrimoine archeologique": [
+     "mm:1604347AQSH7"
+    ]
+   }
+  },
+  "vsoc": {
+   "lectures": [
+    "veille strategique et organisation des connaissances"
+   ],
+   "vu_dans": {
+    "veille strategique et organisation des connaissances": [
+     "mm:1800163CDKCE",
+     "mm:1800163CF6GD"
+    ]
+   }
+  },
+  "vtgv": {
+   "lectures": [
+    "vectorologie therapie genique et vaccinologie"
+   ],
+   "vu_dans": {
+    "vectorologie therapie genique et vaccinologie": [
+     "mm:2100206ZVHN7"
+    ]
+   }
+  },
+  "vti": {
+   "lectures": [
+    "veille technologique et innovation"
+   ],
+   "vu_dans": {
+    "veille technologique et innovation": [
+     "mm:1800874AV2F7"
     ]
    }
   }

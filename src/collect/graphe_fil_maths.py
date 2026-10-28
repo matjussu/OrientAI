@@ -74,7 +74,8 @@ RAISONS_MASTER = {
 }
 # Règles dont le statut vient d'une ligne de référence relue (validation par règle, contrat 16.5 et 17).
 REGLES_RELUES = ("seconde_mention_double_licence", "paysage_mention_master")
-REGLES_EXACTES = ("mention_licence_annexe_2026", "mention_master_annexe_2026", "compat_annexe_2026")
+REGLES_EXACTES = ("mention_licence_annexe_2026", "mention_master_annexe_2026", "compat_annexe_2026",
+                  "mention_master_monmaster_2025")
 NATURES_LUES = ("compatible_reglementaire", "mene_a_observe", "mene_a_reglementaire", "alimente")
 POPULATION = "diplômés sortants, ensemble (genre, nationalité, régime d'inscription)"
 
@@ -209,6 +210,9 @@ class FilMaths:
         self.alarmes: list[str] = []
         self.comptes: dict[str, int] = defaultdict(int)
         self.perimetre: list[str] = []
+        # Lot L2 : mention d'un master hors des cibles de l'annexe reliée par son libellé MonMaster exact, dès que la
+        # table d'inclusion fait entrer tous les masters (ligne « sise »).
+        self.mention_monmaster = Inclusion.charger().master_sise
         # Lot insertion (D-1) : cause du manque d'insertion de chaque master du périmètre sans ligne (clé de RAISONS_MASTER).
         self.cause_insertion: dict[str, str] = {}
         self.insersup: dict[tuple, list[dict]] = defaultdict(list)
@@ -324,8 +328,22 @@ class FilMaths:
             f = self.formations[fid]
             noeud = id_mention("master", f["filiere"])
             if noeud not in masters_annexe:
-                self.alarmes.append(f"master hors des cibles de l'annexe 2026 : {fid} « {f['filiere']} »")
-                self.comptes["masters_sans_mention_annexe"] += 1
+                # Lot L2 (ordre 2026-10-27-1310) : une mention absente des cibles de l'annexe (MEEF : 1 121 parcours le
+                # 27/10, génie civil, design...) prend son noeud du libellé MonMaster EXACT (MonMaster ne publie que des
+                # masters nationaux, sous leur mention) ; aucun rapprochement par ressemblance. Avant le lot (fil restreint
+                # aux maths, à l'info et à l'éco) : alarme et aucun lien.
+                if not self.mention_monmaster:
+                    self.alarmes.append(f"master hors des cibles de l'annexe 2026 : {fid} « {f['filiere']} »")
+                    self.comptes["masters_sans_mention_annexe"] += 1
+                    continue
+                if noeud not in self.g.noeud:
+                    self.g.ajouter_noeud(noeud, "diplome_national", f["filiere"], "mention_master_monmaster_2025",
+                                         type_formation="master", attributs={"niveau": "master", "source": "monmaster_2025"})
+                    self.g.ajouter_identifiant(noeud, "mention_officielle_norme", norme_libelle(f["filiere"]),
+                                               "monmaster_2025")
+                self._lien(fid, noeud, "releve_de", "mention_master_monmaster_2025", source_id="monmaster_2025",
+                           preuve=f"mention MonMaster « {f['filiere']} » (absente des cibles de l'annexe 2026)")
+                self.comptes["masters_relies_mention_monmaster"] += 1
                 continue
             self._lien(fid, noeud, "releve_de", "mention_master_annexe_2026", source_id="monmaster_2025",
                        preuve=f"mention MonMaster « {f['filiere']} »")

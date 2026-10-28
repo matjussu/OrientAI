@@ -12,10 +12,17 @@ Une ligne par critère, `effet` = inclure ou exclure :
   - `domaine` : le domaine de la fiche (posé par la table A à l'étape A) vaut `valeur` ;
   - `regle` : la règle de la table A qui a classé la fiche vaut `valeur`, et son domaine vaut `domaine` ;
   - `regle_filiere_prefixe` (exclure) : `regle|préfixe` de la filière détaillée ;
+  - `fili` : la filière très agrégée Parcoursup (BTS...) vaut `valeur` ; `domaine` = « mention » (lot L3 : licences et
+    BUT) : clé d'affichage du secteur SISE de la mention (InserSup ; alias relu pour une licence) ; `domaine` = « nsf » : le domaine de la fiche est
+    la clé d'affichage de son groupe NSF (`nsf_bts.GroupesBTS`), et une fiche sans groupe ni clé reste dehors, comptée
+    (lot L1, ordre 2026-10-27-1200). Les lignes `domaine` et `regle` passent avant (le domaine posé par la table A gagne) ;
   - `tout` : toute fiche, sous son domaine du corpus (construction à blanc seulement, jamais dans la table servie) ;
 - étape `master` (MonMaster) :
-  - `secteur_sise` : le secteur disciplinaire SISE du parcours vaut `valeur`, rangé sous `domaine` ;
-  - `secteur_mention` (exclure) : `secteur|mention` ;
+  - `secteur_sise` : le secteur disciplinaire SISE du parcours vaut `valeur`, rangé sous `domaine` ; `valeur` « * » et
+    `domaine` « sise » (lot L2, ordre 2026-10-27-1310) : tout parcours, au domaine de la clé d'affichage de son secteur
+    SISE, sinon de sa discipline (`affiche_comme.csv`) ; les lignes de secteur nommé passent avant ;
+  - `secteur_mention` : `secteur|mention` ; exclure, ou inclure sous `domaine` (relectures 13645 : MEEF en « Enseignement
+    et éducation », AEI en droit), avant toute ligne de secteur ;
   - `tout` : tout parcours, sous `domaine` (construction à blanc seulement).
 `affichage` : la clé d'affichage du domaine (`affichage.csv`), que `src/v2/perimetre.json` doit reprendre à l'identique
 (test de cohérence) ; `fil_licence_master` : le domaine entre dans le périmètre du fil licence-master
@@ -31,7 +38,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 TABLE = Path(__file__).resolve().parents[2] / "data/reference/domaines/inclusion.csv"
-ETAPES = {"postbac": {"domaine", "regle", "regle_filiere_prefixe", "tout"},
+ETAPES = {"postbac": {"domaine", "regle", "regle_filiere_prefixe", "fili", "tout"},
           "master": {"secteur_sise", "secteur_mention", "tout"}}
 COLONNES = ("id", "etape", "critere", "valeur", "effet", "domaine", "affichage", "fil_licence_master", "statut",
             "decision", "note")
@@ -46,8 +53,11 @@ class Inclusion:
     exclusions_postbac: list[dict] = field(default_factory=list)
     secteurs_masters: dict[str, str] = field(default_factory=dict)
     mentions_exclues: set[tuple[str, str]] = field(default_factory=set)
+    mentions_incluses: dict[tuple[str, str], str] = field(default_factory=dict)
+    filis_postbac: dict[str, str] = field(default_factory=dict)
     postbac_tout: bool = False
     master_tout: str | None = None
+    master_sise: bool = False
 
     @classmethod
     def charger(cls, chemin: Path = TABLE) -> "Inclusion":
@@ -78,23 +88,35 @@ class Inclusion:
                     inc.domaines_postbac.add(valeur)
                 elif critere == "regle":
                     inc.regles_postbac[valeur] = l["domaine"]
+                elif critere == "fili":
+                    inc.filis_postbac[valeur] = l["domaine"]
                 elif critere == "regle_filiere_prefixe":
                     regle, prefixe = valeur.split("|", 1)
                     inc.exclusions_postbac.append({"regle": regle, "filiere_commence_par": prefixe, "motif": l["note"]})
                 else:
                     inc.postbac_tout = True
             else:
-                if critere == "secteur_sise":
+                if critere == "secteur_sise" and valeur == "*":
+                    if l["domaine"] != "sise":
+                        raise ValueError(f"{l['id']} : secteur « * » exige le domaine « sise »")
+                    inc.master_sise = True
+                elif critere == "secteur_sise":
                     inc.secteurs_masters[valeur] = l["domaine"]
                 elif critere == "secteur_mention":
                     secteur, mention = valeur.split("|", 1)
-                    inc.mentions_exclues.add((secteur, mention))
+                    if effet == "exclure":
+                        inc.mentions_exclues.add((secteur, mention))
+                    else:
+                        inc.mentions_incluses[(secteur, mention)] = l["domaine"]
                 else:
                     inc.master_tout = l["domaine"]
         return inc
 
     # ── étape C
-    def postbac(self, domaine: str | None, regle: str | None) -> bool:
+    def postbac(self, domaine: str | None, regle: str | None, fili: str | None = None) -> bool:
+        return self.par_domaine_ou_regle(domaine, regle) or (fili is not None and fili in self.filis_postbac)
+
+    def par_domaine_ou_regle(self, domaine: str | None, regle: str | None) -> bool:
         return (self.postbac_tout or domaine in self.domaines_postbac
                 or (regle in self.regles_postbac and self.regles_postbac[regle] == domaine))
 
@@ -104,13 +126,20 @@ class Inclusion:
                 return e
         return None
 
-    def domaine_master(self, secteur: str | None) -> str | None:
-        return self.secteurs_masters.get(secteur) or self.master_tout
+    def domaine_master(self, secteur: str | None, mention: str | None = None) -> str | None:
+        """Domaine d'un parcours, ou « sise » (le constructeur le remplace par la clé d'affichage SISE), ou None. Une
+        ligne de mention passe avant les lignes de secteur."""
+        return (self.mentions_incluses.get((secteur, mention)) or self.secteurs_masters.get(secteur)
+                or ("sise" if self.master_sise else self.master_tout))
 
     def master_exclu(self, secteur: str | None, mention: str | None) -> bool:
         return (secteur, mention) in self.mentions_exclues
 
     # ── étape B : domaines dont les formations d'apprentissage deviennent des fiches
+    def filis_apprentissage(self) -> frozenset[str]:
+        """Filières dont toutes les formations d'apprentissage deviennent des fiches, quel que soit leur domaine."""
+        return frozenset(self.filis_postbac)
+
     def domaines_apprentissage(self) -> frozenset[str] | None:
         """None = tous (construction à blanc)."""
         if self.postbac_tout:
@@ -122,16 +151,25 @@ class Inclusion:
         """Domaine d'inclusion -> clé d'affichage, une seule par domaine."""
         out: dict[str, str] = {}
         for l in self.lignes:
-            if l["effet"] == "inclure" and l["critere"] != "tout":
+            if l["effet"] == "inclure" and l["critere"] not in ("tout", "fili") and l["valeur"] != "*":
                 if out.setdefault(l["domaine"], l["affichage"]) != l["affichage"]:
                     raise ValueError(f"{l['id']} : le domaine {l['domaine']!r} a deux clés d'affichage")
         return out
 
     def cles_fil(self) -> tuple[str, ...]:
-        """Clés d'affichage du périmètre du fil licence-master, dans l'ordre de la table."""
+        """Clés d'affichage du périmètre du fil licence-master, dans l'ordre de la table. Une ligne « sise » y met toutes
+        les clés d'affichage des lignes SISE de `affiche_comme.csv` (lot L2)."""
         cles: list[str] = []
         for l in self.lignes:
-            if l["effet"] == "inclure" and l["fil_licence_master"] == "oui" and l["affichage"] not in cles:
+            if l["effet"] != "inclure" or l["fil_licence_master"] != "oui":
+                continue
+            if l["affichage"] in ("nsf", "mention"):
+                continue                                  # clé par fiche ; les clés SISE viennent de la ligne « sise »
+            if l["affichage"] == "sise":
+                with (TABLE.parent / "affiche_comme.csv").open(encoding="utf-8") as fh:
+                    sise = [r["affichage"] for r in csv.DictReader(fh, delimiter=";") if r["nomenclature"] == "sise"]
+                cles += [c for c in dict.fromkeys(sise) if c not in cles]
+            elif l["affichage"] not in cles:
                 cles.append(l["affichage"])
         return tuple(cles)
 
@@ -146,12 +184,22 @@ def ecarts_avec_src_v2(inclusion: Inclusion, perimetre_inclusion: dict[str, str]
     - `types_filtrables` / `types_exclus` : `TypeFormationEco` et `EXCLUS_DU_FILTRE` des outils (avec « master »).
     Une liste vide ne prouve rien si l'un des ensembles est vide : il est refusé.
     """
-    table = inclusion.affichage()
+    # Un domaine posé seulement par des lignes de mention de master (relectures 13645 : MEEF, AEI) est une clé
+    # d'affichage, comme les domaines des lignes « sise » : contrôlé avec elles par `domaines_nsf_sans_inclusion`.
+    par_mention = {l["domaine"] for l in inclusion.lignes if l["critere"] == "secteur_mention" and l["effet"] == "inclure"}
+    autres = {l["domaine"] for l in inclusion.lignes if l["critere"] != "secteur_mention" and l["effet"] == "inclure"}
+    table = {d: a for d, a in inclusion.affichage().items() if d not in par_mention - autres}
     if not table or not perimetre_inclusion or not types_table or not types_filtrables:
         raise ValueError("ensemble vide : le contrôle porterait sur zéro élément")
     ecarts = [f"domaine {d!r} : affichage {a!r} dans la table, {perimetre_inclusion.get(d)!r} dans perimetre.json"
               for d, a in sorted(table.items()) if perimetre_inclusion.get(d) != a]
-    ecarts += [f"domaine {d!r} : dans perimetre.json, absent de la table" for d in sorted(set(perimetre_inclusion) - set(table))]
+    # Train P1 (B180, ordre 2026-10-27-1915) : une clé d'affichage écrite pour elle-même (`d -> d`) est la raison
+    # d'inclusion des fiches entrées par une ligne `fili` (nsf, mention) ou « sise », qui posent la clé par fiche ; elle
+    # n'a pas de ligne dans cette table et se contrôle par `domaines_nsf_sans_inclusion`.
+    with (TABLE.parent / "affichage.csv").open(encoding="utf-8") as fh:
+        cles_affichage = {l["cle"] for l in csv.DictReader(fh, delimiter=";")}
+    ecarts += [f"domaine {d!r} : dans perimetre.json, absent de la table" for d in sorted(set(perimetre_inclusion) - set(table))
+               if not (perimetre_inclusion[d] == d and d in cles_affichage)]
     ecarts += [f"type {t!r} : posé par la construction, ni filtrable ni exclu nommément dans src/v2/outils.py"
                for t in sorted(types_table - types_filtrables - types_exclus)]
     return ecarts
@@ -165,3 +213,15 @@ def affichages_sans_phrase(affichage_csv: Path, phrases: set[str]) -> set[str]:
     if not valides or not phrases:
         raise ValueError("ensemble vide : le contrôle porterait sur zéro élément")
     return valides - phrases
+
+
+def domaines_nsf_sans_inclusion(affiche_comme_csv: Path, perimetre_inclusion: dict[str, str]) -> set[str]:
+    """Lots L1 et L2 : domaines qu'une ligne `fili` « nsf » ou une ligne de masters « sise » peut poser (toute clé
+    d'affichage d'une ligne NSF ou SISE de `affiche_comme.csv`, quel que soit son statut) et que la table `inclusion`
+    de `src/v2/perimetre.json` ne connaît pas :
+    le code servi refuserait d'ouvrir une base qui en porte (« raison d'inclusion sans domaine d'affichage »)."""
+    with Path(affiche_comme_csv).open(encoding="utf-8") as fh:
+        cles = {l["affichage"] for l in csv.DictReader(fh, delimiter=";") if l["nomenclature"] in ("nsf", "sise")}
+    if not cles or not perimetre_inclusion:
+        raise ValueError("ensemble vide : le contrôle porterait sur zéro élément")
+    return cles - set(perimetre_inclusion)

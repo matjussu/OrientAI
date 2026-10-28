@@ -83,8 +83,25 @@ def test_compaction_mesuree_le_26_10():
     """Mesure du 26/10 (`_orientai-ref/vitesse-cout-2026-10-26/RAPPORT.md`, section 3 ; sondes/catalogue_compact.json) :
     22 754 caractères ramenés à 14 125, soit 7 014 jetons à 4 357 chez Scaleway."""
     complet, compact = catalogue(**PARAMS_V2L), catalogue(**PARAMS_V2L, compact=True)
-    assert len(json.dumps(complet, ensure_ascii=False)) == 22754
-    assert len(json.dumps(compact, ensure_ascii=False)) == 14125
+    # Train P1 (B180, mesuré le 27/10) : l'énumération des domaines passe de 12 à 17 clés (+196 caractères, deux
+    # outils) ; remise aux 12 clés d'avant, chaque catalogue redonne sa taille du 26/10.
+    from typing import get_args
+
+    from src.v2.outils import DomaineCle
+    avant = ["arts", "droit", "eco_gestion", "info", "ingenieur", "lettres_com", "maths", "physique_chimie", "sante",
+             "sciences_humaines", "sport", "vie"]
+    neuves = sorted(get_args(DomaineCle))
+
+    def douze(x):
+        if isinstance(x, dict):
+            return {k: douze(v) for k, v in x.items()}
+        if isinstance(x, list):
+            return avant if x == neuves else [douze(v) for v in x]
+        return x
+    assert len(json.dumps(douze(complet), ensure_ascii=False)) == 22754
+    assert len(json.dumps(douze(compact), ensure_ascii=False)) == 14125
+    assert len(json.dumps(complet, ensure_ascii=False)) == 22950
+    assert len(json.dumps(compact, ensure_ascii=False)) == 14321
 
 
 def test_defaut_non_nul_garde_et_champ_facultatif_accepte_omis():

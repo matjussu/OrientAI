@@ -1,0 +1,11 @@
+# Contrôle du contrôle de rejeu.py lignes, à sec le 28/10 (aucun appel), sur de vraies lignes de prod
+## lignes v2p avec filets (27/10, results/demo/2026-10-28-filets-prod-temoins) : rouge sur la version seule
+hors_eco : ROUGE : ['version v2p'] ; garde_rendu None ; premiers octets [1.494, 0.995, 0.823]
+eco : ROUGE : ['version v2p'] ; garde_rendu None ; premiers octets [0.407, 0.675, 0.383]
+master_eco_emploi : ROUGE : ['version v2p'] ; garde_rendu None ; premiers octets [1.745, 0.84, 0.805, 0.777]
+rc=1
+## lignes v2p sans filets (26/10) : rouge sur garde_rendu, premiers octets et version
+hors_eco : ROUGE : ['clé garde_rendu absente : le code de B174 ne sert pas', 'appel Scaleway 0 : premier_octet_s = None', 'appel Scaleway 0 : silence_max_s = None', 'appel Scaleway 1 : premier_octet_s = None', 'appel Scaleway 1 : silence_max_s = None', 'appel Scaleway 2 : premier_octet_s = None', 'appel Scaleway 2 : silence_max_s = None', 'appel Scaleway 3 : premier_octet_s = None', 'appel Scaleway 3 : silence_max_s = None', 'version v2p'] ; garde_rendu None ; premiers octets [None, None, None, None]
+eco : ROUGE : ['clé garde_rendu absente : le code de B174 ne sert pas', 'appel Scaleway 0 : premier_octet_s = None', 'appel Scaleway 0 : silence_max_s = None', 'appel Scaleway 1 : premier_octet_s = None', 'appel Scaleway 1 : silence_max_s = None', 'appel Scaleway 2 : premier_octet_s = None', 'appel Scaleway 2 : silence_max_s = None', 'appel Scaleway 3 : premier_octet_s = None', 'appel Scaleway 3 : silence_max_s = None', 'version v2p'] ; garde_rendu None ; premiers octets [None, None, None, None]
+master_eco_emploi : ROUGE : ['clé garde_rendu absente : le code de B174 ne sert pas', 'appel Scaleway 0 : premier_octet_s = None', 'appel Scaleway 0 : silence_max_s = None', 'appel Scaleway 1 : premier_octet_s = None', 'appel Scaleway 1 : silence_max_s = None', 'appel Scaleway 2 : premier_octet_s = None', 'appel Scaleway 2 : silence_max_s = None', 'appel Scaleway 3 : premier_octet_s = None', 'appel Scaleway 3 : silence_max_s = None', 'version v2p'] ; garde_rendu None ; premiers octets [None, None, None, None]
+rc=1

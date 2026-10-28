@@ -34,6 +34,7 @@ from pathlib import Path
 
 from src.collect import domaines as table_a
 from src.collect.insertion import norme_libelle
+from src.collect.nsf_bts import GroupesBTS, cle_specialite
 
 RACINE = Path(__file__).resolve().parents[2]
 REFERENCES = RACINE / "data/reference/domaines"
@@ -94,7 +95,8 @@ class ReferencesDomaines:
         r.alias_mention = {x["mention"]: x for x in lire_csv(dossier / "alias_mention.csv")}
         r.doubles = {x["id"]: x for x in lire_csv(dossier / "doubles_licences.csv")}
         r.secondaires = {x["regle_table_a"]: x for x in lire_csv(dossier / "secondaires_table_a.csv")}
-        r.bts_nsf = {x["specialite"]: x for x in lire_csv(dossier / "bts_nsf.csv")}
+        # Lot L1 : clé normée de la spécialité (nsf_bts.cle_specialite), la table s'écrivant par règle (table_bts_nsf).
+        r.bts_nsf = {cle_specialite(x["specialite"]): x for x in lire_csv(dossier / "bts_nsf.csv")}
         r.principal_supplementaire = {x["filiere"]: x for x in lire_csv(dossier / "principal_supplementaire.csv")}
         return r
 
@@ -107,7 +109,7 @@ class Rangement:
 
     def __init__(self, g, formations: list[dict], insersup: list[dict], monmaster: list[dict],
                  inserjeunes: list[dict], refs: ReferencesDomaines, version,
-                 details: dict[str, str] | None = None) -> None:
+                 details: dict[str, str] | None = None, inserjeunes_cfa: list[dict] | None = None) -> None:
         self.g = g
         self.formations = sorted(formations, key=lambda f: f["id"])
         self.refs = refs
@@ -117,11 +119,13 @@ class Rangement:
         self.insersup = [r for r in insersup if r["sectdis"] != "all"]
         self.monmaster = {str(r["ifc"]): r for r in monmaster}
         self.inserjeunes = inserjeunes
+        self.inserjeunes_cfa = inserjeunes_cfa or []
         self.regles_a = {r.regle: r for r in table_a.charger_table()}
         # Intitulé officiel et détail Parcoursup (corpus), plus riches que `formation.intitule` : 30 bachelors
         # d'écoles d'ingénieurs n'y ont que « Formation Bac + 3 » (mesuré le 03/10). Lus par les règles par type.
         self.details = details or {}
         self.regle_type: dict[str, dict] = {}
+        self.doubles_a_relire: list[str] = []   # lot L3 : doubles diplômes rangés en « propose » (B182)
 
     # ── Nomenclatures ──────────────────────────────────────────────────────────────────────
     def _noeud(self, noeud_id: str, libelle: str, regle: str, attributs: dict) -> None:
@@ -156,6 +160,26 @@ class Rangement:
                 if n is None or norme_libelle(n["libelle"]) != norme_libelle(libelle):
                     raise ValueError(f"MonMaster ifc {ifc} : {niveau} {code} « {libelle} » absent d'InserSup ou "
                                      "de libellé différent")
+
+    def nomenclature_mentions(self) -> None:
+        """Relectures 13645 : un poste par ligne `secteur_mention` incluse de `inclusion.csv` (MEEF, AEI), sous le secteur
+        SISE de la ligne (sous sa discipline : la hiérarchie compte deux niveaux au plus, T-HIERARCHIE). Le master de cette mention y est rangé (règle exacte : c'est sa mention MonMaster), et la ligne
+        `sise;mention;<id>` de `affiche_comme.csv` porte l'affichage décidé par Matteo, qui passe avant celui du
+        secteur (la ligne d'affichage la plus proche gagne)."""
+        from src.collect.inclusion import Inclusion
+        secteurs = {r["secteur_disci_lib"]: r["discipline"] for r in self.monmaster.values()}
+        self.postes_mention: dict[tuple[str, str], str] = {}
+        for l in Inclusion.charger().lignes:
+            if l["critere"] != "secteur_mention" or l["effet"] != "inclure":
+                continue
+            secteur, mention = l["valeur"].split("|", 1)
+            if secteur not in secteurs:
+                raise ValueError(f"inclusion.csv {l['id']} : secteur {secteur!r} absent de MonMaster")
+            poste = id_poste("sise", "mention", l["id"])
+            self._noeud(poste, mention, "nomenclature_sise",
+                        {"nomenclature": "sise", "niveau": "mention", "code": l["id"], "source": "inclusion.csv"})
+            self._lien(poste, id_poste("sise", "disc", secteurs[secteur]), "sous_domaine_de", "nomenclature_sise")
+            self.postes_mention[(secteur, mention)] = poste
 
     def nomenclature_nsf(self) -> None:
         for r in self.refs.nsf:
@@ -231,18 +255,33 @@ class Rangement:
                     out.append({"poste": p[0], "regle": "domaine_double_licence", "statut": d["statut"],
                                 "relu_par": d["relu_par"], "relu_le": d["relu_le"], "preuve": p[2].get("preuve"),
                                 "motif": d["note"] or None})
-                return out
+                # Lot L3 : deux mentions d'un même secteur SISE (droit et droit des affaires...) donnent un seul
+                # rangement : un double diplôme au sens des domaines est un diplôme de deux domaines.
+                return out[:1] if out[0]["poste"] == out[1]["poste"] else out
+            a_relire = False
             if EST_DOUBLE.search(f.get("intitule") or "") and (not d or d["classe"] != "licence_plus_autre"):
-                raise ValueError(f"{fid} : intitulé de double diplôme absent de doubles_licences.csv ou non classé "
-                                 f"({d['classe'] if d else 'absent'})")
+                # Lot L3 (ordre 2026-10-27-1345, B182) : un double diplôme absent de la table ou « a_relire » est rangé
+                # par la mention de sa fiche (principal de « licence_plus_autre », décision Q6 de Matteo 11295), en
+                # « propose » jusqu'à la relecture ; avant le lot, la construction s'arrêtait (258 fiches sur la première base
+                # L3 du 27/10, règle domaine_double_a_relire).
+                self.doubles_a_relire.append(fid)
+                a_relire = True
             # Lot 1 éco-gestion : une licence du jeu apprentissage (typée par son intitulé, T14) n'a pas de spécialité, sa
             # mention est dans la filière (mesure du 22/10 : 0 licence sans spécialité dans la base de prod).
             p = self._mention(sans_prefixe(f.get("specialite") or f.get("filiere"), "mention"))
             if p:
+                if a_relire:
+                    return [{"poste": p[0], **p[2], "regle": "domaine_double_a_relire", "statut": "propose",
+                             "relu_par": None, "relu_le": None,
+                             "motif": "double diplôme à relire (doubles_licences.csv) : rangé par la mention de la fiche"}]
                 return [{"poste": p[0], "regle": p[1], "statut": "exact_code", **p[2]}]
         elif t == "master":
             r = self.monmaster.get(str(f["identifiant_source"]))
             if r:
+                poste = self.postes_mention.get((r["secteur_disci_lib"], r["mention"]))
+                if poste:
+                    return [{"poste": poste, "regle": "domaine_secteur_monmaster", "statut": "exact_code",
+                             "preuve": f"monmaster:ifc={r['ifc']}"}]
                 return [{"poste": id_poste("sise", "sect", r["secteur_disci"]), "regle": "domaine_secteur_monmaster",
                          "statut": "exact_code", "preuve": f"monmaster:ifc={r['ifc']}"}]
         elif t == "but":
@@ -256,19 +295,27 @@ class Rangement:
             # dans la filière ; mesure du 10/10 : aucun autre BTS de la base n'a de spécialité vide.
             spe = re.sub(r"\s+-\s+option\s+.*$", "", sans_prefixe(f.get("specialite") or f.get("filiere"), "spécialité"),
                          flags=re.I)
-            grp = self.bts.get(norme_libelle(spe))
-            if grp and len(grp) == 1:
-                # Position du groupe NSF dans le MEFSTAT11 SUPPOSÉE (D5 du socle) : le classement d'une spécialité est
-                # relu dans bts_nsf.csv ; sans ligne, le lien reste à relire, jamais exact_code.
-                lu = next(iter(grp))
-                ligne = self.refs.bts_nsf.get(spe)
-                if ligne and ligne["groupe"] != lu:
-                    raise ValueError(f"bts_nsf.csv : {spe} au groupe {ligne['groupe']}, InserJeunes lu {lu}")
-                return [{"poste": id_poste("nsf", "grp", lu), "regle": "domaine_nsf_mefstat11",
+            # Lot L1 (ordre 2026-10-27-1200) : InserJeunes lycée, puis CFA, puis la table relue (nsf_bts.GroupesBTS).
+            # Positions du groupe NSF SUPPOSÉES (D5 du socle) : le classement d'une spécialité est relu dans
+            # bts_nsf.csv ; sans ligne validée, le lien reste à relire, jamais exact_code.
+            lu, source, ligne = self.groupes_bts.groupe(spe)
+            # Un groupe de la table (RNCP ou relecture) ne passe pas avant une règle par type qui s'applique : mesuré le
+            # 27/10, les BTS Biologie médicale et Diététique, rangés en Santé par une règle validée, en sortaient et
+            # perdaient leurs métiers (152 liens).
+            if lu and source == "table" and self._par_type(f):
+                lu = None
+            if lu:
+                lycee = self.groupes_bts.lycee.get(cle_specialite(spe), set()) == {lu}
+                regle, motif = (("domaine_nsf_mefstat11", "groupe NSF lu en positions 7 à 9 du MEFSTAT11 : position supposée (D5)")
+                                if source == "inserjeunes" and lycee else
+                                ("domaine_nsf_inserjeunes_cfa", "groupe NSF lu en positions 4 à 6 du code CFA : position supposée")
+                                if source == "inserjeunes" else
+                                ("domaine_nsf_table", f"groupe NSF de bts_nsf.csv (source : {ligne.get('source') or 'relecture'})"))
+                return [{"poste": id_poste("nsf", "grp", lu), "regle": regle,
                          "statut": ligne["statut"] if ligne else "propose",
-                         "relu_par": ligne["relu_par"] if ligne else None, "relu_le": ligne["relu_le"] if ligne else None,
-                         "preuve": f"bts_nsf.csv:{spe}",
-                         "motif": "groupe NSF lu en positions 7 à 9 du MEFSTAT11 : position supposée (D5)"}]
+                         "relu_par": (ligne["relu_par"] or None) if ligne else None,
+                         "relu_le": (ligne["relu_le"] or None) if ligne else None,
+                         "preuve": f"bts_nsf.csv:{spe}", "motif": motif}]
         r = self._par_type(f)
         if r:
             self.regle_type[fid] = r
@@ -345,14 +392,12 @@ class Rangement:
 
     def construire(self) -> None:
         self.nomenclature_sise()
+        self.nomenclature_mentions()
         self.nomenclature_nsf()
         self.affichage()
         self.mentions = self._secteur_par_libelle(("Licence générale",))
         self.buts = self._secteur_par_libelle(("Bachelor universitaire de technologie",))
-        self.bts: dict[str, set] = defaultdict(set)
-        for r in self.inserjeunes:
-            spe = re.sub(r",?\s+option\s+.*$", "", r["libelle_formation"], flags=re.I)
-            self.bts[norme_libelle(spe)].add(r["code_formation_mefstat11"][6:9])
+        self.groupes_bts = GroupesBTS.charger(self.inserjeunes, self.inserjeunes_cfa, self.refs.dossier)
         self.parent = {de: vers for (de, vers, nat) in self.g.lien if nat == "sous_domaine_de"}
         aff: dict[str, set] = defaultdict(set)
         for (de, vers, nat) in self.g.lien:
@@ -439,11 +484,13 @@ def regle_relue(refs: ReferencesDomaines, de: str, vers: str, nature: str, regle
     if preuve.startswith("regles_par_type.csv:"):
         return de_ligne(next((r for r in refs.par_type if r["id"] == preuve.split(":", 1)[1]), None))
     if preuve.startswith("bts_nsf.csv:"):
-        return de_ligne(refs.bts_nsf.get(preuve.split(":", 1)[1]))
+        return de_ligne(refs.bts_nsf.get(cle_specialite(preuve.split(":", 1)[1])))
     if preuve.startswith("principal_supplementaire.csv:"):
         return de_ligne(refs.principal_supplementaire.get(preuve.split(":", 1)[1]))
     if regle == "domaine_double_licence":
         return de_ligne(refs.doubles.get(de))
+    if regle == "domaine_double_a_relire":
+        return ("propose", None, None)                    # lot L3 (B182) : aucune ligne relue ne le porte encore
     if regle in ("domaine_secondaire_inclusion", "domaine_secondaire_intitule"):
         return de_ligne(refs.secondaires.get((preuve.split() or [""])[-1]))
     if regle in ("domaine_mention_alias", "domaine_secondaire_mention"):

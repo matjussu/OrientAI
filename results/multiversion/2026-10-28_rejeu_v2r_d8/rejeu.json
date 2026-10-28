@@ -1,0 +1,132 @@
+{
+ "vises": [
+  "V-INF-14.0",
+  "V-MAT-14.1"
+ ],
+ "passes": {
+  "p1": {
+   "v2p": {
+    "tours": 4,
+    "erreurs": 0,
+    "E_vises": 1,
+    "echeances": {
+     "V-INF-14.0": {
+      "s": 120.4,
+      "outils": 10,
+      "secours": false
+     }
+    },
+    "secours": 0,
+    "latence_mediane_s": 67.52,
+    "cout_facture_usd": 0.487203
+   },
+   "v2r": {
+    "tours": 4,
+    "erreurs": 0,
+    "E_vises": 1,
+    "echeances": {
+     "V-INF-14.0": {
+      "s": 120.63,
+      "outils": 9,
+      "secours": false
+     }
+    },
+    "secours": 0,
+    "latence_mediane_s": 60.41,
+    "cout_facture_usd": 0.400377
+   },
+   "latence_appariee": {
+    "paires": 4,
+    "latence_mediane_s": {
+     "v2r": 60.41,
+     "v2p": 67.52
+    },
+    "latence_totale_s": {
+     "v2r": 263,
+     "v2p": 281,
+     "rapport": 0.936
+    },
+    "appels_cerveau": {
+     "v2r": 14,
+     "v2p": 12
+    },
+    "entree": {
+     "v2r": 236047,
+     "v2p": 174341
+    },
+    "sortie": {
+     "v2r": 59664,
+     "v2p": 81619,
+     "rapport": 0.731
+    },
+    "debit_sortie_par_s_de_latence": {
+     "v2r": 226.7,
+     "v2p": 290.3,
+     "rapport": 0.781
+    },
+    "part_latence_dans_le_cerveau": 0.81,
+    "debit_par_appel_mediane": 292.3,
+    "lecture": "rapport des latences = rapport des sorties / rapport des débits (identité) : la part du volume produit est celle du lot, la part du débit celle du fournisseur au moment du banc"
+   }
+  },
+  "p2": {
+   "v2p": {
+    "tours": 4,
+    "erreurs": 0,
+    "E_vises": 0,
+    "echeances": {},
+    "secours": 0,
+    "latence_mediane_s": 38.38,
+    "cout_facture_usd": 0.390926
+   },
+   "v2r": {
+    "tours": 4,
+    "erreurs": 0,
+    "E_vises": 0,
+    "echeances": {},
+    "secours": 0,
+    "latence_mediane_s": 45.39,
+    "cout_facture_usd": 0.318721
+   },
+   "latence_appariee": {
+    "paires": 4,
+    "latence_mediane_s": {
+     "v2r": 45.39,
+     "v2p": 38.38
+    },
+    "latence_totale_s": {
+     "v2r": 163,
+     "v2p": 192,
+     "rapport": 0.851
+    },
+    "appels_cerveau": {
+     "v2r": 13,
+     "v2p": 13
+    },
+    "entree": {
+     "v2r": 232518,
+     "v2p": 240552
+    },
+    "sortie": {
+     "v2r": 46986,
+     "v2p": 64071,
+     "rapport": 0.733
+    },
+    "debit_sortie_par_s_de_latence": {
+     "v2r": 288.0,
+     "v2p": 334.0,
+     "rapport": 0.862
+    },
+    "part_latence_dans_le_cerveau": 0.947,
+    "debit_par_appel_mediane": 282.3,
+    "lecture": "rapport des latences = rapport des sorties / rapport des débits (identité) : la part du volume produit est celle du lot, la part du débit celle du fournisseur au moment du banc"
+   }
+  }
+ },
+ "E": {
+  "v2r": 1,
+  "v2p": 1
+ },
+ "lecture": "délais non imputables à la v2r",
+ "complet": true
+}

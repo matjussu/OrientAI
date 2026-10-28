@@ -1,0 +1,9 @@
+{
+ "date": "2026-10-28",
+ "fichier": "reponses_eclaireur_p1_v2r.json",
+ "bts": {"K1": "vert", "K2": "vert", "K3": "vert", "K4": "a_arreter (libellé paraphrasé T5, T7 ; jamais faux)", "K5": "a_arreter (T10 : absence sans la raison mesurée)", "K6": "vert", "K7": "vert", "K8": "lu, vert"},
+ "masters": {"K1": "vert", "K2": "vert", "K3": "vert", "K4": "vert", "K5": "vert", "K6": "lu, vert"},
+ "l3": {"K1": "vert", "K2": "vert", "K3": "vert", "K4": "vert", "K5": "vert", "K6": "rouge à la lettre (L9 sans MEEF ; cause donnée B201 : metiers « professeur des écoles » non relié)", "K7": "vert", "K8": "lu, vert"},
+ "p1": {"K-P1a": "vert", "K-P1b": "vert"},
+ "mecanique": {"tours": 40, "erreurs": 0, "echeances": ["L3"], "cerveau_mistral": 40, "date_figee": 40, "parametres_invalides": 0, "cout_facture_usd": 2.811682}
+}

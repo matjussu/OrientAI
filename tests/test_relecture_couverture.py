@@ -28,11 +28,13 @@ def test_reserve_tiree_de_la_note():
 
 @pytest.mark.skipif(not BASE.exists(), reason="base de l'étape C non construite")
 def test_affichage_propose_atteint_par_le_domaine(tmp_path, monkeypatch):
-    """Vert sur les références servies (toutes les lignes atteintes par l'éco sont validées) ; rouge quand on repasse en
-    « propose » la ligne qui affiche la discipline 31 (masters MBFA, validée en 13393)."""
+    """La ligne de la discipline 31 (masters MBFA, validée en 13393) n'est pas listée ; repassée en « propose », elle
+    l'est, avec ses fiches. (Sur la base du lot L1, d'autres lignes proposées sont atteintes par les BTS d'éco : c'est la
+    relecture du lot, pas une faute.)"""
     with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
         b = relecture.Base(con)
-        assert relecture.affichages_proposes(b, SPEC) == []
+        avant = relecture.affichages_proposes(b, SPEC)
+        assert not any(x["poste"].startswith("SISE disc 31") for x in avant)
         shutil.copytree(relecture.REFS, tmp_path / "domaines")
         f = tmp_path / "domaines/affiche_comme.csv"
         lignes = f.read_text(encoding="utf-8").split("\n")

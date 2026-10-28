@@ -84,7 +84,10 @@ def chercher(x, **a):
 # ── C1 (T1, B24) : pré-filtre sans plafond ────────────────────────────────────────────────
 TEMOINS_T1 = [({"intitule_contient": "CIEL", "types": ["bts"]}, 459),   # 458 + psup_app:45918 (B31, lot PASS/LAS)
               ({"intitule_contient": "Services numériques aux organisations", "limite": 50}, 39),
-              ({"intitule_contient": "licence professionnelle"}, 4),
+              # Base L3 (train P1, mesuré le 27/10) : 6, dont 2 licences de Strasbourg dont un parcours dit « Écritures
+              # professionnelles » (psup:43129, psup:43168 ; règle de la recherche : chaque mot commence un mot de
+              # l'intitulé) ; 4 intitulés portent l'expression entière (compté en SQL), comme sur la v2p.
+              ({"intitule_contient": "licence professionnelle"}, 6),
               ({"intitule_contient": "MPSI", "types": ["cpge"], "limite": 5}, 124)]
 
 
@@ -200,7 +203,8 @@ def test_c5_levier_types_figes(v2i, levier):
     # B31 (lot PASS/LAS) : 140 - 11 fiches retypées ; lot 1 éco-gestion (base 83e045a43393) : + 470 « autre » (écoles
     # 259, DCG 200, prépas éco 6, Dauphine 5) et + 1 236 masters comptés (1 237 en base : lister_valeurs joint `lieu`, et
     # mm:1502754D1GNV, double diplôme avec Roma III, n'a aucun lieu lisible, compte `masters_sans_lieu` = 1).
-    assert v["autre"] == 599 and v["master"] == 1716
+    # Base L3 (train P1, mesuré le 27/10) : 8 154 masters comptés, autant que les masters qui ont un lieu (SQL, sur 8 167).
+    assert v["autre"] == 599 and v["master"] == 8154
 
 
 # ── C6 (T2) : chaque fiche d'un diplôme relié est atteignable par un type filtrable ───────
@@ -262,7 +266,9 @@ def test_c9_niveau_toujours_dit(v2i):
 def test_c9_rien_de_proche_dit_ce_qui_est_relie(v2i):
     # « MPSI » servait d'exemple jusqu'au lot prépas ; c'est maintenant une prépa (sa chaîne, test_prepas.py).
     # « Sociologie » a des diplômes proches depuis le lot 1 éco-gestion (doubles licences) ; mesure du 22/10.
-    t = _refus(v2i, "Psychologie")
+    # Base L3 (train P1, mesuré le 27/10) : « Psychologie » a des diplômes proches (masters de psychologie du lot L2) ;
+    # sans proche parmi 11 mentions essayées : Théologie, Astrophysique, Criminologie, Zoologie...
+    t = _refus(v2i, "Astrophysique")
     assert "diplômes proches" not in t and "sont reliés, après relecture : des licences" in t
 
 

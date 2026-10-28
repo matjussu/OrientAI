@@ -1,0 +1,21 @@
+{
+ "ordre": "2026-10-27-1200 (lot L1, BTS)",
+ "ecrit_avant_le_geste": "--ecrire-reference-derive",
+ "base_avant": {
+  "sha256_fichier": "2389eda134b9",
+  "empreinte_canonique": "1fe4c7040102",
+  "faits": 9245
+ },
+ "attendu": "les 9 245 lignes de fait de la base d'avant se retrouvent à l'identique, toutes colonnes, dans la base reconstruite ; 0 absente, 0 changée ; seuls des faits neufs entrent (insertion InserJeunes des BTS neufs)",
+ "temoin": "docs/couverture/l1/verifier_faits_inchanges.py <base_avant> <base_apres> : code 0 attendu",
+ "si_ecart": "arrêt, envoi à Jarvis, aucune correction au jugé (go de Jarvis du 27/10)",
+ "passe_1": {
+  "base_apres": "f62473d556c4 (BTS sans métiers)",
+  "mesure": "faits avant 9245, après 21662, neufs 12417, absents 0, changés 0 ; référence +12417 lignes, 0 retirée"
+ },
+ "passe_2": {
+  "motif": "métiers des BTS neufs (correspondance Onisep étendue) : 361 faits de fiches métiers neufs (ROME 4.0, Idéo)",
+  "attendu": "les 21 662 faits de la base BTS de la passe 1 et les 9 245 de la v2p à l'identique ; seuls des faits neufs",
+  "mesure_avant_geste": "contre la v2p : 9245 -> 22023, absents 0, changés 0 ; contre la passe 1 : 21662 -> 22023, neufs 361, absents 0, changés 0 (base refusée par T-DERIVE seul, 27/10)"
+ }
+}

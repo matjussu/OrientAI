@@ -117,11 +117,20 @@ def test_insertion_des_masters_rendue_par_ses_seuls_liens_valides():
     con = lecture(VRAIE_BASE)
     par = {qui: {r[0] for r in con.execute("SELECT de FROM lien WHERE regle_id = 'paysage_mention_master' AND statut = "
                                            "'valide' AND relu_par = ?", (qui,))}
-           for qui in ("Matteo (11360)", "Matteo (11784)", "Matteo (13521)")}
-    assert len(par["Matteo (11360)"]) == 172 and len(par["Matteo (11784)"]) == 281
+           for qui in ("Matteo (11360)", "Matteo (11784)", "Matteo (13521)", "Matteo (13645)")}
+    # Lot L2 (27/10) : 93 masters neufs rangés « Maths » par leur secteur SISE (pluridisciplinaire sciences fondamentales)
+    # entrent dans le périmètre maths et lisent la relecture 11360 de ce périmètre : 172 + 93 = 265. Point soumis à Matteo
+    # dans la relecture groupée du lot (la décision visait le périmètre, ces masters n'y étaient pas encore).
+    # Relectures 13645 (27/10) : le secteur « Pluridisciplinaire sciences » (discipline SISE 33) est validé en Maths ; ses
+    # 33 masters qui ont une ligne InserSup lisent à leur tour la relecture 11360 du périmètre : 265 + 33 = 298 (mesure du
+    # 27/10, base L3 d9ea37d57361 contre P1 b820966e8e45 : 33 neufs, tous « MM:Pluridisciplinaire sciences », 0 perdu).
+    assert len(par["Matteo (11360)"]) == 298 and len(par["Matteo (11784)"]) == 281
     # Éco-gestion (13521, 26/10) : 1 111 masters, mesurés sur la base 2389eda134b9 reconstruite avec la décision (1 829 liens).
     assert len(par["Matteo (13521)"]) == 1111, len(par["Matteo (13521)"])
-    rattaches = par["Matteo (11360)"] | par["Matteo (11784)"] | par["Matteo (13521)"]
+    # Relectures 13645 (27/10) : insertion validée pour les domaines neufs du lot L2 ; 4 816 masters (6 844 liens), mesurés
+    # sur la base L3 (canonique 4993962823f9) ; plus aucun rattachement proposé.
+    assert len(par["Matteo (13645)"]) == 4816, len(par["Matteo (13645)"])
+    rattaches = par["Matteo (11360)"] | par["Matteo (11784)"] | par["Matteo (13521)"] | par["Matteo (13645)"]
     lus = {r[0] for r in con.execute("SELECT DISTINCT i.id FROM insertion_lue i JOIN formation f ON f.id = i.id "
                                      "WHERE f.type = 'master'")}
     assert lus == rattaches

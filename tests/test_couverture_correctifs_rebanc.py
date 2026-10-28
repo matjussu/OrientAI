@@ -128,7 +128,9 @@ def test_sortie_d_une_licence_dit_le_total_des_masters(rejeu, monkeypatch):
     # Lot 1 éco-gestion : 9 au lieu de 8, le master « Statistique et économie du risque » (mention éco relue en 13393)
     # est la formation minimale de métiers reliés ; règle T-ECO-ANCIENNES « masters éco compatibles désormais reliés ».
     # Mesuré le 22/10 sur 83e045a43393 et 3bf1c42f6f27.
-    attendu = mt.V06_SUITES_COMPTE.format(n=25, k=9)
+    # Mesuré le 27/10 sur la base L3 (d85f7f1d4d0c), train P1 (B219) : 25 masters compatibles (le même total que l'outil suites), dont 11 formation minimale de métiers reliés
+    # (relectures 13645 : métiers des masters neufs).
+    attendu = mt.V06_SUITES_COMPTE.format(n=25, k=11)
     assert attendu in r.texte and mt.V06_SUITES not in r.texte
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "liste_complete")
     r = rejeu.outils.executer("metiers", json.dumps(args), EtatConversation())
@@ -165,7 +167,9 @@ def test_candidats_trouves_par_un_autre_nom_le_disent(rejeu):
     # Lot 1 éco-gestion : 36 candidats (12 listés, « et 24 autres »), les métiers des mentions éco relues en 13393
     # (acheteur, analyste financier...) portant « ingénieur » dans un autre nom ; les 12 premiers sont tous marqués.
     # Mesuré le 22/10 sur 83e045a43393 et 3bf1c42f6f27.
-    assert mt.NOM_NON_EXACT.format(metier="ingénieur") in r.texte and "(et 24 autres)" in r.texte
+    # Mesuré le 27/10 sur la base L3 (d85f7f1d4d0c), train P1 (B219) : 126 candidats (12 listés, « et 114 autres »), autant que de métiers relus portant « ingénieu » dans un
+    # de leurs noms (table des noms, compté à part) ; les 12 premiers restent tous marqués.
+    assert mt.NOM_NON_EXACT.format(metier="ingénieur") in r.texte and "(et 114 autres)" in r.texte
     lignes = [lg[2:] for lg in r.texte.split("\n") if lg.startswith("- ")]
     marquees = [lg for lg in lignes if lg.endswith(mt.PAR_AUTRE_NOM)]
     assert len(lignes) == mt.MAX_CANDIDATS and len(marquees) == 12                    # 12 des 12 premiers, mesuré

@@ -632,9 +632,28 @@ def dcg_demande(con, mention: str) -> tuple[list[str], str] | None:
     return ([k for k, _ in noeuds], noeuds[0][1]) if len(noeuds) == 1 else None
 
 
+_SIGLE_TETE = re.compile(r"\s*(BTSA?|BUT)\s+([A-Za-z0-9]{2,9})\s*$")
+
+
+def sigle_deplie(mention: str | None) -> str | None:
+    """B194 (train P1, ordre 2026-10-27-1915) : « BTS MCO » devient « BTS management commercial operationnel » par la
+    table relue `sigles.json`, si le sigle n'y a qu'une lecture autre que lui-même ; None sinon. Mesure du 27/10 (tests
+    d'accès L1 et L3 sur la base L3) : `metiers` refusait « BTS MCO » (« précise le niveau et la mention ») et rendait
+    les métiers de « BTS management commercial opérationnel »."""
+    m = _SIGLE_TETE.match(mention or "")
+    if not m or _sabotage() == "sigle_metiers_ignore":
+        return None
+    from src.v2.outils import SIGLES, normaliser
+    cle = normaliser(m.group(2))
+    lectures = [x for x in SIGLES.get(cle, []) if x != cle]
+    niveau = "BUT" if m.group(1).upper() == "BUT" else "BTS"
+    return f"{niveau} {lectures[0]}" if len(lectures) == 1 else None
+
+
 def _mentions_demandees(con, mention: str | None) -> tuple[list[str], str]:
     """Noeuds demandés par une mention : un certificat de spécialisation, le DCG, une option, un parcours ou tout un
     diplôme du lot 4, sinon `_mention_demandee`."""
+    mention = sigle_deplie(mention) or mention
     cs = cs_demande(con, mention or "")
     if cs:
         return cs

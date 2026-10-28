@@ -1,0 +1,24 @@
+{
+ "ordre": "2026-10-27-1310 (lot L2, masters)",
+ "ecrit_avant_le_geste": "--ecrire-reference-derive (go de Jarvis donné pour ce geste, même modèle que L1)",
+ "bases_avant": {
+  "v2p": {
+   "sha256_fichier": "2389eda134b9",
+   "faits": 9245
+  },
+  "L1": {
+   "empreinte_canonique": "7acb52731fe3",
+   "faits": 22023
+  }
+ },
+ "attendu": "les 22 023 faits de la base L1 (dont les 9 245 de la v2p) se retrouvent à l'identique, toutes colonnes ; 0 absent, 0 changé ; seuls des faits neufs entrent (insertion InserSup des masters neufs)",
+ "mesure_avant_geste": "base refusée par T-DERIVE seul (27/10) : contre la v2p 9245 -> 37128, absents 0, changés 0 ; contre L1 22023 -> 37128, neufs 15105, absents 0, changés 0",
+ "temoin": "docs/couverture/l1/verifier_faits_inchanges.py <base_avant> <base_apres> : code 0 attendu",
+ "si_ecart": "arrêt, envoi à Jarvis, aucune correction au jugé",
+ "passe_1": "base 88f3ad4a6e15 : 22023 -> 37128, neufs 15105, absents 0, changés 0 ; référence +15105 lignes, 0 retirée",
+ "passe_2": {
+  "motif": "mentions de master hors de l'annexe reliées par leur libellé MonMaster exact (règle mention_master_monmaster_2025) : faits de fiches métiers neufs",
+  "attendu": "les 37 128 faits de la passe 1 à l'identique ; seuls des faits neufs",
+  "mesure_avant_geste": "contre la passe 1 (15cdb02be058) : 37128 -> 37160, neufs 32, absents 0, changés 0"
+ }
+}

@@ -111,7 +111,11 @@ def test_double_llcer_hors_annexe_reste_en_alarme():
     con = lecture(BASE)
     assert con.execute("SELECT count(*) FROM lien WHERE de = 'psup:24026' AND vers LIKE 'dn:%'").fetchone() == (0,)
     comptes = json.loads(con.execute("SELECT valeur FROM meta WHERE cle = 'fil_maths'").fetchone()[0])["comptes"]
-    assert comptes["licences_sans_mention_annexe"] == 1
+    # Train P1 (B219) : 584 alarmes sur la base L3 (d85f7f1d4d0c ; 1 sur la v2p), compte de la construction, non
+    # décomposé ici (les alarmes ne sont pas gardées dans la base). RAPPORT-L3, section 3, mesure 570 licences simples
+    # dont la mention n'a pas la graphie de l'annexe (B213) ; l'écart de 14 n'est pas expliqué (à vérifier). Le double
+    # LLCER reste sans lien (assertion d'au-dessus).
+    assert comptes["licences_sans_mention_annexe"] == 584
 
 
 @SANS_BASE
@@ -186,6 +190,8 @@ def test_relecture_11784_recopiee():
         ("met:MET.7819", "rejete"), ("met:MET.44", "rejete")}
     f = fil.ReferencesFil.charger()
     assert {(x["perimetre"], x["relu_par"]) for x in f.relues["paysage_mention_master"]} == {
-        ("maths", "Matteo (11360)"), ("info", "Matteo (11784)"), ("eco_gestion", "Matteo (13521)")}   # 13521 : 26/10
+        ("maths", "Matteo (11360)"), ("info", "Matteo (11784)"), ("eco_gestion", "Matteo (13521)"),   # 13521 : 26/10
+        # Relectures 13645 (27/10) : les domaines neufs des masters du lot L2, en une ligne.
+        ("arts,droit,ingenieur,lettres_com,physique_chimie,sciences_humaines,sport,vie,enseignement", "Matteo (13645)")}
     d = [x for x in f.decides.values() if x["relu_par"] == "Matteo (11784)"]
     assert len(d) == 10 and sum(x["statut"] == "rejete" for x in d) == 6

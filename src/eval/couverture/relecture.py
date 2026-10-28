@@ -74,24 +74,25 @@ def rangements_par_type(b: Base, spec: dict) -> list[dict]:
 
 
 def affichages_proposes(b: Base, spec: dict) -> list[dict]:
-    """Lignes `propose` de affiche_comme.csv atteintes en principal par une fiche du domaine."""
-    lignes = []
-    for r in lire_csv(REFS / "affiche_comme.csv"):
-        if r["statut"] != "propose":
-            continue
-        poste = f"dom:{r['nomenclature']}:{r['niveau']}:{r['code']}"
-        # Le poste du principal ou l'un de ses ancêtres (liens sous_domaine_de) : une fiche rangée dans un secteur atteint la
-        # ligne d'affichage de sa discipline.
-        n = b.q("""WITH RECURSIVE monte(fid, poste, n) AS (
-                SELECT l.de, l.vers, 0 FROM lien l JOIN formation f ON f.id = l.de WHERE l.nature = 'rangee_dans'
-                AND l.role = 'principal' AND f.domaine = ?
-                UNION SELECT m.fid, s.vers, m.n + 1 FROM monte m JOIN lien s ON s.de = m.poste AND s.nature = 'sous_domaine_de'
-                WHERE m.n < 6)
-            SELECT count(DISTINCT fid) FROM monte WHERE poste = ?""", spec["domaine"], poste)[0][0]
-        if n:
-            lignes.append({"poste": f"{r['nomenclature'].upper()} {r['niveau']} {r['code']} {b.libelle.get(poste, '')}",
-                           "affichage_propose": r["affichage"], "fiches_du_domaine": n, "note": r["note"]})
-    return lignes
+    """Lignes `propose` de affiche_comme.csv qui GOUVERNENT l'affichage d'au moins une fiche du domaine : la plus proche
+    en remontant les liens sous_domaine_de depuis le poste de son rangement principal (une ligne validée plus proche
+    l'emporte, comme dans la vue rangement_lu)."""
+    lignes_aff = {f"dom:{r['nomenclature']}:{r['niveau']}:{r['code']}": r for r in lire_csv(REFS / "affiche_comme.csv")}
+    parent = dict(b.q("SELECT de, vers FROM lien WHERE nature = 'sous_domaine_de'"))
+    compte: dict[str, set] = defaultdict(set)
+    for fid, poste in b.q("""SELECT l.de, l.vers FROM lien l JOIN formation f ON f.id = l.de WHERE l.nature = 'rangee_dans'
+            AND l.role = 'principal' AND l.statut <> 'rejete' AND f.domaine = ?""", spec["domaine"]):
+        n = 0
+        while poste and poste not in lignes_aff and n < 6:
+            poste, n = parent.get(poste), n + 1
+        if poste in lignes_aff and lignes_aff[poste]["statut"] == "propose":
+            compte[poste].add(fid)
+    out = []
+    for poste, fids in sorted(compte.items()):
+        r = lignes_aff[poste]
+        out.append({"poste": f"{r['nomenclature'].upper()} {r['niveau']} {r['code']} {b.libelle.get(poste, '')}",
+                    "affichage_propose": r["affichage"], "fiches_du_domaine": len(fids), "note": r["note"]})
+    return out
 
 
 def reserve_mention(r: dict) -> str:

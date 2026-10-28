@@ -39,8 +39,12 @@ def cas_standard(t: dict) -> list[dict]:
     """Les quatre formulations de METHODE.md (règle 1), et leurs variantes d'outil, pour un type."""
     vise, nom, sigle = t["categorie"], t["nom"], t.get("sigle")
     filtre = {"types": t["filtre_types"]} if t.get("filtre_types") else {}
-    c = [{"formulation": "nom complet", "outil": "chercher_formations",
-          "arguments": {**filtre, "intitule_contient": t.get("intitule_contient", nom)}, "vise": vise},
+    # Lot L2 : un master se cherche par `chercher_masters` et sa mention (`"masters": true` dans la spécification).
+    recherche = ({"formulation": "nom complet", "outil": "chercher_masters",
+                  "arguments": {"mention_contient": t.get("intitule_contient", nom)}, "vise": vise} if t.get("masters") else
+                 {"formulation": "nom complet", "outil": "chercher_formations",
+                  "arguments": {**filtre, "intitule_contient": t.get("intitule_contient", nom)}, "vise": vise})
+    c = [recherche,
          {"formulation": "nom complet", "outil": "trouver_formation", "arguments": {"texte": nom}, "vise": vise}]
     if sigle:
         c.append({"formulation": "sigle", "outil": "trouver_formation", "arguments": {"texte": sigle}, "vise": vise})
@@ -78,13 +82,15 @@ def preparer(spec: dict, con: sqlite3.Connection) -> tuple[dict, dict, list[dict
     return cat, tem, jouer, non_joues
 
 
-def outils_servis(base: str):
-    """Activation des outils de la version servie (conversation, fil, métiers v0.6, lot v2, périmètre si le code l'a)."""
+def outils_servis(base: str, perimetre: bool = True):
+    """Activation des outils de la version servie (conversation, fil, métiers v0.6, lot v2, périmètre si le code l'a).
+    `perimetre=False` (clé `"perimetre": false` de la spécification) : sans la phrase de périmètre, pour une base que le
+    code servi refuse d'ouvrir tant que src/v2 ne connaît pas ses domaines (lot L1, B180) ; écrit dans la sortie."""
     from src.v2.outils import Outils
     o = Outils(chemin_base=base, conversation=True, fil=True)
     o.activer_metiers(v06=True)
     o.activer_lot_v2()
-    if hasattr(o, "activer_perimetre"):
+    if perimetre and hasattr(o, "activer_perimetre"):
         o.activer_perimetre()
     return o
 
@@ -95,7 +101,7 @@ def jouer(spec_chemin: str, base: str, sortie: str) -> int:
     spec = json.loads(Path(spec_chemin).read_text(encoding="utf-8"))
     con = sqlite3.connect(f"file:{base}?mode=ro", uri=True)
     cat, tem, cas, non_joues = preparer(spec, con)
-    o = outils_servis(base)
+    o = outils_servis(base, spec.get("perimetre", True))
     out = []
     for c in cas:
         try:
@@ -112,6 +118,7 @@ def jouer(spec_chemin: str, base: str, sortie: str) -> int:
     racine = str(Path(mod.__file__).parents[2])
     Path(sortie).write_text(json.dumps(
         {"lot": spec.get("lot"), "code": mod.__file__.replace(racine, "<racine>"), "base": base, "temoins": tem,
+         "perimetre_active": spec.get("perimetre", True),
          "categories": {k: len(v) for k, v in cat.items()}, "cas": out,
          "non_joues": [{"type": c["type"], "formulation": c["formulation"], "outil": c["outil"]} for c in non_joues]},
         ensure_ascii=False, indent=1), encoding="utf-8")

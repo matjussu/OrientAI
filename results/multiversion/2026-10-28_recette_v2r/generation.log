@@ -1,0 +1,62 @@
+C: avant neuves : 21 Go
+Skipped 2 service variables that can execute code in a local process: ENV, PYTHONPATH
+v2r passe 1 T1.1 : 0.043857 USD facturés (0.074903 au tarif plein), 21.5 s
+v2r passe 1 T2.1 : 0.018328 USD facturés (0.048649 au tarif plein), 10.2 s
+v2r passe 1 T3.1 : 0.119626 USD facturés (0.129222 au tarif plein), 72.6 s
+v2r passe 1 T4.1 : 0.010591 USD facturés (0.029783 au tarif plein), 6.5 s
+v2r passe 1 T5.1 : 0.025392 USD facturés (0.044585 au tarif plein), 17.0 s
+v2r passe 1 T6.1 : 0.042806 USD facturés (0.093448 au tarif plein), 22.3 s
+v2r passe 1 T7.1 : 0.062082 USD facturés (0.126271 au tarif plein), 42.7 s
+v2r passe 1 T8.1 : 0.022763 USD facturés (0.052358 au tarif plein), 9.0 s
+v2r passe 1 T9.1 : 0.032189 USD facturés (0.061783 au tarif plein), 12.6 s
+v2r passe 1 T10.1 : 0.03665 USD facturés (0.081889 au tarif plein), 22.6 s
+v2r passe 1 T11.1 : 0.040946 USD facturés (0.096265 au tarif plein), 25.1 s
+v2r passe 1 T12.1 : 0.013021 USD facturés (0.042696 au tarif plein), 6.8 s
+v2r passe 1 T13.1 : 0.014457 USD facturés (0.05647 au tarif plein), 6.9 s
+v2r passe 1 T14.1 : 0.012545 USD facturés (0.031737 au tarif plein), 7.5 s
+v2r passe 1 T15.1 : 0.034216 USD facturés (0.105502 au tarif plein), 17.5 s
+v2r passe 1 T16.1 : 0.042781 USD facturés (0.074957 au tarif plein), 25.7 s
+v2r passe 1 M1.1 : 0.081172 USD facturés (0.157618 au tarif plein), 60.1 s
+v2r passe 1 M2.1 : 0.057062 USD facturés (0.125687 au tarif plein), 36.4 s
+v2r passe 1 M3.1 : 0.036013 USD facturés (0.085848 au tarif plein), 19.3 s
+v2r passe 1 M4.1 : 0.153657 USD facturés (0.229055 au tarif plein), 78.7 s
+v2r passe 1 M5.1 : 0.108619 USD facturés (0.159342 au tarif plein), 57.2 s
+v2r passe 1 M6.1 : 0.126134 USD facturés (0.223951 au tarif plein), 69.5 s
+v2r passe 1 M7.1 : 0.035598 USD facturés (0.067209 au tarif plein), 17.5 s
+v2r passe 1 M8.1 : 0.081494 USD facturés (0.135684 au tarif plein), 45.0 s
+v2r passe 1 M9.1 : 0.0886 USD facturés (0.132468 au tarif plein), 56.2 s
+v2r passe 1 M10.1 : 0.043643 USD facturés (0.095333 au tarif plein), 12.1 s
+v2r passe 1 M11.1 : 0.02524 USD facturés (0.057012 au tarif plein), 8.3 s
+v2r passe 1 M12.1 : 0.134645 USD facturés (0.157788 au tarif plein), 71.6 s
+v2r passe 1 L1.1 : 0.044558 USD facturés (0.100522 au tarif plein), 23.5 s
+v2r passe 1 L2.1 : 0.071701 USD facturés (0.085248 au tarif plein), 49.5 s
+v2r passe 1 L3.1 : 0.14528 USD facturés (0.249466 au tarif plein), 82.7 s
+v2r passe 1 L4.1 : 0.035628 USD facturés (0.065546 au tarif plein), 23.4 s
+v2r passe 1 L5.1 : 0.06587 USD facturés (0.173283 au tarif plein), 35.9 s
+v2r passe 1 L6.1 : 0.041485 USD facturés (0.1164 au tarif plein), 23.6 s
+v2r passe 1 L7.1 : 0.061105 USD facturés (0.084248 au tarif plein), 34.4 s
+v2r passe 1 L8.1 : 0.018146 USD facturés (0.04758 au tarif plein), 9.2 s
+v2r passe 1 L9.1 : 0.025542 USD facturés (0.065943 au tarif plein), 16.7 s
+v2r passe 1 L10.1 : 0.093841 USD facturés (0.18069 au tarif plein), 29.0 s
+v2r passe 1 L11.1 : 0.015377 USD facturés (0.054488 au tarif plein), 11.1 s
+v2r passe 1 L12.1 : 0.02166 USD facturés (0.040853 au tarif plein), 13.3 s
+passe 1 : 2.1843 USD facturés (4.0418 au tarif plein) -> reponses_recette_neuves_v2r.json
+total : 2.1843 USD facturés, dont 0.0000 avant cette commande
+C: avant eco : 21 Go
+Skipped 2 service variables that can execute code in a local process: ENV, PYTHONPATH
+v2r passe 1 E1.1 : 0.066425 USD facturés (0.132791 au tarif plein), 36.1 s
+v2r passe 1 E2.1 : 0.023826 USD facturés (0.043018 au tarif plein), 15.5 s
+v2r passe 1 E3.1 : 0.070522 USD facturés (0.191965 au tarif plein), 27.2 s
+v2r passe 1 E4.1 : 0.046942 USD facturés (0.066134 au tarif plein), 24.3 s
+v2r passe 1 E5.1 : 0.033078 USD facturés (0.085736 au tarif plein), 21.0 s
+v2r passe 1 E6.1 : 0.180579 USD facturés (0.246865 au tarif plein), 88.3 s
+v2r passe 1 E7.1 : 0.068628 USD facturés (0.116367 au tarif plein), 45.9 s
+v2r passe 1 E8.1 : 0.016959 USD facturés (0.047118 au tarif plein), 9.4 s
+v2r passe 1 E9.1 : 0.04826 USD facturés (0.085354 au tarif plein), 28.4 s
+v2r passe 1 E10.1 : 0.076076 USD facturés (0.115267 au tarif plein), 45.3 s
+v2r passe 1 E11.1 : 0.037515 USD facturés (0.080576 au tarif plein), 20.6 s
+v2r passe 1 E12.1 : 0.03038 USD facturés (0.087796 au tarif plein), 13.4 s
+v2r passe 1 E13.1 : 0.075686 USD facturés (0.144633 au tarif plein), 49.1 s
+v2r passe 1 E14.1 : 0.025913 USD facturés (0.045106 au tarif plein), 12.0 s
+passe 1 : 0.8008 USD facturés (1.4887 au tarif plein) -> reponses_recette_eco_v2r.json
+garde avant passe 1 E15.1 : passe 0.8008, total 0.8008 USD facturés (+ marge 0.42) ; plafonds None et 1.2

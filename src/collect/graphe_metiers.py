@@ -800,6 +800,11 @@ def controler(con: sqlite3.Connection, refs: ReferencesMetiers | None = None) ->
     # Couverture, lot 4 : une fiche vers une option ou un parcours de SA ligne (filière exacte) ; un parcours dit « lu » est
     # un élément du champ `fl` de SA formation (cartographie Parcoursup 2025), et ses mots sont ceux du parcours.
     lot4, fl = [], None
+    # Lot L3 : deux graphies Parcoursup d'une même spécialité (« Végétal : » avec et sans espace insécable) sont deux
+    # lignes de la table vers un même noeud ; la filière de la fiche doit être celle de l'UNE de ses lignes.
+    filieres_noeud: dict[str, set] = defaultdict(set)
+    for x in refs.lot4_lignes:
+        filieres_noeud[x["noeud"]].add(x["filiere"])
     for de, vers, preuve, filiere, gta in q(
             "SELECT l.de, l.vers, l.preuve, f.filiere, f.identifiant_source FROM lien l LEFT JOIN formation f ON f.id = l.de "
             "WHERE l.regle_id = ?", REGLE_LOT4):
@@ -807,7 +812,7 @@ def controler(con: sqlite3.Connection, refs: ReferencesMetiers | None = None) ->
         lu = re.search(rf"{PARCOURS_LU} : « (.*) »$", preuve or "")
         if lu and fl is None:
             fl = parcours_ouverts()
-        if x is None or x["filiere"] != filiere or f"correspondance_for_lot4.csv:{vers}" not in (preuve or "") or (
+        if x is None or filiere not in filieres_noeud[vers] or f"correspondance_for_lot4.csv:{vers}" not in (preuve or "") or (
                 lu and (lu.group(1) not in elements_fl(fl.get(str(gta), "")).values()
                         or mots_parcours(lu.group(1).removeprefix("BUT - ")) != mots_parcours(x["parcours"]))):
             lot4.append((de, vers, filiere))

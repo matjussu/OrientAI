@@ -1,0 +1,298 @@
+{
+ "lot": "L1, BTS (ordre 2026-10-27-1200)",
+ "perimetre": false,
+ "categories": {
+  "BTS management commercial opérationnel": "f.type = 'bts' AND f.filiere LIKE 'Management Commercial Opérationnel%'",
+  "BTS négociation et digitalisation de la relation client": "f.type = 'bts' AND f.filiere LIKE 'Négociation et digitalisation de la Relation Client%'",
+  "BTS comptabilité et gestion": "f.type = 'bts' AND f.filiere LIKE 'Comptabilité et gestion%'",
+  "BTS gestion de la PME": "f.type = 'bts' AND f.filiere LIKE 'Gestion de la PME%'",
+  "BTS support à l'action managériale": "f.type = 'bts' AND f.filiere LIKE 'Support à l''action managériale%'",
+  "BTS professions immobilières": "f.type = 'bts' AND f.filiere LIKE 'Professions immobilières%'",
+  "BTS tourisme": "f.type = 'bts' AND f.filiere LIKE 'Tourisme%'",
+  "BTS management en hôtellerie restauration": "f.type = 'bts' AND f.filiere LIKE 'Management en hôtellerie restauration%'",
+  "BTS gestion des transports et logistique associée": "f.type = 'bts' AND f.filiere LIKE 'Gestion des transports et logistique associée%'",
+  "BTS management opérationnel de la sécurité": "f.type = 'bts' AND f.filiere LIKE 'Management opérationnel de la sécurité%'",
+  "BTS métiers de l'esthétique-cosmétique-parfumerie": "f.type = 'bts' AND f.filiere LIKE 'Métiers de l''esthétique-cosmétique-parfumerie%'",
+  "BTS électrotechnique": "f.type = 'bts' AND f.filiere LIKE 'Electrotechnique%'",
+  "BTS maintenance des systèmes": "f.type = 'bts' AND f.filiere LIKE 'Maintenance des systèmes%'",
+  "BTS bâtiment": "f.type = 'bts' AND f.filiere LIKE 'Bâtiment%'",
+  "BTS communication": "f.type = 'bts' AND f.filiere LIKE 'Communication%'",
+  "BTS aménagements paysagers": "f.type = 'bts' AND f.filiere LIKE 'Aménagements paysagers%'",
+  "BTS services et prestations des secteurs sanitaire et social": "f.type = 'bts' AND f.filiere LIKE 'Services et prestations des secteurs sanitaire et social%'",
+  "BTS en éco-gestion": "f.type = 'bts' AND f.domaine = 'eco_gestion'",
+  "BTS en tourisme-hôtellerie": "f.type = 'bts' AND f.domaine = 'tourisme_hotellerie'"
+ },
+ "temoins": {
+  "mco": "f.type = 'bts' AND f.filiere LIKE 'Management Commercial Opérationnel%' AND f.espace = 'psup'",
+  "ndrc": "f.type = 'bts' AND f.filiere LIKE 'Négociation et digitalisation de la Relation Client%' AND f.espace = 'psup'",
+  "cg": "f.type = 'bts' AND f.filiere LIKE 'Comptabilité et gestion%' AND f.espace = 'psup'",
+  "gpme": "f.type = 'bts' AND f.filiere LIKE 'Gestion de la PME%' AND f.espace = 'psup'",
+  "sam": "f.type = 'bts' AND f.filiere LIKE 'Support à l''action managériale%' AND f.espace = 'psup'",
+  "pi": "f.type = 'bts' AND f.filiere LIKE 'Professions immobilières%' AND f.espace = 'psup'",
+  "tourisme": "f.type = 'bts' AND f.filiere LIKE 'Tourisme%' AND f.espace = 'psup'",
+  "mhr": "f.type = 'bts' AND f.filiere LIKE 'Management en hôtellerie restauration%' AND f.espace = 'psup'",
+  "gtla": "f.type = 'bts' AND f.filiere LIKE 'Gestion des transports et logistique associée%' AND f.espace = 'psup'",
+  "mos": "f.type = 'bts' AND f.filiere LIKE 'Management opérationnel de la sécurité%' AND f.espace = 'psup'",
+  "mecp": "f.type = 'bts' AND f.filiere LIKE 'Métiers de l''esthétique-cosmétique-parfumerie%' AND f.espace = 'psup'",
+  "elec": "f.type = 'bts' AND f.filiere LIKE 'Electrotechnique%' AND f.espace = 'psup'",
+  "ms": "f.type = 'bts' AND f.filiere LIKE 'Maintenance des systèmes%' AND f.espace = 'psup'",
+  "bat": "f.type = 'bts' AND f.filiere LIKE 'Bâtiment%' AND f.espace = 'psup'",
+  "com": "f.type = 'bts' AND f.filiere LIKE 'Communication%' AND f.espace = 'psup'",
+  "ap": "f.type = 'bts' AND f.filiere LIKE 'Aménagements paysagers%' AND f.espace = 'psup'",
+  "sp3s": "f.type = 'bts' AND f.filiere LIKE 'Services et prestations des secteurs sanitaire et social%' AND f.espace = 'psup'"
+ },
+ "standard": [
+  {
+   "type": "BTS management commercial opérationnel",
+   "nom": "BTS management commercial opérationnel",
+   "sigle": "BTS MCO",
+   "categorie": "BTS management commercial opérationnel",
+   "temoin": "mco",
+   "mention": "BTS MCO",
+   "filtre_types": [
+    "bts"
+   ],
+   "intitule_contient": "Management Commercial Opérationnel"
+  },
+  {
+   "type": "BTS négociation et digitalisation de la relation client",
+   "nom": "BTS négociation et digitalisation de la relation client",
+   "sigle": "BTS NDRC",
+   "categorie": "BTS négociation et digitalisation de la relation client",
+   "temoin": "ndrc",
+   "mention": "BTS NDRC",
+   "filtre_types": [
+    "bts"
+   ],
+   "intitule_contient": "Négociation et digitalisation de la Relation Client"
+  },
+  {
+   "type": "BTS comptabilité et gestion",
+   "nom": "BTS comptabilité et gestion",
+   "sigle": "BTS CG",
+   "categorie": "BTS comptabilité et gestion",
+   "temoin": "cg",
+   "mention": "BTS CG",
+   "filtre_types": [
+    "bts"
+   ],
+   "intitule_contient": "Comptabilité et gestion"
+  },
+  {
+   "type": "BTS gestion de la PME",
+   "nom": "BTS gestion de la PME",
+   "sigle": "BTS GPME",
+   "categorie": "BTS gestion de la PME",
+   "temoin": "gpme",
+   "mention": "BTS GPME",
+   "filtre_types": [
+    "bts"
+   ],
+   "intitule_contient": "Gestion de la PME"
+  },
+  {
+   "type": "BTS support à l'action managériale",
+   "nom": "BTS support à l'action managériale",
+   "sigle": "BTS SAM",
+   "categorie": "BTS support à l'action managériale",
+   "temoin": "sam",
+   "mention": "BTS SAM",
+   "filtre_types": [
+    "bts"
+   ],
+   "intitule_contient": "Support à l'action managériale"
+  },
+  {
+   "type": "BTS professions immobilières",
+   "nom": "BTS professions immobilières",
+   "sigle": "BTS PI",
+   "categorie": "BTS professions immobilières",
+   "temoin": "pi",
+   "mention": "BTS PI",
+   "filtre_types": [
+    "bts"
+   ],
+   "intitule_contient": "Professions immobilières"
+  },
+  {
+   "type": "BTS tourisme",
+   "nom": "BTS tourisme",
+   "sigle": "BTS tourisme",
+   "categorie": "BTS tourisme",
+   "temoin": "tourisme",
+   "mention": "BTS tourisme",
+   "filtre_types": [
+    "bts"
+   ],
+   "intitule_contient": "Tourisme"
+  },
+  {
+   "type": "BTS management en hôtellerie restauration",
+   "nom": "BTS management en hôtellerie restauration",
+   "sigle": "BTS MHR",
+   "categorie": "BTS management en hôtellerie restauration",
+   "temoin": "mhr",
+   "mention": "BTS MHR",
+   "filtre_types": [
+    "bts"
+   ],
+   "intitule_contient": "Management en hôtellerie restauration"
+  },
+  {
+   "type": "BTS gestion des transports et logistique associée",
+   "nom": "BTS gestion des transports et logistique associée",
+   "sigle": "BTS GTLA",
+   "categorie": "BTS gestion des transports et logistique associée",
+   "temoin": "gtla",
+   "mention": "BTS GTLA",
+   "filtre_types": [
+    "bts"
+   ],
+   "intitule_contient": "Gestion des transports et logistique associée"
+  },
+  {
+   "type": "BTS management opérationnel de la sécurité",
+   "nom": "BTS management opérationnel de la sécurité",
+   "sigle": "BTS MOS",
+   "categorie": "BTS management opérationnel de la sécurité",
+   "temoin": "mos",
+   "mention": "BTS MOS",
+   "filtre_types": [
+    "bts"
+   ],
+   "intitule_contient": "Management opérationnel de la sécurité"
+  },
+  {
+   "type": "BTS métiers de l'esthétique-cosmétique-parfumerie",
+   "nom": "BTS métiers de l'esthétique-cosmétique-parfumerie",
+   "sigle": "BTS MECP",
+   "categorie": "BTS métiers de l'esthétique-cosmétique-parfumerie",
+   "temoin": "mecp",
+   "mention": "BTS MECP",
+   "filtre_types": [
+    "bts"
+   ],
+   "intitule_contient": "Métiers de l'esthétique-cosmétique-parfumerie"
+  },
+  {
+   "type": "BTS électrotechnique",
+   "nom": "BTS électrotechnique",
+   "sigle": "BTS électrotechnique",
+   "categorie": "BTS électrotechnique",
+   "temoin": "elec",
+   "mention": "BTS électrotechnique",
+   "filtre_types": [
+    "bts"
+   ],
+   "intitule_contient": "Electrotechnique"
+  },
+  {
+   "type": "BTS maintenance des systèmes",
+   "nom": "BTS maintenance des systèmes",
+   "sigle": "BTS MS",
+   "categorie": "BTS maintenance des systèmes",
+   "temoin": "ms",
+   "mention": "BTS MS",
+   "filtre_types": [
+    "bts"
+   ],
+   "intitule_contient": "Maintenance des systèmes"
+  },
+  {
+   "type": "BTS bâtiment",
+   "nom": "BTS bâtiment",
+   "sigle": "BTS bâtiment",
+   "categorie": "BTS bâtiment",
+   "temoin": "bat",
+   "mention": "BTS bâtiment",
+   "filtre_types": [
+    "bts"
+   ],
+   "intitule_contient": "Bâtiment"
+  },
+  {
+   "type": "BTS communication",
+   "nom": "BTS communication",
+   "sigle": "BTS communication",
+   "categorie": "BTS communication",
+   "temoin": "com",
+   "mention": "BTS communication",
+   "filtre_types": [
+    "bts"
+   ],
+   "intitule_contient": "Communication"
+  },
+  {
+   "type": "BTS aménagements paysagers",
+   "nom": "BTS aménagements paysagers",
+   "sigle": "BTSA aménagements paysagers",
+   "categorie": "BTS aménagements paysagers",
+   "temoin": "ap",
+   "mention": "BTSA aménagements paysagers",
+   "filtre_types": [
+    "bts"
+   ],
+   "intitule_contient": "Aménagements paysagers"
+  },
+  {
+   "type": "BTS services et prestations des secteurs sanitaire et social",
+   "nom": "BTS services et prestations des secteurs sanitaire et social",
+   "sigle": "BTS SP3S",
+   "categorie": "BTS services et prestations des secteurs sanitaire et social",
+   "temoin": "sp3s",
+   "mention": "BTS SP3S",
+   "filtre_types": [
+    "bts"
+   ],
+   "intitule_contient": "Services et prestations des secteurs sanitaire et social"
+  }
+ ],
+ "cas": [
+  {
+   "type": "filtre domaine (affichage validé)",
+   "formulation": "« BTS en économie-gestion »",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "bts"
+    ],
+    "domaines": [
+     "eco_gestion"
+    ]
+   },
+   "vise": "BTS en éco-gestion"
+  },
+  {
+   "type": "filtre domaine neuf",
+   "formulation": "« BTS en tourisme »",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "bts"
+    ],
+    "domaines": [
+     "tourisme_hotellerie"
+    ]
+   },
+   "vise": "BTS en tourisme-hôtellerie"
+  },
+  {
+   "type": "BTS en apprentissage",
+   "formulation": "« BTS MCO en alternance à Lyon »",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "bts"
+    ],
+    "intitule_contient": "Management Commercial",
+    "apprentissage": true,
+    "communes": [
+     "69123"
+    ]
+   },
+   "vise": "BTS management commercial opérationnel"
+  }
+ ],
+ "acceptes": [],
+ "hors_perimetre": []
+}
