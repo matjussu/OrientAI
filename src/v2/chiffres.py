@@ -19,6 +19,8 @@ Grammaire :
 - `@AAAA` après un libellé : cette année-là (par défaut, la plus récente) ; `~` : la forme « 1 sur 3 », que le code ne
   donne que si l'écart est de 2,5 points au plus ;
 - `[[plage:ID,ID,...|Libellé]]` : la fourchette sur ces formations, rendue avec sa portée (« sur ces 3 formations »).
+- `[[ens:XXXXXXXX#libellé]]` (B241, `:min` ou `:max` en option) : la fourchette d'un ensemble rendu par une recherche,
+  toujours avec sa portée (« sur les 245 formations de cette recherche, 30 renseignées ») ;
 - `[[ID#Libellé]]` : la valeur seule, placée par le modèle là où va le nombre dans sa phrase (exigence de Matteo 13716 :
   « il ne faut pas juste balancer des stats au milieu des phrases ») ; acceptée seulement dans une proposition (phrase,
   ou partie entre deux « ; ») qui désigne sa formation par son marqueur ou son jeton de nom, et aucune autre formation.
@@ -58,7 +60,8 @@ Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_V2 :
 - `jeton_brut_garde` : un jeton mal formé ou tronqué reste dans le texte ;
 - `derives_absents` : aucune valeur calculée n'est ajoutée à la lecture d'une fiche.
 - `valeur_hors_phrase_acceptee` : un jeton de valeur est accepté dans n'importe quelle phrase ;
-- `nom_toujours_complet` : le nom court n'est jamais écrit (B253).
+- `nom_toujours_complet` : le nom court n'est jamais écrit (B253) ;
+- `portee_absente` : la valeur d'un ensemble (B241) est écrite sans sa portée.
 """
 from __future__ import annotations
 
@@ -73,7 +76,7 @@ from src.v2.designation import _ID, nom_carte
 PROMPTS_CHIFFRES = ("v9",)
 SABOTAGES = ("rendu_decale", "jeton_non_rendu_accepte", "chiffre_libre_laisse", "lieu_concurrent_ignore",
              "arrondi_hors_regle", "jeton_brut_garde", "derives_absents", "valeur_hors_phrase_acceptee",
-             "nom_toujours_complet")
+             "nom_toujours_complet", "portee_absente")
 ESPACES_FORMATION = ("psup", "psup_app", "mm")
 
 JETON = re.compile(rf"\[\[({_ID})((?:\|[^\[\]|\n]+)+)\]\]")
@@ -83,7 +86,10 @@ PLAGE = re.compile(rf"\[\[plage:((?:{_ID})(?:\s*,\s*{_ID})*)\|([^\[\]|\n]+)\]\]"
 # Reste d'un jeton après le rendu : ouvert et jamais fermé, fermé d'un seul crochet, coupé (« [[psup:39214|Pla »).
 # Jeton de valeur (exigence de Matteo 13716, relayée par Jarvis le 28/10) : la valeur seule, à la place du nombre dans la
 # phrase du modèle, « elle accepte [[psup:39214#Taux d'accès]] des candidats ».
-VALEUR = re.compile(rf"\[\[({_ID})#([^\[\]|#\n]+)\]\]")
+# B241 (format de Claudette 1, `Outils._bornes_ensemble`, v2s) : l'ensemble d'une recherche, `ens:` + 8 hexadécimaux,
+# porte min, max et nombre de fiches renseignées d'un champ ; il se désigne par un jeton de valeur, jamais par un nom.
+ENS = r"ens:[0-9a-f]{8}"
+VALEUR = re.compile(rf"\[\[((?:{_ID})|{ENS})#([^\[\]|#\n]+)\]\]")
 FRAGMENT = re.compile(rf"\[\[(?:plage:)?(?:{_ID})?[^\[\]\n]*[|#][^\n]*?(?:\]\]?|$)", re.MULTILINE)
 
 DENOMINATEURS = (2, 3, 4, 5, 10)
@@ -148,10 +154,48 @@ def analyser(groupe: str) -> list[dict]:
     for brut in [x.strip() for x in groupe.split("|") if x.strip()]:
         fraction = brut.endswith("~")
         brut = brut.rstrip("~").strip()
+        b = re.search(r":(min|max)$", brut)
+        if b:
+            brut = brut[:b.start()].strip()
         m = re.search(r"@(\d{4})$", brut)
         out.append({"libelle": brut[:m.start()].strip() if m else brut, "annee": m.group(1) if m else None,
-                    "fraction": fraction})
+                    "fraction": fraction, "borne": b.group(1) if b else None})
     return out
+
+
+def est_ensemble(id_: str) -> bool:
+    return (id_ or "").startswith("ens:")
+
+
+def ensemble(id_: str, demande: dict, valeurs: list[dict]) -> dict | None:
+    """Min, max et nombre de fiches renseignées d'un ensemble pour le libellé demandé (« coût de scolarité annuel »,
+    « taux d'accès (session 2025) » ou « taux d'accès »), avec sa portée ; None s'il manque une borne."""
+    cible = norme(demande["libelle"])
+    par_borne = {}
+    for v in valeurs:
+        if v.get("id") != id_:
+            continue
+        base, _, borne = v["cle"].rpartition(":")
+        lib = re.sub(r",\s+(?:minimum|maximum) sur les .*$", "", v.get("libelle") or "")
+        if borne in ("min", "max") and cible in variantes(lib):
+            par_borne[borne] = v
+            par_borne["cle"] = base
+    if "min" not in par_borne or "max" not in par_borne:
+        return None
+    n = next((v for v in valeurs if v.get("id") == id_ and v["cle"] == f"{par_borne['cle']}:n"), None)
+    return {"min": par_borne["min"], "max": par_borne["max"], "n": n,
+            "portee": re.sub(r"^ensemble\s*:\s*", "", par_borne["min"].get("portee") or "")}
+
+
+def ecrire_ensemble(e: dict, borne: str | None) -> str:
+    """« de 2 972 € à 5 562 € (sur les 245 formations de cette recherche, 30 renseignées) », ou une borne seule ; la
+    portée est toujours écrite."""
+    d = {"fraction": False}
+    if _leve("portee_absente"):
+        return ecrire_valeur(e[borne or "max"], d, False)
+    if borne:
+        return f"{ecrire_valeur(e[borne], d, False)} ({'minimum' if borne == 'min' else 'maximum'} {e['portee']})"
+    return f"de {ecrire_valeur(e['min'], d, False)} à {ecrire_valeur(e['max'], d, False)} ({e['portee']})"
 
 
 def resoudre(id_: str, demande: dict, valeurs: list[dict]) -> tuple[dict | None, str | None, bool]:
@@ -350,6 +394,14 @@ def jetons(texte: str, valeurs: list[dict], ids_rendus) -> tuple[list[dict], lis
             valides.append({"jeton": m.group(0), "id": id_, "valeurs": [(d, v, plus) for d, v, _, plus in res]})
     for m in VALEUR.finditer(texte or ""):
         id_, d = m.group(1), analyser(m.group(2))[0]
+        if est_ensemble(id_):
+            # Rendu par un outil de la conversation : ses valeurs sont dans `valeurs` (pas dans `ids_rendus`).
+            e = ensemble(id_, d, valeurs)
+            if e is None:
+                invalides.append({"jeton": m.group(0), "motif": f"{d['libelle']} (ensemble inconnu)"})
+            else:
+                valides.append({"jeton": m.group(0), "id": id_, "ensemble": e, "borne": d.get("borne")})
+            continue
         if id_ not in rendus and not _leve("jeton_non_rendu_accepte"):
             invalides.append({"jeton": m.group(0), "motif": "non_rendu"})
             continue
@@ -395,7 +447,8 @@ def rendre(texte: str, valeurs: list[dict], ids_rendus, par_id: dict) -> tuple[s
     valides, invalides = jetons(texte, valeurs, ids_rendus)
     par_jeton = {j["jeton"]: j for j in valides}
     # B253 : deux formations désignées au même nom court gardent leur nom complet.
-    designes = set(MARQUEUR_SIMPLE_ID.findall(texte or "")) | {j["id"] for j in valides if "id" in j}
+    designes = set(MARQUEUR_SIMPLE_ID.findall(texte or "")) | {j["id"] for j in valides
+                                                               if "id" in j and not est_ensemble(j["id"])}
     courts: dict[str, set] = {}
     for i in designes:
         if i in par_id:
@@ -411,6 +464,10 @@ def rendre(texte: str, valeurs: list[dict], ids_rendus, par_id: dict) -> tuple[s
             if j.get("plage"):
                 ecrites.extend(_record(v, ligne) for v in j["valeurs"])
                 return _ecrire_plage(j)
+            if j.get("ensemble"):
+                e, borne = j["ensemble"], j.get("borne")
+                ecrites.extend(_record(e[b], ligne) for b in ((borne,) if borne else ("min", "max")))
+                return ecrire_ensemble(e, borne)
             ecrites.extend(_record(v, ligne) for _, v, _ in j["valeurs"])
             if j.get("seule"):
                 d, v, plus = j["valeurs"][0]
@@ -464,7 +521,7 @@ def retirer_fragments(texte: str) -> tuple[str, list[str]]:
 def masquer(texte: str) -> str:
     """Le texte vu par les autres contrôles : un jeton redevient le marqueur du lot B, sans ses libellés (aucun nombre
     d'un jeton n'est lu ailleurs que par le rendu)."""
-    marqueur = lambda m: f"[[{m.group(1)}]]"      # noqa: E731
+    marqueur = lambda m: " " if est_ensemble(m.group(1)) else f"[[{m.group(1)}]]"      # noqa: E731
     return PLAGE.sub(" ", VALEUR.sub(marqueur, JETON.sub(marqueur, texte or "")))
 
 
@@ -480,6 +537,8 @@ SOURCES_NATIONALES = ("tableau_droits_2026_2027", "service_public_f36520")
 def _de_formation(p: dict, valeurs_par_cle: dict) -> bool:
     v = valeurs_par_cle.get((p["id"], p["cle"]))
     portee = (v or {}).get("portee")
+    if est_ensemble(p["id"]):
+        return True          # une borne d'ensemble écrite à la main perdrait sa portée : elle passe par un jeton
     if p.get("source_id") in SOURCES_NATIONALES:
         return False
     return (p["id"] or "").split(":")[0] in ESPACES_FORMATION and portee in ("formation", None)
@@ -534,6 +593,8 @@ def lieux_concurrents(texte: str, ids_rendus, par_id: dict) -> list[dict]:
                 if not jm:
                     continue
                 id_ = jm.group(1)
+                if est_ensemble(id_):
+                    continue
                 siens = lieux(par_id[id_]) if id_ in par_id else set()
                 libre = " " + re.sub(r"[^a-z0-9 ]", " ", norme(devant).replace("-", " ")) + " "
                 libre = re.sub(r"\s+", " ", libre)
@@ -576,7 +637,7 @@ def valeurs_hors_phrase(texte: str, valeurs: list[dict] | None = None) -> list[d
     out = []
     for ligne in (texte or "").split("\n"):
         for prop in _PROPOSITION.split(ligne):
-            vals = list(VALEUR.finditer(prop))
+            vals = [m for m in VALEUR.finditer(prop) if not est_ensemble(m.group(1))]
             if not vals:
                 continue
             noms = _designes(prop)

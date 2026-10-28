@@ -424,3 +424,56 @@ def test_libelle_a_parenthese_imbriquee_resolu():
     vals = VALEURS + [V(SC, "insertion.taux_emploi_6m", 41, "pct", lib, portee="predecesseur")]
     v, motif, _ = ch.resoudre(SC, {"libelle": "taux d'emploi à 6 mois", "annee": None, "fraction": False}, vals)
     assert motif is None and v["valeur"] == 41
+
+
+# ── B241 : valeur d'ensemble (format de Claudette 1, `Outils._bornes_ensemble`) ───────────────
+
+ENS = "ens:1a2b3c4d"
+PORTEE = "ensemble : sur les 245 formations de cette recherche, 30 renseignées"
+VALS_ENS = VALEURS + [
+    {"valeur": 2972.0, "unite": "eur", "id": ENS, "cle": "cout.scolarite_annuel_eur:min", "source_id": "onisep",
+     "portee": PORTEE, "libelle": "Coût de scolarité annuel, minimum sur les 245 formations de cette recherche"},
+    {"valeur": 5562.0, "unite": "eur", "id": ENS, "cle": "cout.scolarite_annuel_eur:max", "source_id": "onisep",
+     "portee": PORTEE, "libelle": "Coût de scolarité annuel, maximum sur les 245 formations de cette recherche"},
+    {"valeur": 30.0, "unite": "effectif", "id": ENS, "cle": "cout.scolarite_annuel_eur:n", "source_id": None,
+     "portee": PORTEE, "libelle": "Formations renseignées pour coût de scolarité annuel"}]
+
+
+def test_ensemble_rend_la_fourchette_avec_sa_portee():
+    t, ecrites, inv = ch.rendre(f"Le privé coûte [[{ENS}#coût de scolarité annuel]].", VALS_ENS, IDS, PAR_ID)
+    assert t == ("Le privé coûte de 2 972 € à 5 562 € (sur les 245 formations de cette recherche, 30 renseignées).")
+    assert len(ecrites) == 2 and inv == []
+    t2 = ch.rendre(f"Au plus : [[{ENS}#coût de scolarité annuel:max]].", VALS_ENS, IDS, PAR_ID)[0]
+    assert t2 == "Au plus : 5 562 € (maximum sur les 245 formations de cette recherche, 30 renseignées)."
+
+
+def test_ensemble_hors_regle_de_proposition_et_borne_libre_relevee():
+    v = ch.controler(f"Le privé coûte [[{ENS}#coût de scolarité annuel]].", VALS_ENS, None, IDS, PAR_ID)
+    assert v["valeurs_hors_phrase"] == [] and v["lieux_concurrents"] == [] and v["jetons_invalides"] == []
+    libre = ch.controler("Le privé coûte jusqu'à 5 562 € par an.", VALS_ENS, None, IDS, PAR_ID)
+    assert libre["chiffres_libres"]
+
+
+def test_ensemble_inconnu_refuse():
+    _, _, inv = ch.rendre(f"[[{ENS}#taux d'accès]]", VALS_ENS, IDS, PAR_ID)
+    assert "ensemble inconnu" in inv[0]["motif"]
+
+
+def test_pipeline_montre_l_identifiant_de_l_ensemble():
+    class OutilsEns(OutilsFaux):
+        def executer(self, nom, arguments, etat=None):
+            return Resultat(texte="Sur les 245 formations de cette recherche : coût ...", ids=[SC, AIX],
+                            valeurs=[dict(v) for v in VALS_ENS if v["id"] in (SC, AIX, ENS)], meta={"bornes": ENS})
+    modele = ModeleFaux([_msg(appels=[("chercher_formations", {"types": ["bts"]})]),
+                         _msg(f"Le privé coûte [[{ENS}#coût de scolarité annuel]].")])
+    p = Pipeline(modele, outils=OutilsEns(), classifieur=FiltreFaux(), sommeil=lambda s: None, prompt="v9")
+    r = p.repondre("Combien coûte un BTS privé ?", EtatConversation())
+    assert f"[{ENS}]" in modele.recus[1]["messages"][-1]["content"]
+    assert r["reponse"] == "Le privé coûte de 2 972 € à 5 562 € (sur les 245 formations de cette recherche, 30 renseignées)."
+    assert r["trace"]["garantie_adosses"]
+
+
+def test_sabotage_portee_absente_fait_rougir(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "portee_absente")
+    t = ch.rendre(f"Le privé coûte [[{ENS}#coût de scolarité annuel]].", VALS_ENS, IDS, PAR_ID)[0]
+    assert "sur les 245 formations" not in t

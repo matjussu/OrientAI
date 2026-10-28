@@ -562,7 +562,13 @@ class Pipeline:
     def _completer(self, nom: str, res) -> None:
         """Chiffres désignés : valeurs calculées par le code à la lecture d'une fiche, ajoutées aux valeurs et au texte
         que le modèle lit (`chiffres.derives`, table fermée)."""
-        if not self.chiffres or nom not in ("lire_fiche", "comparer") or res.erreur:
+        if not self.chiffres or res.erreur:
+            return
+        ens = (res.meta or {}).get("bornes")
+        if ens:
+            # B241 : l'identifiant de l'ensemble n'est que dans `meta` ; le modèle le lit ici pour le désigner.
+            res.texte = f"{res.texte}\nIdentifiant de cet ensemble, pour une fourchette ou un « au mieux » : [{ens}]."
+        if nom not in ("lire_fiche", "comparer"):
             return
         nouvelles, lignes = ch.derives(res.valeurs, getattr(self.outils, "par_id", None) or {})
         if nouvelles:

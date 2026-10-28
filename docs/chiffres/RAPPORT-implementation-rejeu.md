@@ -49,6 +49,25 @@ comme pour tout lot qui touche `src/v2`. Après l'ajout de la forme dans la phra
 Mesure à part : `MESURE-faux-positifs-libres.md`. Sur 8 461 phrases servies d'octobre, après correction du barème
 national (droits, CVEC : 119 phrases relevées à tort avant), 3 à 5 phrases justes relevées à tort (0,04 à 0,06 %).
 
+## 1 quater. Valeur d'ensemble (B241, format de Claudette 1)
+
+Les identifiants `ens:XXXXXXXX` de `Outils._bornes_ensemble` (v2s, branche `feat/couverture-l4-specifiques`) se
+désignent par un jeton de valeur : `[[ens:XXXXXXXX#coût de scolarité annuel]]` rend « de 2 972 € à 5 562 € (sur les
+245 formations de cette recherche, 30 renseignées) » ; `:min` ou `:max` donne une borne seule, toujours avec sa portée.
+- L'identifiant n'est que dans `meta["bornes"]` : en v9, le pipeline l'ajoute au texte de la recherche, pour que le
+  modèle puisse le lire.
+- Une borne d'ensemble écrite à la main est un chiffre libre (la portée doit venir du code).
+- La règle de même proposition et le lieu concurrent ne s'appliquent pas à un ensemble.
+- Libellé : celui de la ligne de l'outil (« coût de scolarité annuel », « taux d'accès (session 2025) »), sans le
+  « minimum sur les N formations » qui varie d'une recherche à l'autre.
+- Levier `portee_absente` : rouge.
+
+Testé sur des valeurs au format exact de son code ; rien n'est rejoué dans l'éclaireur (les ensembles n'existent qu'en
+v2s). **Ligne proposée pour le v9 de la v2s**, à ajouter à son intégration (non appliquée : le v9 b4062fbb60ee est
+présenté tel quel) : « - Pour une fourchette ou un « au mieux » sur toute une recherche, désigne l'ensemble que l'outil
+donne : [[ens:...#coût de scolarité annuel]] pour la fourchette, ou [[ens:...#taux d'accès:max]] pour une borne ; le
+code écrit la portée. Ne tire jamais une fourchette des seules fiches listées. »
+
 ## 2. Les trois points de Jarvis
 
 - **Le flux.** Le texte servi part en une trame `token` après la fin du tour (`src/api/v2.py`, `flux`). Le flux
