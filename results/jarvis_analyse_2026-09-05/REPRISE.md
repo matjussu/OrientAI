@@ -16,6 +16,28 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 28/10/2026, 08h05 Paris : v2r (P1, base L3) EN PROD (ordre 2026-10-28-0720), tous témoins verts
+
+**Suite : PAUSE demandée par Matteo après P1 ; rien d'autre commencé. Ouverts pour P2 : B240 (priorité haute), B241,
+B242 à B246. Retour arrière si besoin : revert de `90624c9f` ET `ORIENTIA_BASE_C_PATH` remise sur
+`data/embeddings/base_c_20261026_v2p/base_etape_c.sqlite`, d'un bloc (`docs/prod/PROCEDURE-prod-v2r.md`, section 7).**
+
+- Prod : v2r, `src_v2_sha` bcfb243c8b67, prompt v8 6cc3df7891b4, corpus 7854a6a1a048, base 53587eaf2615 / d85f7f1d4d0c
+  dans `data/embeddings/base_c_20261028_v2r/` (30 043 formations, 17 domaines), cerveau Scaleway avec secours Mistral,
+  filets B172 et B174 compris. Fusion de #296 `90624c9f` (re-ciblée sur `main`, elle portait #290, #291 et #293),
+  déploiement `78416130` SUCCESS à 07:05:19Z. #295 (témoins des filets) fusionnée avant, `ecef39be`, SKIPPED.
+- Avant la prod : `main` fusionnée dans la branche (7d012276, `src_v2_sha` inchangé) ; suite complète une fois (5 070
+  verts, 6 rouges tous antérieurs à la fusion, B245 et B246, `results/demo/2026-10-28-v2r-rejeu-fusion/SUITE.md`) ;
+  témoin d'image positif et négatif ; rejeu court de 5 tours chez Scaleway, VERT, 0,667 USD ; base sur le volume,
+  empreinte relue après retéléchargement ; retour arrière joué à sec.
+- Témoins (`results/demo/2026-10-28-v2r-prod-temoins/RAPPORT.md`) : `/health` 9 sur 9, filets VERTS, canary vert,
+  3 questions VERTES (0,378 USD), lignes de journal VERTES ; mémoire 312 Mo en moyenne, pic 561 Mo sur 24 576.
+- #297 (L4, Claudette 1) re-ciblée sur `main` ; #291 et #293 restent ouvertes (leurs commits sont dans `main`), #290
+  MERGED d'elle-même : à fermer ou non, décision de Jarvis.
+- Coût de l'ordre : 0,667238 (rejeu court) + 0,378281 (témoins) = 1,045519 USD.
+- Pièges vus ce jour : une suite d'un seul tenant copie la base de 348 Mo dans chaque dossier temporaire (2,4 Go en 4
+  min) : un fichier à la fois, dossier vidé après chacun ; `git revert` ne connaît pas `-q`.
+
 ## 27/10/2026, vers 18h57 Paris : filets B172 et B174 EN PROD (ordre 2026-10-27-1515), tous témoins verts
 
 **Suite : rien d'ouvert sur ce lot ; B175 à B179 au BACKLOG. Retour arrière si besoin : revert de `fd84ccac`

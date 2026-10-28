@@ -5,8 +5,15 @@ FastAPI sur Railway, modèles Mistral (point d'accès UE) ; le cerveau (GLM 5.3)
 20/10, Mistral en secours. Le front est un autre dépôt (`~/projets/OrientAI_Platform`,
 Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'ancien fichier décrivait l'état d'avril.
 
-## 1. Statut (27/10/2026, 18h57)
+## 1. Statut (28/10/2026, 08h05)
 
+- **Prod : v2r (P1) depuis le 28/10 à 08h05 Paris** (`docs/prod/PROCEDURE-prod-v2r.md`, ordre 2026-10-28-0720, go de
+  Matteo 13691 ; merge de #296 `90624c9f`, déploiement Railway `78416130`, `src_v2_sha bcfb243c8b67`, prompt v8
+  `6cc3df7891b4`, base NEUVE `53587eaf2615` / `d85f7f1d4d0c` dans `data/embeddings/base_c_20261028_v2r/`, corpus
+  `7854a6a1a048`) : couverture L3 (30 043 formations, 17 domaines : BTS, masters, licences et BUT, CPGE littéraires),
+  filets B172 et B174 compris. Cerveau Scaleway. Témoins : /health 9/9, canary vert, 3 tours réels
+  (`results/demo/2026-10-28-v2r-prod-temoins/`). Retour arrière : revert de `90624c9f` ET variable
+  `ORIENTIA_BASE_C_PATH` remise sur `base_c_20261026_v2p/`, d'un bloc (section 7 de la procédure).
 - **Filets B172 et B174 en prod depuis le 27/10 vers 18h57 Paris** (SUCCESS constaté à 18h57:40) (`docs/prod/PROCEDURE-prod-filets.md`, ordre
   2026-10-27-1515, go de Matteo 13669 ; merge de #294 `fd84ccac`, déploiement Railway `90768cda`, `src_v2_sha`
   inchangé 1fdc4860dbb1) : garde de rendu (`src/api/garde_rendu.py`, jamais `</think>` ni un bloc « Sources » du

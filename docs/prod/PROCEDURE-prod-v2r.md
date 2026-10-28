@@ -1,4 +1,14 @@
-# Mise en prod de la v2r (P1) : procédure (écrite le 28/10/2026, AUCUN geste de déploiement fait)
+# Mise en prod de la v2r (P1) : procédure (écrite le 28/10/2026, EXÉCUTÉE le 28/10 de 06:59Z à 07:09Z)
+
+> **Exécutée** (go de l'étape 8 par Jarvis à 06:58Z) : §2 #296 re-ciblée sur `main`, prête, CI verte sur d9207888
+> (run 40647056298), CLEAN ; §1 aucun tour en cours (aucune ligne v2 sur 200), `/health` v2p. §5 variable à 07:00:00Z
+> (relue, aucun déploiement, `/health` toujours v2p), fusion de #296 `90624c9f4768e469f7f176c4c3b2a604392ad0d1` à
+> 07:00:07Z ; déploiement `78416130` SUCCESS à 07:05:19Z, `90768cda` REMOVED. §6 : `/health` 9 sur 9 contre `main`,
+> Scaleway, secours Mistral ; filets VERTS (`silence_s` 15.0, fichiers dans le commit déployé) ; canary run 40647872259
+> vert sur 90624c9f ; 3 questions VERTES (0,378281 USD) ; lignes de journal VERTES (v2r, aucun secours, tout chez
+> Scaleway, 1er appel 7 726 à 7 735 jetons, `garde_rendu` null, premiers octets 0,26 à 0,99 s) ; `/health` après
+> conforme ; mémoire 312 Mo en moyenne, pic 561 Mo. #297 re-ciblée sur `main`. Retour arrière non joué (aucun rouge).
+> Trace : `results/demo/2026-10-28-v2r-prod-temoins/RAPPORT.md`.
 
 Ordre 2026-10-28-0720-claudette2-clairiere-prod-p1 (Jarvis), go de Matteo 13691 (P1 en prod et fusion de #295). Écrite
 par Claudette 2, déclinée de `docs/prod/PROCEDURE-prod-v2p.md` (dernier changement de base, exécutée le 26/10). Chaque
