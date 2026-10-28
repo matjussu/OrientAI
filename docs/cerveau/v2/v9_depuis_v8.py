@@ -10,6 +10,9 @@ chiffres ») :
    grammaire des jetons ; le jeton de valeur dans la phrase est la forme courante, et un chiffre ne se donne que s'il
    sert la réponse (exigence de Matteo 13716, relayée par Jarvis le 28/10 : « il ne faut pas juste balancer des stats
    au milieu des phrases »).
+Ajouts du 28/10 après l'éclaireur : B286 (ligne validée par Jarvis : une partie de liste sans identifiant reçoit le nom
+écrit par le code) et le jeton de citation (forme validée par Jarvis le 28/10, ligne à valider), qui remplace « « Texte
+publié par la source » n'est pas une valeur ».
 Mesures qui fondent le changement : `docs/chiffres/ETAT-DES-LIEUX.md` (les erreurs chiffrées des bancs sont des paires
 fausses ou des généralisations ; la paire n'est lisible dans le texte libre que pour 44 % des chiffres).
 
@@ -56,7 +59,11 @@ REMPLACEMENTS = [
      "dans une liste, chaque puce qui porte un chiffre reprend l'identifiant, par exemple « - BUT de Rodez [[psup:2495]] "
      ": [[psup:2495#Places]] » ; un intertitre ou une phrase précédente ne suffit pas. Pour comparer deux formations, fais "
      "deux phrases, ou sépare-les par un point-virgule, chacune avec son identifiant.\n"
-     "- « Texte publié par la source » n'est pas une valeur : donne le total que l'outil donne, ou renvoie à la fiche.\n"
+     "- Dans une liste, sous un intertitre ou après un point-virgule, chaque partie qui porte un chiffre reprend "
+     "l'identifiant de sa formation ; sinon le code écrit le nom de la formation à côté du chiffre.\n"
+     "- Le détail que la source publie (« Texte publié par la source ») se cite par un jeton : "
+     "[[psup:2495#Texte publié par la source]] ; le code recopie ce texte entre guillemets, avec sa source. N'en recopie "
+     "aucun nombre toi-même.\n"
      "- Pour une autre année que la plus récente, ajoute-la au libellé : [[psup:2495#Taux d'accès@2024]]. Pour la forme "
      "orale (« 2 sur 5 »), ajoute ~ : [[psup:2495#Taux d'accès~]] ; le code ne la donne que si elle reste juste.\n"
      "- Pour une liste de formations chiffrées, tu peux écrire à la place du nom un jeton de fiche : "

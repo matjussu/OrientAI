@@ -7,8 +7,10 @@ traces (Saint-Charles et Aix, psup:39214 et psup:39213 ; Beaune et Semur, psup:2
 from __future__ import annotations
 
 import json
+import re
 from types import SimpleNamespace
 
+import httpx
 import pytest
 
 from src.api import flux_scaleway
@@ -100,9 +102,14 @@ def test_plage_ecrit_sa_portee():
     ("[[plage:psup:39214|Places]]", "une seule formation"),
 ])
 def test_jeton_invalide_jamais_rendu(jeton, motif):
+    """Jamais un nombre : un identifiant jamais rendu part avec sa phrase ; sinon, B285, le repère de la fiche."""
     texte, ecrites, invalides = ch.rendre(f"Voici {jeton}.", VALEURS, IDS, PAR_ID)
     assert ecrites == [] and motif in invalides[0]["motif"]
-    assert ch.retirer_fragments(texte)[0] == ""
+    servi = ch.retirer_fragments(texte)[0]
+    if motif == "non_rendu":
+        assert servi == ""
+    else:
+        assert servi.endswith(f"{ch.FICHE}.") and not re.search(r"\d", servi.replace("39214", ""))
 
 
 def test_sabotage_jeton_non_rendu_accepte_fait_rougir(monkeypatch):
@@ -319,10 +326,11 @@ def test_valeur_d_aix_dans_une_phrase_qui_designe_saint_charles_est_refusee():
     v = ch.controler("La licence de Saint-Charles [[psup:39214]] est demandée : elle accepte "
                      "[[psup:39213#Taux d'accès]] des candidats.", VALEURS, None, IDS, PAR_ID)
     assert v["valeurs_hors_phrase"]      # la règle de même identifiant suffit ; le lieu se lit après le marqueur
+    # B285 : la sienne parmi d'autres, ou aucune désignée, n'est pas suspecte : le code nommera, sans réécriture.
     deux = ch.controler("[[psup:39214]] et [[psup:39213]] : [[psup:39214#Taux d'accès]].", VALEURS, None, IDS, PAR_ID)
-    assert "plusieurs" in deux["valeurs_hors_phrase"][0]["motif"]
+    assert "plusieurs" in deux["valeurs_a_nommer"][0]["motif"] and deux["valeurs_hors_phrase"] == []
     seule = ch.controler("Elle accepte [[psup:39214#Taux d'accès]] des candidats.", VALEURS, None, IDS, PAR_ID)
-    assert "non désignée" in seule["valeurs_hors_phrase"][0]["motif"]
+    assert "non désignée" in seule["valeurs_a_nommer"][0]["motif"] and seule["valeurs_hors_phrase"] == []
     ok = ch.controler("La licence [[psup:39214]] est demandée : elle accepte [[psup:39214#Taux d'accès]] des "
                       "candidats ; à Aix [[psup:39213]], [[psup:39213#Taux d'accès]].", VALEURS, None, IDS, PAR_ID)
     assert ok["valeurs_hors_phrase"] == [] and ok["lieux_concurrents"] == []
@@ -363,7 +371,7 @@ def test_pipeline_valeur_hors_phrase_reecrite_puis_retiree():
                             "candidats. Bon courage."),
                        _msg("La licence [[psup:39214]] est demandée : elle accepte [[psup:39213#Taux d'accès]] des "
                             "candidats. Bon courage.")])
-    assert "n'est pas dans la phrase qui désigne sa formation" in modele.recus[2]["messages"][-1]["content"]
+    assert "est dans une phrase qui désigne une autre formation" in modele.recus[2]["messages"][-1]["content"]
     assert r["reponse"] == "Bon courage." and "47" not in r["reponse"]
 
 
@@ -501,3 +509,146 @@ def test_unite_jamais_redoublee():
 def test_fourchette_apres_de_sans_redoublement():
     t = rendu("La part va de [[plage:psup:39214,psup:39213|Taux d'accès]] selon le site.")
     assert t == "La part va de 44 à 47 % (sur ces 2 formations) selon le site."
+
+
+# ── B285 : secours sans perte ─────────────────────────────────────────────────────────────────
+
+def test_b285_valeur_hors_proposition_nommee_par_le_code():
+    t, noms = ch.nommer("## Licences\n- Elle accepte [[psup:39213#Taux d'accès]] des candidats.", VALEURS, IDS, PAR_ID)
+    assert t.splitlines()[1] == ("- Elle accepte [[psup:39213#Taux d'accès]] des candidats "
+                                 "(Aix-Marseille Université - Site d'Aix-en-Provence (Montperrin)).")
+    assert noms == [{"id": AIX, "nom": "Aix-Marseille Université - Site d'Aix-en-Provence (Montperrin)"}]
+
+
+def test_b285_nom_hors_des_parentheses_du_modele_et_apres_chaque_formation():
+    t = ch.nommer("- Places : (10 places, taux d'accès [[psup:39213#Taux d'accès]]).", VALEURS, IDS, PAR_ID)[0]
+    assert t == ("- Places : (10 places, taux d'accès [[psup:39213#Taux d'accès]]) "
+                 "(Aix-Marseille Université - Site d'Aix-en-Provence (Montperrin)).")
+    deux = ch.nommer("Taux d'accès : [[psup:39214#Taux d'accès]] et [[psup:39213#Taux d'accès]].", VALEURS, IDS,
+                     PAR_ID)[0]
+    assert deux == ("Taux d'accès : [[psup:39214#Taux d'accès]] (Aix-Marseille Université - Site de Marseille Saint "
+                    "Charles) et [[psup:39213#Taux d'accès]] (Aix-Marseille Université - Site d'Aix-en-Provence "
+                    "(Montperrin)).")
+
+
+def test_b285_proposition_deja_juste_inchangee():
+    t = "La licence [[psup:39214]] accepte [[psup:39214#Taux d'accès]] des candidats."
+    assert ch.nommer(t, VALEURS, IDS, PAR_ID) == (t, [])
+
+
+def test_sabotage_nom_secours_autre_formation_fait_rougir(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "nom_secours_autre_formation")
+    t = ch.nommer("Elle accepte [[psup:39213#Taux d'accès]] des candidats.", VALEURS, IDS, PAR_ID)[0]
+    assert "Saint Charles" in t and "Aix-en-Provence" not in t
+
+
+class ModeleEcheance(ModeleFaux):
+    """La réécriture (3e appel) dépasse le temps : `httpx.TimeoutException`, que le pipeline change en échéance sans
+    la rejouer (P1 du lot C), puis secours sur le brouillon."""
+    def complete(self, **kw):
+        if len(self.recus) == 2:
+            self.recus.append(kw)
+            raise httpx.ReadTimeout("échéance pendant la réécriture")
+        return super().complete(**kw)
+
+
+def _tour_saint_charles(echeance):
+    """Témoin de Jarvis : la valeur d'Aix dans une phrase qui désigne Saint-Charles reste retirée, avec et sans
+    échéance pendant la réécriture."""
+    brouillon = _msg("La licence de Saint-Charles [[psup:39214]] est demandée : elle accepte [[psup:39213#Taux d'accès]] "
+                     "des candidats. Elle accepte aussi [[psup:39214#Places]] étudiants. Bon courage.")
+    reponses = [_msg(appels=[("lire_fiche", {"ids": [SC, AIX]})]), brouillon]
+    modele = ModeleEcheance(reponses) if echeance else ModeleFaux(reponses + [brouillon])
+    p = Pipeline(modele, outils=OutilsFaux(), classifieur=FiltreFaux(), sommeil=lambda s: None, prompt="v9")
+    return p.repondre("Une licence info près de Marseille ?", EtatConversation())
+
+
+@pytest.mark.parametrize("echeance", [False, True])
+def test_b285_saint_charles_reste_retiree_avec_et_sans_echeance(echeance):
+    r = _tour_saint_charles(echeance)
+    assert (r["trace"].get("secours") == "brouillon") is echeance
+    assert "47" not in r["reponse"] and "accepte 47" not in r["reponse"]
+    # la phrase juste qui suit (valeur hors proposition, sans autre formation désignée) est gardée et nommée
+    assert "Elle accepte aussi 60 places étudiants (Aix-Marseille Université - Site de Marseille Saint Charles)." \
+        in r["reponse"]
+    assert r["trace"]["garantie_adosses"]
+
+
+def test_b285_secours_ne_retire_aucune_phrase_prouvee_par_son_identifiant():
+    """Échéance pendant la réécriture : le brouillon est servi ; ses valeurs hors proposition sont nommées, son jeton
+    invalide devient le repère de la fiche ; aucune phrase n'est retirée."""
+    modele = ModeleEcheance([_msg(appels=[("lire_fiche", {"ids": [SC, AIX]})]),
+                             _msg("## Licences à Marseille\n- Taux d'accès : [[psup:39214#Taux d'accès]].\n"
+                                  "- Salaire : [[psup:39214#Salaire de rêve]].")])
+    p = Pipeline(modele, outils=OutilsFaux(), classifieur=FiltreFaux(), sommeil=lambda s: None, prompt="v9")
+    r = p.repondre("Une licence info près de Marseille ?", EtatConversation())
+    assert r["trace"]["secours"] == "brouillon" and not r["trace"].get("phrases_retirees")
+    assert "- Taux d'accès : 44 % (Aix-Marseille Université - Site de Marseille Saint Charles)." in r["reponse"]
+    assert f"- Salaire : {ch.FICHE}." in r["reponse"]
+    assert r["trace"]["chiffres_designes"]["noms_ecrits"][0]["id"] == SC
+
+
+# ── Jeton de citation (réserve de Jarvis du 28/10) ────────────────────────────────────────────
+
+EPITA, EFREI = "psup:48341", "psup:31867"
+TEXTE_OUTIL = (
+    "[fiche psup:48341] Formation Bac + 3 | EPITA Paris | Le Kremlin-Bicêtre (Val-de-Marne) | Privé\n"
+    "- Frais de scolarité du cycle : 30260 euros (2024, S3). Définition : Frais de scolarité du cycle\n"
+    "- Texte publié par la source : 30260 euros en 2024 (10400 euros en 1re année, 9900 euros en 2e et 3 années) "
+    "(2024, S3). Définition : Texte publié par la source (détail du coût)\n"
+    "[fiche psup:31867] Formation Bac + 3 | EFREI Paris | Villejuif | Privé\n"
+    "- Frais de scolarité du cycle : 26500 euros (2025, S3). Définition : Frais de scolarité du cycle\n"
+    "Sources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage ; S3 Onisep, Idéo-Actions de formation initiale, "
+    "univers enseignement supérieur")
+PAR_ID_C = {EPITA: {"id": EPITA, "intitule": "Formation Bac + 3", "etablissement": "EPITA Paris",
+                    "commune": "Le Kremlin-Bicêtre"},
+            EFREI: {"id": EFREI, "intitule": "Formation Bac + 3", "etablissement": "EFREI Paris", "commune": "Villejuif"}}
+
+
+def _citer(texte, textes=(TEXTE_OUTIL,)):
+    return ch.rendre(texte, [], [EPITA, EFREI], PAR_ID_C, list(textes))
+
+
+def test_citation_recopie_le_texte_a_l_octet_avec_sa_source():
+    t, ecrites, invalides = _citer("Frais du cycle : [[psup:48341#Texte publié par la source]].")
+    assert t == ("Frais du cycle : « 30260 euros en 2024 (10400 euros en 1re année, 9900 euros en 2e et 3 années) » "
+                 "(selon l'Onisep, EPITA Paris, 2024).")
+    assert ecrites == [] and invalides == []
+
+
+def test_citation_d_une_fiche_sans_texte_refusee():
+    """Témoin de Jarvis : la citation dont l'identifiant ne correspond pas à la fiche du texte est refusée (l'Efrei n'a
+    pas de texte publié dans la sortie ; celui de l'EPITA, juste au-dessus, ne lui est jamais prêté)."""
+    t, _, invalides = _citer("Frais : [[psup:31867#Texte publié par la source]].")
+    assert "aucun texte publié" in invalides[0]["motif"] and t == f"Frais : {ch.FICHE}." and "30260" not in t
+
+
+def test_sabotage_citation_autre_fiche_fait_rougir(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "citation_autre_fiche")
+    assert "30260" in _citer("Frais : [[psup:31867#Texte publié par la source]].")[0]
+
+
+def test_citation_longue_coupee_a_la_phrase_du_premier_montant():
+    long = TEXTE_OUTIL.replace("9900 euros en 2e et 3 années)", "9900 euros en 2e et 3 années). " + "Détail. " * 40 + ")")
+    t = _citer("[[psup:48341#Texte publié par la source]]", [long])[0]
+    assert t.startswith("« 30260 euros en 2024 (10400 euros en 1re année, 9900 euros en 2e et 3 années). […] »")
+
+
+def test_citation_hors_regle_de_proposition_et_non_lue_par_les_controles():
+    v = ch.controler("Frais : [[psup:48341#Texte publié par la source]].", [], None, [EPITA], PAR_ID_C, [TEXTE_OUTIL])
+    assert v["valeurs_hors_phrase"] == v["valeurs_a_nommer"] == v["chiffres_libres"] == v["jetons_invalides"] == []
+
+
+def test_pipeline_citation_rendue_apres_les_controles():
+    class OutilsCitation(OutilsFaux):
+        par_id = PAR_ID_C
+
+        def executer(self, nom, arguments, etat=None):
+            return Resultat(texte=TEXTE_OUTIL, ids=[EPITA, EFREI], valeurs=[])
+    modele = ModeleFaux([_msg(appels=[("lire_fiche", {"ids": [EPITA]})]),
+                         _msg("**EPITA** [[psup:48341]]\n- Frais du cycle : [[psup:48341#Texte publié par la source]].")])
+    p = Pipeline(modele, outils=OutilsCitation(), classifieur=FiltreFaux(), sommeil=lambda s: None, prompt="v9")
+    r = p.repondre("Combien coûte l'EPITA ?", EtatConversation())
+    assert len(modele.recus) == 2                         # aucune réécriture
+    assert "« 30260 euros en 2024 (10400 euros en 1re année" in r["reponse"]
+    assert "(selon l'Onisep, EPITA Paris, 2024)" in r["reponse"] and r["trace"]["chiffres_designes"]["citations"] == 1

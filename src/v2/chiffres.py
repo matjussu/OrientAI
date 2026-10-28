@@ -47,6 +47,24 @@ Contrôles (sur le brouillon, avant toute réécriture) :
 Un relevé déclenche la réécriture (une seule, comme aujourd'hui) ; ce qui reste après elle est retiré par phrase. Un
 jeton qui reste mal formé ou tronqué après le rendu n'est jamais servi : sa phrase est retirée.
 
+B285, secours sans perte (`docs/chiffres/CONCEPTION-B285-secours-sans-perte.md`, validée par Jarvis le 28/10) : une
+phrase juste n'est jamais retirée parce qu'une réécriture a manqué l'échéance.
+- Valeur hors proposition, la proposition ne désignant aucune formation, ou désignant la sienne parmi d'autres : gardée,
+  sans réécriture ; le code écrit le nom court de sa formation à côté (`nommer`), hors des parenthèses du modèle. La
+  paire est juste par construction : la valeur et le nom sortent du même identifiant.
+- Proposition qui désigne une autre formation et pas la sienne, ou année écrite contredite : paire suspecte, réécriture
+  puis retrait, comme avant (témoin Saint-Charles).
+- Jeton invalide d'un identifiant rendu : réécriture, puis « (chiffre à vérifier sur sa fiche officielle) » à sa place,
+  jamais un nombre ; un identifiant jamais rendu reste retiré.
+- Chiffre libre et lieu concurrent : retirés, comme avant (auto-désignation écartée : 7,4 % de paires fausses).
+
+Jeton de citation (réserve de Jarvis du 28/10 sur B285, forme validée le 28/10) : `[[ID#Texte publié par la source]]`
+est rendu par le texte de la fiche ID, entre guillemets, recopié à l'octet, avec sa source, son établissement et son
+année : « « 30260 euros en 2024 (10400 euros en 1re année, ...) » (selon l'Onisep, EPITA Paris, 2024) ». Le code le
+cherche dans le bloc `[fiche ID]` des sorties d'outils de la conversation, jamais ailleurs ; texte de plus de 300
+caractères coupé à la fin de la phrase qui porte le premier montant, la coupe marquée « […] ». Rendu après les
+contrôles, qui ne lisent pas ses nombres ; exempté de la règle de même proposition (la citation nomme son établissement).
+
 Valeurs calculées à la lecture d'une fiche (table fermée, Jarvis le 28/10 : « tout ajout se fait sur un besoin
 mesuré ») : coût sur la durée du diplôme (droits annuels + CVEC, fois la durée ; durées du prompt validé par Matteo,
 v8 ligne 31) ; part des admis avec mention (100 - sans mention) ; part mention bien ou mieux (B + TB + TBF).
@@ -61,7 +79,10 @@ Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_V2 :
 - `derives_absents` : aucune valeur calculée n'est ajoutée à la lecture d'une fiche.
 - `valeur_hors_phrase_acceptee` : un jeton de valeur est accepté dans n'importe quelle phrase ;
 - `nom_toujours_complet` : le nom court n'est jamais écrit (B253) ;
-- `portee_absente` : la valeur d'un ensemble (B241) est écrite sans sa portée.
+- `portee_absente` : la valeur d'un ensemble (B241) est écrite sans sa portée ;
+- `nom_secours_autre_formation` : le nom écrit à côté d'une valeur hors proposition (B285) est celui d'une autre
+  formation de la conversation ;
+- `citation_autre_fiche` : la citation prend le texte publié de n'importe quelle fiche lue, pas celle de son identifiant.
 """
 from __future__ import annotations
 
@@ -76,7 +97,7 @@ from src.v2.designation import _ID, nom_carte
 PROMPTS_CHIFFRES = ("v9",)
 SABOTAGES = ("rendu_decale", "jeton_non_rendu_accepte", "chiffre_libre_laisse", "lieu_concurrent_ignore",
              "arrondi_hors_regle", "jeton_brut_garde", "derives_absents", "valeur_hors_phrase_acceptee",
-             "nom_toujours_complet", "portee_absente")
+             "nom_toujours_complet", "portee_absente", "nom_secours_autre_formation", "citation_autre_fiche")
 ESPACES_FORMATION = ("psup", "psup_app", "mm")
 
 JETON = re.compile(rf"\[\[({_ID})((?:\|[^\[\]|\n]+)+)\]\]")
@@ -98,10 +119,19 @@ DUREES = {"licence": 3, "but": 3, "bts": 2, "master": 2}     # prompt v8, ligne 
 REECRITURE_LIBRES = ("Ces chiffres sont écrits à la main : {liste}. Un chiffre de formation ne s'écrit que par un jeton "
                      "[[identifiant|Libellé]], le code écrit la valeur.")
 REECRITURE_INVALIDES = "Ces jetons ne correspondent à aucune valeur lue dans cette conversation : {liste}."
-REECRITURE_VALEURS = ("Dans ces phrases, une valeur [[identifiant#Libellé]] n'est pas dans la phrase qui désigne sa "
-                      "formation, la phrase en désigne plusieurs, ou l'année écrite n'est pas celle de la valeur : "
-                      "{liste}. Mets la valeur dans la phrase où tu désignes sa formation, et elle seule ; pour une "
-                      "autre année, ajoute-la au libellé (@2024).")
+REECRITURE_VALEURS = ("Dans ces phrases, une valeur [[identifiant#Libellé]] est dans une phrase qui désigne une autre "
+                      "formation, ou l'année écrite n'est pas celle de la valeur : {liste}. Mets la valeur dans la "
+                      "phrase où tu désignes sa formation ; pour une autre année, ajoute-la au libellé (@2024).")
+# B285 : à la place d'un jeton invalide d'un identifiant rendu, après la réécriture (texte de Jarvis, 28/10).
+FICHE = "(chiffre à vérifier sur sa fiche officielle)"
+# Jeton de citation : le libellé, normalisé, et la ligne de la sortie d'outil qui porte le texte (`outils.py`, rendu de
+# `cout.detail`, relevé sur les traces de l'éclaireur du 28/10 : « - Texte publié par la source : <texte> (2024, S3).
+# Définition : ... »), et la ligne « Sources : S1 ... ; S3 Onisep, Idéo-... » du même résultat.
+CITATION = "texte publie par la source"
+LIGNE_TEXTE = re.compile(r"^- Texte publié par la source : (?P<texte>.+?) \((?P<annee>\d{4}), (?P<s>S\d+)\)\. Définition :",
+                         re.M)
+CITATION_MAX = 300
+ARTICLES = {"Onisep": "l'Onisep"}
 REECRITURE_LIEUX = ("Dans ces phrases, le jeton ne désigne pas la formation que la phrase nomme : {liste}. Mets le "
                     "jeton de la bonne formation, ou retire le nom.")
 
@@ -165,6 +195,44 @@ def analyser(groupe: str) -> list[dict]:
 
 def est_ensemble(id_: str) -> bool:
     return (id_ or "").startswith("ens:")
+
+
+def est_citation(libelle: str) -> bool:
+    return norme(sans_parenthese_finale(libelle)) == CITATION
+
+
+def _bloc(texte: str, id_: str) -> str | None:
+    """Le bloc `[fiche ID]` d'une sortie d'outil, jusqu'au bloc suivant."""
+    i = texte.find(f"[fiche {id_}]")
+    if i < 0:
+        return None
+    j = texte.find("\n[fiche ", i + 1)
+    return texte[i:j if j > 0 else len(texte)]
+
+
+def citation(id_: str, textes: list[str], par_id: dict) -> str | None:
+    """« « texte » (selon la source, établissement, année) », le texte de la fiche ID recopié à l'octet ; None si aucune
+    sortie d'outil de la conversation ne porte de texte publié pour cette fiche."""
+    for t in reversed(textes or []):
+        if _leve("citation_autre_fiche"):
+            m = LIGNE_TEXTE.search(t)
+        else:
+            bloc = _bloc(t, id_)
+            m = LIGNE_TEXTE.search(bloc) if bloc else None
+        if not m:
+            continue
+        sources = next((x for x in t.split("\n") if x.startswith("Sources :")), "")
+        s = re.search(rf"\b{m.group('s')} ([^;,]+)", sources)
+        source = s.group(1).strip() if s else None
+        texte = m.group("texte")
+        if len(texte) > CITATION_MAX:
+            fin = re.search(r"\d[^.]*\.", texte)
+            texte = f"{texte[:fin.end()]} […]" if fin else texte
+        etab = (par_id.get(id_) or {}).get("etablissement") or id_
+        attribution = ", ".join(filter(None, [f"selon {ARTICLES.get(source, source)}" if source else None, etab,
+                                              m.group("annee")]))
+        return f"« {texte} » ({attribution})"
+    return None
 
 
 def ensemble(id_: str, demande: dict, valeurs: list[dict]) -> dict | None:
@@ -377,8 +445,10 @@ def _record(v: dict, ligne: str) -> dict:
             "porteurs": [{"id": v["id"], "cle": v["cle"], "source_id": v.get("source_id"), "valeur": v["valeur"]}]}
 
 
-def jetons(texte: str, valeurs: list[dict], ids_rendus) -> tuple[list[dict], list[dict]]:
-    """(jetons valides, jetons invalides) du texte, chacun avec ses valeurs résolues ou son motif."""
+def jetons(texte: str, valeurs: list[dict], ids_rendus, textes: list[str] | None = None,
+           par_id: dict | None = None) -> tuple[list[dict], list[dict]]:
+    """(jetons valides, jetons invalides) du texte, chacun avec ses valeurs résolues ou son motif ; `textes` : les
+    sorties d'outils de la conversation, où se lit le texte d'un jeton de citation."""
     rendus = set(ids_rendus or [])
     valides, invalides = [], []
     for m in JETON.finditer(texte or ""):
@@ -404,6 +474,13 @@ def jetons(texte: str, valeurs: list[dict], ids_rendus) -> tuple[list[dict], lis
             continue
         if id_ not in rendus and not _leve("jeton_non_rendu_accepte"):
             invalides.append({"jeton": m.group(0), "motif": "non_rendu"})
+            continue
+        if est_citation(d["libelle"]):
+            c = citation(id_, textes, par_id or {})
+            if c is None:
+                invalides.append({"jeton": m.group(0), "motif": f"{d['libelle']} (aucun texte publié pour cette fiche)"})
+            else:
+                valides.append({"jeton": m.group(0), "id": id_, "citation": c})
             continue
         v, motif, plus = resoudre(id_, d, valeurs)
         if motif:
@@ -445,10 +522,18 @@ def _ecrire_plage(j: dict, unite_ecrite_apres: bool = False) -> str:
 _UNITE_APRES = re.compile(r"^\s*(?:places?\b|%|€)")
 
 
-def rendre(texte: str, valeurs: list[dict], ids_rendus, par_id: dict) -> tuple[str, list[dict], list[dict]]:
-    """Texte rendu, valeurs écrites (au format des chiffres adossés du vérificateur), jetons invalides laissés."""
-    valides, invalides = jetons(texte, valeurs, ids_rendus)
+def _non_rendu(x: dict) -> bool:
+    return x["motif"] == "non_rendu" or "identifiant non rendu" in x["motif"]
+
+
+def rendre(texte: str, valeurs: list[dict], ids_rendus, par_id: dict,
+           textes: list[str] | None = None) -> tuple[str, list[dict], list[dict]]:
+    """Texte rendu, valeurs écrites (au format des chiffres adossés du vérificateur), jetons invalides. Un jeton
+    invalide d'un identifiant rendu devient FICHE (B285) ; celui d'un identifiant jamais rendu reste, et sa phrase part
+    avec `retirer_fragments`."""
+    valides, invalides = jetons(texte, valeurs, ids_rendus, textes, par_id)
     par_jeton = {j["jeton"]: j for j in valides}
+    fiche = {x["jeton"] for x in invalides if not _non_rendu(x)}
     # B253 : deux formations désignées au même nom court gardent leur nom complet.
     designes = set(MARQUEUR_SIMPLE_ID.findall(texte or "")) | {j["id"] for j in valides
                                                                if "id" in j and not est_ensemble(j["id"])}
@@ -463,7 +548,14 @@ def rendre(texte: str, valeurs: list[dict], ids_rendus, par_id: dict) -> tuple[s
         def un(m, ligne=ligne, k=k):
             j = par_jeton.get(m.group(0))
             if j is None:
-                return m.group(0)
+                if m.group(0) not in fiche:
+                    return m.group(0)
+                jm = JETON.fullmatch(m.group(0))
+                if jm and jm.group(1) in par_id:
+                    return f"{nom(jm.group(1), par_id)} [[{jm.group(1)}]] {FICHE}"
+                return FICHE
+            if j.get("citation"):
+                return j["citation"]
             if j.get("plage"):
                 ecrites.extend(_record(v, ligne) for v in j["valeurs"])
                 txt = _ecrire_plage(j, bool(_UNITE_APRES.match(ligne[m.end():])))
@@ -643,7 +735,7 @@ def valeurs_hors_phrase(texte: str, valeurs: list[dict] | None = None) -> list[d
     out = []
     for ligne in (texte or "").split("\n"):
         for prop in _PROPOSITION.split(ligne):
-            vals = [m for m in VALEUR.finditer(prop) if not est_ensemble(m.group(1))]
+            vals = [m for m in VALEUR.finditer(prop) if not est_ensemble(m.group(1)) and not est_citation(m.group(2))]
             if not vals:
                 continue
             noms = _designes(prop)
@@ -653,26 +745,96 @@ def valeurs_hors_phrase(texte: str, valeurs: list[dict] | None = None) -> list[d
             sans_dates = re.sub(r"\[\[[^\]]*@(\d{4})[^\]]*\]\]\s*[),]?\s*(?:en\s+)?\1\b", " ", prop)
             hors = VALEUR.sub(" ", JETON.sub(" ", sans_dates))
             for m in vals:
-                motif = None
+                motifs, suspect = [], False
                 if m.group(1) not in noms:
-                    motif = "formation non désignée dans la phrase"
+                    motifs.append("formation non désignée dans la phrase")
+                    suspect = bool(noms)            # B285 : la proposition désigne une autre formation, pas la sienne
                 elif len(tous) > 1:
-                    motif = "plusieurs formations désignées dans la phrase"
-                if motif is None and valeurs is not None:
+                    motifs.append("plusieurs formations désignées dans la phrase")
+                if valeurs is not None:
                     v, _, _ = resoudre(m.group(1), analyser(m.group(2))[0], valeurs)
                     ecrites = set(_ANNEE_ECRITE.findall(hors))
                     if v and _annee(v["cle"]) and ecrites and _annee(v["cle"]) not in ecrites:
-                        motif = f"année écrite {', '.join(sorted(ecrites))}, valeur de {_annee(v['cle'])}"
-                if motif:
-                    out.append({"jeton": m.group(0), "phrase": prop.strip(), "motif": motif})
+                        motifs.append(f"année écrite {', '.join(sorted(ecrites))}, valeur de {_annee(v['cle'])}")
+                        suspect = True
+                if motifs:
+                    out.append({"jeton": m.group(0), "phrase": prop.strip(), "motif": " ; ".join(motifs),
+                                "suspect": suspect})
     return out
 
 
-def controler(texte: str, valeurs: list[dict], eleve, ids_rendus, par_id: dict) -> dict:
-    valides, invalides = jetons(texte, valeurs, ids_rendus)
+def _hors_parentheses(prop: str, pos: int) -> int:
+    """La position d'insertion ramenée après la parenthèse du modèle qui la contient (le contenu des jetons, dont les
+    libellés ont des parenthèses, n'est pas compté)."""
+    plat = re.sub(r"\[\[[^\]]*\]\]", lambda m: "x" * len(m.group(0)), prop)
+    profondeur = 0
+    for c in plat[:pos]:
+        profondeur += {"(": 1, ")": -1}.get(c, 0)
+    i = pos
+    while profondeur > 0 and i < len(plat):
+        profondeur += {"(": 1, ")": -1}.get(plat[i], 0)
+        i += 1
+    return i if profondeur == 0 else pos
+
+
+def nommer(texte: str, valeurs: list[dict], ids_rendus, par_id: dict) -> tuple[str, list[dict]]:
+    """B285 : à côté des valeurs hors proposition non suspectes, le nom de leur formation, une fois par proposition : en
+    fin de proposition si une seule formation est en jeu, sinon après la dernière valeur de chacune ; toujours hors des
+    parenthèses du modèle. Le nom court (B253) sauf si une autre formation désignée a le même. Rend (texte, noms écrits)."""
+    designes = set(MARQUEUR_SIMPLE_ID.findall(texte or "")) | {m.group(1) for m in JETON.finditer(texte or "")} | {
+        m.group(1) for m in VALEUR.finditer(texte or "") if not est_ensemble(m.group(1))}
+    courts: dict[str, set] = {}
+    for i in designes:
+        if i in par_id:
+            courts.setdefault(norme(nom_court(par_id[i])), set()).add(i)
+    autres = [i for i in list(ids_rendus or []) + sorted(designes) if i in par_id]
+
+    def libelle(id_: str) -> str:
+        if _leve("nom_secours_autre_formation"):
+            id_ = next((i for i in autres if i != id_), id_)
+        f = par_id.get(id_)
+        if not f:
+            return id_
+        court = nom_court(f)
+        return court if court and len(courts.get(norme(court), ())) <= 1 else nom(id_, par_id)
+
+    ecrits, sortie = [], []
+    for ligne in (texte or "").split("\n"):
+        morceaux = re.split(r"((?<=[;.!?])\s+)", ligne)
+        for k in range(0, len(morceaux), 2):
+            prop = morceaux[k]
+            a_nommer = {x["jeton"] for x in valeurs_hors_phrase(prop, valeurs) if not x["suspect"]}
+            # un jeton invalide n'a pas de paire à prouver : `rendre` écrit FICHE à sa place, sans nom
+            vals = [m for m in VALEUR.finditer(prop) if m.group(0) in a_nommer
+                    and resoudre(m.group(1), analyser(m.group(2))[0], valeurs)[0] is not None]
+            if not vals:
+                continue
+            derniers: dict[str, int] = {}
+            for m in vals:
+                derniers[m.group(1)] = m.end()
+            if len(derniers) == 1:
+                fin = re.search(r"[.;:!?]?\s*$", prop)
+                derniers = {next(iter(derniers)): fin.start()}
+            for id_, pos in sorted(derniers.items(), key=lambda kv: -kv[1]):
+                pos = _hors_parentheses(prop, pos)
+                n = libelle(id_)
+                prop = f"{prop[:pos]} ({n}){prop[pos:]}"
+                ecrits.append({"id": id_, "nom": n})
+            morceaux[k] = prop
+        sortie.append("".join(morceaux))
+    return "\n".join(sortie), ecrits
+
+
+def controler(texte: str, valeurs: list[dict], eleve, ids_rendus, par_id: dict,
+              textes: list[str] | None = None) -> dict:
+    """Relevés du brouillon. `valeurs_hors_phrase` : les paires suspectes seules (réécriture, puis retrait) ;
+    `valeurs_a_nommer` : les valeurs hors proposition que le code nommera (B285), sans réécriture."""
+    valides, invalides = jetons(texte, valeurs, ids_rendus, textes, par_id)
+    hors = valeurs_hors_phrase(texte, valeurs)
     return {"chiffres_libres": libres(texte, valeurs, eleve), "jetons_invalides": invalides,
             "lieux_concurrents": lieux_concurrents(texte, ids_rendus, par_id),
-            "valeurs_hors_phrase": valeurs_hors_phrase(texte, valeurs), "jetons": len(valides)}
+            "valeurs_hors_phrase": [x for x in hors if x["suspect"]],
+            "valeurs_a_nommer": [x for x in hors if not x["suspect"]], "jetons": len(valides)}
 
 
 def message(v: dict) -> str:
@@ -692,9 +854,10 @@ def message(v: dict) -> str:
 
 
 def phrases_a_retirer(v: dict, valeurs: list[dict], eleve):
-    """Prédicat des phrases à retirer après la réécriture : jeton invalide ou à lieu concurrent, chiffre libre."""
-    fautifs = [x["jeton"] for k in ("jetons_invalides", "lieux_concurrents", "valeurs_hors_phrase")
-               for x in v.get(k) or []]
+    """Prédicat des phrases à retirer après la réécriture : jeton à lieu concurrent ou à paire suspecte, chiffre libre.
+    Un jeton invalide n'en retire plus aucune (B285) : `rendre` écrit FICHE à sa place, ou laisse au retrait des
+    fragments celui d'un identifiant jamais rendu."""
+    fautifs = [x["jeton"] for k in ("lieux_concurrents", "valeurs_hors_phrase") for x in v.get(k) or []]
     libres_restants = bool(v.get("chiffres_libres"))
 
     def predicat(ph: str) -> bool:

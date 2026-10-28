@@ -602,7 +602,8 @@ class Pipeline:
         elif self.metiers:
             v.update(self._c5(texte, etat))
         if self.chiffres:
-            v.update(ch.controler(brut, etat.valeurs, eleve, etat.ids_rendus, getattr(self.outils, "par_id", None) or {}))
+            v.update(ch.controler(brut, etat.valeurs, eleve, etat.ids_rendus, getattr(self.outils, "par_id", None) or {},
+                                  etat.textes_outils))
             v["non_adosses"], v["mal_nommes"] = [], []      # couverts par chiffres_libres, et le libellé est écrit
         trace["verifications"].append(v)
         return v
@@ -911,15 +912,21 @@ class Pipeline:
             masque = ch.masquer(reponse)
             vfin = verifier(masque, etat.valeurs, eleve)
             vfin["chiffres_libres"] = ch.libres(reponse, etat.valeurs, eleve)
-            reponse, ecrites, invalides = ch.rendre(reponse, etat.valeurs, etat.ids_rendus,
-                                                     getattr(self.outils, "par_id", None) or {})
+            par_id = getattr(self.outils, "par_id", None) or {}
+            # B285 : le nom de sa formation à côté d'une valeur hors proposition non suspecte, après les contrôles (un
+            # nom porte parfois un nombre, « Paris 8 »), avant le rendu ; puis le rendu, citations comprises.
+            reponse, noms = ch.nommer(reponse, etat.valeurs, etat.ids_rendus, par_id)
+            citations = sum(1 for m in ch.VALEUR.finditer(reponse) if ch.est_citation(m.group(2)))
+            reponse, ecrites, invalides = ch.rendre(reponse, etat.valeurs, etat.ids_rendus, par_id, etat.textes_outils)
+            citations -= sum(1 for x in invalides if ch.est_citation(x["motif"].split(" (")[0]))
             reponse, fragments = ch.retirer_fragments(reponse)
             vfin["adosses"] = vfin["adosses"] + ecrites
             vfin["non_adosses"] = vfin["non_adosses"] + [c for c in vfin["chiffres_libres"]
                                                          if c not in vfin["non_adosses"]]
             vfin["mal_nommes"] = []
             trace["chiffres_designes"] = {"ecrits": len(ecrites), "jetons_invalides": invalides,
-                                          "fragments_retires": fragments}
+                                          "fragments_retires": fragments, "noms_ecrits": noms,
+                                          "citations": citations}
             if not reponse.strip():
                 reponse = REPONSE_VIDE
         else:
