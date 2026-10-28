@@ -466,7 +466,9 @@ def rendre(texte: str, valeurs: list[dict], ids_rendus, par_id: dict) -> tuple[s
                 return m.group(0)
             if j.get("plage"):
                 ecrites.extend(_record(v, ligne) for v in j["valeurs"])
-                return _ecrire_plage(j, bool(_UNITE_APRES.match(ligne[m.end():])))
+                txt = _ecrire_plage(j, bool(_UNITE_APRES.match(ligne[m.end():])))
+                # « va de [[plage:...]] » : le « de » est déjà écrit (prototype B285, V-INF-11.0 : « va de de 32 à 36 % »)
+                return txt[3:] if re.search(r"\bde\s*$", ligne[:m.start()]) else txt
             if j.get("ensemble"):
                 e, borne = j["ensemble"], j.get("borne")
                 ecrites.extend(_record(e[b], ligne) for b in ((borne,) if borne else ("min", "max")))

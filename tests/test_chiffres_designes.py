@@ -496,3 +496,8 @@ def test_unite_jamais_redoublee():
     assert rendu("Arles [[psup:39213]] : [[psup:39213#Taux d'accès]] %.") == "Arles [[psup:39213]] : 47 %."
     t = rendu("Le taux va [[plage:psup:39214,psup:39213|Taux d'accès]] selon le site.")
     assert t == "Le taux va de 44 à 47 % (sur ces 2 formations) selon le site."
+
+
+def test_fourchette_apres_de_sans_redoublement():
+    t = rendu("La part va de [[plage:psup:39214,psup:39213|Taux d'accès]] selon le site.")
+    assert t == "La part va de 44 à 47 % (sur ces 2 formations) selon le site."
