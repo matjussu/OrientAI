@@ -1,0 +1,88 @@
+{
+ "plafonds_usd": {
+  "openai": 9.5,
+  "mistral": 6.5
+ },
+ "depense_usd": {
+  "mistral": 6.12887
+ },
+ "max_conversation_usd": {
+  "mistral": 0.284432
+ },
+ "non_mesures": 0,
+ "runs": [
+  {
+   "at": "2026-10-28T02:21:19+01:00",
+   "version": "v2r",
+   "banc": "vertical",
+   "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f",
+   "git_commit": "3cb9b08fae560b3ba338655163756d90e0f22d36",
+   "git_dirty": false,
+   "empreinte": {
+    "version": "v2r",
+    "modele": "zai-glm-5-3",
+    "modele_filtre": "mistral-small-2603",
+    "serveur": "https://api.eu.mistral.ai",
+    "prompt": "v8",
+    "prompt_fichier_sha": "6cc3df7891b4",
+    "src_v2_sha": "bcfb243c8b67",
+    "base_sha_fichier": "53587eaf2615",
+    "corpus_sha": "7854a6a1a048",
+    "config_index": "page",
+    "seuil_cosinus": 0.82,
+    "base_empreinte": "d85f7f1d4d0c"
+   },
+   "tours_joues": 79,
+   "erreurs": 0,
+   "cout_usd": 8.6505,
+   "secondes": 3200,
+   "cout_facture_usd": 5.301718,
+   "garde": "facture",
+   "arret": null,
+   "restantes": 0,
+   "fichier": "v2r__vertical.jsonl",
+   "latence_mediane": 34.36,
+   "latence_p90": 78.59,
+   "secondes_par_k_sortie_mediane": 3.68,
+   "appels_mesures": 295,
+   "tours_ecartes": 0
+  },
+  {
+   "at": "2026-10-28T02:29:05+01:00",
+   "version": "v2r",
+   "banc": "lot_v2",
+   "banc_sha256": "a1efb73e2b55b3c0a948f7dcd85db181074d40c1e9a53d703d23c5363fc31a7c",
+   "git_commit": "38b9e6ed609cc287c503dde736cc2bce17245762",
+   "git_dirty": false,
+   "empreinte": {
+    "version": "v2r",
+    "modele": "zai-glm-5-3",
+    "modele_filtre": "mistral-small-2603",
+    "serveur": "https://api.eu.mistral.ai",
+    "prompt": "v8",
+    "prompt_fichier_sha": "6cc3df7891b4",
+    "src_v2_sha": "bcfb243c8b67",
+    "base_sha_fichier": "53587eaf2615",
+    "corpus_sha": "7854a6a1a048",
+    "config_index": "page",
+    "seuil_cosinus": 0.82,
+    "base_empreinte": "d85f7f1d4d0c"
+   },
+   "tours_joues": 64,
+   "erreurs": 0,
+   "cout_usd": 1.9051,
+   "secondes": 459,
+   "cout_facture_usd": 0.827152,
+   "garde": "facture",
+   "arret": null,
+   "restantes": 0,
+   "fichier": "v2r__lot_v2.jsonl",
+   "latence_mediane": 3.5599999999999996,
+   "latence_p90": 15.9,
+   "secondes_par_k_sortie_mediane": 4.01,
+   "appels_mesures": 106,
+   "tours_ecartes": 0
+  }
+ ],
+ "estimations": []
+}

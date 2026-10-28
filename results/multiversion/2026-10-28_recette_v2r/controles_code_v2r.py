@@ -50,7 +50,9 @@ def lire(nom: str) -> list[dict]:
 
 def lire_eco() -> list[dict]:
     """Les 16 tours du banc éco, sous la forme des lignes du lanceur multiversion pour les champs lus ici."""
-    return _lire_lanceur(f"reponses_recette_eco_{VERSION}.json")
+    # Avenant 12 de la REGLE : E1 à E14 au premier passage (arrêté par la garde avant E15), E15 et E16 dans la suite.
+    tours = _lire_lanceur(f"reponses_recette_eco_{VERSION}.json") + _lire_lanceur(f"reponses_recette_eco_suite_{VERSION}.json")
+    return [t for t in tours if t["answer"] or t["error"]]
 
 
 def lire_neuves() -> list[dict]:
