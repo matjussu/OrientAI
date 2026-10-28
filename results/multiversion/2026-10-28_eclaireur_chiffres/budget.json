@@ -1,0 +1,15 @@
+{
+ "plafonds_usd": {
+  "openai": 9.5,
+  "mistral": 3.9
+ },
+ "depense_usd": {
+  "mistral": 0.555371
+ },
+ "max_conversation_usd": {
+  "mistral": 0.253703
+ },
+ "non_mesures": 0,
+ "runs": [],
+ "estimations": []
+}

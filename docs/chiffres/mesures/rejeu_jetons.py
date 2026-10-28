@@ -40,7 +40,10 @@ def libelle_visible(v: dict) -> str:
     l'insertion, écrite « Insertion (source, promotion...) : taux d'emploi ... » (relevé dans les traces du 28/10)."""
     lib = v.get("libelle") or ""
     if lib.startswith("Insertion, "):
-        return re.sub(r"\s*\([^()]*\)\s*$", "", lib)[len("Insertion, "):]
+        # Indépendant du code (un témoin qui reprend le motif du code ne voit pas son défaut : éclaireur du 28/10,
+        # parenthèses imbriquées) : la sortie d'outil écrit « Insertion (source, ...) : <libellé> <valeur> », le libellé
+        # visible est donc le texte entre « Insertion, » et la première parenthèse.
+        return lib[len("Insertion, "):].split(" (")[0]
     return lib
 
 

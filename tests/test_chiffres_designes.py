@@ -404,3 +404,47 @@ def test_sabotage_marqueur_mal_ferme_garde_fait_rougir(monkeypatch):
     r, _ = _tour([_msg(appels=[("lire_fiche", {"ids": [SC]})]), _msg("La licence de Saint-Charles [psup:39214] est proche.")],
                  prompt="v8")
     assert "[psup:39214]" in r["reponse"]
+
+
+# ── Correctifs de l'éclaireur du 28/10 ────────────────────────────────────────────────────────
+
+def test_valeur_sous_l_intertitre_de_sa_formation_acceptee():
+    t = "**Licence de Saint-Charles** [[psup:39214]]\n- [[psup:39214#Places]] ; [[psup:39214#Taux d'accès]] des candidats."
+    assert ch.valeurs_hors_phrase(t, VALEURS) == []
+    t2 = "La licence [[psup:39214]] est demandée. Son taux : [[psup:39214#Taux d'accès]]."
+    assert ch.valeurs_hors_phrase(t2, VALEURS) == []
+
+
+def test_valeur_d_une_autre_formation_sous_un_intertitre_refusee():
+    t = "**Licence de Saint-Charles** [[psup:39214]]\n- [[psup:39213#Taux d'accès]] des candidats."
+    assert ch.valeurs_hors_phrase(t, VALEURS)
+    t2 = "La licence [[psup:39214]] est demandée. Elle accepte [[psup:39213#Taux d'accès]] des candidats."
+    assert ch.valeurs_hors_phrase(t2, VALEURS)
+    t3 = "[[psup:39214]] et [[psup:39213]] :\n- [[psup:39214#Taux d'accès]]"
+    assert "plusieurs" in ch.valeurs_hors_phrase(t3, VALEURS)[0]["motif"]
+
+
+def test_libelle_a_parenthese_imbriquee_resolu():
+    lib = ("Insertion, taux d'emploi à 6 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a "
+           "(prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5))")
+    vals = VALEURS + [V(SC, "insertion.taux_emploi_6m", 41, "pct", lib, portee="predecesseur")]
+    v, motif, _ = ch.resoudre(SC, {"libelle": "taux d'emploi à 6 mois", "annee": None, "fraction": False}, vals)
+    assert motif is None and v["valeur"] == 41
+
+
+def test_valeur_dont_la_formation_est_nommee_en_clair_acceptee():
+    t = "Au national on ne sait pas ; à Beaune, [[psup:23083#Répartition des admis, bac technologique]] des admis."
+    assert ch.valeurs_hors_phrase(t, VALEURS, IDS, PAR_ID) == []
+    tete = "**IFSI de Semur-en-Auxois**\n- [[psup:23085#Répartition des admis, bac technologique]] des admis."
+    assert ch.valeurs_hors_phrase(tete, VALEURS, IDS, PAR_ID) == []
+
+
+def test_valeur_d_aix_nommee_saint_charles_en_clair_refusee():
+    t = "Portail René Descartes, Marseille Saint-Charles : [[psup:39213#Taux d'accès]] des candidats."
+    assert ch.valeurs_hors_phrase(t, VALEURS, IDS, PAR_ID)
+
+
+def test_sabotage_nom_en_clair_ignore_fait_rougir(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "nom_en_clair_ignore")
+    t = "Au national on ne sait pas ; à Beaune, [[psup:23083#Répartition des admis, bac technologique]] des admis."
+    assert ch.valeurs_hors_phrase(t, VALEURS, IDS, PAR_ID)

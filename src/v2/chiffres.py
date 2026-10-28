@@ -58,7 +58,9 @@ Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_V2 :
 - `jeton_brut_garde` : un jeton mal formé ou tronqué reste dans le texte ;
 - `derives_absents` : aucune valeur calculée n'est ajoutée à la lecture d'une fiche.
 - `valeur_hors_phrase_acceptee` : un jeton de valeur est accepté dans n'importe quelle phrase ;
-- `nom_toujours_complet` : le nom court n'est jamais écrit (B253).
+- `nom_toujours_complet` : le nom court n'est jamais écrit (B253) ;
+- `nom_en_clair_ignore` : une valeur dont la formation est nommée en clair (sans marqueur) est refusée comme avant
+  l'éclaireur du 28/10.
 """
 from __future__ import annotations
 
@@ -73,7 +75,7 @@ from src.v2.designation import _ID, nom_carte
 PROMPTS_CHIFFRES = ("v9",)
 SABOTAGES = ("rendu_decale", "jeton_non_rendu_accepte", "chiffre_libre_laisse", "lieu_concurrent_ignore",
              "arrondi_hors_regle", "jeton_brut_garde", "derives_absents", "valeur_hors_phrase_acceptee",
-             "nom_toujours_complet")
+             "nom_toujours_complet", "nom_en_clair_ignore")
 ESPACES_FORMATION = ("psup", "psup_app", "mm")
 
 JETON = re.compile(rf"\[\[({_ID})((?:\|[^\[\]|\n]+)+)\]\]")
@@ -110,10 +112,25 @@ def norme(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip(" :").lower()
 
 
+def sans_parenthese_finale(libelle: str) -> str:
+    """Le libellé sans sa parenthèse finale, imbrications comprises (« Insertion, taux d'emploi à 6 mois (InserJeunes,
+    ..., BTS ... (prédécesseur du BTS CIEL ...)) »). Éclaireur du 28/10, V-INF-03.0 : le motif sans imbrication laissait
+    la parenthèse, et « taux d'emploi à 6 mois », recopié juste par le modèle, était refusé."""
+    t = (libelle or "").rstrip()
+    if not t.endswith(")"):
+        return t
+    profondeur = 0
+    for i in range(len(t) - 1, -1, -1):
+        profondeur += {")": 1, "(": -1}.get(t[i], 0)
+        if profondeur == 0:
+            return t[:i].rstrip()
+    return t
+
+
 def variantes(libelle: str) -> set[str]:
     """Les formes sous lesquelles la sortie d'outil écrit ce libellé devant sa valeur."""
     complet = norme(libelle)
-    sans_par = norme(re.sub(r"\s*\([^()]*\)\s*$", "", libelle or ""))
+    sans_par = norme(sans_parenthese_finale(libelle))
     sans_insertion = re.sub(r"^insertion, ", "", sans_par)
     return {complet, sans_par, sans_insertion}
 
@@ -214,7 +231,7 @@ def ecrire(v: dict, demande: dict, plusieurs_annees: bool) -> str:
     """La valeur selon les règles d'arrondi, avec sa notion."""
     val = v["valeur"] + (1 if _sabotage() == "rendu_decale" else 0)
     notion, unite = _notion(v["cle"]), v["unite"]
-    libelle = re.sub(r"\s*\([^()]*\)\s*$", "", v.get("libelle") or notion)
+    libelle = sans_parenthese_finale(v.get("libelle") or notion)
     if notion.startswith("derive.") and unite == "eur":
         corps = f"{libelle[:1].lower()}{libelle[1:]} : environ {nombre(arrondi(val, 10))} €"
     elif unite == "pct":
@@ -538,28 +555,118 @@ _PROPOSITION = re.compile(r"(?<=[;.!?])\s+")
 _ANNEE_ECRITE = re.compile(r"\b(20[12]\d)\b")
 
 
-def valeurs_hors_phrase(texte: str, valeurs: list[dict] | None = None) -> list[dict]:
-    """Jetons de valeur dont la proposition (phrase, ou partie entre deux « ; ») ne désigne pas leur formation par son
-    marqueur ou son jeton de nom, ou en désigne une autre : la paire n'y est pas prouvée (« Elle accepte
-    [[psup:39213#Taux d'accès]] » après une phrase sur Saint-Charles)."""
+def _designes(texte: str) -> set[str]:
+    """Formations désignées par un marqueur ou un jeton de nom (pas par un jeton de valeur)."""
+    return set(MARQUEUR_SIMPLE_ID.findall(texte)) | {m.group(1) for m in JETON.finditer(texte)}
+
+
+# Mots d'un nom d'établissement qui ne le distinguent pas (formes de `norme`).
+MOTS_GENERIQUES = {"lycee", "lycees", "universite", "institut", "ecole", "campus", "site", "prive", "privee", "public",
+                   "publique", "general", "generale", "technologique", "professionnel", "polyvalent", "superieur",
+                   "superieure", "centre", "formation", "formations", "saint", "sainte", "notre", "dame", "pole",
+                   "france", "national", "nationale", "regional", "academie", "groupe", "faculte", "etudes", "sciences",
+                   "technologie", "metiers", "enseignement", "lettres"}
+
+
+def noms_en_clair(f: dict) -> set[str]:
+    """Ce par quoi le texte nomme une formation sans marqueur : ses lieux (commune, site) et les mots distinctifs de
+    son établissement (« brequigny », « basch », « efrei »)."""
+    mots = {m for m in re.findall(r"[a-z0-9]+", norme(f.get("etablissement") or "").replace("-", " "))
+            if len(m) >= 4 and m not in MOTS_GENERIQUES and not m.isdigit()}
+    return lieux(f) | mots
+
+
+def _nomme(noms: set[str], texte_norme: str) -> set[str]:
+    return {x for x in noms if f" {x} " in texte_norme}
+
+
+def _intertitre(lignes: list[str], k: int) -> str:
+    """L'intertitre ou la ligne d'introduction du bloc au-dessus de la ligne k (8 lignes au plus)."""
+    for j in range(k - 1, max(-1, k - 9), -1):
+        s = lignes[j].strip()
+        if s.startswith("#") or (s.startswith("**") and s.rstrip(" :").endswith("**")) or s.endswith(":"):
+            return s
+    return ""
+
+
+def _designation_au_dessus(lignes: list[str], k: int, avant: str) -> set[str]:
+    """La désignation la plus proche au-dessus d'une proposition : les propositions précédentes de sa ligne, sinon la
+    dernière ligne de son bloc qui désigne une formation (au plus 8 lignes, lignes vides sautées, arrêt sur un
+    intertitre qui n'en désigne aucune)."""
+    if _designes(avant):
+        return _designes(avant)
+    for j in range(k - 1, max(-1, k - 9), -1):
+        s = lignes[j].strip()
+        if not s:
+            continue
+        d = _designes(s)
+        if d:
+            return d
+        if s.startswith("#"):
+            return set()
+    return set()
+
+
+def valeurs_hors_phrase(texte: str, valeurs: list[dict] | None = None, ids_rendus=None,
+                        par_id: dict | None = None) -> list[dict]:
+    """Jetons de valeur dont la formation n'est pas celle que le texte désigne à cet endroit. Accepté : la proposition
+    (phrase, ou partie entre deux « ; ») désigne sa formation et elle seule ; ou elle n'en désigne aucune et la
+    désignation la plus proche au-dessus (propositions précédentes de la ligne, ligne ou intertitre du bloc) est sa
+    formation et elle seule (« **BUT de Lens** [[psup:7520]] » puis « - [[psup:7520#Places]] »). Refusé : la valeur
+    d'Aix dans une phrase qui désigne Saint-Charles, ou après elle (« Elle accepte [[psup:39213#Taux d'accès]] »).
+    Éclaireur du 28/10 : la règle limitée à la proposition refusait 25 des 37 relevés des 1ers brouillons, des puces
+    sous l'intertitre de leur formation."""
     if _sabotage() == "valeur_hors_phrase_acceptee":
         return []
     out = []
-    for ligne in (texte or "").split("\n"):
+    lignes = (texte or "").split("\n")
+    for k, ligne in enumerate(lignes):
+        debut = 0
         for prop in _PROPOSITION.split(ligne):
+            pos = ligne.find(prop, debut)
+            avant, debut = ligne[:max(pos, 0)], max(pos, 0) + len(prop)
             vals = list(VALEUR.finditer(prop))
             if not vals:
                 continue
-            noms = set(MARQUEUR_SIMPLE_ID.findall(prop)) | {m.group(1) for m in JETON.finditer(prop)}
+            noms = _designes(prop)
             tous = noms | {m.group(1) for m in vals}
             hors = VALEUR.sub(" ", JETON.sub(" ", prop))
             for m in vals:
                 motif = None
-                if m.group(1) not in noms:
-                    motif = "formation non désignée dans la phrase"
-                elif len(tous) > 1:
-                    motif = "plusieurs formations désignées dans la phrase"
-                elif valeurs is not None:
+                if noms:
+                    if m.group(1) not in noms:
+                        motif = "formation non désignée dans la phrase"
+                    elif len(tous) > 1:
+                        motif = "plusieurs formations désignées dans la phrase"
+                else:
+                    dessus = _designation_au_dessus(lignes, k, avant)
+                    if dessus != {m.group(1)} or len({x.group(1) for x in vals}) > 1:
+                        motif = ("formation non désignée dans la phrase ni au-dessus" if m.group(1) not in dessus
+                                 else "plusieurs formations désignées au-dessus")
+                        # Nommée en clair (éclaireur du 28/10 : les 15 refus restants après la règle de bloc étaient
+                        # des paires justes, « à Bréquigny [[psup:17725#...]] », « **Efrei (privé)** » puis « Son
+                        # entrée principale [[psup:30824#...]] ») : acceptée si le texte local nomme la formation du
+                        # jeton et aucune autre formation rendue, mots partagés exclus.
+                        if motif and par_id is not None and m.group(1) in par_id and \
+                                _sabotage() != "nom_en_clair_ignore":
+                            siens = noms_en_clair(par_id[m.group(1)])
+                            tete = _intertitre(lignes, k)
+
+                            def lecture(texte_local: str) -> tuple[set, set]:
+                                t = " " + re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]", " ", norme(
+                                    VALEUR.sub(" ", JETON.sub(" ", texte_local))).replace("-", " "))) + " "
+                                return _nomme(siens, t), {x for i in (ids_rendus or []) if i != m.group(1)
+                                                         and i in par_id for x in _nomme(noms_en_clair(par_id[i])
+                                                                                         - siens, t)}
+                            # La proposition d'abord (« ; [[...]] au lycée Basch ; ») ; ce qui la précède sur sa ligne
+                            # seulement si elle ne nomme rien.
+                            a_soi, a_autres = lecture(prop)
+                            if not a_soi and not a_autres:
+                                a_soi, a_autres = lecture(f"{avant} {prop}")
+                            t_soi, t_autres = lecture(tete)
+                            if (a_soi or t_soi) and not a_autres and not (t_autres and not a_soi):
+                                motif = None
+                if motif is None and valeurs is not None:
                     v, _, _ = resoudre(m.group(1), analyser(m.group(2))[0], valeurs)
                     ecrites = set(_ANNEE_ECRITE.findall(hors))
                     if v and _annee(v["cle"]) and ecrites and _annee(v["cle"]) not in ecrites:
@@ -573,7 +680,7 @@ def controler(texte: str, valeurs: list[dict], eleve, ids_rendus, par_id: dict) 
     valides, invalides = jetons(texte, valeurs, ids_rendus)
     return {"chiffres_libres": libres(texte, valeurs, eleve), "jetons_invalides": invalides,
             "lieux_concurrents": lieux_concurrents(texte, ids_rendus, par_id),
-            "valeurs_hors_phrase": valeurs_hors_phrase(texte, valeurs), "jetons": len(valides)}
+            "valeurs_hors_phrase": valeurs_hors_phrase(texte, valeurs, ids_rendus, par_id), "jetons": len(valides)}
 
 
 def message(v: dict) -> str:

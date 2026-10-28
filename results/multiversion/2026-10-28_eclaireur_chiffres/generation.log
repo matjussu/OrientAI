@@ -1,0 +1,12 @@
+avant vertical : C: 19 Go, mémoire disponible 3790 Mo
+Skipped 2 service variables that can execute code in a local process: ENV, PYTHONPATH
+[v2r9 x vertical] 15 conversations à jouer (0 déjà faites)
+  ok  V-INF-02.0 46.42s 1764c fiches=9 0.1370$
+  ok  V-INF-02.1 42.58s 2011c fiches=2 0.1335$
+  ok  V-INF-03.0 112.05s 3432c fiches=9 0.2261$
+  ok  V-INF-05.0 76.03s 3416c fiches=21 0.1995$
+  ok  V-INF-05.1 120.76s 2297c fiches=3 0.1331$
+avant lot_v2 : C: 18 Go, mémoire disponible 3732 Mo
+Skipped 2 service variables that can execute code in a local process: ENV, PYTHONPATH
+[v2r9 x lot_v2] 1 conversations à jouer (0 déjà faites)
+fini

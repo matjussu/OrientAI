@@ -1,0 +1,116 @@
+{
+ "total": {
+  "avant_chiffres_libres": 3,
+  "apres_chiffres_libres": 3,
+  "avant_jetons_invalides": 5,
+  "apres_jetons_invalides": 2,
+  "avant_lieux_concurrents": 0,
+  "apres_lieux_concurrents": 0,
+  "avant_valeurs_hors_phrase": 25,
+  "apres_valeurs_hors_phrase": 2,
+  "tours": 5,
+  "reecrits_avant": 5,
+  "reecrits_apres": 4
+ },
+ "tours": [
+  {
+   "tour": "V-INF-02.0",
+   "avant": {
+    "chiffres_libres": 2,
+    "jetons_invalides": 0,
+    "lieux_concurrents": 0,
+    "valeurs_hors_phrase": 5
+   },
+   "apres": {
+    "chiffres_libres": 2,
+    "jetons_invalides": 0,
+    "lieux_concurrents": 0,
+    "valeurs_hors_phrase": 0
+   },
+   "restes": {
+    "chiffres_libres": [
+     "- 78 places pour [[psup:7520]] candidats : c'est demandé, mais la moitié des candidats ont reçu une proposition ([[psup:7520]]).",
+     "- 78 places pour [[psup:7520]] candidats : c'est demandé, mais la moitié des candidats ont reçu une proposition ([[psup:7520]])."
+    ]
+   }
+  },
+  {
+   "tour": "V-INF-02.1",
+   "avant": {
+    "chiffres_libres": 1,
+    "jetons_invalides": 0,
+    "lieux_concurrents": 0,
+    "valeurs_hors_phrase": 4
+   },
+   "apres": {
+    "chiffres_libres": 1,
+    "jetons_invalides": 0,
+    "lieux_concurrents": 0,
+    "valeurs_hors_phrase": 0
+   },
+   "restes": {
+    "chiffres_libres": [
+     "- Le point réel à connaître : cette licence recrute presque uniquement des bacs généraux, qui arrivent avec les enseignements de spécialité qui correspondent à la formation. C'est ça que traduisent les 2 %, pas une interdiction."
+    ]
+   }
+  },
+  {
+   "tour": "V-INF-03.0",
+   "avant": {
+    "chiffres_libres": 0,
+    "jetons_invalides": 3,
+    "lieux_concurrents": 0,
+    "valeurs_hors_phrase": 8
+   },
+   "apres": {
+    "chiffres_libres": 0,
+    "jetons_invalides": 0,
+    "lieux_concurrents": 0,
+    "valeurs_hors_phrase": 0
+   },
+   "restes": {}
+  },
+  {
+   "tour": "V-INF-05.0",
+   "avant": {
+    "chiffres_libres": 0,
+    "jetons_invalides": 0,
+    "lieux_concurrents": 0,
+    "valeurs_hors_phrase": 6
+   },
+   "apres": {
+    "chiffres_libres": 0,
+    "jetons_invalides": 0,
+    "lieux_concurrents": 0,
+    "valeurs_hors_phrase": 2
+   },
+   "restes": {
+    "valeurs_hors_phrase": [
+     "- Son entrée principale a fait une proposition à [[psup:30824#Taux d'accès]] des candidats, avec [[psup:30824#Part sans mention]] d'admis sans mention : c'est elle qui colle le plus à ta réputation de « prend tout le monde », pas l'EPITA.",
+     "- Son entrée principale a fait une proposition à [[psup:30824#Taux d'accès]] des candidats, avec [[psup:30824#Part sans mention]] d'admis sans mention : c'est elle qui colle le plus à ta réputation de « prend tout le monde », pas l'EPITA."
+    ]
+   }
+  },
+  {
+   "tour": "V-INF-05.1",
+   "avant": {
+    "chiffres_libres": 0,
+    "jetons_invalides": 2,
+    "lieux_concurrents": 0,
+    "valeurs_hors_phrase": 2
+   },
+   "apres": {
+    "chiffres_libres": 0,
+    "jetons_invalides": 2,
+    "lieux_concurrents": 0,
+    "valeurs_hors_phrase": 0
+   },
+   "restes": {
+    "jetons_invalides": [
+     "[[psup:48341#Texte publié par la source]]",
+     "[[psup:30824#Texte publié par la source]]"
+    ]
+   }
+  }
+ ]
+}
