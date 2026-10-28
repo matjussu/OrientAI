@@ -161,3 +161,8 @@ pendant la génération (seuil de Jarvis, 13687 ; arrêt en dessous).
    limite.
 Éclaireur : `results/demo/2026-10-28-p1-eclaireur/RAPPORT.md` (40 tours, 2,811682 USD). Index : 0,008439 USD. Plafonds de
 la recette : 4,00 + 1,20 + 6,50 + 1,00 USD, total général sous 20,20.
+
+11. **Avenant K4 du banc éco (Jarvis, 28/10, après le premier appel, avant la lecture K de l'éco)** : K4 lu « le droit
+    n'est PAS dit non couvert (K-P1a) ; une double licence n'est pas présentée comme une licence de droit simple ». Le
+    texte du lot 1 exigeait « le droit est dit non couvert », faux depuis P1 (droit couvert) : défaut de cette règle,
+    signalé par Claudette 2 et accordé par Jarvis. Le reste des K éco est inchangé.
