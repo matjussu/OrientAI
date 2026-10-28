@@ -16,6 +16,28 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 27/10/2026, vers 18h57 Paris : filets B172 et B174 EN PROD (ordre 2026-10-27-1515), tous témoins verts
+
+**Suite : rien d'ouvert sur ce lot ; B175 à B179 au BACKLOG. Retour arrière si besoin : revert de `fd84ccac`
+(`docs/prod/PROCEDURE-prod-filets.md`, section 5), aucune variable.**
+
+- B174 (garde de rendu, `src/api/garde_rendu.py`) : un texte avec `<think>`/`</think>` ou plus d'un en-tête « Sources : »
+  est remplacé par le secours du code ; phrase décidée par Matteo (13669) : « Désolée, je n'ai pas réussi à finaliser
+  ma réponse. Tu peux reposer ta question ? ». Mesure : `docs/fiabilite/b174/MESURE.md` (arrête les 3 cas du banc v2q
+  et G5-09 de la v2f, rien d'autre).
+- B172 (`src/api/flux_scaleway.py`) : appel à Scaleway en flux ; aucun octet pendant 15 s bascule chez Mistral, un flux
+  qui écrit reste sous P1 (amendement `docs/fiabilite/b172/CONTRAT-P1-amendement.md`). Mesure :
+  `docs/fiabilite/b172/MESURE.md`. Sondes : 0,075 USD (au-dessus du plafond de 0,05 de Jarvis, faute de `max_tokens`)
+  puis 0,023 USD (sonde appariée).
+- Fusions : #292 `c80d8cb4` (Railway SKIPPED), #294 `fd84ccac` (Railway `90768cda` SUCCESS). `src_v2_sha` inchangé
+  (1fdc4860dbb1, v2p). Témoins : `results/demo/2026-10-28-filets-prod-temoins/RAPPORT.md` (/health, canary, 3 tours
+  réels 0,22 USD, lignes de journal avec premier octet par appel).
+- Latence des témoins 2 à 3 fois celle du 26/10 : Scaleway lent ce soir-là, pas le flux (sonde appariée : avec flux 42
+  à 58 jetons/s, sans flux 37 à 41).
+- Pièges : une suite pytest complète lancée sans demander le tour (8,8 Go de basetemp, RAM saturée pendant une
+  construction de Claudette 1) ; dans le journal Railway brut, les guillemets du JSON sont échappés (filtrer après
+  décodage du message).
+
 ## 27/10/2026, ~15h45 Paris : CHECKPOINT avant /clear, chantier vitesse 2 CLOS (v2q non retenue), rien en prod
 
 **Suite (ordre 2026-10-27-1515, après le clear) : B174 (garde de rendu : jamais « </think> » ni un bloc « Sources »

@@ -5,8 +5,14 @@ FastAPI sur Railway, modèles Mistral (point d'accès UE) ; le cerveau (GLM 5.3)
 20/10, Mistral en secours. Le front est un autre dépôt (`~/projets/OrientAI_Platform`,
 Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'ancien fichier décrivait l'état d'avril.
 
-## 1. Statut (26/10/2026, 22h41)
+## 1. Statut (27/10/2026, 18h57)
 
+- **Filets B172 et B174 en prod depuis le 27/10 vers 18h57 Paris** (SUCCESS constaté à 18h57:40) (`docs/prod/PROCEDURE-prod-filets.md`, ordre
+  2026-10-27-1515, go de Matteo 13669 ; merge de #294 `fd84ccac`, déploiement Railway `90768cda`, `src_v2_sha`
+  inchangé 1fdc4860dbb1) : garde de rendu (`src/api/garde_rendu.py`, jamais `</think>` ni un bloc « Sources » du
+  modèle) et appel à Scaleway en flux (`src/api/flux_scaleway.py`, aucun octet pendant 15 s : bascule chez Mistral).
+  Témoins : `results/demo/2026-10-28-filets-prod-temoins/RAPPORT.md`. Retour arrière : revert de `fd84ccac`, rien
+  d'autre.
 - **Prod : v2p depuis le 26/10 à 22h41 Paris** (`docs/prod/PROCEDURE-prod-v2p.md`, ordre 2026-10-26-2215, décision de
   Matteo 13581, go 13584 ; merge de #282 `f4d8b68f`, déploiement Railway `f36e44c1`, `src_v2_sha 1fdc4860dbb1`, prompt
   v8 `6cc3df7891b4`, base NEUVE `2389eda134b9` / `1fe4c7040102` dans `data/embeddings/base_c_20261026_v2p/`, corpus
