@@ -101,7 +101,9 @@ SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine",
              # Train P1 (ordre 2026-10-27-1915, B180) : l'ouverture ne compare plus les domaines de la base à DomaineCle.
              "domaines_figes",
              # B195 : la requête par fiche sur rangement_lu d'avant la table lue à l'ouverture (mesure avant/après).
-             "rangements_par_requete")
+             "rangements_par_requete",
+             # Train P2 (B247) : la note « on n'entre pas en pharmacie après le bac » malgré un filtre de types sans PASS ni LAS.
+             "note_sante_sur_types")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -127,6 +129,18 @@ TypeFormationEco = Literal["pass", "las", "licence", "but", "bts", "cpge", "cupg
                            "ecole_ingenieur", "titre_pro", "cs", "dcg"]
 DESCRIPTION_TYPES_ECO = ("« licence » inclut les LAS ; « cs » : certificats de spécialisation (CS) ; « dcg » : diplôme de "
                          "comptabilité et de gestion (DCG)")
+# Train P2 (v2s, ordre 2026-10-28-0840, B221) : les types stockés du lot L4 (table des types, T15 à T24), filtrables en
+# v2s seulement ; les versions antérieures gardent leur énumération et leur catalogue à l'octet. Mesure du 28/10 sur la
+# base L4 (canonique 92be44487f57) : 21 types stockés, dont ces 8 (bpjeps 147, dejeps 3, deust 102, dn_made 329, dna 57,
+# ecole_art 36, efts 450, iep 46). « fcil » et « dsp » (T23, T25) n'y portent aucune fiche : hors de l'énumération, un
+# type filtrable sans fiche rendrait 0 ; verifier_types refusera la base qui en portera.
+TYPES_P2 = ("efts", "deust", "dn_made", "dna", "ecole_art", "bpjeps", "dejeps", "iep")
+TypeFormationL4 = Literal[(*get_args(TypeFormationEco), *TYPES_P2)]
+DESCRIPTION_TYPES_L4 = (DESCRIPTION_TYPES_ECO + " ; « efts » : diplômes d'État du travail social (éducateur spécialisé, "
+                        "assistant de service social, éducateur de jeunes enfants...) ; « deust » : DEUST ; « dn_made » : "
+                        "DN MADE (métiers d'art et design) ; « dna » : diplôme national d'art ; « ecole_art » : autres "
+                        "formations des écoles supérieures d'art ; « bpjeps », « dejeps » : brevet et diplôme d'État de la "
+                        "jeunesse, de l'éducation populaire et du sport ; « iep » : instituts d'études politiques (Sciences Po)")
 # Lot B (docs/forme/CONTRAT-forme-lotB.md, section 4.2) : libellés fixes, jamais un code brut à l'écran. Table fixe et
 # non lue dans la base : le libellé le plus fréquent de `diplome_sante` est « DTS Imagerie médicale et radiologie
 # thérapeutique » (36 sur 185, mesuré le 01/10), qui nommerait mal toute la catégorie (amendement v1.1 du contrat).
@@ -134,7 +148,10 @@ DESCRIPTION_TYPES_ECO = ("« licence » inclut les LAS ; « cs » : certificats 
 TYPES_PHRASE = {"pass": "PASS", "las": "LAS", "licence": "licences", "but": "BUT", "bts": "BTS",
                 "cpge": "prépas (CPGE)", "cupge": "prépas universitaires", "ifsi": "IFSI",
                 "diplome_sante": "diplômes paramédicaux", "ecole_ingenieur": "écoles d'ingénieurs",
-                "titre_pro": "titres professionnels", "cs": "certificats de spécialisation", "dcg": "DCG"}
+                "titre_pro": "titres professionnels", "cs": "certificats de spécialisation", "dcg": "DCG",
+                "efts": "diplômes du travail social", "deust": "DEUST", "dn_made": "DN MADE",
+                "dna": "diplômes nationaux d'art (DNA)", "ecole_art": "écoles supérieures d'art", "bpjeps": "BPJEPS",
+                "dejeps": "DEJEPS", "iep": "IEP (Sciences Po)"}
 # B29, lot ménage (go de Matteo 11950) : types de la base que le filtre `types` n'admet pas, chacun avec sa raison. Les
 # énumérations restent déclarées (le catalogue du modèle ne bouge pas à l'octet) ; c'est l'ouverture qui vérifie
 # qu'elles suivent la base (verifier_types). Mesure du 09/10 sur 943d7a1d9d2d : 13 types stockés = 11 filtrables + ces 2.
@@ -143,17 +160,19 @@ EXCLUS_DU_FILTRE = {"master": "servi par chercher_masters",
                     "dcg": "type calculé du lot 1 éco-gestion, filtrable en v2n seulement (TypeFormationEco)"}
 
 
-def verifier_types(types_base) -> None:
+def verifier_types(types_base, l4: bool = False) -> None:
     """Refuse l'ouverture si un type de la base n'est ni filtrable ni exclu nommément, ou si un type filtrable n'a pas
     de libellé. Mesure du 08/10 (MESURE-b24-b29) : les listes tapées supposaient un ensemble de types que rien ne
-    gardait, et `lister_valeurs` annonçait déjà deux types que le filtre refuse. Levier `types_figes`."""
+    gardait, et `lister_valeurs` annonçait déjà deux types que le filtre refuse. Levier `types_figes`. `l4` (v2s, B221) :
+    les types du lot L4 sont filtrables."""
     if sabotage() == "types_figes":
         return
-    sans_filtre = sorted(set(types_base) - set(get_args(TypeFormationCs)) - set(EXCLUS_DU_FILTRE))
+    filtrables = set(get_args(TypeFormationL4 if l4 else TypeFormationCs))
+    sans_filtre = sorted(set(types_base) - filtrables - set(EXCLUS_DU_FILTRE))
     if sans_filtre:
         raise ValueError(f"types de la base ni filtrables ni exclus nommément ({sans_filtre}) : les ajouter à "
                          "TypeFormation avec leur libellé dans TYPES_PHRASE, ou à EXCLUS_DU_FILTRE avec leur raison")
-    sans_libelle = sorted(set(get_args(TypeFormationCs)) - set(TYPES_PHRASE))
+    sans_libelle = sorted(filtrables - set(TYPES_PHRASE))
     if sans_libelle:
         raise ValueError(f"types filtrables sans libellé ({sans_libelle}) : ajouter leur libellé à TYPES_PHRASE")
 # B26, M3 : mots d'une filière de CS qui n'ont pas à figurer dans le texte cherché pour qu'elle soit nommée (mesure du
@@ -433,6 +452,31 @@ class ChercherMastersEco(ChercherMastersFil):
 SCHEMAS_ECO: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormationsEco,
                                            "trouver_formation": TrouverFormationEco, "lister_valeurs": ListerValeursEco,
                                            "chercher_masters": ChercherMastersEco}
+
+
+# Train P2 (v2s, B221) : les types du lot L4 dans les trois outils qui filtrent par type. Mêmes titres que les schémas
+# qu'ils remplacent.
+class ChercherFormationsL4(ChercherFormationsEco):
+    __doc__ = ChercherFormationsEco.__doc__
+    model_config = {**ChercherFormationsEco.model_config, "title": "ChercherFormationsFil"}
+    types: list[TypeFormationL4] | None = Field(None, description=DESCRIPTION_TYPES_L4)
+
+
+class TrouverFormationL4(TrouverFormationEco):
+    __doc__ = TrouverFormationEco.__doc__
+    model_config = {**TrouverFormationEco.model_config, "title": "TrouverFormation"}
+    types: list[TypeFormationL4] | None = Field(None, max_length=len(get_args(TypeFormationL4)),
+                                                description=DESCRIPTION_TYPES_L4)
+
+
+class ListerValeursL4(ListerValeursEco):
+    __doc__ = ListerValeursEco.__doc__
+    model_config = {**ListerValeursEco.model_config, "title": "ListerValeurs"}
+    types: list[TypeFormationL4] | None = Field(None, description=DESCRIPTION_TYPES_L4)
+
+
+SCHEMAS_L4: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormationsL4,
+                                          "trouver_formation": TrouverFormationL4, "lister_valeurs": ListerValeursL4}
 # Lot prépas (D2, Matteo 11993) : `suites` s'étend aux prépas en v2i seulement, les autres versions gardent leur schéma.
 SCHEMAS_CS: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormationsCs,
                                           "trouver_formation": TrouverFormationCs, "lister_valeurs": ListerValeursCs,
@@ -499,7 +543,7 @@ def compacter(cat: list[dict]) -> list[dict]:
 
 def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool = False,
               metiers: bool = False, metiers_v06: bool = False, lot_v2: bool = False, eco: bool = False,
-              compact: bool = False) -> list[dict]:
+              compact: bool = False, l4: bool = False) -> list[dict]:
     """Description envoyée au modèle, tirée des schémas Pydantic. `conversation` (étape 5) remplace le schéma de
     `mettre_a_jour_profil` à sa place ; sans lui, le catalogue est celui de l'étape 6 à l'octet près (section 13.5).
     `fil` (v2g) remplace les deux recherches à leur place et ajoute `suites` à la fin ; sans lui, le catalogue est
@@ -518,6 +562,8 @@ def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool 
         schemas.update(SCHEMAS_LOT_V2)
     if eco and metiers_v06:         # v2n (lot 1 éco-gestion) : type « dcg », masters sans « informatique et maths »
         schemas.update(SCHEMAS_ECO)
+        if l4:                      # v2s (train P2, B221) : types du lot L4, chaque outil à sa place
+            schemas.update(SCHEMAS_L4)
     cat = [{"type": "function", "function": {"name": nom, "description": (m.__doc__ or "").strip(),
                                              "parameters": m.model_json_schema()}}
            for nom, m in schemas.items()]
@@ -650,7 +696,7 @@ class Outils:
     """Une connexion SQLite par fil (sqlite3 ne partage pas une connexion entre fils)."""
 
     def __init__(self, chemin_base: Path | str = bc.BASE_DEFAUT, recherche: str = "mixte", conversation: bool = False,
-                 fil: bool = False):
+                 fil: bool = False, l4: bool = True):
         self.chemin = Path(chemin_base)
         self.recherche = recherche          # chercher_connaissance : « mixte » (6 ter.5) ou « lexicale »
         self.conversation = conversation    # étape 5 : schéma MettreAJourProfilE5 et mise à jour partielle
@@ -662,7 +708,11 @@ class Outils:
         self.index = self._indexer(b)
         self.par_id = {f["id"]: f for f in self.index}
         self.filieres_admises = [x for x, _ in bc.lister_valeurs(b, "filiere")]
-        verifier_types(bc.types_admis(b))
+        # v2s (train P2, B221) : types du lot L4 filtrables. Vrai par défaut : ce code ne sert que la v2s, et une base L4
+        # n'ouvre pas sans eux ; le serveur passe `avec_l4()`. `catalogue` garde l4=False par défaut (catalogues antérieurs
+        # à l'octet).
+        self.l4 = l4
+        verifier_types(bc.types_admis(b), l4=l4)
         self.fil = False
         self.metiers_actif = False
         self.metiers_v06 = False
@@ -812,7 +862,7 @@ class Outils:
         if getattr(self, "lot_v2", False):
             connus = {**connus, **SCHEMAS_LOT_V2}
         if self.perimetre is not None and self.metiers_v06:
-            connus = {**connus, **SCHEMAS_ECO}
+            connus = {**connus, **SCHEMAS_ECO, **(SCHEMAS_L4 if self.l4 else {})}
         if nom not in connus:
             proches = difflib.get_close_matches(nom, list(connus), n=3, cutoff=0.4)
             return Resultat(texte=f"erreur : outil {nom!r} inconnu ; outils proches : {proches}", erreur="outil_inconnu")
@@ -1074,7 +1124,10 @@ class Outils:
         if sante and not voie_sante(p.intitule_contient):
             # Une filière seule (« médecine », « sage-femme ») : la recherche d'avant, plus la phrase qui oriente vers
             # PASS et LAS (rendre les 800 fiches serait trop large ; mesure du 10/10 sur le test C1 du lot ménage).
-            sante, note_filiere = None, sante[2] + " Pour les voir : types [\"pass\", \"las\"]."
+            # Train P2 (B247) : pas quand le filtre de types écarte PASS et LAS. Test d'accès P2 du 28/10 : « pharmacie »
+            # avec types ["deust"] (DEUST préparateur en pharmacie) recevait « on n'entre pas directement en pharmacie ».
+            garder = not (p.types and not set(p.types) & {"pass", "las"}) or sabotage() == "note_sante_sur_types"
+            sante, note_filiere = None, (sante[2] + " Pour les voir : types [\"pass\", \"las\"]." if garder else None)
         if sante and not p.types:
             p = p.model_copy(update={"types": sante[0]})
         elif sante and not set(p.types) & {"pass", "las"}:
@@ -1443,7 +1496,8 @@ class Outils:
         if p.champ == "type" and sabotage() != "types_figes":
             # B29 : seulement les valeurs que le filtre `types` de cette version admet (« autre » et « master » étaient
             # annoncés et refusés ; MESURE-b24-b29 du 08/10).
-            admis = set(get_args(TypeFormationEco if self.perimetre is not None and self.metiers_v06 else
+            admis = set(get_args(TypeFormationL4 if self.l4 and self.perimetre is not None and self.metiers_v06 else
+                                 TypeFormationEco if self.perimetre is not None and self.metiers_v06 else
                                  TypeFormationCs if self.metiers_v06 else TypeFormation))
             v = [x for x in v if x[0] in admis]
         if p.champ == "type" and self.metiers_v06 and (not p.types or "cs" in p.types):

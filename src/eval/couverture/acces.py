@@ -13,7 +13,10 @@ Un lot écrit une SPÉCIFICATION (JSON) au lieu d'un script :
 - `hors_perimetre` : préfixes de type pour lesquels une recherche doit porter la note de domaine non couvert ;
 - `types_neufs` (lot L4) : la base porte des types que `src/v2` ne connaît pas encore (ni filtrables ni exclus) et
   refuserait d'ouvrir (`outils.verifier_types`) ; `true` pose le levier existant `ORIENTIA_SABOTAGE_V2=types_figes` pour
-  ce jeu seulement, et l'écrit dans la sortie. Un cas ne filtre jamais par un type neuf (le schéma le refuserait).
+  ce jeu seulement, et l'écrit dans la sortie. Un cas ne filtre jamais par un type neuf (le schéma le refuserait) ;
+- `l4` (train P2, v2s) : les outils sont construits avec les types du lot L4 filtrables (`Outils(l4=True)`), sans levier ;
+  vrai par défaut (la version servie), faux par défaut avec `types_neufs` (le jeu du lot L4 rejoué tel quel) ; écrit dans
+  la sortie.
 
 Verdicts (écrits avant de lire les sorties, ceux du test éco) :
 - recherche ou fiche (un type visé) : VERT si au moins une fiche du type visé est rendue, ROUGE sinon ou sur erreur ;
@@ -86,12 +89,12 @@ def preparer(spec: dict, con: sqlite3.Connection) -> tuple[dict, dict, list[dict
     return cat, tem, jouer, non_joues
 
 
-def outils_servis(base: str, perimetre: bool = True):
+def outils_servis(base: str, perimetre: bool = True, l4: bool = True):
     """Activation des outils de la version servie (conversation, fil, métiers v0.6, lot v2, périmètre si le code l'a).
     `perimetre=False` (clé `"perimetre": false` de la spécification) : sans la phrase de périmètre, pour une base que le
     code servi refuse d'ouvrir tant que src/v2 ne connaît pas ses domaines (lot L1, B180) ; écrit dans la sortie."""
     from src.v2.outils import Outils
-    o = Outils(chemin_base=base, conversation=True, fil=True)
+    o = Outils(chemin_base=base, conversation=True, fil=True, l4=l4)
     o.activer_metiers(v06=True)
     o.activer_lot_v2()
     if perimetre and hasattr(o, "activer_perimetre"):
@@ -107,7 +110,9 @@ def jouer(spec_chemin: str, base: str, sortie: str) -> int:
     cat, tem, cas, non_joues = preparer(spec, con)
     if spec.get("types_neufs"):
         os.environ["ORIENTIA_SABOTAGE_V2"] = "types_figes"
-    o = outils_servis(base, spec.get("perimetre", True))
+    if spec.get("types_neufs") and spec.get("l4"):
+        raise ValueError("types_neufs et l4 s'excluent : le levier masquerait ce que la v2s doit prouver")
+    o = outils_servis(base, spec.get("perimetre", True), bool(spec.get("l4", not spec.get("types_neufs"))))
     out = []
     for c in cas:
         try:
@@ -125,6 +130,7 @@ def jouer(spec_chemin: str, base: str, sortie: str) -> int:
     Path(sortie).write_text(json.dumps(
         {"lot": spec.get("lot"), "code": mod.__file__.replace(racine, "<racine>"), "base": base, "temoins": tem,
          "perimetre_active": spec.get("perimetre", True), "types_neufs": bool(spec.get("types_neufs")),
+         "l4": bool(spec.get("l4", not spec.get("types_neufs"))),
          "categories": {k: len(v) for k, v in cat.items()}, "cas": out,
          "non_joues": [{"type": c["type"], "formulation": c["formulation"], "outil": c["outil"]} for c in non_joues]},
         ensure_ascii=False, indent=1), encoding="utf-8")

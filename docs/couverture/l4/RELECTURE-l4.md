@@ -133,3 +133,13 @@ Réponse : ok / autre.
 - Insertion : aucune source ouverte par formation pour l'EFTS, le DN MADE, le DNA, les écoles d'art, les IEP, le BPJEPS ; apprentissage absent des jeux utilisés (CS, titres pro, DEUST, EFTS).
 - « Droit et maths » (13655) : aucune double licence Droit-Mathématiques dans Parcoursup 2025 (0 intitulé, mesure du 27/10) ; ce que les outils rendent est au test d'accès.
 - Insertion des doubles de L3 : 164 fiches gardent leur rattachement d'établissement proposé après la recopie de 13655, qui portait sur leur rangement. La règle de prudence (« la ligne de la source ne décrit peut-être qu'une des deux mentions ») ne se lève que lien par lien (`liens_releves.csv`). La relecture L3 (section 6) l'annonçait levée par la recopie : c'était imprécis. Question pour toi : valider ces rattachements, ou les garder cachés (B217).
+
+## Réponse de Matteo (13693, 28/10/2026, 07h17), relayée par Jarvis
+
+Recopiée le 28/10 (ordre 2026-10-28-0840), texte de Jarvis dans le session-resume du 28/10 :
+
+- **a) Droit-Maths** (section 7, troisième constat) : constat compris. La double demandée n'existe pas dans Parcoursup 2025 ; ce que l'outil rend sur cette demande reste B229.
+- **b) Insertion des 164 doubles de L3** (section 7, quatrième constat) : gardés cachés (B217) ; à débloquer en P2 lien par lien (`liens_releves.csv`), jamais en bloc.
+- **c) Règle du diplôme d'ingénieur unique** (section 5, 140 fiches, T-INGENIEUR-UNIQUE) : validée. Recopie dans la construction : statut `valide` et relecteur « Matteo (13693) » sur les liens de la règle `diplome_unique_ecole_ingenieur`, à la base de P2 (B224).
+
+Sections 1, 2, 3, 4, 6 et 6 bis : la réponse relayée ne les nomme pas. Question posée à Jarvis le 28/10 ; tant qu'elle n'a pas de réponse, leurs lignes restent proposées.

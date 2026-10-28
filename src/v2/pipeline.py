@@ -392,7 +392,8 @@ class Pipeline:
         # v2n : outils du lot éco ; v2o, lot vitesse : L2 (catalogue compacté) et L3 (plafond de sortie par appel, None :
         # aucun plafond envoyé).
         self.catalogue = catalogue(connaissance, conversation, fil, metiers, sources_par_lien, lot_v2=routeur_v2j,
-                                   eco=getattr(self.outils, "perimetre", None) is not None, compact=compact)
+                                   eco=getattr(self.outils, "perimetre", None) is not None, compact=compact,
+                                   l4=getattr(self.outils, "l4", False))
         self.plafond_sortie = plafond_sortie
         self.sommeil = sommeil
         self.prompt = prompt

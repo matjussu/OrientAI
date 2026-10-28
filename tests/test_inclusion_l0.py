@@ -77,20 +77,19 @@ def test_selection_comme_avant():
 def _src_v2() -> tuple[dict, set, set, set]:
     from src.base_c.outils import TYPES_CALCULES
     from src.collect.base_etape_c import charger_types
-    from src.v2.outils import EXCLUS_DU_FILTRE, TypeFormationEco
+    from src.v2.outils import EXCLUS_DU_FILTRE, TypeFormationL4
     perimetre = json.loads((RACINE / "src/v2/perimetre.json").read_text(encoding="utf-8"))["inclusion"]
     types_table = {r.type for r in charger_types()} | set(TYPES_CALCULES) | {"master"}
-    return perimetre, types_table, set(get_args(TypeFormationEco)), set(EXCLUS_DU_FILTRE) | {"master"}
+    return perimetre, types_table, set(get_args(TypeFormationL4)), set(EXCLUS_DU_FILTRE) | {"master"}
 
 
 def test_table_coherente_avec_src_v2():
     # Lot L3 : les CPGE littéraires (L10 à L12) posent lettres_com et sciences_humaines par une ligne de règle. Train P1
-    # (B180, B215) : leur ligne de perimetre.json est écrite. Lot L4 : restent les types neufs de la table des types
-    # (TYPES_L4), que src/v2 apprend avec la version P2 (B221). Exactement eux.
-    from src.collect.base_etape_c import TYPES_L4
+    # (B180, B215) : leur ligne de perimetre.json est écrite. Train P2 (v2s, B221) : les types du lot L4 sont filtrables,
+    # sauf « dsp » et « fcil », sans aucune fiche sur la base L4 (mesure du 28/10, tests/test_v2s_p2.py). Exactement eux.
     assert ecarts_avec_src_v2(Inclusion.charger(), *_src_v2()) == [
         f"type {t!r} : posé par la construction, ni filtrable ni exclu nommément dans src/v2/outils.py"
-        for t in sorted(TYPES_L4)]
+        for t in ("dsp", "fcil")]
 
 
 def test_coherence_src_v2_rougit_sur_un_domaine_ou_un_type_oublie(tmp_path):

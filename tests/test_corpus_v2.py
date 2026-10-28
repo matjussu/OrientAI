@@ -128,15 +128,15 @@ def test_levier_fiche_au_seuil(monkeypatch):
 
 
 @pytest.mark.skipif(not BASE.exists(), reason="base de l'étape C absente")
-def test_demarrage_v2r_refuse_une_fiche_au_compte_faux(monkeypatch):
+def test_demarrage_v2s_refuse_une_fiche_au_compte_faux(monkeypatch):
     """Matteo 12283, appliqué au démarrage : une fiche qui ne cite plus le compte de la base servie arrête la version
-    servie (v2r depuis l'ordre 2026-10-27-1915)."""
+    servie (v2r depuis l'ordre 2026-10-27-1915, v2s depuis l'ordre 2026-10-28-0840)."""
     from src.api import v2 as sv2
     for k in ("ORIENTIA_SABOTAGE_PROD", "ORIENTIA_SABOTAGE_V2", "ORIENTIA_SABOTAGE_ROUTEUR", "ORIENTIA_BASE_C_PATH"):
         monkeypatch.delenv(k, raising=False)
-    monkeypatch.setattr(sv2, "VERSION", "v2r")
-    if sv2._sha256_fichier(BASE) != sv2.ATTENDU_V2R["base_sha256"]:
-        pytest.skip("la base locale n'est pas la base de la v2r mesurée")
+    monkeypatch.setattr(sv2, "VERSION", "v2s")
+    if sv2._sha256_fichier(BASE) != sv2.ATTENDU_V2S["base_sha256"]:
+        pytest.skip("la base locale n'est pas la base de la v2s mesurée")
     sv2.verifier_empreintes(BASE)                                          # témoin : la vraie fiche passe
     monkeypatch.setattr(cn, "ecart_compte_fiche", lambda c, con: "la fiche cite 3408 formations, la base en range 3345")
     with pytest.raises(sv2.V2Indisponible, match="Comment je fonctionne"):
