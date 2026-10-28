@@ -86,7 +86,11 @@ def test_table_relue_11824_et_decisions_11821():
     # B16 : lignes cs à part ; lot 1 éco-gestion : ses 14 lignes (BUT éco, DCG), relues en 13393, à part aussi.
     eco = [x for x in _lire("correspondance_for_lot4.csv") if x["message"] == "13393"]
     assert len(eco) == 14 and {(x["statut"], x["relu_par"]) for x in eco} == {("valide", "Matteo")}
-    autres = [x for x in _lire("correspondance_for_lot4.csv") if x["niveau"] != "cs" and x["message"] != "13393"]
+    # Train P2 (B225) : 71 lignes des formations spécifiques du lot L4, proposées le 28/10 (b225_ecrire_table.py).
+    p2 = [x for x in _lire("correspondance_for_lot4.csv") if x["note"].startswith("B225")]
+    assert len(p2) == 71 and {x["statut"] for x in p2} == {"propose"}
+    autres = [x for x in _lire("correspondance_for_lot4.csv") if x["niveau"] != "cs" and x["message"] != "13393"
+              and not x["note"].startswith("B225")]
     table = [x for x in autres if x["message"] == "11824"]
     assert len(table) == 15 and {(x["statut"], x["relu_par"], x["message"]) for x in table} == {("valide", "Matteo", "11824")}
     # Lot L1 (27/10) : les BTS entrés par groupe NSF, validés par la relecture groupée de Matteo (13645) ; lot L3 : 18
