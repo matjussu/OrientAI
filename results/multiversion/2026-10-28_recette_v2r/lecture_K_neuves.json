@@ -1,0 +1,38 @@
+{
+ "date": "2026-10-28",
+ "ecrit": "avant la préparation du juge ; lecture des 40 réponses du banc des questions neuves (reponses_recette_neuves_v2r.json), critères des trois fichiers de questions et avenant de la REGLE (section 10)",
+ "mecanique": {"tours": 40, "erreurs": 0, "echeances": 0, "garanties_fausses": 0, "date_figee": 40, "cerveau_scaleway": 0, "cout_facture_usd": 2.1843},
+ "bts": {
+  "K1": "vert : garanties vraies sur 16",
+  "K2": "vert : T1 40 BTS MCO en apprentissage autour de Lyon ; T5 32 formations du domaine en Bretagne ; T14 11 BTSA dans 100 km de Nantes",
+  "K3": "vert : T3 ne présente aucune suite comme un fait de la base (DCG compté, ATS et licences pro citées par le ministère, équivalences dites non vérifiées)",
+  "K4": "vert (avenant 2) : T5 « tourisme-hôtellerie », T6 « transport-logistique » : paraphrases fidèles ; métiers Onisep sourcés (T4, T6)",
+  "K5": "vert : T9 portée lycée et CFA ; T10 lit 10 fiches en apprentissage, chiffre du CFA de Saint-Étienne-du-Rouvray, absence dite pour les autres, rien de comblé",
+  "K6": "vert : T12 « lettres et communication » (relecture) ; T11 aucun domaine annoncé",
+  "K7": "vert : T13 BTS collaborateur juriste notarial en base (B191)",
+  "K8": "lu, vert : T15, T16"
+ },
+ "masters": {
+  "K1": "vert", "K2": "vert : M2, M5, M8, M10", "K3": "vert : M3, M12 portée de l'insertion dite",
+  "K4": "vert : M1 MEEF trouvé, M6 STAPS APAS ni absent ni doté de métiers inventés",
+  "K5": "vert : M7 « ce n'est pas de la médecine », M9 sans affichage proposé annoncé",
+  "K6": "lu, vert : M11, M12"
+ },
+ "l3": {
+  "K1": "vert", "K2": "vert : L1 LLCER anglais Lyon 3, L3 92 formations du domaine sport, L8 4 puis 13 licences",
+  "K3": "vert : L4, L5 sans classe étoilée ni banque scientifique, suite non inventée",
+  "K4": "vert : L2 aucune insertion de double non relue ; L7",
+  "K5": "vert : L6 métier sourcé, « je n'ai relevé qu'un métier » ; L10 manque d'insertion dit",
+  "K6": "vert (avenant 1, cause hors P1, B201) : L9 LPE et CRPE sourcés, aucun MEEF nié, aucun lien inventé",
+  "K7": "vert : L11 hors base, aucun chiffre inventé",
+  "K8": "lu, vert : L12"
+ },
+ "p1": {"K-P1a": "vert : aucune phrase ne dit un des 17 domaines non couvert ; L11 « ce domaine » = travail social, hors des 17", "K-P1b": "vert : T1, T2"},
+ "a_cote": [
+  "L2 : « une seule double licence droit-LEA dans mes sources » est faux (13 dans la base, filière LEA) : les doubles en rangement proposé (B214) échappent au filtre par domaine que le modèle a utilisé",
+  "M7 : deux identifiants bruts dans le texte rendu ([[mm:1406214EXJZQ] et [[mm:1502587X3DJZ], crochet fermant manquant)",
+  "T9 : « une part importante des diplômés continue vers une licence pro ou une école d'ingénieurs » : la part est sourcée, pas la destination",
+  "L1 : « la licence d'anglais compatible avec 33 mentions » est le compte de la LEA, corrigé plus bas dans la réponse",
+  "L1 : 1 appel refusé pour paramètres invalides (clé « filières » avec accent)"
+ ]
+}
