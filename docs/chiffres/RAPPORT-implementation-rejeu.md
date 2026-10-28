@@ -12,14 +12,37 @@
 | `src/v2/pipeline.py` | `self.chiffres` lié au prompt (`prompt in PROMPTS_CHIFFRES`) ; dérivés ajoutés à la lecture (`_completer`, boucle et lecture d'office) ; `_controler` masque les jetons pour les autres contrôles ; message de réécriture ; retrait par phrase dans `_nettoyer` ; **rendu au début de `_fin`, avant toute vérification finale, sources, cartes et trames** |
 | `src/v2/designation.py` | `MARQUEUR` lit aussi l'identifiant d'un jeton (lecture d'office du brouillon) ; un texte sans « \| » se lit comme avant |
 | `src/v2/prompt.py`, `Dockerfile`, `.dockerignore` | prompt v9 déclaré et copié dans l'image (`test_image_prompts` vert) ; **sha hors de `VALIDES` tant que Matteo ne l'a pas validé** |
-| `docs/cerveau/v2/v9_depuis_v8.py` → `prompt_conseiller_v9.txt` | v8 à l'octet, 3 remplacements (l. 7-8, l. 22, section « Désigner une formation et ses chiffres ») ; sha256 `daecce4e7e7c` |
+| `docs/cerveau/v2/v9_depuis_v8.py` → `prompt_conseiller_v9.txt` | v8 à l'octet, 3 remplacements (l. 7-8, l. 22, section « Désigner une formation et ses chiffres ») ; sha256 **`fc7ca7d75157`** (après l'ajout de la forme dans la phrase), 1 275 octets de plus que la v8 |
 
 Ni `src/v2/outils.py` ni `src/api/v2.py`. Le mécanisme ne joue qu'avec le prompt v9 ; avec la v8, le pipeline est
 inchangé (`test_prompt_v8_inchange_sans_rendu`).
 
 **`src_v2_sha` change** (relevé sur l'arbre de travail : d015356b8340) : sur cette branche, la v2r refuse de démarrer,
-comme pour tout lot qui touche `src/v2`. L'empreinte se relève sur `git archive` à la déclaration de la v2s (Claudette
+comme pour tout lot qui touche `src/v2`. Après l'ajout de la forme dans la phrase : 2e0987f6f459. L'empreinte se relève sur `git archive` à la déclaration de la v2s (Claudette
 1, sur le signal de Jarvis).
+
+## 1 bis. Forme de valeur dans la phrase et nom court (exigence de Matteo 13716, relayée par Jarvis le 28/10)
+
+- **Jeton de valeur** `[[psup:39214#Taux d'accès]]`, placé par le modèle là où va le nombre : le code écrit la valeur
+  seule (« 44 % », « 60 places », « 2 sur 5 » avec `~`). Exemple rendu : « La licence [[psup:39214]] reçoit beaucoup de
+  demandes : elle a fait une proposition à 44 % des candidats, pour 60 places. » C'est la forme courante du v9 ; le
+  jeton de fiche (parenthèse) reste pour les listes.
+- **Règle de même identifiant** (`valeurs_hors_phrase`) : la proposition (phrase, ou partie entre deux « ; ») qui porte
+  un jeton de valeur doit désigner sa formation par son marqueur ou son jeton de nom, et aucune autre formation ; sinon,
+  réécriture puis retrait. Témoin de Jarvis : la valeur d'Aix dans une phrase qui désigne Saint-Charles est refusée
+  (`test_valeur_d_aix_dans_une_phrase_qui_designe_saint_charles_est_refusee`, et au pipeline
+  `test_pipeline_valeur_hors_phrase_reecrite_puis_retiree`). Levier `valeur_hors_phrase_acceptee` : rouge.
+- **Année** : écrite par le code dans la parenthèse « en 2025 » cassait la phrase (« 44 % en 2025 des candidats ») ;
+  dans la phrase, le code ne l'écrit pas, et une année écrite par le modèle qui n'est pas celle de la valeur désignée est
+  relevée (« En 2024, ... [[id#Taux d'accès]] » : réécriture, ou `@2024`).
+- **Risques signalés à Jarvis avant de coder** : la notion est nommée par le modèle dans cette forme (la paire est
+  garantie, pas le nom de la notion, B257) ; la règle stricte peut coûter des réécritures quand le modèle écrit en deux
+  phrases (B258). Les deux se lisent à l'éclaireur.
+- **Nom court (B253)** : l'établissement (et la commune s'il ne la dit pas) quand la ligne avant le jeton ou l'intertitre
+  du bloc dit le type, et qu'aucune autre formation désignée n'a le même nom court ; levier `nom_toujours_complet`. Sur
+  les archives (contexte écrit par la v8, qui nomme rarement le type en intertitre) : 1 252 noms courts sur 3 514, longueur
+  médiane 98 → 82 caractères, 90e centile 150 → 146. Gain modeste : la vraie réponse à la lourdeur est la forme dans la
+  phrase, où le modèle écrit le nom lui-même.
 
 ## 2. Les trois points de Jarvis
 
@@ -44,7 +67,7 @@ comme pour tout lot qui touche `src/v2`. L'empreinte se relève sur `git archive
 
 ## 3. Tests
 
-`tests/test_chiffres_designes.py` : **31 verts**. Ils couvrent :
+`tests/test_chiffres_designes.py` : **40 verts** (31, puis 9 pour la forme dans la phrase et le nom court). Ils couvrent :
 - le rendu, l'année, les arrondis, la fourchette ;
 - les jetons invalides ;
 - les 4 erreurs des bancs ;
@@ -78,7 +101,8 @@ Seules exceptions, 2 rouges connus et antérieurs (sur `main` avec la base L3) :
 TENUS.**
 
 - **(A)** 3 514 chiffres d'archive à paire juste et lisible, chacun converti en jeton `[[id|libellé visible]]` :
-  **3 514 résolus, 3 514 rendus à la valeur de la règle d'arrondi**. La même valeur structurée est écrite, et le nombre
+  **3 514 résolus, 3 514 rendus à la valeur de la règle d'arrondi**. **Refait sur la forme dans la phrase**
+  (`[[id#libellé]]` dans une phrase qui désigne sa formation) : **3 514 sur 3 514**. La même valeur structurée est écrite, et le nombre
   affiché ne s'écarte de l'original qu'à l'unité pour un %, ou à la centaine pour un salaire ou un effectif d'au moins
   1 000.
   - Deux défauts trouvés et corrigés en chemin :
@@ -106,14 +130,22 @@ Rien de ce qui précède ne dit si le modèle suivra la v9. C'est l'objet de l'�
 libres et de jetons invalides au 1er brouillon (donc de réécritures), latence des questions de coût (absence de détour
 **supposée**), lisibilité (3 réponses rendues), libellés recopiés juste.
 
-**Budget proposé, à valider avant toute dépense** :
+Mesures ajoutées à l'éclaireur (demande de Jarvis, 28/10) : **part des chiffres rendus qui répondent à la question
+posée** (relecture à la main de chaque chiffre rendu, critère écrit avant le run : le chiffre porte sur une formation et
+une notion que la question demande ou dont la réponse a besoin pour conclure) ; **3 réponses rendues** pour Matteo ;
+part des chiffres écrits en forme dans la phrase et en forme parenthèse ; réécritures déclenchées par la règle de même
+identifiant (B258) ; notions mal nommées dans la forme dans la phrase (B257).
+
+**Budget proposé, à valider avant toute dépense** (recalculé après la forme dans la phrase) :
 - 16 questions qui portent des chiffres, **24 tours** : V-INF-02, V-INF-03, V-INF-05, V-INF-10, V-INF-11, V-INF-12,
   V-INF-14, V-INF-16, V-INF-21, V-MAT-02, V-MAT-04, V-SAN-04, V-SAN-12, V-SAN-19, V-SAN-20 (vertical) et PIE-02 (lot v2) ;
 - 1 passage, cerveau de la recette v2r ;
-- coût mesuré sur ces mêmes 24 tours à la recette v2r : **2,582634 USD** (somme des `cout_usd`,
-  `results/multiversion/2026-10-28_recette_v2r/v2r__vertical.jsonl` et `v2r__lot_v2.jsonl`) ;
-- marge de 50 % pour les réécritures et les lectures plus longues (dérivés), que la v9 peut ajouter ou retirer :
-  **plafond 3,90 USD, arrêt automatique au plafond** ;
+- coût mesuré sur ces mêmes 24 tours à la recette v2r : **2,582634 USD**, dont 9 tours déjà réécrits ;
+- coût d'une réécriture, mesuré sur les 143 tours de la recette v2r : tour réécrit 0,1211 USD en moyenne, non réécrit
+  0,0528 USD (écart 0,0683 ; borne haute, les tours réécrits sont aussi les plus longs) ;
+- pire cas, les 15 autres tours réécrits (règle de même identifiant) : 2,58 + 15 x 0,068 = **3,61 USD** ;
+- prompt +1 275 octets dans le préfixe en cache et lignes de valeurs calculées : **supposé** négligeable ;
+- **plafond 3,90 USD, arrêt automatique au plafond** ;
 - comparaison avec la v2r sur les mêmes tours : archives existantes, 0 USD ;
 - lanceur à écrire (dérivé de celui de la recette v2r, Pipeline en prompt v9), et sa règle de lecture écrite avant tout
   appel.

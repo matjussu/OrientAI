@@ -298,3 +298,76 @@ def test_trames_du_front_gardent_leur_forme():
 def test_prompt_v8_inchange_sans_rendu():
     r, _ = _tour([_msg("Voici [[psup:39214]].")], prompt="v8")
     assert "chiffres_designes" not in r["trace"]
+
+
+# ── Forme de valeur dans la phrase (Matteo 13716) et nom court (B253) ─────────────────────────
+
+def test_valeur_dans_la_phrase_rend_la_valeur_seule():
+    t = rendu("La licence [[psup:39214]] reçoit beaucoup de demandes : elle a fait une proposition à "
+              "[[psup:39214#Taux d'accès]] des candidats, pour [[psup:39214#Places]].")
+    assert t == ("La licence [[psup:39214]] reçoit beaucoup de demandes : elle a fait une proposition à 44 % des "
+                 "candidats, pour 60 places.")
+    assert rendu("[[psup:39214]] : [[psup:39214#Taux d'accès@2024~]] candidats") == "[[psup:39214]] : 2 sur 5 candidats"
+
+
+def test_valeur_d_aix_dans_une_phrase_qui_designe_saint_charles_est_refusee():
+    """Témoin de Jarvis (28/10) : la paire n'est acceptée que si la phrase désigne la formation de la valeur, et elle
+    seule."""
+    v = ch.controler("La licence de Saint-Charles [[psup:39214]] est demandée : elle accepte "
+                     "[[psup:39213#Taux d'accès]] des candidats.", VALEURS, None, IDS, PAR_ID)
+    assert v["valeurs_hors_phrase"]      # la règle de même identifiant suffit ; le lieu se lit après le marqueur
+    deux = ch.controler("[[psup:39214]] et [[psup:39213]] : [[psup:39214#Taux d'accès]].", VALEURS, None, IDS, PAR_ID)
+    assert "plusieurs" in deux["valeurs_hors_phrase"][0]["motif"]
+    seule = ch.controler("Elle accepte [[psup:39214#Taux d'accès]] des candidats.", VALEURS, None, IDS, PAR_ID)
+    assert "non désignée" in seule["valeurs_hors_phrase"][0]["motif"]
+    ok = ch.controler("La licence [[psup:39214]] est demandée : elle accepte [[psup:39214#Taux d'accès]] des "
+                      "candidats ; à Aix [[psup:39213]], [[psup:39213#Taux d'accès]].", VALEURS, None, IDS, PAR_ID)
+    assert ok["valeurs_hors_phrase"] == [] and ok["lieux_concurrents"] == []
+
+
+def test_sabotage_valeur_hors_phrase_acceptee_fait_rougir(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "valeur_hors_phrase_acceptee")
+    assert not ch.valeurs_hors_phrase("Elle accepte [[psup:39214#Taux d'accès]] des candidats.")
+
+
+def test_annee_ecrite_contredite_relevee():
+    t = "En 2024, la licence [[psup:39214]] a fait une proposition à [[psup:39214#Taux d'accès]] des candidats."
+    assert "2024" in ch.valeurs_hors_phrase(t, VALEURS)[0]["motif"]
+    assert ch.valeurs_hors_phrase(t.replace("Taux d'accès]]", "Taux d'accès@2024]]"), VALEURS) == []
+
+
+def test_nom_court_quand_le_type_est_dit():
+    t = rendu("## Licences à Marseille\n- [[psup:39214|Places]]\n- [[psup:39213|Places]]")
+    assert t.splitlines()[1] == "- Aix-Marseille Université - Site de Marseille Saint Charles [[psup:39214]] (60 places)"
+    assert rendu("Pour toi : [[psup:39214|Places]].").startswith("Pour toi : Licence - Informatique")
+
+
+def test_nom_complet_si_deux_noms_courts_identiques():
+    vals = VALEURS + [V("psup:39999", "places@2025", 10, "places", "Places")]
+    par_id = dict(PAR_ID, **{"psup:39999": dict(PAR_ID[SC], id="psup:39999", intitule="Licence - Mathématiques")})
+    t = ch.rendre("## Licences\n- [[psup:39214|Places]]\n- [[psup:39999|Places]]", vals, IDS + ["psup:39999"], par_id)[0]
+    assert "Licence - Informatique" in t and "Licence - Mathématiques" in t
+
+
+def test_sabotage_nom_toujours_complet_fait_rougir(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "nom_toujours_complet")
+    assert "Licence - Informatique" in rendu("## Licences à Marseille\n- [[psup:39214|Places]]")
+
+
+def test_pipeline_valeur_hors_phrase_reecrite_puis_retiree():
+    r, modele = _tour([_msg(appels=[("lire_fiche", {"ids": [SC, AIX]})]),
+                       _msg("La licence [[psup:39214]] est demandée : elle accepte [[psup:39213#Taux d'accès]] des "
+                            "candidats. Bon courage."),
+                       _msg("La licence [[psup:39214]] est demandée : elle accepte [[psup:39213#Taux d'accès]] des "
+                            "candidats. Bon courage.")])
+    assert "n'est pas dans la phrase qui désigne sa formation" in modele.recus[2]["messages"][-1]["content"]
+    assert r["reponse"] == "Bon courage." and "47" not in r["reponse"]
+
+
+def test_trames_avec_valeur_dans_la_phrase():
+    r, _ = _tour([_msg(appels=[("lire_fiche", {"ids": [SC]})]),
+                  _msg("La licence [[psup:39214]] reçoit beaucoup de demandes : elle a fait une proposition à "
+                       "[[psup:39214#Taux d'accès]] des candidats.")])
+    assert "proposition à 44 % des candidats" in r["reponse"] and "[[" not in r["reponse"]
+    assert r["trace"]["designees"] == [SC] and r["trace"]["garantie_adosses"]
+    assert forme.verification(r["trace"], r["reponse"])["chiffres_verifies"] == 1

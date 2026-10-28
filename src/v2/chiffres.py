@@ -19,6 +19,14 @@ Grammaire :
 - `@AAAA` après un libellé : cette année-là (par défaut, la plus récente) ; `~` : la forme « 1 sur 3 », que le code ne
   donne que si l'écart est de 2,5 points au plus ;
 - `[[plage:ID,ID,...|Libellé]]` : la fourchette sur ces formations, rendue avec sa portée (« sur ces 3 formations »).
+- `[[ID#Libellé]]` : la valeur seule, placée par le modèle là où va le nombre dans sa phrase (exigence de Matteo 13716 :
+  « il ne faut pas juste balancer des stats au milieu des phrases ») ; acceptée seulement dans une proposition (phrase,
+  ou partie entre deux « ; ») qui désigne sa formation par son marqueur ou son jeton de nom, et aucune autre formation.
+  Sinon, réécriture : la paire n'y serait pas prouvée. Le code n'y écrit pas l'année ; une année que la proposition
+  écrit et qui n'est pas celle de la valeur désignée est relevée de même.
+Nom écrit par le code (B253) : l'établissement seul, et la commune s'il ne la dit pas, quand la ligne avant le jeton ou
+l'intertitre de son bloc dit déjà le type de formation et qu'aucune autre formation désignée n'a le même nom court ;
+sinon l'intitulé de la carte et l'établissement.
 
 Règles d'arrondi (décision de Matteo du 14/10 ; candidats au-dessus de 1 000 : décision de Jarvis du 28/10) : places et
 frais exacts ; pourcentage à l'unité, ou fraction de dénominateur 2, 3, 4, 5 ou 10 si l'écart est de 2,5 points au
@@ -31,6 +39,7 @@ Contrôles (sur le brouillon, avant toute réécriture) :
   différentes pour le même libellé et la même année) ;
 - chiffre libre : un %, un montant, des places, un effectif ou une fraction hors jeton, sauf s'il vient de l'élève ou
   s'il est porté par une valeur qui n'est pas celle d'une formation (chiffres nationaux, procédures) ;
+- valeur hors phrase : voir `[[ID#Libellé]]` ci-dessus ;
 - lieu concurrent : la proposition d'un jeton nomme la commune ou le site d'une autre formation rendue, et pas les
   siens (« à Saint-Charles, [[psup:39213|Taux d'accès]] », cas V-INF-11.0 du banc v2p).
 Un relevé déclenche la réécriture (une seule, comme aujourd'hui) ; ce qui reste après elle est retiré par phrase. Un
@@ -48,6 +57,8 @@ Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_V2 :
 - `arrondi_hors_regle` : la fraction est donnée quel que soit l'écart ;
 - `jeton_brut_garde` : un jeton mal formé ou tronqué reste dans le texte ;
 - `derives_absents` : aucune valeur calculée n'est ajoutée à la lecture d'une fiche.
+- `valeur_hors_phrase_acceptee` : un jeton de valeur est accepté dans n'importe quelle phrase ;
+- `nom_toujours_complet` : le nom court n'est jamais écrit (B253).
 """
 from __future__ import annotations
 
@@ -61,14 +72,19 @@ from src.v2.designation import _ID, nom_carte
 
 PROMPTS_CHIFFRES = ("v9",)
 SABOTAGES = ("rendu_decale", "jeton_non_rendu_accepte", "chiffre_libre_laisse", "lieu_concurrent_ignore",
-             "arrondi_hors_regle", "jeton_brut_garde", "derives_absents")
+             "arrondi_hors_regle", "jeton_brut_garde", "derives_absents", "valeur_hors_phrase_acceptee",
+             "nom_toujours_complet")
 ESPACES_FORMATION = ("psup", "psup_app", "mm")
 
 JETON = re.compile(rf"\[\[({_ID})((?:\|[^\[\]|\n]+)+)\]\]")
 MARQUEUR_SIMPLE = re.compile(rf"\[\[{_ID}\]\]")
+MARQUEUR_SIMPLE_ID = re.compile(rf"\[\[({_ID})\]\]")
 PLAGE = re.compile(rf"\[\[plage:((?:{_ID})(?:\s*,\s*{_ID})*)\|([^\[\]|\n]+)\]\]")
 # Reste d'un jeton après le rendu : ouvert et jamais fermé, fermé d'un seul crochet, coupé (« [[psup:39214|Pla »).
-FRAGMENT = re.compile(rf"\[\[(?:plage:)?(?:{_ID})?[^\[\]\n]*\|[^\n]*?(?:\]\]?|$)", re.MULTILINE)
+# Jeton de valeur (exigence de Matteo 13716, relayée par Jarvis le 28/10) : la valeur seule, à la place du nombre dans la
+# phrase du modèle, « elle accepte [[psup:39214#Taux d'accès]] des candidats ».
+VALEUR = re.compile(rf"\[\[({_ID})#([^\[\]|#\n]+)\]\]")
+FRAGMENT = re.compile(rf"\[\[(?:plage:)?(?:{_ID})?[^\[\]\n]*[|#][^\n]*?(?:\]\]?|$)", re.MULTILINE)
 
 DENOMINATEURS = (2, 3, 4, 5, 10)
 TOLERANCE_FRACTION = 2.5
@@ -76,6 +92,10 @@ DUREES = {"licence": 3, "but": 3, "bts": 2, "master": 2}     # prompt v8, ligne 
 REECRITURE_LIBRES = ("Ces chiffres sont écrits à la main : {liste}. Un chiffre de formation ne s'écrit que par un jeton "
                      "[[identifiant|Libellé]], le code écrit la valeur.")
 REECRITURE_INVALIDES = "Ces jetons ne correspondent à aucune valeur lue dans cette conversation : {liste}."
+REECRITURE_VALEURS = ("Dans ces phrases, une valeur [[identifiant#Libellé]] n'est pas dans la phrase qui désigne sa "
+                      "formation, la phrase en désigne plusieurs, ou l'année écrite n'est pas celle de la valeur : "
+                      "{liste}. Mets la valeur dans la phrase où tu désignes sa formation, et elle seule ; pour une "
+                      "autre année, ajoute-la au libellé (@2024).")
 REECRITURE_LIEUX = ("Dans ces phrases, le jeton ne désigne pas la formation que la phrase nomme : {liste}. Mets le "
                     "jeton de la bonne formation, ou retire le nom.")
 
@@ -218,14 +238,72 @@ def ecrire(v: dict, demande: dict, plusieurs_annees: bool) -> str:
     return f"{corps} en {annee}" if plusieurs_annees and annee else corps
 
 
+def ecrire_valeur(v: dict, demande: dict, plusieurs_annees: bool) -> str:
+    """La valeur seule, pour le jeton placé dans la phrase : « 44 % », « 2 sur 5 », « 60 places », « 178 € »,
+    « environ 2 900 » ; la notion est dans la phrase du modèle."""
+    val = v["valeur"] + (1 if _sabotage() == "rendu_decale" else 0)
+    notion, unite = _notion(v["cle"]), v["unite"]
+    if unite == "pct":
+        f = _fraction(val) if demande.get("fraction") else None
+        txt = f"{f[0]} sur {f[1]}" if f else f"{nombre(arrondi(val))} %"
+    elif unite == "eur":
+        if notion.startswith("derive."):
+            txt = f"environ {nombre(arrondi(val, 10))} €"
+        elif "salaire" in notion:
+            txt = f"environ {nombre(arrondi(val, 100))} €"
+        else:
+            txt = f"{nombre(val)} €"
+    elif unite == "places":
+        txt = f"{nombre(val)} place{'s' if val > 1 else ''}"
+    else:
+        txt = f"environ {nombre(arrondi(val, 100))}" if val >= 1000 else nombre(val)
+    # Pas d'année dans la phrase (« 44 % en 2025 des candidats » casse la phrase) : la valeur est celle de l'année
+    # désignée (la plus récente par défaut), et une année que la phrase du modèle contredit est relevée
+    # (`valeurs_hors_phrase`).
+    return txt
+
+
 def nom(id_: str, par_id: dict) -> str:
     f = par_id.get(id_)
     if not f:
         return id_
+    lieu = nom_court(f)
+    return f"{nom_carte(f)}, {lieu}" if lieu else nom_carte(f)
+
+
+def nom_court(f: dict) -> str:
+    """B253 : l'établissement, et la commune s'il ne la dit pas."""
     lieu = f.get("etablissement") or ""
     if f.get("commune") and norme(f["commune"]) not in norme(lieu):
         lieu = f"{lieu}, {f['commune']}" if lieu else f["commune"]
-    return f"{nom_carte(f)}, {lieu}" if lieu else nom_carte(f)
+    return lieu
+
+
+# B253 : mots qui disent le type d'une formation ; le nom court suffit quand le contexte du jeton en porte un.
+TYPES_MOTS = {"licence": ("licence", "licences", "portail", "portails"), "but": ("but", "iut"),
+              "bts": ("bts",), "master": ("master", "masters"), "ifsi": ("ifsi", "infirmier", "infirmiers"),
+              "cpge": ("prepa", "prepas", "cpge", "classe preparatoire", "classes preparatoires")}
+
+
+def _type_dit(f: dict, contexte: str) -> bool:
+    mots = set(TYPES_MOTS.get(f.get("type") or "", ()))
+    tete = norme((f.get("intitule") or "").split(" - ")[0])
+    if len(tete) >= 3:
+        mots.add(tete)
+    c = " " + re.sub(r"[^a-z0-9. ]", " ", norme(contexte)) + " "
+    return any(f" {m} " in c for m in mots)
+
+
+def _contexte(lignes: list[str], k: int, debut: int) -> str:
+    """Le texte de la ligne avant le jeton, et l'intertitre ou l'introduction du bloc au-dessus."""
+    avant = lignes[k][:debut]
+    for j in range(k - 1, max(-1, k - 12), -1):
+        s = lignes[j].strip()
+        if not s:
+            continue
+        if s.startswith("#") or (s.startswith("**") and s.rstrip(" :").endswith("**")) or s.endswith(":"):
+            return f"{s} {avant}"
+    return avant
 
 
 # ── Rendu ─────────────────────────────────────────────────────────────────────────────────────
@@ -250,6 +328,16 @@ def jetons(texte: str, valeurs: list[dict], ids_rendus) -> tuple[list[dict], lis
             invalides.append({"jeton": m.group(0), "motif": "; ".join(fautes)})
         else:
             valides.append({"jeton": m.group(0), "id": id_, "valeurs": [(d, v, plus) for d, v, _, plus in res]})
+    for m in VALEUR.finditer(texte or ""):
+        id_, d = m.group(1), analyser(m.group(2))[0]
+        if id_ not in rendus and _sabotage() != "jeton_non_rendu_accepte":
+            invalides.append({"jeton": m.group(0), "motif": "non_rendu"})
+            continue
+        v, motif, plus = resoudre(id_, d, valeurs)
+        if motif:
+            invalides.append({"jeton": m.group(0), "motif": f"{d['libelle']} ({motif})"})
+        else:
+            valides.append({"jeton": m.group(0), "id": id_, "seule": True, "valeurs": [(d, v, plus)]})
     for m in PLAGE.finditer(texte or ""):
         ids = [x.strip() for x in m.group(1).split(",")]
         d = analyser(m.group(2))[0]
@@ -286,10 +374,17 @@ def rendre(texte: str, valeurs: list[dict], ids_rendus, par_id: dict) -> tuple[s
     """Texte rendu, valeurs écrites (au format des chiffres adossés du vérificateur), jetons invalides laissés."""
     valides, invalides = jetons(texte, valeurs, ids_rendus)
     par_jeton = {j["jeton"]: j for j in valides}
+    # B253 : deux formations désignées au même nom court gardent leur nom complet.
+    designes = set(MARQUEUR_SIMPLE_ID.findall(texte or "")) | {j["id"] for j in valides if "id" in j}
+    courts: dict[str, set] = {}
+    for i in designes:
+        if i in par_id:
+            courts.setdefault(norme(nom_court(par_id[i])), set()).add(i)
     ecrites: list[dict] = []
+    lignes = (texte or "").split("\n")
     sortie = []
-    for ligne in (texte or "").split("\n"):
-        def un(m, ligne=ligne):
+    for k, ligne in enumerate(lignes):
+        def un(m, ligne=ligne, k=k):
             j = par_jeton.get(m.group(0))
             if j is None:
                 return m.group(0)
@@ -297,9 +392,15 @@ def rendre(texte: str, valeurs: list[dict], ids_rendus, par_id: dict) -> tuple[s
                 ecrites.extend(_record(v, ligne) for v in j["valeurs"])
                 return _ecrire_plage(j)
             ecrites.extend(_record(v, ligne) for _, v, _ in j["valeurs"])
+            if j.get("seule"):
+                d, v, plus = j["valeurs"][0]
+                return ecrire_valeur(v, d, plus)
             corps = ", ".join(ecrire(v, d, plus) for d, v, plus in j["valeurs"])
-            return f"{nom(j['id'], par_id)} [[{j['id']}]] ({corps})"
-        sortie.append(PLAGE.sub(un, JETON.sub(un, ligne)))
+            f = par_id.get(j["id"])
+            court = (f is not None and _sabotage() != "nom_toujours_complet" and nom_court(f)
+                     and len(courts.get(norme(nom_court(f)), ())) == 1 and _type_dit(f, _contexte(lignes, k, m.start())))
+            return f"{nom_court(f) if court else nom(j['id'], par_id)} [[{j['id']}]] ({corps})"
+        sortie.append(PLAGE.sub(un, VALEUR.sub(un, JETON.sub(un, ligne))))
     return "\n".join(sortie), ecrites, invalides
 
 
@@ -343,7 +444,8 @@ def retirer_fragments(texte: str) -> tuple[str, list[str]]:
 def masquer(texte: str) -> str:
     """Le texte vu par les autres contrôles : un jeton redevient le marqueur du lot B, sans ses libellés (aucun nombre
     d'un jeton n'est lu ailleurs que par le rendu)."""
-    return PLAGE.sub(" ", JETON.sub(lambda m: f"[[{m.group(1)}]]", texte or ""))
+    marqueur = lambda m: f"[[{m.group(1)}]]"      # noqa: E731
+    return PLAGE.sub(" ", VALEUR.sub(marqueur, JETON.sub(marqueur, texte or "")))
 
 
 def _de_formation(p: dict, valeurs_par_cle: dict) -> bool:
@@ -395,9 +497,9 @@ def lieux_concurrents(texte: str, ids_rendus, par_id: dict) -> list[dict]:
     for ligne in (texte or "").split("\n"):
         for prop in vf._PHRASE.split(ligne):
             debut = 0
-            for m in re.finditer(rf"{JETON.pattern}|{MARQUEUR_SIMPLE.pattern}", prop):
+            for m in re.finditer(rf"{JETON.pattern}|{VALEUR.pattern}|{MARQUEUR_SIMPLE.pattern}", prop):
                 devant, debut = prop[max(debut, m.start() - AVANT_JETON):m.start()], m.end()
-                jm = JETON.fullmatch(m.group(0))
+                jm = JETON.fullmatch(m.group(0)) or VALEUR.fullmatch(m.group(0))
                 if not jm:
                     continue
                 id_ = jm.group(1)
@@ -419,10 +521,48 @@ def lieux_concurrents(texte: str, ids_rendus, par_id: dict) -> list[dict]:
 
 
 
+_PROPOSITION = re.compile(r"(?<=[;.!?])\s+")
+
+
+_ANNEE_ECRITE = re.compile(r"\b(20[12]\d)\b")
+
+
+def valeurs_hors_phrase(texte: str, valeurs: list[dict] | None = None) -> list[dict]:
+    """Jetons de valeur dont la proposition (phrase, ou partie entre deux « ; ») ne désigne pas leur formation par son
+    marqueur ou son jeton de nom, ou en désigne une autre : la paire n'y est pas prouvée (« Elle accepte
+    [[psup:39213#Taux d'accès]] » après une phrase sur Saint-Charles)."""
+    if _sabotage() == "valeur_hors_phrase_acceptee":
+        return []
+    out = []
+    for ligne in (texte or "").split("\n"):
+        for prop in _PROPOSITION.split(ligne):
+            vals = list(VALEUR.finditer(prop))
+            if not vals:
+                continue
+            noms = set(MARQUEUR_SIMPLE_ID.findall(prop)) | {m.group(1) for m in JETON.finditer(prop)}
+            tous = noms | {m.group(1) for m in vals}
+            hors = VALEUR.sub(" ", JETON.sub(" ", prop))
+            for m in vals:
+                motif = None
+                if m.group(1) not in noms:
+                    motif = "formation non désignée dans la phrase"
+                elif len(tous) > 1:
+                    motif = "plusieurs formations désignées dans la phrase"
+                elif valeurs is not None:
+                    v, _, _ = resoudre(m.group(1), analyser(m.group(2))[0], valeurs)
+                    ecrites = set(_ANNEE_ECRITE.findall(hors))
+                    if v and _annee(v["cle"]) and ecrites and _annee(v["cle"]) not in ecrites:
+                        motif = f"année écrite {', '.join(sorted(ecrites))}, valeur de {_annee(v['cle'])}"
+                if motif:
+                    out.append({"jeton": m.group(0), "phrase": prop.strip(), "motif": motif})
+    return out
+
+
 def controler(texte: str, valeurs: list[dict], eleve, ids_rendus, par_id: dict) -> dict:
     valides, invalides = jetons(texte, valeurs, ids_rendus)
     return {"chiffres_libres": libres(texte, valeurs, eleve), "jetons_invalides": invalides,
-            "lieux_concurrents": lieux_concurrents(texte, ids_rendus, par_id), "jetons": len(valides)}
+            "lieux_concurrents": lieux_concurrents(texte, ids_rendus, par_id),
+            "valeurs_hors_phrase": valeurs_hors_phrase(texte, valeurs), "jetons": len(valides)}
 
 
 def message(v: dict) -> str:
@@ -435,13 +575,16 @@ def message(v: dict) -> str:
             f"{x['jeton']} ({x['motif']})" for x in v["jetons_invalides"])))
     if v.get("lieux_concurrents"):
         morceaux.append(REECRITURE_LIEUX.format(liste=" | ".join(x["phrase"] for x in v["lieux_concurrents"])))
+    if v.get("valeurs_hors_phrase"):
+        morceaux.append(REECRITURE_VALEURS.format(liste=" | ".join(f"{x['phrase']} ({x['motif']})"
+                                                                    for x in v["valeurs_hors_phrase"])))
     return " ".join(morceaux)
 
 
 def phrases_a_retirer(v: dict, valeurs: list[dict], eleve):
     """Prédicat des phrases à retirer après la réécriture : jeton invalide ou à lieu concurrent, chiffre libre."""
-    fautifs = [x["jeton"] for x in v.get("jetons_invalides") or []] + \
-              [x["jeton"] for x in v.get("lieux_concurrents") or []]
+    fautifs = [x["jeton"] for k in ("jetons_invalides", "lieux_concurrents", "valeurs_hors_phrase")
+               for x in v.get(k) or []]
     libres_restants = bool(v.get("chiffres_libres"))
 
     def predicat(ph: str) -> bool:

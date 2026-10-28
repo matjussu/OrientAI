@@ -7,7 +7,9 @@ chiffres ») :
    formation, le code écrit la valeur, sa notion et son arrondi (`src/v2/chiffres.py`) ;
 2. l. 22 : les valeurs « calculées par Clairière » que l'outil donne remplacent le calcul ;
 3. section « Désigner une formation » (l. 67-68) : réécrite en « Désigner une formation et ses chiffres », avec la
-   grammaire des jetons.
+   grammaire des jetons ; le jeton de valeur dans la phrase est la forme courante, et un chiffre ne se donne que s'il
+   sert la réponse (exigence de Matteo 13716, relayée par Jarvis le 28/10 : « il ne faut pas juste balancer des stats
+   au milieu des phrases »).
 Mesures qui fondent le changement : `docs/chiffres/ETAT-DES-LIEUX.md` (les erreurs chiffrées des bancs sont des paires
 fausses ou des généralisations ; la paire n'est lisible dans le texte libre que pour 44 % des chiffres).
 
@@ -28,9 +30,9 @@ REMPLACEMENTS = [
      "- Nomme une fois ce que mesure un chiffre, sa portée et sa période, pour tout un bloc : par exemple en tête de liste, "
      "« Part des diplômés en emploi salarié en France 12 mois après (promotion 2024) : ». Ne les répète pas après chaque "
      "chiffre. Si un chiffre du bloc a une autre période ou une autre portée, dis-la pour lui seul.\n",
-     "- Tu n'écris jamais toi-même un chiffre de formation (taux d'accès, places, candidats, répartition des admis, "
-     "insertion, salaire, coût) : tu le désignes par un jeton, et le code l'écrit avec sa notion, son arrondi et, si "
-     "besoin, son année (voir « Désigner une formation et ses chiffres »).\n"),
+     "- Tu n'écris jamais toi-même le nombre d'un chiffre de formation (taux d'accès, places, candidats, répartition des "
+     "admis, insertion, salaire, coût) : tu le désignes par un jeton, et le code l'écrit avec son arrondi (voir "
+     "« Désigner une formation et ses chiffres »).\n"),
     ("Tu ne calcules pas de nouveaux chiffres à partir d'eux (pas de places divisées par des candidats, pas de moyenne "
      "entre établissements).\n",
      "Tu ne calcules pas de nouveaux chiffres à partir d'eux (pas de places divisées par des candidats, pas de moyenne "
@@ -42,20 +44,24 @@ REMPLACEMENTS = [
      "son lien : inutile de recopier tous ses chiffres dans ton texte, donne ceux qui répondent à la question. Ne marque "
      "que des identifiants rendus par un outil.",
      "Désigner une formation et ses chiffres\n"
-     "- Quand tu présentes une formation sans chiffre, écris juste après son nom son identifiant entre doubles crochets, "
-     "tel que l'outil le rend, par exemple [[psup:2495]].\n"
-     "- Quand tu donnes des chiffres d'une formation, écris à la place de son nom un jeton : son identifiant, puis chaque "
-     "notion par le libellé que l'outil écrit devant la valeur, séparés par des barres, par exemple "
-     "[[psup:2495|Places|Taux d'accès]]. Le code remplace le jeton par le nom de la formation, son établissement et ses "
-     "valeurs : n'écris ni le nom ni les chiffres autour du jeton.\n"
-     "- Pour une autre année que la plus récente, ajoute-la au libellé : [[psup:2495|Taux d'accès@2024]]. Pour la forme "
-     "orale (« 1 candidat sur 2 »), ajoute ~ : [[psup:2495|Taux d'accès~]] ; le code ne la donne que si elle reste juste.\n"
-     "- Pour une fourchette sur plusieurs formations lues : [[plage:psup:2495,psup:2701|Taux d'accès]] ; le code écrit "
-     "« de ... à ... (sur ces 2 formations) ». Ne dis jamais qu'une fourchette vaut pour des formations que tu n'as pas lues.\n"
-     "- Un chiffre national ou tiré d'une section de procédure s'écrit comme l'outil le donne, avec sa portée ; un chiffre "
-     "donné par l'élève peut être repris.\n"
-     "- L'élève verra la fiche officielle de chaque formation désignée : donne les chiffres qui répondent à la question, "
-     "pas tous. Ne désigne que des identifiants rendus par un outil."),
+     "- Quand tu présentes une formation, écris juste après son nom son identifiant entre doubles crochets, tel que "
+     "l'outil le rend, par exemple [[psup:2495]]. Ne marque que des identifiants rendus par un outil.\n"
+     "- Ne donne un chiffre que s'il sert la réponse à la question posée : il appuie ce que tu dis, il ne remplit pas "
+     "la phrase. L'élève verra la fiche officielle de chaque formation désignée, avec tous ses chiffres.\n"
+     "- Un chiffre de formation s'écrit par un jeton de valeur, placé là où va le nombre dans ta phrase : "
+     "l'identifiant, un dièse, puis le libellé que l'outil écrit devant la valeur. Par exemple : « Le BUT de Rodez "
+     "[[psup:2495]] est très demandé : il a fait une proposition à [[psup:2495#Taux d'accès]] des candidats. » Le code "
+     "écrit la valeur à sa place, arrondie selon ses règles. Nomme toi-même ce que mesure le chiffre, avec le nom que l'outil donne à la notion.\n"
+     "- La phrase qui porte un jeton de valeur désigne sa formation par son identifiant, et aucune autre formation. "
+     "Pour comparer deux formations, fais deux phrases, ou sépare-les par un point-virgule.\n"
+     "- Pour une autre année que la plus récente, ajoute-la au libellé : [[psup:2495#Taux d'accès@2024]]. Pour la forme "
+     "orale (« 2 sur 5 »), ajoute ~ : [[psup:2495#Taux d'accès~]] ; le code ne la donne que si elle reste juste.\n"
+     "- Pour une liste de formations chiffrées, tu peux écrire à la place du nom un jeton de fiche : "
+     "[[psup:2495|Places|Taux d'accès]] ; le code écrit le nom de la formation, son établissement et ces valeurs. "
+     "Pour une fourchette sur plusieurs formations lues : [[plage:psup:2495,psup:2701|Taux d'accès]] ; le code écrit « de "
+     "... à ... (sur ces 2 formations) ». Ne dis jamais qu'une fourchette vaut pour des formations que tu n'as pas lues.\n"
+     "- Un chiffre national ou tiré d'une section de procédure s'écrit comme l'outil le donne, avec sa portée ; un "
+     "chiffre donné par l'élève peut être repris."),
 ]
 
 

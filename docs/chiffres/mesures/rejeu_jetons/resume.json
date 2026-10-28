@@ -1,7 +1,10 @@
 {
  "compteurs": {
+  "A2_egaux": 3514,
+  "A2_jetons": 3514,
   "A_egaux": 3514,
   "A_jetons": 3514,
+  "B253_noms_courts": 1252,
   "E_ambigu": 24,
   "E_ok": 56352,
   "E_valeurs": 56376,
@@ -47,6 +50,11 @@
  "longueur_du_nom_ecrit_par_le_code": {
   "mediane": 98,
   "p90": 150,
+  "max": 334
+ },
+ "longueur_du_nom_avec_B253": {
+  "mediane": 82,
+  "p90": 146,
   "max": 334
  }
 }

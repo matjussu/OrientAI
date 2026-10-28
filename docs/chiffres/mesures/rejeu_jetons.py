@@ -1,7 +1,8 @@
 """Rejeu hors ligne des chiffres désignés sur les archives d'octobre (ordre 2026-10-28-0840, conception section 6). 0 USD.
 
 Critère écrit avant le run (CONCEPTION-chiffres-designes.md, section 6) :
-(A) chaque chiffre d'archive dont la paire est juste et lisible (marqueur de la formation dans sa phrase, qui porte la
+(A) [les deux formes : jeton de nom `[[id|libellé]]` et jeton de valeur `[[id#libellé]]`, ajouté le 28/10 sur
+    l'exigence de Matteo 13716] chaque chiffre d'archive dont la paire est juste et lisible (marqueur de la formation dans sa phrase, qui porte la
     valeur ; `etat_des_lieux.paires`, statut `juste`) est converti en jeton `[[id|libellé visible]]`, puis rendu par
     `src/v2/chiffres.py` : 100 % des jetons se résolvent, et la valeur écrite est égale à l'original aux règles d'arrondi
     près (même valeur structurée ; nombre affiché à 1 près pour un %, à la centaine pour un effectif d'au moins 1 000 et
@@ -64,6 +65,7 @@ def main() -> int:
     vus: set[str] = set()
     n = Counter()
     longueurs: list[int] = []
+    longueurs_b253: list[int] = []
     exemples = {"non_resolus": [], "ecarts": [], "fausses_alertes_lieu": []}
     for (fichier, cid), tours in sorted(convs.items()):
         valeurs: list = []
@@ -115,7 +117,38 @@ def main() -> int:
                         p["unite"].startswith("frac") or abs(exp - p["valeur"]) <= ecart_admis)
                 ok = ok and valeur_ecrite == v["valeur"]
                 n["A_egaux" if ok else "A_ecarts"] += 1
+                # (A) bis : la forme de valeur dans la phrase, sur le même chiffre.
+                n["A2_jetons"] += 1
+                jv = f"[[{id_}#{libelle_visible(v)}{'@' + annee if annee else ''}{'~' if p['unite'].startswith('frac') else ''}]]"
+                tv, ev, iv = ch.rendre(f"La formation [[{id_}]] : {jv}.", valeurs, ids_rendus, par_id)
+                seule = tv[len(f"La formation [[{id_}]] : "):-1]
+                fr2 = re.search(r"^(\d+) sur (\d+)$", seule)
+                if iv or not ev:
+                    n["A2_non_resolus"] += 1
+                elif fr2:
+                    n["A2_egaux" if abs(100 * int(fr2.group(1)) / int(fr2.group(2)) - v["valeur"])
+                      <= ch.TOLERANCE_FRACTION else "A2_ecarts"] += 1
+                else:
+                    exp = attendu(v["valeur"], v["unite"], notion)
+                    n["A2_egaux" if exp in nombres_affiches(seule) and ev[0]["valeur"] == v["valeur"]
+                      else "A2_ecarts"] += 1
+                    if exp not in nombres_affiches(seule) and len(exemples.setdefault("ecarts_valeur", [])) < 20:
+                        exemples["ecarts_valeur"].append({"jeton": jv, "rendu": seule, "valeur": v["valeur"]})
+                # B253 : longueur du nom écrit, avec la règle du nom court (contexte : la ligne d'archive avant le
+                # marqueur, et l'intertitre de son bloc).
+                lignes_b = b[-1].split("\n")
+                k = next((i for i, lg in enumerate(lignes_b) if lg.strip() == p["ligne"]), None)
+                f = par_id.get(id_)
+                court = False
+                if k is not None and f is not None:
+                    pos = lignes_b[k].find(f"[[{id_}]]")
+                    designes = set(ch.MARQUEUR_SIMPLE_ID.findall(b[-1]))
+                    homonymes = [i for i in designes if i in par_id and ch.norme(ch.nom_court(par_id[i]))
+                                 == ch.norme(ch.nom_court(f))]
+                    court = len(homonymes) <= 1 and ch._type_dit(f, ch._contexte(lignes_b, k, max(pos, 0)))
                 longueurs.append(len(ch.nom(id_, par_id)))
+                longueurs_b253.append(len(ch.nom_court(f)) if court else len(ch.nom(id_, par_id)))
+                n["B253_noms_courts"] += court
                 if not ok and len(exemples["ecarts"]) < 30:
                     exemples["ecarts"].append({"orig": p["valeur"], "unite": p["unite"], "valeur": v["valeur"],
                                                "rendu": corps, "jeton": jeton})
@@ -168,14 +201,19 @@ def main() -> int:
 
     SORTIE.mkdir(exist_ok=True)
     longueurs.sort()
+    longueurs_b253.sort()
     resume = {"compteurs": dict(sorted(n.items())), "phrases_fautives": b,
               "longueur_du_nom_ecrit_par_le_code": {"mediane": longueurs[len(longueurs) // 2],
                                                     "p90": longueurs[int(len(longueurs) * 0.9)],
-                                                    "max": longueurs[-1]} if longueurs else {}}
+                                                    "max": longueurs[-1]} if longueurs else {},
+              "longueur_du_nom_avec_B253": {"mediane": longueurs_b253[len(longueurs_b253) // 2],
+                                            "p90": longueurs_b253[int(len(longueurs_b253) * 0.9)],
+                                            "max": longueurs_b253[-1]} if longueurs_b253 else {}}
     (SORTIE / "resume.json").write_text(json.dumps(resume, ensure_ascii=False, indent=1), encoding="utf-8")
     (SORTIE / "exemples.json").write_text(json.dumps(exemples, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(resume, ensure_ascii=False, indent=1))
-    ok_a = n["A_non_resolus"] == 0 and n["A_ecarts"] == 0
+    ok_a = (n["A_non_resolus"] == 0 and n["A_ecarts"] == 0 and n["A2_non_resolus"] == 0 and n["A2_ecarts"] == 0
+            and n["A2_jetons"] == n["A_jetons"])
     ok_b = all(x["chiffres_libres_tel_quel"] for x in b.values()) and b["saint_charles_v2p"]["lieu_concurrent_jeton_d_aix"]
     print(f"critère A {'TENU' if ok_a else 'NON TENU'} ; critère B {'TENU' if ok_b else 'NON TENU'}")
     return 0 if ok_a and ok_b else 1
