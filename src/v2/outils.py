@@ -24,6 +24,7 @@ et résout `zone_visee`. Leviers :
 from __future__ import annotations
 
 import difflib
+import hashlib
 import json
 import os
 import re
@@ -72,6 +73,17 @@ UNITE_VERIF = {"%": "pct", "EUR": "eur", "places": "places", "candidats": "effec
                "diplômés": "effectif"}
 INSERTION_UNITE = {"%": "pct", "euros": "eur", "diplômés": "effectif"}   # unités de `format_d.INSERTION_RENDUE`
 AUTRES_MAX = 12
+# Train P2 (B241, décision de Jarvis du 28/10 : on informe le modèle de l'ensemble au lieu de corriger sa prose) : bornes
+# de l'ensemble lu. Recette P1 : « les formations paramédicales publiques coûtent entre 0 et 175 € par an », tiré de 3
+# fiches lues (V-SAN-20.0) alors que psup:26013 (ergothérapie, publique) est à 1 709 € ; « 2 sur 3 dans le meilleur des
+# cas » pour des BTS dont une fiche lue était à 3 sur 4 (BTS électrotechnique à Marseille). Champs : ceux que les deux
+# témoins généralisent, plus le taux d'accès. Recherche : sur TOUT l'ensemble filtré ; lecture : sur les fiches lues.
+BORNES_RECHERCHE = (("cout.scolarite_annuel_eur", None, "coût de scolarité annuel", "eur", "€"),
+                    ("taux_acces", "2025", "taux d'accès (session 2025)", "pct", "%"))
+BORNES_LECTURE = (("cout.scolarite_annuel_eur", "coût de scolarité annuel", "€"),
+                  ("taux_acces@2025", "taux d'accès (session 2025)", "%"),
+                  ("insertion.taux_emploi_6m", "taux d'emploi à 6 mois", "%"),
+                  ("insertion.taux_emploi_12m", "taux d'emploi à 12 mois", "%"))
 # trouver_formation, filtre commune : dans la commune ou à moins de ce rayon de son centre. Mesure du palier 1 (25/09) :
 # les formations de l'Université Grenoble Alpes sont à Saint-Martin-d'Hères, l'élève et le modèle écrivent « Grenoble »
 # (F-NINF-21 et F-NSAN-10 : 0 candidat). Amendement v2 du contrat, section 3.
@@ -113,7 +125,11 @@ SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine",
              # Train P2 (B260) : la note « on n'entre pas en pharmacie après le bac » malgré un filtre de types sans PASS ni LAS.
              "note_sante_sur_types",
              # Train P2 (B240) : la recherche par commune sans les fiches du même établissement hors de la commune.
-             "ailleurs_ignore")
+             "ailleurs_ignore",
+             # Train P2 (B241) : recherche et lecture sans les bornes de l'ensemble.
+             "bornes_ignorees",
+             # Train P2 (B220) : aucune chaîne de procédure du lot L4.
+             "chaines_l4_ignorees")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -139,18 +155,19 @@ TypeFormationEco = Literal["pass", "las", "licence", "but", "bts", "cpge", "cupg
                            "ecole_ingenieur", "titre_pro", "cs", "dcg"]
 DESCRIPTION_TYPES_ECO = ("« licence » inclut les LAS ; « cs » : certificats de spécialisation (CS) ; « dcg » : diplôme de "
                          "comptabilité et de gestion (DCG)")
-# Train P2 (v2s, ordre 2026-10-28-0840, B221) : les types stockés du lot L4 (table des types, T15 à T24), filtrables en
+# Train P2 (v2s, ordre 2026-10-28-0840, B221) : les types stockés du lot L4 (table des types, T15 à T25), filtrables en
 # v2s seulement ; les versions antérieures gardent leur énumération et leur catalogue à l'octet. Mesure du 28/10 sur la
-# base L4 (canonique 92be44487f57) : 21 types stockés, dont ces 8 (bpjeps 147, dejeps 3, deust 102, dn_made 329, dna 57,
-# ecole_art 36, efts 450, iep 46). « fcil » et « dsp » (T23, T25) n'y portent aucune fiche : hors de l'énumération, un
-# type filtrable sans fiche rendrait 0 ; verifier_types refusera la base qui en portera.
-TYPES_P2 = ("efts", "deust", "dn_made", "dna", "ecole_art", "bpjeps", "dejeps", "iep")
+# base L4 (canonique 92be44487f57) : 21 types stockés, dont 8 du lot (bpjeps 147, dejeps 3, deust 102, dn_made 329, dna
+# 57, ecole_art 36, efts 450, iep 46). « fcil » et « dsp » y entrent avec P2 : retypage des fiches d'avant (Matteo 13712,
+# section 6) et motif de T25 réparé (il portait un caractère de retour arrière au lieu de « \b », 28/10).
+TYPES_P2 = ("efts", "deust", "dn_made", "dna", "ecole_art", "bpjeps", "dejeps", "iep", "fcil", "dsp")
 TypeFormationL4 = Literal[(*get_args(TypeFormationEco), *TYPES_P2)]
 DESCRIPTION_TYPES_L4 = (DESCRIPTION_TYPES_ECO + " ; « efts » : diplômes d'État du travail social (éducateur spécialisé, "
                         "assistant de service social, éducateur de jeunes enfants...) ; « deust » : DEUST ; « dn_made » : "
                         "DN MADE (métiers d'art et design) ; « dna » : diplôme national d'art ; « ecole_art » : autres "
                         "formations des écoles supérieures d'art ; « bpjeps », « dejeps » : brevet et diplôme d'État de la "
-                        "jeunesse, de l'éducation populaire et du sport ; « iep » : instituts d'études politiques (Sciences Po)")
+                        "jeunesse, de l'éducation populaire et du sport ; « iep » : instituts d'études politiques (Sciences Po) ; « fcil » : "
+                        "formations complémentaires d'initiative locale ; « dsp » : diplômes de spécialisation professionnelle")
 # Lot B (docs/forme/CONTRAT-forme-lotB.md, section 4.2) : libellés fixes, jamais un code brut à l'écran. Table fixe et
 # non lue dans la base : le libellé le plus fréquent de `diplome_sante` est « DTS Imagerie médicale et radiologie
 # thérapeutique » (36 sur 185, mesuré le 01/10), qui nommerait mal toute la catégorie (amendement v1.1 du contrat).
@@ -161,7 +178,7 @@ TYPES_PHRASE = {"pass": "PASS", "las": "LAS", "licence": "licences", "but": "BUT
                 "titre_pro": "titres professionnels", "cs": "certificats de spécialisation", "dcg": "DCG",
                 "efts": "diplômes du travail social", "deust": "DEUST", "dn_made": "DN MADE",
                 "dna": "diplômes nationaux d'art (DNA)", "ecole_art": "écoles supérieures d'art", "bpjeps": "BPJEPS",
-                "dejeps": "DEJEPS", "iep": "IEP (Sciences Po)"}
+                "dejeps": "DEJEPS", "iep": "IEP (Sciences Po)", "fcil": "FCIL", "dsp": "DSP"}
 # B29, lot ménage (go de Matteo 11950) : types de la base que le filtre `types` n'admet pas, chacun avec sa raison. Les
 # énumérations restent déclarées (le catalogue du modèle ne bouge pas à l'octet) ; c'est l'ouverture qui vérifie
 # qu'elles suivent la base (verifier_types). Mesure du 09/10 sur 943d7a1d9d2d : 13 types stockés = 11 filtrables + ces 2.
@@ -1089,7 +1106,7 @@ class Outils:
                                        "majeure"}
         return {"filtres_appliques": appliques, "nb_resultats": len(gardes), "tronque": len(gardes) > p.limite,
                 "limite": p.limite, "ecartees_non_disponible": res["ecartees_non_disponible"],
-                "resultats": gardes[:p.limite], "sources": res["sources"]}
+                "resultats": gardes[:p.limite], "sources": res["sources"], "ids_tous": [x["id"] for x in gardes]}
 
     def _roles(self, fid: str, cles) -> set[str]:
         """Rôles (principal, secondaire) de la fiche dans ces domaines ; même ensemble que la requête par fiche sur
@@ -1193,7 +1210,52 @@ class Outils:
         if secondaires:
             r.texte = r.texte.replace(self.perimetre_vide, secondaires + "\n" + self.perimetre_vide, 1) \
                 if self.perimetre_vide in r.texte else r.texte + "\n" + secondaires
+        if res["nb_resultats"] > 1 and self.l4:
+            ids = res.get("ids_tous")
+            if ids is None:
+                ids = ([x["id"] for x in bc.chercher_formations(
+                    self.base, intitule_contient=p.intitule_contient, limite=None, **kw)["resultats"]]
+                       if res["tronque"] else [x["id"] for x in res["resultats"]])
+            self._bornes_ensemble(r, ids, res["filtres_appliques"])
         return r
+
+    def _bornes_ensemble(self, r: Resultat, ids: list[str], filtres: dict) -> None:
+        """B241 : min, max et nombre de fiches renseignées de chaque champ de BORNES_RECHERCHE sur TOUTES les fiches de
+        la recherche (pas seulement les listées), en une ligne et en valeurs structurées : l'ensemble (id `ens:`, clé
+        `champ:min|max|n`) et les deux fiches aux bornes (leur id et leur clé, comme une valeur de fiche). Rien sous 2
+        fiches renseignées. Levier `bornes_ignorees`."""
+        if sabotage() == "bornes_ignorees" or len(ids) < 2:
+            return
+        ens = "ens:" + hashlib.sha256(json.dumps(filtres, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:8]
+        morceaux = []
+        for champ, session, lib, unite, symbole in BORNES_RECHERCHE:
+            lus = []
+            for i in range(0, len(ids), 900):
+                lot = ids[i:i + 900]
+                lus += self.base.con.execute(
+                    f"SELECT id, valeur_num, source_id FROM valeur WHERE champ = ? AND statut = 'disponible' "
+                    f"AND valeur_num IS NOT NULL AND (? IS NULL OR session = ?) AND id IN ({','.join('?' * len(lot))})",
+                    (champ, session, session, *lot)).fetchall()
+            if len({x[0] for x in lus}) < 2:
+                continue
+            bas, haut = min(lus, key=lambda x: (x[1], x[0])), max(lus, key=lambda x: (x[1], x[0]))
+            n = len({x[0] for x in lus})
+            portee = f"ensemble : sur les {len(ids)} formations de cette recherche, {n} renseignées"
+            morceaux.append(f"{lib} de {_fr(bas[1])} {symbole} [{bas[0]}] à {_fr(haut[1])} {symbole} [{haut[0]}] "
+                            f"({n} renseignées)")
+            cle = champ if session is None else f"{champ}@{session}"
+            for borne, x in (("min", bas), ("max", haut)):
+                libelle = f"{lib[0].upper()}{lib[1:]}, {'minimum' if borne == 'min' else 'maximum'} sur les {len(ids)} formations de cette recherche"
+                r.valeurs.append({"valeur": float(x[1]), "unite": unite, "id": ens, "cle": f"{cle}:{borne}",
+                                  "source_id": x[2], "portee": portee, "libelle": libelle})
+                r.valeurs.append({"valeur": float(x[1]), "unite": unite, "id": x[0], "cle": cle, "source_id": x[2],
+                                  "portee": None, "libelle": f"{lib[0].upper()}{lib[1:]}"})
+            r.valeurs.append({"valeur": float(n), "unite": "effectif", "id": ens, "cle": f"{cle}:n",
+                              "source_id": None, "portee": portee, "libelle": f"Formations renseignées pour {lib}"})
+        if morceaux:
+            r.texte += (f"\nSur les {len(ids)} formations de cette recherche (toutes, pas seulement celles listées) : "
+                        + " ; ".join(morceaux) + ". Une fourchette ou un « au mieux » se lit ici, pas sur les fiches listées.")
+            r.meta["bornes"] = ens
 
     def _compter_cs(self, filiere: str, kw: dict) -> int:
         """B26, M3 : fiches CS de cette filière qui passent les autres filtres de la recherche (types, filières, tri et
@@ -1288,7 +1350,7 @@ class Outils:
         appliques = {**appliques, "intitule_contient": p.intitule_contient, "intitule_regle": regle}
         res = {"filtres_appliques": appliques, "nb_resultats": len(gardes), "tronque": len(gardes) > p.limite,
                "limite": p.limite, "ecartees_non_disponible": ecartees, "resultats": gardes[:p.limite],
-               "sources": sources}
+               "sources": sources, "ids_tous": [x["id"] for x in gardes]}
         if kw.get("domaines"):
             par = {}
             for x in gardes:
@@ -1390,6 +1452,29 @@ class Outils:
             texte, meta, valeurs = pp.chaine(voie, concours=concours)
         return Resultat(texte=texte, valeurs=valeurs, meta=meta)
 
+    def _chaine_l4(self, fid: str | None) -> Resultat | None:
+        """B220 (train P2) : la chaîne de procédure d'une fiche du lot L4 (src/v2/chaines_l4.py), rendue par `suites` et
+        par `metiers`. None si la fiche n'en a pas, ou hors de la v2s."""
+        from src.v2 import chaines_l4 as cl
+        if not self.l4 or not fid:
+            return None
+        f = self.par_id.get(fid.strip("[] "))
+        cle = cl.cle_de_fiche(f)
+        if cle is None:
+            return None
+        texte, meta, valeurs = cl.chaine(cle, f"[{f['id']}] {f['intitule']}")
+        return Resultat(texte=texte, valeurs=valeurs, meta=meta)
+
+    @staticmethod
+    def _avec_chaine(r: Resultat, chaine: Resultat | None) -> Resultat:
+        """B220 : la chaîne ajoutée après la sortie de l'outil, ses enregistrements citables joints."""
+        if chaine is None:
+            return r
+        r.texte += "\n\n" + chaine.texte
+        r.meta = {**r.meta, "enregistrements": {**(r.meta.get("enregistrements") or {}),
+                                                **chaine.meta["enregistrements"]}, "chaine_l4": chaine.meta["chaine_l4"]}
+        return r
+
     def suites(self, p: Suites, etat=None) -> Resultat:
         """Mentions de master compatibles avec une mention de licence (annexe de l'arrêté du 29/06/2026), lues dans
         la vue lien_lu (liens exact_code ou valide d'une source ouverte, contrat débouchés 17.6). Une prépa : sa chaîne
@@ -1401,6 +1486,16 @@ class Outils:
             prepa = self._prepa(p.id, p.mention, getattr(p, "concours", None))
             if prepa is not None:
                 return prepa
+        # B220 : une formation du lot L4 n'a pas de suite dans l'annexe des masters, sa chaîne la remplace ; une licence
+        # de droit garde ses suites, la chaîne du droit (avocat, magistrat) s'y ajoute.
+        chaine = self._chaine_l4(p.id) if p.id and not p.mention else None
+        if chaine is None and p.mention and not p.id and norme_libelle(p.mention) == "DROIT" and self.l4 \
+                and sabotage() != "chaines_l4_ignorees":
+            from src.v2 import chaines_l4 as cl
+            texte, meta, valeurs = cl.chaine("droit", "licence Droit")
+            chaine = Resultat(texte=texte, valeurs=valeurs, meta=meta)
+        if chaine is not None and chaine.meta["chaine_l4"] != "droit":
+            return chaine
         if getattr(p, "concours", None):
             raise bc.FiltreInvalide("« concours » ne s'emploie que pour une prépa (MPSI, MP2I)")
         if bool(p.mention) == bool(p.id):
@@ -1449,8 +1544,8 @@ class Outils:
                            "Libellé à reprendre pour chaque suite : « " + LIBELLE_SUITE.format(
                                licence="[mention de licence]", master="[mention de master]") + " »",
                            *lignes, f"Source : {src[0]}, {src[1]}" if src else ""]).strip()
-        return Resultat(texte=texte, meta={"nb": len(set(mentions)), "mentions_master": sorted(set(mentions)),
-                                           "licences": [couvertes[x] for x in licences]})
+        return self._avec_chaine(Resultat(texte=texte, meta={"nb": len(set(mentions)), "mentions_master": sorted(set(mentions)),
+                                                             "licences": [couvertes[x] for x in licences]}), chaine)
 
     def metiers(self, p: Metiers, etat=None) -> Resultat:
         """Contrat Métiers 6 : une seule entrée ; lecture des vues métiers (liens relus, sources ouvertes)."""
@@ -1485,6 +1580,10 @@ class Outils:
                 texte, meta, valeurs = mt.vers_parcours_v06(con, self.table_metiers, p.metier, niveau)
             else:
                 texte, meta, valeurs = mt.depuis_formation_v06(con, self.par_id, p.id, p.mention)
+                # B220 : la chaîne de procédure d'une fiche du lot L4 (pas celle du droit : ses métiers suffisent ici).
+                chaine = self._chaine_l4(p.id) if p.id else None
+                if chaine is not None and chaine.meta["chaine_l4"] != "droit":
+                    return self._avec_chaine(Resultat(texte=texte, valeurs=valeurs, meta=meta), chaine)
             return Resultat(texte=texte, valeurs=valeurs, meta=meta)
         if p.metier:
             niveau = getattr(getattr(etat, "profil", None), "niveau_actuel", None)    # M7 : public de la transition
@@ -1539,12 +1638,31 @@ class Outils:
         if len(res) == 1:
             return res[0]
         tete = "Définitions données une fois par notion, avec la première fiche qui la porte."
-        return Resultat(texte=tete + "\n\n" + "\n\n---\n\n".join(r.texte for r in res),
+        bornes = self._bornes_lues([v for r in res for v in r.valeurs], len(res))
+        return Resultat(texte=tete + "\n\n" + "\n\n---\n\n".join(r.texte for r in res) + bornes,
                         valeurs=[v for r in res for v in r.valeurs],
                         ids=[i for r in res for i in r.ids],
                         meta={"detail": p.detail, "fiches": len(res),
                               "valeurs_rendues": sum(r.meta["valeurs_rendues"] for r in res),
                               "valeurs_fiche": sum(r.meta["valeurs_fiche"] for r in res)})
+
+    def _bornes_lues(self, valeurs: list[dict], nb_fiches: int) -> str:
+        """B241 : sur les fiches lues dans cet appel, min et max des champs de BORNES_LECTURE portés par au moins deux
+        fiches (valeurs de la fiche elle-même, pas d'un prédécesseur), avec la fiche de chaque borne. Rien en v2r."""
+        if not self.l4 or sabotage() == "bornes_ignorees":
+            return ""
+        morceaux = []
+        for cle, lib, symbole in BORNES_LECTURE:
+            vs = [v for v in valeurs if v.get("cle") == cle and not v.get("portee")]
+            if len({v["id"] for v in vs}) < 2:
+                continue
+            bas, haut = min(vs, key=lambda v: (v["valeur"], v["id"])), max(vs, key=lambda v: (v["valeur"], v["id"]))
+            morceaux.append(f"{lib} de {_fr(bas['valeur'])} {symbole} [{bas['id']}] à {_fr(haut['valeur'])} {symbole} "
+                            f"[{haut['id']}] ({len({v['id'] for v in vs})} fiches)")
+        if not morceaux:
+            return ""
+        return (f"\n\nSur les {nb_fiches} fiches lues dans cet appel : " + " ; ".join(morceaux)
+                + ". Une fourchette ou un « au mieux » sur ces fiches se lit ici.")
 
     def _lire_une(self, id_: str, detail_demande: bool, definies: set[str] | None = None) -> Resultat:
         f = self.formats

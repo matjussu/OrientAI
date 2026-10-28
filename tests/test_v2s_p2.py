@@ -52,9 +52,21 @@ def test_catalogue_v2s_change_les_seuls_trois_outils_qui_filtrent_par_type():
                                                                  "trouver_formation"]
 
 
-def test_types_p2_sont_ceux_du_lot_l4_moins_les_deux_sans_fiche():
-    # « fcil » et « dsp » ne portent aucune fiche sur la base L4 (mesure du 28/10) ; les autres sont tous filtrables.
-    assert set(TYPES_L4) - set(o.TYPES_P2) == {"fcil", "dsp"}
+def test_aucun_caractere_de_controle_dans_les_tables_de_reference():
+    """Train P2 : le motif de T25 portait un caractère de retour arrière (« \\x08 ») au lieu de « \\b », écrit sans chaîne
+    brute ; la règle n'a jamais rien typé (aucune fiche « dsp » sur la base L4, mesure du 28/10). Tout octet de contrôle
+    hors tabulation et fin de ligne dans une table de data/reference est une faute."""
+    import re
+    tables = sorted((RACINE / "data/reference").rglob("*.csv"))
+    assert len(tables) > 30                       # une preuve sur zéro table ne prouve rien
+    fautes = [(p.name, i) for p in tables for i, l in enumerate(p.read_bytes().split(b"\n"), 1)
+              if re.search(rb"[\x00-\x08\x0b\x0c\x0e-\x1f]", l)]
+    assert fautes == []
+
+
+def test_types_p2_sont_les_types_du_lot_l4():
+    # « fcil » et « dsp » entrent avec P2 (retypage 13712 et motif de T25 réparé) : tous les types du lot sont filtrables.
+    assert set(TYPES_L4) == set(o.TYPES_P2)
     assert set(o.TYPES_P2) <= set(get_args(o.TypeFormationL4)) and set(o.TYPES_P2) <= set(o.TYPES_PHRASE)
     assert not set(o.TYPES_P2) & set(get_args(o.TypeFormationEco))
 
@@ -64,8 +76,8 @@ def test_verifier_types_refuse_les_types_l4_sans_la_v2s_et_les_accepte_avec():
     with pytest.raises(ValueError, match="ni filtrables ni exclus"):
         o.verifier_types(base)
     o.verifier_types(base, l4=True)
-    with pytest.raises(ValueError, match="'fcil'"):
-        o.verifier_types([*base, "fcil"], l4=True)
+    with pytest.raises(ValueError, match="'type_inconnu'"):
+        o.verifier_types([*base, "type_inconnu"], l4=True)
 
 
 def test_un_type_filtrable_sans_libelle_refuse_l_ouverture_de_la_v2s(monkeypatch):
@@ -88,7 +100,10 @@ def test_la_base_l4_ouvre_en_v2s_et_pas_sans():
         outils_servis(str(BASE), True, l4=False)
     outils = outils_servis(str(BASE), True)
     r = outils.executer("lister_valeurs", {"champ": "type"}, EtatConversation())
-    for t in o.TYPES_P2:
+    with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
+        en_base = {x for (x,) in con.execute("SELECT DISTINCT type FROM formation")} & set(o.TYPES_P2)
+    assert len(en_base) >= 8
+    for t in en_base:
         assert f"{t} (" in r.texte, t
 
 
@@ -98,7 +113,9 @@ def test_filtre_par_type_l4_rend_toutes_les_fiches_du_type():
     outils = outils_servis(str(BASE), True, l4=True)
     with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
         comptes = dict(con.execute("SELECT type, count(*) FROM formation GROUP BY type"))
-    for t in o.TYPES_P2:
+    presents = sorted(set(comptes) & set(o.TYPES_P2))
+    assert len(presents) >= 8          # base L4 : 8 types du lot ; base P2 : 10 (fcil et dsp, B264)
+    for t in presents:
         r = outils.executer("chercher_formations", {"types": [t], "limite": 1}, EtatConversation())
         assert r.erreur is None
         assert (f"{comptes[t]} formation(s) trouvée(s)" in r.texte), (t, r.texte[:200])
@@ -169,3 +186,108 @@ def test_commune_francaise_ne_signale_pas_les_autres_sites_en_france():
     r = outils.executer("trouver_formation", {"texte": "BUT informatique", "commune": "Montreuil", "types": ["but"]},
                         EtatConversation())
     assert r.erreur is None and "ailleurs" not in r.meta and "À l'étranger" not in r.texte
+
+
+# ── B241 : bornes de l'ensemble lu ───────────────────────────────────────────────────────────────
+class _StubBornes:
+    l4 = True
+
+
+@pytest.mark.parametrize("sabotage", [None, "bornes_ignorees"])
+def test_bornes_lues_sur_au_moins_deux_fiches(monkeypatch, sabotage):
+    if sabotage:
+        monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", sabotage)
+    vs = [{"id": "a", "cle": "insertion.taux_emploi_12m", "valeur": 58.0, "portee": None},
+          {"id": "b", "cle": "insertion.taux_emploi_12m", "valeur": 73.0, "portee": None},
+          {"id": "c", "cle": "insertion.taux_emploi_12m", "valeur": 99.0, "portee": "predecesseur"},
+          {"id": "a", "cle": "cout.scolarite_annuel_eur", "valeur": 175.0, "portee": None}]
+    t = o.Outils._bornes_lues(_StubBornes(), vs, 3)
+    if sabotage:
+        assert t == ""
+    else:
+        # le prédécesseur n'entre pas dans les bornes ; un champ porté par une seule fiche ne fait pas de fourchette
+        assert "de 58 % [a] à 73 % [b] (2 fiches)" in t and "coût" not in t and "99" not in t
+
+
+@SANS_BASE_L4
+@pytest.mark.parametrize("sabotage", [None, "bornes_ignorees"])
+def test_v_san_20_le_cout_max_de_l_ensemble_contredit_0_a_175(monkeypatch, sabotage):
+    """Recette P1, V-SAN-20.0 : l'appel du modèle, rejoué. psup:26013 (ergothérapie, publique, 1 709 € par an) est dans
+    l'ensemble filtré ; le maximum rendu ne peut pas être sous lui."""
+    from src.eval.couverture.acces import outils_servis
+    if sabotage:
+        monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", sabotage)
+    outils = outils_servis(str(BASE), True)
+    r = outils.executer("chercher_formations", {"limite": 5, "statut": "public", "types": ["diplome_sante"]},
+                        EtatConversation())
+    hauts = [v for v in r.valeurs if v["cle"] == "cout.scolarite_annuel_eur:max"]
+    if sabotage:
+        assert not hauts and "Sur les" not in r.texte
+    else:
+        with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
+            ergo = con.execute("SELECT valeur_num FROM valeur WHERE id = 'psup:26013' "
+                               "AND champ = 'cout.scolarite_annuel_eur'").fetchone()[0]
+        assert ergo == 1709 and hauts and hauts[0]["valeur"] >= ergo
+        assert hauts[0]["portee"].startswith(f"ensemble : sur les {r.meta['nb_resultats']} formations")
+
+
+@SANS_BASE_L4
+def test_bts_marseille_la_borne_haute_lue_est_le_cfa():
+    """Recette P1 et témoins de prod du 28/10 : « 2 sur 3 dans le meilleur des cas » alors que le CFA est à 3 sur 4."""
+    from src.eval.couverture.acces import outils_servis
+    outils = outils_servis(str(BASE), True)
+    ids = ["psup:2566", "psup:2608", "psup:2777", "psup:2802", "psup_app:18218"]
+    r = outils.executer("lire_fiche", {"ids": ids}, EtatConversation())
+    cfa = max(v["valeur"] for v in r.valeurs if v["id"] == "psup_app:18218" and v["cle"] == "insertion.taux_emploi_12m")
+    assert cfa >= 70 and f"à {int(cfa)} % [psup_app:18218]" in r.texte
+
+
+# ── B220 : chaînes de procédure du lot L4 ─────────────────────────────────────────────────────────
+def test_chaque_regle_des_chaines_l4_est_un_enregistrement_citable():
+    from src.v2 import chaines_l4 as cl
+    ids = set()
+    for cle, c in cl.CHAINES.items():
+        texte, meta, _ = cl.chaine(cle, "x")
+        assert len(meta["enregistrements"]) == len(c["regles"]) >= 3, cle
+        for i, e in meta["enregistrements"].items():
+            assert f"[[{i}]]" in texte and e["texte"] and e["source"]["url"].startswith("https://")
+        ids |= set(meta["enregistrements"])
+    assert len(ids) == sum(len(c["regles"]) for c in cl.CHAINES.values())       # aucun identifiant partagé
+
+
+def test_chaines_l4_par_type_et_levier(monkeypatch):
+    from src.v2 import chaines_l4 as cl
+    assert cl.cle_de_fiche({"type": "efts"}) == "travail_social" and cl.cle_de_fiche({"type": "iep"}) == "iep"
+    assert cl.cle_de_fiche({"type": "licence", "filiere": "Droit"}) == "droit"
+    assert cl.cle_de_fiche({"type": "bts", "filiere": "Droit"}) is None
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "chaines_l4_ignorees")
+    assert cl.cle_de_fiche({"type": "efts"}) is None
+
+
+@SANS_BASE_L4
+@pytest.mark.parametrize("sabotage", [None, "chaines_l4_ignorees"])
+def test_suites_d_une_fiche_efts_et_d_une_licence_de_droit(monkeypatch, sabotage):
+    from src.eval.couverture.acces import outils_servis
+    if sabotage:
+        monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", sabotage)
+    outils = outils_servis(str(BASE), True)
+    with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
+        efts = con.execute("SELECT min(id) FROM formation WHERE type = 'efts'").fetchone()[0]
+    r = outils.executer("suites", {"id": efts}, EtatConversation())
+    if sabotage:
+        assert "grade de licence" not in r.texte
+    else:
+        assert r.meta["chaine_l4"] == "travail_social" and "grade de licence [[l-" in r.texte
+    r = outils.executer("suites", {"mention": "Droit"}, EtatConversation())
+    assert "mentions de master compatibles" in r.texte                       # les suites officielles restent
+    assert ("CRFPA" in r.texte) != bool(sabotage)
+
+
+# ── B244 : « analyste » n'est plus lu comme psychanalyste ─────────────────────────────────────────
+@SANS_BASE_L4
+def test_c5_ne_lit_plus_analyste_comme_psychanalyste(monkeypatch):
+    from src.v2 import metiers as mt
+    with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
+        assert "ANALYSTE" not in mt.lexique(con)
+        monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "pluriels_et_formes")    # levier existant : liste d'exclusion ignorée
+        assert mt.lexique(con).get("ANALYSTE", (None,))[0] == "met:MET.279"

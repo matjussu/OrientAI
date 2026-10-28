@@ -85,11 +85,9 @@ def _src_v2() -> tuple[dict, set, set, set]:
 
 def test_table_coherente_avec_src_v2():
     # Lot L3 : les CPGE littéraires (L10 à L12) posent lettres_com et sciences_humaines par une ligne de règle. Train P1
-    # (B180, B215) : leur ligne de perimetre.json est écrite. Train P2 (v2s, B221) : les types du lot L4 sont filtrables,
-    # sauf « dsp » et « fcil », sans aucune fiche sur la base L4 (mesure du 28/10, tests/test_v2s_p2.py). Exactement eux.
-    assert ecarts_avec_src_v2(Inclusion.charger(), *_src_v2()) == [
-        f"type {t!r} : posé par la construction, ni filtrable ni exclu nommément dans src/v2/outils.py"
-        for t in ("dsp", "fcil")]
+    # (B180, B215) : leur ligne de perimetre.json est écrite. Train P2 (v2s, B221) : tous les types du lot L4 sont
+    # filtrables, « fcil » et « dsp » compris (retypage 13712, motif de T25 réparé). Plus aucun écart.
+    assert ecarts_avec_src_v2(Inclusion.charger(), *_src_v2()) == []
 
 
 def test_coherence_src_v2_rougit_sur_un_domaine_ou_un_type_oublie(tmp_path):

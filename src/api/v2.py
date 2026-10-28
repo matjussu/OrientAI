@@ -216,7 +216,7 @@ ATTENDU_V2R = {**ATTENDU_V2P, "src_v2_sha": "bcfb243c8b67", "corpus_sha": "7854a
 # L4, ordre 2026-10-27-1555, canonique 92be44487f57, fichier a664df8297eb, docs/couverture/l4/RAPPORT-L4.md : faits de L3,
 # P1 et v2p inchangés). PROVISOIRES, relevées par `docs/couverture/p2/relever_empreintes.py` sur l'arbre en cours de lot :
 # la base et le corpus changeront avec la reconstruction de P2 ; relevé final sur `git archive`, avant la recette.
-ATTENDU_V2S = {**ATTENDU_V2R, "src_v2_sha": "0dd139250d74",
+ATTENDU_V2S = {**ATTENDU_V2R, "src_v2_sha": "0ba2e61f10a5",
                "base_sha256": "a664df8297eba29bdea5edee27e00a4a1b1fa488b685fe7525b2bea66f5a959d"}
 ATTENDU = ATTENDU_V2S   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
