@@ -16,6 +16,20 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 29/10/2026, ~12h00 Paris : go recette 13774, éclaireurs joués, K-P2f réparé (B276, B277, B278) ; attente du signal de recette
+
+**Suite : au signal de Jarvis, avenant daté à `results/multiversion/2026-10-29_recette_v2s/REGLE.md` (B276, B277, B278,
+empreintes), commit avant le premier appel, puis la recette (5 bancs, plafonds 13,70 USD, contrôle d'artefacts
+`src/eval/multiversion/artefacts.py` branché sur chaque lanceur). STOP avant le juge (section 7 du plan).**
+
+- Éclaireur (30 tours, 1,3148 USD, `results/demo/2026-10-29-p2-eclaireur/`) : K-P2f rouge, B276 ; éclaireur court
+  (5 tours, 0,1944 USD, `results/demo/2026-10-29-p2-eclaireur-court/`) : K-P2f vert sur les 5. Total 1,5092 USD.
+- B276 : libellé devenirenseignant dérivé, base a54f69f9a042 / 2384ae0c4182 (diff : une ligne de `source`).
+- B277 : 16 sections des chaînes au corpus (a553acf4db99), index 2e64e7f8d79f (Jarvis). B278 : table métier -> chaîne
+  (38 lignes validées par Jarvis), `metiers` par nom et `lire_fiche` ; texte validé par Jarvis.
+- Empreintes : `src_v2_sha` 6bc4f7b1fc4a, base a54f69f9a042, corpus a553acf4db99, prompt v8 (60ddaa7b).
+- Règle durable de Matteo 13779 : contrôle d'artefacts après le 1er tour de tout banc payant.
+
 ## 29/10/2026, ~10h50 Paris : PRÉREQUIS DE LA RECETTE P2 FAITS, attente du go de Matteo (budget présenté par Jarvis)
 
 **Suite : go de Matteo sur `docs/couverture/p2/PLAN-recette-p2.md` et `QUESTIONS-eclaireur-p2.md` (relayé par Jarvis
