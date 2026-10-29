@@ -301,3 +301,20 @@ def test_b298_falsification_modificateur_garde(monkeypatch):
     e = "Montperrin [[psup:39213]] : un peu moins d'1 sur 2 des candidats."
     r = pj.appliquer(e, e.replace("1 sur 2", "[[psup:39213#Taux d'accès~]]"), VALEURS, IDS)
     assert "d'[[psup:39213#" in r["texte"]                          # le défaut « plus d'56 % » revient
+
+
+B303_ENTREE = "Saint-Charles [[psup:39214]] : une proposition à 6 candidats sur 10 (62 %)."
+B303_SORTIE = ("Saint-Charles [[psup:39214]] : une proposition à [[psup:39214#Taux d'accès~]] "
+               "([[psup:39214#Taux d'accès]]).")
+
+
+def test_b303_nombre_discordant_entre_parentheses_jamais_double_parenthese():
+    """Éclaireur 2 du 29/10, V-INF-06.0 : « (62 %) » pour 51 % devenait « ((chiffre à vérifier ...)) »."""
+    r = pj.appliquer(B303_ENTREE, B303_SORTIE, VALEURS, IDS)
+    assert not any(p["concorde"] for p in r["paires"])
+    assert "((" not in r["texte"] and "))" not in r["texte"] and ch.FICHE in r["texte"]
+
+
+def test_b303_falsification_parenthese_doublee(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "parenthese_doublee")
+    assert "((" in pj.appliquer(B303_ENTREE, B303_SORTIE, VALEURS, IDS)["texte"]

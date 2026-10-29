@@ -93,7 +93,7 @@ def test_v1_nombres_rendus_par_le_code_et_appel_compte(monkeypatch):
 def test_v1_modele_et_reglages_de_l_appel():
     """L'effort passe en HTTP brut (B296), et l'instrument est celui de la règle."""
     assert v2rb.REGLAGES_POSE == {"reasoning_effort": "low", "max_tokens": 4000} and v2rb.MODELE_POSE == "glm-5.3"
-    assert v2rb.sha_instrument() == v2rb.INSTRUMENT_SHA == "43150eec0758"
+    assert v2rb.sha_instrument() == v2rb.INSTRUMENT_SHA == "10888abf3ac5"
 
 
 # ─────────────────────────── V2 : repli vers la prod ───────────────────────────
@@ -236,3 +236,36 @@ def test_v6_falsification_retrait_par_jeton(monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "retrait_par_jeton")
     tour, _, _ = jouer(monkeypatch, DEUX, transforme=_deux)
     assert len(tour["trace"]["pose_jetons"]["phrases_retirees"]) == 2       # le défaut du 29/10 revient
+
+
+# ─────────────────────────── B305 : garde de temps de la réécriture (commune aux versions) ───────────────────────────
+
+def _v8_reecriture(apres_redaction):
+    """Le tour démarre à 0 ; une fois la 1re rédaction rendue (2 appels au modèle), l'horloge vaut `apres_redaction`."""
+    from src.v2.pipeline import EtatConversation
+    cerveau = Cerveau([_msg(appels=[("lire_fiche", {"ids": [SC]})]), _msg(FAUX), _msg("Bon courage.")])
+    cerveau.nouveau_releve()
+    p = Pipeline(cerveau, outils=OutilsFaux(), classifieur=FiltreFaux(), sommeil=lambda s: None, prompt="v8",
+                 horloge=lambda: apres_redaction if len(cerveau.recus) >= 2 else 0.0)
+    r = p.repondre("Une licence info à Marseille ?", EtatConversation())
+    return cerveau, r
+
+
+def test_b305_reecriture_sautee_pres_de_l_echeance():
+    """Il reste 10 s au tour après la 1re rédaction (110 s consommées) : la réécriture n'est pas tentée, le brouillon est
+    servi nettoyé, comme par le secours d'une échéance, et le chiffre non adossé ne part pas."""
+    cerveau, r = _v8_reecriture(110.0)
+    assert len(cerveau.recus) == 2
+    assert r["trace"]["reecriture_sautee"].startswith("échéance proche")
+    assert "99" not in r["reponse"] and not r["trace"].get("echeance")
+
+
+def test_b305_falsification_sans_garde_la_reecriture_part(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "reecriture_sans_garde")
+    cerveau, r = _v8_reecriture(110.0)
+    assert len(cerveau.recus) == 3 and "reecriture_sautee" not in r["trace"]
+
+
+def test_b305_temoin_avec_du_temps_la_reecriture_part():
+    cerveau, r = _v8_reecriture(1.0)
+    assert len(cerveau.recus) == 3 and "reecriture_sautee" not in r["trace"]

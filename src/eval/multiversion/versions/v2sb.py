@@ -13,6 +13,8 @@ from src.eval.multiversion.versions.v2rb import V2RB
 
 # Relevé par `sha_src_v2()` le 29/10 sur l'arbre de travail après le merge d'origin/main (7abafae2) dans
 # feat/verificateur-chiffres ; recopié dans l'avenant de la règle du tag.
+# Gardé tel quel après les correctifs B302, B303 et B305 du 29/10 au soir (src_v2_sha 3a82c050f7fa) : la v2sb est le
+# code MESURÉ à l'éclaireur 2 et refuse de démarrer sur un autre ; un éclaireur 3 aura sa version et sa règle.
 SRC_V2_SHA = "94d1a6f421f9"
 
 

@@ -269,7 +269,13 @@ def appliquer(entree: str, sortie: str, valeurs: list[dict], ids_rendus) -> dict
         if not p["concorde"]:
             if sens:
                 a = sens.start()
-            texte = texte[:a] + _a_la_place(texte, a, p["ecrit"]) + texte[b:]
+            remplace = _a_la_place(texte, a, p["ecrit"])
+            # B303 (éclaireur 2, 29/10, V-INF-06.0 : « ((chiffre à vérifier ...)) ») : un nombre seul entre parenthèses
+            # perd ses parenthèses, celles de FICHE les remplacent.
+            if (remplace == ch.FICHE and texte[a - 1:a] == "(" and texte[b:b + 1] == ")"
+                    and "parenthese_doublee" not in ch._leviers()):
+                a, b = a - 1, b + 1
+            texte = texte[:a] + remplace + texte[b:]
             continue
         # « environ [[...]] » : le code écrit lui-même « environ » quand son arrondi le demande ; jamais deux fois.
         avant = _ENVIRON_AVANT.search(texte[:a])

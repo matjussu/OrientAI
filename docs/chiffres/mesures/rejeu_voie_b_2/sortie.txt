@@ -1,0 +1,28 @@
+{
+ "tours": 15,
+ "defauts": {
+  "B297 modificateur devant le texte du code": {
+   "avant": 1,
+   "apres": 0
+  },
+  "B298 élision devant un nombre": {
+   "avant": 1,
+   "apres": 0
+  }
+ },
+ "phrases_retirees": {
+  "avant": 2,
+  "apres": 2
+ },
+ "valeurs_ecrites": {
+  "avant": 140,
+  "apres": 137
+ },
+ "gardes_v8": 3,
+ "discordants": 3,
+ "mot_change_servi": [],
+ "replis": [
+  "V-SAN-03.0"
+ ],
+ "temoin_mot_ajoute_vu_partout": true
+}

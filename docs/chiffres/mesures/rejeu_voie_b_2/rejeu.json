@@ -1,0 +1,415 @@
+[
+ {
+  "tour": "V-SAN-02.0",
+  "repli": false,
+  "jetons": 14,
+  "gardes_v8": 0,
+  "discordants": 0,
+  "valeurs_ecrites": {
+   "avant": 14,
+   "apres": 14
+  },
+  "phrases_retirees": {
+   "avant": [],
+   "apres": []
+  },
+  "defauts": {
+   "B297 modificateur devant le texte du code": {
+    "avant": 0,
+    "apres": 0
+   },
+   "B298 élision devant un nombre": {
+    "avant": 0,
+    "apres": 0
+   }
+  },
+  "mot_change_servi": null,
+  "temoin_mot_change_vu": true
+ },
+ {
+  "tour": "V-INF-06.0",
+  "repli": false,
+  "jetons": 7,
+  "gardes_v8": 0,
+  "discordants": 2,
+  "valeurs_ecrites": {
+   "avant": 5,
+   "apres": 5
+  },
+  "phrases_retirees": {
+   "avant": [],
+   "apres": []
+  },
+  "defauts": {
+   "B297 modificateur devant le texte du code": {
+    "avant": 0,
+    "apres": 0
+   },
+   "B298 élision devant un nombre": {
+    "avant": 0,
+    "apres": 0
+   }
+  },
+  "mot_change_servi": null,
+  "temoin_mot_change_vu": true
+ },
+ {
+  "tour": "V-INF-08.0",
+  "repli": false,
+  "jetons": 17,
+  "gardes_v8": 0,
+  "discordants": 0,
+  "valeurs_ecrites": {
+   "avant": 17,
+   "apres": 17
+  },
+  "phrases_retirees": {
+   "avant": [],
+   "apres": []
+  },
+  "defauts": {
+   "B297 modificateur devant le texte du code": {
+    "avant": 0,
+    "apres": 0
+   },
+   "B298 élision devant un nombre": {
+    "avant": 0,
+    "apres": 0
+   }
+  },
+  "mot_change_servi": null,
+  "temoin_mot_change_vu": true
+ },
+ {
+  "tour": "V-INF-09.0",
+  "repli": false,
+  "jetons": 4,
+  "gardes_v8": 0,
+  "discordants": 0,
+  "valeurs_ecrites": {
+   "avant": 4,
+   "apres": 4
+  },
+  "phrases_retirees": {
+   "avant": [],
+   "apres": []
+  },
+  "defauts": {
+   "B297 modificateur devant le texte du code": {
+    "avant": 0,
+    "apres": 0
+   },
+   "B298 élision devant un nombre": {
+    "avant": 0,
+    "apres": 0
+   }
+  },
+  "mot_change_servi": null,
+  "temoin_mot_change_vu": true
+ },
+ {
+  "tour": "V-INF-13.0",
+  "repli": false,
+  "jetons": 13,
+  "gardes_v8": 0,
+  "discordants": 0,
+  "valeurs_ecrites": {
+   "avant": 13,
+   "apres": 13
+  },
+  "phrases_retirees": {
+   "avant": [],
+   "apres": []
+  },
+  "defauts": {
+   "B297 modificateur devant le texte du code": {
+    "avant": 0,
+    "apres": 0
+   },
+   "B298 élision devant un nombre": {
+    "avant": 0,
+    "apres": 0
+   }
+  },
+  "mot_change_servi": null,
+  "temoin_mot_change_vu": true
+ },
+ {
+  "tour": "V-SAN-03.0",
+  "repli": true,
+  "jetons": 0,
+  "gardes_v8": 0,
+  "discordants": 0,
+  "valeurs_ecrites": {
+   "avant": 0,
+   "apres": 0
+  },
+  "phrases_retirees": {
+   "avant": [],
+   "apres": []
+  },
+  "defauts": {
+   "B297 modificateur devant le texte du code": {
+    "avant": 0,
+    "apres": 0
+   },
+   "B298 élision devant un nombre": {
+    "avant": 0,
+    "apres": 0
+   }
+  },
+  "mot_change_servi": null,
+  "temoin_mot_change_vu": true
+ },
+ {
+  "tour": "V-SAN-14.0",
+  "repli": false,
+  "jetons": 20,
+  "gardes_v8": 1,
+  "discordants": 0,
+  "valeurs_ecrites": {
+   "avant": 18,
+   "apres": 17
+  },
+  "phrases_retirees": {
+   "avant": [
+    "Sur les 9 écoles que j'ai trouvées à moins de 150 km, les coûts annuels publiés vont de [[psup:26013#Coût de scolarité annuel]] (Créteil) à [[psup:26033#Coût de scolarité annuel]] (ADERE, Paris)."
+   ],
+   "apres": [
+    "Sur les 9 écoles que j'ai trouvées à moins de 150 km, les coûts annuels publiés vont de [[psup:26013#Coût de scolarité annuel]] (Créteil) à [[psup:26033#Coût de scolarité annuel]] (ADERE, Paris)."
+   ]
+  },
+  "defauts": {
+   "B297 modificateur devant le texte du code": {
+    "avant": 0,
+    "apres": 0
+   },
+   "B298 élision devant un nombre": {
+    "avant": 0,
+    "apres": 0
+   }
+  },
+  "mot_change_servi": null,
+  "temoin_mot_change_vu": true
+ },
+ {
+  "tour": "V-SAN-15.0",
+  "repli": false,
+  "jetons": 14,
+  "gardes_v8": 0,
+  "discordants": 0,
+  "valeurs_ecrites": {
+   "avant": 12,
+   "apres": 12
+  },
+  "phrases_retirees": {
+   "avant": [
+    "BTS du lycée Jean Jaurès : [[psup:15945#Insertion, taux d'emploi à 12 mois~]] en emploi 12 mois après la sortie, et [[psup:15945#Insertion, poursuite d'études~]] poursuivent leurs études (promotions 2023-2024 cumulées, InserJeunes ; chiffres du BTS diététique, l'ancêtre du nouveau diplôme)."
+   ],
+   "apres": [
+    "BTS du lycée Jean Jaurès : [[psup:15945#Insertion, taux d'emploi à 12 mois~]] en emploi 12 mois après la sortie, et [[psup:15945#Insertion, poursuite d'études~]] poursuivent leurs études (promotions 2023-2024 cumulées, InserJeunes ; chiffres du BTS diététique, l'ancêtre du nouveau diplôme)."
+   ]
+  },
+  "defauts": {
+   "B297 modificateur devant le texte du code": {
+    "avant": 0,
+    "apres": 0
+   },
+   "B298 élision devant un nombre": {
+    "avant": 0,
+    "apres": 0
+   }
+  },
+  "mot_change_servi": null,
+  "temoin_mot_change_vu": true
+ },
+ {
+  "tour": "V-SAN-18.0",
+  "repli": false,
+  "jetons": 0,
+  "gardes_v8": 0,
+  "discordants": 0,
+  "valeurs_ecrites": {
+   "avant": 0,
+   "apres": 0
+  },
+  "phrases_retirees": {
+   "avant": [],
+   "apres": []
+  },
+  "defauts": {
+   "B297 modificateur devant le texte du code": {
+    "avant": 0,
+    "apres": 0
+   },
+   "B298 élision devant un nombre": {
+    "avant": 0,
+    "apres": 0
+   }
+  },
+  "mot_change_servi": null,
+  "temoin_mot_change_vu": true
+ },
+ {
+  "tour": "V-MAT-06.0",
+  "repli": false,
+  "jetons": 6,
+  "gardes_v8": 0,
+  "discordants": 0,
+  "valeurs_ecrites": {
+   "avant": 6,
+   "apres": 6
+  },
+  "phrases_retirees": {
+   "avant": [],
+   "apres": []
+  },
+  "defauts": {
+   "B297 modificateur devant le texte du code": {
+    "avant": 0,
+    "apres": 0
+   },
+   "B298 élision devant un nombre": {
+    "avant": 0,
+    "apres": 0
+   }
+  },
+  "mot_change_servi": null,
+  "temoin_mot_change_vu": true
+ },
+ {
+  "tour": "V-MAT-08.0",
+  "repli": false,
+  "jetons": 6,
+  "gardes_v8": 1,
+  "discordants": 1,
+  "valeurs_ecrites": {
+   "avant": 5,
+   "apres": 4
+  },
+  "phrases_retirees": {
+   "avant": [],
+   "apres": []
+  },
+  "defauts": {
+   "B297 modificateur devant le texte du code": {
+    "avant": 1,
+    "apres": 0
+   },
+   "B298 élision devant un nombre": {
+    "avant": 1,
+    "apres": 0
+   }
+  },
+  "mot_change_servi": null,
+  "temoin_mot_change_vu": true
+ },
+ {
+  "tour": "V-MAT-09.0",
+  "repli": false,
+  "jetons": 9,
+  "gardes_v8": 1,
+  "discordants": 0,
+  "valeurs_ecrites": {
+   "avant": 9,
+   "apres": 8
+  },
+  "phrases_retirees": {
+   "avant": [],
+   "apres": []
+  },
+  "defauts": {
+   "B297 modificateur devant le texte du code": {
+    "avant": 0,
+    "apres": 0
+   },
+   "B298 élision devant un nombre": {
+    "avant": 0,
+    "apres": 0
+   }
+  },
+  "mot_change_servi": null,
+  "temoin_mot_change_vu": true
+ },
+ {
+  "tour": "V-MAT-10.0",
+  "repli": false,
+  "jetons": 20,
+  "gardes_v8": 0,
+  "discordants": 0,
+  "valeurs_ecrites": {
+   "avant": 20,
+   "apres": 20
+  },
+  "phrases_retirees": {
+   "avant": [],
+   "apres": []
+  },
+  "defauts": {
+   "B297 modificateur devant le texte du code": {
+    "avant": 0,
+    "apres": 0
+   },
+   "B298 élision devant un nombre": {
+    "avant": 0,
+    "apres": 0
+   }
+  },
+  "mot_change_servi": null,
+  "temoin_mot_change_vu": true
+ },
+ {
+  "tour": "V-MAT-13.0",
+  "repli": false,
+  "jetons": 0,
+  "gardes_v8": 0,
+  "discordants": 0,
+  "valeurs_ecrites": {
+   "avant": 0,
+   "apres": 0
+  },
+  "phrases_retirees": {
+   "avant": [],
+   "apres": []
+  },
+  "defauts": {
+   "B297 modificateur devant le texte du code": {
+    "avant": 0,
+    "apres": 0
+   },
+   "B298 élision devant un nombre": {
+    "avant": 0,
+    "apres": 0
+   }
+  },
+  "mot_change_servi": null,
+  "temoin_mot_change_vu": true
+ },
+ {
+  "tour": "V-MAT-13.1",
+  "repli": false,
+  "jetons": 17,
+  "gardes_v8": 0,
+  "discordants": 0,
+  "valeurs_ecrites": {
+   "avant": 17,
+   "apres": 17
+  },
+  "phrases_retirees": {
+   "avant": [],
+   "apres": []
+  },
+  "defauts": {
+   "B297 modificateur devant le texte du code": {
+    "avant": 0,
+    "apres": 0
+   },
+   "B298 élision devant un nombre": {
+    "avant": 0,
+    "apres": 0
+   }
+  },
+  "mot_change_servi": null,
+  "temoin_mot_change_vu": true
+ }
+]

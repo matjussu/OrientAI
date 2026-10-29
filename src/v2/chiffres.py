@@ -91,7 +91,9 @@ Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_V2 :
 - `fraction_des_brute` : la forme orale reste « 1 sur 2 des diplômés » ;
 - `nom_ambigu_ecrit` : le code écrit le nom d'une formation même quand une autre formation désignée a le même ;
 - `annee_propre_contredite` : un jeton daté suivi de sa propre année est comparé aux autres années de la proposition
-  (B293).
+  (B293) ;
+- `depuis_annee_contredite` : « depuis 2023 » contredit la valeur de 2025 même quand la série est constante (B302) ;
+- `parenthese_doublee` : un nombre discordant seul entre parenthèses devient « ((chiffre à vérifier ...)) » (B303).
 """
 from __future__ import annotations
 
@@ -109,7 +111,7 @@ SABOTAGES = ("rendu_decale", "jeton_non_rendu_accepte", "chiffre_libre_laisse", 
              "nom_toujours_complet", "portee_absente", "nom_secours_autre_formation", "citation_autre_fiche",
              "fraction_de_ses_ignoree", "fraction_eleve_large", "compte_voeux_large", "portee_nationale_nommee",
              "fraction_des_brute", "nom_ambigu_ecrit", "annee_propre_contredite", "mot_pour_mot_ignore",
-             "concordance_ignoree", "modificateur_garde")
+             "concordance_ignoree", "modificateur_garde", "depuis_annee_contredite", "parenthese_doublee")
 ESPACES_FORMATION = ("psup", "psup_app", "mm")
 
 JETON = re.compile(rf"\[\[({_ID})((?:\|[^\[\]|\n]+)+)\]\]")
@@ -890,12 +892,31 @@ def valeurs_hors_phrase(texte: str, valeurs: list[dict] | None = None) -> list[d
                     suspect = bool(v and classe_portee(v) == "stricte")
                 if valeurs is not None and m.start() not in dates_propres:
                     ecrites = set(_ANNEE_ECRITE.findall(hors))
+                    if v and not _leve("depuis_annee_contredite"):
+                        ecrites -= _depuis_constante(hors, v, valeurs)
                     if v and _annee(v["cle"]) and ecrites and _annee(v["cle"]) not in ecrites:
                         motifs.append(f"année écrite {', '.join(sorted(ecrites))}, valeur de {_annee(v['cle'])}")
                         suspect = True
                 if motifs:
                     out.append({"jeton": m.group(0), "phrase": prop.strip(), "motif": " ; ".join(motifs),
                                 "suspect": suspect})
+    return out
+
+
+def _depuis_constante(hors: str, v: dict, valeurs: list[dict]) -> set[str]:
+    """B302 (éclaireur 2 de la voie (b), 29/10, V-INF-13.0 : « 104 places, inchangées depuis 2023 », phrase juste
+    retirée) : les années écrites après « depuis » qui ne contredisent pas la valeur, parce que chaque année de celle-là
+    à celle de la valeur porte la même valeur dans les valeurs lues. Une année manquante ou une valeur différente : la
+    contradiction reste."""
+    fin = _annee(v["cle"])
+    if not fin.isdigit():
+        return set()
+    champ, out = v["cle"].partition("@")[0], set()
+    serie = {_annee(x["cle"]): x.get("valeur") for x in valeurs
+             if x.get("id") == v.get("id") and x["cle"].partition("@")[0] == champ}
+    for debut in re.findall(r"\bdepuis\s+(20[12]\d)\b", hors):
+        if int(debut) < int(fin) and all(serie.get(str(a)) == v.get("valeur") for a in range(int(debut), int(fin) + 1)):
+            out.add(debut)
     return out
 
 

@@ -88,11 +88,20 @@ SABOTAGES = ("fin_non_annoncee", "secours_absent", "appel_coupe_non_trace", "eti
              # fait ; une erreur de cet appel remonte au lieu de servir la réponse v8.
              "pose_jetons_coupee", "pose_repli_absent",
              # Voie (b) : les phrases fautives retirées par leur jeton (toute phrase qui le porte), le défaut du 29/10.
-             "retrait_par_jeton")
+             "retrait_par_jeton",
+             # B305 : la réécriture est tentée quel que soit le temps qui reste au tour (l'ancien comportement).
+             "reecriture_sans_garde")
 # Voie (b) : temps qu'il doit rester au tour pour tenter l'appel qui pose les jetons. Sonde du 29/10 : 20,6 s au plus sur
 # 6 appels de glm-5.3 « low » (`results/multiversion/2026-10-29_sonde_pose_jetons/RAPPORT.md`) ; en dessous, la réponse
 # v8 est servie telle quelle, sans risquer l'échéance.
 POSE_MIN_S = 25.0
+# B305 (éclaireur 2 de la voie (b), 29/10) : temps qu'il doit rester au tour pour tenter une réécriture. En dessous, le
+# brouillon est servi nettoyé, comme le fait le secours d'une échéance pendant la réécriture (`_secours`), sans attendre
+# l'échéance. Mesure : les 10 réécritures abouties de la v2s à cet éclaireur ont duré 2,6 ; 3,4 ; 8,9 ; 21,0 ; 24,7 ;
+# 24,8 ; 28,9 ; 38,3 ; 42,7 et 73,0 s (`results/multiversion/2026-10-29_eclaireur_voie_b_2/RAPPORT.md`, §3) : aucune
+# entre 9 et 21 s, donc 20 s ne coupe pas plus de réécritures qui auraient abouti que 10 s, et rend jusqu'à 20 s au
+# tour. Valeur proposée, à arbitrer par Matteo (elle touche la prod) ; 10 mesures seulement.
+REECRITURE_MIN_S = 20.0
 # Lot vitesse, L3 (ordre 2026-10-26-1425) : plafond de sortie par appel au cerveau, raisonnement compris, et un repli si
 # l'appel est coupé. Valeur lue sur les traces des bancs (docs/vitesse/lot1/mesures/plafond_sur_traces.txt) : 12 000
 # jetons coupent 5,5 % des rédactions du vertical v2l (6/109) et 6,9 % en v2n (7/102), 0 à 1,5 % des appels de recherche,
@@ -780,7 +789,13 @@ class Pipeline:
         chiffres_reecrits = not self.pose_jetons
         non_adosses = v["non_adosses"] if chiffres_reecrits else []
         mal_nommes = v["mal_nommes"] if chiffres_reecrits else []
-        if non_adosses or mal_nommes or v["absences"] or procedure:
+        reste = self._fin_tour - self.horloge() if self._fin_tour is not None else None
+        a_reecrire = bool(non_adosses or mal_nommes or v["absences"] or procedure)
+        if (a_reecrire and reste is not None and reste < REECRITURE_MIN_S
+                and _sabotage() != "reecriture_sans_garde"):
+            trace["reecriture_sautee"] = f"échéance proche ({reste:.1f} s restantes)"
+            final = self._nettoyer(brouillon, v, etat, eleve, trace, absences=False)
+        elif a_reecrire:
             msgs += [{"role": "assistant", "content": brouillon},
                      {"role": "user", "content": message_reecriture(non_adosses, mal_nommes, v["absences"],
                                                                     v["motif_absence"], procedure)}]

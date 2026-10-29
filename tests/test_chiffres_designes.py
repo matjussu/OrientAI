@@ -834,3 +834,25 @@ def test_sabotage_nom_ambigu_ecrit_fait_rougir(monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "nom_ambigu_ecrit")
     t = "L'EPITA a deux entrées [[psup:48340]] et [[psup:48341]]. La seconde offre [[psup:48341#Places]]."
     assert ch.nommer(t, VALEURS_N, IDS_N, PAR_ID_N)[1]
+
+
+SERIE_PLACES = [V(SC, "places@2023", 60, "places", "Places"), V(SC, "places@2024", 60, "places", "Places")]
+DEPUIS = "Saint-Charles [[psup:39214]] : [[psup:39214#Places]], inchangées depuis 2023."
+
+
+def test_b302_depuis_une_annee_serie_constante_pas_de_contradiction():
+    """Éclaireur 2 de la voie (b), 29/10, V-INF-13.0 : « 104 places, inchangées depuis 2023 », juste (104 en 2023, 2024
+    et 2025), était relevé « année écrite 2023, valeur de 2025 »."""
+    assert ch.valeurs_hors_phrase(DEPUIS, VALEURS + SERIE_PLACES) == []
+
+
+@pytest.mark.parametrize("serie", [
+    [V(SC, "places@2023", 60, "places", "Places"), V(SC, "places@2024", 55, "places", "Places")],   # une année diffère
+    [V(SC, "places@2023", 60, "places", "Places")]])                                             # une année manque
+def test_b302_depuis_une_annee_serie_non_constante_reste_relevee(serie):
+    assert any("valeur de 2025" in r["motif"] for r in ch.valeurs_hors_phrase(DEPUIS, VALEURS + serie))
+
+
+def test_b302_levier(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "depuis_annee_contredite")
+    assert any("valeur de 2025" in r["motif"] for r in ch.valeurs_hors_phrase(DEPUIS, VALEURS + SERIE_PLACES))
