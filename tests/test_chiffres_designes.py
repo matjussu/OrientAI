@@ -701,3 +701,86 @@ def test_b282_compte_de_voeux_egal_aux_formations_listees_exempte():
 def test_sabotage_compte_voeux_large_fait_rougir(monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "compte_voeux_large")
     assert ch.controler("Cette licence reçoit 3 vœux par place.", VALEURS, None, IDS, PAR_ID)["chiffres_libres"] == []
+
+
+# ── Lot du vérificateur (décision de Jarvis du 29/10, après l'éclaireur ciblé) : portée et forme ─────
+
+MIAGE, MATHS = "mm:1602749UV67P", "psup:19305"
+PAR_ID_P = dict(PAR_ID, **{
+    MIAGE: {"id": MIAGE, "intitule": "Master MIAGE", "etablissement": "Université Toulouse Capitole",
+            "commune": "Toulouse", "type": "master", "espace": "mm"},
+    MATHS: {"id": MATHS, "intitule": "Licence - Portail Portail Mathématiques et applications",
+            "etablissement": "Université de Rennes (EPE)", "commune": "Rennes", "type": "licence", "espace": "psup"}})
+VALEURS_P = VALEURS + [   # valeurs réelles relevées dans les traces de l'éclaireur ciblé (PIE-02.0, V-MAT-02.0)
+    V(MIAGE, "insertion_nationale_emploi_salarie_fr", 65.12, "pct", "Emploi salarié en France à 12 mois, chiffre "
+      "national (toutes les formations de cette mention en France)", portee="nationale", source="insersup"),
+    V(MATHS, "insertion_nationale_poursuivants", 2688, "effectif", "Diplômés qui poursuivent leurs études, chiffre "
+      "national (toutes les formations de cette mention en France)", portee="nationale", source="insersup"),
+    V(MATHS, "insertion_nationale_sortants", 193, "effectif", "Diplômés sortis des études, chiffre national (toutes "
+      "les formations de cette mention en France)", portee="nationale", source="insersup"),
+    V(SC, "insertion.taux_emploi_12m", 70, "pct", "Insertion, taux d'emploi à 12 mois (InserJeunes, BTS SN "
+      "(prédécesseur))", portee="predecesseur")]
+IDS_P = IDS + [MIAGE, MATHS]
+PHRASES_NATIONALES = [   # recopiées à l'octet des brouillons servis (RAPPORT de l'éclaireur ciblé, section 3)
+    "- À l'échelle nationale, toutes les MIAGE de France : [[mm:1602749UV67P#Emploi salarié en France à 12 mois, "
+    "chiffre national]] en emploi salarié en France à 12 mois (diplômés 2024, chiffre national).",
+    "Et nationalement, c'est surtout une étape : [[psup:19305#Diplômés qui poursuivent leurs études, chiffre national "
+    "(toutes les formations de cette mention en France)]] diplômés poursuivent leurs études, contre [[psup:19305#"
+    "Diplômés sortis des études, chiffre national (toutes les formations de cette mention en France)]] sortis des "
+    "études (promotion 2024, chiffre national)."]
+
+
+@pytest.mark.parametrize("phrase", PHRASES_NATIONALES)
+def test_chiffre_national_jamais_nomme_ni_soumis_a_la_regle(phrase):
+    assert ch.nommer(phrase, VALEURS_P, IDS_P, PAR_ID_P) == (phrase, [])
+    v = ch.controler(phrase, VALEURS_P, None, IDS_P, PAR_ID_P)
+    assert v["valeurs_hors_phrase"] == v["valeurs_a_nommer"] == []
+
+
+def test_sabotage_portee_nationale_nommee_fait_rougir(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "portee_nationale_nommee")
+    assert "(Université Toulouse Capitole)" in ch.nommer(PHRASES_NATIONALES[0], VALEURS_P, IDS_P, PAR_ID_P)[0]
+
+
+def test_insertion_de_la_formation_nommee_predecesseur_jamais():
+    """Raffinement validé par Jarvis (29/10) : InserSup de la mention dans l'établissement (sans portée, `insertion.*`)
+    est le chiffre de la formation ; l'insertion du prédécesseur ne se nomme jamais, sa paire reste à prouver."""
+    t, noms = ch.nommer("Salaire médian : [[psup:39214#salaire net mensuel médian à 12 mois]].", VALEURS_P, IDS_P,
+                        PAR_ID_P)
+    assert noms and noms[0]["id"] == SC
+    pred = "Pour l'ancien BTS : [[psup:39214#taux d'emploi à 12 mois]]."
+    assert ch.nommer(pred, VALEURS_P, IDS_P, PAR_ID_P) == (pred, [])
+    assert ch.controler(pred, VALEURS_P, None, IDS_P, PAR_ID_P)["valeurs_hors_phrase"]      # suspecte : réécriture
+
+
+BLOC = ("## Saint-Charles\n- La licence [[psup:39214]] est demandée.\n- Elle accepte [[psup:39214#Taux d'accès]] des "
+        "candidats.\n- Elle ouvre [[psup:39214#Places]].")
+
+
+def test_un_nom_par_bloc():
+    assert ch.nommer(BLOC, VALEURS, IDS, PAR_ID) == (BLOC, [])
+    # une autre formation désignée entre les deux : le nom revient
+    t = ch.nommer(BLOC.replace("candidats.\n", "candidats.\n- À Aix [[psup:39213]], c'est plus large.\n"), VALEURS,
+                  IDS, PAR_ID)[0]
+    assert t.endswith("- Elle ouvre [[psup:39214#Places]] (Aix-Marseille Université - Site de Marseille Saint Charles).")
+    # un nouveau bloc repart sans formation
+    t = ch.nommer(BLOC.replace("\n- Elle ouvre", "\n\n- Elle ouvre"), VALEURS, IDS, PAR_ID)[0]
+    assert t.endswith("(Aix-Marseille Université - Site de Marseille Saint Charles).")
+
+
+def test_sabotage_nom_par_proposition_fait_rougir(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "nom_par_proposition")
+    assert len(ch.nommer(BLOC, VALEURS, IDS, PAR_ID)[1]) == 2
+
+
+def test_forme_orale_suivie_de_son_nom():
+    t = rendu("[[psup:39214]] : c'est plutôt [[psup:39214#Taux d'accès@2024~]] des candidats.")
+    assert t == "[[psup:39214]] : c'est plutôt 2 candidats sur 5."
+    assert rendu("[[psup:39214]] : [[psup:39214#Taux d'accès@2024~]] des lycéens.") == "[[psup:39214]] : 40 % des lycéens."
+    assert rendu("[[psup:39214]] : [[psup:39214#Taux d'accès@2024~]] ont reçu une proposition.") == (
+        "[[psup:39214]] : 2 sur 5 ont reçu une proposition.")
+
+
+def test_sabotage_fraction_des_brute_fait_rougir(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "fraction_des_brute")
+    assert "2 sur 5 des candidats" in rendu("[[psup:39214]] : c'est plutôt [[psup:39214#Taux d'accès@2024~]] des candidats.")
