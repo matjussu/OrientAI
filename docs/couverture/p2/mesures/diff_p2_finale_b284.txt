@@ -1,0 +1,12 @@
+avant : /home/matteo_linux/projets/.orientia-bases-ref/p2_finale_80174b854543.sqlite
+après : data/processed/base_etape_c.sqlite
+champ : 3 lignes seulement avant, 3 seulement après (comptes 108 -> 108)
+   - avant : ('part_acces_general', 'psup', '', 'psup=2025', '', '%', 'nombre', 'formation', 'psup=part_acces_gen', 'psup=profil_admis.acces_pct.general', 'Accès des terminales (general)', 'Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de c
+   - avant : ('part_acces_pro', 'psup', '', 'psup=2025', '', '%', 'nombre', 'formation', 'psup=part_acces_pro', 'psup=profil_admis.acces_pct.pro', 'Accès des terminales (pro)', 'Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. 
+   - avant : ('part_acces_techno', 'psup', '', 'psup=2025', '', '%', 'nombre', 'formation', 'psup=part_acces_tec', 'psup=profil_admis.acces_pct.techno', 'Accès des terminales (techno)', 'Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cett
+   + après : ('part_acces_general', 'psup', '', 'psup=2025', '', '%', 'nombre', 'formation', 'psup=part_acces_gen', 'psup=profil_admis.acces_pct.general', 'Part des terminales générales parmi les candidats pouvant recevoir une proposition', 'Parmi les candidats de terminale qui étaient en position de recevoir un
+   + après : ('part_acces_pro', 'psup', '', 'psup=2025', '', '%', 'nombre', 'formation', 'psup=part_acces_pro', 'psup=profil_admis.acces_pct.pro', 'Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition', 'Parmi les candidats de terminale qui étaient en position de recevoir une
+   + après : ('part_acces_techno', 'psup', '', 'psup=2025', '', '%', 'nombre', 'formation', 'psup=part_acces_tec', 'psup=profil_admis.acces_pct.techno', 'Part des terminales technologiques parmi les candidats pouvant recevoir une proposition', 'Parmi les candidats de terminale qui étaient en position de recevoir
+meta (meta : change à chaque construction) : 1 lignes seulement avant, 1 seulement après (comptes 10 -> 10)
+   clés : ['entrees']
+18 tables communes, 2 différentes (meta comprise)

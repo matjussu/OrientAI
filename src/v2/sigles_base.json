@@ -1,9 +1,13 @@
 {
  "_regle": "Chaque lecture s'extrait de la base, jamais à la main : un intitulé ou une spécialité qui écrit « forme longue (SIGLE) » donne le sigle et sa lecture, la plus courte fin de la forme longue dont les initiales des mots pleins (hors mots vides) forment le sigle. Une lecture n'est gardée que si elle est écrite d'un seul tenant dans l'intitulé ou la spécialité d'au moins une fiche (la règle de `sigles.json`). Un sigle déjà dans `sigles.json` (table relue à la main) est laissé à elle. Un sigle écrit seul (hors de sa parenthèse) dans plus d'intitulés que sa forme longue désigne d'abord autre chose : il est écarté et tracé (mesure du 13/10 sur la base 9b47dad5f5e5 : « PCSI » seul dans 139 intitulés de CPGE, sa forme longue dans 8 licences ; ajouté, il aurait fait sortir ces licences pour un élève qui demande la prépa).",
- "_base": "53587eaf2615",
+ "_base": "7bcdbbe0b031",
  "_ecartes": {
+  "bim": {
+   "seul": 16,
+   "forme_longue": 2
+  },
   "cadre": {
-   "seul": 4,
+   "seul": 8,
    "forme_longue": 1
   },
   "cid": {
@@ -19,7 +23,7 @@
    "forme_longue": 1
   },
   "mer": {
-   "seul": 19,
+   "seul": 20,
    "forme_longue": 1
   },
   "mpsi": {
@@ -33,6 +37,14 @@
   "pcsi": {
    "seul": 141,
    "forme_longue": 12
+  },
+  "sti": {
+   "seul": 57,
+   "forme_longue": 4
+  },
+  "stl": {
+   "seul": 20,
+   "forme_longue": 1
   },
   "terre": {
    "seul": 203,
@@ -262,6 +274,16 @@
     ]
    }
   },
+  "apt": {
+   "lectures": [
+    "activites pour tous"
+   ],
+   "vu_dans": {
+    "activites pour tous": [
+     "psup:22233"
+    ]
+   }
+  },
   "apvv": {
    "lectures": [
     "adaptation protection valorisation du vegetal"
@@ -437,20 +459,6 @@
     "bioinformatique et genomique environnementale": [
      "mm:1601193CY827",
      "mm:1603077AVJZX"
-    ]
-   }
-  },
-  "bim": {
-   "lectures": [
-    "bio informatique et modelisation",
-    "bio inspired materials"
-   ],
-   "vu_dans": {
-    "bio informatique et modelisation": [
-     "mm:1900276A3F74"
-    ],
-    "bio inspired materials": [
-     "mm:1601194DXQBR"
     ]
    }
   },
@@ -1716,6 +1724,26 @@
    "vu_dans": {
     "finance et asset management": [
      "mm:1604326CZFCS"
+    ]
+   }
+  },
+  "fifa": {
+   "lectures": [
+    "filiere integree france allemagne"
+   ],
+   "vu_dans": {
+    "filiere integree france allemagne": [
+     "psup:25930"
+    ]
+   }
+  },
+  "fife": {
+   "lectures": [
+    "filiere integree france espagne"
+   ],
+   "vu_dans": {
+    "filiere integree france espagne": [
+     "psup:25932"
     ]
    }
   },
@@ -4051,30 +4079,6 @@
    "vu_dans": {
     "sante securite travail": [
      "mm:1800197QHSZ3"
-    ]
-   }
-  },
-  "sti": {
-   "lectures": [
-    "sciences et techniques industrielles",
-    "sciences techniques industrielles"
-   ],
-   "vu_dans": {
-    "sciences et techniques industrielles": [
-     "mm:1303346FW67G"
-    ],
-    "sciences techniques industrielles": [
-     "mm:1301582N4AVB"
-    ]
-   }
-  },
-  "stl": {
-   "lectures": [
-    "science et technologie du logiciel"
-   ],
-   "vu_dans": {
-    "science et technologie du logiciel": [
-     "mm:1900276AVT8D"
     ]
    }
   },

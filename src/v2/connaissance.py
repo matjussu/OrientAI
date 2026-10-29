@@ -295,6 +295,7 @@ def _perimee(section: dict, jour: dt.date) -> bool:
 DOMAINES_FICHE = tuple(sorted(
     json.loads(Path(__file__).with_name("perimetre.json").read_text(encoding="utf-8"))["phrase"]))
 FICHE_COMPTE = "clairiere-fonctionnement-02"
+NON_PRECISE = "non_precise"      # raison d'inclusion interne d'une fiche sans domaine (src/v2/perimetre.NON_PRECISE)
 _COMPTE_FICHE = re.compile(r"Je connais (\d[\d\s\u00a0\u202f]*) formations")
 
 
@@ -304,8 +305,11 @@ def compte_base(con: sqlite3.Connection) -> int:
     63 masters rangés en principal à la fois en maths et en info y comptent deux fois
     (`docs/v2/mesures/compte_fiche.txt`)."""
     marques = ",".join("?" * len(DOMAINES_FICHE))
-    return con.execute(f"SELECT count(DISTINCT id) FROM rangement_lu WHERE role = 'principal' AND cle IN ({marques})",
-                       DOMAINES_FICHE).fetchone()[0]
+    # Train P2 (B261, accord de Jarvis du 28/10) : plus les fiches servies sans domaine (raison interne « non_precise »,
+    # B263) ; Claire les sert, la fiche les compte, sans rien dire de leur domaine.
+    return con.execute(f"""SELECT count(*) FROM (
+        SELECT id FROM rangement_lu WHERE role = 'principal' AND cle IN ({marques})
+        UNION SELECT id FROM formation WHERE domaine = ?)""", (*DOMAINES_FICHE, NON_PRECISE)).fetchone()[0]
 
 
 def ecart_compte_fiche(corpus: Corpus, con: sqlite3.Connection) -> str | None:

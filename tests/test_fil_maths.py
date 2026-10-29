@@ -85,7 +85,12 @@ def test_vue_cache_les_liens_rejetes_et_la_source_non_etablie(tmp_path):
     assert caches == 12, "les liens retirés doivent exister en rejete : sinon le filtre ne serait pas éprouvé"
     assert con.execute("SELECT count(*) FROM lien_lu WHERE regle_id = 'seconde_mention_double_licence'").fetchone()[0] \
         == con.execute("SELECT count(*) FROM lien WHERE regle_id = 'seconde_mention_double_licence' "
-                       "AND statut = 'valide'").fetchone()[0] == 87   # + 47 doubles éco-gestion relues (13393), mesuré le 22/10 sur 83e045a43393 et 3bf1c42f6f27
+                       "AND statut = 'valide'").fetchone()[0] == 217
+    # Mesuré le 27/10 sur la base L4 a8cf265ea165, par relecteur : 36 (11360), 4 (11784), 49 (13393, doubles éco-gestion ;
+    # 47 sur la base L3 : les 2 de plus sont les deux mentions de psup:28897, double Droit-Économie validée en 13655 et
+    # rangée en éco-gestion, mesuré le 27/10), 126 (13655, doubles des domaines ouverts en L3). Base P2 (7bcdbbe0b031,
+    # 29/10, B246) : 217, 128 au titre de 13655 : + psup:19206 et psup:28459 (doubles Sciences et technologies /
+    # Musicologie, classés en 13712 ; la trace ne cite que la règle relue en 13655, B271).
     copie = tmp_path / "base.sqlite"
     shutil.copyfile(VRAIE_BASE, copie)
     c = sqlite3.connect(copie)

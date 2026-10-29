@@ -1,0 +1,6 @@
+avant : /home/matteo_linux/projets/.orientia-bases-ref/p2_finale_b284_7bcdbbe0b031.sqlite
+après : data/processed/base_etape_c.sqlite
+source : 1 lignes seulement avant, 1 seulement après (comptes 34 -> 34)
+   - avant : ('devenirenseignant_2026', "Ministère de l'Éducation nationale, devenirenseignant.gouv.fr : CAPES et master M2E (3 pages, relevé du 05/10/2026)", 'https://www.devenirenseignant.gouv.fr', 'etalab-2.0 (pied de page)', '2026-10-28', '4331eab8f75676e7068c41de201507a29c2c08e780f02a612b25d4511ce7e3d3', 5,
+   + après : ('devenirenseignant_2026', "Ministère de l'Éducation nationale, devenirenseignant.gouv.fr : CAPES, master M2E et CRPE (5 pages, relevés du 05/10/2026 au 28/10/2026)", 'https://www.devenirenseignant.gouv.fr', 'etalab-2.0 (pied de page)', '2026-10-28', '4331eab8f75676e7068c41de201507a29c2c08e780f02a61
+18 tables communes, 1 différentes (meta comprise)

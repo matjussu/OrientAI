@@ -78,13 +78,15 @@ def sha_instrument() -> str:
 class V2RB(V2J):
     nom = "v2rb"
     version_exigee = "v2r"
+    attendu = "ATTENDU_V2R"         # empreintes de `src/api/v2.py` que `demarrer()` exige, `src_v2_sha` remplacé
+    src_v2_sha = SRC_V2_SHA
 
     def __init__(self):
         from src.api import v2 as sv2
         if sha_instrument() != INSTRUMENT_SHA:
             raise SystemExit(f"instrument {sha_instrument()} : ce n'est pas l'instrument figé ({INSTRUMENT_SHA})")
         temoin_corps()
-        sv2.ATTENDU_V2R.update({"src_v2_sha": SRC_V2_SHA})
+        getattr(sv2, self.attendu).update({"src_v2_sha": self.src_v2_sha})
         super().__init__()
         self._cle = os.environ["SCALEWAY_API_KEY"]
 

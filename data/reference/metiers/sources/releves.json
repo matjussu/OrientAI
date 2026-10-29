@@ -34,5 +34,19 @@
   "date_releve": "2026-10-08",
   "mode": "texte du PDF officiel (pdftotext, mise en page gardée), téléchargé et extrait par la recherche de Jarvis du 08/10 ; PDF sha256 7991c10ea99d667af1192b0ae12c5fd9e306d8b15cd6ff54df72060be3d416e8",
   "sha256": "f60d990ce9670d2488ff017a78b55695043fefa01eb3d4568bb7a1af040bac10"
+ },
+ "devenirenseignant_enseigner-de-la-maternelle-a-l-elementaire-le-crpe-1377.html": {
+  "source_id": "devenirenseignant_2026",
+  "url": "https://www.devenirenseignant.gouv.fr/enseigner-de-la-maternelle-a-l-elementaire-le-crpe-1377",
+  "date_releve": "2026-10-28",
+  "mode": "html_brut (curl)",
+  "sha256": "9c88a130b7856f4b20a6fdd895513fb91a8ef6e130ed7988f733fad3fe5d09ac"
+ },
+ "devenirenseignant_etre-professeur-des-ecoles-67.html": {
+  "source_id": "devenirenseignant_2026",
+  "url": "https://www.devenirenseignant.gouv.fr/etre-professeur-des-ecoles-67",
+  "date_releve": "2026-10-28",
+  "mode": "html_brut (curl)",
+  "sha256": "3e841b9ca218fb0b3da90b2cdedee5fd7de4762a8a8bc139251f1cb47b15cd91"
  }
 }

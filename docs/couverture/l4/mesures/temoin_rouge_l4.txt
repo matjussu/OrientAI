@@ -1,0 +1,6 @@
+exit 1
+CONTRÔLE BLOQUANT T-ECO-PERIMETRE : 1 faute(s), ex. [('psup:23429', 'éco-gestion, hors de la liste attendue')]
+CONTRÔLE BLOQUANT T-ECO-AFFICHAGE : 1 faute(s), ex. [('psup:23429',)]
+CONTRÔLE BLOQUANT T-L4-PERIMETRE : 1 faute(s), ex. [('psup:23429', "domaine 'eco_gestion', attendu 'sciences_humaines'")]
+
+[exited with code 0]

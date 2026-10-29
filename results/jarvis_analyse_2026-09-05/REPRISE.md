@@ -1,4 +1,4 @@
-# Point de reprise OrientAI, ecrit le 05/09/2026 (Jarvis), mis a jour le 27/10/2026 (Claudette 2)
+# Point de reprise OrientAI, ecrit le 05/09/2026 (Jarvis), mis a jour le 28/10/2026 (Claudette 1 et Claudette 2)
 
 > **Plan de référence du cerveau v2 (depuis le 25/09/2026)** : `docs/cerveau/` - contrat v1.2
 > (`CONTRAT-cerveau.md`, feuille de route section 13, méthode section 14), gate F
@@ -64,6 +64,23 @@
 - Plage BACKLOG : B299 libre, puis B300 à B319.
 - Suite : décision de Jarvis et Matteo.
 
+## 29/10/2026, ~17h45 Paris : v2s (P2) EN PROD depuis 17h39, témoins VERTS
+
+**Suite : relire la mémoire du service une heure après (800 Mo à 16:41Z, ~600 extrapolés, cause non établie) ; la
+suite du train est à Jarvis. Retour arrière prêt d'un bloc : `ORIENTIA_BASE_C_PATH` sur `base_c_20261028_v2r/` en
+`--skip-deploys`, puis fusion du revert de `32abb9bb` (`docs/prod/PROCEDURE-prod-v2s.md`, section 7).**
+
+- Ordre 2026-10-29-1707, go de Matteo 13803. Rejeu court chez Scaleway (0,4818 USD : 4 VERTS, T9 ORANGE par la
+  bascule du filet) ; base P2 a54f69f9a042 dans `base_c_20261029_v2s/`, empreinte relue sur le volume ; variable à
+  16:35:20Z, fusion de #297 `32abb9bb` à 16:35:26Z, déploiement `2021cee0` SUCCESS vers 16:39:39Z.
+- Témoins (`results/demo/2026-10-29-v2s-prod-temoins/RAPPORT.md`) : `/health` 9/9, filets, canary 40913810492, 3
+  questions (0,3016 USD), lignes de journal : tous VERTS.
+- Prod : v2s, `src_v2_sha` 6bc4f7b1fc4a, prompt v8 6cc3df7891b4, base a54f69f9a042 / 2384ae0c4182, corpus a553acf4db99,
+  cerveau Scaleway.
+- Deux défauts de mon lanceur du rejeu court, corrigés avant de rejouer (contrôle d'artefacts trop strict sur les fiches ;
+  point dans l'identifiant de conversation, 422). Leçon : le témoin d'un contrôle se joue sur un tour de chaque forme
+  que le banc va jouer, y compris un tour sans fiche.
+
 ## 29/10/2026, 17h30 Paris : branchement de la voie (b) FAIT (v2rb), deux bancs proposés, en attente du go (Claudette 2)
 
 - Règles proposées : `docs/chiffres/REGLE-eclaireur-voie-b.md` (instrument figé 51025a386f53, 11 conversations neuves,
@@ -72,6 +89,34 @@
 - Branchement : `6e4fa65f` (pipeline `pose_jetons` et `_poser_jetons`, version `v2rb`, 12 tests par la classe jouée).
   `src_v2_sha` 8ab40c181740 au 29/10, à relever de nouveau avant le banc. Rien ne change en prod sans `pose_jetons`.
 - Plage BACKLOG : B297 à B299, puis B300 à B319.
+
+## 29/10/2026, ~17h10 Paris : prod v2s PRÉPARÉE, sans geste ; attente de l'ordre de prod (Matteo 13802 en cours)
+
+**Suite : à l'ordre de prod de Jarvis, `docs/prod/PROCEDURE-prod-v2s.md` dans l'ordre : §1 relevés, §2 PR #297 prête,
+§3.2 rejeu court chez Scaleway (payant, sur go, plafond 1,00), §4 base sur le volume (`base_c_20261029_v2s/`), §5
+variable en `--skip-deploys` puis fusion (merge-approval relayé), §6 témoins (`results/demo/2026-10-29-v2s-prod-temoins/
+temoins_prod.py`), §7 retour arrière d'un bloc si un témoin rougit. Rien sur Railway ni `main` avant l'ordre.**
+
+- #297 : brouillon, base `main` (a0726e11, ancêtre), MERGEABLE ; CI verte sur e05a3d6a (dernier code), en cours sur la
+  tête (docs et résultats seulement depuis).
+- Témoin d'image sur 842cf6a2 : 9/9 sur la base P2, refus sur la base L3 ; retour arrière à sec : arbre = `main`.
+- Fait mesuré : 1er appel au cerveau de 8 449 à 8 470 jetons en v2s (v2r 7 726 à 7 827) ; seuil du témoin de prod à 8 600.
+- Base à déposer : a54f69f9a042 (404 889 600 octets), manifeste 958987d98378 (1 000 102) ; copie hors /tmp dans
+  `~/projets/.orientia-bases-ref/`.
+
+## 29/10/2026, ~17h00 Paris : RECETTE P2 TERMINÉE, verdict NON CONCLUANT (D1b), à trancher par Matteo
+
+**Suite : décision de Matteo sur le verdict (rapport `results/multiversion/2026-10-29_recette_v2s/RAPPORT.md`, présenté
+par Jarvis) ; la prod v2s seulement sur son go séparé (procédure à écrire sur le modèle de `docs/prod/PROCEDURE-prod-v2r.md` :
+base a54f69f9a042 sur le volume, variable `ORIENTIA_BASE_C_PATH`, merge de #297, témoins). Rien de payant sans go.**
+
+- 5 bancs (222 tours, 10,2406 USD), rejeu ciblé de D8 complet (26 tours, E(v2s) 7, E(v2r) 6, non imputable, 5,2033),
+  juge Sonnet 5.5 medium (192 verdicts) : D1a tenu, D1b −0,101 (−0,042 hors échéances), pas de dérive ; K-P2 verts sauf
+  b (« rouge, cause mesurée hors régression de P2 », avenant 3, B279). Train P2 : 16,9531 USD sur 20,70.
+- Empreintes servies à la recette : `src_v2_sha` 6bc4f7b1fc4a, base a54f69f9a042 / 2384ae0c4182, corpus a553acf4db99
+  (index 2e64e7f8d79f), prompt v8.
+- Contrôle d'artefacts (13779) dans `src/eval/multiversion/artefacts.py`, lanceur commun compris (forcé par la ligne de
+  commande) ; une échéance n'est pas un artefact manquant.
 
 ## 29/10/2026, 16h30 Paris : voie (b) étapes 1 et 2 FAITES, cartographie de la réflexion livrée (Claudette 2)
 
@@ -102,6 +147,20 @@
 - **Fichier partagé, à l'intégration** : `src/eval/multiversion/lanceur.py` modifié ici (`--premiers-tours`,
   `--exige-raisonnement`, `appels_cerveau`) ET par Claudette 1 (4133401e, contrôle d'artefacts après la 1re
   conversation). Ne pas y toucher sans prévenir Jarvis ; les deux ajouts devront coexister (Jarvis orchestre).
+
+## 29/10/2026, ~12h00 Paris : go recette 13774, éclaireurs joués, K-P2f réparé (B276, B277, B278) ; attente du signal de recette
+
+**Suite : au signal de Jarvis, avenant daté à `results/multiversion/2026-10-29_recette_v2s/REGLE.md` (B276, B277, B278,
+empreintes), commit avant le premier appel, puis la recette (5 bancs, plafonds 13,70 USD, contrôle d'artefacts
+`src/eval/multiversion/artefacts.py` branché sur chaque lanceur). STOP avant le juge (section 7 du plan).**
+
+- Éclaireur (30 tours, 1,3148 USD, `results/demo/2026-10-29-p2-eclaireur/`) : K-P2f rouge, B276 ; éclaireur court
+  (5 tours, 0,1944 USD, `results/demo/2026-10-29-p2-eclaireur-court/`) : K-P2f vert sur les 5. Total 1,5092 USD.
+- B276 : libellé devenirenseignant dérivé, base a54f69f9a042 / 2384ae0c4182 (diff : une ligne de `source`).
+- B277 : 16 sections des chaînes au corpus (a553acf4db99), index 2e64e7f8d79f (Jarvis). B278 : table métier -> chaîne
+  (38 lignes validées par Jarvis), `metiers` par nom et `lire_fiche` ; texte validé par Jarvis.
+- Empreintes : `src_v2_sha` 6bc4f7b1fc4a, base a54f69f9a042, corpus a553acf4db99, prompt v8 (60ddaa7b).
+- Règle durable de Matteo 13779 : contrôle d'artefacts après le 1er tour de tout banc payant.
 
 ## 29/10/2026, 11h20 Paris : point 1 FAIT, texte du raisonnement dans la trace sous drapeau de banc (Claudette 2)
 
@@ -136,6 +195,17 @@ Où on en est, à reprendre de là :
 - **Intégration après la v2s** : `docs/chiffres/INTEGRATION-v2s.md`, en attente du choix de voie.
 - Attente : décisions de Jarvis sur le code de capture, le rejeu ~1 USD et la voie (b).
 
+## 29/10/2026, ~10h50 Paris : PRÉREQUIS DE LA RECETTE P2 FAITS, attente du go de Matteo (budget présenté par Jarvis)
+
+**Suite : go de Matteo sur `docs/couverture/p2/PLAN-recette-p2.md` et `QUESTIONS-eclaireur-p2.md` (relayé par Jarvis
+avec son numéro) ; puis éclaireur (30 tours, ~2,1 USD, plafond 3,50), section 7 du plan. Rien de payant sans go.**
+
+- Rapport : `docs/couverture/p2/PREREQUIS-recette-p2.md` (8 points, tous faits ; 8 validé par Jarvis, à présenter).
+- Tête 5a1b7d2d, CI verte (36a09ef3). Empreintes inchangées depuis 9f3f0f48 (aucun fichier de `src/v2` changé) :
+  `src_v2_sha` d015182226b2, base 7bcdbbe0b031 / bff60f1cff1c, corpus db0b7fe0e6fb, prompt v8.
+- `test_domaines` et `test_socle_debouches` joués sous garde mémoire continue (minimum disponible 3,5 Go), re-tirés ;
+  visite verte après B275 ; image v2s : `/health` 9/9, refus sur la base d'avant B284.
+
 ## 29/10/2026, 10h25 Paris : recette du lot du vérificateur, ARRÊTÉE à 36 tours, le lot n'entre pas sous cette forme
 
 Recette à trois bras chez Scaleway (go de Matteo 13766), arrêtée sur décision de Jarvis : 8 coupures avant la 1re
@@ -144,6 +214,55 @@ et C, critère 1 tombé pour C (défaut B293), critère 3 tenu (0 paire fausse s
 coupe elle-même 4 tours sur 12 sur ces questions. Le texte du raisonnement n'est pas journalisé : ce que le modèle
 délibère reste à lire (sonde, sur go). Rapport : `results/multiversion/2026-10-29_recette_lot_chiffres/RAPPORT.md` ;
 BACKLOG B293, B294.
+
+## 29/10/2026, ~10h00 Paris : base P2 finale, B246, B270, B272, B273, test d'accès, empreintes ; attente du tour
+
+**Suite, au tour de Jarvis (Claudette 2 joue sa recette chez Scaleway, ~1 h 15) : `test_domaines` puis
+`test_socle_debouches` par `docs/couverture/p2/suite_par_fichier.sh` (un appel nommé chacun) ; visite mesurée sur P2 et
+plafond relevé sur la mesure (B275, décision de Jarvis) ; `docker build` et `/health` ; puis relecture des questions
+(`QUESTIONS-eclaireur-p2.md`) et rapport des prérequis (`PREREQUIS-recette-p2.md`) à Jarvis.**
+
+- Base P2 finale : 7bcdbbe0b031, canonique bff60f1cff1c, construite le 29/10 avec B284 (swap autorisé par Jarvis ; pic
+  ~2,85 Go mesuré, `mesures/memoire_construction_p2_b284.log`) ; diff contre 80174b854543 : `champ` (3 lignes) et `meta`.
+  Copies hors /tmp : `~/projets/.orientia-bases-ref/` (80174b854543 et 7bcdbbe0b031, avec journal et manifeste).
+  Construire avec `--sans-copie-resultats` (le manifeste suivi de `results/` date du 04/10).
+- Suite du 29/10 (255 fichiers) : 30 rouges ; B270 (étape du CRPE sans type, `metiers` refusait d'ouvrir), B272 (total
+  des masters compatibles perdu par B232, texte validé par Jarvis), B273 (C5 et voie d'accès citée, défaut de la v2r),
+  pages du CRPE (B201), sigles régénérés ; B246 fait (chaque compte cité). Rejeux : tout vert sauf la visite (B275).
+- Test d'accès : 0 rouge neuf (`mesures/ACCES-p2-final.txt`). Empreintes : `src_v2_sha` d015182226b2, corpus
+  db0b7fe0e6fb, base 7bcdbbe0b031 (`git archive` de b6c7d000). Tout code changé après relève de nouveau les empreintes.
+- Décisions de Jarvis du 29/10 : vérificateur hors v2s ; « ma base » des textes servis gardé (B274, P3) ; B271 en P3.
+
+## 29/10/2026, ~08h50 Paris : B284 fait (ab3ccdf1), base P2 finale RETROUVÉE, attente du tour de Jarvis
+
+**Suite : au signal de Jarvis (Claudette 2 joue son éclaireur, 2,9 Go disponibles), UNE construction avec B284, puis
+`docs/couverture/p2/mesures/diff_tables.py` contre la copie de référence : seules `champ` (3 lignes) et `meta` doivent
+sortir. Puis B246, suite complète (test_domaines et test_socle_debouches à part), test d'accès, empreintes, rapport.**
+
+- La base P2 finale n'est pas perdue : `data/processed/base_etape_c.sqlite` du worktree (28/10 11h35) a le sha
+  80174b854543, canonique f05826971606 (`empreinte_canonique`, 29/10), 33 547 formations, table des champs 5eb10a1e3bc8
+  (celle d'avant B284). Copie de référence HORS /tmp : `~/projets/.orientia-bases-ref/p2_finale_80174b854543.sqlite`.
+  La reconstruction sans B284 n'est donc plus nécessaire comme témoin de récupération.
+- Corpus d'entrée (manifeste) : `data/processed/formations_etape_b2.json`, 8b4c63e7f491, relu identique le 29/10.
+- **Commandes préparées (29/10), dans l'ordre, chacune au tour de Jarvis ; free -m et df -h /mnt/c relus avant :**
+  1. construction : `../OrientIA/.venv/bin/python -m src.collect.base_etape_c --corpus data/processed/formations_etape_b2.json`
+     (sortie par défaut `data/processed/`, qui écrase la base : la copie de référence est hors du worktree) ; puis
+     `python3 -I docs/couverture/p2/mesures/diff_tables.py ~/projets/.orientia-bases-ref/p2_finale_80174b854543.sqlite
+     data/processed/base_etape_c.sqlite > docs/couverture/p2/mesures/diff_p2_finale_b284.txt` ; critère : `champ`
+     (3 lignes de chaque côté) et `meta` seules ;
+  2. suite : `bash docs/couverture/p2/suite_par_fichier.sh <trace> <scratchpad>/bt` (tous sauf test_domaines et
+     test_socle_debouches, reprenable, garde C: 12 Go et mémoire 1 500 Mo, témoins de la garde, de la reprise et d'un
+     rouge vus le 29/10), puis les deux à part par le même script, nommés un par un ; trace commitée dans
+     `docs/couverture/p2/mesures/` ;
+  3. test d'accès : `unshare -rn` puis `ip link set lo up`, `python -m src.eval.couverture.acces jouer
+     docs/couverture/p2/spec_acces_p2.json data/processed/base_etape_c.sqlite <apres.json>` ; les sorties « avant » de
+     `ACCES-p2-b221.md` vivaient dans le scratchpad perdu : référence = la colonne « verdict après » de ce tableau
+     (53 VERT, 46 PRÉ-EXISTANT), comparée par script cas par cas (type, outil, formulation) ; un ROUGE absent de cette
+     colonne est un rouge neuf ;
+  4. empreintes : `git archive` du commit du lot dans le scratchpad, `relever_empreintes.py` lancé DEPUIS la copie
+     (règle 13 i), comparées à celles de l'arbre.
+- `diff_tables.py` : diff complet par EXCEPT dans SQLite (pas `docs/v2/mesures/diff_bases.py`, qui charge les tables
+  en mémoire Python) ; témoin sur deux bases jouets : ligne changée, table ajoutée et table identique bien lues.
 
 ## 29/10/2026, 08h40 Paris : lot du vérificateur des chiffres (branche feat/verificateur-chiffres), PAUSE mémoire
 
@@ -160,6 +279,88 @@ Décision de Jarvis du 29/10 : le vérificateur n'entre pas dans P2 ; il devient
 3. **Latence (À FAIRE)** : mesure hors ligne de ce qui allonge la 1re rédaction en v9 (longueur du prompt, jetons
    écrits, forme des jetons), une piste par mécanisme, sans banc.
 4. B241 et la ligne v9-v2s : à garder prêts. Puis rapport de lot. Plage BACKLOG : B280-B299.
+
+## 29/10/2026, ~08h20 Paris : CHECKPOINT après le crash d'Ubuntu du 28/10 vers 12h01 (cause non établie)
+
+**Suite, dans l'ordre, chaque construction et chaque suite sur le tour de Jarvis : B284 (libellés des trois champs
+`part_acces_*` dans `data/reference/champs_etape_c.csv`, voir plus bas) ; reconstruction de la base P2 finale (témoin :
+elle doit redonner 80174b854543, canonique f05826971606, sans B284 ; avec B284, la table `champ` change seule, à prouver
+par le diff) ; B246 et les témoins figés re-tirés ; suite complète (lancée le 28/10, interrompue par le crash, mettre
+à part `test_domaines.py` et `test_socle_debouches.py`, ~11 Go de basetemp, joués un par un) ; test d'accès P2 rejoué ;
+empreintes sur `git archive` ; rapport des prérequis à Jarvis. 0 USD dépensé par Claudette 1 ; index calculé par Jarvis.**
+
+- Tête poussée avant ce commit : 6ab76bc3 (B261, la fiche cite 33 501 formations). Ce commit ajoute l'index du corpus
+  `data/procedures/embeddings-mistral-embed-2312-page.npz` (d75a0d61adc4, calculé par Jarvis le 28/10 après le refus
+  de `railway run` par le classifieur ; accepté par `Corpus.index_semantique()` sur le corpus db0b7fe0e6fb, 29/10).
+- La base P2 finale du 28/10 (80174b854543 / f05826971606, 33 547 formations, diff dans
+  `docs/couverture/p2/mesures/diff_base_l4_p2_finale.txt`) vivait dans le scratchpad, perdu au crash : à reconstruire.
+  La copie dans `data/processed/` du worktree : à vérifier par son sha avant usage. La base L4 de référence des diffs
+  (a664df8297eb) est à reconstituer aussi si le diff doit être rejoué.
+- B284 (Jarvis, 28/10) : libellés « Accès des terminales (general|techno|pro) » -> « Part des terminales générales
+  (technologiques, professionnelles) parmi les candidats pouvant recevoir une proposition ». Mesure qui l'établit :
+  `docs/cerveau/etape4/CONTRAT-etape4.md`, section 3.4 (26/09 : les trois séries somment à 100 sur 2 935 fiches sur
+  2 939 ; répartition par série, pas un taux). Aucun test ne cite l'ancien libellé (grep du 28/10 : seule la docstring
+  de `src/eval/controle_definitions.py`). Construction de plus acceptée par Jarvis.
+- Disque : C: à 32 Go libres (ménage de Matteo après le crash).
+
+## 28/10/2026, ~13h20 Paris : train P2, relecture P2 recopiée (13739), B232 B225 B269 B261 codés, attente du tour
+
+**Suite : construction FINALE dès que Jarvis rend le tour (Claudette 2 joue son éclaireur) ; puis diff contre la base L4,
+B261 (recopie du compte dans la fiche, corpus et index, GO de Jarvis, plafond 0,05 USD), B246 (témoins figés re-tirés),
+suite complète au tour, test d'accès P2 rejoué, empreintes sur git archive, rapport des prérequis à Jarvis.**
+
+- Tête a458f33b, CI verte. 13739 recopiée par `docs/couverture/p2/recopier_relecture_13739.py` (B263 avec les 28 choix
+  et 240 « domaine non précisé », mécanisme interne ; B225 validé, R1 ; B217 26 liens ; B201 ; B235). Textes B225 et
+  B269 validés par Jarvis (à montrer à Matteo à la recette). B232 : métiers par famille ROME, paramètre `famille`.
+- Bases du scratchpad (session ad9c7417) : `base_l4/` (référence) et `p2b2/` (passe 2, sans 13739 ni B232) ; le
+  worktree sert encore la base L4 : les tests qui lisent la base restent rouges sur T-METIER-DECIDE jusqu'à la base finale.
+
+## 28/10/2026, ~12h15 Paris : train P2 (v2s) en cours, ordre 2026-10-28-0840, attente de la relecture P2 (13736)
+
+**Suite : recopier la réponse de Matteo à `docs/couverture/p2/RELECTURE-p2.md` (13736, relayée par Jarvis avec ses choix
+pour les 28 « à trancher » de B263), puis construction FINALE (tour à demander à Jarvis), puis prérequis gratuits du
+plan de recette (`docs/couverture/p2/PLAN-recette-p2.md`, section 1). 0 USD dépensé.**
+
+- Branche `feat/couverture-l4-specifiques` (#297, brouillon, base main), worktree `~/projets/OrientIA-wt-couv`, tête
+  068f09a0, CI verte. Fusion de main (a0726e11) faite en 78426391 (fusion, pas de rebase, annoncée et validée).
+- Version P2 déclarée « v2s » dans `src/api/v2.py` (arbitrage de Jarvis : Claudette 1 porte la déclaration ; le
+  vérificateur des chiffres de Claudette 2 y entre si son éclaireur passe, intégration orchestrée par Jarvis).
+  Empreintes PROVISOIRES par `docs/couverture/p2/relever_empreintes.py` (base L4 du worktree).
+- Faits : B221 (types L4 filtrables, B264 motif T25 réparé), B240 (campus à l'étranger), B241 (bornes de l'ensemble,
+  format transmis à Claudette 2), B220 (chaînes, `src/v2/chaines_l4.py`), B227, B242 (données), B244, B245, B260,
+  B262 (table validée par Jarvis), B212 et B229 fermés, B219 et B236 fermés pour P2. Relectures 13693 et 13712
+  recopiées (`docs/couverture/l4/recopier_relecture_13712.py`, `data/reference/debouches/regles_relues.csv`).
+- Proposés, en relecture P2 : B263 (459 dehors, mécanisme « domaine non précisé »), B225 (71 lignes dans
+  `correspondance_for_lot4.csv`, statut propose), B217 (164 liens), B201 (voie CRPE en propose), B235 (phrase).
+- Décision attendue de Jarvis : B232 (sortie `metiers` de licence à 6 750 caractères sur L4 et P2).
+- Bases (scratchpad de la session ad9c7417, hors git) : copie de la base L4 (`base_l4/`, a664df8297eb) et base P2 passe
+  2 acceptée (`p2b2/`, a40046bc5f9c, canonique c99d753e2c83) ; le worktree sert toujours la base L4.
+- Plages BACKLOG : B260-B279 pour ce train (B247-B259 et B280-B299 : Claudette 2).
+
+## 28/10/2026, ~08h30 Paris : P1 EN PROD (v2r, Claudette 2), pile L1 à L3 dans main, #297 (L4) re-ciblée sur main, PAUSE
+
+**Suite : PAUSE demandée par Matteo après P1, aucun ordre ouvert. Le train P2 sera dispatché par Jarvis. #297 est en
+conflit avec `main` : la mettre à jour sous ordre seulement (annonce au peer avant, règle 12).**
+
+- Source : session-resume de Jarvis (28/10, 07h16 UTC) et annonces de Claudette 2 ; état des PR relu par `gh` à 08h30.
+- P1 en prod depuis 08h05 : fusion de #296 (`feat/v2r-moteur-p1`, Claudette 2) = 90624c9f, déploiement 78416130, témoins
+  verts (#298, `main` = 7f25ae76). La pile est entrée dans `main` : #290 (L1) MERGED (d8199e38, 07h00 UTC) ; #291 (L2) et
+  #293 (L3) CLOSED sans fusion, leur contenu est dans `main` par #296 ; branches conservées. Plus rien à pousser sur
+  `feat/couverture-l1-bts`, `l2-masters`, `l3-licences-but`.
+- **#297 (L4)**, relue par `gh` le 28/10 vers 08h30 : brouillon, base `main` (re-ciblée par Claudette 2, `gh api` PATCH,
+  base seulement), tête 8b0ca585 (checkpoint d'hier soir, avant ce commit), CI verte (pytest déterministe, run
+  40573954623 ; gate golden sautée). `mergeable` = CONFLICTING (DIRTY) : 39 commits de retard sur `main`, 24 d'avance,
+  merge-base 258d461a. Fusion à sec (`git merge-tree origin/main HEAD`) : 3 conflits, `docs/couverture/BACKLOG.md`,
+  `tests/test_inclusion_l0.py`, ce `REPRISE.md` ; `src/collect/inclusion.py` et `tests/test_metiers.py` fusionnent seuls
+  en merge (Claudette 2 attendait un conflit sur `inclusion.py` au rebase : à revoir au geste). **Il faut la mettre à jour
+  avec `main` avant toute fusion** ; pas fait, sur instruction de Jarvis. Rebaser ou fusionner `main` dans la branche :
+  à trancher dans l'ordre P2 (la branche est poussée, un rebase demande un push forcé, donc l'accord de Matteo).
+- Ce qui reste vrai de l'entrée de 20h55 : la P1 en prod ne connaît pas les types ni les domaines neufs de L4 (B221), une
+  base L4 n'ouvre pas avec `src/v2` d'aujourd'hui ; B220, B225, B227, B229 attendent P2.
+- **Relecture L4 validée par Matteo (13693, 07h17)**, à recopier dans `docs/couverture/l4/RELECTURE-l4.md` au prochain
+  ordre : a) Droit-Maths, constat compris ; b) les 164 doubles de L3 gardent leur insertion cachée (B217), à débloquer en
+  P2 lien par lien ; c) la règle du diplôme d'ingénieur unique (140 fiches, T-INGENIEUR-UNIQUE) est validée.
+
 
 ## 28/10/2026, 08h05 Paris : v2r (P1, base L3) EN PROD (ordre 2026-10-28-0720), tous témoins verts
 
@@ -185,6 +386,40 @@ B242 à B246. Retour arrière si besoin : revert de `90624c9f` ET `ORIENTIA_BASE
 - Coût de l'ordre : 0,667238 (rejeu court) + 0,378281 (témoins) = 1,045519 USD.
 - Pièges vus ce jour : une suite d'un seul tenant copie la base de 348 Mo dans chaque dossier temporaire (2,4 Go en 4
   min) : un fichier à la fois, dossier vidé après chacun ; `git revert` ne connaît pas `-q`.
+
+## 27/10/2026, ~20h55 Paris : lot L4 (formations spécifiques) LIVRÉ en PR brouillon #297, rien en prod depuis la v2p
+
+**Suite : relecture groupée L4 chez Matteo (`docs/couverture/l4/RELECTURE-l4.md`, via Jarvis), à recopier avec son
+numéro ; la version P1 de `src/v2` attend B220 (chaînes), B221 (types neufs, domaines d'affichage), B227 (sigles), avec
+B180, B212, B215.**
+
+- Ordre 2026-10-27-1555 (order-done envoyé, CI verte run 40573428185). Branche `feat/couverture-l4-specifiques` (worktree
+  `~/projets/OrientIA-wt-couv`). Pile, toutes en brouillon, aucune fusionnée depuis L0 (#289) :
+  - #290 L1 BTS (`feat/couverture-l1-bts` -> `main`), #291 L2 masters (-> #290), #293 L3 licences, BUT, CPGE (-> #291) ;
+  - sur #293, deux sœurs : **#296** (Claudette 2, `feat/v2r-moteur-p1`, version P1 de `src/v2` qui sert la base L3) et
+    **#297** (ce lot, L4). #296 ne connaît pas les types ni les domaines neufs de L4 (B221) : la P1 qui servira L4 devra les
+    reprendre. Re-cibler chaque base sur `main` avant son merge (CLAUDE.md, section 8).
+- Relecture L3 validée par Matteo (13655) recopiée dans L4 : mentions tranchées (`mention_decidee.csv`), licence
+  Sciences et technologies en ingénieur ET maths, CPGE littéraires (rangement et affichage), 258 doubles (121 relus un par
+  un), alias de suite licence (`alias_mention_licence.csv`), métiers des 91 diplômes (R1). B181 réglé.
+- Bases :
+  - **L4** : 33 087 formations, empreinte canonique 92be44487f57, fichier a664df8297eb (passe 4), corpus 8b4c63e7f491 ; dans
+    `data/processed/` du worktree (avec son corpus) ; référence de dérive : 41 077 faits ;
+  - **L3** : 30 043 formations, canonique d85f7f1d4d0c, fichier 53587eaf2615, corpus d6454263d177 ; copie dans
+    `/tmp/claude-1000/-home-matteo-linux-projets/2ecb7616-6b3f-437d-a885-96a212a79f8f/scratchpad/l4/l3_base/` (et dans le scratchpad L3 d'avant) ;
+  - P1 (b820966e8e45 / 63eca724a17b) et v2p (2389eda134b9) : scratchpad de la session L3, voir l'entrée de 15h45.
+  Faits de L3, P1 et v2p inchangés à chaque passe (`docs/couverture/l4/attendus_derive_l4.json`).
+- Attend la version P1 ou P2 : B220 (chaînes dans `src/v2`), B221 (types neufs et domaines tourisme, transport, sécurité :
+  une base L4 n'ouvre pas avec `src/v2` d'aujourd'hui), B225 (suite et métiers des formations spécifiques, table Onisep par
+  spécialité), B229 (« droit et maths » : aucune double Droit-Mathématiques, Matteo décide ce que l'outil rend). Relecture L4
+  chez Matteo demain matin (Jarvis), avec trois questions : Droit-Maths, insertion des 164 doubles L3, règle du diplôme
+  unique des écoles d'ingénieurs.
+- 2 977 formations spécifiques entrées par `specifiques_nsf.csv` (poste par type, ou spécialité rapprochée du RNCP), toutes
+  proposées ; 459 fiches des types du lot et 394 « autres » dehors, comptées. Rapport : `docs/couverture/l4/RAPPORT-L4.md` ;
+  BACKLOG B220 à B229.
+- Bruts des chaînes hors git : `data/raw/couverture_l4/` (sha dans `chaines/construire_chaines.py`).
+- Disque et mémoire : `df -h /mnt/c` ET `free -m` avant chaque construction (règle de Jarvis, 27/10) ; construction L4 :
+  3,4 Go de pic, 5 à 10 min.
 
 ## 27/10/2026, vers 18h57 Paris : filets B172 et B174 EN PROD (ordre 2026-10-27-1515), tous témoins verts
 

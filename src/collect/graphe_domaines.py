@@ -34,6 +34,8 @@ from pathlib import Path
 
 from src.collect import domaines as table_a
 from src.collect.insertion import norme_libelle
+from src.collect.mentions_decidees import MentionsDecidees
+from src.collect.specifiques import Specifiques, specialite as specialite_l4
 from src.collect.nsf_bts import GroupesBTS, cle_specialite
 
 RACINE = Path(__file__).resolve().parents[2]
@@ -81,6 +83,8 @@ class ReferencesDomaines:
     secondaires: dict[str, dict] = field(default_factory=dict)
     bts_nsf: dict[str, dict] = field(default_factory=dict)
     principal_supplementaire: dict[str, dict] = field(default_factory=dict)
+    mentions_decidees: MentionsDecidees = field(default_factory=MentionsDecidees)
+    specifiques: Specifiques = field(default_factory=Specifiques)
 
     @classmethod
     def charger(cls, dossier: Path = REFERENCES) -> "ReferencesDomaines":
@@ -98,6 +102,8 @@ class ReferencesDomaines:
         # Lot L1 : clé normée de la spécialité (nsf_bts.cle_specialite), la table s'écrivant par règle (table_bts_nsf).
         r.bts_nsf = {cle_specialite(x["specialite"]): x for x in lire_csv(dossier / "bts_nsf.csv")}
         r.principal_supplementaire = {x["filiere"]: x for x in lire_csv(dossier / "principal_supplementaire.csv")}
+        r.mentions_decidees = MentionsDecidees.charger(dossier / "mention_decidee.csv")
+        r.specifiques = Specifiques.charger(dossier / "specifiques_nsf.csv")
         return r
 
     def fichiers(self) -> list[Path]:
@@ -216,8 +222,12 @@ class Rangement:
                 t[norme_libelle(r["libelle_diplome"])].add(r["sectdis"])
         return t
 
-    def _mention(self, mention: str) -> tuple[str, str, dict] | None:
-        """(poste, règle, champs de statut) du secteur SISE d'une mention de licence, ou None."""
+    def _mention(self, mention: str, decidee: bool = False) -> tuple[str, str, dict] | None:
+        """(poste, règle, champs de statut) du secteur SISE d'une mention de licence, ou None.
+
+        `decidee` : à défaut de secteur unique, la mention tranchée par Matteo (mention_decidee.csv, 13655). Lue pour le
+        principal d'une licence et les mentions d'une double licence, jamais pour le secondaire d'une PASS ou d'une LAS
+        (sa majeure n'a pas été relue à ce titre)."""
         sect = self.mentions.get(norme_libelle(mention))
         if sect and len(sect) == 1:
             return id_poste("sise", "sect", next(iter(sect))), "domaine_mention_insersup", {
@@ -230,13 +240,28 @@ class Rangement:
             return id_poste("sise", "sect", next(iter(sect))), "domaine_mention_alias", {
                 "statut": alias["statut"], "relu_par": alias["relu_par"], "relu_le": alias["relu_le"],
                 "preuve": f"insersup:Licence générale:{alias['libelle_insersup']}", "motif": alias["note"] or None}
+        d = self.refs.mentions_decidees.ligne("Licence", mention) if decidee else None
+        if d:
+            return self._decidee(d)
         return None
+
+    @staticmethod
+    def _decidee(d: dict) -> tuple[str, str, dict]:
+        return id_poste(d["nomenclature"], d["niveau"], d["code"]), "domaine_mention_decidee", {
+            "statut": d["statut"], "relu_par": d["relu_par"] or None, "relu_le": d["relu_le"] or None,
+            "preuve": f"mention_decidee.csv:{d['fili']}:{d['mention']}", "motif": d["note"] or None}
 
     def _par_type(self, f: dict) -> dict | None:
         texte = " | ".join(x for x in (f.get("intitule"), f.get("filiere"), f.get("specialite"),
                                        self.details.get(f["id"])) if x)
+        # Relecture L4, section 6 (Matteo 13712) : une fiche d'un autre lot retypée vers un type du lot L4 (hors entrée
+        # SPEC:) garde la règle validée de son type d'avant, « autre » ; son rangement ne change pas. Import local :
+        # base_etape_c importe ce module.
+        from src.collect.base_etape_c import TYPES_L4
+        types = (f["type"], "autre") if f["type"] in TYPES_L4 and not (f.get("domaine_regle") or "").startswith("SPEC:") \
+            else (f["type"],)
         for r in self.refs.par_type:
-            if r["type"] == f["type"] and r["domaine_regle"] in ("*", f.get("domaine_regle")) \
+            if r["type"] in types and r["domaine_regle"] in ("*", f.get("domaine_regle")) \
                     and re.search(r["motif"], texte, re.I):
                 return r
         return None
@@ -244,12 +269,28 @@ class Rangement:
     def principaux(self, f: dict) -> list[dict]:
         """Liens principaux d'une formation : [{poste, regle, statut, ...}]."""
         t, fid = f["type"], f["id"]
+        if (f.get("domaine_regle") or "").startswith("SPEC:"):
+            # Lot L4 (ordre 2026-10-27-1555) : poste écrit par la construction (« SPEC:type:nomenclature:niveau:code »),
+            # statut de la ligne de specifiques_nsf.csv (type d'un bloc, sinon spécialité), comme les BTS (bts_nsf.csv).
+            _, type_l4, n, niv, code = f["domaine_regle"].split(":")
+            spe = "*" if (type_l4, "*") in self.refs.specifiques.lignes else specialite_l4(f.get("filiere"))
+            x = self.refs.specifiques.lignes.get((type_l4, spe))
+            if x is None:
+                raise ValueError(f"{fid} : entrée par specifiques_nsf.csv sans ligne ({type_l4}, {spe!r})")
+            if n == "aucun":
+                # Train P2 (B263, 13739) : domaine non précisé, aucun rangement ; la fiche est marquée (T-PRINCIPAL).
+                if x["nomenclature"] != "aucun" or x["statut"] != "valide":
+                    raise ValueError(f"{fid} : entrée sans domaine sans ligne « aucun » validée ({type_l4}, {spe!r})")
+                return []
+            return [{"poste": id_poste(n, niv, code), "regle": "domaine_specifique", "statut": x["statut"],
+                     "relu_par": x["relu_par"] or None, "relu_le": x["relu_le"] or None,
+                     "preuve": f"specifiques_nsf.csv:{type_l4}|{spe}", "motif": x["note"] or None}]
         if t == "licence":
             d = self.refs.doubles.get(fid)
             if d and d["classe"] == "double_licence":
                 out = []
                 for m in (d["mention_1"], d["mention_2"]):
-                    p = self._mention(m)
+                    p = self._mention(m, decidee=True)
                     if p is None:
                         raise ValueError(f"{fid} : mention {m!r} de double licence sans secteur SISE")
                     out.append({"poste": p[0], "regle": "domaine_double_licence", "statut": d["statut"],
@@ -268,7 +309,7 @@ class Rangement:
                 a_relire = True
             # Lot 1 éco-gestion : une licence du jeu apprentissage (typée par son intitulé, T14) n'a pas de spécialité, sa
             # mention est dans la filière (mesure du 22/10 : 0 licence sans spécialité dans la base de prod).
-            p = self._mention(sans_prefixe(f.get("specialite") or f.get("filiere"), "mention"))
+            p = self._mention(sans_prefixe(f.get("specialite") or f.get("filiere"), "mention"), decidee=True)
             if p:
                 if a_relire:
                     return [{"poste": p[0], **p[2], "regle": "domaine_double_a_relire", "statut": "propose",
@@ -290,6 +331,11 @@ class Rangement:
             if sect and len(sect) == 1:
                 return [{"poste": id_poste("sise", "sect", next(iter(sect))), "regle": "domaine_specialite_but",
                          "statut": "exact_code", "preuve": f"insersup:BUT:{spe}"}]
+            d = self.refs.mentions_decidees.ligne("BUT", spe)
+            if d:
+                # Lot L4, relecture L3 (13655) : spécialité à plusieurs secteurs SISE, tranchée par Matteo.
+                p = self._decidee(d)
+                return [{"poste": p[0], "regle": p[1], **p[2]}]
         elif t == "bts":
             # B31 (lot PASS/LAS) : les 2 BTS en apprentissage retypés par leur intitulé n'ont pas de spécialité, elle est
             # dans la filière ; mesure du 10/10 : aucun autre BTS de la base n'a de spécialité vide.
@@ -404,10 +450,19 @@ class Rangement:
             if nat == "affiche_comme":
                 aff[de].add(vers)
         self.aff = {k: frozenset(v) for k, v in aff.items()}
+        self.sans_supplementaire: list[str] = []
         for f in self.formations:
             ps = self.principaux(f)
             marque = "double_diplome" if len(ps) == 2 else None
+            if not ps and (f.get("domaine_regle") or "").startswith("SPEC:") and ":aucun:" in f["domaine_regle"]:
+                marque = "domaine_non_precise"         # B263 : exemptée de T-PRINCIPAL, elle seule
             sup = self.refs.principal_supplementaire.get(f.get("filiere") or "")
+            if sup and marque and (self.refs.doubles.get(f["id"]) or {}).get("statut") == "valide":
+                # Relecture L4, section 6 bis (Matteo 13712) : une double relue garde ses deux principaux, sans le principal
+                # supplémentaire de sa filière (licence Sciences et technologies : maths). Une double non relue arrête
+                # toujours la construction (ci-dessous).
+                self.sans_supplementaire.append(f["id"])
+                sup = None
             if sup:
                 # Lot 4 (Matteo 11815, 11817) : second principal par filière exacte, après le principal du diplôme.
                 if marque:
@@ -485,12 +540,18 @@ def regle_relue(refs: ReferencesDomaines, de: str, vers: str, nature: str, regle
         return de_ligne(next((r for r in refs.par_type if r["id"] == preuve.split(":", 1)[1]), None))
     if preuve.startswith("bts_nsf.csv:"):
         return de_ligne(refs.bts_nsf.get(cle_specialite(preuve.split(":", 1)[1])))
+    if preuve.startswith("specifiques_nsf.csv:"):
+        return de_ligne(refs.specifiques.lignes.get(tuple(preuve.split(":", 1)[1].split("|", 1))))
     if preuve.startswith("principal_supplementaire.csv:"):
         return de_ligne(refs.principal_supplementaire.get(preuve.split(":", 1)[1]))
     if regle == "domaine_double_licence":
         return de_ligne(refs.doubles.get(de))
     if regle == "domaine_double_a_relire":
         return ("propose", None, None)                    # lot L3 (B182) : aucune ligne relue ne le porte encore
+    if regle == "domaine_mention_decidee":
+        # Lot L4 (13655) : après les règles des doubles, dont la preuve peut aussi nommer la mention tranchée.
+        fili, mention = preuve.removeprefix("mention_decidee.csv:").split(":", 1)
+        return de_ligne(refs.mentions_decidees.ligne(fili, mention))
     if regle in ("domaine_secondaire_inclusion", "domaine_secondaire_intitule"):
         return de_ligne(refs.secondaires.get((preuve.split() or [""])[-1]))
     if regle in ("domaine_mention_alias", "domaine_secondaire_mention"):
@@ -510,7 +571,10 @@ def controler(con: sqlite3.Connection, refs: ReferencesDomaines | None = None) -
     fautes = {
         "T-PRINCIPAL": q(f"""SELECT f.id, count(l.vers), json_extract(n.attributs_json, '$.double_diplome')
             FROM formation f JOIN noeud n ON n.noeud_id = f.id LEFT JOIN lien l ON l.de = f.id AND {principal('l')}
-            GROUP BY f.id HAVING count(l.vers) = 0 OR count(l.vers) > 2
+            GROUP BY f.id HAVING (count(l.vers) = 0
+                                  AND coalesce(json_extract(n.attributs_json, '$.domaine_non_precise'), 0) <> 1)
+            OR (count(l.vers) > 0 AND coalesce(json_extract(n.attributs_json, '$.domaine_non_precise'), 0) = 1)
+            OR count(l.vers) > 2
             OR (count(l.vers) = 2) <> ((coalesce(json_extract(n.attributs_json, '$.double_diplome'), 0) = 1)
                                        + (coalesce(json_extract(n.attributs_json, '$.principal_supplementaire'), 0) = 1)
                                        = 1)

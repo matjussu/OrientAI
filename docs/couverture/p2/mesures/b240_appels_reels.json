@@ -1,0 +1,47 @@
+{
+ "date": "2026-10-28",
+ "objet": "B240 : trouver_formation avec commune, campus à l'étranger du même établissement (Paysage). Hors ligne (unshare -rn), base L4 a664df8297eb, aucun modèle.",
+ "appels": "171 appels trouver_formation avec commune, extraits des traces des bancs d'octobre (results/multiversion/2026-10-*/), rejoués avant (levier ailleurs_ignore) et après",
+ "e12": {
+  "arguments": {
+   "texte": "sciences des organisations",
+   "commune": "Paris"
+  },
+  "ailleurs_apres": [
+   "psup:25818",
+   "psup:25819"
+  ],
+  "ailleurs_sabote": null
+ },
+ "resultat": {
+  "joues": 171,
+  "avec_ailleurs": 2,
+  "mediane_ms_avant": 9.9,
+  "mediane_ms_apres": 10.1,
+  "max_ms_apres": 216.7
+ },
+ "cas_avec_signal": [
+  {
+   "arguments": {
+    "commune": "Paris",
+    "texte": "Dauphine"
+   },
+   "ailleurs": [
+    "psup:25818",
+    "psup:25819"
+   ]
+  },
+  {
+   "arguments": {
+    "commune": "Paris",
+    "texte": "sciences des organisations"
+   },
+   "ailleurs": [
+    "psup:25818",
+    "psup:25819"
+   ]
+  }
+ ],
+ "variante_ecartee": "signal étendu à toute commune hors de la demande (même Paysage, score plein des deux côtés) : 30 appels sur 171 (BUT informatique à Montreuil : Orsay, Cergy, Fontainebleau ; licence droit à Toulouse : Montauban), le filtre y fait ce que l'élève demande ; mesure de la passe précédente du 28/10",
+ "chercher_formations": "150 appels avec communes ; 1 seul relève du même trou (« écoles de commerce », Paris) ; le cas Dauphine y était typé licence (fiches de type autre). Non traité, BACKLOG B262."
+}

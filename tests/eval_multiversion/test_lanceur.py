@@ -168,3 +168,46 @@ def test_sans_l_exigence_le_tour_sans_texte_ne_l_arrete_pas(resultats):
     v = AvecRaisonnement(None)
     assert lanceur.jouer(v, "lot0", "t", limite=["L01", "L02", "L03"], log=lambda *_: None,
                          premiers_tours=1)["arret"] is None and v.appels == 3
+
+
+def test_controle_d_artefacts_arrete_apres_la_premiere_conversation(resultats):
+    """Règle de Matteo 13779 : une version dont les tours n'ont pas de trace s'arrête après la 1re conversation quand le
+    contrôle est actif (chemin de la ligne de commande) ; sans lui, elle joue tout le banc (test ci-dessus)."""
+    v = Fausse()
+    stats = lanceur.jouer(v, "lot0", "t13779", log=lambda *_: None, controle_artefacts=True)
+    items, _ = lanceur.charger_banc("lot0")
+    assert "13779" in (stats["arret"] or "") and "trace vide" in stats["arret"]
+    assert stats["tours_joues"] < sum(len(i["turns"]) for i in items)
+
+
+class Complete(AvecRaisonnement):
+    """Tour aux artefacts complets (`artefacts.manques_lanceur` ne trouve rien) ; le texte de raisonnement est réglable."""
+
+    def ask(self, question, history):
+        from src.eval.multiversion.artefacts import TRACE_PRESENTS
+        r = super().ask(question, history)
+        r["trace"] = {**{k: [] for k in TRACE_PRESENTS}, "appels_modele": [{"m": 1}]}
+        r["cout_facture_usd"] = 0.0
+        return r
+
+
+@pytest.mark.parametrize("texte, arret, appels", [
+    ("Je compare.", None, 3),                                   # les deux contrôles passent : tout est joué
+    (None, "L01.0 : aucun texte de raisonnement", 1)])          # artefacts complets, raisonnement absent : arrêt
+def test_controle_d_artefacts_et_exige_raisonnement_coexistent(resultats, texte, arret, appels):
+    """Merge de la v2s dans feat/verificateur-chiffres (29/10, demande de Jarvis) : le contrôle d'artefacts commun (13779)
+    et l'exigence de raisonnement tournent ensemble, chacun arrête seul. Avec le test 13779 ci-dessus (artefacts vides,
+    arrêt d'artefacts), les trois issues sont couvertes."""
+    v = Complete(texte)
+    stats = lanceur.jouer(v, "lot0", "t", limite=["L01", "L02", "L03"], log=lambda *_: None, premiers_tours=1,
+                          exige_raisonnement=True, controle_artefacts=True)
+    assert v.appels == appels
+    assert (stats["arret"] or None) == arret if arret is None else stats["arret"].startswith(arret)
+
+
+def test_controle_d_artefacts_passe_avant_l_exigence_de_raisonnement(resultats):
+    """Tour sans trace ET sans raisonnement : c'est le contrôle d'artefacts qui arrête (il est lu le premier)."""
+    v = AvecRaisonnement(None)
+    stats = lanceur.jouer(v, "lot0", "t", limite=["L01", "L02"], log=lambda *_: None, premiers_tours=1,
+                          exige_raisonnement=True, controle_artefacts=True)
+    assert v.appels == 1 and "13779" in stats["arret"]

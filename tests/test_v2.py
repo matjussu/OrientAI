@@ -136,12 +136,41 @@ def test_normalisation_sigles_et_chiffres_colles():
 
 
 @base_requise
+def _sigles_sans_eux_memes():
+    """Les sigles dont la lecture égale au sigle ne rencontre aucune fiche de la base (B245)."""
+    return lambda outils: sorted(s for s, lectures in SIGLES.items() if s in lectures
+                                 and not any(s in f["mots"] for f in outils.index))
+
+
 def test_chaque_lecture_de_sigle_rencontre_la_base(outils):
-    """La source d'une lecture de sigle est la base : chaque lecture doit y rencontrer au moins une formation."""
+    """La source d'une lecture de sigle est la base : chaque lecture doit y rencontrer au moins une formation. Train P2
+    (B245) : sauf la lecture égale au sigle, qui est le mot de l'élève (gardée pour une fiche qui l'écrirait : « iut »,
+    « las », « pass » en rencontrent) ; quand aucune fiche ne l'écrit, elle est inerte (les lectures d'un terme se
+    combinent par OU), ce que prouve le test suivant."""
     for sigle, lectures in SIGLES.items():
         for lec in lectures:
+            if lec == sigle:
+                continue
             mots = lec.split()
             assert any(all(m in f["mots"] for m in mots) for f in outils.index), (sigle, lec)
+
+
+@base_requise
+def test_lecture_egale_au_sigle_inerte_quand_aucune_fiche_ne_l_ecrit(outils, monkeypatch):
+    from src.v2 import outils as mod
+    sigles = _sigles_sans_eux_memes()(outils)
+    assert len(sigles) >= 20          # 29 sur la base L3 et sur la v2p (suite du 28/10) : une preuve sur zéro ne prouve rien
+    # Contrôle positif, tiré de la base : un sigle dont la lecture littérale trouve des fiches que ses autres lectures ne
+    # trouvent pas ; là, le retrait doit se voir.
+    temoin = next(k for k, v in sorted(SIGLES.items()) if k in v and any(
+        k in f["mots"] and not any(all(m in f["mots"] for m in x.split()) for x in v if x != k) for f in outils.index))
+    jouer = lambda: {x: (outils.executer("trouver_formation", {"texte": x}).meta.get("nb_candidats"),  # noqa: E731
+                         outils.executer("trouver_formation", {"texte": x}).ids) for x in [*sigles, temoin]}
+    avant = jouer()
+    monkeypatch.setattr(mod, "SIGLES", {k: [x for x in v if x != k] for k, v in SIGLES.items()})
+    apres = jouer()
+    assert avant[temoin] != apres[temoin]                 # le retrait se voit là où la lecture rencontre la base
+    assert {x: avant[x] for x in sigles} == {x: apres[x] for x in sigles}
 
 
 # ── lire_fiche : l'essentiel par défaut ────────────────────────────────────────────────────

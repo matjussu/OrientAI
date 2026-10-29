@@ -1,0 +1,151 @@
+empreinte : {'modele': 'zai-glm-5-3', 'modele_filtre': 'mistral-small-2603', 'serveur': 'https://api.eu.mistral.ai', 'prompt': 'v8', 'prompt_fichier_sha': '6cc3df7891b4', 'src_v2_sha': '6bc4f7b1fc4a', 'base_sha_fichier': 'a54f69f9a042', 'corpus_sha': 'a553acf4db99', 'config_index': 'page', 'seuil_cosinus': 0.82, 'base_empreinte': '2384ae0c4182'}
+facturé : 0.19441
+
+===== S1 | Je veux devenir éducateur spécialisé, je fais comment ?
+garanties: adosses=True citations=True metiers=True retirees=0
+  outil metiers {"metier": "éducateur spécialisé"} 
+  outil chercher_connaissance {"question": "comment entrer en formation d'éducateur spécialisé, admission, concours, diplôme d'État"} 
+  outil mettre_a_jour_profil {"interets": ["éducateur spécialisé", "travail social"]} 
+--- réponse rendue :
+Pour devenir éducateur spécialisé, il te faut le diplôme d'État d'éducateur spécialisé (DEES) : une formation de 3 ans après le bac, avec sélection sur dossier et entretien via Parcoursup. C'est le niveau bac + 3 demandé pour exercer.
+
+**La voie principale : le DEES**
+- Il se prépare dans les écoles du travail social, en 6 semestres et 180 crédits européens, et il confère le grade de licence. J'en compte 169 dans mes sources.
+- L'entrée se fait sur dossier et entretien, via Parcoursup.
+- Tu peux le préparer en formation initiale, en apprentissage, en formation continue ou par la VAE ; des allègements de formation existent selon ton parcours (études déjà faites, expérience).
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Deux autres routes possibles**
+- Le BUT carrières sociales, parcours éducation spécialisée : il prépare au métier mais ne donne pas le DEES ; la plupart des IUT permettent un double cursus (BUT + DEES).
+- La licence professionnelle métiers de la protection juridique des personnes vulnérables : elle permet d'exercer des fonctions éducatives auprès de mineurs.
+
+Je n'ai pas de chiffre officiel de salaire pour ce métier dans mes sources.
+
+Dis-moi ta voie de bac et la ville où tu veux étudier, et je te liste les formations d'éducateur spécialisé autour de chez toi.
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+- Légifrance (copie codes.droit.org, à jour au 23/10/2026) : « Code de l'action sociale et des familles », https://codes.droit.org/payloads/Code%20de%20l%27action%20sociale%20et%20des%20familles.xml (relevé le 2026-10-27)
+- Légifrance (copie codes.droit.org, à jour au 16/10/2026) : « Code de l'éducation », https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml (relevé le 2026-10-27)
+
+===== S3 | Un DN MADE graphisme, c'est reconnu ?
+garanties: adosses=True citations=True metiers=True retirees=0
+  outil chercher_connaissance {"question": "Le DN MADE est-il un diplôme reconnu ? Quel est son grade et son niveau ?", "theme": "T5"} 
+  outil metiers {"mention": "DN MADE"} ERREUR=filtre_invalide
+  outil metiers {"mention": "DN MADE mention graphisme"} ERREUR=filtre_invalide
+  outil metiers {"mention": "licence DN MADE mention graphisme"} ERREUR=filtre_invalide
+  outil metiers {"mention": "DN MADE mention graphisme"} ERREUR=filtre_invalide
+  outil metiers {"mention": "bac+3 DN MADE mention graphisme"} ERREUR=filtre_invalide
+  outil metiers {"metier": "graphiste"} 
+  outil metiers {"metier": "designer/euse graphique"} 
+--- réponse rendue :
+Oui, pleinement : le DN MADE est un diplôme national de l'enseignement supérieur, et il confère le grade de licence, soit un niveau bac+3 de 180 crédits européens.
+
+**Ce que ça veut dire concrètement**
+- Diplôme d'État, délivré dans des lycées et écoles sous tutelle de l'État, avec la même valeur partout en France.
+- L'admission se fait sur dossier, après avis de la commission d'examen des vœux (la procédure Parcoursup).
+
+**Côté métier**
+- Pour devenir designer graphique, l'Onisep place le niveau d'accès au métier à bac+3, et le DN MADE mention graphisme fait partie des formations minimales qu'elle cite.
+- Sa fiche métier dit que les graphistes se forment « principalement par le biais du DN MADE, comme premier niveau de formation », avant les écoles d'art pour les niveaux supérieurs.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Pour aller plus loin ensuite**
+- À bac+5, tu peux viser un DSAA ou un DNSEP, qui confère lui le grade de master.
+
+Tu veux que je cherche les DN MADE mention graphisme près de chez toi ?
+
+Sources :
+- Légifrance (copie codes.droit.org, à jour au 16/10/2026) : « Code de l'éducation », https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml (relevé le 2026-10-27)
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+
+===== S4 | École des beaux-arts ou DN MADE ?
+garanties: adosses=True citations=True metiers=True retirees=0
+  outil chercher_connaissance {"question": "DN MADE : durée du cursus, mentions, admission sur Parcoursup, profils de bacheliers recrutés", "theme": "T5"} 
+  outil chercher_connaissance {"question": "écoles supérieures des beaux-arts : admission, concours d'entrée, diplôme national d'art, durée des études", "theme": "T5"} 
+  outil chercher_formations {"limite": 1, "types": ["dn_made"]} 
+  outil chercher_formations {"limite": 1, "types": ["dna", "ecole_art"]} 
+  outil chercher_formations {"limite": 1, "types": ["dna"]} 
+  outil chercher_formations {"limite": 1, "types": ["ecole_art"]} 
+  outil lire_fiche "{\"detail\": true, \"id\": \"psup:21535\"}" ERREUR=plafond
+  outil lire_fiche "{\"detail\": true, \"id\": \"psup:12030\"}" ERREUR=plafond
+--- réponse rendue :
+Ce n'est pas le même cadre d'études : le DN MADE (diplôme national des métiers d'art et du design) se prépare notamment en lycée, tandis que les écoles des beaux-arts sont des écoles supérieures d'art dédiées, avec un premier cycle qui mène au diplôme national d'art (DNA) et un second au DNSEP (Légifrance).
+
+**Les deux voies sur Parcoursup (session 2025)**
+- DN MADE : 330 formations dans mes sources, par exemple le DN MADE Espace du lycée Le Corbusier à Illkirch-Graffenstaden.
+- Écoles supérieures d'art : 57 formations DNA, par exemple celle de l'école supérieure d'art et de design d'Orléans.
+- 36 autres formations d'écoles d'art, comme le cursus bac+5 « architecte d'intérieur – designer » de l'école Camondo à Paris.
+
+**Part des candidats qui ont reçu une proposition (session 2025)**
+- DN MADE : de 1 % à 100 % selon la formation (321 renseignées) ; environ 1 candidat sur 10 au DN MADE Espace d'Illkirch (15 places).
+- DNA : de 6 % à 77 % (57 renseignées) ; 45 % à Orléans (61 places).
+- Autres écoles d'art : de 3 % à 100 % (36 renseignées).
+- Ça ne dit pas tes chances : tout dépend de ton dossier et de la formation visée.
+
+**Coût de scolarité annuel (session 2025)**
+- DN MADE : de 739 € à 3 500 € parmi les 30 formations qui renseignent un coût.
+- Autres écoles d'art : de 8 500 € à 10 170 € parmi les 17 qui renseignent un coût.
+- Je n'ai pas le coût des formations DNA : regarde leur fiche Parcoursup.
+
+**Pour choisir**
+- Commence par le domaine : les écoles d'art s'organisent autour des options art, design et communication (Légifrance), le DN MADE autour de spécialités, par exemple « Scénarii de l'architecture et des espaces construits ».
+- Je n'ai pas ici la durée de chaque cursus ni le détail école par école : ouvre les fiches Parcoursup des formations qui t'intéressent.
+
+Quel domaine t'attire le plus (art, design, communication, espace…) ? Et dans quelle ville ou région cherches-tu ?
+
+Sources :
+- Légifrance : « Code de l'éducation (extraits : diplômes du travail social, écoles d'art et de design, instituts d'études politiques) - Légifrance », https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006071191 (relevé le 2026-10-27)
+- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)
+
+===== S5 | Comment on rentre à Sciences Po ?
+garanties: adosses=True citations=True metiers=True retirees=0
+  outil chercher_connaissance {"question": "Comment candidater à Sciences Po Paris après le bac : procédure d'admission, dossier, épreuves ?", "theme": "T3"} 
+  outil chercher_connaissance {"question": "Les instituts d'études politiques (IEP) régionaux recrutent-ils sur Parcoursup ?", "theme": "T1"} 
+  outil chercher_formations {"limite": 50, "types": ["iep"]} 
+  outil lire_fiche {"detail": true, "id": "psup:25777"} 
+--- réponse rendue :
+On entre à Sciences Po via Parcoursup, sur dossier — et c'est l'un des cursus les plus sélectifs de la plateforme : à Paris, 5 % des candidats ont reçu une proposition en 2025.
+
+**Sciences Po Paris (bachelor du Collège universitaire)**
+- 270 places en 2025 ; taux d'accès 5 % (part des candidats ayant reçu une proposition), stable depuis 3 ans ; 6 088 candidats en phase principale en 2024.
+- Parmi les admis néo-bacheliers : 56 % mention très bien (dont 33 % avec félicitations), 10 % mention bien — et parmi les candidats de terminale en position de recevoir une proposition, 100 % étaient en bac général.
+- Frais de scolarité 2026 : de 0 à 44 700 € pour les trois ans du bachelor, calculés en fonction du revenu des parents si la résidence fiscale se situe dans l'Espace économique européen.
+- Sciences Po Paris fixe lui-même ses conditions d'admission (Légifrance) ; il recrute aussi sur ses campus régionaux via Parcoursup (Reims, Nancy, Poitiers, Le Havre, Dijon, Menton), avec des taux d'accès de 3 à 14 %.
+
+**Ce que contient le dossier**
+Parcoursup transmet aux formations tes bulletins de première et de terminale, tes notes du bac, la rubrique « Activités et centres d'intérêt », la fiche Avenir remplie par ton lycée, et le cas échéant une lettre de motivation et des pièces complémentaires demandées par la formation (Parcoursup). Les formations sélectives classent les candidatures selon des critères affichés, et certaines organisent en plus des épreuves écrites ou orales (Parcoursup).
+
+**Les autres Sciences Po (IEP régionaux)**
+Chaque IEP recrute après vérification des aptitudes et des connaissances, selon son propre règlement (Légifrance). Taux d'accès 2025 : Grenoble 21 %, Bordeaux 15 %, Rennes 15 %, Saint-Germain-en-Laye 15 %, Toulouse 15 %, Strasbourg 13 %, Aix 10 %, Lyon 8 %, Lille 5 %.
+
+Je n'ai pas le détail des modalités propres à Sciences Po Paris (pièces demandées, éventuelles épreuves) : elles sont sur sa fiche Parcoursup et sur son site.
+
+Tu vises Paris ou un IEP plus proche de chez toi ? Dis-moi ta région et je te donne les chiffres des formations autour de toi.
+
+Sources :
+- Légifrance : « Code de l'éducation (extraits : diplômes du travail social, écoles d'art et de design, instituts d'études politiques) - Légifrance », https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006071191 (relevé le 2026-10-27)
+- Parcoursup : « Comment les formations examinent les candidatures ? | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357 (relevé le 2026-09-27)
+
+===== S7 | Magistrat, il faut quel diplôme ?
+garanties: adosses=True citations=True metiers=True retirees=0
+  outil metiers {"metier": "magistrat"} 
+  outil chercher_connaissance {"question": "Comment devenir magistrat : concours de l'École nationale de la magistrature, diplôme requis", "theme": "T5"} 
+--- réponse rendue :
+Pour devenir magistrat, il faut un diplôme de niveau bac+4 minimum (le plus souvent en droit) et réussir le concours d'entrée de l'École nationale de la magistrature (ENM).
+
+**Le concours**
+- Il s'adresse aux étudiants (bac+4 ou plus), aux agents publics et aux professionnels du privé en reconversion ; il faut des connaissances solides en droit, un diplôme de niveau bac+4 minimum, et 50 ans et 5 mois au plus au 1er janvier 2026 pour le concours 2026 (Ministère de la Justice).
+- Étudiant ou jeune diplômé, tu t'inscris au premier concours (Ministère de la Justice).
+
+**Après le concours**
+- Les lauréats deviennent auditeurs de justice : une formation rémunérée de 31 mois à l'ENM (Ministère de la Justice).
+
+Le chemin classique : une licence de droit (3 ans), puis un master 1 (bac+4), et le concours. Je n'ai pas la fiche métier détaillée du magistrat dans mes sources : regarde la fiche Onisep du métier ou parle-en à un conseiller.
+
+Tu es en terminale ? Dis-moi ta voie et ta ville, et je peux te chercher des licences de droit près de chez toi.
+
+Sources :
+- Ministère de la Justice : « Magistrat : inscriptions au concours d'accès à l'École nationale de la magistrature », https://www.justice.gouv.fr/actualites/actualite/magistrat-inscriptions-au-concours-dacces-lenm-sont-ouvertes (relevé le 2026-10-27)

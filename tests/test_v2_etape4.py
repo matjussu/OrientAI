@@ -78,7 +78,8 @@ def test_ex_aequo_caches_signales_et_options_montrees(outils):
     # Train P1 (B219) : 881 sur la base L3 (d85f7f1d4d0c, relevé le 27/10 sur la sortie). Recoupement partiel en SQL :
     # 775 fiches à lieu Toulouse sur L3, 158 sur la v2p (où l'outil en cachait 176) ; l'écart, présent sur les deux
     # bases, n'est pas décomposé (à vérifier). Ce qui est gardé : le signal des cachés au-delà de 25.
-    assert r.meta["ex_aequo_caches"] == 881 and "non montrés" in r.texte
+    # Base P2 (7bcdbbe0b031, 29/10, B246) : 974 (relevé sur la sortie ; écart à L3 non décomposé, à vérifier).
+    assert r.meta["ex_aequo_caches"] == 974 and "non montrés" in r.texte
 
 
 @base_requise

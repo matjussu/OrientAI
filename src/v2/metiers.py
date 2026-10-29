@@ -44,15 +44,29 @@ SANS_SALAIRE = "Salaire : je n'ai pas de chiffre officiel de salaire pour ces m�
 RELIES = "les licences et masters des maths et de l'informatique, et des diplômes de santé"
 PAS_RELIE = f"je n'ai pas encore relié cette formation à des métiers (sont reliés, après relecture : {RELIES})."
 PAS_RELIE_MODELE = "je n'ai pas encore relié cette formation à des métiers (sont reliés, après relecture : {relies})."
+# Train P2 (B225, Matteo 13739 : « aucun métier relié » n'est jamais montré tel quel à l'élève ; texte validé par Jarvis
+# le 28/10, à valider par Matteo avec trois réponses rendues de la recette) : information interne et consigne au modèle.
+PAS_DE_METIERS = ("Pas de métiers dans les sources de Clairière pour cette formation (information interne, à ne pas "
+                  "répéter). Pour l'élève : dis ce que tu sais de la formation (ce qu'elle prépare, ses suites, sa fiche "
+                  "officielle), et pour les métiers oriente-le vers la fiche Onisep de la formation ou vers un conseiller "
+                  "d'orientation ; ne parle ni de base, ni de relecture, ni de « relié ».")
 # Suite du rebanc B.3 (Matteo 11894) : libellé lisible de chaque type de `metier_lu`, dans l'ordre de la phrase. Un type
 # relié sans libellé fait échouer l'ouverture (`verifier_base`) plutôt que d'être tu.
 LIBELLES_RELIES = {"licence": "des licences", "master": "des masters", "doctorat": "des doctorats", "but": "des BUT",
                    "bts": "des BTS", "cs": "des certificats de spécialisation", "diplome_etat": "des diplômes de santé",
                    "certificat_capacite": "des diplômes de santé", "dts": "des diplômes de santé",
-                   "dcg": "le DCG"}   # lot 1 éco-gestion : le diplôme de comptabilité et de gestion
+                   "dcg": "le DCG",   # lot 1 éco-gestion : le diplôme de comptabilité et de gestion
+                   # Train P2 (B225) : formations spécifiques du lot L4, reliées après la relecture de Matteo.
+                   "efts": "des diplômes du travail social", "dn_made": "des DN MADE", "dna": "des DNA",
+                   "deust": "des DEUST", "dejeps": "des DEJEPS", "titre_pro": "des titres professionnels",
+                   "iep": "des IEP"}
 SANS_METIER_DIRECT = "l'Onisep ne décrit pas de métier pour cette mention seule"
 METIER_PAS_RELIE = ("« {metier} » : je n'ai pas encore relié ce métier aux formations de ma base (sont reliés, après "
                     "relecture : {relies}).")
+# Train P2 (B225, même décision) : le pendant côté métier, validé par Jarvis le 28/10.
+METIER_SANS_FORMATION = ("« {metier} » : ce métier n'est relié à aucune formation dans les sources de Clairière "
+                         "(information interne). Pour l'élève : dis ce que la fiche métier dit de l'accès s'il y en a une, "
+                         "et oriente vers la fiche Onisep du métier ou un conseiller ; ne parle pas de base.")
 PLUSIEURS_FICHES = ("« {metier} » est le nom de plusieurs fiches métiers de l'Onisep ; je ne choisis pas à ta place. "
                     "Fiches :")
 # Rebanc du 07/10 soir (P3 Q8.1, B11) : « dont le nom contient ces mots » était faux pour 11 des 25 candidats de
@@ -182,11 +196,14 @@ def verifier_base(con: sqlite3.Connection) -> None:
 
 def phrase_relies(con: sqlite3.Connection) -> str:
     """Ce que la base relie, par type de formation (suite du rebanc B.3). Mesure du rebanc du 08/10 : le texte figé ne
-    nommait ni les BUT, ni les BTS, ni les CS, et P3 M1.1 l'a recopié (fausse absence). Levier `relies_fige`."""
+    nommait ni les BUT, ni les BTS, ni les CS, et P3 M1.1 l'a recopié (fausse absence). Levier `relies_fige`.
+    B270 (29/10) : une étape sans type de formation (le concours du CRPE, B201, relié au métier) n'est pas un type de
+    formation et n'entre pas dans la phrase ; une formation sans type reste refusée."""
     if _sabotage() == "relies_fige":
         return RELIES
     types = [r[0] for r in con.execute(
-        "SELECT DISTINCT n.type_formation FROM metier_lu m JOIN noeud n ON n.noeud_id = m.de")]
+        "SELECT DISTINCT n.type_formation FROM metier_lu m JOIN noeud n ON n.noeud_id = m.de "
+        "WHERE NOT (n.type_noeud = 'etape' AND n.type_formation IS NULL)")]
     sans = sorted(t for t in types if t not in LIBELLES_RELIES)
     if sans:
         raise ValueError(f"types reliés sans libellé ({sans}) : ajouter leur libellé à LIBELLES_RELIES")
@@ -195,7 +212,10 @@ def phrase_relies(con: sqlite3.Connection) -> str:
 
 
 def pas_relie(con: sqlite3.Connection) -> str:
-    return PAS_RELIE_MODELE.format(relies=phrase_relies(con))
+    """Train P2 (B225) : le texte interne, sans la liste de ce que la base relie (« sont reliés, après relecture : »,
+    jargon de base) ; le libellé de chaque type relié reste vérifié par `phrase_relies`."""
+    phrase_relies(con)
+    return PAS_DE_METIERS
 
 
 def table_noms(con: sqlite3.Connection) -> TableNoms:
@@ -810,10 +830,13 @@ def vers_parcours(con, table: TableNoms, metier: str, niveau_eleve: str | None =
         lignes = [PLUSIEURS_FICHES.format(metier=metier)]
         for x in noeuds:
             if x in table.libelle:
-                lignes.append(f"- {table.libelle[x]} : relié à ma base.")
+                # Train P2 (B269, textes validés par Jarvis le 28/10, logique de 13739) : ni « relié » ni « base ».
+                lignes.append(f"- {table.libelle[x]} : des formations y mènent dans les sources de Clairière (appelle "
+                              "metiers avec ce nom exact).")
             else:
                 nom = next(v[0] for d in table.autres.values() for k, v in d.items() if k == x)
-                lignes.append(f"- {nom} : pas encore relié à ma base.")
+                lignes.append(f"- {nom} : aucune formation dans les sources de Clairière pour ce métier (information "
+                              "interne ; pour l'élève, la fiche Onisep du métier ou un conseiller).")
         return "\n".join([*lignes, RAPPELER]), _meta(con, [], False, candidats=[table.libelle.get(x, x) for x in noeuds])
     if quoi == "aucun":
         proches = _proches(table, metier)
@@ -827,7 +850,8 @@ def vers_parcours(con, table: TableNoms, metier: str, niveau_eleve: str | None =
         flous = difflib.get_close_matches(norme_libelle(metier), list(table.porteurs), n=5, cutoff=0.6)
         noms = list(dict.fromkeys(table.libelle[n] for f in flous for n in sorted(table.porteurs[f])))
         suite = f" Métiers proches que je connais : {noms}." if noms else ""
-        return METIER_PAS_RELIE.format(metier=metier, relies=phrase_relies(con)) + suite, _meta(con, [], False,
+        phrase_relies(con)
+        return METIER_SANS_FORMATION.format(metier=metier) + suite, _meta(con, [], False,
                                                                                                candidats=noms)
     noeud = noeuds[0]
     libelle = table.libelle[noeud]
@@ -1306,9 +1330,87 @@ def _acces_cs(noeud: str) -> str | None:
     return prepas.acces_cs(noeud)
 
 
-def depuis_formation_v06(con, par_id: dict, fid: str | None, mention: str | None) -> tuple[str, dict, list[dict]]:
+# Train P2 (B232, décision de Jarvis du 28/10) : les métiers atteints par les masters compatibles d'une licence, regroupés
+# par grand domaine du ROME 4.0 (France Travail, src/v2/rome_familles.json, tiré du brut). Mesure du 28/10 sur la base P2 :
+# ce bloc faisait 86 à 93 % de la sortie (licence Mathématiques 5 784 caractères sur 6 750, Informatique 10 217 sur
+# 11 750, Droit 9 016 sur 9 722), les mêmes métiers revenant d'un master à l'autre (69, 105 et 92 métiers distincts).
+FAMILLES = json.loads(Path(__file__).with_name("rome_familles.json").read_text(encoding="utf-8"))["grands_domaines"]
+AUTRES = "autres"
+LIBELLE_AUTRES = "métiers sans code ROME"
+REPRESENTANTS = 3
+V06_FAMILLES = ("Métiers dont un master compatible avec cette licence (MESR, arrêté du 29/06/2026) est la formation "
+                "minimale (Onisep) : {n} métiers par {k} masters des sources de Clairière, en {g} familles (grands domaines du ROME, "
+                "France Travail) ; pour chaque famille, quelques métiers, chacun avec un master qui y mène :")
+# B272 (29/10) : le regroupement de B232 avait perdu le total des masters compatibles, que le rebanc avait ajouté contre
+# « compatible avec 8 mentions de master » (le modèle lisait un sous-ensemble comme le total). Rendu avant les familles
+# quand seule une partie des masters mène à des métiers ; levier `liste_complete`, comme la liste non regroupée.
+V06_FAMILLES_TOTAL = ("Masters compatibles avec cette licence (MESR, arrêté du 29/06/2026) : {n} dans les sources de Clairière, tous dans "
+                      "l'outil suites ; {k} d'entre eux sont la formation minimale (Onisep) des métiers ci-dessous.")
+V06_FAMILLE_TETE = ("Métiers de la famille « {libelle} » dont un master compatible avec cette licence (MESR, arrêté du "
+                    "29/06/2026) est la formation minimale (Onisep), chacun avec les masters qui y mènent :")
+V06_FAMILLES_FIN = "Pour la liste complète d'une famille : metiers avec la même mention et `famille` (code : {codes})."
+
+
+def _sabotage_outils() -> str | None:
+    from src.v2.outils import sabotage     # levier B232 déclaré dans le registre des outils (train P2)
+    return sabotage()
+
+
+def famille_de(con, metier: str) -> str:
+    """Grand domaine ROME d'un métier (1re lettre de son code ROME 4.0, identifiant de la base), sinon « autres »."""
+    r = con.execute("SELECT valeur FROM identifiant WHERE noeud_id = ? AND systeme = 'rome_4' ORDER BY valeur LIMIT 1",
+                    (metier,)).fetchone()
+    return r[0][0] if r and r[0][:1] in FAMILLES else AUTRES
+
+
+def _bloc_familles(con, men: str, avec_metiers: list, directs: set[str], enrs: dict, famille: str | None) -> list[str]:
+    """B232 : les métiers des masters compatibles, par famille ; représentants triés par une donnée (nombre de masters
+    qui y mènent, décroissant ; métier direct de la licence d'abord ; libellé), jamais au hasard."""
+    par_metier: dict[str, list[str]] = {}
+    noms: dict[str, str] = {}
+    for s, ms in avec_metiers:
+        for m, lm in ms:
+            par_metier.setdefault(m, []).append(s)
+            noms[m] = lm
+    groupes: dict[str, list[str]] = {}
+    for m in par_metier:
+        groupes.setdefault(famille_de(con, m), []).append(m)
+    for g in groupes.values():
+        g.sort(key=lambda m: (-len(par_metier[m]), m not in directs, noms[m]))
+    libelle = {**FAMILLES, AUTRES: LIBELLE_AUTRES}
+    lib_master = {s: con.execute("SELECT libelle FROM noeud WHERE noeud_id = ?", (s,)).fetchone()[0]
+                  for s, _ in avec_metiers}
+
+    def couple(m: str, s: str) -> str:
+        c, e = _compat(con, men, s), _lien_metier(con, s, m)
+        enrs[c["id"]], enrs[e["id"]] = c, e
+        return f"{_ligne(e)} {noms[m]} par le master « {lib_master[s]} » {_ligne(c)}"
+
+    if famille:
+        if famille not in groupes:
+            return [f"Aucun métier de la famille {famille!r} par les masters compatibles ; familles présentes : "
+                    + ", ".join(f"{k} ({libelle[k]})" for k in sorted(groupes))]
+        lignes = [V06_FAMILLE_TETE.format(libelle=libelle[famille])]
+        for m in groupes[famille]:
+            lignes.append("- " + " ; ".join(couple(m, s) for s in sorted(par_metier[m], key=lambda s: lib_master[s])))
+        return lignes
+    ordre = sorted(groupes, key=lambda k: (-len(groupes[k]), libelle[k]))
+    lignes = [V06_FAMILLES.format(n=len(par_metier), k=len(avec_metiers), g=len(groupes))]
+    for k in ordre:
+        reps = groupes[k][:REPRESENTANTS]
+        reste = len(groupes[k]) - len(reps)
+        lignes.append(f"- {libelle[k]} ({len(groupes[k])} métier{'s' if len(groupes[k]) > 1 else ''}, code {k}) : "
+                      + " ; ".join(couple(m, sorted(par_metier[m], key=lambda s: lib_master[s])[0]) for m in reps)
+                      + (f" ; et {reste} autre{'s' if reste > 1 else ''}" if reste > 0 else ""))
+    lignes.append(V06_FAMILLES_FIN.format(codes=", ".join(ordre)))
+    return lignes
+
+
+def depuis_formation_v06(con, par_id: dict, fid: str | None, mention: str | None, regroupe: bool = False,
+                         famille: str | None = None) -> tuple[str, dict, list[dict]]:
     """Diplôme vers métiers, en enregistrements. Le meta de la v0.5 est gardé (contrôles F2 à F7 : couples, niveaux,
-    textes) ; `meta.enregistrements` porte les faits citables."""
+    textes) ; `meta.enregistrements` porte les faits citables. `regroupe` (v2s, B232) : les métiers des masters
+    compatibles par famille ROME ; `famille` : la liste complète d'une famille."""
     texte5, meta = depuis_formation(con, par_id, fid, mention)
     if not meta["nb"]:
         return texte5, {**meta, "enregistrements": {}}, []
@@ -1365,7 +1467,11 @@ def depuis_formation_v06(con, par_id: dict, fid: str | None, mention: str | None
                 enrs[e["id"]] = e
                 niveau = _niveau(con, m)
                 lignes.append(f"- {_ligne(e)} {lm}" + _parenthese(niveau and NIVEAU_METIER.format(niveau=niveau)))
-        if avec_metiers:
+        if avec_metiers and (regroupe or famille) and _sabotage_outils() != "metiers_non_regroupes":
+            if not famille and len(avec_metiers) < len(suites) and _sabotage() != "liste_complete":
+                lignes.append(V06_FAMILLES_TOTAL.format(n=len(suites), k=len(avec_metiers)))
+            lignes += _bloc_familles(con, men, avec_metiers, {m for m, _ in directs}, enrs, famille)
+        elif avec_metiers:
             lignes.append(V06_SUITES_COMPTE.format(n=len(suites), k=len(avec_metiers))
                           if len(avec_metiers) < len(suites) and _sabotage() != "liste_complete" else V06_SUITES)
             for s, ms in avec_metiers:

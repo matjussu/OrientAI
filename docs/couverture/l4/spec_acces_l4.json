@@ -1,0 +1,278 @@
+{
+ "lot": "L4, formations spécifiques (ordre 2026-10-27-1555)",
+ "perimetre": false,
+ "types_neufs": true,
+ "categories": {
+  "EFTS éducateur spécialisé": "f.type = 'efts' AND f.filiere LIKE 'D.E Educateur Spécialisé%'",
+  "EFTS assistant de service social": "f.type = 'efts' AND f.filiere LIKE 'D.E Assistant de Service Social%'",
+  "EFTS éducateur de jeunes enfants": "f.type = 'efts' AND f.filiere LIKE 'D.E Educateur de Jeunes Enfants%'",
+  "DN MADE": "f.type = 'dn_made'",
+  "DNA": "f.type = 'dna'",
+  "école supérieure d'art": "f.type = 'ecole_art'",
+  "BPJEPS": "f.type = 'bpjeps'",
+  "IEP": "f.type = 'iep'",
+  "DEUST pharmacie": "f.type = 'deust' AND f.filiere LIKE 'Préparateur/Technicien en pharmacie%'",
+  "CS soudage": "f.domaine_regle LIKE 'SPEC:cs:%' AND f.filiere LIKE 'Technicien(ne) en soudage%'",
+  "CS agricole arboriste": "f.domaine_regle LIKE 'SPEC:cs:%' AND f.filiere LIKE 'Arboriste%'",
+  "titre pro logistique": "f.type = 'titre_pro' AND f.domaine_regle LIKE 'SPEC:%' AND f.filiere LIKE 'Responsable en Logistique%'",
+  "école d'ingénieurs": "f.type = 'ecole_ingenieur' AND f.domaine_regle LIKE 'SPEC:%'",
+  "EFTS en sciences_humaines": "f.type = 'efts'",
+  "art en arts": "f.type IN ('dn_made', 'dna', 'ecole_art')",
+  "JEPS en sport": "f.type IN ('bpjeps', 'dejeps')",
+  "CS en tourisme_hotellerie": "f.domaine_regle LIKE 'SPEC:cs:%' AND f.domaine = 'tourisme_hotellerie'",
+  "écoles d'ingénieurs en ingenieur": "f.type = 'ecole_ingenieur' AND f.domaine_regle LIKE 'SPEC:%'",
+  "IEP en droit": "f.type = 'iep'",
+  "double droit et sciences": "f.type = 'licence' AND f.intitule LIKE '%ouble%' AND f.intitule LIKE '%Droit%' AND (f.intitule LIKE '%Sciences%' OR f.intitule LIKE '%Math%')"
+ },
+ "temoins": {
+  "t0": "f.type = 'efts' AND f.filiere LIKE 'D.E Educateur Spécialisé%'",
+  "t1": "f.type = 'efts' AND f.filiere LIKE 'D.E Assistant de Service Social%'",
+  "t2": "f.type = 'efts' AND f.filiere LIKE 'D.E Educateur de Jeunes Enfants%'",
+  "t3": "f.type = 'dn_made'",
+  "t4": "f.type = 'dna'",
+  "t5": "f.type = 'ecole_art'",
+  "t6": "f.type = 'bpjeps'",
+  "t7": "f.type = 'iep'",
+  "t8": "f.type = 'deust' AND f.filiere LIKE 'Préparateur/Technicien en pharmacie%'",
+  "t9": "f.domaine_regle LIKE 'SPEC:cs:%' AND f.filiere LIKE 'Technicien(ne) en soudage%'",
+  "t10": "f.domaine_regle LIKE 'SPEC:cs:%' AND f.filiere LIKE 'Arboriste%'",
+  "t11": "f.type = 'titre_pro' AND f.domaine_regle LIKE 'SPEC:%' AND f.filiere LIKE 'Responsable en Logistique%'",
+  "t12": "f.type = 'ecole_ingenieur' AND f.domaine_regle LIKE 'SPEC:%'"
+ },
+ "standard": [
+  {
+   "type": "EFTS éducateur spécialisé",
+   "nom": "diplôme d'État d'éducateur spécialisé",
+   "categorie": "EFTS éducateur spécialisé",
+   "temoin": "t0",
+   "mention": "éducateur spécialisé",
+   "intitule_contient": "Educateur Spécialisé",
+   "sigle": "DEES"
+  },
+  {
+   "type": "EFTS assistant de service social",
+   "nom": "diplôme d'État d'assistant de service social",
+   "categorie": "EFTS assistant de service social",
+   "temoin": "t1",
+   "mention": "assistant de service social",
+   "intitule_contient": "Assistant de Service Social",
+   "sigle": "DEASS"
+  },
+  {
+   "type": "EFTS éducateur de jeunes enfants",
+   "nom": "diplôme d'État d'éducateur de jeunes enfants",
+   "categorie": "EFTS éducateur de jeunes enfants",
+   "temoin": "t2",
+   "mention": "éducateur de jeunes enfants",
+   "intitule_contient": "Jeunes Enfants",
+   "sigle": "DEEJE"
+  },
+  {
+   "type": "DN MADE",
+   "nom": "diplôme national des métiers d'art et du design",
+   "categorie": "DN MADE",
+   "temoin": "t3",
+   "mention": "DN MADE",
+   "intitule_contient": "DN MADE",
+   "sigle": "DN MADE"
+  },
+  {
+   "type": "DNA",
+   "nom": "diplôme national d'art",
+   "categorie": "DNA",
+   "temoin": "t4",
+   "mention": "diplôme national d'art",
+   "intitule_contient": "Diplôme National d'Art",
+   "sigle": "DNA"
+  },
+  {
+   "type": "école supérieure d'art",
+   "nom": "école supérieure d'art",
+   "categorie": "école supérieure d'art",
+   "temoin": "t5",
+   "mention": "école supérieure d'art",
+   "intitule_contient": "écoles supérieure d'art"
+  },
+  {
+   "type": "BPJEPS",
+   "nom": "brevet professionnel de la jeunesse, de l'éducation populaire et du sport",
+   "categorie": "BPJEPS",
+   "temoin": "t6",
+   "mention": "BPJEPS",
+   "intitule_contient": "BPJEPS",
+   "sigle": "BPJEPS"
+  },
+  {
+   "type": "IEP",
+   "nom": "institut d'études politiques Sciences Po",
+   "categorie": "IEP",
+   "temoin": "t7",
+   "mention": "Sciences Po",
+   "intitule_contient": "Sciences Po",
+   "sigle": "IEP"
+  },
+  {
+   "type": "DEUST pharmacie",
+   "nom": "DEUST préparateur technicien en pharmacie",
+   "categorie": "DEUST pharmacie",
+   "temoin": "t8",
+   "mention": "préparateur en pharmacie",
+   "intitule_contient": "pharmacie",
+   "sigle": "DEUST"
+  },
+  {
+   "type": "CS soudage",
+   "nom": "certificat de spécialisation technicien en soudage",
+   "categorie": "CS soudage",
+   "temoin": "t9",
+   "mention": "technicien en soudage",
+   "intitule_contient": "soudage",
+   "sigle": "CS soudage"
+  },
+  {
+   "type": "CS agricole arboriste",
+   "nom": "certificat de spécialisation arboriste élagueur",
+   "categorie": "CS agricole arboriste",
+   "temoin": "t10",
+   "mention": "arboriste élagueur",
+   "intitule_contient": "Arboriste",
+   "sigle": "CSA arboriste"
+  },
+  {
+   "type": "titre pro logistique",
+   "nom": "titre professionnel responsable en logistique",
+   "categorie": "titre pro logistique",
+   "temoin": "t11",
+   "mention": "responsable logistique",
+   "intitule_contient": "Logistique",
+   "filtre_types": [
+    "titre_pro"
+   ]
+  },
+  {
+   "type": "école d'ingénieurs",
+   "nom": "école d'ingénieurs post-bac",
+   "categorie": "école d'ingénieurs",
+   "temoin": "t12",
+   "mention": "ingénieur",
+   "intitule_contient": "Formation d'ingénieur",
+   "sigle": "école d'ingé",
+   "filtre_types": [
+    "ecole_ingenieur"
+   ]
+  }
+ ],
+ "cas": [
+  {
+   "type": "filtre domaine sciences_humaines",
+   "formulation": "« formations en sciences_humaines »",
+   "outil": "chercher_formations",
+   "arguments": {
+    "domaines": [
+     "sciences_humaines"
+    ],
+    "intitule_contient": "D.E"
+   },
+   "vise": "EFTS en sciences_humaines"
+  },
+  {
+   "type": "filtre domaine arts",
+   "formulation": "« formations en arts »",
+   "outil": "chercher_formations",
+   "arguments": {
+    "domaines": [
+     "arts"
+    ],
+    "intitule_contient": "DN MADE"
+   },
+   "vise": "art en arts"
+  },
+  {
+   "type": "filtre domaine sport",
+   "formulation": "« formations en sport »",
+   "outil": "chercher_formations",
+   "arguments": {
+    "domaines": [
+     "sport"
+    ],
+    "intitule_contient": "BPJEPS"
+   },
+   "vise": "JEPS en sport"
+  },
+  {
+   "type": "filtre domaine tourisme_hotellerie",
+   "formulation": "« formations en tourisme_hotellerie »",
+   "outil": "chercher_formations",
+   "arguments": {
+    "domaines": [
+     "tourisme_hotellerie"
+    ],
+    "intitule_contient": "Certificat"
+   },
+   "vise": "CS en tourisme_hotellerie"
+  },
+  {
+   "type": "filtre domaine ingenieur",
+   "formulation": "« formations en ingenieur »",
+   "outil": "chercher_formations",
+   "arguments": {
+    "domaines": [
+     "ingenieur"
+    ],
+    "intitule_contient": "ingénieur"
+   },
+   "vise": "écoles d'ingénieurs en ingenieur"
+  },
+  {
+   "type": "filtre domaine droit",
+   "formulation": "« formations en droit »",
+   "outil": "chercher_formations",
+   "arguments": {
+    "domaines": [
+     "droit"
+    ],
+    "intitule_contient": "Sciences Po"
+   },
+   "vise": "IEP en droit"
+  },
+  {
+   "type": "double droit et maths (13655)",
+   "formulation": "« droit et maths » (licences des deux domaines)",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "licence"
+    ],
+    "domaines": [
+     "droit",
+     "maths"
+    ],
+    "intitule_contient": "ouble"
+   },
+   "vise": "double droit et sciences"
+  },
+  {
+   "type": "double droit et maths (13655)",
+   "formulation": "« double licence droit mathématiques »",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "double licence droit mathématiques"
+   },
+   "vise": "double droit et sciences"
+  },
+  {
+   "type": "CS (type calculé)",
+   "formulation": "« certificat de spécialisation soudage », filtre cs",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "cs"
+    ],
+    "intitule_contient": "soudage"
+   },
+   "vise": "CS soudage"
+  }
+ ],
+ "acceptes": [],
+ "hors_perimetre": []
+}

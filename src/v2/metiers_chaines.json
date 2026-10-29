@@ -1,0 +1,482 @@
+{
+ "_regle": "B278 (train P2, décision de Matteo 13784, option b de K-P2f) : table métier -> chaîne de procédure du lot L4, tirée de la base par script, jamais tapée. Un métier entre dans une chaîne si la vue `metier_lu` le relie à au moins un noeud de formation d'un type de cette chaîne (`src/v2/chaines_l4.py`, PAR_TYPE : efts -> travail social ; dn_made, dna, ecole_art -> écoles d'art ; iep -> IEP) ; chaque ligne garde ses noeuds de départ en preuve. Une ligne sans lien de donnée reste dehors (règle de Matteo 13784).",
+ "_base": "a54f69f9a042",
+ "_dehors": {
+  "droit": "aucun noeud métier avocat ni magistrat dans la base ; les métiers de la licence Droit ne sont pas l'objet de la chaîne",
+  "iep": "aucun métier relié à une formation de ce type"
+ },
+ "lignes": [
+  {
+   "metier": "met:MET.7901",
+   "libelle": "UI designer (concepteur/trice d'interface utilisateur)",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION GRAPHISME",
+    "dn:dn_made:DN MADE MENTION NUMERIQUE"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.936",
+   "libelle": "UX designer (concepteur/trice de l'expérience utilisateur)",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION GRAPHISME",
+    "dn:dn_made:DN MADE MENTION NUMERIQUE"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.778",
+   "libelle": "animateur/trice 2D et 3D",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION ANIMATION",
+    "dn:dn_made:DN MADE MENTION NUMERIQUE"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.885",
+   "libelle": "concepteur/trice de jeux vidéo",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION ANIMATION",
+    "dn:dn_made:DN MADE MENTION GRAPHISME",
+    "dn:dn_made:DN MADE MENTION NUMERIQUE"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.239",
+   "libelle": "concepteur/trice designer packaging (emballage)",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION GRAPHISME",
+    "dn:dn_made:DN MADE MENTION OBJET",
+    "dn:dna:DNA OPTION COMMUNICATION"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.564",
+   "libelle": "concepteur/trice multimédia",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION NUMERIQUE"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.446",
+   "libelle": "costumier/ère",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION MODE",
+    "dn:dn_made:DN MADE MENTION SPECTACLE"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.97",
+   "libelle": "créateur/trice textile",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION MATERIAUX",
+    "dn:dn_made:DN MADE MENTION MODE"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.928",
+   "libelle": "designer/euse d'interaction",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION GRAPHISME",
+    "dn:dn_made:DN MADE MENTION INNOVATION SOCIALE",
+    "dn:dn_made:DN MADE MENTION NUMERIQUE",
+    "dn:dna:DNA OPTION DESIGN"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.8088",
+   "libelle": "designer/euse d'objet de mode",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION OBJET"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.8087",
+   "libelle": "designer/euse d'objets sportifs",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION OBJET"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.8224",
+   "libelle": "designer/euse en bijouterie, joaillerie",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION OBJET",
+    "dn:dn_made:DN MADE MENTION ORNEMENT"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.8225",
+   "libelle": "designer/euse en horlogerie",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION INSTRUMENT",
+    "dn:dn_made:DN MADE MENTION OBJET"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.5",
+   "libelle": "designer/euse graphique",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION EVENEMENT",
+    "dn:dn_made:DN MADE MENTION GRAPHISME",
+    "dn:dn_made:DN MADE MENTION INNOVATION SOCIALE",
+    "dn:dn_made:DN MADE MENTION LIVRE",
+    "dn:dn_made:DN MADE MENTION NUMERIQUE",
+    "dn:dna:DNA OPTION ART",
+    "dn:dna:DNA OPTION COMMUNICATION",
+    "dn:dna:DNA OPTION DESIGN"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.568",
+   "libelle": "designer/euse industriel/le",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION INNOVATION SOCIALE",
+    "dn:dn_made:DN MADE MENTION MATERIAUX",
+    "dn:dn_made:DN MADE MENTION OBJET",
+    "dn:dna:DNA OPTION DESIGN"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.693",
+   "libelle": "dessinateur/trice de BD",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION GRAPHISME",
+    "dn:dna:DNA OPTION ART",
+    "dn:dna:DNA OPTION COMMUNICATION",
+    "dn:dna:DNA OPTION DESIGN"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.537",
+   "libelle": "directeur/trice artistique",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION EVENEMENT",
+    "dn:dn_made:DN MADE MENTION GRAPHISME",
+    "dn:dn_made:DN MADE MENTION NUMERIQUE",
+    "dn:dna:DNA OPTION COMMUNICATION",
+    "dn:dna:DNA OPTION DESIGN"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.8092",
+   "libelle": "directeur/trice de collection de mode",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION MODE"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.917",
+   "libelle": "directeur/trice de création",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION EVENEMENT",
+    "dn:dn_made:DN MADE MENTION GRAPHISME",
+    "dn:dn_made:DN MADE MENTION LIVRE",
+    "dn:dn_made:DN MADE MENTION NUMERIQUE",
+    "dn:dna:DNA OPTION COMMUNICATION",
+    "dn:dna:DNA OPTION DESIGN"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.257",
+   "libelle": "décorateur/trice d'intérieur",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION ESPACE",
+    "dn:dna:DNA OPTION DESIGN"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.261",
+   "libelle": "décorateur/trice-scénographe",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION ESPACE",
+    "dn:dn_made:DN MADE MENTION EVENEMENT",
+    "dn:dn_made:DN MADE MENTION SPECTACLE",
+    "dn:dna:DNA OPTION DESIGN"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.277",
+   "libelle": "enseignant/e d'art",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dna:DNA OPTION ART"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.780",
+   "libelle": "illustrateur/trice",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION GRAPHISME",
+    "dn:dn_made:DN MADE MENTION LIVRE",
+    "dn:dna:DNA OPTION ART",
+    "dn:dna:DNA OPTION COMMUNICATION",
+    "dn:dna:DNA OPTION DESIGN"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.585",
+   "libelle": "ingénieur/e du son",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION SPECTACLE"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.536",
+   "libelle": "maquettiste",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION GRAPHISME",
+    "dn:dn_made:DN MADE MENTION NUMERIQUE",
+    "dn:dna:DNA OPTION COMMUNICATION",
+    "dn:dna:DNA OPTION DESIGN"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.150",
+   "libelle": "marchandiseur/euse",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION ESPACE"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.743",
+   "libelle": "modeleur/euse 3D",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION ANIMATION",
+    "dn:dn_made:DN MADE MENTION NUMERIQUE",
+    "dn:dn_made:DN MADE MENTION OBJET"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.552",
+   "libelle": "modéliste",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION MODE"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.514",
+   "libelle": "mosaïste d'art",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION MATERIAUX",
+    "dn:dn_made:DN MADE MENTION ORNEMENT",
+    "dn:dna:DNA OPTION ART",
+    "dn:dna:DNA OPTION DESIGN"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.452",
+   "libelle": "régisseur/euse de spectacles",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION SPECTACLE"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.25",
+   "libelle": "styliste",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION MODE"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.450",
+   "libelle": "webdesigner/euse",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION GRAPHISME",
+    "dn:dn_made:DN MADE MENTION NUMERIQUE",
+    "dn:dna:DNA OPTION COMMUNICATION"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.307",
+   "libelle": "éclairagiste",
+   "chaine": "ecoles_art",
+   "departs": [
+    "dn:dn_made:DN MADE MENTION SPECTACLE"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.64",
+   "libelle": "assistant/e de service social",
+   "chaine": "travail_social",
+   "departs": [
+    "dn:efts:DIPLOME D ETAT D ASSISTANT DE SERVICE SOCIAL"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.8197",
+   "libelle": "job coach (conseiller/ère en emploi accompagné)",
+   "chaine": "travail_social",
+   "departs": [
+    "dn:efts:DIPLOME D ETAT D EDUCATEUR SPECIALISE"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.668",
+   "libelle": "éducateur/trice de jeunes enfants",
+   "chaine": "travail_social",
+   "departs": [
+    "dn:efts:DIPLOME D ETAT D EDUCATEUR DE JEUNES ENFANTS"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.311",
+   "libelle": "éducateur/trice spécialisé/e",
+   "chaine": "travail_social",
+   "departs": [
+    "dn:efts:DIPLOME D ETAT D EDUCATEUR SPECIALISE"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  },
+  {
+   "metier": "met:MET.711",
+   "libelle": "éducateur/trice technique spécialisé/e",
+   "chaine": "travail_social",
+   "departs": [
+    "dn:efts:DIPLOME D ETAT D EDUCATEUR TECHNIQUE SPECIALISE"
+   ],
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
+  }
+ ]
+}

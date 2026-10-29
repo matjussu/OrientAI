@@ -250,7 +250,7 @@ def fiche(con: sqlite3.Connection, id_: str, regles: dict[str, str], libelles: d
               "nom": forme.nom_affiche(f), "specialite": f.get("specialite"), "etablissement": f.get("etablissement"),
               "commune": f.get("commune"), "statut": statut,
               "apprentissage": espace == "psup_app" or bool(f.get("apprentissage")),
-              "type": f.get("type"), "type_libelle": f.get("type_libelle"), "domaine": f.get("domaine"),
+              "type": f.get("type"), "type_libelle": f.get("type_libelle"), "domaine": None if f.get("domaine") == "non_precise" else f.get("domaine"),
               "lien": forme.lien(f), "rubriques": rubriques, "absences": absences}
     if _sabotage() == "fiches_c5_modifie_existant":
         sortie["nom"] = f"{sortie['nom']} "

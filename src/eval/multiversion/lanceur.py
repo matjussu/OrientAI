@@ -226,12 +226,14 @@ def controle_raisonnement(tours: list[dict]) -> str | None:
 def jouer(version, banc: str, tag: str, limite: list[str] | None = None, log=print,
           empreinte_attendue: dict | None = None, plafonds: dict[str, float] = PLAFONDS_USD,
           budget_tag: str | None = None, reserves: dict[str, float] | None = None,
-          premiers_tours: int | None = None, exige_raisonnement: bool = False) -> dict:
+          premiers_tours: int | None = None, exige_raisonnement: bool = False,
+          controle_artefacts: bool = False) -> dict:
     """`budget_tag` : registre de budget d'un autre tag (l'essai à blanc compte dans le budget de la référence).
     `reserves` : réserve minimale par conversation (`Budget`). `premiers_tours` : chaque conversation est jouée jusqu'à
     ce tour seulement (rejeu du raisonnement, ordre 2026-10-28-0840 : les coupures visées sont au tour 0) ; une
     conversation tronquée est complète à ce nombre de tours. `exige_raisonnement` : arrêt dès qu'un tour n'a aucun texte
-    de raisonnement enregistré (`controle_raisonnement`)."""
+    de raisonnement enregistré (`controle_raisonnement`). `controle_artefacts` : règle de Matteo 13779, toujours vrai
+    depuis la ligne de commande (`__main__`, chemin de tout banc réel) ; faux pour les versions factices des tests."""
     items, sha = charger_banc(banc)
     if premiers_tours:
         items = [{**it, "turns": it["turns"][:premiers_tours]} for it in items]
@@ -302,6 +304,13 @@ def jouer(version, banc: str, tag: str, limite: list[str] | None = None, log=pri
             fh.flush()
             budget.ajouter_conversation(par_f, non_mesures)
             run_tours.extend(tours)
+            # Règle de Matteo 13779 (29/10) : après la 1re conversation jouée, les artefacts lus existent et ne sont pas
+            # vides ; sinon arrêt du banc (`src/eval/multiversion/artefacts.py`).
+            if controle_artefacts and arret is None and len(run_tours) == len(tours):
+                from src.eval.multiversion.artefacts import manques_lanceur
+                m = manques_lanceur(tours)
+                arret = f"contrôle d'artefacts après la 1re conversation (13779) : {m}" if m else None
+                log(arret or "contrôle d'artefacts après la 1re conversation (13779) : complet")
             # Arrêt propre à une version (v2 : pannes, garantie rouge ; CONTRAT-etape3 section 9).
             if arret is None and hasattr(version, "arret"):
                 arret = version.arret(run_tours)

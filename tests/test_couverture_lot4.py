@@ -44,6 +44,11 @@ def lecture(p: Path = BASE) -> sqlite3.Connection:
     return sqlite3.connect(f"file:{p}?mode=ro", uri=True)
 
 
+def _lire_domaines(nom: str) -> list[dict]:
+    with (RACINE / "data/reference/domaines" / nom).open(encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh, delimiter=";"))
+
+
 def _lire(nom: str) -> list[dict]:
     with (REF / nom).open(encoding="utf-8", newline="") as fh:
         return list(csv.DictReader(fh, delimiter=";"))
@@ -81,7 +86,11 @@ def test_table_relue_11824_et_decisions_11821():
     # B16 : lignes cs à part ; lot 1 éco-gestion : ses 14 lignes (BUT éco, DCG), relues en 13393, à part aussi.
     eco = [x for x in _lire("correspondance_for_lot4.csv") if x["message"] == "13393"]
     assert len(eco) == 14 and {(x["statut"], x["relu_par"]) for x in eco} == {("valide", "Matteo")}
-    autres = [x for x in _lire("correspondance_for_lot4.csv") if x["niveau"] != "cs" and x["message"] != "13393"]
+    # Train P2 (B225) : 71 lignes des formations spécifiques du lot L4, proposées le 28/10 (b225_ecrire_table.py).
+    p2 = [x for x in _lire("correspondance_for_lot4.csv") if x["note"].startswith("B225")]
+    assert len(p2) == 71 and {(x["statut"], x["message"]) for x in p2} == {("valide", "13739")}   # Matteo 13739
+    autres = [x for x in _lire("correspondance_for_lot4.csv") if x["niveau"] != "cs" and x["message"] != "13393"
+              and not x["note"].startswith("B225")]
     table = [x for x in autres if x["message"] == "11824"]
     assert len(table) == 15 and {(x["statut"], x["relu_par"], x["message"]) for x in table} == {("valide", "Matteo", "11824")}
     # Lot L1 (27/10) : les BTS entrés par groupe NSF, validés par la relecture groupée de Matteo (13645) ; lot L3 : 18
@@ -89,8 +98,13 @@ def test_table_relue_11824_et_decisions_11821():
     l1 = [x for x in autres if x["message"] == "13645"]
     assert len(l1) == 71 and {(x["niveau"], x["statut"]) for x in l1} == {("bts", "valide")}
     # et 54 lignes de BUT entrés par leur mention (« *MENTION », 23 filières, 535 fiches), proposées aussi.
-    l3 = [x for x in autres if x["message"] not in ("11824", "13645")]
-    assert len(l3) == 18 + 54 and {(x["niveau"], x["statut"]) for x in l3} == {("bts", "propose"), ("but", "propose")}
+    l3 = [x for x in autres if x["message"] == "13655"]
+    # Lot L4 : les 72 lignes du lot L3 validées par Matteo en 13655 (recopie docs/couverture/l4/recopier_relecture_13655.py).
+    assert len(l3) == 18 + 54 and {(x["niveau"], x["statut"]) for x in l3} == {("bts", "valide"), ("but", "valide")}
+    # Et les 4 parcours de BUT Carrières sociales entrés par 13655, proposés par la table régénérée sur la base L4.
+    l4 = [x for x in autres if x["message"] not in ("11824", "13645", "13655")]
+    assert len(l4) == 4 and {(x["niveau"], x["statut"]) for x in l4} == {("but", "propose")}
+    assert all(x["filiere"].startswith("Carrières sociales") for x in l4)
     assert sum(x["niveau"] == "but" for x in l3) == 54
     noeuds = {x["noeud"] for x in table}
     d = [x for x in _lire("liens_metiers_decides.csv") if x["mention_noeud"] in noeuds]
@@ -102,7 +116,9 @@ def test_table_relue_11824_et_decisions_11821():
 
 @SANS_BASE
 def test_table_extraite_a_jour():
-    assert [{k: str(v) for k, v in x.items()} for x in c4.construire(BASE)] == _lire("correspondance_for_lot4.csv")
+    # Train P2 : les lignes B225 viennent de docs/couverture/p2/b225_ecrire_table.py, pas de ce script.
+    assert [{k: str(v) for k, v in x.items()} for x in c4.construire(BASE)] == [
+        x for x in _lire("correspondance_for_lot4.csv") if not x["note"].startswith("B225")]
 
 
 def test_elements_fl_ne_coupent_pas_un_parcours_a_virgules():
@@ -121,7 +137,16 @@ def test_ciel_a_seul_a_un_principal_supplementaire():
     con = lecture()
     sup = {r[0] for r in con.execute("SELECT de FROM lien WHERE regle_id = 'domaine_principal_supplementaire'")}
     ciel = {r[0] for r in con.execute("SELECT id FROM formation WHERE filiere = ?", (CIEL_A,))}
-    assert len(ciel) == 297 and sup == ciel
+    # Relecture L3 (13655, recopiée par le lot L4) : la licence Sciences et technologies a aussi un second principal (maths).
+    # Les filières sont lues dans la table, jamais tapées ; sur une base d'avant L4, la licence n'est pas en base.
+    filieres = [x["filiere"] for x in _lire_domaines("principal_supplementaire.csv")]
+    toutes = {r[0] for r in con.execute("SELECT id FROM formation WHERE filiere IN (%s)" % ",".join("?" * len(filieres)),
+                                        filieres)}
+    # Relecture L4, section 6 bis (13712) : une double relue garde ses deux principaux, sans le principal supplémentaire de
+    # sa filière. Base P2 (7bcdbbe0b031, 29/10) : les 2 doubles Sciences et technologies / Musicologie.
+    doubles = {x["id"] for x in _lire_domaines("doubles_licences.csv") if x["statut"] == "valide"}
+    assert sorted(toutes & doubles) == ["psup:19206", "psup:28459"]
+    assert len(ciel) == 297 and ciel <= toutes and sup == toutes - doubles
     for (cles,) in con.execute("SELECT group_concat(cle) FROM (SELECT id, cle FROM rangement_lu WHERE role = "
                                "'principal' AND id IN (SELECT id FROM formation WHERE filiere = ?) ORDER BY id, ordre) "
                                "GROUP BY id", (CIEL_A,)):
@@ -233,6 +258,20 @@ def test_chaque_option_et_parcours_garde_un_metier_et_les_rejetes_sont_injoignab
     sans = {x["noeud"] for x in relues if not con.execute("SELECT 1 FROM metier_lu WHERE de = ?", (x["noeud"],)).fetchone()}
     attendus = {x["noeud"] for x in relues if x["message"] == "13645"
                 and relecture[x["FOR"]]["metiers"] == relecture[x["FOR"]]["sous_bac2"]}
+    # Relecture L3 (13655, recopiée par le lot L4) : même règle, lue dans la section 5 de la relecture L3 par diplôme.
+    relecture_l3 = {x["diplome"]: x for x in csv.DictReader((RACINE / "docs/couverture/l3/relecture/5_metiers.csv").open(
+        encoding="utf-8"), delimiter=";")}
+    attendus |= {x["noeud"] for x in relues if x["message"] == "13655"
+                 and relecture_l3[x["libelle_for"]]["metiers"] == relecture_l3[x["libelle_for"]]["sous_bac2"]}
+    # Train P2 (13739) : même règle, lue dans le décompte par diplôme de la relecture P2 (tiré de la base P2 passe 2) ;
+    # seulement quand la base porte ces diplômes (base construite après la recopie).
+    relecture_p2 = {x["noeud"]: x for x in csv.DictReader((RACINE / "docs/couverture/p2/relecture/"
+                                                            "2b_b225_metiers_par_diplome.csv").open(encoding="utf-8"), delimiter=";")}
+    if con.execute("SELECT 1 FROM noeud WHERE noeud_id LIKE 'dn:efts:%'").fetchone():
+        attendus |= {x["noeud"] for x in relues if x["message"] == "13739"
+                     and relecture_p2[x["noeud"]]["metiers"] == relecture_p2[x["noeud"]]["sous_bac2"]}
+    else:
+        sans -= {x["noeud"] for x in relues if x["message"] == "13739"}
     assert attendus and sans == attendus
     # Injoignables depuis les noeuds du lot 4 (informatique) ; depuis le lot 1 éco-gestion, MET.489 est atteint par une
     # mention éco relue en 13393, ce qui ne dit rien de ce rejet.

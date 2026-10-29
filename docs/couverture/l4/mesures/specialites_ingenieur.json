@@ -1,0 +1,20 @@
+{
+ "base": "/tmp/claude-1000/-home-matteo-linux-projets/2ecb7616-6b3f-437d-a885-96a212a79f8f/scratchpad/l4/p1/base_etape_c.sqlite",
+ "fiches": 550,
+ "verdicts": {
+  "plusieurs": 94,
+  "un": 285,
+  "aucun": 120,
+  "bachelor": 51
+ },
+ "plusieurs_par_nombre_de_diplomes": {
+  "2": 40,
+  "3": 9,
+  "4": 18,
+  "5": 7,
+  "6": 7,
+  "7": 4,
+  "8": 6,
+  "9": 3
+ }
+}

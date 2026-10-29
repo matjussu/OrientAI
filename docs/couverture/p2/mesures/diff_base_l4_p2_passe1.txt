@@ -1,0 +1,50 @@
+Diff table par table (docs/v2/mesures/diff_bases.py), 28/10/2026 : base L4 (a664df8297eb) -> base P2 passe 1 (construction acceptée, avant la réparation de T25).
+fait : 0 lignes seulement avant, 3 seulement après
+   + après : ('met:MET.557|competences_metier|-|ROME 4.0 v61 (15/06/2026)', 'met:MET.557', 'competences_metier', 'contexte', None, "Surveiller la ponctualité, l'assiduité des élèves aux cours, contrôler les justificatifs ; Définir un
+   + après : ('met:MET.557|niveau_acces_metier|-|Idéo-Fiches métiers du 15/09/2026', 'met:MET.557', 'niveau_acces_metier', 'contexte', None, 'bac + 5', 'texte', None, 'sans objet (fiche métier)', 'inconnu', None, 'Idéo-Fiches métiers
+   + après : ('met:MET.557|voie_acces_metier|-|Idéo-Fiches métiers du 15/09/2026', 'met:MET.557', 'voie_acces_metier', 'contexte', None, "Avec la réforme du recrutement et de la formation initiale des professeurs, les professeurs d’é
+formation : 14 lignes seulement avant, 14 seulement après
+   - avant : ('psup:24753', 'psup', '24753', 'FCIL - Secrétariat médical', 'Lycée Albert Camus', '0420013L', 'Public', None, 'autre', 'FCIL', 'FCIL', None, 0, 'formation sélective', 'sante', 'anterieur', None, 'https://dossierappel.p
+   - avant : ('psup:24759', 'psup', '24759', 'FCIL - secrétariat médical', 'Lycée professionnel Saint Joseph', '0010099C', 'Privé', None, 'autre', 'FCIL', 'FCIL', None, 0, 'formation sélective', 'sante', 'anterieur', None, 'https://d
+   - avant : ('psup:24762', 'psup', '24762', 'FCIL - secrétariat médical', 'Centre Scolaire Notre Dame', '0690553B', 'Privé', None, 'autre', 'FCIL', 'FCIL', None, 0, 'formation sélective', 'sante', 'anterieur', None, 'https://dossier
+   + après : ('psup:24753', 'psup', '24753', 'FCIL - Secrétariat médical', 'Lycée Albert Camus', '0420013L', 'Public', None, 'fcil', 'FCIL', 'FCIL', None, 0, 'formation sélective', 'sante', 'anterieur', None, 'https://dossierappel.pa
+   + après : ('psup:24759', 'psup', '24759', 'FCIL - secrétariat médical', 'Lycée professionnel Saint Joseph', '0010099C', 'Privé', None, 'fcil', 'FCIL', 'FCIL', None, 0, 'formation sélective', 'sante', 'anterieur', None, 'https://do
+   + après : ('psup:24762', 'psup', '24762', 'FCIL - secrétariat médical', 'Centre Scolaire Notre Dame', '0690553B', 'Privé', None, 'fcil', 'FCIL', 'FCIL', None, 0, 'formation sélective', 'sante', 'anterieur', None, 'https://dossiera
+identifiant : 0 lignes seulement avant, 3 seulement après
+   + après : ('met:MET.557', 'onisep_met', 'MET.557', 'onisep_ideo_fiches_metiers')
+   + après : ('met:MET.557', 'rome_4', 'K2106', 'rome_4_0_v61')
+   + après : ('met:MET.557', 'rome_v3', 'K2106', 'onisep_ideo_fiches_metiers')
+lien : 3123 lignes seulement avant, 3127 seulement après
+   - avant : ('dom:nsf:grp:333', 'dom:aff:sciences_humaines', 'affiche_comme', 'propose', 'affichage_eleve', 'M1 2026-10-03', None, None, 'affiche_comme.csv:dom:nsf:grp:333', None, None, None, None, None)
+   - avant : ('dom:nsf:grp:335', 'dom:aff:sport', 'affiche_comme', 'propose', 'affichage_eleve', 'M1 2026-10-03', None, None, 'affiche_comme.csv:dom:nsf:grp:335', None, None, None, None, None)
+   - avant : ('psup:10', 'dom:sise:sect:41', 'rangee_dans', 'propose', 'domaine_specifique', 'L4 2026-10-27', None, None, 'specifiques_nsf.csv:ecole_ingenieur|*', "par type : ingénieur ; secteur SISE 41 (formation générale aux métier
+   + après : ('dn:master:METIERS DE L ENSEIGNEMENT DE L EDUCATION ET DE LA FORMATION MEEF 1ER DEGRE', 'etape:crpe_externe', 'poursuite_possible', 'propose', 'crpe_externe_2026', 'P2 2026-10-28', None, None, 'devenirenseignant_enseign
+   + après : ('dom:nsf:grp:333', 'dom:aff:enseignement', 'affiche_comme', 'valide', 'affichage_eleve', 'M1 2026-10-03', 'Matteo (13712, « Ok 1-6 », relayé par Jarvis)', '2026-10-28', 'affiche_comme.csv:dom:nsf:grp:333', 'docs/couvert
+   + après : ('dom:nsf:grp:335', 'dom:aff:sport', 'affiche_comme', 'valide', 'affichage_eleve', 'M1 2026-10-03', 'Matteo (13712, « Ok 1-6 », relayé par Jarvis)', '2026-10-28', 'affiche_comme.csv:dom:nsf:grp:335', 'docs/couverture/l4/
+meta : 5 lignes seulement avant, 5 seulement après
+   - avant : ('comptes_construction', '{"entrees_par_filiere:Autre formation:specifique:bpjeps": 147, "entrees_par_filiere:Autre formation:specifique:cs": 846, "entrees_par_filiere:Autre formation:specifique:dejeps": 3, "entrees_par_
+   - avant : ('controles_socle', '{"alarmes": ["domaine supposé non concordant : psup:10028 (eco_gestion) vers de:inserjeunes:0782539L:32221032409 (nsf_mefstat11_supposee:324)", "domaine supposé non concordant : psup:10029 (eco_gesti
+   - avant : ('entrees', '{"bruts": {"cartographie_parcoursup_2025": "d148d030183c0e74792f3ac4c6a25ae98c36c9b4fcd8869ddec8e002c7165822", "geo_api_communes": "f1721245c89e8a836b087a45e6bfb16eb222fae3d29ae8a2513657ecb560463c", "insee_c
+   + après : ('comptes_construction', '{"entrees_par_filiere:Autre formation:specifique:bpjeps": 147, "entrees_par_filiere:Autre formation:specifique:cs": 846, "entrees_par_filiere:Autre formation:specifique:dejeps": 3, "entrees_par_
+   + après : ('controles_socle', '{"alarmes": ["domaine supposé non concordant : psup:10028 (eco_gestion) vers de:inserjeunes:0782539L:32221032409 (nsf_mefstat11_supposee:324)", "domaine supposé non concordant : psup:10029 (eco_gesti
+   + après : ('entrees', '{"bruts": {"cartographie_parcoursup_2025": "d148d030183c0e74792f3ac4c6a25ae98c36c9b4fcd8869ddec8e002c7165822", "geo_api_communes": "f1721245c89e8a836b087a45e6bfb16eb222fae3d29ae8a2513657ecb560463c", "insee_c
+noeud : 13 lignes seulement avant, 15 seulement après
+   - avant : ('psup:19206', 'formation', 'Double licence - Sciences et technologies / Musicologie - Physique et musicologie', 'licence', 'psup:19206', 'formation_de_la_base', '{"principal_supplementaire": true}')
+   - avant : ('psup:24753', 'formation', 'FCIL - Secrétariat médical', 'autre', 'psup:24753', 'formation_de_la_base', None)
+   - avant : ('psup:24759', 'formation', 'FCIL - secrétariat médical', 'autre', 'psup:24759', 'formation_de_la_base', None)
+   + après : ('etape:crpe_externe', 'etape', 'Concours externe de recrutement de professeurs des écoles (CRPE)', None, None, 'etape_generique', '{"nature": "concours"}')
+   + après : ('met:MET.557', 'metier', 'professeur/e des écoles', None, None, 'onisep_fiche_metier', '{"homonymes": {"ENSEIGNANT": [["MET.51", "professeur/e de collège et de lycée", false]], "ENSEIGNANT E": [["MET.51", "professeur/e 
+   + après : ('psup:19206', 'formation', 'Double licence - Sciences et technologies / Musicologie - Physique et musicologie', 'licence', 'psup:19206', 'formation_de_la_base', '{"double_diplome": true}')
+regle : 0 lignes seulement avant, 1 seulement après
+   + après : ('crpe_externe_2026', 'P2 2026-10-28', 'étape générique : concours externe de recrutement de professeurs des écoles (CRPE), accessible à bac+3 depuis la session 2026, à bac+5 en 2026 et 2027 (devenirenseignant.gouv.fr, r
+source : 1 lignes seulement avant, 1 seulement après
+   - avant : ('devenirenseignant_2026', "Ministère de l'Éducation nationale, devenirenseignant.gouv.fr : CAPES et master M2E (3 pages, relevé du 05/10/2026)", 'https://www.devenirenseignant.gouv.fr', 'etalab-2.0 (pied de page)', '202
+   + après : ('devenirenseignant_2026', "Ministère de l'Éducation nationale, devenirenseignant.gouv.fr : CAPES et master M2E (3 pages, relevé du 05/10/2026)", 'https://www.devenirenseignant.gouv.fr', 'etalab-2.0 (pied de page)', '202
+valeur : 140 lignes seulement avant, 140 seulement après
+   - avant : ('psup:101', 'insertion', '-', None, None, None, 'non_disponible', 'rattachement de cette formation à la ligne de la source en cours de relecture', None, None, None, 'diplome_unique_ecole_ingenieur', 'formation')
+   - avant : ('psup:102', 'insertion', '-', None, None, None, 'non_disponible', 'rattachement de cette formation à la ligne de la source en cours de relecture', None, None, None, 'diplome_unique_ecole_ingenieur', 'formation')
+   - avant : ('psup:103', 'insertion', '-', None, None, None, 'non_disponible', 'rattachement de cette formation à la ligne de la source en cours de relecture', None, None, None, 'diplome_unique_ecole_ingenieur', 'formation')
+   + après : ('psup:101', 'insertion', '-', 1, 'InserSup', 'lignes', 'disponible', None, 'insersup', 'promotion 2024', None, 'diplome_unique_ecole_ingenieur', 'formation')
+   + après : ('psup:102', 'insertion', '-', 1, 'InserSup', 'lignes', 'disponible', None, 'insersup', 'promotion 2024', None, 'diplome_unique_ecole_ingenieur', 'formation')
+   + après : ('psup:103', 'insertion', '-', 1, 'InserSup', 'lignes', 'disponible', None, 'insersup', 'promotion 2024', None, 'diplome_unique_ecole_ingenieur', 'formation')
+tables comparées : 18

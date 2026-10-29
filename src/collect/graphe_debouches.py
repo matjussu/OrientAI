@@ -34,7 +34,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from src.base_c import CLES_GRAPHE, SCHEMA_GRAPHE  # noqa: F401 - réexportés pour la construction
-from src.collect.insertion import (CIEL, INSERJEUNES_CFA, PREDECESSEURS, RATTACHEMENT_CFA,
+from src.collect.insertion import (CIEL, INSERJEUNES_CFA, PREDECESSEURS, RATTACHEMENT_CFA, RATTACHEMENT_INGENIEUR,
                                    RATTACHEMENT_CFA_PREDECESSEUR, RATTACHEMENT_PREDECESSEUR, SUFFIXE_APPRENTISSAGE,
                                    norme_libelle)
 
@@ -163,6 +163,8 @@ class References:
     liens_releves: list[dict] = field(default_factory=list)
     derive: list[dict] = field(default_factory=list)
     acquittements: list[dict] = field(default_factory=list)
+    # Train P2 : règles d'inférence validées par une relecture (regle_id -> ligne : statut, relu_par, relu_le, note).
+    regles_relues: dict[str, dict] = field(default_factory=dict)
 
     @classmethod
     def charger(cls, dossier: Path = REFERENCES) -> "References":
@@ -176,6 +178,13 @@ class References:
         r.liens_releves = lire_csv(dossier / "liens_releves.csv")
         r.derive = lire_csv(dossier / "derive_reference.csv") if (dossier / "derive_reference.csv").exists() else []
         r.acquittements = lire_csv(dossier / "acquittements.csv")
+        # Absente (copie de références d'un test) : aucune règle relue, les liens restent proposés (le sens prudent).
+        for x in (lire_csv(dossier / "regles_relues.csv") if (dossier / "regles_relues.csv").exists() else []):
+            if x["regle_id"] in r.regles_relues or x["regle_id"] not in r.regles:
+                raise ValueError(f"regles_relues.csv : règle {x['regle_id']!r} en double ou absente de regles.csv")
+            if x["statut"] not in ("propose", "valide") or (x["statut"] == "valide" and not (x["relu_par"] and x["relu_le"])):
+                raise ValueError(f"regles_relues.csv : {x['regle_id']} au statut {x['statut']!r} ou validée sans relecteur")
+            r.regles_relues[x["regle_id"]] = x
         return r
 
     def fichiers(self) -> list[Path]:
@@ -266,10 +275,10 @@ class Graphe:
         self._une_fois(self.fait, base["fait_id"], base, "fait")
 
     def ajouter_lien(self, de: str, vers: str, regle: str, version: str, *, ordre=None, preuve=None,
-                     nature: str = "releve_de") -> None:
+                     nature: str = "releve_de", statut: str = "exact_code", relu_par=None, relu_le=None) -> None:
         self._une_fois(self.lien, (de, vers, nature), {
-            "de": de, "vers": vers, "nature": nature, "statut": "exact_code", "regle_id": regle,
-            "regle_version": version, "relu_par": None, "relu_le": None, "preuve": preuve, "motif": None,
+            "de": de, "vers": vers, "nature": nature, "statut": statut, "regle_id": regle,
+            "regle_version": version, "relu_par": relu_par, "relu_le": relu_le, "preuve": preuve, "motif": None,
             "ordre": ordre, "raison_affichee": None, "role": None, "source_id": None}, "lien")
 
 
@@ -311,6 +320,18 @@ class ConstructeurGraphe:
         return self.refs.regles[regle]["version"]
 
     # formations
+    @property
+    def campus_etranger(self) -> dict[str, str]:
+        """B262 : fiche -> Paysage de son établissement en France, lignes validées de campus_etranger.csv seulement."""
+        if not hasattr(self, "_campus"):
+            chemin = REFERENCES.parent / "domaines/campus_etranger.csv"
+            lignes = lire_csv(chemin) if chemin.exists() else []
+            for x in lignes:
+                if x["statut"] == "valide" and not (x["relu_par"] and x["relu_le"] and x["paysage"] and x["extrait"]):
+                    raise ValueError(f"campus_etranger.csv : {x['id']} validée sans relecteur, paysage ou extrait")
+            self._campus = {x["id"]: x["paysage"] for x in lignes if x["statut"] == "valide"}
+        return self._campus
+
     def formations_noeuds(self) -> None:
         for fid, f in sorted(self.formations.items()):
             self.g.ajouter_noeud(fid, "formation", f["intitule"], "formation_de_la_base", type_formation=type_matrice(f),
@@ -323,6 +344,10 @@ class ConstructeurGraphe:
                 self.g.ajouter_identifiant(fid, "cle_fine", norme_libelle(fiche["filiere_detaillee"]))
             if f["espace"] == "psup" and self.paysage.get(f["identifiant_source"]):
                 self.g.ajouter_identifiant(fid, "paysage", self.paysage[f["identifiant_source"]])
+            elif fid in self.campus_etranger:
+                # B262 (train P2) : campus à l'étranger relié à son établissement en France par une ligne relue de
+                # campus_etranger.csv (page officielle de l'école) ; lu par la recherche par commune (B240).
+                self.g.ajouter_identifiant(fid, "paysage", self.campus_etranger[fid])
 
     # insertion
     def _faits_ligne(self, noeud: str, ligne: dict, communs: dict, effectifs: dict) -> None:
@@ -421,7 +446,13 @@ class ConstructeurGraphe:
             else:
                 raise ValueError(f"{fid} : dispositif {ligne['dispositif']!r} inconnu")
             self._faits_ligne(noeud, ligne, communs, effectifs)
-            self.g.ajouter_lien(fid, noeud, regle, self.version(regle), ordre=ligne["rang"], preuve=communs["origine"])
+            # Lot L4 : le diplôme unique d'une école d'ingénieurs est une inférence (un seul diplôme d'ingénieur InserSup à
+            # l'établissement) : proposée, montrée après la relecture de la règle (T-INGENIEUR-UNIQUE la vérifie). Train P2 :
+            # statut et relecteur lus dans regles_relues.csv (validée par Matteo, 13693 c).
+            relue = self.refs.regles_relues.get(regle, {}) if regle == RATTACHEMENT_INGENIEUR else {}
+            self.g.ajouter_lien(fid, noeud, regle, self.version(regle), ordre=ligne["rang"], preuve=communs["origine"],
+                                statut=(relue.get("statut") or "propose") if regle == RATTACHEMENT_INGENIEUR else "exact_code",
+                                relu_par=relue.get("relu_par") or None, relu_le=relue.get("relu_le") or None)
 
     # santé : taux nationaux, concept, capacités
     def sante(self) -> list[dict]:
@@ -881,11 +912,20 @@ def controler(con: sqlite3.Connection, refs: References) -> tuple[dict[str, list
             LEFT JOIN identifiant a ON a.noeud_id = l.de AND a.systeme = 'cle_fine'
             LEFT JOIN identifiant b ON b.noeud_id = l.vers AND b.systeme = 'libelle_officiel_norme'
             WHERE (l.statut = 'exact_code' OR (l.statut = 'valide' AND v.type_formation IN ({coherence})))
-            AND l.regle_id NOT IN ('{RATTACHEMENT_PREDECESSEUR}', '{RATTACHEMENT_CFA}', '{RATTACHEMENT_CFA_PREDECESSEUR}')
+            AND l.regle_id NOT IN ('{RATTACHEMENT_PREDECESSEUR}', '{RATTACHEMENT_CFA}', '{RATTACHEMENT_CFA_PREDECESSEUR}',
+                                   '{RATTACHEMENT_INGENIEUR}')
             AND (a.valeur IS NULL OR b.valeur IS NULL OR a.valeur <> b.valeur OR NOT EXISTS (
                 SELECT 1 FROM identifiant x JOIN identifiant y ON y.noeud_id = l.vers AND y.systeme = x.systeme
                 AND y.valeur = x.valeur WHERE x.noeud_id = l.de
                 AND x.systeme = CASE WHEN l.vers LIKE 'de:insersup:%' THEN 'paysage' ELSE 'uai' END)) LIMIT 5"""),
+        # Lot L4 : une école d'ingénieurs reliée au diplôme d'ingénieur InserSup de son MÊME établissement (paysage), seul
+        # de son type à cet établissement ; jamais exposée sans relecture (statut propose, ou valide avec relecteur).
+        "T-INGENIEUR-UNIQUE": q(f"""SELECT l.de, l.vers, l.statut FROM lien l JOIN formation f ON f.id = l.de
+            JOIN noeud v ON v.noeud_id = l.vers WHERE l.regle_id = '{RATTACHEMENT_INGENIEUR}' AND (
+                f.type <> 'ecole_ingenieur' OR v.type_formation <> 'Formation ingénieur'
+                OR l.statut NOT IN ('propose', 'valide') OR NOT EXISTS (
+                    SELECT 1 FROM identifiant x JOIN identifiant y ON y.noeud_id = l.vers AND y.systeme = 'paysage'
+                    AND y.valeur = x.valeur WHERE x.noeud_id = l.de AND x.systeme = 'paysage')) LIMIT 5"""),
         "T-PORTEE": q("""SELECT f.fait_id, n.type_noeud, i.type_portee FROM fait f JOIN noeud n ON n.noeud_id = f.portee
             JOIN indicateur i ON i.indicateur = f.indicateur WHERE n.type_noeud <> i.type_portee LIMIT 5"""),
         "T-ORIGINE": q("""SELECT fait_id FROM fait WHERE source_id IS NULL OR origine IS NULL OR origine = ''

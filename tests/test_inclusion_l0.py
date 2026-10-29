@@ -77,15 +77,16 @@ def test_selection_comme_avant():
 def _src_v2() -> tuple[dict, set, set, set]:
     from src.base_c.outils import TYPES_CALCULES
     from src.collect.base_etape_c import charger_types
-    from src.v2.outils import EXCLUS_DU_FILTRE, TypeFormationEco
+    from src.v2.outils import EXCLUS_DU_FILTRE, TypeFormationL4
     perimetre = json.loads((RACINE / "src/v2/perimetre.json").read_text(encoding="utf-8"))["inclusion"]
     types_table = {r.type for r in charger_types()} | set(TYPES_CALCULES) | {"master"}
-    return perimetre, types_table, set(get_args(TypeFormationEco)), set(EXCLUS_DU_FILTRE) | {"master"}
+    return perimetre, types_table, set(get_args(TypeFormationL4)), set(EXCLUS_DU_FILTRE) | {"master"}
 
 
 def test_table_coherente_avec_src_v2():
     # Lot L3 : les CPGE littéraires (L10 à L12) posent lettres_com et sciences_humaines par une ligne de règle. Train P1
-    # (B180, B215) : leur ligne de perimetre.json est écrite ; plus aucun écart.
+    # (B180, B215) : leur ligne de perimetre.json est écrite. Train P2 (v2s, B221) : tous les types du lot L4 sont
+    # filtrables, « fcil » et « dsp » compris (retypage 13712, motif de T25 réparé). Plus aucun écart.
     assert ecarts_avec_src_v2(Inclusion.charger(), *_src_v2()) == []
 
 
@@ -95,10 +96,11 @@ def test_coherence_src_v2_rougit_sur_un_domaine_ou_un_type_oublie(tmp_path):
     copie = tmp_path / "inclusion.csv"
     copie.write_text(TABLE.read_text(encoding="utf-8").rstrip("\n")
                      + "\nP99;postbac;domaine;zoologie;inclure;zoologie;vie;oui;propose;essai;essai\n", encoding="utf-8")
-    # Train P1 : « droit » a sa ligne dans perimetre.json ; le domaine ajouté n'en a aucune.
-    assert "zoologie" not in perimetre
-    ecarts = ecarts_avec_src_v2(Inclusion.charger(copie), perimetre, types_table | {"dn_made"}, filtrables, exclus)
-    assert any("'zoologie'" in e for e in ecarts) and any("'dn_made'" in e for e in ecarts)
+    # Train P1 : « droit » a sa ligne dans perimetre.json ; le domaine ajouté n'en a aucune. Lot L4 : « dn_made » est
+    # posé par la table ; le type injecté ne doit exister nulle part.
+    assert "zoologie" not in perimetre and "type_oublie" not in types_table
+    ecarts = ecarts_avec_src_v2(Inclusion.charger(copie), perimetre, types_table | {"type_oublie"}, filtrables, exclus)
+    assert any("'zoologie'" in e for e in ecarts) and any("'type_oublie'" in e for e in ecarts)
     # Une ligne de perimetre.json qui n'est ni dans la table ni une clé d'affichage écrite pour elle-même : signalée.
     fantomes = ecarts_avec_src_v2(Inclusion.charger(), {**perimetre, "fantome": "fantome", "droit": "eco_gestion"},
                                   types_table, filtrables, exclus)
@@ -195,10 +197,13 @@ def test_affichages_sans_phrase_rougit_sur_un_oubli(tmp_path):
 
 def test_bts_entrent_par_filiere_et_gardent_leur_domaine_s_il_existe():
     """Lot L1 : la ligne `fili` BTS fait entrer tout BTS ; un BTS déjà entré par son domaine (informatique) le garde.
-    Lot L3 : les licences et les BUT entrent de même par leur filière (mode « mention »)."""
+    Lot L3 : les licences et les BUT entrent de même par leur filière (mode « mention »). Lot L4 : les écoles
+    d'ingénieurs, l'EFTS et la filière « Autre formation » (formations spécifiques, mode « specifique »)."""
     i = Inclusion.charger()
-    assert i.filis_postbac == {"BTS": "nsf", "Licence": "mention", "BUT": "mention"}
-    assert i.filis_apprentissage() == frozenset({"BTS", "Licence", "BUT"})
+    assert i.filis_postbac == {"BTS": "nsf", "Licence": "mention", "BUT": "mention", "Ecole d'Ingénieur": "specifique",
+                               "EFTS": "specifique", "Autre formation": "specifique"}
+    assert i.filis_apprentissage() == frozenset({"BTS", "Licence", "BUT", "Ecole d'Ingénieur", "EFTS", "Autre formation"})
+    assert i.postbac("anterieur_quelconque", "anterieur", "Autre formation")
     assert i.postbac("anterieur_quelconque", "anterieur", "BTS") and i.postbac("droit", "anterieur", "Licence")
     assert not i.postbac("droit", "anterieur", "DN MADE")
     assert i.par_domaine_ou_regle("informatique", "I05") and not i.par_domaine_ou_regle("eco_gestion", "anterieur")

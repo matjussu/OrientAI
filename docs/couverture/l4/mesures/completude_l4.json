@@ -1,0 +1,204 @@
+{
+ "bpjeps": {
+  "fiches": 147,
+  "construit": {
+   "S": 0,
+   "M": 0,
+   "I": 0
+  },
+  "expose": {
+   "S": 0,
+   "M": 0,
+   "I": 0
+  },
+  "raisons_sans_insertion": {
+   "aucune source d'insertion par formation rattachée pour ce type de formation": 79,
+   "l'insertion des formations en apprentissage n'est pas dans les jeux ouverts utilisés (InserJeunes lycée ne couvre que la voie scolaire)": 68
+  }
+ },
+ "cs": {
+  "fiches": 846,
+  "construit": {
+   "S": 0,
+   "M": 0,
+   "I": 0
+  },
+  "expose": {
+   "S": 0,
+   "M": 0,
+   "I": 0
+  },
+  "raisons_sans_insertion": {
+   "l'insertion des formations en apprentissage n'est pas dans les jeux ouverts utilisés (InserJeunes lycée ne couvre que la voie scolaire)": 548,
+   "aucune source d'insertion par formation rattachée pour ce type de formation": 298
+  }
+ },
+ "dejeps": {
+  "fiches": 3,
+  "construit": {
+   "S": 0,
+   "M": 0,
+   "I": 0
+  },
+  "expose": {
+   "S": 0,
+   "M": 0,
+   "I": 0
+  },
+  "raisons_sans_insertion": {
+   "aucune source d'insertion par formation rattachée pour ce type de formation": 2,
+   "l'insertion des formations en apprentissage n'est pas dans les jeux ouverts utilisés (InserJeunes lycée ne couvre que la voie scolaire)": 1
+  }
+ },
+ "deust": {
+  "fiches": 103,
+  "construit": {
+   "S": 0,
+   "M": 0,
+   "I": 0
+  },
+  "expose": {
+   "S": 0,
+   "M": 0,
+   "I": 0
+  },
+  "raisons_sans_insertion": {
+   "l'insertion des formations en apprentissage n'est pas dans les jeux ouverts utilisés (InserJeunes lycée ne couvre que la voie scolaire)": 89,
+   "aucune source d'insertion par formation rattachée pour ce type de formation": 14
+  }
+ },
+ "dn_made": {
+  "fiches": 329,
+  "construit": {
+   "S": 0,
+   "M": 0,
+   "I": 0
+  },
+  "expose": {
+   "S": 0,
+   "M": 0,
+   "I": 0
+  },
+  "raisons_sans_insertion": {
+   "aucune source d'insertion par formation rattachée pour ce type de formation": 320,
+   "l'insertion des formations en apprentissage n'est pas dans les jeux ouverts utilisés (InserJeunes lycée ne couvre que la voie scolaire)": 9
+  }
+ },
+ "dna": {
+  "fiches": 57,
+  "construit": {
+   "S": 0,
+   "M": 0,
+   "I": 0
+  },
+  "expose": {
+   "S": 0,
+   "M": 0,
+   "I": 0
+  },
+  "raisons_sans_insertion": {
+   "aucune source d'insertion par formation rattachée pour ce type de formation": 57
+  }
+ },
+ "dsp": {
+  "fiches": 4,
+  "construit": {
+   "S": 0,
+   "M": 0,
+   "I": 0
+  },
+  "expose": {
+   "S": 0,
+   "M": 0,
+   "I": 0
+  },
+  "raisons_sans_insertion": {
+   "l'insertion des formations en apprentissage n'est pas dans les jeux ouverts utilisés (InserJeunes lycée ne couvre que la voie scolaire)": 3,
+   "aucune source d'insertion par formation rattachée pour ce type de formation": 1
+  }
+ },
+ "ecole_art": {
+  "fiches": 36,
+  "construit": {
+   "S": 0,
+   "M": 0,
+   "I": 0
+  },
+  "expose": {
+   "S": 0,
+   "M": 0,
+   "I": 0
+  },
+  "raisons_sans_insertion": {
+   "aucune source d'insertion par formation rattachée pour ce type de formation": 36
+  }
+ },
+ "ecole_ingenieur": {
+  "fiches": 550,
+  "construit": {
+   "S": 0,
+   "M": 0,
+   "I": 140
+  },
+  "expose": {
+   "S": 0,
+   "M": 0,
+   "I": 0
+  },
+  "raisons_sans_insertion": {
+   "rattachement de cette formation à la ligne de la source en cours de relecture": 140,
+   "établissement de la formation non identifié dans la cartographie Parcoursup": 121,
+   "4 diplômes d'ingénieur de cette école dans InserSup : impossible de dire lequel suit cette formation post-bac": 52,
+   "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)": 46
+  }
+ },
+ "efts": {
+  "fiches": 450,
+  "construit": {
+   "S": 0,
+   "M": 0,
+   "I": 0
+  },
+  "expose": {
+   "S": 0,
+   "M": 0,
+   "I": 0
+  },
+  "raisons_sans_insertion": {
+   "aucune source d'insertion par formation rattachée pour ce type de formation": 243,
+   "l'insertion des formations en apprentissage n'est pas dans les jeux ouverts utilisés (InserJeunes lycée ne couvre que la voie scolaire)": 207
+  }
+ },
+ "iep": {
+  "fiches": 46,
+  "construit": {
+   "S": 0,
+   "M": 0,
+   "I": 0
+  },
+  "expose": {
+   "S": 0,
+   "M": 0,
+   "I": 0
+  },
+  "raisons_sans_insertion": {
+   "aucune source d'insertion par formation rattachée pour ce type de formation": 46
+  }
+ },
+ "titre_pro": {
+  "fiches": 406,
+  "construit": {
+   "S": 0,
+   "M": 0,
+   "I": 0
+  },
+  "expose": {
+   "S": 0,
+   "M": 0,
+   "I": 0
+  },
+  "raisons_sans_insertion": {
+   "l'insertion des formations en apprentissage n'est pas dans les jeux ouverts utilisés (InserJeunes lycée ne couvre que la voie scolaire)": 406
+  }
+ }
+}

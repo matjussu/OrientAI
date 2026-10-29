@@ -58,7 +58,7 @@ TYPES_INSERSUP = {
 # Liste blanche : une filière détaillée inconnue n'est jamais tenue pour un cycle d'ingénieur.
 NIVEAU_INGENIEUR = frozenset({"Formation d'ingénieur Bac + 5"})
 NIVEAU_LIBELLE = {"Formation Bac + 3": "d'un bachelor (bac + 3)", "Formation Bac + 4": "d'une formation en bac + 4"}
-SABOTAGES = ("niveau_ignore", "predecesseurs_coupes")
+SABOTAGES = ("niveau_ignore", "predecesseurs_coupes", "lignes_par_secteur_ignorees")
 
 # B17 (ordre 2026-10-08-1350, conception docs/couverture/b16_b17/CONCEPTION-b16-b17.md, section 2, go de Matteo 11869) :
 # le BTS CIEL remplace le BTS « systèmes numériques » (arrêté du 25/01/2023, art. 5 : 1re session du CIEL en 2025,
@@ -96,6 +96,9 @@ PREDECESSEURS = {
 # des formations en apprentissage, l'UAI de Parcoursup est celui du formateur, sous lequel InserJeunes range ses lignes.
 # Jamais la ligne de la voie scolaire du même UAI (elle décrit des élèves, pas des apprentis ; critère K0-3).
 INSERJEUNES_CFA = "inserjeunes_cfa_bts"
+# Lot L4 (ordre 2026-10-27-1555) : école d'ingénieurs post-bac reliée au seul diplôme d'ingénieur InserSup de son
+# établissement (paysage) ; intitulés différents par construction, donc hors T-COHERENCE, sous T-INGENIEUR-UNIQUE.
+RATTACHEMENT_INGENIEUR = "diplome_unique_ecole_ingenieur"
 RATTACHEMENT_CFA = "uai_specialite_apprentissage"
 RATTACHEMENT_CFA_PREDECESSEUR = "uai_specialite_apprentissage_predecesseur"
 SUFFIXE_APPRENTISSAGE = re.compile(r"\s+EN APPRENTISSAGE$")
@@ -183,6 +186,14 @@ class CalculInsertion:
                 garde = self.insersup.get(cle)
                 if garde is None or rang[promo] < rang[garde["promo"]]:
                     self.insersup[cle] = ligne
+        # B181 (lot L4) : InserSup publie un même diplôme d'un même établissement en plusieurs lignes, une par secteur
+        # disciplinaire (BUT Carrières sociales à Grenoble : 22 sortants en sciences de l'éducation, 7 en information-
+        # communication, promo 2024), sans dire quel parcours relève de laquelle. Clé = celle où le graphe relit la ligne
+        # brute (graphe_debouches.insertion) : code SISE, UAI, libellé, promotion. Une telle ligne n'est jamais choisie.
+        self.par_secteur: dict[tuple, int] = defaultdict(int)
+        for ligne in insersup:
+            self.par_secteur[(ligne.get("diplome"), ligne.get("etablissement"), ligne.get("libelle_diplome"),
+                              ligne.get("promo"))] += 1
         self.ingenieur_par_paysage: dict[str, list[dict]] = defaultdict(list)
         for (pid, typ, _), ligne in self.insersup.items():
             if typ == "Formation ingénieur":
@@ -256,7 +267,11 @@ class CalculInsertion:
                 "établissement de la formation non identifié dans la cartographie Parcoursup",
                 INSERSUP, rattachement="paysage_etablissement",
             )
+        rattachement = "paysage_etablissement"
         if fili == "Ecole d'Ingénieur":
+            # Lot L4 : la fiche post-bac d'une école ne nomme pas le diplôme ; le seul diplôme d'ingénieur InserSup de
+            # l'établissement est relié par une règle à part, proposée à la relecture (graphe_debouches, T-INGENIEUR-UNIQUE).
+            rattachement = RATTACHEMENT_INGENIEUR
             lignes = self.ingenieur_par_paysage.get(pid, [])
             if len(lignes) != 1:
                 raison = (
@@ -278,6 +293,14 @@ class CalculInsertion:
                     "ou diplôme absent du dispositif)",
                     INSERSUP, rattachement="paysage_etablissement",
                 )
+        n = self.par_secteur[(ligne.get("diplome"), ligne.get("etablissement"), ligne.get("libelle_diplome"),
+                              ligne.get("promo"))]
+        if n > 1 and _sabotage() != "lignes_par_secteur_ignorees":
+            return self.ref.non_disponible(
+                f"InserSup publie ce diplôme pour cet établissement en {n} lignes, une par secteur disciplinaire, sans dire "
+                "laquelle correspond à cette formation",
+                INSERSUP, f"promotion {ligne.get('promo')}", "paysage_etablissement",
+            )
         publiee = self.ligne_insersup(ligne)
         if not _a_un_taux(publiee):
             effectif = publiee["effectif_sortants"]
@@ -288,7 +311,7 @@ class CalculInsertion:
             )
         valeur = {"dispositif": "InserSup", "promotion": ligne.get("promo"), "regime": "ensemble",
                   "lignes": [publiee]}
-        return self.ref.disponible(valeur, INSERSUP, f"promotion {ligne.get('promo')}", "paysage_etablissement")
+        return self.ref.disponible(valeur, INSERSUP, f"promotion {ligne.get('promo')}", rattachement)
 
     # ── InserJeunes ───────────────────────────────────────────────────────────────────────
     @staticmethod

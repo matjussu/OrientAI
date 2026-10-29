@@ -1,0 +1,38 @@
+{
+ "_commande": "python3 -I docs/couverture/l4/chaines/construire_chaines.py",
+ "sources": {
+  "code_education": {
+   "organisme": "Légifrance (copie codes.droit.org, à jour au 16/10/2026)",
+   "libelle": "Code de l'éducation",
+   "url": "https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml",
+   "licence": "texte officiel",
+   "releve": "2026-10-27",
+   "bruts": {
+    "code-education-codes-droit-org-lastup-2026-10-16.xml": "f622679ead1131bb395ed509d75ca72492aec23f5c9f5236607fde4a00931a14"
+   }
+  }
+ },
+ "regles": [
+  {
+   "cle": "missions",
+   "phrase": "Les IEP forment les cadres supérieurs des secteurs public, parapublic et privé et délivrent des diplômes propres",
+   "source": "code_education",
+   "article": "D741-10",
+   "citation": "1° De contribuer, tant en formation initiale qu'en formation continue, à la formation des cadres supérieurs des secteurs public, parapublic et privé de la nation, et notamment des fonctions publiques de l'Etat et des collectivités territoriales ; 2° De développer, notamment en relation avec les établissements d'enseignement supérieur, la Fondation nationale des sciences politiques et le Centre national de la recherche scientifique, la recherche en sciences politique et administrative. A cet effet, ils délivrent des diplômes propres."
+  },
+  {
+   "cle": "recrutement",
+   "phrase": "Chaque IEP recrute après vérification des aptitudes et des connaissances, selon son règlement",
+   "source": "code_education",
+   "article": "D741-11",
+   "citation": "Le recrutement des étudiants des instituts d'études politiques s'effectue après vérification des aptitudes et des connaissances selon des modalités fixées par le conseil d'administration dans le règlement pédagogique de chaque institut."
+  },
+  {
+   "cle": "sciences_po_paris",
+   "phrase": "Sciences Po Paris fixe lui-même ses conditions d'admission",
+   "source": "code_education",
+   "article": "L621-3",
+   "citation": "Le conseil de direction de l'Institut d'études politiques de Paris détermine, par dérogation aux dispositions du VI de l'article L. 612-3 , les conditions et modalités d'admission aux formations propres à l'institut"
+  }
+ ]
+}

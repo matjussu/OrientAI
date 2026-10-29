@@ -1,0 +1,8 @@
+Test d'accès P2 rejoué le 29/10 (unshare -rn, hors ligne) sur la base P2 7bcdbbe0b031, code au commit 0379e10c ; référence : colonne « verdict après » de ACCES-p2-b221.md (28/10, base P2 passe 1).
+Témoin du comparateur (29/10) : un cas VERT saboté en erreur sur une copie de la sortie -> « ROUGES NEUFS : 1 ».
+Les 2 cas hors tableau : CS agricole arboriste, fiche psup_app:23582 (entrée par la recopie de 13739) ; lire_fiche VERT ; metiers ROUGE « pas encore relié », famille des rouges pré-existants (CS sans métier relié, P3).
+
+base : data/processed/base_etape_c.sqlite ; code : <racine>/src/v2/outils.py
+cas comparés : 99 sur 99 du tableau ; non rouges : 72 ; rouges pré-existants : 27 ; ROUGES NEUFS : 0
+   dans la sortie, absent du tableau : ('CS agricole arboriste', 'lire_fiche', "« c'est quoi » (fiche)")
+   dans la sortie, absent du tableau : ('CS agricole arboriste', 'metiers', '« ça mène où » (fiche)')

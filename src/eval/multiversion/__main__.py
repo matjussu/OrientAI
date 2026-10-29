@@ -45,7 +45,7 @@ def main(argv: list[str] | None = None) -> int:
             import urllib.request
             attendue = json.load(urllib.request.urlopen(a.empreinte_prod, timeout=30))["provenance"]
         stats = jouer(charger(a.version), a.banc, a.tag, [x for x in a.limite.split(",") if x] or None,
-                      empreinte_attendue=attendue, budget_tag=a.budget_tag or None,
+                      empreinte_attendue=attendue, budget_tag=a.budget_tag or None, controle_artefacts=True,
                       reserves={"mistral": a.reserve_mistral} if a.reserve_mistral is not None else None,
                       plafonds=({**PLAFONDS_USD, "mistral": a.plafond_mistral} if a.plafond_mistral is not None
                                 else PLAFONDS_USD), premiers_tours=a.premiers_tours,

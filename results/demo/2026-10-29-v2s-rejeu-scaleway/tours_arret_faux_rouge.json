@@ -1,0 +1,277 @@
+{
+ "url": "http://127.0.0.1:8001",
+ "debut": "2026-10-29T16:17:07Z",
+ "plafond_usd": 1.0,
+ "tours": [
+  {
+   "nom": "S1",
+   "question": "Je veux devenir éducateur spécialisé, je fais comment ?",
+   "conversation": "b38b8db6",
+   "statut": 200,
+   "latence_s": 17.41,
+   "cout_usd": 0.069752,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 3.39,
+     "entree": 8450,
+     "cache": null,
+     "sortie": 404,
+     "raisonnement": 357,
+     "fin": "tool_calls",
+     "premier_octet_s": 1.281,
+     "silence_max_s": 1.281
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 8.51,
+     "entree": 9832,
+     "cache": null,
+     "sortie": 1107,
+     "raisonnement": 1079,
+     "fin": "tool_calls",
+     "premier_octet_s": 1.295,
+     "silence_max_s": 1.295
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 3.47,
+     "entree": 9886,
+     "cache": null,
+     "sortie": 517,
+     "raisonnement": 155,
+     "fin": "stop",
+     "premier_octet_s": 0.719,
+     "silence_max_s": 0.719
+    }
+   ],
+   "fiches": [],
+   "fiches_recette": [],
+   "fiches_communes": [],
+   "reponse": "Pour devenir éducateur spécialisé, il te faut le DEES, le diplôme d'État d'éducateur spécialisé : une formation de 3 ans (6 semestres, 180 crédits) qui se demande sur Parcoursup, avec sélection sur dossier et entretien.\n\n**La voie principale : le DEES**\n- Il se prépare dans les écoles du travail social, en 3 ans après le bac.\n- Le diplôme confère le grade de licence et se prépare en formation initiale, en apprentissage ou en formation continue, ou encore par la VAE.\n- Selon ton parcours (diplômes déjà obtenus, expérience), la durée peut être allégée.\n- J'en compte 169 formations dans mes sources.\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Deux autres voies, sans le DEES**\n- Le BUT carrières sociales, parcours éducation spécialisée : il prépare au métier, mais ne conduit pas au DEES nécessaire pour exercer dans certains établissements ; la plupart des IUT permettent un double cursus BUT + DEES.\n- La licence professionnelle métiers de la protection juridique des personnes vulnérables : elle permet d'exercer des fonctions éducatives auprès de mineurs.\n\nDans quelle région veux-tu étudier ? Je peux te chercher les formations près de chez toi.\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)\n- Légifrance (copie codes.droit.org, à jour au 16/10/2026) : « Code de l'éducation », https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml (relevé le 2026-10-27)\n- Légifrance (copie codes.droit.org, à jour au 23/10/2026) : « Code de l'action sociale et des familles », https://codes.droit.org/payloads/Code%20de%20l%27action%20sociale%20et%20des%20familles.xml (relevé le 2026-10-27)",
+   "reponse_recette": "Pour devenir éducateur spécialisé, la voie principale est le diplôme d'État d'éducateur spécialisé (DEES) : une formation de 3 ans après le bac, en école du travail social, avec sélection sur dossier et entretien via Parcoursup.\n\n**La formation**\n- Le DEES se prépare en 6 semestres, 180 crédits européens, et confère le grade de licence.\n- Selon ton parcours (diplômes déjà obtenus, expérience), la durée peut être allégée.\n- Il se prépare en formation initiale, en apprentissage ou en formation continue, et accessible par la VAE.\n- J'ai 169 formations de cette mention dans mes sources.\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Deux autres voies possibles**\n- Le BUT carrières sociales, parcours éducation spécialisée : il prépare au métier sans donner le DEES, nécessaire pour exercer dans certains établissements ; la plupart des IUT permettent un double cursus (BUT + DEES).\n- La licence professionnelle métiers de la protection juridique des personnes vulnérables, qui permet d'exercer des fonctions éducatives auprès de mineurs.\n\nPour te trouver les formations près de chez toi : dans quelle ville ou région veux-tu étudier, et tu prépares quel bac ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)\n- Légifrance (copie codes.droit.org, à jour au 23/10/2026) : « Code de l'action sociale et des familles », https://codes.droit.org/payloads/Code%20de%20l%27action%20sociale%20et%20des%20familles.xml (relevé le 2026-10-27)\n- Légifrance (copie codes.droit.org, à jour au 16/10/2026) : « Code de l'éducation », https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml (relevé le 2026-10-27)",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche le chemin vers le métier éducateur spécialisé",
+     "n": 1,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 métier trouvé"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche dans les procédures officielles : « Comment devenir éducateur spécialisé, admission en… »",
+     "n": 2,
+     "outil": "chercher_connaissance"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 3,
+     "erreur": null,
+     "texte": "3 extraits trouvés dans les pages officielles"
+    },
+    {
+     "type": "etape",
+     "texte": "je note ce que tu m'as dit",
+     "n": 3,
+     "outil": "mettre_a_jour_profil"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": null,
+     "erreur": null,
+     "texte": ""
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « éducateur/trice spécialisé/e »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.311"
+      },
+      {
+       "source": "procedure",
+       "id": "travail_social:code_education",
+       "nom": "Légifrance (copie codes.droit.org, à jour au 16/10/2026)",
+       "titre": "D612-32-2",
+       "provenance": "https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml"
+      },
+      {
+       "source": "procedure",
+       "id": "travail_social:casf",
+       "nom": "Légifrance (copie codes.droit.org, à jour au 23/10/2026)",
+       "titre": "D451-28-1",
+       "provenance": "https://codes.droit.org/payloads/Code%20de%20l%27action%20sociale%20et%20des%20familles.xml"
+      }
+     ]
+    },
+    {
+     "type": "token",
+     "content": "Pour devenir éducateur spécialisé, il te faut le DEES, le diplôme d'État d'éducateur spécialisé : une formation de 3 ans (6 semestres, 180 crédits) qui se demande sur Parcoursup, avec sélection sur dossier et entretien.\n\n**La voie principale : le DEES**\n- Il se prépare dans les écoles du travail social, en 3 ans après le bac.\n- Le diplôme confère le grade de licence et se prépare en formation initiale, en apprentissage ou en formation continue, ou encore par la VAE.\n- Selon ton parcours (diplômes déjà obtenus, expérience), la durée peut être allégée.\n- J'en compte 169 formations dans mes sources.\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Deux autres voies, sans le DEES**\n- Le BUT carrières sociales, parcours éducation spécialisée : il prépare au métier, mais ne conduit pas au DEES nécessaire pour exercer dans certains établissements ; la plupart des IUT permettent un double cursus BUT + DEES.\n- La licence professionnelle métiers de la protection juridique des personnes vulnérables : elle permet d'exercer des fonctions éducatives auprès de mineurs.\n\nDans quelle région veux-tu étudier ? Je peux te chercher les formations près de chez toi.\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)\n- Légifrance (copie codes.droit.org, à jour au 16/10/2026) : « Code de l'éducation », https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml (relevé le 2026-10-27)\n- Légifrance (copie codes.droit.org, à jour au 23/10/2026) : « Code de l'action sociale et des familles », https://codes.droit.org/payloads/Code%20de%20l%27action%20sociale%20et%20des%20familles.xml (relevé le 2026-10-27)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 17405.0,
+     "conversation_id": "rejeu-v2s-S1-ada547f0",
+     "version": "v2s",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "metiers",
+        "texte": "je cherche le chemin vers le métier éducateur spécialisé",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 métier trouvé"
+       },
+       {
+        "n": 2,
+        "outil": "chercher_connaissance",
+        "texte": "je cherche dans les procédures officielles : « Comment devenir éducateur spécialisé, admission en… »",
+        "trouve": 3,
+        "erreur": null,
+        "texte_fin": "3 extraits trouvés dans les pages officielles"
+       },
+       {
+        "n": 3,
+        "outil": "mettre_a_jour_profil",
+        "texte": "je note ce que tu m'as dit",
+        "trouve": null,
+        "erreur": null,
+        "texte_fin": ""
+       }
+      ],
+      "chiffres_verifies": 0,
+      "fiches": 0,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "ec0b7385-089f-4824-bb6e-a4580287f474",
+     "cout_usd": 0.069752,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 3.39,
+       "entree": 8450,
+       "cache": null,
+       "sortie": 404,
+       "raisonnement": 357,
+       "fin": "tool_calls",
+       "premier_octet_s": 1.281,
+       "silence_max_s": 1.281
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 8.51,
+       "entree": 9832,
+       "cache": null,
+       "sortie": 1107,
+       "raisonnement": 1079,
+       "fin": "tool_calls",
+       "premier_octet_s": 1.295,
+       "silence_max_s": 1.295
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 3.47,
+       "entree": 9886,
+       "cache": null,
+       "sortie": 517,
+       "raisonnement": 155,
+       "fin": "stop",
+       "premier_octet_s": 0.719,
+       "silence_max_s": 0.719
+      }
+     ],
+     "profil_champs": [
+      "interets"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "metiers",
+        "arguments": {
+         "metier": "éducateur spécialisé"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_connaissance",
+        "arguments": {
+         "question": "Comment devenir éducateur spécialisé, admission en formation diplôme d'État du travail social"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "mettre_a_jour_profil",
+        "arguments": {
+         "interets": [
+          "éducateur spécialisé",
+          "travail social"
+         ]
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [
+       "éducateur/trice spécialisé/e"
+      ],
+      "metiers_rendus": [
+       "éducateur/trice spécialisé/e"
+      ],
+      "appels": [
+       {
+        "arguments": {
+         "metier": "éducateur spécialisé"
+        },
+        "nb": 1,
+        "candidats": null,
+        "caracteres": 2611,
+        "erreur": null
+       }
+      ],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  }
+ ],
+ "total_usd": 0.069752,
+ "arret": "contrôle d'artefacts après le 1er tour (13779) : ['fiches vide'] ; banc arrêté"
+}

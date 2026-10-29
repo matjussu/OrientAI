@@ -58,7 +58,10 @@ REGLE_SANTE = "correspondance_for_sante_2026"
 # (correspondance_lot4.py). Raisons écrites dans la preuve du lien, lues par l'outil `metiers`.
 REGLE_LOT4 = "correspondance_for_lot4_2026"
 REGLE_AJOUT = "programme_national_metier"
-TYPES_LOT4 = {"bts": ("bts", "autre"), "but": ("but",), "cs": ("autre",), "dcg": ("autre",)}
+TYPES_LOT4 = {"bts": ("bts", "autre"), "but": ("but",), "cs": ("autre",), "dcg": ("autre",),
+              # B225 (train P2) : formations spécifiques du lot L4, par leur type stocké (correspondance proposée le 28/10).
+              "efts": ("efts",), "dn_made": ("dn_made",), "dna": ("dna",), "deust": ("deust",), "dejeps": ("dejeps",),
+              "titre_pro": ("titre_pro",), "iep": ("iep",)}
 # B16 (ordre 2026-10-08-1350) : un certificat de spécialisation se reconnaît aussi à son intitulé Parcoursup (la filière
 # « Cybersécurité » seule ne suffit pas à le dire, d'autres types la portent).
 INTITULE_CS = "Certificat de Spécialisation"
@@ -73,7 +76,8 @@ ETAPES = {"concours": "etape:capes_externe:mathematiques",
           "m2e": "etape:m2e:professeur_second_degre",
           "doctorat": "etape:doctorat:mathematiques",
           "concours_nsi": "etape:capes_externe:numerique_sciences_informatiques",
-          "m2e_nsi": "etape:m2e:professeur_second_degre:numerique_sciences_informatiques"}
+          "m2e_nsi": "etape:m2e:professeur_second_degre:numerique_sciences_informatiques",
+          "crpe": "etape:crpe_externe"}
 NOEUDS_ETAPES = {
     ETAPES["concours"]: ("concours", "Concours externe du CAPES, section mathématiques", None),
     ETAPES["m2e"]: ("master", "Master M2E, mention Professeur du second degré", "master"),
@@ -83,7 +87,13 @@ NOEUDS_ETAPES = {
     # `_bloc_etapes` ne suit que le premier prédécesseur d'une étape (src/v2/metiers.py, `cur[0]`).
     ETAPES["concours_nsi"]: ("concours", "Concours externe du CAPES, section numérique et sciences informatiques", None),
     ETAPES["m2e_nsi"]: ("master", "Master M2E, mention Professeur du second degré", "master"),
+    # B201 (train P2, ordre 2026-10-28-0840) : la voie du professorat des écoles (devenirenseignant.gouv.fr, relevé du
+    # 28/10), proposée à la relecture de Matteo.
+    ETAPES["crpe"]: ("concours", "Concours externe de recrutement de professeurs des écoles (CRPE)", None),
 }
+# B201 : masters reliés au CRPE (« *masters_meef_1er_degre ») : les mentions MEEF 1er degré de l'affichage Enseignement
+# et éducation. Mesure du 28/10 sur la base L4 : une mention, 169 masters.
+MENTION_MEEF_1 = "MEEF 1ER DEGRE"
 # B15 : licences reliées au CAPES NSI (« *licences_informatique ») : celles des affichages maths et info dont la mention
 # porte un mot qui commence par INFORMATI. Mesure du 08/10 sur la base de prod fd46fb1a0ff4 : 6 mentions (Informatique,
 # Informatique Mathématiques, Informatique Sciences de la vie, Droit Informatique, MIASHS, Mathématiques Physique
@@ -460,7 +470,8 @@ class Metiers:
                     self.comptes["liens_rncp_vise"] += 1
 
     def etapes(self, mentions: dict[str, tuple[str, str]],
-               informatique: dict[str, tuple[str, str]] | None = None) -> None:
+               informatique: dict[str, tuple[str, str]] | None = None,
+               enseignement: dict[str, tuple[str, str]] | None = None) -> None:
         for noeud, (nature, libelle, type_formation) in NOEUDS_ETAPES.items():
             if noeud not in self.g.noeud:
                 self.g.ajouter_noeud(noeud, "etape", libelle, "etape_generique", type_formation=type_formation,
@@ -468,12 +479,17 @@ class Metiers:
         licences = sorted(k for k, (niv, _) in mentions.items() if niv == "licence")
         masters = sorted(k for k, (niv, _) in mentions.items() if niv == "master")
         licences_info = licences_informatique(informatique or {})
-        ensembles = {"*licences_fil": licences, "*masters_fil": masters, "*licences_informatique": licences_info}
+        meef_1 = sorted(k for k, (niv, men) in (enseignement or {}).items() if niv == "master" and MENTION_MEEF_1 in men)
+        ensembles = {"*licences_fil": licences, "*masters_fil": masters, "*licences_informatique": licences_info,
+                     "*masters_meef_1er_degre": meef_1}
         for e in self.refs.etapes:
             st = {"statut": e["statut"], "relu_par": e["relu_par"] or None, "relu_le": e["relu_le"] or None}
             preuve = f"{e['page']} : « {e['extrait']} »"
             if e["objet"] == "lien":
                 des = ensembles.get(e["de"], [e["de"]])
+                if not des:
+                    # B201 : un ensemble vide ferait passer la ligne sans aucun lien (preuve sur zéro).
+                    raise ValueError(f"etapes_relevees.csv {e['ligne_id']} : ensemble {e['de']!r} vide")
                 vers = e["vers"]
                 nature = "accessible_avec" if vers.startswith("met:") else "poursuite_possible"
                 if nature == "accessible_avec":
@@ -583,7 +599,8 @@ class Metiers:
         # doctorat en mathématiques, et les licences Droit ou Lettres le CAPES de mathématiques.
         # B15 : le CAPES NSI part des licences des affichages maths et info dont la mention porte « informatique ».
         from src.collect.graphe_fil_maths import CLE_AFFICHAGE
-        self.etapes(self.mentions((CLE_AFFICHAGE,)), self.mentions((CLE_AFFICHAGE, CLE_INFO)))
+        self.etapes(self.mentions((CLE_AFFICHAGE,)), self.mentions((CLE_AFFICHAGE, CLE_INFO)),
+                    self.mentions(("dom:aff:enseignement",)))
         sante = self.sante()
         self.comptes["sante_diplomes"] = len(sante)
         self.mention_vers_metiers(sante)
@@ -669,8 +686,10 @@ def sources_table() -> list[dict]:
                     "collecte": v["telecharge_le"], "sha256": v["sha256"], "lignes": v.get("lignes")})
     releves = json.loads((PAGES / "releves.json").read_text(encoding="utf-8"))
     for sid, libelle, url, licence in (
-            ("devenirenseignant_2026", "Ministère de l'Éducation nationale, devenirenseignant.gouv.fr : CAPES et master "
-             "M2E (3 pages, relevé du 05/10/2026)", "https://www.devenirenseignant.gouv.fr", "etalab-2.0 (pied de page)"),
+            # B276 (29/10) : nombre de pages et dates tirés des relevés (le libellé écrit en dur disait « 3 pages, relevé du
+            # 05/10/2026 » après l'ajout des 2 pages du CRPE de B201, relevées le 28/10).
+            ("devenirenseignant_2026", "Ministère de l'Éducation nationale, devenirenseignant.gouv.fr : CAPES, master M2E "
+             "et CRPE ({n} pages, {releves})", "https://www.devenirenseignant.gouv.fr", "etalab-2.0 (pied de page)"),
             ("arrete_doctorat_2016", "Arrêté du 25 mai 2016 fixant le cadre national de la formation doctorale, article "
              "11 (Légifrance, version en vigueur depuis le 01/09/2022)",
              "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000032587086", "texte officiel"),
@@ -681,6 +700,11 @@ def sources_table() -> list[dict]:
         pages = sorted((n, r) for n, r in releves.items() if n != "note" and r["source_id"] == sid)
         empreinte = hashlib.sha256("".join(r["sha256"] for _, r in pages).encode()).hexdigest()
         collecte = max(r["date_releve"] for _, r in pages)
+        if "{n}" in libelle:
+            dates = sorted({r["date_releve"] for _, r in pages})
+            fr = ["/".join(reversed(d.split("-"))) for d in dates]
+            libelle = libelle.format(n=len(pages), releves=f"relevé du {fr[0]}" if len(fr) == 1
+                                     else f"relevés du {fr[0]} au {fr[-1]}")
         out.append({"source_id": sid, "libelle": libelle, "url": url, "licence": licence, "collecte": collecte,
                     "sha256": empreinte, "lignes": len(pages)})
     return out

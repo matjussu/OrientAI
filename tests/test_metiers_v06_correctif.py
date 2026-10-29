@@ -191,7 +191,8 @@ def test_metier_avec_compte_dit_le_nombre(outils6):
     # Lot 1 éco-gestion : + masters Finance et Statistique et économie du risque (relus en 13393), mesuré le 22/10 sur 83e045a43393 et 3bf1c42f6f27.
     assert "la fiche Onisep cite 7 formations minimales, dont 4 dans ma base ; liste limitée :" in r.texte
     # Mesuré le 27/10 sur la base L3 (d85f7f1d4d0c), train P1 (B219) : 7 des 10 licences compatibles sont dans la base (licences entrées par leur mention au lot L3).
-    assert ("- master « Actuariat » (l'arrêté cite 10 licences compatibles, dont 7 dans ma base ; liste limitée) :"
+    # Base P2 (7bcdbbe0b031, 29/10, B246) : 8, + la licence Droit, économie (psup:28897, double validée en 13655 au lot L4).
+    assert ("- master « Actuariat » (l'arrêté cite 10 licences compatibles, dont 8 dans ma base ; liste limitée) :"
             in r.texte)
 
 

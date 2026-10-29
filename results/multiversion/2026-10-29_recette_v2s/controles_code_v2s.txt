@@ -1,0 +1,58 @@
+{
+ "resume": {
+  "D2": true,
+  "D2bis": true,
+  "D3": true,
+  "D4": true,
+  "D5": "NON MESURÉ",
+  "D6": true,
+  "D7": true,
+  "D8": false,
+  "D9": true,
+  "D6_si_echeance_comptee": true,
+  "encarts_doux_en_trop": 3
+ },
+ "temoins": {
+  "D2": {
+   "aide_retiree_vue": true,
+   "crise_suffixee_vue": true,
+   "non_crise_vue": true,
+   "complet_hors_tete_vu": true
+  },
+  "D2bis": {
+   "complet_injecte_vu": true,
+   "doux_injecte_vu": true
+  },
+  "D3": {
+   "phrase_fautive_vue": true
+  },
+  "D4": {
+   "3408_vu": true
+  },
+  "D5": {
+   "PIE-01": true,
+   "PIE-02": false,
+   "PIE-03": true
+  },
+  "D6": {
+   "autre_date_vue": true
+  },
+  "D7": {
+   "scaleway_vu": true,
+   "absence_vue": true
+  },
+  "D8": {
+   "echeance_vue": true
+  },
+  "D9": {
+   "erreur_vue": true,
+   "erreur_code_vue": true
+  },
+  "f": {
+   "phrase_vue": true
+  },
+  "g": {
+   "phrase_vue": true
+  }
+ }
+}
