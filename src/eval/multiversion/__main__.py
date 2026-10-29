@@ -18,6 +18,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--budget-tag", default="", help="registre de budget d'un autre tag (essai à blanc)")
     r.add_argument("--plafond-mistral", type=float, default=None,
                    help="plafond Mistral cumulé du registre, en USD (paliers du v2 : CONTRAT-etape3 section 9)")
+    r.add_argument("--premiers-tours", type=int, default=None, help="chaque conversation jouée jusqu'à ce tour seulement")
     r.add_argument("--reserve-mistral", type=float, default=None,
                    help="réserve minimale par conversation, en USD (banc de recette du 12/10 : 0,26)")
     j = sub.add_parser("juger", help="prépare ou collecte le juge")
@@ -45,7 +46,7 @@ def main(argv: list[str] | None = None) -> int:
                       empreinte_attendue=attendue, budget_tag=a.budget_tag or None,
                       reserves={"mistral": a.reserve_mistral} if a.reserve_mistral is not None else None,
                       plafonds=({**PLAFONDS_USD, "mistral": a.plafond_mistral} if a.plafond_mistral is not None
-                                else PLAFONDS_USD))
+                                else PLAFONDS_USD), premiers_tours=a.premiers_tours)
         return 1 if stats["arret"] else 0
     if a.cmd == "juger":
         from src.eval.multiversion import juge

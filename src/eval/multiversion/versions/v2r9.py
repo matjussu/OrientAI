@@ -18,15 +18,16 @@ from src.eval.multiversion.versions.v2j import PART_ERREURS_MAX, TOURS_PREVUS, V
 # jeton de citation, B281 à B283 (tête 628c94a4), v9 avec les lignes B286 et de citation validées par Jarvis :
 # ae3fa5c84984 et b403fa4aefd9. Recette du lot (tag 2026-10-29_recette_lot_chiffres, go de Matteo 13766, relevé le
 # 29/10 après le nom distinctif et l'enregistrement de la v9l) : 4a28dbe601bf, v9 b403fa4aefd9 (bras B), v9l
-# ebf0a7091930 (bras C, `v2r9l.py`).
-SRC_V2_SHA = "4a28dbe601bf"
+# ebf0a7091930 (bras C, `v2r9l.py`). Rejeu du raisonnement (tag 2026-10-29_rejeu_raisonnement, go de Matteo 13774,
+# relevé le 29/10 sur la tête d7fe7353, après B293 19a42c8d) : 78f49c3c8ff8, v9 inchangée.
+SRC_V2_SHA = "78f49c3c8ff8"
 PROMPT_V9_SHA = "b403fa4aefd9"
 
 
 class V2R9(V2J):
     nom = "v2r9"
     version_exigee = "v2r"
-    prompt_cle, prompt_sha, go = "v9", PROMPT_V9_SHA, "Matteo 13766"
+    prompt_cle, prompt_sha, go = "v9", PROMPT_V9_SHA, "Matteo 13774"
 
     def __init__(self):
         from src.api import v2 as sv2

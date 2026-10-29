@@ -214,10 +214,15 @@ def _par_fournisseur(version, rec: dict) -> tuple[dict[str, float], int]:
 
 def jouer(version, banc: str, tag: str, limite: list[str] | None = None, log=print,
           empreinte_attendue: dict | None = None, plafonds: dict[str, float] = PLAFONDS_USD,
-          budget_tag: str | None = None, reserves: dict[str, float] | None = None) -> dict:
+          budget_tag: str | None = None, reserves: dict[str, float] | None = None,
+          premiers_tours: int | None = None) -> dict:
     """`budget_tag` : registre de budget d'un autre tag (l'essai à blanc compte dans le budget de la référence).
-    `reserves` : réserve minimale par conversation (`Budget`)."""
+    `reserves` : réserve minimale par conversation (`Budget`). `premiers_tours` : chaque conversation est jouée jusqu'à
+    ce tour seulement (rejeu du raisonnement, ordre 2026-10-28-0840 : les coupures visées sont au tour 0) ; une
+    conversation tronquée est complète à ce nombre de tours."""
     items, sha = charger_banc(banc)
+    if premiers_tours:
+        items = [{**it, "turns": it["turns"][:premiers_tours]} for it in items]
     dossier = RESULTATS / tag
     dossier.mkdir(parents=True, exist_ok=True)
     code = code_state()

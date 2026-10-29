@@ -118,3 +118,17 @@ def test_lecture_reponse_web_compte_seulement_les_recherches_facturees():
     lu = lire_reponse(r)
     assert lu["texte"] == "Bonjour" and lu["recherches"] == 2
     assert [s["url"] for s in lu["sources"]] == ["a", "b"]
+
+
+def test_premiers_tours_joue_le_tour_0_seul_et_ne_le_rejoue_pas(resultats):
+    """Rejeu du raisonnement (ordre 2026-10-28-0840) : les coupures visées sont au tour 0, le tour suivant ne se paie
+    pas ; la conversation tronquée compte comme faite à la reprise."""
+    items = {i["id"]: i for i in lanceur.charger_banc("lot0")[0]}
+    longues = [k for k, i in items.items() if len(i["turns"]) > 1][:2]
+    v = Fausse()
+    stats = lanceur.jouer(v, "lot0", "t", limite=longues, log=lambda *_: None, premiers_tours=1)
+    assert stats["tours_joues"] == v.appels == 2
+    lignes = [json.loads(x) for x in (resultats / "t/fausse__lot0.jsonl").read_text().splitlines()]
+    assert sorted((x["id"], x["turn"]) for x in lignes) == sorted((k, 0) for k in longues)
+    lanceur.jouer(v, "lot0", "t", limite=longues, log=lambda *_: None, premiers_tours=1)
+    assert v.appels == 2
