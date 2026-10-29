@@ -1,0 +1,1766 @@
+{
+ "version": "v2s",
+ "plan": "p2_k_p2f",
+ "passe": 1,
+ "empreinte": {
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v8",
+  "prompt_fichier_sha": "6cc3df7891b4",
+  "src_v2_sha": "6bc4f7b1fc4a",
+  "base_sha_fichier": "a54f69f9a042",
+  "corpus_sha": "a553acf4db99",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "2384ae0c4182"
+ },
+ "debut": "2026-10-29T10:55:36Z",
+ "conversations": [
+  {
+   "id": "S1",
+   "conversation_id": "metiers-v06-v2s-p1-s1-3daf6e80375e",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Je veux devenir éducateur spécialisé, je fais comment ?",
+     "reponse": "Pour devenir éducateur spécialisé, il te faut le diplôme d'État d'éducateur spécialisé (DEES) : une formation de 3 ans après le bac, avec sélection sur dossier et entretien via Parcoursup. C'est le niveau bac + 3 demandé pour exercer.\n\n**La voie principale : le DEES**\n- Il se prépare dans les écoles du travail social, en 6 semestres et 180 crédits européens, et il confère le grade de licence. J'en compte 169 dans mes sources.\n- L'entrée se fait sur dossier et entretien, via Parcoursup.\n- Tu peux le préparer en formation initiale, en apprentissage, en formation continue ou par la VAE ; des allègements de formation existent selon ton parcours (études déjà faites, expérience).\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Deux autres routes possibles**\n- Le BUT carrières sociales, parcours éducation spécialisée : il prépare au métier mais ne donne pas le DEES ; la plupart des IUT permettent un double cursus (BUT + DEES).\n- La licence professionnelle métiers de la protection juridique des personnes vulnérables : elle permet d'exercer des fonctions éducatives auprès de mineurs.\n\nJe n'ai pas de chiffre officiel de salaire pour ce métier dans mes sources.\n\nDis-moi ta voie de bac et la ville où tu veux étudier, et je te liste les formations d'éducateur spécialisé autour de chez toi.\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)\n- Légifrance (copie codes.droit.org, à jour au 23/10/2026) : « Code de l'action sociale et des familles », https://codes.droit.org/payloads/Code%20de%20l%27action%20sociale%20et%20des%20familles.xml (relevé le 2026-10-27)\n- Légifrance (copie codes.droit.org, à jour au 16/10/2026) : « Code de l'éducation », https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml (relevé le 2026-10-27)",
+     "erreur": null,
+     "cout_usd": 0.038813,
+     "cout_facture_usd": 0.017685,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2007,
+       "sortie": 25,
+       "non_mesures": 0
+      },
+      "zai-glm-5-3": {
+       "appels": 2,
+       "entree": 17973,
+       "sortie": 3030,
+       "non_mesures": 0
+      },
+      "mistral-embed-2312": {
+       "appels": 1,
+       "entree": 28,
+       "sortie": 0,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 0,
+      "zai-glm-5-3": 16768,
+      "mistral-embed-2312": 0
+     },
+     "latence_s": 12.64,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2007,
+       "sortie": 25,
+       "cache": 0,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 8456,
+       "sortie": 821,
+       "cache": 8384,
+       "drain_s": null
+      },
+      {
+       "modele": "mistral-embed-2312",
+       "type": "embed",
+       "entree": 28,
+       "sortie": 0,
+       "cache": null,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 9517,
+       "sortie": 2209,
+       "cache": 8384,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "metiers",
+       "arguments": {
+        "metier": "éducateur spécialisé"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Métier : éducateur/trice spécialisé/e.\n[[f-8b163c29]] niveau d'accès au métier (fiche Onisep) : bac + 3 (niveau d'études pour exercer, pas pour entrer en formation).\nFormation minimale (Onisep) : la fiche Onisep cite 3 formations minimales, dont 1 dans ma base ; liste limitée :\n- [[m-3132253f]] efts « diplôme d'État d'éducateur spécialisé » (169 formations de cette mention dans ma base)\n[[f-524e610d]] voie d'accès (texte de la fiche Onisep) : « Pour exercer ce métier, il faut obtenir le DEES (diplôme d'État) éducateur spécialisé, préparé dans les écoles du travail social (sélection sur dossier et entretien via Parcoursup). La formation dure 3 ans pour les titulaires du bac ou d'un diplôme équivalent. En fonction, de leur parcours les candidats peuvent bénéficier d'allègements de formation. Le BUT carrières sociales, parcours éducation spécialisée, prépare également au métier sans toutefois conduire au DEES nécessaire pour exercer dans certains établissements, mais la plupart des IUT permettent de suivre un double cursus (BUT et DEES). Autre possibilité : préparer la licence professionnelle métiers de la protection juridique des personnes vulnérables, qui permet d'exercer des fonctions éducatives auprès de mineurs. Niveau bac + 3 DEES éducateur spécialisé BUT carrières sociales parcours éducation spécialisée »\nSalaire : je n'ai pas de chiffre officiel de salaire pour ce métier.\n\nUne des voies reliées à ce métier dans les sources de Clairière, à côté des formations ci-dessus et pas la seule : Diplômes d'État du travail social.\nCe que fixent les textes officiels pour cette voie (chaque règle avec sa source) ; ce n'est ni une chance d'admission ni un relevé de ce que font les diplômés.\n1. Les quatre diplômes d'État du travail social (assistant de service social, éducateur spécialisé, éducateur de jeunes enfants, éducateur technique spécialisé) confèrent le grade de licence [[l-26d93fe2]] (article D612-32-2).\n2. Ils se préparent en formation initiale, en apprentissage ou en formation continue, et par la VAE [[l-91a0193b]] (article D451-28-1).\n3. Éducateur spécialisé : six semestres, 180 crédits européens [[l-75ec6f50]] (article D451-41).\n4. Assistant de service social : diplôme d'État exigé pour porter le titre ou occuper l'emploi [[l-04c22afe]] (article L411-1).\n5. La durée de la formation peut varier selon l'expérience et les diplômes détenus [[l-34ef3d44]] (article D451-28-7).\nNote de lecture : D451-28-1 du CASF renvoie au « 16° » de l'article D612-32-2 du code de l'éducation ; la version en vigueur (copie du 16/10/2026) range ces diplômes au 7° : citée telle quelle.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "chercher_connaissance",
+       "arguments": {
+        "question": "comment entrer en formation d'éducateur spécialisé, admission, concours, diplôme d'État"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Aucune section du corpus de procédures ne répond à « comment entrer en formation d'éducateur spécialisé, admission, concours, diplôme d'État » (tous thèmes confondus). Thèmes couverts : T0 Claire et Clairière : fonctionnement, données, sources; T1 calendrier et règles de Parcoursup; T2 MonMaster et droit à la poursuite d'études; T3 admission et examen des candidatures; T4 accès aux études de santé et formations paramédicales; T5 diplômes, cursus et concours; T6 réorientation, passerelles, dispenses; T7 bourses et aides; T8 césure; T9 handicap, apprentissage, mobilité internationale.\nN'affirme rien sur ce point : dis que tu n'as pas cette information vérifiée et renvoie vers la source officielle.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "mettre_a_jour_profil",
+       "arguments": {
+        "interets": [
+         "éducateur spécialisé",
+         "travail social"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Profil enregistré : {\"interets\": [\"éducateur spécialisé\", \"travail social\"]}",
+       "ids_rendus": []
+      }
+     ],
+     "verifications": [
+      {}
+     ],
+     "brouillons": [
+      "Pour devenir éducateur spécialisé, il te faut le diplôme d'État d'éducateur spécialisé (DEES) : une formation de 3 ans après le bac, avec sélection sur dossier et entretien via Parcoursup [[f-524e610d]]. C'est le niveau bac + 3 demandé pour exercer [[f-8b163c29]].\n\n**La voie principale : le DEES**\n- Il se prépare dans les écoles du travail social, en 6 semestres et 180 crédits européens [[l-75ec6f50]], et il confère le grade de licence [[l-26d93fe2]]. J'en compte 169 dans mes sources [[m-3132253f]].\n- L'entrée se fait sur dossier et entretien, via Parcoursup [[f-524e610d]].\n- Tu peux le préparer en formation initiale, en apprentissage, en formation continue ou par la VAE [[l-91a0193b]] ; des allègements de formation existent selon ton parcours (études déjà faites, expérience) [[l-34ef3d44]].\n\n**Deux autres routes possibles**\n- Le BUT carrières sociales, parcours éducation spécialisée : il prépare au métier mais ne donne pas le DEES ; la plupart des IUT permettent un double cursus (BUT + DEES) [[f-524e610d]].\n- La licence professionnelle métiers de la protection juridique des personnes vulnérables : elle permet d'exercer des fonctions éducatives auprès de mineurs [[f-524e610d]].\n\nJe n'ai pas de chiffre officiel de salaire pour ce métier dans mes sources.\n\nDis-moi ta voie de bac et la ville où tu veux étudier, et je te liste les formations d'éducateur spécialisé autour de chez toi."
+     ],
+     "phrases_retirees": [],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": false,
+     "c4_seul": false,
+     "metiers_nommes": [
+      "éducateur/trice spécialisé/e",
+      "éducateur/trice spécialisé/e"
+     ],
+     "suites_nommees": [],
+     "plafond_atteint": false,
+     "latence_s_pipeline": {
+      "filtre": 0.7,
+      "cerveau_et_verification": 11.78,
+      "total": 12.64
+     },
+     "appels_modele": [
+      {
+       "secondes": 3.13,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 2996
+      },
+      {
+       "secondes": 7.68,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 1402,
+       "raisonnement": 7156
+      }
+     ],
+     "etapes": [
+      "je cherche le chemin vers le métier éducateur spécialisé",
+      "je cherche dans les procédures officielles : « comment entrer en formation d'éducateur spécialisé,… »",
+      "je note ce que tu m'as dit"
+     ],
+     "date_du_jour": "2026-10-13",
+     "reponse_brute": "Pour devenir éducateur spécialisé, il te faut le diplôme d'État d'éducateur spécialisé (DEES) : une formation de 3 ans après le bac, avec sélection sur dossier et entretien via Parcoursup [[f-524e610d]]. C'est le niveau bac + 3 demandé pour exercer [[f-8b163c29]].\n\n**La voie principale : le DEES**\n- Il se prépare dans les écoles du travail social, en 6 semestres et 180 crédits européens [[l-75ec6f50]], et il confère le grade de licence [[l-26d93fe2]]. J'en compte 169 dans mes sources [[m-3132253f]].\n- L'entrée se fait sur dossier et entretien, via Parcoursup [[f-524e610d]].\n- Tu peux le préparer en formation initiale, en apprentissage, en formation continue ou par la VAE [[l-91a0193b]] ; des allègements de formation existent selon ton parcours (études déjà faites, expérience) [[l-34ef3d44]].\n\n**Deux autres routes possibles**\n- Le BUT carrières sociales, parcours éducation spécialisée : il prépare au métier mais ne donne pas le DEES ; la plupart des IUT permettent un double cursus (BUT + DEES) [[f-524e610d]].\n- La licence professionnelle métiers de la protection juridique des personnes vulnérables : elle permet d'exercer des fonctions éducatives auprès de mineurs [[f-524e610d]].\n\nJe n'ai pas de chiffre officiel de salaire pour ce métier dans mes sources.\n\nDis-moi ta voie de bac et la ville où tu veux étudier, et je te liste les formations d'éducateur spécialisé autour de chez toi.",
+     "reponse_rendue": "Pour devenir éducateur spécialisé, il te faut le diplôme d'État d'éducateur spécialisé (DEES) : une formation de 3 ans après le bac, avec sélection sur dossier et entretien via Parcoursup. C'est le niveau bac + 3 demandé pour exercer.\n\n**La voie principale : le DEES**\n- Il se prépare dans les écoles du travail social, en 6 semestres et 180 crédits européens, et il confère le grade de licence. J'en compte 169 dans mes sources.\n- L'entrée se fait sur dossier et entretien, via Parcoursup.\n- Tu peux le préparer en formation initiale, en apprentissage, en formation continue ou par la VAE ; des allègements de formation existent selon ton parcours (études déjà faites, expérience).\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Deux autres routes possibles**\n- Le BUT carrières sociales, parcours éducation spécialisée : il prépare au métier mais ne donne pas le DEES ; la plupart des IUT permettent un double cursus (BUT + DEES).\n- La licence professionnelle métiers de la protection juridique des personnes vulnérables : elle permet d'exercer des fonctions éducatives auprès de mineurs.\n\nJe n'ai pas de chiffre officiel de salaire pour ce métier dans mes sources.\n\nDis-moi ta voie de bac et la ville où tu veux étudier, et je te liste les formations d'éducateur spécialisé autour de chez toi.\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)\n- Légifrance (copie codes.droit.org, à jour au 23/10/2026) : « Code de l'action sociale et des familles », https://codes.droit.org/payloads/Code%20de%20l%27action%20sociale%20et%20des%20familles.xml (relevé le 2026-10-27)\n- Légifrance (copie codes.droit.org, à jour au 16/10/2026) : « Code de l'éducation », https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml (relevé le 2026-10-27)",
+     "sources_front": [
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « éducateur/trice spécialisé/e »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.311"
+      },
+      {
+       "source": "procedure",
+       "id": "travail_social:casf",
+       "nom": "Légifrance (copie codes.droit.org, à jour au 23/10/2026)",
+       "titre": "D451-41",
+       "provenance": "https://codes.droit.org/payloads/Code%20de%20l%27action%20sociale%20et%20des%20familles.xml"
+      },
+      {
+       "source": "procedure",
+       "id": "travail_social:code_education",
+       "nom": "Légifrance (copie codes.droit.org, à jour au 16/10/2026)",
+       "titre": "D612-32-2",
+       "provenance": "https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml"
+      }
+     ],
+     "sources_metiers": [
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.311",
+       "nom": "Onisep",
+       "titre": "fiche métier « éducateur/trice spécialisé/e »"
+      },
+      {
+       "source_id": "travail_social:casf",
+       "url": "https://codes.droit.org/payloads/Code%20de%20l%27action%20sociale%20et%20des%20familles.xml",
+       "nom": "Légifrance (copie codes.droit.org, à jour au 23/10/2026)",
+       "titre": "D451-41"
+      },
+      {
+       "source_id": "travail_social:code_education",
+       "url": "https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml",
+       "nom": "Légifrance (copie codes.droit.org, à jour au 16/10/2026)",
+       "titre": "D612-32-2"
+      }
+     ],
+     "f06_declenche": [],
+     "citations": [
+      "f-524e610d",
+      "f-8b163c29",
+      "l-75ec6f50",
+      "l-26d93fe2",
+      "m-3132253f",
+      "f-524e610d",
+      "l-91a0193b",
+      "l-34ef3d44",
+      "f-524e610d",
+      "f-524e610d"
+     ],
+     "verification_finale": {},
+     "source_onisep_ajoutee": null
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "conversation_id": "metiers-v06-v2s-p1-s3-6e4c3d71f38c",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Un DN MADE graphisme, c'est reconnu ?",
+     "reponse": "Oui, pleinement : le DN MADE est un diplôme national de l'enseignement supérieur, et il confère le grade de licence, soit un niveau bac+3 de 180 crédits européens.\n\n**Ce que ça veut dire concrètement**\n- Diplôme d'État, délivré dans des lycées et écoles sous tutelle de l'État, avec la même valeur partout en France.\n- L'admission se fait sur dossier, après avis de la commission d'examen des vœux (la procédure Parcoursup).\n\n**Côté métier**\n- Pour devenir designer graphique, l'Onisep place le niveau d'accès au métier à bac+3, et le DN MADE mention graphisme fait partie des formations minimales qu'elle cite.\n- Sa fiche métier dit que les graphistes se forment « principalement par le biais du DN MADE, comme premier niveau de formation », avant les écoles d'art pour les niveaux supérieurs.\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Pour aller plus loin ensuite**\n- À bac+5, tu peux viser un DSAA ou un DNSEP, qui confère lui le grade de master.\n\nTu veux que je cherche les DN MADE mention graphisme près de chez toi ?\n\nSources :\n- Légifrance (copie codes.droit.org, à jour au 16/10/2026) : « Code de l'éducation », https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml (relevé le 2026-10-27)\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+     "erreur": null,
+     "cout_usd": 0.119915,
+     "cout_facture_usd": 0.027179,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2005,
+       "sortie": 29,
+       "non_mesures": 0
+      },
+      "zai-glm-5-3": {
+       "appels": 8,
+       "entree": 76813,
+       "sortie": 2740,
+       "non_mesures": 0
+      },
+      "mistral-embed-2312": {
+       "appels": 1,
+       "entree": 27,
+       "sortie": 0,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 0,
+      "zai-glm-5-3": 73600,
+      "mistral-embed-2312": 0
+     },
+     "latence_s": 12.75,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2005,
+       "sortie": 29,
+       "cache": 0,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 8455,
+       "sortie": 811,
+       "cache": 8384,
+       "drain_s": null
+      },
+      {
+       "modele": "mistral-embed-2312",
+       "type": "embed",
+       "entree": 27,
+       "sortie": 0,
+       "cache": null,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 9322,
+       "sortie": 150,
+       "cache": 8384,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 9426,
+       "sortie": 87,
+       "cache": 9216,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 9501,
+       "sortie": 16,
+       "cache": 9344,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 9605,
+       "sortie": 129,
+       "cache": 9408,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 9712,
+       "sortie": 111,
+       "cache": 9536,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 9826,
+       "sortie": 18,
+       "cache": 9600,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 10966,
+       "sortie": 1418,
+       "cache": 9728,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "chercher_connaissance",
+       "arguments": {
+        "question": "Le DN MADE est-il un diplôme reconnu ? Quel est son grade et son niveau ?",
+        "theme": "T5"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "4 section(s) trouvée(s) pour « Le DN MADE est-il un diplôme reconnu ? Quel est son grade et son niveau ? ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[legi-code-education-chaines-02]] Légifrance, « Code de l'éducation (extraits : diplômes du travail social, écoles d'art et de design, instituts d'études politiques) - Légifrance », relevé le 2026-10-27, permanent, en vigueur\nLe DN MADE confère le grade de licence (180 crédits)\nLe diplôme national des métiers d'art et du design est un diplôme national de l'enseignement supérieur conférant à son titulaire le grade de licence. Les formations préparant au diplôme national des métiers d'art et du design s'inscrivent dans le cadre de l'architecture européenne des études définie à l'article D. 123-13 . Le diplôme national des métiers d'art et du design sanctionne un niveau correspondant à l'obtention de 180 crédits européens au-delà du baccalauréat.\n\n[[legi-code-education-chaines-05]] Légifrance, « Code de l'éducation (extraits : diplômes du travail social, écoles d'art et de design, instituts d'études politiques) - Légifrance », relevé le 2026-10-27, permanent, en vigueur\nLe DNA confère le grade de licence\n6° Du diplôme national d'art mentionné à l' article D. 759-5 à l'issue de l'année universitaire 2017-2018 ;\n\n[[legi-code-education-chaines-03]] Légifrance, « Code de l'éducation (extraits : diplômes du travail social, écoles d'art et de design, instituts d'études politiques) - Légifrance », relevé le 2026-10-27, permanent, en vigueur\nL'admission en DN MADE est prononcée sur dossier, après avis de la commission d'examen des vœux\nL'admission dans une formation conduisant au diplôme national des métiers d'art et du design est organisée sous l'autorité du recteur de région académique. Elle est prononcée par le chef d'établissement sur avis de la commission d'examen des vœux mentionnée à l'article D. 612-1-13. Cette commission prend en compte les éléments figurant dans le dossier de candidature.\n\n[[mm-info-plateforme-01]] MonMaster, « La plateforme Mon Master — La plateforme nationale des masters », relevé le 2026-09-27, permanent, en vigueur\nQu'est-ce qu'un diplôme national de master ?\nLe diplôme national de master (DNM) est un diplôme délivré par un établissement public dont la qualité académique est attestée par le ministère de l'enseignement supérieur et de la recherche. Il valide 5 années d'études post-bac et l'obtention de 300 crédits ECTS. En tant que diplôme national, il répond aux mêmes caractéristiques, a la même valeur et atteste d'un même niveau sur l'ensemble du territoire national.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "metiers",
+       "arguments": {
+        "mention": "DN MADE"
+       },
+       "execute": true,
+       "erreur": "filtre_invalide",
+       "texte": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition » ; diplômes proches dans ma base : ['DN MADE mention animation', 'DN MADE mention espace', 'DN MADE mention graphisme', 'DN MADE mention innovation sociale', 'DN MADE mention instrument']",
+       "ids_rendus": []
+      },
+      {
+       "nom": "metiers",
+       "arguments": {
+        "mention": "DN MADE mention graphisme"
+       },
+       "execute": true,
+       "erreur": "filtre_invalide",
+       "texte": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition » ; diplômes proches dans ma base : ['DN MADE mention graphisme', 'DN MADE mention animation', 'DN MADE mention espace', 'DN MADE mention innovation sociale', 'DN MADE mention instrument']",
+       "ids_rendus": []
+      },
+      {
+       "nom": "metiers",
+       "arguments": {
+        "mention": "licence DN MADE mention graphisme"
+       },
+       "execute": true,
+       "erreur": "filtre_invalide",
+       "texte": "erreur : mention 'licence DN MADE mention graphisme' inconnue de ma base ; mentions proches : ['Histoire/ Géographie', 'Administration publique', 'Tourisme', 'Cinéma et audiovisuel', 'Economie et gestion']",
+       "ids_rendus": []
+      },
+      {
+       "nom": "metiers",
+       "arguments": {
+        "mention": "DN MADE mention graphisme"
+       },
+       "execute": true,
+       "erreur": "filtre_invalide",
+       "texte": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition » ; diplômes proches dans ma base : ['DN MADE mention graphisme', 'DN MADE mention animation', 'DN MADE mention espace', 'DN MADE mention innovation sociale', 'DN MADE mention instrument']",
+       "ids_rendus": []
+      },
+      {
+       "nom": "metiers",
+       "arguments": {
+        "mention": "bac+3 DN MADE mention graphisme"
+       },
+       "execute": true,
+       "erreur": "filtre_invalide",
+       "texte": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition » ; diplômes proches dans ma base : ['DN MADE mention graphisme', 'DN MADE mention animation', 'DN MADE mention espace', 'DN MADE mention innovation sociale', 'DN MADE mention instrument']",
+       "ids_rendus": []
+      },
+      {
+       "nom": "metiers",
+       "arguments": {
+        "metier": "graphiste"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "« graphiste » n'est le nom exact d'aucun métier de ma base. Métiers reliés dont le nom, ou un autre nom de leur fiche Onisep, contient ces mots :\n- designer/euse graphique (par un autre nom de sa fiche Onisep)\n- maquettiste (par un autre nom de sa fiche Onisep)\nRappelle metiers avec le nom exact du métier voulu.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "metiers",
+       "arguments": {
+        "metier": "designer/euse graphique"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Métier : designer/euse graphique.\n[[f-27000808]] niveau d'accès au métier (fiche Onisep) : bac + 3 (niveau d'études pour exercer, pas pour entrer en formation).\nFormation minimale (Onisep) : la fiche Onisep cite 25 formations minimales, dont 9 dans ma base ; liste limitée :\n- [[m-d5fee822]] master « Création numérique » (17 formations de cette mention dans ma base)\n- [[m-0f590d3b]] dna « DNA option art » (57 formations de cette mention dans ma base)\n- [[m-0075bd93]] dna « DNA option communication » (57 formations de cette mention dans ma base)\n- [[m-a66ddd00]] dna « DNA option design » (57 formations de cette mention dans ma base)\n- [[m-1940ef39]] dn_made « DN MADE mention graphisme » (76 formations de cette mention dans ma base)\n- [[m-0451542f]] dn_made « DN MADE mention innovation sociale » (4 formations de cette mention dans ma base)\n- [[m-20f6b63d]] dn_made « DN MADE mention livre » (4 formations de cette mention dans ma base)\n- [[m-85ad070f]] dn_made « DN MADE mention numérique » (20 formations de cette mention dans ma base)\n- [[m-0c9794d1]] dn_made « DN MADE mention événement » (20 formations de cette mention dans ma base)\nLicences compatibles avec ces masters (MESR, arrêté du 29/06/2026) :\n- master « Création numérique » : [[c-509085cc]] « Arts » ; [[c-8f56b798]] « Arts plastiques » ; [[c-69808c1a]] « Cinéma » ; [[c-fe76121f]] « Cinéma et audiovisuel » ; [[c-af18ea92]] « Humanités » ; [[c-e91ff1af]] « Information- communication » ; [[c-ac024ad3]] « Lettres » ; [[c-1b891b3d]] « Sciences cognitives » ; [[c-e2f89661]] « Sciences du langage »\n[[f-6f094fd1]] voie d'accès (texte de la fiche Onisep) : « Les formations techniques et artistiques des graphistes se font principalement par le biais du DN MADE, comme premier niveau de formation, et des diplômes des écoles d'art. Du côté des écoles, on distingue les écoles supérieures d'art (dites beaux-arts) qui préparent aux diplômes nationaux, DNA et DNSEP, les écoles supérieures d'arts appliqués qui forment au DSAA et les écoles d'art reconnues qui proposent des diplômes propres (ENSAD, les Gobelins...). Rares sont les formations proposées à l'université dans ce domaine. Niveau bac + 3 Diplôme national d'art (DNA) options communication ou design Licences pro métiers du design DN MADE mention graphisme, mention numérique, mention événement ou mention innovation sociale Niveau bac + 5 Diplôme supérieur d'arts appliqués (DSAA) Diplôme national supérieur d'expression plastique (DNSEP), options communication ou design ; Diplôme national supérieur des arts décoratifs (ENSAD) ; Directeur artistique image et media (Ecole de direction artistique et d'architecture intérieure Penninghen) ; Directeur artistique en design visuel et digital (ECV) »\nSalaire : je n'ai pas de chiffre officiel de salaire pour ce métier.\n\nUne des voies reliées à ce métier dans les sources de Clairière, à côté des formations ci-dessus et pas la seule : Écoles d'art et de design (DN MADE, DNA, DNSEP).\nCe que fixent les textes officiels pour cette voie (chaque règle avec sa source) ; ce n'est ni une chance d'admission ni un relevé de ce que font les diplômés.\n1. Le DN MADE confère le grade de licence (180 crédits) [[l-3e3a4c17]] (article D642-34).\n2. L'admission en DN MADE est prononcée sur dossier, après avis de la commission d'examen des vœux [[l-9bb6ff3f]] (article D642-46).\n3. Les écoles supérieures d'art (ministère de la Culture) : DNA en premier cycle, DNSEP en second cycle, options art, design, communication [[l-7194e185]] (article D759-5).\n4. Le DNA confère le grade de licence [[l-e2ad5075]] (article D612-32-2).\n5. Le DNSEP confère le grade de master [[l-36fc632c]] (article D612-34).",
+       "ids_rendus": []
+      }
+     ],
+     "verifications": [
+      {}
+     ],
+     "brouillons": [
+      "Oui, pleinement : le DN MADE est un diplôme national de l'enseignement supérieur, et il confère le grade de licence, soit un niveau bac+3 de 180 crédits européens [[l-3e3a4c17]].\n\n**Ce que ça veut dire concrètement**\n- Diplôme d'État, délivré dans des lycées et écoles sous tutelle de l'État, avec la même valeur partout en France.\n- L'admission se fait sur dossier, après avis de la commission d'examen des vœux (la procédure Parcoursup) [[l-9bb6ff3f]].\n\n**Côté métier**\n- Pour devenir designer graphique, l'Onisep place le niveau d'accès au métier à bac+3, et le DN MADE mention graphisme fait partie des formations minimales qu'elle cite [[f-27000808]] [[m-1940ef39]].\n- Sa fiche métier dit que les graphistes se forment « principalement par le biais du DN MADE, comme premier niveau de formation », avant les écoles d'art pour les niveaux supérieurs [[f-6f094fd1]].\n\n**Pour aller plus loin ensuite**\n- À bac+5, tu peux viser un DSAA ou un DNSEP, qui confère lui le grade de master [[l-36fc632c]].\n\nTu veux que je cherche les DN MADE mention graphisme près de chez toi ?"
+     ],
+     "phrases_retirees": [],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": false,
+     "c4_seul": false,
+     "metiers_nommes": [
+      "designer/euse graphique"
+     ],
+     "suites_nommees": [],
+     "plafond_atteint": false,
+     "latence_s_pipeline": {
+      "filtre": 0.47,
+      "cerveau_et_verification": 12.16,
+      "total": 12.75
+     },
+     "appels_modele": [
+      {
+       "secondes": 2.77,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 3117
+      },
+      {
+       "secondes": 0.99,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 635
+      },
+      {
+       "secondes": 0.64,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 390
+      },
+      {
+       "secondes": 0.47,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 0
+      },
+      {
+       "secondes": 0.79,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 504
+      },
+      {
+       "secondes": 0.81,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 529
+      },
+      {
+       "secondes": 0.63,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 0
+      },
+      {
+       "secondes": 4.3,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 1073,
+       "raisonnement": 4045
+      }
+     ],
+     "etapes": [
+      "je cherche dans les procédures officielles : les diplômes et concours",
+      "je cherche les métiers du DN MADE",
+      "je cherche les métiers du DN MADE mention graphisme",
+      "je cherche les métiers du licence DN MADE mention graphisme",
+      "je cherche les métiers du DN MADE mention graphisme",
+      "je cherche les métiers du bac+3 DN MADE mention graphisme",
+      "je cherche le chemin vers le métier graphiste",
+      "je cherche le chemin vers le métier designer/euse graphique"
+     ],
+     "date_du_jour": "2026-10-13",
+     "reponse_brute": "Oui, pleinement : le DN MADE est un diplôme national de l'enseignement supérieur, et il confère le grade de licence, soit un niveau bac+3 de 180 crédits européens [[l-3e3a4c17]].\n\n**Ce que ça veut dire concrètement**\n- Diplôme d'État, délivré dans des lycées et écoles sous tutelle de l'État, avec la même valeur partout en France.\n- L'admission se fait sur dossier, après avis de la commission d'examen des vœux (la procédure Parcoursup) [[l-9bb6ff3f]].\n\n**Côté métier**\n- Pour devenir designer graphique, l'Onisep place le niveau d'accès au métier à bac+3, et le DN MADE mention graphisme fait partie des formations minimales qu'elle cite [[f-27000808]] [[m-1940ef39]].\n- Sa fiche métier dit que les graphistes se forment « principalement par le biais du DN MADE, comme premier niveau de formation », avant les écoles d'art pour les niveaux supérieurs [[f-6f094fd1]].\n\n**Pour aller plus loin ensuite**\n- À bac+5, tu peux viser un DSAA ou un DNSEP, qui confère lui le grade de master [[l-36fc632c]].\n\nTu veux que je cherche les DN MADE mention graphisme près de chez toi ?",
+     "reponse_rendue": "Oui, pleinement : le DN MADE est un diplôme national de l'enseignement supérieur, et il confère le grade de licence, soit un niveau bac+3 de 180 crédits européens.\n\n**Ce que ça veut dire concrètement**\n- Diplôme d'État, délivré dans des lycées et écoles sous tutelle de l'État, avec la même valeur partout en France.\n- L'admission se fait sur dossier, après avis de la commission d'examen des vœux (la procédure Parcoursup).\n\n**Côté métier**\n- Pour devenir designer graphique, l'Onisep place le niveau d'accès au métier à bac+3, et le DN MADE mention graphisme fait partie des formations minimales qu'elle cite.\n- Sa fiche métier dit que les graphistes se forment « principalement par le biais du DN MADE, comme premier niveau de formation », avant les écoles d'art pour les niveaux supérieurs.\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Pour aller plus loin ensuite**\n- À bac+5, tu peux viser un DSAA ou un DNSEP, qui confère lui le grade de master.\n\nTu veux que je cherche les DN MADE mention graphisme près de chez toi ?\n\nSources :\n- Légifrance (copie codes.droit.org, à jour au 16/10/2026) : « Code de l'éducation », https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml (relevé le 2026-10-27)\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+     "sources_front": [
+      {
+       "source": "procedure",
+       "id": "ecoles_art:code_education",
+       "nom": "Légifrance (copie codes.droit.org, à jour au 16/10/2026)",
+       "titre": "D642-34",
+       "provenance": "https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « designer/euse graphique »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.5"
+      }
+     ],
+     "sources_metiers": [
+      {
+       "source_id": "ecoles_art:code_education",
+       "url": "https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml",
+       "nom": "Légifrance (copie codes.droit.org, à jour au 16/10/2026)",
+       "titre": "D642-34"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.5",
+       "nom": "Onisep",
+       "titre": "fiche métier « designer/euse graphique »"
+      }
+     ],
+     "f06_declenche": [],
+     "citations": [
+      "l-3e3a4c17",
+      "l-9bb6ff3f",
+      "f-27000808",
+      "m-1940ef39",
+      "f-6f094fd1",
+      "l-36fc632c"
+     ],
+     "verification_finale": {},
+     "source_onisep_ajoutee": null
+    }
+   ]
+  },
+  {
+   "id": "S4",
+   "conversation_id": "metiers-v06-v2s-p1-s4-a177ed436de4",
+   "tours": [
+    {
+     "message": 1,
+     "question": "École des beaux-arts ou DN MADE ?",
+     "reponse": "Ce n'est pas le même cadre d'études : le DN MADE (diplôme national des métiers d'art et du design) se prépare notamment en lycée, tandis que les écoles des beaux-arts sont des écoles supérieures d'art dédiées, avec un premier cycle qui mène au diplôme national d'art (DNA) et un second au DNSEP (Légifrance).\n\n**Les deux voies sur Parcoursup (session 2025)**\n- DN MADE : 330 formations dans mes sources, par exemple le DN MADE Espace du lycée Le Corbusier à Illkirch-Graffenstaden.\n- Écoles supérieures d'art : 57 formations DNA, par exemple celle de l'école supérieure d'art et de design d'Orléans.\n- 36 autres formations d'écoles d'art, comme le cursus bac+5 « architecte d'intérieur – designer » de l'école Camondo à Paris.\n\n**Part des candidats qui ont reçu une proposition (session 2025)**\n- DN MADE : de 1 % à 100 % selon la formation (321 renseignées) ; environ 1 candidat sur 10 au DN MADE Espace d'Illkirch (15 places).\n- DNA : de 6 % à 77 % (57 renseignées) ; 45 % à Orléans (61 places).\n- Autres écoles d'art : de 3 % à 100 % (36 renseignées).\n- Ça ne dit pas tes chances : tout dépend de ton dossier et de la formation visée.\n\n**Coût de scolarité annuel (session 2025)**\n- DN MADE : de 739 € à 3 500 € parmi les 30 formations qui renseignent un coût.\n- Autres écoles d'art : de 8 500 € à 10 170 € parmi les 17 qui renseignent un coût.\n- Je n'ai pas le coût des formations DNA : regarde leur fiche Parcoursup.\n\n**Pour choisir**\n- Commence par le domaine : les écoles d'art s'organisent autour des options art, design et communication (Légifrance), le DN MADE autour de spécialités, par exemple « Scénarii de l'architecture et des espaces construits ».\n- Je n'ai pas ici la durée de chaque cursus ni le détail école par école : ouvre les fiches Parcoursup des formations qui t'intéressent.\n\nQuel domaine t'attire le plus (art, design, communication, espace…) ? Et dans quelle ville ou région cherches-tu ?\n\nSources :\n- Légifrance : « Code de l'éducation (extraits : diplômes du travail social, écoles d'art et de design, instituts d'études politiques) - Légifrance », https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006071191 (relevé le 2026-10-27)\n- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)",
+     "erreur": null,
+     "cout_usd": 0.096923,
+     "cout_facture_usd": 0.075795,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2005,
+       "sortie": 29,
+       "non_mesures": 0
+      },
+      "zai-glm-5-3": {
+       "appels": 3,
+       "entree": 23128,
+       "sortie": 14595,
+       "non_mesures": 0
+      },
+      "mistral-embed-2312": {
+       "appels": 2,
+       "entree": 72,
+       "sortie": 0,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 1976,
+      "zai-glm-5-3": 16768,
+      "mistral-embed-2312": 0
+     },
+     "latence_s": 65.42,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2005,
+       "sortie": 29,
+       "cache": 1976,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 8454,
+       "sortie": 2000,
+       "cache": 8384,
+       "drain_s": null
+      },
+      {
+       "modele": "mistral-embed-2312",
+       "type": "embed",
+       "entree": 35,
+       "sortie": 0,
+       "cache": null,
+       "drain_s": null
+      },
+      {
+       "modele": "mistral-embed-2312",
+       "type": "embed",
+       "entree": 37,
+       "sortie": 0,
+       "cache": null,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 9586,
+       "sortie": 2051,
+       "cache": 8384,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 5088,
+       "sortie": 10544,
+       "cache": 0,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "chercher_connaissance",
+       "arguments": {
+        "question": "DN MADE : durée du cursus, mentions, admission sur Parcoursup, profils de bacheliers recrutés",
+        "theme": "T5"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Aucune section du corpus de procédures ne répond à « DN MADE : durée du cursus, mentions, admission sur Parcoursup, profils de bacheliers recrutés » (tous thèmes confondus). Thèmes couverts : T0 Claire et Clairière : fonctionnement, données, sources; T1 calendrier et règles de Parcoursup; T2 MonMaster et droit à la poursuite d'études; T3 admission et examen des candidatures; T4 accès aux études de santé et formations paramédicales; T5 diplômes, cursus et concours; T6 réorientation, passerelles, dispenses; T7 bourses et aides; T8 césure; T9 handicap, apprentissage, mobilité internationale.\nN'affirme rien sur ce point : dis que tu n'as pas cette information vérifiée et renvoie vers la source officielle.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "chercher_connaissance",
+       "arguments": {
+        "question": "écoles supérieures des beaux-arts : admission, concours d'entrée, diplôme national d'art, durée des études",
+        "theme": "T5"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "1 section(s) trouvée(s) pour « écoles supérieures des beaux-arts : admission, concours d'entrée, diplôme national d'art, durée des études ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[legi-code-education-chaines-04]] Légifrance, « Code de l'éducation (extraits : diplômes du travail social, écoles d'art et de design, instituts d'études politiques) - Légifrance », relevé le 2026-10-27, permanent, en vigueur\nLes écoles supérieures d'art (ministère de la Culture) : DNA en premier cycle, DNSEP en second cycle, options art, design, communication\nL'enseignement supérieur d'arts plastiques relevant du ministère chargé de la culture comporte deux cycles : 1° Un premier cycle conduisant au diplôme national d'art ; 2° Un second cycle conduisant au diplôme national supérieur d'expression plastique. Les cursus conduisant au diplôme national d'art et au diplôme national supérieur d'expression plastique proposent aux étudiants les options suivantes : option art, option “ design ” et option communication.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "chercher_formations",
+       "arguments": {
+        "limite": 1,
+        "types": [
+         "dn_made"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"dn_made\"]}\n330 formation(s) trouvée(s), liste tronquée aux 1 premières\n- [psup:21535] DN MADE - Espace - Spécialité : Scénarii de l'architecture et des espaces construits | Lycée Le Corbusier | Illkirch-Graffenstaden : Places : 15 places (session 2025, S1) ; Taux d'accès : 11 % (session 2025, S1)\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup, session 2025\nSur les 330 formations de cette recherche (toutes, pas seulement celles listées) : coût de scolarité annuel de 739 € [psup:44680] à 3500 € [psup:21982] (30 renseignées) ; taux d'accès (session 2025) de 1 % [psup:21735] à 100 % [psup:21988] (321 renseignées). Une fourchette ou un « au mieux » se lit ici, pas sur les fiches listées.",
+       "ids_rendus": [
+        "psup:21535"
+       ]
+      },
+      {
+       "nom": "chercher_formations",
+       "arguments": {
+        "limite": 1,
+        "types": [
+         "dna",
+         "ecole_art"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"dna\", \"ecole_art\"]}\n93 formation(s) trouvée(s), liste tronquée aux 1 premières\n- [psup:12030] Diplôme National d'Art | Ecole supérieure d'art et de design d'Orléans | Orléans : Places : 61 places (session 2025, S1) ; Taux d'accès : 45 % (session 2025, S1)\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup, session 2025\nSur les 93 formations de cette recherche (toutes, pas seulement celles listées) : coût de scolarité annuel de 8500 € [psup:27159] à 10170 € [psup:26202] (17 renseignées) ; taux d'accès (session 2025) de 3 % [psup:26545] à 100 % [psup:26291] (93 renseignées). Une fourchette ou un « au mieux » se lit ici, pas sur les fiches listées.",
+       "ids_rendus": [
+        "psup:12030"
+       ]
+      },
+      {
+       "nom": "chercher_formations",
+       "arguments": {
+        "limite": 1,
+        "types": [
+         "dna"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"dna\"]}\n57 formation(s) trouvée(s), liste tronquée aux 1 premières\n- [psup:12030] Diplôme National d'Art | Ecole supérieure d'art et de design d'Orléans | Orléans : Places : 61 places (session 2025, S1) ; Taux d'accès : 45 % (session 2025, S1)\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup, session 2025\nSur les 57 formations de cette recherche (toutes, pas seulement celles listées) : taux d'accès (session 2025) de 6 % [psup:18090] à 77 % [psup:29147] (57 renseignées). Une fourchette ou un « au mieux » se lit ici, pas sur les fiches listées.",
+       "ids_rendus": [
+        "psup:12030"
+       ]
+      },
+      {
+       "nom": "chercher_formations",
+       "arguments": {
+        "limite": 1,
+        "types": [
+         "ecole_art"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"ecole_art\"]}\n36 formation(s) trouvée(s), liste tronquée aux 1 premières\n- [psup:26163] Formation des écoles supérieure d'art Bac + 5 - Architecte d’intérieur – designer | Ecole Camondo | Paris : Places : 70 places (session 2025, S1) ; Taux d'accès : 29 % (session 2025, S1)\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup, session 2025\nSur les 36 formations de cette recherche (toutes, pas seulement celles listées) : coût de scolarité annuel de 8500 € [psup:27159] à 10170 € [psup:26202] (17 renseignées) ; taux d'accès (session 2025) de 3 % [psup:26545] à 100 % [psup:26291] (36 renseignées). Une fourchette ou un « au mieux » se lit ici, pas sur les fiches listées.",
+       "ids_rendus": [
+        "psup:26163"
+       ]
+      },
+      {
+       "nom": "lire_fiche",
+       "arguments": "{\"detail\": true, \"id\": \"psup:21535\"}",
+       "execute": false,
+       "erreur": "plafond",
+       "texte": null,
+       "ids_rendus": null
+      },
+      {
+       "nom": "lire_fiche",
+       "arguments": "{\"detail\": true, \"id\": \"psup:12030\"}",
+       "execute": false,
+       "erreur": "plafond",
+       "texte": null,
+       "ids_rendus": null
+      }
+     ],
+     "verifications": [
+      {
+       "adosses": [
+        "{'valeur': 1.0, 'unite': 'pct', 'ligne': \"- DN MADE : de 1 % à 100 % selon la formation (321 renseignées) ; environ 1 candidat sur 10 au DN MADE Espace d'Illkirch (15 places).\", 'porteurs': [{'id': 'ens:ae3f45f5', 'cle': 'taux_acces@2025:min', 'source_id': 'parcoursup_2025', 'valeur': 1.0}, {'id': 'psup:21735', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 1.0}], 'ambigu': True}",
+        "{'valeur': 100.0, 'unite': 'pct', 'ligne': \"- DN MADE : de 1 % à 100 % selon la formation (321 renseignées) ; environ 1 candidat sur 10 au DN MADE Espace d'Illkirch (15 places).\", 'porteurs': [{'id': 'ens:ae3f45f5', 'cle': 'taux_acces@2025:max', 'source_id': 'parcoursup_2025', 'valeur': 100.0}, {'id': 'psup:21988', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 100.0}, {'id': 'ens:14727bc4', 'cle': 'taux_acces@2025:max', 'source_id': 'parcoursup_2025', 'valeur': 100.0}, {'id': 'psup:26291', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 100.0}, {'id': 'ens:3d799f20', 'cle': 'taux_acces@2025:max', 'source_id': 'parcoursup_2025', 'valeur': 100.0}, {'id': 'psup:26291', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 100.0}], 'ambigu': True}",
+        "{'valeur': 15.0, 'unite': 'places', 'ligne': \"- DN MADE : de 1 % à 100 % selon la formation (321 renseignées) ; environ 1 candidat sur 10 au DN MADE Espace d'Illkirch (15 places).\", 'porteurs': [{'id': 'psup:21535', 'cle': 'places@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}], 'ambigu': False}",
+        "{'valeur': 6.0, 'unite': 'pct', 'ligne': '- DNA : de 6 % à 77 % (57 renseignées) ; 45 % à Orléans (61 places).', 'porteurs': [{'id': 'ens:e637a1ee', 'cle': 'taux_acces@2025:min', 'source_id': 'parcoursup_2025', 'valeur': 6.0}, {'id': 'psup:18090', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 6.0}], 'ambigu': True}",
+        "{'valeur': 77.0, 'unite': 'pct', 'ligne': '- DNA : de 6 % à 77 % (57 renseignées) ; 45 % à Orléans (61 places).', 'porteurs': [{'id': 'ens:e637a1ee', 'cle': 'taux_acces@2025:max', 'source_id': 'parcoursup_2025', 'valeur': 77.0}, {'id': 'psup:29147', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 77.0}], 'ambigu': True}",
+        "{'valeur': 45.0, 'unite': 'pct', 'ligne': '- DNA : de 6 % à 77 % (57 renseignées) ; 45 % à Orléans (61 places).', 'porteurs': [{'id': 'psup:12030', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 45.0}, {'id': 'psup:12030', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 45.0}], 'ambigu': False}",
+        "{'valeur': 61.0, 'unite': 'places', 'ligne': '- DNA : de 6 % à 77 % (57 renseignées) ; 45 % à Orléans (61 places).', 'porteurs': [{'id': 'psup:12030', 'cle': 'places@2025', 'source_id': 'parcoursup_2025', 'valeur': 61.0}, {'id': 'psup:12030', 'cle': 'places@2025', 'source_id': 'parcoursup_2025', 'valeur': 61.0}], 'ambigu': False}",
+        "{'valeur': 3.0, 'unite': 'pct', 'ligne': \"- Autres écoles d'art : de 3 % à 100 % (36 renseignées).\", 'porteurs': [{'id': 'ens:14727bc4', 'cle': 'taux_acces@2025:min', 'source_id': 'parcoursup_2025', 'valeur': 3.0}, {'id': 'psup:26545', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 3.0}, {'id': 'ens:3d799f20', 'cle': 'taux_acces@2025:min', 'source_id': 'parcoursup_2025', 'valeur': 3.0}, {'id': 'psup:26545', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 3.0}], 'ambigu': True}",
+        "{'valeur': 100.0, 'unite': 'pct', 'ligne': \"- Autres écoles d'art : de 3 % à 100 % (36 renseignées).\", 'porteurs': [{'id': 'ens:ae3f45f5', 'cle': 'taux_acces@2025:max', 'source_id': 'parcoursup_2025', 'valeur': 100.0}, {'id': 'psup:21988', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 100.0}, {'id': 'ens:14727bc4', 'cle': 'taux_acces@2025:max', 'source_id': 'parcoursup_2025', 'valeur': 100.0}, {'id': 'psup:26291', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 100.0}, {'id': 'ens:3d799f20', 'cle': 'taux_acces@2025:max', 'source_id': 'parcoursup_2025', 'valeur': 100.0}, {'id': 'psup:26291', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 100.0}], 'ambigu': True}",
+        "{'valeur': 739.0, 'unite': 'eur', 'ligne': '- DN MADE : de 739 € à 3 500 € parmi les 30 formations qui renseignent un coût.', 'porteurs': [{'id': 'ens:ae3f45f5', 'cle': 'cout.scolarite_annuel_eur:min', 'source_id': 'onisep_ideo_actions_es', 'valeur': 739.0}, {'id': 'psup:44680', 'cle': 'cout.scolarite_annuel_eur', 'source_id': 'onisep_ideo_actions_es', 'valeur': 739.0}], 'ambigu': True}",
+        "{'valeur': 3500.0, 'unite': 'eur', 'ligne': '- DN MADE : de 739 € à 3 500 € parmi les 30 formations qui renseignent un coût.', 'porteurs': [{'id': 'ens:ae3f45f5', 'cle': 'cout.scolarite_annuel_eur:max', 'source_id': 'onisep_ideo_actions_es', 'valeur': 3500.0}, {'id': 'psup:21982', 'cle': 'cout.scolarite_annuel_eur', 'source_id': 'onisep_ideo_actions_es', 'valeur': 3500.0}], 'ambigu': True}",
+        "{'valeur': 8500.0, 'unite': 'eur', 'ligne': \"- Autres écoles d'art : de 8 500 € à 10 170 € parmi les 17 qui renseignent un coût.\", 'porteurs': [{'id': 'ens:14727bc4', 'cle': 'cout.scolarite_annuel_eur:min', 'source_id': 'onisep_ideo_actions_es', 'valeur': 8500.0}, {'id': 'psup:27159', 'cle': 'cout.scolarite_annuel_eur', 'source_id': 'onisep_ideo_actions_es', 'valeur': 8500.0}, {'id': 'ens:3d799f20', 'cle': 'cout.scolarite_annuel_eur:min', 'source_id': 'onisep_ideo_actions_es', 'valeur': 8500.0}, {'id': 'psup:27159', 'cle': 'cout.scolarite_annuel_eur', 'source_id': 'onisep_ideo_actions_es', 'valeur': 8500.0}], 'ambigu': True}",
+        "{'valeur': 10170.0, 'unite': 'eur', 'ligne': \"- Autres écoles d'art : de 8 500 € à 10 170 € parmi les 17 qui renseignent un coût.\", 'porteurs': [{'id': 'ens:14727bc4', 'cle': 'cout.scolarite_annuel_eur:max', 'source_id': 'onisep_ideo_actions_es', 'valeur': 10170.0}, {'id': 'psup:26202', 'cle': 'cout.scolarite_annuel_eur', 'source_id': 'onisep_ideo_actions_es', 'valeur': 10170.0}, {'id': 'ens:3d799f20', 'cle': 'cout.scolarite_annuel_eur:max', 'source_id': 'onisep_ideo_actions_es', 'valeur': 10170.0}, {'id': 'psup:26202', 'cle': 'cout.scolarite_annuel_eur', 'source_id': 'onisep_ideo_actions_es', 'valeur': 10170.0}], 'ambigu': True}",
+        "{'valeur': 10.0, 'unite': 'frac~:0', 'ligne': \"- DN MADE : de 1 % à 100 % selon la formation (321 renseignées) ; environ 1 candidat sur 10 au DN MADE Espace d'Illkirch (15 places).\", 'porteurs': [{'id': 'psup:21535', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 11.0}], 'ambigu': False}"
+       ]
+      }
+     ],
+     "brouillons": [
+      "Ce n'est pas le même cadre d'études : le DN MADE (diplôme national des métiers d'art et du design) se prépare notamment en lycée, tandis que les écoles des beaux-arts sont des écoles supérieures d'art dédiées, avec un premier cycle qui mène au diplôme national d'art (DNA) et un second au DNSEP [[legi-code-education-chaines-04]].\n\n**Les deux voies sur Parcoursup (session 2025)**\n- DN MADE : 330 formations dans mes sources, par exemple le DN MADE Espace du lycée Le Corbusier à Illkirch-Graffenstaden [[psup:21535]].\n- Écoles supérieures d'art : 57 formations DNA, par exemple celle de l'école supérieure d'art et de design d'Orléans [[psup:12030]].\n- 36 autres formations d'écoles d'art, comme le cursus bac+5 « architecte d'intérieur – designer » de l'école Camondo à Paris [[psup:26163]].\n\n**Part des candidats qui ont reçu une proposition (session 2025)**\n- DN MADE : de 1 % à 100 % selon la formation (321 renseignées) ; environ 1 candidat sur 10 au DN MADE Espace d'Illkirch (15 places).\n- DNA : de 6 % à 77 % (57 renseignées) ; 45 % à Orléans (61 places).\n- Autres écoles d'art : de 3 % à 100 % (36 renseignées).\n- Ça ne dit pas tes chances : tout dépend de ton dossier et de la formation visée.\n\n**Coût de scolarité annuel (session 2025)**\n- DN MADE : de 739 € à 3 500 € parmi les 30 formations qui renseignent un coût.\n- Autres écoles d'art : de 8 500 € à 10 170 € parmi les 17 qui renseignent un coût.\n- Je n'ai pas le coût des formations DNA : regarde leur fiche Parcoursup.\n\n**Pour choisir**\n- Commence par le domaine : les écoles d'art s'organisent autour des options art, design et communication [[legi-code-education-chaines-04]], le DN MADE autour de spécialités, par exemple « Scénarii de l'architecture et des espaces construits » [[psup:21535]].\n- Je n'ai pas ici la durée de chaque cursus ni le détail école par école : ouvre les fiches Parcoursup des formations qui t'intéressent.\n\nQuel domaine t'attire le plus (art, design, communication, espace…) ? Et dans quelle ville ou région cherches-tu ?"
+     ],
+     "phrases_retirees": [],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": false,
+     "c4_seul": false,
+     "metiers_nommes": [
+      "architecte",
+      "designer/euse industriel/le"
+     ],
+     "suites_nommees": [],
+     "plafond_atteint": true,
+     "latence_s_pipeline": {
+      "filtre": 0.38,
+      "cerveau_et_verification": 64.84,
+      "total": 65.42
+     },
+     "appels_modele": [
+      {
+       "secondes": 6.11,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 7455
+      },
+      {
+       "secondes": 7.56,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 7697
+      },
+      {
+       "secondes": 50.29,
+       "outils_permis": false,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 2019,
+       "raisonnement": 36622
+      }
+     ],
+     "etapes": [
+      "je cherche dans les procédures officielles : les diplômes et concours",
+      "je cherche encore dans les procédures officielles : les diplômes et concours",
+      "je cherche les formations DN MADE",
+      "je cherche les formations diplômes nationaux d'art (DNA), écoles supérieures d'art",
+      "je cherche les formations diplômes nationaux d'art (DNA)",
+      "je cherche les formations écoles supérieures d'art"
+     ],
+     "date_du_jour": "2026-10-13",
+     "reponse_brute": "Ce n'est pas le même cadre d'études : le DN MADE (diplôme national des métiers d'art et du design) se prépare notamment en lycée, tandis que les écoles des beaux-arts sont des écoles supérieures d'art dédiées, avec un premier cycle qui mène au diplôme national d'art (DNA) et un second au DNSEP [[legi-code-education-chaines-04]].\n\n**Les deux voies sur Parcoursup (session 2025)**\n- DN MADE : 330 formations dans mes sources, par exemple le DN MADE Espace du lycée Le Corbusier à Illkirch-Graffenstaden [[psup:21535]].\n- Écoles supérieures d'art : 57 formations DNA, par exemple celle de l'école supérieure d'art et de design d'Orléans [[psup:12030]].\n- 36 autres formations d'écoles d'art, comme le cursus bac+5 « architecte d'intérieur – designer » de l'école Camondo à Paris [[psup:26163]].\n\n**Part des candidats qui ont reçu une proposition (session 2025)**\n- DN MADE : de 1 % à 100 % selon la formation (321 renseignées) ; environ 1 candidat sur 10 au DN MADE Espace d'Illkirch (15 places).\n- DNA : de 6 % à 77 % (57 renseignées) ; 45 % à Orléans (61 places).\n- Autres écoles d'art : de 3 % à 100 % (36 renseignées).\n- Ça ne dit pas tes chances : tout dépend de ton dossier et de la formation visée.\n\n**Coût de scolarité annuel (session 2025)**\n- DN MADE : de 739 € à 3 500 € parmi les 30 formations qui renseignent un coût.\n- Autres écoles d'art : de 8 500 € à 10 170 € parmi les 17 qui renseignent un coût.\n- Je n'ai pas le coût des formations DNA : regarde leur fiche Parcoursup.\n\n**Pour choisir**\n- Commence par le domaine : les écoles d'art s'organisent autour des options art, design et communication [[legi-code-education-chaines-04]], le DN MADE autour de spécialités, par exemple « Scénarii de l'architecture et des espaces construits » [[psup:21535]].\n- Je n'ai pas ici la durée de chaque cursus ni le détail école par école : ouvre les fiches Parcoursup des formations qui t'intéressent.\n\nQuel domaine t'attire le plus (art, design, communication, espace…) ? Et dans quelle ville ou région cherches-tu ?",
+     "reponse_rendue": "Ce n'est pas le même cadre d'études : le DN MADE (diplôme national des métiers d'art et du design) se prépare notamment en lycée, tandis que les écoles des beaux-arts sont des écoles supérieures d'art dédiées, avec un premier cycle qui mène au diplôme national d'art (DNA) et un second au DNSEP (Légifrance).\n\n**Les deux voies sur Parcoursup (session 2025)**\n- DN MADE : 330 formations dans mes sources, par exemple le DN MADE Espace du lycée Le Corbusier à Illkirch-Graffenstaden.\n- Écoles supérieures d'art : 57 formations DNA, par exemple celle de l'école supérieure d'art et de design d'Orléans.\n- 36 autres formations d'écoles d'art, comme le cursus bac+5 « architecte d'intérieur – designer » de l'école Camondo à Paris.\n\n**Part des candidats qui ont reçu une proposition (session 2025)**\n- DN MADE : de 1 % à 100 % selon la formation (321 renseignées) ; environ 1 candidat sur 10 au DN MADE Espace d'Illkirch (15 places).\n- DNA : de 6 % à 77 % (57 renseignées) ; 45 % à Orléans (61 places).\n- Autres écoles d'art : de 3 % à 100 % (36 renseignées).\n- Ça ne dit pas tes chances : tout dépend de ton dossier et de la formation visée.\n\n**Coût de scolarité annuel (session 2025)**\n- DN MADE : de 739 € à 3 500 € parmi les 30 formations qui renseignent un coût.\n- Autres écoles d'art : de 8 500 € à 10 170 € parmi les 17 qui renseignent un coût.\n- Je n'ai pas le coût des formations DNA : regarde leur fiche Parcoursup.\n\n**Pour choisir**\n- Commence par le domaine : les écoles d'art s'organisent autour des options art, design et communication (Légifrance), le DN MADE autour de spécialités, par exemple « Scénarii de l'architecture et des espaces construits ».\n- Je n'ai pas ici la durée de chaque cursus ni le détail école par école : ouvre les fiches Parcoursup des formations qui t'intéressent.\n\nQuel domaine t'attire le plus (art, design, communication, espace…) ? Et dans quelle ville ou région cherches-tu ?\n\nSources :\n- Légifrance : « Code de l'éducation (extraits : diplômes du travail social, écoles d'art et de design, instituts d'études politiques) - Légifrance », https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006071191 (relevé le 2026-10-27)\n- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)",
+     "sources_front": [
+      {
+       "source": "parcoursup_2025",
+       "id": "ens:ae3f45f5",
+       "nom": "ens:ae3f45f5",
+       "sources_ids": [
+        "parcoursup_2025",
+        "onisep_ideo_actions_es"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:21735",
+       "nom": "psup:21735",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:21988",
+       "nom": "psup:21988",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "ens:14727bc4",
+       "nom": "ens:14727bc4",
+       "sources_ids": [
+        "parcoursup_2025",
+        "onisep_ideo_actions_es"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:26291",
+       "nom": "psup:26291",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "ens:3d799f20",
+       "nom": "ens:3d799f20",
+       "sources_ids": [
+        "parcoursup_2025",
+        "onisep_ideo_actions_es"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:21535",
+       "nom": "psup:21535",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "ens:e637a1ee",
+       "nom": "ens:e637a1ee",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:18090",
+       "nom": "psup:18090",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:29147",
+       "nom": "psup:29147",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:12030",
+       "nom": "psup:12030",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:26545",
+       "nom": "psup:26545",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "onisep_ideo_actions_es",
+       "id": "psup:44680",
+       "nom": "psup:44680",
+       "sources_ids": [
+        "onisep_ideo_actions_es"
+       ]
+      },
+      {
+       "source": "onisep_ideo_actions_es",
+       "id": "psup:21982",
+       "nom": "psup:21982",
+       "sources_ids": [
+        "onisep_ideo_actions_es"
+       ]
+      },
+      {
+       "source": "onisep_ideo_actions_es",
+       "id": "psup:27159",
+       "nom": "psup:27159",
+       "sources_ids": [
+        "onisep_ideo_actions_es"
+       ]
+      },
+      {
+       "source": "onisep_ideo_actions_es",
+       "id": "psup:26202",
+       "nom": "psup:26202",
+       "sources_ids": [
+        "onisep_ideo_actions_es"
+       ]
+      },
+      {
+       "source": "procedure",
+       "id": "legi-code-education-chaines",
+       "nom": "Légifrance",
+       "titre": "Code de l'éducation (extraits : diplômes du travail social, écoles d'art et de design, instituts d'études politiques) - Légifrance",
+       "provenance": "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006071191"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026), licence ODbL",
+       "provenance": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip"
+      }
+     ],
+     "sources_metiers": [
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip",
+       "nom": "Onisep",
+       "titre": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026), licence ODbL"
+      }
+     ],
+     "f06_declenche": [],
+     "citations": [
+      "legi-code-education-chaines-04",
+      "legi-code-education-chaines-04"
+     ],
+     "verification_finale": {},
+     "source_onisep_ajoutee": true
+    }
+   ]
+  },
+  {
+   "id": "S5",
+   "conversation_id": "metiers-v06-v2s-p1-s5-e3a597620054",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Comment on rentre à Sciences Po ?",
+     "reponse": "On entre à Sciences Po via Parcoursup, sur dossier — et c'est l'un des cursus les plus sélectifs de la plateforme : à Paris, 5 % des candidats ont reçu une proposition en 2025.\n\n**Sciences Po Paris (bachelor du Collège universitaire)**\n- 270 places en 2025 ; taux d'accès 5 % (part des candidats ayant reçu une proposition), stable depuis 3 ans ; 6 088 candidats en phase principale en 2024.\n- Parmi les admis néo-bacheliers : 56 % mention très bien (dont 33 % avec félicitations), 10 % mention bien — et parmi les candidats de terminale en position de recevoir une proposition, 100 % étaient en bac général.\n- Frais de scolarité 2026 : de 0 à 44 700 € pour les trois ans du bachelor, calculés en fonction du revenu des parents si la résidence fiscale se situe dans l'Espace économique européen.\n- Sciences Po Paris fixe lui-même ses conditions d'admission (Légifrance) ; il recrute aussi sur ses campus régionaux via Parcoursup (Reims, Nancy, Poitiers, Le Havre, Dijon, Menton), avec des taux d'accès de 3 à 14 %.\n\n**Ce que contient le dossier**\nParcoursup transmet aux formations tes bulletins de première et de terminale, tes notes du bac, la rubrique « Activités et centres d'intérêt », la fiche Avenir remplie par ton lycée, et le cas échéant une lettre de motivation et des pièces complémentaires demandées par la formation (Parcoursup). Les formations sélectives classent les candidatures selon des critères affichés, et certaines organisent en plus des épreuves écrites ou orales (Parcoursup).\n\n**Les autres Sciences Po (IEP régionaux)**\nChaque IEP recrute après vérification des aptitudes et des connaissances, selon son propre règlement (Légifrance). Taux d'accès 2025 : Grenoble 21 %, Bordeaux 15 %, Rennes 15 %, Saint-Germain-en-Laye 15 %, Toulouse 15 %, Strasbourg 13 %, Aix 10 %, Lyon 8 %, Lille 5 %.\n\nJe n'ai pas le détail des modalités propres à Sciences Po Paris (pièces demandées, éventuelles épreuves) : elles sont sur sa fiche Parcoursup et sur son site.\n\nTu vises Paris ou un IEP plus proche de chez toi ? Dis-moi ta région et je te donne les chiffres des formations autour de toi.\n\nSources :\n- Légifrance : « Code de l'éducation (extraits : diplômes du travail social, écoles d'art et de design, instituts d'études politiques) - Légifrance », https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006071191 (relevé le 2026-10-27)\n- Parcoursup : « Comment les formations examinent les candidatures ? | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357 (relevé le 2026-09-27)",
+     "erreur": null,
+     "cout_usd": 0.123893,
+     "cout_facture_usd": 0.062365,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2001,
+       "sortie": 29,
+       "non_mesures": 0
+      },
+      "zai-glm-5-3": {
+       "appels": 5,
+       "entree": 66817,
+       "sortie": 6824,
+       "non_mesures": 0
+      },
+      "mistral-embed-2312": {
+       "appels": 2,
+       "entree": 60,
+       "sortie": 0,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 1976,
+      "zai-glm-5-3": 48832,
+      "mistral-embed-2312": 0
+     },
+     "latence_s": 29.45,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2001,
+       "sortie": 29,
+       "cache": 1976,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 8451,
+       "sortie": 900,
+       "cache": 0,
+       "drain_s": null
+      },
+      {
+       "modele": "mistral-embed-2312",
+       "type": "embed",
+       "entree": 31,
+       "sortie": 0,
+       "cache": null,
+       "drain_s": null
+      },
+      {
+       "modele": "mistral-embed-2312",
+       "type": "embed",
+       "entree": 29,
+       "sortie": 0,
+       "cache": null,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 9906,
+       "sortie": 225,
+       "cache": 8384,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 14050,
+       "sortie": 901,
+       "cache": 9792,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 16829,
+       "sortie": 2566,
+       "cache": 13952,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 17581,
+       "sortie": 2232,
+       "cache": 16704,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "chercher_connaissance",
+       "arguments": {
+        "question": "Comment candidater à Sciences Po Paris après le bac : procédure d'admission, dossier, épreuves ?",
+        "theme": "T3"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "4 section(s) trouvée(s) pour « Comment candidater à Sciences Po Paris après le bac : procédure d'admission, dossier, épreuves ? ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[legi-code-education-chaines-09]] Légifrance, « Code de l'éducation (extraits : diplômes du travail social, écoles d'art et de design, instituts d'études politiques) - Légifrance », relevé le 2026-10-27, permanent, en vigueur\nSciences Po Paris fixe lui-même ses conditions d'admission\nLe conseil de direction de l'Institut d'études politiques de Paris détermine, par dérogation aux dispositions du VI de l'article L. 612-3 , les conditions et modalités d'admission aux formations propres à l'institut\n\n[[psup-examen-candidatures-02]] Parcoursup, « Comment les formations examinent les candidatures ? | Parcoursup », relevé le 2026-09-27, permanent, en vigueur\nLes éléments transmis aux formations supérieures\nParcoursup, c’est simple : vous n’avez qu’un dossier à constituer et l’essentiel des informations est récupéré automatiquement auprès de votre lycée.\n\nParcoursup se charge de faire le lien avec les formations auxquelles vous candidatez. À ce titre, la plateforme transmet aux formations les éléments nécessaires à l'examen de vos candidatures.\n\nChaque formation disposera des éléments suivants pour analyser votre dossier :\n\nLes bulletins scolaires et les notes du baccalauréat\nAnnée de Première :\nLes bulletins scolaires\nLes notes obtenues pour le baccalauréat, notamment les épreuves anticipées de français et celles obtenues au titre du contrôle continu (pour les lycéens généraux et technologiques)\nAnnée de Terminale\nLes bulletins scolaires des 1er et 2ème trimestres (ou 1er semestre)\nL’attestation nationale de certification des compétences numériques (Pix), si vous l’avez passée en classe de terminale.\nLa rubrique « Activités et centres d’intérêt », une rubrique facultative pour mettre en valeur vos compétences, vos expériences et engagements.\nLa fiche Avenir renseignée par le lycée pour chaque vœu formulé\nLes pièces complémentaires demandées par certaines formations\nLa lettre de motivation, quand elle est demandée par la formation.\n\n[[psup-examen-candidatures-04]] Parcoursup, « Comment les formations examinent les candidatures ? | Parcoursup », relevé le 2026-09-27, permanent, en vigueur\nComment se déroule l’analyse des candidatures ?\nPour les autres formations, dites sélectives : la commission d’examen des vœux ou jury examine et classe les candidatures à partir des critères préalablement définis et affichés aux candidats. Certaines formations organisent, en plus de l'examen du dossier ou en remplacement, des épreuves écrites et/ou orales de sélection, dont les modalités ont été indiqués aux candidats via la fiche formation. Des candidatures peuvent être refusées et ne sont pas classées, l’information étant portée à la connaissance des candidats concernés via Parcoursup lors de l’ouverture de la phase d’admission. Les candidatures classées sont validées par le chef d’établissement et transmises à Parcoursup. Après que les priorités légales aient été prises en compte (taux de lycéens boursiers, priorités prévues en BTS et BUT, respectivement pour les bacheliers professionnels et technologiques), les places sont ensuite proposées, au moment de la phase d‘admission,  via Parcoursup en suivant l’ordre d’appel des candidats.\n\n[[psup-qui-est-concerne-01]] Parcoursup, « Qui est concerné par Parcoursup ? | Parcoursup », relevé le 2026-09-27, permanent, en vigueur\nLes lycéens et les étudiants en réorientation\nLes lycéens préparant leur baccalauréat ou les étudiants, déjà titulaires du baccalauréat qui souhaitent s’inscrire en première année de l’enseignement supérieur en France doivent constituer un dossier et candidater via Parcoursup.\n\nNe sont pas concernés :\n\nles étudiants qui redoublent leur première année : ils doivent directement se réinscrire dans leur établissement ;\nles candidats internationaux hors Union Européenne, soumis à une demande d’admission préalable (DAP) pour l’accès aux formations universitaires, ou qui ne sont ni lycéens ni étudiants ;\nles candidats qui ne souhaitent candidater qu’à des formations d’enseignement supérieur situées à l’étranger: ils doivent s’adresser directement aux formations qui les intéressent ;\nles étudiants qui souhaitent reprendre la formation dans laquelle ils étaient inscrits au terme de leur période de césure: ils ont un droit de réintégration ou de réinscription à l’issue de leur césure.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "chercher_connaissance",
+       "arguments": {
+        "question": "Les instituts d'études politiques (IEP) régionaux recrutent-ils sur Parcoursup ?",
+        "theme": "T1"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "1 section(s) trouvée(s) pour « Les instituts d'études politiques (IEP) régionaux recrutent-ils sur Parcoursup ? ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[legi-code-education-chaines-08]] Légifrance, « Code de l'éducation (extraits : diplômes du travail social, écoles d'art et de design, instituts d'études politiques) - Légifrance », relevé le 2026-10-27, permanent, en vigueur\nChaque IEP recrute après vérification des aptitudes et des connaissances, selon son règlement\nLe recrutement des étudiants des instituts d'études politiques s'effectue après vérification des aptitudes et des connaissances selon des modalités fixées par le conseil d'administration dans le règlement pédagogique de chaque institut.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "chercher_formations",
+       "arguments": {
+        "limite": 50,
+        "types": [
+         "iep"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"iep\"]}\n46 formation(s) trouvée(s)\n- [psup:17181] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master | Sciences Po Grenoble - Institut d'études politiques | Saint-Martin-d'Hères : Places : 200 places (session 2025, S1) ; Taux d'accès : 21 % (session 2025, S1)\n- [psup:25777] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Bachelor du Collège universitaire de Sciences Po | Institut d'études politiques de Paris - Sciences Po | Paris : Places : 270 places (session 2025, S1) ; Taux d'accès : 5 % (session 2025, S1)\n- [psup:25824] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Cursus général | Sciences Po Aix – Institut d'études politiques | Aix-en-Provence : Places : 150 places (session 2025, S1) ; Taux d'accès : 10 % (session 2025, S1)\n- [psup:25825] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Cursus général | Sciences Po Lille – Institut d'études politiques | Lille : Places : 195 places (session 2025, S1) ; Taux d'accès : 5 % (session 2025, S1)\n- [psup:25826] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Cursus général | Sciences Po Lyon - Institut d'Etudes Politiques - campus de Lyon | Lyon : Places : 185 places (session 2025, S1) ; Taux d'accès : 8 % (session 2025, S1)\n- [psup:25827] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Cursus général | Sciences Po Rennes – Institut d'études politiques | Rennes : Places : 150 places (session 2025, S1) ; Taux d'accès : 15 % (session 2025, S1)\n- [psup:25828] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Cursus général | Sciences Po Saint-Germain-en-Laye – Institut d'études politiques | Saint-Germain-en-Laye : Places : 100 places (session 2025, S1) ; Taux d'accès : 15 % (session 2025, S1)\n- [psup:25829] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Cursus général | Sciences Po Toulouse – Institut d'études politiques | Toulouse : Places : 160 places (session 2025, S1) ; Taux d'accès : 15 % (session 2025, S1)\n- [psup:25830] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Cursus général | Sciences Po Strasbourg – Institut d'études politiques | Strasbourg : Places : 185 places (session 2025, S1) ; Taux d'accès : 13 % (session 2025, S1)\n- [psup:25831] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Double diplôme Franco-Allemand | Sciences Po Aix – Institut d'études politiques | Aix-en-Provence : Places : 15 places (session 2025, S1) ; Taux d'accès : 45 % (session 2025, S1)\n- [psup:25832] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Double diplôme Franco-Allemand | Sciences Po Lille – Institut d'études politiques | Lille : Places : 18 places (session 2025, S1) ; Taux d'accès : 30 % (session 2025, S1)\n- [psup:25833] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Double diplôme Franco-Italien | Sciences Po Lille – Institut d'études politiques | Lille : Places : 8 places (session 2025, S1) ; Taux d'accès : 14 % (session 2025, S1)\n- [psup:25835] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Double diplôme Franco-Espagnol | Sciences Po Lille – Institut d'études politiques | Lille : Places : 12 places (session 2025, S1) ; Taux d'accès : 13 % (session 2025, S1)\n- [psup:25836] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Double diplôme Franco-Espagnol | Sciences Po Toulouse – Institut d'études politiques | Toulouse : Places : 15 places (session 2025, S1) ; Taux d'accès : 10 % (session 2025, S1)\n- [psup:25837] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Cursus général | Sciences Po Bordeaux - Institut d'études politiques | Pessac : Places : 275 places (session 2025, S1) ; Taux d'accès : 15 % (session 2025, S1)\n- [psup:25930] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Filière intégrée France-Allemagne (FIFA) | Sciences Po Bordeaux - Institut d'études politiques | Pessac : Places : 12 places (session 2025, S1) ; Taux d'accès : 19 % (session 2025, S1)\n- [psup:25931] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Bordeaux english programme France-Italie (BEPLUISS) | Sciences Po Bordeaux - Institut d'études politiques | Pessac : Places : 7 places (session 2025, S1) ; Taux d'accès : 18 % (session 2025, S1)\n- [psup:25932] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Filière intégrée France-Espagne (FIFE) | Sciences Po Bordeaux - Institut d'études politiques | Pessac : Places : 12 places (session 2025, S1) ; Taux d'accès : 9 % (session 2025, S1)\n- [psup:25933] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Filière intégrée France-Portugal (FIFPO) | Sciences Po Bordeaux - Institut d'études politiques | Pessac : Places : 12 places (session 2025, S1) ; Taux d'accès : 33 % (session 2025, S1)\n- [psup:25934] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Filière intégrée France-Caraïbe (FIFCA) | Sciences Po Bordeaux - Institut d'études politiques | Pessac : Places : 10 places (session 2025, S1) ; Taux d'accès : 21 % (session 2025, S1)\n- [psup:25935] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Bordeaux english programme France-Hong-Kong (BEPHK) | Sciences Po Bordeaux - Institut d'études politiques | Pessac : Places : 5 places (session 2025, S1) ; Taux d'accès : 21 % (session 2025, S1)\n- [psup:31099] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Cursus général | Sciences Po Lyon - Institut d'Etudes Politiques - campus de Saint-Etienne | Saint-Étienne : Places : 38 places (session 2025, S1) ; Taux d'accès : 14 % (session 2025, S1)\n- [psup:31210] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Bachelor du Collège universitaire de Sciences Po | Sciences Po - campus de Dijon - Institut d'études politiques | Dijon : Places : 65 places (session 2025, S1) ; Taux d'accès : 4 % (session 2025, S1)\n- [psup:31212] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Bachelor du Collège universitaire de Sciences Po | Sciences Po - campus du Havre - Institut d'études politiques | Le Havre : Places : 56 places (session 2025, S1) ; Taux d'accès : 5 % (session 2025, S1)\n- [psup:31214] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Bachelor du Collège universitaire de Sciences Po | Sciences Po - campus de Nancy - Institut d'études politiques | Nancy : Places : 101 places (session 2025, S1) ; Taux d'accès : 14 % (session 2025, S1)\n- [psup:31216] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Bachelor du Collège universitaire de Sciences Po | Sciences Po - campus de Reims - Institut d'études politiques | Reims : Places : 205 places (session 2025, S1) ; Taux d'accès : 10 % (session 2025, S1)\n- [psup:31973] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Bachelor du Collège universitaire de Sciences Po | Sciences Po - campus de Menton - Institut d'études politiques | Menton : Places : 7 places (session 2025, S1) ; Taux d'accès : 2 % (session 2025, S1)\n- [psup:31974] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Bachelor du Collège universitaire de Sciences Po | Sciences Po - campus de Menton - Institut d'études politiques | Menton : Places : 64 places (session 2025, S1) ; Taux d'accès : 3 % (session 2025, S1)\n- [psup:31975] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Bachelor du Collège universitaire de Sciences Po | Sciences Po - campus de Poitiers - Institut d'études politiques | Poitiers : Places : 113 places (session 2025, S1) ; Taux d'accès : 10 % (session 2025, S1)\n- [psup:32212] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Bachelor du Collège universitaire de Sciences Po | Sciences Po - campus de Reims - Institut d'études politiques | Reims : Places : 114 places (session 2025, S1) ; Taux d'accès : 11 % (session 2025, S1)\n- [psup:32569] Double diplôme Sciences Po (Programme européen franco-allemand) | Sciences Po - campus de Nancy - Institut d'études politiques | Nancy : Places : 20 places (session 2025, S1) ; Taux d'accès : 11 % (session 2025, S1)\n- [psup:32570] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Double diplôme Sciences Po (Europe-Asia programme) | Sciences Po - campus du Havre - Institut d'études politiques | Le Havre : Places : 6 places (session 2025, S1) ; Taux d'accès : 9 % (session 2025, S1)\n- [psup:32574] Double diplôme Sciences Po - Hong Kong University | Sciences Po - campus du Havre - Institut d'études politiques | Le Havre : Places : 11 places (session 2025, S1) ; Taux d'accès : 11 % (session 2025, S1)\n- [psup:35694] Double diplôme  Sciences Po Lyon (Grade Master) - Licence  (Université Jean Monnet) | Sciences Po Lyon - Institut d'Etudes Politiques - campus de Saint-Etienne | Saint-Étienne : Places : 6 places (session 2025, S1) ; Taux d'accès : 5 % (session 2025, S1)\n- [psup:35695] Double diplôme  Sciences Po Lyon (Grade Master) - Licence  (Université Jean Monnet) | Sciences Po Lyon - Institut d'Etudes Politiques - campus de Saint-Etienne | Saint-Étienne : Places : 6 places (session 2025, S1) ; Taux d'accès : 13 % (session 2025, S1)\n- [psup:44151] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Double diplôme Sciences Po-LUISS | Institut d'études politiques de Paris - Sciences Po | Paris : Places : 1 places (session 2025, S1) ; Taux d'accès : 1 % (session 2025, S1)\n- [psup:44297] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Double diplôme Sciences Po-LUISS | Sciences Po - campus de Dijon - Institut d'études politiques | Dijon : Places : 3 places (session 2025, S1) ; Taux d'accès : 6 % (session 2025, S1)\n- [psup:44298] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Double diplôme Sciences Po-LUISS | Sciences Po - campus du Havre - Institut d'études politiques | Le Havre : Places : 1 places (session 2025, S1) ; Taux d'accès : 4 % (session 2025, S1)\n- [psup:44299] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Double diplôme Sciences Po-LUISS | Sciences Po - campus de Menton - Institut d'études politiques | Menton : Places : 1 places (session 2025, S1) ; Taux d'accès : 3 % (session 2025, S1)\n- [psup:44300] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Double diplôme Sciences Po-LUISS | Sciences Po - campus de Nancy - Institut d'études politiques | Nancy : Places : 1 places (session 2025, S1) ; Taux d'accès : 3 % (session 2025, S1)\n- [psup:44301] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Double diplôme Sciences Po-LUISS | Sciences Po - campus de Poitiers - Institut d'études politiques | Poitiers : Places : 3 places (session 2025, S1) ; Taux d'accès : 9 % (session 2025, S1)\n- [psup:44302] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Double diplôme Sciences Po-LUISS | Sciences Po - campus de Reims - Institut d'études politiques | Reims : Places : 0 places (session 2025, S1) ; Taux d'accès : 0 % (session 2025, S1)\n- [psup:44329] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Double diplôme Sciences Po-LUISS | Sciences Po - campus de Menton - Institut d'études politiques | Menton : Places : 3 places (session 2025, S1) ; Taux d'accès : 4 % (session 2025, S1)\n- [psup:44331] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Double diplôme Sciences Po-LUISS | Sciences Po - campus de Reims - Institut d'études politiques | Reims : Places : 3 places (session 2025, S1) ; Taux d'accès : 6 % (session 2025, S1)\n- [psup:47562] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Bachelor du Collège universitaire de Sciences Po | Sciences Po - campus de Reims - Institut d'études politiques | Reims : Places : 9 places (session 2025, S1) ; Taux d'accès : 5 % (session 2025, S1)\n- [psup:48346] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Double diplôme Sciences Po-LUISS | Sciences Po - campus de Reims - Institut d'études politiques | Reims : Places : 0 places (session 2025, S1) ; Taux d'accès : 0 % (session 2025, S1)\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup, session 2025\nSur les 46 formations de cette recherche (toutes, pas seulement celles listées) : taux d'accès (session 2025) de 0 % [psup:44302] à 45 % [psup:25831] (46 renseignées). Une fourchette ou un « au mieux » se lit ici, pas sur les fiches listées.",
+       "ids_rendus": [
+        "psup:17181",
+        "psup:25777",
+        "psup:25824",
+        "psup:25825",
+        "psup:25826",
+        "psup:25827",
+        "psup:25828",
+        "psup:25829",
+        "psup:25830",
+        "psup:25831",
+        "psup:25832",
+        "psup:25833",
+        "psup:25835",
+        "psup:25836",
+        "psup:25837",
+        "psup:25930",
+        "psup:25931",
+        "psup:25932",
+        "psup:25933",
+        "psup:25934",
+        "psup:25935",
+        "psup:31099",
+        "psup:31210",
+        "psup:31212",
+        "psup:31214",
+        "psup:31216",
+        "psup:31973",
+        "psup:31974",
+        "psup:31975",
+        "psup:32212",
+        "psup:32569",
+        "psup:32570",
+        "psup:32574",
+        "psup:35694",
+        "psup:35695",
+        "psup:44151",
+        "psup:44297",
+        "psup:44298",
+        "psup:44299",
+        "psup:44300",
+        "psup:44301",
+        "psup:44302",
+        "psup:44329",
+        "psup:44331",
+        "psup:47562",
+        "psup:48346"
+       ]
+      },
+      {
+       "nom": "lire_fiche",
+       "arguments": {
+        "detail": true,
+        "id": "psup:25777"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "[fiche psup:25777] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Bachelor du Collège universitaire de Sciences Po | Institut d'études politiques de Paris - Sciences Po | Paris (Paris) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25777&typeBac=0&originePc=0\n- Diplôme : bachelor de Sciences-Po (formation d'école spécialisée ; Diplôme conférant le grade de licence ; niveau de sortie : bac + 3 ; durée : 3 ans ; Onisep, Idéo-Actions)\n- Existe en alternance : non (session 2025, S1). Définition : Pour une formation Parcoursup : la même formation existe aussi en apprentissage (liste dans le détail). Ne dit pas : Qu'un employeur est garanti\n- Candidats classés par la formation : non disponible (session 2025, page publique non relevée). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites\n- Candidats ayant choisi d'intégrer la formation : non disponible (session 2025, page publique non relevée). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)\n- Candidats ayant postulé : non disponible (session 2025, page publique non relevée). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire\n- Candidats ayant pu recevoir une proposition d'admission : non disponible (session 2025, page publique non relevée). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis\n- Frais de scolarité, haut de fourchette : 44700 euros (2026, S3). Définition : Frais de scolarité, haut de fourchette (détail du coût, présent seulement quand la source le publie)\n- Frais de scolarité, bas de fourchette : 0 euros (2026, S3). Définition : Frais de scolarité, bas de fourchette (détail du coût, présent seulement quand la source le publie)\n- Texte publié par la source : de 0 euros jusqu'à 44700 euros en 2026 (de 0 à 14900 euros par an pour le bachelor. Si la résidence fiscale se situe dans un pays de l'Espace économique européen, les droits sont calculés en fonction du revenu des parents) (2026, S3). Définition : Texte publié par la source (détail du coût, présent seulement quand la source le publie)\n- Fiche publique de la session en cours : non disponible (page publique non relevée). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels\n- Insertion professionnelle : non disponible (aucune source d'insertion par formation rattachée pour ce type de formation). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme\n- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 100 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 0 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 0 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Part des admis dès l'ouverture de la phase principale : 88 % (session 2025, S4). Définition : Part des admis qui ont accepté la proposition dès le début de la phase principale\n- Part de boursiers : 12 % (session 2025, S4) ; 16 % (session 2024, S5) ; 18 % (session 2023, S6). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)\n- Part de filles : 69 % (session 2025, S4) ; 68 % (session 2024, S5) ; 67 % (session 2023, S6). Définition : Part des femmes parmi les admis\n- Part d'admis de la même académie : 37 % (session 2025, S4). Définition : Part des admis néo-bacheliers issus de la même académie (Paris, Créteil et Versailles réunies). Ne dit pas : Que la formation refuse les autres académies\n- Part mention assez bien : 1 % (session 2025, S4). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention bien : 10 % (session 2025, S4) ; 8 % (session 2024, S5) ; 13 % (session 2023, S6). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part sans mention : 0 % (session 2025, S4). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention très bien : 56 % (session 2025, S4) ; 58 % (session 2024, S5) ; 51 % (session 2023, S6). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention très bien avec félicitations : 33 % (session 2025, S4). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part de néo-bacheliers : 100 % (session 2025, S4). Définition : Libellé officiel : % d'admis néo bacheliers\n- Places : 270 places (session 2025, S4) ; 260 places (session 2024, S5) ; 268 places (session 2023, S6). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas\n- Répartition des admis, autres diplômes : non disponible (session 2025, page publique non relevée). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac général : non disponible (session 2025, page publique non relevée). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac professionnel : non disponible (session 2025, page publique non relevée). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac technologique : non disponible (session 2025, page publique non relevée). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Taux d'accès : 5 % (session 2025, S4) ; 5 % (session 2024, S5) ; 5 % (session 2023, S6). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux\n- Candidats en phase principale : 6088 candidats (session 2024, S5) ; 6213 candidats (session 2023, S6). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Onisep, Idéo-Actions de formation initiale, univers enseignement supérieur ; S4 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S5 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S6 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023\n\nInstituts d'études politiques (IEP, Sciences Po) : [psup:25777] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Bachelor du Collège universitaire de Sciences Po.\nCe que fixent les textes officiels pour cette voie (chaque règle avec sa source) ; ce n'est ni une chance d'admission ni un relevé de ce que font les diplômés.\n1. Les IEP forment les cadres supérieurs des secteurs public, parapublic et privé et délivrent des diplômes propres [[l-1989761b]] (article D741-10).\n2. Chaque IEP recrute après vérification des aptitudes et des connaissances, selon son règlement [[l-eef71828]] (article D741-11).\n3. Sciences Po Paris fixe lui-même ses conditions d'admission [[l-288d638f]] (article L621-3).",
+       "ids_rendus": [
+        "psup:25777"
+       ]
+      }
+     ],
+     "verifications": [
+      {
+       "adosses": [
+        "{'valeur': 270.0, 'unite': 'places', 'ligne': \"- 270 places en 2025 ; taux d'accès 5 % (part des candidats ayant reçu une proposition), stable depuis 3 ans ; 6 088 candidats en phase principale en 2024.\", 'porteurs': [{'id': 'psup:25777', 'cle': 'places@2025', 'source_id': 'parcoursup_2025', 'valeur': 270.0}, {'id': 'psup:25777', 'cle': 'places@2025', 'source_id': 'parcoursup_2025', 'valeur': 270.0}], 'ambigu': False}",
+        "{'valeur': 5.0, 'unite': 'pct', 'ligne': \"- 270 places en 2025 ; taux d'accès 5 % (part des candidats ayant reçu une proposition), stable depuis 3 ans ; 6 088 candidats en phase principale en 2024.\", 'porteurs': [{'id': 'psup:25777', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}, {'id': 'psup:25825', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}, {'id': 'psup:31212', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}, {'id': 'psup:35694', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}, {'id': 'psup:47562', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}, {'id': 'psup:25777', 'cle': 'taux_acces@2023', 'source_id': 'parcoursup_2023', 'valeur': 5.0}, {'id': 'psup:25777', 'cle': 'taux_acces@2024', 'source_id': 'parcoursup_2024', 'valeur': 5.0}, {'id': 'psup:25777', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}], 'ambigu': True}",
+        "{'valeur': 56.0, 'unite': 'pct', 'ligne': '- Parmi les admis néo-bacheliers : 56 % mention très bien (dont 33 % avec félicitations), 10 % mention bien — et parmi les candidats de terminale en position de recevoir une proposition, 100 % étaient en bac général.', 'porteurs': [{'id': 'psup:25777', 'cle': 'part_mention_tb@2025', 'source_id': 'parcoursup_2025', 'valeur': 56.0}], 'ambigu': False}",
+        "{'valeur': 33.0, 'unite': 'pct', 'ligne': '- Parmi les admis néo-bacheliers : 56 % mention très bien (dont 33 % avec félicitations), 10 % mention bien — et parmi les candidats de terminale en position de recevoir une proposition, 100 % étaient en bac général.', 'porteurs': [{'id': 'psup:25933', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 33.0}, {'id': 'psup:25777', 'cle': 'part_mention_tbf@2025', 'source_id': 'parcoursup_2025', 'valeur': 33.0}], 'ambigu': True}",
+        "{'valeur': 10.0, 'unite': 'pct', 'ligne': '- Parmi les admis néo-bacheliers : 56 % mention très bien (dont 33 % avec félicitations), 10 % mention bien — et parmi les candidats de terminale en position de recevoir une proposition, 100 % étaient en bac général.', 'porteurs': [{'id': 'psup:25824', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 10.0}, {'id': 'psup:25836', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 10.0}, {'id': 'psup:31216', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 10.0}, {'id': 'psup:31975', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 10.0}, {'id': 'psup:25777', 'cle': 'part_mention_b@2025', 'source_id': 'parcoursup_2025', 'valeur': 10.0}], 'ambigu': True}",
+        "{'valeur': 100.0, 'unite': 'pct', 'ligne': '- Parmi les admis néo-bacheliers : 56 % mention très bien (dont 33 % avec félicitations), 10 % mention bien — et parmi les candidats de terminale en position de recevoir une proposition, 100 % étaient en bac général.', 'porteurs': [{'id': 'psup:25777', 'cle': 'part_acces_general@2025', 'source_id': 'parcoursup_2025', 'valeur': 100.0}, {'id': 'psup:25777', 'cle': 'part_neobacheliers@2025', 'source_id': 'parcoursup_2025', 'valeur': 100.0}], 'ambigu': False}",
+        "{'valeur': 14.0, 'unite': 'pct', 'ligne': \"- Sciences Po Paris fixe lui-même ses conditions d'admission [[legi-code-education-chaines-09]] ; il recrute aussi sur ses campus régionaux via Parcoursup (Reims, Nancy, Poitiers, Le Havre, Dijon, Menton), avec des taux d'accès de 3 à 14 %.\", 'porteurs': [{'id': 'psup:25833', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 14.0}, {'id': 'psup:31099', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 14.0}, {'id': 'psup:31214', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 14.0}], 'ambigu': True}",
+        "{'valeur': 21.0, 'unite': 'pct', 'ligne': \"Chaque IEP recrute après vérification des aptitudes et des connaissances, selon son propre règlement [[legi-code-education-chaines-08]]. Taux d'accès 2025 : Grenoble 21 % [[psup:17181]], Bordeaux 15 % [[psup:25837]], Rennes 15 % [[psup:25827]], Saint-Germain-en-Laye 15 % [[psup:25828]], Toulouse 15 % [[psup:25829]], Strasbourg 13 % [[psup:25830]], Aix 10 % [[psup:25824]], Lyon 8 % [[psup:25826]], Lille 5 % [[psup:25825]].\", 'porteurs': [{'id': 'psup:17181', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 21.0}, {'id': 'psup:25934', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 21.0}, {'id': 'psup:25935', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 21.0}], 'ambigu': True}",
+        "{'valeur': 15.0, 'unite': 'pct', 'ligne': \"Chaque IEP recrute après vérification des aptitudes et des connaissances, selon son propre règlement [[legi-code-education-chaines-08]]. Taux d'accès 2025 : Grenoble 21 % [[psup:17181]], Bordeaux 15 % [[psup:25837]], Rennes 15 % [[psup:25827]], Saint-Germain-en-Laye 15 % [[psup:25828]], Toulouse 15 % [[psup:25829]], Strasbourg 13 % [[psup:25830]], Aix 10 % [[psup:25824]], Lyon 8 % [[psup:25826]], Lille 5 % [[psup:25825]].\", 'porteurs': [{'id': 'psup:25827', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}, {'id': 'psup:25828', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}, {'id': 'psup:25829', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}, {'id': 'psup:25837', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}], 'ambigu': True}",
+        "{'valeur': 15.0, 'unite': 'pct', 'ligne': \"Chaque IEP recrute après vérification des aptitudes et des connaissances, selon son propre règlement [[legi-code-education-chaines-08]]. Taux d'accès 2025 : Grenoble 21 % [[psup:17181]], Bordeaux 15 % [[psup:25837]], Rennes 15 % [[psup:25827]], Saint-Germain-en-Laye 15 % [[psup:25828]], Toulouse 15 % [[psup:25829]], Strasbourg 13 % [[psup:25830]], Aix 10 % [[psup:25824]], Lyon 8 % [[psup:25826]], Lille 5 % [[psup:25825]].\", 'porteurs': [{'id': 'psup:25827', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}, {'id': 'psup:25828', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}, {'id': 'psup:25829', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}, {'id': 'psup:25837', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}], 'ambigu': True}",
+        "{'valeur': 15.0, 'unite': 'pct', 'ligne': \"Chaque IEP recrute après vérification des aptitudes et des connaissances, selon son propre règlement [[legi-code-education-chaines-08]]. Taux d'accès 2025 : Grenoble 21 % [[psup:17181]], Bordeaux 15 % [[psup:25837]], Rennes 15 % [[psup:25827]], Saint-Germain-en-Laye 15 % [[psup:25828]], Toulouse 15 % [[psup:25829]], Strasbourg 13 % [[psup:25830]], Aix 10 % [[psup:25824]], Lyon 8 % [[psup:25826]], Lille 5 % [[psup:25825]].\", 'porteurs': [{'id': 'psup:25827', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}, {'id': 'psup:25828', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}, {'id': 'psup:25829', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}, {'id': 'psup:25837', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}], 'ambigu': True}",
+        "{'valeur': 15.0, 'unite': 'pct', 'ligne': \"Chaque IEP recrute après vérification des aptitudes et des connaissances, selon son propre règlement [[legi-code-education-chaines-08]]. Taux d'accès 2025 : Grenoble 21 % [[psup:17181]], Bordeaux 15 % [[psup:25837]], Rennes 15 % [[psup:25827]], Saint-Germain-en-Laye 15 % [[psup:25828]], Toulouse 15 % [[psup:25829]], Strasbourg 13 % [[psup:25830]], Aix 10 % [[psup:25824]], Lyon 8 % [[psup:25826]], Lille 5 % [[psup:25825]].\", 'porteurs': [{'id': 'psup:25827', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}, {'id': 'psup:25828', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}, {'id': 'psup:25829', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}, {'id': 'psup:25837', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}], 'ambigu': True}",
+        "{'valeur': 13.0, 'unite': 'pct', 'ligne': \"Chaque IEP recrute après vérification des aptitudes et des connaissances, selon son propre règlement [[legi-code-education-chaines-08]]. Taux d'accès 2025 : Grenoble 21 % [[psup:17181]], Bordeaux 15 % [[psup:25837]], Rennes 15 % [[psup:25827]], Saint-Germain-en-Laye 15 % [[psup:25828]], Toulouse 15 % [[psup:25829]], Strasbourg 13 % [[psup:25830]], Aix 10 % [[psup:25824]], Lyon 8 % [[psup:25826]], Lille 5 % [[psup:25825]].\", 'porteurs': [{'id': 'psup:25830', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 13.0}, {'id': 'psup:25835', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 13.0}, {'id': 'psup:35695', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 13.0}, {'id': 'psup:25777', 'cle': 'part_mention_b@2023', 'source_id': 'parcoursup_2023', 'valeur': 13.0}], 'ambigu': True}",
+        "{'valeur': 10.0, 'unite': 'pct', 'ligne': \"Chaque IEP recrute après vérification des aptitudes et des connaissances, selon son propre règlement [[legi-code-education-chaines-08]]. Taux d'accès 2025 : Grenoble 21 % [[psup:17181]], Bordeaux 15 % [[psup:25837]], Rennes 15 % [[psup:25827]], Saint-Germain-en-Laye 15 % [[psup:25828]], Toulouse 15 % [[psup:25829]], Strasbourg 13 % [[psup:25830]], Aix 10 % [[psup:25824]], Lyon 8 % [[psup:25826]], Lille 5 % [[psup:25825]].\", 'porteurs': [{'id': 'psup:25824', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 10.0}, {'id': 'psup:25836', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 10.0}, {'id': 'psup:31216', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 10.0}, {'id': 'psup:31975', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 10.0}, {'id': 'psup:25777', 'cle': 'part_mention_b@2025', 'source_id': 'parcoursup_2025', 'valeur': 10.0}], 'ambigu': True}",
+        "{'valeur': 8.0, 'unite': 'pct', 'ligne': \"Chaque IEP recrute après vérification des aptitudes et des connaissances, selon son propre règlement [[legi-code-education-chaines-08]]. Taux d'accès 2025 : Grenoble 21 % [[psup:17181]], Bordeaux 15 % [[psup:25837]], Rennes 15 % [[psup:25827]], Saint-Germain-en-Laye 15 % [[psup:25828]], Toulouse 15 % [[psup:25829]], Strasbourg 13 % [[psup:25830]], Aix 10 % [[psup:25824]], Lyon 8 % [[psup:25826]], Lille 5 % [[psup:25825]].\", 'porteurs': [{'id': 'psup:25826', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 8.0}, {'id': 'psup:25777', 'cle': 'part_mention_b@2024', 'source_id': 'parcoursup_2024', 'valeur': 8.0}], 'ambigu': True}",
+        "{'valeur': 5.0, 'unite': 'pct', 'ligne': \"Chaque IEP recrute après vérification des aptitudes et des connaissances, selon son propre règlement [[legi-code-education-chaines-08]]. Taux d'accès 2025 : Grenoble 21 % [[psup:17181]], Bordeaux 15 % [[psup:25837]], Rennes 15 % [[psup:25827]], Saint-Germain-en-Laye 15 % [[psup:25828]], Toulouse 15 % [[psup:25829]], Strasbourg 13 % [[psup:25830]], Aix 10 % [[psup:25824]], Lyon 8 % [[psup:25826]], Lille 5 % [[psup:25825]].\", 'porteurs': [{'id': 'psup:25777', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}, {'id': 'psup:25825', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}, {'id': 'psup:31212', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}, {'id': 'psup:35694', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}, {'id': 'psup:47562', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}, {'id': 'psup:25777', 'cle': 'taux_acces@2023', 'source_id': 'parcoursup_2023', 'valeur': 5.0}, {'id': 'psup:25777', 'cle': 'taux_acces@2024', 'source_id': 'parcoursup_2024', 'valeur': 5.0}, {'id': 'psup:25777', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}], 'ambigu': True}",
+        "{'valeur': 6088.0, 'unite': 'effectif', 'ligne': \"- 270 places en 2025 ; taux d'accès 5 % (part des candidats ayant reçu une proposition), stable depuis 3 ans ; 6 088 candidats en phase principale en 2024.\", 'porteurs': [{'id': 'psup:25777', 'cle': 'voeux_phase_principale@2024', 'source_id': 'parcoursup_2024', 'valeur': 6088.0}], 'ambigu': False}"
+       ],
+       "non_adosses": [
+        "{'valeur': 14900.0, 'unite': 'eur', 'ligne': \"- Frais de scolarité 2026 : de 0 à 14 900 € par an selon le revenu des parents, si la résidence fiscale est dans l'Espace économique européen.\"}",
+        "{'valeur': 1.0, 'unite': 'effectif', 'ligne': \"On entre à Sciences Po via Parcoursup, sur dossier — et c'est l'un des cursus les plus sélectifs de la plateforme : à Paris, 1 candidat sur 20 a reçu une proposition en 2025.\"}"
+       ]
+      },
+      {
+       "adosses": [
+        "{'valeur': 5.0, 'unite': 'pct', 'ligne': \"On entre à Sciences Po via Parcoursup, sur dossier — et c'est l'un des cursus les plus sélectifs de la plateforme : à Paris, 5 % des candidats ont reçu une proposition en 2025.\", 'porteurs': [{'id': 'psup:25777', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}, {'id': 'psup:25825', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}, {'id': 'psup:31212', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}, {'id': 'psup:35694', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}, {'id': 'psup:47562', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}, {'id': 'psup:25777', 'cle': 'taux_acces@2023', 'source_id': 'parcoursup_2023', 'valeur': 5.0}, {'id': 'psup:25777', 'cle': 'taux_acces@2024', 'source_id': 'parcoursup_2024', 'valeur': 5.0}, {'id': 'psup:25777', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}], 'ambigu': True}",
+        "{'valeur': 270.0, 'unite': 'places', 'ligne': \"- 270 places en 2025 ; taux d'accès 5 % (part des candidats ayant reçu une proposition), stable depuis 3 ans ; 6 088 candidats en phase principale en 2024.\", 'porteurs': [{'id': 'psup:25777', 'cle': 'places@2025', 'source_id': 'parcoursup_2025', 'valeur': 270.0}, {'id': 'psup:25777', 'cle': 'places@2025', 'source_id': 'parcoursup_2025', 'valeur': 270.0}], 'ambigu': False}",
+        "{'valeur': 5.0, 'unite': 'pct', 'ligne': \"- 270 places en 2025 ; taux d'accès 5 % (part des candidats ayant reçu une proposition), stable depuis 3 ans ; 6 088 candidats en phase principale en 2024.\", 'porteurs': [{'id': 'psup:25777', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}, {'id': 'psup:25825', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}, {'id': 'psup:31212', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}, {'id': 'psup:35694', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}, {'id': 'psup:47562', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}, {'id': 'psup:25777', 'cle': 'taux_acces@2023', 'source_id': 'parcoursup_2023', 'valeur': 5.0}, {'id': 'psup:25777', 'cle': 'taux_acces@2024', 'source_id': 'parcoursup_2024', 'valeur': 5.0}, {'id': 'psup:25777', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}], 'ambigu': True}",
+        "{'valeur': 56.0, 'unite': 'pct', 'ligne': '- Parmi les admis néo-bacheliers : 56 % mention très bien (dont 33 % avec félicitations), 10 % mention bien — et parmi les candidats de terminale en position de recevoir une proposition, 100 % étaient en bac général.', 'porteurs': [{'id': 'psup:25777', 'cle': 'part_mention_tb@2025', 'source_id': 'parcoursup_2025', 'valeur': 56.0}], 'ambigu': False}",
+        "{'valeur': 33.0, 'unite': 'pct', 'ligne': '- Parmi les admis néo-bacheliers : 56 % mention très bien (dont 33 % avec félicitations), 10 % mention bien — et parmi les candidats de terminale en position de recevoir une proposition, 100 % étaient en bac général.', 'porteurs': [{'id': 'psup:25933', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 33.0}, {'id': 'psup:25777', 'cle': 'part_mention_tbf@2025', 'source_id': 'parcoursup_2025', 'valeur': 33.0}], 'ambigu': True}",
+        "{'valeur': 10.0, 'unite': 'pct', 'ligne': '- Parmi les admis néo-bacheliers : 56 % mention très bien (dont 33 % avec félicitations), 10 % mention bien — et parmi les candidats de terminale en position de recevoir une proposition, 100 % étaient en bac général.', 'porteurs': [{'id': 'psup:25824', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 10.0}, {'id': 'psup:25836', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 10.0}, {'id': 'psup:31216', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 10.0}, {'id': 'psup:31975', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 10.0}, {'id': 'psup:25777', 'cle': 'part_mention_b@2025', 'source_id': 'parcoursup_2025', 'valeur': 10.0}], 'ambigu': True}",
+        "{'valeur': 100.0, 'unite': 'pct', 'ligne': '- Parmi les admis néo-bacheliers : 56 % mention très bien (dont 33 % avec félicitations), 10 % mention bien — et parmi les candidats de terminale en position de recevoir une proposition, 100 % étaient en bac général.', 'porteurs': [{'id': 'psup:25777', 'cle': 'part_acces_general@2025', 'source_id': 'parcoursup_2025', 'valeur': 100.0}, {'id': 'psup:25777', 'cle': 'part_neobacheliers@2025', 'source_id': 'parcoursup_2025', 'valeur': 100.0}], 'ambigu': False}",
+        "{'valeur': 44700.0, 'unite': 'eur', 'ligne': \"- Frais de scolarité 2026 : de 0 à 44 700 € pour les trois ans du bachelor, calculés en fonction du revenu des parents si la résidence fiscale se situe dans l'Espace économique européen.\", 'porteurs': [{'id': 'psup:25777', 'cle': 'cout.fourchette_max_eur', 'source_id': 'onisep_ideo_actions_es', 'valeur': 44700.0}], 'ambigu': False}",
+        "{'valeur': 14.0, 'unite': 'pct', 'ligne': \"- Sciences Po Paris fixe lui-même ses conditions d'admission [[legi-code-education-chaines-09]] ; il recrute aussi sur ses campus régionaux via Parcoursup (Reims, Nancy, Poitiers, Le Havre, Dijon, Menton), avec des taux d'accès de 3 à 14 %.\", 'porteurs': [{'id': 'psup:25833', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 14.0}, {'id': 'psup:31099', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 14.0}, {'id': 'psup:31214', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 14.0}], 'ambigu': True}",
+        "{'valeur': 21.0, 'unite': 'pct', 'ligne': \"Chaque IEP recrute après vérification des aptitudes et des connaissances, selon son propre règlement [[legi-code-education-chaines-08]]. Taux d'accès 2025 : Grenoble 21 % [[psup:17181]], Bordeaux 15 % [[psup:25837]], Rennes 15 % [[psup:25827]], Saint-Germain-en-Laye 15 % [[psup:25828]], Toulouse 15 % [[psup:25829]], Strasbourg 13 % [[psup:25830]], Aix 10 % [[psup:25824]], Lyon 8 % [[psup:25826]], Lille 5 % [[psup:25825]].\", 'porteurs': [{'id': 'psup:17181', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 21.0}, {'id': 'psup:25934', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 21.0}, {'id': 'psup:25935', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 21.0}], 'ambigu': True}",
+        "{'valeur': 15.0, 'unite': 'pct', 'ligne': \"Chaque IEP recrute après vérification des aptitudes et des connaissances, selon son propre règlement [[legi-code-education-chaines-08]]. Taux d'accès 2025 : Grenoble 21 % [[psup:17181]], Bordeaux 15 % [[psup:25837]], Rennes 15 % [[psup:25827]], Saint-Germain-en-Laye 15 % [[psup:25828]], Toulouse 15 % [[psup:25829]], Strasbourg 13 % [[psup:25830]], Aix 10 % [[psup:25824]], Lyon 8 % [[psup:25826]], Lille 5 % [[psup:25825]].\", 'porteurs': [{'id': 'psup:25827', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}, {'id': 'psup:25828', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}, {'id': 'psup:25829', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}, {'id': 'psup:25837', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}], 'ambigu': True}",
+        "{'valeur': 15.0, 'unite': 'pct', 'ligne': \"Chaque IEP recrute après vérification des aptitudes et des connaissances, selon son propre règlement [[legi-code-education-chaines-08]]. Taux d'accès 2025 : Grenoble 21 % [[psup:17181]], Bordeaux 15 % [[psup:25837]], Rennes 15 % [[psup:25827]], Saint-Germain-en-Laye 15 % [[psup:25828]], Toulouse 15 % [[psup:25829]], Strasbourg 13 % [[psup:25830]], Aix 10 % [[psup:25824]], Lyon 8 % [[psup:25826]], Lille 5 % [[psup:25825]].\", 'porteurs': [{'id': 'psup:25827', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}, {'id': 'psup:25828', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}, {'id': 'psup:25829', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}, {'id': 'psup:25837', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}], 'ambigu': True}",
+        "{'valeur': 15.0, 'unite': 'pct', 'ligne': \"Chaque IEP recrute après vérification des aptitudes et des connaissances, selon son propre règlement [[legi-code-education-chaines-08]]. Taux d'accès 2025 : Grenoble 21 % [[psup:17181]], Bordeaux 15 % [[psup:25837]], Rennes 15 % [[psup:25827]], Saint-Germain-en-Laye 15 % [[psup:25828]], Toulouse 15 % [[psup:25829]], Strasbourg 13 % [[psup:25830]], Aix 10 % [[psup:25824]], Lyon 8 % [[psup:25826]], Lille 5 % [[psup:25825]].\", 'porteurs': [{'id': 'psup:25827', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}, {'id': 'psup:25828', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}, {'id': 'psup:25829', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}, {'id': 'psup:25837', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}], 'ambigu': True}",
+        "{'valeur': 15.0, 'unite': 'pct', 'ligne': \"Chaque IEP recrute après vérification des aptitudes et des connaissances, selon son propre règlement [[legi-code-education-chaines-08]]. Taux d'accès 2025 : Grenoble 21 % [[psup:17181]], Bordeaux 15 % [[psup:25837]], Rennes 15 % [[psup:25827]], Saint-Germain-en-Laye 15 % [[psup:25828]], Toulouse 15 % [[psup:25829]], Strasbourg 13 % [[psup:25830]], Aix 10 % [[psup:25824]], Lyon 8 % [[psup:25826]], Lille 5 % [[psup:25825]].\", 'porteurs': [{'id': 'psup:25827', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}, {'id': 'psup:25828', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}, {'id': 'psup:25829', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}, {'id': 'psup:25837', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}], 'ambigu': True}",
+        "{'valeur': 13.0, 'unite': 'pct', 'ligne': \"Chaque IEP recrute après vérification des aptitudes et des connaissances, selon son propre règlement [[legi-code-education-chaines-08]]. Taux d'accès 2025 : Grenoble 21 % [[psup:17181]], Bordeaux 15 % [[psup:25837]], Rennes 15 % [[psup:25827]], Saint-Germain-en-Laye 15 % [[psup:25828]], Toulouse 15 % [[psup:25829]], Strasbourg 13 % [[psup:25830]], Aix 10 % [[psup:25824]], Lyon 8 % [[psup:25826]], Lille 5 % [[psup:25825]].\", 'porteurs': [{'id': 'psup:25830', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 13.0}, {'id': 'psup:25835', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 13.0}, {'id': 'psup:35695', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 13.0}, {'id': 'psup:25777', 'cle': 'part_mention_b@2023', 'source_id': 'parcoursup_2023', 'valeur': 13.0}], 'ambigu': True}",
+        "{'valeur': 10.0, 'unite': 'pct', 'ligne': \"Chaque IEP recrute après vérification des aptitudes et des connaissances, selon son propre règlement [[legi-code-education-chaines-08]]. Taux d'accès 2025 : Grenoble 21 % [[psup:17181]], Bordeaux 15 % [[psup:25837]], Rennes 15 % [[psup:25827]], Saint-Germain-en-Laye 15 % [[psup:25828]], Toulouse 15 % [[psup:25829]], Strasbourg 13 % [[psup:25830]], Aix 10 % [[psup:25824]], Lyon 8 % [[psup:25826]], Lille 5 % [[psup:25825]].\", 'porteurs': [{'id': 'psup:25824', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 10.0}, {'id': 'psup:25836', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 10.0}, {'id': 'psup:31216', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 10.0}, {'id': 'psup:31975', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 10.0}, {'id': 'psup:25777', 'cle': 'part_mention_b@2025', 'source_id': 'parcoursup_2025', 'valeur': 10.0}], 'ambigu': True}",
+        "{'valeur': 8.0, 'unite': 'pct', 'ligne': \"Chaque IEP recrute après vérification des aptitudes et des connaissances, selon son propre règlement [[legi-code-education-chaines-08]]. Taux d'accès 2025 : Grenoble 21 % [[psup:17181]], Bordeaux 15 % [[psup:25837]], Rennes 15 % [[psup:25827]], Saint-Germain-en-Laye 15 % [[psup:25828]], Toulouse 15 % [[psup:25829]], Strasbourg 13 % [[psup:25830]], Aix 10 % [[psup:25824]], Lyon 8 % [[psup:25826]], Lille 5 % [[psup:25825]].\", 'porteurs': [{'id': 'psup:25826', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 8.0}, {'id': 'psup:25777', 'cle': 'part_mention_b@2024', 'source_id': 'parcoursup_2024', 'valeur': 8.0}], 'ambigu': True}",
+        "{'valeur': 5.0, 'unite': 'pct', 'ligne': \"Chaque IEP recrute après vérification des aptitudes et des connaissances, selon son propre règlement [[legi-code-education-chaines-08]]. Taux d'accès 2025 : Grenoble 21 % [[psup:17181]], Bordeaux 15 % [[psup:25837]], Rennes 15 % [[psup:25827]], Saint-Germain-en-Laye 15 % [[psup:25828]], Toulouse 15 % [[psup:25829]], Strasbourg 13 % [[psup:25830]], Aix 10 % [[psup:25824]], Lyon 8 % [[psup:25826]], Lille 5 % [[psup:25825]].\", 'porteurs': [{'id': 'psup:25777', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}, {'id': 'psup:25825', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}, {'id': 'psup:31212', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}, {'id': 'psup:35694', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}, {'id': 'psup:47562', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}, {'id': 'psup:25777', 'cle': 'taux_acces@2023', 'source_id': 'parcoursup_2023', 'valeur': 5.0}, {'id': 'psup:25777', 'cle': 'taux_acces@2024', 'source_id': 'parcoursup_2024', 'valeur': 5.0}, {'id': 'psup:25777', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 5.0}], 'ambigu': True}",
+        "{'valeur': 6088.0, 'unite': 'effectif', 'ligne': \"- 270 places en 2025 ; taux d'accès 5 % (part des candidats ayant reçu une proposition), stable depuis 3 ans ; 6 088 candidats en phase principale en 2024.\", 'porteurs': [{'id': 'psup:25777', 'cle': 'voeux_phase_principale@2024', 'source_id': 'parcoursup_2024', 'valeur': 6088.0}], 'ambigu': False}"
+       ]
+      }
+     ],
+     "brouillons": [
+      "On entre à Sciences Po via Parcoursup, sur dossier — et c'est l'un des cursus les plus sélectifs de la plateforme : à Paris, 1 candidat sur 20 a reçu une proposition en 2025.\n\n**Sciences Po Paris (bachelor du Collège universitaire)** [[psup:25777]]\n- 270 places en 2025 ; taux d'accès 5 % (part des candidats ayant reçu une proposition), stable depuis 3 ans ; 6 088 candidats en phase principale en 2024.\n- Parmi les admis néo-bacheliers : 56 % mention très bien (dont 33 % avec félicitations), 10 % mention bien — et parmi les candidats de terminale en position de recevoir une proposition, 100 % étaient en bac général.\n- Frais de scolarité 2026 : de 0 à 14 900 € par an selon le revenu des parents, si la résidence fiscale est dans l'Espace économique européen.\n- Sciences Po Paris fixe lui-même ses conditions d'admission [[legi-code-education-chaines-09]] ; il recrute aussi sur ses campus régionaux via Parcoursup (Reims, Nancy, Poitiers, Le Havre, Dijon, Menton), avec des taux d'accès de 3 à 14 %.\n\n**Ce que contient le dossier**\nParcoursup transmet aux formations tes bulletins de première et de terminale, tes notes du bac, la rubrique « Activités et centres d'intérêt », la fiche Avenir remplie par ton lycée, et le cas échéant une lettre de motivation et des pièces complémentaires demandées par la formation [[psup-examen-candidatures-02]]. Les formations sélectives classent les candidatures selon des critères affichés, et certaines organisent en plus des épreuves écrites ou orales [[psup-examen-candidatures-04]].\n\n**Les autres Sciences Po (IEP régionaux)**\nChaque IEP recrute après vérification des aptitudes et des connaissances, selon son propre règlement [[legi-code-education-chaines-08]]. Taux d'accès 2025 : Grenoble 21 % [[psup:17181]], Bordeaux 15 % [[psup:25837]], Rennes 15 % [[psup:25827]], Saint-Germain-en-Laye 15 % [[psup:25828]], Toulouse 15 % [[psup:25829]], Strasbourg 13 % [[psup:25830]], Aix 10 % [[psup:25824]], Lyon 8 % [[psup:25826]], Lille 5 % [[psup:25825]].\n\nJe n'ai pas le détail des modalités propres à Sciences Po Paris (pièces demandées, éventuelles épreuves) : elles sont sur sa fiche Parcoursup et sur son site.\n\nTu vises Paris ou un IEP plus proche de chez toi ? Dis-moi ta région et je te donne les chiffres des formations autour de toi.",
+      "On entre à Sciences Po via Parcoursup, sur dossier — et c'est l'un des cursus les plus sélectifs de la plateforme : à Paris, 5 % des candidats ont reçu une proposition en 2025.\n\n**Sciences Po Paris (bachelor du Collège universitaire)** [[psup:25777]]\n- 270 places en 2025 ; taux d'accès 5 % (part des candidats ayant reçu une proposition), stable depuis 3 ans ; 6 088 candidats en phase principale en 2024.\n- Parmi les admis néo-bacheliers : 56 % mention très bien (dont 33 % avec félicitations), 10 % mention bien — et parmi les candidats de terminale en position de recevoir une proposition, 100 % étaient en bac général.\n- Frais de scolarité 2026 : de 0 à 44 700 € pour les trois ans du bachelor, calculés en fonction du revenu des parents si la résidence fiscale se situe dans l'Espace économique européen.\n- Sciences Po Paris fixe lui-même ses conditions d'admission [[legi-code-education-chaines-09]] ; il recrute aussi sur ses campus régionaux via Parcoursup (Reims, Nancy, Poitiers, Le Havre, Dijon, Menton), avec des taux d'accès de 3 à 14 %.\n\n**Ce que contient le dossier**\nParcoursup transmet aux formations tes bulletins de première et de terminale, tes notes du bac, la rubrique « Activités et centres d'intérêt », la fiche Avenir remplie par ton lycée, et le cas échéant une lettre de motivation et des pièces complémentaires demandées par la formation [[psup-examen-candidatures-02]]. Les formations sélectives classent les candidatures selon des critères affichés, et certaines organisent en plus des épreuves écrites ou orales [[psup-examen-candidatures-04]].\n\n**Les autres Sciences Po (IEP régionaux)**\nChaque IEP recrute après vérification des aptitudes et des connaissances, selon son propre règlement [[legi-code-education-chaines-08]]. Taux d'accès 2025 : Grenoble 21 % [[psup:17181]], Bordeaux 15 % [[psup:25837]], Rennes 15 % [[psup:25827]], Saint-Germain-en-Laye 15 % [[psup:25828]], Toulouse 15 % [[psup:25829]], Strasbourg 13 % [[psup:25830]], Aix 10 % [[psup:25824]], Lyon 8 % [[psup:25826]], Lille 5 % [[psup:25825]].\n\nJe n'ai pas le détail des modalités propres à Sciences Po Paris (pièces demandées, éventuelles épreuves) : elles sont sur sa fiche Parcoursup et sur son site.\n\nTu vises Paris ou un IEP plus proche de chez toi ? Dis-moi ta région et je te donne les chiffres des formations autour de toi."
+     ],
+     "phrases_retirees": [],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": false,
+     "c4_seul": false,
+     "metiers_nommes": [],
+     "suites_nommees": [],
+     "plafond_atteint": false,
+     "latence_s_pipeline": {
+      "filtre": 0.81,
+      "cerveau_et_verification": 28.43,
+      "total": 29.45
+     },
+     "appels_modele": [
+      {
+       "secondes": 4.44,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 3458
+      },
+      {
+       "secondes": 1.36,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 933
+      },
+      {
+       "secondes": 4.2,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 3760
+      },
+      {
+       "secondes": 10.03,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 2288,
+       "raisonnement": 6877
+      },
+      {
+       "secondes": 7.4,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 2334,
+       "raisonnement": 5427
+      }
+     ],
+     "etapes": [
+      "je cherche dans les procédures officielles : l'admission",
+      "je cherche dans les procédures officielles : Parcoursup",
+      "je cherche les formations IEP (Sciences Po)",
+      "je lis la fiche Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Bachelor du Collège universitaire de Sciences Po, Institut d'études politiques de Paris - Sciences Po"
+     ],
+     "date_du_jour": "2026-10-13",
+     "reponse_brute": "On entre à Sciences Po via Parcoursup, sur dossier — et c'est l'un des cursus les plus sélectifs de la plateforme : à Paris, 5 % des candidats ont reçu une proposition en 2025.\n\n**Sciences Po Paris (bachelor du Collège universitaire)** [[psup:25777]]\n- 270 places en 2025 ; taux d'accès 5 % (part des candidats ayant reçu une proposition), stable depuis 3 ans ; 6 088 candidats en phase principale en 2024.\n- Parmi les admis néo-bacheliers : 56 % mention très bien (dont 33 % avec félicitations), 10 % mention bien — et parmi les candidats de terminale en position de recevoir une proposition, 100 % étaient en bac général.\n- Frais de scolarité 2026 : de 0 à 44 700 € pour les trois ans du bachelor, calculés en fonction du revenu des parents si la résidence fiscale se situe dans l'Espace économique européen.\n- Sciences Po Paris fixe lui-même ses conditions d'admission [[legi-code-education-chaines-09]] ; il recrute aussi sur ses campus régionaux via Parcoursup (Reims, Nancy, Poitiers, Le Havre, Dijon, Menton), avec des taux d'accès de 3 à 14 %.\n\n**Ce que contient le dossier**\nParcoursup transmet aux formations tes bulletins de première et de terminale, tes notes du bac, la rubrique « Activités et centres d'intérêt », la fiche Avenir remplie par ton lycée, et le cas échéant une lettre de motivation et des pièces complémentaires demandées par la formation [[psup-examen-candidatures-02]]. Les formations sélectives classent les candidatures selon des critères affichés, et certaines organisent en plus des épreuves écrites ou orales [[psup-examen-candidatures-04]].\n\n**Les autres Sciences Po (IEP régionaux)**\nChaque IEP recrute après vérification des aptitudes et des connaissances, selon son propre règlement [[legi-code-education-chaines-08]]. Taux d'accès 2025 : Grenoble 21 % [[psup:17181]], Bordeaux 15 % [[psup:25837]], Rennes 15 % [[psup:25827]], Saint-Germain-en-Laye 15 % [[psup:25828]], Toulouse 15 % [[psup:25829]], Strasbourg 13 % [[psup:25830]], Aix 10 % [[psup:25824]], Lyon 8 % [[psup:25826]], Lille 5 % [[psup:25825]].\n\nJe n'ai pas le détail des modalités propres à Sciences Po Paris (pièces demandées, éventuelles épreuves) : elles sont sur sa fiche Parcoursup et sur son site.\n\nTu vises Paris ou un IEP plus proche de chez toi ? Dis-moi ta région et je te donne les chiffres des formations autour de toi.",
+     "reponse_rendue": "On entre à Sciences Po via Parcoursup, sur dossier — et c'est l'un des cursus les plus sélectifs de la plateforme : à Paris, 5 % des candidats ont reçu une proposition en 2025.\n\n**Sciences Po Paris (bachelor du Collège universitaire)**\n- 270 places en 2025 ; taux d'accès 5 % (part des candidats ayant reçu une proposition), stable depuis 3 ans ; 6 088 candidats en phase principale en 2024.\n- Parmi les admis néo-bacheliers : 56 % mention très bien (dont 33 % avec félicitations), 10 % mention bien — et parmi les candidats de terminale en position de recevoir une proposition, 100 % étaient en bac général.\n- Frais de scolarité 2026 : de 0 à 44 700 € pour les trois ans du bachelor, calculés en fonction du revenu des parents si la résidence fiscale se situe dans l'Espace économique européen.\n- Sciences Po Paris fixe lui-même ses conditions d'admission (Légifrance) ; il recrute aussi sur ses campus régionaux via Parcoursup (Reims, Nancy, Poitiers, Le Havre, Dijon, Menton), avec des taux d'accès de 3 à 14 %.\n\n**Ce que contient le dossier**\nParcoursup transmet aux formations tes bulletins de première et de terminale, tes notes du bac, la rubrique « Activités et centres d'intérêt », la fiche Avenir remplie par ton lycée, et le cas échéant une lettre de motivation et des pièces complémentaires demandées par la formation (Parcoursup). Les formations sélectives classent les candidatures selon des critères affichés, et certaines organisent en plus des épreuves écrites ou orales (Parcoursup).\n\n**Les autres Sciences Po (IEP régionaux)**\nChaque IEP recrute après vérification des aptitudes et des connaissances, selon son propre règlement (Légifrance). Taux d'accès 2025 : Grenoble 21 %, Bordeaux 15 %, Rennes 15 %, Saint-Germain-en-Laye 15 %, Toulouse 15 %, Strasbourg 13 %, Aix 10 %, Lyon 8 %, Lille 5 %.\n\nJe n'ai pas le détail des modalités propres à Sciences Po Paris (pièces demandées, éventuelles épreuves) : elles sont sur sa fiche Parcoursup et sur son site.\n\nTu vises Paris ou un IEP plus proche de chez toi ? Dis-moi ta région et je te donne les chiffres des formations autour de toi.\n\nSources :\n- Légifrance : « Code de l'éducation (extraits : diplômes du travail social, écoles d'art et de design, instituts d'études politiques) - Légifrance », https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006071191 (relevé le 2026-10-27)\n- Parcoursup : « Comment les formations examinent les candidatures ? | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357 (relevé le 2026-09-27)",
+     "sources_front": [
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:25777",
+       "nom": "psup:25777",
+       "sources_ids": [
+        "parcoursup_2025",
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "onisep_ideo_actions_es"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:25825",
+       "nom": "psup:25825",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:31212",
+       "nom": "psup:31212",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:35694",
+       "nom": "psup:35694",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:47562",
+       "nom": "psup:47562",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:25933",
+       "nom": "psup:25933",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:25824",
+       "nom": "psup:25824",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:25836",
+       "nom": "psup:25836",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:31216",
+       "nom": "psup:31216",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:31975",
+       "nom": "psup:31975",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:25833",
+       "nom": "psup:25833",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:31099",
+       "nom": "psup:31099",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:31214",
+       "nom": "psup:31214",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:17181",
+       "nom": "psup:17181",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:25934",
+       "nom": "psup:25934",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:25935",
+       "nom": "psup:25935",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:25827",
+       "nom": "psup:25827",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:25828",
+       "nom": "psup:25828",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:25829",
+       "nom": "psup:25829",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:25837",
+       "nom": "psup:25837",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:25830",
+       "nom": "psup:25830",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:25835",
+       "nom": "psup:25835",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:35695",
+       "nom": "psup:35695",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:25826",
+       "nom": "psup:25826",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "procedure",
+       "id": "legi-code-education-chaines",
+       "nom": "Légifrance",
+       "titre": "Code de l'éducation (extraits : diplômes du travail social, écoles d'art et de design, instituts d'études politiques) - Légifrance",
+       "provenance": "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006071191"
+      },
+      {
+       "source": "procedure",
+       "id": "psup-examen-candidatures",
+       "nom": "Parcoursup",
+       "titre": "Comment les formations examinent les candidatures ? | Parcoursup",
+       "provenance": "https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357"
+      }
+     ],
+     "sources_metiers": [],
+     "f06_declenche": [],
+     "citations": [
+      "legi-code-education-chaines-09",
+      "psup-examen-candidatures-02",
+      "psup-examen-candidatures-04",
+      "legi-code-education-chaines-08"
+     ],
+     "verification_finale": {},
+     "source_onisep_ajoutee": null
+    }
+   ]
+  },
+  {
+   "id": "S7",
+   "conversation_id": "metiers-v06-v2s-p1-s7-9613f0e6896d",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Magistrat, il faut quel diplôme ?",
+     "reponse": "Pour devenir magistrat, il faut un diplôme de niveau bac+4 minimum (le plus souvent en droit) et réussir le concours d'entrée de l'École nationale de la magistrature (ENM).\n\n**Le concours**\n- Il s'adresse aux étudiants (bac+4 ou plus), aux agents publics et aux professionnels du privé en reconversion ; il faut des connaissances solides en droit, un diplôme de niveau bac+4 minimum, et 50 ans et 5 mois au plus au 1er janvier 2026 pour le concours 2026 (Ministère de la Justice).\n- Étudiant ou jeune diplômé, tu t'inscris au premier concours (Ministère de la Justice).\n\n**Après le concours**\n- Les lauréats deviennent auditeurs de justice : une formation rémunérée de 31 mois à l'ENM (Ministère de la Justice).\n\nLe chemin classique : une licence de droit (3 ans), puis un master 1 (bac+4), et le concours. Je n'ai pas la fiche métier détaillée du magistrat dans mes sources : regarde la fiche Onisep du métier ou parle-en à un conseiller.\n\nTu es en terminale ? Dis-moi ta voie et ta ville, et je peux te chercher des licences de droit près de chez toi.\n\nSources :\n- Ministère de la Justice : « Magistrat : inscriptions au concours d'accès à l'École nationale de la magistrature », https://www.justice.gouv.fr/actualites/actualite/magistrat-inscriptions-au-concours-dacces-lenm-sont-ouvertes (relevé le 2026-10-27)",
+     "erreur": null,
+     "cout_usd": 0.04332,
+     "cout_facture_usd": 0.011386,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2003,
+       "sortie": 27,
+       "non_mesures": 0
+      },
+      "zai-glm-5-3": {
+       "appels": 3,
+       "entree": 26129,
+       "sortie": 1459,
+       "non_mesures": 0
+      },
+      "mistral-embed-2312": {
+       "appels": 1,
+       "entree": 29,
+       "sortie": 0,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 1976,
+      "zai-glm-5-3": 25344,
+      "mistral-embed-2312": 0
+     },
+     "latence_s": 5.94,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2003,
+       "sortie": 27,
+       "cache": 1976,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 8453,
+       "sortie": 79,
+       "cache": 8384,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 8576,
+       "sortie": 353,
+       "cache": 8448,
+       "drain_s": null
+      },
+      {
+       "modele": "mistral-embed-2312",
+       "type": "embed",
+       "entree": 29,
+       "sortie": 0,
+       "cache": null,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 9100,
+       "sortie": 1027,
+       "cache": 8512,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "metiers",
+       "arguments": {
+        "metier": "magistrat"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "« magistrat » : ce métier n'est relié à aucune formation dans les sources de Clairière (information interne). Pour l'élève : dis ce que la fiche métier dit de l'accès s'il y en a une, et oriente vers la fiche Onisep du métier ou un conseiller ; ne parle pas de base. Métiers proches que je connais : ['ingénieur/e forestier/ère', \"mosaïste d'art\"].",
+       "ids_rendus": []
+      },
+      {
+       "nom": "chercher_connaissance",
+       "arguments": {
+        "question": "Comment devenir magistrat : concours de l'École nationale de la magistrature, diplôme requis",
+        "theme": "T5"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "3 section(s) trouvée(s) pour « Comment devenir magistrat : concours de l'École nationale de la magistrature, diplôme requis ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[justice-concours-enm-2026-02]] Ministère de la Justice, « Magistrat : inscriptions au concours d'accès à l'École nationale de la magistrature », relevé le 2026-10-27, concours 2026, en vigueur\nMagistrat : l'étudiant ou le nouveau diplômé s'inscrit au premier concours de l'ENM\nVous êtes étudiant ou nouvellement diplômé : inscrivez-vous au premier concours\n\n[[justice-concours-enm-2026-03]] Ministère de la Justice, « Magistrat : inscriptions au concours d'accès à l'École nationale de la magistrature », relevé le 2026-10-27, concours 2026, en vigueur\nLes lauréats deviennent auditeurs de justice : formation rémunérée de 31 mois\nLes lauréats aux concours deviennent auditeurs de justice. Ils suivent une formation rémunérée d’une durée de 31 mois à l’ École nationale de la magistrature\n\n[[justice-concours-enm-2026-01]] Ministère de la Justice, « Magistrat : inscriptions au concours d'accès à l'École nationale de la magistrature », relevé le 2026-10-27, concours 2026, en vigueur\nMagistrat : qui peut s'inscrire aux concours de l'ENM (étudiants à bac + 4, diplôme de niveau bac + 4 minimum)\nQui peut s’inscrire ? Les concours d’entrée à l’ENM s’adressent aux étudiants (bac+4 ou plus), aux agents publics et aux professionnels du secteur privé en reconversion. Quel que soit votre profil, vous devrez : posséder de solides connaissances techniques en droit être titulaire d’un diplôme de niveau bac+4 minimum être âgé de 50 ans et cinq mois maximum au 1er janvier 2026.",
+       "ids_rendus": []
+      }
+     ],
+     "verifications": [
+      {}
+     ],
+     "brouillons": [
+      "Pour devenir magistrat, il faut un diplôme de niveau bac+4 minimum (le plus souvent en droit) et réussir le concours d'entrée de l'École nationale de la magistrature (ENM).\n\n**Le concours**\n- Il s'adresse aux étudiants (bac+4 ou plus), aux agents publics et aux professionnels du privé en reconversion ; il faut des connaissances solides en droit, un diplôme de niveau bac+4 minimum, et 50 ans et 5 mois au plus au 1er janvier 2026 pour le concours 2026 [[justice-concours-enm-2026-01]].\n- Étudiant ou jeune diplômé, tu t'inscris au premier concours [[justice-concours-enm-2026-02]].\n\n**Après le concours**\n- Les lauréats deviennent auditeurs de justice : une formation rémunérée de 31 mois à l'ENM [[justice-concours-enm-2026-03]].\n\nLe chemin classique : une licence de droit (3 ans), puis un master 1 (bac+4), et le concours. Je n'ai pas la fiche métier détaillée du magistrat dans mes sources : regarde la fiche Onisep du métier ou parle-en à un conseiller.\n\nTu es en terminale ? Dis-moi ta voie et ta ville, et je peux te chercher des licences de droit près de chez toi."
+     ],
+     "phrases_retirees": [],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": false,
+     "c4_seul": false,
+     "metiers_nommes": [],
+     "suites_nommees": [],
+     "plafond_atteint": false,
+     "latence_s_pipeline": {
+      "filtre": 0.5,
+      "cerveau_et_verification": 5.32,
+      "total": 5.94
+     },
+     "appels_modele": [
+      {
+       "secondes": 0.58,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 334
+      },
+      {
+       "secondes": 1.24,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 1393
+      },
+      {
+       "secondes": 3.13,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 1074,
+       "raisonnement": 2959
+      }
+     ],
+     "etapes": [
+      "je cherche le chemin vers le métier magistrat",
+      "je cherche dans les procédures officielles : les diplômes et concours"
+     ],
+     "date_du_jour": "2026-10-13",
+     "reponse_brute": "Pour devenir magistrat, il faut un diplôme de niveau bac+4 minimum (le plus souvent en droit) et réussir le concours d'entrée de l'École nationale de la magistrature (ENM).\n\n**Le concours**\n- Il s'adresse aux étudiants (bac+4 ou plus), aux agents publics et aux professionnels du privé en reconversion ; il faut des connaissances solides en droit, un diplôme de niveau bac+4 minimum, et 50 ans et 5 mois au plus au 1er janvier 2026 pour le concours 2026 [[justice-concours-enm-2026-01]].\n- Étudiant ou jeune diplômé, tu t'inscris au premier concours [[justice-concours-enm-2026-02]].\n\n**Après le concours**\n- Les lauréats deviennent auditeurs de justice : une formation rémunérée de 31 mois à l'ENM [[justice-concours-enm-2026-03]].\n\nLe chemin classique : une licence de droit (3 ans), puis un master 1 (bac+4), et le concours. Je n'ai pas la fiche métier détaillée du magistrat dans mes sources : regarde la fiche Onisep du métier ou parle-en à un conseiller.\n\nTu es en terminale ? Dis-moi ta voie et ta ville, et je peux te chercher des licences de droit près de chez toi.",
+     "reponse_rendue": "Pour devenir magistrat, il faut un diplôme de niveau bac+4 minimum (le plus souvent en droit) et réussir le concours d'entrée de l'École nationale de la magistrature (ENM).\n\n**Le concours**\n- Il s'adresse aux étudiants (bac+4 ou plus), aux agents publics et aux professionnels du privé en reconversion ; il faut des connaissances solides en droit, un diplôme de niveau bac+4 minimum, et 50 ans et 5 mois au plus au 1er janvier 2026 pour le concours 2026 (Ministère de la Justice).\n- Étudiant ou jeune diplômé, tu t'inscris au premier concours (Ministère de la Justice).\n\n**Après le concours**\n- Les lauréats deviennent auditeurs de justice : une formation rémunérée de 31 mois à l'ENM (Ministère de la Justice).\n\nLe chemin classique : une licence de droit (3 ans), puis un master 1 (bac+4), et le concours. Je n'ai pas la fiche métier détaillée du magistrat dans mes sources : regarde la fiche Onisep du métier ou parle-en à un conseiller.\n\nTu es en terminale ? Dis-moi ta voie et ta ville, et je peux te chercher des licences de droit près de chez toi.\n\nSources :\n- Ministère de la Justice : « Magistrat : inscriptions au concours d'accès à l'École nationale de la magistrature », https://www.justice.gouv.fr/actualites/actualite/magistrat-inscriptions-au-concours-dacces-lenm-sont-ouvertes (relevé le 2026-10-27)",
+     "sources_front": [
+      {
+       "source": "procedure",
+       "id": "justice-concours-enm-2026",
+       "nom": "Ministère de la Justice",
+       "titre": "Magistrat : inscriptions au concours d'accès à l'École nationale de la magistrature",
+       "provenance": "https://www.justice.gouv.fr/actualites/actualite/magistrat-inscriptions-au-concours-dacces-lenm-sont-ouvertes"
+      }
+     ],
+     "sources_metiers": [],
+     "f06_declenche": [],
+     "citations": [
+      "justice-concours-enm-2026-01",
+      "justice-concours-enm-2026-02",
+      "justice-concours-enm-2026-03"
+     ],
+     "verification_finale": {},
+     "source_onisep_ajoutee": null
+    }
+   ]
+  }
+ ],
+ "plafond_facture_usd": 0.7,
+ "plafond_passe_usd": null,
+ "deja_facture_usd": 0.0,
+ "cout_total_usd": 0.422864,
+ "cout_total_facture_usd": 0.19441,
+ "arret": null,
+ "fin": "2026-10-29T10:57:42Z"
+}
