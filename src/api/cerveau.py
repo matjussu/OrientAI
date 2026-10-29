@@ -33,7 +33,9 @@ canary rougit) :
 - `modele_secours_non_controle` : le nom du modèle rendu par Mistral en secours n'est plus contrôlé ;
 - `appel_sans_cache` : l'entrée d'un appel abouti perd son cache (journal par appel, ordre 2026-10-26-1100) ;
 - `appel_non_journalise` : un appel abouti chez Scaleway n'écrit pas son entrée ;
-- `silence_ignoree` : le silence de Scaleway n'est plus surveillé, l'appel attend l'échéance sans basculer (B172).
+- `silence_ignoree` : le silence de Scaleway n'est plus surveillé, l'appel attend l'échéance sans basculer (B172) ;
+- `raisonnement_hors_banc`, `raisonnement_partiel_perdu` : le texte du raisonnement gardé sans le drapeau de banc, ou
+  jeté pour un appel coupé (`flux_scaleway`, ordre 2026-10-28-0840).
 
 Journal par appel (ordre 2026-10-26-1100, go de Matteo 13470) : chaque entrée de `Releve.fournisseurs` porte aussi les
 jetons de la réponse (`comptage.detail_appel` : entree, cache, sortie, raisonnement, fin, et cache_cree chez Scaleway).
@@ -56,7 +58,8 @@ FOURNISSEURS = ("mistral", "scaleway")
 # signalé à Jarvis au point d'étape).
 STATUTS_BASCULE = frozenset({401, 403, 423, 429})
 SABOTAGES = ("scaleway_en_panne", "bascule_absente", "depassement_rejoue", "modele_secours_non_controle",
-             "appel_sans_cache", "appel_non_journalise", "silence_ignoree")
+             "appel_sans_cache", "appel_non_journalise", "silence_ignoree", "raisonnement_hors_banc",
+             "raisonnement_partiel_perdu")
 
 
 def _sabotage() -> str | None:
@@ -85,7 +88,10 @@ def sante(c: dict) -> dict:
                  "secours": {"fournisseur": "mistral", "modele": MODELE, "serveur": SERVEUR}, "silence_s": SILENCE_S}
     else:
         actif = {"actif": "mistral", "modele": MODELE, "serveur": SERVEUR, "secours": None}
-    return {**actif, "demande": c["demande"], "anomalie": c["anomalie"], "sabotage": _sabotage()}
+    from src.api.flux_scaleway import DRAPEAU_RAISONNEMENT
+    banc = {"banc_raisonnement": True} if os.environ.get(DRAPEAU_RAISONNEMENT) == "1" else {}
+    # Le drapeau de banc n'apparaît que posé : absent, le bloc est celui d'avant (ordre des clés gardé, moniteurs).
+    return {**actif, "demande": c["demande"], "anomalie": c["anomalie"], "sabotage": _sabotage(), **banc}
 
 
 def doit_basculer(e: Exception) -> bool:
@@ -191,12 +197,13 @@ class ClientCerveau:
         self.nouveau_releve()
 
     def mesure_flux(self) -> dict:
-        """Premier octet et plus long silence du dernier appel à Scaleway (B172), puis remis à zéro : un appel qui
-        n'est pas passé par le transport n'hérite pas de la mesure du précédent."""
+        """Premier octet et plus long silence du dernier appel à Scaleway (B172), et au banc le texte du raisonnement
+        (`flux_scaleway.capture_raisonnement`), puis remis à zéro : un appel qui n'est pas passé par le transport
+        n'hérite pas de la mesure du précédent."""
         m = getattr(self.flux, "mesure", None) or {}
         if self.flux is not None:
             self.flux.mesure = None
-        return {k: m[k] for k in ("premier_octet_s", "silence_max_s") if k in m}
+        return {k: m[k] for k in ("premier_octet_s", "silence_max_s", "raisonnement_texte") if k in m}
 
     def nouveau_releve(self):
         from src.eval.multiversion.comptage import Releve

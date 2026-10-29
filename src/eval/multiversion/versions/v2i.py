@@ -22,6 +22,15 @@ TOURS_PREVUS = 79
 PART_ERREURS_MAX = 0.10
 
 
+def _appels_cerveau(releve) -> list[dict] | None:
+    """Une entrée par appel au cerveau chez Scaleway, échecs compris (`ClientCerveau`, `releve.fournisseurs`) : ce que
+    le journal du tour de la prod écrit dans `appels`. `appels` ci-dessous ne garde que les appels aboutis ; un appel
+    coupé par l'échéance n'y figure pas, ni le texte de son raisonnement (drapeau `ORIENTIA_BANC_RAISONNEMENT`, ordre
+    2026-10-28-0840). None avec le client Mistral seul."""
+    f = getattr(releve, "fournisseurs", None)
+    return None if f is None else [dict(x) for x in f]
+
+
 class V2I:
     nom = "v2i"
     fils = 1
@@ -67,13 +76,14 @@ class V2I:
         except Exception as e:
             e.usage, e.appels = releve.par_modele(), [vars(a) for a in releve.appels]
             e.cout_facture_usd = cout_facture(releve)
+            e.appels_cerveau = _appels_cerveau(releve)
             raise
         return {"reponse": r["reponse"], "sources": [
                     {"titre": s["id"], "etablissement": None, "ville": None, "source": s["source_id"], "score": None,
                      "texte": ""} for s in r["sources"]],
                 "source_positions": [], "usage": releve.par_modele(), "appels": [vars(a) for a in releve.appels],
                 "cout_facture_usd": cout_facture(releve), "cache": releve.cache_par_modele(),
-                "trace": r["trace"], "modele": self.modele}
+                "appels_cerveau": _appels_cerveau(releve), "trace": r["trace"], "modele": self.modele}
 
 
 VERSION = V2I

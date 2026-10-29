@@ -67,6 +67,8 @@ def ecarts_cerveau(cerveau, permis: list | None) -> list[str]:
         e.append(f"cerveau : {cerveau['anomalie']}")
     if cerveau.get("sabotage"):
         e.append(f"levier de test posé : ORIENTIA_SABOTAGE_CERVEAU={cerveau['sabotage']}")
+    if cerveau.get("banc_raisonnement"):
+        e.append("drapeau de banc posé : ORIENTIA_BANC_RAISONNEMENT=1")
     return e
 
 

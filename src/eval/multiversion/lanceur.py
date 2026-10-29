@@ -171,7 +171,8 @@ def _jouer_conversation(version, item: dict, banc: str) -> list[dict]:
         except Exception as e:  # noqa: BLE001 - une panne n'arrête pas le banc, elle est gardée et comptée
             r = {"reponse": "", "sources": [], "source_positions": [], "usage": getattr(e, "usage", {}) or {},
                  "trace": getattr(e, "trace", {}) or {}, "appels": getattr(e, "appels", None),
-                 "cout_facture_usd": getattr(e, "cout_facture_usd", None)}
+                 "cout_facture_usd": getattr(e, "cout_facture_usd", None),
+                 "appels_cerveau": getattr(e, "appels_cerveau", None)}
             erreur = f"{type(e).__name__}: {e}\n{traceback.format_exc()[-800:]}"
         c, nm = cout(r.get("usage") or {})
         tours.append({"id": item["id"], "turn": turn, "persona": item["persona"], "domaine": item.get("domaine"),
@@ -181,7 +182,10 @@ def _jouer_conversation(version, item: dict, banc: str) -> list[dict]:
                       "source_positions": r.get("source_positions") or [], "usage": r.get("usage") or {},
                       "appels": r.get("appels"), "cout_usd": round(c, 6), "non_mesures": nm,
                       "cout_facture_usd": r.get("cout_facture_usd"),
-                      "trace": r.get("trace") or {}, "model": r.get("modele")})
+                      "trace": r.get("trace") or {}, "model": r.get("modele"),
+                      # Versions servies par `ClientCerveau` (v2i et suivantes) : une entrée par appel au cerveau,
+                      # échecs compris ; None pour les autres.
+                      "appels_cerveau": r.get("appels_cerveau")})
         history = history + [{"role": "user", "content": question},
                              {"role": "assistant", "content": r.get("reponse") or "(erreur)"}]
     return tours

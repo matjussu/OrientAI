@@ -22,6 +22,15 @@ le même objet qu'avant.
 
 Levier de falsification (règle 9), `ORIENTIA_SABOTAGE_CERVEAU=silence_ignoree` : le silence n'est plus surveillé, le
 transport attend l'échéance comme l'appel d'avant (le défaut du 27/10 revient).
+
+Texte du raisonnement, au banc seulement (ordre 2026-10-28-0840, point 1, décision de Jarvis du 29/10) : avec
+`ORIENTIA_BANC_RAISONNEMENT=1`, `mesure` garde aussi `raisonnement_texte`, le raisonnement reçu dans le flux, y compris
+celui d'un appel coupé par l'échéance (les morceaux lus avant le `ReadTimeout`). Sans lui, la trace n'a que des comptes
+de jetons : le SDK Mistral jette `reasoning_content` de la réponse rassemblée (vérifié hors ligne le 29/10,
+`docs/chiffres/PROPOSITION-voie-designation.md`, section 1). Le drapeau n'est jamais posé en prod : `/health` le montre
+(`cerveau.banc_raisonnement`) et le canary rougit. Absent, le transport est celui de `main` à l'octet
+(`tests/api/test_flux_raisonnement.py`, témoin figé). Leviers : `raisonnement_hors_banc` (le texte est gardé sans le
+drapeau), `raisonnement_partiel_perdu` (le texte d'un appel coupé est jeté).
 """
 from __future__ import annotations
 
@@ -38,6 +47,7 @@ import httpx
 # jetons de raisonnement). 15 s : au-dessus de tout premier octet mesuré sur ce modèle, plus de vingt fois le plus long
 # silence en cours de réflexion.
 SILENCE_S = 15.0
+DRAPEAU_RAISONNEMENT = "ORIENTIA_BANC_RAISONNEMENT"
 
 
 class FournisseurMuet(httpx.TransportError):
@@ -47,6 +57,24 @@ class FournisseurMuet(httpx.TransportError):
 def _sabotage() -> str | None:
     from src.api.cerveau import _sabotage as s
     return s()
+
+
+def capture_raisonnement() -> bool:
+    """Le drapeau de banc qui garde le texte du raisonnement dans `mesure` (jamais posé en prod)."""
+    return os.environ.get(DRAPEAU_RAISONNEMENT) == "1" or _sabotage() == "raisonnement_hors_banc"
+
+
+def _raisonnement(morceaux: list[dict]) -> str:
+    """Le texte du raisonnement des morceaux reçus, lu comme `_rassembler` le lit. Une ligne pas encore finie quand le
+    flux est coupé n'y est pas (elle reste dans le tampon)."""
+    texte = []
+    for m in morceaux:
+        for ch in m.get("choices") or []:
+            d = ch.get("delta") or {}
+            r = d.get("reasoning_content") or d.get("reasoning")
+            if isinstance(r, str):
+                texte.append(r)
+    return "".join(texte)
 
 
 def _rassembler(morceaux: list[dict]) -> dict:
@@ -113,6 +141,8 @@ class TransportFlux(httpx.BaseTransport):
                                                      "read": silence}})
         t0 = self.horloge()
         self.mesure = mesure = {"premier_octet_s": None, "silence_max_s": None}
+        if capture_raisonnement():
+            mesure["raisonnement_texte"] = ""          # au banc, un appel sans aucun octet le dit aussi
 
         def muet(e: Exception) -> Exception:
             ecoule = self.horloge() - t0
@@ -165,6 +195,8 @@ class TransportFlux(httpx.BaseTransport):
         finally:
             reponse.close()
             mesure["secondes"] = round(self.horloge() - t0, 3)
+            if capture_raisonnement() and (fini or _sabotage() != "raisonnement_partiel_perdu"):
+                mesure["raisonnement_texte"] = _raisonnement(morceaux)
         if not fini and not any(ch.get("finish_reason") for m in morceaux for ch in m.get("choices") or []):
             raise httpx.RemoteProtocolError("flux de Scaleway interrompu avant sa fin")
         return httpx.Response(200, headers={"content-type": "application/json"},
