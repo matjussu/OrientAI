@@ -194,3 +194,11 @@ deux côtés. Contrôle d'artefacts après chaque conversation, pour les deux ve
 fait 1 faute (V-SAN-13.0) contre 2 pour la v2r (V-SAN-20.0, V-SAN-06.0), et la v2s évite les deux fautes de la v2r. Le
 défaut résiduel (généralisation chiffrée plus étroite que l'ensemble rendu) est inscrit au lot du vérificateur des
 chiffres (BACKLOG B279). Verdict complet présenté à Matteo, qui garde la décision de prod.
+
+## Avenant 4 (29/10/2026, ~16h50 Paris), décision de Jarvis du 29/10 (16h45), dans l'enveloppe de Matteo (13774)
+
+Écrit et poussé AVANT l'appel. Le rejeu de D8 s'est arrêté sur la garde de budget avant la dernière conversation côté v2s
+(V-INF-05, passe 2), le seul tour qui peut faire changer le verdict (écart +1 sur les 24 tours communs ; +2 ou +3 possible).
+Ce tour est joué seul ; **plafond du rejeu porté de 5,00 à 5,40 USD** (registre de la passe 2 à 3,00 pour laisser passer
+la réserve de 0,42) ; enveloppe totale ~17,06 sur 20,70. **La lecture écrite d'avance s'applique telle quelle au résultat,
+quel qu'il soit.**
