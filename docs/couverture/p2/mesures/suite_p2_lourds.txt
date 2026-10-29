@@ -6,3 +6,8 @@
 1 tests/test_socle_debouches.py 1 failed, 28 passed in 227.44s (0:03:47) | C: 29 Go, mém. 3781 Mo
    FAILED tests/test_socle_debouches.py::test_vue_ne_rend_aucun_lien_a_relire - ...
 # fin 2026-10-29T10:38:10+01:00
+1 tests/test_visite_de_la_base.py 1 failed, 3 passed in 101.83s (0:01:41) | C: 30 Go, mém. 3795 Mo
+   FAILED tests/test_visite_de_la_base.py::test_lecture_seule_et_sorties - Asser...
+# fin 2026-10-29T10:40:50+01:00
+# fin 2026-10-29T10:42:04+01:00
+0 tests/test_visite_de_la_base.py (rejoué après B275, 29/10) vert
