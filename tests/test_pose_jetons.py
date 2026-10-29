@@ -70,17 +70,57 @@ def test_p1_mise_en_page_de_la_sortie_jamais_servie():
                                              "[[psup:39214#Places]]")
 
 
-@pytest.mark.parametrize("sortie, motif", [
-    (SORTIE.replace("[[psup:39214#Places]]", "[[psup:39214|Places]]"), "autre forme"),
-    (SORTIE.replace("psup:39213#Places", "psup:99999#Places"), "non rendu"),
-    (SORTIE.replace("[[psup:39214#Places]]", "[[psup:39214#Effectif]]"), "libelle_inconnu"),
-    (SORTIE.replace("[[psup:39214#Places]], et une proposition à", "[[psup:39214#Places]]"), "texte changé"),
-    (SORTIE.replace("[[psup:39214#Places]], et une proposition à [[psup:39214#Taux d'accès]]",
-                    "[[psup:39214#Places]][[psup:39214#Taux d'accès]]"), "accolés"),
+def test_p1_jeton_d_une_autre_forme_rejette_la_sortie():
+    r = pj.controler(ENTREE, SORTIE.replace("[[psup:39214#Places]]", "[[psup:39214|Places]]"), VALEURS, IDS)
+    assert not r["ok"] and "autre forme" in r["motif"]
+
+
+def test_p1_jetons_accoles_rejettent_la_sortie():
+    sortie = SORTIE.replace("[[psup:39214#Places]], et une proposition à [[psup:39214#Taux d'accès]]",
+                            "[[psup:39214#Places]][[psup:39214#Taux d'accès]]")
+    assert pj.controler(ENTREE, sortie, VALEURS, IDS)["motif"] == "jetons accolés"
+
+
+@pytest.mark.parametrize("sortie, motif, garde", [
+    (SORTIE.replace("psup:39213#Places", "psup:99999#Places"), "non rendu", "50 places"),
+    (SORTIE.replace("[[psup:39214#Places]]", "[[psup:39214#Effectif]]"), "libelle_inconnu", "60 places"),
 ])
-def test_p1_jeton_mal_forme_ou_capture_impossible_rejete(sortie, motif):
-    r = pj.controler(ENTREE, sortie, VALEURS, IDS)
-    assert not r["ok"] and motif.split()[0] in r["motif"]
+def test_p1_jeton_fautif_ecarte_seul_son_nombre_v8_reste(sortie, motif, garde):
+    """Sonde du 29/10 : un seul jeton ambigu rejetait 17 jetons justes. Le jeton fautif est écarté seul ; le nombre de la
+    v8 reste à sa place, sous le vérificateur d'aujourd'hui."""
+    r = pj.appliquer(ENTREE, sortie, VALEURS, IDS)
+    assert r["ok"] and not r["repli"] and motif in r["motif"] and garde in r["texte"]
+    assert len(r["paires"]) == 3
+
+
+def test_p2_plus_de_garde_son_sens_et_concorde():
+    """Sonde du 29/10, V-INF-03.0 : « plus de 8 sur 10 » pour 87 % est juste."""
+    r = pj.appliquer("La Salle [[psup:39214]] : plus de 4 sur 10 des candidats.",
+                     "La Salle [[psup:39214]] : [[psup:39214#Taux d'accès~]] des candidats.", VALEURS, IDS)
+    assert r["paires"][0]["concorde"] and r["texte"].startswith("La Salle [[psup:39214]] : plus de [[psup:39214#")
+    r = pj.controler("La Salle [[psup:39214]] : plus de 1 sur 2 des candidats.",
+                     "La Salle [[psup:39214]] : [[psup:39214#Taux d'accès~]] des candidats.", VALEURS, IDS)
+    assert not r["paires"][0]["concorde"]                  # 44 % n'est pas « plus de 1 sur 2 »
+
+
+def test_p2_fraction_coupee_par_le_modele_lue_entiere():
+    """Sonde du 29/10, V-INF-10.0 : « 3 candidats sur [[...]] » ; la valeur dite est 3 sur 4, pas 4."""
+    r = pj.appliquer("Saint-Charles [[psup:39214]] : en 2024, 2 candidats sur 5 ont reçu une proposition.",
+                     "Saint-Charles [[psup:39214]] : en 2024, 2 candidats sur [[psup:39214#Taux d'accès@2024~]] ont "
+                     "reçu une proposition.", VALEURS, IDS)
+    (p,) = r["paires"]
+    assert p["ecrit"] == "2 candidats sur 5" and p["dit"] == 40 and p["concorde"]
+    assert "sur [[" not in r["texte"]
+
+
+def test_p3_libelle_complet_quand_deux_notions_partagent_le_nom_court():
+    v = VALEURS + [{"valeur": 30.0, "unite": "pct", "id": SC, "cle": "acces_terminales_generale@2025",
+                    "source_id": "s", "libelle": "Accès des terminales (générale)"},
+                   {"valeur": 12.0, "unite": "pct", "id": SC, "cle": "acces_terminales_techno@2025",
+                    "source_id": "s", "libelle": "Accès des terminales (technologique)"}]
+    lignes = pj.liste_valeurs(v).splitlines()
+    assert f"{SC} | Accès des terminales (générale) | 2025 | 30 %" in lignes
+    assert f"{SC} | Taux d'accès | 2025 | 44 %" in lignes                 # sans collision : le nom court
 
 
 def test_p1_capture_trop_large_rejetee():
@@ -184,3 +224,54 @@ def test_p1_pres_de_garde_son_sens():
     r = pj.appliquer("Saint-Charles [[psup:39214]] : près de 44 % des candidats.",
                      "Saint-Charles [[psup:39214]] : près de [[psup:39214#Taux d'accès]] des candidats.", VALEURS, IDS)
     assert r["ok"] and r["texte"] == "Saint-Charles [[psup:39214]] : près de [[psup:39214#Taux d'accès]] des candidats."
+
+
+def test_p1_zone_du_modele_plus_large_que_le_nombre_texte_de_l_entree_garde():
+    """Sonde du 29/10 : le modèle remplace « 540 candidats » ou « taux d'accès 51 % » en bloc. La zone contient un seul
+    nombre : seul ce nombre est remplacé, dans l'entrée, et les mots de la zone restent."""
+    entree = "Montperrin [[psup:39213]] : 50 places, et un taux d'accès de 47 % en 2025."
+    sortie = "Montperrin [[psup:39213]] : [[psup:39213#Places]], et un [[psup:39213#Taux d'accès]]."
+    r = pj.appliquer(entree, sortie, VALEURS, IDS)
+    assert r["ok"] and [p["ecrit"] for p in r["paires"]] == ["50 places", "47 %"]
+    assert r["texte"] == ("Montperrin [[psup:39213]] : [[psup:39213#Places]], et un taux d'accès de "
+                          "[[psup:39213#Taux d'accès]] en 2025.")
+
+
+def test_p1_deux_jetons_separes_d_un_espace_ne_deplacent_aucun_mot():
+    """Le cas qui rougissait avec une capture large : chaque zone a un seul nombre, et le texte servi reste l'entrée."""
+    sortie = SORTIE.replace("[[psup:39214#Places]], et une proposition à [[psup:39214#Taux d'accès]]",
+                            "[[psup:39214#Places]] [[psup:39214#Taux d'accès]]")
+    r = pj.appliquer(ENTREE, sortie, VALEURS, IDS)
+    assert r["ok"] and all(p["concorde"] for p in r["paires"])
+    rendu = ch.rendre(r["texte"], VALEURS, IDS, PAR_ID)[0]
+    assert "Saint-Charles [[psup:39214]] : 60 places, et une proposition à 44 % des candidats." in rendu
+
+
+def test_p1_zone_a_deux_nombres_rejetee():
+    entree = "Saint-Charles [[psup:39214]] : 60 places et 44 % des candidats."
+    sortie = "Saint-Charles [[psup:39214]] : [[psup:39214#Places]] des candidats."
+    r = pj.appliquer(entree, sortie, VALEURS, IDS)
+    assert r["ok"] and "2 nombres" in r["motif"] and r["texte"] == entree      # écarté seul, la v8 reste
+
+
+def test_p1_zone_qui_avale_un_marqueur_rejetee():
+    entree = "Les deux autres [[psup:39214]] [[psup:39213]] : 44 % et 47 %."
+    sortie = "Les deux autres [[psup:39214#Places]] [[psup:39213]] : [[psup:39214#Taux d'accès]] et [[psup:39213#Taux d'accès]]."
+    assert not pj.controler(entree, sortie, VALEURS, IDS)["ok"]
+
+
+def test_p2_plus_de_laisse_hors_du_jeton_lu_dans_l_entree():
+    r = pj.appliquer("La Salle [[psup:39214]] : 44 % (plus de 4 sur 10).",
+                     "La Salle [[psup:39214]] : [[psup:39214#Taux d'accès]] (plus de [[psup:39214#Taux d'accès~]]).",
+                     VALEURS, IDS)
+    assert all(p["concorde"] for p in r["paires"])
+
+
+@pytest.mark.parametrize("ecrit, concorde", [("un peu moins d'2 sur 5", False), ("un peu plus d'2 sur 5", True),
+                                             ("un peu moins de 1 sur 2", True)])
+def test_p2_modificateur_avec_elision(ecrit, concorde):
+    """Sonde du 29/10, V-INF-03.0 : « un peu moins d'1 sur 2 » pour 44 % est juste ; 44 % n'est pas « moins de 2 sur 5 »."""
+    e = f"Saint-Charles [[psup:39214]] : {ecrit} des candidats."
+    sortie = e.replace(ecrit.split("d'")[-1].split("de ")[-1], "[[psup:39214#Taux d'accès~]]")
+    r = pj.controler(e, sortie, VALEURS, IDS)
+    assert r["ok"] and r["paires"][0]["concorde"] is concorde

@@ -1,2 +1,17 @@
 V-INF-02.0 glm-5.3 45.6 s 2862 4000 4000 REJET (texte changé (aucun jeton posé)) 0 jetons cumul 0.0305
 ARRÊT : le 1er appel n'a pas rendu l'artefact attendu
+V-INF-02.0 glm-5.3 10.8 s 2862 800 0 REJET (texte changé) 0 jetons cumul 0.0413
+V-INF-02.0 mistral-small-3.2-24b-instruct-2506 9.3 s 3194 795 None REJET (texte changé) 0 jetons cumul 0.0526
+V-INF-02.1 mistral-small-3.2-24b-instruct-2506 7.9 s 4214 719 None OK 4 jetons cumul 0.0656
+V-INF-02.1 glm-5.3 14.0 s 3775 1455 532 REJET ([[psup:7485#Accès des terminales]] : ambigu) 17 jetons cumul 0.0822
+V-INF-03.0 glm-5.3 20.6 s 2322 1701 549 REJET ([[psup:4694#Insertion, poursuite d'études~]] : ambigu) 21 jetons cumul 0.0974
+V-INF-03.0 mistral-small-3.2-24b-instruct-2506 11.7 s 2558 1019 None OK 8 jetons cumul 0.1088
+V-INF-05.0 mistral-small-3.2-24b-instruct-2506 6.4 s 4944 672 None REJET (texte changé) 0 jetons cumul 0.1230
+V-INF-05.0 glm-5.3 8.3 s 4157 1420 635 REJET (texte changé) 0 jetons cumul 0.1401
+V-INF-05.1 glm-5.3 9.0 s 6493 864 300 OK 5 jetons cumul 0.1586
+V-INF-05.1 mistral-small-3.2-24b-instruct-2506 4.7 s 7989 549 None OK 0 jetons cumul 0.1781
+V-INF-10.0 mistral-small-3.2-24b-instruct-2506 9.9 s 2924 867 None REJET (texte changé) 0 jetons cumul 0.1894
+V-INF-10.0 glm-5.3 10.4 s 2623 1514 589 REJET (texte changé) 0 jetons cumul 0.2040
+glm-5.3 durée médiane 10.615 rejets 5 sur 6 coût borne 0.0928
+mistral-small-3.2-24b-instruct-2506 durée médiane 8.632 rejets 3 sur 6 coût borne 0.0807
+fini, dépense (borne) 0.204026

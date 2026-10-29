@@ -11,15 +11,17 @@ agnostique du modèle : `client` est tout objet qui a `chat.complete` (SDK Mistr
 modèle et ses réglages sont des paramètres.
 
 Contrôles, sans modèle, dans `controler` :
-- mot pour mot : la sortie, chaque jeton ramené à une capture, doit s'apparier à toute la réponse d'entrée (un blanc
-  de la sortie accepte tout blanc). Un mot changé, ajouté ou retiré, et la sortie est rejetée ; l'appelant sert alors la
+- mot pour mot : la sortie, chaque jeton ramené à une zone courte d'une seule ligne, doit s'apparier à toute la réponse
+  d'entrée (un blanc de la sortie accepte tout blanc) ; chaque zone contient exactement un nombre, le seul que le code
+  remplace. Un mot changé, ajouté ou retiré, et la sortie est rejetée ; l'appelant sert alors la
   réponse v8 sous le contrôle d'aujourd'hui. Le texte rendu est construit depuis l'ENTRÉE, nombres capturés remplacés
   par leurs jetons : la sortie du modèle n'est jamais servie, pas même sa mise en page ;
 - concordance : le texte que chaque jeton remplace (« 24 % », « 1 sur 3 », « 108 places ») doit dire la valeur que le
   jeton désigne, dans la tolérance de l'arrondi (`TOLERANCES`). C'est le contrôle que le lot n'avait pas : un chiffre
   juste attaché à la mauvaise formation ressort ici, si la valeur de la formation désignée diffère ;
-- un jeton invalide (identifiant non rendu, libellé inconnu, ambigu) ou d'une autre forme que `[[id#Libellé]]` rejette
-  la sortie, comme un mot changé.
+- un jeton invalide (identifiant non rendu, libellé inconnu, ambigu), ou dont la zone n'a pas exactement un nombre, est
+  écarté seul : son nombre v8 reste dans le texte, sous le vérificateur d'aujourd'hui ; un jeton d'une autre forme que
+  `[[id#Libellé]]` rejette la sortie.
 Les règles de paire et de portée du lot (même proposition, portée nationale) restent celles de `chiffres`, appliquées
 ensuite au texte à jetons par l'appelant.
 
@@ -51,12 +53,21 @@ CONSIGNE = (
 # « environ » à la centaine ; valeur calculée par Clairière à la dizaine ; le reste exact.
 TOLERANCES = {"pct": 0.5, "fraction": ch.TOLERANCE_FRACTION, "centaine": 100.0, "dizaine": 10.0, "exact": 0.5}
 CAPTURE_MAX = 40          # caractères : au-delà, l'appel a remplacé plus qu'un nombre et son unité
-# Ce qu'un jeton peut remplacer : un nombre, ses modificateurs et son unité, ou une fraction. Strict, pour que la capture
-# n'avale jamais un mot : avec `.+?`, deux jetons séparés d'un espace prenaient « 60 » et « places, et une proposition à
-# 44 % » (test rouge du 29/10, `tests/test_pose_jetons.py`).
+# Un nombre, ses modificateurs et son unité, ou une fraction : ce que le code remplace par le jeton, dans l'ENTRÉE.
+# La zone que le modèle a remplacée (`ZONE`) peut être plus large (« 540 candidats », « taux d'accès 51 % », sonde du
+# 29/10) : le texte servi venant de l'entrée, seul ce nombre y change ; la zone doit en contenir exactement un, sinon
+# rien ne dit lequel le jeton désigne.
 _MODIF = r"(?:(?:environ|près de|plus de|moins de|presque)\s+)?"
 CAPTURE = (rf"(?:{_MODIF}\d+\s+(?:\w+\s+)?sur\s+\d+"
            rf"|{_MODIF}\d(?:[\d\u00a0\u202f]| (?=\d{{3}}\b))*(?:,\d+)?(?:\s?(?:%|€|euros?\b|places?\b))?)")
+NOMBRE_SEUL = re.compile(CAPTURE, re.IGNORECASE)
+_ANNEE = re.compile(r"(?:19|20)\d{2}")
+_DEBUT_FRACTION = re.compile(r"\d+\s+(?:\w+\s+)?sur\s+$", re.IGNORECASE)
+# « plus de », « un peu plus d' », « moins de »... (sonde du 29/10, V-INF-03.0 : « un peu moins d'1 sur 2 » pour 44 %).
+_PLUS = re.compile(r"^(?:un peu )?plus d(?:e\b|['’])", re.I)
+_MOINS = re.compile(r"^(?:un peu )?moins d(?:e\b|['’])", re.I)
+_MODIF_AVANT = re.compile(r"((?:un peu )?(?:plus|moins) d(?:e\s+|['’]\s*))$", re.IGNORECASE)
+ZONE = rf"[^\n\[\]]{{1,{CAPTURE_MAX}}}?"
 _ENVIRON_AVANT = re.compile(r"\benviron\s+$", re.IGNORECASE)
 
 _NOMBRE = re.compile(r"\d[\d\s  ]*(?:,\d+)?")
@@ -70,11 +81,18 @@ def _formation(v: dict) -> bool:
 def liste_valeurs(valeurs: list[dict]) -> str:
     """Une ligne par valeur de formation : identifiant | libellé | année | valeur (arrondie à l'unité)."""
     lignes, vues = [], set()
-    for v in valeurs:
-        if not _formation(v):
-            continue
-        libelle = ch.sans_parenthese_finale(v.get("libelle") or ch._notion(v["cle"]))
+    formations = [v for v in valeurs if _formation(v)]
+    # Deux notions au même nom court (« Accès des terminales (générale) » et « (technologique) ») : le nom court les
+    # confond et le jeton devient ambigu (sonde du 29/10, V-INF-02.1) ; on garde alors le libellé complet.
+    notions: dict[tuple, set] = {}
+    for v in formations:
+        court = ch.norme(ch.sans_parenthese_finale(v.get("libelle") or ch._notion(v["cle"])))
+        notions.setdefault((v["id"], court, ch._annee(v["cle"])), set()).add(ch._notion(v["cle"]))
+    for v in formations:
+        complet = v.get("libelle") or ch._notion(v["cle"])
+        court = ch.sans_parenthese_finale(complet)
         annee = ch._annee(v["cle"])
+        libelle = complet if len(notions[(v["id"], ch.norme(court), annee)]) > 1 else court
         cle = (v["id"], ch.norme(libelle), annee)
         if cle in vues:
             continue
@@ -147,18 +165,30 @@ def controler(entree: str, sortie: str, valeurs: list[dict], ids_rendus) -> dict
                 else {"ok": False, "motif": "texte changé (aucun jeton posé)", "paires": []})
     if any(x == "" for x in morceaux[1:-1]):
         return {"ok": False, "motif": "jetons accolés", "paires": []}
-    motif = "".join(re.escape(x).replace(r"\ ", r"\s+") + (f"({CAPTURE})" if i < len(jetons) else "")
+    motif = "".join(re.escape(x).replace(r"\ ", r"\s+") + (f"({ZONE})" if i < len(jetons) else "")
                     for i, x in enumerate(morceaux))
     a = re.fullmatch(motif, entree_n, re.DOTALL)
     if a is None:
         return {"ok": False, "motif": "texte changé", "paires": []}
     paires, fautes = [], []
     for k, m in enumerate(jetons):
-        capture = a.group(k + 1)
+        zone, debut_zone = a.group(k + 1), a.start(k + 1)
         id_, d = m.group(1), ch.analyser(m.group(2))[0]
-        if len(capture) > CAPTURE_MAX:
-            fautes.append(f"{m.group(0)} remplace « {capture[:CAPTURE_MAX]}… »")
+        nombres = list(NOMBRE_SEUL.finditer(zone))
+        if len(nombres) > 1:
+            # Une année nue (« en 2025 ») n'est pas une valeur : elle ne compte que s'il ne reste rien d'autre.
+            sans_annees = [n for n in nombres if not _ANNEE.fullmatch(n.group(0).strip())]
+            nombres = sans_annees or nombres
+        if len(nombres) != 1:
+            fautes.append(f"{m.group(0)} remplace « {zone} » ({len(nombres)} nombres)")
             continue
+        capture = nombres[0].group(0)
+        position = (debut_zone + nombres[0].start(), debut_zone + nombres[0].end())
+        # « 3 candidats sur [[...]] » : le modèle n'a remplacé que le dénominateur ; la valeur dite est la fraction.
+        debut = _DEBUT_FRACTION.search(entree_n[:position[0]])
+        if debut and re.fullmatch(r"\d+", capture.strip()):
+            position = (debut.start(), position[1])
+            capture = entree_n[position[0]:position[1]]
         if id_ not in set(ids_rendus or []):
             fautes.append(f"{m.group(0)} : identifiant non rendu")
             continue
@@ -171,17 +201,35 @@ def controler(entree: str, sortie: str, valeurs: list[dict], ids_rendus) -> dict
             fautes.append(f"{m.group(0)} remplace « {capture} », sans nombre")
             continue
         dit, fraction = lu
+        tol = _tolerance(v, fraction, capture)
+        # « plus de [[...]] » : le modificateur laissé hors du jeton se lit dans l'entrée, juste avant le nombre.
+        avant = _MODIF_AVANT.search(entree_n[:position[0]])
+        if avant and not (_PLUS.match(capture) or _MOINS.match(capture)):
+            capture_sens = f"{avant.group(1)}{capture}"
+        else:
+            capture_sens = capture
         if fraction and v["unite"] != "pct":
             concorde, ecart = False, None
+        elif _PLUS.match(capture_sens.strip()):
+            ecart = round(v["valeur"] - dit, 3)             # « plus de 8 sur 10 » pour 87 % : juste
+            concorde = ecart > -tol
+        elif _MOINS.match(capture_sens.strip()):
+            ecart = round(dit - v["valeur"], 3)
+            concorde = ecart > -tol
         else:
             ecart = round(abs(dit - v["valeur"]), 3)
-            concorde = ecart <= _tolerance(v, fraction, capture) or "concordance_ignoree" in leviers
-        paires.append({"jeton": m.group(0), "ecrit": capture, "position": a.span(k + 1), "dit": dit,
+            concorde = ecart <= tol
+        concorde = concorde or "concordance_ignoree" in leviers
+        # « plus de », « moins de », « près de » portent un sens : ils restent dans le texte, seul le nombre change.
+        modif = re.match(r"(?:plus de|moins de|près de|presque)\s+", capture, re.IGNORECASE)
+        if modif:
+            position = (position[0] + modif.end(), position[1])
+        paires.append({"jeton": m.group(0), "ecrit": capture, "zone": zone, "position": position, "dit": dit,
                        "valeur": v["valeur"], "ecart": ecart, "concorde": concorde,
                        "ecrit_par_le_code": ch.ecrire_valeur(v, d, False)})
-    if fautes:
-        return {"ok": False, "motif": "; ".join(fautes), "paires": paires}
-    return {"ok": True, "motif": None, "paires": paires}
+    # Un jeton fautif ne rejette pas la sortie : le texte venant de l'entrée, son nombre v8 y reste, sous le
+    # vérificateur d'aujourd'hui (sonde du 29/10 : un seul jeton ambigu rejetait 17 jetons justes).
+    return {"ok": True, "motif": "; ".join(fautes) or None, "paires": paires, "jetons_ecartes": fautes}
 
 
 def appliquer(entree: str, sortie: str, valeurs: list[dict], ids_rendus) -> dict:
