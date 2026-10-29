@@ -1,4 +1,14 @@
-# Mise en prod de la v2s (P2) : procédure (écrite le 29/10/2026, sections 1 à 4 EXÉCUTÉES, STOP avant la section 5)
+# Mise en prod de la v2s (P2) : procédure (écrite le 29/10/2026, EXÉCUTÉE le 29/10)
+
+> **EXÉCUTÉE le 29/10/2026, v2s en prod depuis 16:39Z (17h39 Paris).** Go de Jarvis à 16:31Z (go de Matteo 13803),
+> merge-approval de #297 dans le même message. §5 : variable posée et relue à 16:35:20Z, fusion de #297
+> `32abb9bb964ea2f2c64ce0bfa4459b5176765b6a` à 16:35:26Z (fenêtre de 6 s), un seul déploiement `2021cee0` SUCCESS vers
+> 16:39:39Z (commitHash = fusion). §6 : `/health` 9 sur 9 contre `main`, Scaleway, secours Mistral, filets VERTS, canary
+> run 40913810492 vert sur 32abb9bb, 3 questions VERTES (0,301594 USD), lignes de journal VERTES (v2s, aucun secours,
+> 12 appels sur 12 chez Scaleway, 1er appel de 8 450 à 8 459 jetons), `/health` après conforme. Mémoire : 800 Mo à
+> 16:41Z, au-dessus des ~600 extrapolés, cause non établie, à relire. Retour arrière non joué (aucun rouge). Trace :
+> `results/demo/2026-10-29-v2s-prod-temoins/RAPPORT.md`.
+
 
 > **État du 29/10 à 16:28Z (ordre 2026-10-29-1707, go de Matteo 13803).** §1 relevé de 16:14Z à 16:15Z : prod v2r
 > conforme (bcfb243c8b67, 53587eaf2615 / d85f7f1d4d0c, 7854a6a1a048, Scaleway, `silence_s` 15.0, `mistral_cle` ok,
@@ -111,7 +121,7 @@ C'est CE fichier qui part (recette, rejeu, témoin d'image) : `data/processed/ba
    autres dossiers inchangés ; **empreinte sur le volume** (fichiers retéléchargés puis `sha256sum`, égaux aux valeurs
    ci-dessus) ; aucun déploiement nouveau.
 
-## 5. Variable et fusion = mise en prod, en UN déploiement (sur l'ordre de prod)
+## 5. Variable et fusion = mise en prod, en UN déploiement (FAIT le 29/10, 16:35Z)
 
 Hors des minutes :15 à :35. Relire juste avant les lignes « Tour en cours », « Tête » et « PR » du §1.
 
@@ -125,7 +135,7 @@ Hors des minutes :15 à :35. Relire juste avant les lignes « Tour en cours », 
    du volume a pris jusqu'à 11 min). Un build en échec laisse l'ancien déploiement servir avec l'ANCIENNE variable :
    `/health` resterait v2r, section 6.1 rouge, puis section 7.
 
-## 6. Témoins après déploiement (budget 0,75 USD)
+## 6. Témoins après déploiement (budget 0,75 USD ; JOUÉS le 29/10, tous VERTS, 0,30 USD)
 
 Dossier : `results/demo/2026-10-29-v2s-prod-temoins/` (lanceur `temoins_prod.py`, version v2s exigée, seuil d'entrée du
 1er appel 8 600 relevé sur la recette ; contrôle à sec à faire sur les lignes du rejeu court avant le geste).
