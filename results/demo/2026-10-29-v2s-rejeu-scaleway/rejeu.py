@@ -131,7 +131,8 @@ def tours(sortie: Path, reprendre: bool = False) -> int:
                 print(out["arret"])
                 pire = "ROUGE"
                 break
-            cid = f"rejeu-v2s-{nom}-{uuid.uuid4().hex[:8]}"
+            # Le schéma n'accepte que [A-Za-z0-9_-] (src/api/schemas.py) : « V-SAN-13.0 » rendait un 422 (29/10).
+            cid = f"rejeu-v2s-{nom.replace('.', '_')}-{uuid.uuid4().hex[:8]}"
             res = lire_flux(client, URL, cle, ref["question"], cid, [])
             ev = res.get("evenements") or []
             fin = ev[-1] if ev and ev[-1].get("type") == "done" else {}
