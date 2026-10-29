@@ -16,6 +16,39 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 29/10/2026, 18h30 Paris : CHECKPOINT avant /clear (Claudette 2), voie (b) corrigée, éclaireur 2 proposé
+
+À reprendre de là demain, après le /clear :
+- **Ordre en cours** : 2026-10-28-0840 (vérificateur des chiffres, voie (b)). Branche `feat/verificateur-chiffres`,
+  worktree `~/projets/OrientIA-wt-vitesse2`.
+- **Fait aujourd'hui** :
+  - capture du raisonnement (drapeau de banc) ;
+  - rejeu du raisonnement ;
+  - cartographie de la réflexion (`docs/vitesse/CARTOGRAPHIE-reflexion.md`) ;
+  - banc de capture (`results/multiversion/2026-10-29_capture_reflexion/`) ;
+  - voie (b) : conception, sonde, branchement v2rb, éclaireur 1 (`results/multiversion/2026-10-29_eclaireur_voie_b/`).
+- **Correctifs après l'éclaireur 1** (`33423edd`) :
+  - B297 et B298 ;
+  - retrait de la phrase relevée seule ;
+  - rejeu hors ligne vert (`docs/chiffres/mesures/rejeu_voie_b/`) ;
+  - instrument `43150eec0758`, `src_v2_sha` 474a1ca7999c.
+- **En attente** : éclaireur 2 (`docs/chiffres/REGLE-eclaireur-voie-b-2.md`, 27 tours par bras, ~9,3 USD, plafond
+  11), présenté par Jarvis à Matteo le 30/10 au matin, avec le chantier vitesse issu de la cartographie. Aucun banc ce
+  soir.
+- **Avant l'éclaireur 2** (section 5 de sa règle) :
+  - lecture du tag avec C1a, C1b, C1c, C4 étendu, C5, avec témoins ;
+  - `jouer.sh` avec les gardes du 402 et de la 1re conversation ;
+  - empreintes et témoins de démarrage ;
+  - trois réponses choisies avant lecture.
+- **Fichier partagé** : `src/eval/multiversion/lanceur.py`, modifié aussi par Claudette 1 (4133401e) ; Jarvis
+  orchestrera la coexistence.
+- **BACKLOG** : B296 à B299 pris aujourd'hui, B300 à B319 libres.
+- **Pièges** :
+  - lancer le lanceur une conversation à la fois fausse tout contrôle « de la 1re conversation » ;
+  - `pgrep -f` se trouve lui-même ;
+  - le SDK Mistral jette `reasoning_effort="low"` (B296) ;
+  - une lecture de critère se témoigne sur un cas faux avant de servir.
+
 ## 29/10/2026, 18h00 Paris : banc de capture et éclaireur de la voie (b) JOUÉS ET LUS (Claudette 2), en attente
 
 - Go de Matteo 13795.
