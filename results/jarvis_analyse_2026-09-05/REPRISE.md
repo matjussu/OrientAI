@@ -16,6 +16,20 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 29/10/2026, ~18h50 Paris : PAUSE de Claudette 1 (Matteo, via Jarvis), aucun ordre en cours
+
+**Suite : aucune, jusqu'au prochain ordre de Jarvis.** Prod v2s stable : `/health` à 17:45Z v2s, ok, 6bc4f7b1fc4a,
+a54f69f9a042, Scaleway, `mistral_cle` ok, 3 conversations actives. PR de docs #300 fusionnée (`7abafae2`, go de Matteo
+13808), Railway SKIPPED (072c5f84).
+
+- Mémoire du service relue à 17:45Z : **318 Mo**, max 320 Mo sur les 10 dernières minutes, moyenne 458 Mo sur 1 h,
+  max 800 Mo sur 1 h. Le pic de 800 Mo (16:41Z) n'a pas duré : il tombe pendant la bascule de déploiement et juste
+  après le transfert SFTP de la base, cause exacte non établie. Le niveau de repos (318 Mo) est proche de celui de la
+  v2r (303 Mo à 16:14Z) : la base P2 (+41 Mo de fichier) ne l'a pas visiblement augmenté.
+- Merges du 29/10 : #297 (`32abb9bb`, déploiement `2021cee0`) et #300 (`7abafae2`, SKIPPED). La branche
+  `feat/couverture-l4-specifiques` est fusionnée ; le worktree `~/projets/OrientIA-wt-couv` est sur
+  `docs/reprise-v2s-pause`.
+
 ## 29/10/2026, ~17h45 Paris : v2s (P2) EN PROD depuis 17h39, témoins VERTS
 
 **Suite : relire la mémoire du service une heure après (800 Mo à 16:41Z, ~600 extrapolés, cause non établie) ; la
