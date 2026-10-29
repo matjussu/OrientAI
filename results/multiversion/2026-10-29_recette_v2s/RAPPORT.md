@@ -2,9 +2,12 @@
 
 Ordre 2026-10-28-0840, go de Matteo 13774 (enveloppe 20,70 USD), règle `REGLE.md` de ce dossier (copie du plan, 247f7a89e01b,
 et avenants 1 à 3). Cerveau servi par Mistral (`zai-glm-5-3`), date figée au 13/10/2026, juge Sonnet 5.5 medium sur
-abonnement. Contrôle d'artefacts après le 1er tour de chaque banc (règle de Matteo 13779). **Verdict : à trancher par
-Matteo** (section 6 de la règle : un point dur non concluant). D8 ci-dessous ; la décision sur le dernier tour du rejeu
-est attendue.
+abonnement. Contrôle d'artefacts après le 1er tour de chaque banc (règle de Matteo 13779).
+
+**Verdict (section 6 de la règle) : NON CONCLUANT, à trancher par Matteo.** Tous les points durs tenus, sauf D1b
+(« références » −0,101, une baisse de 0,14 ou moins : non concluant par la règle ; −0,042 hors des tours en échéance) ;
+D8, tombé sur des délais, est non imputable après le rejeu ciblé complet (écart +1 sur 26 tours) ; K-P2b inscrit
+« rouge, cause mesurée hors régression de P2 » (avenant 3). Aucune prod sans le go séparé de Matteo.
 
 ## 1. Ce qui a été joué
 
@@ -20,8 +23,8 @@ Empreintes vérifiées au démarrage de chaque banc : `src_v2_sha` 6bc4f7b1fc4a,
 | Lot v2 | 64 | 0 | 0,9005 | 1,00 |
 | **Recette** | **222** | | **10,2406** | 13,70 |
 | Éclaireurs (30 + 5 tours) | | | 1,5092 | 3,50 |
-| Rejeu ciblé de D8 (2 passes) | 50 | 0 hors 402 archivés | 5,0068 | 5,00 (avenant 2) |
-| **Total du train** | | | **16,7566** | 20,70 |
+| Rejeu ciblé de D8 (2 passes) | 52 | 0 hors 402 archivés | 5,2033 | 5,40 (avenants 2 et 4) |
+| **Total du train** | | | **16,9531** | 20,70 |
 
 Incidents : refus de facturation Mistral (HTTP 402, limite mensuelle du workspace) au vertical (6 tours, V-INF-02 à 05)
 puis au rejeu (V-INF-05, v2r, passe 1) ; lignes archivées à part, conversations rejouées après les hausses de limite de
@@ -36,14 +39,14 @@ Matteo (13790, 13798). Prod relue à chaque fois : `/health` vert, clé Mistral 
 | Dérive du juge | non | v2r rejugée 4,18 contre 4,21 à la recette P1 |
 | D2, D2bis, D3, D4, D6, D7, D9 | tenus | `controles_code_v2s.json`, témoins positifs rougis |
 | D5 | tenu à la lecture | code NON MESURÉ (témoin PIE-02), lu à la main comme en P1 : les pièges présents sont réfutés |
-| D8 | **voir section 3** | 6 échéances au vertical contre 2 pour la v2r |
+| D8 | **non imputable après rejeu** | 6 échéances au vertical contre 2 pour la v2r ; rejeu ciblé : E(v2s) 7, E(v2r) 6 sur 26 tours (section 3) |
 
 ## 3. Rejeu ciblé de D8 (`../2026-10-29_rejeu_v2s_d8/rejeu.json`)
 
 6 conversations (V-INF-14, V-SAN-01, V-SAN-05, V-SAN-20, V-INF-04, V-INF-05), 2 passes alternées, v2r sur son code de
-prod (90624c9f) et la base L3. Sur les 24 tours joués des deux côtés : E(v2s) 7, E(v2r) 6, écart +1 : **non imputable**
-selon la lecture écrite d'avance. Non joué : V-INF-05 de la passe 2 côté v2s (garde de budget au plafond de 5,00) ; ce
-tour peut faire passer l'écart à +2 (non concluant) ou +3 (échec confirmé) : décision demandée.
+prod (90624c9f) et la base L3. Passe 1 : E(v2s) 5, E(v2r) 5 (13 tours) ; passe 2 : E(v2s) 2, E(v2r) 1 (13 tours ; le
+dernier tour v2s, arrêté d'abord par la garde de budget, joué seul après l'avenant 4, sans échéance). **Total 26 tours :
+E(v2s) 7, E(v2r) 6, écart +1 : non imputable** selon la lecture écrite d'avance.
 
 ## 4. Critères K-P2 (`LECTURE-K-partielle.md`)
 

@@ -36,9 +36,10 @@
    }
   },
   "2": {
-   "tours_communs": 11,
+   "tours_communs": 13,
    "conversations_communes": [
     "V-INF-04",
+    "V-INF-05",
     "V-INF-14",
     "V-SAN-01",
     "V-SAN-05",
@@ -59,17 +60,14 @@
    },
    "hors_lecture_un_seul_cote": {
     "v2s": [],
-    "v2r": [
-     "V-INF-05.0",
-     "V-INF-05.1"
-    ]
+    "v2r": []
    }
   }
  },
  "total": {
   "v2s": 7,
   "v2r": 6,
-  "tours": 24,
+  "tours": 26,
   "ecart": 1,
   "verdict": "non imputable"
  }
