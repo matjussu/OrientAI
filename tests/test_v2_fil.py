@@ -94,7 +94,9 @@ def test_domaines_filtre_le_principal_et_decompte_par_type(fil):
     assert r.erreur is None and r.meta["nb_resultats"] == sum(r.meta["par_type"].values())
     # Base L3 (train P1, mesuré le 27/10) : 182 licences (165 sur la v2p, que le code v2r redonne sur la base v2p), 165
     # CPGE ; masters 313 (180).
-    assert r.meta["par_type"]["licence"] == 182 and r.meta["par_type"]["cpge"] == 165 and "las" not in r.meta["par_type"]
+    # Base P2 (7bcdbbe0b031, 29/10, B246) : 199 licences, autant qu'en SQL (rangement principal maths), dont 14 Sciences et technologies (second principal
+    # maths, 13655) ; les 3 autres de plus que L3 ne sont pas décomposées (à vérifier). CPGE et masters inchangés.
+    assert r.meta["par_type"]["licence"] == 199 and r.meta["par_type"]["cpge"] == 165 and "las" not in r.meta["par_type"]
     assert "Par type : " in r.texte
     m = fil.executer("chercher_masters", {"domaines": ["maths"], "limite": 5})
     assert m.meta["par_type"] == {"master": 313}

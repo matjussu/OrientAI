@@ -155,7 +155,9 @@ def test_seul_ce_qui_est_relu_est_lisible():
     # Relecture L3 13655 (recopiée par le lot L4, mesure du 27/10 sur la base L4 a664df8297eb) : + 315 liens des 91 diplômes
     # (397 proposés, 82 rejets R1) ; les 1 398 d'avant inchangés.
     assert lus == valides
-    assert len(lus) == 597 + 211 + 590 + 315, len(lus)
+    # Relecture P2 (13739, Base P2 (7bcdbbe0b031, 29/10, B246)) : + 110 liens des formations Onisep des spécifiques (B225, onisep_formation_min_requise)
+    # et + 1 lien du CRPE vers professeur des écoles (B201, L10).
+    assert len(lus) == 597 + 211 + 590 + 315 + 110 + 1, len(lus)
     assert (gm.ETAPES["m2e_nsi"], "met:MET.51") in lus                   # L8 relue (11812)
     assert ("dn:licence:INFORMATIQUE", "met:MET.554") not in lus          # retiré (R1)
     assert (gm.ETAPES["doctorat"], "met:MET.880") in lus                  # L5 relue (11551)

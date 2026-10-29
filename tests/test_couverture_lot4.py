@@ -142,7 +142,11 @@ def test_ciel_a_seul_a_un_principal_supplementaire():
     filieres = [x["filiere"] for x in _lire_domaines("principal_supplementaire.csv")]
     toutes = {r[0] for r in con.execute("SELECT id FROM formation WHERE filiere IN (%s)" % ",".join("?" * len(filieres)),
                                         filieres)}
-    assert len(ciel) == 297 and ciel <= toutes and sup == toutes
+    # Relecture L4, section 6 bis (13712) : une double relue garde ses deux principaux, sans le principal supplémentaire de
+    # sa filière. Base P2 (7bcdbbe0b031, 29/10) : les 2 doubles Sciences et technologies / Musicologie.
+    doubles = {x["id"] for x in _lire_domaines("doubles_licences.csv") if x["statut"] == "valide"}
+    assert sorted(toutes & doubles) == ["psup:19206", "psup:28459"]
+    assert len(ciel) == 297 and ciel <= toutes and sup == toutes - doubles
     for (cles,) in con.execute("SELECT group_concat(cle) FROM (SELECT id, cle FROM rangement_lu WHERE role = "
                                "'principal' AND id IN (SELECT id FROM formation WHERE filiere = ?) ORDER BY id, ordre) "
                                "GROUP BY id", (CIEL_A,)):

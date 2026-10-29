@@ -90,7 +90,8 @@ def test_d1_masters_sans_ligne_portent_leur_cause_mesuree():
     # Lot 1 éco-gestion : les 1 237 masters éco = 1 111 rattachements InserSup + 119 mentions absentes + 7 établissements
     # absents. Les 1 111 étaient « en relecture » (cachés) jusqu'à la décision de Matteo 13521 (26/10, section 6 de
     # RELECTURE-lot1.md validée) ; mesuré le 26/10 sur la base 2389eda134b9 : 0 en relecture, leur insertion est rendue.
-    assert raisons == {fil.RAISONS_MASTER["mention_absente"]: 23 + 119, fil.RAISONS_MASTER["etablissement_absent"]: 4 + 7}
+    # Base L3 (27/10, SUITE.md du 28/10) et Base P2 (7bcdbbe0b031, 29/10, B246) : 1 590 et 71, P2 n'ajoute aucun master.
+    assert raisons == {fil.RAISONS_MASTER["mention_absente"]: 1590, fil.RAISONS_MASTER["etablissement_absent"]: 71}
 
 
 @SANS_BASE

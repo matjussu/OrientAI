@@ -2156,6 +2156,10 @@ def couples_cites_v06(a: "AnalyseC5", enregistrements: dict) -> list[dict]:
         # Un diplôme écrit dans le texte d'un enregistrement cité (voie d'accès de la fiche Onisep) est le sien
         # (prototype du 06/10, Q5 : « les masters [...] comme voies d'accès [[f-voie]] » relevé à tort).
         textes = " " + " ".join(_norme_metier(e.get("texte") or "") for e in cites) + " "
+        # B273 (29/10) : les formes de la phrase sont singularisées par le vocabulaire des métiers (B231) ; le texte cité
+        # doit l'être de même, sinon « MATHEMATIQUES ET APPLICATION » n'y est plus lu (data scientist, depuis la base L3).
+        if a._vocab_diplomes:
+            textes = " " + _singulariser(textes.strip(), a._vocab_diplomes) + " "
         metiers = {e["metier"]["noeud"] for e in cites if e.get("metier")}
         for d in u["diplomes"]:
             if not (set(d["mentions"]) & diplomes) and f" {d['forme']} " not in textes:
