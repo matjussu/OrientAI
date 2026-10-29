@@ -16,6 +16,24 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 29/10/2026, ~10h00 Paris : base P2 finale, B246, B270, B272, B273, test d'accès, empreintes ; attente du tour
+
+**Suite, au tour de Jarvis (Claudette 2 joue sa recette chez Scaleway, ~1 h 15) : `test_domaines` puis
+`test_socle_debouches` par `docs/couverture/p2/suite_par_fichier.sh` (un appel nommé chacun) ; visite mesurée sur P2 et
+plafond relevé sur la mesure (B275, décision de Jarvis) ; `docker build` et `/health` ; puis relecture des questions
+(`QUESTIONS-eclaireur-p2.md`) et rapport des prérequis (`PREREQUIS-recette-p2.md`) à Jarvis.**
+
+- Base P2 finale : 7bcdbbe0b031, canonique bff60f1cff1c, construite le 29/10 avec B284 (swap autorisé par Jarvis ; pic
+  ~2,85 Go mesuré, `mesures/memoire_construction_p2_b284.log`) ; diff contre 80174b854543 : `champ` (3 lignes) et `meta`.
+  Copies hors /tmp : `~/projets/.orientia-bases-ref/` (80174b854543 et 7bcdbbe0b031, avec journal et manifeste).
+  Construire avec `--sans-copie-resultats` (le manifeste suivi de `results/` date du 04/10).
+- Suite du 29/10 (255 fichiers) : 30 rouges ; B270 (étape du CRPE sans type, `metiers` refusait d'ouvrir), B272 (total
+  des masters compatibles perdu par B232, texte validé par Jarvis), B273 (C5 et voie d'accès citée, défaut de la v2r),
+  pages du CRPE (B201), sigles régénérés ; B246 fait (chaque compte cité). Rejeux : tout vert sauf la visite (B275).
+- Test d'accès : 0 rouge neuf (`mesures/ACCES-p2-final.txt`). Empreintes : `src_v2_sha` d015182226b2, corpus
+  db0b7fe0e6fb, base 7bcdbbe0b031 (`git archive` de b6c7d000). Tout code changé après relève de nouveau les empreintes.
+- Décisions de Jarvis du 29/10 : vérificateur hors v2s ; « ma base » des textes servis gardé (B274, P3) ; B271 en P3.
+
 ## 29/10/2026, ~08h50 Paris : B284 fait (ab3ccdf1), base P2 finale RETROUVÉE, attente du tour de Jarvis
 
 **Suite : au signal de Jarvis (Claudette 2 joue son éclaireur, 2,9 Go disponibles), UNE construction avec B284, puis
