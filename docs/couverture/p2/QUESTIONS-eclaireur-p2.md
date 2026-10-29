@@ -1,4 +1,4 @@
-# Questions de l'éclaireur P2 (v2s) : brouillon du 29/10/2026, à relire par Jarvis puis Matteo
+# Questions de l'éclaireur P2 (v2s) : 29/10/2026, validées par Jarvis telles quelles (29/10), à présenter à Matteo
 
 Ordre 2026-10-28-0840, section 2 de `PLAN-recette-p2.md`. Rien n'est joué : 0 USD. Comptes tirés de la base P2
 (7bcdbbe0b031) par requête le 29/10 ; les ids des fiches visées seront tirés par le script de l'éclaireur au moment du jeu
