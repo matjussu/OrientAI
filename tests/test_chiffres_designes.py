@@ -781,3 +781,39 @@ def test_forme_orale_suivie_de_son_nom():
 def test_sabotage_fraction_des_brute_fait_rougir(monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "fraction_des_brute")
     assert "2 sur 5 des candidats" in rendu("[[psup:39214]] : c'est plutôt [[psup:39214#Taux d'accès@2024~]] des candidats.")
+
+
+DEFI, EPITA1, EPITA2 = "psup:19164", "psup:48340", "psup:48341"
+PAR_ID_N = dict(PAR_ID_P, **{
+    DEFI: {"id": DEFI, "intitule": "Licence - Mathématiques - Parcours DEFI Mathématiques",
+           "etablissement": "Université de Rennes (EPE)", "commune": "Rennes", "type": "licence", "espace": "psup"},
+    EPITA1: {"id": EPITA1, "intitule": "Formation Bac + 3", "etablissement": "EPITA Paris",
+             "commune": "Le Kremlin-Bicêtre", "type": "ecole_ingenieur", "espace": "psup", "apprentissage": 0},
+    EPITA2: {"id": EPITA2, "intitule": "Formation Bac + 3", "etablissement": "EPITA Paris",
+             "commune": "Le Kremlin-Bicêtre", "type": "ecole_ingenieur", "espace": "psup", "apprentissage": 0}})
+VALEURS_N = VALEURS_P + [V(DEFI, "places@2025", 48, "places", "Places"), V(MATHS, "places@2025", 175, "places", "Places"),
+                         V(EPITA1, "places@2025", 95, "places", "Places"), V(EPITA2, "places@2025", 20, "places", "Places")]
+IDS_N = IDS_P + [DEFI, EPITA1, EPITA2]
+
+
+def test_nom_distinctif_plus_court_que_le_nom_complet():
+    """V-MAT-02.1 : le parcours DEFI et le portail partagent leur nom court ; le code écrit ce qui les distingue."""
+    t = ("Le portail [[psup:19305]] est ouvert. Le parcours, lui, offre [[psup:19164#Places]].")
+    rendu_n, noms = ch.nommer(t, VALEURS_N, IDS_N, PAR_ID_N)
+    assert noms == [{"id": DEFI, "nom": "Parcours DEFI Mathématiques, Université de Rennes (EPE)"}]
+
+
+def test_nom_ambigu_jamais_ecrit_la_valeur_suit_la_regle_stricte():
+    """Deux fiches EPITA aux attributs publics identiques (mesure du 29/10 : 43 formations sur 2 108) : aucun nom ne
+    les sépare ; le code n'en écrit aucun, et la valeur hors proposition est suspecte (réécriture, puis retrait)."""
+    t = "L'EPITA a deux entrées [[psup:48340]] et [[psup:48341]]. La seconde offre [[psup:48341#Places]]."
+    assert ch.noms_ambigus(t, PAR_ID_N) == {EPITA1, EPITA2}
+    assert ch.nommer(t, VALEURS_N, IDS_N, PAR_ID_N) == (t, [])
+    v = ch.controler(t, VALEURS_N, None, IDS_N, PAR_ID_N)
+    assert v["valeurs_a_nommer"] == [] and "ambigu" in v["valeurs_hors_phrase"][0]["motif"]
+
+
+def test_sabotage_nom_ambigu_ecrit_fait_rougir(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "nom_ambigu_ecrit")
+    t = "L'EPITA a deux entrées [[psup:48340]] et [[psup:48341]]. La seconde offre [[psup:48341#Places]]."
+    assert ch.nommer(t, VALEURS_N, IDS_N, PAR_ID_N)[1]

@@ -1,0 +1,163 @@
+{
+ "taux": {
+  "fausse|en_clair|bloc": {
+   "total": 2557,
+   "relevee": 1054,
+   "nommee": 1503,
+   "silence": 0,
+   "part_silence": 0.0
+  },
+  "fausse|en_clair|nom par proposition": {
+   "total": 2557,
+   "relevee": 1054,
+   "nommee": 1503,
+   "silence": 0,
+   "part_silence": 0.0
+  },
+  "fausse|en_clair|predecesseur": {
+   "total": 2557,
+   "relevee": 2557,
+   "nommee": 0,
+   "silence": 0,
+   "part_silence": 0.0
+  },
+  "fausse|en_clair|predecesseur strict": {
+   "total": 2557,
+   "relevee": 2557,
+   "nommee": 0,
+   "silence": 0,
+   "part_silence": 0.0
+  },
+  "fausse|marqueurs|bloc": {
+   "total": 2557,
+   "relevee": 2465,
+   "nommee": 91,
+   "silence": 1,
+   "part_silence": 0.0004
+  },
+  "fausse|marqueurs|nom par proposition": {
+   "total": 2557,
+   "relevee": 2465,
+   "nommee": 91,
+   "silence": 1,
+   "part_silence": 0.0004
+  },
+  "fausse|marqueurs|predecesseur": {
+   "total": 2557,
+   "relevee": 2556,
+   "nommee": 0,
+   "silence": 1,
+   "part_silence": 0.0004
+  },
+  "fausse|marqueurs|predecesseur strict": {
+   "total": 2557,
+   "relevee": 2556,
+   "nommee": 0,
+   "silence": 1,
+   "part_silence": 0.0004
+  },
+  "vraie|en_clair|bloc": {
+   "total": 2671,
+   "relevee": 161,
+   "nommee": 2510,
+   "silence": 0,
+   "part_silence": 0.0
+  },
+  "vraie|en_clair|nom par proposition": {
+   "total": 2671,
+   "relevee": 161,
+   "nommee": 2510,
+   "silence": 0,
+   "part_silence": 0.0
+  },
+  "vraie|en_clair|predecesseur": {
+   "total": 2671,
+   "relevee": 2671,
+   "nommee": 0,
+   "silence": 0,
+   "part_silence": 0.0
+  },
+  "vraie|en_clair|predecesseur strict": {
+   "total": 2671,
+   "relevee": 2671,
+   "nommee": 0,
+   "silence": 0,
+   "part_silence": 0.0
+  },
+  "vraie|marqueurs|bloc": {
+   "total": 2671,
+   "relevee": 171,
+   "nommee": 313,
+   "silence": 2187,
+   "part_silence": 0.8188
+  },
+  "vraie|marqueurs|nom par proposition": {
+   "total": 2671,
+   "relevee": 171,
+   "nommee": 313,
+   "silence": 2187,
+   "part_silence": 0.8188
+  },
+  "vraie|marqueurs|predecesseur": {
+   "total": 2671,
+   "relevee": 484,
+   "nommee": 0,
+   "silence": 2187,
+   "part_silence": 0.8188
+  },
+  "vraie|marqueurs|predecesseur strict": {
+   "total": 2671,
+   "relevee": 484,
+   "nommee": 0,
+   "silence": 2187,
+   "part_silence": 0.8188
+  }
+ },
+ "exemples_fausses_en_silence": {
+  "marqueurs|nom par proposition": [
+   {
+    "version": "v2o",
+    "conv": "V-INF-10",
+    "tour": 1,
+    "vraie": "psup:4325",
+    "jeton": "[[psup:4320#Places@2025]]",
+    "ligne": "  - Lycée Alfred Kastler, Talence : option A [[psup:4320]] [[psup:4320#Places@2025]], 17 % (1 candidat sur 6) ; option B [[psup:4325]] 27 places, 26 %.",
+    "au_dessus": [
+     "",
+     "**Près de toi (session 2025)**",
+     "- Taux d'accès (part des candidats qui ont reçu une proposition) :"
+    ]
+   }
+  ],
+  "marqueurs|bloc": [
+   {
+    "version": "v2o",
+    "conv": "V-INF-10",
+    "tour": 1,
+    "vraie": "psup:4325",
+    "jeton": "[[psup:4320#Places@2025]]",
+    "ligne": "  - Lycée Alfred Kastler, Talence : option A [[psup:4320]] [[psup:4320#Places@2025]], 17 % (1 candidat sur 6) ; option B [[psup:4325]] 27 places, 26 %.",
+    "au_dessus": [
+     "",
+     "**Près de toi (session 2025)**",
+     "- Taux d'accès (part des candidats qui ont reçu une proposition) :"
+    ]
+   }
+  ],
+  "marqueurs|predecesseur": [
+   {
+    "version": "v2o",
+    "conv": "V-INF-10",
+    "tour": 1,
+    "vraie": "psup:4325",
+    "jeton": "[[psup:4320#Places@2025]]",
+    "ligne": "  - Lycée Alfred Kastler, Talence : option A [[psup:4320]] [[psup:4320#Places@2025]], 17 % (1 candidat sur 6) ; option B [[psup:4325]] 27 places, 26 %.",
+    "au_dessus": [
+     "",
+     "**Près de toi (session 2025)**",
+     "- Taux d'accès (part des candidats qui ont reçu une proposition) :"
+    ]
+   }
+  ]
+ }
+}

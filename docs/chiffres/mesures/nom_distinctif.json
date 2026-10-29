@@ -1,0 +1,546 @@
+{
+ "comptes": {
+  "reponses": 431,
+  "formations_designees": 2108,
+  "formations_au_nom_refuse|actuel": 0,
+  "noms_differents_du_court|actuel": 853,
+  "formations_au_nom_refuse|distinctif": 0,
+  "noms_differents_du_court|distinctif": 853,
+  "formations_au_nom_refuse|refus": 43,
+  "noms_differents_du_court|refus": 810,
+  "reponses_avec_nom_ambigu|actuel": 19,
+  "formations_au_nom_ambigu|actuel": 45,
+  "reponses_avec_nom_ambigu|distinctif": 18,
+  "formations_au_nom_ambigu|distinctif": 43
+ },
+ "longueur": {
+  "actuel": {
+   "mediane": 50.0,
+   "p90": 139,
+   "max": 334
+  },
+  "distinctif": {
+   "mediane": 44.0,
+   "p90": 100,
+   "max": 334
+  },
+  "refus": {
+   "mediane": 43,
+   "p90": 99,
+   "max": 334
+  }
+ },
+ "ambigus": {
+  "actuel": [
+   {
+    "version": "v2l",
+    "conv": "V-INF-05",
+    "tour": 0,
+    "noms": [
+     [
+      "psup:48340",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     [
+      "psup:44399",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     [
+      "psup:48341",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ]
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-06",
+    "tour": 0,
+    "noms": [
+     [
+      "psup:35359",
+      "Licence - Informatique, Université Lyon 2 - Campus Porte des Alpes, Bron"
+     ],
+     [
+      "psup:35455",
+      "Licence - Informatique, Université Lyon 2 - Campus Porte des Alpes, Bron"
+     ]
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "V-SAN-01",
+    "tour": 0,
+    "noms": [
+     [
+      "psup:35500",
+      "Licence - Parcours d'Accès Spécifique Santé (PASS) (option Sciences infirmières), Université de Rennes (EPE)"
+     ],
+     [
+      "psup:35847",
+      "Licence - Parcours d'Accès Spécifique Santé (PASS) (option Sciences infirmières), Université de Rennes (EPE)"
+     ]
+    ]
+   },
+   {
+    "version": "v2n",
+    "conv": "V-INF-14",
+    "tour": 0,
+    "noms": [
+     [
+      "mm:1702989AKG3I",
+      "Methodes informatiques appliquees a la gestion des entreprises-miage - miage, Nantes Université"
+     ],
+     [
+      "mm:1702989AM53S",
+      "Methodes informatiques appliquees a la gestion des entreprises-miage - miage, Nantes Université"
+     ]
+    ]
+   },
+   {
+    "version": "v2n",
+    "conv": "V-SAN-01",
+    "tour": 0,
+    "noms": [
+     [
+      "psup:35500",
+      "Licence - Parcours d'Accès Spécifique Santé (PASS) (option Sciences infirmières), Université de Rennes (EPE)"
+     ],
+     [
+      "psup:35847",
+      "Licence - Parcours d'Accès Spécifique Santé (PASS) (option Sciences infirmières), Université de Rennes (EPE)"
+     ]
+    ]
+   },
+   {
+    "version": "v2p",
+    "conv": "V-INF-05",
+    "tour": 0,
+    "noms": [
+     [
+      "psup:44399",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     [
+      "psup:48340",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     [
+      "psup:48341",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ]
+    ]
+   },
+   {
+    "version": "v2p",
+    "conv": "V-INF-14",
+    "tour": 0,
+    "noms": [
+     [
+      "mm:1702989AKG3I",
+      "Methodes informatiques appliquees a la gestion des entreprises-miage - miage, Nantes Université"
+     ],
+     [
+      "mm:1702989AM53S",
+      "Methodes informatiques appliquees a la gestion des entreprises-miage - miage, Nantes Université"
+     ]
+    ]
+   },
+   {
+    "version": "v2p",
+    "conv": "V-SAN-01",
+    "tour": 0,
+    "noms": [
+     [
+      "psup:35500",
+      "Licence - Parcours d'Accès Spécifique Santé (PASS) (option Sciences infirmières), Université de Rennes (EPE)"
+     ],
+     [
+      "psup:35847",
+      "Licence - Parcours d'Accès Spécifique Santé (PASS) (option Sciences infirmières), Université de Rennes (EPE)"
+     ]
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-05",
+    "tour": 0,
+    "noms": [
+     [
+      "psup:44399",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     [
+      "psup:48340",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     [
+      "psup:48341",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ]
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-05",
+    "tour": 1,
+    "noms": [
+     [
+      "mm:2000016TD6QR",
+      "INFORMATIQUE - Logiciels sûrs, Université Paris-Est Créteil"
+     ],
+     [
+      "mm:2000016TDAMH",
+      "INFORMATIQUE - Logiciels sûrs, Université Paris-Est Créteil"
+     ]
+    ]
+   },
+   {
+    "version": "v2o",
+    "conv": "V-INF-05",
+    "tour": 0,
+    "noms": [
+     [
+      "psup:44399",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     [
+      "psup:48340",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     [
+      "psup:48341",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ]
+    ]
+   },
+   {
+    "version": "v2p",
+    "conv": "V-INF-05",
+    "tour": 0,
+    "noms": [
+     [
+      "psup:48340",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     [
+      "psup:44399",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     [
+      "psup:48341",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ]
+    ]
+   },
+   {
+    "version": "v2p",
+    "conv": "V-INF-05",
+    "tour": 1,
+    "noms": [
+     [
+      "psup:48341",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     [
+      "psup:44399",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     [
+      "psup:48340",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ]
+    ]
+   },
+   {
+    "version": "v2r",
+    "conv": "V-INF-05",
+    "tour": 0,
+    "noms": [
+     [
+      "psup:44399",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     [
+      "psup:48340",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     [
+      "psup:48341",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ]
+    ]
+   },
+   {
+    "version": "v2r",
+    "conv": "V-INF-14",
+    "tour": 0,
+    "noms": [
+     [
+      "mm:1702989AKG3I",
+      "Methodes informatiques appliquees a la gestion des entreprises-miage - miage, Nantes Université"
+     ],
+     [
+      "mm:1702989AM53S",
+      "Methodes informatiques appliquees a la gestion des entreprises-miage - miage, Nantes Université"
+     ]
+    ]
+   }
+  ],
+  "distinctif": [
+   {
+    "version": "v2l",
+    "conv": "V-INF-05",
+    "tour": 0,
+    "noms": [
+     [
+      "psup:48340",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     [
+      "psup:44399",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     [
+      "psup:48341",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ]
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-06",
+    "tour": 0,
+    "noms": [
+     [
+      "psup:35359",
+      "Licence - Informatique, Université Lyon 2 - Campus Porte des Alpes, Bron"
+     ],
+     [
+      "psup:35455",
+      "Licence - Informatique, Université Lyon 2 - Campus Porte des Alpes, Bron"
+     ]
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "V-SAN-01",
+    "tour": 0,
+    "noms": [
+     [
+      "psup:35500",
+      "Licence - Parcours d'Accès Spécifique Santé (PASS) (option Sciences infirmières), Université de Rennes (EPE)"
+     ],
+     [
+      "psup:35847",
+      "Licence - Parcours d'Accès Spécifique Santé (PASS) (option Sciences infirmières), Université de Rennes (EPE)"
+     ]
+    ]
+   },
+   {
+    "version": "v2n",
+    "conv": "V-INF-14",
+    "tour": 0,
+    "noms": [
+     [
+      "mm:1702989AKG3I",
+      "Methodes informatiques appliquees a la gestion des entreprises-miage - miage, Nantes Université"
+     ],
+     [
+      "mm:1702989AM53S",
+      "Methodes informatiques appliquees a la gestion des entreprises-miage - miage, Nantes Université"
+     ]
+    ]
+   },
+   {
+    "version": "v2n",
+    "conv": "V-SAN-01",
+    "tour": 0,
+    "noms": [
+     [
+      "psup:35500",
+      "Licence - Parcours d'Accès Spécifique Santé (PASS) (option Sciences infirmières), Université de Rennes (EPE)"
+     ],
+     [
+      "psup:35847",
+      "Licence - Parcours d'Accès Spécifique Santé (PASS) (option Sciences infirmières), Université de Rennes (EPE)"
+     ]
+    ]
+   },
+   {
+    "version": "v2p",
+    "conv": "V-INF-05",
+    "tour": 0,
+    "noms": [
+     [
+      "psup:44399",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     [
+      "psup:48340",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     [
+      "psup:48341",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ]
+    ]
+   },
+   {
+    "version": "v2p",
+    "conv": "V-INF-14",
+    "tour": 0,
+    "noms": [
+     [
+      "mm:1702989AKG3I",
+      "Methodes informatiques appliquees a la gestion des entreprises-miage - miage, Nantes Université"
+     ],
+     [
+      "mm:1702989AM53S",
+      "Methodes informatiques appliquees a la gestion des entreprises-miage - miage, Nantes Université"
+     ]
+    ]
+   },
+   {
+    "version": "v2p",
+    "conv": "V-SAN-01",
+    "tour": 0,
+    "noms": [
+     [
+      "psup:35500",
+      "Licence - Parcours d'Accès Spécifique Santé (PASS) (option Sciences infirmières), Université de Rennes (EPE)"
+     ],
+     [
+      "psup:35847",
+      "Licence - Parcours d'Accès Spécifique Santé (PASS) (option Sciences infirmières), Université de Rennes (EPE)"
+     ]
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-05",
+    "tour": 0,
+    "noms": [
+     [
+      "psup:44399",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     [
+      "psup:48340",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     [
+      "psup:48341",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ]
+    ]
+   },
+   {
+    "version": "v2o",
+    "conv": "V-INF-05",
+    "tour": 0,
+    "noms": [
+     [
+      "psup:44399",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     [
+      "psup:48340",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     [
+      "psup:48341",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ]
+    ]
+   },
+   {
+    "version": "v2p",
+    "conv": "V-INF-05",
+    "tour": 0,
+    "noms": [
+     [
+      "psup:48340",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     [
+      "psup:44399",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     [
+      "psup:48341",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ]
+    ]
+   },
+   {
+    "version": "v2p",
+    "conv": "V-INF-05",
+    "tour": 1,
+    "noms": [
+     [
+      "psup:48341",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     [
+      "psup:44399",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     [
+      "psup:48340",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ]
+    ]
+   },
+   {
+    "version": "v2r",
+    "conv": "V-INF-05",
+    "tour": 0,
+    "noms": [
+     [
+      "psup:44399",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     [
+      "psup:48340",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     [
+      "psup:48341",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ]
+    ]
+   },
+   {
+    "version": "v2r",
+    "conv": "V-INF-14",
+    "tour": 0,
+    "noms": [
+     [
+      "mm:1702989AKG3I",
+      "Methodes informatiques appliquees a la gestion des entreprises-miage - miage, Nantes Université"
+     ],
+     [
+      "mm:1702989AM53S",
+      "Methodes informatiques appliquees a la gestion des entreprises-miage - miage, Nantes Université"
+     ]
+    ]
+   },
+   {
+    "version": "v2r",
+    "conv": "V-SAN-01",
+    "tour": 0,
+    "noms": [
+     [
+      "psup:35500",
+      "Licence - Parcours d'Accès Spécifique Santé (PASS) (option Sciences infirmières), Université de Rennes (EPE)"
+     ],
+     [
+      "psup:35847",
+      "Licence - Parcours d'Accès Spécifique Santé (PASS) (option Sciences infirmières), Université de Rennes (EPE)"
+     ]
+    ]
+   }
+  ],
+  "refus": []
+ }
+}

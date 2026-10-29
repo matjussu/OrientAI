@@ -88,7 +88,8 @@ Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_V2 :
 - `compte_voeux_large` : tout « N vœux » est pris pour un compte des formations désignées (B282) ;
 - `portee_nationale_nommee` : une valeur nationale ou d'université est traitée comme une valeur de la formation, donc
   nommée par B285 (défaut de l'éclaireur ciblé du 29/10) ;
-- `fraction_des_brute` : la forme orale reste « 1 sur 2 des diplômés ».
+- `fraction_des_brute` : la forme orale reste « 1 sur 2 des diplômés » ;
+- `nom_ambigu_ecrit` : le code écrit le nom d'une formation même quand une autre formation désignée a le même.
 """
 from __future__ import annotations
 
@@ -105,7 +106,7 @@ SABOTAGES = ("rendu_decale", "jeton_non_rendu_accepte", "chiffre_libre_laisse", 
              "arrondi_hors_regle", "jeton_brut_garde", "derives_absents", "valeur_hors_phrase_acceptee",
              "nom_toujours_complet", "portee_absente", "nom_secours_autre_formation", "citation_autre_fiche",
              "fraction_de_ses_ignoree", "fraction_eleve_large", "compte_voeux_large", "portee_nationale_nommee",
-             "fraction_des_brute")
+             "fraction_des_brute", "nom_ambigu_ecrit")
 ESPACES_FORMATION = ("psup", "psup_app", "mm")
 
 JETON = re.compile(rf"\[\[({_ID})((?:\|[^\[\]|\n]+)+)\]\]")
@@ -905,6 +906,42 @@ def _hors_parentheses(prop: str, pos: int) -> int:
     return i if profondeur == 0 else pos
 
 
+def _designees(texte: str) -> list[str]:
+    return list(dict.fromkeys(MARQUEUR_SIMPLE_ID.findall(texte or "") + [m.group(1) for m in JETON.finditer(texte or "")]
+                              + [m.group(1) for m in VALEUR.finditer(texte or "") if not est_ensemble(m.group(1))]))
+
+
+def nom_distinctif(id_: str, designes: list[str], par_id: dict) -> str:
+    """Le nom écrit par B285 (accord de Jarvis du 29/10, mesure `docs/chiffres/mesures/nom_distinctif.json`, 431
+    réponses : médiane 50 -> 44 caractères, 90e centile 139 -> 100) : le nom court (B253) si aucune autre formation
+    désignée n'a le même ; sinon le dernier segment de l'intitulé qu'aucune rivale ne porte, suivi du nom court
+    (« Parcours DEFI Mathématiques, Université de Rennes (EPE) ») ; sinon le nom complet, « (en apprentissage) » quand
+    la fiche l'est et pas une rivale."""
+    f = par_id[id_]
+    court = nom_court(f)
+    rivaux = [i for i in designes if i != id_ and i in par_id and norme(nom_court(par_id[i])) == norme(court)]
+    if court and not rivaux:
+        return court
+    autres = {norme(x) for i in rivaux for x in (par_id[i].get("intitule") or "").split(" - ")}
+    propres = [x.strip() for x in (f.get("intitule") or "").split(" - ") if x.strip() and norme(x) not in autres]
+    if propres and court:
+        return f"{propres[-1]}, {court}"
+    appr = f.get("apprentissage") and any(not par_id[i].get("apprentissage") for i in rivaux)
+    return nom(id_, par_id) + (" (en apprentissage)" if appr else "")
+
+
+def noms_ambigus(texte: str, par_id: dict) -> set[str]:
+    """Formations désignées dont le nom distinctif reste celui d'une autre formation désignée du texte : des fiches aux
+    attributs publics identiques (mesure du 29/10 : 43 sur 2 108 formations désignées, dans 18 réponses sur 431 ; EPITA
+    x3, Lyon 2, PASS de Rennes, MIAGE de Nantes). Le code n'écrit jamais leur nom : critère de Jarvis, aucun nom
+    ambigu ; leur valeur hors proposition suit la règle stricte."""
+    if _leve("nom_ambigu_ecrit"):
+        return set()
+    ids = [i for i in _designees(texte) if i in par_id]
+    noms = {i: norme(nom_distinctif(i, ids, par_id)) for i in ids}
+    return {i for i in ids if any(noms[j] == noms[i] for j in ids if j != i)}
+
+
 def nommer(texte: str, valeurs: list[dict], ids_rendus, par_id: dict) -> tuple[str, list[dict]]:
     """B285 : le nom de leur formation à côté des valeurs hors proposition non suspectes, de portée formation.
     - Une seule formation en jeu dans la proposition : son nom en fin de proposition, hors des parenthèses du modèle ;
@@ -913,23 +950,16 @@ def nommer(texte: str, valeurs: list[dict], ids_rendus, par_id: dict) -> tuple[s
     - Un nom à chaque proposition. B292 (29/10) : « un nom par bloc » (aucun nom quand le bloc parle déjà de la
       formation) acceptait en silence 11,0 % des paires fausses fabriquées, contre 0 avec un nom par proposition
       (`docs/chiffres/mesures/falsification_paires/resultat_bloc.json`) : retiré, la répétition reste (B288).
-    - Le nom court (B253) sauf si une autre formation désignée a le même. Rend (texte, noms écrits)."""
-    designes = set(MARQUEUR_SIMPLE_ID.findall(texte or "")) | {m.group(1) for m in JETON.finditer(texte or "")} | {
-        m.group(1) for m in VALEUR.finditer(texte or "") if not est_ensemble(m.group(1))}
-    courts: dict[str, set] = {}
-    for i in designes:
-        if i in par_id:
-            courts.setdefault(norme(nom_court(par_id[i])), set()).add(i)
-    autres = [i for i in list(ids_rendus or []) + sorted(designes) if i in par_id]
+    - Le nom distinctif (`nom_distinctif`) ; jamais un nom ambigu (`noms_ambigus` : la valeur est alors suspecte au
+      contrôle, réécrite puis retirée, et n'arrive pas ici). Rend (texte, noms écrits)."""
+    designes = [i for i in _designees(texte) if i in par_id]
+    ambigus = noms_ambigus(texte, par_id)
+    autres = [i for i in list(ids_rendus or []) + designes if i in par_id]
 
     def libelle(id_: str) -> str:
         if _leve("nom_secours_autre_formation"):
             id_ = next((i for i in autres if i != id_), id_)
-        f = par_id.get(id_)
-        if not f:
-            return id_
-        court = nom_court(f)
-        return court if court and len(courts.get(norme(court), ())) <= 1 else nom(id_, par_id)
+        return nom_distinctif(id_, designes, par_id) if id_ in par_id else id_
 
     ecrits, sortie = [], []
     for ligne in (texte or "").split("\n"):
@@ -940,7 +970,7 @@ def nommer(texte: str, valeurs: list[dict], ids_rendus, par_id: dict) -> tuple[s
             # un jeton invalide n'a pas de paire à prouver : `rendre` écrit FICHE à sa place, sans nom
             vals = [m for m in VALEUR.finditer(prop) if m.group(0) in a_nommer
                     and resoudre(m.group(1), analyser(m.group(2))[0], valeurs)[0] is not None]
-            ids = list(dict.fromkeys(m.group(1) for m in vals))
+            ids = [i for i in dict.fromkeys(m.group(1) for m in vals) if i not in ambigus]
             if not ids:
                 continue
             fin = _hors_parentheses(prop, re.search(r"[.;:!?]?\s*$", prop).start())
@@ -958,6 +988,10 @@ def controler(texte: str, valeurs: list[dict], eleve, ids_rendus, par_id: dict,
     `valeurs_a_nommer` : les valeurs hors proposition que le code nommera (B285), sans réécriture."""
     valides, invalides = jetons(texte, valeurs, ids_rendus, textes, par_id)
     hors = valeurs_hors_phrase(texte, valeurs)
+    ambigus = noms_ambigus(texte, par_id)
+    for x in hors:
+        if not x["suspect"] and VALEUR.match(x["jeton"]).group(1) in ambigus:
+            x["suspect"], x["motif"] = True, f"{x['motif']} ; nom de formation ambigu, le code ne peut pas la nommer"
     return {"chiffres_libres": libres(texte, valeurs, eleve), "jetons_invalides": invalides,
             "lieux_concurrents": lieux_concurrents(texte, ids_rendus, par_id),
             "valeurs_hors_phrase": [x for x in hors if x["suspect"]],

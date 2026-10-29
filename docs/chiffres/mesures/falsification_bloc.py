@@ -25,6 +25,10 @@ Résultat (joué le 29/10 sur 4558bad8, `falsification_paires/resultat_bloc.json
 paires fausses sur 2 557 acceptées en silence (11,0 %), « prédécesseur » 282 (11,0 %) ; « nom par proposition » et
 « prédécesseur strict » 0. Les deux règles ont été retirées du code (critère de Jarvis), avec le levier
 `nom_par_proposition` : rejoué aujourd'hui, ce script donnerait « bloc » = « nom par proposition ».
+Rejoué le 29/10 sur le nom distinctif (B288 bis, `resultat_nom_distinctif.json`, relevés lus par `controler`) :
+marqueurs retirés, 0 paire fausse en silence sur 2 557 ; marqueurs gardés, 1 (l'artefact de fabrication du 28/10, le
+jeton juste après le marqueur de sa propre formation). Coût du refus des noms ambigus : 161 paires vraies relevées au
+lieu de 144 (marqueurs retirés), 171 au lieu de 147 (marqueurs gardés).
 Usage : .venv/bin/python docs/chiffres/mesures/falsification_bloc.py
 """
 from __future__ import annotations
@@ -51,8 +55,11 @@ SORTIE = Path(__file__).resolve().parent / "falsification_paires" / "resultat_bl
 
 def silencieuse(texte: str, jeton: str, id_: str, valeurs, ids, par_id) -> str:
     """« relevee », « nommee » ou « silence »."""
-    if any(r["jeton"] == jeton and r["suspect"] for r in ch.valeurs_hors_phrase(texte, valeurs)) or \
-            any(r["jeton"] == jeton for r in ch.lieux_concurrents(texte, ids, par_id)):
+    # les relevés du pipeline (`controler`, qui ajoute aux paires suspectes celles d'un nom ambigu) ; rejoué le 29/10
+    # sur le nom distinctif, la 1re version de cette fonction ne lisait que `valeurs_hors_phrase` et comptait en silence
+    # les valeurs que le contrôle rend suspectes
+    v = ch.controler(texte, valeurs, None, ids, par_id)
+    if any(r["jeton"] == jeton for r in v["valeurs_hors_phrase"] + v["lieux_concurrents"]):
         return "relevee"
     return "nommee" if any(e["id"] == id_ for e in ch.nommer(texte, valeurs, ids, par_id)[1]) else "silence"
 
