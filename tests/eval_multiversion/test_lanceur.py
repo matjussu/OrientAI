@@ -118,3 +118,13 @@ def test_lecture_reponse_web_compte_seulement_les_recherches_facturees():
     lu = lire_reponse(r)
     assert lu["texte"] == "Bonjour" and lu["recherches"] == 2
     assert [s["url"] for s in lu["sources"]] == ["a", "b"]
+
+
+def test_controle_d_artefacts_arrete_apres_la_premiere_conversation(resultats):
+    """Règle de Matteo 13779 : une version dont les tours n'ont pas de trace s'arrête après la 1re conversation quand le
+    contrôle est actif (chemin de la ligne de commande) ; sans lui, elle joue tout le banc (test ci-dessus)."""
+    v = Fausse()
+    stats = lanceur.jouer(v, "lot0", "t13779", log=lambda *_: None, controle_artefacts=True)
+    items, _ = lanceur.charger_banc("lot0")
+    assert "13779" in (stats["arret"] or "") and "trace vide" in stats["arret"]
+    assert stats["tours_joues"] < sum(len(i["turns"]) for i in items)

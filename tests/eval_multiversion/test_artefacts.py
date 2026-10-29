@@ -65,3 +65,30 @@ def test_branche_arrete_au_deuxieme_tour_si_l_artefact_manque(tmp_path):
     J.coupe_avant_tour()
     with pytest.raises(af.ArtefactManquant, match="reponse_rendue vide"):
         J.coupe_avant_tour()
+
+
+# ── Lanceur commun (vertical, lot v2) : enregistrements JSONL réels de la recette v2r du 28/10 ──────────────────────
+def _conv_lanceur(fichier: str) -> list[dict]:
+    lignes = [json.loads(x) for x in (RACINE / "results/multiversion/2026-10-28_recette_v2r" / fichier)
+              .read_text(encoding="utf-8").splitlines() if x.strip()]
+    premier = lignes[0]["id"]
+    return [x for x in lignes if x["id"] == premier]
+
+
+@pytest.mark.parametrize("fichier", ["v2r__vertical.jsonl", "v2r__lot_v2.jsonl"])
+def test_lanceur_conversation_reelle_complete_puis_abimee(fichier):
+    conv = _conv_lanceur(fichier)
+    assert conv and af.manques_lanceur(conv) == []
+    for abime, attendu in ((lambda t: t.update(answer=""), "answer vide"),
+                           (lambda t: t.update(trace={}), "trace vide"),
+                           (lambda t: t["trace"].pop("outils"), "trace.outils absent"),
+                           (lambda t: t.pop("cout_facture_usd"), "cout_facture_usd absent")):
+        c = copy.deepcopy(conv)
+        abime(c[0])
+        assert any(attendu in m for m in af.manques_lanceur(c)), attendu
+
+
+def test_la_ligne_de_commande_active_le_controle():
+    """Tout banc réel passe par `python -m src.eval.multiversion run` : le contrôle y est forcé, pas laissé au défaut."""
+    texte = (RACINE / "src/eval/multiversion/__main__.py").read_text(encoding="utf-8")
+    assert texte.count("controle_artefacts=True") == 1

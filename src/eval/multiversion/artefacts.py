@@ -58,3 +58,35 @@ def brancher(J, motif: str = "reponses_*.json") -> None:
         return origine(*args, **kwargs)
 
     J.coupe_avant_tour = coupe
+
+
+# ── Lanceur commun (`src/eval/multiversion/lanceur.py`, bancs vertical et lot v2) : un enregistrement JSONL par tour ──
+# Champs lus par les contrôles de la recette (`results/multiversion/2026-10-28_recette_v2r/controles_code_v2r.py`) et
+# par le juge (réponse) : la réponse, la trace et ses clés, l'usage, le coût facturé.
+TRACE_PRESENTS = ("outils", "phrases_retirees", "garantie_metiers", "garantie_adosses", "garantie_citations",
+                  "garantie_suites", "plafond_atteint", "date_du_jour")
+
+
+def manques_lanceur(tours: list[dict]) -> list[str]:
+    """Ce qui manque aux tours d'une conversation jouée par le lanceur commun (vide : rien ne manque)."""
+    if not tours:
+        return ["aucun tour écrit"]
+    out = []
+    for t in tours:
+        q = f"{t.get('id')}.{t.get('turn')}"
+        if t.get("error"):
+            out.append(f"{q} : erreur {str(t['error'])[:80]}")
+            continue
+        if not (t.get("answer") or "").strip():
+            out.append(f"{q} : answer vide")
+        tr = t.get("trace") or {}
+        if not tr:
+            out.append(f"{q} : trace vide")
+        out += [f"{q} : trace.{k} absent" for k in TRACE_PRESENTS if tr and k not in tr]
+        if tr and not tr.get("appels_modele"):
+            out.append(f"{q} : trace.appels_modele vide")
+        if not t.get("usage"):
+            out.append(f"{q} : usage vide")
+        if "cout_facture_usd" not in t:
+            out.append(f"{q} : cout_facture_usd absent")
+    return out

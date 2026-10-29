@@ -210,9 +210,11 @@ def _par_fournisseur(version, rec: dict) -> tuple[dict[str, float], int]:
 
 def jouer(version, banc: str, tag: str, limite: list[str] | None = None, log=print,
           empreinte_attendue: dict | None = None, plafonds: dict[str, float] = PLAFONDS_USD,
-          budget_tag: str | None = None, reserves: dict[str, float] | None = None) -> dict:
+          budget_tag: str | None = None, reserves: dict[str, float] | None = None,
+          controle_artefacts: bool = False) -> dict:
     """`budget_tag` : registre de budget d'un autre tag (l'essai à blanc compte dans le budget de la référence).
-    `reserves` : réserve minimale par conversation (`Budget`)."""
+    `reserves` : réserve minimale par conversation (`Budget`). `controle_artefacts` : règle de Matteo 13779, toujours vrai
+    depuis la ligne de commande (`__main__`, chemin de tout banc réel) ; faux pour les versions factices des tests."""
     items, sha = charger_banc(banc)
     dossier = RESULTATS / tag
     dossier.mkdir(parents=True, exist_ok=True)
@@ -281,6 +283,13 @@ def jouer(version, banc: str, tag: str, limite: list[str] | None = None, log=pri
             fh.flush()
             budget.ajouter_conversation(par_f, non_mesures)
             run_tours.extend(tours)
+            # Règle de Matteo 13779 (29/10) : après la 1re conversation jouée, les artefacts lus existent et ne sont pas
+            # vides ; sinon arrêt du banc (`src/eval/multiversion/artefacts.py`).
+            if controle_artefacts and arret is None and len(run_tours) == len(tours):
+                from src.eval.multiversion.artefacts import manques_lanceur
+                m = manques_lanceur(tours)
+                arret = f"contrôle d'artefacts après la 1re conversation (13779) : {m}" if m else None
+                log(arret or "contrôle d'artefacts après la 1re conversation (13779) : complet")
             # Arrêt propre à une version (v2 : pannes, garantie rouge ; CONTRAT-etape3 section 9).
             if arret is None and hasattr(version, "arret"):
                 arret = version.arret(run_tours)
