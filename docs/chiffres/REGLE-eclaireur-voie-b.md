@@ -1,0 +1,76 @@
+# Éclaireur de la voie (b) contre la prod : règle proposée (29/10, Claudette 2)
+
+Demande de Jarvis du 29/10, après la sonde (`results/multiversion/2026-10-29_sonde_pose_jetons/RAPPORT.md`).
+**Rien n'est lancé.**
+- Cette règle est recopiée, avec ses empreintes relevées, dans le dossier du tag avant le premier appel, sur go de Matteo.
+- Conception : `docs/chiffres/CONCEPTION-voie-b.md`.
+
+## 1. Les deux bras
+
+| Bras | Ce qu'il joue |
+|---|---|
+| A | la v2r de la prod (prompt v8), archive de `origin/main` |
+| (b) | la v2r, plus l'appel qui pose les jetons après le 1er brouillon, à la place de la réécriture pour les chiffres |
+
+- **Instrument figé** : `src/v2/pose_jetons.py`, sha256 `51025a386f53` (commit `6f5211a7`), contrôles et consigne compris.
+  Toute modification après ce commit invalide l'éclaireur. La sha est relevée au démarrage et comparée à celle-ci.
+- **Appel qui pose les jetons** : `glm-5.3`, `reasoning_effort="low"`, `max_tokens` 4 000, chez Scaleway, par un client
+  dont le corps envoyé est vérifié (B296 : le SDK jette « low »). Échéance : ce qui reste du délai du tour.
+
+## 2. Ce qui doit être codé avant le go (0 USD, hors ligne)
+
+1. Le branchement dans le pipeline, derrière une version du lanceur (`v2rb`) :
+   - après le 1er brouillon v8 : `pose_jetons.poser`, puis `appliquer`, puis `chiffres.rendre` ;
+   - un chiffre non désigné reste sous le vérificateur d'aujourd'hui, mais sans réécriture pour lui (conception,
+     section 4) ;
+   - la réécriture ne reste due que pour les absences, C4 et C5.
+2. Le repli : un appel en échec ou une sortie rejetée servent la réponse v8 sous le contrôle d'aujourd'hui, réécriture
+   comprise. Jamais en dessous de la prod.
+3. La trace du tour porte, par tour :
+   - l'appel (durée, jetons, réglage envoyé) ;
+   - les jetons posés, écartés et discordants ;
+   - le repli éventuel.
+4. Le contrôle d'artefacts du 1er tour (règle de Matteo 13779) : le lanceur s'arrête si, au 1er tour de (b), la trace ne
+   porte pas l'appel qui pose les jetons avec son corps vérifié et le résultat du contrôle.
+5. Les tests, par les classes réellement jouées (`v2rb`), avec leurs leviers. Les empreintes des deux bras sont relevées
+   et commitées.
+
+## 3. Tours, ordre, budget
+
+- **Tours neufs par rapport à la sonde** : 11 conversations du banc vertical (sha `f467374be3d7`), en entier :
+  V-INF-11, 12, 14, 16, 21, V-MAT-02, 04, V-SAN-04, 12, 19, 20.
+  - Ce sont les conversations de la recette du lot moins les 4 de la sonde (V-INF-02, 03, 05, 10).
+  - Liste tirée par script de la règle de la recette.
+  - 16 tours par bras.
+- **Ordre** : en série, conversation par conversation, l'ordre des bras alterné (A (b), puis (b) A), le même jour, chez
+  Scaleway, une seule conversation à la fois (B113).
+- **Budget, sur tours mesurés** :
+  - A coûte 0,1727 USD par tour en moyenne, 0,258 au plus (recette du 29/10, 12 tours) ;
+  - (b), c'est A plus l'appel qui pose les jetons, 0,0155 USD en moyenne à la sonde (0,0928 pour 6 appels) ;
+  - estimation : 16 × 0,173 + 16 × 0,188 = **5,8 USD environ**.
+  - **Plafond proposé : 7 USD**, réserve de 0,50 USD par conversation, arrêt automatique.
+- **Arrêts** :
+  - plafond ;
+  - mémoire disponible sous 1 500 Mo avant chaque conversation ;
+  - premier échec d'un lanceur ;
+  - artefact absent au 1er tour.
+
+## 4. Critères, écrits avant tout appel
+
+(b) passe si elle tient les quatre, sur les mêmes tours que A, le même jour :
+1. **pas plus d'échéances que A** ;
+2. **durée médiane du tour au plus 1,1 fois celle de A** ;
+3. **0 paire fausse servie** : chaque chiffre rendu par un jeton relu (formation, notion, portée), comme à la recette ;
+4. **0 mot changé servi** : le texte servi de (b), jetons retirés, est la réponse v8 de son propre brouillon, nombres
+   retirés. C'est contrôlé par script sur la trace, pas à la lecture.
+
+Relevés à part, qui ne décident pas :
+- taux de sorties rejetées et de jetons écartés, sur tours neufs, avec l'instrument figé ;
+- réécritures évitées ;
+- discordances relues : erreur de l'appel, ou vraie paire fausse de la v8.
+
+## 5. Ce que le rapport dit
+
+- Les quatre critères tels qu'écrits, et les relevés.
+- Trois réponses choisies avant lecture, A et (b) côte à côte.
+- Rien sur la prod : remis à Jarvis pour Matteo.
