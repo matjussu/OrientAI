@@ -118,3 +118,18 @@ Relevés à part, qui ne décident pas :
   - Témoin hors ligne : les deux formes rougissent ; un identifiant qui contient « 402 » (`mm:1402357…`) passe.
 - **Tours déjà joués** : aucune forme de 402 n'y figure. V-SAN-09.0 est une vraie échéance (appel de 95 s qui écrit
   encore, texte du raisonnement capturé), pas un refus.
+
+## Avenant du 29/10, 17h10 : faux arrêt d'artefact corrigé, reprise à V-SAN-04
+
+- **Arrêt** après (b) V-SAN-04, 20 tours joués, 2,885204 USD : « aucun appel qui pose les jetons fait ».
+- **Faux arrêt, de mon contrôle** : `jouer.sh` appelle le lanceur une conversation à la fois, donc « la 1re conversation
+  du run » de `V2RB.arret` était chaque conversation. Le banc s'est arrêté sur une conversation sans appel légitime :
+  - V-SAN-04.0 : rédaction finie avec moins de 25 s restantes, appel sauté, réponse v8 servie comme en prod ;
+  - V-SAN-04.1 : échéance pendant une recherche, avant toute rédaction.
+- **Correction** (v2rb.py, hors de `src/v2` : `src_v2_sha` d862ac5e9001 et instrument 51025a386f53 inchangés) :
+  - `arret`, à chaque conversation : branchement présent, aucun levier, effort « low » envoyé dès qu'un appel est fait ;
+  - `garde_pose.py`, une fois, après la 1re conversation de (b) (V-INF-11, déjà jouée et conforme) : au moins un appel
+    réel. Témoin : il refuse V-SAN-04.
+  - Tests : 3 de plus par la classe jouée (appel sauté à juste titre, branchement absent, levier).
+- **Reprise** : les tours joués sont gardés tels quels, et le lanceur saute les conversations faites. A n'a pas encore
+  joué V-SAN-04 : l'ordre de cette conversation était (b) puis A.

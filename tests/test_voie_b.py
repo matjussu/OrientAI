@@ -125,13 +125,27 @@ def test_v2_echeance_proche_appel_saute(monkeypatch):
 def test_v3_falsification_appel_coupe_arrete_le_banc(monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "pose_jetons_coupee")
     tour, _, pose = jouer(monkeypatch, V8)
-    assert pose.appels == 0 and "artefact absent" in v2rb.V2RB.arret([tour])
+    assert pose.appels == 0 and "levier" in v2rb.V2RB.arret([tour])
+
+
+def test_v3_appel_saute_a_juste_titre_n_arrete_pas_le_banc(monkeypatch):
+    """Éclaireur du 29/10, V-SAN-04 : l'appel sauté (échéance proche) arrêtait le banc ; c'est légitime."""
+    monkeypatch.setattr("src.v2.pipeline.POSE_MIN_S", 10_000.0)
+    tour, _, pose = jouer(monkeypatch, V8)
+    sans_pose = {**tour, "turn": 1, "trace": {k: v for k, v in tour["trace"].items() if k != "pose_jetons"}}
+    assert pose.appels == 0 and v2rb.V2RB.arret([tour, sans_pose]) is None
+
+
+def test_v3_branchement_absent_arrete_le_banc(monkeypatch):
+    tour, _, _ = jouer(monkeypatch, V8)
+    tour["trace"].pop("pose_jetons")
+    assert "artefact absent" in v2rb.V2RB.arret([tour])
 
 
 def test_v3_effort_non_envoye_arrete_le_banc(monkeypatch):
     tour, _, _ = jouer(monkeypatch, V8)
     tour["trace"]["pose_jetons"]["effort_envoye"] = None            # ce que le SDK aurait fait (B296)
-    assert "artefact absent" in v2rb.V2RB.arret([tour])
+    assert "sans reasoning_effort" in v2rb.V2RB.arret([tour])
 
 
 def test_v3_temoin_du_corps_refuse_le_sdk():

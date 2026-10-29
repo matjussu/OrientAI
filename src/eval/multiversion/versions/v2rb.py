@@ -7,8 +7,8 @@ Au démarrage, sans aucun appel payant :
 - le client de l'appel doit envoyer `reasoning_effort: low` dans le corps de sa requête (B296 : le SDK Mistral jette
   « low » sans erreur) : témoin sur une requête capturée ;
 - `demarrer()` refuse tout autre code, prompt ou base (`ATTENDU_V2R`, `src_v2_sha` de ce code relevé ci-dessous).
-Contrôle d'artefacts (règle de Matteo 13779) : `arret` arrête le banc après la 1re conversation si aucun de ses tours ne
-porte un appel qui pose les jetons, fait, avec l'effort « low » envoyé et son contrôle joué (ou son repli tracé).
+Contrôle d'artefacts (règle de Matteo 13779) : `arret`, après chaque conversation, vérifie le branchement et l'effort
+envoyé ; l'exigence d'un appel réel porte sur la 1re conversation du banc (`garde_pose.py` du tag, appelé par `jouer.sh`).
 Aucun banc payant sans go de Matteo.
 """
 from __future__ import annotations
@@ -99,16 +99,25 @@ class V2RB(V2J):
 
     @staticmethod
     def arret(tours: list[dict]) -> str | None:
+        """Après chaque conversation (le lanceur est appelé conversation par conversation) : le branchement est bien là
+        (bloc `pose_jetons` dans la trace d'au moins un tour), aucun levier ne l'a coupé, et tout appel fait a envoyé
+        l'effort « low ». Qu'une conversation n'ait aucun appel est légitime (échéance proche, aucun chiffre adossé) ;
+        l'exigence d'au moins un appel réel porte sur la 1re conversation du banc (`garde_pose.py` du tag). Correction
+        du 29/10 : la version d'avant exigeait un appel à chaque conversation et a arrêté l'éclaireur à V-SAN-04, dont
+        l'appel avait été sauté à juste titre (« échéance proche »)."""
         a = V2J.arret(tours)
         if a or not tours:
             return a
-        premiers = [t for t in tours if t["id"] == tours[0]["id"]]
-        poses = [(t.get("trace") or {}).get("pose_jetons") or {} for t in premiers]
-        if not any(x.get("appel") and x.get("effort_envoye") == REGLAGES_POSE["reasoning_effort"]
-                   and ("ok" in x or x.get("repli")) for x in poses):
-            return (f"artefact absent après {tours[0]['id']} : aucun appel qui pose les jetons fait avec "
-                    f"reasoning_effort={REGLAGES_POSE['reasoning_effort']} envoyé et son contrôle tracé "
-                    f"({[x.get('motif') for x in poses]})")
+        poses = [(t.get("trace") or {}).get("pose_jetons") for t in tours]
+        if not any(poses):
+            return f"artefact absent : aucun tour de {tours[0]['id']} ne porte trace.pose_jetons"
+        for x in filter(None, poses):
+            if str(x.get("motif") or "").startswith("levier"):
+                return f"artefact : appel coupé par un levier ({x['motif']})"
+            if x.get("appel") and x.get("effort_envoye") != REGLAGES_POSE["reasoning_effort"]:
+                return f"artefact : appel fait sans reasoning_effort={REGLAGES_POSE['reasoning_effort']} envoyé"
+            if x.get("appel") and "ok" not in x and not x.get("repli"):
+                return "artefact : appel fait sans contrôle tracé"
         return None
 
 
