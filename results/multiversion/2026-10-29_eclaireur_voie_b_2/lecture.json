@@ -1,0 +1,166 @@
+{
+ "tours": [
+  "V-INF-06.0",
+  "V-INF-08.0",
+  "V-INF-09.0",
+  "V-INF-09.1",
+  "V-INF-13.0",
+  "V-INF-17.0",
+  "V-INF-19.0",
+  "V-INF-19.1",
+  "V-INF-20.0",
+  "V-INF-20.1",
+  "V-MAT-06.0",
+  "V-MAT-08.0",
+  "V-MAT-09.0",
+  "V-MAT-10.0",
+  "V-MAT-11.0",
+  "V-MAT-13.0",
+  "V-MAT-13.1",
+  "V-MAT-14.0",
+  "V-MAT-14.1",
+  "V-SAN-02.0",
+  "V-SAN-03.0",
+  "V-SAN-05.0",
+  "V-SAN-05.1",
+  "V-SAN-07.0",
+  "V-SAN-14.0",
+  "V-SAN-15.0",
+  "V-SAN-18.0"
+ ],
+ "bras": {
+  "A": {
+   "erreurs": [],
+   "latence_mediane": 51.73,
+   "secours": {},
+   "reecritures": 10,
+   "cout_facture": 4.111309
+  },
+  "B": {
+   "erreurs": [],
+   "latence_mediane": 47.93,
+   "secours": {
+    "V-INF-19.1": "brouillon",
+    "V-MAT-14.1": "brouillon",
+    "V-SAN-05.0": "vide",
+    "V-SAN-05.1": "brouillon"
+   },
+   "reecritures": 1,
+   "cout_facture": 3.568554
+  }
+ },
+ "criteres": {
+  "C1a": {
+   "tours_rediges_deux_bras": 26,
+   "A": [],
+   "B": [
+    "V-INF-19.1",
+    "V-MAT-14.1",
+    "V-SAN-05.1"
+   ],
+   "tenu": false
+  },
+  "C1b": {
+   "pendant_l_appel": {},
+   "tenu": true
+  },
+  "C1c": {
+   "A": 0,
+   "B": 4,
+   "tenu": false
+  },
+  "C2_duree": {
+   "A": 51.73,
+   "B": 47.93,
+   "rapport": 0.927,
+   "tenu": true
+  },
+  "C3_paires": {
+   "valeurs_ecrites_depuis_un_jeton": 135,
+   "a_relire": "a_relire.md, section 2",
+   "tenu": "à la relecture"
+  },
+  "C4_mot_change_servi": {
+   "tours_verifies": 12,
+   "ecarts": {},
+   "tenu": true
+  },
+  "C5_forme": {
+   "occurrences": {},
+   "tenu": true
+  },
+  "C6_phrases_retirees": {
+   "tours": {
+    "V-INF-13.0": [
+     "Places : [[psup:11236#Places]], inchangées depuis 2023.",
+     "Places : [[psup:11349#Places]], inchangées depuis 2023."
+    ],
+    "V-SAN-14.0": [
+     "Sur les 9 écoles que j'ai trouvées à moins de 150 km, les coûts annuels publiés vont de [[psup:26013#Coût de scolarité annuel]] (Créteil) à [[psup:26033#Coût de scolarité annuel]] (ADERE, Paris)."
+    ],
+    "V-SAN-15.0": [
+     "BTS du lycée Jean Jaurès : [[psup:15945#Insertion, taux d'emploi à 12 mois~]] en emploi 12 mois après la sortie, et [[psup:15945#Insertion, poursuite d'études~]] poursuivent leurs études (promotions 2023-2024 cumulées, InserJeunes ; chiffres du BTS diététique, l'ancêtre du nouveau diplôme)."
+    ]
+   },
+   "a_relire": "a_relire.md, section 4",
+   "tenu": "à la relecture"
+  }
+ },
+ "releves": {
+  "echeances_brutes": {
+   "A": [],
+   "B": [
+    "V-INF-19.1",
+    "V-MAT-14.1",
+    "V-SAN-05.0",
+    "V-SAN-05.1"
+   ]
+  },
+  "C5_forme_dans_A": {},
+  "appels": 15,
+  "sautes": {
+   "V-INF-09.1": "aucun chiffre adossé",
+   "V-INF-17.0": "aucun chiffre adossé",
+   "V-INF-19.0": "aucun chiffre adossé",
+   "V-INF-19.1": null,
+   "V-INF-20.0": "aucun chiffre adossé",
+   "V-INF-20.1": "échéance proche (24.3 s restantes)",
+   "V-MAT-11.0": "aucun chiffre adossé",
+   "V-MAT-14.0": "aucun chiffre adossé",
+   "V-MAT-14.1": null,
+   "V-SAN-05.0": null,
+   "V-SAN-05.1": null,
+   "V-SAN-07.0": "échéance proche (13.0 s restantes)"
+  },
+  "replis": {
+   "V-SAN-03.0": "texte changé (aucun jeton posé)"
+  },
+  "jetons_poses": 147,
+  "jetons_ecartes": 0,
+  "discordants": {
+   "V-INF-06.0": [
+    {
+     "jeton": "[[psup:27055#Part de néo-bacheliers~]]",
+     "ecrit": "6 sur 10",
+     "valeur": 51.0
+    },
+    {
+     "jeton": "[[psup:27055#Part de néo-bacheliers]]",
+     "ecrit": "62 %",
+     "valeur": 51.0
+    }
+   ],
+   "V-MAT-08.0": [
+    {
+     "jeton": "[[psup:7709#Taux d'accès~]]",
+     "ecrit": "1 candidat sur 2",
+     "valeur": 46.0
+    }
+   ]
+  },
+  "duree_appel_mediane": 5.633,
+  "effort_envoye": [
+   "low"
+  ]
+ }
+}

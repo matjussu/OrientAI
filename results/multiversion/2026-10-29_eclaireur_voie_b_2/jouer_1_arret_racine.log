@@ -1,0 +1,11 @@
+Skipped 2 service variables that can execute code in a local process: ENV, PYTHONPATH
+[v2s x vertical] 1 conversations à jouer (0 déjà faites)
+  ok  V-SAN-02.0 13.99s 1550c fiches=36 0.0983$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-29T19:16:46+01:00", "version": "v2s", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "", "git_dirty": false, "empreinte": {"version": "v2s", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v8", "prompt_fichier_sha": "6cc3df7891b4", "src_v2_sha": "6bc4f7b1fc4a", "base_sha_fichier": "a54f69f9a042", "corpus_sha": "a553acf4db99", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "2384ae0c4182"}, "tours_joues": 1, "erreurs": 0, "cout_usd": 0.0983, "secondes": 14, "cout_facture_usd": 0.098306, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2s__vertical.jsonl", "latence_mediane": 13.99, "latence_p90": 13.99, "secondes_par_k_sortie_mediane": null, "appels_mesures": 0, "tours_ecartes": 1}
+Traceback (most recent call last):
+  File "/home/matteo_linux/projets/OrientIA-wt-vitesse2/results/multiversion/2026-10-29_eclaireur_voie_b_2/garde_402.py", line 15, in <module>
+    for x in map(json.loads, open(fichier, encoding="utf-8")):
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/matteo_linux/projets/OrientIA-wt-vitesse2/results/multiversion/2026-10-29_eclaireur_voie_b_2/v2s__vertical.jsonl'
+jouer.sh sortie 5
