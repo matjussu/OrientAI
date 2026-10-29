@@ -133,3 +133,14 @@ Relevés à part, qui ne décident pas :
   - Tests : 3 de plus par la classe jouée (appel sauté à juste titre, branchement absent, levier).
 - **Reprise** : les tours joués sont gardés tels quels, et le lanceur saute les conversations faites. A n'a pas encore
   joué V-SAN-04 : l'ordre de cette conversation était (b) puis A.
+
+## Avenant du 29/10, 17h20 : lecture du critère 4 corrigée
+
+- **Ce que la lecture des tours joués a montré** : `mot_change` comptait comme un mot changé le texte
+  « (chiffre à vérifier sur sa fiche officielle) ». Or c'est le code qui l'écrit à la place d'un jeton discordant
+  (`pose_jetons.appliquer`, règle de la section 1), pas le modèle.
+- **Le cas, V-INF-11.0** : le v8 avait écrit « Près d'1 candidat sur 2 » pour 44 %, au-delà de sa propre règle de
+  2,5 points. La concordance l'a écarté, et le jeton a été remplacé par ce texte.
+- **Correction** : ce texte est lu comme un remplacement du code. Témoin hors ligne : un vrai mot changé rougit toujours.
+- **Défaut de rendu relevé (B297)** : derrière un modificateur, le texte casse la phrase (« Près d'(chiffre à vérifier
+  sur sa fiche officielle) a reçu… »).

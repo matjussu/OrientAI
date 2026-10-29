@@ -39,6 +39,9 @@ def mot_change(t: dict) -> str | None:
     v8, j = (t.get("texte_v8") or "").strip(), (t.get("texte_jetons") or "").strip()
     if j == v8:
         return None
+    # Un jeton discordant est remplacé par le code par `chiffres.FICHE` (`pose_jetons.appliquer`) : c'est un texte du
+    # code à la place d'un nombre, pas un mot changé par le modèle (correction du 29/10, vue sur V-INF-11.0).
+    j = j.replace(ch.FICHE, "[[fiche:code#remplace]]")
     morceaux = ch.VALEUR.split(j)
     # `split` rend les groupes capturés du motif (identifiant, libellé) : on ne garde que le texte entre les jetons.
     litteraux = morceaux[::3]
