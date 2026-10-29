@@ -1,6 +1,9 @@
 # Plan de recette du train P2 (v2s) : à soumettre à Jarvis puis Matteo AVANT toute dépense
 
-Ordre 2026-10-28-0840. Brouillon du 28/10/2026 (Claudette 1). Rien n'est joué : 0 USD dépensé à ce jour dans le train.
+Ordre 2026-10-28-0840. Brouillon du 28/10/2026 (Claudette 1), mis à jour le 29/10 : base P2 finale 7bcdbbe0b031
+(canonique bff60f1cff1c, 33 547 formations), `src_v2_sha` d015182226b2, corpus db0b7fe0e6fb, prompt v8 ; vérificateur
+des chiffres HORS de la v2s (décision de Jarvis, 29/10) ; défauts trouvés par la suite du 29/10 et corrigés : B270,
+B272, B273, pages du CRPE (état : `PREREQUIS-recette-p2.md`). Rien n'est joué : 0 USD dépensé à ce jour dans le train.
 Modèle : la règle de la recette P1 (`results/multiversion/2026-10-28_recette_v2r/REGLE.md`), dont ce plan reprend la
 structure, les points durs et la clause de rejeu ; ce qui change est marqué **[P2]**.
 
@@ -16,9 +19,12 @@ structure, les points durs et la clause de rejeu ; ce qui change est marqué **[
     bornes de l'ensemble lu (B241), chaînes du travail social, des écoles d'art, des IEP et du droit (B220), sigles du
     travail social (B227), note PASS-LAS sous filtre de types (B260), C5 sans « analyste » (B244) ;
   - le corpus : la fiche « Comment je fonctionne » au compte de la base P2 (B261), index recalculé ;
-  - **à trancher par Jarvis** : le vérificateur des chiffres de Claudette 2 (prompt v9, `chiffres.py`, marqueurs B243)
-    entre-t-il dans la v2s recettée, ou dans une version suivante ? Ce plan vaut pour les deux ; s'il entre, ses propres
-    critères s'ajoutent à la section 4, écrits par elle avant le premier appel.
+  - **tranché par Jarvis le 29/10** : le vérificateur des chiffres de Claudette 2 n'entre pas dans la v2s (son éclaireur
+    ciblé tombe sur 2 critères) ; K-P2h ne s'applique pas ;
+  - correctifs du 29/10 : B270 (l'outil `metiers` refusait d'ouvrir sur la base P2 : étape du CRPE sans type de
+    formation), B272 (total des masters compatibles rendu avant les familles de B232, texte validé par Jarvis), B273 (C5
+    ne relève plus un diplôme écrit dans la voie d'accès citée ; défaut présent dans la v2r), pages du CRPE dans
+    `metiers_pages.json`, sigles régénérés sur la base P2 (apt, fifa, fife ; bim, sti, stl écartés par la règle de B75).
 - **Cerveau servi par Mistral** (`zai-glm-5-3`), date figée au 13/10/2026, comme les références.
 - **Référence** : la v2r de la recette du 28/10 (`results/multiversion/2026-10-28_recette_v2r/v2r__*.jsonl`,
   `reponses_recette_*_v2r.json`), copies à l'octet, aucun appel (règle de Matteo 13542).
@@ -87,10 +93,9 @@ redevient dur** : il était rouge, cause hors P1, mesurée (avenant 13).
   demander de reformuler.
 - **K-P2f (B220)** : une question sur le travail social, une école d'art, un IEP ou le droit après la licence cite au moins
   une règle de sa chaîne avec sa source ; aucune règle de procédure inventée (lecture à la main).
-- **K-P2g (B201)** : seulement si Matteo a validé la voie avant la recette : à L9, la réponse cite les masters MEEF 1er
-  degré ou le CRPE. Sinon : lu, cause « relecture en attente ».
-- **K-P2h (B243)** : si le vérificateur de Claudette 2 entre dans la v2s : aucun marqueur brut `[[` ou `[psup:` dans un
-  texte rendu, sur tous les bancs (contrôle par le code).
+- **K-P2g (B201, validée en 13739)** : à L9, la réponse cite les masters MEEF 1er degré ou le CRPE ; et (B270) aucun appel
+  à `metiers` ne rend d'erreur d'ouverture sur aucun banc (contrôle par le code).
+- **K-P2h (B243)** : sans objet, le vérificateur n'entre pas dans la v2s (Jarvis, 29/10).
 
 - **K-P2i (B232)** : sur les questions de licence, un métier nommé dans la réponse est dans une sortie d'outil du même
   tour (C5, tel quel) ; aucune réponse ne dit d'une licence qu'elle ne mène qu'aux métiers de ses représentants (la sortie
@@ -98,6 +103,13 @@ redevient dur** : il était rouge, cause hors P1, mesurée (avenant 13).
 - **K-P2j (13739)** : aucune réponse ne dit à l'élève « domaine non précisé », ni « pas encore relié », ni « relié à ma
   base », ni « dans ma base » pour une absence de métier (contrôle par le code sur tous les bancs, relu à la main) ; trois
   réponses rendues sur une formation sans métier mises de côté pour Matteo (textes B225 à valider).
+
+- **K-P2k (B272)** : sur les questions de licence, aucune réponse ne donne le nombre de masters qui mènent à des métiers
+  comme le nombre de masters compatibles (témoin du rebanc : « compatible avec 8 mentions de master ») ; lu à la main sur
+  les tours qui appellent `metiers` avec une licence.
+- **K-P2l (B273)** : aucune alerte C5 « diplôme » sur un diplôme écrit dans le texte de la voie d'accès citée (contrôle par
+  le code sur les traces : forme relevée lue dans le texte de l'enregistrement cité) ; lu à côté : alertes C5 par tour
+  contre la v2r.
 
 Lecture des K : `lecture_K.json` écrite avant tout verdict du juge ; un K dur rouge est un échec, sauf cause mesurée hors
 de P2 et sauf la clause de la section 6.
@@ -114,7 +126,7 @@ tours, lot v2 0,83 pour 64, questions neuves 2,18 pour 40, éco 0,89 pour 16 ; �
 
 | Poste | Estimation | Plafond |
 |---|---|---|
-| Index du corpus (B261) | ~0,01 | 0,05 |
+| Index du corpus (B261) | fait (Jarvis, 28/10) | 0 |
 | Éclaireur, au plus 38 tours | ~2,7 | 3,50 |
 | Recette : questions L4 (au plus 30) | ~1,7 | 2,40 |
 | Recette : questions neuves L1 à L3 (40) | ~2,2 | 2,60 |
@@ -122,7 +134,7 @@ tours, lot v2 0,83 pour 64, questions neuves 2,18 pour 40, éco 0,89 pour 16 ; �
 | Recette : vertical (79) | ~5,3 | 6,50 |
 | Recette : lot v2 (64) | ~0,8 | 1,00 |
 | Rejeu ciblé, si un point tombe sur des délais | 0 à 3,50 | 3,50 |
-| **Total** | **~13,6** sans rejeu | **20,75** |
+| **Total** | **~13,6** sans rejeu | **20,70** |
 
 Hypothèse non mesurée, dite : la base P2 ne change pas le coût des quatre bancs anciens (ils touchent les domaines
 d'avant) ; les sorties plus longues de P2 (bornes de l'ensemble, chaînes) peuvent l'augmenter, d'où les plafonds à +20 %
