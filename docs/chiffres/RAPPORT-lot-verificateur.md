@@ -23,13 +23,27 @@ sa recette. Branche `feat/verificateur-chiffres`, poussée.
 
 ## 2. Forme : FAIT
 
-- **Un nom par bloc : essayé, puis RETIRÉ** (section 3 bis, B292). Le nom reste écrit à chaque proposition ; la
-  répétition de V-MAT-02.1 (5 fois le même nom complet) n'est donc pas corrigée.
+- **Un nom par bloc : essayé, puis RETIRÉ** (section 3 bis, B292). Le nom reste écrit à chaque proposition.
+- **Nom distinctif, à la place** (accord de Jarvis, d82d6252) :
+  - le nom court s'il est unique dans la réponse ;
+  - sinon le segment de l'intitulé qu'aucune rivale ne porte, suivi du nom court (« Parcours DEFI Mathématiques,
+    Université de Rennes (EPE) » au lieu de l'intitulé complet) ;
+  - jamais un nom ambigu.
+  Mesuré avant le code sur 431 réponses (`mesures/nom_distinctif.json`) : médiane de 50 à 44 caractères, 90e centile
+  de 139 à 100. 43 formations sur 2 108 ont des attributs publics identiques à une autre de la même réponse (EPITA x3,
+  Lyon 2, PASS de Rennes, MIAGE de Nantes) : aucun nom ne les sépare, déjà avant le lot. Le code n'écrit pas leur nom,
+  et leur valeur hors proposition suit la règle stricte. Levier `nom_ambigu_ecrit` rouge.
+  Falsification sur le code (`resultat_nom_distinctif.json`) :
+  - marqueurs retirés : 0 paire fausse acceptée en silence ;
+  - marqueurs gardés : 1, l'artefact de fabrication connu ;
+  - coût du refus : 17 et 24 paires vraies de plus relevées (marqueurs retirés, puis gardés).
+  L'instrument a été corrigé pour lire les relevés de `controler` (sa 1re version comptait en silence les valeurs au nom
+  ambigu, que le contrôle rend suspectes).
 - **Jamais au milieu d'une phrase** : plusieurs formations dans une proposition donnent « (dans l'ordre : A ; B) » en fin
   de proposition, au lieu de « 82 % (IUT ...) des admis à Aix ».
 - **Forme orale nommée** : « 1 diplômé sur 2 » au lieu de « 1 sur 2 des diplômés » pour une table fermée de noms. Hors
   de la table, le pourcentage (« 40 % des lycéens »). Levier `fraction_des_brute` rouge.
-- Tests : 80 verts ; chacun des 17 leviers du module fait rougir au moins un test (vérifié le 29/10).
+- Tests : 83 verts ; chacun des 18 leviers du module fait rougir au moins un test (vérifié le 29/10).
 
 ## 3. Rejeu des 24 + 10 tours (`docs/chiffres/mesures/rejeu_b285.py`)
 
@@ -118,10 +132,8 @@ b403fa4aefd9).
 
 ## 6. Reste avant la recette du lot
 
-- La répétition du nom complet (V-MAT-02.1) : une forme plus courte du nom, sans règle de bloc (piste : le nom court
-  même quand deux formations le partagent, complété de ce qui les distingue), à mesurer par le même test de
-  falsification avant tout code.
 - B289 : piste 1 de la latence, à mesurer sur banc, sur go.
 - Défauts de forme restants (B290, B291) : nom de jeton de fiche très long (l'option recopiée deux fois, V-INF-10.1), et
   parenthèse du modèle redondante après un nom rendu (« ... Saint Charles (60 places ...) (Saint-Charles) »).
-- La recette du lot : conditions (Scaleway ou Mistral), tours, budget et critère, à proposer par Jarvis à Matteo.
+- La recette du lot : proposée dans `docs/chiffres/PROPOSITION-recette-lot.md` (trois bras le même jour chez Scaleway :
+  v2r, v9, v9 allégée ; 24 tours ; plafond 11 USD), à porter par Jarvis à Matteo.
