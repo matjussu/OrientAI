@@ -136,10 +136,27 @@ def test_v3_appel_saute_a_juste_titre_n_arrete_pas_le_banc(monkeypatch):
     assert pose.appels == 0 and v2rb.V2RB.arret([tour, sans_pose]) is None
 
 
-def test_v3_branchement_absent_arrete_le_banc(monkeypatch):
+def test_v3_conversation_coupee_avant_redaction_n_arrete_pas_le_banc(monkeypatch):
+    """Éclaireur du 29/10, V-SAN-12.0 : échéance avant la rédaction, aucun bloc pose_jetons ; légitime. Le branchement se
+    juge sur la 1re conversation du banc (`garde_pose.py`, témoin ci-dessous)."""
     tour, _, _ = jouer(monkeypatch, V8)
     tour["trace"].pop("pose_jetons")
-    assert "artefact absent" in v2rb.V2RB.arret([tour])
+    assert v2rb.V2RB.arret([tour]) is None
+
+
+def test_v3_garde_de_la_premiere_conversation(monkeypatch, tmp_path):
+    import json
+    import subprocess
+    import sys
+    from pathlib import Path
+    garde = Path(__file__).resolve().parents[1] / "results/multiversion/2026-10-29_eclaireur_voie_b/garde_pose.py"
+    tour, _, _ = jouer(monkeypatch, V8)
+    f = tmp_path / "v2rb.jsonl"
+    f.write_text(json.dumps(tour, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
+    assert subprocess.run([sys.executable, str(garde), str(f), "Q1"]).returncode == 0
+    tour["trace"].pop("pose_jetons")
+    f.write_text(json.dumps(tour, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
+    assert subprocess.run([sys.executable, str(garde), str(f), "Q1"], capture_output=True).returncode == 1
 
 
 def test_v3_effort_non_envoye_arrete_le_banc(monkeypatch):

@@ -99,18 +99,17 @@ class V2RB(V2J):
 
     @staticmethod
     def arret(tours: list[dict]) -> str | None:
-        """Après chaque conversation (le lanceur est appelé conversation par conversation) : le branchement est bien là
-        (bloc `pose_jetons` dans la trace d'au moins un tour), aucun levier ne l'a coupé, et tout appel fait a envoyé
-        l'effort « low ». Qu'une conversation n'ait aucun appel est légitime (échéance proche, aucun chiffre adossé) ;
+        """Après chaque conversation (le lanceur est appelé conversation par conversation) : aucun levier n'a coupé l'appel,
+        et tout appel fait a envoyé l'effort « low » et tracé son contrôle. Qu'une conversation n'ait aucun appel est légitime (échéance proche, aucun chiffre adossé) ;
         l'exigence d'au moins un appel réel porte sur la 1re conversation du banc (`garde_pose.py` du tag). Correction
         du 29/10 : la version d'avant exigeait un appel à chaque conversation et a arrêté l'éclaireur à V-SAN-04, dont
         l'appel avait été sauté à juste titre (« échéance proche »)."""
         a = V2J.arret(tours)
         if a or not tours:
             return a
+        # Pas d'exigence de bloc ici : un tour coupé avant sa rédaction n'en a pas (V-SAN-12.0 du 29/10, 2e faux arrêt).
+        # Le branchement se juge sur la 1re conversation du banc (`garde_pose.py`).
         poses = [(t.get("trace") or {}).get("pose_jetons") for t in tours]
-        if not any(poses):
-            return f"artefact absent : aucun tour de {tours[0]['id']} ne porte trace.pose_jetons"
         for x in filter(None, poses):
             if str(x.get("motif") or "").startswith("levier"):
                 return f"artefact : appel coupé par un levier ({x['motif']})"

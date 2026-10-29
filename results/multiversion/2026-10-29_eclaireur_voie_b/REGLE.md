@@ -150,3 +150,12 @@ Relevés à part, qui ne décident pas :
   - Corrigé : identifiant de forme valide.
   - Témoin revu : texte juste, rien ; texte du code à la place d'un nombre, rien ; mot changé, rouge.
   - Tours lus à ce point : 5 vérifiés, 0 écart.
+
+## Avenant du 29/10, 17h35 : 2e faux arrêt (V-SAN-12), même cause, corrigé
+
+- (b) V-SAN-12.0 : échéance avant la rédaction, donc aucun appel possible et aucun bloc `pose_jetons`. `V2RB.arret`
+  exigeait encore ce bloc à chaque conversation.
+- **Corrigé** : `arret` ne vérifie plus, à chaque conversation, que l'absence de levier, l'effort « low » envoyé et le
+  contrôle tracé pour tout appel fait. La présence du branchement se juge sur la 1re conversation seule
+  (`garde_pose.py`), avec un test de plus qui rougit sans le bloc.
+- **Reprise** pour V-SAN-19 et V-SAN-20. Les tours joués sont gardés.
