@@ -14,4 +14,4 @@ tombe sur 2 critères) ; prompt v8 inchangé.
 | 5 | Témoins figés re-tirés (B246), suite complète, CI | en cours | B246 fait (`BACKLOG`, B246 P2) ; suite du 29/10 : 255 fichiers, puis rejeux (`mesures/suite_p2_*.txt`) ; défauts trouvés et corrigés : B270, B272, B273, pages du CRPE ; restent `test_domaines` et `test_socle_debouches` (tour), `test_visite_de_la_base` (décision), CI |
 | 6 | Test d'accès P2 sur la base finale | fait | 0 rouge neuf, 72 non rouges, 27 pré-existants (`mesures/ACCES-p2-final.txt`) |
 | 7 | Empreintes sur `git archive`, image qui démarre | empreintes faites ; image après la recette de Claudette 2 | `src_v2_sha` d015182226b2, base 7bcdbbe0b031 / bff60f1cff1c, corpus db0b7fe0e6fb, prompt v8 (`git archive` de b6c7d000, commit 9f3f0f48) ; `docker build` et `/health` au tour |
-| 8 | Questions figées, relues par Jarvis | à faire | section 2 du plan |
+| 8 | Questions figées, relues par Jarvis | brouillon, en relecture | `QUESTIONS-eclaireur-p2.md` (30 tours : 15 L4, 7 témoins, 8 neuves) |
