@@ -16,6 +16,45 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 29/10/2026, 21h00 Paris : CHECKPOINT avant /clear (Claudette 2), bancs du vérificateur EN PAUSE
+
+À reprendre de là demain, après le /clear :
+- **Ordre en cours** : 2026-10-28-0840 (vérificateur des chiffres, voie (b)). Branche `feat/verificateur-chiffres`,
+  worktree `~/projets/OrientIA-wt-vitesse2`. Décision de Jarvis du 29/10 au soir, présentée à Matteo : **PAUSE des bancs
+  du vérificateur**. Avec 0 à 23 % d'échéances d'un banc à l'autre sur le même code, un critère d'échéance mesure
+  surtout le hasard ; c'est le chantier vitesse qui retirera ce bruit.
+- **Fait ce soir** :
+  - éclaireur 2 joué et lu (`results/multiversion/2026-10-29_eclaireur_voie_b_2/RAPPORT.md`) : (b) ne passe pas
+    (C1a, C1c, C6) ; les 3 réponses ont été relues par Jarvis, (b) est équivalente à A sur le fond ;
+  - correctifs (d172595a) : B305 (garde de temps de la réécriture, `REECRITURE_MIN_S` 20 s proposé, commun aux versions
+    donc touche la prod si mergé), B302 (« depuis <année> » sur série constante), B303 (double parenthèse ; instrument
+    10888abf3ac5) ; `src_v2_sha` de l'arbre 3a82c050f7fa. La v2sb garde 94d1a6f421f9 (code mesuré) et refuse de démarrer
+    sur le nouveau code ;
+  - B301 NON corrigé, par mesure : l'assouplir accepterait des paires fausses (31,4 %, 11 %, 13,2 % mesurés). À décider
+    par Jarvis et Matteo, après une mesure sur le banc de falsification (concordance ET bloc) ;
+  - B304 et le nom en fin de phrase (reste de B303) : non faits, à mesurer d'abord ;
+  - rejeu hors ligne des 15 tours à jetons de (b) sur le code corrigé (`docs/chiffres/mesures/rejeu_voie_b_2/`) : 0 mot
+    changé, 0 B297 ni B298, plus de double parenthèse. La lecture de C4 accepte désormais les parenthèses retirées avec
+    un nombre (B303) ;
+  - `tmp_path_retention_policy = "failed"` (5b06bb09) et inventaire des copies de base
+    (`docs/prod/mesures/INVENTAIRE-copies-base-tests.md`).
+- **Ce qu'un éclaireur 3 compterait** (proposition, à décider avant tout banc) :
+  - échéances : seulement celles qui tombent dans un segment que (b) change, c'est-à-dire l'appel qui pose les jetons
+    (C1b), plus une alarme sur le total ; la réécriture pour « absences » est commune aux deux bras et ne compte pas ;
+  - C6 : séparer les phrases retirées par une règle de paire stricte voulue (B301, prix connu) des phrases retirées
+    par un défaut corrigible ;
+  - mieux encore, attendre la fin du chantier vitesse pour que le taux d'échéance de A soit stable.
+- **Demain matin, sur le tour de Jarvis** : la suite de 46 fichiers qui charge des bases, sous la garde disque (arrêt
+  si /mnt/c passe sous 12 Go), avec la politique « failed ». Relever le minimum de C:.
+- **Hors du dépôt** : base P2 et racine du bras A dans `~/projets/.orientia-bases-ref/` (`p2_v2s/`,
+  `racine_a_v2s_7abafae2/`, avec un lien vers le dossier du tag).
+- **BACKLOG** : B300 à B305 pris, B306 à B319 libres.
+- **Pièges du jour** :
+  - une racine d'archive doit porter le lien vers le dossier du tag, sinon gardes et registre ne voient pas ses sorties ;
+  - une sortie de `tail` masque le code de retour d'un témoin : relire le fichier ;
+  - « suite partielle » n'exempte pas du tour de Jarvis : le critère est « charge une base » ;
+  - un « mot changé » peut venir de la lecture et non du code, après un correctif de forme.
+
 ## 29/10/2026, 20h30 Paris : éclaireur 2 de la voie (b) JOUÉ ET LU (Claudette 2), (b) ne passe pas
 
 - Go de Matteo 13810. Avenant : A = v2s (la prod du jour), (b) = v2sb (merge d'origin/main 7abafae2, 724419cb), base P2
