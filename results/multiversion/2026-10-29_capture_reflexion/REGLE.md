@@ -62,3 +62,16 @@ avec ses empreintes relevées, dans le dossier du tag avant le premier appel, su
   - cerveau Scaleway sans anomalie, date figée 2026-10-13 (celle des bancs du vertical), aucun levier ;
   - capture armée par le transport de la racine, `/health` la montre.
 - **Lanceur** : `jouer.sh` de ce dossier.
+
+## Avenant du 29/10, vers 16h15 : garde du refus 402 de Mistral
+
+- **Ce qui s'est passé** : Mistral refuse depuis environ 16h08 (402, limite mensuelle du workspace ; alerte de Jarvis).
+  Le filtre et l'embedding y sont servis.
+- **Banc de capture** : arrêté à la fin de V-SAN-09, la conversation en cours (kill du seul `jouer.sh`, PID nommé).
+- **Limite réglée par Matteo** (13798) : reprise.
+- **Garde ajoutée** (`garde_402.py`, appelée après chaque conversation par `jouer.sh`, sortie 5) :
+  - un 402 dans l'erreur d'un tour (filtre), ou dans l'erreur d'un outil (embedding), arrête le banc ;
+  - le 2e cas ne fait pas échouer le tour, le modèle lit l'erreur : sans la garde, il passerait en silence.
+  - Témoin hors ligne : les deux formes rougissent ; un identifiant qui contient « 402 » (`mm:1402357…`) passe.
+- **Tours déjà joués** : aucune forme de 402 n'y figure. V-SAN-09.0 est une vraie échéance (appel de 95 s qui écrit
+  encore, texte du raisonnement capturé), pas un refus.

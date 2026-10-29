@@ -15,6 +15,7 @@ jouer() {  # $1 bras (A|B), $2 conversation
      ORIENTIA_DATE_FIGEE=2026-10-13 ORIENTIA_BANC_RAISONNEMENT=1 $WT/.venv/bin/python -u -m src.eval.multiversion run \
      --version $v --banc vertical --tag $TAG --limite $2 --exige-raisonnement --plafond-mistral 7.00 \
      --reserve-mistral 0.50) || { echo "ARRÊT : lanceur en échec ou arrêté ($v, $2)"; exit 4; }
+  python3 $WT/results/multiversion/$TAG/garde_402.py $WT/results/multiversion/$TAG/${v}__vertical.jsonl $2 || exit 5
 }
 i=0
 for c in $CONVS; do

@@ -17,5 +17,6 @@ for c in $CONVS; do
      ORIENTIA_DATE_FIGEE=2026-10-13 ORIENTIA_BANC_RAISONNEMENT=1 $WT/.venv/bin/python -u -m src.eval.multiversion run \
      --version v2r --banc vertical --tag $TAG --limite $c --exige-raisonnement --plafond-mistral 6.00 \
      --reserve-mistral 0.40) || { echo "ARRÊT : lanceur en échec ou arrêté ($c)"; exit 4; }
+  python3 $WT/results/multiversion/$TAG/garde_402.py $WT/results/multiversion/$TAG/v2r__vertical.jsonl $c || exit 5
 done
 echo "fini"
