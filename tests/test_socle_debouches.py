@@ -179,7 +179,9 @@ def test_vue_ne_rend_aucun_lien_a_relire():
     # Lot L4 (mesuré le 27/10 sur la base L4 a664df8297eb) : + 140 écoles d'ingénieurs reliées au diplôme unique de leur
     # établissement (diplome_unique_ecole_ingenieur), proposées jusqu'à la relecture L4 ; les 164 doubles de L3 restent
     # proposés (motif « intitulé de double diplôme », levé lien par lien seulement).
-    assert len(caches) == 34 + 47 + 164 + 140 and len(valides) == 5 and len(caches_fil) == 0
+    # Relectures L4 et P2 (base P2 7bcdbbe0b031, 29/10, B246) : les 140 écoles d'ingénieurs validées (13693 c), et 26 des
+    # rattachements d'établissement proposés validés (B217, 13739) : 185 proposés + 34 rejets cachés, 5 + 140 + 26 valides.
+    assert len(caches) == 34 + 47 + 164 - 26 and len(valides) == 5 + 140 + 26 and len(caches_fil) == 0
     assert len(valides_fil) == 298 + 281 + 1111 + 4816
     rendus = {r[0] for r in con.execute("SELECT DISTINCT id FROM insertion_lue")}
     assert not caches & rendus and valides <= rendus and valides_fil <= rendus and not caches_fil & rendus

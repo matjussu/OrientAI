@@ -166,10 +166,10 @@ def test_doubles_licences_couvre_exactement_les_intitules_de_double():
     # Lot L4 : 258 relus en 13655 (validés) ; 2 doubles neufs entrés par les mentions tranchées (Sciences et technologies /
     # Musicologie), à relire (relecture L4).
     assert {r["id"] for r in lignes} == attendus and len(attendus) == 380
-    assert {r["classe"] for r in lignes} == {"double_licence", "licence_plus_autre", "a_relire"}
-    assert {r["statut"] for r in lignes if r["classe"] == "a_relire"} == {"propose"}
-    assert sum(r["classe"] == "a_relire" for r in lignes) == 2
-    assert sum(r["statut"] == "valide" for r in lignes) == 120 + 258
+    # Relecture L4, section 6 bis (13712, 28/10) : les 2 doubles neufs classés double_licence, validés ; plus aucune ligne
+    # à relire. Table relue le 29/10 (base P2 7bcdbbe0b031, B246) : 243 double_licence, 137 licence_plus_autre.
+    assert {r["classe"] for r in lignes} == {"double_licence", "licence_plus_autre"}
+    assert sum(r["statut"] == "valide" for r in lignes) == 120 + 258 + 2
 
 
 def test_nsf_extraite_aux_comptes_du_decret():
@@ -220,10 +220,14 @@ def test_aucun_secondaire_ne_repete_un_principal():
     # les lignes « propose » de l3_perimetre.csv (394 le 27/10, base L3 4993962823f9).
     # Lot L4 : et les fiches du lot L4, dont le rangement attend la relecture groupée (l4_perimetre.csv, toutes proposées
     # le 27/10).
+    # Relecture P2 (13739, B263) : les fiches au « domaine non précisé » (statut « sans_domaine ») n'ont pas de bloc non
+    # plus, par décision (étiquette interne, jamais montrée). Base P2 (7bcdbbe0b031, 29/10, B246) : 286 fiches sans bloc
+    # = 46 « propose » + 240 « sans_domaine » (FCIL 102, titres pro 80, autre 46, DSP 7, DEUST 5).
     a_relire = set()
     for liste in ("l3_perimetre.csv", "l4_perimetre.csv"):
         with (RACINE / "data/reference/domaines" / liste).open(encoding="utf-8") as fh:
-            a_relire |= {x["id"] for x in csv.DictReader(fh, delimiter=";") if x["statut_affichage"] == "propose"}
+            a_relire |= {x["id"] for x in csv.DictReader(fh, delimiter=";")
+                         if x["statut_affichage"] in ("propose", "sans_domaine")}
     # Sauf une fiche qu'un principal supplémentaire validé affiche déjà (13655 : la licence Sciences et technologies est
     # aussi en maths, doubles neufs compris) : filières lues dans la table, jamais tapées.
     with (RACINE / "data/reference/domaines/principal_supplementaire.csv").open(encoding="utf-8") as fh:
