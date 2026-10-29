@@ -27,6 +27,10 @@
   21 à 42 % dans les deux bras ; V-INF-14.0 est coupé des deux côtés dans un appel de recherche (B295, prod).
 - Recommandation : (b), avec une piste non mesurée (sortir aussi l'arrondi de la rédaction) ; (a) moins sûre ; (c)
   écartée. Suite : décision de Jarvis et Matteo sur la voie, puis sonde de durée de l'appel qui pose les jetons, sur go.
+- Conception de (b) écrite : `docs/chiffres/CONCEPTION-voie-b.md` (3fee8b39), remise à Jarvis pour Matteo.
+- **Fichier partagé, à l'intégration** : `src/eval/multiversion/lanceur.py` modifié ici (`--premiers-tours`,
+  `--exige-raisonnement`, `appels_cerveau`) ET par Claudette 1 (4133401e, contrôle d'artefacts après la 1re
+  conversation). Ne pas y toucher sans prévenir Jarvis ; les deux ajouts devront coexister (Jarvis orchestre).
 
 ## 29/10/2026, 11h20 Paris : point 1 FAIT, texte du raisonnement dans la trace sous drapeau de banc (Claudette 2)
 
