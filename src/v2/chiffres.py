@@ -843,6 +843,18 @@ def classe_portee(v: dict) -> str:
     return "stricte"
 
 
+_BLOC = re.compile(r"^\s*(?:#|\*\*[^*]+\*\*\s*:?\s*$)")
+
+
+def _suite_du_bloc(dernier: str | None, designe: set, ids: list) -> str | None:
+    """La formation dont parle le bloc après une proposition : celle qu'elle désigne seule, ou celle de sa seule valeur
+    hors proposition ; aucune si elle en met plusieurs en jeu ; inchangée si elle n'en met aucune."""
+    tous = set(designe) | set(ids)
+    if len(tous) == 1:
+        return next(iter(tous))
+    return None if tous else dernier
+
+
 def valeurs_hors_phrase(texte: str, valeurs: list[dict] | None = None) -> list[dict]:
     """Jetons de valeur dont la proposition (phrase, ou partie entre deux « ; ») ne désigne pas leur formation par son
     marqueur ou son jeton de nom, ou en désigne une autre, ou écrit une autre année que celle de la valeur.
@@ -853,9 +865,13 @@ def valeurs_hors_phrase(texte: str, valeurs: list[dict] | None = None) -> list[d
     12,7 % (puces sœurs), puis 0,08 % restreinte à l'intertitre ; la règle stricte, 0."""
     if _leve("valeur_hors_phrase_acceptee"):
         return []
-    out = []
+    out, dernier = [], None
     for ligne in (texte or "").split("\n"):
+        if not ligne.strip() or _BLOC.match(ligne):
+            dernier = None
         for prop in _PROPOSITION.split(ligne):
+            avant, dernier = dernier, _suite_du_bloc(dernier, _designes(prop), [
+                m.group(1) for m in VALEUR.finditer(prop) if not est_ensemble(m.group(1))])
             vals = [m for m in VALEUR.finditer(prop) if not est_ensemble(m.group(1)) and not est_citation(m.group(2))]
             resolues = {m.group(0): resoudre(m.group(1), analyser(m.group(2))[0], valeurs)[0] if valeurs is not None
                         else None for m in vals}
@@ -874,8 +890,10 @@ def valeurs_hors_phrase(texte: str, valeurs: list[dict] | None = None) -> list[d
                 if m.group(1) not in noms:
                     motifs.append("formation non désignée dans la phrase")
                     # B285 : la proposition désigne une autre formation, pas la sienne ; ou la valeur n'est pas de
-                    # portée formation, et le code ne la nommera pas
-                    suspect = bool(noms) or bool(v and classe_portee(v) == "stricte")
+                    # portée formation (prédécesseur...), le code ne la nommera pas, et le bloc ne parle pas d'elle
+                    # (V-INF-03.0 : « À Bréquigny [[psup:17725]], pour le BTS SN (prédécesseur) ... » puis la valeur
+                    # dans la proposition suivante, juste)
+                    suspect = bool(noms) or bool(v and classe_portee(v) == "stricte" and avant != m.group(1))
                 elif len(tous) > 1:
                     motifs.append("plusieurs formations désignées dans la phrase")
                     suspect = bool(v and classe_portee(v) == "stricte")
@@ -902,9 +920,6 @@ def _hors_parentheses(prop: str, pos: int) -> int:
         profondeur += {"(": 1, ")": -1}.get(plat[i], 0)
         i += 1
     return i if profondeur == 0 else pos
-
-
-_BLOC = re.compile(r"^\s*(?:#|\*\*[^*]+\*\*\s*:?\s*$)")
 
 
 def nommer(texte: str, valeurs: list[dict], ids_rendus, par_id: dict) -> tuple[str, list[dict]]:
@@ -946,10 +961,8 @@ def nommer(texte: str, valeurs: list[dict], ids_rendus, par_id: dict) -> tuple[s
             ids = list(dict.fromkeys(m.group(1) for m in vals))
             designe_ici = _designes(prop)
             if not ids:
-                if len(designe_ici) == 1:
-                    dernier = next(iter(designe_ici))
-                elif designe_ici:
-                    dernier = None
+                dernier = _suite_du_bloc(dernier, designe_ici, [m.group(1) for m in VALEUR.finditer(prop)
+                                                                if not est_ensemble(m.group(1))])
                 continue
             if len(ids) == 1 and not designe_ici and ids[0] == dernier and not _leve("nom_par_proposition"):
                 continue                     # un nom par bloc : la formation est déjà celle dont parle le bloc
@@ -958,7 +971,7 @@ def nommer(texte: str, valeurs: list[dict], ids_rendus, par_id: dict) -> tuple[s
             ajout = noms_ecrits[0] if len(ids) == 1 else "dans l'ordre : " + " ; ".join(noms_ecrits)
             morceaux[k] = f"{prop[:fin]} ({ajout}){prop[fin:]}"
             ecrits += [{"id": i, "nom": n} for i, n in zip(ids, noms_ecrits)]
-            dernier = ids[0] if len(ids) == 1 and len(designe_ici - set(ids)) == 0 else None
+            dernier = _suite_du_bloc(dernier, designe_ici, ids)
         sortie.append("".join(morceaux))
     return "\n".join(sortie), ecrits
 

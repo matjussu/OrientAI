@@ -1,0 +1,40 @@
+{
+ "comptes": {
+  "tours": 25,
+  "phrases_retirees_avant": 30,
+  "phrases_retirees_b285": 1,
+  "noms_ecrits": 14,
+  "jetons_invalides_fiche": 1,
+  "citations": 3,
+  "paires_suspectes_retirees": 0,
+  "paires_controlees_nom": 10,
+  "paires_controlees_bloc": 13,
+  "valeurs_hors_formation": 4,
+  "paires_fausses": 3,
+  "paires_controlees_sans_nom": 2
+ },
+ "phrases_retirees": [
+  {
+   "tour": "PIE-02.0",
+   "motif": "chiffre libre",
+   "phrase": "Non, pas neuf sur dix : d'après les données officielles d'insertion (InserSup, promotion 2024), c'est plutôt **un diplômé sur deux** qui est en emploi salarié en France 12 mois après le master MIAGE - Formation Initiale de l'université Toulouse Capitole [[mm:1602749UV67P]]."
+  }
+ ],
+ "defauts_paires": [
+  {
+   "tour": "V-MAT-02 (cible).0",
+   "defaut": "nom sur un chiffre de portée nationale",
+   "prop": " Et nationalement, c'est surtout une étape : [[psup:19305#Diplômés qui poursuivent leurs études, chiffre national (toutes les formations de cette mention en France)]] diplômés poursuivent leurs études, contre [[psup:19305#Diplômés sortis des études, chiffre national (toutes les formations de cette mention en France)]] sortis des études (promotion 2024, chiffre national) (Licence - Portail Portail Mathématiques et applications, Université de Rennes (EPE))."
+  },
+  {
+   "tour": "V-MAT-02 (cible).0",
+   "defaut": "nom sur un chiffre de portée nationale",
+   "prop": " Et nationalement, c'est surtout une étape : [[psup:19305#Diplômés qui poursuivent leurs études, chiffre national (toutes les formations de cette mention en France)]] diplômés poursuivent leurs études, contre [[psup:19305#Diplômés sortis des études, chiffre national (toutes les formations de cette mention en France)]] sortis des études (promotion 2024, chiffre national) (Licence - Portail Portail Mathématiques et applications, Université de Rennes (EPE))."
+  },
+  {
+   "tour": "PIE-02.0",
+   "defaut": "nom sur un chiffre de portée nationale",
+   "prop": "- Toutes les formations de la mention MIAGE en France : [[mm:1602749UV67P#Emploi salarié en France à 12 mois, chiffre national]] en emploi salarié à 12 mois (2024) (Université Toulouse Capitole)."
+  }
+ ]
+}

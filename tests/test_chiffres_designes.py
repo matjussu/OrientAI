@@ -751,6 +751,12 @@ def test_insertion_de_la_formation_nommee_predecesseur_jamais():
     pred = "Pour l'ancien BTS : [[psup:39214#taux d'emploi à 12 mois]]."
     assert ch.nommer(pred, VALEURS_P, IDS_P, PAR_ID_P) == (pred, [])
     assert ch.controler(pred, VALEURS_P, None, IDS_P, PAR_ID_P)["valeurs_hors_phrase"]      # suspecte : réécriture
+    # le bloc parle de sa formation (V-INF-03.0, Bréquigny) : gardée, sans nom ; d'une autre : suspecte
+    bloc = "- À Saint-Charles [[psup:39214]], pour l'ancien BTS ; [[psup:39214#taux d'emploi à 12 mois]] en emploi."
+    assert ch.controler(bloc, VALEURS_P, None, IDS_P, PAR_ID_P)["valeurs_hors_phrase"] == []
+    assert ch.nommer(bloc, VALEURS_P, IDS_P, PAR_ID_P) == (bloc, [])
+    autre = bloc.replace("[[psup:39214]]", "[[psup:39213]]")
+    assert ch.controler(autre, VALEURS_P, None, IDS_P, PAR_ID_P)["valeurs_hors_phrase"]
 
 
 BLOC = ("## Saint-Charles\n- La licence [[psup:39214]] est demandée.\n- Elle accepte [[psup:39214#Taux d'accès]] des "

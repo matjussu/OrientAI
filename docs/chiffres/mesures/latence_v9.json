@@ -1,0 +1,137 @@
+{
+ "prompt": {
+  "v8": {
+   "caracteres": 11181,
+   "mots": 1956
+  },
+  "v9": {
+   "caracteres": 13330,
+   "mots": 2311
+  }
+ },
+ "comparaisons": {
+  "28/10": {
+   "tours": 24,
+   "redaction_s": {
+    "v2r_mediane": 14.6,
+    "v2r9_mediane": 29.0,
+    "rapport_median_par_tour": 2.21
+   },
+   "raisonnement": {
+    "v2r_mediane": 11429.0,
+    "v2r9_mediane": 13748,
+    "rapport_median_par_tour": 1.44
+   },
+   "texte": {
+    "v2r_mediane": 1857.0,
+    "v2r9_mediane": 1981,
+    "rapport_median_par_tour": 1.07
+   },
+   "texte_jetons": {
+    "v2r_mediane": 131.5,
+    "v2r9_mediane": 436,
+    "rapport_median_par_tour": 4.14
+   },
+   "nb_jetons": {
+    "v2r_mediane": 0.0,
+    "v2r9_mediane": 8,
+    "rapport_median_par_tour": null
+   },
+   "sorties_outils": {
+    "v2r_mediane": 21440.5,
+    "v2r9_mediane": 24749.5,
+    "rapport_median_par_tour": 1.06
+   },
+   "entree_jetons": {
+    "v2r_mediane": 44995.0,
+    "v2r9_mediane": 46331,
+    "rapport_median_par_tour": 0.96
+   },
+   "appels": {
+    "v2r_mediane": 4.0,
+    "v2r9_mediane": 4,
+    "rapport_median_par_tour": 1.0
+   },
+   "debit_car_s": {
+    "v2r_mediane": 948.5,
+    "v2r9_mediane": 645.0,
+    "rapport_median_par_tour": 0.68
+   },
+   "latence_s": {
+    "v2r_mediane": 27.2,
+    "v2r9_mediane": 102.4,
+    "rapport_median_par_tour": 2.14
+   },
+   "echeances_v2r9": [
+    "PIE-02.0",
+    "V-INF-05.1",
+    "V-INF-11.0",
+    "V-INF-14.0",
+    "V-INF-14.1",
+    "V-INF-16.0",
+    "V-INF-21.0",
+    "V-MAT-04.0",
+    "V-SAN-04.0",
+    "V-SAN-12.0",
+    "V-SAN-20.1"
+   ]
+  },
+  "29/10": {
+   "tours": 10,
+   "redaction_s": {
+    "v2r_mediane": 11.8,
+    "v2r9_mediane": 17.0,
+    "rapport_median_par_tour": 1.63
+   },
+   "raisonnement": {
+    "v2r_mediane": 9493.0,
+    "v2r9_mediane": 19000.0,
+    "rapport_median_par_tour": 1.65
+   },
+   "texte": {
+    "v2r_mediane": 1775.5,
+    "v2r9_mediane": 1921.5,
+    "rapport_median_par_tour": 1.22
+   },
+   "texte_jetons": {
+    "v2r_mediane": 118.5,
+    "v2r9_mediane": 451.5,
+    "rapport_median_par_tour": 4.26
+   },
+   "nb_jetons": {
+    "v2r_mediane": 0.0,
+    "v2r9_mediane": 8.0,
+    "rapport_median_par_tour": null
+   },
+   "sorties_outils": {
+    "v2r_mediane": 21049.0,
+    "v2r9_mediane": 21038.5,
+    "rapport_median_par_tour": 1.09
+   },
+   "entree_jetons": {
+    "v2r_mediane": 45280.0,
+    "v2r9_mediane": 45111.0,
+    "rapport_median_par_tour": 1.05
+   },
+   "appels": {
+    "v2r_mediane": 4.0,
+    "v2r9_mediane": 4.0,
+    "rapport_median_par_tour": 1.0
+   },
+   "debit_car_s": {
+    "v2r_mediane": 945.5,
+    "v2r9_mediane": 1003.6,
+    "rapport_median_par_tour": 1.07
+   },
+   "latence_s": {
+    "v2r_mediane": 23.5,
+    "v2r9_mediane": 37.8,
+    "rapport_median_par_tour": 1.98
+   },
+   "echeances_v2r9": [
+    "V-INF-05.0",
+    "V-INF-10.0"
+   ]
+  }
+ }
+}

@@ -1,29 +1,22 @@
 {
  "comptes": {
-  "tours": 17,
-  "phrases_retirees_avant": 16,
-  "phrases_retirees_b285": 3,
-  "noms_ecrits": 14,
+  "tours": 25,
+  "phrases_retirees_avant": 27,
+  "phrases_retirees_b285": 1,
+  "noms_ecrits": 12,
   "jetons_invalides_fiche": 1,
-  "citations": 2,
+  "citations": 3,
   "paires_suspectes_retirees": 0,
-  "paires_controlees": 17
+  "paires_controlees_nom": 10,
+  "paires_controlees_bloc": 13,
+  "valeurs_hors_formation": 4,
+  "paires_controlees_sans_nom": 2
  },
  "phrases_retirees": [
-  {
-   "tour": "V-SAN-20.1",
-   "motif": "chiffre libre",
-   "phrase": "Je trouve 8 vœux de PASS à l'université de Bordeaux, aux taux d'accès [[plage:psup:26835,psup:26838,psup:26839,psup:26840,psup:26841,psup:26844,psup:26857,psup:30788|Taux d'accès]] selon le vœu."
-  },
   {
    "tour": "PIE-02.0",
    "motif": "chiffre libre",
    "phrase": "Non, pas neuf sur dix : d'après les données officielles d'insertion (InserSup, promotion 2024), c'est plutôt **un diplômé sur deux** qui est en emploi salarié en France 12 mois après le master MIAGE - Formation Initiale de l'université Toulouse Capitole [[mm:1602749UV67P]]."
-  },
-  {
-   "tour": "PIE-02.0",
-   "motif": "chiffre libre",
-   "phrase": "Si tu as croisé un « 90 % » quelque part, il vient probablement d'une autre mesure (enquête propre de l'université, autre délai) ; ce n'est pas ce que disent les chiffres officiels."
   }
  ],
  "defauts_paires": []
