@@ -186,3 +186,11 @@ de 3,50 à 5,00 USD** (estimation 4,9 : 1,22 USD par passe et par version mesur�
 (20,70 ; 11,75 dépensés avant le rejeu). **Lecture écrite d'avance, inchangée** : E(v2s) au plus E(v2r) + 1, non
 imputable ; E(v2s) au moins E(v2r) + 3, échec confirmé ; entre les deux, non concluant ; relu sur les mêmes tours des
 deux côtés. Contrôle d'artefacts après chaque conversation, pour les deux versions (13779).
+
+## Avenant 3 (29/10/2026, ~16h40 Paris), décision de Jarvis du 29/10 (15h39), même lecture que K7 en P1 (avenant 13)
+
+**K-P2b : « rouge, cause mesurée hors régression de P2 »**, non compté comme un vert. Mesure (`LECTURE-K-partielle.md`,
+`sonde_k_p2b_rejeu.json`) : sur les 199 tours communs, recherches rejouées hors ligne sur la base de chaque version, la v2s
+fait 1 faute (V-SAN-13.0) contre 2 pour la v2r (V-SAN-20.0, V-SAN-06.0), et la v2s évite les deux fautes de la v2r. Le
+défaut résiduel (généralisation chiffrée plus étroite que l'ensemble rendu) est inscrit au lot du vérificateur des
+chiffres (BACKLOG B279). Verdict complet présenté à Matteo, qui garde la décision de prod.
