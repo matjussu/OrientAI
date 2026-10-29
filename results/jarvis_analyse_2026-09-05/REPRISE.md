@@ -16,6 +16,25 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 29/10/2026, 20h30 Paris : éclaireur 2 de la voie (b) JOUÉ ET LU (Claudette 2), (b) ne passe pas
+
+- Go de Matteo 13810. Avenant : A = v2s (la prod du jour), (b) = v2sb (merge d'origin/main 7abafae2, 724419cb), base P2
+  sur les deux bras. Rapport : `results/multiversion/2026-10-29_eclaireur_voie_b_2/RAPPORT.md` (37cb44ee).
+- 27 tours par bras, 7,679863 USD (plafond 11). C1a (3 contre 0), C1c (4 contre 0) et C6 (3 phrases justes retirées)
+  tombent ; C1b (0 pendant l'appel), C2 (0,927), C3 (0 paire fausse sur 135), C4, C5 tenus.
+- Les échéances de (b) tombent sur un chemin commun aux deux bras (réécriture pour « absences ») ; A en a 0 sur 27,
+  contre environ 23 % aux bancs précédents. BACKLOG B301 à B305 (règles de paire, forme, nombre dérivé, garde de la
+  réécriture).
+- Crash d'Ubuntu à 19h01 pendant ma suite pytest qui copiait des bases, lancée sans le tour de Jarvis. Règles depuis :
+  tour de Jarvis pour toute suite qui charge des bases, garde disque sous 12 Go sur /mnt/c, commit avant chaque étape
+  lourde. `tmp_path_retention_policy = "failed"` posé (5b06bb09) ; inventaire :
+  `docs/prod/mesures/INVENTAIRE-copies-base-tests.md`.
+- B300 : `test_empreintes_de_la_v2r_egales_a_attendu` est périmé depuis P2, il ne vient pas du merge.
+- Hors du dépôt : base P2 et racine du bras A dans `~/projets/.orientia-bases-ref/` (`p2_v2s/`,
+  `racine_a_v2s_7abafae2/`, avec un lien vers le dossier du tag).
+- À faire, sur le tour de Jarvis : la suite de 46 fichiers qui charge des bases, sous la garde disque.
+- Suite : décision de Jarvis et Matteo.
+
 ## 29/10/2026, 18h30 Paris : CHECKPOINT avant /clear (Claudette 2), voie (b) corrigée, éclaireur 2 proposé
 
 À reprendre de là demain, après le /clear :
