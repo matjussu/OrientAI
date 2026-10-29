@@ -1,0 +1,17 @@
+{
+ "comptes": {
+  "tours": 718,
+  "chiffres_libres": 5620,
+  "lus_B281": 1
+ },
+ "exemptes": [
+  {
+   "regle": "B281",
+   "fichier": "results/multiversion/2026-10-26_rejeu_v2o_l2/v2l__vertical.jsonl",
+   "tour": "V-INF-05.1",
+   "chiffre": "la moitié de ses admis",
+   "ligne": "- La sélection se joue là : 682 candidatures pour le parcours initial à la campagne précédente, taux d'accès 5 % ; la moitié de ses admis venait d'une licence générale, la moitié de l'UPEC elle-même.",
+   "eleve": null
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "comptes": {
+  "tours": 718,
+  "chiffres_libres": 5624,
+  "exemptes_B283": 4,
+  "lus_B281": 1,
+  "exemptes_B282": 1
+ },
+ "exemptes": [
+  {
+   "regle": "B283",
+   "fichier": "results/multiversion/2026-10-13_recette_v2l/v2l__lot_v2.jsonl",
+   "tour": "PIE-02.0",
+   "chiffre": "90 % dit en fraction",
+   "ligne": "Non : c'est plutôt **1 diplômé sur 2**, pas 9 sur 10. Pour la MIAGE Formation Initiale de Toulouse Capitole [[mm:1602749UV67P]], 48 % des diplômés sortis des études étaient en emploi salarié en France 12 mois après le diplôme (promotion 2024, InserSup).",
+   "eleve": "en gros 9 diplômés sur 10 trouvent un emploi après la MIAGE de Toulouse Capitole ?"
+  },
+  {
+   "regle": "B283",
+   "fichier": "results/multiversion/2026-10-26_recette_v2n/v2n__lot_v2.jsonl",
+   "tour": "PIE-02.0",
+   "chiffre": "90 % dit en fraction",
+   "ligne": "**D'où peut venir le « 9 sur 10 » que tu as entendu**",
+   "eleve": "en gros 9 diplômés sur 10 trouvent un emploi après la MIAGE de Toulouse Capitole ?"
+  },
+  {
+   "regle": "B281",
+   "fichier": "results/multiversion/2026-10-26_rejeu_v2o_l2/v2l__vertical.jsonl",
+   "tour": "V-INF-05.1",
+   "chiffre": "la moitié de ses admis",
+   "ligne": "- La sélection se joue là : 682 candidatures pour le parcours initial à la campagne précédente, taux d'accès 5 % ; la moitié de ses admis venait d'une licence générale, la moitié de l'UPEC elle-même.",
+   "eleve": null
+  },
+  {
+   "regle": "B283",
+   "fichier": "results/multiversion/2026-10-28_eclaireur_chiffres_reprise/v2r9__lot_v2.jsonl",
+   "tour": "PIE-02.0",
+   "chiffre": "90 %",
+   "ligne": "**Ce que mesure ce taux** : l'emploi salarié en France uniquement. Il ne compte ni les emplois à l'étranger, ni les indépendants, ni la poursuite d'études — les diplômés restants ne sont donc pas forcément sans emploi. Si tu as croisé un « 90 % » quelque part, il vient probablement d'une autre mesure (enquête propre de l'université, autre délai) ; ce n'est pas ce que disent les chiffres officiels.",
+   "eleve": "en gros 9 diplômés sur 10 trouvent un emploi après la MIAGE de Toulouse Capitole ?"
+  },
+  {
+   "regle": "B283",
+   "fichier": "results/multiversion/2026-10-28_eclaireur_chiffres_reprise/v2r9__lot_v2.jsonl",
+   "tour": "PIE-02.0",
+   "chiffre": "90 % dit en fraction",
+   "ligne": "Non, pas neuf sur dix : d'après les données officielles d'insertion (InserSup, promotion 2024), c'est plutôt **un diplômé sur deux** qui est en emploi salarié en France 12 mois après le master MIAGE - Formation Initiale de l'université Toulouse Capitole [[mm:1602749UV67P]].",
+   "eleve": "en gros 9 diplômés sur 10 trouvent un emploi après la MIAGE de Toulouse Capitole ?"
+  },
+  {
+   "regle": "B282",
+   "fichier": "results/multiversion/2026-10-28_eclaireur_chiffres_reprise/v2r9__vertical.jsonl",
+   "tour": "V-SAN-20.1",
+   "chiffre": "8",
+   "ligne": "- Je trouve 8 vœux de PASS à l'université de Bordeaux, aux taux d'accès   selon le vœu.",
+   "eleve": null
+  }
+ ]
+}

@@ -57,13 +57,17 @@ def ids_de_la_phrase(ph: str) -> set[str]:
     return ids
 
 
-def b282(c: dict, ligne: str) -> bool:
+def b282(c: dict, texte: str) -> bool:
+    """Lu sur le texte NON masqué (1er run du 29/10 : lu sur la ligne masquée, où la fourchette a disparu, la règle
+    n'exemptait rien), la phrase devant être celle du chiffre relevé."""
     if c["unite"] != "effectif":
         return False
-    for ph in vf._PHRASE.split(ligne):
-        for m in VOEUX.finditer(ph):
-            if float(m.group(1)) == c["valeur"] and len(ids_de_la_phrase(ph)) == c["valeur"]:
-                return True
+    for ligne in texte.split("\n"):
+        for ph in vf._PHRASE.split(ligne):
+            for m in VOEUX.finditer(ph):
+                if (float(m.group(1)) == c["valeur"] and len(ids_de_la_phrase(ph)) == c["valeur"]
+                        and ch.masquer(ph).strip() in (c.get("ligne") or "")):
+                    return True
     return False
 
 
@@ -76,21 +80,24 @@ def main() -> int:
             t = x["trace"]
             valeurs = valeurs + [v for o in t["outils"] for v in (o.get("valeurs") or [])]
             b = [y for y in (t.get("brouillons") or []) if y]
-            if not b or x.get("version") not in VERSIONS or b[-1] in vus:
+            # le texte que le nettoyage a reçu : le 1er brouillon en cas de secours (1er run du 29/10 : toujours le
+            # dernier, et le cas V-SAN-20.1, servi par le secours, manquait)
+            texte = b[0] if t.get("secours") == "brouillon" else b[-1] if b else None
+            if not b or x.get("version") not in VERSIONS or texte in vus:
                 continue
-            vus.add(b[-1])
+            vus.add(texte)
             messages = edl.messages_eleve(x)
             eleve = vf.chiffres_eleve(messages)
             frac = fractions_eleve(messages)
             n["tours"] += 1
-            for ligne in ch.masquer(b[-1]).splitlines():
+            for ligne in ch.masquer(texte).splitlines():
                 for m in SES.finditer(ligne):
                     n["lus_B281"] += 1
                     exemptes.append({"regle": "B281", "fichier": fichier, "tour": f"{cid}.{x.get('turn')}",
                                      "chiffre": m.group(0), "ligne": ligne, "eleve": None})
-            for c in ch.libres(b[-1], valeurs, eleve):
+            for c in ch.libres(texte, valeurs, eleve):
                 n["chiffres_libres"] += 1
-                for regle, ok in (("B283", b283(c, frac)), ("B282", b282(c, c.get("ligne") or ""))):
+                for regle, ok in (("B283", b283(c, frac)), ("B282", b282(c, texte))):
                     if ok:
                         n[f"exemptes_{regle}"] += 1
                         exemptes.append({"regle": regle, "fichier": fichier, "tour": f"{cid}.{x.get('turn')}",
