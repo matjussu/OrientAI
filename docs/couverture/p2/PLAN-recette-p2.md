@@ -1,4 +1,10 @@
-# Plan de recette du train P2 (v2s) : à soumettre à Jarvis puis Matteo AVANT toute dépense
+# Plan de recette du train P2 (v2s) : GO DE MATTEO (13774, 29/10/2026, 10h54), relayé par Jarvis
+
+> **Go de Matteo, 13774 (29/10, 10h54), relayé par Jarvis** : enveloppe de la section 6 ; éclaireur de 30 tours (plafond
+> 3,50 USD), puis recette (plafonds 13,70 USD) ; rejeu ciblé seulement si les délais font tomber un point dur (0 à
+> 3,50 USD) ; total plafond 20,70 USD ; juge sur abonnement. Règle et critères (K-P2a à K-P2l, D1 à D9) commités avant le
+> premier appel, empreintes exigées au démarrage. L'éclaireur est lu avant la recette, verdict à Jarvis ; pas de recette
+> sans son signal. Cerveau servi par Mistral (`zai-glm-5-3`).
 
 Ordre 2026-10-28-0840. Brouillon du 28/10/2026 (Claudette 1), mis à jour le 29/10 : base P2 finale 7bcdbbe0b031
 (canonique bff60f1cff1c, 33 547 formations), `src_v2_sha` d015182226b2, corpus db0b7fe0e6fb, prompt v8 ; vérificateur
