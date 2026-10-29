@@ -1,0 +1,19 @@
+avant vertical : C: 32 Go, mémoire disponible 2948 Mo
+Skipped 2 service variables that can execute code in a local process: ENV, PYTHONPATH
+[v2r9 x vertical] 5 conversations à jouer (0 déjà faites)
+  ok  V-INF-05.0 122.77s 10932c fiches=42 0.0364$
+  ok  V-INF-05.1 99.56s 1784c fiches=9 0.2479$
+  ok  V-INF-10.0 122.74s 3648c fiches=11 0.0622$
+  ok  V-INF-10.1 44.38s 3348c fiches=9 0.1244$
+  ok  V-INF-11.0 25.08s 2620c fiches=12 0.0864$
+  ok  V-SAN-19.0 9.89s 1301c fiches=0 0.0586$
+  ok  V-SAN-19.1 39.11s 2143c fiches=10 0.1292$
+  ok  V-MAT-02.0 33.24s 1869c fiches=7 0.1072$
+  ok  V-MAT-02.1 36.55s 1722c fiches=6 0.1412$
+{"at": "2026-10-29T08:32:07+01:00", "version": "v2r9", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "e7b0637650c8e3a8b48ddc04393c6525b3d61df1", "git_dirty": false, "empreinte": {"version": "v2r9", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v9", "prompt_fichier_sha": "b403fa4aefd9", "src_v2_sha": "ae3fa5c84984", "base_sha_fichier": "53587eaf2615", "corpus_sha": "7854a6a1a048", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "d85f7f1d4d0c"}, "tours_joues": 9, "erreurs": 0, "cout_usd": 0.9935, "secondes": 533, "cout_facture_usd": 0.584724, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2r9__vertical.jsonl"}
+avant lot_v2 : C: 32 Go, mémoire disponible 3050 Mo
+Skipped 2 service variables that can execute code in a local process: ENV, PYTHONPATH
+[v2r9 x lot_v2] 1 conversations à jouer (0 déjà faites)
+  ok  PIE-02.0 33.02s 1448c fiches=4 0.1108$
+{"at": "2026-10-29T08:32:45+01:00", "version": "v2r9", "banc": "lot_v2", "banc_sha256": "a1efb73e2b55b3c0a948f7dcd85db181074d40c1e9a53d703d23c5363fc31a7c", "git_commit": "e7b0637650c8e3a8b48ddc04393c6525b3d61df1", "git_dirty": false, "empreinte": {"version": "v2r9", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v9", "prompt_fichier_sha": "b403fa4aefd9", "src_v2_sha": "ae3fa5c84984", "base_sha_fichier": "53587eaf2615", "corpus_sha": "7854a6a1a048", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "d85f7f1d4d0c"}, "tours_joues": 1, "erreurs": 0, "cout_usd": 0.1108, "secondes": 33, "cout_facture_usd": 0.059872, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2r9__lot_v2.jsonl"}
+fini
