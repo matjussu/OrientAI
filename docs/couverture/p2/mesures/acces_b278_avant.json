@@ -1,0 +1,390 @@
+{
+ "racine": "/tmp/claude-1000/-home-matteo-linux-projets/c36aa5f0-b656-4437-9d91-a495d069dd56/scratchpad/avant",
+ "cas": [
+  {
+   "outil": "metiers",
+   "nom": "UI designer (concepteur/trice d'interface utilisateur)",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "UX designer (concepteur/trice de l'expérience utilisateur)",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "animateur/trice 2D et 3D",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "concepteur/trice de jeux vidéo",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "concepteur/trice designer packaging (emballage)",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "concepteur/trice multimédia",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "costumier/ère",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "créateur/trice textile",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "designer/euse d'interaction",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "designer/euse d'objet de mode",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "designer/euse d'objets sportifs",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "designer/euse en bijouterie, joaillerie",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "designer/euse en horlogerie",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "designer/euse graphique",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "designer/euse industriel/le",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "dessinateur/trice de BD",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "directeur/trice artistique",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "directeur/trice de collection de mode",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "directeur/trice de création",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "décorateur/trice d'intérieur",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "décorateur/trice-scénographe",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "enseignant/e d'art",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "illustrateur/trice",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "ingénieur/e du son",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "maquettiste",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "marchandiseur/euse",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "modeleur/euse 3D",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "modéliste",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "mosaïste d'art",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "régisseur/euse de spectacles",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "styliste",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "webdesigner/euse",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "éclairagiste",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "assistant/e de service social",
+   "attendu": "travail_social",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "job coach (conseiller/ère en emploi accompagné)",
+   "attendu": "travail_social",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "éducateur/trice de jeunes enfants",
+   "attendu": "travail_social",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "éducateur/trice spécialisé/e",
+   "attendu": "travail_social",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "éducateur/trice technique spécialisé/e",
+   "attendu": "travail_social",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "assistant de service social",
+   "attendu": null,
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "avocat",
+   "attendu": null,
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "coach sportif",
+   "attendu": null,
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "conseiller",
+   "attendu": null,
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "data scientist",
+   "attendu": null,
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "entraîneur sportif",
+   "attendu": null,
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "magistrat",
+   "attendu": null,
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "professeur des écoles",
+   "attendu": null,
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "préparateur en pharmacie",
+   "attendu": null,
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "éducateur de jeunes enfants",
+   "attendu": null,
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "éducateur sportif",
+   "attendu": null,
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "metiers",
+   "nom": "éducateur spécialisé",
+   "attendu": null,
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "lire_fiche",
+   "nom": "efts psup:23429",
+   "attendu": "travail_social",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "lire_fiche",
+   "nom": "dn_made psup:21535",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "lire_fiche",
+   "nom": "dna psup:12030",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "lire_fiche",
+   "nom": "ecole_art psup:26163",
+   "attendu": "ecoles_art",
+   "chaines": [],
+   "erreur": null
+  },
+  {
+   "outil": "lire_fiche",
+   "nom": "iep psup:17181",
+   "attendu": "iep",
+   "chaines": [],
+   "erreur": null
+  }
+ ]
+}

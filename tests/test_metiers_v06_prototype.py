@@ -56,7 +56,9 @@ def test_identifiants_distincts_et_stables(con):
     # aucun id retiré ni changé (comparé à 0174aadc8313).
     # Lot 1 éco-gestion (base 83e045a43393, relue en 13393) : + 333 m-, + 342 c-, + 205 f- ; R1 retirée des BUT (Matteo,
     # 22/10, base 3bf1c42f6f27) : + 37 m-. Aucun id de prod (8f1827b322de) retiré ni changé, mesuré le 22/10 sur 83e045a43393 et 3bf1c42f6f27.
-    assert len(ids) == 1560 + 880 + 37
+    # Base P2 (7bcdbbe0b031, 29/10, B246) : 6 653, une clé par enregistrement des vues (1 824 m-, 3 465 c-, 1 311 f-, 49 e- + 4 groupes), identique sur
+    # la base du 28/10 (80174b854543). La stabilité des ids de prod n'est pas re-mesurée ici (base L3 absente).
+    assert len(ids) == 6653
     assert mt.ident("m", "dn:master:ACTUARIAT|met:MET.x|accessible_avec") == mt.ident(
         "m", "dn:master:ACTUARIAT|met:MET.x|accessible_avec")
 

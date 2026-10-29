@@ -1,0 +1,236 @@
+{
+ "v2r": {
+  "tours": 199,
+  "avec_ensemble": 66,
+  "releves": 7,
+  "plus_etroites": 4,
+  "hors": 3,
+  "detail": {
+   "neuves:T3": [
+    {
+     "fourchette": "de 26 % à 61 %",
+     "enveloppe": [
+      15.0,
+      100.0
+     ],
+     "unite": "pct",
+     "cas": "plus étroite que l'ensemble"
+    }
+   ],
+   "neuves:T9": [
+    {
+     "fourchette": "de 41 à 44 %",
+     "enveloppe": [
+      52.0,
+      73.0
+     ],
+     "unite": "pct",
+     "cas": "hors de l'enveloppe"
+    }
+   ],
+   "eco:E13": [
+    {
+     "fourchette": "de 10 801 à 41 881 €",
+     "enveloppe": [
+      4620.0,
+      4620.0
+     ],
+     "unite": "eur",
+     "cas": "hors de l'enveloppe"
+    }
+   ],
+   "eco:E16": [
+    {
+     "fourchette": "de 64 % à 88 %",
+     "enveloppe": [
+      7.0,
+      88.0
+     ],
+     "unite": "pct",
+     "cas": "plus étroite que l'ensemble"
+    }
+   ],
+   "vertical:V-INF-11.0": [
+    {
+     "fourchette": "de 32 % à 47 %",
+     "enveloppe": [
+      24.0,
+      95.0
+     ],
+     "unite": "pct",
+     "cas": "plus étroite que l'ensemble"
+    }
+   ],
+   "vertical:V-SAN-06.0": [
+    {
+     "fourchette": "de 4 % à 16 %",
+     "enveloppe": [
+      4.0,
+      45.0
+     ],
+     "unite": "pct",
+     "cas": "plus étroite que l'ensemble"
+    }
+   ],
+   "vertical:V-SAN-20.0": [
+    {
+     "fourchette": "entre 0 et 175 €",
+     "enveloppe": [
+      150.0,
+      8200.0
+     ],
+     "unite": "eur",
+     "cas": "hors de l'enveloppe"
+    }
+   ]
+  }
+ },
+ "v2s": {
+  "tours": 199,
+  "avec_ensemble": 66,
+  "releves": 11,
+  "plus_etroites": 12,
+  "hors": 1,
+  "detail": {
+   "neuves:T5": [
+    {
+     "fourchette": "de 26 à 73 %",
+     "enveloppe": [
+      26.0,
+      100.0
+     ],
+     "unite": "pct",
+     "cas": "plus étroite que l'ensemble"
+    }
+   ],
+   "neuves:T16": [
+    {
+     "fourchette": "de 3 % à 91 %",
+     "enveloppe": [
+      3.0,
+      100.0
+     ],
+     "unite": "pct",
+     "cas": "plus étroite que l'ensemble"
+    },
+    {
+     "fourchette": "de 9 % à 100 %",
+     "enveloppe": [
+      3.0,
+      100.0
+     ],
+     "unite": "pct",
+     "cas": "plus étroite que l'ensemble"
+    }
+   ],
+   "neuves:L2": [
+    {
+     "fourchette": "de 17 % à 100 %",
+     "enveloppe": [
+      2.0,
+      100.0
+     ],
+     "unite": "pct",
+     "cas": "plus étroite que l'ensemble"
+    }
+   ],
+   "eco:E1": [
+    {
+     "fourchette": "entre 19 % et 39 %",
+     "enveloppe": [
+      7.0,
+      57.0
+     ],
+     "unite": "pct",
+     "cas": "plus étroite que l'ensemble"
+    }
+   ],
+   "eco:E4": [
+    {
+     "fourchette": "de 6 % à 81 %",
+     "enveloppe": [
+      4.0,
+      88.0
+     ],
+     "unite": "pct",
+     "cas": "plus étroite que l'ensemble"
+    }
+   ],
+   "eco:E10": [
+    {
+     "fourchette": "de 6 % à 93 %",
+     "enveloppe": [
+      4.0,
+      100.0
+     ],
+     "unite": "pct",
+     "cas": "plus étroite que l'ensemble"
+    }
+   ],
+   "eco:E11": [
+    {
+     "fourchette": "de 8 % à 61 %",
+     "enveloppe": [
+      8.0,
+      71.0
+     ],
+     "unite": "pct",
+     "cas": "plus étroite que l'ensemble"
+    }
+   ],
+   "vertical:V-INF-12.0": [
+    {
+     "fourchette": "de 10 % à 69 %",
+     "enveloppe": [
+      10.0,
+      100.0
+     ],
+     "unite": "pct",
+     "cas": "plus étroite que l'ensemble"
+    }
+   ],
+   "vertical:V-SAN-07.0": [
+    {
+     "fourchette": "de 10 % à 41 %",
+     "enveloppe": [
+      9.0,
+      51.0
+     ],
+     "unite": "pct",
+     "cas": "plus étroite que l'ensemble"
+    }
+   ],
+   "vertical:V-SAN-13.0": [
+    {
+     "fourchette": "entre 9 et 13 %",
+     "enveloppe": [
+      11.0,
+      58.0
+     ],
+     "unite": "pct",
+     "cas": "hors de l'enveloppe"
+    },
+    {
+     "fourchette": "de 35 à 58 %",
+     "enveloppe": [
+      11.0,
+      58.0
+     ],
+     "unite": "pct",
+     "cas": "plus étroite que l'ensemble"
+    }
+   ],
+   "vertical:V-SAN-20.1": [
+    {
+     "fourchette": "de 6 % à 37 %",
+     "enveloppe": [
+      5.0,
+      53.0
+     ],
+     "unite": "pct",
+     "cas": "plus étroite que l'ensemble"
+    }
+   ]
+  }
+ }
+}

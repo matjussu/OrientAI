@@ -1,0 +1,51 @@
+{
+ "ordre": "2026-10-27-1555 (lot L4, formations spécifiques ; relecture L3 recopiée, 13655)",
+ "ecrit_avant_le_geste": "--ecrire-reference-derive, sur le modèle de L1 et L3 (go de Jarvis déjà donné pour ce geste)",
+ "bases_avant": {
+  "L3": {
+   "empreinte_canonique": "d85f7f1d4d0c",
+   "sha256_fichier": "53587eaf2615",
+   "faits": 40812
+  },
+  "P1": {
+   "empreinte_canonique": "b820966e8e45",
+   "sha256_fichier": "63eca724a17b",
+   "faits": 37160
+  },
+  "v2p": {
+   "sha256_fichier": "2389eda134b9",
+   "faits": 9245
+  }
+ },
+ "temoin": "docs/couverture/l1/verifier_faits_inchanges.py <base_avant> <base_apres> : code 0 attendu contre L3, P1 et la v2p",
+ "si_ecart": "arrêt, envoi à Jarvis, aucune correction au jugé",
+ "passe_0": {
+  "motif": "recopie de la relecture L3 (13655) : 67 fiches neuves par les mentions tranchées (47 BUT Carrières sociales, 16 licences Sciences et technologies, 4 licences Sciences de la transition écologique et sociétale) ; statuts validés (CPGE littéraires, 258 doubles, métiers des 91 diplômes, R1) ; alias de suite LLCER, information-communication, STAPS par parcours",
+  "attendu": "les 40 812 faits de la base L3 à l'identique, toutes colonnes ; 0 absent, 0 changé ; seuls des faits neufs entrent (insertion des 67 fiches neuves, et des liens validés s'ils en portent) ; une validation change des statuts de liens, jamais un fait",
+  "mesure_avant_geste": "base refusée par T-DERIVE seul (27/10, scratchpad l4/r0, corpus 39de9af5c31a rejoué depuis A 5a0b20469a0d, B 0eaa33a76538 avec B181) : contre L3 40812 -> 40856, neufs 44, absents 0, changés 0 ; contre P1 37160 -> 40856, absents 0, changés 0 ; contre la v2p 9245 -> 40856, absents 0, changés 0",
+  "b181": "corpus rejoué : témoin A et B du code d'avant (git archive 0bb398cc) à l'octet de L3 (5a0b20469a0d, 0b445351a7fe) ; B du lot : 31 fiches changées, champ insertion seul, toutes des BUT Carrières sociales (non disponible, raison « plusieurs lignes, une par secteur disciplinaire »), dont 5 qui recevaient une ligne prise au hasard",
+  "resultat": "base 17590f051469 (scratchpad l4/r1, --ecrire-reference-derive, 3 min 36, 3,26 Go de pic) : tous les contrôles verts ; 30 110 formations (+67) ; référence +44 lignes, 0 retirée ; liens : domaine_mention_decidee 65 valides, alias de licence 548 valides, doubles 456 principaux valides ; 126 secondes mentions encore proposées (aucune ligne de regles_relues_fil.csv pour les domaines de L3) : ligne 13655 ajoutée après la passe, vérifiée par la construction suivante"
+ },
+ "passe_1": {
+  "motif": "formations spécifiques du lot L4 : 2 977 fiches entrées par specifiques_nsf.csv (corpus affb89405402 : A 5a0b20469a0d à l'octet, B ajoute 1 646 fiches d'apprentissage, 0 retirée) ; types neufs T15 à T25 ; ligne 13655 des secondes mentions de L3",
+  "attendu": "les 40 856 faits de la passe 0 (17590f051469) à l'identique, toutes colonnes ; 0 absent, 0 changé ; seuls des faits neufs entrent (insertion des écoles d'ingénieurs à un seul diplôme InserSup, faits des fiches neuves) ; aucune fiche déjà en base ne change de type (T-B31-PREFIXE) ni de domaine (T-*-RECOUVREMENT)",
+  "mesure_avant_geste": "base refusée par T-DERIVE seul (27/10, scratchpad l4/p1) : contre la passe 0 40856 -> 41073, neufs 217, absents 0, changés 0 ; contre L3 40812, P1 37160 et la v2p 9245 : absents 0, changés 0 ; formations 30110 -> 33087 (+2977, la liste L4) ; aucune fiche d'avant ne change de type ni de domaine (13 fiches déjà en base gardent leur type, TYPES_L4)",
+  "resultat": "base 35fe1db752a3 (scratchpad l4/p1, corpus 8b4c63e7f491, 6 min, 3,4 Go de pic) : tous les contrôles verts ; faits : contre la passe 0 40856 -> 41073, absents 0, changés 0 (L3, P1, v2p idem) ; référence +217, 0 retirée ; domaine_specifique 2977 proposés ; diplome_unique_ecole_ingenieur 140 proposés (règle neuve, T-INGENIEUR-UNIQUE) ; secondes mentions des doubles : 215 valides, 12 rejetées. Écart de ma main, corrigé : T-COHERENCE rouge à la construction précédente, masqué par mon filtre « grep -v ^alarme » (ligne de contrôle collée à une alarme sans retour à la ligne)"
+ },
+ "passe_2": {
+  "motif": "table du lot 4 régénérée sur la base L4 (correspondance_lot4 --base) : 4 lignes proposées pour les BUT Carrières sociales entrés par 13655, 0 retirée, 0 changée",
+  "attendu": "les 41 073 faits de la passe 1 (35fe1db752a3) à l'identique ; seuls des faits neufs (fiches métiers citées par les 4 lignes, s'il en manque)",
+  "mesure_avant_geste": "base refusée par T-DERIVE seul (27/10, scratchpad l4/p2) : contre la passe 1 41073 -> 41077, neufs 4, absents 0, changés 0 ; contre la passe 0, L3, P1 et la v2p : absents 0, changés 0",
+  "resultat": "base a8cf265ea165 (corpus 8b4c63e7f491, --ecrire-reference-derive, 5 min 56, 3,4 Go de pic) : tous les contrôles verts ; contre la passe 1 41073 -> 41077, contre la passe 0, L3, P1 et la v2p : absents 0, changés 0 ; référence +4, 0 retirée ; installée dans data/processed du worktree (base L3 archivée dans le scratchpad, 53587eaf2615)"
+ },
+ "passe_3": {
+  "motif": "tables alignées sur la base L4 : doubles_licences.csv (2 doubles neufs, à relire) et liste L3 (statut des CPGE littéraires lu dans leur ligne d'inclusion, validée en 13655) ; aucun rangement ne change (un double absent de la table et un double « a_relire » sont rangés de même)",
+  "attendu": "les 41 077 faits de la passe 2 (a8cf265ea165) à l'identique, 0 neuf ; contrôles verts sans geste",
+  "mesure": "base a0c0e2320fa1 acceptée sans geste (5 min 05, 3,4 Go de pic) : contre la passe 2 41077 -> 41077, neufs 0, absents 0, changés 0 ; docs/v2/mesures/diff_bases.py : 18 tables comparées, seule la ligne « entrees » de meta diffère (empreintes des tables) ; installée dans data/processed du worktree"
+ },
+ "passe_4": {
+  "motif": "affichage des CPGE littéraires validé en 13655 : lignes d'affiche_comme.csv des groupes NSF 130 (lettres_com), 120 et 126 (sciences_humaines), qui ne portent que ces 136 CPGE (mesure du 27/10) ; ma recopie de 13655 avait validé leur rangement, pas leur affichage",
+  "attendu": "les 41 077 faits de la passe 3 à l'identique, 0 neuf ; seuls changent les liens et noeuds d'affichage des trois groupes (diff_bases.py) ; les 136 CPGE reçoivent un bloc de domaine",
+  "mesure": "base a664df8297eb acceptée sans geste (9 min 41, 3,3 Go de pic) : contre la passe 3 41077 -> 41077, neufs 0, absents 0, changés 0 ; diff_bases.py : 3 liens affiche_comme neufs (groupes 120, 126, 130, valides 13655) et la ligne « entrees » de meta, rien d'autre sur 18 tables ; installée dans data/processed du worktree"
+ }
+}

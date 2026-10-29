@@ -44,8 +44,8 @@
  },
  "_regle_p1": "Train P1 de la couverture totale (ordre 2026-10-27-1915, B180, B215) : la base L3 entre chaque formation par sa raison d'inclusion, qui est désormais la clé d'affichage elle-même pour les domaines ouverts par L0 à L3 (14 dans la base L3, plus « info » qu'une ligne NSF ou SISE peut poser) (mesure du 27/10 sur la base L3 d85f7f1d4d0c : 20 raisons distinctes dans formation.domaine, 17 clés d'affichage validées). Phrases des 5 domaines neufs (tourisme_hotellerie, transport_logistique, coiffure_esthetique, securite, enseignement) : brouillons de Claudette 2, à relire par Matteo.",
  "fixe_p1": {
-  "_regle": "Relecture P1 (Matteo 13687, reco 2 de Jarvis) : phrase fixe, à retirer en P2 (B235). « Pas encore toutes » et non « pas encore » : la base L3 porte déjà 256 écoles de commerce post-bac (type « autre », compté le 28/10).",
-  "prompt": "Les écoles spécifiques (art, architecture, et d'autres écoles post-bac) ne sont pas encore toutes dans tes sources.",
-  "vide": "Les écoles spécifiques (art, architecture, et d'autres écoles post-bac) n'y sont pas encore toutes."
+  "_regle": "Relecture P1 (Matteo 13687, reco 2 de Jarvis), resserrée en P2 (Matteo 13739, B235) : la base P2 porte les formations spécifiques du lot L4 ; restent dehors les écoles d'architecture (0 dans la base, mesure du 28/10) et des formations post-bac d'établissement (mises à niveau, diplômes d'université : 394 fiches « autres », B267).",
+  "prompt": "Les écoles d'architecture et certaines formations post-bac d'établissement (mises à niveau, diplômes d'université) ne sont pas encore dans tes sources.",
+  "vide": "Les écoles d'architecture et certaines formations post-bac d'établissement (mises à niveau, diplômes d'université) n'y sont pas encore."
  }
 }

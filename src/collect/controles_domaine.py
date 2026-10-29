@@ -33,6 +33,7 @@ SABOTAGES = {
     "bts_mauvais_domaine": "T-BTS-PERIMETRE : un BTS d'éco-gestion (groupe NSF 31x) rangé en sciences de l'ingénieur",
     "mm_mauvais_domaine": "T-MM-PERIMETRE : un master de droit (secteur SISE) rangé en sciences humaines",
     "l3_mauvais_domaine": "T-L3-PERIMETRE : une licence de droit (secteur SISE de sa mention) rangée en sciences humaines",
+    "l4_mauvais_domaine": "T-L4-PERIMETRE : un diplôme d'État du travail social (NSF 332) rangé en éco-gestion",
 }
 
 
@@ -48,6 +49,9 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
         fid = con.execute("SELECT id FROM formation WHERE type = 'licence' AND domaine_regle LIKE 'MENTION:%' "
                           "AND domaine = 'droit' ORDER BY id").fetchone()[0]
         con.execute("UPDATE formation SET domaine = 'sciences_humaines' WHERE id = ?", (fid,))
+    elif nom == "l4_mauvais_domaine":
+        fid = con.execute("SELECT id FROM formation WHERE domaine_regle LIKE 'SPEC:efts:%' ORDER BY id").fetchone()[0]
+        con.execute("UPDATE formation SET domaine = 'eco_gestion' WHERE id = ?", (fid,))
     else:
         raise ValueError(f"sabotage {nom!r} inconnu")
     con.commit()

@@ -47,18 +47,20 @@ def test_fiche_cite_le_compte_de_la_base_servie(corpus):
 def _base_factice(n: int) -> sqlite3.Connection:
     con = sqlite3.connect(":memory:")
     con.execute("CREATE TABLE rangement_lu (id, role, cle)")
+    con.execute("CREATE TABLE formation (id, domaine)")
     con.executemany("INSERT INTO rangement_lu VALUES (?, 'principal', 'info')", [(f"psup:{k}",) for k in range(n)])
     return con
 
 
 def test_le_controle_du_compte_sait_rougir(corpus):
-    # Train P1 (13687) : la fiche cite 29 649 formations (17 domaines, base L3).
-    assert cn.ecart_compte_fiche(corpus, _base_factice(29649)) is None
-    assert cn.ecart_compte_fiche(corpus, _base_factice(29712)) == "la fiche cite 29649 formations, la base en range 29712"
+    # Train P1 (13687) : la fiche citait 29 649 formations (base L3). Train P2 (B261) : 33 501 ; Base P2 (7bcdbbe0b031, 29/10, B246) : 33 261 rangées
+    # en principal + 240 « domaine non précisé ».
+    assert cn.ecart_compte_fiche(corpus, _base_factice(33501)) is None
+    assert cn.ecart_compte_fiche(corpus, _base_factice(33564)) == "la fiche cite 33501 formations, la base en range 33564"
 
 
 def test_une_fiche_a_deux_domaines_compte_une_fois(corpus):
-    con = _base_factice(29649)
+    con = _base_factice(33501)
     con.execute("INSERT INTO rangement_lu VALUES ('psup:0', 'principal', 'maths')")      # même fiche, second domaine
     assert cn.ecart_compte_fiche(corpus, con) is None
 
@@ -128,15 +130,15 @@ def test_levier_fiche_au_seuil(monkeypatch):
 
 
 @pytest.mark.skipif(not BASE.exists(), reason="base de l'étape C absente")
-def test_demarrage_v2r_refuse_une_fiche_au_compte_faux(monkeypatch):
+def test_demarrage_v2s_refuse_une_fiche_au_compte_faux(monkeypatch):
     """Matteo 12283, appliqué au démarrage : une fiche qui ne cite plus le compte de la base servie arrête la version
-    servie (v2r depuis l'ordre 2026-10-27-1915)."""
+    servie (v2r depuis l'ordre 2026-10-27-1915, v2s depuis l'ordre 2026-10-28-0840)."""
     from src.api import v2 as sv2
     for k in ("ORIENTIA_SABOTAGE_PROD", "ORIENTIA_SABOTAGE_V2", "ORIENTIA_SABOTAGE_ROUTEUR", "ORIENTIA_BASE_C_PATH"):
         monkeypatch.delenv(k, raising=False)
-    monkeypatch.setattr(sv2, "VERSION", "v2r")
-    if sv2._sha256_fichier(BASE) != sv2.ATTENDU_V2R["base_sha256"]:
-        pytest.skip("la base locale n'est pas la base de la v2r mesurée")
+    monkeypatch.setattr(sv2, "VERSION", "v2s")
+    if sv2._sha256_fichier(BASE) != sv2.ATTENDU_V2S["base_sha256"]:
+        pytest.skip("la base locale n'est pas la base de la v2s mesurée")
     sv2.verifier_empreintes(BASE)                                          # témoin : la vraie fiche passe
     monkeypatch.setattr(cn, "ecart_compte_fiche", lambda c, con: "la fiche cite 3408 formations, la base en range 3345")
     with pytest.raises(sv2.V2Indisponible, match="Comment je fonctionne"):

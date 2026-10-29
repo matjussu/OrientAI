@@ -1,0 +1,20 @@
+# début 2026-10-29T09:38:41+01:00, tête ee1a2af5, 17 fichiers
+0 tests/test_corpus_v2.py 13 passed, 1 skipped in 1.53s | C: 30 Go, mém. 3585 Mo
+0 tests/test_couverture_b16_b17.py 42 passed in 42.42s | C: 30 Go, mém. 3592 Mo
+0 tests/test_couverture_b26_b30.py 15 passed in 8.28s | C: 29 Go, mém. 3603 Mo
+0 tests/test_couverture_correctifs_rebanc.py 6 passed in 17.01s | C: 30 Go, mém. 3621 Mo
+0 tests/test_couverture_lot4.py 31 passed in 35.49s | C: 30 Go, mém. 3815 Mo
+0 tests/test_couverture_lots12.py 12 passed in 4.06s | C: 29 Go, mém. 3617 Mo
+0 tests/test_couverture_menage.py 44 passed in 24.68s | C: 29 Go, mém. 3618 Mo
+0 tests/test_fiches_non_trouvees.py 16 passed in 10.80s | C: 30 Go, mém. 3616 Mo
+0 tests/test_fil_maths.py 21 passed in 107.37s (0:01:47) | C: 30 Go, mém. 3621 Mo
+0 tests/test_forme_pipeline.py 37 passed in 2.72s | C: 27 Go, mém. 3669 Mo
+0 tests/test_lot_insertion.py 10 passed in 66.52s (0:01:06) | C: 30 Go, mém. 3686 Mo
+1 tests/test_metiers.py 1 failed, 66 passed in 70.38s (0:01:10) | C: 29 Go, mém. 3722 Mo
+   FAILED tests/test_metiers.py::test_api_v2h_fabrique_metiers_et_garde_ses_empreintes
+0 tests/test_metiers_v06_correctif.py 25 passed in 8.28s | C: 24 Go, mém. 3705 Mo
+0 tests/test_metiers_v06_prototype.py 18 passed in 14.25s | C: 31 Go, mém. 3702 Mo
+0 tests/test_v2_etape4.py 24 passed in 6.68s | C: 31 Go, mém. 3704 Mo
+0 tests/test_v2_fil.py 25 passed in 27.96s | C: 31 Go, mém. 3702 Mo
+0 tests/test_v2r_p1.py 38 passed in 13.97s | C: 30 Go, mém. 3682 Mo
+# fin 2026-10-29T09:46:38+01:00

@@ -1,0 +1,40 @@
+{
+ "motif": "HTTP 422, identifiant de conversation refusé par le schéma (point dans le nom), aucun appel au modèle, 0 USD (aucune ligne de tour au journal) ; le lanceur avait compté le majorant 0,30",
+ "tours": [
+  {
+   "nom": "V-SAN-13.0",
+   "question": "je suis en bac pro ASSP a Tourcoing, 13 de moyenne. je peux avoir un IFSI ? lequel prend le plus de bac pro ?",
+   "conversation": "c174e870",
+   "statut": 422,
+   "latence_s": 0.0017389739950885996,
+   "cout_usd": 0.3,
+   "verdict": "ROUGE",
+   "motifs": [
+    "tour sans done : []",
+    "version servie None",
+    "aucune fiche commune avec la recette"
+   ],
+   "fournisseurs_cerveau": null,
+   "fiches": [],
+   "fiches_recette": [
+    "psup:23130",
+    "psup:23131",
+    "psup:23133",
+    "psup:23137",
+    "psup:23142",
+    "psup:23143",
+    "psup:23144",
+    "psup:23145",
+    "psup:23146",
+    "psup:23148",
+    "psup:23149",
+    "psup:23151",
+    "psup:23939"
+   ],
+   "fiches_communes": [],
+   "reponse": "",
+   "reponse_recette": "Oui, tu peux candidater en IFSI : le diplôme d'État d'infirmier est ouvert à tout titulaire du baccalauréat, quelle que soit la série, à condition d'avoir 17 ans au 31 décembre de l'année d'entrée en formation (Légifrance). Les lycéens en bac pro candidatent comme les autres via Parcoursup (Service-public.fr). Ton 13 de moyenne aide à situer ton dossier, mais l'admission regarde l'ensemble : bulletins, appréciations, projet motivé.\n\n**Les IFSI qui prennent le plus de bacs pro autour de toi**\nPart des admis titulaires d'un bac pro, session 2025 :\n\n- IFSI CH d'Armentières : 20 % des admis (à 20 km)\n- IFSI Croix-Rouge Lens : 16 % (à 39 km)\n- IFSI Campus des Métiers de la Santé Val de Lys Artois, Saint-Venant : 16 % (à 45 km)\n- IFSI Croix-Rouge Tourcoing : 14 % (dans ta ville, 113 places)\n- IFSI Croix-Rouge Dechy : 14 % (à 43 km)\n\nÀ l'inverse, l'IFSI du CHRU de Lille n'a admis aucun bac pro en 2025, et Santélys à Loos seulement 6 %. Les autres IFSI proches (Roubaix, La Madeleine, Mons-en-Barœul, Daumezon, Béthune, Valenciennes, Institut catholique de Lille) sont entre 9 et 13 %.\n\n**À garder en tête**\n- Le taux d'accès (part des candidats qui ont reçu une proposition, session 2025) tourne autour de 35 à 58 % sur ces IFSI : par exemple 1 candidat sur 2 à Tourcoing, près de 3 sur 5 à Saint-Venant. Ce n'est pas ta chance personnelle, ça dépend de ton dossier.\n- Ton bac pro ASSP est un vrai atout dans ton projet motivé : stages et compétences en soins parlent aux commissions.\n\nTu veux que je regarde aussi les formations d'aide-soignant ou d'auxiliaire de puériculture près de Tourcoing, comme piste complémentaire ?\n\nSources :\n- Légifrance : « Arrêté du 20 février 2026 relatif au diplôme d'Etat d'infirmier - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000053568913 (relevé le 2026-09-27)\n- Service-public.fr : « Parcoursup | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F23476 (relevé le 2026-09-27)\n- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)",
+   "evenements": []
+  }
+ ]
+}

@@ -109,13 +109,17 @@ def test_hors_perimetre_non_rattache_a_l_informatique(fiche):
 def test_double_llcer_hors_annexe_reste_en_alarme():
     import json
     con = lecture(BASE)
-    assert con.execute("SELECT count(*) FROM lien WHERE de = 'psup:24026' AND vers LIKE 'dn:%'").fetchone() == (0,)
+    # Relecture L3 (13655, « ok pour tes recos », recopiée au lot L4) : le double LLCER-Informatique est relié par ses deux
+    # mentions (alias de l'annexe et seconde mention), validées. Base P2 (7bcdbbe0b031, 29/10, B246).
+    assert {r[0] for r in con.execute("SELECT relu_par FROM lien WHERE de = 'psup:24026' AND vers LIKE 'dn:%' AND "
+                                     "statut = 'valide'")} == {"Matteo (13655)", "Matteo (13655, « ok pour tes recos », relayé par Jarvis)"}
     comptes = json.loads(con.execute("SELECT valeur FROM meta WHERE cle = 'fil_maths'").fetchone()[0])["comptes"]
     # Train P1 (B219) : 584 alarmes sur la base L3 (d85f7f1d4d0c ; 1 sur la v2p), compte de la construction, non
     # décomposé ici (les alarmes ne sont pas gardées dans la base). RAPPORT-L3, section 3, mesure 570 licences simples
     # dont la mention n'a pas la graphie de l'annexe (B213) ; l'écart de 14 n'est pas expliqué (à vérifier). Le double
     # LLCER reste sans lien (assertion d'au-dessus).
-    assert comptes["licences_sans_mention_annexe"] == 584
+    # Base P2 (7bcdbbe0b031, 29/10, B246) : 86 (alias de mention de l'annexe relus en 13655, recopiés au lot L4) ; compte de la construction (meta).
+    assert comptes["licences_sans_mention_annexe"] == 86
 
 
 @SANS_BASE
@@ -136,8 +140,10 @@ def test_etapes_partent_des_seules_mentions_du_perimetre_maths():
     # licence dont la mention porte « informatique ».
     con = lecture(BASE)
     nsi = gm.ETAPES["concours_nsi"]
+    # B201 (13739) : seul le CRPE part aussi d'un master hors des maths, la mention MEEF 1er degré (vérifiée plus bas).
+    crpe = gm.ETAPES["crpe"]
     departs = {r[0] for r in con.execute("SELECT DISTINCT de FROM etape_lue WHERE type_de = 'diplome_national' AND "
-                                         "vers <> ?", (nsi,))}
+                                         "vers NOT IN (?, ?)", (nsi, crpe))}
     maths = {r[0] for r in con.execute(
         "SELECT DISTINCT l.vers FROM lien_lu l WHERE l.nature = 'releve_de' AND l.de IN "
         "(SELECT id FROM rangement_lu WHERE role = 'principal' AND cle = 'maths')")}
@@ -145,6 +151,8 @@ def test_etapes_partent_des_seules_mentions_du_perimetre_maths():
         f"SELECT DISTINCT vers FROM lien_lu WHERE nature = 'compatible_reglementaire' AND de IN "
         f"({', '.join('?' * len(maths))})", sorted(maths))}
     assert departs and departs <= maths, sorted(departs - maths)
+    vers_crpe = {r[0] for r in con.execute("SELECT de FROM etape_lue WHERE vers = ?", (crpe,))}
+    assert vers_crpe and all(gm.MENTION_MEEF_1 in d for d in vers_crpe), vers_crpe
     vers_nsi = {r[0] for r in con.execute("SELECT de FROM etape_lue WHERE vers = ?", (nsi,))}
     assert vers_nsi and vers_nsi == set(gm.licences_informatique({d: ("licence", d.split(":", 2)[2]) for d in vers_nsi}))
     assert not any(d.split(":")[1] in ("diplome_etat", "certificat_capacite", "dts", "bts") for d in departs | vers_nsi)

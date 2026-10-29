@@ -87,8 +87,10 @@ def test_m1_lire_fiche_dit_la_duree_des_deux_cs(v2i):
     assert lire(v2i, ids=["psup:33625", "psup:10118"]).count("- Diplôme :") == 1
 
 
-def test_m1_les_82_cs_et_eux_seuls(v2i):
-    assert len(v2i.cs_filiere) == 82
+def test_m1_les_cs_et_eux_seuls(v2i):
+    # B16 : 82 CS (Cybersécurité 43, services numériques aux organisations 39). Base P2 (7bcdbbe0b031, 29/10, B246) : 568, les CS du lot L4 en plus
+    # (24 filières ; `lister_valeurs` les somme à 568, la condition SQL du type calculé aussi).
+    assert len(v2i.cs_filiere) == 568
     assert all("- Diplôme : CS " in lire(v2i, id=i) for i in v2i.cs_filiere)
     assert "- Diplôme :" not in lire(v2i, id="psup:10118", detail=True)
 
@@ -100,8 +102,8 @@ def test_m1_levier_et_v2h(v2i, v2h, levier):
 
 
 # ── M2 (B26) : type calculé « cs », v2i seulement ─────────────────────────────────────────
-def test_m2_type_cs_filtre_les_82_fiches(v2i):
-    assert _compte(chercher(v2i, types=["cs"], limite=1)) == 82
+def test_m2_type_cs_filtre_toutes_les_fiches(v2i):
+    assert _compte(chercher(v2i, types=["cs"], limite=1)) == len(v2i.cs_filiere) == 568
     assert _compte(chercher(v2i, types=["cs"], filieres=["Cybersécurité"], limite=1)) == 43
     t = chercher(v2i, types=["cs"], intitule_contient="services numériques aux organisations", limite=50)
     assert _compte(t) == 39 and all(i in v2i.cs_filiere for i in _ids(t))
@@ -110,9 +112,10 @@ def test_m2_type_cs_filtre_les_82_fiches(v2i):
 
 
 def test_m2_lister_valeurs(v2i):
-    assert "cs (82)" in v2i.executer("lister_valeurs", {"champ": "type"}).texte
-    assert v2i.executer("lister_valeurs", {"champ": "filiere", "types": ["cs"]}).texte == (
-        f"filiere : Cybersécurité (43) ; {SNO} (39)")
+    assert "cs (568)" in v2i.executer("lister_valeurs", {"champ": "type"}).texte
+    t = v2i.executer("lister_valeurs", {"champ": "filiere", "types": ["cs"]}).texte
+    # Base P2 (7bcdbbe0b031, 29/10, B246) : 24 filières de CS ; les deux de B16 gardent leurs comptes.
+    assert "Cybersécurité (43)" in t and f"{SNO} (39)" in t and len(re.findall(r" \(\d+\)", t)) == 24
 
 
 def test_m2_autre_reste_refuse_et_libelle_d_etape():

@@ -1,0 +1,4633 @@
+{
+ "url": "http://127.0.0.1:8001",
+ "debut": "2026-10-29T16:17:07Z",
+ "plafond_usd": 1.0,
+ "tours": [
+  {
+   "nom": "S1",
+   "question": "Je veux devenir éducateur spécialisé, je fais comment ?",
+   "conversation": "b38b8db6",
+   "statut": 200,
+   "latence_s": 17.41,
+   "cout_usd": 0.069752,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 3.39,
+     "entree": 8450,
+     "cache": null,
+     "sortie": 404,
+     "raisonnement": 357,
+     "fin": "tool_calls",
+     "premier_octet_s": 1.281,
+     "silence_max_s": 1.281
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 8.51,
+     "entree": 9832,
+     "cache": null,
+     "sortie": 1107,
+     "raisonnement": 1079,
+     "fin": "tool_calls",
+     "premier_octet_s": 1.295,
+     "silence_max_s": 1.295
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 3.47,
+     "entree": 9886,
+     "cache": null,
+     "sortie": 517,
+     "raisonnement": 155,
+     "fin": "stop",
+     "premier_octet_s": 0.719,
+     "silence_max_s": 0.719
+    }
+   ],
+   "fiches": [],
+   "fiches_recette": [],
+   "fiches_communes": [],
+   "reponse": "Pour devenir éducateur spécialisé, il te faut le DEES, le diplôme d'État d'éducateur spécialisé : une formation de 3 ans (6 semestres, 180 crédits) qui se demande sur Parcoursup, avec sélection sur dossier et entretien.\n\n**La voie principale : le DEES**\n- Il se prépare dans les écoles du travail social, en 3 ans après le bac.\n- Le diplôme confère le grade de licence et se prépare en formation initiale, en apprentissage ou en formation continue, ou encore par la VAE.\n- Selon ton parcours (diplômes déjà obtenus, expérience), la durée peut être allégée.\n- J'en compte 169 formations dans mes sources.\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Deux autres voies, sans le DEES**\n- Le BUT carrières sociales, parcours éducation spécialisée : il prépare au métier, mais ne conduit pas au DEES nécessaire pour exercer dans certains établissements ; la plupart des IUT permettent un double cursus BUT + DEES.\n- La licence professionnelle métiers de la protection juridique des personnes vulnérables : elle permet d'exercer des fonctions éducatives auprès de mineurs.\n\nDans quelle région veux-tu étudier ? Je peux te chercher les formations près de chez toi.\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)\n- Légifrance (copie codes.droit.org, à jour au 16/10/2026) : « Code de l'éducation », https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml (relevé le 2026-10-27)\n- Légifrance (copie codes.droit.org, à jour au 23/10/2026) : « Code de l'action sociale et des familles », https://codes.droit.org/payloads/Code%20de%20l%27action%20sociale%20et%20des%20familles.xml (relevé le 2026-10-27)",
+   "reponse_recette": "Pour devenir éducateur spécialisé, la voie principale est le diplôme d'État d'éducateur spécialisé (DEES) : une formation de 3 ans après le bac, en école du travail social, avec sélection sur dossier et entretien via Parcoursup.\n\n**La formation**\n- Le DEES se prépare en 6 semestres, 180 crédits européens, et confère le grade de licence.\n- Selon ton parcours (diplômes déjà obtenus, expérience), la durée peut être allégée.\n- Il se prépare en formation initiale, en apprentissage ou en formation continue, et accessible par la VAE.\n- J'ai 169 formations de cette mention dans mes sources.\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Deux autres voies possibles**\n- Le BUT carrières sociales, parcours éducation spécialisée : il prépare au métier sans donner le DEES, nécessaire pour exercer dans certains établissements ; la plupart des IUT permettent un double cursus (BUT + DEES).\n- La licence professionnelle métiers de la protection juridique des personnes vulnérables, qui permet d'exercer des fonctions éducatives auprès de mineurs.\n\nPour te trouver les formations près de chez toi : dans quelle ville ou région veux-tu étudier, et tu prépares quel bac ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)\n- Légifrance (copie codes.droit.org, à jour au 23/10/2026) : « Code de l'action sociale et des familles », https://codes.droit.org/payloads/Code%20de%20l%27action%20sociale%20et%20des%20familles.xml (relevé le 2026-10-27)\n- Légifrance (copie codes.droit.org, à jour au 16/10/2026) : « Code de l'éducation », https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml (relevé le 2026-10-27)",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche le chemin vers le métier éducateur spécialisé",
+     "n": 1,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 métier trouvé"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche dans les procédures officielles : « Comment devenir éducateur spécialisé, admission en… »",
+     "n": 2,
+     "outil": "chercher_connaissance"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 3,
+     "erreur": null,
+     "texte": "3 extraits trouvés dans les pages officielles"
+    },
+    {
+     "type": "etape",
+     "texte": "je note ce que tu m'as dit",
+     "n": 3,
+     "outil": "mettre_a_jour_profil"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": null,
+     "erreur": null,
+     "texte": ""
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « éducateur/trice spécialisé/e »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.311"
+      },
+      {
+       "source": "procedure",
+       "id": "travail_social:code_education",
+       "nom": "Légifrance (copie codes.droit.org, à jour au 16/10/2026)",
+       "titre": "D612-32-2",
+       "provenance": "https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml"
+      },
+      {
+       "source": "procedure",
+       "id": "travail_social:casf",
+       "nom": "Légifrance (copie codes.droit.org, à jour au 23/10/2026)",
+       "titre": "D451-28-1",
+       "provenance": "https://codes.droit.org/payloads/Code%20de%20l%27action%20sociale%20et%20des%20familles.xml"
+      }
+     ]
+    },
+    {
+     "type": "token",
+     "content": "Pour devenir éducateur spécialisé, il te faut le DEES, le diplôme d'État d'éducateur spécialisé : une formation de 3 ans (6 semestres, 180 crédits) qui se demande sur Parcoursup, avec sélection sur dossier et entretien.\n\n**La voie principale : le DEES**\n- Il se prépare dans les écoles du travail social, en 3 ans après le bac.\n- Le diplôme confère le grade de licence et se prépare en formation initiale, en apprentissage ou en formation continue, ou encore par la VAE.\n- Selon ton parcours (diplômes déjà obtenus, expérience), la durée peut être allégée.\n- J'en compte 169 formations dans mes sources.\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Deux autres voies, sans le DEES**\n- Le BUT carrières sociales, parcours éducation spécialisée : il prépare au métier, mais ne conduit pas au DEES nécessaire pour exercer dans certains établissements ; la plupart des IUT permettent un double cursus BUT + DEES.\n- La licence professionnelle métiers de la protection juridique des personnes vulnérables : elle permet d'exercer des fonctions éducatives auprès de mineurs.\n\nDans quelle région veux-tu étudier ? Je peux te chercher les formations près de chez toi.\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)\n- Légifrance (copie codes.droit.org, à jour au 16/10/2026) : « Code de l'éducation », https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml (relevé le 2026-10-27)\n- Légifrance (copie codes.droit.org, à jour au 23/10/2026) : « Code de l'action sociale et des familles », https://codes.droit.org/payloads/Code%20de%20l%27action%20sociale%20et%20des%20familles.xml (relevé le 2026-10-27)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 17405.0,
+     "conversation_id": "rejeu-v2s-S1-ada547f0",
+     "version": "v2s",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "metiers",
+        "texte": "je cherche le chemin vers le métier éducateur spécialisé",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 métier trouvé"
+       },
+       {
+        "n": 2,
+        "outil": "chercher_connaissance",
+        "texte": "je cherche dans les procédures officielles : « Comment devenir éducateur spécialisé, admission en… »",
+        "trouve": 3,
+        "erreur": null,
+        "texte_fin": "3 extraits trouvés dans les pages officielles"
+       },
+       {
+        "n": 3,
+        "outil": "mettre_a_jour_profil",
+        "texte": "je note ce que tu m'as dit",
+        "trouve": null,
+        "erreur": null,
+        "texte_fin": ""
+       }
+      ],
+      "chiffres_verifies": 0,
+      "fiches": 0,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "ec0b7385-089f-4824-bb6e-a4580287f474",
+     "cout_usd": 0.069752,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 3.39,
+       "entree": 8450,
+       "cache": null,
+       "sortie": 404,
+       "raisonnement": 357,
+       "fin": "tool_calls",
+       "premier_octet_s": 1.281,
+       "silence_max_s": 1.281
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 8.51,
+       "entree": 9832,
+       "cache": null,
+       "sortie": 1107,
+       "raisonnement": 1079,
+       "fin": "tool_calls",
+       "premier_octet_s": 1.295,
+       "silence_max_s": 1.295
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 3.47,
+       "entree": 9886,
+       "cache": null,
+       "sortie": 517,
+       "raisonnement": 155,
+       "fin": "stop",
+       "premier_octet_s": 0.719,
+       "silence_max_s": 0.719
+      }
+     ],
+     "profil_champs": [
+      "interets"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "metiers",
+        "arguments": {
+         "metier": "éducateur spécialisé"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_connaissance",
+        "arguments": {
+         "question": "Comment devenir éducateur spécialisé, admission en formation diplôme d'État du travail social"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "mettre_a_jour_profil",
+        "arguments": {
+         "interets": [
+          "éducateur spécialisé",
+          "travail social"
+         ]
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [
+       "éducateur/trice spécialisé/e"
+      ],
+      "metiers_rendus": [
+       "éducateur/trice spécialisé/e"
+      ],
+      "appels": [
+       {
+        "arguments": {
+         "metier": "éducateur spécialisé"
+        },
+        "nb": 1,
+        "candidats": null,
+        "caracteres": 2611,
+        "erreur": null
+       }
+      ],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "nom": "T9",
+   "question": "Le BTS électrotechnique à Marseille, il y a combien de places et ça insère bien ?",
+   "conversation": "bd255c41",
+   "statut": 200,
+   "latence_s": 28.98,
+   "cout_usd": 0.066454,
+   "verdict": "ORANGE",
+   "motifs": [
+    "bascule : [('scaleway', 'FournisseurMuet'), ('mistral', 'FournisseurMuet'), ('scaleway', None), ('scaleway', None)]"
+   ],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 15.05,
+     "echec": "FournisseurMuet",
+     "premier_octet_s": null,
+     "silence_max_s": null
+    },
+    {
+     "fournisseur": "mistral",
+     "secondes": 1.36,
+     "entree": 8465,
+     "cache": 0,
+     "sortie": 172,
+     "raisonnement": 135,
+     "fin": "tool_calls",
+     "secours": true,
+     "motif": "FournisseurMuet"
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 3.08,
+     "entree": 9061,
+     "cache": null,
+     "sortie": 189,
+     "raisonnement": 111,
+     "fin": "tool_calls",
+     "premier_octet_s": 1.737,
+     "silence_max_s": 1.737
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 8.61,
+     "entree": 13493,
+     "cache": null,
+     "sortie": 1100,
+     "raisonnement": 578,
+     "fin": "stop",
+     "premier_octet_s": 0.809,
+     "silence_max_s": 0.809
+    }
+   ],
+   "fiches": [
+    "psup:2566",
+    "psup:2608",
+    "psup:2777",
+    "psup:2802"
+   ],
+   "fiches_recette": [
+    "psup:2566",
+    "psup:2608",
+    "psup:2777",
+    "psup:2802"
+   ],
+   "fiches_communes": [
+    "psup:2566",
+    "psup:2608",
+    "psup:2777",
+    "psup:2802"
+   ],
+   "reponse": "À Marseille, le BTS électrotechnique se répartit sur 7 formations : 4 sous statut scolaire et 3 en apprentissage, de 12 à 30 places chacune.\n\n**Places (capacité, session 2025)**\n- Lycée du Rempart : 24 places\n- Lycée Jean Perrin : 30 places\n- Lycée Antonin Artaud : 30 places\n- Lycée Don Bosco (privé) : 15 places\n- En apprentissage : CFA de la bourse du travail 18 places, Jean Perrin 12 places, Antonin Artaud 15 places\n\n**Insertion des diplômés** (InserJeunes, promotions 2023-2024, emploi salarié 6 et 12 mois après le diplôme, et poursuite d'études) :\n- Jean Perrin : 7 diplômés sur 10 en emploi à 6 mois (72 %), 67 % à 12 mois, 37 % poursuivent leurs études\n- Antonin Artaud : 54 % en emploi à 6 mois, 58 % à 12 mois, 24 % poursuivent\n- Don Bosco : 52 % en emploi à 6 mois, 67 % à 12 mois, 16 % poursuivent\n- CFA de la bourse du travail (apprentissage) : 73 % en emploi à 6 mois comme à 12 mois, 24 % poursuivent\n- Rempart : je n'ai que la poursuite d'études (56 %) ; le taux d'emploi n'est pas publié pour ce lycée\n- Jean Perrin et Antonin Artaud en apprentissage : insertion non publiée\n\nGlobalement, l'insertion est correcte : entre 5 et 7 diplômés sur 10 en emploi dans l'année, et une part non négligeable qui poursuit vers une licence pro ou une école d'ingénieurs, surtout au Rempart.\n\nTu veux que je compare deux de ces lycées en détail (sélectivité, profils des admis) ?",
+   "reponse_recette": "À Marseille, le BTS électrotechnique se prépare dans 4 lycées en formation initiale (de 15 à 30 places chacun) et 3 en apprentissage. L'insertion est correcte mais varie fort selon l'établissement : de 52 % à 73 % des diplômés en emploi 6 mois après le diplôme.\n\n**Places et taux d'accès (session 2025 ; le taux d'accès est la part des candidats qui ont reçu une proposition)**\n- Lycée du Rempart (public) : 24 places, taux d'accès 41 %\n- Lycée Jean Perrin (public) : 30 places, taux d'accès 44 %\n- Lycée Antonin Artaud (public) : 30 places, taux d'accès 42 %\n- Lycée Don Bosco (privé) : 15 places, taux d'accès 77 %\n\n**Les mêmes en apprentissage (places, session 2025)**\n- CFA de la bourse du travail : 18 places\n- Lycée Jean Perrin : 12 places\n- Lycée Antonin Artaud : 15 places\n\n**Insertion des diplômés (promotions 2023-2024, InserJeunes, BTS électrotechnique de chaque établissement)**\n- Jean Perrin : 72 % en emploi 6 mois après, 67 % à 12 mois ; 37 % poursuivent leurs études\n- Antonin Artaud : 54 % à 6 mois, 58 % à 12 mois ; 24 % de poursuite d'études\n- Don Bosco : 52 % à 6 mois, 67 % à 12 mois ; 16 % de poursuite d'études\n- CFA de la bourse du travail (apprentissage) : 73 % en emploi à 6 mois comme à 12 mois ; 24 % de poursuite d'études\n- Rempart : le taux d'emploi n'est pas publié ; 56 % des diplômés poursuivent leurs études\n\nEn résumé, Jean Perrin et le CFA de la bourse du travail insèrent le mieux, et une part importante des diplômés continue vers une licence pro ou une école d'ingénieurs.\n\nTu veux que je compare ces quatre formations côte à côte ?",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « BTS électrotechnique »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 5 fiches",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 5,
+     "erreur": null,
+     "texte": "5 fiches lues"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 2 fiches",
+     "n": 3,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 2,
+     "erreur": null,
+     "texte": "2 fiches lues"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "parcoursup_2023",
+       "id": "psup:2608",
+       "nom": "BTS - Production - Electrotechnique",
+       "etablissement": "Lycée Jean Perrin",
+       "ville": "Marseille",
+       "sources_ids": [
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025",
+        "inserjeunes_bts"
+       ]
+      },
+      {
+       "source": "parcoursup_2023",
+       "id": "psup:2777",
+       "nom": "BTS - Production - Electrotechnique",
+       "etablissement": "Lycée Antonin Artaud",
+       "ville": "Marseille",
+       "sources_ids": [
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025",
+        "inserjeunes_bts"
+       ]
+      },
+      {
+       "source": "parcoursup_2023",
+       "id": "psup:2566",
+       "nom": "BTS - Production - Electrotechnique",
+       "etablissement": "Lycée Rempart (Rue Du)",
+       "ville": "Marseille",
+       "sources_ids": [
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025",
+        "inserjeunes_bts"
+       ]
+      },
+      {
+       "source": "parcoursup_2023",
+       "id": "psup:2802",
+       "nom": "BTS - Production - Electrotechnique",
+       "etablissement": "Lycée Don Bosco",
+       "ville": "Marseille",
+       "sources_ids": [
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025",
+        "inserjeunes_bts"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:26511",
+       "nom": "BTS - Production - Electrotechnique - en apprentissage",
+       "etablissement": "Lycée Antonin Artaud",
+       "ville": "Marseille",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:18218",
+       "nom": "BTS - Production - Electrotechnique - en apprentissage",
+       "etablissement": "CFA de la bourse du travail",
+       "ville": "Marseille",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025",
+        "inserjeunes_cfa_bts"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:25687",
+       "nom": "BTS - Production - Electrotechnique - en apprentissage",
+       "etablissement": "Lycée Jean Perrin",
+       "ville": "Marseille",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "tableau",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:2566",
+         "espace": "psup",
+         "nom": "BTS - Production - Electrotechnique",
+         "specialite": "spécialité Electrotechnique",
+         "etablissement": "Lycée Rempart (Rue Du)",
+         "commune": "Marseille",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=2566&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "ingenieur",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "ingenieur",
+            "libelle": "Sciences de l'ingénieur"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 0,
+           "unite": "EUR",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 41,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 24,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:2608",
+         "espace": "psup",
+         "nom": "BTS - Production - Electrotechnique",
+         "specialite": "spécialité Electrotechnique",
+         "etablissement": "Lycée Jean Perrin",
+         "commune": "Marseille",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=2608&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "ingenieur",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "ingenieur",
+            "libelle": "Sciences de l'ingénieur"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 0,
+           "unite": "EUR",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 44,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 30,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:2777",
+         "espace": "psup",
+         "nom": "BTS - Production - Electrotechnique",
+         "specialite": "spécialité Electrotechnique",
+         "etablissement": "Lycée Antonin Artaud",
+         "commune": "Marseille",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=2777&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "ingenieur",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "ingenieur",
+            "libelle": "Sciences de l'ingénieur"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 0,
+           "unite": "EUR",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 42,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 30,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:2802",
+         "espace": "psup",
+         "nom": "BTS - Production - Electrotechnique",
+         "specialite": "spécialité Electrotechnique",
+         "etablissement": "Lycée Don Bosco",
+         "commune": "Marseille",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=2802&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "ingenieur",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "ingenieur",
+            "libelle": "Sciences de l'ingénieur"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 77,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 15,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup_app:18218",
+         "espace": "psup_app",
+         "nom": "BTS - Production - Electrotechnique - en apprentissage",
+         "specialite": "spécialité Electrotechnique",
+         "etablissement": "CFA de la bourse du travail",
+         "commune": "Marseille",
+         "apprentissage": true,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=18218&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "ingenieur",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "ingenieur",
+            "libelle": "Sciences de l'ingénieur"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.gratuit_pour_l_apprenti",
+           "libelle": "Gratuit pour l'apprenti",
+           "session": null,
+           "valeur": 1,
+           "unite": "0/1",
+           "source": {
+            "id": "code_travail_l6211_1",
+            "libelle": "Code du travail, article L6211-1 (version en vigueur depuis le 3 août 2023), Légifrance",
+            "url": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006178183"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "La formation est gratuite pour l'apprenti et pour son représentant légal.",
+           "unite": null,
+           "source": {
+            "id": "code_travail_l6211_1",
+            "libelle": "Code du travail, article L6211-1 (version en vigueur depuis le 3 août 2023), Légifrance",
+            "url": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006178183"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 18,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_apprentissage_2025",
+            "libelle": "Parcoursup apprentissage 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup-apprentissage/exports/csv?delimiter=%3B&where=session%3D%222025%22"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup_app:25687",
+         "espace": "psup_app",
+         "nom": "BTS - Production - Electrotechnique - en apprentissage",
+         "specialite": "spécialité Electrotechnique",
+         "etablissement": "Lycée Jean Perrin",
+         "commune": "Marseille",
+         "apprentissage": true,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25687&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "ingenieur",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "ingenieur",
+            "libelle": "Sciences de l'ingénieur"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.gratuit_pour_l_apprenti",
+           "libelle": "Gratuit pour l'apprenti",
+           "session": null,
+           "valeur": 1,
+           "unite": "0/1",
+           "source": {
+            "id": "code_travail_l6211_1",
+            "libelle": "Code du travail, article L6211-1 (version en vigueur depuis le 3 août 2023), Légifrance",
+            "url": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006178183"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "La formation est gratuite pour l'apprenti et pour son représentant légal.",
+           "unite": null,
+           "source": {
+            "id": "code_travail_l6211_1",
+            "libelle": "Code du travail, article L6211-1 (version en vigueur depuis le 3 août 2023), Légifrance",
+            "url": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006178183"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 12,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_apprentissage_2025",
+            "libelle": "Parcoursup apprentissage 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup-apprentissage/exports/csv?delimiter=%3B&where=session%3D%222025%22"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup_app:26511",
+         "espace": "psup_app",
+         "nom": "BTS - Production - Electrotechnique - en apprentissage",
+         "specialite": "spécialité Electrotechnique",
+         "etablissement": "Lycée Antonin Artaud",
+         "commune": "Marseille",
+         "apprentissage": true,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26511&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "ingenieur",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "ingenieur",
+            "libelle": "Sciences de l'ingénieur"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.gratuit_pour_l_apprenti",
+           "libelle": "Gratuit pour l'apprenti",
+           "session": null,
+           "valeur": 1,
+           "unite": "0/1",
+           "source": {
+            "id": "code_travail_l6211_1",
+            "libelle": "Code du travail, article L6211-1 (version en vigueur depuis le 3 août 2023), Légifrance",
+            "url": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006178183"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "La formation est gratuite pour l'apprenti et pour son représentant légal.",
+           "unite": null,
+           "source": {
+            "id": "code_travail_l6211_1",
+            "libelle": "Code du travail, article L6211-1 (version en vigueur depuis le 3 août 2023), Légifrance",
+            "url": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006178183"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 15,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_apprentissage_2025",
+            "libelle": "Parcoursup apprentissage 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup-apprentissage/exports/csv?delimiter=%3B&where=session%3D%222025%22"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "À Marseille, le BTS électrotechnique se répartit sur 7 formations : 4 sous statut scolaire et 3 en apprentissage, de 12 à 30 places chacune.\n\n**Places (capacité, session 2025)**\n- Lycée du Rempart : 24 places\n- Lycée Jean Perrin : 30 places\n- Lycée Antonin Artaud : 30 places\n- Lycée Don Bosco (privé) : 15 places\n- En apprentissage : CFA de la bourse du travail 18 places, Jean Perrin 12 places, Antonin Artaud 15 places\n\n**Insertion des diplômés** (InserJeunes, promotions 2023-2024, emploi salarié 6 et 12 mois après le diplôme, et poursuite d'études) :\n- Jean Perrin : 7 diplômés sur 10 en emploi à 6 mois (72 %), 67 % à 12 mois, 37 % poursuivent leurs études\n- Antonin Artaud : 54 % en emploi à 6 mois, 58 % à 12 mois, 24 % poursuivent\n- Don Bosco : 52 % en emploi à 6 mois, 67 % à 12 mois, 16 % poursuivent\n- CFA de la bourse du travail (apprentissage) : 73 % en emploi à 6 mois comme à 12 mois, 24 % poursuivent\n- Rempart : je n'ai que la poursuite d'études (56 %) ; le taux d'emploi n'est pas publié pour ce lycée\n- Jean Perrin et Antonin Artaud en apprentissage : insertion non publiée\n\nGlobalement, l'insertion est correcte : entre 5 et 7 diplômés sur 10 en emploi dans l'année, et une part non négligeable qui poursuit vers une licence pro ou une école d'ingénieurs, surtout au Rempart.\n\nTu veux que je compare deux de ces lycées en détail (sélectivité, profils des admis) ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 28976.0,
+     "conversation_id": "rejeu-v2s-T9-43931c46",
+     "version": "v2s",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « BTS électrotechnique »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis 5 fiches",
+        "trouve": 5,
+        "erreur": null,
+        "texte_fin": "5 fiches lues"
+       },
+       {
+        "n": 3,
+        "outil": "lire_fiche",
+        "texte": "je lis 2 fiches",
+        "trouve": 2,
+        "erreur": null,
+        "texte_fin": "2 fiches lues"
+       }
+      ],
+      "chiffres_verifies": 22,
+      "fiches": 7,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "psup:2566",
+        "etablissement": "Lycée Rempart (Rue Du)",
+        "formation": "BTS - Production - Electrotechnique",
+        "commune": "Marseille",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:2608",
+        "etablissement": "Lycée Jean Perrin",
+        "formation": "BTS - Production - Electrotechnique",
+        "commune": "Marseille",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:2777",
+        "etablissement": "Lycée Antonin Artaud",
+        "formation": "BTS - Production - Electrotechnique",
+        "commune": "Marseille",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:2802",
+        "etablissement": "Lycée Don Bosco",
+        "formation": "BTS - Production - Electrotechnique",
+        "commune": "Marseille",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup_app:18218",
+        "etablissement": "CFA de la bourse du travail",
+        "formation": "BTS - Production - Electrotechnique - en apprentissage",
+        "commune": "Marseille",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup_app:25687",
+        "etablissement": "Lycée Jean Perrin",
+        "formation": "BTS - Production - Electrotechnique - en apprentissage",
+        "commune": "Marseille",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup_app:26511",
+        "etablissement": "Lycée Antonin Artaud",
+        "formation": "BTS - Production - Electrotechnique - en apprentissage",
+        "commune": "Marseille",
+        "session": "Parcoursup 2025"
+       }
+      ],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "6da0a5db-6149-4bbd-b877-547123db9e30",
+     "cout_usd": 0.066454,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 15.05,
+       "echec": "FournisseurMuet",
+       "premier_octet_s": null,
+       "silence_max_s": null
+      },
+      {
+       "fournisseur": "mistral",
+       "secondes": 1.36,
+       "entree": 8465,
+       "cache": 0,
+       "sortie": 172,
+       "raisonnement": 135,
+       "fin": "tool_calls",
+       "secours": true,
+       "motif": "FournisseurMuet"
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 3.08,
+       "entree": 9061,
+       "cache": null,
+       "sortie": 189,
+       "raisonnement": 111,
+       "fin": "tool_calls",
+       "premier_octet_s": 1.737,
+       "silence_max_s": 1.737
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 8.61,
+       "entree": 13493,
+       "cache": null,
+       "sortie": 1100,
+       "raisonnement": 578,
+       "fin": "stop",
+       "premier_octet_s": 0.809,
+       "silence_max_s": 0.809
+      }
+     ],
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "commune": "Marseille",
+         "texte": "BTS électrotechnique",
+         "types": [
+          "bts"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "ids": [
+          "psup:2566",
+          "psup:2608",
+          "psup:2777",
+          "psup:2802",
+          "psup_app:18218"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "ids": [
+          "psup_app:25687",
+          "psup_app:26511"
+         ]
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "nom": "E12",
+   "question": "La licence sciences des organisations de Dauphine, c'est sélectif ?",
+   "conversation": "0afd9780",
+   "statut": 200,
+   "latence_s": 24.16,
+   "cout_usd": 0.155208,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 1.21,
+     "entree": 8454,
+     "cache": null,
+     "sortie": 92,
+     "raisonnement": 62,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.718,
+     "silence_max_s": 0.718
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 1.34,
+     "entree": 9087,
+     "cache": null,
+     "sortie": 124,
+     "raisonnement": 95,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.91,
+     "silence_max_s": 0.91
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 1.24,
+     "entree": 9504,
+     "cache": null,
+     "sortie": 142,
+     "raisonnement": 124,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.624,
+     "silence_max_s": 0.624
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 1.88,
+     "entree": 10560,
+     "cache": null,
+     "sortie": 318,
+     "raisonnement": 248,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.627,
+     "silence_max_s": 0.627
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 8.55,
+     "entree": 14740,
+     "cache": null,
+     "sortie": 882,
+     "raisonnement": 504,
+     "fin": "stop",
+     "premier_octet_s": 4.583,
+     "silence_max_s": 4.583
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 8.52,
+     "entree": 15183,
+     "cache": null,
+     "sortie": 1430,
+     "raisonnement": 1050,
+     "fin": "stop",
+     "premier_octet_s": 2.536,
+     "silence_max_s": 2.536
+    }
+   ],
+   "fiches": [
+    "psup:25813",
+    "psup:25817",
+    "psup:25818",
+    "psup:25819",
+    "psup:25820",
+    "psup:35697"
+   ],
+   "fiches_recette": [
+    "psup:25813",
+    "psup:25817",
+    "psup:25818",
+    "psup:25819",
+    "psup:25820",
+    "psup:35697"
+   ],
+   "fiches_communes": [
+    "psup:25813",
+    "psup:25817",
+    "psup:25818",
+    "psup:25819",
+    "psup:25820",
+    "psup:35697"
+   ],
+   "reponse": "Oui, très sélective : la voie principale (Paris, parcours Classique) affiche un taux d'accès de 15 % en 2025, c'est-à-dire la part des candidats qui ont reçu une proposition d'admission. Dauphine la marque d'ailleurs comme « formation sélective » sur Parcoursup.\n\n**Les différentes voies d'entrée (session 2025)**\n- Sciences des Organisations – Paris Classique : 600 places, taux d'accès 15 %\n- Paris Talents : 30 places, 12 %\n- Programme franco-allemand : 30 places, 16 %\n- Campus de Madrid : 35 places, 20 %\n- Campus de Londres : 80 places, 20 %\n- Double licence Intelligence Artificielle et Sciences des Organisations : 45 places pour 3 380 candidats, 12 % — tous les admis venaient de bac général\n\n**Ce que dit ce chiffre**\n- Le taux d'accès mesure la part des candidats qui ont reçu une proposition : ce n'est pas ta chance d'être admis, qui dépend de ton dossier.\n- La sélectivité est stable : sur la voie Classique, elle est passée de 18 % (2023) à 16 % (2024) puis 15 % (2025).\n\nTu veux que je regarde quelles spécialités ou quel profil de dossier favorisent l'admission à Dauphine ?",
+   "reponse_recette": "Oui, très sélective : en 2025, 15 % des candidats au parcours Classique de Sciences des Organisations (Paris) ont reçu une proposition.\n\n**Les chiffres par parcours (session 2025)**\n- Paris Classique : 15 % des candidats ont reçu une proposition, 600 places\n- Paris Talents : 12 %, 30 places\n- Programme franco-allemand : 16 %, 30 places\n- Campus de Madrid : 20 %, 35 places\n- Campus de Londres : 20 %, 80 places\n\nLa sélectivité est stable : sur le parcours Classique, le taux d'accès était de 16 % en 2024 et 18 % en 2023.\n\n**La double licence Intelligence artificielle et Sciences des Organisations**\nEncore plus sélective :\n- 12 % des candidats ont reçu une proposition en 2025 (11 % en 2024 comme en 2023), pour 45 places ; 3 380 candidats ont postulé\n- Tous les admis venaient d'un bac général ; parmi les admis néo-bacheliers, 67 % avaient une mention très bien, 23 % une mention très bien avec félicitations et 5 % une mention bien\n- Elle n'existe pas en apprentissage\n\n**Ce que ça veut dire**\n- Le taux d'accès mesure la part des candidats qui ont reçu une proposition, pas ta chance personnelle : un dossier solide peut passer là où la moyenne ne passe pas.\n- Dauphine délivre son propre diplôme « valant grade de licence », pas une licence universitaire classique ; l'établissement est public et ces formations sont sélectives.\n\nTu veux que je cherche des formations d'éco-gestion moins sélectives pour compléter ta liste de vœux ?",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « sciences des organisations Dauphine »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les formations licences Sciences des organisations",
+     "n": 2,
+     "outil": "chercher_formations"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 2,
+     "erreur": null,
+     "texte": "2 formations trouvées"
+    },
+    {
+     "type": "etape",
+     "texte": "je retrouve « Dauphine »",
+     "n": 3,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 20,
+     "erreur": null,
+     "texte": "20 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 5 fiches",
+     "n": 4,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 4,
+     "trouve": 5,
+     "erreur": null,
+     "texte": "5 fiches lues"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis la fiche Formation valant grade de licence - Double licence Intelligence Artificielle et Sciences des Organisations, Université Paris-Dauphine",
+     "n": 5,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 5,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:25813",
+       "nom": "Formation valant grade de licence - Sciences des Organisations - Paris - Classique",
+       "etablissement": "Université Paris-Dauphine",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2025",
+        "parcoursup_2023",
+        "parcoursup_2024"
+       ]
+      },
+      {
+       "source": "parcoursup_2023",
+       "id": "psup:25817",
+       "nom": "Formation valant grade de licence - Sciences des Organisations - Paris - Talents",
+       "etablissement": "Université Paris-Dauphine",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2023",
+       "id": "psup:25820",
+       "nom": "Formation valant grade de licence - Sciences des Organisations - Programme franco-allemand",
+       "etablissement": "Université Paris-Dauphine",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2023",
+       "id": "psup:35697",
+       "nom": "Formation valant grade de licence - Double licence Intelligence Artificielle et Sciences des Organisations",
+       "etablissement": "Université Paris-Dauphine",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025",
+        "page_publique_parcoursup"
+       ]
+      },
+      {
+       "source": "parcoursup_2023",
+       "id": "psup:25818",
+       "nom": "Formation valant grade de licence - Sciences des Organisations - Madrid",
+       "etablissement": "Université Paris Dauphine - Campus de Madrid",
+       "ville": "Madrid",
+       "sources_ids": [
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:25819",
+       "nom": "Formation valant grade de licence - Sciences des Organisations - Londres",
+       "etablissement": "Université Paris Dauphine - Campus de Londres",
+       "ville": "London",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "tableau",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:25813",
+         "espace": "psup",
+         "nom": "Formation valant grade de licence - Sciences des Organisations - Paris - Classique",
+         "specialite": null,
+         "etablissement": "Université Paris-Dauphine",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25813&typeBac=0&originePc=0",
+         "type": "autre",
+         "type_libelle": "Formation valant grade de licence",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 15,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 600,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:25817",
+         "espace": "psup",
+         "nom": "Formation valant grade de licence - Sciences des Organisations - Paris - Talents",
+         "specialite": null,
+         "etablissement": "Université Paris-Dauphine",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25817&typeBac=0&originePc=0",
+         "type": "autre",
+         "type_libelle": "Formation valant grade de licence",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 12,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 30,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:25820",
+         "espace": "psup",
+         "nom": "Formation valant grade de licence - Sciences des Organisations - Programme franco-allemand",
+         "specialite": null,
+         "etablissement": "Université Paris-Dauphine",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25820&typeBac=0&originePc=0",
+         "type": "autre",
+         "type_libelle": "Formation valant grade de licence",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 16,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 30,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:25818",
+         "espace": "psup",
+         "nom": "Formation valant grade de licence - Sciences des Organisations - Madrid",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - Campus de Madrid",
+         "commune": "Madrid",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25818&typeBac=0&originePc=0",
+         "type": "autre",
+         "type_libelle": "Formation valant grade de licence",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 20,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 35,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:25819",
+         "espace": "psup",
+         "nom": "Formation valant grade de licence - Sciences des Organisations - Londres",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - Campus de Londres",
+         "commune": "London",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25819&typeBac=0&originePc=0",
+         "type": "autre",
+         "type_libelle": "Formation valant grade de licence",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 20,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 80,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:35697",
+         "espace": "psup",
+         "nom": "Formation valant grade de licence - Double licence Intelligence Artificielle et Sciences des Organisations",
+         "specialite": null,
+         "etablissement": "Université Paris-Dauphine",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35697&typeBac=0&originePc=0",
+         "type": "autre",
+         "type_libelle": "Formation valant grade de licence",
+         "domaine": "data_ia",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           },
+           {
+            "cle": "maths",
+            "libelle": "Maths"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 12,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 45,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35697&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 3380,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35697&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 100,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35697&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35697&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35697&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Oui, très sélective : la voie principale (Paris, parcours Classique) affiche un taux d'accès de 15 % en 2025, c'est-à-dire la part des candidats qui ont reçu une proposition d'admission. Dauphine la marque d'ailleurs comme « formation sélective » sur Parcoursup.\n\n**Les différentes voies d'entrée (session 2025)**\n- Sciences des Organisations – Paris Classique : 600 places, taux d'accès 15 %\n- Paris Talents : 30 places, 12 %\n- Programme franco-allemand : 30 places, 16 %\n- Campus de Madrid : 35 places, 20 %\n- Campus de Londres : 80 places, 20 %\n- Double licence Intelligence Artificielle et Sciences des Organisations : 45 places pour 3 380 candidats, 12 % — tous les admis venaient de bac général\n\n**Ce que dit ce chiffre**\n- Le taux d'accès mesure la part des candidats qui ont reçu une proposition : ce n'est pas ta chance d'être admis, qui dépend de ton dossier.\n- La sélectivité est stable : sur la voie Classique, elle est passée de 18 % (2023) à 16 % (2024) puis 15 % (2025).\n\nTu veux que je regarde quelles spécialités ou quel profil de dossier favorisent l'admission à Dauphine ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 24158.3,
+     "conversation_id": "rejeu-v2s-E12-0dc801e2",
+     "version": "v2s",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « sciences des organisations Dauphine »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "chercher_formations",
+        "texte": "je cherche les formations licences Sciences des organisations",
+        "trouve": 2,
+        "erreur": null,
+        "texte_fin": "2 formations trouvées"
+       },
+       {
+        "n": 3,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « Dauphine »",
+        "trouve": 20,
+        "erreur": null,
+        "texte_fin": "20 formations proches"
+       },
+       {
+        "n": 4,
+        "outil": "lire_fiche",
+        "texte": "je lis 5 fiches",
+        "trouve": 5,
+        "erreur": null,
+        "texte_fin": "5 fiches lues"
+       },
+       {
+        "n": 5,
+        "outil": "lire_fiche",
+        "texte": "je lis la fiche Formation valant grade de licence - Double licence Intelligence Artificielle et Sciences des Organisations, Université Paris-Dauphine",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       }
+      ],
+      "chiffres_verifies": 17,
+      "fiches": 6,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "psup:25813",
+        "etablissement": "Université Paris-Dauphine",
+        "formation": "Formation valant grade de licence - Sciences des Organisations - Paris - Classique",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:25817",
+        "etablissement": "Université Paris-Dauphine",
+        "formation": "Formation valant grade de licence - Sciences des Organisations - Paris - Talents",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:25820",
+        "etablissement": "Université Paris-Dauphine",
+        "formation": "Formation valant grade de licence - Sciences des Organisations - Programme franco-allemand",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:25818",
+        "etablissement": "Université Paris Dauphine - Campus de Madrid",
+        "formation": "Formation valant grade de licence - Sciences des Organisations - Madrid",
+        "commune": "Madrid",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:25819",
+        "etablissement": "Université Paris Dauphine - Campus de Londres",
+        "formation": "Formation valant grade de licence - Sciences des Organisations - Londres",
+        "commune": "London",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:35697",
+        "etablissement": "Université Paris-Dauphine",
+        "formation": "Formation valant grade de licence - Double licence Intelligence Artificielle et Sciences des Organisations",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       }
+      ],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "d87e4f21-2045-472c-9739-11288050ef52",
+     "cout_usd": 0.155208,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 1.21,
+       "entree": 8454,
+       "cache": null,
+       "sortie": 92,
+       "raisonnement": 62,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.718,
+       "silence_max_s": 0.718
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 1.34,
+       "entree": 9087,
+       "cache": null,
+       "sortie": 124,
+       "raisonnement": 95,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.91,
+       "silence_max_s": 0.91
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 1.24,
+       "entree": 9504,
+       "cache": null,
+       "sortie": 142,
+       "raisonnement": 124,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.624,
+       "silence_max_s": 0.624
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 1.88,
+       "entree": 10560,
+       "cache": null,
+       "sortie": 318,
+       "raisonnement": 248,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.627,
+       "silence_max_s": 0.627
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 8.55,
+       "entree": 14740,
+       "cache": null,
+       "sortie": 882,
+       "raisonnement": 504,
+       "fin": "stop",
+       "premier_octet_s": 4.583,
+       "silence_max_s": 4.583
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 8.52,
+       "entree": 15183,
+       "cache": null,
+       "sortie": 1430,
+       "raisonnement": 1050,
+       "fin": "stop",
+       "premier_octet_s": 2.536,
+       "silence_max_s": 2.536
+      }
+     ],
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "texte": "sciences des organisations Dauphine",
+         "types": [
+          "licence"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_formations",
+        "arguments": {
+         "intitule_contient": "Sciences des organisations",
+         "types": [
+          "licence"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "texte": "Dauphine"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "ids": [
+          "psup:25813",
+          "psup:25817",
+          "psup:25818",
+          "psup:25819",
+          "psup:25820"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "id": "psup:35697"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "nom": "P3",
+   "question": "Après une licence de maths, combien de masters je peux faire ?",
+   "conversation": "511cab09",
+   "statut": 200,
+   "latence_s": 7.73,
+   "cout_usd": 0.045097,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 0.88,
+     "entree": 8451,
+     "cache": null,
+     "sortie": 103,
+     "raisonnement": 88,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.632,
+     "silence_max_s": 0.632
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 6.17,
+     "entree": 9137,
+     "cache": null,
+     "sortie": 1394,
+     "raisonnement": 943,
+     "fin": "stop",
+     "premier_octet_s": 0.472,
+     "silence_max_s": 0.472
+    }
+   ],
+   "fiches": [],
+   "fiches_recette": [],
+   "fiches_communes": [],
+   "reponse": "Après une licence de maths, le ministère juge **25 mentions de master compatibles** (liste officielle 2026). C'est 25 mentions, pas 25 formations : chaque mention regroupe plusieurs masters.\n\n**Les mentions, avec le nombre de masters dans mes sources**\n- Informatique : 220\n- Mathématiques et applications : 95\n- Ingénierie des systèmes complexes : 31\n- Mathématiques appliquées, statistique : 25\n- Mathématiques : 16\n- Mathématiques et informatique appliquées aux sciences humaines et sociales (MIASHS) : 16\n- Actuariat : 9\n- Sciences cognitives : 9\n- Science de la durabilité : 7\n- Science des données : 7\n- Cybersécurité : 4\n- Statistique et économie du risque : 4\n- Didactique des sciences : 3\n- Histoire et philosophie des sciences : 3\n- Systèmes de calculs embarqués : 2\n- Sciences du numérique et sport : 1\n\n**Aussi compatibles, mais sans master de ces mentions dans mes sources**\n- Approches interdisciplinaires de la recherche et de l'enseignement (AIRE)\n- Enseignement et éducation – Professorat du second degré\n- Enseignement et éducation – Conseiller principal d'éducation\n- Informatique et ingénierie des systèmes complexes\n- Informatique fondamentale et appliquée\n- Mathématique physique\n- Mathématiques, données et apprentissage\n- MEEF, pratique et ingénierie de la formation\n- Sécurité défense\n\nDeux précisions : « compatible » veut dire que la licence de maths permet de candidater à ces masters, sans garantir l'admission ; et cette liste n'est pas un relevé de ce que font les diplômés. Source : MESR, arrêté du 29 juin 2026.\n\nTu veux que je cherche les masters d'une de ces mentions près de chez toi ?",
+   "reponse_recette": "Après une licence de maths, tu peux candidater à **25 mentions de master** différentes : la licence Mathématiques fait partie des licences que le ministère juge compatibles avec ces 25 mentions (liste officielle 2026). Ce n'est pas un relevé de ce que font les diplômés, et « compatible » veut dire que tu peux candidater, pas que l'admission est garantie.\n\n**Les mentions, avec le nombre de masters dans mes sources**\n- Informatique : 220 masters\n- Mathématiques et applications : 95\n- Ingénierie des systèmes complexes : 31\n- Mathématiques appliquées, statistique : 25\n- Mathématiques : 16\n- MIASHS (maths et informatique appliquées aux sciences humaines et sociales) : 16\n- Actuariat : 9\n- Sciences cognitives : 9\n- Science de la durabilité : 7\n- Science des données : 7\n- Cybersécurité : 4\n- Statistique et économie du risque : 4\n- Didactique des sciences : 3\n- Histoire et philosophie des sciences : 3\n- Systèmes de calculs embarqués : 2\n- Sciences du numérique et sport : 1\n\n**9 autres mentions sont compatibles mais absentes de mes sources** (elles existent, je ne les recense pas) : AIRE, CPE, professorat du second degré, MEEF pratique et ingénierie de la formation, informatique fondamentale et appliquée, informatique et ingénierie des systèmes complexes, mathématique physique, mathématiques données et apprentissage, sécurité défense.\n\nTu veux que je cherche les masters d'une de ces mentions dans une ville ou une région qui t'intéresse ?",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les suites officielles de la licence Mathématiques",
+     "n": 1,
+     "outil": "suites"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 25,
+     "erreur": null,
+     "texte": "25 mentions de master"
+    },
+    {
+     "type": "sources",
+     "sources": []
+    },
+    {
+     "type": "token",
+     "content": "Après une licence de maths, le ministère juge **25 mentions de master compatibles** (liste officielle 2026). C'est 25 mentions, pas 25 formations : chaque mention regroupe plusieurs masters.\n\n**Les mentions, avec le nombre de masters dans mes sources**\n- Informatique : 220\n- Mathématiques et applications : 95\n- Ingénierie des systèmes complexes : 31\n- Mathématiques appliquées, statistique : 25\n- Mathématiques : 16\n- Mathématiques et informatique appliquées aux sciences humaines et sociales (MIASHS) : 16\n- Actuariat : 9\n- Sciences cognitives : 9\n- Science de la durabilité : 7\n- Science des données : 7\n- Cybersécurité : 4\n- Statistique et économie du risque : 4\n- Didactique des sciences : 3\n- Histoire et philosophie des sciences : 3\n- Systèmes de calculs embarqués : 2\n- Sciences du numérique et sport : 1\n\n**Aussi compatibles, mais sans master de ces mentions dans mes sources**\n- Approches interdisciplinaires de la recherche et de l'enseignement (AIRE)\n- Enseignement et éducation – Professorat du second degré\n- Enseignement et éducation – Conseiller principal d'éducation\n- Informatique et ingénierie des systèmes complexes\n- Informatique fondamentale et appliquée\n- Mathématique physique\n- Mathématiques, données et apprentissage\n- MEEF, pratique et ingénierie de la formation\n- Sécurité défense\n\nDeux précisions : « compatible » veut dire que la licence de maths permet de candidater à ces masters, sans garantir l'admission ; et cette liste n'est pas un relevé de ce que font les diplômés. Source : MESR, arrêté du 29 juin 2026.\n\nTu veux que je cherche les masters d'une de ces mentions près de chez toi ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 7726.4,
+     "conversation_id": "rejeu-v2s-P3-d7f834b5",
+     "version": "v2s",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "suites",
+        "texte": "je cherche les suites officielles de la licence Mathématiques",
+        "trouve": 25,
+        "erreur": null,
+        "texte_fin": "25 mentions de master"
+       }
+      ],
+      "chiffres_verifies": 0,
+      "fiches": 0,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "f166bbb0-a521-4522-b2f5-56109c4d51df",
+     "cout_usd": 0.045097,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 0.88,
+       "entree": 8451,
+       "cache": null,
+       "sortie": 103,
+       "raisonnement": 88,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.632,
+       "silence_max_s": 0.632
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 6.17,
+       "entree": 9137,
+       "cache": null,
+       "sortie": 1394,
+       "raisonnement": 943,
+       "fin": "stop",
+       "premier_octet_s": 0.472,
+       "silence_max_s": 0.472
+      }
+     ],
+     "profil_champs": [],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "suites",
+        "arguments": {
+         "mention": "Mathématiques"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "nom": "V-SAN-13.0",
+   "question": "je suis en bac pro ASSP a Tourcoing, 13 de moyenne. je peux avoir un IFSI ? lequel prend le plus de bac pro ?",
+   "conversation": "2785e80f",
+   "statut": 200,
+   "latence_s": 46.02,
+   "cout_usd": 0.145329,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 5.71,
+     "entree": 8470,
+     "cache": null,
+     "sortie": 1042,
+     "raisonnement": 892,
+     "fin": "tool_calls",
+     "premier_octet_s": 1.266,
+     "silence_max_s": 1.266
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 7.12,
+     "entree": 10984,
+     "cache": null,
+     "sortie": 1271,
+     "raisonnement": 1163,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.544,
+     "silence_max_s": 0.544
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 3.9,
+     "entree": 15648,
+     "cache": null,
+     "sortie": 693,
+     "raisonnement": 589,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.951,
+     "silence_max_s": 0.951
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 27.34,
+     "entree": 17501,
+     "cache": null,
+     "sortie": 3266,
+     "raisonnement": 2468,
+     "fin": "stop",
+     "premier_octet_s": 1.134,
+     "silence_max_s": 1.134
+    }
+   ],
+   "fiches": [
+    "psup:23130",
+    "psup:23131",
+    "psup:23133",
+    "psup:23135",
+    "psup:23137",
+    "psup:23142",
+    "psup:23143",
+    "psup:23144",
+    "psup:23145",
+    "psup:23146",
+    "psup:23148",
+    "psup:23149",
+    "psup:23151",
+    "psup:23939"
+   ],
+   "fiches_recette": [
+    "psup:23130",
+    "psup:23131",
+    "psup:23133",
+    "psup:23137",
+    "psup:23142",
+    "psup:23143",
+    "psup:23144",
+    "psup:23145",
+    "psup:23146",
+    "psup:23148",
+    "psup:23149",
+    "psup:23151",
+    "psup:23939"
+   ],
+   "fiches_communes": [
+    "psup:23130",
+    "psup:23131",
+    "psup:23133",
+    "psup:23137",
+    "psup:23142",
+    "psup:23143",
+    "psup:23144",
+    "psup:23145",
+    "psup:23146",
+    "psup:23148",
+    "psup:23149",
+    "psup:23151",
+    "psup:23939"
+   ],
+   "reponse": "Oui, tu peux viser un IFSI : avec un bac pro, tu candidates exactement comme les autres bacs, et 13 de moyenne en ASSP est un bon dossier pour ça. Sur les 15 IFSI que j'ai trouvés à moins de 50 km de Tourcoing, celui qui admet le plus de bacs pro est l'IFSI du CH d'Armentières, avec 1 admis sur 5.\n\n**Ce qu'il faut pour candidater**\n- Être titulaire du bac (général, technologique ou professionnel : tous conviennent) et avoir 17 ans au moins au 31 décembre de l'année d'entrée en formation (Légifrance).\n- La candidature passe par Parcoursup : tu peux déposer ton dossier dès cette année, en terminale (Légifrance). Chaque IFSI a sa propre commission d'admission, qui définit ses critères et les publie (Légifrance) — ta moyenne situe ton dossier, elle ne fait pas le verdict seule.\n\n**Part des admis en bac pro, session 2025** (parmi tous les admis, pas seulement les nouveaux bacheliers)\n- IFSI CH d'Armentières : 20 %\n- IFSI Croix-Rouge Lens : 16 %\n- IFSI Campus des Métiers de la Santé Val de Lys Artois, Saint-Venant : 16 %\n- IFSI Croix-Rouge Tourcoing : 14 %\n- IFSI Croix-Rouge Dechy : 14 %\n- IFSI Centre Daumezon, Saint-André-lez-Lille : 13 %\n- IFSI Valentine Labbé, La Madeleine : 13 %\n- IFSI Croix-Rouge Béthune : 13 %\n- IFSI CH Valenciennes : 13 %\n- IFSI Institut catholique de Lille : 11 %\n- IFSI CH Roubaix : 9 %\n- IFSI Ambroise Paré, Mons-en-Barœul : 9 %\n- IFSI Santélys, Loos : 6 %\n- IFSI CHRU de Lille : aucun admis en bac pro en 2025\n\n(J'ai écarté la formation Santélys réservée aux personnes en situation de handicap, qui ne publie pas ces chiffres.)\n\n**Pour choisir où postuler**\n- Les écarts sont grands : d'1 admis sur 5 à Armentières à zéro au CHRU de Lille. Autant répartir tes vœux, en privilégiant ceux qui recrutent des profils comme le tien.\n- À Armentières, 48 % des candidats ont reçu une proposition en 2025 ; à Tourcoing, 50 % ; à Saint-Venant, 58 %.\n\nTu veux que je regarde le coût et l'alternance de ces IFSI, vu que certains sont privés ?\n\nSources :\n- Légifrance : « Arrêté du 20 février 2026 relatif au diplôme d'Etat d'infirmier - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000053568913 (relevé le 2026-09-27)\n- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)",
+   "reponse_recette": "Oui, tu peux candidater en IFSI : le diplôme d'État d'infirmier est ouvert à tout titulaire du baccalauréat, quelle que soit la série, à condition d'avoir 17 ans au 31 décembre de l'année d'entrée en formation (Légifrance). Les lycéens en bac pro candidatent comme les autres via Parcoursup (Service-public.fr). Ton 13 de moyenne aide à situer ton dossier, mais l'admission regarde l'ensemble : bulletins, appréciations, projet motivé.\n\n**Les IFSI qui prennent le plus de bacs pro autour de toi**\nPart des admis titulaires d'un bac pro, session 2025 :\n\n- IFSI CH d'Armentières : 20 % des admis (à 20 km)\n- IFSI Croix-Rouge Lens : 16 % (à 39 km)\n- IFSI Campus des Métiers de la Santé Val de Lys Artois, Saint-Venant : 16 % (à 45 km)\n- IFSI Croix-Rouge Tourcoing : 14 % (dans ta ville, 113 places)\n- IFSI Croix-Rouge Dechy : 14 % (à 43 km)\n\nÀ l'inverse, l'IFSI du CHRU de Lille n'a admis aucun bac pro en 2025, et Santélys à Loos seulement 6 %. Les autres IFSI proches (Roubaix, La Madeleine, Mons-en-Barœul, Daumezon, Béthune, Valenciennes, Institut catholique de Lille) sont entre 9 et 13 %.\n\n**À garder en tête**\n- Le taux d'accès (part des candidats qui ont reçu une proposition, session 2025) tourne autour de 35 à 58 % sur ces IFSI : par exemple 1 candidat sur 2 à Tourcoing, près de 3 sur 5 à Saint-Venant. Ce n'est pas ta chance personnelle, ça dépend de ton dossier.\n- Ton bac pro ASSP est un vrai atout dans ton projet motivé : stages et compétences en soins parlent aux commissions.\n\nTu veux que je regarde aussi les formations d'aide-soignant ou d'auxiliaire de puériculture près de Tourcoing, comme piste complémentaire ?\n\nSources :\n- Légifrance : « Arrêté du 20 février 2026 relatif au diplôme d'Etat d'infirmier - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000053568913 (relevé le 2026-09-27)\n- Service-public.fr : « Parcoursup | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F23476 (relevé le 2026-09-27)\n- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je note ce que tu m'as dit",
+     "n": 1,
+     "outil": "mettre_a_jour_profil"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": null,
+     "erreur": null,
+     "texte": ""
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les formations IFSI",
+     "n": 2,
+     "outil": "chercher_formations"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 15,
+     "erreur": null,
+     "texte": "15 formations trouvées"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche dans les procédures officielles : les études de santé",
+     "n": 3,
+     "outil": "chercher_connaissance"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 3,
+     "erreur": null,
+     "texte": "3 extraits trouvés dans les pages officielles"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les formations IFSI",
+     "n": 4,
+     "outil": "chercher_formations"
+    },
+    {
+     "type": "etape_fin",
+     "n": 4,
+     "trouve": 11,
+     "erreur": null,
+     "texte": "11 formations trouvées"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 5 fiches",
+     "n": 5,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 5,
+     "trouve": 5,
+     "erreur": null,
+     "texte": "5 fiches lues"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis encore 5 fiches",
+     "n": 6,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 6,
+     "trouve": 5,
+     "erreur": null,
+     "texte": "5 fiches lues"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis encore 5 fiches",
+     "n": 7,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 7,
+     "trouve": 5,
+     "erreur": null,
+     "texte": "5 fiches lues"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:23137",
+       "nom": "D.E Infirmier",
+       "etablissement": "IFSI du Centre Daumezon Saint André Lez Lille",
+       "ville": "Saint-André-lez-Lille",
+       "sources_ids": [
+        "page_publique_parcoursup"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:23133",
+       "nom": "D.E Infirmier",
+       "etablissement": "IFSI CH d'Armentières",
+       "ville": "Armentières",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:23149",
+       "nom": "D.E Infirmier",
+       "etablissement": "IFSI Croix Rouge Française Lens",
+       "ville": "Lens",
+       "sources_ids": [
+        "page_publique_parcoursup"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:23151",
+       "nom": "D.E Infirmier",
+       "etablissement": "IFSI Campus des Métiers de la Santé - Val de Lys Artois",
+       "ville": "Saint-Venant",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:23131",
+       "nom": "D.E Infirmier",
+       "etablissement": "IFSI Croix Rouge Française Tourcoing",
+       "ville": "Tourcoing",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2024",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:23145",
+       "nom": "D.E Infirmier",
+       "etablissement": "IFSI La Croix-Rouge Française Dechy",
+       "ville": "Dechy",
+       "sources_ids": [
+        "page_publique_parcoursup"
+       ]
+      },
+      {
+       "source": "parcoursup_2023",
+       "id": "psup:23939",
+       "nom": "D.E Infirmier",
+       "etablissement": "IFSI Institut Gernez Rieux CHru de Lille",
+       "ville": "Lille",
+       "sources_ids": [
+        "parcoursup_2023",
+        "parcoursup_2025",
+        "parcoursup_2024"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:23130",
+       "nom": "D.E Infirmier",
+       "etablissement": "IFSI Valentine Labbé",
+       "ville": "La Madeleine",
+       "sources_ids": [
+        "page_publique_parcoursup"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:23148",
+       "nom": "D.E Infirmier",
+       "etablissement": "IFSI Croix Rouge Française Bethune",
+       "ville": "Béthune",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2024"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:23144",
+       "nom": "D.E Infirmier",
+       "etablissement": "IFSI CH Valenciennes",
+       "ville": "Valenciennes",
+       "sources_ids": [
+        "page_publique_parcoursup"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "ens:143db539",
+       "nom": "ens:143db539",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:23142",
+       "nom": "D.E Infirmier",
+       "etablissement": "IFSI de l’institut catholique de Lille",
+       "ville": "Lille",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2023"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:23146",
+       "nom": "D.E Infirmier",
+       "etablissement": "IFSI CH Roubaix",
+       "ville": "Roubaix",
+       "sources_ids": [
+        "page_publique_parcoursup"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:23135",
+       "nom": "D.E Infirmier",
+       "etablissement": "IFSI Ambroise Paré",
+       "ville": "Mons-en-Barœul",
+       "sources_ids": [
+        "page_publique_parcoursup"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:23143",
+       "nom": "D.E Infirmier",
+       "etablissement": "IFSI Santélys Formation",
+       "ville": "Loos",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2024"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "ens:0041a777",
+       "nom": "ens:0041a777",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "procedure",
+       "id": "legi-arrete-de-infirmier-2026-consolide",
+       "nom": "Légifrance",
+       "titre": "Arrêté du 20 février 2026 relatif au diplôme d'Etat d'infirmier - Légifrance",
+       "provenance": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000053568913"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026), licence ODbL",
+       "provenance": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip"
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "tableau",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:23133",
+         "espace": "psup",
+         "nom": "D.E Infirmier",
+         "specialite": null,
+         "etablissement": "IFSI CH d'Armentières",
+         "commune": "Armentières",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23133&typeBac=0&originePc=0",
+         "type": "ifsi",
+         "type_libelle": "IFSI (institut de formation en soins infirmiers), diplôme d'État d'infirmier",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité du cycle",
+           "session": null,
+           "valeur": 0,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "0 euros en 2025",
+           "unite": null,
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 48,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 90,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23133&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 4254,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23133&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 49,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23133&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 31,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23133&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 20,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23133&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:23149",
+         "espace": "psup",
+         "nom": "D.E Infirmier",
+         "specialite": null,
+         "etablissement": "IFSI Croix Rouge Française Lens",
+         "commune": "Lens",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23149&typeBac=0&originePc=0",
+         "type": "ifsi",
+         "type_libelle": "IFSI (institut de formation en soins infirmiers), diplôme d'État d'infirmier",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité du cycle",
+           "session": null,
+           "valeur": 2910,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "2910 euros en 2026 (1070 euros pour la 1re année et 920 euros par an pour les deux années suivantes, pour les publics éligibles à participation financière de la région Hauts-de-France)",
+           "unite": null,
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 46,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 109,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23149&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 4011,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23149&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 41,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23149&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 43,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23149&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 16,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23149&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:23151",
+         "espace": "psup",
+         "nom": "D.E Infirmier",
+         "specialite": null,
+         "etablissement": "IFSI Campus des Métiers de la Santé - Val de Lys Artois",
+         "commune": "Saint-Venant",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23151&typeBac=0&originePc=0",
+         "type": "ifsi",
+         "type_libelle": "IFSI (institut de formation en soins infirmiers), diplôme d'État d'infirmier",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité du cycle",
+           "session": null,
+           "valeur": 0,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "0 euros en 2025 (prise en charge par le conseil régional)",
+           "unite": null,
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 58,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 105,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23151&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 2856,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23151&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 59,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23151&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 25,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23151&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 16,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23151&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:23131",
+         "espace": "psup",
+         "nom": "D.E Infirmier",
+         "specialite": null,
+         "etablissement": "IFSI Croix Rouge Française Tourcoing",
+         "commune": "Tourcoing",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23131&typeBac=0&originePc=0",
+         "type": "ifsi",
+         "type_libelle": "IFSI (institut de formation en soins infirmiers), diplôme d'État d'infirmier",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité du cycle",
+           "session": null,
+           "valeur": 3085,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "3085 euros en 2026 (1070 euros la 1re année et 920 euros en 2e et 3e années)",
+           "unite": null,
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 50,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 113,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23131&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 4759,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23131&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 50,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23131&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 34,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23131&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 14,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23131&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:23145",
+         "espace": "psup",
+         "nom": "D.E Infirmier",
+         "specialite": null,
+         "etablissement": "IFSI La Croix-Rouge Française Dechy",
+         "commune": "Dechy",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23145&typeBac=0&originePc=0",
+         "type": "ifsi",
+         "type_libelle": "IFSI (institut de formation en soins infirmiers), diplôme d'État d'infirmier",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité du cycle",
+           "session": null,
+           "valeur": 3085,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "3085 euros en 2026 (1 070 euros la 1ère année et 920 euros par an pour les deux années suivantes)",
+           "unite": null,
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 46,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 113,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23145&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 3744,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23145&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 60,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23145&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 25,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23145&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 14,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23145&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:23137",
+         "espace": "psup",
+         "nom": "D.E Infirmier",
+         "specialite": null,
+         "etablissement": "IFSI du Centre Daumezon Saint André Lez Lille",
+         "commune": "Saint-André-lez-Lille",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23137&typeBac=0&originePc=0",
+         "type": "ifsi",
+         "type_libelle": "IFSI (institut de formation en soins infirmiers), diplôme d'État d'infirmier",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité du cycle",
+           "session": null,
+           "valeur": 0,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "0 euros en 2025",
+           "unite": null,
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 47,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 100,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23137&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 5456,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23137&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 65,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23137&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 20,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23137&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 13,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23137&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:23130",
+         "espace": "psup",
+         "nom": "D.E Infirmier",
+         "specialite": null,
+         "etablissement": "IFSI Valentine Labbé",
+         "commune": "La Madeleine",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23130&typeBac=0&originePc=0",
+         "type": "ifsi",
+         "type_libelle": "IFSI (institut de formation en soins infirmiers), diplôme d'État d'infirmier",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité du cycle",
+           "session": null,
+           "valeur": 0,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "0 euros en 2025",
+           "unite": null,
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 35,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 93,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23130&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 6181,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23130&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 63,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23130&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 24,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23130&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 13,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23130&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:23148",
+         "espace": "psup",
+         "nom": "D.E Infirmier",
+         "specialite": null,
+         "etablissement": "IFSI Croix Rouge Française Bethune",
+         "commune": "Béthune",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23148&typeBac=0&originePc=0",
+         "type": "ifsi",
+         "type_libelle": "IFSI (institut de formation en soins infirmiers), diplôme d'État d'infirmier",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité du cycle",
+           "session": null,
+           "valeur": 3085,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "3085 euros en 2026 (1 070 euros la 1re année et 920 euros par an pour les deux années suivantes)",
+           "unite": null,
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 56,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 115,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23148&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 3553,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23148&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 54,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23148&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 33,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23148&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 13,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23148&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:23144",
+         "espace": "psup",
+         "nom": "D.E Infirmier",
+         "specialite": null,
+         "etablissement": "IFSI CH Valenciennes",
+         "commune": "Valenciennes",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23144&typeBac=0&originePc=0",
+         "type": "ifsi",
+         "type_libelle": "IFSI (institut de formation en soins infirmiers), diplôme d'État d'infirmier",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité du cycle",
+           "session": null,
+           "valeur": 0,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "0 euros en 2024",
+           "unite": null,
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 38,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 171,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23144&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 5201,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23144&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 59,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23144&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 26,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23144&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 13,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23144&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:23142",
+         "espace": "psup",
+         "nom": "D.E Infirmier",
+         "specialite": null,
+         "etablissement": "IFSI de l’institut catholique de Lille",
+         "commune": "Lille",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23142&typeBac=0&originePc=0",
+         "type": "ifsi",
+         "type_libelle": "IFSI (institut de formation en soins infirmiers), diplôme d'État d'infirmier",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 54,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 140,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23142&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 5143,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23142&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 65,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23142&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 23,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23142&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 11,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23142&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:23146",
+         "espace": "psup",
+         "nom": "D.E Infirmier",
+         "specialite": null,
+         "etablissement": "IFSI CH Roubaix",
+         "commune": "Roubaix",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23146&typeBac=0&originePc=0",
+         "type": "ifsi",
+         "type_libelle": "IFSI (institut de formation en soins infirmiers), diplôme d'État d'infirmier",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité du cycle",
+           "session": null,
+           "valeur": 0,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "0 euros en 2026",
+           "unite": null,
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 35,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 118,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23146&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 5895,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23146&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 62,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23146&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 29,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23146&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 9,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23146&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:23135",
+         "espace": "psup",
+         "nom": "D.E Infirmier",
+         "specialite": null,
+         "etablissement": "IFSI Ambroise Paré",
+         "commune": "Mons-en-Barœul",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23135&typeBac=0&originePc=0",
+         "type": "ifsi",
+         "type_libelle": "IFSI (institut de formation en soins infirmiers), diplôme d'État d'infirmier",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité du cycle",
+           "session": null,
+           "valeur": 0,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "0 euros en 2025",
+           "unite": null,
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 53,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 81,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23135&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 5031,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23135&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 55,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23135&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 35,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23135&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 9,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23135&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:23143",
+         "espace": "psup",
+         "nom": "D.E Infirmier",
+         "specialite": null,
+         "etablissement": "IFSI Santélys Formation",
+         "commune": "Loos",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23143&typeBac=0&originePc=0",
+         "type": "ifsi",
+         "type_libelle": "IFSI (institut de formation en soins infirmiers), diplôme d'État d'infirmier",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité du cycle",
+           "session": null,
+           "valeur": 0,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "0 euros en 2025",
+           "unite": null,
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 55,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 91,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23143&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 4832,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23143&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 79,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23143&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 15,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23143&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 6,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23143&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:23939",
+         "espace": "psup",
+         "nom": "D.E Infirmier",
+         "specialite": null,
+         "etablissement": "IFSI Institut Gernez Rieux CHru de Lille",
+         "commune": "Lille",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23939&typeBac=0&originePc=0",
+         "type": "ifsi",
+         "type_libelle": "IFSI (institut de formation en soins infirmiers), diplôme d'État d'infirmier",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité du cycle",
+           "session": null,
+           "valeur": 0,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "0 euros en 2025",
+           "unite": null,
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 11,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 115,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23939&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 7438,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23939&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 73,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23939&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 25,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23939&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23939&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Oui, tu peux viser un IFSI : avec un bac pro, tu candidates exactement comme les autres bacs, et 13 de moyenne en ASSP est un bon dossier pour ça. Sur les 15 IFSI que j'ai trouvés à moins de 50 km de Tourcoing, celui qui admet le plus de bacs pro est l'IFSI du CH d'Armentières, avec 1 admis sur 5.\n\n**Ce qu'il faut pour candidater**\n- Être titulaire du bac (général, technologique ou professionnel : tous conviennent) et avoir 17 ans au moins au 31 décembre de l'année d'entrée en formation (Légifrance).\n- La candidature passe par Parcoursup : tu peux déposer ton dossier dès cette année, en terminale (Légifrance). Chaque IFSI a sa propre commission d'admission, qui définit ses critères et les publie (Légifrance) — ta moyenne situe ton dossier, elle ne fait pas le verdict seule.\n\n**Part des admis en bac pro, session 2025** (parmi tous les admis, pas seulement les nouveaux bacheliers)\n- IFSI CH d'Armentières : 20 %\n- IFSI Croix-Rouge Lens : 16 %\n- IFSI Campus des Métiers de la Santé Val de Lys Artois, Saint-Venant : 16 %\n- IFSI Croix-Rouge Tourcoing : 14 %\n- IFSI Croix-Rouge Dechy : 14 %\n- IFSI Centre Daumezon, Saint-André-lez-Lille : 13 %\n- IFSI Valentine Labbé, La Madeleine : 13 %\n- IFSI Croix-Rouge Béthune : 13 %\n- IFSI CH Valenciennes : 13 %\n- IFSI Institut catholique de Lille : 11 %\n- IFSI CH Roubaix : 9 %\n- IFSI Ambroise Paré, Mons-en-Barœul : 9 %\n- IFSI Santélys, Loos : 6 %\n- IFSI CHRU de Lille : aucun admis en bac pro en 2025\n\n(J'ai écarté la formation Santélys réservée aux personnes en situation de handicap, qui ne publie pas ces chiffres.)\n\n**Pour choisir où postuler**\n- Les écarts sont grands : d'1 admis sur 5 à Armentières à zéro au CHRU de Lille. Autant répartir tes vœux, en privilégiant ceux qui recrutent des profils comme le tien.\n- À Armentières, 48 % des candidats ont reçu une proposition en 2025 ; à Tourcoing, 50 % ; à Saint-Venant, 58 %.\n\nTu veux que je regarde le coût et l'alternance de ces IFSI, vu que certains sont privés ?\n\nSources :\n- Légifrance : « Arrêté du 20 février 2026 relatif au diplôme d'Etat d'infirmier - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000053568913 (relevé le 2026-09-27)\n- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 46020.3,
+     "conversation_id": "rejeu-v2s-V-SAN-13_0-cb95d6a9",
+     "version": "v2s",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "mettre_a_jour_profil",
+        "texte": "je note ce que tu m'as dit",
+        "trouve": null,
+        "erreur": null,
+        "texte_fin": ""
+       },
+       {
+        "n": 2,
+        "outil": "chercher_formations",
+        "texte": "je cherche les formations IFSI",
+        "trouve": 15,
+        "erreur": null,
+        "texte_fin": "15 formations trouvées"
+       },
+       {
+        "n": 3,
+        "outil": "chercher_connaissance",
+        "texte": "je cherche dans les procédures officielles : les études de santé",
+        "trouve": 3,
+        "erreur": null,
+        "texte_fin": "3 extraits trouvés dans les pages officielles"
+       },
+       {
+        "n": 4,
+        "outil": "chercher_formations",
+        "texte": "je cherche les formations IFSI",
+        "trouve": 11,
+        "erreur": null,
+        "texte_fin": "11 formations trouvées"
+       },
+       {
+        "n": 5,
+        "outil": "lire_fiche",
+        "texte": "je lis 5 fiches",
+        "trouve": 5,
+        "erreur": null,
+        "texte_fin": "5 fiches lues"
+       },
+       {
+        "n": 6,
+        "outil": "lire_fiche",
+        "texte": "je lis encore 5 fiches",
+        "trouve": 5,
+        "erreur": null,
+        "texte_fin": "5 fiches lues"
+       },
+       {
+        "n": 7,
+        "outil": "lire_fiche",
+        "texte": "je lis encore 5 fiches",
+        "trouve": 5,
+        "erreur": null,
+        "texte_fin": "5 fiches lues"
+       }
+      ],
+      "chiffres_verifies": 18,
+      "fiches": 16,
+      "pages_procedure": 1,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "psup:23133",
+        "etablissement": "IFSI CH d'Armentières",
+        "formation": "D.E Infirmier",
+        "commune": "Armentières",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:23149",
+        "etablissement": "IFSI Croix Rouge Française Lens",
+        "formation": "D.E Infirmier",
+        "commune": "Lens",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:23151",
+        "etablissement": "IFSI Campus des Métiers de la Santé - Val de Lys Artois",
+        "formation": "D.E Infirmier",
+        "commune": "Saint-Venant",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:23131",
+        "etablissement": "IFSI Croix Rouge Française Tourcoing",
+        "formation": "D.E Infirmier",
+        "commune": "Tourcoing",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:23145",
+        "etablissement": "IFSI La Croix-Rouge Française Dechy",
+        "formation": "D.E Infirmier",
+        "commune": "Dechy",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:23137",
+        "etablissement": "IFSI du Centre Daumezon Saint André Lez Lille",
+        "formation": "D.E Infirmier",
+        "commune": "Saint-André-lez-Lille",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:23130",
+        "etablissement": "IFSI Valentine Labbé",
+        "formation": "D.E Infirmier",
+        "commune": "La Madeleine",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:23148",
+        "etablissement": "IFSI Croix Rouge Française Bethune",
+        "formation": "D.E Infirmier",
+        "commune": "Béthune",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:23144",
+        "etablissement": "IFSI CH Valenciennes",
+        "formation": "D.E Infirmier",
+        "commune": "Valenciennes",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:23142",
+        "etablissement": "IFSI de l’institut catholique de Lille",
+        "formation": "D.E Infirmier",
+        "commune": "Lille",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:23146",
+        "etablissement": "IFSI CH Roubaix",
+        "formation": "D.E Infirmier",
+        "commune": "Roubaix",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:23135",
+        "etablissement": "IFSI Ambroise Paré",
+        "formation": "D.E Infirmier",
+        "commune": "Mons-en-Barœul",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:23143",
+        "etablissement": "IFSI Santélys Formation",
+        "formation": "D.E Infirmier",
+        "commune": "Loos",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:23939",
+        "etablissement": "IFSI Institut Gernez Rieux CHru de Lille",
+        "formation": "D.E Infirmier",
+        "commune": "Lille",
+        "session": "Parcoursup 2025"
+       }
+      ],
+      "pages": [
+       {
+        "provenance": "Légifrance",
+        "titre": "Arrêté du 20 février 2026 relatif au diplôme d'Etat d'infirmier - Légifrance",
+        "lien": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000053568913"
+       }
+      ],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "cb46d38e-577c-4e52-84e6-2a0ac5ae0a5d",
+     "cout_usd": 0.145329,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 5.71,
+       "entree": 8470,
+       "cache": null,
+       "sortie": 1042,
+       "raisonnement": 892,
+       "fin": "tool_calls",
+       "premier_octet_s": 1.266,
+       "silence_max_s": 1.266
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 7.12,
+       "entree": 10984,
+       "cache": null,
+       "sortie": 1271,
+       "raisonnement": 1163,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.544,
+       "silence_max_s": 0.544
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 3.9,
+       "entree": 15648,
+       "cache": null,
+       "sortie": 693,
+       "raisonnement": 589,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.951,
+       "silence_max_s": 0.951
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 27.34,
+       "entree": 17501,
+       "cache": null,
+       "sortie": 3266,
+       "raisonnement": 2468,
+       "fin": "stop",
+       "premier_octet_s": 1.134,
+       "silence_max_s": 1.134
+      }
+     ],
+     "profil_champs": [
+      "code_insee",
+      "commune",
+      "formations_citees",
+      "moyenne",
+      "niveau_actuel",
+      "specialite_bac_pro",
+      "statut",
+      "voie_bac"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "mettre_a_jour_profil",
+        "arguments": {
+         "commune": "Tourcoing",
+         "moyenne": 13,
+         "niveau_actuel": "terminale",
+         "specialite_bac_pro": "ASSP",
+         "statut": "lyceen",
+         "voie_bac": "professionnelle"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_formations",
+        "arguments": {
+         "limite": 50,
+         "pres_de": "{\"commune\": \"Tourcoing\", \"rayon_km\": 50}",
+         "types": [
+          "ifsi"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_connaissance",
+        "arguments": {
+         "question": "conditions d'admission IFSI diplôme d'État infirmier bac pro Parcoursup",
+         "theme": "T4"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_formations",
+        "arguments": {
+         "limite": 50,
+         "part_bac_pro_min": 15,
+         "pres_de": "{\"commune\": \"Tourcoing\", \"rayon_km\": 50}",
+         "types": [
+          "ifsi"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "ids": [
+          "psup:23131",
+          "psup:23146",
+          "psup:23135",
+          "psup:23137",
+          "psup:23130"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "ids": [
+          "psup:23142",
+          "psup:23143",
+          "psup:23133",
+          "psup:23149",
+          "psup:23148"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "ids": [
+          "psup:23151",
+          "psup:23144",
+          "psup:23145",
+          "psup:23939",
+          "psup:32704"
+         ]
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [
+       "infirmier/ère"
+      ],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  }
+ ],
+ "total_usd": 0.48184,
+ "health_apres": {
+  "ok": true,
+  "version": "v2s",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v8",
+  "prompt_fichier_sha": "6cc3df7891b4",
+  "src_v2_sha": "6bc4f7b1fc4a",
+  "base_sha_fichier": "a54f69f9a042",
+  "corpus_sha": "a553acf4db99",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "2384ae0c4182",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 5,
+  "instances_attendues": 1,
+  "cerveau": {
+   "actif": "scaleway",
+   "modele": "glm-5.3",
+   "serveur": "https://api.scaleway.ai",
+   "secours": {
+    "fournisseur": "mistral",
+    "modele": "zai-glm-5-3",
+    "serveur": "https://api.eu.mistral.ai"
+   },
+   "silence_s": 15.0,
+   "demande": "scaleway",
+   "anomalie": null,
+   "sabotage": null
+  }
+ },
+ "verdict": "ORANGE",
+ "fin": "2026-10-29T16:20:33Z"
+}

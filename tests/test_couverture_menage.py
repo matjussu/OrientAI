@@ -140,9 +140,11 @@ def test_c3_types_lus_dans_la_base(base_type_neuf):
     try:
         with pytest.raises(bc.FiltreInvalide, match="bachelor"):
             bc.chercher_formations(b, types=["bachelor"])
+        # dcg : type calculé du lot 1 éco-gestion ; Base P2 (7bcdbbe0b031, 29/10, B246) : + les 10 types du lot L4 (B221), lus dans TYPES_L4.
+        from src.collect.base_etape_c import TYPES_L4
         assert set(bc.types_admis(b)) == {"pass", "las", "licence", "but", "bts", "cpge", "cupge", "ifsi",
                                           "diplome_sante", "ecole_ingenieur", "titre_pro", "master", "autre", "cs",
-                                          "dcg"}      # dcg : type calculé du lot 1 éco-gestion
+                                          "dcg"} | set(TYPES_L4)
     finally:
         b.fermer()
 
@@ -190,7 +192,7 @@ def _valeurs_type(x) -> dict[str, int]:
 
 def test_c5_lister_valeurs_type_v2i(v2i):
     v = _valeurs_type(v2i)
-    assert set(v) == set(get_args(o.TypeFormationCs)) and v["cs"] == 82
+    assert set(v) == set(get_args(o.TypeFormationCs)) and v["cs"] == 568      # Base P2 (7bcdbbe0b031, 29/10, B246) : CS du lot L4 en plus
 
 
 def test_c5_lister_valeurs_type_v2h(v2h):
@@ -204,12 +206,16 @@ def test_c5_levier_types_figes(v2i, levier):
     # 259, DCG 200, prépas éco 6, Dauphine 5) et + 1 236 masters comptés (1 237 en base : lister_valeurs joint `lieu`, et
     # mm:1502754D1GNV, double diplôme avec Roma III, n'a aucun lieu lisible, compte `masters_sans_lieu` = 1).
     # Base L3 (train P1, mesuré le 27/10) : 8 154 masters comptés, autant que les masters qui ont un lieu (SQL, sur 8 167).
-    assert v["autre"] == 599 and v["master"] == 8154
+    # Base P2 (7bcdbbe0b031, 29/10, B246) : 1 527 « autre » (types du lot L4 rendus à part sous le levier), autant qu'en SQL les « autre » qui ont un
+    # lieu ; 8 154 masters, inchangés.
+    assert v["autre"] == 1527 and v["master"] == 8154
 
 
 # ── C6 (T2) : chaque fiche d'un diplôme relié est atteignable par un type filtrable ───────
 def _hors_filtre(calcules: dict[str, str]) -> set[str]:
-    filtrables = set(get_args(o.TypeFormationEco))      # la version servie, v2n (lot 1 éco-gestion : type « dcg »)
+    # La version recettée, v2s (types du lot L4) ; v2n jusqu'à P1. Base P2 (7bcdbbe0b031, 29/10, B246) : avec les types de la v2n, 940 fiches reliées
+    # du lot L4 (EFTS 450, DN MADE 330, DEUST 100, DNA 57, DEJEPS 3) seraient hors d'atteinte ; avec ceux de la v2s, 0.
+    filtrables = set(get_args(o.TypeFormationL4))
     stockes = {x for t in filtrables if t not in calcules for x in bc.DEPLIAGE_TYPES.get(t, (t,))}
     conds = [f"f.type IN ({','.join('?' * len(stockes))})", "f.espace = 'mm'"] + \
         [c for t, c in calcules.items() if t in filtrables]
@@ -225,7 +231,7 @@ def test_c6_fiches_reliees_atteignables():
 
 
 def test_c6_temoin_sans_type_calcule():
-    assert len(_hors_filtre({}) - EXCEPTIONS_TYPE_RELIE) == 282     # 82 CS + 200 DCG (lot 1 éco-gestion)
+    assert len(_hors_filtre({}) - EXCEPTIONS_TYPE_RELIE) == 768     # Base P2 (7bcdbbe0b031, 29/10, B246) : 568 CS + 200 DCG (282 sur L3 : 82 + 200)
 
 
 # ── C9 (T3) : refus générique de metiers avec les diplômes proches ────────────────────────
@@ -268,8 +274,10 @@ def test_c9_rien_de_proche_dit_ce_qui_est_relie(v2i):
     # « Sociologie » a des diplômes proches depuis le lot 1 éco-gestion (doubles licences) ; mesure du 22/10.
     # Base L3 (train P1, mesuré le 27/10) : « Psychologie » a des diplômes proches (masters de psychologie du lot L2) ;
     # sans proche parmi 11 mentions essayées : Théologie, Astrophysique, Criminologie, Zoologie...
+    # Train P2 (B225, texte validé en 13739) : plus de liste de ce qui est relié, le texte interne sans « relié ».
+    from src.v2 import metiers as mt
     t = _refus(v2i, "Astrophysique")
-    assert "diplômes proches" not in t and "sont reliés, après relecture : des licences" in t
+    assert "diplômes proches" not in t and mt.PAS_DE_METIERS in t
 
 
 def test_c9_levier_refus_generique(v2i, levier):

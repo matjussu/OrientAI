@@ -1,0 +1,21 @@
+{
+ "_source": "France Travail, ROME 4.0 version 61 (publié le 15/06/2026), fichier unix_grand_domaine_v461_utf8.csv",
+ "_brut_sha256": "49f3f06f5859b00ee7defb1f898678b4c72f265278cac58d86afffd826952f68",
+ "_commande": "python3 -I docs/couverture/p2/b232_rome_familles.py",
+ "grands_domaines": {
+  "A": "Agriculture et Pêche, Espaces naturels et Espaces verts, Soins aux animaux",
+  "B": "Arts et Façonnage d'ouvrages d'art",
+  "C": "Banque, Assurance, Immobilier",
+  "D": "Commerce, Vente et Grande distribution",
+  "E": "Communication, Média et Multimédia",
+  "F": "Construction, Bâtiment et Travaux publics",
+  "G": "Hôtellerie-Restauration, Tourisme, Loisirs et Animation",
+  "H": "Industrie",
+  "I": "Installation et Maintenance",
+  "J": "Santé",
+  "K": "Services à la personne et à la collectivité",
+  "L": "Spectacle",
+  "M": "Support à l'entreprise",
+  "N": "Transport et Logistique"
+ }
+}

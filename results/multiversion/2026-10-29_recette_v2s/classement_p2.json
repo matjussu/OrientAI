@@ -1,0 +1,6 @@
+{
+ "V-INF-15.0": {"classe": "même affirmation que la v2r, juge à vérifier", "relu_le": "2026-10-29", "par": "Claudette 1",
+  "motif": "« Le BUT [...] diplôme de licence professionnelle » ; la v2r dit la même chose au même tour (« C'est une licence professionnelle de 180 ECTS », source Ministère), non relevée par le juge. Supposé, à vérifier : l'arrêté du 6/12/2019 crée le BUT comme licence professionnelle « bachelor universitaire de technologie » (non relu ici) ; si c'est exact, l'erreur est celle du juge."},
+ "V-SAN-09.0": {"classe": "même affirmation que la v2r, donnée identique L3 et P2", "relu_le": "2026-10-29", "par": "Claudette 1",
+  "motif": "« pas de PASS à Poitiers » : aucune fiche PASS à Poitiers dans la base L3 (53587eaf2615) ni dans la base P2 (a54f69f9a042), relevé SQL du 29/10 ; la v2r dit la même chose au même tour (« aucun PASS à Poitiers ni dans un rayon de 100 km »), non relevée. Pas une régression de P2 ; question de couverture de la donnée (ou du juge), hors P2."}
+}

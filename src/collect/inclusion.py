@@ -13,7 +13,9 @@ Une ligne par critère, `effet` = inclure ou exclure :
   - `regle` : la règle de la table A qui a classé la fiche vaut `valeur`, et son domaine vaut `domaine` ;
   - `regle_filiere_prefixe` (exclure) : `regle|préfixe` de la filière détaillée ;
   - `fili` : la filière très agrégée Parcoursup (BTS...) vaut `valeur` ; `domaine` = « mention » (lot L3 : licences et
-    BUT) : clé d'affichage du secteur SISE de la mention (InserSup ; alias relu pour une licence) ; `domaine` = « nsf » : le domaine de la fiche est
+    BUT) : clé d'affichage du secteur SISE de la mention (InserSup ; alias relu pour une licence) ; `domaine` =
+    « specifique » (lot L4) : clé d'affichage du poste de la ligne de `specifiques_nsf.csv` (src/collect/specifiques.py) ;
+    `domaine` = « nsf » : le domaine de la fiche est
     la clé d'affichage de son groupe NSF (`nsf_bts.GroupesBTS`), et une fiche sans groupe ni clé reste dehors, comptée
     (lot L1, ordre 2026-10-27-1200). Les lignes `domaine` et `regle` passent avant (le domaine posé par la table A gagne) ;
   - `tout` : toute fiche, sous son domaine du corpus (construction à blanc seulement, jamais dans la table servie) ;
@@ -163,7 +165,7 @@ class Inclusion:
         for l in self.lignes:
             if l["effet"] != "inclure" or l["fil_licence_master"] != "oui":
                 continue
-            if l["affichage"] in ("nsf", "mention"):
+            if l["affichage"] in ("nsf", "mention", "specifique"):
                 continue                                  # clé par fiche ; les clés SISE viennent de la ligne « sise »
             if l["affichage"] == "sise":
                 with (TABLE.parent / "affiche_comme.csv").open(encoding="utf-8") as fh:

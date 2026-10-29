@@ -48,9 +48,12 @@ def generee(copie, tmp_path_factory):
 def test_lecture_seule_et_sorties(generee, copie):
     sortie, d, sha_avant = generee
     assert gv.sha256_fichier(copie) == sha_avant == d["base"]["sha"]
-    for nom in ("visite.html", "visite-valeurs.json"):
+    # B275 (décision de Jarvis, 29/10) : le plafond de 16 Mo n'avait pas de mesure écrite ; il reste pour la page. Celui des
+    # valeurs est relevé sur la mesure de la base P2 (7bcdbbe0b031, 29/10) : visite.html 6 034 554 octets,
+    # visite-valeurs.json 35 572 132 (31,8 Mo sur la base L3). Page hors git, non servie ; découpe de la sortie en P3.
+    for nom, plafond in (("visite.html", 16_000_000), ("visite-valeurs.json", 40_000_000)):
         taille = (sortie / nom).stat().st_size
-        assert 0 < taille < 16_000_000, (nom, taille)
+        assert 0 < taille < plafond, (nom, taille)
     assert donnees_en_ligne(sortie)["base"]["sha"] == sha_avant
 
 

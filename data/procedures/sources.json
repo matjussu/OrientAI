@@ -1250,9 +1250,9 @@
   "date_mise_a_jour": "2026-10-28",
   "date_releve": "2026-10-13T12:00Z",
   "releve_par": "Claudette",
-  "licence": "document Clairière, relu par Matteo (Matteo 12275 (routeur 3), 12283 (texte relu), 12324 (salaires 2022), 13687 (train P1 : domaines, compte, Scaleway))",
+  "licence": "document Clairière, relu par Matteo (Matteo 12275 (routeur 3), 12283 (texte relu), 12324 (salaires 2022), 13687 (train P1 : domaines, compte, Scaleway), compte au train P2 (accord de Jarvis du 28/10, B261))",
   "copie": "data/procedures/copies/clairiere-fonctionnement.txt",
-  "sha256_copie": "b32c51359892a4e9081232cb7b67434102074dc21e8141b664165df21d43727e"
+  "sha256_copie": "be327ee0ec203b9d620fb0e31506731142203c1d7e0c0c9212c8da1a90af0743"
  },
  {
   "source_id": "clairiere-reperes",
@@ -1266,5 +1266,44 @@
   "licence": "document Clairière, relu par Matteo (Matteo 12275 (renvois), textes validés en 12324)",
   "copie": "data/procedures/copies/clairiere-reperes.txt",
   "sha256_copie": "1956a48bf97434d9b3c34ab5384f63c2f2a8ae10af1ea34869f6ce2badda72a8"
+ },
+ {
+  "source_id": "legi-code-education-chaines",
+  "organisme": "Légifrance",
+  "titre_page": "Code de l'éducation (extraits : diplômes du travail social, écoles d'art et de design, instituts d'études politiques) - Légifrance",
+  "url": "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006071191",
+  "date_publication": null,
+  "date_mise_a_jour": null,
+  "date_releve": "2026-10-27T12:00Z",
+  "releve_par": "Claudette 1 (lot L4, brut code-education-codes-droit-org-lastup-2026-10-16.xml)",
+  "licence": "texte officiel (Légifrance)",
+  "copie": "data/procedures/copies/legi-code-education-chaines.txt",
+  "sha256_copie": "5cde3d2df52afd239f37cf61c4cbca0efb98594fa8c99b9927ee3400a60094c7"
+ },
+ {
+  "source_id": "legi-casf-travail-social",
+  "organisme": "Légifrance",
+  "titre_page": "Code de l'action sociale et des familles (extraits : formations et diplômes du travail social) - Légifrance",
+  "url": "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074069",
+  "date_publication": null,
+  "date_mise_a_jour": null,
+  "date_releve": "2026-10-27T12:00Z",
+  "releve_par": "Claudette 1 (lot L4, brut code-action-sociale-codes-droit-org-lastup-2026-10-23.xml)",
+  "licence": "texte officiel (Légifrance)",
+  "copie": "data/procedures/copies/legi-casf-travail-social.txt",
+  "sha256_copie": "b52bf50c9370b69d2c22e7b78adfabf21ae69490970996861d82dba6cb4f3b6a"
+ },
+ {
+  "source_id": "justice-concours-enm-2026",
+  "organisme": "Ministère de la Justice",
+  "titre_page": "Magistrat : inscriptions au concours d'accès à l'École nationale de la magistrature",
+  "url": "https://www.justice.gouv.fr/actualites/actualite/magistrat-inscriptions-au-concours-dacces-lenm-sont-ouvertes",
+  "date_publication": null,
+  "date_mise_a_jour": null,
+  "date_releve": "2026-10-27T12:00Z",
+  "releve_par": "Claudette 1 (lot L4, brut justice-concours-enm-releve-2026-10-27.html)",
+  "licence": "Licence Ouverte Etalab 2.0 (site du ministère de la Justice)",
+  "copie": "data/procedures/copies/justice-concours-enm-2026.txt",
+  "sha256_copie": "26ba4258cda6c9f3a99901d91df021567f908486d7bbd9e66dad07577bf542de"
  }
 ]

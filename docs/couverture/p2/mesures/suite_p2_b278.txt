@@ -1,0 +1,35 @@
+# début 2026-10-29T11:44:54+01:00, tête a2aa7bf7, 28 fichiers
+1 tests/api/test_v2_route.py 2 failed, 22 passed in 4.96s | C: 24 Go, mém. 3727 Mo
+   FAILED tests/api/test_v2_route.py::test_sha_src_v2_egal_a_celui_du_lanceur - ...
+   FAILED tests/api/test_v2_route.py::test_vraie_base_acceptee - src.api.v2.V2In...
+1 tests/api/test_v2g_instance.py 2 failed, 3 passed in 1.27s | C: 24 Go, mém. 3734 Mo
+   FAILED tests/api/test_v2g_instance.py::test_seule_la_v2s_demarre_sur_ce_code
+   FAILED tests/api/test_v2g_instance.py::test_canary_exige_les_empreintes_de_la_version_par_defaut
+0 tests/test_couverture_b16_b17.py 42 passed in 44.07s | C: 24 Go, mém. 3749 Mo
+0 tests/test_couverture_b26_b30.py 15 passed in 8.39s | C: 23 Go, mém. 3765 Mo
+0 tests/test_couverture_correctifs_rebanc.py 6 passed in 16.70s | C: 24 Go, mém. 3759 Mo
+0 tests/test_couverture_lot4.py 31 passed in 35.40s | C: 24 Go, mém. 3756 Mo
+0 tests/test_couverture_lots12.py 12 passed in 3.97s | C: 22 Go, mém. 3761 Mo
+0 tests/test_couverture_menage.py 44 passed in 24.73s | C: 23 Go, mém. 3761 Mo
+0 tests/test_couverture_metiers.py 2 passed in 6.18s | C: 23 Go, mém. 3782 Mo
+0 tests/test_fil_maths.py 21 passed in 103.91s (0:01:43) | C: 23 Go, mém. 3786 Mo
+0 tests/test_forme_pipeline.py 37 passed in 2.84s | C: 20 Go, mém. 3783 Mo
+1 tests/test_metiers.py 1 failed, 66 passed in 81.86s (0:01:21) | C: 24 Go, mém. 3796 Mo
+   FAILED tests/test_metiers.py::test_api_v2h_fabrique_metiers_et_garde_ses_empreintes
+0 tests/test_metiers_fiches.py 4 passed, 1 skipped in 0.58s | C: 17 Go, mém. 3791 Mo
+0 tests/test_metiers_v05.py 70 passed, 1 skipped in 15.77s | C: 17 Go, mém. 3806 Mo
+0 tests/test_metiers_v06.py 29 passed in 5.76s | C: 24 Go, mém. 3807 Mo
+0 tests/test_metiers_v06_correctif.py 25 passed in 6.62s | C: 24 Go, mém. 3806 Mo
+0 tests/test_metiers_v06_prototype.py 18 passed in 15.36s | C: 24 Go, mém. 3804 Mo
+0 tests/test_pass_las.py 63 passed, 2 skipped in 6.50s | C: 24 Go, mém. 3819 Mo
+0 tests/test_prepas.py 42 passed in 4.62s | C: 24 Go, mém. 3822 Mo
+0 tests/test_rendu_propre.py 38 passed in 8.99s | C: 24 Go, mém. 3822 Mo
+0 tests/test_v2.py 79 passed in 10.67s | C: 24 Go, mém. 3819 Mo
+0 tests/test_v2_etape4.py 24 passed in 6.46s | C: 24 Go, mém. 3820 Mo
+0 tests/test_v2_etape5.py 24 passed in 4.36s | C: 24 Go, mém. 3824 Mo
+0 tests/test_v2_etape6.py 47 passed in 6.30s | C: 24 Go, mém. 3822 Mo
+0 tests/test_v2_fil.py 25 passed in 25.55s | C: 24 Go, mém. 3820 Mo
+0 tests/test_v2_lotC.py 22 passed in 33.67s | C: 23 Go, mém. 3834 Mo
+0 tests/test_v2r_p1.py 38 passed in 13.08s | C: 24 Go, mém. 3826 Mo
+0 tests/test_v2s_p2.py 37 passed in 57.46s | C: 24 Go, mém. 3831 Mo
+# fin 2026-10-29T11:54:36+01:00

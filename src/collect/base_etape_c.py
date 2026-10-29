@@ -38,6 +38,7 @@ from src.collect import (controles_eco, graphe_debouches, graphe_domaines, graph
 from src.collect.communes import ReferentielCommunes, cle_nom
 from src.collect.sources_officielles import RACINE, charger_verrou, chemin_verifie
 from src.collect.inclusion import TABLE as TABLE_INCLUSION, Inclusion
+from src.collect.mentions_decidees import MentionsDecidees
 from src.collect.valeur_sourcee import SOURCES_LUES
 
 CORPUS_DEFAUT = RACINE / "data/processed/formations_etape_b2.json"
@@ -46,6 +47,13 @@ RESULTATS = RACINE / "results/donnee_etape_c"
 TABLE_DOMAINES = RACINE / "data/reference/domaines_parcoursup.csv"
 TABLE_TYPES = RACINE / "data/reference/types_etape_c.csv"
 TABLE_CHAMPS = RACINE / "data/reference/champs_etape_c.csv"
+# Lot L4 (ordre 2026-10-27-1555) : types neufs de la table des types (T15 à T25), posés sur les seules fiches entrées par le
+# lot (domaine_regle « SPEC: »).
+TYPES_L4 = frozenset({"efts", "deust", "dn_made", "dna", "ecole_art", "bpjeps", "dejeps", "fcil", "iep", "dsp"})
+# Train P2 (B263, Matteo 13739) : raison d'inclusion d'une formation spécifique sans domaine sûr (ligne « aucun » de
+# specifiques_nsf.csv). Étiquette INTERNE : la fiche entre sans rangement, se trouve par son nom, son type et son lieu,
+# jamais par un filtre de domaine, et rien ne la dit à l'élève (src/v2/perimetre.py, src/api/fiches.py).
+DOMAINE_NON_PRECISE = "non_precise"
 
 # ── Périmètre : table `data/reference/domaines/inclusion.csv` (lot L0 de la couverture totale, ordre 2026-10-27-0900).
 # Elle reprend ligne pour ligne les anciennes constantes (DOMAINES_DIRECTS, REGLES_MATHS, REGLES_ECO, EXCLUSIONS,
@@ -240,6 +248,7 @@ class Constructeur:
         self.sabotage = sabotage
         self.inclusion = inclusion or Inclusion.charger()
         self.groupes_bts = None   # lot L1 : chargés à la première fiche entrée par sa filière
+        self.specifiques = None   # lot L4 : table des formations spécifiques, chargée à la première fiche du lot
         self.sise_mentions = None  # lot L3 : secteurs SISE des mentions InserSup, chargés à la première licence ou au premier BUT
         # Lot L2 : (niveau SISE, code) -> clé d'affichage, toutes lignes SISE de affiche_comme.csv (quel que soit le statut).
         self.affichage_sise = {(r["niveau"], r["code"]): r["affichage"]
@@ -438,6 +447,8 @@ class Constructeur:
         mode = self.inclusion.filis_postbac.get(f.get("fili_code"))
         if mode == "mention":
             return self.domaine_par_mention(f)
+        if mode == "specifique":
+            return self.domaine_specifique(f)
         if mode != "nsf":
             raise ValueError(f"inclusion : mode {mode!r} inconnu pour la filière {f.get('fili_code')!r}")
         if self.groupes_bts is None:
@@ -451,6 +462,36 @@ class Constructeur:
             return None
         self.l.compte(f"entrees_par_filiere:{f.get('fili_code')}:{source}")
         return {**f, "domaine": cle[0], "domaine_regle": f"NSF:{grp}"}
+
+    def domaine_specifique(self, f: dict) -> dict | None:
+        """Lot L4 (ordre 2026-10-27-1555) : formation spécifique entrée par sa filière, au domaine de la clé d'affichage du
+        poste de sa ligne de `specifiques_nsf.csv` (type d'un bloc, sinon spécialité rapprochée du RNCP) ; None si la fiche
+        n'a pas de ligne ou que le poste n'a pas de clé (comptée par type)."""
+        if self.specifiques is None:
+            from src.collect.nsf_bts import GroupesBTS
+            from src.collect.specifiques import Specifiques
+            self.specifiques = Specifiques.charger()
+            self.affichage_nsf = GroupesBTS.charger([], [])     # affichage et parents de la nomenclature NSF seuls
+        from src.collect.specifiques import type_l4
+        t = type_l4(f.get("form_lib_voe_acc")) or "hors_lot"
+        ligne = self.specifiques.ligne(f.get("form_lib_voe_acc"), f.get("filiere_detaillee"))
+        if ligne is None:
+            self.l.compte(f"exclues:{f.get('fili_code')}:specifique:{t}:sans_ligne")
+            return None
+        n, niv, code = ligne["nomenclature"], ligne["niveau"], ligne["code"]
+        if n == "aucun":
+            self.l.compte(f"entrees_par_filiere:{f.get('fili_code')}:specifique:{t}:domaine_non_precise")
+            return {**f, "domaine": DOMAINE_NON_PRECISE, "domaine_regle": f"SPEC:{t}:aucun:-:-"}
+        if n == "nsf":
+            a = self.affichage_nsf.cle_affichage(code) if niv == "grp" else self.affichage_nsf.affichage.get(f"{niv}:{code}")
+            cle = a[0] if a else None
+        else:
+            cle = self.affichage_sise.get((niv, code))
+        if not cle:
+            self.l.compte(f"exclues:{f.get('fili_code')}:specifique:{t}:sans_affichage")
+            return None
+        self.l.compte(f"entrees_par_filiere:{f.get('fili_code')}:specifique:{t}")
+        return {**f, "domaine": cle, "domaine_regle": f"SPEC:{t}:{n}:{niv}:{code}"}
 
     def domaine_par_mention(self, f: dict) -> dict | None:
         """Lot L3 (ordre 2026-10-27-1345) : licence ou BUT entré par sa filière, au domaine de la clé d'affichage du secteur
@@ -469,11 +510,18 @@ class Constructeur:
                     if r["type_diplome_long"] in types:
                         self.sise_mentions[types[r["type_diplome_long"]]][norme_libelle(r["libelle_diplome"])].add(r["sectdis"])
             self.alias_mention = {x["mention"]: x for x in lire_csv(RACINE / "data/reference/domaines/alias_mention.csv")}
+            self.mention_decidee = MentionsDecidees.charger()
         fili = f.get("fili_code")
         mention = re.sub(r"\s*-\s*en apprentissage\s*$", "", f.get("filiere_detaillee") or "", flags=re.I)
         sect = self.sise_mentions[fili].get(self._norme(mention), set())
         if not sect and fili == "Licence" and mention in self.alias_mention:
             sect = self.sise_mentions["Licence"].get(self._norme(self.alias_mention[mention]["libelle_insersup"]), set())
+        if len(sect) != 1:
+            # Lot L4, relecture L3 (Matteo 13655) : une mention à secteur SISE absent ou multiple, tranchée par Matteo, entre
+            # au poste écrit dans mention_decidee.csv (ligne validée seulement).
+            d = self.mention_decidee.ligne(fili, mention)
+            if d and d["statut"] == "valide" and d["niveau"] == "sect":
+                sect = {d["code"]}
         cle = None
         if len(sect) == 1:
             code = next(iter(sect))
@@ -530,6 +578,11 @@ class Constructeur:
         cod = f["cod_aff_form"]
         id_ = f"{espace}:{cod}"
         regle = regle_de_type(self.types, f.get("fili_code"), f.get("type_formation"), f.get("nom"))
+        if regle.type in TYPES_L4 and not (f.get("domaine_regle") or "").startswith("SPEC:"):
+            # Lot L4 : une fiche entrée par un autre lot (FCIL de secrétariat médical, DEUST, DN MADE...) gardait son type
+            # d'avant ; relecture L4, section 6 (Matteo 13712, relayé par Jarvis) : retypée dans la version P2. Son
+            # rangement reste la règle validée pour « autre » (graphe_domaines._par_type), seul le type change.
+            self.l.compte(f"types_l4_retypes_13712:{regle.type}")
         type_ = regle.type
         if regle.motif_intitule is not None:
             # B31 : une règle sur l'intitulé ne doit typer qu'une fiche que les autres règles rangent en « autre ».

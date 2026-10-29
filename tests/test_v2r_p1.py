@@ -153,6 +153,7 @@ def test_compte_de_la_fiche_sur_les_dix_sept_domaines(monkeypatch):
     assert len(cn.DOMAINES_FICHE) == 17 and {"tourisme_hotellerie", "maths", "info", "sante"} <= set(cn.DOMAINES_FICHE)
     con = sqlite3.connect(":memory:")
     con.execute("CREATE TABLE rangement_lu (id, role, cle)")
+    con.execute("CREATE TABLE formation (id, domaine)")
     con.executemany("INSERT INTO rangement_lu VALUES (?, 'principal', ?)",
                     [("psup:1", "info"), ("psup:1", "maths"), ("psup:2", "tourisme_hotellerie"), ("psup:3", "droit")])
     con.execute("INSERT INTO rangement_lu VALUES ('psup:4', 'secondaire', 'sante')")
@@ -162,11 +163,12 @@ def test_compte_de_la_fiche_sur_les_dix_sept_domaines(monkeypatch):
 
 
 @SANS_BASE_P1
-def test_compte_de_la_fiche_sur_la_base_l3():
-    """Mesure du 27/10 sur la base L3 : 29 649 (4 002 dans les trois domaines d'avant)."""
+def test_compte_de_la_fiche_sur_la_base_servie():
+    """Mesure du 27/10 sur la base L3 : 29 649 (4 002 dans les trois domaines d'avant). Base P2 (7bcdbbe0b031, 29/10, B246) : 33 501, 33 261 rangées
+    en principal + 240 « domaine non précisé » (B261, B263)."""
     from src.v2 import connaissance as cn
     with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
-        assert cn.compte_base(con) == 29649
+        assert cn.compte_base(con) == 33501
 
 
 # ── Relecture P1 (Matteo 13687) : phrase fixe sur les écoles spécifiques, à retirer en P2 (B235) ──────────────────
@@ -174,5 +176,7 @@ def test_phrase_fixe_des_ecoles_specifiques():
     from src.v2.perimetre import FIXE, Perimetre
     p = Perimetre(couverts=("info", "arts"), non_couverts=(), libelles={"info": "Informatique", "arts": "Arts"})
     assert p.phrase().endswith(FIXE["prompt"]) and FIXE["vide"] in p.phrase_vide()
-    # « pas encore toutes » : la base L3 porte déjà 256 écoles de commerce post-bac (compté le 28/10).
-    assert "pas encore toutes" in FIXE["prompt"] and "pas encore toutes" in FIXE["vide"]
+    # Train P2 (B235, 13739) : la phrase nomme ce qui reste dehors (écoles d'architecture, formations d'établissement),
+    # plus « les écoles spécifiques » que la base P2 porte désormais.
+    assert "architecture" in FIXE["prompt"] and "écoles spécifiques" not in FIXE["prompt"]
+    assert "architecture" in FIXE["vide"] and "écoles spécifiques" not in FIXE["vide"]

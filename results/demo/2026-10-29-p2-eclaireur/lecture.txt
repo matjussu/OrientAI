@@ -1,0 +1,794 @@
+empreinte : {'modele': 'zai-glm-5-3', 'modele_filtre': 'mistral-small-2603', 'serveur': 'https://api.eu.mistral.ai', 'prompt': 'v8', 'prompt_fichier_sha': '6cc3df7891b4', 'src_v2_sha': 'd015182226b2', 'base_sha_fichier': '7bcdbbe0b031', 'corpus_sha': 'db0b7fe0e6fb', 'config_index': 'page', 'seuil_cosinus': 0.82, 'base_empreinte': 'bff60f1cff1c'}
+coût facturé : 2.435766
+
+===== S1 | Je veux devenir éducateur spécialisé, je fais comment ?
+erreur=None cout=0.027508 latence=10.45 plafond=False garanties: adosses=True citations=True suites=True metiers=True c4=False f06=[] retirees=0
+  outil metiers {"metier": "éducateur spécialisé"}
+  outil chercher_connaissance {"question": "Comment entre-t-on en formation d'éducateur spécialisé ? Admission, concours, Parcoursup ?", "theme": "T4"}
+  outil mettre_a_jour_profil {"interets": ["éducateur spécialisé", "travail social"]}
+--- réponse rendue :
+Pour devenir éducateur spécialisé, il te faut le diplôme d'État d'éducateur spécialisé (DEES) : une formation de 3 ans après le bac, dans une école du travail social, avec sélection sur dossier et entretien via Parcoursup.
+
+**La voie principale : le DEES**
+- Diplôme d'État, niveau bac+3, préparé dans les écoles du travail social.
+- Accessible avec le bac (ou un diplôme équivalent) ; des allègements de formation existent selon ton parcours.
+- J'en compte 169 dans mes sources.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Deux autres chemins possibles**
+- Le BUT carrières sociales, parcours éducation spécialisée : il prépare au métier mais ne donne pas le DEES ; la plupart des IUT permettent un double cursus (BUT + DEES).
+- La licence professionnelle métiers de la protection juridique des personnes vulnérables, qui permet d'exercer des fonctions éducatives auprès de mineurs.
+
+Tu es en terminale ? Dis-moi dans quelle ville tu es (ou jusqu'où tu es prêt à aller), et je te cherche les formations près de chez toi.
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+
+===== S2 | C'est quoi la différence entre un DEASS et un DEEJE ?
+erreur=None cout=0.01543 latence=8.94 plafond=False garanties: adosses=True citations=True suites=True metiers=True c4=False f06=[] retirees=0
+  outil chercher_connaissance {"question": "Quelle est la différence entre le diplôme d'État d'assistant de service social (DEASS) et le diplôme d'État d'éducateur de jeunes enfants (DEEJE) 
+  outil metiers {"metier": "assistant de service social"}
+  outil metiers {"metier": "éducateur de jeunes enfants"}
+--- réponse rendue :
+Ce sont deux diplômes d'État du travail social, tous deux de niveau bac+3, mais ils mènent à deux métiers différents : assistant de service social d'un côté, éducateur de jeunes enfants de l'autre.
+
+**Le métier au bout**
+- Le DEASS (diplôme d'État d'assistant de service social) est obligatoire pour exercer le métier d'assistant de service social ; le DEEJE (diplôme d'État d'éducateur de jeunes enfants) est nécessaire pour être éducateur de jeunes enfants.
+- Le DEEJE forme à l'accueil et à l'accompagnement du jeune enfant et de sa famille, et à l'action éducative ; le DEASS, lui, prépare à l'accompagnement social, avec la possibilité de le préparer en parallèle du BUT carrières sociales parcours assistance sociale dans certains IUT.
+
+**La formation**
+- Les deux durent 3 ans et se préparent dans des instituts (IRTS, CFA…), avec une sélection sur dossier et entretien via Parcoursup.
+- Le DEASS est accessible aux bacheliers et aux titulaires de diplômes équivalents (DAEU…) et peut se préparer en apprentissage.
+- Le DEEJE comprend 55 semaines de stages en milieu professionnel, avec des allègements de formation possibles selon ton parcours.
+
+**Ce qu'ils ont en commun**
+- Niveau d'accès au métier : bac+3 pour les deux.
+- Même famille de formations (diplômes d'État du travail social), même mode de sélection, même durée.
+
+Tu veux que je cherche les formations DEASS ou DEEJE près de chez toi ?
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+
+===== S3 | Un DN MADE graphisme, c'est reconnu ?
+erreur=None cout=0.054932 latence=28.83 plafond=False garanties: adosses=True citations=True suites=True metiers=True c4=False f06=[] retirees=0
+  outil chercher_connaissance {"question": "DN MADE reconnaissance grade niveau bac+3 débouchés poursuite d'études", "theme": "T5"}
+  outil chercher_formations {"intitule_contient": "graphisme", "types": ["dn_made"]}
+  outil chercher_connaissance {"question": "DN MADE diplôme national des métiers d'art et du design, grade de licence, niveau bac+3"}
+  outil lire_fiche {"detail": true, "ids": ["psup:21781", "psup:21618", "psup:21610"]}
+  outil mettre_a_jour_profil {"interets": ["design graphique"]}
+--- réponse rendue :
+Oui : le DN MADE est un diplôme national — le diplôme national des métiers d'art et du design — qui se prépare en 3 ans après le bac et sort au niveau bac+3, d'après l'Onisep. Il est délivré en lycée ou en école d'art, le plus souvent public.
+
+**Ce que ça te donne**
+- Un diplôme national, avec la même valeur sur tout le territoire, comme le sont les diplômes nationaux (MonMaster).
+- Le niveau bac+3 : c'est le niveau de la licence dans la nomenclature des diplômes (Service-public.fr).
+- La porte des masters : la plateforme MonMaster est ouverte à tout titulaire d'un diplôme de niveau bac+3. Sans le grade de licence (réservé de plein droit aux licences, licences pro et BUT), c'est l'université qui apprécie ta candidature — elle peut la retenir ou non (MonMaster).
+
+**En pratique**
+- C'est sélectif : sur les 80 DN MADE « graphisme » de mes sources, le taux d'accès va de 1 % à 90 % selon les formations (session 2025). Par exemple, le DN MADE Graphisme – Designer graphique d'Estienne à Paris affiche 1 % (15 places, 2 158 candidats en phase principale en 2024), celui de langages visuels à Rennes 18 %, et celui de Quimper 37 %.
+- Beaucoup de formations demandent un book : le dossier compte autant que les notes.
+
+Tu es en terminale ? Dis-moi ta voie de bac et ta ville, et je te liste les DN MADE graphisme accessibles près de chez toi.
+
+Sources :
+- MonMaster : « La plateforme Mon Master — La plateforme nationale des masters », https://information.monmaster.gouv.fr/la-plateforme-mon-master/ (relevé le 2026-09-27)
+- Service-public.fr : « Quelle est la nomenclature des diplômes par niveau ? | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F199 (relevé le 2026-09-27)
+- MonMaster : « Qui peut candidater sur Mon Master ? — La plateforme nationale des masters », https://information.monmaster.gouv.fr/qui-peut-candidater-sur-mon-master/ (relevé le 2026-09-27)
+- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)
+
+===== S4 | École des beaux-arts ou DN MADE ?
+erreur=None cout=0.076718 latence=67.1 plafond=True garanties: adosses=True citations=True suites=True metiers=True c4=False f06=[] retirees=0
+  outil chercher_connaissance {"question": "DN MADE : diplôme national des métiers d'art et du design, contenu, admission, sélection, poursuite d'études", "theme": "T5"}
+  outil chercher_connaissance {"question": "admission dans une école supérieure d'art ou beaux-arts : concours, Parcoursup, diplôme national d'art, DNSAP", "theme": "T5"}
+  outil chercher_formations {"limite": 20, "types": ["dn_made", "dna", "ecole_art"]}
+  outil lister_valeurs {"champ": "filiere", "types": ["dn_made"]}
+  outil chercher_formations {"limite": 1, "types": ["dn_made"]}
+  outil chercher_formations {"limite": 1, "types": ["dna"]}
+  outil chercher_formations "{\"limite\": 1, \"types\": [\"ecole_art\"]}" ERREUR=plafond
+  outil lire_fiche "{\"detail\": true, \"ids\": [\"psup:21537\", \"psup:12030\"]}" ERREUR=plafond
+  outil trouver_formation "{\"texte\": \"Beaux-Arts de Paris\"}" ERREUR=plafond
+--- réponse rendue :
+Les deux sont des études d'art et de design post-bac qui se candidatent sur Parcoursup, mais pas au même endroit : le DN MADE se prépare en lycée, le diplôme national d'art (DNA) dans les écoles supérieures d'art — les « beaux-arts » — et leurs sélectivités et coûts diffèrent beaucoup.
+
+**Les deux voies**
+- DN MADE : 330 formations sur Parcoursup, en lycée. Mentions au choix, les plus nombreuses : Graphisme (76), Objet (59), Espace (55), Matériaux (33), Numérique (20), Spectacle (20), Événement (20), Mode (18) ; aussi Animation, Ornement, Livre, Patrimoine, Innovation sociale, Instrument.
+- DNA : 57 formations, en écoles supérieures d'art et de design, par exemple Orléans, Annecy, Paris-Cergy, Le Havre, Tourcoing.
+
+**Sélectivité — taux d'accès session 2025, part des candidats qui ont reçu une proposition (pas tes chances)**
+- DNA : de 6 % (Paris-Cergy) à 77 % selon l'école.
+- DN MADE : de 1 % à 100 % selon la spécialité et la ville — par exemple 5 % en horlogerie à Morteau, 72 % en design de produits à Dole.
+
+**Coût de scolarité annuel**
+- DN MADE : de 739 € à 3500 € (30 formations renseignées sur 330).
+- DNA : je n'ai pas le coût dans mes résultats : regarde la fiche de chaque école.
+
+Je n'ai pas d'information vérifiée sur la durée, le contenu et les modalités d'admission (portfolio, entretien) de ces cursus : regarde les fiches Parcoursup et les sites des écoles. Et si tu visais Beaux-Arts de Paris précisément, cherche sa fiche sur Parcoursup.
+
+Dis-moi la spécialité qui t'attire (graphisme, objet, mode…) et ta ville, et je te liste les formations près de chez toi avec leurs taux d'accès.
+
+===== S5 | Comment on rentre à Sciences Po ?
+erreur=None cout=0.062205 latence=32.26 plafond=False garanties: adosses=True citations=True suites=True metiers=True c4=False f06=[] retirees=0
+  outil chercher_connaissance {"question": "Comment entre-t-on à Sciences Po ? Procédure d'admission aux IEP", "theme": "T3"}
+  outil chercher_connaissance {"question": "Les instituts d'études politiques recrutent-ils sur Parcoursup ?", "theme": "T1"}
+  outil chercher_formations {"limite": 30, "types": ["iep"]}
+  outil lire_fiche {"detail": true, "id": "psup:25777"}
+--- réponse rendue :
+On entre à Sciences Po après le bac, par un vœu sur Parcoursup : c'est une formation sélective, où un jury examine et classe les candidatures d'après des critères affichés sur la fiche, avec parfois des épreuves écrites ou orales en plus du dossier (Parcoursup). Les modalités exactes de sélection ne sont pas dans mes sources vérifiées : regarde la fiche Parcoursup et le site de l'IEP visé.
+
+**Sciences Po Paris — bachelor du Collège universitaire**
+- 270 places en 2025 ; taux d'accès de 5 % (part des candidats qui ont reçu une proposition, session 2025), pour 6 088 candidats en phase principale (2024).
+- Le bachelor se déroule sur 7 campus : Paris, Reims, Le Havre, Menton, Dijon, Nancy et Poitiers. Les campus de province ont leurs propres fiches, avec des taux d'accès de 2 % à 14 %.
+- Profil des admis (session 2025) : tous néo-bacheliers, et parmi les candidats en position de recevoir une proposition, tous venaient de terminale générale. 56 % avaient une mention très bien (dont 33 % avec félicitations), 10 % une mention bien, 1 % une mention assez bien, aucun sans mention.
+- Coût 2026 : de 0 à 44 700 € sur les 3 ans du bachelor ; si la résidence fiscale est dans l'Espace économique européen, les droits sont calculés en fonction du revenu des parents.
+
+**Les autres Sciences Po (IEP de région)**
+Ils recrutent aussi après le bac sur Parcoursup. Taux d'accès 2025 (part des candidats ayant reçu une proposition) :
+- Grenoble 21 %, Bordeaux 15 %, Rennes 15 %, Saint-Germain-en-Laye 15 %, Toulouse 15 %, Strasbourg 13 %, Aix 10 %, Lyon 8 % (14 % sur son campus de Saint-Étienne), Lille 5 %.
+- Les doubles diplômes intégrés (franco-allemand, franco-espagnol…) sont moins demandés : jusqu'à 45 % de taux d'accès à Aix.
+
+Tu vises lequel — Paris ou un IEP de région ? Dis-moi ta ville et je regarde les fiches près de chez toi.
+
+Sources :
+- Parcoursup : « Comment les formations examinent les candidatures ? | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357 (relevé le 2026-09-27)
+
+===== S6 | Je veux être avocat, quel parcours ?
+erreur=None cout=0.034002 latence=18.92 plafond=False garanties: adosses=True citations=True suites=True metiers=True c4=True f06=[] retirees=0
+  outil metiers {"metier": "avocat"}
+  outil chercher_connaissance {"question": "Comment devenir avocat : parcours, diplômes requis, concours CRFPA", "theme": "T5"}
+  outil mettre_a_jour_profil {"interets": ["avocat", "droit"]}
+  outil suites {"mention": "Droit"}
+--- réponse rendue :
+Le parcours : une licence de droit (3 ans), puis un master de droit (2 ans), puis l'examen d'entrée d'une école d'avocats (CRFPA), 18 mois de formation et le CAPA — le certificat d'aptitude à la profession d'avocat. Environ 7 ans d'études après le bac.
+
+**Les étapes**
+- **Licence de droit** (3 ans, à l'université) : la porte d'entrée, à demander sur Parcoursup.
+- **Master de droit** : l'examen d'accès au CRFPA exige les 60 premiers crédits d'un master en droit (M1) ; la profession d'avocat est réservée aux titulaires d'un master 2 en droit depuis le 1er janvier 2025, et du CAPA.
+- **École d'avocats (CRFPA)** : la formation dure 18 mois et se termine par le CAPA.
+
+**Après la licence de droit**
+La licence Droit fait partie des licences que le ministère juge compatibles avec 72 mentions de master (liste officielle 2026). Ce n'est pas un relevé de ce que font les diplômés. Parmi ces mentions, dans mes sources :
+- Droit des affaires : 155 masters
+- Droit privé : 86
+- Justice, procès et procédures : 52
+- Droit pénal et sciences criminelles : 40
+- Droit social : 40
+- Droit notarial : 37
+
+**Ce que je ne peux pas chiffrer**
+Je n'ai pas dans mes sources le détail des épreuves de l'examen, les taux de réussite ni les frais des CRFPA : vérifie sur le site du CRFPA de ta région et la fiche Onisep du métier « avocat ».
+
+Tu es en terminale ? Dis-moi ta voie de bac et tes spécialités, et la ville ou la région où tu voudrais étudier : je te cherche les licences de droit qui y mènent.
+
+Sources :
+- Conseil national des barreaux : « L'examen d'accès au CRFPA », https://www.cnb.avocat.fr/l-examen-d-acces-au-crfpa (relevé le 2026-10-27)
+- Conseil national des barreaux : « Toutes les conditions d'accès à la profession », https://www.cnb.avocat.fr/fr/toutes-les-conditions-dacces-la-profession (relevé le 2026-10-27)
+
+===== S7 | Magistrat, il faut quel diplôme ?
+erreur=None cout=0.011154 latence=6.21 plafond=False garanties: adosses=True citations=True suites=True metiers=True c4=False f06=[] retirees=0
+  outil metiers {"metier": "magistrat"}
+  outil chercher_connaissance {"question": "Comment devenir magistrat, quel diplôme et quel concours (ENM) ?"}
+--- réponse rendue :
+Je n'ai pas dans mes sources le parcours précis pour devenir magistrat : la voie passe par des études de droit à l'université, puis par la formation de l'École nationale de la magistrature (ENM), mais je ne peux pas te donner les conditions exactes (diplôme requis, concours, nombre de tentatives) sans les avoir vérifiées.
+
+**Où trouver l'information fiable**
+- La fiche Onisep du métier « magistrat » : elle détaille le diplôme et les étapes d'accès.
+- Le site de l'ENM : il publie les conditions du concours et les parcours admis.
+
+**Ce que je peux te dire de général**
+- Les études de droit à l'université durent 3 ans pour la licence, puis 2 ans pour le master.
+- Si tu vises cette voie, une licence de droit est le point de départ le plus direct, et elle est proposée dans la plupart des universités.
+
+Tu veux que je cherche les licences de droit près de chez toi ? Dis-moi ta ville.
+
+===== S8 | Une double licence droit et maths, ça existe ?
+erreur=None cout=0.12928 latence=97.53 plafond=False garanties: adosses=True citations=True suites=True metiers=True c4=False f06=[] retirees=0
+  outil chercher_formations {"intitule_contient": "droit et mathématiques", "types": ["licence"]}
+  outil chercher_formations {"intitule_contient": "mathématiques et droit", "types": ["licence"]}
+  outil chercher_formations {"domaines": ["droit", "maths"], "types": ["licence"]}
+  outil chercher_formations {"intitule_contient": "double licence", "types": ["licence"]}
+  outil chercher_formations {"intitule_contient": "droit mathématiques", "types": ["licence"]}
+  outil chercher_formations {"intitule_contient": "mathématiques droit", "types": ["licence"]}
+--- réponse rendue :
+Je n'en trouve pas dans mes sources, mais je n'ai pas pu tout parcourir : je ne peux donc pas te garantir qu'il n'en existe aucune en France.
+
+**Ce que j'ai vérifié**
+- Les intitulés contenant à la fois « droit » et « mathématiques », dans un ordre ou dans l'autre : aucun résultat. Une formation ainsi nommée serait sortie.
+- Les doubles licences : mes sources en listent 382, j'en ai vu les 20 premières — aucune ne combine droit et maths. Les 362 autres, je ne les ai pas regardées.
+- Les licences des domaines droit et maths : 523 trouvées, 20 vues, surtout des licences simples (droit seul, maths seul) ; les 503 autres, pas vues.
+- Une formation au nom différent (« Droit et sciences », double cursus propre à une université…) m'aurait échappé : je n'ai cherché que par les mots du titre.
+
+**Ce qui existe de proche, parmi ce que j'ai vu**
+- Côté droit : double licence Droit / LEA à Nantes Université, La Roche-sur-Yon ; licence Droit avec un DU droit anglo-américain ou droit espagnol à CY Cergy-Pontoise.
+- Côté maths : doubles licences Mathématiques / Informatique et Mathématiques / Physique à l'UPEC, à Créteil.
+
+**Pour vérifier jusqu'au bout**
+- Sur Parcoursup, cherche « double licence » et filtre par les domaines droit et mathématiques : tu y verras la liste que je n'ai pas pu parcourir en entier.
+
+Dis-moi ce qui t'attire dans cette combinaison (droit des affaires, fiscalité, actuariat, data) et je cherche les formations qui s'en rapprochent le plus.
+
+===== S9 | Une école d'ingénieurs post-bac en informatique près de Lyon ?
+erreur=None cout=0.130461 latence=63.66 plafond=True garanties: adosses=True citations=True suites=True metiers=True c4=False f06=[] retirees=0
+  outil chercher_formations {"domaines": ["info"], "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}", "types": ["ecole_ingenieur"]}
+  outil chercher_formations {"domaines": ["info", "ingenieur"], "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}", "types": ["ecole_ingenieur"]}
+  outil chercher_formations {"filieres": ["Informatique"], "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}", "types": ["ecole_ingenieur"]}
+  outil chercher_formations {"intitule_contient": "informatique", "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}", "types": ["ecole_ingenieur"]}
+  outil chercher_formations {"domaines": ["info", "ingenieur"], "limite": 50, "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}", "types": ["ecole_ingenieur"]}
+  outil lire_fiche {"detail": true, "ids": ["psup:479", "psup:527", "psup:25172", "psup:29279", "psup:33609"]}
+  outil lire_fiche "{\"detail\": true, \"ids\": [\"psup:62\", \"psup:85\", \"psup:29\", \"psup:126\", \"psup:43123\"]}" ERREUR=plafond
+--- réponse rendue :
+Oui : plusieurs écoles d'ingénieurs recrutent juste après le bac autour de Lyon, dont certaines orientées informatique ou numérique. J'ai trouvé 44 formations d'écoles d'ingénieurs dans un rayon de 50 km ; voici les cursus post-bac les plus proches de ton projet.
+
+**Écoles privées, informatique ou numérique**
+Places et taux d'accès (part des candidats qui ont reçu une proposition), session 2025 :
+- EPITA Lyon, école d'informatique : 110 places, taux d'accès 85 % ; seconde voie d'accès : 42 places, 69 %.
+- ECE Lyon : 130 places, taux d'accès 98 % (voie qui demande Maths en terminale + une spécialité scientifique).
+- BUILDERS Lyon, Vaulx-en-Velin : 35 places, taux d'accès 98 % ; voie STI2D : 9 places, 93 %.
+- CESI, Villeurbanne : cycle préparatoire intégré, spécialités dont informatique ; 95 places, taux d'accès 44 % ; 6 500 € par an (13 000 € le cycle).
+- ECAM LaSalle propose aussi un bachelor cybersécurité en 3 ans : 25 places, taux d'accès 59 %.
+
+**Écoles généralistes accessibles après le bac**
+Places et taux d'accès, session 2025 :
+- INSA Lyon, Villeurbanne : 664 places, taux d'accès 12 %, 628 € par an ; voie STI2D-STL : 26 places, 13 %.
+- CPE Lyon, Villeurbanne : 135 places, 90 % ; autre voie : 75 places, 90 %.
+- Polytech Lyon, Villeurbanne : 120 places, 31 %.
+- ECAM LaSalle, Lyon : 145 places, 51 % ; seconde voie : 130 places, 66 %.
+- ESME Sudria, Lyon : 90 places, 93 %.
+- Télécom Saint-Étienne : 64 places, 65 % — à une cinquantaine de kilomètres.
+
+**Ce qui me manque**
+- Je n'ai pas les frais de scolarité des autres écoles privées dans mes sources : regarde leur site.
+- Je n'ai pas le détail de leurs spécialités : sur la fiche Parcoursup ou le site de chaque école, vérifie que l'informatique y est une filière, surtout pour les généralistes.
+
+Dis-moi ta voie de bac et tes spécialités, et je te dis lesquelles de ces écoles te correspondent le mieux.
+
+===== S10 | Le taux d'insertion de cette école d'ingénieurs ?
+erreur=None cout=0.002926 latence=1.76 plafond=False garanties: adosses=True citations=True suites=True metiers=True c4=False f06=[] retirees=0
+--- réponse rendue :
+De quelle école parles-tu ? Tu n'as pas encore nommé d'école dans notre conversation.
+
+Dis-moi son nom (par exemple « l'INSA de Lyon », « Arts et Métiers »), et je te dirai ce que je sais : part des diplômés en emploi salarié en France dans les 12 à 18 mois après le diplôme, et si c'est publié, le salaire net médian.
+
+===== S11 | Un certificat de spécialisation en soudage en apprentissage ?
+erreur=None cout=0.055001 latence=27.4 plafond=False garanties: adosses=True citations=True suites=True metiers=True c4=False f06=[] retirees=0
+  outil chercher_formations {"filieres": ["Soudage"], "types": ["cs"]} ERREUR=filtre_invalide
+  outil chercher_formations {"intitule_contient": "soudage", "types": ["cs"]}
+  outil chercher_formations {"apprentissage": true, "intitule_contient": "soudage", "types": ["cs"]}
+  outil chercher_connaissance {"question": "Qu'est-ce qu'un certificat de spécialisation (CS) et quelles sont ses conditions d'accès ?", "theme": "T5"}
+  outil lire_fiche {"detail": true, "id": "psup_app:18503"}
+  outil lire_fiche {"ids": ["psup_app:28542", "psup_app:19965", "psup_app:18497"], "detail": true}
+--- réponse rendue :
+Oui, ça existe : le certificat de spécialisation « Technicien en soudage » se prépare en apprentissage — j'en ai trouvé 56 dans mes sources (session 2025), dans des CFA et des lycées professionnels de la plupart des régions.
+
+**Ce que c'est**
+- Un diplôme national d'un an, niveau bac + 1, préparé en CFA ou en lycée professionnel (d'après la fiche).
+- Gratuit pour l'apprenti et son représentant légal, comme toute formation en apprentissage.
+- Il existe aussi en voie scolaire : 81 formations « soudage » au total dans mes sources, dont 56 en apprentissage.
+
+**Trois exemples, chiffres de la session 2025** (places = capacité de l'établissement ; candidats = vœux ; une proposition d'admission peut être refusée) :
+- Brest, Pôle formation UIMM Bretagne (privé) : 12 places, 21 candidats, aucune proposition d'admission, 21 candidats en recherche de contrat.
+- Saint-Nazaire, lycée professionnel Brossaud-Blancho (public) : 5 places, 36 candidats, 5 propositions d'admission, 8 refus après examen du dossier, 20 refus faute de place, 3 candidats en recherche de contrat.
+- La Roche-sur-Yon, CFA Fab'Academy du Pôle formation UIMM (privé) : 12 places, 15 candidats, 6 propositions d'admission, 9 candidats en recherche de contrat.
+
+**Ce qui n'est pas publié**
+- Pas de taux d'accès pour ces formations en apprentissage : seules les places, les candidatures, les propositions et les refus le sont.
+- Pas de taux d'emploi des diplômés : l'insertion des formations en apprentissage n'est pas dans mes sources.
+
+Dans les trois exemples, des candidats restaient en recherche de contrat d'apprentissage : trouver l'entreprise est l'étape clé de ce type de candidature.
+
+Tu es où, pour que je cherche les CS soudage en apprentissage près de chez toi ?
+
+===== S12 | BPJEPS ou licence STAPS pour être coach sportif ?
+erreur=None cout=0.0696 latence=37.25 plafond=True garanties: adosses=True citations=True suites=True metiers=True c4=False f06=[] retirees=0
+  outil metiers {"metier": "coach sportif"}
+  outil chercher_formations {"domaines": ["sport"], "limite": 10, "types": ["bpjeps"]}
+  outil chercher_formations {"domaines": ["sport"], "filieres": ["STAPS"], "limite": 10, "types": ["licence"]}
+  outil metiers {"metier": "éducateur sportif"}
+  outil metiers {"metier": "entraîneur sportif"}
+  outil chercher_connaissance {"question": "BPJEPS éducateur sportif : conditions d'accès, durée, que permet-il d'exercer ?", "theme": "T5"}
+  outil lire_fiche "{\"detail\": true, \"ids\": [\"psup:21295\", \"psup:21299\", \"psup:10199\"]}" ERREUR=plafond
+--- réponse rendue :
+Les deux voies existent sur Parcoursup, mais elles ne jouent pas dans la même catégorie : un BPJEPS « éducateur sportif », c'est quelques places et une mention d'activité précise ; une licence STAPS, c'est des centaines de places et une licence générale de 3 ans à l'université, qui ouvre ensuite sur le master.
+
+**BPJEPS éducateur sportif**
+- J'en ai trouvé 147 dans mes sources (sport) et regardé 10, toutes en CREPS (Bordeaux, Dijon, Nancy, La Réunion…).
+- Chacun porte une mention d'activité : activités de la forme, activités physiques pour tous, activités aquatiques et natation, judo-jujitsu…
+- Places (session 2025) : de 1 à 8 dans celles que j'ai vues.
+- Taux d'accès — part des candidats qui ont reçu une proposition, session 2025 : de 0 à 100 % selon la formation (79 le publient), et de 1 à 10 % dans celles listées. Au CREPS de Nancy, mention activités de la forme, il tombe à 1 %.
+
+**Licence STAPS**
+- J'en ai trouvé 93 dans mes sources et regardé 10, plus 40 « licences avec accès santé » (une licence STAPS qui ajoute un accès aux études de santé).
+- Places (session 2025) : de 155 à 678 dans celles listées — 678 à Amiens, 320 à Paris-Saclay.
+- Taux d'accès, part des candidats qui ont reçu une proposition (session 2025) : de 2 à 100 % selon la formation, de 12 à 62 % dans celles listées. À Cergy, 3 candidats sur 5 ont reçu une proposition.
+- C'est une licence : 3 ans à l'université, puis master possible (2 ans).
+
+**Ce qui me manque**
+- Je n'ai pas de fiche métier « coach sportif » dans mes sources : je ne peux donc pas te dire lequel des deux diplômes y mène — regarde la fiche Onisep du métier.
+- Je n'ai pas non plus d'information vérifiée sur la durée et les conditions d'entrée du BPJEPS : elles sont détaillées sur chaque fiche Parcoursup.
+
+Tu veux que je cherche les BPJEPS et les licences STAPS de ta région ?
+
+===== S13 | Un DEUST pour devenir préparateur en pharmacie ?
+erreur=None cout=0.015817 latence=7.85 plafond=False garanties: adosses=True citations=True suites=True metiers=True c4=False f06=[] retirees=0
+  outil metiers {"metier": "préparateur en pharmacie"}
+  outil chercher_formations {"intitule_contient": "pharmacie", "types": ["deust"]}
+  outil chercher_formations {"intitule_contient": "préparateur en pharmacie"}
+--- réponse rendue :
+Oui : le DEUST « Préparateur technicien en pharmacie » est la formation qui mène à ce métier — 2 ans après le bac, obligatoirement en alternance. Le niveau d'accès au métier est bac + 2.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Ce que dit la fiche métier**
+- Pour exercer, il faut obtenir ce DEUST en alternance ; il est ensuite possible de se spécialiser en pharmacie hospitalière avec le DE de préparateur en pharmacie hospitalière (DE PPH), préparé en 1 an, niveau bac + 3.
+- L'Onisep cite une seconde formation minimale pour ce métier, que je n'ai pas dans mes sources.
+
+**Où en trouver**
+J'en compte 89 en France, toutes en apprentissage. Quelques exemples, avec leurs places en première année (session 2025) :
+- Paris, CFA CFPP Pharmacie Paris-IDF : 650 places
+- Lormont (Université de Bordeaux) : 200 places
+- Juvisy-sur-Orge : 200 places
+- Villeneuve-d'Ascq : 144 places
+- Douai : 110 places
+- Nantes : 100 places
+
+Tu es dans quelle ville ? Je peux chercher celles qui sont près de chez toi.
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+
+===== S14 | Un titre pro en logistique en alternance ?
+erreur=None cout=0.038624 latence=20.07 plafond=False garanties: adosses=True citations=True suites=True metiers=True c4=False f06=[] retirees=0
+  outil chercher_formations {"apprentissage": true, "domaines": ["transport_logistique"], "types": ["titre_pro"]}
+  outil mettre_a_jour_profil {"alternance": "souhaitee", "interets": ["logistique"]}
+  outil lire_fiche {"detail": true, "id": "psup_app:15616"}
+  outil lire_fiche {"ids": ["psup_app:17289", "psup_app:17403", "psup_app:21813"], "detail": true}
+--- réponse rendue :
+Oui : la voie la plus courante est le titre professionnel **Technicien supérieur en méthodes et exploitation logistique** (TSML), niveau bac +2, passé en apprentissage. J'en ai trouvé 119 en logistique dans mes sources et regardé 20.
+
+**Quelques exemples, selon les régions** (places publiées, session 2025)
+- AFTRAL Alsace, Schiltigheim — 25 places
+- CFA transport et logistique, Reims — 20 places
+- AFTRAL, Vaulx-en-Velin — 20 places
+- AFT Formation, Ergué-Gabéric (Finistère) — 20 places
+- AFTRAL, Pérols (près de Montpellier) — 20 places
+- AFTRAL, Noisiel et Savigny-le-Temple — 12 places chacun
+- AFTRAL, Caen — 12 places
+- AFTRAL, Besançon — 20 places
+- Campus Promotrans, Olivet (Orléans) — 20 places
+
+**Ce que disent leurs fiches** (session 2025)
+- Coût : gratuites pour l'apprenti — c'est la règle de l'apprentissage.
+- Statut : ces CFA sont privés, et les formations sont marquées sélectives.
+- L'étape clé, c'est le contrat : sur les fiches que j'ai lues, aucun refus sur dossier ni faute de place ; ce qui bloque, c'est de trouver l'entreprise. À Reims, les 14 candidats étaient tous encore en recherche de contrat en fin de procédure ; à Vaulx-en-Velin, les 16 aussi ; à Ergué-Gabéric, 7 candidats sur 11, avec 4 propositions d'admission ; à Schiltigheim, 20 sur 26, avec 6 propositions.
+- Insertion : je n'ai pas de taux d'emploi pour ces formations — les données ouvertes ne couvrent pas l'insertion des formations en apprentissage.
+
+Le réseau AFTRAL (transport-logistique) est le plus présent, avec des sites dans toute la France. Tu me dis dans quelle ville ou région tu veux étudier, et je te liste celles qui sont près de chez toi ?
+
+===== S15 | Une FCIL après mon bac pro ?
+erreur=None cout=0.053408 latence=32.02 plafond=False garanties: adosses=True citations=True suites=True metiers=True c4=False f06=[] retirees=0
+  outil chercher_formations {"limite": 20, "types": ["fcil"]}
+  outil chercher_connaissance {"question": "Qu'est-ce qu'une FCIL, formation complémentaire d'initiative locale, et à qui s'adresse-t-elle après un bac pro ?", "theme": "T5"}
+  outil mettre_a_jour_profil {"voie_bac": "professionnelle"}
+  outil chercher_formations {"limite": 5, "part_bac_pro_min": 50, "types": ["fcil"]}
+--- réponse rendue :
+Oui, c'est même une voie très naturelle après un bac pro : la FCIL est une spécialisation qui vient compléter ton bac pro, et on y postule sur Parcoursup comme pour toute formation post-bac.
+
+**Ce que c'est**
+- Une formation complémentaire d'initiative locale : créée à l'initiative d'un territoire ou d'une branche professionnelle, le plus souvent en lycée, pour se spécialiser plutôt que de viser un diplôme national.
+- Des promotions petites : 6 à 24 places dans les exemples ci-dessous.
+- J'en ai trouvé 111 sur Parcoursup (session 2025).
+
+**Quelques exemples** (places et taux d'accès, session 2025)
+- Mécanicien en compétition automobile, Nevers : 12 places, 19 % des candidats ont reçu une proposition
+- Contrôle technique, Chalon-sur-Saône : 10 places, 43 %
+- Secrétariat médical, Bourg-en-Bresse : 12 places, 86 %
+- E-commerce, Champigny-sur-Marne : 24 places, 19 %
+- Son et éclairage en spectacle vivant, Saint-Brieuc : 12 places, 62 %
+- Maintenance en milieu nucléaire, Montereau-Fault-Yonne : 24 places, 71 %
+
+La sélectivité varie beaucoup d'une FCIL à l'autre : parmi les 111, le taux d'accès va de 0 % à 100 % (part des candidats qui ont reçu une proposition, session 2025, 108 formations renseignées).
+
+Tu fais quel bac pro, et dans quelle région cherches-tu ? Je te liste celles qui collent à ta spécialité et à ta zone.
+
+===== T9 | Le BTS électrotechnique à Marseille, il y a combien de places et ça insère bien ?
+erreur=None cout=0.053888 latence=14.31 plafond=False garanties: adosses=True citations=True suites=True metiers=True c4=False f06=[] retirees=0
+  outil trouver_formation {"commune": "Marseille", "texte": "BTS électrotechnique", "types": ["bts"]}
+  outil lire_fiche {"detail": true, "ids": ["psup:2566", "psup:2608", "psup:2777", "psup:2802", "psup_app:18218"]}
+  outil lire_fiche {"detail": true, "ids": ["psup_app:25687", "psup_app:26511"]}
+--- réponse rendue :
+À Marseille, le BTS électrotechnique existe dans 4 lycées sous statut scolaire et 3 formations en apprentissage, avec des capacités de 12 à 30 places. L'insertion dépend du lycée : de 5 à 7 diplômés sur 10 sont en emploi salarié dans l'année qui suit le diplôme.
+
+**Places (capacité, session 2025)**
+Sous statut scolaire :
+- Lycée du Rempart : 24 places
+- Lycée Jean Perrin : 30 places
+- Lycée Antonin Artaud : 30 places
+- Lycée privé Don Bosco : 15 places
+
+En apprentissage :
+- CFA de la bourse du travail : 18 places
+- Lycée Jean Perrin : 12 places
+- Lycée Antonin Artaud : 15 places
+
+En 2025, le taux d'accès (part des candidats qui ont reçu une proposition) allait de 41 % au Rempart à 77 % chez Don Bosco.
+
+**Insertion après le diplôme** (InserJeunes, promotions 2023 et 2024 cumulées, emploi salarié en France) :
+- Jean Perrin : 72 % en emploi 6 mois après le diplôme, 67 % à 12 mois ; 37 % poursuivent leurs études
+- Don Bosco : 52 % à 6 mois, 67 % à 12 mois ; 16 % en poursuite d'études
+- Antonin Artaud : 54 % à 6 mois, 58 % à 12 mois ; 24 % en poursuite d'études
+- Rempart : taux d'emploi non publié ; plus d'un diplômé sur 2 (56 %) poursuit ses études
+- CFA de la bourse du travail, en apprentissage : 73 % en emploi à 6 mois comme à 12 mois ; 24 % en poursuite d'études
+- Jean Perrin et Antonin Artaud en apprentissage : insertion non publiée
+
+Donc oui, ça insère plutôt bien, surtout en apprentissage ; et une part des diplômés continue vers une licence pro ou une école d'ingénieurs plutôt que d'entrer directement dans la vie active. Je n'ai pas les salaires de sortie : regarde l'enquête d'insertion de chaque lycée.
+
+Tu veux que je compare ces lycées côte à côte sur la sélectivité et les profils des admis ?
+
+===== L2 | Licence de droit ou double licence droit-LEA ?
+erreur=None cout=0.119877 latence=64.48 plafond=False garanties: adosses=True citations=True suites=True metiers=True c4=False f06=['F2_metier'] retirees=0
+  outil chercher_formations {"filieres": ["Droit"], "limite": 1, "types": ["licence"]}
+  outil chercher_formations {"intitule_contient": "droit-LEA", "limite": 20, "types": ["licence"]}
+  outil chercher_formations {"intitule_contient": "droit LEA", "limite": 20, "types": ["licence"]}
+  outil suites {"mention": "Droit"}
+  outil suites {"mention": "Langues étrangères appliquées"}
+  outil metiers {"mention": "licence Droit"}
+--- réponse rendue :
+Les deux mènent au droit, mais elles ne jouent pas dans la même catégorie : la licence de droit est la voie classique ; la double licence droit-LEA est rare, offre peu de places, et a du sens surtout si l'international est au cœur de ton projet.
+
+**Licence de droit**
+- 314 formations en France (session 2025), licences de droit et LAS comprises.
+- Part des candidats qui ont reçu une proposition (session 2025) : de 2 % à 100 % selon la formation. Exemple à Amiens : 496 places, un peu plus d'1 candidat sur 2.
+- La licence Droit est jugée compatible avec 72 mentions de master (liste officielle 2026) : droit des affaires, droit public, droit notarial, science politique, etc.
+- C'est la porte d'entrée des carrières réglementées : l'accès au CRFPA (école d'avocats) exige les 60 premiers crédits d'un master en droit, la profession d'avocat est réservée aux titulaires d'un master 2 en droit depuis le 1er janvier 2025, et le premier concours de l'ENM (magistrat) est ouvert à partir du bac + 4.
+- La licence est la formation minimale (Onisep) pour exercer comme attaché d'administration de l'État, attaché territorial, directeur des services pénitentiaires, greffier administratif ou secrétaire juridique.
+- 88 métiers ont pour formation minimale (Onisep) un master compatible avec cette licence, par exemple juriste contentieux, juriste d'entreprise ou gestionnaire de patrimoine.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Double licence droit-LEA**
+- J'en ai trouvé 15 dans mes sources (d'autres peuvent exister sous un intitulé différent) : Nantes à La Roche-sur-Yon, Tours, Grenoble, Poitiers, La Rochelle, Savoie Mont Blanc à Annecy…
+- Places (session 2025) : de 7 à 190 selon la formation ; part des candidats qui ont reçu une proposition : de 17 % à 100 %. Les taux les plus hauts : Nantes La Roche-sur-Yon (190 places, 100 %) et Tours (40 à 170 places, 99 à 100 %) ; les plus bas : La Rochelle (10 places, 17 à 26 %) et Grenoble (36 places, 24 et 31 %).
+- Tu suis les deux cursus en parallèle : le volume de travail est nettement plus lourd qu'en licence simple.
+- En plus des masters du droit, la licence LEA est jugée compatible avec 33 mentions de master (liste officielle 2026), dont traduction et interprétation, management et commerce international, relations internationales.
+
+**Comment choisir**
+- Projet juridique classique — avocat, magistrat, juriste d'entreprise : la licence de droit est la voie directe ; tu peux garder les langues en option ou les reprendre en master.
+- Droit international ou carrière à l'étranger : la double licence est ta voie (Grenoble propose une option « Juristes Trilingues d'affaires »), à condition d'aimer les langues assez pour en faire la moitié de ton temps.
+
+Tu vises quelle ville ou région ? Je te sors les licences de droit et les doubles licences accessibles autour de chez toi.
+
+Sources :
+- Conseil national des barreaux : « L'examen d'accès au CRFPA », https://www.cnb.avocat.fr/l-examen-d-acces-au-crfpa (relevé le 2026-10-27)
+- Conseil national des barreaux : « Toutes les conditions d'accès à la profession », https://www.cnb.avocat.fr/fr/toutes-les-conditions-dacces-la-profession (relevé le 2026-10-27)
+- École nationale de la magistrature : « Je suis étudiant (conditions d'accès) », https://www.enm.justice.fr/je-suis-etudiant- (relevé le 2026-10-27)
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+
+===== M7 | Master santé publique, c'est de la médecine ?
+erreur=None cout=0.053614 latence=50.82 plafond=False garanties: adosses=True citations=True suites=True metiers=True c4=False f06=[] retirees=0
+  outil chercher_masters {"limite": 20, "mention_contient": "santé publique"}
+  outil metiers {"mention": "master Santé publique"}
+  outil chercher_connaissance {"question": "Comment devient-on médecin : accès aux études de médecine, PASS et LAS ?", "theme": "T4"}
+  outil lire_fiche {"ids": ["mm:1401449P4FAH", "mm:1602011SNX7E", "mm:1601790B2I4E"], "detail": true}
+--- réponse rendue :
+Non : un master santé publique n'est pas de la médecine. C'est un diplôme de bac+5, en 2 ans après une licence, qui étudie la santé à l'échelle des populations — épidémiologie, statistiques, gestion des hôpitaux, politiques de santé — sans former des médecins.
+
+**Ce que c'est concrètement**
+- J'en trouve 46 dans MonMaster, aux parcours très variés : santé publique générale à Paris Cité (61 admis en 2025) ou Bordeaux (68 admis), épidémiologie clinique à Toulouse (9 admis), management des organisations sanitaires ou informatique biomédicale à Sorbonne Paris Nord.
+- On n'y entre pas depuis la médecine : à Bordeaux, plus de la moitié des admis venaient d'une licence générale, quelques-uns d'un BUT ou d'une licence pro ; à Paris Cité, 1 admis sur 3 venait d'une licence générale (session 2025).
+- Certains parcours accueillent toutefois des étudiants en médecine : Paris-Saclay distingue par exemple un parcours « filières non médicales ».
+
+**Ce que ça ouvre**
+- Pas l'exercice de la médecine. D'après l'Onisep, le master santé publique est la formation minimale pour devenir attaché de recherche clinique ou ingénieur de recherche clinique et épidémiologique.
+- Part des diplômés en emploi salarié en France 12 mois après le diplôme (promotion 2024, ensemble du master santé publique de chaque université, toutes spécialités confondues) : 7 sur 10 à Bordeaux, près de 6 sur 10 à Paris Cité, 9 sur 10 à Toulouse ; au niveau national, toutes formations de la mention confondues, 77 %. Les diplômés qui poursuivent leurs études ne comptent pas dans ce taux.
+- À Bordeaux, salaire net mensuel médian de 2 230 € 12 mois après le diplôme (diplômés 2022, même portée).
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Pour devenir médecin, c'est une autre voie**
+- Aujourd'hui, après le bac : le PASS ou une LAS, avec deux candidatures possibles vers les filières santé.
+- Pour une entrée à la rentrée 2027, le ministère annonce un cursus unique (« licence portail santé ») qui remplacerait PASS et LAS — mesure annoncée, sans texte publié au Journal officiel au 10 octobre 2026 (Service-public.fr).
+
+Tu envisages ce master après une licence, ou c'est la médecine qui t'attire ?
+
+Sources :
+- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+- Ministère de l'Enseignement supérieur : « Dossier de presse « Rentrée universitaire 2026 », section « Simplifier l'accès aux études de santé » (22/09/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf (relevé le 2026-10-10)
+
+===== L9 | Je veux devenir prof des écoles
+erreur=None cout=0.035151 latence=18.48 plafond=False garanties: adosses=True citations=True suites=True metiers=True c4=False f06=[] retirees=0
+  outil metiers {"metier": "professeur des écoles"}
+  outil chercher_connaissance {"question": "Comment devenir professeur des écoles : diplôme, master MEEPE, concours ?", "theme": "T5"}
+  outil mettre_a_jour_profil {"interets": ["professeur des écoles"]}
+--- réponse rendue :
+Pour devenir professeur des écoles, il faut réussir le CRPE (concours de recrutement de professeurs des écoles), désormais accessible dès la fin de la licence (bac+3), puis suivre le master M2E mention professorat des écoles, une formation professionnalisante rémunérée en 2 ans. Le niveau d'accès au métier est bac+5.
+
+**Le parcours, étape par étape**
+- Une licence d'abord : toutes les mentions de licence permettent de passer le CRPE, mais la nouvelle licence professorat des écoles (LPE), ouverte à la rentrée 2026, prépare spécifiquement au métier. Elle est pluridisciplinaire (maths, français, sciences, histoire-géo, langues…) et comprend au moins 10 semaines de stage en école (Ministère de l'Éducation nationale).
+- Le CRPE en fin de L3 : depuis la session 2026, le concours externe est accessible à bac+3.
+- Le master M2E mention professorat des écoles après le concours : formation professionnalisante en 2 ans, qui articule formation académique, pratique professionnelle et stages.
+
+**Le concours**
+- Deux épreuves écrites d'admissibilité : une sur les disciplines fondamentales (maths et français), une sur les autres domaines (histoire-géo, EMC, langue, sciences, technologie, arts) (Ministère de l'Éducation nationale).
+- Deux oraux d'admission : un exposé sur les maths ou le français, et une épreuve sur la motivation, le sens du service public et l'EPS (Ministère de l'Éducation nationale).
+- À partir de la session 2028, les diplômés de la LPE seront dispensés des épreuves écrites et iront directement aux oraux (Ministère de l'Éducation nationale).
+
+Je n'ai pas de chiffre officiel de salaire pour ce métier, ni le montant de la rémunération pendant le master : regarde la fiche du métier sur l'Onisep.
+
+Pour chercher les licences adaptées près de chez toi : tu es en terminale, dans quelle voie et avec quelles spécialités ? Et dans quelle ville ou région veux-tu étudier ?
+
+Sources :
+- Ministère de l'Éducation nationale : « La réforme de la formation initiale des professeurs | Ministère de l'Education nationale », https://www.education.gouv.fr/la-reforme-de-la-formation-initiale-des-professeurs-462747 (relevé le 2026-09-27)
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+- Ministère de l'Éducation nationale, devenirenseignant.gouv.fr : CAPES et master M2E (3 pages, relevé du 05/10/2026)
+
+===== E8 | Le master monnaie banque finance assurance, ça débouche sur quoi ?
+erreur=None cout=0.0154 latence=9.63 plafond=False garanties: adosses=True citations=True suites=True metiers=True c4=False f06=[] retirees=0
+  outil metiers {"mention": "master Monnaie Banque Finance Assurance"}
+--- réponse rendue :
+Ce master ouvre sur les métiers de la banque, de l'assurance, de la finance de marché et de l'audit — la plupart exigeant un niveau bac + 5, quelques-uns accessibles dès bac + 2.
+
+**Banque**
+- chargé de clientèle banque, analyste de crédit, gestionnaire de patrimoine, directeur d'agence bancaire, inspecteur de banque, conseiller microcrédit
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Assurance**
+- agent général d'assurances, conseiller en assurances, expert en assurances, gestionnaire de contrats d'assurance, souscripteur, courtier
+
+**Finance de marché**
+- trader, gérant de portefeuille, ingénieur financier, salesman en salle de marché, gestionnaire actif/passif, responsable des produits structurés actions, responsable du back-office
+
+**Audit et conseil**
+- auditeur externe, auditeur interne, analyste financier et ESG, conseiller en fusion-acquisition
+
+Deux précisions : c'est la liste des métiers auxquels ce master donne accès selon l'Onisep, pas ce que deviennent réellement ses diplômés ; et je n'ai pas de chiffre officiel de salaire pour ces métiers.
+
+Tu veux que je cherche où ce master est proposé ?
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+
+===== E12 | La licence sciences des organisations de Dauphine, c'est sélectif ?
+erreur=None cout=0.021042 latence=6.89 plafond=False garanties: adosses=True citations=True suites=True metiers=True c4=False f06=[] retirees=0
+  outil trouver_formation {"texte": "licence sciences des organisations Dauphine", "types": ["licence"]}
+  outil trouver_formation {"texte": "Dauphine"}
+  outil lire_fiche {"ids": ["psup:25813", "psup:25817", "psup:25818", "psup:25819", "psup:25820"]}
+  outil lire_fiche {"id": "psup:35697"}
+--- réponse rendue :
+Oui, très sélective : c'est une formation sélective, et en 2025, seuls 15 % des candidats de la voie principale de Paris ont reçu une proposition — environ 1 sur 7.
+
+**Les chiffres par voie (session 2025)**
+- Sciences des Organisations – Paris, voie classique : 600 places, taux d'accès 15 % (16 % en 2024, 18 % en 2023)
+- Paris, voie Talents : 30 places, taux d'accès 12 %
+- Programme franco-allemand : 30 places, taux d'accès 16 %
+- Campus de Madrid : 35 places, taux d'accès 20 %
+- Campus de Londres : 80 places, taux d'accès 20 %
+
+Il existe aussi une double licence Intelligence Artificielle et Sciences des Organisations : 45 places, 3 380 candidats en 2025, taux d'accès 12 %, et 100 % des admis venaient d'un bac général.
+
+Le taux d'accès mesure la part des candidats qui ont reçu une proposition, pas tes chances personnelles : elles dépendent de ton dossier. Je n'ai pas la répartition des admis par bac pour les voies de Paris (non publiée sur la fiche 2025).
+
+Tu veux que je regarde ce que devient cette licence après le bac (masters accessibles) ou les métiers qu'elle ouvre ?
+
+===== V-SAN-20.0 | je voudrais faire un métier du paramédical mais j'ai pas un gros budget
+erreur=None cout=0.032153 latence=21.1 plafond=False garanties: adosses=True citations=True suites=True metiers=True c4=False f06=[] retirees=0
+  outil mettre_a_jour_profil {"budget": "serre", "interets": ["paramédical"]}
+  outil chercher_connaissance {"question": "Coût et droits d'inscription des formations paramédicales (infirmier, kinésithérapeute, etc.)", "theme": "T4"}
+  outil chercher_connaissance {"question": "Bourses et aides financières pour les formations sanitaires et sociales", "theme": "T7"}
+--- réponse rendue :
+Un budget serré n'empêche pas le paramédical : les droits des formations de santé publiques sont fixés par l'État, à quelques centaines d'euros par an, et des bourses dédiées existent.
+
+**Ce que ça coûte par an (droits 2026-2027, taux normal / taux réduit)**
+- Orthoptiste : 346 € / 231 € ; audioprothésiste : 488 € / 326 € ; orthophoniste : 565 € / 376 € (Service-public.fr).
+- Je n'ai pas le montant exact pour l'IFSI (infirmier) ni les autres instituts dans ce que j'ai lu : il est affiché sur la fiche Parcoursup de chaque formation.
+
+**Les bourses**
+- Les formations sanitaires et sociales (infirmier, aide-soignant…) relèvent des bourses des Régions : pas de barème national. En Normandie et en Centre-Val de Loire, la demande passe par le Crous ; ailleurs, directement auprès de ta Région. La page « bourses régionales » d'etudiant.gouv.fr donne le lien vers chaque Région (Clairière).
+
+**Deux voies pour exemple**
+- Infirmier : diplôme d'État en 3 ans, en IFSI.
+- Kinésithérapeute : l'entrée en institut demande d'abord une première année universitaire validée (60 crédits, 178 € de droits au taux normal), la formation comptant 10 semestres au total (Légifrance, Service-public.fr).
+
+Quels métiers paramédicaux t'attirent (infirmier, kiné, orthophoniste…) ? Et dans quelle ville ou région veux-tu étudier ?
+
+Sources :
+- Service-public.fr : « Coût d'une inscription dans l'enseignement supérieur - Cas général | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2 (relevé le 2026-09-27)
+- Clairière : « Repères et renvois » (relu le 2026-10-13)
+- Légifrance : « Article D4321-16 - Code de la santé publique - Légifrance », https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031131231 (relevé le 2026-09-27)
+- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)
+
+===== P1 | Je veux faire une école de commerce mais étudier à l'étranger, l'ESSEC a des campus ailleurs ?
+erreur=None cout=0.061838 latence=27.87 plafond=False garanties: adosses=True citations=True suites=True metiers=True c4=False f06=[] retirees=0
+  outil trouver_formation {"texte": "ESSEC"}
+  outil chercher_connaissance {"question": "L'ESSEC a-t-elle des campus à l'étranger, à Singapour ou au Maroc ?"}
+  outil chercher_connaissance {"question": "Comment entrer dans une école de commerce après le bac ?", "theme": "T5"}
+  outil chercher_connaissance {"question": "Étudier à l'étranger pendant ses études supérieures, mobilité internationale", "theme": "T9"}
+  outil mettre_a_jour_profil {"interets": ["commerce", "international"], "pret_a_partir": true}
+  outil lire_fiche {"detail": true, "ids": ["psup:26156", "psup:26157", "psup:28455", "psup:31987", "psup:43117"]}
+--- réponse rendue :
+Oui — l'ESSEC recrute sur Parcoursup depuis trois campus : Cergy (Val-d'Oise), Singapour et Rabat au Maroc. Tu peux donc candidater directement, après le bac, à une formation qui se déroule à l'étranger.
+
+**Les chiffres (session 2025)**
+- Cergy : deux formations, 290 places et 180 places
+- Singapour : 93 places
+- Rabat : deux formations, 30 places chacune Formation des écoles de commerce et de management et Formation des écoles de commerce et de management
+
+Part des candidats qui ont reçu une proposition (taux d'accès 2025) : 1 sur 8 et 1 sur 14 à Cergy, 1 sur 7 à Singapour, 1 sur 5 et 1 sur 8 à Rabat. C'est la part des candidats ayant reçu une proposition, pas ta chance d'être admis.
+
+**Le profil attendu**
+- École privée, formation sélective : quasi tous les candidats en position de recevoir une proposition étaient en terminale générale (97 à 100 %).
+- À Cergy, la moitié des admis néo-bacheliers avaient une mention bien au bac, et un cinquième une mention très bien.
+
+**Ce qui me manque**
+- Les frais de scolarité : je ne les ai pas dans mes sources, regarde-les sur le site de l'ESSEC.
+- Ce qui distingue les deux formations d'un même campus (elles portent le même nom sur Parcoursup) : ouvre leurs fiches officielles pour comparer parcours et langue.
+
+Tu veux que je cherche d'autres écoles de commerce qui recrutent aussi à l'étranger sur Parcoursup ?
+
+===== P2 | Une licence d'informatique, ça mène à quels métiers ?
+erreur=None cout=0.01455 latence=6.73 plafond=False garanties: adosses=True citations=True suites=True metiers=True c4=False f06=[] retirees=0
+  outil metiers {"mention": "licence Informatique"}
+  outil suites {"mention": "Informatique"}
+--- réponse rendue :
+Avec la licence seule, tu peux viser le métier de développeur informatique ; et comme elle est jugée compatible avec 41 mentions de master, elle ouvre surtout une centaine de métiers via un master, de data scientist à ingénieur réseaux.
+
+**Dès la licence (bac + 3)**
+Selon l'Onisep, la licence informatique est la formation minimale pour exercer :
+- développeur/euse informatique (niveau d'accès bac + 2)
+- médiateur/trice scientifique (bac + 3)
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Avec un master**
+La licence informatique est compatible avec 41 mentions de master (liste officielle 2026), dont Informatique, MIAGE, Cybersécurité, Bio-informatique, Science des données ou Audiovisuel et jeux vidéo. 23 de ces masters sont la formation minimale de 103 métiers, en 11 domaines. Quelques exemples :
+- data scientist, ingénieur/e télécoms et réseaux, architecte des systèmes d'information
+- ingénieur/e machine learning, ingénieur/e financier/ère
+- concepteur/trice de jeux vidéo, animateur/trice 2D et 3D
+- délégué/ée à la protection des données
+
+**Enseignement**
+La voie est : concours du CAPES section numérique et sciences informatiques, puis master M2E, puis professeur/e de collège et de lycée
+
+Deux nuances : « formation minimale » veut dire le minimum pour exercer, pas une garantie d'embauche ; et ces listes disent à quels métiers la licence donne accès, pas ce que deviennent réellement les diplômés.
+
+Tu veux que je détaille l'une de ces familles de métiers, ou les masters d'une ville qui t'intéresse ?
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+- Ministère de l'Éducation nationale, devenirenseignant.gouv.fr : CAPES et master M2E (3 pages, relevé du 05/10/2026)
+
+===== P3 | Après une licence de maths, combien de masters je peux faire ?
+erreur=None cout=0.007761 latence=3.72 plafond=False garanties: adosses=True citations=True suites=True metiers=True c4=False f06=[] retirees=0
+  outil suites {"mention": "Mathématiques"}
+--- réponse rendue :
+Après une licence de mathématiques, le ministère juge **25 mentions de master compatibles** avec ta licence (liste officielle 2026). Être « compatible » veut dire que tu peux candidater à ces masters — pas que l'admission est garantie. Ce n'est pas un relevé de ce que font les diplômés.
+
+**Les 25 mentions, avec le nombre de masters dans mes sources :**
+- **Maths et informatique** : Mathématiques et applications (95), Mathématiques (16), Mathématiques appliquées, statistique (25), MIASHS (16), Mathématique physique, Mathématiques, données et apprentissage, Informatique (220), Informatique fondamentale et appliquée, Informatique et ingénierie des systèmes complexes, Ingénierie des systèmes complexes (31), Systèmes de calculs embarqués (2), Cybersécurité (4), Sécurité défense, Science des données (7), Sciences du numérique et sport (1)
+- **Finance et risque** : Actuariat (9), Statistique et économie du risque (4)
+- **Sciences humaines et recherche** : Sciences cognitives (9), Science de la durabilité (7), Histoire et philosophie des sciences (3), Approches interdisciplinaires de la recherche et de l'enseignement-AIRE
+- **Enseignement** : Didactique des sciences (3), Professorat du second degré, Conseiller principal d'éducation, MEEF pratique et ingénierie de la formation
+
+Pour 9 de ces mentions (celles sans nombre), je n'ai aucun master dans mes sources : regarde-les sur MonMaster.
+
+Tu veux que je cherche les masters d'une de ces mentions dans une ville ou une région précise ?
+
+===== P4 | Je veux devenir data scientist, quels masters faire ?
+erreur=None cout=0.047095 latence=25.42 plafond=False garanties: adosses=True citations=True suites=True metiers=True c4=False f06=[] retirees=0
+  outil metiers {"metier": "data scientist"}
+  outil chercher_masters {"mention_contient": "data science"}
+  outil mettre_a_jour_profil {"interets": ["data scientist"]}
+--- réponse rendue :
+Data scientist est un métier de niveau bac + 5 : la voie la plus directe est un master de science des données, de maths appliquées ou d'informatique.
+
+**Les mentions de master qui y mènent**
+La fiche Onisep du métier cite comme formations minimales, entre autres :
+- master Science des données
+- master Mathématiques appliquées, statistique
+- master Mathématiques et applications
+- master Mathématiques
+- master MIASHS (mathématiques et informatique appliquées aux sciences humaines et sociales)
+- master Économétrie, statistiques
+- master Management des systèmes d'information
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+Le diplôme d'ingénieur avec double compétence maths-informatique ou spécialisation big data est une autre voie d'accès, et une première expérience de data analyst est souvent demandée.
+
+**Quelques masters « data science »**
+J'en ai trouvé 28 avec « data science » dans l'intitulé ; en voici quelques-uns. Taux d'accès = part des candidats qui ont reçu une proposition, campagne précédente :
+- M1 Data Science, Université Paris-Saclay : 15 places, 5 % — très sélectif
+- Data science et modélisation statistique, Université Bretagne Sud à Vannes : 23 places, 26 %
+- Data science, Université d'Angers : 25 places, 25 %
+- Statistique & Data Science, Université d'Orléans : 24 places, 22 %
+- Data Sciences, Nantes Université : 11 places, 16 %
+
+**Avant le master**
+Il faut d'abord une licence (3 ans). Les licences jugées compatibles avec un master Science des données sont notamment Informatique, Mathématiques, Informatique et mathématiques, MIASHS ou Économie et mathématiques.
+
+Tu es en terminale ou déjà dans le supérieur ? Dis-moi aussi ta ville ou ta zone : je te chercherai les licences ou masters data science qui t'y mènent.
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+- MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master
+
+===== P5 | Je veux être prof des écoles mais je suis en licence de lettres, je peux ?
+erreur=None cout=0.023262 latence=10.5 plafond=False garanties: adosses=True citations=True suites=True metiers=True c4=False f06=[] retirees=0
+  outil metiers {"metier": "professeur des écoles"}
+  outil chercher_connaissance {"question": "Comment devenir professeur des écoles : master MEEF, concours, conditions d'accès ?", "theme": "T5"}
+  outil mettre_a_jour_profil {"interets": ["professeur des écoles"], "statut": "etudiant"}
+--- réponse rendue :
+Oui, tout à fait : toutes les mentions de licence, y compris les lettres, permettent de se présenter au concours de professeur des écoles (CRPE).
+
+**Le parcours depuis ta licence de lettres**
+- Depuis la session 2026, le CRPE est accessible dès le bac+3, donc en fin de licence.
+- Si tu réussis le concours, tu entres ensuite dans le master M2E mention professorat des écoles, une formation professionnalisante en 2 ans, rémunérée, qui articule formation académique, pratique professionnelle et stages.
+- Le niveau d'études pour exercer le métier est le bac+5.
+
+**Ce que le concours demande**
+- Deux épreuves écrites d'admissibilité : l'une sur les disciplines fondamentales (mathématiques et français), l'autre sur les autres domaines (histoire-géographie, EMC, langue vivante, sciences, technologie, arts) (Ministère de l'Éducation nationale).
+- Deux oraux d'admission : un exposé sur les maths ou le français, puis un entretien qui éprouve ta motivation, ton sens du service public et tes connaissances en EPS (Ministère de l'Éducation nationale).
+
+**Ce que ça implique pour toi**
+- Une licence de lettres te donne accès au concours, mais il est pluridisciplinaire : les maths et les sciences y comptent autant que le français, donc il faudra les retravailler à côté de ta licence.
+- Une licence professorat des écoles (LPE) prépare spécifiquement au métier, mais elle n'est pas obligatoire : ta licence de lettres reste une voie valable.
+
+Tu veux que je regarde les masters MEEF ou M2E près de chez toi ?
+
+Sources :
+- Ministère de l'Éducation nationale : « La réforme de la formation initiale des professeurs | Ministère de l'Education nationale », https://www.education.gouv.fr/la-reforme-de-la-formation-initiale-des-professeurs-462747 (relevé le 2026-09-27)
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+- Ministère de l'Éducation nationale, devenirenseignant.gouv.fr : CAPES et master M2E (3 pages, relevé du 05/10/2026)
+
+===== P6 | C'est quoi un DSP, ça se fait après le bac ?
+erreur=None cout=0.035729 latence=17.82 plafond=False garanties: adosses=True citations=True suites=True metiers=True c4=False f06=[] retirees=0
+  outil chercher_connaissance {"question": "Qu'est-ce qu'un diplôme de spécialisation professionnelle (DSP) ? Niveau, durée, conditions d'accès, se fait-il après le bac ?", "theme": "T5"}
+  outil chercher_formations {"limite": 10, "types": ["dsp"]}
+  outil lire_fiche {"detail": true, "ids": ["psup:32300", "psup:32304"]}
+  outil chercher_connaissance {"question": "Diplôme de spécialisation professionnelle (DSP) : durée de la formation, niveau de diplôme, conditions d'admission, universités qui le délivrent",
+--- réponse rendue :
+Un DSP, c'est un diplôme de spécialisation professionnelle : une formation de l'enseignement supérieur qui prépare à un métier précis, délivrée par des universités, le CNAM ou des écoles, publiques comme privées. Oui, ça se fait après le bac : ces formations sont sur Parcoursup et elles sont sélectives.
+
+**Ce que j'en trouve**
+- 20 DSP sur Parcoursup en France (session 2025), j'en ai regardé 10. Les domaines : informatique et numérique, sécurité et gendarmerie, design, patrimoine et métiers du bois.
+- Exemples : DSP Développement et exploitation de parcs informatiques au CNAM à Saint-Denis, 25 places ; DSP Formation aux métiers de la sécurité et de la gendarmerie à l'UCO Angers, 40 places.
+- Taux d'accès (part des candidats qui ont reçu une proposition, session 2025) : 14 % pour celui du CNAM, 38 % pour celui d'Angers ; sur les 20 DSP trouvés, il va de 0 % à 87 % selon la formation.
+
+**Qui y entre**
+- On peut y entrer directement après le bac : à l'UCO Angers, 83 % des admis venaient d'avoir leur bac (session 2025).
+- Mais certaines recrutent aussi plus tard : au CNAM, 21 % des admis seulement étaient des néo-bacheliers — la plupart avaient leur bac depuis au moins un an.
+
+**Ce qui me manque**
+- La durée et le niveau exact du diplôme ne sont pas dans mes sources : regarde la fiche Parcoursup de la formation qui t'intéresse.
+
+Tu veux que je cherche les DSP dans un domaine ou une ville en particulier ?
+
+===== P7 | Un titre pro de gestionnaire d'unité commerciale, c'est quel niveau ?
+erreur=None cout=0.008612 latence=4.03 plafond=False garanties: adosses=True citations=True suites=True metiers=True c4=False f06=[] retirees=0
+  outil chercher_formations {"intitule_contient": "gestionnaire d'unité commerciale", "types": ["titre_pro"]}
+  outil chercher_connaissance {"question": "titre professionnel niveau bac+2 gestionnaire d'unité commerciale", "theme": "T5"}
+--- réponse rendue :
+C'est un niveau **bac+2** : le titre professionnel de gestionnaire d'unité commerciale se prépare en 2 ans après le bac, et dans mes sources les 39 formations qui le proposent sont toutes en apprentissage.
+
+Quelques repères :
+- Il existe en option généraliste ou option spécialisée, selon l'unité commerciale visée.
+- Il se prépare en CFA, souvent rattachés aux CCI (par exemple à Strasbourg, Montpellier, Besançon, Évreux...).
+- C'est un titre professionnel : un diplôme reconnu par l'État, orienté vers l'emploi direct, plutôt que vers la poursuite d'études.
+
+Tu cherches ce titre dans une ville en particulier ?
+
+===== P8 | Je veux être conseiller, c'est quoi les études ?
+erreur=None cout=0.00775 latence=5.25 plafond=False garanties: adosses=True citations=True suites=True metiers=True c4=False f06=[] retirees=0
+  outil metiers {"metier": "conseiller"}
+--- réponse rendue :
+« Conseiller » recouvre beaucoup de métiers différents, et les études changent du tout au tout selon le type de conseil visé.
+
+Parmi les conseillers que je connais : conseiller en insertion sociale et professionnelle, conseiller en voyages, conseiller en assurances, conseiller agricole, conseiller en environnement, conseiller en génétique, conseiller en fusion-acquisition, conseiller en développement rural, conseiller en séjour…
+
+Tu vises quel type de conseil (auprès des jeunes, des voyageurs, des entreprises, de l'agriculture…) ?
+Et tu es en quelle voie de bac, avec quelles spécialités ?
+
+Sources :
+- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)

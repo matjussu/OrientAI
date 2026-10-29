@@ -61,11 +61,12 @@ def _lire(nom: str) -> list[dict]:
 
 # ── Références ─────────────────────────────────────────────────────────────────────────────
 def test_c1_c2_relues_11874_et_l1_l3_relus_11869():
-    cs = [x for x in _lire("correspondance_for_lot4.csv") if x["niveau"] == "cs"]
+    # Train P2 (B225) : les CS du lot L4 proposés le 28/10 ont leur propre compte (test_couverture_lot4).
+    cs = [x for x in _lire("correspondance_for_lot4.csv") if x["niveau"] == "cs" and not x["note"].startswith("B225")]
     assert [(x["noeud"], x["FOR"], x["mode"], x["statut"], x["message"]) for x in cs] == [
         (CS_CYBER, "FOR.8513", "diplome", "valide", "11874"), (CS_SNO, "FOR.6826", "diplome", "valide", "11874")]
     d = sorted((x["mention_noeud"], x["metier"], x["statut"], x["message"]) for x in _lire("liens_metiers_decides.csv")
-               if x["mention_noeud"].startswith("dn:cs:"))
+               if x["mention_noeud"].startswith("dn:cs:") and x["message"] != "13739")   # P2 : CS du lot L4 à part
     assert d == [(CS_CYBER, "met:MET.298", "valide", "11869"), (CS_CYBER, "met:MET.554", "valide", "11869"),
                  (CS_SNO, "met:MET.554", "valide", "11869")]
 
@@ -83,10 +84,15 @@ def test_extrait_de_l_arrete_porte_les_options_a_vers_a_et_b_vers_b():
 @SANS_BASE
 def test_m_82_certificats_sur_82_avec_un_metier():
     con = lecture()
-    cs = {r[0] for r in con.execute("SELECT id FROM formation WHERE intitule LIKE 'Certificat de Spécialisation%'")}
+    # Lot L4 : la garantie porte sur les CS d'avant le lot ; les CS entrés par le lot (domaine_regle « SPEC: ») n'ont encore
+    # aucun métier (B225, relecture) : aucun ne doit en recevoir sans ligne relue.
+    cs = {r[0] for r in con.execute("SELECT id FROM formation WHERE intitule LIKE 'Certificat de Spécialisation%' "
+                                    "AND coalesce(domaine_regle, '') NOT LIKE 'SPEC:%'")}
     avec = {r[0] for r in con.execute("SELECT DISTINCT l.de FROM lien_lu l JOIN metier_lu m ON m.de = l.vers "
                                       "WHERE l.nature = 'releve_de' AND l.vers LIKE 'dn:cs:%'")}
-    assert len(cs) == 82 and avec == cs
+    du_lot = {r[0] for r in con.execute("SELECT id FROM formation WHERE intitule LIKE 'Certificat de Spécialisation%' "
+                                        "AND domaine_regle LIKE 'SPEC:%'")}
+    assert len(cs) == 82 and avec == cs and not (avec & du_lot)
 
 
 @SANS_BASE
@@ -409,9 +415,12 @@ def test_b3a_la_phrase_nomme_ce_que_la_base_relie():
     con = sqlite3.connect(f"file:{BASE}?mode=ro", uri=True)
     # Lot 1 éco-gestion : le DCG relié (13393) entre dans la phrase ; écart classé par T-ECO-ANCIENNES, règle écrite
     # avant (docs/domaines/eco_gestion/lot1/RAPPORT-lot1.md, section 5). Mesuré le 22/10 sur 83e045a43393 et 3bf1c42f6f27.
+    # Base P2 (7bcdbbe0b031, 29/10, B246) : + les types du lot L4 reliés par B225 (13739) ; l'étape du CRPE (B201) n'y entre pas (B270).
     assert mt.phrase_relies(con) == ("des licences, des masters, des doctorats, des BUT, des BTS, des certificats de "
-                                     "spécialisation, des diplômes de santé et le DCG")
-    assert mt.phrase_relies(con) in mt.pas_relie(con)
+                                     "spécialisation, des diplômes de santé, le DCG, des diplômes du travail social, "
+                                     "des DN MADE, des DNA, des DEUST, des DEJEPS et des titres professionnels")
+    # Train P2 (B225, 13739) : la phrase n'est plus montrée au modèle (jargon de base) ; elle reste calculée et vérifiée.
+    assert mt.pas_relie(con) == mt.PAS_DE_METIERS and "relié" not in mt.PAS_DE_METIERS.split("ni de")[0]
 
 
 @SANS_BASE
@@ -429,4 +438,4 @@ def test_b3c_un_type_relie_sans_libelle_fait_echouer_l_ouverture(tmp_path):
 def test_b3d_levier_relies_fige(monkeypatch):
     con = sqlite3.connect(f"file:{BASE}?mode=ro", uri=True)
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "relies_fige")
-    assert mt.pas_relie(con) == mt.PAS_RELIE
+    assert mt.phrase_relies(con) == mt.RELIES
