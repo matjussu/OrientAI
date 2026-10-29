@@ -16,6 +16,21 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 29/10/2026, 18h00 Paris : banc de capture et éclaireur de la voie (b) JOUÉS ET LUS (Claudette 2), en attente
+
+- Go de Matteo 13795.
+- **Capture** : `results/multiversion/2026-10-29_capture_reflexion/RAPPORT.md`, 19 tours, 2,230681 USD. Choix d'outil
+  52 % des recherches ; réécritures dues 5 fois sur 6 à des chiffres (forme des chiffres 35 % de leur raisonnement).
+- **Éclaireur (b)** : `results/multiversion/2026-10-29_eclaireur_voie_b/RAPPORT.md`, 16 tours par bras, 4,468219 USD.
+  - Critère 1 TOMBÉ (4 échéances contre 3 ; aucune due à l'appel, l'écart vient d'avant la rédaction) ; critères 2, 3,
+    4 tenus.
+  - 1 réécriture contre 6, (b) moins chère.
+  - Forme dégradée par le rendu du lot : B297, B298 (nouveaux), phrase retirée de V-MAT-02.1 (cause supposée).
+- Pièges du jour : deux faux arrêts d'artefact (lanceur appelé conversation par conversation) ; `pgrep -f` qui se trouve
+  lui-même (attendre sur un PID nommé) ; lecture du critère 4 corrigée deux fois.
+- Plage BACKLOG : B299 libre, puis B300 à B319.
+- Suite : décision de Jarvis et Matteo.
+
 ## 29/10/2026, 17h30 Paris : branchement de la voie (b) FAIT (v2rb), deux bancs proposés, en attente du go (Claudette 2)
 
 - Règles proposées : `docs/chiffres/REGLE-eclaireur-voie-b.md` (instrument figé 51025a386f53, 11 conversations neuves,

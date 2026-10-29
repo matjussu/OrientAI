@@ -1,0 +1,115 @@
+{
+ "tours": [
+  "V-INF-11.0",
+  "V-INF-12.0",
+  "V-INF-14.0",
+  "V-INF-14.1",
+  "V-INF-16.0",
+  "V-INF-21.0",
+  "V-MAT-02.0",
+  "V-MAT-02.1",
+  "V-MAT-04.0",
+  "V-SAN-04.0",
+  "V-SAN-04.1",
+  "V-SAN-12.0",
+  "V-SAN-19.0",
+  "V-SAN-19.1",
+  "V-SAN-20.0",
+  "V-SAN-20.1"
+ ],
+ "bras": {
+  "A": {
+   "echeances": [
+    "V-INF-14.0",
+    "V-SAN-12.0",
+    "V-SAN-20.1"
+   ],
+   "erreurs": [],
+   "latence_mediane": 73.88,
+   "secours": {
+    "V-INF-14.0": "fiches",
+    "V-SAN-12.0": "brouillon",
+    "V-SAN-20.1": "brouillon"
+   },
+   "reecritures": 6,
+   "cout_facture": 2.304873
+  },
+  "B": {
+   "echeances": [
+    "V-INF-14.0",
+    "V-SAN-04.1",
+    "V-SAN-12.0",
+    "V-SAN-20.1"
+   ],
+   "erreurs": [],
+   "latence_mediane": 80.005,
+   "secours": {
+    "V-INF-14.0": "brouillon",
+    "V-SAN-04.1": "vide",
+    "V-SAN-12.0": "vide",
+    "V-SAN-20.1": "brouillon"
+   },
+   "reecritures": 1,
+   "cout_facture": 2.163346
+  }
+ },
+ "criteres": {
+  "1_echeances": {
+   "A": 3,
+   "B": 4,
+   "tenu": false
+  },
+  "2_duree": {
+   "A": 73.88,
+   "B": 80.005,
+   "rapport": 1.083,
+   "tenu": true
+  },
+  "3_paires": {
+   "valeurs_ecrites_depuis_un_jeton": 89,
+   "a_relire": "a_relire.md, section 2",
+   "tenu": "à la relecture"
+  },
+  "4_mot_change_servi": {
+   "tours_verifies": 6,
+   "ecarts": {},
+   "tenu": true
+  }
+ },
+ "releves": {
+  "appels": 10,
+  "sautes": {
+   "V-INF-14.0": null,
+   "V-SAN-04.0": "échéance proche (-2.1 s restantes)",
+   "V-SAN-04.1": null,
+   "V-SAN-12.0": null,
+   "V-SAN-19.0": "aucun chiffre adossé",
+   "V-SAN-20.1": null
+  },
+  "replis": {
+   "V-INF-16.0": "texte changé",
+   "V-MAT-04.0": "texte changé"
+  },
+  "jetons_poses": 92,
+  "jetons_ecartes": 0,
+  "discordants": {
+   "V-INF-11.0": [
+    {
+     "jeton": "[[psup:2815#Taux d'accès~]]",
+     "ecrit": "1 candidat sur 2",
+     "valeur": 44.0
+    }
+   ]
+  },
+  "phrases_retirees_apres_pose": {
+   "V-MAT-02.1": [
+    "Le parcours DEFI Mathématiques est l'une des deux portes d'entrée de la licence de maths à l'Université de Rennes : une petite promotion de [[psup:19164#Places]], plus sélective que le portail classique.",
+    "[[psup:19164#Places]], chiffre stable depuis 2023."
+   ]
+  },
+  "duree_appel_mediane": 8.6645,
+  "effort_envoye": [
+   "low"
+  ]
+ }
+}
