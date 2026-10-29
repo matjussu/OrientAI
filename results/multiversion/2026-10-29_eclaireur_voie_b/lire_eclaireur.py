@@ -41,7 +41,7 @@ def mot_change(t: dict) -> str | None:
         return None
     # Un jeton discordant est remplacé par le code par `chiffres.FICHE` (`pose_jetons.appliquer`) : c'est un texte du
     # code à la place d'un nombre, pas un mot changé par le modèle (correction du 29/10, vue sur V-INF-11.0).
-    j = j.replace(ch.FICHE, "[[fiche:code#remplace]]")
+    j = j.replace(ch.FICHE, "[[psup:0#remplace par le code]]")
     morceaux = ch.VALEUR.split(j)
     # `split` rend les groupes capturés du motif (identifiant, libellé) : on ne garde que le texte entre les jetons.
     litteraux = morceaux[::3]

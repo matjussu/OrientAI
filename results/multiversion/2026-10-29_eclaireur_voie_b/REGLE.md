@@ -144,3 +144,9 @@ Relevés à part, qui ne décident pas :
 - **Correction** : ce texte est lu comme un remplacement du code. Témoin hors ligne : un vrai mot changé rougit toujours.
 - **Défaut de rendu relevé (B297)** : derrière un modificateur, le texte casse la phrase (« Près d'(chiffre à vérifier
   sur sa fiche officielle) a reçu… »).
+- **Correction de la correction** (même jour) : la première version (`cdb3b386`) remplaçait ce texte par un faux jeton dont
+  l'identifiant ne correspondait pas au motif des jetons. Le cas restait donc compté comme un mot changé, alors que
+  l'avenant ci-dessus le disait corrigé. Le témoin l'a montré juste après le commit.
+  - Corrigé : identifiant de forme valide.
+  - Témoin revu : texte juste, rien ; texte du code à la place d'un nombre, rien ; mot changé, rouge.
+  - Tours lus à ce point : 5 vérifiés, 0 écart.
