@@ -210,15 +210,36 @@ def test_r4_drapeau_pose_vu_par_la_sante_et_le_canary(monkeypatch):
 
 # ─────────────────────────── l'enregistrement du banc le recopie ───────────────────────────
 
-def test_banc_l_appel_coupe_et_son_texte_arrivent_dans_l_enregistrement(monkeypatch):
+def _versions_du_lanceur_servies_par_client_cerveau() -> list[str]:
+    """Toutes les versions du lanceur qui descendent de `V2I` (servies par `src.api.v2.demarrer()`, donc par
+    `ClientCerveau` chez Scaleway). Le 29/10, le test ne passait que par `V2I` : `V2J`, dont héritent `v2r` et `v2r9`,
+    redéfinit `ask` sans la recopie, et le rejeu payant du raisonnement n'a rien enregistré (0,99 USD,
+    `results/multiversion/2026-10-29_rejeu_raisonnement/`). Lister les classes jouées, pas une classe de base."""
+    import importlib
+    import pkgutil
+    from src.eval.multiversion import versions
+    from src.eval.multiversion.versions.v2i import V2I
+    noms = []
+    for m in pkgutil.iter_modules(versions.__path__):
+        v = getattr(importlib.import_module(f"src.eval.multiversion.versions.{m.name}"), "VERSION", None)
+        if isinstance(v, type) and issubclass(v, V2I):
+            noms.append(m.name)
+    assert {"v2i", "v2j", "v2r", "v2r9"} <= set(noms), noms       # une liste vide ne prouverait rien
+    return sorted(noms)
+
+
+@pytest.mark.parametrize("module", _versions_du_lanceur_servies_par_client_cerveau())
+def test_banc_l_appel_coupe_et_son_texte_arrivent_dans_l_enregistrement(monkeypatch, module):
     """`appels` du banc ne garde que les appels aboutis : l'appel coupé et son texte doivent venir de `appels_cerveau`
-    (`versions/v2i._appels_cerveau`, recopié par le lanceur), sur le tour en erreur comme sur le tour abouti."""
+    (`versions/v2i._appels_cerveau`, recopié par le lanceur), sur le tour en erreur comme sur le tour abouti, pour
+    chaque version réellement jouée."""
+    import importlib
     import threading
     from types import SimpleNamespace
     from src.eval.multiversion.lanceur import _jouer_conversation
-    from src.eval.multiversion.versions.v2i import V2I
     from src.v2.conversations import Memoire
 
+    classe = importlib.import_module(f"src.eval.multiversion.versions.{module}").VERSION
     monkeypatch.setenv(DRAPEAU, "1")
     flux = TransportFlux(Faux(list(FLUX_COUPE), FLUX_TEXTE),
                          horloge=Horloge(0.0, 1.0, 50.0, 100.0, 121.0, 121.5, 0.0, 1.0, 2.0, 3.0))
@@ -229,11 +250,11 @@ def test_banc_l_appel_coupe_et_son_texte_arrivent_dans_l_enregistrement(monkeypa
             c.chat.complete(model=cerveau.MODELE_SCALEWAY, messages=MESSAGES, timeout_ms=120_000)
             return {"reponse": "R.", "sources": [], "trace": {}}
 
-    v = V2I.__new__(V2I)
-    v.nom, v.modele, v._local = "v2i", "glm-5.3", threading.local()
+    v = classe.__new__(classe)
+    v.modele, v._local = "glm-5.3", threading.local()
     v.service = SimpleNamespace(memoire=Memoire(), fabriquer=lambda: (c, Pipeline()))
     coupe, abouti = _jouer_conversation(v, {"id": "Q1", "persona": "p", "turns": ["q1", "q2"]}, "banc")
     assert coupe["error"].startswith("ReadTimeout") and coupe["appels"] == []
-    assert [(a["echec"], a["raisonnement_texte"]) for a in coupe["appels_cerveau"]] == \
+    assert [(a["echec"], a["raisonnement_texte"]) for a in coupe["appels_cerveau"] or []] == \
         [("ReadTimeout", "Je compare Aix et Saint-Charles.")]
-    assert [a["raisonnement_texte"] for a in abouti["appels_cerveau"]] == [""] and len(abouti["appels"]) == 1
+    assert [a["raisonnement_texte"] for a in abouti["appels_cerveau"] or []] == [""] and len(abouti["appels"]) == 1

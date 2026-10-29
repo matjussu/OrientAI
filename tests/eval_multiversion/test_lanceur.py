@@ -132,3 +132,39 @@ def test_premiers_tours_joue_le_tour_0_seul_et_ne_le_rejoue_pas(resultats):
     assert sorted((x["id"], x["turn"]) for x in lignes) == sorted((k, 0) for k in longues)
     lanceur.jouer(v, "lot0", "t", limite=longues, log=lambda *_: None, premiers_tours=1)
     assert v.appels == 2
+
+
+class AvecRaisonnement(Fausse):
+    def __init__(self, texte):
+        super().__init__()
+        self.texte = texte
+
+    def ask(self, question, history):
+        r = super().ask(question, history)
+        if self.texte is not None:
+            r["appels_cerveau"] = [{"fournisseur": "scaleway", "raisonnement_texte": self.texte}]
+        return r
+
+
+@pytest.mark.parametrize("texte", [None, ""])
+def test_exige_raisonnement_arrete_apres_le_premier_tour_sans_texte(resultats, texte):
+    """Condition de Jarvis du 29/10 : un tour sans texte de raisonnement (recopie absente, ou texte vide) arrête le
+    lanceur avant la conversation suivante ; on ne paie jamais deux fois pour rien."""
+    v = AvecRaisonnement(texte)
+    stats = lanceur.jouer(v, "lot0", "t", limite=["L01", "L02", "L03"], log=lambda *_: None, premiers_tours=1,
+                          exige_raisonnement=True)
+    assert v.appels == 1 and stats["arret"].startswith("L01.0 : aucun texte de raisonnement")
+
+
+def test_exige_raisonnement_laisse_jouer_quand_le_texte_est_la(resultats):
+    v = AvecRaisonnement("Je compare.")
+    stats = lanceur.jouer(v, "lot0", "t", limite=["L01", "L02", "L03"], log=lambda *_: None, premiers_tours=1,
+                          exige_raisonnement=True)
+    assert v.appels == 3 and stats["arret"] is None
+
+
+def test_sans_l_exigence_le_tour_sans_texte_ne_l_arrete_pas(resultats):
+    """Témoin : le même banc sans l'option joue tout, c'est bien elle qui arrête."""
+    v = AvecRaisonnement(None)
+    assert lanceur.jouer(v, "lot0", "t", limite=["L01", "L02", "L03"], log=lambda *_: None,
+                         premiers_tours=1)["arret"] is None and v.appels == 3

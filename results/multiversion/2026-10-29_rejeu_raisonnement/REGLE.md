@@ -62,3 +62,19 @@ Source : `appels_cerveau` de chaque tour (une entrée par appel, échecs compris
    Script : `lire_rejeu.py` (sortie `lecture.json`), écrit après le jeu, motifs recopiés de cette section.
 4. **Ce que le rapport dit** : la lecture par tour, A contre B ; le comptage ; la recommandation de voie mise à jour
    ((a), (b) ou (c), proposition section 3). Rien sur la prod : remis à Jarvis pour Matteo.
+
+## 5. Passage 1 (29/10, 11h02 à 11h12) : rien d'enregistré, et avenant pour le passage 2
+
+- **Joué** : V-INF-03.0, 11.0, 14.0, A et B ; arrêt sur la réserve avant V-INF-05 (0,988 + 0,25 > 1,20). **0,987746 USD
+  facturés** (`budget.json`). Lu : `PASSAGE-1.md`.
+- **Défaut** : `appels_cerveau` vaut None sur les 6 tours. `V2J` (dont héritent `v2r` et `v2r9`) redéfinit `ask` et
+  n'avait pas reçu la recopie ; le test de `d7fe7353` passait par `V2I` seule. La capture du transport marchait
+  (témoins), le relevé est mort avec le processus.
+- **Correctif** (0 USD, commit du passage 2) : recopie dans `V2J.ask` ; le test passe par chaque version du lanceur qui
+  descend de `V2I` (11 versions), témoin rouge sur le code d'avant (9 versions rouges, toutes celles de `V2J`).
+- **Condition de Jarvis** : `--exige-raisonnement`, le lanceur s'arrête après tout tour sans un texte de raisonnement non
+  vide dans `appels_cerveau` (`lanceur.controle_raisonnement`, testé, témoin sans l'option). `jouer.sh` le pose.
+- **Passage 2, sur nouveau go de Matteo seulement** : mêmes règles que les sections 1 et 2, tag
+  `2026-10-29_rejeu_raisonnement_p2` (registre de budget neuf, plafond 1,20), V-INF-03, 11, 14 (`CONVS`), et le bras A
+  recopie aussi `src/eval/multiversion/versions/v2j.py` du commit du passage 2 (6 fichiers). Empreintes et témoins
+  relevés de nouveau avant le premier appel.

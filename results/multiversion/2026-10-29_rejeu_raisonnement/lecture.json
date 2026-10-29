@@ -1,0 +1,56 @@
+{
+ "V-INF-03.0": {
+  "A": {
+   "latence_s": 121.4,
+   "erreur": null,
+   "secours": "brouillon",
+   "cout_facture_usd": 0.183111,
+   "longueur_reponse": 3541,
+   "appels": []
+  },
+  "B": {
+   "latence_s": 122.77,
+   "erreur": null,
+   "secours": "fiches",
+   "cout_facture_usd": 0.109569,
+   "longueur_reponse": 7437,
+   "appels": []
+  }
+ },
+ "V-INF-11.0": {
+  "A": {
+   "latence_s": 81.2,
+   "erreur": null,
+   "secours": null,
+   "cout_facture_usd": 0.105894,
+   "longueur_reponse": 2118,
+   "appels": []
+  },
+  "B": {
+   "latence_s": 120.6,
+   "erreur": null,
+   "secours": "brouillon",
+   "cout_facture_usd": 0.169275,
+   "longueur_reponse": 2331,
+   "appels": []
+  }
+ },
+ "V-INF-14.0": {
+  "A": {
+   "latence_s": 122.4,
+   "erreur": null,
+   "secours": "fiches",
+   "cout_facture_usd": 0.208184,
+   "longueur_reponse": 10138,
+   "appels": []
+  },
+  "B": {
+   "latence_s": 122.48,
+   "erreur": null,
+   "secours": "fiches",
+   "cout_facture_usd": 0.211713,
+   "longueur_reponse": 8050,
+   "appels": []
+  }
+ }
+}

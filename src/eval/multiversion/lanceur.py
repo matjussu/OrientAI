@@ -212,14 +212,26 @@ def _par_fournisseur(version, rec: dict) -> tuple[dict[str, float], int]:
     return par_f, nm
 
 
+def controle_raisonnement(tours: list[dict]) -> str | None:
+    """Rejeu du raisonnement (condition de Jarvis du 29/10, après un rejeu payé qui n'a rien enregistré) : chaque tour
+    doit porter au moins un appel au cerveau avec un texte de raisonnement non vide (`appels_cerveau`, drapeau
+    `ORIENTIA_BANC_RAISONNEMENT`). Sinon le lanceur s'arrête après ce tour, avant d'en payer un autre."""
+    for t in tours:
+        if not any(a.get("raisonnement_texte") for a in t.get("appels_cerveau") or []):
+            return (f"{t['id']}.{t['turn']} : aucun texte de raisonnement enregistré (appels_cerveau "
+                    f"{'vide' if not t.get('appels_cerveau') else 'sans raisonnement_texte'})")
+    return None
+
+
 def jouer(version, banc: str, tag: str, limite: list[str] | None = None, log=print,
           empreinte_attendue: dict | None = None, plafonds: dict[str, float] = PLAFONDS_USD,
           budget_tag: str | None = None, reserves: dict[str, float] | None = None,
-          premiers_tours: int | None = None) -> dict:
+          premiers_tours: int | None = None, exige_raisonnement: bool = False) -> dict:
     """`budget_tag` : registre de budget d'un autre tag (l'essai à blanc compte dans le budget de la référence).
     `reserves` : réserve minimale par conversation (`Budget`). `premiers_tours` : chaque conversation est jouée jusqu'à
     ce tour seulement (rejeu du raisonnement, ordre 2026-10-28-0840 : les coupures visées sont au tour 0) ; une
-    conversation tronquée est complète à ce nombre de tours."""
+    conversation tronquée est complète à ce nombre de tours. `exige_raisonnement` : arrêt dès qu'un tour n'a aucun texte
+    de raisonnement enregistré (`controle_raisonnement`)."""
     items, sha = charger_banc(banc)
     if premiers_tours:
         items = [{**it, "turns": it["turns"][:premiers_tours]} for it in items]
@@ -293,6 +305,8 @@ def jouer(version, banc: str, tag: str, limite: list[str] | None = None, log=pri
             # Arrêt propre à une version (v2 : pannes, garantie rouge ; CONTRAT-etape3 section 9).
             if arret is None and hasattr(version, "arret"):
                 arret = version.arret(run_tours)
+            if arret is None and exige_raisonnement:
+                arret = controle_raisonnement(tours)
             soumettre()
 
     stats = {"at": dt.datetime.now().astimezone().isoformat(timespec="seconds"), "version": version.nom,

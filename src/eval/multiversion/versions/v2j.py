@@ -5,7 +5,7 @@ champ `aide` (l'encart ajouté par le code, 12275 et 12305), lu par le juge déd
 Matteo."""
 from __future__ import annotations
 
-from src.eval.multiversion.versions.v2i import V2I
+from src.eval.multiversion.versions.v2i import V2I, _appels_cerveau
 
 # P6 (arrêt sur pannes) : comptée sur le banc joué. Le vertical a 79 tours ; le banc des familles neuves est compté par
 # son propre fichier (REGLE du banc v2j).
@@ -43,13 +43,14 @@ class V2J(V2I):
         except Exception as e:
             e.usage, e.appels = releve.par_modele(), [vars(a) for a in releve.appels]
             e.cout_facture_usd = cout_facture(releve)
+            e.appels_cerveau = _appels_cerveau(releve)
             raise
         return {"reponse": r["reponse"], "aide": r.get("aide"), "sources": [
                     {"titre": s["id"], "etablissement": None, "ville": None, "source": s["source_id"], "score": None,
                      "texte": ""} for s in r["sources"]],
                 "source_positions": [], "usage": releve.par_modele(), "appels": [vars(a) for a in releve.appels],
                 "cout_facture_usd": cout_facture(releve), "cache": releve.cache_par_modele(),
-                "trace": r["trace"], "modele": self.modele}
+                "appels_cerveau": _appels_cerveau(releve), "trace": r["trace"], "modele": self.modele}
 
 
 VERSION = V2J
