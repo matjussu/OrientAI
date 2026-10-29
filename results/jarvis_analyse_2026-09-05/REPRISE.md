@@ -16,6 +16,20 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 29/10/2026, ~17h10 Paris : prod v2s PRÉPARÉE, sans geste ; attente de l'ordre de prod (Matteo 13802 en cours)
+
+**Suite : à l'ordre de prod de Jarvis, `docs/prod/PROCEDURE-prod-v2s.md` dans l'ordre : §1 relevés, §2 PR #297 prête,
+§3.2 rejeu court chez Scaleway (payant, sur go, plafond 1,00), §4 base sur le volume (`base_c_20261029_v2s/`), §5
+variable en `--skip-deploys` puis fusion (merge-approval relayé), §6 témoins (`results/demo/2026-10-29-v2s-prod-temoins/
+temoins_prod.py`), §7 retour arrière d'un bloc si un témoin rougit. Rien sur Railway ni `main` avant l'ordre.**
+
+- #297 : brouillon, base `main` (a0726e11, ancêtre), MERGEABLE ; CI verte sur e05a3d6a (dernier code), en cours sur la
+  tête (docs et résultats seulement depuis).
+- Témoin d'image sur 842cf6a2 : 9/9 sur la base P2, refus sur la base L3 ; retour arrière à sec : arbre = `main`.
+- Fait mesuré : 1er appel au cerveau de 8 449 à 8 470 jetons en v2s (v2r 7 726 à 7 827) ; seuil du témoin de prod à 8 600.
+- Base à déposer : a54f69f9a042 (404 889 600 octets), manifeste 958987d98378 (1 000 102) ; copie hors /tmp dans
+  `~/projets/.orientia-bases-ref/`.
+
 ## 29/10/2026, ~17h00 Paris : RECETTE P2 TERMINÉE, verdict NON CONCLUANT (D1b), à trancher par Matteo
 
 **Suite : décision de Matteo sur le verdict (rapport `results/multiversion/2026-10-29_recette_v2s/RAPPORT.md`, présenté

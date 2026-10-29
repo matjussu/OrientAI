@@ -13,3 +13,9 @@ v2 refusé : {'ok': False, 'raison': "ce n'est pas le cerveau mesuré : base_sha
 ## Dans l'image
 /app/src/v2/metiers_pages.json (2 435 octets, pages du CRPE), /app/src/v2/sigles_base.json (85 154 octets, base P2),
 V06_FAMILLES_TOTAL présent dans metiers.py (B272), B273 dans verificateur.py.
+
+# Témoin d'image rejoué sur la tête 842cf6a2 (29/10/2026 ~17h05 Paris, après B276, B277, B278) : orientia-v2s:842cf6a2
+Positif, base P2 a54f69f9a042 / manifeste 958987d98378 en /app/data/embeddings/base_c_20261029_v2s/ : /health 9 clés sur 9, prêt ~10 s, 353,4 Mo.
+Négatif, base de prod L3 53587eaf2615 au même chemin : 0 sur 9, « ce n'est pas le cerveau mesuré : base_sha256 = 53587eaf2615 au lieu de a54f69f9a042 ».
+Dans l'image : 3 copies du corpus des chaînes (B277), src/v2/metiers_chaines.json (B278, 14 072 octets).
+Retour arrière à sec (clone jetable) : fusion de 842cf6a2 dans main a0726e11 puis revert -m 1 : arbre identique à main, src_v2_sha bcfb243c8b67, ATTENDU v2r.
