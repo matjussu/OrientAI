@@ -78,3 +78,10 @@ Source : `appels_cerveau` de chaque tour (une entrée par appel, échecs compris
   `2026-10-29_rejeu_raisonnement_p2` (registre de budget neuf, plafond 1,20), V-INF-03, 11, 14 (`CONVS`), et le bras A
   recopie aussi `src/eval/multiversion/versions/v2j.py` du commit du passage 2 (6 fichiers). Empreintes et témoins
   relevés de nouveau avant le premier appel.
+- **Go de Matteo 13779 (29/10, 11h14)**, avec sa demande : « il faut éviter ce genre d'erreur ». Pré-vol du passage 2,
+  29/10, sur la tête d0ba3919 : bras A = archive de origin/main a0726e11 plus les 6 fichiers de d0ba3919 (hors de
+  `src/v2`, A et B ont les mêmes `src`, comparés fichier à fichier) ; témoins verts (`temoins_demarrage.jsonl`, deux
+  dernières lignes) : A bcfb243c8b67 / 6cc3df7891b4, B 78f49c3c8ff8 / b403fa4aefd9, base 53587eaf2615, corpus
+  7854a6a1a048, cerveau Scaleway sans anomalie, aucun levier, capture armée par le transport du bras, `/health` la montre.
+  Le test de la recopie appelle le `ask` des classes `v2r` et `v2r9` elles-mêmes (instanciées sans `__init__`, qui
+  démarrerait le service sur la base).
