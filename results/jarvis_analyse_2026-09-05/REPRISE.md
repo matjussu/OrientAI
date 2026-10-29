@@ -16,6 +16,29 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 29/10/2026, ~08h20 Paris : CHECKPOINT après le crash d'Ubuntu du 28/10 vers 12h01 (cause non établie)
+
+**Suite, dans l'ordre, chaque construction et chaque suite sur le tour de Jarvis : B284 (libellés des trois champs
+`part_acces_*` dans `data/reference/champs_etape_c.csv`, voir plus bas) ; reconstruction de la base P2 finale (témoin :
+elle doit redonner 80174b854543, canonique f05826971606, sans B284 ; avec B284, la table `champ` change seule, à prouver
+par le diff) ; B246 et les témoins figés re-tirés ; suite complète (lancée le 28/10, interrompue par le crash, mettre
+à part `test_domaines.py` et `test_socle_debouches.py`, ~11 Go de basetemp, joués un par un) ; test d'accès P2 rejoué ;
+empreintes sur `git archive` ; rapport des prérequis à Jarvis. 0 USD dépensé par Claudette 1 ; index calculé par Jarvis.**
+
+- Tête poussée avant ce commit : 6ab76bc3 (B261, la fiche cite 33 501 formations). Ce commit ajoute l'index du corpus
+  `data/procedures/embeddings-mistral-embed-2312-page.npz` (d75a0d61adc4, calculé par Jarvis le 28/10 après le refus
+  de `railway run` par le classifieur ; accepté par `Corpus.index_semantique()` sur le corpus db0b7fe0e6fb, 29/10).
+- La base P2 finale du 28/10 (80174b854543 / f05826971606, 33 547 formations, diff dans
+  `docs/couverture/p2/mesures/diff_base_l4_p2_finale.txt`) vivait dans le scratchpad, perdu au crash : à reconstruire.
+  La copie dans `data/processed/` du worktree : à vérifier par son sha avant usage. La base L4 de référence des diffs
+  (a664df8297eb) est à reconstituer aussi si le diff doit être rejoué.
+- B284 (Jarvis, 28/10) : libellés « Accès des terminales (general|techno|pro) » -> « Part des terminales générales
+  (technologiques, professionnelles) parmi les candidats pouvant recevoir une proposition ». Mesure qui l'établit :
+  `docs/cerveau/etape4/CONTRAT-etape4.md`, section 3.4 (26/09 : les trois séries somment à 100 sur 2 935 fiches sur
+  2 939 ; répartition par série, pas un taux). Aucun test ne cite l'ancien libellé (grep du 28/10 : seule la docstring
+  de `src/eval/controle_definitions.py`). Construction de plus acceptée par Jarvis.
+- Disque : C: à 32 Go libres (ménage de Matteo après le crash).
+
 ## 28/10/2026, ~13h20 Paris : train P2, relecture P2 recopiée (13739), B232 B225 B269 B261 codés, attente du tour
 
 **Suite : construction FINALE dès que Jarvis rend le tour (Claudette 2 joue son éclaireur) ; puis diff contre la base L4,
