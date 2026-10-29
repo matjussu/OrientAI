@@ -526,9 +526,10 @@ def test_b285_nom_hors_des_parentheses_du_modele_et_apres_chaque_formation():
                  "(Aix-Marseille Université - Site d'Aix-en-Provence (Montperrin)).")
     deux = ch.nommer("Taux d'accès : [[psup:39214#Taux d'accès]] et [[psup:39213#Taux d'accès]].", VALEURS, IDS,
                      PAR_ID)[0]
-    assert deux == ("Taux d'accès : [[psup:39214#Taux d'accès]] (Aix-Marseille Université - Site de Marseille Saint "
-                    "Charles) et [[psup:39213#Taux d'accès]] (Aix-Marseille Université - Site d'Aix-en-Provence "
-                    "(Montperrin)).")
+    # plusieurs formations : en fin de proposition, dans l'ordre, jamais au milieu de la phrase (Jarvis, 29/10)
+    assert deux == ("Taux d'accès : [[psup:39214#Taux d'accès]] et [[psup:39213#Taux d'accès]] (dans l'ordre : "
+                    "Aix-Marseille Université - Site de Marseille Saint Charles ; Aix-Marseille Université - Site "
+                    "d'Aix-en-Provence (Montperrin)).")
 
 
 def test_b285_proposition_deja_juste_inchangee():

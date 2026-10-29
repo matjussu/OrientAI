@@ -85,7 +85,11 @@ Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_V2 :
 - `citation_autre_fiche` : la citation prend le texte publié de n'importe quelle fiche lue, pas celle de son identifiant ;
 - `fraction_de_ses_ignoree` : « un tiers de ses admis » n'est pas lu (B281) ;
 - `fraction_eleve_large` : toute fraction est prise pour celle de l'élève dès qu'il en a dit une (B283) ;
-- `compte_voeux_large` : tout « N vœux » est pris pour un compte des formations désignées (B282).
+- `compte_voeux_large` : tout « N vœux » est pris pour un compte des formations désignées (B282) ;
+- `portee_nationale_nommee` : une valeur nationale ou d'université est traitée comme une valeur de la formation, donc
+  nommée par B285 (défaut de l'éclaireur ciblé du 29/10) ;
+- `nom_par_proposition` : le nom est écrit à chaque proposition, même quand le bloc parle déjà de cette formation ;
+- `fraction_des_brute` : la forme orale reste « 1 sur 2 des diplômés ».
 """
 from __future__ import annotations
 
@@ -101,7 +105,8 @@ PROMPTS_CHIFFRES = ("v9",)
 SABOTAGES = ("rendu_decale", "jeton_non_rendu_accepte", "chiffre_libre_laisse", "lieu_concurrent_ignore",
              "arrondi_hors_regle", "jeton_brut_garde", "derives_absents", "valeur_hors_phrase_acceptee",
              "nom_toujours_complet", "portee_absente", "nom_secours_autre_formation", "citation_autre_fiche",
-             "fraction_de_ses_ignoree", "fraction_eleve_large", "compte_voeux_large")
+             "fraction_de_ses_ignoree", "fraction_eleve_large", "compte_voeux_large", "portee_nationale_nommee",
+             "nom_par_proposition", "fraction_des_brute")
 ESPACES_FORMATION = ("psup", "psup_app", "mm")
 
 JETON = re.compile(rf"\[\[({_ID})((?:\|[^\[\]|\n]+)+)\]\]")
@@ -530,6 +535,29 @@ def _non_rendu(x: dict) -> bool:
     return x["motif"] == "non_rendu" or "identifiant non rendu" in x["motif"]
 
 
+# Forme orale suivie de son nom (éclaireur ciblé du 29/10, PIE-02.0 : « c'est plutôt 1 sur 2 des diplômés ») : le code
+# écrit « 1 diplômé sur 2 » pour les noms de cette table fermée, et le pourcentage (« 48 % des diplômés ») sinon.
+_NOMS_FRACTION = {"diplomes": ("diplômé", "diplômés"), "candidats": ("candidat", "candidats"),
+                  "admis": ("admis", "admis"), "etudiants": ("étudiant", "étudiants"), "eleves": ("élève", "élèves"),
+                  "inscrits": ("inscrit", "inscrits"), "bacheliers": ("bachelier", "bacheliers"),
+                  "sortants": ("sortant", "sortants"), "apprentis": ("apprenti", "apprentis")}
+_FRACTION_DES = re.compile(VALEUR.pattern + r"(?P<suite>\s+(?:des|de ces|de ses|de leurs)\s+(?P<nom>[\wÀ-ÿ]+))")
+
+
+def _forme_orale_nommee(j: dict, m: re.Match) -> str | None:
+    """« N nom(s) sur D » à la place de « [[id#...~]] des noms », ou « X % des noms » ; None si rien à changer."""
+    d, v, _ = j["valeurs"][0]
+    if not d.get("fraction") or v["unite"] != "pct" or _leve("fraction_des_brute"):
+        return None
+    f = _fraction(v["valeur"] + (1 if _leve("rendu_decale") else 0))
+    formes = _NOMS_FRACTION.get(norme(m.group("nom")))
+    if f is None:
+        return None
+    if formes is None:
+        return f"{ecrire_valeur(v, dict(d, fraction=False), False)}{m.group('suite')}"
+    return f"{f[0]} {formes[0] if f[0] == 1 else formes[1]} sur {f[1]}"
+
+
 def rendre(texte: str, valeurs: list[dict], ids_rendus, par_id: dict,
            textes: list[str] | None = None) -> tuple[str, list[dict], list[dict]]:
     """Texte rendu, valeurs écrites (au format des chiffres adossés du vérificateur), jetons invalides. Un jeton
@@ -579,7 +607,14 @@ def rendre(texte: str, valeurs: list[dict], ids_rendus, par_id: dict,
             court = (f is not None and not _leve("nom_toujours_complet") and nom_court(f)
                      and len(courts.get(norme(nom_court(f)), ())) == 1 and _type_dit(f, _contexte(lignes, k, m.start())))
             return f"{nom_court(f) if court else nom(j['id'], par_id)} [[{j['id']}]] ({corps})"
-        sortie.append(PLAGE.sub(un, VALEUR.sub(un, JETON.sub(un, ligne))))
+        def oral(m):
+            j = par_jeton.get(m.group(0)[:m.start("suite") - m.start()])
+            txt = _forme_orale_nommee(j, m) if j and j.get("seule") else None
+            if txt is None:
+                return m.group(0)
+            ecrites.extend(_record(v, ligne) for _, v, _ in j["valeurs"])
+            return txt
+        sortie.append(PLAGE.sub(un, VALEUR.sub(un, JETON.sub(un, _FRACTION_DES.sub(oral, ligne)))))
     return "\n".join(sortie), ecrites, invalides
 
 
@@ -786,6 +821,28 @@ def _designes(texte: str) -> set[str]:
     return set(MARQUEUR_SIMPLE_ID.findall(texte)) | {m.group(1) for m in JETON.finditer(texte)}
 
 
+# Portée d'une valeur, pour la règle de même proposition et le nom écrit par B285 (éclaireur ciblé du 29/10,
+# `results/multiversion/2026-10-28_eclaireur_chiffres_cible/RAPPORT.md`, section 3 : B285 avait accolé le nom d'une
+# formation à un chiffre national, PIE-02.0 et V-MAT-02.0 ; décision de Jarvis du 29/10). Portées relevées dans les
+# traces du 28/10 : `formation` ; sans portée, `insertion.*` (InserSup de la mention dans l'établissement : le chiffre de
+# la formation), `procedure`, `scei2025.*` ; `nationale`, `national` (InserSup national, SIES santé) ; `universite`
+# (capacités de 2e année santé) ; `predecesseur` (insertion du BTS prédécesseur).
+# - FORMATION : la règle s'applique, B285 nomme ;
+# - HORS : la valeur ne dit rien d'une formation : hors de la règle, jamais nommée ;
+# - le reste (prédécesseur, sans portée hors insertion) : la règle stricte s'applique, jamais nommée (une paire hors
+#   proposition reste suspecte : réécriture, puis retrait).
+PORTEES_HORS = ("nationale", "national", "universite")
+
+
+def classe_portee(v: dict) -> str:
+    p = v.get("portee")
+    if p in PORTEES_HORS and not _leve("portee_nationale_nommee"):
+        return "hors"
+    if p == "formation" or (p is None and v["cle"].startswith("insertion.")) or p in PORTEES_HORS:
+        return "formation"
+    return "stricte"
+
+
 def valeurs_hors_phrase(texte: str, valeurs: list[dict] | None = None) -> list[dict]:
     """Jetons de valeur dont la proposition (phrase, ou partie entre deux « ; ») ne désigne pas leur formation par son
     marqueur ou son jeton de nom, ou en désigne une autre, ou écrit une autre année que celle de la valeur.
@@ -800,6 +857,9 @@ def valeurs_hors_phrase(texte: str, valeurs: list[dict] | None = None) -> list[d
     for ligne in (texte or "").split("\n"):
         for prop in _PROPOSITION.split(ligne):
             vals = [m for m in VALEUR.finditer(prop) if not est_ensemble(m.group(1)) and not est_citation(m.group(2))]
+            resolues = {m.group(0): resoudre(m.group(1), analyser(m.group(2))[0], valeurs)[0] if valeurs is not None
+                        else None for m in vals}
+            vals = [m for m in vals if not (resolues[m.group(0)] and classe_portee(resolues[m.group(0)]) == "hors")]
             if not vals:
                 continue
             noms = _designes(prop)
@@ -810,13 +870,16 @@ def valeurs_hors_phrase(texte: str, valeurs: list[dict] | None = None) -> list[d
             hors = VALEUR.sub(" ", JETON.sub(" ", sans_dates))
             for m in vals:
                 motifs, suspect = [], False
+                v = resolues[m.group(0)]
                 if m.group(1) not in noms:
                     motifs.append("formation non désignée dans la phrase")
-                    suspect = bool(noms)            # B285 : la proposition désigne une autre formation, pas la sienne
+                    # B285 : la proposition désigne une autre formation, pas la sienne ; ou la valeur n'est pas de
+                    # portée formation, et le code ne la nommera pas
+                    suspect = bool(noms) or bool(v and classe_portee(v) == "stricte")
                 elif len(tous) > 1:
                     motifs.append("plusieurs formations désignées dans la phrase")
+                    suspect = bool(v and classe_portee(v) == "stricte")
                 if valeurs is not None:
-                    v, _, _ = resoudre(m.group(1), analyser(m.group(2))[0], valeurs)
                     ecrites = set(_ANNEE_ECRITE.findall(hors))
                     if v and _annee(v["cle"]) and ecrites and _annee(v["cle"]) not in ecrites:
                         motifs.append(f"année écrite {', '.join(sorted(ecrites))}, valeur de {_annee(v['cle'])}")
@@ -841,10 +904,17 @@ def _hors_parentheses(prop: str, pos: int) -> int:
     return i if profondeur == 0 else pos
 
 
+_BLOC = re.compile(r"^\s*(?:#|\*\*[^*]+\*\*\s*:?\s*$)")
+
+
 def nommer(texte: str, valeurs: list[dict], ids_rendus, par_id: dict) -> tuple[str, list[dict]]:
-    """B285 : à côté des valeurs hors proposition non suspectes, le nom de leur formation, une fois par proposition : en
-    fin de proposition si une seule formation est en jeu, sinon après la dernière valeur de chacune ; toujours hors des
-    parenthèses du modèle. Le nom court (B253) sauf si une autre formation désignée a le même. Rend (texte, noms écrits)."""
+    """B285 : le nom de leur formation à côté des valeurs hors proposition non suspectes, de portée formation.
+    - Une seule formation en jeu dans la proposition : son nom en fin de proposition, hors des parenthèses du modèle ;
+      plusieurs : en fin de proposition, « (dans l'ordre : A ; B) », jamais au milieu de la phrase (forme demandée par
+      Jarvis le 29/10, après l'éclaireur ciblé : « 82 % (IUT ...) des admis à Aix »).
+    - Un nom par bloc : pas de nom si la dernière formation désignée ou nommée dans le bloc (lignes jusqu'à une ligne
+      vide ou un intertitre) est déjà celle de la valeur, et elle seule (V-MAT-02.1 : 5 fois le même nom complet).
+    - Le nom court (B253) sauf si une autre formation désignée a le même. Rend (texte, noms écrits)."""
     designes = set(MARQUEUR_SIMPLE_ID.findall(texte or "")) | {m.group(1) for m in JETON.finditer(texte or "")} | {
         m.group(1) for m in VALEUR.finditer(texte or "") if not est_ensemble(m.group(1))}
     courts: dict[str, set] = {}
@@ -862,8 +932,10 @@ def nommer(texte: str, valeurs: list[dict], ids_rendus, par_id: dict) -> tuple[s
         court = nom_court(f)
         return court if court and len(courts.get(norme(court), ())) <= 1 else nom(id_, par_id)
 
-    ecrits, sortie = [], []
+    ecrits, sortie, dernier = [], [], None
     for ligne in (texte or "").split("\n"):
+        if not ligne.strip() or _BLOC.match(ligne):
+            dernier = None
         morceaux = re.split(r"((?<=[;.!?])\s+)", ligne)
         for k in range(0, len(morceaux), 2):
             prop = morceaux[k]
@@ -871,20 +943,22 @@ def nommer(texte: str, valeurs: list[dict], ids_rendus, par_id: dict) -> tuple[s
             # un jeton invalide n'a pas de paire à prouver : `rendre` écrit FICHE à sa place, sans nom
             vals = [m for m in VALEUR.finditer(prop) if m.group(0) in a_nommer
                     and resoudre(m.group(1), analyser(m.group(2))[0], valeurs)[0] is not None]
-            if not vals:
+            ids = list(dict.fromkeys(m.group(1) for m in vals))
+            designe_ici = _designes(prop)
+            if not ids:
+                if len(designe_ici) == 1:
+                    dernier = next(iter(designe_ici))
+                elif designe_ici:
+                    dernier = None
                 continue
-            derniers: dict[str, int] = {}
-            for m in vals:
-                derniers[m.group(1)] = m.end()
-            if len(derniers) == 1:
-                fin = re.search(r"[.;:!?]?\s*$", prop)
-                derniers = {next(iter(derniers)): fin.start()}
-            for id_, pos in sorted(derniers.items(), key=lambda kv: -kv[1]):
-                pos = _hors_parentheses(prop, pos)
-                n = libelle(id_)
-                prop = f"{prop[:pos]} ({n}){prop[pos:]}"
-                ecrits.append({"id": id_, "nom": n})
-            morceaux[k] = prop
+            if len(ids) == 1 and not designe_ici and ids[0] == dernier and not _leve("nom_par_proposition"):
+                continue                     # un nom par bloc : la formation est déjà celle dont parle le bloc
+            fin = _hors_parentheses(prop, re.search(r"[.;:!?]?\s*$", prop).start())
+            noms_ecrits = [libelle(i) for i in ids]
+            ajout = noms_ecrits[0] if len(ids) == 1 else "dans l'ordre : " + " ; ".join(noms_ecrits)
+            morceaux[k] = f"{prop[:fin]} ({ajout}){prop[fin:]}"
+            ecrits += [{"id": i, "nom": n} for i, n in zip(ids, noms_ecrits)]
+            dernier = ids[0] if len(ids) == 1 and len(designe_ici - set(ids)) == 0 else None
         sortie.append("".join(morceaux))
     return "\n".join(sortie), ecrits
 

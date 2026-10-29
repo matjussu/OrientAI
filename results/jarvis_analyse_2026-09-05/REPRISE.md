@@ -16,6 +16,22 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 29/10/2026, 08h40 Paris : lot du vérificateur des chiffres (branche feat/verificateur-chiffres), PAUSE mémoire
+
+Décision de Jarvis du 29/10 : le vérificateur n'entre pas dans P2 ; il devient son propre lot, avec sa propre recette
+(P2.1 ou P3). Éclaireur ciblé (go de Matteo 13753) : critère (1) tenu, (2) et (3) tombés
+(`results/multiversion/2026-10-28_eclaireur_chiffres_cible/RAPPORT.md`). Travail du lot, 0 USD, où j'en suis :
+1. **Portée (FAIT, WIP commité, tests à compléter)** : `chiffres.classe_portee` ; nationale, national, université hors
+   de la règle de même proposition et jamais nommées ; prédécesseur et autres sans portée : règle stricte, jamais
+   nommés. Levier `portee_nationale_nommee`. **Reste** : témoin rouge sur les 2 phrases réelles (PIE-02.0, V-MAT-02.0),
+   contrôle des paires qui lit la portée dans `docs/chiffres/mesures/rejeu_b285.py`, rejoué sur 24 + 10 tours.
+2. **Forme (FAIT, WIP)** : un nom par bloc (`nommer`, levier `nom_par_proposition`) ; plusieurs formations : « (dans
+   l'ordre : A ; B) » en fin de proposition, jamais au milieu ; forme orale « 1 diplômé sur 2 » au lieu de « 1 sur 2
+   des diplômés » (levier `fraction_des_brute`). **Reste** : tests de ces trois points et de leurs leviers.
+3. **Latence (À FAIRE)** : mesure hors ligne de ce qui allonge la 1re rédaction en v9 (longueur du prompt, jetons
+   écrits, forme des jetons), une piste par mécanisme, sans banc.
+4. B241 et la ligne v9-v2s : à garder prêts. Puis rapport de lot. Plage BACKLOG : B280-B299.
+
 ## 28/10/2026, 08h05 Paris : v2r (P1, base L3) EN PROD (ordre 2026-10-28-0720), tous témoins verts
 
 **Suite : PAUSE demandée par Matteo après P1 ; AUCUN ORDRE ACTIF (28/10, 08h20 Paris). Prochain chantier probable : le
