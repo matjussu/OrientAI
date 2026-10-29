@@ -54,3 +54,17 @@ et Jarvis tranche :
 - au plus 1 rejet sur 6 ;
 - durée médiane d'au plus 12 s (borne haute de la conception) ;
 - aucune paire discordante qui soit une erreur de l'appel.
+
+## 4. Passage 1 arrêté sur l'artefact, avenant pour le passage 2
+
+- **Passage 1** (29/10, après le signal de Jarvis) : 1er appel, glm-5.3 sur V-INF-02.0. Il a raisonné 4 000 jetons sur
+  4 000 en 45,6 s, sans aucun texte, et la sonde s'est arrêtée seule sur l'artefact (code 3). Dépense : 0,030530 USD.
+  Trace : `sonde_passage1_effort_non_envoye.jsonl`, `sonde.log`.
+- **Cause, mesurée hors ligne** : le SDK Mistral n'envoie `reasoning_effort` que pour `none` et `high`. Toute autre
+  valeur disparaît du corps sans erreur : l'appel est parti en effort par défaut. Noté B296 (le repli L3 de la prod pose
+  aussi « low »).
+- **Passage 2**, même go, même plafond :
+  - glm-5.3 passe par `ClientHTTP` (HTTP brut, même serveur, même clé) ; mistral-small reste sur le SDK ;
+  - avant tout appel, `temoin_corps()` vérifie que le corps envoyé porte `reasoning_effort: low`. Il est vert, alors que
+    le même contrôle appliqué au SDK trouve le réglage absent ;
+  - la dépense du passage 1 est comptée dans le plafond de 0,30 USD (`DEJA_DEPENSE_USD`).

@@ -19,6 +19,9 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, os.getcwd())
+from types import SimpleNamespace  # noqa: E402
+
+import httpx  # noqa: E402
 from mistralai.client import Mistral  # noqa: E402
 
 from src.eval.battery.config import PRICES  # noqa: E402
@@ -30,6 +33,45 @@ BORNE_APPEL_USD = 0.06          # entrée 8 000 et sortie 4 000 jetons au tarif 
 CANDIDATS = [("glm-5.3", {"reasoning_effort": "low", "max_tokens": 4000}),
              ("mistral-small-3.2-24b-instruct-2506", {"temperature": 0.0, "max_tokens": 4000})]
 PRIX_ENTREE, PRIX_SORTIE = PRICES["glm-5.3"]
+SERVEUR = "https://api.scaleway.ai"
+# Passage 1 (29/10) : glm-5.3 appelé par le SDK Mistral, qui jette `reasoning_effort="low"` sans erreur (B296) ; arrêt
+# sur l'artefact au 1er appel (4 000 jetons de raisonnement, aucun texte). Sa dépense reste comptée dans le plafond.
+DEJA_DEPENSE_USD = 0.030530
+
+
+class ClientHTTP:
+    """Client compatible OpenAI, en HTTP brut : le corps envoyé porte tous les réglages, `reasoning_effort` compris
+    (B296). Rend la même forme que le SDK pour ce que `pose_jetons.poser` lit."""
+
+    def __init__(self, cle: str, transport: httpx.BaseTransport | None = None):
+        self.http = httpx.Client(base_url=SERVEUR, headers={"Authorization": f"Bearer {cle}"}, transport=transport)
+        self.chat = self
+        self.dernier_corps: dict | None = None
+
+    def complete(self, model, messages, timeout_ms=90_000, **reglages):
+        self.dernier_corps = {"model": model, "messages": messages, **reglages}
+        r = self.http.post("/v1/chat/completions", json=self.dernier_corps, timeout=timeout_ms / 1000)
+        r.raise_for_status()
+        j = r.json()
+        u = j["usage"]
+        return SimpleNamespace(
+            choices=[SimpleNamespace(message=SimpleNamespace(content=j["choices"][0]["message"].get("content")))],
+            usage=SimpleNamespace(prompt_tokens=u["prompt_tokens"], completion_tokens=u["completion_tokens"],
+                                  completion_tokens_details=u.get("completion_tokens_details") or {}))
+
+
+def temoin_corps() -> None:
+    """Avant tout appel : le corps que ce client envoie porte bien `reasoning_effort: low` (B296)."""
+    vu = {}
+
+    def h(req):
+        vu.update(json.loads(req.content))
+        return httpx.Response(200, json={"choices": [{"message": {"content": "x"}}],
+                                         "usage": {"prompt_tokens": 1, "completion_tokens": 1}})
+    ClientHTTP("x", httpx.MockTransport(h)).complete("glm-5.3", [{"role": "user", "content": "q"}],
+                                                     reasoning_effort="low", max_tokens=10)
+    if vu.get("reasoning_effort") != "low":
+        raise SystemExit(f"ARRÊT : le corps envoyé ne porte pas reasoning_effort=low ({vu})")
 
 
 def cout(u) -> float:
@@ -38,9 +80,12 @@ def cout(u) -> float:
 
 def main() -> int:
     entrees = json.loads((ICI / "entrees.json").read_text(encoding="utf-8"))
-    client = Mistral(api_key=os.environ["SCALEWAY_API_KEY"], server_url="https://api.scaleway.ai", timeout_ms=90_000)
+    temoin_corps()
+    clients = {"glm-5.3": ClientHTTP(os.environ["SCALEWAY_API_KEY"]),
+               "mistral-small-3.2-24b-instruct-2506": Mistral(api_key=os.environ["SCALEWAY_API_KEY"], server_url=SERVEUR,
+                                                              timeout_ms=90_000)}
     sortie = (ICI / "sonde.jsonl").open("a", encoding="utf-8")
-    depense, premier = 0.0, True
+    depense, premier = DEJA_DEPENSE_USD, True
     for i, e in enumerate(entrees):
         for modele, reglages in (CANDIDATS if i % 2 == 0 else CANDIDATS[::-1]):
             if depense + BORNE_APPEL_USD > PLAFOND_USD:
@@ -48,7 +93,7 @@ def main() -> int:
                 return 2
             ligne = {"tour": e["tour"], "modele": modele, "reglages": reglages}
             try:
-                r = pj.poser(client, modele, e["reponse"], e["valeurs"], timeout_ms=90_000, **reglages)
+                r = pj.poser(clients[modele], modele, e["reponse"], e["valeurs"], timeout_ms=90_000, **reglages)
             except Exception as exc:  # noqa: BLE001 - une panne est gardée et comptée
                 ligne |= {"erreur": f"{type(exc).__name__}: {exc}"[:300]}
                 sortie.write(json.dumps(ligne, ensure_ascii=False) + "\n")
