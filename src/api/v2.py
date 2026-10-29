@@ -216,8 +216,8 @@ ATTENDU_V2R = {**ATTENDU_V2P, "src_v2_sha": "bcfb243c8b67", "corpus_sha": "7854a
 # fonctionne » au compte de la base P2, B261 ; règles des chaînes B220, B277 ; index 2e64e7f8d79f) ; base P2 de Claudette 1
 # (fichier a54f69f9a042, canonique 2384ae0c4182, 33 547 formations ; diffs : docs/couverture/p2/mesures/
 # diff_p2_finale_b284.txt puis diff_p2_finale_b276.txt). Relevées le 29/10 par `docs/couverture/p2/relever_empreintes.py`
-# lancé depuis `git archive` de 5f5d041f (src_v2_sha identique sur l'arbre).
-ATTENDU_V2S = {**ATTENDU_V2R, "src_v2_sha": "d015182226b2", "corpus_sha": "a553acf4db99",
+# lancé depuis `git archive` de 52884e20 (src_v2_sha identique sur l'arbre ; B278 compris).
+ATTENDU_V2S = {**ATTENDU_V2R, "src_v2_sha": "6bc4f7b1fc4a", "corpus_sha": "a553acf4db99",
                "base_sha256": "a54f69f9a04255ada1d52e7eb24db21e6a60709e9b1fb64be5469192beea2d9d"}
 ATTENDU = ATTENDU_V2S   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
