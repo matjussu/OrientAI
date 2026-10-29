@@ -1,4 +1,20 @@
-# Mise en prod de la v2s (P2) : procédure (écrite le 29/10/2026, NON EXÉCUTÉE)
+# Mise en prod de la v2s (P2) : procédure (écrite le 29/10/2026, sections 1 à 4 EXÉCUTÉES, STOP avant la section 5)
+
+> **État du 29/10 à 16:28Z (ordre 2026-10-29-1707, go de Matteo 13803).** §1 relevé de 16:14Z à 16:15Z : prod v2r
+> conforme (bcfb243c8b67, 53587eaf2615 / d85f7f1d4d0c, 7854a6a1a048, Scaleway, `silence_s` 15.0, `mistral_cle` ok,
+> 0 conversation active) ; 29 variables, `ORIENTIA_BASE_C_PATH` sur `base_c_20261028_v2r/`, aucune variable interdite ;
+> déploiement actif `78416130` SUCCESS (90624c9f), puis deux SKIPPED ; volume 2 153 Mo sur 5 000 ; `main` a0726e11
+> ancêtre ; code inchangé depuis 842cf6a2 ; #297 MERGEABLE, CLEAN, brouillon, CI verte ; dépôt PRIVATE. §3.2 joué :
+> 0,481840 USD, S1, E12, P3 et V-SAN-13.0 VERTS, T9 ORANGE (bascule du filet B172 sur un appel muet de Scaleway),
+> chiffres des fiches communes identiques à la recette (`results/demo/2026-10-29-v2s-rejeu-scaleway/RAPPORT.md`). §4
+> fait : base et manifeste dans `base_c_20261029_v2s/` à 16:22:01Z et 16:22:30Z (404 889 600 et 1 000 102 octets),
+> **empreinte relue sur le volume** (retéléchargés : a54f69f9a042…, 958987d98378…, identiques), `base_c_20261028_v2r/`
+> inchangé (dates du 28/10), aucun déploiement nouveau. Mémoire du service : 303 Mo à 16:14Z, **747 Mo à 16:27Z**
+> (pic sur 1 h ; limite 24 576), montée pendant les sessions SFTP du transfert ouvertes dans le conteneur (journal
+> `[railway-ssh]` de 16:22:01Z à 16:27:51Z), aucun tour servi entre-temps ; cause supposée (cache des fichiers écrits et
+> relus), non établie. **STOP avant la section 5, déplacé AVANT la variable par Jarvis** : variable et fusion
+> s'enchaînent sans pause sur son go, avec le merge-approval dans le même message, fenêtre mesurée.
+
 
 Train P2, ordre 2026-10-28-0840 ; recette du 29/10 (`results/multiversion/2026-10-29_recette_v2s/RAPPORT.md`), verdict
 non concluant sur D1b, présenté par Jarvis à Matteo avec une recommandation de prod (13802). Écrite par Claudette 1,
@@ -61,7 +77,7 @@ sous-commande). Commandes et forme des relevés : `PROCEDURE-prod-v2r.md`, secti
    inchangée, plus brouillon).
 2. CI verte sur la tête (`gh pr checks 297`), MERGEABLE.
 
-## 3. Témoin d'image (JOUÉ le 29/10) et rejeu court chez Scaleway (À JOUER sur go, payant)
+## 3. Témoin d'image et rejeu court chez Scaleway (JOUÉS le 29/10)
 
 1. **Image** (29/10, `orientia-v2s:842cf6a2`, `git archive` de 842cf6a2, `--network none`, `MISTRAL_API_KEY=factice`,
    base montée en lecture seule en `/app/data/embeddings/base_c_20261029_v2s/`, la future variable) :
@@ -78,7 +94,7 @@ sous-commande). Commandes et forme des relevés : `PROCEDURE-prod-v2r.md`, secti
    Vert si chaque tour aboutit, sans secours, chaque appel chez Scaleway, chiffres des fiches communes identiques à la
    recette, `garde_rendu` présent. **Payant : sur go de Jarvis (enveloppe du go de prod).**
 
-## 4. Base sur le volume (sur l'ordre de prod, aucun déploiement)
+## 4. Base sur le volume (FAIT le 29/10 à 16:22Z, aucun déploiement ; témoins dans l'en-tête)
 
 C'est CE fichier qui part (recette, rejeu, témoin d'image) : `data/processed/base_etape_c.sqlite` de ce worktree,
 **a54f69f9a04255ada1d52e7eb24db21e6a60709e9b1fb64be5469192beea2d9d** (404 889 600 octets), et son manifeste
@@ -155,7 +171,8 @@ Hors des minutes :15 à :35. Si un témoin de la section 6 rougit : retour arri�
 ## 8. Ce qui n'est pas établi
 
 - Le pic de mémoire en prod avec la base P2 : extrapolé (section 1), pas mesuré sur Railway.
-- La combinaison servie (v2s, filets, Scaleway) : aucun tour avant le rejeu court (section 3.2).
+- La combinaison servie (v2s, filets, Scaleway) : 5 tours au rejeu court (section 3.2), pas une mesure de qualité.
+- La hausse de mémoire du service pendant le transfert (303 à 747 Mo) : attribution supposée.
 - Le verdict de la recette est non concluant (D1b) : la décision de prod est celle de Matteo (13802 en cours).
 - Suite locale sur la tête : verte sur les fichiers rejoués le 29/10 (`docs/couverture/p2/mesures/suite_p2_*.txt`) ; la
   CI « pytest deterministe » fait foi pour le reste.
