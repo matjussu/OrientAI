@@ -109,7 +109,7 @@ SABOTAGES = ("rendu_decale", "jeton_non_rendu_accepte", "chiffre_libre_laisse", 
              "nom_toujours_complet", "portee_absente", "nom_secours_autre_formation", "citation_autre_fiche",
              "fraction_de_ses_ignoree", "fraction_eleve_large", "compte_voeux_large", "portee_nationale_nommee",
              "fraction_des_brute", "nom_ambigu_ecrit", "annee_propre_contredite", "mot_pour_mot_ignore",
-             "concordance_ignoree")
+             "concordance_ignoree", "modificateur_garde")
 ESPACES_FORMATION = ("psup", "psup_app", "mm")
 
 JETON = re.compile(rf"\[\[({_ID})((?:\|[^\[\]|\n]+)+)\]\]")

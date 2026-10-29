@@ -1,0 +1,18 @@
+{
+ "paires_concordantes": 91,
+ "echanges_possibles": 456,
+ "echanges_silencieux": 16,
+ "part_echanges_silencieux": 0.035,
+ "paires_avec_un_echange_silencieux": 12,
+ "part_paires_a_risque": 0.132,
+ "exemples": [
+  "V-INF-11.0 '44 %' : psup:2815 44.0 / psup:39214 44.0 (taux_acces@2025)",
+  "V-INF-11.0 '1 sur 3' : psup:2815 33.0 / psup:39213 34.0 (part_mention_sans_mention@2025)",
+  "V-INF-11.0 '1 sur 3' : psup:2815 33.0 / psup:39215 32.0 (part_mention_sans_mention@2025)",
+  "V-INF-11.0 '1 sur 2' : psup:2815 56.0 / psup:39213 50.0 (part_mention_ab@2025)",
+  "V-INF-11.0 '44 %' : psup:39214 44.0 / psup:2815 44.0 (taux_acces@2025)",
+  "V-INF-12.0 '100 %' : psup:36110 100.0 / psup:11820 100.0 (taux_acces@2025)",
+  "V-INF-12.0 '100 %' : psup:36110 100.0 / psup:35928 100.0 (taux_acces@2025)",
+  "V-INF-12.0 '100 %' : psup:11820 100.0 / psup:35928 100.0 (taux_acces@2025)"
+ ]
+}

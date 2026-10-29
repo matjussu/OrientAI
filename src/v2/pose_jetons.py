@@ -26,7 +26,8 @@ Les règles de paire et de portée du lot (même proposition, portée nationale)
 ensuite au texte à jetons par l'appelant.
 
 Leviers (`ORIENTIA_SABOTAGE_V2`, règle 9) : `mot_pour_mot_ignore` (toute sortie acceptée), `concordance_ignoree` (le
-nombre remplacé n'est plus comparé à la valeur désignée).
+nombre remplacé n'est plus comparé à la valeur désignée), `modificateur_garde` (un nombre concordant précédé de « plus
+de » est remplacé par sa valeur, le défaut « plus d'56 % » revient).
 """
 from __future__ import annotations
 
@@ -69,6 +70,24 @@ _MOINS = re.compile(r"^(?:un peu )?moins d(?:e\b|['’])", re.I)
 _MODIF_AVANT = re.compile(r"((?:un peu )?(?:plus|moins) d(?:e\s+|['’]\s*))$", re.IGNORECASE)
 ZONE = rf"[^\n\[\]]{{1,{CAPTURE_MAX}}}?"
 _ENVIRON_AVANT = re.compile(r"\benviron\s+$", re.IGNORECASE)
+# Éclaireur du 29/10 (B297, B298) : un modificateur juste avant le nombre, élidé ou non. Avec un nombre concordant, la
+# phrase v8 est gardée (le code écrirait une valeur exacte derrière « plus de », « plus d'56 % ») ; avec un nombre
+# discordant, le modificateur part avec lui (« Près d'(chiffre à vérifier...) »).
+_MODIF_SENS_AVANT = re.compile(r"(?:\b(?:un peu )?(?:plus|moins|près) d(?:e\s+|['’]\s*)|\bpresque\s+)$", re.IGNORECASE)
+_FRACTION_NOM = re.compile(r"^\d+\s+(\w+)\s+sur\s+\d+$", re.IGNORECASE)
+_DEBUT_PHRASE = re.compile(r"(?:^|[.!?:]\s+|\n\s*(?:[-*•]\s+)?|^\s*[-*•]\s+)$")
+
+
+def _pluriel(mot: str) -> str:
+    return mot if mot.endswith(("s", "x")) else mot + "s"
+
+
+def _a_la_place(texte: str, a: int, capture: str) -> str:
+    """Le texte écrit à la place d'un nombre discordant : « une part des candidats (chiffre à vérifier ...) » pour une
+    fraction à nom, `chiffres.FICHE` sinon ; une majuscule en début de phrase."""
+    f = _FRACTION_NOM.match(capture.strip())
+    t = f"une part des {_pluriel(f.group(1))} {ch.FICHE}" if f else ch.FICHE
+    return t[:1].upper() + t[1:] if f and _DEBUT_PHRASE.search(texte[:a]) else t
 
 _NOMBRE = re.compile(r"\d[\d\s  ]*(?:,\d+)?")
 _FRACTION = re.compile(r"(\d+)\s+(?:\w+\s+)?sur\s+(\d+)", re.IGNORECASE)
@@ -235,16 +254,26 @@ def controler(entree: str, sortie: str, valeurs: list[dict], ids_rendus) -> dict
 def appliquer(entree: str, sortie: str, valeurs: list[dict], ids_rendus) -> dict:
     """Le texte à jetons à rendre, ou la réponse v8 telle quelle si la sortie est rejetée. Un jeton dont le nombre ne
     concorde pas est remplacé par `chiffres.FICHE` (« chiffre à vérifier sur sa fiche officielle »), jamais par un
-    nombre : la paire écrite par la rédaction est suspecte (choix à valider, voir la conception, section 3)."""
+    nombre : la paire écrite par la rédaction est suspecte ; le modificateur qui le précède part avec lui (B297). Un
+    nombre concordant précédé d'un modificateur de sens (« plus de », « près de ») garde le texte v8 (B298)."""
     c = controler(entree, sortie, valeurs, ids_rendus)
     if not c["ok"] or not c["paires"]:
         return {"texte": entree, "repli": not c["ok"], **c}
     texte = (entree or "").strip()
     for p in sorted(c["paires"], key=lambda x: -x["position"][0]):
         a, b = p["position"]
+        sens = _MODIF_SENS_AVANT.search(texte[:a])
+        if p["concorde"] and sens and "modificateur_garde" not in ch._leviers():
+            p["garde_v8"] = True
+            continue
+        if not p["concorde"]:
+            if sens:
+                a = sens.start()
+            texte = texte[:a] + _a_la_place(texte, a, p["ecrit"]) + texte[b:]
+            continue
         # « environ [[...]] » : le code écrit lui-même « environ » quand son arrondi le demande ; jamais deux fois.
         avant = _ENVIRON_AVANT.search(texte[:a])
-        if avant and p["concorde"] and p["ecrit_par_le_code"].startswith("environ"):
+        if avant and p["ecrit_par_le_code"].startswith("environ"):
             a = avant.start()
-        texte = texte[:a] + (p["jeton"] if p["concorde"] else ch.FICHE) + texte[b:]
+        texte = texte[:a] + p["jeton"] + texte[b:]
     return {"texte": texte, "repli": False, **c}

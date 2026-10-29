@@ -97,7 +97,8 @@ def test_p2_plus_de_garde_son_sens_et_concorde():
     """Sonde du 29/10, V-INF-03.0 : « plus de 8 sur 10 » pour 87 % est juste."""
     r = pj.appliquer("La Salle [[psup:39214]] : plus de 4 sur 10 des candidats.",
                      "La Salle [[psup:39214]] : [[psup:39214#Taux d'accès~]] des candidats.", VALEURS, IDS)
-    assert r["paires"][0]["concorde"] and r["texte"].startswith("La Salle [[psup:39214]] : plus de [[psup:39214#")
+    # B298 : concordant derrière « plus de », la phrase v8 est gardée (le code y écrirait 44 %, faux après « plus de »)
+    assert r["paires"][0]["concorde"] and r["texte"] == "La Salle [[psup:39214]] : plus de 4 sur 10 des candidats."
     r = pj.controler("La Salle [[psup:39214]] : plus de 1 sur 2 des candidats.",
                      "La Salle [[psup:39214]] : [[psup:39214#Taux d'accès~]] des candidats.", VALEURS, IDS)
     assert not r["paires"][0]["concorde"]                  # 44 % n'est pas « plus de 1 sur 2 »
@@ -223,7 +224,7 @@ def test_p1_pres_de_garde_son_sens():
     """« près de » n'est retiré que s'il s'agit d'« environ » que le code écrira lui-même."""
     r = pj.appliquer("Saint-Charles [[psup:39214]] : près de 44 % des candidats.",
                      "Saint-Charles [[psup:39214]] : près de [[psup:39214#Taux d'accès]] des candidats.", VALEURS, IDS)
-    assert r["ok"] and r["texte"] == "Saint-Charles [[psup:39214]] : près de [[psup:39214#Taux d'accès]] des candidats."
+    assert r["ok"] and r["texte"] == "Saint-Charles [[psup:39214]] : près de 44 % des candidats."
 
 
 def test_p1_zone_du_modele_plus_large_que_le_nombre_texte_de_l_entree_garde():
@@ -275,3 +276,28 @@ def test_p2_modificateur_avec_elision(ecrit, concorde):
     sortie = e.replace(ecrit.split("d'")[-1].split("de ")[-1], "[[psup:39214#Taux d'accès~]]")
     r = pj.controler(e, sortie, VALEURS, IDS)
     assert r["ok"] and r["paires"][0]["concorde"] is concorde
+
+
+
+def test_b297_discordant_derriere_un_modificateur_phrase_entiere():
+    """Éclaireur du 29/10, V-INF-11.0 : « Près d'1 candidat sur 2 » pour 44 %. Jamais « Près d'(chiffre ...) »."""
+    r = pj.appliquer("- Saint-Charles [[psup:39214]] : 60 places. Près d'1 candidat sur 2 a reçu une proposition.",
+                     "- Saint-Charles [[psup:39214]] : 60 places. Près d'[[psup:39214#Taux d'accès~]] a reçu une "
+                     "proposition.", VALEURS, IDS)
+    assert not r["paires"][0]["concorde"]
+    assert r["texte"].endswith(f"60 places. Une part des candidats {ch.FICHE} a reçu une proposition.")
+    assert "Près d" not in r["texte"]
+
+
+def test_b298_elision_jamais_devant_une_valeur_du_code():
+    """Éclaireur du 29/10 : « plus d'56 % ». Concordant derrière « un peu moins d' », la v8 reste."""
+    e = "Montperrin [[psup:39213]] : un peu moins d'1 sur 2 des candidats."
+    r = pj.appliquer(e, e.replace("1 sur 2", "[[psup:39213#Taux d'accès~]]"), VALEURS, IDS)
+    assert r["paires"][0]["concorde"] and r["paires"][0].get("garde_v8") and r["texte"] == e
+
+
+def test_b298_falsification_modificateur_garde(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "modificateur_garde")
+    e = "Montperrin [[psup:39213]] : un peu moins d'1 sur 2 des candidats."
+    r = pj.appliquer(e, e.replace("1 sur 2", "[[psup:39213#Taux d'accès~]]"), VALEURS, IDS)
+    assert "d'[[psup:39213#" in r["texte"]                          # le défaut « plus d'56 % » revient

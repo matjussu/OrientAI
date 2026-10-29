@@ -93,7 +93,7 @@ def test_v1_nombres_rendus_par_le_code_et_appel_compte(monkeypatch):
 def test_v1_modele_et_reglages_de_l_appel():
     """L'effort passe en HTTP brut (B296), et l'instrument est celui de la règle."""
     assert v2rb.REGLAGES_POSE == {"reasoning_effort": "low", "max_tokens": 4000} and v2rb.MODELE_POSE == "glm-5.3"
-    assert v2rb.sha_instrument() == v2rb.INSTRUMENT_SHA == "51025a386f53"
+    assert v2rb.sha_instrument() == v2rb.INSTRUMENT_SHA == "43150eec0758"
 
 
 # ─────────────────────────── V2 : repli vers la prod ───────────────────────────
@@ -212,3 +212,27 @@ def test_v5_mot_change_par_l_appel_jamais_servi(monkeypatch):
                                                                                            "une réponse positive")))
     t = tour["trace"]["pose_jetons"]
     assert not t["ok"] and t["repli"] and "une proposition" in tour["answer"] and "réponse positive" not in tour["answer"]
+
+
+# ─────────────────────────── V6 : la phrase relevée seule est retirée ───────────────────────────
+
+DEUX = ("Saint-Charles [[psup:39214]] est une petite promotion de 60 places, plus sélective qu'ailleurs.\n"
+        "- 60 places, chiffre stable depuis 2024.")
+
+
+def _deux(r):
+    return r.replace("de 60 places", "de [[psup:39214#Places]]").replace("- 60 places", "- [[psup:39214#Places]]")
+
+
+def test_v6_seule_la_phrase_relevee_est_retiree(monkeypatch):
+    """Éclaireur du 29/10, V-MAT-02.1 : le même jeton dans deux phrases ; seule celle dont l'année est contredite part."""
+    tour, _, _ = jouer(monkeypatch, DEUX, transforme=_deux)
+    t = tour["trace"]["pose_jetons"]
+    assert len(t["phrases_retirees"]) == 1 and "depuis 2024" in t["phrases_retirees"][0]
+    assert "petite promotion de 60 places" in tour["answer"]
+
+
+def test_v6_falsification_retrait_par_jeton(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "retrait_par_jeton")
+    tour, _, _ = jouer(monkeypatch, DEUX, transforme=_deux)
+    assert len(tour["trace"]["pose_jetons"]["phrases_retirees"]) == 2       # le défaut du 29/10 revient

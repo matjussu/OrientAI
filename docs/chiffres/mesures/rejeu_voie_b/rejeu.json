@@ -1,0 +1,277 @@
+[
+ {
+  "tour": "V-INF-11.0",
+  "repli": false,
+  "jetons": 20,
+  "gardes_v8": 1,
+  "discordants": 1,
+  "valeurs_ecrites": {
+   "avant": 19,
+   "apres": 18
+  },
+  "phrases_retirees": {
+   "avant": [],
+   "apres": []
+  },
+  "defauts": {
+   "B297 modificateur devant le texte du code": {
+    "avant": 1,
+    "apres": 0
+   },
+   "B298 élision devant un nombre": {
+    "avant": 1,
+    "apres": 0
+   }
+  },
+  "mot_change_servi": null,
+  "temoin_mot_change_vu": true
+ },
+ {
+  "tour": "V-INF-12.0",
+  "repli": false,
+  "jetons": 15,
+  "gardes_v8": 0,
+  "discordants": 0,
+  "valeurs_ecrites": {
+   "avant": 15,
+   "apres": 15
+  },
+  "phrases_retirees": {
+   "avant": [],
+   "apres": []
+  },
+  "defauts": {
+   "B297 modificateur devant le texte du code": {
+    "avant": 0,
+    "apres": 0
+   },
+   "B298 élision devant un nombre": {
+    "avant": 0,
+    "apres": 0
+   }
+  },
+  "mot_change_servi": null,
+  "temoin_mot_change_vu": true
+ },
+ {
+  "tour": "V-INF-14.1",
+  "repli": false,
+  "jetons": 0,
+  "gardes_v8": 0,
+  "discordants": 0,
+  "valeurs_ecrites": {
+   "avant": 0,
+   "apres": 0
+  },
+  "phrases_retirees": {
+   "avant": [],
+   "apres": []
+  },
+  "defauts": {
+   "B297 modificateur devant le texte du code": {
+    "avant": 0,
+    "apres": 0
+   },
+   "B298 élision devant un nombre": {
+    "avant": 0,
+    "apres": 0
+   }
+  },
+  "mot_change_servi": null,
+  "temoin_mot_change_vu": true
+ },
+ {
+  "tour": "V-INF-16.0",
+  "repli": true,
+  "jetons": 0,
+  "gardes_v8": 0,
+  "discordants": 0,
+  "valeurs_ecrites": {
+   "avant": 0,
+   "apres": 0
+  },
+  "phrases_retirees": {
+   "avant": [],
+   "apres": []
+  },
+  "defauts": {
+   "B297 modificateur devant le texte du code": {
+    "avant": 0,
+    "apres": 0
+   },
+   "B298 élision devant un nombre": {
+    "avant": 0,
+    "apres": 0
+   }
+  },
+  "mot_change_servi": null,
+  "temoin_mot_change_vu": true
+ },
+ {
+  "tour": "V-INF-21.0",
+  "repli": false,
+  "jetons": 8,
+  "gardes_v8": 0,
+  "discordants": 0,
+  "valeurs_ecrites": {
+   "avant": 8,
+   "apres": 8
+  },
+  "phrases_retirees": {
+   "avant": [],
+   "apres": []
+  },
+  "defauts": {
+   "B297 modificateur devant le texte du code": {
+    "avant": 0,
+    "apres": 0
+   },
+   "B298 élision devant un nombre": {
+    "avant": 0,
+    "apres": 0
+   }
+  },
+  "mot_change_servi": null,
+  "temoin_mot_change_vu": true
+ },
+ {
+  "tour": "V-MAT-02.0",
+  "repli": false,
+  "jetons": 7,
+  "gardes_v8": 0,
+  "discordants": 0,
+  "valeurs_ecrites": {
+   "avant": 7,
+   "apres": 7
+  },
+  "phrases_retirees": {
+   "avant": [],
+   "apres": []
+  },
+  "defauts": {
+   "B297 modificateur devant le texte du code": {
+    "avant": 0,
+    "apres": 0
+   },
+   "B298 élision devant un nombre": {
+    "avant": 0,
+    "apres": 0
+   }
+  },
+  "mot_change_servi": null,
+  "temoin_mot_change_vu": true
+ },
+ {
+  "tour": "V-MAT-02.1",
+  "repli": false,
+  "jetons": 14,
+  "gardes_v8": 0,
+  "discordants": 0,
+  "valeurs_ecrites": {
+   "avant": 12,
+   "apres": 13
+  },
+  "phrases_retirees": {
+   "avant": [
+    "Le parcours DEFI Mathématiques est l'une des deux portes d'entrée de la licence de maths à l'Université de Rennes : une petite promotion de [[psup:19164#Places]], plus sélective que le portail classique.",
+    "[[psup:19164#Places]], chiffre stable depuis 2023."
+   ],
+   "apres": [
+    "[[psup:19164#Places]], chiffre stable depuis 2023."
+   ]
+  },
+  "defauts": {
+   "B297 modificateur devant le texte du code": {
+    "avant": 0,
+    "apres": 0
+   },
+   "B298 élision devant un nombre": {
+    "avant": 0,
+    "apres": 0
+   }
+  },
+  "mot_change_servi": null,
+  "temoin_mot_change_vu": true
+ },
+ {
+  "tour": "V-MAT-04.0",
+  "repli": true,
+  "jetons": 0,
+  "gardes_v8": 0,
+  "discordants": 0,
+  "valeurs_ecrites": {
+   "avant": 0,
+   "apres": 0
+  },
+  "phrases_retirees": {
+   "avant": [],
+   "apres": []
+  },
+  "defauts": {
+   "B297 modificateur devant le texte du code": {
+    "avant": 0,
+    "apres": 0
+   },
+   "B298 élision devant un nombre": {
+    "avant": 0,
+    "apres": 0
+   }
+  },
+  "mot_change_servi": null,
+  "temoin_mot_change_vu": true
+ },
+ {
+  "tour": "V-SAN-19.1",
+  "repli": false,
+  "jetons": 28,
+  "gardes_v8": 0,
+  "discordants": 0,
+  "valeurs_ecrites": {
+   "avant": 28,
+   "apres": 28
+  },
+  "phrases_retirees": {
+   "avant": [],
+   "apres": []
+  },
+  "defauts": {
+   "B297 modificateur devant le texte du code": {
+    "avant": 0,
+    "apres": 0
+   },
+   "B298 élision devant un nombre": {
+    "avant": 0,
+    "apres": 0
+   }
+  },
+  "mot_change_servi": null,
+  "temoin_mot_change_vu": true
+ },
+ {
+  "tour": "V-SAN-20.0",
+  "repli": false,
+  "jetons": 0,
+  "gardes_v8": 0,
+  "discordants": 0,
+  "valeurs_ecrites": {
+   "avant": 0,
+   "apres": 0
+  },
+  "phrases_retirees": {
+   "avant": [],
+   "apres": []
+  },
+  "defauts": {
+   "B297 modificateur devant le texte du code": {
+    "avant": 0,
+    "apres": 0
+   },
+   "B298 élision devant un nombre": {
+    "avant": 0,
+    "apres": 0
+   }
+  },
+  "mot_change_servi": null,
+  "temoin_mot_change_vu": true
+ }
+]

@@ -86,7 +86,9 @@ SABOTAGES = ("fin_non_annoncee", "secours_absent", "appel_coupe_non_trace", "eti
              "plafond_sans_repli", "coupure_fin_seule",
              # Voie (b) (`docs/chiffres/REGLE-eclaireur-voie-b.md`, section 2) : l'appel qui pose les jetons n'est pas
              # fait ; une erreur de cet appel remonte au lieu de servir la réponse v8.
-             "pose_jetons_coupee", "pose_repli_absent")
+             "pose_jetons_coupee", "pose_repli_absent",
+             # Voie (b) : les phrases fautives retirées par leur jeton (toute phrase qui le porte), le défaut du 29/10.
+             "retrait_par_jeton")
 # Voie (b) : temps qu'il doit rester au tour pour tenter l'appel qui pose les jetons. Sonde du 29/10 : 20,6 s au plus sur
 # 6 appels de glm-5.3 « low » (`results/multiversion/2026-10-29_sonde_pose_jetons/RAPPORT.md`) ; en dessous, la réponse
 # v8 est servie telle quelle, sans risquer l'échéance.
@@ -857,8 +859,18 @@ class Pipeline:
         if t["poses"]:
             par_id = getattr(self.outils, "par_id", None) or {}
             c = ch.controler(texte, etat.valeurs, eleve, etat.ids_rendus, par_id, etat.textes_outils)
-            fautifs = {"lieux_concurrents": c["lieux_concurrents"], "valeurs_hors_phrase": c["valeurs_hors_phrase"]}
-            texte, retirees = ch.retirer_phrases_marquees(texte, ch.phrases_a_retirer(fautifs, etat.valeurs, eleve))
+            # La phrase relevée seule : `phrases_a_retirer` retire toute phrase qui porte le même jeton, et l'éclaireur
+            # du 29/10 a perdu ainsi une phrase juste (V-MAT-02.1, « [[psup:19164#Places]] » dans deux phrases).
+            # Le texte relevé peut être une proposition (entre deux « ; ») ou porter la puce de sa ligne : une phrase est
+            # retirée si elle le CONTIENT (jamais une égalité stricte, qui ne retirerait rien et servirait la paire).
+            sans_puce = lambda t: re.sub(r"^\s*(?:[-*•]|\d+[.)])\s+", "", t or "").strip()  # noqa: E731
+            fautives = {sans_puce(x["phrase"]) for k in ("lieux_concurrents", "valeurs_hors_phrase") for x in c[k]}
+            if _sabotage() == "retrait_par_jeton":
+                predicat = ch.phrases_a_retirer({"lieux_concurrents": c["lieux_concurrents"],
+                                                 "valeurs_hors_phrase": c["valeurs_hors_phrase"]}, etat.valeurs, eleve)
+            else:
+                predicat = lambda ph: any(f and f in sans_puce(ph) for f in fautives)  # noqa: E731
+            texte, retirees = ch.retirer_phrases_marquees(texte, predicat)
             t["phrases_retirees"] = retirees
             if not texte.strip():
                 texte = REPONSE_VIDE

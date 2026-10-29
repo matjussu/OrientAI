@@ -27,10 +27,12 @@ SERVEUR = "https://api.scaleway.ai"
 MODELE_POSE = "glm-5.3"
 REGLAGES_POSE = {"reasoning_effort": "low", "max_tokens": 4000}
 INSTRUMENT = Path(__file__).resolve().parents[4] / "src/v2/pose_jetons.py"
-INSTRUMENT_SHA = "51025a386f53"          # commit 6f5211a7, règle de l'éclaireur, section 1
+# Éclaireur du 29/10 : 51025a386f53 (commit 6f5211a7). Après B297, B298 et le retrait de la phrase relevée seule
+# (rejeu hors ligne, `docs/chiffres/mesures/rejeu_voie_b/`) : 43150eec0758, à figer dans la règle du prochain éclaireur.
+INSTRUMENT_SHA = "43150eec0758"
 # Relevé sur l'arbre de travail (`sha_src_v2()`) le 29/10, après le branchement de la voie (b) ; à relever de nouveau,
 # et à recopier dans la règle du tag, avant le premier appel.
-SRC_V2_SHA = "d862ac5e9001"
+SRC_V2_SHA = "474a1ca7999c"
 
 
 class ClientEffort:
