@@ -1,0 +1,223 @@
+{
+ "cle": {
+  "O": "choix d'outil (quel outil, quels paramètres, quelles fiches lire)",
+  "P": "savoir hors des données et prudence (fait rappelé de mémoire, puis-je l'affirmer)",
+  "L": "lecture et récapitulatif des résultats d'outils",
+  "S": "structure et portée de la réponse (quoi inclure, quoi laisser)",
+  "C": "compréhension de la question et du profil",
+  "B": "brouillon de phrases de la réponse",
+  "F": "forme des chiffres (arrondis, jetons, libellés)",
+  "R": "relecture d'une règle du prompt"
+ },
+ "methode": "paragraphes tirés au hasard avec remise, poids = longueur (graine 13790), classés à la main sur leurs 200 premiers caractères",
+ "types": {
+  "recherche": {
+   "echantillon": 40,
+   "appels": 17,
+   "secondes_raisonnement": 351.0,
+   "etiquettes": [
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "P",
+    "O",
+    "O",
+    "C",
+    "S",
+    "L",
+    "L",
+    "O",
+    "O",
+    "O",
+    "P",
+    "B",
+    "S",
+    "P",
+    "L",
+    "P",
+    "O",
+    "P",
+    "P",
+    "P",
+    "O",
+    "P",
+    "P",
+    "C",
+    "O",
+    "L",
+    "O",
+    "O",
+    "P",
+    "S",
+    "L",
+    "P",
+    "P",
+    "S",
+    "O"
+   ],
+   "postes": {
+    "O": {
+     "poste": "choix d'outil (quel outil, quels paramètres, quelles fiches lire)",
+     "n": 16,
+     "part": 0.4,
+     "ic95": [
+      0.26,
+      0.55
+     ],
+     "secondes": 140.0
+    },
+    "P": {
+     "poste": "savoir hors des données et prudence (fait rappelé de mémoire, puis-je l'affirmer)",
+     "n": 12,
+     "part": 0.3,
+     "ic95": [
+      0.18,
+      0.45
+     ],
+     "secondes": 105.0
+    },
+    "L": {
+     "poste": "lecture et récapitulatif des résultats d'outils",
+     "n": 5,
+     "part": 0.125,
+     "ic95": [
+      0.05,
+      0.26
+     ],
+     "secondes": 44.0
+    },
+    "S": {
+     "poste": "structure et portée de la réponse (quoi inclure, quoi laisser)",
+     "n": 4,
+     "part": 0.1,
+     "ic95": [
+      0.04,
+      0.23
+     ],
+     "secondes": 35.0
+    },
+    "C": {
+     "poste": "compréhension de la question et du profil",
+     "n": 2,
+     "part": 0.05,
+     "ic95": [
+      0.01,
+      0.17
+     ],
+     "secondes": 18.0
+    },
+    "B": {
+     "poste": "brouillon de phrases de la réponse",
+     "n": 1,
+     "part": 0.025,
+     "ic95": [
+      0.0,
+      0.13
+     ],
+     "secondes": 9.0
+    }
+   }
+  },
+  "redaction": {
+   "echantillon": 30,
+   "appels": 5,
+   "secondes_raisonnement": 266.2,
+   "etiquettes": [
+    "L",
+    "S",
+    "L",
+    "P",
+    "P",
+    "P",
+    "S",
+    "P",
+    "P",
+    "S",
+    "R",
+    "F",
+    "F",
+    "P",
+    "P",
+    "P",
+    "P",
+    "S",
+    "B",
+    "F",
+    "L",
+    "B",
+    "L",
+    "B",
+    "R",
+    "L",
+    "B",
+    "P",
+    "P",
+    "L"
+   ],
+   "postes": {
+    "P": {
+     "poste": "savoir hors des données et prudence (fait rappelé de mémoire, puis-je l'affirmer)",
+     "n": 11,
+     "part": 0.367,
+     "ic95": [
+      0.22,
+      0.54
+     ],
+     "secondes": 98.0
+    },
+    "L": {
+     "poste": "lecture et récapitulatif des résultats d'outils",
+     "n": 6,
+     "part": 0.2,
+     "ic95": [
+      0.1,
+      0.37
+     ],
+     "secondes": 53.0
+    },
+    "S": {
+     "poste": "structure et portée de la réponse (quoi inclure, quoi laisser)",
+     "n": 4,
+     "part": 0.133,
+     "ic95": [
+      0.05,
+      0.3
+     ],
+     "secondes": 35.0
+    },
+    "B": {
+     "poste": "brouillon de phrases de la réponse",
+     "n": 4,
+     "part": 0.133,
+     "ic95": [
+      0.05,
+      0.3
+     ],
+     "secondes": 35.0
+    },
+    "F": {
+     "poste": "forme des chiffres (arrondis, jetons, libellés)",
+     "n": 3,
+     "part": 0.1,
+     "ic95": [
+      0.03,
+      0.26
+     ],
+     "secondes": 27.0
+    },
+    "R": {
+     "poste": "relecture d'une règle du prompt",
+     "n": 2,
+     "part": 0.067,
+     "ic95": [
+      0.02,
+      0.21
+     ],
+     "secondes": 18.0
+    }
+   }
+  }
+ }
+}

@@ -32,8 +32,8 @@ Go de Matteo 13774 (passage 1) puis 13779 (passage 2), relayés par Jarvis. Règ
 - **Correctif** `d0ba3919`, testé par les 11 versions réellement jouées, avec un témoin rouge sur le code d'avant.
   Contrôle automatique après chaque tour, `--exige-raisonnement` (condition de Jarvis).
 - **Passage 2** (après le signal de tour mémoire de Jarvis) : les mêmes 3 tours, A et B. **0,606039 USD** (`budget.json`
-  de ce dossier). Le contrôle du premier tour est passé. Le texte est enregistré sur les 18 appels, dont les 4 appels
-  coupés (partiels de 7 544 à 25 644 caractères). Les 18 appels ont été servis par Scaleway, aucun secours chez Mistral.
+  de ce dossier). Le contrôle du premier tour est passé. Le texte est enregistré sur les 22 appels (11 par bras ; « 18 » dans la 1re version, compte faux), dont les 4 appels
+  coupés (partiels de 7 544 à 25 644 caractères). Les 22 appels ont été servis par Scaleway, aucun secours chez Mistral.
 - **Total des deux passages : 1,593785 USD.** Chaque passage avait son propre plafond de 1,20 USD (deux go).
 - **Lancement interrompu** : à 11h16:07, j'ai lancé sur le go 13779 avant le signal de tour mémoire de Jarvis, arrivé
   juste après. Arrêt par PID nommé 8 s plus tard. Rien n'a été écrit (journal gardé :

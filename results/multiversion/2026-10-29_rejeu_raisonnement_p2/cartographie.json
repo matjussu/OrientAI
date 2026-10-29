@@ -1,0 +1,614 @@
+{
+ "appels": [
+  {
+   "tour": "V-INF-03.0",
+   "bras": "A",
+   "rang": 0,
+   "type": "recherche",
+   "coupe": false,
+   "secondes": 8.51,
+   "secondes_raisonnement": 6.7,
+   "caracteres": 1840,
+   "secondes_par_categorie": {
+    "comprehension": 1.4,
+    "brouillon": 2.1,
+    "choix_outil": 2.1,
+    "autre": 0.8,
+    "lecture_resultats": 0.3
+   }
+  },
+  {
+   "tour": "V-INF-03.0",
+   "bras": "A",
+   "rang": 1,
+   "type": "recherche",
+   "coupe": false,
+   "secondes": 1.37,
+   "secondes_raisonnement": 0.5,
+   "caracteres": 156,
+   "secondes_par_categorie": {
+    "choix_outil": 0.5
+   }
+  },
+  {
+   "tour": "V-INF-03.0",
+   "bras": "A",
+   "rang": 2,
+   "type": "recherche",
+   "coupe": false,
+   "secondes": 5.94,
+   "secondes_raisonnement": 5.4,
+   "caracteres": 1584,
+   "secondes_par_categorie": {
+    "comprehension": 2.4,
+    "lecture_resultats": 2.3,
+    "autre": 0.1,
+    "choix_outil": 0.6
+   }
+  },
+  {
+   "tour": "V-INF-03.0",
+   "bras": "A",
+   "rang": 3,
+   "type": "recherche",
+   "coupe": false,
+   "secondes": 20.01,
+   "secondes_raisonnement": 18.7,
+   "caracteres": 3012,
+   "secondes_par_categorie": {
+    "comprehension": 8.4,
+    "autre": 6.3,
+    "choix_outil": 4.0
+   }
+  },
+  {
+   "tour": "V-INF-03.0",
+   "bras": "A",
+   "rang": 4,
+   "type": "redaction",
+   "coupe": true,
+   "secondes": 82.27,
+   "secondes_raisonnement": 82.3,
+   "caracteres": 25644,
+   "secondes_par_categorie": {
+    "choix_outil": 3.0,
+    "autre": 10.3,
+    "lecture_resultats": 33.7,
+    "comprehension": 8.9,
+    "prudence_source": 8.6,
+    "portee_completude": 1.8,
+    "brouillon": 9.9,
+    "arrondis": 6.1
+   }
+  },
+  {
+   "tour": "V-INF-11.0",
+   "bras": "A",
+   "rang": 0,
+   "type": "recherche",
+   "coupe": false,
+   "secondes": 12.65,
+   "secondes_raisonnement": 10.9,
+   "caracteres": 3962,
+   "secondes_par_categorie": {
+    "comprehension": 3.5,
+    "choix_outil": 3.0,
+    "autre": 1.2,
+    "brouillon": 3.2
+   }
+  },
+  {
+   "tour": "V-INF-11.0",
+   "bras": "A",
+   "rang": 1,
+   "type": "recherche",
+   "coupe": false,
+   "secondes": 32.78,
+   "secondes_raisonnement": 30.9,
+   "caracteres": 9422,
+   "secondes_par_categorie": {
+    "choix_outil": 10.4,
+    "lecture_resultats": 14.6,
+    "comprehension": 1.4,
+    "autre": 0.7,
+    "portee_completude": 1.6,
+    "prudence_source": 2.3
+   }
+  },
+  {
+   "tour": "V-INF-11.0",
+   "bras": "A",
+   "rang": 2,
+   "type": "redaction",
+   "coupe": false,
+   "secondes": 44.28,
+   "secondes_raisonnement": 37.8,
+   "caracteres": 11915,
+   "secondes_par_categorie": {
+    "comprehension": 5.1,
+    "lecture_resultats": 11.0,
+    "prudence_source": 8.5,
+    "autre": 2.1,
+    "brouillon": 8.9,
+    "relecture_regles": 1.3,
+    "arrondis": 0.3,
+    "portee_completude": 0.6
+   }
+  },
+  {
+   "tour": "V-INF-14.0",
+   "bras": "A",
+   "rang": 0,
+   "type": "recherche",
+   "coupe": false,
+   "secondes": 6.72,
+   "secondes_raisonnement": 5.8,
+   "caracteres": 2618,
+   "secondes_par_categorie": {
+    "comprehension": 1.0,
+    "autre": 1.4,
+    "brouillon": 3.1,
+    "lecture_resultats": 0.4
+   }
+  },
+  {
+   "tour": "V-INF-14.0",
+   "bras": "A",
+   "rang": 1,
+   "type": "recherche",
+   "coupe": false,
+   "secondes": 86.68,
+   "secondes_raisonnement": 85.4,
+   "caracteres": 29771,
+   "secondes_par_categorie": {
+    "comprehension": 4.1,
+    "lecture_resultats": 38.4,
+    "choix_outil": 21.7,
+    "autre": 5.3,
+    "brouillon": 2.2,
+    "prudence_source": 9.5,
+    "relecture_regles": 1.5,
+    "portee_completude": 2.7
+   }
+  },
+  {
+   "tour": "V-INF-14.0",
+   "bras": "A",
+   "rang": 2,
+   "type": "redaction",
+   "coupe": true,
+   "secondes": 23.53,
+   "secondes_raisonnement": 23.5,
+   "caracteres": 7544,
+   "secondes_par_categorie": {
+    "prudence_source": 8.6,
+    "autre": 7.4,
+    "lecture_resultats": 4.0,
+    "comprehension": 1.7,
+    "choix_outil": 1.9
+   }
+  },
+  {
+   "tour": "V-INF-03.0",
+   "bras": "B",
+   "rang": 0,
+   "type": "recherche",
+   "coupe": false,
+   "secondes": 31.01,
+   "secondes_raisonnement": 29.0,
+   "caracteres": 7055,
+   "secondes_par_categorie": {
+    "comprehension": 2.4,
+    "brouillon": 21.5,
+    "autre": 1.8,
+    "choix_outil": 2.5,
+    "lecture_resultats": 0.9
+   }
+  },
+  {
+   "tour": "V-INF-03.0",
+   "bras": "B",
+   "rang": 1,
+   "type": "recherche",
+   "coupe": false,
+   "secondes": 1.33,
+   "secondes_raisonnement": 0.5,
+   "caracteres": 156,
+   "secondes_par_categorie": {
+    "choix_outil": 0.5
+   }
+  },
+  {
+   "tour": "V-INF-03.0",
+   "bras": "B",
+   "rang": 2,
+   "type": "recherche",
+   "coupe": false,
+   "secondes": 6.97,
+   "secondes_raisonnement": 6.5,
+   "caracteres": 2019,
+   "secondes_par_categorie": {
+    "comprehension": 2.5,
+    "lecture_resultats": 2.1,
+    "choix_outil": 1.8
+   }
+  },
+  {
+   "tour": "V-INF-03.0",
+   "bras": "B",
+   "rang": 3,
+   "type": "recherche",
+   "coupe": false,
+   "secondes": 11.81,
+   "secondes_raisonnement": 10.7,
+   "caracteres": 3371,
+   "secondes_par_categorie": {
+    "comprehension": 2.2,
+    "lecture_resultats": 2.3,
+    "autre": 1.5,
+    "choix_outil": 3.5,
+    "prudence_source": 1.2
+   }
+  },
+  {
+   "tour": "V-INF-03.0",
+   "bras": "B",
+   "rang": 4,
+   "type": "redaction",
+   "coupe": true,
+   "secondes": 65.98,
+   "secondes_raisonnement": 66.0,
+   "caracteres": 19566,
+   "secondes_par_categorie": {
+    "prudence_source": 14.2,
+    "lecture_resultats": 15.2,
+    "autre": 4.7,
+    "brouillon": 13.5,
+    "jetons_libelles": 17.1,
+    "comprehension": 1.1,
+    "portee_completude": 0.1
+   }
+  },
+  {
+   "tour": "V-INF-11.0",
+   "bras": "B",
+   "rang": 0,
+   "type": "recherche",
+   "coupe": false,
+   "secondes": 21.09,
+   "secondes_raisonnement": 19.3,
+   "caracteres": 7982,
+   "secondes_par_categorie": {
+    "comprehension": 2.4,
+    "brouillon": 13.8,
+    "choix_outil": 1.8,
+    "lecture_resultats": 0.3,
+    "autre": 1.0
+   }
+  },
+  {
+   "tour": "V-INF-11.0",
+   "bras": "B",
+   "rang": 1,
+   "type": "recherche",
+   "coupe": false,
+   "secondes": 3.44,
+   "secondes_raisonnement": 3.1,
+   "caracteres": 1631,
+   "secondes_par_categorie": {
+    "comprehension": 0.5,
+    "lecture_resultats": 2.1,
+    "choix_outil": 0.6,
+    "autre": 0.0
+   }
+  },
+  {
+   "tour": "V-INF-11.0",
+   "bras": "B",
+   "rang": 2,
+   "type": "redaction",
+   "coupe": false,
+   "secondes": 63.68,
+   "secondes_raisonnement": 56.8,
+   "caracteres": 19962,
+   "secondes_par_categorie": {
+    "comprehension": 0.5,
+    "autre": 1.7,
+    "lecture_resultats": 25.3,
+    "portee_completude": 3.6,
+    "prudence_source": 10.7,
+    "jetons_libelles": 5.5,
+    "choix_outil": 2.6,
+    "brouillon": 6.7
+   }
+  },
+  {
+   "tour": "V-INF-14.0",
+   "bras": "B",
+   "rang": 0,
+   "type": "recherche",
+   "coupe": false,
+   "secondes": 8.35,
+   "secondes_raisonnement": 6.8,
+   "caracteres": 1631,
+   "secondes_par_categorie": {
+    "comprehension": 3.9,
+    "brouillon": 2.2,
+    "autre": 0.7
+   }
+  },
+  {
+   "tour": "V-INF-14.0",
+   "bras": "B",
+   "rang": 1,
+   "type": "recherche",
+   "coupe": false,
+   "secondes": 17.25,
+   "secondes_raisonnement": 16.4,
+   "caracteres": 5393,
+   "secondes_par_categorie": {
+    "comprehension": 0.8,
+    "lecture_resultats": 6.2,
+    "choix_outil": 8.1,
+    "autre": 1.4
+   }
+  },
+  {
+   "tour": "V-INF-14.0",
+   "bras": "B",
+   "rang": 2,
+   "type": "recherche",
+   "coupe": true,
+   "secondes": 93.89,
+   "secondes_raisonnement": 93.9,
+   "caracteres": 26061,
+   "secondes_par_categorie": {
+    "choix_outil": 17.2,
+    "autre": 15.8,
+    "prudence_source": 16.7,
+    "lecture_resultats": 30.8,
+    "portee_completude": 1.9,
+    "comprehension": 5.8,
+    "brouillon": 5.8
+   }
+  }
+ ],
+ "synthese": {
+  "recherche/A": {
+   "appels": 8,
+   "secondes_raisonnement": 164.5,
+   "par_categorie": {
+    "lecture_resultats": {
+     "s": 56.0,
+     "part": 0.34
+    },
+    "choix_outil": {
+     "s": 42.3,
+     "part": 0.257
+    },
+    "comprehension": {
+     "s": 22.2,
+     "part": 0.135
+    },
+    "autre": {
+     "s": 15.8,
+     "part": 0.096
+    },
+    "prudence_source": {
+     "s": 11.8,
+     "part": 0.072
+    },
+    "brouillon": {
+     "s": 10.6,
+     "part": 0.064
+    },
+    "portee_completude": {
+     "s": 4.3,
+     "part": 0.026
+    },
+    "relecture_regles": {
+     "s": 1.5,
+     "part": 0.009
+    }
+   }
+  },
+  "recherche/B": {
+   "appels": 9,
+   "secondes_raisonnement": 186.5,
+   "par_categorie": {
+    "lecture_resultats": {
+     "s": 44.7,
+     "part": 0.24
+    },
+    "brouillon": {
+     "s": 43.3,
+     "part": 0.232
+    },
+    "choix_outil": {
+     "s": 36.0,
+     "part": 0.193
+    },
+    "autre": {
+     "s": 22.2,
+     "part": 0.119
+    },
+    "comprehension": {
+     "s": 20.5,
+     "part": 0.11
+    },
+    "prudence_source": {
+     "s": 17.9,
+     "part": 0.096
+    },
+    "portee_completude": {
+     "s": 1.9,
+     "part": 0.01
+    }
+   }
+  },
+  "recherche/tous": {
+   "appels": 17,
+   "secondes_raisonnement": 351.0,
+   "par_categorie": {
+    "lecture_resultats": {
+     "s": 100.7,
+     "part": 0.287
+    },
+    "choix_outil": {
+     "s": 78.3,
+     "part": 0.223
+    },
+    "brouillon": {
+     "s": 53.9,
+     "part": 0.154
+    },
+    "comprehension": {
+     "s": 42.7,
+     "part": 0.122
+    },
+    "autre": {
+     "s": 38.0,
+     "part": 0.108
+    },
+    "prudence_source": {
+     "s": 29.7,
+     "part": 0.085
+    },
+    "portee_completude": {
+     "s": 6.2,
+     "part": 0.018
+    },
+    "relecture_regles": {
+     "s": 1.5,
+     "part": 0.004
+    }
+   }
+  },
+  "redaction/A": {
+   "appels": 3,
+   "secondes_raisonnement": 143.7,
+   "par_categorie": {
+    "lecture_resultats": {
+     "s": 48.7,
+     "part": 0.339
+    },
+    "prudence_source": {
+     "s": 25.7,
+     "part": 0.179
+    },
+    "autre": {
+     "s": 19.8,
+     "part": 0.138
+    },
+    "brouillon": {
+     "s": 18.8,
+     "part": 0.131
+    },
+    "comprehension": {
+     "s": 15.7,
+     "part": 0.109
+    },
+    "arrondis": {
+     "s": 6.4,
+     "part": 0.045
+    },
+    "choix_outil": {
+     "s": 4.9,
+     "part": 0.034
+    },
+    "portee_completude": {
+     "s": 2.4,
+     "part": 0.017
+    },
+    "relecture_regles": {
+     "s": 1.3,
+     "part": 0.009
+    }
+   }
+  },
+  "redaction/B": {
+   "appels": 2,
+   "secondes_raisonnement": 122.5,
+   "par_categorie": {
+    "lecture_resultats": {
+     "s": 40.5,
+     "part": 0.331
+    },
+    "prudence_source": {
+     "s": 24.9,
+     "part": 0.203
+    },
+    "jetons_libelles": {
+     "s": 22.6,
+     "part": 0.184
+    },
+    "brouillon": {
+     "s": 20.2,
+     "part": 0.165
+    },
+    "autre": {
+     "s": 6.4,
+     "part": 0.052
+    },
+    "portee_completude": {
+     "s": 3.7,
+     "part": 0.03
+    },
+    "choix_outil": {
+     "s": 2.6,
+     "part": 0.021
+    },
+    "comprehension": {
+     "s": 1.6,
+     "part": 0.013
+    }
+   }
+  },
+  "redaction/tous": {
+   "appels": 5,
+   "secondes_raisonnement": 266.2,
+   "par_categorie": {
+    "lecture_resultats": {
+     "s": 89.2,
+     "part": 0.335
+    },
+    "prudence_source": {
+     "s": 50.6,
+     "part": 0.19
+    },
+    "brouillon": {
+     "s": 39.0,
+     "part": 0.147
+    },
+    "autre": {
+     "s": 26.2,
+     "part": 0.098
+    },
+    "jetons_libelles": {
+     "s": 22.6,
+     "part": 0.085
+    },
+    "comprehension": {
+     "s": 17.3,
+     "part": 0.065
+    },
+    "choix_outil": {
+     "s": 7.5,
+     "part": 0.028
+    },
+    "arrondis": {
+     "s": 6.4,
+     "part": 0.024
+    },
+    "portee_completude": {
+     "s": 6.1,
+     "part": 0.023
+    },
+    "relecture_regles": {
+     "s": 1.3,
+     "part": 0.005
+    }
+   }
+  }
+ }
+}
