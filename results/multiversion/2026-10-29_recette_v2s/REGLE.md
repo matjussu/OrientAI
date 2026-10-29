@@ -156,3 +156,21 @@ conversation mesurée, 0,284 USD au vertical du 28/10). Disque : C: au-dessus de
 4. Copie de la règle dans le dossier de la recette, commit et push AVANT le premier appel.
 5. Génération ; contrôles gratuits D2 à D9 et K ; rejeu ciblé sur le go de Jarvis.
 6. **STOP AVANT LE JUGE** : rapport des contrôles à Jarvis ; juge sur son feu vert ; verdict ; prod sur un go séparé.
+
+## Avenant 1 (29/10/2026, ~12h15 Paris), accord de Jarvis du 29/10 (11h58) ; aucun critère touché
+
+Écrit et poussé AVANT le premier appel de la recette. Ce qui change depuis la copie du plan (247f7a89e01b) :
+- **Code et données** : B276 (libellé de la source devenirenseignant tiré des pages relevées, base reconstruite), B277
+  (règles des chaînes de B220 au corpus de `chercher_connaissance`, index recalculé par Jarvis), B278 (chaîne rendue par
+  `metiers` appelé avec un nom de métier relié et par `lire_fiche`, table relue par Jarvis, décision de Matteo 13784).
+  Éclaireur du 29/10 (`results/demo/2026-10-29-p2-eclaireur/`) et éclaireur court (`results/demo/2026-10-29-p2-eclaireur-court/`,
+  K-P2f vert sur les 5 tours rouges) : 1,5092 USD facturés.
+- **Empreintes exigées au démarrage** : `src_v2_sha` 6bc4f7b1fc4a, base a54f69f9a042 / canonique 2384ae0c4182, corpus
+  a553acf4db99, prompt v8 6cc3df7891b4 (`ATTENDU_V2S`, commit 60ddaa7b).
+- **Banc des questions L4** : les 23 questions S1 à S15 et P1 à P8 de `docs/couverture/p2/QUESTIONS-eclaireur-p2.md`
+  (validées par Jarvis) ; les 7 témoins de l'éclaireur sont déjà dans les bancs neuves (T9, L2, M7, L9), éco (E8, E12) et
+  vertical (V-SAN-20).
+- **Contrôle d'artefacts** (règle de Matteo 13779) : après le 1er tour de chaque banc, arrêt si un artefact lu manque
+  (`src/eval/multiversion/artefacts.py`).
+- **Ordre et plafonds** (section 6) : L4 2,40 ; neuves 2,60 ; éco 1,20 ; vertical 6,50 ; lot v2 1,00 (registre de
+  budget commun au tag pour vertical et lot v2 : 6,50 puis 7,50 cumulés) ; garde mémoire 1 500 Mo, C: au-dessus de 15 Go.
