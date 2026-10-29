@@ -44,7 +44,16 @@ def mesures(x: dict) -> dict:
     t = x["trace"]
     stops = [a for a in t.get("appels_modele") or [] if a.get("finish_reason") == "stop"]
     cd = t.get("chiffres_designes") or {}
-    return {"cout_facture_usd": x.get("cout_facture_usd") or 0.0, "latence_s": x.get("latency_s"),
+    # Fournisseur réel de chaque appel au cerveau (ajout du 29/10 en cours de banc, demande de Jarvis ; ne change aucun
+    # critère) : `ClientCompte` journalise le modèle demandé, `glm-5.3` chez Scaleway, `zai-glm-5-3` pour le secours
+    # chez Mistral (`src/api/cerveau.py`, `_ChatCerveau.complete`). Un appel Scaleway en échec n'est pas journalisé ici.
+    cerveau = [a for a in x.get("appels") or [] if a.get("type") in ("complete", "stream")]
+    return {"appels_scaleway": sum(a["modele"] == "glm-5.3" for a in cerveau),
+            "appels_secours_mistral": sum(a["modele"] == "zai-glm-5-3" for a in cerveau),
+            "redaction_chez": (None if not stops else
+                               "secours_mistral" if any(a["modele"] == "zai-glm-5-3" and a.get("fin") == "stop"
+                                                        for a in cerveau) else "scaleway"),
+            "cout_facture_usd": x.get("cout_facture_usd") or 0.0, "latence_s": x.get("latency_s"),
             "echeance": bool(t.get("echeance")), "secours": t.get("secours"),
             "redaction_s": stops[0]["secondes"] if stops else None,
             "raisonnement": stops[0].get("raisonnement") if stops else None,
@@ -60,8 +69,9 @@ def main() -> int:
     a.add_argument("--sortie", default=str(ICI))
     args = a.parse_args()
     d = {b: charger(Path(args.dossier), v) for b, v in BRAS.items()}
-    # les tours de la recette : ceux des bras B et C (A peut porter d'autres tours dans un dossier de référence)
-    cles = sorted(set(d["B"]) | set(d["C"]))
+    # les tours de la recette : ceux que les trois bras ont joués. Ajout du 29/10 après l'arrêt décidé par Jarvis à 36
+    # tours : V-INF-21.0, joué par C seul quand le lanceur a été arrêté, n'a pas de A ni de B en face et sort de la lecture.
+    cles = sorted(set(d["A"]) & set(d["B"]) & set(d["C"]))
     lecture, md = {"tours": {}}, ["# Recette du lot : à relire (REGLE.md, section 3)\n"]
     for k in cles:
         m = {b: mesures(d[b][k]) for b in BRAS if k in d[b]}
@@ -91,6 +101,9 @@ def main() -> int:
         ms = [t[b] for t in lecture["tours"].values() if b in t]
         red = [x["redaction_s"] for x in ms if x["redaction_s"]]
         tot[b] = {"tours": len(ms), "cout_facture_usd": round(sum(x["cout_facture_usd"] for x in ms), 6),
+                  "appels_scaleway": sum(x["appels_scaleway"] for x in ms),
+                  "appels_secours_mistral": sum(x["appels_secours_mistral"] for x in ms),
+                  "tours_avec_secours": sum(1 for x in ms if x["appels_secours_mistral"]),
                   "echeances": sum(x["echeance"] for x in ms), "erreurs": sum(1 for x in ms if x["erreur"]),
                   "reecrits": sum(x["reecrit"] for x in ms),
                   "phrases_retirees": sum(x["phrases_retirees"] for x in ms),

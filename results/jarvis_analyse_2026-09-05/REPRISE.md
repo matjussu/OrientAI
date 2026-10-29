@@ -16,6 +16,15 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 29/10/2026, 10h25 Paris : recette du lot du vérificateur, ARRÊTÉE à 36 tours, le lot n'entre pas sous cette forme
+
+Recette à trois bras chez Scaleway (go de Matteo 13766), arrêtée sur décision de Jarvis : 8 coupures avant la 1re
+rédaction sur 12 en v9 comme en v9l, contre 1 pour la prod, à débit égal, 0 secours Mistral. Critères 2 et 4 tombés pour B
+et C, critère 1 tombé pour C (défaut B293), critère 3 tenu (0 paire fausse sur 107 valeurs). 5,209392 USD facturés. La prod
+coupe elle-même 4 tours sur 12 sur ces questions. Le texte du raisonnement n'est pas journalisé : ce que le modèle
+délibère reste à lire (sonde, sur go). Rapport : `results/multiversion/2026-10-29_recette_lot_chiffres/RAPPORT.md` ;
+BACKLOG B293, B294.
+
 ## 29/10/2026, 08h40 Paris : lot du vérificateur des chiffres (branche feat/verificateur-chiffres), PAUSE mémoire
 
 Décision de Jarvis du 29/10 : le vérificateur n'entre pas dans P2 ; il devient son propre lot, avec sa propre recette
