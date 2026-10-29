@@ -16,6 +16,17 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 29/10/2026, ~10h50 Paris : PRÉREQUIS DE LA RECETTE P2 FAITS, attente du go de Matteo (budget présenté par Jarvis)
+
+**Suite : go de Matteo sur `docs/couverture/p2/PLAN-recette-p2.md` et `QUESTIONS-eclaireur-p2.md` (relayé par Jarvis
+avec son numéro) ; puis éclaireur (30 tours, ~2,1 USD, plafond 3,50), section 7 du plan. Rien de payant sans go.**
+
+- Rapport : `docs/couverture/p2/PREREQUIS-recette-p2.md` (8 points, tous faits ; 8 validé par Jarvis, à présenter).
+- Tête 5a1b7d2d, CI verte (36a09ef3). Empreintes inchangées depuis 9f3f0f48 (aucun fichier de `src/v2` changé) :
+  `src_v2_sha` d015182226b2, base 7bcdbbe0b031 / bff60f1cff1c, corpus db0b7fe0e6fb, prompt v8.
+- `test_domaines` et `test_socle_debouches` joués sous garde mémoire continue (minimum disponible 3,5 Go), re-tirés ;
+  visite verte après B275 ; image v2s : `/health` 9/9, refus sur la base d'avant B284.
+
 ## 29/10/2026, ~10h00 Paris : base P2 finale, B246, B270, B272, B273, test d'accès, empreintes ; attente du tour
 
 **Suite, au tour de Jarvis (Claudette 2 joue sa recette chez Scaleway, ~1 h 15) : `test_domaines` puis
