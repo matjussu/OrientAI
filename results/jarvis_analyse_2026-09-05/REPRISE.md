@@ -16,6 +16,27 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 29/10/2026, 10h55 Paris : CHECKPOINT du lot des chiffres avant /clear (Claudette 2, feat/verificateur-chiffres)
+
+Où on en est, à reprendre de là :
+- **Recette du lot faite et arrêtée** (entrée suivante) : le lot n'entre pas sous la forme v9 ni v9l (coupures avant la
+  1re rédaction). Rapport : `results/multiversion/2026-10-29_recette_lot_chiffres/RAPPORT.md`.
+- **B293 corrigé** (19a42c8d, hors ligne, 0 USD) : un jeton daté suivi de sa propre année n'est plus contredit. Test
+  rouge avant le correctif, levier `annee_propre_contredite` (19 leviers en tout). `src_v2_sha` a changé depuis la
+  recette (4a28dbe601bf) : empreintes de `v2r9.py` et `v2r9l.py` à relever avant tout banc.
+- **Piste 1, partie gratuite faite** (`docs/chiffres/PROPOSITION-voie-designation.md`, section 1) : Scaleway rend le
+  texte du raisonnement (`reasoning_content`, sonde du 26/10), le transport le recolle, le SDK Mistral le jette
+  (vérifié hors ligne). Le raisonnement partiel d'un appel coupé est en mémoire dans `TransportFlux` au moment du
+  `ReadTimeout`. Code de capture proposé (drapeau de banc, `src/api/flux_scaleway.py` = filet de prod, à valider), puis
+  rejeu ~1 USD sur go de Matteo.
+- **Piste 3, proposition écrite** (même fichier, sections 2 et 3) : (c) écartée par la mesure (paire lisible pour 43,6 %
+  des chiffres en v8), (b) recommandée sous deux conditions (remplacer la réécriture au lieu de s'y ajouter ; durée
+  mesurée), (a) jugée après la lecture de la délibération.
+- **B295** (aucun plafond de sortie, 16 384 jetons de raisonnement dans un appel de recherche) : noté pour le chantier
+  de la vitesse, touche la prod.
+- **Intégration après la v2s** : `docs/chiffres/INTEGRATION-v2s.md`, en attente du choix de voie.
+- Attente : décisions de Jarvis sur le code de capture, le rejeu ~1 USD et la voie (b).
+
 ## 29/10/2026, 10h25 Paris : recette du lot du vérificateur, ARRÊTÉE à 36 tours, le lot n'entre pas sous cette forme
 
 Recette à trois bras chez Scaleway (go de Matteo 13766), arrêtée sur décision de Jarvis : 8 coupures avant la 1re
