@@ -19,6 +19,17 @@ Demande de Jarvis du 29/10, après la sonde (`results/multiversion/2026-10-29_so
 
 ## 2. Ce qui doit être codé avant le go (0 USD, hors ligne)
 
+**FAIT le 29/10 (`6e4fa65f`)** :
+- `src/v2/pipeline.py` (`pose_jetons`, `_poser_jetons`, rendu dans `_fin`) et `src/eval/multiversion/versions/v2rb.py` ;
+- 12 tests par la classe jouée `V2RB` (`tests/test_voie_b.py`), témoin rouge sur le pipeline d'avant (8 rouges) ;
+- leviers `pose_jetons_coupee` et `pose_repli_absent` ;
+- `src_v2_sha` relevé à 8ab40c181740 (à relever de nouveau avant le banc).
+
+Détail :
+- appel tenté seulement s'il reste au moins 25 s au tour (`POSE_MIN_S`, sonde : 20,6 s au plus) ;
+- un appel en échec est compté au budget à sa borne ;
+- le contrôle d'artefacts porte sur la 1re conversation (`V2RB.arret`, appelé par le lanceur après chaque conversation).
+
 1. Le branchement dans le pipeline, derrière une version du lanceur (`v2rb`) :
    - après le 1er brouillon v8 : `pose_jetons.poser`, puis `appliquer`, puis `chiffres.rendre` ;
    - un chiffre non désigné reste sous le vérificateur d'aujourd'hui, mais sans réécriture pour lui (conception,

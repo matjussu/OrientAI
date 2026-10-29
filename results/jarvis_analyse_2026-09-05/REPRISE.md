@@ -16,6 +16,15 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 29/10/2026, 17h30 Paris : branchement de la voie (b) FAIT (v2rb), deux bancs proposés, en attente du go (Claudette 2)
+
+- Règles proposées : `docs/chiffres/REGLE-eclaireur-voie-b.md` (instrument figé 51025a386f53, 11 conversations neuves,
+  16 tours par bras, ~5,8 USD, plafond 7) et `docs/vitesse/REGLE-banc-capture.md` (15 conversations, 19 tours, ~3,3 USD,
+  plafond 6). Présentées par Jarvis à Matteo ; rien ne part sans son go.
+- Branchement : `6e4fa65f` (pipeline `pose_jetons` et `_poser_jetons`, version `v2rb`, 12 tests par la classe jouée).
+  `src_v2_sha` 8ab40c181740 au 29/10, à relever de nouveau avant le banc. Rien ne change en prod sans `pose_jetons`.
+- Plage BACKLOG : B297 à B299, puis B300 à B319.
+
 ## 29/10/2026, 16h30 Paris : voie (b) étapes 1 et 2 FAITES, cartographie de la réflexion livrée (Claudette 2)
 
 - Décisions de Matteo 13790. Cartographie : `docs/vitesse/CARTOGRAPHIE-reflexion.md` (classement manuel sur
