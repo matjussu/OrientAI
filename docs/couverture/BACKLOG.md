@@ -446,6 +446,12 @@ Ordre 2026-10-28-0840 (Jarvis, go de Matteo 13707), branche `feat/couverture-l4-
 base L4 (33 087 formations) et corrige les bugs de la recette P1. Plage de numéros : B260 à B279 (B247 à B259 : Claudette 2, vérificateur des chiffres). État des items repris
 de L4 et P1 : dans leur ligne (« P2 : »).
 
+**P2 EN PROD depuis le 29/10 à 17h39 Paris** (go de Matteo 13803 ; fusion de #297 `32abb9bb`, déploiement `2021cee0`,
+base `base_c_20261029_v2s/` ; `docs/prod/PROCEDURE-prod-v2s.md`). Les items codés dans #297 sont donc en prod.
+Observations de la mise en prod, sans numéro (plage B260 à B279 épuisée) : (1) mémoire du service à 800 Mo après le
+déploiement, contre ~600 extrapolés, cause non établie, à relire ; (2) au rejeu court chez Scaleway, un 1er appel muet
+15 s, basculé par le filet B172 sur Mistral, cause non établie (`results/demo/2026-10-29-v2s-rejeu-scaleway/RAPPORT.md`).
+
 | # | Sujet | Mesure | Proposition |
 |---|---|---|---|
 | B221 (P2) | Types neufs inconnus de `src/v2` | **Fait le 28/10** : `TypeFormationL4` (v2s seulement, `Outils(l4=True)`, `avec_l4`), libellés dans `TYPES_PHRASE`, trois schémas à leur place ; catalogue de la v2r inchangé à l'octet (e302e7365452, relevé sur `git archive` de 78426391). Test d'accès P2 sans levier (`docs/couverture/p2/spec_acces_p2.json`) : la base L4 ouvre (4,4 s), 99 cas, 53 VERT, 46 PRÉ-EXISTANT, 0 ROUGE neuf ; les 8 filtres par type rendent toutes les fiches du type (efts 450 ... dejeps 3). Domaines tourisme_hotellerie, transport_logistique, securite : déjà ouverts par P1 (596, 256 et 122 BTS). « fcil » et « dsp » : aucune fiche sur la base L4, hors de l'énumération (`tests/test_v2s_p2.py`). Les filtres par domaine rendent 0 fiche du lot : B222 (rangements proposés, relecture L4 sections 1 et 2 chez Matteo). | Fermé pour les types. |

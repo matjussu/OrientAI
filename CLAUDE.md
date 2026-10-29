@@ -5,9 +5,16 @@ FastAPI sur Railway, modèles Mistral (point d'accès UE) ; le cerveau (GLM 5.3)
 20/10, Mistral en secours. Le front est un autre dépôt (`~/projets/OrientAI_Platform`,
 Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'ancien fichier décrivait l'état d'avril.
 
-## 1. Statut (28/10/2026, 08h05)
+## 1. Statut (29/10/2026, 17h39)
 
-- **Prod : v2r (P1) depuis le 28/10 à 08h05 Paris** (`docs/prod/PROCEDURE-prod-v2r.md`, ordre 2026-10-28-0720, go de
+- **Prod : v2s (P2) depuis le 29/10 à 17h39 Paris** (`docs/prod/PROCEDURE-prod-v2s.md`, ordre 2026-10-29-1707, go de
+  Matteo 13803 ; merge de #297 `32abb9bb`, déploiement Railway `2021cee0`, `src_v2_sha 6bc4f7b1fc4a`, prompt v8
+  `6cc3df7891b4`, base NEUVE `a54f69f9a042` / `2384ae0c4182` dans `data/embeddings/base_c_20261029_v2s/`, corpus
+  `a553acf4db99`) : couverture L4 (33 547 formations, formations spécifiques), chaînes de procédure, campus à
+  l'étranger, bornes de l'ensemble. Cerveau Scaleway. Témoins : /health 9/9, canary vert, 3 tours réels
+  (`results/demo/2026-10-29-v2s-prod-temoins/`). Retour arrière : revert de `32abb9bb` ET variable
+  `ORIENTIA_BASE_C_PATH` remise sur `base_c_20261028_v2r/`, d'un bloc (section 7 de la procédure).
+- **v2r (P1), du 28/10 à 08h05 au 29/10 à 17h39 Paris** (`docs/prod/PROCEDURE-prod-v2r.md`, ordre 2026-10-28-0720, go de
   Matteo 13691 ; merge de #296 `90624c9f`, déploiement Railway `78416130`, `src_v2_sha bcfb243c8b67`, prompt v8
   `6cc3df7891b4`, base NEUVE `53587eaf2615` / `d85f7f1d4d0c` dans `data/embeddings/base_c_20261028_v2r/`, corpus
   `7854a6a1a048`) : couverture L3 (30 043 formations, 17 domaines : BTS, masters, licences et BUT, CPGE littéraires),

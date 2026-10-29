@@ -16,6 +16,23 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 29/10/2026, ~17h45 Paris : v2s (P2) EN PROD depuis 17h39, témoins VERTS
+
+**Suite : relire la mémoire du service une heure après (800 Mo à 16:41Z, ~600 extrapolés, cause non établie) ; la
+suite du train est à Jarvis. Retour arrière prêt d'un bloc : `ORIENTIA_BASE_C_PATH` sur `base_c_20261028_v2r/` en
+`--skip-deploys`, puis fusion du revert de `32abb9bb` (`docs/prod/PROCEDURE-prod-v2s.md`, section 7).**
+
+- Ordre 2026-10-29-1707, go de Matteo 13803. Rejeu court chez Scaleway (0,4818 USD : 4 VERTS, T9 ORANGE par la
+  bascule du filet) ; base P2 a54f69f9a042 dans `base_c_20261029_v2s/`, empreinte relue sur le volume ; variable à
+  16:35:20Z, fusion de #297 `32abb9bb` à 16:35:26Z, déploiement `2021cee0` SUCCESS vers 16:39:39Z.
+- Témoins (`results/demo/2026-10-29-v2s-prod-temoins/RAPPORT.md`) : `/health` 9/9, filets, canary 40913810492, 3
+  questions (0,3016 USD), lignes de journal : tous VERTS.
+- Prod : v2s, `src_v2_sha` 6bc4f7b1fc4a, prompt v8 6cc3df7891b4, base a54f69f9a042 / 2384ae0c4182, corpus a553acf4db99,
+  cerveau Scaleway.
+- Deux défauts de mon lanceur du rejeu court, corrigés avant de rejouer (contrôle d'artefacts trop strict sur les fiches ;
+  point dans l'identifiant de conversation, 422). Leçon : le témoin d'un contrôle se joue sur un tour de chaque forme
+  que le banc va jouer, y compris un tour sans fiche.
+
 ## 29/10/2026, ~17h10 Paris : prod v2s PRÉPARÉE, sans geste ; attente de l'ordre de prod (Matteo 13802 en cours)
 
 **Suite : à l'ordre de prod de Jarvis, `docs/prod/PROCEDURE-prod-v2s.md` dans l'ordre : §1 relevés, §2 PR #297 prête,
