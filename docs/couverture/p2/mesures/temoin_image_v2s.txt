@@ -1,0 +1,15 @@
+# Témoin d'image de la v2s, 29/10/2026 vers 10h45 Paris (aucun modèle, aucun réseau)
+Image orientia-v2s:36a09ef3 (git archive 36a09ef3, sha256:33ec6d4f67dd), conteneurs --network none, MISTRAL_API_KEY=factice,
+base et manifeste montés en lecture seule en /app/data/embeddings/base_c_p2/, ORIENTIA_BASE_C_PATH=data/embeddings/base_c_p2/base_etape_c.sqlite,
+contrôle results/demo/2026-10-13-v2l-prod-temoins/temoin_image.py health contre docs/prod/empreintes_attendues.json de la branche (v2s).
+
+## Positif, base P2 7bcdbbe0b031 et son manifeste : /health prêt ~10 s après le lancement, 328,7 Mo en mémoire
+/health v2 : 9 clés égales sur 9 ; écarts : []
+
+## Négatif, base P2 d'avant B284 (80174b854543) au même chemin
+/health v2 : 0 clés égales sur 9
+v2 refusé : {'ok': False, 'raison': "ce n'est pas le cerveau mesuré : base_sha256 = 80174b854543 au lieu de 7bcdbbe0b031"}
+
+## Dans l'image
+/app/src/v2/metiers_pages.json (2 435 octets, pages du CRPE), /app/src/v2/sigles_base.json (85 154 octets, base P2),
+V06_FAMILLES_TOTAL présent dans metiers.py (B272), B273 dans verificateur.py.
