@@ -30,7 +30,10 @@ def manques(rapport: dict) -> list[str]:
         return ["aucun tour écrit"]
     t = tours[-1]
     out = [f"{k} absent" for k in CHAMPS_PRESENTS if k not in t]
-    out += [f"{k} vide" for k in CHAMPS_NON_VIDES if not t.get(k) or (isinstance(t.get(k), str) and not t[k].strip())]
+    # Un tour arrivé à l'échéance (marque `echeance`, la même que lit D8) peut n'avoir aucun appel abouti : c'est une
+    # échéance, comptée en D8, pas un artefact perdu (rejeu D8 du 29/10, V-INF-04.1 : arrêt à tort avant ce correctif).
+    exiges = [k for k in CHAMPS_NON_VIDES if not (k == "appels_modele" and t.get("echeance"))]
+    out += [f"{k} vide" for k in exiges if not t.get(k) or (isinstance(t.get(k), str) and not t[k].strip())]
     if not rapport.get("empreinte"):
         out.append("empreinte vide")
     return out
@@ -83,7 +86,7 @@ def manques_lanceur(tours: list[dict]) -> list[str]:
         if not tr:
             out.append(f"{q} : trace vide")
         out += [f"{q} : trace.{k} absent" for k in TRACE_PRESENTS if tr and k not in tr]
-        if tr and not tr.get("appels_modele"):
+        if tr and not tr.get("appels_modele") and not tr.get("echeance"):     # échéance : voir `manques`
             out.append(f"{q} : trace.appels_modele vide")
         if not t.get("usage"):
             out.append(f"{q} : usage vide")

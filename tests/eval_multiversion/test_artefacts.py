@@ -92,3 +92,17 @@ def test_la_ligne_de_commande_active_le_controle():
     """Tout banc réel passe par `python -m src.eval.multiversion run` : le contrôle y est forcé, pas laissé au défaut."""
     texte = (RACINE / "src/eval/multiversion/__main__.py").read_text(encoding="utf-8")
     assert texte.count("controle_artefacts=True") == 1
+
+
+def test_une_echeance_sans_appel_abouti_n_est_pas_un_artefact_manquant():
+    """Rejeu D8 du 29/10, passe 1 : V-INF-04.1 (v2s) arrivé à l'échéance sans appel abouti a arrêté le banc à tort. Le
+    même tour sans sa marque d'échéance reste signalé : l'exemption ne vaut que pour une échéance."""
+    f = RACINE / "results/multiversion/2026-10-29_rejeu_v2s_d8_p1/v2s__vertical.jsonl"
+    conv = [json.loads(x) for x in f.read_text(encoding="utf-8").splitlines() if x.strip()]
+    conv = [x for x in conv if x["id"] == "V-INF-04"]
+    t1 = next(x for x in conv if x["turn"] == 1)
+    assert t1["trace"].get("echeance") and not t1["trace"].get("appels_modele")
+    assert af.manques_lanceur(conv) == []
+    sans = copy.deepcopy(conv)
+    next(x for x in sans if x["turn"] == 1)["trace"].pop("echeance")
+    assert any("appels_modele vide" in m for m in af.manques_lanceur(sans))
