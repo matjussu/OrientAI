@@ -1,0 +1,331 @@
+{
+ "cle": {
+  "O": "choix d'outil",
+  "P": "savoir hors des données et prudence",
+  "L": "lecture des résultats",
+  "S": "structure et portée",
+  "C": "compréhension",
+  "B": "brouillon",
+  "F": "forme des chiffres",
+  "R": "relecture d'une règle"
+ },
+ "types": {
+  "recherche": {
+   "appels": 39,
+   "secondes_raisonnement": 465.0,
+   "echantillon": 150,
+   "postes": {
+    "O": {
+     "poste": "choix d'outil",
+     "part": 0.52,
+     "ic95": [
+      0.441,
+      0.598
+     ],
+     "secondes": 242
+    },
+    "P": {
+     "poste": "savoir hors des données et prudence",
+     "part": 0.153,
+     "ic95": [
+      0.104,
+      0.22
+     ],
+     "secondes": 71
+    },
+    "L": {
+     "poste": "lecture des résultats",
+     "part": 0.12,
+     "ic95": [
+      0.077,
+      0.182
+     ],
+     "secondes": 56
+    },
+    "S": {
+     "poste": "structure et portée",
+     "part": 0.1,
+     "ic95": [
+      0.062,
+      0.158
+     ],
+     "secondes": 46
+    },
+    "R": {
+     "poste": "relecture d'une règle",
+     "part": 0.047,
+     "ic95": [
+      0.023,
+      0.093
+     ],
+     "secondes": 22
+    },
+    "C": {
+     "poste": "compréhension",
+     "part": 0.047,
+     "ic95": [
+      0.023,
+      0.093
+     ],
+     "secondes": 22
+    },
+    "B": {
+     "poste": "brouillon",
+     "part": 0.007,
+     "ic95": [
+      0.001,
+      0.037
+     ],
+     "secondes": 3
+    },
+    "F": {
+     "poste": "forme des chiffres",
+     "part": 0.007,
+     "ic95": [
+      0.001,
+      0.037
+     ],
+     "secondes": 3
+    }
+   },
+   "par_domaine": {
+    "INF": {
+     "n": 45,
+     "O": 0.467,
+     "P": 0.133,
+     "L": 0.111,
+     "S": 0.089,
+     "C": 0.089,
+     "F": 0.022,
+     "R": 0.089
+    },
+    "SAN": {
+     "n": 71,
+     "O": 0.592,
+     "P": 0.225,
+     "L": 0.028,
+     "S": 0.07,
+     "C": 0.028,
+     "B": 0.014,
+     "R": 0.042
+    },
+    "MAT": {
+     "n": 34,
+     "O": 0.441,
+     "P": 0.029,
+     "L": 0.324,
+     "S": 0.176,
+     "C": 0.029
+    }
+   }
+  },
+  "redaction": {
+   "appels": 19,
+   "secondes_raisonnement": 629.7,
+   "echantillon": 150,
+   "postes": {
+    "B": {
+     "poste": "brouillon",
+     "part": 0.213,
+     "ic95": [
+      0.155,
+      0.286
+     ],
+     "secondes": 134
+    },
+    "L": {
+     "poste": "lecture des résultats",
+     "part": 0.207,
+     "ic95": [
+      0.15,
+      0.278
+     ],
+     "secondes": 130
+    },
+    "S": {
+     "poste": "structure et portée",
+     "part": 0.187,
+     "ic95": [
+      0.132,
+      0.257
+     ],
+     "secondes": 118
+    },
+    "P": {
+     "poste": "savoir hors des données et prudence",
+     "part": 0.18,
+     "ic95": [
+      0.127,
+      0.249
+     ],
+     "secondes": 113
+    },
+    "R": {
+     "poste": "relecture d'une règle",
+     "part": 0.107,
+     "ic95": [
+      0.067,
+      0.166
+     ],
+     "secondes": 67
+    },
+    "O": {
+     "poste": "choix d'outil",
+     "part": 0.06,
+     "ic95": [
+      0.032,
+      0.11
+     ],
+     "secondes": 38
+    },
+    "F": {
+     "poste": "forme des chiffres",
+     "part": 0.027,
+     "ic95": [
+      0.01,
+      0.067
+     ],
+     "secondes": 17
+    },
+    "C": {
+     "poste": "compréhension",
+     "part": 0.02,
+     "ic95": [
+      0.007,
+      0.057
+     ],
+     "secondes": 13
+    }
+   },
+   "par_domaine": {
+    "INF": {
+     "n": 50,
+     "O": 0.1,
+     "P": 0.22,
+     "L": 0.28,
+     "S": 0.04,
+     "B": 0.24,
+     "R": 0.12
+    },
+    "SAN": {
+     "n": 69,
+     "O": 0.058,
+     "P": 0.145,
+     "L": 0.159,
+     "S": 0.232,
+     "C": 0.043,
+     "B": 0.217,
+     "F": 0.014,
+     "R": 0.13
+    },
+    "MAT": {
+     "n": 31,
+     "P": 0.194,
+     "L": 0.194,
+     "S": 0.323,
+     "B": 0.161,
+     "F": 0.097,
+     "R": 0.032
+    }
+   }
+  },
+  "reecriture": {
+   "appels": 10,
+   "secondes_raisonnement": 191.9,
+   "echantillon": 150,
+   "postes": {
+    "F": {
+     "poste": "forme des chiffres",
+     "part": 0.347,
+     "ic95": [
+      0.275,
+      0.426
+     ],
+     "secondes": 67
+    },
+    "B": {
+     "poste": "brouillon",
+     "part": 0.153,
+     "ic95": [
+      0.104,
+      0.22
+     ],
+     "secondes": 29
+    },
+    "L": {
+     "poste": "lecture des résultats",
+     "part": 0.153,
+     "ic95": [
+      0.104,
+      0.22
+     ],
+     "secondes": 29
+    },
+    "P": {
+     "poste": "savoir hors des données et prudence",
+     "part": 0.14,
+     "ic95": [
+      0.093,
+      0.205
+     ],
+     "secondes": 27
+    },
+    "S": {
+     "poste": "structure et portée",
+     "part": 0.113,
+     "ic95": [
+      0.072,
+      0.174
+     ],
+     "secondes": 22
+    },
+    "O": {
+     "poste": "choix d'outil",
+     "part": 0.067,
+     "ic95": [
+      0.037,
+      0.118
+     ],
+     "secondes": 13
+    },
+    "R": {
+     "poste": "relecture d'une règle",
+     "part": 0.027,
+     "ic95": [
+      0.01,
+      0.067
+     ],
+     "secondes": 5
+    }
+   },
+   "par_domaine": {
+    "INF": {
+     "n": 65,
+     "O": 0.138,
+     "P": 0.185,
+     "L": 0.246,
+     "S": 0.2,
+     "B": 0.169,
+     "F": 0.046,
+     "R": 0.015
+    },
+    "SAN": {
+     "n": 37,
+     "O": 0.027,
+     "P": 0.243,
+     "L": 0.135,
+     "B": 0.081,
+     "F": 0.514
+    },
+    "MAT": {
+     "n": 48,
+     "L": 0.042,
+     "S": 0.083,
+     "B": 0.188,
+     "F": 0.625,
+     "R": 0.062
+    }
+   }
+  }
+ }
+}
