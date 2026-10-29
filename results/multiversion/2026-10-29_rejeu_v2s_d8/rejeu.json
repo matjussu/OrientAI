@@ -1,0 +1,76 @@
+{
+ "passes": {
+  "1": {
+   "tours_communs": 13,
+   "conversations_communes": [
+    "V-INF-04",
+    "V-INF-05",
+    "V-INF-14",
+    "V-SAN-01",
+    "V-SAN-05",
+    "V-SAN-20"
+   ],
+   "E": {
+    "v2s": 5,
+    "v2r": 5
+   },
+   "tours_en_echeance": {
+    "v2s": [
+     "V-INF-04.1",
+     "V-INF-04.2",
+     "V-INF-05.0",
+     "V-INF-05.1",
+     "V-INF-14.0"
+    ],
+    "v2r": [
+     "V-INF-04.0",
+     "V-INF-05.1",
+     "V-INF-14.0",
+     "V-SAN-05.0",
+     "V-SAN-05.1"
+    ]
+   },
+   "hors_lecture_un_seul_cote": {
+    "v2s": [],
+    "v2r": []
+   }
+  },
+  "2": {
+   "tours_communs": 11,
+   "conversations_communes": [
+    "V-INF-04",
+    "V-INF-14",
+    "V-SAN-01",
+    "V-SAN-05",
+    "V-SAN-20"
+   ],
+   "E": {
+    "v2s": 2,
+    "v2r": 1
+   },
+   "tours_en_echeance": {
+    "v2s": [
+     "V-INF-04.1",
+     "V-INF-14.0"
+    ],
+    "v2r": [
+     "V-INF-14.0"
+    ]
+   },
+   "hors_lecture_un_seul_cote": {
+    "v2s": [],
+    "v2r": [
+     "V-INF-05.0",
+     "V-INF-05.1"
+    ]
+   }
+  }
+ },
+ "total": {
+  "v2s": 7,
+  "v2r": 6,
+  "tours": 24,
+  "ecart": 1,
+  "verdict": "non imputable"
+ }
+}
