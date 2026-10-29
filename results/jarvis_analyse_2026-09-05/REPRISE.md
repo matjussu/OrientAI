@@ -16,6 +16,20 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 29/10/2026, ~08h50 Paris : B284 fait (ab3ccdf1), base P2 finale RETROUVÉE, attente du tour de Jarvis
+
+**Suite : au signal de Jarvis (Claudette 2 joue son éclaireur, 2,9 Go disponibles), UNE construction avec B284, puis
+`docs/couverture/p2/mesures/diff_tables.py` contre la copie de référence : seules `champ` (3 lignes) et `meta` doivent
+sortir. Puis B246, suite complète (test_domaines et test_socle_debouches à part), test d'accès, empreintes, rapport.**
+
+- La base P2 finale n'est pas perdue : `data/processed/base_etape_c.sqlite` du worktree (28/10 11h35) a le sha
+  80174b854543, canonique f05826971606 (`empreinte_canonique`, 29/10), 33 547 formations, table des champs 5eb10a1e3bc8
+  (celle d'avant B284). Copie de référence HORS /tmp : `~/projets/.orientia-bases-ref/p2_finale_80174b854543.sqlite`.
+  La reconstruction sans B284 n'est donc plus nécessaire comme témoin de récupération.
+- Corpus d'entrée (manifeste) : `data/processed/formations_etape_b2.json`, 8b4c63e7f491, relu identique le 29/10.
+- `diff_tables.py` : diff complet par EXCEPT dans SQLite (pas `docs/v2/mesures/diff_bases.py`, qui charge les tables
+  en mémoire Python) ; témoin sur deux bases jouets : ligne changée, table ajoutée et table identique bien lues.
+
 ## 29/10/2026, ~08h20 Paris : CHECKPOINT après le crash d'Ubuntu du 28/10 vers 12h01 (cause non établie)
 
 **Suite, dans l'ordre, chaque construction et chaque suite sur le tour de Jarvis : B284 (libellés des trois champs
