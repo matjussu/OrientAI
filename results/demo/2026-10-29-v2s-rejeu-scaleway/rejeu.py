@@ -98,7 +98,7 @@ def sante(v2: dict | None) -> list[str]:
     return e
 
 
-def tours(sortie: Path) -> int:
+def tours(sortie: Path, reprendre: bool = False) -> int:
     import httpx
 
     from scripts.prod.fumee_v2 import lire_flux
@@ -111,8 +111,19 @@ def tours(sortie: Path) -> int:
     out = {"url": URL, "debut": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "plafond_usd": PLAFOND_USD,
            "tours": []}
     total, pire = 0.0, "VERT"
+    if reprendre:
+        # Garde les tours déjà écrits (verdicts compris) et joue les suivants ; le contrôle d'artefacts porte sur le
+        # 1er tour joué par CE lancement.
+        out = json.loads(sortie.read_text(encoding="utf-8"))
+        out.pop("arret", None)
+        total = sum(t["cout_usd"] or 0.0 for t in out["tours"])
+        pire = max([t["verdict"] for t in out["tours"]] + ["VERT"], key=("VERT", "ORANGE", "ROUGE").index)
+    deja = {t["nom"] for t in out["tours"]}
+    joues = 0
     with httpx.Client() as client:
         for nom, fichier, ident in TOURS:
+            if nom in deja:
+                continue
             ref = tour_recette(fichier, ident)
             ecarts = sante(client.get(f"{URL}/health", timeout=30).json().get("v2"))
             if ecarts or total + MAJORANT_USD > PLAFOND_USD:
@@ -144,7 +155,8 @@ def tours(sortie: Path) -> int:
                   f"{len(communes)} sur {len(ref['fiches'])} de la recette ({len(fiches)} rendues)")
             out["total_usd"] = round(total, 6)
             sortie.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-            if len(out["tours"]) == 1:
+            joues += 1
+            if joues == 1:
                 m = manques_artefacts(sortie, journal_conteneur())
                 if m:
                     out["arret"] = f"contrôle d'artefacts après le 1er tour (13779) : {m} ; banc arrêté"
@@ -186,8 +198,12 @@ def manques_artefacts(fichier: Path, logs: str) -> list[str]:
     if not d.get("tours"):
         return ["aucun tour écrit"]
     t = d["tours"][-1]
-    out = [f"{k} vide" for k in ("question", "reponse", "evenements", "conversation", "fiches", "fournisseurs_cerveau")
+    out = [f"{k} vide" for k in ("question", "reponse", "evenements", "conversation", "fournisseurs_cerveau")
            if not t.get(k)]
+    # `fiches` peut être vide (S1 et P3 : aucune fiche dans la recette ; arrêt à tort du 29/10, tours_arret_faux_rouge.json)
+    # mais doit exister.
+    if "fiches" not in t:
+        out.append("fiches absent")
     fin = (t.get("evenements") or [{}])[-1]
     if fin.get("type") != "done":
         out.append("pas d'événement done")
@@ -254,14 +270,16 @@ def lignes(fichier: Path, logs: Path) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
-    sp.add_parser("tours").add_argument("--sortie", required=True, type=Path)
+    a1 = sp.add_parser("tours")
+    a1.add_argument("--sortie", required=True, type=Path)
+    a1.add_argument("--reprendre", action="store_true")
     for nom in ("lignes", "temoin"):
         a2 = sp.add_parser(nom)
         a2.add_argument("tours", type=Path)
         a2.add_argument("logs", type=Path)
     a = ap.parse_args()
     if a.cmd == "tours":
-        return tours(a.sortie)
+        return tours(a.sortie, a.reprendre)
     return lignes(a.tours, a.logs) if a.cmd == "lignes" else temoin(a.tours, a.logs)
 
 
