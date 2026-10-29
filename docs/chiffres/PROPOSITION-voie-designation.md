@@ -22,11 +22,18 @@ n'est codé ni joué ici. Aucun appel n'a été fait.
   - À l'échéance, `TransportFlux.handle_request` lève `ReadTimeout` dans sa boucle de lecture. La liste `morceaux`
     contient alors tous les fragments reçus jusque-là, puis elle est perdue.
   - C'est exactement ce que la recette n'a pas pu lire : les 15 appels coupés en pleine écriture.
-- **Ce qu'il faudrait coder** (hors ligne, 0 USD, à valider : `src/api/flux_scaleway.py` est un filet de prod, B172) :
-  - dans le `finally` du transport, et seulement sous un drapeau de banc jamais posé en prod, garder le texte du
-    raisonnement reçu dans `mesure` ;
-  - `cerveau.entree_appel` le recopie déjà dans le journal du tour (comme `premier_octet_s`).
-  - Test sur un flux rejoué (la forme existe dans `tests/api/test_flux_scaleway.py`), coupé et non coupé, et levier.
+- **Codé le 29/10 (`d7fe7353`, accord de Jarvis du 29/10, 0 USD)** :
+  - drapeau de banc `ORIENTIA_BANC_RAISONNEMENT=1` : `mesure` garde `raisonnement_texte`, y compris le partiel d'un
+    appel coupé à l'échéance ; `ClientCerveau` le recopie dans l'entrée de l'appel (journal du tour, champ `appels`) ;
+  - au banc, l'enregistrement de chaque tour porte `appels_cerveau` (échecs compris), car `appels` n'y garde que les
+    appels aboutis : c'est là que se lira la délibération des coupures ;
+  - jamais en prod : `/health` montre `cerveau.banc_raisonnement` et le canary rougit ;
+  - drapeau absent, le transport est celui de `main` à l'octet (`tests/api/test_flux_raisonnement.py`, R1, témoin figé
+    blob `02b8580a`, 8 scénarios) ; leviers `raisonnement_hors_banc` et `raisonnement_partiel_perdu`.
+  - **Pour le rejeu, bras A** : l'archive de `origin/main` n'a pas ce code. Archive de `main`, puis y recopier
+    `src/api/flux_scaleway.py`, `src/api/cerveau.py`, `src/eval/multiversion/lanceur.py` et
+    `src/eval/multiversion/versions/v2i.py` de `d7fe7353` (rien sous `src/v2` : `src_v2_sha` de la prod inchangé, à
+    relever quand même au démarrage). Poser `ORIENTIA_BANC_RAISONNEMENT=1` dans la commande des deux bras.
 - **Puis le rejeu payant**, sur go de Matteo : 3 ou 4 tours coupés de la recette (V-INF-03.0, 05.0, 11.0, 14.0), en B et
   en A. Environ 1 USD estimé (0,10 à 0,15 USD par tour dans la recette).
 

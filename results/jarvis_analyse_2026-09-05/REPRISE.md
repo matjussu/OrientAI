@@ -16,6 +16,18 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 29/10/2026, 11h20 Paris : point 1 FAIT, texte du raisonnement dans la trace sous drapeau de banc (Claudette 2)
+
+- Code `d7fe7353` (accord de Jarvis du 29/10, 0 USD) : `ORIENTIA_BANC_RAISONNEMENT=1` garde le texte du raisonnement
+  dans la mesure du transport, partiel compris au `ReadTimeout` ; journal du tour (`appels`) et enregistrement du banc
+  (`appels_cerveau`, nouveau, échecs compris) le portent. `/health` le montre et le canary rougit.
+- R1 : drapeau absent, identique à l'octet au transport de `main` (copie figée `tests/api/temoins/`, blob 02b8580a) ;
+  témoin discriminant vérifié. Leviers `raisonnement_hors_banc`, `raisonnement_partiel_perdu`.
+- Tests : 16 neufs verts ; fichiers voisins verts sauf B245 (connu). `test_v2.py` lit la base (fixture), classé léger à
+  tort : lecture courte, mémoire au-dessus de 3,7 Go.
+- Rejeu ~1 USD : en attente du go de Matteo (Jarvis le porte). Bras A : archive de `main` plus les 4 fichiers de
+  `d7fe7353` (`docs/chiffres/PROPOSITION-voie-designation.md`, section 1). Puis voie (b) présentée par Jarvis.
+
 ## 29/10/2026, 10h55 Paris : CHECKPOINT du lot des chiffres avant /clear (Claudette 2, feat/verificateur-chiffres)
 
 Où on en est, à reprendre de là :
