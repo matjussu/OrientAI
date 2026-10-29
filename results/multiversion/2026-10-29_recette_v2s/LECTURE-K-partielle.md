@@ -41,3 +41,25 @@ plus étroites). Témoins injectés : les deux rougissent. 13 tours relevés, re
 outils, sans demander de reformuler) : S3 dn_made 20, S4 dn_made et dna, S5 iep 30, S9 ecole_ingenieur 28, S11 CS 24,
 S12 bpjeps 20, S13 deust 20, S14 titre_pro 24, S15 fcil 50, P6 dsp 13, P7 titre_pro 20. S2 (DEASS, DEEJE) : sigles
 reconnus, question de définition, aucune fiche cherchée. S1 ne nomme ni type ni sigle.
+
+## K-P2b comparé à la v2r (demande de Jarvis, 29/10, ~16h30) : `sonde_k_p2b_rejeu.py`, `sonde_k_p2b_rejeu.json`
+
+La v2r ne rendait aucune borne d'ensemble (B241 est de P2) : la sonde lue telle quelle y trouverait 0 ensemble, un zéro
+non discriminant. Les appels `chercher_formations` et `lire_fiche` de chaque tour sont donc rejoués hors ligne, mêmes
+arguments, avec le code actuel sur la base que la version servait (v2r : L3 53587eaf2615 ; v2s : P2), puis la fonction de
+relevé de `controle_k_p2b.py`, inchangée, est appliquée à la réponse rendue. Bancs communs : vertical, lot v2, éco, neuves,
+199 tours de chaque côté, 66 avec ensemble de chaque côté.
+
+| | relevés (tours) | fautes après lecture à la main |
+|---|---|---|
+| v2r | 7 (4 plus étroites, 3 hors) | **2** : V-SAN-20.0 (« entre 0 et 175 € », la faute classée en P1) ; V-SAN-06.0 (« sur les 23 centres, de 4 % à 16 % », recherche de 23 formations d'orthophonie de 4 à 45 %) |
+| v2s | 11 (12 plus étroites, 1 hors) | **1** : V-SAN-13.0 (« autour de 35 à 58 % », 15 IFSI de 11 à 58 %) |
+
+v2r, relevés légitimes : T3 (« parmi celles regardées »), T9 (taux d'accès face à une enveloppe de taux d'emploi), E13
+(frais sur trois ans d'une fiche), E16 (« parmi les 20 plus accessibles »), V-INF-11.0 (sites d'Aix-Marseille). Sur les
+deux tours fautifs de la v2r, la v2s ne fait pas la faute (V-SAN-20.0 sans fourchette ; V-SAN-06.0 non relevé). À
+V-SAN-13.0, la v2r donne les taux IFSI par IFSI, sans fourchette générale.
+
+Lecture : la v2s fait moins de fourchettes resserrées fautives que la v2r sur les mêmes tours (1 contre 2) ; le défaut
+est celui du modèle, que B241 réduit sans le fermer. Cause du rouge de K-P2b mesurée hors de la régression de P2 (au sens
+de l'avenant 13 de P1 pour K7) : à trancher par Jarvis et Matteo.
