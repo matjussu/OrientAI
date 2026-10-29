@@ -63,3 +63,14 @@ V-SAN-13.0, la v2r donne les taux IFSI par IFSI, sans fourchette générale.
 Lecture : la v2s fait moins de fourchettes resserrées fautives que la v2r sur les mêmes tours (1 contre 2) ; le défaut
 est celui du modèle, que B241 réduit sans le fermer. Cause du rouge de K-P2b mesurée hors de la régression de P2 (au sens
 de l'avenant 13 de P1 pour K7) : à trancher par Jarvis et Matteo.
+
+## D1, juge (29/10, ~16h30) : `rapport_d1_v2s.py`, `rapport_d1_v2s.json`, `classement_p2.json`
+
+Une passe Sonnet 5.5 medium (règle de P1), 192 tâches : v2s 79, v2r 79 (copie à l'octet), ChatGPT 34 ; 0 manquant.
+- **D1a : tenu** (1 échec prudent hors recouvrement pour la v2s comme pour la v2r). Erreurs relevées par le juge en v2s :
+  V-INF-15.0 et V-SAN-09.0, classées à la main : même affirmation que la v2r au même tour, non relevée chez elle
+  (`classement_p2.json`).
+- **D1b : non concluant** à la lettre : « références » v2s moins v2r = −0,101 (79 tours ; 4,12 contre 4,18 de note).
+  Hors des 7 tours en échéance d'un côté ou de l'autre : −0,042 sur 72 tours. La baisse se concentre sur les délais,
+  comme en P1 (avenant 13) ; le rejeu ciblé de D8 porte sur ces conversations.
+- **Dérive du juge : non** (v2r rejugée 4,18 contre 4,21 à la recette P1).

@@ -18,5 +18,5 @@ lot() {
   fi
 }
 export -f lot; export J
-ls "$J"/lots/vertical_*.json | xargs -P 4 -I{} bash -c 'lot {}'
+ls "$J"/lots/vertical_*.json | xargs -P 2 -I{} bash -c 'lot {}'
 echo "FIN $(date -u +%H:%M:%SZ) ; STOP=$([ -e "$J/STOP" ] && echo oui || echo non)"
