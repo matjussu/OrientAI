@@ -376,3 +376,21 @@ def test_b270_la_base_p2_ouvre_metiers_et_la_phrase_ne_nomme_pas_le_concours():
         assert con.execute("SELECT count(*) FROM metier_lu WHERE de = 'etape:crpe_externe'").fetchone()[0] == 1
         mt.verifier_base(con)
         assert "concours" not in mt.phrase_relies(con).lower()
+
+
+# ── B276 : le libellé de la source devenirenseignant suit les pages relevées (B201 en avait ajouté 2) ──────────────
+def test_b276_libelle_devenirenseignant_compte_les_pages_relevees(monkeypatch):
+    """29/10 : le libellé écrit en dur disait « 3 pages, relevé du 05/10/2026 » pour 5 pages relevées jusqu'au 28/10.
+    Témoin rouge par injection : une page de plus dans les relevés change le compte du libellé."""
+    import json as _json
+    from src.collect import graphe_metiers as gm
+    releves = _json.loads((gm.PAGES / "releves.json").read_text(encoding="utf-8"))
+    pages = [r for n, r in releves.items() if n != "note" and r["source_id"] == "devenirenseignant_2026"]
+    lib = next(s["libelle"] for s in gm.sources_table() if s["source_id"] == "devenirenseignant_2026")
+    assert len(pages) == 5 and lib.endswith("CAPES, master M2E et CRPE (5 pages, relevés du 05/10/2026 au 28/10/2026)")
+    plus = dict(releves, **{"page_temoin.html": dict(pages[0], date_releve="2026-10-30")})
+    vrai = gm.Path.read_text
+    monkeypatch.setattr(gm.Path, "read_text", lambda self, *a, **k: _json.dumps(plus) if self.name == "releves.json"
+                        else vrai(self, *a, **k))
+    lib = next(s["libelle"] for s in gm.sources_table() if s["source_id"] == "devenirenseignant_2026")
+    assert "(6 pages, relevés du 05/10/2026 au 30/10/2026)" in lib

@@ -686,8 +686,10 @@ def sources_table() -> list[dict]:
                     "collecte": v["telecharge_le"], "sha256": v["sha256"], "lignes": v.get("lignes")})
     releves = json.loads((PAGES / "releves.json").read_text(encoding="utf-8"))
     for sid, libelle, url, licence in (
-            ("devenirenseignant_2026", "Ministère de l'Éducation nationale, devenirenseignant.gouv.fr : CAPES et master "
-             "M2E (3 pages, relevé du 05/10/2026)", "https://www.devenirenseignant.gouv.fr", "etalab-2.0 (pied de page)"),
+            # B276 (29/10) : nombre de pages et dates tirés des relevés (le libellé écrit en dur disait « 3 pages, relevé du
+            # 05/10/2026 » après l'ajout des 2 pages du CRPE de B201, relevées le 28/10).
+            ("devenirenseignant_2026", "Ministère de l'Éducation nationale, devenirenseignant.gouv.fr : CAPES, master M2E "
+             "et CRPE ({n} pages, {releves})", "https://www.devenirenseignant.gouv.fr", "etalab-2.0 (pied de page)"),
             ("arrete_doctorat_2016", "Arrêté du 25 mai 2016 fixant le cadre national de la formation doctorale, article "
              "11 (Légifrance, version en vigueur depuis le 01/09/2022)",
              "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000032587086", "texte officiel"),
@@ -698,6 +700,11 @@ def sources_table() -> list[dict]:
         pages = sorted((n, r) for n, r in releves.items() if n != "note" and r["source_id"] == sid)
         empreinte = hashlib.sha256("".join(r["sha256"] for _, r in pages).encode()).hexdigest()
         collecte = max(r["date_releve"] for _, r in pages)
+        if "{n}" in libelle:
+            dates = sorted({r["date_releve"] for _, r in pages})
+            fr = ["/".join(reversed(d.split("-"))) for d in dates]
+            libelle = libelle.format(n=len(pages), releves=f"relevé du {fr[0]}" if len(fr) == 1
+                                     else f"relevés du {fr[0]} au {fr[-1]}")
         out.append({"source_id": sid, "libelle": libelle, "url": url, "licence": licence, "collecte": collecte,
                     "sha256": empreinte, "lignes": len(pages)})
     return out
