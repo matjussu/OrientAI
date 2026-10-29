@@ -14,9 +14,8 @@ sa recette. Branche `feat/verificateur-chiffres`, poussée.
     jamais nommée ;
   - formation, et `insertion.*` sans portée (InserSup de la mention dans l'établissement : le chiffre de la formation,
     raffinement validé par Jarvis) : la règle s'applique, B285 nomme ;
-  - prédécesseur, SCEI, procédures : jamais nommés. Hors de sa proposition, la valeur n'est gardée que si le bloc
-    parle de sa formation (V-INF-03.0, Bréquigny : « À Bréquigny [[psup:17725]], pour le BTS SN (prédécesseur) ... »
-    puis la valeur dans la proposition suivante) ; sinon suspecte, réécriture puis retrait.
+  - prédécesseur, SCEI, procédures : jamais nommés ; hors de sa proposition, la valeur est suspecte (réécriture, puis
+    retrait). L'ajout « gardée si son bloc parle de sa formation » a été essayé puis retiré (section 3 bis, B292).
 - **Preuve** :
   - témoins sur les 2 phrases réelles, rouges sur le code d'avant (10a64a91, copie `git archive`) ;
   - levier `portee_nationale_nommee` rouge ;
@@ -24,39 +23,54 @@ sa recette. Branche `feat/verificateur-chiffres`, poussée.
 
 ## 2. Forme : FAIT
 
-- **Un nom par bloc** : pas de nom si la dernière formation désignée ou nommée dans le bloc (jusqu'à une ligne vide ou un
-  intertitre) est déjà celle de la valeur, et elle seule. V-MAT-02.1 écrivait 5 fois le même nom complet. Levier
-  `nom_par_proposition` rouge.
+- **Un nom par bloc : essayé, puis RETIRÉ** (section 3 bis, B292). Le nom reste écrit à chaque proposition ; la
+  répétition de V-MAT-02.1 (5 fois le même nom complet) n'est donc pas corrigée.
 - **Jamais au milieu d'une phrase** : plusieurs formations dans une proposition donnent « (dans l'ordre : A ; B) » en fin
   de proposition, au lieu de « 82 % (IUT ...) des admis à Aix ».
 - **Forme orale nommée** : « 1 diplômé sur 2 » au lieu de « 1 sur 2 des diplômés » pour une table fermée de noms. Hors
   de la table, le pourcentage (« 40 % des lycéens »). Levier `fraction_des_brute` rouge.
-- Tests : 81 verts ; chacun des 18 leviers du module fait rougir au moins un test (vérifié le 29/10).
+- Tests : 80 verts ; chacun des 17 leviers du module fait rougir au moins un test (vérifié le 29/10).
 
 ## 3. Rejeu des 24 + 10 tours (`docs/chiffres/mesures/rejeu_b285.py`)
 
-0 USD, lecture seule de ~150 fiches, garde mémoire à 1 500 Mo (tour donné par Jarvis).
+0 USD, lecture seule de ~150 fiches, garde mémoire à 1 500 Mo (tour donné par Jarvis). Code final du lot (après B292).
 
 | | Code d'avant B285 | Code du lot |
 |---|---|---|
-| Phrases retirées (25 tours avec brouillon) | 27 | **1** (« un diplômé sur deux », chiffre écrit à la main) |
-| Paires contrôlées | | 25 (10 par le nom écrit, 13 par le bloc, 2 de prédécesseur) |
+| Phrases retirées (25 tours avec brouillon) | 27 | **2** : « un diplômé sur deux » (chiffre écrit à la main) ; V-INF-03.0, une valeur de prédécesseur hors de sa proposition, juste, retirée par la règle stricte (dans le pipeline, une réécriture la précède) |
+| Paires contrôlées par le nom écrit | | 23 |
 | Paires fausses | | **0** |
 | Chiffres nationaux | | 4, aucun nommé |
 
-**Le contrôle des paires lit désormais la portée** de chaque valeur dans les sorties d'outils, et la formation dont parle
-chaque bloc. Calculé sans `nommer` ni `classe_portee`. Sous le levier `portee_nationale_nommee`, il relève 3 paires
-fausses (`rejeu_b285_levier_portee.json`) : il voit le défaut que le contrôle d'avant ne voyait pas. Deux défauts du
-contrôle lui-même, vus au 1er run et corrigés avant le résultat retenu, sont écrits dans le script :
+**Le contrôle des paires lit la portée** de chaque valeur dans les sorties d'outils. Il est calculé sans `nommer` ni
+`classe_portee`. Sous le levier `portee_nationale_nommee`, il relève 3 paires fausses
+(`rejeu_b285_levier_portee.json`) : il voit le défaut que le contrôle d'avant ne voyait pas. Deux défauts du contrôle
+lui-même, vus au 1er run et corrigés avant le résultat retenu, sont écrits dans le script :
 - le « ; » placé entre parenthèses coupait la proposition ;
 - il ne recevait pas les chiffres de l'élève.
 
-**Non encore établi** : la règle « un nom par bloc » laisse une valeur sans nom quand le bloc parle déjà de sa formation.
-La paire reste juste par construction, puisque la valeur vient de son identifiant. La lecture, elle, repose sur la
-formation la plus proche au-dessus, ce que le test de falsification du 28/10 a mesuré pour des paires écrites par le
-modèle (12,7 % de paires fausses acceptées par « la désignation au-dessus », toutes lignes). Proposé (B292) : rejouer
-`falsification_paires.py` avec la règle exacte du bloc (formation la plus proche, remise à zéro par toute autre
-désignation), sur tour de mémoire ; une proportion non nulle et la règle du bloc est retirée (un nom par proposition).
+## 3 bis. B292 : falsification du « nom par bloc » et du « prédécesseur gardé par son bloc » : les deux tombent
+
+`docs/chiffres/mesures/falsification_bloc.py` (tour de Jarvis, garde 1 500 Mo, pic 156 Mo, 30 s), matériau du 28/10
+inchangé. Une paire est acceptée en silence quand elle n'est pas relevée et que le code n'écrit pas son nom.
+
+| Paires fausses, marqueurs retirés (2 557) | Relevées | Nommées | **En silence** |
+|---|---|---|---|
+| Un nom par proposition (témoin) | 1 002 | 1 555 | **0** |
+| Un nom par bloc | 1 002 | 1 273 | **282 (11,0 %)** |
+| Prédécesseur strict (témoin) | 2 557 | 0 | **0** |
+| Prédécesseur gardé par son bloc | 2 275 | 0 | **282 (11,0 %)** |
+
+Marqueurs gardés : 1 paire fausse en silence dans toutes les configurations, témoins compris (l'artefact de fabrication
+du 28/10 : le jeton tombé juste après le marqueur de sa propre formation). La règle du bloc acceptait même plus de paires
+fausses (282) que de vraies (13) en silence : sous une liste, la formation la plus proche au-dessus est souvent une
+autre.
+
+**Décision appliquée** (critère de Jarvis : proportion non nulle) : les deux règles sont retirées du code avec le
+levier `nom_par_proposition`. Le témoin `test_un_nom_a_chaque_proposition_meme_dans_le_bloc_de_sa_formation` est rouge
+sur 4558bad8 et empêche leur retour. Coûts acceptés :
+- la répétition du nom complet (V-MAT-02.1) revient ;
+- la phrase de prédécesseur de V-INF-03.0 repasse par la réécriture, puis par le retrait.
 
 ## 4. Latence (`docs/chiffres/mesures/latence_v9.py`, `latence_v9.json`)
 
@@ -104,7 +118,9 @@ b403fa4aefd9).
 
 ## 6. Reste avant la recette du lot
 
-- B292 : falsification de la règle du bloc (section 3), sur tour de mémoire.
+- La répétition du nom complet (V-MAT-02.1) : une forme plus courte du nom, sans règle de bloc (piste : le nom court
+  même quand deux formations le partagent, complété de ce qui les distingue), à mesurer par le même test de
+  falsification avant tout code.
 - B289 : piste 1 de la latence, à mesurer sur banc, sur go.
 - Défauts de forme restants (B290, B291) : nom de jeton de fiche très long (l'option recopiée deux fois, V-INF-10.1), et
   parenthèse du modèle redondante après un nom rendu (« ... Saint Charles (60 places ...) (Saint-Charles) »).

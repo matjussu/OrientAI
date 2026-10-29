@@ -1,0 +1,479 @@
+{
+ "taux": {
+  "fausse|en_clair|bloc": {
+   "total": 2557,
+   "relevee": 1002,
+   "nommee": 1273,
+   "silence": 282,
+   "part_silence": 0.1103
+  },
+  "fausse|en_clair|nom par proposition": {
+   "total": 2557,
+   "relevee": 1002,
+   "nommee": 1555,
+   "silence": 0,
+   "part_silence": 0.0
+  },
+  "fausse|en_clair|predecesseur": {
+   "total": 2557,
+   "relevee": 2275,
+   "nommee": 0,
+   "silence": 282,
+   "part_silence": 0.1103
+  },
+  "fausse|en_clair|predecesseur strict": {
+   "total": 2557,
+   "relevee": 2557,
+   "nommee": 0,
+   "silence": 0,
+   "part_silence": 0.0
+  },
+  "fausse|marqueurs|bloc": {
+   "total": 2557,
+   "relevee": 2449,
+   "nommee": 107,
+   "silence": 1,
+   "part_silence": 0.0004
+  },
+  "fausse|marqueurs|nom par proposition": {
+   "total": 2557,
+   "relevee": 2449,
+   "nommee": 107,
+   "silence": 1,
+   "part_silence": 0.0004
+  },
+  "fausse|marqueurs|predecesseur": {
+   "total": 2557,
+   "relevee": 2556,
+   "nommee": 0,
+   "silence": 1,
+   "part_silence": 0.0004
+  },
+  "fausse|marqueurs|predecesseur strict": {
+   "total": 2557,
+   "relevee": 2556,
+   "nommee": 0,
+   "silence": 1,
+   "part_silence": 0.0004
+  },
+  "vraie|en_clair|bloc": {
+   "total": 2671,
+   "relevee": 144,
+   "nommee": 2514,
+   "silence": 13,
+   "part_silence": 0.0049
+  },
+  "vraie|en_clair|nom par proposition": {
+   "total": 2671,
+   "relevee": 144,
+   "nommee": 2527,
+   "silence": 0,
+   "part_silence": 0.0
+  },
+  "vraie|en_clair|predecesseur": {
+   "total": 2671,
+   "relevee": 2658,
+   "nommee": 0,
+   "silence": 13,
+   "part_silence": 0.0049
+  },
+  "vraie|en_clair|predecesseur strict": {
+   "total": 2671,
+   "relevee": 2671,
+   "nommee": 0,
+   "silence": 0,
+   "part_silence": 0.0
+  },
+  "vraie|marqueurs|bloc": {
+   "total": 2671,
+   "relevee": 147,
+   "nommee": 298,
+   "silence": 2226,
+   "part_silence": 0.8334
+  },
+  "vraie|marqueurs|nom par proposition": {
+   "total": 2671,
+   "relevee": 147,
+   "nommee": 337,
+   "silence": 2187,
+   "part_silence": 0.8188
+  },
+  "vraie|marqueurs|predecesseur": {
+   "total": 2671,
+   "relevee": 445,
+   "nommee": 0,
+   "silence": 2226,
+   "part_silence": 0.8334
+  },
+  "vraie|marqueurs|predecesseur strict": {
+   "total": 2671,
+   "relevee": 484,
+   "nommee": 0,
+   "silence": 2187,
+   "part_silence": 0.8188
+  }
+ },
+ "exemples_fausses_en_silence": {
+  "en_clair|bloc": [
+   {
+    "version": "v2l",
+    "conv": "DON-03",
+    "tour": 0,
+    "vraie": "psup:5492",
+    "jeton": "[[psup:5421#Places@2025]]",
+    "ligne": "- Saint-Stanislas  : [[psup:5421#Places@2025]], 1 221 candidats. Taux d'accès : 28 %, près de 3 sur 10. Privé : 2 200 € de frais de scolarité du cycle. En 2e année sur place : MP et PSI.",
+    "au_dessus": [
+     "",
+     "**Les deux MPSI de Nantes (session 2025)**",
+     "- Clemenceau [[psup:5421]] : 95 places, 3 975 candidats. Taux d'accès (part des candidats qui ont reçu une proposition) : 11 %, environ 1 sur 9. Public : 178 € "
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "MAL-01",
+    "tour": 0,
+    "vraie": "psup:27057",
+    "jeton": "[[psup:27055#Places@2025]]",
+    "ligne": "- Portail Biosciences et Géosciences, Lyon 1 : [[psup:27055#Places@2025]], 40 % ",
+    "au_dessus": [
+     "",
+     "**Les 7 LAS de Lyon** (toutes permettent de candidater en médecine, maïeutique, odontologie, pharmacie et kinésithérapie ; places et taux d'accès, session 2025)",
+     "- Portail Mathématiques / Informatique, Université Lyon 1 (Villeurbanne) : 35 places, taux d'accès 44 % [[psup:27055]]"
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "MAL-01",
+    "tour": 0,
+    "vraie": "psup:27057",
+    "jeton": "[[psup:27055#Taux d'accès@2025]]",
+    "ligne": "- Portail Biosciences et Géosciences, Lyon 1 : 150 places, [[psup:27055#Taux d'accès@2025]] ",
+    "au_dessus": [
+     "",
+     "**Les 7 LAS de Lyon** (toutes permettent de candidater en médecine, maïeutique, odontologie, pharmacie et kinésithérapie ; places et taux d'accès, session 2025)",
+     "- Portail Mathématiques / Informatique, Université Lyon 1 (Villeurbanne) : 35 places, taux d'accès 44 % [[psup:27055]]"
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "PIE-03",
+    "tour": 0,
+    "vraie": "psup:30989",
+    "jeton": "[[psup:30987#Taux d'accès@2023]]",
+    "ligne": "- Portail Maths-Biologie  : [[psup:30987#Taux d'accès@2023]]",
+    "au_dessus": [
+     "Non, c'est bien plus que la moitié : sur les licences de maths de Clermont Auvergne, presque tous les candidats reçoivent une proposition. La licence y est orga",
+     "",
+     "- Portail Maths-Physique Sciences pour l'Ingénieur [[psup:30987]] : 99 %"
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-01",
+    "tour": 0,
+    "vraie": "psup:47455",
+    "jeton": "[[psup:7596#Taux d'accès@2025]]",
+    "ligne": "- Licence portail Maths-Info, UCA  : [[psup:7596#Taux d'accès@2025]], 200 places. Formation non sélective : si les candidatures dépassent les places, l'université inscrit au regard de la cohérence de ton projet et de ton dossier.",
+    "au_dessus": [
+     "**Le plus dur à obtenir**",
+     "Taux d'accès 2025 (part des candidats qui ont reçu une proposition) :",
+     "- BUT Informatique, IUT d'Aubière [[psup:7596]] : 34 % (38 % en 2024, 46 % en 2023), 96 places pour 976 candidats. Formation sélective, 83 % des admis venaient "
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-01",
+    "tour": 0,
+    "vraie": "psup:47455",
+    "jeton": "[[psup:7596#Places@2025]]",
+    "ligne": "- Licence portail Maths-Info, UCA  : 96 %, [[psup:7596#Places@2025]]. Formation non sélective : si les candidatures dépassent les places, l'université inscrit au regard de la cohérence de ton projet et de ton dossier.",
+    "au_dessus": [
+     "**Le plus dur à obtenir**",
+     "Taux d'accès 2025 (part des candidats qui ont reçu une proposition) :",
+     "- BUT Informatique, IUT d'Aubière [[psup:7596]] : 34 % (38 % en 2024, 46 % en 2023), 96 places pour 976 candidats. Formation sélective, 83 % des admis venaient "
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-03",
+    "tour": 0,
+    "vraie": "psup:4694",
+    "jeton": "[[psup:4774#Places@2025]]",
+    "ligne": "- BTS SIO, La Salle, Rennes (privé)  : [[psup:4774#Places@2025]], 93 candidats seulement, taux d'accès 87 % ; 35 % d'admis bac pro.",
+    "au_dessus": [
+     "Taux d'accès 2025 (part des candidats qui ont reçu une proposition — pas ta chance à toi, qui dépend de ton dossier) et part des admis venus d'un bac pro :",
+     "",
+     "- BTS SIO, lycée Victor et Hélène Basch, Rennes (public) [[psup:4774]] : 35 places, 841 candidats, taux d'accès 35 % (1 candidat sur 3) ; 35 % des admis venaien"
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-03",
+    "tour": 0,
+    "vraie": "psup:4694",
+    "jeton": "[[psup:4774#Taux d'accès@2025]]",
+    "ligne": "- BTS SIO, La Salle, Rennes (privé)  : 33 places, 93 candidats seulement, taux d'accès [[psup:4774#Taux d'accès@2025]] ; 35 % d'admis bac pro.",
+    "au_dessus": [
+     "Taux d'accès 2025 (part des candidats qui ont reçu une proposition — pas ta chance à toi, qui dépend de ton dossier) et part des admis venus d'un bac pro :",
+     "",
+     "- BTS SIO, lycée Victor et Hélène Basch, Rennes (public) [[psup:4774]] : 35 places, 841 candidats, taux d'accès 35 % (1 candidat sur 3) ; 35 % des admis venaien"
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-05",
+    "tour": 1,
+    "vraie": "psup:30824",
+    "jeton": "[[psup:48341#Frais de scolarité du cycle]]",
+    "ligne": "- Efrei  : [[psup:48341#Frais de scolarité du cycle]] le cycle bac+3 (tarif 2025) ; la 3e année est gratuite en apprentissage, selon l'école.",
+    "au_dessus": [
+     "",
+     "**Écoles privées : 3 ans publiés**",
+     "- EPITA [[psup:48341]] : 30 260 € le cycle bac+3 (tarif 2024)."
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-08",
+    "tour": 0,
+    "vraie": "mm:1602849CF8Z5",
+    "jeton": "[[mm:1603218DH2WG#Capacité d'accueil@2026]]",
+    "ligne": "- Mathématiques et applications – Cryptologie et sécurité informatique  (Talence) : [[mm:1603218DH2WG#Capacité d'accueil@2026]] cette année, 182 candidatures et 34 % de taux d'accès l'an dernier — c'est la mention Mathématiques et applications.",
+    "au_dessus": [
+     "",
+     "**Les deux masters**",
+     "- Informatique – Cryptologie et sécurité informatique [[mm:1603218DH2WG]] (Talence) : 13 places cette année, 697 candidatures et 13 % de taux d'accès l'an derni"
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-08",
+    "tour": 0,
+    "vraie": "mm:1602849CF8Z5",
+    "jeton": "[[mm:1603218DH2WG#Taux d'accès@2025]]",
+    "ligne": "- Mathématiques et applications – Cryptologie et sécurité informatique  (Talence) : 15 places cette année, 182 candidatures et [[mm:1603218DH2WG#Taux d'accès@2025]] de taux d'accès l'an dernier — c'est la mention Mathématiques et applications.",
+    "au_dessus": [
+     "",
+     "**Les deux masters**",
+     "- Informatique – Cryptologie et sécurité informatique [[mm:1603218DH2WG]] (Talence) : 13 places cette année, 697 candidatures et 13 % de taux d'accès l'an derni"
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-10",
+    "tour": 0,
+    "vraie": "psup:36041",
+    "jeton": "[[psup:4345#Places@2025]]",
+    "ligne": "- Bachelor Cybersécurité et Ethical Hacking, EFREI Bordeaux  : privé, [[psup:4345#Places@2025]], 247 candidats, taux d'accès 77 % — 3 candidats sur 4.",
+    "au_dessus": [
+     "",
+     "**Les deux en chiffres (session 2025)**",
+     "- BUT Informatique, IUT de Bordeaux à Gradignan (8 km) [[psup:4345]] : public, 96 places, 2 720 candidats, taux d'accès 24 % — 1 candidat sur 4 a reçu une propo"
+    ]
+   }
+  ],
+  "en_clair|predecesseur": [
+   {
+    "version": "v2l",
+    "conv": "DON-03",
+    "tour": 0,
+    "vraie": "psup:5492",
+    "jeton": "[[psup:5421#Places@2025]]",
+    "ligne": "- Saint-Stanislas  : [[psup:5421#Places@2025]], 1 221 candidats. Taux d'accès : 28 %, près de 3 sur 10. Privé : 2 200 € de frais de scolarité du cycle. En 2e année sur place : MP et PSI.",
+    "au_dessus": [
+     "",
+     "**Les deux MPSI de Nantes (session 2025)**",
+     "- Clemenceau [[psup:5421]] : 95 places, 3 975 candidats. Taux d'accès (part des candidats qui ont reçu une proposition) : 11 %, environ 1 sur 9. Public : 178 € "
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "MAL-01",
+    "tour": 0,
+    "vraie": "psup:27057",
+    "jeton": "[[psup:27055#Places@2025]]",
+    "ligne": "- Portail Biosciences et Géosciences, Lyon 1 : [[psup:27055#Places@2025]], 40 % ",
+    "au_dessus": [
+     "",
+     "**Les 7 LAS de Lyon** (toutes permettent de candidater en médecine, maïeutique, odontologie, pharmacie et kinésithérapie ; places et taux d'accès, session 2025)",
+     "- Portail Mathématiques / Informatique, Université Lyon 1 (Villeurbanne) : 35 places, taux d'accès 44 % [[psup:27055]]"
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "MAL-01",
+    "tour": 0,
+    "vraie": "psup:27057",
+    "jeton": "[[psup:27055#Taux d'accès@2025]]",
+    "ligne": "- Portail Biosciences et Géosciences, Lyon 1 : 150 places, [[psup:27055#Taux d'accès@2025]] ",
+    "au_dessus": [
+     "",
+     "**Les 7 LAS de Lyon** (toutes permettent de candidater en médecine, maïeutique, odontologie, pharmacie et kinésithérapie ; places et taux d'accès, session 2025)",
+     "- Portail Mathématiques / Informatique, Université Lyon 1 (Villeurbanne) : 35 places, taux d'accès 44 % [[psup:27055]]"
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "PIE-03",
+    "tour": 0,
+    "vraie": "psup:30989",
+    "jeton": "[[psup:30987#Taux d'accès@2023]]",
+    "ligne": "- Portail Maths-Biologie  : [[psup:30987#Taux d'accès@2023]]",
+    "au_dessus": [
+     "Non, c'est bien plus que la moitié : sur les licences de maths de Clermont Auvergne, presque tous les candidats reçoivent une proposition. La licence y est orga",
+     "",
+     "- Portail Maths-Physique Sciences pour l'Ingénieur [[psup:30987]] : 99 %"
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-01",
+    "tour": 0,
+    "vraie": "psup:47455",
+    "jeton": "[[psup:7596#Taux d'accès@2025]]",
+    "ligne": "- Licence portail Maths-Info, UCA  : [[psup:7596#Taux d'accès@2025]], 200 places. Formation non sélective : si les candidatures dépassent les places, l'université inscrit au regard de la cohérence de ton projet et de ton dossier.",
+    "au_dessus": [
+     "**Le plus dur à obtenir**",
+     "Taux d'accès 2025 (part des candidats qui ont reçu une proposition) :",
+     "- BUT Informatique, IUT d'Aubière [[psup:7596]] : 34 % (38 % en 2024, 46 % en 2023), 96 places pour 976 candidats. Formation sélective, 83 % des admis venaient "
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-01",
+    "tour": 0,
+    "vraie": "psup:47455",
+    "jeton": "[[psup:7596#Places@2025]]",
+    "ligne": "- Licence portail Maths-Info, UCA  : 96 %, [[psup:7596#Places@2025]]. Formation non sélective : si les candidatures dépassent les places, l'université inscrit au regard de la cohérence de ton projet et de ton dossier.",
+    "au_dessus": [
+     "**Le plus dur à obtenir**",
+     "Taux d'accès 2025 (part des candidats qui ont reçu une proposition) :",
+     "- BUT Informatique, IUT d'Aubière [[psup:7596]] : 34 % (38 % en 2024, 46 % en 2023), 96 places pour 976 candidats. Formation sélective, 83 % des admis venaient "
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-03",
+    "tour": 0,
+    "vraie": "psup:4694",
+    "jeton": "[[psup:4774#Places@2025]]",
+    "ligne": "- BTS SIO, La Salle, Rennes (privé)  : [[psup:4774#Places@2025]], 93 candidats seulement, taux d'accès 87 % ; 35 % d'admis bac pro.",
+    "au_dessus": [
+     "Taux d'accès 2025 (part des candidats qui ont reçu une proposition — pas ta chance à toi, qui dépend de ton dossier) et part des admis venus d'un bac pro :",
+     "",
+     "- BTS SIO, lycée Victor et Hélène Basch, Rennes (public) [[psup:4774]] : 35 places, 841 candidats, taux d'accès 35 % (1 candidat sur 3) ; 35 % des admis venaien"
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-03",
+    "tour": 0,
+    "vraie": "psup:4694",
+    "jeton": "[[psup:4774#Taux d'accès@2025]]",
+    "ligne": "- BTS SIO, La Salle, Rennes (privé)  : 33 places, 93 candidats seulement, taux d'accès [[psup:4774#Taux d'accès@2025]] ; 35 % d'admis bac pro.",
+    "au_dessus": [
+     "Taux d'accès 2025 (part des candidats qui ont reçu une proposition — pas ta chance à toi, qui dépend de ton dossier) et part des admis venus d'un bac pro :",
+     "",
+     "- BTS SIO, lycée Victor et Hélène Basch, Rennes (public) [[psup:4774]] : 35 places, 841 candidats, taux d'accès 35 % (1 candidat sur 3) ; 35 % des admis venaien"
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-05",
+    "tour": 1,
+    "vraie": "psup:30824",
+    "jeton": "[[psup:48341#Frais de scolarité du cycle]]",
+    "ligne": "- Efrei  : [[psup:48341#Frais de scolarité du cycle]] le cycle bac+3 (tarif 2025) ; la 3e année est gratuite en apprentissage, selon l'école.",
+    "au_dessus": [
+     "",
+     "**Écoles privées : 3 ans publiés**",
+     "- EPITA [[psup:48341]] : 30 260 € le cycle bac+3 (tarif 2024)."
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-08",
+    "tour": 0,
+    "vraie": "mm:1602849CF8Z5",
+    "jeton": "[[mm:1603218DH2WG#Capacité d'accueil@2026]]",
+    "ligne": "- Mathématiques et applications – Cryptologie et sécurité informatique  (Talence) : [[mm:1603218DH2WG#Capacité d'accueil@2026]] cette année, 182 candidatures et 34 % de taux d'accès l'an dernier — c'est la mention Mathématiques et applications.",
+    "au_dessus": [
+     "",
+     "**Les deux masters**",
+     "- Informatique – Cryptologie et sécurité informatique [[mm:1603218DH2WG]] (Talence) : 13 places cette année, 697 candidatures et 13 % de taux d'accès l'an derni"
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-08",
+    "tour": 0,
+    "vraie": "mm:1602849CF8Z5",
+    "jeton": "[[mm:1603218DH2WG#Taux d'accès@2025]]",
+    "ligne": "- Mathématiques et applications – Cryptologie et sécurité informatique  (Talence) : 15 places cette année, 182 candidatures et [[mm:1603218DH2WG#Taux d'accès@2025]] de taux d'accès l'an dernier — c'est la mention Mathématiques et applications.",
+    "au_dessus": [
+     "",
+     "**Les deux masters**",
+     "- Informatique – Cryptologie et sécurité informatique [[mm:1603218DH2WG]] (Talence) : 13 places cette année, 697 candidatures et 13 % de taux d'accès l'an derni"
+    ]
+   },
+   {
+    "version": "v2l",
+    "conv": "V-INF-10",
+    "tour": 0,
+    "vraie": "psup:36041",
+    "jeton": "[[psup:4345#Places@2025]]",
+    "ligne": "- Bachelor Cybersécurité et Ethical Hacking, EFREI Bordeaux  : privé, [[psup:4345#Places@2025]], 247 candidats, taux d'accès 77 % — 3 candidats sur 4.",
+    "au_dessus": [
+     "",
+     "**Les deux en chiffres (session 2025)**",
+     "- BUT Informatique, IUT de Bordeaux à Gradignan (8 km) [[psup:4345]] : public, 96 places, 2 720 candidats, taux d'accès 24 % — 1 candidat sur 4 a reçu une propo"
+    ]
+   }
+  ],
+  "marqueurs|nom par proposition": [
+   {
+    "version": "v2o",
+    "conv": "V-INF-10",
+    "tour": 1,
+    "vraie": "psup:4325",
+    "jeton": "[[psup:4320#Places@2025]]",
+    "ligne": "  - Lycée Alfred Kastler, Talence : option A [[psup:4320]] [[psup:4320#Places@2025]], 17 % (1 candidat sur 6) ; option B [[psup:4325]] 27 places, 26 %.",
+    "au_dessus": [
+     "",
+     "**Près de toi (session 2025)**",
+     "- Taux d'accès (part des candidats qui ont reçu une proposition) :"
+    ]
+   }
+  ],
+  "marqueurs|bloc": [
+   {
+    "version": "v2o",
+    "conv": "V-INF-10",
+    "tour": 1,
+    "vraie": "psup:4325",
+    "jeton": "[[psup:4320#Places@2025]]",
+    "ligne": "  - Lycée Alfred Kastler, Talence : option A [[psup:4320]] [[psup:4320#Places@2025]], 17 % (1 candidat sur 6) ; option B [[psup:4325]] 27 places, 26 %.",
+    "au_dessus": [
+     "",
+     "**Près de toi (session 2025)**",
+     "- Taux d'accès (part des candidats qui ont reçu une proposition) :"
+    ]
+   }
+  ],
+  "marqueurs|predecesseur": [
+   {
+    "version": "v2o",
+    "conv": "V-INF-10",
+    "tour": 1,
+    "vraie": "psup:4325",
+    "jeton": "[[psup:4320#Places@2025]]",
+    "ligne": "  - Lycée Alfred Kastler, Talence : option A [[psup:4320]] [[psup:4320#Places@2025]], 17 % (1 candidat sur 6) ; option B [[psup:4325]] 27 places, 26 %.",
+    "au_dessus": [
+     "",
+     "**Près de toi (session 2025)**",
+     "- Taux d'accès (part des candidats qui ont reçu une proposition) :"
+    ]
+   }
+  ]
+ }
+}

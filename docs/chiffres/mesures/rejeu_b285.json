@@ -2,17 +2,20 @@
  "comptes": {
   "tours": 25,
   "phrases_retirees_avant": 27,
-  "phrases_retirees_b285": 1,
-  "noms_ecrits": 12,
+  "phrases_retirees_b285": 2,
+  "noms_ecrits": 25,
   "jetons_invalides_fiche": 1,
   "citations": 3,
-  "paires_suspectes_retirees": 0,
-  "paires_controlees_nom": 10,
-  "paires_controlees_bloc": 13,
-  "valeurs_hors_formation": 4,
-  "paires_controlees_sans_nom": 2
+  "paires_suspectes_retirees": 2,
+  "paires_controlees_nom": 23,
+  "valeurs_hors_formation": 4
  },
  "phrases_retirees": [
+  {
+   "tour": "V-INF-03.0",
+   "motif": "paire suspecte",
+   "phrase": "À Bréquigny [[psup:17725]], pour le BTS SN option informatique et réseaux (le prédécesseur du CIEL A, dernière session en 2024), promotion 2023-2024 : 6 mois après la sortie, [[psup:17725#taux d'emploi à 6 mois]] des diplômés étaient en emploi ; 12 mois après, [[psup:17725#taux d'emploi à 12 mois]] étaient en emploi ; et [[psup:17725#poursuite d'études]] poursuivaient leurs études."
+  },
   {
    "tour": "PIE-02.0",
    "motif": "chiffre libre",

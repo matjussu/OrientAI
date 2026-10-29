@@ -88,7 +88,6 @@ Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_V2 :
 - `compte_voeux_large` : tout « N vœux » est pris pour un compte des formations désignées (B282) ;
 - `portee_nationale_nommee` : une valeur nationale ou d'université est traitée comme une valeur de la formation, donc
   nommée par B285 (défaut de l'éclaireur ciblé du 29/10) ;
-- `nom_par_proposition` : le nom est écrit à chaque proposition, même quand le bloc parle déjà de cette formation ;
 - `fraction_des_brute` : la forme orale reste « 1 sur 2 des diplômés ».
 """
 from __future__ import annotations
@@ -106,7 +105,7 @@ SABOTAGES = ("rendu_decale", "jeton_non_rendu_accepte", "chiffre_libre_laisse", 
              "arrondi_hors_regle", "jeton_brut_garde", "derives_absents", "valeur_hors_phrase_acceptee",
              "nom_toujours_complet", "portee_absente", "nom_secours_autre_formation", "citation_autre_fiche",
              "fraction_de_ses_ignoree", "fraction_eleve_large", "compte_voeux_large", "portee_nationale_nommee",
-             "nom_par_proposition", "fraction_des_brute")
+             "fraction_des_brute")
 ESPACES_FORMATION = ("psup", "psup_app", "mm")
 
 JETON = re.compile(rf"\[\[({_ID})((?:\|[^\[\]|\n]+)+)\]\]")
@@ -843,18 +842,6 @@ def classe_portee(v: dict) -> str:
     return "stricte"
 
 
-_BLOC = re.compile(r"^\s*(?:#|\*\*[^*]+\*\*\s*:?\s*$)")
-
-
-def _suite_du_bloc(dernier: str | None, designe: set, ids: list) -> str | None:
-    """La formation dont parle le bloc après une proposition : celle qu'elle désigne seule, ou celle de sa seule valeur
-    hors proposition ; aucune si elle en met plusieurs en jeu ; inchangée si elle n'en met aucune."""
-    tous = set(designe) | set(ids)
-    if len(tous) == 1:
-        return next(iter(tous))
-    return None if tous else dernier
-
-
 def valeurs_hors_phrase(texte: str, valeurs: list[dict] | None = None) -> list[dict]:
     """Jetons de valeur dont la proposition (phrase, ou partie entre deux « ; ») ne désigne pas leur formation par son
     marqueur ou son jeton de nom, ou en désigne une autre, ou écrit une autre année que celle de la valeur.
@@ -865,13 +852,9 @@ def valeurs_hors_phrase(texte: str, valeurs: list[dict] | None = None) -> list[d
     12,7 % (puces sœurs), puis 0,08 % restreinte à l'intertitre ; la règle stricte, 0."""
     if _leve("valeur_hors_phrase_acceptee"):
         return []
-    out, dernier = [], None
+    out = []
     for ligne in (texte or "").split("\n"):
-        if not ligne.strip() or _BLOC.match(ligne):
-            dernier = None
         for prop in _PROPOSITION.split(ligne):
-            avant, dernier = dernier, _suite_du_bloc(dernier, _designes(prop), [
-                m.group(1) for m in VALEUR.finditer(prop) if not est_ensemble(m.group(1))])
             vals = [m for m in VALEUR.finditer(prop) if not est_ensemble(m.group(1)) and not est_citation(m.group(2))]
             resolues = {m.group(0): resoudre(m.group(1), analyser(m.group(2))[0], valeurs)[0] if valeurs is not None
                         else None for m in vals}
@@ -890,10 +873,10 @@ def valeurs_hors_phrase(texte: str, valeurs: list[dict] | None = None) -> list[d
                 if m.group(1) not in noms:
                     motifs.append("formation non désignée dans la phrase")
                     # B285 : la proposition désigne une autre formation, pas la sienne ; ou la valeur n'est pas de
-                    # portée formation (prédécesseur...), le code ne la nommera pas, et le bloc ne parle pas d'elle
-                    # (V-INF-03.0 : « À Bréquigny [[psup:17725]], pour le BTS SN (prédécesseur) ... » puis la valeur
-                    # dans la proposition suivante, juste)
-                    suspect = bool(noms) or bool(v and classe_portee(v) == "stricte" and avant != m.group(1))
+                    # portée formation (prédécesseur...) et le code ne la nommera pas. B292 (29/10) : la garder quand
+                    # son bloc parle de sa formation acceptait en silence 11,0 % des paires fausses fabriquées
+                    # (`docs/chiffres/mesures/falsification_paires/resultat_bloc.json`) : retiré.
+                    suspect = bool(noms) or bool(v and classe_portee(v) == "stricte")
                 elif len(tous) > 1:
                     motifs.append("plusieurs formations désignées dans la phrase")
                     suspect = bool(v and classe_portee(v) == "stricte")
@@ -927,8 +910,9 @@ def nommer(texte: str, valeurs: list[dict], ids_rendus, par_id: dict) -> tuple[s
     - Une seule formation en jeu dans la proposition : son nom en fin de proposition, hors des parenthèses du modèle ;
       plusieurs : en fin de proposition, « (dans l'ordre : A ; B) », jamais au milieu de la phrase (forme demandée par
       Jarvis le 29/10, après l'éclaireur ciblé : « 82 % (IUT ...) des admis à Aix »).
-    - Un nom par bloc : pas de nom si la dernière formation désignée ou nommée dans le bloc (lignes jusqu'à une ligne
-      vide ou un intertitre) est déjà celle de la valeur, et elle seule (V-MAT-02.1 : 5 fois le même nom complet).
+    - Un nom à chaque proposition. B292 (29/10) : « un nom par bloc » (aucun nom quand le bloc parle déjà de la
+      formation) acceptait en silence 11,0 % des paires fausses fabriquées, contre 0 avec un nom par proposition
+      (`docs/chiffres/mesures/falsification_paires/resultat_bloc.json`) : retiré, la répétition reste (B288).
     - Le nom court (B253) sauf si une autre formation désignée a le même. Rend (texte, noms écrits)."""
     designes = set(MARQUEUR_SIMPLE_ID.findall(texte or "")) | {m.group(1) for m in JETON.finditer(texte or "")} | {
         m.group(1) for m in VALEUR.finditer(texte or "") if not est_ensemble(m.group(1))}
@@ -947,10 +931,8 @@ def nommer(texte: str, valeurs: list[dict], ids_rendus, par_id: dict) -> tuple[s
         court = nom_court(f)
         return court if court and len(courts.get(norme(court), ())) <= 1 else nom(id_, par_id)
 
-    ecrits, sortie, dernier = [], [], None
+    ecrits, sortie = [], []
     for ligne in (texte or "").split("\n"):
-        if not ligne.strip() or _BLOC.match(ligne):
-            dernier = None
         morceaux = re.split(r"((?<=[;.!?])\s+)", ligne)
         for k in range(0, len(morceaux), 2):
             prop = morceaux[k]
@@ -959,19 +941,13 @@ def nommer(texte: str, valeurs: list[dict], ids_rendus, par_id: dict) -> tuple[s
             vals = [m for m in VALEUR.finditer(prop) if m.group(0) in a_nommer
                     and resoudre(m.group(1), analyser(m.group(2))[0], valeurs)[0] is not None]
             ids = list(dict.fromkeys(m.group(1) for m in vals))
-            designe_ici = _designes(prop)
             if not ids:
-                dernier = _suite_du_bloc(dernier, designe_ici, [m.group(1) for m in VALEUR.finditer(prop)
-                                                                if not est_ensemble(m.group(1))])
                 continue
-            if len(ids) == 1 and not designe_ici and ids[0] == dernier and not _leve("nom_par_proposition"):
-                continue                     # un nom par bloc : la formation est déjà celle dont parle le bloc
             fin = _hors_parentheses(prop, re.search(r"[.;:!?]?\s*$", prop).start())
             noms_ecrits = [libelle(i) for i in ids]
             ajout = noms_ecrits[0] if len(ids) == 1 else "dans l'ordre : " + " ; ".join(noms_ecrits)
             morceaux[k] = f"{prop[:fin]} ({ajout}){prop[fin:]}"
             ecrits += [{"id": i, "nom": n} for i, n in zip(ids, noms_ecrits)]
-            dernier = _suite_du_bloc(dernier, designe_ici, ids)
         sortie.append("".join(morceaux))
     return "\n".join(sortie), ecrits
 

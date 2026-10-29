@@ -751,32 +751,23 @@ def test_insertion_de_la_formation_nommee_predecesseur_jamais():
     pred = "Pour l'ancien BTS : [[psup:39214#taux d'emploi à 12 mois]]."
     assert ch.nommer(pred, VALEURS_P, IDS_P, PAR_ID_P) == (pred, [])
     assert ch.controler(pred, VALEURS_P, None, IDS_P, PAR_ID_P)["valeurs_hors_phrase"]      # suspecte : réécriture
-    # le bloc parle de sa formation (V-INF-03.0, Bréquigny) : gardée, sans nom ; d'une autre : suspecte
+    # même quand le bloc parle de sa formation (V-INF-03.0, Bréquigny) : B292, la tolérance du bloc acceptait en silence
+    # 11,0 % des paires fausses fabriquées ; la paire reste à prouver dans sa proposition
     bloc = "- À Saint-Charles [[psup:39214]], pour l'ancien BTS ; [[psup:39214#taux d'emploi à 12 mois]] en emploi."
-    assert ch.controler(bloc, VALEURS_P, None, IDS_P, PAR_ID_P)["valeurs_hors_phrase"] == []
+    assert ch.controler(bloc, VALEURS_P, None, IDS_P, PAR_ID_P)["valeurs_hors_phrase"]
     assert ch.nommer(bloc, VALEURS_P, IDS_P, PAR_ID_P) == (bloc, [])
-    autre = bloc.replace("[[psup:39214]]", "[[psup:39213]]")
-    assert ch.controler(autre, VALEURS_P, None, IDS_P, PAR_ID_P)["valeurs_hors_phrase"]
 
 
 BLOC = ("## Saint-Charles\n- La licence [[psup:39214]] est demandée.\n- Elle accepte [[psup:39214#Taux d'accès]] des "
         "candidats.\n- Elle ouvre [[psup:39214#Places]].")
 
 
-def test_un_nom_par_bloc():
-    assert ch.nommer(BLOC, VALEURS, IDS, PAR_ID) == (BLOC, [])
-    # une autre formation désignée entre les deux : le nom revient
-    t = ch.nommer(BLOC.replace("candidats.\n", "candidats.\n- À Aix [[psup:39213]], c'est plus large.\n"), VALEURS,
-                  IDS, PAR_ID)[0]
+def test_un_nom_a_chaque_proposition_meme_dans_le_bloc_de_sa_formation():
+    """B292 (29/10) : « un nom par bloc » acceptait en silence 11,0 % des paires fausses fabriquées (0 avec un nom par
+    proposition) ; la règle est retirée, ce témoin empêche son retour."""
+    t, noms = ch.nommer(BLOC, VALEURS, IDS, PAR_ID)
+    assert [n["id"] for n in noms] == [SC, SC]
     assert t.endswith("- Elle ouvre [[psup:39214#Places]] (Aix-Marseille Université - Site de Marseille Saint Charles).")
-    # un nouveau bloc repart sans formation
-    t = ch.nommer(BLOC.replace("\n- Elle ouvre", "\n\n- Elle ouvre"), VALEURS, IDS, PAR_ID)[0]
-    assert t.endswith("(Aix-Marseille Université - Site de Marseille Saint Charles).")
-
-
-def test_sabotage_nom_par_proposition_fait_rougir(monkeypatch):
-    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "nom_par_proposition")
-    assert len(ch.nommer(BLOC, VALEURS, IDS, PAR_ID)[1]) == 2
 
 
 def test_forme_orale_suivie_de_son_nom():
