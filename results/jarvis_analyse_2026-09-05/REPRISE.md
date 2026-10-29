@@ -16,6 +16,20 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 29/10/2026, ~17h00 Paris : RECETTE P2 TERMINÉE, verdict NON CONCLUANT (D1b), à trancher par Matteo
+
+**Suite : décision de Matteo sur le verdict (rapport `results/multiversion/2026-10-29_recette_v2s/RAPPORT.md`, présenté
+par Jarvis) ; la prod v2s seulement sur son go séparé (procédure à écrire sur le modèle de `docs/prod/PROCEDURE-prod-v2r.md` :
+base a54f69f9a042 sur le volume, variable `ORIENTIA_BASE_C_PATH`, merge de #297, témoins). Rien de payant sans go.**
+
+- 5 bancs (222 tours, 10,2406 USD), rejeu ciblé de D8 complet (26 tours, E(v2s) 7, E(v2r) 6, non imputable, 5,2033),
+  juge Sonnet 5.5 medium (192 verdicts) : D1a tenu, D1b −0,101 (−0,042 hors échéances), pas de dérive ; K-P2 verts sauf
+  b (« rouge, cause mesurée hors régression de P2 », avenant 3, B279). Train P2 : 16,9531 USD sur 20,70.
+- Empreintes servies à la recette : `src_v2_sha` 6bc4f7b1fc4a, base a54f69f9a042 / 2384ae0c4182, corpus a553acf4db99
+  (index 2e64e7f8d79f), prompt v8.
+- Contrôle d'artefacts (13779) dans `src/eval/multiversion/artefacts.py`, lanceur commun compris (forcé par la ligne de
+  commande) ; une échéance n'est pas un artefact manquant.
+
 ## 29/10/2026, ~12h00 Paris : go recette 13774, éclaireurs joués, K-P2f réparé (B276, B277, B278) ; attente du signal de recette
 
 **Suite : au signal de Jarvis, avenant daté à `results/multiversion/2026-10-29_recette_v2s/REGLE.md` (B276, B277, B278,
