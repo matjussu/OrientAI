@@ -26,6 +26,15 @@ PAR_TYPE = {"efts": "travail_social", "dn_made": "ecoles_art", "dna": "ecoles_ar
             "iep": "iep"}
 TITRES = {"travail_social": "Diplômes d'État du travail social", "ecoles_art": "Écoles d'art et de design (DN MADE, DNA, DNSEP)",
           "iep": "Instituts d'études politiques (IEP, Sciences Po)", "droit": "Après une licence de droit : avocat et magistrat"}
+# B278 (décision de Matteo 13784, table relue par Jarvis le 29/10) : métier -> chaîne, tirée de la base par
+# `docs/couverture/p2/b278_metiers_chaines.py` ; seules les lignes « valide » sont lues. Depuis un nom de métier, la chaîne
+# est UNE des voies reliées (condition de rendu de Jarvis, 29/10), après les formations que l'outil rend déjà.
+METIERS = {}
+for _x in json.loads((DOSSIER / "metiers_chaines.json").read_text(encoding="utf-8"))["lignes"]:
+    if _x["statut"] == "valide":
+        METIERS.setdefault(_x["metier"], []).append(_x["chaine"])
+TETE_METIER = ("Une des voies reliées à ce métier dans les sources de Clairière, à côté des formations ci-dessus et pas "
+               "la seule : {titre}.")
 PHRASE = ("Ce que fixent les textes officiels pour cette voie (chaque règle avec sa source) ; ce n'est ni une chance "
           "d'admission ni un relevé de ce que font les diplômés.")
 
@@ -52,11 +61,18 @@ def _source(chaine: str, cle: str) -> dict:
             "libelle": f"{s['organisme']} : « {s['libelle']} », {s['url']} (relevé le {s['releve']})"}
 
 
-def chaine(cle: str, quoi: str) -> tuple[str, dict, list[dict]]:
-    """(texte, meta, valeurs) de la chaîne `cle` pour `quoi` (fiche ou voie nommée)."""
+def chaines_du_metier(noeud: str) -> list[str]:
+    """B278 : les chaînes d'un métier (noeud `met:...`), lues dans la table relue ; levier `chaines_l4_ignorees`."""
+    if sabotage() == "chaines_l4_ignorees":
+        return []
+    return list(METIERS.get(noeud, []))
+
+
+def chaine(cle: str, quoi: str | None = None, *, tete: str | None = None) -> tuple[str, dict, list[dict]]:
+    """(texte, meta, valeurs) de la chaîne `cle` pour `quoi` (fiche ou voie nommée), ou sous l'en-tête `tete` (B278)."""
     c = CHAINES[cle]
     enrs: dict[str, dict] = {}
-    lignes = [f"{TITRES[cle]} : {quoi}.", PHRASE]
+    lignes = [tete or f"{TITRES[cle]} : {quoi}.", PHRASE]
     for i, r in enumerate(c["regles"], 1):
         s = _source(cle, r["source"])
         e = {"id": ident("l", f"{cle}|{r['cle']}"), "relation": f"regle_{cle}", "source": s, "url": s["url"],

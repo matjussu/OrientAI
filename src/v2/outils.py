@@ -1598,6 +1598,15 @@ class Outils:
                     return Resultat(texte=texte, valeurs=valeurs, meta=meta)
                 niveau = getattr(getattr(etat, "profil", None), "niveau_actuel", None)
                 texte, meta, valeurs = mt.vers_parcours_v06(con, self.table_metiers, p.metier, niveau)
+                # B278 (Matteo 13784) : un métier relié à une chaîne du lot L4 la reçoit après ses formations, comme une des
+                # voies (jamais la seule) ; un nom qui désigne plusieurs métiers n'en reçoit aucune.
+                r = Resultat(texte=texte, valeurs=valeurs, meta=meta)
+                if self.l4 and len(meta.get("metiers_ids") or []) == 1:
+                    from src.v2 import chaines_l4 as cl
+                    for cle in cl.chaines_du_metier(meta["metiers_ids"][0]):
+                        t2, m2, v2 = cl.chaine(cle, tete=cl.TETE_METIER.format(titre=cl.TITRES[cle]))
+                        r = self._avec_chaine(r, Resultat(texte=t2, valeurs=v2, meta=m2))
+                return r
             else:
                 texte, meta, valeurs = mt.depuis_formation_v06(con, self.par_id, p.id, p.mention, regroupe=self.l4,
                                                                famille=getattr(p, "famille", None))
@@ -1656,16 +1665,29 @@ class Outils:
             raise bc.FiltreInvalide("au plus 5 fiches par appel")
         definies: set[str] = set()   # T4 : une définition par notion et par appel (CONTRAT-etape4, section 7)
         res = [self._lire_une(i.strip().strip("[]"), p.detail, definies) for i in dict.fromkeys(demandes)]
+        # B278 (Matteo 13784) : la chaîne d'une fiche du lot L4 lue (pas celle du droit, comme `metiers`), une fois par
+        # chaîne et par appel, après les fiches.
+        chaines = [] if not self.l4 else [c for c in (self._chaine_l4(i.strip().strip("[]"))
+                                                       for i in dict.fromkeys(demandes)) if c is not None]
+        vues: set[str] = set()
+        chaines = [c for c in chaines if c.meta["chaine_l4"] != "droit"
+                   and not (c.meta["chaine_l4"] in vues or vues.add(c.meta["chaine_l4"]))]
         if len(res) == 1:
-            return res[0]
+            r = res[0]
+            for c in chaines:
+                r = self._avec_chaine(r, c)
+            return r
         tete = "Définitions données une fois par notion, avec la première fiche qui la porte."
         bornes = self._bornes_lues([v for r in res for v in r.valeurs], len(res))
-        return Resultat(texte=tete + "\n\n" + "\n\n---\n\n".join(r.texte for r in res) + bornes,
-                        valeurs=[v for r in res for v in r.valeurs],
-                        ids=[i for r in res for i in r.ids],
-                        meta={"detail": p.detail, "fiches": len(res),
-                              "valeurs_rendues": sum(r.meta["valeurs_rendues"] for r in res),
-                              "valeurs_fiche": sum(r.meta["valeurs_fiche"] for r in res)})
+        r = Resultat(texte=tete + "\n\n" + "\n\n---\n\n".join(r.texte for r in res) + bornes,
+                     valeurs=[v for r in res for v in r.valeurs],
+                     ids=[i for r in res for i in r.ids],
+                     meta={"detail": p.detail, "fiches": len(res),
+                           "valeurs_rendues": sum(r.meta["valeurs_rendues"] for r in res),
+                           "valeurs_fiche": sum(r.meta["valeurs_fiche"] for r in res)})
+        for c in chaines:
+            r = self._avec_chaine(r, c)
+        return r
 
     def _bornes_lues(self, valeurs: list[dict], nb_fiches: int) -> str:
         """B241 : sur les fiches lues dans cet appel, min et max des champs de BORNES_LECTURE portés par au moins deux

@@ -14,7 +14,9 @@
     "dn:dn_made:DN MADE MENTION GRAPHISME",
     "dn:dn_made:DN MADE MENTION NUMERIQUE"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.936",
@@ -24,7 +26,9 @@
     "dn:dn_made:DN MADE MENTION GRAPHISME",
     "dn:dn_made:DN MADE MENTION NUMERIQUE"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.778",
@@ -34,7 +38,9 @@
     "dn:dn_made:DN MADE MENTION ANIMATION",
     "dn:dn_made:DN MADE MENTION NUMERIQUE"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.885",
@@ -45,7 +51,9 @@
     "dn:dn_made:DN MADE MENTION GRAPHISME",
     "dn:dn_made:DN MADE MENTION NUMERIQUE"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.239",
@@ -56,7 +64,9 @@
     "dn:dn_made:DN MADE MENTION OBJET",
     "dn:dna:DNA OPTION COMMUNICATION"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.564",
@@ -65,7 +75,9 @@
    "departs": [
     "dn:dn_made:DN MADE MENTION NUMERIQUE"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.446",
@@ -75,7 +87,9 @@
     "dn:dn_made:DN MADE MENTION MODE",
     "dn:dn_made:DN MADE MENTION SPECTACLE"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.97",
@@ -85,7 +99,9 @@
     "dn:dn_made:DN MADE MENTION MATERIAUX",
     "dn:dn_made:DN MADE MENTION MODE"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.928",
@@ -97,7 +113,9 @@
     "dn:dn_made:DN MADE MENTION NUMERIQUE",
     "dn:dna:DNA OPTION DESIGN"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.8088",
@@ -106,7 +124,9 @@
    "departs": [
     "dn:dn_made:DN MADE MENTION OBJET"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.8087",
@@ -115,7 +135,9 @@
    "departs": [
     "dn:dn_made:DN MADE MENTION OBJET"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.8224",
@@ -125,7 +147,9 @@
     "dn:dn_made:DN MADE MENTION OBJET",
     "dn:dn_made:DN MADE MENTION ORNEMENT"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.8225",
@@ -135,7 +159,9 @@
     "dn:dn_made:DN MADE MENTION INSTRUMENT",
     "dn:dn_made:DN MADE MENTION OBJET"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.5",
@@ -151,7 +177,9 @@
     "dn:dna:DNA OPTION COMMUNICATION",
     "dn:dna:DNA OPTION DESIGN"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.568",
@@ -163,7 +191,9 @@
     "dn:dn_made:DN MADE MENTION OBJET",
     "dn:dna:DNA OPTION DESIGN"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.693",
@@ -175,7 +205,9 @@
     "dn:dna:DNA OPTION COMMUNICATION",
     "dn:dna:DNA OPTION DESIGN"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.537",
@@ -188,7 +220,9 @@
     "dn:dna:DNA OPTION COMMUNICATION",
     "dn:dna:DNA OPTION DESIGN"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.8092",
@@ -197,7 +231,9 @@
    "departs": [
     "dn:dn_made:DN MADE MENTION MODE"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.917",
@@ -211,7 +247,9 @@
     "dn:dna:DNA OPTION COMMUNICATION",
     "dn:dna:DNA OPTION DESIGN"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.257",
@@ -221,7 +259,9 @@
     "dn:dn_made:DN MADE MENTION ESPACE",
     "dn:dna:DNA OPTION DESIGN"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.261",
@@ -233,7 +273,9 @@
     "dn:dn_made:DN MADE MENTION SPECTACLE",
     "dn:dna:DNA OPTION DESIGN"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.277",
@@ -242,7 +284,9 @@
    "departs": [
     "dn:dna:DNA OPTION ART"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.780",
@@ -255,7 +299,9 @@
     "dn:dna:DNA OPTION COMMUNICATION",
     "dn:dna:DNA OPTION DESIGN"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.585",
@@ -264,7 +310,9 @@
    "departs": [
     "dn:dn_made:DN MADE MENTION SPECTACLE"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.536",
@@ -276,7 +324,9 @@
     "dn:dna:DNA OPTION COMMUNICATION",
     "dn:dna:DNA OPTION DESIGN"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.150",
@@ -285,7 +335,9 @@
    "departs": [
     "dn:dn_made:DN MADE MENTION ESPACE"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.743",
@@ -296,7 +348,9 @@
     "dn:dn_made:DN MADE MENTION NUMERIQUE",
     "dn:dn_made:DN MADE MENTION OBJET"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.552",
@@ -305,7 +359,9 @@
    "departs": [
     "dn:dn_made:DN MADE MENTION MODE"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.514",
@@ -317,7 +373,9 @@
     "dn:dna:DNA OPTION ART",
     "dn:dna:DNA OPTION DESIGN"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.452",
@@ -326,7 +384,9 @@
    "departs": [
     "dn:dn_made:DN MADE MENTION SPECTACLE"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.25",
@@ -335,7 +395,9 @@
    "departs": [
     "dn:dn_made:DN MADE MENTION MODE"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.450",
@@ -346,7 +408,9 @@
     "dn:dn_made:DN MADE MENTION NUMERIQUE",
     "dn:dna:DNA OPTION COMMUNICATION"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.307",
@@ -355,7 +419,9 @@
    "departs": [
     "dn:dn_made:DN MADE MENTION SPECTACLE"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.64",
@@ -364,7 +430,9 @@
    "departs": [
     "dn:efts:DIPLOME D ETAT D ASSISTANT DE SERVICE SOCIAL"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.8197",
@@ -373,7 +441,9 @@
    "departs": [
     "dn:efts:DIPLOME D ETAT D EDUCATEUR SPECIALISE"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.668",
@@ -382,7 +452,9 @@
    "departs": [
     "dn:efts:DIPLOME D ETAT D EDUCATEUR DE JEUNES ENFANTS"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.311",
@@ -391,7 +463,9 @@
    "departs": [
     "dn:efts:DIPLOME D ETAT D EDUCATEUR SPECIALISE"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   },
   {
    "metier": "met:MET.711",
@@ -400,7 +474,9 @@
    "departs": [
     "dn:efts:DIPLOME D ETAT D EDUCATEUR TECHNIQUE SPECIALISE"
    ],
-   "statut": "propose"
+   "statut": "valide",
+   "relu_par": "Jarvis (relu le 29/10, décision de Matteo 13784)",
+   "relu_le": "2026-10-29"
   }
  ]
 }

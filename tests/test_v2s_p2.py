@@ -394,3 +394,50 @@ def test_b276_libelle_devenirenseignant_compte_les_pages_relevees(monkeypatch):
                         else vrai(self, *a, **k))
     lib = next(s["libelle"] for s in gm.sources_table() if s["source_id"] == "devenirenseignant_2026")
     assert "(6 pages, relevés du 05/10/2026 au 30/10/2026)" in lib
+
+
+# ── B278 : la chaîne d'un métier relié (table relue par Jarvis, Matteo 13784) et celle d'une fiche lue ────────────────
+@pytest.fixture(scope="module")
+def outils_l4():
+    if not _base_l4():
+        pytest.skip("base L4 absente")
+    x = o.Outils(chemin_base=BASE, conversation=True, fil=True, l4=True)
+    x.activer_metiers(v06=True)
+    return x
+
+
+def test_b278_table_reproductible_depuis_la_base():
+    import importlib.util
+    if not _base_l4():
+        pytest.skip("base L4 absente")
+    s = importlib.util.spec_from_file_location("b278", RACINE / "docs/couverture/p2/b278_metiers_chaines.py")
+    m = importlib.util.module_from_spec(s)
+    s.loader.exec_module(m)
+    fichier = json.loads((RACINE / "src/v2/metiers_chaines.json").read_text(encoding="utf-8"))
+    cle = lambda xs: sorted((x["metier"], x["chaine"], tuple(x["departs"])) for x in xs)   # noqa: E731
+    assert cle(m.construire(str(BASE))["lignes"]) == cle(fichier["lignes"]) and len(fichier["lignes"]) == 38
+
+
+def test_b278_metier_relie_recoit_sa_chaine_apres_ses_formations(outils_l4, monkeypatch):
+    from src.v2 import chaines_l4 as cl
+    t = outils_l4.executer("metiers", {"metier": "éducateur spécialisé"}, EtatConversation()).texte
+    tete = cl.TETE_METIER.format(titre=cl.TITRES["travail_social"])
+    assert tete in t and t.index(tete) > t.index("Métier :") and t.count(tete) == 1
+    assert cl.TETE_METIER.format(titre=cl.TITRES["ecoles_art"]) in outils_l4.executer(
+        "metiers", {"metier": "designer graphique"}, EtatConversation()).texte
+    assert "Une des voies" not in outils_l4.executer("metiers", {"metier": "conseiller"}, EtatConversation()).texte
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "chaines_l4_ignorees")
+    assert tete not in outils_l4.executer("metiers", {"metier": "éducateur spécialisé"}, EtatConversation()).texte
+
+
+def test_b278_lire_fiche_rend_la_chaine_une_fois_et_levier(outils_l4, monkeypatch):
+    from src.v2 import chaines_l4 as cl
+    with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
+        made = [r[0] for r in con.execute("SELECT id FROM formation WHERE type = 'dn_made' ORDER BY id LIMIT 2")]
+        droit = con.execute("SELECT id FROM formation WHERE type = 'licence' AND filiere = 'Droit' ORDER BY id").fetchone()[0]
+    t = outils_l4.executer("lire_fiche", {"ids": made}, EtatConversation()).texte
+    assert t.count(cl.TITRES["ecoles_art"]) == 1
+    assert cl.TITRES["droit"] not in outils_l4.executer("lire_fiche", {"id": droit}, EtatConversation()).texte
+    # La v2r (l4=False) refuse d'ouvrir la base P2 (B221) : le témoin rouge est le levier.
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "chaines_l4_ignorees")
+    assert cl.TITRES["ecoles_art"] not in outils_l4.executer("lire_fiche", {"ids": made}, EtatConversation()).texte
