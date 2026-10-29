@@ -10,7 +10,7 @@ verifier() {
   memoire=$(free -m | awk '/^Mem:/ {print $7}')
   echo "avant $1 : C: $libre Go, mémoire disponible $memoire Mo"
   if [ "$libre" -lt 15 ]; then echo "ARRÊT : C: sous 15 Go"; exit 2; fi
-  if [ "$memoire" -lt 3000 ]; then echo "ARRÊT : mémoire disponible sous 3 Go"; exit 3; fi
+  if [ "$memoire" -lt 2500 ]; then echo "ARRÊT : mémoire disponible sous 2,5 Go (seuil de ce banc, Jarvis 29/10)"; exit 3; fi
 }
 rr() {
   railway run -p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api -- env ORIENTIA_CERVEAU=mistral \

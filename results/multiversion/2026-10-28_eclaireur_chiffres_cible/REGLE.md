@@ -26,7 +26,8 @@ facturés, cette règle et ce lanceur.
   réécritures qu'enlève B285) et 0,549229 USD en v2r. **Plafond 1,10 USD** (0,78 plus 40 % de marge), réserve de
   0,30 USD par conversation (maximum mesuré : 0,253703 USD, V-INF-05).
 - **Arrêts** : plafond ; plus de 10 % de tours en erreur technique ; C: sous 15 Go ; mémoire disponible sous 3 Go au
-  départ de chaque banc ; aucun départ sans le signal de Jarvis tant que Claudette 1 construit une base ; premier échec
+  départ de chaque banc, **abaissé à 2,5 Go pour ce banc** (accord de Jarvis du 29/10, 07h22 : 2 950 Mo
+  disponibles, baisse due aux sessions claude et à mysqld ; pic mesuré du rejeu A/B : 800 Mo) ; aucun départ sans le signal de Jarvis tant que Claudette 1 construit une base ; premier échec
   du lanceur, sans enchaîner le banc suivant.
 - Pas de juge payant : relectures à la main (Claudette 2), sur les fichiers que sort `lire_eclaireur.py`.
 
