@@ -83,7 +83,14 @@ SABOTAGES = ("fin_non_annoncee", "secours_absent", "appel_coupe_non_trace", "eti
              "plafond_compte_tout", "lecture_office_absente", "sans_date",
              # Lot vitesse, L3 (ordre 2026-10-26-1425) : l'appel coupé par le plafond est rendu tel quel, sans repli ;
              # la coupure n'est vue qu'à la raison de fin « length » (pas à la sortie égale au plafond).
-             "plafond_sans_repli", "coupure_fin_seule")
+             "plafond_sans_repli", "coupure_fin_seule",
+             # Voie (b) (`docs/chiffres/REGLE-eclaireur-voie-b.md`, section 2) : l'appel qui pose les jetons n'est pas
+             # fait ; une erreur de cet appel remonte au lieu de servir la réponse v8.
+             "pose_jetons_coupee", "pose_repli_absent")
+# Voie (b) : temps qu'il doit rester au tour pour tenter l'appel qui pose les jetons. Sonde du 29/10 : 20,6 s au plus sur
+# 6 appels de glm-5.3 « low » (`results/multiversion/2026-10-29_sonde_pose_jetons/RAPPORT.md`) ; en dessous, la réponse
+# v8 est servie telle quelle, sans risquer l'échéance.
+POSE_MIN_S = 25.0
 # Lot vitesse, L3 (ordre 2026-10-26-1425) : plafond de sortie par appel au cerveau, raisonnement compris, et un repli si
 # l'appel est coupé. Valeur lue sur les traces des bancs (docs/vitesse/lot1/mesures/plafond_sur_traces.txt) : 12 000
 # jetons coupent 5,5 % des rédactions du vertical v2l (6/109) et 6,9 % en v2n (7/102), 0 à 1,5 % des appels de recherche,
@@ -398,6 +405,10 @@ class Pipeline:
         # Chiffres désignés (ordre 2026-10-28-0840) : liés au prompt qui les enseigne ; l'un sans l'autre servirait des
         # jetons bruts, ou un rendu que rien ne déclenche.
         self.chiffres = prompt in ch.PROMPTS_CHIFFRES
+        # Voie (b) (`docs/chiffres/CONCEPTION-voie-b.md`) : posé par la version du lanceur (`versions/v2rb.py`), None
+        # ailleurs. {client, modele, reglages} de l'appel qui pose les jetons sur la rédaction v8 ; la rédaction ne
+        # désigne rien, et les chiffres sortent de la réécriture.
+        self.pose_jetons: dict | None = None
         self.sommeil = sommeil
         self.prompt = prompt
         # D3 (Matteo 10808) : « none » testé au palier 0 puis sur le gate F ; None = paramètre non envoyé.
@@ -761,9 +772,14 @@ class Pipeline:
             trace["c5_declenche"] = bool(c5)
         office = self._lecture_office(brouillon, etat, trace)
         procedure = " ".join(filter(None, [procedure, office, ch.message(v) if self.chiffres else ""]))
-        if v["non_adosses"] or v["mal_nommes"] or v["absences"] or procedure:
+        # Voie (b) : un chiffre ne déclenche plus la réécriture ; l'appel qui pose les jetons et le contrôle du code le
+        # traitent, et un chiffre non adossé part au nettoyage (conception, section 4).
+        chiffres_reecrits = not self.pose_jetons
+        non_adosses = v["non_adosses"] if chiffres_reecrits else []
+        mal_nommes = v["mal_nommes"] if chiffres_reecrits else []
+        if non_adosses or mal_nommes or v["absences"] or procedure:
             msgs += [{"role": "assistant", "content": brouillon},
-                     {"role": "user", "content": message_reecriture(v["non_adosses"], v["mal_nommes"], v["absences"],
+                     {"role": "user", "content": message_reecriture(non_adosses, mal_nommes, v["absences"],
                                                                     v["motif_absence"], procedure)}]
             final = self._substituer_r2(self._boucle(msgs, etat, trace, compteur, on_etape), etat, trace)
             trace["brouillons"].append(final)
@@ -773,7 +789,77 @@ class Pipeline:
             # Sans réécriture, le brouillon passe quand même par le nettoyage, qui n'y retire rien (tout relevé à
             # retirer aurait déclenché la réécriture) et y ajoute la source et le sens omis.
             final = self._nettoyer(brouillon, v, etat, eleve, trace, absences=False)
+        elif self.pose_jetons and (v["non_adosses"] or v["mal_nommes"]):
+            final = self._nettoyer(brouillon, v, etat, eleve, trace, absences=False)
+        if self.pose_jetons:
+            final = self._poser_jetons(final, etat, eleve, trace)
         return final
+
+    def _poser_jetons(self, texte: str, etat: EtatConversation, eleve, trace: dict) -> str:
+        """Voie (b) : l'appel qui pose les jetons sur la rédaction v8 (`pose_jetons`, instrument figé), puis les règles
+        de paire et de portée du lot sur les jetons posés (lieu concurrent, paire suspecte : phrase retirée, sans
+        réécriture). Toute panne de l'appel, ou un tour trop près de l'échéance, sert la réponse v8 telle quelle : jamais
+        en dessous de la prod. Le rendu des jetons se fait dans `_fin`, comme pour les chiffres désignés."""
+        from src.eval.multiversion.comptage import Appel
+        from src.v2 import pose_jetons as pj
+        p, t = self.pose_jetons, {"appel": False, "repli": False}
+        trace["pose_jetons"] = t
+        if _sabotage() == "pose_jetons_coupee":
+            t["motif"] = "levier pose_jetons_coupee"
+            return texte
+        if not verifier(texte, etat.valeurs, eleve)["adosses"]:
+            t["motif"] = "aucun chiffre adossé"
+            return texte
+        reste = self._fin_tour - self.horloge() if self._fin_tour is not None else None
+        if reste is not None and reste < p.get("min_s", POSE_MIN_S):
+            t["motif"] = f"échéance proche ({reste:.1f} s restantes)"
+            return texte
+        t["appel"] = True
+        timeout_s = min(p.get("timeout_s", 60.0), reste - 2.0) if reste is not None else p.get("timeout_s", 60.0)
+        t0 = time.time()
+        releve = getattr(self.client, "releve", None)
+        try:
+            r = pj.poser(p["client"], p["modele"], texte, etat.valeurs, timeout_ms=int(timeout_s * 1000),
+                         **p["reglages"])
+        except Exception as e:  # noqa: BLE001 - toute panne de cet appel sert la réponse v8
+            if _sabotage() == "pose_repli_absent":
+                raise
+            t.update(repli=True, erreur=f"{type(e).__name__}: {e}"[:300], secondes=round(time.time() - t0, 3),
+                     effort_envoye=(getattr(p["client"], "dernier_corps", None) or {}).get("reasoning_effort"))
+            if releve is not None:
+                # Coût inconnu d'un appel en échec : compté à sa borne (entrée estimée, sortie au plafond), jamais oublié.
+                entree = sum(len(m["content"]) for m in pj.messages(texte, etat.valeurs)) // 3
+                releve.ajouter(Appel(modele=p["modele"], type="complete", entree=entree,
+                                     sortie=p["reglages"].get("max_tokens", 4000), secondes=t["secondes"]))
+                t["cout_borne"] = True
+            return texte
+        u = getattr(r["reponse_sdk"], "usage", None)
+        d = getattr(u, "completion_tokens_details", None) or {}
+        raisonnement = d.get("reasoning_tokens") if isinstance(d, dict) else getattr(d, "reasoning_tokens", None)
+        if releve is not None and u is not None:
+            releve.ajouter(Appel(modele=p["modele"], type="complete", entree=u.prompt_tokens, sortie=u.completion_tokens,
+                                 secondes=r["secondes"], raisonnement=raisonnement))
+            if getattr(releve, "fournisseurs", None) is not None:
+                releve.fournisseurs.append({"fournisseur": "scaleway", "role": "pose_jetons", "secondes": r["secondes"],
+                                            "entree": u.prompt_tokens, "sortie": u.completion_tokens,
+                                            "raisonnement": raisonnement})
+        a = pj.appliquer(texte, r["sortie"], etat.valeurs, etat.ids_rendus)
+        corps = getattr(p["client"], "dernier_corps", None) or {}
+        t.update(secondes=r["secondes"], entree=getattr(u, "prompt_tokens", None),
+                 sortie=getattr(u, "completion_tokens", None), raisonnement=raisonnement,
+                 effort_envoye=corps.get("reasoning_effort"), ok=a["ok"], repli=a["repli"], motif=a["motif"],
+                 poses=len(a["paires"]), ecartes=a.get("jetons_ecartes") or [],
+                 discordants=[{k: x[k] for k in ("jeton", "ecrit", "valeur")} for x in a["paires"] if not x["concorde"]])
+        texte = a["texte"]
+        if t["poses"]:
+            par_id = getattr(self.outils, "par_id", None) or {}
+            c = ch.controler(texte, etat.valeurs, eleve, etat.ids_rendus, par_id, etat.textes_outils)
+            fautifs = {"lieux_concurrents": c["lieux_concurrents"], "valeurs_hors_phrase": c["valeurs_hors_phrase"]}
+            texte, retirees = ch.retirer_phrases_marquees(texte, ch.phrases_a_retirer(fautifs, etat.valeurs, eleve))
+            t["phrases_retirees"] = retirees
+            if not texte.strip():
+                texte = REPONSE_VIDE
+        return texte
 
     def _lecture_office(self, brouillon: str, etat: EtatConversation, trace: dict) -> str:
         """M5 : les formations désignées par le brouillon, rendues par un outil mais jamais lues, lues par le code. Rend
@@ -906,12 +992,15 @@ class Pipeline:
              court_circuit: bool = False) -> dict:
         eleve = chiffres_eleve(etat.messages_eleve)
         reponse = des.normaliser_marqueurs(reponse)       # B243 : « [psup:X] », « [[mm:X] » ramenés à [[id]]
-        if self.chiffres and not court_circuit and trace.get("secours") != "fiches":
+        jetons_poses = bool((trace.get("pose_jetons") or {}).get("poses"))
+        if (self.chiffres or jetons_poses) and not court_circuit and trace.get("secours") != "fiches":
             # Chiffres désignés : rendu des jetons AVANT tout ce qui lit le texte final (garanties, sources, cartes) ;
             # les valeurs écrites par le code sont les chiffres adossés, les chiffres libres restants sont relevés.
             masque = ch.masquer(reponse)
             vfin = verifier(masque, etat.valeurs, eleve)
-            vfin["chiffres_libres"] = ch.libres(reponse, etat.valeurs, eleve)
+            # Voie (b) : un nombre v8 non désigné reste sous le vérificateur d'aujourd'hui (adossé, il est juste) ; il
+            # n'est pas un chiffre libre.
+            vfin["chiffres_libres"] = ch.libres(reponse, etat.valeurs, eleve) if self.chiffres else []
             par_id = getattr(self.outils, "par_id", None) or {}
             # B285 : le nom de sa formation à côté d'une valeur hors proposition non suspecte, après les contrôles (un
             # nom porte parfois un nombre, « Paris 8 »), avant le rendu ; puis le rendu, citations comprises.
