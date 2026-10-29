@@ -497,6 +497,23 @@ def test_annee_d_un_jeton_date_ne_contredit_pas_les_autres():
     assert "2024" in ch.valeurs_hors_phrase(faux, VALEURS)[0]["motif"]
 
 
+def test_jeton_date_suivi_de_son_annee_jamais_contredit():
+    """B293, recette du lot du 29/10, bras C, V-INF-11.0 : le jeton de 2024 suivi de « en 2024 » était jugé contredit par
+    le « 2025 » de la même proposition (phrase juste retirée). Un jeton daté suivi d'une autre année reste relevé."""
+    ok = ("Aix [[psup:39214]] : une proposition a été faite à [[psup:39214#Taux d'accès]] des candidats en 2025, contre "
+          "[[psup:39214#Taux d'accès@2024]] en 2024.")
+    assert ch.valeurs_hors_phrase(ok, VALEURS) == []
+    faux = ok.replace("@2024]] en 2024", "@2024]] en 2023")
+    assert any("valeur de 2024" in r["motif"] for r in ch.valeurs_hors_phrase(faux, VALEURS))
+
+
+def test_jeton_date_suivi_de_son_annee_levier(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "annee_propre_contredite")
+    ok = ("Aix [[psup:39214]] : une proposition a été faite à [[psup:39214#Taux d'accès]] des candidats en 2025, contre "
+          "[[psup:39214#Taux d'accès@2024]] en 2024.")
+    assert ch.valeurs_hors_phrase(ok, VALEURS) != []
+
+
 def test_unite_jamais_redoublee():
     """Reprise de l'éclaireur du 28/10, V-INF-11.0 : « 56 places places », « va de part sans mention : de 32 à 36 % »."""
     assert rendu("Arles [[psup:39213]] : [[psup:39213#Places]] places.") == "Arles [[psup:39213]] : 50 places."

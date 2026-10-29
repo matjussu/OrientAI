@@ -89,7 +89,9 @@ Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_V2 :
 - `portee_nationale_nommee` : une valeur nationale ou d'université est traitée comme une valeur de la formation, donc
   nommée par B285 (défaut de l'éclaireur ciblé du 29/10) ;
 - `fraction_des_brute` : la forme orale reste « 1 sur 2 des diplômés » ;
-- `nom_ambigu_ecrit` : le code écrit le nom d'une formation même quand une autre formation désignée a le même.
+- `nom_ambigu_ecrit` : le code écrit le nom d'une formation même quand une autre formation désignée a le même ;
+- `annee_propre_contredite` : un jeton daté suivi de sa propre année est comparé aux autres années de la proposition
+  (B293).
 """
 from __future__ import annotations
 
@@ -106,7 +108,7 @@ SABOTAGES = ("rendu_decale", "jeton_non_rendu_accepte", "chiffre_libre_laisse", 
              "arrondi_hors_regle", "jeton_brut_garde", "derives_absents", "valeur_hors_phrase_acceptee",
              "nom_toujours_complet", "portee_absente", "nom_secours_autre_formation", "citation_autre_fiche",
              "fraction_de_ses_ignoree", "fraction_eleve_large", "compte_voeux_large", "portee_nationale_nommee",
-             "fraction_des_brute", "nom_ambigu_ecrit")
+             "fraction_des_brute", "nom_ambigu_ecrit", "annee_propre_contredite")
 ESPACES_FORMATION = ("psup", "psup_app", "mm")
 
 JETON = re.compile(rf"\[\[({_ID})((?:\|[^\[\]|\n]+)+)\]\]")
@@ -867,6 +869,10 @@ def valeurs_hors_phrase(texte: str, valeurs: list[dict] | None = None) -> list[d
             # L'année écrite juste après un jeton de cette année (« [[id#Taux d'accès@2024]] en 2024 ») est la sienne :
             # elle ne contredit pas les autres jetons (reprise de l'éclaireur du 28/10, V-INF-11.0 : 4 refus à tort).
             sans_dates = re.sub(r"\[\[[^\]]*@(\d{4})[^\]]*\]\]\s*[),]?\s*(?:en\s+)?\1\b", " ", prop)
+            # B293 (recette du lot du 29/10, V-INF-11.0, phrase juste retirée) : ce jeton-là ne se compare pas non plus
+            # aux autres années de la proposition (« ... en 2025, contre [[id#Taux d'accès@2024]] en 2024 »).
+            dates_propres = set() if _leve("annee_propre_contredite") else {
+                d.start() for d in re.finditer(r"\[\[[^\]]*@(\d{4})[^\]]*\]\]\s*[),]?\s*(?:en\s+)?\1\b", prop)}
             hors = VALEUR.sub(" ", JETON.sub(" ", sans_dates))
             for m in vals:
                 motifs, suspect = [], False
@@ -881,7 +887,7 @@ def valeurs_hors_phrase(texte: str, valeurs: list[dict] | None = None) -> list[d
                 elif len(tous) > 1:
                     motifs.append("plusieurs formations désignées dans la phrase")
                     suspect = bool(v and classe_portee(v) == "stricte")
-                if valeurs is not None:
+                if valeurs is not None and m.start() not in dates_propres:
                     ecrites = set(_ANNEE_ECRITE.findall(hors))
                     if v and _annee(v["cle"]) and ecrites and _annee(v["cle"]) not in ecrites:
                         motifs.append(f"année écrite {', '.join(sorted(ecrites))}, valeur de {_annee(v['cle'])}")
