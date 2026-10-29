@@ -1,0 +1,669 @@
+# début 2026-10-29T08:49:13+01:00, tête 3c718cc5, 255 fichiers
+0 tests/api/test_cerveau.py 39 passed in 0.67s | C: 31 Go, mém. 3426 Mo
+0 tests/api/test_clairiere.py 22 passed in 0.23s | C: 31 Go, mém. 3391 Mo
+0 tests/api/test_controle_cle.py 5 passed in 0.07s | C: 31 Go, mém. 3306 Mo
+0 tests/api/test_fiches_c5_base.py 3 passed, 6 skipped in 0.06s | C: 31 Go, mém. 3317 Mo
+0 tests/api/test_fiches_route.py 18 passed in 0.60s | C: 31 Go, mém. 3326 Mo
+0 tests/api/test_flux_scaleway.py 19 passed in 5.78s | C: 31 Go, mém. 3333 Mo
+0 tests/api/test_forme_route.py 31 passed in 0.47s | C: 31 Go, mém. 3365 Mo
+0 tests/api/test_garde_rendu.py 17 passed in 0.34s | C: 31 Go, mém. 3360 Mo
+0 tests/api/test_image_fichiers.py 2 passed in 0.35s | C: 31 Go, mém. 3366 Mo
+0 tests/api/test_image_prompts.py 3 passed in 0.04s | C: 31 Go, mém. 3364 Mo
+0 tests/api/test_journal_par_appel.py 13 passed in 2.71s | C: 31 Go, mém. 3363 Mo
+0 tests/api/test_lot3_retrait_v1.py 14 passed in 1.51s | C: 31 Go, mém. 3356 Mo
+0 tests/api/test_signalements.py 20 passed in 0.33s | C: 31 Go, mém. 3369 Mo
+1 tests/api/test_v2_route.py 1 failed, 23 passed in 4.39s | C: 31 Go, mém. 3354 Mo
+   FAILED tests/api/test_v2_route.py::test_vraie_base_acceptee - src.api.v2.V2In...
+0 tests/api/test_v2g_instance.py 4 passed, 1 skipped in 1.02s | C: 31 Go, mém. 3145 Mo
+0 tests/eval_battery/test_corpus.py 4 passed in 0.04s | C: 31 Go, mém. 3099 Mo
+0 tests/eval_battery/test_numbers.py 14 passed in 0.12s | C: 31 Go, mém. 3110 Mo
+0 tests/eval_battery/test_numbers_tableaux.py 6 passed in 0.04s | C: 31 Go, mém. 3122 Mo
+0 tests/eval_battery/test_report.py 3 passed in 0.05s | C: 31 Go, mém. 3127 Mo
+0 tests/eval_battery/test_runner_judge.py 12 passed in 0.06s | C: 31 Go, mém. 3126 Mo
+0 tests/eval_multiversion/test_comptage.py 7 passed in 0.04s | C: 31 Go, mém. 3126 Mo
+0 tests/eval_multiversion/test_export.py 2 passed in 0.04s | C: 31 Go, mém. 3126 Mo
+0 tests/eval_multiversion/test_lanceur.py 12 passed in 0.17s | C: 31 Go, mém. 3126 Mo
+0 tests/eval_multiversion/test_mesures.py 4 passed in 0.37s | C: 31 Go, mém. 3134 Mo
+0 tests/eval_multiversion/test_v2i_recette.py 13 passed, 1 skipped in 0.91s | C: 31 Go, mém. 3134 Mo
+0 tests/test_3_corpora_aggreges.py 17 passed in 0.07s | C: 31 Go, mém. 3137 Mo
+1 tests/test_ab_appels_v05.py 3 errors in 9.77s | C: 31 Go, mém. 3136 Mo
+   ERROR tests/test_ab_appels_v05.py::test_tour_complet_journalise - ValueError:...
+   ERROR tests/test_ab_appels_v05.py::test_cout_ecrit_meme_si_la_mise_en_forme_echoue
+   ERROR tests/test_ab_appels_v05.py::test_garde_refuse_sans_appel - ValueError:...
+0 tests/test_absence_lecture_v2l.py 11 passed in 0.05s | C: 31 Go, mém. 3157 Mo
+0 tests/test_acces_couverture.py 9 passed in 0.31s | C: 31 Go, mém. 3156 Mo
+0 tests/test_agent_cache.py 15 passed in 0.21s | C: 31 Go, mém. 3156 Mo
+0 tests/test_agent_fetch_stat.py 24 passed in 0.20s | C: 31 Go, mém. 3095 Mo
+0 tests/test_agent_loop.py 7 passed in 0.19s | C: 31 Go, mém. 3129 Mo
+0 tests/test_agent_parallel.py 10 passed in 0.84s | C: 31 Go, mém. 3134 Mo
+0 tests/test_agent_profile_clarifier.py 40 passed in 0.22s | C: 31 Go, mém. 3129 Mo
+0 tests/test_agent_query_reformuler.py 23 passed in 0.20s | C: 31 Go, mém. 3128 Mo
+0 tests/test_agent_retry.py 18 passed in 0.32s | C: 31 Go, mém. 3122 Mo
+0 tests/test_agent_streaming.py 8 passed in 0.20s | C: 31 Go, mém. 3122 Mo
+0 tests/test_agent_tool.py 12 passed in 0.19s | C: 31 Go, mém. 3124 Mo
+0 tests/test_analyze.py 5 passed in 0.03s | C: 31 Go, mém. 3120 Mo
+0 tests/test_anti_hallu_sprint7.py 29 passed in 0.21s | C: 31 Go, mém. 3115 Mo
+0 tests/test_apec_regions.py 24 passed in 0.04s | C: 31 Go, mém. 3121 Mo
+0 tests/test_audit_signature.py 10 passed in 0.04s | C: 31 Go, mém. 3121 Mo
+0 tests/test_b15_capes_nsi.py 11 passed in 9.01s | C: 31 Go, mém. 3121 Mo
+0 tests/test_b183_recherche.py 8 passed in 5.69s | C: 30 Go, mém. 3114 Mo
+0 tests/test_b23_correctif1.py 6 passed in 2.64s | C: 31 Go, mém. 3134 Mo
+0 tests/test_b47_effectif_cohorte.py 11 passed in 0.06s | C: 31 Go, mém. 3133 Mo
+1 tests/test_b72_enrichissement.py 4 passed, 25 errors in 4.80s | C: 31 Go, mém. 3134 Mo
+   ERROR tests/test_b72_enrichissement.py::test_la_discipline_trouve_son_diplome[orthophonie-%Orthophoniste%-19]
+   ERROR tests/test_b72_enrichissement.py::test_la_discipline_trouve_son_diplome[ergoth\xe9rapie-%Ergoth_rapeute%-16]
+   ERROR tests/test_b72_enrichissement.py::test_la_discipline_trouve_son_diplome[psychomotricit\xe9-%Psychomotricien%-20]
+   ERROR tests/test_b72_enrichissement.py::test_la_discipline_trouve_son_diplome[orthoptie-%Orthoptiste%-16]
+   ERROR tests/test_b72_enrichissement.py::test_la_discipline_trouve_son_diplome[podologie-%P_dicure-Podologue%-14]
+   ERROR tests/test_b72_enrichissement.py::test_la_discipline_trouve_son_diplome[audioproth\xe8se-%Audioproth_siste%-11]
+   ERROR tests/test_b72_enrichissement.py::test_levier_enrichissement_ignore_fait_rougir_l_acces[orthophonie-%Orthophoniste%-19]
+   ERROR tests/test_b72_enrichissement.py::test_levier_enrichissement_ignore_fait_rougir_l_acces[ergoth\xe9rapie-%Ergoth_rapeute%-16]
+   ERROR tests/test_b72_enrichissement.py::test_levier_enrichissement_ignore_fait_rougir_l_acces[psychomotricit\xe9-%Psychomotricien%-20]
+   ERROR tests/test_b72_enrichissement.py::test_levier_enrichissement_ignore_fait_rougir_l_acces[orthoptie-%Orthoptiste%-16]
+   ERROR tests/test_b72_enrichissement.py::test_levier_enrichissement_ignore_fait_rougir_l_acces[podologie-%P_dicure-Podologue%-14]
+   ERROR tests/test_b72_enrichissement.py::test_levier_enrichissement_ignore_fait_rougir_l_acces[audioproth\xe8se-%Audioproth_siste%-11]
+   ERROR tests/test_b72_enrichissement.py::test_soins_infirmiers_couvre_les_344_ifsi[soins infirmiers]
+   ERROR tests/test_b72_enrichissement.py::test_soins_infirmiers_couvre_les_344_ifsi[infirmiers]
+   ERROR tests/test_b72_enrichissement.py::test_v_san_06_rend_le_cco_de_montpellier
+   ERROR tests/test_b72_enrichissement.py::test_faux_voisins_inchanges[psychologie]
+   ERROR tests/test_b72_enrichissement.py::test_faux_voisins_inchanges[psychologie cognitive]
+   ERROR tests/test_b72_enrichissement.py::test_faux_voisins_inchanges[pr\xe9vention]
+   ERROR tests/test_b72_enrichissement.py::test_faux_voisins_inchanges[encadrement]
+   ERROR tests/test_b72_enrichissement.py::test_faux_voisins_inchanges[sant\xe9]
+   ERROR tests/test_b72_enrichissement.py::test_faux_voisins_inchanges[analyse m\xe9dicale]
+   ERROR tests/test_b72_enrichissement.py::test_faux_voisins_inchanges[math\xe9matiques]
+   ERROR tests/test_b72_enrichissement.py::test_faux_voisins_inchanges[informatique]
+   ERROR tests/test_b72_enrichissement.py::test_litteral_avant_enrichissement_chercher
+   ERROR tests/test_b72_enrichissement.py::test_litteral_avant_enrichissement_trouver
+0 tests/test_backfill_legacy_phase.py 10 passed in 0.04s | C: 31 Go, mém. 3135 Mo
+0 tests/test_backstop_soft_annotator.py 44 passed in 0.06s | C: 31 Go, mém. 3139 Mo
+0 tests/test_banc_metiers_cible2_decideur.py 3 passed in 0.08s | C: 31 Go, mém. 3139 Mo
+0 tests/test_banc_metiers_cible_decideur.py 6 passed in 0.75s | C: 31 Go, mém. 3138 Mo
+0 tests/test_banc_metiers_decideur.py 4 passed in 0.08s | C: 31 Go, mém. 3138 Mo
+1 tests/test_banc_metiers_v05_decideur.py 1 passed, 3 errors in 3.41s | C: 31 Go, mém. 3130 Mo
+   ERROR tests/test_banc_metiers_v05_decideur.py::test_temoins_positifs_communs
+   ERROR tests/test_banc_metiers_v05_decideur.py::test_temoins_positifs_q4 - Val...
+   ERROR tests/test_banc_metiers_v05_decideur.py::test_temoins_negatifs - ValueE...
+0 tests/test_bm25_index.py 19 passed, 3 skipped in 0.12s | C: 31 Go, mém. 3131 Mo
+0 tests/test_build_corrections_factuelles_corpus.py 13 passed in 0.04s | C: 31 Go, mém. 3132 Mo
+0 tests/test_build_dares_corpus.py 24 passed in 0.05s | C: 31 Go, mém. 3130 Mo
+0 tests/test_build_domtom_corpus.py 23 passed in 0.05s | C: 31 Go, mém. 3132 Mo
+0 tests/test_build_financement_corpus.py 21 passed in 0.05s | C: 31 Go, mém. 3131 Mo
+0 tests/test_build_france_comp_blocs_corpus.py 17 passed in 0.04s | C: 31 Go, mém. 3131 Mo
+0 tests/test_build_inserjeunes_lycee_pro_corpus.py 28 passed in 0.05s | C: 31 Go, mém. 3131 Mo
+0 tests/test_build_metiers_corpus.py 24 passed in 0.04s | C: 31 Go, mém. 3131 Mo
+0 tests/test_build_phase_b_finition.py 31 passed in 0.48s | C: 31 Go, mém. 3132 Mo
+0 tests/test_build_quad_subindexes.py 26 passed, 3 skipped, 3 warnings in 0.16s | C: 31 Go, mém. 3131 Mo
+0 tests/test_build_rome_corpus.py 32 passed in 0.06s | C: 31 Go, mém. 3138 Mo
+0 tests/test_build_voie_pre_bac_corpus.py 17 passed in 0.07s | C: 31 Go, mém. 3138 Mo
+0 tests/test_canary_health.py 11 passed in 0.21s | C: 31 Go, mém. 3138 Mo
+0 tests/test_cereq.py 23 passed in 0.05s | C: 31 Go, mém. 3139 Mo
+0 tests/test_cereq_xlsx.py 10 passed, 1 warning in 0.33s | C: 31 Go, mém. 3139 Mo
+0 tests/test_cfa_merger_integration.py 6 passed in 0.29s | C: 31 Go, mém. 3138 Mo
+0 tests/test_chaines_l4.py 3 passed in 0.52s | C: 31 Go, mém. 3139 Mo
+0 tests/test_citation_check.py 30 passed, 3 warnings in 0.40s | C: 31 Go, mém. 3138 Mo
+0 tests/test_classify_piege_response_v3.py 13 passed, 3 warnings in 0.38s | C: 31 Go, mém. 3137 Mo
+0 tests/test_concordance.py 4 passed in 1.07s | C: 31 Go, mém. 3137 Mo
+0 tests/test_config.py 2 passed in 0.04s | C: 31 Go, mém. 3136 Mo
+0 tests/test_controles_domaine.py 3 passed in 20.52s | C: 31 Go, mém. 3135 Mo
+1 tests/test_corpus_v2.py 2 failed, 11 passed, 1 skipped in 1.73s | C: 31 Go, mém. 3091 Mo
+   FAILED tests/test_corpus_v2.py::test_le_controle_du_compte_sait_rougir - Asse...
+   FAILED tests/test_corpus_v2.py::test_une_fiche_a_deux_domaines_compte_une_fois
+1 tests/test_couverture_b16_b17.py 6 failed, 36 passed in 33.63s | C: 31 Go, mém. 3089 Mo
+   FAILED tests/test_couverture_b16_b17.py::test_b2a_recherche_d_un_cs_par_son_nom
+   FAILED tests/test_couverture_b16_b17.py::test_b2b_recherche_d_un_cs_par_son_sigle
+   FAILED tests/test_couverture_b16_b17.py::test_b2_une_filiere_donnee_n_est_jamais_remplacee
+   FAILED tests/test_couverture_b16_b17.py::test_b2d_levier_cs_intitule_prefiltre
+   FAILED tests/test_couverture_b16_b17.py::test_b3a_la_phrase_nomme_ce_que_la_base_relie
+   FAILED tests/test_couverture_b16_b17.py::test_b3c_un_type_relie_sans_libelle_fait_echouer_l_ouverture
+1 tests/test_couverture_b26_b30.py 2 passed, 13 errors in 5.73s | C: 30 Go, mém. 3122 Mo
+   ERROR tests/test_couverture_b26_b30.py::test_m1_lire_fiche_dit_la_duree_des_deux_cs
+   ERROR tests/test_couverture_b26_b30.py::test_m1_les_82_cs_et_eux_seuls - Valu...
+   ERROR tests/test_couverture_b26_b30.py::test_m1_levier_et_v2h - ValueError: t...
+   ERROR tests/test_couverture_b26_b30.py::test_m2_type_cs_filtre_les_82_fiches
+   ERROR tests/test_couverture_b26_b30.py::test_m2_lister_valeurs - ValueError: ...
+   ERROR tests/test_couverture_b26_b30.py::test_m2_levier_et_v2h - ValueError: t...
+   ERROR tests/test_couverture_b26_b30.py::test_m3_d2_dit_les_39_fiches_et_leur_unite
+   ERROR tests/test_couverture_b26_b30.py::test_m3_cybersecurite_seul_et_trouver
+   ERROR tests/test_couverture_b26_b30.py::test_m3_respecte_les_autres_filtres_et_se_tait_sinon
+   ERROR tests/test_couverture_b26_b30.py::test_m3_levier - ValueError: types re...
+   ERROR tests/test_couverture_b26_b30.py::test_m4_cs_cybersecurite_ne_rend_que_des_cs
+   ERROR tests/test_couverture_b26_b30.py::test_m4_un_texte_qui_ne_nomme_pas_un_cs_n_est_pas_touche
+   ERROR tests/test_couverture_b26_b30.py::test_m4_levier - ValueError: types re...
+1 tests/test_couverture_correctifs_rebanc.py 1 passed, 5 errors in 3.59s | C: 31 Go, mém. 3136 Mo
+   ERROR tests/test_couverture_correctifs_rebanc.py::test_identifiant_mal_forme_jamais_affiche
+   ERROR tests/test_couverture_correctifs_rebanc.py::test_normalisation_ne_change_aucune_formation_designee
+   ERROR tests/test_couverture_correctifs_rebanc.py::test_sortie_d_une_licence_dit_le_total_des_masters
+   ERROR tests/test_couverture_correctifs_rebanc.py::test_niveau_dit_celui_du_metier
+   ERROR tests/test_couverture_correctifs_rebanc.py::test_candidats_trouves_par_un_autre_nom_le_disent
+1 tests/test_couverture_lot4.py 3 failed, 28 passed in 29.65s | C: 31 Go, mém. 3126 Mo
+   FAILED tests/test_couverture_lot4.py::test_ciel_a_seul_a_un_principal_supplementaire
+   FAILED tests/test_couverture_lot4.py::test_sans_relecture_de_la_table_rien_du_lot_n_est_lisible
+   FAILED tests/test_couverture_lot4.py::test_c5_couple_but_rendu_accepte_non_rendu_releve
+1 tests/test_couverture_lots12.py 2 failed, 10 passed in 4.64s | C: 30 Go, mém. 3114 Mo
+   FAILED tests/test_couverture_lots12.py::test_double_llcer_hors_annexe_reste_en_alarme
+   FAILED tests/test_couverture_lots12.py::test_etapes_partent_des_seules_mentions_du_perimetre_maths
+1 tests/test_couverture_menage.py 3 failed, 14 passed, 27 errors in 22.29s | C: 30 Go, mém. 3109 Mo
+   FAILED tests/test_couverture_menage.py::test_c3_types_lus_dans_la_base - Asse...
+   FAILED tests/test_couverture_menage.py::test_c6_fiches_reliees_atteignables
+   FAILED tests/test_couverture_menage.py::test_c6_temoin_sans_type_calcule - As...
+   ERROR tests/test_couverture_menage.py::test_c1_comptes_justes[args0-459] - Va...
+   ERROR tests/test_couverture_menage.py::test_c1_comptes_justes[args1-39] - Val...
+   ERROR tests/test_couverture_menage.py::test_c1_comptes_justes[args2-6] - Valu...
+   ERROR tests/test_couverture_menage.py::test_c1_comptes_justes[args3-124] - Va...
+   ERROR tests/test_couverture_menage.py::test_c1_compte_independant[args0-459]
+   ERROR tests/test_couverture_menage.py::test_c1_compte_independant[args1-39]
+   ERROR tests/test_couverture_menage.py::test_c1_compte_independant[args2-6] - ...
+   ERROR tests/test_couverture_menage.py::test_c1_compte_independant[args3-124]
+   ERROR tests/test_couverture_menage.py::test_c1_plus_de_contradiction_zero_tronque
+   ERROR tests/test_couverture_menage.py::test_c1_la_liste_rendue_reste_limitee
+   ERROR tests/test_couverture_menage.py::test_c1_levier_prefiltre_plafonne - Va...
+   ERROR tests/test_couverture_menage.py::test_c2_plus_de_compte_minimal - Value...
+   ERROR tests/test_couverture_menage.py::test_c5_lister_valeurs_type_v2i - Valu...
+   ERROR tests/test_couverture_menage.py::test_c5_lister_valeurs_type_v2h - Valu...
+   ERROR tests/test_couverture_menage.py::test_c5_levier_types_figes - ValueErro...
+   ERROR tests/test_couverture_menage.py::test_c9_bts_dietetique - ValueError: t...
+   ERROR tests/test_couverture_menage.py::test_c9_bts_cybersecurite - ValueError...
+   ERROR tests/test_couverture_menage.py::test_c9_bts_sno - ValueError: types re...
+   ERROR tests/test_couverture_menage.py::test_c9_niveau_toujours_dit - ValueErr...
+   ERROR tests/test_couverture_menage.py::test_c9_rien_de_proche_dit_ce_qui_est_relie
+   ERROR tests/test_couverture_menage.py::test_c9_levier_refus_generique - Value...
+   ERROR tests/test_couverture_menage.py::test_c11_vide_la_ligne_cs_avant_la_consigne
+   ERROR tests/test_couverture_menage.py::test_c11_trouver_vide - ValueError: ty...
+   ERROR tests/test_couverture_menage.py::test_c11_non_vide_la_ligne_reste_en_fin
+   ERROR tests/test_couverture_menage.py::test_c11_levier_cs_voisin_apres - Valu...
+   ERROR tests/test_couverture_menage.py::test_c10_pipeline_reecrit_puis_retire
+   ERROR tests/test_couverture_menage.py::test_c10_pipeline_levier - ValueError:...
+0 tests/test_couverture_metiers.py 2 passed in 6.03s | C: 31 Go, mém. 3114 Mo
+0 tests/test_critere_d.py 6 passed in 0.04s | C: 31 Go, mém. 3093 Mo
+0 tests/test_crous.py 28 passed in 0.05s | C: 31 Go, mém. 3133 Mo
+0 tests/test_dares_metiers_2030.py 20 passed in 0.26s | C: 31 Go, mém. 3133 Mo
+0 tests/test_data_integrity.py 21 passed, 1 skipped in 1.57s | C: 31 Go, mém. 3132 Mo
+0 tests/test_decisions_13521.py 2 passed in 0.08s | C: 31 Go, mém. 3132 Mo
+0 tests/test_dedup_parcoursup.py 8 passed in 0.33s | C: 31 Go, mém. 3133 Mo
+0 tests/test_derive_couverture.py 2 passed in 0.05s | C: 31 Go, mém. 3132 Mo
+0 tests/test_derive_fields.py 38 passed in 0.05s | C: 31 Go, mém. 3133 Mo
+1 tests/test_eco_gestion_lot1.py 13 passed, 7 errors in 79.75s (0:01:19) | C: 31 Go, mém. 3132 Mo
+   ERROR tests/test_eco_gestion_lot1.py::test_vecteur_jarvis_47248_vie_et_eco_10451_eco_seul
+   ERROR tests/test_eco_gestion_lot1.py::test_vecteurs_requetes - ValueError: ty...
+   ERROR tests/test_eco_gestion_lot1.py::test_perimetre_calcule_et_ses_leviers
+   ERROR tests/test_eco_gestion_lot1.py::test_b132_ecoles_d_ingenieurs_rattachees_par_la_base
+   ERROR tests/test_eco_gestion_lot1.py::test_prompt_v8_rempli_par_le_perimetre
+   ERROR tests/test_eco_gestion_lot1.py::test_b118_prepa_eco_sans_les_voies_scientifiques_et_son_temoin
+   ERROR tests/test_eco_gestion_lot1.py::test_dcg_et_but_eco_reconnus_par_metiers
+0 tests/test_embeddings.py 27 passed in 0.43s | C: 31 Go, mém. 3650 Mo
+0 tests/test_etape_a_corpus.py 13 passed in 0.79s | C: 31 Go, mém. 3651 Mo
+0 tests/test_etape_a_referentiels.py 46 passed in 0.09s | C: 31 Go, mém. 3650 Mo
+0 tests/test_etape_a_texte.py 29 passed in 0.30s | C: 31 Go, mém. 3650 Mo
+0 tests/test_etape_b1.py 91 passed in 0.72s | C: 31 Go, mém. 3642 Mo
+0 tests/test_etape_b2.py 49 passed in 0.31s | C: 31 Go, mém. 3606 Mo
+0 tests/test_etape_c.py 57 passed in 4.62s | C: 31 Go, mém. 3593 Mo
+0 tests/test_extract_school.py 5 passed in 0.14s | C: 31 Go, mém. 3585 Mo
+0 tests/test_fact_card.py 89 passed in 0.08s | C: 31 Go, mém. 3581 Mo
+0 tests/test_fact_card_multi_domain.py 83 passed, 12 skipped in 0.43s | C: 31 Go, mém. 3582 Mo
+0 tests/test_fact_check.py 21 passed in 0.07s | C: 31 Go, mém. 3569 Mo
+0 tests/test_fact_check_claude.py 10 passed in 0.05s | C: 31 Go, mém. 3552 Mo
+0 tests/test_fact_checker_rag.py 24 passed in 0.21s | C: 31 Go, mém. 3552 Mo
+0 tests/test_factory_step8.py 11 passed, 1 skipped, 3 warnings in 0.65s | C: 31 Go, mém. 3552 Mo
+0 tests/test_fallback_response.py 11 passed in 0.04s | C: 31 Go, mém. 3549 Mo
+0 tests/test_fiche_to_text_v3.py 15 passed in 0.28s | C: 31 Go, mém. 3548 Mo
+1 tests/test_fiches_non_trouvees.py 1 failed, 4 passed, 11 errors in 13.86s | C: 31 Go, mém. 3512 Mo
+   FAILED tests/test_fiches_non_trouvees.py::test_m2_table_reproductible_depuis_la_base
+   ERROR tests/test_fiches_non_trouvees.py::test_m2_miashs_par_sigle_dans_le_nord
+   ERROR tests/test_fiches_non_trouvees.py::test_m2_staps_rend_le_parcours_acces_kine_et_garde_le_sigle_ecrit
+   ERROR tests/test_fiches_non_trouvees.py::test_m2_falsification_sigles_ignores
+   ERROR tests/test_fiches_non_trouvees.py::test_m3_clermont_propose_clermont_ferrand_avec_les_homonymes
+   ERROR tests/test_fiches_non_trouvees.py::test_m3_clermont_en_filtre_reste_une_proposition
+   ERROR tests/test_fiches_non_trouvees.py::test_m3_complement_de_lieu_departage_les_homonymes
+   ERROR tests/test_fiches_non_trouvees.py::test_m3_homonyme_sans_complement_reste_une_erreur
+   ERROR tests/test_fiches_non_trouvees.py::test_m3_falsification_commune_stricte
+   ERROR tests/test_fiches_non_trouvees.py::test_m4_comparer_rend_le_cout_par_defaut
+   ERROR tests/test_fiches_non_trouvees.py::test_m4_droits_d_un_public - ValueEr...
+   ERROR tests/test_fiches_non_trouvees.py::test_m4_falsification_comparer_sans_cout
+1 tests/test_fil_maths.py 1 failed, 20 passed in 119.42s (0:01:59) | C: 31 Go, mém. 3610 Mo
+   FAILED tests/test_fil_maths.py::test_vue_cache_les_liens_rejetes_et_la_source_non_etablie
+0 tests/test_format_d.py 14 passed in 22.17s | C: 28 Go, mém. 3577 Mo
+1 tests/test_forme_pipeline.py 1 failed, 36 passed in 2.80s | C: 31 Go, mém. 3663 Mo
+   FAILED tests/test_forme_pipeline.py::test_g7_aucun_nombre_lu_dans_un_marqueur_sur_toute_la_base
+0 tests/test_ft_scaffolds.py 20 passed in 0.39s | C: 31 Go, mém. 3667 Mo
+0 tests/test_fumee_v2.py 5 passed, 2 warnings in 4.33s | C: 31 Go, mém. 3669 Mo
+0 tests/test_garde_eclaireur_eco.py 3 passed in 0.06s | C: 31 Go, mém. 3668 Mo
+0 tests/test_generator.py 28 passed in 0.21s | C: 31 Go, mém. 3668 Mo
+0 tests/test_geo_coherence.py 18 passed in 0.05s | C: 31 Go, mém. 3668 Mo
+0 tests/test_golden_60_schema_v3.py 18 passed in 0.21s | C: 31 Go, mém. 3668 Mo
+0 tests/test_golden_ci.py 1 skipped in 0.03s | C: 31 Go, mém. 3668 Mo
+0 tests/test_grid_search.py 5 passed, 3 warnings in 0.85s | C: 31 Go, mém. 3667 Mo
+0 tests/test_grille_e.py 3 passed in 0.40s | C: 31 Go, mém. 3650 Mo
+0 tests/test_hierarchical_archi.py 37 passed, 3 warnings in 0.33s | C: 31 Go, mém. 3641 Mo
+0 tests/test_hors_ligne.py 1 passed in 0.03s | C: 31 Go, mém. 3646 Mo
+0 tests/test_ideo_fiches.py 25 passed in 0.05s | C: 31 Go, mém. 3646 Mo
+0 tests/test_inclusion_l0.py 14 passed in 0.47s | C: 31 Go, mém. 3646 Mo
+0 tests/test_index.py 2 passed, 3 warnings in 0.15s | C: 31 Go, mém. 3647 Mo
+0 tests/test_insee_emploi.py 7 passed in 0.32s | C: 31 Go, mém. 3646 Mo
+0 tests/test_insee_salaan.py 8 passed in 0.03s | C: 31 Go, mém. 3646 Mo
+0 tests/test_insee_scaffold.py 22 passed in 0.30s | C: 31 Go, mém. 3646 Mo
+0 tests/test_inserjeunes.py 29 passed in 0.13s | C: 31 Go, mém. 3645 Mo
+0 tests/test_insersup.py 26 passed in 0.05s | C: 31 Go, mém. 3644 Mo
+0 tests/test_insersup_api.py 28 passed in 0.15s | C: 31 Go, mém. 3644 Mo
+0 tests/test_insersup_attach.py 27 passed in 0.06s | C: 31 Go, mém. 3642 Mo
+0 tests/test_insersup_salary.py 17 passed in 0.05s | C: 31 Go, mém. 3642 Mo
+0 tests/test_intent.py 40 passed in 0.07s | C: 31 Go, mém. 3642 Mo
+0 tests/test_intent_format.py 15 passed in 0.05s | C: 31 Go, mém. 3644 Mo
+0 tests/test_intent_sprint7_routing.py 60 passed in 0.08s | C: 31 Go, mém. 3643 Mo
+0 tests/test_ip_doc_doctorat.py 26 passed in 0.12s | C: 31 Go, mém. 3644 Mo
+1 tests/test_jouer_v05.py 4 errors in 13.06s | C: 31 Go, mém. 3642 Mo
+   ERROR tests/test_jouer_v05.py::test_tour_journalise_avec_les_deux_couts - Val...
+   ERROR tests/test_jouer_v05.py::test_pause_continuer_et_arreter - ValueError: ...
+   ERROR tests/test_jouer_v05.py::test_garde_sur_le_facture_refuse_sans_appel - ...
+   ERROR tests/test_jouer_v05.py::test_garde_compte_le_deja_facture - ValueError...
+0 tests/test_judge.py 12 passed in 0.39s | C: 31 Go, mém. 3588 Mo
+0 tests/test_judge_faithfulness.py 24 passed, 8 skipped in 0.05s | C: 31 Go, mém. 3590 Mo
+0 tests/test_judge_openai.py 5 passed in 0.39s | C: 31 Go, mém. 3590 Mo
+0 tests/test_judge_v2.py 8 passed in 0.04s | C: 31 Go, mém. 3589 Mo
+0 tests/test_juge_d.py 5 passed in 0.04s | C: 31 Go, mém. 3589 Mo
+0 tests/test_juge_e.py 4 passed in 0.04s | C: 31 Go, mém. 3585 Mo
+0 tests/test_labonnealternance.py 8 passed in 0.11s | C: 31 Go, mém. 3585 Mo
+0 tests/test_lecture_office_v2j.py 7 passed in 0.23s | C: 31 Go, mém. 3585 Mo
+1 tests/test_lot_insertion.py 1 failed, 9 passed in 69.59s (0:01:09) | C: 31 Go, mém. 3584 Mo
+   FAILED tests/test_lot_insertion.py::test_d1_masters_sans_ligne_portent_leur_cause_mesuree
+0 tests/test_merge.py 34 passed in 0.50s | C: 29 Go, mém. 3473 Mo
+0 tests/test_merge_extended_v2.py 10 passed in 0.35s | C: 29 Go, mém. 3498 Mo
+0 tests/test_metadata_filter.py 86 passed in 0.08s | C: 29 Go, mém. 3494 Mo
+0 tests/test_metadata_filter_step6.py 23 passed in 0.05s | C: 29 Go, mém. 3494 Mo
+1 tests/test_metiers.py 3 failed, 41 passed, 23 errors in 77.57s (0:01:17) | C: 29 Go, mém. 3491 Mo
+   FAILED tests/test_metiers.py::test_seul_ce_qui_est_relu_est_lisible - Asserti...
+   FAILED tests/test_metiers.py::test_alias_non_relu_cache_les_metiers_miashs - ...
+   FAILED tests/test_metiers.py::test_enseignant_chercheur_seulement_si_l5_est_relue
+   ERROR tests/test_metiers.py::test_master_actuariat_donne_actuaire - ValueErro...
+   ERROR tests/test_metiers.py::test_alias_relu_rend_data_scientist - ValueError...
+   ERROR tests/test_metiers.py::test_metier_retire_n_est_pas_rendu - ValueError:...
+   ERROR tests/test_metiers.py::test_licence_maths_passe_par_les_masters_et_le_concours
+   ERROR tests/test_metiers.py::test_prof_de_maths_par_les_etapes - ValueError: ...
+   ERROR tests/test_metiers.py::test_actuaire_vers_master_et_licences_compatibles
+   ERROR tests/test_metiers.py::test_mention_avec_for_sans_metier_le_dit - Value...
+   ERROR tests/test_metiers.py::test_fiche_hors_fil_refus_explicite - ValueError...
+   ERROR tests/test_metiers.py::test_metier_hors_fil_refus_explicite - ValueErro...
+   ERROR tests/test_metiers.py::test_aucun_montant_pour_un_metier - ValueError: ...
+   ERROR tests/test_metiers.py::test_deux_entrees_refusees - ValueError: types r...
+   ERROR tests/test_metiers.py::test_data_scientist_trouve_et_chercheur_liste_ses_fiches
+   ERROR tests/test_metiers.py::test_nom_non_exact_propose_la_fiche_sans_la_choisir
+   ERROR tests/test_metiers.py::test_doctorat_part_de_masters_pas_de_licences - ...
+   ERROR tests/test_metiers.py::test_meta_porte_attribution_et_sens - ValueError...
+   ERROR tests/test_metiers.py::test_pipeline_fausse_absence_reecrite_puis_retiree
+   ERROR tests/test_metiers.py::test_pipeline_attribution_reecrite_puis_ajoutee_par_l_outil
+   ERROR tests/test_metiers.py::test_pipeline_attribution_presente_sans_reecriture
+   ERROR tests/test_metiers.py::test_pipeline_suffisante_retiree_et_sens_ajoute_jamais_les_deux
+   ERROR tests/test_metiers.py::test_pipeline_sens_ajoute_quand_seule_la_phrase_de_sens_manque
+   ERROR tests/test_metiers.py::test_sources_des_liens_rendus - ValueError: type...
+   ERROR tests/test_metiers.py::test_temoins_rejeu_q4_attribution_fautive - Valu...
+   ERROR tests/test_metiers.py::test_pipeline_q4_attribution_fautive_reecrite_puis_retiree
+0 tests/test_metiers_fiches.py 4 passed, 1 skipped in 0.74s | C: 24 Go, mém. 3619 Mo
+1 tests/test_metiers_v05.py 1 passed, 70 errors in 10.15s | C: 24 Go, mém. 3645 Mo
+   ERROR tests/test_metiers_v05.py::test_g1_licences_compatibles_se_relisent_une_a_une
+   ERROR tests/test_metiers_v05.py::test_g1_l_etat_garde_les_diplomes_rendus_par_metier_et_leur_source
+   ERROR tests/test_metiers_v05.py::test_g1_levier_sortie_melangee - ValueError:...
+   ERROR tests/test_metiers_v05.py::test_g2_reponse_fidele_aux_masters_de_metiers_reste_intacte
+   ERROR tests/test_metiers_v05.py::test_g2_un_master_rendu_par_aucun_outil_reste_releve
+   ERROR tests/test_metiers_v05.py::test_g2_levier_c4_ignore_metiers - ValueErro...
+   ERROR tests/test_metiers_v05.py::test_m1_physique_chimie_sans_la_voie_des_maths
+   ERROR tests/test_metiers_v05.py::test_m1_prof_de_maths_garde_sa_voie_et_dit_qu_elle_seule_est_reliee
+   ERROR tests/test_metiers_v05.py::test_m1_levier_voie_toutes_disciplines - Val...
+   ERROR tests/test_metiers_v05.py::test_m2_mise_en_garde_apres_l_etape_capes - ...
+   ERROR tests/test_metiers_v05.py::test_m2_levier_sans_mise_en_garde - ValueErr...
+   ERROR tests/test_metiers_v05.py::test_m3_liste_limitee_dite - ValueError: typ...
+   ERROR tests/test_metiers_v05.py::test_m4_voie_onisep_rendue_et_phrase_generale_retiree
+   ERROR tests/test_metiers_v05.py::test_m4_levier_source_generale - ValueError:...
+   ERROR tests/test_metiers_v05.py::test_m7_public_de_la_transition_et_niveau_de_l_eleve
+   ERROR tests/test_metiers_v05.py::test_m7_levier_temps_eleve_ignore_cote_outil
+   ERROR tests/test_metiers_v05.py::test_mineur_sigle_et_apostrophe_acceptes - V...
+   ERROR tests/test_metiers_v05.py::test_mineur_source_onisep_seulement_si_un_lien_onisep_est_rendu
+   ERROR tests/test_metiers_v05.py::test_g3_cas1_reponse_de_prod_data_scientist_rougit
+   ERROR tests/test_metiers_v05.py::test_g3_cas2_diplome_jamais_rendu - ValueErr...
+   ERROR tests/test_metiers_v05.py::test_g3_cas3_metier_rattache_a_une_autre_licence
+   ERROR tests/test_metiers_v05.py::test_g3_cas4_niveau_faux - ValueError: types...
+   ERROR tests/test_metiers_v05.py::test_g3_temoins_negatifs_reponses_justes - V...
+   ERROR tests/test_metiers_v05.py::test_g3_levier_couple_laisse_passer - ValueE...
+   ERROR tests/test_metiers_v05.py::test_g4_ministere_seulement_dans_une_phrase_sur_la_compatibilite
+   ERROR tests/test_metiers_v05.py::test_g4_onisep_dans_une_negation_ne_compte_pas
+   ERROR tests/test_metiers_v05.py::test_g4_doctorat_attribue_a_l_onisep_selon_ce_qui_a_ete_rendu
+   ERROR tests/test_metiers_v05.py::test_g4_levier_attribution_partout - ValueEr...
+   ERROR tests/test_metiers_v05.py::test_m1_c5_voie_des_maths_donnee_a_la_physique_chimie
+   ERROR tests/test_metiers_v05.py::test_m3_c5_liste_presentee_comme_complete - ...
+   ERROR tests/test_metiers_v05.py::test_m5_pluriels_vus - ValueError: types rel...
+   ERROR tests/test_metiers_v05.py::test_m5_formes_courantes_exclues_de_c5_seulement
+   ERROR tests/test_metiers_v05.py::test_m6_debouches_et_mene_a - ValueError: ty...
+   ERROR tests/test_metiers_v05.py::test_m6_temoins_negatifs - ValueError: types...
+   ERROR tests/test_metiers_v05.py::test_m7_temoins_positifs - ValueError: types...
+   ERROR tests/test_metiers_v05.py::test_m7_temoins_negatifs - ValueError: types...
+   ERROR tests/test_metiers_v05.py::test_garantie_couvre_les_releves_neufs - Val...
+   ERROR tests/test_metiers_v05.py::test_mineur_c4_voit_un_master_apres_le_mot_parcours
+   ERROR tests/test_metiers_v05.py::test_mineur_etape_d_un_nom_a_preciser - Valu...
+   ERROR tests/test_metiers_v05.py::test_passe1_q11_tete_de_puce_vue_par_c5 - Va...
+   ERROR tests/test_metiers_v05.py::test_passe1_niveau_d_un_diplome_n_est_pas_celui_du_metier
+   ERROR tests/test_metiers_v05.py::test_passe1_intro_de_liste_au_dessus_d_une_ligne_vide_et_de_sous_titres
+   ERROR tests/test_metiers_v05.py::test_passe1_residus_apres_retrait - ValueErr...
+   ERROR tests/test_metiers_v05.py::test_passe1_mene_a_ce_metier - ValueError: t...
+   ERROR tests/test_metiers_v05.py::test_passe1_fausse_absence_de_remuneration
+   ERROR tests/test_metiers_v05.py::test_omissions_completees_par_le_code_sans_reecriture
+   ERROR tests/test_metiers_v05.py::test_r2_table_substitue_les_phrases_reelles[T1-Q1.1]
+   ERROR tests/test_metiers_v05.py::test_r2_table_substitue_les_phrases_reelles[T1-d:L1-maths-metiers.1]
+   ERROR tests/test_metiers_v05.py::test_r2_table_substitue_les_phrases_reelles[T1-v2h_passe2.json:Q1.1]
+   ERROR tests/test_metiers_v05.py::test_r2_table_substitue_les_phrases_reelles[T1-v2h_passe1.json:Q8.1]
+   ERROR tests/test_metiers_v05.py::test_r2_table_substitue_les_phrases_reelles[T1-424]
+   ERROR tests/test_metiers_v05.py::test_r2_table_substitue_les_phrases_reelles[T1-707]
+   ERROR tests/test_metiers_v05.py::test_r2_table_substitue_les_phrases_reelles[T1-v2h_passe1.json:Q1.1]
+   ERROR tests/test_metiers_v05.py::test_r2_table_substitue_les_phrases_reelles[T1-g_passeref.json:Q1.1]
+   ERROR tests/test_metiers_v05.py::test_r2_table_substitue_les_phrases_reelles[T1-g_passeref.json:Q8.1]
+   ERROR tests/test_metiers_v05.py::test_r2_table_substitue_les_phrases_reelles[T2-Q3.1]
+   ERROR tests/test_metiers_v05.py::test_r2_table_substitue_les_phrases_reelles[T2-v2h_passe3.json:Q3.1_0]
+   ERROR tests/test_metiers_v05.py::test_r2_table_substitue_les_phrases_reelles[T2-v2h_passe3.json:Q3.1_1]
+   ERROR tests/test_metiers_v05.py::test_r2_negations_et_hors_table_intacts[Je ne peux pas te dire ce que 0]
+   ERROR tests/test_metiers_v05.py::test_r2_negations_et_hors_table_intacts[Je ne peux pas te dire ce que 1]
+   ERROR tests/test_metiers_v05.py::test_r2_negations_et_hors_table_intacts[Ce n'est pas une formation suf]
+   ERROR tests/test_metiers_v05.py::test_r2_negations_et_hors_table_intacts[Le d\xe9bouch\xe9 principal est donc]
+   ERROR tests/test_metiers_v05.py::test_r2_negations_et_hors_table_intacts[La MPSI n'est pas un dipl\xf4me q]
+   ERROR tests/test_metiers_v05.py::test_r2_negations_et_hors_table_intacts[Les vrais d\xe9bouch\xe9s arrivent s]
+   ERROR tests/test_metiers_v05.py::test_r2_negations_et_hors_table_intacts[- **[Licence - Math\xe9matiques -]
+   ERROR tests/test_metiers_v05.py::test_r2_conditions_de_la_table - ValueError:...
+   ERROR tests/test_metiers_v05.py::test_r2_pipeline_sans_reecriture_et_trace - ...
+   ERROR tests/test_metiers_v05.py::test_r2_metiers_accessibles_jamais_sans_source
+   ERROR tests/test_metiers_v05.py::test_ligne_de_liste_sans_metier_n_emprunte_pas_la_precedente
+   ERROR tests/test_metiers_v05.py::test_phrase_suivante_de_la_meme_ligne_emprunte_toujours
+1 tests/test_metiers_v06.py 29 errors in 5.40s | C: 31 Go, mém. 3641 Mo
+   ERROR tests/test_metiers_v06.py::test_f2_nom_ecrit_par_l_outil_est_adosse - V...
+   ERROR tests/test_metiers_v06.py::test_f2_metier_jamais_ecrit_reste_releve - V...
+   ERROR tests/test_metiers_v06.py::test_f2_levier_rendu_etroit - ValueError: ty...
+   ERROR tests/test_metiers_v06.py::test_f6_temoins_positifs[Ce n'est pas un relev\xe9 de ce que font les dipl\xf4m\xe9s : c'est la liste des m\xe9tiers pour lesquels ce dipl\xf4me suffit.]
+   ERROR tests/test_metiers_v06.py::test_f6_temoins_positifs[Les dipl\xf4m\xe9s du master Actuariat deviennent actuaires.]
+   ERROR tests/test_metiers_v06.py::test_f6_temoins_positifs[Un master Science des donn\xe9es est une formation suffisante pour devenir data scientist.]
+   ERROR tests/test_metiers_v06.py::test_f6_temoins_positifs[85 % des dipl\xf4m\xe9s deviennent statisticiens.]
+   ERROR tests/test_metiers_v06.py::test_f6_temoins_negatifs[Le doctorat en math\xe9matiques m\xe8ne notamment au m\xe9tier d'enseignant-chercheur.]
+   ERROR tests/test_metiers_v06.py::test_f6_temoins_negatifs[Formation minimale ne veut pas dire formation suffisante.]
+   ERROR tests/test_metiers_v06.py::test_f6_temoins_negatifs[La pr\xe9pa MPSI ne d\xe9bouche pas directement sur un m\xe9tier d'actuaire.]
+   ERROR tests/test_metiers_v06.py::test_f6_temoins_negatifs[Le CAP d\xe9bouche sur un poste d'actuaire.]
+   ERROR tests/test_metiers_v06.py::test_f6_temoins_negatifs[Les d\xe9bouch\xe9s du master Actuariat sont nombreux selon l'Onisep : actuaire.]
+   ERROR tests/test_metiers_v06.py::test_f6_levier - ValueError: types reliés sa...
+   ERROR tests/test_metiers_v06.py::test_mention_inconnue_meef - ValueError: typ...
+   ERROR tests/test_metiers_v06.py::test_mention_connue_muette - ValueError: typ...
+   ERROR tests/test_metiers_v06.py::test_f4_niveau_du_metier_voisin_muet - Value...
+   ERROR tests/test_metiers_v06.py::test_f4_niveau_faux_releve - ValueError: typ...
+   ERROR tests/test_metiers_v06.py::test_f4_levier - ValueError: types reliés sa...
+   ERROR tests/test_metiers_v06.py::test_mention_inconnue_apres_sous_titre - Val...
+   ERROR tests/test_metiers_v06.py::test_mention_inconnue_muette_sur_diplome_metier_niveau[- **Master MIASHS** (maths et info appliqu\xe9es) : d\xe9mographe]
+   ERROR tests/test_metiers_v06.py::test_mention_inconnue_muette_sur_diplome_metier_niveau[- **ing\xe9nieur/e financier/\xe8re** (bac + 5)]
+   ERROR tests/test_metiers_v06.py::test_mention_inconnue_muette_sur_diplome_metier_niveau[- **Master** : 2 ans apr\xe8s la licence.]
+   ERROR tests/test_metiers_v06.py::test_mention_inconnue_muette_sur_diplome_metier_niveau[- **Licence de math\xe9matiques** : 3 ans.]
+   ERROR tests/test_metiers_v06.py::test_f7_physique_chimie_par_le_capes_maths
+   ERROR tests/test_metiers_v06.py::test_f7_temoins_negatifs[Une autre voie : le concours externe du CAPES section math\xe9matiques (accessible avec une licence), puis le master M2E mention Professeur du second degr\xe9, pour devenir professeur/e de maths ou de physique-chimie (voie reli\xe9e : celle des math\xe9matiques seulement).]
+   ERROR tests/test_metiers_v06.py::test_f7_temoins_negatifs[Une autre voie : le concours externe du CAPES section math\xe9matiques (accessible avec une licence), puis le master M2E mention Professeur du second degr\xe9, pour devenir professeur/e de maths ou de physique-chimie. Seule la voie des math\xe9matiques est reli\xe9e dans ma base, pas celle de la physique-chimie.]
+   ERROR tests/test_metiers_v06.py::test_f7_temoins_negatifs[Pour devenir professeur de maths, le concours externe du CAPES section math\xe9matiques puis le master M2E.]
+   ERROR tests/test_metiers_v06.py::test_f7_levier - ValueError: types reliés sa...
+   ERROR tests/test_metiers_v06.py::test_f7_niveau_de_la_fiche_muet - ValueError...
+1 tests/test_metiers_v06_correctif.py 25 errors in 5.10s | C: 31 Go, mém. 3644 Mo
+   ERROR tests/test_metiers_v06_correctif.py::test_c4_master_de_la_voie_d_acces_adosse[appels0-- **Voie d'acc\xe8s** : les grandes \xe9coles sp\xe9cialis\xe9es (ENSAE, ENSAI, ISUP) sont pr\xe9sent\xe9es comme la \xab voie royale \xbb, mais des licences (maths, MIASHS), des BUT science des donn\xe9es ou des masters (\xe9conom\xe9trie, statistiques, maths appliqu\xe9es) m\xe8nent aussi au m\xe9tier [[f-e16bc023]].]
+   ERROR tests/test_metiers_v06_correctif.py::test_c4_master_de_la_voie_d_acces_adosse[appels1-Attention : cette liste est limit\xe9e \xe0 ma base, la fiche Onisep en cite d'autres, comme un master mention finance.]
+   ERROR tests/test_metiers_v06_correctif.py::test_c4_master_hors_voie_reste_releve
+   ERROR tests/test_metiers_v06_correctif.py::test_c4_mention_hors_enumeration_de_masters_non_adossee
+   ERROR tests/test_metiers_v06_correctif.py::test_c4_levier_ignore_voies - Valu...
+   ERROR tests/test_metiers_v06_correctif.py::test_c4_tete_de_categorie_n_est_pas_une_suite
+   ERROR tests/test_metiers_v06_correctif.py::test_c4_tete_mention_reste_une_suite[Informatique \u2014 Cryptologie et s\xe9curit\xe9 informatique-INFORMATIQUE]
+   ERROR tests/test_metiers_v06_correctif.py::test_c4_tete_mention_reste_une_suite[Math\xe9matiques et informatique-MATHEMATIQUES]
+   ERROR tests/test_metiers_v06_correctif.py::test_c4_tete_mention_reste_une_suite[Finance-FINANCE]
+   ERROR tests/test_metiers_v06_correctif.py::test_c4_levier_sans_garde_categorie
+   ERROR tests/test_metiers_v06_correctif.py::test_f3_enumeration_ne_s_allonge_que_d_un_element_retenu
+   ERROR tests/test_metiers_v06_correctif.py::test_f3_enumeration_vraie_reste_lue
+   ERROR tests/test_metiers_v06_correctif.py::test_f3b_ne_lit_pas_une_phrase_qui_cite
+   ERROR tests/test_metiers_v06_correctif.py::test_formation_vers_metier_dit_que_la_fiche_en_cite_d_autres
+   ERROR tests/test_metiers_v06_correctif.py::test_metier_dont_la_base_relie_toute_la_fiche_sans_limite
+   ERROR tests/test_metiers_v06_correctif.py::test_metier_avec_compte_dit_le_nombre
+   ERROR tests/test_metiers_v06_correctif.py::test_metier_absent_du_fichier_formulation_prudente
+   ERROR tests/test_metiers_v06_correctif.py::test_levier_liste_complete_retire_les_limites
+   ERROR tests/test_metiers_v06_correctif.py::test_limite_une_seule_fois_sur_deux_paragraphes
+   ERROR tests/test_metiers_v06_correctif.py::test_f7_limite_au_format_v6_non_relevee[Parmi les voies reli\xe9es dans ma base, il y a le concours externe du CAPES section math\xe9matiques, puis le master M2E mention Professeur du second degr\xe9, pour devenir professeur/e de maths ou de physique-chimie.]
+   ERROR tests/test_metiers_v06_correctif.py::test_f7_limite_au_format_v6_non_relevee[Une voie : le concours externe du CAPES section math\xe9matiques, puis le master M2E mention Professeur du second degr\xe9, pour devenir professeur/e de maths ou de physique-chimie (liste limit\xe9e \xe0 ma base).]
+   ERROR tests/test_metiers_v06_correctif.py::test_f7_limite_au_format_v6_non_relevee[Une voie : le concours externe du CAPES section math\xe9matiques, puis le master M2E mention Professeur du second degr\xe9, pour devenir professeur/e de maths ou de physique-chimie. Seule la voie des math\xe9matiques est reli\xe9e dans ma base.]
+   ERROR tests/test_metiers_v06_correctif.py::test_f7_voie_unique_presentee_comme_la_seule_relevee[La seule voie : le concours externe du CAPES section math\xe9matiques, puis le master M2E mention Professeur du second degr\xe9, pour devenir professeur/e de maths ou de physique-chimie.]
+   ERROR tests/test_metiers_v06_correctif.py::test_f7_voie_unique_presentee_comme_la_seule_relevee[Il n'y a qu'un chemin, uniquement celui-ci : le concours externe du CAPES section math\xe9matiques, puis le master M2E mention Professeur du second degr\xe9, pour devenir professeur/e de maths ou de physique-chimie.]
+   ERROR tests/test_metiers_v06_correctif.py::test_rendu_ajoute_la_voie_apres_une_totalisation
+1 tests/test_metiers_v06_prototype.py 3 failed, 2 passed, 13 errors in 7.66s | C: 31 Go, mém. 3655 Mo
+   FAILED tests/test_metiers_v06_prototype.py::test_identifiants_distincts_et_stables
+   FAILED tests/test_metiers_v06_prototype.py::test_collision_refuse_le_demarrage
+   FAILED tests/test_metiers_v06_prototype.py::test_pages_derivees_de_la_source
+   ERROR tests/test_metiers_v06_prototype.py::test_chaque_identifiant_du_texte_est_un_enregistrement
+   ERROR tests/test_metiers_v06_prototype.py::test_rendu_leger_sans_parenthese_et_limite_une_fois
+   ERROR tests/test_metiers_v06_prototype.py::test_rendu_leger_limite_deja_dite_pas_repetee
+   ERROR tests/test_metiers_v06_prototype.py::test_rendu_leger_voie_reliee_seulement_si_physique_chimie_en_jeu
+   ERROR tests/test_metiers_v06_prototype.py::test_montants_du_m2e_adosses - Val...
+   ERROR tests/test_metiers_v06_prototype.py::test_pipeline_v2i_cite_rend_et_retire_l_invente
+   ERROR tests/test_metiers_v06_prototype.py::test_pipeline_v2i_source_onisep_ajoutee_sans_citation
+   ERROR tests/test_metiers_v06_prototype.py::test_crise_sans_source_onisep - Va...
+   ERROR tests/test_metiers_v06_prototype.py::test_v2h_garde_son_catalogue - Val...
+   ERROR tests/test_metiers_v06_prototype.py::test_f3_diplome_cite_sous_le_mauvais_identifiant
+   ERROR tests/test_metiers_v06_prototype.py::test_f3_diplome_ecrit_dans_le_texte_cite
+   ERROR tests/test_metiers_v06_prototype.py::test_front_sans_entree_orpheline_pour_un_montant_metier
+   ERROR tests/test_metiers_v06_prototype.py::test_f3_cite_en_trace_seule - Valu...
+0 tests/test_metrics_det.py 21 passed in 0.06s | C: 31 Go, mém. 3625 Mo
+0 tests/test_mmr.py 10 passed in 0.19s | C: 31 Go, mém. 3616 Mo
+0 tests/test_models_pins.py 8 passed in 0.38s | C: 31 Go, mém. 3623 Mo
+0 tests/test_monmaster.py 20 passed in 0.16s | C: 31 Go, mém. 3626 Mo
+0 tests/test_monmaster_dedup.py 9 passed in 0.11s | C: 31 Go, mém. 3615 Mo
+0 tests/test_multi_corpus.py 26 passed in 0.07s | C: 31 Go, mém. 3645 Mo
+0 tests/test_narrative_detect.py 14 passed in 0.05s | C: 31 Go, mém. 3643 Mo
+0 tests/test_narrative_format.py 20 passed in 0.22s | C: 31 Go, mém. 3642 Mo
+0 tests/test_narrative_generation_1d.py 22 passed, 3 warnings in 0.45s | C: 31 Go, mém. 3643 Mo
+0 tests/test_narrative_pipeline_wiring.py 15 passed, 3 warnings in 0.38s | C: 31 Go, mém. 3620 Mo
+0 tests/test_narrative_query.py 31 passed, 3 warnings in 0.35s | C: 31 Go, mém. 3651 Mo
+0 tests/test_narrative_route.py 18 passed in 0.21s | C: 31 Go, mém. 3652 Mo
+0 tests/test_narrative_structured.py 20 passed in 0.22s | C: 31 Go, mém. 3653 Mo
+0 tests/test_niveau.py 8 passed in 0.04s | C: 31 Go, mém. 3653 Mo
+0 tests/test_normalize.py 3 passed in 0.03s | C: 31 Go, mém. 3652 Mo
+0 tests/test_normalize_frontmatter.py 97 passed in 2.48s | C: 31 Go, mém. 3653 Mo
+5 tests/test_observability_usage_combine.py 1 skipped in 0.20s | C: 31 Go, mém. 3645 Mo
+0 tests/test_onisep.py 2 passed in 0.10s | C: 31 Go, mém. 3644 Mo
+0 tests/test_onisep_metiers.py 17 passed in 0.13s | C: 31 Go, mém. 3645 Mo
+0 tests/test_pages_publiques.py 6 passed in 3.52s | C: 31 Go, mém. 3645 Mo
+0 tests/test_parcours_bacheliers.py 22 passed in 0.05s | C: 31 Go, mém. 3644 Mo
+0 tests/test_parcoursup.py 24 passed in 0.38s | C: 31 Go, mém. 3644 Mo
+1 tests/test_pass_las.py 4 passed, 2 skipped, 59 errors in 8.02s | C: 31 Go, mém. 3645 Mo
+   ERROR tests/test_pass_las.py::test_k_outil_1_metiers_rend_la_chaine_de_suites_sans_profession[a0]
+   ERROR tests/test_pass_las.py::test_k_outil_1_metiers_rend_la_chaine_de_suites_sans_profession[a1]
+   ERROR tests/test_pass_las.py::test_k_outil_1_metiers_rend_la_chaine_de_suites_sans_profession[a2]
+   ERROR tests/test_pass_las.py::test_k_outil_1_metiers_rend_la_chaine_de_suites_sans_profession[a3]
+   ERROR tests/test_pass_las.py::test_k_outil_1_metiers_rend_la_chaine_de_suites_sans_profession[a4]
+   ERROR tests/test_pass_las.py::test_k_outil_1_metiers_rend_la_chaine_de_suites_sans_profession[a5]
+   ERROR tests/test_pass_las.py::test_k_outil_1_metiers_rend_la_chaine_de_suites_sans_profession[a6]
+   ERROR tests/test_pass_las.py::test_k_outil_1_levier_sante_metiers_rougit - Va...
+   ERROR tests/test_pass_las.py::test_k_outil_2_filieres_egales_au_compte_independant
+   ERROR tests/test_pass_las.py::test_k_outil_2_sans_bloc_dit_non_indique - Valu...
+   ERROR tests/test_pass_las.py::test_k_outil_2_levier_filiere_en_trop_rougit - ...
+   ERROR tests/test_pass_las.py::test_k_outil_3_pour_qui_present[suites-a0] - Va...
+   ERROR tests/test_pass_las.py::test_k_outil_3_pour_qui_present[suites-a1] - Va...
+   ERROR tests/test_pass_las.py::test_k_outil_3_pour_qui_present[metiers-a2] - V...
+   ERROR tests/test_pass_las.py::test_k_outil_3_pour_qui_present[lire_fiche-a3]
+   ERROR tests/test_pass_las.py::test_k_outil_3_pour_qui_present[metiers-a4] - V...
+   ERROR tests/test_pass_las.py::test_k_outil_3_levier_sans_pour_qui_rougit - Va...
+   ERROR tests/test_pass_las.py::test_k_outil_4_regles_presentes - ValueError: t...
+   ERROR tests/test_pass_las.py::test_k_outil_4_levier_sans_regles_rougit - Valu...
+   ERROR tests/test_pass_las.py::test_k_outil_5_taux_nationaux_portee_et_deux_ans
+   ERROR tests/test_pass_las.py::test_k_outil_5_levier_deux_ans_redoublement_rougit
+   ERROR tests/test_pass_las.py::test_k_outil_5_levier_national_altere_rougit - ...
+   ERROR tests/test_pass_las.py::test_k_outil_5_annexe_6_seulement_sur_demande
+   ERROR tests/test_pass_las.py::test_k_outil_5_las_par_majeure_avec_ne_dit_pas
+   ERROR tests/test_pass_las.py::test_k_outil_7_note_strasbourg_sur_ses_fiches_seulement
+   ERROR tests/test_pass_las.py::test_k_outil_8_metier_vers_voie[m\xe9decin-docteur en m\xe9decine]
+   ERROR tests/test_pass_las.py::test_k_outil_8_metier_vers_voie[sage-femme-docteur en ma\xefeutique]
+   ERROR tests/test_pass_las.py::test_k_outil_8_metier_vers_voie[kin\xe9-masseur-kin\xe9sith\xe9rapeute]
+   ERROR tests/test_pass_las.py::test_k_outil_8_metier_vers_voie[dentiste-chirurgie dentaire]
+   ERROR tests/test_pass_las.py::test_k_outil_8_metier_vers_voie[pharmacien-docteur en pharmacie]
+   ERROR tests/test_pass_las.py::test_places_de_la_fiche_avec_l_entree_en_2e_annee
+   ERROR tests/test_pass_las.py::test_a3_las_par_intitule_trouve_les_513 - Value...
+   ERROR tests/test_pass_las.py::test_a3_pass_option_dans_la_specialite - ValueE...
+   ERROR tests/test_pass_las.py::test_a4_las_maths_par_domaine - ValueError: typ...
+   ERROR tests/test_pass_las.py::test_a5_trouver_formation_noms_d_avant_et_medecine[PACES-Grenoble]
+   ERROR tests/test_pass_las.py::test_a5_trouver_formation_noms_d_avant_et_medecine[m\xe9decine-Grenoble]
+   ERROR tests/test_pass_las.py::test_a5_trouver_formation_noms_d_avant_et_medecine[premi\xe8re ann\xe9e de m\xe9decine-None]
+   ERROR tests/test_pass_las.py::test_a5_las_droit_ne_rend_que_des_las - ValueEr...
+   ERROR tests/test_pass_las.py::test_a5_levier_acces_ignore_rougit - ValueError...
+   ERROR tests/test_pass_las.py::test_pass_absent_mais_las_sur_place - ValueErro...
+   ERROR tests/test_pass_las.py::test_lire_fiche_sans_marqueur_orphelin - ValueE...
+   ERROR tests/test_pass_las.py::test_identifiants_sante_sans_collision - ValueE...
+   ERROR tests/test_pass_las.py::test_d1_chaque_chiffre_affiche_par_la_chaine_est_declare
+   ERROR tests/test_pass_las.py::test_d1_les_phrases_retirees_a_l_eclaireur_passent
+   ERROR tests/test_pass_las.py::test_d1_aucune_annee_declaree - ValueError: typ...
+   ERROR tests/test_pass_las.py::test_d1_levier_valeurs_partielles_rougit - Valu...
+   ERROR tests/test_pass_las.py::test_s6_places_disent_l_autre_voie_et_les_passerelles
+   ERROR tests/test_pass_las.py::test_s6_levier_voie_seule_rougit - ValueError: ...
+   ERROR tests/test_pass_las.py::test_d2_kine_les_deux_moities_ensemble - ValueE...
+   ERROR tests/test_pass_las.py::test_d2_levier_une_moitie_manque_rougit[sante_kine_sans_exception-les 10 cr\xe9dits sant\xe9 ne sont pas exig\xe9s pour candidater en kin\xe9sith\xe9rapie]
+   ERROR tests/test_pass_las.py::test_d2_levier_une_moitie_manque_rougit[sante_kine_sans_condition-chaque universit\xe9 indique ces parcours sur Parcoursup et sur son site]
+   ERROR tests/test_pass_las.py::test_d3_chercher_connaissance_sert_les_regles_citables
+   ERROR tests/test_pass_las.py::test_d3_ligne_kine_seulement_si_la_question_nomme_la_kine
+   ERROR tests/test_pass_las.py::test_d3_levier_kine_jointe_partout_rougit - Val...
+   ERROR tests/test_pass_las.py::test_d3_hors_sante_rien_n_est_joint - ValueErro...
+   ERROR tests/test_pass_las.py::test_d3_levier_regles_absentes_rougit - ValueEr...
+   ERROR tests/test_pass_las.py::test_fhsan02_definition_citee_quand_le_taux_est_sous_100
+   ERROR tests/test_pass_las.py::test_fhsan02_definition_une_fois_par_appel - Va...
+   ERROR tests/test_pass_las.py::test_fhsan02_levier_sans_definition_rougit - Va...
+0 tests/test_pass_las_base.py 10 passed in 0.23s | C: 31 Go, mém. 3614 Mo
+0 tests/test_pass_las_lanceur.py 3 passed in 0.07s | C: 31 Go, mém. 3620 Mo
+0 tests/test_pipeline.py 5 passed, 3 warnings in 0.36s | C: 31 Go, mém. 3619 Mo
+0 tests/test_pipeline_annex_quota.py 7 passed, 3 warnings in 0.36s | C: 31 Go, mém. 3610 Mo
+0 tests/test_pipeline_buffer_history.py 11 passed, 3 warnings in 0.43s | C: 31 Go, mém. 3607 Mo
+0 tests/test_pipeline_concurrency.py 4 passed, 3 warnings in 1.44s | C: 31 Go, mém. 3600 Mo
+0 tests/test_pipeline_golden_qa.py 20 passed, 3 warnings in 0.39s | C: 31 Go, mém. 3610 Mo
+0 tests/test_pipeline_metadata_filter.py 13 passed, 3 warnings in 0.35s | C: 31 Go, mém. 3613 Mo
+0 tests/test_pipeline_metadata_filter_e2e.py 11 passed in 3.71s | C: 31 Go, mém. 3614 Mo
+0 tests/test_pipeline_select_integration.py 5 passed, 3 warnings in 0.38s | C: 31 Go, mém. 3615 Mo
+0 tests/test_pipeline_with_router.py 6 passed, 3 warnings in 0.37s | C: 31 Go, mém. 3620 Mo
+0 tests/test_post_process_sprint8.py 33 passed in 0.05s | C: 31 Go, mém. 3618 Mo
+1 tests/test_prepas.py 7 passed, 35 errors in 5.67s | C: 31 Go, mém. 3603 Mo
+   ERROR tests/test_prepas.py::test_k_outil_1_metiers_sur_une_prepa_rend_la_chaine_sans_metier[a0]
+   ERROR tests/test_prepas.py::test_k_outil_1_metiers_sur_une_prepa_rend_la_chaine_sans_metier[a1]
+   ERROR tests/test_prepas.py::test_k_outil_1_metiers_sur_une_prepa_rend_la_chaine_sans_metier[a2]
+   ERROR tests/test_prepas.py::test_k_outil_1_metiers_sur_une_prepa_rend_la_chaine_sans_metier[a3]
+   ERROR tests/test_prepas.py::test_k_outil_1_metiers_sur_une_prepa_rend_la_chaine_sans_metier[a4]
+   ERROR tests/test_prepas.py::test_k_outil_1_metiers_sur_une_prepa_rend_la_chaine_sans_metier[a5]
+   ERROR tests/test_prepas.py::test_k_outil_1_metiers_sur_une_prepa_rend_la_chaine_sans_metier[a6]
+   ERROR tests/test_prepas.py::test_k_outil_1_metiers_sur_une_prepa_rend_la_chaine_sans_metier[a7]
+   ERROR tests/test_prepas.py::test_k_outil_1_metiers_sur_une_prepa_rend_la_chaine_sans_metier[a8]
+   ERROR tests/test_prepas.py::test_k_outil_1_cupge_rend_sa_phrase_et_aucun_metier[a0]
+   ERROR tests/test_prepas.py::test_k_outil_1_cupge_rend_sa_phrase_et_aucun_metier[a1]
+   ERROR tests/test_prepas.py::test_k_outil_1_levier_prepa_metiers_rougit - Valu...
+   ERROR tests/test_prepas.py::test_k_outil_1_metier_nomme_reste_un_metier - Val...
+   ERROR tests/test_prepas.py::test_k_outil_1_licence_et_master_ne_sont_pas_des_prepas
+   ERROR tests/test_prepas.py::test_k_outil_2_sur_place_mesr - ValueError: types...
+   ERROR tests/test_prepas.py::test_k_outil_2_concours_rend_les_ecoles_d_une_banque
+   ERROR tests/test_prepas.py::test_k_outil_2_concours_hors_prepa_refuse - Value...
+   ERROR tests/test_prepas.py::test_k_outil_2_licence_garde_ses_suites - ValueEr...
+   ERROR tests/test_prepas.py::test_k_outil_3_aucune_promesse_dans_les_sorties
+   ERROR tests/test_prepas.py::test_k_outil_3_dispersion_avant_les_ecoles_et_trois_bornes
+   ERROR tests/test_prepas.py::test_k_outil_3_levier_sans_dispersion_rougit - Va...
+   ERROR tests/test_prepas.py::test_k_outil_3_parts_adossees_par_valeurs_structurees
+   ERROR tests/test_prepas.py::test_k_outil_4_fichier_absent_aucune_donnee_scei
+   ERROR tests/test_prepas.py::test_k_outil_4_temoin_fichier_present_scei_servi
+   ERROR tests/test_prepas.py::test_a3_nom_complet_et_classe_preparatoire_trouvent_des_prepas
+   ERROR tests/test_prepas.py::test_a3_le_sigle_seul_reste_la_recherche_d_avant
+   ERROR tests/test_prepas.py::test_a3_levier_mentions_ignorees_rougit - ValueEr...
+   ERROR tests/test_prepas.py::test_a4_prepa_info_dit_les_mp2i_en_secondaire - V...
+   ERROR tests/test_prepas.py::test_a5_la_prepa_de_lyon_1 - ValueError: types re...
+   ERROR tests/test_prepas.py::test_b31_cupge_par_intitule - ValueError: types r...
+   ERROR tests/test_prepas.py::test_b31_structurel_en_base_le_levier_du_code_est_inerte
+   ERROR tests/test_prepas.py::test_lire_fiche_prepa - ValueError: types reliés ...
+   ERROR tests/test_prepas.py::test_b36_acces_cs_dans_metiers_et_lire_fiche - Va...
+   ERROR tests/test_prepas.py::test_b36_levier_cs_sans_acces_rougit - ValueError...
+   ERROR tests/test_prepas.py::test_mesure_f9_voit_la_forme_reelle_de_q8 - Value...
+0 tests/test_prompt_inclusion.py 23 passed in 0.23s | C: 31 Go, mém. 3605 Mo
+0 tests/test_prompt_system_sprint11_p0.py 48 passed in 0.23s | C: 31 Go, mém. 3609 Mo
+0 tests/test_prompt_v6.py 3 passed in 0.04s | C: 31 Go, mém. 3610 Mo
+0 tests/test_quad_subindexes.py 11 passed, 3 warnings in 0.40s | C: 31 Go, mém. 3608 Mo
+0 tests/test_questions.py 11 passed in 0.04s | C: 31 Go, mém. 3609 Mo
+0 tests/test_rapport_d.py 3 passed in 0.06s | C: 31 Go, mém. 3611 Mo
+0 tests/test_rate_limit.py 7 passed in 6.15s | C: 31 Go, mém. 3610 Mo
+0 tests/test_relecture_couverture.py 2 passed in 0.18s | C: 31 Go, mém. 3611 Mo
+0 tests/test_relevance_metrics.py 11 passed in 0.04s | C: 31 Go, mém. 3612 Mo
+1 tests/test_rendu_propre.py 33 passed, 5 errors in 3.37s | C: 31 Go, mém. 3615 Mo
+   ERROR tests/test_rendu_propre.py::test_chaine_servie_tour_reel[2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json-M2-1-Cannes ( et).-nom_efface]
+   ERROR tests/test_rendu_propre.py::test_chaine_servie_tour_reel[2026-10-09-prepas-eclaireur/reponses_eclaireur_prepas_v2i.json-P2-1-du Parc, c'est.-nom_efface]
+   ERROR tests/test_rendu_propre.py::test_chaine_servie_tour_reel[2026-10-10-pass-las-eclaireur/reponses_rebanc_pass_las_v2i_passe1.json-S9-1-redouble pas,,.-separateurs_laisses]
+   ERROR tests/test_rendu_propre.py::test_chaine_servie_sources_et_limite[2026-10-08-b26-b30-eclaireur/reponses_rebanc_b26_v2i_passe1.json-M3-2-sources_doublees-<lambda>]
+   ERROR tests/test_rendu_propre.py::test_chaine_servie_sources_et_limite[2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json-N4-2-limite_redite-<lambda>]
+0 tests/test_repere_date_v2l.py 10 passed in 0.47s | C: 31 Go, mém. 3625 Mo
+0 tests/test_reranker.py 16 passed in 0.04s | C: 31 Go, mém. 3627 Mo
+0 tests/test_reranker_domain_aware.py 36 passed in 0.06s | C: 31 Go, mém. 3633 Mo
+0 tests/test_retriever.py 2 passed, 3 warnings in 0.30s | C: 31 Go, mém. 3633 Mo
+0 tests/test_retry_with_hint.py 18 passed, 3 warnings in 0.36s | C: 31 Go, mém. 3632 Mo
+0 tests/test_rncp.py 14 passed, 1 skipped in 0.13s | C: 31 Go, mém. 3627 Mo
+0 tests/test_rome.py 5 passed, 4 skipped in 0.30s | C: 31 Go, mém. 3613 Mo
+0 tests/test_rome_api.py 12 passed in 8.53s | C: 31 Go, mém. 3540 Mo
+0 tests/test_rome_mobilite.py 7 passed, 1 skipped in 0.03s | C: 31 Go, mém. 3625 Mo
+0 tests/test_router_fallback.py 46 passed in 0.21s | C: 31 Go, mém. 3629 Mo
+0 tests/test_router_llm.py 48 passed in 0.23s | C: 31 Go, mém. 3629 Mo
+0 tests/test_routeur_v2j.py 46 passed in 0.23s | C: 31 Go, mém. 3629 Mo
+0 tests/test_run_merge_v3.py 32 passed, 2 skipped in 0.37s | C: 31 Go, mém. 3629 Mo
+0 tests/test_runner.py 7 passed in 0.05s | C: 31 Go, mém. 3617 Mo
+0 tests/test_scope_classifier.py 51 passed in 0.06s | C: 31 Go, mém. 3619 Mo
+0 tests/test_secnumedu.py 1 passed in 0.03s | C: 31 Go, mém. 3619 Mo
+0 tests/test_sigle_expand.py 16 passed in 0.04s | C: 31 Go, mém. 3619 Mo
+0 tests/test_sprint7_queries.py 26 passed in 0.04s | C: 31 Go, mém. 3622 Mo
+0 tests/test_step11_7_chantier3_fiche_to_text.py 24 passed in 0.19s | C: 31 Go, mém. 3622 Mo
+0 tests/test_step11_7_chantier4.py 28 passed in 0.22s | C: 31 Go, mém. 3622 Mo
+0 tests/test_step11_7_urls_cliquables.py 12 passed in 0.05s | C: 31 Go, mém. 3621 Mo
+0 tests/test_structured_select.py 65 passed in 0.09s | C: 31 Go, mém. 3620 Mo
+0 tests/test_system_prompt.py 28 passed in 0.05s | C: 31 Go, mém. 3630 Mo
+0 tests/test_system_prompt_tier2.py 10 passed, 5 skipped in 0.04s | C: 31 Go, mém. 3630 Mo
+0 tests/test_system_v4_strict_r7.py 13 passed, 3 warnings in 0.34s | C: 31 Go, mém. 3633 Mo
+0 tests/test_systems.py 9 passed, 3 warnings in 0.34s | C: 31 Go, mém. 3632 Mo
+0 tests/test_systems_step12.py 8 passed, 3 warnings in 0.64s | C: 31 Go, mém. 3632 Mo
+0 tests/test_textualize_formations.py 106 passed, 5 skipped in 0.08s | C: 31 Go, mém. 3633 Mo
+0 tests/test_trends.py 15 passed in 0.04s | C: 31 Go, mém. 3633 Mo
+0 tests/test_user_level.py 48 passed in 0.05s | C: 31 Go, mém. 3633 Mo
+0 tests/test_v2.py 79 passed in 10.00s | C: 31 Go, mém. 3633 Mo
+1 tests/test_v2_etape4.py 1 failed, 23 passed in 6.65s | C: 31 Go, mém. 3637 Mo
+   FAILED tests/test_v2_etape4.py::test_ex_aequo_caches_signales_et_options_montrees
+0 tests/test_v2_etape5.py 24 passed in 4.60s | C: 31 Go, mém. 3628 Mo
+0 tests/test_v2_etape6.py 47 passed in 6.18s | C: 31 Go, mém. 3629 Mo
+1 tests/test_v2_fil.py 1 failed, 24 passed in 28.37s | C: 31 Go, mém. 3628 Mo
+   FAILED tests/test_v2_fil.py::test_domaines_filtre_le_principal_et_decompte_par_type
+0 tests/test_v2_lotC.py 22 passed in 36.70s | C: 30 Go, mém. 3621 Mo
+1 tests/test_v2r_p1.py 1 failed, 27 passed, 10 errors in 5.46s | C: 31 Go, mém. 3633 Mo
+   FAILED tests/test_v2r_p1.py::test_compte_de_la_fiche_sur_la_base_l3 - Asserti...
+   ERROR tests/test_v2r_p1.py::test_cpge_litteraire_sans_chaine_scientifique[L01]
+   ERROR tests/test_v2r_p1.py::test_cpge_litteraire_sans_chaine_scientifique[L02]
+   ERROR tests/test_v2r_p1.py::test_cpge_litteraire_sans_chaine_scientifique[L03]
+   ERROR tests/test_v2r_p1.py::test_cpge_scientifique_garde_sa_chaine - ValueErr...
+   ERROR tests/test_v2r_p1.py::test_b212_falsification - ValueError: types relié...
+   ERROR tests/test_v2r_p1.py::test_metiers_par_sigle_de_bts - ValueError: types...
+   ERROR tests/test_v2r_p1.py::test_rangements_lus_une_fois_sorties_identiques[args0]
+   ERROR tests/test_v2r_p1.py::test_rangements_lus_une_fois_sorties_identiques[args1]
+   ERROR tests/test_v2r_p1.py::test_rangements_lus_une_fois_sorties_identiques[args2]
+   ERROR tests/test_v2r_p1.py::test_rangements_lus_une_fois_sorties_identiques[args3]
+1 tests/test_v2s_p2.py 14 failed, 17 passed in 49.20s | C: 31 Go, mém. 3610 Mo
+   FAILED tests/test_v2s_p2.py::test_la_base_l4_ouvre_en_v2s_et_pas_sans - Value...
+   FAILED tests/test_v2s_p2.py::test_filtre_par_type_l4_rend_toutes_les_fiches_du_type
+   FAILED tests/test_v2s_p2.py::test_deust_pharmacie_sans_note_pass_las[None] - ...
+   FAILED tests/test_v2s_p2.py::test_deust_pharmacie_sans_note_pass_las[note_sante_sur_types]
+   FAILED tests/test_v2s_p2.py::test_e12_dauphine_londres_et_madrid_rendus_avec_commune_paris[None]
+   FAILED tests/test_v2s_p2.py::test_e12_dauphine_londres_et_madrid_rendus_avec_commune_paris[ailleurs_ignore]
+   FAILED tests/test_v2s_p2.py::test_commune_francaise_ne_signale_pas_les_autres_sites_en_france
+   FAILED tests/test_v2s_p2.py::test_v_san_20_le_cout_max_de_l_ensemble_contredit_0_a_175[None]
+   FAILED tests/test_v2s_p2.py::test_v_san_20_le_cout_max_de_l_ensemble_contredit_0_a_175[bornes_ignorees]
+   FAILED tests/test_v2s_p2.py::test_bts_marseille_la_borne_haute_lue_est_le_cfa
+   FAILED tests/test_v2s_p2.py::test_suites_d_une_fiche_efts_et_d_une_licence_de_droit[None]
+   FAILED tests/test_v2s_p2.py::test_suites_d_une_fiche_efts_et_d_une_licence_de_droit[chaines_l4_ignorees]
+   FAILED tests/test_v2s_p2.py::test_licence_maths_sortie_bornee_et_famille_complete[None]
+   FAILED tests/test_v2s_p2.py::test_licence_maths_sortie_bornee_et_famille_complete[metiers_non_regroupes]
+0 tests/test_validator/test_corpus_check.py 10 passed in 0.05s | C: 31 Go, mém. 3641 Mo
+0 tests/test_validator/test_golden_hallucinations.py 12 passed in 0.05s | C: 31 Go, mém. 3640 Mo
+0 tests/test_validator/test_layer3.py 10 passed in 0.05s | C: 31 Go, mém. 3640 Mo
+0 tests/test_validator/test_phase_projet.py 11 passed in 0.05s | C: 31 Go, mém. 3640 Mo
+0 tests/test_validator/test_policy.py 18 passed in 0.06s | C: 31 Go, mém. 3640 Mo
+0 tests/test_validator/test_presence.py 11 passed in 0.05s | C: 31 Go, mém. 3639 Mo
+0 tests/test_validator/test_rules.py 21 passed in 0.05s | C: 31 Go, mém. 3639 Mo
+0 tests/test_validator/test_rules_v2.py 26 passed in 0.06s | C: 31 Go, mém. 3646 Mo
+0 tests/test_validator/test_validator_integration.py 10 passed, 3 warnings in 0.37s | C: 31 Go, mém. 3650 Mo
+0 tests/test_verificateur_periode_v2l.py 11 passed in 0.05s | C: 31 Go, mém. 3647 Mo
+0 tests/test_verificateur_voix_a.py 20 passed in 0.06s | C: 31 Go, mém. 3649 Mo
+1 tests/test_visite_de_la_base.py 1 failed, 3 passed in 148.14s (0:02:28) | C: 31 Go, mém. 3646 Mo
+   FAILED tests/test_visite_de_la_base.py::test_lecture_seule_et_sorties - Asser...
+0 tests/test_vitesse_lot1.py 19 passed in 1.00s | C: 30 Go, mém. 3523 Mo
+# fin 2026-10-29T09:07:33+01:00

@@ -1,0 +1,64 @@
+# début 2026-10-29T09:09:24+01:00, tête 3c718cc5, 30 fichiers
+1 tests/api/test_v2_route.py 2 failed, 22 passed in 4.64s | C: 31 Go, mém. 3599 Mo
+   FAILED tests/api/test_v2_route.py::test_sha_src_v2_egal_a_celui_du_lanceur - ...
+   FAILED tests/api/test_v2_route.py::test_vraie_base_acceptee - src.api.v2.V2In...
+0 tests/test_ab_appels_v05.py 3 passed in 10.26s | C: 31 Go, mém. 3603 Mo
+0 tests/test_b72_enrichissement.py 29 passed in 8.28s | C: 31 Go, mém. 3553 Mo
+0 tests/test_banc_metiers_v05_decideur.py 4 passed in 7.88s | C: 31 Go, mém. 3564 Mo
+1 tests/test_corpus_v2.py 2 failed, 11 passed, 1 skipped in 1.57s | C: 31 Go, mém. 3551 Mo
+   FAILED tests/test_corpus_v2.py::test_le_controle_du_compte_sait_rougir - Asse...
+   FAILED tests/test_corpus_v2.py::test_une_fiche_a_deux_domaines_compte_une_fois
+1 tests/test_couverture_b16_b17.py 1 failed, 41 passed in 43.22s | C: 31 Go, mém. 3556 Mo
+   FAILED tests/test_couverture_b16_b17.py::test_b3a_la_phrase_nomme_ce_que_la_base_relie
+1 tests/test_couverture_b26_b30.py 3 failed, 12 passed in 8.81s | C: 30 Go, mém. 3491 Mo
+   FAILED tests/test_couverture_b26_b30.py::test_m1_les_82_cs_et_eux_seuls - Ass...
+   FAILED tests/test_couverture_b26_b30.py::test_m2_type_cs_filtre_les_82_fiches
+   FAILED tests/test_couverture_b26_b30.py::test_m2_lister_valeurs - AssertionEr...
+1 tests/test_couverture_correctifs_rebanc.py 1 failed, 5 passed in 16.88s | C: 31 Go, mém. 3503 Mo
+   FAILED tests/test_couverture_correctifs_rebanc.py::test_sortie_d_une_licence_dit_le_total_des_masters
+1 tests/test_couverture_lot4.py 1 failed, 30 passed in 33.39s | C: 31 Go, mém. 3546 Mo
+   FAILED tests/test_couverture_lot4.py::test_ciel_a_seul_a_un_principal_supplementaire
+1 tests/test_couverture_lots12.py 2 failed, 10 passed in 5.68s | C: 30 Go, mém. 3547 Mo
+   FAILED tests/test_couverture_lots12.py::test_double_llcer_hors_annexe_reste_en_alarme
+   FAILED tests/test_couverture_lots12.py::test_etapes_partent_des_seules_mentions_du_perimetre_maths
+1 tests/test_couverture_menage.py 6 failed, 38 passed in 25.53s | C: 30 Go, mém. 3536 Mo
+   FAILED tests/test_couverture_menage.py::test_c3_types_lus_dans_la_base - Asse...
+   FAILED tests/test_couverture_menage.py::test_c5_lister_valeurs_type_v2i - Ass...
+   FAILED tests/test_couverture_menage.py::test_c5_levier_types_figes - assert (...
+   FAILED tests/test_couverture_menage.py::test_c6_fiches_reliees_atteignables
+   FAILED tests/test_couverture_menage.py::test_c6_temoin_sans_type_calcule - As...
+   FAILED tests/test_couverture_menage.py::test_c9_rien_de_proche_dit_ce_qui_est_relie
+0 tests/test_eco_gestion_lot1.py 20 passed in 83.42s (0:01:23) | C: 31 Go, mém. 3547 Mo
+1 tests/test_fiches_non_trouvees.py 1 failed, 15 passed in 17.60s | C: 30 Go, mém. 3940 Mo
+   FAILED tests/test_fiches_non_trouvees.py::test_m2_table_reproductible_depuis_la_base
+1 tests/test_fil_maths.py 1 failed, 20 passed in 142.44s (0:02:22) | C: 31 Go, mém. 3795 Mo
+   FAILED tests/test_fil_maths.py::test_vue_cache_les_liens_rejetes_et_la_source_non_etablie
+1 tests/test_forme_pipeline.py 1 failed, 36 passed in 3.14s | C: 27 Go, mém. 3908 Mo
+   FAILED tests/test_forme_pipeline.py::test_g7_aucun_nombre_lu_dans_un_marqueur_sur_toute_la_base
+0 tests/test_jouer_v05.py 4 passed in 14.73s | C: 27 Go, mém. 3916 Mo
+1 tests/test_lot_insertion.py 1 failed, 9 passed in 72.11s (0:01:12) | C: 30 Go, mém. 3805 Mo
+   FAILED tests/test_lot_insertion.py::test_d1_masters_sans_ligne_portent_leur_cause_mesuree
+1 tests/test_metiers.py 2 failed, 65 passed in 90.13s (0:01:30) | C: 28 Go, mém. 3625 Mo
+   FAILED tests/test_metiers.py::test_seul_ce_qui_est_relu_est_lisible - Asserti...
+   FAILED tests/test_metiers.py::test_api_v2h_fabrique_metiers_et_garde_ses_empreintes
+0 tests/test_metiers_v05.py 70 passed, 1 skipped in 17.34s | C: 23 Go, mém. 3638 Mo
+0 tests/test_metiers_v06.py 29 passed in 5.85s | C: 30 Go, mém. 3638 Mo
+1 tests/test_metiers_v06_correctif.py 1 failed, 24 passed in 6.97s | C: 30 Go, mém. 3638 Mo
+   FAILED tests/test_metiers_v06_correctif.py::test_metier_avec_compte_dit_le_nombre
+1 tests/test_metiers_v06_prototype.py 3 failed, 15 passed in 14.24s | C: 30 Go, mém. 3639 Mo
+   FAILED tests/test_metiers_v06_prototype.py::test_identifiants_distincts_et_stables
+   FAILED tests/test_metiers_v06_prototype.py::test_pages_derivees_de_la_source
+   FAILED tests/test_metiers_v06_prototype.py::test_f3_diplome_ecrit_dans_le_texte_cite
+0 tests/test_pass_las.py 63 passed, 2 skipped in 6.54s | C: 30 Go, mém. 3598 Mo
+0 tests/test_prepas.py 42 passed in 4.59s | C: 30 Go, mém. 3596 Mo
+0 tests/test_rendu_propre.py 38 passed in 8.72s | C: 30 Go, mém. 3599 Mo
+1 tests/test_v2_etape4.py 1 failed, 23 passed in 6.85s | C: 30 Go, mém. 3599 Mo
+   FAILED tests/test_v2_etape4.py::test_ex_aequo_caches_signales_et_options_montrees
+1 tests/test_v2_fil.py 1 failed, 24 passed in 28.82s | C: 30 Go, mém. 3602 Mo
+   FAILED tests/test_v2_fil.py::test_domaines_filtre_le_principal_et_decompte_par_type
+1 tests/test_v2r_p1.py 1 failed, 37 passed in 13.08s | C: 30 Go, mém. 3619 Mo
+   FAILED tests/test_v2r_p1.py::test_compte_de_la_fiche_sur_la_base_l3 - Asserti...
+0 tests/test_v2s_p2.py 33 passed in 55.27s | C: 30 Go, mém. 3633 Mo
+1 tests/test_visite_de_la_base.py 1 failed, 3 passed in 105.59s (0:01:45) | C: 30 Go, mém. 3656 Mo
+   FAILED tests/test_visite_de_la_base.py::test_lecture_seule_et_sorties - Asser...
+# fin 2026-10-29T09:24:19+01:00

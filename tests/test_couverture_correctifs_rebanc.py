@@ -130,11 +130,13 @@ def test_sortie_d_une_licence_dit_le_total_des_masters(rejeu, monkeypatch):
     # Mesuré le 22/10 sur 83e045a43393 et 3bf1c42f6f27.
     # Mesuré le 27/10 sur la base L3 (d85f7f1d4d0c), train P1 (B219) : 25 masters compatibles (le même total que l'outil suites), dont 11 formation minimale de métiers reliés
     # (relectures 13645 : métiers des masters neufs).
-    attendu = mt.V06_SUITES_COMPTE.format(n=25, k=11)
+    # Train P2 (B232) : sortie regroupée par famille ROME ; B272 (29/10) y remet le total, perdu par le regroupement.
+    # Base P2 (7bcdbbe0b031, 29/10) : 25 et 11 inchangés, et `suites` rend aussi « 25 mentions de master compatibles ».
+    attendu = mt.V06_FAMILLES_TOTAL.format(n=25, k=11)
     assert attendu in r.texte and mt.V06_SUITES not in r.texte
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "liste_complete")
     r = rejeu.outils.executer("metiers", json.dumps(args), EtatConversation())
-    assert attendu not in r.texte and mt.V06_SUITES in r.texte
+    assert attendu not in r.texte and "25" not in r.texte.split("Métiers dont un master")[0]
 
 
 # ── 3. Niveau d'accès au métier, P1 Q9.1 ───────────────────────────────────────────────────────────────────────────

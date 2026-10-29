@@ -346,3 +346,33 @@ def test_compte_de_la_fiche_compte_les_fiches_sans_domaine(monkeypatch):
     monkeypatch.setattr(cn, "NON_PRECISE", "valeur_absente")
     assert cn.compte_base(con) == 2
     assert cn.ecart_compte_fiche(fiche, con) == "la fiche cite 3 formations, la base en range 2"
+
+
+# ── B270 : la voie du CRPE (B201) relie une étape-concours, sans type de formation, au métier professeur des écoles ──
+def _con_relies(lignes: list[tuple]) -> sqlite3.Connection:
+    con = sqlite3.connect(":memory:")
+    con.execute("CREATE TABLE noeud (noeud_id, type_noeud, type_formation)")
+    con.executemany("INSERT INTO noeud VALUES (?, ?, ?)", lignes)
+    con.execute("CREATE VIEW metier_lu AS SELECT noeud_id AS de FROM noeud")
+    return con
+
+
+def test_b270_une_etape_concours_reliee_n_est_pas_un_type_de_formation():
+    """Suite du 29/10 sur la base P2 : `etape:crpe_externe` (nature concours, type None, lien L10 relu en 13739) faisait
+    lever `phrase_relies` à l'ouverture de `metiers` (30 fichiers rouges). Le concours n'est pas un type de formation : il
+    est ignoré ; une FORMATION sans type reste refusée (le garde de B.3 garde sa dent)."""
+    from src.v2 import metiers as mt
+    con = _con_relies([("dn:master:X", "diplome_national", "master"), ("etape:crpe_externe", "etape", None)])
+    assert mt.phrase_relies(con) == "des masters"
+    con = _con_relies([("dn:master:X", "diplome_national", "master"), ("dn:x:Y", "diplome_national", None)])
+    with pytest.raises(ValueError, match="sans libellé"):
+        mt.phrase_relies(con)
+
+
+@SANS_BASE_L4
+def test_b270_la_base_p2_ouvre_metiers_et_la_phrase_ne_nomme_pas_le_concours():
+    from src.v2 import metiers as mt
+    with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
+        assert con.execute("SELECT count(*) FROM metier_lu WHERE de = 'etape:crpe_externe'").fetchone()[0] == 1
+        mt.verifier_base(con)
+        assert "concours" not in mt.phrase_relies(con).lower()

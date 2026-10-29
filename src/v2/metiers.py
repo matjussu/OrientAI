@@ -196,11 +196,14 @@ def verifier_base(con: sqlite3.Connection) -> None:
 
 def phrase_relies(con: sqlite3.Connection) -> str:
     """Ce que la base relie, par type de formation (suite du rebanc B.3). Mesure du rebanc du 08/10 : le texte figé ne
-    nommait ni les BUT, ni les BTS, ni les CS, et P3 M1.1 l'a recopié (fausse absence). Levier `relies_fige`."""
+    nommait ni les BUT, ni les BTS, ni les CS, et P3 M1.1 l'a recopié (fausse absence). Levier `relies_fige`.
+    B270 (29/10) : une étape sans type de formation (le concours du CRPE, B201, relié au métier) n'est pas un type de
+    formation et n'entre pas dans la phrase ; une formation sans type reste refusée."""
     if _sabotage() == "relies_fige":
         return RELIES
     types = [r[0] for r in con.execute(
-        "SELECT DISTINCT n.type_formation FROM metier_lu m JOIN noeud n ON n.noeud_id = m.de")]
+        "SELECT DISTINCT n.type_formation FROM metier_lu m JOIN noeud n ON n.noeud_id = m.de "
+        "WHERE NOT (n.type_noeud = 'etape' AND n.type_formation IS NULL)")]
     sans = sorted(t for t in types if t not in LIBELLES_RELIES)
     if sans:
         raise ValueError(f"types reliés sans libellé ({sans}) : ajouter leur libellé à LIBELLES_RELIES")
@@ -1336,8 +1339,13 @@ AUTRES = "autres"
 LIBELLE_AUTRES = "métiers sans code ROME"
 REPRESENTANTS = 3
 V06_FAMILLES = ("Métiers dont un master compatible avec cette licence (MESR, arrêté du 29/06/2026) est la formation "
-                "minimale (Onisep) : {n} métiers par {k} masters de ma base, en {g} familles (grands domaines du ROME, "
+                "minimale (Onisep) : {n} métiers par {k} masters des sources de Clairière, en {g} familles (grands domaines du ROME, "
                 "France Travail) ; pour chaque famille, quelques métiers, chacun avec un master qui y mène :")
+# B272 (29/10) : le regroupement de B232 avait perdu le total des masters compatibles, que le rebanc avait ajouté contre
+# « compatible avec 8 mentions de master » (le modèle lisait un sous-ensemble comme le total). Rendu avant les familles
+# quand seule une partie des masters mène à des métiers ; levier `liste_complete`, comme la liste non regroupée.
+V06_FAMILLES_TOTAL = ("Masters compatibles avec cette licence (MESR, arrêté du 29/06/2026) : {n} dans les sources de Clairière, tous dans "
+                      "l'outil suites ; {k} d'entre eux sont la formation minimale (Onisep) des métiers ci-dessous.")
 V06_FAMILLE_TETE = ("Métiers de la famille « {libelle} » dont un master compatible avec cette licence (MESR, arrêté du "
                     "29/06/2026) est la formation minimale (Onisep), chacun avec les masters qui y mènent :")
 V06_FAMILLES_FIN = "Pour la liste complète d'une famille : metiers avec la même mention et `famille` (code : {codes})."
@@ -1460,6 +1468,8 @@ def depuis_formation_v06(con, par_id: dict, fid: str | None, mention: str | None
                 niveau = _niveau(con, m)
                 lignes.append(f"- {_ligne(e)} {lm}" + _parenthese(niveau and NIVEAU_METIER.format(niveau=niveau)))
         if avec_metiers and (regroupe or famille) and _sabotage_outils() != "metiers_non_regroupes":
+            if not famille and len(avec_metiers) < len(suites) and _sabotage() != "liste_complete":
+                lignes.append(V06_FAMILLES_TOTAL.format(n=len(suites), k=len(avec_metiers)))
             lignes += _bloc_familles(con, men, avec_metiers, {m for m, _ in directs}, enrs, famille)
         elif avec_metiers:
             lignes.append(V06_SUITES_COMPTE.format(n=len(suites), k=len(avec_metiers))
