@@ -212,12 +212,13 @@ ATTENDU_V2P = {**ATTENDU_V2N, "src_v2_sha": "1fdc4860dbb1",
 # code final du lot (docs/couverture/p1/RAPPORT-P1.md).
 ATTENDU_V2R = {**ATTENDU_V2P, "src_v2_sha": "bcfb243c8b67", "corpus_sha": "7854a6a1a048",
                "base_sha256": "53587eaf261573a97067fac14acd964d7d10761675f93ab47994908364c09e12"}
-# Empreintes de la v2s (train P2, ordre 2026-10-28-0840) : prompt v8 de la v2r ; corpus db0b7fe0e6fb (fiche « Comment je
-# fonctionne » au compte de la base P2, B261) ; base P2 de Claudette 1 (fichier 7bcdbbe0b031, canonique bff60f1cff1c,
-# 33 547 formations ; diff : docs/couverture/p2/mesures/diff_p2_finale_b284.txt). Relevées le 29/10 par
-# `docs/couverture/p2/relever_empreintes.py` lancé depuis `git archive` de b6c7d000 (src_v2_sha identique sur l'arbre).
-ATTENDU_V2S = {**ATTENDU_V2R, "src_v2_sha": "d015182226b2", "corpus_sha": "db0b7fe0e6fb",
-               "base_sha256": "7bcdbbe0b031c1858c92264aee591cd4c43979ccf702a4e5f6f6bc357a65fa37"}
+# Empreintes de la v2s (train P2, ordre 2026-10-28-0840) : prompt v8 de la v2r ; corpus a553acf4db99 (fiche « Comment je
+# fonctionne » au compte de la base P2, B261 ; règles des chaînes B220, B277 ; index 2e64e7f8d79f) ; base P2 de Claudette 1
+# (fichier a54f69f9a042, canonique 2384ae0c4182, 33 547 formations ; diffs : docs/couverture/p2/mesures/
+# diff_p2_finale_b284.txt puis diff_p2_finale_b276.txt). Relevées le 29/10 par `docs/couverture/p2/relever_empreintes.py`
+# lancé depuis `git archive` de 5f5d041f (src_v2_sha identique sur l'arbre).
+ATTENDU_V2S = {**ATTENDU_V2R, "src_v2_sha": "d015182226b2", "corpus_sha": "a553acf4db99",
+               "base_sha256": "a54f69f9a04255ada1d52e7eb24db21e6a60709e9b1fb64be5469192beea2d9d"}
 ATTENDU = ATTENDU_V2S   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
