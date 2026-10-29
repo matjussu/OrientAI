@@ -27,6 +27,23 @@ sortir. Puis B246, suite complète (test_domaines et test_socle_debouches à par
   (celle d'avant B284). Copie de référence HORS /tmp : `~/projets/.orientia-bases-ref/p2_finale_80174b854543.sqlite`.
   La reconstruction sans B284 n'est donc plus nécessaire comme témoin de récupération.
 - Corpus d'entrée (manifeste) : `data/processed/formations_etape_b2.json`, 8b4c63e7f491, relu identique le 29/10.
+- **Commandes préparées (29/10), dans l'ordre, chacune au tour de Jarvis ; free -m et df -h /mnt/c relus avant :**
+  1. construction : `../OrientIA/.venv/bin/python -m src.collect.base_etape_c --corpus data/processed/formations_etape_b2.json`
+     (sortie par défaut `data/processed/`, qui écrase la base : la copie de référence est hors du worktree) ; puis
+     `python3 -I docs/couverture/p2/mesures/diff_tables.py ~/projets/.orientia-bases-ref/p2_finale_80174b854543.sqlite
+     data/processed/base_etape_c.sqlite > docs/couverture/p2/mesures/diff_p2_finale_b284.txt` ; critère : `champ`
+     (3 lignes de chaque côté) et `meta` seules ;
+  2. suite : `bash docs/couverture/p2/suite_par_fichier.sh <trace> <scratchpad>/bt` (tous sauf test_domaines et
+     test_socle_debouches, reprenable, garde C: 12 Go et mémoire 1 500 Mo, témoins de la garde, de la reprise et d'un
+     rouge vus le 29/10), puis les deux à part par le même script, nommés un par un ; trace commitée dans
+     `docs/couverture/p2/mesures/` ;
+  3. test d'accès : `unshare -rn` puis `ip link set lo up`, `python -m src.eval.couverture.acces jouer
+     docs/couverture/p2/spec_acces_p2.json data/processed/base_etape_c.sqlite <apres.json>` ; les sorties « avant » de
+     `ACCES-p2-b221.md` vivaient dans le scratchpad perdu : référence = la colonne « verdict après » de ce tableau
+     (53 VERT, 46 PRÉ-EXISTANT), comparée par script cas par cas (type, outil, formulation) ; un ROUGE absent de cette
+     colonne est un rouge neuf ;
+  4. empreintes : `git archive` du commit du lot dans le scratchpad, `relever_empreintes.py` lancé DEPUIS la copie
+     (règle 13 i), comparées à celles de l'arbre.
 - `diff_tables.py` : diff complet par EXCEPT dans SQLite (pas `docs/v2/mesures/diff_bases.py`, qui charge les tables
   en mémoire Python) ; témoin sur deux bases jouets : ligne changée, table ajoutée et table identique bien lues.
 
