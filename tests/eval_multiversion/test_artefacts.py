@@ -1,0 +1,67 @@
+"""Contrôle d'artefacts après le 1er tour (règle de Matteo 13779), éprouvé sur des tours réellement joués par les
+versions servies au banc (v2s : éclaireur P2 du 29/10 ; v2r : recette P1 du 28/10), puis sur leurs copies abîmées."""
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+
+import pytest
+
+from src.eval.multiversion import artefacts as af
+
+RACINE = Path(__file__).resolve().parents[2]
+JOUES = {"v2s": RACINE / "results/demo/2026-10-29-p2-eclaireur/reponses_eclaireur_p2_v2s.json",
+         "v2r": RACINE / "results/multiversion/2026-10-28_recette_v2r/reponses_recette_neuves_v2r.json"}
+
+
+def _premier(version: str) -> dict:
+    r = json.loads(JOUES[version].read_text(encoding="utf-8"))
+    assert r["version"] == version
+    return dict(r, conversations=[dict(r["conversations"][0], tours=r["conversations"][0]["tours"][:1])])
+
+
+@pytest.mark.parametrize("version", ["v2s", "v2r"])
+def test_un_tour_reel_est_complet(version):
+    assert af.manques(_premier(version)) == []
+
+
+@pytest.mark.parametrize("version", ["v2s", "v2r"])
+@pytest.mark.parametrize("abime, attendu", [
+    (lambda t: t.update(reponse_rendue=""), "reponse_rendue vide"),
+    (lambda t: t.update(appels_modele=[]), "appels_modele vide"),
+    (lambda t: t.pop("outils"), "outils absent"),
+    (lambda t: t.pop("cout_facture_usd"), "cout_facture_usd absent"),
+])
+def test_un_tour_abime_est_signale(version, abime, attendu):
+    r = copy.deepcopy(_premier(version))
+    abime(r["conversations"][0]["tours"][0])
+    assert attendu in af.manques(r)
+
+
+def test_aucun_tour_et_fichier_absent():
+    assert af.manques({"conversations": []}) == ["aucun tour écrit"]
+    assert af.controler(Path("/nexiste/pas.json")) == ["pas.json absent ou vide"]
+
+
+def test_branche_arrete_au_deuxieme_tour_si_l_artefact_manque(tmp_path):
+    class J:
+        ICI = tmp_path
+        appels = 0
+
+        @staticmethod
+        def coupe_avant_tour(*a, **k):
+            J.appels += 1
+            return False
+
+    bon = _premier("v2s")
+    (tmp_path / "reponses_x_v2s.json").write_text(json.dumps(bon), encoding="utf-8")
+    af.brancher(J)
+    assert J.coupe_avant_tour() is False and J.coupe_avant_tour() is False and J.appels == 2
+    mauvais = copy.deepcopy(bon)
+    mauvais["conversations"][0]["tours"][0]["reponse_rendue"] = ""
+    (tmp_path / "reponses_x_v2s.json").write_text(json.dumps(mauvais), encoding="utf-8")
+    af.brancher(J)
+    J.coupe_avant_tour()
+    with pytest.raises(af.ArtefactManquant, match="reponse_rendue vide"):
+        J.coupe_avant_tour()
