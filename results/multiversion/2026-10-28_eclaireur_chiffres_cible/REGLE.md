@@ -1,15 +1,17 @@
-# Éclaireur ciblé des chiffres désignés : règle de lecture (PROJET, soumis à Jarvis ; commité à nouveau, définitif, AVANT le premier appel)
+# Éclaireur ciblé des chiffres désignés : règle de lecture (écrite et commitée AVANT le premier appel)
 
 Plan de Jarvis du 28/10, point 5 : après B285 (59eb6a45), B286 et B281 à B283, un éclaireur ciblé sur les tours qui ont
 montré les défauts, plus un témoin, avec un critère d'entrée dans la recette P2 écrit avant. Aucun appel sans go de
-Matteo relayé par Jarvis.
+Matteo relayé par Jarvis. **Go de Matteo 13753 (29/10, 08h21), relayé par Jarvis** : 10 tours, plafond 1,10 USD
+facturés, cette règle et ce lanceur.
 
 ## 1. Ce qui est joué
 
 - **Version `v2r9`**, conditions de la recette v2r et des deux passages précédents : cerveau Mistral, date figée
   2026-10-13, base L3 53587eaf2615, corpus 7854a6a1a048, 1 passage. Prompt v9 **b403fa4aefd9** (retenu par Jarvis le
-  28/10 : ligne B286 et ligne de citation validées). Empreintes exigées (`src_v2_sha`, prompt) **relevées et écrites
-  ici au moment du go**, après B281 à B283.
+  28/10 : ligne B286 et ligne de citation validées). Empreintes exigées au démarrage, relevées le 29/10 sur l'arbre de
+  travail après les rejeux de B281 à B283 (tête 628c94a4) et écrites dans `src/eval/multiversion/versions/v2r9.py` :
+  `src_v2_sha` **ae3fa5c84984**, prompt v9 **b403fa4aefd9**.
 - **Tours** (10) :
   - V-INF-05 (2 tours) : coût sur plusieurs années, jeton de citation ;
   - V-INF-10 (2) : puces sans identifiant, nom écrit par le code (B285) ;

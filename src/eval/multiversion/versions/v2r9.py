@@ -13,9 +13,11 @@ from src.eval.multiversion.versions.v2j import PART_ERREURS_MAX, TOURS_PREVUS, V
 
 # Relevés le 28/10 sur l'arbre de travail (`sha_src_v2()`, `prompt.SHAS_FICHIER`), avant le premier appel de chaque
 # passage. 1er passage (tag 2026-10-28_eclaireur_chiffres, 5 tours) : 559080b4ded4 et cf2db0d6adbe. Reprise (tag
-# 2026-10-28_eclaireur_chiffres_reprise, go de Matteo 13739) : code et v9 corrigés après le diagnostic.
-SRC_V2_SHA = "34da165071de"
-PROMPT_V9_SHA = "b4062fbb60ee"
+# 2026-10-28_eclaireur_chiffres_reprise, go de Matteo 13739) : code et v9 corrigés après le diagnostic, 34da165071de et
+# b4062fbb60ee. Éclaireur ciblé (tag 2026-10-28_eclaireur_chiffres_cible, go de Matteo 13753, relevé le 29/10) : B285,
+# jeton de citation, B281 à B283 (tête 628c94a4), v9 avec les lignes B286 et de citation validées par Jarvis.
+SRC_V2_SHA = "ae3fa5c84984"
+PROMPT_V9_SHA = "b403fa4aefd9"
 
 
 class V2R9(V2J):
