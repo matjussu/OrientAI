@@ -13,5 +13,5 @@ tombe sur 2 critères) ; prompt v8 inchangé.
 | 4 | B261 : compte de la fiche, corpus et index | fait | fiche 33 501 = compte de la base (33 261 rangées + 240 « domaine non précisé ») ; corpus db0b7fe0e6fb ; index d75a0d61adc4 |
 | 5 | Témoins figés re-tirés (B246), suite complète, CI | en cours | B246 fait (`BACKLOG`, B246 P2) ; suite du 29/10 : 255 fichiers, puis rejeux (`mesures/suite_p2_*.txt`) ; défauts trouvés et corrigés : B270, B272, B273, pages du CRPE ; restent `test_domaines` et `test_socle_debouches` (tour), `test_visite_de_la_base` (décision), CI |
 | 6 | Test d'accès P2 sur la base finale | fait | 0 rouge neuf, 72 non rouges, 27 pré-existants (`mesures/ACCES-p2-final.txt`) |
-| 7 | Empreintes sur `git archive`, image qui démarre | à faire | |
+| 7 | Empreintes sur `git archive`, image qui démarre | empreintes faites ; image après la recette de Claudette 2 | `src_v2_sha` d015182226b2, base 7bcdbbe0b031 / bff60f1cff1c, corpus db0b7fe0e6fb, prompt v8 (`git archive` de b6c7d000, commit 9f3f0f48) ; `docker build` et `/health` au tour |
 | 8 | Questions figées, relues par Jarvis | à faire | section 2 du plan |
