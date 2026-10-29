@@ -21,6 +21,7 @@ P = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(P)
 J = P.J
 J.ICI = ICI
+J.BASE_ATTENDUE = "a54f69f9a042"      # base P2 avec B276 (canonique 2384ae0c4182)
 ROUGES = ("S1", "S3", "S4", "S5", "S7")
 J.PLANS["p2_k_p2f"] = [(q, m) for q, m in J.PLANS["p2_eclaireur"] if q in ROUGES]
 if [q for q, _ in J.PLANS["p2_k_p2f"]] != list(ROUGES):
