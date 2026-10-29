@@ -844,6 +844,9 @@ class Pipeline:
                                             "entree": u.prompt_tokens, "sortie": u.completion_tokens,
                                             "raisonnement": raisonnement})
         a = pj.appliquer(texte, r["sortie"], etat.valeurs, etat.ids_rendus)
+        # Critère 4 de l'éclaireur (0 mot changé servi), vérifié par script sur la trace : l'entrée, la sortie du modèle
+        # et le texte à jetons retenu.
+        t.update(texte_v8=texte, sortie_modele=r["sortie"], texte_jetons=a["texte"])
         corps = getattr(p["client"], "dernier_corps", None) or {}
         t.update(secondes=r["secondes"], entree=getattr(u, "prompt_tokens", None),
                  sortie=getattr(u, "completion_tokens", None), raisonnement=raisonnement,

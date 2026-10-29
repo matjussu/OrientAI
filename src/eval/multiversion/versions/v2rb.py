@@ -30,7 +30,7 @@ INSTRUMENT = Path(__file__).resolve().parents[4] / "src/v2/pose_jetons.py"
 INSTRUMENT_SHA = "51025a386f53"          # commit 6f5211a7, règle de l'éclaireur, section 1
 # Relevé sur l'arbre de travail (`sha_src_v2()`) le 29/10, après le branchement de la voie (b) ; à relever de nouveau,
 # et à recopier dans la règle du tag, avant le premier appel.
-SRC_V2_SHA = "8ab40c181740"
+SRC_V2_SHA = "d862ac5e9001"
 
 
 class ClientEffort:

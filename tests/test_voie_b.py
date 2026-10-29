@@ -87,6 +87,7 @@ def test_v1_nombres_rendus_par_le_code_et_appel_compte(monkeypatch):
     assert tour["usage"]["glm-5.3"] == {"appels": 1, "entree": 3000, "sortie": 800, "non_mesures": 0}
     assert any(a.get("role") == "pose_jetons" for a in tour["appels_cerveau"])
     assert v2rb.V2RB.arret([tour]) is None
+    assert t["texte_v8"] == V8 and t["sortie_modele"] == JETONS and t["texte_jetons"] == JETONS
 
 
 def test_v1_modele_et_reglages_de_l_appel():
