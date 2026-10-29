@@ -1,0 +1,22 @@
+L'élève est en L3 MIASHS à Toulouse, veut un master MIAGE, si possible en alternance. Il demande Toulouse Capitole ou ailleurs.
+
+Je dois :
+1. Mettre à jour le profil : niveau actuel bac+3 (L3), étudiant, commune Toulouse, alternance souhaitée, intérêts MIAGE/informatique.
+2. Chercher les masters MIAGE : chercher_masters avec mention_contient "MIAGE" ou "méthodes informatiques appliquées à la gestion". Vérifier l'alternance.
+
+Je vais faire :
+- mettre_a_jour_profil
+- chercher_masters avec mention_contient "MIAGE" (toute la France, pour voir où il y en a), et aussi une recherche près de Toulouse.
+
+Je peux faire les deux appels ensemble : mettre_a_jour_profil et chercher_masters (mention_contient "MIAGE", alternance true) et chercher_masters (mention_contient "MIAGE") sans filtre alternance pour tout voir. Mais attention : "Quand plusieurs recherches ou lectures ne dépendent pas l'une de l'autre, demande-les ensemble, dans le même appel."
+
+Je vais faire :
+1. mettre_a_jour_profil : niveau_actuel bac+3, statut etudiant, commune Toulouse, alternance souhaitee, interets ["MIAGE", "informatique de gestion"]
+2. chercher_masters mention_contient "MIAGE" — pour voir tous les masters MIAGE en France
+3. chercher_masters mention_contient "MIAGE" alternance=true — pour ceux en alternance
+
+En fait, la première recherche sans filtre alternance me donnera le total, et je peux peut-être voir l'info alternance dans les résultats. Mais pour être sûr, je fais les deux.
+
+Ensuite je devrai lire les fiches des masters pertinents (Toulouse Capitole et autres en alternance) pour vérifier l'alternance, la capacité, etc.
+
+Commençons.

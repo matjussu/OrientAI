@@ -16,6 +16,18 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 29/10/2026, 12h00 Paris : rejeu du raisonnement LU (Claudette 2), en attente de la décision de voie
+
+- Rapport : `results/multiversion/2026-10-29_rejeu_raisonnement_p2/RAPPORT.md` (go de Matteo 13774 puis 13779).
+  1,593785 USD en deux passages ; le passage 1 (0,987746) n'a rien enregistré, par mon défaut : recopie absente de
+  `V2J.ask`, test passé par `V2I` seule. Correctif `d0ba3919`, test par les 11 versions jouées, arrêt automatique
+  `--exige-raisonnement`. Règle durable de Matteo en mémoire (`feedback_banc_artefact_premier_tour`).
+- Lu : la règle de même proposition ne coûte rien (0 à 2 %) ; B délibère jetons et libellés (18 à 48 %) là où A délibère
+  les arrondis du v8 (10 à 22 %), et B écrit un brouillon à jetons dans son raisonnement ; la prudence sur la source pèse
+  21 à 42 % dans les deux bras ; V-INF-14.0 est coupé des deux côtés dans un appel de recherche (B295, prod).
+- Recommandation : (b), avec une piste non mesurée (sortir aussi l'arrondi de la rédaction) ; (a) moins sûre ; (c)
+  écartée. Suite : décision de Jarvis et Matteo sur la voie, puis sonde de durée de l'appel qui pose les jetons, sur go.
+
 ## 29/10/2026, 11h20 Paris : point 1 FAIT, texte du raisonnement dans la trace sous drapeau de banc (Claudette 2)
 
 - Code `d7fe7353` (accord de Jarvis du 29/10, 0 USD) : `ORIENTIA_BANC_RAISONNEMENT=1` garde le texte du raisonnement

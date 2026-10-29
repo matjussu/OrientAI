@@ -1,0 +1,43 @@
+I have the Toulouse details. Now I need to check the alternance options in more detail. The alternance=true search returned 19 formations, but the Toulouse ones (Capitole, UT1/UT2J/UT3) are not in that list — all four Toulouse fiches say "Existe en alternance : non". Wait, but the MIAGE at Toulouse Capitole is known to have an apprenticeship track... but my sources say "non". I must go by my sources: the four Toulouse MIAGE fiches say "Existe en alternance : non" (session 2025). Hmm, but wait — the alternance=true filter returned 19 formations, and none in Toulouse. So per my sources, no MIAGE in alternance in Toulouse.
+
+Actually, let me double-check: the filter alternance=true returned 19 formations. Toulouse ones are absent. And the fiches say "Existe en alternance : non". So per my sources, in Toulouse, no MIAGE in alternance.
+
+But wait — the "Existe en alternance" definition says "Pour une formation Parcoursup : la même formation existe aussi en apprentissage" — that's a Parcoursup definition. For masters, the alternance filter is based on MonMaster data. The filter alternance=true returned 19 masters, so those are the ones flagged as alternance in MonMaster. Toulouse is not among them.
+
+Hmm, but actually I should be careful: the MIAGE Toulouse Capitole does have an apprenticeship track in reality (M2 at least). But my sources say otherwise. I must not contradict my sources. I'll say: in my sources, none of the Toulouse MIAGE masters is flagged as alternance; the nearest alternance MIAGE options are elsewhere. I could suggest checking the university's page. Actually the rule: "Une absence dans tes sources n'est pas une absence dans la réalité : dis « je n'en trouve pas dans mes sources » et renvoie vers Parcoursup ou MonMaster". So I'll say that.
+
+Now, which alternance MIAGE masters are geographically closest to Toulouse? From the 19:
+- Aix-Marseille (Aix-en-Provence) — 50 places, alternance
+- Grenoble (UGA) — absent from MonMaster 2026, session 2025 data, 41 places, alternance (the JDJZ8 one is the alternance one per the S2 note "taux d'accès non affiché pour un master en alternance")
+- Nantes (2 fiches)
+- Rennes (Parcours Alternance, 25 places)
+- Orléans (ZS8HA, 37 places)
+- Amiens (Picardie, 45 places)
+- Lille (5 places alternance)
+- Paris Nanterre, Paris Cité, Paris-Saclay (2), Paris 1 (2), PSL
+- Nancy (Lorraine, alternance, 3 places, absent 2026)
+- Biot (Côte d'Azur, 6 places)
+- Antilles
+- Nouvelle-Calédonie? No, that wasn't in the alternance list.
+
+Closest to Toulouse by distance: Aix-en-Provence (~400 km? Actually Toulouse–Aix is about 400 km by road, ~320 km straight line), Grenoble (~500 km road, ~380 straight), Biot (~470 road), Orléans (~590 road), Nantes (~600), Rennes (~700), Amiens (~800), Lille (~900), Paris (~680).
+
+So the closest alternance options: Aix-Marseille, Grenoble, Côte d'Azur (Biot), then Orléans.
+
+Should I read fiches for the closest ones? The question is "Toulouse Capitole ou ailleurs ?" — the student wants to know whether to stay at Toulouse Capitole or go elsewhere for alternance. I have enough from the search results: capacities, candidatures. The search results already give the key numbers. For a fuller answer I could read the Aix and Grenoble fiches, but the search already gives: Aix 50 places, candidatures non disponible; Grenoble alternance 371 candidatures, 41 places (session 2025, absent from MonMaster 2026 — important caveat!).
+
+Important: Grenoble and Nancy are "absent de MonMaster 2026" — so for the 2027 campaign (student applies in spring 2027 for M1 entry 2027), these may not be available via MonMaster. I should flag that.
+
+Also the MonMaster knowledge: I only got one section about the platform. I asked about number of vœux and calendar but the section only covers platform basics. I shouldn't invent the number of vœux (15) or dates. I'll avoid citing specifics not in the section. The section says: candidatures en M1 via monmaster.gouv.fr since 2023, calendrier national, dossier commun. I can cite [[mm-info-plateforme-02]] for that.
+
+Now the compatibility: MIASHS licence → is MIAGE among compatible mentions? The suites result lists 21 compatible mentions, and MIAGE is NOT in the list! Let me check: Informatique (220), Mathématiques et applications, Économie appliquée, Mathématiques appliquées statistique, Management des systèmes d'information (24), MIASHS (16), Sciences cognitives, Économétrie statistiques, Science des données, Didactique des sciences, Histoire et philosophie des sciences, Démographie, Technologies de l'information, Sciences du numérique et sport, AIRE, M2E..., Mathématiques données et apprentissage, MEEF, Sécurité défense.
+
+MIAGE is not listed! Hmm. The official 2026 compatibility list (arrêté 29/06/2026) does not include MIAGE as compatible with MIASHS licence. Interesting. But wait — "Management des systèmes d'information" is there (24 masters). MIAGE is "Méthodes informatiques appliquées à la gestion des entreprises". Not in the compatible list for MIASHS.
+
+Hmm, but is that a blocker? The compatibility list is about which licences can apply... Actually, what does the compatibility list mean? "les mentions de master que le ministère juge compatibles avec sa mention (liste officielle 2026)". The arrêté fixes the national framework; universities can add. Actually the rule: candidates from a licence mention not in the compatibility list can still apply but... Actually the arrêté du 29/06/2026 (new one) — I don't know its exact legal effect. The tool says "La licence [mention] fait partie des licences que le ministère juge compatibles avec le master [mention] (liste officielle 2026). Ce n'est pas un relevé de ce que font les diplômés."
+
+So per the official list, MIASHS is compatible with 21 mentions, and MIAGE is not among them. But "Informatique" is (220 masters). Hmm, that's a significant finding for the student: their L3 MIASHS is officially compatible with Informatique, Management des systèmes d'information, MIASHS, etc., but not with MIAGE per the 2026 list.
+
+But wait — is this a hard rule? I shouldn't overstate. The compatibility list is indicative for admission criteria? Actually, in the French system, the arrêté "fixant le cadre national des formations... master" requires that access to M1 be for holders of a licence; universities define admission criteria. The 2026 arrêté introduced "compatibilités" — I believe universities must prioritize compatible licences but can admit others. I don't know the exact rule, and I shouldn't invent it. I can state the fact: MIAGE ne figure pas parmi les 21 mentions compatibles avec la licence MIASHS dans la liste officielle 2026; en revanche Informatique, Management des systèmes d'information et MIASHS y figurent. And note that this doesn't forbid applying — but I can't claim that without a source. Hmm. The tool description says "une licence « compatible » permet de candidater à un master, sans garantir l'admission". It doesn't say incompatible = cannot apply. I should be careful. I can say: la liste officielle 2026 ne juge pas MIASHS compatible avec MIAGE ; les mentions proches qui le sont : Informatique, Management des systèmes d'information, MIASHS. And suggest checking with the university whether they accept MIASHS profiles — actually, in practice Toulouse Capitole MIAGE accepts MIASHS? I don't know. I shouldn't claim.
+
+Hmm, but actually wait. Let me reconsider: is the compatibility list restrictive? The arrêté du 29/06/2026... I recall the new arrêté (2026) about masters: "les candidatures des

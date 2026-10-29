@@ -1,0 +1,148 @@
+The suites tool found the exact mention: "Mathématiques et informatique appliquées aux sciences humaines et sociales". Let me call suites with that mention to see if MIAGE is among the compatible masters. That's a useful check for the student's L3 MIASHS → MIAGE path.
+
+Also, I should note: the Toulouse Capitole MIAGE "Formation Initiale" — "Existe en alternance : non". Hmm, but wait — the definition says "Pour une formation Parcoursup : la même formation existe aussi en apprentissage". This definition is for Parcoursup formations, so for masters it may not be meaningful. The field says "Existe en alternance : non (session 2025, S1)". Hmm, tricky. The search with alternance=true did NOT return the Toulouse Capitole MIAGE, which strongly suggests it's not tagged as alternance in MonMaster. But in reality, Toulouse Capitole MIAGE is known to offer apprenticeship... but I can't rely on my memory. The tool says "Existe en alternance : non". Actually wait — let me re-read: the definition attached is "Pour une formation Parcoursup : la même formation existe aussi en apprentissage (liste dans le détail). Ne dit pas : Qu'un employeur est garanti". This definition seems misplaced for masters. The value "non" for session 2025.
+
+Hmm, but the alternance=true search returned 19 formations, and Toulouse Capitole MIAGE was not among them. The three UT3/UT1 "Université de Toulouse" masters (IAN, IDP, ITN) were also not in the alternance list. So per MonMaster data, none of the Toulouse MIAGE masters are tagged as offering alternance.
+
+Wait, actually — I should be careful. The alternance filter might only catch masters explicitly tagged. The IAN/IDP/ITN fiches say "Existe en alternance : non". So per my sources, no MIAGE in alternance in Toulouse.
+
+Hmm, but actually let me reconsider: maybe the MIAGE Formation Initiale at Toulouse Capitole has an apprenticeship track in M2 that isn't a separate MonMaster fiche. I can't know that from my sources. I should say: in my sources, no Toulouse MIAGE master is tagged as alternance; check the university's page. Actually, I recall that Toulouse Capitole's MIAGE does have an apprenticeship option in M2... but I must not assert from memory. I'll say what my sources show and advise checking with the university.
+
+Actually, let me be careful about "Existe en alternance : non" — the definition given is for Parcoursup formations. For a master, this field... The tool returned it, so it's data. I'll present it as: d'après sa fiche, pas d'alternance pour ces masters toulousains dans mes sources.
+
+Hmm wait, but actually let me reconsider the IAN/IDP/ITN masters. These are "Université de Toulouse" — that's the federation label. The insertion data says "Université Toulouse III - Paul Sabatier". So IAN, IDP, ITN are at Toulouse III (Paul Sabatier), while "MIAGE - Formation Initiale" is at Toulouse Capitole (UT1). Interesting. So in Toulouse there are 4 MIAGE masters: 1 at Capitole (65 places, formation initiale) and 3 at Paul Sabatier (IAN, IDP, ITN, 17 places each).
+
+Wait, actually — historically, the MIAGE in Toulouse... UT1 Capitole hosts the MIAGE. The IAN/IDP/ITN are "Université de Toulouse" which the insertion data attributes to Paul Sabatier. Hmm, but these could be the M2 specialities of the Toulouse MIAGE network. Actually the "Université de Toulouse" is the new unified entity (Communauté d'universités et établissements / now "Université de Toulouse" as a single institution since 2025?). In MonMaster 2026, some masters are listed under "Université de Toulouse". The insertion data maps them to Paul Sabatier. I shouldn't over-interpret. I'll present them as they are: three MIAGE masters in Toulouse under "Université de Toulouse" (IAN, IDP, ITN), and one at Toulouse Capitole.
+
+Hmm, actually, wait. Let me reconsider. The insertion note says "Ce chiffre concerne l'ensemble des diplômés du master MIAGE de Université Toulouse III - Paul Sabatier, toutes spécialités confondues". So IAN/IDP/ITN insertion = Paul Sabatier's MIAGE. And Capitole's MIAGE insertion is separate. So there are indeed two MIAGE establishments in Toulouse: Capitole (UT1) and Paul Sabatier (UT3). Hmm, but is that right? Historically MIAGE Toulouse was at UT1 Capitole... and UT3 had its own? Actually, I believe the MIAGE network in Toulouse: UT1 Capitole offers MIAGE. And UT3 Paul Sabatier... hmm, I'm not sure. But the data is the data: 4 fiches, 1 at Capitole, 3 at "Université de Toulouse" (insertion attributed to Paul Sabatier).
+
+Wait, actually — I wonder if IAN/IDP/ITN are M2 parcours of the MIAGE at... let me think. The codes: mm:1602749UV67P (Capitole, MIAGE Formation Initiale), mm:1602749UAIG8 (IAN), mm:1602749UI1XD (IDP), mm:1602749UXARB (ITN). All share prefix 1602749 — same "master" (same RNE?), different parcours. So they're all parcours of the same MIAGE master code, but the Capitole one is labeled "Université Toulouse Capitole" and the others "Université de Toulouse". The insertion data attributes IAN/IDP/ITN to Paul Sabatier. Hmm, this is confusing. It's possible that the MIAGE master in Toulouse is co-accredited: UT1 Capitole leads the M1 "Formation Initiale", and the M2 specialities (IAN, IDP, ITN) are... hmm.
+
+Actually, I recall now: the MIAGE Toulouse is at UT1 Capitole (IAE?). No wait. Let me not speculate. The fiches say what they say. I'll present:
+
+- MIAGE - Formation Initiale, Université Toulouse Capitole, Toulouse [[mm:1602749UV67P]]
+- MIAGE - IAN [[mm:1602749UAIG8]], IDP [[mm:1602749UI1XD]], ITN [[mm:1602749UXARB]], Université de Toulouse, Toulouse
+
+And note the insertion figures are attributed: Capitole's MIAGE vs Paul Sabatier's MIAGE (for IAN/IDP/ITN).
+
+Hmm, actually, I realize I should double check whether these three are M2-only or full M1-M2. The titles don't say M1. The Nanterre ones don't say either. The Grenoble one says "M1". The Paris-Saclay ones say "M1 MIAGE". For Toulouse, no M1/M2 indication. I shouldn't assert. I'll just present them as parcours.
+
+Now, about alternance in Toulouse: none of the 4 Toulouse MIAGE fiches is tagged alternance ("Existe en alternance : non" for all four; none appeared in the alternance=true search). So if alternance is a hard requirement, Toulouse MIAGE doesn't offer it per my sources — the student would need to look elsewhere (Nanterre, Paris Cité, Lille, Saclay, Grenoble, Paris 1, Nantes, Rennes, Amiens, Orléans, Côte d'Azur, Aix-Marseille, Antilles, PSL, Lorraine, Picardie...). The closest to Toulouse among alternance MIAGE: Grenoble (UGA) and Aix-Marseille / Côte d'Azur (Biot). Also Bordeaux (Sciences du numérique et management — but is that alternance? It wasn't in the alternance list... wait, Bordeaux wasn't in the alternance=true results. Hmm, the alternance list has 19 formations; Bordeaux's "Sciences du numérique et management" is not in it. So not tagged alternance).
+
+Wait, let me recount the alternance=true results: Nanterre (2), Paris Cité (1), Lille (1), Saclay (2), Grenoble UGA (1, the S2 one), Paris 1 (2), Nantes (2), Rennes (1), Lorraine (1), Picardie Amiens (1), Orléans (1), Côte d'Azur Biot (1), Aix-Marseille (1), Antilles (1), PSL Dauphine (1). That's 19. 
+
+Note: Grenoble appears twice in the general search: mm:1602648J4HBQ (not alternance, 21% taux d'accès) and mm:1602648JDJZ8 (alternance, session 2025 data, absent from MonMaster 2026). So Grenoble has both an initial and an apprenticeship track.
+
+Also note: the general search found 39 MIAGE masters, truncated at 20. So there are 19 more I haven't seen. I should mention: 39 found, I looked at the first 20. Among the 19 alternance ones, all appeared within the first 20 of the general search? Let me check: alternance list includes Nantes, Rennes, Lorraine, Amiens, Orléans, Biot, Aix-Marseille, Antilles, PSL — these were NOT in the first 20 of the general search (the general search's 20 were: Nanterre×3, Paris Cité×2, Lille×2, Saclay×3, Lyon 1, Bordeaux, Grenoble×2, Toulouse×4, Paris 1×2). So the remaining 19 of the 39 include those 9 alternance ones plus 10 others I haven't seen. Hmm. So I can't fully enumerate all 39. I'll say: 39 MIAGE masters in France in my sources, 19 offer alternance (per the alternance filter).
+
+Wait, the alternance filter returned 19 formations. Is that list complete? The tool says "19 formation(s) trouvée(s)" — no truncation mentioned (the first search said "liste tronquée aux 20 premières"; the second didn't say truncated, and 19 < 20 default limit... hmm, default limite is 20, and 19 ≤ 20, so it's not truncated). Good: 19 MIAGE masters with alternance, complete list.
+
+Now the student's question: "Toulouse Capitole ou ailleurs ?" — with alternance if possible. Key points:
+
+1. In Toulouse, 4 MIAGE masters (Capitole formation initiale + 3 parcours IAN/IDP/ITN at Université de Toulouse). None tagged alternance in my sources. So if alternance is essential, Toulouse MIAGE doesn't fit per my sources — check directly with the universities whether an apprenticeship track exists (MonMaster tags may not reflect everything... hmm, actually I should be careful about saying that. I'll say: d'après mes sources, aucune n'est en alternance; vérifie auprès de l'université si une voie apprentissage existe).
+
+Hmm wait, actually — I want to reconsider. The "Existe en alternance" field with definition about Parcoursup... For masters, this field might be meaningless. But the alternance=true filter is the reliable signal. The filter didn't return any Toulouse MIAGE. So: per MonMaster, no alternance for Toulouse MIAGE. I'll present that, with the caveat to check with the university.
+
+Hmm, but hold on — I actually know that Toulouse Capitole MIAGE has an apprenticeship M2... No, I must not use memory. Sources only.
+
+2. Capitole MIAGE details: 65 places, taux d'accès 31%, 564 candidatures, 67.7% from licence générale, 47.7% from same establishment. Insertion: emploi salarié 12 mois 47.66% (promotion 2024, 107 diplômés sortis), salaire net médian 2460€ (promo 2022). Hmm, the 47.66% at 12 months seems low vs Paul Sabatier's 79.59%. Interesting. But note: these are "toutes spécialités confondues" per establishment.
+
+Wait, actually there's something odd: Capitole's insertion says "107 diplômés sortis des études" — that's a lot for 65 places/year (M1+M2 over 2 years, plausible). Paul Sabatier: 49 diplômés.
+
+Hmm, the 47.66% at 12 months for Capitole vs 79.59% for Sabatier — notable difference. But careful: InserSup counts "emploi salarié en France" — alternance contracts? Students in apprenticeship who continue... Actually "sortis des études" excludes those pursuing studies. The difference might be due to apprentices (apprentis en entreprise counted as employed? or not?). I shouldn't over-interpret. I can mention both figures as they are, with their scope.
+
+Actually, should I include insertion figures? The question is "Capitole ou ailleurs?" — insertion is relevant to choosing. I'll include briefly: emploi salarié en France à 12 mois (promotion 2024): Capitole 47.66% vs Sabatier 79.59%, and salaires promo 2022: 2460€ vs 2510€. With proper scope labels. Hmm, but these are establishment-level for the MIAGE mention, all specialities combined. I'll note that.
+
+Hmm, wait — actually I need to be careful: the Capitole insertion is "l'ensemble des diplômés du master MIAGE de Université Toulouse Capitole" — but does that include IAN/IDP/ITN? No — those are attributed to Paul Sabatier. So Capitole = the Formation Initiale parcours only, presumably. OK.
+
+3. Alternance elsewhere: 19 MIAGE masters in alternance in France. Closest to Toulouse: Grenoble (UGA, M1 MIAGE, alternance track — but note: absent from MonMaster 2026, data from 2025: 41 places, 371 candidatures), Aix-Marseille (50 places), Côte d'Azur Biot (6 places). Others: Rennes (25 places, 818 candidatures), Nantes (19+20 places), Orléans (37), Amiens (45), Lille (5 places alternance), Nanterre (22+14), Paris Cité (26), Saclay (25+50), Paris 1 (28+29), PSL-Dauphine (48), Lorraine Nancy (3), Antilles (15).
+
+For a student in Toulouse wanting alternance, the realistic options: Grenoble (~600 km? no, Grenoble is ~400 km from Toulouse... actually Toulouse-Grenoble is about 550 km by road? Let me not give distances — I don't have them computed. Hmm, I could use pres_de filter to find masters near Toulouse. But the alternance list is already complete (19). The nearest ones geographically: Grenoble, Aix-en-Provence, Biot, then maybe Bordeaux (not alternance), Montpellier (not in list), Barcelona no. Per the list: Grenoble, Aix-Marseille, Biot are the southern/eastern ones. I can say that without computing distances — just naming them as the closest regions. Hmm, "les plus proches géographiquement" — Grenoble, Aix, Biot — that's reasonable general knowledge, not a chiffre. OK.
+
+4. MIASHS → MIAGE compatibility: the suites tool with the exact mention "Mathématiques et informatique appliquées aux sciences humaines et sociales" — I haven't called it yet. I should call it to check whether MIAGE is among compatible masters. That would directly answer "is MIAGE accessible from L3 MIASHS". Let me call suites with mention "Mathématiques et informatique appliquées aux sciences humaines et sociales".
+
+Also, maybe I should check the MonMaster procedure (calendar) — the student is in L3 now (2026-2027), will apply on MonMaster in early 2027 for rentrée 2027. A quick chercher_connaissance on MonMaster calendar could be useful. But is it needed? The question is about where to do the master. The calendar might be a nice add: "les candidatures MonMaster ouvrent en..." — I'd need a section to cite. Let me do one chercher_connaissance on MonMaster calendar/candidatures. That's useful practical info for an L3 student.
+
+Let me make these two calls together (independent):
+- suites(mention="Mathématiques et informatique appliquées aux sciences humaines et sociales")
+- chercher_connaissance(question="calendrier et déroulement des candidatures MonMaster", theme="T2")
+
+Then write the final answer.
+
+Also, should I read the Grenoble alternance fiche in detail? I have its key numbers from the search (41 places, 371 candidatures, session 2025, absent from MonMaster 2026). For the answer, that's probably enough. But if I recommend it as the closest alternance option, maybe read its fiche? The search result already gave: 371 candidatures, 41 places, taux d'accès non affiché pour alternance. That's the essential. I could read it but I have limited searches. Let me prioritize: suites + chercher_connaissance. Maybe also lire_fiche on Grenoble alternance (mm:1602648JDJZ8) to check details? Hmm. The question is "Toulouse Capitole ou ailleurs" — the main comparison is Toulouse options vs elsewhere. I think the data I have suffices for Grenoble. Actually, let me read the Grenoble alternance fiche in detail to be thorough — it's one of my top recommendations for alternance near Toulouse. And maybe Aix-Marseille (mm:1800801WSTY6, 50 places). Hmm.
+
+Let me think about what the answer needs:
+
+Structure:
+1. Essentiel: À Toulouse, quatre masters MIAGE (Capitole + trois parcours à l'Université de Toulouse), mais aucun n'est proposé en alternance d'après mes sources ; pour l'alternance, il faut regarder ailleurs (19 MIAGE en alternance en France, dont Grenoble, Aix-Marseille et Côte d'Azur sont les plus proches).
+
+2. Les MIAGE toulousains (avec chiffres):
+- Capitole MIAGE Formation Initiale: 65 places, taux d'accès 31%, 564 candidatures, 67,7% d'admis venant de licence générale, 47,7% du même établissement.
+- IAN, IDP, ITN (Université de Toulouse): 17 places chacun, taux d'accès 6%/15%/23%, quasi tous venant de licence générale, forte part du même établissement (94/88/87%).
+- Insertion: Capitole 47,66% en emploi salarié à 12 mois (promo 2024) vs 79,59% pour le MIAGE de Toulouse III (IAN/IDP/ITN); salaires médians 2460€ vs 2510€ (promo 2022).
+
+Hmm wait — should I double-check the attribution? The IAN/IDP/ITN insertion is labeled "Université Toulouse III - Paul Sabatier". So the "Université de Toulouse" fiches map to Sabatier for insertion. I'll present it as: pour ces trois parcours, l'insertion publiée est celle du master MIAGE de Toulouse III – Paul Sabatier. Hmm, this is getting complicated. Maybe simpler: give the insertion figures with their exact scope as the tool states. Actually, hmm — is it possible that IAN/IDP/ITN are M2 parcours co-habilités... The cleanest: "l'insertion publiée pour ces trois parcours est celle de l'ensemble du master MIAGE de l'université Toulouse III – Paul Sabatier". OK.
+
+Actually wait, I realize I should double-check something: are IAN/IDP/ITN perhaps the M2 specialities OF the Capitole MIAGE? No — they're listed under "Université de Toulouse" and insertion maps to Sabatier. And Capitole's own insertion (107 diplômés) is separate. So two establishments. Fine.
+
+Hmm, one more consideration: the student says "Toulouse Capitole ou ailleurs ?" — they specifically name Capitole. So they probably know Capitole has MIAGE. My answer: Capitole is a solid option (65 places, taux d'accès 31% — the most accessible of the Toulouse four), but no alternance per my sources; the three other Toulouse parcours are much more selective (6-23%) and recruit mostly internally (86-94% same establishment) — as an external candidate from... wait, the student is in L3 MIASHS in Toulouse — at which university? MIASHS in Toulouse... UT1 Capitole has MIASHS? Actually MIASHS licences exist at... Toulouse: UT2 Jean Jaurès has MIASHS? Hmm. The student didn't say which university. If they're at Capitole, the 47.7% same-establishment is good news. I shouldn't assume. I could note: "si ta L3 est à Capitole, c'est un atout : 47,7% des admis venaient du même établissement". Hmm, but I don't know where their L3 is. MIASHS Toulouse — I believe UT1 Capitole offers MIASHS (économie-gestion oriented)... Actually, "MIASHS" at Toulouse: UT2J has "mathématiques et informatique appliquées aux sciences humaines et sociales"? I genuinely don't know. I'll phrase conditionally.
+
+3. MIAGE en alternance ailleurs: 19 masters. Les plus proches de Toulouse:
+- Grenoble UGA (M1 MIAGE, apprentissage): 41 places (2025), 371 candidatures — attention, absent de MonMaster 2026 dans mes sources, à vérifier.
+- Aix-Marseille: 50 places.
+- Côte d'Azur (Biot): 6 places.
+- Plus loin: Rennes (25 places, 818 candidatures), Nantes (19 et 20 places), Orléans (37), Amiens (45), Paris (Nanterre, Paris Cité, Saclay, Paris 1, PSL-Dauphine), Lille (5), Nancy (3), Antilles (15).
+
+Note: taux d'accès non affiché pour la plupart des masters en alternance (la fiche publique ne l'affiche pas — per the data, "taux d'accès non affiché pour un master en alternance (règle de la page)" for the S2 ones; for S1 ones "la fiche publique n'affiche pas ce chiffre pour ce master"). So I can say: MonMaster n'affiche pas le taux d'accès de la plupart de ces masters en alternance.
+
+4. MIASHS → MIAGE: check suites result (pending).
+
+5. MonMaster procedure: candidatures... (pending chercher_connaissance).
+
+6. Conclusion/recommendation: Si rester à Toulouse prime, Capitole (formation initiale) est la voie la plus ouverte; si l'alternance est un critère dur, regarde Grenoble/Aix/Biot. Et une question de suite: "Tu veux que je compare en détail le MIAGE de Capitole avec celui de Grenoble en alternance ?" — one proposition only.
+
+Wait — one thing to verify: the alternance=true filter — does it mean the master offers alternance, or is entirely in alternance? The filter is "alternance" boolean. The results include masters like "M1 MIAGE - Ingénierie logicielle pour le Web Apprentissage (PR707)" — explicitly apprenticeship tracks. And Paris 1 "Intelligent Business informatics" — hmm, that one doesn't say alternance in the title but was returned by the filter. So the filter = "propose l'alternance" presumably. OK, I'll say "19 proposent une voie en alternance".
+
+Also note: Bordeaux "Sciences du numérique et management" — MIAGE network? It's under the MIAGE mention. Not alternance though. Not needed.
+
+Now, about the truncation: general search 39 found, 20 shown. The alternance search: 19 found, all shown (not truncated). So I can say: 39 masters MIAGE dans mes sources, dont 19 avec alternance. For the "elsewhere" list I'll cite the alternance ones (complete list of 19). Good.
+
+Distances: I shouldn't invent. I can order by rough geography: "les plus proches de Toulouse : Grenoble, Aix-Marseille, Biot (Côte d'Azur)". That's safe general knowledge (not a chiffre de formation).
+
+Let me also double check the Grenoble situation: two fiches — mm:1602648J4HBQ "M1 - MIAGE" (initial, 45 places, 21% taux d'accès, 208 candidatures) and mm:1602648JDJZ8 (alternance, session 2025 data: 371 candidatures, 41 places, absent from MonMaster 2026). Interesting: the alternance track has more candidatures (371) than the initial (208). And the alternance fiche is "absent de MonMaster 2026" — meaning for the 2027 campaign it may or may not return; data is from 2025. I should flag: "dans mes sources, ce master apprentissage n'a pas reparu sur MonMaster 2026 — vérifie sur MonMaster".
+
+Hmm wait, actually — "master absent de MonMaster 2026" — the current campaign (2026) already happened (we're October 2026; MonMaster 2026 campaign = admissions for rentrée 2026). The student will apply for rentrée 2027 (campaign MonMaster 2027, opening ~Feb-March 2027). So "absent de MonMaster 2026" means it wasn't offered for rentrée 2026. Flag it.
+
+Also Lorraine Nancy: 3 places (2025), absent from 2026. Antilles: 15 places. These are less relevant for a Toulouse student.
+
+Now the calls. Let me do:
+1. suites(mention="Mathématiques et informatique appliquées aux sciences humaines et sociales")
+2. chercher_connaissance(question="calendrier candidatures MonMaster master 2027", theme="T2")
+
+Both independent — same block.
+
+Then final answer. Let me also think about whether I need lire_fiche on any alternance master. The search results give places + candidatures for each. Taux d'accès mostly unavailable. For the answer, places and candidatures suffice. I might skip extra reads to stay within budget. Actually, the instructions say "Avant de citer une formation, lis sa fiche : son coût, son alternance et ses salaires sont dans le détail". Hmm — "Avant de citer une formation, lis sa fiche". I'm citing many formations (the 19 alternance ones). Reading all is impossible (5 max per call, and limited searches). The search results themselves contain the key figures (places, candidatures) — the rule about reading applies when the question demands detail not already in the result ("lis celles qui répondent à la question, si ce qu'elle demande n'est pas déjà dans le résultat de la recherche"). The question asks where to do a MIAGE in alternance — the search gives places/candidatures per master, which answers it. For the top recommendations (Grenoble, Aix, Biot), maybe I should read at least Grenoble's alternance fiche for detail? I have its numbers already. Cost of masters: "coût des masters non collecté" per the Toulouse fiches — same for all masters presumably. Salaires: not per-master in MonMaster; InserSup national per mention exists (65.12% emploi 12 mois, national). I have that from the Toulouse fiches (national MIAGE: 65.12% emploi salarié à 12 mois, promo 2024, national). Good — I can cite that as national.
+
+OK here's my plan: two more calls (suites + chercher_connaissance), then write.
+
+Actually — also worth considering: should I check whether Capitole MIAGE has an apprenticeship M2 via chercher_connaissance? No — chercher_connaissance covers procedures, not specific formations. The right move: say "aucune voie en alternance n'apparaît dans mes sources pour les MIAGE toulousains ; vérifie sur la page du master". 
+
+Let me also reconsider: the student asked "Toulouse Capitole ou ailleurs ?" — maybe they're also implicitly asking about admission chances. I have: Capitole 31% taux d'accès (the highest among Toulouse's four), rang dernier appelé 177. IAN 6%, IDP 15%, ITN 23%. And the internal-recruitment shares. For an L3 MIASHS student in Toulouse (likely at UT1 or UT2J), Capitole is the natural target. Note: 67.7% of Capitole's admis come from licence générale — MIASHS is a licence générale, good. 
+
+One more useful thing: the suites check on MIASHS mention → which masters are compatible. If MIAGE is listed as compatible, great: "le ministère juge ta mention compatible avec le master MIAGE". If not listed... then I'd say the MIAGE masters themselves define their admission criteria (MonMaster fiches list "attendus"), and MIASHS is a licence générale with maths+info — typically accepted. But I must not assert compatibility without the tool. Let me call and see.
+
+Also the "deux candidatures" thing? No, that's PASS/LAS. Not relevant.
+
+MonMaster procedure: number of vœux? I recall MonMaster allows up to 15 vœux... but I need a section to cite. Let me query chercher_connaissance about "combien de vœux MonMaster candidature master calendrier". One query, theme T2. The question param max 300 chars. "Calendrier de la campagne MonMaster et nombre de vœux possibles" — good.
+
+Let me write the calls now.
+
+After getting results, structure the final answer:
+
+**L'essentiel (1-2 phrases):** À Toulouse tu as quatre masters MIAGE — celui de Toulouse Capitole et trois parcours de l'Université de Toulouse — mais aucun n'apparaît en alternance dans mes sources ; pour une alternance il faudra partir, et 19 MIAGE la proposent en France, les plus proches étant Grenoble, Aix-Marseille et Sophia Antipolis/Biot.
+
+**À Toulouse (4 masters):**
+- MIAGE Formation Initiale, Toulouse Capitole [[mm:1602749UV67P]] : [[mm:1602749UV67P#Capacité d'accueil]] places, taux d'accès [[...#Taux d'accès]], [[...#Nombre de candidatures...]] candidatures, [[...#Part d'admis venant de licence générale]] venant de licence, [[...#Part d'admis venant du même établissement]] du même établissement.
+- IAN [[mm:1602749UAIG8]] : 17 places, taux d'accès 6%, 94% même établissement.
+- IDP [[mm:1602749UI1XD]] : 17 places, 15%, 88%.
+- ITN [[mm:1602749UX

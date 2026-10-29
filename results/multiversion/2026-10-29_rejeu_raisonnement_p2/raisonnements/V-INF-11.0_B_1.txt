@@ -1,0 +1,14 @@
+The student is in terminale générale in Marseille, 11/20 average, dropped spé maths, doing maths complémentaires, wants computer science. Question: does he have a chance at BUT Informatique in Aix or Arles, or should he aim for fac (licence)?
+
+I found:
+- BUT Informatique Aix-en-Provence [[psup:2701]]: 108 places, taux d'accès 24%
+- BUT Informatique Arles [[psup:2815]]: 56 places, taux d'accès 44%
+- Licences info at AMU Marseille: several with taux d'accès 32-44%
+
+I should read the fiches of the two BUTs to get more detail — especially the répartition des admis (bac profile, mention) which helps situate his chances with 11 average and maths complémentaires. Let me read the BUT fiches and maybe the licence fiche too. I can read up to 5 in one call.
+
+Let me read psup:2701, psup:2815, and maybe psup:39214 (licence portail Descartes Saint-Charles) to compare. Actually the question is "BUT info à Aix ou Arles ou je vise la fac ?" — so I should give him info on both BUTs and the licence option. Reading the two BUT fiches with detail would give me the répartition des admis (mentions, bacs). Let me also read the licence fiche.
+
+I'll do one lire_fiche call with ids [psup:2701, psup:2815, psup:39214] — detail maybe true to get more. Actually, the essential (taux d'accès, places, répartition des admis par bac, candidats, insertion) is by default. The répartition des admis par bac is included by default. But mentions? "part des admis avec mention" might be in detail. Let me use detail=true for the two BUTs to get the full picture. Actually I can mix: lire_fiche with ids and detail=true for all three.
+
+Let me do that.

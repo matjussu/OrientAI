@@ -1,0 +1,27 @@
+L'élève est en bac pro CIEL (Cybbersécurité, Informatique et réseaux, ELectronique) à Rennes, l'ancien Systèmes Numériques. Il veut continuer en informatique. Il hésite entre BTS SIO et BTS CIEL option informatique et réseaux. Il demande aussi ses chances.
+
+Je dois :
+1. Enregistrer son profil (bac pro CIEL, Rennes, terminale, info)
+2. Chercher les formations BTS SIO et BTS CIEL près de Rennes
+3. Lire les fiches pour les taux d'accès et la part des admis néo-bacheliers pro
+4. Répondre sur la différence entre les deux BTS
+
+Le profil : niveau terminale, voie professionnelle, spécialité bac pro CIEL, commune Rennes, interets info. Statut lyceen.
+
+Je vais faire mettre_a_jour_profil et chercher_formations en parallèle.
+
+Pour chercher_formations : BTS SIO et BTS CIEL près de Rennes. Les filières : « Services informatiques aux organisations » (SIO) et « Cybersécurité, informatique et réseaux, électronique » (CIEL). Je peux chercher les deux en un appel avec filieres = ["Services informatiques aux organisations", "Cybersécurité, informatique et réseaux, électronique"] et pres_de Rennes.
+
+Attends, il faut vérifier le nom exact de la filière CIEL. Le tool dit qu'un nom inconnu renvoie les noms proches. Je peux essayer directement.
+
+Je vais faire :
+1. mettre_a_jour_profil
+2. chercher_formations avec filières SIO et CIEL, pres_de Rennes rayon 50km, types bts
+
+Ces deux appels sont indépendants, je peux les faire ensemble.
+
+Ensuite je lirai les fiches des formations trouvées pour les taux d'accès et parts de bac pro.
+
+Pour ses chances : le taux d'accès n'est pas une chance d'être admis, mais je peux donner le taux d'accès et la part des admis néo-bacheliers pro, qui sont des indicateurs pertinents pour un élève de bac pro. Je peux aussi filtrer part_bac_pro_min pour voir quelles formations recrutent des bacs pro.
+
+Allons-y.

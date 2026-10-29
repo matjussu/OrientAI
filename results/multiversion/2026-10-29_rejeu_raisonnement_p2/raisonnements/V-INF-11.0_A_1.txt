@@ -1,0 +1,68 @@
+The search for BUT info near Marseille (60 km) found only 1: IUT Aix-Marseille site Aix-en-Provence. The student mentioned "BUT info à Aix ou Arles" — Arles doesn't seem to have a BUT info. Let me check: the search within 60 km found only Aix. Arles is about 70-75 km from Marseille by air? Actually Arles is ~65-70 km from Marseille. Let me search with a wider radius to check if there's a BUT info in Arles. Actually, IUT d'Arles is part of Aix-Marseille Université but it doesn't have a BUT Informatique — it has BUT R&T (Réseaux et télécommunications) and MMI. Let me verify by searching wider radius, e.g., 100 km, to see all BUT info options around. Also, maybe search for the Arles BUT specifically.
+
+Also I should read the fiche of the BUT info Aix to get details: taux d'accès 24%, places 108. Also check part of admis with bac général, and maybe the "candidats" numbers. Let me read the fiche with detail to get more info (e.g., number of candidates, répartition).
+
+Also, the student asks "j'ai une chance en BUT info à Aix ou Arles ou je vise la fac ?" So I should compare BUT info Aix vs licences info at AMU. Let me read the BUT fiche and maybe compare with licences.
+
+Let me do:
+1. chercher_formations with pres_de Marseille rayon 100 km, types but, filieres Informatique — to check Arles and other options (Toulon? Toulon is ~50 km from Marseille. Hmm, Toulon has a BUT info? IUT de Toulon has BUT info? Actually IUT Toulon offers BUT Informatique? I think IUT de Toulon offers BUT Réseaux et Télécommunications... not sure. Let me search.)
+
+Wait, the first search with 60 km found only 1 formation. Toulon is about 50 km from Marseille as the crow flies, so if IUT Toulon had a BUT info it would have appeared. It didn't, so within 60 km there's only Aix. Arles is ~66 km from Marseille by air, so let me search 100 km to include Arles and Avignon (Avignon is ~85 km). Avignon Université has a BUT info? IUT d'Avignon offers BUT Informatique? Actually, IUT Avignon Université offers BUT Informatique? Hmm, I believe IUT d'Avignon has BUT Informatique... not sure. Let me search.
+
+2. lire_fiche for psup:2701 (BUT info Aix) with detail — to get candidats, répartition des admis, etc.
+
+3. Maybe lire_fiche for the licences to compare. The question: "j'ai une chance en BUT info à Aix ou Arles ou je vise la fac?" — I should give the BUT info Aix numbers (taux d'accès 24%, places 108) and licence numbers. Maybe use comparer for BUT Aix vs licence St Charles (Marseille). But the licences are 5 different ones. The student is in Marseille, so Marseille sites are most relevant (St Charles, Luminy, distanciel). Aix is also possible.
+
+Let me do the searches in parallel:
+- chercher_formations: pres_de Marseille 100 km, types but, filieres Informatique (to check Arles/Avignon/Toulon)
+- lire_fiche: psup:2701 detail=true
+
+Then depending on results, maybe read licence fiches or compare.
+
+Actually, I could also read the licence fiches in the same call batch since they're independent. lire_fiche accepts up to 5 ids. Let me read psup:2701 (BUT) with detail, and the licences. But lire_fiche with ids up to 5 — I can do one call with ids [2701] detail, and another with the licence ids. Actually let me think about what's needed.
+
+The question is about chances: BUT info Aix (taux d'accès 24%) vs fac (licences info AMU, taux d'accès 32-47%). I should also mention the number of candidates and maybe the répartition of admis. For a complete answer, I might want details on the BUT: how many candidates, part of admis with mention. The fiche detail would give that.
+
+Let me batch:
+1. chercher_formations pres_de Marseille 100km but info (check Arles)
+2. lire_fiche ids [psup:2701] detail=true
+3. lire_fiche ids [psup:39214, psup:39215, psup:39213, psup:48592] — the licences. Hmm, that's 4 licences + 1 BUT = 5. I could do one lire_fiche call with all 5 ids but detail=false. But I want detail on the BUT. Actually detail=true for all 5 might give a lot. Let me do two calls: one for BUT with detail, one for licences without detail (essentiel: taux d'accès, places, répartition admis par bac, candidats, insertion). The essentiel already includes candidats and répartition. That's probably enough.
+
+Actually wait — the search results already give places and taux d'accès for licences. The essentiel fiche would add candidats and répartition des admis. For the answer, useful: BUT info Aix: 108 places, taux d'accès 24%, candidats ~? For licences: places, taux d'accès. The répartition of admis (bac général %) could be useful context but not essential.
+
+Let me keep it focused: the student asks about chances. Key numbers: taux d'accès (part des candidats qui ont reçu une proposition), places, candidats. I'll read the BUT fiche in detail and the licences' essential info.
+
+Also, should I check Arles specifically? The student said "BUT info à Aix ou Arles". My 60 km search found only Aix. Arles is farther. Let me search 100 km to be thorough. If nothing in Arles, I can say there's no BUT info in Arles in my sources (IUT Arles offers other things). Actually, let me also check what Arles offers in info domain — maybe BUT R&T or MMI? The student wants "info". Hmm, but the question is specifically BUT info. Let me just check the 100 km search for BUT info, and maybe also check Arles formations in info domaines. Actually, to be helpful: if there's no BUT info in Arles, I could mention what Arles offers in the info domain (e.g., BUT MMI? R&T?). Let me search: communes ["Arles"], domaines ["info"], types ["but"]. That would show what's in Arles in info.
+
+Let me batch all:
+1. chercher_formations: pres_de Marseille 100 km, types ["but"], filieres ["Informatique"]
+2. chercher_formations: communes ["Arles"], domaines ["info"], types ["but"] — what BUT in Arles in info domain
+3. lire_fiche: ids ["psup:2701"], detail=true
+4. lire_fiche: ids ["psup:39214", "psup:39215", "psup:39213", "psup:48592"] — licences essentiel
+
+Wait, psup:39217 is also a licence info Luminy (10 places). That's 5 licences total. lire_fiche max 5 ids. I could include 39217 instead of one. Hmm. The two Luminy ones: 39215 (35 places) and 39217 (10 places). Both are "Licence - Informatique - Portail René Descartes" at Luminy. Odd — maybe one is an apprenticeship version? Let me read all 5 licences... but then I can't read the BUT in the same call. I can do two lire_fiche calls in the same batch (they're independent). One with BUT detail, one with 5 licence ids? Max 5 ids per call. So: call A: ids [2701] detail=true; call B: ids [39213, 39214, 39215, 39217, 48592] detail=false. That works — 5 ids in call B.
+
+Actually, do I need all 5 licences? The student is in Marseille. Relevant: St Charles (Marseille), Luminy (Marseille), distanciel (Marseille), Aix (Montperrin). All are relevant since he asked "ou je vise la fac". Yes, read all 5.
+
+Hmm, but maybe I don't need detail on licences — essentiel gives taux d'accès, places, répartition admis par bac, candidats, insertion. Good.
+
+Also for the BUT fiche detail: cost, alternance, salaires. The BUT info Aix — alternance possible in 2nd/3rd year typically. Detail would show. Useful for the answer? The question is about chances, but a bit of context on the BUT (alternance) could help. Keep it brief though.
+
+Let me also think: should I search for other BUT info options farther (Avignon ~85 km, Toulon)? The 100 km search will reveal them. Nice for completeness: "within 100 km, only Aix (and maybe Avignon/Toulon)".
+
+Also the student's profile: 11 de moyenne, maths complémentaires (dropped spé maths). For BUT info, the typical admitted profile: bac général with maths/NSI. With 11 average and maths complémentaires, BUT info Aix at 24% taux d'accès is a stretch but possible. Licences at 32-47% are more accessible. I shouldn't turn taux d'accès into "chances" — I must be careful: "Le taux d'accès n'est pas une chance d'être admis". I can say: sur 100 candidats, 24 ont reçu une proposition — that's what the taux d'accès measures. And note that a licence info is less demandée relatively.
+
+Also, maybe check the répartition des admis by bac and by mention for the BUT — the fiche detail might show the profile of admis (e.g., % with mention bien). That would help situate. Let me read with detail=true.
+
+Let me make the calls now. All independent:
+
+1. chercher_formations: pres_de {commune: "Marseille", rayon_km: 100}, types ["but"], filieres ["Informatique"]
+2. chercher_formations: communes ["Arles"], domaines ["info"], types ["but"]
+3. lire_fiche: ids ["psup:2701"], detail=true
+4. lire_fiche: ids ["psup:39213", "psup:39214", "psup:39215", "psup:39217", "psup:48592"]
+
+Wait — call 1 with 100 km might return the same Aix one plus others. Fine.
+
+Actually, for call 2, maybe better: communes ["Arles"], domaines ["info"] without types filter, to see everything in Arles related to info (BUT, BTS, licences?). The student asked about BUT info in Arles specifically. If there's no BUT info in Arles, showing what Arles does have in info (e.g., BUT R&T, MMI, BTS) could be a helpful addition. But careful not to overload. Let me do domaines ["info"] with no type filter, limit 20. Hmm, but that could return many BTS. Let me keep types ["but"] to check BUT in Arles in info domain — that answers "BUT info à Arles" and nearby alternatives like R&T/MMI which are info-adjacent. Actually domaines "info" covers informatique-related. OK.
+
+Let me make the calls.

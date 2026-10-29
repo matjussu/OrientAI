@@ -1,0 +1,27 @@
+L'élève est en L3 MIASHS à Toulouse, veut faire un master MIAGE, si possible en alternance. Question : Toulouse Capitole ou ailleurs ?
+
+Je dois :
+1. Enregistrer le profil (bac+3 en cours, étudiant, Toulouse, alternance souhaitée, domaine info/éco-gestion).
+2. Chercher les masters MIAGE en alternance, près de Toulouse et ailleurs en France.
+
+Je vais utiliser chercher_masters avec mention_contient "MIAGE" et alternance true. Aussi une recherche sans filtre alternance pour voir tous les MIAGE. Et peut-être une recherche près de Toulouse.
+
+Appelons :
+- mettre_a_jour_profil : niveau_actuel bac+2 (L3 = bac+2 en cours ? Non, L3 c'est bac+2 acquis, en cours de 3e année. L'élève est en L3, donc il a validé L2, il est bac+2... En fait "niveau_actuel" : L3 en cours = bac+2 validé. Hmm, mais on peut dire bac+2 ou bac+3 ? L3 = 3e année de licence en cours, donc niveau actuel bac+2. Mais pour simplifier, l'élève est en L3, donc il a un niveau bac+2 acquis. Je vais mettre "bac+2"... En fait, c'est ambigu. L3 en cours signifie qu'il est en 3e année après le bac, donc il a fait 2 ans. Le champ enum va de seconde à bac+5. "bac+2" semble le plus juste pour quelqu'un en L3 (il a validé 2 ans). Mais on pourrait aussi dire bac+3 s'il est en fin de L3. Nous sommes en octobre 2026, il vient d'entrer en L3. Donc bac+2 validé, niveau actuel bac+2. Hmm, mais en fait "niveau actuel" pourrait vouloir dire l'année en cours. L3 = 3e année post-bac = bac+2 en cours. Je vais mettre bac+2. Attends, réfléchissons : quelqu'un en terminale a niveau "terminale". Quelqu'un en L1 a "bac_obtenu". Quelqu'un en L2 a "bac+1". Quelqu'un en L3 a "bac+2". Oui, c'est cohérent : le niveau actuel = années validées. Donc bac+2.
+
+- statut : etudiant
+- commune : Toulouse
+- alternance : souhaitee
+- interets : MIAGE, informatique, éco-gestion ? Je peux mettre ["MIAGE", "informatique"].
+
+Recherches masters :
+1. chercher_masters avec mention_contient "MIAGE", alternance true — tous les MIAGE en alternance en France.
+2. chercher_masters avec mention_contient "MIAGE" sans filtre alternance — pour voir le total et comparer.
+
+Ces deux appels sont indépendants, je peux les faire ensemble avec mettre_a_jour_profil.
+
+Ensuite, selon les résultats, je lirai les fiches des masters pertinents (Toulouse Capitole et autres villes) pour comparer : capacité, taux d'accès, alternance.
+
+La question porte sur "Toulouse Capitole ou ailleurs ?" — donc je dois chercher le MIAGE de Toulouse Capitole et les alternatives. Je vais chercher tous les MIAGE en alternance, puis peut-être trier par proximité ou présenter les principaux.
+
+Faisons les appels.

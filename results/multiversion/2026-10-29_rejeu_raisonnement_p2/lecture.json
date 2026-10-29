@@ -1,0 +1,458 @@
+{
+ "V-INF-03.0": {
+  "A": {
+   "latence_s": 123.88,
+   "erreur": null,
+   "secours": "fiches",
+   "cout_facture_usd": 0.089431,
+   "longueur_reponse": 6574,
+   "appels": [
+    {
+     "rang": 0,
+     "fournisseur": "scaleway",
+     "secondes": 8.51,
+     "fin": "tool_calls",
+     "echec": null,
+     "secours": null,
+     "jetons_raisonnement": 502,
+     "sortie": 635,
+     "caracteres": 1840,
+     "comptage": {
+      "libelles": 0.273,
+      "meme_proposition": 0.0,
+      "forme_jetons": 0.636,
+      "autre": 0.364,
+      "blocs": 11
+     }
+    },
+    {
+     "rang": 1,
+     "fournisseur": "scaleway",
+     "secondes": 1.37,
+     "fin": "tool_calls",
+     "echec": null,
+     "secours": null,
+     "jetons_raisonnement": 40,
+     "sortie": 118,
+     "caracteres": 156,
+     "comptage": {
+      "libelles": 0.0,
+      "meme_proposition": 0.0,
+      "forme_jetons": 0.5,
+      "autre": 0.5,
+      "blocs": 2
+     }
+    },
+    {
+     "rang": 2,
+     "fournisseur": "scaleway",
+     "secondes": 5.94,
+     "fin": "tool_calls",
+     "echec": null,
+     "secours": null,
+     "jetons_raisonnement": 458,
+     "sortie": 502,
+     "caracteres": 1584,
+     "comptage": {
+      "libelles": 0.143,
+      "meme_proposition": 0.0,
+      "forme_jetons": 0.429,
+      "autre": 0.571,
+      "blocs": 7
+     }
+    },
+    {
+     "rang": 3,
+     "fournisseur": "scaleway",
+     "secondes": 20.01,
+     "fin": "tool_calls",
+     "echec": null,
+     "secours": null,
+     "jetons_raisonnement": 725,
+     "sortie": 775,
+     "caracteres": 3012,
+     "comptage": {
+      "libelles": 0.083,
+      "meme_proposition": 0.0,
+      "forme_jetons": 0.75,
+      "autre": 0.25,
+      "blocs": 12
+     }
+    },
+    {
+     "rang": 4,
+     "fournisseur": "scaleway",
+     "secondes": 82.27,
+     "fin": null,
+     "echec": "ReadTimeout",
+     "secours": null,
+     "jetons_raisonnement": null,
+     "sortie": null,
+     "caracteres": 25644,
+     "comptage": {
+      "libelles": 0.346,
+      "meme_proposition": 0.0,
+      "forme_jetons": 0.284,
+      "autre": 0.444,
+      "blocs": 81
+     }
+    }
+   ]
+  },
+  "B": {
+   "latence_s": 123.84,
+   "erreur": null,
+   "secours": "fiches",
+   "cout_facture_usd": 0.10499,
+   "longueur_reponse": 7437,
+   "appels": [
+    {
+     "rang": 0,
+     "fournisseur": "scaleway",
+     "secondes": 31.01,
+     "fin": "tool_calls",
+     "echec": null,
+     "secours": null,
+     "jetons_raisonnement": 1909,
+     "sortie": 2042,
+     "caracteres": 7055,
+     "comptage": {
+      "libelles": 0.222,
+      "meme_proposition": 0.0,
+      "forme_jetons": 0.593,
+      "autre": 0.296,
+      "blocs": 27
+     }
+    },
+    {
+     "rang": 1,
+     "fournisseur": "scaleway",
+     "secondes": 1.33,
+     "fin": "tool_calls",
+     "echec": null,
+     "secours": null,
+     "jetons_raisonnement": 40,
+     "sortie": 118,
+     "caracteres": 156,
+     "comptage": {
+      "libelles": 0.0,
+      "meme_proposition": 0.0,
+      "forme_jetons": 0.5,
+      "autre": 0.5,
+      "blocs": 2
+     }
+    },
+    {
+     "rang": 2,
+     "fournisseur": "scaleway",
+     "secondes": 6.97,
+     "fin": "tool_calls",
+     "echec": null,
+     "secours": null,
+     "jetons_raisonnement": 550,
+     "sortie": 594,
+     "caracteres": 2019,
+     "comptage": {
+      "libelles": 0.429,
+      "meme_proposition": 0.0,
+      "forme_jetons": 0.571,
+      "autre": 0.429,
+      "blocs": 7
+     }
+    },
+    {
+     "rang": 3,
+     "fournisseur": "scaleway",
+     "secondes": 11.81,
+     "fin": "tool_calls",
+     "echec": null,
+     "secours": null,
+     "jetons_raisonnement": 886,
+     "sortie": 977,
+     "caracteres": 3371,
+     "comptage": {
+      "libelles": 0.143,
+      "meme_proposition": 0.0,
+      "forme_jetons": 0.5,
+      "autre": 0.429,
+      "blocs": 14
+     }
+    },
+    {
+     "rang": 4,
+     "fournisseur": "scaleway",
+     "secondes": 65.98,
+     "fin": null,
+     "echec": "ReadTimeout",
+     "secours": null,
+     "jetons_raisonnement": null,
+     "sortie": null,
+     "caracteres": 19566,
+     "comptage": {
+      "libelles": 0.368,
+      "meme_proposition": 0.0,
+      "forme_jetons": 0.491,
+      "autre": 0.439,
+      "blocs": 57
+     }
+    }
+   ]
+  }
+ },
+ "V-INF-11.0": {
+  "A": {
+   "latence_s": 94.55,
+   "erreur": null,
+   "secours": null,
+   "cout_facture_usd": 0.110357,
+   "longueur_reponse": 1811,
+   "appels": [
+    {
+     "rang": 0,
+     "fournisseur": "scaleway",
+     "secondes": 12.65,
+     "fin": "tool_calls",
+     "echec": null,
+     "secours": null,
+     "jetons_raisonnement": 1072,
+     "sortie": 1240,
+     "caracteres": 3962,
+     "comptage": {
+      "libelles": 0.214,
+      "meme_proposition": 0.0,
+      "forme_jetons": 0.643,
+      "autre": 0.214,
+      "blocs": 14
+     }
+    },
+    {
+     "rang": 1,
+     "fournisseur": "scaleway",
+     "secondes": 32.78,
+     "fin": "tool_calls",
+     "echec": null,
+     "secours": null,
+     "jetons_raisonnement": 2611,
+     "sortie": 2768,
+     "caracteres": 9422,
+     "comptage": {
+      "libelles": 0.357,
+      "meme_proposition": 0.0,
+      "forme_jetons": 0.357,
+      "autre": 0.357,
+      "blocs": 28
+     }
+    },
+    {
+     "rang": 2,
+     "fournisseur": "scaleway",
+     "secondes": 44.28,
+     "fin": "stop",
+     "echec": null,
+     "secours": null,
+     "jetons_raisonnement": 3414,
+     "sortie": 3995,
+     "caracteres": 11915,
+     "comptage": {
+      "libelles": 0.326,
+      "meme_proposition": 0.0,
+      "forme_jetons": 0.209,
+      "autre": 0.605,
+      "blocs": 43
+     }
+    }
+   ]
+  },
+  "B": {
+   "latence_s": 92.65,
+   "erreur": null,
+   "secours": null,
+   "cout_facture_usd": 0.126078,
+   "longueur_reponse": 2089,
+   "appels": [
+    {
+     "rang": 0,
+     "fournisseur": "scaleway",
+     "secondes": 21.09,
+     "fin": "tool_calls",
+     "echec": null,
+     "secours": null,
+     "jetons_raisonnement": 2117,
+     "sortie": 2311,
+     "caracteres": 7982,
+     "comptage": {
+      "libelles": 0.241,
+      "meme_proposition": 0.0,
+      "forme_jetons": 0.414,
+      "autre": 0.414,
+      "blocs": 29
+     }
+    },
+    {
+     "rang": 1,
+     "fournisseur": "scaleway",
+     "secondes": 3.44,
+     "fin": "tool_calls",
+     "echec": null,
+     "secours": null,
+     "jetons_raisonnement": 453,
+     "sortie": 495,
+     "caracteres": 1631,
+     "comptage": {
+      "libelles": 0.333,
+      "meme_proposition": 0.0,
+      "forme_jetons": 0.333,
+      "autre": 0.5,
+      "blocs": 6
+     }
+    },
+    {
+     "rang": 2,
+     "fournisseur": "scaleway",
+     "secondes": 63.68,
+     "fin": "stop",
+     "echec": null,
+     "secours": null,
+     "jetons_raisonnement": 5483,
+     "sortie": 6150,
+     "caracteres": 19962,
+     "comptage": {
+      "libelles": 0.441,
+      "meme_proposition": 0.051,
+      "forme_jetons": 0.492,
+      "autre": 0.407,
+      "blocs": 59
+     }
+    }
+   ]
+  }
+ },
+ "V-INF-14.0": {
+  "A": {
+   "latence_s": 122.51,
+   "erreur": null,
+   "secours": "fiches",
+   "cout_facture_usd": 0.11225,
+   "longueur_reponse": 8050,
+   "appels": [
+    {
+     "rang": 0,
+     "fournisseur": "scaleway",
+     "secondes": 6.72,
+     "fin": "tool_calls",
+     "echec": null,
+     "secours": null,
+     "jetons_raisonnement": 776,
+     "sortie": 895,
+     "caracteres": 2618,
+     "comptage": {
+      "libelles": 0.1,
+      "meme_proposition": 0.0,
+      "forme_jetons": 0.1,
+      "autre": 0.8,
+      "blocs": 10
+     }
+    },
+    {
+     "rang": 1,
+     "fournisseur": "scaleway",
+     "secondes": 86.68,
+     "fin": "tool_calls",
+     "echec": null,
+     "secours": null,
+     "jetons_raisonnement": 8321,
+     "sortie": 8448,
+     "caracteres": 29771,
+     "comptage": {
+      "libelles": 0.3,
+      "meme_proposition": 0.0,
+      "forme_jetons": 0.443,
+      "autre": 0.471,
+      "blocs": 70
+     }
+    },
+    {
+     "rang": 2,
+     "fournisseur": "scaleway",
+     "secondes": 23.53,
+     "fin": null,
+     "echec": "ReadTimeout",
+     "secours": null,
+     "jetons_raisonnement": null,
+     "sortie": null,
+     "caracteres": 7544,
+     "comptage": {
+      "libelles": 0.125,
+      "meme_proposition": 0.0,
+      "forme_jetons": 0.5,
+      "autre": 0.375,
+      "blocs": 16
+     }
+    }
+   ]
+  },
+  "B": {
+   "latence_s": 123.83,
+   "erreur": null,
+   "secours": "fiches",
+   "cout_facture_usd": 0.062933,
+   "longueur_reponse": 8050,
+   "appels": [
+    {
+     "rang": 0,
+     "fournisseur": "scaleway",
+     "secondes": 8.35,
+     "fin": "tool_calls",
+     "echec": null,
+     "secours": null,
+     "jetons_raisonnement": 434,
+     "sortie": 535,
+     "caracteres": 1631,
+     "comptage": {
+      "libelles": 0.0,
+      "meme_proposition": 0.0,
+      "forme_jetons": 0.25,
+      "autre": 0.75,
+      "blocs": 8
+     }
+    },
+    {
+     "rang": 1,
+     "fournisseur": "scaleway",
+     "secondes": 17.25,
+     "fin": "tool_calls",
+     "echec": null,
+     "secours": null,
+     "jetons_raisonnement": 1504,
+     "sortie": 1578,
+     "caracteres": 5393,
+     "comptage": {
+      "libelles": 0.188,
+      "meme_proposition": 0.0,
+      "forme_jetons": 0.438,
+      "autre": 0.5,
+      "blocs": 16
+     }
+    },
+    {
+     "rang": 2,
+     "fournisseur": "scaleway",
+     "secondes": 93.89,
+     "fin": null,
+     "echec": "ReadTimeout",
+     "secours": null,
+     "jetons_raisonnement": null,
+     "sortie": null,
+     "caracteres": 26061,
+     "comptage": {
+      "libelles": 0.273,
+      "meme_proposition": 0.0,
+      "forme_jetons": 0.348,
+      "autre": 0.47,
+      "blocs": 66
+     }
+    }
+   ]
+  }
+ }
+}

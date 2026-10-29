@@ -1,0 +1,36 @@
+L'élève est à Marseille, 11 de moyenne, a arrêté la spé maths en terminale, fait maths complémentaires. Il veut faire de l'informatique. Il demande s'il a une chance en BUT info à Aix ou Arles, ou s'il doit viser la fac (licence).
+
+Je dois :
+1. Enregistrer son profil (commune Marseille, moyenne 11, spécialités : maths complémentaires, intérêt info, niveau terminale).
+2. Chercher les BUT info à Aix et Arles, lire leurs fiches (taux d'accès, répartition des admis).
+3. Chercher aussi les licences info à Marseille/Aix pour comparer.
+
+D'abord, mettre à jour le profil et chercher les formations. Les appels sont indépendants : mettre_a_jour_profil, chercher_formations pour BUT info près de Marseille/Aix/Arles.
+
+Pour chercher les BUT info à Aix et Arles : chercher_formations avec types=["but"], filières=["Informatique"], communes=["Aix-en-Provence", "Arles"] ou pres_de Marseille. Mieux : chercher avec communes ["Aix-en-Provence","Arles","Marseille"] pour tout voir, filière Informatique, type but.
+
+Aussi chercher les licences info à Marseille (Aix-Marseille Université) pour la fac.
+
+Je peux faire ces appels en parallèle :
+- mettre_a_jour_profil : commune Marseille, moyenne 11, specialites ["maths_complementaires"], interets ["informatique"], niveau_actuel "terminale", voie_bac "generale" (probablement, maths complémentaires c'est voie générale).
+- chercher_formations : types ["but"], filieres ["Informatique"], communes ["Aix-en-Provence", "Arles", "Marseille"] — ou pres_de Marseille 50 km pour être sûr d'attraper tout. Utilisons pres_de Marseille rayon 50 km, types but, filière Informatique.
+- chercher_formations : types ["licence"], filières ["Informatique"], communes ["Marseille", "Aix-en-Provence"] pour la fac.
+
+Attention : la filière exacte « Informatique » — le BUT info s'appelle « Informatique » ou « Services informatiques aux organisations » (SIO, le BTS). Le BUT Informatique existe. Filieres ["Informatique"] devrait marcher.
+
+Faisons ces trois appels en parallèle. Ensuite je lirai les fiches des BUT info trouvés (Aix, Arles) et de la licence info à Marseille.
+
+Le profil : l'élève dit « je suis à Marseille », « 11 de moyenne », « arrêté la spé maths en terminale, fais maths complémentaires », « veux faire de l'info ». Niveau : terminale (il dit « en terminale »). Voie générale. pret_a_partir : il mentionne Aix et Arles, proches de Marseille, donc pas besoin de partir loin — mais il ne dit pas explicitement. Je peux mettre mobilite ou pas. Restons simple : commune Marseille, moyenne 11, specialites ["maths_complementaires"], interets ["informatique"], niveau_actuel "terminale", voie_bac "generale".
+
+Ensuite, pour répondre à « ai-je une chance » : le taux d'accès n'est pas une chance d'être admis, c'est la part des candidats qui ont reçu une proposition. Je dois donner les taux d'accès des BUT info Aix et Arles, la répartition des admis (bac général avec/sans maths), et comparer avec la licence info à Marseille. Aussi noter que maths complémentaires est acceptée pour le BUT info (mais ça, c'est une règle d'admission — je peux le dire via chercher_connaissance ? Peut-être pas nécessaire ; les fiches montrent la répartition des admis par bac, pas par spécialité).
+
+Je vais d'abord chercher les formations. Ensuite lire les fiches avec detail pour avoir la répartition des admis par bac et le taux d'accès.
+
+Appels parallèles :
+1. mettre_a_jour_profil
+2. chercher_formations (BUT info, pres_de Marseille 60 km)
+3. chercher_formations (licence info, Marseille/Aix)
+
+Pour la licence : filières ["Informatique"], types ["licence"], communes ["Marseille","Aix-en-Provence"]. La licence d'Aix-Marseille est à Marseille (Saint-Charles) et Aix (Arbois? Non, la licence info d'AMU est à Marseille Saint-Charles et à Aix? La licence informatique AMU est à Marseille et aussi à Aix-en-Provence? Il y a la licence informatique à Marseille (Saint-Charles) et le portail à Aix? Peu importe, la recherche le dira.)
+
+Allons-y.

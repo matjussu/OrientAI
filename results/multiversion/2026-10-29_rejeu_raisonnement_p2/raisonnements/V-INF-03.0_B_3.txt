@@ -1,0 +1,38 @@
+The student is in bac pro CIEL (formerly SN) in Rennes, wants to continue in IT: BTS SIO or BTS CIEL option A (informatique et réseaux). They ask which one and what their chances are.
+
+I have data on 4 formations near Rennes:
+- BTS SIO at Lycée Victor et Hélène Basch (public, Rennes): 35 places, taux d'accès 35%, 35% bac pro admis
+- BTS SIO at La Salle (privé, Rennes): 33 places, taux d'accès 87%, 35% bac pro
+- BTS CIEL option A at Lycée Bréquigny (public, Rennes): 30 places, taux d'accès 38%, 32% bac pro
+- BTS CIEL option A at Lycée Brocéliande, Guer (public, 38 km): 15 places, taux d'accès 49%, 40% bac pro
+
+Plus apprentissage options (Ynov, AFTEC, ESUP, Pole BTS alternance, UIMM, CMA).
+
+I should also check "Accès des terminales (pro)" which is in the detail — that would be very relevant for his chances as a bac pro student. The fiche mentions "Accès des terminales (pro)" among the 21 other chiffres. Let me read the detail for these 4 formations to get the "Accès des terminales (pro)" figure, which is the most relevant for his chances.
+
+Actually, that would be useful. Let me read with detail=true for the 4 formations. That gives me the access rate for terminale pro students specifically.
+
+Also, I should think about the difference between BTS SIO and BTS CIEL option A:
+- BTS SIO: services, two options (A: solutions d'infrastructure, systèmes et réseaux; B: solutions logicielles et applications métiers) — more oriented toward services, support, development
+- BTS CIEL option A: production, more technical, electronics + networks + cybersecurity
+
+The student is in bac pro CIEL, which is the direct continuation — CIEL bac pro leads naturally to BTS CIEL. But SIO is also accessible.
+
+I shouldn't assert content of formations without a source... The rules say: "Tout le reste (réformes et dates, modalités d'admission et de concours, nombre de tentatives, contenu d'une formation, calendrier, droits d'inscription, bourses, césure, réorientation, alternance) ne s'affirme que depuis une section rendue par chercher_connaissance dans cette conversation."
+
+Hmm, "contenu d'une formation" — I can't describe the content of BTS SIO vs BTS CIEL without a source from chercher_connaissance. Let me check if chercher_connaissance has something about BTS SIO vs BTS CIEL. The themes are about procedures (Parcoursup, MonMaster, admission, santé, diplômes/cursus/concours, réorientation, bourses, césure, handicap). T5 is "diplômes, cursus, concours" — maybe there's something about BTS content? Let me try.
+
+Actually, I could ask chercher_connaissance about the difference between BTS SIO and BTS CIEL, or about the BTS after bac pro. Let me do that, plus read the details of the 4 fiches.
+
+Let me do these calls together:
+1. lire_fiche with detail=true for the 4 formations (ids array, up to 5)
+2. chercher_connaissance about BTS CIEL / SIO content or bac pro access
+
+Actually for the "chances" question, the most relevant figures are:
+- Taux d'accès (part of candidates who received a proposal)
+- Répartition des admis bac pro (35%, 35%, 32%, 40%)
+- "Accès des terminales (pro)" — the rate at which terminale pro candidates got proposals, which is in the detail
+
+Let me read the details. And also ask chercher_connaissance about the difference between the two BTS (contenu) — maybe it has something on diplômes/cursus.
+
+Let me make both calls in parallel.

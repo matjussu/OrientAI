@@ -4,15 +4,17 @@ Par tour et par bras : chaque appel au cerveau (`appels_cerveau`), son aboutisse
 raisonnement, la longueur de son texte ; puis le comptage lexical de la section 2.3 sur le texte de chaque appel, motifs
 recopiés de la règle. Le classement des extraits (section 2.2) se fait à la lecture, dans le rapport, pas ici.
 Sorties : `lecture.json` et un fichier texte par appel dans `raisonnements/` (pour la lecture).
-Usage : .venv/bin/python results/multiversion/2026-10-29_rejeu_raisonnement/lire_rejeu.py
+Usage : .venv/bin/python results/multiversion/2026-10-29_rejeu_raisonnement/lire_rejeu.py [dossier du passage]
+(défaut : ce dossier ; passage 2 : results/multiversion/2026-10-29_rejeu_raisonnement_p2)
 """
 from __future__ import annotations
 
 import json
 import re
+import sys
 from pathlib import Path
 
-ICI = Path(__file__).resolve().parent
+ICI = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent
 BRAS = {"A": "v2r", "B": "v2r9"}
 MOTIFS = {
     "libelles": r"libellé|label|notion|Taux d'accès|Places|Candidats|Texte publié|exact (name|wording)",

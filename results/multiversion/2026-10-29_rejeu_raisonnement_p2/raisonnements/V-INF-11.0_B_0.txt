@@ -1,0 +1,65 @@
+L'élève est à Marseille, 11 de moyenne, a arrêté la spé maths en terminale (fait maths complémentaires), veut faire de l'info. Il demande s'il a une chance en BUT info à Aix ou Arles, ou s'il vise la fac (licence info).
+
+Je dois :
+1. Enregistrer le profil (commune Marseille, moyenne 11, spécialités : maths complémentaires, niveau terminale, domaine info)
+2. Chercher les BUT info à Aix et Arles, lire leurs fiches
+3. Chercher les licences info à Aix-Marseille (fac)
+4. Comparer les taux d'accès, la part des admis selon le profil
+
+D'abord, mettre à jour le profil. Ensuite chercher les formations.
+
+Le profil : terminale, voie générale, spécialités : maths complémentaires (il a arrêté maths, fait maths complémentaires). Il n'a pas dit sa deuxième spé. Intérêts : informatique. Commune : Marseille. Moyenne : 11.
+
+Je peux faire mettre_a_jour_profil et chercher_formations en parallèle ? Les recherches ne dépendent pas l'une de l'autre. Mais mettre_a_jour_profil est indépendant. Je peux tout faire dans le même bloc.
+
+Recherches à faire :
+- BUT info à Aix et Arles : chercher_formations avec filières "Informatique", types but, communes Aix-en-Provence, Arles. Ou mieux : trouver_formation "BUT informatique Aix" et "BUT informatique Arles". Mais chercher_formations avec filières ["Informatique"], types ["but"], communes ["Aix-en-Provence", "Arles"] serait bien. Attention : la filière "Informatique" — le BUT info. Il y a aussi "Services informatiques aux organisations" (SIO, c'est plutôt BTS SIO). Pour BUT, la filière est "Informatique".
+
+- Licence info à Marseille (Aix-Marseille Université) : chercher_formations avec filières ["Informatique"], types ["licence"], communes ["Marseille"].
+
+Je peux faire ces deux recherches en parallèle, plus mettre_a_jour_profil.
+
+Ensuite je lirai les fiches des formations trouvées (BUT Aix, BUT Arles, licence Marseille) pour avoir les taux d'accès, la répartition des admis (notamment la part des admis avec maths complémentaires ? La fiche donne la répartition par bac, et peut-être le détail par spécialité ? Le détail=true donne tout).
+
+L'important pour cet élève : 11 de moyenne, maths complémentaires. Le BUT info est sélectif. Les taux d'accès du BUT info Aix (IUT d'Aix-Marseille) et Arles (IUT Arles... en fait le BUT info à Arles est l'antenne d'Arles de l'IUT d'Aix-Marseille ? Non, l'IUT d'Aix-Marseille a un site à Aix et un à Arles. Le BUT informatique existe à Aix (Gaston Berger?) et à Arles). Je vais chercher.
+
+Aussi la licence info à Marseille (AMU, Luminy). La licence info AMU est aussi sélective (taux d'accès ~30-40% ?). Je dois lire les fiches.
+
+Je vais faire :
+1. mettre_a_jour_profil (commune Marseille, moyenne 11, niveau terminale, voie générale, spécialités maths_complementaires, interets informatique)
+2. chercher_formations : filières ["Informatique"], types ["but"], communes ["Aix-en-Provence", "Arles"]
+3. chercher_formations : filières ["Informatique"], types ["licence"], communes ["Marseille"]
+
+Tout en parallèle.
+
+Ensuite, lire les fiches des résultats (lire_fiche avec ids jusqu'à 5, detail=true peut-être pour voir la répartition par spécialité ? Le détail donne tout, y compris peut-être la part des admis par spécialité de bac — je crois que Parcoursup publie la répartition des admis par bac (général, techno, pro) et par mention, et aussi par spécialité ? Non, Parcoursup ne publie pas la répartition par spécialité. Mais la fiche détail peut donner des infos sur les profils. Je vais lire avec detail=true pour avoir le maximum).
+
+Ensuite je répondrai : avec 11 de moyenne et maths complémentaires, quelles sont les chances au BUT info d'Aix/Arles (taux d'accès, nombre de places, candidats), et la licence info de Marseille (taux d'accès). Je dois me souvenir : le taux d'accès n'est pas une chance d'être admis, c'est la part des candidats qui ont reçu une proposition. Je dois le dire correctement.
+
+Aussi, je peux mentionner d'autres options : BTS SIO à Marseille, licence info, etc. Mais restons sur sa question : BUT info Aix/Arles vs fac. Je peux élargir un peu : d'autres BUT info proches (Toulon ?). Mais sa question est précise. Je peux quand même mentionner les alternatives à Marseille (BTS SIO, licence info AMU). La question : "j'ai une chance en BUT info a Aix ou Arles ou je vise la fac ?" — donc il veut savoir si le BUT est atteignable avec son profil, sinon la fac.
+
+Je vais chercher aussi la licence info à Marseille. Peut-être aussi regarder le détail des fiches BUT pour voir la part des admis néo-bacheliers généraux, les mentions... Le détail peut inclure la part des admis avec mention TB/B/AB. Avec 11 de moyenne, la mention AB probablement. La fiche détail donne peut-être la répartition des admis par mention au bac.
+
+Allons-y. D'abord les appels parallèles.
+
+Pour chercher_formations BUT : filières ["Informatique"], types ["but"], communes ["Aix-en-Provence", "Arles"]. Attention : le paramètre filières prend des noms de filière ; "Informatique" devrait marcher. Sinon j'utiliserai domaines ["info"].
+
+Pour la licence : filières ["Informatique"], types ["licence"], communes ["Marseille"]. La licence info AMU est à Marseille (Luminy). Il peut y avoir aussi des licences "informatique" ailleurs. Je vais chercher.
+
+Je fais aussi mettre_a_jour_profil dans le même bloc.
+
+Ensuite, selon les résultats, je lirai les fiches (BUT Aix, BUT Arles, licence Marseille) avec detail=true, et peut-être comparer.
+
+Pour la réponse : je dois donner les taux d'accès, places, candidatures, répartition des admis (bac général, mentions), et dire que le taux d'accès n'est pas une chance personnelle. Avec 11 de moyenne et maths complémentaires, le BUT info reste très demandé ; la licence info AMU aussi sélective. Je peux suggérer de viser les deux + BTS SIO en filet de sécurité.
+
+Je dois aussi noter : maths complémentaires est acceptée pour le BUT info ? Les IUT info acceptent des profils avec maths complémentaires, mais la préférence va aux maths. Je ne peux pas affirmer de mémoire — c'est du contenu de formation/admission. Je peux peut-être chercher avec chercher_connaissance ? Non, ça concerne les procédures officielles. La question de savoir si maths complémentaires est acceptée en BUT info relève des attendus des formations, pas d'une procédure nationale. Je peux m'appuyer sur la répartition des admis si la fiche détail la donne (Parcoursup publie la répartition des admis par spécialité ? Non. Par bac et par mention seulement, je crois).
+
+Hmm, en fait les fiches Parcoursup publiques donnent : taux d'accès, effectif total des candidats, propositions, admis, répartition des admis par type de bac, par mention au bac, taux de boursiers, part des filles... Le détail de lire_fiche peut donner plus (insertion, salaires, coût, alternance). Je vais lire avec detail=true.
+
+Je ne dois pas affirmer que maths compl est acceptée ou non — je peux dire que la répartition des admis par spécialité n'est pas publiée, ou simplement m'en tenir aux chiffres. Je peux dire que les IUT regardent l'ensemble du dossier. Attention à ne pas inventer.
+
+Je peux aussi chercher les BTS SIO à Marseille pour le filet de sécurité ? Sa question ne le demande pas, mais "ou je vise la fac" suggère qu'il cherche un plan B. La fac = licence info. Je vais me concentrer sur : BUT Aix, BUT Arles, licence info Marseille. Peut-être mentionner brièvement le BTS SIO comme autre option à Marseille. Pour être complète sur la question, je peux faire une recherche BTS SIO Marseille aussi. Mais gardons le focus ; je peux le mentionner sans chiffres ? Non — si je cite une formation, je dois lire sa fiche. Je peux faire une recherche rapide en parallèle : filières ["Services informatiques aux organisations"], types ["bts"], communes ["Marseille"]. Ça enrichit la réponse avec un plan B local. C'est utile vu sa moyenne.
+
+Nombre de recherches limité par message — je fais 3 recherches + 1 mise à jour de profil en parallèle, puis 1-2 lectures de fiches. Ça devrait aller.
+
+Allons-y.

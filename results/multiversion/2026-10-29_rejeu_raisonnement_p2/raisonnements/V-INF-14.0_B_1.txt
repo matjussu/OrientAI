@@ -1,0 +1,40 @@
+The student is in L3 MIASHS in Toulouse, wants a MIAGE master, ideally in alternance. Question: Toulouse Capitole or elsewhere?
+
+Key findings:
+- Toulouse Capitole has "MIAGE - Formation Initiale" [[mm:1602749UV67P]] — 65 places, 564 candidatures, taux d'accès 31%. But it's "Formation Initiale" — not alternance.
+- Other Toulouse masters (Université de Toulouse — which is likely Toulouse Capitole too, since MIAGE is at Capitole): IAN (Ingénierie d'Affaires Numériques) [[mm:1602749UAIG8]], IDP (Ingénierie des Données et Protection) [[mm:1602749UI1XD]], ITN (Ingénierie de la Transformation Numérique) [[mm:1602749UXARB]]. These appear in the alternance=true search? Let me check: the alternance search returned 19 formations. The Toulouse ones (IAN, IDP, ITN) are NOT in the alternance list. Only "MIAGE - Formation Initiale" at Toulouse Capitole is in the first list. Wait, actually in the first list (all MIAGE), we see IAN, IDP, Formation Initiale, ITN. In the alternance list, none of the Toulouse ones appear. Hmm, but wait — the alternance list has 19 formations and shows... let me count what's shown: Nanterre (2), Paris Cité (1), Lille (1), Saclay (2), Grenoble (1), Paris 1 (2), Nantes (2), Rennes (1), Lorraine (1), Picardie (1), Orléans (1), Côte d'Azur (1), Aix-Marseille (1), Antilles (1), PSL (1) = 19. So no Toulouse in alternance list.
+
+So the Toulouse MIAGE masters (IAN, IDP, ITN) are not tagged alternance in MonMaster? Actually, historically, Toulouse Capitole MIAGE has an apprenticeship track. The "Formation Initiale" one is the initial formation. The IAN/IDP/ITN are M2 specializations perhaps. Let me read the fiche of the Toulouse Capitole MIAGE Formation Initiale to check alternance details. Also read IAN, IDP, ITN fiches to see if they're at Capitole and whether alternance is possible.
+
+Wait — the alternance filter returned 19 formations, and Toulouse ones aren't in it. But maybe the alternance info is in the fiche detail. The chercher_masters "alternance" filter presumably filters on MonMaster's alternance field. The Toulouse Capitole MIAGE Formation Initiale might offer apprenticeship in M2 (common for MIAGE). Let me read the fiches with detail=true.
+
+I should read:
+1. [[mm:1602749UV67P]] — Toulouse Capitole MIAGE Formation Initiale (detail)
+2. [[mm:1602749UAIG8]] — IAN (detail)
+3. [[mm:1602749UI1XD]] — IDP (detail)
+4. [[mm:1602749UXARB]] — ITN (detail)
+
+That's 4 fiches, can do in one call with ids (up to 5).
+
+Also, the student is in L3 MIASHS — MIASHS is a licence from Toulouse Capitole? Actually MIASHS at Toulouse is at Université Toulouse Capitole (économie/gestion) or Toulouse Jean Jaurès? MIASHS exists at both. The MIAGE master at Capitole is a natural continuation. The suites tool could tell which master mentions are compatible with the MIASHS licence — but the student didn't ask that; they asked Toulouse Capitole or elsewhere. Still, checking compatibility of MIASHS licence with MIAGE master could be useful. The suites tool takes a mention like "MIASHS" or a fiche id. Let me maybe call suites with mention "MIASHS" to see if MIAGE is among compatible masters. That would strengthen the answer. But careful: suites gives mentions of master compatible per ministry list 2026. MIASHS licence mention is "Mathématiques appliquées aux sciences humaines et sociales". The compatible masters might include MIAGE? Not sure. Let me try.
+
+Also the question "Toulouse Capitole ou ailleurs ?" — I should present Toulouse options (Capitole MIAGE, with its tracks) and alternatives elsewhere with alternance. The alternance MIAGE masters elsewhere: Nanterre, Paris Cité, Lille, Saclay (Evry, Orsay), Grenoble, Paris 1, Nantes, Rennes, Lorraine, Amiens, Orléans, Biot, Aix-Marseille, Antilles, PSL (Dauphine? PSL = Dauphine). 
+
+But wait — the first search (all MIAGE, 39 formations, truncated to 20) — the alternance search returned 19. So among 39 MIAGE masters, 19 are tagged alternance. The Toulouse ones are not tagged alternance. But I should verify by reading the Toulouse Capitole fiche in detail — maybe apprenticeship is offered but not tagged. Actually, historically Toulouse Capitole MIAGE offers apprenticeship in M2? Let me check the fiche detail.
+
+Let me read the 4 Toulouse fiches with detail=true, and also call suites with mention "MIASHS" to check master compatibility. These are independent calls.
+
+Actually, also worth noting: the IAN/IDP/ITN masters are "Université de Toulouse" — that's the federation name; the establishment is likely Toulouse Capitole (IAE). The Formation Initiale one says "Université Toulouse Capitole". Let me read the fiches to confirm the establishment.
+
+Let me do: lire_fiche with ids [mm:1602749UV67P, mm:1602749UAIG8, mm:1602749UI1XD, mm:1602749UXARB], detail=true. And suites with mention "MIASHS".
+
+Then I'll compose the answer:
+- Toulouse Capitole MIAGE exists, formation initiale, 65 places, taux d'accès 31% — the most accessible of the MIAGE masters I found. Alternance: check fiche.
+- If alternance is essential, options elsewhere: list a few with places.
+- MIASHS compatibility with MIAGE: check suites.
+
+Note on the taux d'accès: it's the share of candidates who received a proposal, not chances. I should present it as such.
+
+Also note: the student is L3 MIASHS at Toulouse — which university? Probably Toulouse Capitole or Jean Jaurès. Doesn't matter much.
+
+Let me make the calls.

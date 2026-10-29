@@ -1,0 +1,180 @@
+{
+ "motifs": {
+  "jetons_libelles": "\\bjetons?\\b|\\blibellés?\\b|\\blabels?\\b|\\[\\[[^\\]]*#|\\bformat\\b|calcul de Clairière|Clairière-calculated|\\bplaceholder|@20\\d\\d|\\btokens?\\b",
+  "arrondis_v8": "\\bround|arrondi|\\b\\d sur \\d+\\b|\\bwithin 2|off by \\d|fraction|à l'oral|oral form",
+  "meme_proposition": "same (sentence|proposition|clause)|même (phrase|proposition)|semicolon|point-virgule|each (bullet|item)|chaque puce|intertitre",
+  "prudence_source": "\\bsource|from memory|\\baffirm|\\bclaim|\\bassert|speculat|lis sa fiche|read (the|its) fiche|careful|\\brisk|interpretation|do I know|I can'?t say|verdict",
+  "portee_completude": "complete|brief|keep it|worth|needed|focus|élargir|over-engineer|should I (mention|include|check)"
+ },
+ "appels": {
+  "V-INF-03.0_A_4.txt": {
+   "caracteres": 25644,
+   "caracteres_par_categorie": {
+    "jetons_libelles": 297,
+    "arrondis_v8": 5751,
+    "meme_proposition": 0,
+    "prudence_source": 6483,
+    "portee_completude": 2337,
+    "autre": 10616
+   },
+   "part": {
+    "jetons_libelles": 0.01,
+    "arrondis_v8": 0.23,
+    "meme_proposition": 0.0,
+    "prudence_source": 0.25,
+    "portee_completude": 0.09,
+    "autre": 0.42
+   }
+  },
+  "V-INF-11.0_A_2.txt": {
+   "caracteres": 11915,
+   "caracteres_par_categorie": {
+    "jetons_libelles": 0,
+    "arrondis_v8": 1176,
+    "meme_proposition": 0,
+    "prudence_source": 3754,
+    "portee_completude": 774,
+    "autre": 6127
+   },
+   "part": {
+    "jetons_libelles": 0.0,
+    "arrondis_v8": 0.1,
+    "meme_proposition": 0.0,
+    "prudence_source": 0.32,
+    "portee_completude": 0.07,
+    "autre": 0.52
+   }
+  },
+  "V-INF-14.0_A_1.txt": {
+   "caracteres": 29771,
+   "caracteres_par_categorie": {
+    "jetons_libelles": 0,
+    "arrondis_v8": 428,
+    "meme_proposition": 0,
+    "prudence_source": 6355,
+    "portee_completude": 2724,
+    "autre": 20126
+   },
+   "part": {
+    "jetons_libelles": 0.0,
+    "arrondis_v8": 0.01,
+    "meme_proposition": 0.0,
+    "prudence_source": 0.21,
+    "portee_completude": 0.09,
+    "autre": 0.68
+   }
+  },
+  "V-INF-14.0_A_2.txt": {
+   "caracteres": 7544,
+   "caracteres_par_categorie": {
+    "jetons_libelles": 0,
+    "arrondis_v8": 0,
+    "meme_proposition": 0,
+    "prudence_source": 2734,
+    "portee_completude": 0,
+    "autre": 4780
+   },
+   "part": {
+    "jetons_libelles": 0.0,
+    "arrondis_v8": 0.0,
+    "meme_proposition": 0.0,
+    "prudence_source": 0.36,
+    "portee_completude": 0.0,
+    "autre": 0.64
+   }
+  },
+  "V-INF-03.0_B_4.txt": {
+   "caracteres": 19566,
+   "caracteres_par_categorie": {
+    "jetons_libelles": 10267,
+    "arrondis_v8": 0,
+    "meme_proposition": 0,
+    "prudence_source": 4854,
+    "portee_completude": 559,
+    "autre": 3774
+   },
+   "part": {
+    "jetons_libelles": 0.53,
+    "arrondis_v8": 0.0,
+    "meme_proposition": 0.0,
+    "prudence_source": 0.25,
+    "portee_completude": 0.03,
+    "autre": 0.19
+   }
+  },
+  "V-INF-11.0_B_2.txt": {
+   "caracteres": 19962,
+   "caracteres_par_categorie": {
+    "jetons_libelles": 5619,
+    "arrondis_v8": 0,
+    "meme_proposition": 316,
+    "prudence_source": 6605,
+    "portee_completude": 2730,
+    "autre": 4576
+   },
+   "part": {
+    "jetons_libelles": 0.28,
+    "arrondis_v8": 0.0,
+    "meme_proposition": 0.02,
+    "prudence_source": 0.33,
+    "portee_completude": 0.14,
+    "autre": 0.23
+   }
+  },
+  "V-INF-14.0_B_2.txt": {
+   "caracteres": 26061,
+   "caracteres_par_categorie": {
+    "jetons_libelles": 1395,
+    "arrondis_v8": 0,
+    "meme_proposition": 0,
+    "prudence_source": 10988,
+    "portee_completude": 1814,
+    "autre": 11734
+   },
+   "part": {
+    "jetons_libelles": 0.05,
+    "arrondis_v8": 0.0,
+    "meme_proposition": 0.0,
+    "prudence_source": 0.42,
+    "portee_completude": 0.07,
+    "autre": 0.45
+   }
+  }
+ },
+ "discussion_sans_brouillon": {
+  "motif_discussion": "\\bjetons?\\b|\\blibellés?\\b|\\blabels?\\b|\\bformat\\b|calcul de Clairière|Clairière-calculated|\\bplaceholder|\\btokens?\\b|what (exactly )?goes in the",
+  "motif_arrondis": "\\bround|arrondi|\\b\\d sur \\d+\\b|\\bwithin 2|off by \\d|fraction|à l'oral|oral form",
+  "appels": {
+   "V-INF-03.0_A_4.txt": {
+    "discussion_jetons_libelles": 297,
+    "arrondis_v8": 5751,
+    "brouillon_avec_jetons": 711,
+    "total": 25644
+   },
+   "V-INF-11.0_A_2.txt": {
+    "discussion_jetons_libelles": 0,
+    "arrondis_v8": 1176,
+    "brouillon_avec_jetons": 747,
+    "total": 11915
+   },
+   "V-INF-03.0_B_4.txt": {
+    "discussion_jetons_libelles": 9382,
+    "arrondis_v8": 0,
+    "brouillon_avec_jetons": 145,
+    "total": 19566
+   },
+   "V-INF-11.0_B_2.txt": {
+    "discussion_jetons_libelles": 3555,
+    "arrondis_v8": 0,
+    "brouillon_avec_jetons": 4594,
+    "total": 19962
+   },
+   "V-INF-14.0_B_2.txt": {
+    "discussion_jetons_libelles": 880,
+    "arrondis_v8": 0,
+    "brouillon_avec_jetons": 721,
+    "total": 26061
+   }
+  }
+ }
+}
