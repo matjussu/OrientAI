@@ -101,7 +101,7 @@ import unicodedata
 from src.v2 import verificateur as vf
 from src.v2.designation import _ID, nom_carte
 
-PROMPTS_CHIFFRES = ("v9",)
+PROMPTS_CHIFFRES = ("v9", "v9l")
 SABOTAGES = ("rendu_decale", "jeton_non_rendu_accepte", "chiffre_libre_laisse", "lieu_concurrent_ignore",
              "arrondi_hors_regle", "jeton_brut_garde", "derives_absents", "valeur_hors_phrase_acceptee",
              "nom_toujours_complet", "portee_absente", "nom_secours_autre_formation", "citation_autre_fiche",

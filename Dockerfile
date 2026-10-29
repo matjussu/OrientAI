@@ -50,6 +50,7 @@ COPY docs/cerveau/v2/prompt_conseiller_v7.txt ./docs/cerveau/v2/
 COPY docs/cerveau/v2/prompt_conseiller_v7_1.txt ./docs/cerveau/v2/
 COPY docs/cerveau/v2/prompt_conseiller_v8.txt ./docs/cerveau/v2/
 COPY docs/cerveau/v2/prompt_conseiller_v9.txt ./docs/cerveau/v2/
+COPY docs/cerveau/v2/prompt_conseiller_v9l.txt ./docs/cerveau/v2/
 
 # Railway injecte $PORT automatiquement
 ENV PYTHONPATH=/app \
