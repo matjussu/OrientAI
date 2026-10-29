@@ -16,6 +16,20 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 29/10/2026, 16h30 Paris : voie (b) étapes 1 et 2 FAITES, cartographie de la réflexion livrée (Claudette 2)
+
+- Décisions de Matteo 13790. Cartographie : `docs/vitesse/CARTOGRAPHIE-reflexion.md` (classement manuel sur
+  échantillon ; choix d'outil 40 % des recherches, savoir hors des données 30 à 37 % ; banc de capture proposé, 4,5 à
+  5,1 USD).
+- Voie (b) : `src/v2/pose_jetons.py` (zone à un seul nombre, texte servi depuis l'entrée, concordance avec modificateurs,
+  jeton fautif écarté seul ; 37 tests). Sonde : `results/multiversion/2026-10-29_sonde_pose_jetons/RAPPORT.md`, 0,204026
+  USD à la borne : glm-5.3 « low » 0 rejet sur 6, 92 jetons sur 111, 10,6 s ; mistral-small 2 rejets, 21 sur 69, 8,6 s.
+  Réserve : le contrôle a été ajusté sur ces 12 sorties ; l'éclaireur sur tours neufs est le juge.
+- **B296** : le SDK Mistral jette `reasoning_effort="low"` sans erreur ; 3 mesures passées NON ÉTABLIES (BACKLOG).
+  Plage B280-B299 : il reste B297 à B299.
+- Suite : décision de Jarvis et Matteo (éclaireur de (b), banc de capture). `src_v2_sha` a changé (module neuf dans
+  src/v2) : empreintes à relever avant tout banc. `lanceur.py` partagé avec Claudette 1 (4133401e).
+
 ## 29/10/2026, 12h00 Paris : rejeu du raisonnement LU (Claudette 2), en attente de la décision de voie
 
 - Rapport : `results/multiversion/2026-10-29_rejeu_raisonnement_p2/RAPPORT.md` (go de Matteo 13774 puis 13779).
