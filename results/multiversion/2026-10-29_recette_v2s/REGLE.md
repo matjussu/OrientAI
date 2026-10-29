@@ -174,3 +174,15 @@ conversation mesurée, 0,284 USD au vertical du 28/10). Disque : C: au-dessus de
   (`src/eval/multiversion/artefacts.py`).
 - **Ordre et plafonds** (section 6) : L4 2,40 ; neuves 2,60 ; éco 1,20 ; vertical 6,50 ; lot v2 1,00 (registre de
   budget commun au tag pour vertical et lot v2 : 6,50 puis 7,50 cumulés) ; garde mémoire 1 500 Mo, C: au-dessus de 15 Go.
+
+## Avenant 2 (29/10/2026, ~15h40 Paris), décision de Jarvis du 29/10 (15h33), dans l'enveloppe de Matteo (13774)
+
+Écrit et poussé AVANT le premier appel du rejeu. D8 tombe sur des délais (6 échéances au vertical contre 2 pour la v2r ;
+`controles_code_v2s.json`) : rejeu ciblé alterné selon la section 7 de la règle P1 (texte inchangé, la v2r tenant la place
+de la v2p), dossier `../2026-10-29_rejeu_v2s_d8/` (`jouer_rejeu.sh`). Conversations : V-INF-14, V-SAN-01, V-SAN-05,
+V-SAN-20, V-INF-04, V-INF-05, en entier (13 tours), 2 passes, v2r puis v2s puis l'inverse. v2r : `git archive` de main
+90624c9f (src_v2_sha bcfb243c8b67) sur la base de prod L3 53587eaf2615 (canonique d85f7f1d4d0c). **Plafond du rejeu porté
+de 3,50 à 5,00 USD** (estimation 4,9 : 1,22 USD par passe et par version mesuré le 29/10) ; enveloppe totale inchangée
+(20,70 ; 11,75 dépensés avant le rejeu). **Lecture écrite d'avance, inchangée** : E(v2s) au plus E(v2r) + 1, non
+imputable ; E(v2s) au moins E(v2r) + 3, échec confirmé ; entre les deux, non concluant ; relu sur les mêmes tours des
+deux côtés. Contrôle d'artefacts après chaque conversation, pour les deux versions (13779).
