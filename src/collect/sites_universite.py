@@ -55,7 +55,8 @@ CHAMPS_SITE = ("site_programme_ue", "site_prerequis", "site_capacite", "site_ect
                "site_stage", "site_alternance", "site_candidature", "site_metiers", "site_metiers_onisep")
 
 
-ENTREES = ("inventaire_dauphine.json", "lot/fiches_neuves.json", "lot/sources_pages.json", "lot/metiers_relus.csv")
+ENTREES = ("inventaire_dauphine.json", "lot/fiches_neuves.json", "lot/sources_pages.json", "lot/metiers_relus.csv",
+           "lot/alias_recherche_relus.csv")
 
 
 def entrees(dossier: Path = DOSSIER) -> list[Path]:
@@ -261,6 +262,17 @@ class SiteUniversite:
         self._valeurs(inv, ids, pages_par_id)
         self._poursuites(inv, ids, fiches_neuves["sans_cle"])
         self._metiers(inv, ids, pages_par_id)
+        self._alias()
+
+    def _alias(self) -> None:
+        """B332 (a), Jarvis 30/10 : alias de recherche relus (« MIDO »), JUGEMENTS consignés avec leur page de preuve.
+        Lus par l'index des outils seulement (`Outils._indexer`), jamais affichés."""
+        with (self.dossier / "lot/alias_recherche_relus.csv").open(encoding="utf-8") as fh:
+            for r in csv.DictReader(fh, delimiter=";"):
+                if r["id"] not in self.par_id:
+                    raise ValueError(f"alias relu pour une fiche absente de la construction : {r['id']}")
+                self.g.ajouter_identifiant(r["id"], "alias_recherche_site", r["alias"], self._source(r["preuve"]))
+                self.comptes["alias_recherche"] += 1
 
     def _ranger(self, id_: str) -> None:
         if POSTE_SITE not in self.g.noeud:

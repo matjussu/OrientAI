@@ -131,7 +131,9 @@ SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine",
              # Train P2 (B220) : aucune chaîne de procédure du lot L4.
              "chaines_l4_ignorees",
              # Train P2 (B232) : la sortie de metiers d'une licence liste chaque master compatible et ses métiers.
-             "metiers_non_regroupes")
+             "metiers_non_regroupes",
+             # Lot Dauphine (B322) : poursuites du site rendues sans l'ordre des années ; alias de recherche du site ignoré.
+             "ordre_perdu", "alias_site_ignore")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -885,6 +887,12 @@ class Outils:
         lieux: dict[str, list[dict]] = {}
         for r in b.con.execute("SELECT id, commune, code_insee, lat, lon FROM lieu ORDER BY id, rang"):
             lieux.setdefault(r["id"], []).append(dict(r))
+        # Lot Dauphine (B332 (a), Jarvis 30/10) : alias de recherche relus d'un site d'université (« MIDO »), comptés comme
+        # des mots enrichis (une correspondance littérale passe avant, comme pour B72), jamais affichés.
+        alias: dict[str, str] = {}
+        if sabotage() != "alias_site_ignore":
+            for fid, val in b.con.execute("SELECT noeud_id, valeur FROM identifiant WHERE systeme = 'alias_recherche_site'"):
+                alias[fid] = f"{alias.get(fid, '')} {normaliser(val)}".strip()
         out = []
         for f in b.con.execute("SELECT id, intitule, etablissement, filiere, specialite, type, type_libelle, espace, "
                                "domaine_regle FROM formation ORDER BY id"):
@@ -892,7 +900,7 @@ class Outils:
             botte = " ".join(filter(None, [f["intitule"], f["etablissement"], f["filiere"], f["specialite"], f["type"],
                                            f["type_libelle"], *[x["commune"] for x in ls]]))
             mots = set(normaliser(botte).split())
-            enrichi = ENRICHISSEMENT.get(f["intitule"], "")
+            enrichi = f"{ENRICHISSEMENT.get(f['intitule'], '')} {alias.get(f['id'], '')}".strip()
             out.append({"id": f["id"], "intitule": f["intitule"], "etablissement": f["etablissement"],
                         "type": f["type"], "espace": f["espace"], "commune": (ls or [{}])[0].get("commune"),
                         "codes_insee": {x["code_insee"] for x in ls}, "mots": mots,
@@ -1529,7 +1537,9 @@ class Outils:
                 "SELECT vers FROM lien_lu WHERE de = ? AND nature = 'releve_de' AND type_vers = 'diplome_national' "
                 "AND vers LIKE 'dn:licence:%' ORDER BY regle_id, vers", (fid,))]   # mention propre, puis seconde
             quoi = f"[{fid}] {self.par_id[fid]['intitule']}"
+            site = self._suites_site(fid)
         else:
+            site = None
             cle = f"dn:licence:{norme_libelle(p.mention)}"
             if cle not in couvertes:
                 proches = difflib.get_close_matches(norme_libelle(p.mention), [k.split(":", 2)[2] for k in couvertes],
@@ -1538,8 +1548,20 @@ class Outils:
                 raise bc.FiltreInvalide(f"mention de licence {p.mention!r} sans suite connue dans ma base ; mentions "
                                         f"proches couvertes : {noms or sorted(couvertes.values())}")
             licences, quoi = [cle], f"licence {couvertes[cle]}"
+        sans_mention = not licences
         licences = [x for x in licences if x in couvertes]
         if not licences:
+            if site is not None:
+                return site
+            if sans_mention and p.id:
+                # B326 (lot Dauphine, témoin B324 du 30/10) : une fiche rattachée à aucune mention nationale de licence
+                # (« formation valant grade de licence », type autre) recevait la raison des licences non reliées, fausse
+                # pour elle : psup:25821 est rangée en informatique.
+                lib = self.par_id[fid].get("type_libelle") or self.par_id[fid].get("type")
+                return Resultat(texte=f"{quoi} : aucune suite connue dans ma base. Cette formation ({lib}) ne relève "
+                                      "d'aucune mention nationale de licence : elle n'est pas dans la liste officielle "
+                                      "2026 des suites, qui part des mentions nationales.",
+                                meta={"nb": 0, "mentions_master": [], "raison": "sans_mention_nationale"})
             # Couverture, lot 1 (07/10) : les licences rangées en informatique sont reliées aussi (CLES_PERIMETRE) ; lot 1
             # éco-gestion (22/10) : celles rangées en économie et gestion aussi.
             return Resultat(texte=f"{quoi} : aucune suite connue dans ma base (seules les licences rangées en maths, en "
@@ -1562,8 +1584,55 @@ class Outils:
                            "Libellé à reprendre pour chaque suite : « " + LIBELLE_SUITE.format(
                                licence="[mention de licence]", master="[mention de master]") + " »",
                            *lignes, f"Source : {src[0]}, {src[1]}" if src else ""]).strip()
-        return self._avec_chaine(Resultat(texte=texte, meta={"nb": len(set(mentions)), "mentions_master": sorted(set(mentions)),
-                                                             "licences": [couvertes[x] for x in licences]}), chaine)
+        officiel = self._avec_chaine(Resultat(texte=texte, meta={"nb": len(set(mentions)), "mentions_master": sorted(set(mentions)),
+                                                                 "licences": [couvertes[x] for x in licences]}), chaine)
+        if site is not None:
+            officiel.texte += "\n\n" + site.texte
+            officiel.meta = {**officiel.meta, "suites_site": site.meta}
+        return officiel
+
+    # Lot Dauphine (B322, contrat docs/universites/dauphine/lot/CONTRAT-lot-dauphine.md, 3.4 et 4) : poursuites lues sur
+    # le site de l'université (nature poursuite_site), par année, chacune avec sa page. Lues dans `lien` et non dans
+    # `lien_lu` : cette vue est celle du fil des maths et ne garde que ses natures nationales.
+    ANNEES_SITE = {2: "2e année de licence", 3: "3e année de licence", 4: "1re année de master", 5: "2e année de master"}
+
+    def _suites_site(self, fid: str, profondeur: int = 4) -> Resultat | None:
+        from src.collect.graphe_debouches import LICENCES_EXPOSEES, STATUTS_EXPOSES
+        con = self.base.con
+        q = (f"SELECT l.vers, l.ordre, f.intitule, f.etablissement, s.url FROM lien l JOIN formation f ON f.id = l.vers "
+             f"JOIN source s ON s.source_id = l.source_id WHERE l.de = ? AND l.nature = 'poursuite_site' "
+             f"AND l.statut IN ({', '.join('?' * len(STATUTS_EXPOSES))}) "
+             f"AND s.licence_statut IN ({', '.join('?' * len(LICENCES_EXPOSEES))})")
+        vus, front, par_annee, pages = {fid}, [fid], {}, set()
+        etab = None
+        for _ in range(profondeur):
+            suivant = []
+            for de in front:
+                for vers, ordre, intitule, etablissement, url in con.execute(q, (de, *STATUTS_EXPOSES, *LICENCES_EXPOSEES)):
+                    pages.add(url)
+                    etab = etab or etablissement
+                    if vers in vus:
+                        continue
+                    vus.add(vers)
+                    suivant.append(vers)
+                    par_annee.setdefault(ordre, []).append((vers, intitule))
+            front = suivant
+        if not par_annee:
+            return None
+        ordres = sorted(par_annee, key=lambda o: (o is None, o))
+        if sabotage() == "ordre_perdu":
+            ordres = list(reversed(ordres))
+        lignes = [f"Suites selon {etab} : poursuites que l'université indique sur son site (pages « poursuite "
+                  "d'études » lues le 22/10/2026). Ce n'est pas la liste officielle des compatibilités, et aucune n'est "
+                  "garantie d'admission."]
+        for o in ordres:
+            nom = self.ANNEES_SITE.get(o, "autre suite")
+            lignes.append(f"{nom} : " + " ; ".join(f"[{v}] {i}" for v, i in sorted(par_annee[o], key=lambda x: x[1])))
+        lignes.append("Pages : " + " ; ".join(sorted(pages)))
+        return Resultat(texte="\n".join(lignes), meta={
+            "nb": sum(len(v) for v in par_annee.values()), "suites_site": True, "selon": etab,
+            "par_annee": {self.ANNEES_SITE.get(o, "autre"): [v for v, _ in sorted(par_annee[o], key=lambda x: x[1])]
+                          for o in ordres}})
 
     def metiers(self, p: Metiers, etat=None) -> Resultat:
         """Contrat Métiers 6 : une seule entrée ; lecture des vues métiers (liens relus, sources ouvertes)."""

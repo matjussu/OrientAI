@@ -240,3 +240,11 @@ def test_branche_dom_site_passe_les_controles_du_domaine_et_reste_hors_rangement
     con.execute("UPDATE noeud SET attributs_json = json_set(attributs_json, '$.statut', 'valide') WHERE noeud_id = ?",
                 (su.AFF_SITE,))
     assert con.execute("SELECT count(*) FROM rangement_lu WHERE id LIKE 'univ:%'").fetchone()[0] == 130
+
+
+def test_alias_mido_consigne_comme_jugement(honnete):
+    """B332 (a), Jarvis 30/10 : 3 alias relus, chacun avec sa page de preuve, sur les fiches Mathématiques-Informatique."""
+    s, g, _, _, _ = honnete
+    alias = sorted((i["noeud_id"], i["valeur"]) for i in g.identifiant.values() if i["systeme"] == "alias_recherche_site")
+    assert alias == [("psup:25821", "MIDO"), ("psup:25822", "MIDO"), ("univ:df136697919", "MIDO")]
+    assert all(i["source_id"].startswith("site:") for i in g.identifiant.values() if i["systeme"] == "alias_recherche_site")
