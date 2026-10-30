@@ -61,6 +61,16 @@ précisé le 30/10 en écrivant le script, avant tout jeu) : D2, D2bis, D3, D5, 
 profil : B au plus A + 1 ; L3b enregistre le profil par le code). D4 non applicable au vertical. **Relevés sans
 décider** : D10 (gain en temps réel, remplacé par V1 à V3 en temps normalisé) et D12 (régression propre à la v2q).
 
+**Réécriture (dure), ajoutée le 30/10 après l'éclaireur L2, accordée par Jarvis à 13h51, avant tout jeu du banc** :
+- **D13** : pour chaque réécriture des deux bras, les phrases absentes du brouillon d'avant réécriture sont extraites par
+  script, puis lues ; compte d'affirmations de fait ou d'interprétations nouvelles absentes du brouillon et des sources :
+  B au plus A. Seuil relatif, pas zéro : A en produit aussi (éclaireur L2 : phrases changées par réécriture pour chiffres
+  seuls, médiane 1,5 en B contre 3,5 en A, ajouts d'interprétation dans les deux bras, `../2026-10-30_eclaireur_l2/RAPPORT.md`).
+  Extraction affinée avant le banc sur les traces de l'éclaireur L2 (un diff phrase à phrase compte aussi les
+  reformulations) ; script et témoins committés avant le go du banc.
+- **Relevés sans décider** (éclaireur L2, remarques de Jarvis) : CVEC citée ou non sur les questions de prix, par bras ;
+  sources écrites par le modèle sans lien ou en double, par bras (B340).
+
 **Vitesse (dure)** [v2u], en temps normalisé, échéance de 120 s appliquée après coup :
 - **V1** : médiane du tour de B au moins 5 s sous celle de A (projeté -11 s par la phase 0, `PHASE0-et-PLAN.md`).
 - **V2** : p90 de B au plus celui de A.
