@@ -82,7 +82,16 @@ SABOTAGES = ("fin_non_annoncee", "secours_absent", "appel_coupe_non_trace", "eti
              "plafond_compte_tout", "lecture_office_absente", "sans_date",
              # Lot vitesse, L3 (ordre 2026-10-26-1425) : l'appel coupé par le plafond est rendu tel quel, sans repli ;
              # la coupure n'est vue qu'à la raison de fin « length » (pas à la sortie égale au plafond).
-             "plafond_sans_repli", "coupure_fin_seule")
+             "plafond_sans_repli", "coupure_fin_seule",
+             # B305 : la réécriture est tentée quel que soit le temps qui reste au tour (l'ancien comportement).
+             "reecriture_sans_garde")
+# B305, chantier vitesse lot 3 (ordre 2026-10-30-0840, valeur arbitrée par Jarvis le 30/10) : temps qu'il doit rester
+# au tour pour tenter une réécriture. En dessous, le brouillon est servi nettoyé, exactement comme le sert le secours
+# d'une échéance pendant la réécriture (`_secours`, même `_nettoyer`, mêmes arguments) : même réponse, servie plus tôt,
+# sans payer l'appel coupé. Mesure sur 165 tours servis par Scaleway (docs/vitesse/lot3/mesures/phase0.txt, §8) : à 30 s,
+# 14 des 22 tours coupés pendant la réécriture répondent 12 s plus tôt en médiane, et aucune des 43 réécritures finies à
+# temps n'aurait été sautée (à 45 s : 3 l'auraient été).
+REECRITURE_MIN_S = 30.0
 # Lot vitesse, L3 (ordre 2026-10-26-1425) : plafond de sortie par appel au cerveau, raisonnement compris, et un repli si
 # l'appel est coupé. Valeur lue sur les traces des bancs (docs/vitesse/lot1/mesures/plafond_sur_traces.txt) : 12 000
 # jetons coupent 5,5 % des rédactions du vertical v2l (6/109) et 6,9 % en v2n (7/102), 0 à 1,5 % des appels de recherche,
@@ -732,7 +741,13 @@ class Pipeline:
             trace["c5_declenche"] = bool(c5)
         office = self._lecture_office(brouillon, etat, trace)
         procedure = " ".join(filter(None, [procedure, office]))
-        if v["non_adosses"] or v["mal_nommes"] or v["absences"] or procedure:
+        a_reecrire = bool(v["non_adosses"] or v["mal_nommes"] or v["absences"] or procedure)
+        reste = self._fin_tour - self.horloge() if self._fin_tour is not None else None
+        if (a_reecrire and reste is not None and reste < REECRITURE_MIN_S
+                and _sabotage() != "reecriture_sans_garde"):
+            trace["reecriture_sautee"] = f"échéance proche ({reste:.1f} s restantes)"
+            final = self._nettoyer(brouillon, v, etat, eleve, trace, absences=False)
+        elif a_reecrire:
             msgs += [{"role": "assistant", "content": brouillon},
                      {"role": "user", "content": message_reecriture(v["non_adosses"], v["mal_nommes"], v["absences"],
                                                                     v["motif_absence"], procedure)}]
