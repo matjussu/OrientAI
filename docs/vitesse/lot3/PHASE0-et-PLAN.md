@@ -128,10 +128,18 @@ L2 et L3 ensemble, projetés : coût −12 % environ, durée médiane 88,5 s →
 
 | Critère | Mesure | Seuil proposé |
 |---|---|---|
-| Temps médian et p90 | **temps normalisé** : somme, par appel, de 3 s + jetons de sortie / 150, plus filtre et outils ; le temps réel apparié est rapporté à côté | médiane et p90 au plus ceux de la v2s, et le gain visé par le lot atteint |
+| Temps médian et p90 | **temps normalisé** (`src/eval/multiversion/temps_normalise.py`, branche `feat/vitesse-lot3`, f8071a70) : somme, par appel, de 2,8 s + jetons de sortie / 150, plus filtre et outils ; le temps réel apparié est rapporté à côté | médiane et p90 au plus ceux de la v2s, et le gain visé par le lot atteint |
 | Coût par question | médiane au prix publié de Scaleway, appels coupés estimés à leur durée × débit médian (B171) | au plus celui de la v2s |
 | D1a, erreurs de fait | lecture prudente, comme aux recettes | au plus la v2s |
 | Échéances | **simulées** sur le temps normalisé à 120 s (indépendantes du débit du jour) ; échéances réelles rapportées, décisives seulement à débit normal (110 jetons/s ou plus, avenant de la v2q) | simulées au plus la v2s |
+
+Ce que l'instrument établit, mesuré le 30/10 sur le banc de la v2q (79 tours) : sans biais au débit du jour (écart
+signé médian -0,2 s sur 53 tours complets), mais bruité tour à tour (écart absolu médian 10,7 s) : il compare des
+médianes, il ne tranche pas un tour isolé. Un tour coupé n'a qu'une borne basse : son échéance simulée est
+« indéterminée » sauf si la borne dépasse déjà 120 s. **Recommandation pour les bancs du chantier et pour la reprise du
+vérificateur : jouer avec une échéance longue (aucun tour coupé), puis appliquer les 120 s en temps normalisé.** Plus
+aucun tour indéterminé, et le hasard du débit disparaît du critère. Coût : les tours qui auraient été coupés vont au
+bout (ils étaient payés en partie de toute façon).
 
 Pourquoi le temps normalisé : la durée d'un appel suit ses jetons de sortie (R² 0,65 à 0,95), mais le débit de
 Scaleway varie du simple au double d'un jour à l'autre (119 à 228 jetons/s). Compter en jetons garde ce que le code
