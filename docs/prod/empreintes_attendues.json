@@ -8,13 +8,13 @@
   ],
   "v2": {
     "ok": true,
-    "version": "v2s",
+    "version": "v2t",
     "modele": "zai-glm-5-3",
     "serveur": "https://api.eu.mistral.ai",
-    "prompt_fichier_sha": "6cc3df7891b4",
-    "src_v2_sha": "6bc4f7b1fc4a",
-    "base_sha_fichier": "a54f69f9a042",
-    "base_empreinte": "2384ae0c4182",
-    "corpus_sha": "a553acf4db99"
+    "prompt_fichier_sha": "8c50fd5d2442",
+    "src_v2_sha": "f9853139b994",
+    "base_sha_fichier": "2e86c1b31161",
+    "base_empreinte": "47892be34907",
+    "corpus_sha": "feb4fb4806ed"
   }
 }

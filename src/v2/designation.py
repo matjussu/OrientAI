@@ -31,13 +31,23 @@ import os
 import re
 
 SABOTAGES = ("marqueur_garde", "designation_sans_controle", "designation_du_brouillon", "nom_efface",
-             "separateurs_laisses")
-_ID = r"(?:psup|psup_app|mm):[A-Za-z0-9_.-]+"
-MARQUEUR = re.compile(rf"\[\[({_ID})\]\]")
-# Un groupe de marqueurs collés ou séparés par des blancs, « , » ou « ; » (R2), avec les blancs qui le précèdent sur
-# la ligne.
-GROUPE = re.compile(rf"[ \t]*(?:\[\[{_ID}\]\][ \t]*(?:[,;][ \t]*)?)*\[\[{_ID}\]\]")
-_GROUPE_BLANCS = re.compile(rf"[ \t]*(?:\[\[{_ID}\]\][ \t]*)*\[\[{_ID}\]\]")
+             "separateurs_laisses", "marqueur_univ_brut")
+# Lot Dauphine, F1 (CONCEPTION-F1.md, défaut 1, décision de Jarvis du 30/10) : `univ` désigne une fiche née d'un site
+# d'université. Avant, `[[univ:...]]` n'était pas un marqueur ; `verificateur.normaliser_crochets` ne touche pas un
+# crochet à un seul jeton, et le marqueur restait brut dans la réponse. Levier `marqueur_univ_brut` : l'ancien motif.
+_ESPACES = "psup|psup_app|mm|univ"
+
+
+def _motifs(espaces: str) -> tuple[re.Pattern, re.Pattern, re.Pattern]:
+    i = rf"(?:{espaces}):[A-Za-z0-9_.-]+"
+    # Un groupe de marqueurs collés ou séparés par des blancs, « , » ou « ; » (R2), avec les blancs qui le précèdent
+    # sur la ligne.
+    return (re.compile(rf"\[\[({i})\]\]"), re.compile(rf"[ \t]*(?:\[\[{i}\]\][ \t]*(?:[,;][ \t]*)?)*\[\[{i}\]\]"),
+            re.compile(rf"[ \t]*(?:\[\[{i}\]\][ \t]*)*\[\[{i}\]\]"))
+
+
+MARQUEUR, GROUPE, _GROUPE_BLANCS = _motifs(_ESPACES)
+_SANS_UNIV = _motifs("psup|psup_app|mm")
 # R1. Position de nom : règle de la mesure du 12/10 (`docs/couverture/rendu/mesures/mesure_rendu.py`, recopiée ici à
 # l'identique ; le rejeu vérifie que les tours changés sont exactement ceux qu'elle compte). Relecture des 32 groupes
 # visés : 30 vrais trous, 1 cas limite, 1 nom redondant, 0 nom faux.
@@ -55,9 +65,13 @@ def _sabotage() -> str | None:
     return s if s in SABOTAGES else None
 
 
+def _marqueur() -> re.Pattern:
+    return _SANS_UNIV[0] if _sabotage() == "marqueur_univ_brut" else MARQUEUR
+
+
 def ecrits(texte: str) -> list[str]:
     """Identifiants marqués, dans l'ordre de première apparition, sans doublon."""
-    return list(dict.fromkeys(MARQUEUR.findall(texte or "")))
+    return list(dict.fromkeys(_marqueur().findall(texte or "")))
 
 
 def designer(texte: str, rendus, connus=None) -> dict:
@@ -75,6 +89,8 @@ def designer(texte: str, rendus, connus=None) -> dict:
 
 
 def _groupe() -> re.Pattern:
+    if _sabotage() == "marqueur_univ_brut":
+        return _SANS_UNIV[1]
     return _GROUPE_BLANCS if _sabotage() == "separateurs_laisses" else GROUPE
 
 
@@ -138,7 +154,7 @@ def retirer(texte: str, noms: dict | None = None) -> str:
         def un(m, ligne=ligne, pris=pris):
             if (m.start(), m.end()) not in pris:
                 return ""
-            liste = [noms[i] for i in dict.fromkeys(MARQUEUR.findall(m.group(0))) if noms.get(i)]
+            liste = [noms[i] for i in dict.fromkeys(_marqueur().findall(m.group(0))) if noms.get(i)]
             if not liste:
                 return ""
             gauche = ligne[:m.start()].rstrip()

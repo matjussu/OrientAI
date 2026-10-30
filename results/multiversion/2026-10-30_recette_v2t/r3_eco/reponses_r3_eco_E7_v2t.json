@@ -1,0 +1,407 @@
+{
+ "version": "v2t",
+ "plan": "recette_eco",
+ "passe": 1,
+ "empreinte": {
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v10",
+  "prompt_fichier_sha": "8c50fd5d2442",
+  "src_v2_sha": "f9853139b994",
+  "base_sha_fichier": "2e86c1b31161",
+  "corpus_sha": "feb4fb4806ed",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "47892be34907"
+ },
+ "debut": "2026-10-30T17:09:01Z",
+ "conversations": [
+  {
+   "id": "E7",
+   "conversation_id": "metiers-v06-v2t-p1-e7-481533b90eb8",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Avec une licence d'économie, je peux aller en master finance à Paris ?",
+     "reponse": "Oui : la licence Économie fait partie des licences que le ministère juge compatibles avec le master Finance (liste officielle 2026) — tu peux donc candidater à n'importe quel master de cette mention, dont 62 dans ma base, ainsi qu'aux 90 masters de la mention Monnaie, banque, finance, assurance, elle aussi compatible. C'est une liste de compatibilité, pas un relevé de ce que font les diplômés : l'admission, elle, se joue sur dossier.\n\n**Comment ça se passe**\n- Les candidatures en 1re année de master se font sur MonMaster, avec un dossier commun à toutes tes candidatures et un calendrier national (MonMaster) ; la plateforme est ouverte aux titulaires ou étudiants en cours d'un bac+3, et la licence confère le grade qui permet de candidater.\n- Chaque fiche master publie les diplômes conseillés, les attendus et les critères d'examen des candidatures (MonMaster) ; une commission d'enseignants classe ensuite les dossiers selon ces critères.\n\n**Trois masters parisiens, chiffres de la session 2025**\n- Ingénierie financière (INGEFI), Paris 1 - Panthéon Sorbonne : 22 admis, pour 50 propositions ; 91 % des admis venaient d'une licence générale et 73 % du même établissement ; pas d'alternance.\n- Monnaie, banque, finance, assurance, Paris 1 : 129 admis, pour 295 propositions ; 93 % d'une licence générale, 70 % du même établissement ; pas d'alternance.\n- Monnaie, banque, finance, assurance, parcours Finance, Paris-Panthéon-Assas : 26 admis, pour 48 propositions ; 85 % d'une licence générale, 65 % du même établissement ; pas d'alternance.\n- Le taux d'accès de ces trois masters n'est pas publié dans mes sources, pas plus que leur coût : regarde les droits d'inscription sur la fiche MonMaster de chacun.\n\n**Et après le diplôme**\nPart des diplômés sortis des études en emploi salarié en France 12 mois après le diplôme (promotion 2024 ; chiffre de l'établissement pour l'ensemble du master, toutes spécialités confondues) :\n- master Finance de Paris 1 : 66 % ;\n- master Monnaie, banque, finance, assurance de Paris 1 : 56 % ;\n- même mention à Assas : 65 %.\nSalaire net mensuel médian 12 mois après (diplômés 2022, même portée) : 2 930 € à Paris 1 (Finance), 2 880 € à Paris 1 (Monnaie, banque, finance, assurance), 3 070 € à Assas.\nAu niveau national, même mesure sur toutes les formations de la mention en France : 64 % pour Finance, 71 % pour Monnaie, banque, finance, assurance (promotion 2024).\n\n**D'autres pistes à Paris**\nParis 1 propose d'autres parcours de la mention Finance (Banque, Trésorerie, Finance de marché et gestion des risques, Management financier, Finance et asset management) ; Paris Cité un parcours Banque, finance et fintech ; Dauphine une 1re année de master Finance (selon l'université). J'ai trouvé 23 formations parisiennes dont le nom contient « finance » et en ai regardé 20.\n\nTu veux que je lise les chiffres d'un de ces autres parcours parisiens ?\n\nSources :\n- MonMaster : « La plateforme Mon Master — La plateforme nationale des masters », https://information.monmaster.gouv.fr/la-plateforme-mon-master/ (relevé le 2026-09-27)\n- MonMaster : « Qui peut candidater sur Mon Master ? — La plateforme nationale des masters », https://information.monmaster.gouv.fr/qui-peut-candidater-sur-mon-master/ (relevé le 2026-09-27)\n- MonMaster : « L'examen des candidatures — La plateforme nationale des masters », https://information.monmaster.gouv.fr/lexamen-des-candidatures/ (relevé le 2026-09-27)",
+     "erreur": null,
+     "cout_usd": 0.17672,
+     "cout_facture_usd": 0.105595,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2009,
+       "sortie": 27,
+       "non_mesures": 0
+      },
+      "zai-glm-5-3": {
+       "appels": 5,
+       "entree": 66292,
+       "sortie": 18998,
+       "non_mesures": 0
+      },
+      "mistral-embed-2312": {
+       "appels": 1,
+       "entree": 21,
+       "sortie": 0,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 1992,
+      "zai-glm-5-3": 56448,
+      "mistral-embed-2312": 0
+     },
+     "latence_s": 71.88,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2009,
+       "sortie": 27,
+       "cache": 1992,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 8661,
+       "sortie": 431,
+       "cache": 8576,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 12863,
+       "sortie": 4189,
+       "cache": 8576,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 12933,
+       "sortie": 1288,
+       "cache": 12736,
+       "drain_s": null
+      },
+      {
+       "modele": "mistral-embed-2312",
+       "type": "embed",
+       "entree": 21,
+       "sortie": 0,
+       "cache": null,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 13794,
+       "sortie": 2281,
+       "cache": 12864,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 18041,
+       "sortie": 10809,
+       "cache": 13696,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "suites",
+       "arguments": {
+        "mention": "Économie"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Suites officielles de licence Economie.\nLibellé à reprendre pour chaque suite : « La licence [mention de licence] fait partie des licences que le ministère juge compatibles avec le master [mention de master] (liste officielle 2026). Ce n'est pas un relevé de ce que font les diplômés. »\nLicence Economie : 69 mentions de master compatibles.\n- Langues étrangères appliquées : 224 masters de cette mention dans ma base\n- Droit des affaires : 155 masters de cette mention dans ma base\n- Mathématiques et applications : 95 masters de cette mention dans ma base\n- Monnaie, banque, finance, assurance : 90 masters de cette mention dans ma base\n- Management : 82 masters de cette mention dans ma base\n- Comptabilité-contrôle-audit : 76 masters de cette mention dans ma base\n- Gestion des ressources humaines : 70 masters de cette mention dans ma base\n- Géographie, aménagement, environnement et développement : 70 masters de cette mention dans ma base\n- Science politique : 67 masters de cette mention dans ma base\n- Management et commerce international : 64 masters de cette mention dans ma base\n- Finance : 62 masters de cette mention dans ma base\n- Sciences sociales : 60 masters de cette mention dans ma base\n- Contrôle de gestion et audit organisationnel : 55 masters de cette mention dans ma base\n- Management sectoriel : 53 masters de cette mention dans ma base\n- Études européennes et internationales : 49 masters de cette mention dans ma base\n- Tourisme : 46 masters de cette mention dans ma base\n- Gestion de production, logistique, achats : 45 masters de cette mention dans ma base\n- Santé publique : 42 masters de cette mention dans ma base\n- Urbanisme et aménagement : 42 masters de cette mention dans ma base\n- Management et administration des entreprises : 41 masters de cette mention dans ma base\n- Management de l'innovation : 40 masters de cette mention dans ma base\n- Risques et environnement : 35 masters de cette mention dans ma base\n- Administration publique : 30 masters de cette mention dans ma base\n- Innovation, entreprise et société : 28 masters de cette mention dans ma base\n- Économie appliquée : 26 masters de cette mention dans ma base\n- Mathématiques appliquées, statistique : 25 masters de cette mention dans ma base\n- Gestion des territoires et développement local : 24 masters de cette mention dans ma base\n- Management des systèmes d'information : 24 masters de cette mention dans ma base\n- Management public : 24 masters de cette mention dans ma base\n- Politiques publiques : 21 masters de cette mention dans ma base\n- Économie : 21 masters de cette mention dans ma base\n- Administration économique et sociale : 20 masters de cette mention dans ma base\n- Analyse et politique économique : 20 masters de cette mention dans ma base\n- Relations internationales : 17 masters de cette mention dans ma base\n- Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS : 16 masters de cette mention dans ma base\n- Gestion de patrimoine : 15 masters de cette mention dans ma base\n- Géographie : 15 masters de cette mention dans ma base\n- Économie de l'entreprise et des marchés : 15 masters de cette mention dans ma base\n- Économie du développement : 15 masters de cette mention dans ma base\n- Économie des organisations : 14 masters de cette mention dans ma base\n- Sciences économiques et sociales : 11 masters de cette mention dans ma base\n- Économie de l'environnement, de l'énergie et des transports : 11 masters de cette mention dans ma base\n- Administration et échanges internationaux : 10 masters de cette mention dans ma base\n- Actuariat : 9 masters de cette mention dans ma base\n- Économie internationale : 8 masters de cette mention dans ma base\n- Économie sociale et solidaire : 8 masters de cette mention dans ma base\n- Économétrie, statistiques : 8 masters de cette mention dans ma base\n- Science de la durabilité : 7 masters de cette mention dans ma base\n- Intelligence économique : 6 masters de cette mention dans ma base\n- Études du développement : 6 masters de cette mention dans ma base\n- Économie de la santé : 5 masters de cette mention dans ma base\n- Économie du travail et des ressources humaines : 5 masters de cette mention dans ma base\n- Management des organisations de santé : 4 masters de cette mention dans ma base\n- Statistique et économie du risque : 4 masters de cette mention dans ma base\n- Économie et management publics : 4 masters de cette mention dans ma base\n- Économie et pilotage des entreprises : 4 masters de cette mention dans ma base\n- Métiers des études, du conseil et de l'intervention-MECI : 3 masters de cette mention dans ma base\n- Économie du droit : 3 masters de cette mention dans ma base\n- Économie politique et institutions : 3 masters de cette mention dans ma base\n- Études du développement et de l'environnement : 2 masters de cette mention dans ma base\n- Economie et Sciences psychologiques : 1 master de cette mention dans ma base\n- Économie et gestion de la santé : 1 master de cette mention dans ma base\n- Analyse et politique économiques : aucun master de cette mention dans ma base\n- Enseignement et éducation (M2E), Conseiller principal d'éducation : aucun master de cette mention dans ma base\n- Enseignement et éducation (M2E), Professorat des écoles : aucun master de cette mention dans ma base\n- Enseignement et éducation (M2E), Professorat du second degré : aucun master de cette mention dans ma base\n- Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation : aucun master de cette mention dans ma base\n- Territoires et développement : aucun master de cette mention dans ma base\n- Économie industrielle et des réseaux : aucun master de cette mention dans ma base\nSource : MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master, https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+       "ids_rendus": []
+      },
+      {
+       "nom": "chercher_masters",
+       "arguments": {
+        "departements": [
+         "75"
+        ],
+        "limite": 20,
+        "mention_contient": "Finance"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Filtres appliqués : {\"session\": \"2025\", \"departements\": [\"75\"], \"mention_contient\": \"Finance\"}\n23 formation(s) trouvée(s), liste tronquée aux 20 premières\n- [mm:1004534D78JC] DROIT DES AFFAIRES - Droit et économie de la banque, de la finance et des fintechs | Université Paris Cité | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1004534DB7CH] DROIT DES AFFAIRES - Droit et économie de la banque, de la finance et des fintechs | Université Paris Cité | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1004534DK2R3] DROIT DES AFFAIRES - Banque, finance et fintech | Université Paris Cité | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1004534DZM7J] DROIT DES AFFAIRES - Banque, finance et fintech | Université Paris Cité | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1604303C8Y64] DROIT BANCAIRE ET FINANCIER - Droit bancaire et financier - Finance (double master Droit-Finance ; commun mention Finance) | Université Paris 1 - Panthéon Sorbonne | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1604326C75UE] FINANCE - Gestion Financière et Fiscalité  (GFF) | Université Paris 1 - Panthéon Sorbonne | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1604326C7R5D] FINANCE - Finance-Droit Bancaire et Financier | Université Paris 1 - Panthéon Sorbonne | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1604326CB31P] FINANCE - Banque - IAE Paris-Sorbonne | Université Paris 1 - Panthéon Sorbonne | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1604326CID5F] FINANCE - Trésorerie | Université Paris 1 - Panthéon Sorbonne | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1604326CIHYU] FINANCE - Ingénierie Financière  (INGEFI) | Université Paris 1 - Panthéon Sorbonne | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1604326CLIXM] FINANCE - Finance de marché et Gestion des Risques  (FM-GR) | Université Paris 1 - Panthéon Sorbonne | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1604326CRHBC] FINANCE - Management Financier - IAE Paris-Sorbonne | Université Paris 1 - Panthéon Sorbonne | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1604326CZFCS] FINANCE - Finance et Asset Management (FAM) | Université Paris 1 - Panthéon Sorbonne | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1604335NAEKD] MONNAIE, BANQUE, FINANCE, ASSURANCE | Université Paris 1 - Panthéon Sorbonne | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1604352FHSG6] MATHEMATIQUES ET APPLICATIONS - Mathématiques appliquées à l'économie et à la finance (MAEF) | Université Paris 1 - Panthéon Sorbonne | Paris : Nombre de candidatures lors de la campagne précédente : 1071 candidatures (campagne précédente, relevé du 2026-09-25, S1) ; Capacité d'accueil : 45 places (campagne en cours, relevé du 2026-09-25, S1) ; non disponible (la fiche publique affiche la capacité de la campagne en cours (2026)) ; Taux d'accès : 21 % (campagne précédente, relevé du 2026-09-25, S1)\n- [mm:1604352FY3FB] MATHEMATIQUES ET APPLICATIONS - International Master in Mathematics Applied to Economics & Finance (IMMAEF) | Université Paris 1 - Panthéon Sorbonne | Paris : Nombre de candidatures lors de la campagne précédente : 619 candidatures (campagne précédente, relevé du 2026-09-25, S1) ; Capacité d'accueil : 18 places (campagne en cours, relevé du 2026-09-25, S1) ; non disponible (la fiche publique affiche la capacité de la campagne en cours (2026)) ; Taux d'accès : 28 % (campagne précédente, relevé du 2026-09-25, S1)\n- [mm:1604782YX1KD] MONNAIE, BANQUE, FINANCE, ASSURANCE - Management de l'assurance | Conservatoire national des arts et métiers | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1900169JGL1N] FINANCES PUBLIQUES - Droit des finances publiques | Université Paris 1 - Panthéon Sorbonne | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1900172NP3BH] MONNAIE, BANQUE, FINANCE, ASSURANCE - Monnaie, banque, assurance | Université Paris-Panthéon-Assas | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1900172NUPIA] MONNAIE, BANQUE, FINANCE, ASSURANCE - Finance | Université Paris-Panthéon-Assas | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\nSources : S1 Fiches publiques MonMaster (API publique de la fiche), relevé OrientAI\nFormations lues sur le site d'une université qui passent les mêmes filtres : 10 (source : le site de l'université ; ni Parcoursup ni MonMaster ne les portent ; à lire avec lire_fiche).\n- [univ:d0c5e15e2e3] Finance d'entreprise et ingénierie financière - 225 - 2ème année de master | Université Paris Dauphine - PSL | Paris (selon l'université)\n- [univ:d44039c63b9] Mathématiques de l'Assurance de l'Economie et de la Finance - 2e année de Master | Université Paris Dauphine - PSL | Paris (selon l'université)\n- [univ:d4dd8ad0ceb] Finance - 1re année de master | Université Paris Dauphine - PSL | Paris (selon l'université)\n- [univ:d5a78535b51] Banque, Finance, Assurance - 2ème année du magistère | Université Paris Dauphine - PSL | Paris (selon l'université)\n- [univ:d6edee2cceb] Research in Finance - 104 - 2nd year of master's degree | Université Paris Dauphine - PSL | Paris (selon l'université)\n- [univ:d82dd05779b] Banque, Finance, Assurance - 3ème année du magistère | Université Paris Dauphine - PSL | Paris (selon l'université)\n- [univ:d905262fd13] Finance impact et technologie - 224 - 2ème année de Master | Université Paris Dauphine - PSL | Paris (selon l'université)\n- [univ:d9f34e8fc0a] Finance - 1re année de master en alternance | Université Paris Dauphine - PSL | Paris (selon l'université)\n- [univ:db4a7e97e06] Économie & Finance - 1re année de Master | Université Paris Dauphine - PSL | Paris (selon l'université)\n- [univ:dfb96ee6ef5] Énergie, finance, carbone - 129/288 - 2ème année de Master | Université Paris Dauphine - PSL | Paris (selon l'université)",
+       "ids_rendus": [
+        "mm:1004534D78JC",
+        "mm:1004534DB7CH",
+        "mm:1004534DK2R3",
+        "mm:1004534DZM7J",
+        "mm:1604303C8Y64",
+        "mm:1604326C75UE",
+        "mm:1604326C7R5D",
+        "mm:1604326CB31P",
+        "mm:1604326CID5F",
+        "mm:1604326CIHYU",
+        "mm:1604326CLIXM",
+        "mm:1604326CRHBC",
+        "mm:1604326CZFCS",
+        "mm:1604335NAEKD",
+        "mm:1604352FHSG6",
+        "mm:1604352FY3FB",
+        "mm:1604782YX1KD",
+        "mm:1900169JGL1N",
+        "mm:1900172NP3BH",
+        "mm:1900172NUPIA",
+        "univ:d0c5e15e2e3",
+        "univ:d44039c63b9",
+        "univ:d4dd8ad0ceb",
+        "univ:d5a78535b51",
+        "univ:d6edee2cceb",
+        "univ:d82dd05779b",
+        "univ:d905262fd13",
+        "univ:d9f34e8fc0a",
+        "univ:db4a7e97e06",
+        "univ:dfb96ee6ef5"
+       ]
+      },
+      {
+       "nom": "mettre_a_jour_profil",
+       "arguments": {
+        "interets": [
+         "finance"
+        ],
+        "zone_visee": [
+         "Paris"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Profil enregistré : {\"interets\": [\"finance\"], \"zone_visee\": [{\"commune\": \"Paris\", \"code_insee\": \"75056\"}]}",
+       "ids_rendus": []
+      },
+      {
+       "nom": "chercher_connaissance",
+       "arguments": {
+        "question": "Comment candidater à un master sur MonMaster : calendrier, nombre de candidatures ?",
+        "theme": "T2"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "4 section(s) trouvée(s) pour « Comment candidater à un master sur MonMaster : calendrier, nombre de candidatures ? ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[mm-info-plateforme-02]] MonMaster, « La plateforme Mon Master — La plateforme nationale des masters », relevé le 2026-09-27, permanent, en vigueur\nMon Master permet de candidater en première année de master\nDepuis la rentrée universitaire 2023, les candidatures en première année des formations conduisant au diplôme national de master (DNM) se déroulent via la plateforme monmaster.gouv.fr. Cette plateforme remplace les plateformes existant auparavant (comme e-candidat par exemple) et les modalités de candidature précédentes.\n\nle calendrier est national et vaut pour tous les établissements ;\nvous remplissez un dossier candidat commun à toutes vos candidatures ;\n\n[[mm-info-plateforme-03]] MonMaster, « La plateforme Mon Master — La plateforme nationale des masters », relevé le 2026-09-27, permanent, en vigueur\nSur Mon Master, vous pouvez :\nConsulter la fiche détaillée de chaque master, qui indique notamment :\nla mention et le parcours  ;\nles places disponibles ;\nles diplômes conseillés pour être admis dans la formation, les attendus, qui précisent les compétences et les connaissances attendues des étudiants pour réussir dans la formation, les critères d’examen des candidatures utilisés par les établissements pour le recrutement des candidats ;\nle taux d’accès à la formation, c’est-à-dire le taux de candidats ayant reçu une proposition d’admission l’an dernier, par rapport au nombre total de candidats dans la formation ;\nles pièces et informations complémentaires demandées par le responsable de la formation pour pouvoir y candidater ;\nles taux d’insertion professionnelle et de poursuite d’études à l’issue de la formation ;\n\n[[mm-info-qui-peut-candidater-01]] MonMaster, « Qui peut candidater sur Mon Master ? — La plateforme nationale des masters », relevé le 2026-09-27, permanent, en vigueur\nQui peut candidater sur Mon Master ?\nLa plateforme de candidature est ouverte à toutes les personnes titulaires ou en cours d'obtention d'un diplôme de niveau bac+3.\n\nCertains diplômes de niveau bac+3 bénéficient d'une reconnaissance nationale : c'est le cas du diplôme national de licence (DNL), et de la licence professionnelle ou du BUT, qui confèrent le grade de licence. Un certain nombre d'établissements proposent également des diplômes qui confèrent le grade de licence (IEP, certaines écoles d'ingénieurs, de journalisme et de commerce).\n\nLes diplômes conférant le grade de licence permettent de candidater en master.\n\nCertains diplômes ne bénéficiant pas de cette reconnaissance par l'État peuvent permettre de candidater en master : cette appréciation est alors à la main de l'établissement, qui peut choisir ou non de retenir la candidature.\n\n[[mm-info-examen-01]] MonMaster, « L'examen des candidatures — La plateforme nationale des masters », relevé le 2026-09-27, permanent, en vigueur\nQui examine les candidatures ?\nAu sein de chaque formation, une commission composée d'enseignants examine les candidatures.\n\nCette commission analyse l’ensemble des candidatures en fonction des critères qu’elle a définis. Ces critères sont disponibles sur la fiche de présentation de la formation sur Mon Master.\n\nUne fois l’analyse des dossiers de candidature terminée, chaque formation dépose son classement sur la plateforme Mon Master.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "lire_fiche",
+       "arguments": {
+        "ids": [
+         "mm:1604326CIHYU",
+         "mm:1604335NAEKD",
+         "mm:1900172NUPIA"
+        ],
+        "detail": true
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Définitions données une fois par notion, avec la première fiche qui la porte.\n\n[fiche mm:1604326CIHYU] FINANCE - Ingénierie Financière  (INGEFI) | Université Paris 1 - Panthéon Sorbonne | Paris (None)\n- Admis : 22 admis (session 2025, S1). Définition : Nombre de candidats ayant accepté une proposition\n- Existe en alternance : non (session 2025, S1). Définition : Pour une formation Parcoursup : la même formation existe aussi en apprentissage (liste dans le détail). Ne dit pas : Qu'un employeur est garanti\n- Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée). Définition : Chiffre affiché sur la fiche publique MonMaster (API publique de la fiche). Ne dit pas : Un nombre de candidats distincts\n- Capacité d'accueil : non disponible (page publique non relevée). Définition : Chiffre affiché sur la fiche publique MonMaster (API publique de la fiche). Ne dit pas : Un nombre d'admis\n- Coût : non disponible (coût des masters non collecté (l'étape B-1 couvre le post-bac)). Définition : Ce que coûte la formation : droits, CVEC ou frais publiés, avec la source de chaque montant. Ne dit pas : Le logement et le matériel\n- Fiche publique de la session en cours : non disponible (page publique non relevée). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels\n- Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France) : 63,85 % (2024, portée nationale, S3). Définition : InserSup, ligne « National » : part des diplômés de toutes les formations de cette mention en France, sortis des études, en emploi salarié en France 12 mois après le diplôme (promotion 2024). Ne dit pas : Le taux de cette formation-ci, ni celui de son établissement ; ne compte pas les diplômés qui poursuivent leurs études\n- Diplômés qui poursuivent leurs études, chiffre national (toutes les formations de cette mention en France) : 242 diplômés (2024, portée nationale, S3). Définition : InserSup, ligne « National » : diplômés de toutes les formations de cette mention en France qui poursuivent leurs études (promotion 2024). Ne dit pas : Dans quelle formation ; un effectif de cette formation-ci\n- Diplômés sortis des études, chiffre national (toutes les formations de cette mention en France) : 1184 diplômés (2024, portée nationale, S3). Définition : InserSup, ligne « National » : diplômés de toutes les formations de cette mention en France sortis des études, suivis à 12 mois (promotion 2024). Ne dit pas : Un effectif de cette formation-ci\n- Part d'admis venant de BUT : 0 % (session 2025, S1). Définition : Part d'admis venant de BUT\n- Part de femmes parmi les admis : 40,9 % (session 2025, S1). Définition : Part de femmes parmi les admis\n- Part d'admis venant de licence générale : 90,9 % (session 2025, S1). Définition : Part d'admis venant de licence générale\n- Part d'admis venant de licence professionnelle : 0 % (session 2025, S1). Définition : Part d'admis venant de licence professionnelle\n- Part d'admis venant du même établissement : 72,7 % (session 2025, S1). Définition : Part d'admis venant du même établissement\n- Propositions d'admission : 50 propositions (session 2025, S1). Définition : Nombre total de propositions faites\n- Rang du dernier appelé lors de la campagne précédente : non disponible (page publique non relevée). Définition : Chiffre affiché sur la fiche publique MonMaster (API publique de la fiche). Ne dit pas : Un seuil de note\n- Taux d'accès : non disponible (page publique non relevée). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux\n- Taux de candidats classés : non disponible (page publique non relevée). Définition : Chiffre affiché sur la fiche publique MonMaster (API publique de la fiche)\n- Taux de propositions d'admission parmi les classés : non disponible (page publique non relevée). Définition : Chiffre affiché sur la fiche publique MonMaster (API publique de la fiche)\n- Insertion (InserSup, promotion 2024, FINANCE, Université Paris 1 - Panthéon Sorbonne, S3) : taux d'emploi salarié en France à 6 mois 50,93 % ; taux d'emploi salarié en France à 12 mois 65,6 % ; taux d'emploi salarié en France à 18 mois 68,8 % ; 125 diplômés sortis des études, sur lesquels porte le taux d'emploi ; 44 autres diplômés ont poursuivi leurs études et ne comptent pas dans ce taux. Ce chiffre concerne l'ensemble des diplômés du master FINANCE de Université Paris 1 - Panthéon Sorbonne, toutes spécialités confondues\n- Insertion (InserSup, promotion 2022, FINANCE, Université Paris 1 - Panthéon Sorbonne, S4) : salaire net mensuel médian à 12 mois 2930 euros. Ce chiffre concerne l'ensemble des diplômés du master FINANCE de Université Paris 1 - Panthéon Sorbonne, toutes spécialités confondues ; seul le salaire est repris de cette promotion\nSources : S1 MESR (SIES), jeu fr-esr-mon_master, session 2025 ; S2 Fiches publiques MonMaster (API publique de la fiche), relevé OrientAI ; S3 MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), diplômés, promos 2023 et 2024 ; S4 MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), masters diplômés, promo 2022 (salaires)\n\n---\n\n[fiche mm:1604335NAEKD] MONNAIE, BANQUE, FINANCE, ASSURANCE | Université Paris 1 - Panthéon Sorbonne | Paris (None)\n- Admis : 129 admis (session 2025, S1)\n- Existe en alternance : non (session 2025, S1)\n- Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée)\n- Capacité d'accueil : non disponible (page publique non relevée)\n- Coût : non disponible (coût des masters non collecté (l'étape B-1 couvre le post-bac))\n- Fiche publique de la session en cours : non disponible (page publique non relevée)\n- Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France) : 71,27 % (2024, portée nationale, S3)\n- Diplômés qui poursuivent leurs études, chiffre national (toutes les formations de cette mention en France) : 267 diplômés (2024, portée nationale, S3)\n- Diplômés sortis des études, chiffre national (toutes les formations de cette mention en France) : 1448 diplômés (2024, portée nationale, S3)\n- Part d'admis venant de BUT : 0 % (session 2025, S1)\n- Part de femmes parmi les admis : 46,5 % (session 2025, S1)\n- Part d'admis venant de licence générale : 93 % (session 2025, S1)\n- Part d'admis venant de licence professionnelle : 0 % (session 2025, S1)\n- Part d'admis venant du même établissement : 70,5 % (session 2025, S1)\n- Propositions d'admission : 295 propositions (session 2025, S1)\n- Rang du dernier appelé lors de la campagne précédente : non disponible (page publique non relevée)\n- Taux d'accès : non disponible (page publique non relevée)\n- Taux de candidats classés : non disponible (page publique non relevée)\n- Taux de propositions d'admission parmi les classés : non disponible (page publique non relevée)\n- Insertion (InserSup, promotion 2024, MONNAIE, BANQUE, FINANCE, ASSURANCE, Université Paris 1 - Panthéon Sorbonne, S3) : taux d'emploi salarié en France à 6 mois 37,04 % ; taux d'emploi salarié en France à 12 mois 55,88 % ; taux d'emploi salarié en France à 18 mois 56,86 % ; 102 diplômés sortis des études, sur lesquels porte le taux d'emploi ; 18 autres diplômés ont poursuivi leurs études et ne comptent pas dans ce taux. Ce chiffre concerne l'ensemble des diplômés du master MONNAIE, BANQUE, FINANCE, ASSURANCE de Université Paris 1 - Panthéon Sorbonne, toutes spécialités confondues\n- Insertion (InserSup, promotion 2022, MONNAIE, BANQUE, FINANCE, ASSURANCE, Université Paris 1 - Panthéon Sorbonne, S4) : salaire net mensuel médian à 12 mois 2880 euros. Ce chiffre concerne l'ensemble des diplômés du master MONNAIE, BANQUE, FINANCE, ASSURANCE de Université Paris 1 - Panthéon Sorbonne, toutes spécialités confondues ; seul le salaire est repris de cette promotion\nSources : S1 MESR (SIES), jeu fr-esr-mon_master, session 2025 ; S2 Fiches publiques MonMaster (API publique de la fiche), relevé OrientAI ; S3 MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), diplômés, promos 2023 et 2024 ; S4 MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), masters diplômés, promo 2022 (salaires)\n\n---\n\n[fiche mm:1900172NUPIA] MONNAIE, BANQUE, FINANCE, ASSURANCE - Finance | Université Paris-Panthéon-Assas | Paris (None)\n- Admis : 26 admis (session 2025, S1)\n- Existe en alternance : non (session 2025, S1)\n- Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée)\n- Capacité d'accueil : non disponible (page publique non relevée)\n- Coût : non disponible (coût des masters non collecté (l'étape B-1 couvre le post-bac))\n- Fiche publique de la session en cours : non disponible (page publique non relevée)\n- Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France) : 71,27 % (2024, portée nationale, S3)\n- Diplômés qui poursuivent leurs études, chiffre national (toutes les formations de cette mention en France) : 267 diplômés (2024, portée nationale, S3)\n- Diplômés sortis des études, chiffre national (toutes les formations de cette mention en France) : 1448 diplômés (2024, portée nationale, S3)\n- Part d'admis venant de BUT : 0 % (session 2025, S1)\n- Part de femmes parmi les admis : 46,2 % (session 2025, S1)\n- Part d'admis venant de licence générale : 84,6 % (session 2025, S1)\n- Part d'admis venant de licence professionnelle : 0 % (session 2025, S1)\n- Part d'admis venant du même établissement : 65,4 % (session 2025, S1)\n- Propositions d'admission : 48 propositions (session 2025, S1)\n- Rang du dernier appelé lors de la campagne précédente : non disponible (page publique non relevée)\n- Taux d'accès : non disponible (page publique non relevée)\n- Taux de candidats classés : non disponible (page publique non relevée)\n- Taux de propositions d'admission parmi les classés : non disponible (page publique non relevée)\n- Insertion (InserSup, promotion 2024, MONNAIE, BANQUE, FINANCE, ASSURANCE, Université Paris-Panthéon-Assas, S3) : taux d'emploi salarié en France à 6 mois 39,53 % ; taux d'emploi salarié en France à 12 mois 65,31 % ; taux d'emploi salarié en France à 18 mois 61,22 % ; 49 diplômés sortis des études, sur lesquels porte le taux d'emploi ; 15 autres diplômés ont poursuivi leurs études et ne comptent pas dans ce taux. Ce chiffre concerne l'ensemble des diplômés du master MONNAIE, BANQUE, FINANCE, ASSURANCE de Université Paris-Panthéon-Assas, toutes spécialités confondues\n- Insertion (InserSup, promotion 2022, MONNAIE, BANQUE, FINANCE, ASSURANCE, Université Paris-Panthéon-Assas, S4) : salaire net mensuel médian à 12 mois 3070 euros. Ce chiffre concerne l'ensemble des diplômés du master MONNAIE, BANQUE, FINANCE, ASSURANCE de Université Paris-Panthéon-Assas, toutes spécialités confondues ; seul le salaire est repris de cette promotion\nSources : S1 MESR (SIES), jeu fr-esr-mon_master, session 2025 ; S2 Fiches publiques MonMaster (API publique de la fiche), relevé OrientAI ; S3 MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), diplômés, promos 2023 et 2024 ; S4 MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), masters diplômés, promo 2022 (salaires)",
+       "ids_rendus": [
+        "mm:1604326CIHYU",
+        "mm:1604335NAEKD",
+        "mm:1900172NUPIA"
+       ]
+      }
+     ],
+     "verifications": [
+      {
+       "adosses": [
+        "{'valeur': 21.0, 'unite': 'pct', 'ligne': \"- Pour te donner un ordre de sélectivité (part des candidats ayant reçu une proposition, campagne précédente) : le master Mathématiques appliquées à l'économie et à la finance de Paris 1 affiche 21 %, avec 1 071 candidatures pour 45 places [[mm:1604352FHSG6]] ; sa version internationale, 28 % [[mm:1604352FY3FB]].\", 'porteurs': [{'id': 'mm:1604352FHSG6', 'cle': 'taux_acces@2025', 'source_id': 'page_publique_monmaster', 'valeur': 21.0}], 'ambigu': False}",
+        "{'valeur': 45.0, 'unite': 'places', 'ligne': \"- Pour te donner un ordre de sélectivité (part des candidats ayant reçu une proposition, campagne précédente) : le master Mathématiques appliquées à l'économie et à la finance de Paris 1 affiche 21 %, avec 1 071 candidatures pour 45 places [[mm:1604352FHSG6]] ; sa version internationale, 28 % [[mm:1604352FY3FB]].\", 'porteurs': [{'id': 'mm:1604352FHSG6', 'cle': 'capacite_accueil@2026', 'source_id': 'page_publique_monmaster', 'valeur': 45.0}], 'ambigu': False}",
+        "{'valeur': 28.0, 'unite': 'pct', 'ligne': \"- Pour te donner un ordre de sélectivité (part des candidats ayant reçu une proposition, campagne précédente) : le master Mathématiques appliquées à l'économie et à la finance de Paris 1 affiche 21 %, avec 1 071 candidatures pour 45 places [[mm:1604352FHSG6]] ; sa version internationale, 28 % [[mm:1604352FY3FB]].\", 'porteurs': [{'id': 'mm:1604352FY3FB', 'cle': 'taux_acces@2025', 'source_id': 'page_publique_monmaster', 'valeur': 28.0}], 'ambigu': False}"
+       ],
+       "suites_non_adossees": [
+        "- Pour te donner un ordre de sélectivité (part des candidats ayant reçu une proposition, campagne précédente) : le master Mathématiques appliquées à l'économie et à la finance de Paris 1 affiche 21 %, avec 1 071 candidatures pour 45 places [[mm:1604352FHSG6]] ; sa version internationale, 28 % [[mm:1604352FY3FB]]."
+       ]
+      },
+      {
+       "adosses": [
+        "{'valeur': 91.0, 'unite': 'pct', 'ligne': \"- Ingénierie financière (INGEFI), Paris 1 - Panthéon Sorbonne [[mm:1604326CIHYU]] : 22 admis, pour 50 propositions ; 91 % des admis venaient d'une licence générale et 73 % du même établissement ; pas d'alternance.\", 'porteurs': [{'id': 'mm:1604326CIHYU', 'cle': 'part_acceptes_licence_generale@2025', 'source_id': 'monmaster_2025', 'valeur': 90.9}], 'ambigu': False}",
+        "{'valeur': 73.0, 'unite': 'pct', 'ligne': \"- Ingénierie financière (INGEFI), Paris 1 - Panthéon Sorbonne [[mm:1604326CIHYU]] : 22 admis, pour 50 propositions ; 91 % des admis venaient d'une licence générale et 73 % du même établissement ; pas d'alternance.\", 'porteurs': [{'id': 'mm:1604326CIHYU', 'cle': 'part_acceptes_meme_etablissement@2025', 'source_id': 'monmaster_2025', 'valeur': 72.7}], 'ambigu': False}",
+        "{'valeur': 93.0, 'unite': 'pct', 'ligne': \"- Monnaie, banque, finance, assurance, Paris 1 [[mm:1604335NAEKD]] : 129 admis, pour 295 propositions ; 93 % d'une licence générale, 70 % du même établissement ; pas d'alternance.\", 'porteurs': [{'id': 'mm:1604335NAEKD', 'cle': 'part_acceptes_licence_generale@2025', 'source_id': 'monmaster_2025', 'valeur': 93.0}], 'ambigu': False}",
+        "{'valeur': 70.0, 'unite': 'pct', 'ligne': \"- Monnaie, banque, finance, assurance, Paris 1 [[mm:1604335NAEKD]] : 129 admis, pour 295 propositions ; 93 % d'une licence générale, 70 % du même établissement ; pas d'alternance.\", 'porteurs': [{'id': 'mm:1604335NAEKD', 'cle': 'part_acceptes_meme_etablissement@2025', 'source_id': 'monmaster_2025', 'valeur': 70.5}], 'ambigu': False}",
+        "{'valeur': 85.0, 'unite': 'pct', 'ligne': \"- Monnaie, banque, finance, assurance, parcours Finance, Paris-Panthéon-Assas [[mm:1900172NUPIA]] : 26 admis, pour 48 propositions ; 85 % d'une licence générale, 65 % du même établissement ; pas d'alternance.\", 'porteurs': [{'id': 'mm:1900172NUPIA', 'cle': 'part_acceptes_licence_generale@2025', 'source_id': 'monmaster_2025', 'valeur': 84.6}], 'ambigu': False}",
+        "{'valeur': 65.0, 'unite': 'pct', 'ligne': \"- Monnaie, banque, finance, assurance, parcours Finance, Paris-Panthéon-Assas [[mm:1900172NUPIA]] : 26 admis, pour 48 propositions ; 85 % d'une licence générale, 65 % du même établissement ; pas d'alternance.\", 'porteurs': [{'id': 'mm:1900172NUPIA', 'cle': 'part_acceptes_meme_etablissement@2025', 'source_id': 'monmaster_2025', 'valeur': 65.4}, {'id': 'mm:1900172NUPIA', 'cle': 'insertion.taux_emploi_salarie_fr_12m', 'source_id': 'insersup', 'valeur': 65.31}], 'ambigu': False}",
+        "{'valeur': 66.0, 'unite': 'pct', 'ligne': '- master Finance de Paris 1 : 66 % ;', 'porteurs': [{'id': 'mm:1604326CIHYU', 'cle': 'insertion.taux_emploi_salarie_fr_12m', 'source_id': 'insersup', 'valeur': 65.6}], 'ambigu': False}",
+        "{'valeur': 56.0, 'unite': 'pct', 'ligne': '- master Monnaie, banque, finance, assurance de Paris 1 : 56 % ;', 'porteurs': [{'id': 'mm:1604335NAEKD', 'cle': 'insertion.taux_emploi_salarie_fr_12m', 'source_id': 'insersup', 'valeur': 55.88}], 'ambigu': False}",
+        "{'valeur': 65.0, 'unite': 'pct', 'ligne': '- même mention à Assas : 65 %.', 'porteurs': [{'id': 'mm:1900172NUPIA', 'cle': 'part_acceptes_meme_etablissement@2025', 'source_id': 'monmaster_2025', 'valeur': 65.4}, {'id': 'mm:1900172NUPIA', 'cle': 'insertion.taux_emploi_salarie_fr_12m', 'source_id': 'insersup', 'valeur': 65.31}], 'ambigu': False}",
+        "{'valeur': 2930.0, 'unite': 'eur', 'ligne': 'Salaire net mensuel médian 12 mois après (diplômés 2022, même portée) : 2 930 € à Paris 1 (Finance), 2 880 € à Paris 1 (Monnaie, banque, finance, assurance), 3 070 € à Assas.', 'porteurs': [{'id': 'mm:1604326CIHYU', 'cle': 'insertion.salaire_median_net_12m_eur', 'source_id': 'insersup_salaires_2022', 'valeur': 2930.0}], 'ambigu': False}",
+        "{'valeur': 2880.0, 'unite': 'eur', 'ligne': 'Salaire net mensuel médian 12 mois après (diplômés 2022, même portée) : 2 930 € à Paris 1 (Finance), 2 880 € à Paris 1 (Monnaie, banque, finance, assurance), 3 070 € à Assas.', 'porteurs': [{'id': 'mm:1604335NAEKD', 'cle': 'insertion.salaire_median_net_12m_eur', 'source_id': 'insersup_salaires_2022', 'valeur': 2880.0}], 'ambigu': False}",
+        "{'valeur': 3070.0, 'unite': 'eur', 'ligne': 'Salaire net mensuel médian 12 mois après (diplômés 2022, même portée) : 2 930 € à Paris 1 (Finance), 2 880 € à Paris 1 (Monnaie, banque, finance, assurance), 3 070 € à Assas.', 'porteurs': [{'id': 'mm:1900172NUPIA', 'cle': 'insertion.salaire_median_net_12m_eur', 'source_id': 'insersup_salaires_2022', 'valeur': 3070.0}], 'ambigu': False}",
+        "{'valeur': 64.0, 'unite': 'pct', 'ligne': 'Au niveau national, même mesure sur toutes les formations de la mention en France : 64 % pour Finance, 71 % pour Monnaie, banque, finance, assurance (promotion 2024).', 'porteurs': [{'id': 'mm:1604326CIHYU', 'cle': 'insertion_nationale_emploi_salarie_fr', 'source_id': 'insersup', 'valeur': 63.85}], 'ambigu': False}",
+        "{'valeur': 71.0, 'unite': 'pct', 'ligne': 'Au niveau national, même mesure sur toutes les formations de la mention en France : 64 % pour Finance, 71 % pour Monnaie, banque, finance, assurance (promotion 2024).', 'porteurs': [{'id': 'mm:1604335NAEKD', 'cle': 'insertion_nationale_emploi_salarie_fr', 'source_id': 'insersup', 'valeur': 71.27}, {'id': 'mm:1604335NAEKD', 'cle': 'part_acceptes_meme_etablissement@2025', 'source_id': 'monmaster_2025', 'valeur': 70.5}, {'id': 'mm:1900172NUPIA', 'cle': 'insertion_nationale_emploi_salarie_fr', 'source_id': 'insersup', 'valeur': 71.27}], 'ambigu': True}",
+        "{'valeur': 22.0, 'unite': 'effectif', 'ligne': \"- Ingénierie financière (INGEFI), Paris 1 - Panthéon Sorbonne [[mm:1604326CIHYU]] : 22 admis, pour 50 propositions ; 91 % des admis venaient d'une licence générale et 73 % du même établissement ; pas d'alternance.\", 'porteurs': [{'id': 'mm:1604326CIHYU', 'cle': 'acceptes_total@2025', 'source_id': 'monmaster_2025', 'valeur': 22.0}], 'ambigu': False}",
+        "{'valeur': 50.0, 'unite': 'effectif', 'ligne': \"- Ingénierie financière (INGEFI), Paris 1 - Panthéon Sorbonne [[mm:1604326CIHYU]] : 22 admis, pour 50 propositions ; 91 % des admis venaient d'une licence générale et 73 % du même établissement ; pas d'alternance.\", 'porteurs': [{'id': 'mm:1604326CIHYU', 'cle': 'propositions_total@2025', 'source_id': 'monmaster_2025', 'valeur': 50.0}], 'ambigu': False}",
+        "{'valeur': 129.0, 'unite': 'effectif', 'ligne': \"- Monnaie, banque, finance, assurance, Paris 1 [[mm:1604335NAEKD]] : 129 admis, pour 295 propositions ; 93 % d'une licence générale, 70 % du même établissement ; pas d'alternance.\", 'porteurs': [{'id': 'mm:1604335NAEKD', 'cle': 'acceptes_total@2025', 'source_id': 'monmaster_2025', 'valeur': 129.0}], 'ambigu': False}",
+        "{'valeur': 295.0, 'unite': 'effectif', 'ligne': \"- Monnaie, banque, finance, assurance, Paris 1 [[mm:1604335NAEKD]] : 129 admis, pour 295 propositions ; 93 % d'une licence générale, 70 % du même établissement ; pas d'alternance.\", 'porteurs': [{'id': 'mm:1604335NAEKD', 'cle': 'propositions_total@2025', 'source_id': 'monmaster_2025', 'valeur': 295.0}], 'ambigu': False}",
+        "{'valeur': 26.0, 'unite': 'effectif', 'ligne': \"- Monnaie, banque, finance, assurance, parcours Finance, Paris-Panthéon-Assas [[mm:1900172NUPIA]] : 26 admis, pour 48 propositions ; 85 % d'une licence générale, 65 % du même établissement ; pas d'alternance.\", 'porteurs': [{'id': 'mm:1900172NUPIA', 'cle': 'acceptes_total@2025', 'source_id': 'monmaster_2025', 'valeur': 26.0}], 'ambigu': False}",
+        "{'valeur': 48.0, 'unite': 'effectif', 'ligne': \"- Monnaie, banque, finance, assurance, parcours Finance, Paris-Panthéon-Assas [[mm:1900172NUPIA]] : 26 admis, pour 48 propositions ; 85 % d'une licence générale, 65 % du même établissement ; pas d'alternance.\", 'porteurs': [{'id': 'mm:1900172NUPIA', 'cle': 'propositions_total@2025', 'source_id': 'monmaster_2025', 'valeur': 48.0}], 'ambigu': False}"
+       ]
+      }
+     ],
+     "brouillons": [
+      "Oui : la licence Économie fait partie des licences que le ministère juge compatibles avec le master Finance (liste officielle 2026) — tu peux donc candidater. Mais « compatible » veut dire que tu peux postuler, pas que l'admission est acquise : chaque master recrute sur dossier.\n\n**Les masters finance accessibles**\n- Avec ta licence Économie, tu peux viser 62 masters de mention Finance dans ma base, et aussi 90 masters de la mention Monnaie, banque, finance, assurance, elle aussi compatible.\n- Les candidatures en première année de master passent par MonMaster, avec un dossier commun et un calendrier national [[mm-info-plateforme-02]] ; la plateforme est ouverte à toute personne titulaire ou en cours d'obtention d'un bac+3, et la licence confère le grade qui permet de candidater [[mm-info-qui-peut-candidater-01]].\n\n**Ce qui décide de l'admission**\n- Chaque formation publie sur sa fiche les diplômes conseillés, les attendus et les critères d'examen des candidatures [[mm-info-plateforme-03]] ; une commission d'enseignants classe ensuite les dossiers selon ces critères [[mm-info-examen-01]]. En finance, un bon niveau en maths est souvent attendu : regarde les attendus de chaque master.\n- Pour te donner un ordre de sélectivité (part des candidats ayant reçu une proposition, campagne précédente) : le master Mathématiques appliquées à l'économie et à la finance de Paris 1 affiche 21 %, avec 1 071 candidatures pour 45 places [[mm:1604352FHSG6]] ; sa version internationale, 28 % [[mm:1604352FY3FB]].\n\n**À Paris**\nJ'ai trouvé 23 formations dont le nom contient « finance » et en ai regardé 20. Parmi elles :\n- Université Paris 1 - Panthéon Sorbonne : mention Finance avec plusieurs parcours — Banque, Trésorerie, Ingénierie financière [[mm:1604326CIHYU]], Finance de marché et gestion des risques, Management financier, Finance et asset management — plus la mention Monnaie, banque, finance, assurance [[mm:1604335NAEKD]].\n- Université Paris-Panthéon-Assas : Monnaie, banque, finance, assurance, parcours Finance [[mm:1900172NUPIA]].\n- Université Paris Cité : Droit des affaires, parcours Banque, finance et fintech [[mm:1004534DK2R3]].\n- Université Paris Dauphine - PSL : Finance en 1re année de master, et plusieurs parcours en 2e année (selon l'université) [[univ:d4dd8ad0ceb]].\n\nLa plupart des fiches Paris 1 et Assas ne publient pas leurs chiffres de candidatures et de taux d'accès : c'est sur la fiche MonMaster de chaque parcours qu'il faudra regarder les attendus et critères.\n\nTu veux que je détaille les attendus et les chiffres d'un de ces masters en particulier ?",
+      "Oui : la licence Économie fait partie des licences que le ministère juge compatibles avec le master Finance (liste officielle 2026) — tu peux donc candidater à n'importe quel master de cette mention, dont 62 dans ma base, ainsi qu'aux 90 masters de la mention Monnaie, banque, finance, assurance, elle aussi compatible. C'est une liste de compatibilité, pas un relevé de ce que font les diplômés : l'admission, elle, se joue sur dossier.\n\n**Comment ça se passe**\n- Les candidatures en 1re année de master se font sur MonMaster, avec un dossier commun à toutes tes candidatures et un calendrier national [[mm-info-plateforme-02]] ; la plateforme est ouverte aux titulaires ou étudiants en cours d'un bac+3, et la licence confère le grade qui permet de candidater [[mm-info-qui-peut-candidater-01]].\n- Chaque fiche master publie les diplômes conseillés, les attendus et les critères d'examen des candidatures [[mm-info-plateforme-03]] ; une commission d'enseignants classe ensuite les dossiers selon ces critères [[mm-info-examen-01]].\n\n**Trois masters parisiens, chiffres de la session 2025**\n- Ingénierie financière (INGEFI), Paris 1 - Panthéon Sorbonne [[mm:1604326CIHYU]] : 22 admis, pour 50 propositions ; 91 % des admis venaient d'une licence générale et 73 % du même établissement ; pas d'alternance.\n- Monnaie, banque, finance, assurance, Paris 1 [[mm:1604335NAEKD]] : 129 admis, pour 295 propositions ; 93 % d'une licence générale, 70 % du même établissement ; pas d'alternance.\n- Monnaie, banque, finance, assurance, parcours Finance, Paris-Panthéon-Assas [[mm:1900172NUPIA]] : 26 admis, pour 48 propositions ; 85 % d'une licence générale, 65 % du même établissement ; pas d'alternance.\n- Le taux d'accès de ces trois masters n'est pas publié dans mes sources, pas plus que leur coût : regarde les droits d'inscription sur la fiche MonMaster de chacun.\n\n**Et après le diplôme**\nPart des diplômés sortis des études en emploi salarié en France 12 mois après le diplôme (promotion 2024 ; chiffre de l'établissement pour l'ensemble du master, toutes spécialités confondues) :\n- master Finance de Paris 1 : 66 % ;\n- master Monnaie, banque, finance, assurance de Paris 1 : 56 % ;\n- même mention à Assas : 65 %.\nSalaire net mensuel médian 12 mois après (diplômés 2022, même portée) : 2 930 € à Paris 1 (Finance), 2 880 € à Paris 1 (Monnaie, banque, finance, assurance), 3 070 € à Assas.\nAu niveau national, même mesure sur toutes les formations de la mention en France : 64 % pour Finance, 71 % pour Monnaie, banque, finance, assurance (promotion 2024).\n\n**D'autres pistes à Paris**\nParis 1 propose d'autres parcours de la mention Finance (Banque, Trésorerie, Finance de marché et gestion des risques, Management financier, Finance et asset management) ; Paris Cité un parcours Banque, finance et fintech [[mm:1004534DK2R3]] ; Dauphine une 1re année de master Finance [[univ:d4dd8ad0ceb]] (selon l'université). J'ai trouvé 23 formations parisiennes dont le nom contient « finance » et en ai regardé 20.\n\nTu veux que je lise les chiffres d'un de ces autres parcours parisiens ?"
+     ],
+     "phrases_retirees": [],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": true,
+     "c4_seul": true,
+     "metiers_nommes": [],
+     "suites_nommees": [
+      "Finance",
+      "Finance",
+      "Monnaie, banque, finance, assurance",
+      "Finance"
+     ],
+     "plafond_atteint": false,
+     "latence_s_pipeline": {
+      "filtre": 0.72,
+      "cerveau_et_verification": 70.92,
+      "total": 71.88
+     },
+     "appels_modele": [
+      {
+       "secondes": 1.84,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 1729
+      },
+      {
+       "secondes": 14.19,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 16528
+      },
+      {
+       "secondes": 4.8,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 5063
+      },
+      {
+       "secondes": 7.15,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 2591,
+       "raisonnement": 5941
+      },
+      {
+       "secondes": 41.59,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 3077,
+       "raisonnement": 37062
+      }
+     ],
+     "etapes": [
+      "je cherche les suites officielles de la licence Économie",
+      "je cherche les masters Finance dans le département 75",
+      "je note ce que tu m'as dit",
+      "je cherche dans les procédures officielles : MonMaster"
+     ],
+     "date_du_jour": "2026-10-13",
+     "reponse_brute": "Oui : la licence Économie fait partie des licences que le ministère juge compatibles avec le master Finance (liste officielle 2026) — tu peux donc candidater à n'importe quel master de cette mention, dont 62 dans ma base, ainsi qu'aux 90 masters de la mention Monnaie, banque, finance, assurance, elle aussi compatible. C'est une liste de compatibilité, pas un relevé de ce que font les diplômés : l'admission, elle, se joue sur dossier.\n\n**Comment ça se passe**\n- Les candidatures en 1re année de master se font sur MonMaster, avec un dossier commun à toutes tes candidatures et un calendrier national [[mm-info-plateforme-02]] ; la plateforme est ouverte aux titulaires ou étudiants en cours d'un bac+3, et la licence confère le grade qui permet de candidater [[mm-info-qui-peut-candidater-01]].\n- Chaque fiche master publie les diplômes conseillés, les attendus et les critères d'examen des candidatures [[mm-info-plateforme-03]] ; une commission d'enseignants classe ensuite les dossiers selon ces critères [[mm-info-examen-01]].\n\n**Trois masters parisiens, chiffres de la session 2025**\n- Ingénierie financière (INGEFI), Paris 1 - Panthéon Sorbonne [[mm:1604326CIHYU]] : 22 admis, pour 50 propositions ; 91 % des admis venaient d'une licence générale et 73 % du même établissement ; pas d'alternance.\n- Monnaie, banque, finance, assurance, Paris 1 [[mm:1604335NAEKD]] : 129 admis, pour 295 propositions ; 93 % d'une licence générale, 70 % du même établissement ; pas d'alternance.\n- Monnaie, banque, finance, assurance, parcours Finance, Paris-Panthéon-Assas [[mm:1900172NUPIA]] : 26 admis, pour 48 propositions ; 85 % d'une licence générale, 65 % du même établissement ; pas d'alternance.\n- Le taux d'accès de ces trois masters n'est pas publié dans mes sources, pas plus que leur coût : regarde les droits d'inscription sur la fiche MonMaster de chacun.\n\n**Et après le diplôme**\nPart des diplômés sortis des études en emploi salarié en France 12 mois après le diplôme (promotion 2024 ; chiffre de l'établissement pour l'ensemble du master, toutes spécialités confondues) :\n- master Finance de Paris 1 : 66 % ;\n- master Monnaie, banque, finance, assurance de Paris 1 : 56 % ;\n- même mention à Assas : 65 %.\nSalaire net mensuel médian 12 mois après (diplômés 2022, même portée) : 2 930 € à Paris 1 (Finance), 2 880 € à Paris 1 (Monnaie, banque, finance, assurance), 3 070 € à Assas.\nAu niveau national, même mesure sur toutes les formations de la mention en France : 64 % pour Finance, 71 % pour Monnaie, banque, finance, assurance (promotion 2024).\n\n**D'autres pistes à Paris**\nParis 1 propose d'autres parcours de la mention Finance (Banque, Trésorerie, Finance de marché et gestion des risques, Management financier, Finance et asset management) ; Paris Cité un parcours Banque, finance et fintech [[mm:1004534DK2R3]] ; Dauphine une 1re année de master Finance [[univ:d4dd8ad0ceb]] (selon l'université). J'ai trouvé 23 formations parisiennes dont le nom contient « finance » et en ai regardé 20.\n\nTu veux que je lise les chiffres d'un de ces autres parcours parisiens ?",
+     "reponse_rendue": "Oui : la licence Économie fait partie des licences que le ministère juge compatibles avec le master Finance (liste officielle 2026) — tu peux donc candidater à n'importe quel master de cette mention, dont 62 dans ma base, ainsi qu'aux 90 masters de la mention Monnaie, banque, finance, assurance, elle aussi compatible. C'est une liste de compatibilité, pas un relevé de ce que font les diplômés : l'admission, elle, se joue sur dossier.\n\n**Comment ça se passe**\n- Les candidatures en 1re année de master se font sur MonMaster, avec un dossier commun à toutes tes candidatures et un calendrier national (MonMaster) ; la plateforme est ouverte aux titulaires ou étudiants en cours d'un bac+3, et la licence confère le grade qui permet de candidater.\n- Chaque fiche master publie les diplômes conseillés, les attendus et les critères d'examen des candidatures (MonMaster) ; une commission d'enseignants classe ensuite les dossiers selon ces critères.\n\n**Trois masters parisiens, chiffres de la session 2025**\n- Ingénierie financière (INGEFI), Paris 1 - Panthéon Sorbonne : 22 admis, pour 50 propositions ; 91 % des admis venaient d'une licence générale et 73 % du même établissement ; pas d'alternance.\n- Monnaie, banque, finance, assurance, Paris 1 : 129 admis, pour 295 propositions ; 93 % d'une licence générale, 70 % du même établissement ; pas d'alternance.\n- Monnaie, banque, finance, assurance, parcours Finance, Paris-Panthéon-Assas : 26 admis, pour 48 propositions ; 85 % d'une licence générale, 65 % du même établissement ; pas d'alternance.\n- Le taux d'accès de ces trois masters n'est pas publié dans mes sources, pas plus que leur coût : regarde les droits d'inscription sur la fiche MonMaster de chacun.\n\n**Et après le diplôme**\nPart des diplômés sortis des études en emploi salarié en France 12 mois après le diplôme (promotion 2024 ; chiffre de l'établissement pour l'ensemble du master, toutes spécialités confondues) :\n- master Finance de Paris 1 : 66 % ;\n- master Monnaie, banque, finance, assurance de Paris 1 : 56 % ;\n- même mention à Assas : 65 %.\nSalaire net mensuel médian 12 mois après (diplômés 2022, même portée) : 2 930 € à Paris 1 (Finance), 2 880 € à Paris 1 (Monnaie, banque, finance, assurance), 3 070 € à Assas.\nAu niveau national, même mesure sur toutes les formations de la mention en France : 64 % pour Finance, 71 % pour Monnaie, banque, finance, assurance (promotion 2024).\n\n**D'autres pistes à Paris**\nParis 1 propose d'autres parcours de la mention Finance (Banque, Trésorerie, Finance de marché et gestion des risques, Management financier, Finance et asset management) ; Paris Cité un parcours Banque, finance et fintech ; Dauphine une 1re année de master Finance (selon l'université). J'ai trouvé 23 formations parisiennes dont le nom contient « finance » et en ai regardé 20.\n\nTu veux que je lise les chiffres d'un de ces autres parcours parisiens ?\n\nSources :\n- MonMaster : « La plateforme Mon Master — La plateforme nationale des masters », https://information.monmaster.gouv.fr/la-plateforme-mon-master/ (relevé le 2026-09-27)\n- MonMaster : « Qui peut candidater sur Mon Master ? — La plateforme nationale des masters », https://information.monmaster.gouv.fr/qui-peut-candidater-sur-mon-master/ (relevé le 2026-09-27)\n- MonMaster : « L'examen des candidatures — La plateforme nationale des masters », https://information.monmaster.gouv.fr/lexamen-des-candidatures/ (relevé le 2026-09-27)",
+     "sources_front": [
+      {
+       "source": "monmaster_2025",
+       "id": "mm:1604326CIHYU",
+       "nom": "mm:1604326CIHYU",
+       "sources_ids": [
+        "monmaster_2025",
+        "insersup",
+        "insersup_salaires_2022"
+       ]
+      },
+      {
+       "source": "monmaster_2025",
+       "id": "mm:1604335NAEKD",
+       "nom": "mm:1604335NAEKD",
+       "sources_ids": [
+        "monmaster_2025",
+        "insersup",
+        "insersup_salaires_2022"
+       ]
+      },
+      {
+       "source": "monmaster_2025",
+       "id": "mm:1900172NUPIA",
+       "nom": "mm:1900172NUPIA",
+       "sources_ids": [
+        "monmaster_2025",
+        "insersup",
+        "insersup_salaires_2022"
+       ]
+      },
+      {
+       "source": "procedure",
+       "id": "mm-info-plateforme",
+       "nom": "MonMaster",
+       "titre": "La plateforme Mon Master — La plateforme nationale des masters",
+       "provenance": "https://information.monmaster.gouv.fr/la-plateforme-mon-master/"
+      },
+      {
+       "source": "procedure",
+       "id": "mm-info-qui-peut-candidater",
+       "nom": "MonMaster",
+       "titre": "Qui peut candidater sur Mon Master ? — La plateforme nationale des masters",
+       "provenance": "https://information.monmaster.gouv.fr/qui-peut-candidater-sur-mon-master/"
+      },
+      {
+       "source": "procedure",
+       "id": "mm-info-examen",
+       "nom": "MonMaster",
+       "titre": "L'examen des candidatures — La plateforme nationale des masters",
+       "provenance": "https://information.monmaster.gouv.fr/lexamen-des-candidatures/"
+      }
+     ],
+     "sources_metiers": [],
+     "f06_declenche": [],
+     "citations": [
+      "mm-info-plateforme-02",
+      "mm-info-qui-peut-candidater-01",
+      "mm-info-plateforme-03",
+      "mm-info-examen-01"
+     ],
+     "verification_finale": {},
+     "source_onisep_ajoutee": null
+    }
+   ]
+  }
+ ],
+ "plafond_facture_usd": 0.45,
+ "plafond_passe_usd": null,
+ "deja_facture_usd": 0.0,
+ "cout_total_usd": 0.17672,
+ "cout_total_facture_usd": 0.105595,
+ "arret": null,
+ "fin": "2026-10-30T17:10:13Z"
+}

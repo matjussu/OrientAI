@@ -1,0 +1,3697 @@
+{
+ "base": "data/processed/base_etape_c.sqlite",
+ "construction_s": 4.1,
+ "suites psup:25821": {
+  "meta": {
+   "nb": 0,
+   "mentions_master": 0
+  },
+  "texte": "[psup:25821] Formation valant grade de licence - Mathématique - Informatique - Paris - Classique : aucune suite connue dans ma base (seules les licences rangées en maths, en informatique ou en économie et gestion sont reliées à la liste officielle 2026)."
+ },
+ "suites psup:25822": {
+  "meta": {
+   "nb": 0,
+   "mentions_master": 0
+  },
+  "texte": "[psup:25822] Formation valant grade de licence - Mathématique - Informatique - Paris - Talents : aucune suite connue dans ma base (seules les licences rangées en maths, en informatique ou en économie et gestion sont reliées à la liste officielle 2026)."
+ },
+ "suites psup:10001": {
+  "meta": {
+   "nb": 59,
+   "mentions_master": 59,
+   "licences": 1
+  },
+  "texte": "Suites officielles de [psup:10001] Licence - Lettres - Parcours Lettres Modernes.\nLibellé à reprendre pour chaque suite : « La licence [mention de licence] fait partie des licences que le ministère juge compatibles avec le master [mention de master] (liste officielle 2026). Ce n'est pas un relevé de ce que font les diplômés. »\nLicence Lettres : 59 mentions de master compatibles.\n- Langues, littéra"
+ },
+ "metiers psup:25821": {
+  "meta": {
+   "nb": 0,
+   "metiers": 0,
+   "metiers_ids": 0,
+   "sources_metiers": {},
+   "minimale": 0,
+   "attributions": {},
+   "sens": 0,
+   "couples": {},
+   "niveaux": {},
+   "textes_source": {},
+   "mentions_master": 0,
+   "enregistrements": {}
+  },
+  "texte": "[psup:25821] Formation valant grade de licence - Mathématique - Informatique - Paris - Classique : Pas de métiers dans les sources de Clairière pour cette formation (information interne, à ne pas répéter). Pour l'élève : dis ce que tu sais de la formation (ce qu'elle prépare, ses suites, sa fiche officielle), et pour les métiers oriente-le vers la fiche Onisep de la formation ou vers un conseiller"
+ },
+ "metiers psup:10001": {
+  "meta": {
+   "nb": 78,
+   "metiers": 78,
+   "metiers_ids": 78,
+   "sources_metiers": {
+    "met:MET.66": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.331": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.463": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.8230": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.7928": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.261": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.833": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.469": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.86": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.452": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.178": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.262": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.7984": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.193": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.656": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.755": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.7813": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.194": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.421": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.754": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.879": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.473": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.209": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.314": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.8": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.650": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.334": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.939": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.112": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.7901": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.936": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.778": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.696": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.490": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.564": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.928": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.5": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.537": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.7958": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.450": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.422": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.7814": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.316": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.917": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.580": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.449": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.214": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.434": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.692": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.445": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.941": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.614": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.788": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.172": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.583": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.45": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.253": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.677": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.385": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.8109": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.901": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.46": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.591": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.81": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.657": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.299": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.410": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.7996": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.136": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.67": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.678": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.922": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.457": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.8007": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.342": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.292": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.7744": [
+     "onisep_ideo_fiches_metiers"
+    ],
+    "met:MET.7902": [
+     "onisep_ideo_fiches_metiers"
+    ]
+   },
+   "minimale": 78,
+   "attributions": {
+    "onisep_ideo_fiches_metiers": "Source des métiers cités : Onisep, Idéo-Fiches métiers (XML du 15/09/2026), licence ODbL."
+   },
+   "sens": 1,
+   "couples": {
+    "met:MET.66": [
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "master",
+      "mention": "COMMUNICATION DES ORGANISATIONS",
+      "libelle": "Communication des organisations",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Communication des organisations",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "COMMUNICATION PUBLIQUE ET POLITIQUE",
+      "libelle": "Communication publique et politique",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Communication publique et politique",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "INFORMATION COMMUNICATION",
+      "libelle": "Information, communication",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Information, communication",
+      "minimale": false
+     }
+    ],
+    "met:MET.331": [
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "master",
+      "mention": "METIERS DU LIVRE ET DE L EDITION",
+      "libelle": "Métiers du livre et de l'édition",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Métiers du livre et de l'édition",
+      "minimale": false
+     }
+    ],
+    "met:MET.463": [
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "master",
+      "mention": "CREATION LITTERAIRE",
+      "libelle": "Création littéraire",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Création littéraire",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "JOURNALISME",
+      "libelle": "Journalisme",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Journalisme",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Lettres",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "PHILOSOPHIE",
+      "libelle": "Philosophie",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Philosophie",
+      "minimale": false
+     }
+    ],
+    "met:MET.8230": [
+     {
+      "niveau": "master",
+      "mention": "ADMINISTRATION PUBLIQUE",
+      "libelle": "Administration publique",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Administration publique",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "COMMUNICATION PUBLIQUE ET POLITIQUE",
+      "libelle": "Communication publique et politique",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Communication publique et politique",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "ETUDES POLITIQUES",
+      "libelle": "Études politiques",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Études politiques",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "SCIENCE POLITIQUE",
+      "libelle": "Science politique",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Science politique",
+      "minimale": false
+     }
+    ],
+    "met:MET.7928": [
+     {
+      "niveau": "master",
+      "mention": "ADMINISTRATION PUBLIQUE",
+      "libelle": "Administration publique",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Administration publique",
+      "minimale": false
+     }
+    ],
+    "met:MET.261": [
+     {
+      "niveau": "master",
+      "mention": "ARTS",
+      "libelle": "Arts",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Arts",
+      "minimale": false
+     }
+    ],
+    "met:MET.833": [
+     {
+      "niveau": "master",
+      "mention": "ARTS",
+      "libelle": "Arts",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Arts",
+      "minimale": false
+     }
+    ],
+    "met:MET.469": [
+     {
+      "niveau": "master",
+      "mention": "ARTS DE LA SCENE ET DU SPECTACLE VIVANT",
+      "libelle": "Arts de la scène et du spectacle vivant",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Arts de la scène et du spectacle vivant",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "DIRECTION DE PROJETS OU ETABLISSEMENTS CULTURELS",
+      "libelle": "Direction de projets ou établissements culturels",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Direction de projets ou établissements culturels",
+      "minimale": false
+     }
+    ],
+    "met:MET.86": [
+     {
+      "niveau": "master",
+      "mention": "ARTS DE LA SCENE ET DU SPECTACLE VIVANT",
+      "libelle": "Arts de la scène et du spectacle vivant",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Arts de la scène et du spectacle vivant",
+      "minimale": false
+     }
+    ],
+    "met:MET.452": [
+     {
+      "niveau": "master",
+      "mention": "ARTS DE LA SCENE ET DU SPECTACLE VIVANT",
+      "libelle": "Arts de la scène et du spectacle vivant",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Arts de la scène et du spectacle vivant",
+      "minimale": false
+     }
+    ],
+    "met:MET.178": [
+     {
+      "niveau": "master",
+      "mention": "CINEMA ET AUDIOVISUEL",
+      "libelle": "Cinéma et audiovisuel",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Cinéma et audiovisuel",
+      "minimale": false
+     }
+    ],
+    "met:MET.262": [
+     {
+      "niveau": "master",
+      "mention": "CINEMA ET AUDIOVISUEL",
+      "libelle": "Cinéma et audiovisuel",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Cinéma et audiovisuel",
+      "minimale": false
+     }
+    ],
+    "met:MET.7984": [
+     {
+      "niveau": "master",
+      "mention": "CINEMA ET AUDIOVISUEL",
+      "libelle": "Cinéma et audiovisuel",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Cinéma et audiovisuel",
+      "minimale": false
+     }
+    ],
+    "met:MET.193": [
+     {
+      "niveau": "master",
+      "mention": "CINEMA ET AUDIOVISUEL",
+      "libelle": "Cinéma et audiovisuel",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Cinéma et audiovisuel",
+      "minimale": false
+     }
+    ],
+    "met:MET.656": [
+     {
+      "niveau": "master",
+      "mention": "CINEMA ET AUDIOVISUEL",
+      "libelle": "Cinéma et audiovisuel",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Cinéma et audiovisuel",
+      "minimale": false
+     }
+    ],
+    "met:MET.755": [
+     {
+      "niveau": "master",
+      "mention": "CINEMA ET AUDIOVISUEL",
+      "libelle": "Cinéma et audiovisuel",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Cinéma et audiovisuel",
+      "minimale": false
+     }
+    ],
+    "met:MET.7813": [
+     {
+      "niveau": "master",
+      "mention": "CINEMA ET AUDIOVISUEL",
+      "libelle": "Cinéma et audiovisuel",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Cinéma et audiovisuel",
+      "minimale": false
+     }
+    ],
+    "met:MET.194": [
+     {
+      "niveau": "master",
+      "mention": "CINEMA ET AUDIOVISUEL",
+      "libelle": "Cinéma et audiovisuel",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Cinéma et audiovisuel",
+      "minimale": false
+     }
+    ],
+    "met:MET.421": [
+     {
+      "niveau": "master",
+      "mention": "CINEMA ET AUDIOVISUEL",
+      "libelle": "Cinéma et audiovisuel",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Cinéma et audiovisuel",
+      "minimale": false
+     }
+    ],
+    "met:MET.754": [
+     {
+      "niveau": "master",
+      "mention": "CINEMA ET AUDIOVISUEL",
+      "libelle": "Cinéma et audiovisuel",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Cinéma et audiovisuel",
+      "minimale": false
+     }
+    ],
+    "met:MET.879": [
+     {
+      "niveau": "master",
+      "mention": "COMMUNICATION DES ORGANISATIONS",
+      "libelle": "Communication des organisations",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Communication des organisations",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "INFORMATION COMMUNICATION",
+      "libelle": "Information, communication",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Information, communication",
+      "minimale": false
+     }
+    ],
+    "met:MET.473": [
+     {
+      "niveau": "master",
+      "mention": "COMMUNICATION DES ORGANISATIONS",
+      "libelle": "Communication des organisations",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Communication des organisations",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "INFORMATION COMMUNICATION",
+      "libelle": "Information, communication",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Information, communication",
+      "minimale": false
+     }
+    ],
+    "met:MET.209": [
+     {
+      "niveau": "master",
+      "mention": "COMMUNICATION DES ORGANISATIONS",
+      "libelle": "Communication des organisations",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Communication des organisations",
+      "minimale": false
+     }
+    ],
+    "met:MET.314": [
+     {
+      "niveau": "master",
+      "mention": "COMMUNICATION DES ORGANISATIONS",
+      "libelle": "Communication des organisations",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Communication des organisations",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "COMMUNICATION PUBLIQUE ET POLITIQUE",
+      "libelle": "Communication publique et politique",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Communication publique et politique",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "CULTURE ET COMMUNICATION",
+      "libelle": "Culture et communication",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Culture et communication",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "INFORMATION COMMUNICATION",
+      "libelle": "Information, communication",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Information, communication",
+      "minimale": false
+     }
+    ],
+    "met:MET.8": [
+     {
+      "niveau": "master",
+      "mention": "COMMUNICATION DES ORGANISATIONS",
+      "libelle": "Communication des organisations",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Communication des organisations",
+      "minimale": false
+     }
+    ],
+    "met:MET.650": [
+     {
+      "niveau": "master",
+      "mention": "COMMUNICATION DES ORGANISATIONS",
+      "libelle": "Communication des organisations",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Communication des organisations",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "COMMUNICATION PUBLIQUE ET POLITIQUE",
+      "libelle": "Communication publique et politique",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Communication publique et politique",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "INFORMATION COMMUNICATION",
+      "libelle": "Information, communication",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Information, communication",
+      "minimale": false
+     }
+    ],
+    "met:MET.334": [
+     {
+      "niveau": "master",
+      "mention": "COMMUNICATION DES ORGANISATIONS",
+      "libelle": "Communication des organisations",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Communication des organisations",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "JOURNALISME",
+      "libelle": "Journalisme",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Journalisme",
+      "minimale": false
+     }
+    ],
+    "met:MET.939": [
+     {
+      "niveau": "master",
+      "mention": "CREATION ARTISTIQUE",
+      "libelle": "Création artistique",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Création artistique",
+      "minimale": false
+     }
+    ],
+    "met:MET.112": [
+     {
+      "niveau": "master",
+      "mention": "CREATION ARTISTIQUE",
+      "libelle": "Création artistique",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Création artistique",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "HISTOIRE",
+      "libelle": "Histoire",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Histoire",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "HISTOIRE DE L ART",
+      "libelle": "Histoire de l'art",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Histoire de l'art",
+      "minimale": false
+     }
+    ],
+    "met:MET.7901": [
+     {
+      "niveau": "master",
+      "mention": "CREATION NUMERIQUE",
+      "libelle": "Création numérique",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Création numérique",
+      "minimale": false
+     }
+    ],
+    "met:MET.936": [
+     {
+      "niveau": "master",
+      "mention": "CREATION NUMERIQUE",
+      "libelle": "Création numérique",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Création numérique",
+      "minimale": false
+     }
+    ],
+    "met:MET.778": [
+     {
+      "niveau": "master",
+      "mention": "CREATION NUMERIQUE",
+      "libelle": "Création numérique",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Création numérique",
+      "minimale": false
+     }
+    ],
+    "met:MET.696": [
+     {
+      "niveau": "master",
+      "mention": "CREATION NUMERIQUE",
+      "libelle": "Création numérique",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Création numérique",
+      "minimale": false
+     }
+    ],
+    "met:MET.490": [
+     {
+      "niveau": "master",
+      "mention": "CREATION NUMERIQUE",
+      "libelle": "Création numérique",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Création numérique",
+      "minimale": false
+     }
+    ],
+    "met:MET.564": [
+     {
+      "niveau": "master",
+      "mention": "CREATION NUMERIQUE",
+      "libelle": "Création numérique",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Création numérique",
+      "minimale": false
+     }
+    ],
+    "met:MET.928": [
+     {
+      "niveau": "master",
+      "mention": "CREATION NUMERIQUE",
+      "libelle": "Création numérique",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Création numérique",
+      "minimale": false
+     }
+    ],
+    "met:MET.5": [
+     {
+      "niveau": "master",
+      "mention": "CREATION NUMERIQUE",
+      "libelle": "Création numérique",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Création numérique",
+      "minimale": false
+     }
+    ],
+    "met:MET.537": [
+     {
+      "niveau": "master",
+      "mention": "CREATION NUMERIQUE",
+      "libelle": "Création numérique",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Création numérique",
+      "minimale": false
+     }
+    ],
+    "met:MET.7958": [
+     {
+      "niveau": "master",
+      "mention": "CREATION NUMERIQUE",
+      "libelle": "Création numérique",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Création numérique",
+      "minimale": false
+     }
+    ],
+    "met:MET.450": [
+     {
+      "niveau": "master",
+      "mention": "CREATION NUMERIQUE",
+      "libelle": "Création numérique",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Création numérique",
+      "minimale": false
+     }
+    ],
+    "met:MET.422": [
+     {
+      "niveau": "master",
+      "mention": "CREATION NUMERIQUE",
+      "libelle": "Création numérique",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Création numérique",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "INFORMATION COMMUNICATION",
+      "libelle": "Information, communication",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Information, communication",
+      "minimale": false
+     }
+    ],
+    "met:MET.7814": [
+     {
+      "niveau": "master",
+      "mention": "CULTURE ET COMMUNICATION",
+      "libelle": "Culture et communication",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Culture et communication",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "INFORMATION COMMUNICATION",
+      "libelle": "Information, communication",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Information, communication",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "JOURNALISME",
+      "libelle": "Journalisme",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Journalisme",
+      "minimale": false
+     }
+    ],
+    "met:MET.316": [
+     {
+      "niveau": "master",
+      "mention": "CULTURE ET COMMUNICATION",
+      "libelle": "Culture et communication",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Culture et communication",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "HISTOIRE",
+      "libelle": "Histoire",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Histoire",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "INFORMATION COMMUNICATION",
+      "libelle": "Information, communication",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Information, communication",
+      "minimale": false
+     }
+    ],
+    "met:MET.917": [
+     {
+      "niveau": "master",
+      "mention": "CULTURE ET COMMUNICATION",
+      "libelle": "Culture et communication",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Culture et communication",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "INFORMATION COMMUNICATION",
+      "libelle": "Information, communication",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Information, communication",
+      "minimale": false
+     }
+    ],
+    "met:MET.580": [
+     {
+      "niveau": "master",
+      "mention": "CULTURE ET COMMUNICATION",
+      "libelle": "Culture et communication",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Culture et communication",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "DIRECTION DE PROJETS OU ETABLISSEMENTS CULTURELS",
+      "libelle": "Direction de projets ou établissements culturels",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Direction de projets ou établissements culturels",
+      "minimale": false
+     }
+    ],
+    "met:MET.449": [
+     {
+      "niveau": "master",
+      "mention": "DIDACTIQUE DES LANGUES",
+      "libelle": "Didactique des langues",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Didactique des langues",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "LANGUES ET SOCIETES",
+      "libelle": "Langues et sociétés",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Langues et sociétés",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "SCIENCES DU LANGAGE",
+      "libelle": "Sciences du langage",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Sciences du langage",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "TRAITEMENT AUTOMATIQUE DES LANGUES",
+      "libelle": "Traitement automatique des langues",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Traitement automatique des langues",
+      "minimale": false
+     }
+    ],
+    "met:MET.214": [
+     {
+      "niveau": "master",
+      "mention": "DIRECTION DE PROJETS OU ETABLISSEMENTS CULTURELS",
+      "libelle": "Direction de projets ou établissements culturels",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Direction de projets ou établissements culturels",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "INDUSTRIES CULTURELLES",
+      "libelle": "Industries culturelles",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Industries culturelles",
+      "minimale": false
+     }
+    ],
+    "met:MET.434": [
+     {
+      "niveau": "master",
+      "mention": "ETUDES EUROPEENNES ET INTERNATIONALES",
+      "libelle": "Études européennes et internationales",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Études européennes et internationales",
+      "minimale": false
+     }
+    ],
+    "met:MET.692": [
+     {
+      "niveau": "master",
+      "mention": "HISTOIRE",
+      "libelle": "Histoire",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Histoire",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "HISTOIRE DE L ART",
+      "libelle": "Histoire de l'art",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Histoire de l'art",
+      "minimale": false
+     }
+    ],
+    "met:MET.445": [
+     {
+      "niveau": "master",
+      "mention": "HISTOIRE CIVILISATIONS PATRIMOINE",
+      "libelle": "Histoire, civilisations, patrimoine",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Histoire, civilisations, patrimoine",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "PATRIMOINE ET MUSEES",
+      "libelle": "Patrimoine et musées",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Patrimoine et musées",
+      "minimale": false
+     }
+    ],
+    "met:MET.941": [
+     {
+      "niveau": "master",
+      "mention": "HISTOIRE DE L ART",
+      "libelle": "Histoire de l'art",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Histoire de l'art",
+      "minimale": false
+     }
+    ],
+    "met:MET.614": [
+     {
+      "niveau": "master",
+      "mention": "INFORMATION COMMUNICATION",
+      "libelle": "Information, communication",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Information, communication",
+      "minimale": false
+     }
+    ],
+    "met:MET.788": [
+     {
+      "niveau": "master",
+      "mention": "INFORMATION COMMUNICATION",
+      "libelle": "Information, communication",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Information, communication",
+      "minimale": false
+     }
+    ],
+    "met:MET.172": [
+     {
+      "niveau": "master",
+      "mention": "INFORMATION DOCUMENTATION",
+      "libelle": "Information, documentation",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Information, documentation",
+      "minimale": false
+     }
+    ],
+    "met:MET.583": [
+     {
+      "niveau": "master",
+      "mention": "INFORMATION DOCUMENTATION",
+      "libelle": "Information, documentation",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Information, documentation",
+      "minimale": false
+     }
+    ],
+    "met:MET.45": [
+     {
+      "niveau": "master",
+      "mention": "JOURNALISME",
+      "libelle": "Journalisme",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Journalisme",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "SCIENCE POLITIQUE",
+      "libelle": "Science politique",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Science politique",
+      "minimale": false
+     }
+    ],
+    "met:MET.253": [
+     {
+      "niveau": "master",
+      "mention": "JOURNALISME",
+      "libelle": "Journalisme",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Journalisme",
+      "minimale": false
+     }
+    ],
+    "met:MET.677": [
+     {
+      "niveau": "master",
+      "mention": "JOURNALISME",
+      "libelle": "Journalisme",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Journalisme",
+      "minimale": false
+     }
+    ],
+    "met:MET.385": [
+     {
+      "niveau": "master",
+      "mention": "JOURNALISME",
+      "libelle": "Journalisme",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Journalisme",
+      "minimale": false
+     }
+    ],
+    "met:MET.8109": [
+     {
+      "niveau": "master",
+      "mention": "JOURNALISME",
+      "libelle": "Journalisme",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Journalisme",
+      "minimale": false
+     }
+    ],
+    "met:MET.901": [
+     {
+      "niveau": "master",
+      "mention": "JOURNALISME",
+      "libelle": "Journalisme",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Journalisme",
+      "minimale": false
+     }
+    ],
+    "met:MET.46": [
+     {
+      "niveau": "master",
+      "mention": "JOURNALISME",
+      "libelle": "Journalisme",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Journalisme",
+      "minimale": false
+     }
+    ],
+    "met:MET.591": [
+     {
+      "niveau": "master",
+      "mention": "MANAGEMENT",
+      "libelle": "Management",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Management",
+      "minimale": false
+     }
+    ],
+    "met:MET.81": [
+     {
+      "niveau": "master",
+      "mention": "MANAGEMENT",
+      "libelle": "Management",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Management",
+      "minimale": false
+     }
+    ],
+    "met:MET.657": [
+     {
+      "niveau": "master",
+      "mention": "MANAGEMENT",
+      "libelle": "Management",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Management",
+      "minimale": false
+     }
+    ],
+    "met:MET.299": [
+     {
+      "niveau": "master",
+      "mention": "MANAGEMENT",
+      "libelle": "Management",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Management",
+      "minimale": false
+     }
+    ],
+    "met:MET.410": [
+     {
+      "niveau": "master",
+      "mention": "MANAGEMENT",
+      "libelle": "Management",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Management",
+      "minimale": false
+     }
+    ],
+    "met:MET.7996": [
+     {
+      "niveau": "master",
+      "mention": "MANAGEMENT",
+      "libelle": "Management",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Management",
+      "minimale": false
+     }
+    ],
+    "met:MET.136": [
+     {
+      "niveau": "master",
+      "mention": "METIERS DU LIVRE ET DE L EDITION",
+      "libelle": "Métiers du livre et de l'édition",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Métiers du livre et de l'édition",
+      "minimale": false
+     },
+     {
+      "niveau": "master",
+      "mention": "SCIENCES DE L INFORMATION ET DES BIBLIOTHEQUES",
+      "libelle": "Sciences de l'information et des bibliothèques",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Sciences de l'information et des bibliothèques",
+      "minimale": false
+     }
+    ],
+    "met:MET.67": [
+     {
+      "niveau": "master",
+      "mention": "METIERS DU LIVRE ET DE L EDITION",
+      "libelle": "Métiers du livre et de l'édition",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Métiers du livre et de l'édition",
+      "minimale": false
+     }
+    ],
+    "met:MET.678": [
+     {
+      "niveau": "master",
+      "mention": "METIERS DU LIVRE ET DE L EDITION",
+      "libelle": "Métiers du livre et de l'édition",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Métiers du livre et de l'édition",
+      "minimale": false
+     }
+    ],
+    "met:MET.922": [
+     {
+      "niveau": "master",
+      "mention": "SCIENCE POLITIQUE",
+      "libelle": "Science politique",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Science politique",
+      "minimale": false
+     }
+    ],
+    "met:MET.457": [
+     {
+      "niveau": "master",
+      "mention": "SCIENCE POLITIQUE",
+      "libelle": "Science politique",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Science politique",
+      "minimale": false
+     }
+    ],
+    "met:MET.8007": [
+     {
+      "niveau": "master",
+      "mention": "SCIENCES DE L EDUCATION ET DE LA FORMATION",
+      "libelle": "Sciences de l'éducation et de la formation",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Sciences de l'éducation et de la formation",
+      "minimale": false
+     }
+    ],
+    "met:MET.342": [
+     {
+      "niveau": "master",
+      "mention": "SCIENCES DE L EDUCATION ET DE LA FORMATION",
+      "libelle": "Sciences de l'éducation et de la formation",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Sciences de l'éducation et de la formation",
+      "minimale": false
+     }
+    ],
+    "met:MET.292": [
+     {
+      "niveau": "master",
+      "mention": "SCIENCES DE L EDUCATION ET DE LA FORMATION",
+      "libelle": "Sciences de l'éducation et de la formation",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Sciences de l'éducation et de la formation",
+      "minimale": false
+     }
+    ],
+    "met:MET.7744": [
+     {
+      "niveau": "master",
+      "mention": "SCIENCES DU LANGAGE",
+      "libelle": "Sciences du langage",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Sciences du langage",
+      "minimale": false
+     }
+    ],
+    "met:MET.7902": [
+     {
+      "niveau": "master",
+      "mention": "SCIENCES DU LANGAGE",
+      "libelle": "Sciences du langage",
+      "source": "onisep_ideo_fiches_metiers",
+      "via": null,
+      "minimale": true
+     },
+     {
+      "niveau": "licence",
+      "mention": "LETTRES",
+      "libelle": "Lettres",
+      "source": "annexe_compat_licence_master_2026",
+      "via": "master Sciences du langage",
+      "minimale": false
+     }
+    ]
+   },
+   "niveaux": {
+    "met:MET.66": "bac + 2",
+    "met:MET.331": "bac + 3",
+    "met:MET.463": "bac + 3",
+    "met:MET.8230": "bac + 5",
+    "met:MET.7928": "bac + 5",
+    "met:MET.261": "bac + 3",
+    "met:MET.833": "bac + 3",
+    "met:MET.469": "bac + 3",
+    "met:MET.86": "bac + 3",
+    "met:MET.452": "bac + 2",
+    "met:MET.178": "bac + 3",
+    "met:MET.262": "bac + 2",
+    "met:MET.7984": "bac + 2",
+    "met:MET.193": "bac + 2",
+    "met:MET.656": "bac + 2",
+    "met:MET.755": "bac + 2",
+    "met:MET.7813": "bac + 5",
+    "met:MET.194": "bac + 2",
+    "met:MET.421": "bac + 2",
+    "met:MET.754": "bac + 3",
+    "met:MET.879": "bac + 4",
+    "met:MET.473": "bac + 3",
+    "met:MET.209": "bac + 5",
+    "met:MET.314": "bac + 3",
+    "met:MET.8": "bac + 5",
+    "met:MET.650": "bac + 5",
+    "met:MET.334": "bac + 3",
+    "met:MET.939": "bac + 4",
+    "met:MET.112": "bac + 3",
+    "met:MET.7901": "bac + 3",
+    "met:MET.936": "bac + 3",
+    "met:MET.778": "bac + 3",
+    "met:MET.696": "bac + 5",
+    "met:MET.490": "bac + 5",
+    "met:MET.564": "bac + 2",
+    "met:MET.928": "bac + 3",
+    "met:MET.5": "bac + 3",
+    "met:MET.537": "bac + 3",
+    "met:MET.7958": "bac + 5",
+    "met:MET.450": "bac + 3",
+    "met:MET.422": "bac + 2",
+    "met:MET.7814": "bac + 5",
+    "met:MET.316": "bac + 2",
+    "met:MET.917": "bac + 3",
+    "met:MET.580": "bac + 3",
+    "met:MET.449": "bac + 5",
+    "met:MET.214": "bac + 3",
+    "met:MET.434": "bac + 5",
+    "met:MET.692": "bac + 5",
+    "met:MET.445": "bac + 3",
+    "met:MET.941": "bac + 3",
+    "met:MET.614": "bac + 5",
+    "met:MET.788": "bac + 5",
+    "met:MET.172": "bac + 2",
+    "met:MET.583": "bac + 2",
+    "met:MET.45": "bac + 3",
+    "met:MET.253": "bac + 3",
+    "met:MET.677": "bac + 3",
+    "met:MET.385": "bac + 3",
+    "met:MET.8109": "bac + 3",
+    "met:MET.901": "bac + 3",
+    "met:MET.46": "bac + 3",
+    "met:MET.591": "bac + 5",
+    "met:MET.81": "bac + 5",
+    "met:MET.657": "bac + 5",
+    "met:MET.299": "bac + 2",
+    "met:MET.410": "bac + 5",
+    "met:MET.7996": "bac + 5",
+    "met:MET.136": "bac + 5",
+    "met:MET.67": "bac + 3",
+    "met:MET.678": "bac + 5",
+    "met:MET.922": "bac + 3",
+    "met:MET.457": "bac + 5",
+    "met:MET.8007": "bac + 3",
+    "met:MET.342": "bac + 2",
+    "met:MET.292": "bac + 3",
+    "met:MET.7744": "bac + 5",
+    "met:MET.7902": "bac + 5"
+   },
+   "textes_source": {
+    "met:MET.66": {
+     "onisep_ideo_fiches_metiers": "licence Lettres master Communication des organisations master Communication publique et politique master Information, communication",
+     "annexe_compat_licence_master_2026": "master Communication des organisations, licence compatible : Lettres master Communication publique et politique, licence compatible : Lettres master Information, communication, licence compatible : Lettres"
+    },
+    "met:MET.331": {
+     "onisep_ideo_fiches_metiers": "licence Lettres master Métiers du livre et de l'édition",
+     "annexe_compat_licence_master_2026": "master Métiers du livre et de l'édition, licence compatible : Lettres"
+    },
+    "met:MET.463": {
+     "onisep_ideo_fiches_metiers": "licence Lettres master Création littéraire master Journalisme master Lettres master Philosophie",
+     "annexe_compat_licence_master_2026": "master Création littéraire, licence compatible : Lettres master Journalisme, licence compatible : Lettres master Lettres, licence compatible : Lettres master Philosophie, licence compatible : Lettres"
+    },
+    "met:MET.8230": {
+     "onisep_ideo_fiches_metiers": "master Administration publique master Communication publique et politique master Études politiques master Science politique",
+     "annexe_compat_licence_master_2026": "master Administration publique, licence compatible : Lettres master Communication publique et politique, licence compatible : Lettres master Études politiques, licence compatible : Lettres master Science politique, licence compatible : Lettres"
+    },
+    "met:MET.7928": {
+     "onisep_ideo_fiches_metiers": "master Administration publique",
+     "annexe_compat_licence_master_2026": "master Administration publique, licence compatible : Lettres"
+    },
+    "met:MET.261": {
+     "onisep_ideo_fiches_metiers": "master Arts",
+     "annexe_compat_licence_master_2026": "master Arts, licence compatible : Lettres"
+    },
+    "met:MET.833": {
+     "onisep_ideo_fiches_metiers": "master Arts",
+     "annexe_compat_licence_master_2026": "master Arts, licence compatible : Lettres"
+    },
+    "met:MET.469": {
+     "onisep_ideo_fiches_metiers": "master Arts de la scène et du spectacle vivant master Direction de projets ou établissements culturels",
+     "annexe_compat_licence_master_2026": "master Arts de la scène et du spectacle vivant, licence compatible : Lettres master Direction de projets ou établissements culturels, licence compatible : Lettres"
+    },
+    "met:MET.86": {
+     "onisep_ideo_fiches_metiers": "master Arts de la scène et du spectacle vivant",
+     "annexe_compat_licence_master_2026": "master Arts de la scène et du spectacle vivant, licence compatible : Lettres"
+    },
+    "met:MET.452": {
+     "onisep_ideo_fiches_metiers": "master Arts de la scène et du spectacle vivant",
+     "annexe_compat_licence_master_2026": "master Arts de la scène et du spectacle vivant, licence compatible : Lettres"
+    },
+    "met:MET.178": {
+     "onisep_ideo_fiches_metiers": "master Cinéma et audiovisuel",
+     "annexe_compat_licence_master_2026": "master Cinéma et audiovisuel, licence compatible : Lettres"
+    },
+    "met:MET.262": {
+     "onisep_ideo_fiches_metiers": "master Cinéma et audiovisuel",
+     "annexe_compat_licence_master_2026": "master Cinéma et audiovisuel, licence compatible : Lettres"
+    },
+    "met:MET.7984": {
+     "onisep_ideo_fiches_metiers": "master Cinéma et audiovisuel",
+     "annexe_compat_licence_master_2026": "master Cinéma et audiovisuel, licence compatible : Lettres"
+    },
+    "met:MET.193": {
+     "onisep_ideo_fiches_metiers": "master Cinéma et audiovisuel",
+     "annexe_compat_licence_master_2026": "master Cinéma et audiovisuel, licence compatible : Lettres"
+    },
+    "met:MET.656": {
+     "onisep_ideo_fiches_metiers": "master Cinéma et audiovisuel",
+     "annexe_compat_licence_master_2026": "master Cinéma et audiovisuel, licence compatible : Lettres"
+    },
+    "met:MET.755": {
+     "onisep_ideo_fiches_metiers": "master Cinéma et audiovisuel",
+     "annexe_compat_licence_master_2026": "master Cinéma et audiovisuel, licence compatible : Lettres"
+    },
+    "met:MET.7813": {
+     "onisep_ideo_fiches_metiers": "master Cinéma et audiovisuel",
+     "annexe_compat_licence_master_2026": "master Cinéma et audiovisuel, licence compatible : Lettres"
+    },
+    "met:MET.194": {
+     "onisep_ideo_fiches_metiers": "master Cinéma et audiovisuel",
+     "annexe_compat_licence_master_2026": "master Cinéma et audiovisuel, licence compatible : Lettres"
+    },
+    "met:MET.421": {
+     "onisep_ideo_fiches_metiers": "master Cinéma et audiovisuel",
+     "annexe_compat_licence_master_2026": "master Cinéma et audiovisuel, licence compatible : Lettres"
+    },
+    "met:MET.754": {
+     "onisep_ideo_fiches_metiers": "master Cinéma et audiovisuel",
+     "annexe_compat_licence_master_2026": "master Cinéma et audiovisuel, licence compatible : Lettres"
+    },
+    "met:MET.879": {
+     "onisep_ideo_fiches_metiers": "master Communication des organisations master Information, communication",
+     "annexe_compat_licence_master_2026": "master Communication des organisations, licence compatible : Lettres master Information, communication, licence compatible : Lettres"
+    },
+    "met:MET.473": {
+     "onisep_ideo_fiches_metiers": "master Communication des organisations master Information, communication",
+     "annexe_compat_licence_master_2026": "master Communication des organisations, licence compatible : Lettres master Information, communication, licence compatible : Lettres"
+    },
+    "met:MET.209": {
+     "onisep_ideo_fiches_metiers": "master Communication des organisations",
+     "annexe_compat_licence_master_2026": "master Communication des organisations, licence compatible : Lettres"
+    },
+    "met:MET.314": {
+     "onisep_ideo_fiches_metiers": "master Communication des organisations master Communication publique et politique master Culture et communication master Information, communication",
+     "annexe_compat_licence_master_2026": "master Communication des organisations, licence compatible : Lettres master Communication publique et politique, licence compatible : Lettres master Culture et communication, licence compatible : Lettres master Information, communication, licence compatible : Lettres"
+    },
+    "met:MET.8": {
+     "onisep_ideo_fiches_metiers": "master Communication des organisations",
+     "annexe_compat_licence_master_2026": "master Communication des organisations, licence compatible : Lettres"
+    },
+    "met:MET.650": {
+     "onisep_ideo_fiches_metiers": "master Communication des organisations master Communication publique et politique master Information, communication",
+     "annexe_compat_licence_master_2026": "master Communication des organisations, licence compatible : Lettres master Communication publique et politique, licence compatible : Lettres master Information, communication, licence compatible : Lettres"
+    },
+    "met:MET.334": {
+     "onisep_ideo_fiches_metiers": "master Communication des organisations master Journalisme",
+     "annexe_compat_licence_master_2026": "master Communication des organisations, licence compatible : Lettres master Journalisme, licence compatible : Lettres"
+    },
+    "met:MET.939": {
+     "onisep_ideo_fiches_metiers": "master Création artistique",
+     "annexe_compat_licence_master_2026": "master Création artistique, licence compatible : Lettres"
+    },
+    "met:MET.112": {
+     "onisep_ideo_fiches_metiers": "master Création artistique master Histoire master Histoire de l'art",
+     "annexe_compat_licence_master_2026": "master Création artistique, licence compatible : Lettres master Histoire, licence compatible : Lettres master Histoire de l'art, licence compatible : Lettres"
+    },
+    "met:MET.7901": {
+     "onisep_ideo_fiches_metiers": "master Création numérique",
+     "annexe_compat_licence_master_2026": "master Création numérique, licence compatible : Lettres"
+    },
+    "met:MET.936": {
+     "onisep_ideo_fiches_metiers": "master Création numérique",
+     "annexe_compat_licence_master_2026": "master Création numérique, licence compatible : Lettres"
+    },
+    "met:MET.778": {
+     "onisep_ideo_fiches_metiers": "master Création numérique",
+     "annexe_compat_licence_master_2026": "master Création numérique, licence compatible : Lettres"
+    },
+    "met:MET.696": {
+     "onisep_ideo_fiches_metiers": "master Création numérique",
+     "annexe_compat_licence_master_2026": "master Création numérique, licence compatible : Lettres"
+    },
+    "met:MET.490": {
+     "onisep_ideo_fiches_metiers": "master Création numérique",
+     "annexe_compat_licence_master_2026": "master Création numérique, licence compatible : Lettres"
+    },
+    "met:MET.564": {
+     "onisep_ideo_fiches_metiers": "master Création numérique",
+     "annexe_compat_licence_master_2026": "master Création numérique, licence compatible : Lettres"
+    },
+    "met:MET.928": {
+     "onisep_ideo_fiches_metiers": "master Création numérique",
+     "annexe_compat_licence_master_2026": "master Création numérique, licence compatible : Lettres"
+    },
+    "met:MET.5": {
+     "onisep_ideo_fiches_metiers": "master Création numérique",
+     "annexe_compat_licence_master_2026": "master Création numérique, licence compatible : Lettres"
+    },
+    "met:MET.537": {
+     "onisep_ideo_fiches_metiers": "master Création numérique",
+     "annexe_compat_licence_master_2026": "master Création numérique, licence compatible : Lettres"
+    },
+    "met:MET.7958": {
+     "onisep_ideo_fiches_metiers": "master Création numérique",
+     "annexe_compat_licence_master_2026": "master Création numérique, licence compatible : Lettres"
+    },
+    "met:MET.450": {
+     "onisep_ideo_fiches_metiers": "master Création numérique",
+     "annexe_compat_licence_master_2026": "master Création numérique, licence compatible : Lettres"
+    },
+    "met:MET.422": {
+     "onisep_ideo_fiches_metiers": "master Création numérique master Information, communication",
+     "annexe_compat_licence_master_2026": "master Création numérique, licence compatible : Lettres master Information, communication, licence compatible : Lettres"
+    },
+    "met:MET.7814": {
+     "onisep_ideo_fiches_metiers": "master Culture et communication master Information, communication master Journalisme",
+     "annexe_compat_licence_master_2026": "master Culture et communication, licence compatible : Lettres master Information, communication, licence compatible : Lettres master Journalisme, licence compatible : Lettres"
+    },
+    "met:MET.316": {
+     "onisep_ideo_fiches_metiers": "master Culture et communication master Histoire master Information, communication",
+     "annexe_compat_licence_master_2026": "master Culture et communication, licence compatible : Lettres master Histoire, licence compatible : Lettres master Information, communication, licence compatible : Lettres"
+    },
+    "met:MET.917": {
+     "onisep_ideo_fiches_metiers": "master Culture et communication master Information, communication",
+     "annexe_compat_licence_master_2026": "master Culture et communication, licence compatible : Lettres master Information, communication, licence compatible : Lettres"
+    },
+    "met:MET.580": {
+     "onisep_ideo_fiches_metiers": "master Culture et communication master Direction de projets ou établissements culturels",
+     "annexe_compat_licence_master_2026": "master Culture et communication, licence compatible : Lettres master Direction de projets ou établissements culturels, licence compatible : Lettres"
+    },
+    "met:MET.449": {
+     "onisep_ideo_fiches_metiers": "master Didactique des langues master Langues et sociétés master Sciences du langage master Traitement automatique des langues",
+     "annexe_compat_licence_master_2026": "master Didactique des langues, licence compatible : Lettres master Langues et sociétés, licence compatible : Lettres master Sciences du langage, licence compatible : Lettres master Traitement automatique des langues, licence compatible : Lettres"
+    },
+    "met:MET.214": {
+     "onisep_ideo_fiches_metiers": "master Direction de projets ou établissements culturels master Industries culturelles",
+     "annexe_compat_licence_master_2026": "master Direction de projets ou établissements culturels, licence compatible : Lettres master Industries culturelles, licence compatible : Lettres"
+    },
+    "met:MET.434": {
+     "onisep_ideo_fiches_metiers": "master Études européennes et internationales",
+     "annexe_compat_licence_master_2026": "master Études européennes et internationales, licence compatible : Lettres"
+    },
+    "met:MET.692": {
+     "onisep_ideo_fiches_metiers": "master Histoire master Histoire de l'art",
+     "annexe_compat_licence_master_2026": "master Histoire, licence compatible : Lettres master Histoire de l'art, licence compatible : Lettres"
+    },
+    "met:MET.445": {
+     "onisep_ideo_fiches_metiers": "master Histoire, civilisations, patrimoine master Patrimoine et musées",
+     "annexe_compat_licence_master_2026": "master Histoire, civilisations, patrimoine, licence compatible : Lettres master Patrimoine et musées, licence compatible : Lettres"
+    },
+    "met:MET.941": {
+     "onisep_ideo_fiches_metiers": "master Histoire de l'art",
+     "annexe_compat_licence_master_2026": "master Histoire de l'art, licence compatible : Lettres"
+    },
+    "met:MET.614": {
+     "onisep_ideo_fiches_metiers": "master Information, communication",
+     "annexe_compat_licence_master_2026": "master Information, communication, licence compatible : Lettres"
+    },
+    "met:MET.788": {
+     "onisep_ideo_fiches_metiers": "master Information, communication",
+     "annexe_compat_licence_master_2026": "master Information, communication, licence compatible : Lettres"
+    },
+    "met:MET.172": {
+     "onisep_ideo_fiches_metiers": "master Information, documentation",
+     "annexe_compat_licence_master_2026": "master Information, documentation, licence compatible : Lettres"
+    },
+    "met:MET.583": {
+     "onisep_ideo_fiches_metiers": "master Information, documentation",
+     "annexe_compat_licence_master_2026": "master Information, documentation, licence compatible : Lettres"
+    },
+    "met:MET.45": {
+     "onisep_ideo_fiches_metiers": "master Journalisme master Science politique",
+     "annexe_compat_licence_master_2026": "master Journalisme, licence compatible : Lettres master Science politique, licence compatible : Lettres"
+    },
+    "met:MET.253": {
+     "onisep_ideo_fiches_metiers": "master Journalisme",
+     "annexe_compat_licence_master_2026": "master Journalisme, licence compatible : Lettres"
+    },
+    "met:MET.677": {
+     "onisep_ideo_fiches_metiers": "master Journalisme",
+     "annexe_compat_licence_master_2026": "master Journalisme, licence compatible : Lettres"
+    },
+    "met:MET.385": {
+     "onisep_ideo_fiches_metiers": "master Journalisme",
+     "annexe_compat_licence_master_2026": "master Journalisme, licence compatible : Lettres"
+    },
+    "met:MET.8109": {
+     "onisep_ideo_fiches_metiers": "master Journalisme",
+     "annexe_compat_licence_master_2026": "master Journalisme, licence compatible : Lettres"
+    },
+    "met:MET.901": {
+     "onisep_ideo_fiches_metiers": "master Journalisme",
+     "annexe_compat_licence_master_2026": "master Journalisme, licence compatible : Lettres"
+    },
+    "met:MET.46": {
+     "onisep_ideo_fiches_metiers": "master Journalisme",
+     "annexe_compat_licence_master_2026": "master Journalisme, licence compatible : Lettres"
+    },
+    "met:MET.591": {
+     "onisep_ideo_fiches_metiers": "master Management",
+     "annexe_compat_licence_master_2026": "master Management, licence compatible : Lettres"
+    },
+    "met:MET.81": {
+     "onisep_ideo_fiches_metiers": "master Management",
+     "annexe_compat_licence_master_2026": "master Management, licence compatible : Lettres"
+    },
+    "met:MET.657": {
+     "onisep_ideo_fiches_metiers": "master Management",
+     "annexe_compat_licence_master_2026": "master Management, licence compatible : Lettres"
+    },
+    "met:MET.299": {
+     "onisep_ideo_fiches_metiers": "master Management",
+     "annexe_compat_licence_master_2026": "master Management, licence compatible : Lettres"
+    },
+    "met:MET.410": {
+     "onisep_ideo_fiches_metiers": "master Management",
+     "annexe_compat_licence_master_2026": "master Management, licence compatible : Lettres"
+    },
+    "met:MET.7996": {
+     "onisep_ideo_fiches_metiers": "master Management",
+     "annexe_compat_licence_master_2026": "master Management, licence compatible : Lettres"
+    },
+    "met:MET.136": {
+     "onisep_ideo_fiches_metiers": "master Métiers du livre et de l'édition master Sciences de l'information et des bibliothèques",
+     "annexe_compat_licence_master_2026": "master Métiers du livre et de l'édition, licence compatible : Lettres master Sciences de l'information et des bibliothèques, licence compatible : Lettres"
+    },
+    "met:MET.67": {
+     "onisep_ideo_fiches_metiers": "master Métiers du livre et de l'édition",
+     "annexe_compat_licence_master_2026": "master Métiers du livre et de l'édition, licence compatible : Lettres"
+    },
+    "met:MET.678": {
+     "onisep_ideo_fiches_metiers": "master Métiers du livre et de l'édition",
+     "annexe_compat_licence_master_2026": "master Métiers du livre et de l'édition, licence compatible : Lettres"
+    },
+    "met:MET.922": {
+     "onisep_ideo_fiches_metiers": "master Science politique",
+     "annexe_compat_licence_master_2026": "master Science politique, licence compatible : Lettres"
+    },
+    "met:MET.457": {
+     "onisep_ideo_fiches_metiers": "master Science politique",
+     "annexe_compat_licence_master_2026": "master Science politique, licence compatible : Lettres"
+    },
+    "met:MET.8007": {
+     "onisep_ideo_fiches_metiers": "master Sciences de l'éducation et de la formation",
+     "annexe_compat_licence_master_2026": "master Sciences de l'éducation et de la formation, licence compatible : Lettres"
+    },
+    "met:MET.342": {
+     "onisep_ideo_fiches_metiers": "master Sciences de l'éducation et de la formation",
+     "annexe_compat_licence_master_2026": "master Sciences de l'éducation et de la formation, licence compatible : Lettres"
+    },
+    "met:MET.292": {
+     "onisep_ideo_fiches_metiers": "master Sciences de l'éducation et de la formation",
+     "annexe_compat_licence_master_2026": "master Sciences de l'éducation et de la formation, licence compatible : Lettres"
+    },
+    "met:MET.7744": {
+     "onisep_ideo_fiches_metiers": "master Sciences du langage",
+     "annexe_compat_licence_master_2026": "master Sciences du langage, licence compatible : Lettres"
+    },
+    "met:MET.7902": {
+     "onisep_ideo_fiches_metiers": "master Sciences du langage",
+     "annexe_compat_licence_master_2026": "master Sciences du langage, licence compatible : Lettres"
+    }
+   },
+   "mentions_master": 32,
+   "enregistrements": {
+    "m-4eb52f0a": {
+     "id": "m-4eb52f0a",
+     "relation": "formation_minimale",
+     "source": {
+      "id": "onisep_ideo_fiches_metiers",
+      "libelle": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026)",
+      "url": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip",
+      "licence": "ODbL",
+      "organisme": "Onisep"
+     },
+     "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.66",
+     "titre": "fiche métier « chargé/e de communication interne »",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:licence:LETTRES",
+      "niveau": "licence",
+      "libelle": "Lettres"
+     },
+     "diplomes": [],
+     "metier": {
+      "noeud": "met:MET.66",
+      "libelle": "chargé/e de communication interne"
+     },
+     "niveau": "bac + 2",
+     "texte": null,
+     "liste_limitee": true,
+     "voie_reliee": [],
+     "valeurs": [],
+     "formations_fiche": 18
+    },
+    "m-109f585e": {
+     "id": "m-109f585e",
+     "relation": "formation_minimale",
+     "source": {
+      "id": "onisep_ideo_fiches_metiers",
+      "libelle": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026)",
+      "url": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip",
+      "licence": "ODbL",
+      "organisme": "Onisep"
+     },
+     "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.331",
+     "titre": "fiche métier « correcteur/trice »",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:licence:LETTRES",
+      "niveau": "licence",
+      "libelle": "Lettres"
+     },
+     "diplomes": [],
+     "metier": {
+      "noeud": "met:MET.331",
+      "libelle": "correcteur/trice"
+     },
+     "niveau": "bac + 3",
+     "texte": null,
+     "liste_limitee": true,
+     "voie_reliee": [],
+     "valeurs": [],
+     "formations_fiche": 3
+    },
+    "m-35597843": {
+     "id": "m-35597843",
+     "relation": "formation_minimale",
+     "source": {
+      "id": "onisep_ideo_fiches_metiers",
+      "libelle": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026)",
+      "url": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip",
+      "licence": "ODbL",
+      "organisme": "Onisep"
+     },
+     "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.463",
+     "titre": "fiche métier « écrivain/e »",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:licence:LETTRES",
+      "niveau": "licence",
+      "libelle": "Lettres"
+     },
+     "diplomes": [],
+     "metier": {
+      "noeud": "met:MET.463",
+      "libelle": "écrivain/e"
+     },
+     "niveau": "bac + 3",
+     "texte": null,
+     "liste_limitee": true,
+     "voie_reliee": [],
+     "valeurs": [],
+     "formations_fiche": 8
+    },
+    "c-44740162": {
+     "id": "c-44740162",
+     "relation": "compatible",
+     "source": {
+      "id": "annexe_compat_licence_master_2026",
+      "libelle": "MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master",
+      "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+      "licence": "etalab-2.0 (mention du site)",
+      "organisme": "MESR"
+     },
+     "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+     "titre": "arrêté du 29/06/2026, annexe des compatibilités",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:licence:LETTRES",
+      "niveau": "licence",
+      "libelle": "Lettres"
+     },
+     "diplomes": [],
+     "metier": null,
+     "niveau": null,
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "vers": {
+      "noeud": "dn:master:CREATION LITTERAIRE",
+      "niveau": "master",
+      "libelle": "Création littéraire"
+     }
+    },
+    "m-50f31316": {
+     "id": "m-50f31316",
+     "relation": "formation_minimale",
+     "source": {
+      "id": "onisep_ideo_fiches_metiers",
+      "libelle": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026)",
+      "url": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip",
+      "licence": "ODbL",
+      "organisme": "Onisep"
+     },
+     "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.463",
+     "titre": "fiche métier « écrivain/e »",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:master:CREATION LITTERAIRE",
+      "niveau": "master",
+      "libelle": "Création littéraire"
+     },
+     "diplomes": [],
+     "metier": {
+      "noeud": "met:MET.463",
+      "libelle": "écrivain/e"
+     },
+     "niveau": "bac + 3",
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "formations_fiche": 8
+    },
+    "c-66ae00d7": {
+     "id": "c-66ae00d7",
+     "relation": "compatible",
+     "source": {
+      "id": "annexe_compat_licence_master_2026",
+      "libelle": "MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master",
+      "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+      "licence": "etalab-2.0 (mention du site)",
+      "organisme": "MESR"
+     },
+     "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+     "titre": "arrêté du 29/06/2026, annexe des compatibilités",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:licence:LETTRES",
+      "niveau": "licence",
+      "libelle": "Lettres"
+     },
+     "diplomes": [],
+     "metier": null,
+     "niveau": null,
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "vers": {
+      "noeud": "dn:master:COMMUNICATION DES ORGANISATIONS",
+      "niveau": "master",
+      "libelle": "Communication des organisations"
+     }
+    },
+    "m-71b61683": {
+     "id": "m-71b61683",
+     "relation": "formation_minimale",
+     "source": {
+      "id": "onisep_ideo_fiches_metiers",
+      "libelle": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026)",
+      "url": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip",
+      "licence": "ODbL",
+      "organisme": "Onisep"
+     },
+     "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.314",
+     "titre": "fiche métier « chargé/e des relations publiques »",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:master:COMMUNICATION DES ORGANISATIONS",
+      "niveau": "master",
+      "libelle": "Communication des organisations"
+     },
+     "diplomes": [],
+     "metier": {
+      "noeud": "met:MET.314",
+      "libelle": "chargé/e des relations publiques"
+     },
+     "niveau": "bac + 3",
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "formations_fiche": 15
+    },
+    "m-7e3429a3": {
+     "id": "m-7e3429a3",
+     "relation": "formation_minimale",
+     "source": {
+      "id": "onisep_ideo_fiches_metiers",
+      "libelle": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026)",
+      "url": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip",
+      "licence": "ODbL",
+      "organisme": "Onisep"
+     },
+     "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.66",
+     "titre": "fiche métier « chargé/e de communication interne »",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:master:COMMUNICATION DES ORGANISATIONS",
+      "niveau": "master",
+      "libelle": "Communication des organisations"
+     },
+     "diplomes": [],
+     "metier": {
+      "noeud": "met:MET.66",
+      "libelle": "chargé/e de communication interne"
+     },
+     "niveau": "bac + 2",
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "formations_fiche": 18
+    },
+    "c-cc073a1a": {
+     "id": "c-cc073a1a",
+     "relation": "compatible",
+     "source": {
+      "id": "annexe_compat_licence_master_2026",
+      "libelle": "MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master",
+      "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+      "licence": "etalab-2.0 (mention du site)",
+      "organisme": "MESR"
+     },
+     "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+     "titre": "arrêté du 29/06/2026, annexe des compatibilités",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:licence:LETTRES",
+      "niveau": "licence",
+      "libelle": "Lettres"
+     },
+     "diplomes": [],
+     "metier": null,
+     "niveau": null,
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "vers": {
+      "noeud": "dn:master:ADMINISTRATION PUBLIQUE",
+      "niveau": "master",
+      "libelle": "Administration publique"
+     }
+    },
+    "m-21ceef62": {
+     "id": "m-21ceef62",
+     "relation": "formation_minimale",
+     "source": {
+      "id": "onisep_ideo_fiches_metiers",
+      "libelle": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026)",
+      "url": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip",
+      "licence": "ODbL",
+      "organisme": "Onisep"
+     },
+     "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.8230",
+     "titre": "fiche métier « attaché/e parlementaire »",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:master:ADMINISTRATION PUBLIQUE",
+      "niveau": "master",
+      "libelle": "Administration publique"
+     },
+     "diplomes": [],
+     "metier": {
+      "noeud": "met:MET.8230",
+      "libelle": "attaché/e parlementaire"
+     },
+     "niveau": "bac + 5",
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "formations_fiche": 19
+    },
+    "c-4c447942": {
+     "id": "c-4c447942",
+     "relation": "compatible",
+     "source": {
+      "id": "annexe_compat_licence_master_2026",
+      "libelle": "MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master",
+      "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+      "licence": "etalab-2.0 (mention du site)",
+      "organisme": "MESR"
+     },
+     "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+     "titre": "arrêté du 29/06/2026, annexe des compatibilités",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:licence:LETTRES",
+      "niveau": "licence",
+      "libelle": "Lettres"
+     },
+     "diplomes": [],
+     "metier": null,
+     "niveau": null,
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "vers": {
+      "noeud": "dn:master:DIDACTIQUE DES LANGUES",
+      "niveau": "master",
+      "libelle": "Didactique des langues"
+     }
+    },
+    "m-85550dd0": {
+     "id": "m-85550dd0",
+     "relation": "formation_minimale",
+     "source": {
+      "id": "onisep_ideo_fiches_metiers",
+      "libelle": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026)",
+      "url": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip",
+      "licence": "ODbL",
+      "organisme": "Onisep"
+     },
+     "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.449",
+     "titre": "fiche métier « linguiste »",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:master:DIDACTIQUE DES LANGUES",
+      "niveau": "master",
+      "libelle": "Didactique des langues"
+     },
+     "diplomes": [],
+     "metier": {
+      "noeud": "met:MET.449",
+      "libelle": "linguiste"
+     },
+     "niveau": "bac + 5",
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "formations_fiche": 4
+    },
+    "c-1857ae8c": {
+     "id": "c-1857ae8c",
+     "relation": "compatible",
+     "source": {
+      "id": "annexe_compat_licence_master_2026",
+      "libelle": "MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master",
+      "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+      "licence": "etalab-2.0 (mention du site)",
+      "organisme": "MESR"
+     },
+     "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+     "titre": "arrêté du 29/06/2026, annexe des compatibilités",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:licence:LETTRES",
+      "niveau": "licence",
+      "libelle": "Lettres"
+     },
+     "diplomes": [],
+     "metier": null,
+     "niveau": null,
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "vers": {
+      "noeud": "dn:master:HISTOIRE",
+      "niveau": "master",
+      "libelle": "Histoire"
+     }
+    },
+    "m-f59d45b3": {
+     "id": "m-f59d45b3",
+     "relation": "formation_minimale",
+     "source": {
+      "id": "onisep_ideo_fiches_metiers",
+      "libelle": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026)",
+      "url": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip",
+      "licence": "ODbL",
+      "organisme": "Onisep"
+     },
+     "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.692",
+     "titre": "fiche métier « conservateur/trice du patrimoine »",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:master:HISTOIRE",
+      "niveau": "master",
+      "libelle": "Histoire"
+     },
+     "diplomes": [],
+     "metier": {
+      "noeud": "met:MET.692",
+      "libelle": "conservateur/trice du patrimoine"
+     },
+     "niveau": "bac + 5",
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "formations_fiche": 5
+    },
+    "c-4d8631e9": {
+     "id": "c-4d8631e9",
+     "relation": "compatible",
+     "source": {
+      "id": "annexe_compat_licence_master_2026",
+      "libelle": "MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master",
+      "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+      "licence": "etalab-2.0 (mention du site)",
+      "organisme": "MESR"
+     },
+     "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+     "titre": "arrêté du 29/06/2026, annexe des compatibilités",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:licence:LETTRES",
+      "niveau": "licence",
+      "libelle": "Lettres"
+     },
+     "diplomes": [],
+     "metier": null,
+     "niveau": null,
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "vers": {
+      "noeud": "dn:master:ARTS DE LA SCENE ET DU SPECTACLE VIVANT",
+      "niveau": "master",
+      "libelle": "Arts de la scène et du spectacle vivant"
+     }
+    },
+    "m-ca6044ad": {
+     "id": "m-ca6044ad",
+     "relation": "formation_minimale",
+     "source": {
+      "id": "onisep_ideo_fiches_metiers",
+      "libelle": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026)",
+      "url": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip",
+      "licence": "ODbL",
+      "organisme": "Onisep"
+     },
+     "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.469",
+     "titre": "fiche métier « administrateur/trice de spectacle »",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:master:ARTS DE LA SCENE ET DU SPECTACLE VIVANT",
+      "niveau": "master",
+      "libelle": "Arts de la scène et du spectacle vivant"
+     },
+     "diplomes": [],
+     "metier": {
+      "noeud": "met:MET.469",
+      "libelle": "administrateur/trice de spectacle"
+     },
+     "niveau": "bac + 3",
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "formations_fiche": 4
+    },
+    "c-1f541bab": {
+     "id": "c-1f541bab",
+     "relation": "compatible",
+     "source": {
+      "id": "annexe_compat_licence_master_2026",
+      "libelle": "MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master",
+      "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+      "licence": "etalab-2.0 (mention du site)",
+      "organisme": "MESR"
+     },
+     "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+     "titre": "arrêté du 29/06/2026, annexe des compatibilités",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:licence:LETTRES",
+      "niveau": "licence",
+      "libelle": "Lettres"
+     },
+     "diplomes": [],
+     "metier": null,
+     "niveau": null,
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "vers": {
+      "noeud": "dn:master:DIRECTION DE PROJETS OU ETABLISSEMENTS CULTURELS",
+      "niveau": "master",
+      "libelle": "Direction de projets ou établissements culturels"
+     }
+    },
+    "m-b3505fd2": {
+     "id": "m-b3505fd2",
+     "relation": "formation_minimale",
+     "source": {
+      "id": "onisep_ideo_fiches_metiers",
+      "libelle": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026)",
+      "url": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip",
+      "licence": "ODbL",
+      "organisme": "Onisep"
+     },
+     "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.214",
+     "titre": "fiche métier « agent/e artistique »",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:master:DIRECTION DE PROJETS OU ETABLISSEMENTS CULTURELS",
+      "niveau": "master",
+      "libelle": "Direction de projets ou établissements culturels"
+     },
+     "diplomes": [],
+     "metier": {
+      "noeud": "met:MET.214",
+      "libelle": "agent/e artistique"
+     },
+     "niveau": "bac + 3",
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "formations_fiche": 3
+    },
+    "c-ac024ad3": {
+     "id": "c-ac024ad3",
+     "relation": "compatible",
+     "source": {
+      "id": "annexe_compat_licence_master_2026",
+      "libelle": "MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master",
+      "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+      "licence": "etalab-2.0 (mention du site)",
+      "organisme": "MESR"
+     },
+     "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+     "titre": "arrêté du 29/06/2026, annexe des compatibilités",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:licence:LETTRES",
+      "niveau": "licence",
+      "libelle": "Lettres"
+     },
+     "diplomes": [],
+     "metier": null,
+     "niveau": null,
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "vers": {
+      "noeud": "dn:master:CREATION NUMERIQUE",
+      "niveau": "master",
+      "libelle": "Création numérique"
+     }
+    },
+    "m-6f14a5ba": {
+     "id": "m-6f14a5ba",
+     "relation": "formation_minimale",
+     "source": {
+      "id": "onisep_ideo_fiches_metiers",
+      "libelle": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026)",
+      "url": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip",
+      "licence": "ODbL",
+      "organisme": "Onisep"
+     },
+     "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.778",
+     "titre": "fiche métier « animateur/trice 2D et 3D »",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:master:CREATION NUMERIQUE",
+      "niveau": "master",
+      "libelle": "Création numérique"
+     },
+     "diplomes": [],
+     "metier": {
+      "noeud": "met:MET.778",
+      "libelle": "animateur/trice 2D et 3D"
+     },
+     "niveau": "bac + 3",
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "formations_fiche": 16
+    },
+    "c-4d52afff": {
+     "id": "c-4d52afff",
+     "relation": "compatible",
+     "source": {
+      "id": "annexe_compat_licence_master_2026",
+      "libelle": "MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master",
+      "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+      "licence": "etalab-2.0 (mention du site)",
+      "organisme": "MESR"
+     },
+     "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+     "titre": "arrêté du 29/06/2026, annexe des compatibilités",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:licence:LETTRES",
+      "niveau": "licence",
+      "libelle": "Lettres"
+     },
+     "diplomes": [],
+     "metier": null,
+     "niveau": null,
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "vers": {
+      "noeud": "dn:master:MANAGEMENT",
+      "niveau": "master",
+      "libelle": "Management"
+     }
+    },
+    "m-d3ee9a51": {
+     "id": "m-d3ee9a51",
+     "relation": "formation_minimale",
+     "source": {
+      "id": "onisep_ideo_fiches_metiers",
+      "libelle": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026)",
+      "url": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip",
+      "licence": "ODbL",
+      "organisme": "Onisep"
+     },
+     "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.591",
+     "titre": "fiche métier « auditeur/trice externe »",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:master:MANAGEMENT",
+      "niveau": "master",
+      "libelle": "Management"
+     },
+     "diplomes": [],
+     "metier": {
+      "noeud": "met:MET.591",
+      "libelle": "auditeur/trice externe"
+     },
+     "niveau": "bac + 5",
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "formations_fiche": 23
+    },
+    "m-c24c5a1a": {
+     "id": "m-c24c5a1a",
+     "relation": "formation_minimale",
+     "source": {
+      "id": "onisep_ideo_fiches_metiers",
+      "libelle": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026)",
+      "url": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip",
+      "licence": "ODbL",
+      "organisme": "Onisep"
+     },
+     "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.81",
+     "titre": "fiche métier « auditeur/trice interne »",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:master:MANAGEMENT",
+      "niveau": "master",
+      "libelle": "Management"
+     },
+     "diplomes": [],
+     "metier": {
+      "noeud": "met:MET.81",
+      "libelle": "auditeur/trice interne"
+     },
+     "niveau": "bac + 5",
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "formations_fiche": 24
+    },
+    "m-1cda2ad9": {
+     "id": "m-1cda2ad9",
+     "relation": "formation_minimale",
+     "source": {
+      "id": "onisep_ideo_fiches_metiers",
+      "libelle": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026)",
+      "url": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip",
+      "licence": "ODbL",
+      "organisme": "Onisep"
+     },
+     "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.209",
+     "titre": "fiche métier « chargé/e de recherche en recrutement »",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:master:COMMUNICATION DES ORGANISATIONS",
+      "niveau": "master",
+      "libelle": "Communication des organisations"
+     },
+     "diplomes": [],
+     "metier": {
+      "noeud": "met:MET.209",
+      "libelle": "chargé/e de recherche en recrutement"
+     },
+     "niveau": "bac + 5",
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "formations_fiche": 4
+    },
+    "c-f85225c7": {
+     "id": "c-f85225c7",
+     "relation": "compatible",
+     "source": {
+      "id": "annexe_compat_licence_master_2026",
+      "libelle": "MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master",
+      "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+      "licence": "etalab-2.0 (mention du site)",
+      "organisme": "MESR"
+     },
+     "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+     "titre": "arrêté du 29/06/2026, annexe des compatibilités",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:licence:LETTRES",
+      "niveau": "licence",
+      "libelle": "Lettres"
+     },
+     "diplomes": [],
+     "metier": null,
+     "niveau": null,
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "vers": {
+      "noeud": "dn:master:HISTOIRE CIVILISATIONS PATRIMOINE",
+      "niveau": "master",
+      "libelle": "Histoire, civilisations, patrimoine"
+     }
+    },
+    "m-c1986a07": {
+     "id": "m-c1986a07",
+     "relation": "formation_minimale",
+     "source": {
+      "id": "onisep_ideo_fiches_metiers",
+      "libelle": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026)",
+      "url": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip",
+      "licence": "ODbL",
+      "organisme": "Onisep"
+     },
+     "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.445",
+     "titre": "fiche métier « animateur/trice du patrimoine »",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:master:HISTOIRE CIVILISATIONS PATRIMOINE",
+      "niveau": "master",
+      "libelle": "Histoire, civilisations, patrimoine"
+     },
+     "diplomes": [],
+     "metier": {
+      "noeud": "met:MET.445",
+      "libelle": "animateur/trice du patrimoine"
+     },
+     "niveau": "bac + 3",
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "formations_fiche": 11
+    },
+    "c-70f67e87": {
+     "id": "c-70f67e87",
+     "relation": "compatible",
+     "source": {
+      "id": "annexe_compat_licence_master_2026",
+      "libelle": "MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master",
+      "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+      "licence": "etalab-2.0 (mention du site)",
+      "organisme": "MESR"
+     },
+     "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+     "titre": "arrêté du 29/06/2026, annexe des compatibilités",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:licence:LETTRES",
+      "niveau": "licence",
+      "libelle": "Lettres"
+     },
+     "diplomes": [],
+     "metier": null,
+     "niveau": null,
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "vers": {
+      "noeud": "dn:master:ETUDES EUROPEENNES ET INTERNATIONALES",
+      "niveau": "master",
+      "libelle": "Études européennes et internationales"
+     }
+    },
+    "m-b03b1997": {
+     "id": "m-b03b1997",
+     "relation": "formation_minimale",
+     "source": {
+      "id": "onisep_ideo_fiches_metiers",
+      "libelle": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026)",
+      "url": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip",
+      "licence": "ODbL",
+      "organisme": "Onisep"
+     },
+     "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.434",
+     "titre": "fiche métier « directeur/trice d'office de tourisme »",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:master:ETUDES EUROPEENNES ET INTERNATIONALES",
+      "niveau": "master",
+      "libelle": "Études européennes et internationales"
+     },
+     "diplomes": [],
+     "metier": {
+      "noeud": "met:MET.434",
+      "libelle": "directeur/trice d'office de tourisme"
+     },
+     "niveau": "bac + 5",
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "formations_fiche": 5
+    },
+    "c-71910861": {
+     "id": "c-71910861",
+     "relation": "compatible",
+     "source": {
+      "id": "annexe_compat_licence_master_2026",
+      "libelle": "MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master",
+      "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+      "licence": "etalab-2.0 (mention du site)",
+      "organisme": "MESR"
+     },
+     "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+     "titre": "arrêté du 29/06/2026, annexe des compatibilités",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:licence:LETTRES",
+      "niveau": "licence",
+      "libelle": "Lettres"
+     },
+     "diplomes": [],
+     "metier": null,
+     "niveau": null,
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "vers": {
+      "noeud": "dn:master:HISTOIRE DE L ART",
+      "niveau": "master",
+      "libelle": "Histoire de l'art"
+     }
+    },
+    "m-9d4083f7": {
+     "id": "m-9d4083f7",
+     "relation": "formation_minimale",
+     "source": {
+      "id": "onisep_ideo_fiches_metiers",
+      "libelle": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026)",
+      "url": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip",
+      "licence": "ODbL",
+      "organisme": "Onisep"
+     },
+     "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.941",
+     "titre": "fiche métier « guide-conférencier/ière »",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:master:HISTOIRE DE L ART",
+      "niveau": "master",
+      "libelle": "Histoire de l'art"
+     },
+     "diplomes": [],
+     "metier": {
+      "noeud": "met:MET.941",
+      "libelle": "guide-conférencier/ière"
+     },
+     "niveau": "bac + 3",
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "formations_fiche": 4
+    },
+    "c-9e99abf0": {
+     "id": "c-9e99abf0",
+     "relation": "compatible",
+     "source": {
+      "id": "annexe_compat_licence_master_2026",
+      "libelle": "MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master",
+      "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+      "licence": "etalab-2.0 (mention du site)",
+      "organisme": "MESR"
+     },
+     "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+     "titre": "arrêté du 29/06/2026, annexe des compatibilités",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:licence:LETTRES",
+      "niveau": "licence",
+      "libelle": "Lettres"
+     },
+     "diplomes": [],
+     "metier": null,
+     "niveau": null,
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "vers": {
+      "noeud": "dn:master:CINEMA ET AUDIOVISUEL",
+      "niveau": "master",
+      "libelle": "Cinéma et audiovisuel"
+     }
+    },
+    "m-c1093b4d": {
+     "id": "m-c1093b4d",
+     "relation": "formation_minimale",
+     "source": {
+      "id": "onisep_ideo_fiches_metiers",
+      "libelle": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026)",
+      "url": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip",
+      "licence": "ODbL",
+      "organisme": "Onisep"
+     },
+     "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.7984",
+     "titre": "fiche métier « chargé/e de post-production »",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:master:CINEMA ET AUDIOVISUEL",
+      "niveau": "master",
+      "libelle": "Cinéma et audiovisuel"
+     },
+     "diplomes": [],
+     "metier": {
+      "noeud": "met:MET.7984",
+      "libelle": "chargé/e de post-production"
+     },
+     "niveau": "bac + 2",
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "formations_fiche": 5
+    },
+    "m-b836b785": {
+     "id": "m-b836b785",
+     "relation": "formation_minimale",
+     "source": {
+      "id": "onisep_ideo_fiches_metiers",
+      "libelle": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026)",
+      "url": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip",
+      "licence": "ODbL",
+      "organisme": "Onisep"
+     },
+     "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.7996",
+     "titre": "fiche métier « manager/euse d'unité opérationnelle »",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:master:MANAGEMENT",
+      "niveau": "master",
+      "libelle": "Management"
+     },
+     "diplomes": [],
+     "metier": {
+      "noeud": "met:MET.7996",
+      "libelle": "manager/euse d'unité opérationnelle"
+     },
+     "niveau": "bac + 5",
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "formations_fiche": 9
+    },
+    "m-e471d871": {
+     "id": "m-e471d871",
+     "relation": "formation_minimale",
+     "source": {
+      "id": "onisep_ideo_fiches_metiers",
+      "libelle": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026)",
+      "url": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip",
+      "licence": "ODbL",
+      "organisme": "Onisep"
+     },
+     "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.299",
+     "titre": "fiche métier « chef/fe de rayon »",
+     "date_releve": null,
+     "diplome": {
+      "noeud": "dn:master:MANAGEMENT",
+      "niveau": "master",
+      "libelle": "Management"
+     },
+     "diplomes": [],
+     "metier": {
+      "noeud": "met:MET.299",
+      "libelle": "chef/fe de rayon"
+     },
+     "niveau": "bac + 2",
+     "texte": null,
+     "liste_limitee": false,
+     "voie_reliee": [],
+     "valeurs": [],
+     "formations_fiche": 18
+    }
+   }
+  },
+  "texte": "Métiers de [psup:10001] Licence - Lettres - Parcours Lettres Modernes : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nLicence Lettres :\nFormation minimale (Onisep) pour ces métiers :\n- [[m-4eb52f0a]] chargé/e de communication interne (niveau d'accès au métier : bac + 2 ; sa fiche en cite 18)\n- [[m-109f585e]] correcteur/trice (niveau d'accès au métier : bac + 3 ; sa"
+ },
+ "rss_max_mo": 241
+}

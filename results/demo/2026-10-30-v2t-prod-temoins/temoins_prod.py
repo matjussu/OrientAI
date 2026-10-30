@@ -1,0 +1,179 @@
+"""Témoins réels en PROD de la v2t (lot Dauphine et F1, procédure `docs/prod/PROCEDURE-prod-v2t.md`, section 6). Copie
+du lanceur de la v2s (`results/demo/2026-10-29-v2s-prod-temoins/temoins_prod.py`) : version v2t exigée, trois questions
+de la recette v2t (texte inchangé), seuil d'entrée du 1er appel relevé sur la recette v2t (voir ENTREE_MAX).
+
+    railway run -p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api \
+        .venv/bin/python results/demo/2026-10-30-v2t-prod-temoins/temoins_prod.py tours --sortie <dossier>/tours.json
+    railway logs -p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api --json > <dossier>/logs.jsonl
+    .venv/bin/python results/demo/2026-10-30-v2t-prod-temoins/temoins_prod.py lignes <dossier>/tours.json <dossier>/logs.jsonl
+
+`tours` : trois questions, une conversation chacune ; gardes et verdict de `results/demo/2026-10-20-eclaireur-scaleway/
+temoins_prod.py` (bloc `v2` de `/health` égal à `docs/prod/empreintes_attendues.json`, cerveau Scaleway avec secours,
+sans anomalie ni levier ; VERT = tour abouti, sans secours de l'échéance, chaque appel servi par Scaleway). Avant chaque
+tour, arrêt si total + MAJORANT_USD dépasse PLAFOND_USD.
+
+`lignes` : la ligne de journal de chaque tour, retrouvée par l'empreinte de la conversation. VERT si elle porte une
+entrée `appels` par appel au cerveau, des jetons sur chaque appel, aucun échec ni secours, et un premier appel dont
+l'entrée est sous ENTREE_V2L_PROD - BAISSE_MIN.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+import uuid
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(RACINE))
+sys.path.insert(0, str(RACINE / "results/demo/2026-10-20-eclaireur-scaleway"))
+
+PLAFOND_USD = 0.75
+# Le plus cher des premiers tours de la recette v2r (L3, 0,249466 USD), arrondi ; au rejeu court du 28/10 chez Scaleway
+# (results/demo/2026-10-28-v2r-rejeu-fusion/tours.json), M10 a coûté 0,195941 USD.
+MAJORANT_USD = 0.30
+# Entrée du 1er appel au cerveau d'un tour v2l en prod (ligne du 26/10 10:52, déploiement 4b969927,
+# docs/prod/mesures/journal_par_appel/temoin_prod_ligne_2026-10-26.txt). Au banc de recette, médiane du 1er appel :
+# v2l 10 163, v2p 7 738 (L2 : -2 797 par appel, prompt v8 plus long) ; on exige au moins 2 000 de moins. v2r : 7 726 à
+# 7 827 sur 111 premiers tours de la recette, 7 726 à 7 756 au rejeu court du 28/10 chez Scaleway.
+ENTREE_V2L_PROD = 10138
+BAISSE_MIN = 2000
+# v2s (29/10) : 1er appel au cerveau de 8 449 à 8 470 jetons sur les 79 premiers tours de la recette (`releve_appels` des
+# bancs L4, neuves, éco ; +700 environ sur la v2r : types et outils du lot L4 au catalogue). Seuil de la v2s : 8 600,
+# toujours 1 538 sous la v2l en prod (le témoin distingue encore les versions).
+# v2t (30/10) : 1er appel de 8 649 à 8 750 jetons sur les 55 premiers tours du vertical de la recette v2t, 8 651 à 8 858 sur
+# les 40 du lot v2 (`appels` des lignes de banc, `../../multiversion/2026-10-30_recette_v2t/`), soit +200 environ sur la
+# v2s (prompt v10, sortie des outils sur les fiches du site). Seuil de la v2t : 9 000, encore 1 138 sous la v2l en prod.
+ENTREE_MAX = 9000
+TOURS = [
+    # (nom, question, chaîne attendue dans la réponse ou None) ; questions de la recette v2t du 30/10, texte inchangé
+    # (REGLE.md de la recette, sections 2 et 3), relues dans `reponses_r1bis_dauphine_v2t.json` et
+    # `reponses_recette_eco_v2t.json`.
+    # Q1 : témoin de Matteo (K-T1), suites du site par année ; « Mathématiques-Économie » (R1bis ; 0,111353 USD).
+    ("l1_mido", "Que faire après la L1 MIDO de Dauphine ?", "Mathématiques-Économie"),
+    # Q6 : capacité du site à côté de MonMaster (K-T4, D-R1-1) ; « 80 places » (R1bis ; 0,020348 USD).
+    ("miage_places", "Combien de places en M1 MIAGE à Dauphine ?", "80 places"),
+    # E12 : campus à l'étranger (B240), déjà servi en v2s ; « Londres » (R2 éco ; 0,018 USD).
+    ("campus_etranger", "La licence sciences des organisations de Dauphine, c'est sélectif ?", "Londres"),
+]
+
+
+def tours(sortie: Path) -> int:
+    import httpx
+
+    from scripts.prod.fumee_v2 import lire_flux
+    from src.api.v2 import empreinte_conversation
+    from temoins_prod import URL, ecarts_sante, verdict
+    cle = os.environ.get("ORIENTIA_API_KEY")
+    if not cle:
+        print("ORIENTIA_API_KEY absente de l'environnement")
+        return 1
+    out = {"url": URL, "debut": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "plafond_usd": PLAFOND_USD,
+           "tours": []}
+    total, pire = 0.0, "VERT"
+    with httpx.Client() as client:
+        for nom, question, attendu in TOURS:
+            v2 = client.get(f"{URL}/health", timeout=30).json().get("v2")
+            ecarts = ecarts_sante(v2, "scaleway")
+            if ecarts or total + MAJORANT_USD > PLAFOND_USD:
+                out["arret"] = f"arrêt avant « {nom} » : {ecarts}, total {total:.6f}"
+                print(out["arret"])
+                pire = "ROUGE"
+                break
+            cid = f"prod-v2t-{nom}-{uuid.uuid4().hex[:8]}"
+            res = lire_flux(client, URL, cle, question, cid, [])
+            ev = res.get("evenements") or []
+            fin = ev[-1] if ev and ev[-1].get("type") == "done" else {}
+            cout = fin.get("cout_usd") if fin else MAJORANT_USD
+            total += cout or 0.0
+            v, motifs = verdict(ev, "scaleway")
+            texte = "".join(e.get("content") or "" for e in ev if e.get("type") == "token")
+            if attendu and attendu not in texte:
+                v, motifs = "ROUGE", motifs + [f"« {attendu} » absent de la réponse"]
+            if fin.get("version") != "v2t":
+                v, motifs = "ROUGE", motifs + [f"version servie {fin.get('version')}"]
+            pire = max(pire, v, key=("VERT", "ORANGE", "ROUGE").index)
+            out["tours"].append({"nom": nom, "question": question, "conversation": empreinte_conversation(cid),
+                                 "statut": res.get("statut"), "latence_s": res.get("latence_s"), "cout_usd": cout,
+                                 "verdict": v, "motifs": motifs, "fournisseurs_cerveau": fin.get("fournisseurs_cerveau"),
+                                 "reponse": texte, "evenements": ev})
+            print(f"{nom} : {res.get('statut')} {res.get('latence_s')} s {cout} USD {v} {motifs}")
+        out["health_apres"] = client.get(f"{URL}/health", timeout=30).json().get("v2")
+    apres = ecarts_sante(out["health_apres"], "scaleway")
+    out.update(total_usd=round(total, 6), verdict=pire, fin=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+    sortie.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"verdict {pire} ; total {total:.6f} USD ; health après : {apres or 'conforme'}")
+    return 0 if pire == "VERT" and not apres else 1
+
+
+def lignes_du_journal(logs: Path) -> list[dict]:
+    out = []
+    for brut in logs.read_text(encoding="utf-8").splitlines():
+        try:
+            msg = json.loads(brut).get("message", "")
+        except json.JSONDecodeError:
+            continue
+        i = msg.find("{")
+        if i < 0 or '"route"' not in msg:
+            continue
+        try:
+            out.append(json.loads(msg[i:]))
+        except json.JSONDecodeError:
+            continue
+    return out
+
+
+def juger_ligne(x: dict, nb_appels: int | None) -> list[str]:
+    motifs = []
+    appels = x.get("appels")
+    if not isinstance(appels, list) or not appels or (nb_appels is not None and len(appels) != nb_appels):
+        return [f"appels : {None if appels is None else len(appels)} entrées pour {nb_appels} appels"]
+    if x.get("version") != "v2t":
+        motifs.append(f"version {x.get('version')}")
+    if x.get("secours") != "aucun":
+        motifs.append(f"secours {x.get('secours')}")
+    for i, a in enumerate(appels):
+        if a.get("echec") or a.get("secours") or a.get("fournisseur") != "scaleway":
+            motifs.append(f"appel {i} : {a.get('fournisseur')} {a.get('echec') or a.get('motif') or ''}")
+        if not all(isinstance(a.get(k), int) for k in ("entree", "sortie")):
+            motifs.append(f"appel {i} sans jetons")
+    e0 = appels[0].get("entree")
+    if not isinstance(e0, int) or e0 > ENTREE_MAX:
+        motifs.append(f"entrée du 1er appel {e0}, attendu au plus {ENTREE_MAX}")
+    return motifs
+
+
+def lignes(fichier: Path, logs: Path) -> int:
+    t = json.loads(fichier.read_text(encoding="utf-8"))
+    journal = lignes_du_journal(logs)
+    pire = 0
+    for tour in t["tours"]:
+        trouvees = [x for x in journal if x.get("conversation") == tour["conversation"] and "latence_s" in x]
+        if len(trouvees) != 1:
+            print(f"{tour['nom']} : ROUGE, {len(trouvees)} ligne(s) pour la conversation {tour['conversation']}")
+            pire = 1
+            continue
+        x = trouvees[0]
+        motifs = juger_ligne(x, len(tour.get("fournisseurs_cerveau") or []) or None)
+        print(f"== {tour['nom']} (conversation {tour['conversation']})")
+        print(json.dumps(x, ensure_ascii=False))
+        print("VERT" if not motifs else f"ROUGE : {motifs}")
+        pire = pire or bool(motifs)
+    return pire
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    sp = ap.add_subparsers(dest="cmd", required=True)
+    sp.add_parser("tours").add_argument("--sortie", required=True, type=Path)
+    a2 = sp.add_parser("lignes")
+    a2.add_argument("tours", type=Path)
+    a2.add_argument("logs", type=Path)
+    a = ap.parse_args()
+    return tours(a.sortie) if a.cmd == "tours" else lignes(a.tours, a.logs)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

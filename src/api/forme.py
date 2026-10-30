@@ -26,7 +26,7 @@ import sqlite3
 
 from src.api import domaines
 
-SABOTAGES = ("chiffre_bloc_invente", "lien_invente", "sources_brutes", "forme_ignoree")
+SABOTAGES = ("chiffre_bloc_invente", "lien_invente", "sources_brutes", "forme_ignoree", "univ_en_parcoursup")
 logger = logging.getLogger("orientia.api.forme")
 URL_MM = "https://monmaster.gouv.fr/formation/{uai}/{ifc}/detail"   # vérifié au navigateur le 01/10 (faisabilité, 3)
 SEUIL_TABLEAU = 6
@@ -35,7 +35,12 @@ LISTE_MAX_CHIFFRES = 3
 # Notions de l'essentiel affichées en liste et en tableau, dans l'ordre (contrat 2.4) ; la fiche montre tout.
 NOTIONS_BLOC = ("taux_acces", "places", "capacite_accueil", "candidatures_campagne_precedente", "candidats_ont_postule",
                 "repartition_admis_bac_general", "repartition_admis_bac_techno", "repartition_admis_bac_pro")
-PLATEFORME = {"psup": "parcoursup", "psup_app": "parcoursup", "mm": "monmaster"}
+# Lot Dauphine, F1 (CONCEPTION-F1.md, défaut 2) : une fiche née d'un site d'université a son bloc. Avant, le
+# `.get(espace, "parcoursup")` la rangeait sans bruit sous Parcoursup. Levier `univ_en_parcoursup`.
+PLATEFORME = {"psup": "parcoursup", "psup_app": "parcoursup", "mm": "monmaster", "univ": "universite"}
+ORDRE_PLATEFORMES = ("parcoursup", "monmaster", "universite")
+# Domaines internes jamais envoyés au front : raison sans domaine sûr (B263), fiches d'un site (conception B du lot).
+DOMAINES_INTERNES = ("non_precise", "site_universite")
 SOURCES_COURTES = {
     "parcoursup_2025": "Parcoursup 2025 (MESR)", "parcoursup_2024": "Parcoursup 2024 (MESR)",
     "parcoursup_2023": "Parcoursup 2023 (MESR)", "page_publique_parcoursup": "fiche Parcoursup",
@@ -61,6 +66,13 @@ def fiche(con: sqlite3.Connection, id_: str) -> dict | None:
                   "apprentissage", "lien_officiel", "type", "type_libelle", "domaine"), r))
     lieu = con.execute("SELECT commune FROM lieu WHERE id = ? ORDER BY rang LIMIT 1", (id_,)).fetchone()
     f["commune"] = lieu[0] if lieu else None
+    if f["espace"] == "univ":
+        # Année lue sur le site (L2, L3, M1, M2) : la frise place une fiche d'un type « autre » par elle. Nom d'usage de
+        # l'université : le bouton « Voir sur le site de Dauphine » (Matteo 13863), lu dans la donnée.
+        a = con.execute("SELECT json_extract(attributs_json, '$.annee'), json_extract(attributs_json, '$.site_nom') "
+                        "FROM noeud WHERE noeud_id = ?", (id_,)).fetchone()
+        f["annee"] = a[0] if a and a[0] not in (None, "?") else None
+        f["site_nom"] = a[1] if a else None
     return f
 
 
@@ -134,8 +146,11 @@ def formations(trace: dict, con: sqlite3.Connection) -> dict | None:
     valeurs = trace.get("valeurs_designees") or []
     groupes: dict[str, list[dict]] = {}
     for f in fiches:
-        groupes.setdefault(PLATEFORME.get(f["espace"], "parcoursup"), []).append(f)
-    ordre = [p for p in ("parcoursup", "monmaster") if p in groupes]
+        p = PLATEFORME.get(f["espace"], "parcoursup")
+        if _sabotage() == "univ_en_parcoursup" and p == "universite":
+            p = "parcoursup"
+        groupes.setdefault(p, []).append(f)
+    ordre = [p for p in ORDRE_PLATEFORMES if p in groupes]
     # Domaines (marche M2, trame v1.3) : bloc absent quand aucun principal n'est relu.
     rangements = domaines.lire(con, [f["id"] for f in fiches])
     try:
@@ -155,7 +170,9 @@ def formations(trace: dict, con: sqlite3.Connection) -> dict | None:
                                       # v1.2 (lot du panneau, contrat section 4) : de quoi ranger la formation sur
                                       # la frise dès l'enregistrement, sans appel réseau.
                                       "type": f.get("type"), "type_libelle": f.get("type_libelle"),
-                                      "domaine": None if f.get("domaine") == "non_precise" else f.get("domaine"),
+                                      "domaine": None if f.get("domaine") in DOMAINES_INTERNES else f.get("domaine"),
+                                      **({"annee": f["annee"]} if f.get("annee") else {}),
+                                      **({"site_nom": f["site_nom"]} if f.get("site_nom") else {}),
                                       **({"domaines": rangements[f["id"]]} if rangements.get(f["id"]) else {}),
                                       **ajouts.get(f["id"], {}),
                                       "chiffres": chiffres(con, f, valeurs, toutes=fo == "fiche")[

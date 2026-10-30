@@ -1,0 +1,236 @@
+{
+ "version": "v2t",
+ "plan": "recette_eco",
+ "passe": 1,
+ "empreinte": {
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v10",
+  "prompt_fichier_sha": "8c50fd5d2442",
+  "src_v2_sha": "f9853139b994",
+  "base_sha_fichier": "2e86c1b31161",
+  "corpus_sha": "feb4fb4806ed",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "47892be34907"
+ },
+ "debut": "2026-10-30T17:02:01Z",
+ "conversations": [
+  {
+   "id": "E2",
+   "conversation_id": "metiers-v06-v2t-p1-e2-cdda9de5042e",
+   "tours": [
+    {
+     "message": 1,
+     "question": "C'est quoi la différence entre une prépa ECG et une licence d'économie-gestion ?",
+     "reponse": "La prépa ECG et la licence d'éco-gestion mènent au même domaine, mais pas de la même façon : la prépa ne délivre aucun diplôme — c'est deux ans de lycée à rythme soutenu pour préparer les concours des écoles de commerce —, tandis que la licence est un diplôme universitaire de trois ans qui ouvre directement sur le master.\n\n**Le cadre des études**\n- Prépa ECG : 2 ans (3 en cas de redoublement de la seconde année), en classe de lycée, effectifs réduits, travail encadré et intensif, évaluations régulières.\n- Licence éco-gestion : 3 ans à l'université, cours en amphi et en travaux dirigés, plus d'autonomie, un diplôme national au bout.\n- Les deux se candidatent sur Parcoursup.\n\n**Ce qui suit**\n- Prépa : la 2e année, puis les concours des écoles de commerce. Le cursus n'est pas diplômant, mais il donne 60 crédits européens pour la première année et 120 pour le parcours complet : en cas d'échec aux concours, il autorise une poursuite d'études à l'université.\n- Licence : la licence Economie et gestion fait partie des licences que le ministère juge compatibles avec 80 mentions de master (liste officielle 2026) — dont Marketing-vente (131 masters dans mes sources), Monnaie-banque-finance-assurance (90), Comptabilité-contrôle-audit (76), Management (82), Finance (62).\n\n**En résumé**\n- Tu choisis la prépa si tu vises une école de commerce par concours et que tu acceptes deux ans très exigeants sans diplôme intermédiaire.\n- Tu choisis la licence si tu préfères un diplôme à chaque étape, plus de liberté dans ton organisation, et une poursuite d'études en master.\n\nTu veux que je cherche les prépas ECG et les licences d'éco-gestion près de chez toi ?\n\nSources :\n- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)",
+     "erreur": null,
+     "cout_usd": 0.055524,
+     "cout_facture_usd": 0.025687,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2012,
+       "sortie": 26,
+       "non_mesures": 0
+      },
+      "zai-glm-5-3": {
+       "appels": 3,
+       "entree": 28834,
+       "sortie": 3372,
+       "non_mesures": 0
+      },
+      "mistral-embed-2312": {
+       "appels": 1,
+       "entree": 23,
+       "sortie": 0,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 1976,
+      "zai-glm-5-3": 23680,
+      "mistral-embed-2312": 0
+     },
+     "latence_s": 13.08,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2012,
+       "sortie": 26,
+       "cache": 1976,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 8665,
+       "sortie": 1352,
+       "cache": 5952,
+       "drain_s": null
+      },
+      {
+       "modele": "mistral-embed-2312",
+       "type": "embed",
+       "entree": 23,
+       "sortie": 0,
+       "cache": null,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 9231,
+       "sortie": 218,
+       "cache": 8576,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 10938,
+       "sortie": 1802,
+       "cache": 9152,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "suites",
+       "arguments": {
+        "mention": "ECG"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Suite d'études : ECG.\nUne classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux concours des écoles.\n1. La suite de cette voie (2e année, concours des écoles de commerce, banques BCE et Ecricome, écoles) n'est pas encore relue dans ma base : sont relues les voies MPSI et MP2I, et les CUPGE par leur fiche.\n2. Cursus et après la prépa sans concours [[p-f8aed16b]] : « Le cursus de deux ans, ou trois en cas de redoublement de la seconde année, n’est pas diplômant, mais, dans la mesure où il s’inscrit dans le schéma européen des études fondé sur les trois grades de licence, master et doctorat, et où il donne lieu à l’attribution de 60 crédits européens pour la première année d’études et de 120 pour le parcours complet de formation, il autorise, en cas d’échec aux concours, une poursuite d’études à l’université. »",
+       "ids_rendus": []
+      },
+      {
+       "nom": "suites",
+       "arguments": {
+        "mention": "Économie-gestion"
+       },
+       "execute": true,
+       "erreur": "filtre_invalide",
+       "texte": "erreur : mention de licence 'Économie-gestion' sans suite connue dans ma base ; mentions proches couvertes : ['Economie et gestion', 'Economie', 'Economie, mathématiques', 'Gestion', 'Economie, science politique']",
+       "ids_rendus": []
+      },
+      {
+       "nom": "chercher_connaissance",
+       "arguments": {
+        "question": "classe préparatoire ECG : cursus, concours, admission sur Parcoursup",
+        "theme": "T5"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Aucune section du corpus de procédures ne répond à « classe préparatoire ECG : cursus, concours, admission sur Parcoursup » (tous thèmes confondus). Thèmes couverts : T0 Claire et Clairière : fonctionnement, données, sources; T1 calendrier et règles de Parcoursup; T2 MonMaster et droit à la poursuite d'études; T3 admission et examen des candidatures; T4 accès aux études de santé et formations paramédicales; T5 diplômes, cursus et concours; T6 réorientation, passerelles, dispenses; T7 bourses et aides; T8 césure; T9 handicap, apprentissage, mobilité internationale.\nN'affirme rien sur ce point : dis que tu n'as pas cette information vérifiée et renvoie vers la source officielle.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "suites",
+       "arguments": {
+        "mention": "Economie et gestion"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Suites officielles de licence Economie et gestion.\nLibellé à reprendre pour chaque suite : « La licence [mention de licence] fait partie des licences que le ministère juge compatibles avec le master [mention de master] (liste officielle 2026). Ce n'est pas un relevé de ce que font les diplômés. »\nLicence Economie et gestion : 80 mentions de master compatibles.\n- Langues étrangères appliquées : 224 masters de cette mention dans ma base\n- Marketing, vente : 131 masters de cette mention dans ma base\n- Information, communication : 102 masters de cette mention dans ma base\n- Mathématiques et applications : 95 masters de cette mention dans ma base\n- Monnaie, banque, finance, assurance : 90 masters de cette mention dans ma base\n- Management : 82 masters de cette mention dans ma base\n- Comptabilité-contrôle-audit : 76 masters de cette mention dans ma base\n- Gestion des ressources humaines : 70 masters de cette mention dans ma base\n- Ingénierie de la santé : 67 masters de cette mention dans ma base\n- Management et commerce international : 64 masters de cette mention dans ma base\n- Finance : 62 masters de cette mention dans ma base\n- Contrôle de gestion et audit organisationnel : 55 masters de cette mention dans ma base\n- Gestion de l'environnement : 53 masters de cette mention dans ma base\n- Management sectoriel : 53 masters de cette mention dans ma base\n- Études européennes et internationales : 49 masters de cette mention dans ma base\n- Tourisme : 46 masters de cette mention dans ma base\n- Gestion de production, logistique, achats : 45 masters de cette mention dans ma base\n- Santé publique : 42 masters de cette mention dans ma base\n- Management et administration des entreprises : 41 masters de cette mention dans ma base\n- Management de l'innovation : 40 masters de cette mention dans ma base\n- Risques et environnement : 35 masters de cette mention dans ma base\n- Entrepreneuriat et management de projets : 34 masters de cette mention dans ma base\n- Administration publique : 30 masters de cette mention dans ma base\n- Direction de projets ou établissements culturels : 29 masters de cette mention dans ma base\n- Humanités numériques : 29 masters de cette mention dans ma base\n- Innovation, entreprise et société : 28 masters de cette mention dans ma base\n- Économie appliquée : 26 masters de cette mention dans ma base\n- Mathématiques appliquées, statistique : 25 masters de cette mention dans ma base\n- Gestion des territoires et développement local : 24 masters de cette mention dans ma base\n- Management des systèmes d'information : 24 masters de cette mention dans ma base\n- Économie : 21 masters de cette mention dans ma base\n- Administration économique et sociale : 20 masters de cette mention dans ma base\n- Analyse et politique économique : 20 masters de cette mention dans ma base\n- Management stratégique : 19 masters de cette mention dans ma base\n- Intervention et développement social : 18 masters de cette mention dans ma base\n- Communication des organisations : 17 masters de cette mention dans ma base\n- Relations internationales : 17 masters de cette mention dans ma base\n- Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS : 16 masters de cette mention dans ma base\n- Gestion de patrimoine : 15 masters de cette mention dans ma base\n- Économie de l'entreprise et des marchés : 15 masters de cette mention dans ma base\n- Économie du développement : 15 masters de cette mention dans ma base\n- Qualité, hygiène, sécurité : 14 masters de cette mention dans ma base\n- Économie des organisations : 14 masters de cette mention dans ma base\n- Sciences économiques et sociales : 11 masters de cette mention dans ma base\n- Économie de l'environnement, de l'énergie et des transports : 11 masters de cette mention dans ma base\n- Administration et échanges internationaux : 10 masters de cette mention dans ma base\n- Management des PME-PMI : 10 masters de cette mention dans ma base\n- Actuariat : 9 masters de cette mention dans ma base\n- Économie internationale : 8 masters de cette mention dans ma base\n- Économie sociale et solidaire : 8 masters de cette mention dans ma base\n- Commerce et distribution : 7 masters de cette mention dans ma base\n- Science de la durabilité : 7 masters de cette mention dans ma base\n- Administration et liquidation d'entreprises en difficulté : 6 masters de cette mention dans ma base\n- Intelligence économique : 6 masters de cette mention dans ma base\n- Communication publique et politique : 5 masters de cette mention dans ma base\n- Économie de la santé : 5 masters de cette mention dans ma base\n- Économie du travail et des ressources humaines : 5 masters de cette mention dans ma base\n- Industries culturelles : 4 masters de cette mention dans ma base\n- Management des organisations de santé : 4 masters de cette mention dans ma base\n- Statistique et économie du risque : 4 masters de cette mention dans ma base\n- Économie et management publics : 4 masters de cette mention dans ma base\n- Économie et pilotage des entreprises : 4 masters de cette mention dans ma base\n- Métiers des études, du conseil et de l'intervention-MECI : 3 masters de cette mention dans ma base\n- Sciences sociales, coopération et développement en Amérique Latine/ Latin American Studies : 3 masters de cette mention dans ma base\n- Économie du droit : 3 masters de cette mention dans ma base\n- Économie politique et institutions : 3 masters de cette mention dans ma base\n- Langues et commerce international : 2 masters de cette mention dans ma base\n- Études du développement et de l'environnement : 2 masters de cette mention dans ma base\n- Administration de la santé : 1 master de cette mention dans ma base\n- Economie et Sciences psychologiques : 1 master de cette mention dans ma base\n- Économie et gestion de la santé : 1 master de cette mention dans ma base\n- Analyse et politique économiques : aucun master de cette mention dans ma base\n- Enseignement et éducation (M2E), Conseiller principal d'éducation : aucun master de cette mention dans ma base\n- Enseignement et éducation (M2E), Professorat des écoles : aucun master de cette mention dans ma base\n- Enseignement et éducation (M2E), Professorat du second degré : aucun master de cette mention dans ma base\n- Master intégré franco-allemand en management : aucun master de cette mention dans ma base\n- Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation : aucun master de cette mention dans ma base\n- Technologie de l'Information et de la Communication/ Information and Communication Technology : aucun master de cette mention dans ma base\n- Territoires et développement : aucun master de cette mention dans ma base\n- Économie industrielle et des réseaux : aucun master de cette mention dans ma base\nSource : MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master, https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+       "ids_rendus": []
+      }
+     ],
+     "verifications": [
+      {}
+     ],
+     "brouillons": [
+      "La prépa ECG et la licence d'éco-gestion mènent au même domaine, mais pas de la même façon : la prépa ne délivre aucun diplôme — c'est deux ans de lycée à rythme soutenu pour préparer les concours des écoles de commerce —, tandis que la licence est un diplôme universitaire de trois ans qui ouvre directement sur le master.\n\n**Le cadre des études**\n- Prépa ECG : 2 ans (3 en cas de redoublement de la seconde année), en classe de lycée, effectifs réduits, travail encadré et intensif, évaluations régulières [[p-f8aed16b]].\n- Licence éco-gestion : 3 ans à l'université, cours en amphi et en travaux dirigés, plus d'autonomie, un diplôme national au bout.\n- Les deux se candidatent sur Parcoursup.\n\n**Ce qui suit**\n- Prépa : la 2e année, puis les concours des écoles de commerce. Le cursus n'est pas diplômant, mais il donne 60 crédits européens pour la première année et 120 pour le parcours complet : en cas d'échec aux concours, il autorise une poursuite d'études à l'université [[p-f8aed16b]].\n- Licence : la licence Economie et gestion fait partie des licences que le ministère juge compatibles avec 80 mentions de master (liste officielle 2026) — dont Marketing-vente (131 masters dans mes sources), Monnaie-banque-finance-assurance (90), Comptabilité-contrôle-audit (76), Management (82), Finance (62).\n\n**En résumé**\n- Tu choisis la prépa si tu vises une école de commerce par concours et que tu acceptes deux ans très exigeants sans diplôme intermédiaire.\n- Tu choisis la licence si tu préfères un diplôme à chaque étape, plus de liberté dans ton organisation, et une poursuite d'études en master.\n\nTu veux que je cherche les prépas ECG et les licences d'éco-gestion près de chez toi ?"
+     ],
+     "phrases_retirees": [],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": false,
+     "c4_seul": false,
+     "metiers_nommes": [],
+     "suites_nommees": [],
+     "plafond_atteint": false,
+     "latence_s_pipeline": {
+      "filtre": 0.61,
+      "cerveau_et_verification": 12.33,
+      "total": 13.08
+     },
+     "appels_modele": [
+      {
+       "secondes": 4.67,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 5279
+      },
+      {
+       "secondes": 1.18,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 901
+      },
+      {
+       "secondes": 5.52,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 1693,
+       "raisonnement": 5382
+      }
+     ],
+     "etapes": [
+      "je cherche les suites officielles de la licence ECG",
+      "je cherche les suites officielles de la licence Économie-gestion",
+      "je cherche dans les procédures officielles : les diplômes et concours",
+      "je cherche les suites officielles de la licence Economie et gestion"
+     ],
+     "date_du_jour": "2026-10-13",
+     "reponse_brute": "La prépa ECG et la licence d'éco-gestion mènent au même domaine, mais pas de la même façon : la prépa ne délivre aucun diplôme — c'est deux ans de lycée à rythme soutenu pour préparer les concours des écoles de commerce —, tandis que la licence est un diplôme universitaire de trois ans qui ouvre directement sur le master.\n\n**Le cadre des études**\n- Prépa ECG : 2 ans (3 en cas de redoublement de la seconde année), en classe de lycée, effectifs réduits, travail encadré et intensif, évaluations régulières [[p-f8aed16b]].\n- Licence éco-gestion : 3 ans à l'université, cours en amphi et en travaux dirigés, plus d'autonomie, un diplôme national au bout.\n- Les deux se candidatent sur Parcoursup.\n\n**Ce qui suit**\n- Prépa : la 2e année, puis les concours des écoles de commerce. Le cursus n'est pas diplômant, mais il donne 60 crédits européens pour la première année et 120 pour le parcours complet : en cas d'échec aux concours, il autorise une poursuite d'études à l'université [[p-f8aed16b]].\n- Licence : la licence Economie et gestion fait partie des licences que le ministère juge compatibles avec 80 mentions de master (liste officielle 2026) — dont Marketing-vente (131 masters dans mes sources), Monnaie-banque-finance-assurance (90), Comptabilité-contrôle-audit (76), Management (82), Finance (62).\n\n**En résumé**\n- Tu choisis la prépa si tu vises une école de commerce par concours et que tu acceptes deux ans très exigeants sans diplôme intermédiaire.\n- Tu choisis la licence si tu préfères un diplôme à chaque étape, plus de liberté dans ton organisation, et une poursuite d'études en master.\n\nTu veux que je cherche les prépas ECG et les licences d'éco-gestion près de chez toi ?",
+     "reponse_rendue": "La prépa ECG et la licence d'éco-gestion mènent au même domaine, mais pas de la même façon : la prépa ne délivre aucun diplôme — c'est deux ans de lycée à rythme soutenu pour préparer les concours des écoles de commerce —, tandis que la licence est un diplôme universitaire de trois ans qui ouvre directement sur le master.\n\n**Le cadre des études**\n- Prépa ECG : 2 ans (3 en cas de redoublement de la seconde année), en classe de lycée, effectifs réduits, travail encadré et intensif, évaluations régulières.\n- Licence éco-gestion : 3 ans à l'université, cours en amphi et en travaux dirigés, plus d'autonomie, un diplôme national au bout.\n- Les deux se candidatent sur Parcoursup.\n\n**Ce qui suit**\n- Prépa : la 2e année, puis les concours des écoles de commerce. Le cursus n'est pas diplômant, mais il donne 60 crédits européens pour la première année et 120 pour le parcours complet : en cas d'échec aux concours, il autorise une poursuite d'études à l'université.\n- Licence : la licence Economie et gestion fait partie des licences que le ministère juge compatibles avec 80 mentions de master (liste officielle 2026) — dont Marketing-vente (131 masters dans mes sources), Monnaie-banque-finance-assurance (90), Comptabilité-contrôle-audit (76), Management (82), Finance (62).\n\n**En résumé**\n- Tu choisis la prépa si tu vises une école de commerce par concours et que tu acceptes deux ans très exigeants sans diplôme intermédiaire.\n- Tu choisis la licence si tu préfères un diplôme à chaque étape, plus de liberté dans ton organisation, et une poursuite d'études en master.\n\nTu veux que je cherche les prépas ECG et les licences d'éco-gestion près de chez toi ?\n\nSources :\n- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)",
+     "sources_front": [
+      {
+       "source": "procedure",
+       "id": "esr-cpge-46496",
+       "nom": "Ministère de l'Enseignement supérieur",
+       "titre": "Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)",
+       "provenance": "https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496"
+      }
+     ],
+     "sources_metiers": [
+      {
+       "source_id": "esr-cpge-46496",
+       "url": "https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496",
+       "nom": "Ministère de l'Enseignement supérieur",
+       "titre": "Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)"
+      }
+     ],
+     "f06_declenche": [],
+     "citations": [
+      "p-f8aed16b",
+      "p-f8aed16b"
+     ],
+     "verification_finale": {},
+     "source_onisep_ajoutee": null
+    }
+   ]
+  }
+ ],
+ "plafond_facture_usd": 0.45,
+ "plafond_passe_usd": null,
+ "deja_facture_usd": 0.0,
+ "cout_total_usd": 0.055524,
+ "cout_total_facture_usd": 0.025687,
+ "arret": null,
+ "fin": "2026-10-30T17:02:14Z"
+}

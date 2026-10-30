@@ -170,8 +170,12 @@ def test_e12_dauphine_londres_et_madrid_rendus_avec_commune_paris(monkeypatch, s
         monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", sabotage)
     outils = outils_servis(str(BASE), True)
     with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
+        # B240 ne vise que les fiches à l'étranger qui portent un établissement Paysage (Outils.etranger_paysage). Lot
+        # Dauphine, v2t (30/10) : les 2 fiches de Tunis nées du site (univ:) sont à l'étranger sans Paysage, hors du
+        # signal ; sans cette jointure, la requête en trouvait 4 au lieu de Madrid et Londres.
         etranger = [r[0] for r in con.execute(
-            "SELECT f.id FROM formation f JOIN lieu l ON l.id = f.id AND l.rang = 1 WHERE l.code_departement = '99' "
+            "SELECT f.id FROM formation f JOIN lieu l ON l.id = f.id AND l.rang = 1 JOIN identifiant i ON "
+            "i.noeud_id = f.id AND i.systeme = 'paysage' WHERE l.code_departement = '99' "
             "AND f.etablissement LIKE '%Dauphine%' ORDER BY f.id")]
     assert len(etranger) == 2                 # Madrid et Londres, tirés de la base (règle 13 iii)
     r = outils.executer("trouver_formation", {"texte": "sciences des organisations", "commune": "Paris"},

@@ -1,0 +1,352 @@
+{
+ "version": "v2s",
+ "plan": "recette_eco",
+ "passe": 1,
+ "empreinte": {
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v8",
+  "prompt_fichier_sha": "6cc3df7891b4",
+  "src_v2_sha": "6bc4f7b1fc4a",
+  "base_sha_fichier": "a54f69f9a042",
+  "corpus_sha": "a553acf4db99",
+  "config_index": "page",
+  "seuil_cosinus": 0.82
+ },
+ "debut": "2026-10-30T17:07:52Z",
+ "conversations": [
+  {
+   "id": "E7",
+   "conversation_id": "metiers-v06-v2s-p1-e7-3ba95032fe77",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Avec une licence d'économie, je peux aller en master finance à Paris ?",
+     "reponse": "Oui : la licence Économie fait partie des licences que le ministère juge compatibles avec le master Finance (liste officielle 2026). Ce n'est pas un relevé de ce que font les diplômés : ça te donne le droit de candidater, sans garantie d'admission — ces masters sélectionnent sur dossier.\n\n**Ce que t'ouvre la licence Économie**\n- 69 mentions de master compatibles. Côté finance : Finance (62 masters en France), Monnaie, banque, finance, assurance (90), Mathématiques et applications (95), et aussi Droit des affaires, Comptabilité-contrôle-audit, Gestion de patrimoine ou Actuariat.\n\n**Les masters « finance » à Paris**\nJ'en ai trouvé 23 dans le 75 avec « finance » dans l'intitulé ; voici ceux qui correspondent à ta licence :\n- Mention Finance à Paris 1 – Panthéon-Sorbonne, 8 parcours : Gestion financière et fiscalité, Banque (IAE Paris-Sorbonne), Trésorerie, Ingénierie financière, Finance de marché et gestion des risques, Management financier, Finance et asset management, et un double master avec le droit bancaire et financier.\n- Mention Monnaie, banque, finance, assurance : à Paris 1 et à Paris-Panthéon-Assas (parcours Finance, Monnaie banque assurance, Techniques financières et bancaires), plus Management de l'assurance au CNAM.\n- Maths appliquées à la finance : MAEF et IMMAEF à Paris 1, Ingénierie statistique et informatique de la finance, de l'assurance et du risque à Université Paris Cité.\n- Droit des affaires – banque, finance et fintechs à Université Paris Cité (mention compatible elle aussi).\n- À l'inverse, le master Finances publiques de Paris 1 ne figure pas dans la liste des mentions compatibles avec la licence Économie.\n\n**Trois parcours de Paris 1 en détail** (session 2025)\nPropositions d'admission faites, puis admis (candidats ayant accepté une proposition) :\n- Gestion financière et fiscalité : 40 propositions, 19 admis ; pas d'alternance ; 9 admis sur 10 venaient d'une licence générale, et 7 sur 10 de Paris 1 lui-même.\n- Banque – IAE Paris-Sorbonne : 29 propositions, 28 admis ; existe aussi en apprentissage ; 6 admis sur 10 d'une licence générale, 1 sur 10 d'un BUT.\n- Trésorerie : 22 propositions, 22 admis ; existe aussi en apprentissage ; 1 admis sur 2 d'une licence générale, 1 sur 4 d'un BUT.\n\nLe taux d'accès de ces trois parcours n'est pas publié. Côté maths-finance, part des candidats qui ont reçu une proposition lors de la campagne précédente : environ 1 sur 5 pour le MAEF (1 071 candidatures, 45 places) ; près de 3 sur 10 pour l'IMMAEF (619 candidatures, 18 places) et pour le master de Paris Cité (564 candidatures, 30 places).\n\n**L'insertion après le master Finance de Paris 1**\nPart des diplômés sortis des études en emploi salarié en France (promotion 2024, master Finance de Paris 1 toutes spécialités confondues, 125 diplômés suivis — 44 autres ont poursuivi leurs études) : 1 sur 2 à 6 mois, 2 sur 3 à 12 mois, 7 sur 10 à 18 mois. Salaire net mensuel médian à 12 mois : 2 930 € (diplômés 2022).\n\nJe n'ai pas le coût de ces masters dans mes sources : regarde les droits d'inscription sur la fiche MonMaster de chaque parcours.\n\nTu veux que je lise le détail des masters d'Assas ou de Paris Cité ?",
+     "erreur": null,
+     "cout_usd": 0.127134,
+     "cout_facture_usd": 0.090201,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2009,
+       "sortie": 27,
+       "non_mesures": 0
+      },
+      "zai-glm-5-3": {
+       "appels": 3,
+       "entree": 38038,
+       "sortie": 16719,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 0,
+      "zai-glm-5-3": 29312
+     },
+     "latence_s": 62.63,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2009,
+       "sortie": 27,
+       "cache": 0,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 8460,
+       "sortie": 2077,
+       "cache": 8320,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 12681,
+       "sortie": 9234,
+       "cache": 8384,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 16897,
+       "sortie": 5408,
+       "cache": 12608,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "suites",
+       "arguments": {
+        "mention": "Économie"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Suites officielles de licence Economie.\nLibellé à reprendre pour chaque suite : « La licence [mention de licence] fait partie des licences que le ministère juge compatibles avec le master [mention de master] (liste officielle 2026). Ce n'est pas un relevé de ce que font les diplômés. »\nLicence Economie : 69 mentions de master compatibles.\n- Langues étrangères appliquées : 224 masters de cette mention dans ma base\n- Droit des affaires : 155 masters de cette mention dans ma base\n- Mathématiques et applications : 95 masters de cette mention dans ma base\n- Monnaie, banque, finance, assurance : 90 masters de cette mention dans ma base\n- Management : 82 masters de cette mention dans ma base\n- Comptabilité-contrôle-audit : 76 masters de cette mention dans ma base\n- Gestion des ressources humaines : 70 masters de cette mention dans ma base\n- Géographie, aménagement, environnement et développement : 70 masters de cette mention dans ma base\n- Science politique : 67 masters de cette mention dans ma base\n- Management et commerce international : 64 masters de cette mention dans ma base\n- Finance : 62 masters de cette mention dans ma base\n- Sciences sociales : 60 masters de cette mention dans ma base\n- Contrôle de gestion et audit organisationnel : 55 masters de cette mention dans ma base\n- Management sectoriel : 53 masters de cette mention dans ma base\n- Études européennes et internationales : 49 masters de cette mention dans ma base\n- Tourisme : 46 masters de cette mention dans ma base\n- Gestion de production, logistique, achats : 45 masters de cette mention dans ma base\n- Santé publique : 42 masters de cette mention dans ma base\n- Urbanisme et aménagement : 42 masters de cette mention dans ma base\n- Management et administration des entreprises : 41 masters de cette mention dans ma base\n- Management de l'innovation : 40 masters de cette mention dans ma base\n- Risques et environnement : 35 masters de cette mention dans ma base\n- Administration publique : 30 masters de cette mention dans ma base\n- Innovation, entreprise et société : 28 masters de cette mention dans ma base\n- Économie appliquée : 26 masters de cette mention dans ma base\n- Mathématiques appliquées, statistique : 25 masters de cette mention dans ma base\n- Gestion des territoires et développement local : 24 masters de cette mention dans ma base\n- Management des systèmes d'information : 24 masters de cette mention dans ma base\n- Management public : 24 masters de cette mention dans ma base\n- Politiques publiques : 21 masters de cette mention dans ma base\n- Économie : 21 masters de cette mention dans ma base\n- Administration économique et sociale : 20 masters de cette mention dans ma base\n- Analyse et politique économique : 20 masters de cette mention dans ma base\n- Relations internationales : 17 masters de cette mention dans ma base\n- Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS : 16 masters de cette mention dans ma base\n- Gestion de patrimoine : 15 masters de cette mention dans ma base\n- Géographie : 15 masters de cette mention dans ma base\n- Économie de l'entreprise et des marchés : 15 masters de cette mention dans ma base\n- Économie du développement : 15 masters de cette mention dans ma base\n- Économie des organisations : 14 masters de cette mention dans ma base\n- Sciences économiques et sociales : 11 masters de cette mention dans ma base\n- Économie de l'environnement, de l'énergie et des transports : 11 masters de cette mention dans ma base\n- Administration et échanges internationaux : 10 masters de cette mention dans ma base\n- Actuariat : 9 masters de cette mention dans ma base\n- Économie internationale : 8 masters de cette mention dans ma base\n- Économie sociale et solidaire : 8 masters de cette mention dans ma base\n- Économétrie, statistiques : 8 masters de cette mention dans ma base\n- Science de la durabilité : 7 masters de cette mention dans ma base\n- Intelligence économique : 6 masters de cette mention dans ma base\n- Études du développement : 6 masters de cette mention dans ma base\n- Économie de la santé : 5 masters de cette mention dans ma base\n- Économie du travail et des ressources humaines : 5 masters de cette mention dans ma base\n- Management des organisations de santé : 4 masters de cette mention dans ma base\n- Statistique et économie du risque : 4 masters de cette mention dans ma base\n- Économie et management publics : 4 masters de cette mention dans ma base\n- Économie et pilotage des entreprises : 4 masters de cette mention dans ma base\n- Métiers des études, du conseil et de l'intervention-MECI : 3 masters de cette mention dans ma base\n- Économie du droit : 3 masters de cette mention dans ma base\n- Économie politique et institutions : 3 masters de cette mention dans ma base\n- Études du développement et de l'environnement : 2 masters de cette mention dans ma base\n- Economie et Sciences psychologiques : 1 master de cette mention dans ma base\n- Économie et gestion de la santé : 1 master de cette mention dans ma base\n- Analyse et politique économiques : aucun master de cette mention dans ma base\n- Enseignement et éducation (M2E), Conseiller principal d'éducation : aucun master de cette mention dans ma base\n- Enseignement et éducation (M2E), Professorat des écoles : aucun master de cette mention dans ma base\n- Enseignement et éducation (M2E), Professorat du second degré : aucun master de cette mention dans ma base\n- Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation : aucun master de cette mention dans ma base\n- Territoires et développement : aucun master de cette mention dans ma base\n- Économie industrielle et des réseaux : aucun master de cette mention dans ma base\nSource : MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master, https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+       "ids_rendus": []
+      },
+      {
+       "nom": "chercher_masters",
+       "arguments": {
+        "departements": [
+         "75"
+        ],
+        "limite": 50,
+        "mention_contient": "Finance"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Filtres appliqués : {\"session\": \"2025\", \"departements\": [\"75\"], \"mention_contient\": \"Finance\"}\n23 formation(s) trouvée(s)\n- [mm:1004534D78JC] DROIT DES AFFAIRES - Droit et économie de la banque, de la finance et des fintechs | Université Paris Cité | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1004534DB7CH] DROIT DES AFFAIRES - Droit et économie de la banque, de la finance et des fintechs | Université Paris Cité | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1004534DK2R3] DROIT DES AFFAIRES - Banque, finance et fintech | Université Paris Cité | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1004534DZM7J] DROIT DES AFFAIRES - Banque, finance et fintech | Université Paris Cité | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1604303C8Y64] DROIT BANCAIRE ET FINANCIER - Droit bancaire et financier - Finance (double master Droit-Finance ; commun mention Finance) | Université Paris 1 - Panthéon Sorbonne | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1604326C75UE] FINANCE - Gestion Financière et Fiscalité  (GFF) | Université Paris 1 - Panthéon Sorbonne | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1604326C7R5D] FINANCE - Finance-Droit Bancaire et Financier | Université Paris 1 - Panthéon Sorbonne | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1604326CB31P] FINANCE - Banque - IAE Paris-Sorbonne | Université Paris 1 - Panthéon Sorbonne | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1604326CID5F] FINANCE - Trésorerie | Université Paris 1 - Panthéon Sorbonne | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1604326CIHYU] FINANCE - Ingénierie Financière  (INGEFI) | Université Paris 1 - Panthéon Sorbonne | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1604326CLIXM] FINANCE - Finance de marché et Gestion des Risques  (FM-GR) | Université Paris 1 - Panthéon Sorbonne | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1604326CRHBC] FINANCE - Management Financier - IAE Paris-Sorbonne | Université Paris 1 - Panthéon Sorbonne | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1604326CZFCS] FINANCE - Finance et Asset Management (FAM) | Université Paris 1 - Panthéon Sorbonne | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1604335NAEKD] MONNAIE, BANQUE, FINANCE, ASSURANCE | Université Paris 1 - Panthéon Sorbonne | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1604352FHSG6] MATHEMATIQUES ET APPLICATIONS - Mathématiques appliquées à l'économie et à la finance (MAEF) | Université Paris 1 - Panthéon Sorbonne | Paris : Nombre de candidatures lors de la campagne précédente : 1071 candidatures (campagne précédente, relevé du 2026-09-25, S1) ; Capacité d'accueil : 45 places (campagne en cours, relevé du 2026-09-25, S1) ; non disponible (la fiche publique affiche la capacité de la campagne en cours (2026)) ; Taux d'accès : 21 % (campagne précédente, relevé du 2026-09-25, S1)\n- [mm:1604352FY3FB] MATHEMATIQUES ET APPLICATIONS - International Master in Mathematics Applied to Economics & Finance (IMMAEF) | Université Paris 1 - Panthéon Sorbonne | Paris : Nombre de candidatures lors de la campagne précédente : 619 candidatures (campagne précédente, relevé du 2026-09-25, S1) ; Capacité d'accueil : 18 places (campagne en cours, relevé du 2026-09-25, S1) ; non disponible (la fiche publique affiche la capacité de la campagne en cours (2026)) ; Taux d'accès : 28 % (campagne précédente, relevé du 2026-09-25, S1)\n- [mm:1604782YX1KD] MONNAIE, BANQUE, FINANCE, ASSURANCE - Management de l'assurance | Conservatoire national des arts et métiers | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1900169JGL1N] FINANCES PUBLIQUES - Droit des finances publiques | Université Paris 1 - Panthéon Sorbonne | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1900172NP3BH] MONNAIE, BANQUE, FINANCE, ASSURANCE - Monnaie, banque, assurance | Université Paris-Panthéon-Assas | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1900172NUPIA] MONNAIE, BANQUE, FINANCE, ASSURANCE - Finance | Université Paris-Panthéon-Assas | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1900172NWKVJ] MONNAIE, BANQUE, FINANCE, ASSURANCE - Techniques financières et bancaires | Université Paris-Panthéon-Assas | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:2500052G1RM7] MATHEMATIQUES ET APPLICATIONS - Ingéniérie statistique et informatique de la finance et de l'assurance et du risque | Université Paris Cité | Paris : Nombre de candidatures lors de la campagne précédente : 53 candidatures (session 2025 ; master absent de MonMaster 2026 : campagne 2025 (open data), calculé avec la règle de la page, S2) ; Capacité d'accueil : non disponible (master absent de MonMaster 2026 : capacité de la campagne 2025 (open data) en 2025) ; 1 places (session 2025 ; master absent de MonMaster 2026 : campagne 2025 (open data), calculé avec la règle de la page, S2) ; Taux d'accès : 8 % (session 2025 ; master absent de MonMaster 2026 : campagne 2025 (open data), calculé avec la règle de la page, S2)\n- [mm:2500052GSWFJ] MATHEMATIQUES ET APPLICATIONS - Ingéniérie statistique et informatique de la finance et de l'assurance et du risque | Université Paris Cité | Paris : Nombre de candidatures lors de la campagne précédente : 564 candidatures (campagne précédente, relevé du 2026-09-25, S1) ; Capacité d'accueil : 30 places (campagne en cours, relevé du 2026-09-25, S1) ; non disponible (la fiche publique affiche la capacité de la campagne en cours (2026)) ; Taux d'accès : 28 % (campagne précédente, relevé du 2026-09-25, S1)\nSources : S1 Fiches publiques MonMaster (API publique de la fiche), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-mon_master, session 2025",
+       "ids_rendus": [
+        "mm:1004534D78JC",
+        "mm:1004534DB7CH",
+        "mm:1004534DK2R3",
+        "mm:1004534DZM7J",
+        "mm:1604303C8Y64",
+        "mm:1604326C75UE",
+        "mm:1604326C7R5D",
+        "mm:1604326CB31P",
+        "mm:1604326CID5F",
+        "mm:1604326CIHYU",
+        "mm:1604326CLIXM",
+        "mm:1604326CRHBC",
+        "mm:1604326CZFCS",
+        "mm:1604335NAEKD",
+        "mm:1604352FHSG6",
+        "mm:1604352FY3FB",
+        "mm:1604782YX1KD",
+        "mm:1900169JGL1N",
+        "mm:1900172NP3BH",
+        "mm:1900172NUPIA",
+        "mm:1900172NWKVJ",
+        "mm:2500052G1RM7",
+        "mm:2500052GSWFJ"
+       ]
+      },
+      {
+       "nom": "mettre_a_jour_profil",
+       "arguments": {
+        "interets": [
+         "finance"
+        ],
+        "zone_visee": [
+         "Paris"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Profil enregistré : {\"interets\": [\"finance\"], \"zone_visee\": [{\"commune\": \"Paris\", \"code_insee\": \"75056\"}]}",
+       "ids_rendus": []
+      },
+      {
+       "nom": "lire_fiche",
+       "arguments": {
+        "ids": [
+         "mm:1604326C75UE",
+         "mm:1604326CB31P",
+         "mm:1604326CID5F"
+        ],
+        "detail": true
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Définitions données une fois par notion, avec la première fiche qui la porte.\n\n[fiche mm:1604326C75UE] FINANCE - Gestion Financière et Fiscalité  (GFF) | Université Paris 1 - Panthéon Sorbonne | Paris (None)\n- Admis : 19 admis (session 2025, S1). Définition : Nombre de candidats ayant accepté une proposition\n- Existe en alternance : non (session 2025, S1). Définition : Pour une formation Parcoursup : la même formation existe aussi en apprentissage (liste dans le détail). Ne dit pas : Qu'un employeur est garanti\n- Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée). Définition : Chiffre affiché sur la fiche publique MonMaster (API publique de la fiche). Ne dit pas : Un nombre de candidats distincts\n- Capacité d'accueil : non disponible (page publique non relevée). Définition : Chiffre affiché sur la fiche publique MonMaster (API publique de la fiche). Ne dit pas : Un nombre d'admis\n- Coût : non disponible (coût des masters non collecté (l'étape B-1 couvre le post-bac)). Définition : Ce que coûte la formation : droits, CVEC ou frais publiés, avec la source de chaque montant. Ne dit pas : Le logement et le matériel\n- Fiche publique de la session en cours : non disponible (page publique non relevée). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels\n- Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France) : 63,85 % (2024, portée nationale, S3). Définition : InserSup, ligne « National » : part des diplômés de toutes les formations de cette mention en France, sortis des études, en emploi salarié en France 12 mois après le diplôme (promotion 2024). Ne dit pas : Le taux de cette formation-ci, ni celui de son établissement ; ne compte pas les diplômés qui poursuivent leurs études\n- Diplômés qui poursuivent leurs études, chiffre national (toutes les formations de cette mention en France) : 242 diplômés (2024, portée nationale, S3). Définition : InserSup, ligne « National » : diplômés de toutes les formations de cette mention en France qui poursuivent leurs études (promotion 2024). Ne dit pas : Dans quelle formation ; un effectif de cette formation-ci\n- Diplômés sortis des études, chiffre national (toutes les formations de cette mention en France) : 1184 diplômés (2024, portée nationale, S3). Définition : InserSup, ligne « National » : diplômés de toutes les formations de cette mention en France sortis des études, suivis à 12 mois (promotion 2024). Ne dit pas : Un effectif de cette formation-ci\n- Part d'admis venant de BUT : 0 % (session 2025, S1). Définition : Part d'admis venant de BUT\n- Part de femmes parmi les admis : 57,9 % (session 2025, S1). Définition : Part de femmes parmi les admis\n- Part d'admis venant de licence générale : 89,5 % (session 2025, S1). Définition : Part d'admis venant de licence générale\n- Part d'admis venant de licence professionnelle : 0 % (session 2025, S1). Définition : Part d'admis venant de licence professionnelle\n- Part d'admis venant du même établissement : 68,4 % (session 2025, S1). Définition : Part d'admis venant du même établissement\n- Propositions d'admission : 40 propositions (session 2025, S1). Définition : Nombre total de propositions faites\n- Rang du dernier appelé lors de la campagne précédente : non disponible (page publique non relevée). Définition : Chiffre affiché sur la fiche publique MonMaster (API publique de la fiche). Ne dit pas : Un seuil de note\n- Taux d'accès : non disponible (page publique non relevée). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux\n- Taux de candidats classés : non disponible (page publique non relevée). Définition : Chiffre affiché sur la fiche publique MonMaster (API publique de la fiche)\n- Taux de propositions d'admission parmi les classés : non disponible (page publique non relevée). Définition : Chiffre affiché sur la fiche publique MonMaster (API publique de la fiche)\n- Insertion (InserSup, promotion 2024, FINANCE, Université Paris 1 - Panthéon Sorbonne, S3) : taux d'emploi salarié en France à 6 mois 50,93 % ; taux d'emploi salarié en France à 12 mois 65,6 % ; taux d'emploi salarié en France à 18 mois 68,8 % ; 125 diplômés sortis des études, sur lesquels porte le taux d'emploi ; 44 autres diplômés ont poursuivi leurs études et ne comptent pas dans ce taux. Ce chiffre concerne l'ensemble des diplômés du master FINANCE de Université Paris 1 - Panthéon Sorbonne, toutes spécialités confondues\n- Insertion (InserSup, promotion 2022, FINANCE, Université Paris 1 - Panthéon Sorbonne, S4) : salaire net mensuel médian à 12 mois 2930 euros. Ce chiffre concerne l'ensemble des diplômés du master FINANCE de Université Paris 1 - Panthéon Sorbonne, toutes spécialités confondues ; seul le salaire est repris de cette promotion\nSources : S1 MESR (SIES), jeu fr-esr-mon_master, session 2025 ; S2 Fiches publiques MonMaster (API publique de la fiche), relevé OrientAI ; S3 MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), diplômés, promos 2023 et 2024 ; S4 MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), masters diplômés, promo 2022 (salaires)\n\n---\n\n[fiche mm:1604326CB31P] FINANCE - Banque - IAE Paris-Sorbonne | Université Paris 1 - Panthéon Sorbonne | Paris (None) | en apprentissage\n- Admis : 28 admis (session 2025, S1)\n- Existe en alternance : oui (session 2025, S1)\n- Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée)\n- Capacité d'accueil : non disponible (page publique non relevée)\n- Coût : non disponible (coût des masters non collecté (l'étape B-1 couvre le post-bac))\n- Fiche publique de la session en cours : non disponible (page publique non relevée)\n- Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France) : 63,85 % (2024, portée nationale, S3)\n- Diplômés qui poursuivent leurs études, chiffre national (toutes les formations de cette mention en France) : 242 diplômés (2024, portée nationale, S3)\n- Diplômés sortis des études, chiffre national (toutes les formations de cette mention en France) : 1184 diplômés (2024, portée nationale, S3)\n- Part d'admis venant de BUT : 10,7 % (session 2025, S1)\n- Part de femmes parmi les admis : 46,4 % (session 2025, S1)\n- Part d'admis venant de licence générale : 60,7 % (session 2025, S1)\n- Part d'admis venant de licence professionnelle : 7,1 % (session 2025, S1)\n- Part d'admis venant du même établissement : 14,3 % (session 2025, S1)\n- Propositions d'admission : 29 propositions (session 2025, S1)\n- Rang du dernier appelé lors de la campagne précédente : non disponible (page publique non relevée)\n- Taux d'accès : non disponible (page publique non relevée)\n- Taux de candidats classés : non disponible (page publique non relevée)\n- Taux de propositions d'admission parmi les classés : non disponible (page publique non relevée)\n- Insertion (InserSup, promotion 2024, FINANCE, Université Paris 1 - Panthéon Sorbonne, S3) : taux d'emploi salarié en France à 6 mois 50,93 % ; taux d'emploi salarié en France à 12 mois 65,6 % ; taux d'emploi salarié en France à 18 mois 68,8 % ; 125 diplômés sortis des études, sur lesquels porte le taux d'emploi ; 44 autres diplômés ont poursuivi leurs études et ne comptent pas dans ce taux. Ce chiffre concerne l'ensemble des diplômés du master FINANCE de Université Paris 1 - Panthéon Sorbonne, toutes spécialités confondues\n- Insertion (InserSup, promotion 2022, FINANCE, Université Paris 1 - Panthéon Sorbonne, S4) : salaire net mensuel médian à 12 mois 2930 euros. Ce chiffre concerne l'ensemble des diplômés du master FINANCE de Université Paris 1 - Panthéon Sorbonne, toutes spécialités confondues ; seul le salaire est repris de cette promotion\nSources : S1 MESR (SIES), jeu fr-esr-mon_master, session 2025 ; S2 Fiches publiques MonMaster (API publique de la fiche), relevé OrientAI ; S3 MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), diplômés, promos 2023 et 2024 ; S4 MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), masters diplômés, promo 2022 (salaires)\n\n---\n\n[fiche mm:1604326CID5F] FINANCE - Trésorerie | Université Paris 1 - Panthéon Sorbonne | Paris (None) | en apprentissage\n- Admis : 22 admis (session 2025, S1)\n- Existe en alternance : oui (session 2025, S1)\n- Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée)\n- Capacité d'accueil : non disponible (page publique non relevée)\n- Coût : non disponible (coût des masters non collecté (l'étape B-1 couvre le post-bac))\n- Fiche publique de la session en cours : non disponible (page publique non relevée)\n- Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France) : 63,85 % (2024, portée nationale, S3)\n- Diplômés qui poursuivent leurs études, chiffre national (toutes les formations de cette mention en France) : 242 diplômés (2024, portée nationale, S3)\n- Diplômés sortis des études, chiffre national (toutes les formations de cette mention en France) : 1184 diplômés (2024, portée nationale, S3)\n- Part d'admis venant de BUT : 27,3 % (session 2025, S1)\n- Part de femmes parmi les admis : 54,5 % (session 2025, S1)\n- Part d'admis venant de licence générale : 50 % (session 2025, S1)\n- Part d'admis venant de licence professionnelle : 0 % (session 2025, S1)\n- Part d'admis venant du même établissement : 27,3 % (session 2025, S1)\n- Propositions d'admission : 22 propositions (session 2025, S1)\n- Rang du dernier appelé lors de la campagne précédente : non disponible (page publique non relevée)\n- Taux d'accès : non disponible (page publique non relevée)\n- Taux de candidats classés : non disponible (page publique non relevée)\n- Taux de propositions d'admission parmi les classés : non disponible (page publique non relevée)\n- Insertion (InserSup, promotion 2024, FINANCE, Université Paris 1 - Panthéon Sorbonne, S3) : taux d'emploi salarié en France à 6 mois 50,93 % ; taux d'emploi salarié en France à 12 mois 65,6 % ; taux d'emploi salarié en France à 18 mois 68,8 % ; 125 diplômés sortis des études, sur lesquels porte le taux d'emploi ; 44 autres diplômés ont poursuivi leurs études et ne comptent pas dans ce taux. Ce chiffre concerne l'ensemble des diplômés du master FINANCE de Université Paris 1 - Panthéon Sorbonne, toutes spécialités confondues\n- Insertion (InserSup, promotion 2022, FINANCE, Université Paris 1 - Panthéon Sorbonne, S4) : salaire net mensuel médian à 12 mois 2930 euros. Ce chiffre concerne l'ensemble des diplômés du master FINANCE de Université Paris 1 - Panthéon Sorbonne, toutes spécialités confondues ; seul le salaire est repris de cette promotion\nSources : S1 MESR (SIES), jeu fr-esr-mon_master, session 2025 ; S2 Fiches publiques MonMaster (API publique de la fiche), relevé OrientAI ; S3 MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), diplômés, promos 2023 et 2024 ; S4 MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), masters diplômés, promo 2022 (salaires)",
+       "ids_rendus": [
+        "mm:1604326C75UE",
+        "mm:1604326CB31P",
+        "mm:1604326CID5F"
+       ]
+      }
+     ],
+     "verifications": [
+      {
+       "adosses": [
+        "{'valeur': 45.0, 'unite': 'places', 'ligne': \"Part des candidats qui ont reçu une proposition, lors de la campagne précédente : environ 1 sur 5 pour le MAEF (1 071 candidatures, 45 places) ; près de 3 sur 10 pour l'IMMAEF (619 candidatures, 18 places) et pour le master de Paris Cité (564 candidatures, 30 places). Les autres masters parisiens de cette liste ne publient pas ces chiffres.\", 'porteurs': [{'id': 'mm:1604352FHSG6', 'cle': 'capacite_accueil@2026', 'source_id': 'page_publique_monmaster', 'valeur': 45.0}], 'ambigu': False}",
+        "{'valeur': 18.0, 'unite': 'places', 'ligne': \"Part des candidats qui ont reçu une proposition, lors de la campagne précédente : environ 1 sur 5 pour le MAEF (1 071 candidatures, 45 places) ; près de 3 sur 10 pour l'IMMAEF (619 candidatures, 18 places) et pour le master de Paris Cité (564 candidatures, 30 places). Les autres masters parisiens de cette liste ne publient pas ces chiffres.\", 'porteurs': [{'id': 'mm:1604352FY3FB', 'cle': 'capacite_accueil@2026', 'source_id': 'page_publique_monmaster', 'valeur': 18.0}], 'ambigu': False}",
+        "{'valeur': 30.0, 'unite': 'places', 'ligne': \"Part des candidats qui ont reçu une proposition, lors de la campagne précédente : environ 1 sur 5 pour le MAEF (1 071 candidatures, 45 places) ; près de 3 sur 10 pour l'IMMAEF (619 candidatures, 18 places) et pour le master de Paris Cité (564 candidatures, 30 places). Les autres masters parisiens de cette liste ne publient pas ces chiffres.\", 'porteurs': [{'id': 'mm:2500052GSWFJ', 'cle': 'capacite_accueil@2026', 'source_id': 'page_publique_monmaster', 'valeur': 30.0}], 'ambigu': False}",
+        "{'valeur': 20.0, 'unite': 'frac~:tous', 'ligne': \"Part des candidats qui ont reçu une proposition, lors de la campagne précédente : environ 1 sur 5 pour le MAEF (1 071 candidatures, 45 places) ; près de 3 sur 10 pour l'IMMAEF (619 candidatures, 18 places) et pour le master de Paris Cité (564 candidatures, 30 places). Les autres masters parisiens de cette liste ne publient pas ces chiffres.\", 'porteurs': [{'id': 'mm:1604352FHSG6', 'cle': 'taux_acces@2025', 'source_id': 'page_publique_monmaster', 'valeur': 21.0}], 'ambigu': False}",
+        "{'valeur': 30.0, 'unite': 'frac~:tous', 'ligne': \"Part des candidats qui ont reçu une proposition, lors de la campagne précédente : environ 1 sur 5 pour le MAEF (1 071 candidatures, 45 places) ; près de 3 sur 10 pour l'IMMAEF (619 candidatures, 18 places) et pour le master de Paris Cité (564 candidatures, 30 places). Les autres masters parisiens de cette liste ne publient pas ces chiffres.\", 'porteurs': [{'id': 'mm:1604352FY3FB', 'cle': 'taux_acces@2025', 'source_id': 'page_publique_monmaster', 'valeur': 28.0}, {'id': 'mm:2500052GSWFJ', 'cle': 'taux_acces@2025', 'source_id': 'page_publique_monmaster', 'valeur': 28.0}], 'ambigu': True}"
+       ]
+      },
+      {
+       "adosses": [
+        "{'valeur': 45.0, 'unite': 'places', 'ligne': \"Le taux d'accès de ces trois parcours n'est pas publié. Côté maths-finance, part des candidats qui ont reçu une proposition lors de la campagne précédente : environ 1 sur 5 pour le MAEF (1 071 candidatures, 45 places) ; près de 3 sur 10 pour l'IMMAEF (619 candidatures, 18 places) et pour le master de Paris Cité (564 candidatures, 30 places).\", 'porteurs': [{'id': 'mm:1604352FHSG6', 'cle': 'capacite_accueil@2026', 'source_id': 'page_publique_monmaster', 'valeur': 45.0}], 'ambigu': False}",
+        "{'valeur': 18.0, 'unite': 'places', 'ligne': \"Le taux d'accès de ces trois parcours n'est pas publié. Côté maths-finance, part des candidats qui ont reçu une proposition lors de la campagne précédente : environ 1 sur 5 pour le MAEF (1 071 candidatures, 45 places) ; près de 3 sur 10 pour l'IMMAEF (619 candidatures, 18 places) et pour le master de Paris Cité (564 candidatures, 30 places).\", 'porteurs': [{'id': 'mm:1604352FY3FB', 'cle': 'capacite_accueil@2026', 'source_id': 'page_publique_monmaster', 'valeur': 18.0}], 'ambigu': False}",
+        "{'valeur': 30.0, 'unite': 'places', 'ligne': \"Le taux d'accès de ces trois parcours n'est pas publié. Côté maths-finance, part des candidats qui ont reçu une proposition lors de la campagne précédente : environ 1 sur 5 pour le MAEF (1 071 candidatures, 45 places) ; près de 3 sur 10 pour l'IMMAEF (619 candidatures, 18 places) et pour le master de Paris Cité (564 candidatures, 30 places).\", 'porteurs': [{'id': 'mm:2500052GSWFJ', 'cle': 'capacite_accueil@2026', 'source_id': 'page_publique_monmaster', 'valeur': 30.0}], 'ambigu': False}",
+        "{'valeur': 2930.0, 'unite': 'eur', 'ligne': 'Part des diplômés sortis des études en emploi salarié en France (promotion 2024, master Finance de Paris 1 toutes spécialités confondues, 125 diplômés suivis — 44 autres ont poursuivi leurs études) : 1 sur 2 à 6 mois, 2 sur 3 à 12 mois, 7 sur 10 à 18 mois. Salaire net mensuel médian à 12 mois : 2 930 € (diplômés 2022). Pour comparaison, toutes formations de la mention Finance en France : 64 % en emploi salarié 12 mois après le diplôme (promotion 2024).', 'porteurs': [{'id': 'mm:1604326C75UE', 'cle': 'insertion.salaire_median_net_12m_eur', 'source_id': 'insersup_salaires_2022', 'valeur': 2930.0}, {'id': 'mm:1604326CB31P', 'cle': 'insertion.salaire_median_net_12m_eur', 'source_id': 'insersup_salaires_2022', 'valeur': 2930.0}, {'id': 'mm:1604326CID5F', 'cle': 'insertion.salaire_median_net_12m_eur', 'source_id': 'insersup_salaires_2022', 'valeur': 2930.0}], 'ambigu': True}",
+        "{'valeur': 64.0, 'unite': 'pct', 'ligne': 'Part des diplômés sortis des études en emploi salarié en France (promotion 2024, master Finance de Paris 1 toutes spécialités confondues, 125 diplômés suivis — 44 autres ont poursuivi leurs études) : 1 sur 2 à 6 mois, 2 sur 3 à 12 mois, 7 sur 10 à 18 mois. Salaire net mensuel médian à 12 mois : 2 930 € (diplômés 2022). Pour comparaison, toutes formations de la mention Finance en France : 64 % en emploi salarié 12 mois après le diplôme (promotion 2024).', 'porteurs': [{'id': 'mm:1604326C75UE', 'cle': 'insertion_nationale_emploi_salarie_fr', 'source_id': 'insersup', 'valeur': 63.85}, {'id': 'mm:1604326CB31P', 'cle': 'insertion_nationale_emploi_salarie_fr', 'source_id': 'insersup', 'valeur': 63.85}, {'id': 'mm:1604326CID5F', 'cle': 'insertion_nationale_emploi_salarie_fr', 'source_id': 'insersup', 'valeur': 63.85}], 'ambigu': True}",
+        "{'valeur': 90.0, 'unite': 'frac~:2', 'ligne': \"- Gestion financière et fiscalité [[mm:1604326C75UE]] : 40 propositions, 19 admis ; pas d'alternance ; 9 admis sur 10 venaient d'une licence générale, et 7 sur 10 de Paris 1 lui-même.\", 'porteurs': [{'id': 'mm:1604326C75UE', 'cle': 'part_acceptes_licence_generale@2025', 'source_id': 'monmaster_2025', 'valeur': 89.5}], 'ambigu': False}",
+        "{'valeur': 70.0, 'unite': 'frac~:tous', 'ligne': \"- Gestion financière et fiscalité [[mm:1604326C75UE]] : 40 propositions, 19 admis ; pas d'alternance ; 9 admis sur 10 venaient d'une licence générale, et 7 sur 10 de Paris 1 lui-même.\", 'porteurs': [{'id': 'mm:1604326C75UE', 'cle': 'part_acceptes_meme_etablissement@2025', 'source_id': 'monmaster_2025', 'valeur': 68.4}, {'id': 'mm:1604326C75UE', 'cle': 'insertion.taux_emploi_salarie_fr_18m', 'source_id': 'insersup', 'valeur': 68.8}, {'id': 'mm:1604326CB31P', 'cle': 'insertion.taux_emploi_salarie_fr_18m', 'source_id': 'insersup', 'valeur': 68.8}, {'id': 'mm:1604326CID5F', 'cle': 'insertion.taux_emploi_salarie_fr_18m', 'source_id': 'insersup', 'valeur': 68.8}], 'ambigu': True}",
+        "{'valeur': 40.0, 'unite': 'effectif', 'ligne': \"- Gestion financière et fiscalité [[mm:1604326C75UE]] : 40 propositions, 19 admis ; pas d'alternance ; 9 admis sur 10 venaient d'une licence générale, et 7 sur 10 de Paris 1 lui-même.\", 'porteurs': [{'id': 'mm:1604326C75UE', 'cle': 'propositions_total@2025', 'source_id': 'monmaster_2025', 'valeur': 40.0}], 'ambigu': False}",
+        "{'valeur': 19.0, 'unite': 'effectif', 'ligne': \"- Gestion financière et fiscalité [[mm:1604326C75UE]] : 40 propositions, 19 admis ; pas d'alternance ; 9 admis sur 10 venaient d'une licence générale, et 7 sur 10 de Paris 1 lui-même.\", 'porteurs': [{'id': 'mm:1604326C75UE', 'cle': 'acceptes_total@2025', 'source_id': 'monmaster_2025', 'valeur': 19.0}], 'ambigu': False}",
+        "{'valeur': 60.0, 'unite': 'frac~:2', 'ligne': \"- Banque – IAE Paris-Sorbonne [[mm:1604326CB31P]] : 29 propositions, 28 admis ; existe aussi en apprentissage ; 6 admis sur 10 d'une licence générale, 1 sur 10 d'un BUT.\", 'porteurs': [{'id': 'mm:1604326C75UE', 'cle': 'part_acceptes_femmes@2025', 'source_id': 'monmaster_2025', 'valeur': 57.9}, {'id': 'mm:1604326CB31P', 'cle': 'part_acceptes_licence_generale@2025', 'source_id': 'monmaster_2025', 'valeur': 60.7}], 'ambigu': True}",
+        "{'valeur': 10.0, 'unite': 'frac~:tous', 'ligne': \"- Banque – IAE Paris-Sorbonne [[mm:1604326CB31P]] : 29 propositions, 28 admis ; existe aussi en apprentissage ; 6 admis sur 10 d'une licence générale, 1 sur 10 d'un BUT.\", 'porteurs': [{'id': 'mm:2500052G1RM7', 'cle': 'taux_acces@2025', 'source_id': 'monmaster_2025', 'valeur': 8.0}, {'id': 'mm:1604326CB31P', 'cle': 'part_acceptes_but@2025', 'source_id': 'monmaster_2025', 'valeur': 10.7}], 'ambigu': True}",
+        "{'valeur': 29.0, 'unite': 'effectif', 'ligne': \"- Banque – IAE Paris-Sorbonne [[mm:1604326CB31P]] : 29 propositions, 28 admis ; existe aussi en apprentissage ; 6 admis sur 10 d'une licence générale, 1 sur 10 d'un BUT.\", 'porteurs': [{'id': 'mm:1604326CB31P', 'cle': 'propositions_total@2025', 'source_id': 'monmaster_2025', 'valeur': 29.0}], 'ambigu': False}",
+        "{'valeur': 28.0, 'unite': 'effectif', 'ligne': \"- Banque – IAE Paris-Sorbonne [[mm:1604326CB31P]] : 29 propositions, 28 admis ; existe aussi en apprentissage ; 6 admis sur 10 d'une licence générale, 1 sur 10 d'un BUT.\", 'porteurs': [{'id': 'mm:1604326CB31P', 'cle': 'acceptes_total@2025', 'source_id': 'monmaster_2025', 'valeur': 28.0}], 'ambigu': False}",
+        "{'valeur': 50.0, 'unite': 'frac~:2', 'ligne': \"- Trésorerie [[mm:1604326CID5F]] : 22 propositions, 22 admis ; existe aussi en apprentissage ; 1 admis sur 2 d'une licence générale, 1 sur 4 d'un BUT.\", 'porteurs': [{'id': 'mm:1604326CID5F', 'cle': 'part_acceptes_licence_generale@2025', 'source_id': 'monmaster_2025', 'valeur': 50.0}], 'ambigu': False}",
+        "{'valeur': 25.0, 'unite': 'frac~:tous', 'ligne': \"- Trésorerie [[mm:1604326CID5F]] : 22 propositions, 22 admis ; existe aussi en apprentissage ; 1 admis sur 2 d'une licence générale, 1 sur 4 d'un BUT.\", 'porteurs': [{'id': 'mm:1604326CID5F', 'cle': 'part_acceptes_but@2025', 'source_id': 'monmaster_2025', 'valeur': 27.3}, {'id': 'mm:1604326CID5F', 'cle': 'part_acceptes_meme_etablissement@2025', 'source_id': 'monmaster_2025', 'valeur': 27.3}], 'ambigu': False}",
+        "{'valeur': 22.0, 'unite': 'effectif', 'ligne': \"- Trésorerie [[mm:1604326CID5F]] : 22 propositions, 22 admis ; existe aussi en apprentissage ; 1 admis sur 2 d'une licence générale, 1 sur 4 d'un BUT.\", 'porteurs': [{'id': 'mm:1604326CID5F', 'cle': 'acceptes_total@2025', 'source_id': 'monmaster_2025', 'valeur': 22.0}, {'id': 'mm:1604326CID5F', 'cle': 'propositions_total@2025', 'source_id': 'monmaster_2025', 'valeur': 22.0}], 'ambigu': False}",
+        "{'valeur': 22.0, 'unite': 'effectif', 'ligne': \"- Trésorerie [[mm:1604326CID5F]] : 22 propositions, 22 admis ; existe aussi en apprentissage ; 1 admis sur 2 d'une licence générale, 1 sur 4 d'un BUT.\", 'porteurs': [{'id': 'mm:1604326CID5F', 'cle': 'acceptes_total@2025', 'source_id': 'monmaster_2025', 'valeur': 22.0}, {'id': 'mm:1604326CID5F', 'cle': 'propositions_total@2025', 'source_id': 'monmaster_2025', 'valeur': 22.0}], 'ambigu': False}",
+        "{'valeur': 20.0, 'unite': 'frac~:tous', 'ligne': \"Le taux d'accès de ces trois parcours n'est pas publié. Côté maths-finance, part des candidats qui ont reçu une proposition lors de la campagne précédente : environ 1 sur 5 pour le MAEF (1 071 candidatures, 45 places) ; près de 3 sur 10 pour l'IMMAEF (619 candidatures, 18 places) et pour le master de Paris Cité (564 candidatures, 30 places).\", 'porteurs': [{'id': 'mm:1604352FHSG6', 'cle': 'taux_acces@2025', 'source_id': 'page_publique_monmaster', 'valeur': 21.0}], 'ambigu': False}",
+        "{'valeur': 30.0, 'unite': 'frac~:tous', 'ligne': \"Le taux d'accès de ces trois parcours n'est pas publié. Côté maths-finance, part des candidats qui ont reçu une proposition lors de la campagne précédente : environ 1 sur 5 pour le MAEF (1 071 candidatures, 45 places) ; près de 3 sur 10 pour l'IMMAEF (619 candidatures, 18 places) et pour le master de Paris Cité (564 candidatures, 30 places).\", 'porteurs': [{'id': 'mm:1604352FY3FB', 'cle': 'taux_acces@2025', 'source_id': 'page_publique_monmaster', 'valeur': 28.0}, {'id': 'mm:2500052GSWFJ', 'cle': 'taux_acces@2025', 'source_id': 'page_publique_monmaster', 'valeur': 28.0}], 'ambigu': True}",
+        "{'valeur': 50.0, 'unite': 'frac~:tous', 'ligne': 'Part des diplômés sortis des études en emploi salarié en France (promotion 2024, master Finance de Paris 1 toutes spécialités confondues, 125 diplômés suivis — 44 autres ont poursuivi leurs études) : 1 sur 2 à 6 mois, 2 sur 3 à 12 mois, 7 sur 10 à 18 mois. Salaire net mensuel médian à 12 mois : 2 930 € (diplômés 2022). Pour comparaison, toutes formations de la mention Finance en France : 64 % en emploi salarié 12 mois après le diplôme (promotion 2024).', 'porteurs': [{'id': 'mm:1604326C75UE', 'cle': 'insertion.taux_emploi_salarie_fr_6m', 'source_id': 'insersup', 'valeur': 50.93}, {'id': 'mm:1604326CB31P', 'cle': 'insertion.taux_emploi_salarie_fr_6m', 'source_id': 'insersup', 'valeur': 50.93}, {'id': 'mm:1604326CID5F', 'cle': 'part_acceptes_licence_generale@2025', 'source_id': 'monmaster_2025', 'valeur': 50.0}, {'id': 'mm:1604326CID5F', 'cle': 'insertion.taux_emploi_salarie_fr_6m', 'source_id': 'insersup', 'valeur': 50.93}], 'ambigu': True}",
+        "{'valeur': 66.66666666666667, 'unite': 'frac~:tous', 'ligne': 'Part des diplômés sortis des études en emploi salarié en France (promotion 2024, master Finance de Paris 1 toutes spécialités confondues, 125 diplômés suivis — 44 autres ont poursuivi leurs études) : 1 sur 2 à 6 mois, 2 sur 3 à 12 mois, 7 sur 10 à 18 mois. Salaire net mensuel médian à 12 mois : 2 930 € (diplômés 2022). Pour comparaison, toutes formations de la mention Finance en France : 64 % en emploi salarié 12 mois après le diplôme (promotion 2024).', 'porteurs': [{'id': 'mm:1604326C75UE', 'cle': 'part_acceptes_meme_etablissement@2025', 'source_id': 'monmaster_2025', 'valeur': 68.4}, {'id': 'mm:1604326C75UE', 'cle': 'insertion.taux_emploi_salarie_fr_12m', 'source_id': 'insersup', 'valeur': 65.6}, {'id': 'mm:1604326C75UE', 'cle': 'insertion.taux_emploi_salarie_fr_18m', 'source_id': 'insersup', 'valeur': 68.8}, {'id': 'mm:1604326CB31P', 'cle': 'insertion.taux_emploi_salarie_fr_12m', 'source_id': 'insersup', 'valeur': 65.6}, {'id': 'mm:1604326CB31P', 'cle': 'insertion.taux_emploi_salarie_fr_18m', 'source_id': 'insersup', 'valeur': 68.8}, {'id': 'mm:1604326CID5F', 'cle': 'insertion.taux_emploi_salarie_fr_12m', 'source_id': 'insersup', 'valeur': 65.6}, {'id': 'mm:1604326CID5F', 'cle': 'insertion.taux_emploi_salarie_fr_18m', 'source_id': 'insersup', 'valeur': 68.8}], 'ambigu': True}",
+        "{'valeur': 70.0, 'unite': 'frac~:tous', 'ligne': 'Part des diplômés sortis des études en emploi salarié en France (promotion 2024, master Finance de Paris 1 toutes spécialités confondues, 125 diplômés suivis — 44 autres ont poursuivi leurs études) : 1 sur 2 à 6 mois, 2 sur 3 à 12 mois, 7 sur 10 à 18 mois. Salaire net mensuel médian à 12 mois : 2 930 € (diplômés 2022). Pour comparaison, toutes formations de la mention Finance en France : 64 % en emploi salarié 12 mois après le diplôme (promotion 2024).', 'porteurs': [{'id': 'mm:1604326C75UE', 'cle': 'part_acceptes_meme_etablissement@2025', 'source_id': 'monmaster_2025', 'valeur': 68.4}, {'id': 'mm:1604326C75UE', 'cle': 'insertion.taux_emploi_salarie_fr_18m', 'source_id': 'insersup', 'valeur': 68.8}, {'id': 'mm:1604326CB31P', 'cle': 'insertion.taux_emploi_salarie_fr_18m', 'source_id': 'insersup', 'valeur': 68.8}, {'id': 'mm:1604326CID5F', 'cle': 'insertion.taux_emploi_salarie_fr_18m', 'source_id': 'insersup', 'valeur': 68.8}], 'ambigu': True}",
+        "{'valeur': 125.0, 'unite': 'effectif', 'ligne': 'Part des diplômés sortis des études en emploi salarié en France (promotion 2024, master Finance de Paris 1 toutes spécialités confondues, 125 diplômés suivis — 44 autres ont poursuivi leurs études) : 1 sur 2 à 6 mois, 2 sur 3 à 12 mois, 7 sur 10 à 18 mois. Salaire net mensuel médian à 12 mois : 2 930 € (diplômés 2022). Pour comparaison, toutes formations de la mention Finance en France : 64 % en emploi salarié 12 mois après le diplôme (promotion 2024).', 'porteurs': [{'id': 'mm:1604326C75UE', 'cle': 'insertion.effectif_sortants', 'source_id': 'insersup', 'valeur': 125.0}, {'id': 'mm:1604326CB31P', 'cle': 'insertion.effectif_sortants', 'source_id': 'insersup', 'valeur': 125.0}, {'id': 'mm:1604326CID5F', 'cle': 'insertion.effectif_sortants', 'source_id': 'insersup', 'valeur': 125.0}], 'ambigu': True}"
+       ],
+       "mal_nommes": [
+        "{'valeur': 64.0, 'unite': 'pct', 'ligne': 'Part des diplômés sortis des études en emploi salarié en France (promotion 2024, master Finance de Paris 1 toutes spécialités confondues, 125 diplômés suivis — 44 autres ont poursuivi leurs études) : 1 sur 2 à 6 mois, 2 sur 3 à 12 mois, 7 sur 10 à 18 mois. Salaire net mensuel médian à 12 mois : 2 930 € (diplômés 2022). Pour comparaison, toutes formations de la mention Finance en France : 64 % en emploi salarié 12 mois après le diplôme (promotion 2024).', 'faute': 'chiffre national, dis-le national', 'libelle': 'Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France)', 'portee': 'nationale', 'id': 'mm:1604326C75UE'}"
+       ]
+      }
+     ],
+     "brouillons": [
+      "Oui : la licence Économie fait partie des licences que le ministère juge compatibles avec le master Finance (liste officielle 2026). Ce n'est pas un relevé de ce que font les diplômés : ça te donne le droit de candidater, sans garantie d'admission — ces masters sélectionnent sur dossier.\n\n**Ce que t'ouvre la licence Économie**\n- 69 mentions de master compatibles. Côté finance : Finance (62 masters en France), Monnaie, banque, finance, assurance (90), Mathématiques et applications (95), et aussi Droit des affaires, Comptabilité-contrôle-audit, Gestion de patrimoine ou Actuariat.\n\n**Les masters « finance » à Paris**\nJ'en ai trouvé 23 dans le 75 avec « finance » dans l'intitulé ; voici ceux qui correspondent à ta licence :\n- Mention Finance à Paris 1 – Panthéon-Sorbonne, 8 parcours : Gestion financière et fiscalité [[mm:1604326C75UE]], Banque (IAE Paris-Sorbonne) [[mm:1604326CB31P]], Trésorerie [[mm:1604326CID5F]], Ingénierie financière [[mm:1604326CIHYU]], Finance de marché et gestion des risques [[mm:1604326CLIXM]], Management financier [[mm:1604326CRHBC]], Finance et asset management [[mm:1604326CZFCS]], et un double master avec le droit bancaire et financier [[mm:1604326C7R5D]].\n- Mention Monnaie, banque, finance, assurance : à Paris 1 [[mm:1604335NAEKD]] et à Paris-Panthéon-Assas (parcours Finance [[mm:1900172NUPIA]], Monnaie banque assurance [[mm:1900172NP3BH]], Techniques financières et bancaires [[mm:1900172NWKVJ]]), plus Management de l'assurance au CNAM [[mm:1604782YX1KD]].\n- Maths appliquées à la finance : MAEF [[mm:1604352FHSG6]] et IMMAEF [[mm:1604352FY3FB]] à Paris 1, Ingénierie statistique et informatique de la finance, de l'assurance et du risque à Université Paris Cité [[mm:2500052GSWFJ]].\n- Droit des affaires – banque, finance et fintechs à Université Paris Cité [[mm:1004534DK2R3]] (mention compatible elle aussi).\n- À l'inverse, le master Finances publiques de Paris 1 [[mm:1900169JGL1N]] ne figure pas dans la liste des mentions compatibles avec la licence Économie.\n\n**Les chiffres**\nPart des candidats qui ont reçu une proposition, lors de la campagne précédente : environ 1 sur 5 pour le MAEF (1 071 candidatures, 45 places) ; près de 3 sur 10 pour l'IMMAEF (619 candidatures, 18 places) et pour le master de Paris Cité (564 candidatures, 30 places). Les autres masters parisiens de cette liste ne publient pas ces chiffres.\n\nJe ne trouve pas d'autres établissements parisiens dans mes sources — Dauphine, par exemple, n'y apparaît pas : vérifie sa page sur MonMaster.\n\nTu veux que je regarde le détail de l'un de ces masters (alternance, frais) ?",
+      "Oui : la licence Économie fait partie des licences que le ministère juge compatibles avec le master Finance (liste officielle 2026). Ce n'est pas un relevé de ce que font les diplômés : ça te donne le droit de candidater, sans garantie d'admission — ces masters sélectionnent sur dossier.\n\n**Ce que t'ouvre la licence Économie**\n- 69 mentions de master compatibles. Côté finance : Finance (62 masters en France), Monnaie, banque, finance, assurance (90), Mathématiques et applications (95), et aussi Droit des affaires, Comptabilité-contrôle-audit, Gestion de patrimoine ou Actuariat.\n\n**Les masters « finance » à Paris**\nJ'en ai trouvé 23 dans le 75 avec « finance » dans l'intitulé ; voici ceux qui correspondent à ta licence :\n- Mention Finance à Paris 1 – Panthéon-Sorbonne, 8 parcours : Gestion financière et fiscalité [[mm:1604326C75UE]], Banque (IAE Paris-Sorbonne) [[mm:1604326CB31P]], Trésorerie [[mm:1604326CID5F]], Ingénierie financière [[mm:1604326CIHYU]], Finance de marché et gestion des risques [[mm:1604326CLIXM]], Management financier [[mm:1604326CRHBC]], Finance et asset management [[mm:1604326CZFCS]], et un double master avec le droit bancaire et financier [[mm:1604326C7R5D]].\n- Mention Monnaie, banque, finance, assurance : à Paris 1 [[mm:1604335NAEKD]] et à Paris-Panthéon-Assas (parcours Finance [[mm:1900172NUPIA]], Monnaie banque assurance [[mm:1900172NP3BH]], Techniques financières et bancaires [[mm:1900172NWKVJ]]), plus Management de l'assurance au CNAM [[mm:1604782YX1KD]].\n- Maths appliquées à la finance : MAEF [[mm:1604352FHSG6]] et IMMAEF [[mm:1604352FY3FB]] à Paris 1, Ingénierie statistique et informatique de la finance, de l'assurance et du risque à Université Paris Cité [[mm:2500052GSWFJ]].\n- Droit des affaires – banque, finance et fintechs à Université Paris Cité [[mm:1004534DK2R3]] (mention compatible elle aussi).\n- À l'inverse, le master Finances publiques de Paris 1 [[mm:1900169JGL1N]] ne figure pas dans la liste des mentions compatibles avec la licence Économie.\n\n**Trois parcours de Paris 1 en détail** (session 2025)\nPropositions d'admission faites, puis admis (candidats ayant accepté une proposition) :\n- Gestion financière et fiscalité [[mm:1604326C75UE]] : 40 propositions, 19 admis ; pas d'alternance ; 9 admis sur 10 venaient d'une licence générale, et 7 sur 10 de Paris 1 lui-même.\n- Banque – IAE Paris-Sorbonne [[mm:1604326CB31P]] : 29 propositions, 28 admis ; existe aussi en apprentissage ; 6 admis sur 10 d'une licence générale, 1 sur 10 d'un BUT.\n- Trésorerie [[mm:1604326CID5F]] : 22 propositions, 22 admis ; existe aussi en apprentissage ; 1 admis sur 2 d'une licence générale, 1 sur 4 d'un BUT.\n\nLe taux d'accès de ces trois parcours n'est pas publié. Côté maths-finance, part des candidats qui ont reçu une proposition lors de la campagne précédente : environ 1 sur 5 pour le MAEF (1 071 candidatures, 45 places) ; près de 3 sur 10 pour l'IMMAEF (619 candidatures, 18 places) et pour le master de Paris Cité (564 candidatures, 30 places).\n\n**L'insertion après le master Finance de Paris 1**\nPart des diplômés sortis des études en emploi salarié en France (promotion 2024, master Finance de Paris 1 toutes spécialités confondues, 125 diplômés suivis — 44 autres ont poursuivi leurs études) : 1 sur 2 à 6 mois, 2 sur 3 à 12 mois, 7 sur 10 à 18 mois. Salaire net mensuel médian à 12 mois : 2 930 € (diplômés 2022). Pour comparaison, toutes formations de la mention Finance en France : 64 % en emploi salarié 12 mois après le diplôme (promotion 2024).\n\nJe n'ai pas le coût de ces masters dans mes sources : regarde les droits d'inscription sur la fiche MonMaster de chaque parcours.\n\nTu veux que je lise le détail des masters d'Assas ou de Paris Cité ?"
+     ],
+     "phrases_retirees": [
+      "Pour comparaison, toutes formations de la mention Finance en France : 64 % en emploi salarié 12 mois après le diplôme (promotion 2024)."
+     ],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": false,
+     "c4_seul": false,
+     "metiers_nommes": [],
+     "suites_nommees": [
+      "Finance",
+      "Finance",
+      "Finances publiques",
+      "Finance",
+      "Finance"
+     ],
+     "plafond_atteint": false,
+     "latence_s_pipeline": {
+      "filtre": 0.54,
+      "cerveau_et_verification": 61.82,
+      "total": 62.63
+     },
+     "appels_modele": [
+      {
+       "secondes": 7.55,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 7927
+      },
+      {
+       "secondes": 38.16,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 2598,
+       "raisonnement": 31206
+      },
+      {
+       "secondes": 14.96,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 3718,
+       "raisonnement": 14463
+      }
+     ],
+     "etapes": [
+      "je cherche les suites officielles de la licence Économie",
+      "je cherche les masters Finance dans le département 75",
+      "je note ce que tu m'as dit"
+     ],
+     "date_du_jour": "2026-10-13",
+     "reponse_brute": "Oui : la licence Économie fait partie des licences que le ministère juge compatibles avec le master Finance (liste officielle 2026). Ce n'est pas un relevé de ce que font les diplômés : ça te donne le droit de candidater, sans garantie d'admission — ces masters sélectionnent sur dossier.\n\n**Ce que t'ouvre la licence Économie**\n- 69 mentions de master compatibles. Côté finance : Finance (62 masters en France), Monnaie, banque, finance, assurance (90), Mathématiques et applications (95), et aussi Droit des affaires, Comptabilité-contrôle-audit, Gestion de patrimoine ou Actuariat.\n\n**Les masters « finance » à Paris**\nJ'en ai trouvé 23 dans le 75 avec « finance » dans l'intitulé ; voici ceux qui correspondent à ta licence :\n- Mention Finance à Paris 1 – Panthéon-Sorbonne, 8 parcours : Gestion financière et fiscalité [[mm:1604326C75UE]], Banque (IAE Paris-Sorbonne) [[mm:1604326CB31P]], Trésorerie [[mm:1604326CID5F]], Ingénierie financière [[mm:1604326CIHYU]], Finance de marché et gestion des risques [[mm:1604326CLIXM]], Management financier [[mm:1604326CRHBC]], Finance et asset management [[mm:1604326CZFCS]], et un double master avec le droit bancaire et financier [[mm:1604326C7R5D]].\n- Mention Monnaie, banque, finance, assurance : à Paris 1 [[mm:1604335NAEKD]] et à Paris-Panthéon-Assas (parcours Finance [[mm:1900172NUPIA]], Monnaie banque assurance [[mm:1900172NP3BH]], Techniques financières et bancaires [[mm:1900172NWKVJ]]), plus Management de l'assurance au CNAM [[mm:1604782YX1KD]].\n- Maths appliquées à la finance : MAEF [[mm:1604352FHSG6]] et IMMAEF [[mm:1604352FY3FB]] à Paris 1, Ingénierie statistique et informatique de la finance, de l'assurance et du risque à Université Paris Cité [[mm:2500052GSWFJ]].\n- Droit des affaires – banque, finance et fintechs à Université Paris Cité [[mm:1004534DK2R3]] (mention compatible elle aussi).\n- À l'inverse, le master Finances publiques de Paris 1 [[mm:1900169JGL1N]] ne figure pas dans la liste des mentions compatibles avec la licence Économie.\n\n**Trois parcours de Paris 1 en détail** (session 2025)\nPropositions d'admission faites, puis admis (candidats ayant accepté une proposition) :\n- Gestion financière et fiscalité [[mm:1604326C75UE]] : 40 propositions, 19 admis ; pas d'alternance ; 9 admis sur 10 venaient d'une licence générale, et 7 sur 10 de Paris 1 lui-même.\n- Banque – IAE Paris-Sorbonne [[mm:1604326CB31P]] : 29 propositions, 28 admis ; existe aussi en apprentissage ; 6 admis sur 10 d'une licence générale, 1 sur 10 d'un BUT.\n- Trésorerie [[mm:1604326CID5F]] : 22 propositions, 22 admis ; existe aussi en apprentissage ; 1 admis sur 2 d'une licence générale, 1 sur 4 d'un BUT.\n\nLe taux d'accès de ces trois parcours n'est pas publié. Côté maths-finance, part des candidats qui ont reçu une proposition lors de la campagne précédente : environ 1 sur 5 pour le MAEF (1 071 candidatures, 45 places) ; près de 3 sur 10 pour l'IMMAEF (619 candidatures, 18 places) et pour le master de Paris Cité (564 candidatures, 30 places).\n\n**L'insertion après le master Finance de Paris 1**\nPart des diplômés sortis des études en emploi salarié en France (promotion 2024, master Finance de Paris 1 toutes spécialités confondues, 125 diplômés suivis — 44 autres ont poursuivi leurs études) : 1 sur 2 à 6 mois, 2 sur 3 à 12 mois, 7 sur 10 à 18 mois. Salaire net mensuel médian à 12 mois : 2 930 € (diplômés 2022).\n\nJe n'ai pas le coût de ces masters dans mes sources : regarde les droits d'inscription sur la fiche MonMaster de chaque parcours.\n\nTu veux que je lise le détail des masters d'Assas ou de Paris Cité ?",
+     "reponse_rendue": "Oui : la licence Économie fait partie des licences que le ministère juge compatibles avec le master Finance (liste officielle 2026). Ce n'est pas un relevé de ce que font les diplômés : ça te donne le droit de candidater, sans garantie d'admission — ces masters sélectionnent sur dossier.\n\n**Ce que t'ouvre la licence Économie**\n- 69 mentions de master compatibles. Côté finance : Finance (62 masters en France), Monnaie, banque, finance, assurance (90), Mathématiques et applications (95), et aussi Droit des affaires, Comptabilité-contrôle-audit, Gestion de patrimoine ou Actuariat.\n\n**Les masters « finance » à Paris**\nJ'en ai trouvé 23 dans le 75 avec « finance » dans l'intitulé ; voici ceux qui correspondent à ta licence :\n- Mention Finance à Paris 1 – Panthéon-Sorbonne, 8 parcours : Gestion financière et fiscalité, Banque (IAE Paris-Sorbonne), Trésorerie, Ingénierie financière, Finance de marché et gestion des risques, Management financier, Finance et asset management, et un double master avec le droit bancaire et financier.\n- Mention Monnaie, banque, finance, assurance : à Paris 1 et à Paris-Panthéon-Assas (parcours Finance, Monnaie banque assurance, Techniques financières et bancaires), plus Management de l'assurance au CNAM.\n- Maths appliquées à la finance : MAEF et IMMAEF à Paris 1, Ingénierie statistique et informatique de la finance, de l'assurance et du risque à Université Paris Cité.\n- Droit des affaires – banque, finance et fintechs à Université Paris Cité (mention compatible elle aussi).\n- À l'inverse, le master Finances publiques de Paris 1 ne figure pas dans la liste des mentions compatibles avec la licence Économie.\n\n**Trois parcours de Paris 1 en détail** (session 2025)\nPropositions d'admission faites, puis admis (candidats ayant accepté une proposition) :\n- Gestion financière et fiscalité : 40 propositions, 19 admis ; pas d'alternance ; 9 admis sur 10 venaient d'une licence générale, et 7 sur 10 de Paris 1 lui-même.\n- Banque – IAE Paris-Sorbonne : 29 propositions, 28 admis ; existe aussi en apprentissage ; 6 admis sur 10 d'une licence générale, 1 sur 10 d'un BUT.\n- Trésorerie : 22 propositions, 22 admis ; existe aussi en apprentissage ; 1 admis sur 2 d'une licence générale, 1 sur 4 d'un BUT.\n\nLe taux d'accès de ces trois parcours n'est pas publié. Côté maths-finance, part des candidats qui ont reçu une proposition lors de la campagne précédente : environ 1 sur 5 pour le MAEF (1 071 candidatures, 45 places) ; près de 3 sur 10 pour l'IMMAEF (619 candidatures, 18 places) et pour le master de Paris Cité (564 candidatures, 30 places).\n\n**L'insertion après le master Finance de Paris 1**\nPart des diplômés sortis des études en emploi salarié en France (promotion 2024, master Finance de Paris 1 toutes spécialités confondues, 125 diplômés suivis — 44 autres ont poursuivi leurs études) : 1 sur 2 à 6 mois, 2 sur 3 à 12 mois, 7 sur 10 à 18 mois. Salaire net mensuel médian à 12 mois : 2 930 € (diplômés 2022).\n\nJe n'ai pas le coût de ces masters dans mes sources : regarde les droits d'inscription sur la fiche MonMaster de chaque parcours.\n\nTu veux que je lise le détail des masters d'Assas ou de Paris Cité ?",
+     "sources_front": [
+      {
+       "source": "page_publique_monmaster",
+       "id": "mm:1604352FHSG6",
+       "nom": "mm:1604352FHSG6",
+       "sources_ids": [
+        "page_publique_monmaster"
+       ]
+      },
+      {
+       "source": "page_publique_monmaster",
+       "id": "mm:1604352FY3FB",
+       "nom": "mm:1604352FY3FB",
+       "sources_ids": [
+        "page_publique_monmaster"
+       ]
+      },
+      {
+       "source": "page_publique_monmaster",
+       "id": "mm:2500052GSWFJ",
+       "nom": "mm:2500052GSWFJ",
+       "sources_ids": [
+        "page_publique_monmaster"
+       ]
+      },
+      {
+       "source": "insersup_salaires_2022",
+       "id": "mm:1604326C75UE",
+       "nom": "mm:1604326C75UE",
+       "sources_ids": [
+        "insersup_salaires_2022",
+        "monmaster_2025",
+        "insersup"
+       ]
+      },
+      {
+       "source": "insersup_salaires_2022",
+       "id": "mm:1604326CB31P",
+       "nom": "mm:1604326CB31P",
+       "sources_ids": [
+        "insersup_salaires_2022",
+        "insersup",
+        "monmaster_2025"
+       ]
+      },
+      {
+       "source": "insersup_salaires_2022",
+       "id": "mm:1604326CID5F",
+       "nom": "mm:1604326CID5F",
+       "sources_ids": [
+        "insersup_salaires_2022",
+        "insersup",
+        "monmaster_2025"
+       ]
+      },
+      {
+       "source": "monmaster_2025",
+       "id": "mm:2500052G1RM7",
+       "nom": "mm:2500052G1RM7",
+       "sources_ids": [
+        "monmaster_2025"
+       ]
+      }
+     ],
+     "sources_metiers": [],
+     "f06_declenche": [],
+     "citations": [],
+     "verification_finale": {},
+     "source_onisep_ajoutee": null
+    }
+   ]
+  }
+ ],
+ "plafond_facture_usd": 0.45,
+ "plafond_passe_usd": null,
+ "deja_facture_usd": 0.0,
+ "cout_total_usd": 0.127134,
+ "cout_total_facture_usd": 0.090201,
+ "arret": null,
+ "fin": "2026-10-30T17:08:55Z"
+}

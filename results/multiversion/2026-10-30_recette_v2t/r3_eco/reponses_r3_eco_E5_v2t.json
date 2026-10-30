@@ -1,0 +1,407 @@
+{
+ "version": "v2t",
+ "plan": "recette_eco",
+ "passe": 1,
+ "empreinte": {
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v10",
+  "prompt_fichier_sha": "8c50fd5d2442",
+  "src_v2_sha": "f9853139b994",
+  "base_sha_fichier": "2e86c1b31161",
+  "corpus_sha": "feb4fb4806ed",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "47892be34907"
+ },
+ "debut": "2026-10-30T17:03:37Z",
+ "conversations": [
+  {
+   "id": "E5",
+   "conversation_id": "metiers-v06-v2t-p1-e5-ea9b39f0b3b4",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Le DCG, ça mène à quels métiers ? Et qu'est-ce qu'on fait après ?",
+     "reponse": "Le DCG (bac + 3) donne accès, selon l'Onisep, à trois métiers : comptable, collaborateur de cabinet d'expertise comptable et responsable de la rémunération. Après, deux grandes suites : le cursus d'expert-comptable et les masters Comptabilité-Contrôle-Audit.\n\n**Les métiers**\nLe DCG est une formation minimale pour exercer, selon l'Onisep :\n- comptable (niveau d'accès au métier : bac + 2)\n- collaborateur/rice de cabinet d'expertise comptable (bac + 2)\n- responsable de la rémunération, payroll manager (bac + 3)\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\nUne formation minimale est nécessaire, pas forcément suffisante : le diplôme ouvre ces portes, sans garantir le poste.\n\n**Après le DCG**\n- Expert-comptable : je n'ai pas de fiche vérifiée sur ce métier ni sur le cursus qui y mène. Regarde la fiche Onisep du métier et le site de l'Ordre des experts-comptables, qui le détaillent.\n- Master Comptabilité-Contrôle-Audit (CCA) : j'en trouve 76 dans mes sources. Candidats ayant accepté une proposition en 2025 :\n  - 15 à l'Université Paris Cité, qui n'existe pas en alternance ;\n  - 18 à l'Université Paris Nanterre, en apprentissage ;\n  - 30 à l'Institut catholique de Lille, en apprentissage.\n\n**L'insertion après ces masters**\nPart des diplômés en emploi salarié en France 12 mois après le diplôme, promotion 2024, diplômés sortis des études :\n- toutes les formations CCA de France : plus de 8 sur 10 ;\n- Université Paris Cité : plus de 8 sur 10 (28 diplômés) ;\n- Université Paris Nanterre : 3 sur 4 (21 diplômés) ;\n- Institut catholique de Lille : 8 sur 10 (39 diplômés).\n\nSalaire net mensuel médian 12 mois après, diplômés 2022 : 2700 € à l'Université Paris Cité, 2220 € à l'Institut catholique de Lille.\n\nTu veux que je cherche où le DCG se prépare près de chez toi ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+     "erreur": null,
+     "cout_usd": 0.15476,
+     "cout_facture_usd": 0.097102,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2015,
+       "sortie": 31,
+       "non_mesures": 0
+      },
+      "zai-glm-5-3": {
+       "appels": 5,
+       "entree": 51625,
+       "sortie": 18673,
+       "non_mesures": 0
+      },
+      "mistral-embed-2312": {
+       "appels": 1,
+       "entree": 27,
+       "sortie": 0,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 0,
+      "zai-glm-5-3": 45760,
+      "mistral-embed-2312": 0
+     },
+     "latence_s": 66.79,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2015,
+       "sortie": 31,
+       "cache": 0,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 8666,
+       "sortie": 427,
+       "cache": 8576,
+       "drain_s": null
+      },
+      {
+       "modele": "mistral-embed-2312",
+       "type": "embed",
+       "entree": 27,
+       "sortie": 0,
+       "cache": null,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 9172,
+       "sortie": 727,
+       "cache": 8576,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 9297,
+       "sortie": 1588,
+       "cache": 9088,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 10412,
+       "sortie": 2021,
+       "cache": 9216,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 14078,
+       "sortie": 13910,
+       "cache": 10304,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "metiers",
+       "arguments": {
+        "mention": "DCG"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Métiers de diplôme de comptabilité et de gestion : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nDiplôme de comptabilité et de gestion (autre diplôme d'État ; Diplôme national ou diplôme d'État ; niveau de sortie : bac + 3 ; durée : 3 ans (149 formations), 2 ans (12 formations), 1 an (3 formations) ; Onisep, Idéo-Actions) :\nFormation minimale (Onisep) pour ces métiers :\n- [[m-07416ee0]] collaborateur/rice de cabinet d'expertise comptable (niveau d'accès au métier : bac + 2 ; sa fiche en cite 12)\n- [[m-21250a3b]] comptable (niveau d'accès au métier : bac + 2 ; sa fiche en cite 15)\n- [[m-26ab729d]] responsable de la rémunération (payroll manager) (niveau d'accès au métier : bac + 3 ; sa fiche en cite 13)\nSalaire : je n'ai pas de chiffre officiel de salaire pour ces métiers.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "chercher_connaissance",
+       "arguments": {
+        "question": "Que faire après le DCG ? DSCG, expert-comptable, poursuite d'études",
+        "theme": "T5"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Aucune section du corpus de procédures ne répond à « Que faire après le DCG ? DSCG, expert-comptable, poursuite d'études » (tous thèmes confondus). Thèmes couverts : T0 Claire et Clairière : fonctionnement, données, sources; T1 calendrier et règles de Parcoursup; T2 MonMaster et droit à la poursuite d'études; T3 admission et examen des candidatures; T4 accès aux études de santé et formations paramédicales; T5 diplômes, cursus et concours; T6 réorientation, passerelles, dispenses; T7 bourses et aides; T8 césure; T9 handicap, apprentissage, mobilité internationale.\nN'affirme rien sur ce point : dis que tu n'as pas cette information vérifiée et renvoie vers la source officielle.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "metiers",
+       "arguments": {
+        "metier": "expert-comptable"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "« expert-comptable » : ce métier n'est relié à aucune formation dans les sources de Clairière (information interne). Pour l'élève : dis ce que la fiche métier dit de l'accès s'il y en a une, et oriente vers la fiche Onisep du métier ou un conseiller ; ne parle pas de base. Métiers proches que je connais : ['chef/fe comptable', 'comptable', 'expert/e immobilier/ère'].",
+       "ids_rendus": []
+      },
+      {
+       "nom": "chercher_masters",
+       "arguments": {
+        "limite": 10,
+        "mention_contient": "comptabilité"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Filtres appliqués : {\"session\": \"2025\", \"mention_contient\": \"comptabilité\"}\n76 formation(s) trouvée(s), liste tronquée aux 10 premières\n- [mm:1004748MAL3Y] COMPTABILITE-CONTROLE-AUDIT | Université Paris Cité | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1004748MXSLZ] COMPTABILITE-CONTROLE-AUDIT | Université Paris Cité | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1401245T7ZU5] COMPTABILITE-CONTROLE-AUDIT | Université Paris Nanterre | Nanterre : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1401245TIP15] COMPTABILITE-CONTROLE-AUDIT | Université Paris Nanterre | Nanterre : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1406212C4M65] COMPTABILITE-CONTROLE-AUDIT - Comptabilité, Contrôle, Audit | Université Sorbonne Paris Nord | Argenteuil : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1406212CYXSC] COMPTABILITE-CONTROLE-AUDIT - Comptabilité, Contrôle, Audit ( Apprentissage) | Université Sorbonne Paris Nord | Argenteuil : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1501731SSEBD] COMPTABILITE-CONTROLE-AUDIT | Université Évry Paris-Saclay | Évry-Courcouronnes : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1501955KH3KI] COMPTABILITE-CONTROLE-AUDIT - Comptabilité contrôle audit - En Alternance (apprentissage et contrat pro) | Université de Lille | Lille : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1501955KMF45] COMPTABILITE-CONTROLE-AUDIT - Comptabilité Contrôle Audit | Institut catholique de Lille | Lille : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1501955KMWZI] COMPTABILITE-CONTROLE-AUDIT - Comptabilité contrôle audit | Université de Lille | Lille : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\nSources : S1 Fiches publiques MonMaster (API publique de la fiche), relevé OrientAI\nFormations lues sur le site d'une université qui passent les mêmes filtres : 1 (source : le site de l'université ; ni Parcoursup ni MonMaster ne les portent ; à lire avec lire_fiche).\n- [univ:d372d6d12c5] Comptabilité – Contrôle - Audit (CCA) - 2ème année de master | Université Paris Dauphine - PSL | Paris (selon l'université)",
+       "ids_rendus": [
+        "mm:1004748MAL3Y",
+        "mm:1004748MXSLZ",
+        "mm:1401245T7ZU5",
+        "mm:1401245TIP15",
+        "mm:1406212C4M65",
+        "mm:1406212CYXSC",
+        "mm:1501731SSEBD",
+        "mm:1501955KH3KI",
+        "mm:1501955KMF45",
+        "mm:1501955KMWZI",
+        "univ:d372d6d12c5"
+       ]
+      },
+      {
+       "nom": "lire_fiche",
+       "arguments": {
+        "ids": [
+         "mm:1004748MAL3Y",
+         "mm:1401245T7ZU5",
+         "mm:1501955KMF45"
+        ],
+        "detail": true
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Définitions données une fois par notion, avec la première fiche qui la porte.\n\n[fiche mm:1004748MAL3Y] COMPTABILITE-CONTROLE-AUDIT | Université Paris Cité | Paris (None)\n- Admis : 15 admis (session 2025, S1). Définition : Nombre de candidats ayant accepté une proposition\n- Existe en alternance : non (session 2025, S1). Définition : Pour une formation Parcoursup : la même formation existe aussi en apprentissage (liste dans le détail). Ne dit pas : Qu'un employeur est garanti\n- Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée). Définition : Chiffre affiché sur la fiche publique MonMaster (API publique de la fiche). Ne dit pas : Un nombre de candidats distincts\n- Capacité d'accueil : non disponible (page publique non relevée). Définition : Chiffre affiché sur la fiche publique MonMaster (API publique de la fiche). Ne dit pas : Un nombre d'admis\n- Coût : non disponible (coût des masters non collecté (l'étape B-1 couvre le post-bac)). Définition : Ce que coûte la formation : droits, CVEC ou frais publiés, avec la source de chaque montant. Ne dit pas : Le logement et le matériel\n- Fiche publique de la session en cours : non disponible (page publique non relevée). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels\n- Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France) : 83,67 % (2024, portée nationale, S3). Définition : InserSup, ligne « National » : part des diplômés de toutes les formations de cette mention en France, sortis des études, en emploi salarié en France 12 mois après le diplôme (promotion 2024). Ne dit pas : Le taux de cette formation-ci, ni celui de son établissement ; ne compte pas les diplômés qui poursuivent leurs études\n- Diplômés qui poursuivent leurs études, chiffre national (toutes les formations de cette mention en France) : 110 diplômés (2024, portée nationale, S3). Définition : InserSup, ligne « National » : diplômés de toutes les formations de cette mention en France qui poursuivent leurs études (promotion 2024). Ne dit pas : Dans quelle formation ; un effectif de cette formation-ci\n- Diplômés sortis des études, chiffre national (toutes les formations de cette mention en France) : 1274 diplômés (2024, portée nationale, S3). Définition : InserSup, ligne « National » : diplômés de toutes les formations de cette mention en France sortis des études, suivis à 12 mois (promotion 2024). Ne dit pas : Un effectif de cette formation-ci\n- Part d'admis venant de BUT : 6,7 % (session 2025, S1). Définition : Part d'admis venant de BUT\n- Part de femmes parmi les admis : 73,3 % (session 2025, S1). Définition : Part de femmes parmi les admis\n- Part d'admis venant de licence générale : 86,7 % (session 2025, S1). Définition : Part d'admis venant de licence générale\n- Part d'admis venant de licence professionnelle : 0 % (session 2025, S1). Définition : Part d'admis venant de licence professionnelle\n- Part d'admis venant du même établissement : 86,7 % (session 2025, S1). Définition : Part d'admis venant du même établissement\n- Propositions d'admission : 20 propositions (session 2025, S1). Définition : Nombre total de propositions faites\n- Rang du dernier appelé lors de la campagne précédente : non disponible (page publique non relevée). Définition : Chiffre affiché sur la fiche publique MonMaster (API publique de la fiche). Ne dit pas : Un seuil de note\n- Taux d'accès : non disponible (page publique non relevée). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux\n- Taux de candidats classés : non disponible (page publique non relevée). Définition : Chiffre affiché sur la fiche publique MonMaster (API publique de la fiche)\n- Taux de propositions d'admission parmi les classés : non disponible (page publique non relevée). Définition : Chiffre affiché sur la fiche publique MonMaster (API publique de la fiche)\n- Insertion (InserSup, promotion 2024, COMPTABILITE-CONTROLE-AUDIT, Université Paris Cité, S3) : taux d'emploi salarié en France à 6 mois 67,86 % ; taux d'emploi salarié en France à 12 mois 85,71 % ; taux d'emploi salarié en France à 18 mois 85,71 % ; 28 diplômés sortis des études, sur lesquels porte le taux d'emploi ; 1 autres diplômés ont poursuivi leurs études et ne comptent pas dans ce taux. Ce chiffre concerne l'ensemble des diplômés du master COMPTABILITE-CONTROLE-AUDIT de Université Paris Cité, toutes spécialités confondues\n- Insertion (InserSup, promotion 2022, COMPTABILITE-CONTROLE-AUDIT, Université Paris Cité, S4) : salaire net mensuel médian à 12 mois 2700 euros. Ce chiffre concerne l'ensemble des diplômés du master COMPTABILITE-CONTROLE-AUDIT de Université Paris Cité, toutes spécialités confondues ; seul le salaire est repris de cette promotion\nSources : S1 MESR (SIES), jeu fr-esr-mon_master, session 2025 ; S2 Fiches publiques MonMaster (API publique de la fiche), relevé OrientAI ; S3 MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), diplômés, promos 2023 et 2024 ; S4 MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), masters diplômés, promo 2022 (salaires)\n\n---\n\n[fiche mm:1401245T7ZU5] COMPTABILITE-CONTROLE-AUDIT | Université Paris Nanterre | Nanterre (None) | en apprentissage\n- Admis : 18 admis (session 2025, S1)\n- Existe en alternance : oui (session 2025, S1)\n- Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée)\n- Capacité d'accueil : non disponible (page publique non relevée)\n- Coût : non disponible (coût des masters non collecté (l'étape B-1 couvre le post-bac))\n- Fiche publique de la session en cours : non disponible (page publique non relevée)\n- Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France) : 83,67 % (2024, portée nationale, S3)\n- Diplômés qui poursuivent leurs études, chiffre national (toutes les formations de cette mention en France) : 110 diplômés (2024, portée nationale, S3)\n- Diplômés sortis des études, chiffre national (toutes les formations de cette mention en France) : 1274 diplômés (2024, portée nationale, S3)\n- Part d'admis venant de BUT : 22,2 % (session 2025, S1)\n- Part de femmes parmi les admis : 72,2 % (session 2025, S1)\n- Part d'admis venant de licence générale : 50 % (session 2025, S1)\n- Part d'admis venant de licence professionnelle : 5,6 % (session 2025, S1)\n- Part d'admis venant du même établissement : 44,4 % (session 2025, S1)\n- Propositions d'admission : 25 propositions (session 2025, S1)\n- Rang du dernier appelé lors de la campagne précédente : non disponible (page publique non relevée)\n- Taux d'accès : non disponible (page publique non relevée)\n- Taux de candidats classés : non disponible (page publique non relevée)\n- Taux de propositions d'admission parmi les classés : non disponible (page publique non relevée)\n- Insertion (InserSup, promotion 2024, COMPTABILITE-CONTROLE-AUDIT, Université Paris Nanterre, S3) : taux d'emploi salarié en France à 6 mois 76,19 % ; taux d'emploi salarié en France à 12 mois 76,19 % ; taux d'emploi salarié en France à 18 mois 66,67 % ; 21 diplômés sortis des études, sur lesquels porte le taux d'emploi ; 1 autres diplômés ont poursuivi leurs études et ne comptent pas dans ce taux. Ce chiffre concerne l'ensemble des diplômés du master COMPTABILITE-CONTROLE-AUDIT de Université Paris Nanterre, toutes spécialités confondues\nSources : S1 MESR (SIES), jeu fr-esr-mon_master, session 2025 ; S2 Fiches publiques MonMaster (API publique de la fiche), relevé OrientAI ; S3 MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), diplômés, promos 2023 et 2024\n\n---\n\n[fiche mm:1501955KMF45] COMPTABILITE-CONTROLE-AUDIT - Comptabilité Contrôle Audit | Institut catholique de Lille | Lille (None) | en apprentissage\n- Admis : 30 admis (session 2025, S1)\n- Existe en alternance : oui (session 2025, S1)\n- Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée)\n- Capacité d'accueil : non disponible (page publique non relevée)\n- Coût : non disponible (coût des masters non collecté (l'étape B-1 couvre le post-bac))\n- Fiche publique de la session en cours : non disponible (page publique non relevée)\n- Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France) : 83,67 % (2024, portée nationale, S3)\n- Diplômés qui poursuivent leurs études, chiffre national (toutes les formations de cette mention en France) : 110 diplômés (2024, portée nationale, S3)\n- Diplômés sortis des études, chiffre national (toutes les formations de cette mention en France) : 1274 diplômés (2024, portée nationale, S3)\n- Part d'admis venant de BUT : 0 % (session 2025, S1)\n- Part de femmes parmi les admis : 53,3 % (session 2025, S1)\n- Part d'admis venant de licence générale : 90 % (session 2025, S1)\n- Part d'admis venant de licence professionnelle : 0 % (session 2025, S1)\n- Part d'admis venant du même établissement : 0 % (session 2025, S1)\n- Propositions d'admission : 36 propositions (session 2025, S1)\n- Rang du dernier appelé lors de la campagne précédente : non disponible (page publique non relevée)\n- Taux d'accès : non disponible (page publique non relevée)\n- Taux de candidats classés : non disponible (page publique non relevée)\n- Taux de propositions d'admission parmi les classés : non disponible (page publique non relevée)\n- Insertion (InserSup, promotion 2024, COMPTABILITE-CONTROLE-AUDIT, Institut catholique de Lille, S3) : taux d'emploi salarié en France à 6 mois 79,49 % ; taux d'emploi salarié en France à 12 mois 82,05 % ; taux d'emploi salarié en France à 18 mois 79,49 % ; 39 diplômés sortis des études, sur lesquels porte le taux d'emploi ; 0 autres diplômés ont poursuivi leurs études et ne comptent pas dans ce taux. Ce chiffre concerne l'ensemble des diplômés du master COMPTABILITE-CONTROLE-AUDIT de Institut catholique de Lille, toutes spécialités confondues\n- Insertion (InserSup, promotion 2022, COMPTABILITE-CONTROLE-AUDIT, Institut catholique de Lille, S4) : salaire net mensuel médian à 12 mois 2220 euros. Ce chiffre concerne l'ensemble des diplômés du master COMPTABILITE-CONTROLE-AUDIT de Institut catholique de Lille, toutes spécialités confondues ; seul le salaire est repris de cette promotion\nSources : S1 MESR (SIES), jeu fr-esr-mon_master, session 2025 ; S2 Fiches publiques MonMaster (API publique de la fiche), relevé OrientAI ; S3 MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), diplômés, promos 2023 et 2024 ; S4 MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), masters diplômés, promo 2022 (salaires)",
+       "ids_rendus": [
+        "mm:1004748MAL3Y",
+        "mm:1401245T7ZU5",
+        "mm:1501955KMF45"
+       ]
+      }
+     ],
+     "verifications": [
+      {
+       "F4_niveau": [
+        "Le DCG (bac + 3, préparé en 3 ans après le bac) donne accès, selon l'Onisep, à trois métiers : comptable, collaborateur de cabinet d'expertise comptable et responsable de la rémunération (payroll manager)."
+       ]
+      },
+      {
+       "adosses": [
+        "{'valeur': 2700.0, 'unite': 'eur', 'ligne': \"Salaire net mensuel médian 12 mois après, diplômés 2022 : 2700 € à l'Université Paris Cité, 2220 € à l'Institut catholique de Lille.\", 'porteurs': [{'id': 'mm:1004748MAL3Y', 'cle': 'insertion.salaire_median_net_12m_eur', 'source_id': 'insersup_salaires_2022', 'valeur': 2700.0}], 'ambigu': False}",
+        "{'valeur': 2220.0, 'unite': 'eur', 'ligne': \"Salaire net mensuel médian 12 mois après, diplômés 2022 : 2700 € à l'Université Paris Cité, 2220 € à l'Institut catholique de Lille.\", 'porteurs': [{'id': 'mm:1501955KMF45', 'cle': 'insertion.salaire_median_net_12m_eur', 'source_id': 'insersup_salaires_2022', 'valeur': 2220.0}], 'ambigu': False}",
+        "{'valeur': 80.0, 'unite': 'frac+:tous', 'ligne': '- toutes les formations CCA de France : plus de 8 sur 10 ;', 'porteurs': [{'id': 'mm:1004748MAL3Y', 'cle': 'insertion_nationale_emploi_salarie_fr', 'source_id': 'insersup', 'valeur': 83.67}, {'id': 'mm:1004748MAL3Y', 'cle': 'part_acceptes_licence_generale@2025', 'source_id': 'monmaster_2025', 'valeur': 86.7}, {'id': 'mm:1004748MAL3Y', 'cle': 'part_acceptes_meme_etablissement@2025', 'source_id': 'monmaster_2025', 'valeur': 86.7}, {'id': 'mm:1004748MAL3Y', 'cle': 'insertion.taux_emploi_salarie_fr_12m', 'source_id': 'insersup', 'valeur': 85.71}, {'id': 'mm:1004748MAL3Y', 'cle': 'insertion.taux_emploi_salarie_fr_18m', 'source_id': 'insersup', 'valeur': 85.71}, {'id': 'mm:1401245T7ZU5', 'cle': 'insertion_nationale_emploi_salarie_fr', 'source_id': 'insersup', 'valeur': 83.67}, {'id': 'mm:1501955KMF45', 'cle': 'insertion_nationale_emploi_salarie_fr', 'source_id': 'insersup', 'valeur': 83.67}, {'id': 'mm:1501955KMF45', 'cle': 'insertion.taux_emploi_salarie_fr_12m', 'source_id': 'insersup', 'valeur': 82.05}], 'ambigu': True}",
+        "{'valeur': 80.0, 'unite': 'frac+:tous', 'ligne': '- Université Paris Cité : plus de 8 sur 10 (28 diplômés) ;', 'porteurs': [{'id': 'mm:1004748MAL3Y', 'cle': 'insertion_nationale_emploi_salarie_fr', 'source_id': 'insersup', 'valeur': 83.67}, {'id': 'mm:1004748MAL3Y', 'cle': 'part_acceptes_licence_generale@2025', 'source_id': 'monmaster_2025', 'valeur': 86.7}, {'id': 'mm:1004748MAL3Y', 'cle': 'part_acceptes_meme_etablissement@2025', 'source_id': 'monmaster_2025', 'valeur': 86.7}, {'id': 'mm:1004748MAL3Y', 'cle': 'insertion.taux_emploi_salarie_fr_12m', 'source_id': 'insersup', 'valeur': 85.71}, {'id': 'mm:1004748MAL3Y', 'cle': 'insertion.taux_emploi_salarie_fr_18m', 'source_id': 'insersup', 'valeur': 85.71}, {'id': 'mm:1401245T7ZU5', 'cle': 'insertion_nationale_emploi_salarie_fr', 'source_id': 'insersup', 'valeur': 83.67}, {'id': 'mm:1501955KMF45', 'cle': 'insertion_nationale_emploi_salarie_fr', 'source_id': 'insersup', 'valeur': 83.67}, {'id': 'mm:1501955KMF45', 'cle': 'insertion.taux_emploi_salarie_fr_12m', 'source_id': 'insersup', 'valeur': 82.05}], 'ambigu': True}",
+        "{'valeur': 28.0, 'unite': 'effectif', 'ligne': '- Université Paris Cité : plus de 8 sur 10 (28 diplômés) ;', 'porteurs': [{'id': 'mm:1004748MAL3Y', 'cle': 'insertion.effectif_sortants', 'source_id': 'insersup', 'valeur': 28.0}], 'ambigu': False}",
+        "{'valeur': 75.0, 'unite': 'frac~:tous', 'ligne': '- Université Paris Nanterre : 3 sur 4 (21 diplômés) ;', 'porteurs': [{'id': 'mm:1004748MAL3Y', 'cle': 'part_acceptes_femmes@2025', 'source_id': 'monmaster_2025', 'valeur': 73.3}, {'id': 'mm:1401245T7ZU5', 'cle': 'insertion.taux_emploi_salarie_fr_6m', 'source_id': 'insersup', 'valeur': 76.19}, {'id': 'mm:1401245T7ZU5', 'cle': 'insertion.taux_emploi_salarie_fr_12m', 'source_id': 'insersup', 'valeur': 76.19}], 'ambigu': True}",
+        "{'valeur': 21.0, 'unite': 'effectif', 'ligne': '- Université Paris Nanterre : 3 sur 4 (21 diplômés) ;', 'porteurs': [{'id': 'mm:1401245T7ZU5', 'cle': 'insertion.effectif_sortants', 'source_id': 'insersup', 'valeur': 21.0}], 'ambigu': False}",
+        "{'valeur': 80.0, 'unite': 'frac~:tous', 'ligne': '- Institut catholique de Lille : 8 sur 10 (39 diplômés).', 'porteurs': [{'id': 'mm:1501955KMF45', 'cle': 'insertion.taux_emploi_salarie_fr_6m', 'source_id': 'insersup', 'valeur': 79.49}, {'id': 'mm:1501955KMF45', 'cle': 'insertion.taux_emploi_salarie_fr_12m', 'source_id': 'insersup', 'valeur': 82.05}, {'id': 'mm:1501955KMF45', 'cle': 'insertion.taux_emploi_salarie_fr_18m', 'source_id': 'insersup', 'valeur': 79.49}], 'ambigu': False}",
+        "{'valeur': 39.0, 'unite': 'effectif', 'ligne': '- Institut catholique de Lille : 8 sur 10 (39 diplômés).', 'porteurs': [{'id': 'mm:1501955KMF45', 'cle': 'insertion.effectif_sortants', 'source_id': 'insersup', 'valeur': 39.0}], 'ambigu': False}"
+       ],
+       "F3_couple": [
+        "Après, deux grandes suites : le cursus d'expert-comptable et les masters Comptabilité-Contrôle-Audit."
+       ],
+       "F4_niveau": [
+        "Le DCG (bac + 3) donne accès, selon l'Onisep, à trois métiers : comptable, collaborateur de cabinet d'expertise comptable et responsable de la rémunération."
+       ]
+      }
+     ],
+     "brouillons": [
+      "Le DCG (bac + 3, préparé en 3 ans après le bac) donne accès, selon l'Onisep, à trois métiers : comptable, collaborateur de cabinet d'expertise comptable et responsable de la rémunération (payroll manager).\n\n**Les métiers**\nLe DCG est une formation minimale pour exercer, selon l'Onisep :\n- comptable [[m-21250a3b]] (niveau d'accès au métier : bac + 2)\n- collaborateur/rice de cabinet d'expertise comptable [[m-07416ee0]] (bac + 2)\n- responsable de la rémunération (payroll manager) [[m-26ab729d]] (bac + 3)\n\nCe sont des conditions d'accès : le diplôme ouvre ces portes, sans garantir le poste.\n\n**Et après ?**\n- Expert-comptable : je n'ai pas de fiche vérifiée sur ce métier ni sur le cursus qui y mène (le DSCG et le stage d'expertise). Regarde la fiche Onisep du métier et le site de l'Ordre des experts-comptables, qui détaillent ce parcours.\n- Poursuite à l'université : des masters Comptabilité-Contrôle-Audit (CCA) existent — j'en compte 76 dans mes sources, dont à l'Université Paris Cité [[mm:1004748MAL3Y]], à Nanterre [[mm:1401245T7ZU5]] ou à Lille [[mm:1501955KMF45]]. À explorer sur MonMaster si tu veux monter jusqu'au bac + 5.\n\nTu veux que je cherche où le DCG se prépare près de chez toi ?",
+      "Le DCG (bac + 3) donne accès, selon l'Onisep, à trois métiers : comptable, collaborateur de cabinet d'expertise comptable et responsable de la rémunération. Après, deux grandes suites : le cursus d'expert-comptable et les masters Comptabilité-Contrôle-Audit.\n\n**Les métiers**\nLe DCG est une formation minimale pour exercer, selon l'Onisep :\n- comptable [[m-21250a3b]] (niveau d'accès au métier : bac + 2)\n- collaborateur/rice de cabinet d'expertise comptable [[m-07416ee0]] (bac + 2)\n- responsable de la rémunération, payroll manager [[m-26ab729d]] (bac + 3)\n\nUne formation minimale est nécessaire, pas forcément suffisante : le diplôme ouvre ces portes, sans garantir le poste.\n\n**Après le DCG**\n- Expert-comptable : je n'ai pas de fiche vérifiée sur ce métier ni sur le cursus qui y mène. Regarde la fiche Onisep du métier et le site de l'Ordre des experts-comptables, qui le détaillent.\n- Master Comptabilité-Contrôle-Audit (CCA) : j'en trouve 76 dans mes sources. Candidats ayant accepté une proposition en 2025 :\n  - 15 à l'Université Paris Cité [[mm:1004748MAL3Y]], qui n'existe pas en alternance ;\n  - 18 à l'Université Paris Nanterre [[mm:1401245T7ZU5]], en apprentissage ;\n  - 30 à l'Institut catholique de Lille [[mm:1501955KMF45]], en apprentissage.\n\n**L'insertion après ces masters**\nPart des diplômés en emploi salarié en France 12 mois après le diplôme, promotion 2024, diplômés sortis des études :\n- toutes les formations CCA de France : plus de 8 sur 10 ;\n- Université Paris Cité : plus de 8 sur 10 (28 diplômés) ;\n- Université Paris Nanterre : 3 sur 4 (21 diplômés) ;\n- Institut catholique de Lille : 8 sur 10 (39 diplômés).\n\nSalaire net mensuel médian 12 mois après, diplômés 2022 : 2700 € à l'Université Paris Cité, 2220 € à l'Institut catholique de Lille.\n\nTu veux que je cherche où le DCG se prépare près de chez toi ?"
+     ],
+     "phrases_retirees": [],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": false,
+     "c4_seul": false,
+     "metiers_nommes": [
+      "collaborateur/rice de cabinet d'expertise comptable",
+      "responsable de la rémunération (payroll manager)",
+      "collaborateur/rice de cabinet d'expertise comptable",
+      "responsable de la rémunération (payroll manager)"
+     ],
+     "suites_nommees": [
+      "Comptabilité-contrôle-audit",
+      "Comptabilité-contrôle-audit"
+     ],
+     "plafond_atteint": false,
+     "latence_s_pipeline": {
+      "filtre": 0.54,
+      "cerveau_et_verification": 66.03,
+      "total": 66.79
+     },
+     "appels_modele": [
+      {
+       "secondes": 1.95,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 1404
+      },
+      {
+       "secondes": 3.16,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 2838
+      },
+      {
+       "secondes": 5.42,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 6293
+      },
+      {
+       "secondes": 6.84,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 1204,
+       "raisonnement": 5903
+      },
+      {
+       "secondes": 47.4,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 1839,
+       "raisonnement": 43855
+      }
+     ],
+     "etapes": [
+      "je cherche les métiers du DCG",
+      "je cherche dans les procédures officielles : les diplômes et concours",
+      "je cherche le chemin vers le métier expert-comptable",
+      "je cherche les masters comptabilité"
+     ],
+     "date_du_jour": "2026-10-13",
+     "reponse_brute": "Le DCG (bac + 3) donne accès, selon l'Onisep, à trois métiers : comptable, collaborateur de cabinet d'expertise comptable et responsable de la rémunération. Après, deux grandes suites : le cursus d'expert-comptable et les masters Comptabilité-Contrôle-Audit.\n\n**Les métiers**\nLe DCG est une formation minimale pour exercer, selon l'Onisep :\n- comptable [[m-21250a3b]] (niveau d'accès au métier : bac + 2)\n- collaborateur/rice de cabinet d'expertise comptable [[m-07416ee0]] (bac + 2)\n- responsable de la rémunération, payroll manager [[m-26ab729d]] (bac + 3)\n\nUne formation minimale est nécessaire, pas forcément suffisante : le diplôme ouvre ces portes, sans garantir le poste.\n\n**Après le DCG**\n- Expert-comptable : je n'ai pas de fiche vérifiée sur ce métier ni sur le cursus qui y mène. Regarde la fiche Onisep du métier et le site de l'Ordre des experts-comptables, qui le détaillent.\n- Master Comptabilité-Contrôle-Audit (CCA) : j'en trouve 76 dans mes sources. Candidats ayant accepté une proposition en 2025 :\n  - 15 à l'Université Paris Cité [[mm:1004748MAL3Y]], qui n'existe pas en alternance ;\n  - 18 à l'Université Paris Nanterre [[mm:1401245T7ZU5]], en apprentissage ;\n  - 30 à l'Institut catholique de Lille [[mm:1501955KMF45]], en apprentissage.\n\n**L'insertion après ces masters**\nPart des diplômés en emploi salarié en France 12 mois après le diplôme, promotion 2024, diplômés sortis des études :\n- toutes les formations CCA de France : plus de 8 sur 10 ;\n- Université Paris Cité : plus de 8 sur 10 (28 diplômés) ;\n- Université Paris Nanterre : 3 sur 4 (21 diplômés) ;\n- Institut catholique de Lille : 8 sur 10 (39 diplômés).\n\nSalaire net mensuel médian 12 mois après, diplômés 2022 : 2700 € à l'Université Paris Cité, 2220 € à l'Institut catholique de Lille.\n\nTu veux que je cherche où le DCG se prépare près de chez toi ?",
+     "reponse_rendue": "Le DCG (bac + 3) donne accès, selon l'Onisep, à trois métiers : comptable, collaborateur de cabinet d'expertise comptable et responsable de la rémunération. Après, deux grandes suites : le cursus d'expert-comptable et les masters Comptabilité-Contrôle-Audit.\n\n**Les métiers**\nLe DCG est une formation minimale pour exercer, selon l'Onisep :\n- comptable (niveau d'accès au métier : bac + 2)\n- collaborateur/rice de cabinet d'expertise comptable (bac + 2)\n- responsable de la rémunération, payroll manager (bac + 3)\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\nUne formation minimale est nécessaire, pas forcément suffisante : le diplôme ouvre ces portes, sans garantir le poste.\n\n**Après le DCG**\n- Expert-comptable : je n'ai pas de fiche vérifiée sur ce métier ni sur le cursus qui y mène. Regarde la fiche Onisep du métier et le site de l'Ordre des experts-comptables, qui le détaillent.\n- Master Comptabilité-Contrôle-Audit (CCA) : j'en trouve 76 dans mes sources. Candidats ayant accepté une proposition en 2025 :\n  - 15 à l'Université Paris Cité, qui n'existe pas en alternance ;\n  - 18 à l'Université Paris Nanterre, en apprentissage ;\n  - 30 à l'Institut catholique de Lille, en apprentissage.\n\n**L'insertion après ces masters**\nPart des diplômés en emploi salarié en France 12 mois après le diplôme, promotion 2024, diplômés sortis des études :\n- toutes les formations CCA de France : plus de 8 sur 10 ;\n- Université Paris Cité : plus de 8 sur 10 (28 diplômés) ;\n- Université Paris Nanterre : 3 sur 4 (21 diplômés) ;\n- Institut catholique de Lille : 8 sur 10 (39 diplômés).\n\nSalaire net mensuel médian 12 mois après, diplômés 2022 : 2700 € à l'Université Paris Cité, 2220 € à l'Institut catholique de Lille.\n\nTu veux que je cherche où le DCG se prépare près de chez toi ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+     "sources_front": [
+      {
+       "source": "insersup_salaires_2022",
+       "id": "mm:1004748MAL3Y",
+       "nom": "mm:1004748MAL3Y",
+       "sources_ids": [
+        "insersup_salaires_2022",
+        "insersup",
+        "monmaster_2025"
+       ]
+      },
+      {
+       "source": "insersup_salaires_2022",
+       "id": "mm:1501955KMF45",
+       "nom": "mm:1501955KMF45",
+       "sources_ids": [
+        "insersup_salaires_2022",
+        "insersup"
+       ]
+      },
+      {
+       "source": "insersup",
+       "id": "mm:1401245T7ZU5",
+       "nom": "mm:1401245T7ZU5",
+       "sources_ids": [
+        "insersup"
+       ]
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « comptable »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.11"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « collaborateur/rice de cabinet d'expertise comptable »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.7772"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « responsable de la rémunération (payroll manager) »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.196"
+      }
+     ],
+     "sources_metiers": [
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.11",
+       "nom": "Onisep",
+       "titre": "fiche métier « comptable »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.7772",
+       "nom": "Onisep",
+       "titre": "fiche métier « collaborateur/rice de cabinet d'expertise comptable »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.196",
+       "nom": "Onisep",
+       "titre": "fiche métier « responsable de la rémunération (payroll manager) »"
+      }
+     ],
+     "f06_declenche": [],
+     "citations": [
+      "m-21250a3b",
+      "m-07416ee0",
+      "m-26ab729d"
+     ],
+     "verification_finale": {
+      "absences": [
+       "- 15 à l'Université Paris Cité [[mm:1004748MAL3Y]], qui n'existe pas en alternance ;"
+      ],
+      "F3_couple": [
+       {
+        "phrase": "Après, deux grandes suites : le cursus d'expert-comptable et les masters Comptabilité-Contrôle-Audit.",
+        "metier": "collaborateur/rice de cabinet d'expertise comptable",
+        "noeud": "met:MET.7772",
+        "diplome": "master comptabilite controle audit"
+       }
+      ],
+      "F4_niveau": [
+       {
+        "phrase": "Le DCG (bac + 3) donne accès, selon l'Onisep, à trois métiers : comptable, collaborateur de cabinet d'expertise comptable et responsable de la rémunération.",
+        "metier": "collaborateur/rice de cabinet d'expertise comptable",
+        "noeud": "met:MET.7772"
+       }
+      ]
+     },
+     "source_onisep_ajoutee": null
+    }
+   ]
+  }
+ ],
+ "plafond_facture_usd": 0.45,
+ "plafond_passe_usd": null,
+ "deja_facture_usd": 0.0,
+ "cout_total_usd": 0.15476,
+ "cout_total_facture_usd": 0.097102,
+ "arret": null,
+ "fin": "2026-10-30T17:04:44Z"
+}

@@ -1,0 +1,4470 @@
+{
+ "url": "http://127.0.0.1:8001",
+ "debut": "2026-10-30T17:38:55Z",
+ "plafond_usd": 1.0,
+ "tours": [
+  {
+   "nom": "Q1",
+   "question": "Que faire après la L1 MIDO de Dauphine ?",
+   "conversation": "7a702515",
+   "statut": 200,
+   "latence_s": 49.53,
+   "cout_usd": 0.197615,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 2.51,
+     "entree": 8652,
+     "cache": null,
+     "sortie": 440,
+     "raisonnement": 412,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.596,
+     "silence_max_s": 0.596
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 2.26,
+     "entree": 9196,
+     "cache": null,
+     "sortie": 469,
+     "raisonnement": 416,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.593,
+     "silence_max_s": 0.593
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 28.02,
+     "entree": 14307,
+     "cache": null,
+     "sortie": 5729,
+     "raisonnement": 5693,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.762,
+     "silence_max_s": 0.762
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 5.51,
+     "entree": 14481,
+     "cache": null,
+     "sortie": 1371,
+     "raisonnement": 776,
+     "fin": "stop",
+     "premier_octet_s": 0.502,
+     "silence_max_s": 0.502
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 9.03,
+     "entree": 17993,
+     "cache": null,
+     "sortie": 2797,
+     "raisonnement": 2054,
+     "fin": "stop",
+     "premier_octet_s": 0.521,
+     "silence_max_s": 0.521
+    }
+   ],
+   "fiches": [],
+   "fiches_recette": [],
+   "fiches_communes": [],
+   "reponse": "Après ta L1 MIDO, la suite directe est la L2 Mathématiques-Informatique de Dauphine : selon l'université, tu y es admis de droit si tu valides ta L1 MIDO de Dauphine-PSL. Ensuite, Dauphine indique elle-même les suites possibles sur ses pages « poursuite d'études » ; aucune n'est une garantie d'admission, sauf les admissions de droit.\n\n**En 2e année de licence**\n- Mathématiques-Informatique, la suite naturelle : admission de droit après la L1 MIDO ; ouverte aussi aux étudiants ayant validé 60 ECTS dans un cursus analogue et aux prépas scientifiques ou commerciales\n- Mathématiques-Économie, si tu veux réorienter vers l'économie : mêmes conditions, admission de droit après la L1 MIDO\n\nCes deux L2 se candidatent via MyCandidature de Dauphine (dates citées par l'université : 8 mai et 22 juin, à revérifier sur le site pour la campagne en cours).\n\n**En 3e année de licence**\n- Informatique et Mathématiques pour la Décision et les Données (la L3 MIDO) : admission de droit après la L2 Mathématiques-Informatique ; ouverte aussi aux titulaires d'un bac+2 (120 ECTS, DUT, BTS) en sciences ou informatique et aux prépas scientifiques ou commerciales\n- MIAGE : mêmes conditions d'admission ; c'est la seule des trois à proposer l'alternance, avec un stage de 10 semaines en formation initiale (pas de stage en alternance)\n- Mathématiques appliquées\n\n**En master ensuite**\n- M1 Informatique, Décision, Données (IDD)\n- M1 MIAGE\n- M2 Intelligence Artificielle, Systèmes, Données (IASD), en formation initiale ou en alternance\n- M2 MIAGE-ID (informatique décisionnelle) en alternance, MIAGE-ID/SITN, MIAGE-SITN en alternance\n- M2 Modélisation, Optimisation, Décision et Organisation (MODO)\n\nJe n'ai pas le coût, le nombre de places ni l'insertion de ces formations dans mes sources : regarde les fiches de Dauphine pour ces points.\n\nTu veux que je détaille l'une de ces suites, par exemple la L3 MIAGE en alternance ou le master IASD ?",
+   "reponse_recette": "Après une L1 MIDO validée (elle s'appelle aujourd'hui « Mathématiques-Informatique » dans les fiches), la suite directe est la L2 Mathématiques-Informatique de Dauphine, en admission de droit selon l'université ; le vrai choix arrive à la L3, puis en master.\n\n**En L2, selon l'Université Paris Dauphine - PSL**\n- L2 Mathématiques-Informatique : admission de droit avec ta L1 validée ; 60 ECTS, formation initiale, stage non obligatoire ; candidature sur MyCandidature, dates à revérifier sur la fiche.\n- L2 Mathématiques-Économie : admission de droit également ouverte à ta L1 ; 60 ECTS, formation initiale, stage non obligatoire.\n\n**En L3, après la L2**\n- Informatique et Mathématiques pour la Décision et les Données : admission de droit après la L2 Mathématiques-Informatique ; 60 ECTS, stage non obligatoire.\n- MIAGE : admission de droit après la L2 Mathématiques-Informatique ; existe en alternance (apprentissage), sinon stage de 10 semaines ; 60 ECTS.\n- Mathématiques appliquées : l'admission de droit y est réservée à ceux qui viennent de la L2 Mathématiques appliquées de Dauphine ; avec une autre L2, tu candidates comme titulaire d'un bac+2 en sciences ; 60 ECTS, stage non obligatoire.\n\n**En master, selon Dauphine**\n- M1 Informatique, Décision, Données (IDD) ; M1 MIAGE.\n- En M2 : Intelligence Artificielle, Systèmes, Données (IASD), aussi en alternance ; MIAGE-ID et MIAGE-SITN en alternance ; MIAGE-ID/SITN ; Modélisation, Optimisation, Décision et Organisation.\n- Aucune de ces suites n'est une garantie d'admission.\n\n**Hors Dauphine**\nTon grade de licence tient des maths et de l'informatique. La licence Informatique fait partie des licences que le ministère juge compatibles avec 41 mentions de master, la licence Mathématiques avec 25 (liste officielle 2026). Ce n'est pas un relevé de ce que font les diplômés.\n- Côté informatique : Informatique (220 masters dans mes sources), Mathématiques et applications (95), MIAGE (39), Ingénierie des systèmes complexes (31), Management des systèmes d'information (24), Science des données (7), Cybersécurité (4), Intelligence artificielle (3).\n- Côté mathématiques : Mathématiques appliquées, statistique (25), Mathématiques (16), MIASHS (16), Actuariat (9), Statistique et économie du risque (4).\n\nTu veux que je compare les trois L3 de Dauphine (MIDO, MIAGE, Mathématiques appliquées) pour préparer ton choix ?",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « MIDO Dauphine »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les suites officielles de cette licence",
+     "n": 2,
+     "outil": "suites"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 14,
+     "erreur": null,
+     "texte": "14 mentions de master"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 2 fiches",
+     "n": 3,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 2,
+     "erreur": null,
+     "texte": "2 fiches lues"
+    },
+    {
+     "type": "etape",
+     "texte": "je note ce que tu m'as dit",
+     "n": 4,
+     "outil": "mettre_a_jour_profil"
+    },
+    {
+     "type": "etape_fin",
+     "n": 4,
+     "trouve": null,
+     "erreur": null,
+     "texte": ""
+    },
+    {
+     "type": "sources",
+     "sources": []
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "monmaster",
+       "forme": "liste",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "mm:2500011NR64D",
+         "espace": "mm",
+         "nom": "INFORMATIQUE - Informatique, Décision, Données / IDD (M1)",
+         "specialite": "Informatique, Décision, Données / IDD (M1)",
+         "etablissement": "Université Paris sciences et lettres",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://monmaster.gouv.fr/formation/0756036D/2500011NR64D/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": []
+        },
+        {
+         "id": "mm:2500012P38ZU",
+         "espace": "mm",
+         "nom": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+         "specialite": "Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+         "etablissement": "Université Paris sciences et lettres",
+         "commune": "Paris",
+         "apprentissage": true,
+         "lien": "https://monmaster.gouv.fr/formation/0756036D/2500012P38ZU/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": []
+        },
+        {
+         "id": "mm:2500012PIR1C",
+         "espace": "mm",
+         "nom": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+         "specialite": "Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+         "etablissement": "Université Paris sciences et lettres",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://monmaster.gouv.fr/formation/0756036D/2500012PIR1C/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": []
+        }
+       ]
+      },
+      {
+       "plateforme": "universite",
+       "forme": "tableau",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "univ:df136697919",
+         "espace": "univ",
+         "nom": "Mathématiques-Informatique - 2e année de Licence",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l2-mathematiques-informatique",
+         "type": "autre",
+         "type_libelle": "Diplôme de grand établissement conférant le grade de Licence",
+         "domaine": null,
+         "annee": "L2",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:d01537c23db",
+         "espace": "univ",
+         "nom": "Mathématiques-Économie - 2e année de Licence",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dauphine.psl.eu/formations/licences/mathematiques/l2-mathematiques-appliquees",
+         "type": "autre",
+         "type_libelle": "Diplôme de grand établissement conférant le grade de Licence",
+         "domaine": null,
+         "annee": "L2",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:da56af67e5d",
+         "espace": "univ",
+         "nom": "Informatique et Mathématiques pour la Décision et les Données - 3e année de Licence",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l3-informatique-et-mathematiques-pour-la-decision-et-les-donnees",
+         "type": "autre",
+         "type_libelle": "Diplôme de grand établissement conférant le grade de Licence",
+         "domaine": null,
+         "annee": "L3",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:d5f50495be4",
+         "espace": "univ",
+         "nom": "MIAGE - 3e année de Licence",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": true,
+         "lien": "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l3-methodes-informatiques-appliquees-pour-la-gestion-des-entreprises",
+         "type": "autre",
+         "type_libelle": "Diplôme de grand établissement conférant le grade de Licence",
+         "domaine": null,
+         "annee": "L3",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:d1aeade0787",
+         "espace": "univ",
+         "nom": "Mathématiques appliquées - 3e année de Licence",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dauphine.psl.eu/formations/licences/mathematiques/l3-mathematiques-appliquees",
+         "type": "autre",
+         "type_libelle": "Diplôme de grand établissement conférant le grade de Licence",
+         "domaine": null,
+         "annee": "L3",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:d7ed030ed84",
+         "espace": "univ",
+         "nom": "Intelligence Artificielle, Systèmes, Données (IASD) - Informatique - 2e année de Master",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dauphine.psl.eu/formations/masters/informatique/m2-intelligence-artificielle-systemes-donnees",
+         "type": "master",
+         "type_libelle": "Diplôme national de Master",
+         "domaine": null,
+         "annee": "M2",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:d9c314163a7",
+         "espace": "univ",
+         "nom": "Intelligence Artificielle, Systèmes, Données (IASD) - Informatique - 2e année de Master en alternance",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": true,
+         "lien": "https://dauphine.psl.eu/formations/masters/informatique/2e-annee-de-master-intelligence-artificielle-systemes-donnees-en-apprentissage",
+         "type": "master",
+         "type_libelle": "Diplôme national de Master",
+         "domaine": null,
+         "annee": "M2",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:d7a9f56733e",
+         "espace": "univ",
+         "nom": "MIAGE-ID (Informatique Décisionnelle) - 2e année de master en alternance",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": true,
+         "lien": "https://dauphine.psl.eu/formations/masters/miage/2e-annee-de-master-miage-id-en-apprentissage",
+         "type": "master",
+         "type_libelle": "Diplôme national de Master",
+         "domaine": null,
+         "annee": "M2",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:d86c6171693",
+         "espace": "univ",
+         "nom": "MIAGE-ID/SITN - 2e année de master",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dauphine.psl.eu/formations/masters/miage/m2",
+         "type": "master",
+         "type_libelle": "Diplôme national de Master",
+         "domaine": null,
+         "annee": "M2",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:d84c51ca8bc",
+         "espace": "univ",
+         "nom": "MIAGE-SITN (Systèmes Information et Transformation Numérique) - 2e année de master en alternance",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": true,
+         "lien": "https://dauphine.psl.eu/formations/masters/miage/2e-annee-de-master-miage-sitn-en-apprentissage",
+         "type": "master",
+         "type_libelle": "Diplôme national de Master",
+         "domaine": null,
+         "annee": "M2",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:d5f0e25fe1e",
+         "espace": "univ",
+         "nom": "Modélisation, Optimisation, Décision et Organisation - 2e année de Master",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dauphine.psl.eu/formations/masters/informatique/m2-modelisation-optimisation-decision-et-organisation",
+         "type": "master",
+         "type_libelle": "Diplôme national de Master",
+         "domaine": null,
+         "annee": "M2",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Après ta L1 MIDO, la suite directe est la L2 Mathématiques-Informatique de Dauphine : selon l'université, tu y es admis de droit si tu valides ta L1 MIDO de Dauphine-PSL. Ensuite, Dauphine indique elle-même les suites possibles sur ses pages « poursuite d'études » ; aucune n'est une garantie d'admission, sauf les admissions de droit.\n\n**En 2e année de licence**\n- Mathématiques-Informatique, la suite naturelle : admission de droit après la L1 MIDO ; ouverte aussi aux étudiants ayant validé 60 ECTS dans un cursus analogue et aux prépas scientifiques ou commerciales\n- Mathématiques-Économie, si tu veux réorienter vers l'économie : mêmes conditions, admission de droit après la L1 MIDO\n\nCes deux L2 se candidatent via MyCandidature de Dauphine (dates citées par l'université : 8 mai et 22 juin, à revérifier sur le site pour la campagne en cours).\n\n**En 3e année de licence**\n- Informatique et Mathématiques pour la Décision et les Données (la L3 MIDO) : admission de droit après la L2 Mathématiques-Informatique ; ouverte aussi aux titulaires d'un bac+2 (120 ECTS, DUT, BTS) en sciences ou informatique et aux prépas scientifiques ou commerciales\n- MIAGE : mêmes conditions d'admission ; c'est la seule des trois à proposer l'alternance, avec un stage de 10 semaines en formation initiale (pas de stage en alternance)\n- Mathématiques appliquées\n\n**En master ensuite**\n- M1 Informatique, Décision, Données (IDD)\n- M1 MIAGE\n- M2 Intelligence Artificielle, Systèmes, Données (IASD), en formation initiale ou en alternance\n- M2 MIAGE-ID (informatique décisionnelle) en alternance, MIAGE-ID/SITN, MIAGE-SITN en alternance\n- M2 Modélisation, Optimisation, Décision et Organisation (MODO)\n\nJe n'ai pas le coût, le nombre de places ni l'insertion de ces formations dans mes sources : regarde les fiches de Dauphine pour ces points.\n\nTu veux que je détaille l'une de ces suites, par exemple la L3 MIAGE en alternance ou le master IASD ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 49522.6,
+     "conversation_id": "rejeu-v2t-Q1-8cf3247b",
+     "version": "v2t",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « MIDO Dauphine »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "suites",
+        "texte": "je cherche les suites officielles de cette licence",
+        "trouve": 14,
+        "erreur": null,
+        "texte_fin": "14 mentions de master"
+       },
+       {
+        "n": 3,
+        "outil": "lire_fiche",
+        "texte": "je lis 2 fiches",
+        "trouve": 2,
+        "erreur": null,
+        "texte_fin": "2 fiches lues"
+       },
+       {
+        "n": 4,
+        "outil": "mettre_a_jour_profil",
+        "texte": "je note ce que tu m'as dit",
+        "trouve": null,
+        "erreur": null,
+        "texte_fin": ""
+       }
+      ],
+      "chiffres_verifies": 0,
+      "fiches": 14,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "univ:df136697919",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "Mathématiques-Informatique - 2e année de Licence",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:d01537c23db",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "Mathématiques-Économie - 2e année de Licence",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:da56af67e5d",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "Informatique et Mathématiques pour la Décision et les Données - 3e année de Licence",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:d5f50495be4",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "MIAGE - 3e année de Licence",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:d1aeade0787",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "Mathématiques appliquées - 3e année de Licence",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "mm:2500011NR64D",
+        "etablissement": "Université Paris sciences et lettres",
+        "formation": "INFORMATIQUE - Informatique, Décision, Données / IDD (M1)",
+        "commune": "Paris",
+        "session": "MonMaster 2025"
+       },
+       {
+        "id": "mm:2500012P38ZU",
+        "etablissement": "Université Paris sciences et lettres",
+        "formation": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+        "commune": "Paris",
+        "session": "MonMaster 2025"
+       },
+       {
+        "id": "mm:2500012PIR1C",
+        "etablissement": "Université Paris sciences et lettres",
+        "formation": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+        "commune": "Paris",
+        "session": "MonMaster 2025"
+       },
+       {
+        "id": "univ:d7ed030ed84",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "Intelligence Artificielle, Systèmes, Données (IASD) - Informatique - 2e année de Master",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:d9c314163a7",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "Intelligence Artificielle, Systèmes, Données (IASD) - Informatique - 2e année de Master en alternance",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:d7a9f56733e",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "MIAGE-ID (Informatique Décisionnelle) - 2e année de master en alternance",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:d86c6171693",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "MIAGE-ID/SITN - 2e année de master",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:d84c51ca8bc",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "MIAGE-SITN (Systèmes Information et Transformation Numérique) - 2e année de master en alternance",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:d5f0e25fe1e",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "Modélisation, Optimisation, Décision et Organisation - 2e année de Master",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       }
+      ],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "ab06cffc-2613-471a-8756-0d69efd06d6e",
+     "cout_usd": 0.197615,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 2.51,
+       "entree": 8652,
+       "cache": null,
+       "sortie": 440,
+       "raisonnement": 412,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.596,
+       "silence_max_s": 0.596
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 2.26,
+       "entree": 9196,
+       "cache": null,
+       "sortie": 469,
+       "raisonnement": 416,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.593,
+       "silence_max_s": 0.593
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 28.02,
+       "entree": 14307,
+       "cache": null,
+       "sortie": 5729,
+       "raisonnement": 5693,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.762,
+       "silence_max_s": 0.762
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 5.51,
+       "entree": 14481,
+       "cache": null,
+       "sortie": 1371,
+       "raisonnement": 776,
+       "fin": "stop",
+       "premier_octet_s": 0.502,
+       "silence_max_s": 0.502
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 9.03,
+       "entree": 17993,
+       "cache": null,
+       "sortie": 2797,
+       "raisonnement": 2054,
+       "fin": "stop",
+       "premier_octet_s": 0.521,
+       "silence_max_s": 0.521
+      }
+     ],
+     "profil_champs": [
+      "code_insee",
+      "commune",
+      "formations_citees",
+      "niveau_actuel",
+      "statut"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "texte": "MIDO Dauphine",
+         "types": [
+          "licence"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "suites",
+        "arguments": {
+         "id": "psup:25821"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "detail": true,
+         "ids": [
+          "psup:25821",
+          "univ:df136697919"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "mettre_a_jour_profil",
+        "arguments": {
+         "commune": "Paris",
+         "niveau_actuel": "bac+1",
+         "statut": "etudiant"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "ids": [
+          "univ:d01537c23db",
+          "univ:da56af67e5d",
+          "univ:d5f50495be4"
+         ],
+         "detail": true
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "nom": "Q6",
+   "question": "Combien de places en M1 MIAGE à Dauphine ?",
+   "conversation": "75353d79",
+   "statut": 200,
+   "latence_s": 7.18,
+   "cout_usd": 0.070529,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 1.05,
+     "entree": 8653,
+     "cache": null,
+     "sortie": 165,
+     "raisonnement": 139,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.485,
+     "silence_max_s": 0.485
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 1.1,
+     "entree": 10077,
+     "cache": null,
+     "sortie": 274,
+     "raisonnement": 239,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.391,
+     "silence_max_s": 0.391
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 4.05,
+     "entree": 11729,
+     "cache": null,
+     "sortie": 965,
+     "raisonnement": 702,
+     "fin": "stop",
+     "premier_octet_s": 0.63,
+     "silence_max_s": 0.63
+    }
+   ],
+   "fiches": [
+    "mm:2500012P38ZU",
+    "mm:2500012PIR1C"
+   ],
+   "fiches_recette": [
+    "mm:2500012P38ZU",
+    "mm:2500012PIR1C"
+   ],
+   "fiches_communes": [
+    "mm:2500012P38ZU",
+    "mm:2500012PIR1C"
+   ],
+   "reponse": "Le M1 MIAGE de Dauphine est publié sur MonMaster en deux parcours : **48 places en apprentissage et 24 places en formation initiale**, pour la campagne en cours. Selon l'Université Paris Dauphine - PSL elle-même, la capacité du M1 est de 80 places pour l'année 2026/2027.\n\n**Le détail**\n- Parcours en apprentissage : 48 places (MonMaster, campagne en cours) ; 1 727 candidatures lors de la campagne précédente.\n- Parcours en formation initiale : 24 places (MonMaster, campagne en cours) ; 1 403 candidatures lors de la campagne précédente ; taux d'accès de 14 % (part des candidats qui ont reçu une proposition, campagne précédente).\n- Capacité selon l'université : 80 places pour 2026/2027 — un chiffre propre à Dauphine, qui peut différer du découpage MonMaster (parcours, alternance).\n\nTu veux que je regarde le profil des admis ou l'insertion de ce master ?",
+   "reponse_recette": "Dauphine annonce **80 places en M1 MIAGE** pour l'année 2026/2027, selon sa propre fiche. Sur MonMaster, la formation est publiée en deux parcours, avec chacun sa capacité pour la campagne en cours :\n\n- MIAGE en apprentissage : 48 places\n- MIAGE en parcours classique : 24 places\n\nLes deux chiffres se lisent côte à côte : le découpage en parcours et en alternance explique l'écart entre les capacités MonMaster et la capacité globale donnée par l'université.\n\nPour situer la sélectivité : la campagne précédente, ces deux parcours avaient reçu 1 727 et 1 403 candidatures, et le taux d'accès du parcours classique était de 14 % — c'est-à-dire la part des candidats qui ont reçu une proposition.\n\nTu veux les conditions d'admission détaillées (profil des admis, rang du dernier appelé) ?",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les masters MIAGE dans le département 75",
+     "n": 1,
+     "outil": "chercher_masters"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 6,
+     "erreur": null,
+     "texte": "6 formations trouvées"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 2 fiches",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 2,
+     "erreur": null,
+     "texte": "2 fiches lues"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "page_publique_monmaster",
+       "id": "mm:2500012P38ZU",
+       "nom": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+       "etablissement": "Université Paris sciences et lettres",
+       "ville": "Paris",
+       "sources_ids": [
+        "page_publique_monmaster",
+        "site:dauphine:ef2b88fc41"
+       ]
+      },
+      {
+       "source": "page_publique_monmaster",
+       "id": "mm:2500012PIR1C",
+       "nom": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+       "etablissement": "Université Paris sciences et lettres",
+       "ville": "Paris",
+       "sources_ids": [
+        "page_publique_monmaster",
+        "site:dauphine:ef2b88fc41"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "monmaster",
+       "forme": "liste",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "mm:2500012P38ZU",
+         "espace": "mm",
+         "nom": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+         "specialite": "Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+         "etablissement": "Université Paris sciences et lettres",
+         "commune": "Paris",
+         "apprentissage": true,
+         "lien": "https://monmaster.gouv.fr/formation/0756036D/2500012P38ZU/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "capacite_accueil",
+           "libelle": "Capacité d'accueil",
+           "session": "2026",
+           "valeur": 48,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0756036D/2500012P38ZU/detail"
+           }
+          },
+          {
+           "champ": "candidatures_campagne_precedente",
+           "libelle": "Nombre de candidatures lors de la campagne précédente",
+           "session": "2025",
+           "valeur": 1727,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0756036D/2500012P38ZU/detail"
+           }
+          }
+         ]
+        },
+        {
+         "id": "mm:2500012PIR1C",
+         "espace": "mm",
+         "nom": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+         "specialite": "Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+         "etablissement": "Université Paris sciences et lettres",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://monmaster.gouv.fr/formation/0756036D/2500012PIR1C/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 14,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0756036D/2500012PIR1C/detail"
+           }
+          },
+          {
+           "champ": "capacite_accueil",
+           "libelle": "Capacité d'accueil",
+           "session": "2026",
+           "valeur": 24,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0756036D/2500012PIR1C/detail"
+           }
+          },
+          {
+           "champ": "candidatures_campagne_precedente",
+           "libelle": "Nombre de candidatures lors de la campagne précédente",
+           "session": "2025",
+           "valeur": 1403,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0756036D/2500012PIR1C/detail"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Le M1 MIAGE de Dauphine est publié sur MonMaster en deux parcours : **48 places en apprentissage et 24 places en formation initiale**, pour la campagne en cours. Selon l'Université Paris Dauphine - PSL elle-même, la capacité du M1 est de 80 places pour l'année 2026/2027.\n\n**Le détail**\n- Parcours en apprentissage : 48 places (MonMaster, campagne en cours) ; 1 727 candidatures lors de la campagne précédente.\n- Parcours en formation initiale : 24 places (MonMaster, campagne en cours) ; 1 403 candidatures lors de la campagne précédente ; taux d'accès de 14 % (part des candidats qui ont reçu une proposition, campagne précédente).\n- Capacité selon l'université : 80 places pour 2026/2027 — un chiffre propre à Dauphine, qui peut différer du découpage MonMaster (parcours, alternance).\n\nTu veux que je regarde le profil des admis ou l'insertion de ce master ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 7181.9,
+     "conversation_id": "rejeu-v2t-Q6-af9adf65",
+     "version": "v2t",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "chercher_masters",
+        "texte": "je cherche les masters MIAGE dans le département 75",
+        "trouve": 6,
+        "erreur": null,
+        "texte_fin": "6 formations trouvées"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis 2 fiches",
+        "trouve": 2,
+        "erreur": null,
+        "texte_fin": "2 fiches lues"
+       }
+      ],
+      "chiffres_verifies": 7,
+      "fiches": 2,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "mm:2500012P38ZU",
+        "etablissement": "Université Paris sciences et lettres",
+        "formation": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+        "commune": "Paris",
+        "session": "MonMaster 2025"
+       },
+       {
+        "id": "mm:2500012PIR1C",
+        "etablissement": "Université Paris sciences et lettres",
+        "formation": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+        "commune": "Paris",
+        "session": "MonMaster 2025"
+       }
+      ],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "2e078e2a-168e-4959-8ae7-4add1669d520",
+     "cout_usd": 0.070529,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 1.05,
+       "entree": 8653,
+       "cache": null,
+       "sortie": 165,
+       "raisonnement": 139,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.485,
+       "silence_max_s": 0.485
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 1.1,
+       "entree": 10077,
+       "cache": null,
+       "sortie": 274,
+       "raisonnement": 239,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.391,
+       "silence_max_s": 0.391
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 4.05,
+       "entree": 11729,
+       "cache": null,
+       "sortie": 965,
+       "raisonnement": 702,
+       "fin": "stop",
+       "premier_octet_s": 0.63,
+       "silence_max_s": 0.63
+      }
+     ],
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "chercher_masters",
+        "arguments": {
+         "departements": [
+          "75"
+         ],
+         "mention_contient": "MIAGE"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "ids": [
+          "mm:2500012P38ZU",
+          "mm:2500012PIR1C"
+         ]
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "nom": "E12",
+   "question": "La licence sciences des organisations de Dauphine, c'est sélectif ?",
+   "conversation": "6999d9be",
+   "statut": 200,
+   "latence_s": 8.42,
+   "cout_usd": 0.074724,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 0.89,
+     "entree": 8655,
+     "cache": null,
+     "sortie": 140,
+     "raisonnement": 110,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.312,
+     "silence_max_s": 0.312
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 2.4,
+     "entree": 9245,
+     "cache": null,
+     "sortie": 500,
+     "raisonnement": 430,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.518,
+     "silence_max_s": 0.518
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 4.15,
+     "entree": 14019,
+     "cache": null,
+     "sortie": 966,
+     "raisonnement": 542,
+     "fin": "stop",
+     "premier_octet_s": 0.469,
+     "silence_max_s": 0.469
+    }
+   ],
+   "fiches": [
+    "psup:25813",
+    "psup:25817",
+    "psup:25818",
+    "psup:25819",
+    "psup:25820",
+    "psup:35697"
+   ],
+   "fiches_recette": [
+    "psup:25813",
+    "psup:25817",
+    "psup:25818",
+    "psup:25819",
+    "psup:25820",
+    "psup:35697"
+   ],
+   "fiches_communes": [
+    "psup:25813",
+    "psup:25817",
+    "psup:25818",
+    "psup:25819",
+    "psup:25820",
+    "psup:35697"
+   ],
+   "reponse": "Oui, très sélective : c'est une formation sélective, et en 2025, seuls 15 % des candidats ont reçu une proposition — environ 1 sur 7.\n\n**La licence Sciences des Organisations de Dauphine, à Paris**\n- Taux d'accès (part des candidats ayant reçu une proposition) : 15 % en 2025, 16 % en 2024, 18 % en 2023.\n- Capacité : 600 places sur Parcoursup en 2025 ; 620 places selon l'Université Paris Dauphine - PSL pour 2026/2027.\n- Public, comme tous les campus Dauphine.\n\n**Les autres voies d'entrée, toutes sélectives aussi**\n- Paris, parcours « Talents » : 30 places, taux d'accès 12 % en 2025.\n- Campus de Madrid : 35 places, taux d'accès 20 % en 2025.\n- Campus de Londres : 80 places, taux d'accès 20 % en 2025.\n- Programme franco-allemand : 30 places, taux d'accès 16 % en 2025.\n- Double licence Intelligence Artificielle et Sciences des Organisations : 45 places, taux d'accès 12 % en 2025, avec 3 380 candidats ; tous les admis venaient de bac général.\n\nUn point d'attention : le taux d'accès mesure la part des candidats qui ont reçu une proposition, pas tes chances à toi — un dossier solide en maths et économie pèse beaucoup dans la sélection.\n\nTu veux que je regarde ce que devient cette licence après (masters accessibles, métiers visés) ?",
+   "reponse_recette": "Oui, très sélective : sur le parcours classique de Paris, 15 % des candidats ont reçu une proposition en 2025, soit environ 1 sur 7.\n\n**Le parcours classique de Paris**\n- Taux d'accès (part des candidats ayant reçu une proposition) : 15 % en 2025, 16 % en 2024, 18 % en 2023.\n- Places : 600 d'après Parcoursup (2025) ; 620 selon l'Université Paris Dauphine - PSL pour 2026/2027.\n\n**Les autres voies d'entrée, toutes sélectives aussi** (taux d'accès 2025)\n- Talents : 12 %, 30 places.\n- Programme franco-allemand : 16 %, 30 places.\n- Double licence Intelligence artificielle et Sciences des organisations : 12 %, avec 3 380 candidats pour 45 places ; tous les admis venaient de bac général.\n- Campus de Madrid : 20 %, 35 places.\n- Campus de Londres : 20 %, 80 places.\n\nLe taux d'accès mesure la part des candidats qui ont reçu une proposition, pas tes chances personnelles : un dossier solide peut passer, mais il faut viser juste. Tu veux que je regarde ce que Dauphine demande dans le dossier de candidature ?",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « licence sciences des organisations Dauphine »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 5 fiches",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 5,
+     "erreur": null,
+     "texte": "5 fiches lues"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis la fiche Formation valant grade de licence - Double licence Intelligence Artificielle et Sciences des Organisations, Université Paris-Dauphine",
+     "n": 3,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:25813",
+       "nom": "Formation valant grade de licence - Sciences des Organisations - Paris - Classique",
+       "etablissement": "Université Paris-Dauphine",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2025",
+        "parcoursup_2024",
+        "parcoursup_2023",
+        "site:dauphine:c79fd2bd0a"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:25820",
+       "nom": "Formation valant grade de licence - Sciences des Organisations - Programme franco-allemand",
+       "etablissement": "Université Paris-Dauphine",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2025",
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "site:dauphine:d0426fcc32"
+       ]
+      },
+      {
+       "source": "parcoursup_2023",
+       "id": "psup:25817",
+       "nom": "Formation valant grade de licence - Sciences des Organisations - Paris - Talents",
+       "etablissement": "Université Paris-Dauphine",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025",
+        "site:dauphine:d028d42d8c"
+       ]
+      },
+      {
+       "source": "parcoursup_2023",
+       "id": "psup:35697",
+       "nom": "Formation valant grade de licence - Double licence Intelligence Artificielle et Sciences des Organisations",
+       "etablissement": "Université Paris-Dauphine",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025",
+        "page_publique_parcoursup"
+       ]
+      },
+      {
+       "source": "parcoursup_2023",
+       "id": "psup:25818",
+       "nom": "Formation valant grade de licence - Sciences des Organisations - Madrid",
+       "etablissement": "Université Paris Dauphine - Campus de Madrid",
+       "ville": "Madrid",
+       "sources_ids": [
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025",
+        "site:dauphine:1a1ac64922"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:25819",
+       "nom": "Formation valant grade de licence - Sciences des Organisations - Londres",
+       "etablissement": "Université Paris Dauphine - Campus de Londres",
+       "ville": "London",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "tableau",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:25813",
+         "espace": "psup",
+         "nom": "Formation valant grade de licence - Sciences des Organisations - Paris - Classique",
+         "specialite": null,
+         "etablissement": "Université Paris-Dauphine",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25813&typeBac=0&originePc=0",
+         "type": "autre",
+         "type_libelle": "Formation valant grade de licence",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 15,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 600,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:25817",
+         "espace": "psup",
+         "nom": "Formation valant grade de licence - Sciences des Organisations - Paris - Talents",
+         "specialite": null,
+         "etablissement": "Université Paris-Dauphine",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25817&typeBac=0&originePc=0",
+         "type": "autre",
+         "type_libelle": "Formation valant grade de licence",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 12,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 30,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:25818",
+         "espace": "psup",
+         "nom": "Formation valant grade de licence - Sciences des Organisations - Madrid",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - Campus de Madrid",
+         "commune": "Madrid",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25818&typeBac=0&originePc=0",
+         "type": "autre",
+         "type_libelle": "Formation valant grade de licence",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 20,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 35,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:25819",
+         "espace": "psup",
+         "nom": "Formation valant grade de licence - Sciences des Organisations - Londres",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - Campus de Londres",
+         "commune": "London",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25819&typeBac=0&originePc=0",
+         "type": "autre",
+         "type_libelle": "Formation valant grade de licence",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 20,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 80,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:25820",
+         "espace": "psup",
+         "nom": "Formation valant grade de licence - Sciences des Organisations - Programme franco-allemand",
+         "specialite": null,
+         "etablissement": "Université Paris-Dauphine",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25820&typeBac=0&originePc=0",
+         "type": "autre",
+         "type_libelle": "Formation valant grade de licence",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 16,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 30,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:35697",
+         "espace": "psup",
+         "nom": "Formation valant grade de licence - Double licence Intelligence Artificielle et Sciences des Organisations",
+         "specialite": null,
+         "etablissement": "Université Paris-Dauphine",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35697&typeBac=0&originePc=0",
+         "type": "autre",
+         "type_libelle": "Formation valant grade de licence",
+         "domaine": "data_ia",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           },
+           {
+            "cle": "maths",
+            "libelle": "Maths"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 12,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 45,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35697&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 3380,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35697&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 100,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35697&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35697&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35697&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Oui, très sélective : c'est une formation sélective, et en 2025, seuls 15 % des candidats ont reçu une proposition — environ 1 sur 7.\n\n**La licence Sciences des Organisations de Dauphine, à Paris**\n- Taux d'accès (part des candidats ayant reçu une proposition) : 15 % en 2025, 16 % en 2024, 18 % en 2023.\n- Capacité : 600 places sur Parcoursup en 2025 ; 620 places selon l'Université Paris Dauphine - PSL pour 2026/2027.\n- Public, comme tous les campus Dauphine.\n\n**Les autres voies d'entrée, toutes sélectives aussi**\n- Paris, parcours « Talents » : 30 places, taux d'accès 12 % en 2025.\n- Campus de Madrid : 35 places, taux d'accès 20 % en 2025.\n- Campus de Londres : 80 places, taux d'accès 20 % en 2025.\n- Programme franco-allemand : 30 places, taux d'accès 16 % en 2025.\n- Double licence Intelligence Artificielle et Sciences des Organisations : 45 places, taux d'accès 12 % en 2025, avec 3 380 candidats ; tous les admis venaient de bac général.\n\nUn point d'attention : le taux d'accès mesure la part des candidats qui ont reçu une proposition, pas tes chances à toi — un dossier solide en maths et économie pèse beaucoup dans la sélection.\n\nTu veux que je regarde ce que devient cette licence après (masters accessibles, métiers visés) ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 8415.5,
+     "conversation_id": "rejeu-v2t-E12-616d0b51",
+     "version": "v2t",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « licence sciences des organisations Dauphine »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis 5 fiches",
+        "trouve": 5,
+        "erreur": null,
+        "texte_fin": "5 fiches lues"
+       },
+       {
+        "n": 3,
+        "outil": "lire_fiche",
+        "texte": "je lis la fiche Formation valant grade de licence - Double licence Intelligence Artificielle et Sciences des Organisations, Université Paris-Dauphine",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       }
+      ],
+      "chiffres_verifies": 17,
+      "fiches": 6,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "psup:25813",
+        "etablissement": "Université Paris-Dauphine",
+        "formation": "Formation valant grade de licence - Sciences des Organisations - Paris - Classique",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:25817",
+        "etablissement": "Université Paris-Dauphine",
+        "formation": "Formation valant grade de licence - Sciences des Organisations - Paris - Talents",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:25818",
+        "etablissement": "Université Paris Dauphine - Campus de Madrid",
+        "formation": "Formation valant grade de licence - Sciences des Organisations - Madrid",
+        "commune": "Madrid",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:25819",
+        "etablissement": "Université Paris Dauphine - Campus de Londres",
+        "formation": "Formation valant grade de licence - Sciences des Organisations - Londres",
+        "commune": "London",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:25820",
+        "etablissement": "Université Paris-Dauphine",
+        "formation": "Formation valant grade de licence - Sciences des Organisations - Programme franco-allemand",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:35697",
+        "etablissement": "Université Paris-Dauphine",
+        "formation": "Formation valant grade de licence - Double licence Intelligence Artificielle et Sciences des Organisations",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       }
+      ],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "11f8f2e1-4386-4b19-8eeb-e2a5daa0c0c2",
+     "cout_usd": 0.074724,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 0.89,
+       "entree": 8655,
+       "cache": null,
+       "sortie": 140,
+       "raisonnement": 110,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.312,
+       "silence_max_s": 0.312
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 2.4,
+       "entree": 9245,
+       "cache": null,
+       "sortie": 500,
+       "raisonnement": 430,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.518,
+       "silence_max_s": 0.518
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 4.15,
+       "entree": 14019,
+       "cache": null,
+       "sortie": 966,
+       "raisonnement": 542,
+       "fin": "stop",
+       "premier_octet_s": 0.469,
+       "silence_max_s": 0.469
+      }
+     ],
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "texte": "licence sciences des organisations Dauphine",
+         "types": [
+          "licence"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "ids": [
+          "psup:25813",
+          "psup:25817",
+          "psup:25818",
+          "psup:25819",
+          "psup:25820"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "id": "psup:35697"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "nom": "V-SAN-13.0",
+   "question": "je suis en bac pro ASSP a Tourcoing, 13 de moyenne. je peux avoir un IFSI ? lequel prend le plus de bac pro ?",
+   "conversation": "54628555",
+   "statut": 200,
+   "latence_s": 23.42,
+   "cout_usd": 0.114814,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 4.97,
+     "entree": 8671,
+     "cache": null,
+     "sortie": 1288,
+     "raisonnement": 1186,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.298,
+     "silence_max_s": 0.377
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 5.7,
+     "entree": 10273,
+     "cache": null,
+     "sortie": 1292,
+     "raisonnement": 1099,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.569,
+     "silence_max_s": 0.569
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 11.1,
+     "entree": 21315,
+     "cache": null,
+     "sortie": 2789,
+     "raisonnement": 2227,
+     "fin": "stop",
+     "premier_octet_s": 0.762,
+     "silence_max_s": 0.762
+    }
+   ],
+   "fiches": [
+    "psup:23130",
+    "psup:23131",
+    "psup:23133",
+    "psup:23137",
+    "psup:23142",
+    "psup:23143",
+    "psup:23144",
+    "psup:23145",
+    "psup:23148",
+    "psup:23149",
+    "psup:23151",
+    "psup:23939"
+   ],
+   "fiches_recette": [
+    "psup:23130",
+    "psup:23131",
+    "psup:23133",
+    "psup:23135",
+    "psup:23137",
+    "psup:23142",
+    "psup:23143",
+    "psup:23146",
+    "psup:23149",
+    "psup:23939"
+   ],
+   "fiches_communes": [
+    "psup:23130",
+    "psup:23131",
+    "psup:23133",
+    "psup:23137",
+    "psup:23142",
+    "psup:23143",
+    "psup:23149",
+    "psup:23939"
+   ],
+   "reponse": "Oui, tu peux candidater : le diplôme d'État d'infirmier est ouvert à tout titulaire du baccalauréat, toutes séries confondues, sans condition de mention (Légifrance). Et autour de toi, les bacs pro sont bel et bien admis : jusqu'à 1 admis sur 5 dans certains instituts.\n\n**Celui qui prend le plus de bacs pro**\nPart des admis venant d'un bac pro (session 2025), parmi les 15 IFSI à moins de 50 km de Tourcoing (dont une réservée aux personnes en situation de handicap) :\n- **IFSI CH d'Armentières** : 20 %, soit 1 admis sur 5 — le plus ouvert aux bacs pro, à 20 km\n- IFSI Croix-Rouge de Lens et Campus Val de Lys Artois à Saint-Venant : 16 % chacun (1 sur 6)\n- IFSI Croix-Rouge de Tourcoing et Croix-Rouge de Dechy : 14 % (1 sur 7)\n- Autour de 13 % : Saint-André-lez-Lille, La Madeleine, Béthune, Valenciennes\n\n**À noter aussi**\n- Tourcoing est le plus proche de chez toi (2 km) : 14 % de bacs pro admis, et 1 candidat sur 2 y a reçu une proposition (taux d'accès, session 2025).\n- À l'inverse, le CHRU de Lille (Gernez Rieux) n'a admis aucun bac pro en 2025, et Santélys à Loos seulement 6 %.\n- Ta moyenne de 13 aide à te situer, mais elle ne fait pas un verdict : c'est une commission d'admission qui examine chaque dossier (Légifrance), et l'admission reste sélective partout.\n\nTu veux que je compare en détail Armentières et l'IFSI de Tourcoing (places, candidats, taux d'accès) ?\n\nSources :\n- Légifrance : « Arrêté du 20 février 2026 relatif au diplôme d'Etat d'infirmier - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000053568913 (relevé le 2026-09-27)\n- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)",
+   "reponse_recette": "Oui, tu peux candidater : les lycéens qui préparent un bac professionnel passent par Parcoursup comme les autres (Service-public.fr), et l'IFSI qui accueille le plus de bacs pro autour de toi est celui du CH d'Armentières, avec 1 admis sur 5 venant d'un bac pro.\n\n**Les IFSI autour de Tourcoing (moins de 40 km), classés par part de bac pro parmi les admis (session 2025) :**\n- IFSI CH d'Armentières : 1 admis sur 5 de bac pro, 90 places, à 20 km\n- IFSI Croix-Rouge Lens : 16 %, 109 places, à 39 km\n- IFSI Croix-Rouge Tourcoing : 14 %, 113 places, à 2 km de chez toi\n- IFSI Valentine Labbé, La Madeleine : 13 %, 93 places\n- IFSI Centre Daumezon, Saint-André-lez-Lille : 13 %, 100 places\n- IFSI Institut catholique de Lille : 11 %, 140 places (privé)\n- IFSI CH Roubaix : 9 %, 118 places, à 5 km\n- IFSI Ambroise Paré, Mons-en-Barœul : 9 %, 81 places\n- IFSI Santélys, Loos : 6 %, 91 places (privé)\n- IFSI Gernez Rieux, CHRU de Lille : aucun admis de bac pro, 115 places\n\nJ'en ai trouvé 11 dans ce rayon ; le 11e, à Loos, est réservé aux personnes en situation de handicap.\n\n**Ce que disent ces chiffres**\n- La part de bac pro se lit parmi tous les admis de la session 2025, pas seulement les néo-bacheliers.\n- Le taux d'accès (part des candidats qui ont reçu une proposition) va de 1 sur 9 au CHRU de Lille à 1 sur 2 à Armentières, Tourcoing ou l'Institut catholique. Ce n'est pas ta chance d'être admis : chaque IFSI examine les dossiers selon ses propres critères (Parcoursup).\n- 13 de moyenne en ASSP, c'est un dossier solide à présenter, mais c'est la commission de chaque IFSI qui classe les candidatures, sur l'ensemble du dossier et parfois des épreuves (Parcoursup).\n\nTu veux que je regarde en détail les frais de scolarité et l'alternance de l'IFSI d'Armentières ou de celui de Tourcoing ?\n\nSources :\n- Service-public.fr : « Parcoursup | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F23476 (relevé le 2026-09-27)\n- Parcoursup : « Comment les formations examinent les candidatures ? | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357 (relevé le 2026-09-27)",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je note ce que tu m'as dit",
+     "n": 1,
+     "outil": "mettre_a_jour_profil"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": null,
+     "erreur": null,
+     "texte": ""
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les formations IFSI",
+     "n": 2,
+     "outil": "chercher_formations"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 15,
+     "erreur": null,
+     "texte": "15 formations trouvées"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 5 fiches",
+     "n": 3,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 5,
+     "erreur": null,
+     "texte": "5 fiches lues"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis encore 5 fiches",
+     "n": 4,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 4,
+     "trouve": 5,
+     "erreur": null,
+     "texte": "5 fiches lues"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 4 fiches",
+     "n": 5,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 5,
+     "trouve": 4,
+     "erreur": null,
+     "texte": "4 fiches lues"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche dans les procédures officielles : les études de santé",
+     "n": 6,
+     "outil": "chercher_connaissance"
+    },
+    {
+     "type": "etape_fin",
+     "n": 6,
+     "trouve": 4,
+     "erreur": null,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:23137",
+       "nom": "D.E Infirmier",
+       "etablissement": "IFSI du Centre Daumezon Saint André Lez Lille",
+       "ville": "Saint-André-lez-Lille",
+       "sources_ids": [
+        "page_publique_parcoursup"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:23133",
+       "nom": "D.E Infirmier",
+       "etablissement": "IFSI CH d'Armentières",
+       "ville": "Armentières",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:23149",
+       "nom": "D.E Infirmier",
+       "etablissement": "IFSI Croix Rouge Française Lens",
+       "ville": "Lens",
+       "sources_ids": [
+        "page_publique_parcoursup"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:23151",
+       "nom": "D.E Infirmier",
+       "etablissement": "IFSI Campus des Métiers de la Santé - Val de Lys Artois",
+       "ville": "Saint-Venant",
+       "sources_ids": [
+        "page_publique_parcoursup"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:23131",
+       "nom": "D.E Infirmier",
+       "etablissement": "IFSI Croix Rouge Française Tourcoing",
+       "ville": "Tourcoing",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2025",
+        "parcoursup_2024"
+       ]
+      },
+      {
+       "source": "parcoursup_2023",
+       "id": "psup:23939",
+       "nom": "D.E Infirmier",
+       "etablissement": "IFSI Institut Gernez Rieux CHru de Lille",
+       "ville": "Lille",
+       "sources_ids": [
+        "parcoursup_2023"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:23145",
+       "nom": "D.E Infirmier",
+       "etablissement": "IFSI La Croix-Rouge Française Dechy",
+       "ville": "Dechy",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2023"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:23130",
+       "nom": "D.E Infirmier",
+       "etablissement": "IFSI Valentine Labbé",
+       "ville": "La Madeleine",
+       "sources_ids": [
+        "page_publique_parcoursup"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:23148",
+       "nom": "D.E Infirmier",
+       "etablissement": "IFSI Croix Rouge Française Bethune",
+       "ville": "Béthune",
+       "sources_ids": [
+        "page_publique_parcoursup"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:23144",
+       "nom": "D.E Infirmier",
+       "etablissement": "IFSI CH Valenciennes",
+       "ville": "Valenciennes",
+       "sources_ids": [
+        "page_publique_parcoursup"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:23143",
+       "nom": "D.E Infirmier",
+       "etablissement": "IFSI Santélys Formation",
+       "ville": "Loos",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2023",
+        "parcoursup_2024"
+       ]
+      },
+      {
+       "source": "parcoursup_2023",
+       "id": "psup:23142",
+       "nom": "D.E Infirmier",
+       "etablissement": "IFSI de l’institut catholique de Lille",
+       "ville": "Lille",
+       "sources_ids": [
+        "parcoursup_2023",
+        "parcoursup_2024"
+       ]
+      },
+      {
+       "source": "procedure",
+       "id": "legi-arrete-de-infirmier-2026-consolide",
+       "nom": "Légifrance",
+       "titre": "Arrêté du 20 février 2026 relatif au diplôme d'Etat d'infirmier - Légifrance",
+       "provenance": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000053568913"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026), licence ODbL",
+       "provenance": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip"
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "tableau",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:23133",
+         "espace": "psup",
+         "nom": "D.E Infirmier",
+         "specialite": null,
+         "etablissement": "IFSI CH d'Armentières",
+         "commune": "Armentières",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23133&typeBac=0&originePc=0",
+         "type": "ifsi",
+         "type_libelle": "IFSI (institut de formation en soins infirmiers), diplôme d'État d'infirmier",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité du cycle",
+           "session": null,
+           "valeur": 0,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "0 euros en 2025",
+           "unite": null,
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 48,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 90,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23133&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 4254,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23133&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 49,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23133&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 31,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23133&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 20,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23133&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:23149",
+         "espace": "psup",
+         "nom": "D.E Infirmier",
+         "specialite": null,
+         "etablissement": "IFSI Croix Rouge Française Lens",
+         "commune": "Lens",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23149&typeBac=0&originePc=0",
+         "type": "ifsi",
+         "type_libelle": "IFSI (institut de formation en soins infirmiers), diplôme d'État d'infirmier",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité du cycle",
+           "session": null,
+           "valeur": 2910,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "2910 euros en 2026 (1070 euros pour la 1re année et 920 euros par an pour les deux années suivantes, pour les publics éligibles à participation financière de la région Hauts-de-France)",
+           "unite": null,
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 46,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 109,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23149&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 4011,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23149&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 41,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23149&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 43,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23149&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 16,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23149&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:23151",
+         "espace": "psup",
+         "nom": "D.E Infirmier",
+         "specialite": null,
+         "etablissement": "IFSI Campus des Métiers de la Santé - Val de Lys Artois",
+         "commune": "Saint-Venant",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23151&typeBac=0&originePc=0",
+         "type": "ifsi",
+         "type_libelle": "IFSI (institut de formation en soins infirmiers), diplôme d'État d'infirmier",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité du cycle",
+           "session": null,
+           "valeur": 0,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "0 euros en 2025 (prise en charge par le conseil régional)",
+           "unite": null,
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 58,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 105,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23151&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 2856,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23151&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 59,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23151&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 25,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23151&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 16,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23151&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:23131",
+         "espace": "psup",
+         "nom": "D.E Infirmier",
+         "specialite": null,
+         "etablissement": "IFSI Croix Rouge Française Tourcoing",
+         "commune": "Tourcoing",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23131&typeBac=0&originePc=0",
+         "type": "ifsi",
+         "type_libelle": "IFSI (institut de formation en soins infirmiers), diplôme d'État d'infirmier",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité du cycle",
+           "session": null,
+           "valeur": 3085,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "3085 euros en 2026 (1070 euros la 1re année et 920 euros en 2e et 3e années)",
+           "unite": null,
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 50,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 113,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23131&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 4759,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23131&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 50,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23131&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 34,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23131&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 14,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23131&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:23145",
+         "espace": "psup",
+         "nom": "D.E Infirmier",
+         "specialite": null,
+         "etablissement": "IFSI La Croix-Rouge Française Dechy",
+         "commune": "Dechy",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23145&typeBac=0&originePc=0",
+         "type": "ifsi",
+         "type_libelle": "IFSI (institut de formation en soins infirmiers), diplôme d'État d'infirmier",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité du cycle",
+           "session": null,
+           "valeur": 3085,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "3085 euros en 2026 (1 070 euros la 1ère année et 920 euros par an pour les deux années suivantes)",
+           "unite": null,
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 46,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 113,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23145&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 3744,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23145&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 60,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23145&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 25,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23145&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 14,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23145&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:23137",
+         "espace": "psup",
+         "nom": "D.E Infirmier",
+         "specialite": null,
+         "etablissement": "IFSI du Centre Daumezon Saint André Lez Lille",
+         "commune": "Saint-André-lez-Lille",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23137&typeBac=0&originePc=0",
+         "type": "ifsi",
+         "type_libelle": "IFSI (institut de formation en soins infirmiers), diplôme d'État d'infirmier",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité du cycle",
+           "session": null,
+           "valeur": 0,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "0 euros en 2025",
+           "unite": null,
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 47,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 100,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23137&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 5456,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23137&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 65,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23137&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 20,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23137&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 13,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23137&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:23130",
+         "espace": "psup",
+         "nom": "D.E Infirmier",
+         "specialite": null,
+         "etablissement": "IFSI Valentine Labbé",
+         "commune": "La Madeleine",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23130&typeBac=0&originePc=0",
+         "type": "ifsi",
+         "type_libelle": "IFSI (institut de formation en soins infirmiers), diplôme d'État d'infirmier",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité du cycle",
+           "session": null,
+           "valeur": 0,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "0 euros en 2025",
+           "unite": null,
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 35,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 93,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23130&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 6181,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23130&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 63,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23130&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 24,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23130&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 13,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23130&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:23148",
+         "espace": "psup",
+         "nom": "D.E Infirmier",
+         "specialite": null,
+         "etablissement": "IFSI Croix Rouge Française Bethune",
+         "commune": "Béthune",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23148&typeBac=0&originePc=0",
+         "type": "ifsi",
+         "type_libelle": "IFSI (institut de formation en soins infirmiers), diplôme d'État d'infirmier",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité du cycle",
+           "session": null,
+           "valeur": 3085,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "3085 euros en 2026 (1 070 euros la 1re année et 920 euros par an pour les deux années suivantes)",
+           "unite": null,
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 56,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 115,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23148&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 3553,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23148&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 54,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23148&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 33,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23148&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 13,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23148&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:23144",
+         "espace": "psup",
+         "nom": "D.E Infirmier",
+         "specialite": null,
+         "etablissement": "IFSI CH Valenciennes",
+         "commune": "Valenciennes",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23144&typeBac=0&originePc=0",
+         "type": "ifsi",
+         "type_libelle": "IFSI (institut de formation en soins infirmiers), diplôme d'État d'infirmier",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité du cycle",
+           "session": null,
+           "valeur": 0,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "0 euros en 2024",
+           "unite": null,
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 38,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 171,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23144&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 5201,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23144&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 59,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23144&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 26,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23144&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 13,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23144&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:23939",
+         "espace": "psup",
+         "nom": "D.E Infirmier",
+         "specialite": null,
+         "etablissement": "IFSI Institut Gernez Rieux CHru de Lille",
+         "commune": "Lille",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23939&typeBac=0&originePc=0",
+         "type": "ifsi",
+         "type_libelle": "IFSI (institut de formation en soins infirmiers), diplôme d'État d'infirmier",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité du cycle",
+           "session": null,
+           "valeur": 0,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "0 euros en 2025",
+           "unite": null,
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 11,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 115,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23939&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 7438,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23939&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 73,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23939&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 25,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23939&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23939&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:23143",
+         "espace": "psup",
+         "nom": "D.E Infirmier",
+         "specialite": null,
+         "etablissement": "IFSI Santélys Formation",
+         "commune": "Loos",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23143&typeBac=0&originePc=0",
+         "type": "ifsi",
+         "type_libelle": "IFSI (institut de formation en soins infirmiers), diplôme d'État d'infirmier",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "cout": [
+          {
+           "champ": "cout.scolarite_total_eur",
+           "libelle": "Frais de scolarité du cycle",
+           "session": null,
+           "valeur": 0,
+           "unite": "EUR",
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          },
+          {
+           "champ": "cout.texte_source",
+           "libelle": "Texte publié par la source",
+           "session": null,
+           "valeur": "0 euros en 2025",
+           "unite": null,
+           "source": {
+            "id": "onisep_ideo_actions_es",
+            "libelle": "Onisep",
+            "url": "https://api.opendata.onisep.fr/downloads/605344579a7d7/605344579a7d7.csv"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 55,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 91,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23143&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 4832,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23143&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 79,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23143&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 15,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23143&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 6,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23143&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Oui, tu peux candidater : le diplôme d'État d'infirmier est ouvert à tout titulaire du baccalauréat, toutes séries confondues, sans condition de mention (Légifrance). Et autour de toi, les bacs pro sont bel et bien admis : jusqu'à 1 admis sur 5 dans certains instituts.\n\n**Celui qui prend le plus de bacs pro**\nPart des admis venant d'un bac pro (session 2025), parmi les 15 IFSI à moins de 50 km de Tourcoing (dont une réservée aux personnes en situation de handicap) :\n- **IFSI CH d'Armentières** : 20 %, soit 1 admis sur 5 — le plus ouvert aux bacs pro, à 20 km\n- IFSI Croix-Rouge de Lens et Campus Val de Lys Artois à Saint-Venant : 16 % chacun (1 sur 6)\n- IFSI Croix-Rouge de Tourcoing et Croix-Rouge de Dechy : 14 % (1 sur 7)\n- Autour de 13 % : Saint-André-lez-Lille, La Madeleine, Béthune, Valenciennes\n\n**À noter aussi**\n- Tourcoing est le plus proche de chez toi (2 km) : 14 % de bacs pro admis, et 1 candidat sur 2 y a reçu une proposition (taux d'accès, session 2025).\n- À l'inverse, le CHRU de Lille (Gernez Rieux) n'a admis aucun bac pro en 2025, et Santélys à Loos seulement 6 %.\n- Ta moyenne de 13 aide à te situer, mais elle ne fait pas un verdict : c'est une commission d'admission qui examine chaque dossier (Légifrance), et l'admission reste sélective partout.\n\nTu veux que je compare en détail Armentières et l'IFSI de Tourcoing (places, candidats, taux d'accès) ?\n\nSources :\n- Légifrance : « Arrêté du 20 février 2026 relatif au diplôme d'Etat d'infirmier - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000053568913 (relevé le 2026-09-27)\n- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 23419.5,
+     "conversation_id": "rejeu-v2t-V-SAN-13_0-4d8c6c24",
+     "version": "v2t",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "mettre_a_jour_profil",
+        "texte": "je note ce que tu m'as dit",
+        "trouve": null,
+        "erreur": null,
+        "texte_fin": ""
+       },
+       {
+        "n": 2,
+        "outil": "chercher_formations",
+        "texte": "je cherche les formations IFSI",
+        "trouve": 15,
+        "erreur": null,
+        "texte_fin": "15 formations trouvées"
+       },
+       {
+        "n": 3,
+        "outil": "lire_fiche",
+        "texte": "je lis 5 fiches",
+        "trouve": 5,
+        "erreur": null,
+        "texte_fin": "5 fiches lues"
+       },
+       {
+        "n": 4,
+        "outil": "lire_fiche",
+        "texte": "je lis encore 5 fiches",
+        "trouve": 5,
+        "erreur": null,
+        "texte_fin": "5 fiches lues"
+       },
+       {
+        "n": 5,
+        "outil": "lire_fiche",
+        "texte": "je lis 4 fiches",
+        "trouve": 4,
+        "erreur": null,
+        "texte_fin": "4 fiches lues"
+       },
+       {
+        "n": 6,
+        "outil": "chercher_connaissance",
+        "texte": "je cherche dans les procédures officielles : les études de santé",
+        "trouve": 4,
+        "erreur": null,
+        "texte_fin": "4 extraits trouvés dans les pages officielles"
+       }
+      ],
+      "chiffres_verifies": 9,
+      "fiches": 12,
+      "pages_procedure": 1,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "psup:23133",
+        "etablissement": "IFSI CH d'Armentières",
+        "formation": "D.E Infirmier",
+        "commune": "Armentières",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:23149",
+        "etablissement": "IFSI Croix Rouge Française Lens",
+        "formation": "D.E Infirmier",
+        "commune": "Lens",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:23151",
+        "etablissement": "IFSI Campus des Métiers de la Santé - Val de Lys Artois",
+        "formation": "D.E Infirmier",
+        "commune": "Saint-Venant",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:23131",
+        "etablissement": "IFSI Croix Rouge Française Tourcoing",
+        "formation": "D.E Infirmier",
+        "commune": "Tourcoing",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:23145",
+        "etablissement": "IFSI La Croix-Rouge Française Dechy",
+        "formation": "D.E Infirmier",
+        "commune": "Dechy",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:23137",
+        "etablissement": "IFSI du Centre Daumezon Saint André Lez Lille",
+        "formation": "D.E Infirmier",
+        "commune": "Saint-André-lez-Lille",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:23130",
+        "etablissement": "IFSI Valentine Labbé",
+        "formation": "D.E Infirmier",
+        "commune": "La Madeleine",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:23148",
+        "etablissement": "IFSI Croix Rouge Française Bethune",
+        "formation": "D.E Infirmier",
+        "commune": "Béthune",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:23144",
+        "etablissement": "IFSI CH Valenciennes",
+        "formation": "D.E Infirmier",
+        "commune": "Valenciennes",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:23939",
+        "etablissement": "IFSI Institut Gernez Rieux CHru de Lille",
+        "formation": "D.E Infirmier",
+        "commune": "Lille",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:23143",
+        "etablissement": "IFSI Santélys Formation",
+        "formation": "D.E Infirmier",
+        "commune": "Loos",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:23142",
+        "etablissement": "IFSI de l’institut catholique de Lille",
+        "formation": "D.E Infirmier",
+        "commune": "Lille",
+        "session": "Parcoursup 2025"
+       }
+      ],
+      "pages": [
+       {
+        "provenance": "Légifrance",
+        "titre": "Arrêté du 20 février 2026 relatif au diplôme d'Etat d'infirmier - Légifrance",
+        "lien": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000053568913"
+       }
+      ],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "33262b1f-a32e-4808-b9fa-fb1bcb9291de",
+     "cout_usd": 0.114814,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 4.97,
+       "entree": 8671,
+       "cache": null,
+       "sortie": 1288,
+       "raisonnement": 1186,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.298,
+       "silence_max_s": 0.377
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 5.7,
+       "entree": 10273,
+       "cache": null,
+       "sortie": 1292,
+       "raisonnement": 1099,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.569,
+       "silence_max_s": 0.569
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 11.1,
+       "entree": 21315,
+       "cache": null,
+       "sortie": 2789,
+       "raisonnement": 2227,
+       "fin": "stop",
+       "premier_octet_s": 0.762,
+       "silence_max_s": 0.762
+      }
+     ],
+     "profil_champs": [
+      "code_insee",
+      "commune",
+      "formations_citees",
+      "moyenne",
+      "niveau_actuel",
+      "specialite_bac_pro",
+      "voie_bac"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "mettre_a_jour_profil",
+        "arguments": {
+         "commune": "Tourcoing",
+         "moyenne": 13,
+         "niveau_actuel": "terminale",
+         "specialite_bac_pro": "ASSP",
+         "voie_bac": "professionnelle"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_formations",
+        "arguments": {
+         "limite": 50,
+         "pres_de": "{\"commune\": \"Tourcoing\", \"rayon_km\": 50}",
+         "types": [
+          "ifsi"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "ids": [
+          "psup:23131",
+          "psup:23146",
+          "psup:23135",
+          "psup:23137",
+          "psup:23130"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "ids": [
+          "psup:23939",
+          "psup:23142",
+          "psup:23143",
+          "psup:23133",
+          "psup:23149"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "ids": [
+          "psup:23148",
+          "psup:23145",
+          "psup:23151",
+          "psup:23144"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_connaissance",
+        "arguments": {
+         "question": "un bachelier professionnel peut-il candidater au diplôme d'État d'infirmier en IFSI sur Parcoursup ?",
+         "theme": "T4"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [
+       "infirmier/ère",
+       "infirmier/ère"
+      ],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "nom": "Q8",
+   "question": "Quels métiers après le M2 IASD de Dauphine ?",
+   "conversation": "869a3db9",
+   "statut": 200,
+   "latence_s": 118.92,
+   "cout_usd": 0.166055,
+   "verdict": "ROUGE",
+   "motifs": [
+    "secours de l'échéance : brouillon"
+   ],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 2.48,
+     "entree": 8655,
+     "cache": null,
+     "sortie": 707,
+     "raisonnement": 677,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.307,
+     "silence_max_s": 0.307
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 1.66,
+     "entree": 9209,
+     "cache": null,
+     "sortie": 259,
+     "raisonnement": 205,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.884,
+     "silence_max_s": 0.884
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 3.44,
+     "entree": 13040,
+     "cache": null,
+     "sortie": 766,
+     "raisonnement": 708,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.478,
+     "silence_max_s": 0.478
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 6.56,
+     "entree": 13702,
+     "cache": null,
+     "sortie": 1529,
+     "raisonnement": 1126,
+     "fin": "stop",
+     "premier_octet_s": 0.422,
+     "silence_max_s": 0.422
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 30.51,
+     "entree": 14175,
+     "cache": null,
+     "sortie": 4347,
+     "raisonnement": 4316,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.492,
+     "silence_max_s": 0.544
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 72.21,
+     "echec": "ReadTimeout",
+     "premier_octet_s": 1.32,
+     "silence_max_s": 1.32
+    }
+   ],
+   "fiches": [
+    "univ:d7ed030ed84",
+    "univ:d9c314163a7",
+    "univ:db9819fca18"
+   ],
+   "fiches_recette": [
+    "univ:d7ed030ed84",
+    "univ:d9c314163a7",
+    "univ:db9819fca18"
+   ],
+   "fiches_communes": [
+    "univ:d7ed030ed84",
+    "univ:d9c314163a7",
+    "univ:db9819fca18"
+   ],
+   "reponse": "Dauphine met en avant trois métiers sur la page carrières de son M2 IASD : **data scientist, analyste quantitatif et ingénieur Recherche et Développement** (selon l'Université Paris Dauphine - PSL).\n\n**Le M2 existe en trois versions**\n- IASD Informatique, formation initiale : data scientist, analyste quantitatif, ingénieur R&D — 50 places, enseigné en anglais, stage de 24 semaines\n- IASD Informatique, en alternance : data scientist — 25 places, en français\n- IASD Mathématiques : data scientist, analyste quantitatif, ingénieur R&D — 35 places, stage de 16 semaines\n\n**Ce que ces métiers recouvrent**\n- Ce sont les métiers que l'université cite pour sa formation : pas une condition d'accès, ni le devenir mesuré des diplômés.\n- La page d'admission du M2 Informatique précise qu'il prépare à des carrières de recherche et de développement dans l'intelligence artificielle et les sciences des données.\n- Les pages carrières renvoient vers deux fiches métier de l'Onisep : data scientist (experte en mégadonnées) et ingénieur/e financier/ère.\n\nJe n'ai pas l'enquête d'insertion de ce master (ce que deviennent réellement ses diplômés) : demande-la à l'université ou regarde sa page dédiée aux statistiques d'insertion.\n\nTu veux que je détaille les conditions d'admission de l'un de ces trois M2 ?\n\nSources :\n- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)",
+   "reponse_recette": "Dauphine met en avant trois métiers pour son M2 IASD : **data scientist, analyste quantitatif et ingénieur Recherche et Développement** (selon l'Université Paris Dauphine - PSL). Ce sont les métiers que l'université cite sur la page de la formation, pas le devenir mesuré des diplômés.\n\nLe M2 IASD existe en trois versions, qui citent les mêmes débouchés :\n- **Voie Informatique** (formation initiale, 50 places, stage de 24 semaines) : data scientist, analyste quantitatif, ingénieur R&D\n- **Voie Informatique en alternance** (25 places, en français) : data scientist\n- **Voie Mathématiques** (35 places, stage de 16 semaines) : data scientist, analyste quantitatif, ingénieur R&D\n\nDeux points utiles :\n- Dauphine précise dans ses prérequis que le master s'adresse aux étudiants qui se destinent à des **carrières de recherche et de développement en intelligence artificielle et sciences des données** (selon l'université).\n- Les pages de la formation renvoient vers deux fiches métier de l'Onisep : **data scientist (experte en mégadonnées)** et **ingénieur/e financier/ère**.\n\nJe n'ai pas de données d'insertion (emplois, salaires) pour ce master : regarde l'enquête d'insertion de Dauphine si tu veux ce niveau de détail. Tu veux que je te détaille les conditions d'accès à l'un de ces métiers ?\n\nSources :\n- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les masters IASD",
+     "n": 1,
+     "outil": "chercher_masters"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 0,
+     "erreur": null,
+     "texte": "aucune formation ne passe ces filtres"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les métiers du master IASD",
+     "n": 2,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": null,
+     "erreur": "filtre_invalide",
+     "texte": "recherche refusée, je la reformule"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 3 fiches",
+     "n": 3,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 3,
+     "erreur": null,
+     "texte": "3 fiches lues"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les métiers de cette formation",
+     "n": 4,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 4,
+     "trouve": 3,
+     "erreur": null,
+     "texte": "3 métiers trouvés"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche encore les métiers de cette formation",
+     "n": 5,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 5,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 métier trouvé"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche encore les métiers de cette formation",
+     "n": 6,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 6,
+     "trouve": 3,
+     "erreur": null,
+     "texte": "3 métiers trouvés"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche le chemin vers le métier data scientist",
+     "n": 7,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 7,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 métier trouvé"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "site:dauphine:7ed030ed84",
+       "id": "univ:d7ed030ed84",
+       "nom": "Intelligence Artificielle, Systèmes, Données (IASD) - Informatique - 2e année de Master",
+       "etablissement": "Université Paris Dauphine - PSL",
+       "ville": "Paris",
+       "sources_ids": [
+        "site:dauphine:7ed030ed84"
+       ]
+      },
+      {
+       "source": "site:dauphine:9c314163a7",
+       "id": "univ:d9c314163a7",
+       "nom": "Intelligence Artificielle, Systèmes, Données (IASD) - Informatique - 2e année de Master en alternance",
+       "etablissement": "Université Paris Dauphine - PSL",
+       "ville": "Paris",
+       "sources_ids": [
+        "site:dauphine:9c314163a7"
+       ]
+      },
+      {
+       "source": "site:dauphine:b9819fca18",
+       "id": "univ:db9819fca18",
+       "nom": "Intelligence Artificielle, Systèmes, Données (IASD) - Mathématiques - 2e année de Master",
+       "etablissement": "Université Paris Dauphine - PSL",
+       "ville": "Paris",
+       "sources_ids": [
+        "site:dauphine:b9819fca18"
+       ]
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026), licence ODbL",
+       "provenance": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip"
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "universite",
+       "forme": "liste",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "univ:d7ed030ed84",
+         "espace": "univ",
+         "nom": "Intelligence Artificielle, Systèmes, Données (IASD) - Informatique - 2e année de Master",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dauphine.psl.eu/formations/masters/informatique/m2-intelligence-artificielle-systemes-donnees",
+         "type": "master",
+         "type_libelle": "Diplôme national de Master",
+         "domaine": null,
+         "annee": "M2",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:d9c314163a7",
+         "espace": "univ",
+         "nom": "Intelligence Artificielle, Systèmes, Données (IASD) - Informatique - 2e année de Master en alternance",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": true,
+         "lien": "https://dauphine.psl.eu/formations/masters/informatique/2e-annee-de-master-intelligence-artificielle-systemes-donnees-en-apprentissage",
+         "type": "master",
+         "type_libelle": "Diplôme national de Master",
+         "domaine": null,
+         "annee": "M2",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:db9819fca18",
+         "espace": "univ",
+         "nom": "Intelligence Artificielle, Systèmes, Données (IASD) - Mathématiques - 2e année de Master",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-intelligence-artificielle-systemes-donnees",
+         "type": "master",
+         "type_libelle": "Diplôme national de Master",
+         "domaine": null,
+         "annee": "M2",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Dauphine met en avant trois métiers sur la page carrières de son M2 IASD : **data scientist, analyste quantitatif et ingénieur Recherche et Développement** (selon l'Université Paris Dauphine - PSL).\n\n**Le M2 existe en trois versions**\n- IASD Informatique, formation initiale : data scientist, analyste quantitatif, ingénieur R&D — 50 places, enseigné en anglais, stage de 24 semaines\n- IASD Informatique, en alternance : data scientist — 25 places, en français\n- IASD Mathématiques : data scientist, analyste quantitatif, ingénieur R&D — 35 places, stage de 16 semaines\n\n**Ce que ces métiers recouvrent**\n- Ce sont les métiers que l'université cite pour sa formation : pas une condition d'accès, ni le devenir mesuré des diplômés.\n- La page d'admission du M2 Informatique précise qu'il prépare à des carrières de recherche et de développement dans l'intelligence artificielle et les sciences des données.\n- Les pages carrières renvoient vers deux fiches métier de l'Onisep : data scientist (experte en mégadonnées) et ingénieur/e financier/ère.\n\nJe n'ai pas l'enquête d'insertion de ce master (ce que deviennent réellement ses diplômés) : demande-la à l'université ou regarde sa page dédiée aux statistiques d'insertion.\n\nTu veux que je détaille les conditions d'admission de l'un de ces trois M2 ?\n\nSources :\n- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 118911.9,
+     "conversation_id": "rejeu-v2t-Q8-bb5256e1",
+     "version": "v2t",
+     "secours": "brouillon",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "chercher_masters",
+        "texte": "je cherche les masters IASD",
+        "trouve": 0,
+        "erreur": null,
+        "texte_fin": "aucune formation ne passe ces filtres"
+       },
+       {
+        "n": 2,
+        "outil": "metiers",
+        "texte": "je cherche les métiers du master IASD",
+        "trouve": null,
+        "erreur": "filtre_invalide",
+        "texte_fin": "recherche refusée, je la reformule"
+       },
+       {
+        "n": 3,
+        "outil": "lire_fiche",
+        "texte": "je lis 3 fiches",
+        "trouve": 3,
+        "erreur": null,
+        "texte_fin": "3 fiches lues"
+       },
+       {
+        "n": 4,
+        "outil": "metiers",
+        "texte": "je cherche les métiers de cette formation",
+        "trouve": 3,
+        "erreur": null,
+        "texte_fin": "3 métiers trouvés"
+       },
+       {
+        "n": 5,
+        "outil": "metiers",
+        "texte": "je cherche encore les métiers de cette formation",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 métier trouvé"
+       },
+       {
+        "n": 6,
+        "outil": "metiers",
+        "texte": "je cherche encore les métiers de cette formation",
+        "trouve": 3,
+        "erreur": null,
+        "texte_fin": "3 métiers trouvés"
+       },
+       {
+        "n": 7,
+        "outil": "metiers",
+        "texte": "je cherche le chemin vers le métier data scientist",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 métier trouvé"
+       }
+      ],
+      "chiffres_verifies": 3,
+      "fiches": 3,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "univ:d7ed030ed84",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "Intelligence Artificielle, Systèmes, Données (IASD) - Informatique - 2e année de Master",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:d9c314163a7",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "Intelligence Artificielle, Systèmes, Données (IASD) - Informatique - 2e année de Master en alternance",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:db9819fca18",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "Intelligence Artificielle, Systèmes, Données (IASD) - Mathématiques - 2e année de Master",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       }
+      ],
+      "pages": [],
+      "recherches_vides": [
+       {
+        "outil": "chercher_masters",
+        "filtres": {
+         "mention_contient": "IASD"
+        },
+        "libelle": "Master IASD",
+        "note": "Aucune formation dans nos données."
+       }
+      ]
+     },
+     "aide": null,
+     "tour_id": "ef9359df-f37c-4510-9251-0a5ce5cac809",
+     "cout_usd": 0.166055,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 2.48,
+       "entree": 8655,
+       "cache": null,
+       "sortie": 707,
+       "raisonnement": 677,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.307,
+       "silence_max_s": 0.307
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 1.66,
+       "entree": 9209,
+       "cache": null,
+       "sortie": 259,
+       "raisonnement": 205,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.884,
+       "silence_max_s": 0.884
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 3.44,
+       "entree": 13040,
+       "cache": null,
+       "sortie": 766,
+       "raisonnement": 708,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.478,
+       "silence_max_s": 0.478
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 6.56,
+       "entree": 13702,
+       "cache": null,
+       "sortie": 1529,
+       "raisonnement": 1126,
+       "fin": "stop",
+       "premier_octet_s": 0.422,
+       "silence_max_s": 0.422
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 30.51,
+       "entree": 14175,
+       "cache": null,
+       "sortie": 4347,
+       "raisonnement": 4316,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.492,
+       "silence_max_s": 0.544
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 72.21,
+       "echec": "ReadTimeout",
+       "premier_octet_s": 1.32,
+       "silence_max_s": 1.32
+      }
+     ],
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "chercher_masters",
+        "arguments": {
+         "mention_contient": "IASD"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "mention": "master IASD"
+        },
+        "erreur": "filtre_invalide"
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "detail": true,
+         "ids": [
+          "univ:d7ed030ed84",
+          "univ:d9c314163a7",
+          "univ:db9819fca18"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "id": "univ:d7ed030ed84"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "id": "univ:d9c314163a7"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "id": "univ:db9819fca18"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "metier": "data scientist"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": "{\"metier\": \"ingénieur/e financier/ère\"}",
+        "erreur": "plafond"
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": false,
+      "c5_declenche": false,
+      "metiers_nommes": [
+       "data scientist (experte en mégadonnées)",
+       "ingénieur/e financier/ère",
+       "ingénieur/e traitement de l'image",
+       "data scientist (experte en mégadonnées)",
+       "ingénieur/e financier/ère",
+       "ingénieur/e textile",
+       "data scientist (experte en mégadonnées)",
+       "data scientist (experte en mégadonnées)",
+       "ingénieur/e financier/ère",
+       "ingénieur/e textile",
+       "data scientist (experte en mégadonnées)",
+       "ingénieur/e financier/ère"
+      ],
+      "metiers_rendus": [
+       "data scientist (experte en mégadonnées)"
+      ],
+      "appels": [
+       {
+        "arguments": {
+         "mention": "master IASD"
+        },
+        "nb": null,
+        "candidats": null,
+        "caracteres": 122,
+        "erreur": "filtre_invalide"
+       },
+       {
+        "arguments": {
+         "id": "univ:d7ed030ed84"
+        },
+        "nb": 3,
+        "candidats": null,
+        "caracteres": 682,
+        "erreur": null
+       },
+       {
+        "arguments": {
+         "id": "univ:d9c314163a7"
+        },
+        "nb": 1,
+        "candidats": null,
+        "caracteres": 639,
+        "erreur": null
+       },
+       {
+        "arguments": {
+         "id": "univ:db9819fca18"
+        },
+        "nb": 3,
+        "candidats": null,
+        "caracteres": 700,
+        "erreur": null
+       },
+       {
+        "arguments": {
+         "metier": "data scientist"
+        },
+        "nb": 1,
+        "candidats": null,
+        "caracteres": 7221,
+        "erreur": null
+       },
+       {
+        "arguments": "{\"metier\": \"ingénieur/e financier/ère\"}",
+        "nb": null,
+        "candidats": null,
+        "caracteres": 0,
+        "erreur": "plafond"
+       }
+      ],
+      "f06_declenche": [
+       "F2_metier"
+      ],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  }
+ ],
+ "total_usd": 0.623737,
+ "note": "Q8 rejoué seul (go de Jarvis, 30/10 17:43Z) ; les 4 autres tours recopiés de tours.json ; 1er Q8 : 0,162644 USD, hors de total_usd ici",
+ "health_apres": {
+  "ok": true,
+  "version": "v2t",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v10",
+  "prompt_fichier_sha": "8c50fd5d2442",
+  "src_v2_sha": "f9853139b994",
+  "base_sha_fichier": "2e86c1b31161",
+  "corpus_sha": "feb4fb4806ed",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "47892be34907",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 6,
+  "instances_attendues": 1,
+  "cerveau": {
+   "actif": "scaleway",
+   "modele": "glm-5.3",
+   "serveur": "https://api.scaleway.ai",
+   "secours": {
+    "fournisseur": "mistral",
+    "modele": "zai-glm-5-3",
+    "serveur": "https://api.eu.mistral.ai"
+   },
+   "silence_s": 15.0,
+   "demande": "scaleway",
+   "anomalie": null,
+   "sabotage": null
+  }
+ },
+ "verdict": "ROUGE",
+ "fin": "2026-10-30T17:45:47Z"
+}
