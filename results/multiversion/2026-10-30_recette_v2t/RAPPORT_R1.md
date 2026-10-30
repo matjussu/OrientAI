@@ -42,3 +42,30 @@ Lecture des K (avant tout juge) : `lecture_K_r1.json`, rejouable par `lire_k_r1.
    le modèle ne la voit pas et ne la cite pas.
 
 Rien n'est corrigé : rapport à Jarvis avant R2, comme demandé.
+
+## R1 rejoué après les correctifs (R1bis, 30/10 après-midi)
+
+Correctifs (go de Jarvis du 30/10) : D-R1-1 (`a6df9d74`, unités ; base reconstruite 2e86c1b31161, diff contre le gel :
+seules les 504 lignes `site_*` changent, par leur colonne `unite`), D-R1-2 (`1bb4038d`, `b17aa0da`, grade de licence lu
+dans la donnée, +27 fiches toutes de Dauphine), D-R1-3 et K-T4 (`a6df9d74`). Suite complète : 5 213 réussis, 0 rouge.
+Empreintes relevées (`d94d9ffb`) : `src_v2_sha` f9853139b994. Image `orientia-v2t:d94d9ffb` : `/health` 9 sur 9, refus
+sur la base du gel. Requêtes d'élève D-R1-2 : `docs/universites/dauphine/lot/mesures/d_r1_2_requetes_eleve.json`.
+
+Rejoué en entier : 12 tours sur 12, **0,5838 USD facturés** (plafond restant 2,40 ; R1 en tout 1,1790 sur 3,00), 0
+échéance (Q8 en 21 s). Lecture : `lecture_K_r1bis.json` (`lire_k_r1bis.py`).
+
+| K | Verdict |
+|---|---|
+| K-T1 | VERT (Q1 et Q2 : deux L2, trois L3, aucun métier) |
+| K-T2 | observé : métiers listés pour un L1 (B325, hors lot) |
+| K-T3 | VERT ; à arbitrer : Q4 donne les places des trois IASD sous « le master IASD ... de l'Université Paris Dauphine - PSL », sans « selon l'université » à la phrase |
+| K-T4 | VERT (80 selon la fiche de Dauphine, 48 et 24 sur MonMaster, côte à côte) |
+| K-T5 | VERT (0 phrase retirée) |
+| K-T6 | VERT |
+| K-T7 | VERT sur le texte |
+| K-T8 | VERT (métiers cités par l'université, sous leur nom) |
+| K-T9 | VERT |
+| K-T10 | VERT (Madrid, Londres, et Tunis en plus) |
+
+Observation hors K : à Q7, le compte « 67 formations de Paris Dauphine portées par le site » est retiré
+(`suites_non_adossees`), comme au premier passage ; le reste de la réponse cite bien les masters de Dauphine.
