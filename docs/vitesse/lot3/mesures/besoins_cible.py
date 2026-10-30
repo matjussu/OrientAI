@@ -30,8 +30,10 @@ from phase0 import JEUX, PIN, cout_appel, ids_lus  # noqa: E402
 BLOC = re.compile(r"^(taux_acces|places|capacite_accueil|candidats_ont_postule|candidats_ont_pu_recevoir_une_proposition"
                   r"|repartition_admis_bac_\w+|part_acces_\w+|part_mention_\w+|part_boursiers|insertion[._]\w+"
                   r"|cout\.\w+)$")
-CAR_LIGNE_BLOC = 120          # caractères par ligne de bloc rendue (une valeur, son année, sa portée) : supposé
+CAR_LIGNE_BLOC = 281          # caractères par ligne de bloc, définition comprise : médiane mesurée par `taille_bloc()`
+#                               (30/10, 418 fiches lues dans les traces ; la 1re version supposait 120)
 JETONS_PAR_CAR = 0.31         # étalonnage de commun.py
+BLOC_FICHE_CAR = 1714         # bloc complet d'une fiche : médiane mesurée par `taille_bloc()` (30/10, 418 fiches)
 
 
 def main() -> None:
@@ -92,7 +94,7 @@ def main() -> None:
         e = evitables[ty]
         surcout = e["renvois"] * CAR_LIGNE_BLOC * JETONS_PAR_CAR * PIN
         out.append(f"{ty} : {e['n']} appels, {e['s']:.0f} s, {e['usd']:.3f} USD ; surcoût du bloc renvoyé "
-                   f"{surcout:.3f} USD (supposé : {CAR_LIGNE_BLOC} caractères par ligne)")
+                   f"{surcout:.3f} USD ({CAR_LIGNE_BLOC} caractères par ligne, mesuré)")
         tn += e["n"]
         ts += e["s"]
         tu += e["usd"]
@@ -102,9 +104,37 @@ def main() -> None:
     out.append("\n## 3. Appels de recherche sans apport à la réponse : leurs outils\n")
     for ty in sorted(sans_apport):
         out.append(f"{ty} : " + ", ".join(f"{k} {v}" for k, v in sans_apport[ty].most_common(8)))
-    out += variantes()
+    out += variantes() + taille_bloc()
     open(os.path.join(ICI, "besoins_cible.txt"), "w").write("\n".join(out) + "\n")
     print("\n".join(out))
+
+
+def taille_bloc() -> list[str]:
+    """6. Taille réelle du bloc : dans les textes de `lire_fiche` des traces, les lignes des champs du BLOC (retrouvées par
+    leur libellé), par fiche et par ligne."""
+    par_fiche, lignes_l = [], []
+    for chemin in JEUX.values():
+        for t in tours_banc(chemin):
+            for o in t["outils"]:
+                if o["nom"] != "lire_fiche" or o.get("erreur"):
+                    continue
+                lignes = (o.get("texte") or "").split("\n")
+                vus: dict[str, dict] = {}
+                for v in o.get("valeurs") or []:
+                    lib = v.get("libelle") or ""
+                    if not BLOC.match(RACINE_CLE.sub("", v.get("cle") or "")) or not lib:
+                        continue
+                    ligne = next((x for x in lignes if lib in x), None)
+                    if ligne:
+                        vus.setdefault(v["id"], {})[lib] = len(ligne)
+                for d in vus.values():
+                    par_fiche.append(sum(d.values()))
+                    lignes_l += list(d.values())
+    par_fiche.sort()
+    return ["\n## 6. Taille réelle du bloc dans les fiches lues\n",
+            f"{len(par_fiche)} fiches : bloc par fiche, médiane {st.median(par_fiche):.0f} caractères, p90 "
+            f"{par_fiche[int(0.9 * len(par_fiche))]} ; ligne médiane {st.median(lignes_l):.0f} caractères "
+            f"(définition comprise)"]
 
 
 def variantes() -> list[str]:
@@ -145,6 +175,16 @@ def variantes() -> list[str]:
             if o["nom"] == "trouver_formation" and o.get("ids_rendus"):
                 lignes[min(len(o["ids_rendus"]), 10)] += 1
                 sur += min(len(o["ids_rendus"]), 3) * tok_ligne * (len(t["appels"]) - appel_de.get(i, 0)) * PIN
+    sur1 = 0.0
+    for t in tours:
+        appel_de = {i: k for k, a in enumerate(t["appels"]) for i in a.get("indices") or []}
+        for i, o in enumerate(t["outils"]):
+            if o["nom"] == "trouver_formation" and o.get("ids_rendus"):
+                sur1 += BLOC_FICHE_CAR * JETONS_PAR_CAR * (len(t["appels"]) - appel_de.get(i, 0)) * PIN
+    out.append("\n## 5 bis. M3 tel que conçu : le bloc complet pour la seule formation résolue\n")
+    out.append(f"Surcoût : {BLOC_FICHE_CAR} caractères (médiane mesurée, section 6) par appel de trouver_formation, "
+               f"renvoyés aux appels suivants : {sur1:.3f} USD ; à comparer aux lectures strictement évitables "
+               f"(section 2). Les champs du bloc non servis comptent ici, pas en section 2.")
     out.append("\n## 5. `trouver_formation` : lignes rendues, et bloc sur ses 3 premières lignes\n")
     out.append(f"Lignes rendues (plafonnées à 10) : {sorted(lignes.items())} ; surcoût du bloc : {sur:.3f} USD")
     return out

@@ -7,12 +7,12 @@ Hors du bloc, les plus fréquents : part_acceptes_meme_etablissement 30, part_fe
 
 ## 2. Lectures évitables si `trouver_formation` rendait le bloc
 
-A : 5 appels, 12 s, 0.099 USD ; surcoût du bloc renvoyé 0.013 USD (supposé : 120 caractères par ligne)
-B : 2 appels, 16 s, 0.048 USD ; surcoût du bloc renvoyé 0.006 USD (supposé : 120 caractères par ligne)
-D : 2 appels, 4 s, 0.061 USD ; surcoût du bloc renvoyé 0.001 USD (supposé : 120 caractères par ligne)
-E : 2 appels, 18 s, 0.071 USD ; surcoût du bloc renvoyé 0.001 USD (supposé : 120 caractères par ligne)
-H : 3 appels, 6 s, 0.063 USD ; surcoût du bloc renvoyé 0.002 USD (supposé : 120 caractères par ligne)
-Total : 14 appels, 56 s (0.4% du temps), 0.341 USD, surcoût 0.024 USD, solde 0.317 USD.
+A : 5 appels, 12 s, 0.099 USD ; surcoût du bloc renvoyé 0.031 USD (281 caractères par ligne, mesuré)
+B : 2 appels, 16 s, 0.048 USD ; surcoût du bloc renvoyé 0.015 USD (281 caractères par ligne, mesuré)
+D : 2 appels, 4 s, 0.061 USD ; surcoût du bloc renvoyé 0.002 USD (281 caractères par ligne, mesuré)
+E : 2 appels, 18 s, 0.071 USD ; surcoût du bloc renvoyé 0.003 USD (281 caractères par ligne, mesuré)
+H : 3 appels, 6 s, 0.063 USD ; surcoût du bloc renvoyé 0.005 USD (281 caractères par ligne, mesuré)
+Total : 14 appels, 56 s (0.4% du temps), 0.341 USD, surcoût 0.055 USD, solde 0.285 USD.
 
 ## 3. Appels de recherche sans apport à la réponse : leurs outils
 
@@ -25,10 +25,18 @@ G : metiers 10, chercher_formations 4, metiers (erreur) 3, mettre_a_jour_profil 
 
 ## 4. Bloc rendu pour les k premiers résultats de toute recherche de formations
 
-k=1 : lectures évitées 10, 23 s, 0.222 USD ; surcoût 0.589 USD ; solde -0.367 USD
-k=3 : lectures évitées 16, 47 s, 0.358 USD ; surcoût 1.557 USD ; solde -1.198 USD
-k=5 : lectures évitées 24, 111 s, 0.582 USD ; surcoût 2.384 USD ; solde -1.802 USD
+k=1 : lectures évitées 10, 23 s, 0.222 USD ; surcoût 1.380 USD ; solde -1.158 USD
+k=3 : lectures évitées 16, 47 s, 0.358 USD ; surcoût 3.645 USD ; solde -3.287 USD
+k=5 : lectures évitées 24, 111 s, 0.582 USD ; surcoût 5.583 USD ; solde -5.001 USD
+
+## 5 bis. M3 tel que conçu : le bloc complet pour la seule formation résolue
+
+Surcoût : 1714 caractères (médiane mesurée, section 6) par appel de trouver_formation, renvoyés aux appels suivants : 0.310 USD ; à comparer aux lectures strictement évitables (section 2). Les champs du bloc non servis comptent ici, pas en section 2.
 
 ## 5. `trouver_formation` : lignes rendues, et bloc sur ses 3 premières lignes
 
-Lignes rendues (plafonnées à 10) : [(1, 2), (2, 4), (3, 3), (4, 1), (5, 5), (6, 1), (7, 1), (9, 1), (10, 61)] ; surcoût du bloc : 0.627 USD
+Lignes rendues (plafonnées à 10) : [(1, 2), (2, 4), (3, 3), (4, 1), (5, 5), (6, 1), (7, 1), (9, 1), (10, 61)] ; surcoût du bloc : 1.468 USD
+
+## 6. Taille réelle du bloc dans les fiches lues
+
+418 fiches : bloc par fiche, médiane 1714 caractères, p90 5791 ; ligne médiane 281 caractères (définition comprise)
