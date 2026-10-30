@@ -221,7 +221,7 @@ pèsent 212 s de raisonnement sur 1 538 s de durée des 19 tours (14 %).
 | Prudence sans donnée (verdict sur une moyenne, « atout ») | 8 | 16,1 | 0 | sans objet | aucune donnée ne la retire (règle du prompt) |
 | Règles et calendriers (vœux, réorientation, MonMaster 2027, jury) | 4 | 15,7 | 1 | vœux et réorientation : oui ; calendrier MonMaster 2027 : non | calendrier MonMaster de la campagne à venir, quand il est publié |
 | Accès en kiné et paramédical | 5 | 15,5 | **4** | **oui** : arrêté d'admission en IFMK (2020), article D4321-16 | comme la réforme : rendu d'office |
-| Frais et aides (IFSI, CVEC, privé) | 9 | 15,2 | 0 | CVEC et droits d'université : oui ; frais d'IFSI : **non** (une recherche sur le coût des IFSI a rendu 0 section, V-SAN-20.0) | section sur les frais des formations paramédicales et les aides des Régions |
+| Frais et aides (IFSI, CVEC, privé) | 9 | 15,2 | 0 | CVEC et droits d'université : oui ; frais d'IFSI : **non** (corrigé le 30/10 : la recherche de V-SAN-20.0 sur le coût des IFSI a rendu 4 sections, et non 0 ; aucune ne donne les droits du diplôme d'État d'infirmier, absents du corpus ; dossier `docs/vitesse/lot3/b307/` sur `feat/vitesse-lot3`) | section sur les frais des formations paramédicales et les aides des Régions |
 | Complétude des résultats (« liste complète ? », écoles privées) | 5 | 15,2 | 0 | sans objet | la sortie des outils dit son périmètre (voir l'audit des outils) |
 | Poursuites d'études | 5 | 13,0 | 1 | en partie (`suites`, InserJeunes) | à préciser dans l'audit des outils |
 | Spécialités attendues | 3 | 11,5 | 1 | non | les attendus et spécialités conseillées des fiches Parcoursup |
