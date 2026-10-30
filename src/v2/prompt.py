@@ -32,8 +32,8 @@
 - v10 : lot Dauphine, version v2t, ordre 2026-10-30-0840 (`docs/cerveau/v2/prompt_conseiller_v10.txt`, écrit par
   `docs/cerveau/v2/v10_depuis_v8.py` depuis la v8 à l'octet : le site de quelques universités parmi les sources, une
   puce « selon l'université », l'exception des métiers cités par une université, la désignation d'une fiche du site).
-  Nom donné par Jarvis le 30/10 (la v9 existe sur la branche de Claudette 2). EN ATTENTE de validation par Matteo :
-  son sha n'entre dans VALIDES qu'après.
+  Nom donné par Jarvis le 30/10 (la v9 existe sur la branche de Claudette 2). Validée par Matteo le 30/10 (13863,
+  relayé par Jarvis : les 4 changements, diff v8 -> v10).
 """
 from __future__ import annotations
 
@@ -57,7 +57,8 @@ VALIDES = {"v1": "145f0dd5a53c7b91b3393d0c111a795345125aba1a1641dc2559f14943e023
            "v6": "733f41e451a5731cc85f48812f5a9cb190d2febdfed3f1986042190e80183443",
            "v7": "2bd4e134727df984d8d586eca1f06e9cf43ff7115f8ec5f0ddef778495b65f43",
            "v7.1": "e1c46652af9e684381b79b3e5e96169114701045a2925ff6f4a76df9d6ae65f1",
-           "v8": "6cc3df7891b47eb46a9f7409395549301f383bd70462cebb685cee483184eec1"}
+           "v8": "6cc3df7891b47eb46a9f7409395549301f383bd70462cebb685cee483184eec1",
+           "v10": "8c50fd5d24421a0c44b8979fb21acfe588c21c4dac5da62f23d7b3dac7c192b6"}
 
 
 class PromptModifie(RuntimeError):

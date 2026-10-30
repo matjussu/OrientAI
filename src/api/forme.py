@@ -67,9 +67,12 @@ def fiche(con: sqlite3.Connection, id_: str) -> dict | None:
     lieu = con.execute("SELECT commune FROM lieu WHERE id = ? ORDER BY rang LIMIT 1", (id_,)).fetchone()
     f["commune"] = lieu[0] if lieu else None
     if f["espace"] == "univ":
-        # Année lue sur le site (L2, L3, M1, M2) : la frise place une fiche d'un type « autre » par elle.
-        a = con.execute("SELECT json_extract(attributs_json, '$.annee') FROM noeud WHERE noeud_id = ?", (id_,)).fetchone()
+        # Année lue sur le site (L2, L3, M1, M2) : la frise place une fiche d'un type « autre » par elle. Nom d'usage de
+        # l'université : le bouton « Voir sur le site de Dauphine » (Matteo 13863), lu dans la donnée.
+        a = con.execute("SELECT json_extract(attributs_json, '$.annee'), json_extract(attributs_json, '$.site_nom') "
+                        "FROM noeud WHERE noeud_id = ?", (id_,)).fetchone()
         f["annee"] = a[0] if a and a[0] not in (None, "?") else None
+        f["site_nom"] = a[1] if a else None
     return f
 
 
@@ -169,6 +172,7 @@ def formations(trace: dict, con: sqlite3.Connection) -> dict | None:
                                       "type": f.get("type"), "type_libelle": f.get("type_libelle"),
                                       "domaine": None if f.get("domaine") in DOMAINES_INTERNES else f.get("domaine"),
                                       **({"annee": f["annee"]} if f.get("annee") else {}),
+                                      **({"site_nom": f["site_nom"]} if f.get("site_nom") else {}),
                                       **({"domaines": rangements[f["id"]]} if rangements.get(f["id"]) else {}),
                                       **ajouts.get(f["id"], {}),
                                       "chiffres": chiffres(con, f, valeurs, toutes=fo == "fiche")[

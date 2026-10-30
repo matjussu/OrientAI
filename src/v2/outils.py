@@ -1314,7 +1314,8 @@ class Outils:
             r.meta["site_ecartees"] = len(gardes)
             return r
         lignes = [f"Formations lues sur le site d'une université qui passent les mêmes filtres : {len(gardes)} "
-                  "(données selon l'université, hors Parcoursup et MonMaster ; à lire avec lire_fiche)."]
+                  "(source : le site de l'université ; ni Parcoursup ni MonMaster ne les portent ; à lire avec "
+                  "lire_fiche)."]
         lignes += [f"- [{f['id']}] {f['intitule']} | {f['etablissement']} | {f['commune']} (selon l'université)"
                    for f in gardes[:limite]]
         if len(gardes) > limite:
@@ -1714,9 +1715,11 @@ class Outils:
         ordres = sorted(par_annee, key=lambda o: (o is None, o))
         if sabotage() == "ordre_perdu":
             ordres = list(reversed(ordres))
+        # Matteo 13863 : « selon l'université » attribue la source (officielle, au sens de la source), ce n'est pas une
+        # réserve.
         lignes = [f"Suites selon {etab} : poursuites que l'université indique sur son site (pages « poursuite "
-                  "d'études » lues le 22/10/2026). Ce n'est pas la liste officielle des compatibilités, et aucune n'est "
-                  "garantie d'admission."]
+                  "d'études » lues le 22/10/2026). La liste nationale des compatibilités licence-master est un autre "
+                  "texte ; aucune suite n'est une garantie d'admission."]
         for o in ordres:
             nom = self.ANNEES_SITE.get(o, "autre suite")
             lignes.append(f"{nom} : " + " ; ".join(f"[{v}] {i}" for v, i in sorted(par_annee[o], key=lambda x: x[1])))
