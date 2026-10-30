@@ -1,24 +1,38 @@
 #!/bin/sh
-# Éclaireur L2 (REGLE.md de ce dossier) : racine du bras A, la v2s de la prod. À lancer AU GO seulement (1,2 Go).
-# Archive de origin/main (989e3634 au 30/10), plus UN fichier de banc de feat/vitesse-lot3 : versions/v2j.py, qui ne
-# fait qu'ajouter l'échéance longue (ORIENTIA_BANC_ECHEANCE_S) ; hors de src/v2, donc l'empreinte de la v2s ne change pas.
-# Vérifie : le diff du fichier recopié n'ajoute que ce bloc, et le src_v2_sha de la racine est celui de la v2s.
+# Chantier vitesse : racine du bras A (la v2t) et base des deux bras, communes aux éclaireurs L2 et L3 et au banc commun
+# (REGLE.md de chaque dossier). À lancer AU GO seulement, pendant le tour de Jarvis (racine 1,2 Go, base 0,4 Go).
+# - Racine A : archive de REF (la v2t servie au moment du go, ou le gel 598cda91 si la v2t n'est pas en prod), plus UN
+#   fichier de banc de feat/vitesse-lot3 : versions/v2j.py, qui n'ajoute que l'échéance longue (ORIENTIA_BANC_ECHEANCE_S) ;
+#   hors de src/v2, l'empreinte ne change pas. Vérifie que le fichier recopié ne retire rien et que le src_v2_sha de la
+#   racine est SHA_ATTENDU (ac7688dd9627 au gel).
+# - Base : copie de la base du gel (lecture seule de l'original, empreinte relue avant et après), 2c614d46a01f.
+# Usage : sh preparer_racine_a.sh <REF> <SHA_ATTENDU> <tag>...   (un lien vers chaque dossier de tag dans la racine)
 set -eu
 WT=/home/matteo_linux/projets/OrientIA-wt-vitesse3
-TAG=2026-10-30_eclaireur_l2
-MAIN=$(git -C $WT rev-parse --short origin/main)
-A=/home/matteo_linux/projets/.orientia-bases-ref/racine_a_v2s_$MAIN
+REF=$1; SHA_ATTENDU=$2; shift 2
+COURT=$(git -C $WT rev-parse --short "$REF")
+REFS=/home/matteo_linux/projets/.orientia-bases-ref
+A=$REFS/racine_a_v2t_$COURT
+ORIG=/home/matteo_linux/projets/OrientIA-wt-dauphine/data/processed/base_etape_c.sqlite
+BASE=$REFS/v2t_gel/base_etape_c.sqlite
+PY=/home/matteo_linux/projets/OrientIA-wt-vitesse2/.venv/bin/python
 libre=$(df -BG --output=avail /mnt/c | tail -1 | tr -dc 0-9)
 [ "$libre" -ge 15 ] || { echo "ARRÊT : C: à ${libre} Go"; exit 2; }
-[ ! -e "$A" ] || { echo "ARRÊT : $A existe déjà"; exit 3; }
-mkdir -p "$A"
-git -C $WT archive origin/main | tar -x -C "$A"
-git -C $WT show feat/vitesse-lot3:src/eval/multiversion/versions/v2j.py > "$A/src/eval/multiversion/versions/v2j.py"
-ajouts=$(git -C $WT diff origin/main feat/vitesse-lot3 -- src/eval/multiversion/versions/v2j.py | grep '^[-+][^-+]' | grep -c '^-' || true)
-[ "$ajouts" -eq 0 ] || { echo "ARRÊT : le fichier recopié retire des lignes de main"; exit 4; }
-PY=/home/matteo_linux/projets/OrientIA-wt-vitesse2/.venv/bin/python
+if [ ! -e "$BASE" ]; then
+  avant=$(sha256sum "$ORIG" | cut -c1-12); [ "$avant" = 2c614d46a01f ] || { echo "ARRÊT : base du gel à $avant"; exit 6; }
+  mkdir -p "$(dirname $BASE)" && cp "$ORIG" "${ORIG%.sqlite}.manifest.json" "$(dirname $BASE)/"
+  [ "$(sha256sum "$ORIG" | cut -c1-12)" = "$avant" ] || { echo "ALERTE : l'original a changé"; exit 7; }
+fi
+[ "$(sha256sum "$BASE" | cut -c1-12)" = 2c614d46a01f ] || { echo "ARRÊT : copie de la base fausse"; exit 8; }
+if [ ! -e "$A" ]; then
+  mkdir -p "$A"
+  git -C $WT archive "$REF" | tar -x -C "$A"
+  git -C $WT show feat/vitesse-lot3:src/eval/multiversion/versions/v2j.py > "$A/src/eval/multiversion/versions/v2j.py"
+  retraits=$(git -C $WT diff "$REF" feat/vitesse-lot3 -- src/eval/multiversion/versions/v2j.py | grep -c '^-[^-]' || true)
+  [ "$retraits" -eq 0 ] || { echo "ARRÊT : le fichier recopié retire des lignes de $REF"; exit 4; }
+fi
 sha=$(cd "$A" && $PY -c "from src.api.v2 import sha_src_v2; print(sha_src_v2())")
-[ "$sha" = 6bc4f7b1fc4a ] || { echo "ARRÊT : src_v2_sha de la racine A = $sha, attendu 6bc4f7b1fc4a"; exit 5; }
+[ "$sha" = "$SHA_ATTENDU" ] || { echo "ARRÊT : src_v2_sha de la racine A = $sha, attendu $SHA_ATTENDU"; exit 5; }
 mkdir -p "$A/results/multiversion"
-ln -s $WT/results/multiversion/$TAG "$A/results/multiversion/$TAG"
-echo "$A prête : v2s, src_v2_sha $sha, échéance longue de banc recopiée, lien vers le tag"
+for t in "$@"; do [ -e "$A/results/multiversion/$t" ] || ln -s $WT/results/multiversion/$t "$A/results/multiversion/$t"; done
+echo "$A prête : v2t ($REF), src_v2_sha $sha ; base $BASE (2c614d46a01f) ; liens : $*"

@@ -1,8 +1,8 @@
 #!/bin/sh
-# Éclaireur L2 (REGLE.md de ce dossier ; go de Matteo à recopier dans la règle avant le 1er appel). A : la v2s de la prod
+# Éclaireur L2 (REGLE.md de ce dossier ; go de Matteo à recopier dans la règle avant le 1er appel). A : la v2t
 # (racine de preparer_racine_a.sh) ; B : la v2u (ce worktree). 12 conversations du vertical en entier (15 tours par bras,
-# tirage.json), en série, une à la fois, l'ordre des bras alterné (A B, puis B A), le même jour chez Scaleway, base P2 sur
-# les deux, ÉCHÉANCE LONGUE (600 s) sur les deux : l'échéance de 120 s s'applique ensuite en temps normalisé.
+# tirage.json), en série, une à la fois, l'ordre des bras alterné (A B, puis B A), le même jour chez Scaleway, base du
+# gel v2t (2c614d46a01f) sur les deux, ÉCHÉANCE LONGUE (600 s) sur les deux : l'échéance de 120 s s'applique ensuite en temps normalisé.
 # 1re conversation V-INF-13 : une réécriture pour les seuls chiffres y a eu lieu le 29/10 sur la v2s (garde d'artefact
 # non vide dès la 1re conversation, règle de Matteo 13779).
 # Usage (racine du worktree) : sh results/multiversion/2026-10-30_eclaireur_l2/jouer.sh <racine A>
@@ -11,11 +11,11 @@ TAG=2026-10-30_eclaireur_l2
 WT=/home/matteo_linux/projets/OrientIA-wt-vitesse3
 PY=/home/matteo_linux/projets/OrientIA-wt-vitesse2/.venv/bin/python
 A=$1
-BASE=/home/matteo_linux/projets/.orientia-bases-ref/p2_v2s/base_etape_c.sqlite
+BASE=/home/matteo_linux/projets/.orientia-bases-ref/v2t_gel/base_etape_c.sqlite
 CONVS="V-INF-13 V-INF-01 V-INF-05 V-INF-16 V-SAN-04 V-SAN-06 V-SAN-13 V-SAN-15 V-MAT-02 V-MAT-03 V-MAT-09 V-MAT-15"
 D=$WT/results/multiversion/$TAG
 jouer() {  # $1 bras (A|B), $2 conversation
-  case $1 in A) v=v2s; r=$A;; B) v=v2u; r=$WT;; esac
+  case $1 in A) v=v2t; r=$A;; B) v=v2u; r=$WT;; esac
   (cd "$r" && railway run -p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api -- env \
      ORIENTIA_CERVEAU=scaleway ORIENTIA_BASE_C_PATH=$BASE ORIENTIA_V2_VERSION=$v ORIENTIA_BANC_ECHEANCE_S=600 \
      ORIENTIA_DATE_FIGEE=2026-10-13 $PY -u -m src.eval.multiversion run \

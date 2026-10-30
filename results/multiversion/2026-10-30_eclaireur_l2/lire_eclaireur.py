@@ -1,9 +1,9 @@
 """Éclaireur du lot L2 : lecture des critères C1 à C4 (REGLE.md de ce dossier), et garde d'artefact par conversation.
 
 Usage :
-  python3 lire_eclaireur.py lire                   -> lecture.json et verdicts, depuis v2s__vertical.jsonl et v2u__vertical.jsonl
+  python3 lire_eclaireur.py lire                   -> lecture.json et verdicts, depuis v2t__vertical.jsonl et v2u__vertical.jsonl
   python3 lire_eclaireur.py garde <jsonl> <conv>   -> sort 1 si un tour de la v2u réécrit pour les seuls chiffres sans
-                                                      « none », ou si un tour de la v2s envoie un effort (artefact absent)
+                                                      « none », ou si un tour de la v2t envoie un effort (artefact absent)
   python3 lire_eclaireur.py temoins                -> chaque critère et la garde rougissent sur un cas fabriqué
 Temps normalisé : 2,8 s + sortie / 150 par appel (src/eval/multiversion/temps_normalise.py, f8071a70).
 """
@@ -66,8 +66,8 @@ def garde(lignes: list[dict], version: str) -> list[str]:
         efforts = [m.get("effort") for m, _ in reecriture(x)]
         if version == "v2u" and chiffres_seuls(x) and (t.get("reecriture_effort") != "none" or "none" not in efforts):
             fautes.append(f"{nom} : réécriture des seuls chiffres sans « none »")
-        if version == "v2s" and (t.get("reecriture_effort") or any(efforts)):
-            fautes.append(f"{nom} : la v2s a envoyé un effort")
+        if version == "v2t" and (t.get("reecriture_effort") or any(efforts)):
+            fautes.append(f"{nom} : la v2t a envoyé un effort")
     return fautes
 
 
@@ -97,9 +97,9 @@ def _charger(nom: str) -> list[dict]:
 
 
 def lire() -> None:
-    a, b = mesurer(_charger("v2s__vertical.jsonl")), mesurer(_charger("v2u__vertical.jsonl"))
+    a, b = mesurer(_charger("v2t__vertical.jsonl")), mesurer(_charger("v2u__vertical.jsonl"))
     v = verdicts(a, b)
-    sortie = {"A_v2s": a, "B_v2u": b, "verdicts": v, "passe": all(v.values()) and None,
+    sortie = {"A_v2t": a, "B_v2u": b, "verdicts": v, "passe": all(v.values()) and None,
               "note": "C5 (lecture de 3 réponses par Jarvis) complète le verdict : passe=None tant qu'elle manque."}
     (ICI / "lecture.json").write_text(json.dumps(sortie, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(sortie, ensure_ascii=False, indent=1))
@@ -130,7 +130,7 @@ def temoins() -> None:
     assert not verdicts(a, mesurer([_ligne(effort="none", sortie_reec=600, trace_effort="none",
                                            answer="x</think>y")] + [_ligne()] * 3))["C4"]
     assert garde([_ligne()], "v2u") and not garde([_ligne(effort="none", trace_effort="none")], "v2u")
-    assert garde([_ligne(effort="none", trace_effort="none")], "v2s") and not garde([_ligne()], "v2s")
+    assert garde([_ligne(effort="none", trace_effort="none")], "v2t") and not garde([_ligne()], "v2t")
     assert not garde([_ligne(cause="absences")], "v2u")      # une réécriture aux autres causes garde sa réflexion
     print("témoins : tous rougissent sur leur cas fabriqué")
 
@@ -140,7 +140,7 @@ if __name__ == "__main__":
         lire()
     elif sys.argv[1] == "garde":
         f, conv = Path(sys.argv[2]), sys.argv[3]
-        version = "v2u" if f.name.startswith("v2u") else "v2s"
+        version = "v2u" if f.name.startswith("v2u") else "v2t"
         fautes = garde([x for x in map(json.loads, f.open(encoding="utf-8")) if x["id"] == conv], version)
         if fautes:
             print("ARRÊT : artefact : " + " ; ".join(fautes))

@@ -1,0 +1,119 @@
+{
+ "graine": 30102027,
+ "ecartees_l2": [
+  "V-INF-01",
+  "V-INF-05",
+  "V-INF-13",
+  "V-INF-16",
+  "V-MAT-02",
+  "V-MAT-03",
+  "V-MAT-09",
+  "V-MAT-15",
+  "V-SAN-04",
+  "V-SAN-06",
+  "V-SAN-13",
+  "V-SAN-15"
+ ],
+ "par_type": {
+  "A": [
+   "V-INF-08",
+   "V-SAN-10"
+  ],
+  "C": [
+   "V-INF-12",
+   "V-INF-20"
+  ],
+  "D": [
+   "V-SAN-01",
+   "V-SAN-19"
+  ],
+  "E": [
+   "V-INF-04",
+   "V-SAN-20"
+  ],
+  "F": [
+   "V-INF-14",
+   "V-MAT-14"
+  ],
+  "G": [
+   "V-INF-17",
+   "V-INF-18"
+  ]
+ },
+ "tirees": [
+  "V-INF-08",
+  "V-SAN-10",
+  "V-INF-12",
+  "V-INF-20",
+  "V-SAN-01",
+  "V-SAN-19",
+  "V-INF-04",
+  "V-SAN-20",
+  "V-INF-14",
+  "V-MAT-14",
+  "V-INF-17",
+  "V-INF-18"
+ ],
+ "types_des_tours": {
+  "V-INF-08": {
+   "V-INF-08.0": "A"
+  },
+  "V-SAN-10": {
+   "V-SAN-10.0": "A",
+   "V-SAN-10.1": "D"
+  },
+  "V-INF-12": {
+   "V-INF-12.0": "C"
+  },
+  "V-INF-20": {
+   "V-INF-20.0": "G",
+   "V-INF-20.1": "C"
+  },
+  "V-SAN-01": {
+   "V-SAN-01.0": "B",
+   "V-SAN-01.1": "D"
+  },
+  "V-SAN-19": {
+   "V-SAN-19.0": "D",
+   "V-SAN-19.1": "C"
+  },
+  "V-INF-04": {
+   "V-INF-04.0": "B",
+   "V-INF-04.1": "E",
+   "V-INF-04.2": "F"
+  },
+  "V-SAN-20": {
+   "V-SAN-20.0": "E",
+   "V-SAN-20.1": "G"
+  },
+  "V-INF-14": {
+   "V-INF-14.0": "C",
+   "V-INF-14.1": "F"
+  },
+  "V-MAT-14": {
+   "V-MAT-14.0": "F",
+   "V-MAT-14.1": "F"
+  },
+  "V-INF-17": {
+   "V-INF-17.0": "G"
+  },
+  "V-INF-18": {
+   "V-INF-18.0": "G"
+  }
+ },
+ "tours": {
+  "V-INF-08": 1,
+  "V-SAN-10": 2,
+  "V-INF-12": 1,
+  "V-INF-20": 2,
+  "V-SAN-01": 2,
+  "V-SAN-19": 2,
+  "V-INF-04": 3,
+  "V-SAN-20": 2,
+  "V-INF-14": 2,
+  "V-MAT-14": 2,
+  "V-INF-17": 1,
+  "V-INF-18": 1
+ },
+ "total_tours": 21
+}
