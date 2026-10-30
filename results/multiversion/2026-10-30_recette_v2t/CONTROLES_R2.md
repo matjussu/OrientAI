@@ -50,6 +50,6 @@ K-T3 vert (8 tours touchent le site ; une seule valeur du site citée, E12, « 6
 
 1. **R3, rejeu ciblé alterné** (section 5, D8 tombé sur des délais) : les 15 conversations du vertical qui portent une
    échéance d'un côté ou de l'autre, v2s et v2t alternées le même jour ; v2s par `git archive` de main 7abafae2 et la
-   base de prod a54f69f9a042. Estimation ~2,9 USD (22 tours x 2 versions x ~0,065), plafond 5,50. Les 6 de l'éco en
+   base de prod a54f69f9a042. Estimation 3,76 USD (25 tours par version ; coût facturé de ces mêmes tours : 1,714 en v2t aujourd'hui, 2,045 en v2s le 29/10), plafond 5,50. Les 6 de l'éco en
    option (~0,8), si Jarvis veut D6 « échéances comptées » mesuré aussi.
 2. **Juge** (D1a, D1b) : sur le feu vert de Jarvis, abonnement.
