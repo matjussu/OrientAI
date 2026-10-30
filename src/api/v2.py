@@ -236,8 +236,8 @@ ATTENDU_V2T = {**ATTENDU_V2S, "src_v2_sha": "a_relever", "prompt_fichier_sha": "
                "base_sha256": "a_relever"}
 # Empreintes de la v2u (v2t + vitesse) : base v2t (fichier d6d3b5b482dc, canonique 0942519dcc0e, relevée par Jarvis le
 # 30/10), prompt v10 (8c50fd5d2442, en attente de la validation de Matteo), corpus a553acf4db99 (inchangé par Dauphine,
-# témoin du 30/10) ; code relevé sur `git archive` de la fusion (commit suivant). Avant : f1cfea42f3fc, 699c671fc77e.
-ATTENDU_V2U = {**ATTENDU_V2S, "src_v2_sha": "a_relever", "prompt_fichier_sha": "8c50fd5d2442",
+# témoin du 30/10) ; code relevé sur `git archive` de 26bb92cf (identique sur l'arbre ; avant : f1cfea42f3fc, 699c671fc77e).
+ATTENDU_V2U = {**ATTENDU_V2S, "src_v2_sha": "e227045228a9", "prompt_fichier_sha": "8c50fd5d2442",
                "base_sha256": "d6d3b5b482dc09e7a0179ffb404e08eca99572afe3d67f8fa9df89ed327874f6"}
 ATTENDU = ATTENDU_V2U   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
