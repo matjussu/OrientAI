@@ -5,7 +5,7 @@
 # Usage (racine du worktree feat/vitesse-lot3) : sh docs/vitesse/lot3/mesures/tour_verifications.sh <scratchpad>
 set -u
 ORIG=/home/matteo_linux/projets/OrientIA-wt-dauphine/data/processed/base_etape_c.sqlite
-ATTENDU=d6d3b5b482dc
+ATTENDU=2c614d46a01f   # base du gel de la v2t (canonique 4be6b21b9e9d), confirmée par Claudette 1 le 30/10 à 11h23
 PY=/home/matteo_linux/projets/OrientIA-wt-vitesse2/.venv/bin/python
 S=$1/base_v2t
 libre=$(df -BG --output=avail /mnt/c | tail -1 | tr -dc 0-9)

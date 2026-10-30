@@ -1,0 +1,42 @@
+# Vérifications du lot L3 sur la base v2t
+
+
+## 2. M4 : où vit le salaire médian d'un master
+
+mm:1402357B8SP6 : clés de valeurs avec « salaire » [] ; autres clés de la fiche avec « insertion » ['insertion']
+mm:1402357BEWKT : clés de valeurs avec « salaire » [] ; autres clés de la fiche avec « insertion » ['insertion']
+mm:1402357BZRG1 : clés de valeurs avec « salaire » [] ; autres clés de la fiche avec « insertion » ['insertion']
+mm:1405787RHG1L : clés de valeurs avec « salaire » [] ; autres clés de la fiche avec « insertion » ['insertion']
+mm:1405787RSRVC : clés de valeurs avec « salaire » [] ; autres clés de la fiche avec « insertion » ['insertion']
+mm:1501350CJ2XZ : clés de valeurs avec « salaire » [] ; autres clés de la fiche avec « insertion » ['insertion']
+mm:1501350CY7FX : clés de valeurs avec « salaire » [] ; autres clés de la fiche avec « insertion » ['insertion']
+mm:1501481V2TMV : clés de valeurs avec « salaire » [] ; autres clés de la fiche avec « insertion » ['insertion']
+Fiches de master (sur 8) dont `valeurs` porte un salaire : 0
+
+## 3. L3b : la commune lue par le code, contre celle du modèle (165 tours)
+
+accord 102, aucun des deux 33, manqué 14, en plus 13, désaccord 3
+  [désaccord] V-INF-01.0 modèle='Clermont-Ferrand' code='Aubière' « salut, je suis en terminale spé maths NSI a Clermont, j'ai 15 de moyenne. J'hési »
+  [manqué] V-INF-10.0 modèle='Bordeaux' code=None « je kiffe la cybersécurité, je suis a Bordeaux en terminale générale (maths + SI) »
+  [manqué] V-INF-10.1 modèle='Bordeaux' code=None « je kiffe la cybersécurité, je suis a Bordeaux en terminale générale (maths + SI) »
+  [en plus] V-INF-21.0 modèle=None code='Grenoble' « sur parcoursup la licence informatique maths appli (IMA) accès santé de Grenoble »
+  [en plus] V-SAN-02.0 modèle=None code='Lille' « c'est quoi le taux d'accès du PASS à Lille ? j'ai vu 6% sur un site ça m'a fait  »
+  [en plus] V-SAN-10.0 modèle=None code='Grenoble' « Bonjour, ma fille est en terminale a Grenoble et veut faire médecine. Le PASS de »
+  [en plus] V-SAN-10.1 modèle=None code='Grenoble' « Bonjour, ma fille est en terminale a Grenoble et veut faire médecine. Le PASS de »
+  [manqué] V-SAN-12.0 modèle='Clermont-Ferrand' code=None « je veux être sage-femme, je suis a Clermont. faut faire quoi exactement ? il y a »
+  [en plus] V-SAN-21.0 modèle=None code='Limoges' « le PASS de Limoges option physique génie civil : 26 places, plus de 1000 voeux e »
+  [en plus] V-MAT-02.0 modèle=None code='Rennes' « j'adore les maths mais j'ai peur de la prépa. je suis a Rennes. la licence de ma »
+  [en plus] V-MAT-06.0 modèle=None code='Angers' « je veux être prof des écoles et j'aime les maths. La licence maths parcours PPPE »
+  [manqué] V-MAT-07.0 modèle='Toulouse' code=None « je suis en MPSI a Fermat et je craque, je veux aller en fac de maths ou maths-in »
+
+## 4. M2 : sigles de suites
+
+« MIASHS » : ERREUR "erreur : mention de licence 'MIASHS' sans suite connue dans ma base ; mentions proches couvertes : ['Acoustique et vibrations', 'Administration et échanges internationaux', 'Administration publique', 'Administration écon"
+« Mathématiques et informatique appliquées aux sciences humaines et sociales » : 'Suites officielles de licence Mathématiques et informatique appliquées aux sciences humaines et sociales.\nLibellé à reprendre pour chaque suite : « La licence [mention de licence] fait partie des licences que le ministèr'
+« TSI » : ERREUR "erreur : mention de licence 'TSI' sans suite connue dans ma base ; mentions proches couvertes : ['Arts']"
+« CPGE TSI » : "Suite d'études : classe préparatoire (CPGE), voie non précisée.\nUne classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux concours des écoles.\n1. La sui"
+
+## 5. Démarrage de la v2u
+
+tel quel : refus V2Indisponible : ce n'est pas le cerveau mesuré : src_v2_sha = dbd842098701 au lieu de e227045228a9 ; base_sha256 = 2c614d46a01f au lieu de d6d3b5b482dc
+avec l'empreinte de l'arbre : refus V2Indisponible : ce n'est pas le cerveau mesuré : base_sha256 = 2c614d46a01f au lieu de d6d3b5b482dc

@@ -619,3 +619,71 @@ def test_l3b_absent_hors_v2u_et_falsification(monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "profil_par_le_modele")
     r, etat, _ = _tour_l3b("je suis en terminale, 15 de moyenne", vitesse3=True)
     assert etat.profil.moyenne is None                                         # le 1er test de L3b rougirait
+
+
+# M2 : homonymes tranchés par les formations (hors ligne : communes et recherches simulées ; en vrai : test_base_m2_*)
+MONTREUILS = [{"nom": "Montreuil", "code_insee": "93048", "code_departement": "93"},
+              {"nom": "Montreuil", "code_insee": "62588", "code_departement": "62"},
+              {"nom": "Montreuil", "code_insee": "85148", "code_departement": "85"}]
+
+
+def _homonymes(monkeypatch, avec_formations, communes=("Montreuil",), vitesse3=True):
+    import src.v2.outils as mod
+    monkeypatch.setattr(mod.bc, "trouver_commune", lambda base, nom, *a: MONTREUILS if nom == "Montreuil" else [])
+    o = _outils_sans_base(vitesse3=vitesse3)
+    o._local = __import__("types").SimpleNamespace(base="base simulée")
+    o.chercher_formations = lambda q, etat=None: Resultat(
+        texte="", meta={"nb_resultats": 3 if q.communes[0] in avec_formations else 0})
+    return o._homonymes_tranches(ChercherFormations(communes=list(communes), filieres=["Informatique"]), None)
+
+
+def test_m2_homonyme_tranche_par_le_seul_qui_a_des_formations(monkeypatch):
+    p, notes = _homonymes(monkeypatch, {"93048"})
+    assert p.communes == ["93048"] and "compris comme Montreuil (93, 93048)" in notes[0]
+
+
+def test_m2_homonymes_ambigus_ou_absents_inchanges(monkeypatch):
+    for avec in ({"93048", "62588"}, set()):                        # deux ont des formations, ou aucun : on ne tranche pas
+        p, notes = _homonymes(monkeypatch, avec)
+        assert p.communes == ["Montreuil"] and notes == []
+    p, notes = _homonymes(monkeypatch, {"93048"}, communes=("93100",))     # un code postal n'est pas un nom
+    assert p.communes == ["93100"] and notes == []
+
+
+def test_m2_homonymes_absent_hors_v2u_et_falsification(monkeypatch):
+    p, notes = _homonymes(monkeypatch, {"93048"}, vitesse3=False)
+    assert p.communes == ["Montreuil"] and notes == []
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "homonyme_non_tranche")
+    p, notes = _homonymes(monkeypatch, {"93048"})
+    assert p.communes == ["Montreuil"] and notes == []               # le 1er test des homonymes rougirait
+
+
+# ─────────────────────────── Sur la base v2t (tour de Jarvis) : M2 et M4 en vrai ───────────────────────────
+
+base_v2t = pytest.mark.skipif(not BASE_V2T or not __import__("pathlib").Path(BASE_V2T).exists(),
+                              reason="base v2t absente (tour de Jarvis)")
+
+
+def _outils_v2u():
+    o = Outils(chemin_base=BASE_V2T, conversation=True, fil=True, l4=True)
+    o.activer_metiers(v06=True)
+    o.activer_lot_v2()
+    o.activer_perimetre()
+    o.activer_vitesse3()
+    return o
+
+
+@base_v2t
+def test_base_m2_montreuil_tranche():
+    """V-INF-13.0 : « Villetaneuse ou Montreuil », BUT informatique ; seul Montreuil (93) en a un."""
+    r = _outils_v2u().executer("chercher_formations", json.dumps(
+        {"communes": ["Villetaneuse", "Montreuil"], "filieres": ["Informatique"], "types": ["but"]}), EtatConversation())
+    assert not r.erreur and "compris comme Montreuil (93" in r.texte, r.texte[:400]
+
+
+@base_v2t
+def test_base_m2_sans_rayon_accepte_et_elargi():
+    r = _outils_v2u().executer("chercher_formations", json.dumps(
+        {"pres_de": {"commune": "Rodez"}, "filieres": ["Informatique"], "types": ["but"]}), EtatConversation())
+    assert not r.erreur and r.texte.startswith("Rayon choisi par l'outil"), r.texte[:300]
+

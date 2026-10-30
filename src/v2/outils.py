@@ -147,7 +147,9 @@ SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine",
              # M4 (v2u) : coût et salaire jamais ajoutés aux lignes de recherche (l'ancienne sortie).
              "demande_ignoree",
              # M3 (v2u) : trouver_formation ne rend jamais le bloc de la formation identifiée (l'ancienne sortie).
-             "bloc_absent")
+             "bloc_absent",
+             # M2 (v2u) : une commune homonyme reste une erreur, même quand un seul homonyme a des formations.
+             "homonyme_non_tranche")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -1376,10 +1378,42 @@ class Outils:
             return p.model_copy(update={"filieres": None, "intitule_contient": sante_fil[0]})
         return p
 
+    def _homonymes_tranches(self, p, etat):
+        """M2 (v2u) : une commune homonyme des filtres (« Montreuil », 3 communes) est remplacée par le seul homonyme
+        qui, testé SEUL avec les mêmes filtres, a des formations ; sinon rien ne change (l'erreur et la liste restent).
+        Rejeu du 30/10 sur la base v2t (rejeu_noms.txt) : les 2 cas des 165 tours étaient tranchables ainsi. Rend
+        (p, notes)."""
+        if not (getattr(self, "vitesse3", False) and p.communes and sabotage() != "homonyme_non_tranche"):
+            return p, []
+        communes, notes = list(p.communes), []
+        for k, c in enumerate(p.communes):
+            if re.fullmatch(r"\d[\dAB]\d{3}", c.strip()):
+                continue
+            cands = bc.trouver_commune(self.base, c)
+            if len(cands) < 2:
+                continue
+            def a_des_formations(code: str) -> bool:
+                try:
+                    r = self.chercher_formations(p.model_copy(update={"communes": [code]}), etat)
+                except bc.FiltreInvalide:
+                    return False
+                return bool((r.meta or {}).get("nb_resultats"))
+            avec = [x for x in cands if a_des_formations(x["code_insee"])]
+            if len(avec) == 1:
+                communes[k] = avec[0]["code_insee"]
+                notes.append(f"« {c} » compris comme {avec[0]['nom']} ({avec[0]['code_departement']}, "
+                             f"{avec[0]['code_insee']}), le seul homonyme qui a des formations avec ces filtres.")
+        return p.model_copy(update={"communes": communes}), notes
+
     def chercher_formations(self, p: ChercherFormations, etat=None) -> Resultat:
         elargie = self._rayon_par_l_outil("chercher_formations", p, etat)
         if elargie is not None:
             return elargie
+        p, notes_communes = self._homonymes_tranches(p, etat)
+        if notes_communes:
+            r = self.chercher_formations(p, etat)
+            r.texte = "\n".join(notes_communes) + "\n" + r.texte
+            return r
         p = self._voie_sante_en_filiere(p)
         sante = self._texte_sante(p.intitule_contient) if p.intitule_contient and not p.filieres else None
         note_filiere = None

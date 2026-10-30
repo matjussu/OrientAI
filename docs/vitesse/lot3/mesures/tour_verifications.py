@@ -96,7 +96,7 @@ def commune(o: Outils) -> None:
             if k in ("désaccord", "en plus", "manqué") and len(ex) < 12:
                 ex.append(f"  [{k}] {ligne['id']}.{ligne['turn']} modèle={ref!r} code={lu!r} « {texte[:80]} »")
     out.append(", ".join(f"{k} {v}" for k, v in c.most_common()))
-    out += ex
+    out.extend(ex)
 
 
 def sigles(o: Outils) -> None:
