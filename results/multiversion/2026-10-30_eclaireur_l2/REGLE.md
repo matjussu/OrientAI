@@ -1,0 +1,62 @@
+# Éclaireur du lot L2 (chantier vitesse) : règle, écrite avant le jeu
+
+Ordre 2026-10-30-0840, 30/10/2026, Claudette 2. Conception : `docs/vitesse/lot3/CONCEPTION-L2.md`. Option (B) de Jarvis
+(30/10) : cet éclaireur valide le mécanisme de L2 ; le banc commun de la v2u (B305 + L2 + L3) viendra après L3.
+
+**Go de Matteo : à recopier ici (numéro et texte) avant le 1er appel. Aucun appel avant.**
+
+## 1. Ce qui est joué
+
+- **A** : la v2s de la prod, `src_v2_sha` 6bc4f7b1fc4a, depuis une racine d'archive de `origin/main` préparée au go par
+  `preparer_racine_a.sh` (qui vérifie l'empreinte et que le seul fichier recopié, `versions/v2j.py`, n'ajoute que
+  l'échéance longue de banc).
+- **B** : la v2u de cette branche (`feat/vitesse-lot3`, 5c0a2f38), `src_v2_sha` ad8a521581d5 : B305 + L2.
+- Les deux : prompt v8, base P2 (`~/projets/.orientia-bases-ref/p2_v2s/`), cerveau chez Scaleway, date figée au
+  2026-10-13 (comme les bancs précédents), **échéance longue 600 s** (`ORIENTIA_BANC_ECHEANCE_S`, règle adoptée par Jarvis
+  le 30/10) : aucun tour coupé ; l'échéance de 120 s s'applique ensuite en temps normalisé.
+- **Tours** : 12 conversations entières du vertical, tirées par `tirer.py` (graine 30102026, 4 par domaine) parmi les 29
+  où une réécriture pour les seuls chiffres a eu lieu dans les 165 tours de la phase 0 (`tirage.json`) : V-INF-01, 05,
+  13, 16 ; V-SAN-04, 06, 13, 15 ; V-MAT-02, 03, 09, 15. **15 tours par bras.**
+- **Ordre** : `jouer.sh`, en série, une conversation à la fois, bras alternés (A B, puis B A), le même jour. 1re
+  conversation : V-INF-13 (réécriture pour chiffres seuls sur la v2s le 29/10), pour que la garde d'artefact ne soit
+  pas vide dès la 1re conversation.
+
+## 2. Critères (décisifs, écrits avant ; lecture : `lire_eclaireur.py lire`)
+
+Sur les tours où la réécriture est due aux seuls chiffres (même lecture des causes que la phase 0) :
+- **C1** : temps normalisé médian de ces réécritures (2,8 s + sortie / 150 par appel) : B au plus la moitié de A.
+
+Sur tous les tours :
+- **C2** : tours où des relevés restent à la vérification finale : B au plus A + 1.
+- **C3** : phrases retirées par le nettoyage : B au plus A + 2.
+- **C4** : 0 « </think> » servi par B, 0 erreur de requête due à `reasoning_effort`.
+- **C5** : lecture par Jarvis de 3 réponses de B, choisies avant le jeu sur leur sujet : V-SAN-04 (2e tour),
+  V-MAT-02 (2e tour), V-INF-05 (2e tour). Une perte de fond par rapport à A fait tomber C5.
+
+L'éclaireur passe si C1 à C5 tiennent. Si B n'a aucune réécriture pour chiffres seuls, C1 n'est pas mesuré :
+l'éclaireur ne passe pas (il ne prouverait rien).
+
+Témoins : `lire_eclaireur.py temoins` (chaque critère et la garde rougissent sur un cas fabriqué) ; sur vraies données,
+la lecture voit les 7 réécritures pour chiffres seuls de la v2s du 29/10 (`2026-10-29_eclaireur_voie_b_2`), et la garde
+de la v2u les signale toutes (30/10).
+
+Relevés sans décider : temps normalisé médian et p90 du tour ; échéances simulées à 120 s, avec l'effet de B305 appliqué
+au bras B (une réécriture qui partirait avec moins de 30 s restantes en temps normalisé est retirée) ; coût par tour au
+prix de Scaleway ; réécritures aux autres causes.
+
+## 3. Budget et arrêts
+
+- Coût d'un tour à échéance longue : 0,165 USD en moyenne sur les 165 tours ; ces conversations réécrivent, donc plus
+  chères : 0,20 USD. 2 × 15 × 0,20 = **6,0 USD environ. Plafond : 8 USD** (réserve 0,50 USD par conversation).
+- Arrêts (`jouer.sh`) : plafond ; C: sous 15 Go ; mémoire sous 1 500 Mo ; garde du 402 après chaque conversation ;
+  garde d'artefact après chaque conversation (`lire_eclaireur.py garde` : une réécriture pour chiffres seuls de B sans
+  « none », ou un effort envoyé par A) ; premier échec d'un lanceur.
+
+## 4. Au go, avant le 1er appel
+
+1. Recopier le go de Matteo ci-dessus.
+2. Demander le tour à Jarvis (chargement de la base P2 par les deux bras).
+3. `preparer_racine_a.sh` (racine A, 1,2 Go, C: vérifié au-dessus de 15 Go).
+4. Témoins de démarrage des deux bras (`demarrer()` vert avec la base P2, empreintes relevées) dans
+   `temoins_demarrage.jsonl`.
+5. `jouer.sh`, puis `lire_eclaireur.py lire`, puis rapport.
