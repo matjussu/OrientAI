@@ -188,7 +188,7 @@ class ClientCerveau:
     def __init__(self, sdk_mistral, sdk_scaleway, horloge: Callable[[], float] = time.monotonic, flux=None):
         from src.eval.multiversion.comptage import ClientCompte
         self.mistral = ClientCompte(sdk_mistral)
-        self.scaleway = ClientCompte(sdk_scaleway)
+        self.scaleway = ClientCompte(sdk_scaleway, fournisseur="scaleway")   # ses refus ne disent rien de la clé Mistral
         self.horloge = horloge
         self.flux = flux          # `flux_scaleway.TransportFlux` sous le SDK de Scaleway (B172), ou None
         if flux is not None:

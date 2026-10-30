@@ -10,9 +10,68 @@ lecture (`drain_s`). Un appel dont l'usage n'a pas été lu est compté « non m
 """
 from __future__ import annotations
 
+import logging
+import os
 import threading
 import time
 from dataclasses import dataclass, field
+
+_log = logging.getLogger(__name__)
+
+# Alerte sur les refus de paiement ou de clé (docs/prod/CONCEPTION-alerte-402.md) : 401, 402, 403 disent que la clé ne
+# sert plus ; 429 et 5xx sont des pannes passagères, pas un refus de la clé.
+STATUTS_REFUS = (401, 402, 403)
+
+
+class RegistreRefus:
+    """Refus et succès des appels réels, par fournisseur, pour tout le processus (lu par `src/api/controle_cle.py`).
+
+    Refus en cours : le dernier refus est plus récent que le dernier succès et date de moins de `fenetre_s`. Un succès
+    l'éteint : le premier tour réussi après la levée d'un plafond remet le bloc au vert sans geste."""
+
+    def __init__(self, horloge=time.monotonic):
+        self._horloge = horloge
+        self._verrou = threading.Lock()
+        self._refus: dict[str, dict] = {}
+        self._succes: dict[str, float] = {}
+
+    def refus(self, fournisseur: str, statut: int, modele: str) -> None:
+        with self._verrou:
+            maintenant = self._horloge()
+            precedent = self._refus.get(fournisseur)
+            en_cours = precedent is not None and precedent["a"] > self._succes.get(fournisseur, float("-inf"))
+            nombre = precedent["nombre"] + 1 if en_cours else 1
+            self._refus[fournisseur] = {"statut": statut, "modele": modele, "a": maintenant, "nombre": nombre}
+        if nombre == 1:
+            _log.error("ALERTE_REFUS_FOURNISSEUR fournisseur=%s statut=%s modele=%s", fournisseur, statut, modele)
+
+    def succes(self, fournisseur: str) -> None:
+        with self._verrou:
+            self._succes[fournisseur] = self._horloge()
+
+    def en_cours(self, fournisseur: str, fenetre_s: float) -> dict | None:
+        with self._verrou:
+            r = self._refus.get(fournisseur)
+            if r is None or r["a"] <= self._succes.get(fournisseur, float("-inf")):
+                return None
+            il_y_a = self._horloge() - r["a"]
+            if il_y_a >= fenetre_s:
+                return None
+            return {"statut": r["statut"], "modele": r["modele"], "il_y_a_s": round(il_y_a, 1), "nombre": r["nombre"]}
+
+
+REFUS = RegistreRefus()
+
+
+def fenetre_refus_s() -> float:
+    brut = os.environ.get("ORIENTIA_REFUS_FENETRE_S")
+    return float(brut) if brut else 3600.0
+
+
+def _noter_echec(compteur: "ClientCompte", e: Exception, modele: str) -> None:
+    statut = getattr(e, "status_code", None)
+    if isinstance(statut, int) and statut in STATUTS_REFUS:
+        compteur.registre.refus(compteur.fournisseur, statut, modele)
 
 
 @dataclass
@@ -159,7 +218,12 @@ class _ChatCompte:
 
     def complete(self, **kw):
         t0 = time.monotonic()
-        r = self._chat.complete(**kw)
+        try:
+            r = self._chat.complete(**kw)
+        except Exception as exc:
+            _noter_echec(self._compteur, exc, kw.get("model", "?"))
+            raise
+        self._compteur.registre.succes(self._compteur.fournisseur)
         e, s = _usage(r)
         self._compteur.releve.ajouter(Appel(kw.get("model", "?"), "complete", e, s, cache=_cache(r),
                                             secondes=round(time.monotonic() - t0, 2), fin=_fin(r),
@@ -167,7 +231,12 @@ class _ChatCompte:
         return r
 
     async def stream_async(self, **kw):
-        return _FluxCompte(await self._chat.stream_async(**kw), kw.get("model", "?"), self._compteur)
+        try:
+            flux = await self._chat.stream_async(**kw)
+        except Exception as exc:
+            _noter_echec(self._compteur, exc, kw.get("model", "?"))
+            raise
+        return _FluxCompte(flux, kw.get("model", "?"), self._compteur)
 
     def __getattr__(self, nom):
         raise AttributeError(f"chat.{nom} n'est pas compté : l'ajouter à l'enveloppe avant de jouer la prod")
@@ -178,7 +247,12 @@ class _EmbedCompte:
         self._emb, self._compteur = emb, compteur
 
     def create(self, **kw):
-        r = self._emb.create(**kw)
+        try:
+            r = self._emb.create(**kw)
+        except Exception as exc:
+            _noter_echec(self._compteur, exc, kw.get("model", "?"))
+            raise
+        self._compteur.registre.succes(self._compteur.fournisseur)
         e, _ = _usage(r)
         self._compteur.releve.ajouter(Appel(kw.get("model", "?"), "embed", e, 0 if e is not None else None))
         return r
@@ -188,8 +262,12 @@ class ClientCompte:
     """Enveloppe du client Mistral. `nouveau_releve()` avant chaque tour ; un appel non enveloppé lève une erreur
     au lieu de passer sans être compté (un compteur qui rate un appel sous-estime sans le dire)."""
 
-    def __init__(self, client):
+    def __init__(self, client, fournisseur: str = "mistral", registre: RegistreRefus | None = None):
         self._client = client
+        # Refus réels (docs/prod/CONCEPTION-alerte-402.md) : notés sous ce fournisseur ; seul « mistral » est lu par
+        # le contrôle de la clé Mistral.
+        self.fournisseur = fournisseur
+        self.registre = registre or REFUS
         self.chat = _ChatCompte(client.chat, self)
         self.embeddings = _EmbedCompte(client.embeddings, self)
         self.releve = Releve()

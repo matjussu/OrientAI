@@ -27,6 +27,7 @@ from fastapi.testclient import TestClient
 from src.api import server
 from src.api import v2 as sv2
 from src.api.controle_cle import ControleCle
+from src.eval.multiversion.comptage import RegistreRefus
 from tests.api.test_v2_route import OutilsFaux, poster, service
 
 RACINE = Path(__file__).resolve().parents[2]
@@ -111,10 +112,11 @@ def test_gb_routes_v1_rendent_410(route, monkeypatch):
 # ─────────────────────────── G-c : mots-clés des moniteurs ───────────────────────────
 
 
-def sante_brute(monkeypatch) -> str:
+def sante_brute(monkeypatch, registre=None) -> str:
     monkeypatch.setenv("ORIENTIA_CONTROLE_CLE", "1")
     monkeypatch.setenv("MISTRAL_API_KEY", "cle-factice")
-    monkeypatch.setattr(server, "_controle_cle", ControleCle(get=lambda url, headers: httpx.Response(200)))
+    monkeypatch.setattr(server, "_controle_cle", ControleCle(get=lambda url, headers: httpx.Response(200),
+                                                             registre=registre or RegistreRefus()))
     s, _ = service({"reponse": "ok"})
     monkeypatch.setattr(server, "_v2", s)
     return TestClient(server.app).get("/health").text
@@ -123,6 +125,14 @@ def sante_brute(monkeypatch) -> str:
 def test_gc_mots_cles_des_moniteurs_presents(monkeypatch):
     brut = sante_brute(monkeypatch)
     assert MOT_CLE_V2 in brut and MOT_CLE_CLE in brut
+
+
+def test_gc_refus_402_reel_fait_tomber_le_moniteur(monkeypatch):
+    """docs/prod/CONCEPTION-alerte-402.md : un refus réel en cours retire la sous-chaîne que cherche UptimeRobot."""
+    reg = RegistreRefus()
+    reg.refus("mistral", 402, "mistral-embed-2312")
+    brut = sante_brute(monkeypatch, reg)
+    assert MOT_CLE_CLE not in brut and '"mistral_cle":{"actif":true,"ok":false,"statut":402,' in brut
 
 
 def test_gc_falsification_cles_reordonnees(monkeypatch):
