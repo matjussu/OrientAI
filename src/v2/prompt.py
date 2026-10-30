@@ -29,6 +29,11 @@
   santé » devient « Hors des domaines couverts », et sa phrase vient de l'emplacement {{PERIMETRE}}, rempli par le code
   depuis la base, `src/v2/perimetre.py`) ; validé par Matteo le 22/10 dans le terminal de Claudette 2, avec la phrase
   de périmètre rendue au commit 20b19be6.
+- v10 : lot Dauphine, version v2t, ordre 2026-10-30-0840 (`docs/cerveau/v2/prompt_conseiller_v10.txt`, écrit par
+  `docs/cerveau/v2/v10_depuis_v8.py` depuis la v8 à l'octet : le site de quelques universités parmi les sources, une
+  puce « selon l'université », l'exception des métiers cités par une université, la désignation d'une fiche du site).
+  Nom donné par Jarvis le 30/10 (la v9 existe sur la branche de Claudette 2). EN ATTENTE de validation par Matteo :
+  son sha n'entre dans VALIDES qu'après.
 """
 from __future__ import annotations
 
@@ -41,7 +46,8 @@ CHEMINS = {"v0": DOSSIER / "etape3/prompt_conseiller_v0.txt", "v1": DOSSIER / "e
            "v2": DOSSIER / "etape6/prompt_conseiller_v2.txt", "v3": DOSSIER / "etape5/prompt_conseiller_v3.txt",
            "v4": DOSSIER / "forme/prompt_conseiller_v4.txt", "v5": DOSSIER / "metiers/prompt_conseiller_v5.txt",
            "v6": DOSSIER / "metiers/prompt_conseiller_v6.txt", "v7": DOSSIER / "v2/prompt_conseiller_v7.txt",
-           "v7.1": DOSSIER / "v2/prompt_conseiller_v7_1.txt", "v8": DOSSIER / "v2/prompt_conseiller_v8.txt"}
+           "v7.1": DOSSIER / "v2/prompt_conseiller_v7_1.txt", "v8": DOSSIER / "v2/prompt_conseiller_v8.txt",
+           "v10": DOSSIER / "v2/prompt_conseiller_v10.txt"}
 # sha256 du FICHIER validé (octets), celui que Jarvis a comparé à la pièce jointe reçue par Matteo (cmp identique).
 VALIDES = {"v1": "145f0dd5a53c7b91b3393d0c111a795345125aba1a1641dc2559f14943e02352",
            "v2": "7df9873cc206db5eac610608993a4759947f9e3edf1a414a351caf4c83a7fde6",

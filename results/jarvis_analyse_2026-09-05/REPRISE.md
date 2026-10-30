@@ -67,6 +67,27 @@ Ordre 2026-10-30-0840 (Jarvis), 0 USD dépensé. Prod inchangée (v2s).
 - **Pièges du jour** : un instrument qui compte les tours coupés comme tenus (17 sur 26) ; un gain annoncé avant d'avoir
   lu ce que sert le secours ; des « vides » qui n'en étaient pas (outils qui ne rendent jamais d'identifiant).
 
+## 30/10/2026, ~10h30 Paris : LOT DAUPHINE (Claudette 1), back F1 + v10 + v2t déclarée, front F1 écrit, attente du tour
+
+**Suite, au tour de Jarvis, un geste à la fois : (1) `PYTHONPATH=. python scripts/universites/fixtures_front_f1.py
+data/processed/base_etape_c.sqlite ~/projets/OrientAI_Platform-wt-univ` ; (2) front (`~/projets/OrientAI_Platform-wt-univ`,
+branche `feat/fiches-universite` 574ee0c, non poussée) : vitest, `tsc --noEmit`, eslint ; (3) suite complète du back
+(défaut v2t) avec basetemp au scratchpad et df surveillé ; (4) verify-kit v2 (`/verify-web`) sur demande de tour à
+part ; captures pour Matteo. Puis gel du back : relever ATTENDU_V2T (« a_relever ») sur un git archive, prompt v10 dans
+VALIDES après validation de Matteo (diff envoyé à Jarvis), empreintes_attendues.json. Ne pas reconstruire la base tant
+que Claudette 2 la lit (signal de Jarvis).**
+
+- Back : `ec328913` = outils.py figé (« outils-stable » envoyé, Claudette 2 rebase dessus) ; F1 : désignation univ,
+  bloc « universite », panneau `selon_universite`, recherche des fiches du site ; v10 `8c50fd5d2442` (en attente de
+  Matteo) ; v2t déclarée (`b3292e7c`). Base v2t fichier `d6d3b5b482dc`, canonique `0942519dcc0e`.
+- Tests au tour du 30/10 : `test_v2t_outils.py` 11/11 ; tests de base existants verts (3 mis à jour pour des catégories
+  décidées) ; `test_fiches_c5_base` avec `C5_BASE` = base 8f1827b322de (wt-v2m) : 8/9, le rouge = `test_gc5_4` (empreinte
+  à relever au gel).
+- Leçons du jour (mémoire) : un dossier de tests se lance par fichier nommé quand la base locale existe ; une annonce
+  n'est pas un accord pour un geste qui consomme (pnpm install lancé avant le OK de Jarvis, coût nul mesuré).
+- Questions à Matteo en attente : compte « Je connais N », même liste, libellé du bouton (« Site de l'université »
+  provisoire), validation du prompt v10.
+
 ## 30/10/2026, ~10h00 Paris : LOT DAUPHINE (Claudette 1), base v2t VERTE, F1 décidée dans la v2t, back F1 à coder
 
 **Suite : coder le back F1 (`docs/universites/dauphine/lot/CONCEPTION-F1.md`, décision de Jarvis du 30/10) dans cet
