@@ -1,0 +1,243 @@
+{
+ "question": "que faire après la L1 MIDO (Mathématiques-Informatique) de Dauphine ?",
+ "base_seule": {
+  "formation": "psup:25821",
+  "liens_sortants": [
+   [
+    "rangee_dans",
+    "dom:sise:sect:42"
+   ]
+  ],
+  "diplome_national": [],
+  "poursuites": [],
+  "metiers": [],
+  "champs_disponibles": [
+   "admis_bilan_final",
+   "alternance",
+   "candidats_classes",
+   "candidats_ont_choisi_d_integrer",
+   "candidats_ont_postule",
+   "candidats_ont_pu_recevoir_une_proposition",
+   "classes_phase_principale",
+   "fiche_publique_annee_en_cours",
+   "part_acces_general",
+   "part_acces_pro",
+   "part_acces_techno",
+   "part_admis_debut_pp",
+   "part_bac_general_neobacheliers_bilan_final",
+   "part_bac_pro_neobacheliers_bilan_final",
+   "part_bac_techno_neobacheliers_bilan_final",
+   "part_boursiers",
+   "part_femmes",
+   "part_meme_academie",
+   "part_mention_ab",
+   "part_mention_b",
+   "part_mention_sans_mention",
+   "part_mention_tb",
+   "part_mention_tbf",
+   "part_neobacheliers",
+   "places",
+   "places_annee_en_cours",
+   "places_open_data",
+   "propositions_envoyees_bilan_final",
+   "repartition_admis_autres",
+   "repartition_admis_bac_general",
+   "repartition_admis_bac_pro",
+   "repartition_admis_bac_techno",
+   "taux_acces",
+   "voeux_confirmes_annee_en_cours",
+   "voeux_phase_principale",
+   "voeux_toutes_phases_bilan_final"
+  ],
+  "lecture": "la base porte l'admission (places, taux d'accès, profil des admis) mais aucun lien de poursuite ni de métier : la formation n'est rattachée à aucun diplôme national (« formation valant grade de licence », type autre)."
+ },
+ "base_et_site": {
+  "depart": "https://dauphine.psl.eu/formations/licences/l1-mathematiques-informatique",
+  "niveaux": [
+   {
+    "profondeur": 0,
+    "pages": [
+     "https://dauphine.psl.eu/formations/licences/l1-mathematiques-informatique"
+    ]
+   },
+   {
+    "profondeur": 1,
+    "pages": [
+     "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l2-mathematiques-informatique",
+     "https://dauphine.psl.eu/formations/licences/mathematiques/l2-mathematiques-appliquees"
+    ]
+   },
+   {
+    "profondeur": 2,
+    "pages": [
+     "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l3-informatique-et-mathematiques-pour-la-decision-et-les-donnees",
+     "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l3-methodes-informatiques-appliquees-pour-la-gestion-des-entreprises",
+     "https://dauphine.psl.eu/formations/licences/mathematiques/l3-mathematiques-appliquees"
+    ]
+   },
+   {
+    "profondeur": 3,
+    "pages": [
+     "https://dauphine.psl.eu/formations/masters/informatique/m1-informatique-decisions-donnees",
+     "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications",
+     "https://dauphine.psl.eu/formations/masters/miage/m1-miage"
+    ]
+   },
+   {
+    "profondeur": 4,
+    "pages": [
+     "https://dauphine.psl.eu/formations/masters/informatique/2e-annee-de-master-intelligence-artificielle-systemes-donnees-en-apprentissage",
+     "https://dauphine.psl.eu/formations/masters/informatique/m2-intelligence-artificielle-systemes-donnees",
+     "https://dauphine.psl.eu/formations/masters/informatique/m2-modelisation-optimisation-decision-et-organisation",
+     "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/1re-annee-de-master-majeure-actuariat-et-statistiques",
+     "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/1re-annee-de-master-majeure-mathematiques-approfondies",
+     "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/1re-annee-de-master-majeure-statistiques",
+     "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-actuariat",
+     "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-ingenierie-statistique-et-financiere",
+     "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-intelligence-artificielle-systemes-donnees",
+     "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-mathematiques-appliquees-et-theoriques",
+     "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-mathematiques-assurance-economie-et-finance",
+     "https://dauphine.psl.eu/formations/masters/miage/2e-annee-de-master-miage-id-en-apprentissage",
+     "https://dauphine.psl.eu/formations/masters/miage/2e-annee-de-master-miage-sitn-en-apprentissage",
+     "https://dauphine.psl.eu/formations/masters/miage/m2"
+    ]
+   }
+  ],
+  "aretes": [
+   [
+    "https://dauphine.psl.eu/formations/licences/l1-mathematiques-informatique",
+    "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l2-mathematiques-informatique"
+   ],
+   [
+    "https://dauphine.psl.eu/formations/licences/l1-mathematiques-informatique",
+    "https://dauphine.psl.eu/formations/licences/mathematiques/l2-mathematiques-appliquees"
+   ],
+   [
+    "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l2-mathematiques-informatique",
+    "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l3-methodes-informatiques-appliquees-pour-la-gestion-des-entreprises"
+   ],
+   [
+    "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l2-mathematiques-informatique",
+    "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l3-informatique-et-mathematiques-pour-la-decision-et-les-donnees"
+   ],
+   [
+    "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l2-mathematiques-informatique",
+    "https://dauphine.psl.eu/formations/licences/mathematiques/l3-mathematiques-appliquees"
+   ],
+   [
+    "https://dauphine.psl.eu/formations/licences/mathematiques/l2-mathematiques-appliquees",
+    "https://dauphine.psl.eu/formations/licences/mathematiques/l3-mathematiques-appliquees"
+   ],
+   [
+    "https://dauphine.psl.eu/formations/licences/mathematiques/l2-mathematiques-appliquees",
+    "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l3-methodes-informatiques-appliquees-pour-la-gestion-des-entreprises"
+   ],
+   [
+    "https://dauphine.psl.eu/formations/licences/mathematiques/l2-mathematiques-appliquees",
+    "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l3-informatique-et-mathematiques-pour-la-decision-et-les-donnees"
+   ],
+   [
+    "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l3-informatique-et-mathematiques-pour-la-decision-et-les-donnees",
+    "https://dauphine.psl.eu/formations/masters/informatique/m1-informatique-decisions-donnees"
+   ],
+   [
+    "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l3-methodes-informatiques-appliquees-pour-la-gestion-des-entreprises",
+    "https://dauphine.psl.eu/formations/masters/miage/m1-miage"
+   ],
+   [
+    "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l3-methodes-informatiques-appliquees-pour-la-gestion-des-entreprises",
+    "https://dauphine.psl.eu/formations/masters/informatique/m1-informatique-decisions-donnees"
+   ],
+   [
+    "https://dauphine.psl.eu/formations/licences/mathematiques/l3-mathematiques-appliquees",
+    "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications"
+   ],
+   [
+    "https://dauphine.psl.eu/formations/masters/informatique/m1-informatique-decisions-donnees",
+    "https://dauphine.psl.eu/formations/masters/informatique/m2-modelisation-optimisation-decision-et-organisation"
+   ],
+   [
+    "https://dauphine.psl.eu/formations/masters/informatique/m1-informatique-decisions-donnees",
+    "https://dauphine.psl.eu/formations/masters/informatique/m2-intelligence-artificielle-systemes-donnees"
+   ],
+   [
+    "https://dauphine.psl.eu/formations/masters/informatique/m1-informatique-decisions-donnees",
+    "https://dauphine.psl.eu/formations/masters/informatique/2e-annee-de-master-intelligence-artificielle-systemes-donnees-en-apprentissage"
+   ],
+   [
+    "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications",
+    "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/1re-annee-de-master-majeure-actuariat-et-statistiques"
+   ],
+   [
+    "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications",
+    "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/1re-annee-de-master-majeure-mathematiques-approfondies"
+   ],
+   [
+    "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications",
+    "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/1re-annee-de-master-majeure-statistiques"
+   ],
+   [
+    "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications",
+    "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-actuariat"
+   ],
+   [
+    "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications",
+    "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-ingenierie-statistique-et-financiere"
+   ],
+   [
+    "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications",
+    "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-intelligence-artificielle-systemes-donnees"
+   ],
+   [
+    "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications",
+    "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-mathematiques-appliquees-et-theoriques"
+   ],
+   [
+    "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications",
+    "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-mathematiques-assurance-economie-et-finance"
+   ],
+   [
+    "https://dauphine.psl.eu/formations/masters/miage/m1-miage",
+    "https://dauphine.psl.eu/formations/masters/miage/m2"
+   ],
+   [
+    "https://dauphine.psl.eu/formations/masters/miage/m1-miage",
+    "https://dauphine.psl.eu/formations/masters/miage/2e-annee-de-master-miage-id-en-apprentissage"
+   ],
+   [
+    "https://dauphine.psl.eu/formations/masters/miage/m1-miage",
+    "https://dauphine.psl.eu/formations/masters/miage/2e-annee-de-master-miage-sitn-en-apprentissage"
+   ]
+  ],
+  "formations_atteintes": 22,
+  "licences_atteintes": 5,
+  "masters_atteints": 17,
+  "masters_avec_capacite": 16,
+  "masters_avec_insertion_selon_universite": 0,
+  "masters_avec_prerequis": 14,
+  "metiers_cites_selon_universite": [
+   "Actuaire dans le domaine de l'assurance et la réasssurance",
+   "Analyste développeur",
+   "Analyste quantitatif",
+   "Associate",
+   "Business analyst",
+   "Chargé de gestion des risques",
+   "Chef de projet IT",
+   "Consultant en Business Intelligence (BI)",
+   "Consultant en actuariat",
+   "Consultant en aide à la décision",
+   "Consultant en business intelligence",
+   "Data scientist",
+   "Enseignant-chercheur ou chercheur",
+   "Gestionnaire Actif-Passif",
+   "Gestionnaire des risques",
+   "Gestionnaire d’actifs et de fonds de pension",
+   "Ingénieur Big Data",
+   "Ingénieur Recherche et Développement",
+   "Ingénieur d'étude",
+   "Ingénieur d’étude",
+   "R&D - Data Scientist"
+  ],
+  "non_collectees": []
+ }
+}
