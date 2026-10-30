@@ -137,7 +137,9 @@ SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine",
              # F1 (B329) : fiches du site listées malgré un filtre sur un chiffre qu'elles ne publient pas.
              "univ_classee_sans_valeur",
              # Chantier vitesse, lot 3 (v2u, docs/vitesse/lot3/CONCEPTION-L3.md) : M5, la liste d'outils d'avant le ménage.
-             "menage_absent")
+             "menage_absent",
+             # M2 (v2u) : `theme` gardé dans le schéma de chercher_connaissance (l'ancienne liste).
+             "theme_present")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -353,6 +355,18 @@ class ChercherConnaissanceV2j(ChercherConnaissance):
 SCHEMAS_LOT_V2: dict[str, type[BaseModel]] = {"chercher_connaissance": ChercherConnaissanceV2j}
 
 
+# Chantier vitesse, lot 3, M2 (v2u, CONCEPTION-L3.md) : `chercher_connaissance` sans `theme`. Le thème ne fait que
+# départager deux sections à score égal (`connaissance.py`, `_lexicale` et fusion) ; rejeu lexical des 149 appels des 165
+# tours le 30/10 (docs/vitesse/lot3/mesures/rejeu_theme.txt) : sections rendues identiques avec et sans thème dans les 149 ;
+# le mode mixte n'est pas rejoué (B313). Le choix du thème revenait dans 20 des 150 tirages du choix d'outil (borne de
+# 567 s de raisonnement, AUDIT-outils.md §4). La fiche « Comment je fonctionne » reste routée par la question
+# (`demande_sur_claire`), le thème T0 n'ayant servi dans aucun des 165 tours.
+class ChercherConnaissanceV2u(_Outil):
+    __doc__ = ChercherConnaissanceV2j.__doc__.replace(" (thème T0)", "")
+    model_config = {**_Outil.model_config, "title": "ChercherConnaissance"}
+    question: str = Field(min_length=3, max_length=300)
+
+
 # ── Fil des maths, marche F2 (version v2g seulement) ───────────────────────────────────────
 # Ordre 2026-10-04-1548, choix A de Matteo (outil « suites », 04/10). Clés : les 12 domaines principaux de la vue
 # rangement_lu, extraites de la base a49826ee3c9f par script le 04/10 (SELECT DISTINCT cle ... role = 'principal').
@@ -538,6 +552,7 @@ class TrouverFormationV2u(TrouverFormationL4):
 # 3 (l'erreur de filière rend déjà les valeurs proches) ; leur place dans la liste : 0,73 USD.
 RETIRES_V2U = ("trouver_commune", "comparer", "lister_valeurs")
 SCHEMAS_V2U: dict[str, type[BaseModel]] = {"trouver_formation": TrouverFormationV2u}
+SCHEMAS_V2U_SANS_THEME: dict[str, type[BaseModel]] = {"chercher_connaissance": ChercherConnaissanceV2u}
 
 SCHEMAS_L4: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormationsL4,
                                           "trouver_formation": TrouverFormationL4, "lister_valeurs": ListerValeursL4}
@@ -635,6 +650,8 @@ def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool 
                 schemas.update(SCHEMAS_V2U)
                 for nom in RETIRES_V2U:
                     schemas.pop(nom, None)
+            if vitesse3 and connaissance and sabotage() != "theme_present":   # v2u, M2 : pas de thème
+                schemas.update(SCHEMAS_V2U_SANS_THEME)
     cat = [{"type": "function", "function": {"name": nom, "description": (m.__doc__ or "").strip(),
                                              "parameters": m.model_json_schema()}}
            for nom, m in schemas.items()]

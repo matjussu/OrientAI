@@ -317,3 +317,22 @@ def test_m5_aucun_renvoi_a_un_outil_retire():
     texte = json.dumps(catalogue(**DRAPEAUX_V2T, vitesse3=True), ensure_ascii=False)
     assert not any(n in texte for n in RETIRES_V2U)
     assert "inutile d'appeler" in json.dumps(catalogue(**DRAPEAUX_V2T), ensure_ascii=False)   # témoin : présent avant
+
+
+# ─────────────────────────── M2 : thème retiré de chercher_connaissance (v2u) ───────────────────────────
+
+def _params(cat, nom):
+    return next(o for o in cat if o["function"]["name"] == nom)["function"]["parameters"]
+
+
+def test_m2_theme_retire_question_gardee():
+    p = _params(catalogue(**DRAPEAUX_V2T, vitesse3=True), "chercher_connaissance")
+    assert list(p["properties"]) == ["question"] and "theme" in _params(catalogue(**DRAPEAUX_V2T), "chercher_connaissance")["properties"]
+    desc = next(o for o in catalogue(**DRAPEAUX_V2T, vitesse3=True)
+                if o["function"]["name"] == "chercher_connaissance")["function"]["description"]
+    assert "Claire elle-même" in desc and "T0" not in desc
+
+
+def test_m2_falsification_theme_present(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "theme_present")
+    assert "theme" in _params(catalogue(**DRAPEAUX_V2T, vitesse3=True), "chercher_connaissance")["properties"]
