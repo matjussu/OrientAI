@@ -141,7 +141,9 @@ SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine",
              # M2 (v2u) : `theme` gardé dans le schéma de chercher_connaissance (l'ancienne liste).
              "theme_present",
              # M2 (v2u) : filières inconnues laissées telles quelles (erreur et valeurs proches, l'ancien comportement).
-             "noms_non_resolus")
+             "noms_non_resolus",
+             # M2 (v2u) : le rayon de `pres_de` reste obligatoire et choisi par le modèle (l'ancienne liste).
+             "rayon_impose")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -556,6 +558,36 @@ RETIRES_V2U = ("trouver_commune", "comparer", "lister_valeurs")
 SCHEMAS_V2U: dict[str, type[BaseModel]] = {"trouver_formation": TrouverFormationV2u}
 SCHEMAS_V2U_SANS_THEME: dict[str, type[BaseModel]] = {"chercher_connaissance": ChercherConnaissanceV2u}
 
+
+# M2 (v2u, CONCEPTION-L3.md) : le rayon devient facultatif ; sans lui, l'outil élargit lui-même. Mesures des 165 tours
+# (docs/vitesse/lot3/mesures/rejeu_noms.txt, 30/10) : le modèle choisit 50 km dans 43 recherches sur 105, ne relance
+# jamais la même recherche à un autre rayon, et 4 des 15 recherches à `pres_de` restées vides trouvent en doublant le
+# rayon. Le choix du rayon revenait dans 16 des 150 tirages du choix d'outil (borne de 453 s, AUDIT-outils.md §4).
+# Départ à 50 km (le choix le plus fréquent du modèle) et seuil de 5 formations : choix, à lire à l'éclaireur de L3.
+RAYONS_V2U = (50, 100, 200, 300)
+ASSEZ_V2U = 5
+
+
+class PresDeV2u(PresDe):
+    rayon_km: float | None = Field(None, gt=0, le=300, description="facultatif : sans rayon, l'outil élargit lui-même "
+                                   "(50, 100, 200, 300 km) jusqu'à 5 formations et dit le rayon retenu")
+
+
+class ChercherFormationsV2u(ChercherFormationsL4):
+    __doc__ = ChercherFormationsL4.__doc__
+    model_config = {**ChercherFormationsL4.model_config, "title": "ChercherFormationsFil"}
+    pres_de: PresDeV2u | None = None
+
+
+class ChercherMastersV2u(ChercherMastersEco):
+    __doc__ = ChercherMastersEco.__doc__
+    model_config = {**ChercherMastersEco.model_config, "title": "ChercherMastersFil"}
+    pres_de: PresDeV2u | None = None
+
+
+SCHEMAS_V2U_RAYON: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormationsV2u,
+                                                 "chercher_masters": ChercherMastersV2u}
+
 SCHEMAS_L4: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormationsL4,
                                           "trouver_formation": TrouverFormationL4, "lister_valeurs": ListerValeursL4}
 SCHEMAS_METIERS_L4: dict[str, type[BaseModel]] = {"metiers": MetiersL4}
@@ -654,6 +686,8 @@ def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool 
                     schemas.pop(nom, None)
             if vitesse3 and connaissance and sabotage() != "theme_present":   # v2u, M2 : pas de thème
                 schemas.update(SCHEMAS_V2U_SANS_THEME)
+            if vitesse3 and sabotage() != "rayon_impose":                     # v2u, M2 : rayon facultatif
+                schemas.update(SCHEMAS_V2U_RAYON)
     cat = [{"type": "function", "function": {"name": nom, "description": (m.__doc__ or "").strip(),
                                              "parameters": m.model_json_schema()}}
            for nom, m in schemas.items()]
@@ -994,6 +1028,8 @@ class Outils:
         if self.perimetre is not None and self.metiers_v06:
             connus = {**connus, **SCHEMAS_ECO, **(SCHEMAS_L4 if self.l4 else {}),
                       **(SCHEMAS_METIERS_L4 if self.l4 and self.metiers_actif else {})}
+            if getattr(self, "vitesse3", False) and self.l4 and sabotage() != "rayon_impose":
+                connus = {**connus, **SCHEMAS_V2U_RAYON}         # v2u, M2 : rayon facultatif
         if nom not in connus:
             proches = difflib.get_close_matches(nom, list(connus), n=3, cutoff=0.4)
             return Resultat(texte=f"erreur : outil {nom!r} inconnu ; outils proches : {proches}", erreur="outil_inconnu")
@@ -1068,6 +1104,24 @@ class Outils:
         meta = {k: res[k] for k in ("nb_resultats", "tronque", "limite", "ecartees_non_disponible")} | {"filtres": ap}
         meta |= {k: res[k] for k in ("filieres_depliees", "par_type") if res.get(k)}
         return Resultat(texte=texte, valeurs=valeurs, ids=ids, meta=meta)
+
+    def _rayon_par_l_outil(self, nom: str, p, etat):
+        """M2 (v2u) : `pres_de` sans rayon, la recherche rejouée à 50, 100, 200 puis 300 km jusqu'à 5 formations ; le
+        rayon retenu est dit en tête de la sortie. None si le rayon est donné (ou hors v2u) : la recherche suit son cours."""
+        pres = getattr(p, "pres_de", None)
+        if not (getattr(self, "vitesse3", False) and pres is not None and pres.rayon_km is None):
+            return None
+        res = None
+        for r in RAYONS_V2U:
+            q = p.model_copy(update={"pres_de": pres.model_copy(update={"rayon_km": float(r)})})
+            res = getattr(self, nom)(q, etat)
+            if res.erreur or (res.meta or {}).get("nb_resultats", 0) >= ASSEZ_V2U:
+                break
+        if not res.erreur:
+            res.texte = (f"Rayon choisi par l'outil : {r} km (élargi jusqu'à {ASSEZ_V2U} formations ou "
+                         f"{RAYONS_V2U[-1]} km).\n" + res.texte)
+            res.meta = {**(res.meta or {}), "rayon_par_l_outil": r}
+        return res
 
     def _pres_de(self, p: PresDe | None) -> dict | None:
         return None if p is None else {"code_insee": self._commune(p.commune, p.departement), "rayon_km": p.rayon_km}
@@ -1265,6 +1319,9 @@ class Outils:
         return p
 
     def chercher_formations(self, p: ChercherFormations, etat=None) -> Resultat:
+        elargie = self._rayon_par_l_outil("chercher_formations", p, etat)
+        if elargie is not None:
+            return elargie
         p = self._voie_sante_en_filiere(p)
         sante = self._texte_sante(p.intitule_contient) if p.intitule_contient and not p.filieres else None
         note_filiere = None
@@ -1584,6 +1641,9 @@ class Outils:
         return gardes, sources, ecartees
 
     def chercher_masters(self, p: ChercherMasters, etat=None) -> Resultat:
+        elargie = self._rayon_par_l_outil("chercher_masters", p, etat)
+        if elargie is not None:
+            return elargie
         kw = {"domaines": p.domaines} if getattr(p, "domaines", None) else {}
         res = bc.chercher_masters(
             self.base, mention_contient=p.mention_contient, secteurs=p.secteurs,

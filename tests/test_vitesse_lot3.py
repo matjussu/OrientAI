@@ -393,3 +393,63 @@ def test_m2_falsification_noms_non_resolus(monkeypatch):
     o = _outils_sans_base()
     assert o._filieres(["Ergothérapie"]) == (["Ergothérapie"], {})   # le test de dépliage rougirait
     assert o._voie_sante_en_filiere(ChercherFormations(filieres=["Maïeutique"])).filieres == ["Maïeutique"]
+
+
+# ─────────────────────────── M2 : rayon choisi par l'outil (v2u) ───────────────────────────
+
+from src.v2.outils import ChercherFormationsV2u, RAYONS_V2U  # noqa: E402
+
+
+def test_m2_rayon_facultatif_dans_la_v2u_seulement():
+    def requis(cat, nom):
+        return _params(cat, nom)["$defs"]["PresDe" if "PresDe" in _params(cat, nom)["$defs"] else "PresDeV2u"].get(
+            "required", [])
+    assert "rayon_km" in requis(catalogue(**DRAPEAUX_V2T), "chercher_formations")
+    assert "rayon_km" not in requis(catalogue(**DRAPEAUX_V2T, vitesse3=True), "chercher_formations")
+    assert "rayon_km" not in requis(catalogue(**DRAPEAUX_V2T, vitesse3=True), "chercher_masters")
+
+
+class _RechercheSimulee(Outils):
+    """`chercher_formations` simulée : le nombre de formations dépend du rayon demandé."""
+
+    def __init__(self, par_rayon):
+        self.vitesse3, self.par_rayon, self.rayons_joues = True, par_rayon, []
+
+    def chercher_formations(self, p, etat=None):
+        elargie = self._rayon_par_l_outil("chercher_formations", p, etat)
+        if elargie is not None:
+            return elargie
+        r = int(p.pres_de.rayon_km)
+        self.rayons_joues.append(r)
+        n = self.par_rayon.get(r, 0)
+        return Resultat(texte=f"{n} formation(s) trouvée(s)", ids=[f"psup:{i}" for i in range(n)],
+                        meta={"nb_resultats": n})
+
+
+def _cherche(o, rayon=None):
+    return o.chercher_formations(ChercherFormationsV2u(pres_de={"commune": "Rodez", "rayon_km": rayon}))
+
+
+def test_m2_sans_rayon_l_outil_elargit_jusqu_a_5():
+    o = _RechercheSimulee({50: 1, 100: 3, 200: 6, 300: 9})
+    r = _cherche(o)
+    assert o.rayons_joues == [50, 100, 200] and r.meta["rayon_par_l_outil"] == 200
+    assert r.texte.startswith("Rayon choisi par l'outil : 200 km")
+
+
+def test_m2_jamais_au_dela_de_300_et_le_dit():
+    o = _RechercheSimulee({})
+    r = _cherche(o)
+    assert o.rayons_joues == list(RAYONS_V2U) and r.meta["rayon_par_l_outil"] == 300 and r.meta["nb_resultats"] == 0
+
+
+def test_m2_rayon_donne_par_le_modele_respecte():
+    o = _RechercheSimulee({80: 2})
+    r = _cherche(o, rayon=80)
+    assert o.rayons_joues == [80] and "rayon_par_l_outil" not in r.meta
+
+
+def test_m2_falsification_rayon_impose(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "rayon_impose")
+    cat = catalogue(**DRAPEAUX_V2T, vitesse3=True)
+    assert "rayon_km" in _params(cat, "chercher_formations")["$defs"]["PresDe"]["required"]   # le 1er test rougirait
