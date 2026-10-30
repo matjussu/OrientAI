@@ -16,6 +16,10 @@ reprend les points durs D et la clause de rejeu ; ce qui change est marqué **[v
 - **Version** `v2t` du lanceur (`src/eval/multiversion/versions/v2t.py`), construite par `src.api.v2.demarrer()` :
   refus de démarrer si une empreinte diffère d'`ATTENDU_V2T` (`src_v2_sha` ac7688dd9627, prompt 8c50fd5d2442, corpus
   feb4fb4806ed, base 2c614d46a01f). Gate Mistral FERMÉ, aucun levier `ORIENTIA_SABOTAGE_*`.
+- **[copie finale, avant R2]** Après les correctifs de R1 (`RAPPORT_R1.md`), R2 joue la v2t de `d94d9ffb` et
+  suivants : `src_v2_sha` **f9853139b994**, base **2e86c1b31161** (canonique 47892be34907), prompt 8c50fd5d2442 et corpus
+  feb4fb4806ed inchangés ; image `orientia-v2t:d94d9ffb`. R1 : 1,1790 USD sur 3,00 (deux passages), tous les K durs
+  verts au second (`lecture_K_r1bis.json`).
 - **Cerveau servi par Mistral** (`zai-glm-5-3`), date figée au 13/10/2026, **comme la référence v2s du 29/10** : une
   non-régression se mesure contre le même fournisseur. **Décidé par Jarvis le 30/10** : Mistral pour R1 à R3, comme la
   recette P2 (règle de Matteo : bancs contre la référence existante). Le passage chez Scaleway se fait au rejeu court de
@@ -95,6 +99,10 @@ le nombre d'échéances de la v2s au vertical ; D9 : au plus 2 appels refusés p
   (fiches du site, hors du signal, B333) n'est pas exigé.
 
 Un K dur rouge est un échec, sauf cause mesurée hors de la v2t, et sauf la clause du rejeu (section 5).
+
+**[copie finale, arbitrage de Jarvis du 30/10 sur R1bis]** K-T3 : une valeur du site donnée dans une réponse dont le
+titre ou la phrase d'en-tête nomme l'université, sans « selon l'université » à la phrase, est verte (« attribution par
+le contexte ») ; chaque occurrence est COMPTÉE en R2 (et R3) et dite au rapport.
 
 ## 5. Verdicts et rejeu
 

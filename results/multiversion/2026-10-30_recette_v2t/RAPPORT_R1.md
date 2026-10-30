@@ -69,3 +69,7 @@ Rejoué en entier : 12 tours sur 12, **0,5838 USD facturés** (plafond restant 2
 
 Observation hors K : à Q7, le compte « 67 formations de Paris Dauphine portées par le site » est retiré
 (`suites_non_adossees`), comme au premier passage ; le reste de la réponse cite bien les masters de Dauphine.
+
+Arbitrages de Jarvis (30/10, 13h56) : K-T3 à Q4 VERT, relevé comme « attribution par le contexte, pas dans la phrase »,
+à compter en R2 et R3 s'il se reproduit ; le compte de Q7 n'est pas un défaut (un compte non rendu par un outil), au
+BACKLOG (B334). GO de R2 au tour suivant.
