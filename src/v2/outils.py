@@ -140,7 +140,9 @@ SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine",
              # F1 (B329) : fiches du site listées malgré un filtre sur un chiffre qu'elles ne publient pas.
              "univ_classee_sans_valeur",
              # Recette v2t, R1 : capacité du site hors de l'essentiel ; metiers d'une fiche du site sans ses métiers cités.
-             "capacite_site_hors_essentiel", "metiers_site_ignores")
+             "capacite_site_hors_essentiel", "metiers_site_ignores",
+             # D-R1-2 : filtre de type sans les fiches qui disent le grade ; ou élargi à toute fiche « autre ».
+             "grade_ignore", "grade_elargi")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -541,6 +543,25 @@ SCHEMAS_CS: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormati
 # leur libellé détaillé ; leur catégorie Parcoursup est « CUPGE - Sciences, technologie, santé » comme les 14 autres.
 # Mesure du 09/10 : `types: ["cupge"]` en rendait 14 sur 23. La règle vit ici, sous l'empreinte du cerveau.
 CUPGE_PAR_INTITULE = {"cupge": "f.intitule LIKE 'CUPGE - %'"}
+# Recette v2t, R1 du 30/10 (D-R1-2, Q2 ; go de Jarvis du 30/10) : « types=licence » = les formations qui confèrent le
+# grade de licence, « master » le grade de master. Les fiches typées « autre » qui le disent dans leur intitulé ou leur
+# libellé de type entrent sous le filtre ; le critère se lit dans la donnée, jamais dans une liste d'ids. Mesure du 30/10
+# sur la base du gel : +27 sous licence (8 psup et 19 du site, toutes de Dauphine, publiques), +79 sous master (fiches
+# du site) ; aucun bachelor d'école ne dit « grade de licence » ; les IEP (23) restent sous leur type. Avant, la L1 MIDO
+# (psup:25821) et les L2/L3 du site étaient écartées par types=['licence'] (RAPPORT_R1.md, K-T1 à Q2).
+GRADE_PAR_LIBELLE = {
+    "licence": "(f.type = 'autre' AND (f.intitule LIKE '%grade de licence%' OR f.type_libelle LIKE '%grade de licence%'))",
+    "master": "(f.type = 'autre' AND (f.intitule LIKE '%grade de master%' OR f.type_libelle LIKE '%grade de master%' "
+              "OR f.type_libelle LIKE '%conferring the master''s degree%'))",
+}
+
+
+def _grade_par_libelle() -> dict[str, str]:
+    if sabotage() == "grade_ignore":
+        return {}
+    if sabotage() == "grade_elargi":                    # toute fiche « autre », dite ou non : le test doit rougir
+        return {t: "(f.type = 'autre')" for t in GRADE_PAR_LIBELLE}
+    return GRADE_PAR_LIBELLE
 
 
 SCHEMAS: dict[str, type[BaseModel]] = {
@@ -800,6 +821,9 @@ class Outils:
                 "FROM formation f JOIN noeud n ON n.noeud_id = f.id WHERE f.espace = 'univ'"):
             self.site[fid] = {"annee": annee, "cle": _REGLES_PERIMETRE["inclusion"].get(dom) if dom else None,
                               "departement": dep, "region": region}
+        # D-R1-2 : fiches « autre » qui disent le grade de licence ou de master (GRADE_PAR_LIBELLE).
+        self.grade = {t: frozenset(r[0] for r in b.con.execute(f"SELECT f.id FROM formation f WHERE {c}"))
+                      for t, c in _grade_par_libelle().items()}
         b.fermer()
         if fil:
             self.activer_fil()
@@ -1229,8 +1253,11 @@ class Outils:
                   tri=p.tri.model_dump() if p.tri else None)
         if getattr(p, "domaines", None):
             kw["domaines"] = p.domaines
+        en_plus = {t: c for t, c in _grade_par_libelle().items() if p.types and t in p.types}    # D-R1-2
         if p.types and "cupge" in p.types and self.metiers_v06 and sabotage() != "prepa_cupge_type_stocke":
-            kw["types_en_plus"] = CUPGE_PAR_INTITULE                       # B31
+            en_plus.update(CUPGE_PAR_INTITULE)                              # B31
+        if en_plus:
+            kw["types_en_plus"] = en_plus
         cs = None if p.filieres else self._cs_nomme(p.intitule_contient)   # une filière donnée n'est jamais remplacée
         if cs:
             res = bc.chercher_formations(self.base, intitule_contient=CS_INTITULE, limite=p.limite,
@@ -2051,6 +2078,7 @@ class Outils:
                 except bc.FiltreInvalide:
                     pass
         types = set(bc._deplier_types(self.base, p.types)) if p.types else None
+        grade = frozenset().union(*(self.grade.get(t, ()) for t in types)) if types else frozenset()     # D-R1-2
         cs_nomme = self._cs_trouve(p.texte)
 
         def distance(f) -> float | None:
@@ -2066,7 +2094,7 @@ class Outils:
             mots = f["mots_enrichis"] if enrichir and f["enrichi_norm"] else f["mots"]
             if types and f["type"] not in types and not ("cs" in types and f["id"] in self.cs_filiere) \
                     and not ("cupge" in types and self._cupge_par_intitule(f)) \
-                    and not ("dcg" in types and f["id"] in self.dcg_ids):
+                    and not ("dcg" in types and f["id"] in self.dcg_ids) and f["id"] not in grade:
                 continue
             if cs_nomme is not None and f["id"] not in cs_nomme:
                 continue

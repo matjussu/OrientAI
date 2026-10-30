@@ -160,3 +160,28 @@ def test_d_r1_3_aucun_metier_pour_la_l1_mido(monkeypatch):
     o = _outils(monkeypatch)
     assert not [i for i, s in o.site.items() if s["annee"] == "L1"]
     assert o._metiers_site("psup:25821") is None
+
+
+@pytest.mark.parametrize("levier", [None, "grade_elargi"])
+def test_d_r1_2_seules_les_fiches_qui_disent_le_grade_entrent_sous_le_filtre(monkeypatch, levier):
+    """D-R1-2 (go de Jarvis du 30/10) : sous types=licence ou master, une fiche « autre » n'entre que si son intitulé ou
+    son libellé de type dit le grade. Sous `grade_elargi` (toute fiche « autre »), le test rougit."""
+    o = _outils(monkeypatch, levier)
+    dit = {"licence": ("grade de licence",), "master": ("grade de master", "master's degree")}
+    with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
+        lu = {i: (t, f"{a} {b}".lower()) for i, t, a, b in con.execute(
+            "SELECT id, type, intitule, COALESCE(type_libelle, '') FROM formation WHERE type = 'autre'")}
+    hors = [(t, i) for t, ids in o.grade.items() for i in ids
+            if lu.get(i, ("?", ""))[0] != "autre" or not any(m in lu[i][1] for m in dit[t])]
+    assert o.grade["licence"] and o.grade["master"]
+    assert (not hors) is (levier is None), hors[:5]
+
+
+@pytest.mark.parametrize("levier", [None, "grade_ignore"])
+def test_d_r1_2_q2_licence_de_dauphine_trouvee_sous_le_filtre(monkeypatch, levier):
+    """Q2 de R1 : « licence Mathématiques-Informatique Dauphine », types=['licence'], à Paris. Une fiche de Dauphine
+    (la L1 psup:25821 ou une fiche du site) sort ; sous `grade_ignore`, aucune (19 ex aequo d'autres universités)."""
+    r = _outils(monkeypatch, levier).executer("trouver_formation", {
+        "texte": "licence Mathématiques-Informatique Dauphine", "types": ["licence"], "commune": "Paris"})
+    dauphine = [i for i in r.ids if i == "psup:25821" or i.startswith("univ:")]
+    assert bool(dauphine) is (levier is None), r.texte[:800]
