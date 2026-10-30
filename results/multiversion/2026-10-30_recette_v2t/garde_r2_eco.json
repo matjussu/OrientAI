@@ -1,0 +1,14 @@
+{
+  "nom": "eco",
+  "commande": [
+    "../OrientIA/.venv/bin/python",
+    "results/multiversion/2026-10-30_recette_v2t/jouer_eco.py",
+    "--version"
+  ],
+  "ram_min_ko": 3314436,
+  "c_min_go": 16.51,
+  "arret": null,
+  "debut": "2026-10-30T15:08:21",
+  "code": 0,
+  "fin": "2026-10-30T15:28:22"
+}

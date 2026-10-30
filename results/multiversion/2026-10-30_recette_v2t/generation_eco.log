@@ -1,0 +1,20 @@
+v2t passe 1 E1.1 : 0.08518 USD facturés (0.122355 au tarif plein), 78.4 s
+contrôle d'artefacts après le 1er tour (13779) : complet
+v2t passe 1 E2.1 : 0.005876 USD facturés (0.016682 au tarif plein), 124.8 s
+v2t passe 1 E3.1 : 0.057547 USD facturés (0.145042 au tarif plein), 34.1 s
+v2t passe 1 E4.1 : 0.047077 USD facturés (0.094735 au tarif plein), 80.8 s
+v2t passe 1 E5.1 : 0.029194 USD facturés (0.075643 au tarif plein), 121.6 s
+v2t passe 1 E6.1 : 0.007679 USD facturés (0.018485 au tarif plein), 124.2 s
+v2t passe 1 E7.1 : 0.015501 USD facturés (0.015501 au tarif plein), 122.8 s
+v2t passe 1 E8.1 : 0.009412 USD facturés (0.031024 au tarif plein), 6.9 s
+v2t passe 1 E9.1 : 0.004907 USD facturés (0.015713 au tarif plein), 125.3 s
+v2t passe 1 E10.1 : 0.09765 USD facturés (0.129261 au tarif plein), 100.6 s
+v2t passe 1 E11.1 : 0.015289 USD facturés (0.049561 au tarif plein), 13.2 s
+v2t passe 1 E12.1 : 0.018 USD facturés (0.051062 au tarif plein), 10.3 s
+v2t passe 1 E13.1 : 0.04688 USD facturés (0.060589 au tarif plein), 121.7 s
+v2t passe 1 E14.1 : 0.043907 USD facturés (0.065519 au tarif plein), 60.2 s
+v2t passe 1 E15.1 : 0.027873 USD facturés (0.049484 au tarif plein), 14.5 s
+v2t passe 1 E16.1 : 0.048109 USD facturés (0.099719 au tarif plein), 52.7 s
+passe 1 : 0.5601 USD facturés (1.0404 au tarif plein) -> reponses_recette_eco_v2t.json
+total : 0.5601 USD facturés, dont 0.0000 avant cette commande
+{"nom": "eco", "commande": ["../OrientIA/.venv/bin/python", "results/multiversion/2026-10-30_recette_v2t/jouer_eco.py", "--version"], "ram_min_ko": 3314436, "c_min_go": 16.51, "arret": null, "debut": "2026-10-30T15:08:21", "code": 0, "fin": "2026-10-30T15:28:22"}
