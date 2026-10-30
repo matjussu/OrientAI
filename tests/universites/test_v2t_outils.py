@@ -164,16 +164,16 @@ def test_d_r1_3_aucun_metier_pour_la_l1_mido(monkeypatch):
 
 @pytest.mark.parametrize("levier", [None, "grade_elargi"])
 def test_d_r1_2_seules_les_fiches_qui_disent_le_grade_entrent_sous_le_filtre(monkeypatch, levier):
-    """D-R1-2 (go de Jarvis du 30/10) : sous types=licence ou master, une fiche « autre » n'entre que si son intitulé ou
-    son libellé de type dit le grade. Sous `grade_elargi` (toute fiche « autre »), le test rougit."""
+    """D-R1-2 (go de Jarvis du 30/10) : sous types=licence, une fiche « autre » n'entre que si son intitulé ou son
+    libellé de type dit le grade de licence. Sous `grade_elargi` (toute fiche « autre »), le test rougit."""
     o = _outils(monkeypatch, levier)
-    dit = {"licence": ("grade de licence",), "master": ("grade de master", "master's degree")}
+    dit = {"licence": ("grade de licence",)}
     with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
         lu = {i: (t, f"{a} {b}".lower()) for i, t, a, b in con.execute(
             "SELECT id, type, intitule, COALESCE(type_libelle, '') FROM formation WHERE type = 'autre'")}
     hors = [(t, i) for t, ids in o.grade.items() for i in ids
             if lu.get(i, ("?", ""))[0] != "autre" or not any(m in lu[i][1] for m in dit[t])]
-    assert o.grade["licence"] and o.grade["master"]
+    assert o.grade["licence"] and set(o.grade) == {"licence"}
     assert (not hors) is (levier is None), hors[:5]
 
 

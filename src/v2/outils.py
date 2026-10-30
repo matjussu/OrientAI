@@ -544,15 +544,14 @@ SCHEMAS_CS: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormati
 # Mesure du 09/10 : `types: ["cupge"]` en rendait 14 sur 23. La règle vit ici, sous l'empreinte du cerveau.
 CUPGE_PAR_INTITULE = {"cupge": "f.intitule LIKE 'CUPGE - %'"}
 # Recette v2t, R1 du 30/10 (D-R1-2, Q2 ; go de Jarvis du 30/10) : « types=licence » = les formations qui confèrent le
-# grade de licence, « master » le grade de master. Les fiches typées « autre » qui le disent dans leur intitulé ou leur
-# libellé de type entrent sous le filtre ; le critère se lit dans la donnée, jamais dans une liste d'ids. Mesure du 30/10
-# sur la base du gel : +27 sous licence (8 psup et 19 du site, toutes de Dauphine, publiques), +79 sous master (fiches
-# du site) ; aucun bachelor d'école ne dit « grade de licence » ; les IEP (23) restent sous leur type. Avant, la L1 MIDO
-# (psup:25821) et les L2/L3 du site étaient écartées par types=['licence'] (RAPPORT_R1.md, K-T1 à Q2).
+# grade de licence. Les fiches typées « autre » qui le disent dans leur intitulé ou leur libellé de type entrent sous le
+# filtre ; le critère se lit dans la donnée, jamais dans une liste d'ids. Mesure du 30/10 sur la base du gel : +27 (8 psup
+# et 19 du site, toutes de Dauphine, publiques) ; aucun bachelor d'école ne dit « grade de licence » ; les IEP (23)
+# restent sous leur type. Avant, la L1 MIDO (psup:25821) et les L2/L3 du site étaient écartées par types=['licence']
+# (RAPPORT_R1.md, K-T1 à Q2). Pas de pendant « master » : ce type n'est pas admis par ces outils (les masters passent par
+# chercher_masters, qui rend déjà les fiches du site, Q7 de R1).
 GRADE_PAR_LIBELLE = {
     "licence": "(f.type = 'autre' AND (f.intitule LIKE '%grade de licence%' OR f.type_libelle LIKE '%grade de licence%'))",
-    "master": "(f.type = 'autre' AND (f.intitule LIKE '%grade de master%' OR f.type_libelle LIKE '%grade de master%' "
-              "OR f.type_libelle LIKE '%conferring the master''s degree%'))",
 }
 
 
