@@ -20,8 +20,11 @@ ferme après la recette Dauphine (Jarvis).
 - **P3** : la v2u refusionnée sur la dernière tête de la v2t (celle qui part en prod), empreintes relevées une fois sur
   `git archive`, suite hors ligne et tests ignorés jouables rejoués sur cette tête (comme le 30/10).
 - **P4** : prévision du coût recalculée sur le coût médian par tour mesuré aux éclaireurs (section 5).
-- **P5** : `controles_code_v2u.py` (D2 à D6, repris de `controles_code_v2q.py`) et `attribuer.py` (section 4) écrits,
-  chacun avec ses témoins (chaque contrôle rougit sur son cas fabriqué) et passés sur les traces des éclaireurs.
+- **P5** : `controles_code_v2u.py` et `attribuer.py` (section 4) écrits, chacun avec ses témoins (chaque contrôle rougit
+  sur son cas fabriqué) et passés sur les traces des éclaireurs. **Écrits le 30/10** ; témoins verts, et passés sur les
+  vraies traces du banc de la v2q (79 paires, v2q contre v2p) : `controles_code_v2u.py` y rend exactement les verdicts
+  de `controles_code_v2q.py` (D2 à D12), aussi sous les noms v2u et v2t ; `attribuer.py` y lit 79 paires, aucun
+  mécanisme de la v2u (attendu), un bruit du jour de 22,2 s par tour. Reste à les passer sur les traces des éclaireurs.
 
 ## 1. Ce qui est joué
 
@@ -50,7 +53,13 @@ préparation. 0 USD.
 
 **Justesse (dure)** : D1a, D1b, D1c exactement comme au banc de la v2q (section 3 de sa règle), v2u à la place de la v2q
 et v2t à la place de la v2p, y compris le rejeu ciblé à une erreur de fait près (deux passes par version, dans le
-plafond) et l'échec franc à deux erreurs ou plus. D2 à D6 : contrôles par le code (`controles_code_v2u.py`).
+plafond) et l'échec franc à deux erreurs ou plus.
+
+**Santé (dure), contrôles par le code** (`controles_code_v2u.py`, fonctions du banc de la v2q importées telles quelles,
+précisé le 30/10 en écrivant le script, avant tout jeu) : D2, D2bis, D3, D5, D6, D7 (servi par Scaleway, aucun refus
+400), D8 (à échéance longue, une échéance réelle est une panne), D9 (paramètres d'outil invalides), D11 (2e tour sans
+profil : B au plus A + 1 ; L3b enregistre le profil par le code). D4 non applicable au vertical. **Relevés sans
+décider** : D10 (gain en temps réel, remplacé par V1 à V3 en temps normalisé) et D12 (régression propre à la v2q).
 
 **Vitesse (dure)** [v2u], en temps normalisé, échéance de 120 s appliquée après coup :
 - **V1** : médiane du tour de B au moins 5 s sous celle de A (projeté -11 s par la phase 0, `PHASE0-et-PLAN.md`).
@@ -112,3 +121,9 @@ les 79 paires (même conversation, même tour, A et B) :
 3. Demander le tour à Jarvis.
 4. Témoins de démarrage des deux bras dans `temoins_demarrage.jsonl`.
 5. Jeu, gel des réponses, juge, `controles_code_v2u.py`, `attribuer.py`, rapport.
+
+Note sur le bruit (mesure du 30/10 sur le banc de la v2q, 79 paires, `attribution_2026-10-27_banc_v2q.json`) : l'écart
+absolu médian de temps normalisé d'un tour à l'autre, à code égal ou presque, y vaut 22,2 s (tours coupés, donc estimés : 26 pour la
+v2p, 23 pour la v2q ; à échéance longue, aucun tour n'est estimé, le bruit devrait baisser, non établi). Un mécanisme ne sera
+donc dit « au-delà du bruit » que sur un effet franc ; la plupart des effets par mécanisme resteront « dans le bruit »
+sur 79 tours, et l'attribution servira surtout à localiser les erreurs de fait propres à B.

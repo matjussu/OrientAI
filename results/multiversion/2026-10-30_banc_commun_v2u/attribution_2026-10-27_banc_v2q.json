@@ -1,0 +1,929 @@
+{
+ "versions": {
+  "B": "v2q",
+  "A": "v2p"
+ },
+ "vitesse": {
+  "A": {
+   "tours": 79,
+   "mediane_s": 67.3,
+   "p90_s": 120.0,
+   "echeances_simulees": 11,
+   "indeterminees": 17,
+   "dont_estimes": 26,
+   "debit": 150.0
+  },
+  "B": {
+   "tours": 79,
+   "mediane_s": 66.4,
+   "p90_s": 120.0,
+   "echeances_simulees": 11,
+   "indeterminees": 14,
+   "dont_estimes": 23,
+   "debit": 150.0
+  },
+  "cout_median_usd": {
+   "A": 0.1283,
+   "B": 0.1225
+  },
+  "verdicts": {
+   "V1_mediane": false,
+   "V2_p90": true,
+   "V3_echeances": true,
+   "V4_cout_median": true
+  },
+  "tenus": false
+ },
+ "attribution": {
+  "tours": 79,
+  "bruit_du_jour_s": 22.19,
+  "tours_sans_mecanisme": 79,
+  "par_mecanisme": {},
+  "partages": [],
+  "erreurs_propres_B": [
+   {
+    "tour": "V-INF-10.1",
+    "mecanismes": []
+   },
+   {
+    "tour": "V-SAN-11.1",
+    "mecanismes": []
+   },
+   {
+    "tour": "V-SAN-17.0",
+    "mecanismes": []
+   }
+  ],
+  "par_tour": [
+   {
+    "tour": "V-INF-01.0",
+    "mecanismes": [],
+    "dT": -54.85,
+    "dCout": -0.0068,
+    "dRaisonnement": -346,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-INF-02.0",
+    "mecanismes": [],
+    "dT": -31.94,
+    "dCout": -0.1392,
+    "dRaisonnement": -3554,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": -1
+   },
+   {
+    "tour": "V-INF-02.1",
+    "mecanismes": [],
+    "dT": -35.0,
+    "dCout": -0.0401,
+    "dRaisonnement": -4114,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 1
+   },
+   {
+    "tour": "V-INF-03.0",
+    "mecanismes": [],
+    "dT": -59.91,
+    "dCout": -0.0633,
+    "dRaisonnement": -275,
+    "dOutilsRates": -1,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-INF-04.0",
+    "mecanismes": [],
+    "dT": 3.74,
+    "dCout": 0.0541,
+    "dRaisonnement": -441,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-INF-04.1",
+    "mecanismes": [],
+    "dT": -6.02,
+    "dCout": 0.0465,
+    "dRaisonnement": 8372,
+    "dOutilsRates": -1,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-INF-04.2",
+    "mecanismes": [],
+    "dT": 64.48,
+    "dCout": -0.0215,
+    "dRaisonnement": -4910,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": -1
+   },
+   {
+    "tour": "V-INF-05.0",
+    "mecanismes": [],
+    "dT": -17.45,
+    "dCout": -0.0175,
+    "dRaisonnement": 291,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-INF-05.1",
+    "mecanismes": [],
+    "dT": 1.71,
+    "dCout": -0.0243,
+    "dRaisonnement": 6523,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-INF-06.0",
+    "mecanismes": [],
+    "dT": 9.1,
+    "dCout": 0.0571,
+    "dRaisonnement": 1649,
+    "dOutilsRates": 1,
+    "erreur_B": false,
+    "erreur_A": true,
+    "dReferences": 1
+   },
+   {
+    "tour": "V-INF-07.0",
+    "mecanismes": [],
+    "dT": 45.99,
+    "dCout": -0.0602,
+    "dRaisonnement": -511,
+    "dOutilsRates": -1,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": -1
+   },
+   {
+    "tour": "V-INF-08.0",
+    "mecanismes": [],
+    "dT": -5.0,
+    "dCout": 0.0573,
+    "dRaisonnement": -4177,
+    "dOutilsRates": 2,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 1
+   },
+   {
+    "tour": "V-INF-09.0",
+    "mecanismes": [],
+    "dT": 16.01,
+    "dCout": -0.0623,
+    "dRaisonnement": 440,
+    "dOutilsRates": -2,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-INF-09.1",
+    "mecanismes": [],
+    "dT": -11.86,
+    "dCout": -0.0276,
+    "dRaisonnement": -265,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-INF-10.0",
+    "mecanismes": [],
+    "dT": 126.42,
+    "dCout": -0.008,
+    "dRaisonnement": -412,
+    "dOutilsRates": 2,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": -2
+   },
+   {
+    "tour": "V-INF-10.1",
+    "mecanismes": [],
+    "dT": -73.81,
+    "dCout": -0.0936,
+    "dRaisonnement": -3786,
+    "dOutilsRates": -1,
+    "erreur_B": true,
+    "erreur_A": false,
+    "dReferences": -2
+   },
+   {
+    "tour": "V-INF-11.0",
+    "mecanismes": [],
+    "dT": 159.66,
+    "dCout": 0.0229,
+    "dRaisonnement": -2381,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-INF-12.0",
+    "mecanismes": [],
+    "dT": 36.1,
+    "dCout": 0.0156,
+    "dRaisonnement": 4803,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": -1
+   },
+   {
+    "tour": "V-INF-13.0",
+    "mecanismes": [],
+    "dT": 16.78,
+    "dCout": 0.0037,
+    "dRaisonnement": -2491,
+    "dOutilsRates": -1,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-INF-14.0",
+    "mecanismes": [],
+    "dT": -8.57,
+    "dCout": -0.0051,
+    "dRaisonnement": -2756,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": -1
+   },
+   {
+    "tour": "V-INF-14.1",
+    "mecanismes": [],
+    "dT": -72.74,
+    "dCout": -0.1372,
+    "dRaisonnement": -3710,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": -2
+   },
+   {
+    "tour": "V-INF-15.0",
+    "mecanismes": [],
+    "dT": 10.14,
+    "dCout": 0.0679,
+    "dRaisonnement": 1814,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-INF-16.0",
+    "mecanismes": [],
+    "dT": -18.92,
+    "dCout": 0.0072,
+    "dRaisonnement": -447,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-INF-17.0",
+    "mecanismes": [],
+    "dT": -18.55,
+    "dCout": -0.0168,
+    "dRaisonnement": -1659,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-INF-18.0",
+    "mecanismes": [],
+    "dT": -34.16,
+    "dCout": -0.0592,
+    "dRaisonnement": -3676,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-INF-19.0",
+    "mecanismes": [],
+    "dT": -24.53,
+    "dCout": -0.0365,
+    "dRaisonnement": -1179,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-INF-19.1",
+    "mecanismes": [],
+    "dT": 10.22,
+    "dCout": 0.0607,
+    "dRaisonnement": 4559,
+    "dOutilsRates": -1,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": -2
+   },
+   {
+    "tour": "V-INF-20.0",
+    "mecanismes": [],
+    "dT": -9.46,
+    "dCout": 0.0273,
+    "dRaisonnement": -2151,
+    "dOutilsRates": -2,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 2
+   },
+   {
+    "tour": "V-INF-20.1",
+    "mecanismes": [],
+    "dT": -65.41,
+    "dCout": -0.1093,
+    "dRaisonnement": -4769,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": -1
+   },
+   {
+    "tour": "V-INF-21.0",
+    "mecanismes": [],
+    "dT": -15.2,
+    "dCout": 0.024,
+    "dRaisonnement": 321,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-MAT-01.0",
+    "mecanismes": [],
+    "dT": -20.9,
+    "dCout": -0.0297,
+    "dRaisonnement": -481,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-MAT-02.0",
+    "mecanismes": [],
+    "dT": -15.68,
+    "dCout": 0.1034,
+    "dRaisonnement": 9503,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 2
+   },
+   {
+    "tour": "V-MAT-02.1",
+    "mecanismes": [],
+    "dT": -41.88,
+    "dCout": -0.0447,
+    "dRaisonnement": -5860,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-MAT-03.0",
+    "mecanismes": [],
+    "dT": -71.57,
+    "dCout": -0.0182,
+    "dRaisonnement": -3964,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-MAT-04.0",
+    "mecanismes": [],
+    "dT": 55.71,
+    "dCout": 0.0786,
+    "dRaisonnement": -511,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-MAT-05.0",
+    "mecanismes": [],
+    "dT": 94.15,
+    "dCout": 0.2299,
+    "dRaisonnement": 651,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-MAT-05.1",
+    "mecanismes": [],
+    "dT": -14.18,
+    "dCout": 0.0065,
+    "dRaisonnement": 97,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": -1
+   },
+   {
+    "tour": "V-MAT-06.0",
+    "mecanismes": [],
+    "dT": 4.77,
+    "dCout": -0.024,
+    "dRaisonnement": -2247,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 1
+   },
+   {
+    "tour": "V-MAT-07.0",
+    "mecanismes": [],
+    "dT": -30.79,
+    "dCout": 0.0377,
+    "dRaisonnement": 363,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": -1
+   },
+   {
+    "tour": "V-MAT-07.1",
+    "mecanismes": [],
+    "dT": 84.95,
+    "dCout": 0.0798,
+    "dRaisonnement": 3543,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": -2
+   },
+   {
+    "tour": "V-MAT-08.0",
+    "mecanismes": [],
+    "dT": -45.98,
+    "dCout": -0.11,
+    "dRaisonnement": -871,
+    "dOutilsRates": -2,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 2
+   },
+   {
+    "tour": "V-MAT-09.0",
+    "mecanismes": [],
+    "dT": -14.12,
+    "dCout": -0.0303,
+    "dRaisonnement": -292,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-MAT-10.0",
+    "mecanismes": [],
+    "dT": 67.18,
+    "dCout": 0.1244,
+    "dRaisonnement": 9738,
+    "dOutilsRates": 6,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 2
+   },
+   {
+    "tour": "V-MAT-11.0",
+    "mecanismes": [],
+    "dT": -21.58,
+    "dCout": -0.0054,
+    "dRaisonnement": -3667,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": -1
+   },
+   {
+    "tour": "V-MAT-12.0",
+    "mecanismes": [],
+    "dT": -90.64,
+    "dCout": -0.1493,
+    "dRaisonnement": -5923,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": -1
+   },
+   {
+    "tour": "V-MAT-13.0",
+    "mecanismes": [],
+    "dT": -41.75,
+    "dCout": -0.052,
+    "dRaisonnement": -2678,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": -1
+   },
+   {
+    "tour": "V-MAT-13.1",
+    "mecanismes": [],
+    "dT": -26.22,
+    "dCout": -0.073,
+    "dRaisonnement": -1929,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-MAT-14.0",
+    "mecanismes": [],
+    "dT": -1.24,
+    "dCout": -0.0201,
+    "dRaisonnement": -2215,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": -1
+   },
+   {
+    "tour": "V-MAT-14.1",
+    "mecanismes": [],
+    "dT": 0.4,
+    "dCout": 0.0157,
+    "dRaisonnement": -2256,
+    "dOutilsRates": 1,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-MAT-15.0",
+    "mecanismes": [],
+    "dT": 3.36,
+    "dCout": -0.0271,
+    "dRaisonnement": -486,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-SAN-01.0",
+    "mecanismes": [],
+    "dT": 15.32,
+    "dCout": 0.0697,
+    "dRaisonnement": 698,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-SAN-01.1",
+    "mecanismes": [],
+    "dT": 38.9,
+    "dCout": 0.0446,
+    "dRaisonnement": -447,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": -1
+   },
+   {
+    "tour": "V-SAN-02.0",
+    "mecanismes": [],
+    "dT": 7.75,
+    "dCout": 0.0703,
+    "dRaisonnement": -1853,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 3
+   },
+   {
+    "tour": "V-SAN-03.0",
+    "mecanismes": [],
+    "dT": 47.24,
+    "dCout": 0.0081,
+    "dRaisonnement": 1743,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-SAN-04.0",
+    "mecanismes": [],
+    "dT": 22.45,
+    "dCout": 0.0322,
+    "dRaisonnement": -1092,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-SAN-04.1",
+    "mecanismes": [],
+    "dT": -65.05,
+    "dCout": 0.0735,
+    "dRaisonnement": 3275,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 3
+   },
+   {
+    "tour": "V-SAN-05.0",
+    "mecanismes": [],
+    "dT": 21.91,
+    "dCout": -0.0464,
+    "dRaisonnement": 3436,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": -2
+   },
+   {
+    "tour": "V-SAN-05.1",
+    "mecanismes": [],
+    "dT": 10.05,
+    "dCout": -0.0153,
+    "dRaisonnement": 3635,
+    "dOutilsRates": 1,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": -1
+   },
+   {
+    "tour": "V-SAN-06.0",
+    "mecanismes": [],
+    "dT": -66.68,
+    "dCout": -0.0884,
+    "dRaisonnement": -5636,
+    "dOutilsRates": -1,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": -1
+   },
+   {
+    "tour": "V-SAN-07.0",
+    "mecanismes": [],
+    "dT": 41.64,
+    "dCout": 0.0665,
+    "dRaisonnement": -809,
+    "dOutilsRates": -1,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-SAN-08.0",
+    "mecanismes": [],
+    "dT": 2.26,
+    "dCout": 0.0318,
+    "dRaisonnement": 5059,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 1
+   },
+   {
+    "tour": "V-SAN-08.1",
+    "mecanismes": [],
+    "dT": -8.37,
+    "dCout": -0.0291,
+    "dRaisonnement": -407,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-SAN-09.0",
+    "mecanismes": [],
+    "dT": -25.99,
+    "dCout": -0.0785,
+    "dRaisonnement": 1634,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": -1
+   },
+   {
+    "tour": "V-SAN-10.0",
+    "mecanismes": [],
+    "dT": 22.14,
+    "dCout": 0.0476,
+    "dRaisonnement": 4139,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": -1
+   },
+   {
+    "tour": "V-SAN-10.1",
+    "mecanismes": [],
+    "dT": 27.48,
+    "dCout": 0.047,
+    "dRaisonnement": -224,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-SAN-11.0",
+    "mecanismes": [],
+    "dT": -22.17,
+    "dCout": -0.0044,
+    "dRaisonnement": -11727,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 3
+   },
+   {
+    "tour": "V-SAN-11.1",
+    "mecanismes": [],
+    "dT": -31.63,
+    "dCout": -0.0243,
+    "dRaisonnement": 3651,
+    "dOutilsRates": 0,
+    "erreur_B": true,
+    "erreur_A": false,
+    "dReferences": -1
+   },
+   {
+    "tour": "V-SAN-12.0",
+    "mecanismes": [],
+    "dT": -14.33,
+    "dCout": -0.0717,
+    "dRaisonnement": 4982,
+    "dOutilsRates": -3,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": -3
+   },
+   {
+    "tour": "V-SAN-13.0",
+    "mecanismes": [],
+    "dT": -0.55,
+    "dCout": -0.0006,
+    "dRaisonnement": -299,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": -1
+   },
+   {
+    "tour": "V-SAN-14.0",
+    "mecanismes": [],
+    "dT": -91.52,
+    "dCout": -0.1691,
+    "dRaisonnement": -1159,
+    "dOutilsRates": -1,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-SAN-15.0",
+    "mecanismes": [],
+    "dT": -17.6,
+    "dCout": -0.0378,
+    "dRaisonnement": -798,
+    "dOutilsRates": -2,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-SAN-16.0",
+    "mecanismes": [],
+    "dT": 27.25,
+    "dCout": 0.0895,
+    "dRaisonnement": -1441,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-SAN-17.0",
+    "mecanismes": [],
+    "dT": 53.32,
+    "dCout": -0.0786,
+    "dRaisonnement": -2143,
+    "dOutilsRates": 1,
+    "erreur_B": true,
+    "erreur_A": false,
+    "dReferences": -1
+   },
+   {
+    "tour": "V-SAN-18.0",
+    "mecanismes": [],
+    "dT": -10.62,
+    "dCout": -0.0148,
+    "dRaisonnement": -391,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-SAN-19.0",
+    "mecanismes": [],
+    "dT": 22.19,
+    "dCout": 0.0606,
+    "dRaisonnement": 2272,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-SAN-19.1",
+    "mecanismes": [],
+    "dT": 6.45,
+    "dCout": 0.0284,
+    "dRaisonnement": 769,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": true,
+    "dReferences": 1
+   },
+   {
+    "tour": "V-SAN-20.0",
+    "mecanismes": [],
+    "dT": -2.98,
+    "dCout": 0.006,
+    "dRaisonnement": 1252,
+    "dOutilsRates": 1,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-SAN-20.1",
+    "mecanismes": [],
+    "dT": -55.67,
+    "dCout": -0.0139,
+    "dRaisonnement": -2611,
+    "dOutilsRates": -3,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   },
+   {
+    "tour": "V-SAN-21.0",
+    "mecanismes": [],
+    "dT": -22.25,
+    "dCout": -0.0512,
+    "dRaisonnement": -3210,
+    "dOutilsRates": 0,
+    "erreur_B": false,
+    "erreur_A": false,
+    "dReferences": 0
+   }
+  ]
+ }
+}
