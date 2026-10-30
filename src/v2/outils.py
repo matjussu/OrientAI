@@ -1157,6 +1157,20 @@ class Outils:
                     morceaux.append(f"{self.libelles.get(notion(k)) or notion(k)} : {f._valeur_lisible(v)} "
                                     f"({v.get('millesime')}, {f._renvoi(sources, v.get('source_id'))})")
                     valeurs += _valeurs_structurees(i, {k: v}, self.libelles)
+            # Le salaire d'un master n'est pas dans `valeurs` mais dans les lignes d'insertion de la fiche (vue
+            # `insertion_lue`) : mesure du 30/10 sur la base du gel de la v2t, 0 fiche de master sur 8 le portait dans
+            # `valeurs` (tour_verifications.txt). Même forme de valeur que `lire_fiche` (clé, source, libellé, portée).
+            for lg in fi.get("insertion") or []:
+                for col, lib, u in INSERTION_RENDUE:
+                    if f"insertion.{col}" not in cles or lg.get(col) is None or u not in INSERTION_UNITE:
+                        continue
+                    portee = _portee_insertion_master(lg) if i.startswith("mm:") else ""
+                    morceaux.append(f"{lib} {_fr(lg[col])} {u} ({lg.get('dispositif')}, promotion {lg.get('promotion')}, "
+                                    f"{f._renvoi(sources, lg.get('source_id'))}){portee}")
+                    valeurs.append({"valeur": float(lg[col]), "unite": INSERTION_UNITE[u], "portee": None, "id": i,
+                                    "cle": f"insertion.{col}", "source_id": lg.get("source_id"),
+                                    "libelle": f"Insertion, {lib} ({lg.get('dispositif')}, promotion "
+                                               f"{lg.get('promotion')}, {lg.get('diplome')})"})
             if morceaux:
                 lignes.append(f"- [{i}] " + " ; ".join(morceaux))
         if lignes:

@@ -687,3 +687,28 @@ def test_base_m2_sans_rayon_accepte_et_elargi():
         {"pres_de": {"commune": "Rodez"}, "filieres": ["Informatique"], "types": ["but"]}), EtatConversation())
     assert not r.erreur and r.texte.startswith("Rayon choisi par l'outil"), r.texte[:300]
 
+
+@base_v2t
+def test_base_m4_salaire_des_masters_quand_on_le_demande():
+    etat = EtatConversation()
+    etat.messages_eleve.append("c'est quoi le salaire en sortie de MIAGE en général ?")
+    r = _outils_v2u().executer("chercher_masters", json.dumps({"mention_contient": "MIAGE"}), etat)
+    assert r.meta.get("a_la_demande"), r.texte[-600:]
+
+
+def test_m4_salaire_des_masters_lu_dans_les_lignes_d_insertion():
+    """Mesure du 30/10 (base du gel v2t) : le salaire d'un master vit dans `fiche["insertion"]`, pas dans `valeurs`."""
+    o = _outils_sans_base()
+    o.libelles = {}
+    fiche = {"valeurs": {}, "insertion": [{"salaire_median_net_12m_eur": 2100.0, "dispositif": "InserSup",
+                                           "promotion": "2022", "diplome": "MIAGE", "etablissement": "Toulouse",
+                                           "source_id": "insersup"}]}
+    r = Resultat(texte="1 formation(s) trouvée(s)", ids=["mm:1"], meta={"nb_resultats": 1})
+    etat = EtatConversation()
+    etat.messages_eleve.append("c'est quoi le salaire en sortie de MIAGE ?")
+    r = o._a_la_demande("chercher_masters", r, etat, lire=lambda i: fiche, f=_FormatsSimules())
+    assert r.meta.get("a_la_demande") == 1 and "salaire net mensuel médian à 12 mois 2" in r.texte
+    assert [v["cle"] for v in r.valeurs] == ["insertion.salaire_median_net_12m_eur"]
+    vide = o._a_la_demande("chercher_masters", Resultat(texte="", ids=["mm:1"], meta={}), etat,
+                           lire=lambda i: {"valeurs": {}, "insertion": []}, f=_FormatsSimules())
+    assert "a_la_demande" not in vide.meta                       # témoin : sans ligne d'insertion, rien
