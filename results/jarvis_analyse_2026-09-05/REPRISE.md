@@ -16,6 +16,27 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 30/10/2026, 19h05 Paris : MISE EN PROD v2t (Claudette 1, ordre 2026-10-30-1840) BLOQUÉE AU §5, prod v2s INTACTE
+
+**Suite : quand Matteo a ajouté à `allow` de `~/projets/.claude/settings.local.json` les 3 règles exactes (variable v2t,
+`gh pr merge 303 --merge --match-head-commit 807d2300025f37f0c9a9dabc8dc6b74ea4e767c0`, variable de retour sur
+`base_c_20261029_v2s/`) et que Jarvis redonne go (13911 en cours) : relire tête, PR et tours en cours (§1), puis §5
+d'un tenant hors des minutes :15 à :35, puis §6. Ce soir ou demain matin.**
+
+- État exact à 18:04Z : base v2t **déjà déposée** dans `base_c_20261030_v2t/` du volume (406 392 832 et 1 153 345
+  octets, retéléchargés : 2e86c1b31161 et b4d0499d9355, identiques ; copie de secours
+  `~/projets/.orientia-bases-ref/v2t_finale_2e86c1b31161.*`) ; **variable inchangée** (`ORIENTIA_BASE_C_PATH` =
+  `base_c_20261029_v2s/`, relue après le refus) ; **#303 non fusionnée** (prête, MERGEABLE CLEAN, CI verte sur
+  807d2300) ; déploiement actif 25405886 (fd45fc21, v2s). Aucune fenêtre incohérente : la v2s ne lit pas le dossier v2t.
+- Refus : le classifieur a refusé `railway variables ... --set ... --skip-deploys` (« Production Deploy ») AVANT
+  exécution ; aucune règle exacte n'existait (seules celles de la v2j). Pas de contournement (procédure §5.2).
+- **Ne pas pousser sur `feat/dauphine-lot` avant la fusion** : la règle de fusion et le go portent sur la tête
+  807d2300. Ce point de reprise est commité en local seulement, poussé après la fusion.
+- Fait avant : §1 relevé conforme (17:37Z) ; §2 #303 titrée pour la prod et sortie du brouillon ; §3.2 rejeu court
+  chez Scaleway, 0,786381 USD sur 1,00 (`results/demo/2026-10-30-v2t-rejeu-scaleway/RAPPORT.md` : Q8 rouge au 1er tirage
+  sur la désignation, rejoué juste et désigné mais servi par le secours de l'échéance en 119 s ; lu par Jarvis comme
+  non bloquant) ; §4 base sur le volume (17:46Z).
+
 ## 30/10/2026, ~18h45 Paris : LOT DAUPHINE (Claudette 1), RECETTE v2t FINIE (non concluant sur D1b seul), « go A » de Matteo (13908), PROCÉDURE DE PROD ÉCRITE, prod ce soir sur l'ordre de Jarvis
 
 **Suite : ordre de mise en prod par Jarvis (/order), après /clear et session-resume. Déroulé de `docs/prod/PROCEDURE-prod-v2t.md` :
