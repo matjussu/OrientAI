@@ -658,6 +658,40 @@ def test_m2_homonymes_absent_hors_v2u_et_falsification(monkeypatch):
     assert p.communes == ["Montreuil"] and notes == []               # le 1er test des homonymes rougirait
 
 
+# M2 : sigle de mention de licence dans `suites` (hors ligne : liens simulés ; en vrai : test_base_m2_sigle_*)
+MIASHS_LONG = "Mathématiques et informatique appliquées aux sciences humaines et sociales"
+
+
+def _sigle(mention, vitesse3=True):
+    from src.v2.outils import Suites
+    lignes = [("dn:licence:MATHEMATIQUES ET INFORMATIQUE APPLIQUEES AUX SCIENCES HUMAINES ET SOCIALES", MIASHS_LONG),
+              ("dn:licence:MATHEMATIQUES", "Mathématiques")]
+    o = _outils_sans_base(vitesse3=vitesse3)
+    con = __import__("types").SimpleNamespace(execute=lambda *a: lignes)
+    o._local = __import__("types").SimpleNamespace(base=__import__("types").SimpleNamespace(con=con))
+    return o._mention_par_sigle(Suites(mention=mention))
+
+
+def test_m2_sigle_de_licence_lu_dans_suites():
+    p, note = _sigle("MIASHS")
+    assert p.mention == MIASHS_LONG and note == f"« MIASHS » compris comme la mention de licence « {MIASHS_LONG} »."
+
+
+@pytest.mark.parametrize("mention", ["SES", "TSI", "MPSI", "Mathématiques", "XYZ"])
+def test_m2_sigle_sans_licence_unique_inchange(mention):
+    """SES : sa lecture (sciences économiques et sociales) n'est pas une licence ; TSI, MPSI : des prépas ; une
+    mention écrite en entier ou un sigle inconnu : rien à lire."""
+    p, note = _sigle(mention)
+    assert p.mention == mention and note is None
+
+
+def test_m2_sigle_absent_hors_v2u_et_falsification(monkeypatch):
+    assert _sigle("MIASHS", vitesse3=False) == (_sigle("MIASHS", vitesse3=False)[0], None)
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "sigle_de_licence_ignore")
+    p, note = _sigle("MIASHS")
+    assert p.mention == "MIASHS" and note is None                     # le 1er test du sigle rougirait
+
+
 # ─────────────────────────── Sur la base v2t (tour de Jarvis) : M2 et M4 en vrai ───────────────────────────
 
 base_v2t = pytest.mark.skipif(not BASE_V2T or not __import__("pathlib").Path(BASE_V2T).exists(),
@@ -712,3 +746,9 @@ def test_m4_salaire_des_masters_lu_dans_les_lignes_d_insertion():
     vide = o._a_la_demande("chercher_masters", Resultat(texte="", ids=["mm:1"], meta={}), etat,
                            lire=lambda i: {"valeurs": {}, "insertion": []}, f=_FormatsSimules())
     assert "a_la_demande" not in vide.meta                       # témoin : sans ligne d'insertion, rien
+
+
+@base_v2t
+def test_base_m2_sigle_miashs_dans_suites():
+    r = _outils_v2u().executer("suites", json.dumps({"mention": "MIASHS"}), EtatConversation())
+    assert not r.erreur and r.texte.startswith("« MIASHS » compris comme la mention de licence"), r.texte[:300]

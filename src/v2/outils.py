@@ -149,7 +149,9 @@ SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine",
              # M3 (v2u) : trouver_formation ne rend jamais le bloc de la formation identifiée (l'ancienne sortie).
              "bloc_absent",
              # M2 (v2u) : une commune homonyme reste une erreur, même quand un seul homonyme a des formations.
-             "homonyme_non_tranche")
+             "homonyme_non_tranche",
+             # M2 (v2u) : un sigle de mention de licence dans `suites` reste une erreur (l'ancienne sortie).
+             "sigle_de_licence_ignore")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -1076,7 +1078,12 @@ class Outils:
         try:
             if nom == "chercher_connaissance":
                 return self.chercher_connaissance(params, etat, embed)
+            note_sigle = None
+            if nom == "suites":
+                params, note_sigle = self._mention_par_sigle(params)
             r = getattr(self, nom)(params, etat)
+            if note_sigle:
+                r.texte = f"{note_sigle}\n{r.texte}"
         except bc.FiltreInvalide as e:
             r = Resultat(texte=f"erreur : {e}", erreur="filtre_invalide")
         r = self._a_la_demande(nom, r, etat)
@@ -1418,6 +1425,31 @@ class Outils:
                 notes.append(f"« {c} » compris comme {avec[0]['nom']} ({avec[0]['code_departement']}, "
                              f"{avec[0]['code_insee']}), le seul homonyme qui a des formations avec ces filtres.")
         return p.model_copy(update={"communes": communes}), notes
+
+    def _mention_par_sigle(self, p):
+        """M2 (v2u) : un sigle de mention de licence dans `suites` (« MIASHS ») remplacé par la mention, quand UNE seule
+        de ses lectures (sigles.json, puis sigles_base.json, tirées de la base) est une mention de licence couverte.
+        Une prépa garde la main (« MPSI », « TSI » : `prepas.voie_demandee`, et sigles_base.json les écarte) ; un sigle
+        qui ne lit aucune licence (« SES », la spécialité du lycée) garde l'erreur. Mesure du 30/10 (AUDIT-outils.md,
+        tour_verifications.txt §4) : « MIASHS » refusé 2 fois sur les 165 tours, la mention longue répond. Rend
+        (p, note ou None)."""
+        from src.v2 import prepas as pp
+        if not (getattr(self, "vitesse3", False) and p.mention and not p.id
+                and sabotage() != "sigle_de_licence_ignore") or pp.voie_demandee(p.mention):
+            return p, None
+        sigle = normaliser(p.mention)
+        lectures = SIGLES.get(sigle) or SIGLES_BASE.get(sigle) or []
+        if not lectures:
+            return p, None
+        couvertes = {r[0]: r[1] for r in self.base.con.execute(
+            "SELECT DISTINCT de, libelle_de FROM lien_lu WHERE nature = 'compatible_reglementaire'")}
+        if f"dn:licence:{norme_libelle(p.mention)}" in couvertes:
+            return p, None
+        mentions = sorted({couvertes[k] for k in (f"dn:licence:{norme_libelle(x)}" for x in lectures) if k in couvertes})
+        if len(mentions) != 1:
+            return p, None
+        return (p.model_copy(update={"mention": mentions[0]}),
+                f"« {p.mention} » compris comme la mention de licence « {mentions[0]} ».")
 
     def chercher_formations(self, p: ChercherFormations, etat=None) -> Resultat:
         elargie = self._rayon_par_l_outil("chercher_formations", p, etat)
