@@ -309,8 +309,12 @@ def test_m5_ordre_des_outils_gardes_inchange():
 
 
 def test_m5_falsification_menage_absent(monkeypatch):
+    """Sous le levier, ce que M5 change revient (les autres marches de la v2u restent) : le 1er test de M5 rougirait."""
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "menage_absent")
-    assert catalogue(**DRAPEAUX_V2T, vitesse3=True) == catalogue(**DRAPEAUX_V2T)   # le 1er test de M5 rougirait
+    cat = catalogue(**DRAPEAUX_V2T, vitesse3=True)
+    assert set(RETIRES_V2U) <= {o["function"]["name"] for o in cat}
+    assert _params(cat, "trouver_formation")["properties"]["types"] == \
+        _params(catalogue(**DRAPEAUX_V2T), "trouver_formation")["properties"]["types"]
 
 
 def test_m5_aucun_renvoi_a_un_outil_retire():
