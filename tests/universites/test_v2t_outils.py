@@ -121,3 +121,42 @@ def test_f1_filtre_sur_un_chiffre_ecarte_les_fiches_du_site(monkeypatch, levier)
 def test_f1_suites_rend_des_ids_designables(monkeypatch):
     r = _outils(monkeypatch).executer("suites", {"id": "psup:25821"})
     assert "univ:df136697919" in r.ids
+
+
+# ── Recette v2t, R1 du 30/10 (results/multiversion/2026-10-30_recette_v2t/RAPPORT_R1.md)
+
+FINANCE_M1 = "univ:d4dd8ad0ceb"     # 250 places selon l'université (Q5, Q10)
+IASD = "univ:d7ed030ed84"           # métiers cités par la page (Q8)
+MIAGE_M1 = "mm:2500012P38ZU"        # 48 places MonMaster, 80 selon l'université (Q6, U7)
+
+
+def test_d_r1_1_capacite_du_site_adossee_au_verificateur(monkeypatch):
+    """D-R1-1 : la phrase « 250 places » d'une fiche du site est adossée (elle était retirée à Q5 et Q10)."""
+    from src.v2 import verificateur as vf
+    r = _outils(monkeypatch).executer("lire_fiche", {"id": FINANCE_M1, "detail": True})
+    assert (250.0, "places") in {(v["valeur"], v["unite"]) for v in r.valeurs}
+    assert not vf.verifier("M1 Finance : 250 places selon l'université.", r.valeurs)["non_adosses"]
+
+
+@pytest.mark.parametrize("levier", [None, "capacite_site_hors_essentiel"])
+def test_k_t4_capacite_du_site_dans_l_essentiel(monkeypatch, levier):
+    """K-T4 : sans `detail`, la fiche MonMaster montre sa capacité ET celle de l'université, chacune sous son nom."""
+    t = _outils(monkeypatch, levier).executer("lire_fiche", {"id": MIAGE_M1}).texte
+    vert = "Capacité d'accueil : 48 places" in t and "Capacité (selon l'université) : 80" in t
+    assert vert is (levier is None), t[:600]
+
+
+@pytest.mark.parametrize("levier", [None, "metiers_site_ignores"])
+def test_d_r1_3_metiers_d_une_fiche_du_site(monkeypatch, levier):
+    """D-R1-3 : metiers sur une fiche du site rend les métiers que la page cite, dits cités par l'université ; sous
+    le levier, la réponse « pas de métiers » de Q8 revient."""
+    t = _outils(monkeypatch, levier).executer("metiers", {"id": IASD}).texte
+    vert = "Data scientist" in t and "selon l'université" in t and "dauphine.psl.eu" in t
+    assert vert is (levier is None), t[:400]
+
+
+def test_d_r1_3_aucun_metier_pour_la_l1_mido(monkeypatch):
+    """K-T1 : la L1 n'a pas de métier par le site ; aucune fiche du site n'est une L1."""
+    o = _outils(monkeypatch)
+    assert not [i for i, s in o.site.items() if s["annee"] == "L1"]
+    assert o._metiers_site("psup:25821") is None
