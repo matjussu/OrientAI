@@ -76,3 +76,38 @@ assouplir :
 Reste rouge, et c'est attendu : `api/test_fiches_c5_base.py::test_gc5_4_src_v2_intact`. L'empreinte `src_v2_sha` change
 avec la v2t, et `docs/prod/empreintes_attendues.json` se relève au gel du back, sur un git archive, comme pour la v2s
 (`60ddaa7b`).
+
+## Décisions de Matteo 13863, reconstruction du 30/10 à 10h34 (base du gel)
+
+Le nom d'usage « Dauphine » entre dans les attributs des 130 nœuds `univ:` (`site_nom`), pour le bouton « Voir sur le
+site de Dauphine ». 344 s, 3,44 Go, exit 0. Fichier `2c614d46a01f`, empreinte canonique `4be6b21b9e9d`. C'est la base du
+gel : aucune autre reconstruction n'est prévue, sauf si la recette en demande une. Diff contre `0942519dcc0e` : NON
+MESURÉ au moment de l'écrire (attendu : `noeud`, 130 lignes changées, rien d'autre) ; il sera joué au tour suivant.
+
+Corpus : la fiche « Comment je fonctionne » dit 33 631 formations « tirées de Parcoursup, de MonMaster et des sites
+d'universités » (`recopier_compte_fiche_v2t.py`, compte de `compte_base` sur cette base). Empreinte de `sections.jsonl`
+`feb4fb4806ed` (334 sections). L'index sémantique est à recalculer au gel : `indexer_v2t.py`, plafond 0,05 USD, environ
+0,009 USD estimé d'après P1 (`index_13687.json` : 0,0084 USD).
+
+Suite complète du back, au tour, par tranches (environ 4 760 tests, au plus 3,44 Go, C: entre 25 et 26 Go) : restent les
+rouges attendus au gel (déclaration de la v2t, environ 16 tests ; index sémantique, 6 tests). Corrigés en route : B326 sur
+un master (`21ecf73c`), `compte_base` sur les bases miniatures, la table des sigles qui aurait perdu « miage », les
+comptes figés.
+
+## Gel du back v2t (30/10, tour de Jarvis)
+
+- Diff de la base du gel (`2c614d46a01f` / `4be6b21b9e9d`) contre la base de PROD v2s (`a54f69f9a042`) :
+  `diff_v2s_prod_vers_gel_v2t_2026-10-30.txt`, 21 s, 1,77 Go. Ajouts seulement : formation +130, lieu +130,
+  valeur +1 302, source +532, lien +314, noeud +133, identifiant +527 (394 + 3 alias + 130 `domaine_cle_site`), regle +2,
+  champ +11 ; `meta` (entrées, contrôles, `site_dauphine`). Le diff contre `0942519dcc0e`, annoncé, est devenu
+  impossible : la reconstruction de 10h34 a écrasé cette base au même chemin. Leçon : mettre la base précédente de côté
+  avant chaque reconstruction.
+- Index sémantique recalculé (go de Jarvis, plafond 0,05 USD, sans `railway run`, clé lue dans le `.env` local et passée
+  à la seule commande) : corpus `feb4fb4806ed` contrôlé avant l'appel, 11 appels, 334 textes, 86 794 jetons,
+  **0,008679 USD** (`index_v2t.json`).
+- Empreintes relevées (`relever_empreintes_v2t.py`) : `src_v2_sha` `ac7688dd9627` (identique sur le `git archive` de
+  `fe8c6f40`), prompt v10 `8c50fd5d2442` (validé par Matteo, 13863), corpus `feb4fb4806ed`, base `2c614d46a01f` ;
+  `ATTENDU_V2T` et `docs/prod/empreintes_attendues.json` à la v2t.
+- Tests du gel rejoués (`tests/api`, `test_metiers`, `test_corpus_v2`, `test_v2_etape6`, `test_v2t_outils`) : 373 passés,
+  7 ignorés (6 de `test_fiches_c5_base` demandent `C5_BASE`, joués verts au tour précédent contre 8f1827b322de), 0 rouge ;
+  185 s, 1,14 Go.

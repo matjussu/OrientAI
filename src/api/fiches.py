@@ -262,6 +262,8 @@ def fiche(con: sqlite3.Connection, id_: str, regles: dict[str, str], libelles: d
               "lien": forme.lien(f), "rubriques": rubriques, "absences": absences}
     if f.get("annee"):
         sortie["annee"] = f["annee"]
+    if f.get("site_nom"):
+        sortie["site_nom"] = f["site_nom"]
     selon = selon_universite(con, id_, f, libelles)
     if selon:
         sortie["selon_universite"] = selon

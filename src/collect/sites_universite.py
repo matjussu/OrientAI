@@ -29,6 +29,10 @@ DOSSIER = RACINE / "docs/universites/dauphine"
 # sur chaque ligne de page.
 FAMILLE = "site_dauphine"
 ETABLISSEMENT = "Université Paris Dauphine - PSL"
+# Nom d'usage, pour le bouton « Voir sur le site de Dauphine » (Matteo 13863 : tiré de la donnée, pas écrit dans le
+# front). Le site se nomme lui-même « Dauphine-PSL » (fiches lues le 22/10, ex. « la Licence Mathématiques-Informatique
+# de Dauphine-PSL ») ; « Dauphine » est le libellé choisi par Matteo.
+NOM_USAGE = "Dauphine"
 UAI = "0750736T"
 SELON = f"selon l'{ETABLISSEMENT.split(' - ')[0]}"
 REGLE, VERSION = "site_dauphine_2026", "D 2026-10-30"
@@ -242,7 +246,7 @@ class SiteUniversite:
             self._lieu(id_, n)
             sid = self._source(u)
             self.g.ajouter_noeud(id_, "formation", f["intitule"], REGLE, type_formation=type_, formation_id=id_,
-                                 attributs={"selon": ETABLISSEMENT, "url": u, "annee": n["annee"]})
+                                 attributs={"selon": ETABLISSEMENT, "url": u, "annee": n["annee"], "site_nom": NOM_USAGE})
             self.g.ajouter_identifiant(id_, "url_site", u, sid)
             if dom_cle:
                 # F1 (CONCEPTION-F1.md, recherche B329) : le domaine de la clé, lu par la recherche des outils pour mettre

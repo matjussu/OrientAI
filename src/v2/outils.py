@@ -1583,7 +1583,8 @@ class Outils:
             r.meta["site_ecartees"] = len(gardes)
             return r
         lignes = [f"Formations lues sur le site d'une université qui passent les mêmes filtres : {len(gardes)} "
-                  "(données selon l'université, hors Parcoursup et MonMaster ; à lire avec lire_fiche)."]
+                  "(source : le site de l'université ; ni Parcoursup ni MonMaster ne les portent ; à lire avec "
+                  "lire_fiche)."]
         lignes += [f"- [{f['id']}] {f['intitule']} | {f['etablissement']} | {f['commune']} (selon l'université)"
                    for f in gardes[:limite]]
         if len(gardes) > limite:
@@ -1916,10 +1917,11 @@ class Outils:
         if not licences:
             if site is not None:
                 return site
-            if sans_mention and p.id:
+            if sans_mention and p.id and self.par_id[fid].get("type") == "autre":
                 # B326 (lot Dauphine, témoin B324 du 30/10) : une fiche rattachée à aucune mention nationale de licence
                 # (« formation valant grade de licence », type autre) recevait la raison des licences non reliées, fausse
-                # pour elle : psup:25821 est rangée en informatique.
+                # pour elle : psup:25821 est rangée en informatique. Seulement le type « autre » : un master ou une
+                # licence garde la raison d'avant (test_v2_fil, test_suites_d_une_fiche_suit_ses_mentions_rendues).
                 lib = self.par_id[fid].get("type_libelle") or self.par_id[fid].get("type")
                 return Resultat(texte=f"{quoi} : aucune suite connue dans ma base. Cette formation ({lib}) ne relève "
                                       "d'aucune mention nationale de licence : elle n'est pas dans la liste officielle "
@@ -1986,9 +1988,11 @@ class Outils:
         ordres = sorted(par_annee, key=lambda o: (o is None, o))
         if sabotage() == "ordre_perdu":
             ordres = list(reversed(ordres))
+        # Matteo 13863 : « selon l'université » attribue la source (officielle, au sens de la source), ce n'est pas une
+        # réserve.
         lignes = [f"Suites selon {etab} : poursuites que l'université indique sur son site (pages « poursuite "
-                  "d'études » lues le 22/10/2026). Ce n'est pas la liste officielle des compatibilités, et aucune n'est "
-                  "garantie d'admission."]
+                  "d'études » lues le 22/10/2026). La liste nationale des compatibilités licence-master est un autre "
+                  "texte ; aucune suite n'est une garantie d'admission."]
         for o in ordres:
             nom = self.ANNEES_SITE.get(o, "autre suite")
             lignes.append(f"{nom} : " + " ; ".join(f"[{v}] {i}" for v, i in sorted(par_annee[o], key=lambda x: x[1])))

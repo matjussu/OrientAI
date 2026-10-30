@@ -1,0 +1,42 @@
+champ : 0 lignes seulement avant, 11 seulement après
+   + après : ('site_alternance', 'univ', '', '-', '', '', 'texte', 'universite', '', '', "Alternance (selon l'université)", "Rythme d'alternance indiqué sur la fiche du site, quand elle en propose.", "Donnée de l'université, lue sur 
+   + après : ('site_candidature', 'univ', '', '-', '', '', 'texte', 'universite', '', '', "Candidature (selon l'université)", "Plateforme de candidature et dates citées sur l'onglet admissions de la fiche du site.", "Donnée de l'univ
+   + après : ('site_capacite', 'univ', '', '-', '', 'places', 'nombre', 'universite', '', '', "Capacité (selon l'université)", "Capacité d'accueil affichée par l'université sur sa fiche.", "Donnée de l'université, lue sur son site (a
+formation : 0 lignes seulement avant, 130 seulement après
+   + après : ('univ:d00d02afede', 'univ', 'formations/masters/systemes-information-reseaux-et-numerique/m2-management-ia', 'Management et IA - 2ème année de Master', 'Université Paris Dauphine - PSL', '0750736T', 'Public', None, 'aut
+   + après : ('univ:d01537c23db', 'univ', 'formations/licences/mathematiques/l2-mathematiques-appliquees', 'Mathématiques-Économie - 2e année de Licence', 'Université Paris Dauphine - PSL', '0750736T', 'Public', None, 'autre', 'Diplô
+   + après : ('univ:d02ab0485d0', 'univ', 'formations/licences/economie-appliquee/l3-economie-et-ingenierie-financieres', 'Économie et ingénierie financière - 3e année de licence', 'Université Paris Dauphine - PSL', '0750736T', 'Publ
+identifiant : 0 lignes seulement avant, 527 seulement après
+   + après : ('psup:25821', 'alias_recherche_site', 'MIDO', 'site:dauphine:026deb649c')
+   + après : ('psup:25822', 'alias_recherche_site', 'MIDO', 'site:dauphine:026deb649c')
+   + après : ('univ:d00d02afede', 'cle_insersup_site', "insersup:0750736T:DIPLOME DE PARIS-DAUPHINE, MENTION SYSTEMES D'INFORMATION, RESEAUX ET NUMERIQUE", 'site:dauphine:00d02afede')
+lien : 0 lignes seulement avant, 314 seulement après
+   + après : ('dom:site:universite', 'dom:aff:site_universite', 'affiche_comme', 'propose', 'site_dauphine_affichage_2026', 'D 2026-10-30', None, None, None, "affichage des fiches d'université à décider au lot F1 (B330)", None, None,
+   + après : ('dom:site:universite', 'dom:site:dom:universite', 'sous_domaine_de', 'exact_code', 'site_dauphine_2026', 'D 2026-10-30', None, None, None, None, None, None, None, None)
+   + après : ('mm:1801116PGJLS', 'univ:d5a4224cceb', 'poursuite_site', 'exact_code', 'site_dauphine_2026', 'D 2026-10-30', None, None, 'https://dauphine.psl.eu/formations/masters/sciences-economiques-et-sociales/economie-et-societes/
+lieu : 0 lignes seulement avant, 130 seulement après
+   + après : ('univ:d00d02afede', 1, 'Université Paris Dauphine - PSL', 'Paris', '75056', None, '75', None, 'Île-de-France', 'Paris', 48.8589, 2.347, 'commune', 'geo_api_communes')
+   + après : ('univ:d01537c23db', 1, 'Université Paris Dauphine - PSL', 'Paris', '75056', None, '75', None, 'Île-de-France', 'Paris', 48.8589, 2.347, 'commune', 'geo_api_communes')
+   + après : ('univ:d02ab0485d0', 1, 'Université Paris Dauphine - PSL', 'Paris', '75056', None, '75', None, 'Île-de-France', 'Paris', 48.8589, 2.347, 'commune', 'geo_api_communes')
+meta : 2 lignes seulement avant, 3 seulement après
+   - avant : ('controles_socle', '{"alarmes": ["domaine supposé non concordant : psup:10028 (eco_gestion) vers de:inserjeunes:0782539L:32221032409 (nsf_mefstat11_supposee:324)", "domaine supposé non concordant : psup:10029 (eco_gesti
+   - avant : ('entrees', '{"bruts": {"cartographie_parcoursup_2025": "d148d030183c0e74792f3ac4c6a25ae98c36c9b4fcd8869ddec8e002c7165822", "geo_api_communes": "f1721245c89e8a836b087a45e6bfb16eb222fae3d29ae8a2513657ecb560463c", "insee_c
+   + après : ('controles_socle', '{"alarmes": ["domaine supposé non concordant : psup:10028 (eco_gestion) vers de:inserjeunes:0782539L:32221032409 (nsf_mefstat11_supposee:324)", "domaine supposé non concordant : psup:10029 (eco_gesti
+   + après : ('entrees', '{"bruts": {"cartographie_parcoursup_2025": "d148d030183c0e74792f3ac4c6a25ae98c36c9b4fcd8869ddec8e002c7165822", "geo_api_communes": "f1721245c89e8a836b087a45e6bfb16eb222fae3d29ae8a2513657ecb560463c", "insee_c
+   + après : ('site_dauphine', '{"comptes": {"alias_recherche": 3, "domaine_de_la_cle:arts": 1, "domaine_de_la_cle:droit": 18, "domaine_de_la_cle:eco_gestion": 78, "domaine_de_la_cle:informatique": 17, "domaine_de_la_cle:lettres_com"
+noeud : 0 lignes seulement avant, 133 seulement après
+   + après : ('dom:aff:site_universite', 'domaine', "Formations des sites d'université", None, None, 'site_dauphine_2026', '{"ordre": 99, "statut": "a_relire"}')
+   + après : ('dom:site:dom:universite', 'domaine', "Sites d'université", None, None, 'site_dauphine_2026', '{"code": "universite", "niveau": "dom", "nomenclature": "site"}')
+   + après : ('dom:site:universite', 'domaine', "Formations lues sur un site d'université", None, None, 'site_dauphine_2026', '{"code": "universite", "niveau": "poste", "nomenclature": "site"}')
+regle : 0 lignes seulement avant, 2 seulement après
+   + après : ('site_dauphine_2026', 'D 2026-10-30', "site de l'Université Paris Dauphine - PSL (dauphine.psl.eu, pages lues le 22/10/2026) : fiches nées du site si rattachées à une clé nationale (U2 = C lu en (a)), valeurs site_*, po
+   + après : ('site_dauphine_affichage_2026', 'D 2026-10-30', "affichage de la branche dom:site (fiches nées d'un site d'université) : libellé dom:aff:site_universite « a_relire », lien affiche_comme « propose » tant qu'aucune ligne 
+source : 0 lignes seulement avant, 532 seulement après
+   + après : ('site:dauphine:0035de82bd', 'Université Paris Dauphine - PSL, page /formations/masters/management-des-ressources-humaines/m2-conseil-et-accompagnement-du-changement/programme', 'https://dauphine.psl.eu/formations/master
+   + après : ('site:dauphine:00b130f856', 'Université Paris Dauphine - PSL, page /formations/masters/droit-des-affaires/2e-annee-de-master-ingenierie-juridique-et-fiscale-du-dirigeant/carrieres', 'https://dauphine.psl.eu/formations/m
+   + après : ('site:dauphine:00cd1b60de', 'Université Paris Dauphine - PSL, page /formations/masters/journalisme-ipj-dauphine/m1-alternance/admissions', 'https://dauphine.psl.eu/formations/masters/journalisme-ipj-dauphine/m1-alternan
+valeur : 0 lignes seulement avant, 1302 seulement après
+   + après : ('mm:1801116PGJLS', 'site_candidature', '-', None, 'MonMaster ; dates citées : 16 mars. ; 17 févr.', None, 'disponible', None, 'site:dauphine:d5f3eebf31', '2026/2027', None, "selon l'Université Paris Dauphine", 'universi
+   + après : ('mm:1801116PGJLS', 'site_capacite', '-', 15, '15', None, 'disponible', None, 'site:dauphine:6cc6093bd0', '2026/2027', None, "selon l'Université Paris Dauphine", 'universite')
+   + après : ('mm:1801116PGJLS', 'site_ects', '-', 60, '60 crédits', None, 'disponible', None, 'site:dauphine:6cc6093bd0', '2026/2027', None, "selon l'Université Paris Dauphine", 'universite')
+tables comparées : 18

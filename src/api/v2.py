@@ -232,13 +232,12 @@ ATTENDU_V2S = {**ATTENDU_V2R, "src_v2_sha": "6bc4f7b1fc4a", "corpus_sha": "a553a
 # Empreintes de la v2t : À RELEVER au gel du back, sur un `git archive` (comme la v2s, 60ddaa7b). Tant qu'elles valent
 # « a_relever », la v2t refuse de démarrer : aucune version non relevée n'est servie par accident. Le prompt v10
 # (8c50fd5d2442) attend la validation de Matteo, relayée par Jarvis.
-ATTENDU_V2T = {**ATTENDU_V2S, "src_v2_sha": "a_relever", "prompt_fichier_sha": "a_relever", "corpus_sha": "a_relever",
-               "base_sha256": "a_relever"}
-# Empreintes de la v2u (v2t + vitesse) : base v2t (fichier d6d3b5b482dc, canonique 0942519dcc0e, relevée par Jarvis le
-# 30/10), prompt v10 (8c50fd5d2442, en attente de la validation de Matteo), corpus a553acf4db99 (inchangé par Dauphine,
-# témoin du 30/10) ; code relevé sur `git archive` de 26bb92cf (identique sur l'arbre ; avant : f1cfea42f3fc, 699c671fc77e).
-ATTENDU_V2U = {**ATTENDU_V2S, "src_v2_sha": "e227045228a9", "prompt_fichier_sha": "8c50fd5d2442",
-               "base_sha256": "d6d3b5b482dc09e7a0179ffb404e08eca99572afe3d67f8fa9df89ed327874f6"}
+ATTENDU_V2T = {**ATTENDU_V2S, "src_v2_sha": "ac7688dd9627", "prompt_fichier_sha": "8c50fd5d2442", "corpus_sha": "feb4fb4806ed",
+               "base_sha256": "2c614d46a01f1b7b0a9f1e78ca2d86f91f4090546d1ff5979b939a90df71f189"}
+# Empreintes de la v2u (v2t + vitesse) : celles du gel de la v2t (598cda91 : base 2c614d46a01f, corpus feb4fb4806ed,
+# prompt v10 8c50fd5d2442 validé), seul le code change ; relevé sur `git archive` de la fusion du gel dans
+# feat/vitesse-lot3 (avant : e227045228a9 sur la base d6d3b5b482dc, f1cfea42f3fc, 699c671fc77e).
+ATTENDU_V2U = {**ATTENDU_V2T, "src_v2_sha": "A_RELEVER"}
 ATTENDU = ATTENDU_V2U   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h

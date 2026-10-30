@@ -208,7 +208,10 @@ def test_c5_levier_types_figes(v2i, levier):
     # Base L3 (train P1, mesuré le 27/10) : 8 154 masters comptés, autant que les masters qui ont un lieu (SQL, sur 8 167).
     # Base P2 (7bcdbbe0b031, 29/10, B246) : 1 527 « autre » (types du lot L4 rendus à part sous le levier), autant qu'en SQL les « autre » qui ont un
     # lieu ; 8 154 masters, inchangés.
-    assert v["autre"] == 1527 and v["master"] == 8154
+    # Base v2t du lot Dauphine (4be6b21b9e9d, 30/10, mesuré) : + 99 « autre » et + 31 « master » nés du site de Dauphine
+    # (grade d'établissement, et masters nationaux du site), tous avec un lieu (Paris ou Tunis) ; lister_valeurs les
+    # compte comme les autres fiches.
+    assert v["autre"] == 1626 and v["master"] == 8185
 
 
 # ── C6 (T2) : chaque fiche d'un diplôme relié est atteignable par un type filtrable ───────
