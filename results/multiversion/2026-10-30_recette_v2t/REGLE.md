@@ -138,3 +138,22 @@ génération ; mémoire : au tour de Jarvis, jamais en même temps qu'une constr
 4. Copie finale de la règle, commit et push AVANT le premier appel de R2.
 5. R2 au tour ; contrôles gratuits D2 à D9 et K ; R3 sur le go de Jarvis si un point dur tombe sur des délais.
 6. **STOP AVANT LE JUGE** : rapport des contrôles à Jarvis ; juge sur son feu vert ; verdict ; prod sur un go séparé.
+
+## Avenant R3 (30/10, go de Jarvis 16h03), écrit AVANT le premier appel
+
+D8 est tombé au vertical (13 échéances contre 6) et les échéances de l'éco sont à 6 contre 0 (`CONTROLES_R2.md`).
+**Rejeu ciblé alterné**, le même jour, chez Mistral, plafond **5,50** (recette au plus 12,89 sur 16,50) :
+- vertical : les 15 conversations qui portent une échéance d'un côté ou de l'autre (V-INF-04, 05, 12, 14, 18, 19 ;
+  V-MAT-10, 14, 15 ; V-SAN-01, 05, 07, 11, 15, 20), jouées en entier (25 tours par version), une passe ; alternance
+  conversation par conversation, la version jouée en premier change à chaque conversation ; registre du tag
+  `2026-10-30_r3_v2t` plafonné à 4,60 ;
+- éco : les 6 questions en échéance en v2t (E2, E5, E6, E7, E9, E13), alternées question par question, 0,45 au plus par
+  question et 0,90 au plus pour l'éco ;
+- v2s : `git archive` de main 7abafae2 (`src_v2_sha` 6bc4f7b1fc4a), base de prod a54f69f9a042 ; témoin de démarrage
+  joué avant le premier appel (30/10 : démarre avec les empreintes de prod ; refuse la base v2t) ; v2t : ce worktree,
+  base 2e86c1b31161 ;
+- gardes de R2 : `garde_r2.py` (RAM 1 Go, C: 15 Go), arrêt sur un refus 402, contrôle d'artefacts après chaque conversation.
+
+**Lecture écrite d'avance** (celle de P2), sur les tours joués par les DEUX versions dans R3, séparément pour le
+vertical (D8) et pour l'éco : E(v2t) au plus E(v2s) + 1 : non imputable à la v2t ; E(v2t) au moins E(v2s) + 3 : échec
+confirmé ; entre les deux : non concluant. Un tour arrêté par une garde (budget, 402, ressources) n'est pas lu.
