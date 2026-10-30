@@ -1,0 +1,200 @@
+"""Lot Dauphine : construction côté données (src/collect/sites_universite.py), hors ligne et sans base.
+
+Le graphe de départ est un graphe minimal (fiches présentes, postes de domaine, métiers relus) : le module ne lit que les
+fichiers versionnés de docs/universites/dauphine/ et l'extrait InserSup figé ici. Les contrôles bloquants se jouent sur
+une base miniature au VRAI schéma et aux VRAIES vues (graphe_debouches.base_vide), chacun sous son levier.
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import re
+import sqlite3
+from pathlib import Path
+
+import pytest
+
+from src.collect import graphe_debouches, sites_universite as su
+from src.collect.base_etape_c import RACINE, TABLE_INCLUSION, lire_csv
+from src.collect.inclusion import Inclusion
+
+ICI = Path(__file__).parent
+DOSSIER = su.DOSSIER
+FORMAT_ID = re.compile(r"^(psup|psup_app|mm|univ):[A-Za-z0-9]{1,24}$")   # src/api/fiches.py, élargi à univ
+
+
+def _insersup() -> list[dict]:
+    lignes = (ICI / "insersup_dauphine_extrait.csv").read_text(encoding="utf-8").splitlines()
+    return list(csv.DictReader([l for l in lignes if not l.startswith("#")], delimiter=";"))
+
+
+def _depart():
+    """Graphe et fiches de départ : les fiches présentes au rattachement, chacune rangée à un poste fictif."""
+    g = graphe_debouches.Graphe()
+    formations = []
+    inv = json.loads((DOSSIER / "inventaire_dauphine.json").read_text(encoding="utf-8"))["formations"]
+    for f in inv:
+        if f["statut_base"] != "presente":
+            continue
+        for i in f["identifiants"]["base"]:
+            if i in g.noeud:
+                continue
+            formations.append({"id": i, "domaine": "droit" if "Droit" in f["intitule"] else "informatique"})
+            g.ajouter_noeud(i, "formation", f["intitule"], "formation_de_la_base", formation_id=i)
+            g.ajouter_noeud(f"dom:test:{i}", "domaine", "poste", "test")
+            g.ajouter_lien(i, f"dom:test:{i}", "test", "t", nature="rangee_dans", ordre=1)
+            g.lien[(i, f"dom:test:{i}", "rangee_dans")]["role"] = "principal"
+    for r in _insersup():
+        g.ajouter_noeud(f"dom:sise:sect:{r['sectdis']}", "domaine", r["sectdis_lib"], "test")
+    with (DOSSIER / "lot/metiers_relus.csv").open(encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            if r["metier_base"]:
+                g.ajouter_noeud(r["metier_base"], "metier", r["libelle_base"], "test")
+    return g, formations
+
+
+def _construire(monkeypatch, levier: str | None = None):
+    if levier:
+        monkeypatch.setenv("ORIENTIA_SABOTAGE_DAUPHINE", levier)
+    else:
+        monkeypatch.delenv("ORIENTIA_SABOTAGE_DAUPHINE", raising=False)
+    g, formations = _depart()
+    lieux, valeurs = [], []
+    affichage = {(r["niveau"], r["code"]): r["affichage"]
+                 for r in lire_csv(RACINE / "data/reference/domaines/affiche_comme.csv") if r["nomenclature"] == "sise"}
+    s = su.SiteUniversite(g, formations, lieux, valeurs, {"75056": {"centre": {"coordinates": [2.347, 48.8589]}}},
+                          _insersup(), affichage, Inclusion.charger(TABLE_INCLUSION))
+    s.construire()
+    return s, g, formations, lieux, valeurs
+
+
+@pytest.fixture(scope="module")
+def honnete():
+    mp = pytest.MonkeyPatch()
+    try:
+        yield _construire(mp)
+    finally:
+        mp.undo()
+
+
+def test_fiches_neuves_130_toutes_avec_cle_et_domaine(honnete):
+    s, g, formations, lieux, _ = honnete
+    neuves = [f for f in formations if f.get("espace") == "univ"]
+    assert s.refusees == []
+    assert len(neuves) == 130
+    assert s.comptes["fiches_neuves:insersup"] == 117 and s.comptes["fiches_neuves:m1_de_la_mention"] == 13
+    for f in neuves:
+        assert FORMAT_ID.match(f["id"]), f["id"]
+        assert f["domaine"] and f["lien_officiel"].startswith("https://dauphine.psl.eu/")
+        assert any(l["de"] == f["id"] and l["nature"] == "releve_de" for l in g.lien.values()), f["id"]
+        assert any(l["de"] == f["id"] and l["nature"] == "rangee_dans" and l["role"] == "principal"
+                   for l in g.lien.values()), f["id"]
+    assert {l["id"] for l in lieux} == {f["id"] for f in neuves}
+    assert sum(l["commune"] == "Tunis" and l["lat"] is None for l in lieux) == 2
+
+
+def test_type_suit_le_precedent_de_la_base(honnete):
+    """La L1 « valant grade de licence » est `autre` dans la base (psup:25821) : ses L2 et L3 aussi."""
+    _, _, formations, _, _ = honnete
+    neuves = {f["intitule"]: f for f in formations if f.get("espace") == "univ"}
+    assert neuves["Mathématiques-Informatique - 2e année de Licence"]["type"] == "autre"
+    assert sum(f["type"] == "master" for f in neuves.values()) == 31
+
+
+def test_temoin_l1_mido_poursuites_l2_puis_l3(honnete):
+    """Témoin corrigé par Matteo (13835) : après la L1 MIDO, les deux L2, puis les trois L3, sous leurs intitulés."""
+    _, g, formations, _, _ = honnete
+    noms = {f["id"]: f.get("intitule") for f in formations}
+    l2 = {(noms[l["vers"]], l["ordre"]) for l in g.lien.values()
+          if l["de"] == "psup:25821" and l["nature"] == "poursuite_site"}
+    assert l2 == {("Mathématiques-Informatique - 2e année de Licence", 2), ("Mathématiques-Économie - 2e année de Licence", 2)}
+    l2_ids = {l["vers"] for l in g.lien.values() if l["de"] == "psup:25821" and l["nature"] == "poursuite_site"}
+    l3 = {noms[l["vers"]] for l in g.lien.values() if l["de"] in l2_ids and l["nature"] == "poursuite_site"
+          and l["ordre"] == 3}
+    assert {x.split(" - ")[0] for x in l3} == {"Informatique et Mathématiques pour la Décision et les Données", "MIAGE",
+                                                "Mathématiques appliquées"}
+
+
+def test_site_ne_remplace_jamais_le_national(honnete):
+    _, _, _, _, valeurs = honnete
+    miage = {v["champ"]: v for v in valeurs if v["id"] == "mm:2500012P38ZU"}
+    assert miage["site_capacite"]["valeur_num"] == 80 and miage["site_capacite"]["portee"] == "universite"
+    assert all(v["champ"].startswith("site_") for v in valeurs)
+    # Trois majeures, une ligne MonMaster : aucune valeur du site plutôt qu'une choisie.
+    assert not [v for v in valeurs if v["id"] == "mm:1900199SKANG"]
+
+
+def test_chaque_valeur_et_chaque_lien_ont_leur_page(honnete):
+    s, g, _, _, valeurs = honnete
+    ids = {x["source_id"] for x in s.sources({"niveau": "etablissement", "licence_statut": "ouverte_info_publique",
+                                               "licence_etablie": "0", "motif": "m"})}
+    assert len(ids) == s.meta()["pages_sources"] > 0
+    assert {v["source_id"] for v in valeurs} <= ids
+    for l in g.lien.values():
+        if l["regle_id"] == su.REGLE and l["nature"] in ("poursuite_site", "accessible_avec"):
+            assert l["source_id"] in ids
+
+
+def test_metiers_26_relies_37_selon_universite(honnete):
+    s, g, _, _, _ = honnete
+    assert s.comptes["metiers_selon_universite"] == 37
+    selon = [n for n in g.noeud.values() if n["noeud_id"].startswith("met:site:dauphine:")]
+    assert len(selon) == 37 and all("selon" in json.loads(n["attributs_json"]) for n in selon)
+    relies = [l for l in g.lien.values() if l["regle_id"] == su.REGLE and l["nature"] == "accessible_avec"
+              and l["statut"] == "valide"]
+    assert relies and all(l["relu_par"] and l["relu_le"] for l in relies)
+
+
+# ── contrôles bloquants sur une base miniature au vrai schéma, chacun sous son levier (règle 9)
+
+def _base(s, g, formations, lieux, valeurs) -> sqlite3.Connection:
+    con = sqlite3.connect(":memory:")
+    graphe_debouches.base_vide(con)
+    sources = s.sources({"niveau": "etablissement", "licence_statut": "ouverte_info_publique", "licence_etablie": "0",
+                         "motif": "m"})
+    con.executemany("INSERT INTO source VALUES (:source_id, :libelle, :url, :licence, :collecte, :sha256, :lignes, "
+                    ":niveau, :licence_statut, :licence_etablie, :licence_motif)", sources)
+    for f in formations:
+        if f.get("espace") == "univ":
+            con.execute("INSERT INTO formation (id, espace, identifiant_source, intitule, type, apprentissage, domaine, "
+                        "derniere_session) VALUES (?, 'univ', ?, ?, ?, 0, ?, '-')",
+                        (f["id"], f["identifiant_source"], f["intitule"], f["type"], f["domaine"]))
+    con.executemany("INSERT INTO valeur VALUES (:id, :champ, :session, :valeur_num, :valeur_texte, :unite, :statut, "
+                    ":raison, :source_id, :millesime, :identifiant_source, :rattachement, :portee)", valeurs)
+    con.executemany("INSERT INTO noeud VALUES (:noeud_id, :type_noeud, :libelle, :type_formation, :formation_id, "
+                    ":cree_par_regle, :attributs_json)", g.noeud.values())
+    con.executemany("INSERT INTO lien VALUES (:de, :vers, :nature, :statut, :regle_id, :regle_version, :relu_par, "
+                    ":relu_le, :preuve, :motif, :ordre, :raison_affichee, :role, :source_id)", g.lien.values())
+    return con
+
+
+def test_controles_verts_sur_la_construction_honnete(honnete):
+    assert su.controler(_base(*honnete)) == {}
+
+
+@pytest.mark.parametrize("levier, controle", [
+    ("source_nationale", "T-UNIV-URL"),
+    ("ecrase_national", "T-UNIV-NATIONAL"),
+    ("fiche_sans_cle", "T-UNIV-CLE"),
+    ("univ_dans_etapes", "T-UNIV-ETAPES"),
+])
+def test_chaque_controle_rougit_sous_son_levier(monkeypatch, levier, controle):
+    s, g, formations, lieux, valeurs = _construire(monkeypatch, levier)
+    fautes = su.controler(_base(s, g, formations, lieux, valeurs))
+    assert controle in fautes, fautes
+
+
+def test_valeur_sans_source_refusee_par_le_schema(honnete):
+    """Garantie STRUCTURELLE (règle 9) : le schéma refuse une valeur disponible sans source ; vérifiée ici par
+    l'insertion directe, puisqu'aucun levier ne peut la casser sans réécrire le schéma."""
+    con = _base(*honnete)
+    with pytest.raises(sqlite3.IntegrityError):
+        con.execute("INSERT INTO valeur VALUES ('mm:2500012P38ZU', 'site_langue', 'x', NULL, 'Français', NULL, "
+                    "'disponible', NULL, NULL, NULL, NULL, NULL, 'universite')")
+
+
+def test_levier_inconnu_refuse(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_DAUPHINE", "nimporte")
+    with pytest.raises(ValueError):
+        su.sabotage()
