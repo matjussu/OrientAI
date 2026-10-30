@@ -1,0 +1,169 @@
+# Contrat du lot Dauphine (v0.1, 30/10, avant code)
+
+Ordre 2026-10-30-0840. Décisions : Matteo 13835 (U2 = C, U5 = C, U8 = A, plafond 16,50 USD, témoin corrigé), Jarvis
+30/10 (U3 = A, U4 hors lot). Phase 0 : `../PHASE0-lot-dauphine.md`. Branche `feat/dauphine-lot`.
+Ce contrat dit ce que le lot écrit dans la base, ce que les outils en rendent, ce qu'il refuse, et comment chaque garde
+se prouve. **Trois points demandent un accord avant le code (section 8)** : deux contraintes de schéma élargies, la
+version 2 du front, et un prompt v9.
+
+## 1. Périmètre
+
+| Entre dans le lot | Reste dehors |
+|---|---|
+| 21 fiches présentes : valeurs du site (UE, prérequis, capacité, ECTS, langue, régime, stage, alternance) | Frais (U4) |
+| 117 fiches neuves rattachées à une clé nationale (U2 = C), liste extraite par script de `rattachement.json` | 25 formations sans aucune clé nationale : citées par leur nom et leur URL dans les suites, sans fiche |
+| Poursuites du site, fiche vers fiche (L1, L2, L3, M1, M2) | 375 métiers en texte libre des onglets carrières |
+| 63 fiches métier du site : 20 reliées après relecture, 43 nœuds « selon l'université » (U5 = C) | Correctif général « après une L1 » pour les licences nationales (B325, mesuré à l'éclaireur seulement) |
+| Une ligne `source` par page lue (U3 = A) | Recollecte : le cache du 22/10 suffit (44 Mo, 983 pages, `~/.cache/orientia-universites/dauphine/`) |
+
+Les données sont celles du 22/10 : chaque valeur garde sa date de consultation (`consulte_le` de l'inventaire). Aucune
+requête vers le site pendant le lot. S'il en fallait une, elle serait annoncée avec son budget de requêtes.
+
+## 2. Ce qui change dans le schéma (`src/base_c/__init__.py`)
+
+U3 = A tient : la provenance ne change rien au schéma. **U2 = C, si** : une fiche neuve doit vivre dans la table
+`formation`, puisque `lire_fiche`, `trouver_formation`, le panneau et `GET /v2/fiches` lisent cette table, et deux
+contraintes la ferment aujourd'hui :
+
+| Contrainte | Aujourd'hui | Après le lot |
+|---|---|---|
+| `formation.espace` (CHECK) et `ESPACES` | `psup`, `psup_app`, `mm` | + `univ` |
+| `lien.nature` (CHECK) | 11 natures | + `poursuite_site` |
+
+Pourquoi une nature neuve plutôt que `poursuite_possible` : les 49 liens `poursuite_possible` vont d'un diplôme
+national vers une étape (CAPES, CRPE, doctorat), et la vue `etape_lue` (`src/collect/graphe_metiers.py:730`, lue
+par `src/v2/metiers.py:1123`) prend TOUS les liens de cette nature, sans filtre sur le type de la cible (lu le 30/10). Y mêler des liens fiche vers
+fiche ferait entrer les formations de Dauphine dans la logique des étapes sans que personne ne le voie. La base se
+reconstruit à chaque version : il n'y a pas de migration, seulement la chaîne `SCHEMA`.
+
+## 3. Ce que le lot écrit
+
+### 3.1 Sources (U3 = A, U8 = A)
+
+Une ligne par page dont une valeur est tirée :
+- `source_id = site:dauphine:<10 premiers caractères hex du sha256 de l'URL>` ;
+- `url` : l'URL normalisée de la page, `collecte` : la date UTC de `consulte_le`, `sha256` : celui de la page en cache ;
+- `niveau = 'etablissement'`, `licence_statut = 'ouverte_info_publique'`, `licence_etablie = 0` ;
+- `licence_motif` : « SUPPOSÉ : information publique d'une administration (CRPA), même statut que les sources
+  établissement (D3 du 02/10), à confirmer » ;
+- `libelle` : « Université Paris Dauphine - PSL, page <intitulé de la fiche> (<onglet>) ».
+
+Le nombre de lignes se mesure à la construction et s'écrit au manifeste (de l'ordre de 1 000 pour les fiches gardées).
+
+### 3.2 Fiches neuves (U2 = C)
+
+- `id = univ:d<10 caractères hex>`, dérivé de l'URL de la fiche. La forme `^(psup|psup_app|mm):[A-Za-z0-9]{1,24}$`
+  de `src/api/fiches.py` (FORMAT_ID) s'élargit à `univ`.
+- `espace = 'univ'` ; `identifiant_source` = le chemin de l'URL ; `intitule` = l'intitulé du site, à la lettre ;
+  `etablissement` = « Université Paris Dauphine - PSL » ; `uai = 0750736T`, ou l'UAI du campus pour Madrid et Londres ;
+  `lien_officiel` = l'URL de la fiche ; `derniere_session = '-'` (`SANS_SESSION`).
+- `type` : `licence` (L2, L3), `master` (M1 et M2 de diplôme national), `autre` (diplômes d'établissement valant grade
+  de master, magistères). `type_libelle` reprend le type de diplôme lu sur la fiche (« Diplôme de grand établissement
+  conférant le grade de Licence »).
+- `domaine` : celui de la clé de rattachement (M1 de la mention, ou diplôme national par le RNCP ou InserSup), par les
+  règles de rangement existantes. **Une fiche dont le domaine ne se calcule pas est refusée, pas devinée** ; son compte
+  s'écrit au manifeste.
+- `lieu` : la commune du campus lue sur la fiche (Paris, Madrid, Londres), sinon celle de l'UAI.
+- Lien `releve_de` vers la clé nationale : `dn:master:<mention>` (RNCP de l'onglet carrières, 38 fiches le 22/10), ou
+  la fiche `mm:` du M1 de la mention. Ce lien garde la clé, et c'est lui qui fait naître la fiche (U2 = C) : **une fiche
+  sans ce lien n'est pas écrite.**
+- La liste des 117 fiches s'extrait de `rattachement.json` par script (règle 13 (iii)). Le compte construit doit valoir
+  117, et un écart se lit dans le rapport, pas dans un seuil relâché.
+
+### 3.3 Valeurs du site
+
+Pour les 21 présentes et les fiches neuves, avec `portee = 'universite'` et `source_id` = la page de l'onglet d'où vient
+la valeur :
+
+| Champ (neuf) | Type | Origine dans l'inventaire |
+|---|---|---|
+| `site_programme_ue` | texte (intitulés séparés, nombre d'UE) | `programme_ue` |
+| `site_prerequis` | texte | `admission_prerequis` |
+| `site_capacite` | nombre | `capacite` |
+| `site_ects` | nombre | `ects` |
+| `site_langue`, `site_regime`, `site_stage` | texte | blocs de caractéristiques |
+| `site_alternance` | texte | `alternance` |
+| `site_candidature` | texte (plateforme et dates) | `plateforme_candidature`, `calendrier_dates` |
+
+Préfixe `site_` : une valeur du site **ne remplace jamais** une valeur nationale du même sens. MIAGE M1 garde ses
+72 places MonMaster et reçoit à côté `site_capacite = 80`, chacune avec sa source (U7). Chaque champ neuf a sa ligne dans
+`champ`, avec `ne_dit_pas` : « chiffre de l'université, pas un chiffre national ».
+
+### 3.4 Poursuites (`poursuite_site`)
+
+- De : une fiche `psup:` présente (L1) ou une fiche `univ:`. Vers : une fiche `univ:`, une fiche `mm:` présente, ou,
+  pour les 25 sans clé, un nœud `diplome_etablissement` qui porte seulement le nom et l'URL.
+- Tirées de l'onglet poursuite d'études (`poursuite_liens_internes`) ; `statut = 'valide'`, `regle_id =
+  'site_dauphine_poursuite_2026'`, `preuve` = l'URL de la page, `source_id` = cette page.
+- `ordre` : l'année de la cible (L2 = 2, L3 = 3, M1 = 4, M2 = 5), pour que `suites` rende la chaîne dans l'ordre.
+
+### 3.5 Métiers (U5 = C)
+
+- **20 fiches métier** (13 exactes, 7 à relire) : liste relue par moi, consignée dans
+  `docs/universites/dauphine/lot/metiers_relus.csv` (fiche du site, métier de la base, verdict, motif). Un « rejeté »
+  passe dans les 43.
+- **43 nœuds** `metier`, `noeud_id = met:site:dauphine:<slug>`, `libelle` = le nom de la fiche du site, et
+  `attributs_json` porte `{"selon": "Université Paris Dauphine - PSL", "url": ...}`. Pas de ROME, aucun chiffre.
+- Liens `accessible_avec` de la fiche (M2 surtout) vers le métier, `source_id` = la page carrières. Contrairement aux
+  liens Onisep, ils partent d'une fiche et non d'un diplôme national : `metiers` doit le dire, « selon l'université ».
+
+## 4. Ce que rendent les outils (`src/v2/outils.py`, zone de Claudette 2 : annonce avant la première édition)
+
+| Outil | Changement | Témoin |
+|---|---|---|
+| `suites` | Une fiche qui porte des `poursuite_site` rend sa chaîne par année : « Selon l'Université Paris Dauphine - PSL : après la L1 Mathématiques-Informatique, 2e année : ... ; 3e année : ... ; puis ... », avec un identifiant par fiche et l'URL de la page. B326 : sans suite, la raison donnée est la vraie (« formation valant grade de licence, sans diplôme national »). Les suites officielles d'une licence nationale ne changent pas. | B324 rejoué : psup:25821 rend les 2 L2 et les 3 L3 sous leurs intitulés exacts ; psup:10001 garde 59 |
+| `lire_fiche` | Les champs `site_*`, sous un titre « Selon l'université », avec leur source. | Fiche MIAGE M1 : 72 (MonMaster) et 80 (site) côte à côte |
+| `trouver_formation`, `chercher_formations`, `chercher_masters` | Index de l'espace `univ`. Les types et le domaine passent par les mêmes filtres. | Test d'accès R0 (section 6) |
+| `metiers` | Fiche `univ:` ou présente : métiers « selon l'université » et métiers reliés. | M2 IASD : métiers cités, marqués « selon l'université » |
+| Vérificateur, désignation | Un `[[univ:...]]` est un identifiant reconnu. | Tests hors ligne |
+
+## 5. Prompt (v9) et front
+
+- **Prompt v9** : une règle de formulation, « une donnée marquée selon l'université se dit comme telle, jamais comme un
+  chiffre national ni comme une donnée de Parcoursup ou de MonMaster ». Le sha est figé et le fichier lu au démarrage :
+  il faut donc un nouveau fichier, `CHEMINS`, le `Dockerfile` (COPY), le `.dockerignore` et les empreintes attendues
+  (CLAUDE.md du dépôt, section 4). B325 n'y entre pas : il se mesure d'abord.
+- **Front** (`~/projets/OrientAI_Platform`, autre dépôt) : `plateforme` est une énumération fermée
+  (`z.enum(["parcoursup", "monmaster"])`, dans `src/lib/api/fiches-schemas.ts:22` et `src/lib/api/forme-schemas.ts:60`).
+  Une fiche `univ:` posée dans une trame `formations`, ou rendue par `GET /v2/fiches`, ne passerait pas la validation.
+  Voir la section 8, point 2.
+
+## 6. Tests et preuves
+
+- **R0 test d'accès, gratuit, avant le code des outils** (règle de couverture du 08/10). Tableau croisé de 4 types neufs
+  (L2, L3, M2 national, grade master d'établissement), 4 outils d'accès et 4 formulations d'élève (intitulé complet, sigle
+  ou nom court comme IDD, MIDO ou MIAGE, « c'est quoi X », « X ça mène où »). Une case rouge bloque le code.
+- **Gardes et leviers de falsification** (règle 9), chacun avec un test qui doit rougir sous son levier
+  `ORIENTIA_SABOTAGE_DAUPHINE` :
+  - `sans_url` : une valeur `site_*` écrite sans source de page ;
+  - `ecrase_national` : une valeur `site_capacite` qui remplace la capacité MonMaster ;
+  - `fiche_sans_cle` : une fiche `univ:` écrite sans `releve_de` ;
+  - `ordre_perdu` : `suites` rend la chaîne sans l'ordre des années ;
+  - `selon_absent` : un métier du site rendu sans la mention « selon l'université ».
+- **Diff de base** : `docs/v2/mesures/diff_bases.py`, table par table, contre la v2s (a54f69f9a042). Seuls les ajouts
+  voulus apparaissent. Construction avec `--corpus` lu dans `entrees.corpus` du manifeste de la v2s.
+- **Construction et suites lourdes : au tour de Jarvis**, avec un `basetemp` dans le scratchpad, et un commit avant
+  chaque geste lourd.
+
+## 7. Recette (plafond 16,50 USD, Matteo 13835)
+
+Voir `../PHASE0-lot-dauphine.md`, section 4 : R0 (0), R1 éclaireur Dauphine (plafond 3,00, avec la question L1 MIDO et
+la même question sur une L1 nationale pour B325), R2 non-régression côté v2t contre la référence v2s du 29/10
+(plafond 8,00), R3 rejeu ciblé alterné conditionnel (plafond 5,50). Une règle de banc est écrite avant le banc, et aucun
+appel payant n'est fait sans le go relayé par Jarvis.
+
+## 8. Accords demandés avant le code
+
+1. **Schéma** : élargir `formation.espace` à `univ`, et `lien.nature` à `poursuite_site` (section 2). C'est une
+   modification structurelle, qui s'escalade selon le contrat de confiance. C'est la conséquence directe de U2 = C : sans
+   elle, les 117 fiches n'existent pas pour les outils.
+2. **Front**, deux options :
+   - **F1** : PR dans OrientAI_Platform, avec une `plateforme` « universite », le panneau qui affiche « selon
+     l'Université Paris Dauphine - PSL » et le lien vers le site. Le déploiement Vercel se fait sur go.
+   - **F2** : le back ne pose aucune fiche `univ:` dans une trame ni dans `GET /v2/fiches`. Claire les cite par leur nom
+     avec un lien vers le site, sans panneau, et le front ne change pas.
+
+   **Recommandation : F2 dans ce lot, F1 en lot suivant.** Le front ne bloque pas la recette, et le panneau des fiches
+   universitaires se conçoit une fois pour toutes les universités. Le coût : pas de panneau pour les fiches neuves de
+   Dauphine en attendant.
+3. **Prompt v9** : un fichier neuf, avec l'image et les empreintes à jour (section 5). Il est mesuré par R1 et R2.
