@@ -1,0 +1,28 @@
+{
+ "A_v2t": {
+  "tours": 15,
+  "reecritures_chiffres": 6,
+  "temps_reecriture_mediane": 19.91,
+  "tours_releves_restants": 0,
+  "phrases_retirees": 3,
+  "think_servi": 0,
+  "erreurs_effort": 0
+ },
+ "B_v2u": {
+  "tours": 15,
+  "reecritures_chiffres": 6,
+  "temps_reecriture_mediane": 6.6,
+  "tours_releves_restants": 0,
+  "phrases_retirees": 5,
+  "think_servi": 0,
+  "erreurs_effort": 0
+ },
+ "verdicts": {
+  "C1": true,
+  "C2": true,
+  "C3": true,
+  "C4": true
+ },
+ "passe": null,
+ "note": "C5 (lecture de 3 réponses par Jarvis) complète le verdict : passe=None tant qu'elle manque."
+}
