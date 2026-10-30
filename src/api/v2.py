@@ -71,10 +71,13 @@ RACINE = Path(__file__).resolve().parents[2]
 # v2s (train P2 de la couverture totale, ordre 2026-10-28-0840) : la v2r qui sert la base L4 (formations spécifiques,
 # docs/couverture/l4/) : types du lot L4 filtrables (B221). Prompt v8 inchangé. Ce code sert la v2s, et elle seule : la
 # v2r refuse de démarrer (`src_v2_sha` et base changés) ; son retour arrière est le revert du merge, plus la variable de base.
-VERSIONS = ("v2f", "v2g", "v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s")
-VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2s"
+# v2u (chantier vitesse, ordre 2026-10-30-0840, nom fixé par Jarvis) : la v2s avec B305 (garde de temps avant la
+# réécriture) et L2 (réécriture due aux seuls chiffres sans réflexion ni outils, docs/vitesse/lot3/CONCEPTION-L2.md).
+# Prompt v8 et base P2 inchangés. Ce code sert la v2u, et elle seule : la v2s refuse de démarrer (`src_v2_sha` changé).
+VERSIONS = ("v2f", "v2g", "v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2u")
+VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2u"
 # Prompt de la v2i : v6 (le v5 corrigé sur trois lignes, Matteo 11746, ordre 2026-10-07-1423). v2j : v7 (Matteo 12313).
-PROMPTS = {"v2i": "v6", "v2j": "v7", "v2k": "v7", "v2l": "v7.1", "v2n": "v8", "v2o": "v7.1", "v2p": "v8", "v2r": "v8", "v2s": "v8"}
+PROMPTS = {"v2i": "v6", "v2j": "v7", "v2k": "v7", "v2l": "v7.1", "v2n": "v8", "v2o": "v7.1", "v2p": "v8", "v2r": "v8", "v2s": "v8", "v2u": "v8"}
 
 
 def prompt_version() -> str:
@@ -219,7 +222,9 @@ ATTENDU_V2R = {**ATTENDU_V2P, "src_v2_sha": "bcfb243c8b67", "corpus_sha": "7854a
 # lancé depuis `git archive` de 52884e20 (src_v2_sha identique sur l'arbre ; B278 compris).
 ATTENDU_V2S = {**ATTENDU_V2R, "src_v2_sha": "6bc4f7b1fc4a", "corpus_sha": "a553acf4db99",
                "base_sha256": "a54f69f9a04255ada1d52e7eb24db21e6a60709e9b1fb64be5469192beea2d9d"}
-ATTENDU = ATTENDU_V2S   # la version servie par ce code
+# Empreintes de la v2u : celles de la v2s, code relevé le 30/10 sur `git archive` de 569705c0 (identique sur l'arbre).
+ATTENDU_V2U = {**ATTENDU_V2S, "src_v2_sha": "ad8a521581d5"}
+ATTENDU = ATTENDU_V2U   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
 # refuse de démarrer ici (B1). Gardées pour la trace et pour que le refus nomme ce qu'il attendait.
@@ -228,44 +233,49 @@ ATTENDU_V2H = {**ATTENDU_V2I, "src_v2_sha": "1bcaad534375", "prompt_fichier_sha"
 
 def avec_fil() -> bool:
     """Filtre domaines, suites, C4 : v2g à v2j. Lu à l'appel (une version changée en test doit être vue)."""
-    return VERSION in ("v2g", "v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s")
+    return VERSION in ("v2g", "v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2u")
 
 
 def avec_metiers() -> bool:
     """Outil metiers : v2h à v2j."""
-    return VERSION in ("v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s")
+    return VERSION in ("v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2u")
 
 
 def avec_sources_par_lien() -> bool:
     """Contrat Métiers v0.6 : enregistrements cités [[id]], rendus par le code, contrôles de fait : v2i et v2j."""
-    return VERSION in ("v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s")
+    return VERSION in ("v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2u")
 
 
 def avec_lot_v2() -> bool:
     """Lot v2 : routeur à trois niveaux et aide ajoutée par le code (12275, 12305), lecture d'office (M5) : v2j."""
-    return VERSION in ("v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s")
+    return VERSION in ("v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2u")
 
 
 def avec_perimetre() -> bool:
     """v2n, v2p, v2r et v2s (lot 1 éco-gestion, B119) : phrase de périmètre calculée depuis la base, prompt v8."""
-    return VERSION in ("v2n", "v2p", "v2r", "v2s")
+    return VERSION in ("v2n", "v2p", "v2r", "v2s", "v2u")
 
 
 def avec_l4() -> bool:
-    """v2s (train P2, B221) : types du lot L4 filtrables."""
-    return VERSION == "v2s"
+    """v2s (train P2, B221) et v2u : types du lot L4 filtrables."""
+    return VERSION in ("v2s", "v2u")
 
 
 def avec_vitesse() -> bool:
     """v2o, v2p et v2r (lot vitesse) : liste d'outils compactée (L2) ; le plafond avec repli (L3) seulement si
     `PLAFOND_ACTIF` (éteint depuis le banc du 26/10)."""
-    return VERSION in ("v2o", "v2p", "v2r", "v2s")
+    return VERSION in ("v2o", "v2p", "v2r", "v2s", "v2u")
+
+
+def avec_reecriture_rapide() -> bool:
+    """v2u (lot L2 du chantier vitesse) : la réécriture due aux seuls chiffres part sans réflexion ni outils."""
+    return VERSION == "v2u"
 
 
 def horloge_date():
     """v2l, C1 : l'horloge de la note de date (None avant la v2l : pas de note). La date du jour à Paris ; figée par
     ORIENTIA_DATE_FIGEE (AAAA-MM-JJ) pour un banc, qui l'écrit dans sa REGLE. Jamais posée en prod."""
-    if VERSION not in ("v2l", "v2n", "v2o", "v2p", "v2r", "v2s"):
+    if VERSION not in ("v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2u"):
         return None
     from datetime import date
 
@@ -281,7 +291,7 @@ def attendu() -> dict:
     """Les empreintes exigées de la version servie."""
     if VERSION not in VERSIONS:
         raise V2Indisponible(f"ORIENTIA_V2_VERSION={VERSION!r} inconnue ; connues : {', '.join(VERSIONS)}")
-    return {"v2s": ATTENDU_V2S, "v2r": ATTENDU_V2R, "v2p": ATTENDU_V2P, "v2o": ATTENDU_V2O, "v2n": ATTENDU_V2N, "v2l": ATTENDU_V2L, "v2k": ATTENDU_V2K, "v2j": ATTENDU_V2J, "v2i": ATTENDU_V2I, "v2h": ATTENDU_V2H, "v2g": ATTENDU_V2G, "v2f": ATTENDU_V2F}[VERSION]
+    return {"v2u": ATTENDU_V2U, "v2s": ATTENDU_V2S, "v2r": ATTENDU_V2R, "v2p": ATTENDU_V2P, "v2o": ATTENDU_V2O, "v2n": ATTENDU_V2N, "v2l": ATTENDU_V2L, "v2k": ATTENDU_V2K, "v2j": ATTENDU_V2J, "v2i": ATTENDU_V2I, "v2h": ATTENDU_V2H, "v2g": ATTENDU_V2G, "v2f": ATTENDU_V2F}[VERSION]
 
 
 ID_CONVERSATION = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
@@ -398,7 +408,8 @@ def fabrique_mistral(outils, choix_cerveau: dict | None = None) -> Callable[[], 
                                 sources_par_lien=avec_sources_par_lien(), routeur_v2j=avec_lot_v2(),
                                 lecture_office=avec_lot_v2(), date_du_jour=horloge_date(),
                                 modele=cerveau.MODELE_SCALEWAY if scaleway else MODELE, compact=avec_vitesse(),
-                                plafond_sortie=PLAFOND_SORTIE if avec_vitesse() and PLAFOND_ACTIF else None)
+                                plafond_sortie=PLAFOND_SORTIE if avec_vitesse() and PLAFOND_ACTIF else None,
+                                reecriture_chiffres_effort="none" if avec_reecriture_rapide() else None)
     return fabriquer
 
 

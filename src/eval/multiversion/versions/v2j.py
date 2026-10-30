@@ -32,8 +32,17 @@ class V2J(V2I):
         self._local = threading.local()
 
     def ask(self, question: str, history: list[dict], conversation: str | None = None) -> dict:
+        import os
+
         from src.v2.pipeline import EtatConversation
         client, pipeline = self._fil()
+        # Banc à échéance longue (chantier vitesse, règle adoptée par Jarvis le 30/10, docs/vitesse/lot3/CONCEPTION-L2.md) :
+        # aucun tour coupé ; l'échéance du produit (120 s) est appliquée ensuite en temps normalisé
+        # (`src/eval/multiversion/temps_normalise.py`). Ici, hors de `src/v2` : l'empreinte du code joué ne change pas.
+        # Jamais posée en prod (le service ne passe pas par cette classe).
+        longue = os.environ.get("ORIENTIA_BANC_ECHEANCE_S")
+        if longue:
+            pipeline.echeance_s = float(longue)
         releve = client.nouveau_releve()
         etat = (self.service.memoire.etat(conversation) if conversation
                 else EtatConversation(historique=list(history)))

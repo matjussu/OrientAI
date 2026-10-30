@@ -12,6 +12,7 @@ import httpx
 import pytest
 
 from src.api import cerveau
+from src.eval.multiversion.comptage import Releve
 from src.v2.pipeline import MODELE, REECRITURE_MIN_S, EtatConversation, Pipeline
 from tests.api.test_cerveau import DEMANDE, SdkFaux, client, http, reponse
 from tests.test_v2_lotC import DEPASSEMENT, _msg, _pipeline
@@ -170,3 +171,29 @@ def test_b296_temoin_le_sdk_jette_low():
     """Le témoin de l'instrument : la même capture voit disparaître « low » (B296, mesuré le 29/10). S'il passait un
     jour, le SDK aurait changé, et B296 serait à relire."""
     assert "reasoning_effort" not in _corps_envoye("low")
+
+
+# ─────────────────────────── Banc à échéance longue (versions/v2j.py) ───────────────────────────
+
+def _v2u_sans_service(pipeline):
+    from src.eval.multiversion.versions.v2u import V2U
+    v = V2U.__new__(V2U)                      # sans `demarrer()` : ni base, ni réseau
+    v.modele = MODELE
+    client = SdkFaux()
+    client.nouveau_releve = Releve
+    v._fil = lambda: (client, pipeline)
+    return v
+
+
+def test_banc_echeance_longue_posee_par_la_variable(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_BANC_ECHEANCE_S", "600")
+    p, _, _, _ = _pipeline([_msg("Bonjour.")])
+    _v2u_sans_service(p).ask("question", [])
+    assert p.echeance_s == 600.0
+
+
+def test_banc_sans_la_variable_echeance_du_produit(monkeypatch):
+    monkeypatch.delenv("ORIENTIA_BANC_ECHEANCE_S", raising=False)
+    p, _, _, _ = _pipeline([_msg("Bonjour.")])
+    _v2u_sans_service(p).ask("question", [])
+    assert p.echeance_s == 120.0
