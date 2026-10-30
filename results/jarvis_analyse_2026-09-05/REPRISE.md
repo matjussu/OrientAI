@@ -16,6 +16,32 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 30/10/2026, ~10h Paris : chantier vitesse (Claudette 2), phase 0 faite, L1 et L2 codés, v2u déclarée, éclaireur L2 prêt
+
+Ordre 2026-10-30-0840 (Jarvis), 0 USD dépensé. Prod inchangée (v2s).
+- **Phase 0 et réponses à Matteo 13838** : `docs/vitesse/lot3/PHASE0-et-PLAN.md`, `AUDIT-outils.md` et `mesures/` sur
+  `feat/verificateur-chiffres` (3b228fc6 à 045dd42b). 165 tours servis par Scaleway : temps = jetons écrits (89 % de
+  raisonnement) ; coût = entrée (62 %), outils 42 % du coût ; débit de Scaleway de 119 à 228 jetons/s selon le jour.
+  Trois corrections de ma 1re version écrites dans le rapport : B305 sert la même réponse plus tôt (pas 14 échéances
+  sauvées) ; vides restreints aux outils de formations ; lecture d'office des premiers résultats écartée (coût).
+- **Plan, décidé par Jarvis** : L1 (temps normalisé + B305) ; L2 (réécriture des seuls chiffres sans réflexion) ; L3
+  (outils et savoir d'office, après la fusion de v2t) ; option B : éclaireur L2 maintenant, puis UN banc commun de la
+  v2u (B305 + L2 + L3) après L3. Noms : Dauphine = v2t (Claudette 1), vitesse = v2u, fusionnée après v2t.
+- **Branche `feat/vitesse-lot3`** (worktree `~/projets/OrientIA-wt-vitesse3`, depuis `main` 989e3634), poussée, sans PR :
+  a3f467a9 B305 à 30 s ; f8071a70 temps normalisé (`src/eval/multiversion/temps_normalise.py`, tours coupés
+  « indéterminés ») ; 1d5a7227 conception L2 ; 569705c0 code L2 et B153 ; 5c0a2f38 **v2u déclarée** (`src_v2_sha`
+  ad8a521581d5, prompt v8, base P2 ; échéance longue de banc `ORIENTIA_BANC_ECHEANCE_S` hors de `src/v2`) ; c752ae28
+  règle et outils de l'éclaireur L2 ; 3629848f conception L3 et BACKLOG B306 à B312. Suite hors ligne : 4 392 réussis.
+- **En attente** : go de Matteo pour l'éclaireur L2 (`results/multiversion/2026-10-30_eclaireur_l2/REGLE.md`, 15 tours par
+  bras, ~6 USD, plafond 8) et le tour de Jarvis ; budget du banc commun présenté par Jarvis. Au go : recopier le go dans
+  la règle, `preparer_racine_a.sh`, témoins de démarrage, `jouer.sh`.
+- **Après la fusion de v2t** : rebase de `feat/vitesse-lot3` (conflit attendu dans `src/api/v2.py`, à résoudre par moi),
+  nouvelles empreintes de la v2u, puis L3 (`CONCEPTION-L3.md`).
+- **Hors chantier, livrés** : PR #301 (`tmp_path_retention_policy`) fusionnée par Jarvis (989e3634) ; PR #302 (alerte sur
+  les refus de paiement de Mistral) prête, prod sur go de Matteo.
+- **Pièges du jour** : un instrument qui compte les tours coupés comme tenus (17 sur 26) ; un gain annoncé avant d'avoir
+  lu ce que sert le secours ; des « vides » qui n'en étaient pas (outils qui ne rendent jamais d'identifiant).
+
 ## 29/10/2026, ~17h45 Paris : v2s (P2) EN PROD depuis 17h39, témoins VERTS
 
 **Suite : relire la mémoire du service une heure après (800 Mo à 16:41Z, ~600 extrapolés, cause non établie) ; la
