@@ -103,3 +103,7 @@ raisonnement relevés sur les appels à outils, garde conforme sur les 21 conver
   réserve de 0,50 USD par conversation peut refuser les dernières : arrêt au plafond, pas de dépassement.
 - Seulement après une sonde gratuite du débit de Scaleway (journaux, aucun appel) qui montre un débit normal ; sinon on
   attend le lendemain. Lecture : premier passage gardé + rejeu, les mêmes jeux sur les deux bras.
+- Protocole du lendemain, accordé par Jarvis le 30/10 : sonde par les journaux de la prod s'il y a du trafic ; sinon la
+  1re conversation du rejeu sert de sonde (`garde_debit.py` sur ses deux bras, arrêt si la médiane est sous 140
+  jetons/s ; témoins : V-INF-13 de L2 passe, V-SAN-10 de L3 s'arrête). `preparer_rejeu.py` met une conversation à 1 tour
+  en tête (V-INF-08) pour que la sonde coûte au plus environ 0,3 USD. Lancement sur go de Jarvis.

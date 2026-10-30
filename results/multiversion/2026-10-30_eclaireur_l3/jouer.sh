@@ -34,6 +34,10 @@ for c in $CONVS; do
   if [ "$memoire" -lt 1500 ]; then echo "ARRÊT : mémoire disponible à ${memoire} Mo avant $c"; exit 3; fi
   case $((i % 2)) in 0) ordre="A B";; 1) ordre="B A";; esac
   for b in $ordre; do jouer $b $c; done
+  # Sonde du débit (rejeu, protocole accordé par Jarvis le 30/10) : après la 1re conversation, sur ses deux bras.
+  if [ $i -eq 0 ] && [ -n "${CONVS_REJEU:-}" ]; then
+    for v in v2t v2u; do python3 $WT/results/multiversion/2026-10-30_eclaireur_l2/garde_debit.py $D/${v}__vertical.jsonl $c || exit 8; done
+  fi
   i=$((i + 1))
 done
 echo "fini"

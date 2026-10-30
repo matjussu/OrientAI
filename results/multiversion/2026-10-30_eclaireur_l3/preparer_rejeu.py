@@ -22,6 +22,12 @@ touchees = {x["id"] for f in lignes for x in lignes[f] if (x.get("trace") or {})
 jouees = {f: {x["id"] for x in lignes[f]} for f in lignes}
 gardees = [c for c in ORDRE if c not in touchees and all(c in jouees[f] for f in lignes)]
 rejouees = [c for c in ORDRE if c not in gardees]
+# La 1re conversation sert de sonde du débit (garde_debit.py, arrêt sous 140/s) : une conversation à 1 tour en tête,
+# pour que la sonde coûte au plus environ 0,3 USD (protocole accordé par Jarvis le 30/10).
+TOURS = json.load(open(ICI / "tirage.json", encoding="utf-8"))["tours"]
+courte = next((c for c in rejouees if TOURS[c] == 1), None)
+if courte:
+    rejouees = [courte] + [c for c in rejouees if c != courte]
 for f in lignes:
     (ICI / f"{f}__vertical.jsonl").write_text(
         "".join(json.dumps(x, ensure_ascii=False) + "\n" for x in lignes[f] if x["id"] in gardees), encoding="utf-8")
