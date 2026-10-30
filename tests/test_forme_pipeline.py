@@ -175,7 +175,9 @@ def test_g7_aucun_nombre_lu_dans_un_marqueur_sur_toute_la_base():
         t = f"La formation [[{i}]] ouvre. Selon la page [[s1]], la formation [[{i}]] ouvre en septembre."
         lus += len(vf.chiffres(t)) + len(vf.nombres_hors_section(t, sec)) + len(vf.citations_invalides(t, sec))
     # 3 945 + 2 585 du lot 1 éco-gestion, mesuré le 22/10 sur 83e045a43393 et 3bf1c42f6f27 ; Base P2 (7bcdbbe0b031, 29/10, B246) : 33 547 fiches.
-    assert len(ids) == 33547 and lus == 0
+    # Lot Dauphine, v2t (0942519dcc0e, 30/10) : + 130 fiches univ: nées du site, désignables depuis F1 ; G7 doit tenir
+    # sur elles aussi (marqueur [[univ:...]]).
+    assert len(ids) == 33677 and lus == 0
     # Témoin positif dans le même test : sans lui, le zéro ne prouverait rien.
     temoin = "La formation [[psup:2495]] a 52 places. Selon la page [[s1]], il faut 3 ans."
     assert [(c.value, c.unit) for c in vf.chiffres(temoin)] == [(52.0, "places")]

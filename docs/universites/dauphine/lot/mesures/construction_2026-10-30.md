@@ -58,3 +58,21 @@ toujours 0, attendu tant que `outils.py` ne lit pas `poursuite_site` ; le contr�
 
 `tests/test_v2r_p1.py` et `tests/test_eco_gestion_lot1.py` : 58 réussis, 0 ignoré, 106 s, 3,7 Go,
 `-o tmp_path_retention_policy=failed`, basetemp dans le scratchpad.
+
+## F1 back, reconstruction du 30/10 (`ec328913`)
+
+Base `0942519dcc0e` (empreinte canonique), 255 s, 3,44 Go. Diff contre `9b35585eefc5` : identifiant +130
+(`domaine_cle_site`), rien d'autre. `tests/universites/test_v2t_outils.py` : 11 sur 11, 43 s, 266 Mo.
+
+Tests existants qui lisent la base, un à un, au tour : `test_forme_pipeline` 37, `test_rendu_propre` 38,
+`test_image_fichiers` 2, `test_couverture_correctifs_rebanc` 6, `test_v2r_p1` 38, `test_v2s_p2` 37 et `test_domaines` 30
+(seul, 144 s) sont verts. Trois tests ont été mis à jour, par des catégories décidées et tirées de la base, sans rien
+assouplir :
+- `test_forme_pipeline` (G7) : le compte figé passe de 33 547 à 33 677 fiches, et G7 tient sur les fiches `univ:` ;
+- `test_v2s_p2` (E12) : la requête suit le critère de la fonction B240 (établissement Paysage) ; les 2 fiches de Tunis
+  du site sont à l'étranger sans Paysage ;
+- `test_domaines` : les fiches `univ:` n'ont pas de bloc de domaine, par décision (conception B, B330).
+
+Reste rouge, et c'est attendu : `api/test_fiches_c5_base.py::test_gc5_4_src_v2_intact`. L'empreinte `src_v2_sha` change
+avec la v2t, et `docs/prod/empreintes_attendues.json` se relève au gel du back, sur un git archive, comme pour la v2s
+(`60ddaa7b`).
