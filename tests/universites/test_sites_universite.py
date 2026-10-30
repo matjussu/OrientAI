@@ -182,9 +182,11 @@ def _base(s, g, formations, lieux, valeurs) -> sqlite3.Connection:
                     ":niveau, :licence_statut, :licence_etablie, :licence_motif)", sources)
     for f in formations:
         if f.get("espace") == "univ":
-            con.execute("INSERT INTO formation (id, espace, identifiant_source, intitule, type, apprentissage, domaine, "
-                        "derniere_session) VALUES (?, 'univ', ?, ?, ?, 0, ?, '-')",
-                        (f["id"], f["identifiant_source"], f["intitule"], f["type"], f["domaine"]))
+            con.execute("INSERT INTO formation (id, espace, identifiant_source, intitule, etablissement, uai, statut, type, "
+                        "type_libelle, apprentissage, domaine, domaine_regle, lien_officiel, derniere_session) "
+                        "VALUES (?, 'univ', ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, '-')",
+                        (f["id"], f["identifiant_source"], f["intitule"], f["etablissement"], f["uai"], f["statut"],
+                         f["type"], f["type_libelle"], f["domaine"], f["domaine_regle"], f["lien_officiel"]))
     con.executemany("INSERT INTO valeur VALUES (:id, :champ, :session, :valeur_num, :valeur_texte, :unite, :statut, "
                     ":raison, :source_id, :millesime, :identifiant_source, :rattachement, :portee)", valeurs)
     con.executemany("INSERT INTO noeud VALUES (:noeud_id, :type_noeud, :libelle, :type_formation, :formation_id, "
@@ -192,6 +194,10 @@ def _base(s, g, formations, lieux, valeurs) -> sqlite3.Connection:
     con.executemany("INSERT INTO lien VALUES (:de, :vers, :nature, :statut, :regle_id, :regle_version, :relu_par, "
                     ":relu_le, :preuve, :motif, :ordre, :raison_affichee, :role, :source_id)", g.lien.values())
     con.executemany("INSERT INTO identifiant VALUES (:noeud_id, :systeme, :valeur, :source_id)", g.identifiant.values())
+    con.executemany("INSERT INTO lieu VALUES (:id, :rang, :libelle, :commune, :code_insee, :arrondissement, "
+                    ":code_departement, :departement, :region, :academie, :lat, :lon, :precision_geo, :source_id)", lieux)
+    champs = [r for r in lire_csv(RACINE / "data/reference/champs_etape_c.csv") if r["champ"].startswith("site_")]
+    con.executemany(f"INSERT INTO champ VALUES ({', '.join(':' + k for k in champs[0])})", champs)
     return con
 
 
@@ -248,3 +254,52 @@ def test_alias_mido_consigne_comme_jugement(honnete):
     alias = sorted((i["noeud_id"], i["valeur"]) for i in g.identifiant.values() if i["systeme"] == "alias_recherche_site")
     assert alias == [("psup:25821", "MIDO"), ("psup:25822", "MIDO"), ("univ:df136697919", "MIDO")]
     assert all(i["source_id"].startswith("site:") for i in g.identifiant.values() if i["systeme"] == "alias_recherche_site")
+
+
+
+# ── F1 (CONCEPTION-F1.md) : désignation, trame et panneau d'une fiche univ:, chacun sous son levier
+
+L2 = "univ:df136697919"
+
+
+@pytest.mark.parametrize("levier", [None, "marqueur_univ_brut"])
+def test_f1_marqueur_univ_designe_et_rendu_par_son_nom(monkeypatch, levier):
+    from src.v2 import designation
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    if levier:
+        monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", levier)
+    texte = f"Après la L1, la [[{L2}]] te spécialise."
+    rendu = designation.retirer(texte, {L2: "Mathématiques-Informatique - 2e année de Licence"})
+    brut = "[[univ:" in rendu
+    assert brut == bool(levier), rendu
+    assert (designation.designer(texte, {L2})["valides"] == [L2]) != bool(levier)
+
+
+@pytest.mark.parametrize("levier", [None, "univ_en_parcoursup"])
+def test_f1_trame_bloc_universite(monkeypatch, honnete, levier):
+    from src.api import forme
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_PROD", raising=False)
+    if levier:
+        monkeypatch.setenv("ORIENTIA_SABOTAGE_PROD", levier)
+    t = forme.formations({"designees": [L2]}, _base(*honnete))
+    (bloc,) = t["blocs"]
+    assert (bloc["plateforme"] == "universite") != bool(levier)
+    (f,) = bloc["formations"]
+    assert f["lien"].startswith("https://dauphine.psl.eu/") and f["annee"] == "L2" and f["domaine"] is None
+
+
+@pytest.mark.parametrize("levier", [None, "selon_absent_panneau"])
+def test_f1_panneau_selon_universite_avec_ses_sources(monkeypatch, honnete, levier):
+    from src.api import fiches
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_PROD", raising=False)
+    if levier:
+        monkeypatch.setenv("ORIENTIA_SABOTAGE_PROD", levier)
+    assert fiches.FORMAT_ID.match(L2)
+    r = fiches.lire(_base(*honnete), [L2])
+    (f,) = r["fiches"]
+    assert f["plateforme"] == "universite" and f["rubriques"] == {}
+    assert all(a["raison"] == fiches.RAISON_UNIV for a in f["absences"])
+    selon = f["selon_universite"]
+    assert {x["champ"] for x in selon} >= {"site_programme_ue", "site_prerequis"}
+    sources_ok = all(x["source"] and x["source"]["url"].startswith("https://dauphine.psl.eu/") for x in selon)
+    assert sources_ok != bool(levier)
