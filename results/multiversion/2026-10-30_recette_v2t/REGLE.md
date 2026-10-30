@@ -1,4 +1,4 @@
-# Plan de recette de la v2t (lot Dauphine et F1) : brouillon du 30/10/2026, À PRÉSENTER à Jarvis avant tout appel
+# Plan de recette de la v2t (lot Dauphine et F1) : VALIDÉ par Jarvis le 30/10/2026 (11h55), avant tout appel
 
 Ordre 2026-10-30-0840 et avenant F1 (Matteo 13851). Plafond total **16,50 USD**, dont 11,00 hors rejeu conditionnel
 (Matteo 13835). Front F1 validé (13874) et mis en ligne AVANT cette recette (#119, fusionné par Jarvis). Go de la suite :
@@ -17,8 +17,9 @@ reprend les points durs D et la clause de rejeu ; ce qui change est marqué **[v
   refus de démarrer si une empreinte diffère d'`ATTENDU_V2T` (`src_v2_sha` ac7688dd9627, prompt 8c50fd5d2442, corpus
   feb4fb4806ed, base 2c614d46a01f). Gate Mistral FERMÉ, aucun levier `ORIENTIA_SABOTAGE_*`.
 - **Cerveau servi par Mistral** (`zai-glm-5-3`), date figée au 13/10/2026, **comme la référence v2s du 29/10** : une
-  non-régression se mesure contre le même fournisseur. **À confirmer par Jarvis** : la prod sert Scaleway ; si Jarvis veut
-  la recette chez Scaleway, la référence n'est plus comparable et R2 change de nature.
+  non-régression se mesure contre le même fournisseur. **Décidé par Jarvis le 30/10** : Mistral pour R1 à R3, comme la
+  recette P2 (règle de Matteo : bancs contre la référence existante). Le passage chez Scaleway se fait au rejeu court de
+  la mise en prod, comme pour la v2s. La garde 402 des bancs reste (l'alerte 402 est en prod depuis #302).
 - **Référence** : la v2s de la recette du 29/10 (`results/multiversion/2026-10-29_recette_v2s/v2s__vertical.jsonl`,
   `v2s__lot_v2.jsonl`, `reponses_recette_eco_v2s.json`), copies à l'octet, aucun appel (règle de Matteo 13542).
 
