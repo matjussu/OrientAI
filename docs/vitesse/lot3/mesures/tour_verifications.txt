@@ -31,12 +31,12 @@ accord 102, aucun des deux 33, manqué 14, en plus 13, désaccord 3
 
 ## 4. M2 : sigles de suites
 
-« MIASHS » : ERREUR "erreur : mention de licence 'MIASHS' sans suite connue dans ma base ; mentions proches couvertes : ['Acoustique et vibrations', 'Administration et échanges internationaux', 'Administration publique', 'Administration écon"
+« MIASHS » : '« MIASHS » compris comme la mention de licence « Mathématiques et informatique appliquées aux sciences humaines et sociales ».\nSuites officielles de licence Mathématiques et informatique appliquées aux sciences humaines '
 « Mathématiques et informatique appliquées aux sciences humaines et sociales » : 'Suites officielles de licence Mathématiques et informatique appliquées aux sciences humaines et sociales.\nLibellé à reprendre pour chaque suite : « La licence [mention de licence] fait partie des licences que le ministèr'
 « TSI » : ERREUR "erreur : mention de licence 'TSI' sans suite connue dans ma base ; mentions proches couvertes : ['Arts']"
 « CPGE TSI » : "Suite d'études : classe préparatoire (CPGE), voie non précisée.\nUne classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux concours des écoles.\n1. La sui"
 
 ## 5. Démarrage de la v2u
 
-tel quel : refus V2Indisponible : ce n'est pas le cerveau mesuré : src_v2_sha = dbd842098701 au lieu de e227045228a9 ; base_sha256 = 2c614d46a01f au lieu de d6d3b5b482dc
-avec l'empreinte de l'arbre : refus V2Indisponible : ce n'est pas le cerveau mesuré : base_sha256 = 2c614d46a01f au lieu de d6d3b5b482dc
+tel quel : refus V2Indisponible : MISTRAL_API_KEY absente
+avec l'empreinte de l'arbre : refus V2Indisponible : MISTRAL_API_KEY absente
