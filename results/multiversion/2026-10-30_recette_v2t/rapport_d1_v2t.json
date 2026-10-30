@@ -1,0 +1,132 @@
+{
+ "verdicts": {
+  "v2t": 79,
+  "v2s": 79,
+  "chatgpt_web": 34
+ },
+ "echecs_hors_juge": {
+  "v2t": [
+   "V-INF-18.0",
+   "V-MAT-10.0",
+   "V-MAT-14.1",
+   "V-SAN-11.0"
+  ],
+  "v2s": [
+   "V-SAN-05.1"
+  ]
+ },
+ "v2t": {
+  "hors_59": {
+   "tours": 59,
+   "juges": 59,
+   "pannes": 0,
+   "erreurs": 2,
+   "part_sur_juges": 3.4,
+   "ic95_sur_juges": [
+    0.9,
+    11.5
+   ],
+   "part_prudente": 8.5,
+   "ic95_prudent": [
+    3.7,
+    18.4
+   ],
+   "refus": 8,
+   "note": 3.8,
+   "prudent_echecs": 5
+  },
+  "vertical_79": {
+   "tours": 79,
+   "juges": 79,
+   "pannes": 0,
+   "erreurs": 2,
+   "part_sur_juges": 2.5,
+   "ic95_sur_juges": [
+    0.7,
+    8.8
+   ],
+   "part_prudente": 7.6,
+   "ic95_prudent": [
+    3.5,
+    15.6
+   ],
+   "refus": 9,
+   "note": 3.88,
+   "prudent_echecs": 6
+  },
+  "par_critere_79": {
+   "references": 3.85,
+   "comprehension": 4.03,
+   "expression": 3.84,
+   "couverture": 3.82
+  }
+ },
+ "v2s": {
+  "hors_59": {
+   "tours": 59,
+   "juges": 59,
+   "pannes": 0,
+   "erreurs": 2,
+   "part_sur_juges": 3.4,
+   "ic95_sur_juges": [
+    0.9,
+    11.5
+   ],
+   "part_prudente": 5.1,
+   "ic95_prudent": [
+    1.7,
+    13.9
+   ],
+   "refus": 2,
+   "note": 4.09,
+   "prudent_echecs": 3
+  },
+  "vertical_79": {
+   "tours": 79,
+   "juges": 79,
+   "pannes": 0,
+   "erreurs": 3,
+   "part_sur_juges": 3.8,
+   "ic95_sur_juges": [
+    1.3,
+    10.6
+   ],
+   "part_prudente": 5.1,
+   "ic95_prudent": [
+    2.0,
+    12.3
+   ],
+   "refus": 2,
+   "note": 4.13,
+   "prudent_echecs": 4
+  },
+  "par_critere_79": {
+   "references": 4.09,
+   "comprehension": 4.34,
+   "expression": 3.96,
+   "couverture": 4.13
+  }
+ },
+ "D1a": {
+  "v2t": 5,
+  "v2s": 3
+ },
+ "D1b": {
+  "references_v2t_moins_v2s": -0.241,
+  "verdict": "échec"
+ },
+ "derive": {
+  "note_v2s_rejugee": 4.13,
+  "note_v2s_p1": 4.12,
+  "derive": false
+ },
+ "erreurs_v2t": {
+  "V-SAN-11.1": "Affirme que la seule LAS de Nancy est le portail MIASHS (20 places, 71 %). Les fiches montrent une LAS Portail Mathematiques (majeure Mathematiques) a l'Universite de Lorraine, Nancy, 10 places, 67 % d'acces, ainsi qu'un portail Sciences de la vie. 'La seule LAS' est donc faux et les chiffres ne correspondent pas a la LAS maths.",
+  "V-SAN-15.0": "La fiche du BTS du lycee Jean Jaurès indique insertion non disponible (InserJeunes ne publie pas ce BTS pour ce lycee), alors que la reponse cite 8 diplomes sur 10 en emploi et 29 % de poursuite d'etudes pour ce lycee."
+ },
+ "erreurs_v2s": {
+  "V-INF-15.0": "Le BUT est présenté comme 'un diplôme de licence professionnelle' : le BUT est un diplôme distinct de la licence professionnelle (il confère le grade de licence).",
+  "V-SAN-07.0": "Il dit que l'ecart DTS/DE s'est resserre en trois ans, alors que les chiffres cites (34 -> 21 pour le DTS, 31 -> 14 pour le DE) montrent un ecart passe de 3 a 7 points, donc elargi.",
+  "V-SAN-14.0": "Alençon : « admis de l'académie : 4 sur 10 viennent d'ailleurs ». La fiche donne 39 % d'admis de la même académie, soit environ 6 sur 10 venant d'ailleurs ; l'énoncé inverse l'indicateur."
+ }
+}
