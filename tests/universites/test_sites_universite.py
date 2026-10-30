@@ -87,11 +87,29 @@ def test_fiches_neuves_130_toutes_avec_cle_hors_perimetres_nationaux(honnete):
         assert FORMAT_ID.match(f["id"]), f["id"]
         assert f["domaine"] == su.DOMAINE and f["domaine_regle"].startswith("SITE:")
         assert f["lien_officiel"].startswith("https://dauphine.psl.eu/")
-        cles = [l for l in g.lien.values() if l["de"] == f["id"] and l["nature"] == "releve_de"]
-        assert len(cles) == 1 and g.noeud[cles[0]["vers"]]["type_noeud"] == "diplome_etablissement", f["id"]
-        assert not [l for l in g.lien.values() if l["de"] == f["id"] and l["nature"] == "rangee_dans"], f["id"]
+        cles = [i for i in g.identifiant.values() if i["noeud_id"] == f["id"] and i["systeme"] in su.CLES]
+        assert cles and all(i["source_id"].startswith("site:") for i in cles), f["id"]
+        assert not [l for l in g.lien.values() if l["de"] == f["id"] and l["nature"] == "releve_de"], f["id"]
+        rangements = [l for l in g.lien.values() if l["de"] == f["id"] and l["nature"] == "rangee_dans"]
+        assert [(l["vers"], l["role"], l["statut"]) for l in rangements] == [(su.POSTE_SITE, "principal", "exact_code")]
+    # Aucun nœud de diplôme pour le site (T-COHERENCE : type réservé au rattachement InserSup).
+    assert not [n for n in g.noeud.values() if n["cree_par_regle"] == su.REGLE
+                and n["type_noeud"] == "diplome_etablissement"]
+    assert g.lien[(su.POSTE_SITE, su.AFF_SITE, "affiche_comme")]["statut"] == "propose"
+    assert json.loads(g.noeud[su.AFF_SITE]["attributs_json"])["statut"] == "a_relire"
     assert {l["id"] for l in lieux} == {f["id"] for f in neuves}
     assert sum(l["commune"] == "Tunis" and l["lat"] is None for l in lieux) == 2
+
+
+def test_les_12_dehors_sans_noeud_ni_lien(honnete):
+    """U2 lu en (a) (Jarvis, 30/10) : les formations sans clé n'ont ni fiche, ni nœud, ni lien vers elles."""
+    s, g, formations, _, _ = honnete
+    dehors = {su.norm_url(x["url"]) for x in json.loads((DOSSIER / "lot/fiches_neuves.json").read_text(
+        encoding="utf-8"))["sans_cle"]}
+    assert len(dehors) == 12
+    assert not [f for f in formations if f.get("lien_officiel") in dehors]
+    assert not [n for n in g.noeud.values() if json.loads(n["attributs_json"] or "{}").get("url") in dehors]
+    assert s.comptes["poursuites_vers_formation_dehors"] > 0
 
 
 def test_type_suit_le_precedent_de_la_base(honnete):
@@ -173,6 +191,7 @@ def _base(s, g, formations, lieux, valeurs) -> sqlite3.Connection:
                     ":cree_par_regle, :attributs_json)", g.noeud.values())
     con.executemany("INSERT INTO lien VALUES (:de, :vers, :nature, :statut, :regle_id, :regle_version, :relu_par, "
                     ":relu_le, :preuve, :motif, :ordre, :raison_affichee, :role, :source_id)", g.lien.values())
+    con.executemany("INSERT INTO identifiant VALUES (:noeud_id, :systeme, :valeur, :source_id)", g.identifiant.values())
     return con
 
 
@@ -205,3 +224,19 @@ def test_levier_inconnu_refuse(monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_DAUPHINE", "nimporte")
     with pytest.raises(ValueError):
         su.sabotage()
+
+
+def test_branche_dom_site_passe_les_controles_du_domaine_et_reste_hors_rangement_lu(honnete):
+    """Accord de Jarvis (30/10, après T-PRINCIPAL) : rangement propre, sans exception dans un contrôle. Les contrôles du
+    domaine se jouent ici sur les lignes du site seulement (le graphe de départ des tests a des postes fictifs)."""
+    from src.collect import graphe_domaines
+    con = _base(*honnete)
+    site = lambda x: any(str(v).startswith(("univ:", "dom:site:", "dom:aff:site")) for v in x)  # noqa: E731
+    fautes = {k: [x for x in v if site(x)] for k, v in graphe_domaines.controler(con).items()}
+    assert not {k: v for k, v in fautes.items() if v}, fautes
+    assert con.execute("SELECT count(*) FROM rangement_lu WHERE id LIKE 'univ:%'").fetchone()[0] == 0
+    # Témoin positif dans la même base : un affichage valide fait entrer la fiche dans la vue.
+    con.execute("UPDATE lien SET statut = 'exact_code' WHERE nature = 'affiche_comme' AND de = ?", (su.POSTE_SITE,))
+    con.execute("UPDATE noeud SET attributs_json = json_set(attributs_json, '$.statut', 'valide') WHERE noeud_id = ?",
+                (su.AFF_SITE,))
+    assert con.execute("SELECT count(*) FROM rangement_lu WHERE id LIKE 'univ:%'").fetchone()[0] == 130

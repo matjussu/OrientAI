@@ -32,8 +32,19 @@ ETABLISSEMENT = "Université Paris Dauphine - PSL"
 UAI = "0750736T"
 SELON = f"selon l'{ETABLISSEMENT.split(' - ')[0]}"
 REGLE, VERSION = "site_dauphine_2026", "D 2026-10-30"
+# Règle À PART pour l'affichage de la branche dom:site : REGLE est dans graphe_domaines.EXACTS (rangement exact par
+# construction), et regle_relue impose exact_code à toute règle de EXACTS ; l'affichage, lui, doit rester « propose »
+# faute de ligne relue (test_branche_dom_site..., 30/10).
+REGLE_AFFICHAGE = "site_dauphine_affichage_2026"
 # Domaine propre des fiches nées du site : hors de tout périmètre national (conception B, Jarvis 30/10).
 DOMAINE = "site_universite"
+# Rangement propre (accord de Jarvis du 30/10, après T-PRINCIPAL) : branche dom:site, affichage « propose » et libellé
+# « a_relire ». rangement_lu ne garde que les affichages exact_code ou valide vers un libellé valide : les fiches du site
+# n'y entrent pas (ni recherche par domaine, ni fil, ni compte), et Perimetre ne lit que les libellés valides.
+RACINE_SITE, POSTE_SITE, AFF_SITE = "dom:site:dom:universite", "dom:site:universite", "dom:aff:site_universite"
+# Clés nationales portées en IDENTIFIANTS de la fiche (accord de Jarvis du 30/10, après T-COHERENCE : le type
+# diplome_etablissement est celui du rattachement InserSup, réservé au national).
+CLES = ("cle_insersup_site", "cle_mention_site")
 ORDRE_ANNEE = {"L1": 1, "L2": 2, "L3": 3, "M1": 4, "M2": 5}
 # Une valeur `site_*` SANS source est impossible par construction (CHECK du schéma : statut disponible => source_id ;
 # test_valeur_sans_source_refusee_par_le_schema). Le défaut qui reste possible : l'attribuer à une source nationale.
@@ -235,21 +246,13 @@ class SiteUniversite:
             self.g.ajouter_identifiant(id_, "uai", UAI)
             if self.sabotage != "fiche_sans_cle":
                 if n["voie"] == "insersup":
-                    cle = n["cles"][0]
-                    vers = f"nat:site:{cle}"
-                    self.g.ajouter_noeud(vers, "diplome_etablissement", cle.split(":", 2)[2], REGLE,
-                                         attributs={"source": "insersup", "uai": UAI})
+                    # La ligne InserSup de la mention, appariée sur le nom de mention lu sur la page de la fiche.
+                    self.g.ajouter_identifiant(id_, "cle_insersup_site", n["cles"][0], sid)
                 else:
-                    # Conception C (Jarvis, 30/10) : releve_de vise partout un diplôme, jamais une formation. La clé du
-                    # M2 est la mention du site, nœud propre, qui porte le M1 présent comme identifiant.
-                    mention = norm_url(f["parent"])
-                    vers = f"etab:site:mention:{_h(mention)}"
-                    self.g.ajouter_noeud(vers, "diplome_etablissement", inv[mention]["intitule"], REGLE,
-                                         attributs={"selon": ETABLISSEMENT, "url": mention})
+                    # Le M1 présent de la mention, que la page de mention du site regroupe avec ce M2.
                     for mid in n["cles"]:
-                        self.g.ajouter_identifiant(vers, "m1_present", mid, self._source(mention))
-                self.g.ajouter_lien(id_, vers, REGLE, VERSION, nature="releve_de", statut="exact_code",
-                                    preuve=f"voie {n['voie']} (lot/fiches_neuves.json)")
+                        self.g.ajouter_identifiant(id_, "cle_mention_site", mid, self._source(f["parent"]))
+            self._ranger(id_)
             ids[u] = [id_]
             self.comptes[f"fiches_neuves:{n['voie']}"] += 1
         # Une fiche de la base alimentée par plusieurs pages du site (M1 Mathématiques appliquées : 3 majeures, une
@@ -258,6 +261,23 @@ class SiteUniversite:
         self._valeurs(inv, ids, pages_par_id)
         self._poursuites(inv, ids, fiches_neuves["sans_cle"])
         self._metiers(inv, ids, pages_par_id)
+
+    def _ranger(self, id_: str) -> None:
+        if POSTE_SITE not in self.g.noeud:
+            self.g.ajouter_noeud(RACINE_SITE, "domaine", "Sites d'université", REGLE,
+                                 attributs={"nomenclature": "site", "niveau": "dom", "code": "universite"})
+            self.g.ajouter_noeud(POSTE_SITE, "domaine", "Formations lues sur un site d'université", REGLE,
+                                 attributs={"nomenclature": "site", "niveau": "poste", "code": "universite"})
+            self.g.ajouter_noeud(AFF_SITE, "domaine", "Formations des sites d'université", REGLE,
+                                 attributs={"statut": "a_relire", "ordre": 99})
+            self.g.ajouter_lien(POSTE_SITE, RACINE_SITE, REGLE, VERSION, nature="sous_domaine_de", statut="exact_code")
+            self.g.ajouter_lien(POSTE_SITE, AFF_SITE, REGLE_AFFICHAGE, VERSION, nature="affiche_comme",
+                                statut="propose")
+            self.g.lien[(POSTE_SITE, AFF_SITE, "affiche_comme")]["motif"] = \
+                "affichage des fiches d'université à décider au lot F1 (B330)"
+        self.g.ajouter_lien(id_, POSTE_SITE, REGLE, VERSION, nature="rangee_dans", statut="exact_code", ordre=1,
+                            preuve="fiche née du site (U2 = C)")
+        self.g.lien[(id_, POSTE_SITE, "rangee_dans")]["role"] = "principal"
 
     def _lien(self, de: str, vers: str, nature: str, sid: str | None, **kw) -> None:
         """Un lien déjà posé par une autre page (deux majeures d'un même M1, deux fiches métier relues vers le même
@@ -300,10 +320,9 @@ class SiteUniversite:
                 if v in ids:
                     vers_ids = ids[v]
                 elif v in dehors:
-                    nid = f"etab:site:{id_fiche(v)[5:]}"
-                    self.g.ajouter_noeud(nid, "diplome_etablissement", dehors[v]["intitule"], REGLE,
-                                         attributs={"selon": ETABLISSEMENT, "url": v, "annee": dehors[v]["annee"]})
-                    vers_ids = [nid]
+                    # U2 lu en (a) (Jarvis, 30/10) : les 12 formations sans clé restent DEHORS, sans nœud ni lien.
+                    self.comptes["poursuites_vers_formation_dehors"] += 1
+                    continue
                 else:
                     self.comptes["poursuites_vers_page_hors_fiche"] += 1
                     continue
@@ -382,8 +401,9 @@ def controler(con) -> dict[str, list]:
                              "WHERE v.champ LIKE 'site\\_%' ESCAPE '\\' AND (s.url IS NULL OR s.source_id NOT LIKE 'site:%')")
     fautes["T-UNIV-NATIONAL"] = q("SELECT id, champ FROM valeur WHERE source_id LIKE 'site:%' "
                                   "AND champ NOT LIKE 'site\\_%' ESCAPE '\\'")
-    fautes["T-UNIV-CLE"] = q("SELECT f.id FROM formation f WHERE f.espace = 'univ' AND NOT EXISTS (SELECT 1 FROM lien l "
-                             "WHERE l.de = f.id AND l.nature = 'releve_de')")
+    fautes["T-UNIV-CLE"] = q("SELECT f.id FROM formation f WHERE f.espace = 'univ' AND NOT EXISTS (SELECT 1 FROM "
+                             "identifiant i WHERE i.noeud_id = f.id AND i.systeme IN ('cle_insersup_site', "
+                             "'cle_mention_site') AND i.source_id LIKE 'site:%')")
     vues = {r[0] for r in q("SELECT name FROM sqlite_master WHERE type = 'view'")}
     fautes["T-UNIV-ETAPES"] = q("SELECT de, vers FROM etape_lue WHERE de LIKE 'univ:%' OR vers LIKE 'univ:%' "
                                 "OR regle_id LIKE 'site\\_%' ESCAPE '\\'") if "etape_lue" in vues else \

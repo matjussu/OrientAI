@@ -1,4 +1,4 @@
-# Contrat du lot Dauphine (v0.3, 30/10)
+# Contrat du lot Dauphine (v0.4, 30/10)
 
 Ordre 2026-10-30-0840. Décisions : Matteo 13835 (U2 = C, U5 = C, U8 = A, plafond 16,50 USD, témoin corrigé), Jarvis
 30/10 (U3 = A, U4 hors lot). Phase 0 : `../PHASE0-lot-dauphine.md`. Branche `feat/dauphine-lot`.
@@ -206,3 +206,16 @@ Conséquences assumées, au BACKLOG pour F1 (B329) :
 - prompt v10 : la règle « selon l'université » couvre les métiers cités par l'université (lus par `lire_fiche`), sans
   rouvrir B325. Le critère de l'éclaireur : après la L1 MIDO, Claire donne les poursuites L2 puis L3 et ne liste pas de
   métiers.
+
+## 10. Deuxième construction refusée (v0.4, accord de Jarvis le 30/10)
+
+Deux autres contrôles existants ont rougi (238 s, 2,87 Go) : les cinq de la section 9 étaient verts.
+
+| Contrôle rouge | Cause | Ce que l'élève aurait vu si on passait outre | Correction |
+|---|---|---|---|
+| T-COHERENCE | `diplome_etablissement` est le type du rattachement InserSup (clé fine et même établissement exigées). Je l'avais emprunté pour les formations sans clé (nœud nom + URL, contrat 3.4), pour les mentions (C) et pour les clés InserSup | « Après la L1 Talents : L2 Talents » présentée comme une suite reliée à un diplôme contrôlé, alors qu'aucune fiche n'existe ; des nœuds du site pris pour des diplômes InserSup | Les 12 formations dehors n'ont ni nœud ni lien (U2 lu en (a)). Les liens perdus sont comptés (`poursuites_vers_formation_dehors`). Les clés deviennent des IDENTIFIANTS de la fiche (`cle_insersup_site`, `cle_mention_site`, page en source) : plus de `releve_de` ni de nœud de diplôme pour le site. T-UNIV-CLE porte sur l'identifiant |
+| T-PRINCIPAL | Toute fiche a un rangement principal (sauf l'échappatoire nommée `domaine_non_precise`, B263, non empruntée) | Une fiche sans rangement est une forme que le reste du code ne connaît pas | Branche propre `dom:site` : racine `dom:site:dom:universite`, poste `dom:site:universite` (rangement principal exact, règle `site_dauphine_2026` dans `graphe_domaines.EXACTS`), affichage `dom:aff:site_universite` « a_relire », lien `affiche_comme` « propose » sous une règle à part (`site_dauphine_affichage_2026`, hors de EXACTS). `rangement_lu` ne garde que les affichages exacts ou valides : 0 fiche `univ:` dedans, mesuré sur la base miniature, avec un témoin positif à 130 quand l'affichage est rendu valide |
+
+Effets à vérifier sur la construction complète : 0 fiche `univ:` dans `rangement_lu`, 0 phrase de périmètre nouvelle,
+alarme « libellés d'affichage à relire : 1 » (B330).
+
