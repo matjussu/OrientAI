@@ -22,3 +22,13 @@ C : chercher_formations (vide) 3, metiers 2, chercher_connaissance 2, suites 1, 
 D : chercher_connaissance 10, suites 6, chercher_formations 5, suites (erreur) 5, chercher_formations (vide) 3, mettre_a_jour_profil 2, chercher_formations (erreur) 1, metiers 1
 E : chercher_formations 3, trouver_formation 2, mettre_a_jour_profil 1, trouver_formation (vide) 1, lire_fiche 1, lister_valeurs 1, chercher_connaissance 1
 G : metiers 10, chercher_formations 4, metiers (erreur) 3, mettre_a_jour_profil 2, chercher_connaissance 2, chercher_formations (erreur) 2, lister_valeurs (erreur) 1, mettre_a_jour_profil (erreur) 1
+
+## 4. Bloc rendu pour les k premiers résultats de toute recherche de formations
+
+k=1 : lectures évitées 10, 23 s, 0.222 USD ; surcoût 0.589 USD ; solde -0.367 USD
+k=3 : lectures évitées 16, 47 s, 0.358 USD ; surcoût 1.557 USD ; solde -1.198 USD
+k=5 : lectures évitées 24, 111 s, 0.582 USD ; surcoût 2.384 USD ; solde -1.802 USD
+
+## 5. `trouver_formation` : lignes rendues, et bloc sur ses 3 premières lignes
+
+Lignes rendues (plafonnées à 10) : [(1, 2), (2, 4), (3, 3), (4, 1), (5, 5), (6, 1), (7, 1), (9, 1), (10, 61)] ; surcoût du bloc : 0.627 USD

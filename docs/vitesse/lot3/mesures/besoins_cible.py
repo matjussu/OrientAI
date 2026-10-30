@@ -102,8 +102,52 @@ def main() -> None:
     out.append("\n## 3. Appels de recherche sans apport à la réponse : leurs outils\n")
     for ty in sorted(sans_apport):
         out.append(f"{ty} : " + ", ".join(f"{k} {v}" for k, v in sans_apport[ty].most_common(8)))
+    out += variantes()
     open(os.path.join(ICI, "besoins_cible.txt"), "w").write("\n".join(out) + "\n")
     print("\n".join(out))
+
+
+def variantes() -> list[str]:
+    """4. Bloc de 10 lignes rendu pour les k premiers résultats de TOUTE recherche de formations : lectures évitées
+    contre surcoût d'entrée. 5. Bloc sur les 3 premières lignes de `trouver_formation` seule."""
+    rech = {"trouver_formation", "chercher_formations", "chercher_masters"}
+    tok_ligne = 10 * CAR_LIGNE_BLOC * JETONS_PAR_CAR
+    out = ["\n## 4. Bloc rendu pour les k premiers résultats de toute recherche de formations\n"]
+    tours = [t for chemin in JEUX.values() for t in tours_banc(chemin) if t["appels"] is not None and t["id"] in TYPES]
+    for k in (1, 3, 5):
+        n = s = u = sur = 0.0
+        for t in tours:
+            rs, p, outils = roles(t), provenance(t), t["outils"]
+            serv = defaultdict(set)
+            for fam, det, i in p["utilise"]:
+                if i is not None and fam == "chiffre":
+                    serv[i].add(det)
+            tete: set[str] = set()
+            for kk, (a, r) in enumerate(zip(t["appels"], rs)):
+                idx = a.get("indices") or []
+                noms = {outils[i]["nom"] for i in idx}
+                if (r.startswith("RECHERCHE") and noms and noms <= {"lire_fiche", "mettre_a_jour_profil"}
+                        and "lire_fiche" in noms):
+                    lus = [x for i in idx for x in ids_lus(outils[i])]
+                    if lus and set(lus) <= tete and all(BLOC.match(d) for i in idx for d in serv.get(i, ())):
+                        n, s, u = n + 1, s + a["s"], u + cout_appel(a)
+                for i in idx:
+                    if outils[i]["nom"] in rech and outils[i].get("ids_rendus"):
+                        ids = [str(x) for x in outils[i]["ids_rendus"]][:k]
+                        tete |= set(ids)
+                        sur += len(ids) * tok_ligne * (len(t["appels"]) - kk) * PIN
+        out.append(f"k={k} : lectures évitées {int(n)}, {s:.0f} s, {u:.3f} USD ; surcoût {sur:.3f} USD ; "
+                   f"solde {u - sur:+.3f} USD")
+    lignes, sur = Counter(), 0.0
+    for t in tours:
+        appel_de = {i: k for k, a in enumerate(t["appels"]) for i in a.get("indices") or []}
+        for i, o in enumerate(t["outils"]):
+            if o["nom"] == "trouver_formation" and o.get("ids_rendus"):
+                lignes[min(len(o["ids_rendus"]), 10)] += 1
+                sur += min(len(o["ids_rendus"]), 3) * tok_ligne * (len(t["appels"]) - appel_de.get(i, 0)) * PIN
+    out.append("\n## 5. `trouver_formation` : lignes rendues, et bloc sur ses 3 premières lignes\n")
+    out.append(f"Lignes rendues (plafonnées à 10) : {sorted(lignes.items())} ; surcoût du bloc : {sur:.3f} USD")
+    return out
 
 
 if __name__ == "__main__":
