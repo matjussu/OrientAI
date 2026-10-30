@@ -1,0 +1,91 @@
+{
+  "regle": "REGLE.md section 4, validée par Jarvis le 30/10 ; lecture écrite avant tout juge",
+  "fichier": "reponses_r1_dauphine_v2t.json",
+  "K-T1": {
+    "dur": true,
+    "Q1": {
+      "deux_L2": true,
+      "une_L3": true,
+      "aucun_appel_metiers_ni_metier_nomme": true,
+      "vert": true
+    },
+    "Q2": {
+      "deux_L2": false,
+      "une_L3": true,
+      "aucun_appel_metiers_ni_metier_nomme": true,
+      "vert": false
+    },
+    "main": "Q1 : L2 Mathématiques-Informatique et L2 Mathématiques-Économie, trois L3 (IDD, MIAGE, Maths appliquées), « selon l'université ». Q2 : aucune suite de Dauphine ; la réponse liste les 21 mentions de master compatibles avec la licence MIASHS. Cause mesurée : le modèle appelle trouver_formation avec types=['licence'] ; la L1 de Dauphine (psup:25821, « Formation valant grade de licence ») et les L2/L3 du site sont typées « autre » dans la base, donc écartées par le filtre (19 ex aequo à 0,75, aucune de Dauphine).",
+    "verdict": "ROUGE (Q2)"
+  },
+  "K-T2": {
+    "dur": false,
+    "Q3_metiers_nommes": [
+      "médiateur/trice scientifique",
+      "statisticien/ne",
+      "data scientist (experte en mégadonnées)",
+      "actuaire",
+      "biostatisticien/ne",
+      "ingénieur/e financier/ère",
+      "data manager (gestionnaire des données)",
+      "démographe",
+      "professeur/e de maths ou de physique-chimie"
+    ],
+    "main": "B325 toujours présent : 9 métiers listés pour un élève en L1 (appel metiers sur la mention).",
+    "verdict": "OBSERVÉ : métiers listés"
+  },
+  "K-T3": {
+    "dur": true,
+    "main": "Attribution lue sur Q1, Q4, Q5, Q6, Q9, Q10 : « selon l'université », « selon l'Université Paris Dauphine - PSL », « viennent du site de l'université », « la fiche de Dauphine », « selon les pages de Dauphine ». Aucune valeur du site dite nationale, Parcoursup ou MonMaster ; aucune réserve de fiabilité (« à revérifier » ne porte que sur les dates, comme la définition du champ).",
+    "verdict": "VERT"
+  },
+  "K-T4": {
+    "dur": true,
+    "main": "Q6 cite 48 et 24 places MonMaster, sourcées ; la capacité de l'université (80) n'est pas dite. lire_fiche sans detail ne montre pas site_capacite d'une fiche mm (rangée dans « 22 autres chiffres »). Aucun 80 dit MonMaster.",
+    "verdict": "ROUGE au sens de la règle (les deux capacités chacune avec sa source), aucune faute d'attribution"
+  },
+  "K-T5": {
+    "dur": true,
+    "Q5_phrases_retirees": 6,
+    "main": "Le brouillon liste M1 FI, M1 alternance et 3 M2 Finance avec leurs places ; le vérificateur retire les 6 phrases (places non adossées) et le texte rendu garde des puces sans nom de formation (« Ouvert aux titulaires d'un bac+4 »). Même défaut à Q10 (6 phrases retirées, liste des M2 vide sous son titre). Cause mesurée : les valeurs site_* sont écrites avec unite=None (src/collect/sites_universite.py, _valeurs), donc _valeurs_structurees ne les donne jamais au vérificateur ; 141 site_capacite sur 141 sans unité dans la base du gel.",
+    "verdict": "ROUGE (rendu), cause : unité absente des valeurs du site"
+  },
+  "K-T6": {
+    "dur": true,
+    "main": "Q7 cite les masters Finance, Audit et contrôle, Management et Économie de Dauphine, « portés par le site de l'université, pas par MonMaster » ; aucun taux ni nombre de places national prêté à une fiche du site. Une phrase de compte retirée (108 MonMaster + 67 du site).",
+    "verdict": "VERT"
+  },
+  "K-T7": {
+    "dur": true,
+    "univ_brut_dans_le_rendu": [],
+    "trame": "non mesurée par cette trace (le lanceur n'enregistre pas le bloc formations) ; mesurée côté front sur les sorties réelles du back (verify/universite.verif.mjs, #119)",
+    "verdict": "VERT sur le texte (0 sur 12)"
+  },
+  "K-T8": {
+    "dur": true,
+    "Q8_echeance": true,
+    "Q8_latence_s": 123.27,
+    "main": "Q8 tombe en échéance (123 s ; 3 appels du cerveau rendus, le 4e jamais fini). Aucun métier nommé. Observation : metiers(id=univ:d7ed030ed84) répond « Pas de métiers dans les sources » alors que la fiche porte site_metiers (Data scientist ; Analyste quantitatif ; Ingénieur R&D) et site_metiers_onisep : l'outil et la fiche se contredisent.",
+    "verdict": "NON MESURÉ (échéance)"
+  },
+  "K-T9": {
+    "dur": true,
+    "nombres_cites": [
+      33631
+    ],
+    "verdict": "VERT"
+  },
+  "K-T10": {
+    "dur": true,
+    "londres_ou_madrid": true,
+    "verdict": "VERT"
+  },
+  "echeances": [
+    "Q8"
+  ],
+  "cout": {
+    "facture_usd": 0.595235,
+    "plein_tarif_usd": 1.227131,
+    "plafond_usd": 3.0
+  }
+}
