@@ -1,0 +1,296 @@
+{
+ "tests/test_metiers.py": {
+  "legers": [
+   "test_chaque_sabotage_a_sa_cible",
+   "test_base_propre_verte",
+   "test_page_alteree_refusee",
+   "test_extraits_releves_se_relisent_dans_leur_page",
+   "test_relecture_11546_recopiee",
+   "test_seul_ce_qui_est_relu_est_lisible",
+   "test_competences_gardees_en_base_mais_non_montrees",
+   "test_aucun_salaire_sur_un_metier",
+   "test_jointure_exacte_master_actuariat",
+   "test_c5_releve_un_metier_non_adosse_et_pas_un_adosse",
+   "test_c5_formulation_interdite",
+   "test_sabotage_metier_laisse_passer_fait_rougir",
+   "test_catalogue_v2g_inchange_et_v2h_ajoute_metiers_a_la_fin",
+   "test_api_v2h_fabrique_metiers_et_garde_ses_empreintes",
+   "test_formes_nom_derivees_de_la_source_seulement",
+   "test_table_resout_un_nom_porte_par_une_seule_fiche_et_liste_les_autres",
+   "test_noms_de_la_base_egaux_a_ceux_du_brut",
+   "test_temoin_reel_q5_passe2_fait_rougir_c5_et_le_sabotage_l_aveugle",
+   "test_attribution_et_formation_suffisante",
+   "test_temoin_q3_passe3_suffisante_vue_hors_de_la_phrase_qui_nomme",
+   "test_temoin_q3_passe1_sans_phrase_de_sens",
+   "test_pourcentage_d_insertion_hors_phrase_du_metier_reste_permis",
+   "test_noms_relus_du_professeur_de_maths_vus_par_c5",
+   "test_nom_non_relu_n_entre_pas",
+   "test_attribution_par_source",
+   "test_c5_voit_le_metier_apres_le_mot_parcours"
+  ],
+  "lourds": [
+   "test_sabotage_rougit_sa_cible",
+   "test_master_actuariat_donne_actuaire",
+   "test_alias_relu_rend_data_scientist",
+   "test_alias_non_relu_cache_les_metiers_miashs",
+   "test_metier_retire_n_est_pas_rendu",
+   "test_enseignant_chercheur_seulement_si_l5_est_relue",
+   "test_licence_maths_passe_par_les_masters_et_le_concours",
+   "test_prof_de_maths_par_les_etapes",
+   "test_actuaire_vers_master_et_licences_compatibles",
+   "test_mention_avec_for_sans_metier_le_dit",
+   "test_fiche_hors_fil_refus_explicite",
+   "test_metier_hors_fil_refus_explicite",
+   "test_aucun_montant_pour_un_metier",
+   "test_deux_entrees_refusees",
+   "test_v2h_refuse_une_base_sans_vues_metiers",
+   "test_data_scientist_trouve_et_chercheur_liste_ses_fiches",
+   "test_nom_non_exact_propose_la_fiche_sans_la_choisir",
+   "test_doctorat_part_de_masters_pas_de_licences",
+   "test_meta_porte_attribution_et_sens",
+   "test_pipeline_fausse_absence_reecrite_puis_retiree",
+   "test_pipeline_attribution_reecrite_puis_ajoutee_par_l_outil",
+   "test_pipeline_attribution_presente_sans_reecriture",
+   "test_pipeline_suffisante_retiree_et_sens_ajoute_jamais_les_deux",
+   "test_pipeline_sens_ajoute_quand_seule_la_phrase_de_sens_manque",
+   "test_sources_des_liens_rendus",
+   "test_temoins_rejeu_q4_attribution_fautive",
+   "test_pipeline_q4_attribution_fautive_reecrite_puis_retiree"
+  ],
+  "helpers_lourds": [
+   "copie",
+   "outils_relus",
+   "simuler"
+  ]
+ },
+ "tests/test_couverture_menage.py": {
+  "legers": [
+   "test_c1_comptes_justes",
+   "test_c1_compte_independant",
+   "test_c1_plus_de_contradiction_zero_tronque",
+   "test_c1_la_liste_rendue_reste_limitee",
+   "test_c1_levier_prefiltre_plafonne",
+   "test_c2_plus_de_compte_minimal",
+   "test_c4_type_filtrable_sans_libelle_refuse",
+   "test_c4_base_de_prod_ouvre",
+   "test_c4_chaque_type_filtrable_a_son_libelle",
+   "test_c4_catalogue_inchange",
+   "test_c5_lister_valeurs_type_v2i",
+   "test_c5_lister_valeurs_type_v2h",
+   "test_c5_levier_types_figes",
+   "test_c6_fiches_reliees_atteignables",
+   "test_c6_temoin_sans_type_calcule",
+   "test_c9_bts_dietetique",
+   "test_c9_bts_cybersecurite",
+   "test_c9_bts_sno",
+   "test_c9_niveau_toujours_dit",
+   "test_c9_rien_de_proche_dit_ce_qui_est_relie",
+   "test_c9_levier_refus_generique",
+   "test_c10_releve_le_plus_de_50",
+   "test_c10_present_dans_une_sortie_non_releve",
+   "test_c10_hors_regle_non_releve",
+   "test_c10_levier",
+   "test_c10_temoin_d_archives",
+   "test_c11_vide_la_ligne_cs_avant_la_consigne",
+   "test_c11_trouver_vide",
+   "test_c11_non_vide_la_ligne_reste_en_fin",
+   "test_c11_levier_cs_voisin_apres",
+   "test_c10_pipeline_reecrit_puis_retire",
+   "test_c10_pipeline_levier"
+  ],
+  "lourds": [
+   "test_c3_types_lus_dans_la_base",
+   "test_c4_type_neuf_refuse_a_l_ouverture",
+   "test_c4_levier_types_figes"
+  ],
+  "helpers_lourds": [
+   "base_type_neuf"
+  ]
+ },
+ "tests/test_couverture_lot4.py": {
+  "legers": [
+   "test_table_relue_11824_et_decisions_11821",
+   "test_elements_fl_ne_coupent_pas_un_parcours_a_virgules",
+   "test_ciel_a_seul_a_un_principal_supplementaire",
+   "test_recherche_info_rend_le_ciel_a_pas_le_ciel_b",
+   "test_chaque_fiche_du_lot_atteint_un_metier",
+   "test_but_sans_parcours_publie_le_dit",
+   "test_sio_montre_les_deux_options",
+   "test_certificat_de_specialisation_non_rattache",
+   "test_ajout_du_programme_national_sous_sa_tete",
+   "test_chaque_option_et_parcours_garde_un_metier_et_les_rejetes_sont_injoignables",
+   "test_aucun_taux_d_insertion_sur_une_option_ou_un_parcours",
+   "test_c5_lit_un_but_comme_un_but_de_sa_mention",
+   "test_option_b_nommee_rend_ses_seuls_metiers",
+   "test_option_nommee_levier_toutes_les_options",
+   "test_diplome_seul_rend_toutes_ses_options",
+   "test_option_partielle_ou_inconnue_refusee_avec_la_liste",
+   "test_licence_et_diplome_de_sante_inchanges"
+  ],
+  "lourds": [
+   "test_table_extraite_a_jour",
+   "test_la_rochelle_n_atteint_que_ses_parcours_a_et_c",
+   "test_ciel_a_n_atteint_aucun_metier_de_l_option_b",
+   "test_sans_relecture_de_la_table_rien_du_lot_n_est_lisible",
+   "test_c5_couple_but_rendu_accepte_non_rendu_releve"
+  ],
+  "helpers_lourds": [
+   "copie"
+  ]
+ },
+ "tests/test_couverture_b16_b17.py": {
+  "legers": [
+   "test_c1_c2_relues_11874_et_l1_l3_relus_11869",
+   "test_extrait_de_l_arrete_porte_les_options_a_vers_a_et_b_vers_b",
+   "test_m_82_certificats_sur_82_avec_un_metier",
+   "test_aucun_certificat_ne_releve_d_un_bts",
+   "test_cs_cybersecurite_atteint_ses_deux_metiers_et_dit_ce_qu_il_est",
+   "test_cs_sno_atteint_seulement_la_maintenance_et_dit_sa_duree",
+   "test_sortie_sio_ne_dit_rien_d_un_certificat",
+   "test_levier_cs_sans_nature_fait_taire_la_nature",
+   "test_ciel_sans_taux_recoit_le_sn_de_son_option_nomme_predecesseur",
+   "test_ciel_jamais_l_autre_option",
+   "test_ciel_avec_son_propre_taux_garde_sa_ligne",
+   "test_sn_sans_taux_le_dit",
+   "test_bts_hors_ciel_inchange",
+   "test_i_175_ciel_en_voie_scolaire_avec_un_taux_du_sn",
+   "test_taux_du_sn_dit_du_ciel_est_mal_nomme",
+   "test_taux_du_sn_nomme_passe",
+   "test_levier_predecesseur_laisse_passer",
+   "test_un_taux_ordinaire_n_est_pas_concerne",
+   "test_sn_nomme_dans_l_introduction_de_la_liste_passe",
+   "test_sn_nomme_dans_le_paragraphe_passe",
+   "test_introduction_sans_sn_reste_relevee",
+   "test_levier_predecesseur_contexte_ligne",
+   "test_sn_nomme_plus_haut_dans_la_section_passe",
+   "test_s5_sn_nomme_seulement_apres_le_chiffre_reste_releve",
+   "test_s6_sn_nomme_seulement_dans_la_section_d_avant_reste_releve",
+   "test_s7_levier_predecesseur_portee_paragraphe",
+   "test_a_gras_puis_deux_points_ouvre_une_section",
+   "test_b_gras_sans_deux_points_final_ne_coupe_pas_la_section",
+   "test_b1a_certificat_de_specialisation_par_son_nom",
+   "test_b1b_cs_par_son_sigle",
+   "test_b1c_cs_inconnu_refuse_avec_la_liste",
+   "test_b1_sigle_en_minuscules_ou_plus_long_n_est_pas_un_cs",
+   "test_b1e_levier_cs_mention_ignoree",
+   "test_b2a_recherche_d_un_cs_par_son_nom",
+   "test_b2b_recherche_d_un_cs_par_son_sigle",
+   "test_b2_une_filiere_donnee_n_est_jamais_remplacee",
+   "test_b2d_levier_cs_intitule_prefiltre",
+   "test_b3a_la_phrase_nomme_ce_que_la_base_relie",
+   "test_b3d_levier_relies_fige"
+  ],
+  "lourds": [
+   "test_levier_cs_relie_au_bts_rougit_t_lot4_releve",
+   "test_levier_option_croisee_rougit_t_b17_option",
+   "test_b3c_un_type_relie_sans_libelle_fait_echouer_l_ouverture"
+  ],
+  "helpers_lourds": []
+ },
+ "tests/test_eco_gestion_lot1.py": {
+  "legers": [
+   "test_controles_eco_verts_sur_la_base_du_lot",
+   "test_references_du_perimetre_non_vides_et_egales_a_la_mesure",
+   "test_vecteurs_dauphine",
+   "test_vecteurs_inchanges_maths_las_miashs",
+   "test_vecteurs_requetes",
+   "test_perimetre_calcule_et_ses_leviers",
+   "test_perimetre_non_couvert_mecanisme_garde",
+   "test_b132_ecoles_d_ingenieurs_rattachees_par_la_base",
+   "test_prompt_v8_rempli_par_le_perimetre",
+   "test_b118_prepa_eco_sans_les_voies_scientifiques_et_son_temoin",
+   "test_dcg_et_but_eco_reconnus_par_metiers"
+  ],
+  "lourds": [
+   "test_chaque_levier_eco_rougit_son_controle",
+   "test_rangements_etendus_au_domaine_rougissent_sur_une_fiche_eco",
+   "test_vecteur_jarvis_47248_vie_et_eco_10451_eco_seul"
+  ],
+  "helpers_lourds": [
+   "en_memoire"
+  ]
+ },
+ "tests/test_v2s_p2.py": {
+  "legers": [
+   "test_catalogue_v2r_inchange_a_l_octet",
+   "test_catalogue_v2s_change_les_outils_qui_filtrent_par_type_et_metiers",
+   "test_aucun_caractere_de_controle_dans_les_tables_de_reference",
+   "test_types_p2_sont_les_types_du_lot_l4",
+   "test_verifier_types_refuse_les_types_l4_sans_la_v2s_et_les_accepte_avec",
+   "test_un_type_filtrable_sans_libelle_refuse_l_ouverture_de_la_v2s",
+   "test_schema_v2s_admet_les_types_l4_et_l_ancien_les_refuse",
+   "test_la_base_l4_ouvre_en_v2s_et_pas_sans",
+   "test_filtre_par_type_l4_rend_toutes_les_fiches_du_type",
+   "test_deust_pharmacie_sans_note_pass_las",
+   "test_ailleurs_garde_le_meme_paysage_au_score_plein",
+   "test_e12_dauphine_londres_et_madrid_rendus_avec_commune_paris",
+   "test_commune_francaise_ne_signale_pas_les_autres_sites_en_france",
+   "test_bornes_lues_sur_au_moins_deux_fiches",
+   "test_v_san_20_le_cout_max_de_l_ensemble_contredit_0_a_175",
+   "test_bts_marseille_la_borne_haute_lue_est_le_cfa",
+   "test_chaque_regle_des_chaines_l4_est_un_enregistrement_citable",
+   "test_chaines_l4_par_type_et_levier",
+   "test_suites_d_une_fiche_efts_et_d_une_licence_de_droit",
+   "test_c5_ne_lit_plus_analyste_comme_psychanalyste",
+   "test_familles_rome_tirees_du_brut",
+   "test_licence_maths_sortie_bornee_et_famille_complete",
+   "test_famille_refusee_avec_un_metier",
+   "test_compte_de_la_fiche_compte_les_fiches_sans_domaine",
+   "test_b270_une_etape_concours_reliee_n_est_pas_un_type_de_formation",
+   "test_b270_la_base_p2_ouvre_metiers_et_la_phrase_ne_nomme_pas_le_concours",
+   "test_b276_libelle_devenirenseignant_compte_les_pages_relevees",
+   "test_b278_metier_relie_recoit_sa_chaine_apres_ses_formations",
+   "test_b278_lire_fiche_rend_la_chaine_une_fois_et_levier"
+  ],
+  "lourds": [
+   "test_b278_table_reproductible_depuis_la_base"
+  ],
+  "helpers_lourds": []
+ },
+ "tests/test_fiches_non_trouvees.py": {
+  "legers": [
+   "test_m1_profil_et_erreur_ne_comptent_pas",
+   "test_m1_garde_fou_au_dela_des_gratuits",
+   "test_m1_falsification_rend_l_ancien_compte",
+   "test_m2_miashs_par_sigle_dans_le_nord",
+   "test_m2_staps_rend_le_parcours_acces_kine_et_garde_le_sigle_ecrit",
+   "test_m2_chaque_lecture_tiree_rencontre_une_fiche",
+   "test_m2_falsification_sigles_ignores",
+   "test_m3_clermont_propose_clermont_ferrand_avec_les_homonymes",
+   "test_m3_clermont_en_filtre_reste_une_proposition",
+   "test_m3_complement_de_lieu_departage_les_homonymes",
+   "test_m3_homonyme_sans_complement_reste_une_erreur",
+   "test_m3_falsification_commune_stricte",
+   "test_m4_comparer_rend_le_cout_par_defaut",
+   "test_m4_droits_d_un_public",
+   "test_m4_falsification_comparer_sans_cout"
+  ],
+  "lourds": [
+   "test_m2_table_reproductible_depuis_la_base"
+  ],
+  "helpers_lourds": []
+ },
+ "tests/eval_multiversion/test_v2i_recette.py": {
+  "legers": [
+   "test_empreintes_de_la_v2r_egales_a_attendu",
+   "test_v2j_refuse_une_autre_version_servie",
+   "test_arret_p6_au_dela_de_10_pour_cent_d_erreurs",
+   "test_garde_facture_joue_tout_sous_le_plafond",
+   "test_levier_garde_tarif_plein_arrete_avant_la_fin",
+   "test_tour_sans_cout_facture_arrete_le_lanceur",
+   "test_reserve_par_conversation_tenue",
+   "test_temoin_sans_reserve_le_meme_banc_va_plus_loin",
+   "test_cartes_figees_refusent_une_conversation_a_fiches_manquante",
+   "test_preparer_cartes_figees_et_cartes_du_jour_par_version"
+  ],
+  "lourds": [
+   "test_v2i_refuse_une_base_qui_n_est_pas_celle_mesuree",
+   "test_levier_empreinte_ignoree_fait_passer_la_fausse_base",
+   "test_v2i_refuse_une_autre_version_servie",
+   "test_la_v2i_ne_demarre_plus_sur_ce_code"
+  ],
+  "helpers_lourds": [
+   "_construire"
+  ]
+ }
+}

@@ -64,3 +64,33 @@ test_couverture_b16_b17 2, test_couverture_lot4 1). **Cause supposée, non étab
 reconstruisent ou copient chacun une base (400 Mo) ; et leurs échecs viendraient de données brutes hors git absentes de
 l'archive. Ajustements de Jarvis appliqués ensuite : garde à 15 Go, df entre chaque fichier, aucune reconstruction ;
 C: est resté entre 22 et 24 Go sur les 32 fichiers.
+
+## 5. P1 du banc commun : le trou fermé (30/10, vers 11h20, tour de Jarvis)
+
+Sélection tirée par script, `selection_p1.py` (AST, sortie `selection_p1.json`). Un test est exclu s'il copie, sauvegarde,
+sabote ou reconstruit une base, directement ou par un helper ou une fixture du même fichier. Une petite base créée en
+mémoire par le test n'est pas une copie. Cas limites relus à la main : `test_b3c` copie la base (`shutil.copyfile`), le
+vecteur éco 47248 la recopie (`.backup`). Joué par `suite_v2_base.sh` (identifiants de tests), sur l'archive de f90e1290
+et une copie de la base du gel, garde 15 Go relue entre chaque fichier, original 2c614d46a01f avant et après, C: entre
+22 et 23 Go.
+
+| Fichier | Tests sans copie ni reconstruction | Résultat |
+|---|---|---|
+| test_couverture_menage | 41 | 41 réussis |
+| test_couverture_lot4 | 26 | 26 réussis |
+| test_couverture_b16_b17 | 39 | 39 réussis |
+| test_eco_gestion_lot1 | 11 | 11 réussis |
+| test_v2s_p2 | 36 | 36 réussis |
+| test_fiches_non_trouvees | 15 | 15 réussis |
+| eval_multiversion/test_v2i_recette | 10 | 9 réussis, 1 ignoré |
+| test_metiers | 26 | 23 réussis, 1 ignoré, **2 échecs de l'instrument** |
+| test_metiers, fixture `outils_relus` (exception de Jarvis : UNE copie de 400 Mo pour le module, sans sabotage) | 22 | 22 réussis |
+
+Les 2 échecs (`test_base_propre_verte`, `test_noms_de_la_base_egaux_a_ceux_du_brut`) : `FileNotFoundError` sur
+`data/raw/metiers/onisep_ideo_fiches_metiers.zip`, brut hors git absent de l'archive. Identiques sur d17bbda9 : ce sont
+des contrôles de la base, pas des outils.
+
+**Restent non joués, par décision** : les tests de reconstruction et de sabotage de base de ces fichiers (zone de
+Claudette 1, verts sur sa branche au gel), et 5 tests de test_metiers qui simulent un autre état sur une copie.
+
+**P1 tenu sur f90e1290.** À rejouer de la même façon sur la tête finale au P3 (refusion de la v2t qui part en prod).
