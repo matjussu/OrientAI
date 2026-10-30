@@ -15,7 +15,9 @@ UAI. Voies, dans l'ordre :
 Statuts (définition du rapport, section 4) :
 - presente : l'identifiant national est dans la base ;
 - absente_domaine_hors_base : la formation existe dans la source nationale, mais sa discipline nationale est hors des
-  domaines de la base (éco, gestion, droit, sciences sociales) ;
+  domaines de la base. Les disciplines couvertes se MESURENT sur la base passée en --base (une discipline MonMaster est
+  couverte si au moins une de ses lignes est dans la base) ; le 22/10, sur 8f1827b322de, l'éco, la gestion, le droit et
+  les sciences sociales ne l'étaient pas, et la liste était écrite en dur ;
 - absente_autre_raison : pas de ligne dans la source nationale (raison donnée : année sans entrée nationale, M2 recruté
   hors MonMaster, diplôme d'établissement...), ou ligne nationale dans un domaine de la base mais absente quand même.
 """
@@ -41,10 +43,9 @@ UAI_PSL = "0756036D"
 UAI_PSUP_DAUPHINE = {"0750736T", "1340045W", "1320021F"}
 SELON = "selon l'université"
 
-# Disciplines nationales hors des domaines de la base (domaines de la base, mesurés le 22/10 sur 8f1827b322de :
-# informatique, sante, sciences_fondamentales, cyber, data_ia).
-DISCIPLINES_HORS_BASE_MM = {"Droit et sc. politiques", "Economie, gestion et AES", "SHS",
-                            "Lettres, langues, arts"}
+# Les disciplines hors base ne sont plus écrites ici : elles se mesurent sur la base passée (disciplines_hors_base).
+# Le 22/10, sur 8f1827b322de, la liste en dur était droit, éco-gestion-AES, SHS, lettres-langues-arts ; le 30/10, sur
+# a54f69f9a042 (v2s), les 19 lignes MonMaster de Dauphine sont toutes dans la base.
 # Domaine estimé d'une formation du site d'après les mots de son intitulé (jugement, pas une source) : sert seulement à
 # dire si une absence tient au domaine. Les mots « base » l'emportent (une double licence IA + organisations est
 # rangée data_ia par la base, mesuré : psup:35697).
@@ -114,6 +115,12 @@ def domaine_estime(texte: str) -> str:
     return "indetermine"
 
 
+def disciplines_hors_base(mm_toutes: list[dict], formations: dict) -> set[str]:
+    """Disciplines MonMaster dont AUCUNE ligne n'est dans la base : mesurées, pas déclarées."""
+    couvertes = {m["disci_master"] for m in mm_toutes if f"mm:{m['ifc']}" in formations}
+    return {m["disci_master"] for m in mm_toutes} - couvertes
+
+
 def charger_base(chemin: Path):
     c = sqlite3.connect(f"file:{chemin}?mode=ro", uri=True)
     formations = {r[0]: r for r in c.execute(
@@ -159,7 +166,9 @@ def main() -> None:
     mm_json = args.raw / "monmaster_2025.json"
     psup = {r["cod_aff_form"]: r for r in csv.DictReader(psup_csv.open(encoding="utf-8-sig"), delimiter=";")
             if r["cod_uai"] in UAI_PSUP_DAUPHINE}
-    mm = [r for r in json.loads(mm_json.read_text(encoding="utf-8")) if "Dauphine" in (r.get("lieux") or "")]
+    mm_toutes = json.loads(mm_json.read_text(encoding="utf-8"))
+    mm = [r for r in mm_toutes if "Dauphine" in (r.get("lieux") or "")]
+    hors_base_mm = disciplines_hors_base(mm_toutes, formations)
     insersup_csv = args.raw / "insersup_diplomes_ensemble_2023_2024.csv"
     insersup = sorted({r["libelle_diplome"] for r in csv.DictReader(insersup_csv.open(encoding="utf-8-sig"),
                                                                      delimiter=";")
@@ -246,7 +255,9 @@ def main() -> None:
                 r.update(voie=r["voie"] or "parcoursup_g_ta_cod", statut="presente")
                 r["identifiants"]["base"] = dans_base
             elif nationaux:
-                r.update(voie="parcoursup_g_ta_cod", statut="absente_domaine_hors_base",
+                # Le domaine d'une ligne Parcoursup absente ne se mesure pas ici (pas de discipline dans le CSV) :
+                # la raison de l'absence se lit dans les exclusions du manifeste de la base.
+                r.update(voie="parcoursup_g_ta_cod", statut="absente_autre_raison",
                          raison="ligne Parcoursup 2025 présente (Dauphine, " + "; ".join(
                              psup[g]["lib_for_voe_ins"] for g in nationaux) + "), absente de la base")
         # Voie 3 : MonMaster par intitulé
@@ -270,7 +281,7 @@ def main() -> None:
                 if dans_base:
                     r["statut"] = "presente"
                     r["identifiants"]["base"] = dans_base
-                elif m["disci_master"] in DISCIPLINES_HORS_BASE_MM:
+                elif m["disci_master"] in hors_base_mm:
                     r["statut"] = "absente_domaine_hors_base"
                     r["raison"] = f"ligne MonMaster 2025 (discipline « {m['disci_master']} »), absente de la base"
                 else:
@@ -370,6 +381,7 @@ def main() -> None:
             "base": {"chemin": str(args.base), "sha256": sha(args.base)},
             "parcoursup_2025": {"chemin": str(psup_csv), "sha256": sha(psup_csv), "lignes_dauphine": len(psup)},
             "monmaster_2025": {"chemin": str(mm_json), "sha256": sha(mm_json), "lignes_lieu_dauphine": len(mm)},
+            "disciplines_monmaster_hors_base": sorted(hors_base_mm),
         },
         "voies": dict(voies),
         "statuts": dict(Counter(r["statut"] for r in resultats)),

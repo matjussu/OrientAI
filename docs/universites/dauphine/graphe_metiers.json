@@ -5,17 +5,17 @@
   "aretes_vers_page_non_collectee": 0,
   "fiches_metier_sans_lien_formation": 0,
   "correspondance_fiches": {
-   "absent_de_la_base": 56,
-   "exact": 5,
-   "suppose_a_relire": 2
+   "absent_de_la_base": 43,
+   "suppose_a_relire": 7,
+   "exact": 13
   },
   "metiers_texte_libre_distincts": 375,
   "correspondance_texte_libre": {
-   "absent_de_la_base": 353,
-   "exact": 12,
-   "suppose_a_relire": 10
+   "absent_de_la_base": 305,
+   "exact": 31,
+   "suppose_a_relire": 39
   },
-  "aretes_vers_formation_presente_en_base": 1
+  "aretes_vers_formation_presente_en_base": 5
  },
  "par_mention_presente": {
   "informatique": {
@@ -75,7 +75,9 @@
     "Analyste quantitatif",
     "Data scientist",
     "Gestionnaire Actif-Passif",
-    "Ingénieur Recherche et Développement"
+    "Gestionnaire des risques",
+    "Ingénieur Recherche et Développement",
+    "trader"
    ],
    "relies_a_ce_diplome_dans_la_base": [
     "Analyste quantitatif",
@@ -87,14 +89,12 @@
     "Actuaire dans le domaine de l'assurance et la réasssurance",
     "Associate",
     "Consultant en actuariat",
-    "Gestionnaire des risques",
     "Gestionnaire d’actifs et de fonds de pension",
     "R&D - Data Scientist",
     "actuaire dans le domaine de l'assurance et de la réassurance",
     "contrôleur des risques",
     "data scientist en assurance ou en banque",
-    "risk manager",
-    "trader"
+    "risk manager"
    ],
    "metiers_du_diplome_dans_la_base": 14
   }
@@ -143,8 +143,29 @@
    "metier_site": "Comment devenir analyste ESG ?",
    "url": "https://dauphine.psl.eu/formations/metiers/analyste-esg",
    "consulte_le": "2026-10-22T12:48:29+00:00",
-   "correspondance_base": "absent_de_la_base",
-   "metiers_base": [],
+   "correspondance_base": "suppose_a_relire",
+   "metiers_base": [
+    {
+     "id": "met:MET.397",
+     "libelle": "analyste financier/ère et ESG",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:COMPTABILITE CONTROLE AUDIT",
+      "dn:master:ECONOMIE DE L ENTREPRISE ET DES MARCHES",
+      "dn:master:FINANCE",
+      "dn:master:MONNAIE BANQUE FINANCE ASSURANCE"
+     ]
+    },
+    {
+     "id": "met:MET.397",
+     "libelle": "analyste financier/ère et ESG",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:COMPTABILITE CONTROLE AUDIT",
+      "dn:master:ECONOMIE DE L ENTREPRISE ET DES MARCHES",
+      "dn:master:FINANCE",
+      "dn:master:MONNAIE BANQUE FINANCE ASSURANCE"
+     ]
+    }
+   ],
    "formations_site": [
     {
      "vers": "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-politiques-entreprises-et-responsabilites-sociales",
@@ -180,8 +201,19 @@
    "metier_site": "Comment devenir analyste financier ?",
    "url": "https://dauphine.psl.eu/formations/metiers/analyste-financier",
    "consulte_le": "2026-10-22T12:46:52+00:00",
-   "correspondance_base": "absent_de_la_base",
-   "metiers_base": [],
+   "correspondance_base": "suppose_a_relire",
+   "metiers_base": [
+    {
+     "id": "met:MET.397",
+     "libelle": "analyste financier/ère et ESG",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:COMPTABILITE CONTROLE AUDIT",
+      "dn:master:ECONOMIE DE L ENTREPRISE ET DES MARCHES",
+      "dn:master:FINANCE",
+      "dn:master:MONNAIE BANQUE FINANCE ASSURANCE"
+     ]
+    }
+   ],
    "formations_site": [
     {
      "vers": "https://dauphine.psl.eu/formations/masters/economie-finance",
@@ -292,10 +324,12 @@
      "id": "met:MET.8220",
      "libelle": "ingénieur/e financier/ère",
      "diplomes_lies_dans_la_base": [
+      "dn:master:FINANCE",
       "dn:master:INFORMATIQUE",
       "dn:master:MATHEMATIQUES APPLIQUEES STATISTIQUE",
       "dn:master:MATHEMATIQUES ET APPLICATIONS",
-      "dn:master:MATHEMATIQUES ET INFORMATIQUE APPLIQUEES AUX SCIENCES HUMAINES ET SOCIALES MIASHS"
+      "dn:master:MATHEMATIQUES ET INFORMATIQUE APPLIQUEES AUX SCIENCES HUMAINES ET SOCIALES MIASHS",
+      "dn:master:MONNAIE BANQUE FINANCE ASSURANCE"
      ]
     }
    ],
@@ -334,8 +368,17 @@
    "metier_site": "Comment devenir asset manager ?",
    "url": "https://dauphine.psl.eu/formations/metiers/asset-manager",
    "consulte_le": "2026-10-22T12:46:55+00:00",
-   "correspondance_base": "absent_de_la_base",
-   "metiers_base": [],
+   "correspondance_base": "exact",
+   "metiers_base": [
+    {
+     "id": "met:MET.660",
+     "libelle": "gérant/e de portefeuille",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:FINANCE",
+      "dn:master:MONNAIE BANQUE FINANCE ASSURANCE"
+     ]
+    }
+   ],
    "formations_site": [
     {
      "vers": "https://dauphine.psl.eu/formations/masters/finance/m2-gestion-actifs-asset-management",
@@ -571,8 +614,17 @@
    "metier_site": "Comment devenir chargé de recrutement ?",
    "url": "https://dauphine.psl.eu/formations/metiers/charge-de-recrutement",
    "consulte_le": "2026-10-22T12:47:13+00:00",
-   "correspondance_base": "absent_de_la_base",
-   "metiers_base": [],
+   "correspondance_base": "exact",
+   "metiers_base": [
+    {
+     "id": "met:MET.756",
+     "libelle": "responsable du recrutement",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:ECONOMIE DU TRAVAIL ET DES RESSOURCES HUMAINES",
+      "dn:master:GESTION DES RESSOURCES HUMAINES"
+     ]
+    }
+   ],
    "formations_site": [
     {
      "vers": "https://dauphine.psl.eu/formations/masters/management-des-ressources-humaines",
@@ -704,8 +756,19 @@
    "metier_site": "Comment devenir conseiller en gestion de patrimoine?",
    "url": "https://dauphine.psl.eu/formations/metiers/conseiller-en-gestion-de-patrimoine",
    "consulte_le": "2026-10-22T12:47:04+00:00",
-   "correspondance_base": "absent_de_la_base",
-   "metiers_base": [],
+   "correspondance_base": "exact",
+   "metiers_base": [
+    {
+     "id": "met:MET.213",
+     "libelle": "gestionnaire de patrimoine",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:DROIT DES ASSURANCES",
+      "dn:master:FINANCE",
+      "dn:master:GESTION DE PATRIMOINE",
+      "dn:master:MONNAIE BANQUE FINANCE ASSURANCE"
+     ]
+    }
+   ],
    "formations_site": [
     {
      "vers": "https://dauphine.psl.eu/formations/masters/gestion-de-patrimoine",
@@ -880,8 +943,19 @@
    "metier_site": "Comment devenir Consultant en Management et en Organisation ?",
    "url": "https://dauphine.psl.eu/formations/metiers/consultant-en-management-et-en-organisation",
    "consulte_le": "2026-10-22T12:48:28+00:00",
-   "correspondance_base": "absent_de_la_base",
-   "metiers_base": [],
+   "correspondance_base": "suppose_a_relire",
+   "metiers_base": [
+    {
+     "id": "met:MET.624",
+     "libelle": "consultant/e en conduite de changement",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:BIOLOGIE",
+      "dn:master:CHIMIE",
+      "dn:master:MECANIQUE",
+      "dn:master:SCIENCES ET GENIE DES MATERIAUX"
+     ]
+    }
+   ],
    "formations_site": [
     {
      "vers": "https://dauphine.psl.eu/formations/masters/management-et-organisations",
@@ -1034,8 +1108,21 @@
    "metier_site": "Comment devenir contrôleur de gestion ?",
    "url": "https://dauphine.psl.eu/formations/metiers/controleur-de-gestion",
    "consulte_le": "2026-10-22T12:46:47+00:00",
-   "correspondance_base": "absent_de_la_base",
-   "metiers_base": [],
+   "correspondance_base": "exact",
+   "metiers_base": [
+    {
+     "id": "met:MET.410",
+     "libelle": "contrôleur/euse de gestion",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:COMPTABILITE CONTROLE AUDIT",
+      "dn:master:CONTROLE DE GESTION ET AUDIT ORGANISATIONNEL",
+      "dn:master:ECONOMIE",
+      "dn:master:FINANCE",
+      "dn:master:MANAGEMENT",
+      "dn:master:MANAGEMENT ET ADMINISTRATION DES ENTREPRISES"
+     ]
+    }
+   ],
    "formations_site": [
     {
      "vers": "https://dauphine.psl.eu/formations/masters/controle-audit-reporting-financier",
@@ -1055,8 +1142,11 @@
      "vers": "https://dauphine.psl.eu/formations/masters/comptabilite-controle-audit/m1-comptabilite-controle-audit",
      "texte": "Master Comptabilité, Contrôle, Audit",
      "collectee": true,
-     "statut_base": "absente_domaine_hors_base",
-     "base_ids": []
+     "statut_base": "presente",
+     "base_ids": [
+      "mm:1900171MXSQE",
+      "mm:1900171M3L7T"
+     ]
     },
     {
      "vers": "https://dauphine.psl.eu/formations/masters/controle-audit-reporting-financier/m2-controle-gouvernance-et-strategie",
@@ -1150,6 +1240,8 @@
      "id": "met:MET.512",
      "libelle": "data scientist (experte en mégadonnées)",
      "diplomes_lies_dans_la_base": [
+      "dn:master:ECONOMETRIE STATISTIQUES",
+      "dn:master:MANAGEMENT DES SYSTEMES D INFORMATION",
       "dn:master:MATHEMATIQUES",
       "dn:master:MATHEMATIQUES APPLIQUEES STATISTIQUE",
       "dn:master:MATHEMATIQUES ET APPLICATIONS",
@@ -1244,8 +1336,16 @@
    "metier_site": "Comment devenir Demand Planner ?",
    "url": "https://dauphine.psl.eu/formations/metiers/demand-planner",
    "consulte_le": "2026-10-22T12:49:09+00:00",
-   "correspondance_base": "absent_de_la_base",
-   "metiers_base": [],
+   "correspondance_base": "exact",
+   "metiers_base": [
+    {
+     "id": "met:MET.8086",
+     "libelle": "demand planner (prévisionniste des ventes)",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:GESTION DE PRODUCTION LOGISTIQUE ACHATS"
+     ]
+    }
+   ],
    "formations_site": [
     {
      "vers": "https://dauphine.psl.eu/formations/masters/affaires-internationales-et-developpement",
@@ -1304,8 +1404,11 @@
      "vers": "https://dauphine.psl.eu/formations/masters/droit-public/1re-annee-de-master-droit-public",
      "texte": "Master 1 Droit public",
      "collectee": true,
-     "statut_base": "absente_domaine_hors_base",
-     "base_ids": []
+     "statut_base": "presente",
+     "base_ids": [
+      "mm:2500014RSNMP",
+      "mm:2500014R1MXE"
+     ]
     },
     {
      "vers": "https://dauphine.psl.eu/formations/masters/droit/m2-droit-et-gestion-publique",
@@ -1378,14 +1481,27 @@
    "correspondance_base": "suppose_a_relire",
    "metiers_base": [
     {
-     "id": "met:MET.612",
-     "libelle": "ingénieur/e traitement de l'image",
+     "id": "met:MET.702",
+     "libelle": "histologiste",
      "diplomes_lies_dans_la_base": [
-      "dn:master:INFORMATIQUE",
-      "dn:master:INGENIERIE ET INNOVATION EN IMAGES ET RESEAUX",
-      "dn:master:MATHEMATIQUES",
-      "dn:master:MATHEMATIQUES ET APPLICATIONS",
-      "dn:master:TRAITEMENT DU SIGNAL ET DES IMAGES"
+      "dn:master:BIOTECHNOLOGIES"
+     ]
+    },
+    {
+     "id": "met:MET.701",
+     "libelle": "microbiologiste",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:BIOTECHNOLOGIES",
+      "dn:master:MICROBIOLOGIE"
+     ]
+    },
+    {
+     "id": "met:MET.620",
+     "libelle": "halieute",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:BIODIVERSITE ECOLOGIE ET EVOLUTION",
+      "dn:master:BIOLOGIE",
+      "dn:master:ECONOMIE APPLIQUEE"
      ]
     }
    ],
@@ -1403,8 +1519,18 @@
    "metier_site": "Comment devenir inspecteur de banque ?",
    "url": "https://dauphine.psl.eu/formations/metiers/inspecteur-de-banque",
    "consulte_le": "2026-10-22T12:47:17+00:00",
-   "correspondance_base": "absent_de_la_base",
-   "metiers_base": [],
+   "correspondance_base": "exact",
+   "metiers_base": [
+    {
+     "id": "met:MET.222",
+     "libelle": "inspecteur/trice de banque",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:COMPTABILITE CONTROLE AUDIT",
+      "dn:master:FINANCE",
+      "dn:master:MONNAIE BANQUE FINANCE ASSURANCE"
+     ]
+    }
+   ],
    "formations_site": [
     {
      "vers": "https://dauphine.psl.eu/formations/masters/controle-audit-reporting-financier",
@@ -1426,8 +1552,10 @@
      "vers": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/1re-annee-de-master-droit-des-affaires-et-fiscalite",
      "texte": "master Droit des affaires et fiscalités",
      "collectee": true,
-     "statut_base": "absente_domaine_hors_base",
-     "base_ids": []
+     "statut_base": "presente",
+     "base_ids": [
+      "mm:2500007HNXBG"
+     ]
     },
     {
      "vers": "https://dauphine.psl.eu/formations/masters/droit-public",
@@ -1463,15 +1591,30 @@
    "metier_site": "Comment devenir Juriste d'entreprise ?",
    "url": "https://dauphine.psl.eu/formations/metiers/juriste-dentreprise",
    "consulte_le": "2026-10-22T12:49:14+00:00",
-   "correspondance_base": "absent_de_la_base",
-   "metiers_base": [],
+   "correspondance_base": "exact",
+   "metiers_base": [
+    {
+     "id": "met:MET.82",
+     "libelle": "juriste d'entreprise",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:DROIT DE L ENVIRONNEMENT ET DE L URBANISME",
+      "dn:master:DROIT DES AFFAIRES",
+      "dn:master:DROIT DES ASSURANCES",
+      "dn:master:DROIT ET MANAGEMENT DES VINS ET DES SPIRITUEUX",
+      "dn:master:DROIT PUBLIC DES AFFAIRES",
+      "dn:master:DROIT SOCIAL"
+     ]
+    }
+   ],
    "formations_site": [
     {
      "vers": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/1re-annee-de-master-droit-des-affaires-et-fiscalite",
      "texte": "M1 Droit des Affaires et Fiscalité",
      "collectee": true,
-     "statut_base": "absente_domaine_hors_base",
-     "base_ids": []
+     "statut_base": "presente",
+     "base_ids": [
+      "mm:2500007HNXBG"
+     ]
     },
     {
      "vers": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/2e-annee-de-master-droit-des-affaires",
@@ -1591,6 +1734,7 @@
      "id": "met:MET.7958",
      "libelle": "product owner (responsable de produit numérique)",
      "diplomes_lies_dans_la_base": [
+      "dn:master:CREATION NUMERIQUE",
       "dn:master:INFORMATIQUE"
      ]
     }
@@ -1625,8 +1769,17 @@
    "metier_site": "Comment devenir responsable marketing digital ?",
    "url": "https://dauphine.psl.eu/formations/metiers/responsable-marketing-digital",
    "consulte_le": "2026-10-22T12:47:32+00:00",
-   "correspondance_base": "absent_de_la_base",
-   "metiers_base": [],
+   "correspondance_base": "suppose_a_relire",
+   "metiers_base": [
+    {
+     "id": "met:MET.8118",
+     "libelle": "responsable marketing (mercatique) (mode)",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:MARKETING VENTE",
+      "dn:master:MODE"
+     ]
+    }
+   ],
    "formations_site": [
     {
      "vers": "https://dauphine.psl.eu/formations/masters/marketing-et-strategie",
@@ -1678,8 +1831,18 @@
    "metier_site": "Comment devenir risk manager ?",
    "url": "https://dauphine.psl.eu/formations/metiers/risk-manager",
    "consulte_le": "2026-10-22T12:47:19+00:00",
-   "correspondance_base": "absent_de_la_base",
-   "metiers_base": [],
+   "correspondance_base": "suppose_a_relire",
+   "metiers_base": [
+    {
+     "id": "met:MET.555",
+     "libelle": "manager/euse de risques (risk manager)",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:FINANCE",
+      "dn:master:RISQUES ET ENVIRONNEMENT",
+      "dn:master:STATISTIQUE ET ECONOMIE DU RISQUE"
+     ]
+    }
+   ],
    "formations_site": [
     {
      "vers": "https://dauphine.psl.eu/formations/masters/controle-audit-reporting-financier",
@@ -1708,8 +1871,17 @@
    "metier_site": "Comment devenir trader ?",
    "url": "https://dauphine.psl.eu/formations/metiers/trader",
    "consulte_le": "2026-10-22T12:47:03+00:00",
-   "correspondance_base": "absent_de_la_base",
-   "metiers_base": [],
+   "correspondance_base": "exact",
+   "metiers_base": [
+    {
+     "id": "met:MET.757",
+     "libelle": "trader (opérateur/trice de marché)",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:FINANCE",
+      "dn:master:MONNAIE BANQUE FINANCE ASSURANCE"
+     ]
+    }
+   ],
    "formations_site": [
     {
      "vers": "https://dauphine.psl.eu/formations/masters/finance",
@@ -1753,7 +1925,7 @@
   {
    "nom": "Consultant",
    "fiches": 8,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "exact"
   },
   {
    "nom": "Business analyst",
@@ -1768,7 +1940,7 @@
   {
    "nom": "Contrôleur de gestion",
    "fiches": 3,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "exact"
   },
   {
    "nom": "Avocat",
@@ -1778,7 +1950,7 @@
   {
    "nom": "Risk Manager",
    "fiches": 3,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "Analyste quantitatif",
@@ -1813,12 +1985,12 @@
   {
    "nom": "Conseiller en gestion de patrimoine",
    "fiches": 2,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "exact"
   },
   {
    "nom": "Juriste d'entreprise",
    "fiches": 2,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "exact"
   },
   {
    "nom": "Analyste M&A",
@@ -1843,7 +2015,7 @@
   {
    "nom": "Auditeur financier",
    "fiches": 2,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "exact"
   },
   {
    "nom": "Analyste Private Equity",
@@ -1883,7 +2055,7 @@
   {
    "nom": "Consultant en organisation",
    "fiches": 2,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "exact"
   },
   {
    "nom": "Consultant en transformation digitale",
@@ -2013,17 +2185,17 @@
   {
    "nom": "Supply Chain Manager",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "exact"
   },
   {
    "nom": "Adjoint Directeur logistique",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "Demand planner",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "exact"
   },
   {
    "nom": "Responsable des approvisionnements et de la distribution",
@@ -2048,7 +2220,7 @@
   {
    "nom": "Risk-manager",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "Responsable comptable",
@@ -2103,12 +2275,12 @@
   {
    "nom": "Inspecteur-général en banque",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "Contrôleur financier",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "exact"
   },
   {
    "nom": "Auditeur interne ou externe",
@@ -2118,7 +2290,7 @@
   {
    "nom": "Auditeur interne et externe",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "Performance Manager",
@@ -2343,7 +2515,7 @@
   {
    "nom": "Collaborateur de notaire",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "exact"
   },
   {
    "nom": "Juriste spécialisé en gestion de patrimoine",
@@ -2408,7 +2580,7 @@
   {
    "nom": "Analyste crédit",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "Audit & Conseil",
@@ -2428,7 +2600,7 @@
   {
    "nom": "Gérant de portefeuille",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "exact"
   },
   {
    "nom": "IT Quant",
@@ -2463,7 +2635,7 @@
   {
    "nom": "Trader",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "exact"
   },
   {
    "nom": "Consultant, Consultant junior",
@@ -2488,7 +2660,7 @@
   {
    "nom": "Auditeur financier junior",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "Souscripteur en santé/prévoyance",
@@ -2513,7 +2685,7 @@
   {
    "nom": "Analyste Risque de crédit",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "Analyste Risques Financiers",
@@ -2543,7 +2715,7 @@
   {
    "nom": "Analyste financier",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "High yield",
@@ -2853,7 +3025,7 @@
   {
    "nom": "Analyste ESG",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "Contrôle de gestion",
@@ -2863,7 +3035,7 @@
   {
    "nom": "Asset manager junior",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "Assistant fund manager",
@@ -2883,7 +3055,7 @@
   {
    "nom": "Analyste",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "exact"
   },
   {
    "nom": "Conseiller en banque privée",
@@ -2898,7 +3070,7 @@
   {
    "nom": "Gestionnaire de portefeuille",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "exact"
   },
   {
    "nom": "Agent général de produits d'épargne et de prévoyance",
@@ -2928,7 +3100,7 @@
   {
    "nom": "Responsable formation",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "Chef de Projet Change",
@@ -2973,12 +3145,12 @@
   {
    "nom": "Responsable-adjoint à la formation",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "Responsable-adjoint au recrutement",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "Responsable-adjoint compensation & benefits",
@@ -2998,7 +3170,7 @@
   {
    "nom": "Consultant en Management et en Organisation",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "Management de projet",
@@ -3153,7 +3325,7 @@
   {
    "nom": "Chargé.e de production",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "exact"
   },
   {
    "nom": "Administrateur.trice / secrétaire général.e",
@@ -3183,12 +3355,12 @@
   {
    "nom": "Responsable des partenariats",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "Responsable du développement",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "Responsable des publics, de la médiation, de l’accueil",
@@ -3198,7 +3370,7 @@
   {
    "nom": "Responsable marketing / communication",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "Chargé de mission pour ladirection générale (analyste,assistant DG)",
@@ -3208,7 +3380,7 @@
   {
    "nom": "Consultant en stratégie et organisation",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "Chercheur, universitaire (en organisation et stratégie)",
@@ -3218,7 +3390,7 @@
   {
    "nom": "Chef(fe) de projets innovation",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "Account Manager",
@@ -3228,7 +3400,7 @@
   {
    "nom": "Consultant(e) en innovation",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "Data Analyst",
@@ -3248,7 +3420,7 @@
   {
    "nom": "Chef de produit",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "Chef de projet",
@@ -3263,7 +3435,7 @@
   {
    "nom": "Responsable marketing stratégique",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "Chargé d’études et de recherche marketing",
@@ -3273,7 +3445,7 @@
   {
    "nom": "Responsable de marketing opérationnel",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "Enseignant-chercheur en marketing ou stratégie",
@@ -3283,7 +3455,7 @@
   {
    "nom": "Chef de produit marketing et développement",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "Chef de projet retail",
@@ -3318,7 +3490,7 @@
   {
    "nom": "Gestionnaire des risques",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "exact"
   },
   {
    "nom": "Consultant en business intelligence",
@@ -3333,7 +3505,7 @@
   {
    "nom": "Analyste ESG, Analyste extra-financier",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "Responsable/chargé(e) de mission RSE",
@@ -3378,7 +3550,7 @@
   {
    "nom": "Risk manager",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "Enseignant et chercheur en sociologie dans les organisations publiques et privées",
@@ -3538,7 +3710,7 @@
   {
    "nom": "Chargé de développement",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "Médiaplanneur",
@@ -3553,12 +3725,12 @@
   {
    "nom": "Consultant digital",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "exact"
   },
   {
    "nom": "Chargé de production",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "exact"
   },
   {
    "nom": "Consultant média",
@@ -3583,12 +3755,12 @@
   {
    "nom": "Consultant marketing digital",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "suppose_a_relire"
   },
   {
    "nom": "Chef de publicité",
    "fiches": 1,
-   "correspondance": "absent_de_la_base"
+   "correspondance": "exact"
   },
   {
    "nom": "Data strategist",

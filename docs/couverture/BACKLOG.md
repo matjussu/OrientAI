@@ -529,3 +529,17 @@ Ordre 2026-10-22-1435, rien d'intégré. Rapport et mesures : `docs/universites/
 | U7 | Capacité du M1 MIAGE | Site : 80. MonMaster 2026 : 48 + 24 = 72 (initiale et alternance). Écart non expliqué ; les autres écarts s'expliquent par un découpage différent (majeures, fiche Talents qui couvre deux vœux). | Lire la page MonMaster et la fiche avant d'afficher l'une ou l'autre. |
 | U8 | Licence des pages d'université | Même statut SUPPOSÉ que les 9 sources `etablissement` (CRPA, décision Jarvis 02/10, D3). | Confirmation juridique avant d'afficher des données de site. |
 | U9 | Vœu Parcoursup Londres sans fiche | 25819 (UAI 1320021F) est lié depuis les pages de liste, mais n'a aucune fiche L1 dans `/formations` (sitemap du 22/10). | Chercher le site du campus de Londres si ce vœu doit avoir une fiche. |
+
+## Lot Dauphine, phase 0 (30/10)
+
+Ordre 2026-10-30-0840, branche `feat/dauphine-lot`. Note : `docs/universites/dauphine/PHASE0-lot-dauphine.md`. Remesure
+de U2 et U5 sur la v2s (a54f69f9a042) : 21 présentes, 0 hors domaine, 142 absentes dont 0 avec clé de fiche ; fiches
+métier 13 exactes, 7 à relire, 43 absentes sur 63. U9 : le vœu 25819 est dans la base depuis P2.
+
+| # | Sujet | Mesure | Proposition |
+|---|---|---|---|
+| B320 | Disciplines hors base écrites en dur dans `dauphine_rattacher.py` | Liste du 22/10 (droit, éco-gestion-AES, SHS, lettres) : sur la v2s, les 19 lignes MonMaster de Dauphine sont dans la base, la liste aurait classé « hors domaine » des formations présentes si l'une manquait. | **FAIT** (30/10) : mesurée sur la base passée, écrite dans `reference.disciplines_monmaster_hors_base`. |
+| B321 | Témoin « L1 MIDO » aveugle aux poursuites de la v2s | Il ne comptait que `poursuite_possible` (49 liens) ; la v2s porte `compatible_reglementaire` (3 465). Contrôle : psup:10001 donnait 0, en a 59. | **FAIT** (30/10) : les deux natures comptées ; psup:10001 59 suites et 7 métiers, psup:25821 et 25822 toujours 0 et 0. |
+| B322 | `suites` sans réponse pour les L1 de Dauphine | Les 6 fiches L1 sont des « formations valant grade de licence » de type `autre`, sans `releve_de` vers une licence nationale : `suites` rend « aucune suite connue » (lecture de `src/v2/outils.py`). | Cœur du lot : nature `poursuite_site`, lue par `suites` (zone `src/v2`, annonce à Claudette 2 via Jarvis). |
+| B323 | 23 M1 de Dauphine sans ligne MonMaster | Diplômes d'établissement valant grade de master (Finance, Journalisme, Marketing...). Meilleur score contre les 25 lignes MonMaster de PSL hors Dauphine : 0,25. InserSup les porte en « DIPLOME DE PARIS-DAUPHINE, MENTION ... ». | Dépend de U2 (option C : clé InserSup). |
+| B324 | Témoin de `suites` au niveau de l'outil non joué | `Outils.executer("suites", {"id": "psup:25821"})` charge la base complète : passe par le tour. | Jouer en rouge au début du lot, avant le code, avec psup:10001 en contrôle positif. |

@@ -6,6 +6,10 @@ base C, aucun modèle, aucun sous-agent. Branche `docs/cartographie-dauphine` (w
 
 ## 0. Synthèse
 
+> **Remesure du 30/10 sur la base v2s (a54f69f9a042)** : les comptes de rattachement et de métiers ci-dessous datent du
+> 22/10 (base 8f1827b322de). Comptes à jour : `PHASE0-lot-dauphine.md`, section 1.4 (21 présentes, 0 hors domaine,
+> 142 absentes).
+
 - **Le site se lit en HTML, sans modèle.**
   - Coût LLM : 0.
   - Chaque fiche porte un bloc structuré de caractéristiques (régime, ECTS, capacité d'accueil, année, langue, stage,

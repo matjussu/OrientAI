@@ -19,18 +19,26 @@ DEPART_BASE = "psup:25821"
 PROFONDEUR = 4
 
 
-def cote_base(base: Path) -> dict:
+# Natures qui portent une poursuite depuis un diplôme national. compatible_reglementaire (licence -> mention de master,
+# annexe de l'arrêté du 29/06/2026) est arrivé avec la v2s : mesuré le 30/10 sur a54f69f9a042, 3 465 liens contre 49
+# poursuite_possible. Ne compter que poursuite_possible rendait le témoin aveugle (0 sur psup:10001, qui en a 59).
+NATURES_POURSUITE = ("poursuite_possible", "compatible_reglementaire")
+
+
+def cote_base(base: Path, depart: str = DEPART_BASE) -> dict:
     c = sqlite3.connect(f"file:{base}?mode=ro", uri=True)
-    liens = c.execute("select nature, vers from lien where de=?", (DEPART_BASE,)).fetchall()
+    liens = c.execute("select nature, vers from lien where de=?", (depart,)).fetchall()
     dn = [v for n, v in liens if n == "releve_de" and v.startswith("dn:")]
     poursuites, metiers = [], []
     for d in dn:
-        poursuites += [v for (v,) in c.execute("select vers from lien where de=? and nature='poursuite_possible'", (d,))]
+        poursuites += [v for (v,) in c.execute(
+            f"select vers from lien where de=? and nature in ({','.join('?' * len(NATURES_POURSUITE))})",
+            (d, *NATURES_POURSUITE))]
         metiers += [v for (v,) in c.execute(
             "select vers from lien where de=? and nature in ('accessible_avec','rncp_vise')", (d,))]
     champs = sorted({ch for (ch,) in c.execute("select champ from valeur where id=? and statut='disponible'",
-                                               (DEPART_BASE,))})
-    return {"formation": DEPART_BASE, "liens_sortants": liens, "diplome_national": dn,
+                                               (depart,))})
+    return {"formation": depart, "liens_sortants": liens, "diplome_national": dn,
             "poursuites": poursuites, "metiers": metiers, "champs_disponibles": champs,
             "lecture": "la base porte l'admission (places, taux d'accès, profil des admis) mais aucun lien de "
                        "poursuite ni de métier : la formation n'est rattachée à aucun diplôme national "

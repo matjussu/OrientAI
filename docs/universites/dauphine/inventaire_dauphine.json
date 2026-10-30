@@ -3,8 +3,8 @@
  "site": "https://dauphine.psl.eu",
  "reference": {
   "base": {
-   "chemin": "/home/matteo_linux/projets/OrientIA-wt-v2m/data/processed/base_etape_c.sqlite",
-   "sha256": "8f1827b322de3114d7b0c5b2d86911bebb7ad9aba95e9724d674ca54a7eb4950"
+   "chemin": "/home/matteo_linux/projets/.orientia-bases-ref/p2_finale_b276_a54f69f9a042.sqlite",
+   "sha256": "a54f69f9a04255ada1d52e7eb24db21e6a60709e9b1fb64be5469192beea2d9d"
   },
   "parcoursup_2025": {
    "chemin": "/home/matteo_linux/projets/OrientIA/data/raw/parcoursup_2025.csv",
@@ -15,7 +15,8 @@
    "chemin": "/home/matteo_linux/projets/OrientIA/data/raw/monmaster_2025.json",
    "sha256": "1c82acd573e8c765988795bfb2e56182af5b713d3da1d9e35bd2b9c6a282da72",
    "lignes_lieu_dauphine": 19
-  }
+  },
+  "disciplines_monmaster_hors_base": []
  },
  "collecte": {
   "site": "https://dauphine.psl.eu",
@@ -3849,8 +3850,7 @@
  },
  "statuts": {
   "absente_autre_raison": 142,
-  "absente_domaine_hors_base": 13,
-  "presente": 8,
+  "presente": 21,
   "regroupement": 26
  },
  "statuts_par_rubrique": {
@@ -3858,9 +3858,8 @@
    "absente_autre_raison": 1
   },
   "licences:fiche": {
-   "absente_domaine_hors_base": 3,
-   "absente_autre_raison": 26,
-   "presente": 3
+   "presente": 6,
+   "absente_autre_raison": 26
   },
   "licences:mention": {
    "regroupement": 6
@@ -3870,16 +3869,15 @@
   },
   "masters:fiche": {
    "absente_autre_raison": 113,
-   "absente_domaine_hors_base": 10,
-   "presente": 5
+   "presente": 15
   },
   "masters:mention": {
    "regroupement": 20
   }
  },
  "absentes_resume": {
-  "total": 155,
-  "avec_cle_de_fiche": 13,
+  "total": 142,
+  "avec_cle_de_fiche": 0,
   "cle_de_diplome_insersup_seulement": 117,
   "aucune_cle_nationale": 25
  },
@@ -3895,34 +3893,6 @@
     "aucune clé nationale"
    ],
    "cle_de_fiche": false,
-   "cle_de_diplome_seulement": false,
-   "relu": null
-  },
-  {
-   "url": "https://dauphine.psl.eu/formations/licences/1re-annee-de-licence-sciences-des-organisations-double-diplome-franco-allemand",
-   "intitule": "Sciences des organisations, double diplôme franco-allemand - 1re année",
-   "annee": "L1",
-   "statut": "absente_domaine_hors_base",
-   "raison": "ligne Parcoursup 2025 présente (Dauphine, Formation valant grade de licence - Sciences des Organisations - Programme franco-allemand), absente de la base",
-   "domaine_estime": "hors_base",
-   "cles": [
-    "psup:25820"
-   ],
-   "cle_de_fiche": true,
-   "cle_de_diplome_seulement": false,
-   "relu": null
-  },
-  {
-   "url": "https://dauphine.psl.eu/formations/licences/1re-annee-de-licence-sciences-des-organisations-madrid",
-   "intitule": "Sciences des organisations Madrid - 1re année de Licence",
-   "annee": "L1",
-   "statut": "absente_domaine_hors_base",
-   "raison": "ligne Parcoursup 2025 présente (Dauphine, Formation valant grade de licence - Sciences des Organisations - Madrid), absente de la base",
-   "domaine_estime": "hors_base",
-   "cles": [
-    "psup:25818"
-   ],
-   "cle_de_fiche": true,
    "cle_de_diplome_seulement": false,
    "relu": null
   },
@@ -4193,20 +4163,6 @@
    "relu": null
   },
   {
-   "url": "https://dauphine.psl.eu/formations/licences/l1-sciences-des-organisations",
-   "intitule": "Sciences des organisations Paris - 1re année de Licence",
-   "annee": "L1",
-   "statut": "absente_domaine_hors_base",
-   "raison": "ligne Parcoursup 2025 présente (Dauphine, Formation valant grade de licence - Sciences des Organisations - Paris - Classique), absente de la base",
-   "domaine_estime": "hors_base",
-   "cles": [
-    "psup:25813"
-   ],
-   "cle_de_fiche": true,
-   "cle_de_diplome_seulement": false,
-   "relu": null
-  },
-  {
    "url": "https://dauphine.psl.eu/formations/licences/l2-sciences-des-organisations",
    "intitule": "Sciences des organisations Paris - 2e année de Licence",
    "annee": "L2",
@@ -4473,22 +4429,6 @@
    "relu": null
   },
   {
-   "url": "https://dauphine.psl.eu/formations/masters/comptabilite-controle-audit/m1-comptabilite-controle-audit",
-   "intitule": "Comptabilité – Contrôle - Audit (CCA) - 1re année de master",
-   "annee": "M1",
-   "statut": "absente_domaine_hors_base",
-   "raison": "ligne MonMaster 2025 (discipline « Economie, gestion et AES »), absente de la base",
-   "domaine_estime": "hors_base",
-   "cles": [
-    "mm:1900171MXSQE (UAI 0756036D)",
-    "mm:1900171M3L7T (UAI 0756036D)",
-    "insersup:0750736T:COMPTABILITE-CONTROLE-AUDIT"
-   ],
-   "cle_de_fiche": true,
-   "cle_de_diplome_seulement": false,
-   "relu": "juste : CCA M1, deux ifc (initiale et alternance)"
-  },
-  {
    "url": "https://dauphine.psl.eu/formations/masters/comptabilite-controle-audit/m2-comptabilite-controle-audit",
    "intitule": "Comptabilité – Contrôle - Audit (CCA) - 2ème année de master",
    "annee": "M2",
@@ -4571,34 +4511,6 @@
    "cle_de_fiche": false,
    "cle_de_diplome_seulement": true,
    "relu": null
-  },
-  {
-   "url": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/1re-annee-de-master-droit-des-affaires-et-fiscalite",
-   "intitule": "Droit des affaires et fiscalité - 1re année de Master",
-   "annee": "M1",
-   "statut": "absente_domaine_hors_base",
-   "raison": "ligne MonMaster 2025 (discipline « Droit et sc. politiques »), absente de la base",
-   "domaine_estime": "hors_base",
-   "cles": [
-    "mm:2500007HNXBG (UAI 0756036D)"
-   ],
-   "cle_de_fiche": true,
-   "cle_de_diplome_seulement": false,
-   "relu": "juste"
-  },
-  {
-   "url": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/1re-annee-de-master-droit-europeen-et-international-des-affaires",
-   "intitule": "Droit européen et international des affaires - 1re année de Master",
-   "annee": "M1",
-   "statut": "absente_domaine_hors_base",
-   "raison": "ligne MonMaster 2025 (discipline « Droit et sc. politiques »), absente de la base",
-   "domaine_estime": "hors_base",
-   "cles": [
-    "mm:2500007HYJRV (UAI 0756036D)"
-   ],
-   "cle_de_fiche": true,
-   "cle_de_diplome_seulement": false,
-   "relu": "juste : « Droit des affaires européen et international » côté MonMaster"
   },
   {
    "url": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/2e-annee-de-master-administration-gouvernance-et-droit-fiscal",
@@ -4713,34 +4625,6 @@
    "relu": null
   },
   {
-   "url": "https://dauphine.psl.eu/formations/masters/droit-entreprise/m1-droit-entreprise",
-   "intitule": "Droit de l'Entreprise - 1re année de Master",
-   "annee": "M1",
-   "statut": "absente_domaine_hors_base",
-   "raison": "ligne MonMaster 2025 (discipline « Droit et sc. politiques »), absente de la base",
-   "domaine_estime": "hors_base",
-   "cles": [
-    "mm:2500008JGK5X (UAI 0756036D)"
-   ],
-   "cle_de_fiche": true,
-   "cle_de_diplome_seulement": false,
-   "relu": "juste"
-  },
-  {
-   "url": "https://dauphine.psl.eu/formations/masters/droit-notarial/1re-annee-de-master-droit-notarial",
-   "intitule": "Droit Notarial - 1re année de Master",
-   "annee": "M1",
-   "statut": "absente_domaine_hors_base",
-   "raison": "ligne MonMaster 2025 (discipline « Droit et sc. politiques »), absente de la base",
-   "domaine_estime": "hors_base",
-   "cles": [
-    "mm:2400204X5FY4 (UAI 0756036D)"
-   ],
-   "cle_de_fiche": true,
-   "cle_de_diplome_seulement": false,
-   "relu": "juste"
-  },
-  {
    "url": "https://dauphine.psl.eu/formations/masters/droit-notarial/2e-annee-de-master-droit-notarial",
    "intitule": "Droit Notarial - 313 - 2ème année de Master",
    "annee": "M2",
@@ -4753,21 +4637,6 @@
    "cle_de_fiche": false,
    "cle_de_diplome_seulement": false,
    "relu": null
-  },
-  {
-   "url": "https://dauphine.psl.eu/formations/masters/droit-public/1re-annee-de-master-droit-public",
-   "intitule": "Droit public - 1re année de Master",
-   "annee": "M1",
-   "statut": "absente_domaine_hors_base",
-   "raison": "ligne MonMaster 2025 (discipline « Droit et sc. politiques »), absente de la base",
-   "domaine_estime": "hors_base",
-   "cles": [
-    "mm:2500014RSNMP (UAI 0756036D)",
-    "mm:2500014R1MXE (UAI 0756036D)"
-   ],
-   "cle_de_fiche": true,
-   "cle_de_diplome_seulement": false,
-   "relu": "juste : deux ifc (initiale et alternance)"
   },
   {
    "url": "https://dauphine.psl.eu/formations/masters/droit-public/2e-annee-de-master-droit-et-regulation-des-marches-291",
@@ -4810,21 +4679,6 @@
    "cle_de_fiche": false,
    "cle_de_diplome_seulement": true,
    "relu": null
-  },
-  {
-   "url": "https://dauphine.psl.eu/formations/masters/economie-et-gestion-de-la-sante/m1",
-   "intitule": "Économie et gestion de la santé - 1re année de Master",
-   "annee": "M1",
-   "statut": "absente_domaine_hors_base",
-   "raison": "ligne MonMaster 2025 (discipline « Economie, gestion et AES »), absente de la base",
-   "domaine_estime": "hors_base",
-   "cles": [
-    "mm:1900326EWXSM (UAI 0756036D)",
-    "insersup:0750736T:ECONOMIE ET GESTION DE LA SANTE"
-   ],
-   "cle_de_fiche": true,
-   "cle_de_diplome_seulement": false,
-   "relu": "juste"
   },
   {
    "url": "https://dauphine.psl.eu/formations/masters/economie-et-gestion-de-la-sante/m2-economie-et-gestion-des-organisations-sanitaires-et-medico-sociales",
@@ -5555,21 +5409,6 @@
    "relu": null
   },
   {
-   "url": "https://dauphine.psl.eu/formations/masters/management-innovation/m1",
-   "intitule": "Management de l'innovation - 1re année de Master",
-   "annee": "M1",
-   "statut": "absente_domaine_hors_base",
-   "raison": "ligne MonMaster 2025 (discipline « Economie, gestion et AES »), absente de la base",
-   "domaine_estime": "hors_base",
-   "cles": [
-    "mm:1900205YCLQU (UAI 0756036D)",
-    "insersup:0750736T:MANAGEMENT DE L'INNOVATION"
-   ],
-   "cle_de_fiche": true,
-   "cle_de_diplome_seulement": false,
-   "relu": "juste"
-  },
-  {
    "url": "https://dauphine.psl.eu/formations/masters/management-innovation/m2-management-de-la-technologie-et-de-innovation",
    "intitule": "Management de la technologie et de l'innovation - MTI - 2ème année de Master",
    "annee": "M2",
@@ -5808,24 +5647,6 @@
    "relu": null
   },
   {
-   "url": "https://dauphine.psl.eu/formations/masters/politiques-publiques/m1-politiques-publiques",
-   "intitule": "Politiques Publiques - 1re année de Master",
-   "annee": "M1",
-   "statut": "absente_domaine_hors_base",
-   "raison": "ligne MonMaster 2025 (discipline « Droit et sc. politiques »), absente de la base",
-   "domaine_estime": "hors_base",
-   "cles": [
-    "mm:1900118D8JZ6 (UAI 0756036D)",
-    "mm:1900118DZAQI (UAI 0756036D)",
-    "mm:1900118DHP4Y (UAI 0756036D)",
-    "mm:1900118DTK4J (UAI 0756036D)",
-    "insersup:0750736T:POLITIQUES PUBLIQUES"
-   ],
-   "cle_de_fiche": true,
-   "cle_de_diplome_seulement": false,
-   "relu": "juste sur la mention ; ambigu entre 4 ifc au même libellé « Politiques publiques (M1) », non départagés"
-  },
-  {
    "url": "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-carrieres-publiques-et-grands-concours",
    "intitule": "Carrières publiques et grands concours - 2ème année de Master",
    "annee": "M2",
@@ -5952,21 +5773,6 @@
    "relu": null
   },
   {
-   "url": "https://dauphine.psl.eu/formations/masters/sciences-economiques-et-sociales/economie-et-societes/m1",
-   "intitule": "Economies et sociétés - 1re année de Master",
-   "annee": "M1",
-   "statut": "absente_domaine_hors_base",
-   "raison": "ligne MonMaster 2025 (discipline « Economie, gestion et AES »), absente de la base",
-   "domaine_estime": "hors_base",
-   "cles": [
-    "mm:1801116PGJLS (UAI 0753742K)",
-    "insersup:0750736T:SCIENCES ECONOMIQUES ET SOCIALES"
-   ],
-   "cle_de_fiche": true,
-   "cle_de_diplome_seulement": false,
-   "relu": "juste : parcours porté par l'EHESS (UAI 0753742K), enseigné à Dauphine"
-  },
-  {
    "url": "https://dauphine.psl.eu/formations/masters/sciences-economiques-et-sociales/m2-economie-et-societes-300",
    "intitule": "Economies et sociétés - 2ème année de Master",
    "annee": "M2",
@@ -6066,6 +5872,261 @@
   }
  ],
  "comparaisons": [
+  {
+   "url": "https://dauphine.psl.eu/formations/licences/1re-annee-de-licence-sciences-des-organisations-double-diplome-franco-allemand",
+   "base_id": "psup:25820",
+   "lignes": [
+    {
+     "champ": "capacite",
+     "site": 30,
+     "base": [
+      null,
+      "2026",
+      "page_publique_parcoursup"
+     ],
+     "note": "site : année universitaire 2026/2027"
+    },
+    {
+     "champ": "alternance",
+     "site": null,
+     "base": 0,
+     "note": ""
+    },
+    {
+     "champ": "frais",
+     "site": {
+      "montants_sur_la_fiche": [],
+      "renvoi": [
+       "https://dauphine.psl.eu/formations/scolarite/droits-et-tarifs"
+      ]
+     },
+     "base": "non_disponible",
+     "note": ""
+    },
+    {
+     "champ": "insertion",
+     "site": null,
+     "base": null,
+     "note": "site : selon l'université (enquête de l'université) ; base : chiffre NATIONAL de la mention (InserSup), toutes universités confondues. Deux grandeurs différentes, jamais mêlées"
+    },
+    {
+     "champ": "debouches_metiers",
+     "site": null,
+     "base": [],
+     "note": ""
+    },
+    {
+     "champ": "poursuite",
+     "site": [
+      "https://dauphine.psl.eu/formations/licences/2e-annee-de-licence-sciences-des-organisations-double-diplome-franco-allemand"
+     ],
+     "base": [],
+     "note": ""
+    },
+    {
+     "champ": "programme_ue",
+     "site": 33,
+     "base": null,
+     "note": "la base n'a pas de champ programme"
+    },
+    {
+     "champ": "admission_prerequis",
+     "site": true,
+     "base": null,
+     "note": "la base n'a pas de champ prérequis"
+    },
+    {
+     "champ": "rncp",
+     "site": null,
+     "base": null,
+     "note": ""
+    },
+    {
+     "champ": "type_diplome",
+     "site": [
+      "Diplôme de grand établissement conférant le grade de Licence"
+     ],
+     "base": "autre",
+     "note": ""
+    },
+    {
+     "champ": "intitule",
+     "site": "Sciences des organisations, double diplôme franco-allemand - 1re année",
+     "base": "Formation valant grade de licence - Sciences des Organisations - Programme franco-allemand",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/licences/1re-annee-de-licence-sciences-des-organisations-madrid",
+   "base_id": "psup:25818",
+   "lignes": [
+    {
+     "champ": "capacite",
+     "site": 35,
+     "base": [
+      null,
+      "2026",
+      "page_publique_parcoursup"
+     ],
+     "note": "site : année universitaire 2026/2027"
+    },
+    {
+     "champ": "alternance",
+     "site": null,
+     "base": 0,
+     "note": ""
+    },
+    {
+     "champ": "frais",
+     "site": {
+      "montants_sur_la_fiche": [],
+      "renvoi": [
+       "https://dauphine.psl.eu/formations/scolarite/droits-et-tarifs"
+      ]
+     },
+     "base": "non_disponible",
+     "note": ""
+    },
+    {
+     "champ": "insertion",
+     "site": null,
+     "base": null,
+     "note": "site : selon l'université (enquête de l'université) ; base : chiffre NATIONAL de la mention (InserSup), toutes universités confondues. Deux grandeurs différentes, jamais mêlées"
+    },
+    {
+     "champ": "debouches_metiers",
+     "site": null,
+     "base": [],
+     "note": ""
+    },
+    {
+     "champ": "poursuite",
+     "site": [
+      "https://dauphine.psl.eu/formations/licences/2e-annee-de-licence-sciences-des-organisations-madrid"
+     ],
+     "base": [],
+     "note": ""
+    },
+    {
+     "champ": "programme_ue",
+     "site": 27,
+     "base": null,
+     "note": "la base n'a pas de champ programme"
+    },
+    {
+     "champ": "admission_prerequis",
+     "site": true,
+     "base": null,
+     "note": "la base n'a pas de champ prérequis"
+    },
+    {
+     "champ": "rncp",
+     "site": null,
+     "base": null,
+     "note": ""
+    },
+    {
+     "champ": "type_diplome",
+     "site": [
+      "Diplôme de grand établissement conférant le grade de Licence"
+     ],
+     "base": "autre",
+     "note": ""
+    },
+    {
+     "champ": "intitule",
+     "site": "Sciences des organisations Madrid - 1re année de Licence",
+     "base": "Formation valant grade de licence - Sciences des Organisations - Madrid",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/licences/dauphine-talents/l1",
+   "base_id": "psup:25817",
+   "lignes": [
+    {
+     "champ": "capacite",
+     "site": 30,
+     "base": [
+      null,
+      "2026",
+      "page_publique_parcoursup"
+     ],
+     "note": "site : année universitaire 2026/2027"
+    },
+    {
+     "champ": "alternance",
+     "site": null,
+     "base": 0,
+     "note": ""
+    },
+    {
+     "champ": "frais",
+     "site": {
+      "montants_sur_la_fiche": [],
+      "renvoi": [
+       "https://dauphine.psl.eu/formations/scolarite/droits-et-tarifs"
+      ]
+     },
+     "base": "non_disponible",
+     "note": ""
+    },
+    {
+     "champ": "insertion",
+     "site": null,
+     "base": null,
+     "note": "site : selon l'université (enquête de l'université) ; base : chiffre NATIONAL de la mention (InserSup), toutes universités confondues. Deux grandeurs différentes, jamais mêlées"
+    },
+    {
+     "champ": "debouches_metiers",
+     "site": null,
+     "base": [],
+     "note": ""
+    },
+    {
+     "champ": "poursuite",
+     "site": [
+      "https://dauphine.psl.eu/formations/licences/dauphine-talents/l2"
+     ],
+     "base": [],
+     "note": ""
+    },
+    {
+     "champ": "programme_ue",
+     "site": 26,
+     "base": null,
+     "note": "la base n'a pas de champ programme"
+    },
+    {
+     "champ": "admission_prerequis",
+     "site": true,
+     "base": null,
+     "note": "la base n'a pas de champ prérequis"
+    },
+    {
+     "champ": "rncp",
+     "site": null,
+     "base": null,
+     "note": ""
+    },
+    {
+     "champ": "type_diplome",
+     "site": [
+      "Diplôme de grand établissement conférant le grade de Licence"
+     ],
+     "base": "autre",
+     "note": ""
+    },
+    {
+     "champ": "intitule",
+     "site": "Talents - 1re année de Licence",
+     "base": "Formation valant grade de licence - Sciences des Organisations - Paris - Talents",
+     "note": ""
+    }
+   ]
+  },
   {
    "url": "https://dauphine.psl.eu/formations/licences/dauphine-talents/l1",
    "base_id": "psup:25822",
@@ -6324,6 +6385,1112 @@
    ]
   },
   {
+   "url": "https://dauphine.psl.eu/formations/licences/l1-sciences-des-organisations",
+   "base_id": "psup:25813",
+   "lignes": [
+    {
+     "champ": "capacite",
+     "site": 620,
+     "base": [
+      null,
+      "2026",
+      "page_publique_parcoursup"
+     ],
+     "note": "site : année universitaire 2026/2027"
+    },
+    {
+     "champ": "alternance",
+     "site": null,
+     "base": 0,
+     "note": ""
+    },
+    {
+     "champ": "frais",
+     "site": {
+      "montants_sur_la_fiche": [],
+      "renvoi": [
+       "https://dauphine.psl.eu/formations/scolarite/droits-et-tarifs"
+      ]
+     },
+     "base": "non_disponible",
+     "note": ""
+    },
+    {
+     "champ": "insertion",
+     "site": null,
+     "base": null,
+     "note": "site : selon l'université (enquête de l'université) ; base : chiffre NATIONAL de la mention (InserSup), toutes universités confondues. Deux grandeurs différentes, jamais mêlées"
+    },
+    {
+     "champ": "debouches_metiers",
+     "site": null,
+     "base": [],
+     "note": ""
+    },
+    {
+     "champ": "poursuite",
+     "site": [],
+     "base": [],
+     "note": ""
+    },
+    {
+     "champ": "programme_ue",
+     "site": null,
+     "base": null,
+     "note": "la base n'a pas de champ programme"
+    },
+    {
+     "champ": "admission_prerequis",
+     "site": true,
+     "base": null,
+     "note": "la base n'a pas de champ prérequis"
+    },
+    {
+     "champ": "rncp",
+     "site": null,
+     "base": null,
+     "note": ""
+    },
+    {
+     "champ": "type_diplome",
+     "site": [
+      "Diplôme de grand établissement conférant le grade de Licence"
+     ],
+     "base": "autre",
+     "note": ""
+    },
+    {
+     "champ": "intitule",
+     "site": "Sciences des organisations Paris - 1re année de Licence",
+     "base": "Formation valant grade de licence - Sciences des Organisations - Paris - Classique",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/masters/comptabilite-controle-audit/m1-comptabilite-controle-audit",
+   "base_id": "mm:1900171MXSQE",
+   "lignes": [
+    {
+     "champ": "capacite",
+     "site": 65,
+     "base": [
+      null,
+      "2026",
+      "page_publique_monmaster"
+     ],
+     "note": "site : année universitaire 2026/2027"
+    },
+    {
+     "champ": "alternance",
+     "site": {
+      "regimes": [
+       "Alternance"
+      ],
+      "onglet_alternance": false
+     },
+     "base": 0,
+     "note": ""
+    },
+    {
+     "champ": "frais",
+     "site": {
+      "montants_sur_la_fiche": [],
+      "renvoi": [
+       "https://dauphine.psl.eu/formations/scolarite/droits-et-tarifs"
+      ]
+     },
+     "base": "non_disponible",
+     "note": ""
+    },
+    {
+     "champ": "insertion",
+     "site": null,
+     "base": [
+      {
+       "portee": "nat:insersup:Master LMD:COMPTABILITE CONTROLE AUDIT",
+       "indicateur": "insertion_nationale_emploi_salarie_fr",
+       "valeur": 83.67,
+       "millesime": "2024",
+       "source": "insersup"
+      },
+      {
+       "portee": "nat:insersup:Master LMD:COMPTABILITE CONTROLE AUDIT",
+       "indicateur": "insertion_nationale_poursuivants",
+       "valeur": 110,
+       "millesime": "2024",
+       "source": "insersup"
+      },
+      {
+       "portee": "nat:insersup:Master LMD:COMPTABILITE CONTROLE AUDIT",
+       "indicateur": "insertion_nationale_sortants",
+       "valeur": 1274,
+       "millesime": "2024",
+       "source": "insersup"
+      }
+     ],
+     "note": "site : selon l'université (enquête de l'université) ; base : chiffre NATIONAL de la mention (InserSup), toutes universités confondues. Deux grandeurs différentes, jamais mêlées"
+    },
+    {
+     "champ": "debouches_metiers",
+     "site": null,
+     "base": [
+      "met:MET.195",
+      "met:MET.196",
+      "met:MET.222",
+      "met:MET.397",
+      "met:MET.410",
+      "met:MET.458",
+      "met:MET.591",
+      "met:MET.81",
+      "met:MET.816",
+      "met:MET.8211",
+      "met:MET.8212"
+     ],
+     "note": ""
+    },
+    {
+     "champ": "poursuite",
+     "site": [
+      "https://dauphine.psl.eu/formations/masters/comptabilite-controle-audit/m2-comptabilite-controle-audit"
+     ],
+     "base": [],
+     "note": ""
+    },
+    {
+     "champ": "programme_ue",
+     "site": 38,
+     "base": null,
+     "note": "la base n'a pas de champ programme"
+    },
+    {
+     "champ": "admission_prerequis",
+     "site": true,
+     "base": null,
+     "note": "la base n'a pas de champ prérequis"
+    },
+    {
+     "champ": "rncp",
+     "site": null,
+     "base": null,
+     "note": ""
+    },
+    {
+     "champ": "type_diplome",
+     "site": [
+      "Diplôme national de Master"
+     ],
+     "base": "master",
+     "note": ""
+    },
+    {
+     "champ": "intitule",
+     "site": "Comptabilité – Contrôle - Audit (CCA) - 1re année de master",
+     "base": "COMPTABILITE-CONTROLE-AUDIT - Comptabilité, Contrôle, Audit (M1 & M2)",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/masters/comptabilite-controle-audit/m1-comptabilite-controle-audit",
+   "base_id": "mm:1900171M3L7T",
+   "lignes": [
+    {
+     "champ": "capacite",
+     "site": 65,
+     "base": [
+      null,
+      "2026",
+      "page_publique_monmaster"
+     ],
+     "note": "site : année universitaire 2026/2027"
+    },
+    {
+     "champ": "alternance",
+     "site": {
+      "regimes": [
+       "Alternance"
+      ],
+      "onglet_alternance": false
+     },
+     "base": 1,
+     "note": ""
+    },
+    {
+     "champ": "frais",
+     "site": {
+      "montants_sur_la_fiche": [],
+      "renvoi": [
+       "https://dauphine.psl.eu/formations/scolarite/droits-et-tarifs"
+      ]
+     },
+     "base": "non_disponible",
+     "note": ""
+    },
+    {
+     "champ": "insertion",
+     "site": null,
+     "base": [
+      {
+       "portee": "nat:insersup:Master LMD:COMPTABILITE CONTROLE AUDIT",
+       "indicateur": "insertion_nationale_emploi_salarie_fr",
+       "valeur": 83.67,
+       "millesime": "2024",
+       "source": "insersup"
+      },
+      {
+       "portee": "nat:insersup:Master LMD:COMPTABILITE CONTROLE AUDIT",
+       "indicateur": "insertion_nationale_poursuivants",
+       "valeur": 110,
+       "millesime": "2024",
+       "source": "insersup"
+      },
+      {
+       "portee": "nat:insersup:Master LMD:COMPTABILITE CONTROLE AUDIT",
+       "indicateur": "insertion_nationale_sortants",
+       "valeur": 1274,
+       "millesime": "2024",
+       "source": "insersup"
+      }
+     ],
+     "note": "site : selon l'université (enquête de l'université) ; base : chiffre NATIONAL de la mention (InserSup), toutes universités confondues. Deux grandeurs différentes, jamais mêlées"
+    },
+    {
+     "champ": "debouches_metiers",
+     "site": null,
+     "base": [
+      "met:MET.195",
+      "met:MET.196",
+      "met:MET.222",
+      "met:MET.397",
+      "met:MET.410",
+      "met:MET.458",
+      "met:MET.591",
+      "met:MET.81",
+      "met:MET.816",
+      "met:MET.8211",
+      "met:MET.8212"
+     ],
+     "note": ""
+    },
+    {
+     "champ": "poursuite",
+     "site": [
+      "https://dauphine.psl.eu/formations/masters/comptabilite-controle-audit/m2-comptabilite-controle-audit"
+     ],
+     "base": [],
+     "note": ""
+    },
+    {
+     "champ": "programme_ue",
+     "site": 38,
+     "base": null,
+     "note": "la base n'a pas de champ programme"
+    },
+    {
+     "champ": "admission_prerequis",
+     "site": true,
+     "base": null,
+     "note": "la base n'a pas de champ prérequis"
+    },
+    {
+     "champ": "rncp",
+     "site": null,
+     "base": null,
+     "note": ""
+    },
+    {
+     "champ": "type_diplome",
+     "site": [
+      "Diplôme national de Master"
+     ],
+     "base": "master",
+     "note": ""
+    },
+    {
+     "champ": "intitule",
+     "site": "Comptabilité – Contrôle - Audit (CCA) - 1re année de master",
+     "base": "COMPTABILITE-CONTROLE-AUDIT - Comptabilité, Contrôle, Audit (M1 & M2)",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/1re-annee-de-master-droit-des-affaires-et-fiscalite",
+   "base_id": "mm:2500007HNXBG",
+   "lignes": [
+    {
+     "champ": "capacite",
+     "site": 45,
+     "base": [
+      null,
+      "2026",
+      "page_publique_monmaster"
+     ],
+     "note": "site : année universitaire 2026/2027"
+    },
+    {
+     "champ": "alternance",
+     "site": null,
+     "base": 0,
+     "note": ""
+    },
+    {
+     "champ": "frais",
+     "site": {
+      "montants_sur_la_fiche": [],
+      "renvoi": [
+       "https://dauphine.psl.eu/formations/scolarite/droits-et-tarifs"
+      ]
+     },
+     "base": "non_disponible",
+     "note": ""
+    },
+    {
+     "champ": "insertion",
+     "site": null,
+     "base": [
+      {
+       "portee": "nat:insersup:Master LMD:DROIT DES AFFAIRES",
+       "indicateur": "insertion_nationale_emploi_salarie_fr",
+       "valeur": 60.77,
+       "millesime": "2024",
+       "source": "insersup"
+      },
+      {
+       "portee": "nat:insersup:Master LMD:DROIT DES AFFAIRES",
+       "indicateur": "insertion_nationale_poursuivants",
+       "valeur": 1599,
+       "millesime": "2024",
+       "source": "insersup"
+      },
+      {
+       "portee": "nat:insersup:Master LMD:DROIT DES AFFAIRES",
+       "indicateur": "insertion_nationale_sortants",
+       "valeur": 1787,
+       "millesime": "2024",
+       "source": "insersup"
+      }
+     ],
+     "note": "site : selon l'université (enquête de l'université) ; base : chiffre NATIONAL de la mention (InserSup), toutes universités confondues. Deux grandeurs différentes, jamais mêlées"
+    },
+    {
+     "champ": "debouches_metiers",
+     "site": null,
+     "base": [
+      "met:MET.1190",
+      "met:MET.1192",
+      "met:MET.8102",
+      "met:MET.82",
+      "met:MET.8213"
+     ],
+     "note": ""
+    },
+    {
+     "champ": "poursuite",
+     "site": [
+      "https://dauphine.psl.eu/formations/masters/droit-des-affaires/1re-annee-de-master-droit-des-affaires-et-fiscalite/cliniques-juridiques",
+      "https://dauphine.psl.eu/formations/masters/droit-des-affaires/2e-annee-de-master-droit-des-affaires",
+      "https://dauphine.psl.eu/formations/masters/droit-des-affaires/2e-annee-de-master-fiscalite-de-lentreprise",
+      "https://dauphine.psl.eu/formations/masters/droit-des-affaires/2e-annee-de-master-administration-gouvernance-et-droit-fiscal",
+      "https://dauphine.psl.eu/formations/masters/droit-des-affaires/2e-annee-de-master-ingenierie-juridique-et-fiscale-du-dirigeant",
+      "https://dauphine.psl.eu/formations/masters/droit-des-affaires/2e-annee-de-master-droit-des-assurances"
+     ],
+     "base": [],
+     "note": ""
+    },
+    {
+     "champ": "programme_ue",
+     "site": 26,
+     "base": null,
+     "note": "la base n'a pas de champ programme"
+    },
+    {
+     "champ": "admission_prerequis",
+     "site": true,
+     "base": null,
+     "note": "la base n'a pas de champ prérequis"
+    },
+    {
+     "champ": "rncp",
+     "site": null,
+     "base": null,
+     "note": ""
+    },
+    {
+     "champ": "type_diplome",
+     "site": [
+      "Diplôme national de Master"
+     ],
+     "base": "master",
+     "note": ""
+    },
+    {
+     "champ": "intitule",
+     "site": "Droit des affaires et fiscalité - 1re année de Master",
+     "base": "DROIT DES AFFAIRES - Droit des affaires et fiscalité (M1)",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/1re-annee-de-master-droit-europeen-et-international-des-affaires",
+   "base_id": "mm:2500007HYJRV",
+   "lignes": [
+    {
+     "champ": "capacite",
+     "site": 20,
+     "base": [
+      null,
+      "2026",
+      "page_publique_monmaster"
+     ],
+     "note": "site : année universitaire 2026/2027"
+    },
+    {
+     "champ": "alternance",
+     "site": null,
+     "base": 0,
+     "note": ""
+    },
+    {
+     "champ": "frais",
+     "site": {
+      "montants_sur_la_fiche": [],
+      "renvoi": [
+       "https://dauphine.psl.eu/formations/scolarite/droits-et-tarifs"
+      ]
+     },
+     "base": "non_disponible",
+     "note": ""
+    },
+    {
+     "champ": "insertion",
+     "site": null,
+     "base": [
+      {
+       "portee": "nat:insersup:Master LMD:DROIT DES AFFAIRES",
+       "indicateur": "insertion_nationale_emploi_salarie_fr",
+       "valeur": 60.77,
+       "millesime": "2024",
+       "source": "insersup"
+      },
+      {
+       "portee": "nat:insersup:Master LMD:DROIT DES AFFAIRES",
+       "indicateur": "insertion_nationale_poursuivants",
+       "valeur": 1599,
+       "millesime": "2024",
+       "source": "insersup"
+      },
+      {
+       "portee": "nat:insersup:Master LMD:DROIT DES AFFAIRES",
+       "indicateur": "insertion_nationale_sortants",
+       "valeur": 1787,
+       "millesime": "2024",
+       "source": "insersup"
+      }
+     ],
+     "note": "site : selon l'université (enquête de l'université) ; base : chiffre NATIONAL de la mention (InserSup), toutes universités confondues. Deux grandeurs différentes, jamais mêlées"
+    },
+    {
+     "champ": "debouches_metiers",
+     "site": null,
+     "base": [
+      "met:MET.1190",
+      "met:MET.1192",
+      "met:MET.8102",
+      "met:MET.82",
+      "met:MET.8213"
+     ],
+     "note": ""
+    },
+    {
+     "champ": "poursuite",
+     "site": [
+      "https://dauphine.psl.eu/formations/masters/droit-des-affaires/1re-annee-de-master-droit-des-affaires-et-fiscalite/cliniques-juridiques-1",
+      "https://dauphine.psl.eu/formations/masters/droit-des-affaires/2e-annee-de-master-droit-europeen-et-international-des-affaires"
+     ],
+     "base": [],
+     "note": ""
+    },
+    {
+     "champ": "programme_ue",
+     "site": 17,
+     "base": null,
+     "note": "la base n'a pas de champ programme"
+    },
+    {
+     "champ": "admission_prerequis",
+     "site": true,
+     "base": null,
+     "note": "la base n'a pas de champ prérequis"
+    },
+    {
+     "champ": "rncp",
+     "site": null,
+     "base": null,
+     "note": ""
+    },
+    {
+     "champ": "type_diplome",
+     "site": [
+      "Diplôme national de Master"
+     ],
+     "base": "master",
+     "note": ""
+    },
+    {
+     "champ": "intitule",
+     "site": "Droit européen et international des affaires - 1re année de Master",
+     "base": "DROIT DES AFFAIRES - Droit des affaires européen et international (M1)",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/masters/droit-entreprise/m1-droit-entreprise",
+   "base_id": "mm:2500008JGK5X",
+   "lignes": [
+    {
+     "champ": "capacite",
+     "site": 30,
+     "base": [
+      null,
+      "2026",
+      "page_publique_monmaster"
+     ],
+     "note": "site : année universitaire 2026/2027"
+    },
+    {
+     "champ": "alternance",
+     "site": null,
+     "base": 0,
+     "note": ""
+    },
+    {
+     "champ": "frais",
+     "site": {
+      "montants_sur_la_fiche": [],
+      "renvoi": [
+       "https://dauphine.psl.eu/formations/scolarite/droits-et-tarifs"
+      ]
+     },
+     "base": "non_disponible",
+     "note": ""
+    },
+    {
+     "champ": "insertion",
+     "site": null,
+     "base": [
+      {
+       "portee": "nat:insersup:Master LMD:DROIT DE L ENTREPRISE",
+       "indicateur": "insertion_nationale_emploi_salarie_fr",
+       "valeur": 75.63,
+       "millesime": "2024",
+       "source": "insersup"
+      },
+      {
+       "portee": "nat:insersup:Master LMD:DROIT DE L ENTREPRISE",
+       "indicateur": "insertion_nationale_poursuivants",
+       "valeur": 170,
+       "millesime": "2024",
+       "source": "insersup"
+      },
+      {
+       "portee": "nat:insersup:Master LMD:DROIT DE L ENTREPRISE",
+       "indicateur": "insertion_nationale_sortants",
+       "valeur": 279,
+       "millesime": "2024",
+       "source": "insersup"
+      }
+     ],
+     "note": "site : selon l'université (enquête de l'université) ; base : chiffre NATIONAL de la mention (InserSup), toutes universités confondues. Deux grandeurs différentes, jamais mêlées"
+    },
+    {
+     "champ": "debouches_metiers",
+     "site": null,
+     "base": [
+      "met:MET.1190",
+      "met:MET.8102"
+     ],
+     "note": ""
+    },
+    {
+     "champ": "poursuite",
+     "site": [
+      "https://dauphine.psl.eu/formations/masters/droit-entreprise/2e-annee-de-master-droits-et-responsabilite-societale-des-entreprises-122",
+      "https://dauphine.psl.eu/formations/masters/droit-entreprise/2e-annee-de-master-juriste-financier-259"
+     ],
+     "base": [],
+     "note": ""
+    },
+    {
+     "champ": "programme_ue",
+     "site": 18,
+     "base": null,
+     "note": "la base n'a pas de champ programme"
+    },
+    {
+     "champ": "admission_prerequis",
+     "site": true,
+     "base": null,
+     "note": "la base n'a pas de champ prérequis"
+    },
+    {
+     "champ": "rncp",
+     "site": null,
+     "base": null,
+     "note": ""
+    },
+    {
+     "champ": "type_diplome",
+     "site": [
+      "Diplôme national de Master"
+     ],
+     "base": "master",
+     "note": ""
+    },
+    {
+     "champ": "intitule",
+     "site": "Droit de l'Entreprise - 1re année de Master",
+     "base": "DROIT DE L'ENTREPRISE - Droit de l'entreprise (M1)",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/masters/droit-notarial/1re-annee-de-master-droit-notarial",
+   "base_id": "mm:2400204X5FY4",
+   "lignes": [
+    {
+     "champ": "capacite",
+     "site": 30,
+     "base": [
+      null,
+      "2026",
+      "page_publique_monmaster"
+     ],
+     "note": "site : année universitaire 2026/2027"
+    },
+    {
+     "champ": "alternance",
+     "site": {
+      "regimes": [
+       "Alternance"
+      ],
+      "onglet_alternance": false
+     },
+     "base": 0,
+     "note": ""
+    },
+    {
+     "champ": "frais",
+     "site": {
+      "montants_sur_la_fiche": [],
+      "renvoi": [
+       "https://dauphine.psl.eu/formations/scolarite/droits-et-tarifs"
+      ]
+     },
+     "base": "non_disponible",
+     "note": ""
+    },
+    {
+     "champ": "insertion",
+     "site": null,
+     "base": [
+      {
+       "portee": "nat:insersup:Master LMD:DROIT NOTARIAL",
+       "indicateur": "insertion_nationale_emploi_salarie_fr",
+       "valeur": 92,
+       "millesime": "2024",
+       "source": "insersup"
+      },
+      {
+       "portee": "nat:insersup:Master LMD:DROIT NOTARIAL",
+       "indicateur": "insertion_nationale_poursuivants",
+       "valeur": 556,
+       "millesime": "2024",
+       "source": "insersup"
+      },
+      {
+       "portee": "nat:insersup:Master LMD:DROIT NOTARIAL",
+       "indicateur": "insertion_nationale_sortants",
+       "valeur": 150,
+       "millesime": "2024",
+       "source": "insersup"
+      }
+     ],
+     "note": "site : selon l'université (enquête de l'université) ; base : chiffre NATIONAL de la mention (InserSup), toutes universités confondues. Deux grandeurs différentes, jamais mêlées"
+    },
+    {
+     "champ": "debouches_metiers",
+     "site": null,
+     "base": [],
+     "note": ""
+    },
+    {
+     "champ": "poursuite",
+     "site": [
+      "https://dauphine.psl.eu/formations/masters/droit-notarial/2e-annee-de-master-droit-notarial"
+     ],
+     "base": [],
+     "note": ""
+    },
+    {
+     "champ": "programme_ue",
+     "site": 15,
+     "base": null,
+     "note": "la base n'a pas de champ programme"
+    },
+    {
+     "champ": "admission_prerequis",
+     "site": true,
+     "base": null,
+     "note": "la base n'a pas de champ prérequis"
+    },
+    {
+     "champ": "rncp",
+     "site": null,
+     "base": null,
+     "note": ""
+    },
+    {
+     "champ": "type_diplome",
+     "site": [
+      "Diplôme national de Master"
+     ],
+     "base": "master",
+     "note": ""
+    },
+    {
+     "champ": "intitule",
+     "site": "Droit Notarial - 1re année de Master",
+     "base": "DROIT NOTARIAL - Droit notarial (M1 / M2)",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/masters/droit-public/1re-annee-de-master-droit-public",
+   "base_id": "mm:2500014RSNMP",
+   "lignes": [
+    {
+     "champ": "capacite",
+     "site": 35,
+     "base": [
+      null,
+      "2026",
+      "page_publique_monmaster"
+     ],
+     "note": "site : année universitaire 2026/2027"
+    },
+    {
+     "champ": "alternance",
+     "site": {
+      "regimes": [
+       "Alternance"
+      ],
+      "onglet_alternance": false
+     },
+     "base": 1,
+     "note": ""
+    },
+    {
+     "champ": "frais",
+     "site": {
+      "montants_sur_la_fiche": [],
+      "renvoi": [
+       "https://dauphine.psl.eu/formations/scolarite/droits-et-tarifs"
+      ]
+     },
+     "base": "non_disponible",
+     "note": ""
+    },
+    {
+     "champ": "insertion",
+     "site": null,
+     "base": [
+      {
+       "portee": "nat:insersup:Master LMD:DROIT PUBLIC",
+       "indicateur": "insertion_nationale_emploi_salarie_fr",
+       "valeur": 72.86,
+       "millesime": "2024",
+       "source": "insersup"
+      },
+      {
+       "portee": "nat:insersup:Master LMD:DROIT PUBLIC",
+       "indicateur": "insertion_nationale_poursuivants",
+       "valeur": 874,
+       "millesime": "2024",
+       "source": "insersup"
+      },
+      {
+       "portee": "nat:insersup:Master LMD:DROIT PUBLIC",
+       "indicateur": "insertion_nationale_sortants",
+       "valeur": 1356,
+       "millesime": "2024",
+       "source": "insersup"
+      }
+     ],
+     "note": "site : selon l'université (enquête de l'université) ; base : chiffre NATIONAL de la mention (InserSup), toutes universités confondues. Deux grandeurs différentes, jamais mêlées"
+    },
+    {
+     "champ": "debouches_metiers",
+     "site": null,
+     "base": [
+      "met:MET.1190",
+      "met:MET.8102",
+      "met:MET.8230"
+     ],
+     "note": ""
+    },
+    {
+     "champ": "poursuite",
+     "site": [
+      "https://dauphine.psl.eu/formations/masters/droit-public/2e-annee-de-master-droit-et-regulation-des-marches-291",
+      "https://dauphine.psl.eu/formations/masters/droit/m2-droit-du-plaidoyer-et-affaires-publiques"
+     ],
+     "base": [],
+     "note": ""
+    },
+    {
+     "champ": "programme_ue",
+     "site": 21,
+     "base": null,
+     "note": "la base n'a pas de champ programme"
+    },
+    {
+     "champ": "admission_prerequis",
+     "site": true,
+     "base": null,
+     "note": "la base n'a pas de champ prérequis"
+    },
+    {
+     "champ": "rncp",
+     "site": null,
+     "base": null,
+     "note": ""
+    },
+    {
+     "champ": "type_diplome",
+     "site": [
+      "Diplôme national de Master"
+     ],
+     "base": "master",
+     "note": ""
+    },
+    {
+     "champ": "intitule",
+     "site": "Droit public - 1re année de Master",
+     "base": "DROIT PUBLIC - Droit public (M1)",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/masters/droit-public/1re-annee-de-master-droit-public",
+   "base_id": "mm:2500014R1MXE",
+   "lignes": [
+    {
+     "champ": "capacite",
+     "site": 35,
+     "base": [
+      null,
+      "2026",
+      "page_publique_monmaster"
+     ],
+     "note": "site : année universitaire 2026/2027"
+    },
+    {
+     "champ": "alternance",
+     "site": {
+      "regimes": [
+       "Alternance"
+      ],
+      "onglet_alternance": false
+     },
+     "base": 0,
+     "note": ""
+    },
+    {
+     "champ": "frais",
+     "site": {
+      "montants_sur_la_fiche": [],
+      "renvoi": [
+       "https://dauphine.psl.eu/formations/scolarite/droits-et-tarifs"
+      ]
+     },
+     "base": "non_disponible",
+     "note": ""
+    },
+    {
+     "champ": "insertion",
+     "site": null,
+     "base": [
+      {
+       "portee": "nat:insersup:Master LMD:DROIT PUBLIC",
+       "indicateur": "insertion_nationale_emploi_salarie_fr",
+       "valeur": 72.86,
+       "millesime": "2024",
+       "source": "insersup"
+      },
+      {
+       "portee": "nat:insersup:Master LMD:DROIT PUBLIC",
+       "indicateur": "insertion_nationale_poursuivants",
+       "valeur": 874,
+       "millesime": "2024",
+       "source": "insersup"
+      },
+      {
+       "portee": "nat:insersup:Master LMD:DROIT PUBLIC",
+       "indicateur": "insertion_nationale_sortants",
+       "valeur": 1356,
+       "millesime": "2024",
+       "source": "insersup"
+      }
+     ],
+     "note": "site : selon l'université (enquête de l'université) ; base : chiffre NATIONAL de la mention (InserSup), toutes universités confondues. Deux grandeurs différentes, jamais mêlées"
+    },
+    {
+     "champ": "debouches_metiers",
+     "site": null,
+     "base": [
+      "met:MET.1190",
+      "met:MET.8102",
+      "met:MET.8230"
+     ],
+     "note": ""
+    },
+    {
+     "champ": "poursuite",
+     "site": [
+      "https://dauphine.psl.eu/formations/masters/droit-public/2e-annee-de-master-droit-et-regulation-des-marches-291",
+      "https://dauphine.psl.eu/formations/masters/droit/m2-droit-du-plaidoyer-et-affaires-publiques"
+     ],
+     "base": [],
+     "note": ""
+    },
+    {
+     "champ": "programme_ue",
+     "site": 21,
+     "base": null,
+     "note": "la base n'a pas de champ programme"
+    },
+    {
+     "champ": "admission_prerequis",
+     "site": true,
+     "base": null,
+     "note": "la base n'a pas de champ prérequis"
+    },
+    {
+     "champ": "rncp",
+     "site": null,
+     "base": null,
+     "note": ""
+    },
+    {
+     "champ": "type_diplome",
+     "site": [
+      "Diplôme national de Master"
+     ],
+     "base": "master",
+     "note": ""
+    },
+    {
+     "champ": "intitule",
+     "site": "Droit public - 1re année de Master",
+     "base": "DROIT PUBLIC - Droit public (M1)",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/masters/economie-et-gestion-de-la-sante/m1",
+   "base_id": "mm:1900326EWXSM",
+   "lignes": [
+    {
+     "champ": "capacite",
+     "site": 25,
+     "base": [
+      null,
+      "2026",
+      "page_publique_monmaster"
+     ],
+     "note": "site : année universitaire 2026/2027"
+    },
+    {
+     "champ": "alternance",
+     "site": null,
+     "base": 0,
+     "note": ""
+    },
+    {
+     "champ": "frais",
+     "site": {
+      "montants_sur_la_fiche": [],
+      "renvoi": [
+       "https://dauphine.psl.eu/formations/scolarite/droits-et-tarifs"
+      ]
+     },
+     "base": "non_disponible",
+     "note": ""
+    },
+    {
+     "champ": "insertion",
+     "site": null,
+     "base": null,
+     "note": "site : selon l'université (enquête de l'université) ; base : chiffre NATIONAL de la mention (InserSup), toutes universités confondues. Deux grandeurs différentes, jamais mêlées"
+    },
+    {
+     "champ": "debouches_metiers",
+     "site": null,
+     "base": [],
+     "note": ""
+    },
+    {
+     "champ": "poursuite",
+     "site": [
+      "https://dauphine.psl.eu/formations/masters/economie-et-gestion-de-la-sante/m2-economie-et-gestion-des-organisations-sanitaires-et-medico-sociales",
+      "https://dauphine.psl.eu/formations/masters/economie-et-gestion-de-la-sante/m2-evaluation-medico-economique-et-acces-marche"
+     ],
+     "base": [],
+     "note": ""
+    },
+    {
+     "champ": "programme_ue",
+     "site": 44,
+     "base": null,
+     "note": "la base n'a pas de champ programme"
+    },
+    {
+     "champ": "admission_prerequis",
+     "site": true,
+     "base": null,
+     "note": "la base n'a pas de champ prérequis"
+    },
+    {
+     "champ": "rncp",
+     "site": null,
+     "base": null,
+     "note": ""
+    },
+    {
+     "champ": "type_diplome",
+     "site": [
+      "Diplôme national de Master"
+     ],
+     "base": "master",
+     "note": ""
+    },
+    {
+     "champ": "intitule",
+     "site": "Économie et gestion de la santé - 1re année de Master",
+     "base": "ECONOMIE ET GESTION DE LA SANTE - Economie et Gestion de la santé (M1)",
+     "note": ""
+    }
+   ]
+  },
+  {
    "url": "https://dauphine.psl.eu/formations/masters/informatique/m1-informatique-decisions-donnees",
    "base_id": "mm:2500011NR64D",
    "lignes": [
@@ -6460,6 +7627,117 @@
      "champ": "intitule",
      "site": "Informatique, Décision, Données - 1re année de Master",
      "base": "INFORMATIQUE - Informatique, Décision, Données / IDD (M1)",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/masters/management-innovation/m1",
+   "base_id": "mm:1900205YCLQU",
+   "lignes": [
+    {
+     "champ": "capacite",
+     "site": 16,
+     "base": [
+      null,
+      "2026",
+      "page_publique_monmaster"
+     ],
+     "note": "site : année universitaire 2026/2027"
+    },
+    {
+     "champ": "alternance",
+     "site": null,
+     "base": 0,
+     "note": ""
+    },
+    {
+     "champ": "frais",
+     "site": {
+      "montants_sur_la_fiche": [],
+      "renvoi": [
+       "https://dauphine.psl.eu/formations/scolarite/droits-et-tarifs"
+      ]
+     },
+     "base": "non_disponible",
+     "note": ""
+    },
+    {
+     "champ": "insertion",
+     "site": null,
+     "base": [
+      {
+       "portee": "nat:insersup:Master LMD:MANAGEMENT DE L INNOVATION",
+       "indicateur": "insertion_nationale_emploi_salarie_fr",
+       "valeur": 60,
+       "millesime": "2024",
+       "source": "insersup"
+      },
+      {
+       "portee": "nat:insersup:Master LMD:MANAGEMENT DE L INNOVATION",
+       "indicateur": "insertion_nationale_poursuivants",
+       "valeur": 79,
+       "millesime": "2024",
+       "source": "insersup"
+      },
+      {
+       "portee": "nat:insersup:Master LMD:MANAGEMENT DE L INNOVATION",
+       "indicateur": "insertion_nationale_sortants",
+       "valeur": 460,
+       "millesime": "2024",
+       "source": "insersup"
+      }
+     ],
+     "note": "site : selon l'université (enquête de l'université) ; base : chiffre NATIONAL de la mention (InserSup), toutes universités confondues. Deux grandeurs différentes, jamais mêlées"
+    },
+    {
+     "champ": "debouches_metiers",
+     "site": null,
+     "base": [
+      "met:MET.218",
+      "met:MET.284",
+      "met:MET.7959"
+     ],
+     "note": ""
+    },
+    {
+     "champ": "poursuite",
+     "site": [
+      "https://dauphine.psl.eu/formations/masters/management-innovation/m2-management-de-la-technologie-et-de-innovation"
+     ],
+     "base": [],
+     "note": ""
+    },
+    {
+     "champ": "programme_ue",
+     "site": 24,
+     "base": null,
+     "note": "la base n'a pas de champ programme"
+    },
+    {
+     "champ": "admission_prerequis",
+     "site": true,
+     "base": null,
+     "note": "la base n'a pas de champ prérequis"
+    },
+    {
+     "champ": "rncp",
+     "site": null,
+     "base": null,
+     "note": ""
+    },
+    {
+     "champ": "type_diplome",
+     "site": [
+      "Diplôme national de Master"
+     ],
+     "base": "master",
+     "note": ""
+    },
+    {
+     "champ": "intitule",
+     "site": "Management de l'innovation - 1re année de Master",
+     "base": "MANAGEMENT DE L'INNOVATION - Management de l'innovation (M1)",
      "note": ""
     }
    ]
@@ -7081,6 +8359,564 @@
      "note": ""
     }
    ]
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/masters/politiques-publiques/m1-politiques-publiques",
+   "base_id": "mm:1900118D8JZ6",
+   "lignes": [
+    {
+     "champ": "capacite",
+     "site": 100,
+     "base": [
+      null,
+      "2026",
+      "page_publique_monmaster"
+     ],
+     "note": "site : année universitaire 2026/2027"
+    },
+    {
+     "champ": "alternance",
+     "site": null,
+     "base": 0,
+     "note": ""
+    },
+    {
+     "champ": "frais",
+     "site": {
+      "montants_sur_la_fiche": [],
+      "renvoi": [
+       "https://dauphine.psl.eu/formations/scolarite/droits-et-tarifs"
+      ]
+     },
+     "base": "non_disponible",
+     "note": ""
+    },
+    {
+     "champ": "insertion",
+     "site": null,
+     "base": [
+      {
+       "portee": "nat:insersup:Master LMD:POLITIQUES PUBLIQUES",
+       "indicateur": "insertion_nationale_emploi_salarie_fr",
+       "valeur": 68.67,
+       "millesime": "2024",
+       "source": "insersup"
+      },
+      {
+       "portee": "nat:insersup:Master LMD:POLITIQUES PUBLIQUES",
+       "indicateur": "insertion_nationale_poursuivants",
+       "valeur": 51,
+       "millesime": "2024",
+       "source": "insersup"
+      },
+      {
+       "portee": "nat:insersup:Master LMD:POLITIQUES PUBLIQUES",
+       "indicateur": "insertion_nationale_sortants",
+       "valeur": 150,
+       "millesime": "2024",
+       "source": "insersup"
+      }
+     ],
+     "note": "site : selon l'université (enquête de l'université) ; base : chiffre NATIONAL de la mention (InserSup), toutes universités confondues. Deux grandeurs différentes, jamais mêlées"
+    },
+    {
+     "champ": "debouches_metiers",
+     "site": null,
+     "base": [
+      "met:MET.8230"
+     ],
+     "note": ""
+    },
+    {
+     "champ": "poursuite",
+     "site": [
+      "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-carrieres-publiques-et-grands-concours",
+      "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-politiques-entreprises-et-responsabilites-sociales",
+      "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-politiques-publiques-et-opinion",
+      "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-politiques-urbaines-et-gouvernance-des-territoires"
+     ],
+     "base": [],
+     "note": ""
+    },
+    {
+     "champ": "programme_ue",
+     "site": 95,
+     "base": null,
+     "note": "la base n'a pas de champ programme"
+    },
+    {
+     "champ": "admission_prerequis",
+     "site": true,
+     "base": null,
+     "note": "la base n'a pas de champ prérequis"
+    },
+    {
+     "champ": "rncp",
+     "site": null,
+     "base": null,
+     "note": ""
+    },
+    {
+     "champ": "type_diplome",
+     "site": [
+      "Diplôme national de Master"
+     ],
+     "base": "master",
+     "note": ""
+    },
+    {
+     "champ": "intitule",
+     "site": "Politiques Publiques - 1re année de Master",
+     "base": "POLITIQUES PUBLIQUES - Politiques publiques (M1)",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/masters/politiques-publiques/m1-politiques-publiques",
+   "base_id": "mm:1900118DZAQI",
+   "lignes": [
+    {
+     "champ": "capacite",
+     "site": 100,
+     "base": [
+      null,
+      "2026",
+      "page_publique_monmaster"
+     ],
+     "note": "site : année universitaire 2026/2027"
+    },
+    {
+     "champ": "alternance",
+     "site": null,
+     "base": 0,
+     "note": ""
+    },
+    {
+     "champ": "frais",
+     "site": {
+      "montants_sur_la_fiche": [],
+      "renvoi": [
+       "https://dauphine.psl.eu/formations/scolarite/droits-et-tarifs"
+      ]
+     },
+     "base": "non_disponible",
+     "note": ""
+    },
+    {
+     "champ": "insertion",
+     "site": null,
+     "base": [
+      {
+       "portee": "nat:insersup:Master LMD:POLITIQUES PUBLIQUES",
+       "indicateur": "insertion_nationale_emploi_salarie_fr",
+       "valeur": 68.67,
+       "millesime": "2024",
+       "source": "insersup"
+      },
+      {
+       "portee": "nat:insersup:Master LMD:POLITIQUES PUBLIQUES",
+       "indicateur": "insertion_nationale_poursuivants",
+       "valeur": 51,
+       "millesime": "2024",
+       "source": "insersup"
+      },
+      {
+       "portee": "nat:insersup:Master LMD:POLITIQUES PUBLIQUES",
+       "indicateur": "insertion_nationale_sortants",
+       "valeur": 150,
+       "millesime": "2024",
+       "source": "insersup"
+      }
+     ],
+     "note": "site : selon l'université (enquête de l'université) ; base : chiffre NATIONAL de la mention (InserSup), toutes universités confondues. Deux grandeurs différentes, jamais mêlées"
+    },
+    {
+     "champ": "debouches_metiers",
+     "site": null,
+     "base": [
+      "met:MET.8230"
+     ],
+     "note": ""
+    },
+    {
+     "champ": "poursuite",
+     "site": [
+      "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-carrieres-publiques-et-grands-concours",
+      "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-politiques-entreprises-et-responsabilites-sociales",
+      "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-politiques-publiques-et-opinion",
+      "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-politiques-urbaines-et-gouvernance-des-territoires"
+     ],
+     "base": [],
+     "note": ""
+    },
+    {
+     "champ": "programme_ue",
+     "site": 95,
+     "base": null,
+     "note": "la base n'a pas de champ programme"
+    },
+    {
+     "champ": "admission_prerequis",
+     "site": true,
+     "base": null,
+     "note": "la base n'a pas de champ prérequis"
+    },
+    {
+     "champ": "rncp",
+     "site": null,
+     "base": null,
+     "note": ""
+    },
+    {
+     "champ": "type_diplome",
+     "site": [
+      "Diplôme national de Master"
+     ],
+     "base": "master",
+     "note": ""
+    },
+    {
+     "champ": "intitule",
+     "site": "Politiques Publiques - 1re année de Master",
+     "base": "POLITIQUES PUBLIQUES - Politiques publiques (M1)",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/masters/politiques-publiques/m1-politiques-publiques",
+   "base_id": "mm:1900118DHP4Y",
+   "lignes": [
+    {
+     "champ": "capacite",
+     "site": 100,
+     "base": [
+      null,
+      "2026",
+      "page_publique_monmaster"
+     ],
+     "note": "site : année universitaire 2026/2027"
+    },
+    {
+     "champ": "alternance",
+     "site": null,
+     "base": 0,
+     "note": ""
+    },
+    {
+     "champ": "frais",
+     "site": {
+      "montants_sur_la_fiche": [],
+      "renvoi": [
+       "https://dauphine.psl.eu/formations/scolarite/droits-et-tarifs"
+      ]
+     },
+     "base": "non_disponible",
+     "note": ""
+    },
+    {
+     "champ": "insertion",
+     "site": null,
+     "base": [
+      {
+       "portee": "nat:insersup:Master LMD:POLITIQUES PUBLIQUES",
+       "indicateur": "insertion_nationale_emploi_salarie_fr",
+       "valeur": 68.67,
+       "millesime": "2024",
+       "source": "insersup"
+      },
+      {
+       "portee": "nat:insersup:Master LMD:POLITIQUES PUBLIQUES",
+       "indicateur": "insertion_nationale_poursuivants",
+       "valeur": 51,
+       "millesime": "2024",
+       "source": "insersup"
+      },
+      {
+       "portee": "nat:insersup:Master LMD:POLITIQUES PUBLIQUES",
+       "indicateur": "insertion_nationale_sortants",
+       "valeur": 150,
+       "millesime": "2024",
+       "source": "insersup"
+      }
+     ],
+     "note": "site : selon l'université (enquête de l'université) ; base : chiffre NATIONAL de la mention (InserSup), toutes universités confondues. Deux grandeurs différentes, jamais mêlées"
+    },
+    {
+     "champ": "debouches_metiers",
+     "site": null,
+     "base": [
+      "met:MET.8230"
+     ],
+     "note": ""
+    },
+    {
+     "champ": "poursuite",
+     "site": [
+      "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-carrieres-publiques-et-grands-concours",
+      "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-politiques-entreprises-et-responsabilites-sociales",
+      "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-politiques-publiques-et-opinion",
+      "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-politiques-urbaines-et-gouvernance-des-territoires"
+     ],
+     "base": [],
+     "note": ""
+    },
+    {
+     "champ": "programme_ue",
+     "site": 95,
+     "base": null,
+     "note": "la base n'a pas de champ programme"
+    },
+    {
+     "champ": "admission_prerequis",
+     "site": true,
+     "base": null,
+     "note": "la base n'a pas de champ prérequis"
+    },
+    {
+     "champ": "rncp",
+     "site": null,
+     "base": null,
+     "note": ""
+    },
+    {
+     "champ": "type_diplome",
+     "site": [
+      "Diplôme national de Master"
+     ],
+     "base": "master",
+     "note": ""
+    },
+    {
+     "champ": "intitule",
+     "site": "Politiques Publiques - 1re année de Master",
+     "base": "POLITIQUES PUBLIQUES - Politiques publiques (M1)",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/masters/politiques-publiques/m1-politiques-publiques",
+   "base_id": "mm:1900118DTK4J",
+   "lignes": [
+    {
+     "champ": "capacite",
+     "site": 100,
+     "base": [
+      null,
+      "2026",
+      "page_publique_monmaster"
+     ],
+     "note": "site : année universitaire 2026/2027"
+    },
+    {
+     "champ": "alternance",
+     "site": null,
+     "base": 0,
+     "note": ""
+    },
+    {
+     "champ": "frais",
+     "site": {
+      "montants_sur_la_fiche": [],
+      "renvoi": [
+       "https://dauphine.psl.eu/formations/scolarite/droits-et-tarifs"
+      ]
+     },
+     "base": "non_disponible",
+     "note": ""
+    },
+    {
+     "champ": "insertion",
+     "site": null,
+     "base": [
+      {
+       "portee": "nat:insersup:Master LMD:POLITIQUES PUBLIQUES",
+       "indicateur": "insertion_nationale_emploi_salarie_fr",
+       "valeur": 68.67,
+       "millesime": "2024",
+       "source": "insersup"
+      },
+      {
+       "portee": "nat:insersup:Master LMD:POLITIQUES PUBLIQUES",
+       "indicateur": "insertion_nationale_poursuivants",
+       "valeur": 51,
+       "millesime": "2024",
+       "source": "insersup"
+      },
+      {
+       "portee": "nat:insersup:Master LMD:POLITIQUES PUBLIQUES",
+       "indicateur": "insertion_nationale_sortants",
+       "valeur": 150,
+       "millesime": "2024",
+       "source": "insersup"
+      }
+     ],
+     "note": "site : selon l'université (enquête de l'université) ; base : chiffre NATIONAL de la mention (InserSup), toutes universités confondues. Deux grandeurs différentes, jamais mêlées"
+    },
+    {
+     "champ": "debouches_metiers",
+     "site": null,
+     "base": [
+      "met:MET.8230"
+     ],
+     "note": ""
+    },
+    {
+     "champ": "poursuite",
+     "site": [
+      "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-carrieres-publiques-et-grands-concours",
+      "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-politiques-entreprises-et-responsabilites-sociales",
+      "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-politiques-publiques-et-opinion",
+      "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-politiques-urbaines-et-gouvernance-des-territoires"
+     ],
+     "base": [],
+     "note": ""
+    },
+    {
+     "champ": "programme_ue",
+     "site": 95,
+     "base": null,
+     "note": "la base n'a pas de champ programme"
+    },
+    {
+     "champ": "admission_prerequis",
+     "site": true,
+     "base": null,
+     "note": "la base n'a pas de champ prérequis"
+    },
+    {
+     "champ": "rncp",
+     "site": null,
+     "base": null,
+     "note": ""
+    },
+    {
+     "champ": "type_diplome",
+     "site": [
+      "Diplôme national de Master"
+     ],
+     "base": "master",
+     "note": ""
+    },
+    {
+     "champ": "intitule",
+     "site": "Politiques Publiques - 1re année de Master",
+     "base": "POLITIQUES PUBLIQUES - Politiques publiques (M1)",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/masters/sciences-economiques-et-sociales/economie-et-societes/m1",
+   "base_id": "mm:1801116PGJLS",
+   "lignes": [
+    {
+     "champ": "capacite",
+     "site": 15,
+     "base": [
+      null,
+      "2026",
+      "page_publique_monmaster"
+     ],
+     "note": "site : année universitaire 2026/2027"
+    },
+    {
+     "champ": "alternance",
+     "site": null,
+     "base": 0,
+     "note": ""
+    },
+    {
+     "champ": "frais",
+     "site": {
+      "montants_sur_la_fiche": [],
+      "renvoi": [
+       "https://dauphine.psl.eu/formations/scolarite/droits-et-tarifs"
+      ]
+     },
+     "base": "non_disponible",
+     "note": ""
+    },
+    {
+     "champ": "insertion",
+     "site": null,
+     "base": [
+      {
+       "portee": "nat:insersup:Master LMD:SCIENCES ECONOMIQUES ET SOCIALES",
+       "indicateur": "insertion_nationale_emploi_salarie_fr",
+       "valeur": 61.67,
+       "millesime": "2024",
+       "source": "insersup"
+      },
+      {
+       "portee": "nat:insersup:Master LMD:SCIENCES ECONOMIQUES ET SOCIALES",
+       "indicateur": "insertion_nationale_poursuivants",
+       "valeur": 44,
+       "millesime": "2024",
+       "source": "insersup"
+      },
+      {
+       "portee": "nat:insersup:Master LMD:SCIENCES ECONOMIQUES ET SOCIALES",
+       "indicateur": "insertion_nationale_sortants",
+       "valeur": 60,
+       "millesime": "2024",
+       "source": "insersup"
+      }
+     ],
+     "note": "site : selon l'université (enquête de l'université) ; base : chiffre NATIONAL de la mention (InserSup), toutes universités confondues. Deux grandeurs différentes, jamais mêlées"
+    },
+    {
+     "champ": "debouches_metiers",
+     "site": null,
+     "base": [
+      "met:MET.179",
+      "met:MET.180"
+     ],
+     "note": ""
+    },
+    {
+     "champ": "poursuite",
+     "site": [
+      "https://dauphine.psl.eu/formations/masters/sciences-economiques-et-sociales/m2-economie-et-societes-300"
+     ],
+     "base": [],
+     "note": ""
+    },
+    {
+     "champ": "programme_ue",
+     "site": 17,
+     "base": null,
+     "note": "la base n'a pas de champ programme"
+    },
+    {
+     "champ": "admission_prerequis",
+     "site": true,
+     "base": null,
+     "note": "la base n'a pas de champ prérequis"
+    },
+    {
+     "champ": "rncp",
+     "site": null,
+     "base": null,
+     "note": ""
+    },
+    {
+     "champ": "type_diplome",
+     "site": [
+      "Diplôme national de Master"
+     ],
+     "base": "master",
+     "note": ""
+    },
+    {
+     "champ": "intitule",
+     "site": "Economies et sociétés - 1re année de Master",
+     "base": "SCIENCES ECONOMIQUES ET SOCIALES - Economie et sociétés (M1 & M2)",
+     "note": ""
+    }
+   ]
   }
  ],
  "monmaster_dauphine_non_apparies": [],
@@ -7088,7 +8924,7 @@
   {
    "cod_aff_form": "25819",
    "intitule": "Formation valant grade de licence - Sciences des Organisations - Londres",
-   "dans_base": false
+   "dans_base": true
   }
  ],
  "metiers": {
@@ -7098,17 +8934,17 @@
    "aretes_vers_page_non_collectee": 0,
    "fiches_metier_sans_lien_formation": 0,
    "correspondance_fiches": {
-    "absent_de_la_base": 56,
-    "exact": 5,
-    "suppose_a_relire": 2
+    "absent_de_la_base": 43,
+    "suppose_a_relire": 7,
+    "exact": 13
    },
    "metiers_texte_libre_distincts": 375,
    "correspondance_texte_libre": {
-    "absent_de_la_base": 353,
-    "exact": 12,
-    "suppose_a_relire": 10
+    "absent_de_la_base": 305,
+    "exact": 31,
+    "suppose_a_relire": 39
    },
-   "aretes_vers_formation_presente_en_base": 1
+   "aretes_vers_formation_presente_en_base": 5
   },
   "par_mention_presente": {
    "informatique": {
@@ -7168,7 +9004,9 @@
      "Analyste quantitatif",
      "Data scientist",
      "Gestionnaire Actif-Passif",
-     "Ingénieur Recherche et Développement"
+     "Gestionnaire des risques",
+     "Ingénieur Recherche et Développement",
+     "trader"
     ],
     "relies_a_ce_diplome_dans_la_base": [
      "Analyste quantitatif",
@@ -7180,14 +9018,12 @@
      "Actuaire dans le domaine de l'assurance et la réasssurance",
      "Associate",
      "Consultant en actuariat",
-     "Gestionnaire des risques",
      "Gestionnaire d’actifs et de fonds de pension",
      "R&D - Data Scientist",
      "actuaire dans le domaine de l'assurance et de la réassurance",
      "contrôleur des risques",
      "data scientist en assurance ou en banque",
-     "risk manager",
-     "trader"
+     "risk manager"
     ],
     "metiers_du_diplome_dans_la_base": 14
    }
@@ -7236,8 +9072,29 @@
     "metier_site": "Comment devenir analyste ESG ?",
     "url": "https://dauphine.psl.eu/formations/metiers/analyste-esg",
     "consulte_le": "2026-10-22T12:48:29+00:00",
-    "correspondance_base": "absent_de_la_base",
-    "metiers_base": [],
+    "correspondance_base": "suppose_a_relire",
+    "metiers_base": [
+     {
+      "id": "met:MET.397",
+      "libelle": "analyste financier/ère et ESG",
+      "diplomes_lies_dans_la_base": [
+       "dn:master:COMPTABILITE CONTROLE AUDIT",
+       "dn:master:ECONOMIE DE L ENTREPRISE ET DES MARCHES",
+       "dn:master:FINANCE",
+       "dn:master:MONNAIE BANQUE FINANCE ASSURANCE"
+      ]
+     },
+     {
+      "id": "met:MET.397",
+      "libelle": "analyste financier/ère et ESG",
+      "diplomes_lies_dans_la_base": [
+       "dn:master:COMPTABILITE CONTROLE AUDIT",
+       "dn:master:ECONOMIE DE L ENTREPRISE ET DES MARCHES",
+       "dn:master:FINANCE",
+       "dn:master:MONNAIE BANQUE FINANCE ASSURANCE"
+      ]
+     }
+    ],
     "formations_site": [
      {
       "vers": "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-politiques-entreprises-et-responsabilites-sociales",
@@ -7273,8 +9130,19 @@
     "metier_site": "Comment devenir analyste financier ?",
     "url": "https://dauphine.psl.eu/formations/metiers/analyste-financier",
     "consulte_le": "2026-10-22T12:46:52+00:00",
-    "correspondance_base": "absent_de_la_base",
-    "metiers_base": [],
+    "correspondance_base": "suppose_a_relire",
+    "metiers_base": [
+     {
+      "id": "met:MET.397",
+      "libelle": "analyste financier/ère et ESG",
+      "diplomes_lies_dans_la_base": [
+       "dn:master:COMPTABILITE CONTROLE AUDIT",
+       "dn:master:ECONOMIE DE L ENTREPRISE ET DES MARCHES",
+       "dn:master:FINANCE",
+       "dn:master:MONNAIE BANQUE FINANCE ASSURANCE"
+      ]
+     }
+    ],
     "formations_site": [
      {
       "vers": "https://dauphine.psl.eu/formations/masters/economie-finance",
@@ -7385,10 +9253,12 @@
       "id": "met:MET.8220",
       "libelle": "ingénieur/e financier/ère",
       "diplomes_lies_dans_la_base": [
+       "dn:master:FINANCE",
        "dn:master:INFORMATIQUE",
        "dn:master:MATHEMATIQUES APPLIQUEES STATISTIQUE",
        "dn:master:MATHEMATIQUES ET APPLICATIONS",
-       "dn:master:MATHEMATIQUES ET INFORMATIQUE APPLIQUEES AUX SCIENCES HUMAINES ET SOCIALES MIASHS"
+       "dn:master:MATHEMATIQUES ET INFORMATIQUE APPLIQUEES AUX SCIENCES HUMAINES ET SOCIALES MIASHS",
+       "dn:master:MONNAIE BANQUE FINANCE ASSURANCE"
       ]
      }
     ],
@@ -7427,8 +9297,17 @@
     "metier_site": "Comment devenir asset manager ?",
     "url": "https://dauphine.psl.eu/formations/metiers/asset-manager",
     "consulte_le": "2026-10-22T12:46:55+00:00",
-    "correspondance_base": "absent_de_la_base",
-    "metiers_base": [],
+    "correspondance_base": "exact",
+    "metiers_base": [
+     {
+      "id": "met:MET.660",
+      "libelle": "gérant/e de portefeuille",
+      "diplomes_lies_dans_la_base": [
+       "dn:master:FINANCE",
+       "dn:master:MONNAIE BANQUE FINANCE ASSURANCE"
+      ]
+     }
+    ],
     "formations_site": [
      {
       "vers": "https://dauphine.psl.eu/formations/masters/finance/m2-gestion-actifs-asset-management",
@@ -7664,8 +9543,17 @@
     "metier_site": "Comment devenir chargé de recrutement ?",
     "url": "https://dauphine.psl.eu/formations/metiers/charge-de-recrutement",
     "consulte_le": "2026-10-22T12:47:13+00:00",
-    "correspondance_base": "absent_de_la_base",
-    "metiers_base": [],
+    "correspondance_base": "exact",
+    "metiers_base": [
+     {
+      "id": "met:MET.756",
+      "libelle": "responsable du recrutement",
+      "diplomes_lies_dans_la_base": [
+       "dn:master:ECONOMIE DU TRAVAIL ET DES RESSOURCES HUMAINES",
+       "dn:master:GESTION DES RESSOURCES HUMAINES"
+      ]
+     }
+    ],
     "formations_site": [
      {
       "vers": "https://dauphine.psl.eu/formations/masters/management-des-ressources-humaines",
@@ -7797,8 +9685,19 @@
     "metier_site": "Comment devenir conseiller en gestion de patrimoine?",
     "url": "https://dauphine.psl.eu/formations/metiers/conseiller-en-gestion-de-patrimoine",
     "consulte_le": "2026-10-22T12:47:04+00:00",
-    "correspondance_base": "absent_de_la_base",
-    "metiers_base": [],
+    "correspondance_base": "exact",
+    "metiers_base": [
+     {
+      "id": "met:MET.213",
+      "libelle": "gestionnaire de patrimoine",
+      "diplomes_lies_dans_la_base": [
+       "dn:master:DROIT DES ASSURANCES",
+       "dn:master:FINANCE",
+       "dn:master:GESTION DE PATRIMOINE",
+       "dn:master:MONNAIE BANQUE FINANCE ASSURANCE"
+      ]
+     }
+    ],
     "formations_site": [
      {
       "vers": "https://dauphine.psl.eu/formations/masters/gestion-de-patrimoine",
@@ -7973,8 +9872,19 @@
     "metier_site": "Comment devenir Consultant en Management et en Organisation ?",
     "url": "https://dauphine.psl.eu/formations/metiers/consultant-en-management-et-en-organisation",
     "consulte_le": "2026-10-22T12:48:28+00:00",
-    "correspondance_base": "absent_de_la_base",
-    "metiers_base": [],
+    "correspondance_base": "suppose_a_relire",
+    "metiers_base": [
+     {
+      "id": "met:MET.624",
+      "libelle": "consultant/e en conduite de changement",
+      "diplomes_lies_dans_la_base": [
+       "dn:master:BIOLOGIE",
+       "dn:master:CHIMIE",
+       "dn:master:MECANIQUE",
+       "dn:master:SCIENCES ET GENIE DES MATERIAUX"
+      ]
+     }
+    ],
     "formations_site": [
      {
       "vers": "https://dauphine.psl.eu/formations/masters/management-et-organisations",
@@ -8127,8 +10037,21 @@
     "metier_site": "Comment devenir contrôleur de gestion ?",
     "url": "https://dauphine.psl.eu/formations/metiers/controleur-de-gestion",
     "consulte_le": "2026-10-22T12:46:47+00:00",
-    "correspondance_base": "absent_de_la_base",
-    "metiers_base": [],
+    "correspondance_base": "exact",
+    "metiers_base": [
+     {
+      "id": "met:MET.410",
+      "libelle": "contrôleur/euse de gestion",
+      "diplomes_lies_dans_la_base": [
+       "dn:master:COMPTABILITE CONTROLE AUDIT",
+       "dn:master:CONTROLE DE GESTION ET AUDIT ORGANISATIONNEL",
+       "dn:master:ECONOMIE",
+       "dn:master:FINANCE",
+       "dn:master:MANAGEMENT",
+       "dn:master:MANAGEMENT ET ADMINISTRATION DES ENTREPRISES"
+      ]
+     }
+    ],
     "formations_site": [
      {
       "vers": "https://dauphine.psl.eu/formations/masters/controle-audit-reporting-financier",
@@ -8148,8 +10071,11 @@
       "vers": "https://dauphine.psl.eu/formations/masters/comptabilite-controle-audit/m1-comptabilite-controle-audit",
       "texte": "Master Comptabilité, Contrôle, Audit",
       "collectee": true,
-      "statut_base": "absente_domaine_hors_base",
-      "base_ids": []
+      "statut_base": "presente",
+      "base_ids": [
+       "mm:1900171MXSQE",
+       "mm:1900171M3L7T"
+      ]
      },
      {
       "vers": "https://dauphine.psl.eu/formations/masters/controle-audit-reporting-financier/m2-controle-gouvernance-et-strategie",
@@ -8243,6 +10169,8 @@
       "id": "met:MET.512",
       "libelle": "data scientist (experte en mégadonnées)",
       "diplomes_lies_dans_la_base": [
+       "dn:master:ECONOMETRIE STATISTIQUES",
+       "dn:master:MANAGEMENT DES SYSTEMES D INFORMATION",
        "dn:master:MATHEMATIQUES",
        "dn:master:MATHEMATIQUES APPLIQUEES STATISTIQUE",
        "dn:master:MATHEMATIQUES ET APPLICATIONS",
@@ -8337,8 +10265,16 @@
     "metier_site": "Comment devenir Demand Planner ?",
     "url": "https://dauphine.psl.eu/formations/metiers/demand-planner",
     "consulte_le": "2026-10-22T12:49:09+00:00",
-    "correspondance_base": "absent_de_la_base",
-    "metiers_base": [],
+    "correspondance_base": "exact",
+    "metiers_base": [
+     {
+      "id": "met:MET.8086",
+      "libelle": "demand planner (prévisionniste des ventes)",
+      "diplomes_lies_dans_la_base": [
+       "dn:master:GESTION DE PRODUCTION LOGISTIQUE ACHATS"
+      ]
+     }
+    ],
     "formations_site": [
      {
       "vers": "https://dauphine.psl.eu/formations/masters/affaires-internationales-et-developpement",
@@ -8397,8 +10333,11 @@
       "vers": "https://dauphine.psl.eu/formations/masters/droit-public/1re-annee-de-master-droit-public",
       "texte": "Master 1 Droit public",
       "collectee": true,
-      "statut_base": "absente_domaine_hors_base",
-      "base_ids": []
+      "statut_base": "presente",
+      "base_ids": [
+       "mm:2500014RSNMP",
+       "mm:2500014R1MXE"
+      ]
      },
      {
       "vers": "https://dauphine.psl.eu/formations/masters/droit/m2-droit-et-gestion-publique",
@@ -8471,14 +10410,27 @@
     "correspondance_base": "suppose_a_relire",
     "metiers_base": [
      {
-      "id": "met:MET.612",
-      "libelle": "ingénieur/e traitement de l'image",
+      "id": "met:MET.702",
+      "libelle": "histologiste",
       "diplomes_lies_dans_la_base": [
-       "dn:master:INFORMATIQUE",
-       "dn:master:INGENIERIE ET INNOVATION EN IMAGES ET RESEAUX",
-       "dn:master:MATHEMATIQUES",
-       "dn:master:MATHEMATIQUES ET APPLICATIONS",
-       "dn:master:TRAITEMENT DU SIGNAL ET DES IMAGES"
+       "dn:master:BIOTECHNOLOGIES"
+      ]
+     },
+     {
+      "id": "met:MET.701",
+      "libelle": "microbiologiste",
+      "diplomes_lies_dans_la_base": [
+       "dn:master:BIOTECHNOLOGIES",
+       "dn:master:MICROBIOLOGIE"
+      ]
+     },
+     {
+      "id": "met:MET.620",
+      "libelle": "halieute",
+      "diplomes_lies_dans_la_base": [
+       "dn:master:BIODIVERSITE ECOLOGIE ET EVOLUTION",
+       "dn:master:BIOLOGIE",
+       "dn:master:ECONOMIE APPLIQUEE"
       ]
      }
     ],
@@ -8496,8 +10448,18 @@
     "metier_site": "Comment devenir inspecteur de banque ?",
     "url": "https://dauphine.psl.eu/formations/metiers/inspecteur-de-banque",
     "consulte_le": "2026-10-22T12:47:17+00:00",
-    "correspondance_base": "absent_de_la_base",
-    "metiers_base": [],
+    "correspondance_base": "exact",
+    "metiers_base": [
+     {
+      "id": "met:MET.222",
+      "libelle": "inspecteur/trice de banque",
+      "diplomes_lies_dans_la_base": [
+       "dn:master:COMPTABILITE CONTROLE AUDIT",
+       "dn:master:FINANCE",
+       "dn:master:MONNAIE BANQUE FINANCE ASSURANCE"
+      ]
+     }
+    ],
     "formations_site": [
      {
       "vers": "https://dauphine.psl.eu/formations/masters/controle-audit-reporting-financier",
@@ -8519,8 +10481,10 @@
       "vers": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/1re-annee-de-master-droit-des-affaires-et-fiscalite",
       "texte": "master Droit des affaires et fiscalités",
       "collectee": true,
-      "statut_base": "absente_domaine_hors_base",
-      "base_ids": []
+      "statut_base": "presente",
+      "base_ids": [
+       "mm:2500007HNXBG"
+      ]
      },
      {
       "vers": "https://dauphine.psl.eu/formations/masters/droit-public",
@@ -8556,15 +10520,30 @@
     "metier_site": "Comment devenir Juriste d'entreprise ?",
     "url": "https://dauphine.psl.eu/formations/metiers/juriste-dentreprise",
     "consulte_le": "2026-10-22T12:49:14+00:00",
-    "correspondance_base": "absent_de_la_base",
-    "metiers_base": [],
+    "correspondance_base": "exact",
+    "metiers_base": [
+     {
+      "id": "met:MET.82",
+      "libelle": "juriste d'entreprise",
+      "diplomes_lies_dans_la_base": [
+       "dn:master:DROIT DE L ENVIRONNEMENT ET DE L URBANISME",
+       "dn:master:DROIT DES AFFAIRES",
+       "dn:master:DROIT DES ASSURANCES",
+       "dn:master:DROIT ET MANAGEMENT DES VINS ET DES SPIRITUEUX",
+       "dn:master:DROIT PUBLIC DES AFFAIRES",
+       "dn:master:DROIT SOCIAL"
+      ]
+     }
+    ],
     "formations_site": [
      {
       "vers": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/1re-annee-de-master-droit-des-affaires-et-fiscalite",
       "texte": "M1 Droit des Affaires et Fiscalité",
       "collectee": true,
-      "statut_base": "absente_domaine_hors_base",
-      "base_ids": []
+      "statut_base": "presente",
+      "base_ids": [
+       "mm:2500007HNXBG"
+      ]
      },
      {
       "vers": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/2e-annee-de-master-droit-des-affaires",
@@ -8684,6 +10663,7 @@
       "id": "met:MET.7958",
       "libelle": "product owner (responsable de produit numérique)",
       "diplomes_lies_dans_la_base": [
+       "dn:master:CREATION NUMERIQUE",
        "dn:master:INFORMATIQUE"
       ]
      }
@@ -8718,8 +10698,17 @@
     "metier_site": "Comment devenir responsable marketing digital ?",
     "url": "https://dauphine.psl.eu/formations/metiers/responsable-marketing-digital",
     "consulte_le": "2026-10-22T12:47:32+00:00",
-    "correspondance_base": "absent_de_la_base",
-    "metiers_base": [],
+    "correspondance_base": "suppose_a_relire",
+    "metiers_base": [
+     {
+      "id": "met:MET.8118",
+      "libelle": "responsable marketing (mercatique) (mode)",
+      "diplomes_lies_dans_la_base": [
+       "dn:master:MARKETING VENTE",
+       "dn:master:MODE"
+      ]
+     }
+    ],
     "formations_site": [
      {
       "vers": "https://dauphine.psl.eu/formations/masters/marketing-et-strategie",
@@ -8771,8 +10760,18 @@
     "metier_site": "Comment devenir risk manager ?",
     "url": "https://dauphine.psl.eu/formations/metiers/risk-manager",
     "consulte_le": "2026-10-22T12:47:19+00:00",
-    "correspondance_base": "absent_de_la_base",
-    "metiers_base": [],
+    "correspondance_base": "suppose_a_relire",
+    "metiers_base": [
+     {
+      "id": "met:MET.555",
+      "libelle": "manager/euse de risques (risk manager)",
+      "diplomes_lies_dans_la_base": [
+       "dn:master:FINANCE",
+       "dn:master:RISQUES ET ENVIRONNEMENT",
+       "dn:master:STATISTIQUE ET ECONOMIE DU RISQUE"
+      ]
+     }
+    ],
     "formations_site": [
      {
       "vers": "https://dauphine.psl.eu/formations/masters/controle-audit-reporting-financier",
@@ -8801,8 +10800,17 @@
     "metier_site": "Comment devenir trader ?",
     "url": "https://dauphine.psl.eu/formations/metiers/trader",
     "consulte_le": "2026-10-22T12:47:03+00:00",
-    "correspondance_base": "absent_de_la_base",
-    "metiers_base": [],
+    "correspondance_base": "exact",
+    "metiers_base": [
+     {
+      "id": "met:MET.757",
+      "libelle": "trader (opérateur/trice de marché)",
+      "diplomes_lies_dans_la_base": [
+       "dn:master:FINANCE",
+       "dn:master:MONNAIE BANQUE FINANCE ASSURANCE"
+      ]
+     }
+    ],
     "formations_site": [
      {
       "vers": "https://dauphine.psl.eu/formations/masters/finance",
@@ -8846,7 +10854,7 @@
    {
     "nom": "Consultant",
     "fiches": 8,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "exact"
    },
    {
     "nom": "Business analyst",
@@ -8861,7 +10869,7 @@
    {
     "nom": "Contrôleur de gestion",
     "fiches": 3,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "exact"
    },
    {
     "nom": "Avocat",
@@ -8871,7 +10879,7 @@
    {
     "nom": "Risk Manager",
     "fiches": 3,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "Analyste quantitatif",
@@ -8906,12 +10914,12 @@
    {
     "nom": "Conseiller en gestion de patrimoine",
     "fiches": 2,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "exact"
    },
    {
     "nom": "Juriste d'entreprise",
     "fiches": 2,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "exact"
    },
    {
     "nom": "Analyste M&A",
@@ -8936,7 +10944,7 @@
    {
     "nom": "Auditeur financier",
     "fiches": 2,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "exact"
    },
    {
     "nom": "Analyste Private Equity",
@@ -8976,7 +10984,7 @@
    {
     "nom": "Consultant en organisation",
     "fiches": 2,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "exact"
    },
    {
     "nom": "Consultant en transformation digitale",
@@ -9106,17 +11114,17 @@
    {
     "nom": "Supply Chain Manager",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "exact"
    },
    {
     "nom": "Adjoint Directeur logistique",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "Demand planner",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "exact"
    },
    {
     "nom": "Responsable des approvisionnements et de la distribution",
@@ -9141,7 +11149,7 @@
    {
     "nom": "Risk-manager",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "Responsable comptable",
@@ -9196,12 +11204,12 @@
    {
     "nom": "Inspecteur-général en banque",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "Contrôleur financier",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "exact"
    },
    {
     "nom": "Auditeur interne ou externe",
@@ -9211,7 +11219,7 @@
    {
     "nom": "Auditeur interne et externe",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "Performance Manager",
@@ -9436,7 +11444,7 @@
    {
     "nom": "Collaborateur de notaire",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "exact"
    },
    {
     "nom": "Juriste spécialisé en gestion de patrimoine",
@@ -9501,7 +11509,7 @@
    {
     "nom": "Analyste crédit",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "Audit & Conseil",
@@ -9521,7 +11529,7 @@
    {
     "nom": "Gérant de portefeuille",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "exact"
    },
    {
     "nom": "IT Quant",
@@ -9556,7 +11564,7 @@
    {
     "nom": "Trader",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "exact"
    },
    {
     "nom": "Consultant, Consultant junior",
@@ -9581,7 +11589,7 @@
    {
     "nom": "Auditeur financier junior",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "Souscripteur en santé/prévoyance",
@@ -9606,7 +11614,7 @@
    {
     "nom": "Analyste Risque de crédit",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "Analyste Risques Financiers",
@@ -9636,7 +11644,7 @@
    {
     "nom": "Analyste financier",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "High yield",
@@ -9946,7 +11954,7 @@
    {
     "nom": "Analyste ESG",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "Contrôle de gestion",
@@ -9956,7 +11964,7 @@
    {
     "nom": "Asset manager junior",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "Assistant fund manager",
@@ -9976,7 +11984,7 @@
    {
     "nom": "Analyste",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "exact"
    },
    {
     "nom": "Conseiller en banque privée",
@@ -9991,7 +11999,7 @@
    {
     "nom": "Gestionnaire de portefeuille",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "exact"
    },
    {
     "nom": "Agent général de produits d'épargne et de prévoyance",
@@ -10021,7 +12029,7 @@
    {
     "nom": "Responsable formation",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "Chef de Projet Change",
@@ -10066,12 +12074,12 @@
    {
     "nom": "Responsable-adjoint à la formation",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "Responsable-adjoint au recrutement",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "Responsable-adjoint compensation & benefits",
@@ -10091,7 +12099,7 @@
    {
     "nom": "Consultant en Management et en Organisation",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "Management de projet",
@@ -10246,7 +12254,7 @@
    {
     "nom": "Chargé.e de production",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "exact"
    },
    {
     "nom": "Administrateur.trice / secrétaire général.e",
@@ -10276,12 +12284,12 @@
    {
     "nom": "Responsable des partenariats",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "Responsable du développement",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "Responsable des publics, de la médiation, de l’accueil",
@@ -10291,7 +12299,7 @@
    {
     "nom": "Responsable marketing / communication",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "Chargé de mission pour ladirection générale (analyste,assistant DG)",
@@ -10301,7 +12309,7 @@
    {
     "nom": "Consultant en stratégie et organisation",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "Chercheur, universitaire (en organisation et stratégie)",
@@ -10311,7 +12319,7 @@
    {
     "nom": "Chef(fe) de projets innovation",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "Account Manager",
@@ -10321,7 +12329,7 @@
    {
     "nom": "Consultant(e) en innovation",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "Data Analyst",
@@ -10341,7 +12349,7 @@
    {
     "nom": "Chef de produit",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "Chef de projet",
@@ -10356,7 +12364,7 @@
    {
     "nom": "Responsable marketing stratégique",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "Chargé d’études et de recherche marketing",
@@ -10366,7 +12374,7 @@
    {
     "nom": "Responsable de marketing opérationnel",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "Enseignant-chercheur en marketing ou stratégie",
@@ -10376,7 +12384,7 @@
    {
     "nom": "Chef de produit marketing et développement",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "Chef de projet retail",
@@ -10411,7 +12419,7 @@
    {
     "nom": "Gestionnaire des risques",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "exact"
    },
    {
     "nom": "Consultant en business intelligence",
@@ -10426,7 +12434,7 @@
    {
     "nom": "Analyste ESG, Analyste extra-financier",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "Responsable/chargé(e) de mission RSE",
@@ -10471,7 +12479,7 @@
    {
     "nom": "Risk manager",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "Enseignant et chercheur en sociologie dans les organisations publiques et privées",
@@ -10631,7 +12639,7 @@
    {
     "nom": "Chargé de développement",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "Médiaplanneur",
@@ -10646,12 +12654,12 @@
    {
     "nom": "Consultant digital",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "exact"
    },
    {
     "nom": "Chargé de production",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "exact"
    },
    {
     "nom": "Consultant média",
@@ -10676,12 +12684,12 @@
    {
     "nom": "Consultant marketing digital",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "suppose_a_relire"
    },
    {
     "nom": "Chef de publicité",
     "fiches": 1,
-    "correspondance": "absent_de_la_base"
+    "correspondance": "exact"
    },
    {
     "nom": "Data strategist",
@@ -11099,8 +13107,8 @@
    "parent": null,
    "consulte_le": "2026-10-22T12:48:01+00:00",
    "sha256": "905e3d81fbd36ecb3004be3bf4635d529abaeedfd303694775a9abb8766c8e9b",
-   "statut_base": "absente_domaine_hors_base",
-   "raison": "ligne Parcoursup 2025 présente (Dauphine, Formation valant grade de licence - Sciences des Organisations - Programme franco-allemand), absente de la base",
+   "statut_base": "presente",
+   "raison": null,
    "voie": "parcoursup_g_ta_cod",
    "relu": null,
    "domaine_estime": "hors_base",
@@ -11113,7 +13121,10 @@
     ],
     "psup_national": {
      "25820": "Formation valant grade de licence - Sciences des Organisations - Programme franco-allemand"
-    }
+    },
+    "base": [
+     "psup:25820"
+    ]
    },
    "diplome_national_base": [],
    "onglets": {
@@ -11290,8 +13301,8 @@
    "parent": null,
    "consulte_le": "2026-10-22T12:48:09+00:00",
    "sha256": "36ec08937b8f3beb21b7c43da14505080b2a22dede5da0d8b39a3b26b806b78d",
-   "statut_base": "absente_domaine_hors_base",
-   "raison": "ligne Parcoursup 2025 présente (Dauphine, Formation valant grade de licence - Sciences des Organisations - Madrid), absente de la base",
+   "statut_base": "presente",
+   "raison": null,
    "voie": "parcoursup_g_ta_cod",
    "relu": null,
    "domaine_estime": "hors_base",
@@ -11304,7 +13315,10 @@
     ],
     "psup_national": {
      "25818": "Formation valant grade de licence - Sciences des Organisations - Madrid"
-    }
+    },
+    "base": [
+     "psup:25818"
+    ]
    },
    "diplome_national_base": [],
    "onglets": {
@@ -12120,6 +14134,7 @@
      "25822": "Formation valant grade de licence - Mathématique - Informatique - Paris - Talents"
     },
     "base": [
+     "psup:25817",
      "psup:25822"
     ]
    },
@@ -16047,8 +18062,8 @@
    "parent": null,
    "consulte_le": "2026-10-22T12:35:28+00:00",
    "sha256": "209007a1cac8bb610c0e97d8f691a2707900ec7043c9ef9c67a14a9047797c4c",
-   "statut_base": "absente_domaine_hors_base",
-   "raison": "ligne Parcoursup 2025 présente (Dauphine, Formation valant grade de licence - Sciences des Organisations - Paris - Classique), absente de la base",
+   "statut_base": "presente",
+   "raison": null,
    "voie": "parcoursup_g_ta_cod",
    "relu": null,
    "domaine_estime": "hors_base",
@@ -16061,7 +18076,10 @@
     ],
     "psup_national": {
      "25813": "Formation valant grade de licence - Sciences des Organisations - Paris - Classique"
-    }
+    },
+    "base": [
+     "psup:25813"
+    ]
    },
    "diplome_national_base": [],
    "onglets": {
@@ -19904,8 +21922,8 @@
    "parent": "https://dauphine.psl.eu/formations/masters/comptabilite-controle-audit",
    "consulte_le": "2026-10-22T12:38:14+00:00",
    "sha256": "f49793d08c0daf359910dd941fd4ae64f5f22c200538375529f7883bd26f60bc",
-   "statut_base": "absente_domaine_hors_base",
-   "raison": "ligne MonMaster 2025 (discipline « Economie, gestion et AES »), absente de la base",
+   "statut_base": "presente",
+   "raison": null,
    "voie": "monmaster_intitule",
    "relu": "juste : CCA M1, deux ifc (initiale et alternance)",
    "domaine_estime": "hors_base",
@@ -19920,6 +21938,10 @@
     "uai": "0756036D",
     "score_intitule": 0.75,
     "monmaster": "COMPTABILITE-CONTROLE-AUDIT | Comptabilité, Contrôle, Audit (M1 & M2)",
+    "base": [
+     "mm:1900171MXSQE",
+     "mm:1900171M3L7T"
+    ],
     "insersup": "insersup:0750736T:COMPTABILITE-CONTROLE-AUDIT"
    },
    "diplome_national_base": [],
@@ -21394,7 +23416,9 @@
     ],
     "g_ta_cod_sur_la_page": []
    },
-   "diplome_national_base": [],
+   "diplome_national_base": [
+    "dn:master:DROIT DES AFFAIRES"
+   ],
    "onglets": {},
    "champs": {
     "type_diplome": {
@@ -21473,8 +23497,8 @@
    "parent": "https://dauphine.psl.eu/formations/masters/droit-des-affaires",
    "consulte_le": "2026-10-22T12:46:35+00:00",
    "sha256": "208f07ef1964acbe3035b11dc5f0edc4a01fb866c03e0931de8e6e3fba5c53b5",
-   "statut_base": "absente_domaine_hors_base",
-   "raison": "ligne MonMaster 2025 (discipline « Droit et sc. politiques »), absente de la base",
+   "statut_base": "presente",
+   "raison": null,
    "voie": "monmaster_intitule",
    "relu": "juste",
    "domaine_estime": "hors_base",
@@ -21487,9 +23511,14 @@
     ],
     "uai": "0756036D",
     "score_intitule": 1.0,
-    "monmaster": "DROIT DES AFFAIRES | Droit des affaires et fiscalité (M1)"
+    "monmaster": "DROIT DES AFFAIRES | Droit des affaires et fiscalité (M1)",
+    "base": [
+     "mm:2500007HNXBG"
+    ]
    },
-   "diplome_national_base": [],
+   "diplome_national_base": [
+    "dn:master:DROIT DES AFFAIRES"
+   ],
    "onglets": {
     "poursuite": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/1re-annee-de-master-droit-des-affaires-et-fiscalite/poursuite-detudes",
     "admissions": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/1re-annee-de-master-droit-des-affaires-et-fiscalite/admissions",
@@ -21675,8 +23704,8 @@
    "parent": "https://dauphine.psl.eu/formations/masters/droit-des-affaires",
    "consulte_le": "2026-10-22T12:48:44+00:00",
    "sha256": "8c41995c678ab66f1763f735ed33a8a37595d22a4d171b2fd60f482ba1699a71",
-   "statut_base": "absente_domaine_hors_base",
-   "raison": "ligne MonMaster 2025 (discipline « Droit et sc. politiques »), absente de la base",
+   "statut_base": "presente",
+   "raison": null,
    "voie": "monmaster_intitule",
    "relu": "juste : « Droit des affaires européen et international » côté MonMaster",
    "domaine_estime": "hors_base",
@@ -21689,9 +23718,14 @@
     ],
     "uai": "0756036D",
     "score_intitule": 1.0,
-    "monmaster": "DROIT DES AFFAIRES | Droit des affaires européen et international (M1)"
+    "monmaster": "DROIT DES AFFAIRES | Droit des affaires européen et international (M1)",
+    "base": [
+     "mm:2500007HYJRV"
+    ]
    },
-   "diplome_national_base": [],
+   "diplome_national_base": [
+    "dn:master:DROIT DES AFFAIRES"
+   ],
    "onglets": {
     "programme": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/1re-annee-de-master-droit-europeen-et-international-des-affaires/programme",
     "admissions": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/1re-annee-de-master-droit-europeen-et-international-des-affaires/admissions",
@@ -21863,7 +23897,9 @@
      "intitule": "DROIT DES AFFAIRES | Droit des affaires européen et international (M1)"
     }
    },
-   "diplome_national_base": [],
+   "diplome_national_base": [
+    "dn:master:DROIT DES AFFAIRES"
+   ],
    "onglets": {
     "programme": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/2e-annee-de-master-administration-gouvernance-et-droit-fiscal/programme",
     "admissions": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/2e-annee-de-master-administration-gouvernance-et-droit-fiscal/admissions",
@@ -22067,7 +24103,9 @@
      "intitule": "DROIT DES AFFAIRES | Droit des affaires européen et international (M1)"
     }
    },
-   "diplome_national_base": [],
+   "diplome_national_base": [
+    "dn:master:DROIT DES AFFAIRES"
+   ],
    "onglets": {
     "programme": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/2e-annee-de-master-droit-des-affaires/programme",
     "admissions": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/2e-annee-de-master-droit-des-affaires/admissions",
@@ -22283,7 +24321,9 @@
      "intitule": "DROIT DES AFFAIRES | Droit des affaires européen et international (M1)"
     }
    },
-   "diplome_national_base": [],
+   "diplome_national_base": [
+    "dn:master:DROIT DES AFFAIRES"
+   ],
    "onglets": {
     "programme": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/2e-annee-de-master-droit-des-assurances/programme",
     "admissions": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/2e-annee-de-master-droit-des-assurances/admissions",
@@ -22548,7 +24588,9 @@
      "intitule": "DROIT DES AFFAIRES | Droit des affaires européen et international (M1)"
     }
    },
-   "diplome_national_base": [],
+   "diplome_national_base": [
+    "dn:master:DROIT DES AFFAIRES"
+   ],
    "onglets": {
     "programme": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/2e-annee-de-master-droit-europeen-et-international-des-affaires/programme",
     "admissions": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/2e-annee-de-master-droit-europeen-et-international-des-affaires/admissions",
@@ -22757,7 +24799,9 @@
      "intitule": "DROIT DES AFFAIRES | Droit des affaires et fiscalité (M1)"
     }
    },
-   "diplome_national_base": [],
+   "diplome_national_base": [
+    "dn:master:DROIT DES AFFAIRES"
+   ],
    "onglets": {
     "programme": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/2e-annee-de-master-fiscalite-de-lentreprise/programme",
     "admissions": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/2e-annee-de-master-fiscalite-de-lentreprise/admissions",
@@ -22949,7 +24993,9 @@
      "intitule": "DROIT DES AFFAIRES | Droit des affaires européen et international (M1)"
     }
    },
-   "diplome_national_base": [],
+   "diplome_national_base": [
+    "dn:master:DROIT DES AFFAIRES"
+   ],
    "onglets": {
     "programme": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/2e-annee-de-master-ingenierie-juridique-et-fiscale-du-dirigeant/programme",
     "admissions": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/2e-annee-de-master-ingenierie-juridique-et-fiscale-du-dirigeant/admissions",
@@ -23167,7 +25213,9 @@
     ],
     "g_ta_cod_sur_la_page": []
    },
-   "diplome_national_base": [],
+   "diplome_national_base": [
+    "dn:master:DROIT DE L ENTREPRISE"
+   ],
    "onglets": {},
    "champs": {
     "type_diplome": {
@@ -23234,7 +25282,9 @@
      "intitule": "DROIT DE L'ENTREPRISE | Droit de l'entreprise (M1)"
     }
    },
-   "diplome_national_base": [],
+   "diplome_national_base": [
+    "dn:master:DROIT DE L ENTREPRISE"
+   ],
    "onglets": {
     "programme": "https://dauphine.psl.eu/formations/masters/droit-entreprise/2e-annee-de-master-droits-et-responsabilite-societale-des-entreprises-122/programme",
     "admissions": "https://dauphine.psl.eu/formations/masters/droit-entreprise/2e-annee-de-master-droits-et-responsabilite-societale-des-entreprises-122/admissions",
@@ -23456,7 +25506,9 @@
      "intitule": "DROIT DE L'ENTREPRISE | Droit de l'entreprise (M1)"
     }
    },
-   "diplome_national_base": [],
+   "diplome_national_base": [
+    "dn:master:DROIT DE L ENTREPRISE"
+   ],
    "onglets": {
     "programme": "https://dauphine.psl.eu/formations/masters/droit-entreprise/2e-annee-de-master-juriste-financier-259/programme",
     "admissions": "https://dauphine.psl.eu/formations/masters/droit-entreprise/2e-annee-de-master-juriste-financier-259/admissions",
@@ -23647,8 +25699,8 @@
    "parent": "https://dauphine.psl.eu/formations/masters/droit-entreprise",
    "consulte_le": "2026-10-22T12:48:56+00:00",
    "sha256": "533af6fffba19cfb508562b0712a2155bfea41fc064e1be2018bd9febf33f6a2",
-   "statut_base": "absente_domaine_hors_base",
-   "raison": "ligne MonMaster 2025 (discipline « Droit et sc. politiques »), absente de la base",
+   "statut_base": "presente",
+   "raison": null,
    "voie": "monmaster_intitule",
    "relu": "juste",
    "domaine_estime": "hors_base",
@@ -23661,9 +25713,14 @@
     ],
     "uai": "0756036D",
     "score_intitule": 1.0,
-    "monmaster": "DROIT DE L'ENTREPRISE | Droit de l'entreprise (M1)"
+    "monmaster": "DROIT DE L'ENTREPRISE | Droit de l'entreprise (M1)",
+    "base": [
+     "mm:2500008JGK5X"
+    ]
    },
-   "diplome_national_base": [],
+   "diplome_national_base": [
+    "dn:master:DROIT DE L ENTREPRISE"
+   ],
    "onglets": {
     "programme": "https://dauphine.psl.eu/formations/masters/droit-entreprise/m1-droit-entreprise/programme",
     "admissions": "https://dauphine.psl.eu/formations/masters/droit-entreprise/m1-droit-entreprise/admissions",
@@ -23832,7 +25889,9 @@
     ],
     "g_ta_cod_sur_la_page": []
    },
-   "diplome_national_base": [],
+   "diplome_national_base": [
+    "dn:master:DROIT NOTARIAL"
+   ],
    "onglets": {},
    "champs": {
     "type_diplome": {
@@ -23887,8 +25946,8 @@
    "parent": "https://dauphine.psl.eu/formations/masters/droit-notarial",
    "consulte_le": "2026-10-22T12:48:23+00:00",
    "sha256": "bbd7b2d3039dcfcfd766b9541d2c34a3d4f3a6293659f654c78cf03443de3589",
-   "statut_base": "absente_domaine_hors_base",
-   "raison": "ligne MonMaster 2025 (discipline « Droit et sc. politiques »), absente de la base",
+   "statut_base": "presente",
+   "raison": null,
    "voie": "monmaster_intitule",
    "relu": "juste",
    "domaine_estime": "hors_base",
@@ -23901,9 +25960,14 @@
     ],
     "uai": "0756036D",
     "score_intitule": 1.0,
-    "monmaster": "DROIT NOTARIAL | Droit notarial (M1 / M2)"
+    "monmaster": "DROIT NOTARIAL | Droit notarial (M1 / M2)",
+    "base": [
+     "mm:2400204X5FY4"
+    ]
    },
-   "diplome_national_base": [],
+   "diplome_national_base": [
+    "dn:master:DROIT NOTARIAL"
+   ],
    "onglets": {
     "admissions": "https://dauphine.psl.eu/formations/masters/droit-notarial/1re-annee-de-master-droit-notarial/admissions",
     "poursuite": "https://dauphine.psl.eu/formations/masters/droit-notarial/1re-annee-de-master-droit-notarial/poursuite-detudes",
@@ -24080,7 +26144,9 @@
      "intitule": "DROIT NOTARIAL | Droit notarial (M1 / M2)"
     }
    },
-   "diplome_national_base": [],
+   "diplome_national_base": [
+    "dn:master:DROIT NOTARIAL"
+   ],
    "onglets": {
     "programme": "https://dauphine.psl.eu/formations/masters/droit-notarial/2e-annee-de-master-droit-notarial/programme",
     "admissions": "https://dauphine.psl.eu/formations/masters/droit-notarial/2e-annee-de-master-droit-notarial/admissions",
@@ -24294,7 +26360,9 @@
     ],
     "g_ta_cod_sur_la_page": []
    },
-   "diplome_national_base": [],
+   "diplome_national_base": [
+    "dn:master:DROIT PUBLIC"
+   ],
    "onglets": {},
    "champs": {
     "type_diplome": {
@@ -24342,8 +26410,8 @@
    "parent": "https://dauphine.psl.eu/formations/masters/droit-public",
    "consulte_le": "2026-10-22T12:45:34+00:00",
    "sha256": "9c5ce3b3437eed012766a7e7db6be782adc97927ac11028843437d784cde10b3",
-   "statut_base": "absente_domaine_hors_base",
-   "raison": "ligne MonMaster 2025 (discipline « Droit et sc. politiques »), absente de la base",
+   "statut_base": "presente",
+   "raison": null,
    "voie": "monmaster_intitule",
    "relu": "juste : deux ifc (initiale et alternance)",
    "domaine_estime": "hors_base",
@@ -24357,9 +26425,15 @@
     ],
     "uai": "0756036D",
     "score_intitule": 1.0,
-    "monmaster": "DROIT PUBLIC | Droit public (M1)"
+    "monmaster": "DROIT PUBLIC | Droit public (M1)",
+    "base": [
+     "mm:2500014RSNMP",
+     "mm:2500014R1MXE"
+    ]
    },
-   "diplome_national_base": [],
+   "diplome_national_base": [
+    "dn:master:DROIT PUBLIC"
+   ],
    "onglets": {
     "programme": "https://dauphine.psl.eu/formations/masters/droit-public/1re-annee-de-master-droit-public/programme",
     "admissions": "https://dauphine.psl.eu/formations/masters/droit-public/1re-annee-de-master-droit-public/admissions",
@@ -24547,7 +26621,9 @@
      "intitule": "DROIT PUBLIC | Droit public (M1)"
     }
    },
-   "diplome_national_base": [],
+   "diplome_national_base": [
+    "dn:master:DROIT PUBLIC"
+   ],
    "onglets": {
     "programme": "https://dauphine.psl.eu/formations/masters/droit-public/2e-annee-de-master-droit-et-regulation-des-marches-291/programme",
     "admissions": "https://dauphine.psl.eu/formations/masters/droit-public/2e-annee-de-master-droit-et-regulation-des-marches-291/admissions",
@@ -24962,7 +27038,9 @@
     ],
     "g_ta_cod_sur_la_page": []
    },
-   "diplome_national_base": [],
+   "diplome_national_base": [
+    "dn:master:ECONOMIE ET GESTION DE LA SANTE"
+   ],
    "onglets": {},
    "champs": {
     "type_diplome": {
@@ -25018,8 +27096,8 @@
    "parent": "https://dauphine.psl.eu/formations/masters/economie-et-gestion-de-la-sante",
    "consulte_le": "2026-10-22T12:39:53+00:00",
    "sha256": "970b69db20f7a82818ade9abe0c1f55c46b39596751b058f42f0f45ddca3c393",
-   "statut_base": "absente_domaine_hors_base",
-   "raison": "ligne MonMaster 2025 (discipline « Economie, gestion et AES »), absente de la base",
+   "statut_base": "presente",
+   "raison": null,
    "voie": "monmaster_intitule",
    "relu": "juste",
    "domaine_estime": "hors_base",
@@ -25033,9 +27111,14 @@
     "uai": "0756036D",
     "score_intitule": 1.0,
     "monmaster": "ECONOMIE ET GESTION DE LA SANTE | Economie et Gestion de la santé (M1)",
+    "base": [
+     "mm:1900326EWXSM"
+    ],
     "insersup": "insersup:0750736T:ECONOMIE ET GESTION DE LA SANTE"
    },
-   "diplome_national_base": [],
+   "diplome_national_base": [
+    "dn:master:ECONOMIE ET GESTION DE LA SANTE"
+   ],
    "onglets": {
     "programme": "https://dauphine.psl.eu/formations/masters/economie-et-gestion-de-la-sante/m1/programme",
     "admissions": "https://dauphine.psl.eu/formations/masters/economie-et-gestion-de-la-sante/m1/admissions",
@@ -25235,7 +27318,9 @@
     },
     "insersup": "insersup:0750736T:ECONOMIE ET GESTION DE LA SANTE"
    },
-   "diplome_national_base": [],
+   "diplome_national_base": [
+    "dn:master:ECONOMIE ET GESTION DE LA SANTE"
+   ],
    "onglets": {
     "programme": "https://dauphine.psl.eu/formations/masters/economie-et-gestion-de-la-sante/m2-economie-et-gestion-des-organisations-sanitaires-et-medico-sociales/programme",
     "admissions": "https://dauphine.psl.eu/formations/masters/economie-et-gestion-de-la-sante/m2-economie-et-gestion-des-organisations-sanitaires-et-medico-sociales/admissions",
@@ -25470,7 +27555,9 @@
     },
     "insersup": "insersup:0750736T:ECONOMIE ET GESTION DE LA SANTE"
    },
-   "diplome_national_base": [],
+   "diplome_national_base": [
+    "dn:master:ECONOMIE ET GESTION DE LA SANTE"
+   ],
    "onglets": {
     "programme": "https://dauphine.psl.eu/formations/masters/economie-et-gestion-de-la-sante/m2-evaluation-medico-economique-et-acces-marche/programme",
     "admissions": "https://dauphine.psl.eu/formations/masters/economie-et-gestion-de-la-sante/m2-evaluation-medico-economique-et-acces-marche/admissions",
@@ -36555,8 +38642,8 @@
    "parent": "https://dauphine.psl.eu/formations/masters/management-innovation",
    "consulte_le": "2026-10-22T12:41:56+00:00",
    "sha256": "3b951bf274a8d51c14ce67cb16fe93900cafc13dec299a6d77f9bf5594c24dc4",
-   "statut_base": "absente_domaine_hors_base",
-   "raison": "ligne MonMaster 2025 (discipline « Economie, gestion et AES »), absente de la base",
+   "statut_base": "presente",
+   "raison": null,
    "voie": "monmaster_intitule",
    "relu": "juste",
    "domaine_estime": "hors_base",
@@ -36570,6 +38657,9 @@
     "uai": "0756036D",
     "score_intitule": 1.0,
     "monmaster": "MANAGEMENT DE L'INNOVATION | Management de l'innovation (M1)",
+    "base": [
+     "mm:1900205YCLQU"
+    ],
     "insersup": "insersup:0750736T:MANAGEMENT DE L'INNOVATION"
    },
    "diplome_national_base": [],
@@ -40845,8 +42935,8 @@
    "parent": null,
    "consulte_le": "2026-10-22T12:44:19+00:00",
    "sha256": "e1ff5cbe9cfc8f47c60dd029b42f53f6f82e7bccd4e7dd239882cd225de46c2a",
-   "statut_base": "absente_domaine_hors_base",
-   "raison": "ligne MonMaster 2025 (discipline « Droit et sc. politiques »), absente de la base",
+   "statut_base": "presente",
+   "raison": null,
    "voie": "monmaster_intitule",
    "relu": "juste sur la mention ; ambigu entre 4 ifc au même libellé « Politiques publiques (M1) », non départagés",
    "domaine_estime": "hors_base",
@@ -40860,6 +42950,12 @@
     "uai": "0756036D",
     "score_intitule": 1.0,
     "monmaster": "POLITIQUES PUBLIQUES | Politiques publiques (M1)",
+    "base": [
+     "mm:1900118D8JZ6",
+     "mm:1900118DZAQI",
+     "mm:1900118DHP4Y",
+     "mm:1900118DTK4J"
+    ],
     "insersup": "insersup:0750736T:POLITIQUES PUBLIQUES"
    },
    "diplome_national_base": [],
@@ -41296,7 +43392,9 @@
     },
     "insersup": "insersup:0750736T:POLITIQUES PUBLIQUES"
    },
-   "diplome_national_base": [],
+   "diplome_national_base": [
+    "dn:master:POLITIQUES PUBLIQUES"
+   ],
    "onglets": {
     "programme": "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-politiques-entreprises-et-responsabilites-sociales/programme",
     "admissions": "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-politiques-entreprises-et-responsabilites-sociales/admissions",
@@ -41525,7 +43623,9 @@
     },
     "insersup": "insersup:0750736T:POLITIQUES PUBLIQUES"
    },
-   "diplome_national_base": [],
+   "diplome_national_base": [
+    "dn:master:POLITIQUES PUBLIQUES"
+   ],
    "onglets": {
     "programme": "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-politiques-publiques-et-opinion/programme",
     "admissions": "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-politiques-publiques-et-opinion/admissions",
@@ -41740,7 +43840,9 @@
     },
     "insersup": "insersup:0750736T:POLITIQUES PUBLIQUES"
    },
-   "diplome_national_base": [],
+   "diplome_national_base": [
+    "dn:master:POLITIQUES PUBLIQUES"
+   ],
    "onglets": {
     "programme": "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-politiques-urbaines-et-gouvernance-des-territoires/programme",
     "admissions": "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-politiques-urbaines-et-gouvernance-des-territoires/admissions",
@@ -42840,8 +44942,8 @@
    "parent": null,
    "consulte_le": "2026-10-22T12:45:22+00:00",
    "sha256": "067b5c9086609ad5d8f43d2dcc837214e999b0f3da983220d98e3af9e5dcafe0",
-   "statut_base": "absente_domaine_hors_base",
-   "raison": "ligne MonMaster 2025 (discipline « Economie, gestion et AES »), absente de la base",
+   "statut_base": "presente",
+   "raison": null,
    "voie": "monmaster_intitule",
    "relu": "juste : parcours porté par l'EHESS (UAI 0753742K), enseigné à Dauphine",
    "domaine_estime": "hors_base",
@@ -42852,6 +44954,9 @@
     "uai": "0753742K",
     "score_intitule": 1.0,
     "monmaster": "SCIENCES ECONOMIQUES ET SOCIALES | Economie et sociétés (M1 & M2)",
+    "base": [
+     "mm:1801116PGJLS"
+    ],
     "insersup": "insersup:0750736T:SCIENCES ECONOMIQUES ET SOCIALES"
    },
    "diplome_national_base": [],
@@ -43029,7 +45134,9 @@
     },
     "insersup": "insersup:0750736T:SCIENCES ECONOMIQUES ET SOCIALES"
    },
-   "diplome_national_base": [],
+   "diplome_national_base": [
+    "dn:master:SCIENCES ECONOMIQUES ET SOCIALES"
+   ],
    "onglets": {
     "programme": "https://dauphine.psl.eu/formations/masters/sciences-economiques-et-sociales/m2-economie-et-societes-300/programme",
     "admissions": "https://dauphine.psl.eu/formations/masters/sciences-economiques-et-sociales/m2-economie-et-societes-300/admissions",
