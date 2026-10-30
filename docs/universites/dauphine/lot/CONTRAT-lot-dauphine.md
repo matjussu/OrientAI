@@ -1,19 +1,19 @@
-# Contrat du lot Dauphine (v0.1, 30/10, avant code)
+# Contrat du lot Dauphine (v0.2, 30/10, avant code)
 
 Ordre 2026-10-30-0840. Décisions : Matteo 13835 (U2 = C, U5 = C, U8 = A, plafond 16,50 USD, témoin corrigé), Jarvis
 30/10 (U3 = A, U4 hors lot). Phase 0 : `../PHASE0-lot-dauphine.md`. Branche `feat/dauphine-lot`.
 Ce contrat dit ce que le lot écrit dans la base, ce que les outils en rendent, ce qu'il refuse, et comment chaque garde
-se prouve. **Trois points demandent un accord avant le code (section 8)** : deux contraintes de schéma élargies, la
-version 2 du front, et un prompt v9.
+se prouve. Les trois accords de la section 8 sont rendus (Jarvis, 30/10) : le schéma est élargi, le front reste en
+F2 dans ce lot, et le prompt est accordé sous le nom v10.
 
 ## 1. Périmètre
 
 | Entre dans le lot | Reste dehors |
 |---|---|
 | 21 fiches présentes : valeurs du site (UE, prérequis, capacité, ECTS, langue, régime, stage, alternance) | Frais (U4) |
-| 117 fiches neuves rattachées à une clé nationale (U2 = C), liste extraite par script de `rattachement.json` | 25 formations sans aucune clé nationale : citées par leur nom et leur URL dans les suites, sans fiche |
+| 130 fiches neuves rattachées à une clé nationale (U2 = C, lecture (a) arbitrée par Jarvis le 30/10) : 117 par la ligne InserSup de leur mention, 13 M2 par le M1 de leur mention présent en base et relié par le site ; liste extraite par `scripts/universites/dauphine_fiches_neuves.py` dans `lot/fiches_neuves.json` | 12 formations sans clé (certificat, 2 magistères, Research in Management M1 et M2, 5 L2 et 2 L3 non rattachées) : citées par leur nom et leur URL dans les suites, sans fiche ; l'extension à la clé de la L1 pour une L2, l'option (b), est refusée parce que c'est une règle neuve |
 | Poursuites du site, fiche vers fiche (L1, L2, L3, M1, M2) | 375 métiers en texte libre des onglets carrières |
-| 63 fiches métier du site : 20 reliées après relecture, 43 nœuds « selon l'université » (U5 = C) | Correctif général « après une L1 » pour les licences nationales (B325, mesuré à l'éclaireur seulement) |
+| 63 fiches métier du site : 26 reliées après relecture, 37 nœuds « selon l'université » (U5 = C, relecture du 30/10) | Correctif général « après une L1 » pour les licences nationales (B325, mesuré à l'éclaireur seulement) |
 | Une ligne `source` par page lue (U3 = A) | Recollecte : le cache du 22/10 suffit (44 Mo, 983 pages, `~/.cache/orientia-universites/dauphine/`) |
 
 Les données sont celles du 22/10 : chaque valeur garde sa date de consultation (`consulte_le` de l'inventaire). Aucune
@@ -67,8 +67,10 @@ Le nombre de lignes se mesure à la construction et s'écrit au manifeste (de l'
 - Lien `releve_de` vers la clé nationale : `dn:master:<mention>` (RNCP de l'onglet carrières, 38 fiches le 22/10), ou
   la fiche `mm:` du M1 de la mention. Ce lien garde la clé, et c'est lui qui fait naître la fiche (U2 = C) : **une fiche
   sans ce lien n'est pas écrite.**
-- La liste des 117 fiches s'extrait de `rattachement.json` par script (règle 13 (iii)). Le compte construit doit valoir
-  117, et un écart se lit dans le rapport, pas dans un seuil relâché.
+- La liste des 130 fiches s'extrait par script (règle 13 (iii)) : `lot/fiches_neuves.json`, comptes par voie et par
+  année. Le compte construit doit valoir 130, et un écart se lit dans le rapport, pas dans un seuil relâché. Le phase 0
+  annonçait 117 : mon compte ne prenait que la clé InserSup, alors que l'option C écrite incluait le M1 de la mention.
+  Correction signalée à Jarvis et relayée à Matteo.
 
 ### 3.3 Valeurs du site
 
@@ -99,10 +101,12 @@ Préfixe `site_` : une valeur du site **ne remplace jamais** une valeur national
 
 ### 3.5 Métiers (U5 = C)
 
-- **20 fiches métier** (13 exactes, 7 à relire) : liste relue par moi, consignée dans
-  `docs/universites/dauphine/lot/metiers_relus.csv` (fiche du site, métier de la base, verdict, motif). Un « rejeté »
-  passe dans les 43.
-- **43 nœuds** `metier`, `noeud_id = met:site:dauphine:<slug>`, `libelle` = le nom de la fiche du site, et
+- **Relecture des 63 fiches**, et pas seulement des 20 : la correspondance automatique du 22/10 se trompait dans les
+  deux sens (« actuaire » classé absent alors que la base a « actuaire »). Elle est consignée dans
+  `lot/metiers_relus.csv`, produit par `scripts/universites/dauphine_metiers_relus.py`, qui refuse une fiche ou un
+  métier inconnu. Résultat du 30/10 : **26 fiches reliées (27 liens)**, chacun motivé par le libellé ou l'alias Onisep
+  de la base, et **37 fiches sans correspondance**.
+- **37 nœuds** `metier`, `noeud_id = met:site:dauphine:<slug>`, `libelle` = le nom de la fiche du site, et
   `attributs_json` porte `{"selon": "Université Paris Dauphine - PSL", "url": ...}`. Pas de ROME, aucun chiffre.
 - Liens `accessible_avec` de la fiche (M2 surtout) vers le métier, `source_id` = la page carrières. Contrairement aux
   liens Onisep, ils partent d'une fiche et non d'un diplôme national : `metiers` doit le dire, « selon l'université ».
@@ -119,14 +123,18 @@ Préfixe `site_` : une valeur du site **ne remplace jamais** une valeur national
 
 ## 5. Prompt (v9) et front
 
-- **Prompt v9** : une règle de formulation, « une donnée marquée selon l'université se dit comme telle, jamais comme un
+- **Prompt v10** (nom donné par Jarvis le 30/10 : la v9 existe sur `feat/verificateur-chiffres`, la branche de Claudette 2 ; le fichier est écrit depuis la v8 à l'octet, plus cette seule règle) : une règle de formulation, « une donnée marquée selon l'université se dit comme telle, jamais comme un
   chiffre national ni comme une donnée de Parcoursup ou de MonMaster ». Le sha est figé et le fichier lu au démarrage :
   il faut donc un nouveau fichier, `CHEMINS`, le `Dockerfile` (COPY), le `.dockerignore` et les empreintes attendues
   (CLAUDE.md du dépôt, section 4). B325 n'y entre pas : il se mesure d'abord.
 - **Front** (`~/projets/OrientAI_Platform`, autre dépôt) : `plateforme` est une énumération fermée
   (`z.enum(["parcoursup", "monmaster"])`, dans `src/lib/api/fiches-schemas.ts:22` et `src/lib/api/forme-schemas.ts:60`).
   Une fiche `univ:` posée dans une trame `formations`, ou rendue par `GET /v2/fiches`, ne passerait pas la validation.
-  Voir la section 8, point 2.
+  **F2 accordée** : le back ne pose aucune fiche `univ:` dans une trame ni dans `GET /v2/fiches`, et Claire les cite par
+  leur nom avec un lien vers le site. F1 viendra au lot suivant.
+- **Les champs `site_*` ne sont pas dans le panneau**, même pour les 21 fiches présentes. `GET /v2/fiches` ne lit que
+  la liste blanche `RUBRIQUES` (`src/api/fiches.py:36-51`, filtre `champ IN CHAMPS_LUS` aux lignes 209-210). Claire les
+  lit par `lire_fiche`. Formulation relayée à Matteo (13842).
 
 ## 6. Tests et preuves
 
@@ -139,7 +147,11 @@ Préfixe `site_` : une valeur du site **ne remplace jamais** une valeur national
   - `ecrase_national` : une valeur `site_capacite` qui remplace la capacité MonMaster ;
   - `fiche_sans_cle` : une fiche `univ:` écrite sans `releve_de` ;
   - `ordre_perdu` : `suites` rend la chaîne sans l'ordre des années ;
-  - `selon_absent` : un métier du site rendu sans la mention « selon l'université ».
+  - `selon_absent` : un métier du site rendu sans la mention « selon l'université » ;
+  - `univ_dans_etapes` : une fiche `univ:` ou un lien `poursuite_site` qui entre dans la vue `etape_lue` (demande de
+    Jarvis, accord 1) ;
+  - `univ_en_trame` : un identifiant `univ:` dans une trame `formations` ou dans la réponse de `GET /v2/fiches` (demande
+    de Jarvis, accord 2, F2).
 - **Diff de base** : `docs/v2/mesures/diff_bases.py`, table par table, contre la v2s (a54f69f9a042). Seuls les ajouts
   voulus apparaissent. Construction avec `--corpus` lu dans `entrees.corpus` du manifeste de la v2s.
 - **Construction et suites lourdes : au tour de Jarvis**, avec un `basetemp` dans le scratchpad, et un commit avant
@@ -152,11 +164,17 @@ la même question sur une L1 nationale pour B325), R2 non-régression côté v2t
 (plafond 8,00), R3 rejeu ciblé alterné conditionnel (plafond 5,50). Une règle de banc est écrite avant le banc, et aucun
 appel payant n'est fait sans le go relayé par Jarvis.
 
-## 8. Accords demandés avant le code
+## 8. Accords (rendus par Jarvis le 30/10)
+
+1. Schéma : **accordé**.
+2. Front : **F2** dans ce lot, F1 au lot suivant, sauf objection de Matteo.
+3. Prompt : **accordé sous le nom v10**. `src/v2/prompt.py` sera édité des deux côtés : j'annonce mon édition.
+
+Texte de la demande :
 
 1. **Schéma** : élargir `formation.espace` à `univ`, et `lien.nature` à `poursuite_site` (section 2). C'est une
    modification structurelle, qui s'escalade selon le contrat de confiance. C'est la conséquence directe de U2 = C : sans
-   elle, les 117 fiches n'existent pas pour les outils.
+   elle, les fiches neuves n'existent pas pour les outils.
 2. **Front**, deux options :
    - **F1** : PR dans OrientAI_Platform, avec une `plateforme` « universite », le panneau qui affiche « selon
      l'Université Paris Dauphine - PSL » et le lien vers le site. Le déploiement Vercel se fait sur go.

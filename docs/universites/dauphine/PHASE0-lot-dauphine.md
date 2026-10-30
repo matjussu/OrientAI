@@ -97,10 +97,10 @@ en chiffres) et `inventaire_dauphine.json`. Celles du 22/10 restent sur la branc
 
 | Sujet | Décision | Qui, référence |
 |---|---|---|
-| U2 | **C** : une fiche naît du site seulement si elle se rattache à une clé nationale (117) ; les 25 sans clé restent dehors | Matteo 13835 (« go reco », vocal transcrit, relayé par Jarvis) |
+| U2 | **C** : une fiche naît du site seulement si elle se rattache à une clé nationale. Le compte annoncé, 117, ne prenait que la clé InserSup ; avec le M1 de la mention, qui fait partie du texte de C, on arrive à **130** (13 M2 de plus), et **12** restent dehors (lecture (a), Jarvis, 30/10) | Matteo 13835 (« go reco », vocal transcrit, relayé par Jarvis) ; correction du compte le 30/10 |
 | U3 | **A** : une ligne `source` par page, aucun changement de schéma | Jarvis, 30/10 |
 | U4 | **Hors lot** | Jarvis, 30/10 |
-| U5 | **C** : les 20 fiches métier exactes ou à relire se relient aux 707 métiers de la base après relecture, et les 43 autres deviennent des nœuds « selon l'université » | Matteo 13835 |
+| U5 | **C** : relier après relecture, sinon nœud « selon l'université ». Relecture des 63 fiches le 30/10 : **26 reliées, 37 « selon l'université »** (l'annonce était de 20 et 43, sur la foi d'une correspondance automatique fausse dans les deux sens) | Matteo 13835 ; relecture `lot/metiers_relus.csv` |
 | U8 | **A** : même statut que les 9 sources établissement (`ouverte_info_publique`, `licence_etablie = 0`, SUPPOSÉ) ; la construction est autorisée, la prod reste gatée par son go | Matteo 13835 |
 | Recette | Plafond total de **16,50 USD**, dont 11,00 hors rejeu conditionnel | Matteo 13835 |
 | Témoin | Corrigé : voir la section 3.2 | Matteo 13835 |
