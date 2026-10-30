@@ -123,7 +123,8 @@ les 79 paires (même conversation, même tour, A et B) :
 5. Jeu, gel des réponses, juge, `controles_code_v2u.py`, `attribuer.py`, rapport.
 
 Note sur le bruit (mesure du 30/10 sur le banc de la v2q, 79 paires, `attribution_2026-10-27_banc_v2q.json`) : l'écart
-absolu médian de temps normalisé d'un tour à l'autre, à code égal ou presque, y vaut 22,2 s (tours coupés, donc estimés : 26 pour la
+absolu médian de temps normalisé d'un tour à l'autre y vaut 22,2 s ; c'est une borne haute du bruit, pas le bruit :
+la v2q diffère de la v2p par un paramètre qui agit sur chaque tour (« none » au 1er appel) (tours coupés, donc estimés : 26 pour la
 v2p, 23 pour la v2q ; à échéance longue, aucun tour n'est estimé, le bruit devrait baisser, non établi). Un mécanisme ne sera
 donc dit « au-delà du bruit » que sur un effet franc ; la plupart des effets par mécanisme resteront « dans le bruit »
 sur 79 tours, et l'attribution servira surtout à localiser les erreurs de fait propres à B.
