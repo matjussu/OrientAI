@@ -90,3 +90,34 @@ def test_alias_mido_rougit_sans_l_alias(monkeypatch):
 def test_fiches_du_site_hors_rangement_lu():
     with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
         assert con.execute("SELECT count(*) FROM rangement_lu WHERE id LIKE 'univ:%'").fetchone()[0] == 0
+
+
+# ── F1, recherche (B329) : les fiches du site dans la même sortie, désignables, écartées par un filtre sur un chiffre
+
+def test_f1_recherche_masters_rend_les_fiches_du_site_designables(monkeypatch):
+    o = _outils(monkeypatch)
+    r = o.executer("chercher_masters", {"mention_contient": "Finance", "departements": ["75"]})
+    site = r.meta.get("site") or []
+    assert "univ:d4dd8ad0ceb" in site and "univ:d4dd8ad0ceb" in r.ids
+    assert "selon l'université" in r.texte
+
+
+def test_f1_recherche_par_domaine_trouve_la_l2_mido(monkeypatch):
+    o = _outils(monkeypatch)
+    r = o.executer("chercher_formations", {"domaines": ["info"], "departements": ["75"], "limite": 50})
+    assert "univ:df136697919" in (r.meta.get("site") or [])
+
+
+@pytest.mark.parametrize("levier", [None, "univ_classee_sans_valeur"])
+def test_f1_filtre_sur_un_chiffre_ecarte_les_fiches_du_site(monkeypatch, levier):
+    o = _outils(monkeypatch, levier)
+    r = o.executer("chercher_masters", {"mention_contient": "Finance", "departements": ["75"], "capacite_min": 10})
+    listees = "univ:d4dd8ad0ceb" in (r.meta.get("site") or [])
+    assert listees == bool(levier)
+    if not levier:
+        assert r.meta.get("site_ecartees", 0) > 0
+
+
+def test_f1_suites_rend_des_ids_designables(monkeypatch):
+    r = _outils(monkeypatch).executer("suites", {"id": "psup:25821"})
+    assert "univ:df136697919" in r.ids
