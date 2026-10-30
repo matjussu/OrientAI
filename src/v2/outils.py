@@ -1645,10 +1645,11 @@ class Outils:
         if not licences:
             if site is not None:
                 return site
-            if sans_mention and p.id:
+            if sans_mention and p.id and self.par_id[fid].get("type") == "autre":
                 # B326 (lot Dauphine, témoin B324 du 30/10) : une fiche rattachée à aucune mention nationale de licence
                 # (« formation valant grade de licence », type autre) recevait la raison des licences non reliées, fausse
-                # pour elle : psup:25821 est rangée en informatique.
+                # pour elle : psup:25821 est rangée en informatique. Seulement le type « autre » : un master ou une
+                # licence garde la raison d'avant (test_v2_fil, test_suites_d_une_fiche_suit_ses_mentions_rendues).
                 lib = self.par_id[fid].get("type_libelle") or self.par_id[fid].get("type")
                 return Resultat(texte=f"{quoi} : aucune suite connue dans ma base. Cette formation ({lib}) ne relève "
                                       "d'aucune mention nationale de licence : elle n'est pas dans la liste officielle "
