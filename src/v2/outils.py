@@ -638,7 +638,18 @@ def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool 
     cat = [{"type": "function", "function": {"name": nom, "description": (m.__doc__ or "").strip(),
                                              "parameters": m.model_json_schema()}}
            for nom, m in schemas.items()]
+    if vitesse3 and sabotage() != "menage_absent":
+        cat = _sans_outils_retires(cat)
     return compacter(cat) if compact and sabotage() != "catalogue_non_compacte" else cat
+
+
+# M5 : les descriptions qui renvoient à un outil retiré de la liste (« inutile d'appeler trouver_commune avant ») sont
+# coupées de ce renvoi ; relevé le 30/10 sur le catalogue de la v2u : 2 renvois (pres_de, filieres).
+_RENVOI_RETIRE = re.compile(r" ?[;,] inutile d'appeler (?:" + "|".join(RETIRES_V2U) + r") avant")
+
+
+def _sans_outils_retires(cat: list[dict]) -> list[dict]:
+    return json.loads(_RENVOI_RETIRE.sub("", json.dumps(cat, ensure_ascii=False)))
 
 
 # ── Résultat d'un appel ────────────────────────────────────────────────────────────────────

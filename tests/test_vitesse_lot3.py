@@ -311,3 +311,9 @@ def test_m5_ordre_des_outils_gardes_inchange():
 def test_m5_falsification_menage_absent(monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "menage_absent")
     assert catalogue(**DRAPEAUX_V2T, vitesse3=True) == catalogue(**DRAPEAUX_V2T)   # le 1er test de M5 rougirait
+
+
+def test_m5_aucun_renvoi_a_un_outil_retire():
+    texte = json.dumps(catalogue(**DRAPEAUX_V2T, vitesse3=True), ensure_ascii=False)
+    assert not any(n in texte for n in RETIRES_V2U)
+    assert "inutile d'appeler" in json.dumps(catalogue(**DRAPEAUX_V2T), ensure_ascii=False)   # témoin : présent avant
