@@ -16,6 +16,45 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 30/10/2026, ~19h40 Paris : v2t EN PROD depuis 19h11 (merge 2a48941f, déploiement e244b5f1), témoins VERTS, correctif front #120 en relecture
+
+**Suite : (1) Jarvis relit et fusionne OrientAI_Platform #120 (ids `[univ:...]` retirés du texte), puis refait son
+témoin Chrome sur clairiere.eu ; (2) PR de docs de ce point (branche `docs/prod-v2t-faite`) vers `main`, sur go ;
+(3) B336 (cartes perdues quand le modèle recopie `[id]`), lot à part ; (4) mémoire du service relue au repos.**
+
+- §5 fait par Jarvis (Matteo 13912) après le refus du classifieur côté Claudette 1 : variable `base_c_20261030_v2t/` à
+  19h05:2x, fusion de #303 à 19h05:36 (merge **2a48941f39cf**, tête 807d2300) ; déploiement Railway **e244b5f1**
+  SUCCESS à 18:11:42Z.
+- §6 tous VERTS (0,360282 USD) : /health 9/9 contre `main`, filets, canary 41104829315 sur 2a48941f, Q1 MIDO, Q6
+  « 80 places », E12 « Londres », lignes (1er appel 8 652 à 8 655 jetons), `/v2/fiches` d'une L2 du site avec
+  `selon_universite`. Mémoire du service 841 Mo. Bouton « Voir sur le site de Dauphine » non ouvert par Claudette 1.
+- Rouge vu par Jarvis à 19h14 (tour 2e125c84, secours brouillon) : ids `[univ:...]` au texte et aucune carte du site.
+  Cause : le modèle recopie la forme `[id]` des outils ; le front ne retirait pas `univ`. Pas de retour arrière
+  (Jarvis) ; correctif front #120 (a6fa992, test rouge sur `main`, CI verte), worktree
+  `~/projets/OrientAI_Platform-wt-fix-univ`. BACKLOG B336 à B338.
+- Dépense du geste : 1,146663 USD (rejeu 0,786381, témoins 0,360282).
+
+## 30/10/2026, 19h05 Paris : MISE EN PROD v2t (Claudette 1, ordre 2026-10-30-1840) BLOQUÉE AU §5, prod v2s INTACTE
+
+**Suite : quand Matteo a ajouté à `allow` de `~/projets/.claude/settings.local.json` les 3 règles exactes (variable v2t,
+`gh pr merge 303 --merge --match-head-commit 807d2300025f37f0c9a9dabc8dc6b74ea4e767c0`, variable de retour sur
+`base_c_20261029_v2s/`) et que Jarvis redonne go (13911 en cours) : relire tête, PR et tours en cours (§1), puis §5
+d'un tenant hors des minutes :15 à :35, puis §6. Ce soir ou demain matin.**
+
+- État exact à 18:04Z : base v2t **déjà déposée** dans `base_c_20261030_v2t/` du volume (406 392 832 et 1 153 345
+  octets, retéléchargés : 2e86c1b31161 et b4d0499d9355, identiques ; copie de secours
+  `~/projets/.orientia-bases-ref/v2t_finale_2e86c1b31161.*`) ; **variable inchangée** (`ORIENTIA_BASE_C_PATH` =
+  `base_c_20261029_v2s/`, relue après le refus) ; **#303 non fusionnée** (prête, MERGEABLE CLEAN, CI verte sur
+  807d2300) ; déploiement actif 25405886 (fd45fc21, v2s). Aucune fenêtre incohérente : la v2s ne lit pas le dossier v2t.
+- Refus : le classifieur a refusé `railway variables ... --set ... --skip-deploys` (« Production Deploy ») AVANT
+  exécution ; aucune règle exacte n'existait (seules celles de la v2j). Pas de contournement (procédure §5.2).
+- **Ne pas pousser sur `feat/dauphine-lot` avant la fusion** : la règle de fusion et le go portent sur la tête
+  807d2300. Ce point de reprise est commité en local seulement, poussé après la fusion.
+- Fait avant : §1 relevé conforme (17:37Z) ; §2 #303 titrée pour la prod et sortie du brouillon ; §3.2 rejeu court
+  chez Scaleway, 0,786381 USD sur 1,00 (`results/demo/2026-10-30-v2t-rejeu-scaleway/RAPPORT.md` : Q8 rouge au 1er tirage
+  sur la désignation, rejoué juste et désigné mais servi par le secours de l'échéance en 119 s ; lu par Jarvis comme
+  non bloquant) ; §4 base sur le volume (17:46Z).
+
 ## 30/10/2026, ~18h45 Paris : LOT DAUPHINE (Claudette 1), RECETTE v2t FINIE (non concluant sur D1b seul), « go A » de Matteo (13908), PROCÉDURE DE PROD ÉCRITE, prod ce soir sur l'ordre de Jarvis
 
 **Suite : ordre de mise en prod par Jarvis (/order), après /clear et session-resume. Déroulé de `docs/prod/PROCEDURE-prod-v2t.md` :
