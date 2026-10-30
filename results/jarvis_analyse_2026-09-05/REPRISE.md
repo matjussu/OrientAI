@@ -16,6 +16,29 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 30/10/2026, ~10h00 Paris : LOT DAUPHINE (Claudette 1), base v2t VERTE, F1 décidée dans la v2t, back F1 à coder
+
+**Suite : coder le back F1 (`docs/universites/dauphine/lot/CONCEPTION-F1.md`, décision de Jarvis du 30/10) dans cet
+ordre : (1) `src/v2/designation.py` (`_ID` += univ) et `src/api/fiches.py` (FORMAT_ID, RUBRIQUES univ, bloc additif
+`selon_universite`) et `src/api/forme.py` (PLATEFORME univ -> « universite », bloc après MonMaster, `annee`) ; (2) le
+module écrit `domaine_cle_site` ; (3) `src/v2/outils.py` (chercher_formations / chercher_masters : fiches univ: dans la
+même liste) ; ping « outils-stable » + SHA à Jarvis le 04/11 à 12h (Claudette 2 rebase dessus). Puis prompt v10
+(nom donné par Jarvis ; la v9 existe sur la branche de Claudette 2), front (worktree neuf de OrientAI_Platform, annonce
+git avant ; verify-kit v2), recette (plafond 16,50 USD). Front déployé AVANT le back. Prod back le 13/11 sur go.**
+
+- Base v2t construite (`data/processed/` du worktree, empreinte canonique `9b35585eefc5`), diff contre la v2s : ajouts
+  seulement. Trace : `docs/universites/dauphine/lot/mesures/`. Contrat v0.4 (sections 9 et 10 : 2 constructions refusées
+  par 7 contrôles existants, corrigées sans rien assouplir).
+- Fait dans `src/v2/outils.py` : `suites` lit `poursuite_site` (B322), vraie raison (B326), alias MIDO dans `_indexer`
+  (B332). Témoin L1 MIDO VERT (2 L2 puis 3 L3), rouge sous `ordre_perdu`. `src/v2/perimetre.py` : `site_universite`
+  hors phrase.
+- Défauts connus de la v2t sans F1 : `[[univ:...]]` brut dans la réponse (designation._ID), fiche univ rangée sous
+  Parcoursup dans la trame (forme.PLATEFORME.get(..., "parcoursup")).
+- Règles : base chargée = tour de Jarvis ; tests hors ligne par FICHIER NOMMÉ (`tests/universites/test_sites_universite.py`,
+  `test_collecte.py`) ; `test_v2t_outils.py` au tour seulement (aveu du 30/10). Constructions : premier plan, `ulimit -v`
+  5 Go, timeout 590 s.
+- Questions à Matteo en attente (relayées par Jarvis) : compte « Je connais N », même liste, libellé du bouton.
+
 ## 30/10/2026, ~09h05 Paris : LOT DAUPHINE (Claudette 1), phase 0 close, contrat v0.2 accordé, construction côté données à écrire
 
 **Suite : module de construction `src/collect/sites_universite.py` (lit seulement des fichiers versionnés du dossier
