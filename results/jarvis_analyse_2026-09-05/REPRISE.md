@@ -16,6 +16,23 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 30/10/2026, ~16h30 Paris : CHECKPOINT (Claudette 2), éclaireur L2 tenu, éclaireur L3 arrêté, rejeu prêt
+
+Go de Matteo 13880 (option A, 39 USD, plafonds 47), par étapes. Branche `feat/vitesse-lot3` (wt-vitesse3), tête 7e9fc3c7.
+
+- **Éclaireur L2** (`results/multiversion/2026-10-30_eclaireur_l2/RAPPORT.md`) : 4,58 USD sur 8. C1 à C5 tenus (C5 lu
+  par Jarvis) ; réécriture pour chiffres seuls 19,9 s -> 6,6 s en temps normalisé ; C3 à la limite (5 contre 3). La
+  réécriture « none » paraphrase moins que celle avec réflexion (médiane 1,5 phrase contre 3,5) : critère dur D13 ajouté
+  au banc commun. B340 (sources sans lien en v2u), B341 (copie de base et racine A à supprimer après le banc).
+- **Éclaireur L3** (`2026-10-30_eclaireur_l3/ARRET.md`) : arrêté par la garde à 16h20, 4,11 USD sur 9, NON LU. 11 tours
+  sur 38 coupés : l'échéance longue ne relevait que le délai du tour, chaque appel restait à 120 s (`pipeline.py:465`),
+  au débit bas de l'après-midi (95 jetons/s contre 182 pendant L2). Ma garde ne vérifiait pas l'absence d'échéance.
+- **Corrigé (7e9fc3c7)** : levier `appliquer_echeance_longue` (versions/v2j.py, empreinte inchangée, recopié dans la
+  racine A) ; `garde_echeance.py` dans les deux jouer.sh ; P6 prérequis du banc commun.
+- **Suite** : rejeu de L3 (9 conversations, `preparer_rejeu.py` puis `CONVS_REJEU=... jouer.sh <racine A>`), dans les
+  4,89 USD restants, seulement avec un débit Scaleway normal et sur go de Jarvis. Puis banc commun après la v2t finale
+  (refusion de d94d9ffb, P3, P4, D13 affiné, P5).
+
 ## 30/10/2026, ~11h30 Paris : CHECKPOINT (Claudette 2), chantier vitesse prêt jusqu'au go payant
 
 Branche `feat/vitesse-lot3` (worktree `~/projets/OrientIA-wt-vitesse3`), tête poussée 9b0f7853 + ce point. **v2u = v2t
