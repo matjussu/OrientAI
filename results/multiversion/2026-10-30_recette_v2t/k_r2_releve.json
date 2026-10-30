@@ -1,0 +1,75 @@
+{
+ "tours": {
+  "vertical": 79,
+  "lot_v2": 64,
+  "eco": 16
+ },
+ "K-T7_univ_brut": [],
+ "touchent_le_site": [
+  {
+   "banc": "vertical",
+   "tour": "V-INF-14.0",
+   "raisons": [
+    "chercher_masters rend une fiche univ:",
+    "chercher_masters rend une valeur « selon l'université »"
+   ]
+  },
+  {
+   "banc": "vertical",
+   "tour": "V-INF-14.1",
+   "raisons": [
+    "chercher_masters rend une fiche univ:",
+    "chercher_masters rend une valeur « selon l'université »",
+    "lire_fiche rend une valeur « selon l'université »"
+   ]
+  },
+  {
+   "banc": "vertical",
+   "tour": "V-MAT-04.0",
+   "raisons": [
+    "chercher_formations rend une fiche univ:",
+    "chercher_formations rend une valeur « selon l'université »"
+   ]
+  },
+  {
+   "banc": "eco",
+   "tour": "E5.0",
+   "raisons": [
+    "chercher_masters rend une fiche univ:",
+    "chercher_masters rend une valeur « selon l'université »"
+   ]
+  },
+  {
+   "banc": "eco",
+   "tour": "E7.0",
+   "raisons": [
+    "chercher_masters rend une fiche univ:",
+    "chercher_masters rend une valeur « selon l'université »"
+   ]
+  },
+  {
+   "banc": "eco",
+   "tour": "E10.0",
+   "raisons": [
+    "chercher_formations rend une fiche univ:",
+    "chercher_formations rend une valeur « selon l'université »"
+   ]
+  },
+  {
+   "banc": "eco",
+   "tour": "E12.0",
+   "raisons": [
+    "lire_fiche rend une valeur « selon l'université »"
+   ]
+  },
+  {
+   "banc": "eco",
+   "tour": "E13.0",
+   "raisons": [
+    "chercher_formations rend une fiche univ:",
+    "chercher_formations rend une valeur « selon l'université »"
+   ]
+  }
+ ],
+ "temoin_K-T7_vu": true
+}
