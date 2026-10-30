@@ -7,7 +7,7 @@ Entrées : fichiers VERSIONNÉS de `docs/universites/dauphine/` seulement, jamai
 - `inventaire_dauphine.json` (champs lus sur le site, avec l'URL et la date de chaque valeur) ;
 - `lot/fiches_neuves.json` (130 fiches qui naissent, extraites par script) ;
 - `lot/sources_pages.json` (une ligne par page citée : URL, sha256, date) ;
-- `graphe_metiers.json` et `lot/metiers_relus.csv` (fiches métier du site, relues).
+- `lot/metiers_relus.csv` (fiches métier du site, relues ; leurs noms Onisep).
 
 L'étape est posée APRÈS toutes les autres étapes du graphe : aucune étape existante ne voit une fiche `univ:`, et la
 base ne perd rien de ce qu'elle portait (le diff de base ne doit montrer que des ajouts).
@@ -32,7 +32,8 @@ ETABLISSEMENT = "Université Paris Dauphine - PSL"
 UAI = "0750736T"
 SELON = f"selon l'{ETABLISSEMENT.split(' - ')[0]}"
 REGLE, VERSION = "site_dauphine_2026", "D 2026-10-30"
-RELU_PAR = "Claudette 1 (relecture des 63 fiches du 30/10, U5 = C, Matteo 13835)"
+# Domaine propre des fiches nées du site : hors de tout périmètre national (conception B, Jarvis 30/10).
+DOMAINE = "site_universite"
 ORDRE_ANNEE = {"L1": 1, "L2": 2, "L3": 3, "M1": 4, "M2": 5}
 # Une valeur `site_*` SANS source est impossible par construction (CHECK du schéma : statut disponible => source_id ;
 # test_valeur_sans_source_refusee_par_le_schema). Le défaut qui reste possible : l'attribuer à une source nationale.
@@ -40,11 +41,10 @@ SABOTAGES = ("source_nationale", "ecrase_national", "fiche_sans_cle", "univ_dans
 # Champ de la base -> (champ de l'inventaire, lecture). Préfixe site_ : une valeur du site ne remplace jamais une
 # valeur nationale du même sens (contrat 3.3 ; MIAGE M1 : 72 places MonMaster et 80 sur le site, U7).
 CHAMPS_SITE = ("site_programme_ue", "site_prerequis", "site_capacite", "site_ects", "site_langue", "site_regime",
-               "site_stage", "site_alternance", "site_candidature")
+               "site_stage", "site_alternance", "site_candidature", "site_metiers", "site_metiers_onisep")
 
 
-ENTREES = ("inventaire_dauphine.json", "lot/fiches_neuves.json", "lot/sources_pages.json", "graphe_metiers.json",
-           "lot/metiers_relus.csv")
+ENTREES = ("inventaire_dauphine.json", "lot/fiches_neuves.json", "lot/sources_pages.json", "lot/metiers_relus.csv")
 
 
 def entrees(dossier: Path = DOSSIER) -> list[Path]:
@@ -152,7 +152,8 @@ class SiteUniversite:
 
     # ── domaine d'une fiche neuve : celui de sa clé (contrat 3.2)
     def _domaine(self, neuve: dict, m1_ids: list[str]) -> tuple[str | None, str | None, str | None]:
-        """(domaine, poste de rangement, règle) ; None si le domaine ne se calcule pas (fiche refusée, pas devinée)."""
+        """(domaine de la clé, poste national de la clé, règle), écrits dans domaine_regle seulement (conception B) ;
+        (None, None, None) si le domaine de la clé ne se calcule pas, ce qui est compté, jamais deviné."""
         if neuve["voie"] == "m1_de_la_mention":
             for mid in m1_ids:
                 f = self.par_id.get(mid)
@@ -204,10 +205,12 @@ class SiteUniversite:
         for n in fiches_neuves["neuves"]:
             u = norm_url(n["url"])
             id_ = id_fiche(u)
-            dom, poste, regle_dom = self._domaine(n, n["cles"] if n["voie"] == "m1_de_la_mention" else [])
-            if dom is None:
-                self.refusees.append({"url": u, "raison": "domaine non calculable depuis la clé"})
-                continue
+            # Conception B (Jarvis, 30/10) : une fiche du site n'entre dans AUCUN périmètre national (fil des maths, lots
+            # de domaine : T-FIL-PERIMETRE et T-ECO-PERIMETRE, construction refusée du 30/10). Domaine propre, aucun
+            # rangee_dans ; le domaine de sa clé reste écrit dans domaine_regle, pour la recherche par domaine (F1).
+            dom_cle, _, regle_dom = self._domaine(n, n["cles"] if n["voie"] == "m1_de_la_mention" else [])
+            regle_dom = f"{dom_cle} par {regle_dom}" if dom_cle else "domaine de la clé non calculé"
+            self.comptes["domaine_de_la_cle:" + (dom_cle or "non_calcule")] += 1
             f = inv[u]
             # Type : précédent de la base, pas l'année. La L1 de Dauphine « valant grade de licence » est de type
             # `autre` (psup:25821, v2s) ; seul un diplôme national de master est `master` (mesure du 30/10 sur les 130 :
@@ -221,7 +224,7 @@ class SiteUniversite:
                 "type_libelle": td or None,
                 "filiere": None, "specialite": None,
                 "apprentissage": 1 if (f["champs"].get("alternance") or {}).get("valeur") else 0,
-                "selectivite": None, "domaine": dom, "domaine_regle": f"SITE:{regle_dom}",
+                "selectivite": None, "domaine": DOMAINE, "domaine_regle": f"SITE:{regle_dom}",
                 "region_academique": None, "lien_officiel": u, "derniere_session": "-"})
             self.par_id[id_] = self.formations[-1]
             self._lieu(id_, n)
@@ -231,21 +234,30 @@ class SiteUniversite:
             self.g.ajouter_identifiant(id_, "url_site", u, sid)
             self.g.ajouter_identifiant(id_, "uai", UAI)
             if self.sabotage != "fiche_sans_cle":
-                cle = n["cles"][0]
-                vers = f"nat:site:{cle}" if n["voie"] == "insersup" else cle
                 if n["voie"] == "insersup":
+                    cle = n["cles"][0]
+                    vers = f"nat:site:{cle}"
                     self.g.ajouter_noeud(vers, "diplome_etablissement", cle.split(":", 2)[2], REGLE,
                                          attributs={"source": "insersup", "uai": UAI})
+                else:
+                    # Conception C (Jarvis, 30/10) : releve_de vise partout un diplôme, jamais une formation. La clé du
+                    # M2 est la mention du site, nœud propre, qui porte le M1 présent comme identifiant.
+                    mention = norm_url(f["parent"])
+                    vers = f"etab:site:mention:{_h(mention)}"
+                    self.g.ajouter_noeud(vers, "diplome_etablissement", inv[mention]["intitule"], REGLE,
+                                         attributs={"selon": ETABLISSEMENT, "url": mention})
+                    for mid in n["cles"]:
+                        self.g.ajouter_identifiant(vers, "m1_present", mid, self._source(mention))
                 self.g.ajouter_lien(id_, vers, REGLE, VERSION, nature="releve_de", statut="exact_code",
                                     preuve=f"voie {n['voie']} (lot/fiches_neuves.json)")
-            self.g.ajouter_lien(id_, poste, REGLE, VERSION, nature="rangee_dans", statut="exact_code", ordre=1,
-                                preuve=regle_dom)
-            self.g.lien[(id_, poste, "rangee_dans")]["role"] = "principal"
             ids[u] = [id_]
             self.comptes[f"fiches_neuves:{n['voie']}"] += 1
-        self._valeurs(inv, ids)
+        # Une fiche de la base alimentée par plusieurs pages du site (M1 Mathématiques appliquées : 3 majeures, une
+        # seule ligne MonMaster) n'a pas UNE valeur du site : on n'en écrit aucune plutôt que d'en choisir une (B328).
+        pages_par_id = Counter(i for cibles in ids.values() for i in cibles)
+        self._valeurs(inv, ids, pages_par_id)
         self._poursuites(inv, ids, fiches_neuves["sans_cle"])
-        self._metiers(ids)
+        self._metiers(inv, ids, pages_par_id)
 
     def _lien(self, de: str, vers: str, nature: str, sid: str | None, **kw) -> None:
         """Un lien déjà posé par une autre page (deux majeures d'un même M1, deux fiches métier relues vers le même
@@ -256,10 +268,7 @@ class SiteUniversite:
         self.g.ajouter_lien(de, vers, REGLE, VERSION, nature=nature, **kw)
         self.g.lien[(de, vers, nature)]["source_id"] = sid
 
-    def _valeurs(self, inv: dict, ids: dict) -> None:
-        # Une fiche de la base alimentée par plusieurs pages du site (M1 Mathématiques appliquées : 3 majeures, une
-        # seule ligne MonMaster) n'a pas UNE valeur du site : on n'en écrit aucune plutôt que d'en choisir une.
-        pages_par_id = Counter(i for cibles in ids.values() for i in cibles)
+    def _valeurs(self, inv: dict, ids: dict, pages_par_id: Counter) -> None:
         for u, cibles in ids.items():
             for nom, (num, texte, url) in lire_champs(inv[u]["champs"]).items():
                 sid = "parcoursup_2025" if self.sabotage == "source_nationale" else self._source(url)
@@ -306,35 +315,44 @@ class SiteUniversite:
                         self._lien(de, vers, nature, sid, statut="exact_code", ordre=ordre, preuve=c["url"])
                         self.comptes["poursuites"] += 1
 
-    def _metiers(self, ids: dict) -> None:
+    def _metiers(self, inv: dict, ids: dict, pages_par_id: Counter) -> None:
+        """U5 = C sous la conception A (Jarvis, 30/10) : AUCUN nœud ni lien métier. Le contrat Métiers v0.4 réserve le
+        nœud `metier` aux fiches Onisep et `accessible_avec` au chemin diplôme national vers métier (T-METIER-NATURE,
+        T-METIER-NOMS, T-METIER-RELU, construction refusée du 30/10). Les métiers du site sont des VALEURS de la fiche,
+        posées seulement là où la page de la formation elle-même les cite (`liens_fiches_metier`, onglet carrières) :
+        - site_metiers : les métiers tels que la page les nomme ;
+        - site_metiers_onisep : pour ceux que la relecture relie, le libellé Onisep exact de la base."""
         relus = defaultdict(list)
         with (self.dossier / "lot/metiers_relus.csv").open(encoding="utf-8") as fh:
             for r in csv.DictReader(fh):
                 relus[norm_url(r["url"])].append(r)
-        for m in self._json("graphe_metiers.json")["graphe"]:
-            u = norm_url(m["url"])
-            if u not in relus:
-                raise ValueError(f"fiche métier sans relecture dans lot/metiers_relus.csv : {u}")
-            sid = self._source(u)
-            cibles = []
-            for r in relus[u]:
-                if r["verdict"] == "relie":
-                    if r["metier_base"] not in self.g.noeud:
-                        raise ValueError(f"métier relu absent du graphe : {r['metier_base']}")
-                    cibles.append((r["metier_base"], "valide", RELU_PAR))
-                else:
-                    nid = f"met:site:dauphine:{_h(u)}"
-                    nom = re.sub(r"^Comment devenir\s+|\s*\?\s*$", "", m["metier_site"]).strip()
-                    self.g.ajouter_noeud(nid, "metier", nom, REGLE,
-                                         attributs={"selon": ETABLISSEMENT, "url": u, "libelle_site": m["metier_site"]})
-                    cibles.append((nid, "exact_code", None))
-                    self.comptes["metiers_selon_universite"] += 1
-            for f in m["formations_site"]:
-                for de in ids.get(norm_url(f["vers"]), []):
-                    for vers, statut, relu in cibles:
-                        self._lien(de, vers, "accessible_avec", sid, statut=statut, preuve=u, relu_par=relu,
-                                   relu_le="2026-10-30" if relu else None)
-                        self.comptes["liens_metier"] += 1
+        for u, cibles in ids.items():
+            c = inv[u]["champs"].get("liens_fiches_metier")
+            if not c or not c.get("valeur"):
+                continue
+            noms, onisep = [], []
+            for l in c["valeur"]:
+                # La page cite parfois la fiche métier avec une requête (« ?no_cache=1 », juriste-en-assurance, mesuré
+                # le 30/10) : même page, la requête est retirée pour retrouver sa relecture.
+                v = norm_url(l["vers"].split("?", 1)[0])
+                if v not in relus:
+                    raise ValueError(f"fiche métier citée sans relecture dans lot/metiers_relus.csv : {v}")
+                noms.append(l["texte"].strip())
+                onisep += [r["libelle_base"] for r in relus[v] if r["verdict"] == "relie"]
+            sid = self._source(c["url"])
+            for nom, texte, n in (("site_metiers", " ; ".join(dict.fromkeys(noms)), len(dict.fromkeys(noms))),
+                                  ("site_metiers_onisep", " ; ".join(dict.fromkeys(onisep)), len(dict.fromkeys(onisep)))):
+                if not texte:
+                    continue
+                for id_ in cibles:
+                    if pages_par_id[id_] > 1:
+                        self.comptes[f"valeurs_ambigues:{nom}"] += 1
+                        continue
+                    self.valeurs.append({"id": id_, "champ": nom, "session": "-", "valeur_num": n,
+                                         "valeur_texte": texte, "unite": None, "statut": "disponible", "raison": None,
+                                         "source_id": sid, "millesime": "2026/2027", "identifiant_source": None,
+                                         "rattachement": SELON, "portee": "universite"})
+                    self.comptes[f"valeurs:{nom}"] += 1
 
     def sources(self, statut_famille: dict) -> list[dict]:
         """Une ligne `source` par page citée (U3 = A), statut de licence de la famille `site_dauphine` de

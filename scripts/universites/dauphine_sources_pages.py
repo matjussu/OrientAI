@@ -3,7 +3,8 @@
 La construction de la base ne lit jamais le cache (`~/.cache/orientia-universites/dauphine/`, hors git) : ce script en
 extrait, pour chaque page citée par une valeur gardée, l'URL, l'URL servie, le statut, la date et le sha256, dans
 `lot/sources_pages.json` (versionné). Une page citée et absente de l'index arrête le script.
-Pages gardées : celles des fiches présentes et des fiches neuves (`lot/fiches_neuves.json`), et les fiches métier.
+Pages gardées : celles des fiches présentes et des fiches neuves (`lot/fiches_neuves.json`), les fiches métier, et la
+page de mention des M2 nés par le M1 de leur mention (clé de la conception C, Jarvis 30/10).
 Usage : python scripts/universites/dauphine_sources_pages.py [--cache <dossier du cache>]
 """
 from __future__ import annotations
@@ -30,13 +31,16 @@ def main() -> None:
         e = json.loads(ligne)
         index[norm(e["url"])] = e
     inv = json.loads((DOSSIER / "inventaire_dauphine.json").read_text(encoding="utf-8"))
-    neuves = {n["url"] for n in json.loads((DOSSIER / "lot" / "fiches_neuves.json").read_text(encoding="utf-8"))["neuves"]}
+    fn = json.loads((DOSSIER / "lot" / "fiches_neuves.json").read_text(encoding="utf-8"))["neuves"]
+    neuves = {n["url"] for n in fn}
+    par_url = {f["url"]: f for f in inv["formations"]}
     gardees = [f for f in inv["formations"] if f["statut_base"] == "presente" or f["url"] in neuves]
     citees: set[str] = set()
     for f in gardees:
         citees.add(norm(f["url"]))
         citees |= {norm(c["url"]) for c in f["champs"].values() if c.get("url")}
     citees |= {norm(m["url"]) for m in json.loads((DOSSIER / "graphe_metiers.json").read_text(encoding="utf-8"))["graphe"]}
+    citees |= {norm(par_url[n["url"]]["parent"]) for n in fn if n["voie"] == "m1_de_la_mention"}
     absentes = sorted(u for u in citees if u not in index)
     if absentes:
         raise SystemExit(f"{len(absentes)} page(s) citée(s) absente(s) de l'index du cache, ex. {absentes[:3]}")

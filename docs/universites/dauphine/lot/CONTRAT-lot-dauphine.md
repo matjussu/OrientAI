@@ -1,4 +1,4 @@
-# Contrat du lot Dauphine (v0.2, 30/10, avant code)
+# Contrat du lot Dauphine (v0.3, 30/10)
 
 Ordre 2026-10-30-0840. Décisions : Matteo 13835 (U2 = C, U5 = C, U8 = A, plafond 16,50 USD, témoin corrigé), Jarvis
 30/10 (U3 = A, U4 hors lot). Phase 0 : `../PHASE0-lot-dauphine.md`. Branche `feat/dauphine-lot`.
@@ -185,3 +185,24 @@ Texte de la demande :
    universitaires se conçoit une fois pour toutes les universités. Le coût : pas de panneau pour les fiches neuves de
    Dauphine en attendant.
 3. **Prompt v9** : un fichier neuf, avec l'image et les empreintes à jour (section 5). Il est mesuré par R1 et R2.
+
+## 9. Conception corrigée après la première construction (v0.3, accord de Jarvis le 30/10)
+
+La première construction (30/10, 227 s, 2,86 Go) a été **refusée** par cinq contrôles existants. Aucun n'a été assoupli.
+Règle de Jarvis : une donnée « selon l'université » n'emprunte jamais une nature ou un périmètre réservé au national ;
+elle prend une nature ou une portée propre, sans exception dans un contrôle.
+
+| Contrôle rouge | Cause | Ce que l'élève aurait vu si on passait outre | Correction |
+|---|---|---|---|
+| T-METIER-NATURE, T-METIER-NOMS, T-METIER-RELU | Nœuds `metier` « selon l'université » et liens `accessible_avec` partant d'une fiche, alors que le contrat Métiers v0.4 réserve les deux à l'Onisep et au chemin diplôme national vers métier | L'outil `metiers` aurait rendu des intitulés de la page carrières de Dauphine comme des métiers des sources officielles, liés à la fiche comme une condition d'accès relue | **A** : aucun nœud ni lien métier. Deux valeurs sur la fiche : `site_metiers` (noms tels que la page de la FORMATION les cite, `liens_fiches_metier`) et `site_metiers_onisep` (libellé Onisep exact des métiers relus). Elles ne sont posées que là où la page de la formation cite des métiers. La L1 MIDO n'en porte aucune |
+| T-FIL-PERIMETRE, T-ECO-PERIMETRE | Les fiches `univ:` portaient un domaine national et un `rangee_dans` national | Une recherche par domaine aurait mêlé les diplômes d'établissement de Dauphine aux masters MonMaster, sans distinction ; le fil des maths aurait compté des masters du site comme figurant sur la liste officielle | **B** : `formation.domaine = 'site_universite'`, aucun `rangee_dans`. Le domaine de la clé est écrit dans `domaine_regle` (« SITE:eco_gestion par secteur InserSup 31 (...) »). `src/v2/perimetre.py` le traite comme `non_precise` : hors de la phrase et des rattachements |
+| (aucun, prudence) | `releve_de` visait la fiche `mm:` du M1 pour les 13 M2 | Sans objet | **C** : un nœud `diplome_etablissement` par page de mention du site, qui porte le M1 présent en identifiant `m1_present` |
+
+Conséquences assumées, au BACKLOG pour F1 (B329) :
+- une fiche `univ:` ne sort pas d'une recherche par domaine. Elle est trouvable par son nom, par `suites` depuis la L1 et
+  les M1 présents, et par `lire_fiche` ;
+- le compte « Je connais N formations » de la fiche de Claire (`connaissance.compte_base`) ne compte pas les fiches du
+  site. Le compte servi ne change pas ;
+- prompt v10 : la règle « selon l'université » couvre les métiers cités par l'université (lus par `lire_fiche`), sans
+  rouvrir B325. Le critère de l'éclaireur : après la L1 MIDO, Claire donne les poursuites L2 puis L3 et ne liste pas de
+  métiers.

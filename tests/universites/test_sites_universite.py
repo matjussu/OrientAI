@@ -30,7 +30,8 @@ def _insersup() -> list[dict]:
 
 
 def _depart():
-    """Graphe et fiches de départ : les fiches présentes au rattachement, chacune rangée à un poste fictif."""
+    """Graphe et fiches de départ : les fiches présentes au rattachement, chacune rangée à un poste fictif, et les
+    postes SISE de l'extrait InserSup. Aucun métier : le module n'en lit ni n'en écrit (conception A)."""
     g = graphe_debouches.Graphe()
     formations = []
     inv = json.loads((DOSSIER / "inventaire_dauphine.json").read_text(encoding="utf-8"))["formations"]
@@ -47,10 +48,6 @@ def _depart():
             g.lien[(i, f"dom:test:{i}", "rangee_dans")]["role"] = "principal"
     for r in _insersup():
         g.ajouter_noeud(f"dom:sise:sect:{r['sectdis']}", "domaine", r["sectdis_lib"], "test")
-    with (DOSSIER / "lot/metiers_relus.csv").open(encoding="utf-8") as fh:
-        for r in csv.DictReader(fh):
-            if r["metier_base"]:
-                g.ajouter_noeud(r["metier_base"], "metier", r["libelle_base"], "test")
     return g, formations
 
 
@@ -78,18 +75,21 @@ def honnete():
         mp.undo()
 
 
-def test_fiches_neuves_130_toutes_avec_cle_et_domaine(honnete):
+def test_fiches_neuves_130_toutes_avec_cle_hors_perimetres_nationaux(honnete):
+    """Conceptions B et C (Jarvis, 30/10) : domaine propre, AUCUN rangement national, et la clé vise un nœud de
+    diplôme (jamais une formation)."""
     s, g, formations, lieux, _ = honnete
     neuves = [f for f in formations if f.get("espace") == "univ"]
-    assert s.refusees == []
     assert len(neuves) == 130
     assert s.comptes["fiches_neuves:insersup"] == 117 and s.comptes["fiches_neuves:m1_de_la_mention"] == 13
+    assert "domaine_de_la_cle:non_calcule" not in s.comptes
     for f in neuves:
         assert FORMAT_ID.match(f["id"]), f["id"]
-        assert f["domaine"] and f["lien_officiel"].startswith("https://dauphine.psl.eu/")
-        assert any(l["de"] == f["id"] and l["nature"] == "releve_de" for l in g.lien.values()), f["id"]
-        assert any(l["de"] == f["id"] and l["nature"] == "rangee_dans" and l["role"] == "principal"
-                   for l in g.lien.values()), f["id"]
+        assert f["domaine"] == su.DOMAINE and f["domaine_regle"].startswith("SITE:")
+        assert f["lien_officiel"].startswith("https://dauphine.psl.eu/")
+        cles = [l for l in g.lien.values() if l["de"] == f["id"] and l["nature"] == "releve_de"]
+        assert len(cles) == 1 and g.noeud[cles[0]["vers"]]["type_noeud"] == "diplome_etablissement", f["id"]
+        assert not [l for l in g.lien.values() if l["de"] == f["id"] and l["nature"] == "rangee_dans"], f["id"]
     assert {l["id"] for l in lieux} == {f["id"] for f in neuves}
     assert sum(l["commune"] == "Tunis" and l["lat"] is None for l in lieux) == 2
 
@@ -132,18 +132,25 @@ def test_chaque_valeur_et_chaque_lien_ont_leur_page(honnete):
     assert len(ids) == s.meta()["pages_sources"] > 0
     assert {v["source_id"] for v in valeurs} <= ids
     for l in g.lien.values():
-        if l["regle_id"] == su.REGLE and l["nature"] in ("poursuite_site", "accessible_avec"):
+        if l["regle_id"] == su.REGLE and l["nature"] == "poursuite_site":
             assert l["source_id"] in ids
 
 
-def test_metiers_26_relies_37_selon_universite(honnete):
-    s, g, _, _, _ = honnete
-    assert s.comptes["metiers_selon_universite"] == 37
-    selon = [n for n in g.noeud.values() if n["noeud_id"].startswith("met:site:dauphine:")]
-    assert len(selon) == 37 and all("selon" in json.loads(n["attributs_json"]) for n in selon)
-    relies = [l for l in g.lien.values() if l["regle_id"] == su.REGLE and l["nature"] == "accessible_avec"
-              and l["statut"] == "valide"]
-    assert relies and all(l["relu_par"] and l["relu_le"] for l in relies)
+def test_metiers_en_valeurs_jamais_en_noeuds(honnete):
+    """Conception A (Jarvis, 30/10) : aucun nœud ni lien métier ; des valeurs, seulement là où la page de la
+    formation cite des métiers. Le témoin L1 MIDO n'en porte aucune (B325 ne se rouvre pas par la donnée)."""
+    s, g, _, _, valeurs = honnete
+    assert not [n for n in g.noeud.values() if n["type_noeud"] == "metier"]
+    assert not [l for l in g.lien.values() if l["regle_id"] == su.REGLE and l["nature"] in ("accessible_avec", "rncp_vise")]
+    par_id = {}
+    for v in valeurs:
+        par_id.setdefault(v["id"], {})[v["champ"]] = v
+    avec = [i for i, c in par_id.items() if "site_metiers" in c]
+    assert avec and all(c["site_metiers"]["source_id"].startswith("site:") for c in par_id.values() if "site_metiers" in c)
+    assert "site_metiers" not in par_id.get("psup:25821", {})
+    # « Demand planner », relu vers la fiche Onisep « demand planner (prévisionniste des ventes) ».
+    assert any("demand planner (prévisionniste des ventes)" in c.get("site_metiers_onisep", {}).get("valeur_texte", "")
+               for c in par_id.values())
 
 
 # ── contrôles bloquants sur une base miniature au vrai schéma, chacun sous son levier (règle 9)
