@@ -56,7 +56,9 @@ FOURNISSEURS = ("mistral", "scaleway")
 # signalé à Jarvis au point d'étape).
 STATUTS_BASCULE = frozenset({401, 403, 423, 429})
 SABOTAGES = ("scaleway_en_panne", "bascule_absente", "depassement_rejoue", "modele_secours_non_controle",
-             "appel_sans_cache", "appel_non_journalise", "silence_ignoree")
+             "appel_sans_cache", "appel_non_journalise", "silence_ignoree",
+             # B153 : le rejeu chez Mistral garde le `reasoning_effort` de l'appel à Scaleway.
+             "bascule_garde_effort")
 
 
 def _sabotage() -> str | None:
@@ -153,6 +155,11 @@ class _ChatCerveau:
             erreur = e
         # Secours chez Mistral : même demande, nom de Mistral, et ce qui reste du délai que le pipeline a donné.
         kw2 = {**kw, "model": MODELE}
+        if _sabotage() != "bascule_garde_effort":
+            # B153 : Mistral refuse `none` (400, sonde du 26/10, docs/vitesse/lot1/sondes/repli_mistral.json) et son SDK
+            # jette `low` et `medium` (B296) ; le rejeu part donc au réglage par défaut de Mistral. Seule la réécriture des
+            # chiffres de la v2u envoie un effort (CONCEPTION-L2.md) ; la v2s n'en envoie aucun.
+            kw2.pop("reasoning_effort", None)
         if "timeout_ms" in kw:
             reste = int(kw["timeout_ms"] - ecoule * 1000)
             if reste <= 0:

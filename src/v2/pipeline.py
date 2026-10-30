@@ -84,7 +84,9 @@ SABOTAGES = ("fin_non_annoncee", "secours_absent", "appel_coupe_non_trace", "eti
              # la coupure n'est vue qu'à la raison de fin « length » (pas à la sortie égale au plafond).
              "plafond_sans_repli", "coupure_fin_seule",
              # B305 : la réécriture est tentée quel que soit le temps qui reste au tour (l'ancien comportement).
-             "reecriture_sans_garde")
+             "reecriture_sans_garde",
+             # L2 (v2u) : la réécriture des seuls chiffres part avec réflexion et outils, comme les autres.
+             "reecriture_avec_reflexion")
 # B305, chantier vitesse lot 3 (ordre 2026-10-30-0840, valeur arbitrée par Jarvis le 30/10) : temps qu'il doit rester
 # au tour pour tenter une réécriture. En dessous, le brouillon est servi nettoyé, exactement comme le sert le secours
 # d'une échéance pendant la réécriture (`_secours`, même `_nettoyer`, mêmes arguments) : même réponse, servie plus tôt,
@@ -369,7 +371,8 @@ class Pipeline:
                  horloge: Callable[[], float] = time.time, connaissance: bool = False, conversation: bool = False,
                  fil: bool = False, metiers: bool = False, sources_par_lien: bool = False, routeur_v2j: bool = False,
                  lecture_office: bool = False, date_du_jour: Callable[[], date] | None = None,
-                 compact: bool = False, plafond_sortie: int | None = None):
+                 compact: bool = False, plafond_sortie: int | None = None,
+                 reecriture_chiffres_effort: str | None = None):
         from src.rag.scope_classifier import ScopeClassifier
         from src.v2.routeur import RouteurV2j
         self.client = client
@@ -408,16 +411,21 @@ class Pipeline:
         self.prompt = prompt
         # D3 (Matteo 10808) : « none » testé au palier 0 puis sur le gate F ; None = paramètre non envoyé.
         self.reasoning_effort = reasoning_effort
+        # v2u, lot L2 du chantier vitesse (docs/vitesse/lot3/CONCEPTION-L2.md) : effort de la réécriture due aux SEULS
+        # chiffres, envoyée sans outils ; None : cette réécriture est un appel comme les autres (jusqu'à la v2s).
+        self.reecriture_chiffres_effort = reecriture_chiffres_effort
         # None : comportement de l'étape 4 (timeout du client par appel, 3 essais y compris après un dépassement).
         self.echeance_s = echeance_s
         self.horloge = horloge
         self._fin_tour: float | None = None
 
     # appel au modèle, avec nouvelles tentatives (429 mesuré sur GLM au banc D : attente plus longue)
-    def _appel(self, messages: list[dict], outils: bool, trace: dict, repli: bool = False):
+    def _appel(self, messages: list[dict], outils: bool, trace: dict, repli: bool = False, effort: str | None = None):
         kw = {"tools": self.catalogue, "tool_choice": "auto"} if outils else {}
         if self.reasoning_effort:
             kw["reasoning_effort"] = self.reasoning_effort
+        if effort:
+            kw["reasoning_effort"] = effort      # L2 : l'effort de CET appel (réécriture des seuls chiffres)
         plafond = (REPLI_SORTIE if repli else self.plafond_sortie) if self.plafond_sortie else None
         if plafond:
             kw["max_tokens"] = plafond
@@ -436,7 +444,7 @@ class Pipeline:
                 r = self.client.chat.complete(model=self.modele, messages=messages, temperature=TEMPERATURE, **kw)
                 trace["appels_modele"].append({"secondes": round(time.time() - t0, 2), "outils_permis": outils,
                                                "finish_reason": r.choices[0].finish_reason, "modele_rendu": r.model,
-                                               "essais": essais})
+                                               "essais": essais, **({"effort": effort} if effort else {})})
                 if r.model and r.model != self.modele:
                     raise PanneModele(f"modèle rendu {r.model!r} différent du modèle demandé {self.modele!r}")
                 break
@@ -496,17 +504,19 @@ class Pipeline:
         return embedder(self.client, [question])[0]
 
     def _boucle(self, msgs: list[dict], etat: EtatConversation, trace: dict, compteur: dict,
-                on_etape: Callable[[dict], None] | None) -> str:
-        """Tant que le modèle demande des outils : exécuter (au plus 6 par message), rendre, rappeler."""
+                on_etape: Callable[[dict], None] | None, effort: str | None = None, sans_outils: bool = False) -> str:
+        """Tant que le modèle demande des outils : exécuter (au plus 6 par message), rendre, rappeler. `sans_outils` et
+        `effort` : la réécriture des seuls chiffres (L2), un appel sans liste d'outils, à l'effort donné."""
         while True:
             if len(trace["appels_modele"]) >= MAX_APPELS_MODELE:
                 raise PanneModele(f"plus de {MAX_APPELS_MODELE} appels au modèle pour un message")
-            permis = compteur.get("recherches", 0) < PLAFOND_OUTILS
-            if not permis and not compteur.get("fin_annoncee") and _sabotage() != "fin_non_annoncee":
+            permis = compteur.get("recherches", 0) < PLAFOND_OUTILS and not sans_outils
+            if (not permis and not sans_outils and not compteur.get("fin_annoncee")
+                    and _sabotage() != "fin_non_annoncee"):
                 msgs.append({"role": "user", "content": MESSAGE_FIN})
                 compteur["fin_annoncee"] = True
                 trace["fin_annoncee"] = True   # plafond_atteint garde son sens de l'étape 3 : un appel refusé
-            r = self._appel(msgs, permis, trace)
+            r = self._appel(msgs, permis, trace, effort=effort)
             m = r.choices[0].message
             texte, pensee = texte_reponse(m)
             trace["appels_modele"][-1]["caracteres_texte"], trace["appels_modele"][-1]["raisonnement"] = len(texte), pensee
@@ -751,7 +761,16 @@ class Pipeline:
             msgs += [{"role": "assistant", "content": brouillon},
                      {"role": "user", "content": message_reecriture(v["non_adosses"], v["mal_nommes"], v["absences"],
                                                                     v["motif_absence"], procedure)}]
-            final = self._substituer_r2(self._boucle(msgs, etat, trace, compteur, on_etape), etat, trace)
+            # L2 : la réécriture due aux seuls chiffres (rien d'autre à corriger) part sans réflexion et sans outils.
+            # Mesure (CONCEPTION-L2.md, section 2) : 37 des 46 réécritures des 165 tours ; 6 appels d'outils seulement
+            # dans les 47 tours concernés ; texte de 592 jetons en médiane pour 3 266 jetons de sortie.
+            chiffres_seuls = bool(v["non_adosses"] or v["mal_nommes"]) and not v["absences"] and not procedure
+            effort = (self.reecriture_chiffres_effort
+                      if chiffres_seuls and _sabotage() != "reecriture_avec_reflexion" else None)
+            if effort:
+                trace["reecriture_effort"] = effort
+            final = self._substituer_r2(self._boucle(msgs, etat, trace, compteur, on_etape, effort=effort,
+                                                     sans_outils=bool(effort)), etat, trace)
             trace["brouillons"].append(final)
             v2 = self._controler(final, etat, eleve, trace)
             final = self._nettoyer(final, v2, etat, eleve, trace, absences=True)

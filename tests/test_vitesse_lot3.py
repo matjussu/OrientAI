@@ -6,9 +6,14 @@ nettoyé), seulement plus tôt. Levier de falsification : `ORIENTIA_SABOTAGE_V2=
 Doublures : `tests/test_v2_lotC.py` (le lot C a posé l'échéance et le secours)."""
 from __future__ import annotations
 
+import json
+
+import httpx
 import pytest
 
-from src.v2.pipeline import REECRITURE_MIN_S, EtatConversation
+from src.api import cerveau
+from src.v2.pipeline import MODELE, REECRITURE_MIN_S, EtatConversation, Pipeline
+from tests.api.test_cerveau import DEMANDE, SdkFaux, client, http, reponse
 from tests.test_v2_lotC import DEPASSEMENT, _msg, _pipeline
 
 LIRE = _msg(appels=[("lire_fiche", {"id": "psup:36433"})])
@@ -63,3 +68,105 @@ def test_sans_echeance_aucune_garde():
                                 echeance_s=None)
     r = p.repondre("question", EtatConversation())
     assert len(modele.recus) == 3 and "reecriture_sautee" not in r["trace"]
+
+
+# ─────────────────────────── L2 : réécriture des seuls chiffres sans réflexion ni outils ───────────────────────────
+# docs/vitesse/lot3/CONCEPTION-L2.md ; levier `reecriture_avec_reflexion`.
+
+def _tour_l2(reponses, classe=None, **kw):
+    p, modele, _, _ = _pipeline(reponses, reecriture_chiffres_effort="none", **kw)
+    if classe is not None:
+        p.__class__ = classe
+    return p.repondre("question", EtatConversation()), modele
+
+
+REECRIT = _msg("Le taux d'accès est de 6 %.")
+
+
+def test_l2_reecriture_des_seuls_chiffres_sans_reflexion_ni_outils():
+    r, modele = _tour_l2([LIRE, _msg(BROUILLON), REECRIT])
+    assert len(modele.recus) == 3
+    assert modele.recus[2].get("reasoning_effort") == "none" and "tools" not in modele.recus[2]
+    assert "reasoning_effort" not in modele.recus[0] and "tools" in modele.recus[0]       # les autres appels : rien
+    assert "reasoning_effort" not in modele.recus[1]
+    assert r["trace"]["reecriture_effort"] == "none" and r["trace"]["appels_modele"][2]["effort"] == "none"
+    assert r["reponse"] == "Le taux d'accès est de 6 %."
+    assert not r["trace"].get("fin_annoncee")        # pas de message « tes 6 recherches » pour un appel sans outils
+
+
+def test_l2_falsification_reecriture_avec_reflexion(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "reecriture_avec_reflexion")
+    r, modele = _tour_l2([LIRE, _msg(BROUILLON), REECRIT])
+    assert "reasoning_effort" not in modele.recus[2] and "tools" in modele.recus[2]   # le test précédent rougirait
+    assert "reecriture_effort" not in r["trace"]
+
+
+class _AvecLectureOffice(Pipeline):
+    """Une autre cause de réécriture (un message de lecture d'office) s'ajoute aux chiffres."""
+
+    def _lecture_office(self, brouillon, etat, trace):
+        return "Voici la fiche lue par le code : psup:36433."
+
+
+def test_l2_causes_melees_la_reecriture_garde_sa_reflexion_et_ses_outils():
+    r, modele = _tour_l2([LIRE, _msg(BROUILLON), REECRIT], classe=_AvecLectureOffice)
+    assert len(modele.recus) == 3
+    assert "reasoning_effort" not in modele.recus[2] and "tools" in modele.recus[2]
+    assert "reecriture_effort" not in r["trace"]
+
+
+def test_l2_absent_par_defaut_jusqu_a_la_v2s():
+    p, modele, _, _ = _pipeline([LIRE, _msg(BROUILLON), REECRIT])
+    p.repondre("question", EtatConversation())
+    assert "reasoning_effort" not in modele.recus[2] and "tools" in modele.recus[2]
+
+
+# ─────────────────────────── B153 : la bascule chez Mistral ne rejoue pas l'effort ───────────────────────────
+
+@pytest.fixture
+def sans_sabotage_cerveau(monkeypatch):
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_CERVEAU", raising=False)
+
+
+def test_b153_bascule_chez_mistral_sans_effort(sans_sabotage_cerveau):
+    scw, mis = SdkFaux(http(503)), SdkFaux(reponse(MODELE))
+    client(scw, mis).chat.complete(**{**DEMANDE, "tools": None, "reasoning_effort": "none"})
+    assert scw.recus[0]["reasoning_effort"] == "none"
+    assert "reasoning_effort" not in mis.recus[0] and mis.recus[0]["model"] == MODELE
+
+
+def test_b153_falsification_bascule_garde_effort(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_CERVEAU", "bascule_garde_effort")
+    scw, mis = SdkFaux(http(503)), SdkFaux(reponse(MODELE))
+    client(scw, mis).chat.complete(**{**DEMANDE, "reasoning_effort": "none"})
+    assert mis.recus[0]["reasoning_effort"] == "none"          # le test précédent rougirait
+    assert cerveau._sabotage() == "bascule_garde_effort"
+
+
+# ─────────────────────────── B296 : ce que le SDK envoie vraiment ───────────────────────────
+
+def _corps_envoye(effort):
+    """Corps de la requête que le SDK Mistral (celui qui parle aussi à Scaleway) émet, capturé sans réseau."""
+    from mistralai.client import Mistral
+    vus = []
+
+    def repondre(requete):
+        vus.append(json.loads(requete.content))
+        return httpx.Response(200, json={"id": "x", "object": "chat.completion", "model": "glm-5.3", "created": 0,
+                                         "choices": [{"index": 0, "finish_reason": "stop",
+                                                      "message": {"role": "assistant", "content": "ok"}}],
+                                         "usage": {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2}})
+    sdk = Mistral(api_key="cle-factice", server_url=cerveau.SERVEUR_SCALEWAY,
+                  client=httpx.Client(transport=httpx.MockTransport(repondre)))
+    sdk.chat.complete(model="glm-5.3", messages=[{"role": "user", "content": "q"}], reasoning_effort=effort)
+    return vus[0]
+
+
+def test_b296_none_part_dans_le_corps_de_la_requete():
+    assert _corps_envoye("none").get("reasoning_effort") == "none"
+
+
+def test_b296_temoin_le_sdk_jette_low():
+    """Le témoin de l'instrument : la même capture voit disparaître « low » (B296, mesuré le 29/10). S'il passait un
+    jour, le SDK aurait changé, et B296 serait à relire."""
+    assert "reasoning_effort" not in _corps_envoye("low")
