@@ -1,0 +1,14 @@
+# Déclencheur des sections de santé, sur les 165 tours (domaine, déclencheur posé, sections cherchées)
+
+INF déclencheur=False cherchées=False : 70
+MAT déclencheur=False cherchées=False : 42
+SAN déclencheur=False cherchées=False : 21
+SAN déclencheur=False cherchées=True  : 4
+SAN déclencheur=True  cherchées=False : 3
+SAN déclencheur=True  cherchées=True  : 25
+
+Sections cherchées sans déclencheur :
+V-SAN-04.1 : est-ce que ma L1 compte pour quelque chose ou je repars de zéro ?
+V-SAN-20.0 : je voudrais faire un métier du paramédical mais j'ai pas un gros budget
+V-SAN-03.0 : Je suis en ST2S a Limoges, 12 de moyenne, je veux être infirmière. Quel IFSI est le plus accessible 
+V-SAN-04.0 : je suis en L1 bio a Toulouse et ça me plait pas, je veux faire infirmière. Je peux rentrer en IFSI l
