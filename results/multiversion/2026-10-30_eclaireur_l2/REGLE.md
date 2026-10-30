@@ -64,7 +64,12 @@ prix de Scaleway ; réécritures aux autres causes.
   1er tour le relève, et la prévision du banc commun est recalculée sur le coût médian mesuré ici.
 - Arrêts (`jouer.sh`) : plafond ; C: sous 15 Go ; mémoire sous 1 500 Mo ; garde du 402 après chaque conversation ;
   garde d'artefact après chaque conversation (`lire_eclaireur.py garde` : une réécriture pour chiffres seuls de B sans
-  « none », ou un effort envoyé par A) ; premier échec d'un lanceur.
+  « none », ou un effort envoyé par A ; et, depuis le 30/10 après le go 13880, la PRÉSENCE : appels du client et de la
+  trace appariés et vérification des chiffres dans la trace, sur chaque tour hors échéance, sans quoi la garde et C1
+  seraient muettes ; témoin sur vraies données : 0 arrêt sur v2s, arrêt dès V-INF-13 sur v2sb, 15 tours non appariés sur
+  27) ; contrôle générique du lanceur après chaque conversation (`artefacts.manques_lanceur` : trace, appels_modele,
+  usage, cout_facture_usd) ; premier échec d'un lanceur. La marque `reecriture_effort` n'existe que sur un tour qui
+  réécrit pour les seuls chiffres : elle est contrôlée à sa première occurrence, pas forcément au 1er tour.
 
 ## 4. Au go, avant le 1er appel
 

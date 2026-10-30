@@ -63,6 +63,16 @@ def garde(lignes: list[dict], version: str) -> list[str]:
     fautes = []
     for x in lignes:
         t, nom = x.get("trace") or {}, f"{x['id']}.{x['turn']}"
+        # Présence (go 13880, « on fait correctement tourner le test ») : sans appariement, `reecriture` rend [] et la
+        # garde comme C1 deviennent muettes. Mesure du 30/10 sur 2026-10-29_eclaireur_voie_b_2 : v2s 0 tour non apparié
+        # sur 27, v2sb 15 sur 27. Un tour à l'échéance peut n'avoir aucun appel abouti (même exception que artefacts.py).
+        if not t.get("echeance"):
+            am = t.get("appels_modele") or []
+            ap = [a for a in x.get("appels") or [] if "glm" in (a.get("modele") or "") and a.get("type") == "complete"]
+            if not am or len(am) != len(ap):
+                fautes.append(f"{nom} : appels du client et de la trace non appariés ({len(am)} contre {len(ap)})")
+            if not {"non_adosses", "mal_nommes"} <= ((t.get("verifications") or [{}])[0]).keys():
+                fautes.append(f"{nom} : vérification des chiffres absente de la trace")
         efforts = [m.get("effort") for m, _ in reecriture(x)]
         if version == "v2u" and chiffres_seuls(x) and (t.get("reecriture_effort") != "none" or "none" not in efforts):
             fautes.append(f"{nom} : réécriture des seuls chiffres sans « none »")
@@ -108,7 +118,8 @@ def lire() -> None:
 # ── témoins : chaque critère et la garde rougissent sur un cas fabriqué ──
 
 def _ligne(effort=None, sortie_reec=3000, restant=False, retirees=0, answer="ok", trace_effort=None, cause="chiffres"):
-    v1 = {"non_adosses": [{"x": 1}]} if cause == "chiffres" else {"absences": [{"x": 1}]}
+    v1 = ({"non_adosses": [{"x": 1}]} if cause == "chiffres" else {"absences": [{"x": 1}]}) | {"mal_nommes": []}
+    v1.setdefault("non_adosses", [])
     return {"id": "T", "turn": 0, "answer": answer, "error": None,
             "appels": [{"modele": "glm-5.3", "type": "complete", "sortie": 500},
                        {"modele": "glm-5.3", "type": "complete", "sortie": 2500},
@@ -132,6 +143,14 @@ def temoins() -> None:
     assert garde([_ligne()], "v2u") and not garde([_ligne(effort="none", trace_effort="none")], "v2u")
     assert garde([_ligne(effort="none", trace_effort="none")], "v2t") and not garde([_ligne()], "v2t")
     assert not garde([_ligne(cause="absences")], "v2u")      # une réécriture aux autres causes garde sa réflexion
+    for v in ("v2u", "v2t"):                                  # présence : la garde n'est plus muette sur un tour vide
+        bon = _ligne(effort="none", trace_effort="none") if v == "v2u" else _ligne()
+        assert not garde([bon], v)
+        assert garde([{**bon, "appels": bon["appels"][:2]}], v)
+        assert garde([{**bon, "appels": [], "trace": {**bon["trace"], "appels_modele": []}}], v)
+        assert garde([{**bon, "trace": {**bon["trace"], "verifications": []}}], v)
+        assert not garde([{**bon, "appels": [], "trace": {**bon["trace"], "appels_modele": [], "echeance": True,
+                                                          "verifications": []}}], v)
     print("témoins : tous rougissent sur leur cas fabriqué")
 
 
