@@ -2,7 +2,7 @@
 
 Ordre 2026-10-30-0840 (Jarvis, plan validé par Matteo 13829, lancement 13830). Phase gratuite : 0 USD, aucun modèle,
 aucune requête vers le site, aucune écriture dans une base. Branche `feat/dauphine-lot` (worktree `OrientIA-wt-dauphine`).
-**STOP à la fin de cette note : aucun code de lot avant les décisions de Matteo (section 2).**
+**Décisions rendues le 30/10 (section 2.0) : GO lot.**
 
 ## 0. En bref
 
@@ -14,7 +14,9 @@ aucune requête vers le site, aucune écriture dans une base. Branche `feat/daup
 - **Le témoin tient sur la v2s** : pour « que faire après la L1 MIDO ? », la base seule donne 0 poursuite et 0 métier.
   Le contrôle positif, une licence nationale (psup:10001), donne 59 poursuites et 7 métiers. Avec le site : 22 formations
   atteintes en 4 sauts et 21 métiers « selon l'université ».
-- La phase 0 attend **4 décisions de Matteo** (U2, U3, U5, U8), et une 5e (U4) seulement s'il veut les frais.
+- Décisions (30/10) : U2 = C, U3 = A, U5 = C, U8 = A, U4 hors lot ; plafond de recette 16,50 USD accordé. Le critère du
+  témoin est corrigé par Matteo : après une L1, on attend les poursuites (L2, L3, puis masters), pas des métiers
+  (section 3.2).
 
 ## 1. Point de départ et re-rattachement
 
@@ -91,7 +93,19 @@ en chiffres) et `inventaire_dauphine.json`. Celles du 22/10 restent sur la branc
 
 ## 2. Décisions pour Matteo
 
-Chaque décision est donnée avec ses options et ma recommandation. Les chiffres viennent de la section 1.4.
+### 2.0 Décisions rendues (30/10)
+
+| Sujet | Décision | Qui, référence |
+|---|---|---|
+| U2 | **C** : une fiche naît du site seulement si elle se rattache à une clé nationale (117) ; les 25 sans clé restent dehors | Matteo 13835 (« go reco », vocal transcrit, relayé par Jarvis) |
+| U3 | **A** : une ligne `source` par page, aucun changement de schéma | Jarvis, 30/10 |
+| U4 | **Hors lot** | Jarvis, 30/10 |
+| U5 | **C** : les 20 fiches métier exactes ou à relire se relient aux 707 métiers de la base après relecture, et les 43 autres deviennent des nœuds « selon l'université » | Matteo 13835 |
+| U8 | **A** : même statut que les 9 sources établissement (`ouverte_info_publique`, `licence_etablie = 0`, SUPPOSÉ) ; la construction est autorisée, la prod reste gatée par son go | Matteo 13835 |
+| Recette | Plafond total de **16,50 USD**, dont 11,00 hors rejeu conditionnel | Matteo 13835 |
+| Témoin | Corrigé : voir la section 3.2 | Matteo 13835 |
+
+Les options et les recommandations soumises suivent. Les chiffres viennent de la section 1.4.
 
 ### U2 : une fiche peut-elle naître du site seul ?
 
@@ -176,16 +190,24 @@ de tarifs est un chantier à part, et les droits modulés selon les revenus se l
 - **Contrat** : à écrire avant le code, sur le modèle des contrats de lot (champs, natures, portées, ce qui est refusé),
   dans le dossier du lot.
 
-### 3.2 Ce que voit l'élève (témoin « que faire après la L1 MIDO ? »)
+### 3.2 Ce que voit l'élève (témoin « que faire après la L1 MIDO ? », corrigé par Matteo 13835)
 
 - Aujourd'hui, l'outil `suites` appelé avec l'id psup:25821 ne trouve aucun `releve_de` vers une licence nationale.
   La fiche est une « formation valant grade de licence » de type `autre`, et l'outil répond « aucune suite connue dans ma
   base » (lu dans `src/v2/outils.py`).
-- Après le lot, il donne la L2 puis la L3 MIDO, puis les M1 de Dauphine accessibles et leurs M2. Chaque suite est
-  marquée « selon l'Université Paris Dauphine », avec l'URL de sa page. Les métiers des M2 sont cités par leur fiche
-  métier.
-- Critère du témoin : avant le lot, 0 poursuite et 0 métier ; après, au moins 20 des 22 formations atteintes, et au
-  moins 1 métier par M2 qui en cite sur le site. Contrôle positif dans le même run : psup:10001 doit garder 59 suites.
+- **Ce qu'on attend** (correction de Matteo : « après une première année de licence on ne peut pas vraiment faire de
+  métier ») : la réponse dit de se spécialiser en L2, puis de finir la licence en L3, et ensuite seulement de viser un
+  master. Les intitulés sont ceux du site, relevés le 22/10 :
+  - L2 : « Mathématiques-Informatique - 2e année de Licence » et « Mathématiques-Économie - 2e année de Licence » ;
+  - L3 : « Informatique et Mathématiques pour la Décision et les Données », « MIAGE » et « Mathématiques appliquées » ;
+  - puis les M1 : « Informatique, Décision, Données », « MIAGE » et le master « Mathématiques et applications ».
+
+  Chaque suite est marquée « selon l'Université Paris Dauphine », avec l'URL de sa page.
+- **Critère du témoin.** Avant le lot, `suites` sur psup:25821 rend 0 suite. Après le lot, il rend les 2 L2 et les
+  3 L3 sous leurs intitulés exacts, dans l'ordre L2 puis L3 puis la suite. **Le nombre de métiers n'est pas un critère
+  pour une L1.** Contrôle positif dans le même run : psup:10001 doit garder ses 59 suites.
+- **À l'éclaireur (R1)** : la réponse à « que faire après la L1 MIDO ? » ne doit pas lister de métiers. La même question
+  est posée sur une L1 nationale, comme témoin hors Dauphine (voir la section 3.4).
 
 ### 3.3 Effet sur les outils et le prompt
 
@@ -197,7 +219,24 @@ de tarifs est un chantier à part, et les droits modulés selon les revenus se l
 - Prompt : une règle de formulation pour une donnée « selon l'université », qui ne doit pas se présenter comme un chiffre
   national. L'effet est à mesurer à l'éclaireur.
 
-## 4. Plan de recette (chiffré, à valider avant toute dépense)
+### 3.4 Constat : les outils mènent d'une L1 vers des masters et des métiers (signalé, sans correctif)
+
+Demande de Matteo : vérifier que Claire ne répond pas « métiers » à une question de poursuite après une L1. Ce que j'ai
+lu le 30/10, sans faire appeler aucun modèle :
+- **Prompt v8** (`docs/cerveau/v2/prompt_conseiller_v8.txt`) : aucune règle ne pousse vers des métiers après une L1.
+  La section « Métiers » ne déclenche `metiers` que sur une question de métier, ou sur les métiers qu'ouvre un diplôme.
+  Mais aucune règle ne dit non plus qu'après une année intermédiaire (L1, L2, M1), la suite est l'année suivante.
+- **Outil `suites`** (`src/v2/outils.py`, classes `Suites` et `SuitesCs`) : appelé sur une licence, il rend « les
+  mentions de master compatibles ». Il saute donc la L2 et la L3. Une fiche Parcoursup de licence est une entrée en L1 :
+  pour un élève en L1, l'outil de poursuite ne parle que de masters.
+- **Outil `metiers`** : appelé sur l'id d'une fiche de licence, il rend les métiers du diplôme (7 pour psup:10001,
+  mesuré en SQL le 30/10). Rien dans l'outil ne distingue une L1 d'un diplômé.
+- **Conclusion** : aucune donnée de la base ne représente la L2 ni la L3 d'une licence nationale. Après une L1, les
+  seules suites qu'un outil peut rendre sont des masters et des métiers. Le lot Dauphine comble ce manque pour Dauphine
+  (`poursuite_site`), pas pour les licences nationales. **Ce que fait le modèle n'est pas mesuré** : l'éclaireur R1 le
+  mesure (question Dauphine, plus la même question sur une L1 nationale). Pas de correctif dans ce lot : B325.
+
+## 4. Plan de recette (plafond accordé : 16,50 USD, Matteo 13835)
 
 | Étape | Contenu | Coût estimé | Plafond proposé |
 |---|---|---|---|
