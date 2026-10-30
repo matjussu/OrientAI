@@ -49,7 +49,7 @@ que le back ne l'émet pas. Un back qui l'émet devant l'ancien front ferait per
   régime, stage, alternance et métiers cités. Il est rendu **aussi pour les 21 fiches présentes** : c'est ce que Matteo
   appelle « les informations dans le panneau ». Les champs existants de la route ne changent pas (G-C5-1).
 - **Recherche (B329)** : aucune touche aux rangements nationaux, donc les contrôles T-FIL, T-ECO et T-PRINCIPAL restent
-  intacts. Le module écrit le domaine de la clé en identifiant (`domaine_cle_site`, déjà calculé : 78 éco-gestion,
+  intacts. Le module écrira le domaine de la clé en identifiant (`domaine_cle_site` ; il est déjà calculé et compté au manifeste : 78 éco-gestion,
   18 droit, 17 informatique...). `chercher_formations` (années de licence) et `chercher_masters` (années de master)
   ajoutent les fiches `univ:` qui passent les mêmes filtres :
   - pour le domaine, par le `domaine_cle_site` et sa clé d'affichage ;
