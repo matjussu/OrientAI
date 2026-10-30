@@ -1,0 +1,18 @@
+# B310 : IFSI et paramédical, inventaire (0 USD)
+
+## 1. Le corpus, par métier
+
+infirmier (IFSI)     10 sections ; sources : ['clairiere-reperes', 'legi-arrete-de-infirmier-2026-consolide', 'legi-arrete-dema-kine-2015', 'sp-reforme-sante-a18890']
+ergothérapeute        2 sections ; sources : ['legi-arrete-admission-paramedicaux-2020', 'legi-arrete-dema-kine-2015']
+orthophoniste         6 sections ; sources : ['legi-arrete-dema-kine-2015', 'legi-arrete-orthophonie-2026', 'legi-code-educ-titre3-sante', 'sp-inscription-cas-general-f36520-2']
+psychomotricien       2 sections ; sources : ['legi-arrete-admission-paramedicaux-2020', 'legi-arrete-dema-kine-2015']
+manipulateur radio    4 sections ; sources : ['legi-arrete-admission-paramedicaux-2020', 'legi-arrete-dema-kine-2015', 'legi-code-educ-titre3-sante']
+diététicien           0 sections ; sources : []
+pédicure-podologue    2 sections ; sources : ['legi-arrete-admission-paramedicaux-2020', 'legi-arrete-dema-kine-2015']
+orthoptiste           2 sections ; sources : ['legi-arrete-dema-kine-2015', 'sp-inscription-cas-general-f36520-2']
+audioprothésiste      1 sections ; sources : ['sp-inscription-cas-general-f36520-2']
+
+## 2. Tours d'IFSI ou de paramédical hors du déclencheur de M1 : 23 (12 distincts : ['V-SAN-03.0', 'V-SAN-04.0', 'V-SAN-04.1', 'V-SAN-06.0', 'V-SAN-08.0', 'V-SAN-08.1', 'V-SAN-13.0', 'V-SAN-14.0', 'V-SAN-15.0', 'V-SAN-19.0', 'V-SAN-19.1', 'V-SAN-20.0'])
+
+Sections cherchées par le modèle (les plus fréquentes) : psup-examen-candidatures-04 6, psup-examen-candidatures-03 5, legi-arrete-de-infirmier-2026-consolide-02 5, psup-examen-candidatures-02 5, esr-pass-las-04 5, legi-arrete-dema-kine-2015-01 4, legi-arrete-de-infirmier-2026-consolide-12 4, legi-arrete-de-infirmier-2026-consolide-01 4, clairiere-reperes-03 4, legi-arrete-de-infirmier-2026-consolide-11 4, psup-qui-est-concerne-01 3, legi-code-educ-titre3-sante-05 3
+Sections citées dans la réponse : psup-examen-candidatures-04 5, legi-arrete-de-infirmier-2026-consolide-02 3, f-1f8534ab 3, psup-examen-candidatures-02 3, clairiere-reperes-03 3, psup-qui-est-concerne-01 2, legi-arrete-de-infirmier-2026-consolide-05 2, f-fd29a516 2, f-53d0b503 2, f-b2daa1e5 2, esr-circulaire-bourses-2026-2027-01 2, sp-cumul-bourse-f18291-01 2
