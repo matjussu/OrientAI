@@ -13,7 +13,7 @@ REF=$1; SHA_ATTENDU=$2; shift 2
 COURT=$(git -C $WT rev-parse --short "$REF")
 REFS=/home/matteo_linux/projets/.orientia-bases-ref
 A=$REFS/racine_a_v2t_$COURT
-ORIG=/home/matteo_linux/projets/OrientIA-wt-dauphine/data/processed/base_etape_c.sqlite
+ORIG=/home/matteo_linux/projets/OrientIA-wt-dauphine/data/processed/gel_v2t_2c614d46a01f/base_etape_c.sqlite   # déplacée le 30/10 vers 13h50 par Claudette 1 (Jarvis)
 BASE=$REFS/v2t_gel/base_etape_c.sqlite
 PY=/home/matteo_linux/projets/OrientIA-wt-vitesse2/.venv/bin/python
 libre=$(df -BG --output=avail /mnt/c | tail -1 | tr -dc 0-9)

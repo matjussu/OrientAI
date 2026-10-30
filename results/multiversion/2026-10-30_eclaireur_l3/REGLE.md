@@ -15,7 +15,7 @@ perdre le fond, avant de payer le banc.
 - **B** : la v2u (`feat/vitesse-lot3`), `src_v2_sha` bec08e16eade au 30/10 (à relire au go) : M1 santé d'office, M2
   (thème, rayon, noms, homonymes, sigles), M3 bloc de la formation résolue, M4 coût et salaire à la demande, M5 ménage de
   la liste, L3b profil par le code ; et aussi B305 et L2, qui ne touchent que la réécriture.
-- Les deux : base du gel de la v2t (2c614d46a01f), prompt v10 8c50fd5d2442, corpus feb4fb4806ed, cerveau chez Scaleway,
+- Les deux : base du gel de la v2t (2c614d46a01f ; jouée depuis la copie `~/projets/.orientia-bases-ref/v2t_gel/`, relue 2c614d46a01f le 30/10 ; original déplacé le 30/10 vers 13h50 par Claudette 1 dans `OrientIA-wt-dauphine/data/processed/gel_v2t_2c614d46a01f/`, lecture seule, empreinte relue avant et après le jeu), prompt v10 8c50fd5d2442, corpus feb4fb4806ed, cerveau chez Scaleway,
   date figée au 2026-10-13, **échéance longue 600 s** (comme l'éclaireur L2) ; l'échéance de 120 s s'applique ensuite en
   temps normalisé.
 - **Tours** : 12 conversations entières du vertical, tirées par `tirer.py` (graine 30102027) : 2 par type de besoin visé
