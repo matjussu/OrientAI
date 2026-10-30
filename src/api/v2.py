@@ -272,6 +272,11 @@ def avec_reecriture_rapide() -> bool:
     return VERSION == "v2u"
 
 
+def avec_sante_d_office() -> bool:
+    """v2u (M1 du lot L3) : règles d'accès aux études de santé rendues d'office quand la question touche la santé."""
+    return VERSION == "v2u"
+
+
 def horloge_date():
     """v2l, C1 : l'horloge de la note de date (None avant la v2l : pas de note). La date du jour à Paris ; figée par
     ORIENTIA_DATE_FIGEE (AAAA-MM-JJ) pour un banc, qui l'écrit dans sa REGLE. Jamais posée en prod."""
@@ -409,7 +414,8 @@ def fabrique_mistral(outils, choix_cerveau: dict | None = None) -> Callable[[], 
                                 lecture_office=avec_lot_v2(), date_du_jour=horloge_date(),
                                 modele=cerveau.MODELE_SCALEWAY if scaleway else MODELE, compact=avec_vitesse(),
                                 plafond_sortie=PLAFOND_SORTIE if avec_vitesse() and PLAFOND_ACTIF else None,
-                                reecriture_chiffres_effort="none" if avec_reecriture_rapide() else None)
+                                reecriture_chiffres_effort="none" if avec_reecriture_rapide() else None,
+                                sante_d_office=avec_sante_d_office())
     return fabriquer
 
 

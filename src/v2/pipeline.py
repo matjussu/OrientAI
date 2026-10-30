@@ -86,7 +86,9 @@ SABOTAGES = ("fin_non_annoncee", "secours_absent", "appel_coupe_non_trace", "eti
              # B305 : la réécriture est tentée quel que soit le temps qui reste au tour (l'ancien comportement).
              "reecriture_sans_garde",
              # L2 (v2u) : la réécriture des seuls chiffres part avec réflexion et outils, comme les autres.
-             "reecriture_avec_reflexion")
+             "reecriture_avec_reflexion",
+             # M1 (v2u) : aucune section de santé rendue d'office, le modèle les cherche lui-même (l'ancien comportement).
+             "sante_d_office_absente")
 # B305, chantier vitesse lot 3 (ordre 2026-10-30-0840, valeur arbitrée par Jarvis le 30/10) : temps qu'il doit rester
 # au tour pour tenter une réécriture. En dessous, le brouillon est servi nettoyé, exactement comme le sert le secours
 # d'une échéance pendant la réécriture (`_secours`, même `_nettoyer`, mêmes arguments) : même réponse, servie plus tôt,
@@ -126,6 +128,21 @@ LECTURE_OFFICE_MAX = 3
 # V-SAN-08.0 et V-SAN-20.1 du DIAGNOSTIC M5 (pas les 3 tours sans aucune recherche, laissés à la consigne v7).
 DETAIL_DEMANDE = re.compile(r"co[uû]t|frais|prix|cher\b|payant|gratuit|budget|alternance|apprentissage|par an|€|euros?",
                             re.IGNORECASE)
+# M1, chantier vitesse lot 3 (docs/vitesse/lot3/CONCEPTION-L3.md, section 3) : les règles d'accès aux études de santé,
+# déjà en base, rendues d'office quand les messages de l'élève touchent une voie de santé. Mesures du 30/10 : 10 des 14
+# tirages de raisonnement sur la réforme et l'accès en kiné tombaient au 1er appel, avant tout résultat d'outil
+# (docs/vitesse/lot3/mesures/savoir.txt) ; ce déclencheur touche 28 des 165 tours, tous de santé, 0 en informatique et en
+# maths, et le modèle cherchait déjà ces sections dans 25 d'entre eux (declencheur_sante.txt, branche du vérificateur).
+SANTE_D_OFFICE = re.compile(r"\b(PASS|L\.?AS)\b|kin[ée]|masseur|m[ée]decin|ma[ïi]eutique|sage[- ]femme|odonto|dentaire"
+                            r"|dentiste|pharma|MMOPK?|PACES|[ée]tudes de sant[ée]", re.I)
+KINE_D_OFFICE = re.compile(r"kin[ée]|masseur|IFMK", re.I)
+# Requêtes fixes, choisies en lexical le 30/10 : la 1re rend les sections 01 à 03 de la réforme (sp-reforme-sante-a18890)
+# et esr-pass-las-05 ; la 2e l'arrêté d'admission en IFMK et l'article D4321-16 du code de la santé publique.
+REQUETE_SANTE = "réforme des études de santé rentrée 2027 PASS LAS accès MMOPK kinésithérapie admission IFMK"
+REQUETE_KINE = "admission en institut de formation en masso-kinésithérapie IFMK arrêté conditions première année"
+MESSAGE_SANTE_OFFICE = ("La question touche une voie de santé : voici, lues pour toi dans les pages officielles, les règles "
+                        "d'accès en vigueur ou annoncées (réforme des études de santé, admission en kinésithérapie). "
+                        "Cite-les par leur référence quand tu t'appuies sur elles.\n\n{texte}")
 MESSAGE_LECTURE_OFFICE = ("Tu as désigné des formations sans avoir lu leur fiche : je les ai lues pour toi, les voici. "
                           "Appuie ta réponse sur elles pour ce que l'élève demande (coût, places, taux d'accès, "
                           "alternance, insertion), sans ajouter de chiffre qu'elles ne donnent pas.\n\n{texte}")
@@ -372,7 +389,7 @@ class Pipeline:
                  fil: bool = False, metiers: bool = False, sources_par_lien: bool = False, routeur_v2j: bool = False,
                  lecture_office: bool = False, date_du_jour: Callable[[], date] | None = None,
                  compact: bool = False, plafond_sortie: int | None = None,
-                 reecriture_chiffres_effort: str | None = None):
+                 reecriture_chiffres_effort: str | None = None, sante_d_office: bool = False):
         from src.rag.scope_classifier import ScopeClassifier
         from src.v2.routeur import RouteurV2j
         self.client = client
@@ -414,6 +431,8 @@ class Pipeline:
         # v2u, lot L2 du chantier vitesse (docs/vitesse/lot3/CONCEPTION-L2.md) : effort de la réécriture due aux SEULS
         # chiffres, envoyée sans outils ; None : cette réécriture est un appel comme les autres (jusqu'à la v2s).
         self.reecriture_chiffres_effort = reecriture_chiffres_effort
+        # v2u, M1 du lot L3 (CONCEPTION-L3.md, section 3) : règles de santé rendues d'office (connaissance seulement).
+        self.sante_d_office = sante_d_office
         # None : comportement de l'étape 4 (timeout du client par appel, 3 essais y compris après un dépassement).
         self.echeance_s = echeance_s
         self.horloge = horloge
@@ -719,6 +738,10 @@ class Pipeline:
             from src.v2.routeur import NOTE_MODELE
             doux = (trace.get("filtre") or {}).get("encart") == "doux"
             msgs.insert(1, {"role": "system", "content": NOTE_MODELE["leger_doux" if doux else niveau]})
+        if self.sante_d_office and self.connaissance and _sabotage() != "sante_d_office_absente":
+            office = self._sante_d_office(etat, trace)
+            if office:
+                msgs.insert(1, {"role": "system", "content": office})
         compteur = {"outils": 0}
         brouillon = self._substituer_r2(self._boucle(msgs, etat, trace, compteur, on_etape), etat, trace)
         trace["brouillons"].append(brouillon)
@@ -779,6 +802,31 @@ class Pipeline:
             # retirer aurait déclenché la réécriture) et y ajoute la source et le sens omis.
             final = self._nettoyer(brouillon, v, etat, eleve, trace, absences=False)
         return final
+
+    def _sante_d_office(self, etat: EtatConversation, trace: dict) -> str:
+        """M1 : si les messages de l'élève touchent une voie de santé, les sections officielles des règles d'accès,
+        cherchées par le code (comme `chercher_connaissance`, citables ensuite) ; rend le message à joindre, ou ""."""
+        texte = " ".join(etat.messages_eleve)
+        if not SANTE_D_OFFICE.search(texte):
+            return ""
+        requetes = [REQUETE_SANTE] + ([REQUETE_KINE] if KINE_D_OFFICE.search(texte) else [])
+        rendus, sections = [], []
+        for q in requetes:
+            t0 = time.time()
+            args = {"question": q}
+            res = self.outils.executer("chercher_connaissance", json.dumps(args), etat, embed=self._embed)
+            if not res.erreur:
+                ids = [i for i in res.meta.get("sections", []) if i not in sections]
+                etat.sections.update({i: self.outils.corpus.par_id[i] for i in ids})
+                sections += ids
+                rendus.append(res.texte)
+            noter_resultat("chercher_connaissance", res, etat, self.fil, self.metiers)
+            trace["outils"].append({"nom": "chercher_connaissance", "arguments": args, "execute": True,
+                                    "par_le_code": True, "ids_rendus": res.ids, "valeurs": res.valeurs,
+                                    "meta": res.meta, "texte": res.texte, "erreur": res.erreur,
+                                    "secondes": round(time.time() - t0, 3)})
+        trace["sante_d_office"] = sections
+        return MESSAGE_SANTE_OFFICE.format(texte="\n\n".join(rendus)) if rendus else ""
 
     def _lecture_office(self, brouillon: str, etat: EtatConversation, trace: dict) -> str:
         """M5 : les formations désignées par le brouillon, rendues par un outil mais jamais lues, lues par le code. Rend

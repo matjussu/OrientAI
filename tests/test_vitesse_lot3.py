@@ -197,3 +197,85 @@ def test_banc_sans_la_variable_echeance_du_produit(monkeypatch):
     p, _, _, _ = _pipeline([_msg("Bonjour.")])
     _v2u_sans_service(p).ask("question", [])
     assert p.echeance_s == 120.0
+
+
+# ─────────────────────────── M1 : règles de santé rendues d'office (CONCEPTION-L3.md, section 3) ───────────────────────────
+
+from src.v2.connaissance import Corpus  # noqa: E402
+from src.v2.outils import Resultat  # noqa: E402
+from src.v2.pipeline import MESSAGE_SANTE_OFFICE, REQUETE_KINE, REQUETE_SANTE  # noqa: E402
+from tests.test_v2_lotC import FiltreFaux, Horloge, ModeleFaux  # noqa: E402
+
+class OutilsConnaissance:
+    """Doublure d'outils dont `chercher_connaissance` rend une vraie section du corpus versionné (data/procedures)."""
+    index: list = []
+    par_id: dict = {}
+    corpus = Corpus()
+
+    def __init__(self):
+        self.recus = []
+
+    def executer(self, nom, arguments, etat=None, embed=None):
+        q = json.loads(arguments)["question"]
+        self.recus.append((nom, q))
+        sid = "legi-arrete-admission-ifmk-2020-02" if q == REQUETE_KINE else "sp-reforme-sante-a18890-01"
+        return Resultat(texte=f"[[{sid}]] règle officielle", meta={"sections": [sid]})
+
+
+def _tour_m1(message, **kw):
+    h = Horloge()
+    modele, outils = ModeleFaux([_msg("Réponse.")], h), OutilsConnaissance()
+    p = Pipeline(modele, outils=outils, classifieur=FiltreFaux(), sommeil=lambda s: None, horloge=h,
+                 connaissance=True, **kw)
+    etat = EtatConversation()
+    r = p.repondre(message, etat)
+    return r, modele, outils, etat
+
+
+def test_m1_question_de_sante_les_regles_partent_avec_le_1er_appel():
+    r, modele, outils, etat = _tour_m1("je veux faire médecine, PASS ou LAS ?", sante_d_office=True)
+    assert outils.recus == [("chercher_connaissance", REQUETE_SANTE)]
+    joint = modele.recus[0]["messages"][1]
+    assert joint["role"] == "system" and joint["content"].startswith(MESSAGE_SANTE_OFFICE.split("{")[0])
+    assert "[[sp-reforme-sante-a18890-01]]" in joint["content"]
+    assert r["trace"]["sante_d_office"] == ["sp-reforme-sante-a18890-01"]
+    assert "sp-reforme-sante-a18890-01" in etat.sections                         # citable
+    assert any(o.get("par_le_code") for o in r["trace"]["outils"])
+
+
+def test_m1_kine_ajoute_l_admission_en_ifmk():
+    r, _, outils, _ = _tour_m1("je veux devenir kiné, je passe par STAPS ?", sante_d_office=True)
+    assert [q for _, q in outils.recus] == [REQUETE_SANTE, REQUETE_KINE]
+    assert r["trace"]["sante_d_office"] == ["sp-reforme-sante-a18890-01", "legi-arrete-admission-ifmk-2020-02"]
+
+
+@pytest.mark.parametrize("message", ["je veux faire un BUT informatique à Lyon",
+                                     "la licence de maths ou la prépa ?", "je suis passionné de cybersécurité"])
+def test_m1_hors_sante_rien_n_est_joint(message):
+    r, modele, outils, _ = _tour_m1(message, sante_d_office=True)
+    assert outils.recus == [] and "sante_d_office" not in r["trace"]
+    assert [m["role"] for m in modele.recus[0]["messages"]] == ["system", "user"]
+
+
+def test_m1_falsification_sante_d_office_absente(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "sante_d_office_absente")
+    r, modele, outils, _ = _tour_m1("je veux faire médecine, PASS ou LAS ?", sante_d_office=True)
+    assert outils.recus == [] and "sante_d_office" not in r["trace"]   # le 1er test de M1 rougirait
+
+
+def test_m1_absent_par_defaut_jusqu_a_la_v2s():
+    r, _, outils, _ = _tour_m1("je veux faire médecine, PASS ou LAS ?")
+    assert outils.recus == [] and "sante_d_office" not in r["trace"]
+
+
+BANC_VERTICAL = __import__("pathlib").Path.home() / "projets/_orientai-ref/verticale-2026-09/battery_verticale.json"
+
+
+@pytest.mark.skipif(not BANC_VERTICAL.exists(), reason="banc vertical absent (hors dépôt)")
+def test_m1_temoin_vraies_questions_du_banc_vertical():
+    """Mesure du 30/10 (declencheur_sante.txt) : 0 déclenchement en informatique et en maths, des tours de santé touchés."""
+    from src.v2.pipeline import SANTE_D_OFFICE
+    items = json.loads(BANC_VERTICAL.read_text(encoding="utf-8"))["items"]
+    pris = {d: sum(bool(SANTE_D_OFFICE.search(" ".join(it["turns"]))) for it in items if it["domaine"] == d)
+            for d in ("informatique", "maths", "sante")}
+    assert pris["informatique"] == pris["maths"] == 0 and pris["sante"] >= 10, pris
