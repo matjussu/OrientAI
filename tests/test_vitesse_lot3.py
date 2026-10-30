@@ -279,3 +279,35 @@ def test_m1_temoin_vraies_questions_du_banc_vertical():
     pris = {d: sum(bool(SANTE_D_OFFICE.search(" ".join(it["turns"]))) for it in items if it["domaine"] == d)
             for d in ("informatique", "maths", "sante")}
     assert pris["informatique"] == pris["maths"] == 0 and pris["sante"] >= 10, pris
+
+
+# ─────────────────────────── M5 : ménage de la liste d'outils (v2u) ───────────────────────────
+
+from src.v2.outils import RETIRES_V2U, catalogue  # noqa: E402
+
+DRAPEAUX_V2T = dict(connaissance=True, conversation=True, fil=True, metiers=True, metiers_v06=True, lot_v2=True,
+                    eco=True, compact=True, l4=True)
+
+
+def _taille(cat):
+    return len(json.dumps(cat, ensure_ascii=False))
+
+
+def test_m5_outils_retires_et_types_definis_une_fois():
+    avant, apres = catalogue(**DRAPEAUX_V2T), catalogue(**DRAPEAUX_V2T, vitesse3=True)
+    noms = [o["function"]["name"] for o in apres]
+    assert not set(RETIRES_V2U) & set(noms) and set(RETIRES_V2U) <= {o["function"]["name"] for o in avant}
+    tf = next(o for o in apres if o["function"]["name"] == "trouver_formation")["function"]["parameters"]
+    assert tf["properties"]["types"]["description"].startswith("mêmes valeurs et mêmes définitions")
+    assert _taille(apres) <= _taille(avant) - 2500         # mesuré le 30/10 : 16 750 -> 13 989 caractères (-2 761)
+
+
+def test_m5_ordre_des_outils_gardes_inchange():
+    avant = [o["function"]["name"] for o in catalogue(**DRAPEAUX_V2T)]
+    apres = [o["function"]["name"] for o in catalogue(**DRAPEAUX_V2T, vitesse3=True)]
+    assert apres == [n for n in avant if n not in RETIRES_V2U]
+
+
+def test_m5_falsification_menage_absent(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "menage_absent")
+    assert catalogue(**DRAPEAUX_V2T, vitesse3=True) == catalogue(**DRAPEAUX_V2T)   # le 1er test de M5 rougirait

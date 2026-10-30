@@ -292,6 +292,11 @@ def avec_sante_d_office() -> bool:
     return VERSION == "v2u"
 
 
+def avec_vitesse3() -> bool:
+    """v2u (lot L3 du chantier vitesse, marches M2 à M5 et L3b) : outils réglés par les besoins de Claire."""
+    return VERSION == "v2u"
+
+
 def horloge_date():
     """v2l, C1 : l'horloge de la note de date (None avant la v2l : pas de note). La date du jour à Paris ; figée par
     ORIENTIA_DATE_FIGEE (AAAA-MM-JJ) pour un banc, qui l'écrit dans sa REGLE. Jamais posée en prod."""
@@ -430,7 +435,7 @@ def fabrique_mistral(outils, choix_cerveau: dict | None = None) -> Callable[[], 
                                 modele=cerveau.MODELE_SCALEWAY if scaleway else MODELE, compact=avec_vitesse(),
                                 plafond_sortie=PLAFOND_SORTIE if avec_vitesse() and PLAFOND_ACTIF else None,
                                 reecriture_chiffres_effort="none" if avec_reecriture_rapide() else None,
-                                sante_d_office=avec_sante_d_office())
+                                sante_d_office=avec_sante_d_office(), vitesse3=avec_vitesse3())
     return fabriquer
 
 

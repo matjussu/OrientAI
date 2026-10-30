@@ -389,7 +389,8 @@ class Pipeline:
                  fil: bool = False, metiers: bool = False, sources_par_lien: bool = False, routeur_v2j: bool = False,
                  lecture_office: bool = False, date_du_jour: Callable[[], date] | None = None,
                  compact: bool = False, plafond_sortie: int | None = None,
-                 reecriture_chiffres_effort: str | None = None, sante_d_office: bool = False):
+                 reecriture_chiffres_effort: str | None = None, sante_d_office: bool = False,
+                 vitesse3: bool = False):
         from src.rag.scope_classifier import ScopeClassifier
         from src.v2.routeur import RouteurV2j
         self.client = client
@@ -422,7 +423,7 @@ class Pipeline:
         # aucun plafond envoyé).
         self.catalogue = catalogue(connaissance, conversation, fil, metiers, sources_par_lien, lot_v2=routeur_v2j,
                                    eco=getattr(self.outils, "perimetre", None) is not None, compact=compact,
-                                   l4=getattr(self.outils, "l4", False))
+                                   l4=getattr(self.outils, "l4", False), vitesse3=vitesse3)
         self.plafond_sortie = plafond_sortie
         self.sommeil = sommeil
         self.prompt = prompt
@@ -433,6 +434,8 @@ class Pipeline:
         self.reecriture_chiffres_effort = reecriture_chiffres_effort
         # v2u, M1 du lot L3 (CONCEPTION-L3.md, section 3) : règles de santé rendues d'office (connaissance seulement).
         self.sante_d_office = sante_d_office
+        # v2u, lot L3 (CONCEPTION-L3.md) : outils réglés par les besoins (M2 à M5, L3b).
+        self.vitesse3 = vitesse3
         # None : comportement de l'étape 4 (timeout du client par appel, 3 essais y compris après un dépassement).
         self.echeance_s = echeance_s
         self.horloge = horloge

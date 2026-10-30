@@ -135,7 +135,9 @@ SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine",
              # Lot Dauphine (B322) : poursuites du site rendues sans l'ordre des années ; alias de recherche du site ignoré.
              "ordre_perdu", "alias_site_ignore",
              # F1 (B329) : fiches du site listées malgré un filtre sur un chiffre qu'elles ne publient pas.
-             "univ_classee_sans_valeur")
+             "univ_classee_sans_valeur",
+             # Chantier vitesse, lot 3 (v2u, docs/vitesse/lot3/CONCEPTION-L3.md) : M5, la liste d'outils d'avant le ménage.
+             "menage_absent")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -520,6 +522,23 @@ class MetiersL4(MetiersV06):
                                                           "métiers de cette famille (code donné par la sortie)")
 
 
+# Chantier vitesse, lot 3, M5 (v2u, CONCEPTION-L3.md) : `trouver_formation` renvoie à la définition des types de
+# `chercher_formations` au lieu de la répéter. Mesure (AUDIT-outils.md, §1.1 et §1.2) : `types` de `trouver_formation`
+# fait 1 013 caractères, la même définition que celle de `chercher_formations` ; 0,46 USD sur les 165 tours.
+class TrouverFormationV2u(TrouverFormationL4):
+    __doc__ = TrouverFormationL4.__doc__
+    model_config = {**TrouverFormationL4.model_config, "title": "TrouverFormation"}
+    types: list[TypeFormationL4] | None = Field(None, max_length=len(get_args(TypeFormationL4)),
+                                                description="mêmes valeurs et mêmes définitions que `types` de "
+                                                            "chercher_formations")
+
+
+# M5 : outils retirés de la liste de la v2u. Mesure sur les 165 tours (AUDIT-outils.md, §1) : `trouver_commune` 0 appel
+# (les recherches résolvent la commune), `comparer` 1 (`lire_fiche` à plusieurs fiches le fait 106 fois), `lister_valeurs`
+# 3 (l'erreur de filière rend déjà les valeurs proches) ; leur place dans la liste : 0,73 USD.
+RETIRES_V2U = ("trouver_commune", "comparer", "lister_valeurs")
+SCHEMAS_V2U: dict[str, type[BaseModel]] = {"trouver_formation": TrouverFormationV2u}
+
 SCHEMAS_L4: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormationsL4,
                                           "trouver_formation": TrouverFormationL4, "lister_valeurs": ListerValeursL4}
 SCHEMAS_METIERS_L4: dict[str, type[BaseModel]] = {"metiers": MetiersL4}
@@ -589,7 +608,7 @@ def compacter(cat: list[dict]) -> list[dict]:
 
 def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool = False,
               metiers: bool = False, metiers_v06: bool = False, lot_v2: bool = False, eco: bool = False,
-              compact: bool = False, l4: bool = False) -> list[dict]:
+              compact: bool = False, l4: bool = False, vitesse3: bool = False) -> list[dict]:
     """Description envoyée au modèle, tirée des schémas Pydantic. `conversation` (étape 5) remplace le schéma de
     `mettre_a_jour_profil` à sa place ; sans lui, le catalogue est celui de l'étape 6 à l'octet près (section 13.5).
     `fil` (v2g) remplace les deux recherches à leur place et ajoute `suites` à la fin ; sans lui, le catalogue est
@@ -612,6 +631,10 @@ def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool 
             schemas.update(SCHEMAS_L4)
             if "metiers" in schemas:    # B232 : paramètre `famille`
                 schemas.update(SCHEMAS_METIERS_L4)
+            if vitesse3 and sabotage() != "menage_absent":   # v2u, M5 : ménage de la liste
+                schemas.update(SCHEMAS_V2U)
+                for nom in RETIRES_V2U:
+                    schemas.pop(nom, None)
     cat = [{"type": "function", "function": {"name": nom, "description": (m.__doc__ or "").strip(),
                                              "parameters": m.model_json_schema()}}
            for nom, m in schemas.items()]
