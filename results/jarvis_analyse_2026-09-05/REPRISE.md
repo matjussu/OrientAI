@@ -16,6 +16,38 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 30/10/2026, ~11h30 Paris : CHECKPOINT (Claudette 2), chantier vitesse prêt jusqu'au go payant
+
+Branche `feat/vitesse-lot3` (worktree `~/projets/OrientIA-wt-vitesse3`), tête poussée 9b0f7853 + ce point. **v2u = v2t
+gelée + vitesse**, `src_v2_sha` bec08e16eade (relevé sur git archive de la fusion 634189ca, inchangé par la fusion de
+d17bbda9) ; base du gel 2c614d46a01f / 4be6b21b9e9d, corpus feb4fb4806ed, prompt v10 8c50fd5d2442 (hérités du gel
+598cda91 de Claudette 1). Prod inchangée (v2s). Aucune dépense.
+
+- **Code de la v2u, tout réglé par la version et chacun avec son levier** : B305 et L2 (réécriture), M1 santé d'office,
+  M2 (thème, noms, rayon, homonymes d8a6098d, sigles de licence 36652e6f par `sigles_base.json`), M3 bloc de la formation
+  résolue, M4 coût et salaire à la demande (salaire lu dans `fiche["insertion"]`, dfe84393), M5 ménage de la liste, L3b
+  profil par le code (sans la commune, B315). TSI non mappé (B316).
+- **Vérifié** : suite hors ligne 4 515 réussis, 838 ignorés, 0 échec ; les ignorés qui touchent le code changé joués sur
+  la base du gel (32 fichiers verts) et le trou des 8 fichiers mixtes fermé (P1 : 210 + 22 verts), échecs de l'instrument
+  seulement (B317) ; démarrage de la v2u sur la base du gel : empreintes vertes, refus sur la seule clé absente.
+  Trace : `docs/vitesse/lot3/mesures/IGNORES-v2u.md`. Incident disque du tour (B319), sans perte.
+- **Règles écrites avant tout jeu** (6e5249eb, 6465582e, 9b0f7853) :
+  `results/multiversion/2026-10-30_eclaireur_l2/REGLE.md` (A = v2t, 15 tours par bras, 6,0 USD, plafond 8),
+  `2026-10-30_eclaireur_l3/REGLE.md` (12 conversations tirées par script, 21 tours par bras, K1 à K5, 6,9 USD,
+  plafond 9), `2026-10-30_banc_commun_v2u/REGLE.md` (P1 à P5, justesse D1 comme la v2q, vitesse V1 à V4 en temps
+  normalisé, contrôles D2 à D9 et D11, attribution tour par tour ; 26,1 USD, plafond 30). **Total 39,0 USD estimé,
+  plafonds 47** ; variante à environ 35 USD écrite d'avance (Jarvis la présente à Matteo après la recette Dauphine).
+- **Scripts prêts, avec témoins** : `preparer_racine_a.sh` (racine A et base communes aux trois jeux), `jouer.sh` des deux
+  éclaireurs, `lire_eclaireur.py` L2 et L3 (L3 passé sur 27 vrais tours de la v2s), `controles_code_v2u.py` (rend
+  exactement les verdicts de la v2q sur son banc), `attribuer.py` (79 paires réelles lues ; bruit borne haute 22,2 s,
+  B318).
+- **Reste avant le banc** : go de Matteo ; éclaireurs joués (P2) ; refusion de la v2t qui part en prod, empreintes
+  relevées, suite et P1 rejoués sur cette tête (P3) ; coût par tour recalculé sur les éclaireurs (P4) ; passer
+  `controles_code_v2u.py` et `attribuer.py` sur les traces des éclaireurs (P5). Plage du BACKLOG du lot : B306 à B319
+  pleine, la suite en B340 à B359.
+- **Autre branche du chantier** : `fix/alerte-402-mistral` fusionnée dans main (#302) ; `feat/verificateur-chiffres`
+  (worktree vitesse2) porte les mesures de la phase 0 (adff33af).
+
 ## 30/10/2026, ~10h30 Paris : CHECKPOINT (Claudette 2), L3 recadré par les besoins, M1 codé, arrêt du code jusqu'au 04/11
 
 À reprendre de là :
