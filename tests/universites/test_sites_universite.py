@@ -303,3 +303,11 @@ def test_f1_panneau_selon_universite_avec_ses_sources(monkeypatch, honnete, levi
     assert {x["champ"] for x in selon} >= {"site_programme_ue", "site_prerequis"}
     sources_ok = all(x["source"] and x["source"]["url"].startswith("https://dauphine.psl.eu/") for x in selon)
     assert sources_ok != bool(levier)
+
+
+def test_f1_domaine_de_la_cle_en_identifiant(honnete):
+    s, g, formations, _, _ = honnete
+    doms = {i["noeud_id"]: i["valeur"] for i in g.identifiant.values() if i["systeme"] == "domaine_cle_site"}
+    neuves = {f["id"] for f in formations if f.get("espace") == "univ"}
+    assert set(doms) == neuves
+    assert doms["univ:df136697919"] == "informatique"

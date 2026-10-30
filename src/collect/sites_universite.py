@@ -244,6 +244,10 @@ class SiteUniversite:
             self.g.ajouter_noeud(id_, "formation", f["intitule"], REGLE, type_formation=type_, formation_id=id_,
                                  attributs={"selon": ETABLISSEMENT, "url": u, "annee": n["annee"]})
             self.g.ajouter_identifiant(id_, "url_site", u, sid)
+            if dom_cle:
+                # F1 (CONCEPTION-F1.md, recherche B329) : le domaine de la clé, lu par la recherche des outils pour mettre
+                # la fiche dans la même liste que les autres, sans rangement national (conception B tenue).
+                self.g.ajouter_identifiant(id_, "domaine_cle_site", dom_cle, sid)
             self.g.ajouter_identifiant(id_, "uai", UAI)
             if self.sabotage != "fiche_sans_cle":
                 if n["voie"] == "insersup":
