@@ -40,3 +40,17 @@ Le rejeu existe déjà (R3 : les 15 conversations aux échéances, v2s et v2t al
 écrite AVANT de juger : juger les 50 tours de R3 (25 par version, même juge, mêmes cartes, 0 USD) et lire D1 sur les 79
 tours où les 25 tours de ces conversations sont remplacés, DES DEUX CÔTÉS, par leur rejeu R3 ; mêmes seuils (D1a : v2t au
 plus v2s en lecture prudente ; D1b : 0 ou plus tenu, jusqu'à -0,14 non concluant, au-delà échec).
+
+## Lecture du second passage (go de Jarvis 17h27Z), écrite et commitée AVANT ce passage
+
+- Juge : même modèle (Sonnet 5.5 medium), même lanceur, mêmes cartes S du 26/09 ; tâches : les 25 tours v2t et les 25
+  tours v2s de R3 (`../2026-10-30_r3_v2t/`), réponses figées (`GEL_JUGE_R3.json`) ; dossier du passage
+  `../2026-10-30_r3_v2t/judge` ; aucun rejugement des 192 verdicts du premier passage.
+- Lecture (`rapport_d1_v2t_r3.py`) : pour chaque version, les verdicts des 79 tours du premier passage, où les 25 tours
+  des 15 conversations de R3 (V-INF-04, 05, 12, 14, 18, 19 ; V-MAT-10, 14, 15 ; V-SAN-01, 05, 07, 11, 15, 20) sont
+  remplacés par leurs verdicts de R3, des deux côtés ; les secours vides (échecs hors juge) suivent la même substitution
+  (traces de R3 pour ces 25 tours).
+- Seuils inchangés : D1a, erreurs de fait hors recouvrement (59), lecture prudente : v2t au plus v2s ; D1b, « références »
+  sur les 79 : v2t moins v2s, 0 ou plus tenu, jusqu'à -0,14 non concluant, au-delà échec.
+- Publié à côté : la même lecture sur les seuls 25 tours de R3, et la note de la v2s sur ces 25 tours au premier passage
+  et au second (stabilité du juge sur la v2s).
