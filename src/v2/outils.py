@@ -143,7 +143,9 @@ SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine",
              # M2 (v2u) : filières inconnues laissées telles quelles (erreur et valeurs proches, l'ancien comportement).
              "noms_non_resolus",
              # M2 (v2u) : le rayon de `pres_de` reste obligatoire et choisi par le modèle (l'ancienne liste).
-             "rayon_impose")
+             "rayon_impose",
+             # M4 (v2u) : coût et salaire jamais ajoutés aux lignes de recherche (l'ancienne sortie).
+             "demande_ignoree")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -587,6 +589,18 @@ class ChercherMastersV2u(ChercherMastersEco):
 
 SCHEMAS_V2U_RAYON: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormationsV2u,
                                                  "chercher_masters": ChercherMastersV2u}
+
+# M4 (v2u, CONCEPTION-L3.md) : quand les messages de l'élève parlent de coût (ou de salaire), la recherche rend aussi le
+# coût de ses fiches (ou le salaire médian de ses masters), comme `comparer` le fait depuis B77. Mesures des 165 tours
+# (docs/vitesse/lot3/mesures/besoins.txt) : les questions de coût (E, 9 tours) font 7 appels sans apport et 1 seul appel
+# utile en médiane ; 43 salaires servis dans les débouchés (F) venaient d'une lecture de fiche. Seules les fiches qui
+# portent la valeur ont une ligne ; au plus AJOUT_MAX fiches, dans l'ordre de la liste.
+DEMANDE_COUT = re.compile(r"co[uû]t|frais|prix|cher\b|payant|gratuit|budget|par an|€|euros?", re.IGNORECASE)
+DEMANDE_SALAIRE = re.compile(r"salaire|pay[ée]|gagner|r[ée]mun[ée]r", re.IGNORECASE)
+AJOUTS_V2U = {"chercher_formations": (DEMANDE_COUT, COMPARER_COUT, "Coût, sur les fiches de cette liste qui le portent"),
+              "chercher_masters": (DEMANDE_SALAIRE, ("insertion.salaire_median_net_12m_eur",),
+                                   "Salaire médian, sur les masters de cette liste qui le portent")}
+AJOUT_MAX = 10
 
 SCHEMAS_L4: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormationsL4,
                                           "trouver_formation": TrouverFormationL4, "lister_valeurs": ListerValeursL4}
@@ -1051,6 +1065,7 @@ class Outils:
             r = getattr(self, nom)(params, etat)
         except bc.FiltreInvalide as e:
             r = Resultat(texte=f"erreur : {e}", erreur="filtre_invalide")
+        r = self._a_la_demande(nom, r, etat)
         note = self._note_perimetre(nom, params)
         if note:
             r.texte = f"{r.texte}\n{note}"
@@ -1104,6 +1119,37 @@ class Outils:
         meta = {k: res[k] for k in ("nb_resultats", "tronque", "limite", "ecartees_non_disponible")} | {"filtres": ap}
         meta |= {k: res[k] for k in ("filieres_depliees", "par_type") if res.get(k)}
         return Resultat(texte=texte, valeurs=valeurs, ids=ids, meta=meta)
+
+    def _a_la_demande(self, nom: str, r: Resultat, etat, lire=None, f=None) -> Resultat:
+        """M4 (v2u) : le coût (ou le salaire) des fiches de la liste, quand les messages de l'élève le demandent."""
+        if not (getattr(self, "vitesse3", False) and nom in AJOUTS_V2U and not r.erreur and r.ids
+                and etat is not None and sabotage() != "demande_ignoree"):
+            return r
+        motif, cles, titre = AJOUTS_V2U[nom]
+        if not motif.search(" ".join(getattr(etat, "messages_eleve", None) or [])):
+            return r
+        lire = lire or (lambda i: bc.lire_fiche(self.base, i))
+        f = f or self.formats
+        sources: list[str] = []
+        lignes, valeurs = [], []
+        for i in r.ids[:AJOUT_MAX]:
+            try:
+                fi = lire(i)
+            except bc.FiltreInvalide:
+                continue
+            morceaux = []
+            for k, v in sorted(fi["valeurs"].items()):
+                if notion(k) in cles and v.get("statut") == "disponible":
+                    morceaux.append(f"{self.libelles.get(notion(k)) or notion(k)} : {f._valeur_lisible(v)} "
+                                    f"({v.get('millesime')}, {f._renvoi(sources, v.get('source_id'))})")
+                    valeurs += _valeurs_structurees(i, {k: v}, self.libelles)
+            if morceaux:
+                lignes.append(f"- [{i}] " + " ; ".join(morceaux))
+        if lignes:
+            r.texte = f"{r.texte}\n{titre} :\n" + "\n".join(lignes) + "\n" + f._legende(sources)
+            r.valeurs = r.valeurs + valeurs
+            r.meta = {**(r.meta or {}), "a_la_demande": len(lignes)}
+        return r
 
     def _rayon_par_l_outil(self, nom: str, p, etat):
         """M2 (v2u) : `pres_de` sans rayon, la recherche rejouée à 50, 100, 200 puis 300 km jusqu'à 5 formations ; le

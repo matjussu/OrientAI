@@ -453,3 +453,51 @@ def test_m2_falsification_rayon_impose(monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "rayon_impose")
     cat = catalogue(**DRAPEAUX_V2T, vitesse3=True)
     assert "rayon_km" in _params(cat, "chercher_formations")["$defs"]["PresDe"]["required"]   # le 1er test rougirait
+
+
+# ─────────────────────────── M4 : coût et salaire à la demande (v2u) ───────────────────────────
+
+class _FormatsSimules:
+    @staticmethod
+    def _valeur_lisible(v):
+        return f"{v['valeur']} €"
+
+    def _renvoi(self, sources, sid):
+        sources.append(sid)
+        return f"S{len(sources)}"
+
+    def _legende(self, sources):
+        return "Sources : " + ", ".join(sources)
+
+
+FICHES = {"psup:1": {"valeurs": {"cout.scolarite_annuel_eur@2025": {"valeur": 11780.0, "unite": "EUR", "statut":
+                                                                     "disponible", "millesime": "2025",
+                                                                     "source_id": "ecole"}}},
+          "psup:2": {"valeurs": {"taux_acces@2025": {"valeur": 50.0, "unite": "%", "statut": "disponible"}}}}
+
+
+def _m4(question, vitesse3=True):
+    o = _outils_sans_base(vitesse3=vitesse3)
+    o.libelles = {"cout.scolarite_annuel_eur": "Coût de scolarité annuel"}
+    r = Resultat(texte="2 formation(s) trouvée(s)", ids=["psup:1", "psup:2"], meta={"nb_resultats": 2})
+    etat = EtatConversation()
+    etat.messages_eleve.append(question)
+    return o._a_la_demande("chercher_formations", r, etat, lire=FICHES.__getitem__, f=_FormatsSimules())
+
+
+def test_m4_cout_ajoute_quand_la_question_en_parle():
+    r = _m4("l'ISRP c'est payant non ? combien ?")
+    assert "- [psup:1] Coût de scolarité annuel : 11780.0 €" in r.texte and "psup:2]" not in r.texte.split("Coût,")[1]
+    assert r.meta["a_la_demande"] == 1 and any(v["cle"].startswith("cout.") for v in r.valeurs)
+
+
+@pytest.mark.parametrize("question,vitesse3", [("le BUT info de Lens c'est jouable ?", True),
+                                               ("l'ISRP c'est payant ?", False)])
+def test_m4_rien_sans_demande_ou_hors_v2u(question, vitesse3):
+    r = _m4(question, vitesse3)
+    assert "Coût," not in r.texte and "a_la_demande" not in r.meta
+
+
+def test_m4_falsification_demande_ignoree(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "demande_ignoree")
+    assert "Coût," not in _m4("c'est combien par an ?").texte          # le 1er test de M4 rougirait
