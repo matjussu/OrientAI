@@ -76,3 +76,20 @@ assouplir :
 Reste rouge, et c'est attendu : `api/test_fiches_c5_base.py::test_gc5_4_src_v2_intact`. L'empreinte `src_v2_sha` change
 avec la v2t, et `docs/prod/empreintes_attendues.json` se relève au gel du back, sur un git archive, comme pour la v2s
 (`60ddaa7b`).
+
+## Décisions de Matteo 13863, reconstruction du 30/10 à 10h34 (base du gel)
+
+Le nom d'usage « Dauphine » entre dans les attributs des 130 nœuds `univ:` (`site_nom`), pour le bouton « Voir sur le
+site de Dauphine ». 344 s, 3,44 Go, exit 0. Fichier `2c614d46a01f`, empreinte canonique `4be6b21b9e9d`. C'est la base du
+gel : aucune autre reconstruction n'est prévue, sauf si la recette en demande une. Diff contre `0942519dcc0e` : NON
+MESURÉ au moment de l'écrire (attendu : `noeud`, 130 lignes changées, rien d'autre) ; il sera joué au tour suivant.
+
+Corpus : la fiche « Comment je fonctionne » dit 33 631 formations « tirées de Parcoursup, de MonMaster et des sites
+d'universités » (`recopier_compte_fiche_v2t.py`, compte de `compte_base` sur cette base). Empreinte de `sections.jsonl`
+`feb4fb4806ed` (334 sections). L'index sémantique est à recalculer au gel : `indexer_v2t.py`, plafond 0,05 USD, environ
+0,009 USD estimé d'après P1 (`index_13687.json` : 0,0084 USD).
+
+Suite complète du back, au tour, par tranches (environ 4 760 tests, au plus 3,44 Go, C: entre 25 et 26 Go) : restent les
+rouges attendus au gel (déclaration de la v2t, environ 16 tests ; index sémantique, 6 tests). Corrigés en route : B326 sur
+un master (`21ecf73c`), `compte_base` sur les bases miniatures, la table des sigles qui aurait perdu « miage », les
+comptes figés.
