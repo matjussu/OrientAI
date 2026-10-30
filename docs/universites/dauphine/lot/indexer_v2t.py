@@ -17,7 +17,13 @@ from src.v2 import connaissance as cn  # noqa: E402
 from src.v2.pipeline import SERVEUR  # noqa: E402
 
 
+CORPUS_ATTENDU = "feb4fb4806ed"   # sections.jsonl après recopier_compte_fiche_v2t.py (30/10) ; contrôlé avant tout appel
+
+
 def main() -> int:
+    empreinte = cn.Corpus().empreinte
+    if not empreinte.startswith(CORPUS_ATTENDU):
+        raise SystemExit(f"corpus {empreinte[:12]} au lieu de {CORPUS_ATTENDU} : aucun appel payant")
     client = Mistral(api_key=_cle_mistral(), server_url=SERVEUR)
     jetons, appels = [], []
     vrai = client.embeddings.create
