@@ -501,3 +501,64 @@ def test_m4_rien_sans_demande_ou_hors_v2u(question, vitesse3):
 def test_m4_falsification_demande_ignoree(monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "demande_ignoree")
     assert "Coût," not in _m4("c'est combien par an ?").texte          # le 1er test de M4 rougirait
+
+
+# ─────────────────────────── M3 : le bloc de la formation identifiée (v2u) ───────────────────────────
+
+class _FormatsBloc(_FormatsSimules):
+    def _par_champ(self, valeurs):
+        g = {}
+        for k, v in sorted(valeurs.items()):
+            g.setdefault(k.split("@")[0], []).append((k, v))
+        return g
+
+    def _ligne_champ(self, champ, entrees, sources, avec_definition):
+        assert avec_definition                                  # le bloc garde les définitions « dit / ne dit pas »
+        return f"- {champ} : " + " ; ".join(self._valeur_lisible(v) for _, v in entrees)
+
+
+FICHE_BLOC = {"valeurs": {"taux_acces@2025": {"valeur": 34.0, "unite": "%", "statut": "disponible"},
+                          "repartition_admis_bac_techno@2025": {"valeur": 12.0, "unite": "%", "statut": "disponible"},
+                          "insertion.salaire_median_net_12m_eur": {"valeur": 1850.0, "unite": "EUR", "statut": "disponible"},
+                          "part_femmes@2025": {"valeur": 20.0, "unite": "%", "statut": "disponible"}}}
+
+
+def test_m3_bloc_garde_les_notions_du_besoin_seulement():
+    o = _outils_sans_base()
+    o.libelles = {}
+    lignes, valeurs = o._bloc_besoin("psup:7596", lire=lambda i: FICHE_BLOC, f=_FormatsBloc())
+    texte = "\n".join(lignes)
+    assert "taux_acces" in texte and "repartition_admis_bac_techno" in texte and "insertion.salaire" in texte
+    assert "part_femmes" not in texte                                       # hors du bloc (lire_fiche le garde)
+    assert {v["cle"] for v in valeurs} == {"taux_acces@2025", "repartition_admis_bac_techno@2025",
+                                           "insertion.salaire_median_net_12m_eur"}
+
+
+def test_m3_fiche_sans_notion_du_bloc_rien():
+    o = _outils_sans_base()
+    o.libelles = {}
+    assert o._bloc_besoin("x", lire=lambda i: {"valeurs": {"part_femmes@2025": FICHE_BLOC["valeurs"]["part_femmes@2025"]}},
+                          f=_FormatsBloc()) == ([], [])
+
+
+BASE_V2T = __import__("os").environ.get("ORIENTIA_BASE_C_PATH")
+
+
+@pytest.mark.skipif(not BASE_V2T or not __import__("pathlib").Path(BASE_V2T).exists(),
+                    reason="base v2t absente (tour de Jarvis)")
+def test_m3_sur_la_base_identifiee_avec_bloc_ambigue_sans(monkeypatch):
+    """Sur la base v2t : une formation nommée sans ambiguïté reçoit son bloc ; une demande large n'en reçoit pas ; le
+    levier `bloc_absent` le retire (falsification)."""
+    o = Outils(chemin_base=BASE_V2T, conversation=True, fil=True, l4=True)
+    o.activer_metiers(v06=True)
+    o.activer_lot_v2()
+    o.activer_perimetre()
+    o.activer_vitesse3()
+    nette = o.executer("trouver_formation", json.dumps({"texte": "BUT Informatique IUT Clermont Auvergne Aubière"}),
+                       EtatConversation())
+    large = o.executer("trouver_formation", json.dumps({"texte": "BTS SIO"}), EtatConversation())
+    assert nette.meta.get("bloc_resolu") and "Formation identifiée sans ambiguïté" in nette.texte, nette.texte[:600]
+    assert "bloc_resolu" not in large.meta
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "bloc_absent")
+    assert "bloc_resolu" not in o.executer("trouver_formation", json.dumps(
+        {"texte": "BUT Informatique IUT Clermont Auvergne Aubière"}), EtatConversation()).meta

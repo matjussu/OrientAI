@@ -145,7 +145,9 @@ SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine",
              # M2 (v2u) : le rayon de `pres_de` reste obligatoire et choisi par le modèle (l'ancienne liste).
              "rayon_impose",
              # M4 (v2u) : coût et salaire jamais ajoutés aux lignes de recherche (l'ancienne sortie).
-             "demande_ignoree")
+             "demande_ignoree",
+             # M3 (v2u) : trouver_formation ne rend jamais le bloc de la formation identifiée (l'ancienne sortie).
+             "bloc_absent")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -601,6 +603,16 @@ AJOUTS_V2U = {"chercher_formations": (DEMANDE_COUT, COMPARER_COUT, "Coût, sur l
               "chercher_masters": (DEMANDE_SALAIRE, ("insertion.salaire_median_net_12m_eur",),
                                    "Salaire médian, sur les masters de cette liste qui le portent")}
 AJOUT_MAX = 10
+
+# M3 (v2u, CONCEPTION-L3.md) : quand `trouver_formation` identifie la formation nommée sans ambiguïté (un seul candidat au
+# meilleur score, qui porte tous les termes de la demande), il rend avec elle le bloc dont les besoins A, B, H et I ont
+# besoin. Mesures des 165 tours (docs/vitesse/lot3/mesures/besoins_cible.txt) : 80 % des chiffres servis venus d'une
+# lecture de fiche tiennent dans ces notions ; bloc réel de 1 714 caractères par fiche ; NEUTRE en coût (0,31 USD de
+# surcoût contre 0,34 USD de lectures évitées) : le gain attendu est la délibération « lire ou non » (borne 567 s), à
+# mesurer à l'éclaireur (B314 : retirée si elle n'y baisse pas).
+BLOC_V2U = re.compile(r"^(taux_acces|places|capacite_accueil|candidats_ont_postule|candidats_ont_pu_recevoir_une_proposition"
+                      r"|repartition_admis_bac_\w+|part_acces_\w+|part_mention_\w+|part_boursiers|insertion[._]\w+"
+                      r"|cout\.\w+)$")
 
 SCHEMAS_L4: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormationsL4,
                                           "trouver_formation": TrouverFormationL4, "lister_valeurs": ListerValeursL4}
@@ -2275,9 +2287,32 @@ class Outils:
             lignes.append(f"{egaux} candidats ont le même score que le 10e, dont {caches} non montrés : pour les voir "
                           "tous, utilise chercher_formations avec des filtres (type, commune, intitulé).")
             meta["ex_aequo_caches"] = caches
-        return self._avec_cs_voisins(Resultat(texte="\n".join(lignes),
+        bloc_valeurs = []
+        if (getattr(self, "vitesse3", False) and not sante and groupe == 1 and cands[0][0] == 1.0
+                and sabotage() != "bloc_absent"):
+            bloc, bloc_valeurs = self._bloc_besoin(out[0]["id"])
+            if bloc:
+                lignes += [f"Formation identifiée sans ambiguïté : [{out[0]['id']}]. Son essentiel (chances, admis par "
+                           "type de bac, insertion, coût), pour le reste lire_fiche :"] + bloc
+                meta["bloc_resolu"] = out[0]["id"]
+        return self._avec_cs_voisins(Resultat(texte="\n".join(lignes), valeurs=bloc_valeurs,
                                               ids=[c["id"] for c in out] + [f["id"] for f in ailleurs[:AILLEURS_MAX]],
                                               meta=meta | {"candidats": out}), p.types, None, p.texte, voisins)
+
+    def _bloc_besoin(self, id_: str, lire=None, f=None) -> tuple[list[str], list[dict]]:
+        """M3 (v2u) : les lignes du bloc d'une fiche (notions de BLOC_V2U, définitions comprises) et ses valeurs."""
+        lire = lire or (lambda i: bc.lire_fiche(self.base, i))
+        f = f or self.formats
+        try:
+            fi = lire(id_)
+        except bc.FiltreInvalide:
+            return [], []
+        vals = {k: v for k, v in fi["valeurs"].items() if BLOC_V2U.match(notion(k))}
+        if not vals:
+            return [], []
+        sources: list[str] = []
+        lignes = [f._ligne_champ(ch, ent, sources, avec_definition=True) for ch, ent in f._par_champ(vals).items()]
+        return lignes + [f._legende(sources)], _valeurs_structurees(id_, vals, self.libelles)
 
     def _ailleurs(self, garde: list, hors: list) -> list[dict]:
         """B240 : fiches à l'étranger, au score plein, d'un établissement (Paysage) dont une fiche est montrée au score
