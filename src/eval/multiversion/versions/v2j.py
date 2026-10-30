@@ -13,6 +13,21 @@ TOURS_PREVUS = 79
 PART_ERREURS_MAX = 0.10
 
 
+def appliquer_echeance_longue(pipeline) -> None:
+    """Banc à échéance longue : `ORIENTIA_BANC_ECHEANCE_S` relève le délai du tour ET le plafond de chaque appel au
+    cerveau (`src/v2/pipeline.py`, `min(reste, TIMEOUT_MS)`, lu à chaque appel). Sans le second, chaque appel restait
+    coupé à 120 s : 11 tours sur 38 à l'éclaireur L3 du 30/10 (`results/multiversion/2026-10-30_eclaireur_l3/ARRET.md`),
+    0 sur 30 à l'éclaireur L2 du même jour (appel le plus long 78 s). Hors de `src/v2` : l'empreinte du code joué ne
+    change pas ; la prod ne passe pas par cette classe. Témoin : `tests/eval_multiversion/test_echeance_longue.py`."""
+    import os
+
+    import src.v2.pipeline as P
+    longue = os.environ.get("ORIENTIA_BANC_ECHEANCE_S")
+    if longue:
+        pipeline.echeance_s = float(longue)
+        P.TIMEOUT_MS = int(float(longue) * 1000)
+
+
 class V2J(V2I):
     nom = "v2j"
     version_exigee = "v2j"
@@ -43,6 +58,7 @@ class V2J(V2I):
         longue = os.environ.get("ORIENTIA_BANC_ECHEANCE_S")
         if longue:
             pipeline.echeance_s = float(longue)
+        appliquer_echeance_longue(pipeline)
         releve = client.nouveau_releve()
         etat = (self.service.memoire.etat(conversation) if conversation
                 else EtatConversation(historique=list(history)))

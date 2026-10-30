@@ -71,7 +71,8 @@ prix de Scaleway ; réécritures aux autres causes.
   trace appariés et vérification des chiffres dans la trace, sur chaque tour hors échéance, sans quoi la garde et C1
   seraient muettes ; témoin sur vraies données : 0 arrêt sur v2s, arrêt dès V-INF-13 sur v2sb, 15 tours non appariés sur
   27) ; contrôle générique du lanceur après chaque conversation (`artefacts.manques_lanceur` : trace, appels_modele,
-  usage, cout_facture_usd) ; premier échec d'un lanceur. La marque `reecriture_effort` n'existe que sur un tour qui
+  usage, cout_facture_usd) ; échéance réelle (`garde_echeance.py`, ajoutée le 30/10 après l'arrêt de L3 ; L2 n'en a eu
+  aucune) ; premier échec d'un lanceur. La marque `reecriture_effort` n'existe que sur un tour qui
   réécrit pour les seuls chiffres : elle est contrôlée à sa première occurrence, pas forcément au 1er tour.
 
 ## 4. Au go, avant le 1er appel

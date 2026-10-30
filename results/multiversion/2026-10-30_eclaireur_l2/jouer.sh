@@ -22,6 +22,7 @@ jouer() {  # $1 bras (A|B), $2 conversation
      --version $v --banc vertical --tag $TAG --limite $2 --plafond-mistral 8.00 --reserve-mistral 0.50) \
      || { echo "ARRÊT : lanceur en échec ou arrêté ($v, $2)"; exit 4; }
   python3 $D/garde_402.py $D/${v}__vertical.jsonl $2 || exit 5
+  python3 $WT/results/multiversion/2026-10-30_eclaireur_l2/garde_echeance.py $D/${v}__vertical.jsonl $2 || exit 7
   python3 $D/lire_eclaireur.py garde $D/${v}__vertical.jsonl $2 || exit 6
 }
 i=0

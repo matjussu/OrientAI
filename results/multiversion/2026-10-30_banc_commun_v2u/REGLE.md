@@ -26,6 +26,10 @@ ferme après la recette Dauphine (Jarvis).
   de `controles_code_v2q.py` (D2 à D12), aussi sous les noms v2u et v2t ; `attribuer.py` y lit 79 paires, aucun
   mécanisme de la v2u (attendu), un bruit du jour de 22,2 s par tour. Reste à les passer sur les traces des éclaireurs.
 
+- **P6 (ajouté le 30/10 après l'arrêt de l'éclaireur L3, prérequis dur)** : le levier du plafond par appel
+  (`versions/v2j.py`, `appliquer_echeance_longue`) dans les deux racines, et la garde `garde_echeance.py` après chaque
+  conversation : sans eux, D8 et V1 à V4 mesureraient le débit du jour (11 tours sur 38 coupés à 120 s à l'éclaireur L3).
+
 ## 1. Ce qui est joué
 
 - **[v2u] Une seule variable : le code de la vitesse.** A = la v2t (racine de `preparer_racine_a.sh`, la même que les

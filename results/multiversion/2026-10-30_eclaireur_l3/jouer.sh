@@ -12,7 +12,8 @@ WT=/home/matteo_linux/projets/OrientIA-wt-vitesse3
 PY=/home/matteo_linux/projets/OrientIA-wt-vitesse2/.venv/bin/python
 A=$1
 BASE=/home/matteo_linux/projets/.orientia-bases-ref/v2t_gel/base_etape_c.sqlite
-CONVS="V-SAN-10 V-INF-08 V-INF-12 V-INF-20 V-SAN-01 V-SAN-19 V-INF-04 V-SAN-20 V-INF-14 V-MAT-14 V-INF-17 V-INF-18"
+# Rejeu (arrêt du 30/10, ARRET.md) : CONVS_REJEU remplace la liste, dans l'ordre donné, alternance reprise à A B.
+CONVS=${CONVS_REJEU:-"V-SAN-10 V-INF-08 V-INF-12 V-INF-20 V-SAN-01 V-SAN-19 V-INF-04 V-SAN-20 V-INF-14 V-MAT-14 V-INF-17 V-INF-18"}
 D=$WT/results/multiversion/$TAG
 jouer() {  # $1 bras (A|B), $2 conversation
   case $1 in A) v=v2t; r=$A;; B) v=v2u; r=$WT;; esac
@@ -22,6 +23,7 @@ jouer() {  # $1 bras (A|B), $2 conversation
      --version $v --banc vertical --tag $TAG --limite $2 --plafond-mistral 9.00 --reserve-mistral 0.50) \
      || { echo "ARRÊT : lanceur en échec ou arrêté ($v, $2)"; exit 4; }
   python3 $WT/results/multiversion/2026-10-30_eclaireur_l2/garde_402.py $D/${v}__vertical.jsonl $2 || exit 5
+  python3 $WT/results/multiversion/2026-10-30_eclaireur_l2/garde_echeance.py $D/${v}__vertical.jsonl $2 || exit 7
   python3 $D/lire_eclaireur.py garde $D/${v}__vertical.jsonl $2 || exit 6
 }
 i=0

@@ -27,10 +27,14 @@ fi
 if [ ! -e "$A" ]; then
   mkdir -p "$A"
   git -C $WT archive "$REF" | tar -x -C "$A"
-  git -C $WT show feat/vitesse-lot3:src/eval/multiversion/versions/v2j.py > "$A/src/eval/multiversion/versions/v2j.py"
-  retraits=$(git -C $WT diff "$REF" feat/vitesse-lot3 -- src/eval/multiversion/versions/v2j.py | grep -c '^-[^-]' || true)
-  [ "$retraits" -eq 0 ] || { echo "ARRÊT : le fichier recopié retire des lignes de $REF"; exit 4; }
 fi
+# Recopié à chaque passage, même sur une racine existante (30/10 : le levier du plafond par appel est arrivé après la
+# préparation de la racine, `appliquer_echeance_longue`) ; depuis la tête COMMITÉE de feat/vitesse-lot3.
+retraits=$(git -C $WT diff "$REF" feat/vitesse-lot3 -- src/eval/multiversion/versions/v2j.py | grep -c '^-[^-]' || true)
+[ "$retraits" -eq 0 ] || { echo "ARRÊT : le fichier recopié retire des lignes de $REF"; exit 4; }
+git -C $WT show feat/vitesse-lot3:src/eval/multiversion/versions/v2j.py > "$A/src/eval/multiversion/versions/v2j.py"
+grep -q "def appliquer_echeance_longue" "$A/src/eval/multiversion/versions/v2j.py" \
+  || { echo "ARRÊT : la racine A n'a pas le levier du plafond par appel"; exit 9; }
 sha=$(cd "$A" && $PY -c "from src.api.v2 import sha_src_v2; print(sha_src_v2())")
 [ "$sha" = "$SHA_ATTENDU" ] || { echo "ARRÊT : src_v2_sha de la racine A = $sha, attendu $SHA_ATTENDU"; exit 5; }
 mkdir -p "$A/results/multiversion"

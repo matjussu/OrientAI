@@ -85,3 +85,21 @@ raisonnement relevés sur les appels à outils, garde conforme sur les 21 conver
    `temoins_demarrage.jsonl`.
 5. `jouer.sh <racine A>`, puis `lire_eclaireur.py lire` (avec le python du dépôt : la lecture importe le temps
    normalisé), puis rapport.
+
+## 6. Arrêt du 30/10 et rejeu (décision de Jarvis du 30/10, après `ARRET.md`)
+
+- Cause : l'échéance longue ne relevait que le délai du tour ; chaque appel restait plafonné à 120 s. Levier de banc
+  ajouté (`versions/v2j.py`, `appliquer_echeance_longue`, hors de `src/v2`, empreinte inchangée), recopié dans la racine
+  A par `preparer_racine_a.sh` à chaque passage ; témoin `tests/eval_multiversion/test_echeance_longue.py` (un appel de
+  130 s coupé sans le levier, passé avec ; rouge sur un levier dégradé au seul délai du tour).
+- Nouvelle garde après chaque conversation : `../2026-10-30_eclaireur_l2/garde_echeance.py` (toute échéance réelle
+  arrête le jeu).
+- **Les tours non coupés du premier passage restent valables** : le plafond par appel ne les a pas touchés (aucun appel
+  n'y a atteint 120 s). Gardées : les conversations sans aucun tour coupé sur aucun des deux bras (V-INF-20, V-SAN-01,
+  V-SAN-19) ; rejouées sur les deux bras : les 7 touchées et les 2 jamais jouées (`preparer_rejeu.py`, qui archive le
+  premier passage dans `*_passage1.jsonl`), soit 15 tours par bras.
+- Plafond : celui de L3, 9,00 USD, dont 4,11 dépensés : reste 4,89 ; estimation 3,7 USD (coût moyen d'un tour non coupé
+  du premier passage, 0,136 en A et 0,111 en B) à 4,5 (les tours coupés étaient vraisemblablement les plus lourds) ; la
+  réserve de 0,50 USD par conversation peut refuser les dernières : arrêt au plafond, pas de dépassement.
+- Seulement après une sonde gratuite du débit de Scaleway (journaux, aucun appel) qui montre un débit normal ; sinon on
+  attend le lendemain. Lecture : premier passage gardé + rejeu, les mêmes jeux sur les deux bras.
