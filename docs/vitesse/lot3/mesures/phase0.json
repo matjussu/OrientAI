@@ -1,0 +1,86 @@
+{
+ "jeux": {
+  "v2p 27/10 banc v2q": "results/multiversion/2026-10-27_banc_v2q/v2p__vertical.jsonl",
+  "v2p 27/10 éclaireur v2q": "results/multiversion/2026-10-27_eclaireur_v2q/v2p__vertical.jsonl",
+  "v2r 29/10 capture": "results/multiversion/2026-10-29_capture_reflexion/v2r__vertical.jsonl",
+  "v2r 29/10 éclaireur (b)": "results/multiversion/2026-10-29_eclaireur_voie_b/v2r__vertical.jsonl",
+  "v2r 29/10 recette lot chiffres": "results/multiversion/2026-10-29_recette_lot_chiffres/v2r__vertical.jsonl",
+  "v2s 29/10 éclaireur (b) 2": "results/multiversion/2026-10-29_eclaireur_voie_b_2/v2s__vertical.jsonl"
+ },
+ "etapes": {
+  "RECHERCHE": {
+   "appels": 382,
+   "s": 4352.819999999996,
+   "entree": 3898763,
+   "sortie": 500328,
+   "raisonnement": 468413,
+   "usd": 10.966375647899998
+  },
+  "REDACTION": {
+   "appels": 144,
+   "s": 4582.540000000002,
+   "entree": 1923490,
+   "sortie": 618397,
+   "raisonnement": 531169,
+   "usd": 7.704270943600002
+  },
+  "REECRITURE": {
+   "appels": 43,
+   "s": 1008.1800000000001,
+   "entree": 618867,
+   "sortie": 159013,
+   "raisonnement": 132124,
+   "usd": 2.2321352329000006
+  },
+  "REECRITURE+RECHERCHE": {
+   "appels": 13,
+   "s": 193.67000000000002,
+   "entree": 181511,
+   "sortie": 36644,
+   "raisonnement": 36004,
+   "usd": 0.5929757027
+  },
+  "PROFIL": {
+   "appels": 14,
+   "s": 339.53000000000003,
+   "entree": 124484,
+   "sortie": 33952,
+   "raisonnement": 33583,
+   "usd": 0.46113277960000004
+  }
+ },
+ "hors_modele_s": {
+  "filtre": 107.30999999999996,
+  "outils": 91.21399999999998,
+  "coupés (échéance)": 1838.8200000000004,
+  "reste (code, vérification, réseau)": 129.92600000000004
+ },
+ "total_s": 12644.009999999998,
+ "total_usd": 22.015959506700014,
+ "reecritures": {
+  "tours": 46,
+  "sur": 165,
+  "causes": {
+   "chiffres": 38,
+   "F06": 3,
+   "absences": 5,
+   "lecture d'office (M5)": 3
+  },
+  "seule": {
+   "chiffres": 37,
+   "F06": 3,
+   "absences": 2,
+   "lecture d'office (M5)": 1
+  }
+ },
+ "lectures_seules": {
+  "appels": 74,
+  "s": 468.49,
+  "usd": 2.0106149487000002,
+  "devinables_topk": {
+   "1": 24,
+   "3": 39,
+   "5": 49
+  }
+ }
+}
