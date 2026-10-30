@@ -122,3 +122,19 @@ Calendrier proposé :
    carte. C'est sa demande « de la même façon ».
 3. **Libellé du bouton.** « Voir sur le site de l'université », ou le nom de l'établissement (« Voir sur le site de
    Dauphine ») ? Recommandation : le nom de l'établissement, plus clair pour l'élève, et prêt pour d'autres universités.
+
+## 7. Décisions (30/10)
+
+- Matteo 13863 :
+  - compte : les fiches du site sont comptées normalement, sans mention à part ; la formulation « tirées de Parcoursup,
+    de MonMaster et des sites d'universités » a été accordée par Jarvis ;
+  - même liste, avec une étiquette ;
+  - bouton « Voir sur le site de Dauphine », nom tiré de la donnée ; au téléphone, « Site de Dauphine » (oracle vision,
+    débordement) ;
+  - « selon l'université » attribue la source (officielle), ce n'est pas une réserve ;
+  - prompt v10 validé.
+- Matteo 13874 :
+  - un lien « voir la page » par information, gardé ;
+  - affichage des fiches VALIDÉ sur les captures (`OrientAI_Platform` `verify/captures/universite/`, verify-kit du 30/10,
+    commit 6b6c685).
+- Pause demandée par Matteo jusqu'à 13h le 30/10 : ni mise en ligne du front (#119 en brouillon), ni recette.

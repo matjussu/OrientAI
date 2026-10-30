@@ -16,6 +16,25 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 30/10/2026, ~11h55 Paris : LOT DAUPHINE (Claudette 1), back v2t GELÉ, front F1 VALIDÉ par Matteo, PAUSE jusqu'à 13h
+
+**Suite, au go de Jarvis à 13h (rien d'ici là) : (1) mise en ligne du FRONT d'abord : PR OrientAI_Platform #119 (branche
+`feat/fiches-universite`, worktree `~/projets/OrientAI_Platform-wt-univ`) sort du brouillon, merge et Vercel sur go ;
+(2) recette de la v2t (R1 éclaireur Dauphine : L1 MIDO avec « MIDO » (poursuites L2 puis L3, AUCUN métier), « Finance »
+ambigu (Claire demande ou liste), recherche par domaine qui rend des fiches Dauphine, question L1 nationale pour B325 ;
+R2 non-régression côté v2t contre la référence v2s du 29/10 ; R3 conditionnel ; plafond 16,50 USD) ; (3) procédure de
+prod v2t sur le modèle de `docs/prod/PROCEDURE-prod-v2s.md` (base `2c614d46a01f` sur le volume, variable, merge de #303,
+témoins), prod le 13/11 sur go.**
+
+- Back : PR OrientAI #303 (brouillon), tête `d17bbda9` (main fusionné : #301, #302 ; aucun fichier de src/v2). Gel :
+  `src_v2_sha` `ac7688dd9627`, prompt v10 `8c50fd5d2442`, corpus `feb4fb4806ed` (index recalculé, 0,008679 USD), base
+  `2c614d46a01f` / `4be6b21b9e9d` (diff contre la prod v2s : ajouts seulement). tests/api vert après fusion (270 + 40).
+- Front : verify-kit v2 vert (Chromium seul ; WebKit fige WSL), captures `verify/captures/universite/` validées par Matteo
+  (13874), un lien par information gardé. `outils.py` figé pour Claudette 2 (`ec328913`, puis le correctif B326 `21ecf73c`
+  accordé).
+- Mémoire du jour : dossier de tests mêlé à la base ; base précédente de côté avant chaque reconstruction ; une annonce
+  n'est pas un accord pour un geste qui consomme.
+
 ## 30/10/2026, ~10h30 Paris : LOT DAUPHINE (Claudette 1), back F1 + v10 + v2t déclarée, front F1 écrit, attente du tour
 
 **Suite, au tour de Jarvis, un geste à la fois : (1) `PYTHONPATH=. python scripts/universites/fixtures_front_f1.py
