@@ -3,7 +3,10 @@
 Ordre 2026-10-30-0840, 30/10/2026, Claudette 2. Conception : `docs/vitesse/lot3/CONCEPTION-L2.md`. Option (B) de Jarvis
 (30/10) : cet éclaireur valide le mécanisme de L2 ; le banc commun de la v2u (B305 + L2 + L3) viendra après L3.
 
-**Go de Matteo : à recopier ici (numéro et texte) avant le 1er appel. Aucun appel avant.**
+**Go de Matteo 13880 (30/10, relayé par Jarvis à 12h14) : option A (39 USD, plafonds 47), « bien faire attention, on
+analyse les tests avant pour voir si on va dans la bonne direction et qu'on fait correctement tourner le test, pour ne
+pas faire tourner tout pour rien » ; par étapes : cet éclaireur (plafond 8,00), arrêt et point à Jarvis avant L3.
+Racine A : d17bbda9 (gel 598cda91 + main), `src_v2_sha` attendu ac7688dd9627, confirmé par Jarvis.**
 
 ## 1. Ce qui est joué
 
