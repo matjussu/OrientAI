@@ -5,7 +5,10 @@ Ordre 2026-10-30-0840, 30/10/2026, Claudette 2. Conception : `docs/vitesse/lot3/
 v2u (`../2026-10-30_banc_commun_v2u/REGLE.md`). Cet éclaireur dit si L3 réduit la délibération du modèle sans lui faire
 perdre le fond, avant de payer le banc.
 
-**Go de Matteo : à recopier ici (numéro et texte) avant le 1er appel. Aucun appel avant.**
+**Go de Matteo 13880 (30/10), éclaireur L3 relayé par Jarvis à 14h56 après lecture de L2 (C1 à C5 tenus) : option A
+(39 USD, plafonds 47), « bien faire attention, on analyse les tests avant pour voir si on va dans la bonne direction et
+qu'on fait correctement tourner le test, pour ne pas faire tourner tout pour rien » ; plafond 9,00, point à Jarvis à la
+fin. A : racine d17bbda9, `src_v2_sha` ac7688dd9627 ; B : feat/vitesse-lot3, `src_v2_sha` bec08e16eade.**
 
 ## 1. Ce qui est joué
 
