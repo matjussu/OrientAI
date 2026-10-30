@@ -1,0 +1,691 @@
+{
+ "version": "v2t",
+ "plan": "recette_eco",
+ "passe": 1,
+ "empreinte": {
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v10",
+  "prompt_fichier_sha": "8c50fd5d2442",
+  "src_v2_sha": "f9853139b994",
+  "base_sha_fichier": "2e86c1b31161",
+  "corpus_sha": "feb4fb4806ed",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "47892be34907"
+ },
+ "debut": "2026-10-30T17:12:35Z",
+ "conversations": [
+  {
+   "id": "E13",
+   "conversation_id": "metiers-v06-v2t-p1-e13-00ef5c027094",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Une licence de gestion en alternance près de Lille, ça existe ?",
+     "reponse": "Non, pas dans mes sources : aucune licence de gestion en alternance à moins de 50 km de Lille. Mais la gestion en alternance existe bien autour de Lille — en BUT et en BTS, qui sont les voies pensées pour ça.\n\n**Les licences de gestion près de Lille (en formation classique)**\n- Université de Lille : licence Gestion (210 places, taux d'accès 21 %), portail Économie et gestion (570 places, 76 %), licence AES (390 places, 95 %). Le taux d'accès est la part des candidats qui ont reçu une proposition, session 2025.\n- Institut Catholique de Lille (privé, 4 620 €/an) : licence Gestion (150 places, 82 %).\n\n**La gestion en alternance près de Lille**\n- BUT Gestion des entreprises et des administrations (GEA) en apprentissage : IUT de Lille à Villeneuve-d'Ascq (20 places), IUT de Lens (13 places), IUT de Valenciennes (26 places). Le rythme de l'alternance dépend de l'IUT : regarde sa fiche Parcoursup ou son site (Clairière).\n- BTS en apprentissage : j'en compte environ 200 dans le secteur économie-gestion autour de Lille, dont Comptabilité et gestion, Gestion de la PME ou Commerce international, dans plusieurs établissements de la ville.\n\n**Si tu tiens à la licence**\n- L'alternance existe surtout en licence professionnelle, un an après une L2 ou un bac+2 : ces parcours peuvent être organisés en alternance (Légifrance), et la licence pro est un débouché naturel choisi en 2e année de licence (Ministère de l'Enseignement supérieur).\n- Les masters aussi peuvent se faire en alternance, via MonMaster (MonMaster).\n\nTu veux que je compare le BUT GEA en apprentissage de l'IUT de Lille avec la licence Gestion de l'université ?\n\nSources :\n- Clairière : « Repères et renvois » (relu le 2026-10-13)\n- Légifrance : « Arrêté du 6 décembre 2019 portant réforme de la licence professionnelle - Légifrance », https://www.legifrance.gouv.fr/loda/id/LEGITEXT000039491826/ (relevé le 2026-09-27)\n- Ministère de l'Enseignement supérieur : « La licence | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/la-licence-46163 (relevé le 2026-09-27)\n- MonMaster : « L'admission en alternance — La plateforme nationale des masters », https://information.monmaster.gouv.fr/admission-en-alternance/ (relevé le 2026-09-27)",
+     "erreur": null,
+     "cout_usd": 0.131545,
+     "cout_facture_usd": 0.065097,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2008,
+       "sortie": 26,
+       "non_mesures": 0
+      },
+      "zai-glm-5-3": {
+       "appels": 5,
+       "entree": 67864,
+       "sortie": 8231,
+       "non_mesures": 0
+      },
+      "mistral-embed-2312": {
+       "appels": 1,
+       "entree": 20,
+       "sortie": 0,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 0,
+      "zai-glm-5-3": 52736,
+      "mistral-embed-2312": 0
+     },
+     "latence_s": 124.74,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2008,
+       "sortie": 26,
+       "cache": 0,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 8659,
+       "sortie": 1087,
+       "cache": 5952,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 11029,
+       "sortie": 792,
+       "cache": 8576,
+       "drain_s": null
+      },
+      {
+       "modele": "mistral-embed-2312",
+       "type": "embed",
+       "entree": 20,
+       "sortie": 0,
+       "cache": null,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 13409,
+       "sortie": 413,
+       "cache": 10944,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 14021,
+       "sortie": 2097,
+       "cache": 13312,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 20746,
+       "sortie": 3842,
+       "cache": 13952,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "chercher_formations",
+       "arguments": {
+        "apprentissage": true,
+        "domaines": [
+         "eco_gestion"
+        ],
+        "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+        "types": [
+         "licence"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"las\", \"licence\"], \"apprentissage\": true, \"domaines\": [\"eco_gestion\"], \"pres_de\": {\"code_insee\": \"59350\", \"commune\": \"Lille\", \"rayon_km\": 50.0, \"mesure\": \"à vol d'oiseau, jusqu'au centre de la commune\"}}\n0 formation(s) trouvée(s)\n0 dans la base ne veut pas dire 0 en réalité : la base couvre en détail l'informatique et le numérique, les maths, la physique-chimie, les sciences de l'ingénieur, les sciences de la vie, la santé, le sport, l'économie et la gestion, le droit, les lettres, les langues et la communication, les sciences humaines, les arts, le design et l'image, le tourisme, l'hôtellerie et la restauration, le transport et la logistique, la coiffure et l'esthétique, la sécurité, ainsi que l'enseignement et l'éducation, et l'apprentissage seulement en partie. Les écoles d'architecture et certaines formations post-bac d'établissement (mises à niveau, diplômes d'université) n'y sont pas encore. Élargis ou reformule la recherche ; sinon dis « je n'en trouve pas dans ma base », jamais « il n'en existe pas ».",
+       "ids_rendus": []
+      },
+      {
+       "nom": "chercher_formations",
+       "arguments": {
+        "domaines": [
+         "eco_gestion"
+        ],
+        "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+        "types": [
+         "licence"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"las\", \"licence\"], \"domaines\": [\"eco_gestion\"], \"pres_de\": {\"code_insee\": \"59350\", \"commune\": \"Lille\", \"rayon_km\": 50.0, \"mesure\": \"à vol d'oiseau, jusqu'au centre de la commune\"}}\n22 formation(s) trouvée(s), liste tronquée aux 20 premières\nPar type : licence 22\n- [psup:24397] Licence - Economie et gestion - Parcours Commerce international et langues | ICL - ESTICE | Lille | 0,0 km : Places : 115 places (session 2025, S1) ; Taux d'accès : 38 % (session 2025, S1)\n- [psup:12503] Licence - Economie et gestion - Parcours Commerce et Sciences | Institut Catholique de Lille - ESPAS | Lille | 0,0 km : Places : 60 places (session 2025, S1) ; Taux d'accès : 44 % (session 2025, S1)\n- [psup:24399] Licence - Economie et gestion - Parcours Communication | ICL - ISTC | Lille | 0,1 km : Places : 200 places (session 2025, S1) ; Taux d'accès : 78 % (session 2025, S1)\n- [psup:12455] Licence - Economie - Parcours Economie-Finance | Institut Catholique de Lille-Faculté de Gestion, Economie et Sciences | Lille | 0,3 km : Places : 150 places (session 2025, S1) ; Taux d'accès : 81 % (session 2025, S1)\n- [psup:32267] Licence - Portail Economie - Licence internationale d'économie et gestion | Institut Catholique de Lille-Faculté de Gestion, Economie et Sciences | Lille | 0,3 km : Places : 45 places (session 2025, S1) ; Taux d'accès : 73 % (session 2025, S1)\n- [psup:32283] Licence - Portail Economie - Licence internationale d'économie et gestion | Institut Catholique de Lille-Faculté de Gestion, Economie et Sciences | Lille | 0,3 km : Places : 150 places (session 2025, S1) ; Taux d'accès : 80 % (session 2025, S1)\n- [psup:12785] Licence - Economie et gestion - Parcours Comptabilité, Finance et Audit | Institut Supérieur d'Expertise et d'Audit - Institut Catholique de Lille | Lille | 0,3 km : Places : 100 places (session 2025, S1) ; Taux d'accès : 73 % (session 2025, S1)\n- [psup:48536] Licence - Economie et gestion - Parcours Pluridisciplinaire - Parcours Management et Humanités | Institut Catholique de Lille-Faculté de Gestion, Economie et Sciences | Lille | 0,3 km : Places : 48 places (session 2025, S1) ; Taux d'accès : 100 % (session 2025, S1)\n- [psup:12457] Licence - Gestion | Institut Catholique de Lille-Faculté de Gestion, Economie et Sciences | Lille | 0,3 km : Places : 150 places (session 2025, S1) ; Taux d'accès : 82 % (session 2025, S1)\n- [psup:24450] Licence - Gestion - Parcours Management et gestion à l'international | Université de Lille | Lille | 2,0 km : Places : 15 places (session 2025, S1) ; Taux d'accès : 3 % (session 2025, S1)\n- [psup:20946] Licence - Administration économique et sociale | Université de Lille | Lille | 2,0 km : Places : 390 places (session 2025, S1) ; Taux d'accès : 95 % (session 2025, S1)\n- [psup:20957] Licence - Gestion | Université de Lille | Lille | 2,1 km : Places : 210 places (session 2025, S1) ; Taux d'accès : 21 % (session 2025, S1)\n- [psup:24490] Licence - Portail Administration économique et sociale - option Journalisme, parcours : AES-Droit-Economie et management (Académie ESJ) | Université de Lille | Lille | 2,1 km : Places : 30 places (session 2025, S1) ; Taux d'accès : 11 % (session 2025, S1)\n- [psup:15916] Licence - Economie et gestion - Parcours International studies in economics and management | Université de Lille | Lille | 7,1 km : Places : 35 places (session 2025, S1) ; Taux d'accès : 24 % (session 2025, S1)\n- [psup:7043] Licence - Portail Economie et gestion - Economie et management | Université de Lille | Lille | 7,1 km : Places : 570 places (session 2025, S1) ; Taux d'accès : 76 % (session 2025, S1)\n- [psup:16554] Double licence - Sociologie / Economie et gestion - Economie et gestion / sociologie | Université de Lille | Lille | 7,2 km : Places : 40 places (session 2025, S1) ; Taux d'accès : 41 % (session 2025, S1)\n- [psup:7099] Licence - Economie et gestion - Parcours Économie, statistique, modélisation | Université de Lille | Lille | 7,2 km : Places : 100 places (session 2025, S1) ; Taux d'accès : 46 % (session 2025, S1)\n- [psup:7503] Licence - Administration économique et sociale | Université d'Artois - Site d'Arras | Arras | 42,6 km : Places : 239 places (session 2025, S1) ; Taux d'accès : 100 % (session 2025, S1)\n- [psup:7504] Licence - Economie et gestion | Université d'Artois - Site d'Arras | Arras | 42,6 km : Places : 214 places (session 2025, S1) ; Taux d'accès : 100 % (session 2025, S1)\n- [psup:16514] Licence - Administration économique et sociale | Université Polytechnique Hauts-de-France | Valenciennes | 45,2 km : Places : 200 places (session 2025, S1) ; Taux d'accès : 97 % (session 2025, S1)\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup, session 2025\nLAS (licences avec accès santé) rangées en eco_gestion en domaine SECONDAIRE (la licence est de cette discipline, l'accès santé en plus), non comptées ci-dessus : 1.\n- [psup:29711] Licence - Portail Economie et gestion - Economie et management (majeure Economie et gestion - Economie et management) | Université de Lille | Lille\nSur les 22 formations de cette recherche (toutes, pas seulement celles listées) : coût de scolarité annuel de 4620 € [psup:12503] à 4620 € [psup:24397] (2 renseignées) ; taux d'accès (session 2025) de 3 % [psup:24450] à 100 % [psup:7504] (22 renseignées). Une fourchette ou un « au mieux » se lit ici, pas sur les fiches listées.",
+       "ids_rendus": [
+        "psup:24397",
+        "psup:12503",
+        "psup:24399",
+        "psup:12455",
+        "psup:32267",
+        "psup:32283",
+        "psup:12785",
+        "psup:48536",
+        "psup:12457",
+        "psup:24450",
+        "psup:20946",
+        "psup:20957",
+        "psup:24490",
+        "psup:15916",
+        "psup:7043",
+        "psup:16554",
+        "psup:7099",
+        "psup:7503",
+        "psup:7504",
+        "psup:16514"
+       ]
+      },
+      {
+       "nom": "mettre_a_jour_profil",
+       "arguments": {
+        "alternance": "souhaitee",
+        "interets": [
+         "gestion"
+        ],
+        "zone_visee": [
+         "Lille"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Profil enregistré : {\"alternance\": \"souhaitee\", \"interets\": [\"gestion\"], \"zone_visee\": [{\"commune\": \"Lille\", \"code_insee\": \"59350\"}]}",
+       "ids_rendus": []
+      },
+      {
+       "nom": "chercher_formations",
+       "arguments": {
+        "apprentissage": true,
+        "domaines": [
+         "eco_gestion"
+        ],
+        "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+        "types": [
+         "but",
+         "bts"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"bts\", \"but\"], \"apprentissage\": true, \"domaines\": [\"eco_gestion\"], \"pres_de\": {\"code_insee\": \"59350\", \"commune\": \"Lille\", \"rayon_km\": 50.0, \"mesure\": \"à vol d'oiseau, jusqu'au centre de la commune\"}}\n207 formation(s) trouvée(s), liste tronquée aux 20 premières\nPar type : bts 200, but 7\n- [psup_app:17393] BTS - Services - Assurance - en apprentissage | CFA FORMASUP Nord-Pas de Calais - Antenne de l'AVEC | Lille | 0,0 km : Places : 15 places (session 2025, S1)\n- [psup_app:34100] BTS - Services - Comptabilité et gestion - en apprentissage | Campus Eductive Lille VAUBAN | Lille | 0,0 km : Places : 20 places (session 2025, S1)\n- [psup_app:49399] BTS - Services - Conseil et commercialisation de solutions techniques - en apprentissage | Campus Eductive Lille VAUBAN | Lille | 0,0 km : Places : 20 places (session 2025, S1)\n- [psup_app:34101] BTS - Services - Gestion de la PME - en apprentissage | Campus Eductive Lille VAUBAN | Lille | 0,5 km : Places : 20 places (session 2025, S1)\n- [psup_app:34103] BTS - Services - Management Commercial Opérationnel - en apprentissage | Campus Eductive Lille VAUBAN | Lille | 0,5 km : Places : 20 places (session 2025, S1)\n- [psup_app:34104] BTS - Services - Support à l'action managériale - en apprentissage | Campus Eductive Lille VAUBAN | Lille | 0,5 km : Places : 20 places (session 2025, S1)\n- [psup_app:34107] BTS - Services - Négociation et digitalisation de la Relation Client - en apprentissage | Campus Eductive Lille VAUBAN | Lille | 0,5 km : Places : 20 places (session 2025, S1)\n- [psup_app:32484] BTS - Services - Professions immobilières - en apprentissage | Lycée polyvalent privé La Salle | Lille | 0,6 km : Places : 15 places (session 2025, S1)\n- [psup_app:32485] BTS - Services - Négociation et digitalisation de la Relation Client - en apprentissage | Lycée polyvalent privé La Salle | Lille | 0,6 km : Places : 20 places (session 2025, S1)\n- [psup_app:32486] BTS - Services - Management Commercial Opérationnel - en apprentissage | Lycée polyvalent privé La Salle | Lille | 0,6 km : Places : 20 places (session 2025, S1)\n- [psup_app:34810] BTS - Services - Comptabilité et gestion - en apprentissage | Lycée polyvalent privé La Salle | Lille | 0,6 km : Places : 15 places (session 2025, S1)\n- [psup_app:49200] BTS - Services - Professions immobilières - en apprentissage | Campus Eductive Liberté (Sciences-U LILLE) | Lille | 0,7 km : Places : 20 places (session 2025, S1)\n- [psup_app:50145] BTS - Services - Négociation et digitalisation de la Relation Client - en apprentissage | ISEFAC LILLE | Lille | 0,8 km : Places : 35 places (session 2025, S1)\n- [psup_app:50146] BTS - Services - Management Commercial Opérationnel - en apprentissage | ISEFAC LILLE | Lille | 0,8 km : Places : 35 places (session 2025, S1)\n- [psup_app:37739] BTS - Services - Conseil et commercialisation de solutions techniques - en apprentissage | Lycée professionnel privé Numérique des Métiers EPIL (Campus Sup' Groupe OEC) | Lille | 1,2 km : Places : 6 places (session 2025, S1)\n- [psup_app:49192] BTS - Services - Management Commercial Opérationnel - en apprentissage | FORMATION ALTERNANCE SUPERIEURE FASUP' - LILLE | Lille | 1,4 km : Places : 60 places (session 2025, S1)\n- [psup_app:42425] BTS - Services - Comptabilité et gestion - en apprentissage | Diderot Education Lille (Cours Diderot - EDNH - EGPN) | Lille | 1,4 km : Places : 20 places (session 2025, S1)\n- [psup_app:42559] BTS - Services - Commerce International - en apprentissage | Diderot Education Lille (Cours Diderot - EDNH - EGPN) | Lille | 1,4 km : Places : 20 places (session 2025, S1)\n- [psup_app:43781] BTS - Services - Gestion de la PME - en apprentissage | Diderot Education Lille (Cours Diderot - EDNH - EGPN) | Lille | 1,4 km : Places : 20 places (session 2025, S1)\n- [psup_app:44039] BTS - Services - Management Commercial Opérationnel - en apprentissage | Diderot Education Lille (Cours Diderot - EDNH - EGPN) | Lille | 1,4 km : Places : 20 places (session 2025, S1)\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025",
+       "ids_rendus": [
+        "psup_app:17393",
+        "psup_app:34100",
+        "psup_app:49399",
+        "psup_app:34101",
+        "psup_app:34103",
+        "psup_app:34104",
+        "psup_app:34107",
+        "psup_app:32484",
+        "psup_app:32485",
+        "psup_app:32486",
+        "psup_app:34810",
+        "psup_app:49200",
+        "psup_app:50145",
+        "psup_app:50146",
+        "psup_app:37739",
+        "psup_app:49192",
+        "psup_app:42425",
+        "psup_app:42559",
+        "psup_app:43781",
+        "psup_app:44039"
+       ]
+      },
+      {
+       "nom": "chercher_connaissance",
+       "arguments": {
+        "question": "Une licence peut-elle se faire en alternance ou en apprentissage ?",
+        "theme": "T9"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "4 section(s) trouvée(s) pour « Une licence peut-elle se faire en alternance ou en apprentissage ? ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[legi-arrete-lp-2019-03]] Légifrance, « Arrêté du 6 décembre 2019 portant réforme de la licence professionnelle - Légifrance », relevé le 2026-09-27, permanent, en vigueur\nArticle 7\nLes parcours de licence professionnelle peuvent être organisés en alternance. En particulier, des contrats d'apprentissage ou de professionnalisation peuvent être conclus, y compris sur 180 crédits européens.\nLes étudiants relevant de la formation continue peuvent être dispensés de certains enseignements ou autres activités pédagogiques qui sont ainsi réputés acquis dans les conditions fixées par les articles R. 613-32 à R. 613-37 du code de l'éducation.\nLorsqu'ils sont organisés en 180 crédits européens, ces parcours de licence professionnelle sont sanctionnés, au niveau intermédiaire de 120 crédits, par la délivrance du diplôme de DEUST et, lorsqu'ils sont portés par un institut universitaire de technologie, par la délivrance du diplôme de DUT correspondant au niveau 5 des niveaux de qualification du cadre national des certifications professionnelles mentionné à l'article D. 6113-19 du code du travail.\n\n[[mm-info-alternance-02]] MonMaster, « L'admission en alternance — La plateforme nationale des masters », relevé le 2026-09-27, permanent, en vigueur\nSi vous avez reçu un placement en recherche de contrat\nVous n'avez pas besoin d'indiquer si vous conservez ce placement en recherche de contrat.\n\nVous devez immédiatement débuter votre recherche de contrat, afin de déposer ce document sur la plateforme le plus tôt possible. (Vous pouvez télécharger, depuis la plateforme, une attestation de placement en recherche de contrat, afin de la présenter dans le cadre de cette recherche.)\n\nPour chacun de vos placements en recherche de contrat, vous pouvez déposer, sur la plateforme, pour validation par l'établissement, un contrat d'alternance ou un certificat d'engagement avec l'employeur délivré par le centre de formation en apprentissage (CFA) partenaire de la formation.\n\n[[clairiere-reperes-02]] Clairière, « Repères et renvois », relevé le 2026-10-13, Clairière, version v2, en vigueur\nAlternance en BUT\nSelon Eduscol, la formation en alternance du BUT s'étend sur tout ou une partie du cursus. Aucun texte national ne fixe l'année où l'alternance commence : cela dépend de l'IUT et de la spécialité. Pour une formation précise, il faut regarder sa fiche Parcoursup ou le site de l'IUT.\n\n[[esr-licence-46163-03]] Ministère de l'Enseignement supérieur, « La licence | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, permanent, en vigueur\nUne spécialisation progressive tout au long de la formation\nEn licence, les parcours de formation sont organisés de façon à permettre à l’étudiant de choisir progressivement son orientation. Cette organisation lui donne le temps de mûrir son projet personnel et professionnel.\n\nLe début de la formation est constitué d’un socle pluridisciplinaire commun à plusieurs mentions de licence et de licence professionnelle. Les enseignements se spécialisent ensuite progressivement. L’étudiant a la possibilité d’effectuer son choix d’orientation définitif à plusieurs moments de la formation, y compris vers une licence professionnelle.\n\nLa licence professionnelle devient ainsi un débouché naturel pour les étudiants de licence, choisi en fonction de leur projet personnel et professionnel, grâce à des parcours adaptés en 2ème année de licence.\n\nEn 1ère année de licence, la continuité pédagogique et méthodologique avec le lycée permet d’éviter les ruptures trop importantes et de préparer les étudiants aux spécificités de l’enseignement supérieur.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "chercher_formations",
+       "arguments": {
+        "apprentissage": true,
+        "domaines": [
+         "eco_gestion"
+        ],
+        "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+        "types": [
+         "but"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"but\"], \"apprentissage\": true, \"domaines\": [\"eco_gestion\"], \"pres_de\": {\"code_insee\": \"59350\", \"commune\": \"Lille\", \"rayon_km\": 50.0, \"mesure\": \"à vol d'oiseau, jusqu'au centre de la commune\"}}\n7 formation(s) trouvée(s)\nPar type : but 7\n- [psup_app:38727] BUT - Gestion des entreprises et des administrations - en apprentissage | Institut universitaire de technologie de Lille - Université de Lille | Villeneuve-d'Ascq | 6,6 km : Places : 20 places (session 2025, S1)\n- [psup_app:18105] BUT - Techniques de commercialisation - en apprentissage | IUT de l'Université de Lille - site de Roubaix | Roubaix | 11,1 km : Places : 28 places (session 2025, S1)\n- [psup_app:7116] BUT - Management de la Logistique et des Transports - en apprentissage | IUT de l'Université de Lille - site de Tourcoing | Tourcoing | 13,3 km : Places : 36 places (session 2025, S1)\n- [psup_app:7524] BUT - Gestion des entreprises et des administrations - en apprentissage | I.U.T. de Lens | Lens | 27,3 km : Places : 13 places (session 2025, S1)\n- [psup_app:7525] BUT - Techniques de commercialisation - en apprentissage | I.U.T. de Lens | Lens | 27,3 km : Places : 13 places (session 2025, S1)\n- [psup_app:6964] BUT - Gestion des entreprises et des administrations - en apprentissage | I.U.T. de Valenciennes | Aulnoy-lez-Valenciennes | 47,3 km : Places : 26 places (session 2025, S1)\n- [psup_app:6965] BUT - Techniques de commercialisation - en apprentissage | I.U.T. de Valenciennes | Aulnoy-lez-Valenciennes | 47,3 km : Places : 26 places (session 2025, S1)\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025",
+       "ids_rendus": [
+        "psup_app:38727",
+        "psup_app:18105",
+        "psup_app:7116",
+        "psup_app:7524",
+        "psup_app:7525",
+        "psup_app:6964",
+        "psup_app:6965"
+       ]
+      },
+      {
+       "nom": "lire_fiche",
+       "arguments": {
+        "ids": [
+         "psup:20957",
+         "psup:7043",
+         "psup:20946"
+        ],
+        "detail": true
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Définitions données une fois par notion, avec la première fiche qui la porte.\n\n[fiche psup:20957] Licence - Gestion | mention Gestion | Université de Lille | Lille (Nord) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=20957&typeBac=0&originePc=0\n- Existe en alternance : non (session 2025, S1). Définition : Pour une formation Parcoursup : la même formation existe aussi en apprentissage (liste dans le détail). Ne dit pas : Qu'un employeur est garanti\n- Candidats classés par la formation : non disponible (session 2025, page publique non relevée). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites\n- Candidats ayant choisi d'intégrer la formation : non disponible (session 2025, page publique non relevée). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)\n- Candidats ayant postulé : non disponible (session 2025, page publique non relevée). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire\n- Candidats ayant pu recevoir une proposition d'admission : non disponible (session 2025, page publique non relevée). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis\n- CVEC : 105 euros (2026-2027, S3). Définition : CVEC (détail du coût, présent seulement quand la source le publie)\n- Droits d'inscription annuels : 178 euros (2026-2027, S4). Définition : Droits d'inscription annuels (détail du coût, présent seulement quand la source le publie)\n- Fiche publique de la session en cours : non disponible (page publique non relevée). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels\n- Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France) : 47,05 % (2024, portée nationale, S5). Définition : InserSup, ligne « National » : part des diplômés de toutes les formations de cette mention en France, sortis des études, en emploi salarié en France 12 mois après le diplôme (promotion 2024). Ne dit pas : Le taux de cette formation-ci, ni celui de son établissement ; ne compte pas les diplômés qui poursuivent leurs études\n- Diplômés qui poursuivent leurs études, chiffre national (toutes les formations de cette mention en France) : 4449 diplômés (2024, portée nationale, S5). Définition : InserSup, ligne « National » : diplômés de toutes les formations de cette mention en France qui poursuivent leurs études (promotion 2024). Ne dit pas : Dans quelle formation ; un effectif de cette formation-ci\n- Diplômés sortis des études, chiffre national (toutes les formations de cette mention en France) : 559 diplômés (2024, portée nationale, S5). Définition : InserSup, ligne « National » : diplômés de toutes les formations de cette mention en France sortis des études, suivis à 12 mois (promotion 2024). Ne dit pas : Un effectif de cette formation-ci\n- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 97 % (session 2025, S6). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 0 % (session 2025, S6). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 3 % (session 2025, S6). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Part des admis dès l'ouverture de la phase principale : 51 % (session 2025, S6). Définition : Part des admis qui ont accepté la proposition dès le début de la phase principale\n- Part de boursiers : 8 % (session 2025, S6) ; 14 % (session 2024, S7) ; 18 % (session 2023, S8). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)\n- Part de filles : 64 % (session 2025, S6) ; 67 % (session 2024, S7) ; 64 % (session 2023, S8). Définition : Part des femmes parmi les admis\n- Part d'admis de la même académie : 89 % (session 2025, S6). Définition : Part des admis néo-bacheliers issus de la même académie (Paris, Créteil et Versailles réunies). Ne dit pas : Que la formation refuse les autres académies\n- Part mention assez bien : 15 % (session 2025, S6). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention bien : 55 % (session 2025, S6) ; 56 % (session 2024, S7) ; 62 % (session 2023, S8). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part sans mention : 0 % (session 2025, S6). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention très bien : 28 % (session 2025, S6) ; 26 % (session 2024, S7) ; 24 % (session 2023, S8). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention très bien avec félicitations : 2 % (session 2025, S6). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part de néo-bacheliers : 94 % (session 2025, S6). Définition : Libellé officiel : % d'admis néo bacheliers\n- Places : 210 places (session 2025, S6) ; 180 places (session 2024, S7) ; 160 places (session 2023, S8). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas\n- Répartition des admis, autres diplômes : non disponible (session 2025, page publique non relevée). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac général : non disponible (session 2025, page publique non relevée). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac professionnel : non disponible (session 2025, page publique non relevée). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac technologique : non disponible (session 2025, page publique non relevée). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Taux d'accès : 21 % (session 2025, S6) ; 21 % (session 2024, S7) ; 26 % (session 2023, S8). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux\n- Candidats en phase principale : 2938 candidats (session 2024, S7) ; 2633 candidats (session 2023, S8). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire\n- Insertion (InserSup, promotion 2024, GESTION, Université de Lille, S5) : taux d'emploi salarié en France à 6 mois 36,54 % ; taux d'emploi salarié en France à 12 mois 36,54 % ; taux d'emploi salarié en France à 18 mois 36,54 % ; 52 diplômés sortis des études, sur lesquels porte le taux d'emploi ; 479 autres diplômés ont poursuivi leurs études et ne comptent pas dans ce taux\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...) ; S5 MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), diplômés, promos 2023 et 2024 ; S6 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S7 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S8 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023\n\n---\n\n[fiche psup:7043] Licence - Portail Economie et gestion - Economie et management | mention Economie et gestion | Université de Lille | Lille (Nord) | Public | formation non sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=7043&typeBac=0&originePc=0\n- Définition, formation non sélective avec un taux d'accès inférieur à 100 % : quand les candidatures dépassent les places, l'établissement prononce les inscriptions, dans la limite des places, au regard de la cohérence entre le projet de formation, les acquis de la formation antérieure et les compétences du candidat, d'une part, et les caractéristiques de la formation, d'autre part. Code de l'éducation, article L612-3, IV (version en vigueur, modifiée par la loi n° 2025-1249 du 22/12/2025) : « IV.-Pour l'accès aux formations autres que celles prévues au VI, lorsque le nombre de candidatures excède les capacités d'accueil d'une formation, les inscriptions sont prononcées par le président ou le directeur de l'établissement dans la limite des capacités d'accueil, au regard de la cohérence entre, d'une part, le projet de formation du candidat, les acquis de sa formation antérieure et ses compétences et, d'autre part, les caractéristiques de la formation. » Source : Légifrance (copie codes.droit.org, à jour au 01/10/2026), fichier code-education-codes-droit-org-lastup-2026-10-01.xml, sha256 822d91cd210e.\n- Existe en alternance : non (session 2025, S1)\n- Candidats classés par la formation : non disponible (session 2025, page publique non relevée)\n- Candidats ayant choisi d'intégrer la formation : non disponible (session 2025, page publique non relevée)\n- Candidats ayant postulé : non disponible (session 2025, page publique non relevée)\n- Candidats ayant pu recevoir une proposition d'admission : non disponible (session 2025, page publique non relevée)\n- CVEC : 105 euros (2026-2027, S3)\n- Droits d'inscription annuels : 178 euros (2026-2027, S4)\n- Fiche publique de la session en cours : non disponible (page publique non relevée)\n- Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France) : 42,33 % (2024, portée nationale, S5)\n- Diplômés qui poursuivent leurs études, chiffre national (toutes les formations de cette mention en France) : 7192 diplômés (2024, portée nationale, S5)\n- Diplômés sortis des études, chiffre national (toutes les formations de cette mention en France) : 1108 diplômés (2024, portée nationale, S5)\n- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 85 % (session 2025, S6)\n- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 1 % (session 2025, S6)\n- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 14 % (session 2025, S6)\n- Part des admis dès l'ouverture de la phase principale : 40 % (session 2025, S6)\n- Part de boursiers : 27 % (session 2025, S6) ; 34 % (session 2024, S7) ; 33 % (session 2023, S8)\n- Part de filles : 36 % (session 2025, S6) ; 38 % (session 2024, S7) ; 36 % (session 2023, S8)\n- Part d'admis de la même académie : 77 % (session 2025, S6)\n- Part mention assez bien : 34 % (session 2025, S6)\n- Part mention bien : 15 % (session 2025, S6) ; 14 % (session 2024, S7) ; 11 % (session 2023, S8)\n- Part sans mention : 48 % (session 2025, S6)\n- Part mention très bien : 2 % (session 2025, S6) ; 3 % (session 2024, S7) ; 3 % (session 2023, S8)\n- Part mention très bien avec félicitations : 0 % (session 2025, S6)\n- Part de néo-bacheliers : 69 % (session 2025, S6)\n- Places : 570 places (session 2025, S6) ; 570 places (session 2024, S7) ; 570 places (session 2023, S8)\n- Répartition des admis, autres diplômes : non disponible (session 2025, page publique non relevée)\n- Répartition des admis, bac général : non disponible (session 2025, page publique non relevée)\n- Répartition des admis, bac professionnel : non disponible (session 2025, page publique non relevée)\n- Répartition des admis, bac technologique : non disponible (session 2025, page publique non relevée)\n- Taux d'accès : 76 % (session 2025, S6) ; 84 % (session 2024, S7) ; 79 % (session 2023, S8)\n- Candidats en phase principale : 4040 candidats (session 2024, S7) ; 4981 candidats (session 2023, S8)\n- Insertion (InserSup, promotion 2024, ECONOMIE ET GESTION, Université de Lille, S5) : taux d'emploi salarié en France à 6 mois 20,69 % ; taux d'emploi salarié en France à 12 mois 34,48 % ; taux d'emploi salarié en France à 18 mois 37,93 % ; 58 diplômés sortis des études, sur lesquels porte le taux d'emploi ; 548 autres diplômés ont poursuivi leurs études et ne comptent pas dans ce taux\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...) ; S5 MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), diplômés, promos 2023 et 2024 ; S6 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S7 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S8 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023\n\n---\n\n[fiche psup:20946] Licence - Administration économique et sociale | mention Administration économique et sociale | Université de Lille | Lille (Nord) | Public | formation non sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=20946&typeBac=0&originePc=0\n- Existe en alternance : non (session 2025, S1)\n- Candidats classés par la formation : non disponible (session 2025, page publique non relevée)\n- Candidats ayant choisi d'intégrer la formation : non disponible (session 2025, page publique non relevée)\n- Candidats ayant postulé : non disponible (session 2025, page publique non relevée)\n- Candidats ayant pu recevoir une proposition d'admission : non disponible (session 2025, page publique non relevée)\n- CVEC : 105 euros (2026-2027, S3)\n- Droits d'inscription annuels : 178 euros (2026-2027, S4)\n- Fiche publique de la session en cours : non disponible (page publique non relevée)\n- Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France) : 50,68 % (2024, portée nationale, S5)\n- Diplômés qui poursuivent leurs études, chiffre national (toutes les formations de cette mention en France) : 3226 diplômés (2024, portée nationale, S5)\n- Diplômés sortis des études, chiffre national (toutes les formations de cette mention en France) : 730 diplômés (2024, portée nationale, S5)\n- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 78 % (session 2025, S6)\n- Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition : 3 % (session 2025, S6)\n- Part des terminales technologiques parmi les candidats pouvant recevoir une proposition : 19 % (session 2025, S6)\n- Part des admis dès l'ouverture de la phase principale : 51 % (session 2025, S6)\n- Part de boursiers : 29 % (session 2025, S6) ; 33 % (session 2024, S7) ; 36 % (session 2023, S8)\n- Part de filles : 50 % (session 2025, S6) ; 57 % (session 2024, S7) ; 48 % (session 2023, S8)\n- Part d'admis de la même académie : 73 % (session 2025, S6)\n- Part mention assez bien : 33 % (session 2025, S6)\n- Part mention bien : 12 % (session 2025, S6) ; 15 % (session 2024, S7) ; 7 % (session 2023, S8)\n- Part sans mention : 53 % (session 2025, S6)\n- Part mention très bien : 2 % (session 2025, S6) ; 2 % (session 2024, S7) ; 2 % (session 2023, S8)\n- Part mention très bien avec félicitations : 0 % (session 2025, S6)\n- Part de néo-bacheliers : 57 % (session 2025, S6)\n- Places : 390 places (session 2025, S6) ; 390 places (session 2024, S7) ; 450 places (session 2023, S8)\n- Répartition des admis, autres diplômes : non disponible (session 2025, page publique non relevée)\n- Répartition des admis, bac général : non disponible (session 2025, page publique non relevée)\n- Répartition des admis, bac professionnel : non disponible (session 2025, page publique non relevée)\n- Répartition des admis, bac technologique : non disponible (session 2025, page publique non relevée)\n- Taux d'accès : 95 % (session 2025, S6) ; 92 % (session 2024, S7) ; 97 % (session 2023, S8)\n- Candidats en phase principale : 3228 candidats (session 2024, S7) ; 2524 candidats (session 2023, S8)\n- Insertion (InserSup, promotion 2023,2024, ADMINISTRATION ECONOMIQUE ET SOCIALE, Université de Lille, S5) : taux d'emploi salarié en France à 6 mois 58,82 % ; taux d'emploi salarié en France à 12 mois 58,82 % ; taux d'emploi salarié en France à 18 mois 47,06 % ; 34 diplômés sortis des études, sur lesquels porte le taux d'emploi ; 182 autres diplômés ont poursuivi leurs études et ne comptent pas dans ce taux\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...) ; S5 MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), diplômés, promos 2023 et 2024 ; S6 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S7 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S8 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023",
+       "ids_rendus": [
+        "psup:20957",
+        "psup:7043",
+        "psup:20946"
+       ]
+      },
+      {
+       "nom": "chercher_formations",
+       "arguments": {
+        "apprentissage": true,
+        "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+        "types": [
+         "licence"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"las\", \"licence\"], \"apprentissage\": true, \"pres_de\": {\"code_insee\": \"59350\", \"commune\": \"Lille\", \"rayon_km\": 50.0, \"mesure\": \"à vol d'oiseau, jusqu'au centre de la commune\"}}\n0 formation(s) trouvée(s)\n0 dans la base ne veut pas dire 0 en réalité : la base couvre en détail l'informatique et le numérique, les maths, la physique-chimie, les sciences de l'ingénieur, les sciences de la vie, la santé, le sport, l'économie et la gestion, le droit, les lettres, les langues et la communication, les sciences humaines, les arts, le design et l'image, le tourisme, l'hôtellerie et la restauration, le transport et la logistique, la coiffure et l'esthétique, la sécurité, ainsi que l'enseignement et l'éducation, et l'apprentissage seulement en partie. Les écoles d'architecture et certaines formations post-bac d'établissement (mises à niveau, diplômes d'université) n'y sont pas encore. Élargis ou reformule la recherche ; sinon dis « je n'en trouve pas dans ma base », jamais « il n'en existe pas ».",
+       "ids_rendus": []
+      },
+      {
+       "nom": "chercher_formations",
+       "arguments": "{\"apprentissage\": true, \"domaines\": [\"eco_gestion\"], \"types\": [\"licence\"]}",
+       "execute": false,
+       "erreur": "plafond",
+       "texte": null,
+       "ids_rendus": null
+      }
+     ],
+     "verifications": [
+      {
+       "adosses": [
+        "{'valeur': 210.0, 'unite': 'places', 'ligne': \"- Université de Lille : licence Gestion [[psup:20957]] (210 places, taux d'accès 21 %), portail Économie et gestion [[psup:7043]] (570 places, 76 %), licence AES [[psup:20946]] (390 places, 95 %). Le taux d'accès est la part des candidats qui ont reçu une proposition, session 2025.\", 'porteurs': [{'id': 'psup:20957', 'cle': 'places@2025', 'source_id': 'parcoursup_2025', 'valeur': 210.0}], 'ambigu': False}",
+        "{'valeur': 21.0, 'unite': 'pct', 'ligne': \"- Université de Lille : licence Gestion [[psup:20957]] (210 places, taux d'accès 21 %), portail Économie et gestion [[psup:7043]] (570 places, 76 %), licence AES [[psup:20946]] (390 places, 95 %). Le taux d'accès est la part des candidats qui ont reçu une proposition, session 2025.\", 'porteurs': [{'id': 'psup:20957', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 21.0}], 'ambigu': False}",
+        "{'valeur': 570.0, 'unite': 'places', 'ligne': \"- Université de Lille : licence Gestion [[psup:20957]] (210 places, taux d'accès 21 %), portail Économie et gestion [[psup:7043]] (570 places, 76 %), licence AES [[psup:20946]] (390 places, 95 %). Le taux d'accès est la part des candidats qui ont reçu une proposition, session 2025.\", 'porteurs': [{'id': 'psup:7043', 'cle': 'places@2025', 'source_id': 'parcoursup_2025', 'valeur': 570.0}], 'ambigu': False}",
+        "{'valeur': 76.0, 'unite': 'pct', 'ligne': \"- Université de Lille : licence Gestion [[psup:20957]] (210 places, taux d'accès 21 %), portail Économie et gestion [[psup:7043]] (570 places, 76 %), licence AES [[psup:20946]] (390 places, 95 %). Le taux d'accès est la part des candidats qui ont reçu une proposition, session 2025.\", 'porteurs': [{'id': 'psup:7043', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 76.0}], 'ambigu': False}",
+        "{'valeur': 390.0, 'unite': 'places', 'ligne': \"- Université de Lille : licence Gestion [[psup:20957]] (210 places, taux d'accès 21 %), portail Économie et gestion [[psup:7043]] (570 places, 76 %), licence AES [[psup:20946]] (390 places, 95 %). Le taux d'accès est la part des candidats qui ont reçu une proposition, session 2025.\", 'porteurs': [{'id': 'psup:20946', 'cle': 'places@2025', 'source_id': 'parcoursup_2025', 'valeur': 390.0}], 'ambigu': False}",
+        "{'valeur': 95.0, 'unite': 'pct', 'ligne': \"- Université de Lille : licence Gestion [[psup:20957]] (210 places, taux d'accès 21 %), portail Économie et gestion [[psup:7043]] (570 places, 76 %), licence AES [[psup:20946]] (390 places, 95 %). Le taux d'accès est la part des candidats qui ont reçu une proposition, session 2025.\", 'porteurs': [{'id': 'psup:20946', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 95.0}], 'ambigu': False}",
+        "{'valeur': 4620.0, 'unite': 'eur', 'ligne': '- Institut Catholique de Lille (privé, 4 620 €/an) : licence Gestion [[psup:12457]] (150 places, 82 %).', 'porteurs': [{'id': 'ens:db7fb0b2', 'cle': 'cout.scolarite_annuel_eur:min', 'source_id': 'onisep_ideo_actions_es', 'valeur': 4620.0}, {'id': 'psup:12503', 'cle': 'cout.scolarite_annuel_eur', 'source_id': 'onisep_ideo_actions_es', 'valeur': 4620.0}, {'id': 'ens:db7fb0b2', 'cle': 'cout.scolarite_annuel_eur:max', 'source_id': 'onisep_ideo_actions_es', 'valeur': 4620.0}, {'id': 'psup:24397', 'cle': 'cout.scolarite_annuel_eur', 'source_id': 'onisep_ideo_actions_es', 'valeur': 4620.0}], 'ambigu': True}",
+        "{'valeur': 150.0, 'unite': 'places', 'ligne': '- Institut Catholique de Lille (privé, 4 620 €/an) : licence Gestion [[psup:12457]] (150 places, 82 %).', 'porteurs': [{'id': 'psup:12455', 'cle': 'places@2025', 'source_id': 'parcoursup_2025', 'valeur': 150.0}, {'id': 'psup:32283', 'cle': 'places@2025', 'source_id': 'parcoursup_2025', 'valeur': 150.0}, {'id': 'psup:12457', 'cle': 'places@2025', 'source_id': 'parcoursup_2025', 'valeur': 150.0}], 'ambigu': True}",
+        "{'valeur': 82.0, 'unite': 'pct', 'ligne': '- Institut Catholique de Lille (privé, 4 620 €/an) : licence Gestion [[psup:12457]] (150 places, 82 %).', 'porteurs': [{'id': 'psup:12457', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 82.0}], 'ambigu': False}",
+        "{'valeur': 20.0, 'unite': 'places', 'ligne': \"- BUT Gestion des entreprises et des administrations (GEA) en apprentissage : IUT de Lille à Villeneuve-d'Ascq [[psup_app:38727]] (20 places), IUT de Lens [[psup_app:7524]] (13 places), IUT de Valenciennes [[psup_app:6964]] (26 places). Le rythme de l'alternance dépend de l'IUT : regarde sa fiche Parcoursup ou son site [[clairiere-reperes-02]].\", 'porteurs': [{'id': 'psup_app:34100', 'cle': 'places@2025', 'source_id': 'parcoursup_apprentissage_2025', 'valeur': 20.0}, {'id': 'psup_app:49399', 'cle': 'places@2025', 'source_id': 'parcoursup_apprentissage_2025', 'valeur': 20.0}, {'id': 'psup_app:34101', 'cle': 'places@2025', 'source_id': 'parcoursup_apprentissage_2025', 'valeur': 20.0}, {'id': 'psup_app:34103', 'cle': 'places@2025', 'source_id': 'parcoursup_apprentissage_2025', 'valeur': 20.0}, {'id': 'psup_app:34104', 'cle': 'places@2025', 'source_id': 'parcoursup_apprentissage_2025', 'valeur': 20.0}, {'id': 'psup_app:34107', 'cle': 'places@2025', 'source_id': 'parcoursup_apprentissage_2025', 'valeur': 20.0}, {'id': 'psup_app:32485', 'cle': 'places@2025', 'source_id': 'parcoursup_apprentissage_2025', 'valeur': 20.0}, {'id': 'psup_app:32486', 'cle': 'places@2025', 'source_id': 'parcoursup_apprentissage_2025', 'valeur': 20.0}, {'id': 'psup_app:49200', 'cle': 'places@2025', 'source_id': 'parcoursup_apprentissage_2025', 'valeur': 20.0}, {'id': 'psup_app:42425', 'cle': 'places@2025', 'source_id': 'parcoursup_apprentissage_2025', 'valeur': 20.0}, {'id': 'psup_app:42559', 'cle': 'places@2025', 'source_id': 'parcoursup_apprentissage_2025', 'valeur': 20.0}, {'id': 'psup_app:43781', 'cle': 'places@2025', 'source_id': 'parcoursup_apprentissage_2025', 'valeur': 20.0}, {'id': 'psup_app:44039', 'cle': 'places@2025', 'source_id': 'parcoursup_apprentissage_2025', 'valeur': 20.0}, {'id': 'psup_app:38727', 'cle': 'places@2025', 'source_id': 'parcoursup_apprentissage_2025', 'valeur': 20.0}], 'ambigu': True}",
+        "{'valeur': 13.0, 'unite': 'places', 'ligne': \"- BUT Gestion des entreprises et des administrations (GEA) en apprentissage : IUT de Lille à Villeneuve-d'Ascq [[psup_app:38727]] (20 places), IUT de Lens [[psup_app:7524]] (13 places), IUT de Valenciennes [[psup_app:6964]] (26 places). Le rythme de l'alternance dépend de l'IUT : regarde sa fiche Parcoursup ou son site [[clairiere-reperes-02]].\", 'porteurs': [{'id': 'psup_app:7524', 'cle': 'places@2025', 'source_id': 'parcoursup_apprentissage_2025', 'valeur': 13.0}, {'id': 'psup_app:7525', 'cle': 'places@2025', 'source_id': 'parcoursup_apprentissage_2025', 'valeur': 13.0}], 'ambigu': True}",
+        "{'valeur': 26.0, 'unite': 'places', 'ligne': \"- BUT Gestion des entreprises et des administrations (GEA) en apprentissage : IUT de Lille à Villeneuve-d'Ascq [[psup_app:38727]] (20 places), IUT de Lens [[psup_app:7524]] (13 places), IUT de Valenciennes [[psup_app:6964]] (26 places). Le rythme de l'alternance dépend de l'IUT : regarde sa fiche Parcoursup ou son site [[clairiere-reperes-02]].\", 'porteurs': [{'id': 'psup_app:6964', 'cle': 'places@2025', 'source_id': 'parcoursup_apprentissage_2025', 'valeur': 26.0}, {'id': 'psup_app:6965', 'cle': 'places@2025', 'source_id': 'parcoursup_apprentissage_2025', 'valeur': 26.0}], 'ambigu': True}"
+       ],
+       "nombres_cites": [
+        "- L'alternance existe surtout en licence professionnelle, un an après une L2 ou un bac+2 : ces parcours peuvent être organisés en alternance [[legi-arrete-lp-2019-03]], et la licence pro est un débouché naturel choisi en 2e année de licence [[esr-licence-46163-03]]."
+       ]
+      }
+     ],
+     "brouillons": [
+      "Non, pas dans mes sources : aucune licence de gestion en alternance à moins de 50 km de Lille. Mais la gestion en alternance existe bien autour de Lille — en BUT et en BTS, qui sont les voies pensées pour ça.\n\n**Les licences de gestion près de Lille (en formation classique)**\n- Université de Lille : licence Gestion [[psup:20957]] (210 places, taux d'accès 21 %), portail Économie et gestion [[psup:7043]] (570 places, 76 %), licence AES [[psup:20946]] (390 places, 95 %). Le taux d'accès est la part des candidats qui ont reçu une proposition, session 2025.\n- Institut Catholique de Lille (privé, 4 620 €/an) : licence Gestion [[psup:12457]] (150 places, 82 %).\n\n**La gestion en alternance près de Lille**\n- BUT Gestion des entreprises et des administrations (GEA) en apprentissage : IUT de Lille à Villeneuve-d'Ascq [[psup_app:38727]] (20 places), IUT de Lens [[psup_app:7524]] (13 places), IUT de Valenciennes [[psup_app:6964]] (26 places). Le rythme de l'alternance dépend de l'IUT : regarde sa fiche Parcoursup ou son site [[clairiere-reperes-02]].\n- BTS en apprentissage : j'en compte environ 200 dans le secteur économie-gestion autour de Lille, dont Comptabilité et gestion, Gestion de la PME ou Commerce international, dans plusieurs établissements de la ville.\n\n**Si tu tiens à la licence**\n- L'alternance existe surtout en licence professionnelle, un an après une L2 ou un bac+2 : ces parcours peuvent être organisés en alternance [[legi-arrete-lp-2019-03]], et la licence pro est un débouché naturel choisi en 2e année de licence [[esr-licence-46163-03]].\n- Les masters aussi peuvent se faire en alternance, via MonMaster [[mm-info-alternance-02]].\n\nTu veux que je compare le BUT GEA en apprentissage de l'IUT de Lille avec la licence Gestion de l'université ?"
+     ],
+     "phrases_retirees": [],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": false,
+     "c4_seul": false,
+     "metiers_nommes": [],
+     "suites_nommees": [],
+     "plafond_atteint": true,
+     "echeance": {
+      "motif": "ReadTimeout: The read operation timed out",
+      "a_s": 124.48
+     },
+     "latence_s_pipeline": {
+      "filtre": 1.16,
+      "cerveau_et_verification": 123.32,
+      "total": 124.74
+     },
+     "appels_modele": [
+      {
+       "secondes": 3.46,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 3981
+      },
+      {
+       "secondes": 2.81,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 3171
+      },
+      {
+       "secondes": 1.69,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 1515
+      },
+      {
+       "secondes": 6.04,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 1773,
+       "raisonnement": 5812
+      },
+      {
+       "secondes": 11.73,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 15175
+      }
+     ],
+     "etapes": [
+      "je cherche les formations licences en économie et gestion",
+      "je cherche encore les formations licences en économie et gestion",
+      "je note ce que tu m'as dit",
+      "je cherche les formations BUT, BTS en économie et gestion",
+      "je cherche dans les procédures officielles : le handicap, l'apprentissage et la mobilité",
+      "je cherche les formations BUT en économie et gestion",
+      "je cherche les formations licences"
+     ],
+     "date_du_jour": "2026-10-13",
+     "reponse_brute": "Non, pas dans mes sources : aucune licence de gestion en alternance à moins de 50 km de Lille. Mais la gestion en alternance existe bien autour de Lille — en BUT et en BTS, qui sont les voies pensées pour ça.\n\n**Les licences de gestion près de Lille (en formation classique)**\n- Université de Lille : licence Gestion [[psup:20957]] (210 places, taux d'accès 21 %), portail Économie et gestion [[psup:7043]] (570 places, 76 %), licence AES [[psup:20946]] (390 places, 95 %). Le taux d'accès est la part des candidats qui ont reçu une proposition, session 2025.\n- Institut Catholique de Lille (privé, 4 620 €/an) : licence Gestion [[psup:12457]] (150 places, 82 %).\n\n**La gestion en alternance près de Lille**\n- BUT Gestion des entreprises et des administrations (GEA) en apprentissage : IUT de Lille à Villeneuve-d'Ascq [[psup_app:38727]] (20 places), IUT de Lens [[psup_app:7524]] (13 places), IUT de Valenciennes [[psup_app:6964]] (26 places). Le rythme de l'alternance dépend de l'IUT : regarde sa fiche Parcoursup ou son site [[clairiere-reperes-02]].\n- BTS en apprentissage : j'en compte environ 200 dans le secteur économie-gestion autour de Lille, dont Comptabilité et gestion, Gestion de la PME ou Commerce international, dans plusieurs établissements de la ville.\n\n**Si tu tiens à la licence**\n- L'alternance existe surtout en licence professionnelle, un an après une L2 ou un bac+2 : ces parcours peuvent être organisés en alternance [[legi-arrete-lp-2019-03]], et la licence pro est un débouché naturel choisi en 2e année de licence [[esr-licence-46163-03]].\n- Les masters aussi peuvent se faire en alternance, via MonMaster [[mm-info-alternance-02]].\n\nTu veux que je compare le BUT GEA en apprentissage de l'IUT de Lille avec la licence Gestion de l'université ?",
+     "reponse_rendue": "Non, pas dans mes sources : aucune licence de gestion en alternance à moins de 50 km de Lille. Mais la gestion en alternance existe bien autour de Lille — en BUT et en BTS, qui sont les voies pensées pour ça.\n\n**Les licences de gestion près de Lille (en formation classique)**\n- Université de Lille : licence Gestion (210 places, taux d'accès 21 %), portail Économie et gestion (570 places, 76 %), licence AES (390 places, 95 %). Le taux d'accès est la part des candidats qui ont reçu une proposition, session 2025.\n- Institut Catholique de Lille (privé, 4 620 €/an) : licence Gestion (150 places, 82 %).\n\n**La gestion en alternance près de Lille**\n- BUT Gestion des entreprises et des administrations (GEA) en apprentissage : IUT de Lille à Villeneuve-d'Ascq (20 places), IUT de Lens (13 places), IUT de Valenciennes (26 places). Le rythme de l'alternance dépend de l'IUT : regarde sa fiche Parcoursup ou son site (Clairière).\n- BTS en apprentissage : j'en compte environ 200 dans le secteur économie-gestion autour de Lille, dont Comptabilité et gestion, Gestion de la PME ou Commerce international, dans plusieurs établissements de la ville.\n\n**Si tu tiens à la licence**\n- L'alternance existe surtout en licence professionnelle, un an après une L2 ou un bac+2 : ces parcours peuvent être organisés en alternance (Légifrance), et la licence pro est un débouché naturel choisi en 2e année de licence (Ministère de l'Enseignement supérieur).\n- Les masters aussi peuvent se faire en alternance, via MonMaster (MonMaster).\n\nTu veux que je compare le BUT GEA en apprentissage de l'IUT de Lille avec la licence Gestion de l'université ?\n\nSources :\n- Clairière : « Repères et renvois » (relu le 2026-10-13)\n- Légifrance : « Arrêté du 6 décembre 2019 portant réforme de la licence professionnelle - Légifrance », https://www.legifrance.gouv.fr/loda/id/LEGITEXT000039491826/ (relevé le 2026-09-27)\n- Ministère de l'Enseignement supérieur : « La licence | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/la-licence-46163 (relevé le 2026-09-27)\n- MonMaster : « L'admission en alternance — La plateforme nationale des masters », https://information.monmaster.gouv.fr/admission-en-alternance/ (relevé le 2026-09-27)",
+     "sources_front": [
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:20957",
+       "nom": "psup:20957",
+       "sources_ids": [
+        "parcoursup_2025",
+        "parcoursup_2024"
+       ]
+      },
+      {
+       "source": "insersup",
+       "id": "psup:7043",
+       "nom": "psup:7043",
+       "sources_ids": [
+        "insersup",
+        "parcoursup_2025",
+        "parcoursup_2023",
+        "parcoursup_2024"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:20946",
+       "nom": "psup:20946",
+       "sources_ids": [
+        "parcoursup_2025",
+        "parcoursup_2024"
+       ]
+      },
+      {
+       "source": "onisep_ideo_actions_es",
+       "id": "ens:db7fb0b2",
+       "nom": "ens:db7fb0b2",
+       "sources_ids": [
+        "onisep_ideo_actions_es"
+       ]
+      },
+      {
+       "source": "onisep_ideo_actions_es",
+       "id": "psup:12503",
+       "nom": "psup:12503",
+       "sources_ids": [
+        "onisep_ideo_actions_es"
+       ]
+      },
+      {
+       "source": "onisep_ideo_actions_es",
+       "id": "psup:24397",
+       "nom": "psup:24397",
+       "sources_ids": [
+        "onisep_ideo_actions_es"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:12455",
+       "nom": "psup:12455",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:32283",
+       "nom": "psup:32283",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:12457",
+       "nom": "psup:12457",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:34100",
+       "nom": "psup_app:34100",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:49399",
+       "nom": "psup_app:49399",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:34101",
+       "nom": "psup_app:34101",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:34103",
+       "nom": "psup_app:34103",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:34104",
+       "nom": "psup_app:34104",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:34107",
+       "nom": "psup_app:34107",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:32485",
+       "nom": "psup_app:32485",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:32486",
+       "nom": "psup_app:32486",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:49200",
+       "nom": "psup_app:49200",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:42425",
+       "nom": "psup_app:42425",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:42559",
+       "nom": "psup_app:42559",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:43781",
+       "nom": "psup_app:43781",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:44039",
+       "nom": "psup_app:44039",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:38727",
+       "nom": "psup_app:38727",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:7524",
+       "nom": "psup_app:7524",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:7525",
+       "nom": "psup_app:7525",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:6964",
+       "nom": "psup_app:6964",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:6965",
+       "nom": "psup_app:6965",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      },
+      {
+       "source": "procedure",
+       "id": "clairiere-reperes",
+       "nom": "Clairière",
+       "titre": "Repères et renvois"
+      },
+      {
+       "source": "procedure",
+       "id": "legi-arrete-lp-2019",
+       "nom": "Légifrance",
+       "titre": "Arrêté du 6 décembre 2019 portant réforme de la licence professionnelle - Légifrance",
+       "provenance": "https://www.legifrance.gouv.fr/loda/id/LEGITEXT000039491826/"
+      },
+      {
+       "source": "procedure",
+       "id": "esr-licence-46163",
+       "nom": "Ministère de l'Enseignement supérieur",
+       "titre": "La licence | enseignementsup-recherche.gouv.fr",
+       "provenance": "https://www.enseignementsup-recherche.gouv.fr/fr/la-licence-46163"
+      },
+      {
+       "source": "procedure",
+       "id": "mm-info-alternance",
+       "nom": "MonMaster",
+       "titre": "L'admission en alternance — La plateforme nationale des masters",
+       "provenance": "https://information.monmaster.gouv.fr/admission-en-alternance/"
+      }
+     ],
+     "sources_metiers": [],
+     "f06_declenche": [],
+     "citations": [
+      "clairiere-reperes-02",
+      "legi-arrete-lp-2019-03",
+      "esr-licence-46163-03",
+      "mm-info-alternance-02"
+     ],
+     "verification_finale": {
+      "absences": [
+       "Non, pas dans mes sources : aucune licence de gestion en alternance à moins de 50 km de Lille."
+      ],
+      "nombres_cites": [
+       {
+        "unite": "duree",
+        "valeur": "1 an",
+        "phrase": "- L'alternance existe surtout en licence professionnelle, un an après une L2 ou un bac+2 : ces parcours peuvent être organisés en alternance [[legi-arrete-lp-2019-03]], et la licence pro est un débouché naturel choisi en 2e année de licence [[esr-licence-46163-03]].",
+        "sections": [
+         "legi-arrete-lp-2019-03",
+         "esr-licence-46163-03"
+        ]
+       }
+      ]
+     },
+     "source_onisep_ajoutee": null
+    }
+   ]
+  }
+ ],
+ "plafond_facture_usd": 0.45,
+ "plafond_passe_usd": null,
+ "deja_facture_usd": 0.0,
+ "cout_total_usd": 0.131545,
+ "cout_total_facture_usd": 0.065097,
+ "arret": null,
+ "fin": "2026-10-30T17:14:40Z"
+}

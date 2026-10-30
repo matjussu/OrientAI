@@ -1,0 +1,481 @@
+{
+ "version": "v2t",
+ "plan": "recette_eco",
+ "passe": 1,
+ "empreinte": {
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v10",
+  "prompt_fichier_sha": "8c50fd5d2442",
+  "src_v2_sha": "f9853139b994",
+  "base_sha_fichier": "2e86c1b31161",
+  "corpus_sha": "feb4fb4806ed",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "47892be34907"
+ },
+ "debut": "2026-10-30T17:10:19Z",
+ "conversations": [
+  {
+   "id": "E9",
+   "conversation_id": "metiers-v06-v2t-p1-e9-5f9373958d7f",
+   "tours": [
+    {
+     "message": 1,
+     "question": "La licence AES, c'est quoi et ça mène où ?",
+     "reponse": "La licence AES (administration économique et sociale) est une licence générale de 3 ans à l'université : comme son nom l'indique, elle croise économie, droit, gestion et sciences sociales pour administrer des organisations publiques ou privées. Elle mène surtout vers des masters en management, droit, finance ou communication, et de là vers les métiers de l'administration, des ressources humaines, de la banque ou du conseil.\n\n**Ce que c'est**\n- Une licence, donc 3 ans après le bac, puis master possible en 2 ans.\n- Pour le contenu exact des cours, je n'ai pas de description vérifiée : regarde la fiche de la formation sur Parcoursup ou le site de l'université.\n- J'en compte 67 dans mes sources (session 2025), avec des taux d'accès très variables selon l'établissement : de 11 % à 100 % — comme souvent en licence, du sélectif au très ouvert.\n\n**Ce qu'elle ouvre**\n- La licence AES fait partie des licences que le ministère juge compatibles avec 55 mentions de master (liste officielle 2026) — ce n'est pas un relevé de ce que font les diplômés. Parmi les plus courantes : droit des affaires, marketing-vente, droit public, information-communication, monnaie-banque-finance-assurance, management, comptabilité-contrôle-audit, gestion des ressources humaines, science politique.\n- Dès le bac+3, elle est la formation minimale requise selon l'Onisep pour administrateur territorial et attaché d'administration de l'État ; elle dépasse aussi le niveau minimal de métiers comme assistant en ressources humaines, chargé de clientèle banque ou assistant de gestion en PME.\n- Via un master compatible, l'Onisep recense 131 métiers dans 12 familles : contrôleur de gestion, chargé d'études ressources humaines, consultant, agent de développement local, gestionnaire de patrimoine, analyste de crédit, attaché de presse, chef de produit touristique…\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\nDis-moi dans quelle ville ou région tu voudrais étudier, et je te liste les licences AES autour de chez toi.\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+     "erreur": null,
+     "cout_usd": 0.098564,
+     "cout_facture_usd": 0.046713,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2006,
+       "sortie": 26,
+       "non_mesures": 0
+      },
+      "zai-glm-5-3": {
+       "appels": 4,
+       "entree": 45755,
+       "sortie": 7770,
+       "non_mesures": 0
+      },
+      "mistral-embed-2312": {
+       "appels": 1,
+       "entree": 29,
+       "sortie": 0,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 0,
+      "zai-glm-5-3": 41152,
+      "mistral-embed-2312": 0
+     },
+     "latence_s": 26.77,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2006,
+       "sortie": 26,
+       "cache": 0,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 8657,
+       "sortie": 562,
+       "cache": 8576,
+       "drain_s": null
+      },
+      {
+       "modele": "mistral-embed-2312",
+       "type": "embed",
+       "entree": 29,
+       "sortie": 0,
+       "cache": null,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 11932,
+       "sortie": 2515,
+       "cache": 8576,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 12241,
+       "sortie": 3805,
+       "cache": 11840,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 12925,
+       "sortie": 888,
+       "cache": 12160,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "chercher_connaissance",
+       "arguments": {
+        "question": "licence AES administration économique et sociale : contenu, débouchés, à quoi sert-elle",
+        "theme": "T5"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Aucune section du corpus de procédures ne répond à « licence AES administration économique et sociale : contenu, débouchés, à quoi sert-elle » (tous thèmes confondus). Thèmes couverts : T0 Claire et Clairière : fonctionnement, données, sources; T1 calendrier et règles de Parcoursup; T2 MonMaster et droit à la poursuite d'études; T3 admission et examen des candidatures; T4 accès aux études de santé et formations paramédicales; T5 diplômes, cursus et concours; T6 réorientation, passerelles, dispenses; T7 bourses et aides; T8 césure; T9 handicap, apprentissage, mobilité internationale.\nN'affirme rien sur ce point : dis que tu n'as pas cette information vérifiée et renvoie vers la source officielle.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "suites",
+       "arguments": {
+        "mention": "Administration économique et sociale"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Suites officielles de licence Administration économique et sociale.\nLibellé à reprendre pour chaque suite : « La licence [mention de licence] fait partie des licences que le ministère juge compatibles avec le master [mention de master] (liste officielle 2026). Ce n'est pas un relevé de ce que font les diplômés. »\nLicence Administration économique et sociale : 55 mentions de master compatibles.\n- Droit des affaires : 155 masters de cette mention dans ma base\n- Marketing, vente : 131 masters de cette mention dans ma base\n- Droit public : 121 masters de cette mention dans ma base\n- Information, communication : 102 masters de cette mention dans ma base\n- Monnaie, banque, finance, assurance : 90 masters de cette mention dans ma base\n- Management : 82 masters de cette mention dans ma base\n- Comptabilité-contrôle-audit : 76 masters de cette mention dans ma base\n- Gestion des ressources humaines : 70 masters de cette mention dans ma base\n- Science politique : 67 masters de cette mention dans ma base\n- Management et commerce international : 64 masters de cette mention dans ma base\n- Finance : 62 masters de cette mention dans ma base\n- Sciences sociales : 60 masters de cette mention dans ma base\n- Sociologie : 60 masters de cette mention dans ma base\n- Contrôle de gestion et audit organisationnel : 55 masters de cette mention dans ma base\n- Management sectoriel : 53 masters de cette mention dans ma base\n- Tourisme : 46 masters de cette mention dans ma base\n- Gestion de production, logistique, achats : 45 masters de cette mention dans ma base\n- Urbanisme et aménagement : 42 masters de cette mention dans ma base\n- Management et administration des entreprises : 41 masters de cette mention dans ma base\n- Droit social : 40 masters de cette mention dans ma base\n- Management de l'innovation : 40 masters de cette mention dans ma base\n- Entrepreneuriat et management de projets : 34 masters de cette mention dans ma base\n- Administration publique : 30 masters de cette mention dans ma base\n- Direction de projets ou établissements culturels : 29 masters de cette mention dans ma base\n- Innovation, entreprise et société : 28 masters de cette mention dans ma base\n- Droit de l'entreprise : 27 masters de cette mention dans ma base\n- Économie appliquée : 26 masters de cette mention dans ma base\n- Gestion des territoires et développement local : 24 masters de cette mention dans ma base\n- Management des systèmes d'information : 24 masters de cette mention dans ma base\n- Management public : 24 masters de cette mention dans ma base\n- Politiques publiques : 21 masters de cette mention dans ma base\n- Administration économique et sociale : 20 masters de cette mention dans ma base\n- Analyse et politique économique : 20 masters de cette mention dans ma base\n- Management stratégique : 19 masters de cette mention dans ma base\n- Communication des organisations : 17 masters de cette mention dans ma base\n- Gestion de patrimoine : 15 masters de cette mention dans ma base\n- Économie de l'entreprise et des marchés : 15 masters de cette mention dans ma base\n- Économie des organisations : 14 masters de cette mention dans ma base\n- Droit des collectivités territoriales : 12 masters de cette mention dans ma base\n- Sciences économiques et sociales : 11 masters de cette mention dans ma base\n- Administration et échanges internationaux : 10 masters de cette mention dans ma base\n- Management des PME-PMI : 10 masters de cette mention dans ma base\n- Économie sociale et solidaire : 8 masters de cette mention dans ma base\n- Commerce et distribution : 7 masters de cette mention dans ma base\n- Science de la durabilité : 7 masters de cette mention dans ma base\n- Intelligence économique : 6 masters de cette mention dans ma base\n- Économie du travail et des ressources humaines : 5 masters de cette mention dans ma base\n- Management des organisations de santé : 4 masters de cette mention dans ma base\n- Économie et pilotage des entreprises : 4 masters de cette mention dans ma base\n- STAPS : Sport, Politiques éducatives et société : 2 masters de cette mention dans ma base\n- Politiques comparées : 1 master de cette mention dans ma base\n- Enseignement et éducation (M2E), Conseiller principal d'éducation : aucun master de cette mention dans ma base\n- Enseignement et éducation (M2E), Professorat des écoles : aucun master de cette mention dans ma base\n- Enseignement et éducation (M2E), Professorat du second degré : aucun master de cette mention dans ma base\n- Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation : aucun master de cette mention dans ma base\nSource : MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master, https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+       "ids_rendus": []
+      },
+      {
+       "nom": "metiers",
+       "arguments": {
+        "mention": "licence Administration économique et sociale"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Métiers de licence Administration économique et sociale : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nLicence Administration économique et sociale :\nFormation minimale (Onisep) pour ces métiers :\n- [[m-c1316013]] administrateur/trice territorial/e (niveau d'accès au métier : bac + 3 ; sa fiche en cite 2)\n- [[m-93c42ee1]] assistant/e de gestion en PME (niveau d'accès au métier : bac + 2 ; sa fiche en cite 19)\n- [[m-c50aa7f9]] assistant/e en ressources humaines (niveau d'accès au métier : bac + 2 ; sa fiche en cite 37)\n- [[m-9d7253d6]] attaché/e d'administration de l'État (niveau d'accès au métier : bac + 3 ; sa fiche en cite 6)\n- [[m-85f2f2f7]] chargé/e de clientèle banque (niveau d'accès au métier : bac + 2 ; sa fiche en cite 20)\nMasters compatibles avec cette licence (MESR, arrêté du 29/06/2026) : 55 dans les sources de Clairière, tous dans l'outil suites ; 40 d'entre eux sont la formation minimale (Onisep) des métiers ci-dessous.\nMétiers dont un master compatible avec cette licence (MESR, arrêté du 29/06/2026) est la formation minimale (Onisep) : 131 métiers par 40 masters des sources de Clairière, en 12 familles (grands domaines du ROME, France Travail) ; pour chaque famille, quelques métiers, chacun avec un master qui y mène :\n- Support à l'entreprise (36 métiers, code M) : [[m-fd584390]] auditeur/trice interne par le master « Comptabilité-contrôle-audit » [[c-ae4428b9]] ; [[m-1f68f627]] auditeur/trice externe par le master « Comptabilité-contrôle-audit » [[c-ae4428b9]] ; [[m-db21008e]] contrôleur/euse de gestion par le master « Comptabilité-contrôle-audit » [[c-ae4428b9]] ; et 33 autres\n- métiers sans code ROME (22 métiers, code autres) : [[m-13ed30e3]] administrateur/trice de mission humanitaire par le master « Comptabilité-contrôle-audit » [[c-ae4428b9]] ; [[m-da439743]] chargé/e d'études ressources humaines par le master « Administration économique et sociale » [[c-56be12e8]] ; [[m-d20ee553]] gestionnaire reporting (rapports financiers) par le master « Comptabilité-contrôle-audit » [[c-ae4428b9]] ; et 19 autres\n- Services à la personne et à la collectivité (20 métiers, code K) : [[m-f24a1c3f]] consultant/e par le master « Administration économique et sociale » [[c-56be12e8]] ; [[m-21ceef62]] attaché/e parlementaire par le master « Administration publique » [[c-286c71c8]] ; [[m-e3176615]] agent/e de développement local par le master « Administration économique et sociale » [[c-56be12e8]] ; et 17 autres\n- Communication, Média et Multimédia (16 métiers, code E) : [[m-ec70a4cd]] attaché/e de presse par le master « Communication des organisations » [[c-02042a24]] ; [[m-91747fe2]] chargé/e d'études média par le master « Management » [[c-6d6cdbf9]] ; [[m-7e3429a3]] chargé/e de communication interne par le master « Communication des organisations » [[c-02042a24]] ; et 13 autres\n- Banque, Assurance, Immobilier (15 métiers, code C) : [[m-5dfb674e]] gestionnaire de patrimoine par le master « Finance » [[c-a0986f25]] ; [[m-3dc1b223]] salesman (vendeur/euse salle de marché) par le master « Finance » [[c-a0986f25]] ; [[m-0d383a25]] analyste de crédit par le master « Finance » [[c-a0986f25]] ; et 12 autres\n- Commerce, Vente et Grande distribution (6 métiers, code D) : [[m-e471d871]] chef/fe de rayon par le master « Management » [[c-6d6cdbf9]] ; [[m-dad0d946]] e-merchandiser (marchandiseur/euse) en mode par le master « Commerce et distribution » [[c-7c4ec87f]] ; [[m-263ad00d]] chef/fe des ventes par le master « Management et commerce international » [[c-444b5e62]] ; et 3 autres\n- Hôtellerie-Restauration, Tourisme, Loisirs et Animation (6 métiers, code G) : [[m-f5396948]] agent/e de développement touristique par le master « Tourisme » [[c-2b2b367e]] ; [[m-716e76de]] chef/fe de produit touristique par le master « Marketing, vente » [[c-658bf1d5]] ; [[m-e80fca85]] directeur/trice d'hôtel par le master « Tourisme » [[c-2b2b367e]] ; et 3 autres\n- Industrie (3 métiers, code H) : [[m-2d740a82]] ingénieur/e production en aéronautique par le master « Gestion de production, logistique, achats » [[c-0324db83]] ; [[m-87e3e0d5]] ingénieur/e production en mécanique par le master « Gestion de production, logistique, achats » [[c-0324db83]] ; [[m-7b67b557]] responsable du soutien logistique intégré par le master « Gestion de production, logistique, achats » [[c-0324db83]]\n- Construction, Bâtiment et Travaux publics (2 métiers, code F) : [[m-c775f91c]] géomètre-topographe par le master « Urbanisme et aménagement » [[c-e3b794ed]] ; [[m-95bcf74b]] économiste de la construction par le master « Urbanisme et aménagement » [[c-e3b794ed]]\n- Spectacle (2 métiers, code L) : [[m-87b96dc8]] administrateur/trice de spectacle par le master « Direction de projets ou établissements culturels » [[c-422f35bf]] ; [[m-b3505fd2]] agent/e artistique par le master « Direction de projets ou établissements culturels » [[c-422f35bf]]\n- Transport et Logistique (2 métiers, code N) : [[m-bd8ea887]] ingénieur/e logistique par le master « Gestion de production, logistique, achats » [[c-0324db83]] ; [[m-ac9fd50c]] responsable approvisionnement par le master « Gestion de production, logistique, achats » [[c-0324db83]]\n- Agriculture et Pêche, Espaces naturels et Espaces verts, Soins aux animaux (1 métier, code A) : [[m-494515b8]] halieute par le master « Économie appliquée » [[c-b9c6a7a4]]\nPour la liste complète d'une famille : metiers avec la même mention et `famille` (code : M, autres, K, E, C, D, G, H, F, L, N, A).\nSalaire : je n'ai pas de chiffre officiel de salaire pour ces métiers.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "chercher_formations",
+       "arguments": {
+        "intitule_contient": "Administration économique et sociale",
+        "limite": 1,
+        "types": [
+         "licence"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"las\", \"licence\"], \"intitule_contient\": \"Administration économique et sociale\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}\n67 formation(s) trouvée(s), liste tronquée aux 1 premières\n- [psup:10005] Licence - Portail Administration économique et sociale | Ecole Universitaire de premier cycle - Campus de Guyancourt, Versailles Saint Quentin en Yvelines, Université Paris-Saclay | Guyancourt : Places : 177 places (session 2025, S1) ; Taux d'accès : 44 % (session 2025, S1)\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup, session 2025\nSur les 67 formations de cette recherche (toutes, pas seulement celles listées) : taux d'accès (session 2025) de 11 % [psup:24490] à 100 % [psup:8679] (67 renseignées). Une fourchette ou un « au mieux » se lit ici, pas sur les fiches listées.",
+       "ids_rendus": [
+        "psup:10005"
+       ]
+      }
+     ],
+     "verifications": [
+      {
+       "adosses": [
+        "{'valeur': 11.0, 'unite': 'pct', 'ligne': \"- J'en compte 67 dans mes sources (session 2025), avec des taux d'accès très variables selon l'établissement : de 11 % [[psup:24490]] à 100 % [[psup:8679]] — comme souvent en licence, du sélectif au très ouvert.\", 'porteurs': [{'id': 'ens:4b1eebf5', 'cle': 'taux_acces@2025:min', 'source_id': 'parcoursup_2025', 'valeur': 11.0}, {'id': 'psup:24490', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 11.0}], 'ambigu': True}",
+        "{'valeur': 100.0, 'unite': 'pct', 'ligne': \"- J'en compte 67 dans mes sources (session 2025), avec des taux d'accès très variables selon l'établissement : de 11 % [[psup:24490]] à 100 % [[psup:8679]] — comme souvent en licence, du sélectif au très ouvert.\", 'porteurs': [{'id': 'ens:4b1eebf5', 'cle': 'taux_acces@2025:max', 'source_id': 'parcoursup_2025', 'valeur': 100.0}, {'id': 'psup:8679', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 100.0}], 'ambigu': True}"
+       ],
+       "suites_non_adossees": [
+        "Elle mène surtout vers des masters en gestion, droit, finance ou communication, et de là vers les métiers de l'administration, des ressources humaines, de la banque ou du conseil."
+       ]
+      },
+      {
+       "adosses": [
+        "{'valeur': 11.0, 'unite': 'pct', 'ligne': \"- J'en compte 67 dans mes sources (session 2025), avec des taux d'accès très variables selon l'établissement : de 11 % [[psup:24490]] à 100 % [[psup:8679]] — comme souvent en licence, du sélectif au très ouvert.\", 'porteurs': [{'id': 'ens:4b1eebf5', 'cle': 'taux_acces@2025:min', 'source_id': 'parcoursup_2025', 'valeur': 11.0}, {'id': 'psup:24490', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 11.0}], 'ambigu': True}",
+        "{'valeur': 100.0, 'unite': 'pct', 'ligne': \"- J'en compte 67 dans mes sources (session 2025), avec des taux d'accès très variables selon l'établissement : de 11 % [[psup:24490]] à 100 % [[psup:8679]] — comme souvent en licence, du sélectif au très ouvert.\", 'porteurs': [{'id': 'ens:4b1eebf5', 'cle': 'taux_acces@2025:max', 'source_id': 'parcoursup_2025', 'valeur': 100.0}, {'id': 'psup:8679', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 100.0}], 'ambigu': True}"
+       ]
+      }
+     ],
+     "brouillons": [
+      "La licence AES (administration économique et sociale) est une licence générale de 3 ans à l'université : comme son nom l'indique, elle croise économie, droit, gestion et sciences sociales pour administrer des organisations publiques ou privées. Elle mène surtout vers des masters en gestion, droit, finance ou communication, et de là vers les métiers de l'administration, des ressources humaines, de la banque ou du conseil.\n\n**Ce que c'est**\n- Une licence, donc 3 ans après le bac, puis master possible en 2 ans.\n- Pour le contenu exact des cours, je n'ai pas de description vérifiée : regarde la fiche de la formation sur Parcoursup ou le site de l'université.\n- J'en compte 67 dans mes sources (session 2025), avec des taux d'accès très variables selon l'établissement : de 11 % [[psup:24490]] à 100 % [[psup:8679]] — comme souvent en licence, du sélectif au très ouvert.\n\n**Ce qu'elle ouvre**\n- La licence AES fait partie des licences que le ministère juge compatibles avec 55 mentions de master (liste officielle 2026) — ce n'est pas un relevé de ce que font les diplômés. Parmi les plus courantes : droit des affaires, marketing-vente, droit public, information-communication, monnaie-banque-finance-assurance, management, comptabilité-contrôle-audit, gestion des ressources humaines, science politique.\n- Dès le bac+3, elle est la formation minimale requise selon l'Onisep pour administrateur territorial [[m-c1316013]] et attaché d'administration de l'État [[m-9d7253d6]] ; elle dépasse aussi le niveau minimal de métiers comme assistant en ressources humaines [[m-c50aa7f9]], chargé de clientèle banque [[m-85f2f2f7]] ou assistant de gestion en PME [[m-93c42ee1]].\n- Via un master compatible, l'Onisep recense 131 métiers dans 12 familles : contrôleur de gestion [[m-db21008e]], chargé d'études ressources humaines [[m-da439743]], consultant [[m-f24a1c3f]], agent de développement local [[m-e3176615]], gestionnaire de patrimoine [[m-5dfb674e]], analyste de crédit [[m-0d383a25]], attaché de presse [[m-ec70a4cd]], chef de produit touristique [[m-716e76de]]…\n\nDis-moi dans quelle ville ou région tu voudrais étudier, et je te liste les licences AES autour de chez toi.",
+      "La licence AES (administration économique et sociale) est une licence générale de 3 ans à l'université : comme son nom l'indique, elle croise économie, droit, gestion et sciences sociales pour administrer des organisations publiques ou privées. Elle mène surtout vers des masters en management, droit, finance ou communication, et de là vers les métiers de l'administration, des ressources humaines, de la banque ou du conseil.\n\n**Ce que c'est**\n- Une licence, donc 3 ans après le bac, puis master possible en 2 ans.\n- Pour le contenu exact des cours, je n'ai pas de description vérifiée : regarde la fiche de la formation sur Parcoursup ou le site de l'université.\n- J'en compte 67 dans mes sources (session 2025), avec des taux d'accès très variables selon l'établissement : de 11 % [[psup:24490]] à 100 % [[psup:8679]] — comme souvent en licence, du sélectif au très ouvert.\n\n**Ce qu'elle ouvre**\n- La licence AES fait partie des licences que le ministère juge compatibles avec 55 mentions de master (liste officielle 2026) — ce n'est pas un relevé de ce que font les diplômés. Parmi les plus courantes : droit des affaires, marketing-vente, droit public, information-communication, monnaie-banque-finance-assurance, management, comptabilité-contrôle-audit, gestion des ressources humaines, science politique.\n- Dès le bac+3, elle est la formation minimale requise selon l'Onisep pour administrateur territorial [[m-c1316013]] et attaché d'administration de l'État [[m-9d7253d6]] ; elle dépasse aussi le niveau minimal de métiers comme assistant en ressources humaines [[m-c50aa7f9]], chargé de clientèle banque [[m-85f2f2f7]] ou assistant de gestion en PME [[m-93c42ee1]].\n- Via un master compatible, l'Onisep recense 131 métiers dans 12 familles : contrôleur de gestion [[m-db21008e]], chargé d'études ressources humaines [[m-da439743]], consultant [[m-f24a1c3f]], agent de développement local [[m-e3176615]], gestionnaire de patrimoine [[m-5dfb674e]], analyste de crédit [[m-0d383a25]], attaché de presse [[m-ec70a4cd]], chef de produit touristique [[m-716e76de]]…\n\nDis-moi dans quelle ville ou région tu voudrais étudier, et je te liste les licences AES autour de chez toi."
+     ],
+     "phrases_retirees": [],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": true,
+     "c4_seul": true,
+     "metiers_nommes": [
+      "administrateur/trice territorial/e",
+      "attaché/e d'administration de l'État",
+      "assistant/e en ressources humaines",
+      "chargé/e de clientèle banque",
+      "assistant/e de gestion en PME",
+      "contrôleur/euse de gestion",
+      "chargé/e d'études ressources humaines",
+      "consultant/e",
+      "agent/e de développement local",
+      "gestionnaire de patrimoine",
+      "analyste de crédit",
+      "attaché/e de presse",
+      "chef/fe de produit touristique"
+     ],
+     "suites_nommees": [
+      "Management"
+     ],
+     "plafond_atteint": false,
+     "latence_s_pipeline": {
+      "filtre": 0.6,
+      "cerveau_et_verification": 25.98,
+      "total": 26.77
+     },
+     "appels_modele": [
+      {
+       "secondes": 1.85,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 2381
+      },
+      {
+       "secondes": 8.04,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 10418
+      },
+      {
+       "secondes": 11.87,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 2177,
+       "raisonnement": 12722
+      },
+      {
+       "secondes": 2.9,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 2180,
+       "raisonnement": 1390
+      }
+     ],
+     "etapes": [
+      "je cherche dans les procédures officielles : les diplômes et concours",
+      "je cherche les suites officielles de la licence Administration économique et sociale",
+      "je cherche les métiers du licence Administration économique et sociale",
+      "je cherche les formations licences Administration économique et sociale"
+     ],
+     "date_du_jour": "2026-10-13",
+     "reponse_brute": "La licence AES (administration économique et sociale) est une licence générale de 3 ans à l'université : comme son nom l'indique, elle croise économie, droit, gestion et sciences sociales pour administrer des organisations publiques ou privées. Elle mène surtout vers des masters en management, droit, finance ou communication, et de là vers les métiers de l'administration, des ressources humaines, de la banque ou du conseil.\n\n**Ce que c'est**\n- Une licence, donc 3 ans après le bac, puis master possible en 2 ans.\n- Pour le contenu exact des cours, je n'ai pas de description vérifiée : regarde la fiche de la formation sur Parcoursup ou le site de l'université.\n- J'en compte 67 dans mes sources (session 2025), avec des taux d'accès très variables selon l'établissement : de 11 % [[psup:24490]] à 100 % [[psup:8679]] — comme souvent en licence, du sélectif au très ouvert.\n\n**Ce qu'elle ouvre**\n- La licence AES fait partie des licences que le ministère juge compatibles avec 55 mentions de master (liste officielle 2026) — ce n'est pas un relevé de ce que font les diplômés. Parmi les plus courantes : droit des affaires, marketing-vente, droit public, information-communication, monnaie-banque-finance-assurance, management, comptabilité-contrôle-audit, gestion des ressources humaines, science politique.\n- Dès le bac+3, elle est la formation minimale requise selon l'Onisep pour administrateur territorial [[m-c1316013]] et attaché d'administration de l'État [[m-9d7253d6]] ; elle dépasse aussi le niveau minimal de métiers comme assistant en ressources humaines [[m-c50aa7f9]], chargé de clientèle banque [[m-85f2f2f7]] ou assistant de gestion en PME [[m-93c42ee1]].\n- Via un master compatible, l'Onisep recense 131 métiers dans 12 familles : contrôleur de gestion [[m-db21008e]], chargé d'études ressources humaines [[m-da439743]], consultant [[m-f24a1c3f]], agent de développement local [[m-e3176615]], gestionnaire de patrimoine [[m-5dfb674e]], analyste de crédit [[m-0d383a25]], attaché de presse [[m-ec70a4cd]], chef de produit touristique [[m-716e76de]]…\n\nDis-moi dans quelle ville ou région tu voudrais étudier, et je te liste les licences AES autour de chez toi.",
+     "reponse_rendue": "La licence AES (administration économique et sociale) est une licence générale de 3 ans à l'université : comme son nom l'indique, elle croise économie, droit, gestion et sciences sociales pour administrer des organisations publiques ou privées. Elle mène surtout vers des masters en management, droit, finance ou communication, et de là vers les métiers de l'administration, des ressources humaines, de la banque ou du conseil.\n\n**Ce que c'est**\n- Une licence, donc 3 ans après le bac, puis master possible en 2 ans.\n- Pour le contenu exact des cours, je n'ai pas de description vérifiée : regarde la fiche de la formation sur Parcoursup ou le site de l'université.\n- J'en compte 67 dans mes sources (session 2025), avec des taux d'accès très variables selon l'établissement : de 11 % à 100 % — comme souvent en licence, du sélectif au très ouvert.\n\n**Ce qu'elle ouvre**\n- La licence AES fait partie des licences que le ministère juge compatibles avec 55 mentions de master (liste officielle 2026) — ce n'est pas un relevé de ce que font les diplômés. Parmi les plus courantes : droit des affaires, marketing-vente, droit public, information-communication, monnaie-banque-finance-assurance, management, comptabilité-contrôle-audit, gestion des ressources humaines, science politique.\n- Dès le bac+3, elle est la formation minimale requise selon l'Onisep pour administrateur territorial et attaché d'administration de l'État ; elle dépasse aussi le niveau minimal de métiers comme assistant en ressources humaines, chargé de clientèle banque ou assistant de gestion en PME.\n- Via un master compatible, l'Onisep recense 131 métiers dans 12 familles : contrôleur de gestion, chargé d'études ressources humaines, consultant, agent de développement local, gestionnaire de patrimoine, analyste de crédit, attaché de presse, chef de produit touristique…\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\nDis-moi dans quelle ville ou région tu voudrais étudier, et je te liste les licences AES autour de chez toi.\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+     "sources_front": [
+      {
+       "source": "parcoursup_2025",
+       "id": "ens:4b1eebf5",
+       "nom": "ens:4b1eebf5",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:24490",
+       "nom": "psup:24490",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:8679",
+       "nom": "psup:8679",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « administrateur/trice territorial/e »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.122"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « attaché/e d'administration de l'État »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.687"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « assistant/e en ressources humaines »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.798"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « chargé/e de clientèle banque »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.671"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « assistant/e de gestion en PME »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.797"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « contrôleur/euse de gestion »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.410"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « chargé/e d'études ressources humaines »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.898"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « consultant/e »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.457"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « agent/e de développement local »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.922"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « gestionnaire de patrimoine »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.213"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « analyste de crédit »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.661"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « attaché/e de presse »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.879"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « chef/fe de produit touristique »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.753"
+      }
+     ],
+     "sources_metiers": [
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.122",
+       "nom": "Onisep",
+       "titre": "fiche métier « administrateur/trice territorial/e »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.687",
+       "nom": "Onisep",
+       "titre": "fiche métier « attaché/e d'administration de l'État »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.798",
+       "nom": "Onisep",
+       "titre": "fiche métier « assistant/e en ressources humaines »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.671",
+       "nom": "Onisep",
+       "titre": "fiche métier « chargé/e de clientèle banque »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.797",
+       "nom": "Onisep",
+       "titre": "fiche métier « assistant/e de gestion en PME »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.410",
+       "nom": "Onisep",
+       "titre": "fiche métier « contrôleur/euse de gestion »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.898",
+       "nom": "Onisep",
+       "titre": "fiche métier « chargé/e d'études ressources humaines »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.457",
+       "nom": "Onisep",
+       "titre": "fiche métier « consultant/e »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.922",
+       "nom": "Onisep",
+       "titre": "fiche métier « agent/e de développement local »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.213",
+       "nom": "Onisep",
+       "titre": "fiche métier « gestionnaire de patrimoine »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.661",
+       "nom": "Onisep",
+       "titre": "fiche métier « analyste de crédit »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.879",
+       "nom": "Onisep",
+       "titre": "fiche métier « attaché/e de presse »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.753",
+       "nom": "Onisep",
+       "titre": "fiche métier « chef/fe de produit touristique »"
+      }
+     ],
+     "f06_declenche": [],
+     "citations": [
+      "m-c1316013",
+      "m-9d7253d6",
+      "m-c50aa7f9",
+      "m-85f2f2f7",
+      "m-93c42ee1",
+      "m-db21008e",
+      "m-da439743",
+      "m-f24a1c3f",
+      "m-e3176615",
+      "m-5dfb674e",
+      "m-0d383a25",
+      "m-ec70a4cd",
+      "m-716e76de"
+     ],
+     "verification_finale": {},
+     "source_onisep_ajoutee": null
+    }
+   ]
+  }
+ ],
+ "plafond_facture_usd": 0.45,
+ "plafond_passe_usd": null,
+ "deja_facture_usd": 0.0,
+ "cout_total_usd": 0.098564,
+ "cout_total_facture_usd": 0.046713,
+ "arret": null,
+ "fin": "2026-10-30T17:10:46Z"
+}

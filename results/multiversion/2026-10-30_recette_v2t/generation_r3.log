@@ -1,0 +1,221 @@
+[v2s x vertical] 1 conversations à jouer (0 déjà faites)
+  ok  V-INF-04.0 124.7s 2341c fiches=14 0.0745$
+  ok  V-INF-04.1 58.67s 1704c fiches=12 0.1244$
+  ok  V-INF-04.2 81.47s 2807c fiches=23 0.1081$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:10:31+01:00", "version": "v2s", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "", "git_dirty": false, "empreinte": {"version": "v2s", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v8", "prompt_fichier_sha": "6cc3df7891b4", "src_v2_sha": "6bc4f7b1fc4a", "base_sha_fichier": "a54f69f9a042", "corpus_sha": "a553acf4db99", "config_index": "page", "seuil_cosinus": 0.82}, "tours_joues": 3, "erreurs": 0, "cout_usd": 0.3069, "secondes": 265, "cout_facture_usd": 0.190054, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2s__vertical.jsonl", "latence_mediane": 81.47, "latence_p90": 124.7, "secondes_par_k_sortie_mediane": 6.27, "appels_mesures": 11, "tours_ecartes": 0}
+contrôle d'artefacts v2s__vertical.jsonl V-INF-04 (13779) : complet
+[v2t x vertical] 1 conversations à jouer (0 déjà faites)
+  ok  V-INF-04.0 74.28s 3334c fiches=20 0.1335$
+  ok  V-INF-04.1 33.53s 2366c fiches=12 0.0623$
+  ok  V-INF-04.2 46.36s 2599c fiches=18 0.0707$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:13:12+01:00", "version": "v2t", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "3702c248ca70acc69b8a18dc6350300e6b090f91", "git_dirty": false, "empreinte": {"version": "v2t", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v10", "prompt_fichier_sha": "8c50fd5d2442", "src_v2_sha": "f9853139b994", "base_sha_fichier": "2e86c1b31161", "corpus_sha": "feb4fb4806ed", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "47892be34907"}, "tours_joues": 3, "erreurs": 0, "cout_usd": 0.2665, "secondes": 154, "cout_facture_usd": 0.198605, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2t__vertical.jsonl", "latence_mediane": 46.36, "latence_p90": 74.28, "secondes_par_k_sortie_mediane": 6.16, "appels_mesures": 8, "tours_ecartes": 0}
+contrôle d'artefacts v2t__vertical.jsonl V-INF-04 (13779) : complet
+[v2t x vertical] 1 conversations à jouer (1 déjà faites)
+  ok  V-INF-05.0 51.47s 2712c fiches=36 0.1109$
+  ok  V-INF-05.1 49.42s 1723c fiches=11 0.1244$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:14:58+01:00", "version": "v2t", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "3702c248ca70acc69b8a18dc6350300e6b090f91", "git_dirty": false, "empreinte": {"version": "v2t", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v10", "prompt_fichier_sha": "8c50fd5d2442", "src_v2_sha": "f9853139b994", "base_sha_fichier": "2e86c1b31161", "corpus_sha": "feb4fb4806ed", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "47892be34907"}, "tours_joues": 2, "erreurs": 0, "cout_usd": 0.2353, "secondes": 101, "cout_facture_usd": 0.171802, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2t__vertical.jsonl", "latence_mediane": 50.445, "latence_p90": 51.47, "secondes_par_k_sortie_mediane": 5.15, "appels_mesures": 7, "tours_ecartes": 0}
+contrôle d'artefacts v2t__vertical.jsonl V-INF-05 (13779) : complet
+[v2s x vertical] 1 conversations à jouer (1 déjà faites)
+  ok  V-INF-05.0 47.5s 2588c fiches=42 0.1153$
+  ok  V-INF-05.1 44.44s 1916c fiches=5 0.1515$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:16:36+01:00", "version": "v2s", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "", "git_dirty": false, "empreinte": {"version": "v2s", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v8", "prompt_fichier_sha": "6cc3df7891b4", "src_v2_sha": "6bc4f7b1fc4a", "base_sha_fichier": "a54f69f9a042", "corpus_sha": "a553acf4db99", "config_index": "page", "seuil_cosinus": 0.82}, "tours_joues": 2, "erreurs": 0, "cout_usd": 0.2668, "secondes": 92, "cout_facture_usd": 0.176672, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2s__vertical.jsonl", "latence_mediane": 45.97, "latence_p90": 47.5, "secondes_par_k_sortie_mediane": 4.28, "appels_mesures": 7, "tours_ecartes": 0}
+contrôle d'artefacts v2s__vertical.jsonl V-INF-05 (13779) : complet
+[v2s x vertical] 1 conversations à jouer (2 déjà faites)
+  ok  V-INF-12.0 46.3s 3264c fiches=20 0.1011$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:17:27+01:00", "version": "v2s", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "", "git_dirty": false, "empreinte": {"version": "v2s", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v8", "prompt_fichier_sha": "6cc3df7891b4", "src_v2_sha": "6bc4f7b1fc4a", "base_sha_fichier": "a54f69f9a042", "corpus_sha": "a553acf4db99", "config_index": "page", "seuil_cosinus": 0.82}, "tours_joues": 1, "erreurs": 0, "cout_usd": 0.1011, "secondes": 46, "cout_facture_usd": 0.059383, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2s__vertical.jsonl", "latence_mediane": 46.3, "latence_p90": 46.3, "secondes_par_k_sortie_mediane": 7.54, "appels_mesures": 4, "tours_ecartes": 0}
+contrôle d'artefacts v2s__vertical.jsonl V-INF-12 (13779) : complet
+[v2t x vertical] 1 conversations à jouer (2 déjà faites)
+  ok  V-INF-12.0 113.51s 3643c fiches=22 0.1275$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:19:28+01:00", "version": "v2t", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "3702c248ca70acc69b8a18dc6350300e6b090f91", "git_dirty": false, "empreinte": {"version": "v2t", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v10", "prompt_fichier_sha": "8c50fd5d2442", "src_v2_sha": "f9853139b994", "base_sha_fichier": "2e86c1b31161", "corpus_sha": "feb4fb4806ed", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "47892be34907"}, "tours_joues": 1, "erreurs": 0, "cout_usd": 0.1275, "secondes": 114, "cout_facture_usd": 0.103129, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2t__vertical.jsonl", "latence_mediane": 113.51, "latence_p90": 113.51, "secondes_par_k_sortie_mediane": 7.75, "appels_mesures": 4, "tours_ecartes": 0}
+contrôle d'artefacts v2t__vertical.jsonl V-INF-12 (13779) : complet
+[v2t x vertical] 1 conversations à jouer (3 déjà faites)
+  ok  V-INF-14.0 123.53s 3948c fiches=36 0.1912$
+  ok  V-INF-14.1 70.36s 1466c fiches=25 0.1488$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:22:47+01:00", "version": "v2t", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "3702c248ca70acc69b8a18dc6350300e6b090f91", "git_dirty": false, "empreinte": {"version": "v2t", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v10", "prompt_fichier_sha": "8c50fd5d2442", "src_v2_sha": "f9853139b994", "base_sha_fichier": "2e86c1b31161", "corpus_sha": "feb4fb4806ed", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "47892be34907"}, "tours_joues": 2, "erreurs": 0, "cout_usd": 0.34, "secondes": 194, "cout_facture_usd": 0.277282, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2t__vertical.jsonl", "latence_mediane": 96.945, "latence_p90": 123.53, "secondes_par_k_sortie_mediane": 4.15, "appels_mesures": 7, "tours_ecartes": 0}
+contrôle d'artefacts v2t__vertical.jsonl V-INF-14 (13779) : complet
+[v2s x vertical] 1 conversations à jouer (3 déjà faites)
+  ok  V-INF-14.0 122.53s 8050c fiches=19 0.2053$
+  ok  V-INF-14.1 34.41s 817c fiches=12 0.1575$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:25:31+01:00", "version": "v2s", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "", "git_dirty": false, "empreinte": {"version": "v2s", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v8", "prompt_fichier_sha": "6cc3df7891b4", "src_v2_sha": "6bc4f7b1fc4a", "base_sha_fichier": "a54f69f9a042", "corpus_sha": "a553acf4db99", "config_index": "page", "seuil_cosinus": 0.82}, "tours_joues": 2, "erreurs": 0, "cout_usd": 0.3629, "secondes": 157, "cout_facture_usd": 0.201983, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2s__vertical.jsonl", "latence_mediane": 78.47, "latence_p90": 122.53, "secondes_par_k_sortie_mediane": 4.51, "appels_mesures": 8, "tours_ecartes": 0}
+contrôle d'artefacts v2s__vertical.jsonl V-INF-14 (13779) : complet
+[v2s x vertical] 1 conversations à jouer (4 déjà faites)
+  ok  V-INF-18.0 11.87s 1416c fiches=0 0.0340$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:25:48+01:00", "version": "v2s", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "", "git_dirty": false, "empreinte": {"version": "v2s", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v8", "prompt_fichier_sha": "6cc3df7891b4", "src_v2_sha": "6bc4f7b1fc4a", "base_sha_fichier": "a54f69f9a042", "corpus_sha": "a553acf4db99", "config_index": "page", "seuil_cosinus": 0.82}, "tours_joues": 1, "erreurs": 0, "cout_usd": 0.034, "secondes": 12, "cout_facture_usd": 0.012992, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2s__vertical.jsonl", "latence_mediane": 11.87, "latence_p90": 11.87, "secondes_par_k_sortie_mediane": 4.76, "appels_mesures": 2, "tours_ecartes": 0}
+contrôle d'artefacts v2s__vertical.jsonl V-INF-18 (13779) : complet
+[v2t x vertical] 1 conversations à jouer (4 déjà faites)
+  ok  V-INF-18.0 121.12s 125c fiches=0 0.0415$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:27:55+01:00", "version": "v2t", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "3702c248ca70acc69b8a18dc6350300e6b090f91", "git_dirty": false, "empreinte": {"version": "v2t", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v10", "prompt_fichier_sha": "8c50fd5d2442", "src_v2_sha": "f9853139b994", "base_sha_fichier": "2e86c1b31161", "corpus_sha": "feb4fb4806ed", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "47892be34907"}, "tours_joues": 1, "erreurs": 0, "cout_usd": 0.0415, "secondes": 121, "cout_facture_usd": 0.041537, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2t__vertical.jsonl", "latence_mediane": 121.12, "latence_p90": 121.12, "secondes_par_k_sortie_mediane": 17.33, "appels_mesures": 1, "tours_ecartes": 0}
+contrôle d'artefacts v2t__vertical.jsonl V-INF-18 (13779) : complet
+[v2t x vertical] 1 conversations à jouer (5 déjà faites)
+  ok  V-INF-19.0 13.06s 1102c fiches=0 0.0314$
+  ok  V-INF-19.1 76.22s 2800c fiches=26 0.1680$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:29:31+01:00", "version": "v2t", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "3702c248ca70acc69b8a18dc6350300e6b090f91", "git_dirty": false, "empreinte": {"version": "v2t", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v10", "prompt_fichier_sha": "8c50fd5d2442", "src_v2_sha": "f9853139b994", "base_sha_fichier": "2e86c1b31161", "corpus_sha": "feb4fb4806ed", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "47892be34907"}, "tours_joues": 2, "erreurs": 0, "cout_usd": 0.1994, "secondes": 89, "cout_facture_usd": 0.120569, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2t__vertical.jsonl", "latence_mediane": 44.64, "latence_p90": 76.22, "secondes_par_k_sortie_mediane": 6.07, "appels_mesures": 7, "tours_ecartes": 0}
+contrôle d'artefacts v2t__vertical.jsonl V-INF-19 (13779) : complet
+[v2s x vertical] 1 conversations à jouer (5 déjà faites)
+  ok  V-INF-19.0 11.07s 956c fiches=0 0.0313$
+  ok  V-INF-19.1 102.96s 2537c fiches=15 0.1820$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:31:31+01:00", "version": "v2s", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "", "git_dirty": false, "empreinte": {"version": "v2s", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v8", "prompt_fichier_sha": "6cc3df7891b4", "src_v2_sha": "6bc4f7b1fc4a", "base_sha_fichier": "a54f69f9a042", "corpus_sha": "a553acf4db99", "config_index": "page", "seuil_cosinus": 0.82}, "tours_joues": 2, "erreurs": 0, "cout_usd": 0.2133, "secondes": 114, "cout_facture_usd": 0.139016, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2s__vertical.jsonl", "latence_mediane": 57.015, "latence_p90": 102.96, "secondes_par_k_sortie_mediane": 5.75, "appels_mesures": 8, "tours_ecartes": 0}
+contrôle d'artefacts v2s__vertical.jsonl V-INF-19 (13779) : complet
+[v2s x vertical] 1 conversations à jouer (6 déjà faites)
+  ok  V-MAT-10.0 120.47s 3551c fiches=37 0.1781$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:33:37+01:00", "version": "v2s", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "", "git_dirty": false, "empreinte": {"version": "v2s", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v8", "prompt_fichier_sha": "6cc3df7891b4", "src_v2_sha": "6bc4f7b1fc4a", "base_sha_fichier": "a54f69f9a042", "corpus_sha": "a553acf4db99", "config_index": "page", "seuil_cosinus": 0.82}, "tours_joues": 1, "erreurs": 0, "cout_usd": 0.1781, "secondes": 120, "cout_facture_usd": 0.141699, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2s__vertical.jsonl", "latence_mediane": 120.47, "latence_p90": 120.47, "secondes_par_k_sortie_mediane": 4.62, "appels_mesures": 4, "tours_ecartes": 0}
+contrôle d'artefacts v2s__vertical.jsonl V-MAT-10 (13779) : complet
+[v2t x vertical] 1 conversations à jouer (6 déjà faites)
+  ok  V-MAT-10.0 120.44s 2374c fiches=45 0.1427$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:35:44+01:00", "version": "v2t", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "3702c248ca70acc69b8a18dc6350300e6b090f91", "git_dirty": false, "empreinte": {"version": "v2t", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v10", "prompt_fichier_sha": "8c50fd5d2442", "src_v2_sha": "f9853139b994", "base_sha_fichier": "2e86c1b31161", "corpus_sha": "feb4fb4806ed", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "47892be34907"}, "tours_joues": 1, "erreurs": 0, "cout_usd": 0.1427, "secondes": 120, "cout_facture_usd": 0.131938, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2t__vertical.jsonl", "latence_mediane": 120.44, "latence_p90": 120.44, "secondes_par_k_sortie_mediane": 5.02, "appels_mesures": 3, "tours_ecartes": 0}
+contrôle d'artefacts v2t__vertical.jsonl V-MAT-10 (13779) : complet
+[v2t x vertical] 1 conversations à jouer (7 déjà faites)
+  ok  V-MAT-14.0 16.31s 1921c fiches=0 0.0596$
+  ok  V-MAT-14.1 51.88s 2102c fiches=7 0.0920$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:36:57+01:00", "version": "v2t", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "3702c248ca70acc69b8a18dc6350300e6b090f91", "git_dirty": false, "empreinte": {"version": "v2t", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v10", "prompt_fichier_sha": "8c50fd5d2442", "src_v2_sha": "f9853139b994", "base_sha_fichier": "2e86c1b31161", "corpus_sha": "feb4fb4806ed", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "47892be34907"}, "tours_joues": 2, "erreurs": 0, "cout_usd": 0.1516, "secondes": 68, "cout_facture_usd": 0.111746, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2t__vertical.jsonl", "latence_mediane": 34.095, "latence_p90": 51.88, "secondes_par_k_sortie_mediane": 3.82, "appels_mesures": 6, "tours_ecartes": 0}
+contrôle d'artefacts v2t__vertical.jsonl V-MAT-14 (13779) : complet
+[v2s x vertical] 1 conversations à jouer (7 déjà faites)
+  ok  V-MAT-14.0 54.32s 1662c fiches=0 0.0347$
+  ok  V-MAT-14.1 30.51s 1855c fiches=6 0.0593$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:38:27+01:00", "version": "v2s", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "", "git_dirty": false, "empreinte": {"version": "v2s", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v8", "prompt_fichier_sha": "6cc3df7891b4", "src_v2_sha": "6bc4f7b1fc4a", "base_sha_fichier": "a54f69f9a042", "corpus_sha": "a553acf4db99", "config_index": "page", "seuil_cosinus": 0.82}, "tours_joues": 2, "erreurs": 0, "cout_usd": 0.094, "secondes": 85, "cout_facture_usd": 0.061775, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2s__vertical.jsonl", "latence_mediane": 42.415, "latence_p90": 54.32, "secondes_par_k_sortie_mediane": 4.45, "appels_mesures": 4, "tours_ecartes": 0}
+contrôle d'artefacts v2s__vertical.jsonl V-MAT-14 (13779) : complet
+[v2s x vertical] 1 conversations à jouer (8 déjà faites)
+  ok  V-MAT-15.0 39.37s 2529c fiches=4 0.1067$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:39:12+01:00", "version": "v2s", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "", "git_dirty": false, "empreinte": {"version": "v2s", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v8", "prompt_fichier_sha": "6cc3df7891b4", "src_v2_sha": "6bc4f7b1fc4a", "base_sha_fichier": "a54f69f9a042", "corpus_sha": "a553acf4db99", "config_index": "page", "seuil_cosinus": 0.82}, "tours_joues": 1, "erreurs": 0, "cout_usd": 0.1067, "secondes": 39, "cout_facture_usd": 0.064447, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2s__vertical.jsonl", "latence_mediane": 39.37, "latence_p90": 39.37, "secondes_par_k_sortie_mediane": 4.7, "appels_mesures": 4, "tours_ecartes": 0}
+contrôle d'artefacts v2s__vertical.jsonl V-MAT-15 (13779) : complet
+[v2t x vertical] 1 conversations à jouer (8 déjà faites)
+  ok  V-MAT-15.0 65.56s 2724c fiches=7 0.1983$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:40:23+01:00", "version": "v2t", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "3702c248ca70acc69b8a18dc6350300e6b090f91", "git_dirty": false, "empreinte": {"version": "v2t", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v10", "prompt_fichier_sha": "8c50fd5d2442", "src_v2_sha": "f9853139b994", "base_sha_fichier": "2e86c1b31161", "corpus_sha": "feb4fb4806ed", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "47892be34907"}, "tours_joues": 1, "erreurs": 0, "cout_usd": 0.1983, "secondes": 66, "cout_facture_usd": 0.109351, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2t__vertical.jsonl", "latence_mediane": 65.56, "latence_p90": 65.56, "secondes_par_k_sortie_mediane": 4.58, "appels_mesures": 6, "tours_ecartes": 0}
+contrôle d'artefacts v2t__vertical.jsonl V-MAT-15 (13779) : complet
+[v2t x vertical] 1 conversations à jouer (9 déjà faites)
+  ok  V-SAN-01.0 70.53s 4360c fiches=56 0.2313$
+  ok  V-SAN-01.1 16.27s 1668c fiches=31 0.0464$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:41:55+01:00", "version": "v2t", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "3702c248ca70acc69b8a18dc6350300e6b090f91", "git_dirty": false, "empreinte": {"version": "v2t", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v10", "prompt_fichier_sha": "8c50fd5d2442", "src_v2_sha": "f9853139b994", "base_sha_fichier": "2e86c1b31161", "corpus_sha": "feb4fb4806ed", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "47892be34907"}, "tours_joues": 2, "erreurs": 0, "cout_usd": 0.2777, "secondes": 87, "cout_facture_usd": 0.172028, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2t__vertical.jsonl", "latence_mediane": 43.4, "latence_p90": 70.53, "secondes_par_k_sortie_mediane": 3.64, "appels_mesures": 6, "tours_ecartes": 0}
+contrôle d'artefacts v2t__vertical.jsonl V-SAN-01 (13779) : complet
+[v2s x vertical] 1 conversations à jouer (9 déjà faites)
+  ok  V-SAN-01.0 49.16s 4351c fiches=68 0.1431$
+  ok  V-SAN-01.1 15.27s 2139c fiches=42 0.0636$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:43:04+01:00", "version": "v2s", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "", "git_dirty": false, "empreinte": {"version": "v2s", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v8", "prompt_fichier_sha": "6cc3df7891b4", "src_v2_sha": "6bc4f7b1fc4a", "base_sha_fichier": "a54f69f9a042", "corpus_sha": "a553acf4db99", "config_index": "page", "seuil_cosinus": 0.82}, "tours_joues": 2, "erreurs": 0, "cout_usd": 0.2067, "secondes": 64, "cout_facture_usd": 0.148357, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2s__vertical.jsonl", "latence_mediane": 32.214999999999996, "latence_p90": 49.16, "secondes_par_k_sortie_mediane": 3.81, "appels_mesures": 6, "tours_ecartes": 0}
+contrôle d'artefacts v2s__vertical.jsonl V-SAN-01 (13779) : complet
+[v2s x vertical] 1 conversations à jouer (10 déjà faites)
+  ok  V-SAN-05.0 88.94s 4634c fiches=17 0.1633$
+  ok  V-SAN-05.1 29.29s 2201c fiches=4 0.0779$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:45:08+01:00", "version": "v2s", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "", "git_dirty": false, "empreinte": {"version": "v2s", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v8", "prompt_fichier_sha": "6cc3df7891b4", "src_v2_sha": "6bc4f7b1fc4a", "base_sha_fichier": "a54f69f9a042", "corpus_sha": "a553acf4db99", "config_index": "page", "seuil_cosinus": 0.82}, "tours_joues": 2, "erreurs": 0, "cout_usd": 0.2412, "secondes": 118, "cout_facture_usd": 0.182747, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2s__vertical.jsonl", "latence_mediane": 59.114999999999995, "latence_p90": 88.94, "secondes_par_k_sortie_mediane": 4.15, "appels_mesures": 6, "tours_ecartes": 0}
+contrôle d'artefacts v2s__vertical.jsonl V-SAN-05 (13779) : complet
+[v2t x vertical] 1 conversations à jouer (10 déjà faites)
+  ok  V-SAN-05.0 69.81s 5545c fiches=10 0.1572$
+  ok  V-SAN-05.1 105.54s 2425c fiches=2 0.1871$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:48:09+01:00", "version": "v2t", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "3702c248ca70acc69b8a18dc6350300e6b090f91", "git_dirty": false, "empreinte": {"version": "v2t", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v10", "prompt_fichier_sha": "8c50fd5d2442", "src_v2_sha": "f9853139b994", "base_sha_fichier": "2e86c1b31161", "corpus_sha": "feb4fb4806ed", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "47892be34907"}, "tours_joues": 2, "erreurs": 0, "cout_usd": 0.3443, "secondes": 175, "cout_facture_usd": 0.257061, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2t__vertical.jsonl", "latence_mediane": 87.67500000000001, "latence_p90": 105.54, "secondes_par_k_sortie_mediane": 3.95, "appels_mesures": 9, "tours_ecartes": 0}
+contrôle d'artefacts v2t__vertical.jsonl V-SAN-05 (13779) : complet
+[v2t x vertical] 1 conversations à jouer (11 déjà faites)
+  ok  V-SAN-07.0 16.77s 2624c fiches=13 0.0625$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:48:31+01:00", "version": "v2t", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "3702c248ca70acc69b8a18dc6350300e6b090f91", "git_dirty": false, "empreinte": {"version": "v2t", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v10", "prompt_fichier_sha": "8c50fd5d2442", "src_v2_sha": "f9853139b994", "base_sha_fichier": "2e86c1b31161", "corpus_sha": "feb4fb4806ed", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "47892be34907"}, "tours_joues": 1, "erreurs": 0, "cout_usd": 0.0625, "secondes": 17, "cout_facture_usd": 0.026997, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2t__vertical.jsonl", "latence_mediane": 16.77, "latence_p90": 16.77, "secondes_par_k_sortie_mediane": 3.75, "appels_mesures": 3, "tours_ecartes": 0}
+contrôle d'artefacts v2t__vertical.jsonl V-SAN-07 (13779) : complet
+[v2s x vertical] 1 conversations à jouer (11 déjà faites)
+  ok  V-SAN-07.0 19.16s 2264c fiches=32 0.0977$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:48:56+01:00", "version": "v2s", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "", "git_dirty": false, "empreinte": {"version": "v2s", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v8", "prompt_fichier_sha": "6cc3df7891b4", "src_v2_sha": "6bc4f7b1fc4a", "base_sha_fichier": "a54f69f9a042", "corpus_sha": "a553acf4db99", "config_index": "page", "seuil_cosinus": 0.82}, "tours_joues": 1, "erreurs": 0, "cout_usd": 0.0977, "secondes": 19, "cout_facture_usd": 0.037667, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2s__vertical.jsonl", "latence_mediane": 19.16, "latence_p90": 19.16, "secondes_par_k_sortie_mediane": 4.21, "appels_mesures": 4, "tours_ecartes": 0}
+contrôle d'artefacts v2s__vertical.jsonl V-SAN-07 (13779) : complet
+[v2s x vertical] 1 conversations à jouer (12 déjà faites)
+  ok  V-SAN-11.0 76.13s 3901c fiches=4 0.1549$
+  ok  V-SAN-11.1 24.64s 1476c fiches=10 0.0787$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:50:43+01:00", "version": "v2s", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "", "git_dirty": false, "empreinte": {"version": "v2s", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v8", "prompt_fichier_sha": "6cc3df7891b4", "src_v2_sha": "6bc4f7b1fc4a", "base_sha_fichier": "a54f69f9a042", "corpus_sha": "a553acf4db99", "config_index": "page", "seuil_cosinus": 0.82}, "tours_joues": 2, "erreurs": 0, "cout_usd": 0.2336, "secondes": 101, "cout_facture_usd": 0.143447, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2s__vertical.jsonl", "latence_mediane": 50.385, "latence_p90": 76.13, "secondes_par_k_sortie_mediane": 3.79, "appels_mesures": 7, "tours_ecartes": 0}
+contrôle d'artefacts v2s__vertical.jsonl V-SAN-11 (13779) : complet
+[v2t x vertical] 1 conversations à jouer (12 déjà faites)
+  ok  V-SAN-11.0 125.13s 239c fiches=0 0.0173$
+  ok  V-SAN-11.1 70.13s 3168c fiches=7 0.1653$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:54:03+01:00", "version": "v2t", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "3702c248ca70acc69b8a18dc6350300e6b090f91", "git_dirty": false, "empreinte": {"version": "v2t", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v10", "prompt_fichier_sha": "8c50fd5d2442", "src_v2_sha": "f9853139b994", "base_sha_fichier": "2e86c1b31161", "corpus_sha": "feb4fb4806ed", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "47892be34907"}, "tours_joues": 2, "erreurs": 0, "cout_usd": 0.1826, "secondes": 195, "cout_facture_usd": 0.126194, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2t__vertical.jsonl", "latence_mediane": 97.63, "latence_p90": 125.13, "secondes_par_k_sortie_mediane": 3.36, "appels_mesures": 5, "tours_ecartes": 0}
+contrôle d'artefacts v2t__vertical.jsonl V-SAN-11 (13779) : complet
+[v2t x vertical] 1 conversations à jouer (13 déjà faites)
+  ok  V-SAN-15.0 30.67s 2093c fiches=13 0.0996$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:54:40+01:00", "version": "v2t", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "3702c248ca70acc69b8a18dc6350300e6b090f91", "git_dirty": false, "empreinte": {"version": "v2t", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v10", "prompt_fichier_sha": "8c50fd5d2442", "src_v2_sha": "f9853139b994", "base_sha_fichier": "2e86c1b31161", "corpus_sha": "feb4fb4806ed", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "47892be34907"}, "tours_joues": 1, "erreurs": 0, "cout_usd": 0.0996, "secondes": 31, "cout_facture_usd": 0.066096, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2t__vertical.jsonl", "latence_mediane": 30.67, "latence_p90": 30.67, "secondes_par_k_sortie_mediane": 3.93, "appels_mesures": 4, "tours_ecartes": 0}
+contrôle d'artefacts v2t__vertical.jsonl V-SAN-15 (13779) : complet
+[v2s x vertical] 1 conversations à jouer (13 déjà faites)
+  ok  V-SAN-15.0 124.39s 1986c fiches=13 0.0749$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:56:50+01:00", "version": "v2s", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "", "git_dirty": false, "empreinte": {"version": "v2s", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v8", "prompt_fichier_sha": "6cc3df7891b4", "src_v2_sha": "6bc4f7b1fc4a", "base_sha_fichier": "a54f69f9a042", "corpus_sha": "a553acf4db99", "config_index": "page", "seuil_cosinus": 0.82}, "tours_joues": 1, "erreurs": 0, "cout_usd": 0.0749, "secondes": 124, "cout_facture_usd": 0.052098, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2s__vertical.jsonl", "latence_mediane": 124.39, "latence_p90": 124.39, "secondes_par_k_sortie_mediane": 5.26, "appels_mesures": 3, "tours_ecartes": 0}
+contrôle d'artefacts v2s__vertical.jsonl V-SAN-15 (13779) : complet
+[v2s x vertical] 1 conversations à jouer (14 déjà faites)
+  ok  V-SAN-20.0 47.07s 2837c fiches=4 0.1139$
+  ok  V-SAN-20.1 124.47s 1756c fiches=10 0.0493$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T17:59:46+01:00", "version": "v2s", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "", "git_dirty": false, "empreinte": {"version": "v2s", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v8", "prompt_fichier_sha": "6cc3df7891b4", "src_v2_sha": "6bc4f7b1fc4a", "base_sha_fichier": "a54f69f9a042", "corpus_sha": "a553acf4db99", "config_index": "page", "seuil_cosinus": 0.82}, "tours_joues": 2, "erreurs": 0, "cout_usd": 0.1632, "secondes": 172, "cout_facture_usd": 0.103456, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2s__vertical.jsonl", "latence_mediane": 85.77, "latence_p90": 124.47, "secondes_par_k_sortie_mediane": 4.43, "appels_mesures": 6, "tours_ecartes": 0}
+contrôle d'artefacts v2s__vertical.jsonl V-SAN-20 (13779) : complet
+[v2t x vertical] 1 conversations à jouer (14 déjà faites)
+  ok  V-SAN-20.0 66.26s 1929c fiches=1 0.0988$
+  ok  V-SAN-20.1 56.1s 2200c fiches=3 0.1539$
+contrôle d'artefacts après la 1re conversation (13779) : complet
+{"at": "2026-10-30T18:01:56+01:00", "version": "v2t", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "3702c248ca70acc69b8a18dc6350300e6b090f91", "git_dirty": false, "empreinte": {"version": "v2t", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v10", "prompt_fichier_sha": "8c50fd5d2442", "src_v2_sha": "f9853139b994", "base_sha_fichier": "2e86c1b31161", "corpus_sha": "feb4fb4806ed", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "47892be34907"}, "tours_joues": 2, "erreurs": 0, "cout_usd": 0.2527, "secondes": 122, "cout_facture_usd": 0.181575, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2t__vertical.jsonl", "latence_mediane": 61.18000000000001, "latence_p90": 66.26, "secondes_par_k_sortie_mediane": 5.47, "appels_mesures": 9, "tours_ecartes": 0}
+contrôle d'artefacts v2t__vertical.jsonl V-SAN-20 (13779) : complet
+vertical : 3.811703 USD
+v2t passe 1 E2.1 : 0.025687 USD facturés (0.055524 au tarif plein), 13.1 s
+passe 1 : 0.0257 USD facturés (0.0555 au tarif plein) -> reponses_r3_eco_E2_v2t.json
+total : 0.0257 USD facturés, dont 0.0000 avant cette commande
+éco cumulé : 0.0257 USD
+v2s passe 1 E2.1 : 0.029014 USD facturés (0.063125 au tarif plein), 19.5 s
+passe 1 : 0.0290 USD facturés (0.0631 au tarif plein) -> reponses_r3_eco_E2_v2s.json
+total : 0.0290 USD facturés, dont 0.0000 avant cette commande
+éco cumulé : 0.0547 USD
+v2s passe 1 E5.1 : 0.039242 USD facturés (0.083917 au tarif plein), 45.6 s
+passe 1 : 0.0392 USD facturés (0.0839 au tarif plein) -> reponses_r3_eco_E5_v2s.json
+total : 0.0392 USD facturés, dont 0.0000 avant cette commande
+éco cumulé : 0.0939 USD
+v2t passe 1 E5.1 : 0.097102 USD facturés (0.15476 au tarif plein), 66.8 s
+passe 1 : 0.0971 USD facturés (0.1548 au tarif plein) -> reponses_r3_eco_E5_v2t.json
+total : 0.0971 USD facturés, dont 0.0000 avant cette commande
+éco cumulé : 0.191 USD
+v2t passe 1 E6.1 : 0.101404 USD facturés (0.181963 au tarif plein), 48.9 s
+passe 1 : 0.1014 USD facturés (0.1820 au tarif plein) -> reponses_r3_eco_E6_v2t.json
+total : 0.1014 USD facturés, dont 0.0000 avant cette commande
+éco cumulé : 0.2924 USD
+v2s passe 1 E6.1 : 0.131488 USD facturés (0.156406 au tarif plein), 123.6 s
+passe 1 : 0.1315 USD facturés (0.1564 au tarif plein) -> reponses_r3_eco_E6_v2s.json
+total : 0.1315 USD facturés, dont 0.0000 avant cette commande
+éco cumulé : 0.4239 USD
+v2s passe 1 E7.1 : 0.090201 USD facturés (0.127134 au tarif plein), 62.6 s
+passe 1 : 0.0902 USD facturés (0.1271 au tarif plein) -> reponses_r3_eco_E7_v2s.json
+total : 0.0902 USD facturés, dont 0.0000 avant cette commande
+éco cumulé : 0.5141 USD
+v2t passe 1 E7.1 : 0.105595 USD facturés (0.17672 au tarif plein), 71.9 s
+passe 1 : 0.1056 USD facturés (0.1767 au tarif plein) -> reponses_r3_eco_E7_v2t.json
+total : 0.1056 USD facturés, dont 0.0000 avant cette commande
+éco cumulé : 0.6197 USD
+v2t passe 1 E9.1 : 0.046713 USD facturés (0.098564 au tarif plein), 26.8 s
+passe 1 : 0.0467 USD facturés (0.0986 au tarif plein) -> reponses_r3_eco_E9_v2t.json
+total : 0.0467 USD facturés, dont 0.0000 avant cette commande
+éco cumulé : 0.6664 USD
+v2s passe 1 E9.1 : 0.06146 USD facturés (0.101216 au tarif plein), 39.9 s
+passe 1 : 0.0615 USD facturés (0.1012 au tarif plein) -> reponses_r3_eco_E9_v2s.json
+total : 0.0615 USD facturés, dont 0.0000 avant cette commande
+éco cumulé : 0.7279 USD
+v2s passe 1 E13.1 : 0.095414 USD facturés (0.140412 au tarif plein), 50.2 s
+passe 1 : 0.0954 USD facturés (0.1404 au tarif plein) -> reponses_r3_eco_E13_v2s.json
+total : 0.0954 USD facturés, dont 0.0000 avant cette commande
+éco cumulé : 0.8233 USD
+v2t passe 1 E13.1 : 0.065097 USD facturés (0.131545 au tarif plein), 124.7 s
+passe 1 : 0.0651 USD facturés (0.1315 au tarif plein) -> reponses_r3_eco_E13_v2t.json
+total : 0.0651 USD facturés, dont 0.0000 avant cette commande
+éco cumulé : 0.8884 USD
+fini ; éco 0.8884 USD
+{"nom": "r3", "commande": ["sh", "results/multiversion/2026-10-30_recette_v2t/jouer_r3.sh", "/tmp/claude-1000/-home-matteo-linux-projets/dc70aacf-cf0d-44e8-bb40-f86ce45bb1ad/scratchpad/r3/racine_v2s"], "ram_min_ko": 3507308, "c_min_go": 16.42, "arret": null, "debut": "2026-10-30T17:06:01", "code": 0, "fin": "2026-10-30T18:14:44"}
