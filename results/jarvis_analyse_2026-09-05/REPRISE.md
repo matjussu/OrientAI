@@ -16,6 +16,30 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 30/10/2026, ~18h45 Paris : LOT DAUPHINE (Claudette 1), RECETTE v2t FINIE (non concluant sur D1b seul), « go A » de Matteo (13908), PROCÉDURE DE PROD ÉCRITE, prod ce soir sur l'ordre de Jarvis
+
+**Suite : ordre de mise en prod par Jarvis (/order), après /clear et session-resume. Déroulé de `docs/prod/PROCEDURE-prod-v2t.md` :
+§1 relevé, §2 PR #303 prête, §3.2 rejeu court chez Scaleway (lanceur `results/demo/2026-10-30-v2t-rejeu-scaleway/rejeu.py`,
+plafond 1,00, payant sur go), §4 copie de secours puis base sur le volume (`base_c_20261030_v2t/`), STOP, puis §5 variable
+et fusion d'un tenant sur go et merge-approval, §6 témoins (`results/demo/2026-10-30-v2t-prod-temoins/temoins_prod.py`).**
+
+- Back : PR #303, tête `a84957e9` (code inchangé depuis `d94d9ffb` ; après d94d9ffb, recette et docs seulement), `main`
+  fd45fc21 ancêtre. v2t : `src_v2_sha` **f9853139b994**, prompt v10 8c50fd5d2442, corpus feb4fb4806ed, base
+  **2e86c1b31161** / 47892be34907 = `data/processed/base_etape_c.sqlite` du worktree `~/projets/OrientIA-wt-dauphine`
+  (manifeste b4d0499d9355). Image `orientia-v2t:d94d9ffb` gardée (9 clés sur 9 ; refus sur la base du gel).
+- Base du gel 2c614d46a01f mise de côté dans `data/processed/gel_v2t_2c614d46a01f/` du worktree (Claudette 2 la relit
+  pour ses éclaireurs : ne pas la supprimer sans son accord).
+- Recette (`results/multiversion/2026-10-30_recette_v2t/RAPPORT.md`) : R1 (12 tours) a trouvé D-R1-1 (unités des valeurs
+  du site : le vérificateur retirait les capacités), D-R1-2 (types=licence et le grade de licence), D-R1-3 (`metiers` sur
+  une fiche du site), K-T4 ; corrigés avec tests et leviers (`a6df9d74`, `1bb4038d`, `b17aa0da`), base reconstruite
+  (diff : seule la colonne `unite` de 504 lignes `site_*`), suite complète 5 213 verts ; R1bis : K durs verts. R2 : D2 à
+  D9 tenus sauf D8 (13 contre 6), non imputable au rejeu R3 (4 contre 5). Juge : D1a tenu après R3 (1 contre 1), D1b
+  -0,089 après R3 : NON CONCLUANT, présenté par Jarvis, « go A » (13908). Dépense 12,0879 USD sur 16,50.
+- Arbitrages de Jarvis : K-T3 « attribution par le contexte » verte et comptée ; compte de Q7 au BACKLOG (B334) ; erreur
+  de commune Nancy/Vandœuvre (B335) ; V-SAN-15.0 faux positif du juge (cartes figées du 26/09) avec omission B17.
+- Front F1 : #119 en prod depuis le 30/10 (890553bf) ; il sert aussi la v2s.
+- Reste après la prod : `CLAUDE.md` du dépôt (statut), QG OrientAI (Jarvis), rejeu du juge non fait sur ChatGPT (copie de P2).
+
 ## 30/10/2026, ~11h55 Paris : LOT DAUPHINE (Claudette 1), back v2t GELÉ, front F1 VALIDÉ par Matteo, PAUSE jusqu'à 13h
 
 **Suite, au go de Jarvis à 13h (rien d'ici là) : (1) mise en ligne du FRONT d'abord : PR OrientAI_Platform #119 (branche
