@@ -1,0 +1,59 @@
+# Rejeu des noms sur la base v2t (56 appels en échec ou vides dans les 165 tours)
+
+Aujourd'hui (code de la v2u, base v2t), rejoués tels quels :
+  chercher_formations erreur : 22
+  chercher_formations trouve : 1
+  chercher_formations vide : 21
+  chercher_masters vide : 3
+  lire_fiche erreur : 1
+  metiers erreur : 2
+  suites erreur : 5
+  trouver_formation trouve : 1
+Par motif :
+  vide : 24
+  filière inconnue : 20
+  erreur : erreur : mention de licence 'TSI' sans suite connue dans ma base : 3
+  autre : 2
+  commune homonyme : 2
+  erreur : erreur : mention de licence 'MIASHS' sans suite connue dans ma base : 2
+  erreur : erreur : mention 'master MEEF' inconnue de ma base : 1
+  erreur : erreur : mention 'master Cryptologie et sécurité informatique' inconnu : 1
+  erreur : erreur : formation 'psup:49215' inconnue : 1
+
+Filières inconnues, résolution par mots :
+  introuvable : 10
+  rejouée : trouve : 10
+  par racine (7 lettres) : plusieurs : 9
+  par racine (7 lettres) : aucune : 6
+  ambiguë, options d'une même filière : 5
+  par racine (7 lettres) : 1 candidate : 5
+  ambiguë : 3
+  résolue : 2
+  introuvable : « Cybersécurité, informatique et réseaux, ELR » (V-INF-03.0) ; par racine : ['Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux', 'Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux']
+  ambiguë, options d'une même filière : « Cybersécurité, informatique et réseaux, électronique » -> ['Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux', 'Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux'] (V-INF-10.1)
+  ambiguë : « Mathématiques et informatique » -> ['Classe Préparatoire Universitaire Mathématiques - Physique - Informatique', 'Cycle universitaire préparatoire aux grandes écoles - Parcours Informatique, Mathématiques', 'Informatique, Mathématiques', 'MATHEMATIQUES ET INFORMATIQUE APPLIQUEES AUX SCIENCES HUMAINES ET SOCIALES -MIASHS'] ... (V-INF-15.0)
+  introuvable : « Orthophonie » (V-SAN-06.0) ; par racine : ["Certificat de capacité d'Orthophoniste"]
+  introuvable : « Maïeutique » (V-SAN-12.0) ; par racine : []
+  introuvable : « Ergothérapie » (V-SAN-14.0) ; par racine : ['D.E Ergothérapeute']
+  ambiguë : « Diététique » -> ['Diététique et nutrition', 'Génie biologique Parcours diététique et nutrition'] (V-SAN-15.0)
+  introuvable : « Ergothérapie » (V-SAN-20.1) ; par racine : ['D.E Ergothérapeute']
+  introuvable : « Masso-kinésithérapie » (V-SAN-20.1) ; par racine : []
+  introuvable : « Technologie et sciences industrielles » (V-MAT-08.0) ; par racine : []
+  introuvable : « Maïeutique » (V-SAN-12.0) ; par racine : []
+  résolue : « ergothérapeute » -> ['D.E Ergothérapeute'] (V-SAN-20.1)
+  introuvable : « Maïeutique » (V-SAN-12.0) ; par racine : []
+  introuvable : « Kinésithérapie » (V-SAN-20.1) ; par racine : []
+  ambiguë, options d'une même filière : « Cybersécurité, informatique et réseaux, électronique » -> ['Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux', 'Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux'] (V-INF-03.0)
+  ambiguë, options d'une même filière : « Cybersécurité, informatique et réseaux, électronique » -> ['Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux', 'Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux'] (V-INF-10.1)
+  ambiguë, options d'une même filière : « Cybersécurité, informatique et réseaux, électronique » -> ['Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux', 'Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux'] (V-INF-20.0)
+  résolue : « Manipulateur d'électroradiologie médicale » -> ['D.E manipulateur/trice en électroradiologie médicale'] (V-SAN-07.0)
+  ambiguë : « Diététique » -> ['Diététique et nutrition', 'Génie biologique Parcours diététique et nutrition'] (V-SAN-15.0)
+  ambiguë, options d'une même filière : « Génie biologique » -> ['Génie biologique Parcours agronomie', 'Génie biologique Parcours diététique et nutrition', 'Génie biologique parcours biologie médicale et biotechnologie', "Génie biologique parcours sciences de l'aliment et biotechnologie"] ... (V-SAN-15.0)
+
+Communes homonymes :
+  tranchable (un seul homonyme avec des formations) : 2
+
+Rayon (chercher_formations à pres_de, 165 tours) :
+  rayons choisis par le modèle : [(20, 3), (25, 4), (30, 4), (40, 1), (50, 43), (60, 10), (80, 1), (100, 15), (150, 21), (300, 3)]
+  relances de la même recherche à un autre rayon : 0
+  recherches à pres_de vides : 15 ; élargies par l'outil : {'toujours vide à x4': 11, 'trouve à x2': 4}
