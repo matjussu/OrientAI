@@ -165,10 +165,11 @@ def test_compte_de_la_fiche_sur_les_dix_sept_domaines(monkeypatch):
 @SANS_BASE_P1
 def test_compte_de_la_fiche_sur_la_base_servie():
     """Mesure du 27/10 sur la base L3 : 29 649 (4 002 dans les trois domaines d'avant). Base P2 (7bcdbbe0b031, 29/10, B246) : 33 501, 33 261 rangées
-    en principal + 240 « domaine non précisé » (B261, B263)."""
+    en principal + 240 « domaine non précisé » (B261, B263). Base v2t du lot Dauphine (4be6b21b9e9d, 30/10, mesuré) :
+    33 631, + 130 fiches nées du site de Dauphine, comptées normalement (Matteo 13863)."""
     from src.v2 import connaissance as cn
     with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
-        assert cn.compte_base(con) == 33501
+        assert cn.compte_base(con) == 33631
 
 
 # ── Relecture P1 (Matteo 13687) : phrase fixe sur les écoles spécifiques, à retirer en P2 (B235) ──────────────────

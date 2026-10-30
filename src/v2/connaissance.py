@@ -308,11 +308,12 @@ def compte_base(con: sqlite3.Connection) -> int:
     # Train P2 (B261, accord de Jarvis du 28/10) : plus les fiches servies sans domaine (raison interne « non_precise »,
     # B263) ; Claire les sert, la fiche les compte, sans rien dire de leur domaine.
     # Lot Dauphine, v2t (Matteo 13863) : plus les fiches nées du site d'une université (espace univ), comptées
-    # normalement ; elles sont hors de rangement_lu (conception B), d'où leur ligne à part.
+    # normalement ; elles sont hors de rangement_lu (conception B), d'où leur ligne à part. Lues par le préfixe de leur
+    # identifiant (espace univ, contrat des identifiants) : les bases miniatures des tests n'ont pas toutes `espace`.
     return con.execute(f"""SELECT count(*) FROM (
         SELECT id FROM rangement_lu WHERE role = 'principal' AND cle IN ({marques})
         UNION SELECT id FROM formation WHERE domaine = ?
-        UNION SELECT id FROM formation WHERE espace = 'univ')""", (*DOMAINES_FICHE, NON_PRECISE)).fetchone()[0]
+        UNION SELECT id FROM formation WHERE id LIKE 'univ:%')""", (*DOMAINES_FICHE, NON_PRECISE)).fetchone()[0]
 
 
 def ecart_compte_fiche(corpus: Corpus, con: sqlite3.Connection) -> str | None:

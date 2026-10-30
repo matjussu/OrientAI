@@ -51,7 +51,12 @@ def _lecture(avant: str, sigle: str) -> str | None:
 def construire(base: str) -> dict:
     from src.v2.outils import SIGLES
     con = sqlite3.connect(f"file:{base}?mode=ro", uri=True)
-    fiches = con.execute("SELECT id, intitule, coalesce(specialite, '') FROM formation ORDER BY id").fetchall()
+    # Lot Dauphine, v2t (30/10) : la table des sigles se tire des fiches NATIONALES seulement. Mesure du 30/10 sur la base
+    # v2t : avec les 130 fiches nées du site de Dauphine, « miage » passait à 44 emplois seuls contre 41 en forme
+    # longue et la règle d'ambiguïté le retirait, ce qui changeait la recherche des formations nationales. Les noms des
+    # fiches du site passent par leurs alias relus (B332).
+    fiches = con.execute("SELECT id, intitule, coalesce(specialite, '') FROM formation WHERE id NOT LIKE 'univ:%' "
+                         "ORDER BY id").fetchall()
     textes = [f" {_normaliser(t)} " for _, i, s in fiches for t in (i, s)]
     vus: dict[str, dict[str, list[str]]] = {}
     for id_, intitule, specialite in fiches:
