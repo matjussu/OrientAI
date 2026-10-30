@@ -1,0 +1,9 @@
+valeur : 504 lignes seulement avant, 504 seulement après
+   - avant : ('mm:1801116PGJLS', 'site_capacite', '-', 15, '15', None, 'disponible', None, 'site:dauphine:6cc6093bd0', '2026/2027', None, "selon l'Université Paris Dauphine", 'universite')
+   - avant : ('mm:1801116PGJLS', 'site_ects', '-', 60, '60 crédits', None, 'disponible', None, 'site:dauphine:6cc6093bd0', '2026/2027', None, "selon l'Université Paris Dauphine", 'universite')
+   - avant : ('mm:1801116PGJLS', 'site_programme_ue', '-', 17, "Mémoire de recherche ; Penser l'économie 1 - Socio Economie ; Penser l'économie 2- Economie Institutionnaliste ; Penser l'économie 3- Histoire économique ; Droit et régu
+   + après : ('mm:1801116PGJLS', 'site_capacite', '-', 15, '15', 'places', 'disponible', None, 'site:dauphine:6cc6093bd0', '2026/2027', None, "selon l'Université Paris Dauphine", 'universite')
+   + après : ('mm:1801116PGJLS', 'site_ects', '-', 60, '60 crédits', 'ECTS', 'disponible', None, 'site:dauphine:6cc6093bd0', '2026/2027', None, "selon l'Université Paris Dauphine", 'universite')
+   + après : ('mm:1801116PGJLS', 'site_programme_ue', '-', 17, "Mémoire de recherche ; Penser l'économie 1 - Socio Economie ; Penser l'économie 2- Economie Institutionnaliste ; Penser l'économie 3- Histoire économique ; Droit et régu
+tables comparées : 18
+20.64 s 1768392 Ko

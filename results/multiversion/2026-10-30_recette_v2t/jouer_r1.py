@@ -1,7 +1,8 @@
 """Recette v2t, R1 : éclaireur Dauphine (REGLE.md de ce dossier, section 2 ; règle validée par Jarvis le 30/10, go de
 R1, plafond 3,00 USD, Mistral). Le lanceur de l'éclaireur P1 (`results/demo/2026-10-28-p1-eclaireur/jouer.py`), comme la
 recette P2 (`results/multiversion/2026-10-29_recette_v2s/jouer_neuves.py`), avec ce dossier pour les sorties : version
-v2t, base du gel (fichier 2c614d46a01f), réserve 0,42 USD par tour, contrôle d'artefacts après le 1er tour (13779). Les
+v2t, base attendue lue dans ATTENDU_V2T (jamais tapée : 2c614d46a01f au premier passage, celle des correctifs
+de R1 au rejeu), réserve 0,42 USD par tour, contrôle d'artefacts après le 1er tour (13779). Les
 12 questions sont lues dans le tableau de la section 2 de la règle (colonne « Question »), jamais retapées.
 
 Commande, depuis ce worktree, clé Mistral lue dans le .env local et passée à la seule commande (pas de railway run,
@@ -11,6 +12,9 @@ décision de Jarvis du 30/10) :
         ORIENTIA_V2_VERSION=v2t ORIENTIA_DATE_FIGEE=2026-10-13 \\
         python results/multiversion/2026-10-30_recette_v2t/jouer_r1.py --version v2t --plan r1_dauphine \\
         --prefixe r1_dauphine --passes 1 --plafond 3.00
+
+Rejeu après les correctifs de R1 (go de Jarvis du 30/10, plafond restant 2,40) : `--prefixe r1bis_dauphine --plafond 2.40`,
+pour ne pas écraser les artefacts du premier passage.
 """
 import importlib.util
 import re
@@ -26,7 +30,9 @@ _s.loader.exec_module(P)
 J = P.J
 J.ICI = ICI
 J.VERSIONS = ("v2t",)
-J.BASE_ATTENDUE = "2c614d46a01f"
+from src.api.v2 import ATTENDU_V2T  # noqa: E402
+
+J.BASE_ATTENDUE = ATTENDU_V2T["base_sha256"][:12]
 J.MARGE_TOUR_USD = 0.42
 
 from src.eval.multiversion import artefacts  # noqa: E402
