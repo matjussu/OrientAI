@@ -507,6 +507,8 @@ def demarrer() -> ServiceV2:
         outils.activer_lot_v2()
     if avec_perimetre():
         outils.activer_perimetre()
+    if avec_vitesse3():
+        outils.activer_vitesse3()
     outils.corpus.index_semantique()          # refuse un index d'une autre version du corpus (comme v2e6)
     empreinte = {"modele": MODELE, "modele_filtre": MODELE_FILTRE, "serveur": SERVEUR, "prompt": prompt_version(),
                  "prompt_fichier_sha": mesure["prompt_fichier_sha"], "src_v2_sha": mesure["src_v2_sha"],

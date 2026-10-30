@@ -139,7 +139,9 @@ SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine",
              # Chantier vitesse, lot 3 (v2u, docs/vitesse/lot3/CONCEPTION-L3.md) : M5, la liste d'outils d'avant le ménage.
              "menage_absent",
              # M2 (v2u) : `theme` gardé dans le schéma de chercher_connaissance (l'ancienne liste).
-             "theme_present")
+             "theme_present",
+             # M2 (v2u) : filières inconnues laissées telles quelles (erreur et valeurs proches, l'ancien comportement).
+             "noms_non_resolus")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -811,6 +813,7 @@ class Outils:
         # n'ouvre pas sans eux ; le serveur passe `avec_l4()`. `catalogue` garde l4=False par défaut (catalogues antérieurs
         # à l'octet).
         self.l4 = l4
+        self.vitesse3 = False       # v2u, lot L3 du chantier vitesse : `activer_vitesse3`
         verifier_types(bc.types_admis(b), l4=l4)
         self.fil = False
         self.metiers_actif = False
@@ -874,6 +877,10 @@ class Outils:
         finally:
             b.fermer()
         self.fil = True
+
+    def activer_vitesse3(self) -> None:
+        """v2u (lot L3 du chantier vitesse, CONCEPTION-L3.md) : outils qui décident ce que le modèle n'a pas à décider."""
+        self.vitesse3 = True
 
     def activer_perimetre(self) -> None:
         """v2n (lot 1 éco-gestion, B119) : phrase de périmètre et note des domaines non couverts, tirées de la base."""
@@ -1076,6 +1083,9 @@ class Outils:
         for fil in filieres:
             lectures = SIGLES.get(normaliser(fil), []) if fil not in self.filieres_admises else []
             trouvees = [a for a in self.filieres_admises if any(_contient(normaliser(a), lec) for lec in lectures)]
+            if (not trouvees and fil not in self.filieres_admises and getattr(self, "vitesse3", False)
+                    and sabotage() != "noms_non_resolus"):
+                trouvees = resoudre_filiere(fil, self.filieres_admises)
             if trouvees:
                 depliees[fil] = trouvees
             out += trouvees or [fil]
@@ -1242,7 +1252,20 @@ class Outils:
         t = f"{f['intitule_norm']} {f['enrichi_norm']}" if enrichi and f["enrichi_norm"] else f["intitule_norm"]
         return all(any(_contient(t, " ".join(lec)) for lec in terme) for terme in ts)
 
+    def _voie_sante_en_filiere(self, p):
+        """M2 (v2u) : une voie de santé donnée comme filière (« Maïeutique », 3 fois dans les 165 tours) prend le chemin
+        de `intitule_contient`, qui rend la note PASS/LAS au lieu d'une erreur de filière inconnue. Seulement quand
+        toutes les filières demandées sont de telles voies : une filière réelle n'est jamais retirée du filtre."""
+        if not (getattr(self, "vitesse3", False) and p.filieres and not p.intitule_contient
+                and sabotage() != "noms_non_resolus"):
+            return p
+        sante_fil = [f for f in p.filieres if f not in self.filieres_admises and self._texte_sante(f)]
+        if sante_fil and len(sante_fil) == len(p.filieres):
+            return p.model_copy(update={"filieres": None, "intitule_contient": sante_fil[0]})
+        return p
+
     def chercher_formations(self, p: ChercherFormations, etat=None) -> Resultat:
+        p = self._voie_sante_en_filiere(p)
         sante = self._texte_sante(p.intitule_contient) if p.intitule_contient and not p.filieres else None
         note_filiere = None
         if sante and not voie_sante(p.intitule_contient):
@@ -2380,6 +2403,36 @@ def _objets_decodes(args: dict, schema: type[BaseModel]) -> dict:
         except ValueError:
             pass
     return out
+
+
+# M2 (v2u, CONCEPTION-L3.md) : une filière inconnue est résolue par ses mots, puis par leur racine, et retenue seulement
+# quand la lecture est sûre : une seule candidate, ou toutes les options d'une même filière (« Cybersécurité,
+# informatique et réseaux, électronique » -> les options A et B du BTS CIEL). Rejeu du 30/10 sur la base v2t des 20
+# filières inconnues des 165 tours (docs/vitesse/lot3/mesures/rejeu_noms.txt) : 11 résolues ainsi, 3 ambiguës laissées
+# en erreur (« Mathématiques et informatique », « Diététique ») ; une racine de 6 lettres confondait orthophonie et
+# orthoptie, d'où 7.
+_VIDES_FILIERE = {"de", "des", "du", "la", "le", "les", "et", "en", "aux", "au", "d", "l", "a"}
+
+
+def _mots_commencent(demande_mots: list[str], cible: str) -> bool:
+    mots = normaliser(cible).split()
+    return all(any(w.startswith(m) for w in mots) for m in demande_mots)
+
+
+def resoudre_filiere(demande: str, admises: list[str], racine: int = 7) -> list[str]:
+    """Les filières admises que la demande désigne sans ambiguïté, ou [] (l'erreur et ses valeurs proches restent)."""
+    entiers = [m for m in normaliser(demande).split() if len(m) >= 3 and m not in _VIDES_FILIERE]
+    racines = [m[:racine] for m in normaliser(demande).split() if len(m) >= 4 and m not in _VIDES_FILIERE]
+    for mots in (entiers, racines):
+        cand = [a for a in admises if mots and _mots_commencent(mots, a)]
+        if len(cand) == 1:
+            return cand
+        if cand:
+            tronc = os.path.commonprefix(cand).rsplit(" - ", 1)[0].strip()
+            if len(tronc) > 10 and all(c.startswith(tronc) for c in cand):     # la règle du rejeu, à l'identique
+                return cand
+            return []           # plusieurs filières différentes : ambiguë, rien n'est choisi à la place du modèle
+    return []
 
 
 def _contient(texte_norm: str, lecture: str) -> bool:

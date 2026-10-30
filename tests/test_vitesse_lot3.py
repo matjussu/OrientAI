@@ -340,3 +340,56 @@ def test_m2_theme_retire_question_gardee():
 def test_m2_falsification_theme_present(monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "theme_present")
     assert "theme" in _params(catalogue(**DRAPEAUX_V2T, vitesse3=True), "chercher_connaissance")["properties"]
+
+
+# ─────────────────────────── M2 : noms résolus par l'outil (v2u) ───────────────────────────
+
+from src.v2.outils import ChercherFormations, Outils, resoudre_filiere  # noqa: E402
+
+ADMISES = ["Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+           "Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux",
+           "D.E Ergothérapeute", "Certificat de capacité d'Orthophoniste", "Certificat de capacité d'Orthoptiste",
+           "Orthoprothésiste", "Diététique et nutrition", "Génie biologique Parcours diététique et nutrition",
+           "Génie biologique Parcours agronomie", "Informatique, Mathématiques", "Mathématiques", "Informatique",
+           # les autres candidates réelles de « Mathématiques et informatique » dans la base v2t (rejeu_noms.txt, 30/10)
+           "Classe Préparatoire Universitaire Mathématiques - Physique - Informatique",
+           "Cycle universitaire préparatoire aux grandes écoles - Parcours Informatique, Mathématiques",
+           "MATHEMATIQUES ET INFORMATIQUE APPLIQUEES AUX SCIENCES HUMAINES ET SOCIALES -MIASHS"]
+
+
+@pytest.mark.parametrize("demande,attendu", [
+    ("Cybersécurité, informatique et réseaux, électronique", ADMISES[:2]),     # options d'une même filière
+    ("Cybersécurité, informatique et réseaux, ELR", ADMISES[:2]),              # par racine
+    ("Ergothérapie", ["D.E Ergothérapeute"]), ("Orthophonie", ["Certificat de capacité d'Orthophoniste"]),
+    ("Génie biologique", ADMISES[7:9]),
+    ("Diététique", []), ("Mathématiques et informatique", []), ("Maïeutique", []),   # ambiguës ou absentes
+])
+def test_m2_resolution_des_filieres(demande, attendu):
+    assert resoudre_filiere(demande, ADMISES) == attendu
+
+
+def _outils_sans_base(vitesse3=True):
+    o = Outils.__new__(Outils)
+    o.filieres_admises, o.vitesse3, o.metiers_v06 = ADMISES, vitesse3, True
+    return o
+
+
+def test_m2_filieres_depliees_dans_la_v2u_seulement():
+    fil, dep = _outils_sans_base()._filieres(["Ergothérapie", "Informatique"])
+    assert fil == ["D.E Ergothérapeute", "Informatique"] and dep == {"Ergothérapie": ["D.E Ergothérapeute"]}
+    assert _outils_sans_base(vitesse3=False)._filieres(["Ergothérapie"]) == (["Ergothérapie"], {})
+
+
+def test_m2_voie_de_sante_en_filiere_prend_le_chemin_de_la_note():
+    o = _outils_sans_base()
+    p = o._voie_sante_en_filiere(ChercherFormations(filieres=["Maïeutique"]))
+    assert p.filieres is None and p.intitule_contient == "Maïeutique"
+    garde = o._voie_sante_en_filiere(ChercherFormations(filieres=["Maïeutique", "Informatique"]))
+    assert garde.filieres == ["Maïeutique", "Informatique"]          # une filière réelle n'est jamais retirée
+
+
+def test_m2_falsification_noms_non_resolus(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "noms_non_resolus")
+    o = _outils_sans_base()
+    assert o._filieres(["Ergothérapie"]) == (["Ergothérapie"], {})   # le test de dépliage rougirait
+    assert o._voie_sante_en_filiere(ChercherFormations(filieres=["Maïeutique"])).filieres == ["Maïeutique"]
