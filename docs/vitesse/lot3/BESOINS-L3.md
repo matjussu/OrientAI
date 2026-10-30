@@ -18,8 +18,9 @@ type de question, et ce qui l'a fournie), `besoins_cible.py` et `besoins_cible.t
    école privée : 59 tours), ce sont toujours les mêmes champs : taux d'accès, places, candidats, admis par type de bac,
    insertion, coût. 80 % des chiffres servis venus d'une lecture de fiche tiennent dans ce bloc.
 4. **Mais rendre ce bloc avec la recherche ne se paie pas en appels** : sur les k premiers résultats de toute recherche,
-   le solde de coût est négatif (−0,37 à −1,80 USD) pour 23 à 111 s gagnées. L'outil cible est donc un outil qui
-   **résout** la formation nommée et rend le bloc **pour elle seule**. Le gain attendu est la délibération « lire ou
+   le solde de coût est négatif (−1,16 à −5,00 USD, bloc réel de 1 714 caractères par fiche) pour 23 à 111 s
+   gagnées. L'outil cible est donc un outil qui **résout** la formation nommée et rend le bloc **pour elle seule** :
+   neutre en coût (0,31 USD de surcoût, 0,34 USD de lectures évitées). Le gain attendu est la délibération « lire ou
    non », pas l'appel : à mesurer à l'éclaireur, pas supposé.
 5. **Le savoir de santé est déjà en base** : le rendre d'office (28 tours touchés, tous de santé, 0 faux positif) se fait
    dans le pipeline, sans toucher `outils.py`. C'est la seule marche de L3 qui peut partir avant la fusion de v2t.
@@ -57,12 +58,12 @@ type de question, et ce qui l'a fournie), `besoins_cible.py` et `besoins_cible.t
 | Le modèle choisit un `theme` qui ne sert qu'à départager deux sections à score égal | D surtout | 20 tirages sur 150 du choix d'outil ; rempli 142 fois sur 149 | borne 567 s ; 0,13 USD de liste |
 | Le modèle choisit un rayon, et le refait | C | 16 tirages | borne 453 s |
 | Le modèle cherche le nom exact d'une filière, et relance après une erreur | B, C, D | 10 tirages ; 26 appels de relance ; « Maïeutique » proposé « Mécanique » | borne 283 s ; 48 s et 0,62 USD mesurés |
-| Le modèle décide de lire une fiche dont il lui manque le bloc du besoin | A, B, H, I | 20 tirages ; 14 lectures strictement évitables | borne 567 s ; 56 s mesurés ; solde de coût +0,32 USD si le bloc ne porte que sur la formation résolue |
+| Le modèle décide de lire une fiche dont il lui manque le bloc du besoin | A, B, H, I | 20 tirages ; 14 lectures strictement évitables | borne 567 s ; 56 s mesurés ; bloc complet sur la seule formation résolue : 0,31 USD de surcoût contre 0,34 USD de lectures évitées, **neutre en coût** |
 | Le modèle reconstruit de mémoire des règles qui sont en base | D (santé) | 10 des 14 tirages au 1er appel | 46 s de raisonnement sur 502 s des tours de santé de la capture |
 | Le profil est enregistré par un appel du modèle | G, A | 14 appels « profil seul » ; 20 tirages « champs du profil » | 340 s mesurés ; borne 567 s ; 1,33 USD |
 | Trois outils ne servent presque à rien | tous (coût) | 0, 1 et 3 appels | 0,73 USD |
 
-Écarté par la mesure : rendre le bloc avec les k premiers résultats de toute recherche (solde −0,37 à −1,80 USD,
+Écarté par la mesure : rendre le bloc avec les k premiers résultats de toute recherche (solde −1,16 à −5,00 USD,
 `besoins_cible.txt` §4) ; la fusion de `chercher_masters` ne répond à aucun besoin mesuré (gain de liste seulement).
 
 ## 4. Limites

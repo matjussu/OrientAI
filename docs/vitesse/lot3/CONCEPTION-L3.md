@@ -20,7 +20,7 @@ peu et coûte plus qu'il ne rapporte (`BESOINS-L3.md`, section 3). Ce qui se gag
 |---|---|---|---|---|
 | **M1. Santé d'office** | Avant le 1er appel, si les messages touchent une voie de santé, le code rend les sections de la réforme et de l'admission en IFMK, déjà en base, citables comme une lecture d'office | D (santé) | 46 s de raisonnement sur 502 s des tours de santé de la capture ; 10 tirages sur 14 au 1er appel ; solde de coût −0,10 à +0,14 USD ; déclencheur : 28 tours, tous de santé, 0 faux positif | **maintenant** : pipeline seul, ni `outils.py`, ni prompt, ni corpus |
 | **M2. Paramètres décidés par l'outil** | `theme` retiré de `chercher_connaissance` ; rayon choisi par `chercher_formations` (élargi jusqu'à assez de résultats, distance rendue par ligne) ; noms résolus (filière par mots ou racine, note PASS/LAS sur `filieres`, sigles de licence pour `suites`, commune homonyme tranchée quand une seule a des formations) | C, D, B | bornes : thème 567 s, rayon 453 s, nom 283 s ; mesuré : 26 relances, 48 s, 0,62 USD ; 5 erreurs de `suites` | après v2t |
-| **M3. Le bloc du besoin pour la formation résolue** | `trouver_formation` résout une formation nommée (une ligne quand la correspondance est unique) et rend pour elle le bloc : taux d'accès sur 3 ans, places, candidats, admis par type de bac avec la ligne du bac de l'élève, insertion, coût | A, B, H, I (59 tours) | borne « lire ou non » 567 s ; 14 lectures strictement évitables, 56 s ; solde de coût +0,32 USD (bloc sur la seule formation résolue). Sur les 10 lignes habituelles, le solde serait négatif | après v2t |
+| **M3. Le bloc du besoin pour la formation résolue** | `trouver_formation` résout une formation nommée (une ligne quand la correspondance est unique) et rend pour elle le bloc : taux d'accès sur 3 ans, places, candidats, admis par type de bac avec la ligne du bac de l'élève, insertion, coût | A, B, H, I (59 tours) | borne « lire ou non » 567 s ; 14 lectures strictement évitables, 56 s ; neutre en coût : bloc réel de 1 714 caractères, 0,31 USD de surcoût contre 0,34 USD de lectures évitées (`besoins_cible.txt` §2, §5 bis, §6). Sur les 10 lignes habituelles, le solde serait négatif | après v2t |
 | **M4. Coût et salaire quand la question les demande** | Les lignes de `chercher_formations` portent le coût quand la question parle de coût (la détection existe déjà, `DETAIL_DEMANDE`) ; celles de `chercher_masters` le salaire médian quand elle parle de salaire | E, F, I | E : 7 appels sans apport (93 s), 1 appel utile en médiane ; F : 43 salaires servis venus d'une lecture de fiche | après v2t |
 | **M5. Ménage de la liste** | Retrait de `trouver_commune`, `comparer`, `lister_valeurs` ; types de formation définis une fois | tous (coût) | 0,73 + 0,23 USD | après v2t |
 | **L3b. Profil par le code** | `mettre_a_jour_profil` sort de la liste ; le profil est extrait à côté du filtre | G, A | 340 s mesurés, borne 567 s, 1,33 USD ; risque mesuré à B120 | conception séparée |
@@ -52,13 +52,15 @@ recherche (soldes négatifs) ; fusion de `chercher_masters` (aucun besoin mesur�
 
 ## 4. Mesures hors ligne avant chaque marche de `outils.py` (0 USD)
 
-- M2, thème : rejeu lexical des 149 appels des traces, avec et sans thème ; si des sections citées changent, la marche
-  s'arrête.
+- M2, thème : FAIT en lexical (`rejeu_theme.txt`, 15131987) : sections rendues identiques avec et sans thème dans les
+  149 appels ; les listes complètes diffèrent dans 57, toujours au-delà du 26e rang. Le mode mixte de la prod n'est pas
+  rejoué : il demande les embeddings des 149 questions (payant, de l'ordre de 0,001 USD, sur go).
 - M2, noms : rejeu des arguments des 30 erreurs et 25 recherches vides contre l'outil corrigé (tour de Jarvis : lit la
   base) ; aucune résolution sur une correspondance qui n'est pas unique.
 - M2, rayon : sur les recherches à `pres_de` des traces, nombre de résultats au rayon choisi par le modèle contre au rayon
   choisi par l'outil.
-- M3 : taille du bloc relevée sur des fiches réelles (le surcoût retenu ici suppose 120 caractères par ligne).
+- M3 : FAIT, taille du bloc relevée sur 418 fiches lues des traces (1 714 caractères par fiche en médiane, p90 5 791 ;
+  `besoins_cible.txt` §6, d4f1295d).
 
 ## 5. Éclaireur de L3 (avec celui de L2, vers le 12/11, sur go)
 
