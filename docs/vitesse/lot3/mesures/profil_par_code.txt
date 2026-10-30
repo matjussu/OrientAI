@@ -1,0 +1,43 @@
+# Profil par le code : règles contre ce que le modèle a enregistré (165 tours, 154 avec un profil)
+
+champ           accord  désaccord  manqué  en plus
+statut              70          2       3       29
+niveau_actuel       67          7      15        2
+moyenne             40          0       9        0
+voie_bac            42          0       0        7
+specialites         23          6       3        0
+alternance          14          0       0        0
+budget              11          0       3        0
+
+Exemples :
+  [budget, manqué] V-INF-12.0 modèle='serre' « Bonjour je suis en terminale en Martinique, je veux faire de l'informatique. Est-ce que je »
+  [budget, manqué] V-INF-12.0 modèle='serre' « Bonjour je suis en terminale en Martinique, je veux faire de l'informatique. Est-ce que je »
+  [budget, manqué] V-INF-12.0 modèle='serre' « Bonjour je suis en terminale en Martinique, je veux faire de l'informatique. Est-ce que je »
+  [moyenne, manqué] V-INF-04.0 modèle=16 « Bonjour, mon fils est en terminale a Toulouse, bon élève (16 en maths). Il veut faire de l »
+  [moyenne, manqué] V-INF-04.1 modèle=16.0 « Bonjour, mon fils est en terminale a Toulouse, bon élève (16 en maths). Il veut faire de l »
+  [moyenne, manqué] V-INF-04.2 modèle=16.0 « Bonjour, mon fils est en terminale a Toulouse, bon élève (16 en maths). Il veut faire de l »
+  [niveau_actuel, désaccord] V-MAT-07.0 modèle='bac+1' règle='bac+2'
+  [niveau_actuel, désaccord] V-MAT-07.1 modèle='bac+1' règle='bac+2'
+  [niveau_actuel, désaccord] V-INF-14.0 modèle='bac+2' règle='bac+3'
+  [niveau_actuel, en plus] V-SAN-10.0 règle='terminale' « Bonjour, ma fille est en terminale a Grenoble et veut faire médecine. Le PASS de Grenoble  »
+  [niveau_actuel, en plus] V-SAN-10.1 règle='terminale' « Bonjour, ma fille est en terminale a Grenoble et veut faire médecine. Le PASS de Grenoble  »
+  [niveau_actuel, manqué] V-INF-03.0 modèle='terminale' « Je suis en bac pro CIEL a Rennes (l'ancien SN), je voudrais continuer en info. BTS SIO ou  »
+  [niveau_actuel, manqué] V-SAN-03.0 modèle='terminale' « Je suis en ST2S a Limoges, 12 de moyenne, je veux être infirmière. Quel IFSI est le plus a »
+  [niveau_actuel, manqué] V-SAN-11.0 modèle='bac+1' « j'ai raté mon PASS a Nancy (j'ai validé mais pas classé). je fais quoi maintenant ? LAS 2  »
+  [specialites, désaccord] V-INF-11.0 modèle=['maths_complementaires'] règle=['mathematiques', 'maths_complementaires']
+  [specialites, désaccord] V-SAN-20.1 modèle=['svt', 'physique_chimie'] règle=['svt']
+  [specialites, désaccord] V-SAN-20.1 modèle=['svt', 'physique_chimie'] règle=['svt']
+  [specialites, manqué] V-INF-17.0 modèle=['mathematiques'] « Je suis en terminale je fais des maths et je veux faire de l'info après, je fais comment ? »
+  [specialites, manqué] V-INF-17.0 modèle=['mathematiques'] « Je suis en terminale je fais des maths et je veux faire de l'info après, je fais comment ? »
+  [specialites, manqué] V-INF-17.0 modèle=['mathematiques'] « Je suis en terminale je fais des maths et je veux faire de l'info après, je fais comment ? »
+  [statut, désaccord] V-SAN-11.0 modèle='etudiant' règle='reorientation'
+  [statut, désaccord] V-SAN-11.1 modèle='etudiant' règle='reorientation'
+  [statut, en plus] V-INF-01.0 règle='lyceen' « salut, je suis en terminale spé maths NSI a Clermont, j'ai 15 de moyenne. J'hésite entre l »
+  [statut, en plus] V-INF-09.0 règle='lyceen' « yo, terminale a Roubaix, je veux faire BUT info en alternance pour être payé. c'est possib »
+  [statut, en plus] V-INF-09.1 règle='lyceen' « yo, terminale a Roubaix, je veux faire BUT info en alternance pour être payé. c'est possib »
+  [statut, manqué] V-MAT-01.0 modèle='lyceen' « je suis au lycée a Lyon, 17 de moyenne spé maths physique + maths expertes. MPSI ou MP2I a »
+  [statut, manqué] V-MAT-13.1 modèle='lyceen' « je veux faire des maths après le bac, prépa ou fac ? je suis a Strasbourg, 14 de moyenne,  »
+  [statut, manqué] V-SAN-20.1 modèle='lyceen' « je voudrais faire un métier du paramédical mais j'ai pas un gros budget je suis a Bordeaux »
+  [voie_bac, en plus] V-SAN-01.0 règle='generale' « je suis en terminale a Rennes spé SVT physique chimie, 15 de moyenne, je veux faire médeci »
+  [voie_bac, en plus] V-SAN-01.1 règle='generale' « je suis en terminale a Rennes spé SVT physique chimie, 15 de moyenne, je veux faire médeci »
+  [voie_bac, en plus] V-MAT-01.0 règle='generale' « je suis au lycée a Lyon, 17 de moyenne spé maths physique + maths expertes. MPSI ou MP2I a »
