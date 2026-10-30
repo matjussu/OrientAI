@@ -1,0 +1,66 @@
+# Besoins : information servie par type de question, et ce qui l'a fournie (165 tours)
+
+## A. mes chances dans une formation nommée : 25 tours, durée médiane 62 s
+  appels de recherche par tour : médiane 2, dont utiles (ont fourni de l'information servie) 2 ; appels sans apport : 7 au total, 162 s, 0.265 USD ; appels « profil seul » (sans information servie, levier B120) : 2, 73 s
+  raisonnement avant la rédaction : médiane 2354 jetons ; informations servies par tour : médiane 22
+  information servie : chiffre:taux_acces 135, formation:désignée 88, chiffre:places 62, chiffre:candidats_ont_postule 21, metier:nommé 20, suite:nommée 19, chiffre:repartition_admis_bac_techno 17, chiffre:repartition_admis_bac_general 16, chiffre:part_acces_pro 15, chiffre:insertion_nationale_emploi_salarie_fr 14, chiffre:insertion.taux_emploi_salarie_fr_12m 14, chiffre:insertion.salaire_median_net_12m_eur 12
+  fournie par : lire_fiche (détail) 40%, chercher_formations 17%, lire_fiche 17%, trouver_formation 6%, chercher_masters 4%, chercher_connaissance 4%, metiers 2%, lire_fiche (détail) [code] 1%, sans outil retrouvé dans le tour 9% (dont tours de suite : 13 sur 59)
+  ce que la lecture de fiche apporte (chiffres servis venus de lire_fiche) : taux_acces 71, places 30, candidats_ont_postule 21, repartition_admis_bac_techno 16, repartition_admis_bac_general 16, part_acces_pro 15, insertion.taux_emploi_salarie_fr_12m 14, insertion_nationale_emploi_salarie_fr 13, insertion.salaire_median_net_12m_eur 12, part_femmes 10
+
+## B. comparer des formations nommées : 23 tours, durée médiane 85 s
+  appels de recherche par tour : médiane 2, dont utiles (ont fourni de l'information servie) 2 ; appels sans apport : 10 au total, 113 s, 0.259 USD ; appels « profil seul » (sans information servie, levier B120) : 1, 21 s
+  raisonnement avant la rédaction : médiane 2157 jetons ; informations servies par tour : médiane 22
+  information servie : chiffre:taux_acces 129, formation:désignée 75, chiffre:places 74, chiffre:candidats_ont_postule 41, chiffre:repartition_admis_bac_pro 34, chiffre:repartition_admis_bac_general 26, metier:nommé 24, chiffre:repartition_admis_bac_techno 20, chiffre:insertion_nationale_emploi_salarie_fr 13, chiffre:insertion.taux_poursuite_etudes 9, chiffre:passage_mmopk_1_ou_2_ans_national 8, chiffre:passage_pass_las_ensemble_national 8
+  fournie par : lire_fiche 40%, chercher_formations 25%, lire_fiche (détail) 14%, trouver_formation 6%, chercher_connaissance 4%, metiers 4%, suites 0%, sans outil retrouvé dans le tour 7% (dont tours de suite : 0 sur 39)
+  ce que la lecture de fiche apporte (chiffres servis venus de lire_fiche) : taux_acces 64, candidats_ont_postule 41, places 36, repartition_admis_bac_pro 34, repartition_admis_bac_general 26, repartition_admis_bac_techno 20, insertion_nationale_emploi_salarie_fr 13, insertion.taux_poursuite_etudes 9, passage_mmopk_1_ou_2_ans_national 8, passage_pass_las_ensemble_national 8
+
+## C. trouver des formations selon des critères (lieu, alternance, accessibilité) : 27 tours, durée médiane 95 s
+  appels de recherche par tour : médiane 3, dont utiles (ont fourni de l'information servie) 2 ; appels sans apport : 7 au total, 72 s, 0.267 USD ; appels « profil seul » (sans information servie, levier B120) : 0, 0 s
+  raisonnement avant la rédaction : médiane 3216 jetons ; informations servies par tour : médiane 36
+  information servie : chiffre:taux_acces 222, formation:désignée 213, chiffre:places 133, chiffre:repartition_admis_bac_pro 35, chiffre:repartition_admis_bac_techno 34, chiffre:insertion_nationale_emploi_salarie_fr 26, chiffre:part_acceptes_licence_pro 22, chiffre:part_acceptes_meme_etablissement 22, chiffre:capacite_accueil 18, chiffre:part_acceptes_licence_generale 18, chiffre:insertion.taux_emploi_salarie_fr_18m 18, chiffre:insertion.salaire_median_net_12m_eur 18
+  fournie par : chercher_formations 49%, lire_fiche (détail) 26%, lire_fiche 8%, chercher_masters 7%, chercher_connaissance 4%, lire_fiche (détail) [code] 1%, metiers 0%, sans outil retrouvé dans le tour 5% (dont tours de suite : 44 sur 49)
+  ce que la lecture de fiche apporte (chiffres servis venus de lire_fiche) : repartition_admis_bac_pro 35, repartition_admis_bac_techno 34, insertion_nationale_emploi_salarie_fr 26, part_acceptes_licence_pro 22, part_acceptes_meme_etablissement 22, part_acceptes_licence_generale 18, insertion.taux_emploi_salarie_fr_18m 18, insertion.salaire_median_net_12m_eur 18, insertion.taux_emploi_salarie_fr_6m 16, insertion.taux_emploi_salarie_fr_12m 14
+
+## D. voie d'accès et règles (santé, réforme, réorientation, passerelles) : 33 tours, durée médiane 74 s
+  appels de recherche par tour : médiane 2, dont utiles (ont fourni de l'information servie) 2 ; appels sans apport : 23 au total, 350 s, 0.885 USD ; appels « profil seul » (sans information servie, levier B120) : 2, 11 s
+  raisonnement avant la rédaction : médiane 2123 jetons ; informations servies par tour : médiane 11
+  information servie : formation:désignée 64, chiffre:taux_acces 49, chiffre:places 33, chiffre:part_acces_pro 30, section:sp-reforme-sante-a18890 17, chiffre:part_femmes 16, section:s-5a012e95 11, chiffre:part_boursiers 10, chiffre:cout.cvec_eur 9, chiffre:cout.droits_inscription_eur 9, chiffre:part_acces_general 9, section:s-d2e9d851 9
+  fournie par : lire_fiche (détail) 42%, chercher_formations 17%, chercher_connaissance 11%, suites 6%, trouver_formation 3%, lire_fiche 1%, metiers 1%, sans outil retrouvé dans le tour 20% (dont tours de suite : 18 sur 110)
+  ce que la lecture de fiche apporte (chiffres servis venus de lire_fiche) : part_acces_pro 30, part_femmes 16, taux_acces 15, places 13, part_boursiers 10, cout.cvec_eur 9, cout.droits_inscription_eur 9, part_acces_general 9, part_acces_techno 8, part_neobacheliers 7
+
+## E. coût : 9 tours, durée médiane 95 s
+  appels de recherche par tour : médiane 3, dont utiles (ont fourni de l'information servie) 1 ; appels sans apport : 7 au total, 93 s, 0.241 USD ; appels « profil seul » (sans information servie, levier B120) : 0, 0 s
+  raisonnement avant la rédaction : médiane 2461 jetons ; informations servies par tour : médiane 13
+  information servie : metier:nommé 23, formation:désignée 22, chiffre:taux_acces 16, chiffre:procedure 14, chiffre:cout.scolarite_total_eur 13, chiffre:places 11, chiffre:cout.scolarite_annuel_eur 10, section:sp-inscription-cas-general-f36520-2 4, section:esr-circulaire-bourses-2026-2027 3, section:sp-cumul-bourse-f18291 3, section:clairiere-reperes 3, chiffre:cout.droits_inscription_eur 2
+  fournie par : chercher_formations 29%, lire_fiche (détail) 23%, chercher_connaissance 22%, trouver_formation 3%, metiers 3%, sans outil retrouvé dans le tour 19% (dont tours de suite : 0 sur 28)
+  ce que la lecture de fiche apporte (chiffres servis venus de lire_fiche) : cout.scolarite_total_eur 13, cout.scolarite_annuel_eur 10, cout.droits_inscription_eur 2, cout.cvec_eur 2, candidats_ont_postule 2, part_boursiers 1, part_femmes 1
+
+## F. débouchés, métiers, salaires, insertion : 11 tours, durée médiane 75 s
+  appels de recherche par tour : médiane 2, dont utiles (ont fourni de l'information servie) 2 ; appels sans apport : 0 au total, 0 s, 0.000 USD ; appels « profil seul » (sans information servie, levier B120) : 1, 15 s
+  raisonnement avant la rédaction : médiane 3710 jetons ; informations servies par tour : médiane 23
+  information servie : metier:nommé 61, chiffre:insertion.salaire_median_net_12m_eur 54, formation:désignée 46, chiffre:taux_acces 15, chiffre:capacite_accueil 12, suite:nommée 11, chiffre:part_mention_tb 4, section:psup-formuler-voeux 2, chiffre:part_acces_general 2, chiffre:repartition_admis_bac_pro 2, chiffre:part_boursiers 2, section:m-776cd1d1 2
+  fournie par : chercher_masters 22%, metiers 20%, lire_fiche (détail) 12%, lire_fiche 5%, chercher_connaissance 2%, suites 1%, chercher_formations 1%, sans outil retrouvé dans le tour 37% (dont tours de suite : 50 sur 112)
+  ce que la lecture de fiche apporte (chiffres servis venus de lire_fiche) : insertion.salaire_median_net_12m_eur 43, repartition_admis_bac_pro 2, repartition_admis_bac_techno 1, candidats_ont_postule 1, insertion.taux_emploi_12m 1, insertion.taux_poursuite_etudes 1, taux_acces 1
+
+## G. orientation vague (je veux faire X) : 26 tours, durée médiane 62 s
+  appels de recherche par tour : médiane 1.0, dont utiles (ont fourni de l'information servie) 1.0 ; appels sans apport : 8 au total, 238 s, 0.273 USD ; appels « profil seul » (sans information servie, levier B120) : 8, 220 s
+  raisonnement avant la rédaction : médiane 2493 jetons ; informations servies par tour : médiane 3.5
+  information servie : metier:nommé 29, formation:désignée 22, chiffre:taux_acces 20, chiffre:places 12, suite:nommée 11, section:psup-examen-candidatures 5, chiffre:part_acces_pro 5, chiffre:cout.scolarite_annuel_eur 4, chiffre:candidats_ont_postule 4, chiffre:repartition_admis_bac_general 3, section:s-0dbfacc5 2, chiffre:part_neobacheliers 2
+  fournie par : chercher_formations 24%, metiers 13%, lire_fiche (détail) 12%, chercher_connaissance 10%, lire_fiche 4%, trouver_formation 2%, suites 2%, chercher_masters 1%, sans outil retrouvé dans le tour 33% (dont tours de suite : 8 sur 65)
+  ce que la lecture de fiche apporte (chiffres servis venus de lire_fiche) : part_acces_pro 5, cout.scolarite_annuel_eur 4, candidats_ont_postule 4, repartition_admis_bac_general 3, part_neobacheliers 2, cout.scolarite_total_eur 2, part_meme_academie 2, insertion_nationale_poursuivants 2, part_boursiers 2, part_acces_general 1
+
+## H. comprendre un indicateur (piège du taux d'accès) : 6 tours, durée médiane 75 s
+  appels de recherche par tour : médiane 2.5, dont utiles (ont fourni de l'information servie) 2.5 ; appels sans apport : 0 au total, 0 s, 0.000 USD ; appels « profil seul » (sans information servie, levier B120) : 0, 0 s
+  raisonnement avant la rédaction : médiane 2978 jetons ; informations servies par tour : médiane 12.5
+  information servie : chiffre:taux_acces 18, chiffre:places 12, chiffre:repartition_admis_bac_techno 8, formation:désignée 6, chiffre:candidats_ont_postule 6, chiffre:part_boursiers 5, section:psup-phase-admission 4, chiffre:candidats_ont_pu_recevoir_une_proposition 4, chiffre:part_acces_pro 3, chiffre:part_acces_techno 3, chiffre:part_meme_academie 3, chiffre:part_acces_general 2
+  fournie par : lire_fiche (détail) 54%, lire_fiche 29%, chercher_connaissance 8%, trouver_formation 6%, sans outil retrouvé dans le tour 3% (dont tours de suite : 2 sur 3)
+  ce que la lecture de fiche apporte (chiffres servis venus de lire_fiche) : taux_acces 17, places 11, repartition_admis_bac_techno 8, candidats_ont_postule 6, part_boursiers 5, candidats_ont_pu_recevoir_une_proposition 4, part_acces_pro 3, part_acces_techno 3, part_meme_academie 3, part_acces_general 2
+
+## I. école privée (sérieux, sélection, reconnaissance) : 5 tours, durée médiane 72 s
+  appels de recherche par tour : médiane 2, dont utiles (ont fourni de l'information servie) 2 ; appels sans apport : 0 au total, 0 s, 0.000 USD ; appels « profil seul » (sans information servie, levier B120) : 0, 0 s
+  raisonnement avant la rédaction : médiane 1062 jetons ; informations servies par tour : médiane 24
+  information servie : chiffre:taux_acces 24, chiffre:places 21, formation:désignée 21, chiffre:part_mention_sans_mention 7, chiffre:candidats_ont_postule 7, chiffre:cout.scolarite_total_eur 6, chiffre:part_mention_b 5, chiffre:part_mention_ab 3, chiffre:part_boursiers 3, chiffre:part_acces_techno 2, chiffre:cout.droits_inscription_eur 2, chiffre:cout.cvec_eur 2
+  fournie par : lire_fiche (détail) 59%, chercher_formations 25%, trouver_formation 9%, chercher_connaissance 2%, metiers 2%, sans outil retrouvé dans le tour 2% (dont tours de suite : 0 sur 3)
+  ce que la lecture de fiche apporte (chiffres servis venus de lire_fiche) : taux_acces 15, places 10, part_mention_sans_mention 7, candidats_ont_postule 7, cout.scolarite_total_eur 6, part_mention_b 5, part_mention_ab 3, part_boursiers 3, part_acces_techno 2, cout.droits_inscription_eur 2
+
+Total des appels de recherche sans apport à la réponse : 1028 s, 2.190 USD (sur 12 644 s et 22,016 USD).

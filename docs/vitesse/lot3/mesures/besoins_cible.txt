@@ -1,0 +1,24 @@
+# Ce qu'un outil cible aurait évité (165 tours)
+
+## 1. Chiffres servis venus d'une lecture de fiche
+
+Dans le bloc (chances, profil des admis, insertion, coût) : 1223 sur 1528 (80%).
+Hors du bloc, les plus fréquents : part_acceptes_meme_etablissement 30, part_femmes 28, part_acceptes_licence_generale 27, part_meme_academie 22, part_acceptes_licence_pro 22, part_neobacheliers 20, passage_pass_las_ensemble_national 20, passage_mmopk_1_ou_2_ans_national 19, part_admis_debut_pp 14, part_acceptes_but 13, part_acceptes_femmes 11, passage_mmopk_kinesitherapie_national 6
+
+## 2. Lectures évitables si `trouver_formation` rendait le bloc
+
+A : 5 appels, 12 s, 0.099 USD ; surcoût du bloc renvoyé 0.013 USD (supposé : 120 caractères par ligne)
+B : 2 appels, 16 s, 0.048 USD ; surcoût du bloc renvoyé 0.006 USD (supposé : 120 caractères par ligne)
+D : 2 appels, 4 s, 0.061 USD ; surcoût du bloc renvoyé 0.001 USD (supposé : 120 caractères par ligne)
+E : 2 appels, 18 s, 0.071 USD ; surcoût du bloc renvoyé 0.001 USD (supposé : 120 caractères par ligne)
+H : 3 appels, 6 s, 0.063 USD ; surcoût du bloc renvoyé 0.002 USD (supposé : 120 caractères par ligne)
+Total : 14 appels, 56 s (0.4% du temps), 0.341 USD, surcoût 0.024 USD, solde 0.317 USD.
+
+## 3. Appels de recherche sans apport à la réponse : leurs outils
+
+A : chercher_connaissance 3, mettre_a_jour_profil 3, chercher_masters (vide) 3, metiers 1, chercher_formations 1
+B : mettre_a_jour_profil 5, trouver_formation 4, chercher_formations 4, suites 4, chercher_formations (erreur) 3, chercher_connaissance 3, chercher_formations (vide) 2
+C : chercher_formations (vide) 3, metiers 2, chercher_connaissance 2, suites 1, chercher_masters 1, mettre_a_jour_profil 1
+D : chercher_connaissance 10, suites 6, chercher_formations 5, suites (erreur) 5, chercher_formations (vide) 3, mettre_a_jour_profil 2, chercher_formations (erreur) 1, metiers 1
+E : chercher_formations 3, trouver_formation 2, mettre_a_jour_profil 1, trouver_formation (vide) 1, lire_fiche 1, lister_valeurs 1, chercher_connaissance 1
+G : metiers 10, chercher_formations 4, metiers (erreur) 3, mettre_a_jour_profil 2, chercher_connaissance 2, chercher_formations (erreur) 2, lister_valeurs (erreur) 1, mettre_a_jour_profil (erreur) 1
