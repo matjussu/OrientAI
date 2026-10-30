@@ -11,6 +11,9 @@ requires-python = ">=3.12"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+# Décision de Jarvis du 29/10, après le crash de 19h01 : le tmp_path d'un test réussi est effacé dès sa fin (mesuré
+# dans _pytest/tmpdir.py, pytest 9.0.3 : « none » n'efface qu'en fin de session). Test : tests/test_pytest_retention.py.
+tmp_path_retention_policy = "failed"
 markers = [
     "golden: gate CI golden 50q (intégration, nécessite index FAISS + MISTRAL_API_KEY ; skippé sinon)",
     "integration: test d'intégration (ressources externes : index, API, réseau)",
