@@ -16,6 +16,27 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 30/10/2026, ~09h05 Paris : LOT DAUPHINE (Claudette 1), phase 0 close, contrat v0.2 accordé, construction côté données à écrire
+
+**Suite : module de construction `src/collect/sites_universite.py` (lit seulement des fichiers versionnés du dossier
+`docs/universites/dauphine/`, jamais le cache), élargissement de `SCHEMA` (`formation.espace` += `univ`, `lien.nature`
++= `poursuite_site`), champs `site_*`, ses tests et ses 7 leviers ; puis, sur le tour de Jarvis, la construction, et R0
+(test d'accès) avant tout code dans `src/v2`. Annoncer à Jarvis la première édition de `outils.py` et de `prompt.py`
+(Claudette 2 édite `pipeline.py` sur `feat/vitesse-lot3`).**
+
+- Ordre 2026-10-30-0840 ; branche `feat/dauphine-lot` (worktree `OrientIA-wt-dauphine`), partie de `main` 7abafae2 avec
+  la fusion de `docs/cartographie-dauphine` (66aa08c2), poussée. Ce qui fait foi : `docs/universites/dauphine/PHASE0-lot-dauphine.md`
+  et `docs/universites/dauphine/lot/CONTRAT-lot-dauphine.md` v0.2.
+- Décisions : U2 = C, lu en (a) (130 fiches neuves : 117 par InserSup, 13 M2 par leur M1 présent ; 12 restent dehors) ;
+  U3 = A ; U5 = C (relecture des 63 : 26 reliées, 37 « selon l'université ») ; U8 = A ; U4 hors lot ; front F2 (aucun
+  `univ:` en trame ni dans `GET /v2/fiches`) ; prompt v10 ; plafond de recette 16,50 USD (Matteo 13835, Jarvis).
+- Témoin (corrigé par Matteo) : après une L1, les poursuites L2 puis L3 sous les intitulés du site, pas de métiers.
+  B324 joué ROUGE le 30/10 (`suites` psup:25821 : 0, contrôle psup:10001 : 59).
+- À reprendre dans le module : statut de licence des pages déclaré UNE fois dans `sources_statut.csv` (famille
+  `site_dauphine`), recopié sur chaque ligne de page ; sha des pages d'onglet à figer depuis l'index du cache dans un
+  fichier versionné ; domaine des fiches neuves à prendre sur leur clé (M1 présent, ou diplôme InserSup), une fiche sans
+  domaine calculable est refusée.
+
 ## 29/10/2026, ~17h45 Paris : v2s (P2) EN PROD depuis 17h39, témoins VERTS
 
 **Suite : relire la mémoire du service une heure après (800 Mo à 16:41Z, ~600 extrapolés, cause non établie) ; la
