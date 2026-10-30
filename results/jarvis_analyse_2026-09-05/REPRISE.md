@@ -16,6 +16,31 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 30/10/2026, ~10h30 Paris : CHECKPOINT (Claudette 2), L3 recadré par les besoins, M1 codé, arrêt du code jusqu'au 04/11
+
+À reprendre de là :
+- **Réorientation de Matteo (13851) et décision de Jarvis (13854)** : pas d'éclaireur L2 maintenant ; L3 est le cœur ; les
+  éclaireurs de L2 et de L3 et UN banc commun de la v2u à la fin (environ 35 USD, vers le 12/11, sur go). Zéro dépense hors
+  banc final (embeddings du rejeu du thème refusés : lus à l'éclaireur).
+- **Carte des besoins** : `docs/vitesse/lot3/BESOINS-L3.md` (mesures `besoins.py`, `besoins_cible.py` sur
+  `feat/verificateur-chiffres`, 214162ff à d4f1295d). Le temps est dans ce que les outils laissent décider au modèle
+  (thème, lire ou non, profil, rayon, nom) ; appels sans apport 1 028 s et 2,19 USD ; l'outil cible résout la formation
+  nommée et rend son bloc (neutre en coût : bloc réel de 1 714 caractères ; justifié par la délibération seulement).
+- **L3 réécrit** (`CONCEPTION-L3.md`) : M1 santé d'office, M2 paramètres décidés par l'outil, M3 bloc de la formation
+  résolue, M4 coût et salaire à la demande, M5 ménage ; L3b profil par le code à concevoir à part.
+- **M1 FAIT** (ed8c947b) : règles de santé rendues d'office (réforme, admission en IFMK), réglé par version (v2u),
+  levier `sante_d_office_absente`, témoin sur le banc vertical (0 déclenchement en informatique et en maths). Empreintes
+  de la v2u relevées : `src_v2_sha` f1cfea42f3fc (b34235c3). Suite hors ligne : 4 400 réussis.
+- **Mesures hors ligne faites** : thème de `chercher_connaissance` rejoué en lexical (sections identiques dans les 149
+  appels, `rejeu_theme.txt`) ; taille réelle du bloc (418 fiches).
+- **Le 04/11 à 12h** : Claudette 1 envoie à Jarvis « outils-stable » avec le SHA de `feat/dauphine-lot` ; rebase de
+  `feat/vitesse-lot3` sur ce SHA (pas sur `main`), conflit attendu dans `src/api/v2.py`, empreintes de la v2u relevées de
+  nouveau ; puis M2 à M5, avec les mesures qui demandent le tour (rayon, noms résolus).
+- **D'ici le 04/11 (0 USD, sans base)** : conception de L3b (profil par le code) ; inventaire de B310 (IFSI et
+  paramédical d'office : sections présentes et manquantes).
+- **La règle de l'éclaireur L2** (c752ae28) nomme l'empreinte d'avant M1 : à réécrire avec les empreintes rebasées.
+- **Hors chantier** : PR #302 (alerte 402) prête, prod sur go de Matteo.
+
 ## 30/10/2026, ~10h Paris : chantier vitesse (Claudette 2), phase 0 faite, L1 et L2 codés, v2u déclarée, éclaireur L2 prêt
 
 Ordre 2026-10-30-0840 (Jarvis), 0 USD dépensé. Prod inchangée (v2s).
