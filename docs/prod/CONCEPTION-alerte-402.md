@@ -54,8 +54,8 @@ l'activer est un geste de prod.
   valent `null` quand il n'y a rien à dire.
 - `ok` vaut `false` si `/v1/models` rend 401 ou 403 (comme avant), si la sonde rend 401, 402 ou 403, ou si un refus réel
   est en cours. `statut` porte alors le statut du refus.
-- Un journal d'erreur `ALERTE_MISTRAL_REFUS` est écrit au premier refus d'une série (pas à chaque appel), pour la lecture
-  des journaux Railway.
+- Un journal d'erreur `ALERTE_REFUS_FOURNISSEUR fournisseur=...` (Mistral comme Scaleway) est écrit au premier refus
+  d'une série (pas à chaque appel), pour la lecture des journaux Railway.
 
 ## 3. Ce qui ne change pas
 

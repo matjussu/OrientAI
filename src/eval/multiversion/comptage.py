@@ -43,7 +43,7 @@ class RegistreRefus:
             nombre = precedent["nombre"] + 1 if en_cours else 1
             self._refus[fournisseur] = {"statut": statut, "modele": modele, "a": maintenant, "nombre": nombre}
         if nombre == 1:
-            _log.error("ALERTE_MISTRAL_REFUS fournisseur=%s statut=%s modele=%s", fournisseur, statut, modele)
+            _log.error("ALERTE_REFUS_FOURNISSEUR fournisseur=%s statut=%s modele=%s", fournisseur, statut, modele)
 
     def succes(self, fournisseur: str) -> None:
         with self._verrou:
