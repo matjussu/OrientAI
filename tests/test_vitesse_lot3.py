@@ -562,3 +562,60 @@ def test_m3_sur_la_base_identifiee_avec_bloc_ambigue_sans(monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "bloc_absent")
     assert "bloc_resolu" not in o.executer("trouver_formation", json.dumps(
         {"texte": "BUT Informatique IUT Clermont Auvergne Aubière"}), EtatConversation()).meta
+
+
+# ─────────────────────────── L3b : le profil enregistré par le code (v2u) ───────────────────────────
+
+from src.v2.profil_code import extraire  # noqa: E402
+
+
+@pytest.mark.parametrize("message,attendu", [
+    ("salut, je suis en terminale spé maths NSI a Clermont, j'ai 15 de moyenne",
+     {"niveau_actuel": "terminale", "statut": "lyceen", "voie_bac": "generale", "moyenne": 15.0,
+      "specialites": ["mathematiques", "nsi"]}),
+    ("Bonjour, mon fils est en terminale a Toulouse, bon élève (16 en maths)",
+     {"statut": "parent", "niveau_actuel": "terminale"}),                       # « 16 en maths » n'est pas une moyenne
+    ("je suis en MPSI a Fermat et je craque, je veux aller en fac de maths en L2",
+     {"niveau_actuel": "bac+1", "statut": "etudiant"}),                          # « en L2 » est une cible
+    ("j'ai arrêté la spé maths en terminale (je fais maths complémentaires)",
+     {"niveau_actuel": "terminale", "statut": "lyceen", "voie_bac": "generale",
+      "specialites": ["maths_complementaires"]}),                                 # une spé suivie dit la voie générale
+    ("je suis a Bordeaux, spé SVT physique, je pensais kiné", {"voie_bac": "generale",
+                                                              "specialites": ["physique_chimie", "svt"]}),
+    ("je suis en bac pro CIEL près de Strasbourg, j'ai 13 de moyenne, en alternance si possible",
+     {"statut": "lyceen", "voie_bac": "professionnelle", "moyenne": 13.0, "alternance": "souhaitee"}),
+])
+def test_l3b_regles(message, attendu):
+    assert extraire(message) == attendu
+
+
+def _tour_l3b(message, profil_avant=None, **kw):
+    from src.v2.profil import Profil
+    h = Horloge()
+    modele = ModeleFaux([_msg("Réponse.")], h)
+    p = Pipeline(modele, outils=OutilsConnaissance(), classifieur=FiltreFaux(), sommeil=lambda s: None, horloge=h, **kw)
+    etat = EtatConversation()
+    if profil_avant:
+        etat.profil = Profil(**profil_avant)
+    r = p.repondre(message, etat)
+    return r, etat, modele
+
+
+def test_l3b_profil_rempli_avant_le_1er_appel_et_montre_au_modele():
+    r, etat, modele = _tour_l3b("je suis en terminale spé maths NSI, 15 de moyenne", vitesse3=True)
+    assert etat.profil.moyenne == 15.0 and etat.profil.statut == "lyceen"
+    assert r["trace"]["profil_par_le_code"]["specialites"] == ["mathematiques", "nsi"]
+    assert "15" in modele.recus[0]["messages"][0]["content"]       # le prompt de système porte le profil
+
+
+def test_l3b_jamais_d_ecrasement():
+    _, etat, _ = _tour_l3b("je suis en terminale, 15 de moyenne", profil_avant={"moyenne": 12.0}, vitesse3=True)
+    assert etat.profil.moyenne == 12.0 and etat.profil.niveau_actuel == "terminale"
+
+
+def test_l3b_absent_hors_v2u_et_falsification(monkeypatch):
+    r, etat, _ = _tour_l3b("je suis en terminale, 15 de moyenne")
+    assert etat.profil.moyenne is None and "profil_par_le_code" not in r["trace"]
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "profil_par_le_modele")
+    r, etat, _ = _tour_l3b("je suis en terminale, 15 de moyenne", vitesse3=True)
+    assert etat.profil.moyenne is None                                         # le 1er test de L3b rougirait

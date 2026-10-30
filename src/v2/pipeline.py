@@ -88,7 +88,9 @@ SABOTAGES = ("fin_non_annoncee", "secours_absent", "appel_coupe_non_trace", "eti
              # L2 (v2u) : la réécriture des seuls chiffres part avec réflexion et outils, comme les autres.
              "reecriture_avec_reflexion",
              # M1 (v2u) : aucune section de santé rendue d'office, le modèle les cherche lui-même (l'ancien comportement).
-             "sante_d_office_absente")
+             "sante_d_office_absente",
+             # L3b (v2u) : le profil n'est enregistré que par le modèle (l'ancien comportement).
+             "profil_par_le_modele")
 # B305, chantier vitesse lot 3 (ordre 2026-10-30-0840, valeur arbitrée par Jarvis le 30/10) : temps qu'il doit rester
 # au tour pour tenter une réécriture. En dessous, le brouillon est servi nettoyé, exactement comme le sert le secours
 # d'une échéance pendant la réécriture (`_secours`, même `_nettoyer`, mêmes arguments) : même réponse, servie plus tôt,
@@ -726,6 +728,8 @@ class Pipeline:
 
     def _cerveau(self, message: str, etat: EtatConversation, eleve, trace: dict,
                  on_etape: Callable[[dict], None] | None, historique: list[dict]) -> str:
+        if self.vitesse3 and _sabotage() != "profil_par_le_modele":
+            self._profil_par_le_code(etat, trace)
         # v8 (lot 1 éco-gestion, B119) : la phrase de périmètre vient des outils, calculée depuis la base.
         perimetre = getattr(self.outils, "perimetre", None)
         systeme = prompts.systeme(etat.profil.pour_le_modele(), self.prompt,
@@ -805,6 +809,18 @@ class Pipeline:
             # retirer aurait déclenché la réécriture) et y ajoute la source et le sens omis.
             final = self._nettoyer(brouillon, v, etat, eleve, trace, absences=False)
         return final
+
+    def _profil_par_le_code(self, etat: EtatConversation, trace: dict) -> None:
+        """L3b (v2u, CONCEPTION-L3b.md) : les champs fermés lus dans les messages de l'élève entrent au profil avant le
+        1er appel, seulement là où le profil est encore vide (jamais d'écrasement d'une valeur du modèle ou d'un tour
+        précédent). Trace : `profil_par_le_code`."""
+        from src.v2.profil import MettreAJourProfilE5
+        from src.v2.profil_code import extraire
+        lus = extraire(" ".join(etat.messages_eleve))
+        nouveaux = {k: v for k, v in lus.items() if getattr(etat.profil, k, None) in (None, [], "")}
+        if nouveaux:
+            etat.profil = etat.profil.fusionner(MettreAJourProfilE5(**nouveaux))
+            trace["profil_par_le_code"] = nouveaux
 
     def _sante_d_office(self, etat: EtatConversation, trace: dict) -> str:
         """M1 : si les messages de l'élève touchent une voie de santé, les sections officielles des règles d'accès,
