@@ -223,9 +223,11 @@ ATTENDU_V2R = {**ATTENDU_V2P, "src_v2_sha": "bcfb243c8b67", "corpus_sha": "7854a
 # lancé depuis `git archive` de 52884e20 (src_v2_sha identique sur l'arbre ; B278 compris).
 ATTENDU_V2S = {**ATTENDU_V2R, "src_v2_sha": "6bc4f7b1fc4a", "corpus_sha": "a553acf4db99",
                "base_sha256": "a54f69f9a04255ada1d52e7eb24db21e6a60709e9b1fb64be5469192beea2d9d"}
-# Empreintes de la v2u : celles de la v2s, code relevé le 30/10 sur `git archive` de ed8c947b (B305, L2 et M1 du lot L3 ;
-# identique sur l'arbre ; avant M1 : ad8a521581d5 sur 569705c0).
-ATTENDU_V2U = {**ATTENDU_V2S, "src_v2_sha": "f1cfea42f3fc"}
+# Empreintes de la v2u : code relevé le 30/10 sur `git archive` de 8fc7fb8f (fusion du lot Dauphine, outils.py figé à
+# ec328913, dans le chantier vitesse : B305, L2 et M1 ; identique sur l'arbre ; avant la fusion : f1cfea42f3fc).
+# PROVISOIRE : base, prompt et corpus restent ceux de la v2s tant que la v2t (base 0942519dcc0e, prompt v10 à venir) n'est
+# pas déclarée ; la v2u en reprendra alors les empreintes (v2u = v2t + vitesse, décision de Jarvis du 30/10).
+ATTENDU_V2U = {**ATTENDU_V2S, "src_v2_sha": "699c671fc77e"}
 ATTENDU = ATTENDU_V2U   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
