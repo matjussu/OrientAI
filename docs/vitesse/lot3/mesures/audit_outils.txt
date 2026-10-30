@@ -1,0 +1,233 @@
+# Audit des outils du cerveau, outil par outil (0 USD)
+
+Données : 165 tours, 596 appels finis, 874 outils dont 874 rattachés à leur appel ; tours au découpage sûr : 113. Temps total 12644 s, coût total 22.016 USD (référence de phase0.txt, section 2). Prix d'entrée 2.0205 USD le million, 0.31 jeton par caractère.
+
+## 1. Liste d'outils envoyée au modèle (catalogue), outil par outil
+
+Appels finis partis AVEC la liste d'outils : 552 sur 596 (v2s 92, v2p/v2r 460). Un appel sans outils (après la 6e recherche) ne la reçoit pas.
+outil                    car. compact  jetons car. pydantic coût 165 tours   part appels du modèle
+chercher_formations              4035    1251          5796        1.203 $   5.5%              177
+chercher_masters                 1815     563          2826        0.628 $   2.9%               28
+trouver_formation                1545     479          2043        0.342 $   1.6%               81
+lire_fiche                        684     212          1190        0.236 $   1.1%              150
+comparer                          438     136           667        0.151 $   0.7%                1
+trouver_commune                   331     103           565        0.114 $   0.5%                0
+lister_valeurs                   1350     418          1578        0.275 $   1.2%                3
+mettre_a_jour_profil             2524     782          3891        0.873 $   4.0%              132
+chercher_connaissance            1186     368          1958        0.410 $   1.9%              149
+suites                           1550     480          2676        0.536 $   2.4%               63
+metiers                          1270     394          2222        0.366 $   1.7%               84
+TOTAL v2s (compact)             16750    5192         25434        5.135 $  23.3%
+(v2p/v2r compact : 14497 caractères.) La liste pèse 53% du préfixe rejoué de phase0 (section 9).
+Un caractère retiré du catalogue vaut 0.3065 USD par millier sur les 165 tours.
+
+### 1.1 Où pèse chaque outil : description et paramètres (v2s compact, caractères)
+
+chercher_formations : description 274, $defs 678 ; paramètres les plus lourds : types 997, domaines 424, filieres 230, communes 114, departements 109
+mettre_a_jour_profil : description 214, $defs 2 ; paramètres les plus lourds : specialites 264, zone_visee 249, a_eviter 204, pret_a_partir 160, interets 157
+chercher_masters : description 58, $defs 678 ; paramètres les plus lourds : domaines 424, limite 63, departements 62, secteurs 46, regions_academiques 46
+suites : description 796, $defs 2 ; paramètres les plus lourds : profil_sante 192, mention 147, concours 138, id 103
+trouver_formation : description 255, $defs 2 ; paramètres les plus lourds : types 1013, texte 52, commune 35
+lister_valeurs : description 68, $defs 2 ; paramètres les plus lourds : types 997, champ 111
+metiers : description 586, $defs 2 ; paramètres les plus lourds : famille 239, mention 98, id 93, metier 86
+chercher_connaissance : description 575, $defs 2 ; paramètres les plus lourds : theme 372, question 52
+Fusion de chercher_masters dans chercher_formations (un type « master ») : le catalogue garde ses 5 paramètres propres (mention_contient, secteurs, regions_academiques, alternance, capacite_min : 273 caractères) et perd le reste de l'outil (1542 caractères), à quelques caractères de description près (supposé).
+Description du paramètre `types` (705 caractères en v2s) répétée dans chercher_formations, trouver_formation et lister_valeurs : la dire une fois économise 0.129 USD (0.6%).
+Paramètre `theme` de chercher_connaissance : 372 caractères. Dans le code servi, il ne départage que deux sections à score fusionné ÉGAL (src/v2/connaissance.py, `chercher`, tri `(-fusion[i], theme != demandé, id)`) et route T0 vers la fiche de Claire ; ce n'est plus un filtre (`theme_filtre` jamais servi).
+Outils appelés 3 fois ou moins sur les 165 tours : ['comparer', 'trouver_commune', 'lister_valeurs'] ; leur place dans la liste coûte 0.540 USD (2.5% du coût total).
+
+### 1.2 Pistes sur le catalogue, en équivalent v2s (les 552 appels avec outils, catalogue de la prod)
+
+  retirer comparer, trouver_commune, lister_valeurs                          2119 car.    657 jetons/appel   0.733 USD ( 3.3%)
+  types décrits une fois (trouver_formation, lister_valeurs renvoient)       1336 car.    414 jetons/appel   0.462 USD ( 2.1%)
+  types décrits une fois, lister_valeurs retiré                               668 car.    207 jetons/appel   0.231 USD ( 1.0%)
+  chercher_masters fusionné dans chercher_formations (supposé)               1542 car.    478 jetons/appel   0.533 USD ( 2.4%)
+  paramètre theme de chercher_connaissance retiré                             372 car.    115 jetons/appel   0.129 USD ( 0.6%)
+  mettre_a_jour_profil retiré (profil par le code, B120)                     2524 car.    782 jetons/appel   0.873 USD ( 4.0%)
+  catalogue entier (référence)                                              16750 car.   5192 jetons/appel   5.791 USD (26.3%)
+
+## 2. Par outil : appels, erreurs, vides, taille rendue, coût d'entrée induit
+
+Vide : 0 formation (chercher_*), 0 candidat (trouver_formation), « aucune section » (chercher_connaissance), métier non résolu ou non relié (metiers), aucune suite ou chaîne non reliée (suites). Taille : texte rendu au modèle. Induit : taille x appels finis qui suivent dans le tour x prix d'entrée.
+outil                  appels refusés    erreur      vide car. méd     p90 jet. méd    p90 suiv. méd induit $   part
+chercher_formations       177       9  22 (13%)  22 (15%)     1136    4488      352   1391         2    0.466   2.1%
+lire_fiche                156       1   1 ( 1%)   0 ( 0%)    11289   19671     3500   6098         2    1.967   8.9%
+chercher_connaissance     149       3   0 ( 0%)  17 (12%)     4182    5150     1297   1596         2    0.705   3.2%
+mettre_a_jour_profil      132       2   0 ( 0%)   0 ( 0%)      160     265       50     82         2    0.036   0.2%
+metiers                    84      10   2 ( 3%)   9 (12%)     1496    4055      464   1257         2    0.163   0.7%
+trouver_formation          81       1   0 ( 0%)   1 ( 1%)     1767    2419      548    750         3    0.219   1.0%
+suites                     63       6   5 ( 9%)   4 ( 8%)     5262    6712     1631   2081         1    0.184   0.8%
+chercher_masters           28       0   0 ( 0%)   3 (11%)     6650   22859     2062   7086         2    0.296   1.3%
+lister_valeurs              3       1   0 ( 0%)   0 ( 0%)      369     369      114    114         2    0.001   0.0%
+comparer                    1       0   0 ( 0%)   0 ( 0%)     2221    2221      689    689         2    0.003   0.0%
+
+Total induit par les sorties d'outils : 4.041 USD (18.4% du coût total) ; par leurs arguments : 0.104 USD.
+Contrôle : sur les 128 tours dont tous les appels portent la liste d'outils, l'entrée croît de 1461456 jetons au-delà du 1er appel ; les sorties d'outils induites en estiment 1383664 (95%) : cohérent (le reste : textes du modèle, arguments, message de réécriture). Sur les 165 tours, la soustraction n'est pas valable : 30 appels partent sans la liste (phase0, section 11).
+Ne sont pas des appels du modèle : 6 lectures `lire_fiche` faites par le code (lecture d'office M5), comptées dans la ligne lire_fiche.
+`ids_rendus` vide n'est pas un résultat vide : metiers 74 sur 74, suites 57 sur 57, chercher_connaissance 146 sur 146 n'en rendent pas, même pleins. Les « 70 recherches vides » de phase0 (section 10) les comptaient : ce fichier les remplace par la définition par outil.
+
+### 2.1 Erreurs, regroupées par motif
+
+lire_fiche               1  identifiant de fiche inconnu
+suites                   5  suites : mention ou sigle inconnu (MIASHS, TSI)
+chercher_formations     20  filière inconnue (nom inexact)
+chercher_formations      2  commune homonyme sans département
+metiers                  2  metiers : mention de master inconnue
+
+### 2.2 Vides, regroupés par motif
+
+trouver_formation        1  0 candidat
+suites                   3  suites : chaîne non reliée
+suites                   1  suites : aucune suite (fiche hors licence)
+chercher_connaissance   17  aucune section du corpus
+chercher_formations     18  0 formation
+chercher_formations      4  0 formation (note PASS/LAS rendue)
+metiers                  4  métier : nom inexact
+metiers                  3  métier non relié à la base
+metiers                  2  métier : homonyme non tranché
+chercher_masters         3  0 formation
+
+Appels refusés au plafond des 6 recherches (MESSAGE_PLAFOND) : 33 [('metiers', 10), ('chercher_formations', 9), ('suites', 6), ('chercher_connaissance', 3), ('mettre_a_jour_profil', 2), ('lister_valeurs', 1), ('lire_fiche', 1), ('trouver_formation', 1)]
+
+### 2.3 Taille rendue selon les paramètres
+
+lire_fiche detail=False : 61 appels, 3 fiche(s) par appel en médiane, 3216 caractères par fiche (p90 4302) ; induit 0.645 USD
+lire_fiche detail=True  : 93 appels, 2 fiche(s) par appel en médiane, 6335 caractères par fiche (p90 11371) ; induit 1.322 USD
+chercher_formations non vide : 124 appels, 6 formations listées en médiane (p90 20), 219 caractères par ligne de formation (p90 279) ; limite demandée : [(20, 99), (50, 9), (30, 6), (1, 3), (10, 2)]
+chercher_connaissance : [(4, 112), (0, 17), (2, 7), (3, 5), (1, 5)] (sections rendues : nombre d'appels)
+
+## 3. Chevauchements et séquences d'outils
+
+Bigrammes dans l'ordre d'exécution du tour (profil exclu), les 15 plus fréquents :
+   62  chercher_formations -> chercher_formations
+   35  chercher_formations -> lire_fiche
+   32  chercher_connaissance -> chercher_connaissance
+   31  metiers -> metiers
+   29  trouver_formation -> lire_fiche
+   29  chercher_connaissance -> lire_fiche
+   28  trouver_formation -> trouver_formation
+   27  lire_fiche -> lire_fiche
+   25  chercher_formations -> chercher_connaissance
+   24  lire_fiche -> chercher_connaissance
+   24  chercher_connaissance -> chercher_formations
+   23  lire_fiche -> chercher_formations
+   20  suites -> suites
+   16  lire_fiche -> suites
+   15  trouver_formation -> chercher_connaissance
+Outils demandés ENSEMBLE dans un même appel (paires, profil exclu), les 10 plus fréquentes :
+   40  chercher_connaissance + chercher_formations
+   22  chercher_connaissance + lire_fiche
+   22  chercher_formations + lire_fiche
+   20  chercher_connaissance + trouver_formation
+   18  lire_fiche + suites
+   17  chercher_formations + metiers
+   16  chercher_connaissance + metiers
+   12  chercher_formations + suites
+   11  chercher_connaissance + suites
+    7  lire_fiche + metiers
+D'un appel de recherche au suivant (outil de l'appel k -> outil de l'appel k+1), les 12 plus fréquents :
+   55  chercher_formations -> lire_fiche
+   50  trouver_formation -> lire_fiche
+   41  chercher_connaissance -> lire_fiche
+   40  chercher_formations -> chercher_formations
+   26  chercher_connaissance -> chercher_formations
+   23  chercher_connaissance -> chercher_connaissance
+   19  lire_fiche -> chercher_connaissance
+   19  lire_fiche -> lire_fiche
+   15  chercher_masters -> lire_fiche
+   14  chercher_connaissance -> suites
+   14  chercher_formations -> suites
+   13  lire_fiche -> chercher_formations
+
+Recouvrements de fonction, tours qui emploient les deux :
+  trouver_formation et chercher_formations : 24 tours
+  chercher_formations et chercher_masters : 1 tours
+  metiers et suites : 13 tours
+  metiers et chercher_connaissance : 26 tours
+  suites et chercher_connaissance : 31 tours
+  lire_fiche et comparer : 1 tours
+Lectures de 2 fiches ou plus par lire_fiche (ce que fait comparer) : 106 ; comparer : 1.
+Santé : 12 tours où metiers rend une profession réglementée (chaîne PASS/LAS dans sa sortie) ; 7 d'entre eux appellent AUSSI suites « PASS » ou « LAS », qui rend la chaîne PASS/LAS.
+Fiches relues par lire_fiche dans un même tour (déjà lues par un lire_fiche précédent, souvent l'essentiel puis le détail) : 12 lectures dans 8 tours ; induit 0.093 USD (au prorata).
+
+## 4. Le « choix d'outil » dans le raisonnement (capture du 29/10, étiquette O)
+
+Paragraphes étiquetés O : 78 sur 150 dans les appels de recherche (68 distincts : le tirage est avec remise, pondéré par la longueur) ; 19 dans les rédactions et réécritures. Colonne « tirages » : nombre de tirages O qui portent le motif ; « part des O » : sur les 78 tirages O ; la borne en secondes plus bas rapporte ce nombre aux 150 tirages des recherches (comme la part de 52 % du RAPPORT).
+Thèmes passés à chercher_connaissance sur les 165 tours : [('T4', 59), ('T1', 23), ('T5', 17), ('T7', 15), ('T9', 9), ('T3', 7), ('T6', 7), (None, 7), ('T2', 5)] (T0 : 0).
+Outils nommés dans les paragraphes O : chercher_formations 22, chercher_connaissance 21, suites 17, mettre_a_jour_profil 15, lire_fiche 8, metiers 7, chercher_masters 3, comparer 3, lister_valeurs 1, trouver_formation 0, trouver_commune 0
+motif                                            tirages part des O
+thème de chercher_connaissance (T1..T9)               20        26%
+nom de filière, intitulé, nom exact                   10        13%
+lire la fiche ou non, detail                          20        26%
+rayon, distance                                       16        21%
+budget de recherches, efficacité                       7         9%
+plan d'appels, parallèle                              20        26%
+champs du profil                                      20        26%
+champ de tri                                           4         5%
+quel outil rend quoi (comparaison d'outils)            4         5%
+marque d’hésitation (Hmm, Actually, maybe, Or...)      49        63%
+Raisonnement des appels de recherche, 165 tours : 4251 s (33.6% du temps), 504417 jetons (3.114 USD). Borne haute par motif = part des 150 tirages x ce total (IC 95 % de Wilson) :
+  tout le choix d’outil (étiquette O)           78/150 : 2211 s (1875 à 2542), 1.619 USD
+  thème de chercher_connaissance (T1..T9)       20/150 :  567 s (374 à 837), 0.415 USD
+  lire la fiche ou non, detail                  20/150 :  567 s (374 à 837), 0.415 USD
+  champs du profil                              20/150 :  567 s (374 à 837), 0.415 USD
+  rayon, distance                               16/150 :  453 s (285 à 706), 0.332 USD
+  nom de filière, intitulé, nom exact           10/150 :  283 s (157 à 502), 0.208 USD
+  budget de recherches, efficacité               7/150 :  198 s (98 à 395), 0.145 USD
+  (les motifs se recouvrent : un paragraphe peut en porter plusieurs ; ne pas les additionner)
+Cinq extraits (premier tirage distinct qui porte le motif, 240 caractères) :
+  [thème de chercher_connaissance (T1..T9)] V-SAN-20.1 : « ...n masso-kinésithérapie : conditions, concours, après PASS, LAS, STAPS, licence" theme T4. Q2: "réforme des études de santé rentrée 2027 : accès aux filières de santé et paramédicales, PASS et LAS" theme T4 (or T3). I'll use T4 for both sinc »
+  [nom de filière, intitulé, nom exact] V-SAN-20.1 : « ...te near Bordeaux. Parameters: pres_de {commune: Bordeaux, rayon_km: 50 or 100}, filieres: ["Ergothérapie"]? Hmm, filières names - I don't know exact names. Better: intitule_contient "ergoth" or filieres ["Ergothérapie"]. The tool says unkno »
+  [rayon, distance] V-SAN-20.1 : « Rayon: 150 km. Hmm, one more thought: with budget serré, maybe she can't leave home. Bordeaux métropole first. The tri by distance will order them. I'll present Bordeaux ones first, then nearby. If the only ergo formation within 150 km is i »
+  [lire la fiche ou non, detail] V-INF-14.1 : « ...by establishment. I already have 3 data points (Toulouse x2, Bordeaux). I could read more fiches to get more data points. Let me read a few more MIAGE masters' fiches to gather salary info: Lille, Paris-Saclay, Rennes, Grenoble, Nantes, Orl »
+  [budget de recherches, efficacité] V-INF-01.0 : « Actually, I have limited searches per message. Let me be efficient. The two calls: suites(mention="Mathématiques") and chercher_connaissance(question="un diplômé de BUT peut-il candidater en master", theme="T2" or T3). These are independent »
+
+## 5. Arguments qui mènent à une erreur ou à un vide
+
+Filière inexacte (chercher_formations) : 20 erreurs ; noms fautifs : [('Cybersécurité, informatique et réseaux, électronique', 4), ('Services informatiques aux organisations', 3), ('Maïeutique', 3), ('Ergothérapie', 3), ('Diététique', 2), ('Cybersécurité, informatique et réseaux, ELR', 1), ('Mathématiques et informatique', 1), ('Orthophonie', 1), ('Masso-kinésithérapie', 1), ('Technologie et sciences industrielles', 1), ('ergothérapeute', 1), ('Kinésithérapie', 1), ("Manipulateur d'électroradiologie médicale", 1), ('Génie biologique', 1)]
+  l'appel suivant reprend un nom des « valeurs proches » rendues : 10 sur 20 (dont 10 avec résultat) ; les autres changent de voie (intitulé, types) ou abandonnent.
+  suggestions sans rapport, lues dans les erreurs (difflib sur la chaîne entière) : Orthophonie -> Philosophie, Graphisme ; Maïeutique -> Mécanique, Mathématiques ; Kinésithérapie -> Histoire / Géographie ; Masso-kinésithérapie -> [] (texte des erreurs, section 2.1 ci-dessus).
+  filière d'une voie santé SANS entrée post-bac (maïeutique, kiné) : 5 erreurs sans la note PASS/LAS, alors que la même demande par `intitule_contient` reçoit la note (4 fois).
+Commune homonyme sans département : 2 ([('Montreuil', 2)] ; la commune voisine de la même recherche, Villetaneuse, est en Seine-Saint-Denis comme Montreuil (93)).
+Objets imbriqués envoyés en chaîne JSON : 121 [(('chercher_formations', 'pres_de'), 105), (('chercher_formations', 'tri'), 9), (('chercher_masters', 'pres_de'), 7)] ; en objet : 0. Tous décodés par `_objets_decodes` : 0 erreur de ce fait.
+Recherches de formations à 0 résultat : 25 ; dont par intitulé ou mention : 13 [('maïeutique', 3), ('cryptographie', 2), ('INSA', 1), ('kiné', 1), ('masso', 1), ('sage-femme', 1), ('kinésithérapie', 1), ('masseur', 1), ('cybersécurité', 1), ('cyber', 1)]
+  nombre de filtres de ces recherches vides : [(2, 13), (3, 5), (4, 7)] ; avec apprentissage=true : 7
+Relances d'une même recherche où seul le rayon change : 1.
+metiers non résolus : 9 [('métier : nom inexact', 4), ('métier non relié à la base', 3), ('métier : homonyme non tranché', 2)] ; arguments : [('cybersécurité', 3), ('professeur des écoles', 2), ('ingénieur en intelligence artificielle', 1), ('enseignant', 1), ('chercheur', 1), ('cyber', 1)]
+chercher_connaissance sans section : 17 (avec thème : 15) ; la réponse dit « tous thèmes confondus » : le thème n'en est pas la cause, ce sont des sujets absents du corpus (IFSI, ergothérapie, cursus de médecine, différences BTS SIO / CIEL...).
+Dauphine (« Paris » pour l'université Dauphine) : absent des 165 tours (aucun argument ne nomme Dauphine). Mesuré ailleurs : docs/couverture/p2/mesures/b240_appels_reels.json, 2 des 171 appels réels de trouver_formation avec commune portent le signal des campus à l'étranger ; corrigé par B240, en prod depuis la v2s.
+
+## 6. Ce que les outils pourraient faire d'office : gain mesuré sur les traces
+
+6.1 Appels qui relancent le même outil après son erreur ou son vide : 40 ; dont appels qui ne font QUE ces relances (évitables si l'outil résolvait lui-même) : 26, 48 s (0.4% du temps), 0.621 USD (2.8%). Par cause :
+    filière ou commune refusée                            10 appels,    18 s, 0.217 USD, 2058 jetons de raisonnement
+    recherche de formations à 0                            9 appels,    16 s, 0.193 USD, 1005 jetons de raisonnement
+    suites non résolu                                      4 appels,     4 s, 0.125 USD, 199 jetons de raisonnement
+    metiers non résolu                                     2 appels,     4 s, 0.057 USD, 317 jetons de raisonnement
+    lire_fiche non résolu                                  1 appels,     6 s, 0.029 USD, 1221 jetons de raisonnement
+    relances mêlées à d'autres outils (l'appel resterait) : 14 [('filière ou commune refusée', 7), ('metiers non résolu', 3), ('recherche de formations à 0', 3), ('suites non résolu', 1)]
+
+6.2 Lecture d'office (essentiel) des k premiers résultats d'une recherche, rendue avec la recherche :
+    appels de recherche qui ne font que lire (lire_fiche, comparer, profil) : 78, dont 50 avec detail=true. Taille d'une fiche, médiane : essentiel 3216 caractères, détail 6436.
+    recherches et trouver_formation, k=1, essentiel : 3 appels évités, 8 s (0.1%), 0.068 USD d'appels + 0.037 USD de lectures qui ne sont plus renvoyées ; ajouté 1.120 USD ; solde -1.015 USD (-4.6%)
+    recherches et trouver_formation, k=3, essentiel : 9 appels évités, 32 s (0.3%), 0.201 USD d'appels + 0.102 USD de lectures qui ne sont plus renvoyées ; ajouté 2.955 USD ; solde -2.652 USD (-12.0%)
+    recherches et trouver_formation, k=5, essentiel : 14 appels évités, 64 s (0.5%), 0.328 USD d'appels + 0.162 USD de lectures qui ne sont plus renvoyées ; ajouté 4.530 USD ; solde -4.040 USD (-18.3%)
+    recherches et trouver_formation, k=3, détail : 39 appels évités, 158 s (1.2%), 0.894 USD d'appels + 0.495 USD de lectures qui ne sont plus renvoyées ; ajouté 5.914 USD ; solde -4.525 USD (-20.6%)
+    trouver_formation seul, k=1, essentiel : 1 appels évités, 1 s (0.0%), 0.020 USD d'appels + 0.018 USD de lectures qui ne sont plus renvoyées ; ajouté 0.423 USD ; solde -0.385 USD (-1.7%)
+    trouver_formation seul, k=1, détail : 13 appels évités, 59 s (0.5%), 0.318 USD d'appels + 0.195 USD de lectures qui ne sont plus renvoyées ; ajouté 0.847 USD ; solde -0.333 USD (-1.5%)
+    (Borne : un appel évité raccourcit aussi les appels suivants, non compté ; une fiche lue d'office et jamais regardée est comptée en coût ajouté, à la taille médiane d'une fiche.)
+
+6.3 Sorties renvoyées mais jamais citées :
+    chercher_connaissance : 482 extraits rendus, 203 cités dans la réponse finale (42%) ; les extraits jamais cités coûtent 0.358 USD induits (1.6%) (au prorata de la taille de la sortie).
+      extraits cités par rang : rang 1 82/129, rang 2 48/124, rang 3 40/117, rang 4 33/112 ; les rangs 3 et 4 coûtent 0.322 USD induits (1.5%).
+    chercher_formations : formations listées puis lues ou citées, par rang dans la liste : {'1-5': 273, '6-10': 143, '11+': 100} ; les lignes au-delà du 10e rang coûtent 0.095 USD induits (0.4%).
+    lire_fiche detail=true : 87 appels ; ce que le détail ajoute à l'essentiel (taille - fiches x 3216 car.) coûte 0.614 USD induits (2.8%) : borne haute d'un détail ciblé (champs demandés seulement). Quels champs du détail servent : non mesuré (`valeurs_designees` liste les valeurs désignables, pas les valeurs citées).
+    metiers : 72 sorties, 1549 caractères en médiane, p90 4055 ; induit 0.162 USD.
+
+6.4 Définitions des notions (« Définition : ... Ne dit pas : ... ») dans les sorties :
+    elles font 15% des caractères rendus par tous les outils (548757 sur 3580202), toutes dans lire_fiche (soit 28% de ses caractères) ; induit total 0.586 USD (2.7%) ; 612 définitions sont rendues alors que le même texte a déjà été rendu plus tôt dans le tour : induit 0.077 USD (0.3%).
+    Compteur de recherches restantes dans la sortie (P7 de la phase 0) : phase0, section 7, 16 raisonnements sur 235 évoquent le budget ; section 4 ci-dessus, 7 tirages O sur 78. Gain en secondes non séparable : supposé petit.
+
+## 7. Le temps dépend-il de la taille de l'entrée ?
+
+Délai au premier octet contre jetons d'entrée, 228 appels des jeux du 29/10 (seuls à porter `premier_octet_s`) : 0.89 s + 0.013 s par millier de jetons (R² 0.001), médiane 0.61 s. Retirer de l'entrée ne gagne donc pas de temps mesurable ; le temps suit la sortie (phase0, section 11). Les pistes sur l'entrée sont des pistes de COÛT ; celles qui retirent des appels gagnent du temps.

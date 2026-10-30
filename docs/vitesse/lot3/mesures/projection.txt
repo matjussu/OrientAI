@@ -1,0 +1,46 @@
+# Échéances projetées selon les lots (0 USD, simulation sur les 165 tours)
+
+Jetons de sortie médians : rédaction libre 2666, rédaction forcée sans outils 7132 (32 mesurées), réécriture 3266, texte seul d'une réécriture 592. Constante par appel 2.8 s.
+
+Tours complets 122 (tout mesuré) ; tours coupés 43 (appel coupé et suite estimés).
+
+## Débit 119 jetons/s
+
+scénario                                éch. complets  éch. coupés  total  méd s  p90 s
+référence (v2s)                            16 / 122      39 / 43       55   88.5  120.0
+B305 seul                                  11 / 122      32 / 43       43   88.5  120.0
+garde recherches seule                     16 / 122      35 / 43       51   88.5  120.0
+B305 + garde recherches                    11 / 122      29 / 43       40   88.5  120.0
+L2 seul                                    12 / 122      34 / 43       46   77.3  120.0
+L3 seul                                    16 / 122      38 / 43       54   82.9  120.0
+L2 + L3                                    12 / 122      34 / 43       46   75.9  120.0
+L2 + L3 + B305                             11 / 122      30 / 43       41   75.9  120.0
+L2 + L3 + B305 + garde recherches          11 / 122      27 / 43       38   75.9  120.0
+
+## Débit 150 jetons/s
+
+scénario                                éch. complets  éch. coupés  total  méd s  p90 s
+référence (v2s)                             9 / 122      28 / 43       37   73.4  120.0
+B305 seul                                   8 / 122      20 / 43       28   73.4  120.0
+garde recherches seule                      8 / 122      24 / 43       32   73.4  120.0
+B305 + garde recherches                     7 / 122      17 / 43       24   73.4  120.0
+L2 seul                                     5 / 122      23 / 43       28   63.7  120.0
+L3 seul                                     9 / 122      28 / 43       37   68.8  120.0
+L2 + L3                                     5 / 122      23 / 43       28   62.1  120.0
+L2 + L3 + B305                              5 / 122      18 / 43       23   62.1  120.0
+L2 + L3 + B305 + garde recherches           4 / 122      17 / 43       21   62.1  120.0
+
+## Débit 200 jetons/s
+
+scénario                                éch. complets  éch. coupés  total  méd s  p90 s
+référence (v2s)                             3 / 122       1 / 43        4   58.0  107.0
+B305 seul                                   3 / 122       0 / 43        3   58.0  106.9
+garde recherches seule                      3 / 122       1 / 43        4   58.0  106.7
+B305 + garde recherches                     3 / 122       0 / 43        3   58.0  104.5
+L2 seul                                     2 / 122       1 / 43        3   50.6  105.9
+L3 seul                                     2 / 122       1 / 43        3   55.3  107.0
+L2 + L3                                     1 / 122       1 / 43        2   49.4  104.5
+L2 + L3 + B305                              1 / 122       0 / 43        1   49.4  102.4
+L2 + L3 + B305 + garde recherches           1 / 122       0 / 43        1   49.4  102.4
+
+Lecture : « éch. complets » = tours qui ont fini à temps dans le banc et qui dépasseraient 120 s au débit dit ; « éch. coupés » = tours coupés dans le banc qui le resteraient (estimation). Temps plafonnés à 120 s.

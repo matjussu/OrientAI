@@ -73,12 +73,19 @@ Temps des tours coupés, par étape : RECHERCHE 1972 s (38%), appel coupé 1839 
 Durée de l'appel coupé : médiane 39 s, min 1 s, max 110 s.
 Échéances et débit, par jeu (tous appels de plus de 3 s) : v2p 27/10 banc v2q 121/s, 26/79 ; v2p 27/10 éclaireur v2q 130/s, 5/12 ; v2r 29/10 capture 128/s, 5/19 ; v2r 29/10 éclaireur (b) 131/s, 3/16 ; v2r 29/10 recette lot chiffres 138/s, 4/12 ; v2s 29/10 éclaireur (b) 2 199/s, 0/27
 
+Réponse servie à l'échéance (`Pipeline._secours`) : {'brouillon': 20, 'fiches': 16, 'vide': 7}. Un tour coupé pendant la réécriture sert DÉJÀ son premier brouillon nettoyé : la garde ne change pas ce qui est servi, elle le sert plus tôt et ne paie pas l'appel coupé.
 Garde avant la réécriture (servir le brouillon nettoyé s'il reste moins de N s) :
-  N = 20 s : 12 des 22 tours coupés pendant la réécriture auraient servi leur brouillon ; 0 des 43 réécritures finies à temps auraient été sautées
-  N = 30 s : 14 des 22 tours coupés pendant la réécriture auraient servi leur brouillon ; 0 des 43 réécritures finies à temps auraient été sautées
-  N = 45 s : 18 des 22 tours coupés pendant la réécriture auraient servi leur brouillon ; 3 des 43 réécritures finies à temps auraient été sautées
-  N = 60 s : 20 des 22 tours coupés pendant la réécriture auraient servi leur brouillon ; 8 des 43 réécritures finies à temps auraient été sautées
+  N = 20 s : 12 des 22 tours coupés pendant la réécriture répondent 119 s plus tôt au total (médiane 12 s) ; 0 des 43 réécritures finies à temps auraient été sautées
+  N = 30 s : 14 des 22 tours coupés pendant la réécriture répondent 168 s plus tôt au total (médiane 12 s) ; 0 des 43 réécritures finies à temps auraient été sautées
+  N = 45 s : 18 des 22 tours coupés pendant la réécriture répondent 333 s plus tôt au total (médiane 15 s) ; 3 des 43 réécritures finies à temps auraient été sautées
+  N = 60 s : 20 des 22 tours coupés pendant la réécriture répondent 428 s plus tôt au total (médiane 18 s) ; 8 des 43 réécritures finies à temps auraient été sautées
   temps restant au départ, tours coupés : médiane 19 s ; réécritures finies : durée médiane 25 s, p90 44 s
+
+Garde de temps sur les recherches (rédaction forcée quand T s sont écoulées). Rédaction forcée sans outils : 32 mesurées, méd. 48 s, p90 87 s ; rédaction libre : méd. 23 s, p90 49 s.
+  T = 50 s : 14 tours touchés sur 165 ; des 21 tours coupés avant leur 1re rédaction, 7 rédigeraient à temps (rédaction médiane), 0 (rédaction p90)
+  T = 60 s : 10 tours touchés sur 165 ; des 21 tours coupés avant leur 1re rédaction, 4 rédigeraient à temps (rédaction médiane), 0 (rédaction p90)
+  T = 70 s : 7 tours touchés sur 165 ; des 21 tours coupés avant leur 1re rédaction, 0 rédigeraient à temps (rédaction médiane), 0 (rédaction p90)
+  T = 80 s : 6 tours touchés sur 165 ; des 21 tours coupés avant leur 1re rédaction, 0 rédigeraient à temps (rédaction médiane), 0 (rédaction p90)
 
 ## 9. Entrée du cerveau : le préfixe renvoyé à chaque appel
 
@@ -87,7 +94,7 @@ Entrée totale 6747115 jetons ; part rejouée du 1er appel du tour (prompt, list
 
 ## 10. Recherches vides et relances
 
-Recherches de formations vides (0 résultat, sans erreur) : 70 ; appels suivants qui relancent le même outil : 21, 193 s (1.5%), 0.596 USD (2.7%).
+Recherches de formations vides (0 résultat, sans erreur) : 18 ; appels suivants qui relancent le même outil : 12, 84 s (0.7%), 0.309 USD (1.4%).
 Outils en erreur (paramètre refusé, etc.) : 30 [('chercher_formations', 22), ('suites', 5), ('metiers', 2), ('lire_fiche', 1)]
 Premier appel du tour : médiane 8.8 s, p90 31.6 s.
 

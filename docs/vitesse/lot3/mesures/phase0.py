@@ -38,6 +38,9 @@ JEUX = {
 PIN, POUT = (p / 1e6 for p in PRICES["glm-5.3"])
 LECTURES = {"lire_fiche", "comparer"}
 CHERCHE = {"trouver_formation", "chercher_formations", "chercher_masters", "chercher_connaissance", "suites", "metiers"}
+# Outils qui rendent des identifiants de formation : seuls leurs résultats sans identifiant sont des « vides ». `metiers`,
+# `suites` et `chercher_connaissance` n'en rendent jamais, même pleins (audit des outils du 30/10, §2.2).
+FORMATIONS = {"trouver_formation", "chercher_formations", "chercher_masters"}
 
 
 def cout_appel(a: dict) -> float:
@@ -298,14 +301,54 @@ def main() -> None:
     coupes_apres = [reste_au_depart(t) for t in ech if "REDACTION" in roles(t)]
     finies = [(reste_au_depart(t), sum(a["s"] for a, r in zip(t["appels"], roles(t)) if r.startswith("REECRITURE")))
               for t in rec if not t["echeance"]]
-    p("\nGarde avant la réécriture (servir le brouillon nettoyé s'il reste moins de N s) :")
+    sec = Counter(t["trace"].get("secours") for t in ech)
+    p(f"\nRéponse servie à l'échéance (`Pipeline._secours`) : {dict(sec)}. Un tour coupé pendant la réécriture sert DÉJÀ "
+      "son premier brouillon nettoyé : la garde ne change pas ce qui est servi, elle le sert plus tôt et ne paie pas "
+      "l'appel coupé.")
+    p("Garde avant la réécriture (servir le brouillon nettoyé s'il reste moins de N s) :")
     for n in (20, 30, 45, 60):
-        sauves = sum(1 for x in coupes_apres if x < n)
+        sauves = [x for x in coupes_apres if x < n]
         perdues = sum(1 for x, _ in finies if x < n)
-        p(f"  N = {n:2d} s : {sauves} des {len(coupes_apres)} tours coupés pendant la réécriture auraient servi leur "
-          f"brouillon ; {perdues} des {len(finies)} réécritures finies à temps auraient été sautées")
+        p(f"  N = {n:2d} s : {len(sauves)} des {len(coupes_apres)} tours coupés pendant la réécriture répondent "
+          f"{sum(sauves):.0f} s plus tôt au total (médiane {med(sauves):.0f} s) ; {perdues} des {len(finies)} "
+          f"réécritures finies à temps auraient été sautées")
     p(f"  temps restant au départ, tours coupés : médiane {med(coupes_apres):.0f} s ; réécritures finies : durée "
       f"médiane {med([d for _, d in finies]):.0f} s, p90 {q([d for _, d in finies], .9):.0f} s")
+
+    # Garde de temps sur les recherches : à partir de T s écoulées, le code retire les outils (MESSAGE_FIN, mécanisme
+    # existant du plafond des 6 recherches) et le prochain appel rédige. Pour chaque tour : l'appel de recherche qui
+    # PART après T serait remplacé par une rédaction ; on compte les tours touchés, et pour les tours coupés avant leur
+    # 1re rédaction, si une rédaction FORCÉE (sans outils, comme après le plafond des 6 recherches) de durée médiane ou
+    # p90 tiendrait avant 120 s. Une rédaction forcée est deux fois plus longue qu'une libre (mesuré ci-dessous).
+    red = [a["s"] for t in ok for a, r in zip(t["appels"], roles(t)) if r == "REDACTION" and not a["permis"]]
+    libre = [a["s"] for t in ok for a, r in zip(t["appels"], roles(t)) if r == "REDACTION" and a["permis"]]
+    red_med, red_p90 = med(red), q(red, .9)
+    p(f"\nGarde de temps sur les recherches (rédaction forcée quand T s sont écoulées). Rédaction forcée sans outils : "
+      f"{len(red)} mesurées, méd. {red_med:.0f} s, p90 {red_p90:.0f} s ; rédaction libre : méd. {med(libre):.0f} s, "
+      f"p90 {q(libre, .9):.0f} s.")
+    for T in (50, 60, 70, 80):
+        touches = coupes_tenus_med = coupes_tenus_p90 = 0
+        for t in ok:
+            ecoule = (t["trace"].get("latence_s") or {}).get("filtre") or 0.0
+            force_a = None
+            for a, r in zip(t["appels"], roles(t)):
+                if r.startswith("RECHERCHE") and ecoule >= T and "REDACTION" not in roles(t)[:t["appels"].index(a)]:
+                    force_a = ecoule
+                    break
+                if r == "REDACTION":
+                    break
+                ecoule += a["s"]
+            if force_a is None and t["echeance"] and "REDACTION" not in roles(t) and ecoule >= T:
+                force_a = ecoule          # coupé pendant un appel parti après T
+            if force_a is None:
+                continue
+            touches += 1
+            if t["echeance"] and "REDACTION" not in roles(t):
+                coupes_tenus_med += force_a + red_med <= 120
+                coupes_tenus_p90 += force_a + red_p90 <= 120
+        n_avant = sum(1 for t in ech if "REDACTION" not in roles(t))
+        p(f"  T = {T} s : {touches} tours touchés sur {len(ok)} ; des {n_avant} tours coupés avant leur 1re rédaction, "
+          f"{coupes_tenus_med} rédigeraient à temps (rédaction médiane), {coupes_tenus_p90} (rédaction p90)")
 
     # ---- 9. Entrée : préfixe fixe renvoyé à chaque appel
     p("\n## 9. Entrée du cerveau : le préfixe renvoyé à chaque appel\n")
@@ -328,7 +371,7 @@ def main() -> None:
         outils = t["outils"]
         groupes = [(a, a.get("indices")) for a in t["appels"] if a.get("indices") is not None]
         for k, (a, idx) in enumerate(groupes[:-1]):
-            vid = {outils[i]["nom"] for i in idx if outils[i]["nom"] in CHERCHE - {"chercher_connaissance"}
+            vid = {outils[i]["nom"] for i in idx if outils[i]["nom"] in FORMATIONS
                    and outils[i].get("execute", True) and not outils[i].get("ids_rendus") and not outils[i].get("erreur")}
             vides += len(vid)
             a2, idx2 = groupes[k + 1]
