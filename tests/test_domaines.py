@@ -233,6 +233,10 @@ def test_aucun_secondaire_ne_repete_un_principal():
     with (RACINE / "data/reference/domaines/principal_supplementaire.csv").open(encoding="utf-8") as fh:
         sup = [x["filiere"] for x in csv.DictReader(fh, delimiter=";") if x["statut"] == "valide"]
     a_relire -= {r[0] for r in con.execute("SELECT id FROM formation WHERE filiere IN (%s)" % ",".join("?" * len(sup)), sup)}
+    # Lot Dauphine, v2t (conception B et B330, accords de Jarvis du 30/10) : les fiches nées d'un site d'université sont
+    # rangées dans la branche dom:site, dont l'affichage reste « propose » ; elles n'ont pas de bloc, par décision. Base
+    # 0942519dcc0e (30/10) : 130 fiches, lues dans la base.
+    a_relire |= {r[0] for r in con.execute("SELECT id FROM formation WHERE espace = 'univ'")}
     assert len(blocs) == len(ids) and {i for i, b in blocs.items() if not b} == a_relire
     for b in blocs.values():
         if b:

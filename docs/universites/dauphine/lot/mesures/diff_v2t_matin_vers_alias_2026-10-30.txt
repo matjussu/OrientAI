@@ -1,0 +1,10 @@
+identifiant : 0 lignes seulement avant, 3 seulement après
+   + après : ('psup:25821', 'alias_recherche_site', 'MIDO', 'site:dauphine:026deb649c')
+   + après : ('psup:25822', 'alias_recherche_site', 'MIDO', 'site:dauphine:026deb649c')
+   + après : ('univ:df136697919', 'alias_recherche_site', 'MIDO', 'site:dauphine:026deb649c')
+meta : 2 lignes seulement avant, 2 seulement après
+   - avant : ('entrees', '{"bruts": {"cartographie_parcoursup_2025": "d148d030183c0e74792f3ac4c6a25ae98c36c9b4fcd8869ddec8e002c7165822", "geo_api_communes": "f1721245c89e8a836b087a45e6bfb16eb222fae3d29ae8a2513657ecb560463c", "insee_c
+   - avant : ('site_dauphine', '{"comptes": {"domaine_de_la_cle:arts": 1, "domaine_de_la_cle:droit": 18, "domaine_de_la_cle:eco_gestion": 78, "domaine_de_la_cle:informatique": 17, "domaine_de_la_cle:lettres_com": 8, "domaine_de_la_cl
+   + après : ('entrees', '{"bruts": {"cartographie_parcoursup_2025": "d148d030183c0e74792f3ac4c6a25ae98c36c9b4fcd8869ddec8e002c7165822", "geo_api_communes": "f1721245c89e8a836b087a45e6bfb16eb222fae3d29ae8a2513657ecb560463c", "insee_c
+   + après : ('site_dauphine', '{"comptes": {"alias_recherche": 3, "domaine_de_la_cle:arts": 1, "domaine_de_la_cle:droit": 18, "domaine_de_la_cle:eco_gestion": 78, "domaine_de_la_cle:informatique": 17, "domaine_de_la_cle:lettres_com"
+tables comparées : 18

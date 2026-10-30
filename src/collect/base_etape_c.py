@@ -34,7 +34,7 @@ from src.base_c import (
     ALIAS_REGIONS, CLES, CLES_GRAPHE, REGIONS, SANS_SESSION, SCHEMA, SCHEMA_GRAPHE, normaliser_departement,
 )
 from src.collect import (controles_eco, graphe_debouches, graphe_domaines, graphe_fil_maths, graphe_insertion_nationale,
-                         graphe_metiers, controles_domaine)
+                         graphe_metiers, controles_domaine, sites_universite)
 from src.collect.communes import ReferentielCommunes, cle_nom
 from src.collect.sources_officielles import RACINE, charger_verrou, chemin_verifie
 from src.collect.inclusion import TABLE as TABLE_INCLUSION, Inclusion
@@ -1249,7 +1249,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"ORIENTIA_SABOTAGE_C={sabotage!r} inconnu ; connus : {', '.join(SABOTAGES)}", file=sys.stderr)
         return 2
     sabotage_socle = graphe_debouches.sabotage()
-    suffixe = f".sabote-{sabotage}" if sabotage else (f".sabote-socle-{sabotage_socle}" if sabotage_socle else "")
+    sabotage_site = sites_universite.sabotage()
+    suffixe = f".sabote-{sabotage}" if sabotage else (f".sabote-socle-{sabotage_socle}" if sabotage_socle else
+                                                      (f".sabote-site-{sabotage_site}" if sabotage_site else ""))
     args.sortie.mkdir(parents=True, exist_ok=True)
     base = args.sortie / f"base_etape_c{suffixe}.sqlite"
     manifeste = args.sortie / f"base_etape_c{suffixe}.manifest.json"
@@ -1295,6 +1297,13 @@ def main(argv: list[str] | None = None) -> int:
     refs_metiers = graphe_metiers.ReferencesMetiers.charger()
     metiers = graphe_metiers.Metiers(constructeur_graphe, fil, graphe_metiers.Sources.charger(), refs_metiers)
     metiers.construire()
+    # Lot Dauphine (ordre 2026-10-30-0840, contrat docs/universites/dauphine/lot/CONTRAT-lot-dauphine.md) : fiches,
+    # valeurs, poursuites et métiers du site, posés APRÈS toutes les étapes du graphe (aucune ne voit une fiche univ:).
+    site = sites_universite.SiteUniversite(constructeur_graphe.g, lignes.formation, lignes.lieu, lignes.valeur,
+                                           c.centres, lire_csv(chemin_verifie("insersup")), c.affichage_sise,
+                                           c.inclusion)
+    site.construire()
+    sources += site.sources(refs.sources[sites_universite.FAMILLE])
     graphe["noeud"] = list(constructeur_graphe.g.noeud.values())
     graphe["identifiant"] = list(constructeur_graphe.g.identifiant.values())
     graphe["fait"] = list(constructeur_graphe.g.fait.values())
@@ -1317,6 +1326,7 @@ def main(argv: list[str] | None = None) -> int:
         "references_metiers": {p.name: sha256_fichier(p) for p in refs_metiers.fichiers()},
         "bruts_metiers": {k: c.verrou[k]["sha256"] for k in (graphe_metiers.SOURCE_FICHES, graphe_metiers.SOURCE_ROME,
                                                              graphe_metiers.SOURCE_RNCP)},
+        "site_dauphine": {p.relative_to(RACINE).as_posix(): sha256_fichier(p) for p in sites_universite.entrees()},
         "pages_publiques": {"manifeste": str(MANIFESTE_PAGES.relative_to(RACINE)),
                             "sha256": sha256_fichier(MANIFESTE_PAGES),
                             "empreinte_cache": c.releve_pages.get("empreinte_cache")},
@@ -1324,7 +1334,7 @@ def main(argv: list[str] | None = None) -> int:
     meta = {"commande": "python -m src.collect.base_etape_c", "contrat": "results/donnee_etape_c/CONTRACT.md v1.2",
             "sabotage": sabotage, "entrees": entrees, "comptes_construction": dict(sorted(lignes.comptes.items())),
             "exclusions": c.inclusion.exclusions_postbac, "fil_maths": fil.meta(),
-            "metiers": metiers.meta(), "insertion_nationale": nationale.meta()}
+            "metiers": metiers.meta(), "insertion_nationale": nationale.meta(), "site_dauphine": site.meta()}
     # Construction dans un fichier provisoire : une base refusée par un contrôle bloquant ne prend jamais la place
     # de la base attendue (contrat 1 : « rejeté par construction », la construction s'arrête).
     provisoire = base.with_name(base.name + ".en_construction")
@@ -1343,6 +1353,7 @@ def main(argv: list[str] | None = None) -> int:
         fautes, alarmes = graphe_debouches.controler(con, refs)
         fautes.update(controles_domaine.controler_tous(con))   # un lot par ligne de controles_lots.csv (L0), dont l'éco
         fautes.update({k: v[:5] for k, v in c.fautes_lot.items() if v})       # lot PASS/LAS : B31, bloc santé
+        fautes.update({k: v[:5] for k, v in sites_universite.controler(con).items()})   # lot Dauphine
         alarmes = constructeur_graphe.alarmes + rangement.alarmes + fil.alarmes + metiers.alarmes + alarmes
         if not refs.derive:
             fautes["T-DERIVE"] = [("référence de dérive absente : la construire par --ecrire-reference-derive",)]

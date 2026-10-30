@@ -27,25 +27,31 @@ from src.api import domaines, forme
 from src.base_c import SANS_SESSION, montre_au_modele
 
 SABOTAGES = ("fiches_appel_modele", "fiche_chiffre_invente", "fiches_sans_validation", "fiches_fichier_hors_image",
-             "fiches_c5_modifie_existant", "fiches_insertion_nationale")
+             "fiches_c5_modifie_existant", "fiches_insertion_nationale", "selon_absent_panneau")
 MAX_IDS = 50
-FORMAT_ID = re.compile(r"^(psup|psup_app|mm):[A-Za-z0-9]{1,24}$")
+FORMAT_ID = re.compile(r"^(psup|psup_app|mm|univ):[A-Za-z0-9]{1,24}$")
+# Lot Dauphine, F1 (CONCEPTION-F1.md, section 2) : une fiche née d'un site n'a aucune rubrique nationale. Ses chiffres
+# d'université vont dans le bloc additif `selon_universite`, jamais sous un libellé national (« places »).
+RAISON_UNIV = "non publié : formation propre à l'université, hors Parcoursup et MonMaster"
+# Ordre d'affichage du bloc `selon_universite` (champs du site, src/collect/sites_universite.CHAMPS_SITE).
+ORDRE_SITE = ("site_capacite", "site_programme_ue", "site_prerequis", "site_candidature", "site_regime", "site_alternance",
+              "site_langue", "site_ects", "site_stage", "site_metiers", "site_metiers_onisep")
 
 # Rubrique -> champs qui la portent, par espace (contrat, section 2.1). Une rubrique à plusieurs champs (mentions,
 # type de bac) est rendue d'une seule session et d'une seule source : celle du premier champ présent.
 RUBRIQUES: dict[str, dict[str, tuple[str, ...]]] = {
-    "taux_acces": {"psup": ("taux_acces",), "psup_app": (), "mm": ("taux_acces",)},
-    "places": {"psup": ("places",), "psup_app": ("places",), "mm": ("capacite_accueil",)},
+    "taux_acces": {"psup": ("taux_acces",), "psup_app": (), "mm": ("taux_acces",), "univ": ()},
+    "places": {"psup": ("places",), "psup_app": ("places",), "mm": ("capacite_accueil",), "univ": ()},
     "candidats": {"psup": ("candidats_ont_postule",), "psup_app": ("voeux_toutes_phases_bilan_final",),
-                  "mm": ("candidatures_campagne_precedente",)},
+                  "mm": ("candidatures_campagne_precedente",), "univ": ()},
     "mentions_admis": {"psup": ("part_mention_tbf", "part_mention_tb", "part_mention_b", "part_mention_ab",
-                                "part_mention_sans_mention"), "psup_app": (), "mm": ()},
+                                "part_mention_sans_mention"), "psup_app": (), "mm": (), "univ": ()},
     "bac_admis": {"psup": ("repartition_admis_bac_general", "repartition_admis_bac_techno",
-                           "repartition_admis_bac_pro"), "psup_app": (), "mm": ()},
+                           "repartition_admis_bac_pro"), "psup_app": (), "mm": (), "univ": ()},
     "cout": {e: ("cout.droits_inscription_eur", "cout.cvec_eur", "cout.scolarite_annuel_eur",
                  "cout.scolarite_total_eur", "cout.fourchette_min_eur", "cout.fourchette_max_eur",
                  "cout.gratuit_pour_l_apprenti", "cout.gratuit_en_apprentissage", "cout.gratuit_boursiers",
-                 "cout.texte_source") for e in ("psup", "psup_app", "mm")},
+                 "cout.texte_source") for e in ("psup", "psup_app", "mm")} | {"univ": ()},
 }
 MULTIPLES = ("mentions_admis", "bac_admis", "cout")     # rubriques rendues en liste de chiffres
 CHAMPS_LUS = tuple(sorted({c for par in RUBRIQUES.values() for champs in par.values() for c in champs}))
@@ -234,7 +240,8 @@ def fiche(con: sqlite3.Connection, id_: str, regles: dict[str, str], libelles: d
         presents = [c for c in champs if c in dispo]
         if not presents:
             raisons = [absent[c][1] for c in champs if c in absent and absent[c][1]]
-            absences.append({"rubrique": rub, "raison": raisons[0] if raisons else None})
+            absences.append({"rubrique": rub, "raison": raisons[0] if raisons else (RAISON_UNIV if espace == "univ"
+                                                                                     else None)})
             continue
         if rub in MULTIPLES and rub != "cout":
             # Une seule session et une seule source pour toute la répartition : celles du premier champ présent.
@@ -250,14 +257,36 @@ def fiche(con: sqlite3.Connection, id_: str, regles: dict[str, str], libelles: d
               "nom": forme.nom_affiche(f), "specialite": f.get("specialite"), "etablissement": f.get("etablissement"),
               "commune": f.get("commune"), "statut": statut,
               "apprentissage": espace == "psup_app" or bool(f.get("apprentissage")),
-              "type": f.get("type"), "type_libelle": f.get("type_libelle"), "domaine": None if f.get("domaine") == "non_precise" else f.get("domaine"),
+              "type": f.get("type"), "type_libelle": f.get("type_libelle"),
+              "domaine": None if f.get("domaine") in forme.DOMAINES_INTERNES else f.get("domaine"),
               "lien": forme.lien(f), "rubriques": rubriques, "absences": absences}
+    if f.get("annee"):
+        sortie["annee"] = f["annee"]
+    selon = selon_universite(con, id_, f, libelles)
+    if selon:
+        sortie["selon_universite"] = selon
     if _sabotage() == "fiches_c5_modifie_existant":
         sortie["nom"] = f"{sortie['nom']} "
     cles, rub = ajouts_c5(con, id_, f, regles, libelles, departements if departements is not None else noms_departements(con))
     sortie.update(cles)
     rubriques.update(rub)
     return sortie
+
+
+def selon_universite(con: sqlite3.Connection, id_: str, f: dict, libelles: dict[str, str]) -> list[dict]:
+    """Bloc additif F1 : les valeurs lues sur le site de l'université (champs `site_*`, portée universite), chacune avec
+    sa page en source. Rendu pour toute fiche qui en a : une fiche `univ:` comme les 21 fiches Parcoursup ou MonMaster
+    présentes sur le site. Levier `selon_absent_panneau` : une valeur sans sa source."""
+    lignes = {c: (num, texte, unite, sid) for c, num, texte, unite, sid in con.execute(
+        "SELECT champ, valeur_num, valeur_texte, unite, source_id FROM valeur_lue WHERE id = ? AND statut = 'disponible' "
+        "AND champ LIKE 'site\\_%' ESCAPE '\\'", (id_,))}   # site_* : portée universite par construction
+    out = []
+    for c in sorted(lignes, key=lambda c: (ORDRE_SITE.index(c) if c in ORDRE_SITE else len(ORDRE_SITE), c)):
+        num, texte, unite, sid = lignes[c]
+        source = None if _sabotage() == "selon_absent_panneau" else forme.source(con, sid or "", f)
+        out.append({"champ": c, "libelle": libelles.get(c) or c, "valeur": texte if texte else _valeur(num, None),
+                    "nombre": _valeur(num, None) if num is not None else None, "unite": unite, "source": source})
+    return out
 
 
 def lire(con: sqlite3.Connection, ids: list[str], appeler_modele=None) -> dict:

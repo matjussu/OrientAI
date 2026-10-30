@@ -1,0 +1,3801 @@
+{
+ "resume": {
+  "fiches_metier_site": 63,
+  "aretes_metier_formation": 143,
+  "aretes_vers_page_non_collectee": 0,
+  "fiches_metier_sans_lien_formation": 0,
+  "correspondance_fiches": {
+   "absent_de_la_base": 43,
+   "suppose_a_relire": 7,
+   "exact": 13
+  },
+  "metiers_texte_libre_distincts": 375,
+  "correspondance_texte_libre": {
+   "absent_de_la_base": 305,
+   "exact": 31,
+   "suppose_a_relire": 39
+  },
+  "aretes_vers_formation_presente_en_base": 5
+ },
+ "par_mention_presente": {
+  "informatique": {
+   "diplome_national": "dn:master:INFORMATIQUE",
+   "metiers_site": 10,
+   "reconnus_dans_la_base": [
+    "Analyste quantitatif",
+    "Data scientist",
+    "Ingénieur Recherche et Développement",
+    "chef de projet informatique"
+   ],
+   "relies_a_ce_diplome_dans_la_base": [
+    "Analyste quantitatif",
+    "Ingénieur Recherche et Développement",
+    "chef de projet informatique"
+   ],
+   "absents_de_la_base": [
+    "Associate",
+    "Consultant en aide à la décision",
+    "Enseignant-chercheur ou chercheur",
+    "R&D - Data Scientist",
+    "consultant Business Intelligence (BI)",
+    "consultant en informatique pour la finance"
+   ],
+   "metiers_du_diplome_dans_la_base": 31
+  },
+  "miage": {
+   "diplome_national": "dn:master:METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES MIAGE",
+   "metiers_site": 13,
+   "reconnus_dans_la_base": [
+    "Consultant en business intelligence",
+    "Data scientist",
+    "Ingénieur Big Data",
+    "chef de projet informatique",
+    "data analyst"
+   ],
+   "relies_a_ce_diplome_dans_la_base": [
+    "Consultant en business intelligence",
+    "chef de projet informatique"
+   ],
+   "absents_de_la_base": [
+    "Analyste développeur",
+    "Business analyst",
+    "Chargé de gestion des risques",
+    "Chef de projet IT",
+    "Consultant en Business Intelligence (BI)",
+    "Ingénieur d'étude",
+    "Ingénieur d’étude",
+    "consultant Business Intelligence (BI)"
+   ],
+   "metiers_du_diplome_dans_la_base": 12
+  },
+  "mathematiques-et-applications": {
+   "diplome_national": "dn:master:MATHEMATIQUES ET APPLICATIONS",
+   "metiers_site": 15,
+   "reconnus_dans_la_base": [
+    "Analyste quantitatif",
+    "Data scientist",
+    "Gestionnaire Actif-Passif",
+    "Gestionnaire des risques",
+    "Ingénieur Recherche et Développement",
+    "trader"
+   ],
+   "relies_a_ce_diplome_dans_la_base": [
+    "Analyste quantitatif",
+    "Data scientist",
+    "Gestionnaire Actif-Passif",
+    "Ingénieur Recherche et Développement"
+   ],
+   "absents_de_la_base": [
+    "Actuaire dans le domaine de l'assurance et la réasssurance",
+    "Associate",
+    "Consultant en actuariat",
+    "Gestionnaire d’actifs et de fonds de pension",
+    "R&D - Data Scientist",
+    "actuaire dans le domaine de l'assurance et de la réassurance",
+    "contrôleur des risques",
+    "data scientist en assurance ou en banque",
+    "risk manager"
+   ],
+   "metiers_du_diplome_dans_la_base": 14
+  }
+ },
+ "graphe": [
+  {
+   "metier_site": "Comment devenir actuaire dans le domaine de l'assurance et de la réassurance ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/actuaire-en-assurance-et-reassurance",
+   "consulte_le": "2026-10-22T12:49:41+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-actuariat",
+     "texte": "Master Actuariat",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications",
+     "texte": "Master Mathématiques et Applications",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir analyste développeur ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/analyste-developpeur",
+   "consulte_le": "2026-10-22T12:49:41+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/miage",
+     "texte": "Master MIAGE",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir analyste ESG ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/analyste-esg",
+   "consulte_le": "2026-10-22T12:48:29+00:00",
+   "correspondance_base": "suppose_a_relire",
+   "metiers_base": [
+    {
+     "id": "met:MET.397",
+     "libelle": "analyste financier/ère et ESG",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:COMPTABILITE CONTROLE AUDIT",
+      "dn:master:ECONOMIE DE L ENTREPRISE ET DES MARCHES",
+      "dn:master:FINANCE",
+      "dn:master:MONNAIE BANQUE FINANCE ASSURANCE"
+     ]
+    },
+    {
+     "id": "met:MET.397",
+     "libelle": "analyste financier/ère et ESG",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:COMPTABILITE CONTROLE AUDIT",
+      "dn:master:ECONOMIE DE L ENTREPRISE ET DES MARCHES",
+      "dn:master:FINANCE",
+      "dn:master:MONNAIE BANQUE FINANCE ASSURANCE"
+     ]
+    }
+   ],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-politiques-entreprises-et-responsabilites-sociales",
+     "texte": "Master 2 - Politiques d'entreprises et responsabilités sociales",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/economie-finance/m2-energie-finance-carbone",
+     "texte": "Master 2 - Énergie, Finance, Carbone",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/politiques-publiques",
+     "texte": "Master Politiques publiques",
+     "collectee": true,
+     "statut_base": null,
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/finance/m2-finance-impact-technologie",
+     "texte": "Master Banque et finance",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir analyste financier ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/analyste-financier",
+   "consulte_le": "2026-10-22T12:46:52+00:00",
+   "correspondance_base": "suppose_a_relire",
+   "metiers_base": [
+    {
+     "id": "met:MET.397",
+     "libelle": "analyste financier/ère et ESG",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:COMPTABILITE CONTROLE AUDIT",
+      "dn:master:ECONOMIE DE L ENTREPRISE ET DES MARCHES",
+      "dn:master:FINANCE",
+      "dn:master:MONNAIE BANQUE FINANCE ASSURANCE"
+     ]
+    }
+   ],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/economie-finance",
+     "texte": "en Finance ou en Économie.",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/finance",
+     "texte": "Master Finance",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir analyste investissement ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/analyste-investissement",
+   "consulte_le": "2026-10-22T12:47:22+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/finance",
+     "texte": "Master Finance",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/economie-finance",
+     "texte": "Master Economie et Finance",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir analyste merger & acquisition ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/analyste-merger-acquisition",
+   "consulte_le": "2026-10-22T12:46:53+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/finance",
+     "texte": "Master en Finance",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/finance/m2-management-financier-de-entreprise",
+     "texte": "Master Management Financier de l'Entreprise",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/economie-finance",
+     "texte": "Master Economie et Finance",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir analyste Private Equity ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/analyste-private-equity",
+   "consulte_le": "2026-10-22T12:46:54+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/finance/m2-finance-entreprise-et-ingenierie-financiere",
+     "texte": "Finance d’entreprise et ingénierie financière",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/finance",
+     "texte": "Master en Finance",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/economie-finance",
+     "texte": "Master Economie et Finance",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir analyste quantitatif ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/analyste-quantitatif",
+   "consulte_le": "2026-10-22T12:49:43+00:00",
+   "correspondance_base": "exact",
+   "metiers_base": [
+    {
+     "id": "met:MET.8220",
+     "libelle": "ingénieur/e financier/ère",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:FINANCE",
+      "dn:master:INFORMATIQUE",
+      "dn:master:MATHEMATIQUES APPLIQUEES STATISTIQUE",
+      "dn:master:MATHEMATIQUES ET APPLICATIONS",
+      "dn:master:MATHEMATIQUES ET INFORMATIQUE APPLIQUEES AUX SCIENCES HUMAINES ET SOCIALES MIASHS",
+      "dn:master:MONNAIE BANQUE FINANCE ASSURANCE"
+     ]
+    }
+   ],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/economie-finance/m2-ingenierie-economique-et-financiere",
+     "texte": "Master 2 Ingénierie Statistique et Financière",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-mathematiques-assurance-economie-et-finance",
+     "texte": "Mathématiques de l'Assurance de l'Économie et de la Finance",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-intelligence-artificielle-systemes-donnees",
+     "texte": "IASD - Mathématiques",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-ingenierie-statistique-et-financiere",
+     "texte": "Master 2 Ingénierie Statistique et Financière",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir asset manager ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/asset-manager",
+   "consulte_le": "2026-10-22T12:46:55+00:00",
+   "correspondance_base": "exact",
+   "metiers_base": [
+    {
+     "id": "met:MET.660",
+     "libelle": "gérant/e de portefeuille",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:FINANCE",
+      "dn:master:MONNAIE BANQUE FINANCE ASSURANCE"
+     ]
+    }
+   ],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/finance/m2-gestion-actifs-asset-management",
+     "texte": "un Master Finance spécialisation asset management",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/finance",
+     "texte": "Master Finance",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/economie-finance",
+     "texte": "Master Economie et Finance",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir Assistant Parlementaire ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/assistant-parlementaire",
+   "consulte_le": "2026-10-22T12:48:31+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/droit/m2-droit-du-plaidoyer-et-affaires-publiques",
+     "texte": "Master 2 Droit du Plaidoyer et Affaires Publiques",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/droit-public",
+     "texte": "Master Droit public",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir auditeur interne ou externe ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/auditeur-interne-ou-externe",
+   "consulte_le": "2026-10-22T12:47:24+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/comptabilite-controle-audit",
+     "texte": "Master Comptabilité, contrôle, audit",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/controle-audit-reporting-financier",
+     "texte": "Master Contrôle, Audit, Reporting Financier",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir avocat fiscaliste ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/avocat-fiscaliste",
+   "consulte_le": "2026-10-22T12:47:24+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters",
+     "texte": "Master Droit",
+     "collectee": true,
+     "statut_base": null,
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/droit-des-affaires",
+     "texte": "Master en Droit des Affaires",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir broker?",
+   "url": "https://dauphine.psl.eu/formations/metiers/broker",
+   "consulte_le": "2026-10-22T12:47:11+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/finance",
+     "texte": "master Finance",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/finance/m2-financial-markets",
+     "texte": "Financial markets",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/economie-finance",
+     "texte": "Master Economie et Finance",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir Business Developer ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/business-developer",
+   "consulte_le": "2026-10-22T12:48:30+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/management-et-organisations",
+     "texte": "Master Management & Organisations",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/management-et-organisations/m2-business-transformation",
+     "texte": "Business Transformation",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/management-et-organisations/m2-business-consulting-and-digital-organization",
+     "texte": "Business Consulting and Digital Organization",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir Chargé d'Accès au Marché ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/charge-dacces-au-marche",
+   "consulte_le": "2026-10-22T12:49:09+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/economie-et-gestion-de-la-sante/m2-evaluation-medico-economique-et-acces-marche",
+     "texte": "Master 2 Évaluation Médico-Économique et Accès Marché",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir Chargé de Lobbying ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/charge-de-lobbying",
+   "consulte_le": "2026-10-22T12:49:12+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/droit/m2-droit-du-plaidoyer-et-affaires-publiques",
+     "texte": "Master 2 Droit du Plaidoyer et Affaires Publiques",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir chargé de mission en affaires publiques ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/charge-de-mission-en-affaires-publiques",
+   "consulte_le": "2026-10-22T12:46:56+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/politiques-publiques",
+     "texte": "Master Politiques publiques",
+     "collectee": true,
+     "statut_base": null,
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-politiques-publiques-et-opinion",
+     "texte": "Politiques publiques et opinion",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir chargé de missions en affaires européennes ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/charge-de-missions-en-affaires-europeennes",
+   "consulte_le": "2026-10-22T12:47:26+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/affaires-internationales-et-developpement",
+     "texte": "master Affaires internationales",
+     "collectee": true,
+     "statut_base": null,
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/affaires-internationales-et-developpement/m2-affaires-internationales-matieres-premieres-strategies-212",
+     "texte": "master Affaires internationales",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir chargé de recrutement ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/charge-de-recrutement",
+   "consulte_le": "2026-10-22T12:47:13+00:00",
+   "correspondance_base": "exact",
+   "metiers_base": [
+    {
+     "id": "met:MET.756",
+     "libelle": "responsable du recrutement",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:ECONOMIE DU TRAVAIL ET DES RESSOURCES HUMAINES",
+      "dn:master:GESTION DES RESSOURCES HUMAINES"
+     ]
+    }
+   ],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/management-des-ressources-humaines",
+     "texte": "Management des ressources humaines",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir chargé d’études en sciences sociales?",
+   "url": "https://dauphine.psl.eu/formations/metiers/charge-detudes-en-sciences-sociales",
+   "consulte_le": "2026-10-22T12:47:25+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/sciences-economiques-et-sociales",
+     "texte": "master Sciences économiques et sociales",
+     "collectee": true,
+     "statut_base": null,
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir Chargé d'Évaluation Médico-économique ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/charge-devaluation-medico-economique",
+   "consulte_le": "2026-10-22T12:49:11+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/economie-et-gestion-de-la-sante",
+     "texte": "Master en Économie et Gestion de la Santé",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir chef de projet innovation ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/chef-de-projet-innovation",
+   "consulte_le": "2026-10-22T12:46:57+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/management-innovation",
+     "texte": "Master Management de l’innovation",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir chef de projet informatique ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/chef-de-projet-it",
+   "consulte_le": "2026-10-22T12:47:00+00:00",
+   "correspondance_base": "exact",
+   "metiers_base": [
+    {
+     "id": "met:MET.203",
+     "libelle": "chef/fe de projet informatique",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:INFORMATIQUE",
+      "dn:master:METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES MIAGE"
+     ]
+    }
+   ],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/informatique",
+     "texte": "Master Informatique",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/miage",
+     "texte": "Master MIAGE",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/miage/2e-annee-de-master-miage-id-en-apprentissage",
+     "texte": "MIAGE-ID en apprentissage",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/miage/m2",
+     "texte": "Master MIAGE ID/SITN",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir compliance officer ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/compliance-officer",
+   "consulte_le": "2026-10-22T12:48:34+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/droit-public/2e-annee-de-master-droit-et-regulation-des-marches-291",
+     "texte": "Droit et régulation des marchés, parcours 291.",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters",
+     "texte": "Master Droit",
+     "collectee": true,
+     "statut_base": null,
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir conseiller en gestion de patrimoine?",
+   "url": "https://dauphine.psl.eu/formations/metiers/conseiller-en-gestion-de-patrimoine",
+   "consulte_le": "2026-10-22T12:47:04+00:00",
+   "correspondance_base": "exact",
+   "metiers_base": [
+    {
+     "id": "met:MET.213",
+     "libelle": "gestionnaire de patrimoine",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:DROIT DES ASSURANCES",
+      "dn:master:FINANCE",
+      "dn:master:GESTION DE PATRIMOINE",
+      "dn:master:MONNAIE BANQUE FINANCE ASSURANCE"
+     ]
+    }
+   ],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/gestion-de-patrimoine",
+     "texte": "Gestion de patrimoine",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/gestion-de-patrimoine/m2",
+     "texte": "Master 2 Gestion du Patrimoine & Banque privée",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir Conseiller Technique ou Consultant en santé ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/conseiller-technique-ou-consultant",
+   "consulte_le": "2026-10-22T12:49:12+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/economie-et-gestion-de-la-sante",
+     "texte": "Master Économie et Gestion de la Santé",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir consultant Business Intelligence (BI) ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/consultant-business-intelligence",
+   "consulte_le": "2026-10-22T12:47:12+00:00",
+   "correspondance_base": "suppose_a_relire",
+   "metiers_base": [
+    {
+     "id": "met:MET.916",
+     "libelle": "consultant/e en informatique décisionnelle",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES MIAGE"
+     ]
+    },
+    {
+     "id": "met:MET.916",
+     "libelle": "consultant/e en informatique décisionnelle",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES MIAGE"
+     ]
+    }
+   ],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/informatique",
+     "texte": "Master Informatique",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/miage",
+     "texte": "Master MIAGE",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/miage/m2",
+     "texte": "MIAGE-ID/SITN",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/miage/2e-annee-de-master-miage-id-en-apprentissage",
+     "texte": "MIAGE-ID en apprentissage",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir Consultant CRM ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/consultant-crm",
+   "consulte_le": "2026-10-22T12:48:36+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/management-et-organisations",
+     "texte": "Master Management et Organisations",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/management-et-organisations/m2-business-consulting-and-digital-organization",
+     "texte": "Master 2 Business Consulting and Digital Organization",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/management-et-organisations/m2-strategie-et-organisations",
+     "texte": "Master 2 Stratégie et Organisations.",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir consultant Défense et Sécurité ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/consultant-defense-et-securite",
+   "consulte_le": "2026-10-22T12:47:28+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/affaires-internationales-et-developpement",
+     "texte": "master Affaires internationales et développement",
+     "collectee": true,
+     "statut_base": null,
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir consultant en actuariat ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/consultant-en-actuariat",
+   "consulte_le": "2026-10-22T12:49:42+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-actuariat",
+     "texte": "Master 2 Actuariat",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications",
+     "texte": "Master Mathématiques et Applications",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir économiste de la santé ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/consultant-en-economie-de-la-sante",
+   "consulte_le": "2026-10-22T12:47:28+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/economie-et-gestion-de-la-sante",
+     "texte": "master Économie et Gestion de la santé",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir Consultant en Management et en Organisation ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/consultant-en-management-et-en-organisation",
+   "consulte_le": "2026-10-22T12:48:28+00:00",
+   "correspondance_base": "suppose_a_relire",
+   "metiers_base": [
+    {
+     "id": "met:MET.624",
+     "libelle": "consultant/e en conduite de changement",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:BIOLOGIE",
+      "dn:master:CHIMIE",
+      "dn:master:MECANIQUE",
+      "dn:master:SCIENCES ET GENIE DES MATERIAUX"
+     ]
+    }
+   ],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/management-et-organisations",
+     "texte": "Masters en Management & Organisations",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/management-et-organisations/2e-annee-de-master-conseil-et-innovation-en-management-cim-010",
+     "texte": "Conseil et Innovation en Management",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/management-et-organisations/m2-strategie-et-organisations",
+     "texte": "Stratégie et Organisation",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir consultant en politiques urbaines?",
+   "url": "https://dauphine.psl.eu/formations/metiers/consultant-en-politiques-urbaines",
+   "consulte_le": "2026-10-22T12:47:01+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/politiques-publiques",
+     "texte": "Master Politiques publiques",
+     "collectee": true,
+     "statut_base": null,
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-politiques-urbaines-et-gouvernance-des-territoires",
+     "texte": "Politiques urbaines et gouvernance des territoires",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir consultant en transformation digitale ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/consultant-en-transformation",
+   "consulte_le": "2026-10-22T12:47:15+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/management-et-organisations",
+     "texte": "Master Management",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir consultant en informatique pour la finance ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/consultant-informatique-pour-la-finance",
+   "consulte_le": "2026-10-22T12:49:39+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/informatique",
+     "texte": "Master Informatique",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir consultant RSE ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/consultant-rse",
+   "consulte_le": "2026-10-22T12:46:55+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/politiques-publiques",
+     "texte": "Master Politiques publiques",
+     "collectee": true,
+     "statut_base": null,
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/politiques-publiques/m2-politiques-entreprises-et-responsabilites-sociales",
+     "texte": "Politiques d’Entreprises & Responsabilités Sociales",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/affaires-internationales-et-developpement/m2-organisations-soutenabilites-et-responsabilites-239",
+     "texte": "Master 2 Développement Durable et Responsabilité des Organisations",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir consultant SIRH ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/consultant-sirh",
+   "consulte_le": "2026-10-22T12:47:15+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/management-des-ressources-humaines",
+     "texte": "Management des ressources humaines",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir consultant supply chain ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/consultant-supply-chain",
+   "consulte_le": "2026-10-22T12:47:29+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/affaires-internationales-et-developpement",
+     "texte": "master Affaires internationales et développement",
+     "collectee": true,
+     "statut_base": null,
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/affaires-internationales-et-developpement/m2-supplychain-internationale",
+     "texte": "Master Supply Chain Internationale",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir contrôleur de gestion ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/controleur-de-gestion",
+   "consulte_le": "2026-10-22T12:46:47+00:00",
+   "correspondance_base": "exact",
+   "metiers_base": [
+    {
+     "id": "met:MET.410",
+     "libelle": "contrôleur/euse de gestion",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:COMPTABILITE CONTROLE AUDIT",
+      "dn:master:CONTROLE DE GESTION ET AUDIT ORGANISATIONNEL",
+      "dn:master:ECONOMIE",
+      "dn:master:FINANCE",
+      "dn:master:MANAGEMENT",
+      "dn:master:MANAGEMENT ET ADMINISTRATION DES ENTREPRISES"
+     ]
+    }
+   ],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/controle-audit-reporting-financier",
+     "texte": "Contrôle - Audit - Reporting Financier",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/comptabilite-controle-audit",
+     "texte": "Comptabilité, Contrôle, Audit",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/comptabilite-controle-audit/m1-comptabilite-controle-audit",
+     "texte": "Master Comptabilité, Contrôle, Audit",
+     "collectee": true,
+     "statut_base": "presente",
+     "base_ids": [
+      "mm:1900171MXSQE",
+      "mm:1900171M3L7T"
+     ]
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/controle-audit-reporting-financier/m2-controle-gouvernance-et-strategie",
+     "texte": "Master 2 Contrôle, gouvernance et stratégies",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir contrôleur des risques ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/controleur-des-risques",
+   "consulte_le": "2026-10-22T12:49:44+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/finance",
+     "texte": "Master Finance",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications",
+     "texte": "Master Mathématiques et applications",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir data analyst",
+   "url": "https://dauphine.psl.eu/formations/metiers/data-analyst",
+   "consulte_le": "2026-10-22T12:46:48+00:00",
+   "correspondance_base": "exact",
+   "metiers_base": [
+    {
+     "id": "met:MET.7930",
+     "libelle": "data analyst (analyste de données)",
+     "diplomes_lies_dans_la_base": [
+      "dn:but:SCIENCE DES DONNEES PARCOURS EXPLORATION ET MODELISATION STATISTIQUE",
+      "dn:but:SCIENCE DES DONNEES PARCOURS VISUALISATION CONCEPTION D OUTILS DECISIONNELS",
+      "dn:master:SCIENCE DES DONNEES"
+     ]
+    }
+   ],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/miage",
+     "texte": "Master MIAGE",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/miage/m1-miage",
+     "texte": "Méthodes Informatiques Appliquées pour la Gestion des Entreprises (MIAGE)",
+     "collectee": true,
+     "statut_base": "presente",
+     "base_ids": [
+      "mm:2500012P38ZU",
+      "mm:2500012PIR1C"
+     ]
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/quantitative-economics/m2-quantitative-economics-analysis",
+     "texte": "Quantitative Economic Analysis",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/quantitative-economics/m2-digital-economics",
+     "texte": "Data-Driven and Digital Economics",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir data scientist ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/data-scientist",
+   "consulte_le": "2026-10-22T12:33:19+00:00",
+   "correspondance_base": "exact",
+   "metiers_base": [
+    {
+     "id": "met:MET.512",
+     "libelle": "data scientist (experte en mégadonnées)",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:ECONOMETRIE STATISTIQUES",
+      "dn:master:MANAGEMENT DES SYSTEMES D INFORMATION",
+      "dn:master:MATHEMATIQUES",
+      "dn:master:MATHEMATIQUES APPLIQUEES STATISTIQUE",
+      "dn:master:MATHEMATIQUES ET APPLICATIONS",
+      "dn:master:MATHEMATIQUES ET INFORMATIQUE APPLIQUEES AUX SCIENCES HUMAINES ET SOCIALES MIASHS",
+      "dn:master:SCIENCE DES DONNEES"
+     ]
+    }
+   ],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/informatique",
+     "texte": "Master Informatique",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications",
+     "texte": "Master Mathématiques",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/miage",
+     "texte": "MIAGE",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/informatique/m2-intelligence-artificielle-systemes-donnees",
+     "texte": "IASD - Informatique classique",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/informatique/2e-annee-de-master-intelligence-artificielle-systemes-donnees-en-apprentissage",
+     "texte": "IASD - Informatique en apprentissage",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/miage/m2",
+     "texte": "MIAGE-ID/SITN",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/miage/2e-annee-de-master-miage-id-en-apprentissage",
+     "texte": "MIAGE-ID en apprentissage",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-ingenierie-statistique-et-financiere",
+     "texte": "ISF (Ingénierie Statistique et Financière)",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-intelligence-artificielle-systemes-donnees",
+     "texte": "IASD - Mathématiques",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir data scientist en assurance ou en banque ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/data-scientist-en-assurance-ou-banque",
+   "consulte_le": "2026-10-22T12:49:45+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-ingenierie-statistique-et-financiere",
+     "texte": "Master 2 Ingénierie Statistique et Financière",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir Demand Planner ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/demand-planner",
+   "consulte_le": "2026-10-22T12:49:09+00:00",
+   "correspondance_base": "exact",
+   "metiers_base": [
+    {
+     "id": "met:MET.8086",
+     "libelle": "demand planner (prévisionniste des ventes)",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:GESTION DE PRODUCTION LOGISTIQUE ACHATS"
+     ]
+    }
+   ],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/affaires-internationales-et-developpement",
+     "texte": "Master Affaires internationales et développement",
+     "collectee": true,
+     "statut_base": null,
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/affaires-internationales-et-developpement/m2-supplychain-internationale",
+     "texte": "Master 2 Supply chain internationale – 217.",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir Directeur d'incubateur de start-up ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/directeur-dincubateur-de-start-up",
+   "consulte_le": "2026-10-22T12:47:02+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/management-et-organisations",
+     "texte": "Master Management et Organisations",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/management-et-organisations/m2-entrepreunariat-et-projets-innovants",
+     "texte": "Master 2 Entreprenariat et Projets Innovants.",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir Directeur d'établissement public ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/directeur-etablissement-public",
+   "consulte_le": "2026-10-22T12:50:23+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/droit-public",
+     "texte": "Master Droit public",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/droit-public/1re-annee-de-master-droit-public",
+     "texte": "Master 1 Droit public",
+     "collectee": true,
+     "statut_base": "presente",
+     "base_ids": [
+      "mm:2500014RSNMP",
+      "mm:2500014R1MXE"
+     ]
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/droit/m2-droit-et-gestion-publique",
+     "texte": "Master 2 Droit et Gestion Publics",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir Entrepreneur social ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/entrepreneur-social",
+   "consulte_le": "2026-10-22T12:48:32+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/management-et-organisations",
+     "texte": "Master Management et Organisations",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/management-et-organisations/m2-entrepreunariat-et-projets-innovants",
+     "texte": "Master 2 Entreprenariat et Projets Innovants",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir haut cadre de la fonction publique ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/haut-cadre-de-la-fonction-publique",
+   "consulte_le": "2026-10-22T12:50:06+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/droit-public",
+     "texte": "Master Droit public",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir Human Resources Manager ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/human-resources-manager",
+   "consulte_le": "2026-10-22T12:47:16+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/management-des-ressources-humaines",
+     "texte": "Management des ressources humaines",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir ingénieur de recherche ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/ingenieur-de-recherche",
+   "consulte_le": "2026-10-22T12:47:30+00:00",
+   "correspondance_base": "suppose_a_relire",
+   "metiers_base": [
+    {
+     "id": "met:MET.702",
+     "libelle": "histologiste",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:BIOTECHNOLOGIES"
+     ]
+    },
+    {
+     "id": "met:MET.701",
+     "libelle": "microbiologiste",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:BIOTECHNOLOGIES",
+      "dn:master:MICROBIOLOGIE"
+     ]
+    },
+    {
+     "id": "met:MET.620",
+     "libelle": "halieute",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:BIODIVERSITE ECOLOGIE ET EVOLUTION",
+      "dn:master:BIOLOGIE",
+      "dn:master:ECONOMIE APPLIQUEE"
+     ]
+    }
+   ],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/management-innovation",
+     "texte": "Master Management de l’innovation",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir inspecteur de banque ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/inspecteur-de-banque",
+   "consulte_le": "2026-10-22T12:47:17+00:00",
+   "correspondance_base": "exact",
+   "metiers_base": [
+    {
+     "id": "met:MET.222",
+     "libelle": "inspecteur/trice de banque",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:COMPTABILITE CONTROLE AUDIT",
+      "dn:master:FINANCE",
+      "dn:master:MONNAIE BANQUE FINANCE ASSURANCE"
+     ]
+    }
+   ],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/controle-audit-reporting-financier",
+     "texte": "Master Contrôle, audit, reporting financier",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir juriste?",
+   "url": "https://dauphine.psl.eu/formations/metiers/juriste",
+   "consulte_le": "2026-10-22T12:33:18+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/1re-annee-de-master-droit-des-affaires-et-fiscalite",
+     "texte": "master Droit des affaires et fiscalités",
+     "collectee": true,
+     "statut_base": "presente",
+     "base_ids": [
+      "mm:2500007HNXBG"
+     ]
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/droit-public",
+     "texte": "Master Droit Public",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/droit-entreprise/2e-annee-de-master-droits-et-responsabilite-societale-des-entreprises-122",
+     "texte": "Droit et responsabilité sociétale des entreprises",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/droit-entreprise",
+     "texte": "Master Droit de l'entreprise",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/droit-des-affaires",
+     "texte": "Master Droit des affaires",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir Juriste d'entreprise ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/juriste-dentreprise",
+   "consulte_le": "2026-10-22T12:49:14+00:00",
+   "correspondance_base": "exact",
+   "metiers_base": [
+    {
+     "id": "met:MET.82",
+     "libelle": "juriste d'entreprise",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:DROIT DE L ENVIRONNEMENT ET DE L URBANISME",
+      "dn:master:DROIT DES AFFAIRES",
+      "dn:master:DROIT DES ASSURANCES",
+      "dn:master:DROIT ET MANAGEMENT DES VINS ET DES SPIRITUEUX",
+      "dn:master:DROIT PUBLIC DES AFFAIRES",
+      "dn:master:DROIT SOCIAL"
+     ]
+    }
+   ],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/1re-annee-de-master-droit-des-affaires-et-fiscalite",
+     "texte": "M1 Droit des Affaires et Fiscalité",
+     "collectee": true,
+     "statut_base": "presente",
+     "base_ids": [
+      "mm:2500007HNXBG"
+     ]
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/2e-annee-de-master-droit-des-affaires",
+     "texte": "M2 Droit des Affaires",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/droit-public/2e-annee-de-master-droit-et-regulation-des-marches-291",
+     "texte": "M2 Droit et régulation des marchés",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/droit-entreprise",
+     "texte": "Master Droit de l'entreprise",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/droit-des-affaires",
+     "texte": "Master Droit des affaires",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir juriste en assurance ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/juriste-en-assurance",
+   "consulte_le": "2026-10-22T12:48:33+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters",
+     "texte": "Droit",
+     "collectee": true,
+     "statut_base": null,
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/droit-des-affaires/2e-annee-de-master-droit-des-assurances",
+     "texte": "Droit des assurances",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir Juriste en secteur financier ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/juriste-en-secteur-financier",
+   "consulte_le": "2026-10-22T12:46:50+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/droit-entreprise/2e-annee-de-master-juriste-financier-259",
+     "texte": "juriste financier",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/droit-entreprise",
+     "texte": "Master Droit de l'entreprise",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir magistrat administratif ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/magistrat-administratif",
+   "consulte_le": "2026-10-22T12:50:05+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/droit-public",
+     "texte": "Master Droit public",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir notaire ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/notaire",
+   "consulte_le": "2026-10-22T12:46:49+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/droit-notarial/2e-annee-de-master-droit-notarial",
+     "texte": "devenir notaire",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir product owner ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/product-owner",
+   "consulte_le": "2026-10-22T12:47:32+00:00",
+   "correspondance_base": "exact",
+   "metiers_base": [
+    {
+     "id": "met:MET.7958",
+     "libelle": "product owner (responsable de produit numérique)",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:CREATION NUMERIQUE",
+      "dn:master:INFORMATIQUE"
+     ]
+    }
+   ],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/management-et-organisations",
+     "texte": "Master Management et Organisations",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir responsable commercial secteur public ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/responsable-commercial-secteur-public",
+   "consulte_le": "2026-10-22T12:49:46+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/droit/m2-droit-du-plaidoyer-et-affaires-publiques",
+     "texte": "Master 2 Droit du Plaidoyer et Affaires Publiques",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir responsable marketing digital ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/responsable-marketing-digital",
+   "consulte_le": "2026-10-22T12:47:32+00:00",
+   "correspondance_base": "suppose_a_relire",
+   "metiers_base": [
+    {
+     "id": "met:MET.8118",
+     "libelle": "responsable marketing (mercatique) (mode)",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:MARKETING VENTE",
+      "dn:master:MODE"
+     ]
+    }
+   ],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/marketing-et-strategie",
+     "texte": "master Marketing & Stratégie",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/marketing-et-strategie/master-2-strategie-marque-communication",
+     "texte": "communication marketing",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir Responsable de projets transformation ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/responsable-projets-transformation",
+   "consulte_le": "2026-10-22T12:50:21+00:00",
+   "correspondance_base": "absent_de_la_base",
+   "metiers_base": [],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/management-des-ressources-humaines",
+     "texte": "Master Management des ressources humaines",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/management-des-ressources-humaines/m1",
+     "texte": "Master 1 Management des ressources humaines",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/management-des-ressources-humaines/m2-management-strategique-des-ressources-humaines",
+     "texte": "Master 2 Management stratégique des ressources humaines",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir risk manager ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/risk-manager",
+   "consulte_le": "2026-10-22T12:47:19+00:00",
+   "correspondance_base": "suppose_a_relire",
+   "metiers_base": [
+    {
+     "id": "met:MET.555",
+     "libelle": "manager/euse de risques (risk manager)",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:FINANCE",
+      "dn:master:RISQUES ET ENVIRONNEMENT",
+      "dn:master:STATISTIQUE ET ECONOMIE DU RISQUE"
+     ]
+    }
+   ],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/controle-audit-reporting-financier",
+     "texte": "master Contrôle – audit – reporting financier",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-ingenierie-statistique-et-financiere",
+     "texte": "Master Ingénierie Statistique et Financière",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/economie-finance",
+     "texte": "Master Economie et Finance",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  },
+  {
+   "metier_site": "Comment devenir trader ?",
+   "url": "https://dauphine.psl.eu/formations/metiers/trader",
+   "consulte_le": "2026-10-22T12:47:03+00:00",
+   "correspondance_base": "exact",
+   "metiers_base": [
+    {
+     "id": "met:MET.757",
+     "libelle": "trader (opérateur/trice de marché)",
+     "diplomes_lies_dans_la_base": [
+      "dn:master:FINANCE",
+      "dn:master:MONNAIE BANQUE FINANCE ASSURANCE"
+     ]
+    }
+   ],
+   "formations_site": [
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/finance",
+     "texte": "finance",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications",
+     "texte": "mathématiques",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/finance/m1-financial-markets",
+     "texte": "Financial Markets",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/mathematiques-et-applications/m2-ingenierie-statistique-et-financiere",
+     "texte": "Master Ingénierie Statistique et Financière",
+     "collectee": true,
+     "statut_base": "absente_autre_raison",
+     "base_ids": []
+    },
+    {
+     "vers": "https://dauphine.psl.eu/formations/masters/economie-finance",
+     "texte": "Master Economie et Finance",
+     "collectee": true,
+     "statut_base": "regroupement",
+     "base_ids": []
+    }
+   ]
+  }
+ ],
+ "metiers_texte_libre": [
+  {
+   "nom": "Consultant",
+   "fiches": 8,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Business analyst",
+   "fiches": 6,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Data scientist",
+   "fiches": 6,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Contrôleur de gestion",
+   "fiches": 3,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Avocat",
+   "fiches": 3,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Risk Manager",
+   "fiches": 3,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Analyste quantitatif",
+   "fiches": 3,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Chef de projet IT",
+   "fiches": 3,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Data analyst",
+   "fiches": 3,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Chargé d’études",
+   "fiches": 2,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Conseil",
+   "fiches": 2,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Assistant Business Performance",
+   "fiches": 2,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Conseiller en gestion de patrimoine",
+   "fiches": 2,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Juriste d'entreprise",
+   "fiches": 2,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Analyste M&A",
+   "fiches": 2,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Structureur",
+   "fiches": 2,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Banquier privé",
+   "fiches": 2,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chargé d'études",
+   "fiches": 2,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Auditeur financier",
+   "fiches": 2,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Analyste Private Equity",
+   "fiches": 2,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Analyste investissement",
+   "fiches": 2,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Consultant en aide à la décision",
+   "fiches": 2,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Enseignant-chercheur ou chercheur",
+   "fiches": 2,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Ingénieur Recherche et Développement",
+   "fiches": 2,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Associate",
+   "fiches": 2,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "R&D - Data Scientist",
+   "fiches": 2,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Consultant en organisation",
+   "fiches": 2,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Consultant en transformation digitale",
+   "fiches": 2,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chef de projet PMO (Project Management Officer)",
+   "fiches": 2,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Ingénieur Big Data",
+   "fiches": 2,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Analyste développeur",
+   "fiches": 2,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chargé de gestion des risques",
+   "fiches": 2,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Consultant en Business Intelligence (BI)",
+   "fiches": 2,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Ingénieur d'étude",
+   "fiches": 2,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Trading de matières premières",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Financement de projets",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Commodity trade finance",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Trésorier d'entreprise",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Conseil en innovation sociale et entrepreneuriat",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chargé de stratégie et conduite du changement",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Carrière d’économiste et/ou de statisticien dans les organisations publiques et privées, nationales et internationales",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Consultant spécialisé dans les programmes de développement de la conception à l’évaluation (Ministères, 0rganisations Internationales, ONG)",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Responsable de projet dans l’administration nationale ou locale, dans le secteur privé et de la coopération internationale",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Carrière d’économiste dans le secteur privé ou public",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Métiers de la recherche",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chargé.e de projets RSE",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chargé.e de mission (affaires européennes, environnement...)",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Cadres dans des ONG (locales et internationales)",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Représentants et fonctionnaires au sein des institutions publiques",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chercheurs dans des think tanks et des instituts de recherche",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chefs de projet dans des organisations internationales",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Consultants en organisation",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Supply Chain Manager",
+   "fiches": 1,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Adjoint Directeur logistique",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Demand planner",
+   "fiches": 1,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Responsable des approvisionnements et de la distribution",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Directeur administratif et financier",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Responsable consolidation",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Profession d'expertise comptable ou de commissariat aux comptes",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Risk-manager",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Responsable comptable",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Auditeur externe ou interne",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Conseil en fusions-acquisitions",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Audit : KPMG, Deloitte, EY, PwC et Mazars",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Conseil : Limpidia, Econocom",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Audit et Inspection Générale : Banque Postale, Société Générale, Crédit Agricole",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Industries : Air France, Arkema",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Audit interne et externe",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Conseil en gestion des risques",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Contrôle interne",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Inspecteur-général en banque",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Contrôleur financier",
+   "fiches": 1,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Auditeur interne ou externe",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Auditeur interne et externe",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Performance Manager",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Cost & Progress manager",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "BU Cash champion/BU CAPEX champion",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Financial Controller",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Sales analysts",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Business Control Manager",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Project Controller",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Overhead Monitoring",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Direction administrative et financière",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Planification stratégique",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Expertise comptable et commissariat aux comptes",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Gestion des systèmes d'information",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Conseil en gestion et en organisation",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Audit opérationnel",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Entreprises industrielles",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Entreprises de services ou de commerce",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Cabinets d'audit et de conseil",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Administrations publiques et para-publiques",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Organismes à forme mutualiste, coopérative ou associative",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "etc.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Postes à responsabilités dans les administrations fiscales, dans les services fiscaux d’organismes publics, nationaux ou internationaux",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Juriste d’entreprises",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Juriste d’institutions privées",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Juriste d’administrations",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Juriste d'organisation privées",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Juriste en assurance",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Responsables Grands comptes chez les courtiers",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "« Risk managers » dans les entreprises industrielles et commerciales",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Avocats",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Directeurs Juridiques",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Avocats d’affaires",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Juristes d’entreprise spécialistes des dossiers européens et internationaux",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Direction fiscale",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Activités financières",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Notaire",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Family Officer",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Ingénieur patrimonial en banque ou en compagnie d'assurance",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Cadres ou dirigeants d’associations ou d’organisations non gouvernementales",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Cadres dans des organisations internationales ou européennes",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Directions développement durable ou RSE des groupes français ou internationaux",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Avocat spécialiste de RSE",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Juriste de banque ou d’assurance",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Juriste d'affaires- Fiscaliste d’entreprise",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Juriste au sein d'un cabinet d'experts-comptables",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Collaborateur de notaire",
+   "fiches": 1,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Juriste spécialisé en gestion de patrimoine",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Juriste auprès d’un promoteur immobilier",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Juriste dans une étude de généalogie",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Juriste d’entreprise",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Juriste d’autorité de régulation",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Avocat d’affaires",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Compliance Officer",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Directeurs ou adjoints de direction",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Membre de l’encadrement intermédiaire et supérieur d’un établissement ou d’un service du secteur de la santé",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Auditeur",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chargé d’études ou de mission",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Conseiller techniques auprès des instances nationales , des établissements et services, des collectivités territoriales, des bureaux d’étude",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Analyste crédit",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Audit & Conseil",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Broker",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Consultant en stratégies financières",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Gérant de portefeuille",
+   "fiches": 1,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "IT Quant",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Analyste equity",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Economiste de marché",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Graduate analyst",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Négociateur taux",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Sales",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Trader",
+   "fiches": 1,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Consultant, Consultant junior",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chargé(e) des risques financiers, chargé(e) d’études statistiques",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chargé(e) d’études actuarielles",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Assistant(e) confirmé(e),conseiller(e) junior financements alternatifs",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Auditeur financier junior",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Souscripteur en santé/prévoyance",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Souscripteur en réassurance",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Courtier en assurance",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Directions financières compagnies d’assurance",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Analyste Risque de crédit",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Analyste Risques Financiers",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Consultant en transaction services",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Financial advisory",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "vers les départements « Financial advisory », « Transaction services » ou « Systèmes d’information » de ces cabinets.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "vers une activité en entreprise (direction financière, audit interne, contrôle de gestion, middle/back-office, etc.) avec une nette prédominance pour le secteur bancaire et assurance (audit et contrôle interne).",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Analyste financier",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "High yield",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chargé(e) d’Affaires",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Coverage",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "M&A",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Analyste financements de projets",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Traders actions, produits de taux",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Analyste M&A (directions financières de grands groupes, banques d’affaires, boutiques)",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Financement de la transition énergétique",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Créateur de Fintech",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Private Equity",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Financement d’infrastructures",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Blockchain",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Assurance : Analyse et gestion des risques, gestion d'actifs",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Middle office et les fonctions support du front office",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Financement : Origination, syndication, introductions en bourse, financements structurés, financements spéciaux (trade finance)",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Conseil en gestion des risques ou auprès des banques de financement et d'investissement, développement de systèmes d'information",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Front office : Négociation, vente et structuration d'instruments financiers",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Intermédiation financière : Courtage, recherche actions et analyse financière sell-side",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Gestion d'actifs : Gestion de fond d'investissement, gestion alternative, analyse technique, analyse financière buy-side",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Finance : quantitative, valorisation d'actifs financiers et de produits dérivés, développement de progiciels financiers, gestion des risques, modélisation financière pour le trading algorithmique",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Analyse de performance",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Analyse financière",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Stratégie d'allocation d'actifs",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Trading, négociation",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Ingénierie financière",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chargé (e) de communication clientèle",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Gestion actionsPrincipalement investi en actions cotées, le gérant est amené à apprécier le couple rendement/risque de son portefeuille, ainsi que les écarts de risque (tracking error) et de rentabilité par rapport au benchmark.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Gestion produits de tauxPrincipalement investi en produits obligataires et monétaires, le gérant est amené à apprécier la maturité de ses placements (duration), l'évolution des taux d'intérêts (écart de spreads) ainsi que le rating de ses obligations corporate.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Gestion diversifiéeLe gérant est amené à rechercher une optimisation de la diversification du portefeuille en allouant ses fonds sur différentes catégories d'actifs, sur différents secteurs d'activité et différentes zones géographiques.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Gestion alternativeLe terme « gestion alternative » recouvre une diversité de stratégies, dont les deux principales sont le Private Equity et les gestions quantitatives (hedge funds).Private Equity : Essentiellement axé sur les actions non cotées, le gérant de private equity évalue la viabilité économique des entreprises dans lesquelles il investit, en portant une attention particulière aux modalités d’entrée et de sortie du capital.Gestions quantitatives : Ces stratégies reposent sur des opérations d’arbitrage, des effets de levier, la vente à découvert et l'utilisation de produits dérivés, dans le but d’obtenir des performances décorrélées des fluctuations du marché. De plus, les portefeuilles incluent depuis plusieurs années des actifs non cotés ou des fonds spécialisés dans ces actifs (infrastructures, immobilier, private equity, LBO, dettes privées). Cette diversification contribue à un mouvement de « retailisation » de ces actifs, rendant l'investissement dans des actifs non cotés plus accessible aux investisseurs individuels.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Gestion de fortune / Wealth ManagementLa gestion de fortune se décline en gestion sous mandat et en gestion conseillée, offrant un accompagnement personnalisé et adapté aux besoins spécifiques de chaque client en termes de placement et de préservation de patrimoine.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Collecte et traitement des informations financières relatives à la vie d'un portefeuille.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Construction et exploitation d'outils permettant de calculer des performances et des indicateurs de risque.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Construction d'outils et conduite d'analyses permettant d'attribuer la performance aux différents acteurs du processus d'investissement.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Validation des modèles et des résultats avec la gestion.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Mettre à disposition des Services Clients les éléments d'information et les outils de contrôle leur permettant de rendre compte de la gestion à leurs clients.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Rechercher des informations et analyser les comptes des entreprises du secteur économique visé.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Entrer en contact avec les interlocuteurs des entreprises étudiées, se rendre aux présentations.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Interpréter les résultats des modèles d'évaluation.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "S'engager sur des recommandations d'achat ou de vente.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Rédiger des études et des notes à destination des gérants.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Rechercher auprès des économistes et des analystes des prévisions conjoncturelles dans les différentes régions du monde, ainsi que les prévisions par secteur d'activité.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Travailler avec les gérants et les responsables de gestion sur les profils à adopter pour les nouveaux fonds en création.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Déterminer avec les gérants les changements d'allocation à effectuer sur leurs fonds pour améliorer la performance.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Rédiger des études à destination des gérants et de la clientèle.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Récolter les ordres d'achat et de vente des gérants.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Contacter différents brokers, négocier les prix.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Tenir compte de la situation de marché : liquidité du produit, profondeur du carnet, fonctionnement de la place sur laquelle l'ordre sera passé, utilisation du marché de blocs, …",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Assurer le suivi de la transaction et de sa livraison auprès du broker et du middle office.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Récolter les attentes de la gestion et les demandes de la clientèle.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Mettre en place ces produits : fonds coussin, fonds \"leveragés\", produits structurés, …",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Déterminer leur niveau de risque. Mettre en place des outils de modélisation, de back-testing, de pricing, …",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Analyser les marchés, sélectionner les cibles et prospecter.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Proposer des solutions adaptées aux objectifs et contraintes spécifiques des clients, élaborer en collaboration avec les services requis les contrats de gestion.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Répondre aux appels d'offre.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Organiser des présentations auprès des prospects.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Participer à l'élaboration de nouveaux produits.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Analyste infrastructure",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Financement structuré",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Transaction services",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Analyste financement de projets",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Analyste ESG",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Contrôle de gestion",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Asset manager junior",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Assistant fund manager",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Analyste financements structurés",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chargé(e) de programme en promotion immobilière",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Analyste",
+   "fiches": 1,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Conseiller en banque privée",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Ingénieur patrimonial",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Gestionnaire de portefeuille",
+   "fiches": 1,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Agent général de produits d'épargne et de prévoyance",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Consultant People and Change",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chargé de conduite du changement",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Responsable Transformation RH",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Responsable Accompagnement Managérial",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Responsable formation",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Chef de Projet Change",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Adjoint au directeur des ressources humaines",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Responsable SIRH",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chef de projets RH",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Consultanten RH",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chargé d’études RH",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Responsable-adjoint de la mobilité professionnelle et des carrières",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Responsable-adjoint ressources humaines d’unité opérationnelle",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Responsable-adjoint à la formation",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Responsable-adjoint au recrutement",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Responsable-adjoint compensation & benefits",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Responsable-adjoint des relations sociales",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Responsable-adjoint gestion des expatriés",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Consultant en Management et en Organisation",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Management de projet",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Ressources humaines",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Consultant décisionnel",
+   "fiches": 1,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Manager et entrepreneur du numérique",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Doctorant en sciences de gestion",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Consultant d’accompagnement",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chef de projet transformation (Transformation Officer)",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Entrepreneur ou entrepreneur social",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Responsable de dispositifs intrapreneuriaux",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Consultant en création et développement d’entreprise",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Développeur et animateur de tiers lieux d’innovation et d’entrepreneuriat",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Directeur de structure d’incubation ou d’acceleration",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Business developer",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Startup manager ou community builder",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "COO, CMO",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chief of staff",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "B2B Project manager",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Product manager",
+   "fiches": 1,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Chef de projet d’innovation",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Consultant en stratégie",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Analyste VC ou CVC",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Gestion de projet",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Marketing et ventes",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Développement commercial",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Technologies numériques",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Business Development Manager",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Country manager",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Project manager dans des entreprise savec des filiales dans les pays du Sud",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Les métiers du soutien au secteur privé dansles institutions internationales et les ONG",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Entrepreneuriat dans les pays du sud",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chargé.e de production",
+   "fiches": 1,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Administrateur.trice / secrétaire général.e",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Responsable de programmation",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chef.fe de projet",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Consultant / ingénierie culturelle",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Responsable du mécénat",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Responsable des partenariats",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Responsable du développement",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Responsable des publics, de la médiation, de l’accueil",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Responsable marketing / communication",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Chargé de mission pour ladirection générale (analyste,assistant DG)",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Consultant en stratégie et organisation",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Chercheur, universitaire (en organisation et stratégie)",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chef(fe) de projets innovation",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Account Manager",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Consultant(e) en innovation",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Data Analyst",
+   "fiches": 1,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Responsable financement de l’innovation",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Recherche en management de l’innovation (thèse de doctorat",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chef de produit",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Chef de projet",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Assistant responsable grands comptes",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Responsable marketing stratégique",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Chargé d’études et de recherche marketing",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Responsable de marketing opérationnel",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Enseignant-chercheur en marketing ou stratégie",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chef de produit marketing et développement",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Chef de projet retail",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chef de groupe",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Actuaire dans le domaine de l'assurance et la réasssurance",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Consultant en actuariat",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Gestionnaire Actif-Passif",
+   "fiches": 1,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Gestionnaire d’actifs et de fonds de pension",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Gestionnaire des risques",
+   "fiches": 1,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Consultant en business intelligence",
+   "fiches": 1,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Ingénieur d’étude",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Analyste ESG, Analyste extra-financier",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Responsable/chargé(e) de mission RSE",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Responsable/chargé(e) de mission développement durable",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Responsable de projet RH (diversité, handicap...)",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Responsable/chargé(e) de la prévention et de la santé au travail",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Responsable des partenariats entreprises dans une association",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Responsables des actions philanthropiques dans une entreprise",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Audit, notation sociale et environnementale",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chargé(e) de projet en économie sociale et solidaire",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Risk manager",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Enseignant et chercheur en sociologie dans les organisations publiques et privées",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chargé d’évaluation dans des organismes privés ou publics",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chargé d’enquête et d’étude dans des organismes privés ou publics",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chargé de mission dans des organismes publics",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chargé d’études dans des instituts de sondage",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Enseignant chercheur en science politique",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Consultant en cabinet de conseil",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Les métiers de l’action publique : l’Etat et ses agences, la fonction publique déconcentrée, les collectivités territoriales",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Les établissements publics, le secteur HLM et les organismes de protection sociale",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Les bureaux d’études et les cabinets de conseil en développement territorial",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Les grandes entreprises partenaires des collectivités territoriales (délégataires de services publiques, entreprises de réseau, aménageurs, constructeurs, etc.)",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Les associations (délégataires de service public, secteur de l’économie sociale et solidaire)",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "S’inscrire à un programme doctoral, en France et à l’étranger.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "S’orienter vers une carrière d’économiste professionnel dans le secteur public et parapublic (gouvernements, banques centrales) et au sein d’institutions internationales (FMI, OCDE, …)",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Obtenir un poste d’économiste quantitatif dans des entreprises privées de différents secteurs : banque, assurance, conseil, santé et énergie.",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Responsable de projet",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Enseignant-chercheur en sciences économiques et sociales",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Auditeur SI",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Consultant en cybersécurité",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Directeur des Systèmes d’Information",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "IT & Digital Performance manager",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Product owner",
+   "fiches": 1,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Chargés d’étude dans le domaine de l’innovation et de latransformation numérique",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chargés de projet dans les entreprises de réseaux ouau sein des pouvoirs publics (régulation)",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Responsables d’analyses stratégiques, marketing ouorganisationnelles",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Enseignement et recherche après un doctorat",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Cadres dirigeants d’entreprise ou d‘administration",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chargé de programmation antennes",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chef de produit digital",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Conseiller programmes",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Brand Manager",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chargé de développement",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Médiaplanneur",
+   "fiches": 1,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Chargé d’acquisition",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Consultant digital",
+   "fiches": 1,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Chargé de production",
+   "fiches": 1,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Consultant média",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Assistant de production cinéma",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Consultant en management et organisation digitale",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chargé de relations distributeur",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Consultant marketing digital",
+   "fiches": 1,
+   "correspondance": "suppose_a_relire"
+  },
+  {
+   "nom": "Chef de publicité",
+   "fiches": 1,
+   "correspondance": "exact"
+  },
+  {
+   "nom": "Data strategist",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Chef de projet Marketing",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Gestionnaire de projet IA",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Agent d’accompagnement au changement",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Spécialiste des interfaces hommes /machines",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Responsable de la compliance et de l’éthique de l’IA",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  },
+  {
+   "nom": "Auditeurs des systèmes IA",
+   "fiches": 1,
+   "correspondance": "absent_de_la_base"
+  }
+ ]
+}

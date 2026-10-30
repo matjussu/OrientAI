@@ -12,8 +12,10 @@ import re
 # Rayon terrestre moyen utilisé par la distance haversine (contrat §5).
 RAYON_TERRE_KM = 6371.0
 
-# Espaces d'identifiants convenus avec Jarvis (message gate-format-fige du 23/09/2026).
-ESPACES = ("psup", "psup_app", "mm")
+# Espaces d'identifiants convenus avec Jarvis (message gate-format-fige du 23/09/2026). `univ` : fiche née d'un site
+# d'université (lot Dauphine, U2 = C, schéma accordé par Jarvis le 30/10 ; contrat
+# docs/universites/dauphine/lot/CONTRAT-lot-dauphine.md, section 2).
+ESPACES = ("psup", "psup_app", "mm", "univ")
 
 # Session d'une valeur qui n'est pas une observation Parcoursup ou MonMaster (coût, santé...).
 SANS_SESSION = "-"
@@ -71,7 +73,7 @@ CREATE TABLE champ (
 );
 CREATE TABLE formation (
     id TEXT PRIMARY KEY,
-    espace TEXT NOT NULL CHECK (espace IN ('psup', 'psup_app', 'mm')),
+    espace TEXT NOT NULL CHECK (espace IN ('psup', 'psup_app', 'mm', 'univ')),
     identifiant_source TEXT NOT NULL,
     intitule TEXT NOT NULL,
     etablissement TEXT,
@@ -243,7 +245,7 @@ CREATE TABLE lien (
     vers TEXT NOT NULL REFERENCES noeud(noeud_id),
     nature TEXT NOT NULL CHECK (nature IN ('releve_de', 'mene_a_observe', 'mene_a_reglementaire',
         'compatible_reglementaire', 'alimente', 'sous_domaine_de', 'affiche_comme', 'rangee_dans',
-        'accessible_avec', 'rncp_vise', 'poursuite_possible')),
+        'accessible_avec', 'rncp_vise', 'poursuite_possible', 'poursuite_site')),
     statut TEXT NOT NULL CHECK (statut IN ('exact_code', 'propose', 'valide', 'rejete')),
     regle_id TEXT NOT NULL REFERENCES regle(regle_id),
     regle_version TEXT NOT NULL,
