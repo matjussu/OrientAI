@@ -94,7 +94,8 @@ def egal(champ: str, a, b) -> bool:
     return norme(str(a)) == norme(str(b))
 
 
-def main() -> None:
+def main(regles=None, sortie: str = "profil_par_code.txt") -> None:
+    regles = regles or extraire
     champs = ("statut", "niveau_actuel", "moyenne", "voie_bac", "specialites", "alternance", "budget")
     res = defaultdict(Counter)
     exemples = defaultdict(list)
@@ -110,7 +111,7 @@ def main() -> None:
                              + [t["question"] or ""])
             ref.update({k: v for k, v in (t["trace"].get("profil_avant") or {}).items() if k not in ref})
             tours_profil += bool(ref)
-            ext = extraire(texte)
+            ext = regles(texte)
             for c in champs:
                 if c in ref and ref[c] not in (None, [], ""):
                     if c not in ext:
@@ -135,9 +136,19 @@ def main() -> None:
     out.append("\nExemples :")
     for (c, k), v in sorted(exemples.items()):
         out += [f"  [{c}, {k}] {x}" for x in v]
-    open(os.path.join(ICI, "profil_par_code.txt"), "w").write("\n".join(out) + "\n")
+    open(os.path.join(ICI, sortie), "w").write("\n".join(out) + "\n")
     print("\n".join(out))
 
 
 if __name__ == "__main__":
-    main()
+    # `--module <chemin de src/v2/profil_code.py>` : mesurer le module servi par la v2u (branche feat/vitesse-lot3) au
+    # lieu des règles de ce fichier ; sortie dans `profil_par_code_module.txt`.
+    if len(sys.argv) == 3 and sys.argv[1] == "--module":
+        import importlib.util
+        sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(sys.argv[2]), "../..")))
+        spec = importlib.util.spec_from_file_location("profil_code", sys.argv[2])
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        main(module.extraire, "profil_par_code_module.txt")
+    else:
+        main()
