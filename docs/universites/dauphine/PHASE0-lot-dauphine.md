@@ -229,8 +229,8 @@ lu le 30/10, sans faire appeler aucun modèle :
 - **Outil `suites`** (`src/v2/outils.py`, classes `Suites` et `SuitesCs`) : appelé sur une licence, il rend « les
   mentions de master compatibles ». Il saute donc la L2 et la L3. Une fiche Parcoursup de licence est une entrée en L1 :
   pour un élève en L1, l'outil de poursuite ne parle que de masters.
-- **Outil `metiers`** : appelé sur l'id d'une fiche de licence, il rend les métiers du diplôme (7 pour psup:10001,
-  mesuré en SQL le 30/10). Rien dans l'outil ne distingue une L1 d'un diplômé.
+- **Outil `metiers`** : appelé sur l'id d'une fiche de licence, il rend les métiers du diplôme (78 pour psup:10001 par
+  l'outil, témoin B324 du 30/10 ; 7 liens directs en SQL). Rien dans l'outil ne distingue une L1 d'un diplômé.
 - **Conclusion** : aucune donnée de la base ne représente la L2 ni la L3 d'une licence nationale. Après une L1, les
   seules suites qu'un outil peut rendre sont des masters et des métiers. Le lot Dauphine comble ce manque pour Dauphine
   (`poursuite_site`), pas pour les licences nationales. **Ce que fait le modèle n'est pas mesuré** : l'éclaireur R1 le
