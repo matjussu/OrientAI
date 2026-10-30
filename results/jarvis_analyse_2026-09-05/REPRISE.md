@@ -16,6 +16,24 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 30/10/2026, ~19h40 Paris : v2t EN PROD depuis 19h11 (merge 2a48941f, déploiement e244b5f1), témoins VERTS, correctif front #120 en relecture
+
+**Suite : (1) Jarvis relit et fusionne OrientAI_Platform #120 (ids `[univ:...]` retirés du texte), puis refait son
+témoin Chrome sur clairiere.eu ; (2) PR de docs de ce point (branche `docs/prod-v2t-faite`) vers `main`, sur go ;
+(3) B336 (cartes perdues quand le modèle recopie `[id]`), lot à part ; (4) mémoire du service relue au repos.**
+
+- §5 fait par Jarvis (Matteo 13912) après le refus du classifieur côté Claudette 1 : variable `base_c_20261030_v2t/` à
+  19h05:2x, fusion de #303 à 19h05:36 (merge **2a48941f39cf**, tête 807d2300) ; déploiement Railway **e244b5f1**
+  SUCCESS à 18:11:42Z.
+- §6 tous VERTS (0,360282 USD) : /health 9/9 contre `main`, filets, canary 41104829315 sur 2a48941f, Q1 MIDO, Q6
+  « 80 places », E12 « Londres », lignes (1er appel 8 652 à 8 655 jetons), `/v2/fiches` d'une L2 du site avec
+  `selon_universite`. Mémoire du service 841 Mo. Bouton « Voir sur le site de Dauphine » non ouvert par Claudette 1.
+- Rouge vu par Jarvis à 19h14 (tour 2e125c84, secours brouillon) : ids `[univ:...]` au texte et aucune carte du site.
+  Cause : le modèle recopie la forme `[id]` des outils ; le front ne retirait pas `univ`. Pas de retour arrière
+  (Jarvis) ; correctif front #120 (a6fa992, test rouge sur `main`, CI verte), worktree
+  `~/projets/OrientAI_Platform-wt-fix-univ`. BACKLOG B336 à B338.
+- Dépense du geste : 1,146663 USD (rejeu 0,786381, témoins 0,360282).
+
 ## 30/10/2026, 19h05 Paris : MISE EN PROD v2t (Claudette 1, ordre 2026-10-30-1840) BLOQUÉE AU §5, prod v2s INTACTE
 
 **Suite : quand Matteo a ajouté à `allow` de `~/projets/.claude/settings.local.json` les 3 règles exactes (variable v2t,

@@ -1,4 +1,13 @@
-# Mise en prod de la v2t (lot Dauphine et F1) : procédure (écrite le 30/10/2026, NON EXÉCUTÉE)
+# Mise en prod de la v2t (lot Dauphine et F1) : procédure (écrite et EXÉCUTÉE le 30/10/2026)
+
+> **Exécutée le 30/10/2026** (ordre 2026-10-30-1840). §1 relevé conforme à 17:37Z ; §3.2 rejeu court chez Scaleway
+> 0,786381 USD (Q8 rouge au 1er tirage sur la désignation, rejoué juste ; `results/demo/2026-10-30-v2t-rejeu-scaleway/`) ;
+> §4 base dans `base_c_20261030_v2t/` à 17:46Z, empreinte relue sur le volume ; §5 par Jarvis (Matteo 13912, après le
+> refus du classifieur côté Claudette 1) : variable à 19h05:2x, fusion de #303 à 19h05:36, **merge 2a48941f**,
+> déploiement Railway **e244b5f1** SUCCESS à 18:11:42Z ; §6 tous VERTS, 0,360282 USD
+> (`results/demo/2026-10-30-v2t-prod-temoins/RAPPORT.md`). Rouge vu ensuite par Jarvis dans le front (ids `[univ:...]`
+> au texte, B336) : pas de retour arrière, correctif front OrientAI_Platform #120. Retour arrière, si besoin : §7 avec
+> le sha de fusion 2a48941f.
 
 Ordre 2026-10-30-0840 et avenant F1 (Matteo 13851) ; recette du 30/10 (`results/multiversion/2026-10-30_recette_v2t/
 RAPPORT.md`), verdict non concluant sur D1b seul (-0,089 après rejeu), présenté par Jarvis à Matteo : « go A, et mise en

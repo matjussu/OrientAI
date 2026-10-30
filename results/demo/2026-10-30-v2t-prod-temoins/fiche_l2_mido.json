@@ -1,0 +1,144 @@
+{
+ "fiches": [
+  {
+   "id": "univ:df136697919",
+   "espace": "univ",
+   "plateforme": "universite",
+   "nom": "Mathématiques-Informatique - 2e année de Licence",
+   "specialite": null,
+   "etablissement": "Université Paris Dauphine - PSL",
+   "commune": "Paris",
+   "statut": "Public",
+   "apprentissage": false,
+   "type": "autre",
+   "type_libelle": "Diplôme de grand établissement conférant le grade de Licence",
+   "domaine": null,
+   "lien": "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l2-mathematiques-informatique",
+   "rubriques": {},
+   "absences": [
+    {
+     "rubrique": "taux_acces",
+     "raison": "non publié : formation propre à l'université, hors Parcoursup et MonMaster"
+    },
+    {
+     "rubrique": "places",
+     "raison": "non publié : formation propre à l'université, hors Parcoursup et MonMaster"
+    },
+    {
+     "rubrique": "candidats",
+     "raison": "non publié : formation propre à l'université, hors Parcoursup et MonMaster"
+    },
+    {
+     "rubrique": "mentions_admis",
+     "raison": "non publié : formation propre à l'université, hors Parcoursup et MonMaster"
+    },
+    {
+     "rubrique": "bac_admis",
+     "raison": "non publié : formation propre à l'université, hors Parcoursup et MonMaster"
+    },
+    {
+     "rubrique": "cout",
+     "raison": "non publié : formation propre à l'université, hors Parcoursup et MonMaster"
+    }
+   ],
+   "annee": "L2",
+   "site_nom": "Dauphine",
+   "selon_universite": [
+    {
+     "champ": "site_programme_ue",
+     "libelle": "Programme (selon l'université)",
+     "valeur": "Algèbre linéaire 3 ; Algorithmique et programmation 3 ; Analyse 3 ; Architecture des ordinateurs ; Enjeux écologiques du XXIe siècle 2 ; Programmation C ; Algèbre 4 et méthodes numériques ; Analyse 4 ; Introduction aux probabilités ; Anglais 3 et 4 ; Functional programming ; Programmation système ; Anglais - culture et civilisation ; Allemand 3&4 ; Chinois 3&4 ; Espagnol 3&4 ; Introduction à la finance ; Sciences et société ; Sport",
+     "nombre": 19,
+     "unite": "UE",
+     "source": {
+      "id": "site:dauphine:789353af13",
+      "libelle": "Université Paris Dauphine - PSL, page /formations/licences/informatique-des-organisations/l2-mathematiques-informatique/programme",
+      "url": "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l2-mathematiques-informatique/programme"
+     }
+    },
+    {
+     "champ": "site_prerequis",
+     "libelle": "Prérequis (selon l'université)",
+     "valeur": "Admission de droit des étudiantes et étudiants ayant validé la 1re année de la Licence Mathématiques-Informatique de Dauphine-PSL ; Étudiantes et étudiants ayant validé 60 ECTS dans un cursus universitaire analogue ; Étudiantes et étudiants en provenance de classes préparatoires scientifiques ou économiques et commerciales option scientifique. Admission de droit des étudiantes et étudiants ayant validé la 1re année de la Licence Mathématiques-Informatique de Dauphine-PSL ; Étudiantes et étudiants ayant validé 60 ECTS dans un cursus universitaire analogue ; Étudiantes et étudiants en provenance de classes préparatoires scientifiques ou économiques et commerciales option scientifique.",
+     "nombre": null,
+     "unite": null,
+     "source": {
+      "id": "site:dauphine:f9ddcaad33",
+      "libelle": "Université Paris Dauphine - PSL, page /formations/licences/informatique-des-organisations/l2-mathematiques-informatique/admissions",
+      "url": "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l2-mathematiques-informatique/admissions"
+     }
+    },
+    {
+     "champ": "site_candidature",
+     "libelle": "Candidature (selon l'université)",
+     "valeur": "MyCandidature ; dates citées : 08 mai. ; 22 juin.",
+     "nombre": null,
+     "unite": null,
+     "source": {
+      "id": "site:dauphine:f9ddcaad33",
+      "libelle": "Université Paris Dauphine - PSL, page /formations/licences/informatique-des-organisations/l2-mathematiques-informatique/admissions",
+      "url": "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l2-mathematiques-informatique/admissions"
+     }
+    },
+    {
+     "champ": "site_regime",
+     "libelle": "Régime (selon l'université)",
+     "valeur": "Formation initiale",
+     "nombre": null,
+     "unite": null,
+     "source": {
+      "id": "site:dauphine:f136697919",
+      "libelle": "Université Paris Dauphine - PSL, page /formations/licences/informatique-des-organisations/l2-mathematiques-informatique",
+      "url": "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l2-mathematiques-informatique"
+     }
+    },
+    {
+     "champ": "site_langue",
+     "libelle": "Langue d'enseignement (selon l'université)",
+     "valeur": "Français",
+     "nombre": null,
+     "unite": null,
+     "source": {
+      "id": "site:dauphine:f136697919",
+      "libelle": "Université Paris Dauphine - PSL, page /formations/licences/informatique-des-organisations/l2-mathematiques-informatique",
+      "url": "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l2-mathematiques-informatique"
+     }
+    },
+    {
+     "champ": "site_ects",
+     "libelle": "Crédits ECTS (selon l'université)",
+     "valeur": "60 crédits",
+     "nombre": 60,
+     "unite": "ECTS",
+     "source": {
+      "id": "site:dauphine:f136697919",
+      "libelle": "Université Paris Dauphine - PSL, page /formations/licences/informatique-des-organisations/l2-mathematiques-informatique",
+      "url": "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l2-mathematiques-informatique"
+     }
+    },
+    {
+     "champ": "site_stage",
+     "libelle": "Stage (selon l'université)",
+     "valeur": "Stage non obligatoire",
+     "nombre": null,
+     "unite": null,
+     "source": {
+      "id": "site:dauphine:f136697919",
+      "libelle": "Université Paris Dauphine - PSL, page /formations/licences/informatique-des-organisations/l2-mathematiques-informatique",
+      "url": "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l2-mathematiques-informatique"
+     }
+    }
+   ],
+   "lieu": {
+    "commune": "Paris",
+    "code_departement": "75",
+    "lat": 48.8589,
+    "lon": 2.347,
+    "precision": "commune",
+    "departement": "Paris"
+   }
+  }
+ ],
+ "inconnus": [],
+ "base_sha_fichier": "2e86c1b31161"
+}

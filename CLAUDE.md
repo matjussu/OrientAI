@@ -5,9 +5,18 @@ FastAPI sur Railway, modèles Mistral (point d'accès UE) ; le cerveau (GLM 5.3)
 20/10, Mistral en secours. Le front est un autre dépôt (`~/projets/OrientAI_Platform`,
 Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'ancien fichier décrivait l'état d'avril.
 
-## 1. Statut (29/10/2026, 17h39)
+## 1. Statut (30/10/2026, 19h11)
 
-- **Prod : v2s (P2) depuis le 29/10 à 17h39 Paris** (`docs/prod/PROCEDURE-prod-v2s.md`, ordre 2026-10-29-1707, go de
+- **Prod : v2t (lot Dauphine et F1) depuis le 30/10 à 19h11 Paris** (`docs/prod/PROCEDURE-prod-v2t.md`, ordre
+  2026-10-30-1840, go de Matteo 13908 ; merge de #303 `2a48941f`, déploiement Railway `e244b5f1`, `src_v2_sha
+  f9853139b994`, prompt v10 `8c50fd5d2442`, base NEUVE `2e86c1b31161` / `47892be34907` dans
+  `data/embeddings/base_c_20261030_v2t/`, corpus `feb4fb4806ed`) : 130 fiches `univ:` nées du site de Dauphine (valeurs
+  « selon l'université », poursuites par année, métiers cités, capacité du site), alias MIDO, prompt v10. Cerveau
+  Scaleway. Recette non concluante sur D1b seul, en prod en connaissance de cause. Témoins : /health 9/9, canary vert, 3
+  tours réels (`results/demo/2026-10-30-v2t-prod-temoins/`). Défaut vu en prod : un id recopié à un crochet n'est pas
+  désigné (B336 ; texte nettoyé par le front, OrientAI_Platform #120). Retour arrière : revert de `2a48941f` ET variable
+  `ORIENTIA_BASE_C_PATH` remise sur `base_c_20261029_v2s/`, d'un bloc (section 7 de la procédure).
+- **v2s (P2), du 29/10 à 17h39 au 30/10 à 19h11 Paris** (`docs/prod/PROCEDURE-prod-v2s.md`, ordre 2026-10-29-1707, go de
   Matteo 13803 ; merge de #297 `32abb9bb`, déploiement Railway `2021cee0`, `src_v2_sha 6bc4f7b1fc4a`, prompt v8
   `6cc3df7891b4`, base NEUVE `a54f69f9a042` / `2384ae0c4182` dans `data/embeddings/base_c_20261029_v2s/`, corpus
   `a553acf4db99`) : couverture L4 (33 547 formations, formations spécifiques), chaînes de procédure, campus à
