@@ -49,6 +49,32 @@ Les quatre autres tours : fiches et chiffres des fiches communes identiques à l
 places » présent ; E12 : « Londres » présent). Q1 : « Mathématiques-Économie » présent, aucun métier ; la partie « Hors
 Dauphine » de la recette (masters compatibles) absente du rejeu.
 
+## Q8 rejoué seul (go de Jarvis, 17:43Z) : réponse juste et désignée, servie par le secours de l'échéance
+
+Grille de Jarvis : vert si les fiches sont désignées OU si la réponse reste juste et attribuée ; rouge bloquant
+seulement si quelque chose de faux est servi. Artefacts : `tours_q8bis.json` (les 4 autres tours recopiés,
+`--reprendre`), `logs_conteneur_q8bis.txt`.
+
+- 118,9 s, 0,166055 USD. Dépense du rejeu : **0,786381 USD** sur 1,00 (0,620326 + 0,166055).
+- Fiches : 3 sur 3 de la recette dans la trame `sources` (désignées). Fond identique à la recette : les trois métiers
+  cités par Dauphine, les trois versions avec places (50, 25, 35) et stages (24 et 16 semaines), data scientist pour
+  l'alternance, les deux fiches Onisep renvoyées par ses pages, aucune liste de métiers de la mention nationale.
+- `tours` ROUGE et `lignes` ROUGE sur un seul motif : `secours` « brouillon ». Six appels, tous chez Scaleway : le 4e
+  finit (`stop`, brouillon), le 5e repart sur un outil (30,5 s, 4 316 jetons de raisonnement), le 6e est coupé à 72,2 s
+  par `ReadTimeout` alors que son flux écrivait encore (`src/api/flux_scaleway.py` : échéance, pas de bascule, règle P1).
+  Le pipeline sert alors le brouillon du 4e appel : c'est lui qui a été rendu. `garantie_citations` et
+  `garantie_adosses` vraies, `garde_rendu` nul.
+- Lecture : rien de faux servi ; le défaut est la latence (119 s) sur un tour qui s'emballe, mécanisme de l'échéance
+  inchangé depuis la v2s (`flux_scaleway.py` et `cerveau.py` identiques à `main`).
+
+## Métiers de la mention nationale (premier Q8) : du lot ou pas
+
+- `src/v2/metiers.py` identique à `main` ; la règle du prompt sur la « formation minimale » (ligne 44) est la même
+  phrase en v8 (v2s) et en v10. Le lot n'ajoute que `metiers` sur une fiche du site (`_metiers_site`, `outils.py`).
+- La v2s sert déjà cette tournure (PRE-04 de `v2s__lot_v2.jsonl` : « formation minimale selon l'Onisep »), mais aucune
+  référence v2s ne joue Q8 ni une question de métiers après un master : la même sortie sur cette question n'est PAS
+  montrée, seulement le même chemin de code.
+
 ## Suite
 
-STOP sur le rouge de Q8 (consigne de l'ordre : toute anomalie, point à Jarvis). Section 4 non commencée.
+Section 4 faite en parallèle (go de Jarvis) : voir le point à Jarvis. STOP avant la section 5.
