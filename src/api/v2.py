@@ -235,9 +235,10 @@ ATTENDU_V2S = {**ATTENDU_V2R, "src_v2_sha": "6bc4f7b1fc4a", "corpus_sha": "a553a
 ATTENDU_V2T = {**ATTENDU_V2S, "src_v2_sha": "f9853139b994", "prompt_fichier_sha": "8c50fd5d2442", "corpus_sha": "feb4fb4806ed",
                "base_sha256": "2e86c1b311619db8da68b20e069a27663c4d3cdadb12bcc4e93e0bd3976300b8"}
 # Empreintes de la v2u (v2t + vitesse) : celles de la v2t servie en prod depuis le 30/10 (main 2a48941f : base
-# 2e86c1b31161, corpus feb4fb4806ed, prompt v10 8c50fd5d2442), seul le code change. À RELEVER sur `git archive` de la
-# fusion de main 43740d34 dans feat/vitesse-lot3 (P3 du banc commun, 31/10) ; avant : bec08e16eade sur le gel 598cda91.
-ATTENDU_V2U = {**ATTENDU_V2T, "src_v2_sha": "a_relever"}
+# 2e86c1b31161, corpus feb4fb4806ed, prompt v10 8c50fd5d2442), seul le code change. Relevé le 31/10 sur `git archive`
+# de la fusion de main 43740d34 dans feat/vitesse-lot3, 6ab36390 (P3 du banc commun ; même calcul sur main : f9853139b994,
+# l'empreinte de la v2t servie) ; avant : bec08e16eade sur le gel 598cda91.
+ATTENDU_V2U = {**ATTENDU_V2T, "src_v2_sha": "04de516450c5"}
 ATTENDU = ATTENDU_V2U   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
