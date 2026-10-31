@@ -16,6 +16,31 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 31/10/2026, ~12h Paris : CHECKPOINT (Claudette 2), éclaireur L3 lu, banc commun prêt sur le papier (Mistral), P3 et P4 faits
+
+Branche `feat/vitesse-lot3` (wt-vitesse3), tête b50ff324, tout poussé. Matteo 13923 : bancs chez Mistral, test court
+chez Scaleway avant chaque prod ; pause ce week-end ; banc commun lundi sur go de Matteo.
+
+- **Éclaireur L3** (`results/multiversion/2026-10-30_eclaireur_l3/RAPPORT.md`) : rejeu du 31/10 (sonde du débit
+  passée), lu sur 7 conversations communes, 7,45 USD sur 9. NE PASSE PAS : K1 85 % (il fallait 80 %), K2 +32 % (M1 fait
+  réfléchir plus au 1er appel) ; K3, K4 et K5 tiennent. Bilan au tour entier : M1 neutre à favorable, dans le bruit
+  (tours sans mécanisme : environ -20 s chacun). **M1 gardé** (Jarvis), relevé tour par tour au banc.
+- **V-INF-04.1** : « length » deux fois puis réponse vide sur LES DEUX bras : le tour, pas la v2u.
+- **Défauts d'instrument corrigés** : plafond de 120 s par appel malgré l'échéance longue (7e9fc3c7, garde
+  `garde_echeance.py`) ; réponse vide qui perdait le facturé et les appels (dbc94ed1 ; registre de L3 corrigé ff67f4da,
+  accord de Jarvis).
+- **Banc commun chez Mistral** (`results/multiversion/2026-10-30_banc_commun_v2u/REGLE.md`) : Mistral refuse « none »
+  (sonde du 26/10), donc **L2 éteinte** sur les deux bras (`ORIENTIA_BANC_SANS_L2`, f9f03e07) ; ce que le banc ne
+  mesure pas écrit ; D7 servi par Mistral (`controles_code_v2u.py --cerveau`) ; `garde_banc_mistral.py` ; P8 : « length »
+  et réponse vide comptés comme pannes, arrêt à 8 par bras ou B au-delà de A + 3 ; test court chez Scaleway avant la prod
+  (C4, D13, une réécriture « none » réelle). **Budget : 12 USD estimés, plafond 15** (au lieu de 26,1 et 30 chez Scaleway).
+- **P3 fait** : main 43740d34 (v2t en prod, f9853139b994) fusionné (6ab36390) ; v2u **04de516450c5** sur `git archive`,
+  base 2e86c1b31161 (53235ba9) ; 447 tests légers verts (sans base).
+- **Reste avant le go de lundi (0 USD)** : suite hors ligne complète et ignorés jouables sur la nouvelle tête (au tour,
+  garde 12 Go) ; P5 (`controles_code_v2u.py`, `attribuer.py` sur les traces des éclaireurs) ; aménagement du contrôle
+  commun de P8 avec témoins (B343) ; `jouer.sh` du banc chez Mistral et racine A refaite sur 2a48941f avec la base finale
+  (B344) ; extraction de D13 affinée avec témoins.
+
 ## 30/10/2026, ~19h40 Paris : v2t EN PROD depuis 19h11 (merge 2a48941f, déploiement e244b5f1), témoins VERTS, correctif front #120 en relecture
 
 **Suite : (1) Jarvis relit et fusionne OrientAI_Platform #120 (ids `[univ:...]` retirés du texte), puis refait son
