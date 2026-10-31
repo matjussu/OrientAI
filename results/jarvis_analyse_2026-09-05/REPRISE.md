@@ -16,6 +16,21 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 31/10/2026, 12h45 Paris : POINT DE REPRISE POUR LUNDI (Claudette 1), v2t en prod et stable, aucun ordre en cours
+
+**Lundi : rien en cours, attendre l'ordre de Jarvis. Candidats, au choix de Jarvis : B336 (P1, back : ramener `[id]` connu à
+`[[id]]` avant `designer()`, cartes retrouvées pour tous les espaces ; mesurer d'abord le rôle du secours brouillon),
+B339 (« MIDO = nom de la L3 »), B337, B338. Avant de commencer : `/health` (v2t 9/9) et `git fetch`.**
+
+- Prod : v2t (merge 2a48941f, déploiement e244b5f1, base `base_c_20261030_v2t/`). Relu le 31/10 à 11:40Z : /health 9/9,
+  0 conversation active ; mémoire du service AU REPOS 342 Mo (pic 349 Mo sur 12 h), v2s au repos 317 Mo le 30/10.
+- Front : #120 fusionné par Jarvis (40551f09), son témoin Chrome VERT (0 identifiant brut, carte « Site de
+  l'université », panneau « SELON L'UNIVERSITÉ », bouton « Voir sur le site de Dauphine »).
+- Docs : #304 fusionnée (43740d34) ; ce point et B339 sur `docs/reprise-2026-10-31`.
+- Ménage en attente : worktree `~/projets/OrientAI_Platform-wt-fix-univ` (branche fusionnée) ; base du gel
+  `data/processed/gel_v2t_2c614d46a01f/` du worktree `~/projets/OrientIA-wt-dauphine`, gardée pour Claudette 2 (son
+  accord avant de la retirer). Copie de secours de la base servie : `~/projets/.orientia-bases-ref/v2t_finale_2e86c1b31161.*`.
+
 ## 30/10/2026, ~19h40 Paris : v2t EN PROD depuis 19h11 (merge 2a48941f, déploiement e244b5f1), témoins VERTS, correctif front #120 en relecture
 
 **Suite : (1) Jarvis relit et fusionne OrientAI_Platform #120 (ids `[univ:...]` retirés du texte), puis refait son
