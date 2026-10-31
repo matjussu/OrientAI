@@ -28,6 +28,25 @@ def appliquer_echeance_longue(pipeline) -> None:
         P.TIMEOUT_MS = int(float(longue) * 1000)
 
 
+def appliquer_sans_l2(pipeline) -> None:
+    """Banc chez Mistral (31/10, Matteo 13923, option (a) de Jarvis) : `ORIENTIA_BANC_SANS_L2` éteint L2, la réécriture
+    des seuls chiffres sans réflexion, en ne lui donnant aucun effort. Mistral refuse « none » (400, sonde du 26/10,
+    `docs/vitesse/lot1/sondes/repli_mistral.json`) et `src/api/v2.py` le pose quel que soit le fournisseur. Hors de
+    `src/v2` : l'empreinte ne change pas ; sans effet sur une version qui n'envoie aucun effort (la v2t). Témoin :
+    `tests/eval_multiversion/test_banc_sans_l2.py`."""
+    import os
+
+    if os.environ.get("ORIENTIA_BANC_SANS_L2"):
+        pipeline.reecriture_chiffres_effort = None
+
+
+def marquer_plafond(trace: dict) -> None:
+    """Relève dans la trace du tour le plafond par appel effectivement en vigueur (`pipeline.TIMEOUT_MS`), que
+    `results/multiversion/2026-10-30_banc_commun_v2u/garde_banc_mistral.py` exige dès le 1er tour."""
+    import src.v2.pipeline as P
+    trace["banc_plafond_appel_ms"] = P.TIMEOUT_MS
+
+
 class V2J(V2I):
     nom = "v2j"
     version_exigee = "v2j"
@@ -59,6 +78,7 @@ class V2J(V2I):
         if longue:
             pipeline.echeance_s = float(longue)
         appliquer_echeance_longue(pipeline)
+        appliquer_sans_l2(pipeline)
         releve = client.nouveau_releve()
         etat = (self.service.memoire.etat(conversation) if conversation
                 else EtatConversation(historique=list(history)))
@@ -69,6 +89,7 @@ class V2J(V2I):
             e.usage, e.appels = releve.par_modele(), [vars(a) for a in releve.appels]
             e.cout_facture_usd = cout_facture(releve)
             raise
+        marquer_plafond(r["trace"])
         return {"reponse": r["reponse"], "aide": r.get("aide"), "sources": [
                     {"titre": s["id"], "etablissement": None, "ville": None, "source": s["source_id"], "score": None,
                      "texte": ""} for s in r["sources"]],
