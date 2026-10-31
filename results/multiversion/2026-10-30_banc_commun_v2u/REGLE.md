@@ -52,10 +52,12 @@ this model; supported values: ['low', 'high', 'max'] », sonde du 26/10, `docs/v
 
 ## 1. Ce qui est joué
 
-- **[v2u] Une seule variable : le code de la vitesse.** A = la v2t (racine de `preparer_racine_a.sh`, la même que les
-  éclaireurs, SHA à recopier au go ; `src_v2_sha` ac7688dd9627 au gel) ; B = la v2u (`feat/vitesse-lot3`, SHA à recopier
-  au go ; bec08e16eade au 30/10) : B305, L2, M1 à M5, L3b. Même base du gel de la v2t (2c614d46a01f), même prompt v10
-  8c50fd5d2442, même corpus feb4fb4806ed. Construites par `src.api.v2.demarrer()` : refus si une empreinte diffère.
+- **[v2u] Une seule variable : le code de la vitesse.** **Mis à jour le 31/10 après P3** : A = la v2t servie en prod
+  depuis le 30/10 (main 2a48941f, `src_v2_sha` f9853139b994 ; racine refaite au go par `preparer_racine_a.sh` sur cette
+  REF) ; B = la v2u (`feat/vitesse-lot3`, fusion de main 6ab36390, `src_v2_sha` **04de516450c5** relevé sur `git archive`,
+  53235ba9) : B305, L2 (éteinte sur ce banc), M1 à M5, L3b. Même base de la v2t finale (**2e86c1b31161**, canonique
+  47892be34907 ; copie `~/projets/.orientia-bases-ref/v2t_finale_2e86c1b31161.sqlite`, empreinte relue avant et après),
+  même prompt v10 8c50fd5d2442, même corpus feb4fb4806ed. Construites par `src.api.v2.demarrer()` : refus si une empreinte diffère.
   Gate Mistral fermé, aucun levier `ORIENTIA_SABOTAGE_*` posé.
 - **Cerveau** : **Mistral** (`ORIENTIA_CERVEAU=mistral`, `zai-glm-5-3` au point d'accès UE, clés de la prod par
   `railway run`), témoin `cerveau.choix()` (actif « mistral ») avant le 1er appel de chaque bras.
@@ -121,6 +123,13 @@ décider** : D10 (gain en temps réel, remplacé par V1 à V3 en temps normalis�
 Si la justesse tient et qu'un seul critère de vitesse ou de coût manque, le verdict est « non concluant » et Matteo
 tranche ; si la justesse ne tient pas, échec, quoi que disent les temps.
 
+**M1 gardé** (décision de Jarvis du 31/10 après l'éclaireur L3, `../2026-10-30_eclaireur_l3/RAPPORT.md`) : K2 de
+l'éclaireur (réflexion du 1er appel sur les tours de santé) n'a pas tenu sur 4 tours (+32 %), mais le bilan au tour
+entier y est neutre à légèrement favorable (-7 % de réflexion, -21 % de coût, porté par un seul tour) et dans le bruit des
+tours sans mécanisme. **Relevé ici tour par tour** sur tous les tours de santé où M1 agit : réflexion du 1er appel, du
+tour entier, appels à `chercher_connaissance`, temps normalisé, coût, contre A ; attribution contre les tours sans
+mécanisme (section 4). Levier d'extinction : `sante_d_office_absente`.
+
 ## 4. Attribution tour par tour [v2u] (relevé qui ne change pas le verdict)
 
 La v2u porte huit mécanismes ; le banc ne doit pas seulement dire si l'ensemble tient, mais **à quoi tient chaque
@@ -143,26 +152,30 @@ les 79 paires (même conversation, même tour, A et B) :
    tranché, une valeur de bloc...) ou non. En cas d'échec de D1, cette liste désigne le mécanisme à éteindre par son
    levier ; **aucun nouveau banc sans go**.
 
-## 5. Budget et arrêts
+## 5. Budget et arrêts (refait le 31/10 au prix de Mistral, P4)
 
-| Jeu | Tours | Estimation | Plafond |
+| Jeu | Tours | Coût | Plafond |
 |---|---|---|---|
-| Éclaireur L2 | 2 × 15 (tours qui réécrivent, 0,20 USD) | 6,0 USD | 8 USD |
-| Éclaireur L3 | 2 × 21 | 6,9 USD | 9 USD |
-| Banc commun | 2 × 79 | 26,1 USD | 30 USD |
-| **Total** | 230 tours | **39,0 USD** | **47 USD** |
+| Éclaireur L2 (Scaleway, 30/10) | 2 × 15 | 4,58 USD, joué | 8 USD |
+| Éclaireur L3 (Scaleway, 30/10 et 31/10) | 2 × 13 lus | 7,45 USD, joué | 9 USD |
+| **Banc commun (Mistral)** | 2 × 79 | **12 USD estimés** | **15 USD** |
 
-- Coût d'un tour : 0,165 USD en moyenne sur les 165 tours de la phase 0 (v2p à v2s, prompt v8, échéance longue estimée ;
-  `CONCEPTION-L2.md`, section 7). **Non établi pour la v2t et la v2u** (prompt v10, base du gel) : recalculé au P4 sur
-  les éclaireurs. Le juge est sur abonnement (0 USD).
-- **Plus haut que les 35 USD annoncés le 30/10** : l'éclaireur L3 tiré compte 21 tours par bras, non 12. Variante
-  écrite d'avance si le chiffre doit baisser, à choisir avant le go et non après : éclaireur L3 à 1 conversation par
-  type (6 conversations, tirage à refaire par le même script avec `PAR_TYPE = 1`), coût à relever sur le nouveau tirage ;
-  K2 y perdrait des tours de santé.
-- Arrêts du banc (script de jeu des éclaireurs, repris) : plafond (à refixer au prix de Mistral, P4) ; C: sous 12 Go
-  (règle du 29/10, rappelée par Jarvis le 31/10) ; mémoire sous 1 500 Mo ; garde du 402 après chaque conversation ;
-  garde d'artefact après chaque conversation (celle de l'éclaireur L3) ; `garde_echeance.py` ; `garde_banc_mistral.py` ;
-  premier échec d'un lanceur. 1re conversation : V-SAN-10 (M1 dès le 1er tour, garde non vide d'emblée).
+- **Estimation, mesurée sur les traces** : coût facturé d'un tour à échéance longue au prix de Mistral (`zai-glm-5-3` :
+  1,4 USD par million en entrée, 0,14 en cache, 4,4 en sortie, `src/eval/battery/config.py`), appliqué aux jetons des
+  tours des éclaireurs (joués à échéance longue chez Scaleway, même modèle), avec la part d'entrée en cache mesurée sur la
+  recette de la v2t chez Mistral du 30/10 (68,8 %, `../2026-10-30_recette_v2t/v2t__vertical.jsonl`) : moyenne par tour de
+  0,061 à 0,087 USD selon le jeu (L2 v2u 0,061 ; L2 v2t 0,071 ; L3 v2u 0,083 ; L3 v2t 0,087) ; retenu 0,075, soit
+  158 x 0,075 = 11,9 USD. Les conversations des éclaireurs sont parmi les plus lourdes du vertical : estimation haute.
+- **Recoupement** : la recette de la v2t chez Mistral (79 tours, échéance de 120 s) a été facturée 4,79 USD (0,061 par
+  tour) ; 13 tours y étaient coupés à 120 s, qui iront au bout ici.
+- **Borne haute sans cache** : environ 1,6 fois plus (7,77 USD au prix publié contre 4,79 facturés à la recette), soit
+  19 USD : le plafond de 15 arrête avant.
+- **Plafond 15 USD**, rejeu ciblé de D1 compris (deux passes par version à une erreur de fait près, comme au banc de la
+  v2q). La garde de budget compte le facturé (`cout_facture_usd`, corrigé pour les réponses vides le 31/10, dbc94ed1).
+- Arrêts du banc : plafond de 15 USD ; C: sous 12 Go (règle du 29/10, rappelée par Jarvis le 31/10) ; mémoire sous
+  1 500 Mo ; garde du 402, garde d'artefact (celle de l'éclaireur L3), `garde_echeance.py`, `garde_banc_mistral.py`
+  après chaque conversation ; seuil de pannes de P8 ; premier échec d'un lanceur hors pannes de P8.
+  1re conversation : V-SAN-10 (M1 dès le 1er tour, garde non vide d'emblée).
 
 ## 6. Au go, avant le 1er appel
 
