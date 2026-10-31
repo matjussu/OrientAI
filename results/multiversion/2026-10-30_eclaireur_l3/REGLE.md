@@ -107,3 +107,6 @@ raisonnement relevés sur les appels à outils, garde conforme sur les 21 conver
   1re conversation du rejeu sert de sonde (`garde_debit.py` sur ses deux bras, arrêt si la médiane est sous 140
   jetons/s ; témoins : V-INF-13 de L2 passe, V-SAN-10 de L3 s'arrête). `preparer_rejeu.py` met une conversation à 1 tour
   en tête (V-INF-08) pour que la sonde coûte au plus environ 0,3 USD. Lancement sur go de Jarvis.
+- **31/10, go du rejeu (Jarvis, Matteo 13923)** : chez Scaleway comme le 1er passage. Garde disque ABAISSÉE à 12 Go pour
+  le rejeu (C: à 15-18 Go après le ménage de Jarvis, gain visible dans le VHDX seulement ; règle du 29/10 : 12 Go).
+  Aucun trafic de prod depuis le 30/10 à 18h25 : la sonde est V-INF-08. Témoins de démarrage refaits verts (31/10).

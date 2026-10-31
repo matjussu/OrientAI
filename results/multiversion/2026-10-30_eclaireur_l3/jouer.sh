@@ -30,7 +30,7 @@ i=0
 for c in $CONVS; do
   libre=$(df -BG --output=avail /mnt/c | tail -1 | tr -dc 0-9)
   memoire=$(free -m | awk '/^Mem:/ {print $7}')
-  if [ "$libre" -lt 15 ]; then echo "ARRÊT : C: à ${libre} Go avant $c"; exit 2; fi
+  if [ "$libre" -lt 12 ]; then echo "ARRÊT : C: à ${libre} Go avant $c"; exit 2; fi   # 12 Go pour le rejeu (Jarvis, 31/10)
   if [ "$memoire" -lt 1500 ]; then echo "ARRÊT : mémoire disponible à ${memoire} Mo avant $c"; exit 3; fi
   case $((i % 2)) in 0) ordre="A B";; 1) ordre="B A";; esac
   for b in $ordre; do jouer $b $c; done
