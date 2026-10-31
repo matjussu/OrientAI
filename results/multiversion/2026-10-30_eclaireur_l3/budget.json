@@ -4,10 +4,10 @@
   "mistral": 9.0
  },
  "depense_usd": {
-  "mistral": 6.525195
+  "mistral": 7.454579
  },
  "max_conversation_usd": {
-  "mistral": 0.737838
+  "mistral": 0.9293840000000001
  },
  "non_mesures": 0,
  "runs": [
@@ -1018,6 +1018,42 @@
    "secondes_par_k_sortie_mediane": null,
    "appels_mesures": 0,
    "tours_ecartes": 0
+  },
+  {
+   "at": "2026-10-31T11:18:01+01:00",
+   "version": "v2t",
+   "banc": "vertical",
+   "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f",
+   "git_commit": "",
+   "git_dirty": false,
+   "empreinte": {
+    "version": "v2t",
+    "modele": "zai-glm-5-3",
+    "modele_filtre": "mistral-small-2603",
+    "serveur": "https://api.eu.mistral.ai",
+    "prompt": "v10",
+    "prompt_fichier_sha": "8c50fd5d2442",
+    "src_v2_sha": "ac7688dd9627",
+    "base_sha_fichier": "2c614d46a01f",
+    "corpus_sha": "feb4fb4806ed",
+    "config_index": "page",
+    "seuil_cosinus": 0.82,
+    "base_empreinte": "4be6b21b9e9d"
+   },
+   "tours_joues": 3,
+   "erreurs": 1,
+   "cout_usd": 0.9294,
+   "secondes": 297,
+   "cout_facture_usd": 0.929384,
+   "garde": "facture",
+   "arret": "contrôle d'artefacts après la 1re conversation (13779) : ['V-INF-04.1 : erreur RuntimeError: reponse vide\\nTraceback (most recent call last):\\n  File \"/home/matt']",
+   "restantes": 0,
+   "fichier": "v2t__vertical.jsonl",
+   "latence_mediane": 86.985,
+   "latence_p90": 96.22,
+   "secondes_par_k_sortie_mediane": null,
+   "appels_mesures": 0,
+   "tours_ecartes": 2
   }
  ],
  "estimations": [],

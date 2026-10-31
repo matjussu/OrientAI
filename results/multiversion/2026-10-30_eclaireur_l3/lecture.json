@@ -1,0 +1,104 @@
+{
+ "A_v2t": {
+  "tours": 13,
+  "raisonnement_recherche": 53457,
+  "raisonnement_premier_sante": 5357,
+  "tours_sante": 4,
+  "outils_rates": 6,
+  "cout_median_usd": 0.1622,
+  "cout_total_usd": 2.369,
+  "temps": {
+   "tours": 13,
+   "mediane_s": 79.6,
+   "p90_s": 120.0,
+   "echeances_simulees": 5,
+   "indeterminees": 0,
+   "dont_estimes": 0,
+   "debit": 150.0
+  },
+  "mecanismes": {
+   "V-INF-20.0": [],
+   "V-INF-20.1": [],
+   "V-SAN-01.0": [],
+   "V-SAN-01.1": [],
+   "V-SAN-19.0": [],
+   "V-SAN-19.1": [],
+   "V-INF-08.0": [],
+   "V-SAN-10.0": [],
+   "V-SAN-10.1": [],
+   "V-INF-12.0": [],
+   "V-INF-04.0": [],
+   "V-INF-04.1": [],
+   "V-INF-04.2": []
+  }
+ },
+ "B_v2u": {
+  "tours": 13,
+  "raisonnement_recherche": 45542,
+  "raisonnement_premier_sante": 7097,
+  "tours_sante": 4,
+  "outils_rates": 1,
+  "cout_median_usd": 0.1163,
+  "cout_total_usd": 2.275,
+  "temps": {
+   "tours": 13,
+   "mediane_s": 57.5,
+   "p90_s": 120.0,
+   "echeances_simulees": 2,
+   "indeterminees": 0,
+   "dont_estimes": 0,
+   "debit": 150.0
+  },
+  "mecanismes": {
+   "V-INF-20.0": [],
+   "V-INF-20.1": [
+    "M2",
+    "L3b"
+   ],
+   "V-SAN-01.0": [
+    "M1",
+    "L3b"
+   ],
+   "V-SAN-01.1": [
+    "M1"
+   ],
+   "V-SAN-19.0": [],
+   "V-SAN-19.1": [
+    "L3b"
+   ],
+   "V-INF-08.0": [
+    "M2",
+    "L3b",
+    "L2"
+   ],
+   "V-SAN-10.0": [
+    "M1",
+    "L3b"
+   ],
+   "V-SAN-10.1": [
+    "M1"
+   ],
+   "V-INF-12.0": [
+    "L3b"
+   ],
+   "V-INF-04.0": [
+    "L3b",
+    "L2"
+   ],
+   "V-INF-04.1": [
+    "L3b"
+   ],
+   "V-INF-04.2": [
+    "M2"
+   ]
+  }
+ },
+ "verdicts": {
+  "K1_raisonnement_recherche": false,
+  "K2_premier_appel_sante": false,
+  "K3_outils_rates": true,
+  "K4_cout_median": true
+ },
+ "passe_sur_K1_K4": false,
+ "K5": "lecture de Jarvis, à recopier dans le rapport"
+}
