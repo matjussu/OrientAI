@@ -1,0 +1,14 @@
+{
+  "nom": "lot_v2",
+  "commande": [
+    "../OrientIA/.venv/bin/python",
+    "-m",
+    "src.eval.multiversion"
+  ],
+  "ram_min_ko": 3516776,
+  "c_min_go": 16.78,
+  "arret": null,
+  "debut": "2026-10-30T15:28:43",
+  "code": 0,
+  "fin": "2026-10-30T15:43:21"
+}

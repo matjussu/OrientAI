@@ -232,12 +232,12 @@ ATTENDU_V2S = {**ATTENDU_V2R, "src_v2_sha": "6bc4f7b1fc4a", "corpus_sha": "a553a
 # Empreintes de la v2t : À RELEVER au gel du back, sur un `git archive` (comme la v2s, 60ddaa7b). Tant qu'elles valent
 # « a_relever », la v2t refuse de démarrer : aucune version non relevée n'est servie par accident. Le prompt v10
 # (8c50fd5d2442) attend la validation de Matteo, relayée par Jarvis.
-ATTENDU_V2T = {**ATTENDU_V2S, "src_v2_sha": "ac7688dd9627", "prompt_fichier_sha": "8c50fd5d2442", "corpus_sha": "feb4fb4806ed",
-               "base_sha256": "2c614d46a01f1b7b0a9f1e78ca2d86f91f4090546d1ff5979b939a90df71f189"}
-# Empreintes de la v2u (v2t + vitesse) : celles du gel de la v2t (598cda91 : base 2c614d46a01f, corpus feb4fb4806ed,
-# prompt v10 8c50fd5d2442 validé), seul le code change ; relevé sur `git archive` de la fusion du gel dans
-# feat/vitesse-lot3, 634189ca (avant : e227045228a9 sur la base d6d3b5b482dc, f1cfea42f3fc, 699c671fc77e).
-ATTENDU_V2U = {**ATTENDU_V2T, "src_v2_sha": "bec08e16eade"}
+ATTENDU_V2T = {**ATTENDU_V2S, "src_v2_sha": "f9853139b994", "prompt_fichier_sha": "8c50fd5d2442", "corpus_sha": "feb4fb4806ed",
+               "base_sha256": "2e86c1b311619db8da68b20e069a27663c4d3cdadb12bcc4e93e0bd3976300b8"}
+# Empreintes de la v2u (v2t + vitesse) : celles de la v2t servie en prod depuis le 30/10 (main 2a48941f : base
+# 2e86c1b31161, corpus feb4fb4806ed, prompt v10 8c50fd5d2442), seul le code change. À RELEVER sur `git archive` de la
+# fusion de main 43740d34 dans feat/vitesse-lot3 (P3 du banc commun, 31/10) ; avant : bec08e16eade sur le gel 598cda91.
+ATTENDU_V2U = {**ATTENDU_V2T, "src_v2_sha": "a_relever"}
 ATTENDU = ATTENDU_V2U   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h

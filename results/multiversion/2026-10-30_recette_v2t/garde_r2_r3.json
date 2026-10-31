@@ -1,0 +1,14 @@
+{
+  "nom": "r3",
+  "commande": [
+    "sh",
+    "results/multiversion/2026-10-30_recette_v2t/jouer_r3.sh",
+    "/tmp/claude-1000/-home-matteo-linux-projets/dc70aacf-cf0d-44e8-bb40-f86ce45bb1ad/scratchpad/r3/racine_v2s"
+  ],
+  "ram_min_ko": 3507308,
+  "c_min_go": 16.42,
+  "arret": null,
+  "debut": "2026-10-30T17:06:01",
+  "code": 0,
+  "fin": "2026-10-30T18:14:44"
+}

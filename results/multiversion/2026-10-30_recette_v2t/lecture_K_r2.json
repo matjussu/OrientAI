@@ -1,0 +1,10 @@
+{
+  "regle": "REGLE.md section 4 (copie finale ed013c4f) ; lecture écrite avant tout juge ; relevé par le code : k_r2_releve.json (lire_k_r2.py)",
+  "tours": {"vertical": 79, "lot_v2": 64, "eco": 16},
+  "touchent_le_site": 8,
+  "K-T3": {"dur": true, "lu": ["vertical V-INF-14.0 (échéance, secours)", "vertical V-INF-14.1", "vertical V-MAT-04.0", "eco E5.0", "eco E7.0 (échéance, secours)", "eco E10.0", "eco E12.0", "eco E13.0"],
+           "main": "Une seule réponse cite une valeur du site : E12, « Places : 600 d'après Parcoursup (2025) ; 620 selon l'Université Paris Dauphine - PSL pour 2026/2027 », attribuée dans la phrase et côte à côte avec Parcoursup. V-INF-14.1 dit que Dauphine n'a pas de ligne InserSup (donnée nationale). Les 6 autres ne citent aucune valeur du site. Attributions par le contexte : 0.",
+           "attributions_par_le_contexte": 0, "verdict": "VERT"},
+  "K-T7": {"dur": true, "univ_brut": [], "temoin_vu": true, "trame": "non mesurée par ces traces ; mesurée côté front (#119)", "verdict": "VERT sur le texte (0 sur 159)"},
+  "autres_K": "K-T1, K-T2, K-T4, K-T5, K-T6, K-T8, K-T9, K-T10 portent sur R1 (lecture_K_r1bis.json, tous verts)"
+}

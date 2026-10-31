@@ -143,6 +143,21 @@ def test_site_ne_remplace_jamais_le_national(honnete):
     assert not [v for v in valeurs if v["id"] == "mm:1900199SKANG"]
 
 
+def test_valeurs_du_site_portent_l_unite_de_la_table_et_le_verificateur_les_voit(honnete):
+    """D-R1-1 (recette v2t, R1 du 30/10) : sans unité, `_valeurs_structurees` écartait les capacités du site et le
+    vérificateur retirait chaque phrase qui les citait. La MIAGE M1 porte ses 80 places en valeur vérifiable."""
+    from src.v2.outils import _valeurs_structurees
+    _, _, _, _, valeurs = honnete
+    table = {r["champ"]: r["unite"] for r in lire_csv(RACINE / "data/reference/champs_etape_c.csv")
+             if r["champ"].startswith("site_")}
+    assert {"site_capacite": "places", "site_ects": "ECTS"}.items() <= table.items()
+    assert valeurs and all(v["unite"] == (table[v["champ"]] or None) for v in valeurs)
+    cap = next(v for v in valeurs if v["id"] == "mm:2500012P38ZU" and v["champ"] == "site_capacite")
+    vues = _valeurs_structurees(cap["id"], {"site_capacite": {"valeur": cap["valeur_num"], "unite": cap["unite"],
+                                                              "statut": cap["statut"], "source_id": cap["source_id"]}})
+    assert [(v["valeur"], v["unite"]) for v in vues] == [(80.0, "places")]
+
+
 def test_chaque_valeur_et_chaque_lien_ont_leur_page(honnete):
     s, g, _, _, valeurs = honnete
     ids = {x["source_id"] for x in s.sources({"niveau": "etablissement", "licence_statut": "ouverte_info_publique",
@@ -210,6 +225,7 @@ def test_controles_verts_sur_la_construction_honnete(honnete):
     ("ecrase_national", "T-UNIV-NATIONAL"),
     ("fiche_sans_cle", "T-UNIV-CLE"),
     ("univ_dans_etapes", "T-UNIV-ETAPES"),
+    ("unite_absente", "T-UNIV-UNITE"),
 ])
 def test_chaque_controle_rougit_sous_son_levier(monkeypatch, levier, controle):
     s, g, formations, lieux, valeurs = _construire(monkeypatch, levier)

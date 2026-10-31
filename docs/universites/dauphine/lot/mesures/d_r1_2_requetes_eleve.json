@@ -1,0 +1,178 @@
+[
+  {
+    "requete": "licence info Paris",
+    "outil": "trouver_formation",
+    "args": {
+      "texte": "licence informatique",
+      "types": [
+        "licence"
+      ],
+      "commune": "Paris"
+    },
+    "nb_avant": 10,
+    "nb_apres": 10,
+    "entres": [
+      "psup:25821",
+      "psup:25822"
+    ],
+    "sortis": [
+      "psup:47254",
+      "psup:47258"
+    ],
+    "tete_avant": [
+      "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :",
+      "- [psup:23564] Double licence - Informatique / Sciences de la vie - Double licence Informatique - Biologie - Campus Grands Moulins (mention Informatique) | Université Paris Cité | Paris (score 1.0)"
+    ],
+    "tete_apres": [
+      "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :",
+      "- [psup:23564] Double licence - Informatique / Sciences de la vie - Double licence Informatique - Biologie - Campus Grands Moulins (mention Informatique) | Université Paris Cité | Paris (score 1.0)"
+    ],
+    "erreurs": [
+      null,
+      null
+    ]
+  },
+  {
+    "requete": "licence info Paris",
+    "outil": "chercher_formations",
+    "args": {
+      "types": [
+        "licence"
+      ],
+      "communes": [
+        "Paris"
+      ],
+      "intitule_contient": "informatique",
+      "limite": 50
+    },
+    "nb_avant": 18,
+    "nb_apres": 20,
+    "entres": [
+      "psup:25821",
+      "psup:25822"
+    ],
+    "sortis": [],
+    "tete_avant": [
+      "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"las\", \"licence\"], \"communes\": [\"75056\"], \"intitule_contient\": \"informatique\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}",
+      "16 formation(s) trouvée(s)"
+    ],
+    "tete_apres": [
+      "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"las\", \"licence\"], \"communes\": [\"75056\"], \"intitule_contient\": \"informatique\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}",
+      "18 formation(s) trouvée(s)"
+    ],
+    "erreurs": [
+      null,
+      null
+    ]
+  },
+  {
+    "requete": "licence éco Lyon",
+    "outil": "trouver_formation",
+    "args": {
+      "texte": "licence économie",
+      "types": [
+        "licence"
+      ],
+      "commune": "Lyon"
+    },
+    "nb_avant": 10,
+    "nb_apres": 10,
+    "entres": [],
+    "sortis": [],
+    "tete_avant": [
+      "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :",
+      "- [psup:35341] Licence - Economie et gestion (mention Economie et gestion) | Université Lumière - Lyon 2 | Lyon (score 1.0)"
+    ],
+    "tete_apres": [
+      "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :",
+      "- [psup:35341] Licence - Economie et gestion (mention Economie et gestion) | Université Lumière - Lyon 2 | Lyon (score 1.0)"
+    ],
+    "erreurs": [
+      null,
+      null
+    ]
+  },
+  {
+    "requete": "licence éco Lyon",
+    "outil": "chercher_formations",
+    "args": {
+      "types": [
+        "licence"
+      ],
+      "communes": [
+        "Lyon"
+      ],
+      "intitule_contient": "économie",
+      "limite": 50
+    },
+    "nb_avant": 6,
+    "nb_apres": 6,
+    "entres": [],
+    "sortis": [],
+    "tete_avant": [
+      "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"las\", \"licence\"], \"communes\": [\"69123\"], \"intitule_contient\": \"économie\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}",
+      "6 formation(s) trouvée(s)"
+    ],
+    "tete_apres": [
+      "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"las\", \"licence\"], \"communes\": [\"69123\"], \"intitule_contient\": \"économie\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}",
+      "6 formation(s) trouvée(s)"
+    ],
+    "erreurs": [
+      null,
+      null
+    ]
+  },
+  {
+    "requete": "licence droit",
+    "outil": "trouver_formation",
+    "args": {
+      "texte": "licence droit",
+      "types": [
+        "licence"
+      ]
+    },
+    "nb_avant": 10,
+    "nb_apres": 10,
+    "entres": [],
+    "sortis": [],
+    "tete_avant": [
+      "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :",
+      "- [psup:10223] Licence - Droit (mention Droit) | Université d'Amiens | Amiens (score 1.0)"
+    ],
+    "tete_apres": [
+      "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :",
+      "- [psup:10223] Licence - Droit (mention Droit) | Université d'Amiens | Amiens (score 1.0)"
+    ],
+    "erreurs": [
+      null,
+      null
+    ]
+  },
+  {
+    "requete": "licence droit",
+    "outil": "chercher_formations",
+    "args": {
+      "types": [
+        "licence"
+      ],
+      "intitule_contient": "droit",
+      "limite": 50
+    },
+    "nb_avant": 52,
+    "nb_apres": 52,
+    "entres": [],
+    "sortis": [],
+    "tete_avant": [
+      "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"las\", \"licence\"], \"intitule_contient\": \"droit\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}",
+      "341 formation(s) trouvée(s), liste tronquée aux 50 premières"
+    ],
+    "tete_apres": [
+      "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"las\", \"licence\"], \"intitule_contient\": \"droit\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}",
+      "341 formation(s) trouvée(s), liste tronquée aux 50 premières"
+    ],
+    "erreurs": [
+      null,
+      null
+    ]
+  }
+]

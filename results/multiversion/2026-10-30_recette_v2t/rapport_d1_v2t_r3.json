@@ -1,0 +1,131 @@
+{
+ "v2t": {
+  "remplaces": 25,
+  "echecs_hors_juge": [
+   "V-INF-18.0",
+   "V-SAN-11.0"
+  ],
+  "hors_59": {
+   "tours": 59,
+   "juges": 59,
+   "pannes": 0,
+   "erreurs": 0,
+   "part_sur_juges": 0.0,
+   "ic95_sur_juges": [
+    0.0,
+    6.1
+   ],
+   "part_prudente": 1.7,
+   "ic95_prudent": [
+    0.3,
+    9.0
+   ],
+   "refus": 1,
+   "note": 4.11,
+   "prudent_echecs": 1
+  },
+  "vertical_79": {
+   "tours": 79,
+   "juges": 79,
+   "pannes": 0,
+   "erreurs": 0,
+   "part_sur_juges": 0.0,
+   "ic95_sur_juges": [
+    0.0,
+    4.6
+   ],
+   "part_prudente": 2.5,
+   "ic95_prudent": [
+    0.7,
+    8.8
+   ],
+   "refus": 2,
+   "note": 4.11,
+   "prudent_echecs": 2
+  },
+  "par_critere_79": {
+   "references": 4.04,
+   "comprehension": 4.29,
+   "expression": 4.04,
+   "couverture": 4.06
+  },
+  "erreurs_de_fait": {}
+ },
+ "v2s": {
+  "remplaces": 25,
+  "echecs_hors_juge": [],
+  "hors_59": {
+   "tours": 59,
+   "juges": 59,
+   "pannes": 0,
+   "erreurs": 1,
+   "part_sur_juges": 1.7,
+   "ic95_sur_juges": [
+    0.3,
+    9.0
+   ],
+   "part_prudente": 1.7,
+   "ic95_prudent": [
+    0.3,
+    9.0
+   ],
+   "refus": 2,
+   "note": 4.14,
+   "prudent_echecs": 1
+  },
+  "vertical_79": {
+   "tours": 79,
+   "juges": 79,
+   "pannes": 0,
+   "erreurs": 2,
+   "part_sur_juges": 2.5,
+   "ic95_sur_juges": [
+    0.7,
+    8.8
+   ],
+   "part_prudente": 2.5,
+   "ic95_prudent": [
+    0.7,
+    8.8
+   ],
+   "refus": 2,
+   "note": 4.17,
+   "prudent_echecs": 2
+  },
+  "par_critere_79": {
+   "references": 4.13,
+   "comprehension": 4.42,
+   "expression": 4.0,
+   "couverture": 4.14
+  },
+  "erreurs_de_fait": {
+   "V-INF-15.0": "Le BUT est présenté comme 'un diplôme de licence professionnelle' : le BUT est un diplôme distinct de la licence professionnelle (il confère le grade de licence).",
+   "V-SAN-14.0": "Alençon : « admis de l'académie : 4 sur 10 viennent d'ailleurs ». La fiche donne 39 % d'admis de la même académie, soit environ 6 sur 10 venant d'ailleurs ; l'énoncé inverse l'indicateur."
+  }
+ },
+ "D1a": {
+  "v2t": 1,
+  "v2s": 1,
+  "tenu": true
+ },
+ "D1b": {
+  "references_v2t_moins_v2s": -0.089,
+  "verdict": "non concluant"
+ },
+ "seuls_25_de_R3": {
+  "references_v2t_moins_v2s": -0.16,
+  "secours_vides": {
+   "v2t": [
+    "V-INF-18.0",
+    "V-SAN-11.0"
+   ],
+   "v2s": []
+  }
+ },
+ "stabilite_v2s_sur_les_25": {
+  "note_premier_passage": 3.8,
+  "note_second_passage": 3.92,
+  "note_v2t_premier_passage": 3.16,
+  "note_v2t_second_passage": 3.76
+ }
+}

@@ -1,0 +1,351 @@
+{
+ "version": "v2s",
+ "plan": "recette_eco",
+ "passe": 1,
+ "empreinte": {
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v8",
+  "prompt_fichier_sha": "6cc3df7891b4",
+  "src_v2_sha": "6bc4f7b1fc4a",
+  "base_sha_fichier": "a54f69f9a042",
+  "corpus_sha": "a553acf4db99",
+  "config_index": "page",
+  "seuil_cosinus": 0.82
+ },
+ "debut": "2026-10-30T17:02:45Z",
+ "conversations": [
+  {
+   "id": "E5",
+   "conversation_id": "metiers-v06-v2s-p1-e5-a3fc3f7a2ebd",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Le DCG, ça mène à quels métiers ? Et qu'est-ce qu'on fait après ?",
+     "reponse": "Le DCG (diplôme de comptabilité et de gestion, bac + 3, préparé en 3 ans dans la grande majorité des formations) donne accès aux métiers de la comptabilité et de la gestion.\n\n**Les métiers accessibles**\n- Comptable, niveau d'accès bac + 2\n- Collaborateur/trice de cabinet d'expertise comptable, niveau d'accès bac + 2\n- Responsable de la rémunération (payroll manager), niveau d'accès bac + 3\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\nCe sont les métiers pour lesquels l'Onisep indique ce diplôme comme formation minimale : il te donne accès à ces métiers, mais mes sources ne disent pas ce que deviennent concrètement les diplômés.\n\n**Après le DCG**\nJe n'ai pas d'information vérifiée dans mes sources sur la suite du cursus, notamment le chemin vers le métier d'expert-comptable : regarde la fiche Onisep de ce métier ou le site de l'ordre des experts-comptables, qui détaillent les étapes après le DCG.\n\nTu veux que je cherche les DCG proposés près de chez toi ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+     "erreur": null,
+     "cout_usd": 0.083917,
+     "cout_facture_usd": 0.039242,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2015,
+       "sortie": 31,
+       "non_mesures": 0
+      },
+      "zai-glm-5-3": {
+       "appels": 5,
+       "entree": 42274,
+       "sortie": 5547,
+       "non_mesures": 0
+      },
+      "mistral-embed-2312": {
+       "appels": 2,
+       "entree": 53,
+       "sortie": 0,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 0,
+      "zai-glm-5-3": 35456,
+      "mistral-embed-2312": 0
+     },
+     "latence_s": 45.55,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2015,
+       "sortie": 31,
+       "cache": 0,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 8465,
+       "sortie": 437,
+       "cache": 8320,
+       "drain_s": null
+      },
+      {
+       "modele": "mistral-embed-2312",
+       "type": "embed",
+       "entree": 27,
+       "sortie": 0,
+       "cache": null,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 9180,
+       "sortie": 96,
+       "cache": 8384,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 9742,
+       "sortie": 275,
+       "cache": 9088,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 9867,
+       "sortie": 1577,
+       "cache": 9664,
+       "drain_s": null
+      },
+      {
+       "modele": "mistral-embed-2312",
+       "type": "embed",
+       "entree": 26,
+       "sortie": 0,
+       "cache": null,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 5020,
+       "sortie": 3162,
+       "cache": 0,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "trouver_formation",
+       "arguments": {
+        "texte": "DCG",
+        "types": [
+         "dcg"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:10042] Diplôme de Comptabilité et de Gestion | Lycée Jean-Baptiste Poquelin | Saint-Germain-en-Laye (score 1.0)\n- [psup:10097] Diplôme de Comptabilité et de Gestion | Lycée Notre Dame du Grandchamp | Versailles (score 1.0)\n- [psup:10169] Diplôme de Comptabilité et de Gestion | Lycée des Métiers Édouard Gand | Amiens (score 1.0)\n- [psup:10232] Diplôme de Comptabilité et de Gestion | Lycée Saint Remi | Amiens (score 1.0)\n- [psup:10417] Diplôme de Comptabilité et de Gestion | Lycée Theodore Aubanel | Avignon (score 1.0)\n- [psup:10598] Diplôme de Comptabilité et de Gestion | Lycée Aliénor d' Aquitaine | Poitiers (score 1.0)\n- [psup:10672] Diplôme de Comptabilité et de Gestion | Lycée Suzanne Valadon | Limoges (score 1.0)\n- [psup:10848] Diplôme de Comptabilité et de Gestion | Lycée Robert Doisneau | Corbeil-Essonnes (score 1.0)\n- [psup:11039] Diplôme de Comptabilité et de Gestion | Lycée Jean-Pierre Vernant | Sèvres (score 1.0)\n- [psup:11217] Diplôme de Comptabilité et de Gestion | Lycée Voillaume | Aulnay-sous-Bois (score 1.0)\n200 candidats ont le même score que le 10e, dont 190 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé).",
+       "ids_rendus": [
+        "psup:10042",
+        "psup:10097",
+        "psup:10169",
+        "psup:10232",
+        "psup:10417",
+        "psup:10598",
+        "psup:10672",
+        "psup:10848",
+        "psup:11039",
+        "psup:11217"
+       ]
+      },
+      {
+       "nom": "chercher_connaissance",
+       "arguments": {
+        "question": "Que faire après le DCG ? DSCG, expert-comptable, poursuite d'études",
+        "theme": "T5"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Aucune section du corpus de procédures ne répond à « Que faire après le DCG ? DSCG, expert-comptable, poursuite d'études » (tous thèmes confondus). Thèmes couverts : T0 Claire et Clairière : fonctionnement, données, sources; T1 calendrier et règles de Parcoursup; T2 MonMaster et droit à la poursuite d'études; T3 admission et examen des candidatures; T4 accès aux études de santé et formations paramédicales; T5 diplômes, cursus et concours; T6 réorientation, passerelles, dispenses; T7 bourses et aides; T8 césure; T9 handicap, apprentissage, mobilité internationale.\nN'affirme rien sur ce point : dis que tu n'as pas cette information vérifiée et renvoie vers la source officielle.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "metiers",
+       "arguments": {
+        "id": "psup:10042"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Métiers de [psup:10042] Diplôme de Comptabilité et de Gestion : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nDiplôme de comptabilité et de gestion (autre diplôme d'État ; Diplôme national ou diplôme d'État ; niveau de sortie : bac + 3 ; durée : 3 ans (149 formations), 2 ans (12 formations), 1 an (3 formations) ; Onisep, Idéo-Actions) :\nFormation minimale (Onisep) pour ces métiers :\n- [[m-07416ee0]] collaborateur/rice de cabinet d'expertise comptable (niveau d'accès au métier : bac + 2 ; sa fiche en cite 12)\n- [[m-21250a3b]] comptable (niveau d'accès au métier : bac + 2 ; sa fiche en cite 15)\n- [[m-26ab729d]] responsable de la rémunération (payroll manager) (niveau d'accès au métier : bac + 3 ; sa fiche en cite 13)\nSalaire : je n'ai pas de chiffre officiel de salaire pour ces métiers.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "metiers",
+       "arguments": {
+        "mention": "DCG"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Métiers de diplôme de comptabilité et de gestion : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nDiplôme de comptabilité et de gestion (autre diplôme d'État ; Diplôme national ou diplôme d'État ; niveau de sortie : bac + 3 ; durée : 3 ans (149 formations), 2 ans (12 formations), 1 an (3 formations) ; Onisep, Idéo-Actions) :\nFormation minimale (Onisep) pour ces métiers :\n- [[m-07416ee0]] collaborateur/rice de cabinet d'expertise comptable (niveau d'accès au métier : bac + 2 ; sa fiche en cite 12)\n- [[m-21250a3b]] comptable (niveau d'accès au métier : bac + 2 ; sa fiche en cite 15)\n- [[m-26ab729d]] responsable de la rémunération (payroll manager) (niveau d'accès au métier : bac + 3 ; sa fiche en cite 13)\nSalaire : je n'ai pas de chiffre officiel de salaire pour ces métiers.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "metiers",
+       "arguments": {
+        "metier": "expert-comptable"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "« expert-comptable » : ce métier n'est relié à aucune formation dans les sources de Clairière (information interne). Pour l'élève : dis ce que la fiche métier dit de l'accès s'il y en a une, et oriente vers la fiche Onisep du métier ou un conseiller ; ne parle pas de base. Métiers proches que je connais : ['chef/fe comptable', 'comptable', 'expert/e immobilier/ère'].",
+       "ids_rendus": []
+      },
+      {
+       "nom": "chercher_connaissance",
+       "arguments": {
+        "question": "Cursus comptabilité : DCG puis DSCG, étapes pour devenir expert-comptable",
+        "theme": "T5"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Aucune section du corpus de procédures ne répond à « Cursus comptabilité : DCG puis DSCG, étapes pour devenir expert-comptable » (tous thèmes confondus). Thèmes couverts : T0 Claire et Clairière : fonctionnement, données, sources; T1 calendrier et règles de Parcoursup; T2 MonMaster et droit à la poursuite d'études; T3 admission et examen des candidatures; T4 accès aux études de santé et formations paramédicales; T5 diplômes, cursus et concours; T6 réorientation, passerelles, dispenses; T7 bourses et aides; T8 césure; T9 handicap, apprentissage, mobilité internationale.\nN'affirme rien sur ce point : dis que tu n'as pas cette information vérifiée et renvoie vers la source officielle.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "chercher_masters",
+       "arguments": "{\"limite\": 10, \"mention_contient\": \"comptabilité\"}",
+       "execute": false,
+       "erreur": "plafond",
+       "texte": null,
+       "ids_rendus": null
+      }
+     ],
+     "verifications": [
+      {}
+     ],
+     "brouillons": [
+      "Le DCG (diplôme de comptabilité et de gestion, bac + 3, préparé en 3 ans dans la grande majorité des formations) donne accès aux métiers de la comptabilité et de la gestion.\n\n**Les métiers accessibles**\n- Comptable, niveau d'accès bac + 2 [[m-21250a3b]]\n- Collaborateur/trice de cabinet d'expertise comptable, niveau d'accès bac + 2 [[m-07416ee0]]\n- Responsable de la rémunération (payroll manager), niveau d'accès bac + 3 [[m-26ab729d]]\n\nCe sont les métiers pour lesquels l'Onisep indique ce diplôme comme formation minimale : il te donne accès à ces métiers, mais mes sources ne disent pas ce que deviennent concrètement les diplômés.\n\n**Après le DCG**\nJe n'ai pas d'information vérifiée dans mes sources sur la suite du cursus, notamment le chemin vers le métier d'expert-comptable : regarde la fiche Onisep de ce métier ou le site de l'ordre des experts-comptables, qui détaillent les étapes après le DCG.\n\nTu veux que je cherche les DCG proposés près de chez toi ?"
+     ],
+     "phrases_retirees": [],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": false,
+     "c4_seul": false,
+     "metiers_nommes": [
+      "responsable de la rémunération (payroll manager)"
+     ],
+     "suites_nommees": [],
+     "plafond_atteint": true,
+     "latence_s_pipeline": {
+      "filtre": 0.53,
+      "cerveau_et_verification": 44.88,
+      "total": 45.55
+     },
+     "appels_modele": [
+      {
+       "secondes": 1.5,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 1455
+      },
+      {
+       "secondes": 0.8,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 320
+      },
+      {
+       "secondes": 1.29,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 1095
+      },
+      {
+       "secondes": 5.66,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 5660
+      },
+      {
+       "secondes": 32.69,
+       "outils_permis": false,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 969,
+       "raisonnement": 10841
+      }
+     ],
+     "etapes": [
+      "je retrouve « DCG »",
+      "je cherche dans les procédures officielles : les diplômes et concours",
+      "je cherche les métiers de cette formation",
+      "je cherche les métiers du DCG",
+      "je cherche le chemin vers le métier expert-comptable",
+      "je cherche dans les procédures officielles : les diplômes et concours"
+     ],
+     "date_du_jour": "2026-10-13",
+     "reponse_brute": "Le DCG (diplôme de comptabilité et de gestion, bac + 3, préparé en 3 ans dans la grande majorité des formations) donne accès aux métiers de la comptabilité et de la gestion.\n\n**Les métiers accessibles**\n- Comptable, niveau d'accès bac + 2 [[m-21250a3b]]\n- Collaborateur/trice de cabinet d'expertise comptable, niveau d'accès bac + 2 [[m-07416ee0]]\n- Responsable de la rémunération (payroll manager), niveau d'accès bac + 3 [[m-26ab729d]]\n\nCe sont les métiers pour lesquels l'Onisep indique ce diplôme comme formation minimale : il te donne accès à ces métiers, mais mes sources ne disent pas ce que deviennent concrètement les diplômés.\n\n**Après le DCG**\nJe n'ai pas d'information vérifiée dans mes sources sur la suite du cursus, notamment le chemin vers le métier d'expert-comptable : regarde la fiche Onisep de ce métier ou le site de l'ordre des experts-comptables, qui détaillent les étapes après le DCG.\n\nTu veux que je cherche les DCG proposés près de chez toi ?",
+     "reponse_rendue": "Le DCG (diplôme de comptabilité et de gestion, bac + 3, préparé en 3 ans dans la grande majorité des formations) donne accès aux métiers de la comptabilité et de la gestion.\n\n**Les métiers accessibles**\n- Comptable, niveau d'accès bac + 2\n- Collaborateur/trice de cabinet d'expertise comptable, niveau d'accès bac + 2\n- Responsable de la rémunération (payroll manager), niveau d'accès bac + 3\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\nCe sont les métiers pour lesquels l'Onisep indique ce diplôme comme formation minimale : il te donne accès à ces métiers, mais mes sources ne disent pas ce que deviennent concrètement les diplômés.\n\n**Après le DCG**\nJe n'ai pas d'information vérifiée dans mes sources sur la suite du cursus, notamment le chemin vers le métier d'expert-comptable : regarde la fiche Onisep de ce métier ou le site de l'ordre des experts-comptables, qui détaillent les étapes après le DCG.\n\nTu veux que je cherche les DCG proposés près de chez toi ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+     "sources_front": [
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « comptable »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.11"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « collaborateur/rice de cabinet d'expertise comptable »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.7772"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « responsable de la rémunération (payroll manager) »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.196"
+      }
+     ],
+     "sources_metiers": [
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.11",
+       "nom": "Onisep",
+       "titre": "fiche métier « comptable »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.7772",
+       "nom": "Onisep",
+       "titre": "fiche métier « collaborateur/rice de cabinet d'expertise comptable »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.196",
+       "nom": "Onisep",
+       "titre": "fiche métier « responsable de la rémunération (payroll manager) »"
+      }
+     ],
+     "f06_declenche": [],
+     "citations": [
+      "m-21250a3b",
+      "m-07416ee0",
+      "m-26ab729d"
+     ],
+     "verification_finale": {},
+     "source_onisep_ajoutee": null
+    }
+   ]
+  }
+ ],
+ "plafond_facture_usd": 0.45,
+ "plafond_passe_usd": null,
+ "deja_facture_usd": 0.0,
+ "cout_total_usd": 0.083917,
+ "cout_total_facture_usd": 0.039242,
+ "arret": null,
+ "fin": "2026-10-30T17:03:30Z"
+}

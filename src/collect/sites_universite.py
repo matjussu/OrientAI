@@ -52,7 +52,12 @@ CLES = ("cle_insersup_site", "cle_mention_site")
 ORDRE_ANNEE = {"L1": 1, "L2": 2, "L3": 3, "M1": 4, "M2": 5}
 # Une valeur `site_*` SANS source est impossible par construction (CHECK du schéma : statut disponible => source_id ;
 # test_valeur_sans_source_refusee_par_le_schema). Le défaut qui reste possible : l'attribuer à une source nationale.
-SABOTAGES = ("source_nationale", "ecrase_national", "fiche_sans_cle", "univ_dans_etapes")
+SABOTAGES = ("source_nationale", "ecrase_national", "fiche_sans_cle", "univ_dans_etapes", "unite_absente")
+# Unité de chaque champ site_, lue dans la table des champs (colonne `unite`), jamais retapée. Recette v2t, R1 du 30/10
+# (D-R1-1) : écrites sans unité, les capacités du site n'étaient jamais données au vérificateur (src/v2/outils.py,
+# _valeurs_structurees ne garde que les unités connues) et chaque phrase qui les citait était retirée (Q5, Q10 :
+# 6 phrases chacune, results/multiversion/2026-10-30_recette_v2t/RAPPORT_R1.md).
+TABLE_CHAMPS = RACINE / "data/reference/champs_etape_c.csv"
 # Champ de la base -> (champ de l'inventaire, lecture). Préfixe site_ : une valeur du site ne remplace jamais une
 # valeur nationale du même sens (contrat 3.3 ; MIAGE M1 : 72 places MonMaster et 80 sur le site, U7).
 CHAMPS_SITE = ("site_programme_ue", "site_prerequis", "site_capacite", "site_ects", "site_langue", "site_regime",
@@ -73,6 +78,13 @@ def sabotage() -> str | None:
     if s and s not in SABOTAGES:
         raise ValueError(f"ORIENTIA_SABOTAGE_DAUPHINE={s!r} inconnu ; connus : {', '.join(SABOTAGES)}")
     return s
+
+
+def unites(p: Path = TABLE_CHAMPS) -> dict[str, str]:
+    """{champ site_: unité} de la table des champs, pour les champs qui en déclarent une."""
+    with p.open(encoding="utf-8", newline="") as f:
+        return {r["champ"]: r["unite"] for r in csv.DictReader(f, delimiter=";")
+                if r["champ"].startswith("site_") and r["unite"]}
 
 
 def norm_url(url: str) -> str:
@@ -142,6 +154,7 @@ class SiteUniversite:
         """`centres` : communes de geo.api.gouv.fr par code INSEE (Constructeur.centres), comme pour les masters."""
         self.g, self.formations, self.lieux, self.valeurs = g, formations, lieux, valeurs
         self.par_id = {f["id"]: f for f in formations}
+        self.unites = unites()
         self.centres = centres
         self.affichage_sise, self.inclusion = affichage_sise, inclusion
         self.insersup = defaultdict(list)
@@ -308,6 +321,9 @@ class SiteUniversite:
         self.g.ajouter_lien(de, vers, REGLE, VERSION, nature=nature, **kw)
         self.g.lien[(de, vers, nature)]["source_id"] = sid
 
+    def _unite(self, champ: str) -> str | None:
+        return None if self.sabotage == "unite_absente" else self.unites.get(champ)
+
     def _valeurs(self, inv: dict, ids: dict, pages_par_id: Counter) -> None:
         for u, cibles in ids.items():
             for nom, (num, texte, url) in lire_champs(inv[u]["champs"]).items():
@@ -321,7 +337,7 @@ class SiteUniversite:
                         champ = "capacite_accueil"
                         self.valeurs[:] = [v for v in self.valeurs if not (v["id"] == id_ and v["champ"] == champ)]
                     self.valeurs.append({"id": id_, "champ": champ, "session": "-", "valeur_num": num,
-                                         "valeur_texte": texte, "unite": None, "statut": "disponible", "raison": None,
+                                         "valeur_texte": texte, "unite": self._unite(nom), "statut": "disponible", "raison": None,
                                          "source_id": sid, "millesime": "2026/2027", "identifiant_source": None,
                                          "rattachement": SELON, "portee": "universite"})
                     self.comptes[f"valeurs:{nom}"] += 1
@@ -388,7 +404,7 @@ class SiteUniversite:
                         self.comptes[f"valeurs_ambigues:{nom}"] += 1
                         continue
                     self.valeurs.append({"id": id_, "champ": nom, "session": "-", "valeur_num": n,
-                                         "valeur_texte": texte, "unite": None, "statut": "disponible", "raison": None,
+                                         "valeur_texte": texte, "unite": self._unite(nom), "statut": "disponible", "raison": None,
                                          "source_id": sid, "millesime": "2026/2027", "identifiant_source": None,
                                          "rattachement": SELON, "portee": "universite"})
                     self.comptes[f"valeurs:{nom}"] += 1
@@ -428,4 +444,10 @@ def controler(con) -> dict[str, list]:
     fautes["T-UNIV-ETAPES"] = q("SELECT de, vers FROM etape_lue WHERE de LIKE 'univ:%' OR vers LIKE 'univ:%' "
                                 "OR regle_id LIKE 'site\\_%' ESCAPE '\\'") if "etape_lue" in vues else \
         [("vue etape_lue absente : contrôle aveugle",)]
+    # D-R1-1 : une valeur du site porte l'unité que la table des champs déclare (sinon le vérificateur ne la voit pas).
+    fautes["T-UNIV-UNITE"] = q("SELECT v.id, v.champ FROM valeur v JOIN champ c ON c.champ = v.champ "
+                               "WHERE v.champ LIKE 'site\\_%' ESCAPE '\\' AND COALESCE(c.unite, '') <> '' "
+                               "AND COALESCE(v.unite, '') <> c.unite") \
+        if q("SELECT 1 FROM champ WHERE champ = 'site_capacite' AND unite = 'places'") else \
+        [("table champ sans l'unité de site_capacite : contrôle aveugle",)]
     return {k: v for k, v in fautes.items() if v}

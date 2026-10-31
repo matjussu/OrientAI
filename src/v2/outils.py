@@ -59,6 +59,9 @@ ESSENTIEL = frozenset({
     "insertion",
     # Lot insertion (D4, D7) : le chiffre national de la mention sort avec l'insertion de la fiche, dit national.
     "insertion_nationale_emploi_salarie_fr", "insertion_nationale_sortants", "insertion_nationale_poursuivants",
+    # Recette v2t, R1 du 30/10 (K-T4, Q6) : la capacité dite par l'université sort avec celle de MonMaster, côte à côte ;
+    # rangée dans « autres chiffres », elle n'était jamais lue (RAPPORT_R1.md de results/multiversion/2026-10-30_recette_v2t).
+    "site_capacite",
 })
 # Notions comparées par défaut par `comparer` : les chiffres de l'essentiel.
 COMPARER_DEFAUT = ("taux_acces", "places", "capacite_accueil", "repartition_admis_bac_general",
@@ -151,7 +154,11 @@ SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine",
              # M2 (v2u) : une commune homonyme reste une erreur, même quand un seul homonyme a des formations.
              "homonyme_non_tranche",
              # M2 (v2u) : un sigle de mention de licence dans `suites` reste une erreur (l'ancienne sortie).
-             "sigle_de_licence_ignore")
+             "sigle_de_licence_ignore",
+             # Recette v2t, R1 : capacité du site hors de l'essentiel ; metiers d'une fiche du site sans ses métiers cités.
+             "capacite_site_hors_essentiel", "metiers_site_ignores",
+             # D-R1-2 : filtre de type sans les fiches qui disent le grade ; ou élargi à toute fiche « autre ».
+             "grade_ignore", "grade_elargi")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -231,6 +238,10 @@ MOTS_VIDES_FILIERE = frozenset({"aux", "de", "la", "le", "et"})
 
 def notion(cle: str) -> str:
     return cle.split("@", 1)[0]
+
+
+def _essentiel() -> frozenset:
+    return ESSENTIEL - {"site_capacite"} if sabotage() == "capacite_site_hors_essentiel" else ESSENTIEL
 
 
 def sabotage() -> str | None:
@@ -630,6 +641,24 @@ SCHEMAS_CS: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormati
 # leur libellé détaillé ; leur catégorie Parcoursup est « CUPGE - Sciences, technologie, santé » comme les 14 autres.
 # Mesure du 09/10 : `types: ["cupge"]` en rendait 14 sur 23. La règle vit ici, sous l'empreinte du cerveau.
 CUPGE_PAR_INTITULE = {"cupge": "f.intitule LIKE 'CUPGE - %'"}
+# Recette v2t, R1 du 30/10 (D-R1-2, Q2 ; go de Jarvis du 30/10) : « types=licence » = les formations qui confèrent le
+# grade de licence. Les fiches typées « autre » qui le disent dans leur intitulé ou leur libellé de type entrent sous le
+# filtre ; le critère se lit dans la donnée, jamais dans une liste d'ids. Mesure du 30/10 sur la base du gel : +27 (8 psup
+# et 19 du site, toutes de Dauphine, publiques) ; aucun bachelor d'école ne dit « grade de licence » ; les IEP (23)
+# restent sous leur type. Avant, la L1 MIDO (psup:25821) et les L2/L3 du site étaient écartées par types=['licence']
+# (RAPPORT_R1.md, K-T1 à Q2). Pas de pendant « master » : ce type n'est pas admis par ces outils (les masters passent par
+# chercher_masters, qui rend déjà les fiches du site, Q7 de R1).
+GRADE_PAR_LIBELLE = {
+    "licence": "(f.type = 'autre' AND (f.intitule LIKE '%grade de licence%' OR f.type_libelle LIKE '%grade de licence%'))",
+}
+
+
+def _grade_par_libelle() -> dict[str, str]:
+    if sabotage() == "grade_ignore":
+        return {}
+    if sabotage() == "grade_elargi":                    # toute fiche « autre », dite ou non : le test doit rougir
+        return {t: "(f.type = 'autre')" for t in GRADE_PAR_LIBELLE}
+    return GRADE_PAR_LIBELLE
 
 
 SCHEMAS: dict[str, type[BaseModel]] = {
@@ -909,6 +938,9 @@ class Outils:
                 "FROM formation f JOIN noeud n ON n.noeud_id = f.id WHERE f.espace = 'univ'"):
             self.site[fid] = {"annee": annee, "cle": _REGLES_PERIMETRE["inclusion"].get(dom) if dom else None,
                               "departement": dep, "region": region}
+        # D-R1-2 : fiches « autre » qui disent le grade de licence ou de master (GRADE_PAR_LIBELLE).
+        self.grade = {t: frozenset(r[0] for r in b.con.execute(f"SELECT f.id FROM formation f WHERE {c}"))
+                      for t, c in _grade_par_libelle().items()}
         b.fermer()
         if fil:
             self.activer_fil()
@@ -1489,8 +1521,11 @@ class Outils:
                   tri=p.tri.model_dump() if p.tri else None)
         if getattr(p, "domaines", None):
             kw["domaines"] = p.domaines
+        en_plus = {t: c for t, c in _grade_par_libelle().items() if p.types and t in p.types}    # D-R1-2
         if p.types and "cupge" in p.types and self.metiers_v06 and sabotage() != "prepa_cupge_type_stocke":
-            kw["types_en_plus"] = CUPGE_PAR_INTITULE                       # B31
+            en_plus.update(CUPGE_PAR_INTITULE)                              # B31
+        if en_plus:
+            kw["types_en_plus"] = en_plus
         cs = None if p.filieres else self._cs_nomme(p.intitule_contient)   # une filière donnée n'est jamais remplacée
         if cs:
             res = bc.chercher_formations(self.base, intitule_contient=CS_INTITULE, limite=p.limite,
@@ -2046,6 +2081,9 @@ class Outils:
                         r = self._avec_chaine(r, Resultat(texte=t2, valeurs=v2, meta=m2))
                 return r
             else:
+                site = self._metiers_site(p.id) if p.id else None
+                if site is not None:
+                    return site
                 texte, meta, valeurs = mt.depuis_formation_v06(con, self.par_id, p.id, p.mention, regroupe=self.l4,
                                                                famille=getattr(p, "famille", None))
                 # B220 : la chaîne de procédure d'une fiche du lot L4 (pas celle du droit : ses métiers suffisent ici).
@@ -2059,6 +2097,34 @@ class Outils:
         else:
             texte, meta = mt.depuis_formation(con, self.par_id, p.id, p.mention)
         return Resultat(texte=texte, meta=meta)
+
+    def _metiers_site(self, fid: str) -> Resultat | None:
+        """Recette v2t, R1 du 30/10 (D-R1-3, Q8) : metiers sur une fiche du site rendait « pas de métiers dans les
+        sources » alors que la fiche porte les métiers que la page de la formation cite (conception A : des valeurs,
+        jamais des liens relus). Rendus ici, dits cités par l'université, avec leur page. Jamais pour une L1 (K-T1 :
+        la L1 n'a pas de métier ; aucune fiche du site n'est une L1 dans la base du gel, mesure du 30/10)."""
+        s = self.site.get(fid)
+        if s is None or s["annee"] == "L1" or sabotage() == "metiers_site_ignores":
+            return None
+        from src.collect.graphe_debouches import LICENCES_EXPOSEES
+        lignes = self.base.con.execute(
+            "SELECT v.champ, v.valeur_texte, s.url, f.intitule, f.etablissement FROM valeur v "
+            "JOIN source s ON s.source_id = v.source_id JOIN formation f ON f.id = v.id "
+            "WHERE v.id = ? AND v.champ IN ('site_metiers', 'site_metiers_onisep') AND v.statut = 'disponible' "
+            f"AND s.licence_statut IN ({', '.join('?' * len(LICENCES_EXPOSEES))}) ORDER BY v.champ",
+            (fid, *LICENCES_EXPOSEES)).fetchall()
+        par_champ = {champ: (texte, url) for champ, texte, url, _, _ in lignes if texte}
+        if "site_metiers" not in par_champ:
+            return None
+        intitule, etab = lignes[0][3], lignes[0][4]
+        texte, url = par_champ["site_metiers"]
+        out = [f"[{fid}] {intitule} : métiers que {etab} cite sur la page de la formation (selon l'université, page lue "
+               f"le 22/10/2026 : {url}) : {texte}."]
+        if "site_metiers_onisep" in par_champ:
+            out.append(f"Fiches métier de l'Onisep vers lesquelles cette page renvoie : {par_champ['site_metiers_onisep'][0]}.")
+        out.append("Ce sont les métiers que l'université cite pour cette formation : ni une condition d'accès, ni le "
+                   "devenir mesuré des diplômés.")
+        return Resultat(texte="\n".join(out), meta={"nb": len(texte.split(" ; ")), "metiers_site": True, "selon": etab})
 
     def trouver_commune(self, p: TrouverCommune, etat=None) -> Resultat:
         c = bc.trouver_commune(self.base, p.nom, p.departement)
@@ -2150,7 +2216,7 @@ class Outils:
         fiche = bc.lire_fiche(self.base, id_)
         tout = fiche["valeurs"]
         detail = detail_demande or sabotage() == "essentiel_tout"
-        gardees = tout if detail else {k: v for k, v in tout.items() if notion(k) in ESSENTIEL}
+        gardees = tout if detail else {k: v for k, v in tout.items() if notion(k) in _essentiel()}
         sources: list[str] = []
         lignes = ([f._entete(fiche)] + self._nature_diplome(fiche["formation"]["id"])
                   + self._ligne_prepa(fiche["formation"]["id"]) + self._ligne_sante(fiche["formation"]["id"]))
@@ -2200,7 +2266,7 @@ class Outils:
                                     "libelle": "" if sabotage() == "libelles_absents" else
                                     f"Places en apprentissage, {al['etablissement']}, {al['commune']}"})
         else:
-            autres = sorted({notion(k) for k in tout} - ESSENTIEL - {"cout"})
+            autres = sorted({notion(k) for k in tout} - _essentiel() - {"cout"})
             if autres:
                 noms = [self.libelles.get(n) or n for n in autres]
                 reste = f", et {len(noms) - AUTRES_MAX} autres" if len(noms) > AUTRES_MAX else ""
@@ -2283,6 +2349,7 @@ class Outils:
                 except bc.FiltreInvalide:
                     pass
         types = set(bc._deplier_types(self.base, p.types)) if p.types else None
+        grade = frozenset().union(*(self.grade.get(t, ()) for t in types)) if types else frozenset()     # D-R1-2
         cs_nomme = self._cs_trouve(p.texte)
 
         def distance(f) -> float | None:
@@ -2298,7 +2365,7 @@ class Outils:
             mots = f["mots_enrichis"] if enrichir and f["enrichi_norm"] else f["mots"]
             if types and f["type"] not in types and not ("cs" in types and f["id"] in self.cs_filiere) \
                     and not ("cupge" in types and self._cupge_par_intitule(f)) \
-                    and not ("dcg" in types and f["id"] in self.dcg_ids):
+                    and not ("dcg" in types and f["id"] in self.dcg_ids) and f["id"] not in grade:
                 continue
             if cs_nomme is not None and f["id"] not in cs_nomme:
                 continue

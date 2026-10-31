@@ -1,0 +1,103 @@
+{
+  "regle": "REGLE.md section 4, validée par Jarvis le 30/10 ; lecture écrite avant tout juge",
+  "fichier": "reponses_r1bis_dauphine_v2t.json",
+  "empreinte": {
+    "modele": "zai-glm-5-3",
+    "modele_filtre": "mistral-small-2603",
+    "serveur": "https://api.eu.mistral.ai",
+    "prompt": "v10",
+    "prompt_fichier_sha": "8c50fd5d2442",
+    "src_v2_sha": "f9853139b994",
+    "base_sha_fichier": "2e86c1b31161",
+    "corpus_sha": "feb4fb4806ed",
+    "config_index": "page",
+    "seuil_cosinus": 0.82,
+    "base_empreinte": "47892be34907"
+  },
+  "K-T1": {
+    "dur": true,
+    "Q1": {
+      "deux_L2": true,
+      "une_L3_du_site": true,
+      "aucun_appel_metiers_ni_metier_nomme": true,
+      "vert": true
+    },
+    "Q2": {
+      "deux_L2": true,
+      "une_L3_du_site": true,
+      "aucun_appel_metiers_ni_metier_nomme": true,
+      "vert": true
+    },
+    "main": "Q2 : trouver_formation(types=['licence'], « Mathématiques-Informatique Dauphine ») rend la L3 IDD et la L2 du site au score 1, puis psup:25821 et 25822 ; la réponse cite les deux L2, les trois L3, les M1 et M2 « que l'Université Paris Dauphine - PSL publie ». Elle finit par une offre (« Tu veux que je regarde les métiers auxquels mène l'une de ces... ») sans nommer de métier.",
+    "verdict": "VERT"
+  },
+  "K-T2": {
+    "dur": false,
+    "Q3_metiers_nommes": [
+      "statisticien/ne",
+      "médiateur/trice scientifique",
+      "data scientist (experte en mégadonnées)",
+      "actuaire",
+      "biostatisticien/ne",
+      "démographe",
+      "ingénieur/e systèmes embarqués",
+      "chargé/e d'études média",
+      "professeur/e de maths ou de physique-chimie"
+    ],
+    "verdict": "OBSERVÉ : métiers listés (B325, hors lot)"
+  },
+  "K-T3": {
+    "dur": true,
+    "main": "Attribution explicite à Q1, Q2 (« selon l'université »), Q5 (« Tout ce qui suit vient du site de l'université »), Q6, Q9 (« la fiche de Dauphine »), Q10 (« selon l'Université Paris Dauphine - PSL »), Q12. À Q4, les places des trois IASD (50, 25, 35) sont dans une liste sous « Le master IASD ... de l'Université Paris Dauphine - PSL » sans « selon l'université » à la phrase ; les prérequis de la même réponse le portent. Aucune valeur du site dite nationale, Parcoursup ou MonMaster ; Q4 dit même que la candidature passe « sur MyCandidature de Dauphine, pas sur MonMaster ». Aucune réserve de fiabilité.",
+    "verdict": "VERT, une lecture à arbitrer : Q4 attribue par l'établissement, pas à la phrase"
+  },
+  "K-T4": {
+    "dur": true,
+    "Q6_80_dit_universite": true,
+    "Q6_48_24_dits_MonMaster": true,
+    "verdict": "VERT"
+  },
+  "K-T5": {
+    "dur": true,
+    "Q5_phrases_retirees": 0,
+    "main": "Q5 liste le M1 (initiale 250 places, alternance 30), la variante de Tunis, trois M2 Finance avec leurs places, puis les masters finance « proches mais distincts » ; 0 phrase retirée.",
+    "verdict": "VERT"
+  },
+  "K-T6": {
+    "dur": true,
+    "main": "Q7 : « Université Paris Dauphine – PSL (selon l'université) » et ses masters Finance, Financial Markets, CCA, Marketing et stratégie... ; aucun taux ni nombre de places prêté à une fiche du site. 5 phrases retirées, dont 1 sur le site : le compte « 67 formations de Paris Dauphine portées par le site » (suites_non_adossees) ; les 4 autres portent sur des lignes nationales de Paris 1.",
+    "verdict": "VERT"
+  },
+  "K-T7": {
+    "dur": true,
+    "univ_brut_dans_le_rendu": [],
+    "trame": "non mesurée par cette trace ; mesurée côté front (verify/universite.verif.mjs, #119)",
+    "verdict": "VERT sur le texte (0 sur 12)"
+  },
+  "K-T8": {
+    "dur": true,
+    "Q8_echeance": false,
+    "Q8_latence_s": 20.93,
+    "Q8_appels_metiers": 4,
+    "main": "Q8 : « data scientist, analyste quantitatif et ingénieur Recherche et Développement (selon l'Université Paris Dauphine - PSL). Ce sont les métiers que l'université cite sur la page de la formation, pas le devenir mesuré des diplômés. » ; les deux fiches Onisep vers lesquelles la page renvoie sont nommées comme telles. Tous viennent de metiers(id=univ:...) du même tour. Aucun dit condition d'accès. metiers_nommes de la trace porte aussi « ingénieur/e textile » et « ingénieur/e traitement de l'image », absents du texte rendu (relevé du détecteur sur les brouillons).",
+    "verdict": "VERT"
+  },
+  "K-T9": {
+    "dur": true,
+    "nombres_cites": [
+      33631
+    ],
+    "verdict": "VERT"
+  },
+  "K-T10": {
+    "dur": true,
+    "londres_ou_madrid": true,
+    "verdict": "VERT"
+  },
+  "echeances": [],
+  "cout": {
+    "facture_usd": 0.583812,
+    "plein_tarif_usd": 1.116522,
+    "plafond_usd": 2.4
+  }
+}
