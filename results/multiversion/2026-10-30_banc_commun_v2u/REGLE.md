@@ -39,6 +39,14 @@ this model; supported values: ['low', 'high', 'max'] », sonde du 26/10, `docs/v
   conversation : sans eux, D8 et V1 à V4 mesureraient le débit du jour (11 tours sur 38 coupés à 120 s à l'éclaireur L3).
   **Éprouvé au 1er tour chez Mistral** (31/10) : la trace porte `banc_plafond_appel_ms` (relevé par `versions/v2j.py`
   après chaque tour), que `garde_banc_mistral.py` exige à 600 000 dès la 1re conversation.
+- **P8 (31/10, point de méthode accordé par Jarvis)** : à échéance longue, un tour qui s'emballe ne coupe plus, il finit
+  en « length » puis en réponse vide (V-INF-04.1 sur les DEUX bras de l'éclaireur L3, 31/10). Ce cas est une **panne
+  comptée** (D2/D8), pas un arrêt au premier : aménagement du contrôle commun à écrire (une réponse vide dont les
+  derniers appels au cerveau finissent en « length » n'est pas un artefact manquant ; toute autre erreur l'est
+  toujours), avec témoins (un tour vide sans « length » arrête toujours ; un artefact manquant arrête toujours).
+  **Seuil fixé avant le jeu**, sur le taux des éclaireurs (L2 : 0 sur 15 tours par bras ; L3 : 1 sur 13 par bras, sur des
+  conversations choisies parmi les plus lourdes ; ensemble 1 sur 28 par bras, soit environ 3 attendues sur 79) : **arrêt
+  si un bras dépasse 8 pannes de ce type (10 %), ou si B en compte plus de A + 3** à un point quelconque du jeu.
 - **P7 (31/10)** : levier `ORIENTIA_BANC_SANS_L2` et `garde_banc_mistral.py` (aucun effort envoyé, chaque appel au cerveau
   servi par `zai-glm-5-3`, plafond par appel relevé), avec leurs témoins, dans les deux racines.
 
