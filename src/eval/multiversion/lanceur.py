@@ -167,6 +167,9 @@ def _jouer_conversation(version, item: dict, banc: str) -> list[dict]:
                 # registre (constaté au palier 0 du v2, 25/09).
                 vide = RuntimeError("reponse vide")
                 vide.usage, vide.trace = r.get("usage") or {}, r.get("trace") or {}
+                # Et le facturé et les appels relevés (rejeu de l'éclaireur L3 du 31/10, V-INF-04.1 : sans eux, une
+                # version à garde facturée comptait un appel « non mesuré », 0,42 USD manquaient au registre).
+                vide.appels, vide.cout_facture_usd = r.get("appels"), r.get("cout_facture_usd")
                 raise vide
         except Exception as e:  # noqa: BLE001 - une panne n'arrête pas le banc, elle est gardée et comptée
             r = {"reponse": "", "sources": [], "source_positions": [], "usage": getattr(e, "usage", {}) or {},

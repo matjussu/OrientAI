@@ -128,3 +128,24 @@ def test_controle_d_artefacts_arrete_apres_la_premiere_conversation(resultats):
     items, _ = lanceur.charger_banc("lot0")
     assert "13779" in (stats["arret"] or "") and "trace vide" in stats["arret"]
     assert stats["tours_joues"] < sum(len(i["turns"]) for i in items)
+
+
+def test_reponse_vide_garde_le_facture_et_les_appels(resultats):
+    """Rejeu de l'éclaireur L3 du 31/10 (V-INF-04.1, v2u) : une réponse vide (deux appels finis en « length ») perdait
+    `cout_facture_usd` et `appels`, recopiés seulement pour l'usage et la trace ; une version à garde facturée comptait
+    alors un appel « non mesuré », 0,42 USD manquaient au registre, et le lanceur refusait toute conversation suivante."""
+    class VideFacturee(Fausse):
+        GARDE_FACTUREE = True
+        modeles = ["gpt-5.5"]
+
+        def ask(self, q, h):
+            r = super().ask(q, h)
+            r.update(reponse="", cout_facture_usd=0.25, appels=[{"modele": "gpt-5.5", "sortie": 9}], trace={"t": 1})
+            return r
+    stats = lanceur.jouer(VideFacturee(), "lot0", "tvide", limite=["L01"], log=lambda *_: None)
+    lignes = [json.loads(x) for x in (resultats / "tvide" / "fausse__lot0.jsonl").read_text().splitlines()]
+    assert lignes and all("reponse vide" in (x["error"] or "") for x in lignes)
+    assert all(x["cout_facture_usd"] == 0.25 and x["appels"] for x in lignes)
+    budget = json.loads((resultats / "tvide" / "budget.json").read_text())
+    assert budget["non_mesures"] == 0 and budget["depense_usd"]["openai"] == pytest.approx(0.25 * len(lignes))
+    assert "sans usage mesuré" not in (stats["arret"] or "")
