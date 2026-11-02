@@ -41,14 +41,15 @@ from src.v2.pipeline import (DETAIL_DEMANDE, GRATUITS_MAX, IDS_CITES, MESSAGE_PL
 NOTE_PLAN = (
     "Déroulement de ce message : tu demandes d'abord, en une seule fois et ensemble, toutes les recherches et lectures "
     "dont ta réponse aura besoin (mettre_a_jour_profil compris si l'élève s'est décrit). Le système les exécute, puis "
-    "lit lui-même les fiches des formations que tu retrouves avec trouver_formation (en détail si l'élève parle de coût, "
-    "de budget ou d'alternance). Tu rédiges ensuite ta réponse avec tous ces résultats. Si la question ne demande aucune "
-    "recherche, réponds directement.")
+    "lit lui-même les fiches des formations que tes recherches identifient clairement (en détail si l'élève parle de "
+    "coût, de budget ou d'alternance). Tu rédiges ensuite ta réponse avec tous ces résultats. Si la question ne demande "
+    "aucune recherche, réponds directement.")
 NOTE_REDACTION = (
-    "Tes recherches ont été exécutées, et les fiches des formations que tu as retrouvées ont été lues (résultats "
-    "ci-dessus). Rédige maintenant ta réponse à l'élève à partir de ces résultats. Si un résultat t'oblige à chercher "
+    "Tes recherches ont été exécutées, et le système a lu les fiches des formations qu'elles identifient clairement "
+    "(résultats ci-dessus). Une recherche qui rend plusieurs candidats à égalité, ou une longue liste, n'a pas été lue. "
+    "Rédige maintenant ta réponse à l'élève à partir de ces résultats. Si un résultat t'oblige à chercher ou à lire "
     "encore (un nom à corriger, une recherche à élargir, une fiche indispensable non lue), tu peux demander une seule "
-    "série de recherches de plus, toutes ensemble ; sinon, rédige directement.")
+    "série de recherches ou de lectures de plus, toutes ensemble ; sinon, rédige directement.")
 NOTE_FIN = ("Tes recherches sont terminées : tu ne peux plus appeler d'outil. Rédige maintenant ta réponse finale à "
             "l'élève avec ce que tu as, sans annoncer de recherche à venir.")
 # Mesure demandée par Matteo (14017, relayée par Jarvis le 02/11) dans les deux bras A, pas dans la prod : chaque chiffre

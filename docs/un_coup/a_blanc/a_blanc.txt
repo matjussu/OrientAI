@@ -1,12 +1,12 @@
-  ok  V-INF-01.0 prod    1.3 s, premier mot 1.28 s, 0.06011 USD, cumul 0.0601
+  ok  V-INF-01.0 prod    2.3 s, premier mot 2.34 s, 0.06011 USD, cumul 0.0601
   contrôle d'artefacts du 1er tour de prod (13779) : complet
   ok  V-INF-01.0 a1      0.3 s, premier mot 0.04 s, 0.040073 USD, cumul 0.1002
   contrôle d'artefacts du 1er tour de a1 (13779) : complet
-  ok  V-INF-01.0 a2      0.3 s, premier mot 0.03 s, 0.040073 USD, cumul 0.1403
+  ok  V-INF-01.0 a2      0.3 s, premier mot 0.05 s, 0.040073 USD, cumul 0.1403
   contrôle d'artefacts du 1er tour de a2 (13779) : complet
-{"tours_joues": 3, "depense_usd": 0.140256, "plafond_usd": 6.0, "arret": null, "pannes": 0, "fin": "2026-11-02T15:13:18+0100"}
+{"tours_joues": 3, "depense_usd": 0.140256, "plafond_usd": 6.0, "arret": null, "pannes": 0, "fin": "2026-11-02T15:14:21+0100"}
 
-prod : 3 appels, manques [], premier mot 1.28, lectures d'office None
+prod : 3 appels, manques [], premier mot 2.34, lectures d'office None
    -                        outils oui, reasoning_effort None, 2 messages, lecture d'office dans la demande : 0, premier_texte_s None
    -                        outils oui, reasoning_effort None, 6 messages, lecture d'office dans la demande : 0, premier_texte_s 0.0
    -                        outils oui, reasoning_effort None, 8 messages, lecture d'office dans la demande : 0, premier_texte_s 0.0
@@ -17,7 +17,7 @@ a1 : 2 appels, manques [], premier mot 0.04, lectures d'office [{'ids': ['psup:7
    redaction                outils oui, reasoning_effort None, 9 messages, lecture d'office dans la demande : 1, premier_texte_s 0.0
    texte avant désignation : "Le BUT informatique d'Aubière [[psup:7596]] est sélectif. La licence de l'UCA [[psup:47455]] est une bonne piste pour al"
    valeurs 33, ids_rendus 17, ids_lus ['psup:7596', 'psup:47147', 'psup:47455']
-a2 : 2 appels, manques [], premier mot 0.03, lectures d'office [{'ids': ['psup:7596', 'psup:47147', 'psup:47455'], 'detail': False, 'lus': ['psup:7596', 'psup:47147', 'psup:47455']}]
+a2 : 2 appels, manques [], premier mot 0.05, lectures d'office [{'ids': ['psup:7596', 'psup:47147', 'psup:47455'], 'detail': False, 'lus': ['psup:7596', 'psup:47147', 'psup:47455']}]
    plan                     outils oui, reasoning_effort None, 2 messages, lecture d'office dans la demande : 0, premier_texte_s None
    redaction                outils oui, reasoning_effort 'none', 9 messages, lecture d'office dans la demande : 1, premier_texte_s 0.0
    texte avant désignation : "Le BUT informatique d'Aubière [[psup:7596]] est sélectif. La licence de l'UCA [[psup:47455]] est une bonne piste pour al"
