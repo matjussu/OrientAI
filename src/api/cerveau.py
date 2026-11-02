@@ -208,7 +208,7 @@ class ClientCerveau:
         m = getattr(self.flux, "mesure", None) or {}
         if self.flux is not None:
             self.flux.mesure = None
-        return {k: m[k] for k in ("premier_octet_s", "silence_max_s") if k in m}
+        return {k: m[k] for k in ("premier_octet_s", "silence_max_s", "premier_texte_s") if k in m}
 
     def nouveau_releve(self):
         from src.eval.multiversion.comptage import Releve

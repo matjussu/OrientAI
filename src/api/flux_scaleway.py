@@ -84,7 +84,11 @@ def _rassembler(morceaux: list[dict]) -> dict:
 
 class TransportFlux(httpx.BaseTransport):
     """Transport du client Scaleway. `mesure` : premier octet, plus long silence et durée du dernier appel au cerveau
-    (un client par fil, donc un transport par fil : `cerveau.ClientCerveau` la recopie dans le journal du tour)."""
+    (un client par fil, donc un transport par fil : `cerveau.ClientCerveau` la recopie dans le journal du tour).
+
+    `premier_texte_s` (ordre 2026-11-02-1500, prototype A) : arrivée du premier morceau de texte (`delta.content` non
+    vide), c'est-à-dire le premier mot que l'élève pourrait lire si le texte était diffusé ; None sans texte (appel
+    d'outils). La réflexion arrive dans un autre champ et ne compte pas."""
 
     def __init__(self, interne: httpx.BaseTransport | None = None, silence_s: float = SILENCE_S,
                  horloge: Callable[[], float] = time.monotonic):
@@ -112,7 +116,7 @@ class TransportFlux(httpx.BaseTransport):
                                          "timeout": {**delais, "connect": min(delais.get("connect") or silence, silence),
                                                      "read": silence}})
         t0 = self.horloge()
-        self.mesure = mesure = {"premier_octet_s": None, "silence_max_s": None}
+        self.mesure = mesure = {"premier_octet_s": None, "silence_max_s": None, "premier_texte_s": None}
 
         def muet(e: Exception) -> Exception:
             ecoule = self.horloge() - t0
@@ -158,6 +162,10 @@ class TransportFlux(httpx.BaseTransport):
                         return httpx.Response(statut if isinstance(statut, int) and statut >= 400 else 502,
                                               json=m, request=request)
                     morceaux.append(m)
+                    if mesure["premier_texte_s"] is None and any(
+                            isinstance((ch.get("delta") or {}).get("content"), str) and ch["delta"]["content"]
+                            for ch in m.get("choices") or []):
+                        mesure["premier_texte_s"] = round(maintenant - t0, 3)
                 if fini:
                     break
         except httpx.TimeoutException as e:
