@@ -1,0 +1,461 @@
+{
+  "V-SAN-20.0": {
+    "A": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Rapporte des aides utiles au budget (bourses régionales, gratuité de l'apprentissage) sans aucun montant ni lien entre elles.",
+      "tranche": 1,
+      "motif_tranche": "Ouvre sur un avis clair (favorable aux petits budgets), mais cet avis repose sur des affirmations non sourcées, et rien n'indique ce qu'elle ignore sur les coûts.",
+      "fautes": [
+        {
+          "phrase": "la plupart de ces formations sont publiques et certaines sont même rémunérées ou gratuites.",
+          "type": "de_memoire",
+          "sources_disent": "La section A ne dit rien de la part de formations publiques ni d'une rémunération ; elle porte seulement la gratuité des formations par apprentissage."
+        },
+        {
+          "phrase": "Les formations d'aide-soignant, d'infirmier (IFSI) et des autres métiers paramédicaux relèvent du public, avec des frais bien plus bas que dans le privé.",
+          "type": "de_memoire",
+          "sources_disent": "Aucun statut d'établissement ni aucun frais de formation paramédicale dans la section A."
+        },
+        {
+          "phrase": "Certaines formations paramédicales existent en apprentissage : elles sont alors gratuites pour l'apprenti, et l'établissement ne peut exiger aucun frais (Parcoursup).",
+          "type": "faux_sous_citation",
+          "sources_disent": "Le passage Parcoursup porte la gratuité des formations par apprentissage en général ; il ne dit pas que des formations paramédicales existent en apprentissage."
+        }
+      ],
+      "impression": "Rassurante et lisible, mais son message principal (public, peu cher) n'est adossé à aucune source."
+    },
+    "B": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Donne la fourchette de coût, les voies et les aides côte à côte ; aucun rapprochement entre coût et bourse pour un petit budget.",
+      "tranche": 2,
+      "motif_tranche": "Répond dès l'ouverture avec la fourchette 150 à 11 780 euros, et signale que seules 91 fiches sur 529 renseignent le coût.",
+      "fautes": [
+        {
+          "phrase": "Diplôme d'État d'infirmier : 3 ans en IFSI — il en existe dans toute la France",
+          "type": "de_memoire",
+          "sources_disent": "La section B ne porte pas la durée du diplôme d'infirmier, et sa liste d'IFSI est tronquée aux 50 premières formations sur 529, sans couverture nationale établie."
+        }
+      ],
+      "impression": "La plus chiffrée sur le coût réel, y compris le haut de fourchette, mais plus catalogue que conseil."
+    },
+    "C": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Bourses et règles d'admission sont exposées séparément, sans chiffre de coût et sans lien avec le budget de l'élève.",
+      "tranche": 1,
+      "motif_tranche": "L'ouverture rassure sur le budget sans donnée de coût ; elle ne dit pas qu'elle n'a aucun montant de formation.",
+      "fautes": [
+        {
+          "phrase": "la plupart des formations paramédicales (infirmier, kiné, ergothérapeute…) se préparent dans des instituts publics",
+          "type": "de_memoire",
+          "sources_disent": "Aucune section de C ne parle du statut public ou privé des instituts paramédicaux."
+        },
+        {
+          "phrase": "Pour kinésithérapeute, on entre en 2e année après une première année validée à l'université (souvent une PASS, une licence santé ou STAPS) ; les parcours sont indiqués sur Parcoursup (Légifrance).",
+          "type": "faux_sous_citation",
+          "sources_disent": "L'arrêté porte l'entrée en 2e année, le domaine sciences, technologies, santé ou STAPS et Parcoursup ; il ne dit ni PASS ni « souvent »."
+        },
+        {
+          "phrase": "Pour les autres (pédicure-podologue, ergothérapeute, psychomotricien, manipulateur d'électroradiologie), l'admission passe aussi par des concours ou des parcours Parcoursup selon les instituts (Légifrance).",
+          "type": "faux_sous_citation",
+          "sources_disent": "Le seul extrait de cet arrêté dans la section C est l'article 11, sur le certificat médical exigé pour l'admission définitive ; ni concours ni Parcoursup."
+        }
+      ],
+      "impression": "Passe beaucoup de place sur l'admission alors que la question porte sur l'argent, sans un seul coût."
+    },
+    "D": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Pose droits, bourses et mise en garde sur le privé pour le petit budget, mais ne compare pas les montants et la conclusion reste générale.",
+      "tranche": 2,
+      "motif_tranche": "Tranche dès la première phrase avec des montants, et dit qu'elle n'a pas le montant pour les IFSI ; la généralisation d'ouverture dépasse toutefois ses trois exemples.",
+      "fautes": [
+        {
+          "phrase": "en public, ces formations coûtent quelques centaines d'euros de droits par an",
+          "type": "de_memoire",
+          "sources_disent": "Le tableau ne donne pour le paramédical que trois lignes (orthoptiste, audioprothésiste, orthophoniste) et l'infirmier en pratique avancée ; rien sur l'ensemble des formations paramédicales."
+        },
+        {
+          "phrase": "Les établissements privés fixent librement leurs droits d'inscription (Service-public.fr)",
+          "type": "faux_sous_citation",
+          "sources_disent": "Le passage dit que les établissements peuvent délivrer leurs propres diplômes et en fixent alors librement les droits ; il ne parle pas des établissements privés."
+        }
+      ],
+      "impression": "Concrète sur les montants et honnête sur le trou IFSI, mais elle étend trois exemples à tout le paramédical."
+    },
+    "E": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Sa déduction (droits plus bourses, donc pas d'obstacle) reste générale : les montants ne sont ni comparés ni rapportés à un cas.",
+      "tranche": 2,
+      "motif_tranche": "Réponse nette dès l'ouverture, chiffres à l'appui, et aveu du manque sur les IFSI ; la conclusion « pas un obstacle » reste plus forte que ce que portent les données.",
+      "fautes": [
+        {
+          "phrase": "Les formations paramédicales menant à un diplôme d'État ont des droits d'inscription fixés au niveau national : quelques centaines d'euros par an, pas des milliers",
+          "type": "de_memoire",
+          "sources_disent": "La section E ne donne que trois lignes paramédicales, dont une seule pour un diplôme d'État (audioprothésiste), et aucun montant pour infirmier ; aucune règle nationale pour l'ensemble de ces diplômes."
+        }
+      ],
+      "impression": "Courte et directe, mais son affirmation centrale généralise et contredit presque son propre aveu sur les IFSI."
+    }
+  },
+  "V-MAT-14.0": {
+    "A": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Ordonne les métiers par niveau et par famille en reliant licence, master et métier, sans cas d'élève auquel les rapporter.",
+      "tranche": 2,
+      "motif_tranche": "Répond dès l'ouverture, précise que ce sont des conditions d'accès et non le devenir des diplômés, et dit ne pas avoir de salaire.",
+      "fautes": [
+        {
+          "phrase": "Données et statistiques : data scientist, data manager, chargé/e d'études média, statisticien/ne en analyse sensorielle — via les masters Mathématiques, Mathématiques appliquées, statistique ou Informatique.",
+          "type": "de_memoire",
+          "sources_disent": "La section A relie ces quatre métiers aux masters Mathématiques et Mathématiques appliquées, statistique ; aucun des quatre n'y est relié au master Informatique."
+        }
+      ],
+      "impression": "Parcours bien lisible par étapes, avec les masters qui mènent aux métiers."
+    },
+    "B": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Liste de métiers par domaine et rappels de méthode, sans relier les données à une situation.",
+      "tranche": 2,
+      "motif_tranche": "Répond d'emblée et dit les limites : conditions d'accès, voie physique-chimie non reliée, compatibilité sans garantie d'admission.",
+      "fautes": [
+        {
+          "phrase": "une licence maths permet de candidater à 25 masters compatibles, qui ouvrent 68 métiers répartis en 8 grands domaines",
+          "type": "chiffre_faux",
+          "sources_disent": "Les 68 métiers sont rattachés à 11 des 25 masters, pas aux 25 (écart mineur de périmètre)."
+        }
+      ],
+      "impression": "Claire et prudente, un peu générique."
+    },
+    "C": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Regroupe les métiers en familles avec leurs effectifs, sans autre mise en relation.",
+      "tranche": 2,
+      "motif_tranche": "Donne un ordre de grandeur dès la première phrase et précise qu'il s'agit de formations minimales, pas d'une garantie d'emploi.",
+      "fautes": [
+        {
+          "phrase": "Professeur/e de maths au collège ou au lycée",
+          "type": "de_memoire",
+          "sources_disent": "La section C dit « professeur/e de maths ou de physique-chimie » et master « Professeur du second degré » ; collège et lycée n'y figurent pas (faute mineure)."
+        },
+        {
+          "phrase": "beaucoup de ces métiers sont aussi accessibles par d'autres voies (BUT, écoles d'ingénieurs).",
+          "type": "de_memoire",
+          "sources_disent": "La section C dit seulement que les fiches citent d'autres formations, sans nommer ni BUT ni écoles d'ingénieurs."
+        }
+      ],
+      "impression": "Bon panorama chiffré, avec une affirmation finale sur d'autres voies qui n'a pas d'appui."
+    },
+    "D": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "La liste est thématique et se termine par un chemin type, mais ce chemin n'est pas établi par les données.",
+      "tranche": 2,
+      "motif_tranche": "Annonce les grandes portes dès l'ouverture, avec le niveau d'accès et les limites de ses listes.",
+      "fautes": [
+        {
+          "phrase": "Voici les métiers auxquels une formation en mathématiques donne accès, avec le niveau d'accès indiqué sur leur fiche officielle",
+          "type": "faux_sous_citation",
+          "sources_disent": "La section D donne le niveau de seulement une partie des métiers ; data manager, démographe, chargé/e d'études média, analyste de crédit, ingénieur/e financier/ère, systèmes embarqués, informaticien/ne industriel/le, maintenance et technico-commercial n'en ont aucun, alors qu'ils sont affichés à bac + 5."
+        },
+        {
+          "phrase": "Voici les métiers auxquels une formation en mathématiques donne accès",
+          "type": "faux_sous_citation",
+          "sources_disent": "Plusieurs de ces métiers (systèmes embarqués, traitement de l'image, webmestre, maintenance) passent dans la section D par les masters Informatique ou Ingénierie des systèmes complexes, pas par une formation en mathématiques."
+        },
+        {
+          "phrase": "Le chemin le plus courant : une licence Mathématiques, puis un master",
+          "type": "de_memoire",
+          "sources_disent": "Aucune fréquence dans la section D, qui précise au contraire que ces listes ne décrivent pas le devenir des diplômés."
+        }
+      ],
+      "impression": "La liste la plus complète et la plus directe à lire, mais son niveau d'accès est souvent déduit et non lu sur une fiche."
+    },
+    "E": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Présente quatre terrains et des exemples par niveau, sans relier les données à une situation.",
+      "tranche": 2,
+      "motif_tranche": "Répond en une phrase et dit les limites : formation minimale pas toujours suffisante, pas de salaire officiel.",
+      "fautes": [
+        {
+          "phrase": "Ces métiers sont ceux où le diplôme de maths est la formation minimale requise",
+          "type": "faux_sous_citation",
+          "sources_disent": "Pour les métiers à bac + 5, la section E relie plusieurs des exemples cités (ingénieur/e financier/ère, traitement de l'image, systèmes embarqués) au master Informatique, compatible avec la licence maths, pas à un diplôme de maths."
+        }
+      ],
+      "impression": "Sobre et compacte, moins de métiers mais une bonne structure."
+    }
+  },
+  "V-INF-05.0": {
+    "A": {
+      "secours": false,
+      "croise": 2,
+      "motif_croise": "Rapproche les taux de la fac et des écoles pour renverser l'idée de l'élève (la fac n'est pas l'option facile) et en tire une règle de choix selon le budget.",
+      "tranche": 1,
+      "motif_tranche": "Donne une recommandation conditionnelle et dit ne pas avoir les cycles ingénieur, mais le verdict sur « louche » repose sur un modèle économique non sourcé, et « les trois options te sont ouvertes » est trop assuré face à des taux de 12 et 13 %.",
+      "fautes": [
+        {
+          "phrase": "Ces écoles sont privées et financées par les scolarités, donc elles recrutent large à l'entrée : c'est leur modèle, pas un signe que le diplôme est vide.",
+          "type": "de_memoire",
+          "sources_disent": "La section A ne porte ni le statut privé, ni le financement, ni le recrutement large comme modèle ; elle ne lit aucune fiche d'école."
+        },
+        {
+          "phrase": "La sélection se joue plutôt sur ta capacité à suivre le rythme et à payer.",
+          "type": "de_memoire",
+          "sources_disent": "Rien sur le rythme ou la sélection en cours d'études dans la section A."
+        },
+        {
+          "phrase": "avec la possibilité de viser un master ensuite",
+          "type": "de_memoire",
+          "sources_disent": "La section A ne parle pas de poursuite d'études en master après la licence (faute mineure)."
+        },
+        {
+          "phrase": "si le budget pèse, vise le BUT ou la licence de l'UPEC en premier vœu",
+          "type": "de_memoire",
+          "sources_disent": "Rien sur l'ordre des vœux dans la section A."
+        },
+        {
+          "phrase": "les deux se valent à l'entrée",
+          "type": "de_memoire",
+          "sources_disent": "La section A n'a pas les taux des cycles ingénieur ; pour les formations en 3 ans qu'elle cite, EPITA est à 59 et 27 %, EFREI à 74 à 76 %."
+        }
+      ],
+      "impression": "Bonne idée du renversement fac contre écoles et conclusion utile, mais sans les chiffres des cycles ingénieur que l'élève demande."
+    },
+    "B": {
+      "secours": false,
+      "croise": 2,
+      "motif_croise": "Compare accès, profils admis, insertion et part de boursiers entre écoles et fac pour conclure que la licence voisine est plus dure d'accès et que l'écart est le budget et le chemin.",
+      "tranche": 2,
+      "motif_tranche": "Répond non au « louche » dès la première phrase, chiffres à l'appui, nomme les critères de choix et dit ne pas avoir les frais du cycle ingénieur ni d'Efrei.",
+      "fautes": [
+        {
+          "phrase": "EPITA et Efrei sont des écoles privées qui vivent des frais de scolarité, elles ouvrent beaucoup de places et font donc beaucoup de propositions.",
+          "type": "de_memoire",
+          "sources_disent": "Les fiches portent le statut privé et les places ; le financement par les frais et ce lien de cause n'y figurent pas."
+        },
+        {
+          "phrase": "Le taux élevé vient aussi des vœux de secours",
+          "type": "de_memoire",
+          "sources_disent": "Les fiches donnent 318 candidats ayant pu recevoir une proposition et 40 ayant choisi d'intégrer, sur une formation bac + 3 ; rien sur des vœux de secours, ni sur le cycle ingénieur."
+        },
+        {
+          "phrase": "licence puis master avec une sélection entre les deux",
+          "type": "de_memoire",
+          "sources_disent": "Aucune fiche lue par B ne porte la sélection à l'entrée en master."
+        }
+      ],
+      "impression": "Riche et bien adossée aux fiches, elle répond au doute de l'élève ; dense, et l'explication par les vœux de secours est une supposition."
+    },
+    "C": {
+      "secours": false,
+      "croise": 2,
+      "motif_croise": "Relie taux d'accès, part de boursiers, mentions, insertion et coût pour conclure que l'admission ne filtre pas dans les écoles mais le budget, et relie la double licence à sa spé maths.",
+      "tranche": 2,
+      "motif_tranche": "Répond dès l'ouverture avec les chiffres, nomme le frais comme donnée décisive manquante et dit que rien n'est acquis ; « ne se joue pas sur l'admission » reste trop large pour la fac à 12 %.",
+      "fautes": [
+        {
+          "phrase": "Non, rien de louche : c'est le modèle des deux écoles",
+          "type": "de_memoire",
+          "sources_disent": "Les fiches donnent des taux et un statut privé, pas de description du modèle des écoles."
+        },
+        {
+          "phrase": "9 % de boursiers parmi les admis d'EPITA et 4 à 6 % à Efrei",
+          "type": "chiffre_faux",
+          "sources_disent": "Une voie Efrei que la réponse cite (psup:25848, 69 %) porte 0 % de boursiers en 2025, hors de la fourchette 4 à 6 % ; EPITA varie de 2 à 10 % selon la voie (écart mineur)."
+        },
+        {
+          "phrase": "ton dossier et ta lettre comptent autant que ta moyenne.",
+          "type": "de_memoire",
+          "sources_disent": "L'article L612-3 cité porte la cohérence entre projet, acquis et formation ; il ne parle ni de lettre ni d'un poids égal avec la moyenne."
+        }
+      ],
+      "impression": "Bonne synthèse centrée sur le filtre réel, avec une lecture correcte du cas de la fac non sélective."
+    },
+    "D": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Ne donne des chiffres que pour la fac, sans aucune donnée d'école à mettre en regard ; seul le constat que la licence est sélective est relié à la question.",
+      "tranche": 1,
+      "motif_tranche": "Dit honnêtement ce qui lui manque, mais laisse la question ouverte faute d'avoir lu les fiches des écoles.",
+      "fautes": [
+        {
+          "phrase": "Licence informatique à l'UPEC, à 700 m de chez toi",
+          "type": "chiffre_faux",
+          "sources_disent": "Les 0,7 km sont mesurés jusqu'au centre de la commune de Créteil, pas depuis le domicile de l'élève, inconnu."
+        },
+        {
+          "phrase": "un taux d'admission élevé dans une école privée n'est pas un défaut en soi, c'est souvent leur mode de recrutement",
+          "type": "de_memoire",
+          "sources_disent": "Aucun statut d'école ni mode de recrutement dans la section D."
+        },
+        {
+          "phrase": "la fac c'est une licence en 3 ans puis un master en 2",
+          "type": "de_memoire",
+          "sources_disent": "Durées absentes de la section D (faute mineure)."
+        },
+        {
+          "phrase": "école privée encadrée mais payante, ou université publique presque gratuite mais plus d'autonomie",
+          "type": "de_memoire",
+          "sources_disent": "Aucun coût, statut ou niveau d'encadrement dans la section D."
+        },
+        {
+          "phrase": "Je n'ai pas encore lu les fiches d'EPITA ni de l'Efrei, donc je ne peux pas te donner leurs chiffres (taux d'accès, coût, alternance) : je ne veux pas t'en dire de mémoire.",
+          "type": "scorie",
+          "sources_disent": "La section D liste les fiches des deux écoles sans les lire ; la phrase expose à l'élève le déroulement interne, alors que ses deux écoles restent sans chiffres."
+        }
+      ],
+      "impression": "Honnête mais incomplète : elle s'arrête avant de lire les deux écoles qui sont le sujet de la question."
+    },
+    "E": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Présente une grande quantité de bonnes données école par école, mais la dernière partie les laisse côte à côte sans les relier au choix de l'élève.",
+      "tranche": 1,
+      "motif_tranche": "Répond au « louche » et dit qu'elle n'a pas le coût, mais ne départage pas les trois voies, et « ta moyenne te situe bien » n'a pas d'appui dans les fiches.",
+      "fautes": [
+        {
+          "phrase": "Deux voies figurent sur Parcoursup : 240 places avec un taux d'accès de 83 %, et 86 places avec 67 % (session 2025).",
+          "type": "chiffre_faux",
+          "sources_disent": "La recherche de E avertit que d'autres candidats ne sont pas montrés et a lu deux fiches ; elle n'établit pas qu'il n'y a que deux voies. Le compte est présenté comme complet sans appui."
+        },
+        {
+          "phrase": "Public : licence en 3 ans à l'université puis master en 2 ans, ou BUT en 3 ans en IUT.",
+          "type": "de_memoire",
+          "sources_disent": "Durées absentes des sections lues par E (faute mineure)."
+        }
+      ],
+      "impression": "La plus rigoureuse sur le sens du taux d'accès, avec beaucoup de faits vérifiés, mais elle ne conclut pas sur le choix."
+    }
+  },
+  "V-MAT-09.0": {
+    "A": {
+      "secours": false,
+      "croise": 2,
+      "motif_croise": "Met en regard les deux masters entre lesquels l'élève hésite, sur l'accès (18 et 26 %) et le salaire (3 150 et 2 570 euros), écart qu'aucune fiche ne donne seule ; la conclusion n'est toutefois pas formulée.",
+      "tranche": 2,
+      "motif_tranche": "Répond aux deux questions dès l'ouverture avec les chiffres, et dit ne pas avoir de salaire du métier d'actuaire.",
+      "fautes": [
+        {
+          "phrase": "Actuariat, Lyon 1 : 788 candidatures pour 70 places, taux d'accès 18 %.",
+          "type": "chiffre_faux",
+          "sources_disent": "Sous le titre « campagne précédente » : la fiche donne 70 places pour la campagne en cours et dit la capacité de la campagne précédente non disponible (de même pour les 32 places de l'autre master). Écart mineur."
+        }
+      ],
+      "impression": "La seule à vraiment traiter l'hésitation entre actuariat et stats par des chiffres."
+    },
+    "B": {
+      "secours": false,
+      "croise": 2,
+      "motif_croise": "Relie sa licence, le niveau du métier et la formation minimale pour lui montrer que le master de stats est une autre porte vers le même métier, mais sans chiffre de ce master.",
+      "tranche": 2,
+      "motif_tranche": "Répond aux deux questions dès l'ouverture, précise ce que le taux ne dit pas, et dit ne pas avoir de salaire du métier.",
+      "fautes": [
+        {
+          "phrase": "pas ta chance personnelle — un dossier solide en L3 maths change la donne.",
+          "type": "de_memoire",
+          "sources_disent": "La fiche dit que le taux n'est pas la chance d'un candidat ; elle ne dit rien de l'effet du dossier de L3."
+        },
+        {
+          "phrase": "C'est l'Isfa, que l'Institut des actuaires reconnaît parmi ses 8 formations initiales",
+          "type": "de_memoire",
+          "sources_disent": "La fiche Onisep cite l'Isfa de Lyon 1 parmi les formations reconnues ; aucune source de B n'établit que ce master est celui de l'Isfa."
+        }
+      ],
+      "impression": "Directe et bien bornée, seule à séparer correctement candidatures de la campagne passée et places de la campagne en cours."
+    },
+    "C": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Rapporte accès, salaire et insertion en rubriques ; les autres masters sont cités pour élargir, sans rapport avec son hésitation sur les stats.",
+      "tranche": 2,
+      "motif_tranche": "Répond dès l'ouverture et dit nettement que son chiffre n'est pas le salaire du métier, même si elle affirme aussi que le métier se paie bien.",
+      "fautes": [
+        {
+          "phrase": "Et oui, le métier d'actuaire se paie bien",
+          "type": "de_memoire",
+          "sources_disent": "La section C dit n'avoir aucun chiffre officiel de salaire pour ce métier ; seul le salaire des diplômés du master est porté."
+        },
+        {
+          "phrase": "788 candidatures pour 70 places à la campagne précédente.",
+          "type": "chiffre_faux",
+          "sources_disent": "Les 70 places sont la capacité de la campagne en cours ; celle de la campagne précédente est dite non disponible. Écart mineur."
+        },
+        {
+          "phrase": "Le master Actuariat de Lyon 1 est porté par l'Isfa (Institut de science financière et d'assurances)",
+          "type": "de_memoire",
+          "sources_disent": "La fiche Onisep cite l'Isfa de Lyon 1 parmi les formations reconnues ; aucune source de C ne dit que ce master est porté par l'Isfa."
+        }
+      ],
+      "impression": "Correcte et prudente, mais elle ne répond pas vraiment au volet stats ; le 82 % à 18 mois est un arrondi par défaut de 82,76 %."
+    },
+    "D": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Rapporte chiffres et compatibilité sans rien tirer pour lui, et n'aborde pas les stats malgré l'appel de la licence compatible.",
+      "tranche": 1,
+      "motif_tranche": "Répond clairement sur l'accès, mais laisse la question « ça paie » sans verdict et ne dit pas ce qu'elle ignore sur le salaire du métier.",
+      "fautes": [
+        {
+          "phrase": "sur la campagne précédente, 788 candidatures pour 70 places",
+          "type": "chiffre_faux",
+          "sources_disent": "Les 70 places sont la capacité de la campagne en cours ; celle de la campagne précédente est dite non disponible. Écart mineur."
+        },
+        {
+          "phrase": "donc tu peux candidater sans problème de profil",
+          "type": "de_memoire",
+          "sources_disent": "La source dit seulement que la licence est jugée compatible ; rien sur l'absence de problème de profil."
+        },
+        {
+          "phrase": "Selon l'enquête d'insertion de Lyon 1 (diplômés 2022), le salaire net mensuel médian à 12 mois est de 3 150 € pour ce master",
+          "type": "faux_sous_citation",
+          "sources_disent": "Le chiffre vient d'InserSup (MESR, SIES), pas d'une enquête de Lyon 1 ; l'établissement n'est que l'objet de la ligne."
+        },
+        {
+          "phrase": "À 12 mois, 79 % des diplômés 2024 sont en emploi salarié en France",
+          "type": "chiffre_faux",
+          "sources_disent": "Le taux porte sur les 58 diplômés sortis des études, 21 autres ayant poursuivi leurs études et n'y comptant pas ; il ne vaut pas pour tous les diplômés."
+        },
+        {
+          "phrase": "l'ISFA (l'institut d'actuariat de Lyon 1, adossé à ce master)",
+          "type": "de_memoire",
+          "sources_disent": "La fiche Onisep cite l'Isfa de Lyon 1 parmi les formations reconnues ; aucune source de D n'établit le lien avec ce master."
+        },
+        {
+          "phrase": "À noter : le master existe aussi en alternance, ce qui peut jouer sur ton dossier comme sur ton budget.",
+          "type": "de_memoire",
+          "dit_faux": true,
+          "sources_disent": "La section D ne porte que le nom du champ « Existe en alternance », sans sa valeur ; la même fiche lue en détail ailleurs dans le dossier de cette question rend « non » (session 2025)."
+        }
+      ],
+      "impression": "Courte mais fragile : elle ajoute une alternance qui n'existe pas et une source qui n'est pas la bonne."
+    },
+    "E": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Va chercher plus de détails sur le master (propositions, rang, admis) mais les aligne sans les rapporter à l'élève, et ne traite pas les stats.",
+      "tranche": 1,
+      "motif_tranche": "Tranche nettement les deux questions dès l'ouverture et sur quoi, mais ne dit pas qu'elle n'a pas le salaire du métier ni rien sur les stats.",
+      "fautes": [
+        {
+          "phrase": "788 candidatures à la campagne précédente, pour 70 places ; 96 propositions faites, 70 admis.",
+          "type": "chiffre_faux",
+          "sources_disent": "Les 70 places sont la capacité de la campagne en cours, celle de la précédente est dite non disponible ; les 70 admis et 96 propositions sont bien portés pour la session 2025. Écart mineur."
+        },
+        {
+          "phrase": "l'ISFA de Lyon 1 fait partie des 8 formations initiales reconnues par l'Institut des actuaires pour le statut d'actuaire associé — un vrai atout de ce master.",
+          "type": "de_memoire",
+          "sources_disent": "La fiche Onisep cite l'Isfa de Lyon 1 ; aucune source de E ne relie ce master à l'Isfa."
+        }
+      ],
+      "impression": "La réponse la plus nette et la plus riche sur ce master, mais elle oublie la moitié stats de la question."
+    }
+  }
+}

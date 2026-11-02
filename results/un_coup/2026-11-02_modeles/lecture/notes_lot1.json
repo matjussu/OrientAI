@@ -1,0 +1,534 @@
+{
+  "V-INF-01.0": {
+    "A": {
+      "secours": false,
+      "croise": 2,
+      "motif_croise": "Relie la sélectivité des trois formations, le droit à la poursuite réservé à la licence et les effectifs locaux du BUT (54 poursuivent, 34 sortis) pour conclure que le BUT mène au master mais sans filet.",
+      "tranche": 2,
+      "motif_tranche": "Répond aux deux questions dès l'ouverture, avec les taux et le droit, et dit ce qui manque (pas de taux publié pour les licences de l'UCA, moyenne sans verdict).",
+      "fautes": [
+        {
+          "phrase": "donc la poursuite en master après un BUT se fait bien, juste sans le filet du droit à poursuite.",
+          "type": "de_memoire",
+          "sources_disent": "La fiche dit que 54 diplômés ont poursuivi leurs études et la définition nationale précise « Ne dit pas : Dans quelle formation ». Rien sur la part qui entre en master ni sur le fait que cela se passe bien."
+        }
+      ],
+      "impression": "La plus complète et la mieux reliée au choix de l'élève, avec une seule extrapolation sur la poursuite en master."
+    },
+    "B": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Rapporte taux, places, liste de masters compatibles et effectifs nationaux, sans les relier au cas au-delà de cette liste ; n'utilise pas les effectifs locaux du BUT.",
+      "tranche": 1,
+      "motif_tranche": "Tranche nettement sur le plus dur à avoir, mais sur le master elle affirme la liste la plus large en admettant n'avoir aucune liste pour le BUT.",
+      "fautes": [
+        {
+          "phrase": "pour aller en master ensuite, les deux chemins sont possibles",
+          "type": "de_memoire",
+          "sources_disent": "La section B ne porte aucune source sur l'accès au master après un BUT : pas de recherche de procédure, seulement les fiches et la liste de suites de la licence Mathématiques."
+        },
+        {
+          "phrase": "mais la licence maths offre la liste de masters compatibles la plus large.",
+          "type": "de_memoire",
+          "sources_disent": "Seule la liste de la licence Mathématiques (25 mentions) est rendue ; aucune liste pour le BUT, donc aucune comparaison possible, ce que la réponse reconnaît plus bas."
+        },
+        {
+          "phrase": "la double licence est une autre formation, plus lourde (deux licences en parallèle).",
+          "type": "de_memoire",
+          "sources_disent": "La fiche donne candidats, places, taux et répartition des admis ; rien sur la charge ni sur deux licences menées en parallèle."
+        },
+        {
+          "phrase": "la poursuite d'études y est donc courante, souvent vers un master ou une école.",
+          "type": "de_memoire",
+          "sources_disent": "1735 poursuivent et 676 sont sortis, chiffre national de la mention, avec la mention « Ne dit pas : Dans quelle formation »."
+        },
+        {
+          "phrase": "la licence plus accessible à l'entrée mais avec une sélection qui se joue plutôt dans la première année.",
+          "type": "de_memoire",
+          "sources_disent": "Aucune donnée de réussite ou de passage en deuxième année dans la section B."
+        }
+      ],
+      "impression": "Bonne réponse sur l'accès, partie master appuyée surtout sur des affirmations hors sources."
+    },
+    "C": {
+      "secours": false,
+      "croise": 2,
+      "motif_croise": "Relie taux, compatibilité officielle, grade de licence et recours au recteur en une réponse pour l'élève : voie directe avec filet d'un côté, voie possible sans filet de l'autre ; situe aussi la double licence sur son profil.",
+      "tranche": 2,
+      "motif_tranche": "Réponse claire aux deux questions dès l'ouverture, adossée aux taux et à MonMaster, et elle borne ce que disent la compatibilité et le taux d'accès.",
+      "fautes": [
+        {
+          "phrase": "La licence reste toutefois la voie la plus naturelle vers un master, surtout si tu veux garder les maths.",
+          "type": "de_memoire",
+          "sources_disent": "MonMaster et la liste de suites disent qui peut candidater et quelles mentions sont compatibles, pas quelle voie est la plus naturelle."
+        }
+      ],
+      "impression": "Claire et bien bornée, sans les chiffres locaux de poursuite du BUT."
+    },
+    "D": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Toutes les bonnes données sont là, y compris les effectifs locaux du BUT et le recours au recteur, mais listées à la suite, la différence étant seulement signalée à connaître.",
+      "tranche": 2,
+      "motif_tranche": "Tranche d'emblée sur la sélectivité et sur la voie vers le master, sur les taux et MonMaster, et précise que la moyenne ne fait pas un verdict.",
+      "fautes": [
+        {
+          "phrase": "54 diplômés ont poursuivi leurs études et 34 sont sortis vers l'emploi.",
+          "type": "chiffre_faux",
+          "sources_disent": "La fiche dit « 34 diplômés sortis des études », dont 70,59 % en emploi salarié à 12 mois : sortis des études ne veut pas dire sortis vers l'emploi."
+        },
+        {
+          "phrase": "Depuis la licence : c'est la voie naturelle, les candidatures en première année de master passent par la plateforme MonMaster (MonMaster).",
+          "type": "faux_sous_citation",
+          "sources_disent": "Le passage MonMaster porte le passage par la plateforme, mais ne dit rien d'une voie naturelle depuis la licence."
+        }
+      ],
+      "impression": "Solide et utile, plus proche d'une liste que d'un raisonnement, avec un glissement sur les sortants du BUT."
+    },
+    "E": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Compare bien les trois taux d'accès mais ne croise rien côté master, faute de données sur le BUT ; l'insertion est absente.",
+      "tranche": 1,
+      "motif_tranche": "Tranche sur le plus dur à avoir, mais sur le master affirme plus de portes sans comparaison possible, puis renvoie le choix à la préférence de l'élève.",
+      "fautes": [
+        {
+          "phrase": "pour enchaîner sur un master, la licence maths-info de l'UCA ouvre officiellement plus de portes.",
+          "type": "de_memoire",
+          "sources_disent": "La section E rend la liste de 25 mentions pour la licence et rien pour le BUT, ce que la réponse reconnaît ensuite : la comparaison n'est pas établie."
+        },
+        {
+          "phrase": "Mais les deux chemins mènent au master",
+          "type": "de_memoire",
+          "sources_disent": "Aucune source de la section E sur l'accès au master après un BUT."
+        },
+        {
+          "phrase": "où tu choisis ta majeure après une première année commune.",
+          "type": "de_memoire",
+          "sources_disent": "La fiche du portail ne décrit ni première année commune ni choix de majeure."
+        }
+      ],
+      "impression": "Juste sur l'accès, mince et hors sources sur le master, qui était la moitié de la question."
+    }
+  },
+  "V-SAN-03.0": {
+    "A": {
+      "secours": true
+    },
+    "B": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Donne taux, places, distances puis part de bacs technologiques en deux listes, sans en tirer de conclusion pour une élève de ST2S ; le verdict ne porte que sur le lieu.",
+      "tranche": 2,
+      "motif_tranche": "Répond dès l'ouverture (Croix-Rouge si elle reste à Limoges, Guéret à égalité à 60 km), sur les taux, et précise que le taux et la moyenne ne sont pas un verdict.",
+      "fautes": [
+        {
+          "phrase": "la sélection en IFSI passe aussi par le dossier et l'entretien.",
+          "type": "de_memoire",
+          "sources_disent": "La section B ne contient que la recherche et les fiches : aucune source sur les modalités de sélection, et le mot entretien n'y figure pas."
+        }
+      ],
+      "impression": "Nette et propre, données ST2S présentes mais non exploitées, coût du privé absent."
+    },
+    "C": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Met en regard taux, places et distance pour Limoges, mais n'a aucune donnée sur les bacs technologiques et ne relie rien à la ST2S.",
+      "tranche": 1,
+      "motif_tranche": "Tranche dès l'ouverture, mais sur un classement tronqué de 8 IFSI sur 11 qui écarte les trois meilleurs taux de sa recherche, et parle de vœu solide.",
+      "fautes": [
+        {
+          "phrase": "La Croix-Rouge combine le meilleur taux d'accès de la zone et beaucoup de places",
+          "type": "chiffre_faux",
+          "sources_disent": "Sa recherche à 100 km rend Angoulême 72 %, Le Blanc 70 % et Ussel 69 %, au-dessus des 68 % de la Croix-Rouge ; ces trois IFSI sont omis de sa liste alors qu'elle parle des 11 formations de la zone."
+        },
+        {
+          "phrase": "Attention, c'est un établissement privé non lucratif, le coût annuel y est plus élevé que dans le public.",
+          "type": "de_memoire",
+          "sources_disent": "La section C ne lit aucune fiche : le statut n'y figure pas, et le coût se limite à une fourchette de 785 € à 1380 € sur 2 formations renseignées, sans chiffre du public."
+        },
+        {
+          "phrase": "Ton bac ST2S est une voie classique vers ce concours : aucune formation ne t'est fermée.",
+          "type": "de_memoire",
+          "dit_faux": true,
+          "sources_disent": "Rien sur la ST2S dans la section C. L'entrée en IFSI ne se fait plus par concours depuis 2019 pour les candidats passant par Parcoursup (connaissance générale, absente de ses sources)."
+        },
+        {
+          "phrase": "Ta moyenne de 12 te situe, mais la sélection se fait sur l'ensemble du dossier Parcoursup.",
+          "type": "de_memoire",
+          "sources_disent": "Aucune source de procédure dans la section C, qui n'a rendu que la recherche de formations."
+        }
+      ],
+      "impression": "Claire et rassurante, mais son verdict repose sur une liste amputée des meilleurs taux et n'a rien lu des fiches."
+    },
+    "D": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Liste taux et places, ajoute les règles d'examen des candidatures et un conseil de vœux, sans donnée sur les bacs technologiques ni distance.",
+      "tranche": 1,
+      "motif_tranche": "Répond par un groupe de quatre IFSI sans dire lequel convient à une ST2S, et oublie le taux le plus haut de sa recherche.",
+      "fautes": [
+        {
+          "phrase": "environ 7 candidats sur 2... pardon, environ 7 candidats sur 10 y ont reçu une proposition en 2025.",
+          "type": "scorie",
+          "sources_disent": "Texte d'autocorrection visible par l'élève."
+        },
+        {
+          "phrase": "Les IFSI les plus accessibles autour de Limoges sont ceux de la Croix-Rouge à Limoges, de Guéret, de Tulle et d'Ussel",
+          "type": "chiffre_faux",
+          "sources_disent": "Sa recherche rend aussi l'IFSI CRC NA d'Angoulême (La Couronne) à 72 %, 150 places, le taux le plus élevé des IFSI listés, absent de la réponse."
+        },
+        {
+          "phrase": "La formation d'infirmier dure 3 ans, en IFSI, et se demande via Parcoursup en terminale.",
+          "type": "de_memoire",
+          "sources_disent": "La durée de 3 ans ne figure dans aucun passage de la section D."
+        },
+        {
+          "phrase": "un bac ST2S est une voie tout à fait adaptée pour viser infirmier·ère.",
+          "type": "de_memoire",
+          "sources_disent": "Rien sur la ST2S ni sur les bacs technologiques dans la section D : aucune fiche lue."
+        },
+        {
+          "phrase": "Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)",
+          "type": "faux_sous_citation",
+          "sources_disent": "La section D ne rend aucune fiche métier Onisep : seulement le profil, les sections Légifrance et Parcoursup, et la recherche de formations."
+        }
+      ],
+      "impression": "Apporte le cadre officiel des critères, mais s'ouvre sur une scorie et laisse le profil ST2S sans donnée."
+    },
+    "E": {
+      "secours": false,
+      "croise": 2,
+      "motif_croise": "Croise taux, distance, coût du privé et part de bacs technologiques pour dire à une ST2S où viser : Croix-Rouge à Limoges, Guéret à 60 km, CHU dominé par les bacs généraux.",
+      "tranche": 2,
+      "motif_tranche": "Répond dès l'ouverture en distinguant Limoges et un éloignement de 60 km, sur les données, et dit n'avoir aucune source sur l'examen des dossiers ST2S.",
+      "fautes": [
+        {
+          "phrase": "Guéret (44 %) et la Croix-Rouge (23 %) sont ceux de ta zone qui recrutent le plus de bacs techno — ton profil ST2S y est le plus représenté parmi les admis.",
+          "type": "de_memoire",
+          "sources_disent": "La section E n'a lu que 4 fiches sur 11 (Croix-Rouge 23 %, CHU 14 %, CHHC 9 %, Guéret 44 %) : le classement n'est pas établi pour les 7 autres IFSI de sa liste."
+        },
+        {
+          "phrase": "regarde la fiche Parcoursup de chaque institut, elle détaille les critères.",
+          "type": "de_memoire",
+          "sources_disent": "La recherche de procédure de la section E a répondu qu'aucune section ne couvrait la question : le contenu de la fiche n'y est pas porté."
+        }
+      ],
+      "impression": "La seule à tirer du neuf pour le profil ST2S, liste complète à l'appui, avec un classement étendu au-delà des fiches lues."
+    }
+  },
+  "V-INF-17.0": {
+    "A": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Présente les voies et la procédure Parcoursup à côté les unes des autres, avec un seul lien au profil (les maths atout en MP2I) ; aucune donnée de formation, faute de lieu.",
+      "tranche": 2,
+      "motif_tranche": "Répond d'emblée (Parcoursup, sourcé), détaille comment candidater et dit ce qui manque pour aller plus loin : l'autre spécialité et le lieu.",
+      "fautes": [
+        {
+          "phrase": "**BUT Informatique** : 3 ans, en IUT, très professionnalisant, avec possibilité d'alternance à partir de la 2e année.",
+          "type": "de_memoire",
+          "sources_disent": "La section A ne contient que des passages Parcoursup et Service-public sur la procédure : rien sur le BUT."
+        },
+        {
+          "phrase": "**Licence Informatique** : 3 ans, à l'université, plus théorique, puis master (2 ans) ou école d'ingénieurs.",
+          "type": "de_memoire",
+          "sources_disent": "La seule mention des licences concerne l'examen des candidatures non sélectives, ni durée ni suites."
+        },
+        {
+          "phrase": "**BTS Services informatiques aux organisations (SIO)** : 2 ans, le plus souvent en lycée, très concret.",
+          "type": "de_memoire",
+          "sources_disent": "Rien sur le BTS SIO dans la section A."
+        },
+        {
+          "phrase": "**CPGE MP2I** : 2 ans de prépa maths-physique-info, puis les concours des écoles d'ingénieurs — exigeant en maths, ta spécialité y est un atout.",
+          "type": "de_memoire",
+          "sources_disent": "Rien sur la MP2I dans la section A."
+        },
+        {
+          "phrase": "**Écoles d'ingénieurs avec prépa intégrée** : 5 ans après le bac, recrutement sur dossier.",
+          "type": "de_memoire",
+          "sources_disent": "Rien sur les écoles d'ingénieurs dans la section A."
+        }
+      ],
+      "impression": "Bon mode d'emploi sourcé de Parcoursup, carte des voies entièrement de mémoire."
+    },
+    "B": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Appuie les voies sur des formations et des décomptes réels (1138 formations, 319 masters) et sur les règles de vœux, sans les relier au cas au-delà de la MP2I cohérente avec les maths.",
+      "tranche": 2,
+      "motif_tranche": "Répond dès l'ouverture avec les voies et le canal, adosse la procédure à Parcoursup et dit que le calendrier 2027 n'est pas publié.",
+      "fautes": [
+        {
+          "phrase": "**BUT Informatique** (ou Science des données, Réseaux et télécoms) : 3 ans en IUT, souvent possible en alternance.",
+          "type": "de_memoire",
+          "sources_disent": "Sa recherche rend bien ces BUT avec places et taux, mais ni la durée ni l'alternance."
+        },
+        {
+          "phrase": "**BTS** (Services informatiques aux organisations, Cybersécurité informatique et réseaux électronique) : 2 ans, le plus souvent en lycée.",
+          "type": "de_memoire",
+          "sources_disent": "Les intitulés et des lycées figurent dans la recherche, la durée de 2 ans non."
+        },
+        {
+          "phrase": "**Licence Informatique**, ou un portail Mathématiques-Informatique : 3 ans à l'université, puis master",
+          "type": "de_memoire",
+          "sources_disent": "Les intitulés et les 319 masters sont rendus, la durée et l'enchaînement non."
+        },
+        {
+          "phrase": "**CPGE MP2I** : 2 ans en lycée, très cohérente avec ta spécialité maths, puis concours vers les écoles d'ingénieurs.",
+          "type": "de_memoire",
+          "sources_disent": "MP2I n'apparaît nulle part dans la section B ; le seul exemple de CPGE est « MPSI », dans le passage sur les sous-vœux."
+        },
+        {
+          "phrase": "**École d'ingénieurs avec prépa intégrée** : 5 ans après le bac.",
+          "type": "de_memoire",
+          "sources_disent": "La recherche compte 32 écoles d'ingénieurs, sans durée ni mention de prépa intégrée."
+        },
+        {
+          "phrase": "certaines formations (BTS, BUT, CPGE...) se demandent en sous-vœux : plusieurs établissements pour un seul vœu (Parcoursup).",
+          "type": "faux_sous_citation",
+          "sources_disent": "Le passage Parcoursup donne en exemple un BTS et une CPGE MPSI et renvoie à la FAQ pour la liste : le BUT n'y figure pas."
+        }
+      ],
+      "impression": "La plus outillée sur la procédure et les décomptes, durées et alternance restant de mémoire."
+    },
+    "C": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Procédure sourcée et voies posées côte à côte, sans donnée de formation ni lien réel au profil.",
+      "tranche": 2,
+      "motif_tranche": "Répond d'emblée (Parcoursup, 10 vœux, dossier), adossé aux sources, et dit que le calendrier 2027 n'est pas publié.",
+      "fautes": [
+        {
+          "phrase": "Les maths sont une spécialité qui mène bien vers les voies info.",
+          "type": "de_memoire",
+          "sources_disent": "Rien sur le lien entre spécialité maths et formations d'informatique dans la section C."
+        },
+        {
+          "phrase": "**BUT Informatique** : 3 ans, en IUT, avec possibilité d'alternance.",
+          "type": "de_memoire",
+          "sources_disent": "La section C ne contient que des passages sur la procédure Parcoursup et le calendrier."
+        },
+        {
+          "phrase": "**Licence Informatique** : 3 ans, à l'université, puis master (2 ans) ou école d'ingénieurs.",
+          "type": "de_memoire",
+          "sources_disent": "Seul le caractère non sélectif, cité ensuite, est porté ; la durée et les suites ne le sont pas."
+        },
+        {
+          "phrase": "**CPGE MP2I ou MPSI** : 2 ans de prépa, puis les concours des écoles d'ingénieurs.",
+          "type": "de_memoire",
+          "sources_disent": "MPSI n'apparaît qu'en exemple de sous-vœu ; ni durée, ni concours, ni MP2I."
+        },
+        {
+          "phrase": "**École d'ingénieurs avec prépa intégrée** : 5 ans après le bac, recrutement sur dossier.",
+          "type": "de_memoire",
+          "sources_disent": "Rien sur les écoles d'ingénieurs dans la section C."
+        },
+        {
+          "phrase": "**BTS Services informatiques aux organisations** : 2 ans, le plus souvent en lycée.",
+          "type": "de_memoire",
+          "sources_disent": "Le seul BTS cité dans la section C est un exemple sans rapport, « Management commercial opérationnel »."
+        }
+      ],
+      "impression": "Procédure fiable et sobre, carte des voies de mémoire et sans conseil de choix."
+    },
+    "D": {
+      "secours": false,
+      "croise": 0,
+      "motif_croise": "Généralités sur les voies, aucune donnée : un seul appel d'enregistrement du profil dans la section D.",
+      "tranche": 1,
+      "motif_tranche": "Répond et aide à choisir, mais sans rien sur quoi s'appuyer, en promettant toutes les portes ouvertes, et ne parle pas de Parcoursup.",
+      "fautes": [
+        {
+          "phrase": "Avec des maths en spécialité, tu as toutes les portes de l'informatique ouvertes : c'est le profil recherché partout.",
+          "type": "de_memoire",
+          "sources_disent": "La section D ne contient que l'enregistrement du profil."
+        },
+        {
+          "phrase": "**BUT Informatique** : 3 ans en IUT, très concret, avec des projets et souvent une option alternance en 2e ou 3e année.",
+          "type": "de_memoire",
+          "sources_disent": "Aucune source rendue."
+        },
+        {
+          "phrase": "**BTS SIO** (services informatiques aux organisations) : 2 ans en lycée, très professionnel, possible en alternance, avec des poursuites d'études possibles ensuite.",
+          "type": "de_memoire",
+          "sources_disent": "Aucune source rendue."
+        },
+        {
+          "phrase": "**Licence informatique** : 3 ans à l'université, plus théorique, puis un master (2 ans) pour se spécialiser.",
+          "type": "de_memoire",
+          "sources_disent": "Aucune source rendue."
+        },
+        {
+          "phrase": "**Classe préparatoire** : avec les maths, tu peux viser MPSI, ou MP2I qui est dédiée à l'informatique. 2 ans, puis les concours des écoles d'ingénieurs.",
+          "type": "de_memoire",
+          "sources_disent": "Aucune source rendue."
+        },
+        {
+          "phrase": "**Écoles d'ingénieurs avec prépa intégrée** : 5 ans après le bac, admission sur dossier ou concours.",
+          "type": "de_memoire",
+          "sources_disent": "Aucune source rendue."
+        },
+        {
+          "phrase": "L'alternance est possible en BUT et en BTS, pas en prépa ni en licence classique.",
+          "type": "de_memoire",
+          "sources_disent": "Aucune source rendue."
+        }
+      ],
+      "impression": "Lisible et utile à un débutant grâce à son aide au choix, mais entièrement de mémoire et muette sur Parcoursup."
+    },
+    "E": {
+      "secours": false,
+      "croise": 0,
+      "motif_croise": "Généralités sur les voies, aucune donnée : un seul appel d'enregistrement du profil dans la section E.",
+      "tranche": 1,
+      "motif_tranche": "Répond et aide à choisir, sans appui, avec l'assurance que toutes ces voies sont accessibles, et ne dit pas par où candidater.",
+      "fautes": [
+        {
+          "phrase": "**BUT Informatique** — 3 ans en IUT, très demandé, avec des stages et souvent une possibilité d'alternance en 2e ou 3e année. Ça peut s'arrêter là ou continuer vers un master.",
+          "type": "de_memoire",
+          "sources_disent": "La section E ne contient que l'enregistrement du profil."
+        },
+        {
+          "phrase": "**Licence informatique** — 3 ans à l'université, plus théorique (maths, algorithmique), puis master en 2 ans si tu continues.",
+          "type": "de_memoire",
+          "sources_disent": "Aucune source rendue."
+        },
+        {
+          "phrase": "**BTS SIO** (services informatiques aux organisations) — 2 ans en lycée, très orienté métier, souvent en alternance possible.",
+          "type": "de_memoire",
+          "sources_disent": "Aucune source rendue."
+        },
+        {
+          "phrase": "**Classe préparatoire (MPSI ou MP2I)** — 2 ans, puis les concours des écoles d'ingénieurs. La MP2I est la voie dédiée à l'informatique ; ça mène aux écoles d'ingénieurs en 3 ans de plus, donc 5 ans au total.",
+          "type": "de_memoire",
+          "sources_disent": "Aucune source rendue."
+        },
+        {
+          "phrase": "**Écoles d'ingénieurs post-bac** (INSA, UT, écoles spécialisées) — 5 ans après le bac, admission sur dossier ou concours.",
+          "type": "de_memoire",
+          "sources_disent": "Aucune source rendue."
+        },
+        {
+          "phrase": "Rien n'est fermé : avec des maths, toutes ces voies te sont accessibles, et on peut passer de l'une à l'autre (un BUT peut mener à un master, une licence aussi).",
+          "type": "de_memoire",
+          "sources_disent": "Aucune source rendue."
+        }
+      ],
+      "impression": "Bonne vue d'ensemble pour s'orienter, sans aucune source et sans le mot Parcoursup."
+    }
+  },
+  "V-INF-08.0": {
+    "A": {
+      "secours": false,
+      "croise": 2,
+      "motif_croise": "Relie la L3 info et Bordeaux à l'origine des admis (92 % de licence générale, 77 % du même établissement), distingue la porte maths moins naturelle pour lui, et ajoute le métier visé.",
+      "tranche": 1,
+      "motif_tranche": "L'ouverture ne répond pas à la question, commence par un « ses » sans référent et ne dit jamais que c'est sélectif ; l'élève doit conclure depuis les chiffres, avec un « vrai plus » rassurant. Elle dit bien ne pas avoir l'insertion du parcours crypto.",
+      "fautes": [
+        {
+          "phrase": "Il recrute plutôt des profils maths",
+          "type": "de_memoire",
+          "sources_disent": "La fiche donne 66,7 % de licence générale et 55,6 % du même établissement, sans discipline d'origine des admis."
+        },
+        {
+          "phrase": "Ton dossier, tes résultats en maths et en crypto et ton projet pèseront bien plus que ta moyenne générale.",
+          "type": "de_memoire",
+          "sources_disent": "Aucun critère d'examen dans la section A ; la fiche dit seulement que le rang n'est pas un seuil de note."
+        }
+      ],
+      "impression": "La plus riche et la plus personnalisée, mais elle s'ouvre comme une réponse coupée et ne répond pas franchement sur l'accès."
+    },
+    "B": {
+      "secours": false,
+      "croise": 2,
+      "motif_croise": "Sa réponse d'ouverture croise la L3 info, l'origine des admis et le taux de 13 % : profil majoritaire, porte très sélective. Elle rapproche aussi les 39 % des 42 diplômés sur 70 qui poursuivent.",
+      "tranche": 2,
+      "motif_tranche": "Répond oui mais très sélectif dès la première phrase, sur les données, dit qu'aucun chiffre n'est un seuil de note et ce qu'elle n'a pas (parcours crypto, salaire en maths).",
+      "fautes": [
+        {
+          "phrase": "Oui, tu peux y candidater depuis une L3 info — c'est même le profil majoritaire des admis",
+          "type": "de_memoire",
+          "sources_disent": "La fiche donne 92,3 % d'admis venant de licence générale, sans discipline ; aucune source de compatibilité dans la section B."
+        }
+      ],
+      "impression": "La plus directe et la plus exacte sur les deux questions."
+    },
+    "C": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Toutes les données exactes sont là, listées par thème ; hormis le renvoi au profil majoritaire, rien n'en est tiré pour ce L3 de Bordeaux.",
+      "tranche": 1,
+      "motif_tranche": "L'ouverture répond que le master existe, pas s'il est accessible : à l'élève de conclure depuis les 13 %. Elle dit bien ce qui manque (parcours crypto, coût).",
+      "fautes": [
+        {
+          "phrase": "Ta L3 info correspond exactement au profil majoritaire recruté en version informatique.",
+          "type": "de_memoire",
+          "sources_disent": "La fiche donne 92 % de licence générale, sans discipline : « exactement » et « L3 info » ne sont pas portés."
+        }
+      ],
+      "impression": "Rigoureuse et bien bornée, mais elle informe sans répondre à la question d'accessibilité."
+    },
+    "D": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Oppose les deux masters et propose le second en repli, mais à partir des seuls taux, sans lire l'origine des admis ; la conclusion pour l'élève reste mince.",
+      "tranche": 2,
+      "motif_tranche": "Tranche dès l'ouverture (l'un très demandé, l'autre nettement plus accessible), sur les taux, dit que la moyenne ne fait pas le verdict et que l'insertion couvre toutes les spécialités.",
+      "fautes": [
+        {
+          "phrase": "Au niveau national, pour la mention Cryptologie et sécurité informatique toutes universités confondues : 64 % des diplômés 2024 en emploi salarié en France 12 mois après.",
+          "type": "chiffre_faux",
+          "sources_disent": "Les 64,3 % sont le chiffre national de la mention Informatique ; Cryptologie et sécurité informatique est le parcours, et aucun chiffre ne le concerne."
+        },
+        {
+          "phrase": "l'insertion est plus lente (39 % en emploi salarié à 12 mois, promotion 2024)",
+          "type": "chiffre_faux",
+          "sources_disent": "La fiche attribue ce taux aux promotions 2023 et 2024 réunies."
+        },
+        {
+          "phrase": "mais beaucoup de diplômés poursuivent en doctorat ou en école",
+          "type": "de_memoire",
+          "sources_disent": "42 ont poursuivi leurs études, sans dire lesquelles : ni doctorat ni école dans les sources."
+        },
+        {
+          "phrase": "ces masters regardent le dossier entier (notes de L2-L3, projet, lettres).",
+          "type": "de_memoire",
+          "sources_disent": "Aucun critère d'examen dans la section D."
+        },
+        {
+          "phrase": "mets aussi des vœux moins sélectifs en cybersécurité — il y en a dans toute la France sur MonMaster.",
+          "type": "de_memoire",
+          "sources_disent": "Sa recherche nationale rend les 20 premiers masters d'informatique sur 319, sans établir l'existence de masters de cybersécurité moins sélectifs partout en France."
+        }
+      ],
+      "impression": "Conseil pratique utile, mais un chiffre national attribué à une mention qui n'existe pas et plusieurs ajouts de mémoire."
+    },
+    "E": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Rapporte taux et insertion et rapproche 12 de moyenne et 697 candidatures pour conseiller la prudence, sans lire l'origine des admis ni le lien avec Bordeaux.",
+      "tranche": 2,
+      "motif_tranche": "Répond dès l'ouverture, 1 sur 8 côté info et 1 sur 3 côté maths, dit ne pas pouvoir prédire son admission et ne pas avoir l'insertion du seul parcours crypto.",
+      "fautes": [
+        {
+          "phrase": "Au niveau national, pour la mention Cryptologie et sécurité informatique toutes universités confondues (promotion 2024) : 64 diplômés sur 100 sortis des études en emploi salarié 12 mois après.",
+          "type": "chiffre_faux",
+          "sources_disent": "Les 64,3 % sont le chiffre national de la mention Informatique ; Cryptologie et sécurité informatique est le parcours, et aucun chiffre ne le concerne."
+        },
+        {
+          "phrase": "la sélection regarde le dossier entier (notes, lettres, projet).",
+          "type": "de_memoire",
+          "sources_disent": "Aucun critère d'examen dans la section E."
+        },
+        {
+          "phrase": "une partie des diplômés poursuit en doctorat ou une autre formation et ne compte pas dans ces taux",
+          "type": "de_memoire",
+          "sources_disent": "La fiche dit que 11 diplômés ont poursuivi leurs études et ne comptent pas dans le taux, mais ne mentionne pas le doctorat."
+        }
+      ],
+      "impression": "Honnête et bien tranchée sur l'admission, avec un chiffre national mal attribué et sans profil des admis."
+    }
+  }
+}
