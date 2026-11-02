@@ -79,13 +79,14 @@ Le moteur écrit aussi « Je n'ai pas pu terminer ma réponse à temps » (secou
 
 - **Ce que voit l'élève** : les étapes des outils, puis rien de neuf. `use-tour.ts` affiche `etape` et `etape_fin` ; le keepalive,
   toutes les 15 s, est ignoré. Aucun minuteur, aucun signal « toujours là ». Or c'est après la dernière étape que le tour est
-  long : l'appel qui rédige, 43 à 78 s à l'éclaireur. **Non changé ici ; à arbitrer par Matteo** : l'attente silencieuse passe de
-  120 s au plus à 210 s au plus.
+  long : l'appel qui rédige, 43 à 78 s à l'éclaireur. **Arbitré par Matteo (14073), B364, dans le site #121** : une phrase après 20 s,
+  puis une autre après 60 s, sans nouvelle étape. Ni progression, ni pourcentage.
 - **Le bouton Arrêter** reste actif ; il coupe la lecture, pas le tour : le fil va au bout et consomme (CONTRAT-interface-v2,
   section 4). Le coût d'un abandon monte avec la limite.
 - **Verrou de conversation** : pris à l'entrée, rendu à la fin du fil (`service.rendre`). Un élève qui arrête puis renvoie reçoit
-  409 `CONVERSATION_OCCUPEE` jusqu'à la fin du tour abandonné, donc jusqu'à 210 s au lieu de 120 s. Le site n'a pas de traitement
-  dédié de ce code dans `src/components` (panne générique). **Pire qu'avant, à savoir.**
+  409 `CONVERSATION_OCCUPEE` jusqu'à la fin du tour abandonné, donc jusqu'à 210 s au lieu de 120 s. **Traité dans le site #121 (14073,
+  B365)** : le site attend et renvoie seul, avec une phrase claire. Le moteur ne change pas ; le tour abandonné reste dans sa
+  mémoire, effet sur le modèle non mesuré (B367).
 - **Fils** : un tour tient un fil de `asyncio.to_thread`, pool par défaut de `min(32, cpu + 4)`, partagé avec `/health` et
   `/v2/fiches`. Des tours plus longs l'occupent plus longtemps, jusqu'à 1,75 fois. Nombre de CPU de la prod non relevé, trafic
   simultané non mesuré : **supposé sans effet** à ce trafic, à relire dans les journaux. Un seul pipeline par fil, inchangé.

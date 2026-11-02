@@ -35,8 +35,9 @@ déploie**.
   `v2.limite_tour`, le journal `echeance_s`, le canary `echeances_permises`. Sans la variable : 120 s et 150 s, comme avant. Le
   secours ne change pas.
 - **Cerveau** : inchangé, Scaleway `glm-5.3`, secours Mistral.
-- **Site, à déployer AVANT** : PR #121, client 270 s, relais 300 s, badge « D'après N fiches officielles » (décision 14059). Pour un
-  élève, la trame `done` ne change pas ; `verificateur` n'y paraît qu'avec l'en-tête de mesure.
+- **Site, à déployer AVANT** : PR #121, client 270 s, relais 300 s, badge « D'après N fiches officielles » (décision 14059), phrases
+  d'attente (B364) et renvoi après arrêt (B365), décision 14073. Pour un élève, la trame `done` ne change pas ; `verificateur` n'y paraît
+  qu'avec l'en-tête de mesure. Ces deux corrections ne touchent pas le moteur : les témoins de la section 3 restent valables.
 - **Sans aucune variable, un seul comportement change** : une réponse vide après relance sert le secours au lieu de l'erreur `REPONSE_VIDE`
   (rejeu à 210 s, V-INF-04.1).
 - **Mesuré** : hors ligne (section 3) ; rejeu payant à 210 s sur les 15 tours passés à l'échéance, 3,0266 USD
@@ -89,7 +90,7 @@ Hors des minutes :15 à :35. Relire juste avant les lignes « Tour en cours », 
 
 0. **Le site d'abord.** PR OrientAI_Platform #121 prête, CI verte, `gh pr merge 121 --merge --match-head-commit <sha>` (merge-approval
    relayé par Jarvis). Témoin : déploiement Vercel de prod READY sur le commit de fusion ; une réponse en prod porte « D'après N
-   fiches officielles » ; `/api/v1/sonde-duree` rend toujours 404 en prod. Le moteur reste v2t : rien d'autre ne change. Si ce
+   fiches officielles » ; `/api/v1/sonde-duree` rend toujours 404 en prod. Le moteur reste v2t : côté moteur, rien d'autre ne change. Si ce
    témoin rougit, on s'arrête là.
 1. ```
    railway variables -p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api --set ORIENTIA_VERIFICATEUR=observation --set ORIENTIA_ECHEANCE_S=210 --skip-deploys
@@ -152,5 +153,8 @@ Mêmes précautions et mêmes témoins (`v2.limite_tour.echeance_s` 120.0, `rout
 - Le temps gagné en prod : estimé par les bancs (environ 17 s par tour réécrit pour rien), pas mesuré ; le relevé des
   journaux le dira, par mode.
 - La suite entière avec la base n'a pas de résultat (section 3.1).
+- Arrêter puis renvoyer : joué par la chaîne navigateur, relais et vraie route du moteur, pipeline doublé
+  (`verify/clairiere/attente-renvoi.verif.mjs` du site), pas par un vrai tour ni par la prod. Effet de la réponse abandonnée, restée dans la
+  mémoire du moteur, sur le tour renvoyé : non mesuré (B367). Quota du moteur supposé partagé par tous les élèves : non mesuré (B368).
 - La qualité jugée (D1a, D1b) des premiers brouillons servis : pas de recette (conception, section 6) ; les premiers
   brouillons ont été lus un par un sur 382 tours de bancs, pas jugés par le juge.

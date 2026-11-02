@@ -66,7 +66,9 @@ Même forme que le v1 (`ErrorResponse {error, code, request_id}`) :
 | 503 | `V2_INDISPONIBLE` | le v2 n'a pas démarré (base absente ou empreinte fausse, CONTRAT-prod section 3), le v1 continue de répondre |
 
 Le 409 est nouveau : l'état d'une conversation n'est pas fait pour deux tours simultanés (`EtatConversation` est
-modifié pendant le tour). Le front bloque déjà la saisie pendant une réponse ; le 409 couvre deux onglets.
+modifié pendant le tour). Le front bloque la saisie pendant une réponse ; le 409 couvre deux onglets, et l'élève qui arrête puis
+renvoie : le verrou tient jusqu'à la fin du fil du tour abandonné. Le site n'en montre rien : il attend et renvoie seul, une tentative
+toutes les 15 s, plafond 250 s (OrientAI_Platform `src/lib/clairiere/attente-tour.ts`, B365).
 
 ## 3. Le flux SSE
 
