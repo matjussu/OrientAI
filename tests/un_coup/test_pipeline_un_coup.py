@@ -19,8 +19,8 @@ from types import SimpleNamespace
 import pytest
 
 from src.un_coup import pipeline as uc
-from src.un_coup.pipeline import (LECTURE_GROUPE_MAX, NOTE_FIN, NOTE_PLAN, NOTE_REDACTION, PHRASE_IDENTIFIANT,
-                                  PipelineUnCoup, consigne, lecture_office)
+from src.un_coup.pipeline import (LECTURE_GROUPE_MAX, LISTE_COURTE_MAX, NOTE_FIN, NOTE_PLAN, NOTE_REDACTION,
+                                  PHRASE_IDENTIFIANT, PipelineUnCoup, consigne, lecture_office)
 from src.v2.outils import Resultat
 from src.v2.pipeline import EtatConversation, Pipeline
 from tests.test_v2 import VALEURS, FiltreFaux, ModeleFaux, _msg
@@ -113,19 +113,31 @@ def test_g1_id_de_lecture_accepte_par_mistral():
 
 @pytest.mark.parametrize("candidats, deja_lus, attendu", [
     (_cands(("a", 1.0), ("b", 1.0), ("c", 0.5)), [], ["a", "b"]),             # le groupe au meilleur score
-    (_cands(*[(f"x{i}", 1.0) for i in range(LECTURE_GROUPE_MAX + 1)]), [], []),  # formation non identifiée
+    (_cands(*[(f"x{i}", 1.0) for i in range(LECTURE_GROUPE_MAX)]), [], [f"x{i}" for i in range(LECTURE_GROUPE_MAX)]),
+    (_cands(*[(f"x{i}", 1.0) for i in range(LECTURE_GROUPE_MAX + 1)]), [], []),  # une école : non identifiée
     (_cands(("a", 1.0), ("b", 1.0)), ["a"], ["b"]),                             # une fiche déjà lue ne se relit pas
     ([], [], []),
 ])
-def test_lecture_office_regle(candidats, deja_lus, attendu):
+def test_lecture_office_regle_trouver(candidats, deja_lus, attendu):
     res = Resultat(texte="", ids=[c["id"] for c in candidats], meta={"candidats": candidats})
     assert lecture_office([("trouver_formation", res)], deja_lus) == attendu
 
 
-def test_lecture_office_ignore_les_listes_et_les_erreurs():
-    liste = Resultat(texte="", ids=["a"], meta={"candidats": _cands(("a", 1.0))})
+@pytest.mark.parametrize("n, lue", [(1, True), (LISTE_COURTE_MAX, True), (LISTE_COURTE_MAX + 1, False)])
+def test_lecture_office_liste_courte_seulement(n, lue):
+    res = Resultat(texte="", ids=[f"m{i}" for i in range(n)])
+    for nom in ("chercher_formations", "chercher_masters"):
+        assert lecture_office([(nom, res)], []) == ([f"m{i}" for i in range(n)] if lue else [])
+
+
+def test_lecture_office_ignore_erreurs_et_autres_outils_et_borne_le_tour():
     erreur = Resultat(texte="", meta={"candidats": _cands(("b", 1.0))}, erreur="refus")
-    assert lecture_office([("chercher_formations", liste), ("trouver_formation", erreur)], []) == []
+    autre = Resultat(texte="", ids=["s"])
+    assert lecture_office([("trouver_formation", erreur), ("suites", autre)], []) == []
+    ecoles = [("trouver_formation", Resultat(texte="", meta={"candidats": _cands(*[(f"{k}{i}", 1.0)
+                                                                                  for i in range(LECTURE_GROUPE_MAX)])}))
+              for k in "abc"]
+    assert len(lecture_office(ecoles, [])) == uc.LECTURE_TOUR_MAX
 
 
 # ── G2 : aucune réécriture ──

@@ -58,13 +58,23 @@ NOTE_FIN = ("Tes recherches sont terminées : tu ne peux plus appeler d'outil. R
 PHRASE_IDENTIFIANT = ("Chaque chiffre que tu donnes sur une formation porte, dans la même phrase, l'identifiant de cette "
                       "formation entre doubles crochets, tel que l'outil le rend, par exemple [[psup:2495]].")
 RELANCES_MAX = 1
-# Lecture d'office : les candidats à égalité au meilleur score d'un `trouver_formation`, s'ils sont au plus
-# LECTURE_GROUPE_MAX (le maximum d'un `lire_fiche` à plusieurs ids, `LireFiche.ids`) ; au-delà, la formation n'est pas
-# identifiée et le code ne lit rien (le modèle a la liste et peut relancer). Au plus LECTURE_TOUR_MAX fiches par série.
-# Étude, section 3 : lire le bloc de toutes les formations trouvées coûte plus qu'il ne rapporte (-1,16 à -5,00 USD sur
-# 165 tours, `BESOINS-L3.md` du lot vitesse 3), le lire pour la seule formation nommée est neutre : la lecture vise donc
-# les formations nommées, c'est-à-dire retrouvées par trouver_formation, jamais les listes de chercher_formations.
+# Lecture d'office, réglée sur le test d'accès du 02/11 (`docs/un_coup/acces/acces.txt`, 44 tours des 12 questions,
+# plans réels des bancs v2s, v2t, v2u rejoués sur la base v2t) :
+# - `trouver_formation` : les candidats au meilleur score s'ils sont au plus LECTURE_GROUPE_MAX (le maximum d'un
+#   `lire_fiche` à plusieurs ids). Mesure : une formation nommée donne 1 ou 2 candidats au meilleur score (BUT info
+#   d'Aubière 1, licence maths-info de l'UCA 2, portail maths de Saint-Étienne 1) ; un nom d'école en donne 10 à 24
+#   (EPITA 10, Efrei 13 à 24). Au-delà, la formation n'est pas identifiée et le code ne lit rien : les 5 premiers d'un
+#   tel groupe sont rangés par identifiant, pas par proximité, et ne recoupaient que 5 des 10 fiches que la prod a
+#   choisies pour un élève de Créteil (EPITA Lyon, campus Efrei hors d'Île-de-France ; V-INF-05.0, essai du 02/11).
+#   La rédaction a la liste et peut relancer pour lire celles qu'elle choisit ;
+# - `chercher_formations` et `chercher_masters` : tous les résultats d'une liste de LISTE_COURTE_MAX au plus, qui est la
+#   formation nommée retrouvée par critères (master d'actuariat de Lyon 1 : 1 ; masters d'informatique de Gironde : 3 ;
+#   manip radio près de Lyon : 2 ou 3). Une liste plus longue n'est pas lue : elle porte déjà ses chiffres, et la lire
+#   en entier coûte plus qu'elle ne rapporte (-1,16 à -5,00 USD sur 165 tours, `BESOINS-L3.md` du lot vitesse 3, cité par
+#   l'étude, section 3).
+# Au plus LECTURE_TOUR_MAX fiches par série de recherches.
 LECTURE_GROUPE_MAX = 5
+LISTE_COURTE_MAX = 3
 LECTURE_TOUR_MAX = 10
 ID_LECTURE = "lecture{:02d}"    # 9 caractères alphanumériques, la forme qu'exige Mistral pour un id d'appel d'outil
 # Levier de falsification (règle 9), `ORIENTIA_SABOTAGE_UN_COUP`, jamais posé hors des tests :
@@ -265,19 +275,20 @@ def consigne(note: str) -> str:
 
 
 def lecture_office(rendus: list[tuple[str, object]], deja_lus: list[str]) -> list[str]:
-    """Les fiches que le code lit d'office après une série de recherches : pour chaque `trouver_formation` sans erreur,
-    les candidats à égalité au meilleur score s'ils sont au plus LECTURE_GROUPE_MAX ; sans doublon, sans fiche déjà lue,
-    au plus LECTURE_TOUR_MAX. Fonction pure, jouée telle quelle par le test d'accès (`src/un_coup/acces.py`)."""
+    """Les fiches que le code lit d'office après une série de recherches (règle au-dessus de LECTURE_GROUPE_MAX), sans
+    doublon, sans fiche déjà lue, au plus LECTURE_TOUR_MAX. Fonction pure, jouée telle quelle par le test d'accès
+    (`docs/un_coup/acces/acces.py`)."""
     ids: list[str] = []
     for nom, res in rendus:
-        if nom != "trouver_formation" or res.erreur:
+        if res.erreur:
             continue
-        cands = (res.meta or {}).get("candidats") or []
-        if not cands:
+        if nom == "trouver_formation":
+            cands = (res.meta or {}).get("candidats") or []
+            groupe = [c["id"] for c in cands if c["score"] == cands[0]["score"]] if cands else []
+            choisis = groupe if len(groupe) <= LECTURE_GROUPE_MAX else []
+        elif nom in ("chercher_formations", "chercher_masters"):
+            choisis = list(res.ids) if len(res.ids) <= LISTE_COURTE_MAX else []
+        else:
             continue
-        haut = cands[0]["score"]
-        groupe = [c["id"] for c in cands if c["score"] == haut]
-        if len(groupe) > LECTURE_GROUPE_MAX:
-            continue
-        ids += [i for i in groupe if i not in ids and i not in deja_lus]
+        ids += [i for i in choisis if i not in ids and i not in deja_lus]
     return ids[:LECTURE_TOUR_MAX]
