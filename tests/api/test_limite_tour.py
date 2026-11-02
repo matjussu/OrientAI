@@ -124,3 +124,22 @@ def test_la_fumee_suit_l_echeance():
     res = {"statut": 200, "latence_s": 150.0, "evenements": [{"type": "sources"}, {"type": "token"}, fin]}
     assert any("latence" in e for e in verdict_tour({}, res, []))
     assert verdict_tour({}, res, [], 215.0) == []
+
+
+def _tour_vide():
+    """Rejeu du 02/11, V-INF-04.1 : une fiche lue, puis deux appels sans texte (raison `length`, 16 384 jetons de réflexion)."""
+    modele = ModeleFaux([_msg(appels=[("lire_fiche", {"id": "psup:7596"})]), _msg(""), _msg("")])
+    return Pipeline(modele, outils=OutilsFaux(), classifieur=FiltreFaux(), sommeil=lambda s: None, echeance_s=210.0,
+                    horloge=lambda: 1000.0).repondre("q", EtatConversation())
+
+
+def test_reponse_vide_apres_relance_sert_le_secours():
+    r = _tour_vide()
+    assert r["trace"]["secours"] == "fiches" and r["trace"]["relance_vide"] and r["reponse"].strip()
+    assert "réponse vide" in r["trace"]["echeance"]["motif"] and r["trace"]["brouillons"] == []
+
+
+def test_falsification_vide_sans_secours(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "vide_sans_secours")
+    r = _tour_vide()
+    assert not r["reponse"].strip() and "secours" not in r["trace"]

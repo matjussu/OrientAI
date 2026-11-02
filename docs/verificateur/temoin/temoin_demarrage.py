@@ -13,6 +13,7 @@ try:
     print(json.dumps({"ORIENTIA_V2_VERSION": sv2.VERSION, "ORIENTIA_VERIFICATEUR": os.environ.get("ORIENTIA_VERIFICATEUR"),
                       "version": sante["version"], "src_v2_sha": sante["src_v2_sha"], "base": sante["base_sha_fichier"],
                       "cles_fin": list(sante)[-2:], "verificateur": sante["verificateur"],
-                      "pipeline.verificateur": p.verificateur}, ensure_ascii=False))
+                      "pipeline.verificateur": p.verificateur,
+                      "limite_tour": sante["limite_tour"], "pipeline.echeance_s": p.echeance_s}, ensure_ascii=False))
 except sv2.V2Indisponible as e:
     print(json.dumps({"ORIENTIA_V2_VERSION": sv2.VERSION, "refus": str(e)}, ensure_ascii=False))

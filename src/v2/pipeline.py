@@ -98,7 +98,9 @@ SABOTAGES = ("fin_non_annoncee", "secours_absent", "appel_coupe_non_trace", "eti
              # Ordre 2026-11-02-1515 : en mode observation, le vérificateur agit quand même (réécriture et retrait).
              "observation_agit",
              # Ordre 2026-11-02-1710 : un appel reste coupé à TIMEOUT_MS même si le tour a plus de temps.
-             "appel_plafonne")
+             "appel_plafonne",
+             # Ordre 2026-11-02-1710 : une réponse vide après relance part telle quelle (erreur REPONSE_VIDE), sans secours.
+             "vide_sans_secours")
 # Lot vitesse, L3 (ordre 2026-10-26-1425) : plafond de sortie par appel au cerveau, raisonnement compris, et un repli si
 # l'appel est coupé. Valeur lue sur les traces des bancs (docs/vitesse/lot1/mesures/plafond_sur_traces.txt) : 12 000
 # jetons coupent 5,5 % des rédactions du vertical v2l (6/109) et 6,9 % en v2n (7/102), 0 à 1,5 % des appels de recherche,
@@ -729,6 +731,10 @@ class Pipeline:
             msgs.insert(1, {"role": "system", "content": NOTE_MODELE["leger_doux" if doux else niveau]})
         compteur = {"outils": 0}
         brouillon = self._substituer_r2(self._boucle(msgs, etat, trace, compteur, on_etape), etat, trace)
+        if not brouillon.strip() and _sabotage() != "vide_sans_secours":
+            # Rejeu à 210 s du 02/11 (results/demo/2026-11-02-v2v-rejeu-210/, V-INF-04.1) : deux appels finis sur `length`, 16 384
+            # jetons de réflexion sans texte, puis une erreur pour l'élève à 173 s, là où l'échéance de 120 s servait le secours.
+            raise Echeance("réponse vide après la relance")
         trace["brouillons"].append(brouillon)
         v = self._controler(brouillon, etat, eleve, trace)
         procedure, motifs = self._consignes(v, trace)
