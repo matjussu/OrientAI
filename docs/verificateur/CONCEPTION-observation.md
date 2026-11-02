@@ -209,11 +209,11 @@ La v2t refuse de démarrer sur ce code (témoin `docs/verificateur/temoin/demarr
 l'étiquette : un même code, deux comportements, que `/health` et le journal distinguent.
 
 **Ce qui est prouvé hors ligne, gratuitement** :
-- suite de tests sans la base C, comme la CI, 02/11 sur f9f7f41e : **4 456 réussis, 843 sautés, 0 rouge**, dont le mode
+- suite de tests sans la base C, comme la CI, 02/11 sur le code final : **4 481 réussis, 843 sautés, 0 rouge**, dont le mode
   (`tests/test_verificateur_observation.py`) et l'interrupteur (`tests/api/test_mode_verificateur.py`), avec leurs
   falsifications ;
-- 15 fichiers de tests qui passent par le pipeline et ne construisent pas de base, joués un par un avec la base v2t :
-  **453 réussis, 2 sautés, 1 rouge** hors du lot (`test_preparation_du_juge_saute_les_bancs_sans_tache` :
+- 17 fichiers de tests qui passent par le pipeline et ne construisent pas de base, joués un par un avec la base v2t :
+  **488 réussis, 2 sautés, 1 rouge** hors du lot (`test_preparation_du_juge_saute_les_bancs_sans_tache` :
   `data/processed/formations_etape_b2.json` manque à un worktree neuf, `juge.preparer` n'a aucun lien avec ce lot) ;
 - témoin sur brouillons réels (`docs/verificateur/temoin/temoin_brouillons_reels.py`, sortie `sortie.json`) : 3 tours
   de la recette v2t (V-INF-16 chiffre non adossé, V-INF-09 absence, V-INF-15 lecture d'office seule), rejoués sans
@@ -223,6 +223,9 @@ l'étiquette : un même code, deux comportements, que `/health` et le journal di
   témoin rougit (code de sortie 1) ;
 - témoin de démarrage, réseau coupé : v2v démarre en actif par défaut, en observation sur la variable, en actif avec
   anomalie sur une valeur inconnue ; la v2t est refusée.
+
+**Rejeu payant ajouté par l'ordre 2026-11-02-1710** : les 15 tours passés à l'échéance, en observation et à 210 s, 3,0266 USD, lus côte à
+côte (`results/demo/2026-11-02-v2v-rejeu-210/`). Il a trouvé un défaut de fond et une panne : voir `CONCEPTION-limite-tour.md`, section 6.
 
 **Pourquoi pas de recette payante.** En observation, le texte servi est le premier brouillon : même prompt, mêmes
 outils, même modèle, même code jusqu'au brouillon (le témoin le montre : relevés égaux sur la même entrée). Ces premiers

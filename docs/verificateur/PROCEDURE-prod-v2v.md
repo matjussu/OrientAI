@@ -63,23 +63,23 @@ déploie**.
 
 ## 3. Témoins hors ligne (JOUÉS le 02/11, gratuits)
 
-1. **Suite de tests** sans la base, comme la CI, sur f9f7f41e : 4 456 réussis, 843 sautés, 0 rouge. Avec la base v2t, un
-   fichier à la fois, sans construction : 15 fichiers du pipeline, 453 réussis, 2 sautés, 1 rouge hors du lot (fichier de
-   données absent du worktree neuf). **La suite entière avec la base n'a pas de résultat** (conception, section 8).
+1. **Suite de tests** sur le code final (`src_v2_sha` e9f4e54923d4). Sans la base, comme la CI : 4 481 réussis, 843 sautés, 0 rouge.
+   Avec la base v2t, un fichier à la fois, sans construction : 17 fichiers du pipeline, 488 réussis, 2 sautés, 1 rouge hors du lot
+   (fichier de données absent du worktree neuf). **La suite entière avec la base n'a pas de résultat** (conception, section 8).
 2. **Brouillons réels** : `python docs/verificateur/temoin/temoin_brouillons_reels.py <base v2t>` ; 3 tours de la recette
-   v2t VERTS (sortie `docs/verificateur/temoin/sortie.json`) ; ROUGE (code 1) sous `ORIENTIA_SABOTAGE_V2=observation_agit`.
+   v2t VERTS sur le code final (sortie `docs/verificateur/temoin/sortie.json`) ; ROUGE (code 1) sous `ORIENTIA_SABOTAGE_V2=observation_agit`,
+   joué avant la limite du tour.
 3. **Démarrage**, réseau coupé (`docs/verificateur/temoin/demarrage.txt`) : v2v en actif sans variable, en observation
    avec, en actif avec anomalie sur une valeur inconnue ; v2t refusée (« src_v2_sha = ... au lieu de f9853139b994 »).
 4. **Lanceur des témoins de prod** joué à sec (`results/demo/2026-11-02-v2v-prod-temoins/temoins_prod.py lignes`) : ROUGE
    sur les lignes de prod de la v2t du 30/10 (version, champ `verificateur` absent), VERT sur les mêmes lignes passées en
    v2v avec le champ.
-5. **Image** (demandée par Jarvis, règle du 01/10 : l'image qui démarre fait foi), `orientia-v2v:1d93d20f`, construite depuis
+5. **Image** (demandée par Jarvis, règle du 01/10 : l'image qui démarre fait foi), `orientia-v2v:2acf56cc`, construite depuis
    `git archive`, jouée `--network none`, `MISTRAL_API_KEY=factice`, base v2t montée en lecture seule au chemin de prod
-   (`docs/verificateur/temoin/image.txt`) : sans variable, v2v en actif ; avec `observation`, v2v en observation ; avec
-   une valeur inconnue, actif et `anomalie` ; empreintes égales aux attendues dans les trois cas ; avec
-   `ORIENTIA_V2_VERSION=v2t`, `ok: false`, « src_v2_sha = 49e22578efd0 au lieu de f9853139b994 ». C: libre : 20 290 Mo
-   avant, 20 246 Mo après (couches en cache). Mémoire au repos 247 à 344 Mo. **À rejouer si la tête change sur `src/`,
-   `Dockerfile` ou les prompts.**
+   (`docs/verificateur/temoin/image.txt`). Sans variable : actif, 120 s, route 150 s. Avec `observation` et `210` : observation, 210 s,
+   route 240 s. Valeurs invalides : actif, 120 s, et les deux anomalies. Empreintes égales aux attendues dans ces trois cas. Avec
+   `ORIENTIA_V2_VERSION=v2t` : `ok: false`, « src_v2_sha = e9f4e54923d4 au lieu de f9853139b994 ». C: libre 20 118 Mo avant, 20 098 Mo
+   après. **À rejouer si la tête change sur `src/`, `Dockerfile` ou les prompts.**
 
 **STOP ICI** : rapport à Jarvis ; la section 4 attend le go de Matteo et le merge-approval.
 
