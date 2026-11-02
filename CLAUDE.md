@@ -5,9 +5,18 @@ FastAPI sur Railway, modèles Mistral (point d'accès UE) ; le cerveau (GLM 5.3)
 20/10, Mistral en secours. Le front est un autre dépôt (`~/projets/OrientAI_Platform`,
 Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'ancien fichier décrivait l'état d'avril.
 
-## 1. Statut (30/10/2026, 19h11)
+## 1. Statut (02/11/2026, 19h39)
 
-- **Prod : v2t (lot Dauphine et F1) depuis le 30/10 à 19h11 Paris** (`docs/prod/PROCEDURE-prod-v2t.md`, ordre
+- **Prod : v2v (vérificateur en observation, tour de 210 s) depuis le 02/11 à 19h39 Paris** (`docs/verificateur/PROCEDURE-prod-v2v.md`,
+  ordres 2026-11-02-1515, 1710 et 1820, go de Matteo 14073 ; merge de #307 `26e15aad`, déploiement Railway `8a7a980f`, `src_v2_sha
+  e9f4e54923d4`, prompt, base et corpus de la v2t ; `ORIENTIA_VERIFICATEUR=observation`, `ORIENTIA_ECHEANCE_S=210`). Le vérificateur note
+  et n'agit plus : le premier brouillon est servi. Site : OrientAI_Platform #121 `dafafff6`, client 270 s, relais 300 s, badge
+  « D'après N fiches officielles », phrases d'attente (B364), renvoi après arrêt (B365). Témoins : /health 9/9, canary vert, 1 tour réel du
+  lanceur, chaîne Chrome de Jarvis (`results/demo/2026-11-02-v2v-prod-temoins/RAPPORT.md`). **Non établi : la chaîne entière sur un flux
+  long, le tour réel le plus long par le navigateur dure 43 s. Non joués, garde de budget, décision de Jarvis : places en M1 MIAGE et
+  campus de Londres.** Retour arrière : `ORIENTIA_VERIFICATEUR=actif` ou `ORIENTIA_ECHEANCE_S=120`, sans code, un déploiement chacune ;
+  revert de `26e15aad` si la v2v est en cause (section 6 de la procédure).
+- **v2t (lot Dauphine et F1), du 30/10 à 19h11 au 02/11 à 19h39 Paris** (`docs/prod/PROCEDURE-prod-v2t.md`, ordre
   2026-10-30-1840, go de Matteo 13908 ; merge de #303 `2a48941f`, déploiement Railway `e244b5f1`, `src_v2_sha
   f9853139b994`, prompt v10 `8c50fd5d2442`, base NEUVE `2e86c1b31161` / `47892be34907` dans
   `data/embeddings/base_c_20261030_v2t/`, corpus `feb4fb4806ed`) : 130 fiches `univ:` nées du site de Dauphine (valeurs
