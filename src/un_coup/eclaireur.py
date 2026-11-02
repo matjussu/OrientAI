@@ -175,6 +175,7 @@ def jouer(client, bras: dict, qs: list[dict], dossier: Path, plafond: float = PL
     if chemin.exists():
         for t in map(json.loads, chemin.read_text().splitlines()):
             garde.ajouter(t.get("cout_facture_usd"))
+    depense_avant = round(garde.depense, 6)
     controles = {b for b in BRAS if any(k[1] == b for k in faits)}
     arret, pannes, joues = None, 0, 0
     with open(chemin, "a") as fh:
@@ -205,7 +206,8 @@ def jouer(client, bras: dict, qs: list[dict], dossier: Path, plafond: float = PL
                     break
             if arret:
                 break
-    bilan = {**(entete or {}), "tours_joues": joues, "depense_usd": round(garde.depense, 6), "plafond_usd": plafond,
+    bilan = {**(entete or {}), "tours_deja_faits": len(faits), "depense_avant_usd": depense_avant, "tours_joues": joues,
+             "depense_usd": round(garde.depense, 6), "plafond_usd": plafond,
              "arret": arret, "pannes": pannes, "fin": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
     with open(dossier / "runs.jsonl", "a") as fh:
         fh.write(json.dumps(bilan, ensure_ascii=False) + "\n")
@@ -255,7 +257,8 @@ def main(argv: list[str] | None = None) -> int:
         voulues = a.questions.split(",")
         qs = [q for q in qs if q["id"] in voulues]
     from src.un_coup import pipeline as uc
-    entete = {"tag": a.tag, "empreinte": service.empreinte, "cerveau": service.cerveau, "date_figee": DATE_FIGEE,
+    from src.eval.battery.runner import code_state
+    entete = {"tag": a.tag, "code": code_state(), "empreinte": service.empreinte, "cerveau": service.cerveau, "date_figee": DATE_FIGEE,
               "note_plan": uc.NOTE_PLAN, "note_redaction": uc.consigne(uc.NOTE_REDACTION),
               "note_fin": uc.consigne(uc.NOTE_FIN), "lecture": {"groupe_max": uc.LECTURE_GROUPE_MAX,
                                                                 "liste_courte_max": uc.LISTE_COURTE_MAX,

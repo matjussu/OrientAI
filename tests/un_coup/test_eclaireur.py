@@ -121,6 +121,25 @@ def test_reprise_saute_les_tours_faits(tmp_path):
     ec.jouer(c, _bras(c), QS[:1], tmp_path, log=lambda s: None)
     bilan = ec.jouer(c, _bras(c), QS, tmp_path, log=lambda s: None)
     assert bilan["tours_joues"] == 3 and len(_lignes(tmp_path)) == 6
+    # La dépense déjà journalisée compte dans le plafond de la reprise, et le bilan la dit.
+    assert bilan["tours_deja_faits"] == 3 and bilan["depense_avant_usd"] > 0
+    assert bilan["depense_usd"] == pytest.approx(sum(t["cout_facture_usd"] for t in _lignes(tmp_path)), abs=1e-6)
+
+
+def test_reprise_refuse_une_ligne_tronquee(tmp_path):
+    """Un journal coupé en pleine ligne arrête la reprise avant tout appel, plutôt que de compter une dépense fausse."""
+    (tmp_path / "tours.jsonl").write_text('{"id": "V-X-01.0", "bras": "pr')
+    c = ClientFaux(_reponses)
+    with pytest.raises(json.JSONDecodeError):
+        ec.jouer(c, _bras(c), QS, tmp_path, log=lambda s: None)
+    assert c.releve.fournisseurs == []
+
+
+def test_reprise_plafond_compte_la_depense_deja_faite(tmp_path):
+    (tmp_path / "tours.jsonl").write_text(json.dumps({"id": "V-X-01.0", "bras": "prod", "cout_facture_usd": 5.7}) + "\n")
+    c = ClientFaux(_reponses)
+    bilan = ec.jouer(c, _bras(c), QS, tmp_path, plafond=6.0, log=lambda s: None)
+    assert bilan["tours_joues"] == 0 and "plafond" in bilan["arret"]
 
 
 def test_panne_gardee_avec_son_cout(tmp_path):
