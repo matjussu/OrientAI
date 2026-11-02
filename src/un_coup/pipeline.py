@@ -51,6 +51,12 @@ NOTE_REDACTION = (
     "série de recherches de plus, toutes ensemble ; sinon, rédige directement.")
 NOTE_FIN = ("Tes recherches sont terminées : tu ne peux plus appeler d'outil. Rédige maintenant ta réponse finale à "
             "l'élève avec ce que tu as, sans annoncer de recherche à venir.")
+# Mesure demandée par Matteo (14017, relayée par Jarvis le 02/11) dans les deux bras A, pas dans la prod : chaque chiffre
+# porte l'identifiant de sa formation. Référence mesurée par Claudette 1 : 37 à 41 % de chiffres sans identifiant selon
+# les versions, 39 % en v2t. Ajoutée aux deux consignes de rédaction ; l'effet de la consigne et celui de l'architecture ne
+# se séparent pas sur l'éclaireur.
+PHRASE_IDENTIFIANT = ("Chaque chiffre que tu donnes sur une formation porte, dans la même phrase, l'identifiant de cette "
+                      "formation entre doubles crochets, tel que l'outil le rend, par exemple [[psup:2495]].")
 RELANCES_MAX = 1
 # Lecture d'office : les candidats à égalité au meilleur score d'un `trouver_formation`, s'ils sont au plus
 # LECTURE_GROUPE_MAX (le maximum d'un `lire_fiche` à plusieurs ids, `LireFiche.ids`) ; au-delà, la formation n'est pas
@@ -139,7 +145,7 @@ class PipelineUnCoup(Pipeline):
             msgs.append({"role": "assistant", "content": texte, "tool_calls": m.tool_calls})
             nouveaux = self._executer(m.tool_calls, msgs, etat, trace, compteur, on_etape)
             self._lire_d_office(nouveaux, msgs, etat, trace)
-            msgs.append({"role": "user", "content": NOTE_REDACTION})
+            msgs.append({"role": "user", "content": consigne(NOTE_REDACTION)})
             brouillon = self._rediger(msgs, etat, trace, compteur, on_etape)
         trace["brouillons"].append(brouillon)
         self._controler(brouillon, etat, eleve, trace)     # pour la trace seulement : aucune réécriture
@@ -156,7 +162,7 @@ class PipelineUnCoup(Pipeline):
             msgs.append({"role": "assistant", "content": texte, "tool_calls": m.tool_calls})
             nouveaux = self._executer(m.tool_calls, msgs, etat, trace, compteur, on_etape)
             self._lire_d_office(nouveaux, msgs, etat, trace)
-            msgs.append({"role": "user", "content": NOTE_FIN})
+            msgs.append({"role": "user", "content": consigne(NOTE_FIN)})
             m, texte = self._appel_role(msgs, False, trace, "redaction_apres_relance", self.effort_redaction)
         return texte if texte.strip() else self._relance_vide(msgs, trace)
 
@@ -251,6 +257,11 @@ class PipelineUnCoup(Pipeline):
         msgs += resultats
         trace["un_coup"]["lectures_office"].append({"ids": ids, "detail": detail, "lus": lus})
         return lus
+
+
+def consigne(note: str) -> str:
+    """Une consigne de rédaction des bras A : la note, puis la phrase de l'identifiant (14017)."""
+    return f"{note} {PHRASE_IDENTIFIANT}"
 
 
 def lecture_office(rendus: list[tuple[str, object]], deja_lus: list[str]) -> list[str]:

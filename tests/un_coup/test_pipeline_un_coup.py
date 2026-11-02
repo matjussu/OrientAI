@@ -19,7 +19,8 @@ from types import SimpleNamespace
 import pytest
 
 from src.un_coup import pipeline as uc
-from src.un_coup.pipeline import LECTURE_GROUPE_MAX, NOTE_FIN, NOTE_PLAN, NOTE_REDACTION, PipelineUnCoup, lecture_office
+from src.un_coup.pipeline import (LECTURE_GROUPE_MAX, NOTE_FIN, NOTE_PLAN, NOTE_REDACTION, PHRASE_IDENTIFIANT,
+                                  PipelineUnCoup, consigne, lecture_office)
 from src.v2.outils import Resultat
 from src.v2.pipeline import EtatConversation, Pipeline
 from tests.test_v2 import VALEURS, FiltreFaux, ModeleFaux, _msg
@@ -88,8 +89,11 @@ def test_g1_plan_execute_puis_fiches_lues_avant_redaction():
     assert t["un_coup"]["lectures_office"] == [{"ids": ["psup:7596"], "detail": False, "lus": ["psup:7596"]}]
     assert [o.get("par_le_code", False) for o in t["outils"]] == [False, False, True]
     assert _fiches_lues_avant_redaction()
-    assert modele.recus[1]["messages"][-1] == {"role": "user", "content": NOTE_REDACTION}
+    assert modele.recus[1]["messages"][-1] == {"role": "user", "content": f"{NOTE_REDACTION} {PHRASE_IDENTIFIANT}"}
     assert NOTE_PLAN in modele.recus[0]["messages"][0]["content"]
+    # La liste des messages est partagée entre les appels (la doublure garde une référence) : seul le système du plan
+    # est lu ici. La phrase de l'identifiant n'entre que dans les consignes de rédaction.
+    assert PHRASE_IDENTIFIANT not in modele.recus[0]["messages"][0]["content"]
 
 
 def test_g1_falsification_lecture_office_absente(monkeypatch):
@@ -158,7 +162,8 @@ def test_g3_une_seule_relance_puis_redaction_sans_outils():
     r = p.repondre("question", EtatConversation())
     assert len(modele.recus) == 3
     assert "tools" in modele.recus[1] and "tools" not in modele.recus[2]
-    assert modele.recus[2]["messages"][-1] == {"role": "user", "content": NOTE_FIN}
+    assert modele.recus[2]["messages"][-1] == {"role": "user", "content": consigne(NOTE_FIN)}
+    assert PHRASE_IDENTIFIANT in modele.recus[2]["messages"][-1]["content"]
     t = r["trace"]
     assert t["un_coup"]["relances"] == 1 and t["un_coup"]["relance"] == ["trouver_formation"]
     assert [a["role"] for a in t["appels_modele"]] == ["plan", "redaction", "redaction_apres_relance"]
