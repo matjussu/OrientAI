@@ -643,6 +643,7 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
             return
         trace = r["trace"] = r.get("trace") or {}
         from src.api import clairiere, forme, garde_rendu
+        from src.v2.pipeline import resume_verificateur
         # B174 : ni raisonnement du modèle ni bloc « Sources » écrit par lui ; sinon le secours du code, avant tout ce
         # qui lit le texte ou la trace (formations, sources, verification, journal).
         texte = garde_rendu.appliquer(texte, trace, getattr(service.outils, "par_id", None))
@@ -679,6 +680,7 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
             fin_tour["fournisseurs_cerveau"] = r.get("fournisseurs_cerveau")
             fin_tour["profil_champs"] = sorted(k for k, v in (trace.get("profil_apres") or {}).items() if v)
             fin_tour["garanties"] = {"adosses": trace.get("garantie_adosses"), "citations": trace.get("garantie_citations")}
+            fin_tour["verificateur"] = resume_verificateur(trace)   # ordre 2026-11-02-1515 : le mode dit comment les lire
             if avec_fil():
                 # Re-banc F3 (CONTRAT-F2, section 6) : C4 compté à part, et les appels d'outils avec leurs arguments
                 # (filtre domaines, suites). Mesure seulement, jamais dans la trame d'un élève.

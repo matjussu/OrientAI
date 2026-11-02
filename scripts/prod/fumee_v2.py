@@ -64,7 +64,9 @@ def verdict_tour(etape: dict, res: dict, historique_a: list[dict]) -> list[str]:
         ecarts.append(f"ordre des trames : {types}")
     fin = ev[-1] if ev and ev[-1]["type"] == "done" else {}
     g = fin.get("garanties") or {}
-    if fin and not fin.get("court_circuit") and (g.get("adosses") is False or g.get("citations") is False):
+    # Ordre 2026-11-02-1515 : en observation, une garantie fausse est une mesure (le vérificateur n'agit plus), pas un écart.
+    observation = (fin.get("verificateur") or {}).get("mode") == "observation"
+    if fin and not fin.get("court_circuit") and not observation and (g.get("adosses") is False or g.get("citations") is False):
         ecarts.append(f"garantie rouge : {g}")
     if res["latence_s"] > LATENCE_MAX_S:
         ecarts.append(f"latence {res['latence_s']} s > {LATENCE_MAX_S}")

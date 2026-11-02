@@ -28,7 +28,9 @@ déploie**.
   du tour (champ `verificateur`). `/health` gagne le bloc `v2.verificateur` ; le canary accepte les deux modes
   (`verificateurs_permis`). Sans la variable : mode actif, comportement de la v2t.
 - **Cerveau** : inchangé, Scaleway `glm-5.3`, secours Mistral.
-- **Front** : rien à déployer (la trame `done` ne change pas : le champ `verificateur` n'est que dans le journal).
+- **Front** : rien à déployer. Le badge « Vérifié sur N fiches » reste affiché, y compris sur une réponse avec un chiffre
+  non adossé (conception, section 5 bis) : question de libellé posée à Matteo par Jarvis. Pour un élève, la trame `done` ne
+  change pas ; `verificateur` n'y paraît qu'avec l'en-tête de mesure.
 - **Mesuré hors ligne** (section 3) ; pas de recette payante (raisons et estimation : conception, section 6).
 
 ## 1. État à relever au moment du geste (lecture seule)

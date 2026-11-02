@@ -70,6 +70,15 @@ def ecarts_mode(bloc) -> list[str]:
     return []
 
 
+def sans_garanties_en_observation(ev: list[dict]) -> list[dict]:
+    """`verdict` du lanceur du 20/10 rougit sur une garantie fausse. En observation, c'est une mesure : elle reste écrite
+    dans `tours.json` (`garanties`), elle ne juge pas le tour. En actif, le verdict d'avant."""
+    fin = ev[-1] if ev and ev[-1].get("type") == "done" else None
+    if fin is None or (fin.get("verificateur") or {}).get("mode") != "observation":
+        return ev
+    return [*ev[:-1], {**fin, "garanties": {}}]
+
+
 def tours(sortie: Path) -> int:
     import httpx
 
@@ -98,7 +107,7 @@ def tours(sortie: Path) -> int:
             fin = ev[-1] if ev and ev[-1].get("type") == "done" else {}
             cout = fin.get("cout_usd") if fin else MAJORANT_USD
             total += cout or 0.0
-            v, motifs = verdict(ev, "scaleway")
+            v, motifs = verdict(sans_garanties_en_observation(ev), "scaleway")
             texte = "".join(e.get("content") or "" for e in ev if e.get("type") == "token")
             if attendu and attendu not in texte:
                 v, motifs = "ROUGE", motifs + [f"« {attendu} » absent de la réponse"]
@@ -108,6 +117,7 @@ def tours(sortie: Path) -> int:
             out["tours"].append({"nom": nom, "question": question, "conversation": empreinte_conversation(cid),
                                  "statut": res.get("statut"), "latence_s": res.get("latence_s"), "cout_usd": cout,
                                  "verdict": v, "motifs": motifs, "fournisseurs_cerveau": fin.get("fournisseurs_cerveau"),
+                                 "garanties": fin.get("garanties"), "verificateur": fin.get("verificateur"),
                                  "reponse": texte, "evenements": ev})
             print(f"{nom} : {res.get('statut')} {res.get('latence_s')} s {cout} USD {v} {motifs}")
         out["health_apres"] = client.get(f"{URL}/health", timeout=30).json().get("v2")

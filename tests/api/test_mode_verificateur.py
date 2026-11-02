@@ -96,3 +96,14 @@ def test_journal_porte_le_resume_du_verificateur(caplog):
     assert lignes[1]["verificateur"] is None
     # Jamais de texte de la réponse dans le journal (CONTRAT-interface-v2, section 6).
     assert "80 %" not in caplog.text and "Tes chances" not in caplog.text
+
+
+def test_fumee_lit_les_garanties_selon_le_mode():
+    """Une garantie fausse rougit la fumée en actif ; en observation c'est une mesure (`scripts/prod/fumee_v2.py`)."""
+    from scripts.prod.fumee_v2 import verdict_tour
+
+    def res(mode):
+        fin = {"type": "done", "garanties": {"adosses": False, "citations": True}, "verificateur": {"mode": mode}}
+        return {"statut": 200, "latence_s": 1.0, "evenements": [{"type": "sources"}, {"type": "token"}, fin]}
+    assert any("garantie rouge" in e for e in verdict_tour({}, res("actif"), []))
+    assert verdict_tour({}, res("observation"), []) == []

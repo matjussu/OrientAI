@@ -148,6 +148,57 @@ cherchent les moniteurs externes est gardé). Le canary (`scripts/prod/canary_he
 `verificateurs_permis` (`docs/prod/empreintes_attendues.json`) et rougit sur un bloc absent, un mode hors liste ou une
 anomalie.
 
+## 5 bis. Ce que l'élève voit, et ce qui lit les garanties
+
+Trouvé par Jarvis à la relecture de la PR #307. Aujourd'hui, le badge du site s'appuie sur une garantie : aucun chiffre non
+adossé n'est servi. **En observation, cette garantie tombe et le badge reste affiché.**
+
+**Le code.** `badgeVerifie` (OrientAI_Platform origin/main 40551f0, `src/lib/clairiere/reponse.ts:151`) rend « Vérifié sur
+N fiches » dès que `verification.fiches` vaut au moins 1 ; `panneauVerifie` rend « N chiffres de cette réponse retrouvés dans
+les données officielles ». `forme.verification` (`src/api/forme.py:204`) compte `chiffres_verifies` et `fiches` sur les
+chiffres adossés et les fiches désignées. Rien ne lit `non_adosses` : un chiffre non adossé n'enlève rien au badge, et il
+n'est compté nulle part à l'écran.
+
+**La mesure** (`temoin/temoin_badge.py`, puis le vrai code du site, `temoin/badge.txt`), sur les 3 tours du témoin :
+
+| Tour | Mode | `garantie_adosses` | Non adossé servi | `chiffres_verifies` | Badge |
+|---|---|---|---|---|---|
+| V-INF-16 | actif | vrai | aucun | 22 | Vérifié sur 10 fiches |
+| V-INF-16 | observation | **faux** | **2 781 €** | 21 | **Vérifié sur 10 fiches** |
+| V-INF-09 | actif | vrai | aucun | 2 | Vérifié sur 1 fiche |
+| V-INF-09 | observation | vrai | aucun | 4 | Vérifié sur 1 fiche |
+| V-INF-15 | actif | vrai | aucun | 23 | Vérifié sur 5 fiches |
+| V-INF-15 | observation | vrai | aucun | 13 | Vérifié sur 5 fiches |
+
+Lecture :
+- « 21 chiffres retrouvés » reste exact : le compte ne porte que sur les chiffres adossés. Le 22e n'est simplement pas dit.
+  C'est le badge qui promet plus que le compte.
+- Le 2 781 € de V-INF-16 est **juste** : la fiche le publie, dans une phrase de la source (`de 1486 à 2781 euros par an`,
+  sortie de `lire_fiche` de la recette). C'est une fausse alerte, que le mode actif faisait réécrire. Ce rejeu ne montre
+  donc pas un chiffre FAUX sous le badge. Qu'un chiffre faux y serait aussi est établi par le code, pas par ce rejeu.
+- Ordre de grandeur : 19 des 111 premiers brouillons contrôlés de la recette v2t (17 %) portaient au moins un chiffre non
+  adossé, donc seraient servis sous ce badge. La plupart sont de fausses alertes (étude, section 6 : sur 131 chiffres
+  signalés, 9 faux, et sur v2s, v2t, v2u, 4 tours sur 382 avec un vrai défaut).
+- `verification.ouvrir` (`vf.absences` sur le texte servi) ouvre le panneau au départ quand une absence est affirmée :
+  même code, sur le premier brouillon. V-INF-09 l'a dans les deux modes.
+
+**Ce qui lit `garantie_adosses`, `garantie_citations`, `garanties` ou `verification_finale`** (`grep` sur `src`, `scripts`,
+`.github`, et sur `src` du site, 02/11) :
+
+| Lecteur | Ce qu'il en fait | En observation |
+|---|---|---|
+| Site, `src/` entier | aucune lecture de `garanties` ni de `garantie_*` | aucun effet visible |
+| `done.garanties` (`src/api/v2.py`) | envoyé seulement avec l'en-tête de mesure `x-orientia-mesure-cout: 1`, jamais à un élève | gagne `verificateur` à côté, pour dire comment les lire |
+| `forme.verification`, `clairiere.fiches_lues` | comptent les `adosses`, n'agissent pas | inchangé |
+| Journal du tour | écrit les garanties | plus souvent fausses : c'est la mesure |
+| Canary (`scripts/prod/canary_health.py`) | ne lit que `/health` | aucun effet |
+| `scripts/prod/fumee_v2.py`, `verdict_tour` | **rougissait sur une garantie fausse** | **corrigé** : en observation, ce n'est plus un écart ; test `test_fumee_lit_les_garanties_selon_le_mode` |
+| Témoins de prod, `verdict` du lanceur du 20/10 | **rougissait de même** | **corrigé dans le lanceur de la v2v** (`sans_garanties_en_observation`), les garanties restent écrites dans `tours.json` |
+| `arret` des bancs | `V2.arret` s'arrête sur une garantie rouge, mais `V2I.arret`, hérité jusqu'à la v2v, ne le fait pas (`versions/v2i.py:51`) | aucun effet sur un banc v2v ; lu, non joué |
+| `gate_g5.formations_chiffrees`, `export`, `artefacts` | lisent ou exigent la présence du champ | inchangé |
+
+**Pas de changement du site dans cette PR** : la question du libellé est posée à Matteo par Jarvis.
+
 ## 6. Empreintes, version et recette
 
 **Version v2v.** Le pipeline change, donc `src_v2_sha` change. Étiquette neuve plutôt que v2t (Jarvis, point d'étape du
