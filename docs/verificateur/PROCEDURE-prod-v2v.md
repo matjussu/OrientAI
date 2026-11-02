@@ -1,4 +1,4 @@
-# Mise en prod de la v2v (vérificateur en observation, tour de 210 s) : procédure (écrite le 02/11/2026, NON exécutée)
+# Mise en prod de la v2v (vérificateur en observation, tour de 210 s) : procédure (écrite le 02/11/2026, EXÉCUTÉE le 02/11 à 19h39 Paris)
 
 Ordres 2026-11-02-1515 et 2026-11-02-1710 (Jarvis), décisions de Matteo 14020, 14022 (observation), 14054, 14056 (210 s) et 14059
 (badge). Conception, inventaire et mesures : `CONCEPTION-observation.md` et `CONCEPTION-limite-tour.md` (même dossier). Écrite par Claudette 1, déclinée de `docs/prod/PROCEDURE-prod-v2t.md`
@@ -17,6 +17,10 @@ geste de prod a déjà eu lieu). **STOP avant la section 4.**
 > le mode (décision 14059).
 
 `P = -p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api`
+
+> **Exécutée** : site `dafafff6`, moteur `26e15aad`, Railway `8a7a980f`. Écarts : témoin 4.0 joué avec un flux doublé, la réponse réelle
+> vient du témoin Chrome ; 2 des 3 questions de 5.3 non jouées (garde de budget, décision de Jarvis). Détail :
+> `results/demo/2026-11-02-v2v-prod-temoins/RAPPORT.md`.
 
 ## 0. Ce que la PR embarque
 

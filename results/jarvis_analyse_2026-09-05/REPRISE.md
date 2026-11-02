@@ -16,6 +16,21 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 02/11/2026, 19h50 Paris : v2v en prod, en observation et à 210 s (Claudette 1)
+
+**Reprendre par `/health` (v2v, e9f4e54923d4, observation, 210 s) et `git fetch`. Rien en cours de mon côté.**
+
+- Moteur : #307 `26e15aad`, Railway `8a7a980f`, variables `ORIENTIA_VERIFICATEUR=observation` et `ORIENTIA_ECHEANCE_S=210`. Site : #121
+  `dafafff6`, dont B364 (phrases d'attente) et B365 (renvoi après arrêt). Rapport :
+  `results/demo/2026-11-02-v2v-prod-temoins/RAPPORT.md`. Dépense : 0,399955 USD.
+- **Non joués** : places en M1 MIAGE et campus de Londres. Le lanceur s'est arrêté sur sa garde de budget, 0,2254 dépensés + 0,30 de
+  réserve au-dessus de 0,50 ; aucun défaut mesuré, pas de retour arrière, pas de rejeu (décision de Jarvis).
+- **Non établi** : la chaîne entière sur un flux long (43 s au plus sur un vrai tour par le navigateur) ; la seconde phrase d'attente sur un
+  vrai tour ; arrêter puis renvoyer sur un vrai tour (pipeline doublé) ; l'effet du tour abandonné sur le suivant (B367).
+- Le classifieur a refusé la fusion du site malgré le merge-approval de Jarvis ; Matteo a autorisé directement les gestes de cette mise en
+  prod. Une autorisation nommée, geste par geste, est passée sans refus.
+- Ouverts : B361 (juger l'observation sur la prod, après quelques jours), B366, B367, B368, B369, B370, B371, B372.
+
 ## 31/10/2026, 12h45 Paris : POINT DE REPRISE POUR LUNDI (Claudette 1), v2t en prod et stable, aucun ordre en cours
 
 **Lundi : rien en cours, attendre l'ordre de Jarvis. Candidats, au choix de Jarvis : B336 (P1, back : ramener `[id]` connu à
