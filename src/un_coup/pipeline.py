@@ -90,18 +90,24 @@ def sabotage() -> str | None:
 
 
 class PipelineUnCoup(Pipeline):
-    def __init__(self, *args, effort_plan: str | None = None, effort_redaction: str | None = None, **kwargs):
+    def __init__(self, *args, effort_plan: str | None = None, effort_redaction: str | None = None,
+                 modele_plan: str | None = None, modele_redaction: str | None = None, **kwargs):
         super().__init__(*args, **kwargs)
         self.effort_plan, self.effort_redaction = effort_plan, effort_redaction
+        self.modele_plan, self.modele_redaction = modele_plan or self.modele, modele_redaction or self.modele
 
     @classmethod
-    def depuis(cls, base: Pipeline, effort_plan: str | None = None,
-               effort_redaction: str | None = None) -> "PipelineUnCoup":
+    def depuis(cls, base: Pipeline, effort_plan: str | None = None, effort_redaction: str | None = None,
+               modele_plan: str | None = None, modele_redaction: str | None = None, client=None) -> "PipelineUnCoup":
         """Le pipeline A construit sur la configuration exacte d'un pipeline de prod (`fabrique_mistral`) : mêmes
-        client, outils, filtre, prompt, date, échéance et drapeaux ; seule la conduite du cerveau change."""
+        client, outils, filtre, prompt, date, échéance et drapeaux ; seule la conduite du cerveau change. Sans
+        `modele_*`, le modèle de la prod ; `client` : celui qui sait servir ces modèles (ordre 2026-11-02-1825)."""
         p = cls.__new__(cls)
         p.__dict__.update(base.__dict__)
         p.effort_plan, p.effort_redaction = effort_plan, effort_redaction
+        p.modele_plan, p.modele_redaction = modele_plan or base.modele, modele_redaction or base.modele
+        if client is not None:
+            p.client = client
         return p
 
     def repondre(self, message: str, etat: EtatConversation, on_etape: Callable[[dict], None] | None = None) -> dict:
@@ -111,13 +117,15 @@ class PipelineUnCoup(Pipeline):
     # ── appels au cerveau ──
 
     def _appel_role(self, msgs: list[dict], outils: bool, trace: dict, role: str, effort: str | None):
-        """Un appel au cerveau avec son réglage de réflexion, inscrit dans la trace avec son rôle et son début."""
+        """Un appel au cerveau avec son modèle et son réglage de réflexion, inscrit dans la trace avec son rôle et son
+        début. Le plan a son modèle, tout le reste celui de la rédaction."""
         debut = round(time.time() - self._t0_tour, 2)
         ancien, self.reasoning_effort = self.reasoning_effort, effort
+        ancien_modele, self.modele = self.modele, self.modele_plan if role == "plan" else self.modele_redaction
         try:
             r = self._appel(msgs, outils, trace)
         finally:
-            self.reasoning_effort = ancien
+            self.reasoning_effort, self.modele = ancien, ancien_modele
         texte, pensee = texte_reponse(r.choices[0].message)
         trace["appels_modele"][-1].update({"role": role, "debut_s": debut, "effort": effort,
                                            "caracteres_texte": len(texte), "raisonnement": pensee})
@@ -142,7 +150,8 @@ class PipelineUnCoup(Pipeline):
             doux = (trace.get("filtre") or {}).get("encart") == "doux"
             msgs.insert(1, {"role": "system", "content": NOTE_MODELE["leger_doux" if doux else niveau]})
         compteur = {"outils": 0}
-        uc = trace["un_coup"] = {"effort_plan": self.effort_plan, "effort_redaction": self.effort_redaction,
+        uc = trace["un_coup"] = {"modele_plan": self.modele_plan, "modele_redaction": self.modele_redaction,
+                                 "effort_plan": self.effort_plan, "effort_redaction": self.effort_redaction,
                                  "plan": [], "relances": 0, "relance": [], "lectures_office": [],
                                  "plan_sans_recherche": False}
 

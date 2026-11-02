@@ -47,9 +47,9 @@ ENV = Path.home() / "projets/OrientIA/.env"
 CLES = ("MISTRAL_API_KEY", "SCALEWAY_API_KEY")
 
 
-def ordre(k: int) -> list[str]:
+def ordre(k: int, noms: tuple[str, ...] = BRAS) -> list[str]:
     """Bras de la k-ième question, tournés d'un cran à chaque question."""
-    return [BRAS[(k + i) % len(BRAS)] for i in range(len(BRAS))]
+    return [noms[(k + i) % len(noms)] for i in range(len(noms))]
 
 
 def questions() -> list[dict]:
@@ -140,8 +140,11 @@ def manques(t: dict) -> list[str]:
             out.append("trace.un_coup absente")
         if any(a.get("role") is None for a in t.get("appels") or []):
             out.append("appel sans rôle")
-        if t.get("premier_mot_s") is None and all(a.get("fournisseur") == "scaleway" for a in t.get("appels") or []):
-            out.append("premier mot non mesuré alors que tout est servi par Scaleway")
+        appels = t.get("appels") or []
+        # `premier_octet_s` : le dernier appel est passé par le transport en flux, qui mesure aussi le premier texte.
+        if t.get("premier_mot_s") is None and (all(a.get("fournisseur") == "scaleway" for a in appels)
+                                               or (appels and appels[-1].get("premier_octet_s") is not None)):
+            out.append("premier mot non mesuré alors que tout est servi en flux")
     return out
 
 
@@ -166,31 +169,35 @@ class Garde:
 
 
 def jouer(client, bras: dict, qs: list[dict], dossier: Path, plafond: float = PLAFOND_USD,
-          log: Callable[[str], None] = print, entete: dict | None = None) -> dict:
-    """Joue les tours en série ; reprend un journal existant (tours déjà joués sautés)."""
+          log: Callable[[str], None] = print, entete: dict | None = None, noms: tuple[str, ...] = BRAS,
+          cout_garde: Callable[[dict], float | None] | None = None,
+          arret_externe: Callable[[], str | None] | None = None) -> dict:
+    """Joue les tours en série ; reprend un journal existant (tours déjà joués sautés). `cout_garde` : le coût d'un tour
+    pour la garde (défaut : le coût facturé) ; `arret_externe` : relu après chaque tour, une raison arrête le banc."""
+    cout = cout_garde or (lambda t: t.get("cout_facture_usd"))
     dossier.mkdir(parents=True, exist_ok=True)
     chemin = dossier / "tours.jsonl"
     faits = {(t["id"], t["bras"]) for t in map(json.loads, chemin.read_text().splitlines())} if chemin.exists() else set()
     garde = Garde(plafond)
     if chemin.exists():
         for t in map(json.loads, chemin.read_text().splitlines()):
-            garde.ajouter(t.get("cout_facture_usd"))
+            garde.ajouter(cout(t))
     depense_avant = round(garde.depense, 6)
-    controles = {b for b in BRAS if any(k[1] == b for k in faits)}
+    controles = {b for b in noms if any(k[1] == b for k in faits)}
     arret, pannes, joues = None, 0, 0
     with open(chemin, "a") as fh:
         for k, q in enumerate(qs):
-            for b in ordre(k):
+            for b in ordre(k, noms):
                 if (q["id"], b) in faits:
                     continue
                 arret = garde.raison()
                 if arret:
                     break
-                t = jouer_tour(client, bras[b], b, q, rang=k * len(BRAS) + ordre(k).index(b))
+                t = jouer_tour(client, bras[b], b, q, rang=k * len(noms) + ordre(k, noms).index(b))
                 fh.write(json.dumps(t, ensure_ascii=False, default=str) + "\n")
                 fh.flush()
                 joues += 1
-                garde.ajouter(t["cout_facture_usd"])
+                garde.ajouter(cout(t))
                 pannes += bool(t["erreur"])
                 log(f"  {'ERR' if t['erreur'] else 'ok '} {q['id']} {b:4} {t['latence_s']:6.1f} s, premier mot "
                     f"{t['premier_mot_s']} s, {t['cout_facture_usd']} USD, cumul {garde.depense:.4f}")
@@ -201,6 +208,9 @@ def jouer(client, bras: dict, qs: list[dict], dossier: Path, plafond: float = PL
                     if m:
                         arret = f"artefacts du 1er tour de {b} : {m}"
                         break
+                arret = arret_externe() if arret_externe else None
+                if arret:
+                    break
                 if pannes >= PANNES_MAX:
                     arret = f"{pannes} tours en panne"
                     break

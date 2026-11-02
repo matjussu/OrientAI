@@ -1,0 +1,290 @@
+{
+ "debut": "2026-11-02T18:26:34+0100",
+ "serveur": "https://api.eu.mistral.ai/v1/chat/completions",
+ "appels": [
+  {
+   "nom": "redaction_finale_sans_outils",
+   "modele": "mistral-large-4",
+   "effort": "high",
+   "max_tokens": 4000,
+   "statut": 200,
+   "secondes": 40.59,
+   "premier_octet_s": 1.884,
+   "premier_reflexion_s": 2.028,
+   "premier_texte_s": 38.687,
+   "silence_max_s": 4.94,
+   "modele_rendu": "mistral-large-4",
+   "fin": "stop",
+   "usage": {
+    "prompt_tokens": 7219,
+    "total_tokens": 10201,
+    "completion_tokens": 2982,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 2420
+    },
+    "service_tier": "standard"
+   },
+   "caracteres_reflexion": 37408,
+   "caracteres_texte": 2130,
+   "texte": "Le BUT informatique d'Aubière est le plus sélectif des trois : 1 candidat sur 3 y a reçu une proposition en 2025, contre 3 sur 5 pour la double licence maths-info et presque tous pour la licence portail. Pour le master, les deux voies te mettent en position de candidater après le bac+3, la licence maths-info étant la plus directe.\n\n**Le plus dur à avoir — taux d'accès, part des candidats ayant reçu une proposition (session 2025)**\n- BUT Informatique, IUT Clermont Auvergne, site d'Aubière : 34 %, avec 976 candidats pour 96 places, et 83 % des admis en bac général [[psup:7596]]\n- Double licence Mathématiques / Informatique, UCA : 60 %, avec 438 candidats pour 30 places, 100 % d'admis en bac général [[psup:47147]]\n- Licence portail Mathématiques, parcours Informatique-Mathématiques, UCA : 96 %, avec 853 candidats pour 200 places [[psup:47455]] — formation non sélective, mais si les candidatures dépassent les places, l'université inscrit dans la limite des places au regard de la cohérence du dossier\n\nRappel : le taux d'accès n'est pas ta chance personnelle d'être admis.\n\n**Après le bac+3 : la poursuite en master**\n- BUT (3 ans, en IUT) et licence (3 ans, à l'université) sont tous deux des bac+3 : à la sortie, tu candidates en master (2 ans) comme tout titulaire de bac+3.\n- BUT informatique de l'UCA (promotion 2024, InserSup) : 54 diplômés ont poursuivi leurs études, 34 sont sortis des études ; parmi les sortis, 7 sur 10 ont un emploi salarié en France 12 mois après le diplôme (70,59 %) [[psup:7596]]\n- Licence portail maths, chiffre national (promotion 2024) : 2 688 diplômés ont poursuivi leurs études, 193 sont sortis des études ; parmi les sortis, 4 sur 10 ont un emploi salarié en France à 12 mois (40,93 %) [[psup:47455]]\n- Double licence maths-info : aucun taux d'insertion publié, l'effectif est trop faible (9 sortants) [[psup:47147]]\n\nAvec 15 de moyenne et les spécialités maths et NSI, ton dossier est cohérent avec les trois formations — une moyenne situe, elle ne décide pas.\n\nTu veux que je compare le BUT avec la double licence maths-info, la voie sélective la plus proche d'un master de maths ?",
+   "outils": [],
+   "formes": [
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "role"
+     ]
+    },
+    {
+     "content": "str(0)",
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    }
+   ],
+   "depense_cumulee_usd": 0.10471
+  },
+  {
+   "nom": "redaction_avec_outils",
+   "modele": "mistral-large-4",
+   "effort": "high",
+   "max_tokens": 4000,
+   "statut": 200,
+   "secondes": 8.71,
+   "premier_octet_s": 1.514,
+   "premier_reflexion_s": 1.552,
+   "premier_texte_s": null,
+   "silence_max_s": 1.611,
+   "modele_rendu": "mistral-large-4",
+   "fin": "tool_calls",
+   "usage": {
+    "prompt_tokens": 12275,
+    "total_tokens": 12985,
+    "completion_tokens": 710,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 607
+    },
+    "service_tier": "standard"
+   },
+   "caracteres_reflexion": 10363,
+   "caracteres_texte": 0,
+   "texte": "",
+   "outils": [
+    {
+     "id": "kNVACRmgy",
+     "nom": "suites",
+     "arguments": "{\"mention\": \"Mathématiques\"}"
+    },
+    {
+     "id": "bIxMcsNDy",
+     "nom": "chercher_masters",
+     "arguments": "{\"domaines\": [\"info\", \"maths\"], \"pres_de\": {\"commune\": \"Clermont-Ferrand\", \"rayon_km\": 30}}"
+    },
+    {
+     "id": "ZJc7GLeum",
+     "nom": "chercher_connaissance",
+     "arguments": "{\"question\": \"après un BUT, poursuite d'études en master : quelles règles, accès de droit, places réservées pour les titulaires de BUT en master universitaire\", \"theme\": \"T5\"}"
+    }
+   ],
+   "formes": [
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "role"
+     ]
+    },
+    {
+     "content": "str(0)",
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    }
+   ],
+   "depense_cumulee_usd": 0.12437
+  }
+ ],
+ "depense_avant": 0.08243,
+ "depense_usd_tarif_haut": 0.12437
+}
