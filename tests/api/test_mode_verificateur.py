@@ -43,7 +43,7 @@ def _service(choix):
 
 def test_sante_dit_le_mode_en_dernier():
     s = _service(mv.choix() | {"mode": "observation", "demande": "observation"}).sante()
-    assert list(s)[0] == "ok" and list(s)[-1] == "verificateur"
+    assert list(s)[0] == "ok" and list(s)[-2] == "verificateur"
     assert s["verificateur"] == {"mode": "observation", "demande": "observation", "anomalie": None}
 
 
@@ -63,7 +63,8 @@ def _sain(mode="actif"):
     from src.api import cerveau
     return {"ok": True, "signalements_ecriture": {"ok": True},
             "v2": {**ATT["v2"], "cerveau": cerveau.sante({"demande": "mistral", "actif": "mistral", "anomalie": None}),
-                   "verificateur": mv.sante({"demande": mode, "mode": mode, "anomalie": None})}}
+                   "verificateur": mv.sante({"demande": mode, "mode": mode, "anomalie": None}),
+                   "limite_tour": {"echeance_s": 120.0, "route_s": 150.0, "demande": None, "anomalie": None}}}
 
 
 def test_canary_accepte_les_deux_modes():

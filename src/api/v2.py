@@ -236,7 +236,7 @@ ATTENDU_V2T = {**ATTENDU_V2S, "src_v2_sha": "f9853139b994", "prompt_fichier_sha"
                "base_sha256": "2e86c1b311619db8da68b20e069a27663c4d3cdadb12bcc4e93e0bd3976300b8"}
 # Empreintes de la v2v : celles de la v2t, sauf `src_v2_sha` (pipeline : mode du vérificateur), relevé sur `git archive`
 # du commit de la PR (docs/verificateur/CONCEPTION-observation.md, section 5).
-ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "49e22578efd0"}
+ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "afe038cfa5f7"}
 ATTENDU = ATTENDU_V2V   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
@@ -304,7 +304,6 @@ def attendu() -> dict:
 
 ID_CONVERSATION = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
 HEARTBEAT_S = 15.0
-BUDGET_S_DEFAUT = 150.0     # échéance du v2 (120 s) + filtre + marge (CONTRAT-interface-v2, section 4)
 SABOTAGES = ("garde_reponse_vide", "verrou_absent", "empreinte_ignoree", "formations_apres_token",
              "coupure_sans_releve", "fin_apres_flux_non_journalisee")
 
@@ -312,11 +311,6 @@ SABOTAGES = ("garde_reponse_vide", "verrou_absent", "empreinte_ignoree", "format
 def _sabotage() -> str | None:
     s = os.environ.get("ORIENTIA_SABOTAGE_PROD") or None
     return s if s in SABOTAGES else None
-
-
-def budget_s() -> float:
-    brut = os.environ.get("ORIENTIA_V2_STREAM_TIMEOUT_S")
-    return float(brut) if brut else BUDGET_S_DEFAUT
 
 
 def chemin_base() -> Path:
@@ -379,14 +373,15 @@ def verifier_empreintes(base: Path) -> dict:
     return mesure
 
 
-def fabrique_mistral(outils, choix_cerveau: dict | None = None,
-                     mode_verificateur: str = "actif") -> Callable[[], tuple[Any, Any]]:
+def fabrique_mistral(outils, choix_cerveau: dict | None = None, mode_verificateur: str = "actif",
+                     echeance_s: float | None = None) -> Callable[[], tuple[Any, Any]]:
     """Un client compté et un pipeline par fil : `ClientCompte` n'a qu'un relevé et `Pipeline` garde l'échéance du tour
     en cours dans un attribut, donc ni l'un ni l'autre ne se partage entre deux tours simultanés.
 
     Cerveau chez Scaleway (`src/api/cerveau.py`, ordre 2026-10-20-1015) : `ClientCerveau` et le nom de modèle de
     Scaleway, passé au paramètre `modele` du pipeline ; `src/v2` ne change pas. Chez Mistral : le client d'avant.
-    Mode du vérificateur (`src/api/mode_verificateur.py`) : passé tel quel au pipeline, lu au démarrage par `demarrer`."""
+    Mode du vérificateur (`src/api/mode_verificateur.py`) et échéance du tour (`src/api/limite_tour.py`) : passés tels
+    quels au pipeline, lus au démarrage par `demarrer`."""
     from mistralai.client import Mistral
 
     import httpx
@@ -413,7 +408,8 @@ def fabrique_mistral(outils, choix_cerveau: dict | None = None,
                                            flux=flux)
         else:
             client = ClientCompte(sdk)
-        return client, Pipeline(client, outils=outils, prompt=prompt_version(), echeance_s=ECHEANCE_S, connaissance=True,
+        return client, Pipeline(client, outils=outils, prompt=prompt_version(),
+                                echeance_s=ECHEANCE_S if echeance_s is None else echeance_s, connaissance=True,
                                 conversation=True, fil=avec_fil(), metiers=avec_metiers(),
                                 sources_par_lien=avec_sources_par_lien(), routeur_v2j=avec_lot_v2(),
                                 lecture_office=avec_lot_v2(), date_du_jour=horloge_date(),
@@ -444,6 +440,8 @@ class ServiceV2:
     cerveau: dict = field(default_factory=lambda: {"demande": "mistral", "actif": "mistral", "anomalie": None})
     # Mode du vérificateur (`src/api/mode_verificateur.py`, `choix()`), lu au démarrage ; actif par défaut.
     verificateur: dict = field(default_factory=lambda: {"demande": "actif", "mode": "actif", "anomalie": None})
+    # Limite du tour (`src/api/limite_tour.py`, `choix()`), lue au démarrage ; 120 s et 150 s par défaut.
+    limite: dict = field(default_factory=lambda: {"demande": None, "echeance_s": 120.0, "route_s": 150.0, "anomalie": None})
     _local: threading.local = field(default_factory=threading.local)
     _occupees: set = field(default_factory=set)
     _verrou: threading.Lock = field(default_factory=threading.Lock)
@@ -467,16 +465,17 @@ class ServiceV2:
     def sante(self) -> dict:
         """`modele` et `serveur` (dans l'empreinte) restent le cerveau mesuré et le serveur Mistral (filtre, embedding,
         secours) ; le fournisseur qui sert le cerveau est dans `cerveau`, puis le mode du vérificateur dans
-        `verificateur`, ajoutés en dernier (ordre des clés gardé)."""
-        from src.api import cerveau, mode_verificateur
+        `verificateur`, puis la limite du tour dans `limite_tour`, ajoutés en dernier (ordre des clés gardé)."""
+        from src.api import cerveau, limite_tour, mode_verificateur
         return {"ok": True, "version": VERSION, **self.empreinte, "memoire_ttl_s": self.memoire.ttl_s,
                 "conversations_actives": len(self.memoire), "instances_attendues": 1,
-                "cerveau": cerveau.sante(self.cerveau), "verificateur": mode_verificateur.sante(self.verificateur)}
+                "cerveau": cerveau.sante(self.cerveau), "verificateur": mode_verificateur.sante(self.verificateur),
+                "limite_tour": limite_tour.sante(self.limite)}
 
 
 def demarrer() -> ServiceV2:
     """Construit le service v2 de prod. Lève `V2Indisponible` si une empreinte ou un fichier manque."""
-    from src.api import cerveau, mode_verificateur
+    from src.api import cerveau, limite_tour, mode_verificateur
     from src.v2 import connaissance as kn
     from src.v2.conversations import Memoire
     from src.v2.outils import Outils
@@ -488,6 +487,9 @@ def demarrer() -> ServiceV2:
     choix_verificateur = mode_verificateur.choix()
     if choix_verificateur["anomalie"]:
         logger.warning("v2 : vérificateur en mode actif : %s", choix_verificateur["anomalie"])
+    choix_limite = limite_tour.choix()
+    if choix_limite["anomalie"]:
+        logger.warning("v2 : limite du tour : %s", choix_limite["anomalie"])
     base = chemin_base()
     mesure = verifier_empreintes(base)
     outils = Outils(chemin_base=base, conversation=True, fil=avec_fil(), l4=avec_l4())
@@ -505,8 +507,10 @@ def demarrer() -> ServiceV2:
     manifeste = base.with_name("base_etape_c.manifest.json")
     if manifeste.exists():
         empreinte["base_empreinte"] = json.loads(manifeste.read_text(encoding="utf-8"))["sortie"]["empreinte_canonique"][:12]
-    return ServiceV2(outils=outils, fabriquer=fabrique_mistral(outils, choix_cerveau, choix_verificateur["mode"]),
-                     memoire=Memoire(), empreinte=empreinte, cerveau=choix_cerveau, verificateur=choix_verificateur)
+    return ServiceV2(outils=outils, fabriquer=fabrique_mistral(outils, choix_cerveau, choix_verificateur["mode"],
+                                                               choix_limite["echeance_s"]),
+                     memoire=Memoire(), empreinte=empreinte, cerveau=choix_cerveau, verificateur=choix_verificateur,
+                     limite=choix_limite)
 
 
 # ───────────────────────────── Flux SSE ─────────────────────────────
@@ -601,12 +605,13 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
     """Trames du contrat : `etape*` puis `sources`, `token`, `done` ; ou `etape*` puis `error`."""
     loop = asyncio.get_running_loop()
     tache, file, t0 = tour.tache, tour.file, tour.t0
-    fin = loop.time() + budget_s()
+    budget = service.limite["route_s"]      # lu au démarrage (`src/api/limite_tour.py`), au-dessus de l'échéance
+    fin = loop.time() + budget
     try:
         while True:
             reste = fin - loop.time()
             if reste <= 0:
-                yield trame({"type": "error", "error": f"Stream exceeded {budget_s()}s total budget.",
+                yield trame({"type": "error", "error": f"Stream exceeded {budget}s total budget.",
                              "code": "ORIENTIA_TIMEOUT", "request_id": request_id})
                 if _sabotage() == "coupure_sans_releve":
                     _journal(request_id, cid, t0, erreur="ORIENTIA_TIMEOUT")
@@ -785,6 +790,8 @@ def _journal(request_id: str, cid: str, t0: float, r: dict | None = None, usage:
         # Ordre 2026-11-02-1515 : mode du vérificateur, et ce qu'il a fait (actif) ou aurait fait (observation) ; des noms
         # de contrôles et des comptes, jamais du texte (`src/v2/pipeline.py`, `resume_verificateur`).
         "verificateur": resume_verificateur(trace),
+        # Ordre 2026-11-02-1710 : l'échéance du tour (absente d'un tour en erreur avant le pipeline).
+        "echeance_s": trace.get("echeance_s"),
         # B174 : motif de la garde de rendu quand elle a remplacé le texte du modèle (None sinon).
         "garde_rendu": trace.get("garde_rendu"),
         # Noms des champs du profil remplis, jamais leurs valeurs : de quoi vérifier la continuité (R2) sans rien

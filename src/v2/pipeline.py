@@ -96,7 +96,9 @@ SABOTAGES = ("fin_non_annoncee", "secours_absent", "appel_coupe_non_trace", "eti
              # la coupure n'est vue qu'à la raison de fin « length » (pas à la sortie égale au plafond).
              "plafond_sans_repli", "coupure_fin_seule",
              # Ordre 2026-11-02-1515 : en mode observation, le vérificateur agit quand même (réécriture et retrait).
-             "observation_agit")
+             "observation_agit",
+             # Ordre 2026-11-02-1710 : un appel reste coupé à TIMEOUT_MS même si le tour a plus de temps.
+             "appel_plafonne")
 # Lot vitesse, L3 (ordre 2026-10-26-1425) : plafond de sortie par appel au cerveau, raisonnement compris, et un repli si
 # l'appel est coupé. Valeur lue sur les traces des bancs (docs/vitesse/lot1/mesures/plafond_sur_traces.txt) : 12 000
 # jetons coupent 5,5 % des rédactions du vertical v2l (6/109) et 6,9 % en v2n (7/102), 0 à 1,5 % des appels de recherche,
@@ -422,6 +424,9 @@ class Pipeline:
         self.reasoning_effort = reasoning_effort
         # None : comportement de l'étape 4 (timeout du client par appel, 3 essais y compris après un dépassement).
         self.echeance_s = echeance_s
+        # Ordre 2026-11-02-1710 : le tour peut durer plus que TIMEOUT_MS (échéance réglée par le service,
+        # `src/api/limite_tour.py`) ; un appel ne doit pas être coupé avant la fin du tour. À 120 s, rien ne change.
+        self.timeout_appel_ms = max(TIMEOUT_MS, int((echeance_s or 0) * 1000))
         self.horloge = horloge
         self._fin_tour: float | None = None
 
@@ -442,7 +447,8 @@ class Pipeline:
                 reste = self._fin_tour - self.horloge()
                 if reste <= 0:
                     raise Echeance("échéance atteinte avant l'appel")
-                kw["timeout_ms"] = int(min(reste * 1000, TIMEOUT_MS))
+                plafond_appel = TIMEOUT_MS if _sabotage() == "appel_plafonne" else self.timeout_appel_ms
+                kw["timeout_ms"] = int(min(reste * 1000, plafond_appel))
             try:
                 t0 = time.time()
                 r = self.client.chat.complete(model=self.modele, messages=messages, temperature=TEMPERATURE, **kw)

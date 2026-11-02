@@ -15,7 +15,9 @@ ATT = json.loads(ATTENDU.read_text(encoding="utf-8"))
 SAIN = {"ok": True, "version": "v2e5", "pipeline_loaded": False, "index_size": None, "provenance": None,
         "v2": {**ATT["v2"], "cerveau": cerveau.sante({"demande": "mistral", "actif": "mistral", "anomalie": None}),
                # Ordre 2026-11-02-1515 : le fichier porte `verificateurs_permis`, le bloc est exigé.
-               "verificateur": {"mode": "actif", "demande": "actif", "anomalie": None}},
+               "verificateur": {"mode": "actif", "demande": "actif", "anomalie": None},
+               # Ordre 2026-11-02-1710 : de même `echeances_permises`.
+               "limite_tour": {"echeance_s": 120.0, "route_s": 150.0, "demande": None, "anomalie": None}},
         "signalements_ecriture": {"ok": True, "mesure_le": "2026-10-16T13:30:56+00:00"}}
 
 

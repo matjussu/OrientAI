@@ -176,8 +176,8 @@ def test_v6_falsification_garde_reponse_vide(api, monkeypatch):
 
 
 def test_v7_budget_depasse_puis_conversation_liberee(api, monkeypatch):
-    monkeypatch.setenv("ORIENTIA_V2_STREAM_TIMEOUT_S", "0.3")
     c, s, _ = api({"etapes": ["je cherche"], "reponse": "tard", "dormir": 1.0})
+    s.limite = {**s.limite, "route_s": 0.3}       # ordre 2026-11-02-1710 : lu au démarrage (`src/api/limite_tour.py`)
     t = trames(poster(c).text)
     assert t[-1]["type"] == "error" and t[-1]["code"] == "ORIENTIA_TIMEOUT"
     time.sleep(1.2)                               # le tour abandonné finit dans son fil et rend la conversation
