@@ -34,6 +34,8 @@ sys.path.insert(0, str(RACINE / "results/demo/2026-10-20-eclaireur-scaleway"))
 PLAFOND_USD = 0.50      # proposé dans la procédure de la v2v (3 tours de la v2t : 0,360282 USD le 30/10)
 # Mode du vérificateur que la prod doit servir après la mise en prod (ORIENTIA_VERIFICATEUR, posée avant le merge).
 MODE_ATTENDU = "observation"
+# Limite du tour attendue après la mise en prod (ORIENTIA_ECHEANCE_S, ordre 2026-11-02-1710).
+ECHEANCE_ATTENDUE = 210.0
 # Le plus cher des premiers tours de la recette v2r (L3, 0,249466 USD), arrondi ; au rejeu court du 28/10 chez Scaleway
 # (results/demo/2026-10-28-v2r-rejeu-fusion/tours.json), M10 a coûté 0,195941 USD.
 MAJORANT_USD = 0.30
@@ -70,6 +72,13 @@ def ecarts_mode(bloc) -> list[str]:
     return []
 
 
+def ecarts_limite(bloc) -> list[str]:
+    """Bloc `v2.limite_tour` de `/health` : l'échéance attendue, sans anomalie."""
+    if not isinstance(bloc, dict) or bloc.get("echeance_s") != ECHEANCE_ATTENDUE or bloc.get("anomalie"):
+        return [f"v2.limite_tour = {bloc}, échéance attendue {ECHEANCE_ATTENDUE}"]
+    return []
+
+
 def sans_garanties_en_observation(ev: list[dict]) -> list[dict]:
     """`verdict` du lanceur du 20/10 rougit sur une garantie fausse. En observation, c'est une mesure : elle reste écrite
     dans `tours.json` (`garanties`), elle ne juge pas le tour. En actif, le verdict d'avant."""
@@ -95,7 +104,7 @@ def tours(sortie: Path) -> int:
     with httpx.Client() as client:
         for nom, question, attendu in TOURS:
             v2 = client.get(f"{URL}/health", timeout=30).json().get("v2")
-            ecarts = ecarts_sante(v2, "scaleway") + ecarts_mode((v2 or {}).get("verificateur"))
+            ecarts = ecarts_sante(v2, "scaleway") + ecarts_mode((v2 or {}).get("verificateur")) + ecarts_limite((v2 or {}).get("limite_tour"))
             if ecarts or total + MAJORANT_USD > PLAFOND_USD:
                 out["arret"] = f"arrêt avant « {nom} » : {ecarts}, total {total:.6f}"
                 print(out["arret"])
@@ -121,7 +130,8 @@ def tours(sortie: Path) -> int:
                                  "reponse": texte, "evenements": ev})
             print(f"{nom} : {res.get('statut')} {res.get('latence_s')} s {cout} USD {v} {motifs}")
         out["health_apres"] = client.get(f"{URL}/health", timeout=30).json().get("v2")
-    apres = ecarts_sante(out["health_apres"], "scaleway") + ecarts_mode((out["health_apres"] or {}).get("verificateur"))
+    h = out["health_apres"] or {}
+    apres = ecarts_sante(h, "scaleway") + ecarts_mode(h.get("verificateur")) + ecarts_limite(h.get("limite_tour"))
     out.update(total_usd=round(total, 6), verdict=pire, fin=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
     sortie.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"verdict {pire} ; total {total:.6f} USD ; health après : {apres or 'conforme'}")
@@ -162,6 +172,8 @@ def juger_ligne(x: dict, nb_appels: int | None) -> list[str]:
     v = x.get("verificateur")
     if not isinstance(v, dict) or v.get("mode") != MODE_ATTENDU:
         motifs.append(f"verificateur {v}, mode attendu {MODE_ATTENDU}")
+    if x.get("echeance_s") != ECHEANCE_ATTENDUE:
+        motifs.append(f"echeance_s {x.get('echeance_s')}, attendu {ECHEANCE_ATTENDUE}")
     e0 = appels[0].get("entree")
     if not isinstance(e0, int) or e0 > ENTREE_MAX:
         motifs.append(f"entrée du 1er appel {e0}, attendu au plus {ENTREE_MAX}")

@@ -1,7 +1,7 @@
-# Mise en prod de la v2v (vérificateur en observation) : procédure (écrite le 02/11/2026, NON exécutée)
+# Mise en prod de la v2v (vérificateur en observation, tour de 210 s) : procédure (écrite le 02/11/2026, NON exécutée)
 
-Ordre 2026-11-02-1515 (Jarvis), décision de Matteo 14020 et 14022 (option A). Conception, inventaire et mesures :
-`CONCEPTION-observation.md` (même dossier). Écrite par Claudette 1, déclinée de `docs/prod/PROCEDURE-prod-v2t.md`
+Ordres 2026-11-02-1515 et 2026-11-02-1710 (Jarvis), décisions de Matteo 14020, 14022 (observation), 14054, 14056 (210 s) et 14059
+(badge). Conception, inventaire et mesures : `CONCEPTION-observation.md` et `CONCEPTION-limite-tour.md` (même dossier). Écrite par Claudette 1, déclinée de `docs/prod/PROCEDURE-prod-v2t.md`
 (exécutée le 30/10). **Aucun geste Railway ni sur `main` avant le go de Matteo relayé par Jarvis, avec le
 merge-approval.** Chaque étape porte son témoin ; une étape dont le témoin rougit arrête la procédure (section 6 si un
 geste de prod a déjà eu lieu). **STOP avant la section 4.**
@@ -11,6 +11,10 @@ geste de prod a déjà eu lieu). **STOP avant la section 4.**
 > poser avant la fusion ne change rien à la prod, même si le
 > conteneur redémarre entre les deux (pas de fenêtre dangereuse, contrairement à une variable de base). La fusion déploie
 > la v2v, qui lit la variable au démarrage et sert en observation.
+>
+> **Ordre : le SITE d'abord (PR OrientAI_Platform #121), le moteur ensuite.** Un client plus patient ne casse rien. L'inverse
+> ferait expirer le client à 180 s, avec une erreur, sur un tour de 210 s. Le badge change au déploiement du site, quel que soit
+> le mode (décision 14059).
 
 `P = -p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api`
 
@@ -27,10 +31,12 @@ déploie**.
   ni lecture d'office) ; le premier brouillon est servi ; ce qu'il aurait fait est noté dans la trace et dans le journal
   du tour (champ `verificateur`). `/health` gagne le bloc `v2.verificateur` ; le canary accepte les deux modes
   (`verificateurs_permis`). Sans la variable : mode actif, comportement de la v2t.
+- **Limite du tour** : avec `ORIENTIA_ECHEANCE_S=210`, moteur 210 s, route 240 s, un appel n'est plus coupé à 120 s. `/health` gagne
+  `v2.limite_tour`, le journal `echeance_s`, le canary `echeances_permises`. Sans la variable : 120 s et 150 s, comme avant. Le
+  secours ne change pas.
 - **Cerveau** : inchangé, Scaleway `glm-5.3`, secours Mistral.
-- **Front** : rien à déployer. Le badge « Vérifié sur N fiches » reste affiché, y compris sur une réponse avec un chiffre
-  non adossé (conception, section 5 bis) : question de libellé posée à Matteo par Jarvis. Pour un élève, la trame `done` ne
-  change pas ; `verificateur` n'y paraît qu'avec l'en-tête de mesure.
+- **Site, à déployer AVANT** : PR #121, client 270 s, relais 300 s, badge « D'après N fiches officielles » (décision 14059). Pour un
+  élève, la trame `done` ne change pas ; `verificateur` n'y paraît qu'avec l'en-tête de mesure.
 - **Mesuré hors ligne** (section 3) ; pas de recette payante (raisons et estimation : conception, section 6).
 
 ## 1. État à relever au moment du geste (lecture seule)
@@ -38,7 +44,7 @@ déploie**.
 | Fait | Attendu |
 |---|---|
 | Prod (`/health`) | v2t, f9853139b994, 8c50fd5d2442, 2e86c1b31161 / 47892be34907, feb4fb4806ed ; cerveau Scaleway, secours Mistral, `silence_s` 15.0 ; `mistral_cle` ok ; pas de bloc `verificateur` (la v2t ne l'a pas) |
-| Variables (noms seulement) | `ORIENTIA_BASE_C_PATH` = `data/embeddings/base_c_20261030_v2t/base_etape_c.sqlite` ; ni `ORIENTIA_VERIFICATEUR`, ni `ORIENTIA_V2_VERSION`, ni `ORIENTIA_DATE_FIGEE`, ni `ORIENTIA_SABOTAGE_*` |
+| Variables (noms seulement) | `ORIENTIA_BASE_C_PATH` = `data/embeddings/base_c_20261030_v2t/base_etape_c.sqlite` ; ni `ORIENTIA_VERIFICATEUR`, ni `ORIENTIA_ECHEANCE_S`, ni `ORIENTIA_V2_STREAM_TIMEOUT_S`, ni `ORIENTIA_V2_VERSION`, ni `ORIENTIA_DATE_FIGEE`, ni `ORIENTIA_SABOTAGE_*` |
 | `main` | ancêtre de la tête (`git merge-base --is-ancestor`) ; sinon fusion de `main` dans la branche, annoncée au peer, et section 3 rejouée |
 | Tête | sha COMPLET noté ; `src_v2_sha` de `git archive <tête>` = celui de `ATTENDU_V2V` et des empreintes attendues |
 | PR | MERGEABLE, CI « pytest deterministe (bloquant) » verte sur la tête ; dépôt PRIVATE (`gh repo view --json visibility`) |
@@ -74,12 +80,16 @@ déploie**.
 
 **STOP ICI** : rapport à Jarvis ; la section 4 attend le go de Matteo et le merge-approval.
 
-## 4. Variable puis fusion = mise en prod, en UN déploiement
+## 4. Le site, puis variables et fusion du moteur, en UN déploiement du moteur
 
 Hors des minutes :15 à :35. Relire juste avant les lignes « Tour en cours », « Tête » et « PR » du §1.
 
+0. **Le site d'abord.** PR OrientAI_Platform #121 prête, CI verte, `gh pr merge 121 --merge --match-head-commit <sha>` (merge-approval
+   relayé par Jarvis). Témoin : déploiement Vercel de prod READY sur le commit de fusion ; une réponse en prod porte « D'après N
+   fiches officielles » ; `/api/v1/sonde-duree` rend toujours 404 en prod. Le moteur reste v2t : rien d'autre ne change. Si ce
+   témoin rougit, on s'arrête là.
 1. ```
-   railway variables -p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api --set ORIENTIA_VERIFICATEUR=observation --skip-deploys
+   railway variables -p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api --set ORIENTIA_VERIFICATEUR=observation --set ORIENTIA_ECHEANCE_S=210 --skip-deploys
    ```
    Témoin : variable relue (ce nom seulement) ; aucun déploiement nouveau (`railway deployment list $P --json`) ;
    `/health` toujours v2t.
@@ -93,7 +103,8 @@ Hors des minutes :15 à :35. Relire juste avant les lignes « Tour en cours », 
 
 1. `/health` : bloc `v2` égal à `docs/prod/empreintes_attendues.json` de `main` (v2v, `src_v2_sha` de la PR, prompt,
    base et corpus de la v2t), `ok` true ; cerveau Scaleway, secours Mistral, `anomalie` et `sabotage` null ;
-   **`v2.verificateur` = `{"mode": "observation", "demande": "observation", "anomalie": null}`** ; `mistral_cle` actif.
+   **`v2.verificateur` = `{"mode": "observation", "demande": "observation", "anomalie": null}`** ; **`v2.limite_tour` :
+   `echeance_s` 210.0, `route_s` 240.0, `anomalie` null** ; `mistral_cle` actif.
 2. Canary : `gh workflow run canary-answer.yml`, run vert sur le sha de la fusion.
 3. Trois vraies questions (**payant : plafond 0,50 USD**, sur le go de la section 4 ; 0,36 USD pour les mêmes tours de la
    v2t le 30/10) :
@@ -103,9 +114,11 @@ Hors des minutes :15 à :35. Relire juste avant les lignes « Tour en cours », 
    Mêmes trois questions que la v2t (L1 MIDO, places en M1 MIAGE, campus de Londres), mêmes chaînes attendues ; vert
    si chaque tour aboutit, `done.version` v2v, aucun secours, chaque appel chez Scaleway.
 4. Lignes de journal (`railway logs $P --json -n 500 > .../logs.jsonl`), puis `temoins_prod.py lignes` : une ligne par
-   tour, v2v, champ `verificateur` en mode observation, appels tous Scaleway, 1er appel au plus 9 000 jetons. Puis
+   tour, v2v, champ `verificateur` en mode observation, `echeance_s` 210, appels tous Scaleway, 1er appel au plus 9 000 jetons. Puis
    `python docs/verificateur/releve_journaux.py .../logs.jsonl` pour le premier relevé (motifs, latence médiane).
 5. Réponses relues en entier ; `/health` après les tours : 0 écart.
+6. **Chaîne entière avec une vraie question, par Jarvis, dans Chrome, après la mise en prod** (décision de Jarvis du 02/11) : le seul
+   témoin navigateur, relais, moteur sur un vrai tour. La sonde par la prévisualisation ne mesure que la durée d'un flux.
 
 ## 6. Retour arrière
 
@@ -118,11 +131,17 @@ Vérifier d'abord que la tête de `main` est bien la v2v (sinon, c'est elle qui 
 SUCCESS ; `/health`, `v2.verificateur.mode` = `actif` ; canary vert ; les tours suivants portent `"mode": "actif"` dans
 leur ligne de journal.
 
+**À 120 s, sans code (UN déploiement)**, indépendant du mode :
+```
+railway variables -p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api --set ORIENTIA_ECHEANCE_S=120
+```
+Mêmes précautions et mêmes témoins (`v2.limite_tour.echeance_s` 120.0, `route_s` 150.0). Le site reste : plus patient, il ne gêne pas.
+
 **À la v2t (revert)** : si c'est la v2v elle-même qui est en cause. La variable ne suffit pas : la v2t exige son propre
 `src_v2_sha`.
 1. Branche de revert (`git revert -m 1 <sha de la fusion>`), PR vers `main`, CI verte, annoncée au peer avant.
 2. Fusion du revert (`--match-head-commit`). Témoins : déploiement SUCCESS ; `/health` = v2t, f9853139b994 ; canary vert.
-3. `ORIENTIA_VERIFICATEUR` peut rester posée : la v2t ne la lit pas. La retirer ensuite, sans déployer
+3. `ORIENTIA_VERIFICATEUR` et `ORIENTIA_ECHEANCE_S` peuvent rester posées : la v2t ne les lit pas. Les retirer ensuite, sans déployer
    (`railway variable edit --skip-deploys`, voir la mémoire Railway du 28/09 sur `variable delete`).
 
 ## 7. Ce qui n'est pas établi

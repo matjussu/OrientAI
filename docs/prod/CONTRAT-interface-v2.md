@@ -108,24 +108,27 @@ texte (`vf.rendre_citations`, étape 6). La route ne réécrit rien.
 
 | Situation | Ce que voit le front | Mesure ou raison |
 |---|---|---|
-| Le modèle dépasse l'échéance de 120 s | **pas une erreur** : la réponse de secours arrive en `token`, `done.secours` ≠ `aucun` | lot C : échéance puis secours écrit par le code (`pipeline.py:316-321`) ; maximum mesuré 121,01 s (B section 6) |
+| Le modèle dépasse l'échéance (120 s par défaut, `ORIENTIA_ECHEANCE_S`) | **pas une erreur** : la réponse de secours arrive en `token`, `done.secours` ≠ `aucun` | lot C : échéance puis secours écrit par le code (`pipeline.py:316-321`) ; maximum mesuré 121,01 s (B section 6) |
 | Question hors sujet ou urgence | réponse écrite d'avance en `token`, `done.court_circuit: true` | filtre du v1 inchangé (`pipeline.py:305-310`) |
 | Panne du modèle (`PanneModele`) | `error`, `code: "MODELE_EN_PANNE"` | l'état de la conversation n'a pas reçu ce tour dans son historique ; le message de l'élève, lui, est déjà compté (`pipeline.py:303`) : dit ici, non corrigé (le cerveau ne change pas) |
 | Réponse vide malgré tout | `error`, `code: "REPONSE_VIDE"`, jamais un `done` sans `token` | protège le défaut mesuré du front (F section 4) |
-| Budget total de la route dépassé | `error`, `code: "ORIENTIA_TIMEOUT"` | `ORIENTIA_V2_STREAM_TIMEOUT_S`, 150 s par défaut : échéance 120 s + filtre + marge |
+| Budget total de la route dépassé | `error`, `code: "ORIENTIA_TIMEOUT"` | échéance + 30 s (`src/api/limite_tour.py`), 150 s par défaut ; `ORIENTIA_V2_STREAM_TIMEOUT_S` respecté seulement au-dessus de l'échéance |
 | Exception imprévue | `error`, `code: "INTERNAL"`, message tronqué à 200 caractères, sans trace | comme `/answer/stream` |
 
-**Chaîne des délais**, chaque étage au-dessus du précédent :
+**Chaîne des délais**, chaque étage au-dessus du précédent (réglée le 02/11, décision de Matteo 14054 et 14056,
+`docs/verificateur/CONCEPTION-limite-tour.md`) :
 
 ```
-échéance v2 120 s  <  route 150 s  <  client front 180 s  <  fonction Vercel du relais >= 200 s
+échéance v2 210 s  <  route 240 s  <  client du site 270 s  <  fonction Vercel du relais 300 s
 ```
 
-- Côté front, le client v2 prend `timeoutMs: 180_000` et, à l'expiration, **affiche une erreur** au lieu de traiter
+- L'échéance se règle par `ORIENTIA_ECHEANCE_S`, lue au démarrage (`src/api/limite_tour.py`) : **120 s sans la variable**, route
+  150 s. La route suit l'échéance + 30 s. Avant le 02/11 : 120 < 150 < 180 < 200.
+- Côté site, le client prend `timeoutMs: 270_000` (`use-tour.ts`) et, à l'expiration, **affiche une erreur** au lieu de traiter
   l'arrêt comme un Stop (défaut mesuré, F section 3).
-- La durée maximale d'une fonction Vercel sur ce projet **n'est pas mesurée**. Elle se mesure au lot 2 sur une
-  prévisualisation, avant la bascule (CONTRAT-prod, section 5). Si elle est sous 200 s, la chaîne ne tient pas et la
-  bascule est bloquée : on revient vers Matteo.
+- La durée de la fonction Vercel est **mesurée le 02/11** sur une prévisualisation avec `maxDuration=300`, depuis un navigateur :
+  280 s tenues (`done` reçu), 320 s coupée sans `done`. La limite exacte, entre les deux, n'est pas fixée. Railway en direct : 280 s
+  tenues.
 - Un abandon côté navigateur **ne coupe pas** le tour côté serveur : le relais ne propage pas l'annulation (F
   section 2) et `repondre` est synchrone dans un fil. Le tour va au bout, son coût est payé, l'état est mis à jour. Le
   front, lui, n'enregistre pas la réponse abandonnée : au tour suivant, le serveur connaît un échange que l'élève n'a
