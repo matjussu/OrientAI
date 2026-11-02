@@ -37,7 +37,10 @@ déploie**.
 - **Cerveau** : inchangé, Scaleway `glm-5.3`, secours Mistral.
 - **Site, à déployer AVANT** : PR #121, client 270 s, relais 300 s, badge « D'après N fiches officielles » (décision 14059). Pour un
   élève, la trame `done` ne change pas ; `verificateur` n'y paraît qu'avec l'en-tête de mesure.
-- **Mesuré hors ligne** (section 3) ; pas de recette payante (raisons et estimation : conception, section 6).
+- **Sans aucune variable, un seul comportement change** : une réponse vide après relance sert le secours au lieu de l'erreur `REPONSE_VIDE`
+  (rejeu à 210 s, V-INF-04.1).
+- **Mesuré** : hors ligne (section 3) ; rejeu payant à 210 s sur les 15 tours passés à l'échéance, 3,0266 USD
+  (`results/demo/2026-11-02-v2v-rejeu-210/RAPPORT.md`, avec ses limites). Pas de recette (`CONCEPTION-observation.md`, section 6).
 
 ## 1. État à relever au moment du geste (lecture seule)
 

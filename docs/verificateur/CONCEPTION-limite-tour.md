@@ -37,7 +37,7 @@ s'appuie sur « `done` reçu », pas sur ces secondes.
 `ORIENTIA_ECHEANCE_S` est lue une fois au démarrage par `src/api/limite_tour.py` (`choix()`), seul endroit qui décide, comme
 `src/api/mode_verificateur.py` pour le vérificateur.
 
-- **Sans variable : 120 s.** La fusion seule ne change rien.
+- **Sans variable : 120 s.** La fusion seule ne change pas la limite.
 - **De 30 à 230 s** : la valeur. 230 s garde la route (260 s) sous le client du site (270 s).
 - **Valeur invalide** : 120 s servent, `anomalie` le dit, canary rouge.
 - **La route suit** : échéance + 30 s, soit 150 s à 120 s comme avant, et 240 s à 210 s. Une seule variable règle les deux
@@ -93,7 +93,12 @@ Le moteur écrit aussi « Je n'ai pas pu terminer ma réponse à temps » (secou
 
 ## 6. Le rejeu
 
-Règle écrite avant tout appel : `results/demo/2026-11-02-v2v-rejeu-210/REGLE.md`. Résultat : section 9, une fois joué.
+Règle écrite avant tout appel, résultat, réponses côte à côte : `results/demo/2026-11-02-v2v-rejeu-210/` (`REGLE.md`, `RAPPORT.md`,
+`COTE-A-COTE.md`). 3,0266 USD. 13 tours sur 15 finissent sans secours, mais **un seul au-dessus de 120 s** : ce rejeu ne montre pas que la
+limite haute est la cause du gain. Il a trouvé une panne que la limite créait : un appel qui s'emballe jusqu'à 16 384 jetons de réflexion
+sans texte, deux fois de suite, rendait une erreur à 173 s au lieu du secours. Corrigé : une réponse vide après relance sert le secours
+(`Pipeline._cerveau`, levier `vide_sans_secours`), **dans les deux modes et quelle que soit l'échéance** : c'est le seul changement
+de comportement de cette version sans variable posée.
 
 ## 7. Mise en prod et retour arrière
 
@@ -109,3 +114,6 @@ relais et client plus patients ne gênent pas un moteur à 120 s. Procédure : `
 - La limite Vercel exacte, et l'écart du chrono du navigateur (section 2).
 - Le temps d'attente réel que les élèves acceptent : aucune mesure. C'est la décision de Matteo.
 - L'effet sur le nombre de fils (section 5).
+- Que la limite haute apporte plus qu'à la marge : 1 tour sur 15 au rejeu (section 6).
+- L'emballement jusqu'au plafond de sortie : 2 tours sur 19 au rejeu, sur les pires ; sa fréquence en prod n'est pas connue. Il coûtera
+  plus de temps à 210 s qu'à 120 s, et le journal le montrera (`appels`, `fin`).
