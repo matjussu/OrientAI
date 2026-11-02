@@ -167,11 +167,10 @@ class PipelineLent:
 
 
 def _tour_coupe(caplog, monkeypatch) -> list[dict]:
-    monkeypatch.setenv("ORIENTIA_V2_STREAM_TIMEOUT_S", "0.2")
     scw = SdkFaux(reponse("glm-5.3", 12_000, 10_000, 900, 700), reponse("glm-5.3", 15_000, 12_000, 2_000, 1_600))
     c = client(scw, SdkFaux())
     service = sv2.ServiceV2(outils=object(), fabriquer=lambda: (c, PipelineLent(c, 0.6)), memoire=Memoire(),
-                            empreinte={})
+                            empreinte={}, limite={"demande": None, "echeance_s": 0.1, "route_s": 0.2, "anomalie": None})
 
     async def jouer():
         tour = sv2.lancer(service, "q", CID, None)

@@ -7,7 +7,11 @@ diffère du fichier ; le contrôle de la clé Mistral, actif, dit la clé refus�
 l'écriture impossible, ou manque alors que le fichier d'empreintes l'exige (`exige_signalements_ecriture`, à lever une
 fois le moteur qui le sert déployé : avant, la prod ne l'a pas) ; le fichier d'empreintes porte `cerveaux_permis` et le
 bloc `v2.cerveau` manque, sert un fournisseur hors de la liste, sert Scaleway sans secours, dit une anomalie (variable
-inconnue, clé Scaleway absente) ou un levier de sabotage posé (ordre 2026-10-20-1015).
+inconnue, clé Scaleway absente) ou un levier de sabotage posé (ordre 2026-10-20-1015) ; le fichier porte
+`verificateurs_permis` et le bloc `v2.verificateur` manque, sert un mode hors de la liste ou dit une anomalie (variable
+`ORIENTIA_VERIFICATEUR` inconnue, ordre 2026-11-02-1515) ; le fichier porte `echeances_permises` et le bloc `v2.limite_tour`
+manque, sert une échéance hors de la liste, une route qui n'est pas au-dessus de l'échéance, ou dit une anomalie
+(ordre 2026-11-02-1710).
 
 Usage : python scripts/prod/canary_health.py [--url URL] [--attendu FICHIER]
 """
@@ -48,6 +52,8 @@ def ecarts(sante: dict, attendu: dict) -> list[str]:
         if servi.get(k) != v:
             e.append(f"v2.{k} = {servi.get(k)} au lieu de {v}")
     e += ecarts_cerveau(servi.get("cerveau"), attendu.get("cerveaux_permis"))
+    e += ecarts_verificateur(servi.get("verificateur"), attendu.get("verificateurs_permis"))
+    e += ecarts_limite(servi.get("limite_tour"), attendu.get("echeances_permises"))
     return e
 
 
@@ -67,6 +73,38 @@ def ecarts_cerveau(cerveau, permis: list | None) -> list[str]:
         e.append(f"cerveau : {cerveau['anomalie']}")
     if cerveau.get("sabotage"):
         e.append(f"levier de test posé : ORIENTIA_SABOTAGE_CERVEAU={cerveau['sabotage']}")
+    return e
+
+
+def ecarts_verificateur(verificateur, permis: list | None) -> list[str]:
+    """Le mode du vérificateur change par une variable (`ORIENTIA_VERIFICATEUR`, `src/api/mode_verificateur.py`) : le
+    canary accepte chacun des modes permis, jamais une valeur inconnue (servie en actif, avec son anomalie)."""
+    if not permis:
+        return []
+    if not isinstance(verificateur, dict):
+        return ["bloc v2.verificateur attendu, absent de /health"]
+    e = []
+    if verificateur.get("mode") not in permis:
+        e.append(f"v2.verificateur.mode = {verificateur.get('mode')} hors de {permis}")
+    if verificateur.get("anomalie"):
+        e.append(f"vérificateur : {verificateur['anomalie']}")
+    return e
+
+
+def ecarts_limite(limite, permises: list | None) -> list[str]:
+    """L'échéance du tour change par une variable (`ORIENTIA_ECHEANCE_S`, `src/api/limite_tour.py`) : le canary accepte les
+    valeurs permises, jamais une anomalie ni une route qui couperait le tour avant son échéance."""
+    if not permises:
+        return []
+    if not isinstance(limite, dict):
+        return ["bloc v2.limite_tour attendu, absent de /health"]
+    e = []
+    if limite.get("echeance_s") not in permises:
+        e.append(f"v2.limite_tour.echeance_s = {limite.get('echeance_s')} hors de {permises}")
+    if not (limite.get("route_s") or 0) > (limite.get("echeance_s") or 0):
+        e.append(f"route {limite.get('route_s')} s pas au-dessus de l'échéance {limite.get('echeance_s')} s")
+    if limite.get("anomalie"):
+        e.append(f"limite du tour : {limite['anomalie']}")
     return e
 
 

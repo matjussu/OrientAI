@@ -1,0 +1,117 @@
+[
+  {
+    "id": "V-INF-16",
+    "question": "slt je suis en terminale a Rodez, je voudrais faire de l'info mais rester pas trop loin de chez moi (je peux pas payer un appart a Toulouse). vous me conseillez quoi ?",
+    "exigences": {
+      "actif : texte servi = celui de la recette": true,
+      "actif : demande de réécriture envoyée": true,
+      "observation : 2 appels au modèle, aucune demande de réécriture": true,
+      "observation : aucun outil lu par le code": true,
+      "observation : brouillon servi tel quel": true,
+      "observation : aucune phrase retirée": true,
+      "observation : relevés du brouillon = ceux de la recette": true,
+      "observation : relevés notés dans la trace": true
+    },
+    "verificateur": {
+      "mode": "observation",
+      "motifs": [
+        "chiffres_non_adosses"
+      ],
+      "reecriture": true,
+      "consigne": "Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : 2781 €. Retire-les, ou appelle l'outil qui les donne. Réécris ta réponse complète. L'élève ne voit pas cette consigne : ne la mentionne pas, donne directement ta réponse.",
+      "lecture_office": [],
+      "phrases_a_retirer": [
+        "Mais c'est un lycée privé payant : de 1 486 à 2 781 € par an selon le quotient familial (gratuit en apprentissage)."
+      ]
+    },
+    "journal": {
+      "mode": "observation",
+      "reecriture": true,
+      "motifs": [
+        "chiffres_non_adosses"
+      ],
+      "retraits": 1,
+      "lecture_office": 0,
+      "citation_invalide_servie": 0
+    },
+    "secondes_de_reecriture_evitees": 5.4,
+    "texte_servi_par_la_recette": "Le mieux pour toi, c'est le **BUT Informatique de l'IUT de Rodez** [[psup:2495]] : il est dans ta ville, public, et c'est la voie professionnelle de l'informatique en 3 ans. Et il n'est pas seul : j'ai trouvé 13 formations d'informatique à moins de 80 km de Rodez.\n\n**À Rodez même**\n- BUT Informatique, IUT de Rodez [[psup:2495]] : 52 places, 789 candidats ont postulé en 2025, et 1 candidat sur 2 a reçu une proposition (taux d'accès 49 %). Public : 178 € de droits + 105 € de CVEC par an (2026-2027). Pas de taux d'insertion propre à l'IUT (promotion trop petite) ; au niveau national, environ 6 diplômés sur 10 de cette mention, sortis des études, sont en emploi salarié en France 12 mois après le diplôme (promotion 2024) — la majorité des diplômés de BUT poursuivent en fait leurs études.\n- BTS CIEL option informatique et réseaux, lycée Charles Carnus [[psup:34323]] : 15 places, 4 candidats sur 5 ont reçu une proposition (81 %). Mais c'est un lycée privé payant : frais de scolarité de 2 972 à 5 562 € en 2025 selon le quotient familial, gratuit en apprentissage. Et en 2025, les admis étaient 2/3 de bacs techno et 1/3 de bacs pro — aucun bac général.\n\n**Si tu acceptes environ 1 h de route (Albi ou Aurillac)**\n- Licence portail informatique, INU Champollion à Albi (60 km) [[psup:10310]] : public, 57 places, 4 candidats sur 5 ont reçu une proposition (79 %). Formation non sélective : si les candidatures dépassent les places, l'établissement examine la cohérence de ton projet.\n- BTS CIEL, lycée Louis Rascol à Albi [[psup:10260]] : 30 places, taux d'accès 53 %.\n- À Aurillac (65 km) : BUT Science des données [[psup:24715]] (42 places, 73 %), BTS Services informatiques aux organisations [[psup:2951]] (24 places, 82 %), BTS CIEL [[psup:2949]] (15 places, 64 %).\n\nTu es en terminale générale ou technologique, et avec quelles spécialités ? Ça change pas mal le conseil, surtout pour le BUT de Rodez et le BTS Carnus.",
+    "texte_servi_en_observation": "Le mieux pour toi, c'est le **BUT Informatique de l'IUT de Rodez** [[psup:2495]] : il est dans ta ville, public, et c'est la voie professionnelle de l'informatique en 3 ans. Et il n'est pas seul : j'ai trouvé 13 formations d'informatique à moins de 80 km de Rodez.\n\n**À Rodez même**\n- BUT Informatique, IUT de Rodez [[psup:2495]] : 52 places, 789 candidats ont postulé en 2025, et 1 candidat sur 2 a reçu une proposition (taux d'accès 49 %). Public : 178 € de droits + 105 € de CVEC par an (2026-2027). Pas de taux d'insertion propre à l'IUT (promotion trop petite) ; au niveau national, environ 6 diplômés sur 10 de cette mention, sortis des études, sont en emploi salarié en France 12 mois après le diplôme (promotion 2024) — la majorité des diplômés de BUT poursuivent en fait leurs études.\n- BTS CIEL option informatique et réseaux, lycée Charles Carnus [[psup:34323]] : 15 places, 4 candidats sur 5 ont reçu une proposition (81 %). Mais c'est un lycée privé payant : de 1 486 à 2 781 € par an selon le quotient familial (gratuit en apprentissage). Et en 2025, les admis étaient 2/3 de bacs techno et 1/3 de bacs pro — aucun bac général.\n\n**Si tu acceptes environ 1 h de route (Albi ou Aurillac)**\n- Licence portail informatique, INU Champollion à Albi (60 km) [[psup:10310]] : public, 57 places, 4 candidats sur 5 ont reçu une proposition (79 %). Formation non sélective : si les candidatures dépassent les places, l'établissement examine la cohérence de ton projet.\n- BTS CIEL, lycée Louis Rascol à Albi [[psup:10260]] : 30 places, taux d'accès 53 %.\n- À Aurillac (65 km) : BUT Science des données [[psup:24715]] (42 places, 73 %), BTS Services informatiques aux organisations [[psup:2951]] (24 places, 82 %), BTS CIEL [[psup:2949]] (15 places, 64 %).\n\nTu es en terminale générale ou technologique, et avec quelles spécialités ? Ça change pas mal le conseil, surtout pour le BUT de Rodez et le BTS Carnus."
+  },
+  {
+    "id": "V-INF-09",
+    "question": "yo, terminale a Roubaix, je veux faire BUT info en alternance pour être payé. c'est possible a Lille ?",
+    "exigences": {
+      "actif : texte servi = celui de la recette": true,
+      "actif : demande de réécriture envoyée": true,
+      "observation : 2 appels au modèle, aucune demande de réécriture": true,
+      "observation : aucun outil lu par le code": true,
+      "observation : brouillon servi tel quel": true,
+      "observation : aucune phrase retirée": true,
+      "observation : relevés du brouillon = ceux de la recette": true,
+      "observation : relevés notés dans la trace": true
+    },
+    "verificateur": {
+      "mode": "observation",
+      "motifs": [
+        "absences"
+      ],
+      "reecriture": true,
+      "consigne": "Tu affirmes une absence alors que une recherche chercher_formations était vide (0 dans la base ne veut pas dire 0 en réalité). Dis exactement ce que tu as vérifié et ce que tu n'as pas vérifié, ou cherche le reste : Non : le BUT Informatique de Lille n'existe pas en alternance, et dans mes sources je ne trouve aucun BUT Informatique en apprentissage à moins de 100 km de Roubaix. | - BUT - Informatique, IUT de Lille - Université de Lille, à Villeneuve-d'Ascq (9 km) [[psup:6888]] : n'existe pas en alternance d'après sa fiche Parcoursup (session 2025). Réécris ta réponse complète. L'élève ne voit pas cette consigne : ne la mentionne pas, donne directement ta réponse.",
+      "lecture_office": [],
+      "phrases_a_retirer": []
+    },
+    "journal": {
+      "mode": "observation",
+      "reecriture": true,
+      "motifs": [
+        "absences"
+      ],
+      "retraits": 0,
+      "lecture_office": 0,
+      "citation_invalide_servie": 0
+    },
+    "secondes_de_reecriture_evitees": 8.9,
+    "texte_servi_par_la_recette": "Non : le BUT Informatique de l'IUT de Lille, le plus proche de toi, n'existe pas en alternance d'après sa fiche Parcoursup. Au-delà, je ne peux pas te garantir qu'il n'y en a pas ailleurs : mes sources ne couvrent l'apprentissage qu'en partie.\n\n**Ce que j'ai vérifié, et ce que je n'ai pas vérifié**\n- BUT - Informatique, IUT de Lille - Université de Lille, à Villeneuve-d'Ascq (9 km) [[psup:6888]] : sa fiche indique qu'il n'existe pas en version apprentissage (session 2025). 136 places, taux d'accès 18 % (part des candidats qui ont reçu une proposition, session 2025).\n- J'ai cherché les BUT Informatique en apprentissage jusqu'à 100 km autour de Roubaix : aucun dans mes sources. Comme elles ne couvrent l'apprentissage qu'en partie, ça ne prouve pas qu'il n'y en a pas : vérifie sur Parcoursup avec le filtre « par apprentissage ».\n- Je n'ai pas cherché dans toute la France.\n\n**L'alternance en BUT**\n- Elle peut porter sur tout ou une partie du cursus, et aucun texte national ne fixe l'année où elle commence : ça dépend de l'IUT et de la spécialité [[clairiere-reperes-02]].\n- Certains IUT font entrer en apprentissage en 2e ou 3e année seulement : pour l'IUT de Lille, regarde sa fiche Parcoursup ou le site de l'IUT [[clairiere-reperes-02]].\n\n**La paie**\n- Je n'ai pas les montants de la rémunération d'un apprenti dans mes sources : regarde la fiche « Contrat d'apprentissage » sur Service-public.fr.\n\nTu veux que je cherche les BUT Informatique en alternance dans toute la France ?",
+    "texte_servi_en_observation": "Non : le BUT Informatique de Lille n'existe pas en alternance, et dans mes sources je ne trouve aucun BUT Informatique en apprentissage à moins de 100 km de Roubaix. Mais l'alternance en BUT dépend de chaque IUT et mes sources ne la couvrent qu'en partie : vérifie sur Parcoursup avant de conclure.\n\n**Près de toi**\n- BUT - Informatique, IUT de Lille - Université de Lille, à Villeneuve-d'Ascq (9 km) [[psup:6888]] : n'existe pas en alternance d'après sa fiche Parcoursup (session 2025). 136 places, taux d'accès 18 % (part des candidats qui ont reçu une proposition, session 2025).\n- En formation initiale, elle coûte 178 € de droits annuels + 105 € de CVEC (2026-2027) : peu cher, mais pas rémunéré.\n\n**L'alternance en BUT**\n- Elle peut porter sur tout ou une partie du cursus, et aucun texte national ne fixe l'année où elle commence : ça dépend de l'IUT et de la spécialité [[clairiere-reperes-02]].\n- Certains IUT font entrer en apprentissage en 2e ou 3e année seulement : pour savoir si l'IUT de Lille le propose, regarde sa fiche Parcoursup ou le site de l'IUT [[clairiere-reperes-02]].\n\n**La paie**\n- Je n'ai pas les montants de la rémunération d'un apprenti dans mes sources : regarde la fiche « Contrat d'apprentissage » sur Service-public.fr.\n\nTu veux que je cherche les BUT Informatique en alternance dans toute la France ?"
+  },
+  {
+    "id": "V-INF-15",
+    "question": "Terminale a Montpellier, 16 de moyenne, maths expertes. Double licence maths-info, licence info classique ou BUT ? je veux garder la porte ouverte pour une école d'ingé",
+    "exigences": {
+      "actif : texte servi = celui de la recette": true,
+      "actif : demande de réécriture envoyée": true,
+      "observation : 2 appels au modèle, aucune demande de réécriture": true,
+      "observation : aucun outil lu par le code": true,
+      "observation : brouillon servi tel quel": true,
+      "observation : aucune phrase retirée": true,
+      "observation : relevés du brouillon = ceux de la recette": true,
+      "observation : relevés notés dans la trace": true
+    },
+    "verificateur": {
+      "mode": "observation",
+      "motifs": [
+        "lecture_office"
+      ],
+      "reecriture": true,
+      "consigne": "Réécris ta réponse complète. L'élève ne voit pas cette consigne : ne la mentionne pas, donne directement ta réponse.",
+      "lecture_office": [
+        "psup:39560"
+      ],
+      "phrases_a_retirer": []
+    },
+    "journal": {
+      "mode": "observation",
+      "reecriture": true,
+      "motifs": [
+        "lecture_office"
+      ],
+      "retraits": 0,
+      "lecture_office": 1,
+      "citation_invalide_servie": 0
+    },
+    "secondes_de_reecriture_evitees": 24.5,
+    "texte_servi_par_la_recette": "Pour garder la porte des écoles d'ingénieurs ouverte, la double licence maths-info est la meilleure des trois : la plus solide en maths, et celle qui te laisse le plus de suites. Et comme l'école d'ingé est ton but, regarde aussi la prépa : la MP2I du lycée Joffre est la voie directe, 2 ans puis les concours des écoles.\n\n**Les quatre formations à Montpellier (session 2025)**\nLe taux d'accès est la part des candidats qui ont reçu une proposition — pas ta chance d'être pris.\n- Double licence Maths / Info, Université de Montpellier [[psup:31726]] : sélective, 32 places pour 1281 candidats, taux d'accès 32 % (1 sur 3) ; 97 % des admis venaient de bac général.\n- Licence Informatique, Université de Montpellier [[psup:31257]] : 95 places pour 2002 candidats, taux d'accès 33 % ; formation non sélective, mais inscriptions prononcées dans la limite des places, au regard de ton projet et de tes acquis.\n- BUT Informatique, IUT de Montpellier-Sète [[psup:4524]] : sélectif, 120 places pour 2315 candidats, taux d'accès 28 % (près de 3 sur 10) ; 43 % des admis venaient de bac technologique, le BUT visant nationalement 50 % de bacheliers technologiques [[esr-lp-but-86602-04]].\n- CPGE MP2I, lycée Joffre [[psup:39560]] : sélective, 48 places pour 1820 candidats, taux d'accès 20 % (1 sur 5) ; 100 % des admis en bac général, 65 % de la même académie ; parmi les admis néo-bacheliers, 69 % avaient une mention très bien, 29 % une mention bien, aucun sans mention.\n\n**Ce que chaque voie ouvre vers l'ingé**\n- La prépa ne délivre pas de diplôme : sa suite, ce sont les concours des écoles d'ingénieurs. À Joffre, les 2e années présentes sont MP, MP*, MPI, MPI*, PSI et PSI* [[psup:39560]].\n- Licence et BUT confèrent le grade de licence, qui permet de candidater en master [[mm-info-qui-peut-candidater-01]] ; le diplôme d'ingénieur est de même niveau que le master [[sp-f199-01]]. L'entrée en 2e cycle se fait sur concours ou examen de dossier quand l'école fixe des capacités d'accueil [[legi-l612-6-01]].\n- La double licence garde le plus d'options : école d'ingé, master de maths ou d'info, recherche.\n- Le BUT ne ferme rien : sur les diplômés 2024 du BUT info de Montpellier suivis par InserSup, 59 ont poursuivi leurs études et 22 seulement sont sortis vers l'emploi [[psup:4524]]. Mais il est conçu pour l'insertion : compétences, projets, stages [[esr-lp-but-86602-04]].\n- Après la licence info, la poursuite domine aussi : au niveau national, 3855 diplômés 2024 ont poursuivi leurs études, contre 472 sortis [[psup:31257]].\n\n**Ton profil**\nAvec 16 de moyenne et maths expertes, tu es dans le profil que visent ces formations sélectives. Une moyenne situe un dossier, elle ne fait pas un verdict : le projet et les appréciations pèsent aussi.\n\nJe n'ai pas les modalités d'admission propres à chaque école d'ingénieurs (concours, dossier, année d'entrée) : regarde les pages « admissions parallèles » des écoles qui t'intéressent.\n\nTu veux que je t'aide à ordonner ces quatre vœux dans ta liste Parcoursup ?",
+    "texte_servi_en_observation": "Pour garder la porte des écoles d'ingénieurs ouverte, la double licence maths-info est la meilleure des trois : la plus académique, la plus solide en maths, et celle qui te laisse le plus d'options après (école d'ingé, master, recherche). Le BUT mène d'abord à l'emploi, la licence info classique est la voie intermédiaire si tu préfères l'informatique aux maths. Et si l'école d'ingé est vraiment ton objectif premier, regarde aussi la prépa : à Montpellier, le lycée Joffre propose la MP2I (maths, physique, ingénierie, informatique) [[psup:39560]] — 2 ans, puis les concours des écoles.\n\n**Les trois formations à Montpellier (session 2025)**\n- Double licence Maths / Info, Université de Montpellier [[psup:31726]] : sélective, 32 places pour 1281 candidats ; taux d'accès 32 %, soit 1 candidat sur 3 qui a reçu une proposition ; 97 % des admis venaient de bac général.\n- Licence Informatique, Université de Montpellier [[psup:31257]] : 95 places pour 2002 candidats ; 1 candidat sur 3 a reçu une proposition ; formation non sélective, mais les inscriptions se prononcent dans la limite des places, au regard du dossier.\n- BUT Informatique, IUT de Montpellier-Sète [[psup:4524]] : sélectif, 120 places pour 2315 candidats ; près de 3 candidats sur 10 ont reçu une proposition ; 43 % des admis venaient de bac technologique.\n\n**Ce que ça ouvre vers l'école d'ingénieurs**\n- Licence et BUT confèrent le grade de licence : les deux permettent de candidater en master [[mm-info-qui-peut-candidater-01]].\n- Le diplôme d'ingénieur est de même niveau que le master [[sp-f199-01]] ; les formations de deuxième cycle sont ouvertes aux titulaires d'un diplôme de premier cycle, avec admission sur concours ou examen de dossier quand l'établissement fixe des capacités d'accueil [[legi-l612-6-01]].\n- La double licence maintient le plus de choix : école d'ingé, master de maths ou d'info, recherche.\n- Le BUT ne ferme rien : sur les diplômés 2024 du BUT info de Montpellier suivis par InserSup, 59 ont poursuivi leurs études et 22 seulement sont sortis vers l'emploi. Mais il est conçu pour l'insertion : approche par compétences, mises en situation professionnelles, stages [[esr-lp-but-86602-04]].\n- Après une licence info aussi, la poursuite d'études domine : au niveau national, 3855 diplômés 2024 ont poursuivi leurs études, contre 472 sortis des études (InserSup).\n\n**Ton profil**\nAvec 16 de moyenne et maths expertes, tu es dans le profil que vise une formation sélective comme la double licence — une moyenne situe un dossier, elle ne le garantit pas : la cohérence de ton projet comptera aussi.\n\nJe n'ai pas pu vérifier les modalités d'admission parallèle propres à chaque école d'ingénieurs (concours, dossier, année d'entrée) : regarde les pages « admissions parallèles » des écoles qui t'intéressent.\n\nTu veux que je compare la double licence avec la prépa MP2I de Joffre ?"
+  }
+]
