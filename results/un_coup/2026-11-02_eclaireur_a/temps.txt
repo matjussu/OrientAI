@@ -1,0 +1,79 @@
+Heure reconstruite (fin de chaque passage, puis durées cumulées, tours en série) :
+  15:16:53 V-INF-01.0 prod   85.5 s,  175 jetons/s
+  15:18:18 V-INF-01.0 a1     69.1 s,  138 jetons/s
+  15:19:27 V-INF-01.0 a2     17.2 s,   92 jetons/s
+  15:19:44 V-SAN-03.0 a1    123.0 s,  130 jetons/s
+  15:21:47 V-SAN-03.0 a2     13.5 s,  154 jetons/s
+  15:22:01 V-SAN-03.0 prod   65.5 s,  119 jetons/s
+  15:23:06 V-INF-17.0 a2     34.5 s,  116 jetons/s
+  15:23:41 V-INF-17.0 prod   32.6 s,  192 jetons/s
+  15:24:13 V-INF-17.0 a1     20.4 s,  136 jetons/s
+  15:24:34 V-INF-08.0 prod   88.0 s,  149 jetons/s [fenêtre 15h25-15h40]
+  15:26:02 V-INF-08.0 a1     37.3 s,  189 jetons/s [fenêtre 15h25-15h40]
+  15:26:39 V-INF-08.0 a2     22.0 s,   93 jetons/s [fenêtre 15h25-15h40]
+  15:27:01 V-MAT-15.0 a1     75.1 s,  141 jetons/s [fenêtre 15h25-15h40]
+  15:28:16 V-MAT-15.0 a2     14.3 s,   93 jetons/s [fenêtre 15h25-15h40]
+  15:28:30 V-MAT-15.0 prod  124.4 s,  136 jetons/s [fenêtre 15h25-15h40]
+  15:30:35 V-SAN-07.0 a2     65.4 s,  113 jetons/s [fenêtre 15h25-15h40]
+  15:31:40 V-SAN-07.0 prod   34.7 s,  169 jetons/s [fenêtre 15h25-15h40]
+  15:32:15 V-SAN-07.0 a1    120.6 s,  127 jetons/s [fenêtre 15h25-15h40]
+  15:34:16 V-INF-20.0 prod   45.2 s,  124 jetons/s [fenêtre 15h25-15h40]
+  15:35:01 V-INF-20.0 a1    120.9 s,  117 jetons/s [fenêtre 15h25-15h40]
+  15:37:02 V-INF-20.0 a2     79.8 s,   54 jetons/s [fenêtre 15h25-15h40]
+  15:49:35 V-INF-06.0 a1    114.7 s,  131 jetons/s
+  15:51:30 V-INF-06.0 a2     16.9 s,  159 jetons/s
+  15:51:47 V-INF-06.0 prod  123.2 s,  137 jetons/s
+  15:53:50 V-SAN-20.0 a2     13.5 s,  157 jetons/s
+  15:54:03 V-SAN-20.0 prod   49.0 s,  149 jetons/s
+  15:54:52 V-SAN-20.0 a1     71.0 s,  103 jetons/s
+  15:56:03 V-MAT-14.0 prod   10.8 s,  206 jetons/s
+  15:56:14 V-MAT-14.0 a1     40.1 s,   79 jetons/s
+  15:56:54 V-MAT-14.0 a2     14.0 s,   77 jetons/s
+  15:57:08 V-INF-05.0 a1    115.7 s,  154 jetons/s
+  15:59:04 V-INF-05.0 a2     18.8 s,  100 jetons/s
+  15:59:23 V-INF-05.0 prod  120.6 s,  134 jetons/s
+  16:01:23 V-MAT-09.0 a2     24.0 s,   98 jetons/s
+  16:01:47 V-MAT-09.0 prod   56.1 s,  171 jetons/s
+  16:02:44 V-MAT-09.0 a1     21.0 s,  182 jetons/s
+
+12 tours dans la fenêtre.
+
+Tous les tours :
+  prod n=12 durée médiane 60.8, 1 sur 10 123.2 ; premier mot médian 60.8, 1 sur 10 123.2 ; coût moyen 0.13
+  a1   n=12 durée médiane 73.0, 1 sur 10 120.9 ; premier mot médian 54.2, 1 sur 10 110.4 ; coût moyen 0.1115
+  a2   n=12 durée médiane 18.0, 1 sur 10 65.4 ; premier mot médian 13.9, 1 sur 10 61.0 ; coût moyen 0.0597
+
+Sans V-INF-20.0 a2 (2 appels servis par Mistral) :
+  prod n=12 durée médiane 60.8, 1 sur 10 123.2 ; premier mot médian 60.8, 1 sur 10 123.2 ; coût moyen 0.13
+  a1   n=12 durée médiane 73.0, 1 sur 10 120.9 ; premier mot médian 54.2, 1 sur 10 110.4 ; coût moyen 0.1115
+  a2   n=11 durée médiane 17.2, 1 sur 10 34.5 ; premier mot médian 13.8, 1 sur 10 31.3 ; coût moyen 0.0603
+
+Sans les tours de la fenêtre 15h25-15h40 (V-INF-20.0 a2 compris) :
+  prod n= 8 durée médiane 60.8, 1 sur 10 123.2 ; premier mot médian 60.8, 1 sur 10 123.2 ; coût moyen 0.1332
+  a1   n= 8 durée médiane 70.0, 1 sur 10 123.0 ; premier mot médian 54.2, 1 sur 10 110.4 ; coût moyen 0.1084
+  a2   n= 8 durée médiane 17.1, 1 sur 10 34.5 ; premier mot médian 12.4, 1 sur 10 31.3 ; coût moyen 0.0582
+
+Seulement les tours de la fenêtre :
+  prod n= 4 durée médiane 66.6, 1 sur 10 124.4 ; premier mot médian 66.6, 1 sur 10 124.4 ; coût moyen 0.1238
+  a1   n= 4 durée médiane 97.9, 1 sur 10 120.9 ; premier mot médian 52.0, 1 sur 10 70.6 ; coût moyen 0.1176
+  a2   n= 4 durée médiane 43.7, 1 sur 10 79.8 ; premier mot médian 38.7, 1 sur 10 71.0 ; coût moyen 0.0626
+
+Ordre des bras dans une question (1er, 2e, 3e joué) : durée médiane
+  prod 1e : 65.4 (n=4) ; 2e : 41.8 (n=4) ; 3e : 121.9 (n=4)
+  a1   1e : 115.2 (n=4) ; 2e : 54.6 (n=4) ; 3e : 46.0 (n=4)
+  a2   1e : 29.3 (n=4) ; 2e : 15.6 (n=4) ; 3e : 19.6 (n=4)
+
+Durée d'une question (les 3 bras, du début du 1er à la fin du 3e) : médiane 186.9 s, max 255 s
+
+Débit par bras (jetons de sortie par seconde d'appel, appels servis par Scaleway) :
+  prod médiane par appel 154.5
+  a1   médiane par appel 145.5
+  a2   médiane par appel 117.6
+
+Temps par rôle (A, secondes par appel) :
+  a1 plan                     n=12 médiane 8.4, max 35.54 ; jetons de réflexion médiane 1293.5
+  a1 redaction                n=12 médiane 36.3, max 87.72 ; jetons de réflexion médiane 3096.5
+  a1 redaction_apres_relance  n= 6 médiane 28.0, max 69.33 ; jetons de réflexion médiane 3794.0
+  a2 plan                     n=12 médiane 9.8, max 56.26 ; jetons de réflexion médiane 1276.5
+  a2 redaction                n=12 médiane 4.7, max 21.17 ; jetons de réflexion médiane 0.0
+  a2 redaction_apres_relance  n= 2 médiane 8.0, max 8.09 ; jetons de réflexion médiane 0.0

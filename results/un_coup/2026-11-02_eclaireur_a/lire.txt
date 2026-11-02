@@ -1,0 +1,36 @@
+Éclaireur A, 36 tours (2026-11-02_eclaireur_a)
+
+| Mesure | prod v2t | A avec réflexion | A sans réflexion |
+|---|---|---|---|
+| tours (pannes) | 12 (0) | 12 (0) | 12 (0) |
+| durée médiane, 1 sur 10 (s) | 60.79 ; 123.25 | 73.04 ; 120.86 | 18.0 ; 65.39 |
+| premier mot médian, 1 sur 10 (s) | 60.79 ; 123.25 | 54.22 ; 110.44 (3 non mesurés) | 13.91 ; 60.96 |
+| coût facturé total ; moyen par tour (USD) | 1.5604 ; 0.13 | 1.3378 ; 0.1115 | 0.7159 ; 0.0597 |
+| appels au cerveau par tour | 3.33 | 2.5 | 2.17 |
+| jetons d'entrée ; de sortie ; dont réflexion | 460521 ; 101392 ; 91111 | 330086 ; 108028 ; 100003 | 275310 ; 30002 ; 21534 |
+| réécritures | 3 | 0 | 0 |
+| relances (A) | 0 | 9 | 2 |
+| fiches lues d'office (A) | 0 | 14 | 11 |
+| appels servis par Mistral (secours) | 0 | 0 | 2 |
+| échéances ; réponses de secours | 3 ; 3 | 3 ; 3 | 0 ; 0 |
+| recherches sautées | 0 | 0 | 0 |
+| chiffres non adossés (réponse finale) | 0 | 3 | 4 |
+| garantie des chiffres au rouge | 0 | 3 | 2 |
+| chiffres sans identifiant / relevés | 212 / 298 (71 %) | 184 / 269 (68 %) | 17 / 94 (18 %) |
+
+Par question :
+
+| Question | prod v2t : premier mot / durée (s) | A avec réflexion : premier mot / durée (s) | A sans réflexion : premier mot / durée (s) |
+|---|---|---|---|
+| V-INF-01.0 | 85.54 / 85.54 | 54.22 / 69.06 | 14.01 / 17.22 |
+| V-SAN-03.0 | 65.47 / 65.47 | None / 122.96 | 10.11 / 13.52 |
+| V-INF-17.0 | 32.57 / 32.57 | 17.78 / 20.45 | 31.31 / 34.5 |
+| V-INF-08.0 | 88.01 / 88.01 | 33.31 / 37.31 | 16.41 / 21.97 |
+| V-MAT-15.0 | 124.36 / 124.36 | 70.59 / 75.09 | 11.17 / 14.28 |
+| V-SAN-07.0 | 34.71 / 34.71 | None / 120.62 | 60.96 / 65.39 |
+| V-INF-20.0 | 45.21 / 45.21 | None / 120.86 | 71.01 / 79.76 |
+| V-INF-06.0 | 123.25 / 123.25 | 110.44 / 114.69 | 13.81 / 16.89 |
+| V-SAN-20.0 | 48.97 / 48.97 | 66.9 / 70.99 | 10.48 / 13.49 |
+| V-MAT-14.0 | 10.77 / 10.77 | 35.94 / 40.08 | 3.84 / 13.98 |
+| V-INF-05.0 | 120.59 / 120.59 | 108.28 / 115.74 | 10.92 / 18.78 |
+| V-MAT-09.0 | 56.11 / 56.11 | 15.85 / 21.0 | 19.52 / 24.01 |
