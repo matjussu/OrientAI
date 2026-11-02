@@ -2,7 +2,8 @@
 
     message -> 1. filtre (ScopeClassifier du v1, inchangé)
             -> 2. cerveau : GLM 5.3 + outils, au plus 6 appels d'outils par message
-            -> 3. vérificateur de chiffres (1 réécriture, puis phrase retirée et tracée)
+            -> 3. vérificateur de chiffres (1 réécriture, puis phrase retirée et tracée ; en mode `observation`, il
+                  note seulement ce qu'il aurait fait : voir `MODES_VERIFICATEUR`)
             -> 4. réponse, émise une fois vérifiée
 
 Lot C (docs/cerveau/lotC/CONTRAT-lotC.md) : une échéance de 120 s par message ; un dépassement de temps n'est pas
@@ -70,6 +71,17 @@ MESSAGE_FIN = ("Tu as utilisé tes 6 recherches pour ce message : tu ne peux plu
 # mesurée sur le lot 0, est d'au moins 95 %. Mesure du 26/09 : 3 vraies absences sur 4 déclenchements, 75 %
 # (docs/cerveau/etape4/mesures/etalonnage_absence.json) : elle est donc seulement tracée.
 RETIRER_ABSENCE = False
+# Mode du vérificateur (ordre 2026-11-02-1515, décision de Matteo 14020 et 14022, option A ; conception :
+# docs/verificateur/CONCEPTION-observation.md).
+# - `actif` : le comportement d'avant, inchangé (réécriture, retrait, lecture d'office).
+# - `observation` : les contrôles tournent sur le brouillon comme avant, mais n'agissent plus : ni réécriture, ni retrait
+#   de phrase, ni lecture d'office (elle n'agit qu'à travers une réécriture). Le brouillon est servi ; ce que le
+#   vérificateur aurait fait est noté dans `trace["verificateur"]` (`_observer`).
+# Pourquoi : recette v2t du 30/10, 23 réécritures pour rien sur 28 (360 s sur 460) ; bancs v2s, v2t et v2u, 72 sur 97
+# (1 212 s), pour 4 vrais défauts arrêtés en 382 tours (`_orientai-ref/seance-moteur-2026-11-02/etude-architecture/
+# sorties/bilan_v.json`, relu le 02/11). Le mode est choisi par le service (`src/api/mode_verificateur.py`, variable
+# ORIENTIA_VERIFICATEUR, lue au démarrage) ; le pipeline le reçoit en paramètre et ne lit aucune variable.
+MODES_VERIFICATEUR = ("actif", "observation")
 # Lot C, C1 = c et C2 = b (Matteo 10846) : une échéance par message de l'élève, qui remplace le timeout fixe par appel.
 # Mesure (docs/cerveau/lotC/CONTRAT-lotC.md, section 1.1) : un appel au-delà de 120 s était rejoué 2 fois à l'identique,
 # 382 à 402 s par tour, sans réponse. À l'échéance, pas de nouvel appel : une réponse de secours écrite par le code.
@@ -82,7 +94,9 @@ SABOTAGES = ("fin_non_annoncee", "secours_absent", "appel_coupe_non_trace", "eti
              "plafond_compte_tout", "lecture_office_absente", "sans_date",
              # Lot vitesse, L3 (ordre 2026-10-26-1425) : l'appel coupé par le plafond est rendu tel quel, sans repli ;
              # la coupure n'est vue qu'à la raison de fin « length » (pas à la sortie égale au plafond).
-             "plafond_sans_repli", "coupure_fin_seule")
+             "plafond_sans_repli", "coupure_fin_seule",
+             # Ordre 2026-11-02-1515 : en mode observation, le vérificateur agit quand même (réécriture et retrait).
+             "observation_agit")
 # Lot vitesse, L3 (ordre 2026-10-26-1425) : plafond de sortie par appel au cerveau, raisonnement compris, et un repli si
 # l'appel est coupé. Valeur lue sur les traces des bancs (docs/vitesse/lot1/mesures/plafond_sur_traces.txt) : 12 000
 # jetons coupent 5,5 % des rédactions du vertical v2l (6/109) et 6,9 % en v2n (7/102), 0 à 1,5 % des appels de recherche,
@@ -360,7 +374,7 @@ class Pipeline:
                  horloge: Callable[[], float] = time.time, connaissance: bool = False, conversation: bool = False,
                  fil: bool = False, metiers: bool = False, sources_par_lien: bool = False, routeur_v2j: bool = False,
                  lecture_office: bool = False, date_du_jour: Callable[[], date] | None = None,
-                 compact: bool = False, plafond_sortie: int | None = None):
+                 compact: bool = False, plafond_sortie: int | None = None, verificateur: str = "actif"):
         from src.rag.scope_classifier import ScopeClassifier
         from src.v2.routeur import RouteurV2j
         self.client = client
@@ -395,6 +409,13 @@ class Pipeline:
                                    eco=getattr(self.outils, "perimetre", None) is not None, compact=compact,
                                    l4=getattr(self.outils, "l4", False))
         self.plafond_sortie = plafond_sortie
+        if verificateur not in MODES_VERIFICATEUR:
+            raise ValueError(f"verificateur={verificateur!r} inconnu ; connus : {', '.join(MODES_VERIFICATEUR)}")
+        if verificateur == "observation" and metiers and not sources_par_lien:
+            # La v2h complète au nettoyage la source et le sens omis (contrat Métiers v0.4) : l'observation n'est définie
+            # que pour la v0.6 et les versions sans métiers.
+            raise ValueError("verificateur='observation' n'est pas défini pour la v2h (metiers sans sources_par_lien)")
+        self.verificateur = verificateur    # MODES_VERIFICATEUR ; seul `_cerveau` le lit
         self.sommeil = sommeil
         self.prompt = prompt
         # D3 (Matteo 10808) : « none » testé au palier 0 puis sur le gate F ; None = paramètre non envoyé.
@@ -704,35 +725,19 @@ class Pipeline:
         brouillon = self._substituer_r2(self._boucle(msgs, etat, trace, compteur, on_etape), etat, trace)
         trace["brouillons"].append(brouillon)
         v = self._controler(brouillon, etat, eleve, trace)
+        procedure, motifs = self._consignes(v, trace)
+        a_lire = self._a_lire_d_office(brouillon, etat)
+        if a_lire:
+            motifs.append("lecture_office")
+        # Le seul endroit où le mode du vérificateur change le comportement (ordre 2026-11-02-1515, Matteo 14020 et
+        # 14022) : en observation, tout ce qui précède a tourné, rien de ce qui suit n'agit.
+        if self.verificateur == "observation" and _sabotage() != "observation_agit":
+            return self._observer(brouillon, v, procedure, motifs, a_lire, etat, eleve, trace)
+        procedure = " ".join(filter(None, [procedure, self._lire_d_office(a_lire, etat, trace)]))
+        reecrire = bool(v["non_adosses"] or v["mal_nommes"] or v["absences"] or procedure)
+        trace["verificateur"] = {"mode": "actif", "motifs": motifs, "reecriture": reecrire}
         final = brouillon
-        procedure = ((vf.message_citations_v06(v["citations_invalides"]) if self.sources_par_lien
-                      else vf.message_citations(v["citations_invalides"], v["nombres_cites"]))
-                     if self.connaissance else "")
-        if self.fil:
-            suites = vf.message_suites(v["suites_non_adossees"])
-            procedure = " ".join(filter(None, [procedure, suites]))
-            # F3 (demande de Jarvis, 04/10) : la réécriture déclenchée par C4 se compte à part.
-            trace["c4_declenche"] = bool(suites)
-            trace["c4_seul"] = bool(suites) and not (v["non_adosses"] or v["mal_nommes"] or v["absences"]
-                                                    or v.get("citations_invalides") or v.get("nombres_cites"))
-        if self.sources_par_lien:
-            f06 = vf.message_v06(v)
-            procedure = " ".join(filter(None, [procedure, f06, vf.message_comptes(v.get("comptes_non_adosses", []))]))
-            trace["f06_declenche"] = sorted(k for k in vf.F06_REECRIT if v.get(k))
-        elif self.metiers:
-            # v0.5 (décision de Jarvis du 06/10) : source ou sens absents sont des OMISSIONS, complétées par le code
-            # (ligne de source, phrase de sens rendues par l'outil, v0.4) sans réécriture ; la réécriture reste réservée
-            # aux affirmations fausses ou interdites. Mesure : passe 1, 1 réécriture évitée sur 12 (Q6.1).
-            c5 = " ".join(filter(None, [
-                vf.message_metiers(v["metiers_non_adosses"], v["formulations_interdites"], v["fausses_absences"],
-                                   [], [], v["attribution_fautive"]),
-                vf.message_metiers_v05(v["couples_non_rendus"], v["niveaux_faux"], v["voie_hors_discipline"],
-                                       v["exhaustivite"], v["temps_eleve"])]))
-            procedure = " ".join(filter(None, [procedure, c5]))
-            trace["c5_declenche"] = bool(c5)
-        office = self._lecture_office(brouillon, etat, trace)
-        procedure = " ".join(filter(None, [procedure, office]))
-        if v["non_adosses"] or v["mal_nommes"] or v["absences"] or procedure:
+        if reecrire:
             msgs += [{"role": "assistant", "content": brouillon},
                      {"role": "user", "content": message_reecriture(v["non_adosses"], v["mal_nommes"], v["absences"],
                                                                     v["motif_absence"], procedure)}]
@@ -746,16 +751,75 @@ class Pipeline:
             final = self._nettoyer(brouillon, v, etat, eleve, trace, absences=False)
         return final
 
-    def _lecture_office(self, brouillon: str, etat: EtatConversation, trace: dict) -> str:
-        """M5 : les formations désignées par le brouillon, rendues par un outil mais jamais lues, lues par le code. Rend
-        le message à joindre à la réécriture, ou une chaîne vide."""
+    def _consignes(self, v: dict, trace: dict) -> tuple[str, list[str]]:
+        """Ce que les contrôles d'un brouillon demandent à la réécriture, hors lecture d'office : la consigne jointe au
+        message de réécriture (citations, suites, F06, comptes, C5), et le nom de chaque contrôle qui la déclenche."""
+        motifs = [m for m, k in (("chiffres_non_adosses", "non_adosses"), ("libelles", "mal_nommes"),
+                                 ("absences", "absences")) if v[k]]
+        procedure = ((vf.message_citations_v06(v["citations_invalides"]) if self.sources_par_lien
+                      else vf.message_citations(v["citations_invalides"], v["nombres_cites"]))
+                     if self.connaissance else "")
+        if procedure:
+            motifs.append("citations")
+        if self.fil:
+            suites = vf.message_suites(v["suites_non_adossees"])
+            procedure = " ".join(filter(None, [procedure, suites]))
+            # F3 (demande de Jarvis, 04/10) : la réécriture déclenchée par C4 se compte à part.
+            trace["c4_declenche"] = bool(suites)
+            trace["c4_seul"] = bool(suites) and not (v["non_adosses"] or v["mal_nommes"] or v["absences"]
+                                                    or v.get("citations_invalides") or v.get("nombres_cites"))
+            if suites:
+                motifs.append("suites")
+        if self.sources_par_lien:
+            f06, comptes = vf.message_v06(v), vf.message_comptes(v.get("comptes_non_adosses", []))
+            procedure = " ".join(filter(None, [procedure, f06, comptes]))
+            trace["f06_declenche"] = sorted(k for k in vf.F06_REECRIT if v.get(k))
+            motifs += trace["f06_declenche"] + (["comptes"] if comptes else [])
+        elif self.metiers:
+            # v0.5 (décision de Jarvis du 06/10) : source ou sens absents sont des OMISSIONS, complétées par le code
+            # (ligne de source, phrase de sens rendues par l'outil, v0.4) sans réécriture ; la réécriture reste réservée
+            # aux affirmations fausses ou interdites. Mesure : passe 1, 1 réécriture évitée sur 12 (Q6.1).
+            c5 = " ".join(filter(None, [
+                vf.message_metiers(v["metiers_non_adosses"], v["formulations_interdites"], v["fausses_absences"],
+                                   [], [], v["attribution_fautive"]),
+                vf.message_metiers_v05(v["couples_non_rendus"], v["niveaux_faux"], v["voie_hors_discipline"],
+                                       v["exhaustivite"], v["temps_eleve"])]))
+            procedure = " ".join(filter(None, [procedure, c5]))
+            trace["c5_declenche"] = bool(c5)
+            if c5:
+                motifs.append("C5")
+        return procedure, motifs
+
+    def _observer(self, brouillon: str, v: dict, procedure: str, motifs: list[str], a_lire: list[str],
+                  etat: EtatConversation, eleve, trace: dict) -> str:
+        """Mode observation (ordre 2026-11-02-1515, décision de Matteo 14020 et 14022) : le brouillon est servi tel quel,
+        sans appel au modèle ni lecture de fiche. `trace["verificateur"]` note ce que le mode actif en aurait fait :
+        - `reecriture`, `motifs` : la réécriture qu'il aurait demandée, et les contrôles qui la déclenchent ;
+        - `consigne` : le message qui serait parti au modèle (sans le texte des fiches de la lecture d'office, non lues) ;
+        - `lecture_office` : les fiches que le code aurait lues (`_lire_d_office`) ;
+        - `phrases_a_retirer` : les phrases que le nettoyage retirerait du texte servi. En actif, le nettoyage porte sur le
+          second brouillon ; ici, il n'y en a pas : c'est le texte servi qui est mesuré."""
+        a_retirer = self._phrases_a_retirer(brouillon, v, absences=True)
+        retirees = retirer_phrases(brouillon, etat.valeurs, eleve, a_retirer)[1] if v["non_adosses"] or a_retirer else []
+        consigne = (message_reecriture(v["non_adosses"], v["mal_nommes"], v["absences"], v["motif_absence"], procedure)
+                    if motifs else "")
+        trace["verificateur"] = {"mode": "observation", "motifs": motifs, "reecriture": bool(motifs),
+                                 "consigne": consigne, "lecture_office": a_lire, "phrases_a_retirer": retirees}
+        return brouillon
+
+    def _a_lire_d_office(self, brouillon: str, etat: EtatConversation) -> list[str]:
+        """M5 : les formations désignées par le brouillon, rendues par un outil mais jamais lues (déclencheur : voir
+        `DETAIL_DEMANDE`), au plus LECTURE_OFFICE_MAX. Ne lit rien."""
         if not self.lecture_office or _sabotage() == "lecture_office_absente":
-            return ""
+            return []
         chiffres = {v.get("id") for v in etat.valeurs}
         detail = bool(DETAIL_DEMANDE.search(" ".join(etat.messages_eleve)))
         ids = [i for i in dict.fromkeys(des.ecrits(brouillon)) if i in etat.ids_rendus and i not in etat.ids_lus
                and (detail or i not in chiffres)]
-        ids = ids[:LECTURE_OFFICE_MAX]
+        return ids[:LECTURE_OFFICE_MAX]
+
+    def _lire_d_office(self, ids: list[str], etat: EtatConversation, trace: dict) -> str:
+        """M5 : le code lit ces fiches en détail. Rend le message à joindre à la réécriture, ou une chaîne vide."""
         if not ids:
             return ""
         t0 = time.time()
@@ -783,24 +847,9 @@ class Pipeline:
     def _nettoyer(self, texte: str, v: dict, etat: EtatConversation, eleve, trace: dict, absences: bool) -> str:
         """Retrait des phrases que le vérificateur rejette après la réécriture (chiffres non adossés, mal nommés, et
         absences si RETIRER_ABSENCE) : le traitement du 2e brouillon, repris tel quel pour le secours."""
-        a_retirer = {ph for c in v["mal_nommes"] for ph in vf.phrases_portant(c)}
-        if self.connaissance:
-            # C1 toujours, C2 tant que C2_REECRIT (CONTRAT-etape6, 5.3) : phrases retirées après la réécriture.
-            a_retirer |= vf.phrases_a_retirer_procedure(v.get("citations_invalides", []), v.get("nombres_cites", []))
-        if self.fil:
-            a_retirer |= vf.phrases_a_retirer_suites(v.get("suites_non_adossees", []))
-        if self.sources_par_lien:
-            a_retirer |= vf.phrases_a_retirer_metiers([x for k in vf.F06_RETIRE for x in v.get(k, [])])
-            a_retirer |= {c["phrase"] for c in v.get("comptes_non_adosses", [])}
-        elif self.metiers:
-            a_retirer |= vf.phrases_a_retirer_metiers([x for k in RETIRES_C5 for x in v.get(k, [])])
+        a_retirer = self._phrases_a_retirer(texte, v, absences)
         if absences:
-            if RETIRER_ABSENCE:
-                a_retirer |= set(v["absences"])
             trace["absences_gardees"] = [] if RETIRER_ABSENCE else v["absences"]
-        if self.metiers and a_retirer:
-            # v0.5 (passe 1 du 06/10) : la phrase qui commente une phrase retirée part avec elle.
-            a_retirer |= vf.phrases_dependantes(texte, a_retirer)
         if v["non_adosses"] or a_retirer:
             texte, retirees = retirer_phrases(texte, etat.valeurs, eleve, a_retirer)
             if self.metiers and not self.sources_par_lien:
@@ -834,6 +883,27 @@ class Pipeline:
             if ajout:
                 texte = texte.rstrip() + "\n\n" + " ".join(ajout)
         return texte
+
+    def _phrases_a_retirer(self, texte: str, v: dict, absences: bool) -> set[str]:
+        """Les phrases que le nettoyage retire en plus de celles qui portent un chiffre non adossé (celles-là, c'est
+        `retirer_phrases` qui les trouve). Ne retire rien : `_nettoyer` les retire, `_observer` les note."""
+        a_retirer = {ph for c in v["mal_nommes"] for ph in vf.phrases_portant(c)}
+        if self.connaissance:
+            # C1 toujours, C2 tant que C2_REECRIT (CONTRAT-etape6, 5.3) : phrases retirées après la réécriture.
+            a_retirer |= vf.phrases_a_retirer_procedure(v.get("citations_invalides", []), v.get("nombres_cites", []))
+        if self.fil:
+            a_retirer |= vf.phrases_a_retirer_suites(v.get("suites_non_adossees", []))
+        if self.sources_par_lien:
+            a_retirer |= vf.phrases_a_retirer_metiers([x for k in vf.F06_RETIRE for x in v.get(k, [])])
+            a_retirer |= {c["phrase"] for c in v.get("comptes_non_adosses", [])}
+        elif self.metiers:
+            a_retirer |= vf.phrases_a_retirer_metiers([x for k in RETIRES_C5 for x in v.get(k, [])])
+        if absences and RETIRER_ABSENCE:
+            a_retirer |= set(v["absences"])
+        if self.metiers and a_retirer:
+            # v0.5 (passe 1 du 06/10) : la phrase qui commente une phrase retirée part avec elle.
+            a_retirer |= vf.phrases_dependantes(texte, a_retirer)
+        return a_retirer
 
     def _secours(self, etat: EtatConversation, trace: dict, eleve) -> str:
         """Réponse de secours à l'échéance (lot C, section 1.2, P3), sans aucun appel au modèle :
@@ -973,6 +1043,27 @@ class Pipeline:
         # R1 (lot rendu propre, D1 b) : un marqueur valide à la place d'un nom devient le nom de sa carte.
         par_id = getattr(self.outils, "par_id", None) or {}
         return des.retirer(reponse, {i: des.nom_carte(par_id[i]) for i in trace["designees"] if i in par_id})
+
+
+def resume_verificateur(trace: dict) -> dict | None:
+    """Ce que le journal d'un tour garde du vérificateur (ordre 2026-11-02-1515) : des noms de contrôles et des comptes,
+    jamais du texte (CONTRAT-interface-v2, section 6 : ni la question ni la réponse). None quand aucun brouillon n'a été
+    contrôlé (court-circuit, échéance avant le premier brouillon).
+    - `reecriture`, `retraits` : en actif, ce qui a été fait ; en observation, ce qui l'aurait été (retraits comptés
+      sur le texte servi) ;
+    - `lecture_office` : fiches lues par le code (actif) ou qu'il aurait lues (observation) ;
+    - `citation_invalide_servie` : citations `[[id]]` qu'aucun outil n'a rendues, restées dans le texte servi (relevé
+      C1 de la vérification finale). Le rendu efface ces marqueurs, la phrase part sans source : c'est la protection
+      que l'observation abandonne, comptée à part à la demande de Jarvis (point d'étape du 02/11)."""
+    v = trace.get("verificateur")
+    if not v:
+        return None
+    observation = v["mode"] == "observation"
+    lues = v["lecture_office"] if observation else trace.get("lecture_office") or []
+    retraits = v["phrases_a_retirer"] if observation else trace.get("phrases_retirees") or []
+    return {"mode": v["mode"], "reecriture": v["reecriture"], "motifs": list(v["motifs"]), "retraits": len(retraits),
+            "lecture_office": len(lues),
+            "citation_invalide_servie": len((trace.get("verification_finale") or {}).get("citations_invalides") or [])}
 
 
 def _chiffres_du_secours(valeurs: list[dict]) -> list[str]:
