@@ -116,3 +116,11 @@ def test_journal_porte_l_echeance(caplog):
     with caplog.at_level(logging.INFO, logger="orientia.api.v2"):
         sv2._journal("rid", "conversation-1", 0.0, r={"trace": {"echeance_s": 210.0}}, usage={})
     assert json.loads(caplog.records[0].getMessage())["echeance_s"] == 210.0
+
+
+def test_la_fumee_suit_l_echeance():
+    from scripts.prod.fumee_v2 import verdict_tour
+    fin = {"type": "done", "garanties": {"adosses": True, "citations": True}}
+    res = {"statut": 200, "latence_s": 150.0, "evenements": [{"type": "sources"}, {"type": "token"}, fin]}
+    assert any("latence" in e for e in verdict_tour({}, res, []))
+    assert verdict_tour({}, res, [], 215.0) == []
