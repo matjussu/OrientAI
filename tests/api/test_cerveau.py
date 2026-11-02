@@ -322,7 +322,8 @@ def _service(choix):
 
 def test_b5_sante_dit_le_fournisseur_et_le_secours_en_dernier():
     s = _service({"demande": "scaleway", "actif": "scaleway", "anomalie": None}).sante()
-    assert list(s)[0] == "ok" and list(s)[-1] == "cerveau"
+    # Ordre 2026-11-02-1515 : le bloc `verificateur` vient après `cerveau`, ajouté en dernier à son tour.
+    assert list(s)[0] == "ok" and list(s)[-2:] == ["cerveau", "verificateur"]
     assert s["cerveau"] == {"actif": "scaleway", "modele": "glm-5.3", "serveur": cerveau.SERVEUR_SCALEWAY,
                             "secours": {"fournisseur": "mistral", "modele": MODELE, "serveur": SERVEUR},
                             "silence_s": 15.0, "demande": "scaleway", "anomalie": None, "sabotage": None}
@@ -335,7 +336,7 @@ ATT = json.loads(ATTENDU.read_text(encoding="utf-8"))
 def test_b5_canary_accepte_les_deux_fournisseurs():
     for choix in ({"demande": "mistral", "actif": "mistral", "anomalie": None},
                   {"demande": "scaleway", "actif": "scaleway", "anomalie": None}):
-        sain = {"ok": True, "v2": {**ATT["v2"], "cerveau": _service(choix).sante()["cerveau"]},
+        sain = {"ok": True, "v2": {**ATT["v2"], **{k: _service(choix).sante()[k] for k in ("cerveau", "verificateur")}},
                 "signalements_ecriture": {"ok": True}}
         assert ecarts(sain, ATT) == []
 

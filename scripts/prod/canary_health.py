@@ -7,7 +7,9 @@ diffère du fichier ; le contrôle de la clé Mistral, actif, dit la clé refus�
 l'écriture impossible, ou manque alors que le fichier d'empreintes l'exige (`exige_signalements_ecriture`, à lever une
 fois le moteur qui le sert déployé : avant, la prod ne l'a pas) ; le fichier d'empreintes porte `cerveaux_permis` et le
 bloc `v2.cerveau` manque, sert un fournisseur hors de la liste, sert Scaleway sans secours, dit une anomalie (variable
-inconnue, clé Scaleway absente) ou un levier de sabotage posé (ordre 2026-10-20-1015).
+inconnue, clé Scaleway absente) ou un levier de sabotage posé (ordre 2026-10-20-1015) ; le fichier porte
+`verificateurs_permis` et le bloc `v2.verificateur` manque, sert un mode hors de la liste ou dit une anomalie (variable
+`ORIENTIA_VERIFICATEUR` inconnue, ordre 2026-11-02-1515).
 
 Usage : python scripts/prod/canary_health.py [--url URL] [--attendu FICHIER]
 """
@@ -48,6 +50,7 @@ def ecarts(sante: dict, attendu: dict) -> list[str]:
         if servi.get(k) != v:
             e.append(f"v2.{k} = {servi.get(k)} au lieu de {v}")
     e += ecarts_cerveau(servi.get("cerveau"), attendu.get("cerveaux_permis"))
+    e += ecarts_verificateur(servi.get("verificateur"), attendu.get("verificateurs_permis"))
     return e
 
 
@@ -67,6 +70,21 @@ def ecarts_cerveau(cerveau, permis: list | None) -> list[str]:
         e.append(f"cerveau : {cerveau['anomalie']}")
     if cerveau.get("sabotage"):
         e.append(f"levier de test posé : ORIENTIA_SABOTAGE_CERVEAU={cerveau['sabotage']}")
+    return e
+
+
+def ecarts_verificateur(verificateur, permis: list | None) -> list[str]:
+    """Le mode du vérificateur change par une variable (`ORIENTIA_VERIFICATEUR`, `src/api/mode_verificateur.py`) : le
+    canary accepte chacun des modes permis, jamais une valeur inconnue (servie en actif, avec son anomalie)."""
+    if not permis:
+        return []
+    if not isinstance(verificateur, dict):
+        return ["bloc v2.verificateur attendu, absent de /health"]
+    e = []
+    if verificateur.get("mode") not in permis:
+        e.append(f"v2.verificateur.mode = {verificateur.get('mode')} hors de {permis}")
+    if verificateur.get("anomalie"):
+        e.append(f"vérificateur : {verificateur['anomalie']}")
     return e
 
 
