@@ -48,8 +48,8 @@ Ce que j'en retire :
   n'écrit rien en 82 s. `high` est le seul réglage qui réfléchit sans durer.
 - **Large 4 ne peut pas être testé sans réflexion.** En high, la somme de ses appels sur V-INF-01.0 fait environ 64 s, soit le
   temps de la prod (60,8 s en médiane) : je m'attends à ce qu'il ne soit pas beaucoup plus rapide. Non mesuré sur un tour réel.
-  La rapidité de ton essai à la main (3 s) ne se retrouve pas ici : 12 questions avec outils et réflexion ne sont pas le même
-  usage ; je ne sais pas quel réglage ton interface employait.
+  La rapidité de l'essai à la main de Matteo (3 s au premier mot) ne se retrouve pas ici : avec outils et réflexion, ce n'est pas le
+  même usage, et je ne sais pas quel réglage son interface employait.
 
 ## 3. Les bras
 
@@ -112,8 +112,8 @@ sonde, les 15 s de la prod couperaient de justesse).
 
 **Le plafond de dépense de Mistral (risque pour la prod).** Le plafond mensuel vaut pour **tout le workspace**
 (`docs/prod/CONCEPTION-alerte-402.md`, 29/10 : tous les appels refusés en 402). Le filtre de la prod y passe : un 402 fait
-échouer les tours des élèves. **Je ne peux pas lire ce qu'il reste** : la clé donne accès à l'API, pas à la console, et je n'ai
-pas vérifié que le plafond a repris à zéro le 1er novembre. **Demande : que Matteo regarde la console Mistral avant le go.**
+échouer les tours des élèves. **Je ne sais pas lire ce qu'il reste** : je ne connais aucune route d'API qui le donne (non cherché plus loin que la doc lue), et je
+n'ai pas vérifié que le plafond a repris à zéro le 1er novembre. **Demande : que Matteo regarde la console Mistral avant le go.**
 Il faut une marge de plus de 1 USD. L'arrêt 4 limite le dégât mais ne l'empêche pas, puisqu'il arrive après le refus.
 
 ## 5. Ce qui est mesuré
