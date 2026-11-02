@@ -26,7 +26,7 @@ Mesures du 02/11, gratuites, aucun modèle appelé :
 |---|---|---|
 | Railway, `GET /v2/sonde?duree=280` en direct | client Python | 200, `done` reçu, 279,8 s |
 | Vercel, `/api/v1/sonde-duree`, prévisualisation avec `maxDuration=300` (cdg1), vrai navigateur | 30, 280, 320 s | 30 et 280 : `done` reçu ; 320 : coupée sans `done` |
-| Chaîne entière navigateur, relais, Railway (`sonde-duree?amont=1`) | voir section 8 | voir section 8 |
+| Chaîne entière navigateur, relais, Railway | **non mesurée** : la prévisualisation n'a pas `ORIENTIA_API_URL` (500 lu le 02/11) | témoin après la mise en prod, vraie question, par Jarvis dans Chrome (procédure, 5.6) |
 
 La limite Vercel exacte, entre 280 et 320 s, n'est pas fixée ; 300 est accepté au build. Le chrono du navigateur a rendu 269,7 s
 pour la sonde de 280 s, alors que le serveur attend 280 s à son horloge avant `done` : écart non expliqué. La conclusion
@@ -105,6 +105,7 @@ relais et client plus patients ne gênent pas un moteur à 120 s. Procédure : `
 
 ## 8. Ce qui n'est pas établi
 
+- La chaîne entière sur un flux long : les deux moitiés sont mesurées séparément, le témoin vient après la prod (section 2).
 - La limite Vercel exacte, et l'écart du chrono du navigateur (section 2).
 - Le temps d'attente réel que les élèves acceptent : aucune mesure. C'est la décision de Matteo.
 - L'effet sur le nombre de fils (section 5).
