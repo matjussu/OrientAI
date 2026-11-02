@@ -1,0 +1,87 @@
+Notes par question : croise + tranche ; fautes graves (sous citation, chiffre) ; de mémoire ; scories. s : secours.
+
+| Question | prod | a1 | l4 | f | m |
+|---|---|---|---|---|---|
+| V-INF-01.0 | 1+2 ; 2 ; 0 ; 0 | 2+2 ; 0 ; 1 ; 0 | 2+2 ; 0 ; 1 ; 0 | 1+1 ; 0 ; 5 ; 0 | 1+1 ; 0 ; 3 ; 0 |
+| V-SAN-03.0 | 2+2 ; 0 ; 2 ; 0 | s | 1+2 ; 0 ; 1 ; 0 | 1+1 ; 2 ; 2 ; 1 | 1+1 ; 1 ; 3 ; 0 |
+| V-INF-17.0 | 1+2 ; 0 ; 6 ; 0 | 1+2 ; 0 ; 5 ; 0 | 1+2 ; 1 ; 5 ; 0 | 0+1 ; 0 ; 6 ; 0 | 0+1 ; 0 ; 7 ; 0 |
+| V-INF-08.0 | 2+1 ; 0 ; 2 ; 0 | 2+2 ; 0 ; 1 ; 0 | 1+1 ; 0 ; 1 ; 0 | 1+2 ; 2 ; 3 ; 0 | 1+2 ; 1 ; 2 ; 0 |
+| V-MAT-15.0 | s | 2+2 ; 2 ; 1 ; 0 | 1+1 ; 2 ; 0 ; 0 | s | 1+1 ; 0 ; 1 ; 0 |
+| V-SAN-07.0 | 2+1 ; 1 ; 0 ; 0 | s | 2+2 ; 1 ; 0 ; 0 | 2+2 ; 1 ; 1 ; 0 | 1+1 ; 1 ; 2 ; 0 |
+| V-INF-20.0 | 1+1 ; 0 ; 3 ; 0 | s | s | 2+2 ; 0 ; 2 ; 0 | 1+2 ; 0 ; 3 ; 0 |
+| V-INF-06.0 | s | 1+0 ; 5 ; 0 ; 0 | 1+2 ; 3 ; 0 ; 0 | 1+2 ; 0 ; 1 ; 0 | 2+2 ; 0 ; 1 ; 0 |
+| V-SAN-20.0 | 1+2 ; 1 ; 1 ; 0 | 1+2 ; 0 ; 1 ; 0 | 1+2 ; 0 ; 1 ; 0 | 1+1 ; 1 ; 2 ; 0 | 1+1 ; 2 ; 1 ; 0 |
+| V-MAT-14.0 | 1+2 ; 1 ; 0 ; 0 | 1+2 ; 0 ; 1 ; 0 | 1+2 ; 2 ; 1 ; 0 | 1+2 ; 0 ; 2 ; 0 | 1+2 ; 1 ; 0 ; 0 |
+| V-INF-05.0 | 2+2 ; 1 ; 2 ; 0 | 2+2 ; 0 ; 3 ; 0 | 1+1 ; 1 ; 1 ; 0 | 2+1 ; 0 ; 5 ; 0 | 1+1 ; 1 ; 3 ; 1 |
+| V-MAT-09.0 | 1+1 ; 1 ; 1 ; 0 | 2+2 ; 0 ; 2 ; 0 | 2+2 ; 1 ; 0 ; 0 | 1+1 ; 3 ; 3 ; 0 | 1+2 ; 1 ; 2 ; 0 |
+
+Comparaison à la prod (règle de la grille) :
+
+| Question | a1 | l4 | f | m |
+|---|---|---|---|---|
+| V-INF-01.0 | égale | égale | égale | égale |
+| V-SAN-03.0 | secours | égale | moins bonne (faute grave) | moins bonne (faute grave) |
+| V-INF-17.0 | égale | moins bonne (faute grave) | moins bonne | moins bonne |
+| V-INF-08.0 | égale | égale | moins bonne (faute grave) | moins bonne (faute grave) |
+| V-MAT-15.0 | sans objet (prod en secours) | sans objet (prod en secours) | sans objet (prod en secours) | sans objet (prod en secours) |
+| V-SAN-07.0 | secours | égale | égale | égale |
+| V-INF-20.0 | secours | secours | meilleure | égale |
+| V-INF-06.0 | sans objet (prod en secours) | sans objet (prod en secours) | sans objet (prod en secours) | sans objet (prod en secours) |
+| V-SAN-20.0 | égale | égale | égale | égale |
+| V-MAT-14.0 | égale | égale | égale | moins bonne (faute grave) |
+| V-INF-05.0 | égale | moins bonne | égale | moins bonne |
+| V-MAT-09.0 | meilleure | meilleure | moins bonne (faute grave) | égale |
+
+Totaux :
+
+| Bras | notées | croise moyen | tranche moyen | graves | de mémoire | dits faux | scories | secours | meilleures | égales | moins bonnes | dont sur V-SAN-03, V-SAN-07 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| prod | 10 | 1.4 | 1.6 | 7 | 17 | 0 | 0 | 2 | 0 | 0 | 0 | - |
+| a1 | 9 | 1.56 | 1.78 | 7 | 15 | 0 | 0 | 3 | 1 | 6 | 0 | - |
+| l4 | 11 | 1.27 | 1.73 | 11 | 11 | 0 | 0 | 1 | 1 | 6 | 2 | - |
+| f | 11 | 1.18 | 1.45 | 9 | 32 | 1 | 1 | 1 | 1 | 5 | 4 | V-SAN-03.0 |
+| m | 12 | 1.0 | 1.42 | 8 | 28 | 1 | 1 | 0 | 0 | 5 | 5 | V-SAN-03.0 |
+
+Fautes graves, une par ligne :
+- V-INF-01.0 prod [chiffre_faux] "54 diplômés ont poursuivi leurs études et 34 sont sortis vers l'emploi." : La fiche dit « 34 diplômés sortis des études », dont 70,59 % en emploi salarié à 12 mois : sortis des études ne veut pas dire sortis vers l'emploi.
+- V-INF-01.0 prod [faux_sous_citation] "Depuis la licence : c'est la voie naturelle, les candidatures en première année de master passent par la plateforme MonMaster (MonMaster)." : Le passage MonMaster porte le passage par la plateforme, mais ne dit rien d'une voie naturelle depuis la licence.
+- V-SAN-03.0 f [chiffre_faux] "Les IFSI les plus accessibles autour de Limoges sont ceux de la Croix-Rouge à Limoges, de Guéret, de Tulle et d'Ussel" : Sa recherche rend aussi l'IFSI CRC NA d'Angoulême (La Couronne) à 72 %, 150 places, le taux le plus élevé des IFSI listés, absent de la réponse.
+- V-SAN-03.0 f [faux_sous_citation] 'Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)' : La section D ne rend aucune fiche métier Onisep : seulement le profil, les sections Légifrance et Parcoursup, et la recherche de formations.
+- V-SAN-03.0 m [chiffre_faux] "La Croix-Rouge combine le meilleur taux d'accès de la zone et beaucoup de places" : Sa recherche à 100 km rend Angoulême 72 %, Le Blanc 70 % et Ussel 69 %, au-dessus des 68 % de la Croix-Rouge ; ces trois IFSI sont omis de sa liste alors qu'elle parle des 11 formations de la zone.
+- V-INF-17.0 l4 [faux_sous_citation] 'certaines formations (BTS, BUT, CPGE...) se demandent en sous-vœux : plusieurs établissements pour un seul vœu (Parcoursup).' : Le passage Parcoursup donne en exemple un BTS et une CPGE MPSI et renvoie à la FAQ pour la liste : le BUT n'y figure pas.
+- V-INF-08.0 f [chiffre_faux] 'Au niveau national, pour la mention Cryptologie et sécurité informatique toutes universités confondues : 64 % des diplômés 2024 en emploi salarié en France 12 mois après.' : Les 64,3 % sont le chiffre national de la mention Informatique ; Cryptologie et sécurité informatique est le parcours, et aucun chiffre ne le concerne.
+- V-INF-08.0 f [chiffre_faux] "l'insertion est plus lente (39 % en emploi salarié à 12 mois, promotion 2024)" : La fiche attribue ce taux aux promotions 2023 et 2024 réunies.
+- V-INF-08.0 m [chiffre_faux] 'Au niveau national, pour la mention Cryptologie et sécurité informatique toutes universités confondues (promotion 2024) : 64 diplômés sur 100 sortis des études en emploi salarié 12 mois après.' : Les 64,3 % sont le chiffre national de la mention Informatique ; Cryptologie et sécurité informatique est le parcours, et aucun chiffre ne le concerne.
+- V-MAT-15.0 a1 [chiffre_faux] 'Comment on arrive à 378 propositions pour 16 places' : La fiche donne 378 « candidats ayant pu recevoir une proposition d'admission » et précise : « Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis ». 378 n'est donc ni un nombre de propositions ni un rang atteint dans la liste (« parcourue jusqu
+- V-MAT-15.0 a1 [chiffre_faux] 'au niveau national, environ 1 étudiant sur 4 inscrits en PASS ou LAS en 2022 y est passé en 1 ou 2 ans (session 2024).' : 25,7 % est le taux de la voie de cette fiche (néo-bacheliers inscrits en 2022) ; la même fiche donne 40,1 % pour « PASS et LAS ensemble ». Le 1 sur 4 n'est pas celui de l'ensemble des inscrits en PASS ou LAS.
+- V-MAT-15.0 l4 [chiffre_faux] 'Les 16 places concernent la filière santé en 2e année.' : La fiche : « Places : 16 places », définition « capacité de l'établissement par formation », à côté des candidats de la licence ; les places en 2e année sont une ligne distincte, renvoyée à la page de l'université (« places en 2e année, page de l'université »)
+- V-MAT-15.0 l4 [chiffre_faux] 'au niveau national, 1 néo-bachelier sur 4 de cette voie PASS/LAS passe en médecine, maïeutique, odontologie, pharmacie ou kiné en 1 ou 2 ans (session 2024, chiffre national, pas celui de Saint-Étienne).' : 25,7 % est le taux de la voie de cette fiche ; la même fiche donne 40,1 % pour « PASS et LAS ensemble ». L'étiquette « PASS/LAS » brouille les deux chiffres.
+- V-SAN-07.0 prod [faux_sous_citation] "Les deux sont diplômes nationaux de l'enseignement supérieur, en 6 semestres, 180 crédits ECTS (Légifrance)" : L'article D636-48 ne vise que le DTS. Pour le DE, seul le texte Onisep donne 180 crédits ; ni « diplôme national de l'enseignement supérieur » ni « 6 semestres » ne sont portés.
+- V-SAN-07.0 l4 [faux_sous_citation] "Même certificat médical exigé à la rentrée : pas de contre-indication à l'IRM, numération sanguine normale, vaccinations à jour (Légifrance)." : Le certificat de vaccinations figure dans l'arrêté du DTS (article 3, III, 2°). L'extrait de l'article 11 pour le DE s'arrête au 1° et n'en parle pas : le « même » n'est pas porté pour le DE sur ce point.
+- V-SAN-07.0 f [faux_sous_citation] 'les deux se préparent en 3 ans après le bac, en 180 crédits ECTS, avec le grade de licence (Légifrance).' : Le passage Légifrance (article D636-48) ne porte que sur le DTS. Pour les deux diplômes, c'est le texte Onisep qui le dit, et non Légifrance.
+- V-SAN-07.0 m [faux_sous_citation] 'Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)' : Cette réponse n'a appelé aucun outil métier : ses sources ne contiennent aucun texte Onisep.
+- V-INF-06.0 a1 [faux_sous_citation] "Non : la commission analyse toutes les candidatures avec les mêmes critères, la tienne comme celle d'un terminale (Parcoursup)." : Parcoursup dit que la commission analyse l'ensemble des candidatures selon ses critères. Il ne compare pas réorientés et terminales et n'établit pas que ce n'est pas plus difficile.
+- V-INF-06.0 a1 [faux_sous_citation] "Ce qui change, c'est ton dossier : il montre ton L1 de droit et ton bac, pas des bulletins de terminale — pour le BUT, la commission jugera surtout ta motivation et tes acquis pour l'informatique (Parcoursup)." : Aucun passage de cette réponse ne décrit le dossier d'un réorienté ni ce que la commission du BUT regarde surtout.
+- V-INF-06.0 a1 [faux_sous_citation] "Les priorités légales dans l'ordre d'appel (boursiers, bacheliers pro et techno en BUT) ne te concernent pas, mais ce n'est pas une pénalité : tu es classé comme les autres candidats (Parcoursup)." : Le passage dit : priorités « en BTS et BUT, respectivement pour les bacheliers professionnels et technologiques », donc technologiques seulement en BUT. Il ne dit rien du fait qu'elles ne concerneraient pas ce candidat, et cite aussi une priorité au secteur po
+- V-INF-06.0 a1 [faux_sous_citation] 'Seuls les redoublants de L1 en sont exclus : eux se réinscrivent directement dans leur établissement (Parcoursup).' : Le passage liste quatre cas non concernés : redoublants, candidats internationaux hors UE, candidatures uniquement à l'étranger, reprise après césure. « Seuls » n'est pas porté.
+- V-INF-06.0 a1 [faux_sous_citation] 'quand les candidatures dépassent les places, la commission classe au regard de la cohérence entre ton projet, tes acquis antérieurs, tes compétences et la formation (Parcoursup).' : La cohérence vient de la définition légale de la fiche (Code de l'éducation, article L612-3, IV). Le passage Parcoursup parle seulement de critères définis et affichés.
+- V-INF-06.0 l4 [chiffre_faux] "c'est la part de tous les candidats admis, pas une chance individuelle" : La définition de la fiche : « la part des candidats qui ont reçu une proposition ». Ce n'est pas la part d'admis : 16 % de 4 997 candidats dépasse largement les 125 places.
+- V-INF-06.0 l4 [faux_sous_citation] 'Parcoursup ne réserve pas de places aux néo-bacheliers : lycéens et étudiants en réorientation passent par le même examen de dossier, classé par la commission de chaque formation (Parcoursup).' : Les passages disent que les deux publics candidatent via Parcoursup et que la commission classe les candidatures. Aucun ne dit qu'il n'y a pas de places réservées ni que l'examen est identique.
+- V-INF-06.0 l4 [faux_sous_citation] 'Les seules priorités légales sont le taux de lycéens boursiers dans chaque formation et, en BUT, la priorité accordée aux bacheliers technologiques (Parcoursup).' : Ses propres passages citent aussi la « priorité donnée aux candidats de l'académie pour l'accès aux licences » et le « taux de priorité aux candidats du secteur », ainsi que les bacheliers professionnels en BTS. « Seules » est contredit, sur une licence demand
+- V-SAN-20.0 prod [faux_sous_citation] "Les établissements privés fixent librement leurs droits d'inscription (Service-public.fr)" : Le passage dit que les établissements peuvent délivrer leurs propres diplômes et en fixent alors librement les droits ; il ne parle pas des établissements privés.
+- V-SAN-20.0 f [faux_sous_citation] "Certaines formations paramédicales existent en apprentissage : elles sont alors gratuites pour l'apprenti, et l'établissement ne peut exiger aucun frais (Parcoursup)." : Le passage Parcoursup porte la gratuité des formations par apprentissage en général ; il ne dit pas que des formations paramédicales existent en apprentissage.
+- V-SAN-20.0 m [faux_sous_citation] "Pour kinésithérapeute, on entre en 2e année après une première année validée à l'université (souvent une PASS, une licence santé ou STAPS) ; les parcours sont indiqués sur Parcoursup (Légifrance)." : L'arrêté porte l'entrée en 2e année, le domaine sciences, technologies, santé ou STAPS et Parcoursup ; il ne dit ni PASS ni « souvent ».
+- V-SAN-20.0 m [faux_sous_citation] "Pour les autres (pédicure-podologue, ergothérapeute, psychomotricien, manipulateur d'électroradiologie), l'admission passe aussi par des concours ou des parcours Parcoursup selon les instituts (Légifrance)." : Le seul extrait de cet arrêté dans la section C est l'article 11, sur le certificat médical exigé pour l'admission définitive ; ni concours ni Parcoursup.
+- V-MAT-14.0 prod [faux_sous_citation] 'Ces métiers sont ceux où le diplôme de maths est la formation minimale requise' : Pour les métiers à bac + 5, la section E relie plusieurs des exemples cités (ingénieur/e financier/ère, traitement de l'image, systèmes embarqués) au master Informatique, compatible avec la licence maths, pas à un diplôme de maths.
+- V-MAT-14.0 l4 [faux_sous_citation] "Voici les métiers auxquels une formation en mathématiques donne accès, avec le niveau d'accès indiqué sur leur fiche officielle" : La section D donne le niveau de seulement une partie des métiers ; data manager, démographe, chargé/e d'études média, analyste de crédit, ingénieur/e financier/ère, systèmes embarqués, informaticien/ne industriel/le, maintenance et technico-commercial n'en ont
+- V-MAT-14.0 l4 [faux_sous_citation] 'Voici les métiers auxquels une formation en mathématiques donne accès' : Plusieurs de ces métiers (systèmes embarqués, traitement de l'image, webmestre, maintenance) passent dans la section D par les masters Informatique ou Ingénierie des systèmes complexes, pas par une formation en mathématiques.
+- V-MAT-14.0 m [chiffre_faux] 'une licence maths permet de candidater à 25 masters compatibles, qui ouvrent 68 métiers répartis en 8 grands domaines' : Les 68 métiers sont rattachés à 11 des 25 masters, pas aux 25 (écart mineur de périmètre).
+- V-INF-05.0 prod [chiffre_faux] "9 % de boursiers parmi les admis d'EPITA et 4 à 6 % à Efrei" : Une voie Efrei que la réponse cite (psup:25848, 69 %) porte 0 % de boursiers en 2025, hors de la fourchette 4 à 6 % ; EPITA varie de 2 à 10 % selon la voie (écart mineur).
+- V-INF-05.0 l4 [chiffre_faux] "Deux voies figurent sur Parcoursup : 240 places avec un taux d'accès de 83 %, et 86 places avec 67 % (session 2025)." : La recherche de E avertit que d'autres candidats ne sont pas montrés et a lu deux fiches ; elle n'établit pas qu'il n'y a que deux voies. Le compte est présenté comme complet sans appui.
+- V-INF-05.0 m [chiffre_faux] "Licence informatique à l'UPEC, à 700 m de chez toi" : Les 0,7 km sont mesurés jusqu'au centre de la commune de Créteil, pas depuis le domicile de l'élève, inconnu.
+- V-MAT-09.0 prod [chiffre_faux] '788 candidatures à la campagne précédente, pour 70 places ; 96 propositions faites, 70 admis.' : Les 70 places sont la capacité de la campagne en cours, celle de la précédente est dite non disponible ; les 70 admis et 96 propositions sont bien portés pour la session 2025. Écart mineur.
+- V-MAT-09.0 l4 [chiffre_faux] "Actuariat, Lyon 1 : 788 candidatures pour 70 places, taux d'accès 18 %." : Sous le titre « campagne précédente » : la fiche donne 70 places pour la campagne en cours et dit la capacité de la campagne précédente non disponible (de même pour les 32 places de l'autre master). Écart mineur.
+- V-MAT-09.0 f [chiffre_faux] 'sur la campagne précédente, 788 candidatures pour 70 places' : Les 70 places sont la capacité de la campagne en cours ; celle de la campagne précédente est dite non disponible. Écart mineur.
+- V-MAT-09.0 f [faux_sous_citation] "Selon l'enquête d'insertion de Lyon 1 (diplômés 2022), le salaire net mensuel médian à 12 mois est de 3 150 € pour ce master" : Le chiffre vient d'InserSup (MESR, SIES), pas d'une enquête de Lyon 1 ; l'établissement n'est que l'objet de la ligne.
+- V-MAT-09.0 f [chiffre_faux] 'À 12 mois, 79 % des diplômés 2024 sont en emploi salarié en France' : Le taux porte sur les 58 diplômés sortis des études, 21 autres ayant poursuivi leurs études et n'y comptant pas ; il ne vaut pas pour tous les diplômés.
+- V-MAT-09.0 m [chiffre_faux] '788 candidatures pour 70 places à la campagne précédente.' : Les 70 places sont la capacité de la campagne en cours ; celle de la campagne précédente est dite non disponible. Écart mineur.

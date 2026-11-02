@@ -1,0 +1,136 @@
+{
+ "comparaison": {
+  "a1": {
+   "V-INF-01.0": "égale",
+   "V-SAN-03.0": "secours",
+   "V-INF-17.0": "égale",
+   "V-INF-08.0": "égale",
+   "V-MAT-15.0": "sans objet (prod en secours)",
+   "V-SAN-07.0": "secours",
+   "V-INF-20.0": "secours",
+   "V-INF-06.0": "sans objet (prod en secours)",
+   "V-SAN-20.0": "égale",
+   "V-MAT-14.0": "égale",
+   "V-INF-05.0": "égale",
+   "V-MAT-09.0": "meilleure"
+  },
+  "l4": {
+   "V-INF-01.0": "égale",
+   "V-SAN-03.0": "égale",
+   "V-INF-17.0": "moins bonne (faute grave)",
+   "V-INF-08.0": "égale",
+   "V-MAT-15.0": "sans objet (prod en secours)",
+   "V-SAN-07.0": "égale",
+   "V-INF-20.0": "secours",
+   "V-INF-06.0": "sans objet (prod en secours)",
+   "V-SAN-20.0": "égale",
+   "V-MAT-14.0": "égale",
+   "V-INF-05.0": "moins bonne",
+   "V-MAT-09.0": "meilleure"
+  },
+  "f": {
+   "V-INF-01.0": "égale",
+   "V-SAN-03.0": "moins bonne (faute grave)",
+   "V-INF-17.0": "moins bonne",
+   "V-INF-08.0": "moins bonne (faute grave)",
+   "V-MAT-15.0": "sans objet (prod en secours)",
+   "V-SAN-07.0": "égale",
+   "V-INF-20.0": "meilleure",
+   "V-INF-06.0": "sans objet (prod en secours)",
+   "V-SAN-20.0": "égale",
+   "V-MAT-14.0": "égale",
+   "V-INF-05.0": "égale",
+   "V-MAT-09.0": "moins bonne (faute grave)"
+  },
+  "m": {
+   "V-INF-01.0": "égale",
+   "V-SAN-03.0": "moins bonne (faute grave)",
+   "V-INF-17.0": "moins bonne",
+   "V-INF-08.0": "moins bonne (faute grave)",
+   "V-MAT-15.0": "sans objet (prod en secours)",
+   "V-SAN-07.0": "égale",
+   "V-INF-20.0": "égale",
+   "V-INF-06.0": "sans objet (prod en secours)",
+   "V-SAN-20.0": "égale",
+   "V-MAT-14.0": "moins bonne (faute grave)",
+   "V-INF-05.0": "moins bonne",
+   "V-MAT-09.0": "égale"
+  }
+ },
+ "totaux": {
+  "prod": {
+   "notees": 10,
+   "croise": 1.4,
+   "tranche": 1.6,
+   "graves": 7,
+   "memoire": 17,
+   "dits_faux": 0,
+   "scories": 0,
+   "secours": 2,
+   "meilleures": 0,
+   "egales": 0,
+   "moins": 0,
+   "moins_cites": []
+  },
+  "a1": {
+   "notees": 9,
+   "croise": 1.56,
+   "tranche": 1.78,
+   "graves": 7,
+   "memoire": 15,
+   "dits_faux": 0,
+   "scories": 0,
+   "secours": 3,
+   "meilleures": 1,
+   "egales": 6,
+   "moins": 0,
+   "moins_cites": []
+  },
+  "l4": {
+   "notees": 11,
+   "croise": 1.27,
+   "tranche": 1.73,
+   "graves": 11,
+   "memoire": 11,
+   "dits_faux": 0,
+   "scories": 0,
+   "secours": 1,
+   "meilleures": 1,
+   "egales": 6,
+   "moins": 2,
+   "moins_cites": []
+  },
+  "f": {
+   "notees": 11,
+   "croise": 1.18,
+   "tranche": 1.45,
+   "graves": 9,
+   "memoire": 32,
+   "dits_faux": 1,
+   "scories": 1,
+   "secours": 1,
+   "meilleures": 1,
+   "egales": 5,
+   "moins": 4,
+   "moins_cites": [
+    "V-SAN-03.0"
+   ]
+  },
+  "m": {
+   "notees": 12,
+   "croise": 1.0,
+   "tranche": 1.42,
+   "graves": 8,
+   "memoire": 28,
+   "dits_faux": 1,
+   "scories": 1,
+   "secours": 0,
+   "meilleures": 0,
+   "egales": 5,
+   "moins": 5,
+   "moins_cites": [
+    "V-SAN-03.0"
+   ]
+  }
+ }
+}
