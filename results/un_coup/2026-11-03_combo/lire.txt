@@ -1,29 +1,30 @@
-Banc du combo corrigé, 69 tours ; dépense mesurée 6.1747 USD (hors sonde, 0,2032 USD).
+Banc du combo corrigé, 85 tours ; dépense mesurée 6.5913 USD, 6.9852 au prix haut de Large 4 (hors sonde, 0,2032 USD).
 
-Tours neufs (3 bras, même heure) : 45 tours. Aucune note ni verdict ici.
+Tours neufs : 60 tours. prod, ch, cm à la même heure ; l4 après, à une autre heure : sa durée ne se compare qu'avec cette limite. Aucune note ni verdict ici.
 
-| Mesure | prod | ch | cm |
-|---|---|---|---|
-| tours | 15 | 15 | 15 |
-| pannes | 0 | 0 | 0 |
-| réponses de secours | 1 : N-03.0 | 1 : N-09.0 | 0 |
-| échéances | 1 : N-03.0 | 1 : N-09.0 | 0 |
-| réponses vides | 0 | 0 | 0 |
-| durée médiane (s) | 63.01 | 45.37 | 76.85 |
-| 1 tour sur 10 au-delà de (s) | 110.72 | 139.09 | 115.54 |
-| durée max (s) | 212.3 | 214.02 | 131.76 |
-| premier mot médian (s) | 63.01 | 41.08 | 71.73 |
-| premier mot, 1 sur 10 (s) | 110.72 | 129.44 | 112.32 |
-| coût total (USD) | 1.9042 | 1.1706 | 1.2017 |
-| coût moyen d'un tour (USD) | 0.1269 | 0.078 | 0.0801 |
-| appels au cerveau par tour | 3.13 | 2.93 | 3 |
-| GLM basculé chez Mistral | 0 | 0 | 0 |
-| tours sans recherche | 0 | 0 | 0 |
-| court-circuit du filtre | 0 | 0 | 0 |
-| écoles nommées non lues | {"N-01.0": ["licence droit Assas Paris 2", "double licence droit économie Dauphine", "Dauphine licence"], "N-02.0": ["Clisson"], "N-03.0": ["Gobelins animation"], "N-07.0": ["BUT médecine"]} | {"N-03.0": ["Gobelins animation"]} | {"N-01.0": ["Dauphine"], "N-03.0": ["Gobelins animation"], "N-08.0": ["INSA Lyon ingénieur"]} |
-| décisions (série, rien, plafond) | {"serie": 0, "rien": 0, "plafond": 0} | {"serie": 11, "rien": 4, "plafond": 0} | {"serie": 8, "rien": 7, "plafond": 0} |
-| repasses | {} | {} | {} |
-| appels finis sur length | 1 : N-03.0 | 0 | 1 : N-11.1 |
+| Mesure | prod | ch | cm | l4 |
+|---|---|---|---|---|
+| tours | 15 | 15 | 15 | 15 |
+| pannes | 0 | 0 | 0 | 0 |
+| réponses de secours | 1 : N-03.0 | 1 : N-09.0 | 0 | 0 |
+| échéances | 1 : N-03.0 | 1 : N-09.0 | 0 | 0 |
+| réponses vides | 0 | 0 | 0 | 0 |
+| durée médiane (s) | 63.01 | 45.37 | 76.85 | 49.82 |
+| 1 tour sur 10 au-delà de (s) | 110.72 | 139.09 | 115.54 | 73.83 |
+| durée max (s) | 212.3 | 214.02 | 131.76 | 129.28 |
+| premier mot médian (s) | 63.01 | 41.08 | 71.73 | 44.96 |
+| premier mot, 1 sur 10 (s) | 110.72 | 129.44 | 112.32 | 64.35 |
+| coût total (USD) | 1.9042 | 1.1706 | 1.2017 | 0.3819 |
+| coût total, prix haut de Large 4 (USD) | 1.9042 | 1.1706 | 1.2017 | 0.7431 |
+| coût moyen d'un tour (USD) | 0.1269 | 0.078 | 0.0801 | 0.0255 |
+| appels au cerveau par tour | 3.13 | 2.93 | 3 | 2.87 |
+| GLM basculé chez Mistral | 0 | 0 | 0 | 0 |
+| tours sans recherche | 0 | 0 | 0 | 0 |
+| court-circuit du filtre | 0 | 0 | 0 | 0 |
+| écoles nommées non lues | {"N-01.0": ["licence droit Assas Paris 2", "double licence droit économie Dauphine", "Dauphine licence"], "N-02.0": ["Clisson"], "N-03.0": ["Gobelins animation"], "N-07.0": ["BUT médecine"]} | {"N-03.0": ["Gobelins animation"]} | {"N-01.0": ["Dauphine"], "N-03.0": ["Gobelins animation"], "N-08.0": ["INSA Lyon ingénieur"]} | {"N-02.0": ["CPGE Clisson lycée Notre-Dame"], "N-03.0": ["Gobelins école animation image cinéma d'animation Paris"], "N-07.0": ["BUT médecine Toulouse"]} |
+| décisions (série, rien, plafond) | {"serie": 0, "rien": 0, "plafond": 0} | {"serie": 11, "rien": 4, "plafond": 0} | {"serie": 8, "rien": 7, "plafond": 0} | {"serie": 0, "rien": 0, "plafond": 0} |
+| repasses | {} | {} | {} | {} |
+| appels finis sur length | 1 : N-03.0 | 0 | 1 : N-11.1 | 0 |
 
 | Bras | Appel | n | Durée médiane ; max (s) | Sortie moyenne | Texte moyen (caractères) |
 |---|---|---|---|---|---|
@@ -36,26 +37,29 @@ Tours neufs (3 bras, même heure) : 45 tours. Aucune note ni verdict ici.
 | cm | decision | 15 | 16.99 ; 103.28 | 3952 | 115 |
 | cm | redaction | 7 | 13.44 ; 58.15 | 3447 | 1465 |
 | cm | redaction_apres_relance | 8 | 29.86 ; 59.96 | 7585 | 2500 |
+| l4 | plan | 15 | 5.76 ; 16.89 | 575 | 0 |
+| l4 | redaction | 15 | 10.08 ; 34.24 | 1079 | 267 |
+| l4 | redaction_apres_relance | 13 | 28.65 ; 114.37 | 2529 | 2126 |
 
-| Tour | prod : durée, coût | ch : durée, coût | cm : durée, coût |
-|---|---|---|---|
-| N-01.0 | 88.61 s, 0.124294 | 62.82 s, 0.083948 | 100.55 s, 0.111958 |
-| N-01.1 | 11.58 s, 0.044318 | 36.08 s, 0.047209 | 23.07 s, 0.047 |
-| N-02.0 | 106.34 s, 0.170415 | 41.91 s, 0.063561 | 85.78 s, 0.093429 |
-| N-03.0 | 212.3 s, 0.263676 | 139.09 s, 0.124022 | 45.56 s, 0.064965 |
-| N-04.0 | 44.3 s, 0.105218 | 18.46 s, 0.057133 | 76.85 s, 0.065654 |
-| N-05.0 | 24.8 s, 0.124244 | 54.69 s, 0.054107 | 87.17 s, 0.083391 |
-| N-06.0 | 8.49 s, 0.04186 | 31.32 s, 0.050347 | 20.34 s, 0.04245 |
-| N-07.0 | 100.23 s, 0.204407 | 45.37 s, 0.060775 | 100.45 s, 0.061721 |
-| N-08.0 | 23.49 s, 0.083991 | 12.47 s, 0.046822 | 33.42 s, 0.055466 |
-| N-09.0 | 93.21 s, 0.139389 | 214.02 s, 0.09154 | 59.27 s, 0.071494 |
-| N-10.0 | 25.99 s, 0.065555 | 31.88 s, 0.060027 | 44.59 s, 0.069909 |
-| N-11.0 | 110.72 s, 0.169322 | 133.13 s, 0.16323 | 115.54 s, 0.14944 |
-| N-11.1 | 63.01 s, 0.091992 | 76.35 s, 0.115369 | 131.76 s, 0.154213 |
-| N-12.0 | 108.23 s, 0.196206 | 66.87 s, 0.088291 | 79.62 s, 0.072345 |
-| N-12.1 | 31.78 s, 0.079334 | 25.19 s, 0.06426 | 44.13 s, 0.058296 |
+| Tour | prod : durée, coût | ch : durée, coût | cm : durée, coût | l4 : durée, coût |
+|---|---|---|---|---|
+| N-01.0 | 88.61 s, 0.124294 | 62.82 s, 0.083948 | 100.55 s, 0.111958 | 50.46 s, 0.02557 |
+| N-01.1 | 11.58 s, 0.044318 | 36.08 s, 0.047209 | 23.07 s, 0.047 | 49.82 s, 0.026553 |
+| N-02.0 | 106.34 s, 0.170415 | 41.91 s, 0.063561 | 85.78 s, 0.093429 | 60.34 s, 0.025797 |
+| N-03.0 | 212.3 s, 0.263676 | 139.09 s, 0.124022 | 45.56 s, 0.064965 | 55.99 s, 0.023587 |
+| N-04.0 | 44.3 s, 0.105218 | 18.46 s, 0.057133 | 76.85 s, 0.065654 | 129.28 s, 0.030144 |
+| N-05.0 | 24.8 s, 0.124244 | 54.69 s, 0.054107 | 87.17 s, 0.083391 | 61.05 s, 0.023131 |
+| N-06.0 | 8.49 s, 0.04186 | 31.32 s, 0.050347 | 20.34 s, 0.04245 | 10.95 s, 0.005689 |
+| N-07.0 | 100.23 s, 0.204407 | 45.37 s, 0.060775 | 100.45 s, 0.061721 | 32.44 s, 0.036757 |
+| N-08.0 | 23.49 s, 0.083991 | 12.47 s, 0.046822 | 33.42 s, 0.055466 | 21.56 s, 0.019971 |
+| N-09.0 | 93.21 s, 0.139389 | 214.02 s, 0.09154 | 59.27 s, 0.071494 | 73.83 s, 0.027259 |
+| N-10.0 | 25.99 s, 0.065555 | 31.88 s, 0.060027 | 44.59 s, 0.069909 | 37.92 s, 0.02678 |
+| N-11.0 | 110.72 s, 0.169322 | 133.13 s, 0.16323 | 115.54 s, 0.14944 | 49.2 s, 0.0273 |
+| N-11.1 | 63.01 s, 0.091992 | 76.35 s, 0.115369 | 131.76 s, 0.154213 | 65.55 s, 0.033385 |
+| N-12.0 | 108.23 s, 0.196206 | 66.87 s, 0.088291 | 79.62 s, 0.072345 | 44.98 s, 0.026066 |
+| N-12.1 | 31.78 s, 0.079334 | 25.19 s, 0.06426 | 44.13 s, 0.058296 | 40.09 s, 0.023891 |
 
-12 anciennes (combo seul ; référence du 02/11 : vérificateur actif, 120 s, pas la v2v) : 24 tours.
+12 anciennes (combo seul ; référence du 02/11 : vérificateur actif, 120 s, pas la v2v) : 25 tours.
 
 | Mesure | ch | cm |
 |---|---|---|
@@ -70,6 +74,7 @@ Tours neufs (3 bras, même heure) : 45 tours. Aucune note ni verdict ici.
 | premier mot médian (s) | 32.44 | 54.12 |
 | premier mot, 1 sur 10 (s) | 63.25 | 126.73 |
 | coût total (USD) | 0.8994 | 0.9987 |
+| coût total, prix haut de Large 4 (USD) | 0.8994 | 0.9987 |
 | coût moyen d'un tour (USD) | 0.0749 | 0.0832 |
 | appels au cerveau par tour | 3 | 3 |
 | GLM basculé chez Mistral | 0 | 0 |
@@ -121,6 +126,10 @@ cm, 12 tours :
 - V-INF-05.0 : 10 fiches lues ; dit ne pas avoir lu : False ; EPITA écrit 6 fois, Efrei 6 fois
 - V-SAN-07.0 (observé, non forcé) : La Martinière citée : False ; recherches sur Lyon sans erreur : 1, en erreur : 2
 - V-INF-17.0 : plan ['mettre_a_jour_profil', 'chercher_connaissance'], repasse None, décision serie, recherches ['chercher_connaissance', 'chercher_connaissance']
+
+B383, rejeu de V-INF-20.0 sur Large 4 :
+- plan ['chercher_formations', 'metiers', 'chercher_connaissance'] ; relance ['chercher_formations', 'chercher_formations', 'metiers', 'chercher_connaissance', 'chercher_masters'] ; chemin corrigé exercé (première rédaction sans outils) : False
+- appels ['plan', 'redaction', 'redaction_apres_relance'] ; réponse 2940 caractères ; secours None ; 45.79 s ; 0.034736 USD, 0.067473 au prix haut
 
 Ce que la garde de la route ferait (le banc joue le pipeline) :
 - rien

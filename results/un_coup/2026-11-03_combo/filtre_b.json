@@ -501,6 +501,24 @@
   ]
  },
  {
+  "id": "V-INF-20.0",
+  "bras": "l4",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 9,
+  "regles": [
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct"
+  ]
+ },
+ {
   "id": "V-INF-01.0",
   "bras": "m_02_11",
   "secours": false,

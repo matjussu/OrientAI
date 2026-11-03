@@ -1,0 +1,14 @@
+{
+ "cas": "V-INF-20.0, plan réel à 6 recherches du 02/11",
+ "secondes": 31.13,
+ "fournisseur": "mistral",
+ "modele": "mistral-large-4",
+ "entree": 13806,
+ "cache": 0,
+ "sortie": 3928,
+ "cout_usd": 0.017913,
+ "outils_declares": false,
+ "appels_d_outils": [],
+ "caracteres_texte": 2009,
+ "texte": "Plusieurs voies mènent à la cybersécurité après le bac : le BTS CIEL dont le nom porte la cybersécurité, la voie BUT ou licence d'informatique suivie d'un master, et des formations en alternance.\n\n**La voie la plus directe : le BTS CIEL**\n- BTS Cybersécurité, Informatique et réseaux, Électronique : 2 ans en lycée, en option A « Informatique et réseaux » (celle qui vise la cyber) ou option B « Électronique et réseaux ».\n- J'en ai trouvé 510 formations portant « cyber » dans leur nom dans mes sources ; sur les 50 premières, presque toutes sont ce BTS, proposé dans des dizaines de lycées.\n- Taux d'accès (part des candidats ayant reçu une proposition, session 2025) : il varie beaucoup d'un lycée à l'autre, par exemple 6 % à Villepinte [[psup:11274]] et 80 % à Saint-Laurent-sur-Sèvre [[psup:10493]]. Ce n'est pas une chance d'être admis, juste la part des candidats reçus.\n\n**La voie longue : BUT, licence, école d'ingénieurs**\n- BUT Informatique (3 ans en IUT) ou licence Informatique (3 ans à l'université), puis master (2 ans) : la spécialisation cyber se fait souvent au niveau master. Je n'ai pas de master nommé « cyber » dans ce que j'ai lu : cherche les masters cybersécurité sur MonMaster.\n- École d'ingénieurs avec prépa intégrée : 5 ans après le bac.\n- Le BTS SIO (Services informatiques aux organisations, 2 ans) est aussi une porte vers l'administration systèmes et réseaux.\n\n**En alternance dès le bac**\n- Technicien d'infrastructure informatique et sécurité (Bac+2) en apprentissage, Isitech-Isicom à Lyon : 20 places en session 2025, gratuit pour l'apprenti [[psup_app:33556]]. L'insertion des formations en apprentissage n'est pas publiée dans mes sources.\n\n**Les métiers que tu vises**\n- analyste SOC, architecte en cybersécurité, expert/e en sécurité informatique, gestionnaire de crise cyber.\n\nTu es en quelle filière de bac, avec quelles spécialités ?\nTu cherches dans quelle ville ou région ?\n\nTu veux que je compare le BTS CIEL option A avec le BUT Informatique près de chez toi ?"
+}

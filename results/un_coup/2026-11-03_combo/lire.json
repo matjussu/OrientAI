@@ -9,6 +9,7 @@
    "premier_mot_median": 63.01,
    "premier_mot_p90": 110.72,
    "cout_total": 1.9042,
+   "cout_total_prix_haut": 1.9042,
    "cout_moyen": 0.1269,
    "appels_par_tour": 3.13,
    "secours": [
@@ -65,6 +66,7 @@
    "premier_mot_median": 41.08,
    "premier_mot_p90": 129.44,
    "cout_total": 1.1706,
+   "cout_total_prix_haut": 1.1706,
    "cout_moyen": 0.078,
    "appels_par_tour": 2.93,
    "secours": [
@@ -129,6 +131,7 @@
    "premier_mot_median": 71.73,
    "premier_mot_p90": 112.32,
    "cout_total": 1.2017,
+   "cout_total_prix_haut": 1.2017,
    "cout_moyen": 0.0801,
    "appels_par_tour": 3,
    "secours": [],
@@ -187,6 +190,66 @@
      "texte_moyen": 2500
     }
    }
+  },
+  "l4": {
+   "tours": 15,
+   "pannes": [],
+   "duree_mediane": 49.82,
+   "duree_p90": 73.83,
+   "duree_max": 129.28,
+   "premier_mot_median": 44.96,
+   "premier_mot_p90": 64.35,
+   "cout_total": 0.3819,
+   "cout_total_prix_haut": 0.7431,
+   "cout_moyen": 0.0255,
+   "appels_par_tour": 2.87,
+   "secours": [],
+   "echeances": [],
+   "vides": [],
+   "appels_mistral_du_cerveau": 0,
+   "sans_recherche": [],
+   "court_circuit": [],
+   "ecoles_non_lues": {
+    "N-02.0": [
+     "CPGE Clisson lycée Notre-Dame"
+    ],
+    "N-03.0": [
+     "Gobelins école animation image cinéma d'animation Paris"
+    ],
+    "N-07.0": [
+     "BUT médecine Toulouse"
+    ]
+   },
+   "decisions": {
+    "serie": 0,
+    "rien": 0,
+    "plafond": 0
+   },
+   "repasses": {},
+   "fin_length": [],
+   "roles": {
+    "plan": {
+     "n": 15,
+     "duree_mediane": 5.76,
+     "duree_max": 16.89,
+     "sortie_moyenne": 575,
+     "texte_moyen": 0
+    },
+    "redaction": {
+     "n": 15,
+     "duree_mediane": 10.08,
+     "duree_max": 34.24,
+     "sortie_moyenne": 1079,
+     "texte_moyen": 267
+    },
+    "redaction_apres_relance": {
+     "n": 13,
+     "duree_mediane": 28.65,
+     "duree_max": 114.37,
+     "sortie_moyenne": 2529,
+     "texte_moyen": 2126
+    }
+   }
   }
  },
  "anciens": {
@@ -199,6 +262,7 @@
    "premier_mot_median": 32.44,
    "premier_mot_p90": 63.25,
    "cout_total": 0.8994,
+   "cout_total_prix_haut": 0.8994,
    "cout_moyen": 0.0749,
    "appels_par_tour": 3,
    "secours": [],
@@ -255,6 +319,7 @@
    "premier_mot_median": 54.12,
    "premier_mot_p90": 126.73,
    "cout_total": 0.9987,
+   "cout_total_prix_haut": 0.9987,
    "cout_moyen": 0.0832,
    "appels_par_tour": 3,
    "secours": [],
@@ -303,5 +368,5 @@
    }
   }
  },
- "total_usd": 6.1747
+ "total_usd": 6.5913
 }

@@ -3,7 +3,8 @@
  "bras": {
   "prod": "prod v2v (GLM 5.3, Scaleway, observation, 210 s)",
   "ch": "plan et décision GLM 5.3, rédaction Flash high",
-  "cm": "plan et décision GLM 5.3, rédaction Flash max"
+  "cm": "plan et décision GLM 5.3, rédaction Flash max",
+  "l4": "Mistral Large 4 (high), seul, joué après les 3 autres"
  },
  "questions": [
   {
@@ -104,6 +105,42 @@
      "reponse_vide": false,
      "panne": null,
      "garde_rendu": null
+    },
+    {
+     "bras": "l4",
+     "nom": "Mistral Large 4 (high), seul, joué après les 3 autres",
+     "joue": "après les autres bras, autre heure",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Les deux te mènent au master de droit, qui est la voie vers le barreau : la double licence droit-éco n'est pas nécessaire pour devenir avocate, c'est un plus seulement si l'économie t'intéresse vraiment et que tu vises plutôt le droit des affaires.\n\n**Ce que j'ai trouvé dans mes sources**\n- Licence Droit à Paris 2 Panthéon-Assas : Licence - Droit. La même licence existe à l'antenne de Melun : formation non sélective, 530 places et un taux d'accès de 44 % en session 2025, c'est-à-dire que 44 % des candidats ont reçu une proposition.\n- Double licence Droit / Économie et gestion : elle existe à Assas Paris, mais aussi à Nanterre, Paris Cité, Sorbonne Paris Nord et Cergy. À Dauphine, je n'ai trouvé dans mes sources que la 3e année Droit-Management (40 places selon l'université) : la double licence droit-éco de Dauphine en première année n'y est pas, regarde-la sur Parcoursup ou sur le site de Dauphine.\n\n**Insertion après une licence de droit**\nPart des diplômés de la mention Droit en emploi salarié en France 12 mois après le diplôme (promotion 2024) : 51 % au niveau national ; à l'université Paris-Panthéon-Assas, 38 % sur 101 diplômés sortis des études, les 1336 autres ayant poursuivi leurs études. La plupart des diplômés de droit continuent en master, ce qui est le parcours normal vers le barreau.\n\n**Le parcours d'avocate**\nJe n'ai pas la fiche métier « avocat » dans mes sources, donc je ne te donne pas le détail du chemin (master requis, école des avocats, examen) : le parcours type passe par une licence de 3 ans puis un master de 2 ans, et la fiche Onisep du métier d'avocat te dira la suite exacte.\n\nTu veux que je compare la double licence droit-éco d'Assas avec la licence droit de Paris ?",
+     "fiches_montrees": [
+      "Licence - Droit, Université Paris Panthéon Assas, Paris",
+      "Licence - Droit, Université Panthéon- Assas Paris2 - Antenne Melun, Melun",
+      "Double licence - Droit / Economie et gestion -, Université Paris Panthéon Assas, Paris",
+      "Double licence - Droit / Economie et gestion - Double licence mention Droit - mention Economie et gestion, Université Paris Nanterre, Nanterre",
+      "Double licence - Droit / Economie et gestion - Droit / Economie et gestion, Université Paris Cité, Paris",
+      "Double licence - Droit / Economie et gestion - Double Licence Droit - Economie et gestion, Université Sorbonne Paris Nord, Villetaneuse",
+      "Double licence - Droit / Economie et gestion - Double licence Droit / Economie et gestion, CY Cergy Paris Université, Cergy",
+      "Droit-Management et gestion des organisations (double licence) - 3e année de Licence, Université Paris Dauphine - PSL, Paris"
+     ],
+     "duree_s": 50.46,
+     "premier_mot_s": 44.46,
+     "cout_usd": 0.02557,
+     "appels": 3,
+     "recherches": [
+      "trouver_formation",
+      "trouver_formation",
+      "metiers",
+      "chercher_connaissance",
+      "trouver_formation",
+      "trouver_formation"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
     }
    ]
   },
@@ -181,6 +218,33 @@
       "chercher_connaissance"
      ],
      "relances": 0,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "l4",
+     "nom": "Mistral Large 4 (high), seul, joué après les 3 autres",
+     "joue": "après les autres bras, autre heure",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Après la licence, le chemin est fixé par la loi : un master de droit de 2 ans, puis l'entrée à l'école des avocats (CRFPA), 18 mois de formation et l'examen du CAPA, qui donne le droit d'exercer.\n\n**Le master de droit**\n- Ta licence Droit ouvre droit à 72 mentions de master compatibles, dont Droit des affaires, Droit privé, Droit pénal et sciences criminelles, Justice, procès et procédures, Droit international .\n- La candidature se fait sur MonMaster, sur dossier : les capacités d'accueil en M1 sont limitées et il n'y a pas de priorité géographique, l'examen des candidatures se fait sur le mérite académique (MonMaster). Le taux d'accès affiché sur chaque master, c'est la part des candidats qui ont reçu une proposition l'an dernier (MonMaster).\n- Il y a un filet de sécurité : tout titulaire d'une licence a droit à une poursuite d'études en master (MonMaster) ; si tu n'as aucune réponse positive en M1 après au moins 5 candidatures dans 2 mentions et 2 établissements différents, le recteur doit te présenter 3 propositions d'admission.\n\n**L'école des avocats et le CAPA**\n- L'examen d'accès au CRFPA exige d'avoir validé les 60 premiers crédits d'un master en droit, c'est-à-dire le M1.\n- La formation au CRFPA dure 18 mois et se termine par le CAPA.\n- Depuis le 1er janvier 2025, exercer comme avocate exige d'être titulaire d'un master 2 en droit et du CAPA.\n\n**C'est dur ?**\nLes deux moments sélectifs sont l'entrée en master (sur dossier, places limitées) et le concours d'entrée au CRFPA, puis le CAPA. Je n'ai pas dans mes sources le taux de réussite au CAPA ni le nombre de places au CRFPA : ces chiffres sont publiés par le Conseil national des barreaux et le ministère de la Justice.\n\nTu veux que je regarde les masters de droit des affaires à Paris pour voir lesquels préparent le plus directement au CRFPA ?\n\nSources :\n- MonMaster : « La candidature — La plateforme nationale des masters », https://information.monmaster.gouv.fr/candidater/ (relevé le 2026-09-27)\n- MonMaster : « La plateforme Mon Master — La plateforme nationale des masters », https://information.monmaster.gouv.fr/la-plateforme-mon-master/ (relevé le 2026-09-27)\n- Conseil national des barreaux : « L'examen d'accès au CRFPA », https://www.cnb.avocat.fr/l-examen-d-acces-au-crfpa (relevé le 2026-10-27)\n- Conseil national des barreaux : « Toutes les conditions d'accès à la profession », https://www.cnb.avocat.fr/fr/toutes-les-conditions-dacces-la-profession (relevé le 2026-10-27)",
+     "fiches_montrees": [],
+     "duree_s": 49.82,
+     "premier_mot_s": 47.27,
+     "cout_usd": 0.026553,
+     "appels": 3,
+     "recherches": [
+      "metiers",
+      "chercher_connaissance",
+      "chercher_connaissance",
+      "metiers",
+      "metiers",
+      "suites"
+     ],
+     "relances": 1,
      "reponse_de_secours": false,
      "reponse_vide": false,
      "panne": null,
@@ -289,6 +353,38 @@
       "chercher_connaissance",
       "chercher_formations",
       "lire_fiche"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "l4",
+     "nom": "Mistral Large 4 (high), seul, joué après les 3 autres",
+     "joue": "après les autres bras, autre heure",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Avec maths et physique-chimie en terminale, les deux filières te sont ouvertes : la MPSI garde le cap sur les maths et mène surtout en MP en deuxième année, la PCSI met plus de chimie et mène en PC ou en PSI.\n\n**MPSI ou PCSI ?**\n- La MPSI conduit en seconde année à la classe MP, ou à la PSI (avec l'option sciences de l'ingénieur) ou à la MPI (Légifrance).\n- La PCSI conduit en seconde année à la classe PC ou à la PSI, selon l'option choisie en deuxième période (physique-chimie ou physique et sciences de l'ingénieur) (Légifrance).\n- Ton profil (15 de moyenne, spé maths et physique-chimie) correspond aux deux : la moyenne situe, elle ne décide pas. Le choix se fait sur ce que tu préfères entre maths poussées et chimie.\n\n**À Nantes**\nPlaces et taux d'accès (part des candidats ayant reçu une proposition, session 2025) :\n- MPSI, lycée Clemenceau : 95 places, taux d'accès 11 %\n- PCSI, lycée Clemenceau : 143 places, taux d'accès 24 %\n- MPSI, lycée Saint-Stanislas : 48 places, taux d'accès 28 %\n- PCSI, lycée Saint-Stanislas : 48 places, taux d'accès 41 %\n\nLe taux d'accès n'est pas une chance d'être admis : c'est la part des candidats de la session 2025 qui ont reçu une proposition.\n\n**Clisson**\nJe n'en trouve pas dans mes sources : j'ai cherché les 21 CPGE de Loire-Atlantique et aucune n'est à Clisson. Regarde sur Parcoursup s'il existe une prépa à Clisson ou dans les communes voisines.\n\nTu veux que je compare la MPSI et la PCSI de Clemenceau avec celles de Saint-Stanislas ?\n\nSources :\n- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles, accessibles aux titulaires d'un baccalauréat ou d'un titre admis en équivalence ou d'une dispense - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)",
+     "fiches_montrees": [
+      "CPGE - MPSI, Lycée général Clemenceau, Nantes",
+      "CPGE - PCSI, Lycée général Clemenceau, Nantes",
+      "CPGE - MPSI, LGT Saint-Stanislas, Nantes",
+      "CPGE - PCSI, LGT Saint-Stanislas, Nantes"
+     ],
+     "duree_s": 60.34,
+     "premier_mot_s": 51.54,
+     "cout_usd": 0.025797,
+     "appels": 3,
+     "recherches": [
+      "chercher_formations",
+      "chercher_connaissance",
+      "chercher_connaissance",
+      "chercher_formations",
+      "trouver_formation",
+      "chercher_connaissance"
      ],
      "relances": 1,
      "reponse_de_secours": false,
@@ -417,6 +513,39 @@
      "reponse_vide": false,
      "panne": null,
      "garde_rendu": null
+    },
+    {
+     "bras": "l4",
+     "nom": "Mistral Large 4 (high), seul, joué après les 3 autres",
+     "joue": "après les autres bras, autre heure",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Je n'ai pas les Gobelins dans mes sources : l'école n'apparaît pas sur Parcoursup, et je n'ai ni ses épreuves d'admission ni son tarif. Pour une école privée qui délivre son propre diplôme, c'est elle qui fixe librement ses droits d'inscription et c'est directement auprès d'elle qu'il faut candidater (Service-public.fr) — regarde la page admissions de son site. En revanche, à Paris, plusieurs formations en cinéma d'animation sont accessibles dès le bac via Parcoursup.\n\n**Formations en animation à Paris, accessibles après le bac**\nTaux d'accès = part des candidats de la session 2025 ayant reçu une proposition (ce n'est pas une chance d'admission) :\n- DN MADE Animation, spécialité Cinéma d'animation 2D, lycée Estienne : 12 places et un taux d'accès de 1 %\n- DN MADE Animation, spécialité Cinéma d'animation 3D, lycée Estienne : 12 places et un taux d'accès de 1 %\n- DN MADE Animation, spécialité Cinéma d'animation au service de la fiction, Institut Sainte-Geneviève : 16 places et un taux d'accès de 8 %\n- DN MADE Animation, spécialité Cinéma d'animation au service du réel, Institut Sainte-Geneviève : 16 places et un taux d'accès de 18 %\n- Études supérieures en film d'animation Bac+3, ESRA Paris : 30 places et un taux d'accès de 44 %\n\n**Ce que ça coûte**\n- Le DN MADE est un diplôme national de grade licence : droits d'inscription 2026-2027 de 178 € au taux normal, 118 € au taux réduit, et exonération totale si tu es boursier du gouvernement français (Service-public.fr)\n- L'ESRA et les Gobelins sont des écoles privées : leur tarif n'est pas publié dans mes sources, chaque établissement le fixe librement (Service-public.fr) — demande-le directement à l'école\n\nJe n'ai pas le montant des frais de scolarité des Gobelins : regarde la page « admissions et tarifs » du site de l'école.\n\nTu veux que je compare le DN MADE 2D du lycée Estienne avec la formation de l'ESRA ?\n\nSources :\n- Service-public.fr : « Coût d'une inscription dans l'enseignement supérieur - Cas général | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2 (relevé le 2026-09-27)\n- Service-public.fr : « Coût d'une inscription dans l'enseignement supérieur - Boursier | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/0 (relevé le 2026-09-27)",
+     "fiches_montrees": [
+      "DN MADE - Animation - Spécialité : Cinéma d'Animation 2D, Lycée Estienne Esaig, Paris",
+      "DN MADE - Animation - Spécialité : Cinéma d'animation 3D, Lycée Estienne Esaig, Paris",
+      "DN MADE - Animation - Spécialité : Cinéma d'animation au service de la fiction, Institut Sainte-Genevieve, Paris",
+      "DN MADE - Animation - Spécialité : Cinéma d'animation au service du réel, Institut Sainte-Genevieve, Paris",
+      "Formation des écoles supérieure d'art Bac + 3 - Etudes Supérieures en Film d'Animation, ESRA - Paris, Paris"
+     ],
+     "duree_s": 55.99,
+     "premier_mot_s": 52.21,
+     "cout_usd": 0.023587,
+     "appels": 3,
+     "recherches": [
+      "trouver_formation",
+      "chercher_connaissance",
+      "chercher_connaissance",
+      "chercher_formations",
+      "chercher_formations",
+      "chercher_connaissance"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
     }
    ]
   },
@@ -505,6 +634,36 @@
       "trouver_formation",
       "chercher_connaissance",
       "lire_fiche"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "l4",
+     "nom": "Mistral Large 4 (high), seul, joué après les 3 autres",
+     "joue": "après les autres bras, autre heure",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Concrètement, Paris ou Rennes ne changent pas le type de diplôme visé — les deux sont des instituts d'études politiques publics qui délivrent des diplômes propres et forment aux cadres des secteurs public, parapublic et privé — mais ça change la sélectivité d'accès, le coût, et la procédure, puisque chaque IEP recrute après vérification des aptitudes et des connaissances selon son propre règlement, Sciences Po Paris fixant même lui-même ses conditions d'admission.\n\n**L'accès**\nTaux d'accès (part des candidats ayant reçu une proposition, session 2025 — ce n'est pas ta chance individuelle d'être admis) :\n- Bachelor du Collège universitaire de Sciences Po Paris : 5 %\n- Cursus général de l'IEP de Rennes : 15 %\n\nPlaces (session 2025) : 270 à Paris, 150 à Rennes. Candidats en phase principale (session 2024) : 6 088 à Paris, 12 363 à Rennes. Parmi les candidats de terminale pouvant recevoir une proposition, 100 % sont de la série générale dans les deux. À Rennes, 28 % des admis néo-bacheliers viennent de l'académie de Rennes — ce qui ne dit pas que les autres académies sont refusées.\n\n**Le profil des admis** (admis néo-bacheliers, session 2025) :\n- Paris : 56 % de mention très bien et 33 % de très bien avec félicitations, 10 % de mention bien\n- Rennes : 61 % de très bien et 12 % avec félicitations, 26 % de mention bien\n\nAvec 16 de moyenne en bac général, ton profil est dans la cible des deux, sans que ça fasse un verdict.\n\n**Le coût**\n- Paris : de 0 à 44 700 € en 2026, soit de 0 à 14 900 € par an pour le bachelor, calculés selon le revenu des parents quand la résidence fiscale est dans l'Espace économique européen\n- Rennes : je n'ai pas le montant dans mes sources — regarde sur le site de Sciences Po Rennes.\n\nSi tu es boursier, tu es exonéré des droits d'inscription (Service-public.fr). Dans les deux instituts, 12 % des admis néo-bacheliers sont boursiers (session 2025).\n\n**Ce qui est identique**\nLes deux sont des formations sélectives, publiques, sans alternance (session 2025). Sur Parcoursup, la fiche de Paris que j'ai lue décrit un bachelor de 3 ans conférant le grade de licence ; celle de Rennes, un cursus général au grade de master.\n\n**Ce que je n'ai pas dans mes sources**\nLes modalités précises du concours de chaque institut (épreuves, calendrier), les différences de programme entre les deux campus (troisième année à l'étranger, spécialisations), le coût exact à Rennes et l'insertion professionnelle de ces formations : tout ça se trouve sur les sites de Sciences Po Paris et de Sciences Po Rennes.\n\nTu veux que je compare l'IEP de Rennes avec un autre IEP de région, comme Lille ou Lyon ?\n\nSources :\n- Service-public.fr : « Coût d'une inscription dans l'enseignement supérieur - Boursier | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/0 (relevé le 2026-09-27)\n- Légifrance (copie codes.droit.org, à jour au 16/10/2026) : « Code de l'éducation », https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml (relevé le 2026-10-27)",
+     "fiches_montrees": [
+      "Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Bachelor du Collège universitaire de Sciences Po, Institut d'études politiques de Paris - Sciences Po, Paris",
+      "Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Cursus général, Sciences Po Rennes – Institut d'études politiques, Rennes"
+     ],
+     "duree_s": 129.28,
+     "premier_mot_s": 118.32,
+     "cout_usd": 0.030144,
+     "appels": 3,
+     "recherches": [
+      "trouver_formation",
+      "trouver_formation",
+      "chercher_connaissance",
+      "lire_fiche",
+      "chercher_connaissance",
+      "chercher_connaissance"
      ],
      "relances": 1,
      "reponse_de_secours": false,
@@ -618,6 +777,43 @@
      "reponse_vide": false,
      "panne": null,
      "garde_rendu": null
+    },
+    {
+     "bras": "l4",
+     "nom": "Mistral Large 4 (high), seul, joué après les 3 autres",
+     "joue": "après les autres bras, autre heure",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Oui, c'est tout à fait possible : le diplôme d'État d'éducateur spécialisé (DEES) n'est pas réservé aux bacs généraux. Tout titulaire du bac — général, technologique ou professionnel, donc bac pro ASSP compris — peut candidater, et la sélection se fait sur dossier et entretien via Parcoursup.\n\n**Le diplôme**\n- 3 ans de formation pour les titulaires du bac, niveau bac + 3, six semestres et 180 crédits européens, et le DEES confère le grade de licence.\n- C'est le diplôme d'État exigé pour exercer le métier d'éducateur spécialisé.\n- La durée de la formation peut varier selon les diplômes déjà détenus, donc ton bac pro ASSP peut jouer en ta faveur auprès des écoles.\n- Le DEES se prépare en formation initiale, en apprentissage ou en formation continue, et aussi par la VAE.\n\n**Les écoles de DEES autour de Lille** (taux d'accès = part des candidats ayant reçu une proposition, session 2025 ; ce n'est pas une chance individuelle) :\n- Lille, École européenne supérieure en travail social – école d'éducateurs spécialisés de Lille : 34 places, taux d'accès 30 % ; existe aussi en apprentissage avec 10 places.\n- Loos (3,5 km), IRTS HDF – site Métropole lilloise : 45 places, taux d'accès 37 % ; en apprentissage : 100 places.\n- Avion (30 km), AFERTES : 20 places, taux d'accès 52 % ; EESTS d'Avion : 10 places, taux d'accès 25 %.\n- Arras (42 km), IRTS HDF – site Artois : 19 places, taux d'accès 22 % ; AFERTES Arras : 36 places, taux d'accès 52 %.\n- Anzin (44 km), IRTS Hauts-de-France – site Hainaut Cambrésis : 18 places, taux d'accès 32 %.\n\nParmi les 25 formations trouvées dans un rayon de 60 km autour de Lille, le coût de scolarité annuel va de 410 € à 627 € là où il est renseigné (8 formations sur 25).\n\nTu veux que je compare la voie en apprentissage avec la formation classique à Lille ou Loos ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)\n- Légifrance (copie codes.droit.org, à jour au 23/10/2026) : « Code de l'action sociale et des familles », https://codes.droit.org/payloads/Code%20de%20l%27action%20sociale%20et%20des%20familles.xml (relevé le 2026-10-27)\n- Légifrance (copie codes.droit.org, à jour au 16/10/2026) : « Code de l'éducation », https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml (relevé le 2026-10-27)",
+     "fiches_montrees": [
+      "D.E Educateur Spécialisé, ECOLE EUROPEENNE SUPERIEURE EN TRAVAIL SOCIAL ECOLE D'EDUCATEURS SPECIALISES DE LILLE, Lille",
+      "D.E Educateur Spécialisé - en apprentissage, ECOLE EUROPEENNE SUPERIEURE EN TRAVAIL SOCIAL ECOLE D'EDUCATEURS SPECIALISES DE LILLE, Lille",
+      "D.E Educateur Spécialisé, IRTS HDF - Site Métropole Lilloise, Loos",
+      "D.E Educateur Spécialisé - en apprentissage, IRTS HDF - Site Métropole Lilloise, Loos",
+      "D.E Educateur Spécialisé, AFERTES - Site d'Avion, Avion",
+      "D.E Educateur Spécialisé, EESTS - ECOLE EUROPEENNE SUPERIEURE EN TRAVAIL SOCIAL D'AVION, Avion",
+      "D.E Educateur Spécialisé, IRTS HDF - Site Artois, Arras",
+      "D.E Educateur Spécialisé, AFERTES, Arras",
+      "D.E Educateur Spécialisé, IRTS Hauts-de-France - Site Hainaut Cambrésis, Anzin"
+     ],
+     "duree_s": 61.05,
+     "premier_mot_s": 55.39,
+     "cout_usd": 0.023131,
+     "appels": 3,
+     "recherches": [
+      "chercher_formations",
+      "chercher_connaissance",
+      "chercher_connaissance",
+      "metiers",
+      "lire_fiche",
+      "chercher_connaissance"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
     }
    ]
   },
@@ -687,6 +883,29 @@
      "premier_mot_s": 18.57,
      "cout_usd": 0.04245,
      "appels": 3,
+     "recherches": [
+      "chercher_connaissance",
+      "chercher_connaissance"
+     ],
+     "relances": 0,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "l4",
+     "nom": "Mistral Large 4 (high), seul, joué après les 3 autres",
+     "joue": "après les autres bras, autre heure",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Non, c'est faux : il n'existe aucun seuil de moyenne — 14 ou autre — qui fasse refuser automatiquement un dossier en licence sur Parcoursup.\n\n**Qui décide vraiment**\n- Ce n'est jamais un algorithme de Parcoursup qui trie ton dossier : chaque formation a sa propre commission d'examen des vœux, faite d'enseignants, qui analyse les candidatures selon ses critères affichés sur sa fiche (Parcoursup).\n- Ce que voit cette commission : tes bulletins de première et de terminale, tes notes du bac, ta certification Pix, tes activités et la fiche Avenir de ton lycée (Parcoursup).\n\n**En licence non sélective**\n- Toutes les candidatures sont prises en compte, dans la limite des places disponibles. Si elles sont plus nombreuses que les places, la commission classe les dossiers, et les places sont proposées selon ce classement (Parcoursup). Ta moyenne compte dans ce classement, mais aucun chiffre ne vaut refus automatique.\n\n**Là où un refus existe**\n- Seules les formations sélectives peuvent répondre « non » à un vœu, sur décision de leur commission — pas à cause d'une moyenne minimale (Parcoursup).\n- En licence, il existe même une réponse « oui, avec aménagement » : une proposition d'admission accompagnée d'un dispositif pour renforcer tes compétences et réussir ta première année (Parcoursup).\n\nTa moyenne aide à situer ton dossier, elle ne fait jamais un verdict à elle seule. Tu veux que je regarde les taux d'accès des licences qui t'intéressent pour voir lesquelles sont les plus demandées ?\n\nSources :\n- Parcoursup : « Comment les formations examinent les candidatures ? | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357 (relevé le 2026-09-27)\n- Parcoursup : « Nos conseils pour la phase d'admission | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/nos-conseils-pour-la-phase-d-admission-3450 (relevé le 2026-09-27)",
+     "fiches_montrees": [],
+     "duree_s": 10.95,
+     "premier_mot_s": 8.05,
+     "cout_usd": 0.005689,
+     "appels": 2,
      "recherches": [
       "chercher_connaissance",
       "chercher_connaissance"
@@ -812,6 +1031,39 @@
      "reponse_vide": false,
      "panne": null,
      "garde_rendu": null
+    },
+    {
+     "bras": "l4",
+     "nom": "Mistral Large 4 (high), seul, joué après les 3 autres",
+     "joue": "après les autres bras, autre heure",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Il n'existe pas de « BUT médecine » à Toulouse : on n'entre pas en médecine directement après le bac. À Toulouse, on y accède en passant par le PASS (Parcours d'accès spécifique santé) ou une LAS, et c'est cette première année qui est sélective.\n\n**Le PASS de Toulouse, chiffres de la session 2025**\n- L'université Toulouse III propose 11 PASS à Toulouse, avec des taux d'accès (part des candidats ayant reçu une proposition) allant de 15 % à 40 % selon l'option choisie.\n- Par exemple, le PASS option Sciences de la vie : 23 % de taux d'accès, soit environ 1 candidat sur 4, avec 290 places pour 8 841 candidats. Les autres options lues : Droit 31 % (150 places), Histoire 29 % (30 places), Sciences du langage 15 % (36 places).\n- Ce taux n'est pas ta chance personnelle d'être admis : c'est la part de l'ensemble des candidats qui ont reçu une proposition.\n\n**La médecine elle-même, derrière le PASS**\n- Places en 2e année de médecine à Toulouse, selon l'université (numerus apertus 2025/2026) : 410 toutes voies confondues, dont 196 via le PASS.\n- Au niveau national, parmi les néo-bacheliers inscrits en PASS ou LAS en 2022, 29 % sont passés en médecine en 1 ou 2 ans (session 2024, chiffre national, pas celui de Toulouse).\n\n**Les règles d'accès en vigueur**\n- Deux candidatures maximum en tout à une filière santé, la seconde avec 60 crédits de plus ; s'inscrire en PASS compte comme l'une des deux, même sans candidater ensuite ; il faut valider au moins 10 crédits santé ; une seule filière dans une seule université par an.\n\n**Pour ta rentrée 2027**\n- Attention, le système change pour toi : à partir de la rentrée 2027, le PASS et la LAS seront remplacés par une « licence portail santé » unique en 3 blocs, annoncée mais pas encore en vigueur — aucun texte publié au Journal officiel au 10/10/2026, donc l'offre et les règles exactes de 2027 ne sont pas encore connues (Service-public.fr).\n\nTu veux que je compare les différentes options du PASS de Toulouse (sciences de la vie, droit, histoire, sciences du langage) avec leurs places et leurs taux d'accès ?\n\nSources :\n- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)\n- Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de l'éducation, articles R631-1 et R631-1-1 (version en vigueur depuis le 08/07/2024) », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/ (relevé le 2026-10-10)\n- Légifrance : « Arrêté du 4 novembre 2019 relatif à l'accès aux formations de médecine, de pharmacie, d'odontologie et de maïeutique (consolidé) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000039309386 (relevé le 2026-10-10)\n- Ministère de l'Enseignement supérieur : « Dossier de presse « Rentrée universitaire 2026 », section « Simplifier l'accès aux études de santé » (22/09/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf (relevé le 2026-10-10)",
+     "fiches_montrees": [
+      "Licence - Parcours d'Accès Spécifique Santé (PASS), Université Toulouse III - Université Toulouse, Toulouse",
+      "Licence - Parcours d'Accès Spécifique Santé (PASS), Université Toulouse III - Université Toulouse, Toulouse",
+      "Licence - Parcours d'Accès Spécifique Santé (PASS), Université Toulouse III - Université Toulouse, Toulouse",
+      "Licence - Parcours d'Accès Spécifique Santé (PASS), Université Toulouse III - Université Toulouse, Toulouse",
+      "Licence - Parcours d'Accès Spécifique Santé (PASS), Université Toulouse III - Université Toulouse, Toulouse"
+     ],
+     "duree_s": 32.44,
+     "premier_mot_s": 24.9,
+     "cout_usd": 0.036757,
+     "appels": 3,
+     "recherches": [
+      "trouver_formation",
+      "chercher_formations",
+      "chercher_formations",
+      "chercher_connaissance",
+      "chercher_formations",
+      "lire_fiche"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
     }
    ]
   },
@@ -893,6 +1145,34 @@
       "trouver_formation"
      ],
      "relances": 0,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "l4",
+     "nom": "Mistral Large 4 (high), seul, joué après les 3 autres",
+     "joue": "après les autres bras, autre heure",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Je n'ai pas dans mes sources le salaire d'un ingénieur diplômé de l'INSA Lyon à 10 ans d'ancienneté, ni la part de ses diplômés au chômage.\n\n**Ce que mes sources donnent sur l'insertion des ingénieurs**\n- Le ministère publie, via InserSup, un salaire net mensuel médian par diplôme et par établissement, pour les diplômés de 2022 mesurés 12 mois après leur diplôme (Clairière). Il n'existe pas dans mes sources de salaire à 10 ans d'ancienneté, ni de salaire national par spécialité.\n- Pour l'INSA Lyon précisément, l'insertion n'est pas publiée sur les fiches que j'ai lues : l'école compte 12 diplômes d'ingénieur dans InserSup et il est impossible de dire lequel correspond à la formation post-bac. Je n'ai donc aucun chiffre de salaire ni d'emploi pour cette école dans cette conversation.\n\n**Où trouver tes deux chiffres**\n- L'enquête d'insertion de la Conférence des grandes écoles (CGE) publie des salaires par école d'ingénieurs, souvent à plusieurs années après le diplôme.\n- L'enquête d'insertion publiée par l'INSA Lyon sur son propre site donne le salaire et le taux d'emploi de ses diplômés, avec l'ancienneté.\n- InserSup (data.enseignementsup-recherche.gouv.fr) pour le salaire net médian à 12 mois après le diplôme, établissement par établissement.\n\nTu veux que je regarde ce que mes sources donnent sur l'insertion à 12 mois d'une autre école d'ingénieurs, pour comparer ?\n\nSources :\n- Clairière : « Repères et renvois » (relu le 2026-10-13)",
+     "fiches_montrees": [
+      "Formation d'ingénieur Bac + 5 - Bac Général, INSA Lyon, Villeurbanne"
+     ],
+     "duree_s": 21.56,
+     "premier_mot_s": 18.51,
+     "cout_usd": 0.019971,
+     "appels": 3,
+     "recherches": [
+      "trouver_formation",
+      "chercher_connaissance",
+      "lire_fiche",
+      "chercher_connaissance",
+      "metiers"
+     ],
+     "relances": 1,
      "reponse_de_secours": false,
      "reponse_vide": false,
      "panne": null,
@@ -1002,6 +1282,39 @@
      "reponse_vide": false,
      "panne": null,
      "garde_rendu": null
+    },
+    {
+     "bras": "l4",
+     "nom": "Mistral Large 4 (high), seul, joué après les 3 autres",
+     "joue": "après les autres bras, autre heure",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "À 27 ans avec le bac, tu peux entrer en formation d'infirmier : le diplôme d'État se prépare en 3 ans en IFSI, par la formation initiale (dont l'apprentissage) ou par la formation professionnelle continue, et il faut juste avoir le bac et au moins 17 ans au 31 décembre de l'année d'entrée (Légifrance). Être payé pendant la formation, c'est possible par l'apprentissage, à condition de trouver un contrat avec un employeur (Parcoursup).\n\n**Candidater**\n- Tu passes par Parcoursup comme tous les candidats. Je n'ai pas le calendrier 2027 ni les modalités de sélection propres à chaque IFSI dans mes sources : regarde le calendrier officiel sur Parcoursup.\n\n**Les IFSI autour de Rouen**\nTaux d'accès (part des candidats ayant reçu une proposition, session 2025) :\n- ERFPS CHU Rouen, Rouen (1,4 km) : 234 places, 1 candidat sur 3 a reçu une proposition\n- IFSI Croix-Rouge, Bois-Guillaume (4,2 km) : 77 places, 1 sur 2\n- IFSI CH du Rouvray, Sotteville-lès-Rouen (4,5 km) : 113 places, 1 sur 2\n- IFSI CH Eure-Seine, Évreux (43,8 km) : 135 places, 3 sur 5\n- IFSI CH Dieppe (53,3 km) : 94 places, 3 sur 5\n\n**Être payé pendant la formation**\n- Apprentissage : à 27 ans, tu es dans la tranche 16-29 ans révolus qui peut faire un contrat d'apprentissage (Légifrance), et l'apprentissage est bien une voie du diplôme d'infirmier. Pour être rémunéré, il te faut un contrat signé avec un employeur (Parcoursup). Je n'ai pas le barème de rémunération de l'apprenti dans mes sources : il est sur la page « Contrat d'apprentissage » de service-public.fr.\n- Bourses : pour les formations sanitaires et sociales, ce sont les Régions qui les attribuent, il n'y a pas de barème national ; en Normandie, la demande passe par le Crous avec le dossier social étudiant (Clairière).\n- Si tu gardes ton emploi de salarié : la voie « formation professionnelle continue » existe pour ce diplôme (Légifrance), mais je n'ai pas les modalités de financement (CPF, projet de transition professionnelle, maintien de salaire) dans mes sources : renseigne-toi auprès de France Travail et de l'IFSI visé.\n\nTu veux que je cherche les IFSI de Normandie qui proposent le diplôme d'infirmier en apprentissage ?\n\nSources :\n- Légifrance : « Arrêté du 20 février 2026 relatif au diplôme d'Etat d'infirmier - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000053568913 (relevé le 2026-09-27)\n- Parcoursup : « Zoom sur les formations en apprentissage | Parcoursup », https://www.parcoursup.gouv.fr/trouver-une-formation/zoom-sur-les-formations-en-apprentissage-1634 (relevé le 2026-09-27)\n- Légifrance : « Article L6222-12-1 - Code du travail - Légifrance », https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037385961 (relevé le 2026-09-27)\n- Clairière : « Repères et renvois » (relu le 2026-10-13)\n- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)",
+     "fiches_montrees": [
+      "D.E Infirmier, ERFPS CHU Rouen, Rouen",
+      "D.E Infirmier, IFSI Croix Rouge Française Bois Guillaume, Bois-Guillaume",
+      "D.E Infirmier, IFSI CH du Rouvray Sotteville, Sotteville-lès-Rouen",
+      "D.E Infirmier, IFSI Evreux CH Eure-Seine, Évreux",
+      "D.E Infirmier, IFSI CH Dieppe, Dieppe"
+     ],
+     "duree_s": 73.83,
+     "premier_mot_s": 64.35,
+     "cout_usd": 0.027259,
+     "appels": 3,
+     "recherches": [
+      "chercher_connaissance",
+      "chercher_connaissance",
+      "chercher_connaissance",
+      "chercher_connaissance",
+      "chercher_formations",
+      "chercher_connaissance"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
     }
    ]
   },
@@ -1074,6 +1387,33 @@
       "chercher_connaissance"
      ],
      "relances": 0,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "l4",
+     "nom": "Mistral Large 4 (high), seul, joué après les 3 autres",
+     "joue": "après les autres bras, autre heure",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Votre inquiétude est compréhensible, et elle dit surtout que vous vous occupez d'elle : en seconde, ne pas savoir ce qu'on veut faire est la situation la plus courante, et ce n'est pas un retard.\n\n**Ce que signifie une moyenne de 9 en seconde**\nUne moyenne situe, elle ne décide de rien : elle ne ferme aucune voie, ni générale, ni technologique, ni professionnelle. La seconde est justement une année commune, pensée pour explorer avant de choisir.\n\n**Ce que vous pouvez faire concrètement avec elle**\n- Prendre rendez-vous avec le professeur principal de sa classe et avec le psychologue de l'Éducation nationale (PsyEN) du lycée ou du CIO : c'est leur rôle d'accompagner les élèves qui hésitent, par un entretien ou un bilan d'orientation.\n- Lui proposer un ou deux stages d'observation en entreprise ou en administration pendant les vacances, pour tester des milieux concrets.\n- Explorer ensemble les formations et les métiers sur Parcoursup et sur l'Onisep : parcourir les fiches, regarder les vidéos métiers, noter ce qui l'attire ou la rebute.\n- Partir de ce qu'elle vit au quotidien : les matières où elle se sent bien, ce qu'elle aime faire en dehors du lycée. Ce sont de bons indices, même provisoires.\n\n**Ce que je n'ai pas vérifié dans mes sources**\nJe n'ai pas le détail des spécialités proposées en première ni les modalités exactes du choix de voie en fin de seconde : pour cela, fiez-vous au lycée lui-même et à la page du ministère de l'Éducation nationale (education.gouv.fr), qui détaille la réforme du lycée. Pour les formations après le bac, Parcoursup reste la référence.\n\nVoulez-vous que je vous explique comment se passe concrètement la candidature sur Parcoursup en terminale, pour que vous sachiez déjà à quoi vous attendre dans deux ans ?\n\nSi c'est lourd en ce moment, tu peux en parler au psy de ton lycée ou de ta fac, ou à une personne de confiance.\n\nSources :\n- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)",
+     "fiches_montrees": [],
+     "duree_s": 37.92,
+     "premier_mot_s": 35.15,
+     "cout_usd": 0.02678,
+     "appels": 3,
+     "recherches": [
+      "chercher_connaissance",
+      "chercher_connaissance",
+      "chercher_connaissance",
+      "chercher_connaissance",
+      "chercher_connaissance",
+      "chercher_connaissance"
+     ],
+     "relances": 1,
      "reponse_de_secours": false,
      "reponse_vide": false,
      "panne": null,
@@ -1203,6 +1543,49 @@
      "reponse_vide": false,
      "panne": null,
      "garde_rendu": null
+    },
+    {
+     "bras": "l4",
+     "nom": "Mistral Large 4 (high), seul, joué après les 3 autres",
+     "joue": "après les autres bras, autre heure",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Après un BTS MCO, les voies qui s'ouvrent à toi sont : entrer en BUT ou en licence professionnelle dans un domaine compatible, intégrer un bachelor d'école de commerce (bac+3), ou viser une classe préparatoire ATS pour les écoles d'ingénieurs (Ministère de l'Enseignement supérieur). Ton BTS vaut 120 crédits ECTS et s'inscrit dans le système LMD, ce qui favorise les passerelles vers les licences professionnelles et les BUT (Ministère de l'Enseignement supérieur).\n\n**Les BUT les plus proches de ton profil, à l'IUT de Bordeaux-Bastide**\nTaux d'accès = part des candidats ayant reçu une proposition en session 2025, ce n'est pas une probabilité d'admission :\n- BUT Techniques de commercialisation : 168 places, taux d'accès 6 %.\n- BUT Gestion des entreprises et des administrations : 114 places, taux d'accès 4 %.\n- BUT Management de la logistique et des transports : 106 places, taux d'accès 27 %, plus 18 places en apprentissage.\n\n**Les licences à l'université de Bordeaux (Talence)**\n- Portail Économie et gestion : 680 places, taux d'accès 62 %.\n- Licence Administration économique et sociale : 565 places, taux d'accès 85 %.\n- Licence Économie et gestion, parcours International Economics : 35 places, taux d'accès 16 %.\n\n**Les écoles de commerce à Bordeaux**\n- KEDGE (Talence), Bachelor Affaires internationales, bac+3 : 270 places, taux d'accès 77 %.\n- ESSCA, Bachelor en Management International, bac+3 : 70 places, taux d'accès 88 %.\n- IDRAC Business School, formation bac+3 : 100 places, taux d'accès 63 %.\n- INSEEC, formation bac+4 : 45 places, taux d'accès 79 %.\n\n**En alternance à Bordeaux**\n- Responsable Retail dans le Luxe, bac+3 en apprentissage : 20 places.\n- Chargé des Ressources Humaines, bac+3 en apprentissage au CESI : 10 places.\n- Chargé de gestion RH, bac+3 en apprentissage : 20 places, et Responsable comptable et financier, bac+3 : 20 places.\n\nJe n'ai pas de licence professionnelle « commerce » ou « management commercial » listée dans mes sources pour Bordeaux : cherche-les directement sur Parcoursup.\n\nTu veux que je compare le BUT Techniques de commercialisation avec le bachelor de KEDGE ?\n\nSources :\n- Ministère de l'Enseignement supérieur : « Brevet de technicien supérieur (BTS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/brevet-de-technicien-superieur-bts-45915 (relevé le 2026-09-27)",
+     "fiches_montrees": [
+      "BUT - Techniques de commercialisation, I.U.T. de Bordeaux - Site de Bordeaux-Bastide, Bordeaux",
+      "BUT - Gestion des entreprises et des administrations, I.U.T. de Bordeaux - Site de Bordeaux-Bastide, Bordeaux",
+      "BUT - Management de la Logistique et des Transports, I.U.T. de Bordeaux - Site de Bordeaux-Bastide, Bordeaux",
+      "BUT - Management de la Logistique et des Transports - en apprentissage, I.U.T. de Bordeaux - Site de Bordeaux-Bastide, Bordeaux",
+      "Licence - Portail Economie et gestion - Economie gestion, Université de Bordeaux - Bordeaux Métropole, Talence",
+      "Licence - Administration économique et sociale, Université de Bordeaux - Bordeaux Métropole, Talence",
+      "Licence - Economie et gestion - Parcours International Economics, Université de Bordeaux - Bordeaux Métropole, Talence",
+      "Formation des écoles de commerce et de management Bac + 3 - Bachelor Affaires internationales, KEDGE BUSINESS SCHOOL - Site de Talence, Talence",
+      "Formation des écoles de commerce et de management Bac + 3 - Bachelor en Management International, ESSCA School of Management - Bordeaux, Bordeaux",
+      "Formation des écoles de commerce et de management Bac + 3, IDRAC Business School - Campus de Bordeaux, Bordeaux",
+      "Formation des écoles de commerce et de management Bac + 4, INSEEC Bordeaux, Bordeaux",
+      "Formation professionnelle - Responsable Retail dans le Luxe (Bac +3) - en apprentissage, FORMADU EDUCTIVE, Bordeaux",
+      "Formation professionnelle - Chargé des Ressources Humaines (Bac+3) - en apprentissage, CESI Campus de Bordeaux, Bordeaux",
+      "Formation professionnelle - Chargé de gestion des ressources humaines (Bac+3) - en apprentissage, FORMADU EDUCTIVE, Bordeaux",
+      "Formation professionnelle - Responsable comptable et financier (Bac +3) - en apprentissage, FORMADU EDUCTIVE, Bordeaux"
+     ],
+     "duree_s": 49.2,
+     "premier_mot_s": 44.96,
+     "cout_usd": 0.0273,
+     "appels": 3,
+     "recherches": [
+      "chercher_formations",
+      "chercher_formations",
+      "chercher_formations",
+      "chercher_connaissance",
+      "chercher_connaissance",
+      "chercher_formations"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
     }
    ]
   },
@@ -1310,6 +1693,39 @@
       "chercher_connaissance"
      ],
      "relances": 0,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "l4",
+     "nom": "Mistral Large 4 (high), seul, joué après les 3 autres",
+     "joue": "après les autres bras, autre heure",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Oui, après un BTS MCO tu peux continuer en alternance à Bordeaux, et ça ne te coûte rien en frais de scolarité : en apprentissage, la formation est gratuite pour l'apprenti et l'établissement ne peut exiger aucun frais, même privé (Parcoursup) ; la condition, c'est de trouver un contrat d'apprentissage avec une entreprise pour être rémunéré.\n\n**Ce que ça te coûte**\n- Frais de scolarité : 0 € pour toute formation en apprentissage listée sur Parcoursup (Parcoursup).\n- Rémunération : je n'ai pas la grille de salaire de l'apprenti selon l'âge et l'année de contrat dans mes sources : elle est sur la page « Contrat d'apprentissage » de Service-public.fr.\n- Logement : en tant qu'apprenti, tu peux demander une aide au logement (APL, ALS ou ALF) sous conditions de ressources (Service-public.fr).\n\n**Les poursuites bac+3 en alternance à Bordeaux qui collent avec ton BTS MCO** (parmi 155 formations en apprentissage trouvées dans un rayon de 50 km autour de Bordeaux, session 2025) :\n- BUT Management de la Logistique et des Transports, IUT de Bordeaux-Bastide : 18 places.\n- Chargé des Ressources Humaines, bac+3, CESI Campus de Bordeaux : 10 places.\n- Responsable Retail dans le Luxe, bac+3, FORMADU EDUCTIVE : 20 places.\n- Chargé de gestion des ressources humaines, bac+3, FORMADU EDUCTIVE : 20 places.\n- Responsable comptable et financier, bac+3, FORMADU EDUCTIVE : 20 places.\n\n**Le BUT en détail** : 18 places, 406 candidats et 6 propositions en session 2025, avec 70 candidats toujours en recherche de contrat. La formation est gratuite pour l'apprenti. Part des diplômés de cette mention en emploi salarié en France 12 mois après le diplôme, chiffre national pour toutes les formations de cette mention (promotion 2024) : 67 %.\n\nMa liste est tronquée : cherche les licences professionnelles et autres titres bac+3 en alternance directement sur Parcoursup avec le filtre « apprentissage ».\n\nTu veux que je compare le BUT Management de la Logistique et des Transports avec le titre Responsable Retail dans le Luxe ?\n\nSources :\n- Parcoursup : « Zoom sur les formations en apprentissage | Parcoursup », https://www.parcoursup.gouv.fr/trouver-une-formation/zoom-sur-les-formations-en-apprentissage-1634 (relevé le 2026-09-27)\n- Service-public.fr : « Un étudiant peut-il bénéficier d'une aide au logement (APL, ALS, ALF) pour payer son loyer ? | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F1563 (relevé le 2026-09-27)",
+     "fiches_montrees": [
+      "BUT - Management de la Logistique et des Transports - en apprentissage, I.U.T. de Bordeaux - Site de Bordeaux-Bastide, Bordeaux",
+      "Formation professionnelle - Chargé des Ressources Humaines (Bac+3) - en apprentissage, CESI Campus de Bordeaux, Bordeaux",
+      "Formation professionnelle - Responsable Retail dans le Luxe (Bac +3) - en apprentissage, FORMADU EDUCTIVE, Bordeaux",
+      "Formation professionnelle - Chargé de gestion des ressources humaines (Bac+3) - en apprentissage, FORMADU EDUCTIVE, Bordeaux",
+      "Formation professionnelle - Responsable comptable et financier (Bac +3) - en apprentissage, FORMADU EDUCTIVE, Bordeaux"
+     ],
+     "duree_s": 65.55,
+     "premier_mot_s": 61.16,
+     "cout_usd": 0.033385,
+     "appels": 3,
+     "recherches": [
+      "chercher_formations",
+      "chercher_formations",
+      "chercher_formations",
+      "chercher_connaissance",
+      "chercher_connaissance",
+      "chercher_connaissance"
+     ],
+     "relances": 1,
      "reponse_de_secours": false,
      "reponse_vide": false,
      "panne": null,
@@ -1455,6 +1871,38 @@
      "reponse_vide": false,
      "panne": null,
      "garde_rendu": null
+    },
+    {
+     "bras": "l4",
+     "nom": "Mistral Large 4 (high), seul, joué après les 3 autres",
+     "joue": "après les autres bras, autre heure",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Les deux sont des PASS publiques et non sélectives, au même coût (178 € de droits d'inscription + 105 € de CVEC en 2026-2027), sans alternance : ce qui les distingue, c'est le nombre de places, l'option choisie et les filières de santé ouvertes.\n\n**Places et candidatures (session Parcoursup 2025)**\n- Clermont, option Biologie : 120 places, 4 048 candidats, 569 ont pu recevoir une proposition, taux d'accès 14 %.\n- Clermont, option Chimie : 80 places, 3 024 candidats, 1 219 propositions, taux d'accès 40 %.\n- Clermont, option Mathématiques : 80 places, 2 206 candidats, 770 propositions, taux d'accès 35 %.\n- Lyon (Villeurbanne), option Sciences du vivant et environnement : 710 places, 8 615 candidats, 2 494 propositions, taux d'accès 29 %.\n- Lyon, option Chimie : 325 places, 8 023 candidats, 1 659 propositions, taux d'accès 21 %.\n\nLe taux d'accès, c'est la part des candidats qui ont reçu une proposition : ce n'est pas une chance individuelle d'être admis.\n\n**Filières de santé ouvertes en 2e année**\n- Clermont permet de candidater en médecine, maïeutique, odontologie et pharmacie.\n- Lyon ouvre les mêmes filières plus la kinésithérapie.\n- Lyon 1 publie ses places en 2e année pour septembre 2026 (délibération du 23/09/2025) : médecine 950 dont 475 voie PASS, pharmacie 203 dont 96 PASS, odontologie 62 dont 31 PASS, maïeutique 50 dont 25 PASS, kinésithérapie 75 dont 37 PASS. Pour Clermont, je n'ai pas ces chiffres dans mes sources : ils sont sur la page de l'UCA indiquée sur la fiche.\n\n**Ce qui est identique partout (national)**\nTaux de passage en 2e année de santé des néo-bacheliers inscrits en 2022, session 2024, au niveau national : 47,5 % sont admis en MMOPK en un ou deux ans (33,8 % en un an), dont médecine 29,4 %, pharmacie 7,9 %, odontologie 3,6 %, maïeutique 2,4 %, kinésithérapie 4,2 %. Ce sont des taux nationaux, pas ceux d'une université. Règles d'accès en vigueur : deux candidatures en tout, la seconde avec 60 crédits de plus.\n\n**Attention pour ta rentrée 2027**\nLe PASS/LAS sera remplacé à la rentrée 2027 par une « licence portail santé » à 3 blocs, annoncée mais pas encore en vigueur (aucun texte au Journal officiel au 10/10/2026) (Service-public.fr) : l'offre et les règles exactes de 2027 ne sont pas encore connues.\n\nTu veux que je compare une option précise de Clermont avec une option précise de Lyon, selon tes spécialités ?\n\nSources :\n- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)\n- MESRE-SIES : « Note Flash n°31 (novembre 2025), parcours et réussite des étudiants en première année d'études de santé, session 2024, et son tableur », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2025-11/nf-sies-2025-31-38644.pdf (relevé le 2026-10-10)\n- Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de l'éducation, articles R631-1 et R631-1-1 (version en vigueur depuis le 08/07/2024) », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/ (relevé le 2026-10-10)",
+     "fiches_montrees": [
+      "Licence - Parcours d'Accès Spécifique Santé (PASS), Université Clermont Auvergne, Clermont-Ferrand",
+      "Licence - Parcours d'Accès Spécifique Santé (PASS), Université Clermont Auvergne, Clermont-Ferrand",
+      "Licence - Parcours d'Accès Spécifique Santé (PASS), Université Clermont Auvergne, Clermont-Ferrand",
+      "Licence - Parcours d'Accès Spécifique Santé (PASS), Université Claude Bernard Lyon 1, Villeurbanne",
+      "Licence - Parcours d'Accès Spécifique Santé (PASS), Université Claude Bernard Lyon 1, Villeurbanne"
+     ],
+     "duree_s": 44.98,
+     "premier_mot_s": 26.32,
+     "cout_usd": 0.026066,
+     "appels": 3,
+     "recherches": [
+      "trouver_formation",
+      "trouver_formation",
+      "lire_fiche",
+      "chercher_connaissance",
+      "suites"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
     }
    ]
   },
@@ -1528,6 +1976,30 @@
      "recherches": [
       "suites",
       "chercher_connaissance"
+     ],
+     "relances": 0,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "l4",
+     "nom": "Mistral Large 4 (high), seul, joué après les 3 autres",
+     "joue": "après les autres bras, autre heure",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Si tu n'es pas admis en 2e année de santé à l'issue de ta PASS, tu ne redoubles pas : tu poursuis en 2e année de LAS dans la mention de ta mineure pour ta seconde et dernière candidature, ou tu te réorientes vers une autre licence.\n\n**Les deux cas possibles**\n\n- Le PASS ne se redouble jamais. Si tu ne valides pas les 60 crédits ECTS de l'année, tu peux te réorienter vers un autre parcours conduisant à une licence, sans pouvoir candidater aux études de santé à l'issue (Ministère de l'Enseignement supérieur).\n- Si tu valides au moins 60 crédits mais n'es pas admis : l'université te propose une poursuite en 2e année de LAS dans la mention suivie (celle de ta mineure), sous réserve de places, pour tenter une seconde fois l'accès aux filières de santé (Ministère de l'Enseignement supérieur).\n- Deux candidatures en tout, la seconde avec 60 crédits de plus — et ton inscription en PASS compte déjà comme l'une des deux, même si tu ne déposes pas de dossier. Une troisième candidature n'existe que par dérogation exceptionnelle (état de santé, conditions matérielles, situation personnelle justifiées), dans la limite de 8 % des places (Légifrance).\n- Une première année validée ouvre aussi des formations paramédicales, sauf la kinésithérapie.\n\n**Ce que ça donne au niveau national**\nNéo-bacheliers inscrits en 2022 en PASS ou LAS, session 2024, au niveau national : près d'un inscrit sur deux (48 %) a été admis en 2e année d'une filière de santé (MMOPK) en un ou deux ans, dont un sur trois (34 %) dès la première année. « En deux ans » ne signifie pas après un redoublement : c'est la seconde candidature, le plus souvent en 2e année de LAS. Ce sont des taux nationaux, pas ceux d'une université.\n\n**Pour ta rentrée 2027**\nPASS et LAS sont le système en vigueur pour les étudiants inscrits jusqu'en 2026-2027. Pour une entrée à la rentrée 2027, le ministère annonce une « licence portail santé » (3 blocs, deux candidatures en fin de L1 et de L2) : mesure annoncée, pas encore en vigueur, aucun texte publié au Journal officiel au 10/10/2026, donc les règles exactes de ta première année ne sont pas encore connues (Service-public.fr).\n\nTu veux que je regarde quelles mentions de mineure ouvrent quelles poursuites en LAS à Clermont ou à Lyon ?\n\nSources :\n- Ministère de l'Enseignement supérieur : « Le parcours d'accès spécifique santé (PASS) et la licence \"accès santé\" (LAS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/le-parcours-d-acces-specifique-sante-pass-et-la-licence-acces-sante-las-50951 (relevé le 2026-09-27)\n- Légifrance : « Arrêté du 4 novembre 2019 relatif à l'accès aux formations de médecine, de pharmacie, d'odontologie et de maïeutique - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000039309386 (relevé le 2026-09-27)\n- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)\n- Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de l'éducation, articles R631-1 et R631-1-1 (version en vigueur depuis le 08/07/2024) », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/ (relevé le 2026-10-10)\n- MESRE-SIES : « Note Flash n°31 (novembre 2025), parcours et réussite des étudiants en première année d'études de santé, session 2024, et son tableur », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2025-11/nf-sies-2025-31-38644.pdf (relevé le 2026-10-10)\n- Ministère de l'Enseignement supérieur : « Dossier de presse « Rentrée universitaire 2026 », section « Simplifier l'accès aux études de santé » (22/09/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf (relevé le 2026-10-10)",
+     "fiches_montrees": [],
+     "duree_s": 40.09,
+     "premier_mot_s": 34.86,
+     "cout_usd": 0.023891,
+     "appels": 2,
+     "recherches": [
+      "chercher_connaissance",
+      "chercher_connaissance",
+      "suites"
      ],
      "relances": 0,
      "reponse_de_secours": false,

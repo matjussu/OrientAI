@@ -168,16 +168,17 @@ def trous(tours: list[dict]) -> list[str]:
 
 
 def b383(tours: list[dict]) -> list[str]:
-    """Le rejeu de V-INF-20.0 sur Large 4 (avenant 14101). Le plafond n'est atteint que si le plan prend ses 6 recherches : sinon ce tour-ci
-    n'exerce pas le chemin corrigé, et il faut le dire."""
+    """Le rejeu de V-INF-20.0 sur Large 4 (avenant 14101). Le chemin corrigé n'est exercé que si le plan prend à lui seul les 6 recherches : la
+    première rédaction part alors sans outils. Six recherches atteintes par la relance ne l'exercent pas (premier essai de ce relevé, faux)."""
     ts = [t for t in tours if t["id"] == "V-INF-20.0" and t["bras"] == "l4"]
     if not ts:
         return ["B383, rejeu de V-INF-20.0 sur Large 4 : non joué"]
     t = ts[0]
     u = t["trace"]["un_coup"]
     derniere = [a.get("role") for a in t["appels"]]
+    premiere = next(a for a in t["appels"] if a.get("role") == "redaction")
     return ["B383, rejeu de V-INF-20.0 sur Large 4 :",
-            f"- plan {u.get('plan')} ; recherches comptées {len(recherches(t))} ; plafond atteint (chemin corrigé exercé) : {len(recherches(t)) >= 6}",
+            f"- plan {u.get('plan')} ; relance {u.get('relance')} ; chemin corrigé exercé (première rédaction sans outils) : {not premiere.get('outils_permis')}",
             f"- appels {derniere} ; réponse {len(t.get('reponse') or '')} caractères ; secours {t['trace'].get('secours')} ; {t['latence_s']} s ; {t['cout_facture_usd']} USD, {round(cout_prix_haut(t), 6)} au prix haut"]
 
 
