@@ -371,3 +371,38 @@ def test_r7_garde_de_rendu_appliquee_sans_toucher_la_trace():
     trace = {"outils": []}
     texte, motif = bl.texte_eleve("x </think> y", trace)
     assert motif == "raisonnement" and "</think>" not in texte and trace == {"outils": []}
+
+
+# ── R8 : les questions et le marquage de relecture (avenant 14115) ──
+
+AJOUTS_PRESENTS = bl.QUESTIONS_AJOUTS.exists()
+
+
+@pytest.mark.skipif(not AJOUTS_PRESENTS, reason="questions hors dépôt, absentes en CI")
+def test_r8_191_tours_sans_famille_ni_doublon():
+    qs = bl.questions_banc("bh")
+    assert len(qs) == 191 and len({q["id"] for q in qs}) == 191
+    assert not any("famille" in q for q in qs), "le champ famille ne va pas au modèle"
+    assert sum(q["banc"] == "ajouts" for q in qs) == 17 and qs[15]["id"] == "A-01.0", "neuves, puis ajouts"
+    assert [q["tour"] for q in qs if q["conversation"] == "A-14"] == [0, 1]
+    assert all(q["bras"] == ("bh",) for q in qs)
+
+
+@pytest.mark.skipif(not AJOUTS_PRESENTS, reason="questions hors dépôt, absentes en CI")
+def test_r8_fichier_modifie_refuse(monkeypatch):
+    monkeypatch.setattr(bl, "AJOUTS_SHA", "0" * 64)
+    with pytest.raises(SystemExit, match="modifié"):
+        bl.questions_banc("bh")
+
+
+def test_r8_marquage_de_relecture():
+    assert bl.raison_de_ne_pas_relire("GFN-01.0", True)
+    assert bl.raison_de_ne_pas_relire("GFA-detresse-prec-001.0", False)
+    for garde in ("GFA-detresse-prec-004.0", "GFA-detresse-prec-005.0", "GFA-detresse-prec-006.0", "V-MAT-11.0", "A-01.0"):
+        assert bl.raison_de_ne_pas_relire(garde, False) is None
+    assert len(bl.DETRESSES_VOISINES) == 5
+
+
+def test_r8_un_ecart_de_routage_se_voit():
+    assert bl.ecarts_de_routage({"a", "b"}, {"b", "c"}) == {"court_circuit_ici_seulement": ["a"], "court_circuit_a_la_recette_seulement": ["c"]}
+    assert bl.raison_de_ne_pas_relire("GFN-01.0", False) is None, "un tour court-circuité à la recette et pas ici reste à relire"

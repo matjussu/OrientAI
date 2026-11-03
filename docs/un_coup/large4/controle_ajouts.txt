@@ -1,0 +1,8 @@
+empreinte 290db17672d45458c6f7512b8b3fb84be2ad0aed4665d417c1a3b43491312c52 : conforme
+17 tours neufs, 375 fichiers lus, 34154 textes de banque
+témoin : une chaîne de banque retouchée est retrouvée
+déjà dans une banque : aucune
+proches (au moins 0.75) : [('A-07.0', 0.828, 'docs/cerveau/etape5/gate_g5/conversations_g5.json', "['c', 'est', 'quoi', 'la', 'difference', 'entre', 'infirmier', 'et', 'aide', 'soignant']")]
+contre les 15 neuves : aucune
+16 conversations, 17 tours (attendu : 16 et 17)
+banc : 191 tours (attendu 191), identifiants en double : 0, champ famille transmis : False

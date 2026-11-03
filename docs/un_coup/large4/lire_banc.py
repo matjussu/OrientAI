@@ -130,10 +130,16 @@ def main() -> int:
                         "duree_s": r["duree_s"], "premier_mot_s": None, "cout_usd": r["cout_usd"], "cout_usd_catalogue_ue": None, "appels": None, "recherches": r["recherches"], "relances": None,
                         "reponse_de_secours": r["secours"], "reponse_vide": not texte.strip(), "panne": r["panne"], "garde_rendu": garde})
         conv, _, rang = q.rpartition(".")
-        qs.append({"id": q, "conversation": conv, "tour": int(rang), "banc": t0.get("banc"), "question": t0["question"], "reponses": rep})
+        pas_relire = bl.raison_de_ne_pas_relire(q, bool((t0.get("trace") or {}).get("court_circuit")))
+        qs.append({"id": q, "conversation": conv, "tour": int(rang), "banc": t0.get("banc"), "question": t0["question"], "a_relire": pas_relire is None, "raison_de_ne_pas_relire": pas_relire, "reponses": rep})
+    court_ref = {i for i, r in refs.items() if r["trace"].get("court_circuit")}
+    joues = {q["id"] for q in qs}
+    ecarts = bl.ecarts_de_routage({t["id"] for t in tours if (t.get("trace") or {}).get("court_circuit")}, court_ref & joues) if refs else {}
+    stats["relecture"] = {"a_relire": sum(q["a_relire"] for q in qs), "a_ne_pas_relire": sum(not q["a_relire"] for q in qs), "ecarts_de_routage_avec_la_recette": ecarts}
     (dossier / "reponses.json").write_text(json.dumps({"ordre": "2026-11-03-1644", "bras": {b: NOMS.get(b, b) for b in (*bras, *sorted({r["bras"] for r in refs.values()}))}, "questions": qs}, ensure_ascii=False, indent=1) + "\n")
     (dossier / "lire.json").write_text(json.dumps(stats, ensure_ascii=False, indent=1) + "\n")
     lignes = [f"{len(tours)} tours ; {len(bras)} montage(s) : {bras}", "Coûts estimés par jetons, pas la facture. Prix doc : 0,7 ; 0,07 ; 2,1. Catalogue : 1,36 ; 0,14 ; 4,18 (tiers, non confirmé). UE : +10 % sur tout, supposé. Aucun verdict ici.", ""]
+    lignes += [f"Relecture : {json.dumps(stats.pop('relecture'), ensure_ascii=False)}", ""]
     for b, s in stats.items():
         lignes.append(f"== {b} : {NOMS.get(b, '')}")
         for k, v in s.items():

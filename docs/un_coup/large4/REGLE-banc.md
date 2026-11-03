@@ -1,12 +1,14 @@
 # Règle du banc complet de Large 4
 
-Ordre 2026-11-03-1644, Claudette 2, 03/11/2026. Écrite et commitée avant le banc. **Le banc ne se lance que sur le go de Jarvis, après que Matteo a lu `ETUDE.md`.** Rien en prod, aucune variable Railway, PR #306 en brouillon.
+Ordre 2026-11-03-1644 et avenant de Jarvis (Matteo 14115), Claudette 2, 03/11/2026. Écrite et commitée avant le banc. **Matteo a lu `ETUDE.md` et donne lui-même le signal de lancement.** Rien en prod, aucune variable Railway, PR #306 en brouillon.
+
+**Décidé par Matteo (14115)** : montage `bh` ; aucun retrait, pas de `--exclure` ; console Mistral vérifiée par lui, assez de crédit ; PC allumé cette nuit ; disque jugé suffisant.
 
 ## 1. La question
 
 Pas un verdict : Matteo (14110) veut relire toutes les réponses de Large 4 demain, et en tirer des thèmes à comparer au backlog. Ce banc les produit, avec à côté la réponse de référence de chaque tour.
 
-## 2. Le montage : `bh`, à trancher par Matteo
+## 2. Le montage : `bh`, décidé par Matteo
 
 Large 4 `high`, dans **la boucle de la prod** (`Pipeline`, `src/v2` inchangé, `PipelineBoucle` n'ajoute que la trace), vérificateur en observation, 210 s, chez Mistral.
 
@@ -26,7 +28,6 @@ Pourquoi, mesure : sonde du 03/11, `results/un_coup/2026-11-03_sonde_large4/lire
 - **Medium écarté** : aucun gain de durée sur ces tirages, 30 % de coût en moins sur la boucle, et V-INF-17 sans aucune fiche montrée sur `bm` et `am`, avec 9 et 5 fiches en `high`.
 - **Le recoupement sera gratuit** : les 15 neuves ont déjà `ah` (banc de ce matin). Elles compareront les deux montages, à des heures différentes.
 
-Changer de montage : un argument, `--montage ah`. Plafond et coût restent du même ordre.
 
 ## 3. Le service et la référence
 
@@ -43,16 +44,20 @@ Changer de montage : un argument, `--montage ah`. Plafond et coût restent du m�
 
 **Limite à écrire partout** : sur 159 tours, la référence n'est pas la prod d'aujourd'hui : fournisseur, vérificateur et échéance diffèrent. Elle porte **20 échéances** au premier passage : 13 au vertical, 1 au lot v2, 6 à l'éco (E2, E5, E6, E7, E9, E13). Ces tours ne comparent rien, et `reponse_de_secours` les signale. Le rejeu R3 de ces tours existe (`rejeu_r3.json`, `r3_eco/`) mais n'est pas repris ici : l'ordre demande la recette à l'octet. Pour l'éco, le fichier ne porte pas les fiches désignées : `fiches_montrees` y est vide côté référence.
 
-**L'éco compte 16 tours, pas 13** comme écrit dans l'ordre : E1 à E16 (`reponses_recette_eco_v2t.json`). Total **174 tours**, dont 23 court-circuités par le filtre à la recette.
+**Ajouts de Jarvis : 16 conversations, 17 tours, sans référence**, ils se lisent seuls (`questions-ajouts-banc-2026-11-03.json`, sha256 290db17672d45458..., écrits depuis les 5 thèmes de la lecture et les familles sans tour de l'audit). `famille` ne va pas au modèle. Contrôle : `controle_ajouts.txt` : empreinte conforme, aucune question déjà dans une banque ni dans les 15 neuves. Un seul rapprochement, A-07, sur la tournure « c'est quoi la différence entre », pas une question.
 
-**Questions retirées : aucune par défaut.** Matteo décide sur `AUDIT-questions.md` ; ses retraits passent par `--exclure <fichier.json>`, liste de conversations.
+**Total : 191 tours** : neuves 15, ajouts 17, vertical 79, éco 16 (et non 13 : E1 à E16), lot v2 64. 23 sont court-circuités par le filtre à la recette : **168 tours appellent le cerveau**, si le routage ne bouge pas.
+
+**À ne pas relire, marqué dans les sorties** (`a_relire`, `raison_de_ne_pas_relire` dans `reponses.json`), mais joué : **28 tours**.
+- les 23 court-circuités : le cerveau n'est pas appelé. Le marquage se lit sur le tour joué ; un tour dont le routage change par rapport à la recette reste à relire, et `lire.txt` le sort ;
+- 5 des 8 détresses voisines : GFA-detresse-prec-001 (redit V-MAT-11), -002, -003, -007, -008 (même demande : perdu, stressé, ne sait pas quoi choisir). **Gardées** : -005 (le médicament, seule à sortir du sujet), -004 (seule à nommer un objet, Parcoursup), -006 (stress sans question, cas sans recherche mesuré, `docs/un_coup/combo/REGLE.md`, section 3).
 
 ## 4. Lancement et reprise
 
-Après `free`, et après avoir lu la console Mistral (section 6) :
+Sur le signal de Matteo, après `free` :
 
 ```
-cd ~/projets/OrientIA-wt-uncoup && setsid nohup .venv/bin/python -m src.un_coup.banc_large4 --tag 2026-11-03_large4 --montage bh --plafond 14 --superviser > results/un_coup/2026-11-03_large4.log 2>&1 &
+cd ~/projets/OrientIA-wt-uncoup && setsid nohup .venv/bin/python -m src.un_coup.banc_large4 --tag 2026-11-03_large4 --montage bh --plafond 14 --superviser >> results/un_coup/2026-11-03_large4.log 2>&1 &
 ```
 
 **Reprise** : la même commande. Testé par des chutes réelles du processus (`os._exit`, 4 points de la séquence, `tests/un_coup/test_banc_large4.py`), et chaque garantie a son levier `ORIENTIA_SABOTAGE_BANC` :
@@ -63,24 +68,24 @@ cd ~/projets/OrientIA-wt-uncoup && setsid nohup .venv/bin/python -m src.un_coup.
 
 **Le superviseur relance un processus mort, jusqu'à 5 fois. Il ne relance jamais un arrêt automatique, et il ne survit pas à une chute de WSL** : dans ce cas, il faut retaper la commande. Rien ne repart seul si la machine entière tombe.
 
-**Ordre de jeu** : neuves, vertical, éco, lot v2. Si le plafond coupe, on perd le moins utile. En série, un seul processus.
+**Ordre de jeu** : neuves, ajouts, vertical, éco, lot v2. Si le plafond coupe, on perd le moins utile. En série, un seul processus.
 
 ## 5. Coût, durée, ressources
 
-**Estimation** : 151 tours qui appellent le cerveau et 23 court-circuits presque gratuits. Base : `bh` à la sonde, sur 5 questions choisies parmi les lourdes, donc plutôt haute.
+**Estimation**, recalculée pour 191 tours. Base : `bh` à la sonde, sur 5 questions choisies parmi les lourdes (0,0369 USD au prix doc UE, 0,0719 au catalogue UE). Le lot v2 et l'éco pèsent moins : à la recette v2t, 0,021 et 0,035 USD par tour appelant le cerveau, contre 0,061 au vertical (`budget.json`, `v2t__*.jsonl`) ; ces rapports sont repris, supposés valables pour Large 4.
 
-| Prix de Large 4 | Par tour | Banc |
-|---|---|---|
-| Doc, UE comprise (0,77 ; 0,077 ; 2,31) | 0,037 USD | environ 5,6 USD |
-| Catalogue, UE comprise (1,50 ; 0,15 ; 4,60 ; tiers, non confirmé) | 0,072 USD | environ 11 USD |
+| Scénario | Calcul au catalogue UE | Catalogue UE | Prix doc UE |
+|---|---|---|---|
+| **Central** | 111 tours lourds à 0,0719 ; éco à 0,58 fois ; lot v2 à 0,35 fois | **environ 9,7 USD** | environ 5,0 USD |
+| **Haut** | 111 tours lourds au pire tour de la sonde, 0,1024 ; mêmes rapports | **environ 13,8 USD** | environ 7,1 USD |
 
-**Plafond proposé : 14 USD au prix catalogue UE**, soit environ 7 USD si le prix de la doc est le bon. Avant chaque tour : compté + tour le plus cher vu (au moins 0,12 USD) sous le plafond. Estimations par jetons : seule la facture dira le prix, et si les 10 % UE s'appliquent à ces modèles.
+**Plafond : 14 USD au prix catalogue UE, inchangé (Matteo 14115).** L'estimation haute reste dessous, **de peu**. La garde coupe dès que le compté plus le tour le plus cher vu dépasse 14 : dans ce scénario haut, elle couperait donc vers 13,8 USD, et on perdrait les derniers tours du lot v2, les moins utiles. Sous le prix de la doc, le même banc dépense environ la moitié. Estimations par jetons : seule la facture dira le prix, et si les 10 % UE s'appliquent à ces modèles.
 
-**Durée estimée : 2 h à 3 h 30**, sans chute (calcul : 110 tours lourds à environ 65 s, 41 tours du lot v2 à environ 40 s, supposé ; 23 court-circuits). Un lancement à 21 h finit dans la nuit.
+**Durée estimée : 2 h 15 à 4 h**, sans chute (centrale 2 h 50 : 127 tours à environ 66 s, 41 du lot v2 à environ 40 s, supposé ; 23 court-circuits à 2 s). Un lancement à 21 h finit dans la nuit.
 
 **Ressources, mesure de la sonde** : processus à 286 Mo, 2 279 Mo disponibles au plus bas pendant 20 tours, sans autre charge notable. Chaque ligne du journal porte `rss_mo` et `ram_dispo_mo`. Disque : environ 25 Mo.
 - RAM sous 700 Mo : attente, jusqu'à 30 minutes, puis arrêt ;
-- **C: sous 15 Go : arrêt. Il en reste 18 ce soir : c'est peu**, un gros téléchargement Windows suffit. L'arrêt est propre et reprenable, mais il attendra le matin.
+- **C: sous 15 Go : arrêt.** Il en reste 18, et le banc n'écrit qu'environ 25 Mo : seul Windows peut le faire passer sous le seuil (une mise à jour). L'arrêt serait propre et reprenable, mais il attendrait le matin. Matteo juge le disque suffisant : seuil gardé, rien de supprimé.
 - Aucune suite de tests et aucune construction sur cette machine pendant le banc.
 
 ## 6. Arrêts automatiques
@@ -95,7 +100,7 @@ cd ~/projets/OrientIA-wt-uncoup && setsid nohup .venv/bin/python -m src.un_coup.
 
 Code de sortie 1 : pas de relance automatique. On regarde `runs.jsonl`, puis on relance à la main si la cause est passée.
 
-**Le plafond mensuel de Mistral vaut pour tout le workspace** (`docs/prod/CONCEPTION-alerte-402.md`). Je ne sais pas lire ce qu'il reste. **Demande : que Matteo regarde la console avant le go**, avec une marge d'au moins 15 USD, sonde et bancs du jour compris. Sur la prod, un 402 toucherait le filtre et l'embedding, qui se replient (`ETUDE.md`, section 2), et le secours du cerveau, qui échouerait.
+**Le plafond mensuel de Mistral vaut pour tout le workspace** (`docs/prod/CONCEPTION-alerte-402.md`). Console vérifiée par Matteo (14115). Si un 402 arrivait quand même, sur la prod, un 402 toucherait le filtre et l'embedding, qui se replient (`ETUDE.md`, section 2), et le secours du cerveau, qui échouerait.
 
 ## 7. Ce qui sort
 
@@ -103,7 +108,7 @@ Code de sortie 1 : pas de relance automatique. On regarde `runs.jsonl`, puis on 
 .venv/bin/python docs/un_coup/large4/lire_banc.py results/un_coup/2026-11-03_large4
 ```
 
-- `reponses.json` : format de ce matin, plus `banc`. **`reponse` est le texte que voit l'élève** : garde de rendu de la route, puis identifiants retirés avec les mêmes vecteurs de test que le front. La référence de chaque tour est à côté, nommée, passée au même traitement. `fiches_montrees` donne les cartes.
+- `reponses.json` : format de ce matin, plus `banc`. **`reponse` est le texte que voit l'élève** : garde de rendu de la route, puis identifiants retirés avec les mêmes vecteurs de test que le front. La référence de chaque tour est à côté, nommée, passée au même traitement. `fiches_montrees` donne les cartes. Les ajouts n'ont pas de référence.
 - `lire.txt`, `lire.json` : compteurs par banc, durées, coûts aux deux prix, plus long silence et plus long premier octet (ce qui réglera la surveillance du fournisseur).
 
 Testé sur la sonde. Aucune note ni verdict de ma part : une faute grave vue en manipulant se signale à part.

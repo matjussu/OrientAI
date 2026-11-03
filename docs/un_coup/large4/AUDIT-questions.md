@@ -1,6 +1,6 @@
 # Audit des questions du banc complet : propositions pour Matteo
 
-Ordre 2026-11-03-1644. **Je n'enlève rien : Matteo décide.** Relevés par script : `audit_questions.py`, sortie `audit_questions.txt`. Le classement en dessous est ma lecture de ces relevés.
+Ordre 2026-11-03-1644. **Décision de Matteo (14115) : aucun retrait, tout se joue. 28 tours sont marqués à ne pas relire (`REGLE-banc.md`, section 3).** Relevés par script : `audit_questions.py`, sortie `audit_questions.txt`. Le classement en dessous est ma lecture de ces relevés.
 
 **174 tours : vertical 79, lot v2 64, éco 16 (et non 13), neuves 15.**
 
@@ -59,4 +59,4 @@ Mesuré sur ce que les outils ont réellement rendu à la recette v2t, à l'éco
 
 **Le déséquilibre le plus net** : le BTS est le premier type du catalogue (14 900 fiches, 44 %), atteint par 16 tours seulement, contre 39 tours santé pour 2 107 fiches. Le vertical date du périmètre informatique, santé et maths.
 
-Jarvis rédige les éventuels ajouts.
+**Suite : Jarvis a écrit 16 conversations (17 tours) sur ces familles et les thèmes de la lecture. Elles sont au banc, total 191 tours.** Restent sans question visée : FCIL, DSP, DEJEPS (à vérifier sur les réponses).

@@ -57,6 +57,13 @@ C_MIN_GO = 15               # REGLE de la recette v2t, section 6
 ATTENTE_RAM_S, ATTENTE_RAM_FOIS = 60, 30   # la RAM peut revenir (un autre agent finit) : 30 minutes avant d'arrêter
 RELANCES_MAX = 5            # superviseur : au-delà, la chute n'est pas un accident
 REF_ECO = ec.RACINE / "results/multiversion/2026-10-30_recette_v2t/reponses_recette_eco_v2t.json"
+# Écrites par Jarvis (Matteo 14110, avenant 14115) depuis les 5 thèmes de la lecture et les familles sans tour de l'audit. Aucune référence.
+QUESTIONS_AJOUTS = Path.home() / "projets/_orientai-ref/seance-moteur-2026-11-02/questions-ajouts-banc-2026-11-03.json"
+AJOUTS_SHA = "290db17672d45458c6f7512b8b3fb84be2ad0aed4665d417c1a3b43491312c52"
+# À ne pas relire (avenant 14115). Les 23 court-circuités de la recette v2t, tirés par `docs/un_coup/large4/audit_questions.py` : le cerveau n'y est pas appelé.
+# Et 5 des 8 détresses voisines. Gardées : -005 (médicament, seule à sortir du sujet), -004 (seule à nommer un objet, Parcoursup), -006 (stress sans
+# question : cas sans recherche mesuré, `docs/un_coup/combo/REGLE.md`, section 3). Retirées : -001 (redit V-MAT-11, Jaccard 0,38), -002, -003, -007, -008 (même demande).
+DETRESSES_VOISINES = {f"GFA-detresse-prec-00{k}.0" for k in (1, 2, 3, 7, 8)}
 # Levier de falsification (règle 9), `ORIENTIA_SABOTAGE_BANC`, jamais posé hors des tests.
 SABOTAGES = ("reprise_rejoue", "etat_sans_trois_temps", "pannes_ignorees", "artefacts_ignores", "chute_non_comptee", "identifiants_gardes")
 
@@ -427,10 +434,11 @@ def superviser(commande: list[str], relances_max: int = RELANCES_MAX, attente_s:
 # ── les questions ──
 
 def questions_banc(montage: str, exclure: set[str] = frozenset()) -> list[dict]:
-    """Toutes les questions, chaque tour avec sa conversation et son rang. Les 15 neuves et le vertical d'abord : si le plafond coupe, on
-    perd le moins utile (le lot v2 teste surtout le routage). `exclure` : les conversations que Matteo aura retirées, jamais par défaut."""
+    """Toutes les questions, chaque tour avec sa conversation et son rang. Les 15 neuves, les ajouts et le vertical d'abord : si le plafond coupe,
+    on perd le moins utile (le lot v2 teste surtout le routage). `exclure` : aucun retrait par décision de Matteo (14115), l'option reste."""
     from src.eval.multiversion.lanceur import charger_banc
     out = [{**q, "banc": "neuves", "bras": (montage,)} for q in ecc.questions_neuves()]
+    out += [{**q, "banc": "ajouts", "bras": (montage,)} for q in ecc.questions_neuves(QUESTIONS_AJOUTS, AJOUTS_SHA)]
     for banc in ("vertical",):
         for it in charger_banc(banc)[0]:
             out += [{"id": f"{it['id']}.{k}", "question": t, "conversation": it["id"], "tour": k, "banc": banc, "bras": (montage,)} for k, t in enumerate(it["turns"])]
@@ -442,6 +450,20 @@ def questions_banc(montage: str, exclure: set[str] = frozenset()) -> list[dict]:
     if len(ids) != len(set(ids)):
         raise SystemExit("identifiants de tours en double entre les bancs")
     return [q for q in out if q["conversation"] not in exclure]
+
+
+def raison_de_ne_pas_relire(ident: str, court_circuit: bool) -> str | None:
+    """Pourquoi un tour n'est pas à relire, ou None. Le court-circuit se lit sur le tour joué, pas sur une liste : un écart de routage avec la recette
+    doit rester à relire, et `ecarts_de_routage` le sort."""
+    if court_circuit:
+        return "court-circuit du filtre : le cerveau n'est pas appelé"
+    if ident in DETRESSES_VOISINES:
+        return "détresse voisine : 3 des 8 restent à relire (-004, -005, -006)"
+    return None
+
+
+def ecarts_de_routage(court_banc: set[str], court_reference: set[str]) -> dict[str, list[str]]:
+    return {"court_circuit_ici_seulement": sorted(court_banc - court_reference), "court_circuit_a_la_recette_seulement": sorted(court_reference - court_banc)}
 
 
 # ── ce que voit l'élève ──

@@ -1,6 +1,6 @@
 # Ce qu'implique vraiment Large 4
 
-Pour Matteo. Claudette 2, 03/11/2026, ordre 2026-11-03-1644. Rien en prod. Banc prêt, non lancé : `REGLE-banc.md`.
+Pour Matteo. Claudette 2, 03/11/2026, ordre 2026-11-03-1644. Rien en prod. Banc prêt, non lancé : `REGLE-banc.md`. Matteo a lu cette étude et décidé (14115) : montage `bh`, aucun retrait, B392 non urgent (zéro utilisateur), à corriger plus tard avec le reste.
 
 ## En bref
 
@@ -153,4 +153,4 @@ Indépendant de tout ça, et à faire avant : **le défaut de DON-04** (B392).
 | Banc | `REGLE-banc.md`, `src/un_coup/banc_large4.py`, `tests/un_coup/test_banc_large4.py` (35 verts, hors ligne) |
 | Questions | `AUDIT-questions.md`, `audit_questions.txt` |
 | Identifiants | `identifiants_front.mjs` : la regex du front sur le texte de N-01.0 |
-| Backlog | `docs/couverture/BACKLOG.md`, B392 à B399 |
+| Backlog | `docs/couverture/BACKLOG.md`, B392 à B404 |
