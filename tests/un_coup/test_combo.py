@@ -251,3 +251,18 @@ def test_c6_reponse_vide_compte_comme_panne_a_chaque_tour(tmp_path, monkeypatch)
     qs = [{"id": f"A.{i}", "question": "q"} for i in range(4)]
     b = ec.jouer(None, {"ch": None}, qs, tmp_path, 8.0, log=lambda s: None, noms=("ch",), controle=lambda t: [])
     assert b["tours_joues"] == 2 and "panne" in b["arret"]
+
+
+def test_c6_questions_neuves_empreinte_et_famille(tmp_path):
+    f = tmp_path / "q.json"
+    f.write_text(json.dumps({"questions": [{"id": "N-01", "famille": "SECRET", "tours": ["a", "b"]}, {"id": "N-02", "famille": "SECRET", "tours": ["c"]}]}))
+    import hashlib
+    qs = ecc.questions_neuves(f, hashlib.sha256(f.read_bytes()).hexdigest())
+    assert [(q["id"], q["tour"], q["conversation"]) for q in qs] == [("N-01.0", 0, "N-01"), ("N-01.1", 1, "N-01"), ("N-02.0", 0, "N-02")]
+    assert "SECRET" not in json.dumps(qs), "le champ famille ne va pas au modèle"
+    with pytest.raises(SystemExit):
+        ecc.questions_neuves(f, "0" * 64)
+
+
+def test_c6_le_plafond_compte_la_sonde():
+    assert ecc.PLAFOND_USD < 8.0

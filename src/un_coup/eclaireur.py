@@ -208,9 +208,10 @@ def jouer(client, bras: dict, qs: list[dict], dossier: Path, plafond: float = PL
                 else:
                     etat = etats.lire(q, b)
                     t = jouer_tour(client, bras[b], b, q, rang=rang, etat=etat)
-                    etats.garder(q, b, etat)
                 fh.write(json.dumps(t, ensure_ascii=False, default=str) + "\n")
                 fh.flush()
+                if etats is not None:      # après le journal : un tour payé n'est jamais perdu
+                    etats.garder(q, b, etat)
                 joues += 1
                 garde.ajouter(cout(t))
                 # Une réponse vide est un échec à chaque tour, pas seulement au premier (V-INF-20.0 l4 du 02/11, B383).

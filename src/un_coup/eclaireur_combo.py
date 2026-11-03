@@ -9,6 +9,9 @@ Bras :
 """
 from __future__ import annotations
 
+import argparse
+import hashlib
+import json
 import os
 import pickle
 from pathlib import Path
@@ -24,7 +27,11 @@ SRC_V2_SHA = "e9f4e54923d4"
 EFFORTS = {"ch": "high", "cm": "max"}
 COMBO = tuple(EFFORTS)
 NOMS = ("prod", *COMBO)
-PLAFOND_USD = 8.0
+# Plafond de l'ordre (Matteo 14093), moins la sonde du 03/11 (`docs/un_coup/combo/sondes/sonde_combo.json`, 0,203181 USD).
+PLAFOND_USD = 8.0 - 0.203181
+# Écrites par Jarvis et figées avant les corrections ; ouvertes après leur commit 456c3015 (`docs/un_coup/combo/controle_questions.txt`).
+QUESTIONS_NEUVES = Path.home() / "projets/_orientai-ref/seance-moteur-2026-11-02/questions-nouvelles-2026-11-03.json"
+QUESTIONS_SHA = "6f41ecea6f522d374db6ef732fa85732c33163012f9bd19437fc902bfc4c4f88"
 
 
 def bras_combo(base, client, noms: tuple[str, ...] = COMBO) -> dict:
@@ -139,3 +146,49 @@ class Etats:
 
     def garder(self, q: dict, bras: str, etat) -> None:
         self._chemin(q, bras).write_bytes(pickle.dumps(etat))
+
+
+# ── le banc ──
+
+def questions_neuves(chemin: Path = QUESTIONS_NEUVES, sha: str = QUESTIONS_SHA) -> list[dict]:
+    """Les tours neufs, chacun avec sa conversation et son rang. Le champ `famille` ne passe pas : il n'est pas pour le modèle."""
+    brut = chemin.read_bytes()
+    if hashlib.sha256(brut).hexdigest() != sha:
+        raise SystemExit(f"{chemin.name} modifié : empreinte différente de celle de l'ordre")
+    return [{"id": f"{q['id']}.{k}", "question": t, "conversation": q["id"], "tour": k, "bras": NOMS}
+            for q in json.loads(brut)["questions"] for k, t in enumerate(q["tours"])]
+
+
+def questions_banc() -> list[dict]:
+    """D'abord les tours neufs sur les 3 bras, puis les 12 anciennes sur le combo seul (Jarvis, 03/11) : si la garde coupe, on perd
+    le moins utile, et les 3 bras restent comparables sur le même jeu."""
+    anciennes = [{**q, "conversation": q["id"].rsplit(".", 1)[0], "tour": 0, "bras": COMBO} for q in ec.questions()]
+    return [*questions_neuves(), *anciennes]
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--tag", required=True, help="dossier sous results/un_coup/")
+    p.add_argument("--plafond", type=float, default=PLAFOND_USD)
+    a = p.parse_args(argv)
+    ec._cles()
+    service, client, bras = construire()
+    qs = questions_banc()
+    from src.eval.battery.runner import code_state
+    from src.un_coup import pipeline as uc
+    dossier = ec.RACINE / "results/un_coup" / a.tag
+    entete = {"tag": a.tag, "ordre": "2026-11-03-1116", "code": code_state(), "empreinte": service.empreinte,
+              "cerveau": service.cerveau, "verificateur": service.verificateur, "limite": service.limite,
+              "date_figee": ec.DATE_FIGEE, "efforts": EFFORTS, "modeles": {"plan_decision": em.GLM, "redaction": em.FLASH},
+              "questions_sha": QUESTIONS_SHA, "note_plan": uc.NOTE_PLAN, "note_decision": uc.NOTE_DECISION,
+              "note_repasse": uc.NOTE_REPASSE, "note_fin": uc.consigne(uc.NOTE_FIN)}
+    print(f"src_v2_sha {service.empreinte['src_v2_sha']}, base {service.empreinte['base_sha_fichier']} ; {len(qs)} tours, "
+          f"{sum(len(q['bras']) for q in qs)} à jouer, plafond {a.plafond:.4f} USD", flush=True)
+    bilan = ec.jouer(client, bras, qs, dossier, a.plafond, entete=entete, noms=NOMS, arret_externe=em.refus_mistral,
+                     controle=manques_banc, controle_chaque_tour=defauts_mecanisme, etats=Etats(dossier),
+                     log=lambda s: print(s, flush=True))
+    return 0 if not bilan["arret"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
