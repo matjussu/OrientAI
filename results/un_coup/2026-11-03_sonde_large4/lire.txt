@@ -1,0 +1,133 @@
+20 tours ; 4 montage(s) : ('bh', 'ah', 'bm', 'am')
+Coûts estimés par jetons, pas la facture. Prix doc : 0,7 ; 0,07 ; 2,1. Catalogue : 1,36 ; 0,14 ; 4,18 (tiers, non confirmé). UE : +10 % sur tout, supposé. Aucun verdict ici.
+
+== bh : Large 4, boucle de la prod, high
+  tours: 5
+  court_circuit: 0
+  pannes: 0
+  vides: 0
+  secours: 0
+  echeances: 0
+  duree_mediane: 72.25
+  duree_p90: 105.5
+  duree_max: 105.5
+  premier_mot_median: 61.12
+  cout_doc: 0.1675
+  cout_doc_ue: 0.1843
+  cout_catalogue_ue: 0.3594
+  cout_moyen_doc_ue: 0.0369
+  cout_moyen_catalogue_ue: 0.0719
+  appels_par_tour: 3.6
+  recherches_par_tour: 6
+  sans_recherche: 0
+  plafond_atteint: 4 : V-INF-05.0, V-SAN-07.0, N-04.0, V-MAT-09.0
+  fin_length: 0
+  motif_garde: 0
+  identifiants_dans_le_texte: 0
+  sans_fiche_montree: 0
+  premier_octet_max: 2.739
+  silence_max: 7.473
+  rss_max_mo: 285
+  ram_min_mo: 2549
+  boucle: {"n": 18, "duree_mediane": 8.61, "duree_max": 93.35, "entree_moyenne": 11353, "cache_moyen": 2702, "sortie_moyenne": 1415}
+
+== ah : Large 4, prototype A, high
+  tours: 5
+  court_circuit: 0
+  pannes: 0
+  vides: 0
+  secours: 0
+  echeances: 0
+  duree_mediane: 82.95
+  duree_p90: 109.56
+  duree_max: 109.56
+  premier_mot_median: 73.36
+  cout_doc: 0.1413
+  cout_doc_ue: 0.1554
+  cout_catalogue_ue: 0.3033
+  cout_moyen_doc_ue: 0.0311
+  cout_moyen_catalogue_ue: 0.0607
+  appels_par_tour: 2.6
+  recherches_par_tour: 5.6
+  sans_recherche: 0
+  plafond_atteint: 2 : V-SAN-07.0, V-INF-17.0
+  fin_length: 0
+  motif_garde: 0
+  identifiants_dans_le_texte: 0
+  sans_fiche_montree: 0
+  premier_octet_max: 4.989
+  silence_max: 8.959
+  rss_max_mo: 286
+  ram_min_mo: 2538
+  plan: {"n": 5, "duree_mediane": 7.38, "duree_max": 68.79, "entree_moyenne": 8173, "cache_moyen": 4301, "sortie_moyenne": 1112}
+  redaction: {"n": 5, "duree_mediane": 12.23, "duree_max": 27.73, "entree_moyenne": 12790, "cache_moyen": 1587, "sortie_moyenne": 1358}
+  redaction_apres_relance: {"n": 3, "duree_mediane": 45.67, "duree_max": 89.16, "entree_moyenne": 14897, "cache_moyen": 939, "sortie_moyenne": 4661}
+
+== bm : Large 4, boucle de la prod, medium
+  tours: 5
+  court_circuit: 0
+  pannes: 0
+  vides: 0
+  secours: 0
+  echeances: 0
+  duree_mediane: 72.58
+  duree_p90: 118.44
+  duree_max: 118.44
+  premier_mot_median: 66.91
+  cout_doc: 0.1138
+  cout_doc_ue: 0.1251
+  cout_catalogue_ue: 0.2439
+  cout_moyen_doc_ue: 0.025
+  cout_moyen_catalogue_ue: 0.0488
+  appels_par_tour: 3
+  recherches_par_tour: 5.6
+  sans_recherche: 0
+  plafond_atteint: 2 : V-SAN-07.0, N-04.0
+  fin_length: 0
+  motif_garde: 0
+  identifiants_dans_le_texte: 0
+  sans_fiche_montree: 1 : V-INF-17.0
+  premier_octet_max: 4.945
+  silence_max: 5.629
+  rss_max_mo: 286
+  ram_min_mo: 2514
+  boucle: {"n": 15, "duree_mediane": 17.51, "duree_max": 67.81, "entree_moyenne": 10817, "cache_moyen": 4608, "sortie_moyenne": 1336}
+
+== am : Large 4, prototype A, plan high, rédaction medium
+  tours: 5
+  court_circuit: 0
+  pannes: 0
+  vides: 0
+  secours: 0
+  echeances: 0
+  duree_mediane: 62.99
+  duree_p90: 117.31
+  duree_max: 117.31
+  premier_mot_median: 52.05
+  cout_doc: 0.1271
+  cout_doc_ue: 0.1399
+  cout_catalogue_ue: 0.2727
+  cout_moyen_doc_ue: 0.028
+  cout_moyen_catalogue_ue: 0.0545
+  appels_par_tour: 2.4
+  recherches_par_tour: 5.2
+  sans_recherche: 0
+  plafond_atteint: 2 : V-INF-05.0, N-04.0
+  fin_length: 0
+  motif_garde: 0
+  identifiants_dans_le_texte: 0
+  sans_fiche_montree: 1 : V-INF-17.0
+  premier_octet_max: 6.163
+  silence_max: 6.163
+  rss_max_mo: 286
+  ram_min_mo: 2279
+  plan: {"n": 5, "duree_mediane": 9.6, "duree_max": 21.36, "entree_moyenne": 8173, "cache_moyen": 4710, "sortie_moyenne": 925}
+  redaction: {"n": 5, "duree_mediane": 15.96, "duree_max": 103.31, "entree_moyenne": 13916, "cache_moyen": 3174, "sortie_moyenne": 2000}
+  redaction_apres_relance: {"n": 2, "duree_mediane": 47.95, "duree_max": 64.83, "entree_moyenne": 18264, "cache_moyen": 0, "sortie_moyenne": 3985}
+
+Par tour : bh ah bm am
+  V-INF-05.0                 73.9 s 4a 6r 0.0478  2409c  5f |  109.6 s 3a 6r 0.0477  3812c  9f |   29.7 s 3a 5r 0.0278  2145c  5f |   53.2 s 3a 6r 0.0377  2644c  8f
+  V-SAN-07.0                105.5 s 3a 6r 0.0300  3873c  4f |   83.0 s 3a 6r 0.0338  3886c  5f |  118.4 s 3a 6r 0.0212  3105c  4f |  117.3 s 2a 5r 0.0250  3979c  3f
+  V-INF-17.0                 72.2 s 3a 6r 0.0324  3464c  5f |   99.3 s 2a 6r 0.0249  2564c  9f |   92.6 s 3a 6r 0.0338  4041c  0f |   63.0 s 2a 4r 0.0219  3021c  0f
+  N-04.0                     63.8 s 4a 6r 0.0343  2772c  2f |   37.0 s 3a 6r 0.0185  2390c  2f |   40.5 s 3a 6r 0.0149  2186c  2f |   79.1 s 3a 6r 0.0304  2525c  2f
+  V-MAT-09.0                 44.0 s 4a 6r 0.0231  2428c  3f |   23.2 s 2a 4r 0.0164  2170c  2f |   72.6 s 3a 5r 0.0162  2208c  2f |   26.8 s 2a 5r 0.0121  2073c  3f

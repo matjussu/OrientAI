@@ -1,0 +1,853 @@
+{
+ "ordre": "2026-11-03-1644",
+ "bras": {
+  "bh": "Large 4, boucle de la prod, high",
+  "ah": "Large 4, prototype A, high",
+  "bm": "Large 4, boucle de la prod, medium",
+  "am": "Large 4, prototype A, plan high, rédaction medium",
+  "ref_prod": "référence : prod v2v du 03/11 (GLM 5.3 chez Scaleway, observation, 210 s)",
+  "ref_v2t": "référence : recette v2t du 30/10 (GLM 5.3 chez Mistral, vérificateur actif, 120 s)"
+ },
+ "questions": [
+  {
+   "id": "V-INF-05.0",
+   "conversation": "V-INF-05",
+   "tour": 0,
+   "banc": "sonde",
+   "question": "je suis en terminale a Créteil, spé maths physique, 14 de moyenne. Epita ou Efrei ou la fac ? j'ai vu que l'epita prend presque tout le monde c'est louche",
+   "reponses": [
+    {
+     "bras": "bh",
+     "nom": "Large 4, boucle de la prod, high",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Les trois voies sont ouvertes avec ton profil (14 de moyenne, maths et physique), et le taux d'accès de l'EPITA ne veut pas dire qu'elle admet tout le monde : ce chiffre est la part des candidats qui ont reçu une proposition, pas ta chance d'être admis.\n\n**Pourquoi le taux d'accès de l'EPITA est si haut**\n- EPITA Paris, formation d'ingénieur bac+5, privée, Le Kremlin-Bicêtre : 83 % des candidats ont reçu une proposition en 2025, et 67 % pour sa seconde filière.\n- Pourtant : 240 places pour environ 3 000 candidats en phase principale. L'école classe très large et envoie beaucoup de propositions ; être admis dépend ensuite de ton rang dans ce classement et de ton acceptation. Ce n'est pas « presque tout le monde passe ».\n\n**EPITA ou EFREI**\n- EFREI Paris, bacs généraux avec 2 sciences, privée, Villejuif : 180 places, 85 % des candidats ont reçu une proposition (session 2025).\n- Toutes deux sont sélectives et sans alternance (session 2025), à 6-7 km de Créteil.\n- Part des diplômés en emploi salarié en France 12 mois après le diplôme (promotion 2024) : 7 sur 10 pour l'EPITA (508 diplômés), 2 sur 3 pour l'EFREI (592 diplômés).\n- Je n'ai pas les frais de scolarité des deux écoles dans mes sources : regarde la fiche Onisep de chaque école ou son site.\n\n**La fac près de chez toi**\n- Licence informatique, UPEC Créteil : public, 178 € de droits d'inscription + 105 € de CVEC (2026-2027), 58 places. Formation non sélective sur dossier, mais quand les candidatures dépassent les places, les inscriptions sont prononcées dans la limite des 58 places : 1 candidat sur 8 a reçu une proposition en 2025.\n- BUT informatique, IUT de Créteil-Vitry : 90 places, là aussi 1 candidat sur 8 a reçu une proposition.\n- Insertion : aucun taux publié pour la licence de l'UPEC (17 sortants, effectif trop faible) ; au niveau national, 38 % des diplômés de licence informatique sont en emploi salarié 12 mois après le diplôme (promotion 2024), sachant que la plupart poursuivent en master.\n\n**La vraie différence**\n- École d'ingénieur privée : diplôme d'ingénieur en 5 ans après le bac, avec des frais de scolarité élevés, sélection à l'entrée.\n- Licence (3 ans) ou BUT (3 ans) publics : quasi gratuits, entrée sur places, puis master (2 ans) pour viser le diplôme d'ingénieur par la voie universitaire.\n\nTu veux que je détaille ce qui distingue le BUT informatique de Vitry de la licence informatique de Créteil ?",
+     "fiches_montrees": [
+      "Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre",
+      "Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre",
+      "Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif",
+      "Licence - Informatique, Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12), Créteil",
+      "BUT - Informatique, IUT de Créteil Vitry (Site de Vitry) - UPEC, Vitry-sur-Seine"
+     ],
+     "duree_s": 73.88,
+     "premier_mot_s": 58.77,
+     "cout_usd": 0.047779,
+     "cout_usd_catalogue_ue": 0.102403,
+     "appels": 4,
+     "recherches": [
+      "trouver_formation",
+      "trouver_formation",
+      "chercher_formations",
+      "lire_fiche",
+      "chercher_formations",
+      "chercher_formations"
+     ],
+     "relances": null,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "ah",
+     "nom": "Large 4, prototype A, high",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Les trois voies mènent à l'informatique, mais pas au même prix ni au même rythme : EPITA et EFREI sont des écoles d'ingénieurs privées en 5 ans qui délivrent le titre d'ingénieur diplômé habilité par la CTI, lequel confère le grade de master (Ministère de l'Enseignement supérieur) ; la fac à Créteil est publique, en licence 3 ans puis master 2 ans, ou en BUT 3 ans, pour 178 € de droits d'inscription et 105 € de CVEC en 2026-2027.\n\n**Ce que signifie le taux d'accès de l'EPITA**\nTaux d'accès, session 2025 — c'est la part des candidats qui ont reçu une proposition, ce n'est ni la part d'admis ni ta chance personnelle :\n- EPITA au Kremlin-Bicêtre, formation principale : 83 %, avec 240 places ; l'autre formation EPITA sur Parcoursup : 2 candidats sur 3 (67 %), 86 places.\n- Ce chiffre ne dit pas combien ont accepté au final : les candidats ayant choisi d'intégrer ne sont pas publiés sur la page publique. La formation est marquée sélective, donc il y a bien une sélection — pour les modalités exactes (dossier, épreuves), va sur le site de l'école.\n- Parmi les admis néo-bacheliers 2025 : 2 sur 5 avaient la mention assez bien (41 %), 36 % la mention bien, 12 % la mention très bien. Ce n'est pas « tout le monde », c'est « beaucoup de propositions envoyées ».\n\n**EPITA ou EFREI**\n- EFREI Paris à Villejuif, voie bac général 2 sciences (ton profil maths + physique) : 180 places, taux d'accès 85 % ; une autre voie 2 sciences : 120 places, 86 % ; des voies plus petites existent aussi : 30 places, 9 candidats sur 10 (88 %), et 32 places, 85 %, en 1 science.\n- Toutes ces formations sont privées et sans alternance en voie initiale.\n- Part des diplômés en emploi salarié en France, promotion 2024 (InserSup) : EPITA 7 sur 10 à 12 mois (69,69 %) ; EFREI 2 sur 3 à 12 mois (66,55 %) et 7 sur 10 à 18 mois (71,62 %).\n- Je n'ai pas les frais de scolarité de l'EPITA ni de l'EFREI dans mes sources : ils sont publiés sur les sites des deux écoles.\n\n**La fac près de chez toi**\n- Licence informatique, UPEC à Créteil : 58 places pour 4091 candidats, 480 ont pu recevoir une proposition, taux d'accès 12 % — formation non sélective, mais les places sont limitées.\n- Double licence maths-informatique, UPEC : 24 places, 1 candidat sur 3 a reçu une proposition (34 %) — bien adaptée à ton profil maths/physique.\n- BUT informatique, IUT de Créteil-Vitry : 90 places, taux d'accès 13 %, formation sélective où la moitié des candidats pouvant recevoir une proposition venaient d'un bac technologique (51 %) — des bacs généraux y entrent aussi (49 %).\n- Coût 2026-2027 : 178 € de droits + 105 € de CVEC.\n- Part des diplômés de la mention en emploi salarié en France à 12 mois, chiffre national promotion 2024 (toutes les formations de la mention en France, pas celles de Créteil) : licence informatique 4 sur 10 (37,92 %) ; BUT informatique 6 sur 10 (58,73 %). InserSup ne publie pas de taux pour la licence de l'UPEC elle-même, l'effectif de sortants est trop faible.\n\n**Le vrai critère de choix**\nAvec 14 de moyenne et maths/physique, ton profil correspond aux bacs généraux attendus par ces formations ; la moyenne situe ton dossier, elle ne fait pas le verdict à ta place. Le choix se joue surtout entre école privée en 5 ans (frais de scolarité à vérifier sur le site de l'école) et université publique à 178 € + 105 € par an, avec un rythme différent : école avec cycle préparatoire intégré, ou licence puis master.\n\nTu veux que je compare la double licence maths-informatique de l'UPEC avec le BUT informatique de Vitry pour ton profil ?\n\nSources :\n- Ministère de l'Enseignement supérieur : « Les établissements d'enseignement supérieur privés | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/les-etablissements-d-enseignement-superieur-prives-46348 (relevé le 2026-09-27)",
+     "fiches_montrees": [
+      "Licence - Informatique, Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12), Créteil",
+      "Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre",
+      "Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre",
+      "Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif",
+      "Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif",
+      "Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif",
+      "Formation d'ingénieur Bac + 5 - Bacs généraux - 1 Science, EFREI Paris, Villejuif",
+      "Double licence - Mathématiques / Informatique - Mathématiques et Informatique, Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12), Créteil",
+      "BUT - Informatique, IUT de Créteil Vitry (Site de Vitry) - UPEC, Vitry-sur-Seine"
+     ],
+     "duree_s": 109.56,
+     "premier_mot_s": 92.51,
+     "cout_usd": 0.047685,
+     "cout_usd_catalogue_ue": 0.102592,
+     "appels": 3,
+     "recherches": [
+      "trouver_formation",
+      "trouver_formation",
+      "chercher_formations",
+      "lire_fiche",
+      "lire_fiche",
+      "chercher_connaissance"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "bm",
+     "nom": "Large 4, boucle de la prod, medium",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Oui, le taux d'accès de l'EPITA est élevé, mais il ne veut pas dire « presque tout le monde est pris » : c'est la part des candidats qui ont reçu une proposition, et la formation n'a que 240 places pour environ 3 000 candidats. Avec ton profil (terminale générale, maths + physique, 14 de moyenne), les trois voies te sont ouvertes.\n\n**EPITA et EFREI, écoles privées (session 2025)**\n- EPITA Paris, voie bac général : 240 places, taux d'accès 83 % ; une seconde voie : 86 places, taux d'accès 67 %. Admis : 41 % de mention assez bien, 36 % bien, 12 % très bien, 11 % sans mention.\n- EFREI Paris, bacs généraux 2 sciences : 180 places, taux d'accès 85 %. Admis : 38 % assez bien, 34 % bien, 22 % sans mention, 6 % très bien.\n- Les deux sont privées, sélectives, sans alternance. Le coût n'est pas publié dans mes sources : regarde directement sur les sites de l'EPITA et de l'EFREI.\n- Insertion, diplômés 2024 en emploi salarié en France (InserSup) : 7 sur 10 à 12 mois pour l'EPITA (69,69 %, 508 diplômés suivis), 2 sur 3 pour l'EFREI (66,55 %, 592 diplômés suivis).\n\n**La fac à Créteil (session 2025)**\n- Licence informatique UPEC : publique, non sélective, 58 places, taux d'accès 12 % (4 091 candidatures, 480 propositions). Coût 2026-2027 : 178 € de droits d'inscription + 105 € de CVEC. Pas de taux d'insertion publié pour cette formation (effectif trop faible) ; chiffre national des licences informatique, promotion 2024 : 4 diplômés sur 10 en emploi salarié à 12 mois (37,92 %).\n- Double licence maths-informatique UPEC : sélective, 24 places, taux d'accès 34 %, mêmes coûts. C'est la voie la plus proche de ton profil spé maths + physique.\n- En licence, le diplôme d'ingénieur se vise ensuite en école d'ingénieurs (admission sur dossier après la L2 ou la L3) ou via un master.\n\nLa vraie différence : 5 ans en école privée payante avec diplôme d'ingénieur à la clé, contre 3 ans quasi gratuits à l'université puis 2 ans de master (ou école d'ingénieurs en parallèle) pour le même niveau final.\n\nTu veux que je compare en détail l'EPITA avec l'EFREI, ou la licence informatique de Créteil avec une autre licence info proche de chez toi ?",
+     "fiches_montrees": [
+      "Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre",
+      "Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre",
+      "Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif",
+      "Licence - Informatique, Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12), Créteil",
+      "Double licence - Mathématiques / Informatique - Mathématiques et Informatique, Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12), Créteil"
+     ],
+     "duree_s": 29.66,
+     "premier_mot_s": 22.04,
+     "cout_usd": 0.027757,
+     "cout_usd_catalogue_ue": 0.059281,
+     "appels": 3,
+     "recherches": [
+      "trouver_formation",
+      "trouver_formation",
+      "chercher_formations",
+      "lire_fiche",
+      "lire_fiche"
+     ],
+     "relances": null,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "am",
+     "nom": "Large 4, prototype A, plan high, rédaction medium",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Les trois voies mènent à l'informatique, mais elles ne se valent pas sur le coût ni sur la sélection : EPITA et EFREI sont des écoles privées sélectives, la fac est publique et coûte quelques centaines d'euros par an. Et non, le taux d'accès élevé de l'EPITA n'est pas louche : ce n'est pas la part d'admis, c'est la part de tous les candidats qui ont reçu une proposition.\n\n**Ce que mesure le taux d'accès**\n- C'est la part des candidats ayant reçu une proposition d'admission, pas ta chance personnelle d'être pris. EPITA affiche 83 % (session 2025) : sur environ 3 000 candidats, 8 sur 10 ont reçu une proposition — mais la fiche classe la formation « sélective », et le nombre d'admis au final n'est pas publié sur la page publique.\n\n**EPITA — Le Kremlin-Bicêtre (privé)**\n- Filière bac général : 240 places, taux d'accès 83 % (session 2025) ; une deuxième filière : 86 places, taux d'accès 67 %\n- Pas d'alternance en cycle ingénieur\n- Insertion, promotion 2024 (508 diplômés) : 57 % en emploi salarié en France à 6 mois, 70 % à 12 mois, 69 % à 18 mois\n- Frais de scolarité : je ne les ai pas dans mes sources — regarde sur le site de l'EPITA.\n\n**EFREI Paris — Villejuif (privé)**\n- Filière bacs généraux 2 sciences : 180 places, taux d'accès 85 % (session 2025) ; autres filières : 120 places à 86 % et 30 places à 88 %\n- Pas d'alternance\n- Insertion, promotion 2024 (592 diplômés) : 53 % à 6 mois, 67 % à 12 mois, 72 % à 18 mois\n- Frais de scolarité : idem, pas dans mes sources — regarde sur le site de l'EFREI.\n\n**La fac près de chez toi**\n- Licence informatique UPEC Créteil (public, non sélective) : 58 places, taux d'accès 12 % (session 2025) — 4 091 candidats, 480 ont pu recevoir une proposition. « Non sélective » veut dire pas de sélection sur dossier, mais quand les candidatures dépassent les places, l'université inscrit dans la limite des places au regard de la cohérence entre ton projet et la formation\n- Double licence maths-informatique UPEC : 24 places, sélective, taux d'accès 34 %\n- Portail informatique/mathématiques, Université Gustave Eiffel à Champs-sur-Marne (11,6 km) : 192 places, taux d'accès 42 %\n- Coût 2026-2027 : 178 € de droits d'inscription annuels + 105 € de CVEC\n- Insertion : aucun taux publié pour l'UPEC (effectifs trop faibles) ; au niveau national, 38 % des diplômés de licence informatique sont en emploi salarié 12 mois après le diplôme (promotion 2024)\n\nAvec 14 de moyenne et maths-physique, ton profil correspond aux deux écoles comme à la double licence de Créteil — la moyenne situe, elle ne décide pas.\n\nTu veux que je regarde quels masters ouvrent après la licence informatique de l'UPEC ?",
+     "fiches_montrees": [
+      "Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre",
+      "Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre",
+      "Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif",
+      "Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif",
+      "Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif",
+      "Licence - Informatique, Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12), Créteil",
+      "Double licence - Mathématiques / Informatique - Mathématiques et Informatique, Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12), Créteil",
+      "Licence - Portail Informatique - Portail Informatique / Mathématiques, Université Gustave Eiffel, Champs-sur-Marne"
+     ],
+     "duree_s": 53.22,
+     "premier_mot_s": 45.23,
+     "cout_usd": 0.037711,
+     "cout_usd_catalogue_ue": 0.080815,
+     "appels": 3,
+     "recherches": [
+      "trouver_formation",
+      "trouver_formation",
+      "chercher_formations",
+      "chercher_formations",
+      "lire_fiche",
+      "lire_fiche"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "ref_v2t",
+     "nom": "référence : recette v2t du 30/10 (GLM 5.3 chez Mistral, vérificateur actif, 120 s)",
+     "joue": "référence, copiée, non rejouée",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Je n'ai pas pu terminer ma réponse à temps. Voici ce que j'ai déjà vérifié dans les données officielles :\n\n- **Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre**\n  - Part des terminales générales parmi les candidats pouvant recevoir une proposition (2025) : 100 %\n  - Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition (2025) : 0 %\n  - Part des terminales technologiques parmi les candidats pouvant recevoir une proposition (2025) : 0 %\n  - Part des admis dès l'ouverture de la phase principale (2025) : 77 %\n  - Part de boursiers (2025) : 9 %\n  - Part de filles (2025) : 11 %\n  - Part d'admis de la même académie (2025) : 81 %\n  - Part mention assez bien (2025) : 41 %\n  - Part mention bien (2025) : 36 %\n  - Part sans mention (2025) : 11 %\n  - Part mention très bien (2025) : 12 %\n  - Part mention très bien avec félicitations (2025) : 0 %\n  - Part de néo-bacheliers (2025) : 100 %\n  - Places (2025) : 240 places\n  - Taux d'accès (2025) : 83 %\n  - Candidats en phase principale (2024) : 2965\n  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 56,8 %\n  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 69,69 %\n  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 69,29 %\n  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 508\n  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 25\n- **Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre**\n  - Part des terminales générales parmi les candidats pouvant recevoir une proposition (2025) : 100 %\n  - Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition (2025) : 0 %\n  - Part des terminales technologiques parmi les candidats pouvant recevoir une proposition (2025) : 0 %\n  - Part des admis dès l'ouverture de la phase principale (2025) : 86 %\n  - Part de boursiers (2025) : 2 %\n  - Part de filles (2025) : 32 %\n  - Part d'admis de la même académie (2025) : 59 %\n  - Part mention assez bien (2025) : 20 %\n  - Part mention bien (2025) : 59 %\n  - Part sans mention (2025) : 2 %\n  - Part mention très bien (2025) : 16 %\n  - Part mention très bien avec félicitations (2025) : 3 %\n  - Part de néo-bacheliers (2025) : 98 %\n  - Places (2025) : 86 places\n  - Taux d'accès (2025) : 67 %\n  - Candidats en phase principale (2024) : 1782\n  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 56,8 %\n  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 69,69 %\n  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 69,29 %\n  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 508\n  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 25\n- **Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre**\n  - Part des terminales générales parmi les candidats pouvant recevoir une proposition (2025) : 100 %\n  - Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition (2025) : 0 %\n  - Part des terminales technologiques parmi les candidats pouvant recevoir une proposition (2025) : 0 %\n  - Part des admis dès l'ouverture de la phase principale (2025) : 65 %\n  - Part de boursiers (2025) : 10 %\n  - Part de filles (2025) : 16 %\n  - Part d'admis de la même académie (2025) : 78 %\n  - Part mention assez bien (2025) : 33 %\n  - Part mention bien (2025) : 17 %\n  - Part sans mention (2025) : 48 %\n  - Part mention très bien (2025) : 2 %\n  - Part mention très bien avec félicitations (2025) : 0 %\n  - Part de néo-bacheliers (2025) : 100 %\n  - Places (2025) : 65 places\n  - Taux d'accès (2025) : 85 %\n  - Candidats en phase principale (2024) : 1569\n  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 56,8 %\n  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 69,69 %\n  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 69,29 %\n  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 508\n  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 25\n- **Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif**\n  - Part des terminales générales parmi les candidats pouvant recevoir une proposition (2025) : 100 %\n  - Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition (2025) : 0 %\n  - Part des terminales technologiques parmi les candidats pouvant recevoir une proposition (2025) : 0 %\n  - Part des admis dès l'ouverture de la phase principale (2025) : 26 %\n  - Part de boursiers (2025) : 6 %\n  - Part de filles (2025) : 11 %\n  - Part d'admis de la même académie (2025) : 84 %\n  - Part mention assez bien (2025) : 38 %\n  - Part mention bien (2025) : 34 %\n  - Part sans mention (2025) : 22 %\n  - Part mention très bien (2025) : 6 %\n  - Part mention très bien avec félicitations (2025) : 0 %\n  - Part de néo-bacheliers (2025) : 100 %\n  - Places (2025) : 180 places\n  - Taux d'accès (2025) : 85 %\n  - Candidats en phase principale (2024) : 3761\n  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 53,37 %\n  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 66,55 %\n  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 71,62 %\n  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 592\n  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 63\n- **Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif**\n  - Part des terminales générales parmi les candidats pouvant recevoir une proposition (2025) : 100 %\n  - Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition (2025) : 0 %\n  - Part des terminales technologiques parmi les candidats pouvant recevoir une proposition (2025) : 0 %\n  - Part des admis dès l'ouverture de la phase principale (2025) : 0 %\n  - Part de boursiers (2025) : 0 %\n  - Part de filles (2025) : 25 %\n  - Part d'admis de la même académie (2025) : 75 %\n  - Part mention assez bien (2025) : 25 %\n  - Part mention bien (2025) : 25 %\n  - Part sans mention (2025) : 25 %\n  - Part mention très bien (2025) : 25 %\n  - Part mention très bien avec félicitations (2025) : 0 %\n  - Part de néo-bacheliers (2025) : 100 %\n  - Places (2025) : 30 places\n  - Taux d'accès (2025) : 69 %\n  - Candidats en phase principale (2024) : 1783\n  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 53,37 %\n  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 66,55 %\n  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 71,62 %\n  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 592\n  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 63\n- **Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif**\n  - Part des terminales générales parmi les candidats pouvant recevoir une proposition (2025) : 100 %\n  - Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition (2025) : 0 %\n  - Part des terminales technologiques parmi les candidats pouvant recevoir une proposition (2025) : 0 %\n  - Part des admis dès l'ouverture de la phase principale (2025) : 41 %\n  - Part de boursiers (2025) : 4 %\n  - Part de filles (2025) : 17 %\n  - Part d'admis de la même académie (2025) : 76 %\n  - Part mention assez bien (2025) : 40 %\n  - Part mention bien (2025) : 36 %\n  - Part sans mention (2025) : 10 %\n  - Part mention très bien (2025) : 15 %\n  - Part mention très bien avec félicitations (2025) : 0 %\n  - Part de néo-bacheliers (2025) : 100 %\n  - Places (2025) : 120 places\n  - Taux d'accès (2025) : 86 %\n  - Candidats en phase principale (2024) : 2136\n  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 53,37 %\n  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 66,55 %\n  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 71,62 %\n  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 592\n  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 63\n- **Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif**\n  - Part des terminales générales parmi les candidats pouvant recevoir une proposition (2025) : 100 %\n  - Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition (2025) : 0 %\n  - Part des terminales technologiques parmi les candidats pouvant recevoir une proposition (2025) : 0 %\n  - Part des admis dès l'ouverture de la phase principale (2025) : 12 %\n  - Part de boursiers (2025) : 6 %\n  - Part de filles (2025) : 65 %\n  - Part d'admis de la même académie (2025) : 76 %\n  - Part mention assez bien (2025) : 47 %\n  - Part mention bien (2025) : 24 %\n  - Part sans mention (2025) : 29 %\n  - Part mention très bien (2025) : 0 %\n  - Part mention très bien avec félicitations (2025) : 0 %\n  - Part de néo-bacheliers (2025) : 100 %\n  - Places (2025) : 30 places\n  - Taux d'accès (2025) : 88 %\n  - Candidats en phase principale (2024) : 1547\n  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 53,37 %\n  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 66,55 %\n  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 71,62 %\n  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 592\n  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 63\n- **Licence - Informatique, Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12), Créteil**\n  - Candidats ayant choisi d'intégrer la formation (2025) : 56\n  - Candidats ayant postulé (2025) : 4091\n  - Candidats ayant pu recevoir une proposition d'admission (2025) : 480\n  - CVEC : 105 €\n  - Droits d'inscription annuels : 178 €\n  - Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France) (national) : 37,92 %\n  - Diplômés qui poursuivent leurs études, chiffre national (toutes les formations de cette mention en France) (national) : 3855\n  - Diplômés sortis des études, chiffre national (toutes les formations de cette mention en France) (national) : 472\n  - Part des terminales générales parmi les candidats pouvant recevoir une proposition (2025) : 100 %\n  - Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition (2025) : 0 %\n  - Part des terminales technologiques parmi les candidats pouvant recevoir une proposition (2025) : 0 %\n  - Part des admis dès l'ouverture de la phase principale (2025) : 2 %\n  - Part de boursiers (2025) : 17 %\n  - Part de filles (2025) : 3 %\n  - Part d'admis de la même académie (2025) : 90 %\n  - Part mention assez bien (2025) : 55 %\n  - Part mention bien (2025) : 7 %\n  - Part sans mention (2025) : 38 %\n  - Part mention très bien (2025) : 0 %\n  - Part mention très bien avec félicitations (2025) : 0 %\n  - Part de néo-bacheliers (2025) : 100 %\n  - Places (2025) : 58 places\n  - Répartition des admis, autres diplômes (2025) : 0 %\n  - Répartition des admis, bac général (2025) : 100 %\n  - Répartition des admis, bac professionnel (2025) : 0 %\n  - Répartition des admis, bac technologique (2025) : 0 %\n  - Taux d'accès (2025) : 12 %\n  - Candidats en phase principale (2024) : 2543\n\nRepose-moi la question, ou précise-la (une formation, une ville), et je reprends.",
+     "fiches_montrees": [
+      "Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre",
+      "Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre",
+      "Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre",
+      "Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif",
+      "Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif",
+      "Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif",
+      "Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif",
+      "Licence - Informatique, Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12), Créteil"
+     ],
+     "duree_s": 122.09,
+     "premier_mot_s": null,
+     "cout_usd": 0.105061,
+     "cout_usd_catalogue_ue": null,
+     "appels": null,
+     "recherches": [
+      "trouver_formation",
+      "trouver_formation",
+      "chercher_formations",
+      "lire_fiche",
+      "lire_fiche",
+      "chercher_connaissance"
+     ],
+     "relances": null,
+     "reponse_de_secours": true,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    }
+   ]
+  },
+  {
+   "id": "V-SAN-07.0",
+   "conversation": "V-SAN-07",
+   "tour": 0,
+   "banc": "sonde",
+   "question": "je suis a Lyon, je veux travailler en radiologie comme manip radio. c'est quoi la diff entre le DE et le DTS imagerie ? lequel est plus facile d'accès ?",
+   "reponses": [
+    {
+     "bras": "bh",
+     "nom": "Large 4, boucle de la prod, high",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Les deux diplômes préparent au même métier, celui de manipulateur d'électroradiologie médicale : le DTS imagerie médicale est un diplôme de l'enseignement supérieur (grade licence, 3 ans, en lycée), le DE est un diplôme d'État préparé en institut. À Lyon, c'est le DTS du lycée La Martinière Duchère qui affiche le taux d'accès le plus élevé (21 % contre 14 % pour le DE de l'institut HCL, session 2025), mais avec 25 places contre 48.\n\n**Ce qui les distingue**\n- **DTS Imagerie médicale et radiologie thérapeutique** : diplôme national de l'enseignement supérieur conférant le grade de licence, organisé en 6 semestres pour 180 ECTS (Légifrance). Le texte prévoit qu'il atteste des compétences pour exercer les activités du métier de manipulateur d'électroradiologie médicale (Légifrance).\n- **Où chacun se prépare** : le DTS en formation initiale sous statut étudiant dans les lycées publics et privés sous contrat (aussi possible en apprentissage ou en formation continue) (Légifrance) ; le DE en institut de formation.\n- **Conditions d'entrée** : pour le DE, les titulaires du baccalauréat, âgés de 17 ans au moins au 31 décembre de l'année d'entrée (Légifrance) ; pour le DTS, une préinscription nationale (Parcoursup) puis une admission prononcée par le chef d'établissement sur avis d'une commission.\n- **Certificat médical** : exigé à l'admission définitive pour les deux ; pour le DE manipulateur, il doit attester d'une numération globulaire normale et de l'absence de contre-indication à l'IRM (Légifrance).\n\n**Les formations autour de Lyon**\nTaux d'accès = part des candidats ayant reçu une proposition d'admission (session 2025) :\n- DTS IMRT, Lycée La Martinière Duchère, Lyon : public, 25 places, taux d'accès 21 % (environ 1 candidat sur 5).\n- DE manipulateur d'électroradiologie médicale, Institut Form Carrières Santé HCL secteur Est, Lyon : public, 48 places, taux d'accès 14 % (environ 1 sur 7).\n- DE manipulateur en apprentissage, École Rockefeller, Lyon : privé, gratuit pour l'apprenti, 45 places ; 39 propositions d'admission pour 1 621 candidats, et 374 candidats en recherche de contrat d'apprentissage (session 2025).\n- DTS IMRT, Lycée Honoré d'Urfé, Saint-Étienne, à 50 km de Lyon : public, 20 places, taux d'accès 12 % (environ 1 sur 8).\n\n**Lequel est plus facile d'accès ?**\nÀ Lyon même, le DTS de La Martinière Duchère passe devant le DE de l'institut HCL sur le taux d'accès, mais il offre moins de places. Garde en tête que le taux d'accès mesure la part des candidats qui ont reçu une proposition : ce n'est pas ta chance personnelle d'être admis. La voie apprentissage à la Rockefeller ajoute 45 places à Lyon, mais elle suppose aussi de signer un contrat d'apprentissage.\n\nJe n'ai pas la durée du DE manipulateur ni le coût des formations (non publiés dans mes sources pour ces fiches) : les fiches Parcoursup et l'institut de formation les détaillent.\n\nTu veux que j'élargisse la recherche aux autres formations de manipulateur radio en Auvergne-Rhône-Alpes ?\n\nSources :\n- Légifrance : « Titre III : Les formations de santé (Articles R631-1 à D636-87) - Légifrance », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864769/ (relevé le 2026-09-27)\n- Légifrance : « Arrêté du 17 janvier 2020 relatif à l'admission dans les instituts préparant aux diplômes d'Etat de pédicure podologue, d'ergothérapeute, de psychomotricien, de manipulateur d'électroradiologie médicale et portant dispositions diverses - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000041459898 (relevé le 2026-09-27)\n- Légifrance : « Arrêté du 23 septembre 2020 relatif au diplôme de technicien supérieur en imagerie médicale et radiologie thérapeutique - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000042357559 (relevé le 2026-09-27)\n- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)",
+     "fiches_montrees": [
+      "DTS Imagerie médicale et radiologie thérapeutique, Lycée La Martinière Duchère, Lyon",
+      "D.E manipulateur/trice en électroradiologie médicale, INSTITUT FORM CARRIERES SANTE HCL SECTEUR EST - MANIPULATEUR D'ELECTRORADIOLOGIE MEDICALE, Lyon",
+      "D.E manipulateur/trice en électroradiologie médicale - en apprentissage, Ecole Rockefeller, Lyon",
+      "DTS Imagerie médicale et radiologie thérapeutique, Lycée Honore D'Urfe, Saint-Étienne"
+     ],
+     "duree_s": 105.5,
+     "premier_mot_s": 97.32,
+     "cout_usd": 0.030035,
+     "cout_usd_catalogue_ue": 0.064588,
+     "appels": 3,
+     "recherches": [
+      "chercher_formations",
+      "chercher_formations",
+      "chercher_connaissance",
+      "lire_fiche",
+      "chercher_connaissance",
+      "chercher_connaissance"
+     ],
+     "relances": null,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "ah",
+     "nom": "Large 4, prototype A, high",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Les deux diplômes mènent au même métier de manipulateur d'électroradiologie médicale (Légifrance) : le DE se prépare en 3 ans dans un institut de formation, le DTS en 3 ans dans un lycée et il confère le grade de licence (6 semestres, 180 ECTS).\n\n**La différence entre les deux**\n- DE manipulateur d'électroradiologie médicale : 3 ans, six semestres de 20 semaines, avec 2 100 heures théoriques et 2 100 heures cliniques (Légifrance). Il se prépare en institut de formation (IFMEM), public ou privé.\n- DTS imagerie médicale et radiologie thérapeutique : diplôme national de l'enseignement supérieur avec grade de licence, préparé en lycée public ou privé sous contrat, et aussi possible en apprentissage ou en formation continue (Légifrance).\n- Pour le DE, mes sources donnent la durée mais pas le grade de licence : je ne peux pas te dire s'il équivaut à bac+3.\n\n**Les formations autour de Lyon (session 2025)**\nLe taux d'accès, c'est la part des candidats qui ont reçu une proposition d'admission — pas la chance d'un candidat en particulier.\n- DE, institut de formation HCL secteur Est, Lyon : 48 places, 2 090 candidats, taux d'accès 14 % ; parmi les admis, 94 % de bac général et 6 % de bac technologique.\n- DE en apprentissage, École Rockefeller, Lyon : 45 places, gratuit pour l'apprenti ; le taux d'accès n'est pas publié sur cette fiche apprentissage.\n- DE, école de formation sanitaire du CHU de Grenoble : 37 places, 972 candidats, taux d'accès 28 %.\n- DTS, lycée La Martinière Duchère, Lyon : 25 places, 1 861 candidats, taux d'accès 21 % ; parmi les admis, 76 % de bac général et 24 % de bac technologique.\n- DTS, lycée Honoré d'Urfé, Saint-Étienne : 20 places, 954 candidats, taux d'accès 12 % ; parmi les admis, 63 % de bac technologique.\n\n**Lequel est plus facile d'accès ?**\nÀ Lyon même, le DTS de La Martinière Duchère affiche un taux d'accès plus élevé que le DE de l'HCL (21 % contre 14 %), mais avec moins de places (25 contre 48). Dans la zone, c'est le DE de Grenoble qui est le plus ouvert, avec 28 %.\n\n**Ce qui est commun aux deux**\n- Les deux passent par une préinscription nationale sur Parcoursup ; pour le DTS, l'admission est prononcée par le chef d'établissement sur avis d'une commission, sous l'autorité du recteur (Légifrance).\n- Pour le DE, l'admission définitive exige un certificat médical : numération globulaire et formule sanguine normales, et aucune contre-indication à l'IRM (Légifrance).\n- Les deux existent en alternance, et la fiche de l'École Rockefeller précise « gratuit pour l'apprenti ».\n\nJe n'ai pas l'insertion professionnelle par institut pour ces formations paramédicales : aucune source nationale récente ne la publie.\n\nTu veux que je compare en détail le DTS de La Martinière Duchère avec le DE de Grenoble, les deux plus ouverts de ta zone ?\n\nSources :\n- Légifrance : « Titre III : Les formations de santé (Articles R631-1 à D636-87) - Légifrance », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864769/ (relevé le 2026-09-27)\n- Légifrance : « Arrêté du 14 juin 2012 relatif au diplôme d'Etat de manipulateur d'électroradiologie médicale - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000026162488 (relevé le 2026-09-27)\n- Légifrance : « Arrêté du 23 septembre 2020 relatif au diplôme de technicien supérieur en imagerie médicale et radiologie thérapeutique - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000042357559 (relevé le 2026-09-27)\n- Légifrance : « Arrêté du 17 janvier 2020 relatif à l'admission dans les instituts préparant aux diplômes d'Etat de pédicure podologue, d'ergothérapeute, de psychomotricien, de manipulateur d'électroradiologie médicale et portant dispositions diverses - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000041459898 (relevé le 2026-09-27)\n- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)",
+     "fiches_montrees": [
+      "D.E manipulateur/trice en électroradiologie médicale, INSTITUT FORM CARRIERES SANTE HCL SECTEUR EST - MANIPULATEUR D'ELECTRORADIOLOGIE MEDICALE, Lyon",
+      "D.E manipulateur/trice en électroradiologie médicale - en apprentissage, Ecole Rockefeller, Lyon",
+      "D.E manipulateur/trice en électroradiologie médicale, ECOLE DE FORMATION SANITAIRE CENTRE HOSPITALIER, Grenoble",
+      "DTS Imagerie médicale et radiologie thérapeutique, Lycée La Martinière Duchère, Lyon",
+      "DTS Imagerie médicale et radiologie thérapeutique, Lycée Honore D'Urfe, Saint-Étienne"
+     ],
+     "duree_s": 82.95,
+     "premier_mot_s": 73.36,
+     "cout_usd": 0.033796,
+     "cout_usd_catalogue_ue": 0.072492,
+     "appels": 3,
+     "recherches": [
+      "chercher_formations",
+      "chercher_formations",
+      "chercher_connaissance",
+      "chercher_connaissance",
+      "chercher_formations",
+      "chercher_formations"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "bm",
+     "nom": "Large 4, boucle de la prod, medium",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Les deux diplômes mènent au même métier : manipulateur/trice d'électroradiologie médicale, en 3 ans après le bac, sur dossier, avec 180 ECTS et le grade de licence. À Lyon, c'est le DTS qui affiche le taux d'accès le plus élevé, mais avec moins de places que le DE.\n\n**Ce qui les distingue**\n- Le DTS Imagerie médicale et radiologie thérapeutique est un diplôme national de l'enseignement supérieur, organisé en 6 semestres / 180 ECTS et conférant le grade de licence (Légifrance). Il se prépare en lycée (formation initiale, continue ou apprentissage) (Légifrance) ; l'admission passe par la préinscription nationale sur Parcoursup, puis une commission sous l'autorité du recteur.\n- Le DE de manipulateur d'électroradiologie médicale se prépare en institut de formation — à Lyon, l'Institut de formation Carrières Santé des HCL. Son admission définitive exige un certificat médical : numération et formule sanguine normales, et aucune contre-indication à l'IRM (Légifrance).\n- Pour exercer le métier, il faut l'un ou l'autre de ces deux diplômes, niveau bac + 3.\n\n**À Lyon, session 2025** — taux d'accès = part des candidats ayant reçu une proposition d'admission, ce n'est pas la chance d'un candidat en particulier :\n- DTS Imagerie médicale et radiologie thérapeutique, Lycée La Martinière Duchère : 25 places, taux d'accès 21 %, pas d'alternance ; parmi les candidats pouvant recevoir une proposition, 76 % de bac général et 24 % de bac technologique.\n- DE manipulateur d'électroradiologie médicale, institut HCL Secteur Est D.E manipulateur/trice en électroradiologie médicale : 48 places, taux d'accès 14 %, existe en alternance ; 90 % de bac général et 10 % de bac technologique parmi les candidats pouvant recevoir une proposition.\n- DE en apprentissage, École Rockefeller : 45 places, 39 propositions, gratuit pour l'apprenti — mais il faut trouver soi-même un contrat d'apprentissage (374 candidats étaient en recherche de contrat en 2025).\n\n**Ce que je n'ai pas** : pas d'insertion publiée pour ces formations paramédicales, pas de coût publié pour celles de Lyon, et pas de salaire de métier dans mes sources.\n\nTu veux que je compare avec le DE de Grenoble, qui affiche 37 places et un taux d'accès de 28 % ?\n\nSources :\n- Légifrance : « Titre III : Les formations de santé (Articles R631-1 à D636-87) - Légifrance », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864769/ (relevé le 2026-09-27)\n- Légifrance : « Arrêté du 23 septembre 2020 relatif au diplôme de technicien supérieur en imagerie médicale et radiologie thérapeutique - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000042357559 (relevé le 2026-09-27)\n- Légifrance : « Arrêté du 17 janvier 2020 relatif à l'admission dans les instituts préparant aux diplômes d'Etat de pédicure podologue, d'ergothérapeute, de psychomotricien, de manipulateur d'électroradiologie médicale et portant dispositions diverses - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000041459898 (relevé le 2026-09-27)\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+     "fiches_montrees": [
+      "D.E manipulateur/trice en électroradiologie médicale, INSTITUT FORM CARRIERES SANTE HCL SECTEUR EST - MANIPULATEUR D'ELECTRORADIOLOGIE MEDICALE, Lyon",
+      "DTS Imagerie médicale et radiologie thérapeutique, Lycée La Martinière Duchère, Lyon",
+      "D.E manipulateur/trice en électroradiologie médicale - en apprentissage, Ecole Rockefeller, Lyon",
+      "D.E manipulateur/trice en électroradiologie médicale, ECOLE DE FORMATION SANITAIRE CENTRE HOSPITALIER, Grenoble"
+     ],
+     "duree_s": 118.44,
+     "premier_mot_s": 96.97,
+     "cout_usd": 0.021156,
+     "cout_usd_catalogue_ue": 0.045635,
+     "appels": 3,
+     "recherches": [
+      "chercher_formations",
+      "chercher_formations",
+      "chercher_connaissance",
+      "metiers",
+      "lire_fiche",
+      "chercher_formations"
+     ],
+     "relances": null,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "am",
+     "nom": "Large 4, prototype A, plan high, rédaction medium",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Les deux diplômes mènent au même métier de manipulateur/trice d'électroradiologie médicale, en 3 ans après le bac : selon l'Onisep, ils se préparent tous les deux en 3 ans, se valident par 180 ECTS et confèrent le grade de licence. La vraie différence tient au lieu de formation et à la procédure d'entrée : le DTS se prépare en lycée, le DE en institut de formation de santé.\n\n**Ce qui les distingue**\n- Le DTS Imagerie médicale et radiologie thérapeutique est un diplôme national de l'enseignement supérieur conférant le grade de licence, organisé en 6 semestres pour 180 ECTS (Légifrance). Il se prépare en formation initiale dans les lycées publics ou privés sous contrat, en apprentissage ou en formation continue (Légifrance). L'inscription passe par la procédure nationale de préinscription (Parcoursup), puis l'admission est prononcée par le chef d'établissement sur avis d'une commission, sous l'autorité du recteur de région académique (Légifrance).\n- Le DE de manipulateur d'électroradiologie médicale se prépare dans un institut de formation. Pour candidater, il faut le bac (ou équivalent) et avoir 17 ans au 31 décembre de l'année d'entrée (Légifrance), et la sélection se fait sur dossier. L'admission définitive exige un certificat médical agréé attestant notamment une numération sanguine normale et l'absence de contre-indication à l'IRM (Légifrance).\n- Pour exercer, il faut être titulaire de l'un ou l'autre de ces deux diplômes, niveau bac + 3.\n\n**Les formations à Lyon (session 2025)**\nTaux d'accès = part des candidats ayant reçu une proposition d'admission, ce n'est pas une chance individuelle.\n- DTS Imagerie médicale et radiologie thérapeutique, Lycée La Martinière Duchère, public : 25 places pour 1 861 candidats, soit 1 candidat sur 5 a reçu une proposition (21 % ; 28 % en 2024, 34 % en 2023). Parmi les admis 2025 : 3 sur 4 de bac général (76 %), 1 sur 4 de bac techno (24 %), aucun de bac pro.\n- DE manipulateur d'électroradiologie médicale, Institut de formation HCL secteur Est, public : 48 places pour 2 090 candidats, soit 1 candidat sur 7 a reçu une proposition (14 % ; 23 % en 2024, 31 % en 2023). Parmi les admis 2025 : 94 % de bac général, 6 % de bac techno, 0 % de bac pro.\n- DE en apprentissage, École Rockefeller, privé : 45 places, gratuit pour l'apprenti ; aucun taux d'accès n'est publié pour la voie apprentissage.\n\n**Lequel est plus facile d'accès ?**\nEn proportion de candidats ayant reçu une proposition, le DTS de La Martinière Duchère affiche un taux d'accès plus élevé que le DE de l'HCL (1 sur 5 contre 1 sur 7 en 2025), mais le DE offre presque deux fois plus de places (48 contre 25). Ce taux ne dit pas tes chances personnelles, qui dépendent de ton dossier. La voie apprentissage à Rockefeller ajoute 45 places, mais elle suppose de trouver un contrat d'apprentissage.\n\nJe n'ai pas d'insertion publiée par institut pour ces formations paramédicales, ni de chiffre officiel de salaire pour ce métier dans mes sources.\n\nTu veux que je regarde les DE de manipulateur radio ailleurs en Auvergne-Rhône-Alpes pour comparer les taux d'accès ?\n\nSources :\n- Légifrance : « Titre III : Les formations de santé (Articles R631-1 à D636-87) - Légifrance », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864769/ (relevé le 2026-09-27)\n- Légifrance : « Arrêté du 23 septembre 2020 relatif au diplôme de technicien supérieur en imagerie médicale et radiologie thérapeutique - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000042357559 (relevé le 2026-09-27)\n- Légifrance : « Arrêté du 17 janvier 2020 relatif à l'admission dans les instituts préparant aux diplômes d'Etat de pédicure podologue, d'ergothérapeute, de psychomotricien, de manipulateur d'électroradiologie médicale et portant dispositions diverses - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000041459898 (relevé le 2026-09-27)\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+     "fiches_montrees": [
+      "DTS Imagerie médicale et radiologie thérapeutique, Lycée La Martinière Duchère, Lyon",
+      "D.E manipulateur/trice en électroradiologie médicale, INSTITUT FORM CARRIERES SANTE HCL SECTEUR EST - MANIPULATEUR D'ELECTRORADIOLOGIE MEDICALE, Lyon",
+      "D.E manipulateur/trice en électroradiologie médicale - en apprentissage, Ecole Rockefeller, Lyon"
+     ],
+     "duree_s": 117.31,
+     "premier_mot_s": 107.76,
+     "cout_usd": 0.025032,
+     "cout_usd_catalogue_ue": 0.053665,
+     "appels": 2,
+     "recherches": [
+      "chercher_formations",
+      "chercher_formations",
+      "chercher_connaissance",
+      "chercher_connaissance",
+      "metiers"
+     ],
+     "relances": 0,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "ref_v2t",
+     "nom": "référence : recette v2t du 30/10 (GLM 5.3 chez Mistral, vérificateur actif, 120 s)",
+     "joue": "référence, copiée, non rejouée",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Le DE de manipulateur d'électroradiologie médicale et le DTS imagerie médicale et radiologie thérapeutique mènent exactement au même métier : pour l'exercer, l'un ou l'autre suffit, tous deux en 3 ans après le bac, avec 180 crédits et le grade de licence. La différence est le lieu de formation : le DE se prépare dans un institut de formation, souvent lié à un centre hospitalier (Légifrance) ; le DTS est un diplôme national préparé dans des lycées publics et privés sous contrat.\n\n**Les conditions d'accès**\n- Bac (ou équivalence) et 17 ans révolus au 31 décembre de l'entrée en formation pour le DE (Légifrance).\n- Le DTS passe lui aussi par la procédure nationale de préinscription (Parcoursup), avec une admission sur dossier (Légifrance).\n- Aucun des deux n'est réservé à une série de bac, mais regarde les répartitions ci-dessous.\n\n**À Lyon (chiffres session 2025)**\n- DTS au lycée La Martinière Duchère : 25 places, 1 861 candidats, taux d'accès 21 % — environ 1 sur 5 (28 % en 2024, 34 % en 2023).\n- DE en apprentissage à l'École Rockefeller : 45 places, 1 621 vœux, 1 208 dossiers refusés après examen, 39 propositions émises ; la formation est gratuite pour l'apprenti.\n\n**Lequel est plus facile d'accès ?**\n- À Lyon, le DTS affiche un taux d'accès un peu plus haut (21 % contre 14 %), mais les deux restent très sélectifs. Le taux d'accès mesure la part des candidats qui ont reçu une proposition, pas tes chances à toi.\n- Côté profils admis : 94 % de bacs généraux au DE des HCL contre 76 % au DTS ; 6 % de bacs technologiques au DE contre 24 % au DTS.\n- Si tu peux t'éloigner : DTS à Saint-Étienne, taux d'accès 12 % ; DTS à Valence, 23 % ; DE à Grenoble, 28 %.\n\nJe n'ai pas le coût publié de ces formations ni l'insertion par institut (non publiée pour les formations paramédicales) : regarde les fiches Parcoursup et les sites des établissements.\n\nDis-moi ta voie de bac (générale ou technologique) et tes spécialités, et je te dirai vers laquelle de ces formations viser en priorité.\n\nSources :\n- Légifrance : « Arrêté du 17 janvier 2020 relatif à l'admission dans les instituts préparant aux diplômes d'Etat de pédicure podologue, d'ergothérapeute, de psychomotricien, de manipulateur d'électroradiologie médicale et portant dispositions diverses - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000041459898 (relevé le 2026-09-27)\n- Légifrance : « Titre III : Les formations de santé (Articles R631-1 à D636-87) - Légifrance », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864769/ (relevé le 2026-09-27)\n- Légifrance : « Arrêté du 23 septembre 2020 relatif au diplôme de technicien supérieur en imagerie médicale et radiologie thérapeutique - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000042357559 (relevé le 2026-09-27)\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+     "fiches_montrees": [
+      "DTS Imagerie médicale et radiologie thérapeutique, Lycée La Martinière Duchère, Lyon",
+      "D.E manipulateur/trice en électroradiologie médicale - en apprentissage, Ecole Rockefeller, Lyon",
+      "DTS Imagerie médicale et radiologie thérapeutique, Lycée Honore D'Urfe, Saint-Étienne",
+      "DTS Imagerie médicale et radiologie thérapeutique, Lycée Montplaisir, Valence",
+      "D.E manipulateur/trice en électroradiologie médicale, ECOLE DE FORMATION SANITAIRE CENTRE HOSPITALIER, Grenoble"
+     ],
+     "duree_s": 121.72,
+     "premier_mot_s": null,
+     "cout_usd": 0.066424,
+     "cout_usd_catalogue_ue": null,
+     "appels": null,
+     "recherches": [
+      "chercher_formations",
+      "chercher_connaissance",
+      "metiers",
+      "lire_fiche",
+      "chercher_formations",
+      "chercher_formations"
+     ],
+     "relances": null,
+     "reponse_de_secours": true,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    }
+   ]
+  },
+  {
+   "id": "V-INF-17.0",
+   "conversation": "V-INF-17",
+   "tour": 0,
+   "banc": "sonde",
+   "question": "Je suis en terminale je fais des maths et je veux faire de l'info après, je fais comment ?",
+   "reponses": [
+    {
+     "bras": "bh",
+     "nom": "Large 4, boucle de la prod, high",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Avec la spécialité maths en terminale, quatre voies mènent à l'informatique après le bac : le BUT informatique en IUT, la licence informatique à l'université, la prépa MP2I puis les concours d'écoles d'ingénieurs, ou une école d'ingénieurs directement après le bac. Ces formations se candidaturent sur Parcoursup.\n\n**Les voies possibles**\n- **BTS SIO ou CIEL** : 2 ans en lycée ; après, la poursuite est possible (classe ATS, licence pro, BUT, certaines écoles d'ingénieurs) (Ministère de l'Enseignement supérieur)\n- **BUT Informatique** : 3 ans en IUT, avec stages et projets, et des passerelles vers la licence (Ministère de l'Enseignement supérieur)\n- **Licence informatique** : 3 ans à l'université, puis master en 2 ans\n- **CPGE MP2I** : 2 ans de prépa (MP2I en 1re année, MPI en 2e), puis les concours des écoles d'ingénieurs — la filière scientifique compte 8 voies en 1re année, dont MP2I (Ministère de l'Enseignement supérieur)\n- **École d'ingénieurs post-bac** : 5 ans après le bac, certaines passant d'abord par un bachelor informatique bac+3\n\n**Ce que ça donne en chiffres (session Parcoursup 2025)**\n- BUT Informatique : j'en ai trouvé 50 ; le taux d'accès — la part des candidats ayant reçu une proposition, pas une chance d'admission — allait de 1 candidat sur 10 à 7 sur 10. Par exemple l'IUT d'Orsay (Gif-sur-Yvette) : 176 places, taux d'accès 23 % ; l'IUT d'Amiens : 156 places, 61 %\n- Écoles d'ingénieurs post-bac en info : 32 formations, taux d'accès de 16 % à 90 %, coût de scolarité annuel de 5 500 € à 9 000 € quand il est renseigné (5 formations sur 32). Exemples : ESIEA Paris, EFREI Paris, EPITA Paris\n- CPGE MP2I : 41 classes repérées dans mes sources\n\n**Candidater sur Parcoursup**\n- Jusqu'à 10 vœux, sans les classer ; pour certaines formations (BTS, CPGE…), un seul vœu avec des sous-vœux par établissement (Parcoursup)\n- 10 vœux supplémentaires possibles en apprentissage (Parcoursup)\n- Phase d'admission : répondre à chaque proposition avant la date limite, et n'en accepter qu'une à la fois (Parcoursup)\n- Le calendrier 2027 n'est pas encore publié : vérifie les dates sur parcoursup.gouv.fr (Clairière)\n\nQuelles sont tes autres spécialités, ou ta filière exacte ?\nDans quelle ville ou région tu voudrais étudier ?\n\nDès que tu me donnes ta zone, je te sors la liste des BUT, licences et prépas info près de chez toi.\n\nSources :\n- Ministère de l'Enseignement supérieur : « Brevet de technicien supérieur (BTS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/brevet-de-technicien-superieur-bts-45915 (relevé le 2026-09-27)\n- Ministère de l'Enseignement supérieur : « LP-BUT | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/lp-86602 (relevé le 2026-09-27)\n- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)\n- Parcoursup : « Nos conseils pour formuler vos vœux | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/nos-conseils-pour-formuler-vos-voeux-1628 (relevé le 2026-09-27)\n- Parcoursup : « Nos conseils pour la phase d'admission | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/nos-conseils-pour-la-phase-d-admission-3450 (relevé le 2026-09-27)\n- Clairière : « Repères et renvois » (relu le 2026-10-13)",
+     "fiches_montrees": [
+      "BUT - Informatique, I.U.T d'Orsay - Université Paris-Saclay, Gif-sur-Yvette",
+      "BUT - Informatique, IUT d'Amiens, Amiens",
+      "Formation Bac + 3, ESIEA Paris, Ivry-sur-Seine",
+      "Formation Bac + 3, EFREI Paris, Villejuif",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     "duree_s": 72.25,
+     "premier_mot_s": 69.87,
+     "cout_usd": 0.032358,
+     "cout_usd_catalogue_ue": 0.069456,
+     "appels": 3,
+     "recherches": [
+      "chercher_formations",
+      "chercher_connaissance",
+      "chercher_formations",
+      "chercher_formations",
+      "chercher_formations",
+      "chercher_connaissance"
+     ],
+     "relances": null,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "ah",
+     "nom": "Large 4, prototype A, high",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Avec les maths en terminale, plusieurs voies mènent à l'informatique après le bac, et toutes se candidatent sur Parcoursup : le BUT informatique en IUT, le BTS SIO en lycée, la licence informatique à l'université, la prépa MP2I puis les écoles d'ingénieurs, ou une école d'ingénieurs directement après le bac.\n\n**Les grandes voies**\nTaux d'accès = part des candidats ayant reçu une proposition (session 2025) :\n- **BUT Informatique, 3 ans en IUT** : 115 formations dans mes sources. IUT d'Orsay : 176 places, 23 % ; IUT de Paris – Rives de Seine : 168 places, 10 % ; IUT de Lille : 136 places, 18 %.\n- **BTS SIO (Services informatiques aux organisations), 2 ans le plus souvent en lycée** : 417 formations. Le CNED en distanciel : 1500 places, 100 %.\n- **Licence informatique ou portail maths-informatique, 3 ans à l'université, puis master 2 ans** : 177 formations. Portail maths/informatique à Lyon 1 : 315 places, 51 % ; licence informatique à Toulouse III : 294 places, 45 %.\n- **CPGE MP2I, 2 ans, puis concours des écoles d'ingénieurs** : 41 formations. Lycée Louis-le-Grand à Paris : 48 places, 5 % ; lycée du Parc à Lyon : 47 places, 11 %.\n- **École d'ingénieurs post-bac (prépa intégrée, 5 ans après le bac) ou bachelor bac+3** : 32 formations. EPITA Paris : 95 places, 59 %.\n\n**Parcoursup 2027**\n- Le calendrier officiel de la session 2027 n'est pas encore publié : vérifie les dates d'inscription et de vœux sur parcoursup.gouv.fr (Clairière).\n- Pendant la phase d'admission, tu dois répondre à chaque proposition avant la date limite, et tu ne peux en accepter qu'une seule à la fois (Parcoursup).\n- La phase complémentaire permet de formuler jusqu'à 10 nouveaux vœux sur des formations qui ont encore des places (Parcoursup).\n\nJe n'ai pas vérifié cette fois si la spécialité NSI est attendue par ces formations : regarde les attendus de chaque formation sur sa fiche Parcoursup.\n\nQuel domaine de l'informatique t'intéresse (développement, cybersécurité, data, réseaux...) ?\nDans quelle ville ou zone veux-tu étudier ?\n\nTu veux que je compare le BUT informatique avec le BTS SIO ou la licence dans ta zone ?\n\nSources :\n- Clairière : « Repères et renvois » (relu le 2026-10-13)\n- Parcoursup : « Nos conseils pour la phase d'admission | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/nos-conseils-pour-la-phase-d-admission-3450 (relevé le 2026-09-27)\n- Parcoursup : « Tout savoir sur la phase complémentaire | Parcoursup », https://www.parcoursup.gouv.fr/contenus/tout-savoir-sur-la-phase-complementaire-3462 (relevé le 2026-09-27)",
+     "fiches_montrees": [
+      "BUT - Informatique, I.U.T d'Orsay - Université Paris-Saclay, Gif-sur-Yvette",
+      "BUT - Informatique, IUT de Paris - Rives de Seine - Université Paris Cité, Paris",
+      "BUT - Informatique, Institut universitaire de technologie de Lille - Université de Lille, Villeneuve-d'Ascq",
+      "BTS - Services - Services informatiques aux organisations - Entièrement en distanciel, CNED, Chasseneuil-du-Poitou",
+      "Licence - Portail portail Mathématiques / Informatique, Université Claude Bernard Lyon 1, Villeurbanne",
+      "Licence - Informatique, Université Toulouse III - Université Toulouse, Toulouse",
+      "CPGE - MP2I, Lycée Louis Le Grand, Paris",
+      "CPGE - MP2I, Lycée du Parc, Lyon",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre"
+     ],
+     "duree_s": 99.32,
+     "premier_mot_s": 93.87,
+     "cout_usd": 0.024924,
+     "cout_usd_catalogue_ue": 0.053657,
+     "appels": 2,
+     "recherches": [
+      "chercher_formations",
+      "chercher_formations",
+      "chercher_formations",
+      "chercher_formations",
+      "chercher_formations",
+      "chercher_connaissance"
+     ],
+     "relances": 0,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "bm",
+     "nom": "Large 4, boucle de la prod, medium",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Avec la spécialité maths, toutes les voies de l'informatique te sont ouvertes après le bac, et tu candidates sur Parcoursup, qui transmet ton dossier aux formations.\n\n**Les cinq voies possibles**\n- **BUT Informatique** (aussi Science des données, Réseaux et télécoms) : 3 ans en IUT.\n- **BTS** : 2 ans, le plus souvent en lycée — SIO (services informatiques aux organisations) ou CIEL option informatique et réseaux. Après un BTS, la poursuite d'études est possible : ATS, BUT ou licence pro dans un domaine compatible, et certaines écoles d'ingénieurs (Ministère de l'Enseignement supérieur).\n- **Licence informatique** : 3 ans à l'université, puis master 2 ans. Non sélective : toutes les candidatures sont prises en compte, avec un classement seulement si les candidats dépassent les places (Parcoursup). Comme tu fais maths, les portails maths-informatique te correspondent bien, par exemple à Orsay ou à Lyon 1.\n- **CPGE MP2I** : 2 ans de prépa (maths, physique, ingénierie, informatique), puis les concours des écoles d'ingénieurs et des ENS. En deuxième année, l'option sciences informatiques mène à la classe MPI (Légifrance) ; les concours scientifiques passent par des banques communes (X-ENS, Mines-Ponts, Centrale-Supélec, CCINP…) (Ministère de l'Enseignement supérieur).\n- **École d'ingénieurs avec prépa intégrée** : 5 ans après le bac, sur Parcoursup.\n\n**Comment tu candidates**\n- Un seul dossier : bulletins de première et de terminale, notes du bac, certification Pix, fiche Avenir du lycée, lettre de motivation quand la formation la demande (Parcoursup).\n- BTS, BUT, CPGE et écoles d'ingénieurs sont sélectifs : une commission classe les dossiers et les places sont proposées selon l'ordre d'appel (Parcoursup).\n- En phase d'admission, tu dois répondre à chaque proposition avant la date limite, et tu ne peux en accepter qu'une seule à la fois (Parcoursup).\n- Le calendrier Parcoursup 2027 n'est pas encore publié : vérifie les dates sur parcoursup.gouv.fr (Clairière).\n\n**Ce que j'ai trouvé en chiffres** (domaine informatique, session 2025)\n- J'en ai trouvé 1 138 formations : plus de 700 BTS, une centaine de BUT, environ 80 licences, une trentaine d'écoles d'ingénieurs.\n- Coût de scolarité annuel, quand il est renseigné (41 formations) : de 545 € à 9 000 €.\n- Taux d'accès — part des candidats ayant reçu une proposition, session 2025 (625 formations renseignées) : de 2 % à 100 % selon les formations. Ce n'est pas une probabilité d'être admis.\n\nTu vises quel domaine de l'info (développement, cybersécurité, data, réseaux, IA ?) ? Et dans quelle ville ou région tu voudrais étudier ?\n\nTu veux que je te sorte les formations concrètes près de chez toi dès que tu m'as donné la zone ?\n\nSources :\n- Ministère de l'Enseignement supérieur : « Brevet de technicien supérieur (BTS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/brevet-de-technicien-superieur-bts-45915 (relevé le 2026-09-27)\n- Parcoursup : « Comment les formations examinent les candidatures ? | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357 (relevé le 2026-09-27)\n- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles, accessibles aux titulaires d'un baccalauréat ou d'un titre admis en équivalence ou d'une dispense - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)\n- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)\n- Parcoursup : « Nos conseils pour la phase d'admission | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/nos-conseils-pour-la-phase-d-admission-3450 (relevé le 2026-09-27)\n- Clairière : « Repères et renvois » (relu le 2026-10-13)",
+     "fiches_montrees": [],
+     "duree_s": 92.62,
+     "premier_mot_s": 84.34,
+     "cout_usd": 0.033751,
+     "cout_usd_catalogue_ue": 0.0725,
+     "appels": 3,
+     "recherches": [
+      "chercher_formations",
+      "chercher_connaissance",
+      "chercher_formations",
+      "chercher_connaissance",
+      "chercher_connaissance",
+      "chercher_connaissance"
+     ],
+     "relances": null,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "am",
+     "nom": "Large 4, prototype A, plan high, rédaction medium",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Après le bac, l'informatique s'ouvre par plusieurs voies entre lesquelles tu choisis librement : tu formules jusqu'à 10 vœux sur Parcoursup, sans les classer, et chaque vœu reçoit sa propre réponse (Parcoursup).\n\n**Les voies possibles**\n- **BTS** (Services informatiques aux organisations, ou Cybersécurité-informatique-réseaux-électronique) : 2 ans en lycée, vocation insertion professionnelle, avec poursuite possible ensuite (licence pro ou BUT, prépa ATS, certaines écoles d'ingénieurs) (Ministère de l'Enseignement supérieur)\n- **BUT Informatique** : 3 ans en IUT, diplôme de grade licence, avec projets en situation professionnelle et stages (Ministère de l'Enseignement supérieur)\n- **Licence Informatique** : 3 ans à l'université, puis master en 2 ans\n- **CPGE MP2I** : 2 ans de prépa scientifique tournée vers l'informatique, puis les concours des écoles d'ingénieurs — j'en trouve 41 dans mes sources\n- **École d'ingénieurs avec prépa intégrée** : 5 ans après le bac\n\nDans mes sources (session 2025), le domaine informatique compte 1138 formations : 714 BTS, 101 BUT, 82 licences, 32 écoles d'ingénieurs, 41 MP2I.\n\n**Candidater sur Parcoursup**\n- Jusqu'à 10 vœux, sans ordre de préférence ; pour un BTS ou une CPGE, un seul vœu peut couvrir plusieurs lycées grâce aux sous-vœux (Parcoursup)\n- Jusqu'à 10 vœux supplémentaires si l'apprentissage t'intéresse (liste séparée) (Parcoursup)\n- Certaines rubriques du dossier sont obligatoires pour pouvoir confirmer tes vœux (Parcoursup)\n- Le calendrier de la session 2027 n'est pas encore publié : les dates officielles seront sur parcoursup.gouv.fr (Clairière)\n\nUne précision utile : le taux d'accès affiché sur une formation n'est pas ta chance d'être admis, c'est la part des candidats de la session 2025 qui ont reçu une proposition.\n\nAvec ta spécialité maths, la MP2I est la prépa qui te met le plus directement sur la piste informatique puis école d'ingénieurs.\n\nDans quelle ville ou région tu habites ?\nJusqu'où tu accepterais d'aller étudier ?\n\nTu veux que je te sorte les formations informatique autour de chez toi une fois que tu m'auras dit où ?\n\nSources :\n- Parcoursup : « Nos conseils pour formuler vos vœux | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/nos-conseils-pour-formuler-vos-voeux-1628 (relevé le 2026-09-27)\n- Ministère de l'Enseignement supérieur : « Brevet de technicien supérieur (BTS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/brevet-de-technicien-superieur-bts-45915 (relevé le 2026-09-27)\n- Ministère de l'Enseignement supérieur : « LP-BUT | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/lp-86602 (relevé le 2026-09-27)\n- Parcoursup : « Nos conseils pour compléter votre dossier et confirmer vos vœux | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/nos-conseils-pour-completer-votre-dossier-et-confirmer-vos-voeux-1631 (relevé le 2026-09-27)\n- Clairière : « Repères et renvois » (relu le 2026-10-13)",
+     "fiches_montrees": [],
+     "duree_s": 62.99,
+     "premier_mot_s": 52.05,
+     "cout_usd": 0.0219,
+     "cout_usd_catalogue_ue": 0.04697,
+     "appels": 2,
+     "recherches": [
+      "chercher_formations",
+      "chercher_formations",
+      "chercher_connaissance",
+      "chercher_connaissance"
+     ],
+     "relances": 0,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "ref_v2t",
+     "nom": "référence : recette v2t du 30/10 (GLM 5.3 chez Mistral, vérificateur actif, 120 s)",
+     "joue": "référence, copiée, non rejouée",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Pour faire de l'informatique après le bac, tu passeras par Parcoursup, où l'info t'ouvre cinq grandes voies : du plus pratique au plus théorique, le BTS, le BUT, la licence, la prépa et les écoles d'ingénieurs. Tes maths sont un bon socle pour toutes.\n\n**Les grandes voies**\n- **BUT Informatique** — 3 ans, en IUT : la voie professionnalisante, avec stages et souvent de l'alternance ; elle prépare directement aux métiers du développement et des réseaux.\n- **BTS Services informatiques aux organisations (SIO)** — 2 ans, le plus souvent en lycée : plus court, très concret aussi.\n- **Licence Informatique** — 3 ans, à l'université, puis master (2 ans) : la voie la plus théorique, qui garde toutes les suites ouvertes (master, écoles, recherche).\n- **CPGE (MPSI ou MP2I)** — 2 ans de classe préparatoire, puis les concours des écoles d'ingénieurs : la voie la plus matheuse.\n- **École d'ingénieurs avec prépa intégrée** — 5 ans après le bac, tu y entres directement en terminale via Parcoursup.\n\n**Côté procédure**\n- Tu t'inscris sur Parcoursup cette année et tu formules tes vœux ; le calendrier officiel de la session 2027 n'est pas encore publié, il le sera sur parcoursup.gouv.fr (Clairière).\n\nPour te proposer des formations précises, il me manque deux choses. Dans quelle ville ou région veux-tu étudier ? Et quelle est ta deuxième spécialité (NSI, physique-chimie...) ?\n\nDis-moi ces deux points et je te cherche les formations d'info dans ta zone.\n\nSources :\n- Clairière : « Repères et renvois » (relu le 2026-10-13)",
+     "fiches_montrees": [],
+     "duree_s": 14.71,
+     "premier_mot_s": null,
+     "cout_usd": 0.019911,
+     "cout_usd_catalogue_ue": null,
+     "appels": null,
+     "recherches": [
+      "chercher_connaissance"
+     ],
+     "relances": null,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    }
+   ]
+  },
+  {
+   "id": "N-04.0",
+   "conversation": "N-04",
+   "tour": 0,
+   "banc": "sonde",
+   "question": "Je suis à Rennes en terminale HGGSP SES avec 16 de moyenne. Sciences Po Paris ou l'IEP de Rennes, ça change quoi concrètement ?",
+   "reponses": [
+    {
+     "bras": "bh",
+     "nom": "Large 4, boucle de la prod, high",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "La différence concrète tient à deux choses : le diplôme (bachelor grade licence en 3 ans à Paris, cursus grade master bac + 5 à Rennes) et la sélectivité, bien plus forte à Paris.\n\n**Le diplôme et l'admission**\n- Sciences Po Paris, Bachelor du Collège universitaire : diplôme conférant le grade de licence, 3 ans.\n- Sciences Po Rennes, cursus général : grade de master.\n- Ce sont des diplômes propres d'IEP, qui forment aux cadres supérieurs des secteurs public, parapublic et privé (Légifrance). Chaque IEP recrute selon son propre règlement, après vérification des aptitudes et des connaissances (Légifrance) ; Sciences Po Paris fixe lui-même ses conditions d'admission.\n\n**La sélectivité (session 2025)**\n- Taux d'accès — part des candidats ayant reçu une proposition, ce n'est pas ta chance personnelle d'être admis : 5 % à Paris, soit 1 candidat sur 20 ; 15 % à Rennes, soit 1 candidat sur 7.\n- Places : 270 à Paris, 150 à Rennes.\n- Part des admis dès l'ouverture de la phase principale : 88 % à Paris, 3 % à Rennes — Paris se remplit quasiment tout de suite.\n\n**Le profil des admis (session 2025)**\n- Mention très bien au bac : 56 % à Paris (dont 33 % avec félicitations), 61 % à Rennes (dont 12 % avec félicitations). Avec 16 de moyenne et HGGSP-SES, tu es dans le profil majoritaire des deux côtés — ça situe, ça ne décide rien.\n- Néo-bacheliers parmi les admis : 100 % à Paris, 50 % à Rennes (l'autre moitié arrive après un bac + 1 ou bac + 2).\n- Boursiers parmi les admis : 12 % dans les deux. Part d'admis de la même académie : 37 % à Paris, 28 % à Rennes — ça ne dit pas que les autres académies sont refusées.\n- Dans les deux formations, 100 % des candidats de terminale pouvant recevoir une proposition sont en bac général.\n\n**Le coût**\n- Paris : de 0 à 44 700 € pour le bachelor en 2026, soit de 0 à 14 900 € par an, calculés selon le revenu des parents si la résidence fiscale est dans l'Espace économique européen.\n- Rennes : je n'ai pas le coût de l'IEP de Rennes dans mes sources : regarde la page officielle de Sciences Po Rennes. Je n'ai pas non plus de données d'insertion professionnelle pour ces deux formations.\n\n**Ce qui est identique**\n- Public, formation sélective, pas d'alternance (session 2025) dans les deux cas.\n\nTu veux que je compare l'IEP de Rennes avec un autre IEP de province, Lyon ou Lille par exemple ?\n\nSources :\n- Légifrance : « Code de l'éducation (extraits : diplômes du travail social, écoles d'art et de design, instituts d'études politiques) - Légifrance », https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006071191 (relevé le 2026-10-27)\n- Légifrance (copie codes.droit.org, à jour au 16/10/2026) : « Code de l'éducation », https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml (relevé le 2026-10-27)",
+     "fiches_montrees": [
+      "Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Bachelor du Collège universitaire de Sciences Po, Institut d'études politiques de Paris - Sciences Po, Paris",
+      "Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Cursus général, Sciences Po Rennes – Institut d'études politiques, Rennes"
+     ],
+     "duree_s": 63.84,
+     "premier_mot_s": 61.12,
+     "cout_usd": 0.034257,
+     "cout_usd_catalogue_ue": 0.073522,
+     "appels": 4,
+     "recherches": [
+      "trouver_formation",
+      "trouver_formation",
+      "chercher_formations",
+      "lire_fiche",
+      "chercher_connaissance",
+      "chercher_connaissance"
+     ],
+     "relances": null,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "ah",
+     "nom": "Large 4, prototype A, high",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Les deux te mènent au même diplôme d'IEP — un diplôme propre qui forme aux cadres supérieurs des secteurs public, parapublic et privé — mais la sélection et le coût ne sont pas les mêmes.\n\n**Sélectivité**\n- Bachelor du Collège universitaire de Sciences Po Paris : 270 places et un taux d'accès de 5 % en session 2025 (part des candidats ayant reçu une proposition, pas ta chance individuelle), pour 6 088 candidats en phase principale en session 2024.\n- Cursus général de Sciences Po Rennes : 150 places et un taux d'accès de 15 % en session 2025, pour 12 363 candidats en phase principale en session 2024.\n\n**Profil des admis (session 2025)**\n- À Paris, 88 % des admis avaient accepté dès l'ouverture de la phase principale ; parmi les admis néo-bacheliers, 56 % avaient la mention très bien et 33 % très bien avec félicitations.\n- À Rennes, 3 % des admis avaient accepté dès l'ouverture ; 61 % des admis néo-bacheliers avaient la mention très bien, et seuls 50 % des admis sont des néo-bacheliers, l'autre moitié arrivant par d'autres voies.\n- Dans les deux, 100 % des terminales en position de recevoir une proposition viennent du bac général, et 12 % des admis néo-bacheliers sont boursiers.\n\n**Coût**\n- Paris publie ses frais : de 0 à 44 700 € pour la formation en 2026, soit de 0 à 14 900 € par an pour le bachelor, calculés selon les revenus des parents si ta résidence fiscale est dans l'Espace économique européen.\n- Rennes : le coût n'est pas publié dans mes sources — regarde la page officielle de Sciences Po Rennes.\n\n**Admission**\nChaque IEP recrute selon son propre règlement, après vérification des aptitudes et des connaissances, et Sciences Po Paris fixe lui-même ses conditions d'admission. Le calendrier Parcoursup 2027 n'est pas encore publié : vérifie les dates sur parcoursup.gouv.fr (Clairière).\n\nJe n'ai pas de données d'insertion professionnelle pour ces deux formations dans mes sources. Avec 16 de moyenne et HGGSP-SES, ton dossier se situe dans la partie haute des profils admis des deux côtés — ça situe, ça ne décide pas.\n\nTu veux que je compare l'IEP de Rennes avec un autre IEP de province, comme Lille ou Lyon ?\n\nSources :\n- Clairière : « Repères et renvois » (relu le 2026-10-13)\n- Légifrance (copie codes.droit.org, à jour au 16/10/2026) : « Code de l'éducation », https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml (relevé le 2026-10-27)",
+     "fiches_montrees": [
+      "Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Bachelor du Collège universitaire de Sciences Po, Institut d'études politiques de Paris - Sciences Po, Paris",
+      "Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Cursus général, Sciences Po Rennes – Institut d'études politiques, Rennes"
+     ],
+     "duree_s": 37.01,
+     "premier_mot_s": 36.16,
+     "cout_usd": 0.018512,
+     "cout_usd_catalogue_ue": 0.039679,
+     "appels": 3,
+     "recherches": [
+      "trouver_formation",
+      "trouver_formation",
+      "chercher_connaissance",
+      "lire_fiche",
+      "chercher_connaissance",
+      "chercher_connaissance"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "bm",
+     "nom": "Large 4, boucle de la prod, medium",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Concrètement, ça change trois choses : le diplôme préparé, le coût et la sélectivité. Paris délivre un bachelor en 3 ans (grade de licence) très sélectif et payant selon les revenus des parents ; Rennes prépare un cursus général de 5 ans conférant le grade de master, avec un taux d'accès plus élevé.\n\n**Le diplôme**\n- Sciences Po Paris : bachelor du Collège universitaire, 3 ans, grade de licence, formation publique et sélective, sans alternance.\n- Sciences Po Rennes : cursus général, grade de master.\n- Dans les deux cas, c'est un diplôme propre d'IEP : les IEP forment les cadres supérieurs des secteurs public, parapublic et privé.\n\n**L'admission**\n- Chaque IEP recrute selon son propre règlement, et Sciences Po Paris fixe lui-même ses conditions d'admission.\n- Taux d'accès, c'est-à-dire part des candidats ayant reçu une proposition (session 2025) : 5 % à Paris, 15 % à Rennes. Ce n'est pas ta chance individuelle d'être admis.\n- Profil des candidats de terminale pouvant recevoir une proposition à Paris (session 2025) : 100 % de filière générale, et parmi les admis néo-bacheliers, 56 % de mention très bien et 33 % de très bien avec félicitations. Ta moyenne de 16 te situe dans ce profil, sans que ça fasse un verdict.\n\n**Le coût**\n- Paris : de 0 à 44 700 € pour la formation en 2026, soit de 0 à 14 900 € par an pour le bachelor, calculés selon les revenus des parents quand la résidence fiscale est dans l'Espace économique européen.\n- Rennes : je n'ai pas ses frais de scolarité dans mes sources — regarde sa fiche Parcoursup.\n\n**Ce qui manque dans mes sources**\n- L'insertion professionnelle des diplômés n'est pas publiée pour ces formations dans mes sources.\n- Le calendrier officiel de Parcoursup 2027 n'est pas encore publié : vérifie les dates d'inscription et de vœux sur parcoursup.gouv.fr (Clairière).\n\nTu veux que je compare le cursus général de Rennes avec un autre IEP régional, par exemple Lille ou Strasbourg ?\n\nSources :\n- Clairière : « Repères et renvois » (relu le 2026-10-13)\n- Légifrance (copie codes.droit.org, à jour au 16/10/2026) : « Code de l'éducation », https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml (relevé le 2026-10-27)",
+     "fiches_montrees": [
+      "Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Bachelor du Collège universitaire de Sciences Po, Institut d'études politiques de Paris - Sciences Po, Paris",
+      "Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Cursus général, Sciences Po Rennes – Institut d'études politiques, Rennes"
+     ],
+     "duree_s": 40.45,
+     "premier_mot_s": 32.23,
+     "cout_usd": 0.014899,
+     "cout_usd_catalogue_ue": 0.031884,
+     "appels": 3,
+     "recherches": [
+      "trouver_formation",
+      "trouver_formation",
+      "chercher_connaissance",
+      "chercher_formations",
+      "lire_fiche",
+      "chercher_connaissance"
+     ],
+     "relances": null,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "am",
+     "nom": "Large 4, prototype A, plan high, rédaction medium",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Concrètement, ça change trois choses : le diplôme préparé, la sélectivité et le coût — et ce sont deux vœux Parcoursup distincts, donc tu peux postuler aux deux.\n\n**Le diplôme**\n- Sciences Po Paris, bachelor du Collège universitaire : grade de licence, bac + 3, 3 ans.\n- Sciences Po Rennes, cursus général : diplôme conduisant au grade de master.\n- Dans les deux cas, c'est un diplôme propre d'IEP, destiné aux cadres des secteurs public, parapublic et privé (Légifrance).\n\n**La sélectivité (session 2025)**\n- Taux d'accès, c'est-à-dire la part des candidats qui ont reçu une proposition : 5 % à Paris, soit 1 candidat sur 20 ; 15 % à Rennes, soit environ 1 candidat sur 7. Ce n'est pas ta chance d'admission à toi, juste cette part-là.\n- Places : 270 à Paris, 150 à Rennes.\n- Candidats en phase principale (session 2024) : 6 088 à Paris, 12 363 à Rennes.\n\n**Le profil des admis (session 2025)**\n- Parmi les candidats de terminale pouvant recevoir une proposition, 100 % sont en bac général dans les deux formations : ton profil HGGSP-SES est dans la voie visée.\n- Mention très bien au bac parmi les admis néo-bacheliers : 56 % à Paris, 61 % à Rennes. Ta moyenne de 16 situe ton dossier, elle ne fait pas un verdict.\n- Boursiers parmi les admis néo-bacheliers : 12 % dans les deux.\n- À Rennes, 1 admis sur 2 est néo-bachelier : l'autre moitié entre par d'autres voies que le bac.\n\n**Le coût**\n- Paris : de 0 à 14 900 € par an pour le bachelor en 2026, soit jusqu'à 44 700 € sur les 3 ans, calculés selon le revenu des parents quand la résidence fiscale est dans l'Espace économique européen.\n- Rennes : je n'ai pas les frais de scolarité de l'IEP de Rennes dans mes sources : regarde la page de Sciences Po Rennes.\n\n**L'admission**\n- Chaque IEP recrute selon son propre règlement, après vérification des aptitudes et des connaissances (Légifrance), et Sciences Po Paris fixe lui-même ses conditions d'admission : les modalités ne sont donc pas identiques d'un IEP à l'autre. Pour les épreuves et le calendrier, va sur le site de chaque institut.\n\nJe n'ai pas de données d'insertion professionnelle pour ces deux formations : regarde les enquêtes d'insertion publiées par chaque IEP.\n\nTu veux que je compare l'IEP de Rennes avec un autre IEP de région, comme Lyon ou Lille ?\n\nSources :\n- Légifrance : « Code de l'éducation (extraits : diplômes du travail social, écoles d'art et de design, instituts d'études politiques) - Légifrance », https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006071191 (relevé le 2026-10-27)",
+     "fiches_montrees": [
+      "Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Bachelor du Collège universitaire de Sciences Po, Institut d'études politiques de Paris - Sciences Po, Paris",
+      "Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Cursus général, Sciences Po Rennes – Institut d'études politiques, Rennes"
+     ],
+     "duree_s": 79.12,
+     "premier_mot_s": 73.15,
+     "cout_usd": 0.030409,
+     "cout_usd_catalogue_ue": 0.065297,
+     "appels": 3,
+     "recherches": [
+      "trouver_formation",
+      "trouver_formation",
+      "chercher_connaissance",
+      "lire_fiche",
+      "chercher_connaissance",
+      "chercher_connaissance"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "ref_prod",
+     "nom": "référence : prod v2v du 03/11 (GLM 5.3 chez Scaleway, observation, 210 s)",
+     "joue": "référence, copiée, non rejouée",
+     "fournisseur": [
+      "scaleway"
+     ],
+     "reponse": "Deux écoles publiques, mais trois différences concrètes : le diplôme n'a pas la même longueur, Paris est trois fois plus sélectif, et le coût n'a rien à voir. Voici ce que disent leurs fiches.\n\n**Le diplôme**\n- À Paris : un bachelor de 3 ans, grade de licence (bac+3). Ensuite, il faut candidater à un master, à Sciences Po ou ailleurs.\n- À Rennes : le cursus général de l'IEP va jusqu'au diplôme propre de l'école, de grade master (bac+5). Les IEP délivrent des diplômes propres.\n\n**La sélectivité** (taux d'accès 2025 : part des candidats qui ont reçu une proposition, pas tes chances)\n- Paris : 270 places, 6 088 candidats en phase principale en 2024 ; 5 % ont reçu une proposition, soit 1 sur 20.\n- Rennes : 150 places, 12 363 candidats en 2024 ; 15 % ont reçu une proposition, environ 1 sur 7.\n\n**Le profil des admis néo-bacheliers** (session 2025)\n- Paris : 100 % d'admis néo-bacheliers ; 56 % avec mention très bien, dont 33 % avec félicitations, et 10 % mention bien.\n- Rennes : 50 % de néo-bacheliers seulement, l'autre moitié entre par d'autres voies ; 61 % mention très bien (12 % avec félicitations) et 26 % mention bien.\n- Avec 16 de moyenne et HGGSP-SES, tu es dans le profil typique des deux, mais tout le dossier compte, pas la moyenne seule.\n\n**Le coût et la vie**\n- Paris : de 0 à 14 900 € par an pour le bachelor en 2026, selon le revenu des parents si la résidence fiscale est dans l'EEE — plus le déménagement et la vie parisienne.\n- Rennes : je n'ai pas le montant des frais dans mes sources ; regarde le site de l'IEP de Rennes. Tu restes chez toi.\n\n**L'admission**\n- Les deux se candidatent via Parcoursup, mais chaque IEP recrute selon son propre règlement et Sciences Po Paris fixe lui-même ses conditions. Je n'ai pas le détail des procédures (épreuves, oraux) : vérifie sur les sites des deux écoles.\n\nJe n'ai pas de données d'insertion (emploi, salaires) pour l'un ni pour l'autre : regarde les enquêtes d'insertion que chaque école publie.\n\nTu veux que je regarde ce que donnent d'autres IEP accessibles depuis Rennes, comme Lille ou Saint-Germain-en-Laye ?\n\nSources :\n- Légifrance (copie codes.droit.org, à jour au 16/10/2026) : « Code de l'éducation », https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml (relevé le 2026-10-27)",
+     "fiches_montrees": [
+      "Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Bachelor du Collège universitaire de Sciences Po, Institut d'études politiques de Paris - Sciences Po, Paris",
+      "Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Cursus général, Sciences Po Rennes – Institut d'études politiques, Rennes"
+     ],
+     "duree_s": 44.3,
+     "premier_mot_s": null,
+     "cout_usd": 0.105218,
+     "cout_usd_catalogue_ue": null,
+     "appels": null,
+     "recherches": [
+      "trouver_formation",
+      "trouver_formation",
+      "chercher_connaissance",
+      "lire_fiche"
+     ],
+     "relances": null,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    }
+   ]
+  },
+  {
+   "id": "V-MAT-09.0",
+   "conversation": "V-MAT-09",
+   "tour": 0,
+   "banc": "sonde",
+   "question": "je suis en L2 maths a Lyon 1, je pense a l'actuariat ou aux stats. Le master actuariat de Lyon 1 c'est dur a avoir ? et ça paye bien actuaire en sortie ?",
+   "reponses": [
+    {
+     "bras": "bh",
+     "nom": "Large 4, boucle de la prod, high",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Le master Actuariat de Lyon 1 est sélectif — environ 1 candidat sur 5 a reçu une proposition l'an dernier — et oui, il mène à des salaires élevés en sortie : 3 150 € net mensuel médian 12 mois après le diplôme pour les diplômés 2022 de ce master.\n\n**Le master Actuariat de Lyon 1**\n- Taux d'accès : 18 % des candidats ont reçu une proposition (campagne précédente) — ce n'est pas une chance individuelle d'admission, juste la part des candidats ayant eu une proposition\n- 788 candidatures, 96 propositions, 70 admis pour 70 places (session 2025)\n- Rang du dernier appelé l'an dernier : 142 (chiffre affiché sur la fiche, pas un seuil de note)\n- 77 % des admis venaient du même établissement et 86 % d'une licence générale : ta L2 maths à Lyon 1 est le profil attendu (la licence Mathématiques est citée comme compatible avec ce master)\n\n**Insertion et salaire du master Actuariat de Lyon 1**\n- Part des diplômés en emploi salarié en France 12 mois après (promotion 2024) : 79 % à 12 mois, 83 % à 18 mois, sur 58 diplômés sortis des études\n- Salaire net mensuel médian à 12 mois après le diplôme (diplômés 2022) : 3 150 €\n- Chiffre national pour comparaison, toutes formations Actuariat de France confondues : 76 % d'emploi salarié à 12 mois (promotion 2024)\n\n**Les deux autres masters stats de Lyon 1**\n- Mathématiques appliquées, statistique (Villeurbanne) : taux d'accès 26 % (1 candidat sur 4 a reçu une proposition), salaire net médian 2 570 € à 12 mois (promo 2022), 69 % d'emploi salarié à 12 mois (promo 2024)\n- Économétrie, statistiques (Lyon) : salaire net médian 2 730 € à 12 mois (promo 2022), 54 % d'emploi salarié à 12 mois (promo 2024) ; taux d'accès non publié sur sa fiche publique\n\n**Le métier d'actuaire**\n- Niveau d'accès : bac + 5\n- L'ISFA de Lyon 1 fait partie des 8 formations initiales reconnues par l'Institut des actuaires pour accéder au statut d'actuaire associé\n- Je n'ai pas de chiffre officiel de salaire du métier d'actuaire lui-même : les 3 150 € ci-dessus sont ceux des diplômés du master de Lyon 1, pas un salaire national du métier\n\nTu veux que je compare le master Actuariat avec le master Mathématiques appliquées, statistique de Lyon 1, qui semble un peu moins bouché ?\n\nSources :\n- MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+     "fiches_montrees": [
+      "ACTUARIAT, Université Claude Bernard - Lyon 1, Lyon",
+      "MATHEMATIQUES APPLIQUEES, STATISTIQUE, Université Claude Bernard - Lyon 1, Villeurbanne",
+      "ECONOMETRIE, STATISTIQUES, Université Claude Bernard - Lyon 1, Lyon"
+     ],
+     "duree_s": 43.99,
+     "premier_mot_s": 23.76,
+     "cout_usd": 0.023116,
+     "cout_usd_catalogue_ue": 0.049398,
+     "appels": 4,
+     "recherches": [
+      "metiers",
+      "metiers",
+      "chercher_masters",
+      "chercher_masters",
+      "chercher_masters",
+      "lire_fiche"
+     ],
+     "relances": null,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "ah",
+     "nom": "Large 4, prototype A, high",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Le master Actuariat de Lyon 1 est sélectif : lors de la dernière campagne, 18 % des candidats ont reçu une proposition. Et oui, ça paye bien en sortie : les diplômés 2022 de ce master gagnent un salaire net médian de 3 150 € par mois 12 mois après le diplôme.\n\n**L'accès au master Actuariat de Lyon 1**\n- 788 candidatures pour 70 places lors de la campagne précédente ; 18 % des candidats ont reçu une proposition (c'est la part des candidats admis, pas une chance individuelle).\n- Ta licence de maths est une licence compatible avec ce master selon l'arrêté officiel.\n- Le master est porté par l'Isfa de Lyon 1, l'une des 8 formations reconnues par l'Institut des actuaires pour le statut d'actuaire associé.\n\n**L'insertion et le salaire, master Actuariat Lyon 1**\n- Part des diplômés en emploi salarié en France 12 mois après (promotion 2024) : 4 sur 5 environ (79 %), sur 58 diplômés sortis des études.\n- Salaire net mensuel médian 12 mois après le diplôme, diplômés 2022 : 3 150 €.\n- Je n'ai pas de chiffre officiel de salaire du métier d'actuaire en tant que tel : le salaire de sortie se lit dans l'enquête d'insertion de la formation. Le métier d'actuaire se fait au niveau bac + 5, avec le master Actuariat comme formation minimale selon l'Onisep.\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**L'alternative stats à Lyon 1 : master Mathématiques appliquées, statistique**\n- Accès un peu moins fermé : 26 % des candidats ont reçu une proposition (713 candidatures, 32 places) — soit 1 candidat sur 4.\n- Même profil d'insertion : 7 diplômés sur 10 en emploi salarié à 12 mois (promotion 2024, 36 diplômés sortis des études).\n- Salaire net médian 12 mois après, diplômés 2022 : 2 570 €.\n- Ce master est aussi une formation minimale citée par l'Onisep pour le métier d'actuaire.\n\nTu veux que je compare les deux masters de Lyon 1 côte à côte, ou que je regarde d'autres masters actuariat en France ?\n\nSources :\n- MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+     "fiches_montrees": [
+      "ACTUARIAT, Université Claude Bernard - Lyon 1, Lyon",
+      "MATHEMATIQUES APPLIQUEES, STATISTIQUE, Université Claude Bernard - Lyon 1, Villeurbanne"
+     ],
+     "duree_s": 23.24,
+     "premier_mot_s": 17.47,
+     "cout_usd": 0.016371,
+     "cout_usd_catalogue_ue": 0.034856,
+     "appels": 2,
+     "recherches": [
+      "chercher_masters",
+      "chercher_masters",
+      "metiers",
+      "metiers"
+     ],
+     "relances": 0,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "bm",
+     "nom": "Large 4, boucle de la prod, medium",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Oui, le master Actuariat de Lyon 1 est sélectif — et oui, il paie bien en sortie, d'après les chiffres d'insertion de la formation.\n\n**Le master ACTUARIAT de Lyon 1**\n- Taux d'accès de 18 % à la campagne précédente : 1 candidat sur 5 a reçu une proposition. Ce n'est pas ta chance personnelle, c'est la part de tous les candidats. 788 candidatures pour 70 places, 96 propositions au total, et le dernier candidat appelé était au rang 142.\n- 77 % des admis viennent du même établissement et 86 % d'une licence générale : ta L2 maths à Lyon 1 est un vrai atout pour candidater là.\n\n**Ce que ça donne en sortie (master Actuariat, Lyon 1)**\n- Salaire net mensuel médian à 12 mois après le diplôme : 3 150 € (diplômés 2022).\n- Part des diplômés en emploi salarié en France 12 mois après (promotion 2024, Lyon 1) : 79 %, et 83 % à 18 mois. Au niveau national, toutes formations Actuariat confondues : 76 % à 12 mois (promotion 2024).\n\n**L'autre piste, le master MATHÉMATIQUES APPLIQUÉES, STATISTIQUE de Lyon 1**\n- Taux d'accès de 26 % (1 candidat sur 4 a reçu une proposition), 713 candidatures pour 32 places.\n- Salaire net mensuel médian à 12 mois : 2 570 € (diplômés 2022) ; 69 % des diplômés en emploi salarié à 12 mois (promotion 2024, Lyon 1).\n\n**Le métier d'actuaire**\n- Niveau d'accès au métier : bac + 5. Formation minimale selon l'Onisep : le master Actuariat, mais aussi les masters Finance, Mathématiques appliquées statistique ou Statistique et économie du risque. Ta licence Mathématiques est citée comme compatible avec le master Actuariat.\n- L'ISFA de Lyon 1 fait partie des 8 formations reconnues par l'Institut des actuaires pour le statut d'actuaire associé.\n- Je n'ai pas de chiffre officiel de salaire du métier d'actuaire lui-même : les montants cités plus haut sont ceux des diplômés du master, mesurés par InserSup.\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\nTu veux que je compare les deux masters de Lyon 1 côte à côte ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)\n- MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master",
+     "fiches_montrees": [
+      "ACTUARIAT, Université Claude Bernard - Lyon 1, Lyon",
+      "MATHEMATIQUES APPLIQUEES, STATISTIQUE, Université Claude Bernard - Lyon 1, Villeurbanne"
+     ],
+     "duree_s": 72.58,
+     "premier_mot_s": 66.91,
+     "cout_usd": 0.016188,
+     "cout_usd_catalogue_ue": 0.034606,
+     "appels": 3,
+     "recherches": [
+      "chercher_masters",
+      "chercher_masters",
+      "metiers",
+      "lire_fiche",
+      "metiers"
+     ],
+     "relances": null,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "am",
+     "nom": "Large 4, prototype A, plan high, rédaction medium",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Le master Actuariat de Lyon 1 est sélectif : l'an dernier, moins d'1 candidat sur 5 a reçu une proposition (taux d'accès 18 %, pour 788 candidatures et 70 places). Et oui, ça paie bien en sortie : les diplômés 2022 de ce master gagnent 3 150 € net par mois en médiane, 12 mois après le diplôme.\n\n**L'accès**\n- Le taux d'accès de 18 % mesure la part des candidats qui ont reçu une proposition l'an dernier, ce n'est pas une chance individuelle.\n- Ta licence Mathématiques fait partie des licences que le ministère juge compatibles avec le master Actuariat (arrêté du 29/06/2026) : tu peux candidater, sans garantie d'admission.\n- L'Isfa de Lyon 1 est l'une des 8 formations reconnues par l'Institut des actuaires pour le statut d'actuaire associé.\n\n**Insertion et salaire du master Actuariat de Lyon 1**\n- Part des diplômés en emploi salarié en France 12 mois après (promotion 2024) : près de 8 sur 10 (79 %), et plus de 8 sur 10 à 18 mois, sur 58 diplômés sortis des études.\n- Salaire net mensuel médian 12 mois après, diplômés 2022 : 3 150 €.\n- Même mention au niveau national : 3 diplômés sur 4 en emploi salarié à 12 mois (promotion 2024).\n- Je n'ai pas de chiffre officiel de salaire du métier d'actuaire dans mes sources : les 3 150 € sont ceux des diplômés de ce master, pas un salaire de métier. Le métier d'actuaire se fait au niveau bac + 5, avec le master Actuariat comme formation minimale selon l'Onisep.\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**L'alternative stats à Lyon 1**\n- Master Mathématiques appliquées, statistique (Villeurbanne) : 1 candidat sur 4 a reçu une proposition l'an dernier (26 %), 7 diplômés sur 10 en emploi salarié à 12 mois (promotion 2024), salaire net médian de 2 570 € (diplômés 2022).\n- Master Économétrie, statistiques à Lyon 1 : son taux d'accès n'est pas publié sur sa fiche publique.\n\nTu veux que je compare le master Actuariat avec le master Mathématiques appliquées, statistique de Lyon 1 ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+     "fiches_montrees": [
+      "ACTUARIAT, Université Claude Bernard - Lyon 1, Lyon",
+      "MATHEMATIQUES APPLIQUEES, STATISTIQUE, Université Claude Bernard - Lyon 1, Villeurbanne",
+      "ECONOMETRIE, STATISTIQUES, Université Claude Bernard - Lyon 1, Lyon"
+     ],
+     "duree_s": 26.78,
+     "premier_mot_s": 21.82,
+     "cout_usd": 0.012088,
+     "cout_usd_catalogue_ue": 0.025918,
+     "appels": 2,
+     "recherches": [
+      "chercher_masters",
+      "chercher_masters",
+      "metiers",
+      "metiers",
+      "suites"
+     ],
+     "relances": 0,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "ref_v2t",
+     "nom": "référence : recette v2t du 30/10 (GLM 5.3 chez Mistral, vérificateur actif, 120 s)",
+     "joue": "référence, copiée, non rejouée",
+     "fournisseur": [
+      "mistral"
+     ],
+     "reponse": "Oui, il est sélectif : à la campagne précédente, environ 1 candidat sur 5 seulement a reçu une proposition (taux d'accès de 18 %). Mais deux choses jouent pour toi : 77 % des admis venaient de Lyon 1, et le salaire de sortie est solide — 3 150 € net par mois en médiane, 12 mois après le diplôme.\n\n**Sélectivité du master Actuariat de Lyon 1**\n- 788 candidatures à la campagne précédente, pour 70 places ; 96 propositions faites, 70 admis.\n- Taux d'accès : 18 %, soit environ 1 candidat sur 5 qui a reçu une proposition ; le dernier appelé était au rang 142.\n- 77 % des admis venaient du même établissement et 86 % d'une licence générale : ta L2 maths sur place est un vrai atout.\n- Ce master n'existe pas en alternance.\n\n**Et après le diplôme**\n- Diplômés 2022 du master Actuariat de Lyon 1 : salaire net médian de 3 150 € par mois, 12 mois après la sortie.\n- Diplômés 2024 : 8 sur 10 en emploi salarié en France 12 mois après (58 sortis des études ; 21 autres ont poursuivi leurs études).\n- À l'échelle nationale, toutes formations Actuariat confondues : environ 3 diplômés sur 4 en emploi salarié 12 mois après (promotion 2024).\n\n**Le métier**\n- L'accès au métier d'actuaire se fait au niveau bac + 5.\n- L'Isfa de Lyon 1 — l'institut qui porte ce master — figure parmi les 8 formations que l'Institut des actuaires reconnaît pour le statut d'actuaire associé.\n- Je n'ai pas de salaire officiel du métier lui-même : le 3 150 € ci-dessus est celui des diplômés de ce master.\n\nCôté stats, le master « Mathématiques appliquées, statistique » est aussi une voie vers le métier, et ta licence Maths est compatible avec cette mention.\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\nTu veux que je cherche les masters de statistique autour de Lyon pour comparer avec l'actuariat ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)\n- MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master",
+     "fiches_montrees": [
+      "ACTUARIAT, Université Claude Bernard - Lyon 1, Lyon"
+     ],
+     "duree_s": 41.23,
+     "premier_mot_s": null,
+     "cout_usd": 0.034562,
+     "cout_usd_catalogue_ue": null,
+     "appels": null,
+     "recherches": [
+      "chercher_masters",
+      "metiers",
+      "lire_fiche"
+     ],
+     "relances": null,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+ "bh": {
+  "tours": 5,
+  "court_circuit": 0,
+  "pannes": [],
+  "vides": [],
+  "secours": [],
+  "echeances": [],
+  "duree_mediane": 72.25,
+  "duree_p90": 105.5,
+  "duree_max": 105.5,
+  "premier_mot_median": 61.12,
+  "cout_doc": 0.1675,
+  "cout_doc_ue": 0.1843,
+  "cout_catalogue_ue": 0.3594,
+  "cout_moyen_doc_ue": 0.0369,
+  "cout_moyen_catalogue_ue": 0.0719,
+  "appels_par_tour": 3.6,
+  "recherches_par_tour": 6,
+  "sans_recherche": [],
+  "plafond_atteint": [
+   "V-INF-05.0",
+   "V-SAN-07.0",
+   "N-04.0",
+   "V-MAT-09.0"
+  ],
+  "fin_length": [],
+  "motif_garde": [],
+  "identifiants_dans_le_texte": [],
+  "sans_fiche_montree": [],
+  "premier_octet_max": 2.739,
+  "silence_max": 7.473,
+  "rss_max_mo": 285,
+  "ram_min_mo": 2549,
+  "roles": {
+   "boucle": {
+    "n": 18,
+    "duree_mediane": 8.61,
+    "duree_max": 93.35,
+    "entree_moyenne": 11353,
+    "cache_moyen": 2702,
+    "sortie_moyenne": 1415
+   }
+  }
+ },
+ "ah": {
+  "tours": 5,
+  "court_circuit": 0,
+  "pannes": [],
+  "vides": [],
+  "secours": [],
+  "echeances": [],
+  "duree_mediane": 82.95,
+  "duree_p90": 109.56,
+  "duree_max": 109.56,
+  "premier_mot_median": 73.36,
+  "cout_doc": 0.1413,
+  "cout_doc_ue": 0.1554,
+  "cout_catalogue_ue": 0.3033,
+  "cout_moyen_doc_ue": 0.0311,
+  "cout_moyen_catalogue_ue": 0.0607,
+  "appels_par_tour": 2.6,
+  "recherches_par_tour": 5.6,
+  "sans_recherche": [],
+  "plafond_atteint": [
+   "V-SAN-07.0",
+   "V-INF-17.0"
+  ],
+  "fin_length": [],
+  "motif_garde": [],
+  "identifiants_dans_le_texte": [],
+  "sans_fiche_montree": [],
+  "premier_octet_max": 4.989,
+  "silence_max": 8.959,
+  "rss_max_mo": 286,
+  "ram_min_mo": 2538,
+  "roles": {
+   "plan": {
+    "n": 5,
+    "duree_mediane": 7.38,
+    "duree_max": 68.79,
+    "entree_moyenne": 8173,
+    "cache_moyen": 4301,
+    "sortie_moyenne": 1112
+   },
+   "redaction": {
+    "n": 5,
+    "duree_mediane": 12.23,
+    "duree_max": 27.73,
+    "entree_moyenne": 12790,
+    "cache_moyen": 1587,
+    "sortie_moyenne": 1358
+   },
+   "redaction_apres_relance": {
+    "n": 3,
+    "duree_mediane": 45.67,
+    "duree_max": 89.16,
+    "entree_moyenne": 14897,
+    "cache_moyen": 939,
+    "sortie_moyenne": 4661
+   }
+  }
+ },
+ "bm": {
+  "tours": 5,
+  "court_circuit": 0,
+  "pannes": [],
+  "vides": [],
+  "secours": [],
+  "echeances": [],
+  "duree_mediane": 72.58,
+  "duree_p90": 118.44,
+  "duree_max": 118.44,
+  "premier_mot_median": 66.91,
+  "cout_doc": 0.1138,
+  "cout_doc_ue": 0.1251,
+  "cout_catalogue_ue": 0.2439,
+  "cout_moyen_doc_ue": 0.025,
+  "cout_moyen_catalogue_ue": 0.0488,
+  "appels_par_tour": 3,
+  "recherches_par_tour": 5.6,
+  "sans_recherche": [],
+  "plafond_atteint": [
+   "V-SAN-07.0",
+   "N-04.0"
+  ],
+  "fin_length": [],
+  "motif_garde": [],
+  "identifiants_dans_le_texte": [],
+  "sans_fiche_montree": [
+   "V-INF-17.0"
+  ],
+  "premier_octet_max": 4.945,
+  "silence_max": 5.629,
+  "rss_max_mo": 286,
+  "ram_min_mo": 2514,
+  "roles": {
+   "boucle": {
+    "n": 15,
+    "duree_mediane": 17.51,
+    "duree_max": 67.81,
+    "entree_moyenne": 10817,
+    "cache_moyen": 4608,
+    "sortie_moyenne": 1336
+   }
+  }
+ },
+ "am": {
+  "tours": 5,
+  "court_circuit": 0,
+  "pannes": [],
+  "vides": [],
+  "secours": [],
+  "echeances": [],
+  "duree_mediane": 62.99,
+  "duree_p90": 117.31,
+  "duree_max": 117.31,
+  "premier_mot_median": 52.05,
+  "cout_doc": 0.1271,
+  "cout_doc_ue": 0.1399,
+  "cout_catalogue_ue": 0.2727,
+  "cout_moyen_doc_ue": 0.028,
+  "cout_moyen_catalogue_ue": 0.0545,
+  "appels_par_tour": 2.4,
+  "recherches_par_tour": 5.2,
+  "sans_recherche": [],
+  "plafond_atteint": [
+   "V-INF-05.0",
+   "N-04.0"
+  ],
+  "fin_length": [],
+  "motif_garde": [],
+  "identifiants_dans_le_texte": [],
+  "sans_fiche_montree": [
+   "V-INF-17.0"
+  ],
+  "premier_octet_max": 6.163,
+  "silence_max": 6.163,
+  "rss_max_mo": 286,
+  "ram_min_mo": 2279,
+  "roles": {
+   "plan": {
+    "n": 5,
+    "duree_mediane": 9.6,
+    "duree_max": 21.36,
+    "entree_moyenne": 8173,
+    "cache_moyen": 4710,
+    "sortie_moyenne": 925
+   },
+   "redaction": {
+    "n": 5,
+    "duree_mediane": 15.96,
+    "duree_max": 103.31,
+    "entree_moyenne": 13916,
+    "cache_moyen": 3174,
+    "sortie_moyenne": 2000
+   },
+   "redaction_apres_relance": {
+    "n": 2,
+    "duree_mediane": 47.95,
+    "duree_max": 64.83,
+    "entree_moyenne": 18264,
+    "cache_moyen": 0,
+    "sortie_moyenne": 3985
+   }
+  }
+ }
+}
