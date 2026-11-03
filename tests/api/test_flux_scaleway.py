@@ -319,3 +319,40 @@ def test_fabrique_pose_le_transport_sous_scaleway(monkeypatch):
                                                         "anomalie": None})()
     assert isinstance(client.flux, TransportFlux)
     assert client.scaleway._client.sdk_configuration.client._transport is client.flux
+
+
+# ─────────────────────────── premier mot (ordre 2026-11-02-1500, prototype A) ───────────────────────────
+
+class HorlogePas:
+    """Avance d'une seconde à chaque lecture : chaque morceau du flux arrive une seconde après le précédent."""
+
+    def __init__(self):
+        self.t = -1.0
+
+    def __call__(self):
+        self.t += 1.0
+        return self.t
+
+
+def test_premier_texte_mesure_au_premier_morceau_de_texte():
+    """Le morceau vide du rôle et la réflexion ne comptent pas : le premier texte est « Voici », après eux."""
+    flux = sse(morceau({"role": "assistant", "content": ""}), morceau({"reasoning_content": "je pense"}),
+               morceau({"content": "Voici "}), morceau({"content": "la réponse."}), morceau(fin="stop"),
+               morceau(usage=USAGE))
+    lignes = [l + b"\n\n" for l in flux.split(b"\n\n") if l]
+    t = TransportFlux(Faux(lignes), horloge=HorlogePas())
+    sdk(t).chat.complete(model="glm-5.3", messages=MESSAGES)
+    assert t.mesure["premier_octet_s"] == 1.0 and t.mesure["premier_texte_s"] == 3.0
+
+
+def test_premier_texte_absent_pour_un_appel_d_outil():
+    t = TransportFlux(Faux(FLUX_OUTIL))
+    sdk(t).chat.complete(model="glm-5.3", messages=MESSAGES, tools=OUTIL, tool_choice="auto")
+    assert t.mesure["premier_texte_s"] is None
+
+
+def test_bout_en_bout_journal_porte_premier_texte():
+    flux = TransportFlux(Faux(FLUX_TEXTE))
+    c = cerveau.ClientCerveau(SdkFaux(), sdk(flux), flux=flux)
+    c.chat.complete(model=cerveau.MODELE_SCALEWAY, messages=MESSAGES, timeout_ms=120_000)
+    assert isinstance(c.releve.fournisseurs[0]["premier_texte_s"], float)

@@ -1,0 +1,72 @@
+Essai d'autres modèles, 60 tours (prod et a1 : éclaireur A, déjà joués)
+
+| Mesure | prod v2t (GLM 5.3, Scaleway) | A, GLM 5.3 avec réflexion (Scaleway) | Mistral Large 4 (high) | GLM 5.3 Flash (high) | plan GLM 5.3, rédaction Flash (high) |
+|---|---|---|---|---|---|
+| tours (pannes) | 12 (0) | 12 (0) | 12 (0) | 12 (0) | 12 (0) |
+| durée médiane, 1 sur 10 (s) | 60.79 ; 123.25 | 73.04 ; 120.86 | 47.23 ; 89.92 | 16.39 ; 45.33 | 17.29 ; 43.89 |
+| premier mot médian, 1 sur 10 (s) | 60.79 ; 123.25 | 54.22 ; 110.44 (3 non mesurés) | 40.58 ; 79.6 (1 non mesurés) | 9.61 ; 38.37 (1 non mesurés) | 13.88 ; 40.69 |
+| coût facturé total ; moyen par tour (USD) | 1.5604 ; 0.13 | 1.3378 ; 0.1115 | 0.2911 ; 0.0243 | 0.0398 ; 0.0033 | 0.3613 ; 0.0301 |
+| appels au cerveau par tour | 3.33 | 2.5 | 2.67 | 2.33 | 2.42 |
+| jetons d'entrée ; de sortie ; dont réflexion | 460521 ; 101392 ; 91111 | 330086 ; 108028 ; 100003 | 346778 ; 47567 ; 37611 | 286340 ; 17902 ; 10196 | 288959 ; 35242 ; 26775 |
+| réécritures | 3 | 0 | 0 | 0 | 0 |
+| relances (A) | 0 | 9 | 7 | 5 | 5 |
+| fiches lues d'office (A) | 0 | 14 | 16 | 14 | 10 |
+| appels servis par Mistral (secours) | 0 | 0 | 32 | 28 | 17 |
+| échéances ; réponses de secours | 3 ; 3 | 3 ; 3 | 0 ; 0 | 1 ; 1 | 0 ; 0 |
+| recherches sautées | 0 | 0 | 0 | V-INF-17.0 | V-INF-17.0 |
+| chiffres non adossés (réponse finale) | 0 | 3 | 2 | 2 | 8 |
+| garantie des chiffres au rouge | 0 | 3 | 2 | 2 | 3 |
+| chiffres sans identifiant / relevés | 212 / 298 (71 %) | 184 / 269 (68 %) | 8 / 136 (6 %) | 32 / 91 (35 %) | 20 / 83 (24 %) |
+
+Tours sans recherche de procédure (chercher_connaissance) : relevé, pas une faute en soi :
+- prod : V-INF-08.0, V-INF-20.0, V-MAT-14.0, V-INF-05.0, V-MAT-09.0
+- a1 : V-INF-08.0, V-INF-20.0, V-MAT-14.0, V-INF-05.0, V-MAT-09.0
+- l4 : V-SAN-03.0, V-INF-08.0, V-MAT-14.0, V-MAT-09.0
+- f : V-INF-01.0, V-INF-17.0, V-INF-08.0, V-MAT-15.0, V-INF-20.0, V-MAT-14.0, V-INF-05.0, V-MAT-09.0
+- m : V-INF-01.0, V-SAN-03.0, V-INF-17.0, V-INF-08.0, V-INF-20.0, V-MAT-14.0, V-INF-05.0, V-MAT-09.0
+
+Temps par appel :
+
+| Bras | Appel | n | Durée médiane ; max (s) | Sortie moyenne | Réflexion moyenne | Cache moyen |
+|---|---|---|---|---|---|---|
+| prod | prod | 40 | 8.6 ; 103.3 | 2535 | 2278 | 0 |
+| a1 | plan | 12 | 8.4 ; 35.5 | 1728 | 1608 | 0 |
+| a1 | redaction | 12 | 36.3 ; 87.7 | 4299 | 4094 | 0 |
+| a1 | redaction_apres_relance | 6 | 28.0 ; 69.3 | 5950 | 5265 | 0 |
+| l4 | plan | 12 | 9.0 ; 18.9 | 624 | 468 | 4224 |
+| l4 | redaction | 12 | 18.1 ; 35.6 | 1277 | 1013 | 1984 |
+| l4 | redaction_apres_relance | 7 | 32.9 ; 60.7 | 3435 | 2759 | 0 |
+| l4 | relance_vide | 1 | 12.8 ; 12.8 | 708 | 526 | 13568 |
+| f | plan | 12 | 3.8 ; 6.2 | 338 | 222 | 5760 |
+| f | redaction | 12 | 6.1 ; 38.7 | 688 | 358 | 5184 |
+| f | redaction_apres_relance | 4 | 12.4 ; 33.5 | 1397 | 811 | 576 |
+| m | plan | 12 | 5.7 ; 24.8 | 1580 | 1459 | 0 |
+| m | redaction | 12 | 6.5 ; 12.4 | 670 | 314 | 5760 |
+| m | redaction_apres_relance | 5 | 13.0 ; 22.1 | 1649 | 1100 | 461 |
+
+Par question :
+
+| Question | prod v2t (GLM 5.3, Scaleway) : premier mot / durée (s) | A, GLM 5.3 avec réflexion (Scaleway) : premier mot / durée (s) | Mistral Large 4 (high) : premier mot / durée (s) | GLM 5.3 Flash (high) : premier mot / durée (s) | plan GLM 5.3, rédaction Flash (high) : premier mot / durée (s) |
+|---|---|---|---|---|---|
+| V-INF-01.0 | 85.54 / 85.54 | 54.22 / 69.06 | 35.33 / 38.64 | 21.9 / 25.13 | 20.23 / 24.36 |
+| V-SAN-03.0 | 65.47 / 65.47 | None / 122.96 | 45.56 / 50.47 | 12.37 / 19.19 | 6.16 / 10.49 |
+| V-INF-17.0 | 32.57 / 32.57 | 17.78 / 20.45 | 22.57 / 27.91 | 9.17 / 11.02 | 14.63 / 17.06 |
+| V-INF-08.0 | 88.01 / 88.01 | 33.31 / 37.31 | 25.9 / 48.03 | 8.77 / 13.17 | 9.87 / 14.11 |
+| V-MAT-15.0 | 124.36 / 124.36 | 70.59 / 75.09 | 40.58 / 44.54 | None / 120.18 | 40.69 / 43.89 |
+| V-SAN-07.0 | 34.71 / 34.71 | None / 120.62 | 56.14 / 62.67 | 7.98 / 12.19 | 47.72 / 51.7 |
+| V-INF-20.0 | 45.21 / 45.21 | None / 120.86 | None / 31.19 | 9.61 / 13.58 | 11.98 / 16.57 |
+| V-INF-06.0 | 123.25 / 123.25 | 110.44 / 114.69 | 50.49 / 54.74 | 15.21 / 21.93 | 19.16 / 25.47 |
+| V-SAN-20.0 | 48.97 / 48.97 | 66.9 / 70.99 | 79.6 / 89.92 | 8.67 / 10.61 | 13.12 / 17.52 |
+| V-MAT-14.0 | 10.77 / 10.77 | 35.94 / 40.08 | 35.06 / 41.85 | 6.57 / 9.43 | 8.15 / 12.61 |
+| V-INF-05.0 | 120.59 / 120.59 | 108.28 / 115.74 | 80.96 / 91.86 | 38.37 / 45.33 | 23.53 / 28.41 |
+| V-MAT-09.0 | 56.11 / 56.11 | 15.85 / 21.0 | 37.88 / 46.43 | 39.18 / 42.65 | 5.48 / 9.19 |
+
+Attention : la ligne « servis par Mistral (secours) » compte, pour l4, f et m, les appels normaux chez Mistral.
+
+Réponses vides (la ligne pannes ne les compte pas) :
+- prod : aucune
+- a1 : aucune
+- l4 : V-INF-20.0
+- f : aucune
+- m : aucune
+

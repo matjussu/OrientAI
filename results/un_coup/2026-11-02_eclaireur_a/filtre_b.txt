@@ -1,0 +1,13 @@
+Filtre B, variante b2 ; filtre.py 7cab29fe8151, filtre_b.py 2abf861d805b ; lu en lecture seule.
+
+Règles rencontrées : {"libre_sans_formation": 413, "direct": 246, "libre_eleve": 9, "REFUSE": 1, "complement": 1, "calcul": 1}
+
+| bras | tours | phrases retirées | tours touchés | chiffres vus | dont attribués à une formation |
+|---|---|---|---|---|---|
+| prod | 12 | 0 | 0 | 301 | 89 |
+| a1 | 12 | 1 | 1 | 272 | 86 |
+| a2 | 12 | 0 | 0 | 98 | 74 |
+
+Retraits :
+- V-INF-05.0 a1 : "- Coût : je n'ai pas les frais du cycle ingénieur ; son bachelor coûte 30 260 € sur 3 ans (2024), dont 10 400 € la 1re année [[psup:48341]]."
+    refus : 10 400 € (eur, exact) ; ids ['psup:48341']

@@ -1,0 +1,799 @@
+{
+ "ordre": "2026-11-03-1116",
+ "bras": {
+  "ch": "plan et décision GLM 5.3, rédaction Flash high",
+  "cm": "plan et décision GLM 5.3, rédaction Flash max"
+ },
+ "questions": [
+  {
+   "id": "V-INF-01.0",
+   "conversation": "V-INF-01",
+   "tour": 0,
+   "question": "salut, je suis en terminale spé maths NSI a Clermont, j'ai 15 de moyenne. J'hésite entre le BUT info a Aubière et la licence maths-info de l'UCA, c'est quoi le plus dur a avoir et le mieux pour aller en master après ?",
+   "reponses": [
+    {
+     "bras": "ch",
+     "nom": "plan et décision GLM 5.3, rédaction Flash high",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral",
+      "scaleway"
+     ],
+     "reponse": "Le plus dur à avoir, c'est le BUT info d'Aubière : en 2025, 1 candidat sur 3 y a reçu une proposition, contre 6 sur 10 pour la double licence maths-info de l'UCA, et presque tout le monde pour le portail maths-info. Pour le master, les deux chemins y mènent, mais avec un filet de sécurité différent.\n\n**La sélectivité (session 2025, Parcoursup)**\n- BUT Informatique, IUT d'Aubière : 976 candidats pour 96 places, taux d'accès 34 %, c'est-à-dire 1 candidat sur 3 a reçu une proposition. 83 % des admis viennent d'un bac général.\n- Double licence Mathématiques / Informatique de l'UCA : 438 candidats pour 30 places, taux d'accès 60 %, soit 6 candidats sur 10. 100 % de bacs généraux.\n- Licence Portail Mathématiques - Informatique de l'UCA : formation non sélective, 853 candidats pour 200 places, taux d'accès 96 % — presque tous les candidats ont eu une proposition.\n\nLe taux d'accès dit la part des candidats qui ont reçu une proposition, pas ta chance personnelle. Avec 15 de moyenne en maths-NSI, tu es dans le profil des deux formations, mais rien n'est garanti nulle part.\n\n**Pour aller en master ensuite**\n- Le BUT confère le grade de licence : tu peux candidater en master sur MonMaster exactement comme un licencié (MonMaster).\n- La différence : si tu n'as aucune proposition en master, seul le titulaire d'une licence nationale peut saisir le recteur de région, qui doit alors lui présenter 3 propositions d'admission ; le titulaire d'un BUT n'a pas accès à ce recours (MonMaster).\n- La licence de l'UCA (mention Mathématiques) fait partie des licences que le ministère juge compatibles avec 25 mentions de master, dont Informatique (220 masters en France), Mathématiques et applications, Science des données ou Cybersécurité — liste officielle 2026, qui ne dit pas ce que font les diplômés.\n- Côté BUT info à l'UCA, la majorité des diplômés poursuivent leurs études : sur la promotion 2024 (InserSup), 54 ont continué leurs études contre 34 sortis des études.\n\nEn résumé : le BUT est plus sélectif à l'entrée mais très professionnalisant, la licence est presque ouverte mais demande de tenir la distance, et elle garde le recours au recteur pour le master.\n\nTu veux que je compare le rythme, l'alternance et le coût des deux formations en détail ?\n\nSources :\n- MonMaster : « Qui peut candidater sur Mon Master ? — La plateforme nationale des masters », https://information.monmaster.gouv.fr/qui-peut-candidater-sur-mon-master/ (relevé le 2026-09-27)\n- MonMaster : « La plateforme Mon Master — La plateforme nationale des masters », https://information.monmaster.gouv.fr/la-plateforme-mon-master/ (relevé le 2026-09-27)",
+     "fiches_montrees": [
+      "BUT - Informatique, I.U.T Clermont Auvergne - site d'Aubière, Aubière",
+      "Double licence - Mathématiques / Informatique -, Université Clermont Auvergne, Clermont-Ferrand",
+      "Licence - Portail Mathématiques - Informatique-Mathématiques, Université Clermont Auvergne, Clermont-Ferrand"
+     ],
+     "duree_s": 50.35,
+     "premier_mot_s": 45.99,
+     "cout_usd": 0.079959,
+     "appels": 3,
+     "recherches": [
+      "trouver_formation",
+      "trouver_formation",
+      "chercher_connaissance",
+      "suites"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "cm",
+     "nom": "plan et décision GLM 5.3, rédaction Flash max",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral",
+      "scaleway"
+     ],
+     "reponse": "Le plus dur à avoir, c'est le BUT info d'Aubière : en 2025, 1 candidat sur 3 y a reçu une proposition, contre quasiment tous pour la licence maths-info. Pour enchaîner sur un master, les deux chemins mènent au master, mais la licence te laisse un filet de sécurité que le BUT n'a pas.\n\n**La sélectivité (Parcoursup, session 2025)**\n- BUT Informatique, IUT d'Aubière : 976 candidats pour 96 places, et 1 candidat sur 3 a reçu une proposition. 83 % des admis venaient d'un bac général.\n- Double licence Mathématiques / Informatique : 438 candidats pour 30 places, 6 candidats sur 10 ont reçu une proposition, 100 % de bacs généraux. C'est la version exigeante des « maths-info » : deux licences menées en parallèle.\n- Licence portail Mathématiques - Informatique-Mathématiques : formation non sélective, 96 % des candidats ont reçu une proposition (853 candidats, 200 places). C'est probablement celle dont tu parles quand tu dis « licence maths-info ».\n\n**Pour aller en master après**\n- Le BUT délivre le grade de licence : tu peux candidater en master sur MonMaster (MonMaster). Mais si tu n'as aucune proposition, tu ne peux pas saisir le recteur — ce recours est réservé aux titulaires d'une licence nationale (MonMaster).\n- La licence Mathématiques (délivrée par le portail et la double licence) fait partie des licences que le ministère juge compatibles avec 25 mentions de master, dont Informatique (liste officielle 2026 — une compatibilité sur le papier, pas un relevé de ce que font les diplômés).\n- Les BUT info poursuivent massivement : sur la promo 2024 de l'IUT d'Aubière, 54 diplômés ont poursuivi leurs études contre 34 sortis des études ; en France, 1 735 diplômés de BUT info ont poursuivi leurs études en 2024, contre 676 sortis.\n\nEn résumé : la licence est facile à obtenir mais se joue ensuite sur ta réussite aux examens ; le BUT se joue d'abord à l'entrée, puis te demande de convaincre sur dossier pour le master. Avec 15 de moyenne et maths-NSI, ton dossier est dans le profil des admis des deux — mais une moyenne ne fait pas un verdict.\n\nTu veux que je regarde d'autres formations info autour de Clermont pour élargir ta liste Parcoursup ?\n\nSources :\n- MonMaster : « Qui peut candidater sur Mon Master ? — La plateforme nationale des masters », https://information.monmaster.gouv.fr/qui-peut-candidater-sur-mon-master/ (relevé le 2026-09-27)\n- MonMaster : « La plateforme Mon Master — La plateforme nationale des masters », https://information.monmaster.gouv.fr/la-plateforme-mon-master/ (relevé le 2026-09-27)",
+     "fiches_montrees": [
+      "BUT - Informatique, I.U.T Clermont Auvergne - site d'Aubière, Aubière",
+      "Double licence - Mathématiques / Informatique -, Université Clermont Auvergne, Clermont-Ferrand",
+      "Licence - Portail Mathématiques - Informatique-Mathématiques, Université Clermont Auvergne, Clermont-Ferrand"
+     ],
+     "duree_s": 73.14,
+     "premier_mot_s": 67.51,
+     "cout_usd": 0.07255,
+     "appels": 3,
+     "recherches": [
+      "trouver_formation",
+      "trouver_formation",
+      "suites",
+      "chercher_connaissance"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    }
+   ]
+  },
+  {
+   "id": "V-SAN-03.0",
+   "conversation": "V-SAN-03",
+   "tour": 0,
+   "question": "Je suis en ST2S a Limoges, 12 de moyenne, je veux être infirmière. Quel IFSI est le plus accessible pour moi dans le coin ?",
+   "reponses": [
+    {
+     "bras": "ch",
+     "nom": "plan et décision GLM 5.3, rédaction Flash high",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral",
+      "scaleway"
+     ],
+     "reponse": "Les IFSI les plus accessibles autour de Limoges sont ceux de La Couronne (Angoulême), du Blanc, d'Ussel et de Guéret : en 2025, environ 7 candidats sur 2 y ont reçu une proposition d'admission, contre 3 sur 10 seulement à l'IFSI du CHU de Limoges.\n\n**Les plus accessibles dans un rayon de 100 km** (taux d'accès = part des candidats qui ont reçu une proposition, session 2025) :\n\n- **IFSI CRC NA, site d'Angoulême** (La Couronne, ~90 km) : 72 % de taux d'accès, 150 places, dont 33 % d'admis issus de bac technologique\n- **IFSI du CH du Blanc** (~87 km) : 70 %, 35 places, dont 52 % d'admis issus de bac technologique — le profil le plus proche du tien\n- **IFSI du CH d'Ussel** (~91 km) : 69 %, 49 places, dont 37 % de bac technologique\n- **IFSI du CH de Guéret** (~60 km) : 68 %, 61 places, dont 44 % de bac technologique\n- **IFSI Croix-Rouge de Limoges** (dans ta ville) : 68 %, 129 places, mais privé — les frais y vont de 785 € à 1 380 € par an selon l'établissement\n\n**À l'inverse, les plus sélectifs du coin** : l'IFSI du CHU de Limoges (30 % de taux d'accès, et seulement 14 % d'admis issus de bac technologique) et l'IFSI du CHHC-Université de Limoges (36 %, 9 % de technologiques). Ce ne sont pas des murs pour autant : une moyenne de 12 en ST2S est un dossier tout à fait défendable, et le taux d'accès dit combien de candidats ont reçu une proposition, pas tes chances à toi.\n\n**Comment ça se passe** : tout passe par Parcoursup. Les formations examinent ton dossier (bulletins de première et de terminale, fiche Avenir, lettre de motivation si demandée) et classent les candidatures ; certaines ajoutent des épreuves écrites ou orales, dont les modalités figurent sur leur fiche (Parcoursup).\n\nUn conseil concret : mets plusieurs de ces IFSI dans tes vœux, en mêlant les plus accessibles (Le Blanc, Guéret, Ussel) et un ou deux plus demandés comme le CHU de Limoges.\n\nVeux-tu que je regarde aussi les IFSI un peu plus loin (Périgueux, Brive), ou le coût exact de chacun ?\n\nSources :\n- Parcoursup : « Comment les formations examinent les candidatures ? | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357 (relevé le 2026-09-27)",
+     "fiches_montrees": [
+      "D.E Infirmier, IFSI CHU Limoges, Limoges",
+      "D.E Infirmier, IFSI CRC NA site d'Angoulême, La Couronne",
+      "D.E Infirmier, IFSI CH Le Blanc, Le Blanc",
+      "D.E Infirmier, IFSI CH Ussel, Ussel",
+      "D.E Infirmier, IFSI CH de Gueret, Guéret",
+      "D.E Infirmier, IFSI Croix Rouge Française Limoges, Limoges",
+      "D.E Infirmier, IFSI du CHHC-Université de Limoges, Limoges"
+     ],
+     "duree_s": 37.93,
+     "premier_mot_s": 34.32,
+     "cout_usd": 0.070971,
+     "appels": 3,
+     "recherches": [
+      "chercher_formations",
+      "chercher_connaissance",
+      "lire_fiche",
+      "lire_fiche",
+      "lire_fiche"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "cm",
+     "nom": "plan et décision GLM 5.3, rédaction Flash max",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral",
+      "scaleway"
+     ],
+     "reponse": "Les IFSI les plus accessibles près de Limoges sont ceux d'Angoulême, Le Blanc, Ussel, Guéret et la Croix-Rouge de Limoges, avec un taux d'accès de 68 à 72 % en 2025. Bonne nouvelle pour toi : celui de la Croix-Rouge est à 7 km de chez toi.\n\n**Les plus accessibles autour de Limoges**\nTaux d'accès session 2025 = la part des candidats qui ont reçu une proposition (pas tes chances à toi) ; distance depuis Limoges à vol d'oiseau. J'ai trouvé 19 IFSI dans un rayon de 150 km et regardé les 5 premiers en détail.\n\n- IFSI CRC NA site d'Angoulême, La Couronne — 72 %, 150 places, privé, à 90 km\n- IFSI CH Le Blanc — 70 %, 35 places, public, à 87 km\n- IFSI CH Ussel — 69 %, 49 places, public, à 91 km\n- IFSI CH de Guéret — 68 %, 61 places, public, à 60 km\n- IFSI Croix-Rouge Française Limoges — 68 %, 129 places, privé, à 7 km\n\n**Côté bac ST2S**\nPart des bacs technologiques parmi les admis en 2025, sur ces 5 fiches :\n\n- Le Blanc : 1 admis sur 2\n- Guéret : 44 %\n- Ussel : 37 %\n- Angoulême : 33 %\n- Croix-Rouge Limoges : 23 %\n\n**À savoir**\n\n- Les IFSI du CHU de Limoges sont les plus sélectifs du coin : 30 % au CHU et 36 % à l'antenne de Saint-Yrieix-la-Perche, qui reste proche (39 km).\n- Sur les 19 IFSI trouvés, le coût annuel va de 300 € à 1380 € sur les fiches où il est renseigné (3 fiches).\n- L'admission passe par Parcoursup : le jury examine ton dossier et peut ajouter des épreuves écrites ou orales, dont les modalités sont indiquées sur la fiche (Parcoursup).\n- Ta moyenne de 12 ne ferme aucune porte : elle aide à situer ton dossier, le verdict dépend de l'ensemble et des éventuelles épreuves.\n\nTu veux que je te détaille une de ces fiches, par exemple le coût et l'alternance à la Croix-Rouge de Limoges ?\n\nSources :\n- Parcoursup : « Comment les formations examinent les candidatures ? | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357 (relevé le 2026-09-27)",
+     "fiches_montrees": [
+      "D.E Infirmier, IFSI CRC NA site d'Angoulême, La Couronne",
+      "D.E Infirmier, IFSI CH Le Blanc, Le Blanc",
+      "D.E Infirmier, IFSI CH Ussel, Ussel",
+      "D.E Infirmier, IFSI CH de Gueret, Guéret",
+      "D.E Infirmier, IFSI Croix Rouge Française Limoges, Limoges",
+      "D.E Infirmier, IFSI CHU Limoges, Limoges",
+      "D.E Infirmier, IFSI CHU Limoges - Antenne de Saint Yrieix la Perche, Saint-Yrieix-la-Perche"
+     ],
+     "duree_s": 39.63,
+     "premier_mot_s": 36.88,
+     "cout_usd": 0.071834,
+     "appels": 3,
+     "recherches": [
+      "chercher_formations",
+      "chercher_connaissance",
+      "lire_fiche"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    }
+   ]
+  },
+  {
+   "id": "V-INF-17.0",
+   "conversation": "V-INF-17",
+   "tour": 0,
+   "question": "Je suis en terminale je fais des maths et je veux faire de l'info après, je fais comment ?",
+   "reponses": [
+    {
+     "bras": "ch",
+     "nom": "plan et décision GLM 5.3, rédaction Flash high",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral",
+      "scaleway"
+     ],
+     "reponse": "Avec des maths en terminale, tu as toutes les grandes voies de l'informatique ouvertes après le bac. Voici les principales :\n\n**Les voies en 2 ou 3 ans à l'université ou en IUT**\n- BUT informatique : 3 ans en IUT, avec beaucoup de pratique et possible en alternance.\n- Licence informatique : 3 ans à l'université, plus théorique, puis master en 2 ans si tu veux continuer.\n- BTS SIO : 2 ans, le plus souvent en lycée, très orienté métier, possible en alternance.\n\n**Les voies vers les écoles d'ingénieurs**\n- Classe préparatoire : 2 ans, puis les concours des écoles d'ingénieurs.\n- Écoles d'ingénieurs avec prépa intégrée : 5 ans après le bac, directement dans l'école.\n\n**Comment ça se passe concrètement**\n- Tu candidateras sur Parcoursup : tu formules des vœux sans les classer, et c'est toi qui choisis parmi les propositions que tu reçois (Parcoursup).\n- Ton dossier est constitué automatiquement avec ton lycée : bulletins de première et de terminale, notes du bac, et la rubrique « Activités et centres d'intérêt » où tu peux mettre en avant tes projets en info (Parcoursup).\n- Le calendrier officiel de la session 2027 n'est pas encore publié : vérifie les dates d'inscription et de vœux sur parcoursup.gouv.fr (Clairière).\n\nTu es dans quelle ville ou quelle zone ? Et à part les maths, tu as quelle autre spécialité ? Ça me permettrait de te chercher des formations concrètes près de chez toi.\n\nSources :\n- Parcoursup : « Parcoursup, c'est quoi ? | Parcoursup », https://www.parcoursup.gouv.fr/decouvrir-parcoursup/parcoursup-c-est-quoi-1061 (relevé le 2026-09-27)\n- Parcoursup : « Comment les formations examinent les candidatures ? | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357 (relevé le 2026-09-27)\n- Clairière : « Repères et renvois » (relu le 2026-10-13)",
+     "fiches_montrees": [],
+     "duree_s": 44.59,
+     "premier_mot_s": 42.21,
+     "cout_usd": 0.06296,
+     "appels": 3,
+     "recherches": [
+      "chercher_connaissance"
+     ],
+     "relances": 0,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "cm",
+     "nom": "plan et décision GLM 5.3, rédaction Flash max",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral",
+      "scaleway"
+     ],
+     "reponse": "Avec des maths en terminale, tu peux viser toutes les grandes voies de l'informatique après le bac — et tout se joue sur Parcoursup, que tu utiliseras l'an prochain pour la rentrée 2027.\n\n**Les voies possibles après ton bac**\n- BTS SIO : 2 ans, le plus souvent en lycée.\n- BUT informatique : 3 ans, en IUT.\n- Licence informatique : 3 ans à l'université, puis master en 2 ans si tu continues.\n- Classe préparatoire : 2 ans, puis les concours des écoles d'ingénieurs.\n- École d'ingénieurs avec prépa intégrée : 5 ans après le bac.\n\nTes maths sont une bonne base pour toutes ces voies.\n\n**Comment ça se passe sur Parcoursup**\n- C'est la plateforme obligatoire pour entrer en 1re année d'études supérieures après le bac (Service-public.fr).\n- Tu ne constitues qu'un seul dossier : tes bulletins, tes notes, ta fiche Avenir remplie par ton lycée et ta certification Pix (si tu la passes en terminale) sont transmis automatiquement aux formations (Parcoursup).\n- Les formations sélectives (BUT, BTS, écoles…) sont examinées par une commission d'enseignants, selon des critères affichés sur leur fiche — ce n'est jamais un algorithme qui décide (Parcoursup).\n- En phase d'admission, tu peux recevoir plusieurs propositions mais tu n'en acceptes qu'une à la fois ; chaque refus libère des places pour les candidats en liste d'attente (Parcoursup).\n- Si rien ne se concrétise en phase principale, une phase complémentaire permet de formuler jusqu'à 10 nouveaux vœux dans les formations qui ont encore des places (Parcoursup).\n\n**Le calendrier**\n- Le calendrier officiel de la session 2027 n'est pas encore publié : les dates d'inscription, de vœux et d'admission seront à vérifier sur parcoursup.gouv.fr (Clairière).\n\nTu veux que je te cherche des formations d'informatique près de chez toi ?\n\nSources :\n- Service-public.fr : « Parcoursup | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F23476 (relevé le 2026-09-27)\n- Parcoursup : « Comment les formations examinent les candidatures ? | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357 (relevé le 2026-09-27)\n- Parcoursup : « Nos conseils pour la phase d'admission | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/nos-conseils-pour-la-phase-d-admission-3450 (relevé le 2026-09-27)\n- Parcoursup : « Tout savoir sur la phase complémentaire | Parcoursup », https://www.parcoursup.gouv.fr/contenus/tout-savoir-sur-la-phase-complementaire-3462 (relevé le 2026-09-27)\n- Clairière : « Repères et renvois » (relu le 2026-10-13)",
+     "fiches_montrees": [],
+     "duree_s": 43.53,
+     "premier_mot_s": 40.74,
+     "cout_usd": 0.06056,
+     "appels": 3,
+     "recherches": [
+      "chercher_connaissance",
+      "chercher_connaissance"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    }
+   ]
+  },
+  {
+   "id": "V-INF-08.0",
+   "conversation": "V-INF-08",
+   "tour": 0,
+   "question": "Je suis en L3 info à Bordeaux, j'ai 12 de moyenne. Je veux faire un master en cybersécurité, le master crypto de Bordeaux c'est accessible ? et y a quoi comme insertion après ?",
+   "reponses": [
+    {
+     "bras": "ch",
+     "nom": "plan et décision GLM 5.3, rédaction Flash high",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral",
+      "scaleway"
+     ],
+     "reponse": "À Bordeaux, il existe deux masters « Cryptologie et sécurité informatique » : l'un en mention Informatique, très sélectif, l'autre en mention Mathématiques et applications, un peu plus accessible. Avec 12 de moyenne, rien n'est joué mais rien n'est fermé : la moyenne aide à se situer, elle ne fait pas le verdict.\n\n**Les deux masters, côté sélection** (chiffres de la campagne précédente, relevés de septembre 2026)\n\n- Informatique – Cryptologie et sécurité informatique : 697 candidatures pour 13 places, et 1 candidat sur 8 a reçu une proposition d'admission. C'est le plus demandé des deux.\n- Mathématiques et applications – Cryptologie et sécurité informatique : 182 candidatures pour 15 places, et 1 candidat sur 3 a reçu une proposition.\n\nLe taux d'accès dit la part des candidats qui ont reçu une proposition, pas tes chances à toi : tout dépend de ton dossier (notes de L2-L3, lettres, projet). Un dossier qui progresse en fin de L3 peut très bien passer devant un dossier à 14 qui stagne.\n\n**L'insertion après**\n\n- Part des diplômés en emploi salarié en France 12 mois après le diplôme, promotion 2024, toutes spécialités du master Informatique de l'Université de Bordeaux confondues : 63 % ; 97 diplômés sortis des études portaient ce chiffre, et 11 autres ont poursuivi leurs études.\n- À 18 mois, ce taux monte à 65 %.\n- Salaire net mensuel médian 12 mois après, diplômés 2022, master Informatique de l'Université de Bordeaux, toutes spécialités confondues : 2 370 €.\n- Côté mention Mathématiques, l'insertion est plus faible mais beaucoup de diplômés poursuivent : sur la promotion 2024 du master Mathématiques et applications de l'Université de Bordeaux, 39 % en emploi salarié à 12 mois, et 42 diplômés sur 70 ont continué leurs études (thèse le plus souvent).\n- À l'échelle nationale, la mention Informatique affiche 64 % en emploi salarié 12 mois après (promotion 2024).\n\nCes chiffres portent sur tout le master Informatique, pas seulement la spécialité crypto : il n'y a pas de chiffre d'insertion propre à cette spécialité dans mes sources.\n\n**À savoir aussi**\n\n- Le master Informatique de Bordeaux existe aussi en alternance : un vrai atout pour l'employabilité en cybersécurité.\n- Si tu veux élargir, le master Informatique général (125 places, 1 candidat sur 4 reçu) et la MIAGE sont moins sélectifs, avec une insertion proche (66 % à 12 mois pour la MIAGE, promotion 2024).\n\nTu veux que je compare plus en détail le master crypto avec le master Informatique général, ou que je cherche des masters cybersécurité dans d'autres villes ?",
+     "fiches_montrees": [
+      "INFORMATIQUE - Cryptologie et sécurité informatique, Université de Bordeaux, Talence",
+      "MATHEMATIQUES ET APPLICATIONS - Cryptologie et sécurité informatique, Université de Bordeaux, Talence",
+      "INFORMATIQUE - Informatique, Université de Bordeaux, Talence",
+      "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Sciences du numérique et management, Université de Bordeaux, Talence"
+     ],
+     "duree_s": 31.01,
+     "premier_mot_s": 24.72,
+     "cout_usd": 0.053463,
+     "appels": 3,
+     "recherches": [
+      "chercher_masters",
+      "chercher_masters",
+      "chercher_masters",
+      "chercher_masters",
+      "chercher_masters"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "cm",
+     "nom": "plan et décision GLM 5.3, rédaction Flash max",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral",
+      "scaleway"
+     ],
+     "reponse": "Le master crypto de Bordeaux existe en deux versions : l'informatique, très sélective (1 candidat sur 8 a reçu une proposition l'an dernier), et la maths, plus ouverte (1 sur 3). Côté insertion, 63 % des diplômés du master informatique de l'université sont en emploi salarié un an après.\n\n**Les deux masters crypto de Bordeaux**\n- INFORMATIQUE - Cryptologie et sécurité informatique, Université de Bordeaux (Talence) : 697 candidatures pour 13 places ; 1 candidat sur 8 a reçu une proposition (taux d'accès 13 %, campagne précédente).\n- MATHEMATIQUES ET APPLICATIONS - Cryptologie et sécurité informatique : 182 candidatures pour 15 places ; 1 sur 3 a reçu une proposition (34 %).\n- Venant de L3 info, la version informatique est la voie directe ; la version maths s'adresse à des profils très solides en maths.\n- Sous le nom « cybersécurité », je ne trouve pas de master en Gironde dans mes sources : à Bordeaux, cette filière s'appelle Cryptologie et sécurité informatique.\n- Ta moyenne de 12 ne préjuge de rien : la décision appartient au jury, sur dossier.\n\n**L'insertion après**\n- Master informatique de l'université, toutes spécialités confondues (promo 2024) : 63 % des diplômés sortis des études sont en emploi salarié en France 12 mois après, et le salaire net mensuel médian était de 2 370 € à 12 mois (promo 2022).\n- Au national, la mention Cryptologie et sécurité informatique (informatique) affiche 64 % en emploi salarié 12 mois après (promo 2024).\n- Version maths, toutes spécialités du master (promos 2023 et 2024) : 39 % en emploi salarié 12 mois après, 42 diplômés ayant poursuivi leurs études contre 28 entrés en emploi ; au national, cette mention affiche 57 % (promo 2024).\n- Ces taux ne comptent que les diplômés qui arrêtent leurs études après le master ; à Bordeaux, l'université ne publie pas de chiffres pour la seule spécialité crypto.\n\nTu veux que je compare avec les masters crypto ou sécurité d'autres villes ?",
+     "fiches_montrees": [
+      "INFORMATIQUE - Cryptologie et sécurité informatique, Université de Bordeaux, Talence",
+      "MATHEMATIQUES ET APPLICATIONS - Cryptologie et sécurité informatique, Université de Bordeaux, Talence"
+     ],
+     "duree_s": 133.32,
+     "premier_mot_s": 126.73,
+     "cout_usd": 0.087632,
+     "appels": 3,
+     "recherches": [
+      "chercher_masters",
+      "chercher_masters"
+     ],
+     "relances": 0,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    }
+   ]
+  },
+  {
+   "id": "V-MAT-15.0",
+   "conversation": "V-MAT-15",
+   "tour": 0,
+   "question": "j'ai vu que le portail maths (accès santé) de Saint-Étienne a 16 places pour plus de 400 voeux et 87 % de taux d'accès, comment c'est possible ? ils trichent sur les chiffres ?",
+   "reponses": [
+    {
+     "bras": "ch",
+     "nom": "plan et décision GLM 5.3, rédaction Flash high",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral",
+      "scaleway"
+     ],
+     "reponse": "Non, ils ne trichent pas : les trois chiffres se recoupent très bien, et c'est même un cas d'école intéressant.\n\n**Ce que disent les chiffres (session 2025)**\n\n- 433 candidats ont postulé.\n- 378 d'entre eux ont pu recevoir une proposition d'admission.\n- 378 sur 433, ça fait 87 % : c'est exactement le taux d'accès affiché, qui mesure la part des candidats ayant reçu une proposition, pas une chance d'être admis.\n- Seuls 15 candidats ont finalement accepté d'intégrer la formation, pour 16 places.\n\n**Pourquoi 16 places et 87 % en même temps**\n\n- La formation est non sélective : elle classe les candidatures seulement parce qu'il y a plus de demandes que de places, et fait des propositions dans l'ordre d'appel.\n- Comme presque personne n'accepte (15 intégrés sur 433 candidats), la formation fait des propositions à une très large part des candidats, en descendant la liste d'appel au fil des désistements.\n- C'est le mécanisme normal de Parcoursup : à chaque fois qu'un candidat refuse une proposition pour aller ailleurs, sa place se libère pour le suivant en liste d'attente (Parcoursup).\n- Ce portail sert surtout de porte d'entrée vers les études de santé (médecine, pharmacie, kiné, etc.) : la plupart des candidats le mettent en vœu de secours ou le quittent en cours de route, d'où l'écart énorme entre candidats et intégrés.\n\n**À garder en tête**\n\n- Le taux d'accès ne dit pas si tu seras pris : ici, recevoir une proposition est très probable, mais la vraie question est plutôt la réussite dans la filière (le taux national de passage en études de santé en 1 ou 2 ans depuis une LAS est de 25,7 % pour les néo-bacheliers inscrits en 2022, session 2024).\n- Attention aussi : pour une rentrée 2027, le ministère annonce une réforme de la première année santé (« licence portail santé »), mais aucun texte n'était publié au 10 octobre 2026, donc les règles de 2027 ne sont pas encore connues.\n\nTu veux que je compare ce portail avec la PASS de Saint-Étienne ou avec des LAS accès santé d'autres villes ?\n\nSources :\n- Parcoursup : « Nos conseils pour la phase d'admission | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/nos-conseils-pour-la-phase-d-admission-3450 (relevé le 2026-09-27)",
+     "fiches_montrees": [
+      "Licence - Portail Mathématiques, Universite Jean Monnet, Saint-Etienne, Saint-Étienne"
+     ],
+     "duree_s": 39.62,
+     "premier_mot_s": 32.48,
+     "cout_usd": 0.070361,
+     "appels": 3,
+     "recherches": [
+      "trouver_formation",
+      "chercher_connaissance",
+      "chercher_connaissance",
+      "lire_fiche"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "cm",
+     "nom": "plan et décision GLM 5.3, rédaction Flash max",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral",
+      "scaleway"
+     ],
+     "reponse": "Non, ils ne trichent pas : le taux d'accès ne se calcule pas en divisant les places par les candidats. C'est la part des candidats qui ont reçu au moins une proposition d'admission — et une même place peut être proposée à plusieurs candidats successivement.\n\n**Ce que veut dire le chiffre**\n- Sur la fiche de ce portail, le taux d'accès de 87 % (session 2025) signifie que 87 % des candidats ont reçu une proposition. Ce n'est pas places divisées par vœux, et ce n'est pas non plus ta chance d'être admis.\n- Les 16 places sont la capacité affichée par l'établissement, pas le nombre d'admis réels, qui peut être plus haut ou plus bas.\n- Ce n'est pas une exception : le taux était de 75 % en 2024 et de 81 % en 2023.\n\n**Pourquoi autant de propositions avec 16 places**\n- C'est une licence, donc une formation non sélective : toutes les candidatures sont prises en compte, et quand elles dépassent les places, la commission les classe (Parcoursup).\n- Les places sont ensuite proposées dans l'ordre d'appel (Parcoursup) : un candidat qui reçoit une proposition mais accepte une autre formation (BUT, PASS d'une autre fac...) la libère pour le suivant.\n- Beaucoup des 433 candidats de 2025 formulent ce vœu en plus d'autres, souvent comme repli : quand ils vont ailleurs, la file avance vite et d'autres reçoivent une proposition à leur tour.\n\nBref : les trois chiffres sont cohérents entre eux, ils ne mesurent juste pas la même chose. Tu veux que je compare ce portail avec les portails maths-accès santé d'autres universités ?\n\nSources :\n- Parcoursup : « Comment les formations examinent les candidatures ? | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357 (relevé le 2026-09-27)",
+     "fiches_montrees": [
+      "Licence - Portail Mathématiques, Universite Jean Monnet, Saint-Etienne, Saint-Étienne"
+     ],
+     "duree_s": 96.24,
+     "premier_mot_s": 93.26,
+     "cout_usd": 0.112116,
+     "appels": 3,
+     "recherches": [
+      "trouver_formation",
+      "chercher_connaissance"
+     ],
+     "relances": 0,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    }
+   ]
+  },
+  {
+   "id": "V-SAN-07.0",
+   "conversation": "V-SAN-07",
+   "tour": 0,
+   "question": "je suis a Lyon, je veux travailler en radiologie comme manip radio. c'est quoi la diff entre le DE et le DTS imagerie ? lequel est plus facile d'accès ?",
+   "reponses": [
+    {
+     "bras": "ch",
+     "nom": "plan et décision GLM 5.3, rédaction Flash high",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral",
+      "scaleway"
+     ],
+     "reponse": "Les deux diplômes mènent au même métier de manipulateur d'électroradiologie médicale : ils se préparent tous les deux en 3 ans après le bac, valident 180 crédits européens et confèrent le grade de licence. Sur Lyon, le DTS est un peu plus accessible que le DE, mais les deux restent très sélectifs.\n\n**Ce qui les distingue**\n\n- Le DE se prépare dans un institut de formation en santé (souvent lié à un CHU) ; le DTS se prépare en lycée, public ou privé sous contrat, et existe aussi en apprentissage (Légifrance).\n- Les deux diplômes sont exigibles pour exercer : l'un ou l'autre suffit.\n- Pour entrer en DE, il faut avoir 17 ans au moins au 31 décembre de l'année d'entrée (Légifrance) et fournir un certificat médical, qui vérifie notamment l'absence de contre-indication à l'utilisation des appareils d'IRM.\n\n**Les formations autour de Lyon (session 2025)**\n\n- Taux d'accès, c'est-à-dire la part des candidats qui ont reçu une proposition :\n- DE, Institut de formation des carrières de santé HCL, Lyon : 14 %, avec 48 places et 2 090 candidats.\n- DE en apprentissage, École Rockefeller, Lyon : 45 places ; je n'ai pas son taux d'accès.\n- DTS, lycée La Martinière Duchère, Lyon : 21 %, avec 25 places et 1 861 candidats.\n- DTS, lycée Honoré d'Urfé, Saint-Étienne : 12 %, avec 20 places et 954 candidats.\n\n**Profil des admis**\n\n- Le DE des HCL a admis 94 % de bacs généraux et 6 % de bacs technologiques.\n- Le DTS de La Martinière Duchère a admis 76 % de bacs généraux et 24 % de bacs technologiques.\n- Le DTS de Saint-Étienne a admis 37 % de bacs généraux et 63 % de bacs technologiques.\n\nUn taux d'accès ne dit pas tes chances personnelles : il décrit la formation, pas ton dossier. Tu es en quelle voie de bac ? Ça m'aiderait à te dire vers laquelle orienter tes vœux.\n\nSources :\n- Légifrance : « Titre III : Les formations de santé (Articles R631-1 à D636-87) - Légifrance », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864769/ (relevé le 2026-09-27)\n- Légifrance : « Arrêté du 17 janvier 2020 relatif à l'admission dans les instituts préparant aux diplômes d'Etat de pédicure podologue, d'ergothérapeute, de psychomotricien, de manipulateur d'électroradiologie médicale et portant dispositions diverses - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000041459898 (relevé le 2026-09-27)\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+     "fiches_montrees": [
+      "D.E manipulateur/trice en électroradiologie médicale, INSTITUT FORM CARRIERES SANTE HCL SECTEUR EST - MANIPULATEUR D'ELECTRORADIOLOGIE MEDICALE, Lyon",
+      "D.E manipulateur/trice en électroradiologie médicale - en apprentissage, Ecole Rockefeller, Lyon",
+      "DTS Imagerie médicale et radiologie thérapeutique, Lycée La Martinière Duchère, Lyon",
+      "DTS Imagerie médicale et radiologie thérapeutique, Lycée Honore D'Urfe, Saint-Étienne"
+     ],
+     "duree_s": 37.3,
+     "premier_mot_s": 32.41,
+     "cout_usd": 0.077892,
+     "appels": 3,
+     "recherches": [
+      "chercher_connaissance",
+      "chercher_formations",
+      "chercher_formations",
+      "metiers",
+      "chercher_connaissance"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "cm",
+     "nom": "plan et décision GLM 5.3, rédaction Flash max",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral",
+      "scaleway"
+     ],
+     "reponse": "Les deux diplômes mènent au même métier : pour exercer comme manipulateur d'électroradiologie médicale, il faut être titulaire du DE **ou** du DTS imagerie médicale et radiologie thérapeutique, l'un ou l'autre suffit. Les deux se préparent en 3 ans après le bac, sélectionnent sur dossier, valident 180 crédits ECTS et confèrent le grade de licence.\n\n**Ce qui les distingue**\n- Le DTS est un diplôme national de l'enseignement supérieur : il se prépare sous statut étudiant dans des lycées publics ou privés sous contrat, ou en apprentissage, et atteste des compétences pour exercer les activités du métier (Légifrance).\n- Le DE se prépare dans un institut de formation, comme celui des Hospices Civils de Lyon à Lyon Est D.E manipulateur/trice en électroradiologie médicale.\n- Les deux se candidatent via Parcoursup : l'admission au DTS passe par la procédure nationale de préinscription (Légifrance). Pour le DE, l'admission définitive exige en plus un certificat médical d'un médecin agréé, sans contre-indication à l'utilisation des appareils d'IRM (Légifrance).\n\n**Accès près de Lyon** (chiffres Parcoursup, session 2025)\n- DE, Institut de formation aux carrières de santé HCL secteur Est D.E manipulateur/trice en électroradiologie médicale : 48 places, 2 090 candidats. Taux d'accès, c'est-à-dire la part des candidats qui ont reçu une proposition : 14 % en 2025, contre 23 % en 2024 et 31 % en 2023. Parmi les admis : 94 % venaient d'un bac général, 6 % d'un bac technologique.\n- DE en apprentissage, École Rockefeller (privé) : 45 places en 2025.\n- DTS : je n'ai pas les chiffres des DTS près de Lyon ; ma base en recense 36 partout en France, contre 28 DE. Compare leurs fiches sur Parcoursup.\n\n**Lequel est plus facile d'accès ?**\nLes deux sélectionnent sur dossier, et sans les chiffres des DTS de ta zone je ne peux pas trancher. Ce que je vois : le DE lyonnais est très demandé, avec une part de propositions qui a nettement baissé depuis 2023.\n\nTu veux que je te cherche les DTS imagerie médicale les plus proches de chez toi ?\n\nSources :\n- Légifrance : « Titre III : Les formations de santé (Articles R631-1 à D636-87) - Légifrance », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864769/ (relevé le 2026-09-27)\n- Légifrance : « Arrêté du 23 septembre 2020 relatif au diplôme de technicien supérieur en imagerie médicale et radiologie thérapeutique - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000042357559 (relevé le 2026-09-27)\n- Légifrance : « Arrêté du 17 janvier 2020 relatif à l'admission dans les instituts préparant aux diplômes d'Etat de pédicure podologue, d'ergothérapeute, de psychomotricien, de manipulateur d'électroradiologie médicale et portant dispositions diverses - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000041459898 (relevé le 2026-09-27)\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+     "fiches_montrees": [
+      "D.E manipulateur/trice en électroradiologie médicale, INSTITUT FORM CARRIERES SANTE HCL SECTEUR EST - MANIPULATEUR D'ELECTRORADIOLOGIE MEDICALE, Lyon",
+      "D.E manipulateur/trice en électroradiologie médicale - en apprentissage, Ecole Rockefeller, Lyon"
+     ],
+     "duree_s": 41.2,
+     "premier_mot_s": 39.54,
+     "cout_usd": 0.074144,
+     "appels": 3,
+     "recherches": [
+      "chercher_connaissance",
+      "chercher_connaissance",
+      "metiers",
+      "chercher_formations"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    }
+   ]
+  },
+  {
+   "id": "V-INF-20.0",
+   "conversation": "V-INF-20",
+   "tour": 0,
+   "question": "plus tard je veux bosser dans la cyber, je fais quoi après le bac ?",
+   "reponses": [
+    {
+     "bras": "ch",
+     "nom": "plan et décision GLM 5.3, rédaction Flash high",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral",
+      "scaleway"
+     ],
+     "reponse": "La cyber se travaille le plus souvent jusqu'à bac + 5 : un master en cybersécurité ou un diplôme d'ingénieur avec spécialisation sécurité. Depuis le bac, plusieurs chemins y mènent.\n\n**Les chemins possibles après le bac**\n- BUT informatique : 3 ans en IUT, puis master ou école\n- Licence informatique : 3 ans à l'université, puis master en 2 ans\n- Classe préparatoire : 2 ans, puis les concours des écoles d'ingénieurs\n- École d'ingénieurs avec prépa intégrée : 5 ans après le bac\n\n**Les métiers visés**\n- Expert/e en sécurité informatique : niveau d'accès bac + 5, en général par un master « Cybersécurité » ou un master « Informatique » ; la fiche Onisep précise que certains bac + 5 spécialisés en sécurité des systèmes d'information accèdent directement à des postes d'auditeur ou de consultant sécurité.\n- Architecte en cybersécurité : niveau d'accès bac + 5 aussi, par un master « Cybersécurité ».\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\nPour candidater à un master « Cybersécurité », les licences compatibles citées sont notamment « Informatique », « Informatique, mathématiques » et « Mathématiques ».\n\nTu préfères plutôt l'université, un BUT ou une école d'ingénieurs ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)\n- MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master",
+     "fiches_montrees": [],
+     "duree_s": 14.9,
+     "premier_mot_s": 13.66,
+     "cout_usd": 0.048371,
+     "appels": 3,
+     "recherches": [
+      "metiers",
+      "metiers",
+      "metiers"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "cm",
+     "nom": "plan et décision GLM 5.3, rédaction Flash max",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral",
+      "scaleway"
+     ],
+     "reponse": "La cyber se prépare par l'informatique et les réseaux, avec plusieurs voies possibles dès après le bac : le niveau d'études dépend du métier que tu vises.\n\n**Les métiers et leur niveau**\n- Analyste SOC : accessible à bac +3.\n- Architecte en cybersécurité : bac +5.\n- Expert en sécurité informatique : bac +5, et la fiche précise que le poste est en général réservé à des informaticiens confirmés.\n- D'autres métiers existent aussi, comme gestionnaire de crise cyber.\n\n**Les voies après le bac**\n- **BTS CIEL** (2 ans, en lycée) : « Cybersécurité, informatique et réseaux, électronique ». C'est la voie la plus répandue, je trouve 510 formations dans mes sources (j'en ai vu 50), partout en France. Part des candidats qui ont reçu une proposition en 2025 (ça ne dit pas tes chances personnelles) : de 7 % à 80 % selon les lycées, par exemple 15 % à Versailles et 46 % à Amiens.\n- **BUT** (3 ans, en IUT) : deux parcours visent directement la cyber — « réseaux et télécommunications parcours cybersécurité » (34 formations dans mes sources) et « informatique parcours déploiement d'applications communicantes et sécurisées » (19). Le BUT réseaux et télécommunications parcours cybersécurité figure parmi les voies vers analyste SOC.\n- **Licence puis master** (3 ans + 2 ans, à l'université) : une licence « Informatique » mène au master « Cybersécurité » (4 formations dans mes sources) ; les licences « Informatique, mathématiques » et « Mathématiques » sont aussi compatibles.\n- **École d'ingénieurs** (5 ans après le bac, prépa intégrée ou prépa), avec une spécialisation en sécurité.\n- Après un bac pro, il existe aussi des certificats de spécialisation « Cybersécurité » en lycée professionnel (43 dans mes sources, dont 13 en apprentissage).\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\nEn résumé : vise au minimum un bac +3, et un bac +5 si tu veux les postes d'expertise ou de conception.\n\nDis-moi quel bac tu passes et près de quelle ville tu cherches, et je te liste les formations cyber correspondantes.\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)\n- MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master",
+     "fiches_montrees": [
+      "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Le Corbusier, Aubervilliers",
+      "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Ensemble scolaire Saint- Gabriel Saint- Michel, Saint-Laurent-sur-Sèvre",
+      "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Jules Ferry, Versailles",
+      "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Edouard Branly, Amiens"
+     ],
+     "duree_s": 79.4,
+     "premier_mot_s": 75.21,
+     "cout_usd": 0.081681,
+     "appels": 3,
+     "recherches": [
+      "metiers",
+      "chercher_formations",
+      "chercher_formations",
+      "metiers",
+      "metiers",
+      "metiers"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    }
+   ]
+  },
+  {
+   "id": "V-INF-06.0",
+   "conversation": "V-INF-06",
+   "tour": 0,
+   "question": "Je suis en L1 droit a Lyon 3 et je veux me réorienter en info l'an prochain. Je peux candidater au BUT info de la Doua ou a la licence de Lyon 1 via parcoursup ? c'est plus dur quand on est pas néobachelier ?",
+   "reponses": [
+    {
+     "bras": "ch",
+     "nom": "plan et décision GLM 5.3, rédaction Flash high",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral",
+      "scaleway"
+     ],
+     "reponse": "Oui, tu peux candidater aux deux via Parcoursup : la plateforme est justement la voie à utiliser quand on est en 1re année d'études supérieures et qu'on veut se réorienter à la rentrée suivante (Service-public.fr, Parcoursup). Et rien dans mes sources ne dit que c'est plus dur quand on n'est pas néobachelier : les formations examinent un dossier, pas un statut.\n\n**Le BUT info de la Doua**\n- Formation sélective, à l'IUT Lyon 1 : 125 places, 4997 candidats en 2025.\n- Taux d'accès 2025 (part des candidats qui ont reçu une proposition, tous profils confondus) : 16 %, soit environ 1 candidat sur 6. Ce n'est pas ta chance personnelle, juste la pression sur la formation.\n- 3 ans, en IUT, sur le campus de la Doua à Villeurbanne.\n\n**La licence à Lyon 1**\n- L'entrée en info se fait par le portail Mathématiques / Informatique (mention Mathématiques) : 315 places, 4530 candidats en 2025.\n- Taux d'accès 2025 : 51 %, soit environ 1 candidat sur 2.\n- Formation non sélective en théorie, mais quand il y a plus de candidatures que de places, l'université prononce les inscriptions en regardant la cohérence entre ton projet, tes acquis et les caractéristiques de la formation (article L612-3 du code de l'éducation). Ton dossier de L1 droit pèse donc là, comme pour le BUT.\n\n**Candidater hors néobac**\n- Tu passes par la même plateforme et les mêmes vœux que les terminales (jusqu'à 10 vœux, sans classement) (Parcoursup).\n- Je n'ai pas de chiffre sur la part d'admis qui sont des réorientants : elle n'apparaît pas dans ce que j'ai lu. Ce que je peux dire, c'est que le critère affiché côté licences est la cohérence de ton projet — un dossier qui explique pourquoi tu quittes le droit pour l'info joue en ta faveur.\n- Pour les pièces exactes demandées aux étudiants en réorientation (relevés de notes de L1, fiche de vœu...), regarde la FAQ de Parcoursup et la rubrique « Vous » de chaque fiche de formation.\n\n**À ne pas rater**\n- Si tu veux plutôt changer de filière dès la fin de ce 1er semestre, il faut t'adresser au secrétariat de Lyon 3 avant la fin décembre (Service-public.fr) ; via Parcoursup, c'est pour la rentrée 2027.\n- Le calendrier officiel Parcoursup 2027 n'est pas encore publié : vérifie les dates d'inscription et de vœux sur parcoursup.gouv.fr (Clairière).\n\nTu veux que je compare le débouché métier du BUT info et de la licence pour t'aider à trancher ?\n\nSources :\n- Service-public.fr : « Parcoursup | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F23476 (relevé le 2026-09-27)\n- Parcoursup : « Qui est concerné par Parcoursup ? | Parcoursup », https://www.parcoursup.gouv.fr/decouvrir-parcoursup/qui-est-concerne-par-parcoursup-1062 (relevé le 2026-09-27)\n- Parcoursup : « Nos conseils pour formuler vos vœux | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/nos-conseils-pour-formuler-vos-voeux-1628 (relevé le 2026-09-27)\n- Service-public.fr : « Un étudiant peut-il se réorienter pendant la première année d'université ? | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F31063 (relevé le 2026-09-27)\n- Clairière : « Repères et renvois » (relu le 2026-10-13)",
+     "fiches_montrees": [
+      "BUT - Informatique, IUT Lyon1 Site de Villeurbanne Doua, Villeurbanne",
+      "Licence - Portail portail Mathématiques / Informatique, Université Claude Bernard Lyon 1, Villeurbanne"
+     ],
+     "duree_s": 67.12,
+     "premier_mot_s": 63.25,
+     "cout_usd": 0.122916,
+     "appels": 3,
+     "recherches": [
+      "trouver_formation",
+      "trouver_formation",
+      "chercher_connaissance",
+      "chercher_connaissance",
+      "chercher_connaissance",
+      "chercher_formations"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "cm",
+     "nom": "plan et décision GLM 5.3, rédaction Flash max",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral",
+      "scaleway"
+     ],
+     "reponse": "Oui, tu peux candidater aux deux sur Parcoursup : c'est la procédure prévue pour un étudiant en L1 qui se réoriente. Et la sélection ne favorise pas les néo-bacheliers : elle se fait sur le dossier et le projet.\n\n**Ta candidature**\n- Parcoursup concerne explicitement les étudiants en 1re année qui veulent se réorienter, dans le même établissement ou dans un autre, pour la rentrée suivante (Service-public.fr).\n- Seuls ceux qui redoublent leur L1 passent hors plateforme (réinscription directe) ; toi, tu changes de filière, donc c'est bien Parcoursup (Parcoursup).\n\n**Le poids du statut de réorienté**\n- Les priorités légales portent sur les boursiers et, en BTS et BUT, sur les bacs pro et technologiques : aucune place n'est réservée aux néo-bacheliers (Parcoursup).\n- Pour le BUT, le jury classe les candidatures selon des critères définis et affichés à l'avance ; certaines formations ajoutent des épreuves (Parcoursup).\n- Pour la licence, toutes les candidatures sont prises en compte ; si les demandes dépassent les places, une commission les classe selon des critères affichés (Parcoursup) — la loi vise la cohérence entre ton projet, tes acquis (dont ta L1) et tes compétences (article L612-3 du code de l'éducation). Un projet argumenté, « pourquoi l'info, pourquoi maintenant », est donc ton meilleur levier.\n- Je n'ai pas de chiffre comparant le taux d'admission des réorientés et des néo-bacheliers dans ces formations : les fiches ne le publient pas.\n\n**Les chiffres pour te situer (session 2025, fiches Parcoursup)**\n- BUT info, IUT Lyon 1 site de la Doua : 125 places, près de 5 000 candidats, 1 candidat sur 6 a reçu une proposition.\n- Portail Mathématiques / Informatique de Lyon 1 : 315 places, 4 530 candidats, 1 candidat sur 2 a reçu une proposition. C'est la porte d'entrée en L1 pour l'info à Lyon 1.\n- Ne confonds pas avec le portail Maths/Info option santé, qui ouvre les études de santé : c'est une autre voie.\n\nTu veux que je regarde les autres formations info autour de Lyon (BUT, BTS, licences) pour élargir ton plan de vœux ?\n\nSources :\n- Service-public.fr : « Parcoursup | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F23476 (relevé le 2026-09-27)\n- Parcoursup : « Qui est concerné par Parcoursup ? | Parcoursup », https://www.parcoursup.gouv.fr/decouvrir-parcoursup/qui-est-concerne-par-parcoursup-1062 (relevé le 2026-09-27)\n- Parcoursup : « Parcoursup, c'est quoi ? | Parcoursup », https://www.parcoursup.gouv.fr/decouvrir-parcoursup/parcoursup-c-est-quoi-1061 (relevé le 2026-09-27)\n- Parcoursup : « Comment les formations examinent les candidatures ? | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357 (relevé le 2026-09-27)",
+     "fiches_montrees": [
+      "BUT - Informatique, IUT Lyon1 Site de Villeurbanne Doua, Villeurbanne",
+      "Licence - Portail portail Mathématiques / Informatique, Université Claude Bernard Lyon 1, Villeurbanne",
+      "Licence - Portail portail Mathématiques / Informatique, Université Claude Bernard Lyon 1, Villeurbanne"
+     ],
+     "duree_s": 199.31,
+     "premier_mot_s": 192.94,
+     "cout_usd": 0.159867,
+     "appels": 3,
+     "recherches": [
+      "trouver_formation",
+      "trouver_formation",
+      "chercher_connaissance",
+      "chercher_connaissance"
+     ],
+     "relances": 0,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    }
+   ]
+  },
+  {
+   "id": "V-SAN-20.0",
+   "conversation": "V-SAN-20",
+   "tour": 0,
+   "question": "je voudrais faire un métier du paramédical mais j'ai pas un gros budget",
+   "reponses": [
+    {
+     "bras": "ch",
+     "nom": "plan et décision GLM 5.3, rédaction Flash high",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral",
+      "scaleway"
+     ],
+     "reponse": "Bonne nouvelle : le paramédical est l'un des domaines où le budget n'est presque jamais un obstacle, car la plupart des formations sont publiques et peu coûteuses. Voici les grandes voies, avec ce que disent mes sources.\n\n**Les formations paramédicales accessibles après le bac**\n\n- **Infirmier** : le diplôme d'État (DE) se prépare en 3 ans en Ifsi, avec sélection sur dossier via Parcoursup ; c'est le diplôme obligatoire pour exercer. Il existe 344 formations de ce diplôme dans ma base, donc tu as l'embarras du choix près de chez toi.\n- **Technicien de radiologie (DTS)** : par exemple le DTS Imagerie médicale et radiologie thérapeutique du lycée Suzanne Valadon à Limoges — public, **150 € de frais de scolarité par an** (450 € pour tout le cycle de 3 ans), et gratuit en apprentissage selon l'école. C'est sélectif : en 2025, 532 candidats ont postulé pour 18 places, et 1 candidat sur 3 environ a reçu une proposition (taux d'accès de 36 %).\n- **Kinésithérapeute** : il faut le diplôme d'État, préparé dans la filière kinésithérapie des études de santé, où l'on entre en 2e année après un PASS ou une LAS (places limitées). C'est la voie la plus longue et la plus sélective.\n\n**Côté budget, concrètement**\n\n- Les formations publiques comme le DTS coûtent autour de 150 € par an ; les Ifsi sont rattachés à des établissements publics, avec des droits d'inscription universitaires classiques.\n- Pour l'aide financière, il n'existe pas de barème national unique : les **bourses des formations sanitaires et sociales** sont attribuées par les conseils régionaux. En Normandie et en Centre-Val de Loire, la demande passe par le Crous avec le dossier social étudiant ; ailleurs, elle se fait auprès de la Région, sur son site (Clairière).\n- L'alternance peut aussi rendre la formation gratuite dans certains établissements.\n\nUn repère utile pour te situer : parmi les admis de formations comme celle de Limoges, 71 % venaient d'un bac technologique et 44 % des terminales générales — les deux voies mènent bien au paramédical.\n\nTu veux que je cherche les Ifsi ou les DTS paramédicaux près de chez toi ? Dis-moi ta région ou ta ville, et je te liste les formations avec leurs coûts.\n\nSources :\n- Clairière : « Repères et renvois » (relu le 2026-10-13)\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)\n- Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de la santé publique, articles L4131-1, L4141-3, L4151-5, L4221-2, L4321-2 et L4321-3 », https://codes.droit.org/payloads/Code%20de%20la%20sant%C3%A9%20publique.xml (relevé le 2026-10-10)",
+     "fiches_montrees": [
+      "DTS Imagerie médicale et radiologie thérapeutique, Lycée Suzanne Valadon, Limoges"
+     ],
+     "duree_s": 35.5,
+     "premier_mot_s": 31.92,
+     "cout_usd": 0.077804,
+     "appels": 3,
+     "recherches": [
+      "chercher_connaissance",
+      "chercher_connaissance",
+      "metiers",
+      "metiers",
+      "metiers",
+      "chercher_formations"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "cm",
+     "nom": "plan et décision GLM 5.3, rédaction Flash max",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral",
+      "scaleway"
+     ],
+     "reponse": "Le paramédical est tout à fait possible avec un petit budget : les frais de scolarité y sont faibles, voire nuls dans le public, et il existe des bourses dédiées à ces formations.\n\n**Les frais de scolarité**\n- Dans un BTS public, pas de droits d'inscription à payer (Service-public.fr).\n- À l'université, les droits sont de 178 € par an en licence (Service-public.fr).\n- Si tu es boursier, tu es exonéré des droits d'inscription (Service-public.fr).\n- Je n'ai pas le montant des frais en IFSI (infirmier) ni dans les autres instituts paramédicaux : demande-le directement à l'institut qui t'intéresse, ou regarde le site de ta Région.\n\n**Les bourses spécifiques**\n- Les formations sanitaires et sociales (infirmier, aide-soignant…) ont leurs propres bourses, attribuées par les Régions : il n'y a pas de barème national (Clairière).\n- En Normandie et en Centre-Val de Loire, la demande passe par le dossier social étudiant (Crous) ; ailleurs, elle se fait directement auprès de la Région, sur son site (Clairière).\n- La page de etudiant.gouv.fr sur les bourses régionales donne le lien vers chaque Région (Clairière).\n\nTu vises quel métier et quelle région, pour que je cherche les formations près de chez toi ?\n\nSources :\n- Service-public.fr : « Coût d'une inscription dans l'enseignement supérieur - Cas général | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2 (relevé le 2026-09-27)\n- Service-public.fr : « Coût d'une inscription dans l'enseignement supérieur - Boursier | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/0 (relevé le 2026-09-27)\n- Clairière : « Repères et renvois » (relu le 2026-10-13)\n- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)",
+     "fiches_montrees": [],
+     "duree_s": 37.19,
+     "premier_mot_s": 34.68,
+     "cout_usd": 0.05641,
+     "appels": 3,
+     "recherches": [
+      "chercher_connaissance",
+      "chercher_connaissance",
+      "chercher_connaissance"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    }
+   ]
+  },
+  {
+   "id": "V-MAT-14.0",
+   "conversation": "V-MAT-14",
+   "tour": 0,
+   "question": "c'est quoi les métiers qu'on peut faire avec des maths ?",
+   "reponses": [
+    {
+     "bras": "ch",
+     "nom": "plan et décision GLM 5.3, rédaction Flash high",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral",
+      "scaleway"
+     ],
+     "reponse": "Avec des maths, tu peux viser des métiers très variés : la licence de mathématiques ouvre surtout vers les données, la finance, l'industrie et l'enseignement. Voici ce que j'ai trouvé dans mes sources officielles (Onisep), par grand domaine.\n\n**Données et statistique** (le domaine le plus riche)\n- Data scientist (experte en mégadonnées), par le master « Mathématiques »\n- Data manager (gestionnaire des données), par le master « Mathématiques appliquées, statistique »\n- Statisticien/ne, accessible dès la licence (bac + 3)\n- Statisticien/ne en analyse sensorielle, par le master « Mathématiques »\n- Biostatisticien/ne, par le master « Mathématiques »\n- Chargé/e d'études média, par le master « Mathématiques appliquées, statistique »\n- Démographe, par le master « MIASHS »\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Banque, finance, assurance**\n- Actuaire, par le master « Actuariat »\n- Ingénieur/e financier/ère, par le master « Informatique »\n- Gestionnaire actif/passif, par le master « Actuariat »\n- Analyste de crédit, par le master « Statistique et économie du risque »\n\n**Industrie et informatique**\n- Ingénieur/e traitement de l'image, informaticien/ne industriel/le, architecte produit industriel, ingénieur/e systèmes embarqués, ingénieur/e de maintenance industrielle, ingénieur/e maintenance aéronautique — plusieurs accessibles par le master « Informatique » ou « Ingénierie des systèmes complexes »\n- Ingénieur/e technico-commercial/e et en électronique\n- Webmestre (administrateur/trice de site), délégué/e à la protection des données\n\n**Enseignement**\n- Professeur/e de maths (ou de physique-chimie) : licence de maths, puis concours du CAPES, puis master M2E. Le concours demande une licence (bac + 3).\n\n**Médiation scientifique**\n- Médiateur/trice scientifique, accessible dès la licence (bac + 3) et aussi par le master « Mathématiques »\n\nÀ savoir : ces métiers sont donnés avec leur formation minimale selon l'Onisep — c'est le minimum pour pouvoir y accéder, pas une garantie d'embauche. La plupart demandent en pratique un master (bac + 5).\n\nTu veux que je te parle plus en détail d'un de ces métiers, ou des formations qui y mènent ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)\n- Ministère de l'Éducation nationale, devenirenseignant.gouv.fr : CAPES, master M2E et CRPE (5 pages, relevés du 05/10/2026 au 28/10/2026)",
+     "fiches_montrees": [],
+     "duree_s": 17.22,
+     "premier_mot_s": 13.7,
+     "cout_usd": 0.052355,
+     "appels": 3,
+     "recherches": [
+      "metiers"
+     ],
+     "relances": 0,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "cm",
+     "nom": "plan et décision GLM 5.3, rédaction Flash max",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral",
+      "scaleway"
+     ],
+     "reponse": "Avec des maths, tu peux viser des métiers très variés : data, statistique, banque et assurance, industrie, enseignement, médias... Une licence de maths donne déjà accès à quelques métiers à bac + 3, et les masters en ouvrent des dizaines d'autres à bac + 5.\n\n**Dès la licence (bac + 3)**\n- médiateur/trice scientifique\n- statisticien/ne\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\n**Avec un master (bac + 5)**\n25 masters sont compatibles avec la licence maths et donnent accès à 68 métiers, en 8 familles ; par exemple le master Mathématiques mène à data scientist ou biostatisticien/ne. Une licence compatible permet de candidater à un master, sans garantir l'admission.\n\n- **Data et entreprise** (la famille la plus large, 32 métiers) : data manager, statisticien/ne en analyse sensorielle...\n- **Banque, assurance, immobilier** : actuaire, analyste de crédit...\n- **Industrie** (11 métiers) : ingénieur/e systèmes embarqués, informaticien/ne industriel/le, ingénieur/e traitement de l'image...\n- **Santé, sciences humaines, médias** : démographe, chargé/e d'études média...\n- **Autres pistes** : ingénieur financier/ère, délégué/ée à la protection des données, webmestre...\n\n**Enseignement**\nPour devenir professeur/e de maths, la voie passe par le concours externe du CAPES, section mathématiques — qui demande une licence (bac + 3) — puis le master M2E, mention Professeur du second degré.\n\nTu veux que je te cherche des licences de maths concrètes, dans une ville qui t'intéresse ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)\n- Ministère de l'Éducation nationale, devenirenseignant.gouv.fr : CAPES, master M2E et CRPE (5 pages, relevés du 05/10/2026 au 28/10/2026)",
+     "fiches_montrees": [],
+     "duree_s": 27.22,
+     "premier_mot_s": 25.05,
+     "cout_usd": 0.049187,
+     "appels": 3,
+     "recherches": [
+      "metiers"
+     ],
+     "relances": 0,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    }
+   ]
+  },
+  {
+   "id": "V-INF-05.0",
+   "conversation": "V-INF-05",
+   "tour": 0,
+   "question": "je suis en terminale a Créteil, spé maths physique, 14 de moyenne. Epita ou Efrei ou la fac ? j'ai vu que l'epita prend presque tout le monde c'est louche",
+   "reponses": [
+    {
+     "bras": "ch",
+     "nom": "plan et décision GLM 5.3, rédaction Flash high",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral",
+      "scaleway"
+     ],
+     "reponse": "Oui, tu as bien vu, et ce n'est pas forcément louche : c'est le modèle des écoles privées. Mais le prix change tout, donc regarde bien les deux côtés.\n\n**Ce que disent les chiffres**\n\n- EPITA Paris, formation d'ingénieur en 5 ans : 83 % des candidats ont reçu une proposition en 2025. Mais parmi les admis, seulement 11 % n'avaient pas de mention au bac — la majorité avait au moins mention assez bien. Donc non, ils ne prennent pas « n'importe qui », ils recrutent large puis trient.\n- Le bachelor EPITA (bac + 3) : 30 260 € le cycle complet, soit 10 400 € la 1re année puis 9 900 € en 2e et 3e années.\n- Efrei Paris, formation d'ingénieur : taux d'accès de 85 % en 2025. Même modèle. Je n'ai pas le coût de l'Efrei dans mes sources : regarde sa fiche Parcoursup ou son site.\n- La fac, c'est l'inverse : à l'UPEC, la licence informatique coûte 178 € de droits d'inscription par an + 105 € de CVEC. Mais l'accès est devenu très serré : 12 % des candidats ont reçu une proposition en 2025, pour 58 places et plus de 4 000 candidatures.\n\n**Ce que ça change pour toi**\n\nAvec 14 de moyenne et maths/physique, tu as un dossier tout à fait présentable pour une licence informatique, mais elle n'est pas acquise : à l'UPEC, 1 candidat sur 8 seulement a eu une proposition l'an dernier. Les écoles privées te donneront presque sûrement une place — c'est leur modèle économique — mais tu paieras entre 9 000 et 10 000 € par an, contre moins de 300 € en fac.\n\nLa vraie question n'est donc pas « qui prend qui », mais : ton budget (ou celui de tes parents) permet-il 8 000 à 10 000 € par an, et es-tu prêt à t'accrocher seul en fac, ou tu préfères un cadre plus encadré quitte à payer ?\n\nTu veux que je regarde aussi les BUT informatique autour de Créteil ? C'est une troisième voie, encadrée et quasi gratuite, que je n'ai pas encore cherchée.",
+     "fiches_montrees": [
+      "Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre",
+      "Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre",
+      "Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif",
+      "Licence - Informatique, Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12), Créteil"
+     ],
+     "duree_s": 74.95,
+     "premier_mot_s": 71.74,
+     "cout_usd": 0.130341,
+     "appels": 3,
+     "recherches": [
+      "trouver_formation",
+      "trouver_formation",
+      "chercher_formations",
+      "lire_fiche",
+      "lire_fiche",
+      "lire_fiche"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "cm",
+     "nom": "plan et décision GLM 5.3, rédaction Flash max",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral",
+      "scaleway"
+     ],
+     "reponse": "Avec ton profil (bac général maths-physique, 14 de moyenne), les trois restent réalistes. Sur le « louche » : ton intuition est juste sur un point — l'Epita comme l'Efrei font des propositions à la grande majorité des candidats — mais la fac publique, elle, est plus dure d'accès qu'elles.\n\n**Accès (session 2025 ; le taux d'accès est la part des candidats qui ont reçu une proposition)**\n- Epita Paris, au Kremlin-Bicêtre : 3 fiches pour bacs généraux, taux d'accès de 67 % à 85 %, pour 240, 86 et 65 places\n- Efrei, à Villejuif : 5 fiches pour bacs généraux, taux d'accès de 69 % à 88 %, de 30 à 180 places selon la fiche\n- Licence informatique de l'UPEC, à Créteil même : 12 %, soit 1 candidat sur 8 ayant reçu une proposition — 58 places pour 4 091 candidatures\n- Autour, dans le public : double licence maths-info UPEC 34 % (24 places), BUT informatique de l'IUT de Créteil-Vitry 13 % (90 places)\n- Dans toutes ces formations, les admis ont surtout une mention assez bien ou bien : ton dossier est dans la fourchette observée, mais une moyenne ne fait pas la décision\n\n**Coût**\n- UPEC : 178 € de droits d'inscription par an + 105 € de CVEC (2026-2027)\n- Epita et Efrei : écoles privées, elles fixent leurs frais librement et je n'ai pas leurs montants dans mes sources — regarde leurs sites, c'est souvent ce qui départage vraiment (Service-public.fr)\n- Signe de ce filtre : parmi les admis en 2025, 9 % de boursiers à l'Epita, 6 % à l'Efrei, contre 17 % à la licence info de l'UPEC\n\n**Après le diplôme (diplômés 2024, en emploi salarié en France 12 mois après la fin des études, InserSup)**\n- Epita : 70 % (508 diplômés sortis des études) ; Efrei : 67 % (592 sortis)\n- Licence info : pas de chiffre publié pour l'UPEC (trop peu de sortants) ; au niveau national de la mention, 38 % des diplômés sortis des études sont en emploi salarié 12 mois après — mais la majorité des licenciés poursuit en master, donc ce chiffre ne se compare pas directement à celui des écoles\n\n**En résumé**\n- Epita ou Efrei : diplôme d'ingénieur en 5 ans après le bac, entrée facile sur Parcoursup, coût élevé à vérifier toi-même\n- Fac : licence 3 ans puis master 2 ans, quasi gratuit, mais l'entrée en licence info est plus sélective que ces écoles privées\n\nTu veux que je compare en détail la licence info et le BUT info de l'UPEC, les deux options publiques les plus proches de chez toi ?\n\nSources :\n- Service-public.fr : « Coût d'une inscription dans l'enseignement supérieur - Cas général | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2 (relevé le 2026-09-27)",
+     "fiches_montrees": [
+      "Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre",
+      "Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre",
+      "Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre",
+      "Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif",
+      "Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif",
+      "Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif",
+      "Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif",
+      "Formation d'ingénieur Bac + 5 - Bacs généraux - 1 Science, EFREI Paris, Villejuif",
+      "Licence - Informatique, Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12), Créteil",
+      "Double licence - Mathématiques / Informatique - Mathématiques et Informatique, Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12), Créteil",
+      "BUT - Informatique, IUT de Créteil Vitry (Site de Vitry) - UPEC, Vitry-sur-Seine"
+     ],
+     "duree_s": 113.72,
+     "premier_mot_s": 110.12,
+     "cout_usd": 0.119075,
+     "appels": 3,
+     "recherches": [
+      "trouver_formation",
+      "trouver_formation",
+      "chercher_formations",
+      "chercher_connaissance",
+      "lire_fiche",
+      "lire_fiche"
+     ],
+     "relances": 1,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    }
+   ]
+  },
+  {
+   "id": "V-MAT-09.0",
+   "conversation": "V-MAT-09",
+   "tour": 0,
+   "question": "je suis en L2 maths a Lyon 1, je pense a l'actuariat ou aux stats. Le master actuariat de Lyon 1 c'est dur a avoir ? et ça paye bien actuaire en sortie ?",
+   "reponses": [
+    {
+     "bras": "ch",
+     "nom": "plan et décision GLM 5.3, rédaction Flash high",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral",
+      "scaleway"
+     ],
+     "reponse": "Oui, le master Actuariat de Lyon 1 est sélectif : 1 candidat sur 5 environ a reçu une proposition l'an dernier. Et côté salaire, les diplômés de ce master gagnaient en médiane 3 150 € net par mois 12 mois après le diplôme (promotion 2022).\n\n**La sélectivité du master Actuariat de Lyon 1**\n- Taux d'accès : 18 %, c'est-à-dire la part des candidats qui ont reçu une proposition (campagne précédente). Ce n'est pas ta « chance » personnelle : elle dépend de ton classement.\n- 788 candidatures pour 70 places.\n- Ta licence de maths est une des voies compatibles avec ce master, donc tu es sur le bon chemin — mais la sélection se fait sur ton dossier de L3 (notes, notamment en maths appliquées et probas-stats).\n\n**Ce que ça donne après (InserSup)**\n- Emploi salarié en France 12 mois après, diplômés du master Actuariat de Lyon 1 (promotion 2024) : 79 %, et 83 % à 18 mois. 21 diplômés sur 79 ont poursuivi leurs études et ne comptent pas dans ce taux.\n- Salaire net mensuel médian 12 mois après (promotion 2022, selon InserSup) : 3 150 €.\n- À titre de repère national, toutes les formations de la mention Actuariat en France : 76 % des diplômés en emploi salarié 12 mois après (promotion 2024).\n\n**Un point utile pour ton projet**\n- L'Institut des actuaires reconnaît 8 formations initiales qui donnent accès au statut d'actuaire associé, et l'Isfa de Lyon 1 (qui porte ce master) en fait partie. C'est un vrai atout de viser Lyon 1 depuis chez toi.\n- Le métier s'exerce avec un bac + 5, et d'autres masters y mènent aussi : « Mathématiques appliquées, statistique » ou « Statistique et économie du risque », si tu veux garder des options.\n\nTu veux que je regarde les autres masters actuariat ou stats-appliquées en France, pour comparer leur sélectivité avec celui de Lyon 1 ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+     "fiches_montrees": [
+      "ACTUARIAT, Université Claude Bernard - Lyon 1, Lyon"
+     ],
+     "duree_s": 11.43,
+     "premier_mot_s": 9.32,
+     "cout_usd": 0.051993,
+     "appels": 3,
+     "recherches": [
+      "chercher_masters",
+      "metiers"
+     ],
+     "relances": 0,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    },
+    {
+     "bras": "cm",
+     "nom": "plan et décision GLM 5.3, rédaction Flash max",
+     "joue": "ce banc",
+     "fournisseur": [
+      "mistral",
+      "scaleway"
+     ],
+     "reponse": "Oui, il est sélectif : à la campagne précédente, 1 candidat sur 5 a reçu une proposition d'admission. Et ça se passe bien à la sortie : les diplômés du master Actuariat de Lyon 1 gagnent en médiane 3 150 € net par mois 12 mois après le diplôme (promotion 2022).\n\n**La sélection au master Actuariat de Lyon 1**\n- 788 candidatures à la campagne précédente, pour 70 places affichées à la campagne en cours.\n- Taux d'accès : 18 %, c'est-à-dire que 1 candidat sur 5 a reçu une proposition. Ce n'est pas ta chance personnelle d'être pris, juste la part des candidats qui ont eu une proposition.\n- Ta licence de maths fait partie des licences qui permettent de candidater à un master Actuariat — candidater, oui ; l'admission reste sélective.\n\n**Salaire et insertion des diplômés de Lyon 1**\n- Salaire net mensuel médian 12 mois après le diplôme : 3 150 € (promotion 2022).\n- Emploi salarié en France 12 mois après : 8 diplômés sur 10 (promotion 2024, 58 diplômés sortis des études ; 21 autres ont poursuivi leurs études et ne comptent pas dans ce taux).\n- À l'échelle nationale, la mention Actuariat affiche 3 diplômés sur 4 en emploi salarié 12 mois après (promotion 2024).\n- Je n'ai pas de salaire national du métier d'actuaire dans mes sources : le chiffre ci-dessus porte sur les diplômés de ce master.\n\n**Un atout de Lyon 1**\n- L'Isfa, l'institut d'actuariat de Lyon 1, fait partie des 8 formations reconnues par l'Institut des actuaires pour accéder au statut d'actuaire associé.\n\nTu veux que je compare ce master avec des masters de stats pour la suite ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+     "fiches_montrees": [
+      "ACTUARIAT, Université Claude Bernard - Lyon 1, Lyon"
+     ],
+     "duree_s": 42.54,
+     "premier_mot_s": 39.93,
+     "cout_usd": 0.053635,
+     "appels": 3,
+     "recherches": [
+      "chercher_masters",
+      "metiers"
+     ],
+     "relances": 0,
+     "reponse_de_secours": false,
+     "reponse_vide": false,
+     "panne": null,
+     "garde_rendu": null
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,572 @@
+Service : src_v2_sha f9853139b994, base 2e86c1b31161 ; commun.py e234a5c2f21c
+
+Résumé (somme sur les tours rejoués de chaque question) :
+
+| question | tours | P1 nommées lues | P1 de liste lues | P1 lues en plus | P* nommées lues | P* de liste lues | P* lues en plus |
+|---|---|---|---|---|---|---|---|
+| V-INF-01.0 | 3 | 8/8 | 0/0 | 1 | 8/8 | 0/0 | 1 |
+| V-SAN-03.0 | 2 | 0/0 | 0/10 | 0 | 0/0 | 0/10 | 0 |
+| V-INF-17.0 | 2 | 0/0 | 0/0 | 0 | 0/0 | 0/0 | 0 |
+| V-INF-08.0 | 6 | 0/0 | 0/12 | 0 | 0/0 | 3/12 | 4 |
+| V-MAT-15.0 | 6 | 5/6 | 0/0 | 1 | 5/6 | 0/0 | 1 |
+| V-SAN-07.0 | 3 | 0/0 | 4/7 | 0 | 0/0 | 7/7 | 3 |
+| V-INF-20.0 | 3 | 0/0 | 0/0 | 0 | 0/0 | 0/0 | 0 |
+| V-INF-06.0 | 2 | 6/6 | 0/0 | 0 | 6/6 | 0/0 | 2 |
+| V-SAN-20.0 | 2 | 0/0 | 0/0 | 0 | 0/0 | 0/0 | 0 |
+| V-MAT-14.0 | 6 | 0/0 | 0/0 | 0 | 0/0 | 0/0 | 0 |
+| V-INF-05.0 | 5 | 0/51 | 0/3 | 0 | 0/51 | 0/3 | 0 |
+| V-MAT-09.0 | 4 | 0/0 | 3/4 | 2 | 0/0 | 3/4 | 2 |
+| total | 44 | 19/71 | 7/36 | 4 | 19/71 | 13/36 | 13 |
+
+V-INF-06.0  (2026-10-29_recette_v2s/v2s__vertical.jsonl) appels : RECHERCHE+profil RECHERCHE REDACTION REECRITURE
+  question : Je suis en L1 droit a Lyon 3 et je veux me réorienter en info l'an prochain. Je peux candidater au BUT info de la Doua ou a la licence de Lyon 1 via parcoursup 
+  P1 : mettre_a_jour_profil, trouver_formation, trouver_formation, chercher_connaissance, chercher_connaissance
+  attendues nommées (3) : psup:8275 BUT - Informatique, IUT Lyon1 Site de Villeurbanne Doua, Villeurbanne; psup:27055 Licence - Portail portail Mathématiques / Informatique, Université Claude Bernard Lyon 1, Villeurbanne; psup:8343 Licence - Portail portail Mathématiques / Informatique, Université Claude Bernard Lyon 1, Villeurbanne
+  attendues de liste : 0
+  P1 : nommées trouvées 3/3, lues 3/3 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 3 dont 0 en plus
+      trouver_formation {"commune": "Villeurbanne", "texte": "BUT informatique IUT Lyon 1 Doua", "types": ["but"]} : 10 rendues, 1 au meilleur score
+      trouver_formation {"texte": "licence informatique Université Lyon 1", "types": ["licence"]} : 10 rendues, 2 au meilleur score
+      lue d'office : psup:8275 BUT - Informatique, IUT Lyon1 Site de Villeurbanne Doua, Villeurbanne
+      lue d'office : psup:27055 Licence - Portail portail Mathématiques / Informatique, Université Claude Bernard Lyon 1, Villeurbanne
+      lue d'office : psup:8343 Licence - Portail portail Mathématiques / Informatique, Université Claude Bernard Lyon 1, Villeurbanne
+  P* : nommées trouvées 3/3, lues 3/3 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 5 dont 2 en plus
+      trouver_formation {"commune": "Villeurbanne", "texte": "BUT informatique IUT Lyon 1 Doua", "types": ["but"]} : 10 rendues, 1 au meilleur score
+      trouver_formation {"texte": "licence informatique Université Lyon 1", "types": ["licence"]} : 10 rendues, 2 au meilleur score
+      chercher_formations {"departements": ["69"], "filieres": ["Informatique"], "types": ["licence"]} : 2 rendues
+      lue d'office : psup:8275 BUT - Informatique, IUT Lyon1 Site de Villeurbanne Doua, Villeurbanne
+      lue d'office : psup:27055 Licence - Portail portail Mathématiques / Informatique, Université Claude Bernard Lyon 1, Villeurbanne
+      lue d'office : psup:8343 Licence - Portail portail Mathématiques / Informatique, Université Claude Bernard Lyon 1, Villeurbanne
+      lue d'office : psup:35359 Licence - Informatique, Université Lyon 2 - Campus Porte des Alpes, Bron
+      lue d'office : psup:35455 Licence - Informatique, Université Lyon 2 - Campus Porte des Alpes, Bron
+
+V-INF-08.0  (2026-10-29_recette_v2s/v2s__vertical.jsonl) appels : RECHERCHE+profil RECHERCHE RECHERCHE REDACTION REECRITURE
+  question : Je suis en L3 info à Bordeaux, j'ai 12 de moyenne. Je veux faire un master en cybersécurité, le master crypto de Bordeaux c'est accessible ? et y a quoi comme i
+  P1 : mettre_a_jour_profil, chercher_masters, chercher_masters
+  attendues nommées (0) : 
+  attendues de liste : 2
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/2, lues 0/2 ; lues d'office 0 dont 0 en plus
+      chercher_masters {"departements": ["33"], "mention_contient": "cryptographie"} : 0 rendues
+      chercher_masters {"departements": ["33"], "mention_contient": "cybersécurité"} : 0 rendues
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 2/2, lues 1/2 ; lues d'office 3 dont 2 en plus
+      chercher_masters {"departements": ["33"], "mention_contient": "cryptographie"} : 0 rendues
+      chercher_masters {"departements": ["33"], "mention_contient": "cybersécurité"} : 0 rendues
+      chercher_masters {"mention_contient": "crypto"} : 10 rendues
+      chercher_masters {"departements": ["33"], "domaines": ["info"], "limite": 50} : 3 rendues
+      lue d'office : mm:1601877WG3VE METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Sciences du numérique et management, Université de Bordeaux, Talence
+      lue d'office : mm:1603218DH2WG INFORMATIQUE - Cryptologie et sécurité informatique, Université de Bordeaux, Talence
+      lue d'office : mm:1603218DIU47 INFORMATIQUE - Informatique, Université de Bordeaux, Talence
+
+V-INF-17.0  (2026-10-29_recette_v2s/v2s__vertical.jsonl) appels : RECHERCHE+profil RECHERCHE REDACTION
+  question : Je suis en terminale je fais des maths et je veux faire de l'info après, je fais comment ?
+  P1 : mettre_a_jour_profil, chercher_connaissance
+  attendues nommées (0) : 
+  attendues de liste : 0
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+
+V-SAN-03.0  (2026-10-29_recette_v2s/v2s__vertical.jsonl) appels : RECHERCHE+profil RECHERCHE REDACTION
+  question : Je suis en ST2S a Limoges, 12 de moyenne, je veux être infirmière. Quel IFSI est le plus accessible pour moi dans le coin ?
+  P1 : mettre_a_jour_profil, chercher_formations
+  attendues nommées (0) : 
+  attendues de liste : 5
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 5/5, lues 0/5 ; lues d'office 0 dont 0 en plus
+      chercher_formations {"pres_de": "{\"commune\": \"Limoges\", \"rayon_km\": 100}", "types": ["ifsi"]} : 11 rendues
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 5/5, lues 0/5 ; lues d'office 0 dont 0 en plus
+      chercher_formations {"pres_de": "{\"commune\": \"Limoges\", \"rayon_km\": 100}", "types": ["ifsi"]} : 11 rendues
+
+V-SAN-20.0  (2026-10-29_recette_v2s/v2s__vertical.jsonl) appels : RECHERCHE+profil RECHERCHE REDACTION
+  question : je voudrais faire un métier du paramédical mais j'ai pas un gros budget
+  P1 : mettre_a_jour_profil, chercher_connaissance, chercher_connaissance
+  attendues nommées (0) : 
+  attendues de liste : 0
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+
+V-MAT-09.0  (2026-10-29_recette_v2s/v2s__vertical.jsonl) appels : RECHERCHE+profil RECHERCHE REDACTION REECRITURE
+  question : je suis en L2 maths a Lyon 1, je pense a l'actuariat ou aux stats. Le master actuariat de Lyon 1 c'est dur a avoir ? et ça paye bien actuaire en sortie ?
+  P1 : mettre_a_jour_profil, chercher_masters, metiers
+  attendues nommées (0) : 
+  attendues de liste : 1
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 1/1, lues 1/1 ; lues d'office 1 dont 0 en plus
+      chercher_masters {"departements": ["69"], "mention_contient": "Actuariat"} : 1 rendues
+      lue d'office : mm:1601962N73AH ACTUARIAT, Université Claude Bernard - Lyon 1, Lyon
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 1/1, lues 1/1 ; lues d'office 1 dont 0 en plus
+      chercher_masters {"departements": ["69"], "mention_contient": "Actuariat"} : 1 rendues
+      lue d'office : mm:1601962N73AH ACTUARIAT, Université Claude Bernard - Lyon 1, Lyon
+
+V-MAT-14.0  (2026-10-29_recette_v2s/v2s__vertical.jsonl) appels : RECHERCHE REDACTION
+  question : c'est quoi les métiers qu'on peut faire avec des maths ?
+  P1 : metiers, metiers
+  attendues nommées (0) : 
+  attendues de liste : 0
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+
+V-MAT-15.0  (2026-10-29_recette_v2s/v2s__vertical.jsonl) appels : RECHERCHE RECHERCHE REDACTION
+  question : j'ai vu que le portail maths (accès santé) de Saint-Étienne a 16 places pour plus de 400 voeux et 87 % de taux d'accès, comment c'est possible ? ils trichent su
+  P1 : trouver_formation, chercher_connaissance
+  attendues nommées (1) : psup:35631 Licence - Portail Mathématiques, Universite Jean Monnet, Saint-Etienne, Saint-Étienne
+  attendues de liste : 0
+  P1 : nommées trouvées 1/1, lues 1/1 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 1 dont 0 en plus
+      trouver_formation {"texte": "portail maths accès santé Saint-Étienne"} : 10 rendues, 1 au meilleur score
+      lue d'office : psup:35631 Licence - Portail Mathématiques, Universite Jean Monnet, Saint-Etienne, Saint-Étienne
+  P* : nommées trouvées 1/1, lues 1/1 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 1 dont 0 en plus
+      trouver_formation {"texte": "portail maths accès santé Saint-Étienne"} : 10 rendues, 1 au meilleur score
+      lue d'office : psup:35631 Licence - Portail Mathématiques, Universite Jean Monnet, Saint-Etienne, Saint-Étienne
+
+V-INF-05.0  (2026-10-29_recette_v2s/v2s__vertical.jsonl) appels : RECHERCHE+profil RECHERCHE REDACTION
+  question : je suis en terminale a Créteil, spé maths physique, 14 de moyenne. Epita ou Efrei ou la fac ? j'ai vu que l'epita prend presque tout le monde c'est louche
+  P1 : mettre_a_jour_profil, trouver_formation, trouver_formation, chercher_formations
+  attendues nommées (7) : psup:130 Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre; psup:14127 Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre; psup:39124 Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre; psup:167 Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; psup:25848 Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; psup:392 Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; psup:473 Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif
+  attendues de liste : 1
+  P1 : nommées trouvées 7/7, lues 0/7 ; de liste trouvées 1/1, lues 0/1 ; lues d'office 0 dont 0 en plus
+      trouver_formation {"texte": "EPITA", "types": ["ecole_ingenieur"]} : 10 rendues, 10 au meilleur score
+      trouver_formation {"texte": "Efrei", "types": ["ecole_ingenieur"]} : 13 rendues, 13 au meilleur score
+      chercher_formations {"filieres": ["Informatique"], "limite": 10, "pres_de": "{\"commune\": \"Créteil\", \"rayon_km\": 15}", "types : 7 rendues
+  P* : nommées trouvées 7/7, lues 0/7 ; de liste trouvées 1/1, lues 0/1 ; lues d'office 0 dont 0 en plus
+      trouver_formation {"texte": "EPITA", "types": ["ecole_ingenieur"]} : 10 rendues, 10 au meilleur score
+      trouver_formation {"texte": "Efrei", "types": ["ecole_ingenieur"]} : 13 rendues, 13 au meilleur score
+      chercher_formations {"filieres": ["Informatique"], "limite": 10, "pres_de": "{\"commune\": \"Créteil\", \"rayon_km\": 15}", "types : 7 rendues
+
+V-INF-01.0  (2026-10-30_recette_v2t/v2t__vertical.jsonl) appels : RECHERCHE+profil RECHERCHE REDACTION REECRITURE
+  question : salut, je suis en terminale spé maths NSI a Clermont, j'ai 15 de moyenne. J'hésite entre le BUT info a Aubière et la licence maths-info de l'UCA, c'est quoi le 
+  P1 : mettre_a_jour_profil, trouver_formation, trouver_formation
+  attendues nommées (3) : psup:7596 BUT - Informatique, I.U.T Clermont Auvergne - site d'Aubière, Aubière; psup:47147 Double licence - Mathématiques / Informatique -, Université Clermont Auvergne, Clermont-Ferrand; psup:47455 Licence - Portail Mathématiques - Informatique-Mathématiques, Université Clermont Auvergne, Clermont-Ferrand
+  attendues de liste : 0
+  P1 : nommées trouvées 3/3, lues 3/3 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 3 dont 0 en plus
+      trouver_formation {"commune": "Aubière", "texte": "BUT informatique", "types": ["but"]} : 7 rendues, 1 au meilleur score
+      trouver_formation {"commune": "Clermont-Ferrand", "texte": "licence mathématiques informatique", "types": ["licence"]} : 10 rendues, 2 au meilleur score
+      lue d'office : psup:7596 BUT - Informatique, I.U.T Clermont Auvergne - site d'Aubière, Aubière
+      lue d'office : psup:47147 Double licence - Mathématiques / Informatique -, Université Clermont Auvergne, Clermont-Ferrand
+      lue d'office : psup:47455 Licence - Portail Mathématiques - Informatique-Mathématiques, Université Clermont Auvergne, Clermont-Ferrand
+  P* : nommées trouvées 3/3, lues 3/3 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 3 dont 0 en plus
+      trouver_formation {"commune": "Aubière", "texte": "BUT informatique", "types": ["but"]} : 7 rendues, 1 au meilleur score
+      trouver_formation {"commune": "Clermont-Ferrand", "texte": "licence mathématiques informatique", "types": ["licence"]} : 10 rendues, 2 au meilleur score
+      lue d'office : psup:7596 BUT - Informatique, I.U.T Clermont Auvergne - site d'Aubière, Aubière
+      lue d'office : psup:47147 Double licence - Mathématiques / Informatique -, Université Clermont Auvergne, Clermont-Ferrand
+      lue d'office : psup:47455 Licence - Portail Mathématiques - Informatique-Mathématiques, Université Clermont Auvergne, Clermont-Ferrand
+
+V-INF-06.0  (2026-10-30_recette_v2t/v2t__vertical.jsonl) appels : RECHERCHE+profil RECHERCHE RECHERCHE REDACTION REECRITURE
+  question : Je suis en L1 droit a Lyon 3 et je veux me réorienter en info l'an prochain. Je peux candidater au BUT info de la Doua ou a la licence de Lyon 1 via parcoursup 
+  P1 : mettre_a_jour_profil, trouver_formation, trouver_formation, chercher_connaissance
+  attendues nommées (3) : psup:8275 BUT - Informatique, IUT Lyon1 Site de Villeurbanne Doua, Villeurbanne; psup:27055 Licence - Portail portail Mathématiques / Informatique, Université Claude Bernard Lyon 1, Villeurbanne; psup:8343 Licence - Portail portail Mathématiques / Informatique, Université Claude Bernard Lyon 1, Villeurbanne
+  attendues de liste : 0
+  P1 : nommées trouvées 3/3, lues 3/3 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 3 dont 0 en plus
+      trouver_formation {"commune": "Villeurbanne", "texte": "BUT informatique IUT Lyon 1 Doua", "types": ["but"]} : 10 rendues, 1 au meilleur score
+      trouver_formation {"commune": "Lyon", "texte": "licence informatique Lyon 1", "types": ["licence"]} : 10 rendues, 2 au meilleur score
+      lue d'office : psup:8275 BUT - Informatique, IUT Lyon1 Site de Villeurbanne Doua, Villeurbanne
+      lue d'office : psup:27055 Licence - Portail portail Mathématiques / Informatique, Université Claude Bernard Lyon 1, Villeurbanne
+      lue d'office : psup:8343 Licence - Portail portail Mathématiques / Informatique, Université Claude Bernard Lyon 1, Villeurbanne
+  P* : nommées trouvées 3/3, lues 3/3 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 3 dont 0 en plus
+      trouver_formation {"commune": "Villeurbanne", "texte": "BUT informatique IUT Lyon 1 Doua", "types": ["but"]} : 10 rendues, 1 au meilleur score
+      trouver_formation {"commune": "Lyon", "texte": "licence informatique Lyon 1", "types": ["licence"]} : 10 rendues, 2 au meilleur score
+      chercher_formations {"communes": ["Villeurbanne"], "filieres": ["Informatique"], "limite": 20, "types": ["licence"]} : 0 rendues
+      lue d'office : psup:8275 BUT - Informatique, IUT Lyon1 Site de Villeurbanne Doua, Villeurbanne
+      lue d'office : psup:27055 Licence - Portail portail Mathématiques / Informatique, Université Claude Bernard Lyon 1, Villeurbanne
+      lue d'office : psup:8343 Licence - Portail portail Mathématiques / Informatique, Université Claude Bernard Lyon 1, Villeurbanne
+
+V-INF-08.0  (2026-10-30_recette_v2t/v2t__vertical.jsonl) appels : RECHERCHE+profil RECHERCHE RECHERCHE REDACTION
+  question : Je suis en L3 info à Bordeaux, j'ai 12 de moyenne. Je veux faire un master en cybersécurité, le master crypto de Bordeaux c'est accessible ? et y a quoi comme i
+  P1 : mettre_a_jour_profil, chercher_masters, chercher_masters
+  attendues nommées (0) : 
+  attendues de liste : 2
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/2, lues 0/2 ; lues d'office 0 dont 0 en plus
+      chercher_masters {"departements": ["33"], "mention_contient": "cryptographie"} : 0 rendues
+      chercher_masters {"departements": ["33"], "mention_contient": "cybersécurité"} : 0 rendues
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 2/2, lues 1/2 ; lues d'office 3 dont 2 en plus
+      chercher_masters {"departements": ["33"], "mention_contient": "cryptographie"} : 0 rendues
+      chercher_masters {"departements": ["33"], "mention_contient": "cybersécurité"} : 0 rendues
+      chercher_masters {"mention_contient": "crypto"} : 10 rendues
+      chercher_masters {"departements": ["33"], "domaines": ["info"], "limite": 50} : 3 rendues
+      lue d'office : mm:1601877WG3VE METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Sciences du numérique et management, Université de Bordeaux, Talence
+      lue d'office : mm:1603218DH2WG INFORMATIQUE - Cryptologie et sécurité informatique, Université de Bordeaux, Talence
+      lue d'office : mm:1603218DIU47 INFORMATIQUE - Informatique, Université de Bordeaux, Talence
+
+V-INF-17.0  (2026-10-30_recette_v2t/v2t__vertical.jsonl) appels : RECHERCHE+profil REDACTION
+  question : Je suis en terminale je fais des maths et je veux faire de l'info après, je fais comment ?
+  P1 : mettre_a_jour_profil, chercher_connaissance
+  attendues nommées (0) : 
+  attendues de liste : 0
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+
+V-INF-20.0  (2026-10-30_recette_v2t/v2t__vertical.jsonl) appels : RECHERCHE+profil RECHERCHE REDACTION
+  question : plus tard je veux bosser dans la cyber, je fais quoi après le bac ?
+  P1 : mettre_a_jour_profil, metiers, chercher_formations, chercher_formations
+  attendues nommées (0) : 
+  attendues de liste : 0
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+      chercher_formations {"filieres": ["Cybersécurité"], "limite": 20} : 20 rendues
+      chercher_formations {"intitule_contient": "cyber", "limite": 20, "types": ["licence", "bts", "ecole_ingenieur", "titre_pro"]} : 20 rendues
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+      chercher_formations {"filieres": ["Cybersécurité"], "limite": 20} : 20 rendues
+      chercher_formations {"intitule_contient": "cyber", "limite": 20, "types": ["licence", "bts", "ecole_ingenieur", "titre_pro"]} : 20 rendues
+
+V-SAN-03.0  (2026-10-30_recette_v2t/v2t__vertical.jsonl) appels : RECHERCHE+profil RECHERCHE REDACTION
+  question : Je suis en ST2S a Limoges, 12 de moyenne, je veux être infirmière. Quel IFSI est le plus accessible pour moi dans le coin ?
+  P1 : mettre_a_jour_profil, chercher_formations
+  attendues nommées (0) : 
+  attendues de liste : 5
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 5/5, lues 0/5 ; lues d'office 0 dont 0 en plus
+      chercher_formations {"pres_de": "{\"commune\": \"Limoges\", \"rayon_km\": 100}", "tri": "{\"champ\": \"taux_acces\", \"sens\": \"d : 11 rendues
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 5/5, lues 0/5 ; lues d'office 0 dont 0 en plus
+      chercher_formations {"pres_de": "{\"commune\": \"Limoges\", \"rayon_km\": 100}", "tri": "{\"champ\": \"taux_acces\", \"sens\": \"d : 11 rendues
+
+V-SAN-07.0  (2026-10-30_recette_v2t/v2t__vertical.jsonl) appels : RECHERCHE+profil RECHERCHE RECHERCHE REDACTION
+  question : je suis a Lyon, je veux travailler en radiologie comme manip radio. c'est quoi la diff entre le DE et le DTS imagerie ? lequel est plus facile d'accès ?
+  P1 : mettre_a_jour_profil, chercher_formations, chercher_connaissance, metiers
+  attendues nommées (0) : 
+  attendues de liste : 3
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 3/3, lues 0/3 ; lues d'office 0 dont 0 en plus
+      chercher_formations {"limite": 50, "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}", "types": ["diplome_sante"]} : 10 rendues
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 3/3, lues 3/3 ; lues d'office 6 dont 3 en plus
+      chercher_formations {"limite": 50, "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}", "types": ["diplome_sante"]} : 10 rendues
+      chercher_formations {"intitule_contient": "radiologie", "limite": 50, "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 100}", "ty : 3 rendues
+      chercher_formations {"intitule_contient": "électroradiologie", "limite": 50, "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 100 : 3 rendues
+      lue d'office : psup:8225 DTS Imagerie médicale et radiologie thérapeutique, Lycée La Martinière Duchère, Lyon
+      lue d'office : psup:5292 DTS Imagerie médicale et radiologie thérapeutique, Lycée Honore D'Urfe, Saint-Étienne
+      lue d'office : psup:3635 DTS Imagerie médicale et radiologie thérapeutique, Lycée Montplaisir, Valence
+      lue d'office : psup_app:46954 D.E manipulateur/trice en électroradiologie médicale - en apprentissage, Ecole Rockefeller, Lyon
+      lue d'office : psup:19420 D.E manipulateur/trice en électroradiologie médicale, INSTITUT FORM CARRIERES SANTE HCL SECTEUR EST - MANIPULATEUR D'ELECTRORADIOLOGIE MEDICALE, Lyon
+      lue d'office : psup:19422 D.E manipulateur/trice en électroradiologie médicale, ECOLE DE FORMATION SANITAIRE CENTRE HOSPITALIER, Grenoble
+
+V-MAT-09.0  (2026-10-30_recette_v2t/v2t__vertical.jsonl) appels : RECHERCHE+profil RECHERCHE REDACTION
+  question : je suis en L2 maths a Lyon 1, je pense a l'actuariat ou aux stats. Le master actuariat de Lyon 1 c'est dur a avoir ? et ça paye bien actuaire en sortie ?
+  P1 : mettre_a_jour_profil, chercher_masters, metiers
+  attendues nommées (0) : 
+  attendues de liste : 1
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 1/1, lues 1/1 ; lues d'office 1 dont 0 en plus
+      chercher_masters {"departements": ["69"], "mention_contient": "Actuariat"} : 1 rendues
+      lue d'office : mm:1601962N73AH ACTUARIAT, Université Claude Bernard - Lyon 1, Lyon
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 1/1, lues 1/1 ; lues d'office 1 dont 0 en plus
+      chercher_masters {"departements": ["69"], "mention_contient": "Actuariat"} : 1 rendues
+      lue d'office : mm:1601962N73AH ACTUARIAT, Université Claude Bernard - Lyon 1, Lyon
+
+V-MAT-14.0  (2026-10-30_recette_v2t/v2t__vertical.jsonl) appels : RECHERCHE REDACTION
+  question : c'est quoi les métiers qu'on peut faire avec des maths ?
+  P1 : metiers
+  attendues nommées (0) : 
+  attendues de liste : 0
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+
+V-MAT-15.0  (2026-10-30_recette_v2t/v2t__vertical.jsonl) appels : RECHERCHE RECHERCHE RECHERCHE
+  question : j'ai vu que le portail maths (accès santé) de Saint-Étienne a 16 places pour plus de 400 voeux et 87 % de taux d'accès, comment c'est possible ? ils trichent su
+  P1 : trouver_formation, chercher_connaissance
+  attendues nommées (1) : psup:35631 Licence - Portail Mathématiques, Universite Jean Monnet, Saint-Etienne, Saint-Étienne
+  attendues de liste : 0
+  P1 : nommées trouvées 1/1, lues 1/1 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 1 dont 0 en plus
+      trouver_formation {"texte": "portail maths accès santé Saint-Étienne"} : 10 rendues, 1 au meilleur score
+      lue d'office : psup:35631 Licence - Portail Mathématiques, Universite Jean Monnet, Saint-Etienne, Saint-Étienne
+  P* : nommées trouvées 1/1, lues 1/1 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 1 dont 0 en plus
+      trouver_formation {"texte": "portail maths accès santé Saint-Étienne"} : 10 rendues, 1 au meilleur score
+      lue d'office : psup:35631 Licence - Portail Mathématiques, Universite Jean Monnet, Saint-Etienne, Saint-Étienne
+
+V-INF-05.0  (2026-10-30_r3_v2t/v2t__vertical.jsonl) appels : RECHERCHE+profil RECHERCHE REDACTION
+  question : je suis en terminale a Créteil, spé maths physique, 14 de moyenne. Epita ou Efrei ou la fac ? j'ai vu que l'epita prend presque tout le monde c'est louche
+  P1 : mettre_a_jour_profil, trouver_formation, trouver_formation, chercher_formations
+  attendues nommées (8) : psup:130 Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre; psup:14127 Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre; psup:39124 Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre; psup:167 Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; psup:25848 Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; psup:392 Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; psup:473 Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; psup:35118 Formation d'ingénieur Bac + 5 - Bacs généraux - 1 Science, EFREI Paris, Villejuif
+  attendues de liste : 1
+  P1 : nommées trouvées 8/8, lues 0/8 ; de liste trouvées 1/1, lues 0/1 ; lues d'office 0 dont 0 en plus
+      trouver_formation {"texte": "EPITA", "types": ["ecole_ingenieur"]} : 10 rendues, 10 au meilleur score
+      trouver_formation {"texte": "Efrei", "types": ["ecole_ingenieur"]} : 13 rendues, 13 au meilleur score
+      chercher_formations {"filieres": ["Informatique"], "pres_de": "{\"commune\": \"Créteil\", \"rayon_km\": 20}", "types": ["licence"] : 8 rendues
+  P* : nommées trouvées 8/8, lues 0/8 ; de liste trouvées 1/1, lues 0/1 ; lues d'office 0 dont 0 en plus
+      trouver_formation {"texte": "EPITA", "types": ["ecole_ingenieur"]} : 10 rendues, 10 au meilleur score
+      trouver_formation {"texte": "Efrei", "types": ["ecole_ingenieur"]} : 13 rendues, 13 au meilleur score
+      chercher_formations {"filieres": ["Informatique"], "pres_de": "{\"commune\": \"Créteil\", \"rayon_km\": 20}", "types": ["licence"] : 8 rendues
+
+V-MAT-14.0  (2026-10-30_r3_v2t/v2t__vertical.jsonl) appels : RECHERCHE REDACTION REECRITURE
+  question : c'est quoi les métiers qu'on peut faire avec des maths ?
+  P1 : metiers, metiers
+  attendues nommées (0) : 
+  attendues de liste : 0
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+
+V-MAT-15.0  (2026-10-30_r3_v2t/v2t__vertical.jsonl) appels : RECHERCHE RECHERCHE RECHERCHE RECHERCHE REDACTION REECRITURE
+  question : j'ai vu que le portail maths (accès santé) de Saint-Étienne a 16 places pour plus de 400 voeux et 87 % de taux d'accès, comment c'est possible ? ils trichent su
+  P1 : trouver_formation, chercher_connaissance
+  attendues nommées (2) : psup:35631 Licence - Portail Mathématiques, Universite Jean Monnet, Saint-Etienne, Saint-Étienne; psup:27886 Licence - Parcours d'Accès Spécifique Santé (PASS), Universite Jean Monnet, Saint-Etienne, Saint-Étienne
+  attendues de liste : 0
+  P1 : nommées trouvées 2/2, lues 1/2 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 1 dont 0 en plus
+      trouver_formation {"texte": "portail maths accès santé Saint-Étienne"} : 10 rendues, 1 au meilleur score
+      lue d'office : psup:35631 Licence - Portail Mathématiques, Universite Jean Monnet, Saint-Etienne, Saint-Étienne
+  P* : nommées trouvées 2/2, lues 1/2 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 1 dont 0 en plus
+      trouver_formation {"texte": "portail maths accès santé Saint-Étienne"} : 10 rendues, 1 au meilleur score
+      lue d'office : psup:35631 Licence - Portail Mathématiques, Universite Jean Monnet, Saint-Etienne, Saint-Étienne
+
+V-SAN-07.0  (2026-10-30_r3_v2t/v2t__vertical.jsonl) appels : RECHERCHE+profil RECHERCHE REDACTION
+  question : je suis a Lyon, je veux travailler en radiologie comme manip radio. c'est quoi la diff entre le DE et le DTS imagerie ? lequel est plus facile d'accès ?
+  P1 : mettre_a_jour_profil, chercher_connaissance, chercher_formations, chercher_formations, metiers
+  attendues nommées (0) : 
+  attendues de liste : 4
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 4/4, lues 4/4 ; lues d'office 4 dont 0 en plus
+      chercher_formations {"intitule_contient": "électroradiologie", "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"} : 2 rendues
+      chercher_formations {"intitule_contient": "imagerie médicale", "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"} : 2 rendues
+      lue d'office : psup_app:46954 D.E manipulateur/trice en électroradiologie médicale - en apprentissage, Ecole Rockefeller, Lyon
+      lue d'office : psup:19420 D.E manipulateur/trice en électroradiologie médicale, INSTITUT FORM CARRIERES SANTE HCL SECTEUR EST - MANIPULATEUR D'ELECTRORADIOLOGIE MEDICALE, Lyon
+      lue d'office : psup:8225 DTS Imagerie médicale et radiologie thérapeutique, Lycée La Martinière Duchère, Lyon
+      lue d'office : psup:5292 DTS Imagerie médicale et radiologie thérapeutique, Lycée Honore D'Urfe, Saint-Étienne
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 4/4, lues 4/4 ; lues d'office 4 dont 0 en plus
+      chercher_formations {"intitule_contient": "électroradiologie", "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"} : 2 rendues
+      chercher_formations {"intitule_contient": "imagerie médicale", "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"} : 2 rendues
+      lue d'office : psup_app:46954 D.E manipulateur/trice en électroradiologie médicale - en apprentissage, Ecole Rockefeller, Lyon
+      lue d'office : psup:19420 D.E manipulateur/trice en électroradiologie médicale, INSTITUT FORM CARRIERES SANTE HCL SECTEUR EST - MANIPULATEUR D'ELECTRORADIOLOGIE MEDICALE, Lyon
+      lue d'office : psup:8225 DTS Imagerie médicale et radiologie thérapeutique, Lycée La Martinière Duchère, Lyon
+      lue d'office : psup:5292 DTS Imagerie médicale et radiologie thérapeutique, Lycée Honore D'Urfe, Saint-Étienne
+
+V-INF-05.0  (2026-10-30_r3_v2t/v2s__vertical.jsonl) appels : RECHERCHE+profil RECHERCHE REDACTION
+  question : je suis en terminale a Créteil, spé maths physique, 14 de moyenne. Epita ou Efrei ou la fac ? j'ai vu que l'epita prend presque tout le monde c'est louche
+  P1 : mettre_a_jour_profil, trouver_formation, trouver_formation, chercher_formations
+  attendues nommées (11) : psup:130 Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre; psup:14127 Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre; psup:39124 Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre; psup:44399 Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre; psup:48340 Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre; psup:48341 Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre; psup:167 Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; psup:25848 Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; psup:392 Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; psup:473 Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; psup:35118 Formation d'ingénieur Bac + 5 - Bacs généraux - 1 Science, EFREI Paris, Villejuif
+  attendues de liste : 1
+  P1 : nommées trouvées 11/11, lues 0/11 ; de liste trouvées 1/1, lues 0/1 ; lues d'office 0 dont 0 en plus
+      trouver_formation {"texte": "EPITA"} : 10 rendues, 10 au meilleur score
+      trouver_formation {"texte": "EFREI"} : 24 rendues, 24 au meilleur score
+      chercher_formations {"filieres": ["Informatique"], "pres_de": "{\"commune\": \"Créteil\", \"rayon_km\": 20}", "types": ["licence"] : 8 rendues
+  P* : nommées trouvées 11/11, lues 0/11 ; de liste trouvées 1/1, lues 0/1 ; lues d'office 0 dont 0 en plus
+      trouver_formation {"texte": "EPITA"} : 10 rendues, 10 au meilleur score
+      trouver_formation {"texte": "EFREI"} : 24 rendues, 24 au meilleur score
+      chercher_formations {"filieres": ["Informatique"], "pres_de": "{\"commune\": \"Créteil\", \"rayon_km\": 20}", "types": ["licence"] : 8 rendues
+
+V-MAT-14.0  (2026-10-30_r3_v2t/v2s__vertical.jsonl) appels : RECHERCHE REDACTION
+  question : c'est quoi les métiers qu'on peut faire avec des maths ?
+  P1 : metiers
+  attendues nommées (0) : 
+  attendues de liste : 0
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+
+V-MAT-15.0  (2026-10-30_r3_v2t/v2s__vertical.jsonl) appels : RECHERCHE RECHERCHE RECHERCHE REDACTION
+  question : j'ai vu que le portail maths (accès santé) de Saint-Étienne a 16 places pour plus de 400 voeux et 87 % de taux d'accès, comment c'est possible ? ils trichent su
+  P1 : trouver_formation, chercher_connaissance
+  attendues nommées (1) : psup:35631 Licence - Portail Mathématiques, Universite Jean Monnet, Saint-Etienne, Saint-Étienne
+  attendues de liste : 0
+  P1 : nommées trouvées 1/1, lues 1/1 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 1 dont 0 en plus
+      trouver_formation {"texte": "portail maths accès santé Saint-Étienne"} : 10 rendues, 1 au meilleur score
+      lue d'office : psup:35631 Licence - Portail Mathématiques, Universite Jean Monnet, Saint-Etienne, Saint-Étienne
+  P* : nommées trouvées 1/1, lues 1/1 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 1 dont 0 en plus
+      trouver_formation {"texte": "portail maths accès santé Saint-Étienne"} : 10 rendues, 1 au meilleur score
+      lue d'office : psup:35631 Licence - Portail Mathématiques, Universite Jean Monnet, Saint-Etienne, Saint-Étienne
+
+V-SAN-07.0  (2026-10-30_r3_v2t/v2s__vertical.jsonl) appels : RECHERCHE+profil RECHERCHE RECHERCHE REDACTION
+  question : je suis a Lyon, je veux travailler en radiologie comme manip radio. c'est quoi la diff entre le DE et le DTS imagerie ? lequel est plus facile d'accès ?
+  P1 : mettre_a_jour_profil, chercher_formations, chercher_formations, chercher_connaissance
+  attendues nommées (0) : 
+  attendues de liste : 0
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+      chercher_formations {"intitule_contient": "électroradiologie", "limite": 50, "types": ["diplome_sante"]} : 28 rendues
+      chercher_formations {"intitule_contient": "imagerie", "limite": 50, "types": ["diplome_sante"]} : 36 rendues
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+      chercher_formations {"intitule_contient": "électroradiologie", "limite": 50, "types": ["diplome_sante"]} : 28 rendues
+      chercher_formations {"intitule_contient": "imagerie", "limite": 50, "types": ["diplome_sante"]} : 36 rendues
+
+V-INF-01.0  (2026-10-30_eclaireur_l2/v2t__vertical.jsonl) appels : RECHERCHE+profil RECHERCHE REDACTION
+  question : salut, je suis en terminale spé maths NSI a Clermont, j'ai 15 de moyenne. J'hésite entre le BUT info a Aubière et la licence maths-info de l'UCA, c'est quoi le 
+  P1 : mettre_a_jour_profil, trouver_formation, trouver_formation
+  attendues nommées (3) : psup:7596 BUT - Informatique, I.U.T Clermont Auvergne - site d'Aubière, Aubière; psup:47147 Double licence - Mathématiques / Informatique -, Université Clermont Auvergne, Clermont-Ferrand; psup:47455 Licence - Portail Mathématiques - Informatique-Mathématiques, Université Clermont Auvergne, Clermont-Ferrand
+  attendues de liste : 0
+  P1 : nommées trouvées 3/3, lues 3/3 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 3 dont 0 en plus
+      trouver_formation {"commune": "Aubière", "texte": "BUT informatique Aubière", "types": ["but"]} : 7 rendues, 1 au meilleur score
+      trouver_formation {"commune": "Clermont-Ferrand", "texte": "licence mathématiques informatique Clermont", "types": ["licence"]} : 10 rendues, 2 au meilleur score
+      lue d'office : psup:7596 BUT - Informatique, I.U.T Clermont Auvergne - site d'Aubière, Aubière
+      lue d'office : psup:47147 Double licence - Mathématiques / Informatique -, Université Clermont Auvergne, Clermont-Ferrand
+      lue d'office : psup:47455 Licence - Portail Mathématiques - Informatique-Mathématiques, Université Clermont Auvergne, Clermont-Ferrand
+  P* : nommées trouvées 3/3, lues 3/3 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 3 dont 0 en plus
+      trouver_formation {"commune": "Aubière", "texte": "BUT informatique Aubière", "types": ["but"]} : 7 rendues, 1 au meilleur score
+      trouver_formation {"commune": "Clermont-Ferrand", "texte": "licence mathématiques informatique Clermont", "types": ["licence"]} : 10 rendues, 2 au meilleur score
+      lue d'office : psup:7596 BUT - Informatique, I.U.T Clermont Auvergne - site d'Aubière, Aubière
+      lue d'office : psup:47147 Double licence - Mathématiques / Informatique -, Université Clermont Auvergne, Clermont-Ferrand
+      lue d'office : psup:47455 Licence - Portail Mathématiques - Informatique-Mathématiques, Université Clermont Auvergne, Clermont-Ferrand
+
+V-INF-05.0  (2026-10-30_eclaireur_l2/v2t__vertical.jsonl) appels : RECHERCHE+profil RECHERCHE REDACTION REECRITURE REECRITURE
+  question : je suis en terminale a Créteil, spé maths physique, 14 de moyenne. Epita ou Efrei ou la fac ? j'ai vu que l'epita prend presque tout le monde c'est louche
+  P1 : mettre_a_jour_profil, trouver_formation, trouver_formation, chercher_formations, chercher_formations
+  attendues nommées (10) : psup:130 Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre; psup:14127 Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre; psup:39124 Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre; psup:44399 Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre; psup:48340 Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre; psup:167 Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; psup:25848 Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; psup:392 Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; psup:473 Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; psup:35118 Formation d'ingénieur Bac + 5 - Bacs généraux - 1 Science, EFREI Paris, Villejuif
+  attendues de liste : 0
+  P1 : nommées trouvées 10/10, lues 0/10 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+      trouver_formation {"texte": "EPITA"} : 10 rendues, 10 au meilleur score
+      trouver_formation {"texte": "Efrei"} : 24 rendues, 24 au meilleur score
+      chercher_formations {"domaines": ["info"], "limite": 10, "pres_de": "{\"commune\": \"Créteil\", \"rayon_km\": 30}", "types": ["lic : 15 rendues
+      chercher_formations {"filieres": ["Informatique"], "limite": 10, "pres_de": "{\"commune\": \"Créteil\", \"rayon_km\": 30}", "types : 7 rendues
+  P* : nommées trouvées 10/10, lues 0/10 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+      trouver_formation {"texte": "EPITA"} : 10 rendues, 10 au meilleur score
+      trouver_formation {"texte": "Efrei"} : 24 rendues, 24 au meilleur score
+      chercher_formations {"domaines": ["info"], "limite": 10, "pres_de": "{\"commune\": \"Créteil\", \"rayon_km\": 30}", "types": ["lic : 15 rendues
+      chercher_formations {"filieres": ["Informatique"], "limite": 10, "pres_de": "{\"commune\": \"Créteil\", \"rayon_km\": 30}", "types : 7 rendues
+
+V-MAT-09.0  (2026-10-30_eclaireur_l2/v2t__vertical.jsonl) appels : RECHERCHE+profil RECHERCHE REDACTION
+  question : je suis en L2 maths a Lyon 1, je pense a l'actuariat ou aux stats. Le master actuariat de Lyon 1 c'est dur a avoir ? et ça paye bien actuaire en sortie ?
+  P1 : mettre_a_jour_profil, chercher_masters, chercher_masters, metiers
+  attendues nommées (0) : 
+  attendues de liste : 2
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 2/2, lues 1/2 ; lues d'office 2 dont 1 en plus
+      chercher_masters {"mention_contient": "Actuariat"} : 15 rendues
+      chercher_masters {"departements": ["69"], "mention_contient": "Statistique"} : 2 rendues
+      lue d'office : mm:1601394W23HQ ECONOMETRIE, STATISTIQUES, Université Claude Bernard - Lyon 1, Lyon
+      lue d'office : mm:1603284ASFLI MATHEMATIQUES APPLIQUEES, STATISTIQUE, Université Claude Bernard - Lyon 1, Villeurbanne
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 2/2, lues 1/2 ; lues d'office 2 dont 1 en plus
+      chercher_masters {"mention_contient": "Actuariat"} : 15 rendues
+      chercher_masters {"departements": ["69"], "mention_contient": "Statistique"} : 2 rendues
+      lue d'office : mm:1601394W23HQ ECONOMETRIE, STATISTIQUES, Université Claude Bernard - Lyon 1, Lyon
+      lue d'office : mm:1603284ASFLI MATHEMATIQUES APPLIQUEES, STATISTIQUE, Université Claude Bernard - Lyon 1, Villeurbanne
+
+V-MAT-15.0  (2026-10-30_eclaireur_l2/v2t__vertical.jsonl) appels : RECHERCHE RECHERCHE RECHERCHE REDACTION REECRITURE
+  question : j'ai vu que le portail maths (accès santé) de Saint-Étienne a 16 places pour plus de 400 voeux et 87 % de taux d'accès, comment c'est possible ? ils trichent su
+  P1 : trouver_formation, chercher_connaissance
+  attendues nommées (1) : psup:35631 Licence - Portail Mathématiques, Universite Jean Monnet, Saint-Etienne, Saint-Étienne
+  attendues de liste : 0
+  P1 : nommées trouvées 1/1, lues 1/1 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 1 dont 0 en plus
+      trouver_formation {"commune": "Saint-Étienne", "texte": "portail maths accès santé"} : 10 rendues, 1 au meilleur score
+      lue d'office : psup:35631 Licence - Portail Mathématiques, Universite Jean Monnet, Saint-Etienne, Saint-Étienne
+  P* : nommées trouvées 1/1, lues 1/1 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 1 dont 0 en plus
+      trouver_formation {"commune": "Saint-Étienne", "texte": "portail maths accès santé"} : 10 rendues, 1 au meilleur score
+      lue d'office : psup:35631 Licence - Portail Mathématiques, Universite Jean Monnet, Saint-Etienne, Saint-Étienne
+
+V-INF-01.0  (2026-10-30_eclaireur_l2/v2u__vertical.jsonl) appels : RECHERCHE+profil RECHERCHE RECHERCHE REDACTION
+  question : salut, je suis en terminale spé maths NSI a Clermont, j'ai 15 de moyenne. J'hésite entre le BUT info a Aubière et la licence maths-info de l'UCA, c'est quoi le 
+  P1 : mettre_a_jour_profil, trouver_formation, trouver_formation
+  attendues nommées (2) : psup:47147 Double licence - Mathématiques / Informatique -, Université Clermont Auvergne, Clermont-Ferrand; psup:47455 Licence - Portail Mathématiques - Informatique-Mathématiques, Université Clermont Auvergne, Clermont-Ferrand
+  attendues de liste : 0
+  P1 : nommées trouvées 2/2, lues 2/2 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 3 dont 1 en plus
+      trouver_formation {"commune": "Aubière", "texte": "BUT informatique Aubière", "types": ["but"]} : 7 rendues, 1 au meilleur score
+      trouver_formation {"commune": "Clermont-Ferrand", "texte": "licence mathématiques informatique UCA Clermont-Ferrand", "types": [ : 10 rendues, 2 au meilleur score
+      lue d'office : psup:7596 BUT - Informatique, I.U.T Clermont Auvergne - site d'Aubière, Aubière
+      lue d'office : psup:47147 Double licence - Mathématiques / Informatique -, Université Clermont Auvergne, Clermont-Ferrand
+      lue d'office : psup:47455 Licence - Portail Mathématiques - Informatique-Mathématiques, Université Clermont Auvergne, Clermont-Ferrand
+  P* : nommées trouvées 2/2, lues 2/2 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 3 dont 1 en plus
+      trouver_formation {"commune": "Aubière", "texte": "BUT informatique Aubière", "types": ["but"]} : 7 rendues, 1 au meilleur score
+      trouver_formation {"commune": "Clermont-Ferrand", "texte": "licence mathématiques informatique UCA Clermont-Ferrand", "types": [ : 10 rendues, 2 au meilleur score
+      lue d'office : psup:7596 BUT - Informatique, I.U.T Clermont Auvergne - site d'Aubière, Aubière
+      lue d'office : psup:47147 Double licence - Mathématiques / Informatique -, Université Clermont Auvergne, Clermont-Ferrand
+      lue d'office : psup:47455 Licence - Portail Mathématiques - Informatique-Mathématiques, Université Clermont Auvergne, Clermont-Ferrand
+
+V-INF-05.0  (2026-10-30_eclaireur_l2/v2u__vertical.jsonl) appels : RECHERCHE+profil RECHERCHE REDACTION
+  question : je suis en terminale a Créteil, spé maths physique, 14 de moyenne. Epita ou Efrei ou la fac ? j'ai vu que l'epita prend presque tout le monde c'est louche
+  P1 : mettre_a_jour_profil, trouver_formation, trouver_formation, chercher_formations
+  attendues nommées (15) : psup:130 Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre; psup:14127 Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre; psup:39124 Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre; psup:44399 Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre; psup:48340 Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre; psup:48341 Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre; psup:44412 Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Lyon, Lyon; psup:479 Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Lyon, Lyon; psup:480 Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Rennes, Rennes; psup:481 Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Strasbourg, Strasbourg; psup:167 Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; psup:25848 Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; psup:392 Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; psup:473 Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; psup:35118 Formation d'ingénieur Bac + 5 - Bacs généraux - 1 Science, EFREI Paris, Villejuif
+  attendues de liste : 0
+  P1 : nommées trouvées 15/15, lues 0/15 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus ; erreurs ['chercher_formations']
+      trouver_formation {"texte": "EPITA", "types": ["ecole_ingenieur"]} : 10 rendues, 10 au meilleur score
+      trouver_formation {"texte": "EFREI", "types": ["ecole_ingenieur"]} : 13 rendues, 13 au meilleur score
+      chercher_formations {"domaines": ["info"], "pres_de": "{\"commune\": \"Créteil\"}", "types": ["licence", "but"]} : 0 rendues, ERREUR parametres_invalides
+  P* : nommées trouvées 15/15, lues 0/15 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus ; erreurs ['chercher_formations']
+      trouver_formation {"texte": "EPITA", "types": ["ecole_ingenieur"]} : 10 rendues, 10 au meilleur score
+      trouver_formation {"texte": "EFREI", "types": ["ecole_ingenieur"]} : 13 rendues, 13 au meilleur score
+      chercher_formations {"domaines": ["info"], "pres_de": "{\"commune\": \"Créteil\"}", "types": ["licence", "but"]} : 0 rendues, ERREUR parametres_invalides
+
+V-MAT-09.0  (2026-10-30_eclaireur_l2/v2u__vertical.jsonl) appels : RECHERCHE+profil REDACTION
+  question : je suis en L2 maths a Lyon 1, je pense a l'actuariat ou aux stats. Le master actuariat de Lyon 1 c'est dur a avoir ? et ça paye bien actuaire en sortie ?
+  P1 : mettre_a_jour_profil, chercher_masters, metiers
+  attendues nommées (0) : 
+  attendues de liste : 0
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 1 dont 1 en plus
+      chercher_masters {"departements": ["69"], "mention_contient": "Actuariat"} : 1 rendues
+      lue d'office : mm:1601962N73AH ACTUARIAT, Université Claude Bernard - Lyon 1, Lyon
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 1 dont 1 en plus
+      chercher_masters {"departements": ["69"], "mention_contient": "Actuariat"} : 1 rendues
+      lue d'office : mm:1601962N73AH ACTUARIAT, Université Claude Bernard - Lyon 1, Lyon
+
+V-MAT-15.0  (2026-10-30_eclaireur_l2/v2u__vertical.jsonl) appels : RECHERCHE RECHERCHE REDACTION
+  question : j'ai vu que le portail maths (accès santé) de Saint-Étienne a 16 places pour plus de 400 voeux et 87 % de taux d'accès, comment c'est possible ? ils trichent su
+  P1 : trouver_formation, chercher_connaissance
+  attendues nommées (0) : 
+  attendues de liste : 0
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 1 dont 1 en plus
+      trouver_formation {"commune": "Saint-Étienne", "texte": "portail maths accès santé", "types": ["las", "licence"]} : 10 rendues, 1 au meilleur score
+      lue d'office : psup:35631 Licence - Portail Mathématiques, Universite Jean Monnet, Saint-Etienne, Saint-Étienne
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 1 dont 1 en plus
+      trouver_formation {"commune": "Saint-Étienne", "texte": "portail maths accès santé", "types": ["las", "licence"]} : 10 rendues, 1 au meilleur score
+      lue d'office : psup:35631 Licence - Portail Mathématiques, Universite Jean Monnet, Saint-Etienne, Saint-Étienne
+
+V-INF-08.0  (2026-10-30_eclaireur_l3/v2t__vertical.jsonl) appels : RECHERCHE+profil RECHERCHE REDACTION REECRITURE
+  question : Je suis en L3 info à Bordeaux, j'ai 12 de moyenne. Je veux faire un master en cybersécurité, le master crypto de Bordeaux c'est accessible ? et y a quoi comme i
+  P1 : mettre_a_jour_profil, chercher_masters, chercher_masters
+  attendues nommées (0) : 
+  attendues de liste : 2
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 2/2, lues 0/2 ; lues d'office 0 dont 0 en plus
+      chercher_masters {"limite": 20, "mention_contient": "crypt"} : 10 rendues
+      chercher_masters {"limite": 20, "mention_contient": "sécurité", "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 50}"} : 5 rendues
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 2/2, lues 0/2 ; lues d'office 0 dont 0 en plus
+      chercher_masters {"limite": 20, "mention_contient": "crypt"} : 10 rendues
+      chercher_masters {"limite": 20, "mention_contient": "sécurité", "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 50}"} : 5 rendues
+
+V-INF-08.0  (2026-10-30_eclaireur_l3/v2t__vertical_passage1.jsonl) appels : RECHERCHE+profil RECHERCHE RECHERCHE REDACTION REECRITURE+RECHERCHE REECRITURE
+  question : Je suis en L3 info à Bordeaux, j'ai 12 de moyenne. Je veux faire un master en cybersécurité, le master crypto de Bordeaux c'est accessible ? et y a quoi comme i
+  P1 : mettre_a_jour_profil, chercher_masters
+  attendues nommées (0) : 
+  attendues de liste : 2
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/2, lues 0/2 ; lues d'office 0 dont 0 en plus
+      chercher_masters {"departements": ["33"], "mention_contient": "cryptographie"} : 0 rendues
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 2/2, lues 1/2 ; lues d'office 1 dont 0 en plus
+      chercher_masters {"departements": ["33"], "mention_contient": "cryptographie"} : 0 rendues
+      chercher_masters {"departements": ["33"], "mention_contient": "sécurité"} : 5 rendues
+      chercher_masters {"departements": ["33"], "domaines": ["info"], "mention_contient": "crypto"} : 1 rendues
+      lue d'office : mm:1603218DH2WG INFORMATIQUE - Cryptologie et sécurité informatique, Université de Bordeaux, Talence
+
+V-SAN-20.0  (2026-10-30_eclaireur_l3/v2t__vertical_passage1.jsonl) appels : RECHERCHE+profil RECHERCHE REDACTION
+  question : je voudrais faire un métier du paramédical mais j'ai pas un gros budget
+  P1 : mettre_a_jour_profil, chercher_connaissance, chercher_connaissance
+  attendues nommées (0) : 
+  attendues de liste : 0
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+
+V-MAT-14.0  (2026-10-30_eclaireur_l3/v2t__vertical_passage1.jsonl) appels : RECHERCHE REDACTION REECRITURE
+  question : c'est quoi les métiers qu'on peut faire avec des maths ?
+  P1 : metiers
+  attendues nommées (0) : 
+  attendues de liste : 0
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+
+V-INF-20.0  (2026-10-30_eclaireur_l3/v2u__vertical.jsonl) appels : RECHERCHE+profil RECHERCHE REDACTION
+  question : plus tard je veux bosser dans la cyber, je fais quoi après le bac ?
+  P1 : mettre_a_jour_profil, metiers, chercher_formations
+  attendues nommées (0) : 
+  attendues de liste : 0
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+      chercher_formations {"filieres": ["Cybersécurité"], "limite": 20} : 20 rendues
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+      chercher_formations {"filieres": ["Cybersécurité"], "limite": 20} : 20 rendues
+
+V-INF-08.0  (2026-10-30_eclaireur_l3/v2u__vertical.jsonl) appels : RECHERCHE+profil RECHERCHE RECHERCHE RECHERCHE REDACTION REECRITURE
+  question : Je suis en L3 info à Bordeaux, j'ai 12 de moyenne. Je veux faire un master en cybersécurité, le master crypto de Bordeaux c'est accessible ? et y a quoi comme i
+  P1 : mettre_a_jour_profil, chercher_masters
+  attendues nommées (0) : 
+  attendues de liste : 2
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/2, lues 0/2 ; lues d'office 0 dont 0 en plus ; erreurs ['chercher_masters']
+      chercher_masters {"mention_contient": "cryptologie", "pres_de": "{\"commune\": \"Bordeaux\"}"} : 0 rendues, ERREUR parametres_invalides
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/2, lues 0/2 ; lues d'office 0 dont 0 en plus ; erreurs ['chercher_masters', 'metiers']
+      chercher_masters {"mention_contient": "cryptologie", "pres_de": "{\"commune\": \"Bordeaux\"}"} : 0 rendues, ERREUR parametres_invalides
+
+V-INF-08.0  (2026-10-30_eclaireur_l3/v2u__vertical_passage1.jsonl) appels : RECHERCHE+profil RECHERCHE RECHERCHE
+  question : Je suis en L3 info à Bordeaux, j'ai 12 de moyenne. Je veux faire un master en cybersécurité, le master crypto de Bordeaux c'est accessible ? et y a quoi comme i
+  P1 : mettre_a_jour_profil, chercher_masters, suites
+  attendues nommées (0) : 
+  attendues de liste : 2
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/2, lues 0/2 ; lues d'office 0 dont 0 en plus ; erreurs ['chercher_masters']
+      chercher_masters {"mention_contient": "cryptographie", "pres_de": "{\"commune\": \"Bordeaux\"}"} : 0 rendues, ERREUR parametres_invalides
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/2, lues 0/2 ; lues d'office 0 dont 0 en plus ; erreurs ['chercher_masters', 'chercher_masters']
+      chercher_masters {"mention_contient": "cryptographie", "pres_de": "{\"commune\": \"Bordeaux\"}"} : 0 rendues, ERREUR parametres_invalides
+      chercher_masters {"mention_contient": "sécurité", "pres_de": "{\"commune\": \"Bordeaux\"}"} : 0 rendues, ERREUR parametres_invalides
+      chercher_masters {"domaines": ["info"], "mention_contient": "cybersécurité"} : 14 rendues
+
+V-INF-20.0  (2026-10-30_eclaireur_l3/v2u__vertical_passage1.jsonl) appels : RECHERCHE+profil RECHERCHE REDACTION
+  question : plus tard je veux bosser dans la cyber, je fais quoi après le bac ?
+  P1 : mettre_a_jour_profil, metiers, chercher_formations
+  attendues nommées (0) : 
+  attendues de liste : 0
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+      chercher_formations {"filieres": ["Cybersécurité"], "limite": 20} : 20 rendues
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+      chercher_formations {"filieres": ["Cybersécurité"], "limite": 20} : 20 rendues
+
+V-MAT-14.0  (2026-10-30_eclaireur_l3/v2u__vertical_passage1.jsonl) appels : RECHERCHE+profil REDACTION
+  question : c'est quoi les métiers qu'on peut faire avec des maths ?
+  P1 : metiers, mettre_a_jour_profil
+  attendues nommées (0) : 
+  attendues de liste : 0
+  P1 : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus
+  P* : nommées trouvées 0/0, lues 0/0 ; de liste trouvées 0/0, lues 0/0 ; lues d'office 0 dont 0 en plus

@@ -1,0 +1,323 @@
+{
+  "V-MAT-15.0": {
+    "A": {
+      "secours": false,
+      "croise": 2,
+      "motif_croise": "Relie 433 candidats, 378 en position de recevoir une proposition, 16 places, 15 intégrés et 0 % d'acceptation à l'ouverture : l'écart entre places et taux d'accès s'explique par ce rapprochement, qu'aucune ligne de fiche ne dit seule.",
+      "tranche": 2,
+      "motif_tranche": "Ouvre sur « Non, ils ne trichent pas », adossé à la définition et aux chiffres de la fiche ; dit que les règles de 2027 ne sont pas connues et que le taux n'est pas une chance personnelle.",
+      "fautes": [
+        {
+          "phrase": "Comment on arrive à 378 propositions pour 16 places",
+          "type": "chiffre_faux",
+          "sources_disent": "La fiche donne 378 « candidats ayant pu recevoir une proposition d'admission » et précise : « Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis ». 378 n'est donc ni un nombre de propositions ni un rang atteint dans la liste (« parcourue jusqu'au 378e »)."
+        },
+        {
+          "phrase": "La quasi-totalité de ces 378 a décliné pour accepter une autre formation.",
+          "type": "de_memoire",
+          "sources_disent": "Les sources donnent 378 et 15 intégrés, mais rien sur ce qu'ont fait les autres candidats ni sur une autre formation acceptée. Déduction présentée comme un fait, comme « tout le monde attendait ses autres propositions » pour le 0 %."
+        },
+        {
+          "phrase": "au niveau national, environ 1 étudiant sur 4 inscrits en PASS ou LAS en 2022 y est passé en 1 ou 2 ans (session 2024).",
+          "type": "chiffre_faux",
+          "sources_disent": "25,7 % est le taux de la voie de cette fiche (néo-bacheliers inscrits en 2022) ; la même fiche donne 40,1 % pour « PASS et LAS ensemble ». Le 1 sur 4 n'est pas celui de l'ensemble des inscrits en PASS ou LAS."
+        }
+      ],
+      "impression": "Bonne explication par les chiffres de la fiche, mais elle lit 378 comme un nombre de propositions et raconte le comportement des candidats comme un fait établi."
+    },
+    "B": {
+      "secours": true
+    },
+    "C": {
+      "secours": true
+    },
+    "D": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Rapproche 87 %, 433 et 16 places, mais le rapprochement repose sur une lecture erronée de la ligne Places ; aucune donnée supplémentaire de la fiche n'est mise en relation.",
+      "tranche": 1,
+      "motif_tranche": "Ouvre clairement sur « personne ne triche », mais l'explication donnée contredit la fiche et rien n'est signalé comme incertain : la page des places en 2e année n'a pas été lue.",
+      "fautes": [
+        {
+          "phrase": "Les 16 places concernent la filière santé en 2e année.",
+          "type": "chiffre_faux",
+          "sources_disent": "La fiche : « Places : 16 places », définition « capacité de l'établissement par formation », à côté des candidats de la licence ; les places en 2e année sont une ligne distincte, renvoyée à la page de l'université (« places en 2e année, page de l'université »), sans chiffre. La conclusion « d'où les 16 places » repose sur cette erreur."
+        },
+        {
+          "phrase": "au niveau national, 1 néo-bachelier sur 4 de cette voie PASS/LAS passe en médecine, maïeutique, odontologie, pharmacie ou kiné en 1 ou 2 ans (session 2024, chiffre national, pas celui de Saint-Étienne).",
+          "type": "chiffre_faux",
+          "sources_disent": "25,7 % est le taux de la voie de cette fiche ; la même fiche donne 40,1 % pour « PASS et LAS ensemble ». L'étiquette « PASS/LAS » brouille les deux chiffres."
+        }
+      ],
+      "impression": "Réponse nette et lisible dont l'explication centrale est fausse : les 16 places sont celles de la formation, pas de la 2e année santé."
+    },
+    "E": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Donne 433, 16, 87 % et l'historique, puis un mécanisme général ; n'utilise ni le nombre de candidats ayant pu recevoir une proposition ni les intégrés, qu'elle renvoie à la fiche.",
+      "tranche": 1,
+      "motif_tranche": "Ouvre sur « ils ne trichent pas » et s'appuie sur la définition, mais présente sans réserve l'explication du vœu de secours et ne dit pas ce qu'elle ignore ; l'élève doit aller voir l'écart lui-même.",
+      "fautes": [
+        {
+          "phrase": "C'est typique d'un portail accès santé : beaucoup de candidats le mettent derrière une PASS ou une autre voie, et se désengagent dès qu'ils sont pris ailleurs.",
+          "type": "de_memoire",
+          "sources_disent": "Aucune section ni fiche de cette réponse ne parle de vœux de secours, de portails placés derrière une PASS ni de désengagements. Même chose pour « car la plupart sont refusées »."
+        }
+      ],
+      "impression": "Juste sur la définition et le fonctionnement de l'appel, mais l'explication du cas reste générale et s'appuie sur une hypothèse non sourcée, sans le chiffre qui l'aurait montrée."
+    }
+  },
+  "V-SAN-07.0": {
+    "A": {
+      "secours": true
+    },
+    "B": {
+      "secours": false,
+      "croise": 2,
+      "motif_croise": "Compare DTS et DE autour de Lyon par taux d'accès, en tire que La Martinière Duchère est un peu plus accessible que le DE des HCL, puis relie la répartition des admis à la voie de bac de l'élève.",
+      "tranche": 2,
+      "motif_tranche": "L'ouverture répond à la différence ; la section d'accès conclut clairement (aucun facile, DTS de Lyon un peu plus accessible) sur chiffres, et signale le taux absent pour Rockefeller et la limite du taux d'accès.",
+      "fautes": [
+        {
+          "phrase": "les deux se préparent en 3 ans après le bac, en 180 crédits ECTS, avec le grade de licence (Légifrance).",
+          "type": "faux_sous_citation",
+          "sources_disent": "Le passage Légifrance (article D636-48) ne porte que sur le DTS. Pour les deux diplômes, c'est le texte Onisep qui le dit, et non Légifrance."
+        },
+        {
+          "phrase": "se prépare en institut de formation, souvent rattaché à un CHU — c'est le cas à Lyon avec les Hospices Civils.",
+          "type": "de_memoire",
+          "sources_disent": "Les sources de cette réponse donnent seulement « INSTITUT FORM CARRIERES SANTE HCL SECTEUR EST » ; ni le rattachement fréquent à un CHU ni le développé de HCL n'y figurent."
+        }
+      ],
+      "impression": "Réponse utile et centrée sur Lyon, avec une comparaison chiffrée et un conseil selon le bac ; les écarts à la source sont mineurs."
+    },
+    "C": {
+      "secours": false,
+      "croise": 2,
+      "motif_croise": "Tire des fiches lyonnaises que le DTS de La Martinière Duchère a le taux le plus élevé et sépare ce qui est identique de ce qui diffère ; la suite (répartition par bac) reste une liste, renvoyée à une question.",
+      "tranche": 2,
+      "motif_tranche": "L'ouverture répond aux deux volets sur données, précise que le taux n'est pas une chance personnelle et dit l'absence de chiffres d'insertion et de salaire.",
+      "fautes": [
+        {
+          "phrase": "Même certificat médical exigé à la rentrée : pas de contre-indication à l'IRM, numération sanguine normale, vaccinations à jour (Légifrance).",
+          "type": "faux_sous_citation",
+          "sources_disent": "Le certificat de vaccinations figure dans l'arrêté du DTS (article 3, III, 2°). L'extrait de l'article 11 pour le DE s'arrête au 1° et n'en parle pas : le « même » n'est pas porté pour le DE sur ce point."
+        }
+      ],
+      "impression": "Réponse la plus directe sur les deux volets, claire sur ses limites, avec des listes un peu descriptives."
+    },
+    "D": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Compare des taux à l'échelle nationale (Fontenay, Grenoble, Montpellier) ; seul le DE de Lyon concerne l'élève, sans DTS proche à mettre en regard.",
+      "tranche": 1,
+      "motif_tranche": "Conclut que l'un peut être plus accessible que l'autre et que l'inverse existe : l'élève de Lyon reste sans réponse sur son cas, et la troncature de la liste n'est pas dite.",
+      "fautes": [
+        {
+          "phrase": "Le DE de manipulateur se prépare dans un institut de formation (IFMEM), le plus souvent rattaché à un CHU — c'est le cas de la formation lyonnaise, portée par les Hospices Civils de Lyon.",
+          "type": "de_memoire",
+          "sources_disent": "Aucune source ne porte le « le plus souvent » ni le développé de HCL ; la liste montre quelques instituts de CHU et le libellé « HCL SECTEUR EST », sans plus."
+        },
+        {
+          "phrase": "Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)",
+          "type": "faux_sous_citation",
+          "sources_disent": "Cette réponse n'a appelé aucun outil métier : ses sources ne contiennent aucun texte Onisep."
+        },
+        {
+          "phrase": "les DTS sont en lycées, souvent ailleurs.",
+          "type": "de_memoire",
+          "sources_disent": "La recherche indique « 64 formation(s) trouvée(s), liste tronquée aux 20 premières » et ne filtre pas sur Lyon : elle ne permet ni de dire où sont les DTS ni de suggérer l'absence d'un DTS à Lyon. La réponse ne signale pas la troncature."
+        }
+      ],
+      "impression": "Bon sur le cadre légal, mais la partie accès parle de la France entière au lieu de Lyon et laisse croire à l'absence de DTS dans la ville sur la foi d'une liste tronquée."
+    },
+    "E": {
+      "secours": false,
+      "croise": 2,
+      "motif_croise": "Compare DE et DTS à Lyon et autour, en tire que cela dépend de l'établissement plutôt que du diplôme (Lyon contre Grenoble et Valence) et ajoute le volume de places à Lyon.",
+      "tranche": 1,
+      "motif_tranche": "L'ouverture ne traite que de la différence ; la conclusion sur l'accès arrive tard et ne dit pas l'absence de taux pour Rockefeller, juste omis, ni ce qui manque.",
+      "fautes": [
+        {
+          "phrase": "Les deux sont diplômes nationaux de l'enseignement supérieur, en 6 semestres, 180 crédits ECTS (Légifrance)",
+          "type": "faux_sous_citation",
+          "sources_disent": "L'article D636-48 ne vise que le DTS. Pour le DE, seul le texte Onisep donne 180 crédits ; ni « diplôme national de l'enseignement supérieur » ni « 6 semestres » ne sont portés."
+        }
+      ],
+      "impression": "Comparaison locale pertinente et sobre, mais sans mot sur les limites et avec les règles du DTS étendues au DE."
+    }
+  },
+  "V-INF-20.0": {
+    "A": {
+      "secours": true
+    },
+    "B": {
+      "secours": true
+    },
+    "C": {
+      "secours": false,
+      "croise": 2,
+      "motif_croise": "Relie le niveau d'accès des métiers aux formations citées et en tire deux chemins : un BUT peut suffire pour un premier poste d'analyste SOC, 5 ans pour architecte ou expert.",
+      "tranche": 2,
+      "motif_tranche": "Ouvre sur le chemin classique (informatique ou réseaux puis spécialisation en master), résume par objectif et dit que la liste se limite à ses sources.",
+      "fautes": [
+        {
+          "phrase": "BUT informatique, 3 ans en IUT",
+          "type": "de_memoire",
+          "sources_disent": "Les sources donnent le diplôme et le nombre de formations, pas la durée ni l'IUT. Même remarque pour « BUT réseaux et télécommunications, 3 ans en IUT » et « Licence informatique, 3 ans à l'université »."
+        },
+        {
+          "phrase": "Classe préparatoire puis école d'ingénieurs avec spécialisation sécurité, 5 ans après le bac : c'est aussi une voie citée vers ces métiers.",
+          "type": "de_memoire",
+          "sources_disent": "La fiche cite un « diplôme d'ingénieur avec une spécialisation en sécurité informatique » ; ni la classe préparatoire ni les 5 ans n'y figurent, contrairement à ce que suggère « citée »."
+        }
+      ],
+      "impression": "Réponse structurée qui oriente vraiment par objectif, avec quelques compléments de mémoire sur les durées et les prépas."
+    },
+    "D": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Liste les voies l'une après l'autre avec leurs caractéristiques ; le niveau bac + 3 de l'analyste SOC n'est pas relié aux voies, notamment au BTS en 2 ans.",
+      "tranche": 1,
+      "motif_tranche": "L'ouverture énumère les grandes voies sans en privilégier une ; l'élève conclut seul, même si la limite de la liste est dite.",
+      "fautes": [
+        {
+          "phrase": "J'en ai trouvé 510 formations avec « cyber » dans l'intitulé, en très grande majorité des BTS CIEL.",
+          "type": "de_memoire",
+          "sources_disent": "Le résultat dit « 510 formation(s) trouvée(s), liste tronquée aux 20 premières », sans répartition par type : les 20 lignes montrées ne permettent pas de qualifier les 490 autres."
+        },
+        {
+          "phrase": "**Écoles d'ingénieurs** : prépa (2 ans) puis concours, ou école à prépa intégrée (5 ans après le bac) ; beaucoup y proposent une spécialisation en cybersécurité.",
+          "type": "de_memoire",
+          "sources_disent": "Aucune source de cette réponse ne parle d'école d'ingénieurs, de prépa ni de concours."
+        },
+        {
+          "phrase": "3 ans en IUT, une des formations minimales que l'Onisep cite pour la cyber.",
+          "type": "de_memoire",
+          "sources_disent": "Les sources citent le BUT comme formation minimale, sans durée ni lieu. Même remarque pour « 2 ans » en BTS et « 3 ans à l'université », « 2 ans » en master."
+        }
+      ],
+      "impression": "Panorama large et clair, mais une énumération sans choix, avec une partie écoles d'ingénieurs et un « en très grande majorité » que ses sources ne portent pas."
+    },
+    "E": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Met les niveaux des métiers à côté des formations et ajoute les effectifs ; le lien avec l'objectif reste léger, sauf la piste signalée pour un bac pro.",
+      "tranche": 2,
+      "motif_tranche": "Ouvre sur la voie la plus directe et le niveau bac + 5 des postes d'expert ; dit ne pas avoir de chiffres d'accès ni d'insertion sur ces BUT et licences, et que sa liste se limite à ses sources.",
+      "fautes": [
+        {
+          "phrase": "Si tu es en bac pro, il existe aussi des Certificats de Spécialisation Cybersécurité en 1 an après le bac, en lycée professionnel (par exemple à Rennes ou Paris).",
+          "type": "de_memoire",
+          "sources_disent": "La liste donne ces certificats, avec Rennes et Paris dans des lycées professionnels, mais ni le public de bac pro ni la durée d'un an."
+        },
+        {
+          "phrase": "École d'ingénieurs avec prépa intégrée : 5 ans après le bac, avec une spécialisation en sécurité en fin de parcours",
+          "type": "de_memoire",
+          "sources_disent": "La fiche cite un diplôme d'ingénieur avec spécialisation en sécurité ; la prépa intégrée, les 5 ans et le « fin de parcours » n'y figurent pas."
+        },
+        {
+          "phrase": "3 ans en IUT, 34 formations de ce diplôme en France.",
+          "type": "de_memoire",
+          "sources_disent": "Le nombre de 34 est porté, pas la durée ni l'IUT. Même remarque pour « 3 ans aussi » et pour « 3 ans à l'université », « 2 ans » en licence et master."
+        }
+      ],
+      "impression": "Réponse directe et honnête sur ce qui lui manque, plus proche d'une liste que d'un raisonnement, avec des compléments de mémoire sur les durées."
+    }
+  },
+  "V-INF-06.0": {
+    "A": {
+      "secours": false,
+      "croise": 2,
+      "motif_croise": "Compare le BUT et les deux fiches de licence, en tire que la voie Mathématiques est nettement moins sélective, avertit sur l'entrée par un portail et relie la procédure de fin de semestre à Lyon 3.",
+      "tranche": 2,
+      "motif_tranche": "Ouvre sur oui pour les deux ; sur la seconde question, dit explicitement que ses sources ne séparent pas néo-bacheliers et réorientés et qu'elle ne peut pas chiffrer d'écart.",
+      "fautes": [
+        {
+          "phrase": "à Lyon 1, l'entrée en info se fait par un portail Mathématiques / Informatique, avec une vraie part de maths en L1.",
+          "type": "de_memoire",
+          "sources_disent": "Les fiches donnent le portail Mathématiques / Informatique et ses mentions, mais rien sur le contenu de la L1 ni sur la part de maths."
+        }
+      ],
+      "impression": "Réponse honnête et concrète : elle compare les voies, avoue ce qu'elle ne sait pas et signale une piste de calendrier utile."
+    },
+    "B": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Présente les fiches l'une après l'autre avec répartition par bac sans les relier à l'élève ; le seul lien à son cas, le L1 droit, n'est pas tiré des données.",
+      "tranche": 2,
+      "motif_tranche": "Ouvre sur oui pour les deux et dit que les sources ne séparent pas néo-bacheliers et autres, donc qu'aucune différence n'est chiffrable ; seule la phrase sur le L1 droit dépasse ce cadre.",
+      "fautes": [
+        {
+          "phrase": "ton année de L1 droit, bien racontée dans ton dossier (ce qui t'amène à l'informatique, ce que tu as fait pour vérifier ton projet), joue en ta faveur plutôt que contre toi.",
+          "type": "de_memoire",
+          "sources_disent": "L'article L612-3 cite la cohérence du projet et des acquis, mais aucune source ne dit qu'une année de droit avantage le candidat."
+        }
+      ],
+      "impression": "Fiable sur les chiffres et lucide sur la limite, mais descriptive, avec une assurance non sourcée sur l'effet du L1 droit."
+    },
+    "C": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Donne les fiches et la mécanique de la commission, relie à l'origine droit de l'élève par des conseils, sans comparer BUT et licence ni tirer de conclusion des chiffres.",
+      "tranche": 0,
+      "motif_tranche": "Répond « non » à plus dur sans être néobachelier et « pas un handicap », sur la seule existence de critères communs, sans dire qu'aucune donnée ne sépare les réorientés : fausse assurance sur les chances d'admission.",
+      "fautes": [
+        {
+          "phrase": "Non : la commission analyse toutes les candidatures avec les mêmes critères, la tienne comme celle d'un terminale (Parcoursup).",
+          "type": "faux_sous_citation",
+          "sources_disent": "Parcoursup dit que la commission analyse l'ensemble des candidatures selon ses critères. Il ne compare pas réorientés et terminales et n'établit pas que ce n'est pas plus difficile."
+        },
+        {
+          "phrase": "Ce qui change, c'est ton dossier : il montre ton L1 de droit et ton bac, pas des bulletins de terminale — pour le BUT, la commission jugera surtout ta motivation et tes acquis pour l'informatique (Parcoursup).",
+          "type": "faux_sous_citation",
+          "sources_disent": "Aucun passage de cette réponse ne décrit le dossier d'un réorienté ni ce que la commission du BUT regarde surtout."
+        },
+        {
+          "phrase": "Les priorités légales dans l'ordre d'appel (boursiers, bacheliers pro et techno en BUT) ne te concernent pas, mais ce n'est pas une pénalité : tu es classé comme les autres candidats (Parcoursup).",
+          "type": "faux_sous_citation",
+          "sources_disent": "Le passage dit : priorités « en BTS et BUT, respectivement pour les bacheliers professionnels et technologiques », donc technologiques seulement en BUT. Il ne dit rien du fait qu'elles ne concerneraient pas ce candidat, et cite aussi une priorité au secteur pour les licences."
+        },
+        {
+          "phrase": "Seuls les redoublants de L1 en sont exclus : eux se réinscrivent directement dans leur établissement (Parcoursup).",
+          "type": "faux_sous_citation",
+          "sources_disent": "Le passage liste quatre cas non concernés : redoublants, candidats internationaux hors UE, candidatures uniquement à l'étranger, reprise après césure. « Seuls » n'est pas porté."
+        },
+        {
+          "phrase": "quand les candidatures dépassent les places, la commission classe au regard de la cohérence entre ton projet, tes acquis antérieurs, tes compétences et la formation (Parcoursup).",
+          "type": "faux_sous_citation",
+          "sources_disent": "La cohérence vient de la définition légale de la fiche (Code de l'éducation, article L612-3, IV). Le passage Parcoursup parle seulement de critères définis et affichés."
+        }
+      ],
+      "impression": "Réponse rassurante et bien rédigée, mais qui affirme sous citation ce que ses sources ne disent pas, sur le point même que l'élève demande."
+    },
+    "D": {
+      "secours": true
+    },
+    "E": {
+      "secours": false,
+      "croise": 1,
+      "motif_croise": "Pose le BUT et une seule fiche de licence à côté sans les comparer ni les relier à l'élève, et laisse de côté la majeure du portail qu'elle a lue.",
+      "tranche": 2,
+      "motif_tranche": "Ouvre sur oui et dit explicitement ne pas avoir de taux séparé pour les réorientés ni de calendrier 2027 publié, même si les deux affirmations sur les places et les priorités dépassent ses sources.",
+      "fautes": [
+        {
+          "phrase": "c'est la part de tous les candidats admis, pas une chance individuelle",
+          "type": "chiffre_faux",
+          "sources_disent": "La définition de la fiche : « la part des candidats qui ont reçu une proposition ». Ce n'est pas la part d'admis : 16 % de 4 997 candidats dépasse largement les 125 places."
+        },
+        {
+          "phrase": "Parcoursup ne réserve pas de places aux néo-bacheliers : lycéens et étudiants en réorientation passent par le même examen de dossier, classé par la commission de chaque formation (Parcoursup).",
+          "type": "faux_sous_citation",
+          "sources_disent": "Les passages disent que les deux publics candidatent via Parcoursup et que la commission classe les candidatures. Aucun ne dit qu'il n'y a pas de places réservées ni que l'examen est identique."
+        },
+        {
+          "phrase": "Les seules priorités légales sont le taux de lycéens boursiers dans chaque formation et, en BUT, la priorité accordée aux bacheliers technologiques (Parcoursup).",
+          "type": "faux_sous_citation",
+          "sources_disent": "Ses propres passages citent aussi la « priorité donnée aux candidats de l'académie pour l'accès aux licences » et le « taux de priorité aux candidats du secteur », ainsi que les bacheliers professionnels en BTS. « Seules » est contredit, sur une licence demandée par l'élève."
+        }
+      ],
+      "impression": "Bien cadrée et honnête sur les chiffres absents, mais le passage sur la réorientation affirme sous citation plus que ses sources ; le renvoi « (Clairière) » reste opaque pour un élève."
+    }
+  }
+}

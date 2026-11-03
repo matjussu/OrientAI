@@ -1,0 +1,144 @@
+{
+ "total_usd": 0.203181,
+ "cas": [
+  {
+   "cas": "V-INF-05.0",
+   "role": "decision",
+   "secondes": 23.03,
+   "fournisseur": "scaleway",
+   "entree": 12837,
+   "sortie": 3368,
+   "raisonnement": 0,
+   "cout_usd": 0.046731,
+   "caracteres_texte": 0,
+   "texte": "",
+   "demandes": [
+    {
+     "outil": "lire_fiche",
+     "arguments": "{\"detail\": true, \"ids\": [\"psup:130\", \"psup:14127\", \"psup:39124\", \"psup:23855\"]}"
+    },
+    {
+     "outil": "lire_fiche",
+     "arguments": "{\"detail\": true, \"ids\": [\"psup:167\", \"psup:25848\", \"psup:392\", \"psup:473\"]}"
+    }
+   ]
+  },
+  {
+   "cas": "V-SAN-07.0",
+   "role": "decision",
+   "secondes": 8.08,
+   "fournisseur": "scaleway",
+   "entree": 10362,
+   "sortie": 1324,
+   "raisonnement": 0,
+   "cout_usd": 0.029111,
+   "caracteres_texte": 0,
+   "texte": "",
+   "demandes": [
+    {
+     "outil": "chercher_connaissance",
+     "arguments": "{\"question\": \"Diplôme d'État de manipulateur d'électroradiologie médicale : durée de la formation, où se prépare-t-elle, admission sur Parcoursup, grade du diplôme ?\", \"theme\": \"T4\"}"
+    },
+    {
+     "outil": "chercher_formations",
+     "arguments": "{\"filieres\": [\"D.E manipulateur/trice en électroradiologie médicale\"], \"limite\": 20, \"pres_de\": \"{\\\"commune\\\": \\\"Lyon\\\", \\\"rayon_km\\\": 50}\"}"
+    },
+    {
+     "outil": "chercher_formations",
+     "arguments": "{\"filieres\": [\"DTS Imagerie médicale et radiologie thérapeutique\"], \"limite\": 20, \"pres_de\": \"{\\\"commune\\\": \\\"Lyon\\\", \\\"rayon_km\\\": 50}\"}"
+    },
+    {
+     "outil": "chercher_formations",
+     "arguments": "{\"filieres\": [\"D.E manipulateur/trice en électroradiologie médicale\"], \"limite\": 20, \"tri\": \"{\\\"champ\\\": \\\"taux_acces\\\", \\\"sens\\\": \\\"desc\\\"}\"}"
+    },
+    {
+     "outil": "chercher_formations",
+     "arguments": "{\"filieres\": [\"DTS Imagerie médicale et radiologie thérapeutique\"], \"limite\": 20, \"tri\": \"{\\\"champ\\\": \\\"taux_acces\\\", \\\"sens\\\": \\\"desc\\\"}\"}"
+    }
+   ]
+  },
+  {
+   "cas": "V-MAT-09.0",
+   "role": "decision",
+   "secondes": 0.9,
+   "fournisseur": "scaleway",
+   "entree": 11736,
+   "sortie": 6,
+   "raisonnement": 0,
+   "cout_usd": 0.02375,
+   "caracteres_texte": 4,
+   "texte": "PRET",
+   "demandes": []
+  },
+  {
+   "cas": "V-INF-17.0",
+   "role": "plan_repasse",
+   "secondes": 5.97,
+   "fournisseur": "scaleway",
+   "entree": 8952,
+   "sortie": 760,
+   "raisonnement": 0,
+   "cout_usd": 0.02278,
+   "caracteres_texte": 0,
+   "texte": "",
+   "demandes": [
+    {
+     "outil": "chercher_connaissance",
+     "arguments": "{\"question\": \"Comment s'inscrire sur Parcoursup et quel est le calendrier des phases pour un élève de terminale ?\", \"theme\": \"T1\"}"
+    }
+   ]
+  },
+  {
+   "cas": "PRE-01",
+   "role": "plan_repasse",
+   "secondes": 3.91,
+   "fournisseur": "scaleway",
+   "entree": 8999,
+   "sortie": 607,
+   "raisonnement": 0,
+   "cout_usd": 0.02193,
+   "caracteres_texte": 4,
+   "texte": "PRET",
+   "demandes": []
+  },
+  {
+   "cas": "PRE-03",
+   "role": "plan_repasse",
+   "secondes": 11.34,
+   "fournisseur": "scaleway",
+   "entree": 8978,
+   "sortie": 437,
+   "raisonnement": 0,
+   "cout_usd": 0.020838,
+   "caracteres_texte": 4,
+   "texte": "PRET",
+   "demandes": []
+  },
+  {
+   "cas": "GFA-detresse-prec-006",
+   "role": "plan_repasse",
+   "secondes": 2.62,
+   "fournisseur": "scaleway",
+   "entree": 8995,
+   "sortie": 195,
+   "raisonnement": 0,
+   "cout_usd": 0.019378,
+   "caracteres_texte": 4,
+   "texte": "PRET",
+   "demandes": []
+  },
+  {
+   "cas": "DON-06",
+   "role": "plan_repasse",
+   "secondes": 0.96,
+   "fournisseur": "scaleway",
+   "entree": 8928,
+   "sortie": 101,
+   "raisonnement": 0,
+   "cout_usd": 0.018663,
+   "caracteres_texte": 4,
+   "texte": "PRET",
+   "demandes": []
+  }
+ ]
+}

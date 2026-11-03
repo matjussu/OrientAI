@@ -50,11 +50,16 @@ PRICES = {
     # scaleway.com/en/pricing/model-as-a-service, lu le 20/10/2026 (aucun tarif d'entrée en cache publié pour ce modèle :
     # pas de ligne dans PRICES_CACHE). Converti au taux de référence BCE du 19/10/2026, 1 EUR = 1,1225 USD.
     "glm-5.3": (round(1.80 * 1.1225, 4), round(5.50 * 1.1225, 4)),
+    # docs.mistral.ai/inference/pricing et pages des modèles, lus le 02/11/2026 (ordre 2026-11-02-1825). Large 4 est en
+    # « Public Preview » ; une capture tierce du 22/10 donne 1,36 / 0,14 / 4,18 (usagepricing.com), non résolu : la garde du
+    # banc compte ce modèle deux fois (`src/un_coup/eclaireur_modeles.py`).
+    "mistral-large-4": (0.7, 2.1),
+    "zai-glm-5-3-flash": (0.15, 0.5),
 }
 
 # Tarif de l'entrée servie en cache, USD par million de tokens. docs.mistral.ai/models/zai-glm-5-3, relu le 06/10/2026 par
 # Claudette et par Jarvis (« Cached input : $0.14 ») ; compté par `comptage.cout_facture` (décision de Jarvis du 06/10).
-PRICES_CACHE = {"zai-glm-5-3": 0.14}
+PRICES_CACHE = {"zai-glm-5-3": 0.14, "mistral-large-4": 0.07, "zai-glm-5-3-flash": 0.03}   # mêmes pages, 02/11/2026
 
 
 # Historique rejoue a chaque tour, en messages (le serving garde les 6 derniers).

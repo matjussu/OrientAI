@@ -1,0 +1,53 @@
+== 1. Superviseur : plafond 0, enfant tué par SIGKILL au démarrage, tag jetable
+Tue Nov  3 17:57:53 CET 2026
+Mem:            5927        3123         729           4        2274        2804
+superviseur 198958, enfant 198960, tué
+code de sortie du superviseur : 1
+src_v2_sha e9f4e54923d4, base 2e86c1b31161 ; montage bh, 191 tours, plafond 0.00 USD au prix catalogue UE
+  journal : 0 tours déjà joués, 0 chute(s), 0.0000 USD comptés sur 0.00
+{"tours_joues": 0, "chutes": 0, "garde_usd": 0.0, "plafond_usd": 0.0, "arret": "plafond : 0.0000 USD comptés + 0.1200 pour le tour suivant > 0.00"}
+superviseur : le banc est tombé (code -9), essai 1 sur 6
+etats
+lancements.jsonl
+runs.jsonl
+tours.jsonl
+   1 results/un_coup/_temoin_sup/lancements.jsonl
+   1 results/un_coup/_temoin_sup/runs.jsonl
+   0 results/un_coup/_temoin_sup/tours.jsonl
+   2 total
+tours prévus 191 ; montage bh ; empreintes {'src_v2_sha': 'e9f4e54923d4', 'prompt_fichier_sha': '8c50fd5d2442', 'base_sha_fichier': '2e86c1b31161', 'corpus_sha': 'feb4fb4806ed'} ; limite 210.0 ; vérificateur observation ; code {'git_commit': '2d1c5a589a529733cda8517e2164f16420405a52', 'git_dirty': False} ; arrêt plafond : 0.0000 USD comptés + 0.1200 pour le tour suivant > 0.00
+
+== 2. Tour réel de contrôle : NON joué (refusé par le filtre d'autorisation de la session). Ce qui le remplace, sans appel au modèle :
+
+== 3. Reprise sur un vrai journal : les 5 tours bh de la sonde copiés dans un tag jetable, plafond 0, aucun appel
+Tue Nov  3 17:59:55 CET 2026
+5 tours copiés, plus une ligne coupée
+src_v2_sha e9f4e54923d4, base 2e86c1b31161 ; montage bh, 191 tours, plafond 0.00 USD au prix catalogue UE
+  journal : 5 tours déjà joués, 0 chute(s), 0.3594 USD comptés sur 0.00
+{"tours_joues": 0, "chutes": 0, "garde_usd": 0.359367, "plafond_usd": 0.0, "arret": "plafond : 0.3594 USD comptés + 0.1200 pour le tour suivant > 0.00"}
+code 1
+     5 results/un_coup/_temoin_rep/tours.jsonl
+     1 results/un_coup/_temoin_rep/tours.jsonl.coupe
+     6 total
+état réel relu N-04__bh.pkl : 2 messages, 1 message élève, 10 ids
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+IndexError: list index out of range
+
+== 4. Sorties : lire_banc sur le journal réel de la sonde (marquage de relecture, références)
+20 tours ; 4 montage(s) : ('bh', 'ah', 'bm', 'am')
+Coûts estimés par jetons, pas la facture. Prix doc : 0,7 ; 0,07 ; 2,1. Catalogue : 1,36 ; 0,14 ; 4,18 (tiers, non confirmé). UE : +10 % sur tout, supposé. Aucun verdict ici.
+
+Relecture : {"a_relire": 5, "a_ne_pas_relire": 0, "ecarts_de_routage_avec_la_recette": {"court_circuit_ici_seulement": [], "court_circuit_a_la_recette_seulement": []}}
+
+V-INF-05.0 sonde a_relire True [('bh', 2409), ('ah', 3812), ('bm', 2145), ('am', 2644), ('ref_v2t', 13641)]
+V-SAN-07.0 sonde a_relire True [('bh', 3873), ('ah', 3886), ('bm', 3105), ('am', 3979), ('ref_v2t', 2886)]
+
+== 5. Clés, sans appel payant : GET /v1/models, statuts seulement
+mistral 200 ; scaleway 200
+
+== 3 bis. Correction du témoin : la ligne ci-dessus a planté sur un état du banc de ce matin, qui n'est plus sur le disque (mon script, pas le lanceur). Rejoué :
+tour 2 fictif de N-04 : état relu par EtatsSurs, 2 messages, 10 ids
+état absent refusé : ABSENT.1 bh : état du tour précédent absent (results/un_coup
+artefacts sur un vrai tour bh : complet ; contrôle du tour : rien
+état de 2e tour réel : non relu ici. Mécanisme joué en réel au banc du 03/11 (classe Etats, même pickle) sur N-01, N-11, N-12 ; EtatsSurs testé avec la vraie EtatConversation (tests R1, R2).

@@ -1,0 +1,82 @@
+Lenteur du combo. Un tirage par tour : des ordres de grandeur.
+
+1. Où part le temps d'un tour
+
+| Jeu | tours | durée médiane | somme (s) | plan médian | décision médiane | rédaction médiane | part de la décision dans la somme | coût moyen | hors appels au modèle (filtre, outils) |
+|---|---|---|---|---|---|---|---|---|---|
+| m, 12 anciennes, 02/11 (sans décision) | 12 | 17.3 | 271 | 5.7 | 0.0 | 9.4 | 0 % | 0.0301 | 6 % |
+| ch, 12 anciennes, 03/11 | 12 | 37.6 | 462 | 8.2 | 14.8 | 7.2 | 43 % | 0.0749 | 5 % |
+| cm, 12 anciennes, 03/11 | 12 | 58.3 | 926 | 11.0 | 11.2 | 33.0 | 27 % | 0.0832 | 3 % |
+| ch, 15 neufs | 15 | 45.4 | 990 | 10.3 | 18.6 | 7.1 | 48 % | 0.078 | 20 % |
+| cm, 15 neufs | 15 | 76.8 | 1048 | 5.4 | 17.0 | 22.4 | 41 % | 0.0801 | 4 % |
+
+2. Appels : durée, jetons de sortie, débit
+
+| Jeu | Appel | n | durée médiane ; max (s) | sortie médiane ; max | entrée moyenne | jetons de sortie par seconde |
+|---|---|---|---|---|---|---|
+| m 02/11, anciennes | plan | 12 | 5.7 ; 24.78 | 1007.0 ; 4524 | 8797 | 183 |
+| m 02/11, anciennes | redaction+redaction_apres_relance | 17 | 7.5 ; 22.11 | 927 ; 2389 | 10788 | 109 |
+| ch anciennes | plan | 12 | 8.2 ; 32.03 | 1415.5 ; 7156 | 8797 | 177 |
+| ch anciennes | decision | 12 | 14.8 ; 59.91 | 2062.5 ; 12301 | 11954 | 177 |
+| ch anciennes | redaction+redaction_apres_relance | 12 | 7.2 ; 17.89 | 1000.0 ; 2047 | 10846 | 129 |
+| cm anciennes | plan | 12 | 11.0 ; 36.11 | 2100.5 ; 4695 | 8797 | 158 |
+| cm anciennes | decision | 12 | 11.2 ; 75.89 | 1217.0 ; 13700 | 12694 | 170 |
+| cm anciennes | redaction+redaction_apres_relance | 12 | 33.0 ; 108.87 | 5101.0 ; 12381 | 9657 | 148 |
+| ch neufs | plan | 15 | 10.3 ; 39.96 | 932 ; 6468 | 8961 | 114 |
+| ch neufs | decision | 15 | 18.6 ; 111.2 | 1987 ; 12766 | 11409 | 129 |
+| ch neufs | redaction+redaction_apres_relance | 14 | 7.2 ; 19.33 | 928.0 ; 2510 | 11100 | 137 |
+| cm neufs | plan | 15 | 5.4 ; 57.03 | 822 ; 10657 | 8998 | 155 |
+| cm neufs | decision | 15 | 17.0 ; 103.28 | 2492 ; 16384 | 11409 | 138 |
+| cm neufs | redaction+redaction_apres_relance | 15 | 22.4 ; 59.96 | 5309 ; 14813 | 10750 | 200 |
+
+3. Mêmes 12 questions : le 02/11 sans décision, le 03/11 avec
+
+| Question | m : durée, plan, relance | ch : durée, plan, décision, rédaction | cm : durée, plan, décision, rédaction |
+|---|---|---|---|
+| V-INF-01.0 | 24.36 ; 4.2 ; oui | 50.35 ; 15.8 ; 14.6 ; 17.9 | 73.14 ; 23.3 ; 5.9 ; 40.7 |
+| V-SAN-03.0 | 10.49 ; 2.0 ; non | 37.93 ; 5.3 ; 25.6 ; 4.7 | 39.63 ; 8.6 ; 15.8 ; 13.4 |
+| V-INF-17.0 | 17.06 ; 8.7 ; non | 44.59 ; 27.1 ; 11.4 ; 4.1 | 43.53 ; 8.7 ; 16.8 ; 16.1 |
+| V-INF-08.0 | 14.11 ; 4.3 ; non | 31.01 ; 13.6 ; 6.4 ; 8.8 | 133.32 ; 9.2 ; 40.9 ; 82.0 |
+| V-MAT-15.0 | 43.89 ; 24.1 ; oui | 39.62 ; 8.1 ; 16.1 ; 13.1 | 96.24 ; 21.0 ; 42.7 ; 30.5 |
+| V-SAN-07.0 | 51.7 ; 24.8 ; oui | 37.3 ; 11.5 ; 15.0 ; 8.7 | 41.2 ; 20.2 ; 3.8 ; 15.3 |
+| V-INF-20.0 | 16.57 ; 5.4 ; oui | 14.9 ; 5.8 ; 2.4 ; 5.7 | 79.4 ; 16.5 ; 6.5 ; 54.6 |
+| V-INF-06.0 | 25.47 ; 11.5 ; non | 67.12 ; 32.0 ; 16.9 ; 16.1 | 199.31 ; 12.8 ; 75.9 ; 108.9 |
+| V-SAN-20.0 | 17.52 ; 7.2 ; non | 35.5 ; 8.4 ; 18.3 ; 4.8 | 37.19 ; 4.2 ; 5.1 ; 23.6 |
+| V-MAT-14.0 | 12.61 ; 5.9 ; non | 17.22 ; 3.8 ; 7.0 ; 5.5 | 27.22 ; 4.2 ; 2.4 ; 19.9 |
+| V-INF-05.0 | 28.41 ; 2.5 ; oui | 74.95 ; 4.0 ; 59.9 ; 9.3 | 113.72 ; 36.1 ; 27.9 ; 47.7 |
+| V-MAT-09.0 | 9.19 ; 3.0 ; non | 11.43 ; 3.4 ; 3.3 ; 3.6 | 42.54 ; 4.0 ; 2.1 ; 35.4 |
+
+Sur ces 12 questions, somme des durées : m 271 s, ch 462 s, écart 191 s.
+- décision : +197 s ;
+- plan : +35 s (104 s le 02/11, 139 s le 03/11) ;
+- rédaction : -48 s (150 s, 102 s) ;
+- reste (outils, filtre, relances d'appel) : +6 s.
+
+4. Neufs contre anciennes, même bras, même jour
+
+| Bras | durée médiane anciennes | durée médiane neufs | séries demandées anciennes | séries demandées neufs |
+|---|---|---|---|---|
+| ch | 37.6 | 45.4 | 9 sur 12 | 11 sur 15 |
+| cm | 58.3 | 76.8 | 7 sur 12 | 8 sur 15 |
+
+5. Les 10 plus longs appels de GLM
+
+| Secondes | Tour | Bras | Appel | Sortie | Entrée |
+|---|---|---|---|---|---|
+| 111.2 | N-03.0 | ch | decision | 12766 | 9925 |
+| 103.28 | N-11.1 | cm | decision | 16384 | 11673 |
+| 77.39 | N-11.0 | ch | decision | 12488 | 12979 |
+| 75.89 | V-INF-06.0 | cm | decision | 13700 | 16510 |
+| 64.96 | N-01.0 | cm | decision | 9941 | 10796 |
+| 59.91 | V-INF-05.0 | ch | decision | 12301 | 12173 |
+| 57.33 | N-05.0 | cm | decision | 5555 | 10993 |
+| 57.03 | N-11.0 | cm | plan | 10657 | 8781 |
+| 47.53 | N-11.1 | ch | decision | 8352 | 11624 |
+| 44.2 | N-09.0 | ch | decision | 6146 | 11428 |
+
+6. Coût, 54 tours du combo
+
+- total 4.2704 USD, soit 0.0791 par tour ;
+- plan 1.5687 USD (0.029 par appel) ;
+- décision 2.5095 USD (0.0465 par appel), dont entrée 1.2892 ;
+- le reste (Flash, filtre, embedding) 0.1922 USD.

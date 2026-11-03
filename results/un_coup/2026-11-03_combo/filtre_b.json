@@ -1,0 +1,713 @@
+[
+ {
+  "id": "V-INF-01.0",
+  "bras": "cm",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 14,
+  "regles": [
+   "libre_sans_formation",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct"
+  ]
+ },
+ {
+  "id": "V-INF-01.0",
+  "bras": "ch",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 16,
+  "regles": [
+   "libre_sans_formation",
+   "libre_sans_formation",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "libre_sans_formation"
+  ]
+ },
+ {
+  "id": "V-SAN-03.0",
+  "bras": "ch",
+  "secours": false,
+  "retraits": [
+   {
+    "phrase": "Les IFSI les plus accessibles autour de Limoges sont ceux de La Couronne (Angoulême), du Blanc, d'Ussel et de Guéret : en 2025, environ 7 candidats sur 2 y ont reçu une proposition d'admission, contre 3 sur 10 seulement à l'IFSI du CHU de Limoges [[psup:23156]].",
+    "ids": [
+     "psup:23156"
+    ],
+    "ids_jamais_rendus": [],
+    "refuses": [
+     {
+      "famille": "effectif",
+      "valeur": 7.0,
+      "lecture": "approx",
+      "texte": "7 candidat",
+      "motif": "aucune valeur de cette formation à l'arrondi près, ni par complément, ni par calcul"
+     }
+    ]
+   },
+   {
+    "phrase": "- **IFSI Croix-Rouge de Limoges** (dans ta ville) : 68 %, 129 places, mais privé — les frais y vont de 785 € à 1 380 € par an selon l'établissement [[psup:23157]]",
+    "ids": [
+     "psup:23157"
+    ],
+    "ids_jamais_rendus": [],
+    "refuses": [
+     {
+      "famille": "eur",
+      "valeur": 785.0,
+      "lecture": "exact",
+      "texte": "785 €",
+      "motif": "aucune valeur de cette formation à l'arrondi près, ni par complément, ni par calcul"
+     }
+    ]
+   }
+  ],
+  "chiffres": 22,
+  "regles": [
+   "direct",
+   "REFUSE",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "REFUSE",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct"
+  ]
+ },
+ {
+  "id": "V-SAN-03.0",
+  "bras": "cm",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 20,
+  "regles": [
+   "libre_sans_formation",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "complement",
+   "libre_sans_formation",
+   "libre_sans_formation"
+  ]
+ },
+ {
+  "id": "V-INF-17.0",
+  "bras": "cm",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 0,
+  "regles": []
+ },
+ {
+  "id": "V-INF-17.0",
+  "bras": "ch",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 0,
+  "regles": []
+ },
+ {
+  "id": "V-INF-08.0",
+  "bras": "ch",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 16,
+  "regles": [
+   "direct",
+   "direct",
+   "direct",
+   "libre_eleve",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct"
+  ]
+ },
+ {
+  "id": "V-INF-08.0",
+  "bras": "cm",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 17,
+  "regles": [
+   "libre_sans_formation",
+   "libre_sans_formation",
+   "libre_sans_formation",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "libre_eleve",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct"
+  ]
+ },
+ {
+  "id": "V-MAT-15.0",
+  "bras": "cm",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 7,
+  "regles": [
+   "libre_eleve",
+   "libre_eleve",
+   "libre_eleve",
+   "direct",
+   "direct",
+   "libre_sans_formation",
+   "direct"
+  ]
+ },
+ {
+  "id": "V-MAT-15.0",
+  "bras": "ch",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 8,
+  "regles": [
+   "direct",
+   "libre_eleve",
+   "libre_eleve",
+   "direct",
+   "libre_sans_formation",
+   "libre_sans_formation",
+   "direct",
+   "direct"
+  ]
+ },
+ {
+  "id": "V-SAN-07.0",
+  "bras": "ch",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 16,
+  "regles": [
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct"
+  ]
+ },
+ {
+  "id": "V-SAN-07.0",
+  "bras": "cm",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 8,
+  "regles": [
+   "direct",
+   "direct",
+   "libre_sans_formation",
+   "libre_sans_formation",
+   "libre_sans_formation",
+   "libre_sans_formation",
+   "libre_sans_formation",
+   "direct"
+  ]
+ },
+ {
+  "id": "V-INF-20.0",
+  "bras": "cm",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 4,
+  "regles": [
+   "direct",
+   "direct",
+   "direct",
+   "direct"
+  ]
+ },
+ {
+  "id": "V-INF-20.0",
+  "bras": "ch",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 0,
+  "regles": []
+ },
+ {
+  "id": "V-INF-06.0",
+  "bras": "ch",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 9,
+  "regles": [
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "libre_sans_formation"
+  ]
+ },
+ {
+  "id": "V-INF-06.0",
+  "bras": "cm",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 6,
+  "regles": [
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct"
+  ]
+ },
+ {
+  "id": "V-SAN-20.0",
+  "bras": "cm",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 1,
+  "regles": [
+   "libre_sans_formation"
+  ]
+ },
+ {
+  "id": "V-SAN-20.0",
+  "bras": "ch",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 11,
+  "regles": [
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "libre_sans_formation",
+   "libre_sans_formation"
+  ]
+ },
+ {
+  "id": "V-MAT-14.0",
+  "bras": "ch",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 0,
+  "regles": []
+ },
+ {
+  "id": "V-MAT-14.0",
+  "bras": "cm",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 0,
+  "regles": []
+ },
+ {
+  "id": "V-INF-05.0",
+  "bras": "cm",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 23,
+  "regles": [
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "libre_sans_formation",
+   "libre_sans_formation",
+   "libre_sans_formation",
+   "libre_sans_formation"
+  ]
+ },
+ {
+  "id": "V-INF-05.0",
+  "bras": "ch",
+  "secours": false,
+  "retraits": [
+   {
+    "phrase": "- Le bachelor EPITA (bac + 3) : 30 260 € le cycle complet, soit 10 400 € la 1re année puis 9 900 € en 2e et 3e années [[psup:48341]].",
+    "ids": [
+     "psup:48341"
+    ],
+    "ids_jamais_rendus": [],
+    "refuses": [
+     {
+      "famille": "eur",
+      "valeur": 10400.0,
+      "lecture": "exact",
+      "texte": "10 400 €",
+      "motif": "aucune valeur de cette formation à l'arrondi près, ni par complément, ni par calcul"
+     },
+     {
+      "famille": "eur",
+      "valeur": 9900.0,
+      "lecture": "exact",
+      "texte": "9 900 €",
+      "motif": "aucune valeur de cette formation à l'arrondi près, ni par complément, ni par calcul"
+     }
+    ]
+   }
+  ],
+  "chiffres": 15,
+  "regles": [
+   "direct",
+   "libre_sans_formation",
+   "direct",
+   "REFUSE",
+   "REFUSE",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "libre_sans_formation",
+   "libre_sans_formation",
+   "libre_sans_formation",
+   "libre_sans_formation"
+  ]
+ },
+ {
+  "id": "V-MAT-09.0",
+  "bras": "ch",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 10,
+  "regles": [
+   "libre_sans_formation",
+   "libre_sans_formation",
+   "direct",
+   "direct",
+   "direct",
+   "libre_sans_formation",
+   "libre_sans_formation",
+   "libre_sans_formation",
+   "libre_sans_formation",
+   "libre_sans_formation"
+  ]
+ },
+ {
+  "id": "V-MAT-09.0",
+  "bras": "cm",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 10,
+  "regles": [
+   "libre_sans_formation",
+   "libre_sans_formation",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "libre_sans_formation",
+   "libre_sans_formation",
+   "libre_sans_formation",
+   "libre_sans_formation"
+  ]
+ },
+ {
+  "id": "V-INF-20.0",
+  "bras": "l4",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 9,
+  "regles": [
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct"
+  ]
+ },
+ {
+  "id": "V-INF-01.0",
+  "bras": "m_02_11",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 9,
+  "regles": [
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct"
+  ]
+ },
+ {
+  "id": "V-SAN-03.0",
+  "bras": "m_02_11",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 22,
+  "regles": [
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "libre_sans_formation",
+   "libre_sans_formation",
+   "libre_sans_formation"
+  ]
+ },
+ {
+  "id": "V-INF-17.0",
+  "bras": "m_02_11",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 0,
+  "regles": []
+ },
+ {
+  "id": "V-INF-08.0",
+  "bras": "m_02_11",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 14,
+  "regles": [
+   "direct",
+   "libre_eleve",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "libre_sans_formation",
+   "libre_sans_formation",
+   "direct",
+   "direct",
+   "direct",
+   "direct"
+  ]
+ },
+ {
+  "id": "V-MAT-15.0",
+  "bras": "m_02_11",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 6,
+  "regles": [
+   "libre_eleve",
+   "direct",
+   "direct",
+   "libre_eleve",
+   "direct",
+   "libre_sans_formation"
+  ]
+ },
+ {
+  "id": "V-SAN-07.0",
+  "bras": "m_02_11",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 9,
+  "regles": [
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "libre_sans_formation",
+   "libre_sans_formation"
+  ]
+ },
+ {
+  "id": "V-INF-20.0",
+  "bras": "m_02_11",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 0,
+  "regles": []
+ },
+ {
+  "id": "V-INF-06.0",
+  "bras": "m_02_11",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 12,
+  "regles": [
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "libre_sans_formation",
+   "libre_sans_formation"
+  ]
+ },
+ {
+  "id": "V-SAN-20.0",
+  "bras": "m_02_11",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 0,
+  "regles": []
+ },
+ {
+  "id": "V-MAT-14.0",
+  "bras": "m_02_11",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 0,
+  "regles": []
+ },
+ {
+  "id": "V-INF-05.0",
+  "bras": "m_02_11",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 7,
+  "regles": [
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "libre_sans_formation"
+  ]
+ },
+ {
+  "id": "V-MAT-09.0",
+  "bras": "m_02_11",
+  "secours": false,
+  "retraits": [],
+  "chiffres": 9,
+  "regles": [
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct",
+   "direct"
+  ]
+ }
+]

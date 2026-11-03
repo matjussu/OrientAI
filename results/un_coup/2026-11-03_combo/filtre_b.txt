@@ -1,0 +1,15 @@
+Filtre B, variante b2 ; filtre.py 7cab29fe8151, filtre_b.py 2abf861d805b ; lecture seule, 12 anciennes.
+
+| bras | tours | phrases retirées | chiffres vus | sans formation |
+|---|---|---|---|---|
+| ch | 12 | 3 | 123 | 23 (19 %) |
+| cm | 12 | 0 | 110 | 28 (25 %) |
+| m_02_11 | 12 | 0 | 88 | 14 (16 %) |
+
+Retraits :
+- V-SAN-03.0 ch : "Les IFSI les plus accessibles autour de Limoges sont ceux de La Couronne (Angoulême), du Blanc, d'Ussel et de Guéret : en 2025, environ 7 candidats sur 2 y ont reçu une proposition d'admission, contre 3 sur 10 seulement à l'IFSI du CHU de L"
+    refus : 7 candidat (effectif, approx)
+- V-SAN-03.0 ch : "- **IFSI Croix-Rouge de Limoges** (dans ta ville) : 68 %, 129 places, mais privé — les frais y vont de 785 € à 1 380 € par an selon l'établissement [[psup:23157]]"
+    refus : 785 € (eur, exact)
+- V-INF-05.0 ch : '- Le bachelor EPITA (bac + 3) : 30 260 € le cycle complet, soit 10 400 € la 1re année puis 9 900 € en 2e et 3e années [[psup:48341]].'
+    refus : 10 400 € (eur, exact); 9 900 € (eur, exact)

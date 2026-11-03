@@ -49,6 +49,22 @@ def _sabotage() -> str | None:
     return s()
 
 
+def _parts(contenu) -> tuple[str, str]:
+    """(texte, réflexion) d'un `delta.content`. Scaleway rend une chaîne ; Mistral rend une chaîne ou une liste de blocs
+    `text` et `thinking` (sonde du 02/11 sur mistral-large-4 et zai-glm-5-3-flash, `docs/un_coup/modeles/sondes/`)."""
+    if isinstance(contenu, str):
+        return contenu, ""
+    texte, pensee = [], []
+    for p in contenu if isinstance(contenu, list) else []:
+        if not isinstance(p, dict):
+            continue
+        if p.get("type") == "text" and isinstance(p.get("text"), str):
+            texte.append(p["text"])
+        elif p.get("type") == "thinking":
+            pensee += [q["text"] for q in p.get("thinking") or [] if isinstance(q, dict) and isinstance(q.get("text"), str)]
+    return "".join(texte), "".join(pensee)
+
+
 def _rassembler(morceaux: list[dict]) -> dict:
     """Réponse sans flux (`chat.completion`) à partir des morceaux du flux : texte, raisonnement, appels d'outils
     (arguments recollés par index), raison de fin et usage du dernier morceau."""
@@ -60,8 +76,11 @@ def _rassembler(morceaux: list[dict]) -> dict:
         for ch in m.get("choices") or []:
             fin = ch.get("finish_reason") or fin
             d = ch.get("delta") or {}
-            if isinstance(d.get("content"), str):
-                texte.append(d["content"])
+            t, pense = _parts(d.get("content"))
+            if t:
+                texte.append(t)
+            if pense:
+                raisonnement.append(pense)
             r = d.get("reasoning_content") or d.get("reasoning")
             if isinstance(r, str):
                 raisonnement.append(r)
@@ -84,12 +103,19 @@ def _rassembler(morceaux: list[dict]) -> dict:
 
 class TransportFlux(httpx.BaseTransport):
     """Transport du client Scaleway. `mesure` : premier octet, plus long silence et durée du dernier appel au cerveau
-    (un client par fil, donc un transport par fil : `cerveau.ClientCerveau` la recopie dans le journal du tour)."""
+    (un client par fil, donc un transport par fil : `cerveau.ClientCerveau` la recopie dans le journal du tour).
+
+    `premier_texte_s` (ordre 2026-11-02-1500, prototype A) : arrivée du premier morceau de texte (`delta.content` non
+    vide), c'est-à-dire le premier mot que l'élève pourrait lire si le texte était diffusé ; None sans texte (appel
+    d'outils). La réflexion arrive dans un autre champ et ne compte pas."""
 
     def __init__(self, interne: httpx.BaseTransport | None = None, silence_s: float = SILENCE_S,
-                 horloge: Callable[[], float] = time.monotonic):
+                 horloge: Callable[[], float] = time.monotonic, options_flux: dict | None = None):
         self._interne = interne or httpx.HTTPTransport()
         self.silence_s = silence_s
+        # Scaleway a besoin de `include_usage` pour rendre l'usage ; Mistral le rend sans (sonde du 02/11), et le
+        # paramètre n'y a pas été essayé : `options_flux={}` pour ne pas l'envoyer.
+        self.options_flux = {"include_usage": True} if options_flux is None else options_flux
         self.horloge = horloge
         self.mesure: dict | None = None
 
@@ -99,7 +125,9 @@ class TransportFlux(httpx.BaseTransport):
         corps = json.loads(request.read() or b"{}")
         if corps.get("stream"):
             return self._interne.handle_request(request)
-        corps["stream"], corps["stream_options"] = True, {"include_usage": True}
+        corps["stream"] = True
+        if self.options_flux:
+            corps["stream_options"] = self.options_flux
         delais = request.extensions.get("timeout") or {}
         total = delais.get("read") or 120.0
         silence = total if _sabotage() == "silence_ignoree" else min(self.silence_s, total)
@@ -112,7 +140,7 @@ class TransportFlux(httpx.BaseTransport):
                                          "timeout": {**delais, "connect": min(delais.get("connect") or silence, silence),
                                                      "read": silence}})
         t0 = self.horloge()
-        self.mesure = mesure = {"premier_octet_s": None, "silence_max_s": None}
+        self.mesure = mesure = {"premier_octet_s": None, "silence_max_s": None, "premier_texte_s": None}
 
         def muet(e: Exception) -> Exception:
             ecoule = self.horloge() - t0
@@ -158,6 +186,9 @@ class TransportFlux(httpx.BaseTransport):
                         return httpx.Response(statut if isinstance(statut, int) and statut >= 400 else 502,
                                               json=m, request=request)
                     morceaux.append(m)
+                    if mesure["premier_texte_s"] is None and any(
+                            _parts((ch.get("delta") or {}).get("content"))[0] for ch in m.get("choices") or []):
+                        mesure["premier_texte_s"] = round(maintenant - t0, 3)
                 if fini:
                     break
         except httpx.TimeoutException as e:

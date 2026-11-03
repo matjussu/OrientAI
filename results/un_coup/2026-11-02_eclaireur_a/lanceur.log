@@ -1,0 +1,42 @@
+src_v2_sha f9853139b994, base 2e86c1b31161, cerveau scaleway ; 12 questions x 3 bras, plafond 6.0 USD
+  ok  V-INF-01.0 prod   85.5 s, premier mot 85.54 s, 0.213954 USD, cumul 0.2140
+  contrôle d'artefacts du 1er tour de prod (13779) : complet
+  ok  V-INF-01.0 a1     69.1 s, premier mot 54.22 s, 0.123089 USD, cumul 0.3370
+  contrôle d'artefacts du 1er tour de a1 (13779) : complet
+  ok  V-INF-01.0 a2     17.2 s, premier mot 14.01 s, 0.054505 USD, cumul 0.3915
+  contrôle d'artefacts du 1er tour de a2 (13779) : complet
+  ok  V-SAN-03.0 a1    123.0 s, premier mot None s, 0.095496 USD, cumul 0.4870
+  ok  V-SAN-03.0 a2     13.5 s, premier mot 10.11 s, 0.050874 USD, cumul 0.5379
+  ok  V-SAN-03.0 prod   65.5 s, premier mot 65.47 s, 0.112374 USD, cumul 0.6503
+  ok  V-INF-17.0 a2     34.5 s, premier mot 31.31 s, 0.062539 USD, cumul 0.7128
+  ok  V-INF-17.0 prod   32.6 s, premier mot 32.57 s, 0.096726 USD, cumul 0.8096
+  ok  V-INF-17.0 a1     20.4 s, premier mot 17.78 s, 0.054614 USD, cumul 0.8642
+  ok  V-INF-08.0 prod   88.0 s, premier mot 88.01 s, 0.171546 USD, cumul 1.0357
+  ok  V-INF-08.0 a1     37.3 s, premier mot 33.31 s, 0.100731 USD, cumul 1.1364
+  ok  V-INF-08.0 a2     22.0 s, premier mot 16.41 s, 0.053004 USD, cumul 1.1895
+  ok  V-MAT-15.0 a1     75.1 s, premier mot 70.59 s, 0.131074 USD, cumul 1.3205
+  ok  V-MAT-15.0 a2     14.3 s, premier mot 11.17 s, 0.051187 USD, cumul 1.3717
+  ok  V-MAT-15.0 prod  124.4 s, premier mot 124.36 s, 0.139013 USD, cumul 1.5107
+  ok  V-SAN-07.0 a2     65.4 s, premier mot 60.96 s, 0.093695 USD, cumul 1.6044
+  ok  V-SAN-07.0 prod   34.7 s, premier mot 34.71 s, 0.112622 USD, cumul 1.7170
+  ok  V-SAN-07.0 a1    120.6 s, premier mot None s, 0.127213 USD, cumul 1.8443
+  ok  V-INF-20.0 prod   45.2 s, premier mot 45.21 s, 0.071877 USD, cumul 1.9161
+  ok  V-INF-20.0 a1    120.9 s, premier mot None s, 0.111396 USD, cumul 2.0275
+  ok  V-INF-20.0 a2     79.8 s, premier mot 71.01 s, 0.052663 USD, cumul 2.0802
+src_v2_sha f9853139b994, base 2e86c1b31161, cerveau scaleway ; 12 questions x 3 bras, plafond 5.75 USD
+  ok  V-INF-06.0 a1    114.7 s, premier mot 110.44 s, 0.167648 USD, cumul 2.2478
+  ok  V-INF-06.0 a2     16.9 s, premier mot 13.81 s, 0.062214 USD, cumul 2.3101
+  ok  V-INF-06.0 prod  123.2 s, premier mot 123.25 s, 0.125163 USD, cumul 2.4352
+  ok  V-SAN-20.0 a2     13.5 s, premier mot 10.48 s, 0.050239 USD, cumul 2.4855
+  ok  V-SAN-20.0 prod   49.0 s, premier mot 48.97 s, 0.125073 USD, cumul 2.6105
+  ok  V-SAN-20.0 a1     71.0 s, premier mot 66.9 s, 0.094826 USD, cumul 2.7054
+  ok  V-MAT-14.0 prod   10.8 s, premier mot 10.77 s, 0.050437 USD, cumul 2.7558
+  ok  V-MAT-14.0 a1     40.1 s, premier mot 35.94 s, 0.059311 USD, cumul 2.8151
+  ok  V-MAT-14.0 a2     14.0 s, premier mot 3.84 s, 0.046007 USD, cumul 2.8611
+  ok  V-INF-05.0 a1    115.7 s, premier mot 108.28 s, 0.208105 USD, cumul 3.0692
+  ok  V-INF-05.0 a2     18.8 s, premier mot 10.92 s, 0.083457 USD, cumul 3.1527
+  ok  V-INF-05.0 prod  120.6 s, premier mot 120.59 s, 0.19469 USD, cumul 3.3474
+  ok  V-MAT-09.0 a2     24.0 s, premier mot 19.52 s, 0.055554 USD, cumul 3.4029
+  ok  V-MAT-09.0 prod   56.1 s, premier mot 56.11 s, 0.146896 USD, cumul 3.5498
+  ok  V-MAT-09.0 a1     21.0 s, premier mot 15.85 s, 0.064294 USD, cumul 3.6141
+{"tag": "2026-11-02_eclaireur_a", "code": {"git_commit": "b6da230560c1b7534d4628a2c9158f66663b89d7", "git_dirty": false}, "empreinte": {"modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v10", "prompt_fichier_sha": "8c50fd5d2442", "src_v2_sha": "f9853139b994", "base_sha_fichier": "2e86c1b31161", "corpus_sha": "feb4fb4806ed", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "47892be34907"}, "cerveau": {"demande": "scaleway", "actif": "scaleway", "anomalie": null}, "date_figee": "2026-10-13", "note_plan": "Déroulement de ce message : tu demandes d'abord, en une seule fois et ensemble, toutes les recherches et lectures dont ta réponse aura besoin (mettre_a_jour_profil compris si l'élève s'est décrit). Le système les exécute, puis lit lui-même les fiches des formations que tes recherches identifient clairement (en détail si l'élève parle de coût, de budget ou d'alternance). Tu rédiges ensuite ta réponse avec tous ces résultats. Si la question ne demande aucune recherche, réponds directement.", "note_redaction": "Tes recherches ont été exécutées, et le système a lu les fiches des formations qu'elles identifient clairement (résultats ci-dessus). Une recherche qui rend plusieurs candidats à égalité, ou une longue liste, n'a pas été lue. Rédige maintenant ta réponse à l'élève à partir de ces résultats. Si un résultat t'oblige à chercher ou à lire encore (un nom à corriger, une recherche à élargir, une fiche indispensable non lue), tu peux demander une seule série de recherches ou de lectures de plus, toutes ensemble ; sinon, rédige directement. Chaque chiffre que tu donnes sur une formation porte, dans la même phrase, l'identifiant de cette formation entre doubles crochets, tel que l'outil le rend, par exemple [[psup:2495]].", "note_fin": "Tes recherches sont terminées : tu ne peux plus appeler d'outil. Rédige maintenant ta réponse finale à l'élève avec ce que tu as, sans annoncer de recherche à venir. Chaque chiffre que tu donnes sur une formation porte, dans la même phrase, l'identifiant de cette formation entre doubles crochets, tel que l'outil le rend, par exemple [[psup:2495]].", "lecture": {"groupe_max": 5, "liste_courte_max": 3, "tour_max": 10}, "tours_deja_faits": 21, "depense_avant_usd": 2.080192, "tours_joues": 15, "depense_usd": 3.614106, "plafond_usd": 5.75, "arret": null, "pannes": 0, "fin": "2026-11-02T16:03:05+0100"}

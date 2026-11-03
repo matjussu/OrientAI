@@ -1,0 +1,10 @@
+fautive V-INF-05.0 {"flash_a_les_outils": true, "appels_glm": 1, "roles": ["plan", "redaction", "redaction_apres_relance"], "ecoles_lues": [], "outils": ["mettre_a_jour_profil", "trouver_formation", "trouver_formation", "chercher_formations", "lire_fiche"]}
+corrigée V-INF-05.0 {"flash_a_les_outils": false, "appels_glm": 2, "roles": ["plan", "decision", "redaction_apres_relance"], "ecoles_lues": ["psup:130", "psup:167"], "outils": ["mettre_a_jour_profil", "trouver_formation", "trouver_formation", "chercher_formations", "lire_fiche", "lire_fiche"]}
+fautive V-INF-17.0 {"flash_a_les_outils": true, "appels_glm": 1, "roles": ["plan", "redaction"], "ecoles_lues": [], "outils": ["mettre_a_jour_profil"]}
+corrigée V-INF-17.0 {"flash_a_les_outils": false, "appels_glm": 3, "roles": ["plan", "plan_repasse", "decision", "redaction"], "ecoles_lues": [], "outils": ["mettre_a_jour_profil", "chercher_connaissance"]}
+OK  fautive : Flash a les outils (rouge)
+OK  fautive : aucune école lue (rouge)
+OK  corrigée : Flash sans outils
+OK  corrigée : écoles lues
+OK  fautive : plan sans recherche non repassé (rouge)
+OK  corrigée : repasse et recherche

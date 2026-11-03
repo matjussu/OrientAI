@@ -1,0 +1,25 @@
+  ok  V-INF-01.0 l4      2.3 s, premier mot 0.08 s, 0.01323 USD, cumul 0.0340
+  contrôle d'artefacts du 1er tour de l4 (13779) : complet
+  ok  V-INF-01.0 f       0.3 s, premier mot 0.03 s, 0.00204 USD, cumul 0.0361
+  contrôle d'artefacts du 1er tour de f (13779) : complet
+  ok  V-INF-01.0 m       0.3 s, premier mot 0.03 s, 0.021057 USD, cumul 0.0571
+  contrôle d'artefacts du 1er tour de m (13779) : complet
+{"tours_deja_faits": 0, "depense_avant_usd": 0.0, "tours_joues": 3, "depense_usd": 0.057117, "plafond_usd": 2.5, "arret": null, "pannes": 0, "fin": "2026-11-02T18:32:53+0100"}
+
+l4 : [('plan', 'mistral-large-4', 'mistral', 'high', False), ('redaction', 'mistral-large-4', 'mistral', 'high', False), ('redaction_apres_relance', 'mistral-large-4', 'mistral', 'high', True)]
+   manques [], erreur None, premier mot 0.08, coût 0.01323, garde 0.03402
+   usage {'mistral-large-4': {'appels': 3, 'entree': 27000, 'sortie': 900, 'non_mesures': 0}}
+   texte : "Le BUT informatique d'Aubière [[psup:7596]] est sélectif. La licence de l'UCA [[psup:47455]] est une" ; lectures [{'ids': ['psup:7596', 'psup:47147', 'psup:47455'], 'detail': False, 'lus': ['psup:7596', 'psup:47147', 'psup:47455']}]
+f : [('plan', 'zai-glm-5-3-flash', 'mistral', 'high', False), ('redaction', 'zai-glm-5-3-flash', 'mistral', 'high', True)]
+   manques [], erreur None, premier mot 0.03, coût 0.00204, garde 0.00204
+   usage {'zai-glm-5-3-flash': {'appels': 2, 'entree': 18000, 'sortie': 600, 'non_mesures': 0}}
+   texte : "Le BUT informatique d'Aubière [[psup:7596]] est sélectif. La licence de l'UCA [[psup:47455]] est une" ; lectures [{'ids': ['psup:7596', 'psup:47147', 'psup:47455'], 'detail': False, 'lus': ['psup:7596', 'psup:47147', 'psup:47455']}]
+m : [('plan', 'glm-5.3', 'scaleway', None, False), ('redaction', 'zai-glm-5-3-flash', 'mistral', 'high', True)]
+   manques [], erreur None, premier mot 0.03, coût 0.021057, garde 0.021057
+   usage {'glm-5.3': {'appels': 1, 'entree': 9000, 'sortie': 300, 'non_mesures': 0}, 'zai-glm-5-3-flash': {'appels': 1, 'entree': 9000, 'sortie': 300, 'non_mesures': 0}}
+   texte : "Le BUT informatique d'Aubière [[psup:7596]] est sélectif. La licence de l'UCA [[psup:47455]] est une" ; lectures [{'ids': ['psup:7596', 'psup:47147', 'psup:47455'], 'detail': False, 'lus': ['psup:7596', 'psup:47147', 'psup:47455']}]
+
+demandes chez Mistral : [('outils', 'mistral-large-4', 'high'), ('outils', 'mistral-large-4', 'high'), ('sans outils', 'mistral-large-4', 'high'), ('outils', 'zai-glm-5-3-flash', 'high'), ('outils', 'zai-glm-5-3-flash', 'high'), ('outils', 'zai-glm-5-3-flash', 'high')]
+demandes chez Scaleway : [('glm-5.3', None)]
+stream_options envoyé à Mistral : False
+{"tours_joues": 3, "arret": null, "pannes": 0, "depense_usd": 0.057117}

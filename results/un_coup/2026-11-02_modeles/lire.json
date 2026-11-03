@@ -1,0 +1,209 @@
+{
+ "prod": {
+  "tours": 12,
+  "pannes": 0,
+  "duree_mediane": 60.79,
+  "duree_p90": 123.25,
+  "premier_mot_median": 60.79,
+  "premier_mot_p90": 123.25,
+  "premier_mot_non_mesure": 0,
+  "cout_total": 1.5604,
+  "cout_moyen": 0.13,
+  "appels_par_tour": 3.33,
+  "entree": 460521,
+  "sortie": 101392,
+  "reflexion": 91111,
+  "secours_mistral": 0,
+  "echeances": 3,
+  "secours": 3,
+  "recherches_sautees": [],
+  "reecritures": 3,
+  "relances": 0,
+  "lectures_office": 0,
+  "non_adosses": 0,
+  "sans_identifiant": [
+   212,
+   298
+  ],
+  "garantie_adosses_rouge": 0,
+  "sans_procedure": [
+   "V-INF-08.0",
+   "V-INF-20.0",
+   "V-MAT-14.0",
+   "V-INF-05.0",
+   "V-MAT-09.0"
+  ],
+  "fournisseurs": [
+   "scaleway"
+  ],
+  "reponses_vides": []
+ },
+ "a1": {
+  "tours": 12,
+  "pannes": 0,
+  "duree_mediane": 73.04,
+  "duree_p90": 120.86,
+  "premier_mot_median": 54.22,
+  "premier_mot_p90": 110.44,
+  "premier_mot_non_mesure": 3,
+  "cout_total": 1.3378,
+  "cout_moyen": 0.1115,
+  "appels_par_tour": 2.5,
+  "entree": 330086,
+  "sortie": 108028,
+  "reflexion": 100003,
+  "secours_mistral": 0,
+  "echeances": 3,
+  "secours": 3,
+  "recherches_sautees": [],
+  "reecritures": 0,
+  "relances": 9,
+  "lectures_office": 14,
+  "non_adosses": 3,
+  "sans_identifiant": [
+   184,
+   269
+  ],
+  "garantie_adosses_rouge": 3,
+  "sans_procedure": [
+   "V-INF-08.0",
+   "V-INF-20.0",
+   "V-MAT-14.0",
+   "V-INF-05.0",
+   "V-MAT-09.0"
+  ],
+  "fournisseurs": [
+   "scaleway"
+  ],
+  "reponses_vides": []
+ },
+ "l4": {
+  "tours": 12,
+  "pannes": 0,
+  "duree_mediane": 47.23,
+  "duree_p90": 89.92,
+  "premier_mot_median": 40.58,
+  "premier_mot_p90": 79.6,
+  "premier_mot_non_mesure": 1,
+  "cout_total": 0.2911,
+  "cout_moyen": 0.0243,
+  "appels_par_tour": 2.67,
+  "entree": 346778,
+  "sortie": 47567,
+  "reflexion": 37611,
+  "secours_mistral": 32,
+  "echeances": 0,
+  "secours": 0,
+  "recherches_sautees": [],
+  "reecritures": 0,
+  "relances": 7,
+  "lectures_office": 16,
+  "non_adosses": 2,
+  "sans_identifiant": [
+   8,
+   136
+  ],
+  "garantie_adosses_rouge": 2,
+  "sans_procedure": [
+   "V-SAN-03.0",
+   "V-INF-08.0",
+   "V-MAT-14.0",
+   "V-MAT-09.0"
+  ],
+  "fournisseurs": [
+   "mistral"
+  ],
+  "reponses_vides": [
+   "V-INF-20.0"
+  ]
+ },
+ "f": {
+  "tours": 12,
+  "pannes": 0,
+  "duree_mediane": 16.39,
+  "duree_p90": 45.33,
+  "premier_mot_median": 9.61,
+  "premier_mot_p90": 38.37,
+  "premier_mot_non_mesure": 1,
+  "cout_total": 0.0398,
+  "cout_moyen": 0.0033,
+  "appels_par_tour": 2.33,
+  "entree": 286340,
+  "sortie": 17902,
+  "reflexion": 10196,
+  "secours_mistral": 28,
+  "echeances": 1,
+  "secours": 1,
+  "recherches_sautees": [
+   "V-INF-17.0"
+  ],
+  "reecritures": 0,
+  "relances": 5,
+  "lectures_office": 14,
+  "non_adosses": 2,
+  "sans_identifiant": [
+   32,
+   91
+  ],
+  "garantie_adosses_rouge": 2,
+  "sans_procedure": [
+   "V-INF-01.0",
+   "V-INF-17.0",
+   "V-INF-08.0",
+   "V-MAT-15.0",
+   "V-INF-20.0",
+   "V-MAT-14.0",
+   "V-INF-05.0",
+   "V-MAT-09.0"
+  ],
+  "fournisseurs": [
+   "mistral"
+  ],
+  "reponses_vides": []
+ },
+ "m": {
+  "tours": 12,
+  "pannes": 0,
+  "duree_mediane": 17.29,
+  "duree_p90": 43.89,
+  "premier_mot_median": 13.88,
+  "premier_mot_p90": 40.69,
+  "premier_mot_non_mesure": 0,
+  "cout_total": 0.3613,
+  "cout_moyen": 0.0301,
+  "appels_par_tour": 2.42,
+  "entree": 288959,
+  "sortie": 35242,
+  "reflexion": 26775,
+  "secours_mistral": 17,
+  "echeances": 0,
+  "secours": 0,
+  "recherches_sautees": [
+   "V-INF-17.0"
+  ],
+  "reecritures": 0,
+  "relances": 5,
+  "lectures_office": 10,
+  "non_adosses": 8,
+  "sans_identifiant": [
+   20,
+   83
+  ],
+  "garantie_adosses_rouge": 3,
+  "sans_procedure": [
+   "V-INF-01.0",
+   "V-SAN-03.0",
+   "V-INF-17.0",
+   "V-INF-08.0",
+   "V-INF-20.0",
+   "V-MAT-14.0",
+   "V-INF-05.0",
+   "V-MAT-09.0"
+  ],
+  "fournisseurs": [
+   "mistral",
+   "scaleway"
+  ],
+  "reponses_vides": []
+ }
+}

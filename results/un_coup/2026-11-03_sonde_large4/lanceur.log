@@ -1,0 +1,28 @@
+src_v2_sha e9f4e54923d4, 5 questions x 4 montages, plafond 1.5 USD au prix catalogue UE
+  journal : 0 tours déjà joués, 0 chute(s), 0.0000 USD comptés sur 1.50
+  ok  V-INF-05.0 bh    73.9 s, 4 appels, 0.047779 USD au prix doc, garde 0.1024, RAM 2549 Mo, processus 283 Mo
+  contrôle d'artefacts du 1er tour de bh (13779) : complet
+  ok  V-INF-05.0 ah   109.6 s, 3 appels, 0.047685 USD au prix doc, garde 0.2050, RAM 2538 Mo, processus 284 Mo
+  contrôle d'artefacts du 1er tour de ah (13779) : complet
+  ok  V-INF-05.0 bm    29.7 s, 3 appels, 0.027757 USD au prix doc, garde 0.2643, RAM 2514 Mo, processus 284 Mo
+  contrôle d'artefacts du 1er tour de bm (13779) : complet
+  ok  V-INF-05.0 am    53.2 s, 3 appels, 0.037711 USD au prix doc, garde 0.3451, RAM 2279 Mo, processus 284 Mo
+  contrôle d'artefacts du 1er tour de am (13779) : complet
+  ok  V-SAN-07.0 ah    83.0 s, 3 appels, 0.033796 USD au prix doc, garde 0.4176, RAM 2557 Mo, processus 284 Mo
+  ok  V-SAN-07.0 bm   118.4 s, 3 appels, 0.021156 USD au prix doc, garde 0.4632, RAM 2590 Mo, processus 284 Mo
+  ok  V-SAN-07.0 am   117.3 s, 2 appels, 0.025032 USD au prix doc, garde 0.5169, RAM 2586 Mo, processus 284 Mo
+  ok  V-SAN-07.0 bh   105.5 s, 3 appels, 0.030035 USD au prix doc, garde 0.5815, RAM 2605 Mo, processus 284 Mo
+  ok  V-INF-17.0 bm    92.6 s, 3 appels, 0.033751 USD au prix doc, garde 0.6540, RAM 2604 Mo, processus 284 Mo
+  ok  V-INF-17.0 am    63.0 s, 2 appels, 0.0219 USD au prix doc, garde 0.7009, RAM 2604 Mo, processus 285 Mo
+  ok  V-INF-17.0 bh    72.2 s, 3 appels, 0.032358 USD au prix doc, garde 0.7704, RAM 2612 Mo, processus 285 Mo
+  ok  V-INF-17.0 ah    99.3 s, 2 appels, 0.024924 USD au prix doc, garde 0.8241, RAM 2611 Mo, processus 285 Mo
+  ok  N-04.0 am    79.1 s, 3 appels, 0.030409 USD au prix doc, garde 0.8894, RAM 2613 Mo, processus 285 Mo
+  ok  N-04.0 bh    63.8 s, 4 appels, 0.034257 USD au prix doc, garde 0.9629, RAM 2611 Mo, processus 285 Mo
+  ok  N-04.0 ah    37.0 s, 3 appels, 0.018512 USD au prix doc, garde 1.0026, RAM 2611 Mo, processus 285 Mo
+  ok  N-04.0 bm    40.5 s, 3 appels, 0.014899 USD au prix doc, garde 1.0344, RAM 2611 Mo, processus 285 Mo
+  ok  V-MAT-09.0 bh    44.0 s, 4 appels, 0.023116 USD au prix doc, garde 1.0838, RAM 2611 Mo, processus 285 Mo
+  ok  V-MAT-09.0 ah    23.2 s, 2 appels, 0.016371 USD au prix doc, garde 1.1187, RAM 2612 Mo, processus 286 Mo
+  ok  V-MAT-09.0 bm    72.6 s, 3 appels, 0.016188 USD au prix doc, garde 1.1533, RAM 2610 Mo, processus 286 Mo
+  ok  V-MAT-09.0 am    26.8 s, 2 appels, 0.012088 USD au prix doc, garde 1.1792, RAM 2610 Mo, processus 286 Mo
+{"tours_joues": 20, "chutes": 0, "garde_usd": 1.179214, "plafond_usd": 1.5, "arret": null}
+{"arret": null}

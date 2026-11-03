@@ -1,0 +1,372 @@
+{
+ "neufs": {
+  "prod": {
+   "tours": 15,
+   "pannes": [],
+   "duree_mediane": 63.01,
+   "duree_p90": 110.72,
+   "duree_max": 212.3,
+   "premier_mot_median": 63.01,
+   "premier_mot_p90": 110.72,
+   "cout_total": 1.9042,
+   "cout_total_prix_haut": 1.9042,
+   "cout_moyen": 0.1269,
+   "appels_par_tour": 3.13,
+   "secours": [
+    "N-03.0"
+   ],
+   "echeances": [
+    "N-03.0"
+   ],
+   "vides": [],
+   "appels_mistral_du_cerveau": 0,
+   "sans_recherche": [],
+   "court_circuit": [],
+   "ecoles_non_lues": {
+    "N-01.0": [
+     "licence droit Assas Paris 2",
+     "double licence droit économie Dauphine",
+     "Dauphine licence"
+    ],
+    "N-02.0": [
+     "Clisson"
+    ],
+    "N-03.0": [
+     "Gobelins animation"
+    ],
+    "N-07.0": [
+     "BUT médecine"
+    ]
+   },
+   "decisions": {
+    "serie": 0,
+    "rien": 0,
+    "plafond": 0
+   },
+   "repasses": {},
+   "fin_length": [
+    "N-03.0"
+   ],
+   "roles": {
+    "prod": {
+     "n": 47,
+     "duree_mediane": 10.98,
+     "duree_max": 117.55,
+     "sortie_moyenne": 2758,
+     "texte_moyen": 627
+    }
+   }
+  },
+  "ch": {
+   "tours": 15,
+   "pannes": [],
+   "duree_mediane": 45.37,
+   "duree_p90": 139.09,
+   "duree_max": 214.02,
+   "premier_mot_median": 41.08,
+   "premier_mot_p90": 129.44,
+   "cout_total": 1.1706,
+   "cout_total_prix_haut": 1.1706,
+   "cout_moyen": 0.078,
+   "appels_par_tour": 2.93,
+   "secours": [
+    "N-09.0"
+   ],
+   "echeances": [
+    "N-09.0"
+   ],
+   "vides": [],
+   "appels_mistral_du_cerveau": 0,
+   "sans_recherche": [],
+   "court_circuit": [],
+   "ecoles_non_lues": {
+    "N-03.0": [
+     "Gobelins animation"
+    ]
+   },
+   "decisions": {
+    "serie": 11,
+    "rien": 4,
+    "plafond": 0
+   },
+   "repasses": {},
+   "fin_length": [],
+   "roles": {
+    "plan": {
+     "n": 15,
+     "duree_mediane": 10.34,
+     "duree_max": 39.96,
+     "sortie_moyenne": 1469,
+     "texte_moyen": 0
+    },
+    "decision": {
+     "n": 15,
+     "duree_mediane": 18.61,
+     "duree_max": 111.2,
+     "sortie_moyenne": 4123,
+     "texte_moyen": 130
+    },
+    "redaction": {
+     "n": 4,
+     "duree_mediane": 5.36,
+     "duree_max": 8.69,
+     "sortie_moyenne": 596,
+     "texte_moyen": 1702
+    },
+    "redaction_apres_relance": {
+     "n": 10,
+     "duree_mediane": 8.54,
+     "duree_max": 19.33,
+     "sortie_moyenne": 1375,
+     "texte_moyen": 1994
+    }
+   }
+  },
+  "cm": {
+   "tours": 15,
+   "pannes": [],
+   "duree_mediane": 76.85,
+   "duree_p90": 115.54,
+   "duree_max": 131.76,
+   "premier_mot_median": 71.73,
+   "premier_mot_p90": 112.32,
+   "cout_total": 1.2017,
+   "cout_total_prix_haut": 1.2017,
+   "cout_moyen": 0.0801,
+   "appels_par_tour": 3,
+   "secours": [],
+   "echeances": [],
+   "vides": [],
+   "appels_mistral_du_cerveau": 0,
+   "sans_recherche": [],
+   "court_circuit": [],
+   "ecoles_non_lues": {
+    "N-01.0": [
+     "Dauphine"
+    ],
+    "N-03.0": [
+     "Gobelins animation"
+    ],
+    "N-08.0": [
+     "INSA Lyon ingénieur"
+    ]
+   },
+   "decisions": {
+    "serie": 8,
+    "rien": 7,
+    "plafond": 0
+   },
+   "repasses": {},
+   "fin_length": [
+    "N-11.1"
+   ],
+   "roles": {
+    "plan": {
+     "n": 15,
+     "duree_mediane": 5.39,
+     "duree_max": 57.03,
+     "sortie_moyenne": 1575,
+     "texte_moyen": 0
+    },
+    "decision": {
+     "n": 15,
+     "duree_mediane": 16.99,
+     "duree_max": 103.28,
+     "sortie_moyenne": 3952,
+     "texte_moyen": 115
+    },
+    "redaction": {
+     "n": 7,
+     "duree_mediane": 13.44,
+     "duree_max": 58.15,
+     "sortie_moyenne": 3447,
+     "texte_moyen": 1465
+    },
+    "redaction_apres_relance": {
+     "n": 8,
+     "duree_mediane": 29.86,
+     "duree_max": 59.96,
+     "sortie_moyenne": 7585,
+     "texte_moyen": 2500
+    }
+   }
+  },
+  "l4": {
+   "tours": 15,
+   "pannes": [],
+   "duree_mediane": 49.82,
+   "duree_p90": 73.83,
+   "duree_max": 129.28,
+   "premier_mot_median": 44.96,
+   "premier_mot_p90": 64.35,
+   "cout_total": 0.3819,
+   "cout_total_prix_haut": 0.7431,
+   "cout_moyen": 0.0255,
+   "appels_par_tour": 2.87,
+   "secours": [],
+   "echeances": [],
+   "vides": [],
+   "appels_mistral_du_cerveau": 0,
+   "sans_recherche": [],
+   "court_circuit": [],
+   "ecoles_non_lues": {
+    "N-02.0": [
+     "CPGE Clisson lycée Notre-Dame"
+    ],
+    "N-03.0": [
+     "Gobelins école animation image cinéma d'animation Paris"
+    ],
+    "N-07.0": [
+     "BUT médecine Toulouse"
+    ]
+   },
+   "decisions": {
+    "serie": 0,
+    "rien": 0,
+    "plafond": 0
+   },
+   "repasses": {},
+   "fin_length": [],
+   "roles": {
+    "plan": {
+     "n": 15,
+     "duree_mediane": 5.76,
+     "duree_max": 16.89,
+     "sortie_moyenne": 575,
+     "texte_moyen": 0
+    },
+    "redaction": {
+     "n": 15,
+     "duree_mediane": 10.08,
+     "duree_max": 34.24,
+     "sortie_moyenne": 1079,
+     "texte_moyen": 267
+    },
+    "redaction_apres_relance": {
+     "n": 13,
+     "duree_mediane": 28.65,
+     "duree_max": 114.37,
+     "sortie_moyenne": 2529,
+     "texte_moyen": 2126
+    }
+   }
+  }
+ },
+ "anciens": {
+  "ch": {
+   "tours": 12,
+   "pannes": [],
+   "duree_mediane": 37.61,
+   "duree_p90": 67.12,
+   "duree_max": 74.95,
+   "premier_mot_median": 32.44,
+   "premier_mot_p90": 63.25,
+   "cout_total": 0.8994,
+   "cout_total_prix_haut": 0.8994,
+   "cout_moyen": 0.0749,
+   "appels_par_tour": 3,
+   "secours": [],
+   "echeances": [],
+   "vides": [],
+   "appels_mistral_du_cerveau": 0,
+   "sans_recherche": [],
+   "court_circuit": [],
+   "ecoles_non_lues": {},
+   "decisions": {
+    "serie": 9,
+    "rien": 3,
+    "plafond": 0
+   },
+   "repasses": {},
+   "fin_length": [],
+   "roles": {
+    "plan": {
+     "n": 12,
+     "duree_mediane": 8.22,
+     "duree_max": 32.03,
+     "sortie_moyenne": 2048,
+     "texte_moyen": 0
+    },
+    "decision": {
+     "n": 12,
+     "duree_mediane": 14.79,
+     "duree_max": 59.91,
+     "sortie_moyenne": 2906,
+     "texte_moyen": 1
+    },
+    "redaction": {
+     "n": 3,
+     "duree_mediane": 4.07,
+     "duree_max": 5.48,
+     "sortie_moyenne": 791,
+     "texte_moyen": 1927
+    },
+    "redaction_apres_relance": {
+     "n": 9,
+     "duree_mediane": 8.85,
+     "duree_max": 17.89,
+     "sortie_moyenne": 1205,
+     "texte_moyen": 2150
+    }
+   }
+  },
+  "cm": {
+   "tours": 12,
+   "pannes": [],
+   "duree_mediane": 58.34,
+   "duree_p90": 133.32,
+   "duree_max": 199.31,
+   "premier_mot_median": 54.12,
+   "premier_mot_p90": 126.73,
+   "cout_total": 0.9987,
+   "cout_total_prix_haut": 0.9987,
+   "cout_moyen": 0.0832,
+   "appels_par_tour": 3,
+   "secours": [],
+   "echeances": [],
+   "vides": [],
+   "appels_mistral_du_cerveau": 0,
+   "sans_recherche": [],
+   "court_circuit": [],
+   "ecoles_non_lues": {},
+   "decisions": {
+    "serie": 7,
+    "rien": 5,
+    "plafond": 0
+   },
+   "repasses": {},
+   "fin_length": [],
+   "roles": {
+    "plan": {
+     "n": 12,
+     "duree_mediane": 11.0,
+     "duree_max": 36.11,
+     "sortie_moyenne": 2216,
+     "texte_moyen": 0
+    },
+    "decision": {
+     "n": 12,
+     "duree_mediane": 11.16,
+     "duree_max": 75.89,
+     "sortie_moyenne": 3472,
+     "texte_moyen": 238
+    },
+    "redaction": {
+     "n": 5,
+     "duree_mediane": 35.41,
+     "duree_max": 108.87,
+     "sortie_moyenne": 7444,
+     "texte_moyen": 1837
+    },
+    "redaction_apres_relance": {
+     "n": 7,
+     "duree_mediane": 23.61,
+     "duree_max": 54.58,
+     "sortie_moyenne": 5011,
+     "texte_moyen": 2044
+    }
+   }
+  }
+ },
+ "total_usd": 6.5913
+}

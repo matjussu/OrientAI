@@ -1,0 +1,3767 @@
+{
+ "empreinte": {
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v10",
+  "prompt_fichier_sha": "8c50fd5d2442",
+  "src_v2_sha": "f9853139b994",
+  "base_sha_fichier": "2e86c1b31161",
+  "corpus_sha": "feb4fb4806ed",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "47892be34907"
+ },
+ "commun_sha": "e234a5c2f21c",
+ "lecture_groupe_max": 5,
+ "tours": [
+  {
+   "id": "V-INF-06.0",
+   "trace": "2026-10-29_recette_v2s/v2s__vertical.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "REDACTION",
+    "REECRITURE"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "trouver_formation",
+    "trouver_formation",
+    "chercher_connaissance",
+    "chercher_connaissance"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "trouver_formation",
+    "trouver_formation",
+    "chercher_connaissance",
+    "chercher_connaissance",
+    "chercher_formations"
+   ],
+   "attendues_nommees": [
+    "psup:8275",
+    "psup:27055",
+    "psup:8343"
+   ],
+   "attendues_listes": [],
+   "p1": {
+    "nommees_trouvees": 3,
+    "nommees_lues": 3,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [
+     "psup:8275",
+     "psup:27055",
+     "psup:8343"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "commune": "Villeurbanne",
+       "texte": "BUT informatique IUT Lyon 1 Doua",
+       "types": [
+        "but"
+       ]
+      },
+      "nb": 10,
+      "groupe": 1,
+      "erreur": ""
+     },
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "licence informatique Université Lyon 1",
+       "types": [
+        "licence"
+       ]
+      },
+      "nb": 10,
+      "groupe": 2,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 3,
+    "nommees_lues": 3,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [
+     "psup:35359",
+     "psup:35455"
+    ],
+    "office": [
+     "psup:8275",
+     "psup:27055",
+     "psup:8343",
+     "psup:35359",
+     "psup:35455"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "commune": "Villeurbanne",
+       "texte": "BUT informatique IUT Lyon 1 Doua",
+       "types": [
+        "but"
+       ]
+      },
+      "nb": 10,
+      "groupe": 1,
+      "erreur": ""
+     },
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "licence informatique Université Lyon 1",
+       "types": [
+        "licence"
+       ]
+      },
+      "nb": 10,
+      "groupe": 2,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "departements": [
+        "69"
+       ],
+       "filieres": [
+        "Informatique"
+       ],
+       "types": [
+        "licence"
+       ]
+      },
+      "nb": 2,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-INF-08.0",
+   "trace": "2026-10-29_recette_v2s/v2s__vertical.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "RECHERCHE",
+    "REDACTION",
+    "REECRITURE"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "chercher_masters",
+    "chercher_masters"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "chercher_masters",
+    "chercher_masters",
+    "chercher_masters",
+    "chercher_masters",
+    "metiers"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [
+    "mm:1603218DH2WG",
+    "mm:1602849CF8Z5"
+   ],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "departements": [
+        "33"
+       ],
+       "mention_contient": "cryptographie"
+      },
+      "nb": 0,
+      "groupe": null,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "departements": [
+        "33"
+       ],
+       "mention_contient": "cybersécurité"
+      },
+      "nb": 0,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 2,
+    "listes_lues": 1,
+    "lues_en_plus": [
+     "mm:1601877WG3VE",
+     "mm:1603218DIU47"
+    ],
+    "office": [
+     "mm:1601877WG3VE",
+     "mm:1603218DH2WG",
+     "mm:1603218DIU47"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "departements": [
+        "33"
+       ],
+       "mention_contient": "cryptographie"
+      },
+      "nb": 0,
+      "groupe": null,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "departements": [
+        "33"
+       ],
+       "mention_contient": "cybersécurité"
+      },
+      "nb": 0,
+      "groupe": null,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "mention_contient": "crypto"
+      },
+      "nb": 10,
+      "groupe": null,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "departements": [
+        "33"
+       ],
+       "domaines": [
+        "info"
+       ],
+       "limite": 50
+      },
+      "nb": 3,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-INF-17.0",
+   "trace": "2026-10-29_recette_v2s/v2s__vertical.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "chercher_connaissance"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "chercher_connaissance",
+    "chercher_connaissance"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": []
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": []
+   }
+  },
+  {
+   "id": "V-SAN-03.0",
+   "trace": "2026-10-29_recette_v2s/v2s__vertical.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "chercher_formations"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "chercher_formations"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [
+    "psup:23157",
+    "psup:23156",
+    "psup:34537",
+    "psup:23210",
+    "psup:23155"
+   ],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 5,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "pres_de": "{\"commune\": \"Limoges\", \"rayon_km\": 100}",
+       "types": [
+        "ifsi"
+       ]
+      },
+      "nb": 11,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 5,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "pres_de": "{\"commune\": \"Limoges\", \"rayon_km\": 100}",
+       "types": [
+        "ifsi"
+       ]
+      },
+      "nb": 11,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-SAN-20.0",
+   "trace": "2026-10-29_recette_v2s/v2s__vertical.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "chercher_connaissance",
+    "chercher_connaissance"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "chercher_connaissance",
+    "chercher_connaissance",
+    "chercher_connaissance",
+    "chercher_connaissance",
+    "metiers"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": []
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": []
+   }
+  },
+  {
+   "id": "V-MAT-09.0",
+   "trace": "2026-10-29_recette_v2s/v2s__vertical.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "REDACTION",
+    "REECRITURE"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "chercher_masters",
+    "metiers"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "chercher_masters",
+    "metiers"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [
+    "mm:1601962N73AH"
+   ],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 1,
+    "listes_lues": 1,
+    "lues_en_plus": [],
+    "office": [
+     "mm:1601962N73AH"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "departements": [
+        "69"
+       ],
+       "mention_contient": "Actuariat"
+      },
+      "nb": 1,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 1,
+    "listes_lues": 1,
+    "lues_en_plus": [],
+    "office": [
+     "mm:1601962N73AH"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "departements": [
+        "69"
+       ],
+       "mention_contient": "Actuariat"
+      },
+      "nb": 1,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-MAT-14.0",
+   "trace": "2026-10-29_recette_v2s/v2s__vertical.jsonl",
+   "roles": [
+    "RECHERCHE",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "metiers",
+    "metiers"
+   ],
+   "plan_tout": [
+    "metiers",
+    "metiers"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": []
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": []
+   }
+  },
+  {
+   "id": "V-MAT-15.0",
+   "trace": "2026-10-29_recette_v2s/v2s__vertical.jsonl",
+   "roles": [
+    "RECHERCHE",
+    "RECHERCHE",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "trouver_formation",
+    "chercher_connaissance"
+   ],
+   "plan_tout": [
+    "trouver_formation",
+    "chercher_connaissance"
+   ],
+   "attendues_nommees": [
+    "psup:35631"
+   ],
+   "attendues_listes": [],
+   "p1": {
+    "nommees_trouvees": 1,
+    "nommees_lues": 1,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [
+     "psup:35631"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "portail maths accès santé Saint-Étienne"
+      },
+      "nb": 10,
+      "groupe": 1,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 1,
+    "nommees_lues": 1,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [
+     "psup:35631"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "portail maths accès santé Saint-Étienne"
+      },
+      "nb": 10,
+      "groupe": 1,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-INF-05.0",
+   "trace": "2026-10-29_recette_v2s/v2s__vertical.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "trouver_formation",
+    "trouver_formation",
+    "chercher_formations"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "trouver_formation",
+    "trouver_formation",
+    "chercher_formations"
+   ],
+   "attendues_nommees": [
+    "psup:130",
+    "psup:14127",
+    "psup:39124",
+    "psup:167",
+    "psup:25848",
+    "psup:392",
+    "psup:473"
+   ],
+   "attendues_listes": [
+    "psup:23855"
+   ],
+   "p1": {
+    "nommees_trouvees": 7,
+    "nommees_lues": 0,
+    "listes_trouvees": 1,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "EPITA",
+       "types": [
+        "ecole_ingenieur"
+       ]
+      },
+      "nb": 10,
+      "groupe": 10,
+      "erreur": ""
+     },
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "Efrei",
+       "types": [
+        "ecole_ingenieur"
+       ]
+      },
+      "nb": 13,
+      "groupe": 13,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "filieres": [
+        "Informatique"
+       ],
+       "limite": 10,
+       "pres_de": "{\"commune\": \"Créteil\", \"rayon_km\": 15}",
+       "types": [
+        "licence"
+       ]
+      },
+      "nb": 7,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 7,
+    "nommees_lues": 0,
+    "listes_trouvees": 1,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "EPITA",
+       "types": [
+        "ecole_ingenieur"
+       ]
+      },
+      "nb": 10,
+      "groupe": 10,
+      "erreur": ""
+     },
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "Efrei",
+       "types": [
+        "ecole_ingenieur"
+       ]
+      },
+      "nb": 13,
+      "groupe": 13,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "filieres": [
+        "Informatique"
+       ],
+       "limite": 10,
+       "pres_de": "{\"commune\": \"Créteil\", \"rayon_km\": 15}",
+       "types": [
+        "licence"
+       ]
+      },
+      "nb": 7,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-INF-01.0",
+   "trace": "2026-10-30_recette_v2t/v2t__vertical.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "REDACTION",
+    "REECRITURE"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "trouver_formation",
+    "trouver_formation"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "trouver_formation",
+    "trouver_formation",
+    "suites",
+    "chercher_connaissance"
+   ],
+   "attendues_nommees": [
+    "psup:7596",
+    "psup:47147",
+    "psup:47455"
+   ],
+   "attendues_listes": [],
+   "p1": {
+    "nommees_trouvees": 3,
+    "nommees_lues": 3,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [
+     "psup:7596",
+     "psup:47147",
+     "psup:47455"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "commune": "Aubière",
+       "texte": "BUT informatique",
+       "types": [
+        "but"
+       ]
+      },
+      "nb": 7,
+      "groupe": 1,
+      "erreur": ""
+     },
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "commune": "Clermont-Ferrand",
+       "texte": "licence mathématiques informatique",
+       "types": [
+        "licence"
+       ]
+      },
+      "nb": 10,
+      "groupe": 2,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 3,
+    "nommees_lues": 3,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [
+     "psup:7596",
+     "psup:47147",
+     "psup:47455"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "commune": "Aubière",
+       "texte": "BUT informatique",
+       "types": [
+        "but"
+       ]
+      },
+      "nb": 7,
+      "groupe": 1,
+      "erreur": ""
+     },
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "commune": "Clermont-Ferrand",
+       "texte": "licence mathématiques informatique",
+       "types": [
+        "licence"
+       ]
+      },
+      "nb": 10,
+      "groupe": 2,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-INF-06.0",
+   "trace": "2026-10-30_recette_v2t/v2t__vertical.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "RECHERCHE",
+    "REDACTION",
+    "REECRITURE"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "trouver_formation",
+    "trouver_formation",
+    "chercher_connaissance"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "trouver_formation",
+    "trouver_formation",
+    "chercher_connaissance",
+    "chercher_connaissance",
+    "chercher_formations"
+   ],
+   "attendues_nommees": [
+    "psup:8275",
+    "psup:27055",
+    "psup:8343"
+   ],
+   "attendues_listes": [],
+   "p1": {
+    "nommees_trouvees": 3,
+    "nommees_lues": 3,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [
+     "psup:8275",
+     "psup:27055",
+     "psup:8343"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "commune": "Villeurbanne",
+       "texte": "BUT informatique IUT Lyon 1 Doua",
+       "types": [
+        "but"
+       ]
+      },
+      "nb": 10,
+      "groupe": 1,
+      "erreur": ""
+     },
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "commune": "Lyon",
+       "texte": "licence informatique Lyon 1",
+       "types": [
+        "licence"
+       ]
+      },
+      "nb": 10,
+      "groupe": 2,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 3,
+    "nommees_lues": 3,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [
+     "psup:8275",
+     "psup:27055",
+     "psup:8343"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "commune": "Villeurbanne",
+       "texte": "BUT informatique IUT Lyon 1 Doua",
+       "types": [
+        "but"
+       ]
+      },
+      "nb": 10,
+      "groupe": 1,
+      "erreur": ""
+     },
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "commune": "Lyon",
+       "texte": "licence informatique Lyon 1",
+       "types": [
+        "licence"
+       ]
+      },
+      "nb": 10,
+      "groupe": 2,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "communes": [
+        "Villeurbanne"
+       ],
+       "filieres": [
+        "Informatique"
+       ],
+       "limite": 20,
+       "types": [
+        "licence"
+       ]
+      },
+      "nb": 0,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-INF-08.0",
+   "trace": "2026-10-30_recette_v2t/v2t__vertical.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "RECHERCHE",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "chercher_masters",
+    "chercher_masters"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "chercher_masters",
+    "chercher_masters",
+    "chercher_masters",
+    "chercher_masters",
+    "metiers"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [
+    "mm:1603218DH2WG",
+    "mm:1602849CF8Z5"
+   ],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "departements": [
+        "33"
+       ],
+       "mention_contient": "cryptographie"
+      },
+      "nb": 0,
+      "groupe": null,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "departements": [
+        "33"
+       ],
+       "mention_contient": "cybersécurité"
+      },
+      "nb": 0,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 2,
+    "listes_lues": 1,
+    "lues_en_plus": [
+     "mm:1601877WG3VE",
+     "mm:1603218DIU47"
+    ],
+    "office": [
+     "mm:1601877WG3VE",
+     "mm:1603218DH2WG",
+     "mm:1603218DIU47"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "departements": [
+        "33"
+       ],
+       "mention_contient": "cryptographie"
+      },
+      "nb": 0,
+      "groupe": null,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "departements": [
+        "33"
+       ],
+       "mention_contient": "cybersécurité"
+      },
+      "nb": 0,
+      "groupe": null,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "mention_contient": "crypto"
+      },
+      "nb": 10,
+      "groupe": null,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "departements": [
+        "33"
+       ],
+       "domaines": [
+        "info"
+       ],
+       "limite": 50
+      },
+      "nb": 3,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-INF-17.0",
+   "trace": "2026-10-30_recette_v2t/v2t__vertical.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "chercher_connaissance"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "chercher_connaissance"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": []
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": []
+   }
+  },
+  {
+   "id": "V-INF-20.0",
+   "trace": "2026-10-30_recette_v2t/v2t__vertical.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "metiers",
+    "chercher_formations",
+    "chercher_formations"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "metiers",
+    "chercher_formations",
+    "chercher_formations",
+    "metiers",
+    "metiers"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "filieres": [
+        "Cybersécurité"
+       ],
+       "limite": 20
+      },
+      "nb": 20,
+      "groupe": null,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "intitule_contient": "cyber",
+       "limite": 20,
+       "types": [
+        "licence",
+        "bts",
+        "ecole_ingenieur",
+        "titre_pro"
+       ]
+      },
+      "nb": 20,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "filieres": [
+        "Cybersécurité"
+       ],
+       "limite": 20
+      },
+      "nb": 20,
+      "groupe": null,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "intitule_contient": "cyber",
+       "limite": 20,
+       "types": [
+        "licence",
+        "bts",
+        "ecole_ingenieur",
+        "titre_pro"
+       ]
+      },
+      "nb": 20,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-SAN-03.0",
+   "trace": "2026-10-30_recette_v2t/v2t__vertical.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "chercher_formations"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "chercher_formations"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [
+    "psup:23157",
+    "psup:23156",
+    "psup:34537",
+    "psup:38428",
+    "psup:23155"
+   ],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 5,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "pres_de": "{\"commune\": \"Limoges\", \"rayon_km\": 100}",
+       "tri": "{\"champ\": \"taux_acces\", \"sens\": \"desc\"}",
+       "types": [
+        "ifsi"
+       ]
+      },
+      "nb": 11,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 5,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "pres_de": "{\"commune\": \"Limoges\", \"rayon_km\": 100}",
+       "tri": "{\"champ\": \"taux_acces\", \"sens\": \"desc\"}",
+       "types": [
+        "ifsi"
+       ]
+      },
+      "nb": 11,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-SAN-07.0",
+   "trace": "2026-10-30_recette_v2t/v2t__vertical.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "RECHERCHE",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "chercher_formations",
+    "chercher_connaissance",
+    "metiers"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "chercher_formations",
+    "chercher_connaissance",
+    "metiers",
+    "chercher_formations",
+    "chercher_formations"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [
+    "psup:19420",
+    "psup:8225",
+    "psup_app:46954"
+   ],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 3,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "limite": 50,
+       "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+       "types": [
+        "diplome_sante"
+       ]
+      },
+      "nb": 10,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 3,
+    "listes_lues": 3,
+    "lues_en_plus": [
+     "psup:5292",
+     "psup:3635",
+     "psup:19422"
+    ],
+    "office": [
+     "psup:8225",
+     "psup:5292",
+     "psup:3635",
+     "psup_app:46954",
+     "psup:19420",
+     "psup:19422"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "limite": 50,
+       "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+       "types": [
+        "diplome_sante"
+       ]
+      },
+      "nb": 10,
+      "groupe": null,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "intitule_contient": "radiologie",
+       "limite": 50,
+       "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 100}",
+       "types": [
+        "diplome_sante"
+       ]
+      },
+      "nb": 3,
+      "groupe": null,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "intitule_contient": "électroradiologie",
+       "limite": 50,
+       "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 100}",
+       "types": [
+        "diplome_sante"
+       ]
+      },
+      "nb": 3,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-MAT-09.0",
+   "trace": "2026-10-30_recette_v2t/v2t__vertical.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "chercher_masters",
+    "metiers"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "chercher_masters",
+    "metiers"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [
+    "mm:1601962N73AH"
+   ],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 1,
+    "listes_lues": 1,
+    "lues_en_plus": [],
+    "office": [
+     "mm:1601962N73AH"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "departements": [
+        "69"
+       ],
+       "mention_contient": "Actuariat"
+      },
+      "nb": 1,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 1,
+    "listes_lues": 1,
+    "lues_en_plus": [],
+    "office": [
+     "mm:1601962N73AH"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "departements": [
+        "69"
+       ],
+       "mention_contient": "Actuariat"
+      },
+      "nb": 1,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-MAT-14.0",
+   "trace": "2026-10-30_recette_v2t/v2t__vertical.jsonl",
+   "roles": [
+    "RECHERCHE",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "metiers"
+   ],
+   "plan_tout": [
+    "metiers"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": []
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": []
+   }
+  },
+  {
+   "id": "V-MAT-15.0",
+   "trace": "2026-10-30_recette_v2t/v2t__vertical.jsonl",
+   "roles": [
+    "RECHERCHE",
+    "RECHERCHE",
+    "RECHERCHE"
+   ],
+   "plan_p1": [
+    "trouver_formation",
+    "chercher_connaissance"
+   ],
+   "plan_tout": [
+    "trouver_formation",
+    "chercher_connaissance",
+    "chercher_connaissance",
+    "chercher_connaissance"
+   ],
+   "attendues_nommees": [
+    "psup:35631"
+   ],
+   "attendues_listes": [],
+   "p1": {
+    "nommees_trouvees": 1,
+    "nommees_lues": 1,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [
+     "psup:35631"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "portail maths accès santé Saint-Étienne"
+      },
+      "nb": 10,
+      "groupe": 1,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 1,
+    "nommees_lues": 1,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [
+     "psup:35631"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "portail maths accès santé Saint-Étienne"
+      },
+      "nb": 10,
+      "groupe": 1,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-INF-05.0",
+   "trace": "2026-10-30_r3_v2t/v2t__vertical.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "trouver_formation",
+    "trouver_formation",
+    "chercher_formations"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "trouver_formation",
+    "trouver_formation",
+    "chercher_formations"
+   ],
+   "attendues_nommees": [
+    "psup:130",
+    "psup:14127",
+    "psup:39124",
+    "psup:167",
+    "psup:25848",
+    "psup:392",
+    "psup:473",
+    "psup:35118"
+   ],
+   "attendues_listes": [
+    "psup:23855"
+   ],
+   "p1": {
+    "nommees_trouvees": 8,
+    "nommees_lues": 0,
+    "listes_trouvees": 1,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "EPITA",
+       "types": [
+        "ecole_ingenieur"
+       ]
+      },
+      "nb": 10,
+      "groupe": 10,
+      "erreur": ""
+     },
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "Efrei",
+       "types": [
+        "ecole_ingenieur"
+       ]
+      },
+      "nb": 13,
+      "groupe": 13,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "filieres": [
+        "Informatique"
+       ],
+       "pres_de": "{\"commune\": \"Créteil\", \"rayon_km\": 20}",
+       "types": [
+        "licence"
+       ]
+      },
+      "nb": 8,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 8,
+    "nommees_lues": 0,
+    "listes_trouvees": 1,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "EPITA",
+       "types": [
+        "ecole_ingenieur"
+       ]
+      },
+      "nb": 10,
+      "groupe": 10,
+      "erreur": ""
+     },
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "Efrei",
+       "types": [
+        "ecole_ingenieur"
+       ]
+      },
+      "nb": 13,
+      "groupe": 13,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "filieres": [
+        "Informatique"
+       ],
+       "pres_de": "{\"commune\": \"Créteil\", \"rayon_km\": 20}",
+       "types": [
+        "licence"
+       ]
+      },
+      "nb": 8,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-MAT-14.0",
+   "trace": "2026-10-30_r3_v2t/v2t__vertical.jsonl",
+   "roles": [
+    "RECHERCHE",
+    "REDACTION",
+    "REECRITURE"
+   ],
+   "plan_p1": [
+    "metiers",
+    "metiers"
+   ],
+   "plan_tout": [
+    "metiers",
+    "metiers"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": []
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": []
+   }
+  },
+  {
+   "id": "V-MAT-15.0",
+   "trace": "2026-10-30_r3_v2t/v2t__vertical.jsonl",
+   "roles": [
+    "RECHERCHE",
+    "RECHERCHE",
+    "RECHERCHE",
+    "RECHERCHE",
+    "REDACTION",
+    "REECRITURE"
+   ],
+   "plan_p1": [
+    "trouver_formation",
+    "chercher_connaissance"
+   ],
+   "plan_tout": [
+    "trouver_formation",
+    "chercher_connaissance",
+    "chercher_connaissance",
+    "chercher_connaissance"
+   ],
+   "attendues_nommees": [
+    "psup:35631",
+    "psup:27886"
+   ],
+   "attendues_listes": [],
+   "p1": {
+    "nommees_trouvees": 2,
+    "nommees_lues": 1,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [
+     "psup:35631"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "portail maths accès santé Saint-Étienne"
+      },
+      "nb": 10,
+      "groupe": 1,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 2,
+    "nommees_lues": 1,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [
+     "psup:35631"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "portail maths accès santé Saint-Étienne"
+      },
+      "nb": 10,
+      "groupe": 1,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-SAN-07.0",
+   "trace": "2026-10-30_r3_v2t/v2t__vertical.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "chercher_connaissance",
+    "chercher_formations",
+    "chercher_formations",
+    "metiers"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "chercher_connaissance",
+    "chercher_formations",
+    "chercher_formations",
+    "metiers"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [
+    "psup:19420",
+    "psup:8225",
+    "psup:5292",
+    "psup_app:46954"
+   ],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 4,
+    "listes_lues": 4,
+    "lues_en_plus": [],
+    "office": [
+     "psup_app:46954",
+     "psup:19420",
+     "psup:8225",
+     "psup:5292"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "intitule_contient": "électroradiologie",
+       "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+      },
+      "nb": 2,
+      "groupe": null,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "intitule_contient": "imagerie médicale",
+       "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+      },
+      "nb": 2,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 4,
+    "listes_lues": 4,
+    "lues_en_plus": [],
+    "office": [
+     "psup_app:46954",
+     "psup:19420",
+     "psup:8225",
+     "psup:5292"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "intitule_contient": "électroradiologie",
+       "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+      },
+      "nb": 2,
+      "groupe": null,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "intitule_contient": "imagerie médicale",
+       "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+      },
+      "nb": 2,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-INF-05.0",
+   "trace": "2026-10-30_r3_v2t/v2s__vertical.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "trouver_formation",
+    "trouver_formation",
+    "chercher_formations"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "trouver_formation",
+    "trouver_formation",
+    "chercher_formations"
+   ],
+   "attendues_nommees": [
+    "psup:130",
+    "psup:14127",
+    "psup:39124",
+    "psup:44399",
+    "psup:48340",
+    "psup:48341",
+    "psup:167",
+    "psup:25848",
+    "psup:392",
+    "psup:473",
+    "psup:35118"
+   ],
+   "attendues_listes": [
+    "psup:23855"
+   ],
+   "p1": {
+    "nommees_trouvees": 11,
+    "nommees_lues": 0,
+    "listes_trouvees": 1,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "EPITA"
+      },
+      "nb": 10,
+      "groupe": 10,
+      "erreur": ""
+     },
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "EFREI"
+      },
+      "nb": 24,
+      "groupe": 24,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "filieres": [
+        "Informatique"
+       ],
+       "pres_de": "{\"commune\": \"Créteil\", \"rayon_km\": 20}",
+       "types": [
+        "licence"
+       ]
+      },
+      "nb": 8,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 11,
+    "nommees_lues": 0,
+    "listes_trouvees": 1,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "EPITA"
+      },
+      "nb": 10,
+      "groupe": 10,
+      "erreur": ""
+     },
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "EFREI"
+      },
+      "nb": 24,
+      "groupe": 24,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "filieres": [
+        "Informatique"
+       ],
+       "pres_de": "{\"commune\": \"Créteil\", \"rayon_km\": 20}",
+       "types": [
+        "licence"
+       ]
+      },
+      "nb": 8,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-MAT-14.0",
+   "trace": "2026-10-30_r3_v2t/v2s__vertical.jsonl",
+   "roles": [
+    "RECHERCHE",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "metiers"
+   ],
+   "plan_tout": [
+    "metiers"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": []
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": []
+   }
+  },
+  {
+   "id": "V-MAT-15.0",
+   "trace": "2026-10-30_r3_v2t/v2s__vertical.jsonl",
+   "roles": [
+    "RECHERCHE",
+    "RECHERCHE",
+    "RECHERCHE",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "trouver_formation",
+    "chercher_connaissance"
+   ],
+   "plan_tout": [
+    "trouver_formation",
+    "chercher_connaissance",
+    "chercher_connaissance"
+   ],
+   "attendues_nommees": [
+    "psup:35631"
+   ],
+   "attendues_listes": [],
+   "p1": {
+    "nommees_trouvees": 1,
+    "nommees_lues": 1,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [
+     "psup:35631"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "portail maths accès santé Saint-Étienne"
+      },
+      "nb": 10,
+      "groupe": 1,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 1,
+    "nommees_lues": 1,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [
+     "psup:35631"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "portail maths accès santé Saint-Étienne"
+      },
+      "nb": 10,
+      "groupe": 1,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-SAN-07.0",
+   "trace": "2026-10-30_r3_v2t/v2s__vertical.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "RECHERCHE",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "chercher_formations",
+    "chercher_formations",
+    "chercher_connaissance"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "chercher_formations",
+    "chercher_formations",
+    "chercher_connaissance",
+    "metiers",
+    "metiers"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "intitule_contient": "électroradiologie",
+       "limite": 50,
+       "types": [
+        "diplome_sante"
+       ]
+      },
+      "nb": 28,
+      "groupe": null,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "intitule_contient": "imagerie",
+       "limite": 50,
+       "types": [
+        "diplome_sante"
+       ]
+      },
+      "nb": 36,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "intitule_contient": "électroradiologie",
+       "limite": 50,
+       "types": [
+        "diplome_sante"
+       ]
+      },
+      "nb": 28,
+      "groupe": null,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "intitule_contient": "imagerie",
+       "limite": 50,
+       "types": [
+        "diplome_sante"
+       ]
+      },
+      "nb": 36,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-INF-01.0",
+   "trace": "2026-10-30_eclaireur_l2/v2t__vertical.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "trouver_formation",
+    "trouver_formation"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "trouver_formation",
+    "trouver_formation",
+    "suites",
+    "chercher_connaissance"
+   ],
+   "attendues_nommees": [
+    "psup:7596",
+    "psup:47147",
+    "psup:47455"
+   ],
+   "attendues_listes": [],
+   "p1": {
+    "nommees_trouvees": 3,
+    "nommees_lues": 3,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [
+     "psup:7596",
+     "psup:47147",
+     "psup:47455"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "commune": "Aubière",
+       "texte": "BUT informatique Aubière",
+       "types": [
+        "but"
+       ]
+      },
+      "nb": 7,
+      "groupe": 1,
+      "erreur": ""
+     },
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "commune": "Clermont-Ferrand",
+       "texte": "licence mathématiques informatique Clermont",
+       "types": [
+        "licence"
+       ]
+      },
+      "nb": 10,
+      "groupe": 2,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 3,
+    "nommees_lues": 3,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [
+     "psup:7596",
+     "psup:47147",
+     "psup:47455"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "commune": "Aubière",
+       "texte": "BUT informatique Aubière",
+       "types": [
+        "but"
+       ]
+      },
+      "nb": 7,
+      "groupe": 1,
+      "erreur": ""
+     },
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "commune": "Clermont-Ferrand",
+       "texte": "licence mathématiques informatique Clermont",
+       "types": [
+        "licence"
+       ]
+      },
+      "nb": 10,
+      "groupe": 2,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-INF-05.0",
+   "trace": "2026-10-30_eclaireur_l2/v2t__vertical.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "REDACTION",
+    "REECRITURE",
+    "REECRITURE"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "trouver_formation",
+    "trouver_formation",
+    "chercher_formations",
+    "chercher_formations"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "trouver_formation",
+    "trouver_formation",
+    "chercher_formations",
+    "chercher_formations"
+   ],
+   "attendues_nommees": [
+    "psup:130",
+    "psup:14127",
+    "psup:39124",
+    "psup:44399",
+    "psup:48340",
+    "psup:167",
+    "psup:25848",
+    "psup:392",
+    "psup:473",
+    "psup:35118"
+   ],
+   "attendues_listes": [],
+   "p1": {
+    "nommees_trouvees": 10,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "EPITA"
+      },
+      "nb": 10,
+      "groupe": 10,
+      "erreur": ""
+     },
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "Efrei"
+      },
+      "nb": 24,
+      "groupe": 24,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "domaines": [
+        "info"
+       ],
+       "limite": 10,
+       "pres_de": "{\"commune\": \"Créteil\", \"rayon_km\": 30}",
+       "types": [
+        "licence"
+       ]
+      },
+      "nb": 15,
+      "groupe": null,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "filieres": [
+        "Informatique"
+       ],
+       "limite": 10,
+       "pres_de": "{\"commune\": \"Créteil\", \"rayon_km\": 30}",
+       "types": [
+        "but"
+       ]
+      },
+      "nb": 7,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 10,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "EPITA"
+      },
+      "nb": 10,
+      "groupe": 10,
+      "erreur": ""
+     },
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "Efrei"
+      },
+      "nb": 24,
+      "groupe": 24,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "domaines": [
+        "info"
+       ],
+       "limite": 10,
+       "pres_de": "{\"commune\": \"Créteil\", \"rayon_km\": 30}",
+       "types": [
+        "licence"
+       ]
+      },
+      "nb": 15,
+      "groupe": null,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "filieres": [
+        "Informatique"
+       ],
+       "limite": 10,
+       "pres_de": "{\"commune\": \"Créteil\", \"rayon_km\": 30}",
+       "types": [
+        "but"
+       ]
+      },
+      "nb": 7,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-MAT-09.0",
+   "trace": "2026-10-30_eclaireur_l2/v2t__vertical.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "chercher_masters",
+    "chercher_masters",
+    "metiers"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "chercher_masters",
+    "chercher_masters",
+    "metiers"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [
+    "mm:1601962N73AH",
+    "mm:1603284ASFLI"
+   ],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 2,
+    "listes_lues": 1,
+    "lues_en_plus": [
+     "mm:1601394W23HQ"
+    ],
+    "office": [
+     "mm:1601394W23HQ",
+     "mm:1603284ASFLI"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "mention_contient": "Actuariat"
+      },
+      "nb": 15,
+      "groupe": null,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "departements": [
+        "69"
+       ],
+       "mention_contient": "Statistique"
+      },
+      "nb": 2,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 2,
+    "listes_lues": 1,
+    "lues_en_plus": [
+     "mm:1601394W23HQ"
+    ],
+    "office": [
+     "mm:1601394W23HQ",
+     "mm:1603284ASFLI"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "mention_contient": "Actuariat"
+      },
+      "nb": 15,
+      "groupe": null,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "departements": [
+        "69"
+       ],
+       "mention_contient": "Statistique"
+      },
+      "nb": 2,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-MAT-15.0",
+   "trace": "2026-10-30_eclaireur_l2/v2t__vertical.jsonl",
+   "roles": [
+    "RECHERCHE",
+    "RECHERCHE",
+    "RECHERCHE",
+    "REDACTION",
+    "REECRITURE"
+   ],
+   "plan_p1": [
+    "trouver_formation",
+    "chercher_connaissance"
+   ],
+   "plan_tout": [
+    "trouver_formation",
+    "chercher_connaissance",
+    "chercher_connaissance",
+    "chercher_connaissance"
+   ],
+   "attendues_nommees": [
+    "psup:35631"
+   ],
+   "attendues_listes": [],
+   "p1": {
+    "nommees_trouvees": 1,
+    "nommees_lues": 1,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [
+     "psup:35631"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "commune": "Saint-Étienne",
+       "texte": "portail maths accès santé"
+      },
+      "nb": 10,
+      "groupe": 1,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 1,
+    "nommees_lues": 1,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [
+     "psup:35631"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "commune": "Saint-Étienne",
+       "texte": "portail maths accès santé"
+      },
+      "nb": 10,
+      "groupe": 1,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-INF-01.0",
+   "trace": "2026-10-30_eclaireur_l2/v2u__vertical.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "RECHERCHE",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "trouver_formation",
+    "trouver_formation"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "trouver_formation",
+    "trouver_formation",
+    "suites",
+    "chercher_connaissance"
+   ],
+   "attendues_nommees": [
+    "psup:47147",
+    "psup:47455"
+   ],
+   "attendues_listes": [],
+   "p1": {
+    "nommees_trouvees": 2,
+    "nommees_lues": 2,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [
+     "psup:7596"
+    ],
+    "office": [
+     "psup:7596",
+     "psup:47147",
+     "psup:47455"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "commune": "Aubière",
+       "texte": "BUT informatique Aubière",
+       "types": [
+        "but"
+       ]
+      },
+      "nb": 7,
+      "groupe": 1,
+      "erreur": ""
+     },
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "commune": "Clermont-Ferrand",
+       "texte": "licence mathématiques informatique UCA Clermont-Ferrand",
+       "types": [
+        "licence"
+       ]
+      },
+      "nb": 10,
+      "groupe": 2,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 2,
+    "nommees_lues": 2,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [
+     "psup:7596"
+    ],
+    "office": [
+     "psup:7596",
+     "psup:47147",
+     "psup:47455"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "commune": "Aubière",
+       "texte": "BUT informatique Aubière",
+       "types": [
+        "but"
+       ]
+      },
+      "nb": 7,
+      "groupe": 1,
+      "erreur": ""
+     },
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "commune": "Clermont-Ferrand",
+       "texte": "licence mathématiques informatique UCA Clermont-Ferrand",
+       "types": [
+        "licence"
+       ]
+      },
+      "nb": 10,
+      "groupe": 2,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-INF-05.0",
+   "trace": "2026-10-30_eclaireur_l2/v2u__vertical.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "trouver_formation",
+    "trouver_formation",
+    "chercher_formations"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "trouver_formation",
+    "trouver_formation",
+    "chercher_formations"
+   ],
+   "attendues_nommees": [
+    "psup:130",
+    "psup:14127",
+    "psup:39124",
+    "psup:44399",
+    "psup:48340",
+    "psup:48341",
+    "psup:44412",
+    "psup:479",
+    "psup:480",
+    "psup:481",
+    "psup:167",
+    "psup:25848",
+    "psup:392",
+    "psup:473",
+    "psup:35118"
+   ],
+   "attendues_listes": [],
+   "p1": {
+    "nommees_trouvees": 15,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [
+     "chercher_formations"
+    ],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "EPITA",
+       "types": [
+        "ecole_ingenieur"
+       ]
+      },
+      "nb": 10,
+      "groupe": 10,
+      "erreur": ""
+     },
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "EFREI",
+       "types": [
+        "ecole_ingenieur"
+       ]
+      },
+      "nb": 13,
+      "groupe": 13,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "domaines": [
+        "info"
+       ],
+       "pres_de": "{\"commune\": \"Créteil\"}",
+       "types": [
+        "licence",
+        "but"
+       ]
+      },
+      "nb": 0,
+      "groupe": null,
+      "erreur": "parametres_invalides"
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 15,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [
+     "chercher_formations"
+    ],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "EPITA",
+       "types": [
+        "ecole_ingenieur"
+       ]
+      },
+      "nb": 10,
+      "groupe": 10,
+      "erreur": ""
+     },
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "texte": "EFREI",
+       "types": [
+        "ecole_ingenieur"
+       ]
+      },
+      "nb": 13,
+      "groupe": 13,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "domaines": [
+        "info"
+       ],
+       "pres_de": "{\"commune\": \"Créteil\"}",
+       "types": [
+        "licence",
+        "but"
+       ]
+      },
+      "nb": 0,
+      "groupe": null,
+      "erreur": "parametres_invalides"
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-MAT-09.0",
+   "trace": "2026-10-30_eclaireur_l2/v2u__vertical.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "chercher_masters",
+    "metiers"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "chercher_masters",
+    "metiers"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [
+     "mm:1601962N73AH"
+    ],
+    "office": [
+     "mm:1601962N73AH"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "departements": [
+        "69"
+       ],
+       "mention_contient": "Actuariat"
+      },
+      "nb": 1,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [
+     "mm:1601962N73AH"
+    ],
+    "office": [
+     "mm:1601962N73AH"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "departements": [
+        "69"
+       ],
+       "mention_contient": "Actuariat"
+      },
+      "nb": 1,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-MAT-15.0",
+   "trace": "2026-10-30_eclaireur_l2/v2u__vertical.jsonl",
+   "roles": [
+    "RECHERCHE",
+    "RECHERCHE",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "trouver_formation",
+    "chercher_connaissance"
+   ],
+   "plan_tout": [
+    "trouver_formation",
+    "chercher_connaissance",
+    "chercher_connaissance"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [
+     "psup:35631"
+    ],
+    "office": [
+     "psup:35631"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "commune": "Saint-Étienne",
+       "texte": "portail maths accès santé",
+       "types": [
+        "las",
+        "licence"
+       ]
+      },
+      "nb": 10,
+      "groupe": 1,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [
+     "psup:35631"
+    ],
+    "office": [
+     "psup:35631"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "trouver_formation",
+      "arguments": {
+       "commune": "Saint-Étienne",
+       "texte": "portail maths accès santé",
+       "types": [
+        "las",
+        "licence"
+       ]
+      },
+      "nb": 10,
+      "groupe": 1,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-INF-08.0",
+   "trace": "2026-10-30_eclaireur_l3/v2t__vertical.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "REDACTION",
+    "REECRITURE"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "chercher_masters",
+    "chercher_masters"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "chercher_masters",
+    "chercher_masters",
+    "metiers"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [
+    "mm:1603218DH2WG",
+    "mm:1602849CF8Z5"
+   ],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 2,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "limite": 20,
+       "mention_contient": "crypt"
+      },
+      "nb": 10,
+      "groupe": null,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "limite": 20,
+       "mention_contient": "sécurité",
+       "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 50}"
+      },
+      "nb": 5,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 2,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "limite": 20,
+       "mention_contient": "crypt"
+      },
+      "nb": 10,
+      "groupe": null,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "limite": 20,
+       "mention_contient": "sécurité",
+       "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 50}"
+      },
+      "nb": 5,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-INF-08.0",
+   "trace": "2026-10-30_eclaireur_l3/v2t__vertical_passage1.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "RECHERCHE",
+    "REDACTION",
+    "REECRITURE+RECHERCHE",
+    "REECRITURE"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "chercher_masters"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "chercher_masters",
+    "chercher_masters",
+    "chercher_masters",
+    "suites"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [
+    "mm:1603218DH2WG",
+    "mm:1602849CF8Z5"
+   ],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "departements": [
+        "33"
+       ],
+       "mention_contient": "cryptographie"
+      },
+      "nb": 0,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 2,
+    "listes_lues": 1,
+    "lues_en_plus": [],
+    "office": [
+     "mm:1603218DH2WG"
+    ],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "departements": [
+        "33"
+       ],
+       "mention_contient": "cryptographie"
+      },
+      "nb": 0,
+      "groupe": null,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "departements": [
+        "33"
+       ],
+       "mention_contient": "sécurité"
+      },
+      "nb": 5,
+      "groupe": null,
+      "erreur": ""
+     },
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "departements": [
+        "33"
+       ],
+       "domaines": [
+        "info"
+       ],
+       "mention_contient": "crypto"
+      },
+      "nb": 1,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-SAN-20.0",
+   "trace": "2026-10-30_eclaireur_l3/v2t__vertical_passage1.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "chercher_connaissance",
+    "chercher_connaissance"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "chercher_connaissance",
+    "chercher_connaissance",
+    "metiers",
+    "metiers"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": []
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": []
+   }
+  },
+  {
+   "id": "V-MAT-14.0",
+   "trace": "2026-10-30_eclaireur_l3/v2t__vertical_passage1.jsonl",
+   "roles": [
+    "RECHERCHE",
+    "REDACTION",
+    "REECRITURE"
+   ],
+   "plan_p1": [
+    "metiers"
+   ],
+   "plan_tout": [
+    "metiers"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": []
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": []
+   }
+  },
+  {
+   "id": "V-INF-20.0",
+   "trace": "2026-10-30_eclaireur_l3/v2u__vertical.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "metiers",
+    "chercher_formations"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "metiers",
+    "chercher_formations",
+    "metiers"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "filieres": [
+        "Cybersécurité"
+       ],
+       "limite": 20
+      },
+      "nb": 20,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "filieres": [
+        "Cybersécurité"
+       ],
+       "limite": 20
+      },
+      "nb": 20,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-INF-08.0",
+   "trace": "2026-10-30_eclaireur_l3/v2u__vertical.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "RECHERCHE",
+    "RECHERCHE",
+    "REDACTION",
+    "REECRITURE"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "chercher_masters"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "chercher_masters",
+    "metiers",
+    "metiers"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [
+    "mm:1603218DH2WG",
+    "mm:1602849CF8Z5"
+   ],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [
+     "chercher_masters"
+    ],
+    "recherches": [
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "mention_contient": "cryptologie",
+       "pres_de": "{\"commune\": \"Bordeaux\"}"
+      },
+      "nb": 0,
+      "groupe": null,
+      "erreur": "parametres_invalides"
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [
+     "chercher_masters",
+     "metiers"
+    ],
+    "recherches": [
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "mention_contient": "cryptologie",
+       "pres_de": "{\"commune\": \"Bordeaux\"}"
+      },
+      "nb": 0,
+      "groupe": null,
+      "erreur": "parametres_invalides"
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-INF-08.0",
+   "trace": "2026-10-30_eclaireur_l3/v2u__vertical_passage1.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "RECHERCHE"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "chercher_masters",
+    "suites"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "chercher_masters",
+    "suites",
+    "chercher_masters",
+    "chercher_masters",
+    "metiers"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [
+    "mm:1602849CF8Z5",
+    "mm:1603218DH2WG"
+   ],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [
+     "chercher_masters"
+    ],
+    "recherches": [
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "mention_contient": "cryptographie",
+       "pres_de": "{\"commune\": \"Bordeaux\"}"
+      },
+      "nb": 0,
+      "groupe": null,
+      "erreur": "parametres_invalides"
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [
+     "chercher_masters",
+     "chercher_masters"
+    ],
+    "recherches": [
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "mention_contient": "cryptographie",
+       "pres_de": "{\"commune\": \"Bordeaux\"}"
+      },
+      "nb": 0,
+      "groupe": null,
+      "erreur": "parametres_invalides"
+     },
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "mention_contient": "sécurité",
+       "pres_de": "{\"commune\": \"Bordeaux\"}"
+      },
+      "nb": 0,
+      "groupe": null,
+      "erreur": "parametres_invalides"
+     },
+     {
+      "nom": "chercher_masters",
+      "arguments": {
+       "domaines": [
+        "info"
+       ],
+       "mention_contient": "cybersécurité"
+      },
+      "nb": 14,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-INF-20.0",
+   "trace": "2026-10-30_eclaireur_l3/v2u__vertical_passage1.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "RECHERCHE",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "mettre_a_jour_profil",
+    "metiers",
+    "chercher_formations"
+   ],
+   "plan_tout": [
+    "mettre_a_jour_profil",
+    "metiers",
+    "chercher_formations",
+    "metiers"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "filieres": [
+        "Cybersécurité"
+       ],
+       "limite": 20
+      },
+      "nb": 20,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": [
+     {
+      "nom": "chercher_formations",
+      "arguments": {
+       "filieres": [
+        "Cybersécurité"
+       ],
+       "limite": 20
+      },
+      "nb": 20,
+      "groupe": null,
+      "erreur": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-MAT-14.0",
+   "trace": "2026-10-30_eclaireur_l3/v2u__vertical_passage1.jsonl",
+   "roles": [
+    "RECHERCHE+profil",
+    "REDACTION"
+   ],
+   "plan_p1": [
+    "metiers",
+    "mettre_a_jour_profil"
+   ],
+   "plan_tout": [
+    "metiers",
+    "mettre_a_jour_profil"
+   ],
+   "attendues_nommees": [],
+   "attendues_listes": [],
+   "p1": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": []
+   },
+   "tout": {
+    "nommees_trouvees": 0,
+    "nommees_lues": 0,
+    "listes_trouvees": 0,
+    "listes_lues": 0,
+    "lues_en_plus": [],
+    "office": [],
+    "erreurs": [],
+    "recherches": []
+   }
+  }
+ ]
+}

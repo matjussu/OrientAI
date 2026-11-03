@@ -1,0 +1,3007 @@
+{
+ "debut": "2026-11-02T18:22:00+0100",
+ "serveur": "https://api.eu.mistral.ai/v1/chat/completions",
+ "appels": [
+  {
+   "nom": "reglage",
+   "modele": "mistral-large-4",
+   "effort": null,
+   "max_tokens": 300,
+   "statut": 200,
+   "secondes": 5.98,
+   "premier_octet_s": 1.728,
+   "premier_reflexion_s": 1.827,
+   "premier_texte_s": 5.959,
+   "silence_max_s": 1.728,
+   "modele_rendu": "mistral-large-4",
+   "fin": "stop",
+   "usage": {
+    "prompt_tokens": 22,
+    "total_tokens": 267,
+    "completion_tokens": 245,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 241
+    },
+    "service_tier": "standard"
+   },
+   "caracteres_reflexion": 3680,
+   "caracteres_texte": 7,
+   "texte": "Bonjour",
+   "outils": [],
+   "formes": [
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "role"
+     ]
+    },
+    {
+     "content": "str(0)",
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    }
+   ],
+   "depense_cumulee_usd": 0.00105
+  },
+  {
+   "nom": "reglage",
+   "modele": "mistral-large-4",
+   "effort": "none",
+   "max_tokens": 300,
+   "statut": 400,
+   "erreur": "{\"object\":\"error\",\"message\":\"reasoning_effort none is not supported for this model, supported values: [<ReasoningEffort.high: 'high'>, <ReasoningEffort.low: 'low'>, <ReasoningEffort.medium: 'medium'>]\",\"type\":\"invalid_request_invalid_args\",\"param\":null,\"code\":\"3051\",\"raw_status_code\":400}"
+  },
+  {
+   "nom": "reglage",
+   "modele": "mistral-large-4",
+   "effort": "low",
+   "max_tokens": 300,
+   "statut": 200,
+   "secondes": 1.29,
+   "premier_octet_s": 0.625,
+   "premier_reflexion_s": 0.642,
+   "premier_texte_s": 1.285,
+   "silence_max_s": 0.625,
+   "modele_rendu": "mistral-large-4",
+   "fin": "stop",
+   "usage": {
+    "prompt_tokens": 22,
+    "total_tokens": 125,
+    "completion_tokens": 103,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 99
+    },
+    "service_tier": "standard"
+   },
+   "caracteres_reflexion": 1432,
+   "caracteres_texte": 7,
+   "texte": "Bonjour",
+   "outils": [],
+   "formes": [
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "role"
+     ]
+    },
+    {
+     "content": "str(0)",
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    }
+   ],
+   "depense_cumulee_usd": 0.00151
+  },
+  {
+   "nom": "reglage",
+   "modele": "mistral-large-4",
+   "effort": "medium",
+   "max_tokens": 300,
+   "statut": 200,
+   "secondes": 1.57,
+   "premier_octet_s": 0.719,
+   "premier_reflexion_s": 0.723,
+   "premier_texte_s": 1.531,
+   "silence_max_s": 0.719,
+   "modele_rendu": "mistral-large-4",
+   "fin": "stop",
+   "usage": {
+    "prompt_tokens": 22,
+    "total_tokens": 157,
+    "completion_tokens": 135,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 131
+    },
+    "service_tier": "standard"
+   },
+   "caracteres_reflexion": 1989,
+   "caracteres_texte": 7,
+   "texte": "Bonjour",
+   "outils": [],
+   "formes": [
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "role"
+     ]
+    },
+    {
+     "content": "str(0)",
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    }
+   ],
+   "depense_cumulee_usd": 0.00211
+  },
+  {
+   "nom": "reglage",
+   "modele": "mistral-large-4",
+   "effort": "high",
+   "max_tokens": 300,
+   "statut": 200,
+   "secondes": 1.92,
+   "premier_octet_s": 0.591,
+   "premier_reflexion_s": 0.603,
+   "premier_texte_s": 1.888,
+   "silence_max_s": 0.591,
+   "modele_rendu": "mistral-large-4",
+   "fin": "stop",
+   "usage": {
+    "prompt_tokens": 22,
+    "total_tokens": 205,
+    "completion_tokens": 183,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 178
+    },
+    "service_tier": "standard"
+   },
+   "caracteres_reflexion": 2698,
+   "caracteres_texte": 9,
+   "texte": "Bonjour !",
+   "outils": [],
+   "formes": [
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "role"
+     ]
+    },
+    {
+     "content": "str(0)",
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    }
+   ],
+   "depense_cumulee_usd": 0.0029
+  },
+  {
+   "nom": "reglage",
+   "modele": "mistral-large-4",
+   "effort": "max",
+   "max_tokens": 300,
+   "statut": 400,
+   "erreur": "{\"object\":\"error\",\"message\":\"reasoning_effort max is not supported for this model, supported values: [<ReasoningEffort.high: 'high'>, <ReasoningEffort.low: 'low'>, <ReasoningEffort.medium: 'medium'>]\",\"type\":\"invalid_request_invalid_args\",\"param\":null,\"code\":\"3051\",\"raw_status_code\":400}"
+  },
+  {
+   "nom": "reglage",
+   "modele": "zai-glm-5-3-flash",
+   "effort": null,
+   "max_tokens": 300,
+   "statut": 200,
+   "secondes": 2.26,
+   "premier_octet_s": 0.396,
+   "premier_reflexion_s": 0.397,
+   "premier_texte_s": 2.212,
+   "silence_max_s": 0.396,
+   "modele_rendu": "zai-glm-5-3-flash",
+   "fin": "stop",
+   "usage": {
+    "prompt_tokens": 19,
+    "total_tokens": 109,
+    "completion_tokens": 90,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 86
+    }
+   },
+   "caracteres_reflexion": 1176,
+   "caracteres_texte": 8,
+   "texte": "Bonjour.",
+   "outils": [],
+   "formes": [
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "role"
+     ]
+    },
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "index",
+      "role"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    }
+   ],
+   "depense_cumulee_usd": 0.00295
+  },
+  {
+   "nom": "reglage",
+   "modele": "zai-glm-5-3-flash",
+   "effort": "none",
+   "max_tokens": 300,
+   "statut": 400,
+   "erreur": "{\"object\":\"error\",\"message\":\"reasoning_effort 'none' is not supported for this model; supported values: ['low', 'high', 'max']\",\"type\":\"invalid_request_invalid_args\",\"param\":null,\"code\":\"3051\",\"raw_status_code\":400}"
+  },
+  {
+   "nom": "reglage",
+   "modele": "zai-glm-5-3-flash",
+   "effort": "low",
+   "max_tokens": 300,
+   "statut": 200,
+   "secondes": 0.93,
+   "premier_octet_s": 0.909,
+   "premier_reflexion_s": null,
+   "premier_texte_s": 0.926,
+   "silence_max_s": 0.909,
+   "modele_rendu": "zai-glm-5-3-flash",
+   "fin": "stop",
+   "usage": {
+    "prompt_tokens": 19,
+    "total_tokens": 23,
+    "completion_tokens": 4,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "caracteres_reflexion": 0,
+   "caracteres_texte": 9,
+   "texte": "Bonjour !",
+   "outils": [],
+   "formes": [
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "role"
+     ]
+    },
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "index",
+      "role"
+     ]
+    },
+    {
+     "content": "str(9)",
+     "cles": [
+      "content",
+      "index"
+     ]
+    }
+   ],
+   "depense_cumulee_usd": 0.00296
+  },
+  {
+   "nom": "reglage",
+   "modele": "zai-glm-5-3-flash",
+   "effort": "medium",
+   "max_tokens": 300,
+   "statut": 400,
+   "erreur": "{\"object\":\"error\",\"message\":\"reasoning_effort 'medium' is not supported for this model; supported values: ['low', 'high', 'max']\",\"type\":\"invalid_request_invalid_args\",\"param\":null,\"code\":\"3051\",\"raw_status_code\":400}"
+  },
+  {
+   "nom": "reglage",
+   "modele": "zai-glm-5-3-flash",
+   "effort": "high",
+   "max_tokens": 300,
+   "statut": 200,
+   "secondes": 0.88,
+   "premier_octet_s": 0.527,
+   "premier_reflexion_s": 0.527,
+   "premier_texte_s": 0.876,
+   "silence_max_s": 0.527,
+   "modele_rendu": "zai-glm-5-3-flash",
+   "fin": "stop",
+   "usage": {
+    "prompt_tokens": 19,
+    "total_tokens": 53,
+    "completion_tokens": 34,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 30
+    }
+   },
+   "caracteres_reflexion": 578,
+   "caracteres_texte": 8,
+   "texte": "Bonjour.",
+   "outils": [],
+   "formes": [
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "role"
+     ]
+    },
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "index",
+      "role"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    }
+   ],
+   "depense_cumulee_usd": 0.00298
+  },
+  {
+   "nom": "reglage",
+   "modele": "zai-glm-5-3-flash",
+   "effort": "max",
+   "max_tokens": 300,
+   "statut": 200,
+   "secondes": 1.39,
+   "premier_octet_s": 0.81,
+   "premier_reflexion_s": 0.817,
+   "premier_texte_s": 1.358,
+   "silence_max_s": 0.81,
+   "modele_rendu": "zai-glm-5-3-flash",
+   "fin": "stop",
+   "usage": {
+    "prompt_tokens": 19,
+    "total_tokens": 103,
+    "completion_tokens": 84,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 80
+    }
+   },
+   "caracteres_reflexion": 1036,
+   "caracteres_texte": 8,
+   "texte": "Bonjour.",
+   "outils": [],
+   "formes": [
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "role"
+     ]
+    },
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "index",
+      "role"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    }
+   ],
+   "depense_cumulee_usd": 0.00302
+  },
+  {
+   "nom": "redaction",
+   "modele": "mistral-large-4",
+   "effort": "high",
+   "max_tokens": 4000,
+   "statut": 200,
+   "secondes": 7.01,
+   "premier_octet_s": 0.886,
+   "premier_reflexion_s": 0.901,
+   "premier_texte_s": null,
+   "silence_max_s": 1.353,
+   "modele_rendu": "mistral-large-4",
+   "fin": "tool_calls",
+   "usage": {
+    "prompt_tokens": 7300,
+    "total_tokens": 8107,
+    "completion_tokens": 807,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 649
+    },
+    "service_tier": "standard"
+   },
+   "caracteres_reflexion": 10784,
+   "caracteres_texte": 0,
+   "texte": "",
+   "outils": [
+    {
+     "id": "YAIKweFZl",
+     "nom": "chercher_connaissance",
+     "arguments": "{\"question\": \"Après un BUT (bac+3), peut-on entrer en master ? Quelles sont les règles d'accès au master après un BUT, via MonMaster, et la poursuite d'études en master est-elle courante après un BUT informatique ?\"}"
+    },
+    {
+     "id": "jnuXVdAMt",
+     "nom": "chercher_connaissance",
+     "arguments": "{\"question\": \"Après une licence (bac+3), accès au master : la licence donne-t-elle accès de droit au master, quelles sont les règles de candidature sur MonMaster après une licence ?\"}"
+    },
+    {
+     "id": "Frnolvwbz",
+     "nom": "chercher_masters",
+     "arguments": "{\"commune\": \"Clermont-Ferrand\", \"domaine\": \"informatique\"}"
+    },
+    {
+     "id": "u7MVgtPMr",
+     "nom": "chercher_masters",
+     "arguments": "{\"commune\": \"Clermont-Ferrand\", \"domaine\": \"mathématiques\"}"
+    }
+   ],
+   "formes": [
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "role"
+     ]
+    },
+    {
+     "content": "str(0)",
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    }
+   ],
+   "depense_cumulee_usd": 0.01632
+  },
+  {
+   "nom": "redaction",
+   "modele": "zai-glm-5-3-flash",
+   "effort": null,
+   "max_tokens": 4000,
+   "statut": 200,
+   "secondes": 82.74,
+   "premier_octet_s": 3.224,
+   "premier_reflexion_s": 3.224,
+   "premier_texte_s": null,
+   "silence_max_s": 3.224,
+   "modele_rendu": "zai-glm-5-3-flash",
+   "fin": "length",
+   "usage": {
+    "prompt_tokens": 8189,
+    "total_tokens": 12189,
+    "completion_tokens": 4000,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 4000
+    }
+   },
+   "caracteres_reflexion": 53251,
+   "caracteres_texte": 0,
+   "texte": "",
+   "outils": [],
+   "formes": [
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "role"
+     ]
+    },
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "index",
+      "role"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    }
+   ],
+   "depense_cumulee_usd": 0.01955
+  },
+  {
+   "nom": "plan",
+   "modele": "mistral-large-4",
+   "effort": "high",
+   "max_tokens": 3000,
+   "statut": 200,
+   "secondes": 14.97,
+   "premier_octet_s": 1.074,
+   "premier_reflexion_s": 1.09,
+   "premier_texte_s": null,
+   "silence_max_s": 1.688,
+   "modele_rendu": "mistral-large-4",
+   "fin": "tool_calls",
+   "usage": {
+    "prompt_tokens": 8069,
+    "total_tokens": 9842,
+    "completion_tokens": 1773,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1521
+    },
+    "service_tier": "standard"
+   },
+   "caracteres_reflexion": 25327,
+   "caracteres_texte": 0,
+   "texte": "",
+   "outils": [
+    {
+     "id": "RIrvwLr3t",
+     "nom": "mettre_a_jour_profil",
+     "arguments": "{\"commune\": \"Clermont-Ferrand\", \"moyenne\": 15, \"niveau_actuel\": \"terminale\", \"specialites\": [\"mathematiques\", \"nsi\"], \"statut\": \"lyceen\", \"voie_bac\": \"generale\"}"
+    },
+    {
+     "id": "BVwS8VrnI",
+     "nom": "trouver_formation",
+     "arguments": "{\"commune\": \"Aubière\", \"texte\": \"BUT informatique Aubière IUT Clermont\", \"types\": [\"but\"]}"
+    },
+    {
+     "id": "F1iSDSpKG",
+     "nom": "trouver_formation",
+     "arguments": "{\"commune\": \"Clermont-Ferrand\", \"texte\": \"licence mathématiques informatique UCA Université Clermont Auvergne\", \"types\": [\"licence\"]}"
+    },
+    {
+     "id": "xP1gcLl94",
+     "nom": "chercher_connaissance",
+     "arguments": "{\"question\": \"après un BUT, poursuivre en master : candidature sur MonMaster, places réservées aux titulaires de BUT, troisième année de BUT aménagée pour préparer un master, règles en vigueur 2026-2027\", \"theme\": \"T2\"}"
+    },
+    {
+     "id": "9sbkd0ZR4",
+     "nom": "chercher_connaissance",
+     "arguments": "{\"question\": \"taux d'accès Parcoursup : définition exacte, part des candidats ayant reçu une proposition d'admission, ce que ce n'est pas\", \"theme\": \"T1\"}"
+    }
+   ],
+   "formes": [
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "role"
+     ]
+    },
+    {
+     "content": "str(0)",
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    }
+   ],
+   "depense_cumulee_usd": 0.03794
+  },
+  {
+   "nom": "plan",
+   "modele": "zai-glm-5-3-flash",
+   "effort": null,
+   "max_tokens": 3000,
+   "statut": 200,
+   "secondes": 33.96,
+   "premier_octet_s": 5.196,
+   "premier_reflexion_s": 5.196,
+   "premier_texte_s": null,
+   "silence_max_s": 5.196,
+   "modele_rendu": "zai-glm-5-3-flash",
+   "fin": "tool_calls",
+   "usage": {
+    "prompt_tokens": 8678,
+    "total_tokens": 11190,
+    "completion_tokens": 2512,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 2325
+    }
+   },
+   "caracteres_reflexion": 30896,
+   "caracteres_texte": 0,
+   "texte": "",
+   "outils": [
+    {
+     "id": "chatcmpl-tool-bcc28a9bbbc1d8bc",
+     "nom": "mettre_a_jour_profil",
+     "arguments": ""
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "{\"commune\": \"Clermont"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "-Ferrand"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "\", \"moyenne\": "
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "15, \"mobilite_km\": "
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "0, \"pret_a_partir\": "
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "false, \"zone_visee\": "
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "[\"Clermont-Ferrand\"]}"
+    },
+    {
+     "id": "chatcmpl-tool-b84a9758615a3505",
+     "nom": "trouver_formation",
+     "arguments": ""
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "{\"texte\": \"BUT informatique"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": " Aubière"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "\", \"types\": [\"but\"]}"
+    },
+    {
+     "id": "chatcmpl-tool-a2bc673bb524f2cb",
+     "nom": "trouver_formation",
+     "arguments": ""
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "{\"texte\": \"licence math"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "ématiques informatique Cler"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "mont-Ferrand"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "\", \"types\": "
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "[\"licence\"]}"
+    },
+    {
+     "id": "chatcmpl-tool-95d03bb8dddc0e5a",
+     "nom": "chercher_connaissance",
+     "arguments": "{\"question\": \"Pe"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "ut-on entrer en master"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": " après un BUT, comment se"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": " passe l'admission ?"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "\", \"theme\": \"T"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "5\"}"
+    },
+    {
+     "id": "chatcmpl-tool-aae8b34a4e5358a6",
+     "nom": "chercher_masters",
+     "arguments": ""
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "{\"departements\": "
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "[\"63\"], \"domaines\": "
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "[\"info\", \"maths\"]}"
+    }
+   ],
+   "formes": [
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "role"
+     ]
+    },
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "index",
+      "role"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    }
+   ],
+   "depense_cumulee_usd": 0.04049
+  },
+  {
+   "nom": "redaction",
+   "modele": "zai-glm-5-3-flash",
+   "effort": "low",
+   "max_tokens": 4000,
+   "statut": 200,
+   "secondes": 6.67,
+   "premier_octet_s": 1.224,
+   "premier_reflexion_s": null,
+   "premier_texte_s": 1.245,
+   "silence_max_s": 1.224,
+   "modele_rendu": "zai-glm-5-3-flash",
+   "fin": "stop",
+   "usage": {
+    "prompt_tokens": 8189,
+    "total_tokens": 8712,
+    "completion_tokens": 523,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "caracteres_reflexion": 0,
+   "caracteres_texte": 1808,
+   "texte": "Salut ! À l'entrée, le BUT informatique est plus dur à obtenir que la licence : 1 candidat sur 3 a reçu une proposition en 2025 au BUT d'Aubière [[psup:7596]], contre 9 sur 10 pour la licence maths-info de l'UCA [[psup:47455]] (et 6 sur 10 pour la double licence maths-info [[psup:47147]]).\n\n**Le plus dur à avoir**\n\n- BUT informatique, IUT d'Aubière [[psup:7596]] : 976 candidatures pour 96 places en 2025, taux d'accès 34 %.\n- Licence portail maths-info [[psup:47455]] : 853 candidatures pour 200 places, taux d'accès 96 % — quasi tous les candidats reçoivent une proposition.\n- Double licence maths-info [[psup:47147]] : 438 candidatures pour 30 places, taux d'accès 60 %.\n\n**Pour aller en master ensuite**\n\n- Les deux voies y mènent : le BUT et la licence permettent de candidater en master, sans garantie d'admission.\n- La licence prépare plus directement à la poursuite d'études : en France, 9 diplômés de licence maths-info sur 10 poursuivent leurs études après le diplôme (promotion 2024, toutes les licences de cette mention en France) [[psup:47455]], contre environ 6 diplômés de BUT info sur 10 (même source, même année) [[psup:7596]].\n- Le BUT reste très orienté insertion : à l'IUT d'Aubière, 54 diplômés sur 88 ont poursuivi leurs études en 2024, les autres sont entrés dans la vie active [[psup:7596]].\n\n**Ce qui peut t'aider à choisir**\n\n- Avec 15 de moyenne et maths + NSI, ton dossier est cohérent pour les deux ; le BUT demandera un dossier solide, la licence est accessible mais exige de la régularité (les redoublements en licence maths sont fréquents).\n- Le BUT est plus encadré et appliqué, la licence plus théorique et plus libre — le bon choix dépend surtout de ta façon de travailler.\n\nTu veux que je regarde les masters d'informatique accessibles depuis ces deux voies à Clermont ?",
+   "outils": [],
+   "formes": [
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "role"
+     ]
+    },
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "index",
+      "role"
+     ]
+    },
+    {
+     "content": "str(7)",
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": "str(12)",
+     "cles": [
+      "content",
+      "index"
+     ]
+    }
+   ],
+   "depense_cumulee_usd": 0.04198
+  },
+  {
+   "nom": "plan",
+   "modele": "zai-glm-5-3-flash",
+   "effort": "low",
+   "max_tokens": 3000,
+   "statut": 200,
+   "secondes": 11.31,
+   "premier_octet_s": 8.417,
+   "premier_reflexion_s": 8.417,
+   "premier_texte_s": null,
+   "silence_max_s": 8.417,
+   "modele_rendu": "zai-glm-5-3-flash",
+   "fin": "tool_calls",
+   "usage": {
+    "prompt_tokens": 8678,
+    "total_tokens": 8844,
+    "completion_tokens": 166,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 7
+    }
+   },
+   "caracteres_reflexion": 157,
+   "caracteres_texte": 0,
+   "texte": "",
+   "outils": [
+    {
+     "id": "chatcmpl-tool-97fe2edb9503239b",
+     "nom": "mettre_a_jour_profil",
+     "arguments": ""
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "{\"commune\": \"C"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "lermont-F"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "errand"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "\", \"moyenne\": "
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "15, \"mobilite_km\": "
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "0, \"pret_a_partir\": "
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "false, \"zone_visee\": "
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "[\"63\"]}"
+    },
+    {
+     "id": "chatcmpl-tool-beec45192a96606b",
+     "nom": "mettre_a_jour_profil",
+     "arguments": ""
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "{\"niveau_actuel\": \""
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "terminale"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "\", \"specialites\": "
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "[\"mathematiques\", \"nsi\"], \"zone_visee\": "
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "[\"63\"]}"
+    },
+    {
+     "id": "chatcmpl-tool-b18f07e0260898a7",
+     "nom": "trouver_formation",
+     "arguments": ""
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "{\"texte\": \"BUT informat"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "ique Cler"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "mont"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "\", \"types\": "
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "[\"but\"]}"
+    },
+    {
+     "id": "chatcmpl-tool-aa1c5811105b9b5c",
+     "nom": "trouver_formation",
+     "arguments": ""
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "{\"texte\": \"licence"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": " math"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "ématiques"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": " et"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": " informatique Clermont"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "\", \"types\": "
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "[\"licence\"]}"
+    }
+   ],
+   "formes": [
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "role"
+     ]
+    },
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "index",
+      "role"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "index",
+      "tool_calls"
+     ]
+    },
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "index",
+      "tool_calls"
+     ]
+    }
+   ],
+   "depense_cumulee_usd": 0.04337
+  },
+  {
+   "nom": "redaction",
+   "modele": "zai-glm-5-3-flash",
+   "effort": "high",
+   "max_tokens": 4000,
+   "statut": 200,
+   "secondes": 10.27,
+   "premier_octet_s": 1.009,
+   "premier_reflexion_s": 1.009,
+   "premier_texte_s": 5.618,
+   "silence_max_s": 1.009,
+   "modele_rendu": "zai-glm-5-3-flash",
+   "fin": "stop",
+   "usage": {
+    "prompt_tokens": 8189,
+    "total_tokens": 9321,
+    "completion_tokens": 1132,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 557
+    }
+   },
+   "caracteres_reflexion": 7615,
+   "caracteres_texte": 2001,
+   "texte": "Salut ! Sur ces deux formations, c'est le BUT qui est le plus dur à avoir ; et pour le master, les deux chemins sont possibles, la licence restant la voie la plus directe.\n\n**Le plus dur à avoir**\n\n- BUT Informatique de l'IUT d'Aubière [[psup:7596]] : formation sélective, 976 candidats pour 96 places en 2025, et 1 candidat sur 3 a reçu une proposition (taux d'accès 34 %, session 2025).\n- Côté UCA, il y a en fait deux formations : la licence Portail Mathématiques - Informatique-Mathématiques [[psup:47455]], non sélective, où presque tous les candidats reçoivent une proposition (taux d'accès 96 % en 2025, 200 places) ; et la double licence Mathématiques / Informatique [[psup:47147]], plus exigeante, sélective, avec 30 places et 3 candidats sur 5 proposés en 2025.\n- Avec 15 de moyenne en spé maths NSI, tu es dans le profil type des admis du BUT (83 % de bacs généraux en 2025) ; une moyenne aide à situer, elle ne fait pas le verdict.\n\n**Pour aller en master ensuite**\n\n- La licence mène naturellement au master : 3 ans de licence, puis 2 ans de master, avec candidature sur MonMaster en fin de 3e année.\n- Le BUT aussi ouvre le master : en France, 1 735 diplômés de la mention informatique ont poursuivi leurs études après le BUT (promotion 2024, chiffre national InserSup). À l'IUT d'Aubière précisément, sur la promotion 2024, 54 diplômés ont poursuivi leurs études contre 34 sortis des études [[psup:7596]] — la majorité continue donc.\n- Le choix dépend surtout du format : le BUT est encadré, en petits groupes, avec des projets et du contrôle continu ; la licence laisse plus d'autonomie et va plus loin en maths, un atout pour certains masters (data, IA, recherche). La double licence est le plus lourd des trois en charge de travail.\n\nJe n'ai pas de chiffre local sur la part de diplômés qui obtiennent un master, ni sur le taux de réussite en licence : regarde les pages de l'UCA pour ça.\n\nTu veux que je compare le contenu et l'alternance du BUT d'Aubière avec la licence de l'UCA ?",
+   "outils": [],
+   "formes": [
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "role"
+     ]
+    },
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "index",
+      "role"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    }
+   ],
+   "depense_cumulee_usd": 0.04516
+  },
+  {
+   "nom": "plan",
+   "modele": "zai-glm-5-3-flash",
+   "effort": "high",
+   "max_tokens": 3000,
+   "statut": 200,
+   "secondes": 15.73,
+   "premier_octet_s": 11.607,
+   "premier_reflexion_s": 11.607,
+   "premier_texte_s": null,
+   "silence_max_s": 11.607,
+   "modele_rendu": "zai-glm-5-3-flash",
+   "fin": "tool_calls",
+   "usage": {
+    "prompt_tokens": 8678,
+    "total_tokens": 8920,
+    "completion_tokens": 242,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 96
+    }
+   },
+   "caracteres_reflexion": 1508,
+   "caracteres_texte": 0,
+   "texte": "",
+   "outils": [
+    {
+     "id": "chatcmpl-tool-b286fa11ef724f92",
+     "nom": "mettre_a_jour_profil",
+     "arguments": "{\"commune\": \"C"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "lermont-F"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "errand"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "\", \"moyenne\": "
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "15, \"mobilite_km\": "
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "0, \"pret_a_partir\": "
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "false, \"interets\": "
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "[\"informatique\", \"mathématiques\"], \"zone_visee\": "
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "[\"Clermont-Ferrand\"]}"
+    },
+    {
+     "id": "chatcmpl-tool-bf75474574625313",
+     "nom": "trouver_formation",
+     "arguments": ""
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "{\"texte\": \"B"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "UT informatique I"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "UT Aub"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "ière Cler"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "mont"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "\", \"types\": "
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "[\"but\"]}"
+    },
+    {
+     "id": "chatcmpl-tool-972db97814cb855b",
+     "nom": "trouver_formation",
+     "arguments": ""
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "{\"texte\": \"licence"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": " math"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "ématiques et informatique"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": " Cler"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "mont-F"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "errand U"
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "CA\", \"types\": "
+    },
+    {
+     "id": null,
+     "nom": "",
+     "arguments": "[\"licence\"]}"
+    }
+   ],
+   "formes": [
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "role"
+     ]
+    },
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "index",
+      "role"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content",
+      "index"
+     ]
+    }
+   ],
+   "depense_cumulee_usd": 0.04658
+  },
+  {
+   "nom": "redaction",
+   "modele": "mistral-large-4",
+   "effort": "low",
+   "max_tokens": 4000,
+   "statut": 200,
+   "secondes": 3.68,
+   "premier_octet_s": 1.358,
+   "premier_reflexion_s": 1.376,
+   "premier_texte_s": null,
+   "silence_max_s": 1.358,
+   "modele_rendu": "mistral-large-4",
+   "fin": "tool_calls",
+   "usage": {
+    "prompt_tokens": 7300,
+    "total_tokens": 7567,
+    "completion_tokens": 267,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 210
+    },
+    "service_tier": "standard"
+   },
+   "caracteres_reflexion": 3508,
+   "caracteres_texte": 0,
+   "texte": "",
+   "outils": [
+    {
+     "id": "R1nsGLCeA",
+     "nom": "chercher_connaissance",
+     "arguments": "{\"question\": \"Après un BUT, accès au master : quelles sont les règles, le BUT donne-t-il accès de droit au master, comparaison avec la licence pour poursuivre en master ? MonMaster admission titulaires de BUT ou de licence\"}"
+    }
+   ],
+   "formes": [
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "role"
+     ]
+    },
+    {
+     "content": "str(0)",
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    }
+   ],
+   "depense_cumulee_usd": 0.05763
+  },
+  {
+   "nom": "plan",
+   "modele": "mistral-large-4",
+   "effort": "low",
+   "max_tokens": 3000,
+   "statut": 200,
+   "secondes": 3.32,
+   "premier_octet_s": 1.119,
+   "premier_reflexion_s": 1.139,
+   "premier_texte_s": null,
+   "silence_max_s": 1.119,
+   "modele_rendu": "mistral-large-4",
+   "fin": "tool_calls",
+   "usage": {
+    "prompt_tokens": 8069,
+    "total_tokens": 8369,
+    "completion_tokens": 300,
+    "prompt_tokens_details": {
+     "cached_tokens": 7680
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 158
+    },
+    "service_tier": "standard"
+   },
+   "caracteres_reflexion": 2550,
+   "caracteres_texte": 0,
+   "texte": "",
+   "outils": [
+    {
+     "id": "Z1AZBzy8z",
+     "nom": "mettre_a_jour_profil",
+     "arguments": "{\"commune\": \"Clermont-Ferrand\", \"moyenne\": 15, \"niveau_actuel\": \"terminale\", \"specialites\": [\"mathematiques\", \"nsi\"], \"statut\": \"lyceen\", \"voie_bac\": \"generale\"}"
+    },
+    {
+     "id": "iJ7CY1pRF",
+     "nom": "trouver_formation",
+     "arguments": "{\"commune\": \"Aubière\", \"texte\": \"BUT informatique Aubière\", \"types\": [\"but\"]}"
+    },
+    {
+     "id": "eFCeZq8ME",
+     "nom": "trouver_formation",
+     "arguments": "{\"commune\": \"Clermont-Ferrand\", \"texte\": \"licence mathématiques informatique UCA Clermont Auvergne\", \"types\": [\"licence\"]}"
+    }
+   ],
+   "formes": [
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "role"
+     ]
+    },
+    {
+     "content": "str(0)",
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    }
+   ],
+   "depense_cumulee_usd": 0.06986
+  },
+  {
+   "nom": "redaction",
+   "modele": "mistral-large-4",
+   "effort": "medium",
+   "max_tokens": 4000,
+   "statut": 200,
+   "secondes": 9.64,
+   "premier_octet_s": 2.349,
+   "premier_reflexion_s": 2.433,
+   "premier_texte_s": null,
+   "silence_max_s": 2.349,
+   "modele_rendu": "mistral-large-4",
+   "fin": "tool_calls",
+   "usage": {
+    "prompt_tokens": 7300,
+    "total_tokens": 7932,
+    "completion_tokens": 632,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 553
+    },
+    "service_tier": "standard"
+   },
+   "caracteres_reflexion": 8925,
+   "caracteres_texte": 0,
+   "texte": "",
+   "outils": [
+    {
+     "id": "JUL8H02XB",
+     "nom": "chercher_connaissance",
+     "arguments": "{\"requete\": \"poursuite d'études en master après un BUT bac+3 : conditions d'accès, candidature sur MonMaster, équivalence licence\"}"
+    },
+    {
+     "id": "V3Pq6YxF7",
+     "nom": "chercher_connaissance",
+     "arguments": "{\"requete\": \"poursuite d'études en master après une licence bac+3 : candidature MonMaster, accès de droit, sélectivité du master\"}"
+    }
+   ],
+   "formes": [
+    {
+     "content": "str(0)",
+     "cles": [
+      "content",
+      "role"
+     ]
+    },
+    {
+     "content": "str(0)",
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    },
+    {
+     "content": [
+      {
+       "type": "thinking",
+       "cles": [
+        "closed",
+        "thinking",
+        "type"
+       ]
+      }
+     ],
+     "cles": [
+      "content"
+     ]
+    }
+   ],
+   "depense_cumulee_usd": 0.08243
+  }
+ ],
+ "efforts_acceptes": {
+  "mistral-large-4": [
+   null,
+   "low",
+   "medium",
+   "high"
+  ],
+  "zai-glm-5-3-flash": [
+   null,
+   "low",
+   "high",
+   "max"
+  ]
+ },
+ "depense_usd_tarif_haut": 0.08243
+}
