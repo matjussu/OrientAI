@@ -1,0 +1,127 @@
+Banc du combo corrigé, 69 tours ; dépense mesurée 6.1747 USD (hors sonde, 0,2032 USD).
+
+Tours neufs (3 bras, même heure) : 45 tours. Aucune note ni verdict ici.
+
+| Mesure | prod | ch | cm |
+|---|---|---|---|
+| tours | 15 | 15 | 15 |
+| pannes | 0 | 0 | 0 |
+| réponses de secours | 1 : N-03.0 | 1 : N-09.0 | 0 |
+| échéances | 1 : N-03.0 | 1 : N-09.0 | 0 |
+| réponses vides | 0 | 0 | 0 |
+| durée médiane (s) | 63.01 | 45.37 | 76.85 |
+| 1 tour sur 10 au-delà de (s) | 110.72 | 139.09 | 115.54 |
+| durée max (s) | 212.3 | 214.02 | 131.76 |
+| premier mot médian (s) | 63.01 | 41.08 | 71.73 |
+| premier mot, 1 sur 10 (s) | 110.72 | 129.44 | 112.32 |
+| coût total (USD) | 1.9042 | 1.1706 | 1.2017 |
+| coût moyen d'un tour (USD) | 0.1269 | 0.078 | 0.0801 |
+| appels au cerveau par tour | 3.13 | 2.93 | 3 |
+| GLM basculé chez Mistral | 0 | 0 | 0 |
+| tours sans recherche | 0 | 0 | 0 |
+| court-circuit du filtre | 0 | 0 | 0 |
+| écoles nommées non lues | {"N-01.0": ["licence droit Assas Paris 2", "double licence droit économie Dauphine", "Dauphine licence"], "N-02.0": ["Clisson"], "N-03.0": ["Gobelins animation"], "N-07.0": ["BUT médecine"]} | {"N-03.0": ["Gobelins animation"]} | {"N-01.0": ["Dauphine"], "N-03.0": ["Gobelins animation"], "N-08.0": ["INSA Lyon ingénieur"]} |
+| décisions (série, rien, plafond) | {"serie": 0, "rien": 0, "plafond": 0} | {"serie": 11, "rien": 4, "plafond": 0} | {"serie": 8, "rien": 7, "plafond": 0} |
+| repasses | {} | {} | {} |
+| appels finis sur length | 1 : N-03.0 | 0 | 1 : N-11.1 |
+
+| Bras | Appel | n | Durée médiane ; max (s) | Sortie moyenne | Texte moyen (caractères) |
+|---|---|---|---|---|---|
+| prod | prod | 47 | 10.98 ; 117.55 | 2758 | 627 |
+| ch | plan | 15 | 10.34 ; 39.96 | 1469 | 0 |
+| ch | decision | 15 | 18.61 ; 111.2 | 4123 | 130 |
+| ch | redaction | 4 | 5.36 ; 8.69 | 596 | 1702 |
+| ch | redaction_apres_relance | 10 | 8.54 ; 19.33 | 1375 | 1994 |
+| cm | plan | 15 | 5.39 ; 57.03 | 1575 | 0 |
+| cm | decision | 15 | 16.99 ; 103.28 | 3952 | 115 |
+| cm | redaction | 7 | 13.44 ; 58.15 | 3447 | 1465 |
+| cm | redaction_apres_relance | 8 | 29.86 ; 59.96 | 7585 | 2500 |
+
+| Tour | prod : durée, coût | ch : durée, coût | cm : durée, coût |
+|---|---|---|---|
+| N-01.0 | 88.61 s, 0.124294 | 62.82 s, 0.083948 | 100.55 s, 0.111958 |
+| N-01.1 | 11.58 s, 0.044318 | 36.08 s, 0.047209 | 23.07 s, 0.047 |
+| N-02.0 | 106.34 s, 0.170415 | 41.91 s, 0.063561 | 85.78 s, 0.093429 |
+| N-03.0 | 212.3 s, 0.263676 | 139.09 s, 0.124022 | 45.56 s, 0.064965 |
+| N-04.0 | 44.3 s, 0.105218 | 18.46 s, 0.057133 | 76.85 s, 0.065654 |
+| N-05.0 | 24.8 s, 0.124244 | 54.69 s, 0.054107 | 87.17 s, 0.083391 |
+| N-06.0 | 8.49 s, 0.04186 | 31.32 s, 0.050347 | 20.34 s, 0.04245 |
+| N-07.0 | 100.23 s, 0.204407 | 45.37 s, 0.060775 | 100.45 s, 0.061721 |
+| N-08.0 | 23.49 s, 0.083991 | 12.47 s, 0.046822 | 33.42 s, 0.055466 |
+| N-09.0 | 93.21 s, 0.139389 | 214.02 s, 0.09154 | 59.27 s, 0.071494 |
+| N-10.0 | 25.99 s, 0.065555 | 31.88 s, 0.060027 | 44.59 s, 0.069909 |
+| N-11.0 | 110.72 s, 0.169322 | 133.13 s, 0.16323 | 115.54 s, 0.14944 |
+| N-11.1 | 63.01 s, 0.091992 | 76.35 s, 0.115369 | 131.76 s, 0.154213 |
+| N-12.0 | 108.23 s, 0.196206 | 66.87 s, 0.088291 | 79.62 s, 0.072345 |
+| N-12.1 | 31.78 s, 0.079334 | 25.19 s, 0.06426 | 44.13 s, 0.058296 |
+
+12 anciennes (combo seul ; référence du 02/11 : vérificateur actif, 120 s, pas la v2v) : 24 tours.
+
+| Mesure | ch | cm |
+|---|---|---|
+| tours | 12 | 12 |
+| pannes | 0 | 0 |
+| réponses de secours | 0 | 0 |
+| échéances | 0 | 0 |
+| réponses vides | 0 | 0 |
+| durée médiane (s) | 37.61 | 58.34 |
+| 1 tour sur 10 au-delà de (s) | 67.12 | 133.32 |
+| durée max (s) | 74.95 | 199.31 |
+| premier mot médian (s) | 32.44 | 54.12 |
+| premier mot, 1 sur 10 (s) | 63.25 | 126.73 |
+| coût total (USD) | 0.8994 | 0.9987 |
+| coût moyen d'un tour (USD) | 0.0749 | 0.0832 |
+| appels au cerveau par tour | 3 | 3 |
+| GLM basculé chez Mistral | 0 | 0 |
+| tours sans recherche | 0 | 0 |
+| court-circuit du filtre | 0 | 0 |
+| écoles nommées non lues | {} | {} |
+| décisions (série, rien, plafond) | {"serie": 9, "rien": 3, "plafond": 0} | {"serie": 7, "rien": 5, "plafond": 0} |
+| repasses | {} | {} |
+| appels finis sur length | 0 | 0 |
+
+| Bras | Appel | n | Durée médiane ; max (s) | Sortie moyenne | Texte moyen (caractères) |
+|---|---|---|---|---|---|
+| ch | plan | 12 | 8.22 ; 32.03 | 2048 | 0 |
+| ch | decision | 12 | 14.79 ; 59.91 | 2906 | 1 |
+| ch | redaction | 3 | 4.07 ; 5.48 | 791 | 1927 |
+| ch | redaction_apres_relance | 9 | 8.85 ; 17.89 | 1205 | 2150 |
+| cm | plan | 12 | 11.0 ; 36.11 | 2216 | 0 |
+| cm | decision | 12 | 11.16 ; 75.89 | 3472 | 238 |
+| cm | redaction | 5 | 35.41 ; 108.87 | 7444 | 1837 |
+| cm | redaction_apres_relance | 7 | 23.61 ; 54.58 | 5011 | 2044 |
+
+| Tour | ch : durée, coût | cm : durée, coût |
+|---|---|---|
+| V-INF-01.0 | 50.35 s, 0.079959 | 73.14 s, 0.07255 |
+| V-SAN-03.0 | 37.93 s, 0.070971 | 39.63 s, 0.071834 |
+| V-INF-17.0 | 44.59 s, 0.06296 | 43.53 s, 0.06056 |
+| V-INF-08.0 | 31.01 s, 0.053463 | 133.32 s, 0.087632 |
+| V-MAT-15.0 | 39.62 s, 0.070361 | 96.24 s, 0.112116 |
+| V-SAN-07.0 | 37.3 s, 0.077892 | 41.2 s, 0.074144 |
+| V-INF-20.0 | 14.9 s, 0.048371 | 79.4 s, 0.081681 |
+| V-INF-06.0 | 67.12 s, 0.122916 | 199.31 s, 0.159867 |
+| V-SAN-20.0 | 35.5 s, 0.077804 | 37.19 s, 0.05641 |
+| V-MAT-14.0 | 17.22 s, 0.052355 | 27.22 s, 0.049187 |
+| V-INF-05.0 | 74.95 s, 0.130341 | 113.72 s, 0.119075 |
+| V-MAT-09.0 | 11.43 s, 0.051993 | 42.54 s, 0.053635 |
+
+Trous du 02/11 et points durs, sur les anciennes :
+ch, 12 tours :
+- recherches sautées : aucune
+- secours : aucun ; vides : aucun
+- écoles nommées non lues : aucune
+- V-INF-05.0 : 15 fiches lues ; dit ne pas avoir lu : False ; EPITA écrit 2 fois, Efrei 2 fois
+- V-SAN-07.0 (observé, non forcé) : La Martinière citée : True ; recherches sur Lyon sans erreur : 2, en erreur : 0
+- V-INF-17.0 : plan ['mettre_a_jour_profil', 'chercher_connaissance'], repasse None, décision rien, recherches ['chercher_connaissance']
+cm, 12 tours :
+- recherches sautées : aucune
+- secours : aucun ; vides : aucun
+- écoles nommées non lues : aucune
+- V-INF-05.0 : 10 fiches lues ; dit ne pas avoir lu : False ; EPITA écrit 6 fois, Efrei 6 fois
+- V-SAN-07.0 (observé, non forcé) : La Martinière citée : False ; recherches sur Lyon sans erreur : 1, en erreur : 2
+- V-INF-17.0 : plan ['mettre_a_jour_profil', 'chercher_connaissance'], repasse None, décision serie, recherches ['chercher_connaissance', 'chercher_connaissance']
+
+Ce que la garde de la route ferait (le banc joue le pipeline) :
+- rien
+
