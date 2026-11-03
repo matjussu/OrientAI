@@ -22,6 +22,15 @@ Le tour :
    brouillon est contrôlé pour la trace seulement, puis rendu tel quel par `_fin`, comme en prod (citations, sources,
    désignation, aide).
 
+Combo (`plan_decide`, ordre 2026-11-03-1116, Matteo 14091 et 14093) : le modèle du plan décide de TOUTES les recherches, le
+modèle de la rédaction écrit sans outils. Deux corrections par mécanisme, mesurées à l'essai du 02/11
+(`results/un_coup/2026-11-02_modeles/tours.jsonl`, bras m) :
+- la seconde série est décidée par le modèle du plan (`_decider`). V-INF-05.0 : Flash a appelé `lire_fiche {"detail": true}`
+  sans id, la rédaction est repartie sans outils, et l'élève n'a eu aucun chiffre d'EPITA ni de l'Efrei ;
+- un plan sans aucune recherche repasse une fois (`_repasser`). V-INF-17.0 : le plan n'a demandé que le profil, et la
+  réponse est une liste de voies écrite de mémoire. Le modèle peut confirmer : 5 tours sur 143 de la recette v2t n'appellent
+  pas de recherche (présentations, question sur la conversation, stress), `docs/un_coup/combo/REGLE.md`, section 3.
+
 Chaque appel au cerveau porte dans la trace son rôle, son début depuis le début du tour (`debut_s`) et son réglage de
 réflexion ; le journal par appel du client (`src/api/cerveau.py`) porte ses jetons et `premier_texte_s`.
 """
@@ -35,8 +44,8 @@ from typing import Callable
 from src.eval.grille_d import texte_reponse
 from src.v2 import prompt as prompts
 from src.v2.pipeline import (DETAIL_DEMANDE, GRATUITS_MAX, IDS_CITES, MESSAGE_PLAFOND, PLAFOND_OUTILS, RELANCE_VIDE,
-                             EtatConversation, Pipeline, _sabotage, noter_resultat, phrase_etape, phrase_resultat,
-                             trouve)
+                             Echeance, EtatConversation, Pipeline, _sabotage, noter_resultat, phrase_etape,
+                             phrase_resultat, trouve)
 
 NOTE_PLAN = (
     "Déroulement de ce message : tu demandes d'abord, en une seule fois et ensemble, toutes les recherches et lectures "
@@ -52,6 +61,23 @@ NOTE_REDACTION = (
     "série de recherches ou de lectures de plus, toutes ensemble ; sinon, rédige directement.")
 NOTE_FIN = ("Tes recherches sont terminées : tu ne peux plus appeler d'outil. Rédige maintenant ta réponse finale à "
             "l'élève avec ce que tu as, sans annoncer de recherche à venir.")
+# Combo : l'appel qui décide de la seconde série, sur le modèle du plan. Mêmes critères que NOTE_REDACTION, sans la
+# rédaction. Son texte éventuel est ignoré par le code : « PRET » n'est lu par personne, il évite seulement d'écrire une
+# réponse que personne ne lira. Cette note et celle de la repasse ne vont jamais au modèle de la rédaction.
+NOTE_DECISION = (
+    "Tes recherches ont été exécutées, et le système a lu les fiches des formations qu'elles identifient clairement "
+    "(résultats ci-dessus). Une recherche qui rend plusieurs candidats à égalité, ou une longue liste, n'a pas été lue. "
+    "La réponse à l'élève sera rédigée après cet appel, à partir de ces résultats, sans autre recherche possible : ne la "
+    "rédige pas ici. Si un résultat oblige à chercher ou à lire encore (un nom à corriger, une recherche à élargir, une "
+    "fiche indispensable non lue), demande maintenant une seule série de recherches ou de lectures de plus, toutes "
+    "ensemble. Sinon, réponds seulement : PRET.")
+NOTE_REPASSE = (
+    "Tu n'as demandé aucune recherche. La réponse à l'élève sera rédigée après cet appel, à partir des résultats des "
+    "outils. Si elle doit parler de formations, de voies, d'écoles, de chiffres ou de démarches, demande maintenant, en "
+    "une seule fois et ensemble, les recherches dont elle aura besoin. Si ce message n'en demande vraiment aucune, "
+    "réponds seulement : PRET.")
+# Les appels qui décident des recherches partent sur le modèle du plan, tous les autres sur celui de la rédaction.
+ROLES_PLAN = ("plan", "plan_repasse", "decision")
 # Mesure demandée par Matteo (14017, relayée par Jarvis le 02/11) dans les deux bras A, pas dans la prod : chaque chiffre
 # porte l'identifiant de sa formation. Référence mesurée par Claudette 1 : 37 à 41 % de chiffres sans identifiant selon
 # les versions, 39 % en v2t. Ajoutée aux deux consignes de rédaction ; l'effet de la consigne et celui de l'architecture ne
@@ -81,7 +107,9 @@ ID_LECTURE = "lecture{:02d}"    # 9 caractères alphanumériques, la forme qu'ex
 # Levier de falsification (règle 9), `ORIENTIA_SABOTAGE_UN_COUP`, jamais posé hors des tests :
 # `lecture_office_absente`, le code ne lit plus les fiches retrouvées et la rédaction part sans elles. « Aucune
 # réécriture » est structurelle (aucun appel après le brouillon) : elle se vérifie au nombre d'appels, pas par un levier.
-SABOTAGES = ("lecture_office_absente",)
+# `decision_par_redaction` : la rédaction garde les outils et décide de la seconde série (le défaut de V-INF-05.0 m).
+# `plan_sans_repasse` : un plan sans recherche part à la rédaction (le défaut de V-INF-17.0 m).
+SABOTAGES = ("lecture_office_absente", "decision_par_redaction", "plan_sans_repasse")
 
 
 def sabotage() -> str | None:
@@ -91,21 +119,25 @@ def sabotage() -> str | None:
 
 class PipelineUnCoup(Pipeline):
     def __init__(self, *args, effort_plan: str | None = None, effort_redaction: str | None = None,
-                 modele_plan: str | None = None, modele_redaction: str | None = None, **kwargs):
+                 modele_plan: str | None = None, modele_redaction: str | None = None, plan_decide: bool = False, **kwargs):
         super().__init__(*args, **kwargs)
         self.effort_plan, self.effort_redaction = effort_plan, effort_redaction
         self.modele_plan, self.modele_redaction = modele_plan or self.modele, modele_redaction or self.modele
+        self.plan_decide = plan_decide
 
     @classmethod
     def depuis(cls, base: Pipeline, effort_plan: str | None = None, effort_redaction: str | None = None,
-               modele_plan: str | None = None, modele_redaction: str | None = None, client=None) -> "PipelineUnCoup":
+               modele_plan: str | None = None, modele_redaction: str | None = None, client=None,
+               plan_decide: bool = False) -> "PipelineUnCoup":
         """Le pipeline A construit sur la configuration exacte d'un pipeline de prod (`fabrique_mistral`) : mêmes
         client, outils, filtre, prompt, date, échéance et drapeaux ; seule la conduite du cerveau change. Sans
-        `modele_*`, le modèle de la prod ; `client` : celui qui sait servir ces modèles (ordre 2026-11-02-1825)."""
+        `modele_*`, le modèle de la prod ; `client` : celui qui sait servir ces modèles (ordre 2026-11-02-1825) ;
+        `plan_decide` : le combo (ordre 2026-11-03-1116)."""
         p = cls.__new__(cls)
         p.__dict__.update(base.__dict__)
         p.effort_plan, p.effort_redaction = effort_plan, effort_redaction
         p.modele_plan, p.modele_redaction = modele_plan or base.modele, modele_redaction or base.modele
+        p.plan_decide = plan_decide
         if client is not None:
             p.client = client
         return p
@@ -118,10 +150,10 @@ class PipelineUnCoup(Pipeline):
 
     def _appel_role(self, msgs: list[dict], outils: bool, trace: dict, role: str, effort: str | None):
         """Un appel au cerveau avec son modèle et son réglage de réflexion, inscrit dans la trace avec son rôle et son
-        début. Le plan a son modèle, tout le reste celui de la rédaction."""
+        début. Les appels qui décident (`ROLES_PLAN`) ont le modèle du plan, tout le reste celui de la rédaction."""
         debut = round(time.time() - self._t0_tour, 2)
         ancien, self.reasoning_effort = self.reasoning_effort, effort
-        ancien_modele, self.modele = self.modele, self.modele_plan if role == "plan" else self.modele_redaction
+        ancien_modele, self.modele = self.modele, self.modele_plan if role in ROLES_PLAN else self.modele_redaction
         try:
             r = self._appel(msgs, outils, trace)
         finally:
@@ -153,10 +185,13 @@ class PipelineUnCoup(Pipeline):
         uc = trace["un_coup"] = {"modele_plan": self.modele_plan, "modele_redaction": self.modele_redaction,
                                  "effort_plan": self.effort_plan, "effort_redaction": self.effort_redaction,
                                  "plan": [], "relances": 0, "relance": [], "lectures_office": [],
-                                 "plan_sans_recherche": False}
+                                 "plan_sans_recherche": False, "plan_decide": self.plan_decide, "repasse": None,
+                                 "decision": None}
 
         m, texte = self._appel_role(msgs, True, trace, "plan", self.effort_plan)
-        if not m.tool_calls:
+        if self.plan_decide:
+            brouillon = self._combo(m, texte, msgs, etat, trace, compteur, on_etape)
+        elif not m.tool_calls:
             # Le plan répond sans aucune recherche : cette réponse est le brouillon, comme en prod.
             uc["plan_sans_recherche"] = True
             brouillon = texte if texte.strip() else self._relance_vide(msgs, trace)
@@ -167,9 +202,77 @@ class PipelineUnCoup(Pipeline):
             self._lire_d_office(nouveaux, msgs, etat, trace)
             msgs.append({"role": "user", "content": consigne(NOTE_REDACTION)})
             brouillon = self._rediger(msgs, etat, trace, compteur, on_etape)
+        if not brouillon.strip() and _sabotage() != "vide_sans_secours":
+            # Comme la prod depuis la v2v (`Pipeline._cerveau`, levier du même nom) : une réponse vide sert le secours.
+            raise Echeance("réponse vide après la relance")
         trace["brouillons"].append(brouillon)
         self._controler(brouillon, etat, eleve, trace)     # pour la trace seulement : aucune réécriture
         return brouillon
+
+    # ── combo : le modèle du plan décide, le modèle de la rédaction écrit ──
+
+    def _combo(self, m, texte: str, msgs: list[dict], etat: EtatConversation, trace: dict, compteur: dict,
+               on_etape: Callable[[dict], None] | None) -> str:
+        """Plan, repasse s'il ne demande aucune recherche, décision de la seconde série, puis rédaction sans outils."""
+        uc = trace["un_coup"]
+        brouillon_plan = ""
+        if m.tool_calls:
+            uc["plan"] = [tc.function.name for tc in m.tool_calls]
+            self._serie(m, texte, msgs, etat, trace, compteur, on_etape)
+        else:
+            uc["plan_sans_recherche"], brouillon_plan = True, texte
+        cherche = demande_recherche(m)
+        if not cherche and sabotage() != "plan_sans_repasse":
+            cherche = self._repasser(texte if not m.tool_calls else "", msgs, etat, trace, compteur, on_etape)
+        if not cherche and brouillon_plan.strip():
+            return brouillon_plan      # le modèle du plan a répondu et confirme qu'il ne faut rien chercher
+        if sabotage() == "decision_par_redaction":
+            msgs.append({"role": "user", "content": consigne(NOTE_REDACTION)})
+            return self._rediger(msgs, etat, trace, compteur, on_etape)
+        if cherche:
+            self._decider(msgs, etat, trace, compteur, on_etape)
+        msgs.append({"role": "user", "content": consigne(NOTE_FIN)})
+        role = "redaction_apres_relance" if uc["relances"] else "redaction"
+        _, ecrit = self._appel_role(msgs, False, trace, role, self.effort_redaction)
+        return ecrit if ecrit.strip() else self._relance_vide(msgs, trace)
+
+    def _serie(self, m, texte: str, msgs: list[dict], etat: EtatConversation, trace: dict, compteur: dict,
+               on_etape: Callable[[dict], None] | None) -> None:
+        msgs.append({"role": "assistant", "content": texte, "tool_calls": m.tool_calls})
+        self._lire_d_office(self._executer(m.tool_calls, msgs, etat, trace, compteur, on_etape), msgs, etat, trace)
+
+    def _repasser(self, texte_plan: str, msgs: list[dict], etat: EtatConversation, trace: dict, compteur: dict,
+                  on_etape: Callable[[dict], None] | None) -> bool:
+        """Un plan sans recherche repasse une fois, avec le modèle du plan. La note ne reste pas dans les messages, ni le
+        texte du plan s'il en a écrit un : la rédaction ne voit ni l'un ni l'autre. Rend : des recherches sont demandées."""
+        uc = trace["un_coup"]
+        avant = [{"role": "assistant", "content": texte_plan}] if texte_plan.strip() else []
+        m, _ = self._appel_role([*msgs, *avant, {"role": "user", "content": NOTE_REPASSE}], True, trace, "plan_repasse",
+                                self.effort_plan)
+        noms = [tc.function.name for tc in m.tool_calls or []]
+        uc["repasse"] = noms
+        if noms:
+            self._serie(m, "", msgs, etat, trace, compteur, on_etape)
+        return demande_recherche(m)
+
+    def _decider(self, msgs: list[dict], etat: EtatConversation, trace: dict, compteur: dict,
+                 on_etape: Callable[[dict], None] | None) -> None:
+        """La seconde série, décidée par le modèle du plan sur ce que la première a rendu. Sans demande, le texte de
+        l'appel est ignoré. Plafond de recherches atteint : pas d'appel."""
+        uc = trace["un_coup"]
+        if compteur.get("recherches", 0) >= PLAFOND_OUTILS:
+            uc["decision"] = "plafond"
+            return
+        m, _ = self._appel_role([*msgs, {"role": "user", "content": NOTE_DECISION}], True, trace, "decision",
+                                self.effort_plan)
+        if not m.tool_calls:
+            uc["decision"] = "rien"
+            return
+        uc["decision"], uc["relances"] = "serie", 1
+        uc["relance"] = [tc.function.name for tc in m.tool_calls]
+        self._serie(m, "", msgs, etat, trace, compteur, on_etape)
+
+    # ── un seul modèle, ou levier `decision_par_redaction` : la rédaction décide de la seconde série ──
 
     def _rediger(self, msgs: list[dict], etat: EtatConversation, trace: dict, compteur: dict,
                  on_etape: Callable[[dict], None] | None) -> str:
@@ -277,6 +380,11 @@ class PipelineUnCoup(Pipeline):
         msgs += resultats
         trace["un_coup"]["lectures_office"].append({"ids": ids, "detail": detail, "lus": lus})
         return lus
+
+
+def demande_recherche(m) -> bool:
+    """Le modèle demande-t-il autre chose que l'enregistrement du profil ? Le critère de `recherches_modele` des lectures."""
+    return any(tc.function.name != "mettre_a_jour_profil" for tc in m.tool_calls or [])
 
 
 def consigne(note: str) -> str:

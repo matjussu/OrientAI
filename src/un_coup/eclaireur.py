@@ -88,11 +88,14 @@ def premier_mot(bras: str, appels: list[dict], latence: float) -> float | None:
     return round(appels[-1]["debut_s"] + appels[-1]["premier_texte_s"], 2)
 
 
-def jouer_tour(client, pipeline, bras: str, q: dict, rang: int) -> dict:
+def jouer_tour(client, pipeline, bras: str, q: dict, rang: int, etat=None) -> dict:
+    """`etat` : celui de la conversation en cours (ordre 2026-11-03-1116, un tour 2 se joue avec l'historique de son tour 1) ;
+    None : une conversation neuve."""
     from src.eval.multiversion.comptage import cout_facture
     from src.v2.pipeline import EtatConversation
     releve = client.nouveau_releve()
-    etat = EtatConversation()
+    etat = EtatConversation() if etat is None else etat
+    historique = list(etat.historique)
     t0 = time.time()
     r, erreur, trace_panne = None, None, None
     try:
@@ -103,7 +106,7 @@ def jouer_tour(client, pipeline, bras: str, q: dict, rang: int) -> dict:
     latence = round(time.time() - t0, 2)
     trace = (r or {}).get("trace") or trace_panne or {}
     appels, sur = appels_du_tour(trace, list(getattr(releve, "fournisseurs", []) or []))
-    return {"id": q["id"], "bras": bras, "rang": rang, "question": q["question"], "history": [],
+    return {"id": q["id"], "bras": bras, "rang": rang, "question": q["question"], "history": historique,
             "messages_eleve": list(etat.messages_eleve), "erreur": erreur,
             "reponse": (r or {}).get("reponse") or "", "reponse_citee": trace.get("reponse_citee"),
             "reponse_designee": trace.get("reponse_designee"), "valeurs": list(etat.valeurs),
@@ -171,9 +174,14 @@ class Garde:
 def jouer(client, bras: dict, qs: list[dict], dossier: Path, plafond: float = PLAFOND_USD,
           log: Callable[[str], None] = print, entete: dict | None = None, noms: tuple[str, ...] = BRAS,
           cout_garde: Callable[[dict], float | None] | None = None,
-          arret_externe: Callable[[], str | None] | None = None) -> dict:
+          arret_externe: Callable[[], str | None] | None = None, controle: Callable[[dict], list[str]] | None = None,
+          controle_chaque_tour: Callable[[dict], list[str]] | None = None, etats=None) -> dict:
     """Joue les tours en série ; reprend un journal existant (tours déjà joués sautés). `cout_garde` : le coût d'un tour
-    pour la garde (défaut : le coût facturé) ; `arret_externe` : relu après chaque tour, une raison arrête le banc."""
+    pour la garde (défaut : le coût facturé) ; `arret_externe` : relu après chaque tour, une raison arrête le banc.
+    Ordre 2026-11-03-1116 : `q["bras"]` restreint les bras d'une question ; `controle` remplace `manques` au premier tour
+    d'un bras ; `controle_chaque_tour` arrête le banc au tour même ; `etats` (`.lire(q, bras)`, `.garder(q, bras, etat)`) porte
+    les conversations. Un tour court-circuité par le filtre n'a aucun appel : le contrôle attend le tour suivant du bras."""
+    verifier_premier = controle or manques
     cout = cout_garde or (lambda t: t.get("cout_facture_usd"))
     dossier.mkdir(parents=True, exist_ok=True)
     chemin = dossier / "tours.jsonl"
@@ -187,27 +195,40 @@ def jouer(client, bras: dict, qs: list[dict], dossier: Path, plafond: float = PL
     arret, pannes, joues = None, 0, 0
     with open(chemin, "a") as fh:
         for k, q in enumerate(qs):
-            for b in ordre(k, noms):
+            noms_q = tuple(q.get("bras") or noms)
+            for b in ordre(k, noms_q):
                 if (q["id"], b) in faits:
                     continue
                 arret = garde.raison()
                 if arret:
                     break
-                t = jouer_tour(client, bras[b], b, q, rang=k * len(noms) + ordre(k, noms).index(b))
+                rang = k * len(noms) + ordre(k, noms_q).index(b)
+                if etats is None:
+                    t = jouer_tour(client, bras[b], b, q, rang=rang)
+                else:
+                    etat = etats.lire(q, b)
+                    t = jouer_tour(client, bras[b], b, q, rang=rang, etat=etat)
+                    etats.garder(q, b, etat)
                 fh.write(json.dumps(t, ensure_ascii=False, default=str) + "\n")
                 fh.flush()
                 joues += 1
                 garde.ajouter(cout(t))
-                pannes += bool(t["erreur"])
+                # Une réponse vide est un échec à chaque tour, pas seulement au premier (V-INF-20.0 l4 du 02/11, B383).
+                pannes += bool(t["erreur"]) or t.get("reponse") == ""
                 log(f"  {'ERR' if t['erreur'] else 'ok '} {q['id']} {b:4} {t['latence_s']:6.1f} s, premier mot "
                     f"{t['premier_mot_s']} s, {t['cout_facture_usd']} USD, cumul {garde.depense:.4f}")
-                if b not in controles:
+                if b not in controles and not (t.get("trace") or {}).get("court_circuit"):
                     controles.add(b)
-                    m = manques(t)
+                    m = verifier_premier(t)
                     log(f"  contrôle d'artefacts du 1er tour de {b} (13779) : {m or 'complet'}")
                     if m:
                         arret = f"artefacts du 1er tour de {b} : {m}"
                         break
+                m = controle_chaque_tour(t) if controle_chaque_tour else []
+                if m:
+                    arret = f"contrôle du tour {q['id']} {b} : {m}"
+                    log(f"  {arret}")
+                    break
                 arret = arret_externe() if arret_externe else None
                 if arret:
                     break

@@ -225,6 +225,6 @@ def test_g5_depuis_garde_la_configuration_de_la_prod():
                     prompt="v1", echeance_s=120.0)
     a = PipelineUnCoup.depuis(base, effort_redaction="none")
     assert isinstance(a, PipelineUnCoup) and a.effort_redaction == "none" and a.effort_plan is None
-    assert {k: v for k, v in vars(a).items() if k not in ("effort_plan", "effort_redaction", "modele_plan", "modele_redaction")} == vars(base)
+    assert {k: v for k, v in vars(a).items() if k not in ("effort_plan", "effort_redaction", "modele_plan", "modele_redaction", "plan_decide")} == vars(base)
     assert a.modele_plan == a.modele_redaction == base.modele
 
