@@ -1,6 +1,8 @@
 20 tours ; 4 montage(s) : ('bh', 'ah', 'bm', 'am')
 Coûts estimés par jetons, pas la facture. Prix doc : 0,7 ; 0,07 ; 2,1. Catalogue : 1,36 ; 0,14 ; 4,18 (tiers, non confirmé). UE : +10 % sur tout, supposé. Aucun verdict ici.
 
+Relecture : {"a_relire": 5, "a_ne_pas_relire": 0, "ecarts_de_routage_avec_la_recette": {"court_circuit_ici_seulement": [], "court_circuit_a_la_recette_seulement": []}}
+
 == bh : Large 4, boucle de la prod, high
   tours: 5
   court_circuit: 0

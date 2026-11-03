@@ -204,5 +204,13 @@
     "sortie_moyenne": 3985
    }
   }
+ },
+ "relecture": {
+  "a_relire": 5,
+  "a_ne_pas_relire": 0,
+  "ecarts_de_routage_avec_la_recette": {
+   "court_circuit_ici_seulement": [],
+   "court_circuit_a_la_recette_seulement": []
+  }
  }
 }

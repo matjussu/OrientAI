@@ -68,6 +68,8 @@ cd ~/projets/OrientIA-wt-uncoup && setsid nohup .venv/bin/python -m src.un_coup.
 
 **Le superviseur relance un processus mort, jusqu'à 5 fois. Il ne relance jamais un arrêt automatique, et il ne survit pas à une chute de WSL** : dans ce cas, il faut retaper la commande. Rien ne repart seul si la machine entière tombe.
 
+**Essais de départ** (`temoin_depart.txt`, aucun appel au modèle) : commande complète à plafond 0 sur 191 tours, empreintes vérifiées, clés lues et acceptées, sorties écrites ; superviseur contre un vrai `SIGKILL` : l'enfant relancé, arrêt automatique non relancé ; reprise sur un vrai journal avec une ligne coupée. **Non joué : le tour réel de contrôle, refusé par le filtre d'autorisation de la session.** Le premier tour du banc passe le contrôle d'artefacts, et s'arrête au premier défaut : coût au plus un tour.
+
 **Ordre de jeu** : neuves, ajouts, vertical, éco, lot v2. Si le plafond coupe, on perd le moins utile. En série, un seul processus.
 
 ## 5. Coût, durée, ressources
