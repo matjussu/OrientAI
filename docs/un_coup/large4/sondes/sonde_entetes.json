@@ -1,0 +1,156 @@
+{
+ "quand": "2026-11-03T16:49:41+0100",
+ "cas": [
+  {
+   "fournisseur": "mistral",
+   "modele": "mistral-large-4",
+   "statut": 200,
+   "limites": {
+    "x-max-retry-attempts-reached": "false",
+    "x-ratelimit-limit-tokens-minute": "30000000",
+    "x-ratelimit-remaining-tokens-minute": "29999968",
+    "x-ratelimit-tokens-query-cost": "32",
+    "x-ratelimit-limit-req-minute": "4000",
+    "x-ratelimit-remaining-req-minute": "3999",
+    "x-envoy-upstream-service-time": "496",
+    "server": "cloudflare",
+    "x-kong-proxy-latency": "15"
+   },
+   "modele_rendu": "mistral-large-4",
+   "usage": {
+    "prompt_tokens": 16,
+    "total_tokens": 32,
+    "completion_tokens": 16,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 15
+    },
+    "service_tier": "standard"
+   }
+  },
+  {
+   "fournisseur": "mistral",
+   "modele": "zai-glm-5-3",
+   "statut": 200,
+   "limites": {
+    "x-ratelimit-limit-tokens-minute": "32000000",
+    "x-ratelimit-remaining-tokens-minute": "31999971",
+    "x-ratelimit-tokens-query-cost": "29",
+    "x-ratelimit-limit-req-minute": "4000",
+    "x-ratelimit-remaining-req-minute": "3999",
+    "x-envoy-upstream-service-time": "475",
+    "server": "cloudflare",
+    "x-kong-proxy-latency": "18"
+   },
+   "modele_rendu": "zai-glm-5-3",
+   "usage": {
+    "prompt_tokens": 13,
+    "total_tokens": 29,
+    "completion_tokens": 16,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 16
+    }
+   }
+  },
+  {
+   "fournisseur": "mistral",
+   "modele": "mistral-small-2603",
+   "statut": 200,
+   "limites": {
+    "x-max-retry-attempts-reached": "false",
+    "x-ratelimit-limit-tokens-minute": "2000000",
+    "x-ratelimit-remaining-tokens-minute": "1999970",
+    "x-ratelimit-tokens-query-cost": "30",
+    "x-ratelimit-limit-req-minute": "2000",
+    "x-ratelimit-remaining-req-minute": "1999",
+    "x-envoy-upstream-service-time": "318",
+    "server": "cloudflare",
+    "x-kong-proxy-latency": "18"
+   },
+   "modele_rendu": "mistral-small-2603",
+   "usage": {
+    "prompt_tokens": 16,
+    "total_tokens": 30,
+    "completion_tokens": 14,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "service_tier": "standard"
+   }
+  },
+  {
+   "fournisseur": "mistral",
+   "modele": "zai-glm-5-3-flash",
+   "statut": 200,
+   "limites": {
+    "x-max-retry-attempts-reached": "false",
+    "x-ratelimit-limit-tokens-minute": "10666666",
+    "x-ratelimit-remaining-tokens-minute": "10666637",
+    "x-ratelimit-tokens-query-cost": "29",
+    "x-ratelimit-limit-req-minute": "1333",
+    "x-ratelimit-remaining-req-minute": "1332",
+    "x-envoy-upstream-service-time": "251",
+    "server": "cloudflare",
+    "x-kong-proxy-latency": "30"
+   },
+   "modele_rendu": "zai-glm-5-3-flash",
+   "usage": {
+    "prompt_tokens": 13,
+    "total_tokens": 29,
+    "completion_tokens": 16,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 16
+    }
+   }
+  },
+  {
+   "fournisseur": "scaleway",
+   "modele": "glm-5.3",
+   "statut": 200,
+   "limites": {
+    "server": "envoy",
+    "x-envoy-upstream-service-time": "171",
+    "x-ratelimit-limit-requests": "600",
+    "x-ratelimit-reset-requests": "100ms",
+    "x-ratelimit-remaining-requests": "599",
+    "x-ratelimit-limit-tokens": "2000000",
+    "x-ratelimit-reset-tokens": "0ms",
+    "x-ratelimit-remaining-tokens": "1999971"
+   },
+   "modele_rendu": "glm-5.3",
+   "usage": {
+    "prompt_tokens": 13,
+    "total_tokens": 29,
+    "completion_tokens": 16,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16
+    }
+   }
+  },
+  {
+   "fournisseur": "mistral",
+   "modele": "mistral-embed-2312",
+   "statut": 200,
+   "limites": {
+    "x-ratelimit-tokens-query-cost": "3",
+    "x-ratelimit-limit-req-minute": "1440",
+    "x-ratelimit-remaining-req-minute": "1439",
+    "x-envoy-upstream-service-time": "99",
+    "server": "cloudflare",
+    "x-kong-proxy-latency": "24"
+   }
+  }
+ ]
+}
