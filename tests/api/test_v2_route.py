@@ -110,7 +110,7 @@ def test_v1_nominal_ordre_et_champs(api):
                                   "sources_ids": ["parcoursup:2025"]}
     assert t[3]["content"] == "Près de Lille, voici ..."
     fin = t[4]
-    assert fin["version"] == sv2.VERSION == "v2t" and fin["secours"] == "aucun" and fin["court_circuit"] is False
+    assert fin["version"] == sv2.VERSION == "v2v" and fin["secours"] == "aucun" and fin["court_circuit"] is False
     assert fin["conversation_id"] == "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90" and fin["latency_ms"] >= 0
 
 
@@ -176,8 +176,8 @@ def test_v6_falsification_garde_reponse_vide(api, monkeypatch):
 
 
 def test_v7_budget_depasse_puis_conversation_liberee(api, monkeypatch):
-    monkeypatch.setenv("ORIENTIA_V2_STREAM_TIMEOUT_S", "0.3")
     c, s, _ = api({"etapes": ["je cherche"], "reponse": "tard", "dormir": 1.0})
+    s.limite = {**s.limite, "route_s": 0.3}       # ordre 2026-11-02-1710 : lu au démarrage (`src/api/limite_tour.py`)
     t = trames(poster(c).text)
     assert t[-1]["type"] == "error" and t[-1]["code"] == "ORIENTIA_TIMEOUT"
     time.sleep(1.2)                               # le tour abandonné finit dans son fil et rend la conversation
@@ -247,7 +247,7 @@ def test_c4_historique_client_repris_seulement_si_etat_neuf(api):
 def test_sante_v2(api):
     c, s, _ = api({"reponse": "ok"})
     v2 = c.get("/health").json()["v2"]
-    assert v2["ok"] is True and v2["version"] == "v2t" and v2["instances_attendues"] == 1
+    assert v2["ok"] is True and v2["version"] == "v2v" and v2["instances_attendues"] == 1
     assert v2["src_v2_sha"] == "e7a56e1904ce" and "conversations_actives" in v2
 
 

@@ -75,11 +75,16 @@ RACINE = Path(__file__).resolve().parents[2]
 # du site de l'Université Paris Dauphine - PSL, valeurs « selon l'université », poursuites du site ; docs/universites/
 # dauphine/lot/), F1 (fiches univ: désignées, bloc « universite », panneau selon_universite, recherche) et prompt v10.
 # Ce code sert la v2t, et elle seule : la v2s refuse de démarrer (`src_v2_sha`, prompt et base changés).
-VERSIONS = ("v2f", "v2g", "v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t")
-VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2t"
+# v2v (ordre 2026-11-02-1515, décision de Matteo 14020 et 14022) : la v2t plus l'interrupteur du vérificateur
+# (`src/api/mode_verificateur.py`, ORIENTIA_VERIFICATEUR = actif ou observation ; docs/verificateur/). Étiquette neuve
+# (Jarvis, point d'étape du 02/11) : les bancs et les journaux comparent par version, deux codes ne portent pas le même
+# nom. Base, prompt v10 et corpus de la v2t ; seul `src_v2_sha` change. Ce code sert la v2v, et elle seule : la v2t
+# refuse de démarrer (`src_v2_sha`). Le mode, lui, ne change pas l'étiquette : /health et le journal le disent.
+VERSIONS = ("v2f", "v2g", "v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v")
+VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2v"
 # Prompt de la v2i : v6 (le v5 corrigé sur trois lignes, Matteo 11746, ordre 2026-10-07-1423). v2j : v7 (Matteo 12313).
 PROMPTS = {"v2i": "v6", "v2j": "v7", "v2k": "v7", "v2l": "v7.1", "v2n": "v8", "v2o": "v7.1", "v2p": "v8", "v2r": "v8", "v2s": "v8",
-           "v2t": "v10"}
+           "v2t": "v10", "v2v": "v10"}
 
 
 def prompt_version() -> str:
@@ -229,7 +234,10 @@ ATTENDU_V2S = {**ATTENDU_V2R, "src_v2_sha": "6bc4f7b1fc4a", "corpus_sha": "a553a
 # (8c50fd5d2442) attend la validation de Matteo, relayée par Jarvis.
 ATTENDU_V2T = {**ATTENDU_V2S, "src_v2_sha": "f9853139b994", "prompt_fichier_sha": "8c50fd5d2442", "corpus_sha": "feb4fb4806ed",
                "base_sha256": "2e86c1b311619db8da68b20e069a27663c4d3cdadb12bcc4e93e0bd3976300b8"}
-ATTENDU = ATTENDU_V2T   # la version servie par ce code
+# Empreintes de la v2v : celles de la v2t, sauf `src_v2_sha` (pipeline : mode du vérificateur), relevé sur `git archive`
+# du commit de la PR (docs/verificateur/CONCEPTION-observation.md, section 5).
+ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "e9f4e54923d4"}
+ATTENDU = ATTENDU_V2V   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
 # refuse de démarrer ici (B1). Gardées pour la trace et pour que le refus nomme ce qu'il attendait.
@@ -238,44 +246,44 @@ ATTENDU_V2H = {**ATTENDU_V2I, "src_v2_sha": "1bcaad534375", "prompt_fichier_sha"
 
 def avec_fil() -> bool:
     """Filtre domaines, suites, C4 : v2g à v2j. Lu à l'appel (une version changée en test doit être vue)."""
-    return VERSION in ("v2g", "v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t")
+    return VERSION in ("v2g", "v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v")
 
 
 def avec_metiers() -> bool:
     """Outil metiers : v2h à v2j."""
-    return VERSION in ("v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t")
+    return VERSION in ("v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v")
 
 
 def avec_sources_par_lien() -> bool:
     """Contrat Métiers v0.6 : enregistrements cités [[id]], rendus par le code, contrôles de fait : v2i et v2j."""
-    return VERSION in ("v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t")
+    return VERSION in ("v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v")
 
 
 def avec_lot_v2() -> bool:
     """Lot v2 : routeur à trois niveaux et aide ajoutée par le code (12275, 12305), lecture d'office (M5) : v2j."""
-    return VERSION in ("v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t")
+    return VERSION in ("v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v")
 
 
 def avec_perimetre() -> bool:
     """v2n, v2p, v2r et v2s (lot 1 éco-gestion, B119) : phrase de périmètre calculée depuis la base, prompt v8."""
-    return VERSION in ("v2n", "v2p", "v2r", "v2s", "v2t")
+    return VERSION in ("v2n", "v2p", "v2r", "v2s", "v2t", "v2v")
 
 
 def avec_l4() -> bool:
     """v2s (train P2, B221) : types du lot L4 filtrables."""
-    return VERSION in ("v2s", "v2t")
+    return VERSION in ("v2s", "v2t", "v2v")
 
 
 def avec_vitesse() -> bool:
     """v2o, v2p et v2r (lot vitesse) : liste d'outils compactée (L2) ; le plafond avec repli (L3) seulement si
     `PLAFOND_ACTIF` (éteint depuis le banc du 26/10)."""
-    return VERSION in ("v2o", "v2p", "v2r", "v2s", "v2t")
+    return VERSION in ("v2o", "v2p", "v2r", "v2s", "v2t", "v2v")
 
 
 def horloge_date():
     """v2l, C1 : l'horloge de la note de date (None avant la v2l : pas de note). La date du jour à Paris ; figée par
     ORIENTIA_DATE_FIGEE (AAAA-MM-JJ) pour un banc, qui l'écrit dans sa REGLE. Jamais posée en prod."""
-    if VERSION not in ("v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t"):
+    if VERSION not in ("v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v"):
         return None
     from datetime import date
 
@@ -291,12 +299,11 @@ def attendu() -> dict:
     """Les empreintes exigées de la version servie."""
     if VERSION not in VERSIONS:
         raise V2Indisponible(f"ORIENTIA_V2_VERSION={VERSION!r} inconnue ; connues : {', '.join(VERSIONS)}")
-    return {"v2t": ATTENDU_V2T, "v2s": ATTENDU_V2S, "v2r": ATTENDU_V2R, "v2p": ATTENDU_V2P, "v2o": ATTENDU_V2O, "v2n": ATTENDU_V2N, "v2l": ATTENDU_V2L, "v2k": ATTENDU_V2K, "v2j": ATTENDU_V2J, "v2i": ATTENDU_V2I, "v2h": ATTENDU_V2H, "v2g": ATTENDU_V2G, "v2f": ATTENDU_V2F}[VERSION]
+    return {"v2v": ATTENDU_V2V, "v2t": ATTENDU_V2T, "v2s": ATTENDU_V2S, "v2r": ATTENDU_V2R, "v2p": ATTENDU_V2P, "v2o": ATTENDU_V2O, "v2n": ATTENDU_V2N, "v2l": ATTENDU_V2L, "v2k": ATTENDU_V2K, "v2j": ATTENDU_V2J, "v2i": ATTENDU_V2I, "v2h": ATTENDU_V2H, "v2g": ATTENDU_V2G, "v2f": ATTENDU_V2F}[VERSION]
 
 
 ID_CONVERSATION = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
 HEARTBEAT_S = 15.0
-BUDGET_S_DEFAUT = 150.0     # échéance du v2 (120 s) + filtre + marge (CONTRAT-interface-v2, section 4)
 SABOTAGES = ("garde_reponse_vide", "verrou_absent", "empreinte_ignoree", "formations_apres_token",
              "coupure_sans_releve", "fin_apres_flux_non_journalisee")
 
@@ -304,11 +311,6 @@ SABOTAGES = ("garde_reponse_vide", "verrou_absent", "empreinte_ignoree", "format
 def _sabotage() -> str | None:
     s = os.environ.get("ORIENTIA_SABOTAGE_PROD") or None
     return s if s in SABOTAGES else None
-
-
-def budget_s() -> float:
-    brut = os.environ.get("ORIENTIA_V2_STREAM_TIMEOUT_S")
-    return float(brut) if brut else BUDGET_S_DEFAUT
 
 
 def chemin_base() -> Path:
@@ -371,12 +373,15 @@ def verifier_empreintes(base: Path) -> dict:
     return mesure
 
 
-def fabrique_mistral(outils, choix_cerveau: dict | None = None) -> Callable[[], tuple[Any, Any]]:
+def fabrique_mistral(outils, choix_cerveau: dict | None = None, mode_verificateur: str = "actif",
+                     echeance_s: float | None = None) -> Callable[[], tuple[Any, Any]]:
     """Un client compté et un pipeline par fil : `ClientCompte` n'a qu'un relevé et `Pipeline` garde l'échéance du tour
     en cours dans un attribut, donc ni l'un ni l'autre ne se partage entre deux tours simultanés.
 
     Cerveau chez Scaleway (`src/api/cerveau.py`, ordre 2026-10-20-1015) : `ClientCerveau` et le nom de modèle de
-    Scaleway, passé au paramètre `modele` du pipeline ; `src/v2` ne change pas. Chez Mistral : le client d'avant."""
+    Scaleway, passé au paramètre `modele` du pipeline ; `src/v2` ne change pas. Chez Mistral : le client d'avant.
+    Mode du vérificateur (`src/api/mode_verificateur.py`) et échéance du tour (`src/api/limite_tour.py`) : passés tels
+    quels au pipeline, lus au démarrage par `demarrer`."""
     from mistralai.client import Mistral
 
     import httpx
@@ -403,12 +408,14 @@ def fabrique_mistral(outils, choix_cerveau: dict | None = None) -> Callable[[], 
                                            flux=flux)
         else:
             client = ClientCompte(sdk)
-        return client, Pipeline(client, outils=outils, prompt=prompt_version(), echeance_s=ECHEANCE_S, connaissance=True,
+        return client, Pipeline(client, outils=outils, prompt=prompt_version(),
+                                echeance_s=ECHEANCE_S if echeance_s is None else echeance_s, connaissance=True,
                                 conversation=True, fil=avec_fil(), metiers=avec_metiers(),
                                 sources_par_lien=avec_sources_par_lien(), routeur_v2j=avec_lot_v2(),
                                 lecture_office=avec_lot_v2(), date_du_jour=horloge_date(),
                                 modele=cerveau.MODELE_SCALEWAY if scaleway else MODELE, compact=avec_vitesse(),
-                                plafond_sortie=PLAFOND_SORTIE if avec_vitesse() and PLAFOND_ACTIF else None)
+                                plafond_sortie=PLAFOND_SORTIE if avec_vitesse() and PLAFOND_ACTIF else None,
+                                verificateur=mode_verificateur)
     return fabriquer
 
 
@@ -431,6 +438,10 @@ class ServiceV2:
     empreinte: dict
     # Fournisseur du cerveau (`src/api/cerveau.py`, `choix()`), lu au démarrage ; Mistral par défaut.
     cerveau: dict = field(default_factory=lambda: {"demande": "mistral", "actif": "mistral", "anomalie": None})
+    # Mode du vérificateur (`src/api/mode_verificateur.py`, `choix()`), lu au démarrage ; actif par défaut.
+    verificateur: dict = field(default_factory=lambda: {"demande": "actif", "mode": "actif", "anomalie": None})
+    # Limite du tour (`src/api/limite_tour.py`, `choix()`), lue au démarrage ; 120 s et 150 s par défaut.
+    limite: dict = field(default_factory=lambda: {"demande": None, "echeance_s": 120.0, "route_s": 150.0, "anomalie": None})
     _local: threading.local = field(default_factory=threading.local)
     _occupees: set = field(default_factory=set)
     _verrou: threading.Lock = field(default_factory=threading.Lock)
@@ -453,16 +464,18 @@ class ServiceV2:
 
     def sante(self) -> dict:
         """`modele` et `serveur` (dans l'empreinte) restent le cerveau mesuré et le serveur Mistral (filtre, embedding,
-        secours) ; le fournisseur qui sert le cerveau est dans `cerveau`, ajouté en dernier (ordre des clés gardé)."""
-        from src.api import cerveau
+        secours) ; le fournisseur qui sert le cerveau est dans `cerveau`, puis le mode du vérificateur dans
+        `verificateur`, puis la limite du tour dans `limite_tour`, ajoutés en dernier (ordre des clés gardé)."""
+        from src.api import cerveau, limite_tour, mode_verificateur
         return {"ok": True, "version": VERSION, **self.empreinte, "memoire_ttl_s": self.memoire.ttl_s,
                 "conversations_actives": len(self.memoire), "instances_attendues": 1,
-                "cerveau": cerveau.sante(self.cerveau)}
+                "cerveau": cerveau.sante(self.cerveau), "verificateur": mode_verificateur.sante(self.verificateur),
+                "limite_tour": limite_tour.sante(self.limite)}
 
 
 def demarrer() -> ServiceV2:
     """Construit le service v2 de prod. Lève `V2Indisponible` si une empreinte ou un fichier manque."""
-    from src.api import cerveau
+    from src.api import cerveau, limite_tour, mode_verificateur
     from src.v2 import connaissance as kn
     from src.v2.conversations import Memoire
     from src.v2.outils import Outils
@@ -471,6 +484,12 @@ def demarrer() -> ServiceV2:
     choix_cerveau = cerveau.choix()
     if choix_cerveau["anomalie"]:
         logger.warning("v2 : cerveau servi par Mistral : %s", choix_cerveau["anomalie"])
+    choix_verificateur = mode_verificateur.choix()
+    if choix_verificateur["anomalie"]:
+        logger.warning("v2 : vérificateur en mode actif : %s", choix_verificateur["anomalie"])
+    choix_limite = limite_tour.choix()
+    if choix_limite["anomalie"]:
+        logger.warning("v2 : limite du tour : %s", choix_limite["anomalie"])
     base = chemin_base()
     mesure = verifier_empreintes(base)
     outils = Outils(chemin_base=base, conversation=True, fil=avec_fil(), l4=avec_l4())
@@ -488,8 +507,10 @@ def demarrer() -> ServiceV2:
     manifeste = base.with_name("base_etape_c.manifest.json")
     if manifeste.exists():
         empreinte["base_empreinte"] = json.loads(manifeste.read_text(encoding="utf-8"))["sortie"]["empreinte_canonique"][:12]
-    return ServiceV2(outils=outils, fabriquer=fabrique_mistral(outils, choix_cerveau), memoire=Memoire(),
-                     empreinte=empreinte, cerveau=choix_cerveau)
+    return ServiceV2(outils=outils, fabriquer=fabrique_mistral(outils, choix_cerveau, choix_verificateur["mode"],
+                                                               choix_limite["echeance_s"]),
+                     memoire=Memoire(), empreinte=empreinte, cerveau=choix_cerveau, verificateur=choix_verificateur,
+                     limite=choix_limite)
 
 
 # ───────────────────────────── Flux SSE ─────────────────────────────
@@ -584,12 +605,13 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
     """Trames du contrat : `etape*` puis `sources`, `token`, `done` ; ou `etape*` puis `error`."""
     loop = asyncio.get_running_loop()
     tache, file, t0 = tour.tache, tour.file, tour.t0
-    fin = loop.time() + budget_s()
+    budget = service.limite["route_s"]      # lu au démarrage (`src/api/limite_tour.py`), au-dessus de l'échéance
+    fin = loop.time() + budget
     try:
         while True:
             reste = fin - loop.time()
             if reste <= 0:
-                yield trame({"type": "error", "error": f"Stream exceeded {budget_s()}s total budget.",
+                yield trame({"type": "error", "error": f"Stream exceeded {budget}s total budget.",
                              "code": "ORIENTIA_TIMEOUT", "request_id": request_id})
                 if _sabotage() == "coupure_sans_releve":
                     _journal(request_id, cid, t0, erreur="ORIENTIA_TIMEOUT")
@@ -626,6 +648,7 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
             return
         trace = r["trace"] = r.get("trace") or {}
         from src.api import clairiere, forme, garde_rendu
+        from src.v2.pipeline import resume_verificateur
         # B174 : ni raisonnement du modèle ni bloc « Sources » écrit par lui ; sinon le secours du code, avant tout ce
         # qui lit le texte ou la trace (formations, sources, verification, journal).
         texte = garde_rendu.appliquer(texte, trace, getattr(service.outils, "par_id", None))
@@ -662,6 +685,7 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
             fin_tour["fournisseurs_cerveau"] = r.get("fournisseurs_cerveau")
             fin_tour["profil_champs"] = sorted(k for k, v in (trace.get("profil_apres") or {}).items() if v)
             fin_tour["garanties"] = {"adosses": trace.get("garantie_adosses"), "citations": trace.get("garantie_citations")}
+            fin_tour["verificateur"] = resume_verificateur(trace)   # ordre 2026-11-02-1515 : le mode dit comment les lire
             if avec_fil():
                 # Re-banc F3 (CONTRAT-F2, section 6) : C4 compté à part, et les appels d'outils avec leurs arguments
                 # (filtre domaines, suites). Mesure seulement, jamais dans la trame d'un élève.
@@ -740,6 +764,7 @@ def _journal(request_id: str, cid: str, t0: float, r: dict | None = None, usage:
     """Une ligne par tour, sans la question ni la réponse (CONTRAT-interface-v2, section 6). Un tour qui finit après son
     flux en écrit une seconde, `evenement` = `fin_apres_le_flux`."""
     from src.eval.multiversion.comptage import Releve, cout_facture
+    from src.v2.pipeline import resume_verificateur
     trace = (r or {}).get("trace") or {}
     instantane = appels = None
     try:
@@ -762,6 +787,11 @@ def _journal(request_id: str, cid: str, t0: float, r: dict | None = None, usage:
         "replis": len(trace.get("replis") or []), "repli_coupe": bool(trace.get("repli_coupe")),
         "court_circuit": bool(trace.get("court_circuit")), "garantie_adosses": trace.get("garantie_adosses"),
         "garantie_citations": trace.get("garantie_citations"),
+        # Ordre 2026-11-02-1515 : mode du vérificateur, et ce qu'il a fait (actif) ou aurait fait (observation) ; des noms
+        # de contrôles et des comptes, jamais du texte (`src/v2/pipeline.py`, `resume_verificateur`).
+        "verificateur": resume_verificateur(trace),
+        # Ordre 2026-11-02-1710 : l'échéance du tour (absente d'un tour en erreur avant le pipeline).
+        "echeance_s": trace.get("echeance_s"),
         # B174 : motif de la garde de rendu quand elle a remplacé le texte du modèle (None sinon).
         "garde_rendu": trace.get("garde_rendu"),
         # Noms des champs du profil remplis, jamais leurs valeurs : de quoi vérifier la continuité (R2) sans rien

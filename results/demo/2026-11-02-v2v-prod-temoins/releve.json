@@ -1,0 +1,20 @@
+{
+ "tours_lus": 2,
+ "tours_sans_champ_verificateur": 0,
+ "par_mode": {
+  "observation": {
+   "tours": 2,
+   "reecriture": 2,
+   "retraits": 2,
+   "lecture_office": 3,
+   "citation_invalide_servie": 0,
+   "tours_avec_citation_invalide": 0,
+   "motifs": {
+    "lecture_office": 1,
+    "chiffres_non_adosses": 1,
+    "libelles": 1
+   },
+   "latence_mediane_s": 57.64
+  }
+ }
+}

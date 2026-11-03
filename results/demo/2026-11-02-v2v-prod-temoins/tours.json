@@ -1,0 +1,1106 @@
+{
+ "url": "https://orientia-api-production.up.railway.app",
+ "debut": "2026-11-02T18:39:45Z",
+ "plafond_usd": 0.5,
+ "tours": [
+  {
+   "nom": "l1_mido",
+   "question": "Que faire après la L1 MIDO de Dauphine ?",
+   "conversation": "bed32470",
+   "statut": 200,
+   "latence_s": 55.05,
+   "cout_usd": 0.225406,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 2.14,
+     "entree": 8652,
+     "cache": null,
+     "sortie": 511,
+     "raisonnement": 483,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.295,
+     "silence_max_s": 0.416
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 1.58,
+     "entree": 9196,
+     "cache": null,
+     "sortie": 389,
+     "raisonnement": 321,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.492,
+     "silence_max_s": 0.492
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 4.09,
+     "entree": 14451,
+     "cache": null,
+     "sortie": 1147,
+     "raisonnement": 1112,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.708,
+     "silence_max_s": 0.708
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 1.36,
+     "entree": 14630,
+     "cache": null,
+     "sortie": 322,
+     "raisonnement": 282,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.385,
+     "silence_max_s": 0.385
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 46.2,
+     "entree": 12527,
+     "cache": null,
+     "sortie": 14631,
+     "raisonnement": 13839,
+     "fin": "stop",
+     "premier_octet_s": 0.695,
+     "silence_max_s": 0.695
+    }
+   ],
+   "garanties": {
+    "adosses": true,
+    "citations": true
+   },
+   "verificateur": {
+    "mode": "observation",
+    "reecriture": true,
+    "motifs": [
+     "lecture_office"
+    ],
+    "retraits": 0,
+    "lecture_office": 3,
+    "citation_invalide_servie": 0
+   },
+   "reponse": "Après la L1 MIDO (la licence Mathématiques-Informatique de Dauphine), la voie naturelle est la L2 Mathématiques-Informatique de la même université — admission de droit si tu valides ta L1 — puis un choix entre trois licences en L3, qui mènent aux masters de Dauphine.\n\n**À Dauphine**\nSelon l'Université Paris Dauphine - PSL (pages « poursuite d'études » de son site) :\n- **L2** : Mathématiques-Informatique, admission de droit quand tu as validé la L1 Mathématiques-Informatique de Dauphine ; autre possibilité : Mathématiques-Économie.\n- **L3** : trois voies — Informatique et Mathématiques pour la Décision et les Données, MIAGE, Mathématiques appliquées.\n- **M1** : Informatique, Décision, Données (IDD) ; MIAGE.\n- **M2** : Intelligence Artificielle, Systèmes, Données (IASD), aussi en alternance ; MIAGE-ID (Informatique Décisionnelle) en alternance ; MIAGE-ID/SITN ; MIAGE-SITN (Systèmes Information et Transformation Numérique) en alternance ; Modélisation, Optimisation, Décision et Organisation.\n\nHormis la L2 de droit, aucune de ces suites n'est une garantie d'admission.\n\n**Hors Dauphine**\n- Pour candidater à un master ailleurs, tout se joue sur la mention de ta licence. À titre de repère, la licence Informatique — la mention la plus proche dans mes sources — fait partie des licences que le ministère juge compatibles avec 41 mentions de master (liste officielle 2026) : Informatique, MIAGE, Mathématiques et applications, Science des données, Cybersécurité, Intelligence artificielle, Management des systèmes d'information… C'est une compatibilité pour candidater, pas un relevé de ce que font les diplômés. Je n'ai pas cette liste pour la mention exacte de la licence Dauphine : elle est en annexe de l'arrêté du 29/06/2026 (BO ESR).\n- Côté métiers, même repère (mention Informatique) : 23 de ces masters sont la formation minimale indiquée par l'Onisep pour 103 métiers — le minimum pour exercer, nécessaire mais pas forcément suffisant —, dont data scientist, architecte des systèmes d'information ou ingénieur machine learning.\n\nTu veux que je détaille une de ces voies, par exemple la L3 MIAGE ou le master IDD ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « MIDO Dauphine »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 2 fiches",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 2,
+     "erreur": null,
+     "texte": "2 fiches lues"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les suites officielles de cette licence",
+     "n": 3,
+     "outil": "suites"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 14,
+     "erreur": null,
+     "texte": "14 mentions de master"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les métiers de cette formation",
+     "n": 4,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 4,
+     "trouve": 0,
+     "erreur": null,
+     "texte": "aucun métier relié dans mes sources"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les suites officielles de la licence Mathématiques-Informatique",
+     "n": 5,
+     "outil": "suites"
+    },
+    {
+     "type": "etape_fin",
+     "n": 5,
+     "trouve": null,
+     "erreur": "filtre_invalide",
+     "texte": "recherche refusée, je la reformule"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les métiers du licence Mathématiques-Informatique",
+     "n": 6,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 6,
+     "trouve": null,
+     "erreur": "filtre_invalide",
+     "texte": "recherche refusée, je la reformule"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les suites officielles de la licence Informatique",
+     "n": 7,
+     "outil": "suites"
+    },
+    {
+     "type": "etape_fin",
+     "n": 7,
+     "trouve": 41,
+     "erreur": null,
+     "texte": "41 mentions de master"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les métiers du licence Informatique",
+     "n": 8,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 8,
+     "trouve": 105,
+     "erreur": null,
+     "texte": "105 métiers trouvés"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « data scientist (experte en mégadonnées) »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.512"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « architecte des systèmes d'information »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.478"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « ingénieur/e machine learning (apprentissage automatique) »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.8232"
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "liste",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:25821",
+         "espace": "psup",
+         "nom": "Formation valant grade de licence - Mathématique - Informatique - Paris - Classique",
+         "specialite": null,
+         "etablissement": "Université Paris-Dauphine",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25821&typeBac=0&originePc=0",
+         "type": "autre",
+         "type_libelle": "Formation valant grade de licence",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           },
+           {
+            "cle": "maths",
+            "libelle": "Maths"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 21,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 160,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25821&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 5513,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25821&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "plateforme": "monmaster",
+       "forme": "liste",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "mm:2500011NR64D",
+         "espace": "mm",
+         "nom": "INFORMATIQUE - Informatique, Décision, Données / IDD (M1)",
+         "specialite": "Informatique, Décision, Données / IDD (M1)",
+         "etablissement": "Université Paris sciences et lettres",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://monmaster.gouv.fr/formation/0756036D/2500011NR64D/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": []
+        },
+        {
+         "id": "mm:2500012P38ZU",
+         "espace": "mm",
+         "nom": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+         "specialite": "Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+         "etablissement": "Université Paris sciences et lettres",
+         "commune": "Paris",
+         "apprentissage": true,
+         "lien": "https://monmaster.gouv.fr/formation/0756036D/2500012P38ZU/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": []
+        },
+        {
+         "id": "mm:2500012PIR1C",
+         "espace": "mm",
+         "nom": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+         "specialite": "Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+         "etablissement": "Université Paris sciences et lettres",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://monmaster.gouv.fr/formation/0756036D/2500012PIR1C/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": []
+        }
+       ]
+      },
+      {
+       "plateforme": "universite",
+       "forme": "tableau",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "univ:df136697919",
+         "espace": "univ",
+         "nom": "Mathématiques-Informatique - 2e année de Licence",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l2-mathematiques-informatique",
+         "type": "autre",
+         "type_libelle": "Diplôme de grand établissement conférant le grade de Licence",
+         "domaine": null,
+         "annee": "L2",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:d01537c23db",
+         "espace": "univ",
+         "nom": "Mathématiques-Économie - 2e année de Licence",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dauphine.psl.eu/formations/licences/mathematiques/l2-mathematiques-appliquees",
+         "type": "autre",
+         "type_libelle": "Diplôme de grand établissement conférant le grade de Licence",
+         "domaine": null,
+         "annee": "L2",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:da56af67e5d",
+         "espace": "univ",
+         "nom": "Informatique et Mathématiques pour la Décision et les Données - 3e année de Licence",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l3-informatique-et-mathematiques-pour-la-decision-et-les-donnees",
+         "type": "autre",
+         "type_libelle": "Diplôme de grand établissement conférant le grade de Licence",
+         "domaine": null,
+         "annee": "L3",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:d5f50495be4",
+         "espace": "univ",
+         "nom": "MIAGE - 3e année de Licence",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": true,
+         "lien": "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l3-methodes-informatiques-appliquees-pour-la-gestion-des-entreprises",
+         "type": "autre",
+         "type_libelle": "Diplôme de grand établissement conférant le grade de Licence",
+         "domaine": null,
+         "annee": "L3",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:d1aeade0787",
+         "espace": "univ",
+         "nom": "Mathématiques appliquées - 3e année de Licence",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dauphine.psl.eu/formations/licences/mathematiques/l3-mathematiques-appliquees",
+         "type": "autre",
+         "type_libelle": "Diplôme de grand établissement conférant le grade de Licence",
+         "domaine": null,
+         "annee": "L3",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:d7ed030ed84",
+         "espace": "univ",
+         "nom": "Intelligence Artificielle, Systèmes, Données (IASD) - Informatique - 2e année de Master",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dauphine.psl.eu/formations/masters/informatique/m2-intelligence-artificielle-systemes-donnees",
+         "type": "master",
+         "type_libelle": "Diplôme national de Master",
+         "domaine": null,
+         "annee": "M2",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:d9c314163a7",
+         "espace": "univ",
+         "nom": "Intelligence Artificielle, Systèmes, Données (IASD) - Informatique - 2e année de Master en alternance",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": true,
+         "lien": "https://dauphine.psl.eu/formations/masters/informatique/2e-annee-de-master-intelligence-artificielle-systemes-donnees-en-apprentissage",
+         "type": "master",
+         "type_libelle": "Diplôme national de Master",
+         "domaine": null,
+         "annee": "M2",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:d7a9f56733e",
+         "espace": "univ",
+         "nom": "MIAGE-ID (Informatique Décisionnelle) - 2e année de master en alternance",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": true,
+         "lien": "https://dauphine.psl.eu/formations/masters/miage/2e-annee-de-master-miage-id-en-apprentissage",
+         "type": "master",
+         "type_libelle": "Diplôme national de Master",
+         "domaine": null,
+         "annee": "M2",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:d86c6171693",
+         "espace": "univ",
+         "nom": "MIAGE-ID/SITN - 2e année de master",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dauphine.psl.eu/formations/masters/miage/m2",
+         "type": "master",
+         "type_libelle": "Diplôme national de Master",
+         "domaine": null,
+         "annee": "M2",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:d84c51ca8bc",
+         "espace": "univ",
+         "nom": "MIAGE-SITN (Systèmes Information et Transformation Numérique) - 2e année de master en alternance",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": true,
+         "lien": "https://dauphine.psl.eu/formations/masters/miage/2e-annee-de-master-miage-sitn-en-apprentissage",
+         "type": "master",
+         "type_libelle": "Diplôme national de Master",
+         "domaine": null,
+         "annee": "M2",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:d5f0e25fe1e",
+         "espace": "univ",
+         "nom": "Modélisation, Optimisation, Décision et Organisation - 2e année de Master",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dauphine.psl.eu/formations/masters/informatique/m2-modelisation-optimisation-decision-et-organisation",
+         "type": "master",
+         "type_libelle": "Diplôme national de Master",
+         "domaine": null,
+         "annee": "M2",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Après la L1 MIDO (la licence Mathématiques-Informatique de Dauphine), la voie naturelle est la L2 Mathématiques-Informatique de la même université — admission de droit si tu valides ta L1 — puis un choix entre trois licences en L3, qui mènent aux masters de Dauphine.\n\n**À Dauphine**\nSelon l'Université Paris Dauphine - PSL (pages « poursuite d'études » de son site) :\n- **L2** : Mathématiques-Informatique, admission de droit quand tu as validé la L1 Mathématiques-Informatique de Dauphine ; autre possibilité : Mathématiques-Économie.\n- **L3** : trois voies — Informatique et Mathématiques pour la Décision et les Données, MIAGE, Mathématiques appliquées.\n- **M1** : Informatique, Décision, Données (IDD) ; MIAGE.\n- **M2** : Intelligence Artificielle, Systèmes, Données (IASD), aussi en alternance ; MIAGE-ID (Informatique Décisionnelle) en alternance ; MIAGE-ID/SITN ; MIAGE-SITN (Systèmes Information et Transformation Numérique) en alternance ; Modélisation, Optimisation, Décision et Organisation.\n\nHormis la L2 de droit, aucune de ces suites n'est une garantie d'admission.\n\n**Hors Dauphine**\n- Pour candidater à un master ailleurs, tout se joue sur la mention de ta licence. À titre de repère, la licence Informatique — la mention la plus proche dans mes sources — fait partie des licences que le ministère juge compatibles avec 41 mentions de master (liste officielle 2026) : Informatique, MIAGE, Mathématiques et applications, Science des données, Cybersécurité, Intelligence artificielle, Management des systèmes d'information… C'est une compatibilité pour candidater, pas un relevé de ce que font les diplômés. Je n'ai pas cette liste pour la mention exacte de la licence Dauphine : elle est en annexe de l'arrêté du 29/06/2026 (BO ESR).\n- Côté métiers, même repère (mention Informatique) : 23 de ces masters sont la formation minimale indiquée par l'Onisep pour 103 métiers — le minimum pour exercer, nécessaire mais pas forcément suffisant —, dont data scientist, architecte des systèmes d'information ou ingénieur machine learning.\n\nTu veux que je détaille une de ces voies, par exemple la L3 MIAGE ou le master IDD ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 57642.4,
+     "conversation_id": "prod-v2v-l1_mido-16b7f17f",
+     "version": "v2v",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « MIDO Dauphine »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis 2 fiches",
+        "trouve": 2,
+        "erreur": null,
+        "texte_fin": "2 fiches lues"
+       },
+       {
+        "n": 3,
+        "outil": "suites",
+        "texte": "je cherche les suites officielles de cette licence",
+        "trouve": 14,
+        "erreur": null,
+        "texte_fin": "14 mentions de master"
+       },
+       {
+        "n": 4,
+        "outil": "metiers",
+        "texte": "je cherche les métiers de cette formation",
+        "trouve": 0,
+        "erreur": null,
+        "texte_fin": "aucun métier relié dans mes sources"
+       },
+       {
+        "n": 5,
+        "outil": "suites",
+        "texte": "je cherche les suites officielles de la licence Mathématiques-Informatique",
+        "trouve": null,
+        "erreur": "filtre_invalide",
+        "texte_fin": "recherche refusée, je la reformule"
+       },
+       {
+        "n": 6,
+        "outil": "metiers",
+        "texte": "je cherche les métiers du licence Mathématiques-Informatique",
+        "trouve": null,
+        "erreur": "filtre_invalide",
+        "texte_fin": "recherche refusée, je la reformule"
+       },
+       {
+        "n": 7,
+        "outil": "suites",
+        "texte": "je cherche les suites officielles de la licence Informatique",
+        "trouve": 41,
+        "erreur": null,
+        "texte_fin": "41 mentions de master"
+       },
+       {
+        "n": 8,
+        "outil": "metiers",
+        "texte": "je cherche les métiers du licence Informatique",
+        "trouve": 105,
+        "erreur": null,
+        "texte_fin": "105 métiers trouvés"
+       }
+      ],
+      "chiffres_verifies": 0,
+      "fiches": 15,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "psup:25821",
+        "etablissement": "Université Paris-Dauphine",
+        "formation": "Formation valant grade de licence - Mathématique - Informatique - Paris - Classique",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "univ:df136697919",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "Mathématiques-Informatique - 2e année de Licence",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:d01537c23db",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "Mathématiques-Économie - 2e année de Licence",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:da56af67e5d",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "Informatique et Mathématiques pour la Décision et les Données - 3e année de Licence",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:d5f50495be4",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "MIAGE - 3e année de Licence",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:d1aeade0787",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "Mathématiques appliquées - 3e année de Licence",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "mm:2500011NR64D",
+        "etablissement": "Université Paris sciences et lettres",
+        "formation": "INFORMATIQUE - Informatique, Décision, Données / IDD (M1)",
+        "commune": "Paris",
+        "session": "MonMaster 2025"
+       },
+       {
+        "id": "mm:2500012P38ZU",
+        "etablissement": "Université Paris sciences et lettres",
+        "formation": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+        "commune": "Paris",
+        "session": "MonMaster 2025"
+       },
+       {
+        "id": "mm:2500012PIR1C",
+        "etablissement": "Université Paris sciences et lettres",
+        "formation": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+        "commune": "Paris",
+        "session": "MonMaster 2025"
+       },
+       {
+        "id": "univ:d7ed030ed84",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "Intelligence Artificielle, Systèmes, Données (IASD) - Informatique - 2e année de Master",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:d9c314163a7",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "Intelligence Artificielle, Systèmes, Données (IASD) - Informatique - 2e année de Master en alternance",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:d7a9f56733e",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "MIAGE-ID (Informatique Décisionnelle) - 2e année de master en alternance",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:d86c6171693",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "MIAGE-ID/SITN - 2e année de master",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:d84c51ca8bc",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "MIAGE-SITN (Systèmes Information et Transformation Numérique) - 2e année de master en alternance",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:d5f0e25fe1e",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "Modélisation, Optimisation, Décision et Organisation - 2e année de Master",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       }
+      ],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "8dce4576-61b9-4915-830c-b9a864ef22b1",
+     "cout_usd": 0.225406,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 2.14,
+       "entree": 8652,
+       "cache": null,
+       "sortie": 511,
+       "raisonnement": 483,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.295,
+       "silence_max_s": 0.416
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 1.58,
+       "entree": 9196,
+       "cache": null,
+       "sortie": 389,
+       "raisonnement": 321,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.492,
+       "silence_max_s": 0.492
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 4.09,
+       "entree": 14451,
+       "cache": null,
+       "sortie": 1147,
+       "raisonnement": 1112,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.708,
+       "silence_max_s": 0.708
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 1.36,
+       "entree": 14630,
+       "cache": null,
+       "sortie": 322,
+       "raisonnement": 282,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.385,
+       "silence_max_s": 0.385
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 46.2,
+       "entree": 12527,
+       "cache": null,
+       "sortie": 14631,
+       "raisonnement": 13839,
+       "fin": "stop",
+       "premier_octet_s": 0.695,
+       "silence_max_s": 0.695
+      }
+     ],
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "verificateur": {
+      "mode": "observation",
+      "reecriture": true,
+      "motifs": [
+       "lecture_office"
+      ],
+      "retraits": 0,
+      "lecture_office": 3,
+      "citation_invalide_servie": 0
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "texte": "MIDO Dauphine",
+         "types": [
+          "licence"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "detail": true,
+         "ids": [
+          "psup:25821",
+          "univ:df136697919"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "suites",
+        "arguments": {
+         "id": "psup:25821"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "id": "psup:25821"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "suites",
+        "arguments": {
+         "mention": "Mathématiques-Informatique"
+        },
+        "erreur": "filtre_invalide"
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "mention": "licence Mathématiques-Informatique"
+        },
+        "erreur": "filtre_invalide"
+       },
+       {
+        "nom": "suites",
+        "arguments": {
+         "mention": "Informatique"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "mention": "licence Informatique"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "suites",
+        "arguments": "{\"mention\": \"Mathématiques\"}",
+        "erreur": "plafond"
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [
+       "data scientist (experte en mégadonnées)",
+       "architecte des systèmes d'information",
+       "ingénieur/e machine learning (apprentissage automatique)"
+      ],
+      "metiers_rendus": [
+       "développeur/euse informatique",
+       "médiateur/trice scientifique",
+       "professeur/e de musique ou de danse",
+       "aérodynamicien/ne",
+       "ingénieur/e en aéronautique",
+       "ingénieur/e intégration satellite",
+       "ingénieur/e maintenance aéronautique",
+       "ingénieur/e production en aéronautique",
+       "ingénieur/e qualité moteur",
+       "animateur/trice 2D et 3D",
+       "chef/fe de projet multimédia",
+       "concepteur/trice de jeux vidéo",
+       "concepteur/trice de niveaux de jeu Web",
+       "concepteur/trice multimédia",
+       "designer/euse sonore",
+       "chef/fe d'exploitation d'usine d'incinération",
+       "ingénieur/e d'affaires en génie électrique",
+       "architecte produit industriel",
+       "chargé/e d'affaires en génie mécanique",
+       "chercheur/euse en robotique médicale",
+       "informaticien/ne industriel/le",
+       "ingénieur/e machine learning (apprentissage automatique)",
+       "ingénieur/e systèmes embarqués",
+       "ingénieur/e électronicien/ne",
+       "mécatronicien/ne",
+       "roboticien/ne",
+       "attaché / e de recherche clinique",
+       "bio-informaticien/ne",
+       "ingénieur/e calcul",
+       "analyste SOC",
+       "architecte en cybersécurité",
+       "cryptologue",
+       "délégué/ée à la protection des données (data protection officer)",
+       "expert/e en sécurité informatique",
+       "gestionnaire de crise cyber",
+       "architecte big data (mégadonnées)",
+       "chargé/e d'études en marketing (mercatique)",
+       "chargé/e d'études économiques",
+       "consultant/e web analytique",
+       "data manager (gestionnaire des données)",
+       "data scientist (experte en mégadonnées)",
+       "souscripteur/trice",
+       "statisticien/ne",
+       "statisticien/ne en analyse sensorielle",
+       "économètre statisticien/ne",
+       "domoticien/ne",
+       "ingénieur/e analogicien/ne",
+       "ingénieur/e de maintenance industrielle",
+       "ingénieur/e en automatisme",
+       "ingénieur/e en construction automobile",
+       "ingénieur/e en photonique",
+       "ingénieur/e en électronique numérique",
+       "ingénieur/e frigoriste",
+       "ingénieur/e technico-commercial/e en électronique",
+       "ingénieur/e télécoms et réseaux",
+       "ingénieur/e électricien/ne",
+       "cartographe",
+       "géomaticien/ne",
+       "géomètre-topographe",
+       "administrateur/trice de logiciels de laboratoire",
+       "architecte des systèmes d'information",
+       "architecte web",
+       "chargé/e des méthodes outils et qualité en informatique",
+       "chef/fe de produit technique en informatique",
+       "chef/fe de projet informatique",
+       "chef/fe de projet web-mobile",
+       "consultant/e SaaS (logiciel à la demande)",
+       "consultant/e informatique",
+       "formateur/trice en informatique",
+       "gestionnaire de parc informatique",
+       "ingénieur/e financier/ère",
+       "ingénieur/e logiciel",
+       "ingénieur/e réalité virtuelle",
+       "ingénieur/e support",
+       "ingénieur/e système",
+       "ingénieur/e technico-commercial/e",
+       "ingénieur/e traitement de l'image",
+       "ingénieur/e études et développement en logiciels de simulation",
+       "product owner (responsable de produit numérique)",
+       "spécialiste de l'accessibilité numérique",
+       "testeur/euse en informatique",
+       "webmestre (administrateur/trice de site)",
+       "ingénieur/e essais",
+       "ingénieur/e méthodes mécaniques",
+       "consultant/e en systèmes d'information",
+       "gestionnaire reporting (rapports financiers)",
+       "gestionnaire actif/passif",
+       "responsable biométrie",
+       "responsable des produits structurés actions",
+       "statisticien/ne en géomarketing",
+       "statisticien/ne industriel/le",
+       "démographe",
+       "administrateur/trice de base de données",
+       "administrateur/trice de réseaux",
+       "consultant/e en informatique décisionnelle",
+       "gestionnaire de contrats informatiques",
+       "ingénieur/e technico-commercial/e en informatique",
+       "architecte réseaux",
+       "responsable du soutien logistique intégré",
+       "ingénieur/e de recherche clinique et épidémiologique",
+       "data analyst (analyste de données)",
+       "cogniticien/ne",
+       "linguiste",
+       "professeur/e de collège et de lycée",
+       "professeur/e de maths ou de physique-chimie"
+      ],
+      "appels": [
+       {
+        "arguments": {
+         "id": "psup:25821"
+        },
+        "nb": 0,
+        "candidats": null,
+        "caracteres": 471,
+        "erreur": null
+       },
+       {
+        "arguments": {
+         "mention": "licence Mathématiques-Informatique"
+        },
+        "nb": null,
+        "candidats": null,
+        "caracteres": 227,
+        "erreur": "filtre_invalide"
+       },
+       {
+        "arguments": {
+         "mention": "licence Informatique"
+        },
+        "nb": 105,
+        "candidats": null,
+        "caracteres": 5915,
+        "erreur": null
+       }
+      ],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  }
+ ],
+ "arret": "arrêt avant « miage_places » : [], total 0.225406",
+ "health_apres": {
+  "ok": true,
+  "version": "v2v",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v10",
+  "prompt_fichier_sha": "8c50fd5d2442",
+  "src_v2_sha": "e9f4e54923d4",
+  "base_sha_fichier": "2e86c1b31161",
+  "corpus_sha": "feb4fb4806ed",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "47892be34907",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 1,
+  "instances_attendues": 1,
+  "cerveau": {
+   "actif": "scaleway",
+   "modele": "glm-5.3",
+   "serveur": "https://api.scaleway.ai",
+   "secours": {
+    "fournisseur": "mistral",
+    "modele": "zai-glm-5-3",
+    "serveur": "https://api.eu.mistral.ai"
+   },
+   "silence_s": 15.0,
+   "demande": "scaleway",
+   "anomalie": null,
+   "sabotage": null
+  },
+  "verificateur": {
+   "mode": "observation",
+   "demande": "observation",
+   "anomalie": null
+  },
+  "limite_tour": {
+   "echeance_s": 210.0,
+   "route_s": 240.0,
+   "demande": "210",
+   "anomalie": null
+  }
+ },
+ "total_usd": 0.225406,
+ "verdict": "ROUGE",
+ "fin": "2026-11-02T18:40:42Z"
+}

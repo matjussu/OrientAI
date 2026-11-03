@@ -1,0 +1,382 @@
+[
+ {
+  "id": "V-INF-16",
+  "mode": "actif",
+  "garantie_adosses": true,
+  "garantie_citations": true,
+  "non_adosses_servis": [],
+  "verification": {
+   "etapes": [
+    {
+     "n": 1,
+     "outil": "mettre_a_jour_profil",
+     "texte": "je note ce que tu m'as dit",
+     "trouve": null,
+     "erreur": null,
+     "texte_fin": ""
+    },
+    {
+     "n": 2,
+     "outil": "chercher_formations",
+     "texte": "je cherche les formations en informatique",
+     "trouve": 13,
+     "erreur": null,
+     "texte_fin": "13 formations trouvées"
+    },
+    {
+     "n": 3,
+     "outil": "mettre_a_jour_profil",
+     "texte": "je note ce que tu m'as dit",
+     "trouve": null,
+     "erreur": null,
+     "texte_fin": ""
+    },
+    {
+     "n": 4,
+     "outil": "lire_fiche",
+     "texte": "je lis 3 fiches",
+     "trouve": 3,
+     "erreur": null,
+     "texte_fin": "3 fiches lues"
+    }
+   ],
+   "chiffres_verifies": 22,
+   "fiches": 10,
+   "pages_procedure": 0,
+   "ouvrir": false
+  }
+ },
+ {
+  "id": "V-INF-16",
+  "mode": "observation",
+  "garantie_adosses": false,
+  "garantie_citations": true,
+  "non_adosses_servis": [
+   2781.0
+  ],
+  "verification": {
+   "etapes": [
+    {
+     "n": 1,
+     "outil": "mettre_a_jour_profil",
+     "texte": "je note ce que tu m'as dit",
+     "trouve": null,
+     "erreur": null,
+     "texte_fin": ""
+    },
+    {
+     "n": 2,
+     "outil": "chercher_formations",
+     "texte": "je cherche les formations en informatique",
+     "trouve": 13,
+     "erreur": null,
+     "texte_fin": "13 formations trouvées"
+    },
+    {
+     "n": 3,
+     "outil": "mettre_a_jour_profil",
+     "texte": "je note ce que tu m'as dit",
+     "trouve": null,
+     "erreur": null,
+     "texte_fin": ""
+    },
+    {
+     "n": 4,
+     "outil": "lire_fiche",
+     "texte": "je lis 3 fiches",
+     "trouve": 3,
+     "erreur": null,
+     "texte_fin": "3 fiches lues"
+    }
+   ],
+   "chiffres_verifies": 21,
+   "fiches": 10,
+   "pages_procedure": 0,
+   "ouvrir": false
+  }
+ },
+ {
+  "id": "V-INF-09",
+  "mode": "actif",
+  "garantie_adosses": true,
+  "garantie_citations": true,
+  "non_adosses_servis": [],
+  "verification": {
+   "etapes": [
+    {
+     "n": 1,
+     "outil": "chercher_formations",
+     "texte": "je cherche les formations BUT Informatique",
+     "trouve": 0,
+     "erreur": null,
+     "texte_fin": "aucune formation ne passe ces filtres"
+    },
+    {
+     "n": 2,
+     "outil": "chercher_connaissance",
+     "texte": "je cherche dans les procédures officielles : le handicap, l'apprentissage et la mobilité",
+     "trouve": 4,
+     "erreur": null,
+     "texte_fin": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "n": 3,
+     "outil": "mettre_a_jour_profil",
+     "texte": "je note ce que tu m'as dit",
+     "trouve": null,
+     "erreur": null,
+     "texte_fin": ""
+    },
+    {
+     "n": 4,
+     "outil": "chercher_formations",
+     "texte": "je cherche les formations BUT Informatique",
+     "trouve": 1,
+     "erreur": null,
+     "texte_fin": "1 formation trouvée"
+    },
+    {
+     "n": 5,
+     "outil": "lire_fiche",
+     "texte": "je lis la fiche BUT - Informatique, Institut universitaire de technologie de Lille - Université de Lille",
+     "trouve": 1,
+     "erreur": null,
+     "texte_fin": "1 fiche lue"
+    },
+    {
+     "n": 6,
+     "outil": "chercher_formations",
+     "texte": "je cherche les formations BUT Informatique",
+     "trouve": 0,
+     "erreur": null,
+     "texte_fin": "aucune formation ne passe ces filtres"
+    },
+    {
+     "n": 7,
+     "outil": "chercher_connaissance",
+     "texte": "je cherche dans les procédures officielles : le handicap, l'apprentissage et la mobilité",
+     "trouve": 0,
+     "erreur": null,
+     "texte_fin": "aucune page officielle ne couvre la question"
+    }
+   ],
+   "chiffres_verifies": 2,
+   "fiches": 1,
+   "pages_procedure": 1,
+   "ouvrir": true
+  }
+ },
+ {
+  "id": "V-INF-09",
+  "mode": "observation",
+  "garantie_adosses": true,
+  "garantie_citations": true,
+  "non_adosses_servis": [],
+  "verification": {
+   "etapes": [
+    {
+     "n": 1,
+     "outil": "chercher_formations",
+     "texte": "je cherche les formations BUT Informatique",
+     "trouve": 0,
+     "erreur": null,
+     "texte_fin": "aucune formation ne passe ces filtres"
+    },
+    {
+     "n": 2,
+     "outil": "chercher_connaissance",
+     "texte": "je cherche dans les procédures officielles : le handicap, l'apprentissage et la mobilité",
+     "trouve": 4,
+     "erreur": null,
+     "texte_fin": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "n": 3,
+     "outil": "mettre_a_jour_profil",
+     "texte": "je note ce que tu m'as dit",
+     "trouve": null,
+     "erreur": null,
+     "texte_fin": ""
+    },
+    {
+     "n": 4,
+     "outil": "chercher_formations",
+     "texte": "je cherche les formations BUT Informatique",
+     "trouve": 1,
+     "erreur": null,
+     "texte_fin": "1 formation trouvée"
+    },
+    {
+     "n": 5,
+     "outil": "lire_fiche",
+     "texte": "je lis la fiche BUT - Informatique, Institut universitaire de technologie de Lille - Université de Lille",
+     "trouve": 1,
+     "erreur": null,
+     "texte_fin": "1 fiche lue"
+    },
+    {
+     "n": 6,
+     "outil": "chercher_formations",
+     "texte": "je cherche les formations BUT Informatique",
+     "trouve": 0,
+     "erreur": null,
+     "texte_fin": "aucune formation ne passe ces filtres"
+    },
+    {
+     "n": 7,
+     "outil": "chercher_connaissance",
+     "texte": "je cherche dans les procédures officielles : le handicap, l'apprentissage et la mobilité",
+     "trouve": 0,
+     "erreur": null,
+     "texte_fin": "aucune page officielle ne couvre la question"
+    }
+   ],
+   "chiffres_verifies": 4,
+   "fiches": 1,
+   "pages_procedure": 1,
+   "ouvrir": true
+  }
+ },
+ {
+  "id": "V-INF-15",
+  "mode": "actif",
+  "garantie_adosses": true,
+  "garantie_citations": true,
+  "non_adosses_servis": [],
+  "verification": {
+   "etapes": [
+    {
+     "n": 1,
+     "outil": "mettre_a_jour_profil",
+     "texte": "je note ce que tu m'as dit",
+     "trouve": null,
+     "erreur": null,
+     "texte_fin": ""
+    },
+    {
+     "n": 2,
+     "outil": "trouver_formation",
+     "texte": "je retrouve « double licence mathématiques informatique »",
+     "trouve": 10,
+     "erreur": null,
+     "texte_fin": "10 formations proches"
+    },
+    {
+     "n": 3,
+     "outil": "chercher_formations",
+     "texte": "je cherche les formations licences, BUT Informatique à Montpellier",
+     "trouve": 2,
+     "erreur": null,
+     "texte_fin": "2 formations trouvées"
+    },
+    {
+     "n": 4,
+     "outil": "chercher_connaissance",
+     "texte": "je cherche dans les procédures officielles : l'admission",
+     "trouve": 4,
+     "erreur": null,
+     "texte_fin": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "n": 5,
+     "outil": "lire_fiche",
+     "texte": "je lis 3 fiches",
+     "trouve": 3,
+     "erreur": null,
+     "texte_fin": "3 fiches lues"
+    },
+    {
+     "n": 6,
+     "outil": "chercher_connaissance",
+     "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+     "trouve": 4,
+     "erreur": null,
+     "texte_fin": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "n": 7,
+     "outil": "metiers",
+     "texte": "je cherche le chemin vers le métier ingénieur",
+     "trouve": 0,
+     "erreur": null,
+     "texte_fin": "nom de métier à préciser"
+    }
+   ],
+   "chiffres_verifies": 23,
+   "fiches": 5,
+   "pages_procedure": 4,
+   "ouvrir": false
+  }
+ },
+ {
+  "id": "V-INF-15",
+  "mode": "observation",
+  "garantie_adosses": true,
+  "garantie_citations": true,
+  "non_adosses_servis": [],
+  "verification": {
+   "etapes": [
+    {
+     "n": 1,
+     "outil": "mettre_a_jour_profil",
+     "texte": "je note ce que tu m'as dit",
+     "trouve": null,
+     "erreur": null,
+     "texte_fin": ""
+    },
+    {
+     "n": 2,
+     "outil": "trouver_formation",
+     "texte": "je retrouve « double licence mathématiques informatique »",
+     "trouve": 10,
+     "erreur": null,
+     "texte_fin": "10 formations proches"
+    },
+    {
+     "n": 3,
+     "outil": "chercher_formations",
+     "texte": "je cherche les formations licences, BUT Informatique à Montpellier",
+     "trouve": 2,
+     "erreur": null,
+     "texte_fin": "2 formations trouvées"
+    },
+    {
+     "n": 4,
+     "outil": "chercher_connaissance",
+     "texte": "je cherche dans les procédures officielles : l'admission",
+     "trouve": 4,
+     "erreur": null,
+     "texte_fin": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "n": 5,
+     "outil": "lire_fiche",
+     "texte": "je lis 3 fiches",
+     "trouve": 3,
+     "erreur": null,
+     "texte_fin": "3 fiches lues"
+    },
+    {
+     "n": 6,
+     "outil": "chercher_connaissance",
+     "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+     "trouve": 4,
+     "erreur": null,
+     "texte_fin": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "n": 7,
+     "outil": "metiers",
+     "texte": "je cherche le chemin vers le métier ingénieur",
+     "trouve": 0,
+     "erreur": null,
+     "texte_fin": "nom de métier à préciser"
+    }
+   ],
+   "chiffres_verifies": 13,
+   "fiches": 5,
+   "pages_procedure": 4,
+   "ouvrir": false
+  }
+ }
+]

@@ -84,7 +84,7 @@ def critere1(banc: dict, reponses: dict[tuple[str, int], str], tableaux: bool = 
 def est_v2(version: str) -> bool:
     """Le cerveau v2 et ses variantes (v2 à l'étape 3, v2e4 et v2e4r à l'étape 4, v2c au lot C) : même trace, mêmes
     mesures."""
-    return version in ("v2", "v2c", "v2c10", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t") or version.startswith("v2e")
+    return version in ("v2", "v2c", "v2c10", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v") or version.startswith("v2e")
 
 
 def vitesse_sortie(records: list[dict], modele: str = "zai-glm-5-3") -> dict:

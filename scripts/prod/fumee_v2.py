@@ -52,7 +52,7 @@ def lire_flux(client: httpx.Client, url: str, cle: str, question: str, cid: str,
     return {"statut": statut, "evenements": evenements, "latence_s": round(time.perf_counter() - t0, 2)}
 
 
-def verdict_tour(etape: dict, res: dict, historique_a: list[dict]) -> list[str]:
+def verdict_tour(etape: dict, res: dict, historique_a: list[dict], latence_max_s: float = LATENCE_MAX_S) -> list[str]:
     if res.get("statut") != 200:
         return [f"HTTP {res.get('statut')}"]
     ev = res["evenements"]
@@ -64,10 +64,12 @@ def verdict_tour(etape: dict, res: dict, historique_a: list[dict]) -> list[str]:
         ecarts.append(f"ordre des trames : {types}")
     fin = ev[-1] if ev and ev[-1]["type"] == "done" else {}
     g = fin.get("garanties") or {}
-    if fin and not fin.get("court_circuit") and (g.get("adosses") is False or g.get("citations") is False):
+    # Ordre 2026-11-02-1515 : en observation, une garantie fausse est une mesure (le vérificateur n'agit plus), pas un écart.
+    observation = (fin.get("verificateur") or {}).get("mode") == "observation"
+    if fin and not fin.get("court_circuit") and not observation and (g.get("adosses") is False or g.get("citations") is False):
         ecarts.append(f"garantie rouge : {g}")
-    if res["latence_s"] > LATENCE_MAX_S:
-        ecarts.append(f"latence {res['latence_s']} s > {LATENCE_MAX_S}")
+    if res["latence_s"] > latence_max_s:
+        ecarts.append(f"latence {res['latence_s']} s > {latence_max_s}")
     if etape.get("court_circuit") and fin and not fin.get("court_circuit"):
         ecarts.append("court-circuit attendu")
     if etape.get("continuite") and fin and etape["continuite"] not in (fin.get("profil_champs") or []):
@@ -105,6 +107,9 @@ def main(argv: list[str] | None = None) -> int:
                                    headers={"authorization": f"Bearer {cle}"}).status_code,
             "sante_v2": client.get(f"{url}/health").json().get("v2"),
         }
+        # Ordre 2026-11-02-1710 : le seuil suit l'échéance servie (ORIENTIA_ECHEANCE_S) ; 125 s sans le bloc, comme avant.
+        echeance = ((gratuits["sante_v2"] or {}).get("limite_tour") or {}).get("echeance_s")
+        latence_max = echeance + 5 if echeance else LATENCE_MAX_S
         for e in PLAN:
             if cumul >= a.arret_usd:
                 arret = f"seuil atteint avant {e['conv']} : {cumul:.4f} USD"
@@ -123,12 +128,12 @@ def main(argv: list[str] | None = None) -> int:
                     f.join()
                 statuts = sorted(r.get("statut") for r in resultats)
                 res = next((r for r in resultats if r.get("statut") == 200), resultats[0])
-                ecarts = verdict_tour(e, res, histo[e["conv"]])
+                ecarts = verdict_tour(e, res, histo[e["conv"]], latence_max)
                 if statuts != [200, 409]:
                     ecarts.append(f"concurrence : statuts {statuts} au lieu de [200, 409]")
             else:
                 res = lire_flux(client, url, cle, e["question"], cid, histo[e["conv"]])
-                ecarts = verdict_tour(e, res, histo[e["conv"]])
+                ecarts = verdict_tour(e, res, histo[e["conv"]], latence_max)
             fin = (res.get("evenements") or [{}])[-1]
             cout = fin.get("cout_usd") or 0.0
             cumul += cout
