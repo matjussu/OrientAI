@@ -117,3 +117,21 @@ Le bras `cm` n'est pas estimé à part : Flash `max` est mesuré nulle part, sa 
 - **Le prompt v10 reste réglé pour GLM** : Flash peut y perdre sans que le modèle soit en cause.
 - **La suite de tests complète ne tourne pas** (règle machine) : tests hors ligne de `tests/un_coup`, témoin rouge sur la version fautive (`temoin_version_fautive.txt`). `src/v2` n'a pas changé (empreinte relue).
 - **Le coût réel** : seule la facture le dira.
+
+## 8. Avenant : un 4e bras Large 4 (Matteo 14101, relayé par Jarvis le 03/11)
+
+Écrit après le banc des sections 4 à 6, avant de jouer ce bras. **Motif** : le combo corrigé coûte et dure nettement plus qu'à l'essai du 02/11, donc l'argument qui avait écarté Large 4 est à remesurer sur les mêmes questions.
+
+**Le bras `l4`** : `mistral-large-4`, `high`, plan et rédaction, montage du 02/11, sans appel de décision de GLM (`bras_large4`). Sur la v2v, à 210 s, date figée au 2026-10-13. Seul changement au montage : B383.
+
+**B383 corrigé** (`note_de_redaction`) : plan à 6 recherches, la rédaction part sans outils et reçoit `NOTE_FIN`, plus `NOTE_REDACTION`. Mesure du défaut : V-INF-20.0 l4 du 02/11, réponse vide. Levier `consigne_fausse_au_plafond`, témoin rouge sur 72bf4a26 (`temoin_b383.txt`).
+
+**Ce qu'on joue, sur le même journal** :
+1. V-INF-20.0 une fois, sur `l4`, pour vérifier B383. Le plan peut ne pas reprendre ses 6 recherches : dans ce cas ce tour n'exerce pas le chemin corrigé, et le rapport le dit ;
+2. puis les 15 tours neufs.
+
+**Limite de lecture, à écrire partout où ce bras paraît : `l4` a joué après les 3 autres, donc à une autre heure, sa durée ne se compare qu'avec cette limite.** Il a aussi un fournisseur différent (Mistral seul, contre Scaleway au plan du combo et à la prod). Sur les nouvelles : ni note ni verdict avant la lecture de Matteo ; ses réponses vont dans `reponses.json`.
+
+**Budget** : banc 6,1747 USD + sonde 0,2032 = 6,3779 ; **reste 1,6221 sur les 8 USD**. Estimation : 0,0243 USD par tour au prix de la doc le 02/11 (0,2911 sur 12), soit 0,047 au prix haut (1,36 ; 0,14 ; 4,18, facteur 1,94) ; 16 tours, 0,40 USD au prix de la doc, **0,75 USD au prix haut**, sans doute un peu plus : les tours 2 portent un historique. La garde compte Large 4 deux fois (`cout_garde`), et lit tout le journal, banc déjà joué compris. Plafond inchangé, 7,7968 USD hors sonde.
+
+**Arrêts** : ceux de la section 6, points 1, 3, 4 et 5 (le point 2 ne vaut que pour le combo).

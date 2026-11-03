@@ -109,7 +109,8 @@ ID_LECTURE = "lecture{:02d}"    # 9 caractères alphanumériques, la forme qu'ex
 # réécriture » est structurelle (aucun appel après le brouillon) : elle se vérifie au nombre d'appels, pas par un levier.
 # `decision_par_redaction` : la rédaction garde les outils et décide de la seconde série (le défaut de V-INF-05.0 m).
 # `plan_sans_repasse` : un plan sans recherche part à la rédaction (le défaut de V-INF-17.0 m).
-SABOTAGES = ("lecture_office_absente", "decision_par_redaction", "plan_sans_repasse")
+# `consigne_fausse_au_plafond` : la rédaction sans outils s'entend dire qu'elle peut chercher (le défaut de V-INF-20.0 l4, B383).
+SABOTAGES = ("lecture_office_absente", "decision_par_redaction", "plan_sans_repasse", "consigne_fausse_au_plafond")
 
 
 def sabotage() -> str | None:
@@ -200,7 +201,7 @@ class PipelineUnCoup(Pipeline):
             msgs.append({"role": "assistant", "content": texte, "tool_calls": m.tool_calls})
             nouveaux = self._executer(m.tool_calls, msgs, etat, trace, compteur, on_etape)
             self._lire_d_office(nouveaux, msgs, etat, trace)
-            msgs.append({"role": "user", "content": consigne(NOTE_REDACTION)})
+            msgs.append({"role": "user", "content": consigne(note_de_redaction(compteur))})
             brouillon = self._rediger(msgs, etat, trace, compteur, on_etape)
         if not brouillon.strip() and _sabotage() != "vide_sans_secours":
             # Comme la prod depuis la v2v (`Pipeline._cerveau`, levier du même nom) : une réponse vide sert le secours.
@@ -227,7 +228,7 @@ class PipelineUnCoup(Pipeline):
         if not cherche and brouillon_plan.strip():
             return brouillon_plan      # le modèle du plan a répondu et confirme qu'il ne faut rien chercher
         if sabotage() == "decision_par_redaction":
-            msgs.append({"role": "user", "content": consigne(NOTE_REDACTION)})
+            msgs.append({"role": "user", "content": consigne(note_de_redaction(compteur))})
             return self._rediger(msgs, etat, trace, compteur, on_etape)
         if cherche:
             self._decider(msgs, etat, trace, compteur, on_etape)
@@ -380,6 +381,16 @@ class PipelineUnCoup(Pipeline):
         msgs += resultats
         trace["un_coup"]["lectures_office"].append({"ids": ids, "detail": detail, "lus": lus})
         return lus
+
+
+def note_de_redaction(compteur: dict) -> str:
+    """B383 : plafond de recherches atteint, la rédaction part sans outils, et sa consigne ne doit pas lui promettre le contraire.
+    Mesure : V-INF-20.0 l4 du 02/11, le plan prend les 6 recherches, Large 4 appelle des outils non déclarés avec NOTE_REDACTION, puis
+    recommence à la relance : réponse vide (`results/un_coup/2026-11-02_modeles/tours.jsonl`). Avec NOTE_FIN, Large 4 a écrit à la sonde du
+    02/11 (`docs/un_coup/modeles/REGLE.md`, section 2 : texte rendu, 2 130 caractères) et sur ses 7 rédactions après relance du banc."""
+    if compteur.get("recherches", 0) >= PLAFOND_OUTILS and sabotage() != "consigne_fausse_au_plafond":
+        return NOTE_FIN
+    return NOTE_REDACTION
 
 
 def demande_recherche(m) -> bool:

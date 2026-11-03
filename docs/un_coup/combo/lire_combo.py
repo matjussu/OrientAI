@@ -20,8 +20,9 @@ ICI = Path(__file__).resolve().parent
 DEPOT = ICI.parents[2]
 sys.path.insert(0, str(DEPOT))
 NOMS = {"prod": "prod v2v (GLM 5.3, Scaleway, observation, 210 s)", "ch": "plan et décision GLM 5.3, rédaction Flash high",
-        "cm": "plan et décision GLM 5.3, rédaction Flash max"}
+        "cm": "plan et décision GLM 5.3, rédaction Flash max", "l4": "Mistral Large 4 (high), seul, joué après les 3 autres"}
 BRAS = tuple(NOMS)
+JOUE_APRES = ("l4",)
 COMBO = ("ch", "cm")
 REF = DEPOT / "results/un_coup/2026-11-02_modeles/tours.jsonl"
 FILTRE = Path.home() / "projets/_orientai-ref/seance-moteur-2026-11-02/prototype-b"
@@ -59,6 +60,17 @@ def ecoles_non_lues(t: dict) -> list[str]:
     return out
 
 
+def cout_prix_haut(t: dict) -> float:
+    """Le coût du tour si le bon prix de Large 4 est celui de la capture tierce du 22/10 (1,36 ; 0,14 ; 4,18), contre 0,7 ; 0,07 ; 2,1 lus sur
+    la doc de Mistral le 02/11. Contradiction non résolue, seule la facture tranchera."""
+    plus = 0.0
+    for a in t.get("appels") or []:
+        if a.get("modele_rendu") == "mistral-large-4":
+            cache = a.get("cache") or 0
+            plus += (((a.get("entree") or 0) - cache) * (1.36 - 0.7) + cache * (0.14 - 0.07) + (a.get("sortie") or 0) * (4.18 - 2.1)) / 1e6
+    return (t.get("cout_facture_usd") or 0) + plus
+
+
 def chiffres(tours: list[dict], bras: str) -> dict:
     ts = [t for t in tours if t["bras"] == bras]
     ok = [t for t in ts if not t.get("erreur")]
@@ -73,6 +85,7 @@ def chiffres(tours: list[dict], bras: str) -> dict:
             "premier_mot_median": med([t["premier_mot_s"] for t in ok if t.get("premier_mot_s") is not None]),
             "premier_mot_p90": p90([t["premier_mot_s"] for t in ok if t.get("premier_mot_s") is not None]),
             "cout_total": round(sum(t.get("cout_facture_usd") or 0 for t in ts), 4),
+            "cout_total_prix_haut": round(sum(cout_prix_haut(t) for t in ts), 4),
             "cout_moyen": round(statistics.mean(t["cout_facture_usd"] for t in ok if t.get("cout_facture_usd") is not None), 4) if ok else None,
             "appels_par_tour": round(statistics.mean(len(t["appels"]) for t in ok), 2) if ok else None,
             "secours": [t["id"] for t in ok if t["trace"].get("secours")], "echeances": [t["id"] for t in ok if t["trace"].get("echeance")],
@@ -93,7 +106,7 @@ def chiffres(tours: list[dict], bras: str) -> dict:
 def tableau(st: dict, bras: tuple[str, ...]) -> list[str]:
     lignes = [("tours", "tours"), ("pannes", "pannes"), ("secours", "réponses de secours"), ("echeances", "échéances"), ("vides", "réponses vides"),
               ("duree_mediane", "durée médiane (s)"), ("duree_p90", "1 tour sur 10 au-delà de (s)"), ("duree_max", "durée max (s)"),
-              ("premier_mot_median", "premier mot médian (s)"), ("premier_mot_p90", "premier mot, 1 sur 10 (s)"), ("cout_total", "coût total (USD)"),
+              ("premier_mot_median", "premier mot médian (s)"), ("premier_mot_p90", "premier mot, 1 sur 10 (s)"), ("cout_total", "coût total (USD)"), ("cout_total_prix_haut", "coût total, prix haut de Large 4 (USD)"),
               ("cout_moyen", "coût moyen d'un tour (USD)"), ("appels_par_tour", "appels au cerveau par tour"), ("appels_mistral_du_cerveau", "GLM basculé chez Mistral"),
               ("sans_recherche", "tours sans recherche"), ("court_circuit", "court-circuit du filtre"), ("ecoles_non_lues", "écoles nommées non lues"),
               ("decisions", "décisions (série, rien, plafond)"), ("repasses", "repasses"), ("fin_length", "appels finis sur length")]
@@ -154,6 +167,20 @@ def trous(tours: list[dict]) -> list[str]:
     return out
 
 
+def b383(tours: list[dict]) -> list[str]:
+    """Le rejeu de V-INF-20.0 sur Large 4 (avenant 14101). Le plafond n'est atteint que si le plan prend ses 6 recherches : sinon ce tour-ci
+    n'exerce pas le chemin corrigé, et il faut le dire."""
+    ts = [t for t in tours if t["id"] == "V-INF-20.0" and t["bras"] == "l4"]
+    if not ts:
+        return ["B383, rejeu de V-INF-20.0 sur Large 4 : non joué"]
+    t = ts[0]
+    u = t["trace"]["un_coup"]
+    derniere = [a.get("role") for a in t["appels"]]
+    return ["B383, rejeu de V-INF-20.0 sur Large 4 :",
+            f"- plan {u.get('plan')} ; recherches comptées {len(recherches(t))} ; plafond atteint (chemin corrigé exercé) : {len(recherches(t)) >= 6}",
+            f"- appels {derniere} ; réponse {len(t.get('reponse') or '')} caractères ; secours {t['trace'].get('secours')} ; {t['latence_s']} s ; {t['cout_facture_usd']} USD, {round(cout_prix_haut(t), 6)} au prix haut"]
+
+
 def nommeur():
     os.environ.update(ORIENTIA_V2_VERSION="v2v", ORIENTIA_BASE_C_PATH=str(DEPOT / "data/embeddings/base_c_20261030_v2t/base_etape_c.sqlite"))
     from src.v2.outils import Outils
@@ -183,7 +210,7 @@ def reponses(tours: list[dict], bras: tuple[str, ...], nom, sortie: Path) -> lis
             garde = garde_rendu.motif(texte) if texte.strip() else None
             if garde:
                 gardes.append(f"{q} {b} : {garde}")
-            rep.append({"bras": b, "nom": NOMS[b], "joue": "ce banc", "fournisseur": sorted({a.get("fournisseur") for a in t["appels"] if a.get("fournisseur")}),
+            rep.append({"bras": b, "nom": NOMS[b], "joue": "après les autres bras, autre heure" if b in JOUE_APRES else "ce banc", "fournisseur": sorted({a.get("fournisseur") for a in t["appels"] if a.get("fournisseur")}),
                         "reponse": texte, "fiches_montrees": [nom(i) for i in tr.get("designees") or []], "duree_s": t["latence_s"],
                         "premier_mot_s": t.get("premier_mot_s"), "cout_usd": t.get("cout_facture_usd"), "appels": len(t["appels"]), "recherches": recherches(t),
                         "relances": (tr.get("un_coup") or {}).get("relances"), "reponse_de_secours": bool(tr.get("secours")),
@@ -242,10 +269,11 @@ def main() -> int:
     st_n = {b: chiffres(neufs, b) for b in BRAS}
     st_a = {b: chiffres(anciens, b) for b in COMBO}
     total = round(sum(t.get("cout_facture_usd") or 0 for t in tours), 4)
-    lignes = [f"Banc du combo corrigé, {len(tours)} tours ; dépense mesurée {total} USD (hors sonde, 0,2032 USD).", "",
-              f"Tours neufs (3 bras, même heure) : {len(neufs)} tours. Aucune note ni verdict ici.", "", *tableau(st_n, BRAS), "", *tableau_roles(st_n, BRAS), "", *par_question(neufs, BRAS), "",
+    total_haut = round(sum(cout_prix_haut(t) for t in tours), 4)
+    lignes = [f"Banc du combo corrigé, {len(tours)} tours ; dépense mesurée {total} USD, {total_haut} au prix haut de Large 4 (hors sonde, 0,2032 USD).", "",
+              f"Tours neufs : {len(neufs)} tours. prod, ch, cm à la même heure ; l4 après, à une autre heure : sa durée ne se compare qu'avec cette limite. Aucune note ni verdict ici.", "", *tableau(st_n, BRAS), "", *tableau_roles(st_n, BRAS), "", *par_question(neufs, BRAS), "",
               f"12 anciennes (combo seul ; référence du 02/11 : vérificateur actif, 120 s, pas la v2v) : {len(anciens)} tours.", "", *tableau(st_a, COMBO), "", *tableau_roles(st_a, COMBO), "", *par_question(anciens, COMBO), "",
-              "Trous du 02/11 et points durs, sur les anciennes :", *trous(tours), ""]
+              "Trous du 02/11 et points durs, sur les anciennes :", *trous(tours), "", *b383(tours), ""]
     nom = nommeur()
     g = reponses(neufs, BRAS, nom, dossier / "reponses.json")
     g += reponses(anciens, COMBO, nom, dossier / "reponses_anciennes.json")

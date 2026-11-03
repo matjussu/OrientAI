@@ -8,7 +8,8 @@ Garanties, chacune avec son sabotage ou son témoin :
 - C3 : le modèle du plan peut confirmer qu'il ne faut rien chercher ;
 - C4 : la rédaction ne voit ni les notes de décision ni « PRET », et sa consigne ne lui promet aucune recherche ;
 - C5 : le contrôle de chaque tour rougit sur les vrais tours fautifs du banc du 02/11 ;
-- C6 : conversations, bras par question, réponse vide comptée à chaque tour.
+- C6 : conversations, bras par question, réponse vide comptée à chaque tour ;
+- C7 : B383, au plafond la rédaction de Large 4 n'entend plus qu'elle peut chercher (levier `consigne_fausse_au_plafond`).
 """
 from __future__ import annotations
 
@@ -266,3 +267,73 @@ def test_c6_questions_neuves_empreinte_et_famille(tmp_path):
 
 def test_c6_le_plafond_compte_la_sonde():
     assert ecc.PLAFOND_USD < 8.0
+
+
+# ── C7 : B383, le bras Large 4 de l'avenant ──
+
+SIX = [("chercher_connaissance", {"question": f"q{i}"}) for i in range(6)]
+
+
+class Large4Rejoue(SdkFaux):
+    """Rejoue Large 4 du 02/11 : si la consigne lui promet une recherche, il appelle des outils même non déclarés, et recommence à la
+    relance (V-INF-20.0 l4, deux appels sans texte) ; avec NOTE_FIN, il écrit (sonde du 02/11)."""
+
+    def __init__(self):
+        super().__init__([], "mistral")
+        self.reponses = None
+
+    def complete(self, **kw):
+        self.demandes.append(kw)
+        derniere = kw["messages"][-1].get("content") or ""
+        if len(self.demandes) == 1:
+            r = _msg(appels=SIX)
+        elif derniere == consigne(NOTE_FIN):
+            r = _msg(TEXTE)
+        else:
+            r = _msg(appels=[("chercher_connaissance", {"question": "encore"})])
+        from types import SimpleNamespace
+        r.model, r.usage = kw["model"], SimpleNamespace(prompt_tokens=1000, completion_tokens=100)
+        return r
+
+
+def _large4():
+    brain, sdk = CerveauFaux(), Large4Rejoue()
+    client = em.ClientModeles(brain, sdk)
+    base = Pipeline(brain, outils=OutilsTrouve(), classifieur=FiltreFaux(), sommeil=lambda s: None, modele=em.GLM)
+    client.nouveau_releve()
+    return ecc.bras_large4(base, client)[ecc.LARGE4], sdk
+
+
+def test_c7_plafond_atteint_large_4_ecrit():
+    p, sdk = _large4()
+    r = p.repondre("question", EtatConversation())
+    assert r["reponse"] == TEXTE and not r["trace"].get("echeance")
+    assert "tools" not in sdk.demandes[1] and sdk.demandes[1]["messages"][-1]["content"] == consigne(NOTE_FIN)
+    assert [d["model"] for d in sdk.demandes] == [em.LARGE, em.LARGE] and all(d["reasoning_effort"] == "high" for d in sdk.demandes)
+
+
+def test_c7_falsification_consigne_fausse_au_plafond(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_UN_COUP", "consigne_fausse_au_plafond")
+    p, sdk = _large4()
+    r = p.repondre("question", EtatConversation())
+    assert sdk.demandes[1]["messages"][-1]["content"] != consigne(NOTE_FIN), "le levier rend la consigne de V-INF-20.0 l4"
+    assert r["trace"]["echeance"]["motif"].startswith("réponse vide"), "sans la correction, pas de texte : le secours sert"
+
+
+def test_c7_sous_le_plafond_la_consigne_ne_change_pas():
+    from src.un_coup.pipeline import note_de_redaction
+    assert note_de_redaction({"recherches": 5}) == NOTE_REDACTION and note_de_redaction({"recherches": 6}) == NOTE_FIN
+
+
+def test_c7_large4_sans_decision_de_glm():
+    p, sdk = _large4()
+    assert p.plan_decide is False and p.modele_plan == p.modele_redaction == em.LARGE
+    assert (p.effort_plan, p.effort_redaction) == ("high", "high")
+
+
+def test_c7_questions_de_l_avenant(monkeypatch):
+    monkeypatch.setattr(ec, "questions", lambda: [{"id": "V-INF-20.0", "question": "q"}, {"id": "V-INF-01.0", "question": "x"}])
+    monkeypatch.setattr(ecc, "questions_neuves", lambda: [{"id": "N-01.0", "question": "a", "conversation": "N-01", "tour": 0, "bras": ecc.NOMS}])
+    assert [q["id"] for q in ecc.questions_large4(True)] == ["V-INF-20.0"]
+    tous = ecc.questions_large4(False)
+    assert [q["id"] for q in tous] == ["V-INF-20.0", "N-01.0"] and all(q["bras"] == (ecc.LARGE4,) for q in tous)

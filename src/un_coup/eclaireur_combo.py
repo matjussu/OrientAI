@@ -27,6 +27,7 @@ SRC_V2_SHA = "e9f4e54923d4"
 EFFORTS = {"ch": "high", "cm": "max"}
 COMBO = tuple(EFFORTS)
 NOMS = ("prod", *COMBO)
+LARGE4 = "l4"
 # Plafond de l'ordre (Matteo 14093), moins la sonde du 03/11 (`docs/un_coup/combo/sondes/sonde_combo.json`, 0,203181 USD).
 PLAFOND_USD = 8.0 - 0.203181
 # Écrites par Jarvis et figées avant les corrections ; ouvertes après leur commit 456c3015 (`docs/un_coup/combo/controle_questions.txt`).
@@ -38,6 +39,11 @@ def bras_combo(base, client, noms: tuple[str, ...] = COMBO) -> dict:
     """Les bras réellement joués : le test passe par cette fonction, pas par une classe de base (règle 13779)."""
     return {n: PipelineUnCoup.depuis(base, modele_plan=em.GLM, effort_plan=None, modele_redaction=em.FLASH,
                                      effort_redaction=EFFORTS[n], client=client, plan_decide=True) for n in noms}
+
+
+def bras_large4(base, client) -> dict:
+    """Avenant de Jarvis (Matteo 14101) : le montage du bras `l4` du 02/11, Large 4 seul au plan et à la rédaction, sans décision de GLM."""
+    return em.bras_modeles(base, client, (LARGE4,))
 
 
 def construire():
@@ -63,7 +69,7 @@ def construire():
     sdk = Mistral(api_key=os.environ["MISTRAL_API_KEY"], server_url=SERVEUR, timeout_ms=TIMEOUT_MS,
                   client=httpx.Client(follow_redirects=True, transport=flux))
     client = em.ClientModeles(client_service, sdk, flux)
-    return service, client, {"prod": base, **bras_combo(base, client)}
+    return service, client, {"prod": base, **bras_combo(base, client), **bras_large4(base, client)}
 
 
 # ── contrôles ──
@@ -166,14 +172,24 @@ def questions_banc() -> list[dict]:
     return [*questions_neuves(), *anciennes]
 
 
+def questions_large4(rejeu_seul: bool) -> list[dict]:
+    """Avenant (14101) : le rejeu de V-INF-20.0 qui vérifie B383, puis les 15 tours neufs, sur Large 4 seul. Un seul lanceur, un seul journal :
+    la garde compte tout l'ordre, banc déjà joué compris."""
+    rejeu = [{**q, "conversation": "V-INF-20", "tour": 0, "bras": (LARGE4,)} for q in ec.questions() if q["id"] == "V-INF-20.0"]
+    if len(rejeu) != 1:
+        raise SystemExit("V-INF-20.0 absent du banc vertical")
+    return rejeu if rejeu_seul else [*rejeu, *[{**q, "bras": (LARGE4,)} for q in questions_neuves()]]
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--tag", required=True, help="dossier sous results/un_coup/")
     p.add_argument("--plafond", type=float, default=PLAFOND_USD)
+    p.add_argument("--large4", choices=("rejeu", "neuves"), default=None, help="avenant 14101 : V-INF-20.0 seul, ou aussi les 15 tours neufs")
     a = p.parse_args(argv)
     ec._cles()
     service, client, bras = construire()
-    qs = questions_banc()
+    qs = questions_large4(a.large4 == "rejeu") if a.large4 else questions_banc()
     from src.eval.battery.runner import code_state
     from src.un_coup import pipeline as uc
     dossier = ec.RACINE / "results/un_coup" / a.tag
@@ -184,8 +200,9 @@ def main(argv: list[str] | None = None) -> int:
               "note_repasse": uc.NOTE_REPASSE, "note_fin": uc.consigne(uc.NOTE_FIN)}
     print(f"src_v2_sha {service.empreinte['src_v2_sha']}, base {service.empreinte['base_sha_fichier']} ; {len(qs)} tours, "
           f"{sum(len(q['bras']) for q in qs)} à jouer, plafond {a.plafond:.4f} USD", flush=True)
-    bilan = ec.jouer(client, bras, qs, dossier, a.plafond, entete=entete, noms=NOMS, arret_externe=em.refus_mistral,
-                     controle=manques_banc, controle_chaque_tour=defauts_mecanisme, etats=Etats(dossier),
+    # La garde compte Large 4 deux fois (`em.cout_garde`) : prix de la doc et capture tierce du 22/10 se contredisent.
+    bilan = ec.jouer(client, bras, qs, dossier, a.plafond, entete=entete, noms=(LARGE4,) if a.large4 else NOMS,
+                     cout_garde=em.cout_garde, arret_externe=em.refus_mistral, controle=manques_banc, controle_chaque_tour=defauts_mecanisme, etats=Etats(dossier),
                      log=lambda s: print(s, flush=True))
     return 0 if not bilan["arret"] else 1
 

@@ -1,0 +1,5 @@
+fautive {"appels": ["plan", "redaction", "relance_vide"], "reponse": "", "secours": null, "recherches": 6}
+corrigée {"appels": ["plan", "redaction"], "reponse": "Réponse de Large 4.", "secours": null, "recherches": 6}
+OK  fautive : réponse vide (rouge)
+OK  corrigée : Large 4 écrit
+OK  corrigée : un seul appel de rédaction
