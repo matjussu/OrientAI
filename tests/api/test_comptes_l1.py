@@ -657,6 +657,45 @@ def test_avis_eleve_parti(monkeypatch):
     assert len(e) == 1 and e[0]["fin"] == "quitte" and e[0]["cout_usd"] == pytest.approx(0.14)
 
 
+def _flux_lu_jusqu_au_texte(monkeypatch, sabotage=None):
+    """L'élève reçoit le texte, puis coupe avant `done` (décision 14329 de Matteo : il compte)."""
+    if sabotage:
+        monkeypatch.setenv("ORIENTIA_SABOTAGE_PROD", sabotage)
+    envoyes: list[dict] = []
+    monkeypatch.setattr(avis, "envoyer", lambda **k: envoyes.append(k))
+    s = service(Pipeline(NORMAL))
+    b = server._budget
+
+    async def scenario():
+        c = sv2.ContexteTour(reservation=b.ouvrir("gratuit", "complet"), budget=b, sujet=SUJET, tour_id="tour-parti-0000", avec_billet=True)
+        tour = sv2.lancer(s, QUESTION, CID, None, c)
+        gen = sv2.flux(s, tour, CID, "tour-parti-0000")
+        async for t in gen:
+            if '"token"' in str(t):
+                break
+        await gen.aclose()
+        await asyncio.wait_for(asyncio.shield(tour.tache), 5)
+        await asyncio.sleep(0.01)
+
+    asyncio.run(scenario())
+    return envoyes
+
+
+def test_avis_quitte_avant_le_texte_ne_le_dit_pas(monkeypatch):
+    _, e = _flux_quitte(monkeypatch)
+    assert e[0]["fin"] == "quitte" and e[0]["texte_envoye"] is False
+
+
+def test_avis_quitte_apres_le_texte_le_dit(monkeypatch):
+    e = _flux_lu_jusqu_au_texte(monkeypatch)
+    assert len(e) == 1 and e[0]["fin"] == "quitte" and e[0]["texte_envoye"] is True
+
+
+def test_levier_texte_non_note(monkeypatch):
+    e = _flux_lu_jusqu_au_texte(monkeypatch, "texte_non_note")
+    assert e[0]["fin"] == "quitte" and e[0]["texte_envoye"] is False
+
+
 def test_levier_avis_perdu(monkeypatch):
     _, e = _flux_quitte(monkeypatch, "avis_perdu")
     assert e == []

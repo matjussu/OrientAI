@@ -16,6 +16,7 @@ Leviers de falsification (règle 9), `ORIENTIA_SABOTAGE_PROD`, jamais posés en 
   l'ordre 2026-10-26-1100) ;
 - `fin_apres_flux_non_journalisee` : un tour qui finit après la fin de son flux (coupure, client parti) n'écrit pas la
   ligne de sa fin.
+- `texte_non_note` : le texte de la réponse part sans que l'avis le dise (décision 14329).
 Leviers de la forme (blocs, liens, sources, règle) : `src/api/forme.py`. Garde de rendu (B174) :
 `src/api/garde_rendu.py`.
 
@@ -308,7 +309,7 @@ ID_CONVERSATION = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
 HEARTBEAT_S = 15.0
 SABOTAGES = ("garde_reponse_vide", "verrou_absent", "empreinte_ignoree", "formations_apres_token",
              "coupure_sans_releve", "fin_apres_flux_non_journalisee", "verrou_sujet_absent", "historique_non_borne",
-             "avis_perdu")
+             "avis_perdu", "texte_non_note")
 
 
 def _sabotage() -> str | None:
@@ -579,6 +580,7 @@ class Tour:
     contexte: "ContexteTour | None" = None
     cout_usd: float | None = None
     fin: str | None = None      # normale, erreur, quitte, mur, aide_seule ; posée par le flux, ou `quitte` s'il est parti
+    texte_envoye: bool = False  # la trame de la réponse est partie : un élève parti ensuite l'a reçue (décision 14329)
     erreur: str | None = None
     avis_parti: bool = False
     scope: Any = None           # ce que le filtre a dit, noté par la garde : survit à un tour qui casse sans trace
@@ -647,6 +649,7 @@ def tenter_avis(service: ServiceV2, tour: Tour, cid: str, force_quitte: bool = F
         trace = r.get("trace") or getattr(exc, "trace", None) or {}
         avis.envoyer(tour_id=c.tour_id, sujet=c.sujet, fin=tour.fin, court_circuit=bool(trace.get("court_circuit")),
                      erreur=tour.erreur, secours=trace.get("secours") or "aucun", sensible=garde_filtre.sensible(trace, tour.scope),
+                     texte_envoye=tour.texte_envoye,
                      cout_usd=tour.cout_usd, version=VERSION, latence_s=round(time.perf_counter() - tour.t0, 2))
     except Exception:  # noqa: BLE001 (le site solde en panne après 10 minutes : jamais fatal)
         logger.exception("v2 : avis non envoyé (%s)", c.tour_id)
@@ -801,6 +804,8 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
         yield trame({"type": "sources", "sources": sources_de(r, service.outils)})
         if bloc and _sabotage() != "formations_apres_token":
             yield trame(bloc)
+        # Avant le `yield`, comme `tour.fin` plus bas : le générateur peut se refermer à cet endroit même, une fois la trame livrée.
+        tour.texte_envoye = _sabotage() != "texte_non_note"
         yield trame({"type": "token", "content": texte})
         if bloc and _sabotage() == "formations_apres_token":
             yield trame(bloc)

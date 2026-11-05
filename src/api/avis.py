@@ -16,7 +16,7 @@ import time
 
 logger = logging.getLogger("orientia.api.avis")
 
-CLES = ("v", "tour_id", "sujet", "fin", "court_circuit", "erreur", "secours", "sensible", "cout_usd", "version", "latence_s")
+CLES = ("v", "tour_id", "sujet", "fin", "court_circuit", "erreur", "secours", "sensible", "texte_envoye", "cout_usd", "version", "latence_s")
 ESSAIS_S = (1.0, 5.0, 30.0)   # supposés suffisants ; le site solde en panne après 10 minutes, en faveur de l'élève
 
 
