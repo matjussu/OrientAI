@@ -581,6 +581,7 @@ class Tour:
     fin: str | None = None      # normale, erreur, quitte, mur, aide_seule ; posée par le flux, ou `quitte` s'il est parti
     erreur: str | None = None
     avis_parti: bool = False
+    scope: Any = None           # ce que le filtre a dit, noté par la garde : survit à un tour qui casse sans trace
 
 
 @dataclass
@@ -591,6 +592,7 @@ class ContexteTour:
     sujet: str | None = None
     tour_id: str | None = None
     avec_billet: bool = False
+    sans_cerveau: bool = False
 
 
 # Historique repris après une perte d'état : 6 messages de 9 000 caractères font 54 000 caractères d'entrée par appel, pour
@@ -644,7 +646,7 @@ def tenter_avis(service: ServiceV2, tour: Tour, cid: str, force_quitte: bool = F
         # Une panne après une détresse reste sensible : `PanneModele` garde la trace (lot C, pipeline.repondre).
         trace = r.get("trace") or getattr(exc, "trace", None) or {}
         avis.envoyer(tour_id=c.tour_id, sujet=c.sujet, fin=tour.fin, court_circuit=bool(trace.get("court_circuit")),
-                     erreur=tour.erreur, secours=trace.get("secours") or "aucun", sensible=garde_filtre.sensible(trace),
+                     erreur=tour.erreur, secours=trace.get("secours") or "aucun", sensible=garde_filtre.sensible(trace, tour.scope),
                      cout_usd=tour.cout_usd, version=VERSION, latence_s=round(time.perf_counter() - tour.t0, 2))
     except Exception:  # noqa: BLE001 (le site solde en panne après 10 minutes : jamais fatal)
         logger.exception("v2 : avis non envoyé (%s)", c.tour_id)
@@ -666,21 +668,27 @@ def lancer(service: ServiceV2, question: str, cid: str, history: list[dict] | No
     mode = contexte.reservation.mode if contexte is not None else "complet"
 
     def travail():
-        pipeline = classifieur = None
+        pipeline = classifieur = garde = None
         try:
             client, pipeline = service.fil()
             releve = tour.releve = client.nouveau_releve()
-            etat = service.memoire.etat(cid)
+            # Une conversation appartient à son sujet : le `conversation_id` se lit dans l'URL de l'élève, et il suffisait à recevoir son historique depuis un autre compte (revue du 05/11).
+            # Sans sujet (état `verifie`), comme avant. Changer de sujet (inscription) reprend par l'historique du front : C4, ci-dessous.
+            etat = service.memoire.etat(f"{contexte.sujet}:{cid}" if contexte is not None and contexte.sujet else cid)
             if history and not etat.historique and not etat.messages_eleve:
                 # C4 = a : après une perte d'état (redémarrage, expiration), reprendre les 6 derniers messages du front.
                 etat.historique = borner_historique(history)
             # Fournisseur de chaque appel au cerveau (`ClientCerveau`) ; None avec le client Mistral seul.
             fournisseurs = getattr(releve, "fournisseurs", None)
-            if mode != "complet":
-                # Contrat comptes, 3.3 : arrêt juste après le filtre, sans toucher à `src/v2`. Le pipeline est celui de ce fil.
+            if contexte is not None and contexte.avec_billet:
+                # Contrat comptes, 3.3 : arrêt juste après le filtre, sans toucher à `src/v2`. Le pipeline est celui de ce fil. En `complet`, la garde note et laisse passer.
                 from src.api.garde_filtre import GardeFiltre
                 classifieur = pipeline.classifieur
-                pipeline.classifieur = GardeFiltre(classifieur, mode)
+                garde = pipeline.classifieur = GardeFiltre(classifieur, mode, contexte.sans_cerveau)
+            elif mode != "complet":
+                from src.api.garde_filtre import GardeFiltre
+                classifieur = pipeline.classifieur
+                garde = pipeline.classifieur = GardeFiltre(classifieur, mode)
             try:
                 r = pipeline.repondre(question, etat, on_etape=on_etape)
             except ArretFiltre as arret:
@@ -700,6 +708,8 @@ def lancer(service: ServiceV2, question: str, cid: str, history: list[dict] | No
         finally:
             if classifieur is not None:
                 pipeline.classifieur = classifieur
+            if garde is not None:
+                tour.scope = garde.scope
             service.rendre(cid)
             if contexte is not None:
                 # À la vraie fin du fil, élève parti ou non : c'est le coût réel qui entre au budget.
@@ -769,9 +779,9 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
             reservation = tour.contexte.reservation
             code_mur = ("PAUSE" if reservation.mode == "pause"
                         else "COMPTE_REQUIS" if reservation.classe == "sans_compte" else "QUOTA_EPUISE")
+            tour.fin = "mur"
             yield trame({"type": "mur", "code": code_mur, "motif": reservation.motif if reservation.mode == "pause" else None,
                          "aide": bool(r.get("aide_mur")), "request_id": request_id})
-            tour.fin = "mur"
             _journal(request_id, cid, t0, r=r, usage=usage, releve=tour.releve)
             return
         texte = (r.get("reponse") or "").strip()
@@ -815,7 +825,7 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
         fin_tour.update(ajout)
         if tour.contexte is not None and tour.contexte.avec_billet:
             from src.api.garde_filtre import sensible
-            fin_tour["sensible"] = sensible(trace)   # contrat comptes, 3.2 : seulement avec un billet
+            fin_tour["sensible"] = sensible(trace, tour.scope)   # contrat comptes, 3.2 : seulement avec un billet
         if mesure_cout:
             # Fumée plafonnée (CONTRAT-prod, section 8) : le coût du tour, seulement pour qui le demande avec la clé.
             fin_tour["cout_usd"] = cout_usd(usage)
@@ -853,8 +863,9 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
                     "sens_ajoute": trace.get("sens_ajoute", False),
                     "attribution_fautive": [x["phrase"] for x in
                                             (trace.get("verification_finale") or {}).get("attribution_fautive") or []]}
-        yield trame(fin_tour)
+        # Avant le `yield` : le navigateur peut fermer à la réception de `done`, et le générateur se referme alors ici. L'élève a toute sa réponse, ce n'est pas un élève parti.
         tour.fin = "aide_seule" if trace.get("arret") == "aide_seule" else "normale"
+        yield trame(fin_tour)
         _journal(request_id, cid, t0, r=r, usage=usage, releve=tour.releve)
     finally:
         # Flux quitté avant sa dernière trame : l'élève est parti. Le fil fini, l'avis part (par le rappel du fil sinon).

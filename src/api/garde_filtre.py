@@ -34,14 +34,20 @@ class ArretFiltre(Exception):
 
 
 class GardeFiltre:
-    def __init__(self, classifieur, mode: str):
-        self.classifieur, self.mode = classifieur, mode
+    """En mode `complet`, elle ne fait que noter ce que le filtre a dit : un tour qui casse ensuite d'une autre façon que `PanneModele` ne laisse aucune trace
+    (`pipeline.repondre`, lu le 05/11), et sa détresse ne remontait plus dans l'avis. `sans_cerveau` (billet) : en `quota`, un mal-être reçoit l'aide seule."""
+
+    def __init__(self, classifieur, mode: str, sans_cerveau: bool = False):
+        self.classifieur, self.mode, self.sans_cerveau = classifieur, mode, sans_cerveau
+        self.scope = None
 
     def __getattr__(self, nom):
         return getattr(self.classifieur, nom)
 
     def classify(self, question, history=None):
-        scope = self.classifieur.classify(question, history=history)
+        scope = self.scope = self.classifieur.classify(question, history=history)
+        if self.mode == "complet":
+            return scope
         niveau = getattr(scope, "mal_etre", "aucun")
         if _sabotage() == "detresse_au_mur" and (scope.label == "urgent" or niveau != "aucun"):
             raise ArretFiltre("mur", scope)
@@ -51,15 +57,19 @@ class GardeFiltre:
             return scope
         if niveau == "aucun":
             raise ArretFiltre("mur", scope)
-        if self.mode == "pause":
+        if self.mode == "pause" or self.sans_cerveau:
             raise ArretFiltre("aide_seule", scope)
         return scope
 
 
+def _filtre_muet(scope) -> bool:
+    via, raison = getattr(scope, "via", None), getattr(scope, "reason", "")
+    return via == "fallback_in_scope" or (via == "llm" and not raison)
+
+
 def filtre_en_panne(scope) -> bool:
     """Le filtre n'a rien pu dire : erreur ou absence du modèle, ou réponse illisible, que le routeur range en `in_scope` sans raison."""
-    via, raison = getattr(scope, "via", None), getattr(scope, "reason", "")
-    return (via == "fallback_in_scope" or (via == "llm" and not raison)) and _sabotage() != "panne_sans_aide"
+    return _filtre_muet(scope) and _sabotage() != "panne_sans_aide"
 
 
 def resultat_aide_seule(question: str, scope) -> dict:
@@ -72,7 +82,12 @@ def resultat_aide_seule(question: str, scope) -> dict:
                       "filtre": {"label": scope.label, "mal_etre": niveau, "encart": encart}}}
 
 
-def sensible(trace: dict) -> bool:
-    """Contrat, section 4.2 (D4 : crise, fort et léger, toute la conversation)."""
+def sensible(trace: dict, scope=None) -> bool:
+    """Contrat, section 4.2 (D4 : crise, fort et léger, toute la conversation). `scope` : ce que le filtre a dit, noté par la garde, quand la trace s'est perdue. Un filtre muet compte
+    aussi : personne ne peut dire que ce n'était pas une détresse, et ce qu'on ignore ne va pas en base."""
     filtre = (trace or {}).get("filtre") or {}
-    return filtre.get("label") == "urgent" or filtre.get("mal_etre") in ("leger", "fort")
+    if filtre.get("label") == "urgent" or filtre.get("mal_etre") in ("leger", "fort"):
+        return True
+    if scope is None:
+        return False
+    return scope.label == "urgent" or getattr(scope, "mal_etre", "aucun") in ("leger", "fort") or (scope.label == "in_scope" and _filtre_muet(scope))

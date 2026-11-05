@@ -103,8 +103,20 @@ def purger(lignes: list[dict], maintenant: datetime) -> list[dict]:
     return [x for x in lignes if datetime.fromisoformat(x["recu_le"]) >= limite]
 
 
+TEXTE_RETIRE = "[retiré : message sensible]"
+
+
+def _porte_detresse(s: Signalement) -> bool:
+    """D4 : le texte d'une détresse ne se garde pas, et ce fichier vit 12 mois en clair (revue du 05/11). Mêmes expressions que le filtre, sur ce que l'élève a écrit, sans appel au modèle.
+    Ce que seul le modèle a reconnu : le site retire le texte avant l'envoi (`corpsSignalement`, côté site)."""
+    from src.v2.routeur import mal_etre, vital
+    return any(vital(t) or mal_etre(t)[0] != "aucun" for t in (s.question, s.detail) if t)
+
+
 def enregistrer(s: Signalement, maintenant: datetime | None = None) -> tuple[str, bool]:
     """Ajoute le signalement ; rend (identifiant, créé). Un `tour_id` déjà présent rend son identifiant, sans écrire."""
+    if _porte_detresse(s):
+        s = s.model_copy(update={"question": TEXTE_RETIRE, "reponse": TEXTE_RETIRE, "detail": ""})
     maintenant = maintenant or datetime.now(timezone.utc)
     d = dossier()
     d.mkdir(parents=True, exist_ok=True)

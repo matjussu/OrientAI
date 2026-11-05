@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import os
 import threading
 from dataclasses import dataclass
@@ -58,7 +59,8 @@ def lire_plafond() -> tuple[float, str | None]:
         valeur = float(brut)
     except ValueError:
         return PLAFOND_DEFAUT_USD, f"ORIENTIA_BUDGET_JOUR_USD={brut!r} illisible : {PLAFOND_DEFAUT_USD} USD appliqués"
-    if valeur <= 0:
+    # `nan <= 0` est faux, et `depense >= nan` aussi : sans `isfinite`, le budget serait inerte sans une ligne au journal.
+    if not math.isfinite(valeur) or valeur <= 0:
         return PLAFOND_DEFAUT_USD, f"ORIENTIA_BUDGET_JOUR_USD={brut!r} refusée : {PLAFOND_DEFAUT_USD} USD appliqués"
     return valeur, None
 
@@ -133,8 +135,12 @@ class Budget:
         except (OSError, ValueError) as exc:
             self.anomalies.append(f"état du budget illisible : {type(exc).__name__}")
             return
-        if etat.get("jour") == self.jour:
-            self.depense, self.alertes = float(etat.get("depense_usd", 0.0)), list(etat.get("alertes", []))
+        # `Budget()` se construit à l'import de `server.py` : une exception ici, et le moteur ne démarrerait plus.
+        try:
+            if etat.get("jour") == self.jour:
+                self.depense, self.alertes = float(etat.get("depense_usd", 0.0)), list(etat.get("alertes", []))
+        except (AttributeError, TypeError, ValueError) as exc:
+            self.anomalies.append(f"état du budget illisible : {type(exc).__name__}")
 
     def _ecrire(self) -> None:
         chemin = self._chemin()
