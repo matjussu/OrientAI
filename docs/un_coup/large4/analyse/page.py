@@ -69,7 +69,7 @@ main{{max-width:1180px;margin:0 auto;padding:24px 16px 64px}}h1{{font-size:1.6re
 .paire{{background:var(--carte);border:1px solid var(--trait);border-radius:12px;padding:14px 16px;margin:14px 0}}
 .paire header{{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.85rem;color:var(--doux)}}.id{{font-weight:700;color:var(--texte)}}
 .q{{font-weight:600;margin:.5em 0}}.avant{{font-size:.9rem;color:var(--doux);margin:.4em 0}}.diff{{background:var(--accent);border-radius:8px;padding:8px 12px;margin:.4em 0 .8em}}
-.cols{{display:grid;grid-template-columns:1fr 1fr;gap:12px}}@media (max-width:760px){{.cols{{grid-template-columns:1fr}}}}
+.cols{{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}}@media (max-width:760px){{.cols{{grid-template-columns:1fr}}}}
 details{{border:1px solid var(--trait);border-radius:8px;padding:6px 10px;min-width:0}}summary{{cursor:pointer;font-weight:600}}summary span{{font-weight:400;color:var(--doux);font-size:.85rem;margin-left:6px}}
 details:first-child summary{{color:var(--l4)}}details:last-child summary{{color:var(--glm)}}.rep{{font-size:.93rem;overflow-wrap:anywhere}}.rep ul{{padding-left:1.2em}}.src{{color:var(--doux);font-size:.85rem}}
 </style></head><body><main>
