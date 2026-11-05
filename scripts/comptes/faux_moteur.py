@@ -107,6 +107,8 @@ def service() -> sv2.ServiceV2:
 def main() -> None:
     import uvicorn
     server.service_v2.demarrer = service
+    # Titre et résumé : doublés eux aussi, sinon `/v2/court` partirait chez Mistral.
+    server.courts.appeler = lambda systeme, texte, max_tokens: (f"Titre du faux moteur : {texte[:24]}", 0.0005)
     uvicorn.run(server.app, host="127.0.0.1", port=int(os.environ.get("PORT", "8901")), log_level="warning")
 
 
