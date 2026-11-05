@@ -257,9 +257,10 @@ Toutes sous `/api`, Hono, `basePath` existant. **C1** = Claudette 1, **C2** = Cl
 | `POST /v1/moteur/avis` | C1 | Section 4 |
 | `POST /v1/codes/utiliser` | C1 | Saisie d'un code premium |
 | `POST /v1/rendez-vous/prevenir` | C1 | Table `me_prevenir` |
+| `GET`, `POST /v1/rappels/desinscription?c=&s=` | C1 | Lien des rappels, signé (HMAC de `desinscription:<id>` par `CLAIRIERE_SUJET_SECRET`), sans session. GET rend une page et ne change rien, POST décoche la case. Signature fausse : 404 |
 | `GET /v1/taches/quotidienne` | C1 | La tâche du cron, derrière `CRON_SECRET`. 200 si tout passe, 500 si une étape échoue. `src/lib/comptes/taches.ts` |
 | `GET`, `POST /v1/taches/effacements` | C1 | Même secret. Export avant une restauration, remise après : `docs/comptes/PROCEDURE-mise-en-service.md` du site, section 8 |
-| `GET /v1/offres` | C2 | Lit prix et dates de campagne dans `config.ts` et `campagnes` : `/moi` ne les porte pas |
+| `GET /v1/offres` | C2 | Lit prix et dates de campagne dans `config.ts` et `campagnes` : `/moi` ne les porte pas. Porte aussi `rappels` (booléen, C1) : vrai si `CLAIRIERE_RAPPELS=on` et s'il reste une date. L'écran garde « bientôt » sinon, et pour toute classe sans rappel (`rappelsPourClasse`) |
 | `/v1/paiement/*`, `/webhooks/stripe`, `/v1/abonnement/*`, `/v1/recus*`, `/v1/parent/*` | C2 | Écrivent dans `droits` **seulement** par `droits.ts` (section 7.1) |
 | Pages et gardes de navigation | C2 | La garde de reprise lit `moi.onboarding` |
 
@@ -326,5 +327,6 @@ C'est C1 qui les ajoute dans `src/lib/api/schemas.ts`, premier commit sur le sit
 - **Délais de l'avis et plafond de 20 tours en vol :** supposés.
 - **Cron :** aucun appel réel de Vercel, les crons ne partent que sur la production. Le témoin local imite son `GET`, son en-tête et son absence de redirection, d'après sa doc lue le 05/11.
 - **Restauration :** jouée sur une vraie copie de base, jamais sur une sauvegarde Railway. `effacements` vit dans la base restaurée : base perdue sans export, les effacements faits après l'instantané reviennent.
+- **Rappels de dates :** aucun envoi réel, et rien n'est lu chez Brevo sur `List-Unsubscribe` ni sur la réécriture du lien.
 - **Stripe :** rien ne dépend de lui dans ce contrat, hormis les signatures de `droits.ts`.
 - **Mémoire du moteur après un effacement :** l'état d'une conversation reste en mémoire jusqu'à 2 h après le dernier tour. Depuis la revue du 05/11 il n'est plus lisible que par son sujet (clé `sujet:cid`), mais rien ne l'efface plus tôt. Le site n'appelle pas le moteur à l'effacement.
