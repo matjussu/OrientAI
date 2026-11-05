@@ -269,7 +269,7 @@ Toutes sous `/api`, Hono, `basePath` existant. **C1** = Claudette 1, **C2** = Cl
 ```ts
 ouvrirDroit({ compteId, source: "paiement" | "code" | "attribution", offre: "mois" | "pack", finLe?: Date, payeur: "eleve" | "parent",
               stripeAbonnement?: string, stripeClient?: string, cleIdempotence: string }): Promise<Droit>
-fermerDroit({ compteId, motif: "resilie" | "rembourse" | "litige" | "fin", cleIdempotence: string }): Promise<void>
+fermerDroit({ compteId, motif: "resilie" | "rembourse" | "litige" | "fin", cleIdempotence: string }): Promise<boolean>  // vrai si cet appel a fermé le droit
 programmerFin({ compteId, finLe: Date | null }): Promise<void>   // cancel_at_period_end, reprise
 compteDepuisSession(headers): Promise<Compte | null>
 evenementDejaTraite(idStripe: string): Promise<boolean>          // écrit la ligne de façon atomique, vrai si déjà là
@@ -285,7 +285,7 @@ Une conversation sensible n'est jamais en base : dès l'avis `sensible: true`, l
 
 **Une question sans réponse ne s'écrit jamais (revue du 05/11) :** le serveur la retire avant de chiffrer. Moteur en panne, mur, flux coupé : elle n'a peut-être jamais vu le filtre, et rien ne dirait que c'était une détresse. Une réponse arrivée porte ses marques : `crise`, `aide`, ou `sensible` si le filtre est resté muet (section 4.2). L'avis perdu ne change donc rien à cette garantie.
 
-**Effacer (revue du 05/11) :** le navigateur appelle `DELETE`, et rejoue avant toute relecture ce qui n'est pas passé (`effacerSurLeServeur`). Le hachage de l'id reste tant que vit le compte, 2 000 au plus par compte.
+**Effacer (revue du 05/11) :** le navigateur appelle `DELETE`, et rejoue avant toute relecture ce qui n'est pas passé (`effacerSurLeServeur`). **Cette file est rangée par compte, sous sa marque, et survit à la déconnexion (05/11) :** un effacement en attente ne part que sur le compte qui l'a demandé. Le hachage de l'id reste tant que vit le compte, 2 000 au plus par compte.
 
 ## 8. Codes d'erreur à ajouter à `ApiErrorSchema`
 
