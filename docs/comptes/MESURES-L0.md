@@ -9,6 +9,7 @@ Ordre 2026-11-05-0135. Aucun appel payant, aucune écriture en prod. Chaque lign
 | Offre Vercel | **Hobby** | `vercel api /v2/teams/team_VXtwbKximn6Tw01hdeMKjims`, `billing.plan`, 05/11. Tranche le « supposé » de l'étude du 03/11, section 3 |
 | Variables du site | `MISTRAL_API_KEY` (prod, préversion), `ORIENTIA_API_KEY`, `ORIENTIA_API_URL` (**prod seulement**), `ORIENTIA_BACKEND_VERSION`. Noms seulement | `scripts/prod/noms_variables.py vercel`, 05/11. Une préversion n'a pas `ORIENTIA_API_URL` : à poser pour jouer le chantier en préversion |
 | Le filtre en panne | Sans regex : `in_scope`, `via = fallback_in_scope`. Avec regex de mal-être : crise seule (`repli_mal_etre`). Réponse illisible : `in_scope`, `via = llm`, raison vide | Lu dans `routeur.py`, joué par `tests/api/test_comptes_l1.py` avec le vrai routeur et un client qui lève |
+| Le vrai filtre dans la garde | 10 messages de test, 10 conformes en `quota` et en `pause`. Aucune raison vide, aucune panne détectée à tort. **6 appels réels, 0,001908 USD**, aucun appel au cerveau | `docs/comptes/mesures/filtre_reel.py`, `filtre-reel-2026-11-05.json`, 05/11, annoncé à Jarvis |
 
 ## Non mesuré, et pourquoi
 
