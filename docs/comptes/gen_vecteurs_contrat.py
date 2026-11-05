@@ -81,7 +81,7 @@ def signer_avis(corps: str, horodatage: int, secret: str = SECRET_AVIS) -> str:
 
 def avis() -> list[dict]:
     normal = canonique({"v": 1, "tour_id": TOUR, "sujet": SUJET, "fin": "normale", "court_circuit": False, "erreur": None,
-                        "secours": "aucun", "sensible": False, "cout_usd": 0.1834, "version": "v2v", "latence_s": 21.4})
+                        "secours": "aucun", "sensible": False, "texte_envoye": True, "cout_usd": 0.1834, "version": "v2v", "latence_s": 21.4})
     return [
         {"id": "A1", "cas": "valide", "corps": normal, "signature": signer_avis(normal, MAINTENANT), "valide": True},
         {"id": "A2", "cas": "corps modifié d'un octet", "corps": normal.replace("0.1834", "0.1835"), "signature": signer_avis(normal, MAINTENANT), "valide": False},
@@ -90,28 +90,33 @@ def avis() -> list[dict]:
     ]
 
 
-def solde(fin, court_circuit, erreur, secours, sensible) -> dict:
-    """La règle du contrat, section 4.3 : seule une vraie question répondue compte."""
+def solde(fin, court_circuit, erreur, secours, sensible, texte_envoye) -> dict:
+    """La règle du contrat, section 4.3 : une vraie question dont la réponse est partie compte, même quittée ensuite (décision 14329)."""
     lance = fin != "mur" and not court_circuit and fin != "aide_seule"
-    vraie = fin == "normale" and not court_circuit and not erreur and secours == "aucun" and not sensible
+    recue = fin == "normale" or (fin == "quitte" and texte_envoye)
+    vraie = recue and not court_circuit and not erreur and secours == "aucun" and not sensible
     return {"commercial": 1 if vraie else 0, "cout": 1 if lance else 0}
 
 
 def soldes() -> list[dict]:
-    cas = [("question normale répondue", "normale", False, None, "aucun", False),
-           ("salutation, identité, hors sujet", "normale", True, None, "aucun", False),
-           ("crise", "normale", True, None, "aucun", True),
-           ("détresse avec question", "normale", False, None, "aucun", True),
-           ("panne du modèle", "erreur", False, "MODELE_EN_PANNE", "aucun", False),
-           ("échéance, réponse de secours", "normale", False, None, "echeance", False),
-           ("réponse vide", "erreur", False, "REPONSE_VIDE", "aucun", False),
-           ("coupure de la route", "erreur", False, "ORIENTIA_TIMEOUT", "aucun", False),
-           ("élève parti avant la fin", "quitte", False, None, "aucun", False),
-           ("élève parti sur une salutation", "quitte", True, None, "aucun", False),
-           ("arrêté au filtre, mur", "mur", False, None, "aucun", False),
-           ("détresse en pause, aide seule sans cerveau", "aide_seule", False, None, "aucun", True)]
-    return [{"cas": c, "fin": f, "court_circuit": k, "erreur": e, "secours": s, "sensible": x, **solde(f, k, e, s, x)}
-            for c, f, k, e, s, x in cas]
+    cas = [("question normale répondue", "normale", False, None, "aucun", False, True),
+           ("salutation, identité, hors sujet", "normale", True, None, "aucun", False, True),
+           ("crise", "normale", True, None, "aucun", True, True),
+           ("détresse avec question", "normale", False, None, "aucun", True, True),
+           ("panne du modèle", "erreur", False, "MODELE_EN_PANNE", "aucun", False, False),
+           ("échéance, réponse de secours", "normale", False, None, "echeance", False, True),
+           ("réponse vide", "erreur", False, "REPONSE_VIDE", "aucun", False, False),
+           ("coupure de la route", "erreur", False, "ORIENTIA_TIMEOUT", "aucun", False, False),
+           ("élève parti avant le texte", "quitte", False, None, "aucun", False, False),
+           ("élève parti après le texte", "quitte", False, None, "aucun", False, True),
+           ("élève parti après le texte d'une salutation", "quitte", True, None, "aucun", False, True),
+           ("élève parti après le texte, détresse", "quitte", False, None, "aucun", True, True),
+           ("élève parti après une réponse de secours", "quitte", False, None, "echeance", False, True),
+           ("élève parti sur une salutation, avant le texte", "quitte", True, None, "aucun", False, False),
+           ("arrêté au filtre, mur", "mur", False, None, "aucun", False, False),
+           ("détresse en pause, aide seule sans cerveau", "aide_seule", False, None, "aucun", True, True)]
+    return [{"cas": c, "fin": f, "court_circuit": k, "erreur": e, "secours": s, "sensible": x, "texte_envoye": t, **solde(f, k, e, s, x, t)}
+            for c, f, k, e, s, x, t in cas]
 
 
 def murs() -> list[dict]:

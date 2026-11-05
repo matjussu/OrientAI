@@ -22,6 +22,9 @@ def _telegram(texte: str) -> None:
 
 def alerter(seuil: str, texte: str) -> None:
     logger.warning("alerte %s : %s", seuil, texte)
+    # Second chemin : un e-mail à Matteo, envoyé par le site (contrat comptes, section 5). Sans `CLAIRIERE_SITE_URL` : rien, comme l'avis.
+    from src.api import avis
+    avis.envoyer_alerte(seuil, texte)
     if canal() != "telegram":
         return
 

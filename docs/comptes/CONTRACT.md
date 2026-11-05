@@ -162,7 +162,7 @@ façon atomique, avec le quota du moment. Elle ne consomme jamais deux fois. Un 
 
 ```json
 { "v": 1, "tour_id": "...", "sujet": "...", "fin": "normale", "court_circuit": false, "erreur": null,
-  "secours": "aucun", "sensible": false, "cout_usd": 0.1834, "version": "v2v", "latence_s": 21.4 }
+  "secours": "aucun", "sensible": false, "texte_envoye": true, "cout_usd": 0.1834, "version": "v2v", "latence_s": 21.4 }
 ```
 
 | Champ | Valeurs |
@@ -170,6 +170,7 @@ façon atomique, avec le quota du moment. Elle ne consomme jamais deux fois. Un 
 | `fin` | `normale` (`done` émis), `erreur` (trame `error`), `quitte` (flux quitté avant `done`), `mur`, `aide_seule` |
 | `erreur` | null, ou le code de la trame `error` |
 | `secours` | `trace.secours` |
+| `texte_envoye` | Vrai dès que la trame `token` de la réponse est partie, même si le flux est quitté ensuite. Absent : faux, en faveur de l'élève |
 | `cout_usd` | `cout_facture`, ou null si un tarif manque. **Le moteur compte alors 0,50 USD dans son budget** (supposé pessimiste, 0,16 à 0,23 mesuré sur 3 témoins le 02/11) |
 
 Réponse : 200 si traité ou déjà traité, 404 si le tour est inconnu (le moteur n'insiste pas), 401 si la signature est fausse. **Idempotent : le premier
@@ -181,10 +182,10 @@ Vrai si `filtre.label == "urgent"` ou `filtre.mal_etre` vaut `leger` ou `fort` (
 
 ### 4.3 Le solde : la règle, dans un seul fichier de chaque côté
 
-`commercial` = 1 si et seulement si `fin == normale`, pas de `court_circuit`, pas d'`erreur`, `secours == aucun`, pas `sensible`.
-`cout` = 1 sauf si `fin` vaut `mur` ou `aide_seule`, ou si `court_circuit` est vrai. Table complète : vecteurs `soldes` (12 cas).
+`commercial` = 1 si et seulement si `fin == normale`, ou `fin == quitte` avec `texte_envoye`, et pas de `court_circuit`, pas d'`erreur`, `secours == aucun`, pas `sensible`.
+`cout` = 1 sauf si `fin` vaut `mur` ou `aide_seule`, ou si `court_circuit` est vrai. Table complète : vecteurs `soldes` (16 cas).
 
-Conséquence, D2 : une question arrêtée ne compte pas pour l'élève et compte dans le coût. **Le plafond par adresse et le plafond global suivent `cout`, pas `commercial`** : ils bornent la dépense (revue du 05/11). Un avis perdu sur un tour lancé (solde de panne) rend la question à l'élève, et garde le compteur de coût et les plafonds.
+Conséquence, D2 tranchée par Matteo (14329, 05/11) : une question quittée **compte dès que du texte de réponse a été envoyé**, et compte dans le coût dans tous les cas. Quittée avant, elle ne compte pas pour l'élève. Une panne de notre côté ne compte pas, la détresse non plus. Un tour se solde une seule fois : une reprise ou un second avis ne comptent pas deux fois. **Le plafond par adresse et le plafond global suivent `cout`, pas `commercial`** : ils bornent la dépense (revue du 05/11). Un avis perdu sur un tour lancé (solde de panne) rend la question à l'élève, et garde le compteur de coût et les plafonds.
 
 ## 5. Budget, titre, résumé
 
@@ -256,7 +257,10 @@ Toutes sous `/api`, Hono, `basePath` existant. **C1** = Claudette 1, **C2** = Cl
 | `POST /v1/moteur/avis` | C1 | Section 4 |
 | `POST /v1/codes/utiliser` | C1 | Saisie d'un code premium |
 | `POST /v1/rendez-vous/prevenir` | C1 | Table `me_prevenir` |
-| `GET /v1/offres` | C2 | Lit prix et dates de campagne dans `config.ts` et `campagnes` : `/moi` ne les porte pas |
+| `GET`, `POST /v1/rappels/desinscription?c=&s=` | C1 | Lien des rappels, signé (HMAC de `desinscription:<id>` par `CLAIRIERE_SUJET_SECRET`), sans session. GET rend une page et ne change rien, POST décoche la case. Signature fausse : 404 |
+| `GET /v1/taches/quotidienne` | C1 | La tâche du cron, derrière `CRON_SECRET`. 200 si tout passe, 500 si une étape échoue. `src/lib/comptes/taches.ts` |
+| `GET`, `POST /v1/taches/effacements` | C1 | Même secret. Export avant une restauration, remise après : `docs/comptes/PROCEDURE-mise-en-service.md` du site, section 8 |
+| `GET /v1/offres` | C2 | Lit prix et dates de campagne dans `config.ts` et `campagnes` : `/moi` ne les porte pas. Porte aussi `rappels` (booléen, C1) : vrai si `CLAIRIERE_RAPPELS=on` et s'il reste une date. L'écran garde « bientôt » sinon, et pour toute classe sans rappel (`rappelsPourClasse`) |
 | `/v1/paiement/*`, `/webhooks/stripe`, `/v1/abonnement/*`, `/v1/recus*`, `/v1/parent/*` | C2 | Écrivent dans `droits` **seulement** par `droits.ts` (section 7.1) |
 | Pages et gardes de navigation | C2 | La garde de reprise lit `moi.onboarding` |
 
@@ -267,7 +271,7 @@ Toutes sous `/api`, Hono, `basePath` existant. **C1** = Claudette 1, **C2** = Cl
 ```ts
 ouvrirDroit({ compteId, source: "paiement" | "code" | "attribution", offre: "mois" | "pack", finLe?: Date, payeur: "eleve" | "parent",
               stripeAbonnement?: string, stripeClient?: string, cleIdempotence: string }): Promise<Droit>
-fermerDroit({ compteId, motif: "resilie" | "rembourse" | "litige" | "fin", cleIdempotence: string }): Promise<void>
+fermerDroit({ compteId, motif: "resilie" | "rembourse" | "litige" | "fin", cleIdempotence: string }): Promise<boolean>  // vrai si cet appel a fermé le droit
 programmerFin({ compteId, finLe: Date | null }): Promise<void>   // cancel_at_period_end, reprise
 compteDepuisSession(headers): Promise<Compte | null>
 evenementDejaTraite(idStripe: string): Promise<boolean>          // écrit la ligne de façon atomique, vrai si déjà là
@@ -283,7 +287,9 @@ Une conversation sensible n'est jamais en base : dès l'avis `sensible: true`, l
 
 **Une question sans réponse ne s'écrit jamais (revue du 05/11) :** le serveur la retire avant de chiffrer. Moteur en panne, mur, flux coupé : elle n'a peut-être jamais vu le filtre, et rien ne dirait que c'était une détresse. Une réponse arrivée porte ses marques : `crise`, `aide`, ou `sensible` si le filtre est resté muet (section 4.2). L'avis perdu ne change donc rien à cette garantie.
 
-**Effacer (revue du 05/11) :** le navigateur appelle `DELETE`, et rejoue avant toute relecture ce qui n'est pas passé (`effacerSurLeServeur`). Le hachage de l'id reste tant que vit le compte, 2 000 au plus par compte.
+**Appareil partagé (05/11, décision 14331) :** un compte ne voit pas ce que le précédent a laissé. Déconnexion et suppression rechargent la page (`quitterAppareil`). Session morte sans déconnexion : au chargement ou après la connexion, les données de l'appareil **s'effacent, détresse comprise**, puis la page recharge. Une conversation synchronisée revient du serveur au retour du compte, une locale est perdue. Restent le réglage d'accessibilité et la file d'effacements, sans aucun texte, qui ne part que sur ce compte.
+
+**Effacer (revue du 05/11) :** le navigateur appelle `DELETE`, et rejoue avant toute relecture ce qui n'est pas passé (`effacerSurLeServeur`). **Cette file est rangée par compte, sous sa marque, et survit à la déconnexion (05/11) :** un effacement en attente ne part que sur le compte qui l'a demandé. Le hachage de l'id reste tant que vit le compte, 2 000 au plus par compte.
 
 ## 8. Codes d'erreur à ajouter à `ApiErrorSchema`
 
@@ -300,7 +306,7 @@ C'est C1 qui les ajoute dans `src/lib/api/schemas.ts`, premier commit sur le sit
 ## 9. Environnement local, sans compte réel
 
 - **Base :** conteneur `clairiere-dev`, postgres 17, port 5433, posé par C1. `postgres://clairiere:clairiere@localhost:5433/<base>`. C1 : `clairiere_serveur`. C2 : `clairiere_ecran`. Tests : une base jetable par passe. Migrations : `pnpm db:migrer`.
-- **E-mails affichés sans envoi :** `CLAIRIERE_COURRIEL=affiche`, seul mode possible hors prod, par défaut hors prod. `GET /api/dev/courriels?a=<adresse>` rend les derniers messages, code compris. **Refusée quand `VERCEL_ENV=production`, et ce refus a son test.** Le mode réel exige `CLAIRIERE_COURRIEL=scaleway` et sa clé.
+- **E-mails affichés sans envoi :** `CLAIRIERE_COURRIEL=affiche`, seul mode possible hors prod, par défaut hors prod. `GET /api/dev/courriels?a=<adresse>` rend les derniers messages, code compris. **Fermée par défaut, préversions comprises : elle n'ouvre qu'avec `CLAIRIERE_DEV_COURRIELS=1` (05/11), et jamais quand `VERCEL_ENV=production`. Chaque refus a son test.** Tout harnais local pose ce drapeau. Le mode réel exige `CLAIRIERE_COURRIEL=scaleway` et sa clé.
 - **Faux moteur :** `scripts/comptes/faux_moteur.py` du dépôt moteur, port 8901. C'est le vrai serveur de `src/api`, filtre et cerveau doublés : vrai billet, vrais verrous, vrai budget, vrai avis signé, aucun appel payant. La question règle le scénario : « faux:crise », « faux:mal_etre », « faux:leger », « faux:bonjour », « faux:panne », « faux:lent », « faux:filtre ». `ORIENTIA_API_URL=http://localhost:8901`.
 
 ## 10. Ce qui bouge par rapport à l'étude v2
@@ -316,8 +322,11 @@ C'est C1 qui les ajoute dans `src/lib/api/schemas.ts`, premier commit sur le sit
 
 ## 11. Ce que ce contrat n'établit pas
 
-- **Boîtes réelles :** aucun vrai e-mail n'est parti. Le transport Scaleway est écrit d'après sa doc, jamais joué.
+- **Boîtes réelles :** aucun vrai e-mail n'est parti. Le transport Brevo est écrit d'après sa doc, jamais joué.
 - **Vercel Preview protégée :** l'avis du moteur vers une préversion protégée n'a pas été essayé (supposé : jeton de contournement). Le faux moteur couvre le local.
 - **Délais de l'avis et plafond de 20 tours en vol :** supposés.
+- **Cron :** aucun appel réel de Vercel, les crons ne partent que sur la production. Le témoin local imite son `GET`, son en-tête et son absence de redirection, d'après sa doc lue le 05/11.
+- **Restauration :** jouée sur une vraie copie de base, jamais sur une sauvegarde Railway. `effacements` vit dans la base restaurée : base perdue sans export, les effacements faits après l'instantané reviennent.
+- **Rappels de dates :** aucun envoi réel, et rien n'est lu chez Brevo sur `List-Unsubscribe` ni sur la réécriture du lien.
 - **Stripe :** rien ne dépend de lui dans ce contrat, hormis les signatures de `droits.ts`.
 - **Mémoire du moteur après un effacement :** l'état d'une conversation reste en mémoire jusqu'à 2 h après le dernier tour. Depuis la revue du 05/11 il n'est plus lisible que par son sujet (clé `sujet:cid`), mais rien ne l'efface plus tôt. Le site n'appelle pas le moteur à l'effacement.

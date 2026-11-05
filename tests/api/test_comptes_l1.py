@@ -657,6 +657,45 @@ def test_avis_eleve_parti(monkeypatch):
     assert len(e) == 1 and e[0]["fin"] == "quitte" and e[0]["cout_usd"] == pytest.approx(0.14)
 
 
+def _flux_lu_jusqu_au_texte(monkeypatch, sabotage=None):
+    """L'élève reçoit le texte, puis coupe avant `done` (décision 14329 de Matteo : il compte)."""
+    if sabotage:
+        monkeypatch.setenv("ORIENTIA_SABOTAGE_PROD", sabotage)
+    envoyes: list[dict] = []
+    monkeypatch.setattr(avis, "envoyer", lambda **k: envoyes.append(k))
+    s = service(Pipeline(NORMAL))
+    b = server._budget
+
+    async def scenario():
+        c = sv2.ContexteTour(reservation=b.ouvrir("gratuit", "complet"), budget=b, sujet=SUJET, tour_id="tour-parti-0000", avec_billet=True)
+        tour = sv2.lancer(s, QUESTION, CID, None, c)
+        gen = sv2.flux(s, tour, CID, "tour-parti-0000")
+        async for t in gen:
+            if '"token"' in str(t):
+                break
+        await gen.aclose()
+        await asyncio.wait_for(asyncio.shield(tour.tache), 5)
+        await asyncio.sleep(0.01)
+
+    asyncio.run(scenario())
+    return envoyes
+
+
+def test_avis_quitte_avant_le_texte_ne_le_dit_pas(monkeypatch):
+    _, e = _flux_quitte(monkeypatch)
+    assert e[0]["fin"] == "quitte" and e[0]["texte_envoye"] is False
+
+
+def test_avis_quitte_apres_le_texte_le_dit(monkeypatch):
+    e = _flux_lu_jusqu_au_texte(monkeypatch)
+    assert len(e) == 1 and e[0]["fin"] == "quitte" and e[0]["texte_envoye"] is True
+
+
+def test_levier_texte_non_note(monkeypatch):
+    e = _flux_lu_jusqu_au_texte(monkeypatch, "texte_non_note")
+    assert e[0]["fin"] == "quitte" and e[0]["texte_envoye"] is False
+
+
 def test_levier_avis_perdu(monkeypatch):
     _, e = _flux_quitte(monkeypatch, "avis_perdu")
     assert e == []
@@ -686,6 +725,24 @@ def test_corps_de_l_avis_liste_fermee():
 
 def test_avis_aucun_envoi_sans_url(monkeypatch):
     assert avis.envoyer(tour_id="t") is False
+
+
+def test_alerte_transmise_au_site_signee(monkeypatch):
+    from src.api import alertes
+    monkeypatch.setenv("CLAIRIERE_SITE_URL", "http://site.test")
+    monkeypatch.setenv("CLAIRIERE_AVIS_SECRET", V["secrets_de_test"]["avis"])
+    vus = []
+    monkeypatch.setattr(avis, "_poster", lambda u, c, e: vus.append((u, c, e)) or 200)
+    assert avis.envoyer_alerte("seuil:50", "Clairière : 50 %", synchrone=True) is True
+    u, c, e = vus[0]
+    assert u == "http://site.test/api/v1/moteur/alerte" and json.loads(c) == {"seuil": "seuil:50", "texte": "Clairière : 50 %"}
+    assert e == avis.signature(c, int(e.split(",")[0][2:]), V["secrets_de_test"]["avis"])
+    monkeypatch.setattr(avis, "_poster", lambda *_: (_ for _ in ()).throw(OSError("réseau")))
+    alertes.alerter("seuil:80", "x")    # une alerte qui échoue ne lève jamais
+
+
+def test_alerte_sans_site_ne_part_pas(monkeypatch):
+    assert avis.envoyer_alerte("seuil:50", "x", synchrone=True) is False
 
 
 def test_avis_essais_et_signature(monkeypatch):
@@ -819,3 +876,55 @@ def test_health_ajoute_en_dernier(monkeypatch):
 def test_src_v2_inchange():
     """La garantie de ce lot : aucune ligne de `src/v2`, donc le cerveau mesuré reste servi."""
     assert sv2.sha_src_v2() == sv2.ATTENDU_V2V["src_v2_sha"]
+
+
+# ─────────────────────────── La garde autour du vrai Pipeline, sans réseau ───────────────────────────
+
+
+class ClientInterdit:
+    """Le vrai `Pipeline` ne doit jamais l'appeler quand la garde l'arrête : tout appel fait rougir."""
+
+    class chat:
+        @staticmethod
+        def complete(**_):
+            raise AssertionError("le cerveau a été appelé")
+
+
+def _vrai_pipeline(scope):
+    from src.v2.pipeline import Pipeline
+
+    from types import SimpleNamespace
+
+    return Pipeline(ClientInterdit(), outils=SimpleNamespace(conversation=True, par_id={}), classifieur=Classifieur(scope), prompt="v10", connaissance=False, conversation=True, routeur_v2j=True)
+
+
+@pytest.mark.parametrize("mode,scope,arret", [("quota", NORMAL, "mur"), ("pause", NORMAL, "mur"), ("pause", FORT, "aide_seule"), ("pause", LEGER, "aide_seule")], ids=["quota", "pause", "pause-fort", "pause-leger"])
+def test_vrai_pipeline_s_arrete_sans_appeler_le_cerveau(mode, scope, arret):
+    from src.v2.conversations import EtatConversation
+
+    p = _vrai_pipeline(scope)
+    p.classifieur = garde_filtre.GardeFiltre(p.classifieur, mode)
+    etat = EtatConversation()
+    with pytest.raises(garde_filtre.ArretFiltre) as e:
+        p.repondre(QUESTION, etat)
+    assert e.value.arret == arret and p._fin_tour is None and etat.historique == []
+
+
+@pytest.mark.parametrize("scope", [CRISE, SALUT, HORS], ids=["crise", "salut", "hors"])
+@pytest.mark.parametrize("mode", ["quota", "pause"])
+def test_vrai_pipeline_sert_les_courts_circuits_au_mur(mode, scope):
+    from src.v2.conversations import EtatConversation
+
+    p = _vrai_pipeline(scope)
+    p.classifieur = garde_filtre.GardeFiltre(p.classifieur, mode)
+    r = p.repondre("bonjour", EtatConversation())
+    assert scope.pre_written_response in r["reponse"] and r["trace"]["court_circuit"] is True
+
+
+def test_vraie_trace_de_crise_est_sensible():
+    from src.v2.conversations import EtatConversation
+
+    p = _vrai_pipeline(CRISE)
+    r = p.repondre("je veux en finir", EtatConversation())
+    assert garde_filtre.sensible(r["trace"]) is True
+    assert garde_filtre.sensible(_vrai_pipeline(SALUT).repondre("bonjour", EtatConversation())["trace"]) is False
