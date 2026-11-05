@@ -170,6 +170,9 @@ async def verify_bearer(authorization: str | None = Header(default=None)):
 _RATE_LIMIT_WINDOW_S = 60
 _RATE_LIMIT_MAX = 10
 _rate_buckets: dict[str, deque[float]] = defaultdict(deque)
+# Un visiteur sans cookie est un sujet neuf à chaque appel : sans purge, une clé de plus par requête pour toute la vie du processus.
+_RATE_PURGE_TOUS = 1000
+_rate_appels = 0
 
 
 def _client_ip(request: Request) -> str:
@@ -184,8 +187,14 @@ def _check_rate_limit(request: Request, prefixe: str = "", maximum: int | None =
     """Raise 429 si l'IP a dépassé son quota fenêtre glissante. `prefixe` sépare le compteur d'une route (les fiches
     du panneau ne doivent pas entamer le quota de la conversation). `sujet` (billet) remplace l'adresse : le relais ne
     transmet pas celle de l'élève, le moteur y verrait Vercel pour tout le monde (B368, supposé, non mesuré)."""
+    global _rate_appels
     ip = f"sujet:{sujet}" if sujet else _client_ip(request)
     now = time.monotonic()
+    _rate_appels += 1
+    if _rate_appels >= _RATE_PURGE_TOUS:
+        _rate_appels = 0
+        for cle in [c for c, b in _rate_buckets.items() if not b or b[-1] < now - _RATE_LIMIT_WINDOW_S]:
+            del _rate_buckets[cle]
     bucket = _rate_buckets[prefixe + ip]
     limite = maximum or _RATE_LIMIT_MAX
     # Drop les hits hors-fenêtre
@@ -365,7 +374,8 @@ async def v2_answer_stream(request: V2Request, http_request: Request):
     if billet is not None:
         _tours.marquer(billet.tour_id)    # après les verrous : un 409 ne consomme pas le tour, la reprise rejoue le même
     contexte = service_v2.ContexteTour(reservation=reservation, budget=_budget, sujet=billet.sujet if billet else None,
-                                       tour_id=billet.tour_id if billet else None, avec_billet=billet is not None)
+                                       tour_id=billet.tour_id if billet else None, avec_billet=billet is not None,
+                                       sans_cerveau=bool(billet and billet.sans_cerveau))
     history = [m.model_dump() for m in request.history] if request.history else None
     try:
         tour = service_v2.lancer(_v2, question, request.conversation_id, history, contexte)
