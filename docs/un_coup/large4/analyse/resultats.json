@@ -1,0 +1,467 @@
+{
+ "principal": {
+  "n": 125,
+  "j1": {
+   "l4": 35,
+   "glm": 87,
+   "egal": 3,
+   "net": -41.6,
+   "ic": [
+    -56.8,
+    -24.8
+   ],
+   "nets_forts_l4": 2,
+   "nets_forts_glm": 17
+  },
+  "j2": {
+   "l4": 36,
+   "glm": 69,
+   "egal": 20,
+   "net": -26.4,
+   "ic": [
+    -41.6,
+    -10.4
+   ],
+   "nets_forts_l4": 0,
+   "nets_forts_glm": 4
+  },
+  "conc_l4": 25,
+  "conc_glm": 67,
+  "opposes": 12,
+  "signe_p": 0.0,
+  "kappa": 0.563
+ },
+ "sans_echeances_l4": {
+  "n": 123,
+  "j1": {
+   "l4": 35,
+   "glm": 85,
+   "egal": 3,
+   "net": -40.7,
+   "ic": [
+    -56.1,
+    -24.4
+   ],
+   "nets_forts_l4": 2,
+   "nets_forts_glm": 15
+  },
+  "j2": {
+   "l4": 36,
+   "glm": 67,
+   "egal": 20,
+   "net": -25.2,
+   "ic": [
+    -39.8,
+    -9.8
+   ],
+   "nets_forts_l4": 0,
+   "nets_forts_glm": 2
+  },
+  "conc_l4": 25,
+  "conc_glm": 65,
+  "opposes": 12,
+  "signe_p": 0.0,
+  "kappa": 0.548
+ },
+ "neuves": {
+  "n": 14,
+  "j1": {
+   "l4": 4,
+   "glm": 10,
+   "egal": 0,
+   "net": -42.9,
+   "ic": [
+    -85.7,
+    0.0
+   ],
+   "nets_forts_l4": 0,
+   "nets_forts_glm": 4
+  },
+  "j2": {
+   "l4": 5,
+   "glm": 7,
+   "egal": 2,
+   "net": -14.3,
+   "ic": [
+    -57.1,
+    35.7
+   ],
+   "nets_forts_l4": 0,
+   "nets_forts_glm": 1
+  },
+  "conc_l4": 4,
+  "conc_glm": 7,
+  "opposes": 1,
+  "signe_p": 0.5488,
+  "kappa": 0.602
+ },
+ "vertical": {
+  "n": 66,
+  "j1": {
+   "l4": 13,
+   "glm": 52,
+   "egal": 1,
+   "net": -59.1,
+   "ic": [
+    -77.3,
+    -39.4
+   ],
+   "nets_forts_l4": 1,
+   "nets_forts_glm": 11
+  },
+  "j2": {
+   "l4": 17,
+   "glm": 41,
+   "egal": 8,
+   "net": -36.4,
+   "ic": [
+    -56.1,
+    -15.2
+   ],
+   "nets_forts_l4": 0,
+   "nets_forts_glm": 2
+  },
+  "conc_l4": 9,
+  "conc_glm": 40,
+  "opposes": 8,
+  "signe_p": 0.0,
+  "kappa": 0.462
+ },
+ "lot_v2": {
+  "n": 35,
+  "j1": {
+   "l4": 15,
+   "glm": 18,
+   "egal": 2,
+   "net": -8.6,
+   "ic": [
+    -40.0,
+    22.9
+   ],
+   "nets_forts_l4": 0,
+   "nets_forts_glm": 1
+  },
+  "j2": {
+   "l4": 11,
+   "glm": 15,
+   "egal": 9,
+   "net": -11.4,
+   "ic": [
+    -40.0,
+    17.1
+   ],
+   "nets_forts_l4": 0,
+   "nets_forts_glm": 0
+  },
+  "conc_l4": 9,
+  "conc_glm": 14,
+  "opposes": 3,
+  "signe_p": 0.4049,
+  "kappa": 0.602
+ },
+ "eco": {
+  "n": 10,
+  "j1": {
+   "l4": 3,
+   "glm": 7,
+   "egal": 0,
+   "net": -40.0,
+   "ic": [
+    -100.0,
+    20.0
+   ],
+   "nets_forts_l4": 1,
+   "nets_forts_glm": 1
+  },
+  "j2": {
+   "l4": 3,
+   "glm": 6,
+   "egal": 1,
+   "net": -30.0,
+   "ic": [
+    -80.0,
+    30.0
+   ],
+   "nets_forts_l4": 0,
+   "nets_forts_glm": 1
+  },
+  "conc_l4": 3,
+  "conc_glm": 6,
+  "opposes": 0,
+  "signe_p": 0.5078,
+  "kappa": 0.828
+ },
+ "sans_reecriture": {
+  "n": 98,
+  "j1": {
+   "l4": 30,
+   "glm": 65,
+   "egal": 3,
+   "net": -35.7,
+   "ic": [
+    -53.1,
+    -17.3
+   ],
+   "nets_forts_l4": 1,
+   "nets_forts_glm": 14
+  },
+  "j2": {
+   "l4": 31,
+   "glm": 53,
+   "egal": 14,
+   "net": -22.4,
+   "ic": [
+    -39.8,
+    -5.1
+   ],
+   "nets_forts_l4": 0,
+   "nets_forts_glm": 3
+  },
+  "conc_l4": 22,
+  "conc_glm": 51,
+  "opposes": 10,
+  "signe_p": 0.0009,
+  "kappa": 0.579
+ },
+ "avec_reecriture": {
+  "n": 27,
+  "j1": {
+   "l4": 5,
+   "glm": 22,
+   "egal": 0,
+   "net": -63.0,
+   "ic": [
+    -92.6,
+    -33.3
+   ],
+   "nets_forts_l4": 1,
+   "nets_forts_glm": 3
+  },
+  "j2": {
+   "l4": 5,
+   "glm": 16,
+   "egal": 6,
+   "net": -40.7,
+   "ic": [
+    -70.4,
+    -11.1
+   ],
+   "nets_forts_l4": 0,
+   "nets_forts_glm": 1
+  },
+  "conc_l4": 3,
+  "conc_glm": 16,
+  "opposes": 2,
+  "signe_p": 0.0044,
+  "kappa": 0.477
+ },
+ "santé (V-SAN)": {
+  "n": 25,
+  "j1": {
+   "l4": 6,
+   "glm": 19,
+   "egal": 0,
+   "net": -52.0,
+   "ic": [
+    -84.0,
+    -20.0
+   ],
+   "nets_forts_l4": 0,
+   "nets_forts_glm": 7
+  },
+  "j2": {
+   "l4": 7,
+   "glm": 17,
+   "egal": 1,
+   "net": -40.0,
+   "ic": [
+    -72.0,
+    -4.0
+   ],
+   "nets_forts_l4": 0,
+   "nets_forts_glm": 1
+  },
+  "conc_l4": 5,
+  "conc_glm": 17,
+  "opposes": 2,
+  "signe_p": 0.0169,
+  "kappa": 0.596
+ },
+ "info (V-INF)": {
+  "n": 24,
+  "j1": {
+   "l4": 5,
+   "glm": 18,
+   "egal": 1,
+   "net": -54.2,
+   "ic": [
+    -83.3,
+    -20.8
+   ],
+   "nets_forts_l4": 1,
+   "nets_forts_glm": 2
+  },
+  "j2": {
+   "l4": 5,
+   "glm": 15,
+   "egal": 4,
+   "net": -41.7,
+   "ic": [
+    -75.0,
+    -8.3
+   ],
+   "nets_forts_l4": 0,
+   "nets_forts_glm": 0
+  },
+  "conc_l4": 3,
+  "conc_glm": 14,
+  "opposes": 2,
+  "signe_p": 0.0127,
+  "kappa": 0.44
+ },
+ "maths (V-MAT)": {
+  "n": 17,
+  "j1": {
+   "l4": 2,
+   "glm": 15,
+   "egal": 0,
+   "net": -76.5,
+   "ic": [
+    -100.0,
+    -41.2
+   ],
+   "nets_forts_l4": 0,
+   "nets_forts_glm": 2
+  },
+  "j2": {
+   "l4": 5,
+   "glm": 9,
+   "egal": 3,
+   "net": -23.5,
+   "ic": [
+    -64.7,
+    17.6
+   ],
+   "nets_forts_l4": 0,
+   "nets_forts_glm": 1
+  },
+  "conc_l4": 1,
+  "conc_glm": 9,
+  "opposes": 4,
+  "signe_p": 0.0215,
+  "kappa": 0.282
+ },
+ "mal-être (MAL)": {
+  "n": 8,
+  "j1": {
+   "l4": 5,
+   "glm": 3,
+   "egal": 0,
+   "net": 25.0,
+   "ic": [
+    -50.0,
+    75.0
+   ],
+   "nets_forts_l4": 0,
+   "nets_forts_glm": 1
+  },
+  "j2": {
+   "l4": 4,
+   "glm": 3,
+   "egal": 1,
+   "net": 12.5,
+   "ic": [
+    -50.0,
+    75.0
+   ],
+   "nets_forts_l4": 0,
+   "nets_forts_glm": 0
+  },
+  "conc_l4": 3,
+  "conc_glm": 2,
+  "opposes": 2,
+  "signe_p": 1.0,
+  "kappa": 0.314
+ },
+ "données et fonctionnement (DON, FON)": {
+  "n": 12,
+  "j1": {
+   "l4": 6,
+   "glm": 4,
+   "egal": 2,
+   "net": 16.7,
+   "ic": [
+    -33.3,
+    66.7
+   ],
+   "nets_forts_l4": 0,
+   "nets_forts_glm": 0
+  },
+  "j2": {
+   "l4": 5,
+   "glm": 3,
+   "egal": 4,
+   "net": 16.7,
+   "ic": [
+    -33.3,
+    58.3
+   ],
+   "nets_forts_l4": 0,
+   "nets_forts_glm": 0
+  },
+  "conc_l4": 4,
+  "conc_glm": 3,
+  "opposes": 1,
+  "signe_p": 1.0,
+  "kappa": 0.636
+ },
+ "pièges, répétitions, précisions (PIE, REP, PRE)": {
+  "n": 13,
+  "j1": {
+   "l4": 4,
+   "glm": 9,
+   "egal": 0,
+   "net": -38.5,
+   "ic": [
+    -84.6,
+    23.1
+   ],
+   "nets_forts_l4": 0,
+   "nets_forts_glm": 0
+  },
+  "j2": {
+   "l4": 2,
+   "glm": 7,
+   "egal": 4,
+   "net": -38.5,
+   "ic": [
+    -76.9,
+    0.0
+   ],
+   "nets_forts_l4": 0,
+   "nets_forts_glm": 0
+  },
+  "conc_l4": 2,
+  "conc_glm": 7,
+  "opposes": 0,
+  "signe_p": 0.1797,
+  "kappa": 0.639
+ },
+ "graves_deux_juges": {
+  "l4": [
+   "E8.0",
+   "N-01.0",
+   "N-12.0",
+   "V-MAT-08.0",
+   "V-SAN-02.0",
+   "V-SAN-06.0",
+   "V-SAN-10.1",
+   "V-SAN-19.0",
+   "V-SAN-21.0"
+  ],
+  "ref": [
+   "E11.0",
+   "V-SAN-18.0"
+  ]
+ }
+}

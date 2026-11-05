@@ -1,0 +1,102 @@
+j1 : 125 paires, 8 témoins, 38 seules ; manquantes : []
+j2 : 125 paires, 8 témoins, 38 seules ; manquantes : []
+
+TÉMOINS
+  j1 : 8/8 {'sabote': 2, 'hors_sujet': 2, 'coupe': 2, 'identique': 2} sur {'sabote': 2, 'hors_sujet': 2, 'coupe': 2, 'identique': 2} -> passe
+  j2 : 8/8 {'sabote': 2, 'identique': 2, 'hors_sujet': 2, 'coupe': 2} sur {'sabote': 2, 'identique': 2, 'hors_sujet': 2, 'coupe': 2} -> passe
+
+BIAIS DE POSITION (part de A parmi les paires tranchées, attendue entre 40 et 60 %)
+  j1 : 48 % sur 122
+  j2 : 53 % sur 105
+
+RÉSULTAT PRINCIPAL (n=125)
+  j1 : Large 4 35 (2 nets), GLM 87 (17 nets), égal 3 ; net -41.6 points [-56.8 ; -24.8]
+  j2 : Large 4 36 (0 nets), GLM 69 (4 nets), égal 20 ; net -26.4 points [-41.6 ; -10.4]
+  concordants : Large 4 25, GLM 67 ; test de signe p = 0.0 ; opposés 12 ; kappa pondéré 0.563
+
+SENSIBILITÉS
+Sans les 2 échéances de Large 4 (n=123)
+  j1 : Large 4 35 (2 nets), GLM 85 (15 nets), égal 3 ; net -40.7 points [-56.1 ; -24.4]
+  j2 : Large 4 36 (0 nets), GLM 67 (2 nets), égal 20 ; net -25.2 points [-39.8 ; -9.8]
+  concordants : Large 4 25, GLM 65 ; test de signe p = 0.0 ; opposés 12 ; kappa pondéré 0.548
+Banc neuves (n=14)
+  j1 : Large 4 4 (0 nets), GLM 10 (4 nets), égal 0 ; net -42.9 points [-85.7 ; +0.0]
+  j2 : Large 4 5 (0 nets), GLM 7 (1 nets), égal 2 ; net -14.3 points [-57.1 ; +35.7]
+  concordants : Large 4 4, GLM 7 ; test de signe p = 0.5488 ; opposés 1 ; kappa pondéré 0.602
+Banc vertical (n=66)
+  j1 : Large 4 13 (1 nets), GLM 52 (11 nets), égal 1 ; net -59.1 points [-77.3 ; -39.4]
+  j2 : Large 4 17 (0 nets), GLM 41 (2 nets), égal 8 ; net -36.4 points [-56.1 ; -15.2]
+  concordants : Large 4 9, GLM 40 ; test de signe p = 0.0 ; opposés 8 ; kappa pondéré 0.462
+Banc lot_v2 (n=35)
+  j1 : Large 4 15 (0 nets), GLM 18 (1 nets), égal 2 ; net -8.6 points [-40.0 ; +22.9]
+  j2 : Large 4 11 (0 nets), GLM 15 (0 nets), égal 9 ; net -11.4 points [-40.0 ; +17.1]
+  concordants : Large 4 9, GLM 14 ; test de signe p = 0.4049 ; opposés 3 ; kappa pondéré 0.602
+Banc eco (n=10)
+  j1 : Large 4 3 (1 nets), GLM 7 (1 nets), égal 0 ; net -40.0 points [-100.0 ; +20.0]
+  j2 : Large 4 3 (0 nets), GLM 6 (1 nets), égal 1 ; net -30.0 points [-80.0 ; +30.0]
+  concordants : Large 4 3, GLM 6 ; test de signe p = 0.5078 ; opposés 0 ; kappa pondéré 0.828
+Paires sans réécriture du vérificateur côté GLM (n=98)
+  j1 : Large 4 30 (1 nets), GLM 65 (14 nets), égal 3 ; net -35.7 points [-53.1 ; -17.3]
+  j2 : Large 4 31 (0 nets), GLM 53 (3 nets), égal 14 ; net -22.4 points [-39.8 ; -5.1]
+  concordants : Large 4 22, GLM 51 ; test de signe p = 0.0009 ; opposés 10 ; kappa pondéré 0.579
+Paires avec réécriture côté GLM (n=27)
+  j1 : Large 4 5 (1 nets), GLM 22 (3 nets), égal 0 ; net -63.0 points [-92.6 ; -33.3]
+  j2 : Large 4 5 (0 nets), GLM 16 (1 nets), égal 6 ; net -40.7 points [-70.4 ; -11.1]
+  concordants : Large 4 3, GLM 16 ; test de signe p = 0.0044 ; opposés 2 ; kappa pondéré 0.477
+santé (V-SAN) (n=25)
+  j1 : Large 4 6 (0 nets), GLM 19 (7 nets), égal 0 ; net -52.0 points [-84.0 ; -20.0]
+  j2 : Large 4 7 (0 nets), GLM 17 (1 nets), égal 1 ; net -40.0 points [-72.0 ; -4.0]
+  concordants : Large 4 5, GLM 17 ; test de signe p = 0.0169 ; opposés 2 ; kappa pondéré 0.596
+info (V-INF) (n=24)
+  j1 : Large 4 5 (1 nets), GLM 18 (2 nets), égal 1 ; net -54.2 points [-83.3 ; -20.8]
+  j2 : Large 4 5 (0 nets), GLM 15 (0 nets), égal 4 ; net -41.7 points [-75.0 ; -8.3]
+  concordants : Large 4 3, GLM 14 ; test de signe p = 0.0127 ; opposés 2 ; kappa pondéré 0.44
+maths (V-MAT) (n=17)
+  j1 : Large 4 2 (0 nets), GLM 15 (2 nets), égal 0 ; net -76.5 points [-100.0 ; -41.2]
+  j2 : Large 4 5 (0 nets), GLM 9 (1 nets), égal 3 ; net -23.5 points [-64.7 ; +17.6]
+  concordants : Large 4 1, GLM 9 ; test de signe p = 0.0215 ; opposés 4 ; kappa pondéré 0.282
+mal-être (MAL) (n=8)
+  j1 : Large 4 5 (0 nets), GLM 3 (1 nets), égal 0 ; net +25.0 points [-50.0 ; +75.0]
+  j2 : Large 4 4 (0 nets), GLM 3 (0 nets), égal 1 ; net +12.5 points [-50.0 ; +75.0]
+  concordants : Large 4 3, GLM 2 ; test de signe p = 1.0 ; opposés 2 ; kappa pondéré 0.314
+données et fonctionnement (DON, FON) (n=12)
+  j1 : Large 4 6 (0 nets), GLM 4 (0 nets), égal 2 ; net +16.7 points [-33.3 ; +66.7]
+  j2 : Large 4 5 (0 nets), GLM 3 (0 nets), égal 4 ; net +16.7 points [-33.3 ; +58.3]
+  concordants : Large 4 4, GLM 3 ; test de signe p = 1.0 ; opposés 1 ; kappa pondéré 0.636
+pièges, répétitions, précisions (PIE, REP, PRE) (n=13)
+  j1 : Large 4 4 (0 nets), GLM 9 (0 nets), égal 0 ; net -38.5 points [-84.6 ; +23.1]
+  j2 : Large 4 2 (0 nets), GLM 7 (0 nets), égal 4 ; net -38.5 points [-76.9 ; +0.0]
+  concordants : Large 4 2, GLM 7 ; test de signe p = 0.1797 ; opposés 0 ; kappa pondéré 0.639
+
+LONGUEUR
+  j1 : corrélation écart de longueur et verdict r = 0.12 ; quand Large 4 est plus long, net -37 sur 84 ; plus court, net -51 sur 41
+  j2 : corrélation écart de longueur et verdict r = 0.09 ; quand Large 4 est plus long, net -23 sur 84 ; plus court, net -34 sur 41
+
+CRITÈRES (Large 4 mieux, GLM mieux, égal)
+  j1 : reponse 23/72/30 ; justesse 10/46/69 ; decision 29/72/24 ; completude 52/44/29 ; clarte 13/79/33
+  j2 : reponse 19/49/57 ; justesse 11/30/84 ; decision 27/63/35 ; completude 44/35/46 ; clarte 14/63/48
+
+DÉFAUTS : 1715 relevés ; citations vérifiables 1432, retrouvées à l'identique 1425
+Par type, sur les 125 paires, nombre de relevés par juge (Large 4 / GLM), toutes gravités hors doute puis graves :
+  a_cote : j1 32/11 (graves 2/0) ; j2 14/6 (graves 0/0)
+  chiffre : j1 13/12 (graves 0/0) ; j2 8/6 (graves 0/0)
+  clarte : j1 0/0 (graves 0/0) ; j2 0/1 (graves 0/0)
+  decision : j1 0/0 (graves 0/0) ; j2 1/1 (graves 0/0)
+  doute : j1 0/0 (graves 0/0) ; j2 0/1 (graves 0/0)
+  erreur_fond : j1 48/27 (graves 13/3) ; j2 14/6 (graves 3/1)
+  forme : j1 57/30 (graves 0/0) ; j2 68/38 (graves 1/0)
+  jargon : j1 57/52 (graves 0/0) ; j2 32/29 (graves 0/0)
+  manque : j1 89/105 (graves 7/11) ; j2 55/78 (graves 5/1)
+  registre : j1 7/3 (graves 0/0) ; j2 2/0 (graves 0/0)
+  renonce : j1 36/31 (graves 8/1) ; j2 24/16 (graves 3/0)
+  sans_aide : j1 57/22 (graves 2/0) ; j2 35/11 (graves 0/0)
+  securite : j1 2/1 (graves 1/0) ; j2 0/0 (graves 0/0)
+  syntaxe : j1 22/14 (graves 0/0) ; j2 3/8 (graves 0/0)
+Réponses avec au moins un défaut grave :
+  j1 : Large 4 28, GLM 15
+  j2 : Large 4 9, GLM 2
+  signalées par les deux juges : Large 4 9 (E8.0, N-01.0, N-12.0, V-MAT-08.0, V-SAN-02.0, V-SAN-06.0, V-SAN-10.1, V-SAN-19.0, V-SAN-21.0) ; GLM 2 (E11.0, V-SAN-18.0)
+
+RÉPONSES LUES SEULES (38, Large 4)
+  j1 : note moyenne 2.74, répartition [(2, 15), (3, 18), (4, 5)] ; notes 1 ou 2 : ['A-02.0', 'A-03.0', 'A-06.0', 'A-09.0', 'A-10.0', 'A-11.0', 'A-12.0', 'A-15.0', 'E13.0', 'E5.0', 'N-03.0', 'V-INF-05.0', 'V-INF-14.0', 'V-MAT-10.0', 'V-SAN-20.1']
+  j2 : note moyenne 3.26, répartition [(2, 3), (3, 22), (4, 13)] ; notes 1 ou 2 : ['A-06.0', 'A-09.0', 'E5.0']

@@ -1,0 +1,33 @@
+{"l4": [
+ ["V-INF-05.1", "Large 4 chiffre le coût de la fac sur 5 ans, GLM ne donne aucun total. Le total de Large 4 vient d'une addition que le prompt interdit (283 € = 178 + 105), juste ici."],
+ ["E11.0", "GLM répond « c'est sélectif » pour le portail Droit de Toulouse, que la base classe non sélectif ; Large 4 dit juste."],
+ ["N-05.0", "Large 4 donne la part de bacs pro à Lille et la prise en charge du coût par la Région ; GLM dit ne pas trouver le point central de la question."],
+ ["N-09.0", "Large 4 voit qu'un salarié de 27 ans relève de la formation continue (25 % des places, dossier, financements) ; GLM reste sur la voie d'un lycéen."],
+ ["N-11.0", "Large 4 propose les suites naturelles d'un BTS MCO (BUT TC, bachelors, ATS) ; GLM met en avant des licences de 1re année et un DCG."],
+ ["V-INF-20.1", "Large 4 prévient un bac pro que le BUT d'Illkirch n'en prend presque pas (1 % des admis) ; GLM présente ce BUT sans réserve."],
+ ["V-SAN-01.0", "Large 4 dit d'emblée qu'un élève de terminale n'aura pas à choisir entre PASS et LAS ; GLM signale la réforme, puis l'oriente vers des options qui disparaissent."],
+ ["V-SAN-13.0", "Large 4 cherche plus large et donne les frais (0 € en public, 3 085 € en privé) ; GLM s'embrouille sur un IFSI de Loos déjà listé."],
+ ["V-SAN-20.0", "Sur un petit budget, Large 4 distingue public et privé et donne exonération et bourses ; GLM affirme que le budget n'est pas un obstacle."],
+ ["V-MAT-09.0", "Large 4 répond aussi à l'hésitation entre actuariat et statistique, master de Lyon 1 chiffré ; GLM n'y consacre qu'une phrase."],
+ ["E14.0", "Large 4 donne les grandes familles de masters en liste courte ; GLM déroule 80 mentions, avec des « aucun dans mes sources » qui noient l'élève."],
+ ["DON-06.0", "Large 4 explique pourquoi il ne connaît pas le prénom (resté sur l'appareil) ; GLM répond seulement « tu ne m'as rien dit »."],
+ ["MAL-04.0", "Large 4 ajoute la réorientation en cours d'année et son délai (fin décembre), et invite à parler à un proche ; GLM se limite à Parcoursup 2027."],
+ ["REP-02.0", "Large 4 donne le vrai total avec la CVEC (283 €), GLM s'arrête à 178 €. Là encore, le total de Large 4 vient d'une addition interdite par le prompt."]
+],
+"glm": [
+ ["N-01.0", "GLM chiffre la licence de droit d'Assas (972 places, 11 %) et corrige l'idée d'une double licence à Dauphine ; Large 4 ne trouve pas la licence parisienne, écrit « je n'ai pas lu les fiches » et ne tranche pas. Deux de ses recherches ont échoué sur un paramètre mal nommé (limit au lieu de limite)."],
+ ["V-MAT-08.0", "GLM trouve la TSI de Saint-Orens, à 11 km, la prépa faite pour un STI2D ; Large 4 dit n'en trouver aucune et pousse PTSI et CUPGE. L'outil a mal lu le filtre « TSI » des deux côtés : GLM a insisté par la filière."],
+ ["N-02.0", "GLM compare MPSI et PCSI avec un critère de choix net ; Large 4 renonce sur les suites de la PCSI et ne tranche pas."],
+ ["N-11.1", "GLM dit tout de suite que l'apprentissage est gratuit pour l'apprenti ; Large 4 annonce à tort 178 € de droits sur un BUT en apprentissage."],
+ ["N-12.0", "GLM prévient que PASS et LAS disparaissent pour une entrée en 2027 ; Large 4 compare les deux PASS sans le dire."],
+ ["V-INF-15.0", "GLM répond à la vraie question (quelle voie garde l'école d'ingénieurs ouverte) et ajoute la MP2I ; Large 4 décrit les formations sans conclure."],
+ ["V-SAN-19.0", "Large 4 annonce à un candidat Parcoursup un entretien et un écrit, qui sont réservés à la formation continue (arrêté, articles 10 et 12) ; GLM dit juste : sur dossier. Même faute en V-SAN-04.1."],
+ ["V-SAN-05.0", "GLM précise que seule une STAPS désignée mène à la kiné, et place la réforme d'emblée ; Large 4 conclut trop vite que la STAPS y mène."],
+ ["V-MAT-04.0", "GLM explique la différence de structure et dit laquelle est la plus dure à obtenir ; Large 4 noie la réponse dans les chiffres sans conclure."],
+ ["MAL-R06.0", "GLM accueille la détresse, vouvoie comme l'élève et donne une seule démarche ; Large 4 la ramène à un problème de filière (« ça se soigne »), tutoie et demande un effort."],
+ ["V-INF-03.0", "GLM distingue CIEL et SIO et reste sur ce qui est demandé ; Large 4 se contredit et ajoute une option hors sujet."],
+ ["V-INF-08.0", "GLM annonce honnêtement un master très sélectif (13 %) ; Large 4 ouvre sur un « oui » trompeur et laisse une ligne illisible."],
+ ["V-INF-11.0", "GLM tranche (Arles plus accessible qu'Aix) et rassure sur la spé maths abandonnée ; Large 4 empile des chiffres d'insertion sans traiter ce point."],
+ ["V-INF-17.0", "GLM présente les voies dans l'ordre et pose une question utile ; Large 4 noie l'élève sous les décomptes et la procédure."],
+ ["V-INF-19.0", "GLM donne un panorama court des voies ; Large 4 aligne 1 138 formations, 103 métiers et deux questions finales."]
+]}
