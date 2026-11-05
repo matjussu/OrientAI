@@ -356,5 +356,67 @@
    "tour_cle": "a1b2c3d4-0000-4000-8000-00000000000a",
    "tour_id": "D2cSbNe6OqH13ZZE5pinvucQ0rzloT8Y"
   }
+ ],
+ "murs": [
+  {
+   "mode": "quota",
+   "classe": "gratuit",
+   "filtre": "normal",
+   "via": "llm",
+   "trame": {
+    "type": "mur",
+    "code": "QUOTA_EPUISE",
+    "motif": null,
+    "aide": false
+   }
+  },
+  {
+   "mode": "quota",
+   "classe": "gratuit",
+   "filtre": "en_panne",
+   "via": "fallback_in_scope",
+   "trame": {
+    "type": "mur",
+    "code": "QUOTA_EPUISE",
+    "motif": null,
+    "aide": true
+   }
+  },
+  {
+   "mode": "pause",
+   "classe": "gratuit",
+   "filtre": "normal",
+   "via": "llm",
+   "trame": {
+    "type": "mur",
+    "code": "PAUSE",
+    "motif": "budget",
+    "aide": false
+   }
+  },
+  {
+   "mode": "pause",
+   "classe": "gratuit",
+   "filtre": "en_panne",
+   "via": "fallback_in_scope",
+   "trame": {
+    "type": "mur",
+    "code": "PAUSE",
+    "motif": "budget",
+    "aide": true
+   }
+  },
+  {
+   "mode": "quota",
+   "classe": "sans_compte",
+   "filtre": "en_panne",
+   "via": "fallback_in_scope",
+   "trame": {
+    "type": "mur",
+    "code": "COMPTE_REQUIS",
+    "motif": null,
+    "aide": true
+   }
+  }
  ]
 }

@@ -48,7 +48,7 @@ Champ inconnu : ignoré. Vecteurs : B1 à B6 (valides), R1 à R12 (refus, avec l
 `sujet` = les 32 premiers caractères du base64url de HMAC-SHA256(`CLAIRIERE_SUJET_SECRET`, entrée), avec `compte:<id du compte>` ou
 `visiteur:<id du cookie de visiteur>`. Le moteur ne peut pas retrouver le compte. Vecteurs : `sujets`.
 
-**Avant les comptes (L1 seul en prod) :** entrée `ip:<x-vercel-forwarded-for>:<jour Paris AAAA-MM-JJ>`, classe `sans_compte`, mode `complet`.
+**Avant les comptes (L1 seul en prod) :** entrée `ip:<x-vercel-forwarded-for>:<jour Paris AAAA-MM-JJ>`, classe `gratuit`, mode `complet`. Un appel sans billet, toléré en `verifie`, vaut classe `gratuit`.
 
 ### 2.2 Tour
 
@@ -75,9 +75,9 @@ conversation, verrou de sujet, budget. **Un 409 de verrou ne consomme pas le `to
 
 ### 2.4 Trois états de la vérification, `ORIENTIA_BILLET`
 
-`off` (rien n'est lu), `verifie` (présent : vérifié et refusé s'il est faux ; absent : accepté, journalisé), `exige` (absent : 401). **Valeur
-inconnue ou absente de la variable : `exige`.** Le service ne s'ouvre jamais par une faute de frappe. `exige` sans secret : tout est refusé
-et `/health` le dit. Le passage se fait dans l'ordre : moteur en `verifie`, site qui signe, moteur en `exige`.
+`off` (rien n'est lu), `verifie` (présent : vérifié et refusé s'il est faux ; absent : accepté, journalisé), `exige` (absent : 401). **Variable
+absente : `verifie`, pour qu'une fusion seule ne coupe pas la prod. Valeur inconnue : `exige`,** une faute de frappe ne rouvre jamais le service. `exige` sans
+secret : tout est refusé et `/health` le dit. Le passage se fait dans l'ordre : moteur (`verifie` par défaut), site qui signe, moteur en `exige`.
 
 ## 3. Le flux
 
@@ -88,7 +88,7 @@ et `/health` le dit. Le passage se fait dans l'ordre : moteur en `verifie`, site
 ### 3.2 Trames : une seule nouvelle
 
 ```json
-{ "type": "mur", "code": "QUOTA_EPUISE", "motif": null, "request_id": "..." }
+{ "type": "mur", "code": "QUOTA_EPUISE", "motif": null, "aide": false, "request_id": "..." }
 ```
 
 | `code` | `motif` | Quand | Ce que fait le site |
@@ -99,6 +99,8 @@ et `/health` le dit. Le passage se fait dans l'ordre : moteur en `verifie`, site
 
 `mur` est **terminal**, comme `error` : pas de `done`. Il n'arrive qu'après le filtre, **jamais sur un message court-circuité ni sur une détresse**.
 `StreamEventSchema` doit l'accepter. Le relais la transmet sans la lire.
+
+**`aide: true` veut dire que le filtre est en panne :** le site affiche l'encart d'aide doux avec le mur (section 3.3). Sinon `aide` vaut false. Vecteurs : `murs`.
 
 `done` gagne, seulement quand le tour a un billet : `sensible` (booléen, section 4.2). Rien d'autre ne change : les vecteurs V1 à V17 restent
 valables sans billet.
@@ -119,7 +121,7 @@ vecteur planté sur chaque case.
 **Aide seule :** trames `sources` vide, `token` portant le texte de `placer_aide("", ...)`, `done` avec `court_circuit: true`, `aide`, `sensible: true`.
 
 **Si le filtre tombe en panne** (`routeur.py`, `_sans_modele`, lu le 05/11) : une regex vitale ou de mal-être donne la crise seule, servie dans tous les modes. Sans regex, le message retombe sur
-`in_scope` sans mal-être : il reçoit donc `mur` en `quota` et `pause`. **Limite assumée, à dire à Matteo :** une détresse que seul le modèle aurait vue reçoit le mur si le filtre est en panne, et seulement à quota vide ou en pause.
+`in_scope` sans mal-être, `via = fallback_in_scope`. En `quota` et `pause`, personne ne peut alors dire s'il s'agit d'une détresse : **la trame `mur` porte `aide: true` et le site affiche l'encart d'aide doux avec le mur** (Jarvis, 05/11). Sans cerveau, donc sans coût ni contournement du quota. Une question normale le voit aussi pendant la panne : c'est accepté. En `complet`, rien ne change : le cerveau répond.
 
 ### 3.4 Réservation côté site, avant d'appeler le moteur
 
@@ -237,10 +239,10 @@ Toutes sous `/api`, Hono, `basePath` existant. **C1** = Claudette 1, **C2** = Cl
 
 | Route | Auteur | Note |
 |---|---|---|
-| `/api/auth/*` | C1 | Better Auth. `POST /api/auth/email-otp/send-verification-otp` `{email, type:"sign-in"}`, `POST /api/auth/sign-in/email-otp` `{email, otp}`. Codes d'échec : section 8 |
+| `/api/auth/*` | C1 | Better Auth 1.7.17. `POST /api/auth/email-otp/send-verification-otp` `{email, type:"sign-in"}`, `POST /api/auth/sign-in/email-otp` `{email, otp}`, `POST /api/auth/sign-out`. **Joué sur PostgreSQL le 05/11.** Codes d'échec : section 8 |
 | `GET /v1/moi` | C1 | Section 6 |
-| `PATCH /v1/profil` | C1 | `{naissance?, classe?, voie?, prenom?, notifications?}`. Moins de 15 ans : **compte supprimé dans la transaction**, session révoquée, 403 `AGE_REFUSE`. Date déjà posée : 409 |
-| `POST /v1/compte/email`, `/v1/compte/email/confirmer` | C1 | Code maison à la nouvelle adresse, avis à l'ancienne. Stripe suit par événement (C2 s'y branche) |
+| `PATCH /v1/profil` | C1 | `{naissance?, classe?, voie?, prenom?, notifications?, fini?}`, `naissance` au format `AAAA-MM-JJ`, `fini: true` clôt l'étape du prénom, qui reste facultatif. Rend le même corps que `/moi`. Plusieurs champs à la fois sont acceptés. Moins de 15 ans : **compte supprimé dans la transaction**, session révoquée, 403 `AGE_REFUSE`. Date déjà posée : 409 |
+| `POST /v1/compte/email` `{email}`, `/v1/compte/email/confirmer` `{email, code}` | C1 | Code à la nouvelle adresse par le greffon (`changeEmail`, présent en 1.7.17, contrairement à l'étude v2), avis à l'ancienne. Une adresse déjà prise reçoit la même réponse, sans code. Stripe suit par événement (C2 s'y branche) |
 | `POST /v1/session/deconnexion` | C1 | `/api/auth/sign-out` suffit, le site efface l'appareil |
 | `DELETE /v1/compte` | C1 | Résiliation par `resilierPourSuppression()`, écrite par C2. Parent prévenu |
 | `GET /v1/conversations`, `PUT /v1/conversations/:id`, `DELETE /v1/conversations/:id`, `DELETE /v1/conversations`, `POST /v1/conversations/import` | C1 | Section 7.2 |
@@ -248,6 +250,7 @@ Toutes sous `/api`, Hono, `basePath` existant. **C1** = Claudette 1, **C2** = Cl
 | `POST /v1/moteur/avis` | C1 | Section 4 |
 | `POST /v1/codes/utiliser` | C1 | Saisie d'un code premium |
 | `POST /v1/rendez-vous/prevenir` | C1 | Table `me_prevenir` |
+| `GET /v1/offres` | C2 | Lit prix et dates de campagne dans `config.ts` et `campagnes` : `/moi` ne les porte pas |
 | `/v1/paiement/*`, `/webhooks/stripe`, `/v1/abonnement/*`, `/v1/recus*`, `/v1/parent/*` | C2 | Écrivent dans `droits` **seulement** par `droits.ts` (section 7.1) |
 | Pages et gardes de navigation | C2 | La garde de reprise lit `moi.onboarding` |
 
@@ -288,7 +291,7 @@ C'est C1 qui les ajoute dans `src/lib/api/schemas.ts`, premier commit sur le sit
 
 - **Base :** conteneur `clairiere-dev`, postgres 17, port 5433, posé par C1. `postgres://clairiere:clairiere@localhost:5433/<base>`. C1 : `clairiere_serveur`. C2 : `clairiere_ecran`. Tests : une base jetable par passe. Migrations : `pnpm db:migrer`.
 - **E-mails affichés sans envoi :** `CLAIRIERE_COURRIEL=affiche`, seul mode possible hors prod, par défaut hors prod. `GET /api/dev/courriels?a=<adresse>` rend les derniers messages, code compris. **Refusée quand `VERCEL_ENV=production`, et ce refus a son test.** Le mode réel exige `CLAIRIERE_COURRIEL=scaleway` et sa clé.
-- **Faux moteur :** `scripts/comptes/faux-moteur.mjs` dans le site, port 8901. Il vérifie le vrai billet par les vecteurs, rejoue `mur`, `done`, `error`, et envoie un vrai avis signé. Son comportement se règle par la question : « faux:crise », « faux:mal_etre », « faux:panne », « faux:lent ». `ORIENTIA_API_URL=http://localhost:8901`.
+- **Faux moteur :** `scripts/comptes/faux_moteur.py` du dépôt moteur, port 8901. C'est le vrai serveur de `src/api`, filtre et cerveau doublés : vrai billet, vrais verrous, vrai budget, vrai avis signé, aucun appel payant. La question règle le scénario : « faux:crise », « faux:mal_etre », « faux:leger », « faux:bonjour », « faux:panne », « faux:lent », « faux:filtre ». `ORIENTIA_API_URL=http://localhost:8901`.
 
 ## 10. Ce qui bouge par rapport à l'étude v2
 
@@ -303,7 +306,7 @@ C'est C1 qui les ajoute dans `src/lib/api/schemas.ts`, premier commit sur le sit
 
 ## 11. Ce que ce contrat n'établit pas
 
-- **Better Auth :** chemins et codes de la section 7 lus dans sa doc le 03/11 et le 04/11, jamais joués. À corriger ici à la première mesure de L2.
+- **Boîtes réelles :** aucun vrai e-mail n'est parti. Le transport Scaleway est écrit d'après sa doc, jamais joué.
 - **Vercel Preview protégée :** l'avis du moteur vers une préversion protégée n'a pas été essayé (supposé : jeton de contournement). Le faux moteur couvre le local.
 - **Délais de l'avis et plafond de 20 tours en vol :** supposés.
 - **Stripe :** rien ne dépend de lui dans ce contrat, hormis les signatures de `droits.ts`.

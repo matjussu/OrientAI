@@ -114,6 +114,21 @@ def soldes() -> list[dict]:
             for c, f, k, e, s, x in cas]
 
 
+def murs() -> list[dict]:
+    """Contrat, 3.2 et 3.3 : `aide` vaut vrai si et seulement si le filtre est en panne. La détresse vue reste servie, sans mur."""
+    sortie = []
+    for mode in ("quota", "pause"):
+        code = "QUOTA_EPUISE" if mode == "quota" else "PAUSE"
+        motif = None if mode == "quota" else "budget"
+        sortie.append({"mode": mode, "classe": "gratuit", "filtre": "normal", "via": "llm",
+                       "trame": {"type": "mur", "code": code, "motif": motif, "aide": False}})
+        sortie.append({"mode": mode, "classe": "gratuit", "filtre": "en_panne", "via": "fallback_in_scope",
+                       "trame": {"type": "mur", "code": code, "motif": motif, "aide": True}})
+    sortie.append({"mode": "quota", "classe": "sans_compte", "filtre": "en_panne", "via": "fallback_in_scope",
+                   "trame": {"type": "mur", "code": "COMPTE_REQUIS", "motif": None, "aide": True}})
+    return sortie
+
+
 def sujets() -> list[dict]:
     def s(entree: str) -> str:
         return b64u(hmac.new(SECRET_SUJET.encode(), entree.encode("utf-8"), hashlib.sha256).digest())[:32]
@@ -132,7 +147,7 @@ def sujets() -> list[dict]:
 def main() -> None:
     sortie = {"_": "Généré par gen_vecteurs_contrat.py. Ne pas éditer à la main.",
               "secrets_de_test": {"billet": SECRET_BILLET, "billet_precedent": SECRET_BILLET_PRECEDENT, "avis": SECRET_AVIS, "sujet": SECRET_SUJET},
-              "maintenant": MAINTENANT, "cid": CID, "billets": billets(), "avis": avis(), "soldes": soldes(), "sujets": sujets()}
+              "maintenant": MAINTENANT, "cid": CID, "billets": billets(), "avis": avis(), "soldes": soldes(), "sujets": sujets(), "murs": murs()}
     chemin = Path(__file__).with_name("CONTRACT-vecteurs.json")
     chemin.write_text(json.dumps(sortie, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(chemin, hashlib.sha256(chemin.read_bytes()).hexdigest()[:12], len(sortie["billets"]), len(sortie["avis"]), len(sortie["soldes"]))
