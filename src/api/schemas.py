@@ -101,6 +101,9 @@ class HealthResponse(BaseModel):
     # Écriture des signalements (src/api/signalements.py, controle_ecriture) : fichier témoin écrit, relu, supprimé.
     # Dernière clé : l'ordre de `v2` et `mistral_cle`, que les moniteurs externes cherchent, ne bouge pas.
     signalements_ecriture: dict | None = None
+    # Contrat comptes, section 5 : budget du jour et état de la vérification du billet. Ajoutés en dernier, même raison.
+    budget: dict | None = None
+    billet: dict | None = None
 
 
 class V2Request(BaseModel):

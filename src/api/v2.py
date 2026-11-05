@@ -36,6 +36,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
 
+from src.api.garde_filtre import ArretFiltre, filtre_en_panne, resultat_aide_seule
+
 logger = logging.getLogger("orientia.api.v2")
 
 RACINE = Path(__file__).resolve().parents[2]
@@ -305,7 +307,8 @@ def attendu() -> dict:
 ID_CONVERSATION = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
 HEARTBEAT_S = 15.0
 SABOTAGES = ("garde_reponse_vide", "verrou_absent", "empreinte_ignoree", "formations_apres_token",
-             "coupure_sans_releve", "fin_apres_flux_non_journalisee")
+             "coupure_sans_releve", "fin_apres_flux_non_journalisee", "verrou_sujet_absent", "historique_non_borne",
+             "avis_perdu")
 
 
 def _sabotage() -> str | None:
@@ -444,6 +447,7 @@ class ServiceV2:
     limite: dict = field(default_factory=lambda: {"demande": None, "echeance_s": 120.0, "route_s": 150.0, "anomalie": None})
     _local: threading.local = field(default_factory=threading.local)
     _occupees: set = field(default_factory=set)
+    _sujets: set = field(default_factory=set)
     _verrou: threading.Lock = field(default_factory=threading.Lock)
 
     def fil(self) -> tuple[Any, Any]:
@@ -461,6 +465,18 @@ class ServiceV2:
     def rendre(self, cid: str) -> None:
         with self._verrou:
             self._occupees.discard(cid)
+
+    def prendre_sujet(self, sujet: str) -> bool:
+        """Une question à la fois par compte (contrat comptes, section 2.3) : changer de conversation ne contourne plus le verrou."""
+        with self._verrou:
+            if sujet in self._sujets and _sabotage() != "verrou_sujet_absent":
+                return False
+            self._sujets.add(sujet)
+            return True
+
+    def rendre_sujet(self, sujet: str) -> None:
+        with self._verrou:
+            self._sujets.discard(sujet)
 
     def sante(self) -> dict:
         """`modele` et `serveur` (dans l'empreinte) restent le cerveau mesuré et le serveur Mistral (filtre, embedding,
@@ -559,9 +575,82 @@ class Tour:
     t0: float
     # Relevé du tour, posé par son fil : le flux le journalise même quand il coupe le tour (ordre 2026-10-26-1100).
     releve: Any = None
+    # Contrat comptes : billet et réservation du tour (None : tour lancé hors du serveur, doublures de test d'avant).
+    contexte: "ContexteTour | None" = None
+    cout_usd: float | None = None
+    fin: str | None = None      # normale, erreur, quitte, mur, aide_seule ; posée par le flux, ou `quitte` s'il est parti
+    erreur: str | None = None
+    avis_parti: bool = False
 
 
-def lancer(service: ServiceV2, question: str, cid: str, history: list[dict] | None) -> Tour:
+@dataclass
+class ContexteTour:
+    """Ce que le serveur sait du tour avant de le lancer. `sujet` et `tour_id` sont None sans billet (état `verifie`)."""
+    reservation: Any
+    budget: Any
+    sujet: str | None = None
+    tour_id: str | None = None
+    avec_billet: bool = False
+
+
+# Historique repris après une perte d'état : 6 messages de 9 000 caractères font 54 000 caractères d'entrée par appel, pour
+# n'importe quel identifiant de conversation (étude du 03/11, section 2.2). Borne totale, les plus récents d'abord.
+HISTORIQUE_MAX_CARACTERES = 9_000
+
+
+def borner_historique(history: list[dict]) -> list[dict]:
+    if _sabotage() == "historique_non_borne":
+        return history[-6:]
+    garde: list[dict] = []
+    reste = HISTORIQUE_MAX_CARACTERES
+    for m in reversed(history[-6:]):
+        if reste <= 0:
+            break
+        garde.insert(0, {"role": m["role"], "content": m["content"][-reste:]})
+        reste -= len(garde[0]["content"])
+    return garde
+
+
+def cout_du_releve(releve: Any) -> float | None:
+    """Coût facturé du relevé, tel que `_journal` l'écrit. None : un tarif manque, et le budget compte alors le maximum."""
+    if releve is None:
+        return 0.0
+    from src.eval.multiversion.comptage import Releve, cout_facture
+    instantane = Releve(appels=list(releve.appels))
+    return cout_facture(instantane) if instantane.appels else cout_usd(releve.par_modele())
+
+
+# Après la fin du fil, le flux finit en quelques instants s'il est encore lu. Passé ce délai, l'élève est parti sans que le
+# générateur ait même été lu : l'avis part quand même.
+DELAI_AVIS_QUITTE_S = 30.0
+
+
+def tenter_avis(service: ServiceV2, tour: Tour, cid: str, force_quitte: bool = False) -> None:
+    """Un seul avis par tour, quand le fil est fini ET que sa fin est connue (contrat comptes, section 4)."""
+    from src.api import avis, garde_filtre
+    c = tour.contexte
+    if c is None or not c.avec_billet or tour.avis_parti or not tour.tache.done():
+        return
+    if tour.fin is None:
+        if not force_quitte:
+            return
+        tour.fin = "quitte"
+    tour.avis_parti = True
+    if tour.fin == "quitte" and _sabotage() == "avis_perdu":
+        return
+    try:
+        exc = None if tour.tache.cancelled() else tour.tache.exception()
+        r = tour.tache.result()[0] if not tour.tache.cancelled() and exc is None else {}
+        # Une panne après une détresse reste sensible : `PanneModele` garde la trace (lot C, pipeline.repondre).
+        trace = r.get("trace") or getattr(exc, "trace", None) or {}
+        avis.envoyer(tour_id=c.tour_id, sujet=c.sujet, fin=tour.fin, court_circuit=bool(trace.get("court_circuit")),
+                     erreur=tour.erreur, secours=trace.get("secours") or "aucun", sensible=garde_filtre.sensible(trace),
+                     cout_usd=tour.cout_usd, version=VERSION, latence_s=round(time.perf_counter() - tour.t0, 2))
+    except Exception:  # noqa: BLE001 (le site solde en panne après 10 minutes : jamais fatal)
+        logger.exception("v2 : avis non envoyé (%s)", c.tour_id)
+
+
+def lancer(service: ServiceV2, question: str, cid: str, history: list[dict] | None, contexte: ContexteTour | None = None) -> Tour:
     """Lance le tour dans un fil, AVANT que le flux ne soit lu. Le verrou de la conversation, pris par l'appelant, est
     rendu par ce fil à la fin du tour : même si le client part avant la première trame (générateur jamais lu), le tour
     va au bout et libère la conversation. Sans ça, une conversation resterait occupée jusqu'au redémarrage."""
@@ -573,20 +662,34 @@ def lancer(service: ServiceV2, question: str, cid: str, history: list[dict] | No
         e = e if isinstance(e, dict) else {"moment": "debut", "texte": e}
         loop.call_soon_threadsafe(file.put_nowait, ("etape", e))
 
-    tour = Tour(tache=None, file=file, t0=time.perf_counter())
+    tour = Tour(tache=None, file=file, t0=time.perf_counter(), contexte=contexte)
+    mode = contexte.reservation.mode if contexte is not None else "complet"
 
     def travail():
+        pipeline = classifieur = None
         try:
             client, pipeline = service.fil()
             releve = tour.releve = client.nouveau_releve()
             etat = service.memoire.etat(cid)
             if history and not etat.historique and not etat.messages_eleve:
                 # C4 = a : après une perte d'état (redémarrage, expiration), reprendre les 6 derniers messages du front.
-                etat.historique = [{"role": m["role"], "content": m["content"]} for m in history[-6:]]
+                etat.historique = borner_historique(history)
             # Fournisseur de chaque appel au cerveau (`ClientCerveau`) ; None avec le client Mistral seul.
             fournisseurs = getattr(releve, "fournisseurs", None)
+            if mode != "complet":
+                # Contrat comptes, 3.3 : arrêt juste après le filtre, sans toucher à `src/v2`. Le pipeline est celui de ce fil.
+                from src.api.garde_filtre import GardeFiltre
+                classifieur = pipeline.classifieur
+                pipeline.classifieur = GardeFiltre(classifieur, mode)
             try:
                 r = pipeline.repondre(question, etat, on_etape=on_etape)
+            except ArretFiltre as arret:
+                # Le pipeline a noté le message avant le filtre : il sort de la mémoire, le texte reste dans la barre de l'élève.
+                if etat.messages_eleve and etat.messages_eleve[-1] == question:
+                    etat.messages_eleve.pop()
+                r = ({"reponse": "", "sources": [], "arret": "mur", "aide_mur": filtre_en_panne(arret.scope),
+                      "trace": {"court_circuit": False, "arret": "mur"}}
+                     if arret.arret == "mur" else resultat_aide_seule(question, arret.scope))
             except Exception as exc:
                 exc.usage = releve.par_modele()      # une panne garde ce qu'elle a déjà consommé, pour le journal
                 exc.fournisseurs = fournisseurs
@@ -595,9 +698,27 @@ def lancer(service: ServiceV2, question: str, cid: str, history: list[dict] | No
                 r["fournisseurs_cerveau"] = fournisseurs
             return r, releve.par_modele()
         finally:
+            if classifieur is not None:
+                pipeline.classifieur = classifieur
             service.rendre(cid)
+            if contexte is not None:
+                # À la vraie fin du fil, élève parti ou non : c'est le coût réel qui entre au budget.
+                try:
+                    tour.cout_usd = cout_du_releve(tour.releve)
+                except Exception:  # noqa: BLE001 (coût illisible : `solder` compte alors le maximum, jamais zéro)
+                    logger.exception("v2 : coût du tour illisible")
+                    tour.cout_usd = None
+                contexte.budget.solder(contexte.reservation, tour.cout_usd)
+                if contexte.sujet:
+                    service.rendre_sujet(contexte.sujet)
 
     tour.tache = asyncio.ensure_future(asyncio.to_thread(travail))
+    if contexte is not None and contexte.avec_billet:
+        def fin_du_fil(_t):
+            tenter_avis(service, tour, cid)
+            if tour.fin is None:
+                loop.call_later(DELAI_AVIS_QUITTE_S, tenter_avis, service, tour, cid, True)
+        tour.tache.add_done_callback(fin_du_fil)
     return tour
 
 
@@ -613,6 +734,7 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
             if reste <= 0:
                 yield trame({"type": "error", "error": f"Stream exceeded {budget}s total budget.",
                              "code": "ORIENTIA_TIMEOUT", "request_id": request_id})
+                tour.fin, tour.erreur = "erreur", "ORIENTIA_TIMEOUT"
                 if _sabotage() == "coupure_sans_releve":
                     _journal(request_id, cid, t0, erreur="ORIENTIA_TIMEOUT")
                 else:
@@ -638,12 +760,24 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
             logger.exception("v2 : tour en échec (%s)", request_id)
             yield trame({"type": "error", "error": "Le modèle n'a pas répondu." if code == "MODELE_EN_PANNE"
                          else str(exc)[:200], "code": code, "request_id": request_id})
+            tour.fin, tour.erreur = "erreur", code
             _journal(request_id, cid, t0, usage=getattr(exc, "usage", None), erreur=code,
                      fournisseurs=getattr(exc, "fournisseurs", None), releve=tour.releve)
+            return
+        if r.get("arret") == "mur":
+            # Contrat comptes, 3.2 : trame terminale, comme `error`. Le moteur n'a rien appelé d'autre que le filtre.
+            reservation = tour.contexte.reservation
+            code_mur = ("PAUSE" if reservation.mode == "pause"
+                        else "COMPTE_REQUIS" if reservation.classe == "sans_compte" else "QUOTA_EPUISE")
+            yield trame({"type": "mur", "code": code_mur, "motif": reservation.motif if reservation.mode == "pause" else None,
+                         "aide": bool(r.get("aide_mur")), "request_id": request_id})
+            tour.fin = "mur"
+            _journal(request_id, cid, t0, r=r, usage=usage, releve=tour.releve)
             return
         texte = (r.get("reponse") or "").strip()
         if not texte and _sabotage() != "garde_reponse_vide":
             yield trame({"type": "error", "error": "Réponse vide.", "code": "REPONSE_VIDE", "request_id": request_id})
+            tour.fin, tour.erreur = "erreur", "REPONSE_VIDE"
             _journal(request_id, cid, t0, r=r, usage=usage, erreur="REPONSE_VIDE", releve=tour.releve)
             return
         trace = r["trace"] = r.get("trace") or {}
@@ -679,6 +813,9 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
         if "aide" not in fin_tour:
             ajout.pop("aide", None)
         fin_tour.update(ajout)
+        if tour.contexte is not None and tour.contexte.avec_billet:
+            from src.api.garde_filtre import sensible
+            fin_tour["sensible"] = sensible(trace)   # contrat comptes, 3.2 : seulement avec un billet
         if mesure_cout:
             # Fumée plafonnée (CONTRAT-prod, section 8) : le coût du tour, seulement pour qui le demande avec la clé.
             fin_tour["cout_usd"] = cout_usd(usage)
@@ -717,8 +854,13 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
                     "attribution_fautive": [x["phrase"] for x in
                                             (trace.get("verification_finale") or {}).get("attribution_fautive") or []]}
         yield trame(fin_tour)
+        tour.fin = "aide_seule" if trace.get("arret") == "aide_seule" else "normale"
         _journal(request_id, cid, t0, r=r, usage=usage, releve=tour.releve)
     finally:
+        # Flux quitté avant sa dernière trame : l'élève est parti. Le fil fini, l'avis part (par le rappel du fil sinon).
+        if tour.fin is None:
+            tour.fin = "quitte"
+        tenter_avis(service, tour, cid)
         if not tache.done():
             logger.info(json.dumps({"route": "/v2/answer/stream", "request_id": request_id,
                                     "evenement": "flux_quitte_avant_la_fin_du_tour"}))

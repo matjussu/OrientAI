@@ -54,6 +54,28 @@ def ecarts(sante: dict, attendu: dict) -> list[str]:
     e += ecarts_cerveau(servi.get("cerveau"), attendu.get("cerveaux_permis"))
     e += ecarts_verificateur(servi.get("verificateur"), attendu.get("verificateurs_permis"))
     e += ecarts_limite(servi.get("limite_tour"), attendu.get("echeances_permises"))
+    e += ecarts_comptes(sante)
+    return e
+
+
+def ecarts_comptes(sante: dict) -> list[str]:
+    """Contrat comptes, section 5 : le canary voit le budget. Blocs absents (moteur d'avant L1) : rien à dire."""
+    e = []
+    budget, billet = sante.get("budget"), sante.get("billet")
+    if isinstance(budget, dict):
+        if budget.get("anomalie"):
+            e.append(f"budget : {budget['anomalie']}")
+        if budget.get("sabotage"):
+            e.append(f"levier de test posé : ORIENTIA_SABOTAGE_PROD={budget['sabotage']}")
+        if budget.get("classes_en_pause"):
+            e.append(f"budget du jour : en pause pour {', '.join(budget['classes_en_pause'])} ({budget.get('depense_usd')} USD sur {budget.get('plafond_usd')})")
+    if isinstance(billet, dict):
+        if billet.get("anomalie"):
+            e.append(f"billet : {billet['anomalie']}")
+        if billet.get("sabotage"):
+            e.append(f"levier de test posé : ORIENTIA_SABOTAGE_PROD={billet['sabotage']}")
+        if billet.get("etat") == "exige" and not billet.get("secret"):
+            e.append("billet exigé sans secret : tout est refusé")
     return e
 
 

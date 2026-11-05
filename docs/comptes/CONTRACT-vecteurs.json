@@ -1,0 +1,422 @@
+{
+ "_": "Généré par gen_vecteurs_contrat.py. Ne pas éditer à la main.",
+ "secrets_de_test": {
+  "billet": "secret-de-test-billet-jamais-en-prod",
+  "billet_precedent": "ancien-secret-de-test-billet",
+  "avis": "secret-de-test-avis-jamais-en-prod",
+  "sujet": "secret-de-test-sujet-jamais-en-prod"
+ },
+ "maintenant": 1790000000,
+ "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+ "billets": [
+  {
+   "id": "B1",
+   "cas": "valide, gratuit, complet",
+   "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzkwMDAwMjk1LCJpYXQiOjE3ODk5OTk5OTUsIm1vZGUiOiJjb21wbGV0Iiwic3VqZXQiOiJzdWpldEJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQiIsInRvdXJfaWQiOiJ0b3VyQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQSIsInYiOjF9.Hme8hYSViBH7-GwLbcu5yxfdefGBKNeTVNJFqg4EkSs",
+   "valide": true,
+   "charge": {
+    "v": 1,
+    "tour_id": "tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "sujet": "sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+    "classe": "gratuit",
+    "mode": "complet",
+    "iat": 1789999995,
+    "exp": 1790000295
+   }
+  },
+  {
+   "id": "B2",
+   "cas": "valide, sans compte, quota vide",
+   "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJzYW5zX2NvbXB0ZSIsImV4cCI6MTc5MDAwMDI5NSwiaWF0IjoxNzg5OTk5OTk1LCJtb2RlIjoicXVvdGEiLCJzdWpldCI6InN1amV0QkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCIiwidG91cl9pZCI6InRvdXJBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBIiwidiI6MX0.8XXKe7uAjXMVoow4F8kZrZECxQqop7w-iIYWntqIYp4",
+   "valide": true,
+   "charge": {
+    "v": 1,
+    "tour_id": "tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "sujet": "sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+    "classe": "sans_compte",
+    "mode": "quota",
+    "iat": 1789999995,
+    "exp": 1790000295
+   }
+  },
+  {
+   "id": "B3",
+   "cas": "valide, premium en pause de 40 par jour",
+   "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJwcmVtaXVtIiwiZXhwIjoxNzkwMDAwMjk1LCJpYXQiOjE3ODk5OTk5OTUsIm1vZGUiOiJwYXVzZSIsInN1amV0Ijoic3VqZXRCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkIiLCJ0b3VyX2lkIjoidG91ckFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUEiLCJ2IjoxfQ.Jn84nRKAtmS5SleqE1x58uq4Zcv679o5N5oxvRlFQ5o",
+   "valide": true,
+   "charge": {
+    "v": 1,
+    "tour_id": "tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "sujet": "sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+    "classe": "premium",
+    "mode": "pause",
+    "iat": 1789999995,
+    "exp": 1790000295
+   }
+  },
+  {
+   "id": "B4",
+   "cas": "valide, classe témoin",
+   "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJ0ZW1vaW4iLCJleHAiOjE3OTAwMDAyOTUsImlhdCI6MTc4OTk5OTk5NSwibW9kZSI6ImNvbXBsZXQiLCJzdWpldCI6InN1amV0QkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCIiwidG91cl9pZCI6InRvdXJBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBIiwidiI6MX0.wYxj3abnRVCZNqvEPBlfhew6rKrk_ynCBbZREL-UwTU",
+   "valide": true,
+   "charge": {
+    "v": 1,
+    "tour_id": "tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "sujet": "sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+    "classe": "temoin",
+    "mode": "complet",
+    "iat": 1789999995,
+    "exp": 1790000295
+   }
+  },
+  {
+   "id": "B5",
+   "cas": "signé avec le secret précédent (rotation)",
+   "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzkwMDAwMjk1LCJpYXQiOjE3ODk5OTk5OTUsIm1vZGUiOiJjb21wbGV0Iiwic3VqZXQiOiJzdWpldEJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQiIsInRvdXJfaWQiOiJ0b3VyQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQSIsInYiOjF9.iBHmvgt1GPoVl9-FMx_szTUIHpyByK_eg2CYD9orpx8",
+   "valide": true,
+   "charge": {
+    "v": 1,
+    "tour_id": "tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "sujet": "sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+    "classe": "gratuit",
+    "mode": "complet",
+    "iat": 1789999995,
+    "exp": 1790000295
+   }
+  },
+  {
+   "id": "B6",
+   "cas": "accents dans une valeur : la signature porte sur les octets du corps",
+   "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzkwMDAwMjk1LCJpYXQiOjE3ODk5OTk5OTUsIm1vZGUiOiJjb21wbGV0Iiwibm90ZSI6IsOpdMOpIiwic3VqZXQiOiJzdWpldEJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQiIsInRvdXJfaWQiOiJ0b3VyQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQSIsInYiOjF9.jQavUmc11F0FbfKHKhGoo_YUtciuOitk3nA2ZJHrkds",
+   "valide": true,
+   "charge": {
+    "v": 1,
+    "tour_id": "tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "sujet": "sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+    "classe": "gratuit",
+    "mode": "complet",
+    "iat": 1789999995,
+    "exp": 1790000295,
+    "note": "été"
+   }
+  },
+  {
+   "id": "R1",
+   "cas": "signature fausse",
+   "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzkwMDAwMjk1LCJpYXQiOjE3ODk5OTk5OTUsIm1vZGUiOiJjb21wbGV0Iiwic3VqZXQiOiJzdWpldEJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQiIsInRvdXJfaWQiOiJ0b3VyQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQSIsInYiOjF9.A8xwahZTi039ln0DrvE4fe_89HMYonJxe7RADoByULU",
+   "valide": false,
+   "motif": "signature"
+  },
+  {
+   "id": "R2",
+   "cas": "corps remplacé sous la signature d'un autre",
+   "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJwcmVtaXVtIiwiZXhwIjoxNzkwMDAwMjk1LCJpYXQiOjE3ODk5OTk5OTUsIm1vZGUiOiJjb21wbGV0Iiwic3VqZXQiOiJzdWpldEJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQiIsInRvdXJfaWQiOiJ0b3VyQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQSIsInYiOjF9.Hme8hYSViBH7-GwLbcu5yxfdefGBKNeTVNJFqg4EkSs",
+   "valide": false,
+   "motif": "signature"
+  },
+  {
+   "id": "R3",
+   "cas": "expiré d'une seconde",
+   "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzg5OTk5OTk5LCJpYXQiOjE3ODk5OTk5OTUsIm1vZGUiOiJjb21wbGV0Iiwic3VqZXQiOiJzdWpldEJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQiIsInRvdXJfaWQiOiJ0b3VyQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQSIsInYiOjF9.mdaTDDPV9ebZ_2FmL6FVmmvpnMQs376ZGkdV8ASqzd0",
+   "valide": false,
+   "motif": "expire"
+  },
+  {
+   "id": "R4",
+   "cas": "émis dans le futur au-delà de 30 s",
+   "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzkwMDAwMjk1LCJpYXQiOjE3OTAwMDAwMzEsIm1vZGUiOiJjb21wbGV0Iiwic3VqZXQiOiJzdWpldEJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQiIsInRvdXJfaWQiOiJ0b3VyQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQSIsInYiOjF9.7j_u9WOriclYe8P4qiZ6Oe6S3lmmy5gwbVt0rlWQZG8",
+   "valide": false,
+   "motif": "horloge"
+  },
+  {
+   "id": "R5",
+   "cas": "durée de vie supérieure à 300 s",
+   "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzkwMDAwNDAwLCJpYXQiOjE3ODk5OTk5OTUsIm1vZGUiOiJjb21wbGV0Iiwic3VqZXQiOiJzdWpldEJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQiIsInRvdXJfaWQiOiJ0b3VyQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQSIsInYiOjF9.k-hDyzqfX2to0Lp_V8gR21pw5hggechd2BAX2eWuooQ",
+   "valide": false,
+   "motif": "duree"
+  },
+  {
+   "id": "R6",
+   "cas": "version inconnue",
+   "billet": "v2.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzkwMDAwMjk1LCJpYXQiOjE3ODk5OTk5OTUsIm1vZGUiOiJjb21wbGV0Iiwic3VqZXQiOiJzdWpldEJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQiIsInRvdXJfaWQiOiJ0b3VyQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQSIsInYiOjF9.fSyP46g7AvRRfI4KaKeZ9xwm1Gwx0U62tNfgfKO7ai8",
+   "valide": false,
+   "motif": "forme"
+  },
+  {
+   "id": "R7",
+   "cas": "trois morceaux attendus",
+   "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzkwMDAwMjk1LCJpYXQiOjE3ODk5OTk5OTUsIm1vZGUiOiJjb21wbGV0Iiwic3VqZXQiOiJzdWpldEJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQiIsInRvdXJfaWQiOiJ0b3VyQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQSIsInYiOjF9",
+   "valide": false,
+   "motif": "forme"
+  },
+  {
+   "id": "R8",
+   "cas": "corps illisible",
+   "billet": "v1.cGFzIGR1IGpzb24.SiNW8Sw6WZafQajAGwuhpyL7X_Bi835Za-YeyzTRApU",
+   "valide": false,
+   "motif": "forme"
+  },
+  {
+   "id": "R9",
+   "cas": "classe inconnue",
+   "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJ2aXAiLCJleHAiOjE3OTAwMDAyOTUsImlhdCI6MTc4OTk5OTk5NSwibW9kZSI6ImNvbXBsZXQiLCJzdWpldCI6InN1amV0QkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCIiwidG91cl9pZCI6InRvdXJBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBIiwidiI6MX0.7L-VWepkv4onod0AZgF3mH-LaZA2cXO7oXfPRlzyZJs",
+   "valide": false,
+   "motif": "forme"
+  },
+  {
+   "id": "R10",
+   "cas": "mode absent",
+   "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzkwMDAwMjk1LCJpYXQiOjE3ODk5OTk5OTUsInN1amV0Ijoic3VqZXRCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkIiLCJ0b3VyX2lkIjoidG91ckFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUEiLCJ2IjoxfQ.NkC_U9riRwNXB9GwS6I8e5QBWy7xLdn-v0gKtl3yK44",
+   "valide": false,
+   "motif": "forme"
+  },
+  {
+   "id": "R11",
+   "cas": "sujet mal formé",
+   "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzkwMDAwMjk1LCJpYXQiOjE3ODk5OTk5OTUsIm1vZGUiOiJjb21wbGV0Iiwic3VqZXQiOiJhIGIiLCJ0b3VyX2lkIjoidG91ckFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUEiLCJ2IjoxfQ.HFeMfROjkm8zUKy1FyLpFE-2mIgo7kDTkH45vdcSloM",
+   "valide": false,
+   "motif": "forme"
+  },
+  {
+   "id": "R12",
+   "cas": "conversation différente de celle du corps de la requête",
+   "billet": "v1.eyJjaWQiOiJhdXRyZS1jb252ZXJzYXRpb24tMDAwIiwiY2xhc3NlIjoiZ3JhdHVpdCIsImV4cCI6MTc5MDAwMDI5NSwiaWF0IjoxNzg5OTk5OTk1LCJtb2RlIjoiY29tcGxldCIsInN1amV0Ijoic3VqZXRCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkIiLCJ0b3VyX2lkIjoidG91ckFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUEiLCJ2IjoxfQ.D1iKeCfg0KXZAT00XVkpXXrSgqUFvLTyxghvQnxFodE",
+   "valide": false,
+   "motif": "conversation"
+  }
+ ],
+ "avis": [
+  {
+   "id": "A1",
+   "cas": "valide",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":null,\"fin\":\"normale\",\"latence_s\":21.4,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":1,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=4ca1947100653b5fca62552fa679e67dbffd142131737965c7b2847942c1e8b7",
+   "valide": true
+  },
+  {
+   "id": "A2",
+   "cas": "corps modifié d'un octet",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1835,\"erreur\":null,\"fin\":\"normale\",\"latence_s\":21.4,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":1,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=4ca1947100653b5fca62552fa679e67dbffd142131737965c7b2847942c1e8b7",
+   "valide": false
+  },
+  {
+   "id": "A3",
+   "cas": "horodatage trop ancien (301 s)",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":null,\"fin\":\"normale\",\"latence_s\":21.4,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":1,\"version\":\"v2v\"}",
+   "signature": "t=1789999699,v1=b1e1b8c1eb96501424078975af711fe3e82d79868e2ef9a321b95276c5708f80",
+   "valide": false
+  },
+  {
+   "id": "A4",
+   "cas": "mauvais secret",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":null,\"fin\":\"normale\",\"latence_s\":21.4,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":1,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=cc877773868118abb31a899e5bd3bfe686572e816bd87d0b124a3e80a32b7006",
+   "valide": false
+  }
+ ],
+ "soldes": [
+  {
+   "cas": "question normale répondue",
+   "fin": "normale",
+   "court_circuit": false,
+   "erreur": null,
+   "secours": "aucun",
+   "sensible": false,
+   "commercial": 1,
+   "cout": 1
+  },
+  {
+   "cas": "salutation, identité, hors sujet",
+   "fin": "normale",
+   "court_circuit": true,
+   "erreur": null,
+   "secours": "aucun",
+   "sensible": false,
+   "commercial": 0,
+   "cout": 0
+  },
+  {
+   "cas": "crise",
+   "fin": "normale",
+   "court_circuit": true,
+   "erreur": null,
+   "secours": "aucun",
+   "sensible": true,
+   "commercial": 0,
+   "cout": 0
+  },
+  {
+   "cas": "détresse avec question",
+   "fin": "normale",
+   "court_circuit": false,
+   "erreur": null,
+   "secours": "aucun",
+   "sensible": true,
+   "commercial": 0,
+   "cout": 1
+  },
+  {
+   "cas": "panne du modèle",
+   "fin": "erreur",
+   "court_circuit": false,
+   "erreur": "MODELE_EN_PANNE",
+   "secours": "aucun",
+   "sensible": false,
+   "commercial": 0,
+   "cout": 1
+  },
+  {
+   "cas": "échéance, réponse de secours",
+   "fin": "normale",
+   "court_circuit": false,
+   "erreur": null,
+   "secours": "echeance",
+   "sensible": false,
+   "commercial": 0,
+   "cout": 1
+  },
+  {
+   "cas": "réponse vide",
+   "fin": "erreur",
+   "court_circuit": false,
+   "erreur": "REPONSE_VIDE",
+   "secours": "aucun",
+   "sensible": false,
+   "commercial": 0,
+   "cout": 1
+  },
+  {
+   "cas": "coupure de la route",
+   "fin": "erreur",
+   "court_circuit": false,
+   "erreur": "ORIENTIA_TIMEOUT",
+   "secours": "aucun",
+   "sensible": false,
+   "commercial": 0,
+   "cout": 1
+  },
+  {
+   "cas": "élève parti avant la fin",
+   "fin": "quitte",
+   "court_circuit": false,
+   "erreur": null,
+   "secours": "aucun",
+   "sensible": false,
+   "commercial": 0,
+   "cout": 1
+  },
+  {
+   "cas": "élève parti sur une salutation",
+   "fin": "quitte",
+   "court_circuit": true,
+   "erreur": null,
+   "secours": "aucun",
+   "sensible": false,
+   "commercial": 0,
+   "cout": 0
+  },
+  {
+   "cas": "arrêté au filtre, mur",
+   "fin": "mur",
+   "court_circuit": false,
+   "erreur": null,
+   "secours": "aucun",
+   "sensible": false,
+   "commercial": 0,
+   "cout": 0
+  },
+  {
+   "cas": "détresse en pause, aide seule sans cerveau",
+   "fin": "aide_seule",
+   "court_circuit": false,
+   "erreur": null,
+   "secours": "aucun",
+   "sensible": true,
+   "commercial": 0,
+   "cout": 0
+  }
+ ],
+ "sujets": [
+  {
+   "entree": "compte:7f3a9c10-0000-4000-8000-000000000001",
+   "sujet": "i8PQfxk3K9MnV3G1ji9IyHQqL2Ufpwwy",
+   "tour_cle": "a1b2c3d4-0000-4000-8000-00000000000a",
+   "tour_id": "uAw_EU5vulEh3ry46XwHwCqIofatY7C8"
+  },
+  {
+   "entree": "visiteur:9d2b7e44-0000-4000-8000-000000000002",
+   "sujet": "BaeZMmgQwOf0ZrcsqC-cYOCt8vhL-Tym",
+   "tour_cle": "a1b2c3d4-0000-4000-8000-00000000000a",
+   "tour_id": "D2cSbNe6OqH13ZZE5pinvucQ0rzloT8Y"
+  }
+ ],
+ "murs": [
+  {
+   "mode": "quota",
+   "classe": "gratuit",
+   "filtre": "normal",
+   "via": "llm",
+   "trame": {
+    "type": "mur",
+    "code": "QUOTA_EPUISE",
+    "motif": null,
+    "aide": false
+   }
+  },
+  {
+   "mode": "quota",
+   "classe": "gratuit",
+   "filtre": "en_panne",
+   "via": "fallback_in_scope",
+   "trame": {
+    "type": "mur",
+    "code": "QUOTA_EPUISE",
+    "motif": null,
+    "aide": true
+   }
+  },
+  {
+   "mode": "pause",
+   "classe": "gratuit",
+   "filtre": "normal",
+   "via": "llm",
+   "trame": {
+    "type": "mur",
+    "code": "PAUSE",
+    "motif": "budget",
+    "aide": false
+   }
+  },
+  {
+   "mode": "pause",
+   "classe": "gratuit",
+   "filtre": "en_panne",
+   "via": "fallback_in_scope",
+   "trame": {
+    "type": "mur",
+    "code": "PAUSE",
+    "motif": "budget",
+    "aide": true
+   }
+  },
+  {
+   "mode": "quota",
+   "classe": "sans_compte",
+   "filtre": "en_panne",
+   "via": "fallback_in_scope",
+   "trame": {
+    "type": "mur",
+    "code": "COMPTE_REQUIS",
+    "motif": null,
+    "aide": true
+   }
+  }
+ ]
+}

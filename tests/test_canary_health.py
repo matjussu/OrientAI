@@ -76,3 +76,15 @@ def test_bloc_ecriture_absent_rougit_seulement_si_le_fichier_l_exige():
 def test_le_fichier_exige_le_bloc_depuis_le_deploiement_de_c5():
     # Drapeau levé après le déploiement de #277 (e1ecab20, 16/10 13:31Z) : la prod sert le bloc.
     assert ATT["exige_signalements_ecriture"] is True
+
+
+def test_canary_voit_le_budget_et_le_billet():
+    from scripts.prod.canary_health import ecarts_comptes
+    assert ecarts_comptes({}) == []     # moteur d'avant L1 : rien à dire
+    sain = {"budget": {"anomalie": None, "sabotage": None, "classes_en_pause": []}, "billet": {"etat": "exige", "secret": True, "anomalie": None, "sabotage": None}}
+    assert ecarts_comptes(sain) == []
+    assert "pause" in ecarts_comptes({"budget": {"classes_en_pause": ["gratuit"], "depense_usd": 24, "plafond_usd": 30}})[0]
+    assert "levier" in ecarts_comptes({"budget": {"sabotage": "budget_inerte"}})[0]
+    assert "illisible" in ecarts_comptes({"budget": {"anomalie": "illisible"}})[0]
+    assert "levier" in ecarts_comptes({"billet": {"sabotage": "billet_non_verifie"}})[0]
+    assert "sans secret" in ecarts_comptes({"billet": {"etat": "exige", "secret": False}})[0]
