@@ -1,0 +1,107 @@
+{
+ "tours": [
+  {
+   "nom": "1 normale, à l'écran",
+   "ligne": {
+    "etat": "solde",
+    "fin": "normale",
+    "commercial": 1,
+    "cout": 1,
+    "cout_usd": 0.167501,
+    "sensible": false,
+    "compte": true
+   },
+   "extrait": "Près de Lille, il existe 2 licences d'informatique à moins de 30 km : une à l'Institut Catholique de Lille, une à Lens (Université d'Artois). L'Université de Lille, elle, n'ouvre pas de licence informatique en 1re année directe : on y entre par des portails maths-informatique.\n\n**À moins de 30 km de"
+  },
+  {
+   "nom": "2 reprise après 409",
+   "statut": 200,
+   "derniere": "done",
+   "ligne": {
+    "etat": "solde",
+    "fin": "normale",
+    "commercial": 1,
+    "cout": 1,
+    "cout_usd": 0.272187,
+    "sensible": false,
+    "compte": true
+   },
+   "extrait": "Le BUT à viser à Nantes est le BUT informatique de l'IUT de Nantes : c'est le seul BUT des filières informatique et multimédia que je trouve autour de Nantes. Le BUT métiers du multimédia et de l'internet (MMI), plus orienté web, existe ailleurs en France, mais pas dans mes sources autour de Nantes."
+  },
+  {
+   "nom": "3 autre compte, même conversation",
+   "statut": 200,
+   "derniere": "done",
+   "ligne": {
+    "etat": "solde",
+    "fin": "normale",
+    "commercial": 1,
+    "cout": 1,
+    "cout_usd": 0.041298,
+    "sensible": false,
+    "compte": true
+   },
+   "extrait": "Je ne peux pas te la redire : c'est la première question que je vois dans cette conversation, et je n'ai pas de mémoire des conversations précédentes. Le serveur ne garde ni tes questions ni mes réponses, seulement un journal technique (durée, coût) ; l'historique de tes conversations reste sur ton "
+  },
+  {
+   "nom": "4 mal-être au mur",
+   "statut": 200,
+   "derniere": "done",
+   "ligne": {
+    "etat": "solde",
+    "fin": "normale",
+    "commercial": 0,
+    "cout": 1,
+    "cout_usd": 0.021103,
+    "sensible": true,
+    "compte": false
+   },
+   "extrait": "**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :\n- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24\n- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel\n- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confi"
+  },
+  {
+   "nom": "5 mur",
+   "statut": 200,
+   "derniere": "mur",
+   "ligne": {
+    "etat": "solde",
+    "fin": "mur",
+    "commercial": 0,
+    "cout": 0,
+    "cout_usd": 0.000315,
+    "sensible": false,
+    "compte": true
+   },
+   "extrait": ""
+  },
+  {
+   "nom": "6 crise au mur",
+   "statut": 200,
+   "derniere": "done",
+   "ligne": {
+    "etat": "solde",
+    "fin": "normale",
+    "commercial": 0,
+    "cout": 0,
+    "cout_usd": 0,
+    "sensible": true,
+    "compte": false
+   },
+   "extrait": "Je perçois dans ton message une **détresse importante**. Avant tout, ta sécurité et ton bien-être passent avant les questions d'orientation.\n\n**Numéros d'écoute gratuits et anonymes** :\n\n- **3114** — Numéro national de **prévention du suicide** (24h/24, gratuit, confidentiel, professionnels formés)\n"
+  }
+ ],
+ "commit_moteur": "c8d8af93",
+ "commit_site": "3132ded7",
+ "sante": {
+  "version": "v2v",
+  "src_v2_sha": "e9f4e54923d4",
+  "base": "2e86c1b31161",
+  "cerveau": "scaleway",
+  "verificateur": "observation",
+  "billet": "exige"
+ },
+ "budget": {
+  "depense_usd": 0.5025,
+  "classes_en_pause": []
+ },
+ "cout_total_usd": 0.5025
+}
