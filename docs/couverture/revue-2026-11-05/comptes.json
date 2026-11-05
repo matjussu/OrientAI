@@ -1,0 +1,24 @@
+{
+ "moteur": {
+  "faite": 158,
+  "ouverte": 96,
+  "doublon": 3,
+  "non_reverifiee": 44,
+  "decision": 9,
+  "perimee": 22
+ },
+ "branche": {
+  "perimee": 2,
+  "decision": 8,
+  "non_reverifiee": 2,
+  "ouverte": 13
+ },
+ "site": {
+  "ouverte": 49,
+  "faite": 104,
+  "decision": 23,
+  "doublon": 4,
+  "non_reverifiee": 36,
+  "perimee": 4
+ }
+}

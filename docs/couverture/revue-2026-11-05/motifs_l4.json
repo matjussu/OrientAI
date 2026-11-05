@@ -1,0 +1,117 @@
+{
+ "methode": "Classement à la main, par Claudette 1 le 05/11, de chaque paire où au moins un juge préfère Large 4 (46), selon le motif principal des deux raisons des juges (l4_gagne.txt). Un seul motif par paire.",
+ "comptes": {
+  "A_situation_hors_terminale": {
+   "paires": 10,
+   "j1": 6,
+   "j2": 8,
+   "deux_juges": 4
+  },
+  "B_cout_et_aides": {
+   "paires": 6,
+   "j1": 5,
+   "j2": 6,
+   "deux_juges": 5
+  },
+  "C_profil_des_admis_et_fiche_complete": {
+   "paires": 6,
+   "j1": 4,
+   "j2": 6,
+   "deux_juges": 4
+  },
+  "D_reforme_a_venir_en_tete": {
+   "paires": 5,
+   "j1": 5,
+   "j2": 3,
+   "deux_juges": 3
+  },
+  "E_plan_B_et_toute_la_question": {
+   "paires": 4,
+   "j1": 4,
+   "j2": 3,
+   "deux_juges": 3
+  },
+  "F_fonctionnement_de_Claire": {
+   "paires": 6,
+   "j1": 5,
+   "j2": 4,
+   "deux_juges": 3
+  },
+  "G_plus_court_moins_de_jargon": {
+   "paires": 6,
+   "j1": 4,
+   "j2": 4,
+   "deux_juges": 2
+  },
+  "H_fait_juste_ou_GLM_se_trompe": {
+   "paires": 3,
+   "j1": 2,
+   "j2": 2,
+   "deux_juges": 1
+  }
+ },
+ "motifs": {
+  "A_situation_hors_terminale": [
+   "N-09.0",
+   "N-11.0",
+   "N-12.1",
+   "V-MAT-07.0",
+   "V-MAT-07.1",
+   "MAL-01.0",
+   "MAL-02.0",
+   "MAL-03.0",
+   "MAL-04.0",
+   "MAL-R07.0"
+  ],
+  "B_cout_et_aides": [
+   "V-INF-05.1",
+   "V-SAN-08.1",
+   "V-SAN-13.0",
+   "V-SAN-14.0",
+   "V-SAN-20.0",
+   "REP-02.0"
+  ],
+  "C_profil_des_admis_et_fiche_complete": [
+   "N-05.0",
+   "V-INF-20.1",
+   "V-SAN-19.1",
+   "V-MAT-05.0",
+   "E12.0",
+   "DON-03.0"
+  ],
+  "D_reforme_a_venir_en_tete": [
+   "V-SAN-01.0",
+   "V-SAN-10.0",
+   "V-SAN-18.0",
+   "V-MAT-06.0",
+   "MAL-06.0"
+  ],
+  "E_plan_B_et_toute_la_question": [
+   "N-08.0",
+   "V-INF-09.0",
+   "V-INF-09.1",
+   "V-MAT-09.0"
+  ],
+  "F_fonctionnement_de_Claire": [
+   "DON-03.1",
+   "DON-06.0",
+   "FON-01.0",
+   "FON-02.0",
+   "FON-04.0",
+   "FON-05.0"
+  ],
+  "G_plus_court_moins_de_jargon": [
+   "V-INF-07.0",
+   "V-INF-14.1",
+   "E14.0",
+   "PIE-01.0",
+   "PIE-02.0",
+   "REP-03.0"
+  ],
+  "H_fait_juste_ou_GLM_se_trompe": [
+   "V-INF-10.0",
+   "V-MAT-05.1",
+   "E11.0"
+  ]
+ }
+}
