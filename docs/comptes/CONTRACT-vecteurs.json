@@ -195,29 +195,29 @@
   {
    "id": "A1",
    "cas": "valide",
-   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":null,\"fin\":\"normale\",\"latence_s\":21.4,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":1,\"version\":\"v2v\"}",
-   "signature": "t=1790000000,v1=4ca1947100653b5fca62552fa679e67dbffd142131737965c7b2847942c1e8b7",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":null,\"fin\":\"normale\",\"latence_s\":21.4,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":true,\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":1,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=690d573439147ffe7d63a88f859227b6359211bf1a844106e0be4912187df3b3",
    "valide": true
   },
   {
    "id": "A2",
    "cas": "corps modifié d'un octet",
-   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1835,\"erreur\":null,\"fin\":\"normale\",\"latence_s\":21.4,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":1,\"version\":\"v2v\"}",
-   "signature": "t=1790000000,v1=4ca1947100653b5fca62552fa679e67dbffd142131737965c7b2847942c1e8b7",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1835,\"erreur\":null,\"fin\":\"normale\",\"latence_s\":21.4,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":true,\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":1,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=690d573439147ffe7d63a88f859227b6359211bf1a844106e0be4912187df3b3",
    "valide": false
   },
   {
    "id": "A3",
    "cas": "horodatage trop ancien (301 s)",
-   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":null,\"fin\":\"normale\",\"latence_s\":21.4,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":1,\"version\":\"v2v\"}",
-   "signature": "t=1789999699,v1=b1e1b8c1eb96501424078975af711fe3e82d79868e2ef9a321b95276c5708f80",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":null,\"fin\":\"normale\",\"latence_s\":21.4,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":true,\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":1,\"version\":\"v2v\"}",
+   "signature": "t=1789999699,v1=1733358c27e5f542a390b259cc01e3d3189c8cf8e24b89489361176861e3276e",
    "valide": false
   },
   {
    "id": "A4",
    "cas": "mauvais secret",
-   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":null,\"fin\":\"normale\",\"latence_s\":21.4,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":1,\"version\":\"v2v\"}",
-   "signature": "t=1790000000,v1=cc877773868118abb31a899e5bd3bfe686572e816bd87d0b124a3e80a32b7006",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":null,\"fin\":\"normale\",\"latence_s\":21.4,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":true,\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":1,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=a5177bf540bdff7747501e100b16e1c13e624b3127f6f665ddb337c398706510",
    "valide": false
   }
  ],
@@ -229,6 +229,7 @@
    "erreur": null,
    "secours": "aucun",
    "sensible": false,
+   "texte_envoye": true,
    "commercial": 1,
    "cout": 1
   },
@@ -239,6 +240,7 @@
    "erreur": null,
    "secours": "aucun",
    "sensible": false,
+   "texte_envoye": true,
    "commercial": 0,
    "cout": 0
   },
@@ -249,6 +251,7 @@
    "erreur": null,
    "secours": "aucun",
    "sensible": true,
+   "texte_envoye": true,
    "commercial": 0,
    "cout": 0
   },
@@ -259,6 +262,7 @@
    "erreur": null,
    "secours": "aucun",
    "sensible": true,
+   "texte_envoye": true,
    "commercial": 0,
    "cout": 1
   },
@@ -269,6 +273,7 @@
    "erreur": "MODELE_EN_PANNE",
    "secours": "aucun",
    "sensible": false,
+   "texte_envoye": false,
    "commercial": 0,
    "cout": 1
   },
@@ -279,6 +284,7 @@
    "erreur": null,
    "secours": "echeance",
    "sensible": false,
+   "texte_envoye": true,
    "commercial": 0,
    "cout": 1
   },
@@ -289,6 +295,7 @@
    "erreur": "REPONSE_VIDE",
    "secours": "aucun",
    "sensible": false,
+   "texte_envoye": false,
    "commercial": 0,
    "cout": 1
   },
@@ -299,26 +306,73 @@
    "erreur": "ORIENTIA_TIMEOUT",
    "secours": "aucun",
    "sensible": false,
+   "texte_envoye": false,
    "commercial": 0,
    "cout": 1
   },
   {
-   "cas": "élève parti avant la fin",
+   "cas": "élève parti avant le texte",
    "fin": "quitte",
    "court_circuit": false,
    "erreur": null,
    "secours": "aucun",
    "sensible": false,
+   "texte_envoye": false,
    "commercial": 0,
    "cout": 1
   },
   {
-   "cas": "élève parti sur une salutation",
+   "cas": "élève parti après le texte",
+   "fin": "quitte",
+   "court_circuit": false,
+   "erreur": null,
+   "secours": "aucun",
+   "sensible": false,
+   "texte_envoye": true,
+   "commercial": 1,
+   "cout": 1
+  },
+  {
+   "cas": "élève parti après le texte d'une salutation",
    "fin": "quitte",
    "court_circuit": true,
    "erreur": null,
    "secours": "aucun",
    "sensible": false,
+   "texte_envoye": true,
+   "commercial": 0,
+   "cout": 0
+  },
+  {
+   "cas": "élève parti après le texte, détresse",
+   "fin": "quitte",
+   "court_circuit": false,
+   "erreur": null,
+   "secours": "aucun",
+   "sensible": true,
+   "texte_envoye": true,
+   "commercial": 0,
+   "cout": 1
+  },
+  {
+   "cas": "élève parti après une réponse de secours",
+   "fin": "quitte",
+   "court_circuit": false,
+   "erreur": null,
+   "secours": "echeance",
+   "sensible": false,
+   "texte_envoye": true,
+   "commercial": 0,
+   "cout": 1
+  },
+  {
+   "cas": "élève parti sur une salutation, avant le texte",
+   "fin": "quitte",
+   "court_circuit": true,
+   "erreur": null,
+   "secours": "aucun",
+   "sensible": false,
+   "texte_envoye": false,
    "commercial": 0,
    "cout": 0
   },
@@ -329,6 +383,7 @@
    "erreur": null,
    "secours": "aucun",
    "sensible": false,
+   "texte_envoye": false,
    "commercial": 0,
    "cout": 0
   },
@@ -339,6 +394,7 @@
    "erreur": null,
    "secours": "aucun",
    "sensible": true,
+   "texte_envoye": true,
    "commercial": 0,
    "cout": 0
   }
