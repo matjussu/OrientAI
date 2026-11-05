@@ -39,6 +39,7 @@ En-tête sur `POST /v2/answer/stream` et `POST /v2/court` : `X-Clairiere-Billet:
 | `classe` | `sans_compte`, `gratuit`, `premium`, `temoin` | ordre de pause du budget |
 | `mode` | `complet`, `quota`, `pause` | section 3.3 |
 | `motif_pause` | `quarante`, `blocage`, `indisponible`, absent | facultatif, recopié dans la trame `mur` si `mode` vaut `pause`. Absent : `budget` |
+| `sans_cerveau` | `true`, absent | facultatif, section 3.3 : en mode `quota`, un mal-être reçoit l'aide seule. Sans effet dans les autres modes. Pas de vecteur : `tests/api/test_revue_froid.py` |
 | `iat`, `exp` | secondes Unix | `exp` passé : `expire`. `iat` à plus de 30 s dans le futur : `horloge`. `exp - iat` > 300 : `duree` |
 
 Champ inconnu : ignoré. Vecteurs : B1 à B6 (valides), R1 à R12 (refus, avec le motif attendu).
@@ -57,7 +58,7 @@ Le navigateur tire un `tour_cle` (UUID) **par question**, et le renvoie à l'ide
 
 - C'est aussi le `x-request-id` envoyé au moteur, donc le `done.tour_id` déjà lu par les signalements (contrat C3). Une seule identité par tour.
 - Le navigateur le connaît sans que le relais ait à le lui dire : il a `tour_cle`, le titre le passe tel quel (section 5).
-- `tour_cle` absent : le relais rend 400 `VALIDATION_ERROR`. **Sauf pendant le déploiement de L1** : voir la procédure de la PR.
+- `tour_cle` absent (onglet ouvert avant le déploiement) : le relais en tire une, le tour part quand même. Sa reprise après 409 sera un autre tour : la réservation est rendue à chaque 409, donc rien n'est consommé deux fois.
 
 ### 2.3 Refus par le moteur
 
@@ -118,6 +119,8 @@ Le filtre tourne **toujours**, quel que soit le mode. C'est la décision D13 = A
 Le budget du jour atteint pour la classe vaut `pause`, motif `budget`. **Le message de détresse reste servi dans toutes les cases.** Falsifié par
 vecteur planté sur chaque case.
 
+**`sans_cerveau` (revue du 05/11) :** un visiteur au mur n'a ni compteur de coût utile ni lendemain, et sans cookie il est un sujet neuf à chaque appel. La case « mal-être en `quota` » ouvrait donc le cerveau sans borne. Au-delà de `CLAIRIERE_VISITEURS_PAR_ADRESSE` tours au mur par adresse et par jour, le billet porte `sans_cerveau` et cette case devient l'aide seule, comme en `pause` (D1). Le mur et la crise ne changent pas.
+
 **Aide seule :** trames `sources` vide, `token` portant le texte de `placer_aide("", ...)`, `done` avec `court_circuit: true`, `aide`, `sensible: true`.
 
 **Si le filtre tombe en panne** (`routeur.py`, `_sans_modele`, lu le 05/11) : une regex vitale ou de mal-être donne la crise seule, servie dans tous les modes. Sans regex, le message retombe sur
@@ -138,9 +141,12 @@ En une transaction, atomique par condition dans l'écriture (étude v2, 7.3) :
 | Compteur de coût à 40 ou plus sur la journée | classe du compte, mode `pause`, motif porté par `pauses` |
 | Compte bloqué | classe du compte, mode `pause`, motif `blocage` |
 | Base injoignable | classe `sans_compte`, mode `pause`, motif `indisponible`, sujet par adresse, sans réservation. **Le filtre tourne : la détresse reste servie, rien ne part au cerveau sans compter** |
+| Sans compte, plus de `CLAIRIERE_VISITEURS_PAR_MINUTE` (30, supposé) appels par adresse et par minute | **Aucun appel au moteur.** Le relais rend lui-même la trame `mur`, code `PAUSE`, motif `indisponible`, `aide: true`, en `text/event-stream`. Le filtre ne peut plus dire s'il s'agit d'une détresse : l'encart d'aide est donc à l'écran, comme quand le filtre est en panne (3.3) |
 
-**Reprise :** `tours` est unique sur (`sujet`, `tour_cle`). Un 409 du moteur rend la réservation (état `rendu`), la tentative suivante la reprend de
+**Reprise :** `tours` est unique sur (`sujet`, `tour_cle`). Un 409 de verrou du moteur rend la réservation (état `rendu`), la tentative suivante la reprend de
 façon atomique, avec le quota du moment. Elle ne consomme jamais deux fois. Un tour déjà `lance` ou `solde` rejoué rend 409 `BILLET_DEJA_UTILISE`.
+
+**Ce qui ne rend jamais la réservation (revue du 05/11) :** le 409 `BILLET_DEJA_UTILISE` du moteur, car ce même tour est lancé par un envoi parti en même temps ; et l'élève qui coupe pendant que le relais attend le moteur, qui a pu lancer le tour. Un avis reçu sur un tour `rendu` fait foi : ce que le tour a coûté se recompte, sans condition de plafond.
 
 ## 4. L'avis de fin de tour (moteur vers site)
 
@@ -171,14 +177,14 @@ avis solde, les suivants ne changent rien.** Un avis arrivé après le solde de 
 
 ### 4.2 `sensible`
 
-Vrai si `filtre.label == "urgent"` ou `filtre.mal_etre` vaut `leger` ou `fort` (D4 : crise, fort et léger, toute la conversation).
+Vrai si `filtre.label == "urgent"` ou `filtre.mal_etre` vaut `leger` ou `fort` (D4 : crise, fort et léger, toute la conversation). **Vrai aussi quand le filtre n'a rien pu dire** (`via = fallback_in_scope`, ou réponse illisible, section 3.3) : personne ne peut dire que ce n'était pas une détresse, et ce qu'on ignore ne va pas en base (revue du 05/11). Un tour qui casse après le filtre garde ce que le filtre a dit, quelle que soit l'exception.
 
 ### 4.3 Le solde : la règle, dans un seul fichier de chaque côté
 
 `commercial` = 1 si et seulement si `fin == normale`, pas de `court_circuit`, pas d'`erreur`, `secours == aucun`, pas `sensible`.
 `cout` = 1 sauf si `fin` vaut `mur` ou `aide_seule`, ou si `court_circuit` est vrai. Table complète : vecteurs `soldes` (12 cas).
 
-Conséquence, D2 : une question arrêtée ne compte pas pour l'élève et compte dans le coût.
+Conséquence, D2 : une question arrêtée ne compte pas pour l'élève et compte dans le coût. **Le plafond par adresse et le plafond global suivent `cout`, pas `commercial`** : ils bornent la dépense (revue du 05/11). Un avis perdu sur un tour lancé (solde de panne) rend la question à l'élève, et garde le compteur de coût et les plafonds.
 
 ## 5. Budget, titre, résumé
 
@@ -200,7 +206,7 @@ Conséquence, D2 : une question arrêtée ne compte pas pour l'élève et compte
 Réponse `{ "texte": "...", "modele": "...", "cout_usd": ... }`.
 
 - `titre` : le `tour_id` du billet doit avoir lancé un tour, il y a moins de 10 minutes, jamais titré. Sinon 409 `BILLET_DEJA_UTILISE` ou 403 `TOUR_INCONNU`.
-- `resume` : au plus 5 par jour et par sujet (supposé), tant que Rendez-vous est visible en prod. `tour_id` libre.
+- `resume` : au plus 5 par jour et par sujet (supposé), tant que Rendez-vous est visible en prod. `tour_id` libre. **Sujet du résumé : le compte, sinon toujours l'adresse** (revue du 05/11) : un cookie de visiteur s'obtient d'un simple appel.
 - Budget atteint : 429 `PAUSE`. Le site garde alors la question coupée, comme aujourd'hui en cas d'échec.
 - **Le titre part à la première trame du flux**, pas avant : le moteur ne le connaît qu'une fois le tour lancé. Il reste affiché à la fin du tour.
 
@@ -271,13 +277,17 @@ Tables pour C2 : `droits`, `evenements_stripe`, `liens_parent`, `campagnes`, `co
 
 ### 7.2 Conversations
 
-`PUT /v1/conversations/:id` : `{ donnees: <JSON accepté par StoredConversationSchema>, modifie_le: ISO }`. Réponse 200, ou **423 `TOUR_EN_ATTENTE`** si le dernier tour n'a pas d'avis (l'appelant réessaie), ou **409 `CONVERSATION_SENSIBLE`**, définitif : le site la marque locale et n'écrit plus. Dernier écrit gagnant, plafond de 50.
+`PUT /v1/conversations/:id` : `{ donnees: <JSON accepté par StoredConversationSchema>, modifie_le: ISO }`. Réponse 200, ou **423 `TOUR_EN_ATTENTE`** si le dernier tour n'a pas d'avis (l'appelant réessaie), ou **409 `CONVERSATION_SENSIBLE`**, définitif : le site la marque locale et n'écrit plus, ou **410 `CONVERSATION_EFFACEE`**, définitif, même geste : elle a été effacée depuis un autre appareil, ou existait avant un « tout effacer ». Dernier écrit gagnant, plafond de 50.
 
-Une conversation sensible n'est jamais en base : dès l'avis `sensible: true`, la ligne est **supprimée**, et `conversations_sensibles` garde le seul hachage de l'id, pour refuser les écritures suivantes.
+Une conversation sensible n'est jamais en base : dès l'avis `sensible: true`, la ligne est **supprimée**. **Aucune trace ne relie l'élève à la détresse (revue du 05/11) :** `conversations_sensibles` ne garde qu'une clé opaque, HMAC du hachage de l'id par `CLAIRIERE_SUJET_SECRET`, sans colonne de compte, et la ligne de `tours` perd son compte, son sujet, sa conversation et son adresse. Cette clé vaut aussi pour une détresse posée avant l'inscription.
+
+**Une question sans réponse ne s'écrit jamais (revue du 05/11) :** le serveur la retire avant de chiffrer. Moteur en panne, mur, flux coupé : elle n'a peut-être jamais vu le filtre, et rien ne dirait que c'était une détresse. Une réponse arrivée porte ses marques : `crise`, `aide`, ou `sensible` si le filtre est resté muet (section 4.2). L'avis perdu ne change donc rien à cette garantie.
+
+**Effacer (revue du 05/11) :** le navigateur appelle `DELETE`, et rejoue avant toute relecture ce qui n'est pas passé (`effacerSurLeServeur`). Le hachage de l'id reste tant que vit le compte, 2 000 au plus par compte.
 
 ## 8. Codes d'erreur à ajouter à `ApiErrorSchema`
 
-`COMPTE_REQUIS`, `QUOTA_EPUISE`, `PAUSE`, `COMPTE_OCCUPE`, `BILLET_INVALIDE`, `BILLET_DEJA_UTILISE`, `TOUR_INCONNU`, `ONBOARDING_REQUIS`, `AGE_REFUSE`, `SESSION_REQUISE`, `CONVERSATION_SENSIBLE`, `TOUR_EN_ATTENTE`, `CODE_INVALIDE`, `CODE_EXPIRE`, `TROP_D_ESSAIS`, `TROP_DE_CODES`.
+`COMPTE_REQUIS`, `QUOTA_EPUISE`, `PAUSE`, `COMPTE_OCCUPE`, `BILLET_INVALIDE`, `BILLET_DEJA_UTILISE`, `TOUR_INCONNU`, `ONBOARDING_REQUIS`, `AGE_REFUSE`, `SESSION_REQUISE`, `CONVERSATION_SENSIBLE`, `CONVERSATION_EFFACEE`, `TOUR_EN_ATTENTE`, `CODE_INVALIDE`, `CODE_EXPIRE`, `TROP_D_ESSAIS`, `TROP_DE_CODES`.
 
 C'est C1 qui les ajoute dans `src/lib/api/schemas.ts`, premier commit sur le site, avec `mur` et `tour_cle`. `fluxAvecReprise` traite `COMPTE_OCCUPE` comme `CONVERSATION_OCCUPEE`.
 
@@ -310,3 +320,4 @@ C'est C1 qui les ajoute dans `src/lib/api/schemas.ts`, premier commit sur le sit
 - **Vercel Preview protégée :** l'avis du moteur vers une préversion protégée n'a pas été essayé (supposé : jeton de contournement). Le faux moteur couvre le local.
 - **Délais de l'avis et plafond de 20 tours en vol :** supposés.
 - **Stripe :** rien ne dépend de lui dans ce contrat, hormis les signatures de `droits.ts`.
+- **Mémoire du moteur après un effacement :** l'état d'une conversation reste en mémoire jusqu'à 2 h après le dernier tour. Depuis la revue du 05/11 il n'est plus lisible que par son sujet (clé `sujet:cid`), mais rien ne l'efface plus tôt. Le site n'appelle pas le moteur à l'effacement.

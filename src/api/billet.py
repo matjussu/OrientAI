@@ -55,6 +55,7 @@ class Billet:
     classe: str
     mode: str
     motif_pause: str | None
+    sans_cerveau: bool = False
 
 
 def etat_verification() -> dict:
@@ -118,7 +119,7 @@ def verifier(brut: str, cid: str, maintenant: float | None = None, controler_cid
         raise BilletRefuse("duree")
     if controler_cid and c["cid"] != cid:
         raise BilletRefuse("conversation")
-    return Billet(c["tour_id"], c["sujet"], c["cid"], c["classe"], c["mode"], motif)
+    return Billet(c["tour_id"], c["sujet"], c["cid"], c["classe"], c["mode"], motif, c.get("sans_cerveau") is True)
 
 
 def signer(charge: dict, secret: str | None = None) -> str:
