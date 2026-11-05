@@ -41,6 +41,9 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 
+from src.api import billet as billets
+from src.api import budget as budgets
+from src.api import court as courts
 from src.api import fiches as fiches_base
 from src.api import signalements
 from src.api import v2 as service_v2
@@ -75,6 +78,10 @@ _MISTRAL_TIMEOUT_MS = 25_000
 _v2: "service_v2.ServiceV2 | None" = None
 _v2_raison: str | None = "non démarré"
 _controle_cle = ControleCle()
+# Contrat comptes, docs/comptes/CONTRACT.md : budget du jour, tours lancés par un billet, résumés par sujet.
+_budget = budgets.Budget()
+_tours = billets.RegistreTours()
+_resumes = courts.CompteurResumes()
 
 # ───────────────────────────── Lifespan ─────────────────────────────────────
 
@@ -163,6 +170,9 @@ async def verify_bearer(authorization: str | None = Header(default=None)):
 _RATE_LIMIT_WINDOW_S = 60
 _RATE_LIMIT_MAX = 10
 _rate_buckets: dict[str, deque[float]] = defaultdict(deque)
+# Un visiteur sans cookie est un sujet neuf à chaque appel : sans purge, une clé de plus par requête pour toute la vie du processus.
+_RATE_PURGE_TOUS = 1000
+_rate_appels = 0
 
 
 def _client_ip(request: Request) -> str:
@@ -173,11 +183,18 @@ def _client_ip(request: Request) -> str:
     return request.client.host if request.client else "anon"
 
 
-def _check_rate_limit(request: Request, prefixe: str = "", maximum: int | None = None) -> None:
+def _check_rate_limit(request: Request, prefixe: str = "", maximum: int | None = None, sujet: str | None = None) -> None:
     """Raise 429 si l'IP a dépassé son quota fenêtre glissante. `prefixe` sépare le compteur d'une route (les fiches
-    du panneau ne doivent pas entamer le quota de la conversation)."""
-    ip = _client_ip(request)
+    du panneau ne doivent pas entamer le quota de la conversation). `sujet` (billet) remplace l'adresse : le relais ne
+    transmet pas celle de l'élève, le moteur y verrait Vercel pour tout le monde (B368, supposé, non mesuré)."""
+    global _rate_appels
+    ip = f"sujet:{sujet}" if sujet else _client_ip(request)
     now = time.monotonic()
+    _rate_appels += 1
+    if _rate_appels >= _RATE_PURGE_TOUS:
+        _rate_appels = 0
+        for cle in [c for c, b in _rate_buckets.items() if not b or b[-1] < now - _RATE_LIMIT_WINDOW_S]:
+            del _rate_buckets[cle]
     bucket = _rate_buckets[prefixe + ip]
     limite = maximum or _RATE_LIMIT_MAX
     # Drop les hits hors-fenêtre
@@ -278,6 +295,8 @@ async def health() -> HealthResponse:
         v2=v2,
         mistral_cle=await asyncio.to_thread(_controle_cle.etat),
         signalements_ecriture=await asyncio.to_thread(signalements.controle_ecriture),
+        budget=await asyncio.to_thread(_budget.sante),
+        billet=_sante_billet(),
     )
 
 
@@ -298,28 +317,110 @@ def _erreur(statut: int, code: str, message: str, request_id: str | None) -> JSO
                         content=ErrorResponse(error=message, code=code, request_id=request_id).model_dump())
 
 
+def _sante_billet() -> dict:
+    etat = billets.etat_verification()
+    return {**etat, "secret": bool(os.environ.get("CLAIRIERE_BILLET_SECRET")), "sabotage": billets._sabotage()}
+
+
+def _lire_billet(http_request: Request, cid: str | None, request_id: str) -> tuple[billets.Billet | None, JSONResponse | None]:
+    """Le billet de la requête, selon `ORIENTIA_BILLET` (contrat comptes, 2.4). `cid` None : route sans conversation."""
+    etat = billets.etat_verification()["etat"]
+    if etat == "off":
+        return None, None
+    brut = http_request.headers.get("x-clairiere-billet")
+    if brut is None:
+        if etat == "exige":
+            logger.warning(json.dumps({"route": http_request.url.path, "request_id": request_id, "billet": "absent"}))
+            return None, _erreur(401, "BILLET_INVALIDE", "Billet requis.", request_id)
+        logger.info(json.dumps({"route": http_request.url.path, "request_id": request_id, "billet": "absent_toleré"}, ensure_ascii=False))
+        return None, None
+    try:
+        return billets.verifier(brut, cid or "", controler_cid=cid is not None), None
+    except billets.BilletRefuse as refus:
+        logger.warning(json.dumps({"route": http_request.url.path, "request_id": request_id, "billet": refus.motif}))
+        return None, _erreur(401, "BILLET_INVALIDE", "Billet refusé.", request_id)
+
+
 @app.post("/v2/answer/stream", dependencies=[Depends(verify_bearer)])
 async def v2_answer_stream(request: V2Request, http_request: Request):
-    """Cerveau v2 en SSE : docs/prod/CONTRAT-interface-v2.md (trames, erreurs, délais, vecteurs)."""
-    _check_rate_limit(http_request)
+    """Cerveau v2 en SSE : docs/prod/CONTRAT-interface-v2.md (trames, erreurs, délais, vecteurs), et docs/comptes/CONTRACT.md
+    pour le billet, le verrou par sujet, le budget et l'arrêt après le filtre. Ordre : contrat, section 2.3."""
     request_id = http_request.headers.get("x-request-id") or str(uuid.uuid4())
+    billet, refus = _lire_billet(http_request, request.conversation_id, request_id)
+    if refus is not None:
+        return refus
+    if billet is not None:
+        request_id = billet.tour_id      # une seule identité par tour (contrat, 2.2) : c'est aussi `done.tour_id`
+        if _tours.deja_lance(billet.tour_id):
+            return _erreur(409, "BILLET_DEJA_UTILISE", "Ce tour a déjà été lancé.", request_id)
+    _check_rate_limit(http_request, sujet=billet.sujet if billet else None)
     http_request.state.request_id = request_id
     if _v2 is None:
         return _erreur(503, "V2_INDISPONIBLE", f"Le v2 n'a pas démarré : {_v2_raison}", request_id)
     question = _sanitize_question(request.question)
     if not _v2.prendre(request.conversation_id):
         return _erreur(409, "CONVERSATION_OCCUPEE", "Un tour de cette conversation est déjà en cours.", request_id)
+    if billet is not None and not _v2.prendre_sujet(billet.sujet):
+        _v2.rendre(request.conversation_id)
+        return _erreur(409, "COMPTE_OCCUPE", "Une question de ce compte est déjà en cours.", request_id)
+    # Sans billet (état `verifie`, le temps du passage) : classe `gratuit`, comme le relais de L1 (contrat, 2.1).
+    reservation = _budget.ouvrir(billet.classe if billet else "gratuit", billet.mode if billet else "complet",
+                                 billet.motif_pause if billet else None)
+    if reservation is None:
+        _v2.rendre(request.conversation_id)
+        if billet is not None:
+            _v2.rendre_sujet(billet.sujet)
+        return _erreur(503, "V2_INDISPONIBLE", "Trop de tours en cours.", request_id)
+    if billet is not None:
+        _tours.marquer(billet.tour_id)    # après les verrous : un 409 ne consomme pas le tour, la reprise rejoue le même
+    contexte = service_v2.ContexteTour(reservation=reservation, budget=_budget, sujet=billet.sujet if billet else None,
+                                       tour_id=billet.tour_id if billet else None, avec_billet=billet is not None,
+                                       sans_cerveau=bool(billet and billet.sans_cerveau))
     history = [m.model_dump() for m in request.history] if request.history else None
     try:
-        tour = service_v2.lancer(_v2, question, request.conversation_id, history)
+        tour = service_v2.lancer(_v2, question, request.conversation_id, history, contexte)
     except Exception:
         _v2.rendre(request.conversation_id)
+        if billet is not None:
+            _v2.rendre_sujet(billet.sujet)
+        _budget.solder(reservation, 0.0)
         raise
     gen = service_v2.flux(_v2, tour, request.conversation_id, request_id,
                           mesure_cout=http_request.headers.get("x-orientia-mesure-cout") == "1")
     return StreamingResponse(gen, media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache, no-transform", "X-Accel-Buffering": "no",
                                       "Connection": "keep-alive"})
+
+
+@app.post("/v2/court", dependencies=[Depends(verify_bearer)])
+async def v2_court(corps: courts.CourtRequest, http_request: Request):
+    """Titre et résumé pour le site, comptés au budget (contrat comptes, section 5). Un titre exige un tour lancé, une fois."""
+    request_id = http_request.headers.get("x-request-id") or str(uuid.uuid4())
+    billet, refus = _lire_billet(http_request, None, request_id)
+    if refus is not None:
+        return refus
+    _check_rate_limit(http_request, prefixe="court:", maximum=_FICHES_RATE_MAX, sujet=billet.sujet if billet else None)
+    if not _budget.permet(billet.classe if billet else "gratuit"):
+        logger.info(json.dumps({"route": "/v2/court", "request_id": request_id, "usage": corps.usage, "refus": "budget"}))
+        return _erreur(429, "PAUSE", "Budget du jour atteint.", request_id)
+    if billet is not None and corps.usage == "titre":
+        etat = _tours.prendre_titre(billet.tour_id)
+        if etat != "ok":
+            logger.info(json.dumps({"route": "/v2/court", "request_id": request_id, "usage": "titre", "refus": etat, "tour_id": billet.tour_id}))
+        if etat == "inconnu":
+            return _erreur(403, "TOUR_INCONNU", "Aucun tour lancé sous cet identifiant.", request_id)
+        if etat == "deja":
+            return _erreur(409, "BILLET_DEJA_UTILISE", "Ce tour a déjà son titre.", request_id)
+    if billet is not None and corps.usage == "resume" and not _resumes.prendre(billet.sujet, _budget.jour):
+        return _erreur(429, "RATE_LIMITED", "Trop de résumés aujourd'hui.", request_id)
+    try:
+        texte, cout = await asyncio.to_thread(courts.appeler, corps.systeme, corps.texte, corps.max_tokens)
+    except Exception as exc:  # noqa: BLE001 (le site garde la question coupée, comme aujourd'hui en cas d'échec)
+        logger.error(json.dumps({"route": "/v2/court", "request_id": request_id, "usage": corps.usage, "erreur": type(exc).__name__}))
+        return _erreur(502, "MODELE_EN_PANNE", "Le modèle n'a pas répondu.", request_id)
+    _budget.compter(cout)
+    logger.info(json.dumps({"route": "/v2/court", "request_id": request_id, "usage": corps.usage, "cout_usd": cout}))
+    return JSONResponse({"texte": texte, "modele": courts.MODELE_COURT, "cout_usd": cout}, headers={"Cache-Control": "no-store"})
 
 
 # Quota propre aux fiches : ouvrir le panneau, faire défiler précédent et suivant, rafraîchir la frise. 60 par minute

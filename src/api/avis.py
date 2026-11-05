@@ -1,0 +1,65 @@
+"""Avis de fin de tour, du moteur vers le site (contrat comptes, section 4). Jamais de texte. Part à la vraie fin du tour, même si
+l'élève est parti. Sans `CLAIRIERE_SITE_URL`, aucun envoi : L1 seul en prod n'a pas de base.
+
+Levier de falsification (règle 9), `ORIENTIA_SABOTAGE_PROD`, jamais posé en prod :
+- `avis_perdu` : le tour d'un élève parti n'envoie pas d'avis.
+"""
+from __future__ import annotations
+
+import hashlib
+import hmac
+import json
+import logging
+import os
+import threading
+import time
+
+logger = logging.getLogger("orientia.api.avis")
+
+CLES = ("v", "tour_id", "sujet", "fin", "court_circuit", "erreur", "secours", "sensible", "cout_usd", "version", "latence_s")
+ESSAIS_S = (1.0, 5.0, 30.0)   # supposés suffisants ; le site solde en panne après 10 minutes, en faveur de l'élève
+
+
+def signature(corps: str, horodatage: int, secret: str) -> str:
+    return "t=%d,v1=%s" % (horodatage, hmac.new(secret.encode(), f"{horodatage}.{corps}".encode("utf-8"), hashlib.sha256).hexdigest())
+
+
+def corps_avis(**champs) -> str:
+    """Liste de clés fermée : rien d'autre ne peut partir, et surtout pas un texte."""
+    return json.dumps({"v": 1, **{k: champs.get(k) for k in CLES if k != "v"}}, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def _poster(url: str, corps: str, entete: str) -> int:
+    import httpx
+    return httpx.post(url, content=corps.encode("utf-8"), headers={"content-type": "application/json", "x-clairiere-avis": entete}, timeout=10.0).status_code
+
+
+def _envoyer(url: str, corps: str, secret: str, attendre) -> None:
+    tour_id = json.loads(corps)["tour_id"]
+    for i, pause in enumerate((0.0, *ESSAIS_S)):
+        attendre(pause)
+        try:
+            statut = _poster(url, corps, signature(corps, int(time.time()), secret))
+        except Exception as exc:  # noqa: BLE001 (réseau : on réessaie, jamais fatal)
+            logger.warning("avis %s : essai %d en échec (%s)", tour_id, i + 1, type(exc).__name__)
+            continue
+        # 200 traité, 404 tour inconnu, 401 signature fausse : réessayer n'y changerait rien.
+        if statut in (200, 401, 404):
+            if statut != 200:
+                logger.warning("avis %s : refus %d", tour_id, statut)
+            return
+    logger.error("avis %s : perdu après %d essais", tour_id, len(ESSAIS_S) + 1)
+
+
+def envoyer(attendre=time.sleep, synchrone: bool = False, **champs) -> bool:
+    """Rend vrai si un envoi est lancé."""
+    site, secret = os.environ.get("CLAIRIERE_SITE_URL"), os.environ.get("CLAIRIERE_AVIS_SECRET")
+    if not site or not secret:
+        return False
+    url = f"{site.rstrip('/')}/api/v1/moteur/avis"
+    corps = corps_avis(**champs)
+    if synchrone:
+        _envoyer(url, corps, secret, attendre)
+    else:
+        threading.Thread(target=_envoyer, args=(url, corps, secret, attendre), daemon=True).start()
+    return True

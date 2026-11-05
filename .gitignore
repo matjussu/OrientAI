@@ -127,3 +127,5 @@ docs/visite/sortie/
 
 # Signalements écrits en local hors du volume (src/api/signalements.py) : jamais versionnés.
 data/signalements/
+# État du budget écrit en local hors du volume (src/api/budget.py) : jamais versionné.
+data/etat/

@@ -37,6 +37,12 @@ def lire_flux(client: httpx.Client, url: str, cle: str, question: str, cid: str,
     t0 = time.perf_counter()
     corps = {"question": question, "conversation_id": cid, **({"history": history[-6:]} if history else {})}
     entetes = {"authorization": f"Bearer {cle}", "x-orientia-mesure-cout": "1", "accept": "text/event-stream"}
+    if os.environ.get("CLAIRIERE_BILLET_SECRET"):
+        # Contrat comptes, 2.4 : `ORIENTIA_BILLET=exige` refuserait la clé seule. Classe `temoin`, compté au budget.
+        from src.api.billet import signer
+        maintenant = int(time.time())
+        entetes["x-clairiere-billet"] = signer({"v": 1, "tour_id": f"fumee-{uuid.uuid4().hex[:24]}", "sujet": f"fumee-{uuid.uuid4().hex[:24]}", "cid": cid,
+                                                "classe": "temoin", "mode": "complet", "iat": maintenant, "exp": maintenant + 300})
     evenements, statut = [], None
     with client.stream("POST", f"{url}/v2/answer/stream", json=corps, headers=entetes, timeout=200.0) as r:
         statut = r.status_code
