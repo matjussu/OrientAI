@@ -1,0 +1,85 @@
+== 125 paires
+| compteur | Large 4 | GLM |
+|---|---|---|
+| n | 125 | 125 |
+| car_med | 1830 | 1525 |
+| car_p90 | 2697 | 2494 |
+| recherches_moy | 4.64 | 3.13 |
+| lire_fiche_moy | 0.62 | 0.66 |
+| tours_sans_lire_fiche | 65 | 64 |
+| plafond | 50 | 10 |
+| cartes_moy | 3.06 | 2.54 |
+| sans_carte | 48 | 58 |
+| questions_finales_2plus | 19 | 17 |
+| je n'ai pas | 57 | 40 |
+| n'est pas sorti / n'a rien rendu / ne ressort | 2 | 0 |
+| ma recherche | 3 | 1 |
+| mes sources | 66 | 45 |
+| je n'ai pas lu | 3 | 1 |
+| regarde / renvoi Parcoursup | 57 | 38 |
+| selon l'université | 4 | 2 |
+| chiffres | 1334 | 1067 |
+| chiffres_par_reponse_med | 8 | 6 |
+| sur_ligne_avec_id | 741 | 680 |
+| id_mais_pas_dans_la_fiche | 26 | 25 |
+| introuvables | 8 | 1 |
+
+== sans éco (la référence n'a pas les cartes)
+| compteur | Large 4 | GLM |
+|---|---|---|
+| n | 115 | 115 |
+| car_med | 1917 | 1525 |
+| car_p90 | 2726 | 2461 |
+| recherches_moy | 4.69 | 3.17 |
+| lire_fiche_moy | 0.61 | 0.65 |
+| tours_sans_lire_fiche | 60 | 58 |
+| plafond | 47 | 10 |
+| cartes_moy | 2.9 | 2.76 |
+| sans_carte | 45 | 48 |
+| questions_finales_2plus | 19 | 17 |
+| je n'ai pas | 54 | 37 |
+| n'est pas sorti / n'a rien rendu / ne ressort | 2 | 0 |
+| ma recherche | 3 | 0 |
+| mes sources | 62 | 40 |
+| je n'ai pas lu | 3 | 1 |
+| regarde / renvoi Parcoursup | 53 | 36 |
+| selon l'université | 3 | 1 |
+| chiffres | 1208 | 943 |
+| chiffres_par_reponse_med | 8 | 6 |
+| sur_ligne_avec_id | 647 | 601 |
+| id_mais_pas_dans_la_fiche | 25 | 23 |
+| introuvables | 8 | 1 |
+
+== neuves
+| compteur | Large 4 | GLM |
+|---|---|---|
+| n | 14 | 14 |
+| car_med | 1869.5 | 1959.5 |
+| car_p90 | 2690 | 2599 |
+| recherches_moy | 5.43 | 3.86 |
+| lire_fiche_moy | 0.43 | 0.79 |
+| tours_sans_lire_fiche | 9 | 7 |
+| plafond | 9 | 2 |
+| cartes_moy | 3.64 | 5.57 |
+| sans_carte | 5 | 5 |
+| questions_finales_2plus | 2 | 0 |
+| je n'ai pas | 9 | 8 |
+| n'est pas sorti / n'a rien rendu / ne ressort | 2 | 0 |
+| ma recherche | 1 | 0 |
+| mes sources | 12 | 8 |
+| je n'ai pas lu | 1 | 0 |
+| regarde / renvoi Parcoursup | 9 | 8 |
+| selon l'université | 2 | 1 |
+| chiffres | 122 | 181 |
+| chiffres_par_reponse_med | 8.0 | 9.0 |
+| sur_ligne_avec_id | 84 | 135 |
+| id_mais_pas_dans_la_fiche | 3 | 2 |
+| introuvables | 0 | 1 |
+
+Large 4 au plafond : 50 tours sur les paires ; dont sans aucune lecture de fiche : 27 : N-01.0, N-01.1, N-09.0, N-10.0, N-11.0, N-11.1, V-INF-17.0, V-INF-20.0, V-SAN-01.0, V-SAN-04.1, V-SAN-05.0, V-SAN-12.0, V-SAN-18.0, V-SAN-20.0, V-MAT-07.0, V-MAT-11.0, V-MAT-12.0, V-MAT-13.0, V-MAT-14.0, E4.0, E10.0, E16.0, MAL-01.0, MAL-02.0, MAL-03.0, MAL-R07.0, REP-04.0
+Large 4, outils par rang de recherche : {"0": {"chercher_formations": 45, "chercher_connaissance": 40, "trouver_formation": 26}, "1": {"chercher_connaissance": 48, "chercher_formations": 38, "trouver_formation": 10}, "2": {"lire_fiche": 30, "chercher_connaissance": 27, "chercher_formations": 23}, "3": {"chercher_connaissance": 34, "chercher_formations": 21, "lire_fiche": 19}, "4": {"chercher_connaissance": 33, "chercher_formations": 18, "metiers": 10}, "5": {"chercher_connaissance": 27, "chercher_formations": 15, "lire_fiche": 11}}
+GLM, outils par rang de recherche : {"0": {"chercher_connaissance": 44, "trouver_formation": 27, "chercher_formations": 27}, "1": {"chercher_connaissance": 23, "chercher_formations": 23, "lire_fiche": 21}, "2": {"lire_fiche": 23, "chercher_formations": 13, "chercher_connaissance": 12}, "3": {"lire_fiche": 21, "chercher_connaissance": 11, "chercher_formations": 7}, "4": {"lire_fiche": 10, "chercher_connaissance": 8, "chercher_formations": 6}, "5": {"lire_fiche": 6, "chercher_formations": 4, "metiers": 4}}
+Échéance V-SAN-06.0 : 219.9 s, appels [{"secondes": 6.94, "sortie": 811, "raisonnement": 677, "premier_octet_s": 0.67, "silence_max_s": 0.67, "finish_reason": "tool_calls", "fin": "tool_calls", "essais": 1}, {"secondes": 3.94, "sortie": 290, "raisonnement": 129, "premier_octet_s": 1.502, "silence_max_s": 1.502, "finish_reason": "tool_calls", "fin": "tool_calls", "essais": 1}]
+   début réponse : Je n'ai pas pu terminer ma réponse à temps. Voici ce que j'ai déjà vérifié dans les données officielles :  - **Certificat de capacité d'Orthophoniste, Unité de formation et de recherche de médecine Un
+Échéance E8.0 : 219.09 s, appels [{"secondes": 3.89, "sortie": 108, "raisonnement": 71, "premier_octet_s": 1.564, "silence_max_s": 1.564, "finish_reason": "tool_calls", "fin": "tool_calls", "essais": 1}, {"secondes": 3.06, "sortie": 241, "raisonnement": 204, "premier_octet_s": 1.36, "silence_max_s": 1.36, "finish_reason": "tool_calls", "fin": "tool_calls", "essais": 1}]
+   début réponse : Je n'ai pas pu terminer ma réponse à temps. Repose-moi la question, ou précise-la (une formation, une ville), et je reprends.

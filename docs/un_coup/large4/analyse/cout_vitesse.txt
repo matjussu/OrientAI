@@ -1,0 +1,56 @@
+Contrôle : total Large 4 recalculé 3.9076 (doc, UE) et 7.5965 (catalogue, UE) ; lire.txt : 3,9076 et 7,5965.
+Contrôle : total GLM chez Mistral sans UE, recalculé 6.2088 ; cout_facture_usd de la recette : 6.2088.
+
+1. COÛT PAR QUESTION, MÊMES TOURS (USD ; tours qui appellent le cerveau, échéances de l'un ou l'autre retirées, sauf mention)
+| Jeu | n | GLM Scaleway, tel quel | GLM Scaleway, sans réécriture | GLM Mistral, tel quel | GLM Mistral, sans réécriture | Large 4 doc | Large 4 catalogue |
+|---|---|---|---|---|---|---|---|
+| v2t, 3 bancs | 114 | 0.1133 | 0.1002 | 0.049 | 0.0439 | 0.0214 | 0.0416 |
+| neuves, v2v | 14 | 0.1172 | 0.1172 | 0.0905 | 0.0905 | 0.0286 | 0.0558 |
+| tous | 128 | 0.1137 | 0.1021 | 0.0536 | 0.049 | 0.0222 | 0.0432 |
+| vertical | 65 | 0.1416 | 0.1257 | 0.0652 | 0.0586 | 0.0279 | 0.0543 |
+| lot v2 | 40 | 0.0641 | 0.0562 | 0.0217 | 0.0188 | 0.0114 | 0.0221 |
+| éco | 9 | 0.1282 | 0.1121 | 0.0539 | 0.0492 | 0.0189 | 0.0366 |
+
+Distribution sur 'tous' (médiane, 1 sur 10 au-delà, max) :
+  GLM Scaleway sans réécriture: 0.0963 ; 0.1859 ; 0.2630
+  GLM Mistral sans réécriture: 0.0419 ; 0.0963 ; 0.1574
+  Large 4 doc: 0.0230 ; 0.0356 ; 0.0584
+  Large 4 catalogue: 0.0444 ; 0.0696 ; 0.1134
+
+Jetons moyens par tour sur 'tous' :
+  GLM (tel quel): entrée 37299, dont cache 24576 (66 %), sortie 6154
+  Large 4: entrée 34818, dont cache 17296 (50 %), sortie 3020
+  Filtre et embedding : 0.00039 USD par tour, UE comprise.
+  Part de la sortie dans le coût GLM Scaleway : 34 %
+  Part de la sortie dans le coût Large 4 catalogue : 32 %
+
+2. DURÉE DU TOUR, MÊMES QUESTIONS (s)
+| Jeu | n | GLM médiane | Large 4 médiane | GLM 1 sur 10 | Large 4 1 sur 10 | GLM max | Large 4 max | Large 4 plus rapide sur |
+|---|---|---|---|---|---|---|---|---|
+| neuves, v2v (échéance N-03.0 comprise) | 15 | 63.0 | 51.9 | 110.7 | 77.8 | 212.3 | 78.98 | 9 sur 15 |
+| neuves, v2v, sans échéance | 14 | 53.7 | 53.4 | 108.2 | 77.8 | 110.72 | 78.98 | 8 sur 14 |
+| v2t, sans échéance | 114 | 29.8 | 31.8 | 80.7 | 57.8 | 107.29 | 95.54 | 52 sur 114 |
+| v2t, sans échéance ni réécriture | 84 | 23.0 | 33.0 | 72.2 | 57.9 | 92.63 | 81.23 | 30 sur 84 |
+
+Queue longue, 159 tours v2t moins court-circuits (136) : GLM à l'échéance de 120 s : 20 ; Large 4 au-delà de 120 s sur ces mêmes tours : 2 ; Large 4 à l'échéance de 210 s : 2.
+Sur les 20 tours où GLM v2t a manqué 120 s, durée de Large 4 : médiane 39.4, max 93.05.
+
+3. OÙ PART LE TEMPS, LARGE 4 (168 tours moins 2 échéances : 'debut_s', 'secondes', 'premier_texte_s' de chaque appel)
+Tours : 166, premier texte mesuré sur 166, non mesuré sur 0.
+Durée médiane 35.9 ; premier mot médian 31.8 ; 1 sur 10 au-delà de 57.8 ; max 109.89.
+  Appels de recherche avant le dernier (modèle et outils) : médiane 13.1 s, 40 % de la somme des durées
+  Dernier appel : réflexion avant le premier mot : médiane 16.5 s, 47 % de la somme des durées
+  Dernier appel : écriture : médiane 3.8 s, 12 % de la somme des durées
+  Dont exécution des outils : médiane 0.9 s, 3.0 % de la somme.
+  Réflexion dans la sortie du dernier appel : 77 % des jetons ; débit du dernier appel 101 jetons/s.
+  Plafond atteint : 78 tours, durée médiane 48.0, premier mot 42.8, appels 3.4, recherches avant le dernier 17.4 s.
+  Plafond non atteint : 88 tours, durée médiane 22.4, premier mot 18.1, appels 2.9, recherches avant le dernier 8.9 s.
+
+4. MÊME DÉCOMPOSITION, GLM
+GLM Scaleway, neuves (14 tours) : durée médiane 53.7 ; premier mot possible médian 50.2 ; avant le dernier appel 15.5 ; réflexion finale 25.5 ; écriture 4.0 ; débit dernier appel 144 jetons/s.
+Large 4, mêmes neuves : durée médiane 53.4 ; premier mot médian 44.3 ; avant le dernier appel 16.6 ; réflexion finale 23.9 ; débit dernier appel 92 jetons/s.
+GLM Mistral v2t, sans réécriture, 78 tours : débit médian du dernier appel 183.2 jetons/s ; sortie médiane 1616.0 ; réflexion médiane 1100.0.
+Large 4, mêmes tours : débit médian du dernier appel 104.9 jetons/s ; sortie médiane 1603.0 ; réflexion médiane 1051.5.
+
+Premier octet, Large 4 : max 29.269 s ; plus long silence : 35.482 s.
+Cache Large 4, appel par appel : 47 % de l'entrée ; appels à cache nul 160 sur 523.
