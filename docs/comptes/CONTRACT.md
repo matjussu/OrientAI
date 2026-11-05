@@ -286,6 +286,8 @@ Une conversation sensible n'est jamais en base : dès l'avis `sensible: true`, l
 
 **Une question sans réponse ne s'écrit jamais (revue du 05/11) :** le serveur la retire avant de chiffrer. Moteur en panne, mur, flux coupé : elle n'a peut-être jamais vu le filtre, et rien ne dirait que c'était une détresse. Une réponse arrivée porte ses marques : `crise`, `aide`, ou `sensible` si le filtre est resté muet (section 4.2). L'avis perdu ne change donc rien à cette garantie.
 
+**Appareil partagé (05/11, décision 14331) :** un compte ne voit pas ce que le précédent a laissé. Déconnexion et suppression rechargent la page (`quitterAppareil`). Session morte sans déconnexion : au chargement ou après la connexion, les données de l'appareil **s'effacent, détresse comprise**, puis la page recharge. Une conversation synchronisée revient du serveur au retour du compte, une locale est perdue. Restent le réglage d'accessibilité et la file d'effacements, sans aucun texte, qui ne part que sur ce compte.
+
 **Effacer (revue du 05/11) :** le navigateur appelle `DELETE`, et rejoue avant toute relecture ce qui n'est pas passé (`effacerSurLeServeur`). **Cette file est rangée par compte, sous sa marque, et survit à la déconnexion (05/11) :** un effacement en attente ne part que sur le compte qui l'a demandé. Le hachage de l'id reste tant que vit le compte, 2 000 au plus par compte.
 
 ## 8. Codes d'erreur à ajouter à `ApiErrorSchema`
@@ -319,10 +321,10 @@ C'est C1 qui les ajoute dans `src/lib/api/schemas.ts`, premier commit sur le sit
 
 ## 11. Ce que ce contrat n'établit pas
 
-- **Boîtes réelles :** aucun vrai e-mail n'est parti. Le transport Scaleway est écrit d'après sa doc, jamais joué.
+- **Boîtes réelles :** aucun vrai e-mail n'est parti. Le transport Brevo est écrit d'après sa doc, jamais joué.
 - **Vercel Preview protégée :** l'avis du moteur vers une préversion protégée n'a pas été essayé (supposé : jeton de contournement). Le faux moteur couvre le local.
 - **Délais de l'avis et plafond de 20 tours en vol :** supposés.
 - **Cron :** aucun appel réel de Vercel, les crons ne partent que sur la production. Le témoin local imite son `GET`, son en-tête et son absence de redirection, d'après sa doc lue le 05/11.
-- **Restauration :** jouée sur une vraie copie de base, jamais sur un instantané Scaleway. `effacements` vit dans la base restaurée : base perdue sans export, les effacements faits après l'instantané reviennent.
+- **Restauration :** jouée sur une vraie copie de base, jamais sur une sauvegarde Railway. `effacements` vit dans la base restaurée : base perdue sans export, les effacements faits après l'instantané reviennent.
 - **Stripe :** rien ne dépend de lui dans ce contrat, hormis les signatures de `droits.ts`.
 - **Mémoire du moteur après un effacement :** l'état d'une conversation reste en mémoire jusqu'à 2 h après le dernier tour. Depuis la revue du 05/11 il n'est plus lisible que par son sujet (clé `sujet:cid`), mais rien ne l'efface plus tôt. Le site n'appelle pas le moteur à l'effacement.
