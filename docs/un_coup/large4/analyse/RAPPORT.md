@@ -4,8 +4,8 @@ Pour Matteo. Claudette 1, 05/11/2026, ordre 2026-11-05-1839. Aucun appel payant 
 
 ## La réponse
 
-- **Modèle : on garde GLM 5.3.** À prompt égal, il fait nettement mieux que Large 4. Ce n'est pas un écart d'une ou deux réponses : sur 125 paires, les deux juges le voient, et l'écart est d'au moins 26 points. Et Large 4 fait plus de fautes graves contrôlées : 7 contre 1.
-- **Fournisseur : on garde Scaleway pour l'instant, et on mesure Mistral pour 2 USD.** GLM chez Mistral coûte deux fois moins cher (0,049 USD par question contre 0,102), et la qualité jugée ici est justement celle de GLM chez Mistral sur 111 paires sur 125. Ce qui manque, c'est sa tenue en longueur à 210 s : non mesurée.
+- **Modèle : on garde GLM 5.3.** À prompt égal, il fait nettement mieux que Large 4. Ce n'est pas un écart d'une ou deux réponses : sur 125 paires, les deux juges le voient, et l'écart est d'au moins 26 points. Et les fautes graves vues par les deux juges sont 7 chez Large 4, toutes contrôlées à la main, contre 2 chez GLM, dont une contrôlée (hors échéances).
+- **Fournisseur : on garde Scaleway pour l'instant, et on mesure Mistral pour 2 à 3 USD.** GLM chez Mistral coûte deux fois moins cher (0,049 USD par question contre 0,102), et la qualité jugée ici est justement celle de GLM chez Mistral sur 111 paires sur 125. Ce qui manque, c'est sa tenue en longueur à 210 s : non mesurée.
 - **Rapidité : aucun modèle ni fournisseur ne règle l'attente.** Aujourd'hui, l'élève attend le tour entier avant de lire le premier mot. 97 % de ce temps est le modèle qui réfléchit ou qui cherche. Changer de modèle ne change pas la médiane. Seule une autre architecture pourrait la faire baisser, et je n'ai aucune mesure de ce gain.
 
 ## 1. Les ordres de grandeur
@@ -51,7 +51,7 @@ Sources des prix : GLM chez Scaleway 1,80 et 5,50 EUR HT par million, cache non 
 - **Écarter les 21 échéances de GLM l'avantage** : c'est GLM quand il a fini. Si on comptait ces 21 tours gagnés par Large 4, l'écart deviendrait -21 et -8 points. Mais à 210 s chez Scaleway, 15 de ces tours sur 15 ont fini (`results/demo/2026-11-02-v2v-rejeu-210/`) : les écarter est plus proche de la prod.
 - **Un seul tirage par tour, à des heures différentes.**
 
-**Modèle ou prompt ?** Le prompt v10 a été réglé pour GLM, sur dix versions. Une part de l'écart (forme, aide à la décision) peut venir de là. **Je ne peux pas la séparer sans rejeu.** Ce que je peux dire : les fautes de fond de Large 4 viennent de sa façon de lire et de chercher, pas d'une ligne du prompt (section 3). Un prompt pour Large 4, avec un banc de 125 tours, coûterait environ 3,7 USD au prix doc, ou 7,3 au catalogue, plus les juges sur l'abonnement et un lot de travail. **Ça ne vaut la peine que si la facture confirme le prix doc.**
+**Modèle ou prompt ?** Le prompt v10 a été réglé pour GLM, sur dix versions. Une part de l'écart (forme, aide à la décision) peut venir de là. **Je ne peux pas la séparer sans rejeu.** Ce que je peux dire : les fautes de fond de Large 4 viennent de sa façon de lire et de chercher, pas d'une ligne du prompt (section 3). Un prompt pour Large 4, rejoué sur le même banc (168 tours qui appellent le modèle), coûterait environ 3,7 USD au prix doc, ou 7,3 au catalogue, plus les juges sur l'abonnement et un lot de travail. **Ça ne vaut la peine que si la facture confirme le prix doc.**
 
 ## 3. Là où Large 4 pèche vraiment
 
@@ -89,7 +89,7 @@ Détail, fréquences et tours : `DEFAUTS.md` et `defauts_large4.json` (pour le c
 |---|---|
 | **La facture Mistral donne Large 4 au prix doc** (0,7 ; 2,1) | Large 4 coûterait 0,022 USD contre 0,049 pour GLM chez Mistral. Un lot de prompt pour Large 4 devient défendable, avec un banc et des juges avant toute décision |
 | La facture donne le prix catalogue | Large 4 ne coûte que 12 % de moins que GLM chez Mistral : **plus aucune raison de le poursuivre**, sauf pour sa régularité |
-| **GLM chez Mistral, en observation à 210 s, tient sa queue** (environ 2 USD : les 20 tours de l'échéance v2t, plus 20 autres) | **Passer le cerveau principal chez Mistral, avec Scaleway en secours** : coût divisé par 2, à qualité mesurée ici. Il faut la bascule dans l'autre sens, le même code que B394 |
+| **GLM chez Mistral, en observation à 210 s, tient sa queue** (2 à 3 USD : les 20 tours de l'échéance v2t, plus 20 autres) | **Passer le cerveau principal chez Mistral, avec Scaleway en secours** : coût divisé par 2, à qualité mesurée ici. Il faut la bascule dans l'autre sens, le même code que B394 |
 | Sa queue ne tient pas | Rester chez Scaleway, payer le double |
 
 ## 6. Si Large 4 revenait un jour : ce que ça implique
