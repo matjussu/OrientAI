@@ -51,6 +51,27 @@ def _envoyer(url: str, corps: str, secret: str, attendre) -> None:
     logger.error("avis %s : perdu après %d essais", tour_id, len(ESSAIS_S) + 1)
 
 
+def envoyer_alerte(seuil: str, texte: str, synchrone: bool = False) -> bool:
+    """Même signature que l'avis. Un seul essai : le journal et Telegram gardent l'alerte si le site ne répond pas."""
+    site, secret = os.environ.get("CLAIRIERE_SITE_URL"), os.environ.get("CLAIRIERE_AVIS_SECRET")
+    if not site or not secret:
+        return False
+    corps = json.dumps({"seuil": seuil, "texte": texte}, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    url = f"{site.rstrip('/')}/api/v1/moteur/alerte"
+
+    def partir():
+        try:
+            _poster(url, corps, signature(corps, int(time.time()), secret))
+        except Exception as exc:  # noqa: BLE001 (une alerte qui échoue ne touche jamais au tour)
+            logger.warning("alerte %s non transmise au site : %s", seuil, type(exc).__name__)
+
+    if synchrone:
+        partir()
+    else:
+        threading.Thread(target=partir, daemon=True).start()
+    return True
+
+
 def envoyer(attendre=time.sleep, synchrone: bool = False, **champs) -> bool:
     """Rend vrai si un envoi est lancé."""
     site, secret = os.environ.get("CLAIRIERE_SITE_URL"), os.environ.get("CLAIRIERE_AVIS_SECRET")

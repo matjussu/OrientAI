@@ -688,6 +688,24 @@ def test_avis_aucun_envoi_sans_url(monkeypatch):
     assert avis.envoyer(tour_id="t") is False
 
 
+def test_alerte_transmise_au_site_signee(monkeypatch):
+    from src.api import alertes
+    monkeypatch.setenv("CLAIRIERE_SITE_URL", "http://site.test")
+    monkeypatch.setenv("CLAIRIERE_AVIS_SECRET", V["secrets_de_test"]["avis"])
+    vus = []
+    monkeypatch.setattr(avis, "_poster", lambda u, c, e: vus.append((u, c, e)) or 200)
+    assert avis.envoyer_alerte("seuil:50", "Clairière : 50 %", synchrone=True) is True
+    u, c, e = vus[0]
+    assert u == "http://site.test/api/v1/moteur/alerte" and json.loads(c) == {"seuil": "seuil:50", "texte": "Clairière : 50 %"}
+    assert e == avis.signature(c, int(e.split(",")[0][2:]), V["secrets_de_test"]["avis"])
+    monkeypatch.setattr(avis, "_poster", lambda *_: (_ for _ in ()).throw(OSError("réseau")))
+    alertes.alerter("seuil:80", "x")    # une alerte qui échoue ne lève jamais
+
+
+def test_alerte_sans_site_ne_part_pas(monkeypatch):
+    assert avis.envoyer_alerte("seuil:50", "x", synchrone=True) is False
+
+
 def test_avis_essais_et_signature(monkeypatch):
     monkeypatch.setenv("CLAIRIERE_SITE_URL", "http://site.test/")
     monkeypatch.setenv("CLAIRIERE_AVIS_SECRET", V["secrets_de_test"]["avis"])
