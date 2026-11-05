@@ -256,6 +256,8 @@ Toutes sous `/api`, Hono, `basePath` existant. **C1** = Claudette 1, **C2** = Cl
 | `POST /v1/moteur/avis` | C1 | Section 4 |
 | `POST /v1/codes/utiliser` | C1 | Saisie d'un code premium |
 | `POST /v1/rendez-vous/prevenir` | C1 | Table `me_prevenir` |
+| `GET /v1/taches/quotidienne` | C1 | La tâche du cron, derrière `CRON_SECRET`. 200 si tout passe, 500 si une étape échoue. `src/lib/comptes/taches.ts` |
+| `GET`, `POST /v1/taches/effacements` | C1 | Même secret. Export avant une restauration, remise après : `docs/comptes/PROCEDURE-mise-en-service.md` du site, section 8 |
 | `GET /v1/offres` | C2 | Lit prix et dates de campagne dans `config.ts` et `campagnes` : `/moi` ne les porte pas |
 | `/v1/paiement/*`, `/webhooks/stripe`, `/v1/abonnement/*`, `/v1/recus*`, `/v1/parent/*` | C2 | Écrivent dans `droits` **seulement** par `droits.ts` (section 7.1) |
 | Pages et gardes de navigation | C2 | La garde de reprise lit `moi.onboarding` |
@@ -300,7 +302,7 @@ C'est C1 qui les ajoute dans `src/lib/api/schemas.ts`, premier commit sur le sit
 ## 9. Environnement local, sans compte réel
 
 - **Base :** conteneur `clairiere-dev`, postgres 17, port 5433, posé par C1. `postgres://clairiere:clairiere@localhost:5433/<base>`. C1 : `clairiere_serveur`. C2 : `clairiere_ecran`. Tests : une base jetable par passe. Migrations : `pnpm db:migrer`.
-- **E-mails affichés sans envoi :** `CLAIRIERE_COURRIEL=affiche`, seul mode possible hors prod, par défaut hors prod. `GET /api/dev/courriels?a=<adresse>` rend les derniers messages, code compris. **Refusée quand `VERCEL_ENV=production`, et ce refus a son test.** Le mode réel exige `CLAIRIERE_COURRIEL=scaleway` et sa clé.
+- **E-mails affichés sans envoi :** `CLAIRIERE_COURRIEL=affiche`, seul mode possible hors prod, par défaut hors prod. `GET /api/dev/courriels?a=<adresse>` rend les derniers messages, code compris. **Fermée par défaut, préversions comprises : elle n'ouvre qu'avec `CLAIRIERE_DEV_COURRIELS=1` (05/11), et jamais quand `VERCEL_ENV=production`. Chaque refus a son test.** Tout harnais local pose ce drapeau. Le mode réel exige `CLAIRIERE_COURRIEL=scaleway` et sa clé.
 - **Faux moteur :** `scripts/comptes/faux_moteur.py` du dépôt moteur, port 8901. C'est le vrai serveur de `src/api`, filtre et cerveau doublés : vrai billet, vrais verrous, vrai budget, vrai avis signé, aucun appel payant. La question règle le scénario : « faux:crise », « faux:mal_etre », « faux:leger », « faux:bonjour », « faux:panne », « faux:lent », « faux:filtre ». `ORIENTIA_API_URL=http://localhost:8901`.
 
 ## 10. Ce qui bouge par rapport à l'étude v2
@@ -319,5 +321,7 @@ C'est C1 qui les ajoute dans `src/lib/api/schemas.ts`, premier commit sur le sit
 - **Boîtes réelles :** aucun vrai e-mail n'est parti. Le transport Scaleway est écrit d'après sa doc, jamais joué.
 - **Vercel Preview protégée :** l'avis du moteur vers une préversion protégée n'a pas été essayé (supposé : jeton de contournement). Le faux moteur couvre le local.
 - **Délais de l'avis et plafond de 20 tours en vol :** supposés.
+- **Cron :** aucun appel réel de Vercel, les crons ne partent que sur la production. Le témoin local imite son `GET`, son en-tête et son absence de redirection, d'après sa doc lue le 05/11.
+- **Restauration :** jouée sur une vraie copie de base, jamais sur un instantané Scaleway. `effacements` vit dans la base restaurée : base perdue sans export, les effacements faits après l'instantané reviennent.
 - **Stripe :** rien ne dépend de lui dans ce contrat, hormis les signatures de `droits.ts`.
 - **Mémoire du moteur après un effacement :** l'état d'une conversation reste en mémoire jusqu'à 2 h après le dernier tour. Depuis la revue du 05/11 il n'est plus lisible que par son sujet (clé `sujet:cid`), mais rien ne l'efface plus tôt. Le site n'appelle pas le moteur à l'effacement.
