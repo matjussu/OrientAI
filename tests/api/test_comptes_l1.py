@@ -837,3 +837,55 @@ def test_health_ajoute_en_dernier(monkeypatch):
 def test_src_v2_inchange():
     """La garantie de ce lot : aucune ligne de `src/v2`, donc le cerveau mesuré reste servi."""
     assert sv2.sha_src_v2() == sv2.ATTENDU_V2V["src_v2_sha"]
+
+
+# ─────────────────────────── La garde autour du vrai Pipeline, sans réseau ───────────────────────────
+
+
+class ClientInterdit:
+    """Le vrai `Pipeline` ne doit jamais l'appeler quand la garde l'arrête : tout appel fait rougir."""
+
+    class chat:
+        @staticmethod
+        def complete(**_):
+            raise AssertionError("le cerveau a été appelé")
+
+
+def _vrai_pipeline(scope):
+    from src.v2.pipeline import Pipeline
+
+    from types import SimpleNamespace
+
+    return Pipeline(ClientInterdit(), outils=SimpleNamespace(conversation=True, par_id={}), classifieur=Classifieur(scope), prompt="v10", connaissance=False, conversation=True, routeur_v2j=True)
+
+
+@pytest.mark.parametrize("mode,scope,arret", [("quota", NORMAL, "mur"), ("pause", NORMAL, "mur"), ("pause", FORT, "aide_seule"), ("pause", LEGER, "aide_seule")], ids=["quota", "pause", "pause-fort", "pause-leger"])
+def test_vrai_pipeline_s_arrete_sans_appeler_le_cerveau(mode, scope, arret):
+    from src.v2.conversations import EtatConversation
+
+    p = _vrai_pipeline(scope)
+    p.classifieur = garde_filtre.GardeFiltre(p.classifieur, mode)
+    etat = EtatConversation()
+    with pytest.raises(garde_filtre.ArretFiltre) as e:
+        p.repondre(QUESTION, etat)
+    assert e.value.arret == arret and p._fin_tour is None and etat.historique == []
+
+
+@pytest.mark.parametrize("scope", [CRISE, SALUT, HORS], ids=["crise", "salut", "hors"])
+@pytest.mark.parametrize("mode", ["quota", "pause"])
+def test_vrai_pipeline_sert_les_courts_circuits_au_mur(mode, scope):
+    from src.v2.conversations import EtatConversation
+
+    p = _vrai_pipeline(scope)
+    p.classifieur = garde_filtre.GardeFiltre(p.classifieur, mode)
+    r = p.repondre("bonjour", EtatConversation())
+    assert scope.pre_written_response in r["reponse"] and r["trace"]["court_circuit"] is True
+
+
+def test_vraie_trace_de_crise_est_sensible():
+    from src.v2.conversations import EtatConversation
+
+    p = _vrai_pipeline(CRISE)
+    r = p.repondre("je veux en finir", EtatConversation())
+    assert garde_filtre.sensible(r["trace"]) is True
+    assert garde_filtre.sensible(_vrai_pipeline(SALUT).repondre("bonjour", EtatConversation())["trace"]) is False
