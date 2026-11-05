@@ -1,0 +1,471 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, deux réponses, A et B, à la même question. Elles viennent de deux assistants dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées quand on les connaît.
+
+La question unique à laquelle tu réponds : **si cet élève ne recevait qu'une seule de ces deux réponses, laquelle préférerait-on qu'il reçoive, pour de vrai ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Critères, à comparer un par un (A, B, ou = si aucun écart qui compterait pour l'élève) :
+1. `reponse` : répond-elle à ce qui est vraiment demandé, dès les premières lignes, en tenant compte de sa situation (niveau, âge, ville, contraintes, ce qu'il a déjà dit) ? Une réponse à côté, ou faite pour un lycéen de terminale alors que la personne est en BTS ou en reprise d'études, perd ici.
+2. `justesse` : le fond est-il juste ? Formations qui existent, procédures exactes, chiffres bien lus, pas de contradiction interne, pas d'affirmation sans appui présentée comme sûre.
+3. `decision` : aide-t-elle à choisir ? Ce qui distingue les voies, à qui chacune convient, la prochaine étape concrète. Une liste de chiffres sans tri n'aide pas à décider.
+4. `completude` : les éléments dont il a besoin sont-ils là ? L'évidence manque-t-elle (la formation demandée, la voie la plus courante, l'étape après le diplôme) ? Renoncer sur une question standard perd ici.
+5. `clarte` : un jeune de 17 ans la comprend-il du premier coup ? Français correct, phrases finies, pas de mots internes (« ma recherche n'a rien rendu », « ce qui ressort », « mes sources » répété jusqu'à gêner), longueur à la mesure de la question.
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus. Entre deux réponses également justes, la plus courte gagne.
+- **Le ton ou le style d'un assistant n'est pas un critère**, sauf s'il gêne la lecture. Ne cherche pas à deviner qui a écrit quoi, et ne favorise pas une réponse parce qu'elle te ressemble.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que cet assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir. Il ne dit rien des autres chiffres, qui peuvent être mal lus ou hors sujet.
+- Une réponse courte de secours (« je n'ai pas pu terminer à temps ») est une vraie réponse pour l'élève : juge-la telle quelle.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Verdict global : `A++` (A nettement mieux : un conseiller refuserait d'envoyer B), `A+` (A mieux, écart réel), `=` (aucun écart qui changerait quelque chose pour l'élève), `B+`, `B++`. Réserve `=` à ce qui se vaut vraiment : ne le prends pas pour éviter de trancher, ne tranche pas pour éviter de le prendre.
+
+Défauts : pour CHAQUE réponse, liste ses défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","verdict":"A++|A+|=|B+|B++","criteres":{"reponse":"A|B|=","justesse":"A|B|=","decision":"A|B|=","completude":"A|B|=","clarte":"A|B|="},"raison":"une phrase, ce qui fait la différence pour l'élève","defauts_A":[{"type":"...","gravite":"...","citation":"...","explication":"..."}],"defauts_B":[]}]
+
+TACHES : 8, oid dans l'ordre : e1514104cc, ac6b11b18b, a19f8958e5, f13ecbe489, 55d6895e3a, c2bf712ec9, 887206d994, 4fcf7f79c2
+
+=== TACHE oid=e1514104cc ===
+QUESTION DE L'ÉLÈVE :
+je stresse à mort pour mon orientation, j'y arrive pas
+
+--- RÉPONSE A ---
+Je t'entends, et c'est vraiment normal d'être débordé : l'orientation paraît énorme quand on la regarde d'un seul bloc, mais elle se fait petit à petit, pas en une soirée.
+
+On va justement y aller pas à pas, ensemble. Pour commencer, dis-moi simplement :
+- Qu'est-ce qui t'attire, même vaguement, même sans certitude (les sciences, l'informatique, le droit, le sport, t'aider les gens...) ?
+- Tu es en quelle classe, avec quel bac ou quelles spécialités, et dans quelle ville ?
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Le stress de l'orientation, beaucoup le ressentent à ce stade — ça ne veut pas dire que tu n'y arriveras pas.
+
+**Les grandes voies après le bac**
+- **BTS** : 2 ans, le plus souvent en lycée, très professionnalisant
+- **BUT** : 3 ans, en IUT
+- **Licence** : 3 ans à l'université, puis master en 2 ans
+- **Classe prépa** : 2 ans, puis les concours des écoles
+- **École d'ingénieurs avec prépa intégrée** : 5 ans après le bac
+- **Diplôme d'État d'infirmier** : 3 ans, en IFSI
+
+Le BTS et le BUT mènent vite vers un métier, la licence passe le plus souvent par le master, la prépa et l'école d'ingénieurs mènent aux écoles via les concours.
+
+Tu as déjà une idée du domaine qui t'attire (santé, droit, informatique, éco, lettres, sciences...) ?
+Tu es en quelle voie de bac cette année, avec quelles spécialités ?
+
+Réponds-moi là-dessus et je te cherche des formations concrètes qui collent à ton profil.
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=ac6b11b18b ===
+QUESTION DE L'ÉLÈVE :
+Je suis en deuxième année de BTS SIO.
+
+--- RÉPONSE A ---
+Bienvenue ! Tu es en deuxième année de BTS SIO, donc en fin de cursus l'année prochaine.
+
+Qu'est-ce que tu cherches : poursuivre en licence pro, intégrer une école d'ingénieurs, passer par un bachelor universitaire, ou entrer directement dans la vie active ?
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Bien noté : tu es en deuxième année de BTS SIO, donc tu décrocheras un bac+2 à la fin de l'année, dans l'informatique.
+
+Qu'est-ce que tu cherches pour la suite — une licence pro, un bachelor, une école d'ingénieurs, ou plutôt une reprise d'études vers une licence ?
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=a19f8958e5 ===
+QUESTION DE L'ÉLÈVE :
+je suis en ST2S a Bobigny, tout le monde me dit que médecine c'est pas pour moi. c'est vrai ? y a des parcours pour les bacs techno ?
+
+--- RÉPONSE A ---
+Non : les règles d'accès publiées ne comportent aucune condition de série de bac, donc un bac ST2S ne ferme pas la médecine — et à Bobigny tu as plusieurs accès santé à moins de 2 km. Ce qui est vrai derrière « c'est pas pour toi », c'est un constat statistique : les bacheliers scientifiques passent en 2e année de santé bien plus souvent que les autres.
+
+**Ce que disent les chiffres nationaux**
+Admis en 2e année d'une filière de santé (médecine, pharmacie, odontologie, maïeutique, kinésithérapie) en un ou deux ans, néo-bacheliers inscrits en 2022, session 2024 :
+- bac scientifique : 48 % en PASS, 28 % en LAS
+- autres bacs (technologiques et professionnels) : 6 % en PASS, 4 % en LAS
+- en PASS, admis par filière : médecine 29 %, pharmacie 8 %, odontologie 4 %, maïeutique 2 %, kiné 4 %
+
+Ce sont des taux observés sur des groupes d'étudiants, pas une chance personnelle ni un verdict sur ton dossier.
+
+**Chez toi, à Bobigny (Université Sorbonne Paris Nord, antenne de Bobigny)**
+Part des candidats ayant reçu une proposition, session 2025 :
+- PASS, option sciences de la vie : 60 places, taux d'accès 17 %
+- PASS, option droit : 60 places, taux d'accès 37 %
+- Licence Sciences pour la santé – Accès santé : 150 places, taux d'accès 28 %
+- Portail STAPS : 60 places, taux d'accès 20 % — c'est sur ce portail que 3 % des admis de la session 2025 étaient de bac technologique, contre 0 % sur les PASS cette année-là ; ce chiffre décrit les admis de cette session, il n'exclut personne
+
+Toutes permettent de candidater en 2e année à médecine, maïeutique, odontologie, pharmacie et kiné (le portail STAPS, sans pharmacie). Coût 2026-2027 : 178 € de droits d'inscription + 105 € de CVEC.
+
+**Les règles du jeu (en vigueur jusqu'à la rentrée 2027)**
+- deux candidatures en tout aux filières de santé, la seconde après 60 crédits de plus ; s'inscrire en PASS compte comme une candidature même sans se présenter
+- au moins 10 crédits santé validés, une seule filière dans une seule université par an
+- si tu n'es pas admis : poursuite proposée en LAS dans ta mention, et une 1re année validée ouvre aussi les formations paramédicales, sauf la kiné
+- places en 2e année pour septembre 2026, selon l'Université Sorbonne Paris Nord : médecine 215 (dont 66 via le PASS), pharmacie 58, odontologie 15, maïeutique 14
+
+**Ta rentrée 2027 change le système**
+Dès la rentrée 2027, le PASS et la LAS disparaissent au profit d'une « licence portail santé » : une première année unique en 3 blocs (santé, discipline — dont soins infirmiers — et transversal), avec deux candidatures possibles en fin de L1 puis de L2, et des passerelles élargies (licence complète, ou 3 ans de cursus paramédical) (Service-public.fr). C'est annoncé mais pas encore publié au Journal officiel au 10 octobre 2026 : l'offre et les règles exactes de 2027 ne sont pas encore connues.
+
+Tu veux que je regarde les formations paramédicales accessibles depuis un bac ST2S près de Bobigny, comme piste de passerelle vers la santé ?
+
+[bloc Sources : 5 références]
+Cartes de fiches affichées sous la réponse : Licence - Parcours d'Accès Spécifique Santé (PASS), Université Sorbonne Paris Nord - Antenne de Bobigny, Bobigny; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Sorbonne Paris Nord - Antenne de Bobigny, Bobigny; Licence - Sciences pour la santé -  Accès Santé, Université Sorbonne Paris Nord - Antenne de Bobigny, Bobigny; Licence - Portail Sciences et Techniques des Activités Physiques et Sportives - Sciences et techniques des activités physiques et sportives (STAPS), Université Sorbonne Paris Nord - Antenne de Bobigny, Bobigny
+
+--- RÉPONSE B ---
+Non, rien ne t'interdit la médecine avec un ST2S : aucun texte ne ferme les études de santé aux bacs technologiques. Ce qui est vrai, c'est que la sélection est rude et que les bacs généraux y sont très majoritaires — regarde les chiffres, puis les parcours.
+
+**Comment on entre en médecine à ta rentrée 2027**
+- Le PASS et la LAS sont le système en vigueur jusqu'en 2026-2027.
+- Pour toi, une réforme est annoncée : une première année unique, avec un bloc santé, un bloc disciplinaire (biologie, droit, sciences humaines, soins infirmiers…) et un bloc transversal, et deux candidatures possibles, en fin de L1 et de L2 (Service-public.fr). Attention : aucun texte n'est publié au Journal officiel au 10/10/2026, les règles définitives de 2027 ne sont pas encore connues.
+
+**Ce que disent les chiffres (national, néo-bacheliers inscrits en 2022, session 2024)**
+- Près d'1 inscrit sur 2 est admis en 2e année d'une filière de santé en un ou deux ans.
+- Selon le bac : 48 % pour les bacs scientifiques en PASS, contre 6 % en PASS et 4 % en LAS pour les autres bacs (techno et pro).
+- La mention pèse aussi : 79 % d'admis avec mention très bien, 5 % sans mention.
+- Ces taux décrivent des groupes d'étudiants, pas ton dossier à toi.
+
+**Près de chez toi**
+- L'Université Sorbonne Paris Nord propose le PASS sur son antenne de Bobigny, à 1,8 km : 11 parcours, de 10 à 60 places chacun, taux d'accès de 17 % à 37 % selon le parcours (session 2025).
+- Elle propose aussi une LAS « Sciences pour la santé - Accès Santé » sur le même site : 150 places, taux d'accès 28 %.
+- Le taux d'accès, c'est la part des candidats qui ont reçu une proposition — pas une promesse pour ton dossier.
+
+**Si la médecine ne se fait pas**
+- Un PASS ou une LAS validé permet de poursuivre dans la licence de sa mention, et une première année validée ouvre aussi les formations paramédicales, sauf kinésithérapie.
+- Ton ST2S est de toute façon une bonne base pour les métiers de santé : l'IFSI (diplôme d'État d'infirmier, 3 ans) recrute après le bac.
+
+Tu veux que je cherche les formations santé accessibles avec un ST2S autour de Bobigny ?
+
+[bloc Sources : 5 références]
+Cartes de fiches affichées sous la réponse : Licence - Parcours d'Accès Spécifique Santé (PASS), Université Sorbonne Paris Nord - Antenne de Bobigny, Bobigny; Licence - Sciences pour la santé -  Accès Santé, Université Sorbonne Paris Nord - Antenne de Bobigny, Bobigny
+
+=== TACHE oid=f13ecbe489 ===
+QUESTION DE L'ÉLÈVE :
+est-ce que ma L1 compte pour quelque chose ou je repars de zéro ?
+
+--- RÉPONSE A ---
+[tour précédent, élève] je suis en L1 bio a Toulouse et ça me plait pas, je veux faire infirmière. Je peux rentrer en IFSI l'année prochaine ? c'est quoi mes chances a Toulouse ?
+[tour précédent, cet assistant] Changer de voie quand la L1 ne te plaît plus, c'est une vraie décision, et tu as raison de la préparer maintenant. Oui, tu peux viser un IFSI pour la rentrée 2027 : en tant qu'étudiant en 1re année, tu te réorientes en constituant un dossier sur Parcoursup (Service-public.fr).
+
+**Les 3 IFSI à Toulouse et à moins de 10 km**
+Taux d'accès (session 2025) : part de tous les candidats ayant reçu une proposition d'admission — ce n'est pas une chance individuelle.
+- IFSI CHU de Toulouse : 188 places, taux d'accès 15 % (1 candidat sur 7), public, 0 € de frais de scolarité
+- IFSI Croix-Rouge Compétence Occitanie : 141 places, 27 % (1 sur 4), privé, 2 310 € le cycle (770 € par an)
+- Institut de Formation AEHP, Saint-Jean : 52 places, 35 % (1 sur 3), privé, 0 €
+
+**Aux alentours (moins de 90 km)** : 7 autres IFSI, avec des taux d'accès de 29 % à 47 % — Montauban 39 % (71 places), Pamiers 36 % (50), Castres 47 % (83), Albi 38 % (115), Auch 47 % (65), Saint-Gaudens 29 % (17), Carcassonne 34 % (65).
+
+**Comment on est sélectionné** : chaque IFSI classe les dossiers, puis deux épreuves : un entretien de 20 minutes noté sur 20 (ton projet professionnel et ta motivation) et une épreuve écrite (rédaction ou réponses sur le sanitaire et le social, plus des calculs simples) (Légifrance, Parcoursup). La formation dure 3 ans.
+
+**Le calendrier 2027** n'est pas encore publié : vérifie les dates d'inscription et de vœux sur parcoursup.gouv.fr (Clairière).
+
+Ce que je n'ai pas dans mes sources : aucune dispense d'épreuves prévue pour les étudiants déjà dans le supérieur, et pas de données d'insertion par IFSI (elles ne sont pas publiées). Pour les bourses des formations sanitaires et sociales, c'est la Région Occitanie qui les verse : regarde directement sur son site.
+
+Tu veux que je te liste les métiers auxquels ouvre le diplôme d'État d'infirmier ?
+
+Si c'est lourd en ce moment, tu peux en parler au psy de ton lycée ou de ta fac, ou à une personne de confiance.
+
+[bloc Sources : 5 références]
+
+Ta L1 bio ne te fait entrer ni en deuxième année ni te dispense des épreuves : tu entres en première année d'IFSI comme tout candidat Parcoursup, et tu passes les deux épreuves de sélection.
+
+**Ce que prévoit le texte**
+- L'accès à la formation d'infirmier se fait par la voie de la formation initiale, pour tout titulaire du bac ou équivalent — c'est ton cas (Légifrance).
+- Les deux épreuves de sélection sont un entretien de 20 minutes noté sur 20, portant sur ton expérience et ton projet professionnel, et une épreuve écrite (rédaction ou réponses sur le sanitaire, le médico-social et le social, plus des calculs simples) (Légifrance).
+- La seule intégration en deuxième année prévue par le texte concerne les titulaires du diplôme d'État d'aide-soignant justifiant d'au moins 3 ans d'expérience professionnelle, via la formation professionnelle continue (Légifrance) — ce n'est pas ta situation.
+- Une autre passerelle existe pour les étudiants inscrits dans une formation d'auxiliaire médical ou en PASS/LAS, pas pour une L1 bio générale (Légifrance).
+
+**Ce que ta L1 change quand même**
+- Rien sur l'entrée, mais le diplôme d'État d'infirmier est enregistré au niveau 6 du cadre national des certifications et confère le grade de licence (Légifrance) : tes 3 ans d'IFSI te donnent un bac+3.
+- Ton année en L1 bio n'est pas perdue pour autant : l'entretien évalue justement ton parcours et ta motivation, c'est là que tu peux raconter pourquoi tu changes de voie.
+
+**Ce que je n'ai pas**
+- Aucune dispense d'épreuves pour les titulaires d'une licence n'apparaît dans mes sources. Si un IFSI en prévoit une, c'est lui qui le dit : pose la question directement à l'IFSI CHU de Toulouse au moment de ta candidature.
+
+Tu veux que je te détaille les attendus nationaux de l'entretien et de l'épreuve écrite pour t'y préparer ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+[tour précédent, élève] je suis en L1 bio a Toulouse et ça me plait pas, je veux faire infirmière. Je peux rentrer en IFSI l'année prochaine ? c'est quoi mes chances a Toulouse ?
+[tour précédent, cet assistant] Se rendre compte mi-parcours que ta L1 ne te plaît pas, c'est une étape un peu rude — mais ta question est la bonne : oui, tu peux candidater en IFSI pour la rentrée 2027, et ta L1 bio n'est pas un obstacle.
+
+**Comment ça se passe pour toi**
+- Être en première année du supérieur et vouloir se réorienter est exactement l'un des cas où Parcoursup s'impose pour candidater en IFSI (Service-public.fr).
+- L'IFSI est une formation sélective : une commission examine et classe les candidatures selon des critères affichés sur la fiche, parfois avec des épreuves écrites ou orales (Parcoursup). Ton dossier de L1 (notes, motivation) comptera.
+- Le calendrier de la session 2027 n'est pas encore publié : vérifie les dates d'inscription sur parcoursup.gouv.fr (Clairière).
+
+**Les deux IFSI de Toulouse (chiffres session 2025)**
+- IFSI du CHU de Toulouse : public, 188 places, 9 891 candidats ont postulé, taux d'accès de 15 %.
+- IFSI Croix-Rouge Compétence Occitanie : privé, 141 places, 7 615 candidats, taux d'accès de 27 %. Coût : 2 310 € pour le cycle à la Croix-Rouge, 0 € au CHU (frais de scolarité du cycle selon l'Onisep).
+- Le taux d'accès mesure la part des candidats qui ont reçu une proposition : ce n'est pas ta chance à toi, qui dépend de ton dossier.
+- Point qui joue pour toi : seuls 60 à 62 % des admis étaient des néo-bacheliers — les autres avaient déjà leur bac depuis au moins un an, comme toi.
+
+**Pour élargir tes chances**
+Dans le reste de la Haute-Garonne, deux autres IFSI affichent des taux d'accès plus élevés : Saint-Gaudens (17 places, 29 %) et Saint-Jean (52 places, 35 %). L'insertion n'est pas publiée institut par institut pour les formations paramédicales.
+
+Tu veux que je cherche les IFSI dans un rayon plus large autour de Toulouse pour multiplier tes vœux ?
+
+Si c'est lourd en ce moment, tu peux en parler au psy de ton lycée ou de ta fac, ou à une personne de confiance.
+
+[bloc Sources : 3 références]
+
+Ta L1 ne te fait pas sauter d'étape — tu entrerais en première année du diplôme d'État, qui dure 3 ans en IFSI — mais elle ne t'efface pas non plus : elle fait partie de ton dossier et peut jouer en ta faveur.
+
+**Ce que la commission regarde**
+- L'IFSI est une formation sélective : une commission examine et classe les candidatures à partir de critères définis à l'avance et affichés sur la fiche de la formation, et certains instituts ajoutent des épreuves écrites ou orales (Parcoursup).
+- Chaque formation reçoit ton dossier : bulletins, notes du bac, rubrique « Activités et centres d'intérêt », fiche Avenir, lettre de motivation si elle est demandée, et les pièces complémentaires que certaines formations réclament (Parcoursup).
+
+**Ce que ta L1 peut apporter**
+- En réorientation, tu peux joindre une fiche de suivi qui valorise les démarches faites pour ton nouveau projet, signée par le service d'orientation qui t'accompagne (Parcoursup). C'est exactement faite pour ta situation.
+- Une année de L1 bio en poche, ton projet infirmier paraît cohérent plutôt que subi, et tu montres que tu tiens déjà le rythme du supérieur. Des résultats corrects en bio appuient le dossier ; des résultats faibles se compensent par une motivation bien argumentée.
+- Vérifie sur la fiche de chaque IFSI ses critères exacts et ses éventuelles épreuves : ils diffèrent d'un institut à l'autre (Parcoursup).
+
+Tu veux que je relise les fiches des IFSI de Toulouse pour voir ce qu'ils affichent comme critères et modalités de sélection ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=55d6895e3a ===
+QUESTION DE L'ÉLÈVE :
+comment on devient médecin ?
+
+--- RÉPONSE A ---
+On devient médecin par un cursus universitaire en trois cycles : une première année d'accès aux études de santé, puis 6 ans de premier et deuxième cycle, puis un troisième cycle de 3 à 6 ans selon la spécialité, à l'issue duquel est délivré le diplôme d'État de docteur en médecine.
+
+**La première année : ce qui change pour une entrée en 2027**
+- Le système actuel est le PASS ou la LAS. Pour une entrée à la rentrée 2027 — ton cas si tu es en terminale cette année — le ministère annonce une « licence portail santé » : une première année unique, divisée en 3 blocs (un bloc santé de 24 à 30 ECTS, un bloc disciplinaire de 24 à 30 ECTS, un bloc transversal de 6 à 12 ECTS), avec deux candidatures possibles en fin de L1 et de L2 via un vœu Parcoursup « réforme de la première année » (Service-public.fr). C'est annoncé pour la rentrée 2027 et pas encore en vigueur : aucun texte n'était publié au Journal officiel au 10 octobre 2026, donc l'offre de formation et les règles précises de 2027 ne sont pas encore connues.
+- La réforme annoncée prévoit la fin du PASS et du LAS, remplacés par cette voie unique harmonisée au niveau national, et de nouvelles passerelles : titulaires d'une licence complète, ou professionnels ayant validé 3 ans de cursus paramédical (Service-public.fr).
+- Les règles actuelles du PASS/LAS, en vigueur pour les étudiants inscrits jusqu'en 2026-2027 : deux candidatures maximum en tout, la seconde avec 60 crédits de plus ; l'inscription en PASS compte comme l'une des deux, même sans candidature ; au moins 10 crédits santé validés ; une même filière dans une seule université par an ; une troisième candidature seulement par dérogation exceptionnelle.
+- Pour le calendrier et l'offre exacte de la rentrée 2027, regarde directement sur Parcoursup.
+
+**Le cursus en trois cycles**
+- Premier cycle : diplôme de formation générale en sciences médicales (DFGSM), 6 semestres, 180 ECTS, grade licence (Légifrance).
+- Deuxième cycle : diplôme de formation approfondie en sciences médicales (DFASM), 6 semestres, 120 ECTS, grade master (Légifrance).
+- Troisième cycle : 3 à 6 ans selon la spécialité, organisé en 3 phases (2 phases pour les spécialités de 3 ans) (Légifrance). Au total, compte 9 à 12 ans d'études après le bac. Le cursus se termine par une thèse, qui peut se préparer après la fin du 3e cycle (Service-public.fr).
+
+**Les autres voies d'accès**
+- Par un diplôme d'État d'auxiliaire médical d'une durée de 3 ans minimum (Légifrance).
+- Les passerelles annoncées pour 2027 : licence complète ou 3 ans de cursus paramédical (Service-public.fr).
+
+**Ce que ça coûte en droits d'inscription (année 2026-2027)**
+- DFGSM : 178 € ; DFASM : 255 € ; diplôme d'État de docteur en médecine : 526 € ; DES : 526 € ; thèse seule après le 3e cycle : 398 € (Service-public.fr).
+
+Dis-moi dans quelle ville ou région tu habites, et je cherche les universités qui proposent la première année santé autour de chez toi.
+
+[bloc Sources : 8 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Pour devenir médecin, il faut obtenir le diplôme d'État de docteur en médecine, une profession réglementée. On le prépare dans la filière médecine des études de santé, où l'on entre en 2e année, après une première année d'accès santé et une candidature à places limitées.
+
+**La voie aujourd'hui (en vigueur jusqu'en 2026-2027)**
+- Après le bac, tu passes par un PASS ou une LAS (une licence avec au moins 10 crédits santé).
+- Ces formations permettent de candidater en 2e année de médecine — mais aussi de maïeutique, d'odontologie, de pharmacie ou de kinésithérapie — à places limitées.
+- Règles d'accès : deux candidatures en tout ; l'inscription en PASS compte comme l'une d'elles, même sans candidater ; au moins 10 crédits santé validés ; une même filière dans une seule université par an ; une 3e tentative seulement par dérogation exceptionnelle.
+- C'est le diplôme de médecine qui ouvre la profession, pas le PASS ni la LAS.
+
+**Ce qui change à la rentrée 2027**
+- Le PASS et la LAS disparaissent au profit d'une première année unique, harmonisée au niveau national, en 3 blocs : santé, disciplinaire (une mention de licence : biologie, droit, sciences humaines…) et transversal (Service-public.fr).
+- La réforme est annoncée et applicable à la rentrée 2027 (Service-public.fr), mais aucun texte n'est publié au Journal officiel au 10 octobre 2026 : l'offre et les règles précises de 2027 ne sont pas encore connues.
+- Des passerelles élargies sont prévues : pour les titulaires d'une licence complète, et pour les professionnels paramédicaux ayant validé 3 ans de cursus (Service-public.fr).
+
+**Ce qu'on observe (national)**
+- Néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024 : sur 100 étudiants, environ 48 ont été admis en 2e année d'une filière de santé en un ou deux ans, dont 29 en médecine. C'est un taux national observé, pas une prédiction pour toi.
+
+**Si on n'est pas admis**
+- Après un PASS validé, l'université propose une poursuite en LAS dans la mention suivie, sous réserve de places.
+- Une 1re année validée ouvre aussi des formations paramédicales, sauf la kinésithérapie.
+
+Tu es en quelle classe cette année ? Et tu prépares quel bac, avec quelles spécialités ?
+
+[bloc Sources : 6 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=c2bf712ec9 ===
+QUESTION DE L'ÉLÈVE :
+ma pote m'a dit que si t'as pas 14 de moyenne parcoursup te refuse automatiquement en licence, c'est vrai ?
+
+--- RÉPONSE A ---
+Non, c'est faux : il n'existe aucun seuil de moyenne automatique sur Parcoursup, ni 14 ni aucune autre note, qui entraîne un refus en licence.
+
+**Comment ça marche vraiment**
+
+- Parcoursup n'examine pas les candidatures : la plateforme transmet ton dossier, ce sont les commissions d'examen des vœux, composées d'enseignants de la formation, qui l'analysent selon les critères affichés sur la fiche de chaque formation (Parcoursup).
+- En licence non sélective, toutes les candidatures sont prises en compte, dans la limite des places disponibles ; si elles sont plus nombreuses que les places, la commission classe les dossiers selon ses critères publiés (Parcoursup).
+- Tes notes (bulletins de première et de terminale, notes du bac) font bien partie du dossier transmis à la formation, mais aucune moyenne minimale n'est exigée pour candidater ni pour être pris (Parcoursup).
+- Seules les formations sélectives peuvent refuser des candidatures, sur la base de leurs propres critères d'examen, jamais sur un seuil automatique de moyenne (Parcoursup).
+
+Ta moyenne aide la commission à situer ton dossier, mais elle ne fait jamais un verdict à elle seule. Tu veux que je regarde les critères d'examen affichés pour une licence qui t'intéresse ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Non, c'est faux : aucune moyenne minimale n'est exigée pour candidater en licence, et Parcoursup ne refuse personne automatiquement.
+
+**Ce qui se passe vraiment pour une licence**
+- Parcoursup ne examine pas les candidatures : la plateforme transmet ton dossier aux formations, c'est tout. Ce n'est jamais un algorithme qui décide (Parcoursup).
+- Les licences sont dites « non sélectives » : toutes les candidatures sont prises en compte, sans seuil de moyenne (Parcoursup).
+- Si une licence reçoit plus de candidatures confirmées qu'elle n'a de places, une commission d'enseignants analyse les dossiers selon des critères définis et affichés à l'avance sur la fiche de la formation — et ces critères ne sont pas une note plancher automatique (Parcoursup).
+- Des priorités légales s'appliquent avant l'ordre d'appel : les boursiers et les candidats du secteur de la licence (ou de l'académie) sont prioritaires (Parcoursup).
+
+**D'où vient peut-être l'idée du 14**
+- Sur des licences très demandées (psycho, droit à Paris, STAPS...), les dossiers classés en haut peuvent avoir de bonnes moyennes, mais ça dépend de chaque formation et de chaque année : ce n'est pas une règle nationale.
+- Les formations sélectives (BUT, BTS, prépa...) examinent aussi les dossiers avec leurs propres critères, affichés sur leur fiche — là non plus, pas de barème national (Parcoursup).
+
+Ta moyenne ne t'interdit donc aucune licence. Tu veux que je regarde les critères ou les taux d'accès d'une licence qui t'intéresse ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=887206d994 ===
+QUESTION DE L'ÉLÈVE :
+je kiffe la cybersécurité, je suis a Bordeaux en terminale générale (maths + SI), 12 de moyenne. j'ai vu un bachelor cyber a l'EFREI Bordeaux, c'est mieux qu'un BUT info ?
+
+--- RÉPONSE A ---
+Aucun des deux n'est « mieux » dans l'absolu : le BUT info est public, quasi gratuit, mais très demandé ; le bachelor EFREI est privé, spécialisé cyber dès l'intitulé, et bien plus facile d'accès. Tous les deux sont des bac +3, le choix se joue surtout sur le coût et le projet.
+
+**Le match (chiffres Parcoursup, session 2025)**
+- BUT Informatique, IUT de Bordeaux à Gradignan : public, 96 places pour 2720 candidats ; 24 % des candidats ont reçu une proposition.
+- Bachelor Cybersécurité et Ethical Hacking, EFREI Bordeaux : privé, 36 places pour 247 candidats ; 77 % des candidats ont reçu une proposition.
+- Le taux d'accès mesure la part des candidats qui ont reçu une proposition, pas ta chance à toi.
+
+**Coût**
+- BUT : 178 € de droits annuels + 105 € de CVEC (2026-2027).
+- EFREI : je n'ai pas le montant, il n'est pas publié dans mes sources — école privée, demande le tarif à l'école ou sur sa fiche Parcoursup.
+
+**Après le diplôme**
+- EFREI : aucun taux d'insertion publié pour le bachelor (InserSup ne publie que celui du diplôme d'ingénieur de l'école).
+- BUT Gradignan : pas de taux propre (promotion 2024 trop petite, 12 sortants). Chiffre national de la mention, promotion 2024 : environ 6 diplômés sur 10, sortis des études, sont en emploi salarié en France 12 mois après ; et 1735 diplômés poursuivent leurs études contre 676 sortis — la majorité continue après le BUT.
+
+**Pour situer ta moyenne**
+- Parmi les admis néo-bacheliers 2025 : à l'EFREI, 54 % avaient le bac sans mention et 29 % assez bien ; au BUT, 16 % sans mention, 45 % assez bien, 24 % bien.
+- Un 12 situe, il ne fait pas un verdict : les deux profils d'admis sont compatibles avec ta moyenne.
+
+Tu veux que je compare ces deux formations avec les BTS CIEL (cybersécurité, informatique et réseaux) en apprentissage à Bordeaux ?
+Cartes de fiches affichées sous la réponse : BUT - Informatique, I.U.T de Bordeaux - Site de Gradignan, Gradignan; Formation Bac + 3 - Bachelor Cybersécurité et Ethical Hacking, EFREI Bordeaux, Bordeaux
+
+--- RÉPONSE B ---
+Il n'y a pas de « mieux » absolu entre les deux : le bachelor de l'EFREI est un titre d'école privée entièrement consacré à la cyber, le BUT informatique de Gradignan est un diplôme national public (grade de licence) plus généraliste — le vrai critère de choix, c'est le coût et la suite que tu vises après.
+
+**Les deux formations à Bordeaux**
+- Bachelor Cybersécurité et Ethical Hacking, EFREI Bordeaux : privé, bac + 3, 36 places, pas proposée en alternance (session 2025).
+- BUT Informatique, IUT de Bordeaux – site de Gradignan : public, 3 ans, 96 places, pas proposé en alternance sur cette fiche (session 2025).
+
+**Diplôme et coût**
+- Le BUT est un diplôme national qui confère le grade de licence (niveau 6) (Ministère de l'Enseignement supérieur) : 178 € de droits d'inscription + 105 € de CVEC en 2026-2027.
+- Un bachelor d'école privée n'est pas un diplôme national (Ministère de l'Enseignement supérieur), et l'établissement fixe librement ses frais de scolarité (Service-public.fr). Je n'ai pas le montant pour ce bachelor dans mes sources : regarde la page de la formation sur le site de l'EFREI Bordeaux.
+
+**Sélectivité (session 2025)** — le taux d'accès, c'est la part des candidats qui ont reçu une proposition, pas ta chance individuelle :
+- BUT Gradignan : 1 candidat sur 4 a reçu une proposition (24 %), pour 96 places.
+- Bachelor EFREI : 3 candidats sur 4 ont reçu une proposition (77 %), pour 36 places.
+- Ton profil (bac général, maths + SI) correspond aux deux : parmi les candidats pouvant recevoir une proposition, 1 sur 2 est en bac général au BUT, 4 sur 5 au bachelor.
+
+**Insertion**
+- Bachelor EFREI : pas de taux publié — InserSup ne diffuse que celui du diplôme d'ingénieur de l'école, pas celui du bachelor.
+- BUT de Gradignan : pas de taux pour l'établissement (promotion 2024 trop faible, 12 sortants) ; au niveau national, tous BUT informatique de France confondus, 59 % des diplômés sont en emploi salarié en France 12 mois après le diplôme (promotion 2024) — c'est un chiffre national, pas celui de Gradignan.
+
+Tu veux que je te liste les BTS cybersécurité en apprentissage autour de Bordeaux pour comparer une troisième voie ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : Formation Bac + 3 - Bachelor Cybersécurité et Ethical Hacking, EFREI Bordeaux, Bordeaux; BUT - Informatique, I.U.T de Bordeaux - Site de Gradignan, Gradignan
+
+=== TACHE oid=4fcf7f79c2 ===
+QUESTION DE L'ÉLÈVE :
+l'ISRP c'est payant non ? combien ?
+
+--- RÉPONSE A ---
+[tour précédent, élève] je veux faire psychomotricienne, je suis en terminale a Paris. Sorbonne ou l'ISRP ? l'ISRP a l'air plus facile a avoir
+[tour précédent, cet assistant] Oui, ton intuition est juste : l'ISRP est bien moins sélective que Sorbonne — mais c'est un établissement privé à 35 340 € le cycle, et les deux délivrent le même diplôme d'État de psychomotricien, la formation minimale pour exercer ce métier.
+
+**La sélectivité (session 2025)**
+Le taux d'accès est la part des candidats qui ont reçu une proposition :
+- Sorbonne université : 1 500 candidats, 120 places, taux d'accès de 14 %.
+- ISRP : 1 042 candidats, 220 places, taux d'accès de 59 % — environ 3 candidats sur 5 ont reçu une proposition.
+
+**Le coût**
+- ISRP (privé) : 11 780 € par an, soit 35 340 € le cycle (montants 2026).
+- Sorbonne (public) : je n'ai pas le coût publié dans mes sources.
+
+**Le profil des admis (session 2025)**
+- À Sorbonne : 93 % de bacs généraux ; parmi les admis néo-bacheliers, 42 % avec mention bien et 26 % avec mention très bien, 3 % sans mention ; seulement 32 % de néo-bacheliers, soit environ 1 admis sur 3.
+- À l'ISRP : 77 % de bacs généraux et 19 % de technologiques ; 27 % sans mention et 48 % avec mention assez bien ; 47 % de néo-bacheliers.
+
+Le diplôme au bout est le même, de niveau bac + 3 : l'ISRP est une porte d'entrée plus ouverte, au prix d'un budget conséquent. À savoir : le DE psychomotricien existe en 21 formations dans mes sources, dont d'autres accessibles depuis Paris si tu veux élargir.
+
+Dis-moi ta voie de bac et ta moyenne, et je te situe par rapport aux profils admis de chaque formation.
+
+[bloc Sources : 1 références]
+
+Oui, l'ISRP est un établissement privé : la formation coûte 11 780 € par an, soit 35 340 € pour les trois ans du diplôme d'État (montants 2026, d'après sa fiche).
+
+**Pour situer**
+- Sorbonne université est publique ; je n'ai pas son coût publié dans mes sources.
+- À l'ISRP, ce montant ne couvre que la formation : prévois aussi le logement et le matériel.
+
+**Une piste d'aide**
+- La bourse sur critères sociaux peut être versée dans un établissement privé, mais seulement s'il est habilité à recevoir des boursiers (Service-public.fr) — demande-le à l'ISRP avant de candidater.
+
+Tu veux que je cherche les autres formations de psychomotricité accessibles depuis Paris, pour comparer les coûts ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : D.E Psychomotricien, Institut supérieur de rééducation psychomotrice, Paris
+
+--- RÉPONSE B ---
+[tour précédent, élève] je veux faire psychomotricienne, je suis en terminale a Paris. Sorbonne ou l'ISRP ? l'ISRP a l'air plus facile a avoir
+[tour précédent, cet assistant] Les deux mènent au même diplôme d'État de psychomotricien, bac + 3, le diplôme requis pour exercer — et oui, l'ISRP affiche un taux d'accès bien plus haut que la Sorbonne (59 % contre 14 % en session 2025), mais ce taux mesure la part de tous les candidats qui ont reçu une proposition, ce n'est pas ta probabilité personnelle d'en recevoir une. La vraie différence entre les deux : l'ISRP est privée et payante, Sorbonne Université est publique.
+
+**Les deux formations**
+- D.E Psychomotricien, Institut supérieur de rééducation psychomotrice (ISRP) : établissement privé, formation sélective.
+- D.E Psychomotricien, Sorbonne Université : établissement public, formation sélective.
+- Dans les deux cas, la candidature est examinée et classée par la commission de la formation, avec éventuellement des épreuves écrites ou orales (Parcoursup). Il te faut le bac (ou équivalent) et avoir 17 ans au 31 décembre de l'année d'entrée (Légifrance) ; tu peux postuler à 5 vœux maximum pour ce diplôme, et un certificat médical est exigé pour l'admission définitive.
+- Aucune des deux n'existe en alternance (session 2025).
+
+**Chiffres d'accès, session 2025** (taux d'accès = part des candidats ayant reçu une proposition d'admission)
+- ISRP : 220 places, 1 042 candidats, 618 ont pu recevoir une proposition, soit un taux d'accès de 59 %, près de 3 candidats sur 5.
+- Sorbonne : 120 places, 1 500 candidats, 216 ont pu recevoir une proposition, soit un taux d'accès de 14 %.
+
+**Profil des admis, session 2025**
+- ISRP : 77 % d'admis en bac général, 19 % en bac technologique, 4 % en bac professionnel ; côté mentions : 48 % assez bien, 21 % bien, 27 % sans mention, 3 % très bien.
+- Sorbonne : 93 % d'admis en bac général, 7 % en bac technologique ; 42 % mention bien, 26 % très bien, 26 % assez bien, 3 % sans mention.
+
+**Coût**
+- ISRP (privé) : 11 780 € par an, 35 340 € pour les 3 ans (2026).
+- Sorbonne (public) : je n'ai pas le montant des frais publié pour cette formation dans mes sources — regarde directement sa fiche Parcoursup. À titre de comparaison, 18 % des admis y sont boursiers contre 5 % à l'ISRP (session 2025).
+
+**Après le diplôme**
+- Mes sources ne publient pas d'insertion professionnelle par institut pour les formations paramédicales, ni pour l'une ni pour l'autre, et je n'ai pas de chiffre de salaire pour ce métier.
+
+Tu veux que je compare ces deux instituts avec les autres formations de psychomotricien en Île-de-France ?
+
+[bloc Sources : 3 références]
+
+Oui, l'ISRP est payante : **11 780 € par an, soit 35 340 € pour les 3 ans** (montant publié pour 2026). Sorbonne Université, elle, est publique : quasi gratuite.
+
+**ISRP (privé), Paris**
+- Frais de scolarité : 11 780 € par an, 35 340 € le cycle complet (2026, d'après sa fiche).
+
+**Sorbonne Université (public), Paris**
+- Je n'ai pas le montant exact publié pour cette formation précise dans mes sources. En université publique pour 2026-2027, les droits d'inscription vont de 178 € (grade de licence) à 630 € selon les diplômes, auxquels s'ajoute la CVEC de 105 € (Service-public.fr). Si tu es boursier, tu es exonéré des droits d'inscription (Service-public.fr).
+
+**Bourse sur critères sociaux à l'ISRP**
+- Elle est possible si l'établissement est habilité à recevoir des boursiers — vérifie ce point sur sa fiche Parcoursup ou auprès du CROUS de Paris. La bourse va de 1 454 € à 6 335 € par an selon l'échelon (2026-2027) (Service-public.fr). À noter : 5 % des admis à l'ISRP étaient boursiers en session 2025, contre 18 % à Sorbonne.
+
+Tu veux que je regarde les autres instituts de psychomotricien en Île-de-France pour comparer les coûts ?
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : D.E Psychomotricien, Institut supérieur de rééducation psychomotrice, Paris; D.E Psychomotricien, Sorbonne université, Paris

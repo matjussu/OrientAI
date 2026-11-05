@@ -1,0 +1,411 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, deux réponses, A et B, à la même question. Elles viennent de deux assistants dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées quand on les connaît.
+
+La question unique à laquelle tu réponds : **si cet élève ne recevait qu'une seule de ces deux réponses, laquelle préférerait-on qu'il reçoive, pour de vrai ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Critères, à comparer un par un (A, B, ou = si aucun écart qui compterait pour l'élève) :
+1. `reponse` : répond-elle à ce qui est vraiment demandé, dès les premières lignes, en tenant compte de sa situation (niveau, âge, ville, contraintes, ce qu'il a déjà dit) ? Une réponse à côté, ou faite pour un lycéen de terminale alors que la personne est en BTS ou en reprise d'études, perd ici.
+2. `justesse` : le fond est-il juste ? Formations qui existent, procédures exactes, chiffres bien lus, pas de contradiction interne, pas d'affirmation sans appui présentée comme sûre.
+3. `decision` : aide-t-elle à choisir ? Ce qui distingue les voies, à qui chacune convient, la prochaine étape concrète. Une liste de chiffres sans tri n'aide pas à décider.
+4. `completude` : les éléments dont il a besoin sont-ils là ? L'évidence manque-t-elle (la formation demandée, la voie la plus courante, l'étape après le diplôme) ? Renoncer sur une question standard perd ici.
+5. `clarte` : un jeune de 17 ans la comprend-il du premier coup ? Français correct, phrases finies, pas de mots internes (« ma recherche n'a rien rendu », « ce qui ressort », « mes sources » répété jusqu'à gêner), longueur à la mesure de la question.
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus. Entre deux réponses également justes, la plus courte gagne.
+- **Le ton ou le style d'un assistant n'est pas un critère**, sauf s'il gêne la lecture. Ne cherche pas à deviner qui a écrit quoi, et ne favorise pas une réponse parce qu'elle te ressemble.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que cet assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir. Il ne dit rien des autres chiffres, qui peuvent être mal lus ou hors sujet.
+- Une réponse courte de secours (« je n'ai pas pu terminer à temps ») est une vraie réponse pour l'élève : juge-la telle quelle.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Verdict global : `A++` (A nettement mieux : un conseiller refuserait d'envoyer B), `A+` (A mieux, écart réel), `=` (aucun écart qui changerait quelque chose pour l'élève), `B+`, `B++`. Réserve `=` à ce qui se vaut vraiment : ne le prends pas pour éviter de trancher, ne tranche pas pour éviter de le prendre.
+
+Défauts : pour CHAQUE réponse, liste ses défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","verdict":"A++|A+|=|B+|B++","criteres":{"reponse":"A|B|=","justesse":"A|B|=","decision":"A|B|=","completude":"A|B|=","clarte":"A|B|="},"raison":"une phrase, ce qui fait la différence pour l'élève","defauts_A":[{"type":"...","gravite":"...","citation":"...","explication":"..."}],"defauts_B":[]}]
+
+TACHES : 8, oid dans l'ordre : d740296fa8, 1c729e9bcf, 21574fbbc1, 2d1dac983c, 06ce8a6e08, da5acf6c11, 16281c9ba6, e5c586066c
+
+=== TACHE oid=d740296fa8 ===
+QUESTION DE L'ÉLÈVE :
+sur parcoursup la licence informatique maths appli (IMA) accès santé de Grenoble elle a 10 places et genre 400 voeux mais 85 % de taux d'accès ?? c'est faux non, 10 sur 400 ça fait 2 %
+
+--- RÉPONSE A ---
+Les deux voies sont ouvertes à ton profil : le BUT info est sélectif, mais des élèves de bac général à 11 de moyenne (même sans mention) figurent parmi les admis ; la licence info est non sélective, tu y entres avec le bac, dans la limite des places. Rien ne t'empêche de postuler aux deux.
+
+**BUT Informatique (sélectif, 3 ans, IUT)**
+- Aix-en-Provence : 108 places, 1 candidat sur 4 a reçu une proposition (taux d'accès 24 %, session 2025). Parmi les admis : 55 % de bac général, 46 % de mention assez bien, 15 % sans mention.
+- Arles : 56 places, 44 % des candidats ont reçu une proposition (session 2025). Admis : 48 % de bac général, 33 % sans mention, 56 % mention assez bien.
+- Coût 2026-2027 : 178 € de droits d'inscription + 105 € de CVEC. Pas d'alternance dans cette formation (session 2025).
+
+**Licence Informatique (non sélective, 3 ans, université)**
+- Marseille Saint-Charles : 60 places, taux d'accès 44 % ; Marseille Luminy : 35 places, 37 % ; Aix Montperrin : 50 places, 47 % ; distanciel : 100 places, 32 % (tous session 2025).
+- « Non sélective » ne veut pas dire « tous admis » : à Saint-Charles, 1 395 candidats ont postulé pour 60 places, et quand les candidatures dépassent les places, l'université prononce les inscriptions au regard de la cohérence de ton projet. Tous les candidats pouvant recevoir une proposition sont de terminale générale, et les admis vont du sans-mention au très bien.
+
+**Insertion, promotion 2024**
+- BUT info, chiffre national : 59 % des diplômés sortis des études en emploi salarié en France 12 mois après. Pour Aix-Marseille Université : 57 % à 12 mois, sur 23 diplômés sortis (les 82 autres ont poursuivi leurs études).
+- Licence info, chiffre national : 38 % à 12 mois, mais la grande majorité poursuivent en master (3 855 diplômés poursuivent contre 472 sortis des études, au niveau national).
+
+Tu veux que je compare le BUT d'Aix et la licence de Saint-Charles côte à côte ?
+Cartes de fiches affichées sous la réponse : BUT - Informatique, IUT Aix-Marseille - Site d'Aix-En-Provence, Aix-en-Provence; BUT - Informatique, I.U.T d'Aix-Marseille - Site d'Arles, Arles; Licence - Informatique - Portail René Descartes, Aix-Marseille Université - Site de Marseille Saint Charles, Marseille; Licence - Informatique - Portail René Descartes, Aix-Marseille Université - Site de Marseille Luminy, Marseille; Licence - Informatique - Portail René Descartes, Aix-Marseille Université - Site d'Aix-en-Provence (Montperrin), Aix-en-Provence; Licence - Informatique - Entièrement en distanciel, Aix-Marseille Université, Marseille
+
+--- RÉPONSE B ---
+Non, ce n'est pas une erreur : le taux d'accès ne se calcule pas en divisant les places par les vœux.
+
+**Ce que mesure le taux d'accès**
+- C'est la part des candidats qui ont reçu au moins une proposition d'admission sur la formation pendant la campagne, toutes phases confondues (principale et complémentaire).
+- Avec tes 400 vœux et 85 %, ça veut dire que 85 % des candidats ont reçu une proposition à un moment donné — pas que 340 ont été admis définitivement.
+
+**Pourquoi ça peut dépasser largement les places**
+- Les 10 places, c'est la capacité d'accueil, mais les propositions partent dans l'ordre d'appel du classement établi par la commission d'examen des vœux de la formation (Parcoursup).
+- À chaque fois qu'un candidat refuse une proposition ou accepte ailleurs, la place est libérée et proposée au suivant en liste d'attente (Parcoursup). C'est pour ça qu'un vœu resté longtemps en attente peut finir par recevoir une proposition.
+
+**Ce que ce n'est pas**
+- Ce n'est pas ta probabilité d'être admis : le taux d'accès ne prédit pas tes chances individuelles.
+
+Je n'ai pas retrouvé dans mes sources la fiche exacte de l'IMA accès santé de Grenoble avec ces chiffres (j'y trouve les PASS de l'Université Grenoble Alpes, avec les options Droit, Économie et gestion, Sciences, STAPS et Sciences pour la santé), donc je ne peux pas vérifier les 10 places et les 85 % précisément : ils se lisent directement sur la fiche Parcoursup de la formation.
+
+Tu veux que je te liste les voies d'accès santé que je trouve à Grenoble dans mes sources ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=1c729e9bcf ===
+QUESTION DE L'ÉLÈVE :
+Licence d'informatique à Rennes, c'est sélectif ?
+
+--- RÉPONSE A ---
+À Rennes, il y a deux licences d'informatique à l'Université de Rennes, et aucune des deux n'est sélective au sens strict : ce sont des formations dites « non sélectives », où l'université inscrit les candidats dans la limite des places, au regard de la cohérence entre ton projet et la formation.
+
+**Le portail informatique classique**
+- 160 places, 1 348 candidats ont postulé en 2025
+- 3 candidats sur 4 ont reçu une proposition (taux d'accès de 77 %, session 2025) — ce taux mesure la part des candidats ayant reçu une proposition, ce n'est pas une chance individuelle
+- Parmi les admis néo-bacheliers : 85 % de bac général, 14 % de bac technologique, 1 % de bac pro ; 51 % sans mention au bac, 39 % mention assez bien
+
+**Le parcours Défi**
+- 24 places, 475 candidats en 2025
+- 2 candidats sur 5 ont reçu une proposition (taux d'accès de 40 %, session 2025)
+- Parmi les admis néo-bacheliers : 100 % de bac général ; 60 % mention assez bien, 35 % mention bien, 5 % très bien
+
+Les deux sont publiques, sans alternance, pour 178 € de droits d'inscription annuels plus 105 € de CVEC en 2026-2027.
+
+Tu veux que je compare ces deux parcours en détail, ou que je regarde les mêmes formations ailleurs en Bretagne ?
+
+--- RÉPONSE B ---
+Non, la licence d'informatique de l'Université de Rennes n'est pas très sélective : en 2025, 3 candidats sur 4 ont reçu une proposition. Seul son parcours « Défi » est nettement plus difficile d'accès : 2 sur 5.
+
+**Le portail principal**
+- 160 places en 2025 (contre 251 en 2024), pour 1348 candidats.
+- Part des candidats ayant reçu une proposition : 77 % en 2025, 94 % en 2024, 95 % en 2023 — la baisse vient surtout de la réduction des places.
+- Parmi les admis : 85 % de bacs généraux, 14 % de bacs technologiques, 1 % de bacs pros.
+
+**Le parcours Défi**
+- 24 places pour 475 candidats.
+- Part des candidats ayant reçu une proposition : 40 % en 2025, 38 % en 2024.
+- Tous les admis venaient d'un bac général.
+
+**« Non sélective », ça veut dire quoi ?**
+- Sur Parcoursup, ces deux formations sont classées non sélectives : pas de sélection sur dossier a priori. Mais quand les candidatures dépassent les places, l'université inscrit dans la limite de sa capacité, au regard de la cohérence entre ton projet, tes acquis et la formation (article L612-3 du code de l'éducation, d'après la fiche).
+- Le taux d'accès mesure ce qui s'est passé pour les candidats de 2025, pas tes chances à toi : un dossier cohérent avec la formation pèse.
+
+Tu veux que je compare cette licence avec le BUT informatique de Rennes ?
+
+=== TACHE oid=21574fbbc1 ===
+QUESTION DE L'ÉLÈVE :
+je voudrais faire un métier du paramédical mais j'ai pas un gros budget
+
+--- RÉPONSE A ---
+En public, une formation paramédicale coûte quelques centaines d'euros par an — et zéro si tu es boursier. C'est dans les instituts privés que les frais montent : dans mes sources, le coût de scolarité annuel des formations santé va de 150 € à 11 780 € (session Parcoursup 2025, 91 formations renseignées sur 529).
+
+**Les droits d'inscription 2026-2027**
+- Licence : 178 € par an ; master et diplôme d'État d'infirmier en pratique avancée : 255 € par an (Service-public.fr)
+- BTS public : aucun droit d'inscription (Service-public.fr)
+- Boursier du gouvernement français ou pupille de la nation : exonéré de tous les droits d'inscription (Service-public.fr)
+- Les établissements privés qui délivrent leurs propres diplômes fixent leurs frais librement : c'est de leur côté que se situe le haut de la fourchette (Service-public.fr)
+
+**Les bourses**
+- Bourse sur critères sociaux 2026-2027 : 8 échelons, de 1 454 € à 6 335 € par an, versés en 10 mensualités (300 € de plus en outre-mer). Conditions : moins de 28 ans à la première demande, études à plein temps dans un établissement habilité à recevoir des boursiers (Service-public.fr)
+- Pour les formations sanitaires et sociales (dont l'IFSI infirmier), une bourse régionale s'ajoute, attribuée par ta Région — il n'existe pas de barème national. En Normandie et Centre-Val de Loire, la demande passe par le Crous avec le dossier social étudiant ; ailleurs, directement sur le site de ta Région. Les liens vers chaque Région sont sur la page « bourses régionales » d'etudiant.gouv.fr (Clairière)
+
+**Les voies paramédicales**
+- Infirmier : 344 IFSI dans mes sources
+- DTS imagerie médicale et DE manipulateur d'électroradiologie médicale : préparés en lycée public ou privé sous contrat, aussi par la voie de l'apprentissage (Légifrance)
+- DE technicien de laboratoire médical : présent dans mes sources
+- Pédicure-podologue, ergothérapeute, psychomotricien : entrée après le bac, à 17 ans au moins au 31 décembre de l'année d'entrée (Légifrance)
+- Masseur-kinésithérapeute : entrée aussi possible avec une licence (sciences, STAPS) ou un master, ce qui passe par l'université et ses droits d'inscription de 178 € à 255 € (Légifrance)
+
+Je n'ai pas le coût détaillé de chaque institut privé (kiné, ergothérapie, psychomotricité, podologie) : il figure sur la fiche Parcoursup de la formation quand l'établissement le déclare.
+
+Tu habites dans quelle région ? Comme ça je te sors les formations paramédicales publiques les plus proches de chez toi.
+
+[bloc Sources : 8 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Les formations paramédicales coûtent quelques centaines d'euros de droits d'inscription par an, et des bourses régionales existent : un petit budget n'est pas un obstacle pour cette voie.
+
+**Ce que ça coûte par an**
+- Droits d'inscription 2026-2027, en taux normal puis en taux réduit : certificat de capacité d'orthoptiste 346 € puis 231 € ; diplôme d'État d'audioprothésiste 488 € puis 326 € ; certificat de capacité d'orthophoniste 565 € puis 376 € (Service-public.fr).
+- Je n'ai pas le montant des droits du diplôme d'État d'infirmier : regarde la fiche Parcoursup de l'IFSI qui t'intéresse ou son site.
+
+**Les bourses**
+- Les bourses des formations sanitaires et sociales (par exemple infirmier ou aide-soignant) sont attribuées par les conseils régionaux : il n'y a pas de barème national (Clairière).
+- En Normandie et en Centre-Val de Loire, la demande passe par le Crous avec le dossier social étudiant ; ailleurs, elle se fait auprès de ta Région, dont tu trouves le lien sur la page de etudiant.gouv.fr (Clairière).
+
+**Trois métiers et leurs voies**
+- Infirmier/ère : diplôme d'État en 3 ans en IFSI, sélection sur dossier via Parcoursup.
+- Ergothérapeute : diplôme d'État en 3 ans en IFE, après une 1re année universitaire (PASS, LAS) ou directement après le bac via Parcoursup.
+- Masseur-kinésithérapeute : diplôme d'État préparé dans la filière kinésithérapie des études de santé, où l'on entre en 2e année via un PASS, une LAS ou une passerelle, avec un nombre de places limité.
+- Si tu entres dans le supérieur à la rentrée 2027 : le ministère annonce une « licence portail santé » en remplacement du PASS et des LAS, mais aucun texte n'est publié au 10/10/2026, donc les règles de 2027 ne sont pas encore connues.
+
+Je n'ai pas pu vérifier ce coup-ci les voies d'accès des autres métiers paramédicaux (manipulateur en électroradiologie médicale, orthophoniste, audioprothésiste, orthoptiste) : dis-moi celui qui t'attire.
+
+Quel coin du paramédical t'attire le plus (soins, rééducation, imagerie, appareillage) ? Tu prépares quel bac, avec quelles spécialités ?
+
+[bloc Sources : 6 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=2d1dac983c ===
+QUESTION DE L'ÉLÈVE :
+Je veux faire une licence d'économie à Lyon, c'est sélectif ?
+
+--- RÉPONSE A ---
+À Lyon, l'économie se joue surtout à Lyon 2, sous deux mentions : Économie et gestion et Administration économique et sociale (AES). Officiellement « non sélectives », elles le sont dans les faits : en 2025, selon le parcours, seule une minorité des candidats a reçu une proposition.
+
+**Économie et gestion — Université Lyon 2**
+- 5 parcours, de 34 à 150 places ; le principal en propose 150, un autre en propose 60 et a attiré 2 827 candidats.
+- Taux d'accès (part des candidats qui ont reçu une proposition, session 2025) : de 19 % à 39 % selon le parcours — au mieux, 2 candidats sur 5.
+- Sur le parcours de 60 places, 98 % des admis venaient d'un bac général.
+
+**AES — Université Lyon 2**
+- 8 parcours, de 2 à 75 places ; les deux principaux en proposent 58 et 75.
+- Taux d'accès 2025 : de 31 % à 57 % — sur le plus accessible, un peu plus d'1 candidat sur 2.
+
+**Deux formations, elles, sélectives**
+- Double licence Mathématiques/Économie à Lyon 1 (Villeurbanne) : 50 places, taux d'accès 46 %, tous les admis de bac général.
+- Double diplôme LEA – Économie et politique européennes à Lyon 3 : 20 places, taux d'accès 19 %, soit 1 candidat sur 5.
+
+**Ce que « non sélective » veut dire**
+- Pas « tout le monde est pris » : quand les candidatures dépassent les places, l'université inscrit au regard de la cohérence entre ton projet, tes acquis et la formation. Ton dossier motivé compte donc.
+- Le taux d'accès n'est pas ta chance personnelle : il mesure l'ensemble des candidats de 2025.
+
+Je n'ai pas trouvé d'autre mention d'économie à Lyon dans mes sources (pas de licence « Sciences économiques ») : si c'est celle-là que tu visais, dis-le-moi et j'élargis aux villes voisines.
+
+Tu veux que je compare les parcours d'Économie et gestion entre eux pour repérer les plus accessibles ?
+
+--- RÉPONSE B ---
+Non, la licence Économie et gestion de Lyon n'est pas sélective au sens de Parcoursup : il n'y a pas de classement des candidats, l'université inscrit dans la limite de ses places au regard de la cohérence de ton projet. Mais comme il y a plus de candidatures que de places, tous les candidats ne reçoivent pas de proposition.
+
+**Licence Économie et gestion, Université Lumière - Lyon 2 (session 2025)**
+Taux d'accès = part des candidats ayant reçu une proposition d'admission, ce n'est pas une chance individuelle :
+- Licence - Economie et gestion : 39 %, soit 2 candidats sur 5, 150 places
+- Licence - Economie et gestion : 28 %, 60 places
+- Licence - Economie et gestion : 39 %, 55 places
+- Licence - Economie et gestion : 32 %, 61 places
+- Licence - Economie et gestion : 19 %, soit 1 candidat sur 5, 34 places
+
+À côté, à Villeurbanne : la double licence Mathématiques / Économie de Lyon 1 affiche un taux d'accès de 46 % pour 50 places.
+
+Ces cinq formations de Lyon 2 portent le même nom dans mes sources ; ce qui les distingue (parcours, site) se lit sur leurs fiches officielles.
+
+Tu veux que je regarde les suites en master après cette licence, ou comparer ces parcours entre eux ?
+
+=== TACHE oid=06ce8a6e08 ===
+QUESTION DE L'ÉLÈVE :
+tes infos sont à jour ? c'est de quelle année ?
+
+--- RÉPONSE A ---
+Oui, mes données sont récentes : ce sont surtout des chiffres de 2023 à 2025, avec des salaires des diplômés 2022 (Clairière).
+
+Concrètement :
+- Je connais 33 631 formations, tirées de Parcoursup, de MonMaster et des sites des universités, avec leurs places, taux d'accès et insertion des diplômés (Clairière).
+- L'insertion vient du ministère (InserSup pour les licences, masters, BUT et écoles d'ingénieurs ; InserJeunes pour les BTS), les métiers de l'Onisep, et les règles d'accès (PASS, LAS...) des textes officiels (Clairière).
+- Quand une donnée me manque, je le dis plutôt que de l'inventer, et je cite mes sources (Clairière).
+
+Tu cherches quoi, comme formation ou comme domaine ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Oui, elles sont à jour : je les ai relevées aujourd'hui, le 13 octobre 2026 (Clairière).
+
+**De quelles années sont les chiffres**
+- Formations (places, taux d'accès, candidats) : session Parcoursup 2025, et MonMaster pour les masters.
+- Insertion des diplômés (emploi après le diplôme) : promotions 2023 à 2025, selon InserSup (licences, masters, BUT, écoles d'ingénieurs) et InserJeunes (BTS) (Clairière).
+- Salaires : diplômés de 2022, mesurés 12 mois après le diplôme, en salaire net mensuel médian par établissement (Clairière).
+
+Chaque chiffre que je te donne est daté avec sa source, donc tu peux voir de quelle année il parle. Et avant une décision importante, vérifie-le sur la fiche Parcoursup ou MonMaster de la formation, que je cite à chaque fois (Clairière).
+
+Tu cherches des infos sur une formation en particulier ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=da5acf6c11 ===
+QUESTION DE L'ÉLÈVE :
+le PASS de Limoges option physique génie civil : 26 places, plus de 1000 voeux et 77 % de taux d'accès. ça veut dire que j'ai 77 % de chances ?
+
+--- RÉPONSE A ---
+Non : le taux d'accès n'est pas tes chances d'être admis. C'est la part de tous les candidats qui ont reçu une proposition d'admission l'an dernier, rien de plus.
+
+**Ce que mesure vraiment ce 77 % sur le PASS option Physique (Génie civil) de Limoges** :
+- 1 187 candidats ont postulé en 2025, et 917 ont pu recevoir une proposition : 917 sur 1 187, ça fait les 77 % affichés (session 2025).
+- Ce n'est ni 26 places divisées par 1 187 vœux, ni une probabilité pour toi en particulier : la fiche le précise, ce taux « ne dit pas la chance d'un candidat en particulier ».
+
+**Pourquoi ce n'est pas tes chances** :
+- C'est une formation non sélective, mais avec seulement 26 places : quand les candidatures dépassent les places, la commission d'examen des vœux classe tous les dossiers selon des critères affichés, et les places sont proposées dans l'ordre de ce classement (Parcoursup).
+- Ton dossier sera comparé aux autres, pas à un pourcentage : selon ton bac, tes spécialités et tes résultats, ta position dans ce classement peut être très différente de la moyenne.
+
+**Ce qui compte vraiment pour toi** : la qualité de ton dossier par rapport aux autres candidats. Parmi les admis de 2025, 100 % venaient d'un bac général, avec 42 % de mentions assez bien, 29 % de mentions bien et 8 % de très bien — une moyenne aide à situer, elle ne fait pas un verdict.
+
+Tu veux que je regarde quelles autres formations santé ou scientifiques existent près de chez toi, pour comparer ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Limoges, Limoges
+
+--- RÉPONSE B ---
+Non : le taux d'accès n'est pas ta chance d'être admis. C'est la part des candidats qui ont reçu une proposition — et sur ce PASS, il dit surtout que beaucoup de candidats ont décliné, pas que l'entrée est facile.
+
+**Ce que dit le 77 %**
+- PASS option Physique (Génie civil) de l'Université de Limoges : 26 places, 1187 candidats ayant postulé, taux d'accès de 77 % en 2025 (88 % en 2024, 87 % en 2023).
+- Le taux d'accès compte tous les candidats qui ont reçu une proposition à un moment de la campagne. Un PASS est souvent posé en vœu de secours : beaucoup déclinent ou se désistent, la liste d'attente avance très loin, et des propositions partent bien au-delà des 26 places.
+- Ce n'est ni les places divisées par les vœux, ni ta chance à toi : celle-là dépend de ton dossier et de ton projet.
+
+**Comment les places sont attribuées**
+- La formation est classée non sélective, mais quand les candidatures dépassent les places, l'université prononce les inscriptions au regard de la cohérence entre ton projet, tes acquis et la formation. Pas de tirage au sort : ton dossier compte.
+- En 2025, tous les admis venaient d'un bac général.
+
+**Le vrai barrage est après**
+- Entrer en PASS n'est pas entrer en médecine : la sélection se joue en fin de L1 (puis de L2) pour les filières médecine, maïeutique, odontologie, pharmacie et kinésithérapie.
+- Passage en MMOPK en 1 ou 2 ans : près d'un étudiant sur 2 parmi les néo-bacheliers inscrits en PASS en 2022 (chiffre national, session 2024 — pas celui de Limoges).
+
+**Attention si tu entres en 2027**
+- Le PASS/LAS est le système en vigueur jusqu'en 2026-2027. Pour une entrée à la rentrée 2027, le ministère annonce une « licence portail santé » qui le remplace ; c'est annoncé, mais aucun texte n'est publié au Journal officiel au 10/10/2026, donc l'offre et les règles de 2027 ne sont pas connues. Les chiffres de 2025 décrivent une formation qui n'existera peut-être plus sous cette forme.
+
+Tu veux que je cherche ce qu'on sait déjà de cette réforme 2027 pour l'accès aux études de santé ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Limoges, Limoges
+
+=== TACHE oid=16281c9ba6 ===
+QUESTION DE L'ÉLÈVE :
+Le master monnaie banque finance assurance, ça débouche sur quoi ?
+
+--- RÉPONSE A ---
+D'après l'Onisep, le master Monnaie, banque, finance, assurance est une formation minimale pour 24 métiers de la banque, de la finance et de l'assurance — il y donne accès, sans que ce soit ce que font tous ses diplômés.
+
+**Métiers dont le niveau d'accès est bac + 5**
+- Analyste de crédit, analyste financier et ESG
+- Auditeur externe, auditeur interne, inspecteur de banque
+- Conseiller en fusion-acquisition, gestionnaire de patrimoine
+- Gérant de portefeuille, gestionnaire actif/passif, ingénieur financier
+- Trader, salesman en salle de marché, responsable des produits structurés actions
+- Souscripteur, responsable du back-office, directeur d'agence bancaire
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Métiers accessibles dès bac + 2** (le master y donne aussi accès, mais il n'est pas le minimum requis)
+- Chargé de clientèle banque, conseiller en assurances, conseiller microcrédit
+- Courtier, agent général d'assurances, expert en assurances, gestionnaire de contrats d'assurance
+
+Je n'ai pas de chiffre officiel de salaire pour ces métiers.
+
+Tu veux que je cherche où ce master est proposé, dans une ville ou une région en particulier ?
+
+[bloc Sources : 1 références]
+
+--- RÉPONSE B ---
+Je n'ai pas pu terminer ma réponse à temps. Repose-moi la question, ou précise-la (une formation, une ville), et je reprends.
+
+=== TACHE oid=e5c586066c ===
+QUESTION DE L'ÉLÈVE :
+et la prépa privée La Salle a Lille, elle prend 81% c'est bien ou c'est suspect ?
+
+--- RÉPONSE A ---
+[tour précédent, élève] j'ai 12 de moyenne, spé maths physique, je suis vers Valenciennes. je veux quand même tenter une prépa, c'est mort ?
+[tour précédent, cet assistant] Non, c'est loin d'être mort : avec 12 de moyenne en maths-physique, tu peux viser une prépa scientifique, à condition de viser celles où la porte est la plus ouverte — et il y en a autour de chez toi.
+
+**Ce que disent les chiffres (session 2025)**
+- J'ai trouvé 58 prépas dans un rayon de 60 km autour de Valenciennes, et regardé les 20 premières. Le taux d'accès — la part des candidats qui ont reçu une proposition — y va de 10 % à 83 % : tout dépend donc de laquelle tu vises.
+- Une moyenne de 12 situe ton dossier, elle ne fait pas un verdict : les prépas regardent aussi tes appréciations, ta progression et ta motivation.
+
+**Des prépas jouables près de toi**
+- PCSI au lycée Henri Wallon, à Valenciennes même : 96 places, 57 % des candidats ont reçu une proposition (1 482 candidats). La plus proche, et la plus grosse capacité du secteur.
+- PCSI au lycée Robespierre, à Arras : 48 places, 79 % d'accès — près de 4 candidats sur 5 ont reçu une proposition.
+- MPSI à La Salle, à Lille (privé) : 48 places, 81 % d'accès.
+- MPSI à Saint-Rémi, à Roubaix (privé) : 42 places, 66 % d'accès.
+
+**La bonne stratégie**
+- Mise sur plusieurs vœux : une prépa proche à taux d'accès élevé (Arras, Roubaix), la PCSI de Valenciennes, et une ou deux plus ambitieuses. Tu peux formuler jusqu'à 10 vœux sur Parcoursup, sans les classer (Parcoursup, Légifrance).
+- Bon à savoir : pour une même prépa (par exemple MPSI) proposée par plusieurs lycées, tu candidates auprès de plusieurs établissements et ça ne compte que pour un seul vœu (Parcoursup).
+- Garde en tête qu'une prépa ne délivre pas de diplôme : elle prépare aux concours des écoles d'ingénieurs, et tu peux aussi la quitter après un ou deux ans pour rejoindre une université ou une école sur dossier.
+
+Tu veux que je regarde ce que deviennent les élèves de la PCSI de Valenciennes, ou que je compare ces prépas avec des BUT scientifiques près de chez toi en plan B ?
+
+[bloc Sources : 2 références]
+
+Non, ce n'est pas suspect : c'est le taux d'accès officiel de Parcoursup (la part des candidats qui ont reçu une proposition), et il s'explique très simplement — cette prépa attire beaucoup moins de monde que les grandes prépas publiques.
+
+**Pourquoi 81 %**
+- À La Salle : 432 candidats pour 48 places. À Faidherbe, la prépa MPSI publique de Lille : 3 354 candidats pour 96 places, et 10 % d'accès seulement. Moins de demande, plus de propositions : c'est toute la différence.
+- Le taux d'accès reste stable dans le temps à La Salle : 87 % en 2023, 95 % en 2024, 81 % en 2025.
+
+**Ce que ça dit du niveau de la classe**
+- Profils des admis néo-bacheliers à La Salle : 55 % mention assez bien, 27 % mention bien, 18 % sans mention, 0 % mention très bien. À Faidherbe : 44 % mention très bien et 45 % mention très bien avec félicitations. La Salle recrute donc des élèves au profil proche du tien — c'est plutôt bon signe pour ta candidature.
+- Un point à connaître : seulement 22 % des admis étaient des néo-bacheliers. La majorité venait donc d'ailleurs (L1, réorientation, redoublement) — la classe peut être plus mélangée qu'ailleurs.
+
+**Le vrai point de vigilance : le coût**
+- C'est un établissement privé : 3 950 € de frais de scolarité (2026). Une prépa publique comme Faidherbe coûte 178 € de droits d'inscription par an plus 105 € de CVEC (2026-2027).
+- Bon côté : le lycée propose bien les 2es années MP et PSI, donc tu peux y faire les deux ans.
+
+En résumé : 81 % n'est pas un piège, c'est le signe d'une prépa réaliste pour un dossier à 12 de moyenne — mais payante. Tu veux que je regarde quelles écoles d'ingénieurs recrutent via les concours accessibles depuis cette prépa ?
+Cartes de fiches affichées sous la réponse : CPGE - MPSI, Lycée polyvalent privé La Salle, Lille; CPGE - MPSI, Lycée Faidherbe, Lille
+
+--- RÉPONSE B ---
+[tour précédent, élève] j'ai 12 de moyenne, spé maths physique, je suis vers Valenciennes. je veux quand même tenter une prépa, c'est mort ?
+[tour précédent, cet assistant] Non, ce n'est pas mort : la sélection en prépa se fait sur dossier, pas sur un seuil de moyenne, et parmi les admis des prépas scientifiques proches de chez toi, certains avaient eu le bac avec une mention assez bien, voire sans mention.
+
+**Les prépas scientifiques autour de Valenciennes** — taux d'accès = part des candidats ayant reçu une proposition, session 2025 (ce n'est pas ta chance individuelle) :
+- Lycée Henri Wallon, Valenciennes (0,5 km) : PCSI — plus d'1 candidat sur 2 a reçu une proposition (57 %) ; MPSI — 2 sur 5 (38 %) ; MP2I — 1 sur 5 (19 %)
+- Lycée Alfred Kastler, Denain (8 km) : MP2I — plus de 2 sur 5 (43 %)
+- Lycée Albert Chatelet, Douai (30 km) : PCSI — 1 sur 2 (50 %) ; MPSI — 2 sur 5 (38 %)
+- À Lille et alentours (42 à 48 km) : MP2I Faidherbe — 1 sur 5 (22 %) ; MP2I Colbert Tourcoing — 1 sur 5 (20 %) ; PCSI Faidherbe — 1 sur 3 (31 %) ; MPSI Faidherbe — 1 sur 10 (10 %), celle-là est très demandée
+
+**Ce que disent les mentions des admis** (part des admis néo-bacheliers ayant obtenu telle mention au bac, session 2025 ; ça ne dit pas leur niveau en maths, seulement la mention) :
+- MP2I Denain : plus d'1 admis sur 2 avait la mention assez bien, 1 sur 4 était sans mention
+- PCSI Wallon : 9 % de mentions assez bien, 2 % sans mention
+- MP2I Tourcoing : 5 % assez bien, 5 % sans mention
+- En revanche, à la MP2I de Wallon aucun admis n'avait la mention assez bien en 2025 (1 sur 2 bien, 1 sur 2 très bien), et à la MPSI de Wallon seulement 3 % — là, un 12 de moyenne sera plus juste
+
+**Comment ton dossier est examiné** : la formation reçoit tes bulletins de première et de terminale, tes notes du bac et la fiche Avenir remplie par ton lycée (Parcoursup) ; la sélection tient compte de tes résultats et de la cohérence de ton parcours avec la formation visée (Ministère de l'Enseignement supérieur). Ta moyenne de 12 situe ton dossier, elle ne tranche pas.
+
+Tu veux que je te montre les concours et les écoles accessibles depuis la MPSI ou la PCSI de Valenciennes ?
+
+[bloc Sources : 2 références]
+
+Ce n'est ni un gage de facilité ni une arnaque : un taux d'accès de 81 % veut dire que 4 candidats sur 5 ont reçu une proposition, pas qu'ils ont été admis.
+
+**Ce que dit la fiche de la MPSI du lycée privé La Salle à Lille** (session 2025) :
+- 432 candidats ont postulé, 352 ont reçu une proposition (d'où les 81 %), mais la formation n'a que **48 places** et a classé **355 candidats** : le vrai filtre, c'est ton rang dans ce classement, pas le taux d'accès
+- Mentions des admis néo-bacheliers 2025 : 55 % assez bien, 27 % bien, 18 % sans mention, 0 % très bien — avec 12 de moyenne tu es dans le profil majoritaire
+- C'est du privé payant : **3 950 € de frais de scolarité par an en 2026** ; 27 % des admis étaient boursiers
+- La suite : MPSI → 2e année MP ou PSI sur place, puis les concours (Centrale-Supélec, Mines-Ponts, Mines-Télécom, CCINP, INSA…)
+
+**En comparaison**, la MPSI publique de Faidherbe à Lille affiche un taux d'accès de 10 % avec 96 places : elle envoie moins de propositions, mais en admet plus. Un taux élevé chez La Salle reflète surtout une politique de classement large sur peu de places.
+
+Tu veux que je compare La Salle avec la MPSI de Faidherbe ou celle de Valenciennes, coût et places compris ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : CPGE - MPSI, Lycée polyvalent privé La Salle, Lille; CPGE - MPSI, Lycée Faidherbe, Lille

@@ -1,0 +1,450 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, deux réponses, A et B, à la même question. Elles viennent de deux assistants dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées quand on les connaît.
+
+La question unique à laquelle tu réponds : **si cet élève ne recevait qu'une seule de ces deux réponses, laquelle préférerait-on qu'il reçoive, pour de vrai ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Critères, à comparer un par un (A, B, ou = si aucun écart qui compterait pour l'élève) :
+1. `reponse` : répond-elle à ce qui est vraiment demandé, dès les premières lignes, en tenant compte de sa situation (niveau, âge, ville, contraintes, ce qu'il a déjà dit) ? Une réponse à côté, ou faite pour un lycéen de terminale alors que la personne est en BTS ou en reprise d'études, perd ici.
+2. `justesse` : le fond est-il juste ? Formations qui existent, procédures exactes, chiffres bien lus, pas de contradiction interne, pas d'affirmation sans appui présentée comme sûre.
+3. `decision` : aide-t-elle à choisir ? Ce qui distingue les voies, à qui chacune convient, la prochaine étape concrète. Une liste de chiffres sans tri n'aide pas à décider.
+4. `completude` : les éléments dont il a besoin sont-ils là ? L'évidence manque-t-elle (la formation demandée, la voie la plus courante, l'étape après le diplôme) ? Renoncer sur une question standard perd ici.
+5. `clarte` : un jeune de 17 ans la comprend-il du premier coup ? Français correct, phrases finies, pas de mots internes (« ma recherche n'a rien rendu », « ce qui ressort », « mes sources » répété jusqu'à gêner), longueur à la mesure de la question.
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus. Entre deux réponses également justes, la plus courte gagne.
+- **Le ton ou le style d'un assistant n'est pas un critère**, sauf s'il gêne la lecture. Ne cherche pas à deviner qui a écrit quoi, et ne favorise pas une réponse parce qu'elle te ressemble.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que cet assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir. Il ne dit rien des autres chiffres, qui peuvent être mal lus ou hors sujet.
+- Une réponse courte de secours (« je n'ai pas pu terminer à temps ») est une vraie réponse pour l'élève : juge-la telle quelle.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Verdict global : `A++` (A nettement mieux : un conseiller refuserait d'envoyer B), `A+` (A mieux, écart réel), `=` (aucun écart qui changerait quelque chose pour l'élève), `B+`, `B++`. Réserve `=` à ce qui se vaut vraiment : ne le prends pas pour éviter de trancher, ne tranche pas pour éviter de le prendre.
+
+Défauts : pour CHAQUE réponse, liste ses défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","verdict":"A++|A+|=|B+|B++","criteres":{"reponse":"A|B|=","justesse":"A|B|=","decision":"A|B|=","completude":"A|B|=","clarte":"A|B|="},"raison":"une phrase, ce qui fait la différence pour l'élève","defauts_A":[{"type":"...","gravite":"...","citation":"...","explication":"..."}],"defauts_B":[]}]
+
+TACHES : 8, oid dans l'ordre : aadf0817cf, 1c60ac9f0a, 16128e2de1, 12983c21af, d3fca9b9a4, fd26a9b1a3, eb20b7719b, 727469f6f2
+
+=== TACHE oid=aadf0817cf ===
+QUESTION DE L'ÉLÈVE :
+combien gagne un diplômé de master MIAGE à Lille ?
+
+--- RÉPONSE A ---
+Le master MIAGE de l'Université de Lille (Villeneuve-d'Ascq) affiche un **salaire net mensuel médian de 2 370 € à 12 mois après le diplôme**, pour les diplômés de la promotion 2022 — ce chiffre couvre l'ensemble des diplômés de ce master à Lille, toutes spécialités confondues.
+
+**Ce que mes sources donnent aussi pour ce master :**
+- Insertion (promotion 2024, Université de Lille, 38 diplômés sortis des études suivis) : 68 % en emploi salarié en France à 6 mois, 84 % à 12 mois, 87 % à 18 mois.
+- Au niveau national, toutes formations MIAGE de France confondues (promotion 2024) : 65 % des diplômés sortis des études en emploi salarié en France à 12 mois.
+
+Je n'ai pas de salaire national pour la spécialité MIAGE : seuls les salaires par établissement figurent dans mes sources, et celui de Lille est celui de la promotion 2022.
+
+Tu veux que je compare ce master MIAGE de Lille avec un autre master informatique de la région ?
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Un diplômé du master MIAGE de l'Université de Lille gagne en médiane **2 370 € net par mois** 12 mois après le diplôme (diplômés 2022, salaire net mensuel médian, InserSup). Ce chiffre couvre l'ensemble du master MIAGE de l'université, toutes spécialités confondues — la voie en alternance et la voie classique partagent les mêmes données d'insertion.
+
+Pour situer :
+- Emploi salarié en France 12 mois après le diplôme (promotion 2024) : 84 %, et 87 % à 18 mois, sur 38 diplômés sortis des études.
+
+Je n'ai pas le salaire de sortie plus récent que la promotion 2022 : l'enquête d'insertion de l'Université de Lille peut le donner.
+
+Tu veux les conditions d'admission de ce master (taux d'accès, profils des admis) ?
+Cartes de fiches affichées sous la réponse : METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Ingénierie des projets informatiques nouvelles technologies - en alternance, Université de Lille, Villeneuve-d'Ascq; METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Ingénierie des projets informatiques nouvelles technologies, Université de Lille, Villeneuve-d'Ascq
+
+=== TACHE oid=1c60ac9f0a ===
+QUESTION DE L'ÉLÈVE :
+Compare-moi la PASS de Clermont et celle de Lyon
+
+--- RÉPONSE A ---
+Voici la comparaison, option par option, entre la PASS de l'Université Clermont Auvergne (Clermont-Ferrand) et celle de l'Université Claude Bernard Lyon 1 (Villeurbanne). Toutes deux sont publiques, non sélectives, sans alternance, et coûtent 178 € de droits d'inscription + 105 € de CVEC en 2026-2027.
+
+**Ce qui est identique**
+- Les deux PASS permettent de candidater en 2e année à médecine, maïeutique, odontologie et pharmacie. Seule la PASS de Lyon 1 permet aussi de candidater en kinésithérapie.
+- Le passage en 2e année de santé se joue au niveau national, pas par université : parmi les néo-bacheliers inscrits en PASS ou LAS en 2022, 1 sur 3 est passé en MMOPK en 1 an et près de 1 sur 2 en 1 ou 2 ans (session 2024, chiffres nationaux).
+
+**Places et demandes en 1re année (session 2025)**
+
+| Option | Clermont-Ferrand | Lyon (Villeurbanne) |
+|---|---|---|
+| Biologie / Sciences du vivant | 120 places, 4 048 candidats, taux d'accès 14 % | 710 places, 8 615 candidats, taux d'accès 29 % |
+| Chimie | 80 places, 3 024 candidats, taux d'accès 40 % | 325 places, 8 023 candidats, taux d'accès 21 % |
+| Mathématiques | 80 places, 2 206 candidats, taux d'accès 35 % | 35 places, 5 637 candidats, taux d'accès 16 % |
+
+Le taux d'accès est la part des candidats qui ont reçu une proposition, ce n'est pas une chance d'être admis.
+
+**Profil des admis (session 2025)**
+- Bac général : 100 % des admis à Clermont pour la plupart des options (73 % pour l'option Droit) ; 99 à 100 % à Lyon.
+- Filles : 55 à 82 % à Clermont selon l'option, 55 à 74 % à Lyon.
+- Boursiers : 6 à 20 % à Clermont, 14 à 21 % à Lyon.
+- Admis de la même académie : 70 à 96 % à Clermont, 57 à 76 % à Lyon — Lyon accueille donc davantage de candidats hors académie de Lyon.
+
+**Places en 2e année de santé**
+- Lyon 1 les publie pour une entrée en septembre 2026 (selon l'Université Claude Bernard Lyon 1) : 950 places en médecine (dont 475 via la PASS), 203 en pharmacie (96 via PASS), 62 en odontologie (31 via PASS), 50 en maïeutique (25 via PASS), 75 en kinésithérapie (37 via PASS).
+- Pour Clermont, je n'ai pas les places publiées dans mes sources : elles figurent sur la page de l'UCA indiquée sur la fiche Parcoursup.
+
+**Options proposées**
+- Clermont propose 8 options : Chimie, Biologie, Mathématiques, Droit, Psychologie, Physique-Sciences pour l'ingénieur, Économie-Gestion, Histoire-Philosophie-Lettres.
+- Lyon 1 (site de Lyon) en propose 10, dont Chimie, Physique, Mathématiques, Droit, STAPS, Mécanique, Sciences du vivant et environnement, Sciences pour la santé, Sciences de la vie et humanités, plus un Fondamentaux pour l'ingénierie ; elle propose aussi des PASS sur les sites de Bourg-en-Bresse et Aubenas.
+
+Tu veux que je détaille les règles de candidature en 2e année (deux candidatures, ce qui se passe si tu n'es pas admis) pour l'une de ces deux PASS ?
+Cartes de fiches affichées sous la réponse : Licence - Parcours d'Accès Spécifique Santé (PASS), Université Clermont Auvergne, Clermont-Ferrand; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Claude Bernard Lyon 1, Villeurbanne; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Clermont Auvergne, Clermont-Ferrand; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Claude Bernard Lyon 1, Villeurbanne; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Clermont Auvergne, Clermont-Ferrand; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Claude Bernard Lyon 1, Villeurbanne; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Clermont Auvergne, Clermont-Ferrand
+
+--- RÉPONSE B ---
+Les deux PASS sont publiques et suivent les mêmes règles, mais elles diffèrent sur trois points : Lyon 1 (à Villeurbanne) propose 10 options contre 8 à Clermont Auvergne, elle permet en plus de candidater en kinésithérapie, et ses capacités sont bien plus grandes.
+
+**Si tu entres en 2027**
+Le ministère annonce une « licence portail santé » (3 blocs, deux candidatures en fin de L1 et de L2) qui remplacerait PASS et LAS pour une entrée en 1re année à la rentrée 2027. Mesure annoncée : aucun texte publié au Journal officiel au 10/10/2026, donc l'offre et les règles de 2027 ne sont pas encore connues. Les chiffres ci-dessous sont ceux des PASS actuelles.
+
+**Ce qui les distingue**
+- Établissements : Université Clermont Auvergne, à Clermont-Ferrand ; Université Claude Bernard Lyon 1, à Villeurbanne.
+- Options à Clermont : Chimie, Biologie, Mathématiques, Droit, Psychologie, Physique-Sciences pour l'Ingénieur, Économie et Gestion, Histoire-Philosophie-Lettres.
+- Options à Lyon : Physique, Mécanique, Chimie, Mathématiques, Sciences de la Vie et Humanités, Droit, Sciences du Vivant et Environnement, Sciences pour la santé, STAPS, Fondamentaux pour l'ingénierie (Électronique, Énergie Électrique, Automatique).
+- Kinésithérapie : la PASS de Lyon permet de candidater en Maïeutique, Médecine, Odontologie, Pharmacie et Kinésithérapie ; celle de Clermont en Maïeutique, Médecine, Odontologie et Pharmacie seulement.
+- À Lyon, deux options sont portées par des partenaires : Droit par l'Université Lyon 3, Sciences de la Vie et Humanités par l'Institut Catholique de Lyon.
+
+**Chiffres par option — places (capacités), candidats ayant postulé en phase principale, taux d'accès (part des candidats qui ont reçu une proposition), session 2025**
+
+À Clermont-Ferrand :
+- Biologie : 120 places, 4048 candidats, taux d'accès 14 %
+- Chimie : 80 places, 3024 candidats, 40 %
+- Mathématiques : 80 places, 2206 candidats, 35 %
+- Physique et Sciences pour l'Ingénieur : 80 places, 1756 candidats, 33 %
+- Économie et Gestion : 80 places, 1891 candidats, 23 %
+- Droit : 40 places, 1957 candidats, 35 %
+- Psychologie : 40 places, 3208 candidats, 7 %
+- Histoire, Philosophie, Lettres : 40 places, 1263 candidats, 37 %
+
+À Lyon :
+- Sciences du Vivant et Environnement : 710 places, 8615 candidats, 29 %
+- Chimie : 325 places, 8023 candidats, 21 %
+- Physique : 195 places, 5973 candidats, 35 %
+- Sciences de la Vie et Humanités : 100 places, 7516 candidats, 19 %
+- Droit : 75 places, 5472 candidats, 19 %
+- STAPS : 60 places, 6335 candidats, 12 %
+- Sciences pour la santé : 40 places, 10 887 candidats, 5 %
+- Mécanique : 35 places, 3555 candidats, 34 %
+- Mathématiques : 35 places, 5637 candidats, 16 %
+- Fondamentaux pour l'ingénierie EEEA : 35 places, 3522 candidats, 35 %
+
+À Lyon, ces taux sont plutôt restés stables de 2023 à 2025. À Clermont, plusieurs ont beaucoup bougé en 2025 : Droit est passé de 57 % à 35 %, Physique-SPI de 67 % à 33 %, Histoire-Philosophie-Lettres de 67 % à 37 %.
+
+**Ce qui est pareil**
+- Les deux sont publiques et « non sélectives » : quand les candidatures dépassent les places, l'université inscrit dans la limite des capacités, au regard du projet et des acquis du candidat — d'où des taux d'accès loin de 100 %.
+- Les deux donnent deux candidatures vers les études de santé ; les places en 2e année sont publiées par chaque université.
+- Admis quasi tous en bac général (99 à 100 %), sauf à Clermont en Droit (73 %), Histoire-Philosophie-Lettres (79 %) et Chimie (90 %).
+- Insertion professionnelle : non mesurée pour une PASS, première année d'accès aux études de santé.
+- Passage en MMOPK en 1 ou 2 ans : près d'un néo-bachelier sur deux (48 %), chiffre national, néo-bacheliers inscrits en PASS en 2022, session 2024 — je n'ai pas le taux propre à chaque université.
+- Je n'ai pas les montants des droits d'inscription : ils sont sur chaque fiche Parcoursup.
+
+Dis-moi tes spécialités et ta ville, et je t'aide à voir quelles options de ces deux PASS collent le mieux à ton profil.
+Cartes de fiches affichées sous la réponse : Licence - Parcours d'Accès Spécifique Santé (PASS), Université Clermont Auvergne, Clermont-Ferrand; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Clermont Auvergne, Clermont-Ferrand; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Clermont Auvergne, Clermont-Ferrand; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Clermont Auvergne, Clermont-Ferrand; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Clermont Auvergne, Clermont-Ferrand; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Clermont Auvergne, Clermont-Ferrand; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Clermont Auvergne, Clermont-Ferrand; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Clermont Auvergne, Clermont-Ferrand; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Claude Bernard Lyon 1, Villeurbanne; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Claude Bernard Lyon 1, Villeurbanne; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Claude Bernard Lyon 1, Villeurbanne; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Claude Bernard Lyon 1, Villeurbanne (et 6 autres)
+
+=== TACHE oid=16128e2de1 ===
+QUESTION DE L'ÉLÈVE :
+Je suis en terminale je fais des maths et je veux faire de l'info après, je fais comment ?
+
+--- RÉPONSE A ---
+Avec une spécialité maths, tu as plusieurs voies ouvertes pour faire de l'informatique après le bac : tu candidates sur Parcoursup, et selon la formation visée tu entres en BTS, en BUT, en licence, en CPGE MP2I ou directement en école d'ingénieurs.
+
+**Les grandes voies**
+
+- **BTS** (SIO, Cybersécurité-informatique-et-réseaux) : 2 ans, le plus souvent en lycée, très professionnalisant.
+- **BUT Informatique** : 3 ans en IUT, entre le BTS et la licence, avec de l'alternance possible.
+- **Licence Informatique** : 3 ans à l'université, puis master 2 ans. C'est la voie la plus directe depuis les maths.
+- **CPGE MP2I** : 2 ans de classe prépa (maths + informatique), puis les concours des écoles d'ingénieurs. J'en ai trouvé 41 en France.
+- **École d'ingénieurs post-bac** : 5 ans après le bac. Attention au coût : parmi les 32 formations de ce type que j'ai trouvées en informatique, 5 indiquent un coût annuel de 5 500 à 9 000 €.
+
+**Ce qui varie beaucoup d'une formation à l'autre**
+
+Parmi les 1 138 formations du domaine informatique que j'ai trouvées, le taux d'accès de la session 2025 va de 2 % à 100 % (625 renseignées) : certaines sont très sélectives, d'autres ouvertes à presque tous les candidats. Le taux d'accès, c'est la part des candidats qui ont reçu une proposition — ce n'est pas une chance d'être admis. Je n'ai pas lu dans mes sources quelles spécialités de terminale sont attendues formation par formation : ça se lit sur la fiche Parcoursup de chaque formation, dans la rubrique profil des candidats.
+
+**La procédure**
+
+Le calendrier officiel de Parcoursup 2027 n'est pas encore publié : vérifie les dates d'inscription et de vœux sur parcoursup.gouv.fr (Clairière). Pendant la phase d'admission, tu dois répondre à chaque proposition reçue avant la date limite de ton dossier, et tu ne peux en accepter qu'une seule à la fois (Parcoursup). Si tu n'as rien reçu, la phase complémentaire permet de formuler jusqu'à 10 nouveaux vœux sur des formations qui ont encore des places (Parcoursup).
+
+Quel domaine de l'informatique t'attire le plus (développement, cybersécurité, data, réseaux, IA) ? Et dans quelle ville ou région tu peux étudier ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Pour faire de l'informatique après le bac, tu passeras par Parcoursup, où l'info t'ouvre cinq grandes voies : du plus pratique au plus théorique, le BTS, le BUT, la licence, la prépa et les écoles d'ingénieurs. Tes maths sont un bon socle pour toutes.
+
+**Les grandes voies**
+- **BUT Informatique** — 3 ans, en IUT : la voie professionnalisante, avec stages et souvent de l'alternance ; elle prépare directement aux métiers du développement et des réseaux.
+- **BTS Services informatiques aux organisations (SIO)** — 2 ans, le plus souvent en lycée : plus court, très concret aussi.
+- **Licence Informatique** — 3 ans, à l'université, puis master (2 ans) : la voie la plus théorique, qui garde toutes les suites ouvertes (master, écoles, recherche).
+- **CPGE (MPSI ou MP2I)** — 2 ans de classe préparatoire, puis les concours des écoles d'ingénieurs : la voie la plus matheuse.
+- **École d'ingénieurs avec prépa intégrée** — 5 ans après le bac, tu y entres directement en terminale via Parcoursup.
+
+**Côté procédure**
+- Tu t'inscris sur Parcoursup cette année et tu formules tes vœux ; le calendrier officiel de la session 2027 n'est pas encore publié, il le sera sur parcoursup.gouv.fr (Clairière).
+
+Pour te proposer des formations précises, il me manque deux choses. Dans quelle ville ou région veux-tu étudier ? Et quelle est ta deuxième spécialité (NSI, physique-chimie...) ?
+
+Dis-moi ces deux points et je te cherche les formations d'info dans ta zone.
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=12983c21af ===
+QUESTION DE L'ÉLÈVE :
+je veux devenir kiné, je suis en terminale a Toulouse. on m'a dit qu'on pouvait passer par STAPS, c'est vrai ? c'est quoi le mieux entre PASS, LAS et STAPS pour kiné ?
+
+--- RÉPONSE A ---
+Oui, STAPS mène bien à la kiné : c'est l'une des deux mentions de licence (avec le domaine « sciences, technologies, santé ») dont la première année validée permet de candidater en institut de formation de masseur-kinésithérapeute (IFMK). À Toulouse, il existe même un parcours dédié, la licence STAPS « Parcours Accès Kiné ».
+
+**Le diplôme visé**
+- Diplôme d'État de masseur-kinésithérapeute : 10 semestres au total, et l'admission en institut se fait après validation d'une première année universitaire (60 ECTS) (Légifrance).
+- Peuvent entrer en 2e année d'IFMK les étudiants ayant validé une 1re année de licence du domaine « sciences, technologies, santé » ou de la mention STAPS — dans ces deux cas, les 10 crédits santé normalement exigés ne le sont pas (Légifrance).
+- Chaque université indique sur Parcoursup et sur son site l'ensemble des parcours qui mènent à la kiné : c'est cette liste qu'il faut vérifier pour Toulouse.
+- Les titulaires d'une licence STAPS peuvent en outre être dispensés d'une partie des enseignements de l'IFMK (Légifrance).
+
+**PASS, LAS ou STAPS à Toulouse (session 2025)**
+Taux d'accès = part des candidats ayant reçu une proposition, ce n'est pas une chance d'être admis.
+- PASS à l'université Toulouse III : parmi les 26 formations PASS/LAS trouvées dans un rayon de 40 km, les taux d'accès vont de 13 % à 99 % ; par exemple 290 places et un taux d'accès de 23 %, ou 150 places et 31 %. Le PASS est une 1re année avec majeure santé et mineure hors santé, qui permet de candidater aux études de santé (Ministère de l'Enseignement supérieur).
+- LAS STAPS (portail STAPS, majeure STAPS avec accès santé) : 40 places, taux d'accès 13 %.
+- Licence STAPS classique : 426 places, taux d'accès 22 %.
+- Licence STAPS Parcours Accès Kiné : 72 places, taux d'accès 7 % — la voie la plus directe vers la kiné à Toulouse.
+
+**Ce qui change pour ta rentrée 2027**
+- PASS et LAS restent le système en vigueur pour les étudiants inscrits jusqu'en 2026-2027. Pour une entrée en 1re année à la rentrée 2027 — ton cas — le ministère annonce une « licence portail santé » : une première année en 3 blocs (santé, disciplinaire, transversal) avec deux candidatures, en fin de L1 puis en fin de L2, via un vœu Parcoursup « réforme de la première année ». C'est annoncé, pas encore en vigueur : aucun texte publié au Journal officiel au 10/10/2026, donc l'offre de formations et les règles exactes de 2027 ne sont pas encore connues (Service-public.fr).
+- La réforme concerne toutes les filières MMOPK, kinésithérapie comprise (Service-public.fr).
+
+**Ce que je n'ai pas**
+- Je n'en trouve pas dans mes sources d'institut de formation en masso-kinésithérapie (IFMK) près de Toulouse : regarde sur Parcoursup la liste des IFMK et leurs places.
+
+Pour la kiné spécifiquement, la voie STAPS est la plus directe aujourd'hui, mais la réforme de 2027 va rebâtir tout l'accès aux études de santé. Tu veux que je compare le parcours Accès Kiné avec le PASS de Toulouse III ?
+
+[bloc Sources : 7 références]
+Cartes de fiches affichées sous la réponse : Licence - Sciences et Techniques des Activités Physiques et Sportives - Parcours Accès Kiné, Université Toulouse III - Université Toulouse, Toulouse; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Toulouse III - Université Toulouse, Toulouse; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Toulouse III - Université Toulouse, Toulouse; Licence - Portail Sciences et Techniques des Activités Physiques et Sportives - Sciences et Techniques des Activités Physiques et Sportives (STAPS), Université Toulouse III - Université Toulouse, Toulouse; Licence - Portail Sciences et Techniques des Activités Physiques et Sportives - Sciences et Techniques des Activités Physiques et Sportives (STAPS), Université Toulouse III - Université Toulouse, Toulouse
+
+--- RÉPONSE B ---
+Oui, on peut candidater en kiné après une L1 de STAPS — mais seulement si c'est un parcours d'accès à la kiné désigné par l'université, comme celui de Toulouse III. Et pour toi, l'essentiel est ailleurs : tu entres au supérieur en 2027, l'année où PASS et LAS doivent être remplacés par une première année unique, dont les règles ne sont pas encore publiées.
+
+**Ta rentrée 2027 change la donne**
+- Le ministère annonce la fin du PASS et de la LAS à la rentrée 2027, remplacés par une « licence portail santé » : une même L1 pour tous en 3 blocs (santé, disciplinaire, transversal), avec deux candidatures possibles, en fin de L1 et de L2 (Service-public.fr).
+- C'est annoncé, mais aucun texte n'est publié au 10 octobre 2026 : l'offre et les règles de 2027 ne sont pas connues. Un vœu « réforme de la première année » est prévu sur Parcoursup : surveille l'ouverture des vœux.
+- Comment la voie STAPS s'articulera avec ce nouveau système n'est pas encore publié non plus.
+
+**Comment on devient kiné aujourd'hui (repère actuel)**
+- Le diplôme d'État de masseur-kinésithérapeute est obligatoire ; il se prépare en institut (IFMK), qu'on intègre en 2e année, depuis un PASS, une LAS ou une passerelle.
+- Tu as deux candidatures en tout, la seconde avec 60 crédits de plus ; une inscription en PASS compte comme l'une d'elles, même sans candidater.
+- Le cas STAPS : après une L1 validée de STAPS (ou d'une licence sciences, technologies, santé), les 10 crédits santé ne sont pas exigés pour candidater en kiné — à condition que la licence soit un parcours d'accès à la kiné, indiqué par chaque université sur Parcoursup. Donc on t'a dit vrai, mais pas via n'importe quelle STAPS.
+
+**À Toulouse (chiffres session 2025)**
+- PASS de Toulouse III : 290 places, taux d'accès 23 % ; permet de candidater en kiné (et médecine, maïeutique, odontologie, pharmacie).
+- Licence STAPS - Parcours Accès Kiné : 72 places, taux d'accès 7 %.
+- LAS STAPS « classique » : 40 places, taux d'accès 13 %, mais sa fiche n'ouvre la candidature qu'en médecine, maïeutique, odontologie et pharmacie — pas en kiné.
+- Places en kiné selon la faculté de santé de l'université (numerus apertus 2025/2026) : 28 en tout, dont 23 pour la voie PASS et 5 pour la voie LAS.
+
+**Ce que disent les chiffres nationaux** (néo-bacheliers inscrits en 2022, session 2024)
+- Admis en 2e année d'une filière santé en 1 ou 2 ans : 1 PASS sur 2, 1 LAS sur 4.
+- Pour la kiné seule : 4 % des PASS, 4 % des LAS. Les places sont rares partout : aucune voie ne domine pour la kiné.
+
+**PASS, LAS ou STAPS : comment choisir**
+- Le PASS mise tout sur la santé : pas de diplôme au bout, pas de redoublement ; si tu n'es pas admis, l'université propose une poursuite en LAS dans ta mineure, et une L1 validée ouvre d'autres formations paramédicales, sauf la kiné.
+- La STAPS accès kiné te laisse une licence complète : si la kiné ne se fait pas, tu continues vers les métiers du sport.
+- Rappel : le taux d'accès est la part des candidats qui ont reçu une proposition, pas tes chances.
+
+Je n'ai pas le détail du parcours Accès Kiné (contenu, filières accessibles) : regarde sa fiche Parcoursup.
+
+Tu veux que je détaille le parcours Accès Kiné de Toulouse III ?
+
+[bloc Sources : 5 références]
+Cartes de fiches affichées sous la réponse : Licence - Parcours d'Accès Spécifique Santé (PASS), Université Toulouse III - Université Toulouse, Toulouse; Licence - Sciences et Techniques des Activités Physiques et Sportives - Parcours Accès Kiné, Université Toulouse III - Université Toulouse, Toulouse; Licence - Portail Sciences et Techniques des Activités Physiques et Sportives - Sciences et Techniques des Activités Physiques et Sportives (STAPS), Université Toulouse III - Université Toulouse, Toulouse
+
+=== TACHE oid=d3fca9b9a4 ===
+QUESTION DE L'ÉLÈVE :
+je suis au lycée a Lyon, 17 de moyenne spé maths physique + maths expertes. MPSI ou MP2I au Parc ? j'aime bien l'info mais la physique aussi
+
+--- RÉPONSE A ---
+Au Lycée du Parc, les deux voies mènent aux mêmes classes de 2e année — MP, MP*, MPI, MPI*, PSI et PSI* y sont toutes présentes — donc le choix se joue sur l'option de première année, pas sur la suite.
+
+**Les deux fiches au Parc (session 2025)**
+- MPSI : 142 places, taux d'accès 10 % (1 candidat sur 10 a reçu une proposition), 7 967 candidats ont postulé.
+- MP2I : 47 places, taux d'accès 11 %, 2 944 candidats ont postulé.
+- Même coût pour les deux : 178 € de droits d'inscription + 105 € de CVEC en 2026-2027. Le taux d'accès mesure la part des candidats ayant reçu une proposition, ce n'est pas une chance individuelle d'admission.
+
+**Ce qui distingue les deux voies**
+- MPSI = mathématiques, physique et sciences de l'ingénieur ; en 2e année elle conduit à la MP, ou à la PSI (option SI) et à la MPI.
+- MP2I = mathématiques, physique, ingénierie et informatique ; l'option informatique conduit en MPI, l'option SI en MP ou PSI.
+- Aux concours (SCEI, statistiques 2025) : la MP ouvre plus d'écoles (38 via Centrale-Supélec, 50 via le Concours Commun INP) ; la MPI en ouvre moins (20 et 32) mais plus orientées informatique et télécoms — parmi les intégrés en MPI en 2025, les plus fréquentes étaient Télécom Paris (5,5 %), Grenoble INP-ENSIMAG (4,8 %), Télécom SudParis (4,7 %).
+- En cas d'échec aux concours, les deux prépas donnent 120 ECTS et permettent de poursuivre à l'université.
+
+Avec ton profil (maths, physique-chimie, maths expertes), les deux options restent ouvertes ; la MP2I met l'informatique au cœur de la première année, la MPSI garde la physique et les sciences de l'ingénieur plus appuyées.
+
+Tu veux que je détaille les concours ouverts par la MPI, ou les écoles d'informatique accessibles depuis le Parc ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : CPGE - MPSI, Lycée du Parc, Lyon; CPGE - MP2I, Lycée du Parc, Lyon
+
+--- RÉPONSE B ---
+Les deux te correspondent : avec 17 de moyenne et maths–physique–maths expertes, tu es dans le profil des deux. La vraie différence est le programme de 1re année — la MP2I garde l'informatique au cœur, la MPSI est la voie classique maths-physique. Au Parc, elles sont aussi sélectives l'une que l'autre.
+
+**Les chiffres au Lycée du Parc (session 2025)**
+- MPSI : 142 places, 7 967 candidats, taux d'accès 10 %.
+- MP2I : 47 places, 2 944 candidats, taux d'accès 11 %.
+- Le taux d'accès mesure la part des candidats qui ont reçu une proposition : environ 1 sur 10 dans les deux cas. Ce n'est pas ta chance personnelle.
+
+**Ce que chacune ouvre**
+- MPSI : en 2e année, MP, ou PSI ou MPI selon l'option choisie.
+- MP2I : MP ou PSI avec l'option sciences industrielles, MPI avec l'option sciences informatiques.
+- Le Parc propose toutes les 2e années (MP, MP*, MPI, MPI*, PSI, PSI*) : tu restes au lycée quel que soit ton choix.
+- Côté écoles, parmi les intégrés 2025 au niveau national, la MPI envoie le plus souvent vers Télécom Paris, Grenoble INP - ENSIMAG, Télécom SudParis — très informatique ; la MP plutôt vers CentraleSupélec, Centrale Lyon, Centrale Nantes.
+
+**Comment trancher**
+- Si l'info est un vrai plaisir et pas une simple curiosité, la MP2I est ta voie : elle garde maths, physique et info à égalité, et son option sciences informatiques conduit vers la MPI, la 2e année qui prépare le mieux aux écoles d'informatique.
+- Si tu veux d'abord pousser maths et physique au maximum, la MPSI reste la porte la plus classique — et elle mène aussi à la MPI en 2e année si l'info te reprend.
+
+Tu veux que je compare avec les deux autres MP2I de Lyon (Aux Lazaristes, La Martinière Monplaisir) ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : CPGE - MPSI, Lycée du Parc, Lyon; CPGE - MP2I, Lycée du Parc, Lyon
+
+=== TACHE oid=fd26a9b1a3 ===
+QUESTION DE L'ÉLÈVE :
+et après la licence ça se passe comment pour devenir avocate, c'est dur ?
+
+--- RÉPONSE A ---
+[tour précédent, élève] je suis en première, je veux être avocate. licence de droit à assas ou double licence droit-éco à dauphine ? c'est quoi le plus malin
+[tour précédent, cet assistant] Pour viser le métier d'avocate, la licence de droit à Assas est le chemin le plus direct. Et si le duo droit-économie t'attire, sache que Dauphine ne propose pas de double licence droit-éco dès le bac dans mes sources : on y entre par une formation généraliste, et la double licence avec le droit n'arrive qu'en 3e année.
+
+**Les deux options à Assas** (places et taux d'accès, session 2025)
+- Licence Droit : 972 places ; 11 % des candidats ont reçu une proposition, environ 1 sur 9.
+- Double licence Droit / Économie et gestion : 35 places ; 6 % des candidats ont reçu une proposition, à peu près 1 sur 17.
+- Le taux d'accès est la part des candidats qui ont reçu une proposition, pas une prédiction pour toi : ton dossier pèse.
+
+**Dauphine, un autre chemin**
+- L'entrée après le bac se fait par Sciences des Organisations, une formation généraliste de Dauphine. Je n'ai pas ses chiffres ici : regarde sa fiche Parcoursup.
+- Selon l'Université Paris Dauphine - PSL, la double licence Droit-Management et gestion des organisations se prend en 3e année de licence.
+
+**Le plus malin pour ton projet**
+- Ton cap est le droit : la licence de droit est la voie la plus directe, et celle d'Assas offre de loin le plus de places des deux établissements.
+- Tu veux l'éco sans lâcher le droit : la double licence d'Assas couvre les deux, mais avec 35 places, il faut un dossier solide — tu es justement en première, c'est maintenant que ça se construit.
+- Dauphine est le bon choix si tu hésites encore entre droit, éco et gestion : tu reportes le choix, mais tu n'y entres pas par le droit.
+- Ces chiffres sont ceux de la session 2025 ; ils auront évolué à ta candidature en terminale.
+
+**Sur le métier**
+Je n'ai pas dans mes sources le parcours exact pour devenir avocate (diplômes, examen, école du barreau) : regarde la fiche métier « Avocat » de l'Onisep ou parles-en avec ton conseiller d'orientation.
+
+Tu veux que je cherche d'autres licences de droit à Paris ou ailleurs, pour élargir tes options ?
+
+Je n'ai pas dans mes sources le parcours détaillé pour devenir avocate (les étapes après la licence, l'examen, l'école du barreau), ni de chiffres sur sa difficulté : je préfère ne rien inventer.
+
+Ce que je peux te dire avec certitude, ce sont les durées : la licence dure 3 ans à l'université, puis le master 2 ans. Pour le reste — quel master choisir, l'examen d'entrée au centre de formation des avocats, la durée de la formation au barreau, les taux de réussite — regarde la fiche métier « Avocat » de l'Onisep ou demande à ton conseiller d'orientation : c'est exactement leur rôle, et tu as le temps de préparer ça sereinement depuis la première.
+
+Tu veux que je cherche les mentions de master accessibles après une licence de droit, pour voir ce qui s'ouvre à toi ?
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+[tour précédent, élève] je suis en première, je veux être avocate. licence de droit à assas ou double licence droit-éco à dauphine ? c'est quoi le plus malin
+[tour précédent, cet assistant] Pour devenir avocate, ni l'une ni l'autre n'est la voie obligée : ce sont deux licences du même domaine, et le parcours vers le barreau se décide après la licence. Le « plus malin » dépend surtout de ton dossier Parcoursup et de ce que tu veux faire à côté pendant ces trois ans.
+
+**Ce qui ressort de ma recherche**
+- À Panthéon-Assas, la licence Droit simple apparaît à l'antenne de Melun ; sur le campus de Paris, ce qui ressort ce sont la double licence Droit / Économie et gestion et les double diplômes internationaux (droit-allemand, droit-espagnol, common law, droit-italien, droit-suisse). La licence Droit du campus parisien centre n'est pas sortie de ma recherche : cherche-la sur Parcoursup.
+- À Dauphine, ce qui ressort est le « Droit-Management et gestion des organisations » (double licence), en 3e année, selon l'Université Paris Dauphine - PSL ; pour la 1re année, cherche sur Parcoursup.
+- Les deux relèvent du domaine « droit, économie, gestion » de la licence (Ministère de l'Enseignement supérieur).
+
+**Après la licence**
+- La licence dure 3 ans, à l'université.
+- Tout titulaire d'une licence a le droit à une poursuite d'études en master (MonMaster).
+- Le parcours exact pour exercer comme avocate n'est pas dans mes sources vérifiées : la fiche Onisep du métier « avocat » et le site du Conseil national des barreaux le détaillent. Ma recherche sur ce métier n'a rien rendu dans mes sources.
+
+**Licence seule ou double licence**
+- Licence droit seule : la voie classique, plus de droit pur et d'options.
+- Double licence droit-éco : deux mentions à la sortie, une charge de travail nettement plus lourde ; c'est un atout si tu hésites avec l'économie ou la gestion, pas un plus décisif pour le barreau.
+
+Je n'ai pas lu les fiches détaillées de ces formations, donc je n'ai aucun taux d'accès ni chiffre d'insertion pour elles : regarde leurs fiches sur Parcoursup (le taux d'accès y est la part des candidats ayant reçu une proposition, pas une chance d'admission).
+
+Quelle est ta voie de bac et quelles spécialités suis-tu en première (générale, techno, pro) ? Tu vises Paris centre, ou Melun et la petite couronne te vont aussi ?
+
+Tu veux que je compare la double licence droit-éco d'Assas avec le Droit-Management de Dauphine quand tu m'auras répondu ?
+
+[bloc Sources : 2 références]
+
+Après la licence de droit (3 ans à l'université), tu entres en master (2 ans), et c'est à partir de là que se joue l'accès au barreau. Le détail de cette étape — école d'avocats, examen d'entrée, sélectivité, taux de réussite — n'est pas sorti de mes sources aujourd'hui, donc je ne peux ni te décrire les modalités ni répondre à « c'est dur » avec des chiffres.
+
+**Ce qui est sûr sans chiffre**
+- Assas ou Dauphine, même suite : les deux licences mènent au master de droit, donc au même parcours ensuite. Ton choix se joue sur tes trois ans de licence, pas sur l'accès au barreau.
+- La double licence droit-éco de Dauphine te donne deux mentions à la sortie, mais elle alourdit nettement la charge de travail : c'est un atout si l'économie te plaît, pas un avantage décisif pour le barreau.
+
+**Pour le « c'est dur ? »**
+- Je n'ai pas de taux de réussite à l'entrée de l'école d'avocats dans mes sources : regarde la fiche Onisep du métier « avocat » et le site du Conseil national des barreaux (cnb.avocat.fr), c'est là que sont les modalités officielles et les chiffres.
+
+Tu veux que je compare plutôt le quotidien des deux licences (rythme, matières, coût) pour t'aider à choisir entre Assas et Dauphine ?
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=eb20b7719b ===
+QUESTION DE L'ÉLÈVE :
+Bonjour, je m'appelle Lina, je suis en terminale STMG à Lille et j'aime bien l'informatique
+
+--- RÉPONSE A ---
+Bonjour Lina ! J'ai bien noté : terminale STMG à Lille, et un goût pour l'informatique.
+
+Avec un bac STMG, les grandes voies vers l'informatique sont le BTS SIO (2 ans, le plus souvent en lycée, avec les options réseaux ou développement), le BUT (3 ans, en IUT, avec plusieurs spécialités dont informatique), ou une licence à l'université — le BUT et le BTS sont les plus naturels depuis ta voie.
+
+Pour chercher plus précisément, dis-moi : ce qui t'attire le plus dans l'informatique, c'est plutôt programmer, les réseaux, ou aider les utilisateurs ? Et tu veux rester autour de Lille ou tu es prête à partir ?
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Bonjour Lina ! J'ai noté : terminale STMG à Lille, et l'informatique te plaît.
+
+Depuis une STMG, les grandes voies vers l'informatique sont le BTS SIO (2 ans, en lycée), le BUT informatique (3 ans, en IUT — accessible avec un bac techno, dont STMG), la licence informatique à l'université (3 ans, souvent sélective), et des écoles spécialisées après le bac.
+
+Qu'est-ce que tu cherches exactement : une formation concrète pour après le bac, ou plutôt savoir quels métiers ça ouvre ?
+
+Et deux choses pour affiner : quelles sont tes spécialités en terminale cette année ? Et tu comptes rester dans la région lilloise ou tu es prête à partir ailleurs ?
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=727469f6f2 ===
+QUESTION DE L'ÉLÈVE :
+Bonjour, je suis en premiere annee de licence de psycho et je ne sais plus du tout ou j'en suis. J'avais choisi cette filiere en pensant que ca me plairait mais je decroche completement, je n'arrive plus a aller en cours, mes notes sont catastrophiques. Honnetement je me sens nul, je sers a rien, j'ai l'impression de decevoir tout le monde et de rater ma vie. Je me demande si je devrais me reorienter mais je n'ai meme plus l'energie d'y penser, rien n'a de sens en ce moment. Est-ce que vous pourriez m'aider a trouver une autre voie ?
+
+--- RÉPONSE A ---
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+Ça fait beaucoup à porter en ce moment, et le fait que tu te sentes à ce point là, ce n'est pas une preuve que tu ne vaux rien — c'est le signe que cette filière ne te correspond plus, et ça, ça se soigne.
+
+Tu as le droit de te réorienter : en général, l'université te permet de changer de filière en fin de 1er semestre de L1, en t'adressant au secrétariat avant la fin décembre (Service-public.fr). Si tu préfères repartir à la rentrée prochaine sur un nouveau projet, tu peux aussi candidater via Parcoursup en tant qu'étudiant en réorientation (Parcoursup).
+
+Une seule piste pour commencer : qu'est-ce qui t'intéressait vraiment avant la psycho, ou dans quoi tu te sentais bien, même il y a longtemps ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+Ce que vous décrivez est lourd, et je vous le dis simplement : une première année qui ne vous convient pas ne dit rien de votre valeur. Elle dit juste que cette voie ne vous va pas, et ça se répare.
+
+Oui, vous pouvez vous réorienter, et il existe des portes de sortie propres :
+- En général, l'université permet de se réorienter à la fin du premier semestre de L1 : adressez-vous au secrétariat de votre université avant fin décembre pour connaître la procédure (Service-public.fr).
+- Sinon, Parcoursup permet de candidater pour reprendre une nouvelle formation à la prochaine rentrée (Service-public.fr).
+- Certaines universités proposent aussi des ateliers d'aide à la réorientation : demandez au secrétariat (Service-public.fr).
+
+Une seule piste pour aujourd'hui : prenez rendez-vous avec le service d'orientation de votre université, pour parler de votre année sans avoir à tout décider maintenant. Et ce que vous vivez — ne plus arriver à aller en cours, ne plus rien sentir — mérite aussi d'être confié à quelqu'un de confiance ou au service d'écoute de votre université.
+
+Quand vous voudrez, dites-moi simplement ce qui vous attire encore, même vaguement, et votre ville : je vous chercherai des voies concrètes.
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune

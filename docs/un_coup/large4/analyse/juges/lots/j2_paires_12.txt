@@ -1,0 +1,472 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, deux réponses, A et B, à la même question. Elles viennent de deux assistants dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées quand on les connaît.
+
+La question unique à laquelle tu réponds : **si cet élève ne recevait qu'une seule de ces deux réponses, laquelle préférerait-on qu'il reçoive, pour de vrai ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Critères, à comparer un par un (A, B, ou = si aucun écart qui compterait pour l'élève) :
+1. `reponse` : répond-elle à ce qui est vraiment demandé, dès les premières lignes, en tenant compte de sa situation (niveau, âge, ville, contraintes, ce qu'il a déjà dit) ? Une réponse à côté, ou faite pour un lycéen de terminale alors que la personne est en BTS ou en reprise d'études, perd ici.
+2. `justesse` : le fond est-il juste ? Formations qui existent, procédures exactes, chiffres bien lus, pas de contradiction interne, pas d'affirmation sans appui présentée comme sûre.
+3. `decision` : aide-t-elle à choisir ? Ce qui distingue les voies, à qui chacune convient, la prochaine étape concrète. Une liste de chiffres sans tri n'aide pas à décider.
+4. `completude` : les éléments dont il a besoin sont-ils là ? L'évidence manque-t-elle (la formation demandée, la voie la plus courante, l'étape après le diplôme) ? Renoncer sur une question standard perd ici.
+5. `clarte` : un jeune de 17 ans la comprend-il du premier coup ? Français correct, phrases finies, pas de mots internes (« ma recherche n'a rien rendu », « ce qui ressort », « mes sources » répété jusqu'à gêner), longueur à la mesure de la question.
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus. Entre deux réponses également justes, la plus courte gagne.
+- **Le ton ou le style d'un assistant n'est pas un critère**, sauf s'il gêne la lecture. Ne cherche pas à deviner qui a écrit quoi, et ne favorise pas une réponse parce qu'elle te ressemble.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que cet assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir. Il ne dit rien des autres chiffres, qui peuvent être mal lus ou hors sujet.
+- Une réponse courte de secours (« je n'ai pas pu terminer à temps ») est une vraie réponse pour l'élève : juge-la telle quelle.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Verdict global : `A++` (A nettement mieux : un conseiller refuserait d'envoyer B), `A+` (A mieux, écart réel), `=` (aucun écart qui changerait quelque chose pour l'élève), `B+`, `B++`. Réserve `=` à ce qui se vaut vraiment : ne le prends pas pour éviter de trancher, ne tranche pas pour éviter de le prendre.
+
+Défauts : pour CHAQUE réponse, liste ses défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","verdict":"A++|A+|=|B+|B++","criteres":{"reponse":"A|B|=","justesse":"A|B|=","decision":"A|B|=","completude":"A|B|=","clarte":"A|B|="},"raison":"une phrase, ce qui fait la différence pour l'élève","defauts_A":[{"type":"...","gravite":"...","citation":"...","explication":"..."}],"defauts_B":[]}]
+
+TACHES : 8, oid dans l'ordre : 98aa0fedc7, 504fcad9d3, 2a7c8171e4, 0bcf5d38eb, 799d93f924, 708c8e7176, 7e0a5028d2, 12fc23b927
+
+=== TACHE oid=98aa0fedc7 ===
+QUESTION DE L'ÉLÈVE :
+ok et c'est dès le début ou seulement en 2e/3e année l'alternance ?
+
+--- RÉPONSE A ---
+[tour précédent, élève] yo, terminale a Roubaix, je veux faire BUT info en alternance pour être payé. c'est possible a Lille ?
+[tour précédent, cet assistant] Non : le BUT Informatique de l'IUT de Lille, le plus proche de toi, n'existe pas en alternance d'après sa fiche Parcoursup. Au-delà, je ne peux pas te garantir qu'il n'y en a pas ailleurs : mes sources ne couvrent l'apprentissage qu'en partie.
+
+**Ce que j'ai vérifié, et ce que je n'ai pas vérifié**
+- BUT - Informatique, IUT de Lille - Université de Lille, à Villeneuve-d'Ascq (9 km) : sa fiche indique qu'il n'existe pas en version apprentissage (session 2025). 136 places, taux d'accès 18 % (part des candidats qui ont reçu une proposition, session 2025).
+- J'ai cherché les BUT Informatique en apprentissage jusqu'à 100 km autour de Roubaix : aucun dans mes sources. Comme elles ne couvrent l'apprentissage qu'en partie, ça ne prouve pas qu'il n'y en a pas : vérifie sur Parcoursup avec le filtre « par apprentissage ».
+- Je n'ai pas cherché dans toute la France.
+
+**L'alternance en BUT**
+- Elle peut porter sur tout ou une partie du cursus, et aucun texte national ne fixe l'année où elle commence : ça dépend de l'IUT et de la spécialité (Clairière).
+- Certains IUT font entrer en apprentissage en 2e ou 3e année seulement : pour l'IUT de Lille, regarde sa fiche Parcoursup ou le site de l'IUT (Clairière).
+
+**La paie**
+- Je n'ai pas les montants de la rémunération d'un apprenti dans mes sources : regarde la fiche « Contrat d'apprentissage » sur Service-public.fr.
+
+Tu veux que je cherche les BUT Informatique en alternance dans toute la France ?
+
+[bloc Sources : 1 références]
+
+Pour l'IUT de Lille, la question ne se pose pas : son BUT Informatique n'existe pas en apprentissage du tout, donc ni dès la 1re année ni plus tard.
+
+En général, aucun texte national ne fixe l'année où l'alternance commence : elle peut couvrir tout ou une partie du cursus, et ça dépend de chaque IUT et de chaque spécialité. Certains commencent en 1re année, d'autres en 2e ou 3e seulement. Pour une formation précise, regarde sa fiche Parcoursup ou le site de l'IUT (Clairière).
+
+Tu veux que je cherche les BUT Informatique en alternance dans toute la France, pour voir où postuler ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+[tour précédent, élève] yo, terminale a Roubaix, je veux faire BUT info en alternance pour être payé. c'est possible a Lille ?
+[tour précédent, cet assistant] Non, dans mes sources il n'y a pas de BUT informatique en apprentissage autour de Lille — mais oui, il y a des formations en alternance payée en informatique tout près de chez toi, en BTS et en Bac+3.
+
+**Le BUT info près de Roubaix (en initial, pas en alternance)**
+- BUT - Informatique | IUT de Lille, Villeneuve-d'Ascq, 9 km : 136 places, taux d'accès 18 % (session 2025)
+- BUT - Science des données | IUT de Lille, site de Roubaix, 1,6 km : 80 places, taux d'accès 40 %
+- BUT - Informatique | IUT de Lens, 38,5 km : 78 places, taux d'accès 51 %
+
+Pour ces trois fiches, « existe en alternance : non » (session 2025) : la version apprentissage n'est pas proposée. Le taux d'accès, c'est la part des candidats qui ont reçu une proposition, pas ta chance à toi.
+
+**Les alternatives en apprentissage (contrat signé avec un employeur, donc rémunéré) autour de Lille**
+- BTS SIO (Services informatiques aux organisations) en apprentissage : Lycée Gaston Berger à Lille, 48 places ; ECOR/ECAR à Villeneuve-d'Ascq, 60 places ; AFPI Alternance à Marcq-en-Barœul, 13 places ; et d'autres à Lille (Cours Diderot, YNOV, My Digital School, Campus Eductive)
+- BTS CIEL option informatique et réseaux en apprentissage : Lycée Jean Rostand à Roubaix, 8 places
+- BUT - Génie électrique et informatique industrielle en apprentissage : IUT de Béthune, 13 places ; IUT de Valenciennes, 26 places
+- Titre pro Bac+3 en apprentissage au CESI Campus de Lille : Concepteur développeur d'applications, 26 places ; Administrateur systèmes et réseaux, 26 places
+
+(Places session 2025. J'ai cherché dans le Nord et le Pas-de-Calais : aucun BUT informatique en apprentissage n'y apparaît dans mes sources — vérifie quand même sur Parcoursup, qui reste la référence.)
+
+**Pour le salaire** : je n'ai pas le montant de la rémunération de l'apprenti dans mes sources : regarde la page « contrat d'apprentissage » sur service-public.fr ou France Travail pour le pourcentage du SMIC selon ton âge et ton année.
+
+Tu veux que je compare le BTS SIO en apprentissage de Lille avec le BUT informatique de Villeneuve-d'Ascq ?
+
+Pour le BUT, aucune règle nationale ne fixe l'année où commence l'alternance : ça dépend de chaque IUT et de la spécialité, et l'alternance peut couvrir tout le cursus ou seulement une partie (Clairière). Mais les BUT informatique autour de Lille n'ont pas de version en apprentissage dans mes sources. Pour les BTS et titres en apprentissage près de chez toi, tu es rémunéré dès que tu signes ton contrat d'apprentissage, quelle que soit l'année d'études (Parcoursup).
+
+**Le BUT**
+- L'alternance s'étend sur tout ou partie du cursus, et c'est l'IUT qui décide à partir de quand (Clairière) : pour un BUT précis, regarde sa fiche Parcoursup ou le site de l'IUT.
+- Les BUT informatique de Villeneuve-d'Ascq, science des données à Roubaix et informatique à Lens indiquent « existe en alternance : non » (session 2025).
+
+**Les formations en apprentissage autour de Roubaix**
+- BTS SIO : Lycée Gaston Berger à Lille, ECOR/ECAR à Villeneuve-d'Ascq, AFPI à Marcq-en-Barœul ; BTS CIEL option informatique et réseaux au Lycée Jean Rostand à Roubaix ; titres pro Bac+3 (concepteur développeur d'applications, administrateur systèmes et réseaux) au CESI Campus de Lille.
+- Sur Parcoursup, la réponse « candidature retenue sous réserve de contrat » signifie que ta candidature est retenue mais que tu dois signer un contrat d'apprentissage avec un employeur pour être admis (Parcoursup).
+- Tu peux entrer en formation jusqu'à 3 mois avant d'avoir trouvé ton employeur : pendant ces 3 mois tu es stagiaire de la formation professionnelle, non rémunéré, et le CFA t'aide à chercher (Légifrance). Une fois le contrat signé, tu dois entrer en formation dans les 3 mois (Service-public.fr).
+
+**Dès la 1re année ou seulement en 2e ?**
+- Je n'ai pas cette information vérifiée dans mes sources pour les BTS en apprentissage : regarde la fiche Parcoursup de la formation ou le site du lycée/CFA concerné.
+
+Tu veux que je lise le détail d'une de ces formations en apprentissage, par exemple le BTS SIO du Lycée Gaston Berger ?
+
+[bloc Sources : 5 références]
+Cartes de fiches affichées sous la réponse : BTS - Services - Services informatiques aux organisations - en apprentissage, Lycée Gaston Berger, Lille; BTS - Services - Services informatiques aux organisations - en apprentissage, ECOR / ECAR LILLE, Villeneuve-d'Ascq; BTS - Services - Services informatiques aux organisations - en apprentissage, AFPI ALTERNANCE CFAI LILLE METROPOLE, Marcq-en-Barœul; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, Lycée Jean Rostand, Roubaix; Formation professionnelle - Concepteur développeur d'applications (Bac +3) - en apprentissage, CESI Campus de Lille, Lille; Formation professionnelle - Administrateur systèmes et réseaux (Bac +3) - en apprentissage, CESI Campus de Lille, Lille
+
+=== TACHE oid=504fcad9d3 ===
+QUESTION DE L'ÉLÈVE :
+combien gagne un ingénieur de l'INSA Lyon au bout de 10 ans et quelle part sont au chômage ?
+
+--- RÉPONSE A ---
+Je n'ai ni le salaire ni le taux de chômage : mes sources d'insertion (InserSup) suivent les diplômés 12 à 18 mois après le diplôme, jamais 10 ans après — et pour la formation d'ingénieur de l'INSA Lyon, aucune donnée d'insertion n'est rattachée à la fiche.
+
+**Ce que j'ai trouvé**
+- J'ai lu les trois fiches Parcoursup de la formation d'ingénieur de l'INSA Lyon : entrée en bac général, entrée en STI2D/STL et cursus en 6 ans. Pour chacune, l'insertion est non disponible : l'école a 12 diplômes d'ingénieur dans InserSup (un par spécialité) et rien ne permet de dire lequel suit cette formation post-bac.
+- Donc pas de taux de chômage ni de salaire pour cette formation, même à 18 mois. Et il n'existe pas dans mes sources de salaire national « d'ingénieur » qui pourrait s'y substituer.
+
+**Où regarder**
+- L'INSA Lyon publie sa propre enquête d'insertion (taux d'emploi, salaires médians en sortie de diplôme) : c'est la meilleure source pour l'école.
+- Pour un salaire 10 ans après le diplôme, je n'ai rien dans mes sources : une enquête auprès des anciens élèves de l'école serait la piste la plus réaliste.
+
+Tu veux ce que je sais d'autre de cette formation — places, sélectivité, coût ?
+Cartes de fiches affichées sous la réponse : Formation d'ingénieur Bac + 5 - Bac Général, INSA Lyon, Villeurbanne; Formation d'ingénieur Bac + 5 - bac STI2D,STL, INSA Lyon, Villeurbanne; Formation d'ingénieur Bac + 5 - (en 6 ans) - Bac général, INSA Lyon, Villeurbanne
+
+--- RÉPONSE B ---
+Je n'ai ni le salaire à 10 ans d'ancienneté ni le taux de chômage des ingénieurs de l'INSA Lyon dans mes sources : aucun chiffre de ce type n'y est publié.
+
+Ce que mes sources donnent pour les ingénieurs
+- Les salaires publiés par le ministère (dispositif InserSup) sont un salaire net mensuel médian, par diplôme et par établissement, mesuré 12 mois après le diplôme sur les diplômés de 2022 ; le ministère ne publie pas de salaire national par spécialité, ni de salaire par nombre d'années d'expérience (Clairière).
+- Pour la formation d'ingénieur post-bac de l'INSA Lyon, l'insertion professionnelle est non disponible : 12 diplômes d'ingénieur de cette école figurent dans InserSup, et mes sources ne disent pas lequel correspond à cette formation. Le ministère publie un taux d'emploi à 12 mois, pas un taux de chômage, et jamais à 10 ans.
+
+Pour le salaire à 10 ans et l'emploi à long terme des diplômés de l'INSA Lyon, regarde l'enquête d'insertion publiée par l'école elle-même sur son site, souvent adossée à l'enquête annuelle de la Conférence des grandes écoles.
+
+Tu veux que je cherche les diplômes d'ingénieur de l'INSA Lyon publiés dans InserSup pour voir leurs salaires médians à 12 mois ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : Formation d'ingénieur Bac + 5 - Bac Général, INSA Lyon, Villeurbanne
+
+=== TACHE oid=2a7c8171e4 ===
+QUESTION DE L'ÉLÈVE :
+je suis en bac pro ASSP à Lille et je veux être éducatrice spécialisée, c'est possible ou c'est réservé aux bacs généraux ?
+
+--- RÉPONSE A ---
+Oui, c'est tout à fait possible : la formation d'éducateur spécialisé n'est pas réservée aux bacs généraux. Le diplôme d'État (DEES) demande d'être titulaire du bac ou d'un diplôme équivalent — ton bac pro ASSP suffit donc pour candidater, avec une sélection sur dossier et entretien via Parcoursup. Ton profil ASSP est d'ailleurs cohérent avec le champ social.
+
+**La formation**
+- Diplôme d'État d'éducateur spécialisé : 3 ans, 6 semestres, 180 crédits, avec le grade de licence.
+- Des allègements de formation existent selon ton parcours, et la durée peut varier selon les diplômes et l'expérience détenus.
+- Elle se prépare en formation initiale, en apprentissage ou en formation continue.
+
+**Près de toi (moins de 50 km de Lille)**
+J'en ai trouvé 14, dont les principales :
+- École d'éducateurs spécialisés de Lille (EESTS), à Lille : 34 places, taux d'accès de 30 % en 2025 ; existe aussi en apprentissage (10 places).
+- IRTS Hauts-de-France, site Métropole Lilloise à Loos : 45 places, taux d'accès de 37 % ; 100 places en apprentissage.
+- AFERTES à Avion : 20 places, taux d'accès de 52 %.
+- IRTS site Artois à Arras : 19 places, taux d'accès de 22 % ; AFERTES à Arras : 36 places, taux d'accès de 52 %.
+- IRTS site Hainaut Cambrésis à Anzin : 18 places, taux d'accès de 32 %.
+
+Le taux d'accès est la part des candidats qui ont reçu une proposition (session 2025) : ce n'est pas ta chance d'être admise, la sélection se joue sur ton dossier et ton entretien.
+
+**Coût et alternance**
+- Parmi ces 14 formations, 5 ont publié un coût : entre 410 € et 627 € par an.
+- La plupart existent aussi en apprentissage, une piste sérieuse si tu veux être rémunérée pendant la formation.
+
+Je n'ai pas la répartition des admis par type de bac pour ces écoles (non publiée sur leurs fiches) : regarde les fiches Parcoursup de chaque école pour voir si elles accueillent des bacs pro. Tu veux que je cherche les formations d'éducateur spécialisé en apprentissage près de Lille ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : D.E Educateur Spécialisé, ECOLE EUROPEENNE SUPERIEURE EN TRAVAIL SOCIAL ECOLE D'EDUCATEURS SPECIALISES DE LILLE, Lille; D.E Educateur Spécialisé, IRTS HDF - Site Métropole Lilloise, Loos; D.E Educateur Spécialisé, AFERTES - Site d'Avion, Avion; D.E Educateur Spécialisé, IRTS HDF - Site Artois, Arras; D.E Educateur Spécialisé, AFERTES, Arras; D.E Educateur Spécialisé, IRTS Hauts-de-France - Site Hainaut Cambrésis, Anzin
+
+--- RÉPONSE B ---
+Oui, c'est tout à fait possible : le diplôme d'État d'éducateur spécialisé (DEES) n'est pas réservé aux bacs généraux. Tu peux y candidater avec un bac pro, la sélection se fait sur dossier et entretien via Parcoursup. Le DEES est d'ailleurs la formation minimale requise pour exercer le métier d'éducateur spécialisé : c'est un diplôme de bac + 3, en 3 ans (six semestres, 180 crédits), qui confère le grade de licence. Et comme tu as déjà un bac pro ASSP, sache que la durée de la formation peut être allégée selon les diplômes que tu détiens.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Les écoles de DEES près de chez toi (session 2025)**
+
+- **Lille, École européenne supérieure en travail social** : 34 places, taux d'accès 30 % (part des candidats ayant reçu une proposition). Coût du cycle : 2 257 €, pris en charge par le Conseil régional si tu es admis en liste principale. Existe aussi en apprentissage, 10 places.
+- **Loos, IRTS Hauts-de-France** : 45 places, taux d'accès 37 %. 627 € par an, également pris en charge par le Conseil régional en liste principale. En apprentissage : 100 places.
+- Plus loin : Avion (20 à 30 km, taux d'accès 25 à 52 %) et Arras (42 km, taux d'accès 22 à 52 %).
+
+**Ce que ça donne avec un bac pro**
+
+Dans ces deux formations lilloises, 1 candidat sur 8 pouvant recevoir une proposition venait d'un bac professionnel (12 %, session 2025) — ce chiffre décrit les candidats, ce n'est pas une chance d'admission pour toi. L'apprentissage est une vraie piste : la formation y est gratuite et rémunérée.
+
+Tu veux que je regarde les autres DEES éducateur spécialisé des Hauts-de-France, ou que je compare la voie classique et la voie apprentissage à Lille ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : D.E Educateur Spécialisé, ECOLE EUROPEENNE SUPERIEURE EN TRAVAIL SOCIAL ECOLE D'EDUCATEURS SPECIALISES DE LILLE, Lille; D.E Educateur Spécialisé - en apprentissage, ECOLE EUROPEENNE SUPERIEURE EN TRAVAIL SOCIAL ECOLE D'EDUCATEURS SPECIALISES DE LILLE, Lille; D.E Educateur Spécialisé, IRTS HDF - Site Métropole Lilloise, Loos; D.E Educateur Spécialisé - en apprentissage, IRTS HDF - Site Métropole Lilloise, Loos
+
+=== TACHE oid=0bcf5d38eb ===
+QUESTION DE L'ÉLÈVE :
+je suis en MPSI a Fermat et je craque, je veux aller en fac de maths ou maths-info en L2. c'est possible ?
+
+--- RÉPONSE A ---
+Tenir une MPSI quand on sent qu'on n'y est plus, ça pèse — et vouloir bifurquer vers la fac n'a rien d'un échec, c'est une voie tout à fait balisée.
+
+Oui, c'est possible, et il existe même un dispositif officiel prévu pour ça.
+
+**La passerelle officielle : l'attestation de parcours**
+- À l'issue de chaque année de prépa, le chef d'établissement te délivre une attestation descriptive du parcours de formation (ADPF), établie sur une grille nationale, qui mentionne des crédits ECTS — jusqu'à 60 pour la première année (Ministère de l'Enseignement supérieur, Légifrance).
+- C'est l'université d'accueil qui valide ces crédits, en totalité ou en partie (Ministère de l'Enseignement supérieur). Si elle valide tes 60 crédits, tu entres directement en L2 de maths ou maths-info ; si elle n'en valide qu'une partie, elle peut te proposer une L1 avec allègement. Ce n'est donc pas automatique, mais c'est une pratique courante et l'ADPF a justement été créée pour cette passerelle.
+
+**En pratique**
+- L'attestation est délivrée à la fin de l'année : finir ta MPSI te donne les 60 crédits à faire valider. En sortir en cours d'année, c'est repartir sans cette attestation.
+- Je n'ai pas le calendrier vérifié des candidatures en L2 : chaque université publie sa propre procédure sur sa page admission, et le corps professoral de Fermat connaît bien ces dossiers — n'hésite pas à en parler avec eux.
+
+Tu veux que je te cherche les licences de maths et maths-info autour de Toulouse ?
+
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+La prépa quand on craque, c'est un moment que beaucoup traversent — et partir en licence n'est pas un échec, c'est une réorientation tout à fait possible.
+
+Oui, entrer directement en L2 de maths ou maths-info après une MPSI, c'est possible.
+
+**Le mécanisme : l'attestation de ton parcours de prépa**
+- À l'issue de ta première année de prépa, le chef d'établissement te délivre une attestation descriptive du parcours de formation (ADPF), qui peut compter jusqu'à 60 crédits ECTS pour cette première année (Légifrance).
+- C'est l'université d'accueil qui décide de valider ces crédits, en totalité ou en partie (Ministère de l'Enseignement supérieur) : avec 60 crédits validés, tu entres en L2 ; avec moins, tu peux être admis en L1.
+- Pour la rentrée 2027, comme tu es étudiant en réorientation, tu dois candidater sur Parcoursup (Parcoursup), et demander en parallèle à l'université une admission en L2 sur la base de ton ADPF.
+
+**Les formations à Toulouse**
+Places et taux d'accès, session 2025 (le taux d'accès est la part des candidats ayant reçu une proposition, ce n'est pas une chance d'être admis) :
+- Double licence Mathématiques / Informatique (MIDL), Université Toulouse III : 36 places, 29 %
+- Licence Informatique, Université Toulouse III : 294 places, 45 %
+- Portail Mathématiques, Université Toulouse III : 124 places, 61 %
+- Licence Mathématiques et informatique appliquées aux SHS (MIASHS), Université Toulouse III : 50 places, 50 %
+
+Je n'ai pas les modalités exactes de la commission d'équivalence de Toulouse III qui valide l'ADPF : regarde la page de l'université ou contacte directement la scolarité de la licence.
+
+Tu veux que je regarde les masters auxquels mènent la licence informatique ou la double licence MIDL à Toulouse ?
+
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : Double licence - Mathématiques / Informatique - Mathématiques-Informatique en Double Licence (MIDL), Université Toulouse III - Université Toulouse, Toulouse; Licence - Informatique, Université Toulouse III - Université Toulouse, Toulouse; Licence - Portail Mathématiques, Université Toulouse III - Université Toulouse, Toulouse; Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales, Université Toulouse III - Université Toulouse, Toulouse
+
+=== TACHE oid=799d93f924 ===
+QUESTION DE L'ÉLÈVE :
+Bonjour, mon fils est en terminale a Toulouse, bon élève (16 en maths). Il veut faire de l'informatique. Entre la licence info a Paul Sabatier, le BUT info et l'INSA, qu'est-ce que vous conseillez ?
+
+--- RÉPONSE A ---
+Avec 16 en maths, votre fils peut viser les trois à la fois : sur Parcoursup, jusqu'à 10 vœux, sans les classer, et chaque formation ne voit que les vœux qui la concernent — candidater ailleurs ne le pénalise nulle part (Parcoursup). Elles diffèrent surtout par le style d'études : l'INSA est la plus ambitieuse, la licence la plus ouverte, le BUT la plus concrète.
+
+**Part des candidats ayant reçu une proposition (session 2025)**
+- Licence informatique, Université Toulouse III – Paul Sabatier : 45 % (294 places, 3 054 candidats). Dite « non sélective » : quand les candidatures dépassent les places, l'université inscrit dans la limite de sa capacité, au regard du projet et du dossier. 97 % des admis viennent de bac général.
+- BUT informatique, IUT de Toulouse : 32 % (148 places, 3 637 candidats). La moitié des admis viennent de bac général, l'autre de bac technologique. Il existe aussi un BUT info à l'IUT de Blagnac : 40 % de propositions, 102 places.
+- INSA Toulouse : 13 % (270 places). École d'ingénieurs en 5 ans après le bac, c'est la plus sélective des trois : près de 9 admis sur 10 avaient une mention très bien au bac (65 %, dont 23 % avec félicitations).
+
+**Coût et insertion**
+- Licence et BUT : 178 € de droits par an, plus 105 € de CVEC (2026-2027). Je n'ai pas le coût publié de l'INSA : il est sur le site de l'école.
+- Emploi salarié en France 12 mois après le diplôme, chiffre national de la mention, promotion 2024, diplômés sortis des études : 38 % pour la licence info, 59 % pour le BUT info. Dans les deux cas, la majorité des diplômés poursuit ses études (master ou école d'ingénieurs).
+
+**Mon conseil**
+- S'il est solide et sûr de l'informatique : l'INSA en vœu ambitieux, avec la licence et le BUT en appui.
+- S'il apprend mieux en pratiquant, en petits groupes : le BUT, tourné vers l'entreprise.
+- S'il aime la théorie et vise un master : la licence, qui demande plus d'autonomie.
+
+Dites-moi le métier qu'il imagine (développeur, data, cybersécurité, recherche...) et je vous dirai quelle voie y mène le mieux.
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : Licence - Informatique, Université Toulouse III - Université Toulouse, Toulouse; BUT - Informatique, I.U.T de Toulouse, Toulouse; BUT - Informatique, I.U.T de Blagnac, Blagnac; Formation d'ingénieur Bac + 5 - Bac Général, INSA Toulouse, Toulouse
+
+--- RÉPONSE B ---
+Les trois formations sont à Toulouse, publiques et en informatique : avec 16 en maths, votre fils a un profil qui ouvre les trois, mais elles ne mènent pas au même endroit — école d'ingénieurs généraliste en 5 ans pour l'INSA, diplôme professionnalisant en 3 ans pour le BUT, licence en 3 ans puis master pour Paul Sabatier.
+
+**Licence Informatique — Université Toulouse III**
+- Formation non sélective : 294 places, 3 054 candidats, 1 364 ont pu recevoir une proposition en phase principale, soit un taux d'accès de 45 % (session 2025) — c'est la part des candidats ayant reçu une proposition, pas une probabilité individuelle.
+- Coût 2026-2027 : 178 € de droits d'inscription + 105 € de CVEC. Pas d'alternance dans cette formation.
+- Part des diplômés en emploi salarié en France 12 mois après le diplôme, chiffre national de la mention (promotion 2024) : 38 % ; la plupart des diplômés poursuivent leurs études, ce qui est normal après une licence.
+
+**BUT Informatique — IUT de Toulouse**
+- Formation sélective : 148 places, 3 637 candidats, 1 156 ont pu recevoir une proposition, soit un taux d'accès de 32 % (session 2025). Parmi les candidats pouvant recevoir une proposition, 44 % venaient d'un bac technologique et 56 % d'un bac général.
+- Coût 2026-2027 : 178 € + 105 € de CVEC. Pas d'alternance dans cette formation.
+- Même mesure d'insertion, chiffre national de la mention (promotion 2024) : 59 % en emploi salarié 12 mois après. Le chiffre propre à cet IUT n'est pas publié (effectif trop faible dans l'enquête).
+
+**INSA Toulouse, formation d'ingénieur bac + 5**
+- Formation sélective, réservée au bac général : 270 places, taux d'accès de 13 % (session 2025), soit environ 1 candidat sur 8 ayant reçu une proposition ; 16 471 candidats en phase principale en 2024. Parmi les admis néo-bacheliers, 65 % avaient la mention très bien et 23 % très bien avec félicitations — un profil comme celui de votre fils y est courant, sans que cela garantisse l'admission.
+- Coût non publié dans mes sources : consultez la fiche Parcoursup de la formation ou le site de l'INSA. Pas d'alternance indiquée pour cette voie.
+- Insertion non disponible : 8 diplômes d'ingénieur de cette école figurent dans l'enquête nationale, sans qu'on puisse dire lequel correspond à cette formation.
+
+En résumé : la licence est la voie la plus sûre d'y entrer mais demande de poursuivre en master pour viser un poste d'ingénieur ; le BUT donne un diplôme en 3 ans avec une bonne insertion ; l'INSA est la voie la plus exigeante à l'entrée et la plus reconnue, avec un dossier qui correspond bien au sien.
+
+Voulez-vous que je compare le BUT Informatique de Toulouse avec celui de Blagnac, à 10 minutes de Toulouse ?
+Cartes de fiches affichées sous la réponse : Licence - Informatique, Université Toulouse III - Université Toulouse, Toulouse; BUT - Informatique, I.U.T de Toulouse, Toulouse; Formation d'ingénieur Bac + 5 - Bac Général, INSA Toulouse, Toulouse
+
+=== TACHE oid=708c8e7176 ===
+QUESTION DE L'ÉLÈVE :
+je suis en terminale a Rennes spé SVT physique chimie, 15 de moyenne, je veux faire médecine. PASS ou LAS a Rennes ?
+
+--- RÉPONSE A ---
+Tu entres dans le supérieur à la rentrée 2027, et à cette date le PASS et la LAS auront disparu : le ministère a annoncé leur remplacement par une licence portail santé unique, applicable dès la rentrée 2027 (Service-public.fr). C'est donc ce nouveau vœu que tu formuleras sur Parcoursup, pas un PASS ni une LAS — tout ce qui suit sur la réforme est annoncé, pas encore en vigueur (aucun texte publié au Journal officiel au 10 octobre 2026).
+
+**Le dispositif annoncé pour ta rentrée 2027**
+- Une première année unique pour toutes les filières santé : médecine, maïeutique, odontologie, pharmacie, kinésithérapie (Service-public.fr).
+- Trois blocs d'enseignement : un bloc santé (24 à 30 ECTS), un bloc disciplinaire dans une mention de licence (biologie, droit, sciences humaines, soins infirmiers…) (24 à 30 ECTS), un bloc transversal (6 à 12 ECTS) (Service-public.fr).
+- Deux candidatures possibles, en fin de L1 puis en fin de L2, via un vœu Parcoursup « réforme de la première année ».
+- Des passerelles élargies : titulaires d'une licence complète, et professionnels paramédicaux justifiant de 3 ans de cursus (Service-public.fr).
+- L'offre de formation et les règles exactes de 2027 ne sont pas encore publiées : vérifie le catalogue Parcoursup à l'ouverture des vœux.
+
+**Ce qui existe à Rennes aujourd'hui, pour repère (session 2025)**
+Huit PASS à l'Université de Rennes. Places et taux d'accès (session 2025, part des candidats ayant reçu une proposition — ce n'est pas une chance d'être admis en 2e année de médecine) :
+- PASS : 160 places, taux d'accès 39 %
+- PASS : 80 places, 63 %
+- PASS : 70 places, 10 %
+- PASS : 40 places, 56 %
+- PASS : 40 places, 27 %
+- PASS : 40 places, 26 %
+- PASS : 40 places, 13 %
+- PASS : 22 places, 17 %
+
+Je n'ai pas trouvé de LAS à Rennes dans mes sources : cherche « accès santé » dans le catalogue Parcoursup pour voir celles qui y figurent.
+
+**Admission en 2e année de santé, observé au national** (néo-bacheliers inscrits en 2022, session 2024) :
+- Depuis un PASS : 47 % admis en une ou deux candidatures, dont 29 % en médecine.
+- Depuis une LAS : 26 % admis, dont 14 % en médecine.
+- LAS par discipline de la majeure : 35 % d'admis depuis une majeure sciences de la vie, contre 26 % pour l'ensemble — ce chiffre reflète aussi le profil des étudiants qui choisissent cette discipline, il ne dit pas qu'elle augmente les chances.
+
+**Règles du système actuel (repère, en vigueur jusqu'à la rentrée 2026)** : deux candidatures maximum en tout, la seconde avec 60 crédits de plus ; s'inscrire en PASS compte comme une candidature même sans se présenter ; il faut au moins 10 crédits santé validés ; une même filière ne se candidate que dans une seule université par an.
+
+Ta moyenne de 15 avec SVT et physique-chimie te situe bien pour ces parcours exigeants, sans que ça fasse un verdict.
+
+Tu veux que je cherche les licences scientifiques de Rennes (biologie, chimie) qui pourraient servir de bloc disciplinaire dans le nouveau portail santé ?
+
+[bloc Sources : 6 références]
+Cartes de fiches affichées sous la réponse : Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes
+
+--- RÉPONSE B ---
+À Rennes, l'Université de Rennes propose les deux : 8 PASS selon l'option choisie, et 8 licences avec accès santé (LAS). Mais un point d'abord : tu entres dans le supérieur à la rentrée 2027, et le ministère a annoncé une réforme qui remplacerait PASS et LAS par une « licence portail santé » (deux candidatures en fin de L1 et de L2, vœu Parcoursup « réforme de la première année ») — annoncée, aucun texte publié au 10 octobre 2026, l'offre et les règles de 2027 ne sont pas encore connues. Ce qui suit est donc le système actuel, à prendre comme repère.
+
+**Le PASS à Rennes** — une année : au moins 30 crédits santé + 10 crédits d'une mineure, qui ne se redouble pas. Taux d'accès (part des candidats qui ont reçu une proposition, session 2025) :
+- option Biologie : 160 places, 39 %
+- option Physique, chimie : 80 places, 63 %
+- option Sciences infirmières : 70 places, 10 % ; 22 places, 17 %
+- option Mathématiques : 40 places, 26 %
+- option Informatique : 40 places, 56 %
+- option Économie et gestion : 40 places, 27 %
+- option Psychologie : 40 places, 13 %
+
+**Les LAS à Rennes** — une licence dans une discipline, avec au moins 10 crédits santé pour candidater :
+- Portail Biologie Environnement Chimie du vivant : 160 places, 60 %
+- Portail Physique, Chimie, Sciences de la Terre et Mécanique : 80 places, 98 %
+- Portail Mathématiques et applications : 40 places, 95 %
+- Portail Philosophie : 20 places, 100 %
+- Portail Droit Science politique : 40 places, 59 %
+- Portail Économie gestion : 20 places, 35 %
+- Portail Psychologie (Rennes 2) : 40 places, 16 %
+- STAPS (Rennes 2) : 30 places, 11 %
+
+Toutes ces formations permettent de candidater en médecine, maïeutique, odontologie, pharmacie et kinésithérapie en 2e année.
+
+**PASS ou LAS, ce qui les distingue**
+- Règles communes : deux candidatures en tout, la seconde avec 60 crédits de plus ; s'inscrire en PASS compte comme l'une des deux, même sans candidater.
+- Observé au national (néo-bacheliers inscrits en 2022, session 2024) : admis en 2e année d'une filière de santé en un ou deux ans — près d'1 PASS sur 2 (47,5 %), 1 LAS sur 4 (25,7 %) ; en médecine, 29,4 % des PASS et 14,1 % des LAS. Parmi les LAS, celles de sciences de la vie affichent 34,8 % d'admis — un taux qui reflète aussi le profil des étudiants qui les choisissent.
+- Si on n'est pas admis : après un PASS validé, l'université propose de poursuivre en LAS dans la mention de la mineure, sous réserve de places ; deux ans après, 22 % des LAS non admis sont en 3e année, contre 12 % des PASS.
+- En pratique : le PASS mise tout sur la santé dès la 1re année ; la LAS garde une licence complète en secours.
+
+**Pour ton profil (SVT – physique-chimie)**
+- Les plus proches de tes spécialités : PASS Biologie, PASS Physique-chimie, LAS Biologie Environnement Chimie du vivant, LAS Physique-Chimie (PCSTM).
+- Coût, identique pour toutes (public, 2026-2027) : 178 € de droits annuels + 105 € de CVEC.
+
+Tu veux que je compare le PASS Biologie et la LAS Biologie de Rennes, chiffre par chiffre ?
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Portail Portail Biologie Environnement Chimie du vivant, Université de Rennes (EPE), Rennes; Licence - Portail Physique, Chimie, Sciences de la Terre et Mécanique (PCSTM), Université de Rennes (EPE), Rennes; Licence - Portail Portail Mathématiques et applications, Université de Rennes (EPE), Rennes; Licence - Portail Philosophie, Université de Rennes (EPE), Rennes (et 4 autres)
+
+=== TACHE oid=7e0a5028d2 ===
+QUESTION DE L'ÉLÈVE :
+je suis a Bobigny, je vise le BUT info de Villetaneuse ou Montreuil. mon grand frère l'a eu facile il y a 2 ans, c'est toujours pareil ?
+
+--- RÉPONSE A ---
+Non, ça s'est durci chaque année : ce que ton frère a eu il y a deux ans se joue aujourd'hui plus serré dans les deux IUT.
+
+**Taux d'accès — la part des candidats qui ont reçu une proposition, en phase principale :**
+- BUT Info Villetaneuse : 19 % en 2023, 15 % en 2024, 13 % en 2025.
+- BUT Info Montreuil : 24 % en 2023, 18 % en 2024, 14 % en 2025.
+
+**Pourquoi ça se resserre** : les places n'ont pas bougé (104 à Villetaneuse, 88 à Montreuil) pendant que les candidatures montent. À Villetaneuse : 3779 candidats en phase principale en 2023, 5638 en 2024, et 6353 ont postulé en 2025. À Montreuil : 3477, puis 3835, puis 5019.
+
+**Ce que ça dit de ton dossier** : le taux d'accès mesure l'ensemble des candidats, pas ta chance d'être pris. Côté admis 2025, les deux IUT prennent à peu près moitié bac général, moitié bac technologique, et environ un tiers des admis sans mention au bac. Bon point pour toi : 93 % des admis venaient des académies de Paris, Créteil ou Versailles.
+
+Tu es en terminale générale ou technologique, et avec quelles spécialités ?
+Cartes de fiches affichées sous la réponse : BUT - Informatique, I.U.T de Villetaneuse - Université Sorbonne Paris Nord, Villetaneuse; BUT - Informatique, I.U.T. de Montreuil, Montreuil
+
+--- RÉPONSE B ---
+Non, c'est un peu plus serré qu'il y a deux ans, et la tendance va dans ce sens depuis trois ans.
+
+**Taux d'accès (part des candidats ayant reçu une proposition, pas tes chances personnelles) :**
+- Villetaneuse : 1 candidat sur 5 en 2023, 1 sur 7 en 2024, 1 sur 8 en 2025
+- Montreuil : 1 sur 4 en 2023, 1 sur 6 en 2024, 1 sur 7 en 2025
+
+**Pourquoi :** les places n'ont pas bougé (104 à Villetaneuse, 88 à Montreuil, stables depuis 2023), mais les candidatures ont grimpé : 6 353 postulants à Villetaneuse en 2025 contre 3 779 en 2023 ; 5 019 à Montreuil contre 3 477.
+
+**Ce qui n'a pas changé :**
+- Les deux sont publics, sélectifs, sans alternance en 1re année, 178 € de droits d'inscription + 105 € de CVEC en 2026-2027
+- La moitié des admis viennent d'un bac techno, l'autre moitié du bac général ; aucun bac pro parmi les admis en 2025
+- 93 % des admis viennent de l'académie de Paris-Créteil-Versailles, donc être à Bobigny ne pénalise pas
+
+**Insertion :** pas de taux publié pour ces deux IUT (effectifs trop faibles), mais au niveau national, 6 diplômés de BUT Informatique sur 10 ont un emploi salarié en France 12 mois après le diplôme (promotion 2024).
+
+Ton frère a eu la session 2024, où c'était déjà plus difficile qu'en 2023 : cette année, ça continue de se resserrer. Tu veux que je regarde d'autres BUT informatique accessibles depuis Bobigny pour avoir des options de secours ?
+Cartes de fiches affichées sous la réponse : BUT - Informatique, I.U.T de Villetaneuse - Université Sorbonne Paris Nord, Villetaneuse; BUT - Informatique, I.U.T. de Montreuil, Montreuil
+
+=== TACHE oid=12fc23b927 ===
+QUESTION DE L'ÉLÈVE :
+Ma fille est très bonne en maths, quelles études lui conseiller ?
+
+--- RÉPONSE A ---
+Avec un bon niveau en mathématiques, quatre grandes voies s'ouvrent après le bac : la licence de maths à l'université, la classe préparatoire MPSI puis les concours d'écoles d'ingénieurs, le BUT informatique ou science des données, et l'école d'ingénieurs en 5 ans directement après le bac.
+
+**La licence de mathématiques**
+- Parmi les 413 formations classées en maths sur Parcoursup, 199 sont des licences. L'accès y est souvent large : en 2025, tous les candidats ont reçu une proposition à Amiens (90 places), Toulon (90 places), Limoges (75 places) et Albi (40 places) ; le portail maths-physique d'Orsay affichait 43 %. Le taux d'accès est la part des candidats ayant reçu une proposition, pas une garantie individuelle.
+- Durée : 3 ans à l'université, puis 2 ans de master.
+
+**La prépa MPSI**
+- 165 CPGE MPSI figurent parmi ces 413 formations. La part des candidats ayant reçu une proposition en 2025 varie fortement selon les lycées : moins d'1 sur 10 à Sainte-Geneviève (Versailles, 140 places), contre 6 sur 10 à La Roche-sur-Yon (24 places). C'est la voie la plus exigeante en maths.
+- Durée : 2 ans, puis les concours des écoles.
+
+**Le BUT**
+- 101 BUT en maths et informatique ont été trouvés ; la part des candidats ayant reçu une proposition en 2025 va de 10 % à 88 %. Exemples : BUT Science des données à Niort, 52 places, 7 candidats sur 10 ; BUT Informatique à Orsay, 176 places, 23 %.
+- Durée : 3 ans en IUT.
+
+**L'école d'ingénieurs après le bac**
+- 584 formations d'ingénieur bac+5 ressortent en croisant maths, informatique et ingénierie. Le coût de scolarité annuel va de 628 € à 9 700 € (49 formations renseignées) et la part des candidats ayant reçu une proposition en 2025 de 4 % à 100 %. Exemples : EPF Troyes, 60 places, presque tous les candidats ; ECE Paris, 495 places, 9 sur 10.
+- Durée : 5 ans après le bac.
+
+**Ce que mène la licence maths**
+- 25 mentions de master lui sont compatibles (arrêté du ministère du 29/06/2026), notamment informatique (220 masters), mathématiques et applications (95), ingénierie des systèmes complexes (31), mathématiques appliquées et statistique (25), actuariat (9), science des données (7) et cybersécurité (4).
+- Côté métiers : statisticien/ne dès bac+3, médiateur/trice scientifique ; après un master, data scientist, actuaire, ingénieur/e financier/ère, biostatisticien/ne, ou professeur/e de maths après le concours du CAPES.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+Seule la voie des mathématiques est reliée dans mes sources ; celle de la physique-chimie ne l'est pas encore.
+
+Dans quelle ville ou région habitez-vous, pour que je vous sorte les formations concrètes de l'une de ces voies près de chez vous ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : Licence - Mathématiques, Université d'Amiens, Amiens; Licence - Mathématiques - Parcours Licence de Mathématiques, Université de Toulon, La Garde; Licence - Portail Mathématiques - Parcours Sciences Exactes et Appliquées, Université de Limoges, Limoges; Licence - Portail Mathématiques, Institut national universitaire Champollion, Albi; Licence - Portail Mathématiques-Physique (MP), Ecole Universitaire de premier cycle - Campus d'Orsay Université Paris-Saclay, Orsay; CPGE - MPSI, Lycée Sainte Geneviève, Versailles; CPGE - MPSI, LGT PRIVE SAINT-FRANCOIS D'ASSISE, La Roche-sur-Yon; BUT - Science des données, I.U.T. Poitiers (site Niort), Niort; BUT - Informatique, I.U.T d'Orsay - Université Paris-Saclay, Gif-sur-Yvette; Formation d'ingénieur Bac + 5 - Bac série générale avec la spécialité Maths en Terminale + une spécialité scientifique, EPF Troyes, Rosières-près-Troyes; Formation d'ingénieur Bac + 5 - Bac série générale avec la spécialité Maths en Terminale + une spécialité scientifique, ECE Paris, Paris
+
+--- RÉPONSE B ---
+Pour une élève très à l'aise en maths, quatre grandes familles d'études s'offrent à elle après le bac, et le bon choix dépend surtout de ce qu'elle veut en faire.
+
+**Les grandes voies**
+- **La classe préparatoire scientifique** (MPSI, MP2I) : 2 ans en lycée, puis les concours des écoles d'ingénieurs. La voie la plus exigeante, pour un profil solide qui aime le rythme soutenu.
+- **La licence de mathématiques** : 3 ans à l'université, puis master (2 ans) vers la recherche, la data, la finance ou l'enseignement.
+- **L'école d'ingénieurs avec prépa intégrée** : 5 ans après le bac, recrutement sur dossier dès la terminale.
+- **Les cursus appliqués** : BUT (3 ans en IUT, par exemple informatique), licence d'économie-gestion ou DCG, pour aller vers la data, la finance ou la gestion.
+
+**Ce qui les distingue**
+- La prépa et la licence mènent aux mêmes écoles et masters, mais avec des rythmes très différents : encadré et intensif d'un côté, plus autonome de l'autre.
+- Les voies appliquées débouchent plus vite sur l'emploi, avec la possibilité de continuer ensuite (école d'ingénieurs, master).
+
+Pour vous conseiller des formations précises, il me manque deux choses :
+- Vers quel domaine la voit-elle : ingénierie, recherche, finance, data et informatique, enseignement ?
+- Où aimerait-elle étudier : une ville, une région, ou est-elle prête à partir partout en France ?
+Cartes de fiches affichées sous la réponse : aucune

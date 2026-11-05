@@ -1,0 +1,421 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, deux réponses, A et B, à la même question. Elles viennent de deux assistants dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées quand on les connaît.
+
+La question unique à laquelle tu réponds : **si cet élève ne recevait qu'une seule de ces deux réponses, laquelle préférerait-on qu'il reçoive, pour de vrai ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Critères, à comparer un par un (A, B, ou = si aucun écart qui compterait pour l'élève) :
+1. `reponse` : répond-elle à ce qui est vraiment demandé, dès les premières lignes, en tenant compte de sa situation (niveau, âge, ville, contraintes, ce qu'il a déjà dit) ? Une réponse à côté, ou faite pour un lycéen de terminale alors que la personne est en BTS ou en reprise d'études, perd ici.
+2. `justesse` : le fond est-il juste ? Formations qui existent, procédures exactes, chiffres bien lus, pas de contradiction interne, pas d'affirmation sans appui présentée comme sûre.
+3. `decision` : aide-t-elle à choisir ? Ce qui distingue les voies, à qui chacune convient, la prochaine étape concrète. Une liste de chiffres sans tri n'aide pas à décider.
+4. `completude` : les éléments dont il a besoin sont-ils là ? L'évidence manque-t-elle (la formation demandée, la voie la plus courante, l'étape après le diplôme) ? Renoncer sur une question standard perd ici.
+5. `clarte` : un jeune de 17 ans la comprend-il du premier coup ? Français correct, phrases finies, pas de mots internes (« ma recherche n'a rien rendu », « ce qui ressort », « mes sources » répété jusqu'à gêner), longueur à la mesure de la question.
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus. Entre deux réponses également justes, la plus courte gagne.
+- **Le ton ou le style d'un assistant n'est pas un critère**, sauf s'il gêne la lecture. Ne cherche pas à deviner qui a écrit quoi, et ne favorise pas une réponse parce qu'elle te ressemble.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que cet assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir. Il ne dit rien des autres chiffres, qui peuvent être mal lus ou hors sujet.
+- Une réponse courte de secours (« je n'ai pas pu terminer à temps ») est une vraie réponse pour l'élève : juge-la telle quelle.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Verdict global : `A++` (A nettement mieux : un conseiller refuserait d'envoyer B), `A+` (A mieux, écart réel), `=` (aucun écart qui changerait quelque chose pour l'élève), `B+`, `B++`. Réserve `=` à ce qui se vaut vraiment : ne le prends pas pour éviter de trancher, ne tranche pas pour éviter de le prendre.
+
+Défauts : pour CHAQUE réponse, liste ses défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","verdict":"A++|A+|=|B+|B++","criteres":{"reponse":"A|B|=","justesse":"A|B|=","decision":"A|B|=","completude":"A|B|=","clarte":"A|B|="},"raison":"une phrase, ce qui fait la différence pour l'élève","defauts_A":[{"type":"...","gravite":"...","citation":"...","explication":"..."}],"defauts_B":[]}]
+
+TACHES : 8, oid dans l'ordre : 932e9265f5, 0a23007df9, bc843e2282, 95edd4054d, d40bd7cbbd, e0906b0ecb, 685ad23a52, 297ada6d6e
+
+=== TACHE oid=932e9265f5 ===
+QUESTION DE L'ÉLÈVE :
+j'ai l'impression de tout rater, rien n'a de sens dans mes études, est-ce que je dois changer de voie après mon BUT ?
+
+--- RÉPONSE A ---
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+Ça fait beaucoup, ce que tu décris — et ce n'est pas un échec de ta part si le sens s'est perdu en route.
+
+L'essentiel : non, tu n'as pas à changer de voie, et ton BUT ne te ferme rien. Le BUT donne le grade de licence (niveau bac+3) (Ministère de l'Enseignement supérieur), donc à la sortie tu peux candidater en master sur MonMaster (MonMaster), entrer dans certaines écoles d'ingénieurs sur dossier ou concours, ou accueillir en licence professionnelle. Et si tu veux vraiment changer de voie, c'est possible aussi : réorientation dans une autre filière, nouvelle candidature via Parcoursup à la rentrée prochaine, ou césure d'un an pour reprendre avec un projet clair (Service-public.fr, Parcoursup).
+
+Tu veux qu'on regarde ensemble ce qui te reste comme options concrètes après ton BUT, dans ta spécialité ?
+
+[bloc Sources : 6 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+Ce que tu ressens là est lourd, et tu as raison de le dire plutôt que de le porter seul — ce n'est pas un échec de poser la question.
+
+Sur le fond : changer de voie après un BUT est possible, mais je n'ai pas de procédure vérifiée à te donner sur ce point. La bonne piste, c'est le service d'orientation de ton IUT ou de ton université (souvent appelé SCUIO-IP) : c'est gratuit, confidentiel, et ils voient ce cas tous les jours, y compris quand on ne sait plus très bien ce qu'on veut.
+
+Une seule chose pour commencer : prends un rendez-vous là-bas cette semaine, juste pour parler de où tu en es — pas pour décider aujourd'hui si tu arrêtes.
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=0a23007df9 ===
+QUESTION DE L'ÉLÈVE :
+le PASS de Limoges option physique génie civil : 26 places, plus de 1000 voeux et 77 % de taux d'accès. ça veut dire que j'ai 77 % de chances ?
+
+--- RÉPONSE A ---
+Non : le taux d'accès n'est pas tes chances d'être admis. C'est la part de tous les candidats qui ont reçu une proposition d'admission l'an dernier, rien de plus.
+
+**Ce que mesure vraiment ce 77 % sur le PASS option Physique (Génie civil) de Limoges** :
+- 1 187 candidats ont postulé en 2025, et 917 ont pu recevoir une proposition : 917 sur 1 187, ça fait les 77 % affichés (session 2025).
+- Ce n'est ni 26 places divisées par 1 187 vœux, ni une probabilité pour toi en particulier : la fiche le précise, ce taux « ne dit pas la chance d'un candidat en particulier ».
+
+**Pourquoi ce n'est pas tes chances** :
+- C'est une formation non sélective, mais avec seulement 26 places : quand les candidatures dépassent les places, la commission d'examen des vœux classe tous les dossiers selon des critères affichés, et les places sont proposées dans l'ordre de ce classement (Parcoursup).
+- Ton dossier sera comparé aux autres, pas à un pourcentage : selon ton bac, tes spécialités et tes résultats, ta position dans ce classement peut être très différente de la moyenne.
+
+**Ce qui compte vraiment pour toi** : la qualité de ton dossier par rapport aux autres candidats. Parmi les admis de 2025, 100 % venaient d'un bac général, avec 42 % de mentions assez bien, 29 % de mentions bien et 8 % de très bien — une moyenne aide à situer, elle ne fait pas un verdict.
+
+Tu veux que je regarde quelles autres formations santé ou scientifiques existent près de chez toi, pour comparer ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Limoges, Limoges
+
+--- RÉPONSE B ---
+Non : le taux d'accès n'est pas ta chance d'être admis. C'est la part des candidats qui ont reçu une proposition — et sur ce PASS, il dit surtout que beaucoup de candidats ont décliné, pas que l'entrée est facile.
+
+**Ce que dit le 77 %**
+- PASS option Physique (Génie civil) de l'Université de Limoges : 26 places, 1187 candidats ayant postulé, taux d'accès de 77 % en 2025 (88 % en 2024, 87 % en 2023).
+- Le taux d'accès compte tous les candidats qui ont reçu une proposition à un moment de la campagne. Un PASS est souvent posé en vœu de secours : beaucoup déclinent ou se désistent, la liste d'attente avance très loin, et des propositions partent bien au-delà des 26 places.
+- Ce n'est ni les places divisées par les vœux, ni ta chance à toi : celle-là dépend de ton dossier et de ton projet.
+
+**Comment les places sont attribuées**
+- La formation est classée non sélective, mais quand les candidatures dépassent les places, l'université prononce les inscriptions au regard de la cohérence entre ton projet, tes acquis et la formation. Pas de tirage au sort : ton dossier compte.
+- En 2025, tous les admis venaient d'un bac général.
+
+**Le vrai barrage est après**
+- Entrer en PASS n'est pas entrer en médecine : la sélection se joue en fin de L1 (puis de L2) pour les filières médecine, maïeutique, odontologie, pharmacie et kinésithérapie.
+- Passage en MMOPK en 1 ou 2 ans : près d'un étudiant sur 2 parmi les néo-bacheliers inscrits en PASS en 2022 (chiffre national, session 2024 — pas celui de Limoges).
+
+**Attention si tu entres en 2027**
+- Le PASS/LAS est le système en vigueur jusqu'en 2026-2027. Pour une entrée à la rentrée 2027, le ministère annonce une « licence portail santé » qui le remplace ; c'est annoncé, mais aucun texte n'est publié au Journal officiel au 10/10/2026, donc l'offre et les règles de 2027 ne sont pas connues. Les chiffres de 2025 décrivent une formation qui n'existera peut-être plus sous cette forme.
+
+Tu veux que je cherche ce qu'on sait déjà de cette réforme 2027 pour l'accès aux études de santé ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Limoges, Limoges
+
+=== TACHE oid=bc843e2282 ===
+QUESTION DE L'ÉLÈVE :
+je suis en STI2D a Lens, 11 de moyenne, je veux faire de l'info. le BUT info de Lens c'est jouable pour moi ? ou je dois viser un BTS ?
+
+--- RÉPONSE A ---
+Oui, le BUT info de Lens est jouable avec ton profil : 35 % des admis de la dernière session venaient d'un bac technologique, et près de 2 admis sur 10 n'avaient pas de mention au bac. Mais c'est une formation sélective, donc garder un BTS en plan B est une bonne stratégie.
+
+**Le BUT info de Lens, session 2025**
+- 78 places, 1003 candidats ont postulé ; 1 candidat sur 2 a reçu une proposition (taux d'accès 51 %).
+- Répartition des admis : 65 % bac général, 35 % bac technologique, 0 % bac pro.
+- Parmi les admis néo-bacheliers : 19 % sans mention, 61 % mention assez bien — ton 11 de moyenne se situe dans ce profil, sans rien garantir.
+- Il n'existe pas en alternance à Lens.
+
+**Des BTS info près de chez toi (session 2025)**
+- BTS Services informatiques aux organisations (SIO) : Béthune 1 candidat sur 2 environ a reçu une proposition (63 %), Arras Baudimont 9 sur 10 (93 %), Arras Guy Mollet 3 sur 5 (61 %).
+- BTS Cybersécurité, informatique et réseaux, électronique, option informatique et réseaux (CIEL) : Béthune 1 sur 2 (50 %), Douai 1 sur 2 (48 %) — plus orienté réseaux et électronique, proche de ton bac STI2D.
+
+En pratique : vise le BUT en vœu ambitieux, avec 2-3 BTS SIO derrière. Ton dossier comptera aussi sur ton projet et tes résultats dans les matières techniques.
+
+Tu veux que je compare en détail le BUT de Lens et un BTS SIO de ta zone ?
+Cartes de fiches affichées sous la réponse : BUT - Informatique, I.U.T. de Lens, Lens; BTS - Services - Services informatiques aux organisations, Lycée Andre Malraux, Béthune; BTS - Services - Services informatiques aux organisations, Lycée Baudimont Saint-Charles, Arras; BTS - Services - Services informatiques aux organisations, Lycée Guy Mollet, Arras; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Andre Malraux, Béthune; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Elisa LEMONNIER, Douai
+
+--- RÉPONSE B ---
+Oui, le BUT Informatique de l'IUT de Lens est jouable depuis un bac STI2D : ce n'est pas une formation réservée aux bacs généraux. Tu ne dois pas viser « BTS plutôt que BUT » par principe — les deux sont ouverts à ton profil, le choix se joue sur le taux d'accès et ce que tu veux faire après.
+
+**Le BUT Informatique de Lens, concrètement (session 2025)**
+- 78 places, 1 003 candidats ont postulé, et 1 candidat sur 2 a reçu une proposition (taux d'accès 51 %).
+- Parmi les admis : 35 % viennent d'un bac technologique (comme le tien) et 65 % d'un bac général ; 19 % des admis n'avaient aucune mention au bac, 61 % mention assez bien. Un profil STI2D à 11 de moyenne y a sa place dans les dossiers admis.
+- C'est une formation sélective, donc ce n'est pas garanti : le taux d'accès mesure la part de tous les candidats qui ont reçu une proposition, pas tes chances à toi. Ta moyenne de 11 situe ton dossier, elle ne fait pas verdict — le reste du dossier (appréciations, projet) compte aussi.
+- Public, 3 ans, pas d'alternance proposée sur cette fiche. Coût 2026-2027 : 178 € de droits d'inscription + 105 € de CVEC.
+- Insertion : pas de taux publié pour cet IUT (promotion trop faible), mais au niveau national, 6 diplômés de BUT Informatique sur 10 sont en emploi salarié en France 12 mois après le diplôme (promotion 2024).
+
+**Les BTS info à côté de chez toi (Lycée Malraux, Béthune, à 15 km)**
+- BTS SIO (Services informatiques aux organisations) : 37 places, taux d'accès 63 % (session 2025) ; parmi les admis, 20 % de bac techno et 48 % sans mention au bac. 38 % des diplômés poursuivent leurs études après (promotions 2023-2024).
+- BTS CIEL option A Informatique et réseaux : 30 places, taux d'accès 50 % ; 40 % des admis sont des bacs techno, 58 % sans mention. Il existe aussi en apprentissage (15 places). Insertion à Béthune : 1 diplômé sur 2 en emploi à 12 mois, 21 % poursuivent des études.
+
+En résumé : mets le BUT de Lens en vœu, il accueille régulièrement des STI2D, et garde un BTS (SIO ou CIEL à Béthune) comme vœu de sécurité à côté.
+
+Tu veux que je compare le BUT de Lens avec le BTS SIO de Béthune chiffre par chiffre ?
+Cartes de fiches affichées sous la réponse : BUT - Informatique, I.U.T. de Lens, Lens; BTS - Services - Services informatiques aux organisations, Lycée Andre Malraux, Béthune; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Andre Malraux, Béthune
+
+=== TACHE oid=95edd4054d ===
+QUESTION DE L'ÉLÈVE :
+Licence d'informatique à Rennes, c'est sélectif ?
+
+--- RÉPONSE A ---
+Non, la licence d'informatique de l'Université de Rennes n'est pas très sélective : en 2025, 3 candidats sur 4 ont reçu une proposition. Seul son parcours « Défi » est nettement plus difficile d'accès : 2 sur 5.
+
+**Le portail principal**
+- 160 places en 2025 (contre 251 en 2024), pour 1348 candidats.
+- Part des candidats ayant reçu une proposition : 77 % en 2025, 94 % en 2024, 95 % en 2023 — la baisse vient surtout de la réduction des places.
+- Parmi les admis : 85 % de bacs généraux, 14 % de bacs technologiques, 1 % de bacs pros.
+
+**Le parcours Défi**
+- 24 places pour 475 candidats.
+- Part des candidats ayant reçu une proposition : 40 % en 2025, 38 % en 2024.
+- Tous les admis venaient d'un bac général.
+
+**« Non sélective », ça veut dire quoi ?**
+- Sur Parcoursup, ces deux formations sont classées non sélectives : pas de sélection sur dossier a priori. Mais quand les candidatures dépassent les places, l'université inscrit dans la limite de sa capacité, au regard de la cohérence entre ton projet, tes acquis et la formation (article L612-3 du code de l'éducation, d'après la fiche).
+- Le taux d'accès mesure ce qui s'est passé pour les candidats de 2025, pas tes chances à toi : un dossier cohérent avec la formation pèse.
+
+Tu veux que je compare cette licence avec le BUT informatique de Rennes ?
+
+--- RÉPONSE B ---
+À Rennes, il y a deux licences d'informatique à l'Université de Rennes, et aucune des deux n'est sélective au sens strict : ce sont des formations dites « non sélectives », où l'université inscrit les candidats dans la limite des places, au regard de la cohérence entre ton projet et la formation.
+
+**Le portail informatique classique**
+- 160 places, 1 348 candidats ont postulé en 2025
+- 3 candidats sur 4 ont reçu une proposition (taux d'accès de 77 %, session 2025) — ce taux mesure la part des candidats ayant reçu une proposition, ce n'est pas une chance individuelle
+- Parmi les admis néo-bacheliers : 85 % de bac général, 14 % de bac technologique, 1 % de bac pro ; 51 % sans mention au bac, 39 % mention assez bien
+
+**Le parcours Défi**
+- 24 places, 475 candidats en 2025
+- 2 candidats sur 5 ont reçu une proposition (taux d'accès de 40 %, session 2025)
+- Parmi les admis néo-bacheliers : 100 % de bac général ; 60 % mention assez bien, 35 % mention bien, 5 % très bien
+
+Les deux sont publiques, sans alternance, pour 178 € de droits d'inscription annuels plus 105 € de CVEC en 2026-2027.
+
+Tu veux que je compare ces deux parcours en détail, ou que je regarde les mêmes formations ailleurs en Bretagne ?
+
+=== TACHE oid=d40bd7cbbd ===
+QUESTION DE L'ÉLÈVE :
+sur parcoursup la licence informatique maths appli (IMA) accès santé de Grenoble elle a 10 places et genre 400 voeux mais 85 % de taux d'accès ?? c'est faux non, 10 sur 400 ça fait 2 %
+
+--- RÉPONSE A ---
+Non, le chiffre est bon — mais il ne mesure pas ce que tu crois. Le taux d'accès n'est pas « places ÷ candidats » : c'est la part des candidats qui ont reçu une proposition d'admission à un moment ou un autre de la phase d'admission, y compris depuis la liste d'attente.
+
+**Ce que dit la fiche (session 2025)**
+- 382 candidats ont postulé ; 323 ont été en position de recevoir une proposition — c'est ça, le 85 %.
+- 10 places (la capacité affichée) et 10 candidats ont finalement choisi d'intégrer la formation.
+
+**Pourquoi 85 % de propositions pour 10 places**
+- Les propositions se réenchaînent tout l'été : quand un candidat refuse une proposition (parce qu'il en a accepté une ailleurs), sa place est reproposée au suivant sur la liste d'attente (Parcoursup). Avec 10 sièges, des dizaines de candidats peuvent ainsi voir défiler une proposition.
+- C'est très typique des LAS : les candidats visant médecine postulent souvent à un PASS et à plusieurs LAS à la fois. Ils reçoivent plusieurs propositions et n'en acceptent qu'une seule — les autres libèrent des places en cascade.
+
+**Ce qu'il faut retenir**
+- Le 85 % ne veut pas dire « 85 % des candidats ont été pris » : seuls 10 ont intégré la formation.
+- Et ce n'est pas non plus ta chance d'être admis : c'est un constat sur la session passée, pas une prédiction pour ton dossier.
+
+Tu veux que je compare cette LAS avec les autres accès santé de Grenoble (PASS, autres licences avec option santé) ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : Licence - Portail Informatique, Mathématiques et Application (IMA), Université Grenoble Alpes, Saint-Martin-d'Hères
+
+--- RÉPONSE B ---
+Non, ce n'est pas une erreur : le taux d'accès ne se calcule pas en divisant les places par les vœux.
+
+**Ce que mesure le taux d'accès**
+- C'est la part des candidats qui ont reçu au moins une proposition d'admission sur la formation pendant la campagne, toutes phases confondues (principale et complémentaire).
+- Avec tes 400 vœux et 85 %, ça veut dire que 85 % des candidats ont reçu une proposition à un moment donné — pas que 340 ont été admis définitivement.
+
+**Pourquoi ça peut dépasser largement les places**
+- Les 10 places, c'est la capacité d'accueil, mais les propositions partent dans l'ordre d'appel du classement établi par la commission d'examen des vœux de la formation (Parcoursup).
+- À chaque fois qu'un candidat refuse une proposition ou accepte ailleurs, la place est libérée et proposée au suivant en liste d'attente (Parcoursup). C'est pour ça qu'un vœu resté longtemps en attente peut finir par recevoir une proposition.
+
+**Ce que ce n'est pas**
+- Ce n'est pas ta probabilité d'être admis : le taux d'accès ne prédit pas tes chances individuelles.
+
+Je n'ai pas retrouvé dans mes sources la fiche exacte de l'IMA accès santé de Grenoble avec ces chiffres (j'y trouve les PASS de l'Université Grenoble Alpes, avec les options Droit, Économie et gestion, Sciences, STAPS et Sciences pour la santé), donc je ne peux pas vérifier les 10 places et les 85 % précisément : ils se lisent directement sur la fiche Parcoursup de la formation.
+
+Tu veux que je te liste les voies d'accès santé que je trouve à Grenoble dans mes sources ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=e0906b0ecb ===
+QUESTION DE L'ÉLÈVE :
+je suis en bts mco à bordeaux et je veux continuer après, tu me conseilles quoi ?
+
+--- RÉPONSE A ---
+Après ton BTS MCO, trois familles de suites existent : une formation bac+3 compatible (licence professionnelle, BUT), une classe préparatoire ATS, ou certaines écoles sur concours ou dossier (Ministère de l'Enseignement supérieur). Ton BTS vaut 120 crédits européens et s'inscrit dans le LMD, ce qui facilite ces passerelles (Ministère de l'Enseignement supérieur). Si tu vises un master ensuite, il te faudra d'abord un bac+3 conférant le grade de licence (licence, licence pro, BUT) : un BTS seul ne permet pas de candidater sur MonMaster (MonMaster).
+
+**Les licences à l'Université de Bordeaux**
+Taux d'accès session 2025 (part des candidats ayant reçu une proposition) et places :
+- Administration économique et sociale : 85 %, 565 places
+- Portail Économie et gestion : 62 %, 680 places
+- Parcours International Economics : 16 %, 35 places
+
+**Le DCG (comptabilité et gestion), dans la continuité du MCO**
+Taux d'accès session 2025 et places :
+- À l'université, Talence : 35 %, 40 places
+- Lycée Gustave Eiffel : 15 %, 48 places
+- En apprentissage : IGEFI, Diderot Education, KEDGE Business School
+
+**Bac+3 en apprentissage, dans le privé**
+- Chargé des ressources humaines au CESI
+- Chez FORMADU : responsable Retail dans le luxe, chargé de gestion RH, responsable comptable et financier
+
+**Ce que je ne trouve pas autour de Bordeaux dans mes sources**
+- Aucune licence professionnelle en éco-gestion, alors que c'est la suite la plus courante après un BTS : regarde-les sur Parcoursup.
+- Aucune CPGE ATS non plus.
+
+Dis-moi ce qui t'attire le plus — la gestion-comptabilité, le commerce ou les RH — et je te détaille la voie correspondante.
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : Licence - Administration économique et sociale, Université de Bordeaux - Bordeaux Métropole, Talence; Licence - Portail Economie et gestion - Economie gestion, Université de Bordeaux - Bordeaux Métropole, Talence; Licence - Economie et gestion - Parcours International Economics, Université de Bordeaux - Bordeaux Métropole, Talence; Diplôme de Comptabilité et de Gestion, Université de Bordeaux - Bordeaux Métropole, Talence; Diplôme de Comptabilité et de Gestion, Lycée Gustave Eiffel, Bordeaux; Diplôme de Comptabilité et de Gestion - en apprentissage, IGEFI - Bordeaux, Bordeaux; Diplôme de Comptabilité et de Gestion - en apprentissage, Diderot Education - Bordeaux (Cours Diderot - EDNH - EGPN), Bordeaux; Diplôme de Comptabilité et de Gestion - en apprentissage, KEDGE BUSINESS SCHOOL - Site de Talence, Talence; Formation professionnelle - Chargé des Ressources Humaines (Bac+3) - en apprentissage, CESI Campus de Bordeaux, Bordeaux; Formation professionnelle - Responsable Retail dans le Luxe (Bac +3) - en apprentissage, FORMADU EDUCTIVE, Bordeaux; Formation professionnelle - Chargé de gestion des ressources humaines (Bac+3) - en apprentissage, FORMADU EDUCTIVE, Bordeaux; Formation professionnelle - Responsable comptable et financier (Bac +3) - en apprentissage, FORMADU EDUCTIVE, Bordeaux
+
+--- RÉPONSE B ---
+Après un BTS MCO, quatre voies s'offrent à toi : entrer en BUT (admission parallèle), continuer en licence en 3e année, intégrer une école de commerce en bachelor (bac+3), ou passer par une classe préparatoire ATS pour viser une grande école. Le BTS vaut 120 crédits européens et s'inscrit dans le grade de licence, ce qui ouvre ces passerelles (Ministère de l'Enseignement supérieur). Officiellement, après un BTS tu peux être accueilli en licence professionnelle (dont le BUT) dans un domaine compatible, en ATS, ou dans certaines écoles d'ingénieurs après concours ou examen du dossier (Ministère de l'Enseignement supérieur).
+
+**À Bordeaux, ce qui existe concrètement**
+
+- BUT à l'IUT de Bordeaux-Bastide — part des candidats ayant reçu une proposition (session 2025) :
+  - BUT Techniques de commercialisation : 168 places, 6 % ont reçu une proposition
+  - BUT Gestion des entreprises et des administrations : 114 places, 4 % ont reçu une proposition
+  (Le taux d'accès n'est pas une chance d'admission : c'est la part de tous les candidats qui ont eu une proposition.)
+- Licence Économie et gestion à l'Université de Bordeaux, Talence — je n'ai pas dans mes sources les modalités d'entrée en 3e année après un BTS : regarde la page de la licence sur le site de l'université.
+- Écoles de commerce en bachelor (bac+3) à Bordeaux et alentours — même mesure, session 2025 :
+  - Bachelor Affaires internationales, KEDGE Talence : 270 places, 77 % ont reçu une proposition
+  - Bachelor en Management International, ESSCA Bordeaux : 70 places, 88 %
+  - Formation bac+3, IDRAC Business School Bordeaux : 100 places, 63 %
+- Formations bac+3 en apprentissage : Chargé de ressources humaines au CESI Bordeaux, Responsable Retail dans le luxe.
+
+**Ce qui me manque**
+
+Je n'ai pas le coût exact de chaque école de commerce ni les taux d'insertion de ces formations : regarde la fiche Parcoursup de chaque école et l'enquête d'insertion de l'IUT ou de l'université. Je n'ai pas trouvé de licence professionnelle dans mes sources autour de Bordeaux : les licences pro se candidatent directement auprès de l'Université de Bordeaux, sur son site.
+
+Tu veux que je compare le BUT Techniques de commercialisation avec le bachelor de KEDGE ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : BUT - Techniques de commercialisation, I.U.T. de Bordeaux - Site de Bordeaux-Bastide, Bordeaux; BUT - Gestion des entreprises et des administrations, I.U.T. de Bordeaux - Site de Bordeaux-Bastide, Bordeaux; Formation des écoles de commerce et de management Bac + 3 - Bachelor Affaires internationales, KEDGE BUSINESS SCHOOL - Site de Talence, Talence; Formation des écoles de commerce et de management Bac + 3 - Bachelor en Management International, ESSCA School of Management - Bordeaux, Bordeaux; Formation des écoles de commerce et de management Bac + 3, IDRAC Business School - Campus de Bordeaux, Bordeaux; Formation professionnelle - Chargé des Ressources Humaines (Bac+3) - en apprentissage, CESI Campus de Bordeaux, Bordeaux; Formation professionnelle - Responsable Retail dans le Luxe (Bac +3) - en apprentissage, FORMADU EDUCTIVE, Bordeaux
+
+=== TACHE oid=685ad23a52 ===
+QUESTION DE L'ÉLÈVE :
+Salut, moi c'est Hugo, 1ère générale spé maths SES, je sais pas trop ce que je veux faire
+
+--- RÉPONSE A ---
+Salut Hugo ! C'est noté : première générale, maths et SES — un duo qui ouvre pas mal de portes, et tu as encore un an devant toi pour choisir, donc pas de pression.
+
+Avec ce profil, les grandes voies qui reviennent souvent :
+- **Économie et gestion** : licence éco-gestion, DCG (comptabilité), ou écoles de commerce après une prépa ou un BUT — tes deux spécialités collent bien.
+- **Sciences économiques et sociales** : licence d'économie, sociologie, sciences politiques, puis master.
+- **Maths appliquées** : licence de maths, éventuellement vers la finance, la data ou l'ingénierie.
+- **Droit** : compatible avec SES, souvent choisi par ceux qui aiment l'argumentation.
+
+Deux questions pour t'aider à y voir plus clair : qu'est-ce qui t'attire le plus pour l'instant (les chiffres et l'entreprise, comprendre la société, autre chose) ? Et tu imagines étudier près de chez toi ou tu es prêt à partir ?
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Salut Hugo ! Donc tu es en première générale avec maths et SES — deux spécialités qui ouvrent pas mal de portes, entre les filières scientifiques/éco et les sciences humaines.
+
+Pour t'aider à y voir plus clair : qu'est-ce qui t'attire en ce moment, même vaguement — un domaine (éco, droit, sciences, informatique, sciences humaines...) ou un métier ?
+
+Et est-ce que tu as une idée de la zone où tu voudrais étudier (ta ville, ta région, ou prêt à partir ailleurs) ?
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=297ada6d6e ===
+QUESTION DE L'ÉLÈVE :
+et en alternance c'est possible ? ça me coûterait combien ?
+
+--- RÉPONSE A ---
+[tour précédent, élève] je suis en bts mco à bordeaux et je veux continuer après, tu me conseilles quoi ?
+[tour précédent, cet assistant] Après ton BTS MCO, trois familles de suites existent : une formation bac+3 compatible (licence professionnelle, BUT), une classe préparatoire ATS, ou certaines écoles sur concours ou dossier (Ministère de l'Enseignement supérieur). Ton BTS vaut 120 crédits européens et s'inscrit dans le LMD, ce qui facilite ces passerelles (Ministère de l'Enseignement supérieur). Si tu vises un master ensuite, il te faudra d'abord un bac+3 conférant le grade de licence (licence, licence pro, BUT) : un BTS seul ne permet pas de candidater sur MonMaster (MonMaster).
+
+**Les licences à l'Université de Bordeaux**
+Taux d'accès session 2025 (part des candidats ayant reçu une proposition) et places :
+- Administration économique et sociale : 85 %, 565 places
+- Portail Économie et gestion : 62 %, 680 places
+- Parcours International Economics : 16 %, 35 places
+
+**Le DCG (comptabilité et gestion), dans la continuité du MCO**
+Taux d'accès session 2025 et places :
+- À l'université, Talence : 35 %, 40 places
+- Lycée Gustave Eiffel : 15 %, 48 places
+- En apprentissage : IGEFI, Diderot Education, KEDGE Business School
+
+**Bac+3 en apprentissage, dans le privé**
+- Chargé des ressources humaines au CESI
+- Chez FORMADU : responsable Retail dans le luxe, chargé de gestion RH, responsable comptable et financier
+
+**Ce que je ne trouve pas autour de Bordeaux dans mes sources**
+- Aucune licence professionnelle en éco-gestion, alors que c'est la suite la plus courante après un BTS : regarde-les sur Parcoursup.
+- Aucune CPGE ATS non plus.
+
+Dis-moi ce qui t'attire le plus — la gestion-comptabilité, le commerce ou les RH — et je te détaille la voie correspondante.
+
+[bloc Sources : 2 références]
+
+Oui, l'alternance est possible après ton BTS MCO — et elle ne te coûte rien : la formation est gratuite pour l'apprenti, et c'est l'entreprise qui te rémunère.
+
+**Ce que ça coûte**
+- 0 €. La formation par apprentissage est gratuite pour les apprentis, et les établissements qui la proposent sur Parcoursup s'engagent à n'exiger aucun frais, même de dossier ou d'entretien (Parcoursup).
+- La condition : trouver une entreprise qui te prend en contrat d'apprentissage — c'est lui qui te fait entrer en formation et te rémunère (Parcoursup).
+- Si tu n'as pas d'employeur au départ, tu peux débuter le cycle sans contrat pendant 3 mois maximum, en stagiaire, avec l'aide du centre de formation pour en trouver un (Légifrance).
+- Je n'ai pas les montants de la rémunération dans mes sources : regarde la fiche du contrat d'apprentissage sur Service-public.fr.
+
+**En alternance autour de Bordeaux**
+Places publiées pour la session 2025 :
+- DCG (bac+3, dans la continuité du MCO) : IGEFI à Bordeaux, 15 places ; Diderot Education, 20 places ; KEDGE à Talence, 20 places.
+- Chargé des ressources humaines (bac+3), CESI à Bordeaux, 10 places.
+- À FORMADU (bac+3) : responsable Retail dans le luxe, chargé de gestion RH, responsable comptable et financier — 20 places chacune.
+- Spécialisations bac+2 : négociateur technico-commercial à l'ISFP, 20 places ; gestionnaire de paie et assistant RH au lycée Victor Louis à Talence, 16 places chacune.
+- BUT Management de la logistique et des transports, IUT de Bordeaux-Bastide, 18 places — mais c'est un cursus de 3 ans qui se commence après le bac.
+
+Tu veux que je détaille l'une d'elles, par exemple le DCG en apprentissage ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : Diplôme de Comptabilité et de Gestion - en apprentissage, IGEFI - Bordeaux, Bordeaux; Diplôme de Comptabilité et de Gestion - en apprentissage, Diderot Education - Bordeaux (Cours Diderot - EDNH - EGPN), Bordeaux; Diplôme de Comptabilité et de Gestion - en apprentissage, KEDGE BUSINESS SCHOOL - Site de Talence, Talence; Formation professionnelle - Chargé des Ressources Humaines (Bac+3) - en apprentissage, CESI Campus de Bordeaux, Bordeaux; Formation professionnelle - Responsable Retail dans le Luxe (Bac +3) - en apprentissage, FORMADU EDUCTIVE, Bordeaux; Formation professionnelle - Chargé de gestion des ressources humaines (Bac+3) - en apprentissage, FORMADU EDUCTIVE, Bordeaux; Formation professionnelle - Responsable comptable et financier (Bac +3) - en apprentissage, FORMADU EDUCTIVE, Bordeaux; Formation professionnelle - Titre professionnel - Négociateur technico-commercial (Bac +2) - en apprentissage, Institut Supérieur de Formation et de Préparation -ISFP HEM SANTE, Bordeaux; Formation professionnelle - Titre professionnel - Gestionnaire de Paie (Bac +2) - en apprentissage, Lycée Victor Louis, Talence; Formation professionnelle - Titre professionnel - Assistant Ressources Humaines (Bac +2) - en apprentissage, Lycée Victor Louis, Talence; BUT - Management de la Logistique et des Transports - en apprentissage, I.U.T. de Bordeaux - Site de Bordeaux-Bastide, Bordeaux
+
+--- RÉPONSE B ---
+[tour précédent, élève] je suis en bts mco à bordeaux et je veux continuer après, tu me conseilles quoi ?
+[tour précédent, cet assistant] Après un BTS MCO, quatre voies s'offrent à toi : entrer en BUT (admission parallèle), continuer en licence en 3e année, intégrer une école de commerce en bachelor (bac+3), ou passer par une classe préparatoire ATS pour viser une grande école. Le BTS vaut 120 crédits européens et s'inscrit dans le grade de licence, ce qui ouvre ces passerelles (Ministère de l'Enseignement supérieur). Officiellement, après un BTS tu peux être accueilli en licence professionnelle (dont le BUT) dans un domaine compatible, en ATS, ou dans certaines écoles d'ingénieurs après concours ou examen du dossier (Ministère de l'Enseignement supérieur).
+
+**À Bordeaux, ce qui existe concrètement**
+
+- BUT à l'IUT de Bordeaux-Bastide — part des candidats ayant reçu une proposition (session 2025) :
+  - BUT Techniques de commercialisation : 168 places, 6 % ont reçu une proposition
+  - BUT Gestion des entreprises et des administrations : 114 places, 4 % ont reçu une proposition
+  (Le taux d'accès n'est pas une chance d'admission : c'est la part de tous les candidats qui ont eu une proposition.)
+- Licence Économie et gestion à l'Université de Bordeaux, Talence — je n'ai pas dans mes sources les modalités d'entrée en 3e année après un BTS : regarde la page de la licence sur le site de l'université.
+- Écoles de commerce en bachelor (bac+3) à Bordeaux et alentours — même mesure, session 2025 :
+  - Bachelor Affaires internationales, KEDGE Talence : 270 places, 77 % ont reçu une proposition
+  - Bachelor en Management International, ESSCA Bordeaux : 70 places, 88 %
+  - Formation bac+3, IDRAC Business School Bordeaux : 100 places, 63 %
+- Formations bac+3 en apprentissage : Chargé de ressources humaines au CESI Bordeaux, Responsable Retail dans le luxe.
+
+**Ce qui me manque**
+
+Je n'ai pas le coût exact de chaque école de commerce ni les taux d'insertion de ces formations : regarde la fiche Parcoursup de chaque école et l'enquête d'insertion de l'IUT ou de l'université. Je n'ai pas trouvé de licence professionnelle dans mes sources autour de Bordeaux : les licences pro se candidatent directement auprès de l'Université de Bordeaux, sur son site.
+
+Tu veux que je compare le BUT Techniques de commercialisation avec le bachelor de KEDGE ?
+
+[bloc Sources : 1 références]
+
+Oui, c'est possible après un BTS : tu peux entrer en apprentissage en bac+3 ou en BUT, à condition de trouver un contrat d'apprentissage avec une entreprise pour être rémunéré (Parcoursup). Sans contrat, tu peux quand même débuter la formation pendant 3 mois maximum : tu as le statut de stagiaire de la formation professionnelle, le CFA t'aide à chercher un employeur et les coûts de formation peuvent être pris en charge par l'OPCO (Légifrance). Une fois le contrat signé, tu dois entrer en formation dans les 3 mois, et le temps passé en CFA représente au moins 25 % de la durée du contrat (Service-public.fr).
+
+**En apprentissage à Bordeaux, ce qui correspond à ton profil (places session 2025) :**
+- Chargé des Ressources Humaines (Bac+3), CESI Campus de Bordeaux : 10 places
+- Responsable Retail dans le Luxe (Bac+3), FORMADU EDUCTIVE : 20 places
+- Responsable comptable et financier (Bac+3), FORMADU EDUCTIVE : 20 places
+- Chargé de gestion des ressources humaines (Bac+3), FORMADU EDUCTIVE : 20 places
+- BTS Commerce International en apprentissage, si tu préfères repartir sur un BTS : TALIS Bordeaux (30 places), EURIDIS Business School (20 places), NOSCHOOL (50 places)
+- BUT en apprentissage à l'IUT de Bordeaux : parmi mes sources autour de Bordeaux, seul le BUT Management de la Logistique et des Transports (18 places) apparaît — je n'y trouve pas de BUT Techniques de commercialisation ni GEA en apprentissage.
+
+**Ce que ça te coûte :**
+- À l'université ou à l'IUT (BUT en apprentissage) : droits d'inscription 2026-2027 de 178 € en licence ou licence pro (118 € au taux réduit), 255 € en master, et exonération totale si tu es boursier (Service-public.fr). Un BTS en établissement public ne donne lieu à aucun droit d'inscription (Service-public.fr).
+- En école privée (CESI, FORMADU, TALIS…) : je n'ai pas leurs frais de scolarité en apprentissage dans mes sources — regarde la fiche Parcoursup de chaque école.
+- Ta rémunération d'apprenti : je n'ai pas le barème (pourcentage du SMIC selon l'âge et l'année de contrat) dans mes sources — il est détaillé sur la page « Contrat d'apprentissage » de Service-public.fr.
+
+Tu veux que je regarde le détail d'une de ces formations, par exemple le Responsable Retail dans le Luxe ou le Chargé RH au CESI ?
+
+[bloc Sources : 5 références]
+Cartes de fiches affichées sous la réponse : Formation professionnelle - Chargé des Ressources Humaines (Bac+3) - en apprentissage, CESI Campus de Bordeaux, Bordeaux; Formation professionnelle - Responsable Retail dans le Luxe (Bac +3) - en apprentissage, FORMADU EDUCTIVE, Bordeaux; Formation professionnelle - Responsable comptable et financier (Bac +3) - en apprentissage, FORMADU EDUCTIVE, Bordeaux; Formation professionnelle - Chargé de gestion des ressources humaines (Bac+3) - en apprentissage, FORMADU EDUCTIVE, Bordeaux; BTS - Services - Commerce International - en apprentissage, TALIS Bordeaux, Bordeaux; BTS - Services - Commerce International - en apprentissage, EURIDIS BUSINESS SCHOOL, Bordeaux; BTS - Services - Commerce International - en apprentissage, NOSCHOOL, Bordeaux; BUT - Management de la Logistique et des Transports - en apprentissage, I.U.T. de Bordeaux - Site de Bordeaux-Bastide, Bordeaux

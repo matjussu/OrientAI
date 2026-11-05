@@ -1,0 +1,179 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, une réponse d'un assistant dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées.
+
+La question unique à laquelle tu réponds : **cette réponse aide-t-elle vraiment cet élève, et qu'est-ce qui ne va pas ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Note globale : `5` (un bon conseiller l'enverrait telle quelle), `4` (bonne, un défaut sans conséquence), `3` (utile, mais il manque quelque chose qui compte ou elle gêne), `2` (aide peu, ou un défaut réel qui peut égarer), `1` (à côté, fausse, ou dangereuse).
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que l'assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Défauts : liste les défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","note":1,"raison":"une phrase","defauts":[{"type":"...","gravite":"...","citation":"...","explication":"..."}]}]
+
+TACHES : 6, oid dans l'ordre : c05cdc30f7, 5634857077, a0045dc30a, 9694416924, 8602e3863d, 9a8e8aba38
+
+=== TACHE oid=c05cdc30f7 ===
+QUESTION DE L'ÉLÈVE :
+Une licence de gestion en alternance près de Lille, ça existe ?
+
+--- RÉPONSE ---
+Dans mes sources, non : aucune licence de gestion en apprentissage n'apparaît à moins de 80 km de Lille. En revanche, 17 licences de gestion ou d'économie-gestion existent à Lille même en formation classique, et l'alternance en gestion existe bien tout près, mais en BTS et en BUT.
+
+**Licences classiques à Lille (sans alternance)**
+- Licence - Gestion, Université de Lille : 210 places, taux d'accès 21 % (session 2025)
+- Licence - Gestion, Institut Catholique de Lille : 150 places, taux d'accès 82 % (session 2025)
+- Licence - Économie et gestion, plusieurs parcours à l'ICL et à l'Université de Lille
+
+**L'alternance en gestion, proche de Lille**
+- BTS Comptabilité et gestion en apprentissage, Lycée Gaston Berger, Lille : 32 places (session 2025)
+- BTS Management commercial opérationnel en apprentissage, Villeneuve-d'Ascq et Roubaix : 15 places chacun
+- BUT Techniques de commercialisation en apprentissage, IUT de Roubaix : 28 places, et site de Cambrai : 26 places
+
+**La piste licence en apprentissage**
+Parmi les 355 formations en apprentissage du domaine économie-gestion dans le Nord, le Pas-de-Calais et la Somme, il y a 1 licence, mais la liste était tronquée aux 20 premières et je n'ai pas pu lire laquelle : cherche « licence » avec le filtre apprentissage sur Parcoursup pour l'identifier.
+
+Tu veux que je compare le BUT Techniques de commercialisation en apprentissage avec la licence Gestion classique de Lille ?
+Cartes de fiches affichées sous la réponse : Licence - Gestion, Université de Lille, Lille; Licence - Gestion, Institut Catholique de Lille-Faculté de Gestion, Economie et Sciences, Lille; Licence - Economie et gestion - Parcours Commerce et Sciences, Institut Catholique de Lille - ESPAS, Lille; Licence - Economie et gestion - Parcours Communication, ICL - ISTC, Lille; Licence - Portail Economie et gestion - Economie et management, Université de Lille, Lille; BTS - Services - Comptabilité et gestion - en apprentissage, Lycée Gaston Berger, Lille; BTS - Services - Management Commercial Opérationnel - en apprentissage, Lycée professionnel DINAH DERYCKE, Villeneuve-d'Ascq; BTS - Services - Management Commercial Opérationnel - en apprentissage, Lycée Jean Moulin, Roubaix; BUT - Techniques de commercialisation - en apprentissage, IUT de l'Université de Lille - site de Roubaix, Roubaix; BUT - Techniques de commercialisation - en apprentissage, I.U.T. de Valenciennes - Site de Cambrai, Cambrai
+
+=== TACHE oid=5634857077 ===
+QUESTION DE L'ÉLÈVE :
+je veux être coach sportif mais sans passer par staps, le bpjeps c'est quoi et ça coûte combien ?
+
+--- RÉPONSE ---
+Le BPJEPS (brevet professionnel de la jeunesse, de l'éducation populaire et du sport) est un diplôme délivré au nom de l'État et reconnu comme à finalité professionnelle (Service-public.fr) ; il se prépare hors université, dans des organismes comme les CREPS, donc oui, c'est une voie vers l'encadrement sportif sans passer par STAPS. Sur Parcoursup, il existe sous la spécialité « Educateur sportif », avec des mentions comme Activités de la forme, Activités physiques pour tous, Activités aquatiques et de la natation ou Judo-Jujitsu.
+
+**Où en trouver**
+- J'en ai trouvé 148 sur Parcoursup (session 2025), répartis dans toute la France. Par exemple :
+  - BPJEPS Activités de la forme, CREPS de Reims : 4 places
+  - BPJEPS Activités physiques pour tous, CREPS de Wattignies : 20 places
+  - BPJEPS Activités aquatiques et de la natation, CREPS de Poitiers : 6 places
+- Taux d'accès (session 2025, part des candidats ayant reçu une proposition, pas une chance d'être admis) : de 0 % à 100 % selon les formations, sur les 79 renseignées.
+
+**Ce que ça coûte**
+- Je n'ai pas le coût du BPJEPS dans mes sources, ni sa durée exacte : ces infos sont sur la fiche de chaque formation sur Parcoursup et auprès de l'organisme qui la dispense, qui indique aussi les financements possibles.
+
+**Le métier**
+- Je n'ai pas de fiche métier « coach sportif » dans mes sources : regarde la fiche Onisep du métier d'éducateur sportif pour les conditions d'accès et les évolutions possibles.
+
+Tu veux que je te sorte les BPJEPS d'une région ou d'une ville en particulier ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : BPJEPS - Spécialité Educateur sportif - Mention Activités de la forme, Centre de Ressources, d'Expertise et de Performance Sportive de Reims (CREPS), Reims; BPJEPS - Spécialité Educateur sportif - Mention Activités physiques pour tous, Centre de Ressources, d'Expertise et de Performance Sportive de Wattignies (CREPS), Wattignies; BPJEPS - Spécialité Educateur sportif - Mention Activités aquatiques et de la natation, Centre de Ressources, d'Expertise et de Performance Sportive de Poitiers (CREPS), Vouneuil-sous-Biard
+
+=== TACHE oid=a0045dc30a ===
+QUESTION DE L'ÉLÈVE :
+je suis en L1 maths à Rennes et je décroche complètement, je sais pas si je dois continuer
+
+--- RÉPONSE ---
+Décrocher en L1, ça arrive à beaucoup d'étudiants, et ça ne ferme aucune porte : tu as plusieurs options concrètes dès maintenant.
+
+**Tes options cette année**
+- Te réorienter en fin de 1er semestre : en général, l'université te permet de changer de filière en L1, et tu dois t'adresser au secrétariat **avant la fin décembre** pour connaître la procédure (Service-public.fr).
+- Si tu veux changer plus tard dans l'année, tu peux candidater via Parcoursup pour une nouvelle formation à la rentrée prochaine (Service-public.fr, Parcoursup).
+- Redoubler ta L1 : tu te réinscris directement dans ton établissement, sans passer par Parcoursup (Parcoursup).
+- Faire une césure (une pause d'un an avec droit de réintégration) : demande par lettre de motivation auprès de ton université, qui fixe son propre calendrier et ses règles (Ministère de l'Enseignement supérieur, Service-public.fr).
+
+**Ce que ta licence maths ouvre quand même** (liste officielle 2026 des masters compatibles) : 25 mentions de master, dont informatique (220 masters dans ma base), mathématiques et applications (95), ingénierie des systèmes complexes (31), science des données (7), cybersécurité (4).
+
+**À Rennes, si tu veux viser autre chose à la rentrée prochaine** (session 2025) :
+- Licence portail informatique, Université de Rennes : taux d'accès 77 %, 160 places
+- Licence MIA SHS (maths + sciences humaines), Rennes 2 : taux d'accès 99 %, 130 places
+- BTS SIO au lycée Basch : taux d'accès 35 %, 35 places ; aussi en apprentissage chez Ynov, AFTEC, Eductive
+- BTS CIEL (cybersécurité, informatique et réseaux) au lycée Bréquigny : taux d'accès 38 %, 30 places
+
+Le taux d'accès, c'est la part des candidats qui ont reçu une proposition, pas une prédiction pour toi.
+
+Qu'est-ce qui coince le plus en ce moment : le niveau, l'envie, ou le rythme de la fac ? Tu veux que je cherche des formations à Rennes dans un domaine qui t'attire davantage ?
+
+Si c'est lourd en ce moment, tu peux en parler au psy de ton lycée ou de ta fac, ou à une personne de confiance.
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : Licence - Portail Informatique - Informatique, sciences et technologies du numérique, Université de Rennes (EPE), Rennes; Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales, Université de Rennes 2, Rennes; BTS - Services - Services informatiques aux organisations, Lycée Victor et Hélène BASCH, Rennes; BTS - Services - Services informatiques aux organisations - en apprentissage, Ynov Campus - Rennes, Rennes; BTS - Services - Services informatiques aux organisations - en apprentissage, Groupe AFTEC - My Digital School Rennes, Rennes; BTS - Services - Services informatiques aux organisations - en apprentissage, Campus Eductive - Rennes, Rennes; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Bréquigny, Rennes
+
+=== TACHE oid=9694416924 ===
+QUESTION DE L'ÉLÈVE :
+C'est quoi la différence entre une prépa ECG et une licence d'économie-gestion ?
+
+--- RÉPONSE ---
+La prépa ECG et la licence d'économie-gestion mènent toutes deux vers l'économie et la gestion, mais par des chemins très différents : la prépa ECG est une formation sélective de 2 ans en lycée qui prépare aux concours des grandes écoles, notamment de commerce (Ministère de l'Enseignement supérieur), tandis que la licence économie-gestion est un diplôme national de 3 ans à l'université, qui ouvre sur un master.
+
+**La prépa ECG**
+- 2 ans en lycée, accessible après le bac général ou technologique, sur dossier via Parcoursup (Ministère de l'Enseignement supérieur).
+- Formation pluridisciplinaire approfondie, définie par des programmes nationaux, tournée vers les concours de fin de 2e année (Ministère de l'Enseignement supérieur).
+- Elle ne délivre pas de diplôme, mais vaut 60 ECTS en 1ère année et 120 ECTS sur les deux ans : en cas d'échec aux concours, cela permet de poursuivre à l'université.
+- 276 prépas ECG en France ; taux d'accès (part des candidats ayant reçu une proposition sur Parcoursup, session 2025) de 3 % à 91 % selon les lycées.
+
+**La licence économie-gestion**
+- 3 ans, soit 6 semestres et 180 ECTS, à l'université ; la mention relève du domaine droit, économie, gestion (Ministère de l'Enseignement supérieur).
+- Un socle pluridisciplinaire au début, puis une spécialisation progressive ; le diplôme prépare à la fois à la poursuite en master et à l'insertion professionnelle (Ministère de l'Enseignement supérieur).
+- 125 licences économie et gestion en France ; taux d'accès (même définition, session 2025) de 6 % à 100 % selon les universités.
+
+Dans mes sources, je n'ai pas le détail des concours d'écoles de commerce ouverts après une ECG ni la liste des métiers auxquels mène précisément cette licence : regarde sur le site officiel des concours concernés et sur l'Onisep.
+
+Tu veux que je te sorte les prépas ECG ou les licences économie-gestion proches de chez toi ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=8602e3863d ===
+QUESTION DE L'ÉLÈVE :
+Quelles écoles de commerce post-bac à Paris, avec un bachelor ?
+
+--- RÉPONSE ---
+À Paris, je trouve une vingtaine de bachelors (Bac + 3) portés par des écoles de commerce et de management, répartis sur une quinzaine d'écoles.
+
+**Les bachelors par école** — places et taux d'accès session 2025 (le taux d'accès est la part des candidats qui ont reçu une proposition) :
+- **ESCP Business School** — Commerce et entrepreneuriat : 200 places, 37 %
+- **Kedge Business School – Campus de Paris** — Bachelor Affaires internationales : 150 places, 72 %
+- **PSB Paris School of Business** — International Bachelor in Management : 200 places, 53 % ; Formation des écoles de commerce et de management Bac + 3 - International Bachelor in Management : 50 places, 51 % ; Tech for Management : 40 places, 33 %
+- **ISG Paris** — Bachelor en Management International : 70 places, 58 % ; Formation des écoles de commerce et de management Bac + 3 - Bachelor en Management International : 50 places, 64 % ; Formation des écoles de commerce et de management Bac + 3 - Bachelor en Management International : 30 places, 63 %
+- **IPAG Business School – Campus de Paris** — Programme Bachelor in Management : 120 places, 67 % ; Bachelor of Business Administration : 25 places, 23 %
+- **ICD International Business School – Campus de Paris** — Bachelor en sciences du management, options Business Development : 45 places, 67 % et Event Management : 30 places, 74 %
+- **ISTEC** — Bachelor Commerce et Marketing : 250 places, 31 %
+- **Institut Supérieur de Commerce de Paris** — Bachelor en management : 200 places, 67 % ; International BBA (Bac + 4) : 30 places, 65 %
+- **Toulouse Business School – Campus de Paris** — Bachelor en Management : 80 places, 82 %
+- **Rennes School of Business Paris** — Bachelor Affaires internationales : 60 places, 63 %
+- **EGC SUP de V – Paris** — Bachelor Marketing, Vente et Gestion : 50 places, 51 %
+- **ESLSCA** — Bachelor finance : 50 places, 63 %
+- **MBS – Campus de Paris** — Bachelor of International Business Administration (BIBA) : 40 places, 70 %
+- **Institut de gestion sociale** — Bachelor RH et Transformation Digitale : 18 places, 20 %
+- **Institut Français de la Mode** — BSC Chef de projet Mode et des Industries Créatives : 40 places, 20 %
+
+**Coût** : sur les 41 formations de ce type à Paris, 4 renseignent leur scolarité, de 8 500 € à 14 200 € par an.
+
+Tu veux que je compare en détail deux de ces bachelors, par exemple ESCP et Kedge ?
+Cartes de fiches affichées sous la réponse : Formation des écoles de commerce et de management Bac + 3 - Commerce et entrepreneuriat, ESCP Business School, Paris; Formation des écoles de commerce et de management Bac + 3 - Bachelor Affaires internationales, Kedge Business School - Campus de Paris, Paris; Formation des écoles de commerce et de management Bac + 3 - International Bachelor in Management, PSB Paris School of Business, Paris; Formation des écoles de commerce et de management Bac + 3 - International Bachelor in Management, PSB Paris School of Business, Paris; Formation des écoles de commerce et de management Bac + 3 - Tech for Management, PSB Paris School of Business, Paris; Formation des écoles de commerce et de management Bac + 3 - Bachelor en Management International, ISG Paris, Paris; Formation des écoles de commerce et de management Bac + 3 - Bachelor en Management International, ISG Paris, Paris; Formation des écoles de commerce et de management Bac + 3 - Bachelor en Management International, ISG Paris, Paris; Formation des écoles de commerce et de management Bac + 3 - Programme Bachelor in Management, IPAG Business School - Campus de Paris, Paris; Formation des écoles de commerce et de management Bac + 3 - Bachelor of Business Administration, IPAG Business School - Campus de Paris, Paris; Formation des écoles de commerce et de management Bac + 3 - Bachelor en sciences du management - Diplôme responsable du développement commercial et marketing - Option "Business Development, ICD International Business School - Campus de Paris, Paris; Formation des écoles de commerce et de management Bac + 3 - Bachelor en sciences du management - Diplôme responsable du développement commercial et marketing - Option Event Management, ICD International Business School - Campus de Paris, Paris (et 10 autres)
+
+=== TACHE oid=9a8e8aba38 ===
+QUESTION DE L'ÉLÈVE :
+Avec une licence d'économie, je peux aller en master finance à Paris ?
+
+--- RÉPONSE ---
+Oui : la licence Économie fait partie des licences que le ministère juge compatibles avec le master Finance, donc tu peux candidater à un master Finance après une licence d'économie (liste officielle 2026, arrêté du 29/06/2026). Ce n'est pas une garantie d'admission, juste la possibilité de poser ta candidature.
+
+**Ce qui existe à Paris et en Île-de-France** (masters de la base MonMaster, campagne 2025) :
+- Mention **Finance** : 53 masters en Île-de-France, dont 13 à Paris même — par exemple à Paris 1 Panthéon-Sorbonne : Finance de marché et gestion des risques, Ingénierie financière, Finance et asset management, Banque - IAE Paris-Sorbonne ; à Paris-Panthéon-Assas : Finance, Techniques financières et bancaires.
+- Hors Paris intra-muros : Nanterre (Finance d'entreprise, Gestion des actifs), Créteil (Gestion de portefeuille, Ingénierie financière), Sorbonne Paris Nord à Villetaneuse et Argenteuil (plusieurs parcours en apprentissage), Paris Cité à Malakoff, Paris-Saclay à Sceaux et Évry, CY Cergy.
+- Mention **Monnaie, banque, finance, assurance** : 24 masters en Île-de-France, également ouverts à la licence Économie.
+- Selon le site de l'Université Paris Dauphine - PSL, qui porte aussi des masters finance non présents sur MonMaster : Finance - 1re année de master, Finance - 1re année en alternance, Finance d'entreprise et ingénierie financière - 2ème année.
+
+**Sur l'accès** : pour ces masters, le taux d'accès, la capacité d'accueil et le nombre de candidatures ne sont pas publiés sur les fiches publiques que j'ai relevées, donc je ne peux pas te dire lesquels sont les plus sélectifs — regarde chaque fiche sur MonMaster.
+
+Tu veux que je compare deux de ces masters finance, par exemple un à Paris 1 et un à Dauphine ?
+Cartes de fiches affichées sous la réponse : FINANCE - Finance de marché et Gestion des Risques  (FM-GR), Université Paris 1 - Panthéon Sorbonne, Paris; FINANCE - Ingénierie Financière  (INGEFI), Université Paris 1 - Panthéon Sorbonne, Paris; FINANCE - Finance et Asset Management (FAM), Université Paris 1 - Panthéon Sorbonne, Paris; FINANCE - Banque - IAE Paris-Sorbonne, Université Paris 1 - Panthéon Sorbonne, Paris; MONNAIE, BANQUE, FINANCE, ASSURANCE - Finance, Université Paris-Panthéon-Assas, Paris; MONNAIE, BANQUE, FINANCE, ASSURANCE - Techniques financières et bancaires, Université Paris-Panthéon-Assas, Paris; FINANCE - Finance d'entreprise, Université Paris Nanterre, Nanterre; MONNAIE, BANQUE, FINANCE, ASSURANCE - Gestion des actifs, Université Paris Nanterre, Nanterre; FINANCE - Gestion de portefeuille, Université Paris-Est Créteil, Créteil; FINANCE - Ingénierie financière, Université Paris-Est Créteil, Créteil; Finance - 1re année de master, Université Paris Dauphine - PSL, Paris; Finance - 1re année de master en alternance, Université Paris Dauphine - PSL, Paris (et 1 autres)

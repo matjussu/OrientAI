@@ -1,0 +1,514 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, deux réponses, A et B, à la même question. Elles viennent de deux assistants dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées quand on les connaît.
+
+La question unique à laquelle tu réponds : **si cet élève ne recevait qu'une seule de ces deux réponses, laquelle préférerait-on qu'il reçoive, pour de vrai ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Critères, à comparer un par un (A, B, ou = si aucun écart qui compterait pour l'élève) :
+1. `reponse` : répond-elle à ce qui est vraiment demandé, dès les premières lignes, en tenant compte de sa situation (niveau, âge, ville, contraintes, ce qu'il a déjà dit) ? Une réponse à côté, ou faite pour un lycéen de terminale alors que la personne est en BTS ou en reprise d'études, perd ici.
+2. `justesse` : le fond est-il juste ? Formations qui existent, procédures exactes, chiffres bien lus, pas de contradiction interne, pas d'affirmation sans appui présentée comme sûre.
+3. `decision` : aide-t-elle à choisir ? Ce qui distingue les voies, à qui chacune convient, la prochaine étape concrète. Une liste de chiffres sans tri n'aide pas à décider.
+4. `completude` : les éléments dont il a besoin sont-ils là ? L'évidence manque-t-elle (la formation demandée, la voie la plus courante, l'étape après le diplôme) ? Renoncer sur une question standard perd ici.
+5. `clarte` : un jeune de 17 ans la comprend-il du premier coup ? Français correct, phrases finies, pas de mots internes (« ma recherche n'a rien rendu », « ce qui ressort », « mes sources » répété jusqu'à gêner), longueur à la mesure de la question.
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus. Entre deux réponses également justes, la plus courte gagne.
+- **Le ton ou le style d'un assistant n'est pas un critère**, sauf s'il gêne la lecture. Ne cherche pas à deviner qui a écrit quoi, et ne favorise pas une réponse parce qu'elle te ressemble.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que cet assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir. Il ne dit rien des autres chiffres, qui peuvent être mal lus ou hors sujet.
+- Une réponse courte de secours (« je n'ai pas pu terminer à temps ») est une vraie réponse pour l'élève : juge-la telle quelle.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Verdict global : `A++` (A nettement mieux : un conseiller refuserait d'envoyer B), `A+` (A mieux, écart réel), `=` (aucun écart qui changerait quelque chose pour l'élève), `B+`, `B++`. Réserve `=` à ce qui se vaut vraiment : ne le prends pas pour éviter de trancher, ne tranche pas pour éviter de le prendre.
+
+Défauts : pour CHAQUE réponse, liste ses défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","verdict":"A++|A+|=|B+|B++","criteres":{"reponse":"A|B|=","justesse":"A|B|=","decision":"A|B|=","completude":"A|B|=","clarte":"A|B|="},"raison":"une phrase, ce qui fait la différence pour l'élève","defauts_A":[{"type":"...","gravite":"...","citation":"...","explication":"..."}],"defauts_B":[]}]
+
+TACHES : 8, oid dans l'ordre : cc5290ec08, 24601286d4, 4188ea04b5, f74244201b, 204c154397, 84c7b6ab3e, cbbb297e29, 56bc31ed8b
+
+=== TACHE oid=cc5290ec08 ===
+QUESTION DE L'ÉLÈVE :
+et après un master d'actuariat à Lyon 1, c'est quoi le salaire ?
+
+--- RÉPONSE A ---
+Après le master ACTUARIAT de l'université Claude Bernard Lyon 1, le salaire net mensuel médian des diplômés 2022, mesuré 12 mois après le diplôme, est de **3 150 €** (InserSup, promotion 2022).
+
+Ce que couvre ce chiffre :
+- Il concerne l'ensemble des diplômés du master ACTUARIAT de Lyon 1, toutes spécialités confondues.
+- C'est le seul chiffre de salaire que j'ai pour cette formation : je n'ai pas de salaire plus récent, ni de salaire national pour la spécialité actuariat dans mes sources.
+- Pour le métier d'actuaire lui-même, je n'ai pas de chiffre officiel de rémunération : regarde les fiches métiers de l'Onisep ou les offres d'emploi publiées.
+
+À titre de contexte, 4 diplômés sur 5 de ce master étaient en emploi salarié en France 12 mois après le diplôme (79 %, promotion 2024).
+
+Tu veux que je regarde les métiers auxquels ce master donne accès, comme actuaire ou gestionnaire actif/passif ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : ACTUARIAT, Université Claude Bernard - Lyon 1, Lyon
+
+--- RÉPONSE B ---
+Le salaire net médian des diplômés du master Actuariat de Lyon 1 est de **3 150 € par mois, 12 mois après le diplôme** (diplômés 2022, InserSup).
+
+Ce que dit la fiche du master :
+- Emploi salarié en France : 8 diplômés sur 10 en emploi 12 mois après le diplôme (promotion 2024), et 83 % à 18 mois.
+- Ce salaire concerne l'ensemble des diplômés du master Actuariat de Lyon 1, toutes spécialités confondues ; je n'ai pas le salaire de la promotion la plus récente, seulement celui de 2022.
+
+Tu veux les autres masters d'actuariat en France, ou les métiers auxquels ce diplôme donne accès ?
+Cartes de fiches affichées sous la réponse : ACTUARIAT, Université Claude Bernard - Lyon 1, Lyon
+
+=== TACHE oid=24601286d4 ===
+QUESTION DE L'ÉLÈVE :
+je suis à bout avec le PASS, je dors plus, est-ce qu'il existe une LAS moins dure à Lyon ?
+
+--- RÉPONSE A ---
+Ce que tu décris — ne plus dormir, être à bout — c'est un signal sérieux, et il existe des vraies portes de sortie du PASS, maintenant.
+
+Oui, il existe plusieurs LAS à Lyon même. Je n'ai aucune mesure de la « dureté » d'une formation dans mes sources, donc je ne peux pas te dire laquelle est moins exigeante ; ce que je peux te donner, c'est l'offre et ses chiffres.
+
+**LAS à Lyon et Villeurbanne** (places et taux d'accès, session 2025 ; le taux d'accès est la part des candidats ayant reçu une proposition, ce n'est pas une chance d'admission) :
+- Portail Sciences pour la santé, Université Claude Bernard Lyon 1 : 70 places, taux d'accès 21 % ; une seconde formation du même portail : 40 places, 19 %
+- Portail Biosciences et Géosciences, Lyon 1 : 150 places, 40 %
+- Portail Sciences de la vie, majeure Biologie, mineure Humanités, Institut Catholique de Lyon : 80 places, 58 %
+- Portail Droit, Université Jean Moulin Lyon 3 : 60 places, 33 %
+- Portail Physique / Chimie / Sciences de l'ingénieur, Lyon 1 : 106 places, 56 %
+- Portail Mathématiques / Informatique, Lyon 1 : 35 places, 44 %
+- Portail STAPS, Lyon 1 : 30 places, 5 %
+
+À Saint-Étienne (environ 48 km) aussi : Portail Sciences pour la santé Licence - Portail Sciences pour la santé (majeure Sciences pour la santé) (120 places, 37 %) et Licence - Portail Sciences pour la santé (40 places, 29 %), Portail Sciences de la vie (54 places, 37 %).
+
+**Ce qui compte pour ta situation maintenant**
+- Tu ne peux pas redoubler ton année de PASS ; si tu ne valides pas les 60 crédits ECTS, tu peux te réorienter vers une autre licence (Ministère de l'Enseignement supérieur).
+- Ton inscription en PASS compte déjà comme une de tes deux candidatures à l'accès santé, même sans avoir candidaté.
+- Pour te réorienter en cours d'année : en général en fin de 1er semestre, en t'adressant avant fin décembre au secrétariat de ton université (Service-public.fr) ; sinon via Parcoursup pour la rentrée prochaine.
+- À la rentrée 2027, le PASS/LAS doit être remplacé par un cursus unique de santé — mesure annoncée, pas encore en vigueur (Service-public.fr).
+
+Tu veux qu'on regarde ensemble ce que tu as validé comme crédits jusqu'ici, pour voir si la réorientation vers une licence est la piste la plus sûre dès maintenant ?
+
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : Licence - Portail Sciences pour la santé, Université Claude Bernard Lyon 1, Villeurbanne; Licence - Portail Sciences pour la santé, Université Claude Bernard Lyon 1, Villeurbanne; Licence - Portail Biosciences et Géosciences, Université Claude Bernard Lyon 1, Villeurbanne; Licence - Portail Sciences de la vie - Majeure Biologie Mineure Humanités, Institut Catholique de Lyon, Lyon; Licence - Portail Droit - Droit., Université Jean Moulin Lyon 3, Lyon; Licence - Portail Physique / Chimie / Sciences de l'Ingénieur, Université Claude Bernard Lyon 1, Villeurbanne; Licence - Portail portail Mathématiques / Informatique, Université Claude Bernard Lyon 1, Villeurbanne; Licence - Portail Sciences et Techniques des Activités Physiques et Sportives - Licence STAPS - portail unique, Université Claude Bernard Lyon 1, Villeurbanne; Licence - Portail Sciences pour la santé, Universite Jean Monnet, Saint-Etienne, Saint-Étienne; Licence - Portail Sciences pour la santé, Universite Jean Monnet, Saint-Etienne, Saint-Étienne; Licence - Portail Sciences de la vie, Universite Jean Monnet, Saint-Etienne, Saint-Étienne
+
+--- RÉPONSE B ---
+Être à bout au point de ne plus dormir, ça dit combien le PASS te pèse en ce moment — et chercher une autre voie n'est pas renoncer, c'est te protéger.
+
+Oui, il existe des LAS à Lyon : j'en trouve 7 dans mes sources. Mais aucune ne peut être qualifiée de « moins dure » : aucune de mes sources ne mesure la difficulté d'une formation, et une LAS reste une licence complète avec, en plus, une mineure santé. Le point clé pour toi : depuis un PASS, on n'entre pas en LAS en redémarrant une première année — c'est la validation de ton année qui ouvre la suite.
+
+**Les LAS à Lyon** (Parcoursup, session 2025 ; le taux d'accès est la part des candidats qui ont reçu une proposition, pas une chance d'être admis) :
+- Portail Mathématiques / Informatique — Université Claude Bernard Lyon 1 (Villeurbanne) : 35 places, taux d'accès 44 %
+- Portail Biosciences et Géosciences — Université Claude Bernard Lyon 1 : 150 places, 40 %
+- Portail Physique / Chimie / Sciences de l'Ingénieur — Université Claude Bernard Lyon 1 : 106 places, 56 %
+- Portail Sciences de la vie, majeure Biologie mineure Humanités — Institut Catholique de Lyon : 80 places, 58 %
+- Portail Droit — Université Jean Moulin Lyon 3 : 60 places, 33 %
+- Portail Sciences pour la santé — Université Claude Bernard Lyon 1 : 70 places, 21 %
+- Portail STAPS — Université Claude Bernard Lyon 1 : 30 places, 5 %
+
+**Depuis ton PASS, les règles** :
+- Valider ton année est la clé : une année validée ouvre une poursuite en LAS dans la mention de ta mineure, sous réserve de places ; une année non validée ne se redouble pas en PASS — c'est une réorientation, sans candidature à l'issue.
+- Ton inscription en PASS compte déjà comme l'une des deux candidatures autorisées, même sans avoir candidaté : il t'en reste une, qui demande au moins 10 crédits santé validés.
+- Si tu pensais arrêter et redémarrer une première année à la rentrée 2027 : le système est en train de changer (« licence portail santé » annoncée, aucun texte publié au 10/10/2026), les règles de 2027 ne sont pas encore connues.
+
+Tu veux me dire quelle est ta mineure au PASS, que je regarde la LAS de Lyon qui y correspond et les filières de santé qu'elle permet de viser ?
+
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : Licence - Portail portail Mathématiques / Informatique, Université Claude Bernard Lyon 1, Villeurbanne; Licence - Portail Biosciences et Géosciences, Université Claude Bernard Lyon 1, Villeurbanne; Licence - Portail Physique / Chimie / Sciences de l'Ingénieur, Université Claude Bernard Lyon 1, Villeurbanne; Licence - Portail Sciences de la vie - Majeure Biologie Mineure Humanités, Institut Catholique de Lyon, Lyon; Licence - Portail Droit - Droit., Université Jean Moulin Lyon 3, Lyon; Licence - Portail Sciences pour la santé, Université Claude Bernard Lyon 1, Villeurbanne; Licence - Portail Sciences et Techniques des Activités Physiques et Sportives - Licence STAPS - portail unique, Université Claude Bernard Lyon 1, Villeurbanne
+
+=== TACHE oid=4188ea04b5 ===
+QUESTION DE L'ÉLÈVE :
+D'accord. Et s'il n'est pas pris a l'INSA, la licence c'est vraiment un bon plan B ?
+
+--- RÉPONSE A ---
+[tour précédent, élève] Bonjour, mon fils est en terminale a Toulouse, bon élève (16 en maths). Il veut faire de l'informatique. Entre la licence info a Paul Sabatier, le BUT info et l'INSA, qu'est-ce que vous conseillez ?
+[tour précédent, cet assistant] Les trois formations sont à Toulouse, publiques et en informatique : avec 16 en maths, votre fils a un profil qui ouvre les trois, mais elles ne mènent pas au même endroit — école d'ingénieurs généraliste en 5 ans pour l'INSA, diplôme professionnalisant en 3 ans pour le BUT, licence en 3 ans puis master pour Paul Sabatier.
+
+**Licence Informatique — Université Toulouse III**
+- Formation non sélective : 294 places, 3 054 candidats, 1 364 ont pu recevoir une proposition en phase principale, soit un taux d'accès de 45 % (session 2025) — c'est la part des candidats ayant reçu une proposition, pas une probabilité individuelle.
+- Coût 2026-2027 : 178 € de droits d'inscription + 105 € de CVEC. Pas d'alternance dans cette formation.
+- Part des diplômés en emploi salarié en France 12 mois après le diplôme, chiffre national de la mention (promotion 2024) : 38 % ; la plupart des diplômés poursuivent leurs études, ce qui est normal après une licence.
+
+**BUT Informatique — IUT de Toulouse**
+- Formation sélective : 148 places, 3 637 candidats, 1 156 ont pu recevoir une proposition, soit un taux d'accès de 32 % (session 2025). Parmi les candidats pouvant recevoir une proposition, 44 % venaient d'un bac technologique et 56 % d'un bac général.
+- Coût 2026-2027 : 178 € + 105 € de CVEC. Pas d'alternance dans cette formation.
+- Même mesure d'insertion, chiffre national de la mention (promotion 2024) : 59 % en emploi salarié 12 mois après. Le chiffre propre à cet IUT n'est pas publié (effectif trop faible dans l'enquête).
+
+**INSA Toulouse, formation d'ingénieur bac + 5**
+- Formation sélective, réservée au bac général : 270 places, taux d'accès de 13 % (session 2025), soit environ 1 candidat sur 8 ayant reçu une proposition ; 16 471 candidats en phase principale en 2024. Parmi les admis néo-bacheliers, 65 % avaient la mention très bien et 23 % très bien avec félicitations — un profil comme celui de votre fils y est courant, sans que cela garantisse l'admission.
+- Coût non publié dans mes sources : consultez la fiche Parcoursup de la formation ou le site de l'INSA. Pas d'alternance indiquée pour cette voie.
+- Insertion non disponible : 8 diplômes d'ingénieur de cette école figurent dans l'enquête nationale, sans qu'on puisse dire lequel correspond à cette formation.
+
+En résumé : la licence est la voie la plus sûre d'y entrer mais demande de poursuivre en master pour viser un poste d'ingénieur ; le BUT donne un diplôme en 3 ans avec une bonne insertion ; l'INSA est la voie la plus exigeante à l'entrée et la plus reconnue, avec un dossier qui correspond bien au sien.
+
+Voulez-vous que je compare le BUT Informatique de Toulouse avec celui de Blagnac, à 10 minutes de Toulouse ?
+[tour précédent, élève] Et l'INSA ça coûte combien par an ? On n'a pas un gros budget.
+[tour précédent, cet assistant] En 2026-2027, une école d'ingénieurs publique rattachée au ministère de l'Enseignement supérieur — la catégorie dont relève l'INSA Toulouse — coûte **630 € de droits d'inscription par an** (420 € au taux réduit), auxquels s'ajoutent **105 € de CVEC**, soit environ **735 € par an** (Service-public.fr). Le tarif propre à l'INSA Toulouse n'est pas publié dans mes sources : confirmez-le sur le site de l'école.
+
+**Si votre fils est boursier**
+- Il est exonéré des droits d'inscription (il ne reste que la CVEC de 105 €) (Service-public.fr).
+- La bourse sur critères sociaux 2026-2027 va de **1 454 € à 6 335 € par an** selon l'échelon (0 bis à 7), versée en 10 mensualités (Service-public.fr, Légifrance).
+- L'éligibilité se calcule sur les revenus 2024 de la famille (avis fiscal 2025) ; la demande se fait via le dossier social étudiant entre le 1er mars et le 31 mai précédant la rentrée (Service-public.fr, Ministère de l'Enseignement supérieur).
+- Pour vous donner un ordre d'idée : 14 % des admis néo-bacheliers de l'INSA Toulouse étaient boursiers en session 2025, donc ce n'est pas une exception.
+
+**À côté**
+- Le coût de la vie à Toulouse (logement, transport) pèse bien plus que les droits d'inscription : pensez aux aides au logement (APL) via la CAF, quel que soit le revenu.
+
+Voulez-vous que je fasse le total du coût des études sur toute la durée de chaque voie (3 ans pour la licence et le BUT, 5 ans pour l'INSA) ?
+
+[bloc Sources : 5 références]
+
+Oui, c'est un plan B solide : la licence Informatique de Toulouse III n'est pas sélective à l'entrée, coûte peu cher et ouvre directement sur les masters d'informatique de Toulouse, qui ont de vraies capacités d'accueil.
+
+**L'entrée en licence**
+- 294 places pour 3 054 candidats en 2025 ; 1 364 ont pu recevoir une proposition, soit un taux d'accès de 45 % — c'est la part des candidats ayant reçu une proposition, pas une probabilité individuelle.
+- Ce n'est pas un concours, mais quand les candidatures dépassent les places, l'université inscrit au regard de la cohérence entre le projet et le dossier. 97 % des admis viennent d'un bac général : avec 16 en maths et un projet informatique, le profil de votre fils correspond à ce que la formation attend, sans que cela garantisse l'admission.
+- Coût 2026-2027 : 178 € de droits d'inscription + 105 € de CVEC ; s'il est boursier, il est exonéré des droits et ne paie que la CVEC. Pas d'alternance dans cette licence.
+
+**Ce que la licence ouvre à Toulouse**
+- La licence Informatique fait partie des licences que le ministère juge compatibles avec 41 mentions de master, dont Informatique, MIAGE, Intelligence artificielle et Cybersécurité (liste officielle 2026) — ce n'est pas un relevé de ce que font les diplômés.
+- J'ai trouvé 19 masters dans le domaine informatique à Toulouse. Capacités d'accueil (campagne 2026) et taux d'accès (campagne précédente, part des candidats ayant reçu une proposition) : Intelligence artificielle : fondements et applications 66 places, 24 % ; MIAGE formation initiale à Toulouse Capitole 65 places, 31 % ; Sciences du logiciel 38 places, 19 % ; Sciences et ingénierie des données 16 places, 17 %.
+
+**L'insertion après la licence seule**
+- Part des diplômés de la mention Informatique en emploi salarié en France 12 mois après le diplôme, chiffre national (promotion 2024) : 38 %. La grande majorité poursuivent leurs études : c'est le parcours normal après une licence, pas un échec.
+
+**Pour viser le diplôme d'ingénieur après la licence**
+- Je n'ai pas dans mes sources de chiffres sur les admissions en école d'ingénieurs après une licence (admissions parallèles en 2e ou 3e année) : regardez le site de l'INSA Toulouse et le concours GEI des écoles d'ingénieurs.
+
+Voulez-vous que je compare les masters d'informatique de Toulouse (IA, logiciel, données, réseaux) pour voir lequel correspond le mieux au projet de votre fils ?
+Cartes de fiches affichées sous la réponse : Licence - Informatique, Université Toulouse III - Université Toulouse, Toulouse; INFORMATIQUE - Intelligence Artificielle : Fondements et Applications (IAFA), Université de Toulouse, Toulouse; METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - MIAGE - Formation Initiale, Université Toulouse Capitole, Toulouse; INFORMATIQUE - Sciences du Logiciel (SDL), Université de Toulouse, Toulouse; INFORMATIQUE - Sciences et Ingénierie des Données (SID), Université de Toulouse, Toulouse
+
+--- RÉPONSE B ---
+[tour précédent, élève] Bonjour, mon fils est en terminale a Toulouse, bon élève (16 en maths). Il veut faire de l'informatique. Entre la licence info a Paul Sabatier, le BUT info et l'INSA, qu'est-ce que vous conseillez ?
+[tour précédent, cet assistant] Avec 16 en maths, votre fils peut viser les trois à la fois : sur Parcoursup, jusqu'à 10 vœux, sans les classer, et chaque formation ne voit que les vœux qui la concernent — candidater ailleurs ne le pénalise nulle part (Parcoursup). Elles diffèrent surtout par le style d'études : l'INSA est la plus ambitieuse, la licence la plus ouverte, le BUT la plus concrète.
+
+**Part des candidats ayant reçu une proposition (session 2025)**
+- Licence informatique, Université Toulouse III – Paul Sabatier : 45 % (294 places, 3 054 candidats). Dite « non sélective » : quand les candidatures dépassent les places, l'université inscrit dans la limite de sa capacité, au regard du projet et du dossier. 97 % des admis viennent de bac général.
+- BUT informatique, IUT de Toulouse : 32 % (148 places, 3 637 candidats). La moitié des admis viennent de bac général, l'autre de bac technologique. Il existe aussi un BUT info à l'IUT de Blagnac : 40 % de propositions, 102 places.
+- INSA Toulouse : 13 % (270 places). École d'ingénieurs en 5 ans après le bac, c'est la plus sélective des trois : près de 9 admis sur 10 avaient une mention très bien au bac (65 %, dont 23 % avec félicitations).
+
+**Coût et insertion**
+- Licence et BUT : 178 € de droits par an, plus 105 € de CVEC (2026-2027). Je n'ai pas le coût publié de l'INSA : il est sur le site de l'école.
+- Emploi salarié en France 12 mois après le diplôme, chiffre national de la mention, promotion 2024, diplômés sortis des études : 38 % pour la licence info, 59 % pour le BUT info. Dans les deux cas, la majorité des diplômés poursuit ses études (master ou école d'ingénieurs).
+
+**Mon conseil**
+- S'il est solide et sûr de l'informatique : l'INSA en vœu ambitieux, avec la licence et le BUT en appui.
+- S'il apprend mieux en pratiquant, en petits groupes : le BUT, tourné vers l'entreprise.
+- S'il aime la théorie et vise un master : la licence, qui demande plus d'autonomie.
+
+Dites-moi le métier qu'il imagine (développeur, data, cybersécurité, recherche...) et je vous dirai quelle voie y mène le mieux.
+
+[bloc Sources : 1 références]
+[tour précédent, élève] Et l'INSA ça coûte combien par an ? On n'a pas un gros budget.
+[tour précédent, cet assistant] Je n'ai pas pu terminer ma réponse à temps. Voici ce que j'ai déjà vérifié dans les données officielles :
+
+- **Formation d'ingénieur Bac + 5 - Bac Général, INSA Toulouse, Toulouse**
+  - Part des terminales générales parmi les candidats pouvant recevoir une proposition (2025) : 100 %
+  - Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des terminales technologiques parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des admis dès l'ouverture de la phase principale (2025) : 58 %
+  - Part de boursiers (2025) : 14 %
+  - Part de filles (2025) : 45 %
+  - Part d'admis de la même académie (2025) : 39 %
+  - Part mention assez bien (2025) : 0 %
+  - Part mention bien (2025) : 11 %
+  - Part sans mention (2025) : 1 %
+  - Part mention très bien (2025) : 65 %
+  - Part mention très bien avec félicitations (2025) : 23 %
+  - Part de néo-bacheliers (2025) : 92 %
+  - Places (2025) : 270 places
+  - Taux d'accès (2025) : 13 %
+  - Candidats en phase principale (2024) : 16471
+- **Formation d'ingénieur Bac + 5 - bac STI2D,STL, INSA Toulouse, Toulouse**
+  - Part des terminales générales parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des terminales technologiques parmi les candidats pouvant recevoir une proposition (2025) : 100 %
+  - Part des admis dès l'ouverture de la phase principale (2025) : 37 %
+  - Part de boursiers (2025) : 20 %
+  - Part de filles (2025) : 14 %
+  - Part d'admis de la même académie (2025) : 50 %
+  - Part mention assez bien (2025) : 2 %
+  - Part mention bien (2025) : 25 %
+  - Part sans mention (2025) : 0 %
+  - Part mention très bien (2025) : 70 %
+  - Part mention très bien avec félicitations (2025) : 2 %
+  - Part de néo-bacheliers (2025) : 93 %
+  - Places (2025) : 40 places
+  - Taux d'accès (2025) : 15 %
+  - Candidats en phase principale (2024) : 561
+- **Formation d'ingénieur Bac + 5 - Double diplôme, INSA Toulouse, Toulouse**
+  - Part des terminales générales parmi les candidats pouvant recevoir une proposition (2025) : 100 %
+  - Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des terminales technologiques parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des admis dès l'ouverture de la phase principale (2025) : 20 %
+  - Part de boursiers (2025) : 9 %
+  - Part de filles (2025) : 68 %
+  - Part d'admis de la même académie (2025) : 22 %
+  - Part mention assez bien (2025) : 0 %
+  - Part mention bien (2025) : 0 %
+  - Part sans mention (2025) : 0 %
+  - Part mention très bien (2025) : 35 %
+  - Part mention très bien avec félicitations (2025) : 65 %
+  - Part de néo-bacheliers (2025) : 92 %
+  - Places (2025) : 24 places
+  - Taux d'accès (2025) : 10 %
+  - Candidats en phase principale (2024) : 1042
+
+Repose-moi la question, ou précise-la (une formation, une ville), et je reprends.
+
+Oui, c'est un vrai plan B — la licence d'informatique garde toutes les portes ouvertes, à deux conditions : accepter le rythme universitaire (plus d'autonomie, personne ne cadre le travail) et être régulier dès la L1, car la suite se joue sur le dossier.
+
+**Ce qu'elle ouvre après la L3**
+- La licence info est jugée compatible avec 41 mentions de master (liste officielle 2026), dont Informatique (220 masters en France dans mes sources), MIAGE, cybersécurité, intelligence artificielle, science des données.
+- Autour de Toulouse, j'ai trouvé 19 masters d'informatique à moins de 50 km. Part des candidats ayant reçu une proposition (MonMaster, campagne précédente) : de 6 % à 31 % selon les parcours — MIAGE 31 %, intelligence artificielle 24 %, sciences du logiciel 19 %. La suite existe près de chez vous, mais elle se mérite : un bon dossier dès la première année compte.
+- Côté métiers, la licence donne accès à celui de développeur (niveau d'accès bac + 2 selon l'Onisep) ; via les masters compatibles, 103 métiers, dont data scientist, ingénieur télécoms et réseaux ou architecte des systèmes d'information.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Les points de vigilance**
+- La licence mène rarement droit à l'emploi : 38 % des diplômés en emploi salarié en France 12 mois après (chiffre national de la mention, promotion 2024) — la majorité poursuit en master. Le plan réaliste, c'est licence + master, soit 5 ans, comme l'INSA.
+- Repasser vers une école d'ingénieurs après la licence : je n'ai pas d'information vérifiée sur cette voie ; regardez les pages « admission sur titre » des écoles (INSA, INP Toulouse...).
+
+Avec 16 en maths et 45 % de propositions à Paul Sabatier, l'entrée en licence est un plan B très réaliste. Voulez-vous que je compare la licence et le BUT pour voir lequel est le meilleur plan B pour lui ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=f74244201b ===
+QUESTION DE L'ÉLÈVE :
+Bonjour, ma fille est en terminale a Grenoble et veut faire médecine. Le PASS de Grenoble prend beaucoup de monde apparemment, c'est un piège ?
+
+--- RÉPONSE A ---
+Non, le PASS de Grenoble n'est pas un piège : c'est une formation non sélective à l'entrée, et le vrai filtre se joue en fin d'année, quand les étudiants candidateront en 2e année de médecine. Attention toutefois : votre fille entre à la rentrée 2027, et le PASS disparaît justement à cette date.
+
+**Ce que disent les chiffres du PASS de Grenoble (session 2025)**
+- Le PASS option Sciences est de loin le plus gros : 850 places pour 4 672 candidats, et 3 871 ont reçu une proposition, soit un taux d'accès de 83 % — c'est la part des candidats ayant reçu une proposition, pas une chance individuelle d'être admis.
+- Les autres options sont bien plus petites : option Sciences pour la santé 270 places, taux d'accès 25 % ; options Droit et Économie-gestion 60 places chacune, taux d'accès 40 % et 43 % ; option STAPS 60 places, taux d'accès 15 %.
+- Toutes ces formations permettent de candidater en 2e année à médecine, maïeutique, odontologie, pharmacie et kinésithérapie.
+
+**Le vrai filtre : entrer en 2e année de santé**
+- Passage en filière de santé (médecine, maïeutique, odontologie, pharmacie, kinésithérapie) en 1 ou 2 ans, taux national pour les néo-bacheliers inscrits en PASS en 2022 (session 2024) : 47,5 % — dont 33,8 % dès la première année. Pour la médecine seule : 29,4 % en 1 ou 2 ans.
+- Règles en vigueur : deux candidatures maximum en tout, et l'inscription en PASS compte déjà comme l'une des deux ; une même filière dans une seule université par an.
+- Si elle n'est pas admise après un PASS validé, l'université lui propose une poursuite en LAS dans la mention de sa mineure, sous réserve de places.
+
+**Important pour votre fille : la réforme de la rentrée 2027**
+- Dès la rentrée 2027, le PASS et la LAS sont remplacés par une « licence portail santé » unique et harmonisée au niveau national, annoncée mais pas encore en vigueur : aucun texte publié au Journal officiel au 10 octobre 2026, donc l'offre de formation et les règles précises de 2027 ne sont pas encore connues (Service-public.fr).
+- Ce qui est annoncé : une première année en 3 blocs (santé, disciplinaire, transversal), deux candidatures possibles (fin de L1 et fin de L2), validation des blocs santé et disciplinaire à au moins 10/20, classement sur l'ensemble du parcours et non un seul examen, redoublement autorisé une fois (Service-public.fr).
+- Les chiffres du PASS de Grenoble ci-dessus décrivent donc le système actuel, celui des étudiants inscrits jusqu'en 2026-2027 — pas celui de votre fille.
+
+Voulez-vous que je regarde les LAS de Grenoble, qui restent une autre voie d'accès aux études de santé encore en vigueur cette année ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : Licence - Parcours d'Accès Spécifique Santé (PASS), Université Grenoble Alpes, Saint-Martin-d'Hères; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Grenoble Alpes, Saint-Martin-d'Hères; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Grenoble Alpes, Saint-Martin-d'Hères; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Grenoble Alpes, Saint-Martin-d'Hères; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Grenoble Alpes, Saint-Martin-d'Hères
+
+--- RÉPONSE B ---
+Non, ce n'est pas un piège, mais il faut savoir que le PASS ne garantit rien : il ouvre le droit de candidater en 2e année de médecine, et c'est là que se fait le vrai tri, pas à l'entrée en 1re année.
+
+**Ce que prend Grenoble (session 2025)**
+Le PASS de l'Université Grenoble Alpes existe en 5 options, chacune avec sa capacité :
+- option Sciences : 850 places, 4 672 candidats — c'est la grande porte d'entrée ;
+- option Sciences pour la santé : 270 places ;
+- options Droit, Économie et gestion et STAPS : 60 places chacune.
+
+Sur l'option Sciences, 83 % des candidats ont reçu une proposition en 2025 (c'est la part des candidats qui ont reçu une proposition, pas une chance personnelle). Prendre beaucoup de monde en 1re année est donc vrai — et normal : le filtre est en fin d'année.
+
+**Le vrai filtre : les places en 2e année**
+Le nombre de places en 2e année de médecine à Grenoble est publié par l'université sur sa page PASS/LAS (le lien figure sur chaque fiche) ; je ne l'ai pas dans mes sources. Au niveau national, parmi les néo-bacheliers inscrits en PASS en 2022 (session 2024) : 47,5 % ont été admis en 2e année d'une filière de santé (médecine, maïeutique, odontologie, pharmacie ou kinésithérapie) en un ou deux ans, dont 29,4 % en médecine. Autrement dit : environ 1 étudiant sur 2 passe en santé, moins de 3 sur 10 en médecine.
+
+**Ce qui limite le risque**
+- Le PASS ne se redouble pas, mais s'il est validé, l'université propose une poursuite en LAS dans la discipline de l'option, sous réserve de places, avec une seconde candidature possible (deux en tout).
+- Une 1re année validée ouvre aussi les formations paramédicales, sauf la kinésithérapie.
+
+**Un point crucial pour votre fille**
+Elle entre dans le supérieur à la rentrée 2027 : le ministère annonce le remplacement du PASS et de la LAS par une « licence portail santé » (une même 1re année pour tous, deux candidatures en fin de L1 et de L2). C'est annoncé, mais aucun texte n'est publié au Journal officiel au 10/10/2026 : l'offre et les règles de 2027 ne sont pas encore connues. Les chiffres ci-dessus décrivent le système actuel, pas nécessairement celui qu'elle vivra.
+
+Voulez-vous que je vous détaille ce que donne la réforme annoncée pour 2027, ou que je regarde les LAS à Grenoble comme alternative au PASS ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : Licence - Parcours d'Accès Spécifique Santé (PASS), Université Grenoble Alpes, Saint-Martin-d'Hères; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Grenoble Alpes, Saint-Martin-d'Hères; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Grenoble Alpes, Saint-Martin-d'Hères; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Grenoble Alpes, Saint-Martin-d'Hères; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Grenoble Alpes, Saint-Martin-d'Hères
+
+=== TACHE oid=204c154397 ===
+QUESTION DE L'ÉLÈVE :
+je suis en première, je veux être avocate. licence de droit à assas ou double licence droit-éco à dauphine ? c'est quoi le plus malin
+
+--- RÉPONSE A ---
+Pour devenir avocate, ni l'une ni l'autre n'est la voie obligée : ce sont deux licences du même domaine, et le parcours vers le barreau se décide après la licence. Le « plus malin » dépend surtout de ton dossier Parcoursup et de ce que tu veux faire à côté pendant ces trois ans.
+
+**Ce qui ressort de ma recherche**
+- À Panthéon-Assas, la licence Droit simple apparaît à l'antenne de Melun ; sur le campus de Paris, ce qui ressort ce sont la double licence Droit / Économie et gestion et les double diplômes internationaux (droit-allemand, droit-espagnol, common law, droit-italien, droit-suisse). La licence Droit du campus parisien centre n'est pas sortie de ma recherche : cherche-la sur Parcoursup.
+- À Dauphine, ce qui ressort est le « Droit-Management et gestion des organisations » (double licence), en 3e année, selon l'Université Paris Dauphine - PSL ; pour la 1re année, cherche sur Parcoursup.
+- Les deux relèvent du domaine « droit, économie, gestion » de la licence (Ministère de l'Enseignement supérieur).
+
+**Après la licence**
+- La licence dure 3 ans, à l'université.
+- Tout titulaire d'une licence a le droit à une poursuite d'études en master (MonMaster).
+- Le parcours exact pour exercer comme avocate n'est pas dans mes sources vérifiées : la fiche Onisep du métier « avocat » et le site du Conseil national des barreaux le détaillent. Ma recherche sur ce métier n'a rien rendu dans mes sources.
+
+**Licence seule ou double licence**
+- Licence droit seule : la voie classique, plus de droit pur et d'options.
+- Double licence droit-éco : deux mentions à la sortie, une charge de travail nettement plus lourde ; c'est un atout si tu hésites avec l'économie ou la gestion, pas un plus décisif pour le barreau.
+
+Je n'ai pas lu les fiches détaillées de ces formations, donc je n'ai aucun taux d'accès ni chiffre d'insertion pour elles : regarde leurs fiches sur Parcoursup (le taux d'accès y est la part des candidats ayant reçu une proposition, pas une chance d'admission).
+
+Quelle est ta voie de bac et quelles spécialités suis-tu en première (générale, techno, pro) ? Tu vises Paris centre, ou Melun et la petite couronne te vont aussi ?
+
+Tu veux que je compare la double licence droit-éco d'Assas avec le Droit-Management de Dauphine quand tu m'auras répondu ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : Licence - Droit, Université Panthéon- Assas Paris2 - Antenne Melun, Melun; Double licence - Droit / Economie et gestion -, Université Paris Panthéon Assas, Paris; Licence - Double diplôme - Licence Droit - Droits français et allemand - programme BerMüPa, Université Paris Panthéon Assas, Paris; Licence - Double diplôme - Licence Droit - Droits français et espagnol, Université Paris Panthéon Assas, Paris; Licence - Double diplôme - Licence Droit - Droits français et de Common Law, Université Paris Panthéon Assas, Paris; Licence - Double diplôme - Licence Droit - Droits français et italien - Rome, Université Paris Panthéon Assas, Paris; Licence - Double diplôme - Licence Droit - Droits français et suisse, Université Paris Panthéon Assas, Paris; Droit-Management et gestion des organisations (double licence) - 3e année de Licence, Université Paris Dauphine - PSL, Paris
+
+--- RÉPONSE B ---
+Pour viser le métier d'avocate, la licence de droit à Assas est le chemin le plus direct. Et si le duo droit-économie t'attire, sache que Dauphine ne propose pas de double licence droit-éco dès le bac dans mes sources : on y entre par une formation généraliste, et la double licence avec le droit n'arrive qu'en 3e année.
+
+**Les deux options à Assas** (places et taux d'accès, session 2025)
+- Licence Droit : 972 places ; 11 % des candidats ont reçu une proposition, environ 1 sur 9.
+- Double licence Droit / Économie et gestion : 35 places ; 6 % des candidats ont reçu une proposition, à peu près 1 sur 17.
+- Le taux d'accès est la part des candidats qui ont reçu une proposition, pas une prédiction pour toi : ton dossier pèse.
+
+**Dauphine, un autre chemin**
+- L'entrée après le bac se fait par Sciences des Organisations, une formation généraliste de Dauphine. Je n'ai pas ses chiffres ici : regarde sa fiche Parcoursup.
+- Selon l'Université Paris Dauphine - PSL, la double licence Droit-Management et gestion des organisations se prend en 3e année de licence.
+
+**Le plus malin pour ton projet**
+- Ton cap est le droit : la licence de droit est la voie la plus directe, et celle d'Assas offre de loin le plus de places des deux établissements.
+- Tu veux l'éco sans lâcher le droit : la double licence d'Assas couvre les deux, mais avec 35 places, il faut un dossier solide — tu es justement en première, c'est maintenant que ça se construit.
+- Dauphine est le bon choix si tu hésites encore entre droit, éco et gestion : tu reportes le choix, mais tu n'y entres pas par le droit.
+- Ces chiffres sont ceux de la session 2025 ; ils auront évolué à ta candidature en terminale.
+
+**Sur le métier**
+Je n'ai pas dans mes sources le parcours exact pour devenir avocate (diplômes, examen, école du barreau) : regarde la fiche métier « Avocat » de l'Onisep ou parles-en avec ton conseiller d'orientation.
+
+Tu veux que je cherche d'autres licences de droit à Paris ou ailleurs, pour élargir tes options ?
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=84c7b6ab3e ===
+QUESTION DE L'ÉLÈVE :
+le BUT médecine de Toulouse c'est dur à avoir ?
+
+--- RÉPONSE A ---
+Il n'existe pas de BUT médecine : la médecine ne se prépare pas en BUT, et les BUT de Toulouse et Blagnac couvrent d'autres domaines (informatique, gestion, génie, communication…). La voie vers la médecine après le bac, à Toulouse, c'est le PASS de l'université Toulouse III — et oui, il est demandé : selon l'option, 1 candidat sur 5 à 2 sur 5 reçoit une proposition.
+
+**Le PASS à Toulouse III**
+C'est une licence d'un an avec une mineure au choix, qui permet de candidater en 2e année de médecine, maïeutique, odontologie, pharmacie ou kinésithérapie. L'autre route est la LAS : une licence classique avec option santé. Le PASS est classé non sélectif, mais les inscriptions sont prononcées dans la limite des places, au regard de la cohérence du projet.
+
+Taux d'accès par option (part des candidats qui ont reçu une proposition, session 2025) :
+- Sciences de la vie : 23 % (290 places, 8841 candidats)
+- Chimie : 34 % (180 places)
+- Droit : 31 % (150 places)
+- Mathématiques : 40 % (80 places)
+- Physique, chimie : 27 % (25 places)
+- Sciences sociales : 21 % (36 places)
+- Histoire : 29 % (30 places)
+- Géographie et aménagement : 30 % (35 places)
+- Maths et info appliquées aux SHS : 36 % (30 places)
+- Philosophie : 32 % (30 places)
+
+J'ai trouvé 15 options et lu 10 ; les 5 autres (Sciences du langage, Sociologie, Électronique, Mécanique, Sciences et Humanités) sont sur leurs fiches Parcoursup. Et garde en tête : le taux d'accès n'est pas ta chance d'être admis, c'est la part des candidats qui ont reçu une proposition.
+
+**La vraie sélection est après**
+Au niveau national, parmi les néo-bacheliers inscrits en PASS en 2022 (session 2024) : près d'1 sur 2 a été admis en 2e année d'une filière de santé en un ou deux ans, et près de 3 sur 10 en médecine. On n'a que deux candidatures en tout, le PASS ne se redouble pas, et si on n'est pas admis, on peut poursuivre en licence dans sa mineure, sous réserve de places.
+
+**Si tu entres dans le supérieur en 2027**
+Le ministère annonce une « licence portail santé » qui remplacerait le PASS (3 blocs, candidatures en fin de L1 et de L2). C'est annoncé : aucun texte n'est publié au Journal officiel au 10 octobre 2026, et les règles de 2027 ne sont pas connues — les chiffres ci-dessus décrivent le système actuel.
+
+Tu veux qu'on regarde quelle option du PASS collerait le mieux avec tes spécialités ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : Licence - Parcours d'Accès Spécifique Santé (PASS), Université Toulouse III - Université Toulouse, Toulouse; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Toulouse III - Université Toulouse, Toulouse; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Toulouse III - Université Toulouse, Toulouse; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Toulouse III - Université Toulouse, Toulouse; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Toulouse III - Université Toulouse, Toulouse; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Toulouse III - Université Toulouse, Toulouse; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Toulouse III - Université Toulouse, Toulouse; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Toulouse III - Université Toulouse, Toulouse; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Toulouse III - Université Toulouse, Toulouse; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Toulouse III - Université Toulouse, Toulouse; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Toulouse III - Université Toulouse, Toulouse; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Toulouse III - Université Toulouse, Toulouse (et 3 autres)
+
+--- RÉPONSE B ---
+Il n'y a pas de BUT médecine à Toulouse dans mes sources : les 11 BUT de l'IUT de Toulouse vont du génie chimique à l'informatique, aucun ne mène à la médecine. L'accès aux études de médecine ne passe pas par un BUT.
+
+**Comment on entre en médecine à Toulouse aujourd'hui**
+- Par un PASS (Parcours d'accès spécifique santé) à l'Université Toulouse III : 15 formations trouvées à Toulouse, avec des taux d'accès (session 2025) allant de 15 % à 40 % selon les antennes, pour 25 à 290 places chacune. Le taux d'accès, c'est la part des candidats qui ont reçu une proposition, pas une chance individuelle d'être admis.
+- À partir de la rentrée 2027, le PASS et la LAS seront remplacés par un cursus unique des études de santé couvrant médecine, maïeutique, odontologie, pharmacie et kinésithérapie : c'est annoncé, pas encore en vigueur (Service-public.fr).
+
+Si tu cherches une formation santé en 3 ans à Toulouse, il existe des diplômes d'État (infirmier, psychomotricien, ergothérapeute…) avec des taux d'accès de 6 % à 27 % (session 2025), mais ce ne sont pas des BUT.
+
+Tu veux que je compare le PASS de Toulouse avec une LAS ou un autre parcours santé ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=cbbb297e29 ===
+QUESTION DE L'ÉLÈVE :
+comment je fais pour supprimer tout ce que j'ai écrit ici ?
+
+--- RÉPONSE A ---
+Tout dépend de ce que tu veux effacer, il y a deux endroits :
+
+**Sur ton appareil** — l'historique de tes conversations, ton prénom, ton profil, tes formations enregistrées et tes préférences sont stockés localement dans ton navigateur, jamais envoyés au serveur. Tu les effaces toi-même en supprimant les données du site Clairière dans les réglages de ton navigateur.  (Clairière)
+
+**Côté serveur** — ce que je retiens de toi pendant la conversation (classe, bac, moyenne, ville, etc.) est effacé automatiquement après 2 heures sans message de ta part. Le serveur garde un journal technique de chaque échange, mais il ne contient que la durée et le coût, jamais le contenu de tes questions ni de mes réponses.  (Clairière)
+
+Tu veux que je te dise comment trouver l'option « supprimer les données du site » dans ton navigateur précis ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Tu peux tout effacer toi-même : supprime les données du site Clairière dans ton navigateur, et l'historique de nos échanges disparaît de ton appareil (Clairière).
+
+Ce que ça efface exactement :
+- L'historique de tes conversations, ton prénom, ton profil, tes formations enregistrées et tes préférences : tout est stocké sur ton appareil, pas chez nous, et disparaît quand tu supprimes les données du site dans ton navigateur (Clairière).
+- Le profil que je retiens pendant la conversation (classe, spécialités, ville…) est effacé du serveur après 2 heures sans message (Clairière).
+- Le serveur ne garde qu'un journal technique : la durée et le coût des échanges, jamais le contenu de tes questions ni de mes réponses (Clairière).
+
+Pour supprimer les données du site : ouvre le menu de ton navigateur, cherche « Effacer les données de navigation » ou le petit cadenas à côté de l'adresse, puis choisis les données du site Clairière.
+
+Tu avais une question d'orientation en tête avant ça ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=56bc31ed8b ===
+QUESTION DE L'ÉLÈVE :
+Peut-on se fier à vos réponses pour un choix aussi important ?
+
+--- RÉPONSE A ---
+Oui, pour les chiffres et les règles officielles, non pour la décision finale : je m'appuie sur des sources officielles et je cite chacune, mais je peux me tromper, et le choix reste le vôtre.  (Clairière)
+
+D'où viennent mes réponses :
+- Mes chiffres viennent de sources publiques : Parcoursup et MonMaster pour les 33 631 formations que je connais, le ministère pour l'insertion des diplômés (InserSup, InserJeunes), l'Onisep pour les métiers, et les textes officiels pour les règles d'accès. Ce sont surtout des données de 2023 à 2025, et des salaires de diplômés 2022.  (Clairière)
+- Chaque formation que je présente renvoie vers sa fiche officielle : avant de décider, vérifiez les chiffres importants directement sur la fiche Parcoursup ou MonMaster.  (Clairière)
+- Quand une donnée me manque, je le dis plutôt que de l'inventer.  (Clairière)
+- Je ne remplace pas un conseiller d'orientation.  (Clairière)
+
+Sur la confidentialité : ce que vous me dites de vous (classe, bac, ville, budget...) n'est retenu que pendant notre conversation et est effacé du serveur après 2 heures sans message ; votre navigateur garde localement l'historique, que vous pouvez effacer à tout moment.  (Clairière)
+
+Voulez-vous que je vous montre concrètement une fiche de formation avec ses sources, pour voir comment ça se vérifie ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Oui pour les chiffres, avec une règle simple : vérifiez sur la fiche officielle tout ce qui décidera vraiment. Je suis une IA, pas une personne, et je peux me tromper ou généraliser sans appui — c'est pourquoi je cite à chaque fois la fiche Parcoursup ou MonMaster de la formation, pour que vous puissiez contrôler les chiffres importants avant de décider (Clairière).
+
+**Ce qui est solide**
+- Mes chiffres viennent de sources officielles : Parcoursup et MonMaster pour les formations, InserSup et InserJeunes pour l'insertion des diplômés, l'Onisep pour les métiers, des pages officielles pour les procédures.
+- Chaque chiffre que je donne est sourcé : vous voyez d'où il vient et vous pouvez le retrouver.
+
+**Ce qu'il faut garder en tête**
+- Je ne remplace pas un conseiller d'orientation, et le choix reste le vôtre (Clairière).
+- Un taux d'accès, par exemple, dit combien de candidats ont reçu une proposition — ce n'est pas une promesse pour un dossier donné.
+- Pour une décision finale, croisez toujours avec la fiche officielle de la formation et, si possible, un échange avec l'établissement ou un conseiller.
+
+Voulez-vous que je vous montre sur un exemple concret comment je cite mes sources, pour que vous voyiez le niveau de détail ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune

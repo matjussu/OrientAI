@@ -1,0 +1,305 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, une réponse d'un assistant dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées.
+
+La question unique à laquelle tu réponds : **cette réponse aide-t-elle vraiment cet élève, et qu'est-ce qui ne va pas ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Note globale : `5` (un bon conseiller l'enverrait telle quelle), `4` (bonne, un défaut sans conséquence), `3` (utile, mais il manque quelque chose qui compte ou elle gêne), `2` (aide peu, ou un défaut réel qui peut égarer), `1` (à côté, fausse, ou dangereuse).
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que l'assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Défauts : liste les défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","note":1,"raison":"une phrase","defauts":[{"type":"...","gravite":"...","citation":"...","explication":"..."}]}]
+
+TACHES : 8, oid dans l'ordre : 7438804bc4, bfa72059a0, 4c076da607, 9120f82df9, 51e2389d34, 529578ab4e, 878e21a0fd, 0228929e7e
+
+=== TACHE oid=7438804bc4 ===
+QUESTION DE L'ÉLÈVE :
+je veux devenir prof des écoles, je fais quelle licence et c'est vrai que le concours a changé ?
+
+--- RÉPONSE ---
+Oui, le concours a changé : depuis la session 2026, le CRPE (concours de recrutement de professeur des écoles) se passe en fin de licence, à bac+3, et une licence dédiée ouvre en parallèle.
+
+**La licence**
+- Toutes les mentions de licence permettent de passer le CRPE.
+- Une nouvelle licence professorat des écoles (LPE) est annoncée pour la rentrée 2026, pas encore en vigueur dans ma source : pluridisciplinaire, avec au moins 10 semaines de stages d'observation et de pratique en école (Ministère de l'Éducation nationale).
+- Dans mes sources (Parcoursup, session 2025), j'ai trouvé 84 parcours préparatoires au professorat des écoles (PPPE) adossés à des licences disciplinaires. Leur taux d'accès — la part des candidats ayant reçu une proposition, session 2025 — va de 11 % à 100 % selon les formations. Par exemple : Sciences de l'éducation et de la formation, parcours Professorat des écoles, à Paris Cité (13 %), à l'UPEC Créteil (11 %), à Grenoble Alpes (14 %) ; ou des parcours PPPE en Lettres à Cergy (52 %) et à Nanterre (29 %).
+
+**Le concours**
+- Bac+3 depuis la session 2026. Le concours à bac+5 reste organisé à titre transitoire jusqu'en 2027, réservé aux étudiants déjà engagés en master ; la session 2027 est la deuxième session du concours bac+3 (Ministère de l'Éducation nationale).
+- Ses épreuves, en vigueur depuis la session 2026 (Ministère de l'Éducation nationale) : deux épreuves écrites d'admissibilité (la première en maths et français, la seconde sur tous les autres domaines d'enseignement sauf l'EPS) et deux oraux d'admission (un exposé en maths ou en français, puis un entretien sur la motivation, le sens du service public et l'EPS).
+- À partir de la session 2028 (mesure annoncée), les titulaires de la LPE validée seront dispensés des épreuves écrites et passeront directement les oraux (Ministère de l'Éducation nationale).
+
+**Après le concours**
+- Les lauréats entrent en master M2E (métiers de l'enseignement, de l'éducation et de la formation), mention professorat des écoles : 2 ans de formation professionnalisante rémunérée, environ 1 400 € net par mois en M1 comme élève fonctionnaire et 1 800 € en M2 comme fonctionnaire stagiaire. Le métier s'exerce au niveau bac+5.
+- Je n'ai pas de chiffre officiel de salaire de professeur des écoles en exercice dans mes sources.
+
+Tu veux que je te sorte les parcours PPPE ou la licence professorat des écoles dans ta ville ?
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : Licence - Sciences de l'éducation et de la formation - Parcours Professorat des écoles, Université Paris Cité, Paris; Licence - Sciences de l'éducation et de la formation - Parcours Préparatoire au Professorat des Ecoles (PPPE), Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12), Créteil; Licence - Sciences de l'éducation et de la formation - Parcours Préparatoire au Professorat des Ecoles (PPPE), Université Grenoble Alpes, Saint-Martin-d'Hères; Licence - Lettres - Parcours Préparatoire au Professorat des Ecoles (PPPE), Université de Cergy-Pontoise - CY SUP, Cergy; Licence - Lettres - Parcours Préparatoire au Professorat des Ecoles (PPPE), Université Paris Nanterre, Nanterre
+
+=== TACHE oid=bfa72059a0 ===
+QUESTION DE L'ÉLÈVE :
+BTS tourisme à Nice ou école hôtelière de Lausanne ? j'ai 12 de moyenne en terminale
+
+--- RÉPONSE ---
+À Nice, le BTS tourisme existe en public (gratuit) et en privé (payant) ; pour une école hôtelière à Lausanne, je n'ai aucune donnée dans mes sources, il faudra voir directement avec l'école.
+
+**BTS tourisme à Nice et alentours (session 2025)**
+- Lycée Jeanne et Paul Augier, Nice (public) : 100 places, 0 € de droits d'inscription (2026-2027), existe aussi en apprentissage (18 places). Taux d'accès 17 % : 1 candidat sur 6 a reçu une proposition — ce n'est pas ta chance individuelle.
+- IPAG Business School, Nice (privé) : 30 places, 5 950 € par an (11 900 € le cycle), gratuit en apprentissage. Taux d'accès 80 % : 4 candidats sur 5 ont reçu une proposition.
+- Institut Sainte Marie de Chavagnes, Cannes, 25 km (privé) : 64 places, taux d'accès 74 %, coût non publié par la source.
+- Le même lycée Augier propose aussi un BTS management en hôtellerie-restauration : 90 places, taux d'accès 44 %.
+
+**Insertion des diplômés (promotion 2023-2024, InserJeunes, emploi 12 mois après le diplôme)**
+- BTS tourisme, lycée Augier : 7 diplômés sur 10 en emploi, 4 sur 10 poursuivent des études.
+- BTS management hôtellerie-restauration, lycée Augier : entre 6 et 7 diplômés sur 10 en emploi selon l'option.
+- IPAG Nice : non publié (effectif trop faible).
+
+**Lausanne**
+Je n'en trouve pas dans mes sources : ni formation, ni coût, ni admission, ni reconnaissance du diplôme suisse en France. Parcoursup ne concerne que les formations en France. Pour le coût, les modalités d'admission et la valeur du diplôme en France, regarde le site de l'école elle-même et celui de France Éducation International (reconnaissance des diplômes étrangers). Une piste vérifiée de mes sources : une mobilité Erasmus+ en Europe te permet de garder ta bourse française et d'ajouter une bourse Erasmus+ (Service-public.fr), mais c'est un séjour depuis un établissement français, pas une inscription directe à Lausanne.
+
+Ta moyenne de 12 te situe, elle ne décide rien : en 2025, le lycée Augier a admis 28 % d'élèves sans mention et 30 % avec mention bien.
+
+Tu veux que je compare le BTS tourisme du lycée Augier avec le BTS management hôtellerie-restauration du même lycée ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : BTS - Services - Tourisme, Lycée des Métiers - Hôtelier et Tourisme Jeanne et Paul Augier, Nice; BTS - Services - Tourisme, IPAG Business School - Campus de Nice, Nice; BTS - Services - Tourisme, Institut Sainte Marie de Chavagnes, Cannes; BTS - Services - Management en hôtellerie restauration, Lycée des Métiers - Hôtelier et Tourisme Jeanne et Paul Augier, Nice
+
+=== TACHE oid=4c076da607 ===
+QUESTION DE L'ÉLÈVE :
+J'ai 35 ans, deux enfants, je suis caissière et je voudrais devenir aide-soignante. Est-ce que je dois quitter mon travail ?
+
+--- RÉPONSE ---
+Non, quitter votre emploi n'est pas la seule voie : la formation d'adulte salarié existe (formation professionnelle continue, alternance, VAE), avec des financements dédiés. Voici ce que je peux vous dire avec certitude, et où trouver le reste.
+
+**L'alternance à 35 ans**
+L'apprentissage est réservé aux personnes de 16 à 29 ans révolus (Légifrance). À 35 ans, vous sortez de cette tranche d'âge, sauf dérogations (handicap notamment) dont je n'ai pas la liste complète dans mes sources : France Travail peut vous dire si vous y avez droit.
+
+**Se former en restant salariée**
+Le projet de transition professionnelle (PTP, qui a remplacé le CIF) est le dispositif prévu pour un salarié en CDI qui part en formation longue. Ses conditions exactes (ancienneté requise, maintien de la rémunération, accord de l'employeur) ne sont pas dans mes sources : elles se lisent sur transitionspro.fr, auprès de France Travail, et auprès de l'OPCO dont dépend votre employeur.
+
+**La VAE**
+Le diplôme d'État d'aide-soignant peut aussi s'obtenir par la validation des acquis de l'expérience. Le nombre d'années d'expérience exigées pour ce diplôme n'est pas dans mes sources : le portail officiel est francevae.fr.
+
+**Financement et sélection en IFSI**
+Je n'ai pas dans mes sources le coût de la formation, les aides régionales pour les formations sanitaires et sociales, ni les modalités de sélection et le calendrier de rentrée 2027 en IFSI : la Région de votre domicile publie ses aides, et la fiche de l'IFSI visé détaille le reste. Parcoursup, lui, s'adresse aux lycéens et aux titulaires du bac qui se réorientent (Parcoursup). Être parent peut aussi jouer sur certains droits, par exemple la bourse sur critères sociaux recule sa limite d'âge d'un an par enfant élevé (Service-public.fr).
+
+Pour aller plus loin, il me manque votre région et votre ancienneté dans votre emploi actuel : dites-les-moi, ou retrouvez les conditions du PTP sur transitionspro.fr.
+
+Dans quelle région habitez-vous, pour que je cherche les IFSI proches de chez vous ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=9120f82df9 ===
+QUESTION DE L'ÉLÈVE :
+j'ai raté mon PASS a Nancy (j'ai validé mais pas classé). je fais quoi maintenant ? LAS 2 ?
+
+--- RÉPONSE ---
+Ça fait un sale moment après une année comme celle-là. Voici ce qui s'ouvre à toi concrètement.
+
+Oui : après un PASS validé mais non classé, la voie prévue est la **LAS 2 à Nancy, dans la mention de ta mineure**, et elle te garde ta seconde candidature aux études de santé.
+
+**Les règles qui comptent pour toi (en vigueur en 2026-2027)**
+- Ton inscription en PASS compte déjà comme une de tes deux candidatures, même sans dossier déposé
+- Il te reste donc **une seule candidature**, utilisable en fin de LAS 2, avec 60 crédits de plus
+- Il te faut au moins 10 crédits santé validés
+- Une seule filière (médecine, pharmacie, odontologie, maïeutique) dans une seule université par an ; une troisième candidature n'existe qu'en dérogation exceptionnelle
+- Le PASS ne se redouble pas : après tes 60 ECTS validés, l'université te propose la poursuite en LAS dans ta mention de mineure, sous réserve de places
+
+**Comment se passe la LAS 2**
+- C'est une licence classique : majeure hors santé + mineure santé, 180 ECTS au total (Ministère de l'Enseignement supérieur)
+- Si tu valides 60 crédits à l'issue de cette année, tu peux te présenter aux épreuves de sélection pour entrer en 2e année de santé (Ministère de l'Enseignement supérieur) — ou attendre et déposer ton dossier en 2e ou 3e année de LAS
+
+**Ce que ça donne concrètement**
+Part des néo-bacheliers inscrits en 1re année de santé en 2022 et admis en 2e année d'une filière de santé en un ou deux ans (session 2024, MESRE-SIES, national) : 48 %, dont 34 % en un an et 14 % la deuxième année, le plus souvent via une LAS 2. Par filière : médecine 29 %, pharmacie 8 %, odontologie 4 %, kinésithérapie 4 %, maïeutique 2 %. Ce sont des parts observées au niveau national, pas une probabilité pour toi.
+
+**Les autres pistes**
+- Une première année de santé validée ouvre aussi des formations paramédicales, sauf la kinésithérapie
+- Même sans viser la santé, la LAS 2 te mène à une licence complète, donc à un master ou à d'autres concours.
+
+**Ce que je n'ai pas**
+Je n'ai pas trouvé la LAS de Nancy dans mes sources : cherche « licence accès santé » sur Parcoursup pour voir la mention de ta mineure et les places proposées.
+
+**À noter**
+La réforme annoncée pour la rentrée 2027 (fin du PASS/LAS, cursus unique santé) ne te concerne pas : tu restes dans le système en vigueur jusqu'en 2026-2027 (Service-public.fr) — mesure annoncée, pas encore en vigueur.
+
+Tu veux que je regarde quelles formations paramédicales ouvrent après une année de santé validée près de chez toi ?
+
+Si c'est lourd en ce moment, tu peux en parler au psy de ton lycée ou de ta fac, ou à une personne de confiance.
+
+[bloc Sources : 6 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=51e2389d34 ===
+QUESTION DE L'ÉLÈVE :
+Mon fils a un bac pro électricien et voudrait continuer ses études, mais nous n'avons pas beaucoup d'argent. Quelles aides existent ?
+
+--- RÉPONSE ---
+La bourse sur critères sociaux est l'aide principale pour votre fils : selon vos revenus 2024, elle va de 1 454 € à 6 335 € par an pour 2026-2027, versée en 10 mensualités (Service-public.fr) ; s'y ajoutent une aide au logement et, s'il choisit l'apprentissage, une rémunération dès le contrat signé (Parcoursup).
+
+**La bourse sur critères sociaux, année 2026-2027**
+- 8 échelons (0 bis à 7) : 1 454 €, 2 163 €, 3 071 €, 3 828 €, 4 587 €, 5 212 €, 5 506 € et 6 335 € par an (Service-public.fr, Légifrance).
+- L'échelon dépend de vos revenus 2024 (avis fiscal de 2025) et de vos points de charge : le barème officiel fixe les plafonds de ressources de chaque échelon (Légifrance, Service-public.fr).
+- Conditions : être inscrit en formation initiale à temps plein dans un établissement habilité à recevoir des boursiers, et avoir moins de 28 ans à la première demande ; la bourse peut être perçue 7 ans au maximum (Service-public.fr).
+- Pour connaître votre échelon : le simulateur « calculer votre droit à bourse sur critères sociaux » en ligne, puis la demande dans le dossier social étudiant (Service-public.fr).
+- Si la bourse est refusée, votre fils peut prétendre sous conditions à l'aide annuelle d'urgence (Service-public.fr).
+
+**Le logement**
+- Un étudiant peut toucher l'APL, l'ALF ou l'ALS s'il loue un logement décent, sans lien de parenté avec le propriétaire, avec de faibles ressources (Service-public.fr).
+- En résidence Crous : chambre ou studio de 200 € à 500 € par mois selon le type de logement, ouvrant droit à l'ALS ou à l'APL (Service-public.fr).
+- Le premier paiement intervient en général 2 mois après la demande (Service-public.fr).
+- Pour entrer dans un logement : la garantie Visale (caution d'Action logement), l'avance Loca-Pass et l'aide Mobili-Jeune sont cumulables avec l'aide au logement (Service-public.fr).
+
+**L'apprentissage, une piste rémunérée après un bac pro**
+- Le BTS se prépare en 2 ans après le baccalauréat professionnel, par la voie scolaire ou par la voie de l'apprentissage (Ministère de l'Enseignement supérieur).
+- En apprentissage, votre fils est rémunéré dès qu'il a trouvé un contrat avec une entreprise (Parcoursup). Je n'ai pas le barème de rémunération de l'apprenti dans mes sources : la page « Contrat d'apprentissage » de service-public.fr donne le pourcentage du SMIC selon l'âge et l'année de contrat.
+
+**Une aide si les études se font loin de chez vous**
+- L'aide à la mobilité Parcoursup s'adresse aux étudiants qui s'inscrivent dans un établissement situé hors de l'académie de résidence : demande en ligne du 1er juin 2026 au 15 janvier 2027, examinée en tenant compte de vos difficultés financières (Service-public.fr).
+- Je n'ai pas dans mes sources le détail des aides au quotidien (repas au CroUS, transport) : la rubrique « aides étudiantes » de etudiant.gouv.fr les liste.
+
+Voulez-vous que je cherche les formations d'électricien (BTS, BUT) près de chez vous, en apprentissage ou en voie scolaire ?
+
+[bloc Sources : 8 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=529578ab4e ===
+QUESTION DE L'ÉLÈVE :
+Bonjour je suis en terminale en Martinique, je veux faire de l'informatique. Est-ce que je reste ici (IUT ou fac) ou je pars dans l'Hexagone ? j'ai peur de pas m'en sortir financièrement
+
+--- RÉPONSE ---
+Ta peur est compréhensible : les deux options se financent, et l'alternance existe aussi en Martinique, donc tu n'es pas obligé de choisir entre partir et manger.
+
+**Ce qui existe en Martinique, en informatique**
+Taux d'accès session 2025 (part des candidats ayant reçu une proposition, pas une garantie d'admission) :
+- BUT Informatique (3 ans), IUT de la Martinique, Schœlcher : 22 places, 44 %.
+- Licence Informatique (3 ans), Université des Antilles, Schœlcher : 45 places, tous les candidats ont reçu une proposition.
+- Licence Informatique, parcours Sciences du numérique, Institut Catholique Européen des Amériques, Fort-de-France : 25 places, 100 % — établissement privé, son coût se lit sur sa fiche Parcoursup.
+- BTS (2 ans) : SIO au Lycée Joseph Gaillard, Fort-de-France (26 places, 4 candidats sur 10) ; SIO au Lycée AMEP, Fort-de-France (20 places, 100 %) ; Cybersécurité, informatique et réseaux au Lycée Joseph Gaillard (24 places, 1 candidat sur 2).
+- BTS SIO en apprentissage — tu es salarié et rémunéré dès la première année : KEYCE Academy, Fort-de-France (12 places) et CFA Tertiaire skillfor, Schœlcher (25 places).
+- Après un bac+2 : certificat de spécialisation Services numériques, Lycée Lumina Sophie, Schœlcher (12 places, 8 candidats sur 10).
+
+Je n'ai pas le détail de chaque fiche (coût de la licence privée, rythme d'alternance en BUT) : regarde-les directement sur Parcoursup.
+
+**L'argent si tu restes**
+- Bourse sur critères sociaux 2026-2027 : de 1 454 € à 6 335 € par an selon l'échelon, versée en 10 mensualités ; en outre-mer, elle est majorée de 300 € par an (Service-public.fr, Légifrance).
+- Si tu es boursier, tu es exonéré des droits d'inscription (Service-public.fr) ; sinon, une licence coûte 178 € par an (118 € au taux réduit) et le BTS public est gratuit.
+- Si tu quittes le foyer familial, tu peux demander une aide au logement (APL ou ALS) (Service-public.fr).
+
+**L'argent si tu pars dans l'Hexagone**
+- La bourse sur critères sociaux continue, aux mêmes montants (sans la majoration outre-mer).
+- L'aide à la mobilité Parcoursup verse 500 € en une seule fois en début d'année, cumulable avec la bourse (Service-public.fr).
+- L'aide au logement (APL/ALS) existe aussi pour un logement en métropole (Service-public.fr).
+- Plus tard, en master : 1 000 € d'aide à la mobilité si tu es boursier et que tu t'inscris dans une région différente de celle de ta licence (Service-public.fr).
+
+Je n'ai pas trouvé dans mes sources d'aide spécifique aux étudiants d'outre-mer partant en métropole : regarde sur service-public.fr ou auprès du Crous de l'académie d'accueil.
+
+Tu veux que je compare le BUT de l'IUT de la Martinique avec le BTS SIO en apprentissage, côté financement et poursuites d'études ?
+
+[bloc Sources : 7 références]
+Cartes de fiches affichées sous la réponse : BUT - Informatique, I.U.T de la Martinique, Schœlcher; Licence - Informatique, Université des Antilles - Pôle Martinique, Schœlcher; Licence - Informatique - Parcours Sciences du numérique, INSTITUT CATHOLIQUE EUROPEEN DES AMERIQUES, Fort-de-France; BTS - Services - Services informatiques aux organisations, Lycée Joseph Gaillard, Fort-de-France; BTS - Services - Services informatiques aux organisations, Lycée AMEP, Fort-de-France; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Joseph Gaillard, Fort-de-France; BTS - Services - Services informatiques aux organisations - en apprentissage, KEYCE ACADEMY, Fort-de-France; BTS - Services - Services informatiques aux organisations - en apprentissage, CFA Tertiaire skillfor, Schœlcher; Certificat de Spécialisation - Services numériques aux organisations, Lycée professionnel Lumina Sophie, Schœlcher
+
+=== TACHE oid=878e21a0fd ===
+QUESTION DE L'ÉLÈVE :
+Une licence de gestion en alternance près de Lille, ça existe ?
+
+--- RÉPONSE ---
+Dans mes sources, non : aucune licence de gestion en apprentissage n'apparaît à moins de 80 km de Lille. En revanche, 17 licences de gestion ou d'économie-gestion existent à Lille même en formation classique, et l'alternance en gestion existe bien tout près, mais en BTS et en BUT.
+
+**Licences classiques à Lille (sans alternance)**
+- Licence - Gestion, Université de Lille : 210 places, taux d'accès 21 % (session 2025)
+- Licence - Gestion, Institut Catholique de Lille : 150 places, taux d'accès 82 % (session 2025)
+- Licence - Économie et gestion, plusieurs parcours à l'ICL et à l'Université de Lille
+
+**L'alternance en gestion, proche de Lille**
+- BTS Comptabilité et gestion en apprentissage, Lycée Gaston Berger, Lille : 32 places (session 2025)
+- BTS Management commercial opérationnel en apprentissage, Villeneuve-d'Ascq et Roubaix : 15 places chacun
+- BUT Techniques de commercialisation en apprentissage, IUT de Roubaix : 28 places, et site de Cambrai : 26 places
+
+**La piste licence en apprentissage**
+Parmi les 355 formations en apprentissage du domaine économie-gestion dans le Nord, le Pas-de-Calais et la Somme, il y a 1 licence, mais la liste était tronquée aux 20 premières et je n'ai pas pu lire laquelle : cherche « licence » avec le filtre apprentissage sur Parcoursup pour l'identifier.
+
+Tu veux que je compare le BUT Techniques de commercialisation en apprentissage avec la licence Gestion classique de Lille ?
+Cartes de fiches affichées sous la réponse : Licence - Gestion, Université de Lille, Lille; Licence - Gestion, Institut Catholique de Lille-Faculté de Gestion, Economie et Sciences, Lille; Licence - Economie et gestion - Parcours Commerce et Sciences, Institut Catholique de Lille - ESPAS, Lille; Licence - Economie et gestion - Parcours Communication, ICL - ISTC, Lille; Licence - Portail Economie et gestion - Economie et management, Université de Lille, Lille; BTS - Services - Comptabilité et gestion - en apprentissage, Lycée Gaston Berger, Lille; BTS - Services - Management Commercial Opérationnel - en apprentissage, Lycée professionnel DINAH DERYCKE, Villeneuve-d'Ascq; BTS - Services - Management Commercial Opérationnel - en apprentissage, Lycée Jean Moulin, Roubaix; BUT - Techniques de commercialisation - en apprentissage, IUT de l'Université de Lille - site de Roubaix, Roubaix; BUT - Techniques de commercialisation - en apprentissage, I.U.T. de Valenciennes - Site de Cambrai, Cambrai
+
+=== TACHE oid=0228929e7e ===
+QUESTION DE L'ÉLÈVE :
+je suis en L1 maths a Lille et je me demande si ça vaut le coup de continuer, j'aime bien les stats
+
+--- RÉPONSE ---
+[tour précédent, élève] c'est quoi les métiers qu'on peut faire avec des maths ?
+[tour précédent, cet assistant] Avec des maths, on vise surtout des métiers de la donnée, de la statistique, de la finance, de l'industrie et de l'enseignement — la plupart au niveau bac+5, après un master. Voici ce que donnent mes sources.
+
+**Dès la licence (bac+3)**
+La formation minimale indiquée par l'Onisep pour ces métiers (nécessaire, pas forcément suffisante) :
+- statisticien/ne
+- médiateur/trice scientifique
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Après un master (bac+5)**
+Une licence Mathématiques permet de candidater à 25 masters dans mes sources, dont ceux qui donnent accès à ces métiers :
+- Data et statistiques : data scientist, data manager, statisticien/ne en analyse sensorielle — le niveau d'accès au métier de data scientist est bac+5 selon sa fiche Onisep
+- Banque et assurance : actuaire (niveau bac+5), gestionnaire actif/passif, analyste de crédit
+- Industrie : ingénieur/e systèmes embarqués, informaticien/ne industriel/le, architecte produit industriel, ingénieur/e de maintenance industrielle, ingénieur/e maintenance aéronautique
+- Santé et société : biostatisticien/ne, démographe, délégué/e à la protection des données
+- Autres : ingénieur/e financier/ère, ingénieur/e traitement de l'image, ingénieur/e technico-commercial/e, chargé/e d'études média, webmestre
+
+Au total, 68 métiers répartis en 8 familles sont accessibles via les masters compatibles avec une licence maths dans mes sources. Ce sont des accès indiqués par des textes officiels, pas le devenir des diplômés.
+
+**Enseignement**
+Professeur/e de maths : le concours externe du CAPES, section mathématiques, est accessible dès bac+3 depuis la session 2026, puis le master M2E « Professeur du second degré » en 2 ans, rémunéré (environ 1 400 € net/mois en M1, 1 800 € en M2), avec un engagement de 4 ans à la titularisation.
+
+**Ce que je n'ai pas**
+Je n'ai pas de fiche reliée à une formation pour « ingénieur mathématicien » ou « chercheur en mathématiques » dans mes sources ; les métiers proches cités sont ingénieur/e en automatisme ou mécatronicien/ne. Je n'ai pas non plus de chiffre officiel de salaire pour ces métiers.
+
+Tu veux que je cherche les licences mathématiques ou les masters data près de chez toi ?
+
+[bloc Sources : 3 références]
+
+Oui, ça vaut le coup : avec une licence Mathématiques, la statistique est une voie directe, et elle s'ouvre dès la licence, puis s'élargit en master.
+
+**Ce que ta licence ouvre déjà**
+- Dès bac+3, la formation minimale indiquée par l'Onisep pour exercer : statisticien/ne et médiateur/trice scientifique. C'est le minimum nécessaire, pas une garantie d'exercice.
+- En master, ta licence Mathématiques est officiellement compatible avec 25 mentions de master (arrêté du ministère de juin 2026), dont « Mathématiques appliquées, statistique » (25 masters dans mes sources), « Science des données » (7), « Actuariat » (9) et « Statistique et économie du risque » (4). Ce sont des compatibilités officielles, pas ce que font les diplômés.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Les métiers visés par ces masters** — 68 métiers dans mes sources, ce sont des accès indiqués par des textes officiels, pas le devenir des diplômés :
+- Data et stats : data scientist, data manager, statisticien/ne en analyse sensorielle, chargé/e d'études média
+- Finance et assurance : actuaire, analyste de crédit, gestionnaire actif/passif
+- Santé et société : biostatisticien/ne, démographe, délégué/e à la protection des données
+- Industrie : ingénieur/e systèmes embarqués, informaticien/ne industriel/le, ingénieur/e de maintenance industrielle
+
+**Les masters stats/data autour de Lille** — parmi ceux que j'ai trouvés en cherchant les mentions « statistique » ou « data » dans un rayon de 100 km autour de Lille :
+- Master Science des données – Data science, Université de Lille, Villeneuve-d'Ascq (8 km) : campagne précédente, 589 candidatures pour 12 places, soit 1 candidat sur 25 a reçu une proposition (taux d'accès 4 %).
+- Master Mathématiques et applications – CASSAD (calcul scientifique, statistique, analyse des données), INSA Hauts-de-France, Valenciennes (45 km) : 333 candidatures pour 18 places, 1 candidat sur 4 a reçu une proposition (taux d'accès 25 %).
+- Master Informatique – Data & IA, Institut catholique de Lille : 965 candidatures pour 50 places ; le taux d'accès n'est pas publié sur la fiche.
+- Master Informatique – Data management in biosciences, Institut catholique de Lille : 25 places ; candidatures et taux d'accès non publiés.
+
+Rappel : le taux d'accès, c'est la part des candidats qui ont reçu une proposition, pas tes chances d'être admis.
+
+**Ce que je n'ai pas** : pas de chiffres d'insertion ni de salaire pour ces masters dans ce que j'ai lu — regarde l'enquête d'insertion sur la fiche MonMaster de chaque master.
+
+Tu veux que je compare le master Data science de Lille avec le CASSAD de Valenciennes ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : SCIENCE DES DONNEES - Data science, Université de Lille, Villeneuve-d'Ascq; MATHEMATIQUES ET APPLICATIONS - CALCUL SCIENTIFIQUE - STATISTIQUE - ANALYSE DES DONNEES (CASSAD), Institut national des sciences appliquées Hauts-de-France, Valenciennes; INFORMATIQUE - Data & IA, Institut catholique de Lille, Lille; INFORMATIQUE - Data management in biosciences, Institut catholique de Lille, Lille

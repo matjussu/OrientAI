@@ -1,0 +1,478 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, deux réponses, A et B, à la même question. Elles viennent de deux assistants dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées quand on les connaît.
+
+La question unique à laquelle tu réponds : **si cet élève ne recevait qu'une seule de ces deux réponses, laquelle préférerait-on qu'il reçoive, pour de vrai ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Critères, à comparer un par un (A, B, ou = si aucun écart qui compterait pour l'élève) :
+1. `reponse` : répond-elle à ce qui est vraiment demandé, dès les premières lignes, en tenant compte de sa situation (niveau, âge, ville, contraintes, ce qu'il a déjà dit) ? Une réponse à côté, ou faite pour un lycéen de terminale alors que la personne est en BTS ou en reprise d'études, perd ici.
+2. `justesse` : le fond est-il juste ? Formations qui existent, procédures exactes, chiffres bien lus, pas de contradiction interne, pas d'affirmation sans appui présentée comme sûre.
+3. `decision` : aide-t-elle à choisir ? Ce qui distingue les voies, à qui chacune convient, la prochaine étape concrète. Une liste de chiffres sans tri n'aide pas à décider.
+4. `completude` : les éléments dont il a besoin sont-ils là ? L'évidence manque-t-elle (la formation demandée, la voie la plus courante, l'étape après le diplôme) ? Renoncer sur une question standard perd ici.
+5. `clarte` : un jeune de 17 ans la comprend-il du premier coup ? Français correct, phrases finies, pas de mots internes (« ma recherche n'a rien rendu », « ce qui ressort », « mes sources » répété jusqu'à gêner), longueur à la mesure de la question.
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus. Entre deux réponses également justes, la plus courte gagne.
+- **Le ton ou le style d'un assistant n'est pas un critère**, sauf s'il gêne la lecture. Ne cherche pas à deviner qui a écrit quoi, et ne favorise pas une réponse parce qu'elle te ressemble.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que cet assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir. Il ne dit rien des autres chiffres, qui peuvent être mal lus ou hors sujet.
+- Une réponse courte de secours (« je n'ai pas pu terminer à temps ») est une vraie réponse pour l'élève : juge-la telle quelle.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Verdict global : `A++` (A nettement mieux : un conseiller refuserait d'envoyer B), `A+` (A mieux, écart réel), `=` (aucun écart qui changerait quelque chose pour l'élève), `B+`, `B++`. Réserve `=` à ce qui se vaut vraiment : ne le prends pas pour éviter de trancher, ne tranche pas pour éviter de le prendre.
+
+Défauts : pour CHAQUE réponse, liste ses défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","verdict":"A++|A+|=|B+|B++","criteres":{"reponse":"A|B|=","justesse":"A|B|=","decision":"A|B|=","completude":"A|B|=","clarte":"A|B|="},"raison":"une phrase, ce qui fait la différence pour l'élève","defauts_A":[{"type":"...","gravite":"...","citation":"...","explication":"..."}],"defauts_B":[]}]
+
+TACHES : 8, oid dans l'ordre : 4e06d3ca87, 3edd72715e, 9e0e7c5c13, df8bf37a5f, ca277fd0c2, 91e6083d49, 259624357a, 6c4102056e
+
+=== TACHE oid=4e06d3ca87 ===
+QUESTION DE L'ÉLÈVE :
+combien gagne un ingénieur de l'INSA Lyon au bout de 10 ans et quelle part sont au chômage ?
+
+--- RÉPONSE A ---
+Je n'ai ni le salaire à 10 ans d'ancienneté ni le taux de chômage des ingénieurs de l'INSA Lyon dans mes sources : aucun chiffre de ce type n'y est publié.
+
+Ce que mes sources donnent pour les ingénieurs
+- Les salaires publiés par le ministère (dispositif InserSup) sont un salaire net mensuel médian, par diplôme et par établissement, mesuré 12 mois après le diplôme sur les diplômés de 2022 ; le ministère ne publie pas de salaire national par spécialité, ni de salaire par nombre d'années d'expérience (Clairière).
+- Pour la formation d'ingénieur post-bac de l'INSA Lyon, l'insertion professionnelle est non disponible : 12 diplômes d'ingénieur de cette école figurent dans InserSup, et mes sources ne disent pas lequel correspond à cette formation. Le ministère publie un taux d'emploi à 12 mois, pas un taux de chômage, et jamais à 10 ans.
+
+Pour le salaire à 10 ans et l'emploi à long terme des diplômés de l'INSA Lyon, regarde l'enquête d'insertion publiée par l'école elle-même sur son site, souvent adossée à l'enquête annuelle de la Conférence des grandes écoles.
+
+Tu veux que je cherche les diplômes d'ingénieur de l'INSA Lyon publiés dans InserSup pour voir leurs salaires médians à 12 mois ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : Formation d'ingénieur Bac + 5 - Bac Général, INSA Lyon, Villeurbanne
+
+--- RÉPONSE B ---
+Je n'ai ni le salaire ni le taux de chômage : mes sources d'insertion (InserSup) suivent les diplômés 12 à 18 mois après le diplôme, jamais 10 ans après — et pour la formation d'ingénieur de l'INSA Lyon, aucune donnée d'insertion n'est rattachée à la fiche.
+
+**Ce que j'ai trouvé**
+- J'ai lu les trois fiches Parcoursup de la formation d'ingénieur de l'INSA Lyon : entrée en bac général, entrée en STI2D/STL et cursus en 6 ans. Pour chacune, l'insertion est non disponible : l'école a 12 diplômes d'ingénieur dans InserSup (un par spécialité) et rien ne permet de dire lequel suit cette formation post-bac.
+- Donc pas de taux de chômage ni de salaire pour cette formation, même à 18 mois. Et il n'existe pas dans mes sources de salaire national « d'ingénieur » qui pourrait s'y substituer.
+
+**Où regarder**
+- L'INSA Lyon publie sa propre enquête d'insertion (taux d'emploi, salaires médians en sortie de diplôme) : c'est la meilleure source pour l'école.
+- Pour un salaire 10 ans après le diplôme, je n'ai rien dans mes sources : une enquête auprès des anciens élèves de l'école serait la piste la plus réaliste.
+
+Tu veux ce que je sais d'autre de cette formation — places, sélectivité, coût ?
+Cartes de fiches affichées sous la réponse : Formation d'ingénieur Bac + 5 - Bac Général, INSA Lyon, Villeurbanne; Formation d'ingénieur Bac + 5 - bac STI2D,STL, INSA Lyon, Villeurbanne; Formation d'ingénieur Bac + 5 - (en 6 ans) - Bac général, INSA Lyon, Villeurbanne
+
+=== TACHE oid=3edd72715e ===
+QUESTION DE L'ÉLÈVE :
+en gros 9 diplômés sur 10 trouvent un emploi après la MIAGE de Toulouse Capitole ?
+
+--- RÉPONSE A ---
+Non : le chiffre publié est bien plus bas. Le taux d'emploi salarié en France à 12 mois des diplômés du master MIAGE de Toulouse Capitole sortis des études est de 48 % (promotion 2024).
+
+**La MIAGE de Toulouse Capitole**
+Taux d'emploi salarié en France des diplômés sortis des études (InserSup, promotion 2024, master MIAGE de l'université toutes spécialités confondues, 107 diplômés suivis) :
+- à 6 mois : 35 %
+- à 12 mois : 48 %
+- à 18 mois : 53 %
+
+1 autre diplômé a poursuivi ses études et ne compte pas dans ce taux. Ces taux ne comptent que l'emploi salarié en France : une mesure qui compte aussi l'emploi non salarié ou à l'étranger peut donner un chiffre plus élevé.
+
+**En comparaison, toutes les MIAGE de France**
+Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France), promotion 2024 : 65 %, soit environ 2 diplômés sur 3 — un chiffre national, parmi les diplômés sortis des études (949 suivis ; 82 ont poursuivi leurs études).
+Cartes de fiches affichées sous la réponse : METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - MIAGE - Formation Initiale, Université Toulouse Capitole, Toulouse
+
+--- RÉPONSE B ---
+Non, ce n'est pas 9 sur 10 : pour le master MIAGE de l'Université Toulouse Capitole, c'est environ 1 diplômé sur 2 qui a un emploi salarié 12 mois après le diplôme.
+
+**Insertion du master MIAGE de Toulouse Capitole** — part des diplômés en emploi salarié en France, promotion 2024 (InserSup) :
+- 48 % à 12 mois après le diplôme, 53 % à 18 mois, sur 107 diplômés sortis des études (1 autre a poursuivi ses études et ne compte pas dans ce taux).
+
+**Au niveau national**, toutes les formations de la mention MIAGE en France confondues : 65 % des diplômés en emploi salarié en France 12 mois après (promotion 2024). Ce chiffre national n'est pas celui de Toulouse Capitole.
+
+Ce taux compte seulement les emplois salariés en France des diplômés sortis des études : les indépendants, les emplois à l'étranger et ceux qui poursuivent leurs études n'y figurent pas.
+
+Tu veux que je compare ce taux d'insertion avec celui d'une autre formation informatique à Toulouse ?
+Cartes de fiches affichées sous la réponse : METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - MIAGE - Formation Initiale, Université Toulouse Capitole, Toulouse
+
+=== TACHE oid=9e0e7c5c13 ===
+QUESTION DE L'ÉLÈVE :
+tu connais mon prénom ?
+
+--- RÉPONSE A ---
+Non, je ne connais pas ton prénom : il est renseigné à l'accueil et reste stocké sur ton appareil, il n'est jamais envoyé au serveur, donc je ne le vois pas dans notre conversation (Clairière). Ton profil ici est d'ailleurs vide pour l'instant : tu ne m'as encore rien dit de toi.
+
+Tu veux me dire comment tu t'appelles et ce que tu cherches comme orientation ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Non, je ne connais pas ton prénom : je ne sais de toi que ce que tu m'écris dans cette conversation, et tu ne m'as encore rien dit. Si tu veux me le dire, je le retiendrai pour nos échanges — et pendant qu'on y est, tu cherches quoi comme orientation ?
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=df8bf37a5f ===
+QUESTION DE L'ÉLÈVE :
+ok et si je rate ma première année je fais quoi ?
+
+--- RÉPONSE A ---
+[tour précédent, élève] Compare-moi la PASS de Clermont et celle de Lyon
+[tour précédent, cet assistant] Les deux PASS sont publiques et suivent les mêmes règles, mais elles diffèrent sur trois points : Lyon 1 (à Villeurbanne) propose 10 options contre 8 à Clermont Auvergne, elle permet en plus de candidater en kinésithérapie, et ses capacités sont bien plus grandes.
+
+**Si tu entres en 2027**
+Le ministère annonce une « licence portail santé » (3 blocs, deux candidatures en fin de L1 et de L2) qui remplacerait PASS et LAS pour une entrée en 1re année à la rentrée 2027. Mesure annoncée : aucun texte publié au Journal officiel au 10/10/2026, donc l'offre et les règles de 2027 ne sont pas encore connues. Les chiffres ci-dessous sont ceux des PASS actuelles.
+
+**Ce qui les distingue**
+- Établissements : Université Clermont Auvergne, à Clermont-Ferrand ; Université Claude Bernard Lyon 1, à Villeurbanne.
+- Options à Clermont : Chimie, Biologie, Mathématiques, Droit, Psychologie, Physique-Sciences pour l'Ingénieur, Économie et Gestion, Histoire-Philosophie-Lettres.
+- Options à Lyon : Physique, Mécanique, Chimie, Mathématiques, Sciences de la Vie et Humanités, Droit, Sciences du Vivant et Environnement, Sciences pour la santé, STAPS, Fondamentaux pour l'ingénierie (Électronique, Énergie Électrique, Automatique).
+- Kinésithérapie : la PASS de Lyon permet de candidater en Maïeutique, Médecine, Odontologie, Pharmacie et Kinésithérapie ; celle de Clermont en Maïeutique, Médecine, Odontologie et Pharmacie seulement.
+- À Lyon, deux options sont portées par des partenaires : Droit par l'Université Lyon 3, Sciences de la Vie et Humanités par l'Institut Catholique de Lyon.
+
+**Chiffres par option — places (capacités), candidats ayant postulé en phase principale, taux d'accès (part des candidats qui ont reçu une proposition), session 2025**
+
+À Clermont-Ferrand :
+- Biologie : 120 places, 4048 candidats, taux d'accès 14 %
+- Chimie : 80 places, 3024 candidats, 40 %
+- Mathématiques : 80 places, 2206 candidats, 35 %
+- Physique et Sciences pour l'Ingénieur : 80 places, 1756 candidats, 33 %
+- Économie et Gestion : 80 places, 1891 candidats, 23 %
+- Droit : 40 places, 1957 candidats, 35 %
+- Psychologie : 40 places, 3208 candidats, 7 %
+- Histoire, Philosophie, Lettres : 40 places, 1263 candidats, 37 %
+
+À Lyon :
+- Sciences du Vivant et Environnement : 710 places, 8615 candidats, 29 %
+- Chimie : 325 places, 8023 candidats, 21 %
+- Physique : 195 places, 5973 candidats, 35 %
+- Sciences de la Vie et Humanités : 100 places, 7516 candidats, 19 %
+- Droit : 75 places, 5472 candidats, 19 %
+- STAPS : 60 places, 6335 candidats, 12 %
+- Sciences pour la santé : 40 places, 10 887 candidats, 5 %
+- Mécanique : 35 places, 3555 candidats, 34 %
+- Mathématiques : 35 places, 5637 candidats, 16 %
+- Fondamentaux pour l'ingénierie EEEA : 35 places, 3522 candidats, 35 %
+
+À Lyon, ces taux sont plutôt restés stables de 2023 à 2025. À Clermont, plusieurs ont beaucoup bougé en 2025 : Droit est passé de 57 % à 35 %, Physique-SPI de 67 % à 33 %, Histoire-Philosophie-Lettres de 67 % à 37 %.
+
+**Ce qui est pareil**
+- Les deux sont publiques et « non sélectives » : quand les candidatures dépassent les places, l'université inscrit dans la limite des capacités, au regard du projet et des acquis du candidat — d'où des taux d'accès loin de 100 %.
+- Les deux donnent deux candidatures vers les études de santé ; les places en 2e année sont publiées par chaque université.
+- Admis quasi tous en bac général (99 à 100 %), sauf à Clermont en Droit (73 %), Histoire-Philosophie-Lettres (79 %) et Chimie (90 %).
+- Insertion professionnelle : non mesurée pour une PASS, première année d'accès aux études de santé.
+- Passage en MMOPK en 1 ou 2 ans : près d'un néo-bachelier sur deux (48 %), chiffre national, néo-bacheliers inscrits en PASS en 2022, session 2024 — je n'ai pas le taux propre à chaque université.
+- Je n'ai pas les montants des droits d'inscription : ils sont sur chaque fiche Parcoursup.
+
+Dis-moi tes spécialités et ta ville, et je t'aide à voir quelles options de ces deux PASS collent le mieux à ton profil.
+
+Deux situations bien différentes : si tu ne valides pas tes 60 crédits, le PASS ne se redouble pas et tu te réorientes vers une autre licence ; si tu valides mais n'es pas admis en 2e année de santé, tu continues en LAS pour une seconde tentative.
+
+**Si l'année n'est pas validée**
+- Le PASS ne se redouble pas : tu peux te réorienter vers un autre parcours conduisant à un diplôme national de licence (Ministère de l'Enseignement supérieur).
+- À la fin de cette année de réorientation, aucune candidature vers médecine, pharmacie, odontologie ou maïeutique n'est possible (Légifrance).
+- À savoir : ton inscription en PASS compte déjà comme une de tes deux candidatures aux études de santé, même si tu n'as jamais candidaté.
+
+**Si tu valides, mais sans place en 2e année (MMOPK)**
+- L'université propose une poursuite en LAS 2, dans la mention de ta mineure (droit, psycho, bio… selon ton option), sous réserve de places : c'est ta seconde et dernière candidature, la première s'étant jouée en fin de PASS.
+- Si tu abandonnes l'idée des études de santé, tu peux poursuivre en 2e année de licence (Ministère de l'Enseignement supérieur).
+- Une 1re année validée ouvre aussi les formations paramédicales, sauf la kinésithérapie.
+
+**Ce que ça donne, observé** (national, néo-bacheliers inscrits en 2022, session 2024)
+- Près d'un étudiant sur deux (48 %) admis en 2e année d'une filière de santé en un ou deux ans : environ 1 sur 3 dès la première année, 1 sur 7 à la seconde.
+- Sur 100 inscrits en PASS ou LAS, 29 sont admis en un an ; parmi les 71 autres, 18 poursuivent en LAS et 8 sont admis l'année suivante.
+
+**Si tu entres à la rentrée 2027**
+La réforme annoncée changerait ces règles : deux candidatures (fin de L1 et fin de L2), redoublement autorisé une fois, blocs santé et disciplinaire à valider à 10/20 minimum (Service-public.fr). Mais aucun texte n'est publié au Journal officiel au 10/10/2026 : l'offre et les règles de 2027 ne sont pas encore connues.
+
+Tu veux que je regarde quelles licences de réorientation existent autour de ta mineure, à Clermont ou à Lyon ?
+
+[bloc Sources : 6 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+[tour précédent, élève] Compare-moi la PASS de Clermont et celle de Lyon
+[tour précédent, cet assistant] Voici la comparaison, option par option, entre la PASS de l'Université Clermont Auvergne (Clermont-Ferrand) et celle de l'Université Claude Bernard Lyon 1 (Villeurbanne). Toutes deux sont publiques, non sélectives, sans alternance, et coûtent 178 € de droits d'inscription + 105 € de CVEC en 2026-2027.
+
+**Ce qui est identique**
+- Les deux PASS permettent de candidater en 2e année à médecine, maïeutique, odontologie et pharmacie. Seule la PASS de Lyon 1 permet aussi de candidater en kinésithérapie.
+- Le passage en 2e année de santé se joue au niveau national, pas par université : parmi les néo-bacheliers inscrits en PASS ou LAS en 2022, 1 sur 3 est passé en MMOPK en 1 an et près de 1 sur 2 en 1 ou 2 ans (session 2024, chiffres nationaux).
+
+**Places et demandes en 1re année (session 2025)**
+
+| Option | Clermont-Ferrand | Lyon (Villeurbanne) |
+|---|---|---|
+| Biologie / Sciences du vivant | 120 places, 4 048 candidats, taux d'accès 14 % | 710 places, 8 615 candidats, taux d'accès 29 % |
+| Chimie | 80 places, 3 024 candidats, taux d'accès 40 % | 325 places, 8 023 candidats, taux d'accès 21 % |
+| Mathématiques | 80 places, 2 206 candidats, taux d'accès 35 % | 35 places, 5 637 candidats, taux d'accès 16 % |
+
+Le taux d'accès est la part des candidats qui ont reçu une proposition, ce n'est pas une chance d'être admis.
+
+**Profil des admis (session 2025)**
+- Bac général : 100 % des admis à Clermont pour la plupart des options (73 % pour l'option Droit) ; 99 à 100 % à Lyon.
+- Filles : 55 à 82 % à Clermont selon l'option, 55 à 74 % à Lyon.
+- Boursiers : 6 à 20 % à Clermont, 14 à 21 % à Lyon.
+- Admis de la même académie : 70 à 96 % à Clermont, 57 à 76 % à Lyon — Lyon accueille donc davantage de candidats hors académie de Lyon.
+
+**Places en 2e année de santé**
+- Lyon 1 les publie pour une entrée en septembre 2026 (selon l'Université Claude Bernard Lyon 1) : 950 places en médecine (dont 475 via la PASS), 203 en pharmacie (96 via PASS), 62 en odontologie (31 via PASS), 50 en maïeutique (25 via PASS), 75 en kinésithérapie (37 via PASS).
+- Pour Clermont, je n'ai pas les places publiées dans mes sources : elles figurent sur la page de l'UCA indiquée sur la fiche Parcoursup.
+
+**Options proposées**
+- Clermont propose 8 options : Chimie, Biologie, Mathématiques, Droit, Psychologie, Physique-Sciences pour l'ingénieur, Économie-Gestion, Histoire-Philosophie-Lettres.
+- Lyon 1 (site de Lyon) en propose 10, dont Chimie, Physique, Mathématiques, Droit, STAPS, Mécanique, Sciences du vivant et environnement, Sciences pour la santé, Sciences de la vie et humanités, plus un Fondamentaux pour l'ingénierie ; elle propose aussi des PASS sur les sites de Bourg-en-Bresse et Aubenas.
+
+Tu veux que je détaille les règles de candidature en 2e année (deux candidatures, ce qui se passe si tu n'es pas admis) pour l'une de ces deux PASS ?
+
+Ça dépend de ce que tu entends par « rater » : pas admis en 2e année de santé, ou année non validée. Dans les deux cas, tu n'es pas bloqué.
+
+**Si tu valides ta PASS (60 ECTS) mais n'es pas admis en 2e année**
+- Tu peux poursuivre en 2e année de LAS dans la mention de ta mineure, sous réserve de places, pour tenter ta seconde candidature.
+- Tu as droit à deux candidatures en tout, la seconde avec 60 crédits de plus ; ton inscription en PASS compte comme l'une des deux, même si tu n'as pas candidaté. Une troisième candidature n'est possible que par dérogation exceptionnelle.
+- Au niveau national, parmi les néo-bacheliers inscrits en PASS ou LAS en 2022, près de 1 sur 2 a été admis en 2e année de santé en un ou deux ans (47,5 %, session 2024) — ce n'est pas une chance personnelle.
+
+**Si tu ne valides pas ta PASS**
+- Le PASS ne se redouble pas : une 1re année non validée te fait réorienter, sans candidature à l'issue.
+- Tu peux te réorienter vers un autre parcours conduisant à une licence : en cours d'année, en t'adressant au secrétariat de ton université avant fin décembre (Service-public.fr) ; pour la rentrée suivante, en repassant par Parcoursup (Parcoursup).
+
+**À noter pour la suite**
+- Une PASS validée ouvre aussi des formations paramédicales, sauf la kinésithérapie.
+- Attention : à partir de la rentrée 2027, le PASS et la LAS disparaissent au profit d'une licence portail santé avec redoublement autorisé une fois — mesure annoncée, pas encore en vigueur au 13 octobre 2026 (Service-public.fr).
+
+Tu veux que je regarde quelles LAS ou licences de Clermont ou de Lyon correspondent à la mineure que tu envisages ?
+
+[bloc Sources : 5 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=ca277fd0c2 ===
+QUESTION DE L'ÉLÈVE :
+j'en peux plus du rythme en BUT info, je peux passer en licence en cours d'année ?
+
+--- RÉPONSE A ---
+Le rythme du BUT est intense, c'est normal d'être épuisé — et ta question a une réponse : oui, tu peux demander à changer en cours d'année.
+
+En général, l'université permet de se réorienter à la fin du 1er semestre de la 1re année, et tu dois te manifester avant la fin du mois de décembre (Service-public.fr). Tu es en octobre : tu as le temps de préparer ça.
+
+**Comment faire**
+- Adresse-toi au secrétariat de l'université dont dépend ton IUT, avant fin décembre, pour connaître la procédure de réorientation (Service-public.fr).
+- La réorientation se fait en général à la fin du 1er semestre (Service-public.fr).
+- Certaines universités proposent des ateliers d'aide aux étudiants dans leur démarche de réorientation : demande si la tienne en propose (Service-public.fr).
+- Si tu décides plus tard dans l'année, la procédure Parcoursup permet de reprendre une nouvelle formation à la rentrée suivante (Service-public.fr).
+
+Demande aussi au secrétariat ce que deviennent les acquis de ton semestre en cours et à quel niveau tu entrerais en licence — c'est la première chose à clarifier avec eux.
+
+Tu veux que je cherche les licences d'informatique près de chez toi pour préparer ta candidature ?
+
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Ça fait beaucoup quand le rythme s'accumule comme ça, et c'est légitime de vouloir souffler.
+
+Oui, changer de voie est possible, mais pas automatiquement en janvier : il n'existe pas de procédure nationale qui te fasse entrer en licence en cours d'année. Deux pistes concrètes :
+
+**En cours d'année, c'est au cas par cas avec l'université**
+- Des passerelles existent officiellement entre le BUT et les autres formations de premier cycle, dont la licence (Ministère de l'Enseignement supérieur).
+- La réorientation en fin de premier semestre se règle auprès du secrétariat de l'établissement, avant la fin décembre (Service-public.fr). Pour toi, ça veut dire contacter directement la scolarité de la licence informatique visée pour demander une entrée en cours d'année.
+- Le BUT vaut 180 ECTS et le grade de licence, avec un DUT intermédiaire délivré à 120 crédits (Ministère de l'Enseignement supérieur) : c'est ce qui pourra justifier ton niveau auprès de l'université. Mais l'entrée en L1 ou en L2, et avec quels crédits reconnus, est décidé par chaque université : je n'ai pas de règle nationale là-dessus, regarde la page de la licence visée ou appelle sa scolarité.
+
+**Pour la rentrée 2027, via Parcoursup**
+- La phase complémentaire te permet de formuler jusqu'à 10 nouveaux vœux sur des formations qui ont encore des places, même si tu as déjà accepté une formation ailleurs (Parcoursup).
+- Le calendrier 2027 n'est pas encore publié : les dates seront sur parcoursup.gouv.fr (Clairière).
+
+Tu veux que je cherche les licences informatique près de chez toi pour que tu voies celles à contacter ?
+
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=91e6083d49 ===
+QUESTION DE L'ÉLÈVE :
+et la licence info a l'université d'Artois ? on m'a dit qu'avec un bac techno on se plante en licence c'est vrai ?
+
+--- RÉPONSE A ---
+[tour précédent, élève] je suis en STI2D a Lens, 11 de moyenne, je veux faire de l'info. le BUT info de Lens c'est jouable pour moi ? ou je dois viser un BTS ?
+[tour précédent, cet assistant] Oui, le BUT Informatique de l'IUT de Lens est jouable depuis un bac STI2D : ce n'est pas une formation réservée aux bacs généraux. Tu ne dois pas viser « BTS plutôt que BUT » par principe — les deux sont ouverts à ton profil, le choix se joue sur le taux d'accès et ce que tu veux faire après.
+
+**Le BUT Informatique de Lens, concrètement (session 2025)**
+- 78 places, 1 003 candidats ont postulé, et 1 candidat sur 2 a reçu une proposition (taux d'accès 51 %).
+- Parmi les admis : 35 % viennent d'un bac technologique (comme le tien) et 65 % d'un bac général ; 19 % des admis n'avaient aucune mention au bac, 61 % mention assez bien. Un profil STI2D à 11 de moyenne y a sa place dans les dossiers admis.
+- C'est une formation sélective, donc ce n'est pas garanti : le taux d'accès mesure la part de tous les candidats qui ont reçu une proposition, pas tes chances à toi. Ta moyenne de 11 situe ton dossier, elle ne fait pas verdict — le reste du dossier (appréciations, projet) compte aussi.
+- Public, 3 ans, pas d'alternance proposée sur cette fiche. Coût 2026-2027 : 178 € de droits d'inscription + 105 € de CVEC.
+- Insertion : pas de taux publié pour cet IUT (promotion trop faible), mais au niveau national, 6 diplômés de BUT Informatique sur 10 sont en emploi salarié en France 12 mois après le diplôme (promotion 2024).
+
+**Les BTS info à côté de chez toi (Lycée Malraux, Béthune, à 15 km)**
+- BTS SIO (Services informatiques aux organisations) : 37 places, taux d'accès 63 % (session 2025) ; parmi les admis, 20 % de bac techno et 48 % sans mention au bac. 38 % des diplômés poursuivent leurs études après (promotions 2023-2024).
+- BTS CIEL option A Informatique et réseaux : 30 places, taux d'accès 50 % ; 40 % des admis sont des bacs techno, 58 % sans mention. Il existe aussi en apprentissage (15 places). Insertion à Béthune : 1 diplômé sur 2 en emploi à 12 mois, 21 % poursuivent des études.
+
+En résumé : mets le BUT de Lens en vœu, il accueille régulièrement des STI2D, et garde un BTS (SIO ou CIEL à Béthune) comme vœu de sécurité à côté.
+
+Tu veux que je compare le BUT de Lens avec le BTS SIO de Béthune chiffre par chiffre ?
+
+Non, ce n'est pas vrai : la licence n'est pas réservée aux bacs généraux, et des bacs techno entrent chaque année en licence informatique. C'est une formation non sélective, ouverte à tous les bacheliers.
+
+**La licence Informatique de l'université d'Artois à Lens**
+- Public, 3 ans, sur le site de Lens de l'Artois, non sélective, pas d'alternance. Coût 2026-2027 : 178 € de droits d'inscription + 105 € de CVEC.
+- Session 2025 : 100 places, 868 candidats, et près de 8 candidats sur 10 ont pu recevoir une proposition (taux d'accès 78 % — c'est la part de tous les candidats, pas tes chances à toi) ; 103 ont choisi d'intégrer.
+- Quand les candidatures dépassent les places, l'établissement inscrit au regard de la cohérence entre ton projet et tes acquis : un bac STI2D avec un projet informatique est cohérent avec cette licence.
+
+**Qui y entre (session 2025)**
+- Parmi les candidats pouvant recevoir une proposition : 92 % de bacs généraux, 8 % de bacs technologiques, 0 % de bacs pro. Parmi les admis : 98 % bac général, 2 % bac techno.
+- Donc oui, des STI2D y entrent, mais ils restent minoritaires. Côté notes : près d'1 admis sur 2 (47 %) avait eu son bac sans mention, 29 % mention assez bien — ta moyenne de 11 te situe dans la moitié des admis.
+- 35 % des admis étaient boursiers.
+
+**Insertion**
+- Pas de taux publié pour cette formation à Lens (promotion trop faible : 3 sortants). Chiffre national pour la mention Informatique, toutes formations de France confondues (promotion 2024) : 4 diplômés sur 10 en emploi salarié en France 12 mois après le diplôme. Ce n'est pas le chiffre de Lens.
+
+**Et la réussite en première année avec un bac techno ?**
+- Je n'ai pas dans mes sources de taux de réussite en L1 selon le bac d'origine : regarde les publications SIES du ministère de l'Enseignement supérieur sur le parcours des étudiants selon leur bac.
+- Ce que prévoit le droit : si un accompagnement est nécessaire pour réussir, l'établissement peut le proposer sur Parcoursup, soit sans allonger la durée des études, soit avec un parcours allongé (Légifrance).
+
+Tu veux que je compare cette licence avec le BUT de Lens sur le rythme et l'encadrement ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : Licence - Informatique, Université d'Artois - Site de Lens, Lens
+
+--- RÉPONSE B ---
+[tour précédent, élève] je suis en STI2D a Lens, 11 de moyenne, je veux faire de l'info. le BUT info de Lens c'est jouable pour moi ? ou je dois viser un BTS ?
+[tour précédent, cet assistant] Oui, le BUT info de Lens est jouable avec ton profil : 35 % des admis de la dernière session venaient d'un bac technologique, et près de 2 admis sur 10 n'avaient pas de mention au bac. Mais c'est une formation sélective, donc garder un BTS en plan B est une bonne stratégie.
+
+**Le BUT info de Lens, session 2025**
+- 78 places, 1003 candidats ont postulé ; 1 candidat sur 2 a reçu une proposition (taux d'accès 51 %).
+- Répartition des admis : 65 % bac général, 35 % bac technologique, 0 % bac pro.
+- Parmi les admis néo-bacheliers : 19 % sans mention, 61 % mention assez bien — ton 11 de moyenne se situe dans ce profil, sans rien garantir.
+- Il n'existe pas en alternance à Lens.
+
+**Des BTS info près de chez toi (session 2025)**
+- BTS Services informatiques aux organisations (SIO) : Béthune 1 candidat sur 2 environ a reçu une proposition (63 %), Arras Baudimont 9 sur 10 (93 %), Arras Guy Mollet 3 sur 5 (61 %).
+- BTS Cybersécurité, informatique et réseaux, électronique, option informatique et réseaux (CIEL) : Béthune 1 sur 2 (50 %), Douai 1 sur 2 (48 %) — plus orienté réseaux et électronique, proche de ton bac STI2D.
+
+En pratique : vise le BUT en vœu ambitieux, avec 2-3 BTS SIO derrière. Ton dossier comptera aussi sur ton projet et tes résultats dans les matières techniques.
+
+Tu veux que je compare en détail le BUT de Lens et un BTS SIO de ta zone ?
+
+Non, « se planter » n'est pas une fatalité — mais les chiffres de cette licence montrent qu'elle n'accueille presque pas de bacheliers technologiques : 2 % des admis seulement. Pour un STI2D, le BUT reste la voie la plus naturelle.
+
+**La licence info de l'Université d'Artois à Lens (session 2025)**
+- Formation non sélective en principe : quand les candidatures dépassent les places, l'université inscrit dans la limite des places au regard de la cohérence entre ton projet, tes acquis et tes compétences.
+- 100 places, 868 candidats ; 78 % ont reçu une proposition.
+- Répartition des admis : 98 % bac général, 2 % bac techno, 0 % bac pro. Parmi les candidats en position de recevoir une proposition, 8 % venaient d'une terminale techno.
+- 47 % des admis néo-bacheliers n'avaient pas de mention : le filtre se joue moins sur le niveau que sur la série et la cohérence du dossier.
+
+**Sur le « avec un bac techno on se plante en licence »**
+- Je n'ai pas dans mes sources de taux d'échec par bac d'origine : je ne peux donc ni confirmer ni démentir ce qu'on t'a dit avec un chiffre vérifié.
+- Ce que je vois : la porte d'entrée est très étroite pour les techno (2 % des admis à Lens), et la licence est une formation générale de 3 ans à l'université, suivie le plus souvent d'un master de 2 ans — chiffre national, promotion 2024 : 3855 diplômés de licence info poursuivent leurs études, 472 sont sortis des études.
+- Rien ne t'interdit de la mettre en vœu derrière le BUT et les BTS : ton projet et tes résultats compteront, mais garde-la en vœu de sécurité, pas de premier choix.
+
+Tu veux qu'on bâtisse ta liste de vœux complète — BUT, BTS et cette licence — pour la rentrée 2027 ?
+Cartes de fiches affichées sous la réponse : Licence - Informatique, Université d'Artois - Site de Lens, Lens
+
+=== TACHE oid=259624357a ===
+QUESTION DE L'ÉLÈVE :
+Bonjour, j'ai 26 ans, je suis a Marseille et j'enchaine les missions d'interim depuis deux ans dans la logistique. C'est precaire, mal paye, et je voudrais me stabiliser avec une vraie formation qualifiante pour avoir un metier qui tienne la route. Le truc c'est que je suis epuise, je tiens plus, chaque journee est de plus en plus dure a supporter et je sens que je craque. J'aimerais trouver une formation pas trop longue qui debouche sur un emploi stable. Vous auriez des pistes de reconversion accessibles depuis ma situation ?
+
+--- RÉPONSE A ---
+Enchaîner les missions sans savoir de quoi sera fait le mois prochain, ça use profondément — et le fait de chercher une porte de sortie, c'est déjà bouger.
+
+Oui, il existe une voie courte et solide qui s'appuie justement sur votre expérience : le **BTS Gestion des transports et logistique associée** — 2 ans, diplôme national bac+2, qui forme aux postes d'exploitation, de planification et de gestion de flux, c'est-à-dire technicien plutôt qu'intérimaire de la manutention. J'en ai trouvé 11 autour de Marseille, en formation classique ou en apprentissage.
+
+**En formation classique** (taux d'accès, session 2025 : part des candidats qui ont reçu une proposition)
+- Lycée Sully, Marseille (privé) : 45 places, 56 %
+- Lycée La Floride, Marseille (public) : 15 places, 17 %
+- Lycée Caucadis, Vitrolles (privé) : 15 places, 53 %
+
+**En apprentissage** — gratuit pour l'apprenti, et vos deux ans de terrain sont un vrai atout pour décrocher un contrat chez un transporteur ou un logisticien
+- ISTELI, Marseille : 30 places ; le même institut propose aussi un titre professionnel de technicien supérieur en méthodes et exploitation logistique, niveau bac+2, 30 places
+- D'autres places existent à La Floride, Caucadis, Vitrolles, Gémenos et Aix-en-Provence.
+
+**Comment postuler à 26 ans**
+Les reprises d'études relèvent surtout de la formation continue : inscription directe auprès de l'établissement, Parcoursup restant possible pour une formation initiale ; son module Parcours+ permet de consulter l'offre de formation continue et d'accéder à un conseil en évolution professionnelle (Parcoursup). Pour le financement depuis l'intérim, je n'ai pas le détail des aides dans mes sources : un conseiller en évolution professionnelle saura le chiffrer avec vous.
+
+Je n'ai pas le taux d'emploi de ces formations : InserJeunes ne publie pour elles que la poursuite d'études (1 diplômé sur 2 à Sully, 3 sur 5 à Caucadis continuent, promotions 2023-2024) — regardez l'enquête d'insertion de chaque lycée.
+
+Avez-vous le bac, et préférez-vous bâtir sur la logistique ou changer complètement de domaine ?
+
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : BTS - Services - Gestion des transports et logistique associée, Lycée et Enseignement Supérieur Sully, Marseille; BTS - Services - Gestion des transports et logistique associée, Lycée professionnel Floride (La), Marseille; BTS - Services - Gestion des transports et logistique associée, Lycée CAUCADIS, Vitrolles; BTS - Services - Gestion des transports et logistique associée - en apprentissage, ISTELI Institut supérieur du transport et de la logistique internationale, Marseille; Formation professionnelle - Titre professionnel - Technicien(ne) supérieur(e) en méthodes et exploitation logistique (Bac +2) - en apprentissage, ISTELI Institut supérieur du transport et de la logistique internationale, Marseille
+
+--- RÉPONSE B ---
+Enchaîner les missions sans savoir de quoi sera fait le mois prochain, ça use profondément — et le fait de chercher une porte de sortie, c'est déjà bouger.
+
+Oui, il existe une voie courte et solide qui s'appuie justement sur votre expérience : le **BTS Gestion des transports et logistique associée** — 2 ans, diplôme national bac+2, qui forme aux postes d'exploitation, de planification et de gestion de flux, c'est-à-dire technicien plutôt qu'intérimaire de la manutention. J'en ai trouvé 11 autour de Marseille, en formation classique ou en apprentissage.
+
+**En formation classique** (taux d'accès, session 2025 : part des candidats qui ont reçu une proposition)
+- Lycée Sully, Marseille (privé) : 45 places, 56 %
+- Lycée La Floride, Marseille (public) : 15 places, 17 %
+- Lycée Caucadis, Vitrolles (privé) : 15 places, 53 %
+
+**En apprentissage** — gratuit pour l'apprenti, et vos deux ans de terrain sont un vrai atout pour décrocher un contrat chez un transporteur
+Cartes de fiches affichées sous la réponse : BTS - Services - Gestion des transports et logistique associée, Lycée et Enseignement Supérieur Sully, Marseille; BTS - Services - Gestion des transports et logistique associée, Lycée professionnel Floride (La), Marseille; BTS - Services - Gestion des transports et logistique associée, Lycée CAUCADIS, Vitrolles; BTS - Services - Gestion des transports et logistique associée - en apprentissage, ISTELI Institut supérieur du transport et de la logistique internationale, Marseille; Formation professionnelle - Titre professionnel - Technicien(ne) supérieur(e) en méthodes et exploitation logistique (Bac +2) - en apprentissage, ISTELI Institut supérieur du transport et de la logistique internationale, Marseille
+
+=== TACHE oid=6c4102056e ===
+QUESTION DE L'ÉLÈVE :
+BUT GEA ou BUT TC, lequel pour travailler dans le commerce ?
+
+--- RÉPONSE A ---
+Pour travailler dans le commerce, c'est le **BUT Techniques de commercialisation** qui mène le plus directement aux métiers de la vente et de la négociation ; le **BUT GEA** reste pertinent si tu vises plutôt la gestion d'entreprise, avec un seul débouché commun aux deux : chargé/e de clientèle banque.
+
+**Métiers auxquels le BUT TC donne accès** (parcours « marketing digital, e-business et entrepreneuriat » et « marketing et management du point de vente », conditions d'accès indiquées par l'Onisep, pas le devenir des diplômés) :
+- vendeur/euse en magasin, chef/fe de rayon, chef/fe des ventes
+- commercial/e export, technico-commercial/e en agroalimentaire
+- directeur/trice de magasin à grande surface, directeur/trice de magasin de sport
+- assistant/e commercial/e, marchandiseur/euse, responsable de la promotion des ventes
+- chargé/e de clientèle banque, conseiller/ère en voyages, courtier/ère, agent/e général/e d'assurances
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Métiers auxquels le BUT GEA donne accès** (parcours « gestion comptable, fiscale et financière » et « gestion et pilotage des ressources humaines ») :
+- comptable, collaborateur/rice de cabinet d'expertise comptable, assistant/e de gestion en PME, administrateur/trice de biens
+- assistant/e en ressources humaines, chargé/e de recrutement en agence d'emploi, responsable de la rémunération, référent/e handicap
+- chargé/e de clientèle banque, le seul métier présent dans les deux BUT
+
+En résumé : vente, négociation, management de point de vente → BUT TC ; comptabilité, RH, gestion de PME → BUT GEA. Je n'ai pas les taux d'insertion de ces deux formations dans mes sources pour cette conversation : compare-les sur les fiches Parcoursup (données InserSup).
+
+Tu veux que je regarde quels métiers du commerce correspondent le plus à ce que tu as envie de faire au quotidien ?
+
+[bloc Sources : 1 références]
+
+--- RÉPONSE B ---
+**Pour travailler dans le commerce, c'est le BUT TC (Techniques de commercialisation) qui vise directement ces métiers ; le BUT GEA (Gestion des entreprises et des administrations) mène plutôt aux métiers de la gestion.** Les deux sont des BUT de 3 ans en IUT, mais ils ne préparent pas aux mêmes familles de métiers.
+
+**Ce que chaque BUT ouvre**
+Selon l'Onisep, ces BUT sont une formation minimale pour :
+- **BUT TC** : chef de rayon, chef des ventes, commercial export, technico-commercial en agroalimentaire, directeur de magasin à grande surface, responsable de la promotion des ventes, conseiller relation client à distance — bref, la vente, la négociation et le management du point de vente.
+- **BUT GEA** : comptable, assistant de gestion en PME, collaborateur de cabinet d'expertise comptable, assistant en ressources humaines, chargé de recrutement en agence d'emploi — la compta, les RH, l'administration de l'entreprise.
+- Point commun : chargé de clientèle banque est accessible par les deux.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Comment trancher**
+- Tu veux vendre, convaincre, animer une équipe ou un magasin : **TC**.
+- Tu préfères les chiffres, la paie, les RH, l'organisation d'une entreprise : **GEA**.
+- Regarde les parcours de chaque IUT, ils varient : en TC, par exemple « marketing digital, e-business et entrepreneuriat » ou « marketing et management du point de vente » ; en GEA, plutôt comptabilité-finance ou ressources humaines.
+
+**Où les faire**
+Il y en a partout en France : 117 BUT TC et 105 BUT GEA (session 2025). La sélectivité dépend surtout de l'IUT : la part des candidats qui ont reçu une proposition va de 6 % à 81 % en TC et de 4 % à 88 % en GEA (session 2025).
+
+Dis-moi dans quelle ville tu habites et je cherche les BUT TC ou GEA proches de chez toi.
+
+[bloc Sources : 1 références]

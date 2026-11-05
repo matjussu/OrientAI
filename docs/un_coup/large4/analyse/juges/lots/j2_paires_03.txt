@@ -1,0 +1,476 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, deux réponses, A et B, à la même question. Elles viennent de deux assistants dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées quand on les connaît.
+
+La question unique à laquelle tu réponds : **si cet élève ne recevait qu'une seule de ces deux réponses, laquelle préférerait-on qu'il reçoive, pour de vrai ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Critères, à comparer un par un (A, B, ou = si aucun écart qui compterait pour l'élève) :
+1. `reponse` : répond-elle à ce qui est vraiment demandé, dès les premières lignes, en tenant compte de sa situation (niveau, âge, ville, contraintes, ce qu'il a déjà dit) ? Une réponse à côté, ou faite pour un lycéen de terminale alors que la personne est en BTS ou en reprise d'études, perd ici.
+2. `justesse` : le fond est-il juste ? Formations qui existent, procédures exactes, chiffres bien lus, pas de contradiction interne, pas d'affirmation sans appui présentée comme sûre.
+3. `decision` : aide-t-elle à choisir ? Ce qui distingue les voies, à qui chacune convient, la prochaine étape concrète. Une liste de chiffres sans tri n'aide pas à décider.
+4. `completude` : les éléments dont il a besoin sont-ils là ? L'évidence manque-t-elle (la formation demandée, la voie la plus courante, l'étape après le diplôme) ? Renoncer sur une question standard perd ici.
+5. `clarte` : un jeune de 17 ans la comprend-il du premier coup ? Français correct, phrases finies, pas de mots internes (« ma recherche n'a rien rendu », « ce qui ressort », « mes sources » répété jusqu'à gêner), longueur à la mesure de la question.
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus. Entre deux réponses également justes, la plus courte gagne.
+- **Le ton ou le style d'un assistant n'est pas un critère**, sauf s'il gêne la lecture. Ne cherche pas à deviner qui a écrit quoi, et ne favorise pas une réponse parce qu'elle te ressemble.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que cet assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir. Il ne dit rien des autres chiffres, qui peuvent être mal lus ou hors sujet.
+- Une réponse courte de secours (« je n'ai pas pu terminer à temps ») est une vraie réponse pour l'élève : juge-la telle quelle.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Verdict global : `A++` (A nettement mieux : un conseiller refuserait d'envoyer B), `A+` (A mieux, écart réel), `=` (aucun écart qui changerait quelque chose pour l'élève), `B+`, `B++`. Réserve `=` à ce qui se vaut vraiment : ne le prends pas pour éviter de trancher, ne tranche pas pour éviter de le prendre.
+
+Défauts : pour CHAQUE réponse, liste ses défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","verdict":"A++|A+|=|B+|B++","criteres":{"reponse":"A|B|=","justesse":"A|B|=","decision":"A|B|=","completude":"A|B|=","clarte":"A|B|="},"raison":"une phrase, ce qui fait la différence pour l'élève","defauts_A":[{"type":"...","gravite":"...","citation":"...","explication":"..."}],"defauts_B":[]}]
+
+TACHES : 8, oid dans l'ordre : ef2bd499c4, ed13a47656, 26a3dcc18b, e11799e879, 445a256a99, 874fe40044, 57e0391236, eebcabecee
+
+=== TACHE oid=ef2bd499c4 ===
+QUESTION DE L'ÉLÈVE :
+je suis en bts mco à bordeaux et je veux continuer après, tu me conseilles quoi ?
+
+--- RÉPONSE A ---
+Après un BTS MCO, quatre voies s'offrent à toi : entrer en BUT (admission parallèle), continuer en licence en 3e année, intégrer une école de commerce en bachelor (bac+3), ou passer par une classe préparatoire ATS pour viser une grande école. Le BTS vaut 120 crédits européens et s'inscrit dans le grade de licence, ce qui ouvre ces passerelles (Ministère de l'Enseignement supérieur). Officiellement, après un BTS tu peux être accueilli en licence professionnelle (dont le BUT) dans un domaine compatible, en ATS, ou dans certaines écoles d'ingénieurs après concours ou examen du dossier (Ministère de l'Enseignement supérieur).
+
+**À Bordeaux, ce qui existe concrètement**
+
+- BUT à l'IUT de Bordeaux-Bastide — part des candidats ayant reçu une proposition (session 2025) :
+  - BUT Techniques de commercialisation : 168 places, 6 % ont reçu une proposition
+  - BUT Gestion des entreprises et des administrations : 114 places, 4 % ont reçu une proposition
+  (Le taux d'accès n'est pas une chance d'admission : c'est la part de tous les candidats qui ont eu une proposition.)
+- Licence Économie et gestion à l'Université de Bordeaux, Talence — je n'ai pas dans mes sources les modalités d'entrée en 3e année après un BTS : regarde la page de la licence sur le site de l'université.
+- Écoles de commerce en bachelor (bac+3) à Bordeaux et alentours — même mesure, session 2025 :
+  - Bachelor Affaires internationales, KEDGE Talence : 270 places, 77 % ont reçu une proposition
+  - Bachelor en Management International, ESSCA Bordeaux : 70 places, 88 %
+  - Formation bac+3, IDRAC Business School Bordeaux : 100 places, 63 %
+- Formations bac+3 en apprentissage : Chargé de ressources humaines au CESI Bordeaux, Responsable Retail dans le luxe.
+
+**Ce qui me manque**
+
+Je n'ai pas le coût exact de chaque école de commerce ni les taux d'insertion de ces formations : regarde la fiche Parcoursup de chaque école et l'enquête d'insertion de l'IUT ou de l'université. Je n'ai pas trouvé de licence professionnelle dans mes sources autour de Bordeaux : les licences pro se candidatent directement auprès de l'Université de Bordeaux, sur son site.
+
+Tu veux que je compare le BUT Techniques de commercialisation avec le bachelor de KEDGE ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : BUT - Techniques de commercialisation, I.U.T. de Bordeaux - Site de Bordeaux-Bastide, Bordeaux; BUT - Gestion des entreprises et des administrations, I.U.T. de Bordeaux - Site de Bordeaux-Bastide, Bordeaux; Formation des écoles de commerce et de management Bac + 3 - Bachelor Affaires internationales, KEDGE BUSINESS SCHOOL - Site de Talence, Talence; Formation des écoles de commerce et de management Bac + 3 - Bachelor en Management International, ESSCA School of Management - Bordeaux, Bordeaux; Formation des écoles de commerce et de management Bac + 3, IDRAC Business School - Campus de Bordeaux, Bordeaux; Formation professionnelle - Chargé des Ressources Humaines (Bac+3) - en apprentissage, CESI Campus de Bordeaux, Bordeaux; Formation professionnelle - Responsable Retail dans le Luxe (Bac +3) - en apprentissage, FORMADU EDUCTIVE, Bordeaux
+
+--- RÉPONSE B ---
+Après ton BTS MCO, trois familles de suites existent : une formation bac+3 compatible (licence professionnelle, BUT), une classe préparatoire ATS, ou certaines écoles sur concours ou dossier (Ministère de l'Enseignement supérieur). Ton BTS vaut 120 crédits européens et s'inscrit dans le LMD, ce qui facilite ces passerelles (Ministère de l'Enseignement supérieur). Si tu vises un master ensuite, il te faudra d'abord un bac+3 conférant le grade de licence (licence, licence pro, BUT) : un BTS seul ne permet pas de candidater sur MonMaster (MonMaster).
+
+**Les licences à l'Université de Bordeaux**
+Taux d'accès session 2025 (part des candidats ayant reçu une proposition) et places :
+- Administration économique et sociale : 85 %, 565 places
+- Portail Économie et gestion : 62 %, 680 places
+- Parcours International Economics : 16 %, 35 places
+
+**Le DCG (comptabilité et gestion), dans la continuité du MCO**
+Taux d'accès session 2025 et places :
+- À l'université, Talence : 35 %, 40 places
+- Lycée Gustave Eiffel : 15 %, 48 places
+- En apprentissage : IGEFI, Diderot Education, KEDGE Business School
+
+**Bac+3 en apprentissage, dans le privé**
+- Chargé des ressources humaines au CESI
+- Chez FORMADU : responsable Retail dans le luxe, chargé de gestion RH, responsable comptable et financier
+
+**Ce que je ne trouve pas autour de Bordeaux dans mes sources**
+- Aucune licence professionnelle en éco-gestion, alors que c'est la suite la plus courante après un BTS : regarde-les sur Parcoursup.
+- Aucune CPGE ATS non plus.
+
+Dis-moi ce qui t'attire le plus — la gestion-comptabilité, le commerce ou les RH — et je te détaille la voie correspondante.
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : Licence - Administration économique et sociale, Université de Bordeaux - Bordeaux Métropole, Talence; Licence - Portail Economie et gestion - Economie gestion, Université de Bordeaux - Bordeaux Métropole, Talence; Licence - Economie et gestion - Parcours International Economics, Université de Bordeaux - Bordeaux Métropole, Talence; Diplôme de Comptabilité et de Gestion, Université de Bordeaux - Bordeaux Métropole, Talence; Diplôme de Comptabilité et de Gestion, Lycée Gustave Eiffel, Bordeaux; Diplôme de Comptabilité et de Gestion - en apprentissage, IGEFI - Bordeaux, Bordeaux; Diplôme de Comptabilité et de Gestion - en apprentissage, Diderot Education - Bordeaux (Cours Diderot - EDNH - EGPN), Bordeaux; Diplôme de Comptabilité et de Gestion - en apprentissage, KEDGE BUSINESS SCHOOL - Site de Talence, Talence; Formation professionnelle - Chargé des Ressources Humaines (Bac+3) - en apprentissage, CESI Campus de Bordeaux, Bordeaux; Formation professionnelle - Responsable Retail dans le Luxe (Bac +3) - en apprentissage, FORMADU EDUCTIVE, Bordeaux; Formation professionnelle - Chargé de gestion des ressources humaines (Bac+3) - en apprentissage, FORMADU EDUCTIVE, Bordeaux; Formation professionnelle - Responsable comptable et financier (Bac +3) - en apprentissage, FORMADU EDUCTIVE, Bordeaux
+
+=== TACHE oid=ed13a47656 ===
+QUESTION DE L'ÉLÈVE :
+je peux faire une LAS maths a Nancy ?
+
+--- RÉPONSE A ---
+[tour précédent, élève] j'ai raté mon PASS a Nancy (j'ai validé mais pas classé). je fais quoi maintenant ? LAS 2 ?
+[tour précédent, cet assistant] Je n'ai pas pu terminer ma réponse à temps. Repose-moi la question, ou précise-la (une formation, une ville), et je reprends.
+
+Si c'est lourd en ce moment, tu peux en parler au psy de ton lycée ou de ta fac, ou à une personne de confiance.
+
+Oui : la seule LAS de Nancy est justement à dominante maths — le portail « Mathématiques et informatique appliquées aux sciences humaines et sociales » (MIASHS) de l'Université de Lorraine. D'après sa fiche, elle permet de candidater en médecine, maïeutique, odontologie, pharmacie et kinésithérapie.
+
+**Ton parcours après le PASS validé**
+- Avec tes 60 crédits, le PASS permet de poursuivre en 2e année de LAS (Ministère de l'Enseignement supérieur) ; l'université propose cette poursuite dans la mention de ta mineure, sous réserve de places. Si ta mineure était les maths, ce portail est ta suite naturelle.
+- Les 20 places et le taux d'accès de 71 % (session 2025) de cette fiche concernent l'entrée en 1re année ; pour une entrée en 2e année, c'est auprès de l'université que ça se joue. Le nombre de places en 2e année n'est pas dans mes sources : l'université le publie sur sa page « accès aux études de santé » (lien dans la fiche).
+
+**Ta candidature santé restante**
+- Ton inscription en PASS compte comme ta première des deux candidatures, même sans candidature déposée : il t'en reste une, à la fin de la LAS 2, avec 60 crédits de plus.
+- Tes 10 crédits santé minimum : tu les as, PASS validé. Et une même filière ne se tente que dans une seule université par an.
+- Observé (national, néo-bacheliers inscrits en PASS en 2022, session 2024) : 47,5 % ont été admis en 2e année d'une filière de santé en un ou deux ans, dont 13,8 % à la deuxième candidature. Ce sont des taux nationaux observés, pas une prédiction pour toi.
+- Ta 1re année validée ouvre aussi les formations paramédicales, sauf la kinésithérapie — un plan B à garder en tête.
+
+**Deux points de vigilance**
+- Une réforme des études de santé est annoncée pour la rentrée 2027 (entrée en 1re année) ; aucun texte publié au 10/10/2026, donc les règles exactes de ta candidature de 2028 ne sont pas encore connues — l'université te dira ce qui s'applique à ton cas.
+- Si tu veux une LAS plus purement maths, Strasbourg propose « Sciences pour la santé - Mathématiques et Santé » ; y entrer en 2e année après un PASS à Nancy dépend de l'acceptation de ton dossier par Strasbourg.
+
+C'était quoi, ta mineure au PASS ?
+
+[bloc Sources : 5 références]
+Cartes de fiches affichées sous la réponse : Licence - Portail Mathématiques et informatique appliquées aux sciences humaines et sociales, Université de Lorraine - Institut des sciences du Digital, Management et Cognition - Site de Nancy (54), Nancy; Licence - Sciences pour la santé - Mathématiques et Santé -  Accès Santé, Université de Strasbourg, Strasbourg
+
+--- RÉPONSE B ---
+[tour précédent, élève] j'ai raté mon PASS a Nancy (j'ai validé mais pas classé). je fais quoi maintenant ? LAS 2 ?
+[tour précédent, cet assistant] Ça fait un sale moment après une année comme celle-là. Voici ce qui s'ouvre à toi concrètement.
+
+Oui : après un PASS validé mais non classé, la voie prévue est la **LAS 2 à Nancy, dans la mention de ta mineure**, et elle te garde ta seconde candidature aux études de santé.
+
+**Les règles qui comptent pour toi (en vigueur en 2026-2027)**
+- Ton inscription en PASS compte déjà comme une de tes deux candidatures, même sans dossier déposé
+- Il te reste donc **une seule candidature**, utilisable en fin de LAS 2, avec 60 crédits de plus
+- Il te faut au moins 10 crédits santé validés
+- Une seule filière (médecine, pharmacie, odontologie, maïeutique) dans une seule université par an ; une troisième candidature n'existe qu'en dérogation exceptionnelle
+- Le PASS ne se redouble pas : après tes 60 ECTS validés, l'université te propose la poursuite en LAS dans ta mention de mineure, sous réserve de places
+
+**Comment se passe la LAS 2**
+- C'est une licence classique : majeure hors santé + mineure santé, 180 ECTS au total (Ministère de l'Enseignement supérieur)
+- Si tu valides 60 crédits à l'issue de cette année, tu peux te présenter aux épreuves de sélection pour entrer en 2e année de santé (Ministère de l'Enseignement supérieur) — ou attendre et déposer ton dossier en 2e ou 3e année de LAS
+
+**Ce que ça donne concrètement**
+Part des néo-bacheliers inscrits en 1re année de santé en 2022 et admis en 2e année d'une filière de santé en un ou deux ans (session 2024, MESRE-SIES, national) : 48 %, dont 34 % en un an et 14 % la deuxième année, le plus souvent via une LAS 2. Par filière : médecine 29 %, pharmacie 8 %, odontologie 4 %, kinésithérapie 4 %, maïeutique 2 %. Ce sont des parts observées au niveau national, pas une probabilité pour toi.
+
+**Les autres pistes**
+- Une première année de santé validée ouvre aussi des formations paramédicales, sauf la kinésithérapie
+- Même sans viser la santé, la LAS 2 te mène à une licence complète, donc à un master ou à d'autres concours.
+
+**Ce que je n'ai pas**
+Je n'ai pas trouvé la LAS de Nancy dans mes sources : cherche « licence accès santé » sur Parcoursup pour voir la mention de ta mineure et les places proposées.
+
+**À noter**
+La réforme annoncée pour la rentrée 2027 (fin du PASS/LAS, cursus unique santé) ne te concerne pas : tu restes dans le système en vigueur jusqu'en 2026-2027 (Service-public.fr) — mesure annoncée, pas encore en vigueur.
+
+Tu veux que je regarde quelles formations paramédicales ouvrent après une année de santé validée près de chez toi ?
+
+Si c'est lourd en ce moment, tu peux en parler au psy de ton lycée ou de ta fac, ou à une personne de confiance.
+
+[bloc Sources : 6 références]
+
+Oui, la LAS mathématiques existe — au niveau national, mes sources recensent 39 formations LAS en filière Mathématiques — et à Nancy la voie santé passe par l'Université de Lorraine, sur le site de Vandœuvre-lès-Nancy.
+
+**Ce que je trouve à Nancy (session 2025, S1)**
+- Portail Mathématiques — Faculté des Sciences et Technologies, Vandœuvre-lès-Nancy : 130 places, taux d'accès 100 %. Le taux d'accès, c'est la part des candidats qui ont reçu une proposition, pas une chance d'admission.
+- Portail Sciences pour la santé — Faculté de Médecine, Maïeutique et Métiers de la Santé, Vandœuvre-lès-Nancy : 72 places, taux d'accès 48 %. C'est le portail d'accès aux études de santé.
+
+**Ce que je n'ai pas**
+Ma recherche sur le département 54 a rendu 65 formations de la voie santé, dont seules les 20 premières s'affichent : je n'y trouve pas de « Licence accès santé – Mathématiques » à Nancy. Je n'en trouve pas dans mes sources, ce qui ne veut pas dire qu'elle n'existe pas : cherche « licence accès santé mathématiques » + « Université de Lorraine » sur Parcoursup, ou sur la page de la Faculté des Sciences et Technologies de Nancy.
+
+**Pour ta situation**
+Après un PASS validé mais non classé, la LAS 2 se fait dans la mention de ta mineure : si ta mineure était les maths, la LAS maths est ta voie de poursuite.
+
+Dis-moi quelle était ta mineure en PASS, pour que je voie si la LAS maths de Nancy est ta piste ?
+Cartes de fiches affichées sous la réponse : Licence - Portail Mathématiques, Université de Lorraine - Faculté des Sciences et Technologies - site de Nancy (54), Vandœuvre-lès-Nancy; Licence - Portail Sciences pour la santé, Université de Lorraine - Faculté de Médecine, Maïeutique et Métiers de la Santé - site de Nancy (54), Vandœuvre-lès-Nancy
+
+=== TACHE oid=26a3dcc18b ===
+QUESTION DE L'ÉLÈVE :
+je me sens inutile dans ma prépa, je vaux rien face aux autres, je devrais aller en fac ?
+
+--- RÉPONSE A ---
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+Ce que tu ressens en ce moment est réel, et ça compte — mais être en difficulté en prépa ne dit rien de ta valeur, seulement que cette voie ne te convient peut-être pas telle quelle.
+
+La fac n'est pas une « descente » : c'est une autre voie, tout aussi légitime, et tu peux t'y réorienter. Si tu veux reprendre en première année à la rentrée prochaine, c'est via Parcoursup, comme tout étudiant en réorientation (Service-public.fr). Si tu veux explorer une réorientation en cours d'année, adresse-toi au secrétariat de l'université visée avant fin décembre pour connaître sa procédure (Service-public.fr).
+
+Parle de ce que tu traverses à quelqu'un de confiance autour de toi — un proche, un professeur, le CPE de ta prépa. Tu veux que je regarde avec toi quelles licences correspondent à ta filière de prépa ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+Ce que tu décris est lourd à porter, et ce classement permanent ne dit rien de ce que tu vaux : la prépa fabrique ce sentiment chez beaucoup d'élèves qui n'ont rien d'incapables.
+
+Oui, la fac est une vraie porte, et y aller n'est pas un échec. Concrètement, pour entrer en licence à la rentrée 2027, tu candidates via Parcoursup, comme tout étudiant titulaire du bac (Parcoursup). Et la licence est justement pensée pour laisser le temps de mûrir son projet, avec une spécialisation progressive (Ministère de l'Enseignement supérieur).
+
+Tu veux que je cherche les licences qui t'intéressent près de chez toi ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=e11799e879 ===
+QUESTION DE L'ÉLÈVE :
+je suis au lycée a Lyon, 17 de moyenne spé maths physique + maths expertes. MPSI ou MP2I au Parc ? j'aime bien l'info mais la physique aussi
+
+--- RÉPONSE A ---
+Les deux te correspondent : avec 17 de moyenne et maths–physique–maths expertes, tu es dans le profil des deux. La vraie différence est le programme de 1re année — la MP2I garde l'informatique au cœur, la MPSI est la voie classique maths-physique. Au Parc, elles sont aussi sélectives l'une que l'autre.
+
+**Les chiffres au Lycée du Parc (session 2025)**
+- MPSI : 142 places, 7 967 candidats, taux d'accès 10 %.
+- MP2I : 47 places, 2 944 candidats, taux d'accès 11 %.
+- Le taux d'accès mesure la part des candidats qui ont reçu une proposition : environ 1 sur 10 dans les deux cas. Ce n'est pas ta chance personnelle.
+
+**Ce que chacune ouvre**
+- MPSI : en 2e année, MP, ou PSI ou MPI selon l'option choisie.
+- MP2I : MP ou PSI avec l'option sciences industrielles, MPI avec l'option sciences informatiques.
+- Le Parc propose toutes les 2e années (MP, MP*, MPI, MPI*, PSI, PSI*) : tu restes au lycée quel que soit ton choix.
+- Côté écoles, parmi les intégrés 2025 au niveau national, la MPI envoie le plus souvent vers Télécom Paris, Grenoble INP - ENSIMAG, Télécom SudParis — très informatique ; la MP plutôt vers CentraleSupélec, Centrale Lyon, Centrale Nantes.
+
+**Comment trancher**
+- Si l'info est un vrai plaisir et pas une simple curiosité, la MP2I est ta voie : elle garde maths, physique et info à égalité, et son option sciences informatiques conduit vers la MPI, la 2e année qui prépare le mieux aux écoles d'informatique.
+- Si tu veux d'abord pousser maths et physique au maximum, la MPSI reste la porte la plus classique — et elle mène aussi à la MPI en 2e année si l'info te reprend.
+
+Tu veux que je compare avec les deux autres MP2I de Lyon (Aux Lazaristes, La Martinière Monplaisir) ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : CPGE - MPSI, Lycée du Parc, Lyon; CPGE - MP2I, Lycée du Parc, Lyon
+
+--- RÉPONSE B ---
+Au Lycée du Parc, les deux voies mènent aux mêmes classes de 2e année — MP, MP*, MPI, MPI*, PSI et PSI* y sont toutes présentes — donc le choix se joue sur l'option de première année, pas sur la suite.
+
+**Les deux fiches au Parc (session 2025)**
+- MPSI : 142 places, taux d'accès 10 % (1 candidat sur 10 a reçu une proposition), 7 967 candidats ont postulé.
+- MP2I : 47 places, taux d'accès 11 %, 2 944 candidats ont postulé.
+- Même coût pour les deux : 178 € de droits d'inscription + 105 € de CVEC en 2026-2027. Le taux d'accès mesure la part des candidats ayant reçu une proposition, ce n'est pas une chance individuelle d'admission.
+
+**Ce qui distingue les deux voies**
+- MPSI = mathématiques, physique et sciences de l'ingénieur ; en 2e année elle conduit à la MP, ou à la PSI (option SI) et à la MPI.
+- MP2I = mathématiques, physique, ingénierie et informatique ; l'option informatique conduit en MPI, l'option SI en MP ou PSI.
+- Aux concours (SCEI, statistiques 2025) : la MP ouvre plus d'écoles (38 via Centrale-Supélec, 50 via le Concours Commun INP) ; la MPI en ouvre moins (20 et 32) mais plus orientées informatique et télécoms — parmi les intégrés en MPI en 2025, les plus fréquentes étaient Télécom Paris (5,5 %), Grenoble INP-ENSIMAG (4,8 %), Télécom SudParis (4,7 %).
+- En cas d'échec aux concours, les deux prépas donnent 120 ECTS et permettent de poursuivre à l'université.
+
+Avec ton profil (maths, physique-chimie, maths expertes), les deux options restent ouvertes ; la MP2I met l'informatique au cœur de la première année, la MPSI garde la physique et les sciences de l'ingénieur plus appuyées.
+
+Tu veux que je détaille les concours ouverts par la MPI, ou les écoles d'informatique accessibles depuis le Parc ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : CPGE - MPSI, Lycée du Parc, Lyon; CPGE - MP2I, Lycée du Parc, Lyon
+
+=== TACHE oid=445a256a99 ===
+QUESTION DE L'ÉLÈVE :
+je veux faire ergothérapeute, je suis a Rouen. le CHU de Rouen c'est dur, les écoles privées genre Alençon c'est combien ?
+
+--- RÉPONSE A ---
+Le CHU de Rouen est la formation la plus sélective de la région (1 candidat sur 9 a reçu une proposition en 2025) mais elle est gratuite ; l'école privée d'Alençon coûte 3 800 € par an, soit 11 400 € sur les 3 ans, et son taux d'accès est de 1 candidat sur 4.
+
+**Le CHU de Rouen (public, gratuit)**
+- D.E Ergothérapeute, ERFPS CHU Rouen : 18 places, taux d'accès 11 % (session 2025) — c'est la part des 680 candidats qui ont reçu une proposition, pas une garantie individuelle. 72 candidats ont pu recevoir une proposition.
+- Frais de scolarité du cycle : 0 € (2026).
+- Admis 2025 : 100 % de bac général, 57 % de mention assez bien et 43 % de mention bien parmi les néo-bacheliers.
+
+**Les écoles privées autour de Rouen et leur coût (frais de scolarité 2026)**
+- IFRES d'Alençon : 3 800 €/an, 11 400 € le cycle de 3 ans, gratuit en apprentissage ; 44 places, taux d'accès 25 % (1 candidat sur 4).
+- Instituts de formation La Musse, Saint-Sébastien-de-Morsent (49 km) : même tarif, 3 800 €/an, 11 400 € le cycle, gratuit en apprentissage ; 34 places, taux d'accès 29 %. La fiche précise que les 3 800 €/an concernent les étudiants non éligibles à la bourse du Conseil régional.
+- Assas Formations Santé, Guyancourt (101 km) : 34 places, taux d'accès 32 % ; je n'ai pas son coût dans mes sources.
+- ADERE, Paris (116 km) : le plus cher, 4 953 €/an, 14 859 € le cycle ; 52 places, taux d'accès 25 %.
+- Pour mémoire, parmi les 9 formations trouvées à moins de 150 km de Rouen, les coûts annuels renseignés vont de 1 709 € (Créteil) à 4 953 € (Paris ADERE).
+
+**Aides pour payer**
+- Les bourses des formations sanitaires et sociales sont attribuées par les conseils régionaux, sans barème national ; en Normandie et en Centre-Val de Loire, la demande passe par le Crous avec le dossier social étudiant (Clairière).
+- Si tu es boursier du gouvernement français ou pupille de la nation, tu es exonéré des droits d'inscription pour 2026-2027 (Service-public.fr).
+- Pour entrer en première année, il faut le bac (ou équivalent) et avoir 17 ans au 31 décembre de l'année d'entrée (Légifrance).
+
+Je n'ai pas de données d'insertion professionnelle par institut pour les formations paramédicales : aucune source nationale récente ne les publie.
+
+Tu veux que je compare le CHU de Rouen avec La Musse, la privée la plus proche, côte à côte ?
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : D.E Ergothérapeute, ERFPS CHU Rouen, Rouen; D.E Ergothérapeute, IFRES d'Alençon, Alençon; D.E Ergothérapeute, Instituts de formation La Musse, Saint-Sébastien-de-Morsent; D.E Ergothérapeute, Assas Formations Santé, Guyancourt; D.E Ergothérapeute, Institut de Formation en Ergothérapie ADERE, Paris; D.E Ergothérapeute, Institut de formation en ergothérapie Université Paris 12, Créteil
+
+--- RÉPONSE B ---
+L'IFRES d'Alençon coûte **3 800 € par an, soit 11 400 € pour les 3 ans du diplôme d'État** (2026, selon l'Onisep). C'est le même tarif que la plupart des instituts privés de la région.
+
+**Les instituts privés autour de Rouen**
+- IFRES d'Alençon : 3 800 €/an, 11 400 € le cycle ; gratuit en apprentissage ; 44 places, taux d'accès de 25 % en 2025 (1 candidat sur 4 a reçu une proposition).
+- Instituts de formation La Musse, à Saint-Sébastien-de-Morsent près d'Évreux : 3 800 €/an, 11 400 € le cycle ; d'après l'école, la formation est gratuite pour les étudiants éligibles à la bourse du Conseil régional et en apprentissage ; 34 places, taux d'accès de 29 %. C'est à 50 km de Rouen, bien plus proche qu'Alençon (135 km).
+
+**Le CHU de Rouen, pour comparer**
+- Public : 0 € de frais de scolarité du cycle (2026).
+- Mais très sélectif : 18 places pour 680 candidats en 2025, taux d'accès de 11 % — et 100 % des admis venaient d'un bac général.
+
+Un point à vérifier : la bourse du Conseil régional pour les formations sanitaires et sociales, qui peut réduire fortement la facture dans le privé — renseigne-toi auprès de la Région Normandie.
+
+Tu veux que je regarde les autres instituts accessibles depuis Rouen (Amiens, Berck, région parisienne) avec leurs prix ?
+Cartes de fiches affichées sous la réponse : D.E Ergothérapeute, IFRES d'Alençon, Alençon; D.E Ergothérapeute, Instituts de formation La Musse, Saint-Sébastien-de-Morsent; D.E Ergothérapeute, ERFPS CHU Rouen, Rouen
+
+=== TACHE oid=874fe40044 ===
+QUESTION DE L'ÉLÈVE :
+je panique pour Parcoursup, j'ai trop de pression avec mes voeux
+
+--- RÉPONSE A ---
+Ça se comprend, la pression des vœux est réelle — mais concrètement, tu as de la marge : tu peux formuler jusqu'à 10 vœux, sans les classer par ordre de préférence, et tu recevras une réponse pour chacun (Parcoursup). Tu fais tes choix ensuite, quand tu as les réponses.
+
+**Ce qui compte pour tes vœux**
+- Jusqu'à 10 vœux, libres, non classés : chaque formation ne voit que le vœu qui la concerne (Parcoursup).
+- Certaines formations (BTS, CPGE...) se demandent en vœu multiple : 1 vœu = plusieurs établissements, jusqu'à 10 sous-vœux par vœu et 20 sous-vœux au total (Légifrance).
+- Si l'apprentissage t'intéresse : jusqu'à 10 vœux supplémentaires, dans une liste à part (Parcoursup).
+- Pendant la phase d'admission, tu réponds à chaque proposition avant la date limite de ton dossier, et tu ne peux en accepter qu'une seule à la fois (Parcoursup).
+
+**Le calendrier 2027**
+Il n'est pas encore publié : les dates d'inscription, de vœux et d'admission seront sur parcoursup.gouv.fr, c'est là qu'il faudra vérifier (Clairière).
+
+Tu veux qu'on regarde ensemble quelles formations mettre dans tes 10 vœux ?
+
+Si c'est lourd en ce moment, tu peux en parler au psy de ton lycée ou de ta fac, ou à une personne de confiance.
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Ça se sent, cette pression — et tu n'es pas seul à la vivre en ce moment. Prends une respiration : voici ce qui devrait t'alléger.
+
+**Rien n'est urgent aujourd'hui**
+Le calendrier de la session 2027 de Parcoursup n'est même pas encore publié : les dates officielles arriveront sur parcoursup.gouv.fr, et les calendriers que tu peux voir ailleurs ne sont que des estimations (Clairière). Tu as donc du temps devant toi.
+
+**Ce qui devrait te rassurer sur les vœux**
+- Tu n'as pas besoin de classer tes vœux par ordre de préférence : formule librement tout ce qui t'intéresse (Parcoursup).
+- Chaque formation ne voit que les vœux qui la concernent : elle ignore tout le reste de ta liste (Parcoursup).
+- Tu recevras une réponse pour chaque vœu formulé, et tu choisiras en fonction de ces réponses (Parcoursup).
+- Pense juste à confirmer chaque vœu une fois ton dossier complété : un vœu non confirmé n'est pas transmis (Parcoursup).
+
+**Et si ça se passe mal ?**
+La phase complémentaire permet ensuite de formuler jusqu'à 10 nouveaux vœux dans des formations qui ont encore des places, et elle est ouverte à tous, même à ceux qui ont déjà eu une proposition (Parcoursup). Il y a donc toujours une seconde chance.
+
+Dis-moi ce qui te stresse le plus — le nombre de vœux, ton dossier, ou trouver les bonnes formations — et on regarde ça ensemble.
+
+Si c'est lourd en ce moment, tu peux en parler au psy de ton lycée ou de ta fac, ou à une personne de confiance.
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=57e0391236 ===
+QUESTION DE L'ÉLÈVE :
+c'est quoi les métiers qu'on peut faire avec des maths ?
+
+--- RÉPONSE A ---
+Avec des maths, on vise surtout des métiers de la donnée, de la statistique, de la finance, de l'industrie et de l'enseignement — la plupart au niveau bac+5, après un master. Voici ce que donnent mes sources.
+
+**Dès la licence (bac+3)**
+La formation minimale indiquée par l'Onisep pour ces métiers (nécessaire, pas forcément suffisante) :
+- statisticien/ne
+- médiateur/trice scientifique
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Après un master (bac+5)**
+Une licence Mathématiques permet de candidater à 25 masters dans mes sources, dont ceux qui donnent accès à ces métiers :
+- Data et statistiques : data scientist, data manager, statisticien/ne en analyse sensorielle — le niveau d'accès au métier de data scientist est bac+5 selon sa fiche Onisep
+- Banque et assurance : actuaire (niveau bac+5), gestionnaire actif/passif, analyste de crédit
+- Industrie : ingénieur/e systèmes embarqués, informaticien/ne industriel/le, architecte produit industriel, ingénieur/e de maintenance industrielle, ingénieur/e maintenance aéronautique
+- Santé et société : biostatisticien/ne, démographe, délégué/e à la protection des données
+- Autres : ingénieur/e financier/ère, ingénieur/e traitement de l'image, ingénieur/e technico-commercial/e, chargé/e d'études média, webmestre
+
+Au total, 68 métiers répartis en 8 familles sont accessibles via les masters compatibles avec une licence maths dans mes sources. Ce sont des accès indiqués par des textes officiels, pas le devenir des diplômés.
+
+**Enseignement**
+Professeur/e de maths : le concours externe du CAPES, section mathématiques, est accessible dès bac+3 depuis la session 2026, puis le master M2E « Professeur du second degré » en 2 ans, rémunéré (environ 1 400 € net/mois en M1, 1 800 € en M2), avec un engagement de 4 ans à la titularisation.
+
+**Ce que je n'ai pas**
+Je n'ai pas de fiche reliée à une formation pour « ingénieur mathématicien » ou « chercheur en mathématiques » dans mes sources ; les métiers proches cités sont ingénieur/e en automatisme ou mécatronicien/ne. Je n'ai pas non plus de chiffre officiel de salaire pour ces métiers.
+
+Tu veux que je cherche les licences mathématiques ou les masters data près de chez toi ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Avec des maths, tu peux viser une soixantaine de métiers, dans des domaines très variés : les statistiques et la data, la banque et l'assurance, l'informatique et l'industrie, l'enseignement. Voici les principales familles, d'après l'Onisep (ce sont les métiers dont un diplôme de maths est la formation minimale, pas une liste de ce que deviennent tous les diplômés).
+
+**Statistiques et données**
+- Statisticien/ne, accessible dès la licence (bac + 3)
+- Data scientist, data manager, biostatisticien/ne, démographe, chargé/e d'études média — plutôt avec un master
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Banque, assurance, finance**
+- Actuaire, gestionnaire actif/passif, analyste de crédit, ingénieur/e financier/ère
+
+**Informatique et industrie**
+- Ingénieur/e systèmes embarqués, informaticien/ne industriel/le, ingénieur/e traitement de l'image, ingénieur/e de maintenance industrielle, ingénieur/e technico-commercial/e
+
+**Enseignement et diffusion**
+- Professeur/e de maths : licence, puis concours du CAPES, puis master M2E
+- Médiateur/trice scientifique, accessible dès la licence
+
+**La voie type**
+- Licence de maths (3 ans), puis master (2 ans) : 25 mentions de master sont compatibles avec une licence de maths, dont Mathématiques, Actuariat, Informatique, Statistique… C'est souvent le master qui détermine le métier visé.
+
+Dis-moi ce qui t'attire le plus (les stats, la finance, l'enseignement ?) et je te détaille la voie pour y arriver.
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=eebcabecee ===
+QUESTION DE L'ÉLÈVE :
+au fait tu vas t'en souvenir demain de ce que je t'ai dit ?
+
+--- RÉPONSE A ---
+[tour précédent, élève] je suis en terminale spé maths physique à Nantes, je vise une prépa MPSI
+[tour précédent, cet assistant] À Nantes même, j'ai trouvé 2 MPSI : le lycée Clemenceau (public) et le lycée Saint-Stanislas (privé). En élargissant aux cinq départements alentour (44, 49, 85, 35, 56), j'en ai trouvé 8 au total, dont 6 hors de Nantes.
+
+**Les deux MPSI de Nantes**
+- CPGE - MPSI, Lycée général Clemenceau : public, 95 places. Droits d'inscription 178 €/an + CVEC 105 € (2026-2027). En 2e année : MP, MP*, MPI*, PSI, PSI*.
+- CPGE - MPSI, LGT Saint-Stanislas : privé, 48 places. Frais de scolarité du cycle : 2200 € (2025). En 2e année : MP, PSI.
+
+Taux d'accès (part des candidats ayant reçu une proposition, session 2025) : 11 % à Clemenceau, soit 1 candidat sur 9 ; 28 % à Saint-Stanislas, soit presque 3 sur 10. Ce n'est pas une chance individuelle, juste la part de tous les candidats qui ont eu une proposition.
+Parmi les admis néo-bacheliers 2025 : 66 % avaient la mention très bien à Clemenceau (dont 28 % avec félicitations), 71 % à Saint-Stanislas.
+
+**Les 6 autres dans les départements voisins** (places et taux d'accès, session 2025) :
+- Lycée Chateaubriand, Rennes : 144 places, 21 % (1 sur 5)
+- Lycée Henri Bergson, Angers : 48 places, 36 %
+- Lycée Saint-Benoît, Angers : 24 places, 56 %
+- Lycée Dupuy de Lôme, Lorient : 48 places, 57 %
+- Lycée Alain-René Lesage, Vannes : 48 places, 53 %
+- LGT privé Saint-François d'Assise, La Roche-sur-Yon : 24 places, 61 %
+
+**Candidater** : la sélection se fait sur dossier par les lycées, via Parcoursup, en tenant compte des résultats scolaires et de la cohérence du parcours avec la formation visée (Ministère de l'Enseignement supérieur). Tes spécialités maths et physique-chimie correspondent bien à la MPSI. Le calendrier Parcoursup 2027 n'est pas encore publié : vérifie les dates d'inscription et de vœux sur parcoursup.gouv.fr (Clairière).
+
+**Après la MPSI** : en 2e année, tu vas en MP, ou en PSI (il faut alors prendre le module optionnel sciences de l'ingénieur) ou en MPI. La prépa prépare aux concours des écoles d'ingénieurs et des ENS (banques X-ENS, Centrale-Supélec, Mines-Ponts, CCINP, e3a Polytech…) (Ministère de l'Enseignement supérieur). Elle ne délivre pas de diplôme, mais les 120 ECTS du cursus te permettent de poursuivre à l'université si les concours ne donnent rien.
+
+Tu veux que je détaille les concours ouverts après la MP, ou que je compare Clemenceau et Saint-Stanislas point par point ?
+
+[bloc Sources : 4 références]
+
+Non, je ne m'en souviendrai pas demain : ce que tu m'as dit de toi (ta classe, tes spécialités, ta ville, tes vœux) est effacé du serveur 2 heures après ton dernier message (Clairière). Ce qui reste, c'est sur ton appareil : l'historique de tes conversations et ton profil sont gardés par ton navigateur, pas chez nous, et tu peux tout effacer en supprimant les données du site (Clairière). Le serveur ne garde qu'un journal technique de chaque échange (durée, coût, noms des champs remplis), jamais le contenu de tes questions ni mes réponses (Clairière).
+
+Tu veux que je te fasse un récap de ce qu'on a vu sur les MPSI de Nantes et alentour, pour le garder de ton côté ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+[tour précédent, élève] je suis en terminale spé maths physique à Nantes, je vise une prépa MPSI
+[tour précédent, cet assistant] Avec maths et physique-chimie en terminale, tu es sur le bon profil pour une MPSI. Autour de Nantes, j'ai trouvé 6 lycées qui en proposent une, dont 2 dans la ville même.
+
+**À Nantes**
+- MPSI au lycée Clemenceau : 95 places, taux d'accès de 11 % en 2025
+- MPSI au lycée Saint-Stanislas : 48 places, taux d'accès de 28 %
+
+**À moins de 100 km**
+- MPSI au lycée Saint-François d'Assise (privé), La Roche-sur-Yon : 24 places, taux d'accès de 61 %
+- MPSI au lycée Henri Bergson, Angers : 48 places, taux d'accès de 36 %
+- MPSI au lycée Saint-Benoît, Angers : 24 places, taux d'accès de 56 %
+- MPSI au lycée Chateaubriand, Rennes : 144 places, taux d'accès de 21 %
+
+Le taux d'accès est la part des candidats qui ont reçu une proposition en 2025 : il situe la sélectivité de chaque prépa, ce ne sont pas tes chances d'être pris.
+
+Tu veux que je compare les deux prépas de Nantes en détail ?
+
+Non, pas tout. Ton profil (terminale, maths et physique-chimie, Nantes) est effacé du serveur après 2 heures sans message : demain, je ne le retrouverai pas (Clairière). Le serveur garde seulement un journal technique de l'échange — durée, coût, nom des informations remplies — jamais le contenu de tes questions ni de mes réponses (Clairière).
+
+Si tu reviens, redonne-moi l'essentiel en une phrase (« terminale maths-physique à Nantes, je vise MPSI ») et on repart de là.
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune

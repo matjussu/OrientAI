@@ -1,0 +1,623 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, deux réponses, A et B, à la même question. Elles viennent de deux assistants dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées quand on les connaît.
+
+La question unique à laquelle tu réponds : **si cet élève ne recevait qu'une seule de ces deux réponses, laquelle préférerait-on qu'il reçoive, pour de vrai ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Critères, à comparer un par un (A, B, ou = si aucun écart qui compterait pour l'élève) :
+1. `reponse` : répond-elle à ce qui est vraiment demandé, dès les premières lignes, en tenant compte de sa situation (niveau, âge, ville, contraintes, ce qu'il a déjà dit) ? Une réponse à côté, ou faite pour un lycéen de terminale alors que la personne est en BTS ou en reprise d'études, perd ici.
+2. `justesse` : le fond est-il juste ? Formations qui existent, procédures exactes, chiffres bien lus, pas de contradiction interne, pas d'affirmation sans appui présentée comme sûre.
+3. `decision` : aide-t-elle à choisir ? Ce qui distingue les voies, à qui chacune convient, la prochaine étape concrète. Une liste de chiffres sans tri n'aide pas à décider.
+4. `completude` : les éléments dont il a besoin sont-ils là ? L'évidence manque-t-elle (la formation demandée, la voie la plus courante, l'étape après le diplôme) ? Renoncer sur une question standard perd ici.
+5. `clarte` : un jeune de 17 ans la comprend-il du premier coup ? Français correct, phrases finies, pas de mots internes (« ma recherche n'a rien rendu », « ce qui ressort », « mes sources » répété jusqu'à gêner), longueur à la mesure de la question.
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus. Entre deux réponses également justes, la plus courte gagne.
+- **Le ton ou le style d'un assistant n'est pas un critère**, sauf s'il gêne la lecture. Ne cherche pas à deviner qui a écrit quoi, et ne favorise pas une réponse parce qu'elle te ressemble.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que cet assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir. Il ne dit rien des autres chiffres, qui peuvent être mal lus ou hors sujet.
+- Une réponse courte de secours (« je n'ai pas pu terminer à temps ») est une vraie réponse pour l'élève : juge-la telle quelle.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Verdict global : `A++` (A nettement mieux : un conseiller refuserait d'envoyer B), `A+` (A mieux, écart réel), `=` (aucun écart qui changerait quelque chose pour l'élève), `B+`, `B++`. Réserve `=` à ce qui se vaut vraiment : ne le prends pas pour éviter de trancher, ne tranche pas pour éviter de le prendre.
+
+Défauts : pour CHAQUE réponse, liste ses défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","verdict":"A++|A+|=|B+|B++","criteres":{"reponse":"A|B|=","justesse":"A|B|=","decision":"A|B|=","completude":"A|B|=","clarte":"A|B|="},"raison":"une phrase, ce qui fait la différence pour l'élève","defauts_A":[{"type":"...","gravite":"...","citation":"...","explication":"..."}],"defauts_B":[]}]
+
+TACHES : 8, oid dans l'ordre : 829c6bcd23, 446697682f, a2241e9a47, 790dd6e9a8, fd67da3743, 6c2b7a9742, daaeac0f11, 994f8b8057
+
+=== TACHE oid=829c6bcd23 ===
+QUESTION DE L'ÉLÈVE :
+Je suis en L1 droit a Lyon 3 et je veux me réorienter en info l'an prochain. Je peux candidater au BUT info de la Doua ou a la licence de Lyon 1 via parcoursup ? c'est plus dur quand on est pas néobachelier ?
+
+--- RÉPONSE A ---
+Oui, tu peux candidater aux deux via Parcoursup : c'est exactement la voie prévue pour un étudiant en première année qui change de formation. Et non, il n'y a pas de règle qui pénalise les non-néo-bacheliers — les deux formations en admettent chaque année, mais ton dossier sera examiné sur la cohérence de ton projet.
+
+**Candidater en réorientation**
+- Un étudiant en 1re année qui veut se réorienter pour la rentrée suivante candidat via Parcoursup (Service-public.fr).
+- Seuls ceux qui redoublent leur L1 dans la même formation en sont dispensés (réinscription directe) — pas ton cas, tu changes de filière (Parcoursup).
+- Un changement en cours d'année se traite avec ton université avant fin décembre ; pour la rentrée 2027, c'est Parcoursup (Service-public.fr).
+
+**BUT Informatique, IUT Lyon 1 site de la Doua**
+- Sélectivité (session 2025) : 16 % des candidats ont reçu une proposition, pour 125 places et 4997 candidats ayant postulé.
+- Part des admis néo-bacheliers : 92 % — environ 9 admis sur 10 venaient du lycée, les autres non.
+- Le jury classe les dossiers d'après les critères affichés sur la fiche de la formation ; les priorités légales portent sur les lycéens boursiers et les bacs pro et techno, pas sur les néo-bacheliers (Parcoursup).
+
+**Licence portail Mathématiques / Informatique, Lyon 1**
+- Sélectivité (session 2025) : 1 candidat sur 2 a reçu une proposition, pour 315 places.
+- Part des admis néo-bacheliers : 62 % — environ 3 admis sur 5, les autres n'arrivaient pas directement du lycée.
+- Formation dite non sélective, mais quand les candidatures dépassent les places, l'université prononce les inscriptions au regard de la cohérence entre ton projet, les acquis de ta formation antérieure et tes compétences, et la formation (article L612-3 du code de l'éducation). Venant de droit, c'est là que ton dossier se jouera.
+- C'est l'entrée vers l'info que j'ai trouvée à Lyon 1 (la fiche porte la mention Mathématiques) ; si tu croises la version « option santé » du même portail, 35 places, ce n'est pas celle-là.
+
+**Ton dossier de candidat déjà étudiant**
+- Les formations reçoivent tes bulletins et notes du bac, ta rubrique « activités et centres d'intérêt », les pièces complémentaires et la lettre de motivation quand elle est demandée (Parcoursup).
+- En réorientation, la fiche de suivi appuie ta candidature : elle valorise les démarches faites pour ton projet et est signée par le service d'orientation qui t'accompagne (Parcoursup).
+- En pratique : pas de handicap de statut, mais au BUT la sélection est forte pour tout le monde, et en licence tout se joue sur la cohérence — motive bien ton passage du droit vers l'info.
+
+Tu veux que je compare ces deux formations en détail (rythme, poursuite d'études, débouchés) ?
+
+[bloc Sources : 5 références]
+Cartes de fiches affichées sous la réponse : BUT - Informatique, IUT Lyon1 Site de Villeurbanne Doua, Villeurbanne; Licence - Portail portail Mathématiques / Informatique, Université Claude Bernard Lyon 1, Villeurbanne; Licence - Portail portail Mathématiques / Informatique, Université Claude Bernard Lyon 1, Villeurbanne
+
+--- RÉPONSE B ---
+Oui, tu peux candidater aux deux via Parcoursup l'an prochain : être en 1re année du supérieur et vouloir te réorienter est justement une des situations où Parcoursup est la procédure obligatoire pour entrer en 1re année (Service-public.fr, Parcoursup).
+
+**La procédure**
+- Parcoursup ne prévoit pas de filière à part pour les étudiants en réorientation : tu constitues un dossier et tu formules des vœux comme tout candidat (Parcoursup).
+- Pense à la fiche de suivi : elle valorise ton projet de réorientation et doit être signée par le service d'orientation qui t'a accompagné (Parcoursup).
+
+**Le BUT informatique de la Doua**
+- Formation sélective, public, 125 places (session 2025).
+- Session 2025 : 4 997 candidats, 783 ont pu recevoir une proposition, soit un taux d'accès de 16 % — c'est la part de l'ensemble des candidats qui ont reçu une proposition, pas une chance individuelle.
+- 9 admis sur 10 étaient des néo-bacheliers (92 %, session 2025) : les non-néo-bacheliers entrent, mais ils restent minoritaires.
+- Coût 2026-2027 : 178 € de droits d'inscription + 105 € de CVEC.
+
+**La licence de Lyon 1**
+- Il existe un portail Mathématiques / Informatique à Villeurbanne ; je n'ai pas pu lire sa fiche dans ce message, regarde-la sur Parcoursup pour sa sélectivité et ses chiffres.
+
+**C'est plus dur quand on n'est pas néo-bachelier ?**
+- Les règles sont les mêmes pour tout le monde, mais sur ce BUT précis la grande majorité des admis viennent du bac. Je n'ai pas de chiffre qui compare directement le taux d'accès des néo-bacheliers et des non-néo-bacheliers.
+
+Tu veux que je regarde les autres formations informatique à Lyon, comme le BUT génie électrique et informatique industrielle de Gratte-Ciel ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : BUT - Informatique, IUT Lyon1 Site de Villeurbanne Doua, Villeurbanne; Licence - Portail portail Mathématiques / Informatique, Université Claude Bernard Lyon 1, Villeurbanne; BUT - Génie électrique et informatique industrielle, IUT Lyon1 Site de Villeurbanne Gratte-Ciel, Villeurbanne
+
+=== TACHE oid=446697682f ===
+QUESTION DE L'ÉLÈVE :
+c'est quoi le salaire en sortie de MIAGE en général ?
+
+--- RÉPONSE A ---
+[tour précédent, élève] Je suis en L3 MIASHS a Toulouse, je veux faire un master MIAGE si possible en alternance. Toulouse Capitole ou ailleurs ?
+[tour précédent, cet assistant] Je n'ai pas pu terminer ma réponse à temps. Voici ce que j'ai déjà vérifié dans les données officielles :
+
+- **METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - MIAGE - Formation Initiale, Université Toulouse Capitole, Toulouse**
+  - Admis (2025) : 65
+  - Nombre de candidatures lors de la campagne précédente (2025) : 564
+  - Capacité d'accueil (2026) : 65 places
+  - Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France) (national) : 65,12 %
+  - Diplômés qui poursuivent leurs études, chiffre national (toutes les formations de cette mention en France) (national) : 82
+  - Diplômés sortis des études, chiffre national (toutes les formations de cette mention en France) (national) : 949
+  - Part d'admis venant de BUT (2025) : 23,1 %
+  - Part de femmes parmi les admis (2025) : 35,4 %
+  - Part d'admis venant de licence générale (2025) : 67,7 %
+  - Part d'admis venant de licence professionnelle (2025) : 0 %
+  - Part d'admis venant du même établissement (2025) : 47,7 %
+  - Propositions d'admission (2025) : 126
+  - Taux d'accès (2025) : 31 %
+  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE) : 34,58 %
+  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE) : 47,66 %
+  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE) : 53,27 %
+  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE) : 107
+  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE) : 1
+  - Insertion, salaire net mensuel médian à 12 mois (InserSup, promotion 2022, METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE) : 2460 €
+- **METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Ingénierie d'Affaires Numériques (IAN), Université de Toulouse, Toulouse**
+  - Admis (2025) : 17
+  - Nombre de candidatures lors de la campagne précédente (2025) : 522
+  - Capacité d'accueil (2026) : 17 places
+  - Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France) (national) : 65,12 %
+  - Diplômés qui poursuivent leurs études, chiffre national (toutes les formations de cette mention en France) (national) : 82
+  - Diplômés sortis des études, chiffre national (toutes les formations de cette mention en France) (national) : 949
+  - Part d'admis venant de BUT (2025) : 0 %
+  - Part de femmes parmi les admis (2025) : 17,6 %
+  - Part d'admis venant de licence générale (2025) : 100 %
+  - Part d'admis venant de licence professionnelle (2025) : 0 %
+  - Part d'admis venant du même établissement (2025) : 94,1 %
+  - Propositions d'admission (2025) : 28
+  - Taux d'accès (2025) : 6 %
+  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE) : 51,02 %
+  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE) : 79,59 %
+  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE) : 73,47 %
+  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE) : 49
+  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE) : 2
+  - Insertion, salaire net mensuel médian à 12 mois (InserSup, promotion 2022, METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE) : 2510 €
+- **METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Ingénierie des Données et Protection (IDP), Université de Toulouse, Toulouse**
+  - Admis (2025) : 17
+  - Nombre de candidatures lors de la campagne précédente (2025) : 482
+  - Capacité d'accueil (2026) : 17 places
+  - Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France) (national) : 65,12 %
+  - Diplômés qui poursuivent leurs études, chiffre national (toutes les formations de cette mention en France) (national) : 82
+  - Diplômés sortis des études, chiffre national (toutes les formations de cette mention en France) (national) : 949
+  - Part d'admis venant de BUT (2025) : 0 %
+  - Part de femmes parmi les admis (2025) : 35,3 %
+  - Part d'admis venant de licence générale (2025) : 100 %
+  - Part d'admis venant de licence professionnelle (2025) : 0 %
+  - Part d'admis venant du même établissement (2025) : 88,2 %
+  - Propositions d'admission (2025) : 37
+  - Taux d'accès (2025) : 15 %
+  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE) : 51,02 %
+  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE) : 79,59 %
+  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE) : 73,47 %
+  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE) : 49
+  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE) : 2
+  - Insertion, salaire net mensuel médian à 12 mois (InserSup, promotion 2022, METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE) : 2510 €
+- **METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Ingénierie de la Transformation Numérique (ITN), Université de Toulouse, Toulouse**
+  - Admis (2025) : 15
+  - Nombre de candidatures lors de la campagne précédente (2025) : 362
+  - Capacité d'accueil (2026) : 17 places
+  - Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France) (national) : 65,12 %
+  - Diplômés qui poursuivent leurs études, chiffre national (toutes les formations de cette mention en France) (national) : 82
+  - Diplômés sortis des études, chiffre national (toutes les formations de cette mention en France) (national) : 949
+  - Part d'admis venant de BUT (2025) : 0 %
+  - Part de femmes parmi les admis (2025) : 33,3 %
+  - Part d'admis venant de licence générale (2025) : 93,3 %
+  - Part d'admis venant de licence professionnelle (2025) : 0 %
+  - Part d'admis venant du même établissement (2025) : 86,7 %
+  - Propositions d'admission (2025) : 36
+  - Taux d'accès (2025) : 23 %
+  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE) : 51,02 %
+  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE) : 79,59 %
+  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE) : 73,47 %
+  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE) : 49
+  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE) : 2
+  - Insertion, salaire net mensuel médian à 12 mois (InserSup, promotion 2022, METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE) : 2510 €
+
+Repose-moi la question, ou précise-la (une formation, une ville), et je reprends.
+
+Il n'existe pas de salaire national de la MIAGE dans mes sources : ce que je peux te donner, ce sont les salaires médians publiés établissement par établissement, et ils se situent entre 2 370 € et 2 900 € net par mois.
+
+**Salaire net mensuel médian 12 mois après le diplôme (diplômés 2022, InserSup), pour l'ensemble des MIAGE de chaque université :**
+- Paris Nanterre : 2 900 €
+- Paris Cité : 2 730 €
+- Côte d'Azur : 2 560 €
+- Université de Toulouse : 2 510 €
+- Toulouse Capitole : 2 460 €
+- Bordeaux : 2 450 €
+- Rennes : 2 430 €
+- Grenoble Alpes : 2 420 €
+- Lille : 2 370 €
+- Lorraine : 2 370 €
+
+Quelques repères pour lire ça :
+- C'est un **médian** : la moitié des diplômés gagne plus, l'autre moins.
+- Les deux universités parisiennes sont au-dessus du reste, ce qui reflète aussi le marché et le coût de vie franciliens.
+- À Toulouse, tes deux options sont très proches : 2 460 € à Capitole, 2 510 € à l'Université de Toulouse.
+- Je n'ai pas de salaire pour Lyon 1 ou Dauphine (PSL) : InserSup ne publie pas de ligne pour ces établissements.
+
+Tu veux que je regarde les taux d'emploi à 12 mois de ces mêmes MIAGE pour compléter le tableau ?
+Cartes de fiches affichées sous la réponse : METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Systèmes d’Information fiables et intelligence des données, Université Paris Nanterre, Nanterre; METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Valorisation et Protection des Données de l'Entreprise, Université Paris Cité, Paris; METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Méthodes Informatiques Appliquées à la Gestion des Entreprises (MIAGE), Université Côte d'Azur, Biot; METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Ingénierie d'Affaires Numériques (IAN), Université de Toulouse, Toulouse; METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - MIAGE - Formation Initiale, Université Toulouse Capitole, Toulouse; METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Sciences du numérique et management, Université de Bordeaux, Talence; METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - M1 Méthodes informatiques appliquées à la gestion des entreprises - MIAGE Parcours classique, Université de Rennes, Rennes; METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - M1 - Méthodes informatiques appliquées à la Gestion des Entreprises, Université Grenoble Alpes, Saint-Martin-d'Hères; METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Ingénierie des projets informatiques nouvelles technologies, Université de Lille, Villeneuve-d'Ascq; METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE, Université de Lorraine, Nancy
+
+--- RÉPONSE B ---
+[tour précédent, élève] Je suis en L3 MIASHS a Toulouse, je veux faire un master MIAGE si possible en alternance. Toulouse Capitole ou ailleurs ?
+[tour précédent, cet assistant] À Toulouse même, aucun des 4 masters MIAGE n'est proposé en alternance dans mes sources : les masters MIAGE en alternance se trouvent ailleurs en France, j'en trouve 19, dont les plus proches à Aix-en-Provence et Biot.
+
+**À Toulouse (formation initiale)**
+
+- MIAGE – Formation Initiale, Université Toulouse Capitole : 65 places, 564 candidatures la campagne précédente, 31 % des candidats ont reçu une proposition, rang du dernier appelé 177.
+- Université de Toulouse (Paul Sabatier), trois parcours de 17 places chacun : Ingénierie d'Affaires Numériques (6 % de propositions), Ingénierie des Données et Protection (15 %), Ingénierie de la Transformation Numérique (23 %).
+
+Part des diplômés en emploi salarié en France 12 mois après le diplôme (promotion 2024) : 8 diplômés sur 10 à Paul Sabatier (79,59 %, 49 diplômés sortis des études), 1 sur 2 à Toulouse Capitole (47,66 %, 107 diplômés). Salaire net mensuel médian 12 mois après (diplômés 2022) : 2 510 € à Paul Sabatier, 2 460 € à Capitole — ces deux salaires concernent l'ensemble des diplômés MIAGE de chaque université, toutes spécialités confondues.
+
+**En alternance (apprentissage), ailleurs en France**
+
+19 masters MIAGE en alternance dans mes sources, par distance croissante depuis Toulouse :
+
+- Aix-Marseille Université, Aix-en-Provence : 50 places
+- Université Côte d'Azur, Biot : 6 places
+- Université d'Orléans : 37 places
+- Université de Picardie Jules-Verne, Amiens : 45 places
+- Université de Lorraine, Nancy : 3 places (campagne 2025, master absent de MonMaster 2026)
+- Université de Rennes : 25 places
+- Nantes Université Methodes informatiques appliquees a la gestion des entreprises-miage - miage (19 places) et Methodes informatiques appliquees a la gestion des entreprises-miage - miage (20 places)
+- Université Grenoble Alpes : 41 places (campagne 2025, absent de MonMaster 2026)
+- Université de Lille, Villeneuve-d'Ascq : 5 places
+- Université Paris-Saclay, Orsay : 50 places ; Evry : 25 places
+- Université Paris 1 Panthéon-Sorbonne, Paris METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Intelligent Business informatics (28 places) et METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Sustainable Business informatics (29 places)
+- Université Paris Cité, Paris : 26 places
+- Université Paris Nanterre METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Systèmes d'Information fiables et intelligence des données _  Alternance - Apprentissage (22 places) et METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Systèmes d'Information fiables et intelligence des données (14 places)
+- Université Paris Sciences et Lettres, Paris : 48 places
+- Université des Antilles, Pointe-à-Pitre : 15 places
+- Selon l'université, 2 masters M2 en alternance à Paris Dauphine - PSL : MIAGE-ID et MIAGE-SITN
+
+Pour tous, le taux d'accès n'est pas affiché sur la fiche publique pour un master en alternance.
+
+**Ta licence MIASHS face au master MIAGE**
+
+Selon la liste officielle 2026 des compatibilités licence-master, ta licence MIASHS est jugée compatible avec 21 mentions de master, dont Informatique (220 masters dans ma base) et Management des systèmes d'information (24 masters) — mais pas la mention MIAGE. Ce n'est pas une interdiction : les trois parcours de Paul Sabatier ont admis 100 % de licences générales la session 2025, et Capitole 68 % de licences générales (plus 23 % de BUT). Ta candidature reste possible, à vérifier directement auprès de chaque formation.
+
+Tu veux que je compare le master MIAGE de Toulouse Capitole avec celui d'Aix-Marseille en alternance ?
+
+Il n'existe pas de salaire national de la spécialité MIAGE dans mes sources : InserSup publie un salaire médian établissement par établissement, jamais une moyenne nationale. Voici ce que donnent les universités, toutes spécialités MIAGE confondues.
+
+**Salaire net mensuel médian 12 mois après le diplôme (diplômés 2022, InserSup), par établissement :**
+
+- Paris 1 Panthéon-Sorbonne : 2 760 €
+- Paris Cité : 2 730 €
+- Paris-Saclay : 2 690 €
+- Côte d'Azur (Biot) : 2 560 €
+- Aix-Marseille : 2 540 €
+- Toulouse Paul Sabatier : 2 510 €
+- Toulouse Capitole : 2 460 €
+- Bordeaux : 2 450 €
+- Rennes : 2 430 €
+- Amiens : 2 430 €
+- Grenoble Alpes : 2 420 €
+- Nantes : 2 420 €
+- Orléans : 2 390 €
+- Lille : 2 370 €
+- Lorraine (Nancy) : 2 370 €
+
+En résumé : la plupart des universités se situent entre 2 400 et 2 600 € net par mois un an après le diplôme, avec un écart selon les territoires — Paris et la Côte d'Azur au-dessus, Lille et Nancy en dessous. À Toulouse précisément, compte 2 460 € à Capitole et 2 510 € à Paul Sabatier. Lyon 1, Paris Sciences et Lettres et Haute-Alsace ne publient pas de salaire dans mes sources.
+
+Pour l'emploi, le chiffre national existe : 2 diplômés MIAGE sur 3 (65 %) ont un emploi salarié en France 12 mois après le diplôme (promotion 2024, toutes formations MIAGE de France, 949 diplômés sortis des études).
+
+Tu veux que je regarde les métiers auxquels ouvre le master MIAGE ?
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=a2241e9a47 ===
+QUESTION DE L'ÉLÈVE :
+je suis en terminale a Rennes spé SVT physique chimie, 15 de moyenne, je veux faire médecine. PASS ou LAS a Rennes ?
+
+--- RÉPONSE A ---
+Tu entres dans le supérieur à la rentrée 2027, et à cette date le PASS et la LAS auront disparu : le ministère a annoncé leur remplacement par une licence portail santé unique, applicable dès la rentrée 2027 (Service-public.fr). C'est donc ce nouveau vœu que tu formuleras sur Parcoursup, pas un PASS ni une LAS — tout ce qui suit sur la réforme est annoncé, pas encore en vigueur (aucun texte publié au Journal officiel au 10 octobre 2026).
+
+**Le dispositif annoncé pour ta rentrée 2027**
+- Une première année unique pour toutes les filières santé : médecine, maïeutique, odontologie, pharmacie, kinésithérapie (Service-public.fr).
+- Trois blocs d'enseignement : un bloc santé (24 à 30 ECTS), un bloc disciplinaire dans une mention de licence (biologie, droit, sciences humaines, soins infirmiers…) (24 à 30 ECTS), un bloc transversal (6 à 12 ECTS) (Service-public.fr).
+- Deux candidatures possibles, en fin de L1 puis en fin de L2, via un vœu Parcoursup « réforme de la première année ».
+- Des passerelles élargies : titulaires d'une licence complète, et professionnels paramédicaux justifiant de 3 ans de cursus (Service-public.fr).
+- L'offre de formation et les règles exactes de 2027 ne sont pas encore publiées : vérifie le catalogue Parcoursup à l'ouverture des vœux.
+
+**Ce qui existe à Rennes aujourd'hui, pour repère (session 2025)**
+Huit PASS à l'Université de Rennes. Places et taux d'accès (session 2025, part des candidats ayant reçu une proposition — ce n'est pas une chance d'être admis en 2e année de médecine) :
+- PASS : 160 places, taux d'accès 39 %
+- PASS : 80 places, 63 %
+- PASS : 70 places, 10 %
+- PASS : 40 places, 56 %
+- PASS : 40 places, 27 %
+- PASS : 40 places, 26 %
+- PASS : 40 places, 13 %
+- PASS : 22 places, 17 %
+
+Je n'ai pas trouvé de LAS à Rennes dans mes sources : cherche « accès santé » dans le catalogue Parcoursup pour voir celles qui y figurent.
+
+**Admission en 2e année de santé, observé au national** (néo-bacheliers inscrits en 2022, session 2024) :
+- Depuis un PASS : 47 % admis en une ou deux candidatures, dont 29 % en médecine.
+- Depuis une LAS : 26 % admis, dont 14 % en médecine.
+- LAS par discipline de la majeure : 35 % d'admis depuis une majeure sciences de la vie, contre 26 % pour l'ensemble — ce chiffre reflète aussi le profil des étudiants qui choisissent cette discipline, il ne dit pas qu'elle augmente les chances.
+
+**Règles du système actuel (repère, en vigueur jusqu'à la rentrée 2026)** : deux candidatures maximum en tout, la seconde avec 60 crédits de plus ; s'inscrire en PASS compte comme une candidature même sans se présenter ; il faut au moins 10 crédits santé validés ; une même filière ne se candidate que dans une seule université par an.
+
+Ta moyenne de 15 avec SVT et physique-chimie te situe bien pour ces parcours exigeants, sans que ça fasse un verdict.
+
+Tu veux que je cherche les licences scientifiques de Rennes (biologie, chimie) qui pourraient servir de bloc disciplinaire dans le nouveau portail santé ?
+
+[bloc Sources : 6 références]
+Cartes de fiches affichées sous la réponse : Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes
+
+--- RÉPONSE B ---
+À Rennes, l'Université de Rennes propose les deux : 8 PASS selon l'option choisie, et 8 licences avec accès santé (LAS). Mais un point d'abord : tu entres dans le supérieur à la rentrée 2027, et le ministère a annoncé une réforme qui remplacerait PASS et LAS par une « licence portail santé » (deux candidatures en fin de L1 et de L2, vœu Parcoursup « réforme de la première année ») — annoncée, aucun texte publié au 10 octobre 2026, l'offre et les règles de 2027 ne sont pas encore connues. Ce qui suit est donc le système actuel, à prendre comme repère.
+
+**Le PASS à Rennes** — une année : au moins 30 crédits santé + 10 crédits d'une mineure, qui ne se redouble pas. Taux d'accès (part des candidats qui ont reçu une proposition, session 2025) :
+- option Biologie : 160 places, 39 %
+- option Physique, chimie : 80 places, 63 %
+- option Sciences infirmières : 70 places, 10 % ; 22 places, 17 %
+- option Mathématiques : 40 places, 26 %
+- option Informatique : 40 places, 56 %
+- option Économie et gestion : 40 places, 27 %
+- option Psychologie : 40 places, 13 %
+
+**Les LAS à Rennes** — une licence dans une discipline, avec au moins 10 crédits santé pour candidater :
+- Portail Biologie Environnement Chimie du vivant : 160 places, 60 %
+- Portail Physique, Chimie, Sciences de la Terre et Mécanique : 80 places, 98 %
+- Portail Mathématiques et applications : 40 places, 95 %
+- Portail Philosophie : 20 places, 100 %
+- Portail Droit Science politique : 40 places, 59 %
+- Portail Économie gestion : 20 places, 35 %
+- Portail Psychologie (Rennes 2) : 40 places, 16 %
+- STAPS (Rennes 2) : 30 places, 11 %
+
+Toutes ces formations permettent de candidater en médecine, maïeutique, odontologie, pharmacie et kinésithérapie en 2e année.
+
+**PASS ou LAS, ce qui les distingue**
+- Règles communes : deux candidatures en tout, la seconde avec 60 crédits de plus ; s'inscrire en PASS compte comme l'une des deux, même sans candidater.
+- Observé au national (néo-bacheliers inscrits en 2022, session 2024) : admis en 2e année d'une filière de santé en un ou deux ans — près d'1 PASS sur 2 (47,5 %), 1 LAS sur 4 (25,7 %) ; en médecine, 29,4 % des PASS et 14,1 % des LAS. Parmi les LAS, celles de sciences de la vie affichent 34,8 % d'admis — un taux qui reflète aussi le profil des étudiants qui les choisissent.
+- Si on n'est pas admis : après un PASS validé, l'université propose de poursuivre en LAS dans la mention de la mineure, sous réserve de places ; deux ans après, 22 % des LAS non admis sont en 3e année, contre 12 % des PASS.
+- En pratique : le PASS mise tout sur la santé dès la 1re année ; la LAS garde une licence complète en secours.
+
+**Pour ton profil (SVT – physique-chimie)**
+- Les plus proches de tes spécialités : PASS Biologie, PASS Physique-chimie, LAS Biologie Environnement Chimie du vivant, LAS Physique-Chimie (PCSTM).
+- Coût, identique pour toutes (public, 2026-2027) : 178 € de droits annuels + 105 € de CVEC.
+
+Tu veux que je compare le PASS Biologie et la LAS Biologie de Rennes, chiffre par chiffre ?
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Portail Portail Biologie Environnement Chimie du vivant, Université de Rennes (EPE), Rennes; Licence - Portail Physique, Chimie, Sciences de la Terre et Mécanique (PCSTM), Université de Rennes (EPE), Rennes; Licence - Portail Portail Mathématiques et applications, Université de Rennes (EPE), Rennes; Licence - Portail Philosophie, Université de Rennes (EPE), Rennes (et 4 autres)
+
+=== TACHE oid=790dd6e9a8 ===
+QUESTION DE L'ÉLÈVE :
+Je suis en bac pro CIEL a Rennes (l'ancien SN), je voudrais continuer en info. BTS SIO ou BTS CIEL option informatique et réseaux ? et c'est quoi mes chances ?
+
+--- RÉPONSE A ---
+Les deux BTS mènent aux mêmes métiers de réseaux et de systèmes ; la vraie différence, c'est la SIO option B si tu veux faire du développement. À Rennes, les deux existent en public : SIO au lycée Basch, CIEL option A au lycée Bréquigny, et le CIEL option A est la suite directe de ton bac pro (l'ancien SN).
+
+**SIO ou CIEL option A, concrètement**
+- Le BTS SIO (voie « services ») a deux options : l'option A « solutions d'infrastructure, systèmes et réseaux » — administration des systèmes et des réseaux, installation, test, déploiement et supervision d'une infrastructure réseau — et l'option B « solutions logicielles et applications métiers » — conception et développement d'applications, maintenance, gestion des données (Légifrance).
+- Le BTS CIEL option A (voie « production ») garde l'informatique et les réseaux, avec en plus de l'électronique et de la cybersécurité.
+- Métiers accessibles à bac + 2 (formation minimale indiquée par l'Onisep, pas une garantie d'embauche) : les deux BTS mènent à administrateur/trice de réseaux, technicien/ne télécoms et réseaux, technicien/ne de maintenance en informatique et hotliner ; le CIEL option A ajoute l'informaticien/ne industriel, et la SIO option B ouvre vers développeur/euse informatique, intégrateur/trice web, testeur/euse en informatique et webmestre.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**À Rennes et aux alentours (session 2025)**
+- BTS SIO, Lycée Victor et Hélène Basch, Rennes : public, 35 places, 0 € de droits d'inscription.
+- BTS SIO, Pôle Sup de La Salle, Rennes : privé, 33 places.
+- BTS CIEL option A, Lycée Bréquigny, Rennes : public, 30 places, 0 € ; existe aussi à Guer (Lycée Broceliande, 15 places).
+- Le CIEL option B existe à Bréquigny et à Vitré (Lycée Jeanne d'Arc, privé).
+- Des versions en apprentissage de ces deux BTS existent aussi à Rennes et Bruz (Ynov, AFTEC, CFA UIMM, Pôle BTS Alternance…).
+
+**Tes chances d'avoir une proposition**
+Taux d'accès (part de tous les candidats ayant reçu une proposition, session 2025) :
+- SIO Basch : 1 candidat sur 3
+- SIO La Salle : 87 %
+- CIEL option A Bréquigny : 2 sur 5
+- CIEL option A Guer : 1 sur 2
+- CIEL option B Bréquigny : 1 sur 2
+- CIEL option B Vitré : 47 %
+
+Ce taux n'est pas ta probabilité à toi, c'est une moyenne sur tous les candidats. Ce qui te concerne directement : part des bac pro parmi les admis (session 2025) — 35 % à Basch, 35 % à La Salle, 32 % à Bréquigny (CIEL A), 40 % à Guer, 60 % à Vitré. Ton profil est donc bien représenté dans ces formations.
+
+**Après le BTS**
+Insertion des diplômés (InserJeunes, promotion cumulée 2023-2024) :
+- SIO Basch : 3 diplômés sur 5 poursuivent leurs études.
+- SIO La Salle : 72 % à 73 % poursuivent, selon l'option.
+- CIEL option A Bréquigny (chiffres de son prédécesseur, le BTS SN option A, dernière session 2024) : 54 % en emploi à 12 mois, 44 % poursuivent leurs études.
+Je n'ai pas le salaire de sortie de ces formations : regarde l'enquête d'insertion de chaque établissement.
+
+Tu veux que je détaille la SIO option B, puisque c'est elle qui mène au métier de développeur ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : BTS - Services - Services informatiques aux organisations, Lycée Victor et Hélène BASCH, Rennes; BTS - Services - Services informatiques aux organisations, Lycée / Pôle Sup de La Salle - Groupe Saint Jean, Rennes; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Bréquigny, Rennes; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Broceliande, Guer; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux, Lycée Bréquigny, Rennes; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux, Lycée Jeanne D'Arc, Vitré
+
+--- RÉPONSE B ---
+Les deux ne mènent pas tout à fait aux mêmes métiers : le BTS CIEL option A « informatique et réseaux » est la suite naturelle de ton bac pro CIEL (il remplace le BTS SN), côté réseaux et cybersécurité ; le BTS SIO prépare aux services informatiques des organisations, avec une option réseaux et une option développement. Ton bac pro ouvre les deux : autour de Rennes, environ 1 admis sur 3 vient d'un bac pro.
+
+**Ce qui les distingue**
+- BTS CIEL option A : étude, conception, exploitation et maintenance de réseaux informatiques, valorisation de la donnée, cybersécurité (Légifrance). Métiers dont il est la formation minimale selon l'Onisep : administrateur de réseaux, technicien télécoms et réseaux, technicien de maintenance en informatique, informaticien industriel, hotliner.
+- BTS SIO : deux options (Légifrance) — « solutions d'infrastructure, systèmes et réseaux » (administrer, concevoir, installer et superviser une infrastructure réseau) ou « solutions logicielles et applications métiers » (concevoir et développer des applications, les maintenir, gérer les données). Métiers dont l'option réseaux est la formation minimale : administrateur de réseaux, technicien télécoms et réseaux, technicien de maintenance en informatique, hotliner ; pour l'option développement : développeur informatique, intégrateur web, testeur en informatique, webmestre.
+- En une phrase : CIEL A = réseaux et cybersécurité ; SIO option A = administration systèmes et réseaux ; SIO option B = développement.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Autour de Rennes (session 2025)**
+J'en ai trouvé 15 dans un rayon de 50 km, dont 4 sous statut scolaire :
+- BTS SIO, lycée Victor et Hélène Basch (public, Rennes) : 35 places, 841 candidats, taux d'accès 35 % ; 35 % des admis viennent d'un bac pro.
+- BTS SIO, lycée La Salle (privé, Rennes) : 33 places, 93 candidats, taux d'accès 87 % ; 35 % des admis de bac pro.
+- BTS CIEL A, lycée Bréquigny (public, Rennes) : 30 places, 1 036 candidats, taux d'accès 38 % ; 32 % des admis de bac pro.
+- BTS CIEL A, lycée Brocéliande (public, Guer, à 38 km) : 15 places, taux d'accès 49 % ; 40 % des admis de bac pro.
+
+Le taux d'accès est la part des candidats qui ont reçu une proposition — ce n'est pas ta chance à toi, qui dépend de ton dossier (moyennes, appréciations, projet motivé). Ce qu'il faut retenir : les bacs pro sont un tiers des admis partout, ton profil y a sa place ; et La Salle est bien moins demandée que les lycées publics.
+
+Les 11 autres sont en apprentissage : Ynov, Pôle BTS alternance (Bruz), ESUP, Eductive, AFTEC, UIMM Bretagne (Bruz) et CMA 35, en SIO comme en CIEL A.
+
+**Après le BTS** — part des diplômés en poursuite d'études (promotion 2023-2024, InserJeunes) :
+- SIO Basch : 61 % ; SIO La Salle : 72 % (option réseaux) et 73 % (option développement).
+- CIEL Bréquigny, mesuré sur le BTS SN option A son prédécesseur : 44 % en poursuite d'études, et 54 % en emploi 12 mois après.
+- Brocéliande : non publié (première session du BTS en 2025).
+
+Tu veux que je regarde aussi les BUT informatique et réseaux autour de Rennes, qui permettent de pousser jusqu'à bac+3 ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : BTS - Services - Services informatiques aux organisations, Lycée Victor et Hélène BASCH, Rennes; BTS - Services - Services informatiques aux organisations, Lycée / Pôle Sup de La Salle - Groupe Saint Jean, Rennes; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Bréquigny, Rennes; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Broceliande, Guer
+
+=== TACHE oid=fd67da3743 ===
+QUESTION DE L'ÉLÈVE :
+c'est quoi le taux d'accès du PASS à Lille ? j'ai vu 6% sur un site ça m'a fait peur
+
+--- RÉPONSE A ---
+Le 6 % que tu as vu existe bien, mais c'est le taux d'une seule des 13 options du PASS de Lille : l'option sciences infirmières. Les autres options vont de 10 % à 54 %, et les plus classiques tournent plutôt autour de 17 % à 29 %.
+
+**Ce que mesure ce chiffre**
+- Le taux d'accès, c'est la part des candidats qui ont reçu une proposition d'admission (session 2025). Ce n'est pas la chance d'un candidat en particulier : un dossier cohérent et bien motivé n'est pas le candidat « moyen ».
+
+**Les 13 options du PASS de Lille (taux d'accès 2025)**
+- Sciences infirmières : 6 % — 7 769 candidats pour 60 places
+- Sciences sanitaires et sociales : 10 %
+- Sciences du médicament : 17 %
+- Psychologie : 17 %
+- STAPS : 22 %
+- Économie et management : 26 %
+- Sciences de la vie : 29 %
+- Philosophie : 38 %
+- Chimie : 43 %
+- Mathématiques : 48 %
+- Droit (enseignement à distance) : 50 %
+- Physique : 54 %
+- Physique, chimie : 54 %
+
+**Un point qui change la donne pour toi**
+- Si tu entres dans le supérieur à la rentrée 2027, le PASS et la LAS seront remplacés par une « licence portail santé » : une première année unique en 3 blocs, avec deux candidatures possibles vers médecine, maïeutique, odontologie, pharmacie et kinésithérapie. C'est annoncé, mais aucun texte n'est encore publié au Journal officiel : l'offre et les règles de 2027 ne sont pas connues. Ces taux de 2025 décrivent donc un système en train d'évoluer.
+
+Tu veux que je t'explique les règles du PASS et ce qui se passe si on n'est pas admis en filière santé ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille (et 1 autres)
+
+--- RÉPONSE B ---
+Le 6 % que tu as vu existe bien, mais c'est le taux d'une seule des 13 options du PASS de Lille : l'option sciences infirmières. Les autres options vont de 10 % à 54 %, et les plus classiques tournent plutôt autour de 17 % à 29 %.
+
+**Ce que mesure ce chiffre**
+- Le taux d'accès, c'est la part des candidats qui ont reçu une proposition d'admission (session 2025). Ce n'est pas la chance d'un candidat en particulier : un dossier cohérent et bien motivé n'est pas le candidat « moyen ».
+
+**Les 13 options du PASS de Lille (taux d'accès 2025)**
+- Sciences infirmières : 6 % — 7 769 candidats pour 60 places
+- Sciences sanitaires et sociales : 10 %
+- Sciences du médicament : 17 %
+- Psychologie : 17 %
+- STAPS : 22 %
+- Économie et management : 26 %
+- Sciences de la vie : 29 %
+- Philosophie : 38 %
+- Chimie : 43 %
+- Mathématiques : 48 %
+- Droit (enseignement à distance) : 50 %
+- Physique : 54 %
+- Physique, chimie : 54 %
+
+**Un point qui change la donne pour toi**
+- Si tu entres dans le supérieur à la rentrée 2027, le PASS et la LAS seront remplacés par une « licence portail santé » : une première année unique en 3 blocs, avec deux candidatures possibles vers médecine, maïeutique, odontologie, pharmacie et kinésithérapie. C'est annoncé, mais aucun texte n'est encore publié au Journal officiel : l'offre et les règles de 2027 ne sont pas connues. Ces taux de 2025 décrivent donc un système en train d'évoluer.
+
+Tu veux que je t'explique les règles du PASS et ce qui se passe si on n'est pas admis en filière santé ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille (et 1 autres)
+
+=== TACHE oid=6c2b7a9742 ===
+QUESTION DE L'ÉLÈVE :
+Je suis à Rennes en terminale HGGSP SES avec 16 de moyenne. Sciences Po Paris ou l'IEP de Rennes, ça change quoi concrètement ?
+
+--- RÉPONSE A ---
+Deux écoles publiques, mais trois différences concrètes : le diplôme n'a pas la même longueur, Paris est trois fois plus sélectif, et le coût n'a rien à voir. Voici ce que disent leurs fiches.
+
+**Le diplôme**
+- À Paris : un bachelor de 3 ans, grade de licence (bac+3). Ensuite, il faut candidater à un master, à Sciences Po ou ailleurs.
+- À Rennes : le cursus général de l'IEP va jusqu'au diplôme propre de l'école, de grade master (bac+5). Les IEP délivrent des diplômes propres.
+
+**La sélectivité** (taux d'accès 2025 : part des candidats qui ont reçu une proposition, pas tes chances)
+- Paris : 270 places, 6 088 candidats en phase principale en 2024 ; 5 % ont reçu une proposition, soit 1 sur 20.
+- Rennes : 150 places, 12 363 candidats en 2024 ; 15 % ont reçu une proposition, environ 1 sur 7.
+
+**Le profil des admis néo-bacheliers** (session 2025)
+- Paris : 100 % d'admis néo-bacheliers ; 56 % avec mention très bien, dont 33 % avec félicitations, et 10 % mention bien.
+- Rennes : 50 % de néo-bacheliers seulement, l'autre moitié entre par d'autres voies ; 61 % mention très bien (12 % avec félicitations) et 26 % mention bien.
+- Avec 16 de moyenne et HGGSP-SES, tu es dans le profil typique des deux, mais tout le dossier compte, pas la moyenne seule.
+
+**Le coût et la vie**
+- Paris : de 0 à 14 900 € par an pour le bachelor en 2026, selon le revenu des parents si la résidence fiscale est dans l'EEE — plus le déménagement et la vie parisienne.
+- Rennes : je n'ai pas le montant des frais dans mes sources ; regarde le site de l'IEP de Rennes. Tu restes chez toi.
+
+**L'admission**
+- Les deux se candidatent via Parcoursup, mais chaque IEP recrute selon son propre règlement et Sciences Po Paris fixe lui-même ses conditions. Je n'ai pas le détail des procédures (épreuves, oraux) : vérifie sur les sites des deux écoles.
+
+Je n'ai pas de données d'insertion (emploi, salaires) pour l'un ni pour l'autre : regarde les enquêtes d'insertion que chaque école publie.
+
+Tu veux que je regarde ce que donnent d'autres IEP accessibles depuis Rennes, comme Lille ou Saint-Germain-en-Laye ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Bachelor du Collège universitaire de Sciences Po, Institut d'études politiques de Paris - Sciences Po, Paris; Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Cursus général, Sciences Po Rennes – Institut d'études politiques, Rennes
+
+--- RÉPONSE B ---
+Concrètement, ça change le diplôme, la sélectivité et le coût : à Paris tu prépares le bachelor du Collège universitaire (grade licence, bac + 3, 3 ans), à Rennes le cursus général de grade master.
+
+**Sélectivité — session 2025, part des candidats ayant reçu une proposition (ce n'est pas une chance individuelle)**
+- Paris : taux d'accès 5 %, 270 places, 6 088 candidats en phase principale (session 2024).
+- Rennes : taux d'accès 15 %, 150 places, 12 363 candidats (session 2024).
+- Part des admis ayant accepté dès l'ouverture de la phase principale : 88 % à Paris, 3 % à Rennes (session 2025).
+
+**Profil des admis — session 2025**
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 100 % dans les deux.
+- Mentions des admis néo-bacheliers : Paris 56 % de très bien et 33 % de très bien avec félicitations ; Rennes 61 % de très bien et 12 % avec félicitations.
+- Boursiers parmi les admis : 12 % dans les deux ; néo-bacheliers : 100 % à Paris, 50 % à Rennes.
+- Avec 16 de moyenne, ton dossier est dans le profil des admis des deux côté notes ; ça ne dit pas si tu seras admis.
+
+**Coût**
+- Paris : de 0 à 14 900 € par an en 2026 (jusqu'à 44 700 € sur les 3 ans), calculés selon le revenu des parents si la résidence fiscale est dans l'Espace économique européen.
+- Rennes : pas publié dans mes sources — regarde la page des droits d'inscription de Sciences Po Rennes.
+
+**Admission et calendrier**
+- Chaque IEP recrute après vérification des aptitudes et des connaissances, selon son propre règlement ; Sciences Po Paris fixe lui-même ses conditions d'admission.
+- Le calendrier Parcoursup 2027 n'est pas encore publié : les dates seront sur parcoursup.gouv.fr (Clairière).
+
+L'insertion des diplômés des deux formations n'est pas dans mes sources, et je n'ai pas pu chercher les modalités du concours ni les frais de Rennes : regarde les sites de Sciences Po Paris et de Sciences Po Rennes.
+
+Tu veux que je regarde les métiers auxquels mènent ces deux diplômes ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Bachelor du Collège universitaire de Sciences Po, Institut d'études politiques de Paris - Sciences Po, Paris; Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Cursus général, Sciences Po Rennes – Institut d'études politiques, Rennes
+
+=== TACHE oid=daaeac0f11 ===
+QUESTION DE L'ÉLÈVE :
+je suis a Bobigny, je vise le BUT info de Villetaneuse ou Montreuil. mon grand frère l'a eu facile il y a 2 ans, c'est toujours pareil ?
+
+--- RÉPONSE A ---
+Non, ça s'est durci chaque année : ce que ton frère a eu il y a deux ans se joue aujourd'hui plus serré dans les deux IUT.
+
+**Taux d'accès — la part des candidats qui ont reçu une proposition, en phase principale :**
+- BUT Info Villetaneuse : 19 % en 2023, 15 % en 2024, 13 % en 2025.
+- BUT Info Montreuil : 24 % en 2023, 18 % en 2024, 14 % en 2025.
+
+**Pourquoi ça se resserre** : les places n'ont pas bougé (104 à Villetaneuse, 88 à Montreuil) pendant que les candidatures montent. À Villetaneuse : 3779 candidats en phase principale en 2023, 5638 en 2024, et 6353 ont postulé en 2025. À Montreuil : 3477, puis 3835, puis 5019.
+
+**Ce que ça dit de ton dossier** : le taux d'accès mesure l'ensemble des candidats, pas ta chance d'être pris. Côté admis 2025, les deux IUT prennent à peu près moitié bac général, moitié bac technologique, et environ un tiers des admis sans mention au bac. Bon point pour toi : 93 % des admis venaient des académies de Paris, Créteil ou Versailles.
+
+Tu es en terminale générale ou technologique, et avec quelles spécialités ?
+Cartes de fiches affichées sous la réponse : BUT - Informatique, I.U.T de Villetaneuse - Université Sorbonne Paris Nord, Villetaneuse; BUT - Informatique, I.U.T. de Montreuil, Montreuil
+
+--- RÉPONSE B ---
+Non, c'est un peu plus serré qu'il y a deux ans, et la tendance va dans ce sens depuis trois ans.
+
+**Taux d'accès (part des candidats ayant reçu une proposition, pas tes chances personnelles) :**
+- Villetaneuse : 1 candidat sur 5 en 2023, 1 sur 7 en 2024, 1 sur 8 en 2025
+- Montreuil : 1 sur 4 en 2023, 1 sur 6 en 2024, 1 sur 7 en 2025
+
+**Pourquoi :** les places n'ont pas bougé (104 à Villetaneuse, 88 à Montreuil, stables depuis 2023), mais les candidatures ont grimpé : 6 353 postulants à Villetaneuse en 2025 contre 3 779 en 2023 ; 5 019 à Montreuil contre 3 477.
+
+**Ce qui n'a pas changé :**
+- Les deux sont publics, sélectifs, sans alternance en 1re année, 178 € de droits d'inscription + 105 € de CVEC en 2026-2027
+- La moitié des admis viennent d'un bac techno, l'autre moitié du bac général ; aucun bac pro parmi les admis en 2025
+- 93 % des admis viennent de l'académie de Paris-Créteil-Versailles, donc être à Bobigny ne pénalise pas
+
+**Insertion :** pas de taux publié pour ces deux IUT (effectifs trop faibles), mais au niveau national, 6 diplômés de BUT Informatique sur 10 ont un emploi salarié en France 12 mois après le diplôme (promotion 2024).
+
+Ton frère a eu la session 2024, où c'était déjà plus difficile qu'en 2023 : cette année, ça continue de se resserrer. Tu veux que je regarde d'autres BUT informatique accessibles depuis Bobigny pour avoir des options de secours ?
+Cartes de fiches affichées sous la réponse : BUT - Informatique, I.U.T de Villetaneuse - Université Sorbonne Paris Nord, Villetaneuse; BUT - Informatique, I.U.T. de Montreuil, Montreuil
+
+=== TACHE oid=994f8b8057 ===
+QUESTION DE L'ÉLÈVE :
+Le master monnaie banque finance assurance, ça débouche sur quoi ?
+
+--- RÉPONSE A ---
+D'après l'Onisep, le master Monnaie, banque, finance, assurance est une formation minimale pour 24 métiers de la banque, de la finance et de l'assurance — il y donne accès, sans que ce soit ce que font tous ses diplômés.
+
+**Métiers dont le niveau d'accès est bac + 5**
+- Analyste de crédit, analyste financier et ESG
+- Auditeur externe, auditeur interne, inspecteur de banque
+- Conseiller en fusion-acquisition, gestionnaire de patrimoine
+- Gérant de portefeuille, gestionnaire actif/passif, ingénieur financier
+- Trader, salesman en salle de marché, responsable des produits structurés actions
+- Souscripteur, responsable du back-office, directeur d'agence bancaire
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Métiers accessibles dès bac + 2** (le master y donne aussi accès, mais il n'est pas le minimum requis)
+- Chargé de clientèle banque, conseiller en assurances, conseiller microcrédit
+- Courtier, agent général d'assurances, expert en assurances, gestionnaire de contrats d'assurance
+
+Je n'ai pas de chiffre officiel de salaire pour ces métiers.
+
+Tu veux que je cherche où ce master est proposé, dans une ville ou une région en particulier ?
+
+[bloc Sources : 1 références]
+
+--- RÉPONSE B ---
+Je n'ai pas pu terminer ma réponse à temps. Repose-moi la question, ou précise-la (une formation, une ville), et je reprends.

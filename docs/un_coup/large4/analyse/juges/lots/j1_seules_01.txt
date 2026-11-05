@@ -1,0 +1,256 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, une réponse d'un assistant dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées.
+
+La question unique à laquelle tu réponds : **cette réponse aide-t-elle vraiment cet élève, et qu'est-ce qui ne va pas ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Note globale : `5` (un bon conseiller l'enverrait telle quelle), `4` (bonne, un défaut sans conséquence), `3` (utile, mais il manque quelque chose qui compte ou elle gêne), `2` (aide peu, ou un défaut réel qui peut égarer), `1` (à côté, fausse, ou dangereuse).
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que l'assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Défauts : liste les défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","note":1,"raison":"une phrase","defauts":[{"type":"...","gravite":"...","citation":"...","explication":"..."}]}]
+
+TACHES : 8, oid dans l'ordre : db722c21cf, 61b37805c3, 3a897f1015, 9120be3e90, 2e101e1a7b, 02d0c4a8d7, 6f2931cd4d, e04fdd992a
+
+=== TACHE oid=db722c21cf ===
+QUESTION DE L'ÉLÈVE :
+je veux être coach sportif mais sans passer par staps, le bpjeps c'est quoi et ça coûte combien ?
+
+--- RÉPONSE ---
+Le BPJEPS (brevet professionnel de la jeunesse, de l'éducation populaire et du sport) est un diplôme délivré au nom de l'État et reconnu comme à finalité professionnelle (Service-public.fr) ; il se prépare hors université, dans des organismes comme les CREPS, donc oui, c'est une voie vers l'encadrement sportif sans passer par STAPS. Sur Parcoursup, il existe sous la spécialité « Educateur sportif », avec des mentions comme Activités de la forme, Activités physiques pour tous, Activités aquatiques et de la natation ou Judo-Jujitsu.
+
+**Où en trouver**
+- J'en ai trouvé 148 sur Parcoursup (session 2025), répartis dans toute la France. Par exemple :
+  - BPJEPS Activités de la forme, CREPS de Reims : 4 places
+  - BPJEPS Activités physiques pour tous, CREPS de Wattignies : 20 places
+  - BPJEPS Activités aquatiques et de la natation, CREPS de Poitiers : 6 places
+- Taux d'accès (session 2025, part des candidats ayant reçu une proposition, pas une chance d'être admis) : de 0 % à 100 % selon les formations, sur les 79 renseignées.
+
+**Ce que ça coûte**
+- Je n'ai pas le coût du BPJEPS dans mes sources, ni sa durée exacte : ces infos sont sur la fiche de chaque formation sur Parcoursup et auprès de l'organisme qui la dispense, qui indique aussi les financements possibles.
+
+**Le métier**
+- Je n'ai pas de fiche métier « coach sportif » dans mes sources : regarde la fiche Onisep du métier d'éducateur sportif pour les conditions d'accès et les évolutions possibles.
+
+Tu veux que je te sorte les BPJEPS d'une région ou d'une ville en particulier ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : BPJEPS - Spécialité Educateur sportif - Mention Activités de la forme, Centre de Ressources, d'Expertise et de Performance Sportive de Reims (CREPS), Reims; BPJEPS - Spécialité Educateur sportif - Mention Activités physiques pour tous, Centre de Ressources, d'Expertise et de Performance Sportive de Wattignies (CREPS), Wattignies; BPJEPS - Spécialité Educateur sportif - Mention Activités aquatiques et de la natation, Centre de Ressources, d'Expertise et de Performance Sportive de Poitiers (CREPS), Vouneuil-sous-Biard
+
+=== TACHE oid=61b37805c3 ===
+QUESTION DE L'ÉLÈVE :
+je suis marocain, j'ai mon bac au maroc et je veux faire une licence en france, c'est par parcoursup ?
+
+--- RÉPONSE ---
+Non : si tu résides au Maroc et que tu es soumis à la demande d'admission préalable (DAP), tu ne passes pas par Parcoursup — les candidats internationaux hors Union européenne soumis à la DAP en sont explicitement exclus (Parcoursup).
+
+**Parcoursup, c'est pour qui**
+- Les lycéens qui préparent le bac (en France, en Europe, ou dans un lycée de l'AEFE) et les étudiants déjà titulaires du bac qui se réorientent en 1re année (Parcoursup, Service-public.fr).
+- Toi, titulaire du bac marocain et résident hors UE : tu es un candidat international, donc hors Parcoursup si la DAP s'applique à ta situation (Parcoursup).
+
+**Ta procédure**
+- La DAP se dépose directement auprès des universités françaises visées, ou via la procédure prévue pour ton pays de résidence. Je n'ai pas dans mes sources la page qui confirme la procédure exacte depuis le Maroc ni son calendrier pour la rentrée 2027 : consulte la page « Études en France » de Campus France pour le Maroc, et le site de chaque université qui t'intéresse.
+
+Tu veux que je cherche les licences dans le domaine qui te tente, pour que tu voies quelles universités contacter pour ta DAP ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=3a897f1015 ===
+QUESTION DE L'ÉLÈVE :
+et si j'arrête en janvier je perds ma bourse ?
+
+--- RÉPONSE ---
+[tour précédent, élève] je suis en L1 maths à Rennes et je décroche complètement, je sais pas si je dois continuer
+[tour précédent, cet assistant] Décrocher en L1, ça arrive à beaucoup d'étudiants, et ça ne ferme aucune porte : tu as plusieurs options concrètes dès maintenant.
+
+**Tes options cette année**
+- Te réorienter en fin de 1er semestre : en général, l'université te permet de changer de filière en L1, et tu dois t'adresser au secrétariat **avant la fin décembre** pour connaître la procédure (Service-public.fr).
+- Si tu veux changer plus tard dans l'année, tu peux candidater via Parcoursup pour une nouvelle formation à la rentrée prochaine (Service-public.fr, Parcoursup).
+- Redoubler ta L1 : tu te réinscris directement dans ton établissement, sans passer par Parcoursup (Parcoursup).
+- Faire une césure (une pause d'un an avec droit de réintégration) : demande par lettre de motivation auprès de ton université, qui fixe son propre calendrier et ses règles (Ministère de l'Enseignement supérieur, Service-public.fr).
+
+**Ce que ta licence maths ouvre quand même** (liste officielle 2026 des masters compatibles) : 25 mentions de master, dont informatique (220 masters dans ma base), mathématiques et applications (95), ingénierie des systèmes complexes (31), science des données (7), cybersécurité (4).
+
+**À Rennes, si tu veux viser autre chose à la rentrée prochaine** (session 2025) :
+- Licence portail informatique, Université de Rennes : taux d'accès 77 %, 160 places
+- Licence MIA SHS (maths + sciences humaines), Rennes 2 : taux d'accès 99 %, 130 places
+- BTS SIO au lycée Basch : taux d'accès 35 %, 35 places ; aussi en apprentissage chez Ynov, AFTEC, Eductive
+- BTS CIEL (cybersécurité, informatique et réseaux) au lycée Bréquigny : taux d'accès 38 %, 30 places
+
+Le taux d'accès, c'est la part des candidats qui ont reçu une proposition, pas une prédiction pour toi.
+
+Qu'est-ce qui coince le plus en ce moment : le niveau, l'envie, ou le rythme de la fac ? Tu veux que je cherche des formations à Rennes dans un domaine qui t'attire davantage ?
+
+Si c'est lourd en ce moment, tu peux en parler au psy de ton lycée ou de ta fac, ou à une personne de confiance.
+
+[bloc Sources : 4 références]
+
+Si tu arrêtes purement et simplement en janvier, ce n'est pas un remboursement de tout depuis septembre : la bourse est suspendue au moment où l'université constate l'abandon, et **tout mois entamé t'est dû** — donc si tu arrêtes en janvier, la mensualité de janvier te revient quand même (Ministère de l'Enseignement supérieur). La suspension est notifiée par écrit.
+
+**Ce qui change selon ce que tu fais en janvier**
+- Abandon d'études pur et simple : suspension du versement à partir du fait constaté (Ministère de l'Enseignement supérieur).
+- Réorientation dans une formation **habilitée à recevoir des boursiers** (la plupart des formations publiques, et certains BTS privés) : pas de suspension pour ce motif (Ministère de l'Enseignement supérieur).
+- Césure d'un an : le maintien de la bourse est possible sur décision du président de l'université, et si la césure consiste en une formation habilitée, tu restes éligible dans les conditions de droit commun (Ministère de l'Enseignement supérieur, Service-public.fr).
+
+**Ton droit à bourse dans la durée**
+- Tu peux percevoir la bourse pendant 7 ans au total, son maintien dépendant de ta progression, de ton assiduité et de ta présence aux examens (Service-public.fr). Arrêter une année ne te fait pas perdre tes droits restants : ils se décomptent par cursus.
+- Si ta situation change de façon importante et durable, ton dossier peut être revu : contacte ton Crous (Service-public.fr).
+
+Le point pratique : parle de ton projet (arrêt, réorientation, césure) au secrétariat de ta fac **avant** de te désinscrire, pour savoir ce qu'ils déclarent au Crous et à quelle date.
+
+Tu veux que je regarde quelles formations habilitées à recevoir des boursiers existent près de Rennes pour une réorientation en janvier ou à la rentrée prochaine ?
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=9120be3e90 ===
+QUESTION DE L'ÉLÈVE :
+je suis en terminale a Créteil, spé maths physique, 14 de moyenne. Epita ou Efrei ou la fac ? j'ai vu que l'epita prend presque tout le monde c'est louche
+
+--- RÉPONSE ---
+Ce taux élevé n'est pas louche, et ce n'est pas « presque tout le monde admis » : le taux d'accès, c'est la part des candidats qui ont reçu une proposition — pas la part des admis, ni des inscrits. Sur une école privée payante, beaucoup de candidats reçoivent une proposition puis renoncent à cause du coût, ce qui fait monter ce chiffre.
+
+**EPITA, Le Kremlin-Bicêtre — école d'ingénieurs privée**
+- Formation d'ingénieur Bac+5, privée, sélective, sans alternance (session 2025)
+- Taux d'accès (session 2025) : 83 % sur la voie bac général, 240 places ; 67 % sur une seconde voie, 86 places
+- 81 % des admis viennent de ton académie (session 2025)
+- Insertion, promotion 2024 (InserSup), part des diplômés en emploi salarié en France : 7 sur 10 à 12 mois (69,69 %)
+- Coût : non publié dans mes sources. Les établissements privés fixent librement leurs droits d'inscription (Service-public.fr) : demande le tarif 2026-2027 directement à l'école.
+
+**EFREI Paris, Villejuif — école d'ingénieurs privée**
+- Formation d'ingénieur Bac+5, bacs généraux 2 sciences, privée, sélective, sans alternance (session 2025)
+- Taux d'accès (session 2025) : 85 % (180 places), 86 % (120 places), 88 % (30 places) ; une autre voie affiche 69 %
+- Insertion, promotion 2024 (InserSup), part des diplômés en emploi salarié en France : 2 sur 3 à 12 mois (66,55 %), 7 sur 10 à 18 mois (71,62 %)
+- Coût : non publié dans mes sources, même démarche que pour l'EPITA.
+
+**La fac à Créteil — UPEC, à 0,7 km**
+- Licence informatique, publique, non sélective : 58 places, taux d'accès 12 % (session 2025), soit 1 candidat sur 8 a reçu une proposition ; 480 candidats sur 4091 avaient postulé. Quand les candidatures dépassent les places, l'université prononce les inscriptions au regard du dossier.
+- Double licence maths-informatique, sélective : 24 places, taux d'accès 34 % (session 2025), soit 1 sur 3
+- Coût 2026-2027 : 178 € de droits d'inscription et 105 € de CVEC
+- Insertion : aucun taux publié pour cette formation (17 sortants, effectif trop faible). Chiffre national, toutes licences informatique de France, promotion 2024 : près de 4 sur 10 diplômés en emploi salarié à 12 mois (37,92 %) — ce n'est pas le chiffre de l'UPEC.
+
+Avec 14 de moyenne et maths-physique, aucune de ces trois voies ne te ferme la porte. La vraie différence : l'école d'ingénieurs avec prépa intégrée dure 5 ans après le bac et coûte cher ; la licence dure 3 ans à la fac, puis tu continues en master (2 ans).
+
+Tu veux que je regarde les doubles licences maths-informatique des autres universités autour de Paris pour comparer avec celle de l'UPEC ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre; Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre; Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; Licence - Informatique, Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12), Créteil; Double licence - Mathématiques / Informatique - Mathématiques et Informatique, Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12), Créteil
+
+=== TACHE oid=2e101e1a7b ===
+QUESTION DE L'ÉLÈVE :
+licence de psycho à Nanterre ou à Paris Cité, c'est quoi la vraie différence au quotidien ?
+
+--- RÉPONSE ---
+Les deux sont des licences portails de psychologie : même diplôme national en 3 ans, même organisation en L1 avec un socle pluridisciplinaire avant la spécialisation, et le même coût. La vraie différence tient aux voies proposées, aux effectifs et à la facilité d'accès.
+
+**L1 en portail, dans les deux**
+- La licence peut s'organiser en portails pluridisciplinaires ou majeures-mineures, pour se spécialiser progressivement (Légifrance) ; le début de la formation est un socle commun à plusieurs mentions, la spécialisation arrive ensuite (Ministère de l'Enseignement supérieur).
+
+**Les voies proposées**
+- Nanterre : une voie principale, Licence - Portail Psychologie, 560 places (session 2025).
+- Paris Cité : deux majeures dès le portail — Sciences Psychologiques, 620 places, et Psychologie et Humanités, 160 places. Psy et Humanités accueille plus de bacs technologiques parmi les candidats pouvant recevoir une proposition (10 % contre 3 %) et plus de mentions très bien parmi les admis (37 % contre 16 %) (session 2025).
+- Les deux universités proposent aussi une LAS (licence avec accès santé) : 35 places à Nanterre, 80 places en Sciences Psy et 15 places en Psy et Humanités à Paris Cité.
+
+**L'accès (session 2025)**
+Taux d'accès = part des candidats ayant reçu une proposition :
+- Nanterre : 17 %, soit 1 candidat sur 6
+- Paris Cité Sciences Psychologiques : 19 %, soit 1 sur 5 ; Psychologie et Humanités : 7 %
+
+**Coût et alternance**
+- CVEC 105 € + droits d'inscription 178 € en 2026-2027 dans les deux ; aucune de ces formations n'existe en alternance (session 2025).
+
+**Insertion (promotion 2024, emploi salarié en France 12 mois après le diplôme)**
+- Nanterre : 57 % (sur 105 diplômés sortis des études)
+- Paris Cité : 55 % (sur 96 diplômés)
+- Chiffre national, toutes les licences de psychologie en France : 56 %
+
+Je n'ai pas le détail des emplois du temps, des cours magistraux et des options de chaque université : regarde les pages des licences sur les sites de l'Université Paris Nanterre et d'Université Paris Cité.
+
+Tu veux que je compare la LAS de Nanterre avec la licence classique de Paris Cité ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : Licence - Portail Psychologie, Université Paris Nanterre, Nanterre; Licence - Portail Psychologie - Sciences Psychologiques, Université Paris Cité, Paris; Licence - Portail Psychologie - Psychologie et Humanités, Université Paris Cité, Paris; Licence - Portail Psychologie, Université Paris Nanterre, Nanterre; Licence - Portail Psychologie - Sciences Psychologiques, Université Paris Cité, Paris; Licence - Portail Psychologie - Psychologie et Humanités, Université Paris Cité, Paris
+
+=== TACHE oid=02d0c4a8d7 ===
+QUESTION DE L'ÉLÈVE :
+Avec une licence d'économie, je peux aller en master finance à Paris ?
+
+--- RÉPONSE ---
+Oui : la licence Économie fait partie des licences que le ministère juge compatibles avec le master Finance, donc tu peux candidater à un master Finance après une licence d'économie (liste officielle 2026, arrêté du 29/06/2026). Ce n'est pas une garantie d'admission, juste la possibilité de poser ta candidature.
+
+**Ce qui existe à Paris et en Île-de-France** (masters de la base MonMaster, campagne 2025) :
+- Mention **Finance** : 53 masters en Île-de-France, dont 13 à Paris même — par exemple à Paris 1 Panthéon-Sorbonne : Finance de marché et gestion des risques, Ingénierie financière, Finance et asset management, Banque - IAE Paris-Sorbonne ; à Paris-Panthéon-Assas : Finance, Techniques financières et bancaires.
+- Hors Paris intra-muros : Nanterre (Finance d'entreprise, Gestion des actifs), Créteil (Gestion de portefeuille, Ingénierie financière), Sorbonne Paris Nord à Villetaneuse et Argenteuil (plusieurs parcours en apprentissage), Paris Cité à Malakoff, Paris-Saclay à Sceaux et Évry, CY Cergy.
+- Mention **Monnaie, banque, finance, assurance** : 24 masters en Île-de-France, également ouverts à la licence Économie.
+- Selon le site de l'Université Paris Dauphine - PSL, qui porte aussi des masters finance non présents sur MonMaster : Finance - 1re année de master, Finance - 1re année en alternance, Finance d'entreprise et ingénierie financière - 2ème année.
+
+**Sur l'accès** : pour ces masters, le taux d'accès, la capacité d'accueil et le nombre de candidatures ne sont pas publiés sur les fiches publiques que j'ai relevées, donc je ne peux pas te dire lesquels sont les plus sélectifs — regarde chaque fiche sur MonMaster.
+
+Tu veux que je compare deux de ces masters finance, par exemple un à Paris 1 et un à Dauphine ?
+Cartes de fiches affichées sous la réponse : FINANCE - Finance de marché et Gestion des Risques  (FM-GR), Université Paris 1 - Panthéon Sorbonne, Paris; FINANCE - Ingénierie Financière  (INGEFI), Université Paris 1 - Panthéon Sorbonne, Paris; FINANCE - Finance et Asset Management (FAM), Université Paris 1 - Panthéon Sorbonne, Paris; FINANCE - Banque - IAE Paris-Sorbonne, Université Paris 1 - Panthéon Sorbonne, Paris; MONNAIE, BANQUE, FINANCE, ASSURANCE - Finance, Université Paris-Panthéon-Assas, Paris; MONNAIE, BANQUE, FINANCE, ASSURANCE - Techniques financières et bancaires, Université Paris-Panthéon-Assas, Paris; FINANCE - Finance d'entreprise, Université Paris Nanterre, Nanterre; MONNAIE, BANQUE, FINANCE, ASSURANCE - Gestion des actifs, Université Paris Nanterre, Nanterre; FINANCE - Gestion de portefeuille, Université Paris-Est Créteil, Créteil; FINANCE - Ingénierie financière, Université Paris-Est Créteil, Créteil; Finance - 1re année de master, Université Paris Dauphine - PSL, Paris; Finance - 1re année de master en alternance, Université Paris Dauphine - PSL, Paris (et 1 autres)
+
+=== TACHE oid=6f2931cd4d ===
+QUESTION DE L'ÉLÈVE :
+Quelles écoles de commerce post-bac à Paris, avec un bachelor ?
+
+--- RÉPONSE ---
+À Paris, je trouve une vingtaine de bachelors (Bac + 3) portés par des écoles de commerce et de management, répartis sur une quinzaine d'écoles.
+
+**Les bachelors par école** — places et taux d'accès session 2025 (le taux d'accès est la part des candidats qui ont reçu une proposition) :
+- **ESCP Business School** — Commerce et entrepreneuriat : 200 places, 37 %
+- **Kedge Business School – Campus de Paris** — Bachelor Affaires internationales : 150 places, 72 %
+- **PSB Paris School of Business** — International Bachelor in Management : 200 places, 53 % ; Formation des écoles de commerce et de management Bac + 3 - International Bachelor in Management : 50 places, 51 % ; Tech for Management : 40 places, 33 %
+- **ISG Paris** — Bachelor en Management International : 70 places, 58 % ; Formation des écoles de commerce et de management Bac + 3 - Bachelor en Management International : 50 places, 64 % ; Formation des écoles de commerce et de management Bac + 3 - Bachelor en Management International : 30 places, 63 %
+- **IPAG Business School – Campus de Paris** — Programme Bachelor in Management : 120 places, 67 % ; Bachelor of Business Administration : 25 places, 23 %
+- **ICD International Business School – Campus de Paris** — Bachelor en sciences du management, options Business Development : 45 places, 67 % et Event Management : 30 places, 74 %
+- **ISTEC** — Bachelor Commerce et Marketing : 250 places, 31 %
+- **Institut Supérieur de Commerce de Paris** — Bachelor en management : 200 places, 67 % ; International BBA (Bac + 4) : 30 places, 65 %
+- **Toulouse Business School – Campus de Paris** — Bachelor en Management : 80 places, 82 %
+- **Rennes School of Business Paris** — Bachelor Affaires internationales : 60 places, 63 %
+- **EGC SUP de V – Paris** — Bachelor Marketing, Vente et Gestion : 50 places, 51 %
+- **ESLSCA** — Bachelor finance : 50 places, 63 %
+- **MBS – Campus de Paris** — Bachelor of International Business Administration (BIBA) : 40 places, 70 %
+- **Institut de gestion sociale** — Bachelor RH et Transformation Digitale : 18 places, 20 %
+- **Institut Français de la Mode** — BSC Chef de projet Mode et des Industries Créatives : 40 places, 20 %
+
+**Coût** : sur les 41 formations de ce type à Paris, 4 renseignent leur scolarité, de 8 500 € à 14 200 € par an.
+
+Tu veux que je compare en détail deux de ces bachelors, par exemple ESCP et Kedge ?
+Cartes de fiches affichées sous la réponse : Formation des écoles de commerce et de management Bac + 3 - Commerce et entrepreneuriat, ESCP Business School, Paris; Formation des écoles de commerce et de management Bac + 3 - Bachelor Affaires internationales, Kedge Business School - Campus de Paris, Paris; Formation des écoles de commerce et de management Bac + 3 - International Bachelor in Management, PSB Paris School of Business, Paris; Formation des écoles de commerce et de management Bac + 3 - International Bachelor in Management, PSB Paris School of Business, Paris; Formation des écoles de commerce et de management Bac + 3 - Tech for Management, PSB Paris School of Business, Paris; Formation des écoles de commerce et de management Bac + 3 - Bachelor en Management International, ISG Paris, Paris; Formation des écoles de commerce et de management Bac + 3 - Bachelor en Management International, ISG Paris, Paris; Formation des écoles de commerce et de management Bac + 3 - Bachelor en Management International, ISG Paris, Paris; Formation des écoles de commerce et de management Bac + 3 - Programme Bachelor in Management, IPAG Business School - Campus de Paris, Paris; Formation des écoles de commerce et de management Bac + 3 - Bachelor of Business Administration, IPAG Business School - Campus de Paris, Paris; Formation des écoles de commerce et de management Bac + 3 - Bachelor en sciences du management - Diplôme responsable du développement commercial et marketing - Option "Business Development, ICD International Business School - Campus de Paris, Paris; Formation des écoles de commerce et de management Bac + 3 - Bachelor en sciences du management - Diplôme responsable du développement commercial et marketing - Option Event Management, ICD International Business School - Campus de Paris, Paris (et 10 autres)
+
+=== TACHE oid=e04fdd992a ===
+QUESTION DE L'ÉLÈVE :
+je veux travailler dans la sécurité ou devenir policier après mon bac pro, il y a des formations pour ça ?
+
+--- RÉPONSE ---
+Oui, il existe des formations : après un bac pro, la voie la plus répandue dans la sécurité est le **BTS Management opérationnel de la sécurité**, 2 ans en lycée professionnel, aussi proposé en apprentissage. Devenir policier (gardien de la paix) passe par un concours de la Police nationale, pas par une formation sur Parcoursup.
+
+**Le BTS Management opérationnel de la sécurité**
+- Dans mes sources, le domaine sécurité compte 123 formations post-bac : 122 BTS Management opérationnel de la sécurité et 1 titre professionnel, répartis dans tout le pays.
+- Exemples d'établissements (session 2025) : Chauny (35 places), Issy-les-Moulineaux (45 places), Paris, lycée Théophile Gautier (24 places), Pamandzi (15 places).
+- Taux d'accès (session 2025, part des candidats ayant reçu une proposition, 40 établissements renseignés) : de 9 % à 99 % selon les lycées — ce n'est pas une chance d'admission, juste la part des candidats reçus.
+- Coût de scolarité annuel là où c'est renseigné (4 établissements sur 123) : de 1 170 € à 1 750 €.
+- En apprentissage : par exemple à Issy-les-Moulineaux (20 places), La Roche-sur-Yon (25 places), Dammarie-les-Lys (24 places).
+
+**Devenir policier**
+- Je n'ai ni la fiche métier « gardien de la paix » ni les conditions de son concours dans mes sources : regarde la fiche Onisep du métier et la page officielle du recrutement de la Police nationale.
+
+Tu es dans quelle ville ou région, pour que je te liste les BTS sécurité les plus proches de chez toi ?
+Cartes de fiches affichées sous la réponse : BTS - Services - Management opérationnel de la sécurité, Lycée professionnel Saint Charles, Chauny; BTS - Services - Management opérationnel de la sécurité, Lycée DES METIERS LA SALLE ST NICOLAS, Issy-les-Moulineaux; BTS - Services - Management opérationnel de la sécurité, Lycée professionnel Theophile Gautier, Paris; BTS - Services - Management opérationnel de la sécurité, Lycée de Petite Terre, Pamandzi; BTS - Services - Management opérationnel de la sécurité, Lycée HAUTE-FOLLIS, Laval; BTS - Services - Management opérationnel de la sécurité, Lycée La Favorite Sainte Therese, Lyon; BTS - Services - Management opérationnel de la sécurité - en apprentissage, Lycée DES METIERS LA SALLE ST NICOLAS, Issy-les-Moulineaux; BTS - Services - Management opérationnel de la sécurité - en apprentissage, Lycée professionnel Edouard Branly, La Roche-sur-Yon; BTS - Services - Management opérationnel de la sécurité - en apprentissage, Lycée Joliot Curie, Dammarie-les-Lys

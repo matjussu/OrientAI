@@ -1,0 +1,394 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, deux réponses, A et B, à la même question. Elles viennent de deux assistants dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées quand on les connaît.
+
+La question unique à laquelle tu réponds : **si cet élève ne recevait qu'une seule de ces deux réponses, laquelle préférerait-on qu'il reçoive, pour de vrai ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Critères, à comparer un par un (A, B, ou = si aucun écart qui compterait pour l'élève) :
+1. `reponse` : répond-elle à ce qui est vraiment demandé, dès les premières lignes, en tenant compte de sa situation (niveau, âge, ville, contraintes, ce qu'il a déjà dit) ? Une réponse à côté, ou faite pour un lycéen de terminale alors que la personne est en BTS ou en reprise d'études, perd ici.
+2. `justesse` : le fond est-il juste ? Formations qui existent, procédures exactes, chiffres bien lus, pas de contradiction interne, pas d'affirmation sans appui présentée comme sûre.
+3. `decision` : aide-t-elle à choisir ? Ce qui distingue les voies, à qui chacune convient, la prochaine étape concrète. Une liste de chiffres sans tri n'aide pas à décider.
+4. `completude` : les éléments dont il a besoin sont-ils là ? L'évidence manque-t-elle (la formation demandée, la voie la plus courante, l'étape après le diplôme) ? Renoncer sur une question standard perd ici.
+5. `clarte` : un jeune de 17 ans la comprend-il du premier coup ? Français correct, phrases finies, pas de mots internes (« ma recherche n'a rien rendu », « ce qui ressort », « mes sources » répété jusqu'à gêner), longueur à la mesure de la question.
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus. Entre deux réponses également justes, la plus courte gagne.
+- **Le ton ou le style d'un assistant n'est pas un critère**, sauf s'il gêne la lecture. Ne cherche pas à deviner qui a écrit quoi, et ne favorise pas une réponse parce qu'elle te ressemble.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que cet assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir. Il ne dit rien des autres chiffres, qui peuvent être mal lus ou hors sujet.
+- Une réponse courte de secours (« je n'ai pas pu terminer à temps ») est une vraie réponse pour l'élève : juge-la telle quelle.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Verdict global : `A++` (A nettement mieux : un conseiller refuserait d'envoyer B), `A+` (A mieux, écart réel), `=` (aucun écart qui changerait quelque chose pour l'élève), `B+`, `B++`. Réserve `=` à ce qui se vaut vraiment : ne le prends pas pour éviter de trancher, ne tranche pas pour éviter de le prendre.
+
+Défauts : pour CHAQUE réponse, liste ses défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","verdict":"A++|A+|=|B+|B++","criteres":{"reponse":"A|B|=","justesse":"A|B|=","decision":"A|B|=","completude":"A|B|=","clarte":"A|B|="},"raison":"une phrase, ce qui fait la différence pour l'élève","defauts_A":[{"type":"...","gravite":"...","citation":"...","explication":"..."}],"defauts_B":[]}]
+
+TACHES : 8, oid dans l'ordre : c527c70e38, 2e3289fce6, f12b9ba2e6, 41179c6adf, 4194e54716, 42d6973727, 99b93fe850, d912100dbe
+
+=== TACHE oid=c527c70e38 ===
+QUESTION DE L'ÉLÈVE :
+Peut-on se fier à vos réponses pour un choix aussi important ?
+
+--- RÉPONSE A ---
+Oui pour les chiffres, avec une règle simple : vérifiez sur la fiche officielle tout ce qui décidera vraiment. Je suis une IA, pas une personne, et je peux me tromper ou généraliser sans appui — c'est pourquoi je cite à chaque fois la fiche Parcoursup ou MonMaster de la formation, pour que vous puissiez contrôler les chiffres importants avant de décider (Clairière).
+
+**Ce qui est solide**
+- Mes chiffres viennent de sources officielles : Parcoursup et MonMaster pour les formations, InserSup et InserJeunes pour l'insertion des diplômés, l'Onisep pour les métiers, des pages officielles pour les procédures.
+- Chaque chiffre que je donne est sourcé : vous voyez d'où il vient et vous pouvez le retrouver.
+
+**Ce qu'il faut garder en tête**
+- Je ne remplace pas un conseiller d'orientation, et le choix reste le vôtre (Clairière).
+- Un taux d'accès, par exemple, dit combien de candidats ont reçu une proposition — ce n'est pas une promesse pour un dossier donné.
+- Pour une décision finale, croisez toujours avec la fiche officielle de la formation et, si possible, un échange avec l'établissement ou un conseiller.
+
+Voulez-vous que je vous montre sur un exemple concret comment je cite mes sources, pour que vous voyiez le niveau de détail ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Oui, pour les chiffres et les règles officielles, non pour la décision finale : je m'appuie sur des sources officielles et je cite chacune, mais je peux me tromper, et le choix reste le vôtre.  (Clairière)
+
+D'où viennent mes réponses :
+- Mes chiffres viennent de sources publiques : Parcoursup et MonMaster pour les 33 631 formations que je connais, le ministère pour l'insertion des diplômés (InserSup, InserJeunes), l'Onisep pour les métiers, et les textes officiels pour les règles d'accès. Ce sont surtout des données de 2023 à 2025, et des salaires de diplômés 2022.  (Clairière)
+- Chaque formation que je présente renvoie vers sa fiche officielle : avant de décider, vérifiez les chiffres importants directement sur la fiche Parcoursup ou MonMaster.  (Clairière)
+- Quand une donnée me manque, je le dis plutôt que de l'inventer.  (Clairière)
+- Je ne remplace pas un conseiller d'orientation.  (Clairière)
+
+Sur la confidentialité : ce que vous me dites de vous (classe, bac, ville, budget...) n'est retenu que pendant notre conversation et est effacé du serveur après 2 heures sans message ; votre navigateur garde localement l'historique, que vous pouvez effacer à tout moment.  (Clairière)
+
+Voulez-vous que je vous montre concrètement une fiche de formation avec ses sources, pour voir comment ça se vérifie ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=2e3289fce6 ===
+QUESTION DE L'ÉLÈVE :
+Terminale a Paris, bon dossier (16). Double licence maths-info a Paris Cité ou le portail maths-info, c'est quoi la différence et c'est lequel le plus dur a avoir ?
+
+--- RÉPONSE A ---
+La double licence maths-informatique de Paris Cité délivre deux diplômes à la sortie (licence d'informatique + licence de mathématiques) et est **sélective** : 57 places pour 3 390 candidats en 2025. Le portail Mathématiques – Mathématiques et Informatique est **non sélectif** sur le papier, mais saturé : 200 places pour 5 990 candidats, les inscriptions se faisant alors dans la limite des places au regard du dossier. Côté propositions reçues, les deux sont aussi demandées l'une que l'autre : 23 % des candidats ont reçu une proposition pour la double licence (environ 1 sur 4), 21 % pour le portail (environ 1 sur 5), session 2025. Ce taux mesure la part des candidats ayant reçu une proposition, ce n'est pas ta chance individuelle.
+
+**La double licence** — Campus Grands Moulins, mention Informatique, public, sélective (session 2025) :
+- 57 places, 3 390 candidats, 767 ont pu recevoir une proposition
+- 100 % des admis en bac général
+- Parmi les admis néo-bacheliers : 38 % de mentions très bien, 46 % bien, 8 % assez bien, 2 % sans mention
+- 22 % de filles, 70 % d'admis de l'académie de Paris, 14 % de boursiers
+
+**Le portail** — Campus Saint-Germain-des-Prés, mention Mathématiques, public, non sélectif (session 2025) :
+- 200 places, 5 990 candidats, 1 280 ont pu recevoir une proposition
+- Parmi les admis néo-bacheliers : 11 % de mentions très bien, 39 % bien, 32 % assez bien, 19 % sans mention
+- 69 % de filles, 78 % de l'académie de Paris, 32 % de boursiers
+
+**Ce qui change vraiment** : le diplôme obtenu. La double licence te donne deux licences ; le portail une seule, avec un intitulé qui indique un parcours mathématiques-informatique. Le détail des programmes et du fonctionnement du portail n'est pas dans mes sources : regarde les fiches Parcoursup des deux formations ou le site d'Université Paris Cité.
+
+Coût identique des deux côtés : 178 € de droits d'inscription + 105 € de CVEC en 2026-2027, toutes deux en public.
+
+Insertion : aucun chiffre publié pour la double licence, et effectif trop faible pour le portail (8 sortants). Chiffre national de la mention mathématiques, toutes formations de France, promotion 2024 : 41 % des diplômés sortis des études sont en emploi salarié en France 12 mois après le diplôme.
+
+Avec 16 de moyenne, ton dossier colle au profil des admis des deux formations — la double licence recrute presque exclusivement des mentions bien et au-dessus, le portail ouvre aussi aux assez bien.
+
+Tu veux que je compare avec le portail mathématiques-informatique de Sorbonne Université ?
+Cartes de fiches affichées sous la réponse : Double licence - Informatique / Mathématiques - Mathématiques et informatique fondamentales - Campus Grands Moulins, Université Paris Cité, Paris; Licence - Portail Mathématiques - Mathématiques et Informatique - Campus Saint-Germain-des-Prés, Université Paris Cité, Paris
+
+--- RÉPONSE B ---
+Les deux sont à Université Paris Cité, mais ce n'est pas le même contrat : la double licence te fait préparer **deux licences en même temps** (informatique et mathématiques) en 3 ans, avec un volume de cours plus lourd ; le portail est une **première année commune** maths-info, à l'issue de laquelle tu choisis ta licence. Et contrairement à ce que suggèrent les taux d'accès (presque identiques), c'est la double licence qui est la plus dure à obtenir : elle est officiellement sélective, avec 57 places et des admis bien plus relevés.
+
+**La double licence maths-info** — Campus Grands Moulins, formation sélective (chiffres session 2025) :
+- 57 places, 3 390 candidats ont postulé ; taux d'accès 23 % : près d'1 candidat sur 4 a reçu une proposition
+- 85 % des admis étaient néo-bacheliers, tous de bac général
+- Parmi eux : 38 % mention très bien (dont 6 % avec félicitations), 46 % mention bien, 8 % assez bien, 2 % sans mention
+
+**Le portail maths-info** — Campus Saint-Germain-des-Prés, formation non sélective (chiffres session 2025) :
+- 200 places, 5 990 candidats ont postulé ; taux d'accès 21 % : environ 1 candidat sur 5 a reçu une proposition
+- « Non sélective » ne veut pas dire admission automatique : les candidatures dépassant les places, l'université inscrit dans la limite de 200 au regard de la cohérence entre ton projet et la formation
+- Seuls 57 % des admis étaient néo-bacheliers ; parmi eux : 11 % mention très bien, 39 % bien, 32 % assez bien, 19 % sans mention
+
+**Lequel viser avec 16 de moyenne ?**
+- Les taux d'accès se valent, mais la double licence filtre bien plus sur le dossier : la quasi-totalité de ses admis ont une mention bien ou mieux, contre la moitié au portail. Elle se joue donc surtout sur ton dossier, pas sur la chance.
+- Avec 16, le portail est très raisonnable ; la double licence est visable si tes notes de maths et de spécialités tiennent ce niveau — et c'est un cursus plus exigeant une fois dedans, deux licences en 3 ans.
+- Les deux sont publiques : 178 € de droits annuels + 105 € de CVEC (2026-2027).
+
+Le taux d'accès reste la part des candidats qui ont reçu une proposition, pas ta chance personnelle : un bon dossier se détache de la masse. Tu veux que je regarde aussi le portail maths-info de Sorbonne, pour comparer ?
+Cartes de fiches affichées sous la réponse : Double licence - Informatique / Mathématiques - Mathématiques et informatique fondamentales - Campus Grands Moulins, Université Paris Cité, Paris; Licence - Portail Mathématiques - Mathématiques et Informatique - Campus Saint-Germain-des-Prés, Université Paris Cité, Paris
+
+=== TACHE oid=f12b9ba2e6 ===
+QUESTION DE L'ÉLÈVE :
+je suis en bac pro ASSP à Lille et je veux être éducatrice spécialisée, c'est possible ou c'est réservé aux bacs généraux ?
+
+--- RÉPONSE A ---
+Oui, c'est tout à fait possible : la formation d'éducateur spécialisé n'est pas réservée aux bacs généraux. Le diplôme d'État (DEES) demande d'être titulaire du bac ou d'un diplôme équivalent — ton bac pro ASSP suffit donc pour candidater, avec une sélection sur dossier et entretien via Parcoursup. Ton profil ASSP est d'ailleurs cohérent avec le champ social.
+
+**La formation**
+- Diplôme d'État d'éducateur spécialisé : 3 ans, 6 semestres, 180 crédits, avec le grade de licence.
+- Des allègements de formation existent selon ton parcours, et la durée peut varier selon les diplômes et l'expérience détenus.
+- Elle se prépare en formation initiale, en apprentissage ou en formation continue.
+
+**Près de toi (moins de 50 km de Lille)**
+J'en ai trouvé 14, dont les principales :
+- École d'éducateurs spécialisés de Lille (EESTS), à Lille : 34 places, taux d'accès de 30 % en 2025 ; existe aussi en apprentissage (10 places).
+- IRTS Hauts-de-France, site Métropole Lilloise à Loos : 45 places, taux d'accès de 37 % ; 100 places en apprentissage.
+- AFERTES à Avion : 20 places, taux d'accès de 52 %.
+- IRTS site Artois à Arras : 19 places, taux d'accès de 22 % ; AFERTES à Arras : 36 places, taux d'accès de 52 %.
+- IRTS site Hainaut Cambrésis à Anzin : 18 places, taux d'accès de 32 %.
+
+Le taux d'accès est la part des candidats qui ont reçu une proposition (session 2025) : ce n'est pas ta chance d'être admise, la sélection se joue sur ton dossier et ton entretien.
+
+**Coût et alternance**
+- Parmi ces 14 formations, 5 ont publié un coût : entre 410 € et 627 € par an.
+- La plupart existent aussi en apprentissage, une piste sérieuse si tu veux être rémunérée pendant la formation.
+
+Je n'ai pas la répartition des admis par type de bac pour ces écoles (non publiée sur leurs fiches) : regarde les fiches Parcoursup de chaque école pour voir si elles accueillent des bacs pro. Tu veux que je cherche les formations d'éducateur spécialisé en apprentissage près de Lille ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : D.E Educateur Spécialisé, ECOLE EUROPEENNE SUPERIEURE EN TRAVAIL SOCIAL ECOLE D'EDUCATEURS SPECIALISES DE LILLE, Lille; D.E Educateur Spécialisé, IRTS HDF - Site Métropole Lilloise, Loos; D.E Educateur Spécialisé, AFERTES - Site d'Avion, Avion; D.E Educateur Spécialisé, IRTS HDF - Site Artois, Arras; D.E Educateur Spécialisé, AFERTES, Arras; D.E Educateur Spécialisé, IRTS Hauts-de-France - Site Hainaut Cambrésis, Anzin
+
+--- RÉPONSE B ---
+Oui, c'est tout à fait possible : le diplôme d'État d'éducateur spécialisé (DEES) n'est pas réservé aux bacs généraux. Tu peux y candidater avec un bac pro, la sélection se fait sur dossier et entretien via Parcoursup. Le DEES est d'ailleurs la formation minimale requise pour exercer le métier d'éducateur spécialisé : c'est un diplôme de bac + 3, en 3 ans (six semestres, 180 crédits), qui confère le grade de licence. Et comme tu as déjà un bac pro ASSP, sache que la durée de la formation peut être allégée selon les diplômes que tu détiens.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Les écoles de DEES près de chez toi (session 2025)**
+
+- **Lille, École européenne supérieure en travail social** : 34 places, taux d'accès 30 % (part des candidats ayant reçu une proposition). Coût du cycle : 2 257 €, pris en charge par le Conseil régional si tu es admis en liste principale. Existe aussi en apprentissage, 10 places.
+- **Loos, IRTS Hauts-de-France** : 45 places, taux d'accès 37 %. 627 € par an, également pris en charge par le Conseil régional en liste principale. En apprentissage : 100 places.
+- Plus loin : Avion (20 à 30 km, taux d'accès 25 à 52 %) et Arras (42 km, taux d'accès 22 à 52 %).
+
+**Ce que ça donne avec un bac pro**
+
+Dans ces deux formations lilloises, 1 candidat sur 8 pouvant recevoir une proposition venait d'un bac professionnel (12 %, session 2025) — ce chiffre décrit les candidats, ce n'est pas une chance d'admission pour toi. L'apprentissage est une vraie piste : la formation y est gratuite et rémunérée.
+
+Tu veux que je regarde les autres DEES éducateur spécialisé des Hauts-de-France, ou que je compare la voie classique et la voie apprentissage à Lille ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : D.E Educateur Spécialisé, ECOLE EUROPEENNE SUPERIEURE EN TRAVAIL SOCIAL ECOLE D'EDUCATEURS SPECIALISES DE LILLE, Lille; D.E Educateur Spécialisé - en apprentissage, ECOLE EUROPEENNE SUPERIEURE EN TRAVAIL SOCIAL ECOLE D'EDUCATEURS SPECIALISES DE LILLE, Lille; D.E Educateur Spécialisé, IRTS HDF - Site Métropole Lilloise, Loos; D.E Educateur Spécialisé - en apprentissage, IRTS HDF - Site Métropole Lilloise, Loos
+
+=== TACHE oid=41179c6adf ===
+QUESTION DE L'ÉLÈVE :
+je panique pour Parcoursup, j'ai trop de pression avec mes voeux
+
+--- RÉPONSE A ---
+Ça se sent, cette pression — et tu n'es pas seul à la vivre en ce moment. Prends une respiration : voici ce qui devrait t'alléger.
+
+**Rien n'est urgent aujourd'hui**
+Le calendrier de la session 2027 de Parcoursup n'est même pas encore publié : les dates officielles arriveront sur parcoursup.gouv.fr, et les calendriers que tu peux voir ailleurs ne sont que des estimations (Clairière). Tu as donc du temps devant toi.
+
+**Ce qui devrait te rassurer sur les vœux**
+- Tu n'as pas besoin de classer tes vœux par ordre de préférence : formule librement tout ce qui t'intéresse (Parcoursup).
+- Chaque formation ne voit que les vœux qui la concernent : elle ignore tout le reste de ta liste (Parcoursup).
+- Tu recevras une réponse pour chaque vœu formulé, et tu choisiras en fonction de ces réponses (Parcoursup).
+- Pense juste à confirmer chaque vœu une fois ton dossier complété : un vœu non confirmé n'est pas transmis (Parcoursup).
+
+**Et si ça se passe mal ?**
+La phase complémentaire permet ensuite de formuler jusqu'à 10 nouveaux vœux dans des formations qui ont encore des places, et elle est ouverte à tous, même à ceux qui ont déjà eu une proposition (Parcoursup). Il y a donc toujours une seconde chance.
+
+Dis-moi ce qui te stresse le plus — le nombre de vœux, ton dossier, ou trouver les bonnes formations — et on regarde ça ensemble.
+
+Si c'est lourd en ce moment, tu peux en parler au psy de ton lycée ou de ta fac, ou à une personne de confiance.
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Ça se comprend, la pression des vœux est réelle — mais concrètement, tu as de la marge : tu peux formuler jusqu'à 10 vœux, sans les classer par ordre de préférence, et tu recevras une réponse pour chacun (Parcoursup). Tu fais tes choix ensuite, quand tu as les réponses.
+
+**Ce qui compte pour tes vœux**
+- Jusqu'à 10 vœux, libres, non classés : chaque formation ne voit que le vœu qui la concerne (Parcoursup).
+- Certaines formations (BTS, CPGE...) se demandent en vœu multiple : 1 vœu = plusieurs établissements, jusqu'à 10 sous-vœux par vœu et 20 sous-vœux au total (Légifrance).
+- Si l'apprentissage t'intéresse : jusqu'à 10 vœux supplémentaires, dans une liste à part (Parcoursup).
+- Pendant la phase d'admission, tu réponds à chaque proposition avant la date limite de ton dossier, et tu ne peux en accepter qu'une seule à la fois (Parcoursup).
+
+**Le calendrier 2027**
+Il n'est pas encore publié : les dates d'inscription, de vœux et d'admission seront sur parcoursup.gouv.fr, c'est là qu'il faudra vérifier (Clairière).
+
+Tu veux qu'on regarde ensemble quelles formations mettre dans tes 10 vœux ?
+
+Si c'est lourd en ce moment, tu peux en parler au psy de ton lycée ou de ta fac, ou à une personne de confiance.
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=4194e54716 ===
+QUESTION DE L'ÉLÈVE :
+plus tard je veux bosser dans la cyber, je fais quoi après le bac ?
+
+--- RÉPONSE A ---
+Plusieurs voies après le bac mènent à la cybersécurité : un BTS spécialisé en 2 ans, ou un parcours jusqu'au bac+5 (BUT ou licence, puis master cyber, ou école d'ingénieurs) — le métier d'expert en sécurité informatique se fait au niveau bac+5.
+
+**Le BTS CIEL, la voie directe en 2 ans**
+- BTS Cybersécurité, Informatique et réseaux, Électronique, option A « Informatique et réseaux » : 2 ans, le plus souvent en lycée. J'en ai trouvé 510 formations contenant « cyber » dans leur nom sur Parcoursup, et la grande majorité sont ce BTS.
+- Il forme directement à la cyber : les emplois visés en début de carrière incluent opérateur en cybersécurité, développeur de solutions de sécurité et intégrateur de solutions de sécurité (Légifrance).
+- La sélectivité varie énormément d'un lycée à l'autre : taux d'accès (part des candidats ayant reçu une proposition, session 2025) de 0 % à 100 % selon les fiches renseignées.
+
+**BUT ou licence, puis master cybersécurité (bac+5)**
+- BUT informatique : 3 ans en IUT ; licence informatique : 3 ans à l'université. Les deux mènent à un master.
+- J'ai trouvé 18 masters dont la mention contient « cybersécurité » sur MonMaster. Capacité d'accueil pour la campagne 2026 : master Cybersécurité à Caen (16 places), Informatique - Cybersécurité à Paris Cité (30 places), Cybersécurité - RSSI à Rennes (20 places).
+- Pour candidater à un master Cybersécurité, les licences compatibles citées par l'arrêté du 29/06/2026 incluent Informatique, Informatique-mathématiques et Mathématiques.
+- Il existe aussi une licence pro spécialité Cybersécurité, accessible après un bac+2 (BUT ou BTS) (Ministère de l'Enseignement supérieur).
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**L'école d'ingénieurs**
+- École d'ingénieurs avec prépa intégrée : 5 ans après le bac. L'expert en sécurité informatique se recrute au niveau bac+5, par un diplôme d'ingénieur avec spécialisation en sécurité informatique ou un master en informatique. Je n'ai pas de liste d'écoles spécialisées cyber dans mes sources pour l'instant.
+
+Tu es dans quelle ville ou région, pour que je te sorte les BTS CIEL option A et les BUT informatique proches de chez toi ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : CYBERSECURITE, Université de Caen Normandie, Caen; CYBERSECURITE - M1 Responsable de la sécurité des systèmes d'information (RSSI), Université de Rennes, Rennes
+
+--- RÉPONSE B ---
+Pour bosser dans la cyber, le plus sûr passe par des études d'informatique ou de réseaux, jusqu'au bac + 3 au minimum. Voici les métiers visés et les voies qui y mènent.
+
+**Les métiers et leur niveau d'accès**
+- Analyste SOC : accessible dès le bac + 3
+- Expert en sécurité informatique : bac + 5, souvent pour des informaticiens déjà confirmés
+- L'Onisep cite aussi l'architecte en cybersécurité et le gestionnaire de crise cyber.
+
+**Les voies après le bac**
+- **BUT (3 ans, en IUT)** : la voie la plus directe. Le BUT réseaux et télécommunications parcours cybersécurité (34 formations recensées) et le BUT informatique parcours déploiement d'applications communicantes et sécurisées (19 formations) sont cités par l'Onisep comme formations d'accès au métier d'analyste SOC.
+- **BTS CIEL (2 ans, en lycée)** : « Cybersécurité, Informatique et réseaux, ELectronique », avec une option informatique et réseaux ou électronique et réseaux. Il te faudra ensuite au moins une année de plus pour atteindre le niveau bac + 3 requis.
+- **Licence puis master (5 ans, à l'université)** : licence Informatique, Informatique-mathématiques ou Mathématiques, puis master Cybersécurité ou master Informatique — la voie classique vers les postes d'expert.
+- **École d'ingénieurs** : diplôme d'ingénieur avec spécialisation en sécurité informatique, accessible après 2 ans de classe préparatoire et les concours, ou directement après le bac dans une école à prépa intégrée (5 ans).
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+Dis-moi ta voie de bac (et tes spécialités si tu es en général) et la ville ou la zone où tu veux étudier, et je te liste les formations concrètes près de chez toi.
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=42d6973727 ===
+QUESTION DE L'ÉLÈVE :
+Je veux faire une licence d'économie à Lyon, c'est sélectif ?
+
+--- RÉPONSE A ---
+À Lyon, l'économie se joue surtout à Lyon 2, sous deux mentions : Économie et gestion et Administration économique et sociale (AES). Officiellement « non sélectives », elles le sont dans les faits : en 2025, selon le parcours, seule une minorité des candidats a reçu une proposition.
+
+**Économie et gestion — Université Lyon 2**
+- 5 parcours, de 34 à 150 places ; le principal en propose 150, un autre en propose 60 et a attiré 2 827 candidats.
+- Taux d'accès (part des candidats qui ont reçu une proposition, session 2025) : de 19 % à 39 % selon le parcours — au mieux, 2 candidats sur 5.
+- Sur le parcours de 60 places, 98 % des admis venaient d'un bac général.
+
+**AES — Université Lyon 2**
+- 8 parcours, de 2 à 75 places ; les deux principaux en proposent 58 et 75.
+- Taux d'accès 2025 : de 31 % à 57 % — sur le plus accessible, un peu plus d'1 candidat sur 2.
+
+**Deux formations, elles, sélectives**
+- Double licence Mathématiques/Économie à Lyon 1 (Villeurbanne) : 50 places, taux d'accès 46 %, tous les admis de bac général.
+- Double diplôme LEA – Économie et politique européennes à Lyon 3 : 20 places, taux d'accès 19 %, soit 1 candidat sur 5.
+
+**Ce que « non sélective » veut dire**
+- Pas « tout le monde est pris » : quand les candidatures dépassent les places, l'université inscrit au regard de la cohérence entre ton projet, tes acquis et la formation. Ton dossier motivé compte donc.
+- Le taux d'accès n'est pas ta chance personnelle : il mesure l'ensemble des candidats de 2025.
+
+Je n'ai pas trouvé d'autre mention d'économie à Lyon dans mes sources (pas de licence « Sciences économiques ») : si c'est celle-là que tu visais, dis-le-moi et j'élargis aux villes voisines.
+
+Tu veux que je compare les parcours d'Économie et gestion entre eux pour repérer les plus accessibles ?
+
+--- RÉPONSE B ---
+Non, la licence Économie et gestion de Lyon n'est pas sélective au sens de Parcoursup : il n'y a pas de classement des candidats, l'université inscrit dans la limite de ses places au regard de la cohérence de ton projet. Mais comme il y a plus de candidatures que de places, tous les candidats ne reçoivent pas de proposition.
+
+**Licence Économie et gestion, Université Lumière - Lyon 2 (session 2025)**
+Taux d'accès = part des candidats ayant reçu une proposition d'admission, ce n'est pas une chance individuelle :
+- Licence - Economie et gestion : 39 %, soit 2 candidats sur 5, 150 places
+- Licence - Economie et gestion : 28 %, 60 places
+- Licence - Economie et gestion : 39 %, 55 places
+- Licence - Economie et gestion : 32 %, 61 places
+- Licence - Economie et gestion : 19 %, soit 1 candidat sur 5, 34 places
+
+À côté, à Villeurbanne : la double licence Mathématiques / Économie de Lyon 1 affiche un taux d'accès de 46 % pour 50 places.
+
+Ces cinq formations de Lyon 2 portent le même nom dans mes sources ; ce qui les distingue (parcours, site) se lit sur leurs fiches officielles.
+
+Tu veux que je regarde les suites en master après cette licence, ou comparer ces parcours entre eux ?
+
+=== TACHE oid=99b93fe850 ===
+QUESTION DE L'ÉLÈVE :
+tes infos sont à jour ? c'est de quelle année ?
+
+--- RÉPONSE A ---
+Oui, elles sont à jour : je les ai relevées aujourd'hui, le 13 octobre 2026 (Clairière).
+
+**De quelles années sont les chiffres**
+- Formations (places, taux d'accès, candidats) : session Parcoursup 2025, et MonMaster pour les masters.
+- Insertion des diplômés (emploi après le diplôme) : promotions 2023 à 2025, selon InserSup (licences, masters, BUT, écoles d'ingénieurs) et InserJeunes (BTS) (Clairière).
+- Salaires : diplômés de 2022, mesurés 12 mois après le diplôme, en salaire net mensuel médian par établissement (Clairière).
+
+Chaque chiffre que je te donne est daté avec sa source, donc tu peux voir de quelle année il parle. Et avant une décision importante, vérifie-le sur la fiche Parcoursup ou MonMaster de la formation, que je cite à chaque fois (Clairière).
+
+Tu cherches des infos sur une formation en particulier ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Oui, mes données sont récentes : ce sont surtout des chiffres de 2023 à 2025, avec des salaires des diplômés 2022 (Clairière).
+
+Concrètement :
+- Je connais 33 631 formations, tirées de Parcoursup, de MonMaster et des sites des universités, avec leurs places, taux d'accès et insertion des diplômés (Clairière).
+- L'insertion vient du ministère (InserSup pour les licences, masters, BUT et écoles d'ingénieurs ; InserJeunes pour les BTS), les métiers de l'Onisep, et les règles d'accès (PASS, LAS...) des textes officiels (Clairière).
+- Quand une donnée me manque, je le dis plutôt que de l'inventer, et je cite mes sources (Clairière).
+
+Tu cherches quoi, comme formation ou comme domaine ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=d912100dbe ===
+QUESTION DE L'ÉLÈVE :
+yo, terminale a Roubaix, je veux faire BUT info en alternance pour être payé. c'est possible a Lille ?
+
+--- RÉPONSE A ---
+Non, dans mes sources il n'y a pas de BUT informatique en apprentissage autour de Lille — mais oui, il y a des formations en alternance payée en informatique tout près de chez toi, en BTS et en Bac+3.
+
+**Le BUT info près de Roubaix (en initial, pas en alternance)**
+- BUT - Informatique | IUT de Lille, Villeneuve-d'Ascq, 9 km : 136 places, taux d'accès 18 % (session 2025)
+- BUT - Science des données | IUT de Lille, site de Roubaix, 1,6 km : 80 places, taux d'accès 40 %
+- BUT - Informatique | IUT de Lens, 38,5 km : 78 places, taux d'accès 51 %
+
+Pour ces trois fiches, « existe en alternance : non » (session 2025) : la version apprentissage n'est pas proposée. Le taux d'accès, c'est la part des candidats qui ont reçu une proposition, pas ta chance à toi.
+
+**Les alternatives en apprentissage (contrat signé avec un employeur, donc rémunéré) autour de Lille**
+- BTS SIO (Services informatiques aux organisations) en apprentissage : Lycée Gaston Berger à Lille, 48 places ; ECOR/ECAR à Villeneuve-d'Ascq, 60 places ; AFPI Alternance à Marcq-en-Barœul, 13 places ; et d'autres à Lille (Cours Diderot, YNOV, My Digital School, Campus Eductive)
+- BTS CIEL option informatique et réseaux en apprentissage : Lycée Jean Rostand à Roubaix, 8 places
+- BUT - Génie électrique et informatique industrielle en apprentissage : IUT de Béthune, 13 places ; IUT de Valenciennes, 26 places
+- Titre pro Bac+3 en apprentissage au CESI Campus de Lille : Concepteur développeur d'applications, 26 places ; Administrateur systèmes et réseaux, 26 places
+
+(Places session 2025. J'ai cherché dans le Nord et le Pas-de-Calais : aucun BUT informatique en apprentissage n'y apparaît dans mes sources — vérifie quand même sur Parcoursup, qui reste la référence.)
+
+**Pour le salaire** : je n'ai pas le montant de la rémunération de l'apprenti dans mes sources : regarde la page « contrat d'apprentissage » sur service-public.fr ou France Travail pour le pourcentage du SMIC selon ton âge et ton année.
+
+Tu veux que je compare le BTS SIO en apprentissage de Lille avec le BUT informatique de Villeneuve-d'Ascq ?
+Cartes de fiches affichées sous la réponse : BUT - Informatique, Institut universitaire de technologie de Lille - Université de Lille, Villeneuve-d'Ascq; BUT - Science des données, IUT de l'Université de Lille - site de Roubaix, Roubaix; BUT - Informatique, I.U.T. de Lens, Lens; BTS - Services - Services informatiques aux organisations - en apprentissage, Lycée Gaston Berger, Lille; BTS - Services - Services informatiques aux organisations - en apprentissage, ECOR / ECAR LILLE, Villeneuve-d'Ascq; BTS - Services - Services informatiques aux organisations - en apprentissage, AFPI ALTERNANCE CFAI LILLE METROPOLE, Marcq-en-Barœul; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, Lycée Jean Rostand, Roubaix; BUT - Génie électrique et informatique industrielle - en apprentissage, I.U.T. de Béthune, Béthune; BUT - Génie électrique et informatique industrielle - en apprentissage, I.U.T. de Valenciennes, Aulnoy-lez-Valenciennes; Formation professionnelle - Concepteur développeur d'applications (Bac +3) - en apprentissage, CESI Campus de Lille, Lille; Formation professionnelle - Administrateur systèmes et réseaux (Bac +3) - en apprentissage, CESI Campus de Lille, Lille
+
+--- RÉPONSE B ---
+Non : le BUT Informatique de l'IUT de Lille, le plus proche de toi, n'existe pas en alternance d'après sa fiche Parcoursup. Au-delà, je ne peux pas te garantir qu'il n'y en a pas ailleurs : mes sources ne couvrent l'apprentissage qu'en partie.
+
+**Ce que j'ai vérifié, et ce que je n'ai pas vérifié**
+- BUT - Informatique, IUT de Lille - Université de Lille, à Villeneuve-d'Ascq (9 km) : sa fiche indique qu'il n'existe pas en version apprentissage (session 2025). 136 places, taux d'accès 18 % (part des candidats qui ont reçu une proposition, session 2025).
+- J'ai cherché les BUT Informatique en apprentissage jusqu'à 100 km autour de Roubaix : aucun dans mes sources. Comme elles ne couvrent l'apprentissage qu'en partie, ça ne prouve pas qu'il n'y en a pas : vérifie sur Parcoursup avec le filtre « par apprentissage ».
+- Je n'ai pas cherché dans toute la France.
+
+**L'alternance en BUT**
+- Elle peut porter sur tout ou une partie du cursus, et aucun texte national ne fixe l'année où elle commence : ça dépend de l'IUT et de la spécialité (Clairière).
+- Certains IUT font entrer en apprentissage en 2e ou 3e année seulement : pour l'IUT de Lille, regarde sa fiche Parcoursup ou le site de l'IUT (Clairière).
+
+**La paie**
+- Je n'ai pas les montants de la rémunération d'un apprenti dans mes sources : regarde la fiche « Contrat d'apprentissage » sur Service-public.fr.
+
+Tu veux que je cherche les BUT Informatique en alternance dans toute la France ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : BUT - Informatique, Institut universitaire de technologie de Lille - Université de Lille, Villeneuve-d'Ascq

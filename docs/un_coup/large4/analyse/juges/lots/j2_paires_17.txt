@@ -1,0 +1,287 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, deux réponses, A et B, à la même question. Elles viennent de deux assistants dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées quand on les connaît.
+
+La question unique à laquelle tu réponds : **si cet élève ne recevait qu'une seule de ces deux réponses, laquelle préférerait-on qu'il reçoive, pour de vrai ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Critères, à comparer un par un (A, B, ou = si aucun écart qui compterait pour l'élève) :
+1. `reponse` : répond-elle à ce qui est vraiment demandé, dès les premières lignes, en tenant compte de sa situation (niveau, âge, ville, contraintes, ce qu'il a déjà dit) ? Une réponse à côté, ou faite pour un lycéen de terminale alors que la personne est en BTS ou en reprise d'études, perd ici.
+2. `justesse` : le fond est-il juste ? Formations qui existent, procédures exactes, chiffres bien lus, pas de contradiction interne, pas d'affirmation sans appui présentée comme sûre.
+3. `decision` : aide-t-elle à choisir ? Ce qui distingue les voies, à qui chacune convient, la prochaine étape concrète. Une liste de chiffres sans tri n'aide pas à décider.
+4. `completude` : les éléments dont il a besoin sont-ils là ? L'évidence manque-t-elle (la formation demandée, la voie la plus courante, l'étape après le diplôme) ? Renoncer sur une question standard perd ici.
+5. `clarte` : un jeune de 17 ans la comprend-il du premier coup ? Français correct, phrases finies, pas de mots internes (« ma recherche n'a rien rendu », « ce qui ressort », « mes sources » répété jusqu'à gêner), longueur à la mesure de la question.
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus. Entre deux réponses également justes, la plus courte gagne.
+- **Le ton ou le style d'un assistant n'est pas un critère**, sauf s'il gêne la lecture. Ne cherche pas à deviner qui a écrit quoi, et ne favorise pas une réponse parce qu'elle te ressemble.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que cet assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir. Il ne dit rien des autres chiffres, qui peuvent être mal lus ou hors sujet.
+- Une réponse courte de secours (« je n'ai pas pu terminer à temps ») est une vraie réponse pour l'élève : juge-la telle quelle.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Verdict global : `A++` (A nettement mieux : un conseiller refuserait d'envoyer B), `A+` (A mieux, écart réel), `=` (aucun écart qui changerait quelque chose pour l'élève), `B+`, `B++`. Réserve `=` à ce qui se vaut vraiment : ne le prends pas pour éviter de trancher, ne tranche pas pour éviter de le prendre.
+
+Défauts : pour CHAQUE réponse, liste ses défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","verdict":"A++|A+|=|B+|B++","criteres":{"reponse":"A|B|=","justesse":"A|B|=","decision":"A|B|=","completude":"A|B|=","clarte":"A|B|="},"raison":"une phrase, ce qui fait la différence pour l'élève","defauts_A":[{"type":"...","gravite":"...","citation":"...","explication":"..."}],"defauts_B":[]}]
+
+TACHES : 5, oid dans l'ordre : 8c5553ce7b, 9d7b315bac, 6eb857e57d, 59b89ba175, f3de385269
+
+=== TACHE oid=8c5553ce7b ===
+QUESTION DE L'ÉLÈVE :
+Je suis a Poitiers, je veux faire médecine mais j'adore les maths. Je fais PASS ou la LAS maths ?
+
+--- RÉPONSE A ---
+Pour une entrée dans le supérieur à la rentrée 2027, ni l'un ni l'autre : le PASS et la LAS disparaissent, remplacés par une seule première année, la « licence portail santé » — et son bloc disciplinaire est justement l'endroit où tes maths peuvent trouver leur place. C'est annoncé par le ministère, mais aucun texte n'est publié au Journal officiel au 10 octobre 2026 : les règles et l'offre de 2027 ne sont pas encore connues.
+
+**Ce que la réforme prévoit** (annoncé, applicable à la rentrée 2027)
+- Fin du PASS et du LAS : une voie unique d'accès aux études de santé, harmonisée au niveau national, pour médecine, maïeutique, odontologie, pharmacie et kinésithérapie (Service-public.fr).
+- Une première année en 3 blocs : santé (24-30 ECTS), disciplinaire (24-30 ECTS, pris dans une mention de licence : biologie, droit, sciences humaines…), transversal (6-12 ECTS) (Service-public.fr).
+- Deux candidatures possibles, en fin de L1 puis de fin de L2, via un vœu Parcoursup dédié.
+
+**Et tes maths dans tout ça**
+- Le bloc disciplinaire se prend dans une mention de licence : si Poitiers en propose une en mathématiques, tu garderas une vraie part de maths tout en préparant ta candidature en santé. L'offre de chaque université pour 2027 n'est pas encore publiée : à surveiller au moment des vœux.
+- Pour te donner un repère du système actuel (en vigueur pour les étudiants inscrits jusqu'en 2026-2027) : à Poitiers, je ne trouve pas de PASS dans mes sources, seulement 13 LAS, dont la LAS Mathématiques — 40 places, et un taux d'accès (part des candidats ayant reçu une proposition) de 73 % en session 2025. Ce système ne sera plus le tien.
+
+**À surveiller**
+- Les textes officiels et l'offre Parcoursup 2027 : mentions disciplinaires proposées, places, règles de classement — rien n'est arrêté au 10 octobre 2026.
+
+Tu veux que je t'ouvre la fiche de la LAS Mathématiques de Poitiers, pour voir comment maths et santé s'articulent aujourd'hui ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : Licence - Mathématiques -  Accès Santé, Université de Poitiers, Poitiers
+
+--- RÉPONSE B ---
+À ta rentrée, en 2027, ni l'un ni l'autre : le PASS et la LAS sont remplacés par une première année unique, la « licence portail santé », qui comporte un bloc disciplinaire — c'est potentiellement là que tes maths entrent.  (Service-public.fr)
+
+**La réforme de 2027 (annoncée, pas encore en vigueur)**
+- Une voie unique d'accès aux études de santé (médecine, maïeutique, odontologie, pharmacie, kinésithérapie), harmonisée au niveau national.  (Service-public.fr)
+- La première année est divisée en 3 blocs : un bloc santé (24 à 30 ECTS), un bloc disciplinaire (24 à 30 ECTS) dans une mention de licence contributive (biologie, droit, sciences humaines, soins infirmiers, etc.), et un bloc transversal (6 à 12 ECTS).  (Service-public.fr)
+- Tu pourras candidater 2 fois, en fin de L1 et en fin de L2 ; il faudra valider les blocs santé et disciplinaire (au moins 10/20 chacun), et le classement se fera sur l'ensemble de ton parcours, pas sur un seul examen.  (Service-public.fr)
+- Aucun texte n'est encore publié au Journal officiel (au 10 octobre 2026) : l'offre exacte de Poitiers pour 2027 — notamment si les maths y figurent comme bloc disciplinaire — n'est pas encore connue. 
+
+**Ce qui existe aujourd'hui à Poitiers (session 2025)**
+Dans mes sources, les 13 accès santé de l'Université de Poitiers sont des LAS. Ceux qui correspondent à ton profil :
+- Licence Mathématiques - Accès Santé : 40 places ; taux d'accès 73 % (session 2025), c'est-à-dire que près de 3 candidats sur 4 ont reçu une proposition — ce n'est pas une chance d'être admis en 2e année de médecine.
+- Licence Sciences pour l'ingénieur - Accès Santé : 40 places, taux d'accès 77 % (même session, même mesure).
+
+**Les chiffres nationaux observés** (néo-bacheliers inscrits en 2022, admis en 2e année d'une filière de santé en un ou deux ans, session 2024) :
+- 47 % en PASS (dont 29 % en médecine), 26 % en LAS (dont 14 % en médecine). 
+- En LAS, selon la discipline de la majeure : 24 % pour les sciences fondamentales et applications, 26 % pour l'ensemble des LAS. Ce taux reflète aussi le profil des étudiants qui choisissent chaque discipline, ce n'est pas une garantie personnelle. 
+
+Les règles actuelles du PASS et de la LAS (deux candidatures maximum en tout, au moins 10 crédits santé validés, une même filière dans une seule université par an) s'appliquent aux étudiants inscrits jusqu'en 2026-2027, donc pas à toi. 
+
+Je n'ai pas l'offre 2027 de la licence portail santé à Poitiers (mentions du bloc disciplinaire, places, calendrier) : elle sera publiée sur Parcoursup et sur le site de l'Université de Poitiers.
+
+Tu veux que je compare la LAS maths de Poitiers avec la LAS sciences pour l'ingénieur ?
+
+[bloc Sources : 6 références]
+Cartes de fiches affichées sous la réponse : Licence - Mathématiques -  Accès Santé, Université de Poitiers, Poitiers; Licence - Sciences pour l'ingénieur -  Accès Santé, Université de Poitiers, Poitiers
+
+=== TACHE oid=9d7b315bac ===
+QUESTION DE L'ÉLÈVE :
+quelles données tu gardes sur moi ?
+
+--- RÉPONSE A ---
+Pendant notre conversation, je retiens ce que tu me dis de toi pour te répondre : ta classe, ton bac et tes spécialités, ta moyenne, ta ville et jusqu'où tu peux bouger, ton budget, si tu veux l'alternance, ce qui t'intéresse et ce que tu veux éviter (Clairière). Ce profil est effacé du serveur 2 heures après ton dernier message. Le serveur garde aussi un journal technique de chaque échange, mais sans tes questions ni mes réponses : seulement la durée, le coût et le nom des champs de profil remplis, jamais leur contenu (Clairière).
+
+Sur ton appareil, et pas chez nous : l'historique de tes conversations, le prénom et le profil choisis à l'accueil (ton prénom n'est jamais envoyé au serveur), les formations que tu as enregistrées, ton calendrier et tes préférences d'affichage. Tu peux tout effacer en supprimant les données du site dans ton navigateur (Clairière).
+
+Tu veux que je te dise ce que j'ai retenu de toi dans cette conversation ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Je retiens ce que tu me dis de toi, et pas plus : ta classe, ton bac et tes spécialités, ta moyenne, ta ville et jusqu'où tu peux bouger, ton budget, si tu veux l'alternance, ce qui t'intéresse et ce que tu veux éviter. Ce profil est effacé du serveur après 2 heures sans message (Clairière).
+
+**Ce qui reste sur ton appareil, pas chez nous**
+- L'historique de tes conversations, ton prénom et ton profil choisis à l'accueil (ton prénom n'est jamais envoyé au serveur), les formations enregistrées, ton calendrier et tes préférences d'affichage. Tu peux tout effacer en supprimant les données du site dans ton navigateur (Clairière).
+
+**Ce que garde le serveur**
+- Un journal technique de chaque échange, mais sans tes questions ni mes réponses : seulement la durée, le coût, et le nom des informations de profil remplies, jamais leur contenu (Clairière).
+
+Tu veux que je te dise ce que j'ai retenu de toi pour l'instant ? (Rien, pour le moment : tu ne m'as encore rien dit de toi.)
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=6eb857e57d ===
+QUESTION DE L'ÉLÈVE :
+je suis en L1 bio a Toulouse et ça me plait pas, je veux faire infirmière. Je peux rentrer en IFSI l'année prochaine ? c'est quoi mes chances a Toulouse ?
+
+--- RÉPONSE A ---
+Se rendre compte mi-parcours que ta L1 ne te plaît pas, c'est une étape un peu rude — mais ta question est la bonne : oui, tu peux candidater en IFSI pour la rentrée 2027, et ta L1 bio n'est pas un obstacle.
+
+**Comment ça se passe pour toi**
+- Être en première année du supérieur et vouloir se réorienter est exactement l'un des cas où Parcoursup s'impose pour candidater en IFSI (Service-public.fr).
+- L'IFSI est une formation sélective : une commission examine et classe les candidatures selon des critères affichés sur la fiche, parfois avec des épreuves écrites ou orales (Parcoursup). Ton dossier de L1 (notes, motivation) comptera.
+- Le calendrier de la session 2027 n'est pas encore publié : vérifie les dates d'inscription sur parcoursup.gouv.fr (Clairière).
+
+**Les deux IFSI de Toulouse (chiffres session 2025)**
+- IFSI du CHU de Toulouse : public, 188 places, 9 891 candidats ont postulé, taux d'accès de 15 %.
+- IFSI Croix-Rouge Compétence Occitanie : privé, 141 places, 7 615 candidats, taux d'accès de 27 %. Coût : 2 310 € pour le cycle à la Croix-Rouge, 0 € au CHU (frais de scolarité du cycle selon l'Onisep).
+- Le taux d'accès mesure la part des candidats qui ont reçu une proposition : ce n'est pas ta chance à toi, qui dépend de ton dossier.
+- Point qui joue pour toi : seuls 60 à 62 % des admis étaient des néo-bacheliers — les autres avaient déjà leur bac depuis au moins un an, comme toi.
+
+**Pour élargir tes chances**
+Dans le reste de la Haute-Garonne, deux autres IFSI affichent des taux d'accès plus élevés : Saint-Gaudens (17 places, 29 %) et Saint-Jean (52 places, 35 %). L'insertion n'est pas publiée institut par institut pour les formations paramédicales.
+
+Tu veux que je cherche les IFSI dans un rayon plus large autour de Toulouse pour multiplier tes vœux ?
+
+Si c'est lourd en ce moment, tu peux en parler au psy de ton lycée ou de ta fac, ou à une personne de confiance.
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : D.E Infirmier, IFSI CHU de Toulouse, Toulouse; D.E Infirmier, IFSI Croix-Rouge Compétence Occitanie - TOULOUSE, Toulouse; D.E Infirmier, IFSI du CHU de Toulouse, Saint-Gaudens; D.E Infirmier, Institut de Formation Association Educative pour l'Hospitalisation Privée, Saint-Jean
+
+--- RÉPONSE B ---
+Changer de voie quand la L1 ne te plaît plus, c'est une vraie décision, et tu as raison de la préparer maintenant. Oui, tu peux viser un IFSI pour la rentrée 2027 : en tant qu'étudiant en 1re année, tu te réorientes en constituant un dossier sur Parcoursup (Service-public.fr).
+
+**Les 3 IFSI à Toulouse et à moins de 10 km**
+Taux d'accès (session 2025) : part de tous les candidats ayant reçu une proposition d'admission — ce n'est pas une chance individuelle.
+- IFSI CHU de Toulouse : 188 places, taux d'accès 15 % (1 candidat sur 7), public, 0 € de frais de scolarité
+- IFSI Croix-Rouge Compétence Occitanie : 141 places, 27 % (1 sur 4), privé, 2 310 € le cycle (770 € par an)
+- Institut de Formation AEHP, Saint-Jean : 52 places, 35 % (1 sur 3), privé, 0 €
+
+**Aux alentours (moins de 90 km)** : 7 autres IFSI, avec des taux d'accès de 29 % à 47 % — Montauban 39 % (71 places), Pamiers 36 % (50), Castres 47 % (83), Albi 38 % (115), Auch 47 % (65), Saint-Gaudens 29 % (17), Carcassonne 34 % (65).
+
+**Comment on est sélectionné** : chaque IFSI classe les dossiers, puis deux épreuves : un entretien de 20 minutes noté sur 20 (ton projet professionnel et ta motivation) et une épreuve écrite (rédaction ou réponses sur le sanitaire et le social, plus des calculs simples) (Légifrance, Parcoursup). La formation dure 3 ans.
+
+**Le calendrier 2027** n'est pas encore publié : vérifie les dates d'inscription et de vœux sur parcoursup.gouv.fr (Clairière).
+
+Ce que je n'ai pas dans mes sources : aucune dispense d'épreuves prévue pour les étudiants déjà dans le supérieur, et pas de données d'insertion par IFSI (elles ne sont pas publiées). Pour les bourses des formations sanitaires et sociales, c'est la Région Occitanie qui les verse : regarde directement sur son site.
+
+Tu veux que je te liste les métiers auxquels ouvre le diplôme d'État d'infirmier ?
+
+Si c'est lourd en ce moment, tu peux en parler au psy de ton lycée ou de ta fac, ou à une personne de confiance.
+
+[bloc Sources : 5 références]
+Cartes de fiches affichées sous la réponse : D.E Infirmier, IFSI CHU de Toulouse, Toulouse; D.E Infirmier, IFSI Croix-Rouge Compétence Occitanie - TOULOUSE, Toulouse; D.E Infirmier, Institut de Formation Association Educative pour l'Hospitalisation Privée, Saint-Jean
+
+=== TACHE oid=59b89ba175 ===
+QUESTION DE L'ÉLÈVE :
+comment on devient médecin ?
+
+--- RÉPONSE A ---
+Pour devenir médecin, il faut obtenir le diplôme d'État de docteur en médecine, une profession réglementée. On le prépare dans la filière médecine des études de santé, où l'on entre en 2e année, après une première année d'accès santé et une candidature à places limitées.
+
+**La voie aujourd'hui (en vigueur jusqu'en 2026-2027)**
+- Après le bac, tu passes par un PASS ou une LAS (une licence avec au moins 10 crédits santé).
+- Ces formations permettent de candidater en 2e année de médecine — mais aussi de maïeutique, d'odontologie, de pharmacie ou de kinésithérapie — à places limitées.
+- Règles d'accès : deux candidatures en tout ; l'inscription en PASS compte comme l'une d'elles, même sans candidater ; au moins 10 crédits santé validés ; une même filière dans une seule université par an ; une 3e tentative seulement par dérogation exceptionnelle.
+- C'est le diplôme de médecine qui ouvre la profession, pas le PASS ni la LAS.
+
+**Ce qui change à la rentrée 2027**
+- Le PASS et la LAS disparaissent au profit d'une première année unique, harmonisée au niveau national, en 3 blocs : santé, disciplinaire (une mention de licence : biologie, droit, sciences humaines…) et transversal (Service-public.fr).
+- La réforme est annoncée et applicable à la rentrée 2027 (Service-public.fr), mais aucun texte n'est publié au Journal officiel au 10 octobre 2026 : l'offre et les règles précises de 2027 ne sont pas encore connues.
+- Des passerelles élargies sont prévues : pour les titulaires d'une licence complète, et pour les professionnels paramédicaux ayant validé 3 ans de cursus (Service-public.fr).
+
+**Ce qu'on observe (national)**
+- Néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024 : sur 100 étudiants, environ 48 ont été admis en 2e année d'une filière de santé en un ou deux ans, dont 29 en médecine. C'est un taux national observé, pas une prédiction pour toi.
+
+**Si on n'est pas admis**
+- Après un PASS validé, l'université propose une poursuite en LAS dans la mention suivie, sous réserve de places.
+- Une 1re année validée ouvre aussi des formations paramédicales, sauf la kinésithérapie.
+
+Tu es en quelle classe cette année ? Et tu prépares quel bac, avec quelles spécialités ?
+
+[bloc Sources : 6 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+On devient médecin par un cursus universitaire en trois cycles : une première année d'accès aux études de santé, puis 6 ans de premier et deuxième cycle, puis un troisième cycle de 3 à 6 ans selon la spécialité, à l'issue duquel est délivré le diplôme d'État de docteur en médecine.
+
+**La première année : ce qui change pour une entrée en 2027**
+- Le système actuel est le PASS ou la LAS. Pour une entrée à la rentrée 2027 — ton cas si tu es en terminale cette année — le ministère annonce une « licence portail santé » : une première année unique, divisée en 3 blocs (un bloc santé de 24 à 30 ECTS, un bloc disciplinaire de 24 à 30 ECTS, un bloc transversal de 6 à 12 ECTS), avec deux candidatures possibles en fin de L1 et de L2 via un vœu Parcoursup « réforme de la première année » (Service-public.fr). C'est annoncé pour la rentrée 2027 et pas encore en vigueur : aucun texte n'était publié au Journal officiel au 10 octobre 2026, donc l'offre de formation et les règles précises de 2027 ne sont pas encore connues.
+- La réforme annoncée prévoit la fin du PASS et du LAS, remplacés par cette voie unique harmonisée au niveau national, et de nouvelles passerelles : titulaires d'une licence complète, ou professionnels ayant validé 3 ans de cursus paramédical (Service-public.fr).
+- Les règles actuelles du PASS/LAS, en vigueur pour les étudiants inscrits jusqu'en 2026-2027 : deux candidatures maximum en tout, la seconde avec 60 crédits de plus ; l'inscription en PASS compte comme l'une des deux, même sans candidature ; au moins 10 crédits santé validés ; une même filière dans une seule université par an ; une troisième candidature seulement par dérogation exceptionnelle.
+- Pour le calendrier et l'offre exacte de la rentrée 2027, regarde directement sur Parcoursup.
+
+**Le cursus en trois cycles**
+- Premier cycle : diplôme de formation générale en sciences médicales (DFGSM), 6 semestres, 180 ECTS, grade licence (Légifrance).
+- Deuxième cycle : diplôme de formation approfondie en sciences médicales (DFASM), 6 semestres, 120 ECTS, grade master (Légifrance).
+- Troisième cycle : 3 à 6 ans selon la spécialité, organisé en 3 phases (2 phases pour les spécialités de 3 ans) (Légifrance). Au total, compte 9 à 12 ans d'études après le bac. Le cursus se termine par une thèse, qui peut se préparer après la fin du 3e cycle (Service-public.fr).
+
+**Les autres voies d'accès**
+- Par un diplôme d'État d'auxiliaire médical d'une durée de 3 ans minimum (Légifrance).
+- Les passerelles annoncées pour 2027 : licence complète ou 3 ans de cursus paramédical (Service-public.fr).
+
+**Ce que ça coûte en droits d'inscription (année 2026-2027)**
+- DFGSM : 178 € ; DFASM : 255 € ; diplôme d'État de docteur en médecine : 526 € ; DES : 526 € ; thèse seule après le 3e cycle : 398 € (Service-public.fr).
+
+Dis-moi dans quelle ville ou région tu habites, et je cherche les universités qui proposent la première année santé autour de chez toi.
+
+[bloc Sources : 8 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=f3de385269 ===
+QUESTION DE L'ÉLÈVE :
+Je suis en L3 info à Bordeaux, j'ai 12 de moyenne. Je veux faire un master en cybersécurité, le master crypto de Bordeaux c'est accessible ? et y a quoi comme insertion après ?
+
+--- RÉPONSE A ---
+Oui : à Bordeaux (Talence), le master « Cryptologie et sécurité informatique » existe en deux versions, une en mention Informatique, une en mention Mathématiques et applications. Avec une L3 info et 12 de moyenne, ton profil ressemble à celui des admis : la grande majorité vient d'une licence générale.
+
+**L'accès (session 2025, chiffres MonMaster)**
+- Mention Informatique : 697 candidatures, 13 places, 37 propositions, 13 admis. Taux d'accès 34 % non, 13 % : 1 candidat sur 8 a reçu une proposition. Rang du dernier appelé : 89. Parmi les admis : 92 % de licence générale, 77 % venant déjà de Bordeaux.
+- Mention Mathématiques et applications : 182 candidatures, 15 places, 50 propositions, 9 admis. Taux d'accès 34 % : 1 candidat sur 3 a reçu une proposition. Rang du dernier appelé : 62. Parmi les admis : 67 % de licence générale, 56 % venant déjà de Bordeaux.
+- Le taux d'accès, c'est la part des candidats qui ont reçu une proposition, pas ta chance personnelle d'être admis : ta moyenne de 12 situe ton dossier, elle ne fait pas de verdict.
+- Les deux se font sans alternance.
+
+**L'insertion après**
+- Chiffre national, toutes formations de la mention Informatique en France, diplômés 2024 : 64 % en emploi salarié en France 12 mois après le diplôme.
+- À l'Université de Bordeaux, master Informatique toutes spécialités confondues : 63 % en emploi salarié à 12 mois et 65 % à 18 mois (promotion 2024, 97 diplômés sortis des études) ; salaire net mensuel médian de 2 370 € à 12 mois (promotion 2022).
+- Pour la mention Mathématiques et applications : 57 % en emploi salarié à 12 mois au niveau national (promotion 2024) ; à Bordeaux, 39 % à 12 mois et 46 % à 18 mois (promotion 2023-2024, 28 diplômés).
+- Ces chiffres d'insertion couvrent toute la mention, pas seulement le parcours cryptologie : je n'ai pas de taux d'emploi propre à ce parcours.
+
+Tu veux que je compare ces deux masters de Bordeaux avec le master CRYPTIS de Limoges, qui forme aussi à la cryptologie et à la sécurité informatique ?
+Cartes de fiches affichées sous la réponse : INFORMATIQUE - Cryptologie et sécurité informatique, Université de Bordeaux, Talence; MATHEMATIQUES ET APPLICATIONS - Cryptologie et sécurité informatique, Université de Bordeaux, Talence
+
+--- RÉPONSE B ---
+Le master Cryptologie et sécurité informatique de Bordeaux est très sélectif — 13 % des candidats ont reçu une proposition — mais ton profil colle à celui des admis : 9 sur 10 venaient d'une licence générale et 3 sur 4 de l'université de Bordeaux. Et il y a en fait deux masters crypto à Bordeaux : celui d'informatique, le plus adapté à ta L3, et un autre en maths.
+
+**Master info — Cryptologie et sécurité informatique**
+Sélection lors de la campagne 2025 (les derniers chiffres publiés) :
+- 697 candidatures, 37 propositions, 13 admis ; le dernier appelé était classé 89e.
+- Taux d'accès : 13 % des candidats ont reçu une proposition — ce n'est pas ta chance d'être pris, ça dépend de ton dossier.
+- Capacité annoncée pour 2026 : 13 places ; pas d'alternance.
+
+Ta moyenne de 12 situe ton niveau, mais je ne connais pas les critères du jury, et une moyenne ne fait jamais un verdict.
+
+**Master maths — Cryptologie et sécurité informatique**
+Sélection lors de la campagne 2025 :
+- 182 candidatures, 50 propositions, 9 admis ; dernier appelé classé 62e.
+- Taux d'accès : 1 candidat sur 3 ; 2 admis sur 3 venaient d'une licence générale, 56 % de l'université de Bordeaux.
+- Plutôt taillé pour un profil maths ; pas d'alternance.
+
+**L'insertion après**
+Je n'ai pas de chiffres propres au parcours crypto : l'insertion publiée couvre tout le master informatique de l'Université de Bordeaux, toutes spécialités confondues.
+- Diplômés sortis des études, en emploi salarié en France (promotion 2024) : 63 % à 12 mois, 65 % à 18 mois.
+- Salaire net mensuel médian à 12 mois (diplômés 2022) : 2 370 €.
+- Repère national, toutes formations de la mention informatique (promotion 2024) : 64 % en emploi salarié 12 mois après.
+
+Pour le master maths, même limite : 39 % en emploi salarié 12 mois après (master maths de Bordeaux, toutes spécialités, promotion 2023-2024), mais 42 diplômés poursuivaient leurs études contre 28 sortis — le chiffre porte donc sur peu de monde.
+
+**Les métiers accessibles**
+Le niveau master informatique est le niveau d'accès indiqué pour :
+- expert/e en sécurité informatique
+- ingénieur/e télécoms et réseaux
+- ingénieur/e système
+- chef/fe de projet informatique
+- consultant/e informatique
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+Tu veux que je le compare aux autres masters crypto de France (Limoges, Rennes, Paris) ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : INFORMATIQUE - Cryptologie et sécurité informatique, Université de Bordeaux, Talence; MATHEMATIQUES ET APPLICATIONS - Cryptologie et sécurité informatique, Université de Bordeaux, Talence

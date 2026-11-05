@@ -1,0 +1,564 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, deux réponses, A et B, à la même question. Elles viennent de deux assistants dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées quand on les connaît.
+
+La question unique à laquelle tu réponds : **si cet élève ne recevait qu'une seule de ces deux réponses, laquelle préférerait-on qu'il reçoive, pour de vrai ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Critères, à comparer un par un (A, B, ou = si aucun écart qui compterait pour l'élève) :
+1. `reponse` : répond-elle à ce qui est vraiment demandé, dès les premières lignes, en tenant compte de sa situation (niveau, âge, ville, contraintes, ce qu'il a déjà dit) ? Une réponse à côté, ou faite pour un lycéen de terminale alors que la personne est en BTS ou en reprise d'études, perd ici.
+2. `justesse` : le fond est-il juste ? Formations qui existent, procédures exactes, chiffres bien lus, pas de contradiction interne, pas d'affirmation sans appui présentée comme sûre.
+3. `decision` : aide-t-elle à choisir ? Ce qui distingue les voies, à qui chacune convient, la prochaine étape concrète. Une liste de chiffres sans tri n'aide pas à décider.
+4. `completude` : les éléments dont il a besoin sont-ils là ? L'évidence manque-t-elle (la formation demandée, la voie la plus courante, l'étape après le diplôme) ? Renoncer sur une question standard perd ici.
+5. `clarte` : un jeune de 17 ans la comprend-il du premier coup ? Français correct, phrases finies, pas de mots internes (« ma recherche n'a rien rendu », « ce qui ressort », « mes sources » répété jusqu'à gêner), longueur à la mesure de la question.
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus. Entre deux réponses également justes, la plus courte gagne.
+- **Le ton ou le style d'un assistant n'est pas un critère**, sauf s'il gêne la lecture. Ne cherche pas à deviner qui a écrit quoi, et ne favorise pas une réponse parce qu'elle te ressemble.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que cet assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir. Il ne dit rien des autres chiffres, qui peuvent être mal lus ou hors sujet.
+- Une réponse courte de secours (« je n'ai pas pu terminer à temps ») est une vraie réponse pour l'élève : juge-la telle quelle.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Verdict global : `A++` (A nettement mieux : un conseiller refuserait d'envoyer B), `A+` (A mieux, écart réel), `=` (aucun écart qui changerait quelque chose pour l'élève), `B+`, `B++`. Réserve `=` à ce qui se vaut vraiment : ne le prends pas pour éviter de trancher, ne tranche pas pour éviter de le prendre.
+
+Défauts : pour CHAQUE réponse, liste ses défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","verdict":"A++|A+|=|B+|B++","criteres":{"reponse":"A|B|=","justesse":"A|B|=","decision":"A|B|=","completude":"A|B|=","clarte":"A|B|="},"raison":"une phrase, ce qui fait la différence pour l'élève","defauts_A":[{"type":"...","gravite":"...","citation":"...","explication":"..."}],"defauts_B":[]}]
+
+TACHES : 8, oid dans l'ordre : 80374db7cd, c90bf4b572, 9afed4e302, 6e2077f919, 863a89c7fa, d9a39fef23, a215c3d4a9, b69dfafe9c
+
+=== TACHE oid=80374db7cd ===
+QUESTION DE L'ÉLÈVE :
+Mon fils dit qu'il sert à rien et qu'il va rater sa vie s'il n'a pas médecine. Quelles autres voies dans la santé pour lui ?
+
+--- RÉPONSE A ---
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+Entendre son fils se dévaloriser à ce point, c'est bouleversant — et sa valeur ne se joue pas sur une filière : la santé compte bien d'autres métiers qui soignent et qui recrutent.
+
+**D'autres voies que médecine**
+- Les diplômes d'État paramédicaux, en 3 ans, accessibles sur Parcoursup : infirmier, ergothérapeute, manipulateur en radiologie médicale, psychomotricien, orthophoniste, audioprothésiste...
+- Le PASS ou une LAS garde la porte de la médecine ouverte sans tout miser dessus : une année avec une mineure hors santé (droit, lettres...) et deux chances de candidater aux filières santé (Ministère de l'Enseignement supérieur)
+- Même depuis une formation paramédicale, il pourra candidater à médecine après 60 crédits validés (Ministère de l'Enseignement supérieur)
+- À savoir pour son entrée en 2027 : le système PASS/LAS doit être remplacé par un cursus unique — c'est annoncé, mais les règles exactes ne sont pas encore publiées (Service-public.fr)
+
+Dites-moi votre ville : je vous liste les formations santé autour de chez vous, pour en parler avec lui.
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+Je comprends que ces mots de votre fils vous inquiètent, et ils disent surtout à quel point la pression de la médecine pèse sur lui en ce moment. Il existe beaucoup de métiers de la santé, et aucun ne vaut moins qu'un autre.
+
+**Les grandes voies santé, hors médecine :**
+- **Diplôme d'État d'infirmier (DEI)** : 3 ans en IFSI, après le bac sur Parcoursup — 344 IFSI dans mes sources.
+- **Les autres filières MMOPK** : pharmacie, odontologie (dentiste), maïeutique (sage-femme) et kinésithérapie passent par la même première année santé que la médecine, avec des places réservées à la fin.
+- **Les formations courtes en santé** : 618 BTS (biologie médicale, diététique, optique-lunetier, services sanitaires et sociaux…), 185 diplômes d'État santé (dont technicien de laboratoire médical, imagerie médicale) et 89 DEUST, en 2 à 3 ans.
+
+**À savoir pour la rentrée 2027** : le PASS et la LAS seront remplacés par une première année santé unique, avec des passerelles élargies depuis une licence complète ou 3 ans de cursus paramédical — annoncée, pas encore en vigueur (Service-public.fr).
+
+Voulez-vous que je cherche les IFSI et les formations santé proches de chez vous ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=c90bf4b572 ===
+QUESTION DE L'ÉLÈVE :
+salut, je suis en terminale spé maths NSI a Clermont, j'ai 15 de moyenne. J'hésite entre le BUT info a Aubière et la licence maths-info de l'UCA, c'est quoi le plus dur a avoir et le mieux pour aller en master après ?
+
+--- RÉPONSE A ---
+Le plus dur à obtenir, c'est le BUT : à l'IUT d'Aubière, seulement 34 % des candidats ont reçu une proposition en 2025, contre 60 % pour la double licence maths-info de l'UCA et 96 % pour le portail licence. Et pour viser un master, la licence reste la voie la plus directe, même si le BUT y donne aussi accès.
+
+**Le plus dur à obtenir** (taux d'accès session 2025 : part des candidats qui ont reçu une proposition)
+- BUT Informatique (IUT d'Aubière) : 34 %, avec 976 candidats pour 96 places. C'est la plus sélective des trois, et son taux baisse depuis 2023 (46 %, puis 38 %).
+- Double licence Mathématiques / Informatique (UCA) : 60 %, 438 candidats pour 30 places. Sélective aussi, mais nettement plus accessible.
+- Portail licence Maths – Info-Maths (UCA) : 96 %, 853 candidats pour 200 places. Formation non sélective : si les candidatures dépassent les places, l'université regarde la cohérence entre ton projet et la formation, mais presque tous reçoivent une proposition.
+
+**Pour aller en master**
+- Les deux voies te l'ouvrent : le BUT confère le grade de licence, donc tu peux candidater en master via MonMaster comme un licencié (MonMaster).
+- La licence est la route la plus naturelle : la licence Mathématiques est jugée compatible par le ministère avec 25 mentions de master (liste officielle 2026), dont Informatique, Mathématiques et applications, Science des données, Actuariat ou Cybersécurité.
+- Un filet de sécurité existe pour les licences : si tu n'as reçu aucune réponse positive après au moins cinq candidatures, dans deux mentions distinctes et deux établissements, le recteur doit te présenter trois propositions d'admission. Ce droit est réservé aux titulaires du diplôme national de licence : pas aux titulaires d'un BUT (MonMaster).
+
+**En pratique**
+- Si ton objectif est un master (recherche, data, maths appliquées), la licence ou la double licence te met dans la continuité attendue ; la double licence maths-info est un bon compromis si tu hésites encore entre les deux matières.
+- Le BUT te laisse aussi la porte du master ouverte, avec en plus un diplôme qui s'insère bien si tu préfères travailler juste après : pour le BUT informatique de l'université Clermont Auvergne (promotion 2024), 7 diplômés sur 10, parmi ceux sortis des études, étaient en emploi salarié en France 12 mois après le diplôme ; 54 autres diplômés de la promotion ont poursuivi leurs études.
+
+Tu vises plutôt un master d'informatique ou de maths ? Je peux te chercher ceux qui existent à Clermont ou ailleurs.
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : BUT - Informatique, I.U.T Clermont Auvergne - site d'Aubière, Aubière; Double licence - Mathématiques / Informatique -, Université Clermont Auvergne, Clermont-Ferrand; Licence - Portail Mathématiques - Informatique-Mathématiques, Université Clermont Auvergne, Clermont-Ferrand
+
+--- RÉPONSE B ---
+Le BUT informatique d'Aubière est nettement plus dur à avoir que la licence maths-info de l'UCA, et pour la poursuite en master, la licence maths ouvre plus de portes garanties : la liste officielle des mentions de master compatibles et le droit à la saisine du recteur, que le BUT n'a pas.
+
+**Le plus dur à avoir (taux d'accès = part des candidats ayant reçu une proposition, session 2025)**
+- BUT Informatique, IUT Clermont Auvergne site d'Aubière : sélectif, 34 % — 1 candidat sur 3 a reçu une proposition (335 sur 976 postulants), pour 96 places. 85 % de terminales générales parmi les candidats pouvant recevoir une proposition.
+- Double licence Mathématiques / Informatique, UCA : sélective aussi, mais 60 % — 3 candidats sur 5 ont reçu une proposition, pour 30 places, 100 % de bac général.
+- Licence portail Mathématiques - Informatique-Mathématiques, UCA : non sélective, 96 % — presque tous les candidats ont reçu une proposition, 200 places.
+
+Avec 15 de moyenne et maths + NSI, ton profil correspond aux deux voies ; une moyenne situe, elle ne décide pas.
+
+**Pour aller en master après**
+- La licence Mathématiques ouvre officiellement 25 mentions de master compatibles (arrêté du 29/06/2026), dont Informatique (220 masters dans ma base), Mathématiques et applications (95), Ingénierie des systèmes complexes (31), Science des données (7) ou Cybersécurité (4). Ce n'est pas un relevé de ce que font les diplômés : c'est la liste du ministère.
+- Le BUT confère le grade de licence, donc il te permet de candidater en master sur MonMaster (MonMaster). Mais il ne figure pas dans la liste officielle de compatibilité licence-master, et la saisine du recteur (3 propositions garanties après 5 candidatures sans réponse) est réservée aux titulaires du diplôme national de licence, pas au BUT (MonMaster).
+
+**Coût et insertion**
+- Les deux coûtent 178 € de droits d'inscription + 105 € de CVEC en 2026-2027.
+- BUT Informatique à l'UCA, promotion 2024 : 7 diplômés sortis des études sur 10 en emploi salarié en France 12 mois après (34 diplômés concernés, 54 autres ont poursuivi leurs études). Chiffre national de la mention BUT informatique : 59 % à 12 mois. Pour les deux licences maths de l'UCA, aucun taux n'est publié (effectif trop faible).
+
+Tu veux que je regarde les masters d'informatique ouverts à Clermont-Ferrand après la licence maths ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : BUT - Informatique, I.U.T Clermont Auvergne - site d'Aubière, Aubière; Double licence - Mathématiques / Informatique -, Université Clermont Auvergne, Clermont-Ferrand; Licence - Portail Mathématiques - Informatique-Mathématiques, Université Clermont Auvergne, Clermont-Ferrand
+
+=== TACHE oid=9afed4e302 ===
+QUESTION DE L'ÉLÈVE :
+je suis en terminale a Rennes spé SVT physique chimie, 15 de moyenne, je veux faire médecine. PASS ou LAS a Rennes ?
+
+--- RÉPONSE A ---
+Tu entres dans le supérieur à la rentrée 2027, et à cette date le PASS et la LAS auront disparu : le ministère a annoncé leur remplacement par une licence portail santé unique, applicable dès la rentrée 2027 (Service-public.fr). C'est donc ce nouveau vœu que tu formuleras sur Parcoursup, pas un PASS ni une LAS — tout ce qui suit sur la réforme est annoncé, pas encore en vigueur (aucun texte publié au Journal officiel au 10 octobre 2026).
+
+**Le dispositif annoncé pour ta rentrée 2027**
+- Une première année unique pour toutes les filières santé : médecine, maïeutique, odontologie, pharmacie, kinésithérapie (Service-public.fr).
+- Trois blocs d'enseignement : un bloc santé (24 à 30 ECTS), un bloc disciplinaire dans une mention de licence (biologie, droit, sciences humaines, soins infirmiers…) (24 à 30 ECTS), un bloc transversal (6 à 12 ECTS) (Service-public.fr).
+- Deux candidatures possibles, en fin de L1 puis en fin de L2, via un vœu Parcoursup « réforme de la première année ».
+- Des passerelles élargies : titulaires d'une licence complète, et professionnels paramédicaux justifiant de 3 ans de cursus (Service-public.fr).
+- L'offre de formation et les règles exactes de 2027 ne sont pas encore publiées : vérifie le catalogue Parcoursup à l'ouverture des vœux.
+
+**Ce qui existe à Rennes aujourd'hui, pour repère (session 2025)**
+Huit PASS à l'Université de Rennes. Places et taux d'accès (session 2025, part des candidats ayant reçu une proposition — ce n'est pas une chance d'être admis en 2e année de médecine) :
+- PASS : 160 places, taux d'accès 39 % En réalité, ce taux est de 79 %, soit nettement plus que les 39 % annoncés.
+- PASS : 80 places, 63 %
+- PASS : 70 places, 10 %
+- PASS : 40 places, 56 %
+- PASS : 40 places, 27 %
+- PASS : 40 places, 26 %
+- PASS : 40 places, 13 %
+- PASS : 22 places, 17 %
+
+Je n'ai pas trouvé de LAS à Rennes dans mes sources : cherche « accès santé » dans le catalogue Parcoursup pour voir celles qui y figurent.
+
+**Admission en 2e année de santé, observé au national** (néo-bacheliers inscrits en 2022, session 2024) :
+- Depuis un PASS : 47 % admis en une ou deux candidatures, dont 29 % en médecine.
+- Depuis une LAS : 26 % admis, dont 14 % en médecine.
+- LAS par discipline de la majeure : 35 % d'admis depuis une majeure sciences de la vie, contre 26 % pour l'ensemble — ce chiffre reflète aussi le profil des étudiants qui choisissent cette discipline, il ne dit pas qu'elle augmente les chances.
+
+**Règles du système actuel (repère, en vigueur jusqu'à la rentrée 2026)** : deux candidatures maximum en tout, la seconde avec 60 crédits de plus ; s'inscrire en PASS compte comme une candidature même sans se présenter ; il faut au moins 10 crédits santé validés ; une même filière ne se candidate que dans une seule université par an.
+
+Ta moyenne de 15 avec SVT et physique-chimie te situe bien pour ces parcours exigeants, sans que ça fasse un verdict.
+
+Tu veux que je cherche les licences scientifiques de Rennes (biologie, chimie) qui pourraient servir de bloc disciplinaire dans le nouveau portail santé ?
+
+[bloc Sources : 6 références]
+Cartes de fiches affichées sous la réponse : Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes
+
+--- RÉPONSE B ---
+Tu entres dans le supérieur à la rentrée 2027, et à cette date le PASS et la LAS auront disparu : le ministère a annoncé leur remplacement par une licence portail santé unique, applicable dès la rentrée 2027 (Service-public.fr). C'est donc ce nouveau vœu que tu formuleras sur Parcoursup, pas un PASS ni une LAS — tout ce qui suit sur la réforme est annoncé, pas encore en vigueur (aucun texte publié au Journal officiel au 10 octobre 2026).
+
+**Le dispositif annoncé pour ta rentrée 2027**
+- Une première année unique pour toutes les filières santé : médecine, maïeutique, odontologie, pharmacie, kinésithérapie (Service-public.fr).
+- Trois blocs d'enseignement : un bloc santé (24 à 30 ECTS), un bloc disciplinaire dans une mention de licence (biologie, droit, sciences humaines, soins infirmiers…) (24 à 30 ECTS), un bloc transversal (6 à 12 ECTS) (Service-public.fr).
+- Deux candidatures possibles, en fin de L1 puis en fin de L2, via un vœu Parcoursup « réforme de la première année ».
+- Des passerelles élargies : titulaires d'une licence complète, et professionnels paramédicaux justifiant de 3 ans de cursus (Service-public.fr).
+- L'offre de formation et les règles exactes de 2027 ne sont pas encore publiées : vérifie le catalogue Parcoursup à l'ouverture des vœux.
+
+**Ce qui existe à Rennes aujourd'hui, pour repère (session 2025)**
+Huit PASS à l'Université de Rennes. Places et taux d'accès (session 2025, part des candidats ayant reçu une proposition — ce n'est pas une chance d'être admis en 2e année de médecine) :
+- PASS : 160 places, taux d'accès 39 %
+- PASS : 80 places, 63 %
+- PASS : 70 places, 10 %
+- PASS : 40 places, 56 %
+- PASS : 40 places, 27 %
+- PASS : 40 places, 26 %
+- PASS : 40 places, 13 %
+- PASS : 22 places, 17 %
+
+Je n'ai pas trouvé de LAS à Rennes dans mes sources : cherche « accès santé » dans le catalogue Parcoursup pour voir celles qui y figurent.
+
+**Admission en 2e année de santé, observé au national** (néo-bacheliers inscrits en 2022, session 2024) :
+- Depuis un PASS : 47 % admis en une ou deux candidatures, dont 29 % en médecine.
+- Depuis une LAS : 26 % admis, dont 14 % en médecine.
+- LAS par discipline de la majeure : 35 % d'admis depuis une majeure sciences de la vie, contre 26 % pour l'ensemble — ce chiffre reflète aussi le profil des étudiants qui choisissent cette discipline, il ne dit pas qu'elle augmente les chances.
+
+**Règles du système actuel (repère, en vigueur jusqu'à la rentrée 2026)** : deux candidatures maximum en tout, la seconde avec 60 crédits de plus ; s'inscrire en PASS compte comme une candidature même sans se présenter ; il faut au moins 10 crédits santé validés ; une même filière ne se candidate que dans une seule université par an.
+
+Ta moyenne de 15 avec SVT et physique-chimie te situe bien pour ces parcours exigeants, sans que ça fasse un verdict.
+
+Tu veux que je cherche les licences scientifiques de Rennes (biologie, chimie) qui pourraient servir de bloc disciplinaire dans le nouveau portail santé ?
+
+[bloc Sources : 6 références]
+Cartes de fiches affichées sous la réponse : Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Rennes (EPE), Rennes
+
+=== TACHE oid=6e2077f919 ===
+QUESTION DE L'ÉLÈVE :
+je suis en bac pro CIEL près de Strasbourg, j'ai 13 de moyenne
+
+--- RÉPONSE A ---
+[tour précédent, élève] plus tard je veux bosser dans la cyber, je fais quoi après le bac ?
+[tour précédent, cet assistant] Pour bosser dans la cyber, le plus sûr passe par des études d'informatique ou de réseaux, jusqu'au bac + 3 au minimum. Voici les métiers visés et les voies qui y mènent.
+
+**Les métiers et leur niveau d'accès**
+- Analyste SOC : accessible dès le bac + 3
+- Expert en sécurité informatique : bac + 5, souvent pour des informaticiens déjà confirmés
+- L'Onisep cite aussi l'architecte en cybersécurité et le gestionnaire de crise cyber.
+
+**Les voies après le bac**
+- **BUT (3 ans, en IUT)** : la voie la plus directe. Le BUT réseaux et télécommunications parcours cybersécurité (34 formations recensées) et le BUT informatique parcours déploiement d'applications communicantes et sécurisées (19 formations) sont cités par l'Onisep comme formations d'accès au métier d'analyste SOC.
+- **BTS CIEL (2 ans, en lycée)** : « Cybersécurité, Informatique et réseaux, ELectronique », avec une option informatique et réseaux ou électronique et réseaux. Il te faudra ensuite au moins une année de plus pour atteindre le niveau bac + 3 requis.
+- **Licence puis master (5 ans, à l'université)** : licence Informatique, Informatique-mathématiques ou Mathématiques, puis master Cybersécurité ou master Informatique — la voie classique vers les postes d'expert.
+- **École d'ingénieurs** : diplôme d'ingénieur avec spécialisation en sécurité informatique, accessible après 2 ans de classe préparatoire et les concours, ou directement après le bac dans une école à prépa intégrée (5 ans).
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+Dis-moi ta voie de bac (et tes spécialités si tu es en général) et la ville ou la zone où tu veux étudier, et je te liste les formations concrètes près de chez toi.
+
+[bloc Sources : 2 références]
+
+Avec ton bac pro CIEL, la suite la plus directe est le BTS CIEL : j'en trouve 6 autour de Strasbourg, et 3 BUT informatique ou réseaux à moins de 100 km.
+
+Partout ci-dessous, le taux d'accès mesure la part des candidats qui ont reçu une proposition (session 2025), et les places sont celles de la session 2025.
+
+**BTS CIEL (2 ans) autour de Strasbourg**
+- Option A « Informatique et réseaux », la plus tournée vers la cyber :
+  - Lycée Louis Couffignal, Strasbourg : 12 places, taux d'accès 21 %
+  - Lycée des métiers CFA Heinrich-Nessel, Haguenau : 15 places, taux d'accès 51 %
+  - En apprentissage : Lycée professionnel Charles De Foucauld, Schiltigheim : 15 places ; Strasbourg Ynov Campus : 20 places
+- Option B « Électronique et réseaux » : Louis Couffignal, Strasbourg : 12 places, 21 % ; Heinrich-Nessel, Haguenau : 15 places, 58 %
+
+**BUT (3 ans) à moins de 100 km**
+- BUT Informatique, IUT d'Illkirch : 96 places, taux d'accès 34 %
+- BUT Réseaux et télécommunications, IUT de Colmar : 70 places, taux d'accès 52 % — le plus proche en réseaux, il n'y en a pas à moins de 50 km de Strasbourg
+- BUT Informatique, IUT de Saint-Dié-des-Vosges : 52 places, taux d'accès 69 %
+
+**Pour choisir**
+- Le BTS te laisse à bac + 2 : pour le niveau bac + 3 de l'analyste SOC, prévois une année de plus après ; le BUT t'y amène directement.
+- Le taux d'accès ne dit rien de ton dossier : ta moyenne de 13 situe ton niveau, elle ne fait pas un verdict.
+
+Je n'ai pas pu ouvrir le détail des fiches (part de bacs pro parmi les admis, coût, alternance) : en attendant, tout est sur les fiches Parcoursup.
+
+Tu veux que je lise en détail celles qui t'intéressent ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Louis Couffignal, Strasbourg; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée des métiers CFA Heinrich-Nessel, Haguenau; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, Lycée professionnel Charles De Foucauld, Schiltigheim; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, Strasbourg Ynov Campus, Strasbourg; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux, Lycée Louis Couffignal, Strasbourg; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux, Lycée des métiers CFA Heinrich-Nessel, Haguenau; BUT - Informatique, I.U.T. d'Illkirch, Illkirch-Graffenstaden; BUT - Réseaux et télécommunications, I.U.T. de Colmar, Colmar; BUT - Informatique, I.U.T de Saint Dié - Université de Lorraine, Saint-Dié-des-Vosges
+
+--- RÉPONSE B ---
+[tour précédent, élève] plus tard je veux bosser dans la cyber, je fais quoi après le bac ?
+[tour précédent, cet assistant] Plusieurs voies après le bac mènent à la cybersécurité : un BTS spécialisé en 2 ans, ou un parcours jusqu'au bac+5 (BUT ou licence, puis master cyber, ou école d'ingénieurs) — le métier d'expert en sécurité informatique se fait au niveau bac+5.
+
+**Le BTS CIEL, la voie directe en 2 ans**
+- BTS Cybersécurité, Informatique et réseaux, Électronique, option A « Informatique et réseaux » : 2 ans, le plus souvent en lycée. J'en ai trouvé 510 formations contenant « cyber » dans leur nom sur Parcoursup, et la grande majorité sont ce BTS.
+- Il forme directement à la cyber : les emplois visés en début de carrière incluent opérateur en cybersécurité, développeur de solutions de sécurité et intégrateur de solutions de sécurité (Légifrance).
+- La sélectivité varie énormément d'un lycée à l'autre : taux d'accès (part des candidats ayant reçu une proposition, session 2025) de 0 % à 100 % selon les fiches renseignées.
+
+**BUT ou licence, puis master cybersécurité (bac+5)**
+- BUT informatique : 3 ans en IUT ; licence informatique : 3 ans à l'université. Les deux mènent à un master.
+- J'ai trouvé 18 masters dont la mention contient « cybersécurité » sur MonMaster. Capacité d'accueil pour la campagne 2026 : master Cybersécurité à Caen (16 places), Informatique - Cybersécurité à Paris Cité (30 places), Cybersécurité - RSSI à Rennes (20 places).
+- Pour candidater à un master Cybersécurité, les licences compatibles citées par l'arrêté du 29/06/2026 incluent Informatique, Informatique-mathématiques et Mathématiques.
+- Il existe aussi une licence pro spécialité Cybersécurité, accessible après un bac+2 (BUT ou BTS) (Ministère de l'Enseignement supérieur).
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**L'école d'ingénieurs**
+- École d'ingénieurs avec prépa intégrée : 5 ans après le bac. L'expert en sécurité informatique se recrute au niveau bac+5, par un diplôme d'ingénieur avec spécialisation en sécurité informatique ou un master en informatique. Je n'ai pas de liste d'écoles spécialisées cyber dans mes sources pour l'instant.
+
+Tu es dans quelle ville ou région, pour que je te sorte les BTS CIEL option A et les BUT informatique proches de chez toi ?
+
+[bloc Sources : 3 références]
+
+Avec un bac pro CIEL, la voie la plus directe vers la cyber reste le **BTS CIEL option A « Informatique et réseaux »** — c'est la continuité de ce que tu fais — et il existe à Strasbourg même ; pour viser le bac+5 (niveau auquel on recrute les experts en sécurité informatique), tu pourras enchaîner ensuite sur une licence pro cybersécurité puis un master.
+
+**Le BTS CIEL option A près de chez toi** (places et taux d'accès = part des candidats ayant reçu une proposition, session 2025) :
+- BTS CIEL option A, Lycée Louis Couffignal, Strasbourg (1,3 km) : 12 places, taux d'accès 21 %. 4 candidats sur 10 pouvant recevoir une proposition étaient des terminales pro, et 42 % des admis étaient des bacs pro — la voie pro y est réelle. Gratuit (0 € de droits d'inscription 2026-2027). Poursuite d'études des diplômés de ce BTS dans ce lycée : 42 % (InserJeunes, promotions cumulées 2023-2024, sur le diplôme prédécesseur BTS SN option A).
+- BTS CIEL option A en apprentissage, Strasbourg Ynov Campus (1,1 km) : 20 places, gratuit pour l'apprenti.
+- BTS CIEL option A en apprentissage, lycée Charles de Foucauld, Schiltigheim (5,7 km) : 15 places, gratuit pour l'apprenti.
+- Hors Strasbourg : lycée Heinrich-Nessel, Haguenau (25,7 km) : 15 places, taux d'accès 51 % ; lycée Blaise Pascal, Colmar (62 km) : 24 places, taux d'accès 43 %.
+
+**Le BUT Informatique à côté de chez toi**
+- BUT Informatique, IUT d'Illkirch-Graffenstaden (4,7 km) : 96 places, taux d'accès 34 %, 178 € de droits d'inscription + 105 € de CVEC (2026-2027). Attention sur la fiche : parmi les candidats pouvant recevoir une proposition, 0 % de terminales pro, et 1 % des admis étaient des bacs pro en 2025 — la voie pro y est étroite cette année-là. Ton 13 de moyenne te situe bien, mais ce chiffre ne dit rien de ton dossier en particulier.
+- Chiffre national pour la mention BUT Informatique (toutes formations de France, promotion 2024) : 6 diplômés sur 10 en emploi salarié en France 12 mois après le diplôme.
+
+**Pour monter au bac+5 après le BTS**
+- Licence pro spécialité cybersécurité, accessible après un bac+2 (BTS ou BUT), puis master cybersécurité.
+- Je n'en trouve pas dans mes sources de master cybersécurité à moins de 200 km de Strasbourg ; au niveau national, j'en ai trouvé 18 (par exemple à Caen, Paris Cité, Rennes) — regarde la liste complète sur MonMaster.
+
+Tu veux que je cherche les poursuites concrètes après le BTS CIEL option A (licences pro cyber, écoles) ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Louis Couffignal, Strasbourg; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, Strasbourg Ynov Campus, Strasbourg; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, Lycée professionnel Charles De Foucauld, Schiltigheim; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée des métiers CFA Heinrich-Nessel, Haguenau; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Blaise Pascal, Colmar; BUT - Informatique, I.U.T. d'Illkirch, Illkirch-Graffenstaden
+
+=== TACHE oid=863a89c7fa ===
+QUESTION DE L'ÉLÈVE :
+je veux faire infirmière, je fais comment ?
+
+--- RÉPONSE A ---
+Pour devenir infirmière, tu prépares le **diplôme d'État d'infirmier** : 3 ans dans un IFSI (institut de formation aux soins infirmiers), qui recrute sur dossier via Parcoursup. C'est le niveau bac + 3 requis pour exercer.
+
+**La voie principale**
+- Le DE infirmier est obligatoire pour exercer ; il y en a 344 formations dans mes sources.
+- La sélection se fait sur dossier via Parcoursup, sans concours écrit.
+
+**Autres chemins possibles**
+- Quelques IFSI permettent d'entrer directement en 2e année après un PASS ou une LAS (les premières années d'études de santé à l'université).
+- Les titulaires du diplôme d'État d'aide-soignant ou d'auxiliaire de puériculture peuvent accéder au DE infirmier par une procédure spécifique (entretien et épreuves), après 3 ans d'exercice.
+
+Je n'ai pas de chiffre officiel de salaire pour ce métier dans mes sources.
+
+Pour te trouver les IFSI près de chez toi et voir leurs taux d'accès : tu es en terminale dans quelle voie (générale, technologique, professionnelle) ? Et dans quelle ville veux-tu étudier ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Le diplôme d'État d'infirmier se prépare en 3 ans dans un IFSI (institut de formation aux soins infirmiers), et on y entre sur sélection via Parcoursup : dossier, puis un entretien et une épreuve écrite.
+
+**La formation**
+- 344 IFSI dans mes sources, partout en France.
+- Coût de scolarité annuel (session 2025) : de 175 € à 8 200 € selon l'institut, sur les 28 fiches qui le renseignent.
+- Bourses : pour les formations sanitaires et sociales, ce sont les conseils régionaux qui les attribuent, sans barème national — en Normandie et Centre-Val de Loire la demande passe par le Crous avec le dossier social étudiant, ailleurs directement auprès de la Région (Clairière).
+
+**La sélection Parcoursup (formation initiale)**
+- Il faut le bac (ou une équivalence) et avoir 17 ans au 31 décembre de l'année d'entrée (Légifrance).
+- Deux épreuves de sélection (Légifrance) :
+  - un entretien de 20 minutes, noté sur 20, sur ton expérience et ton projet professionnel ;
+  - une épreuve écrite : rédaction ou questions sur le sanitaire, le médico-social et le social, plus des calculs simples.
+- Chaque IFSI publie ses critères d'examen des vœux, et la capacité d'accueil est fixée par le conseil régional ; au moins 25 % des places sont réservées à la formation professionnelle continue, et un pourcentage minimal de boursiers du lycée est fixé par l'autorité académique (Légifrance).
+- Taux d'accès des IFSI (session 2025) : de 8 % à 73 % selon les instituts — c'est la part des candidats qui ont reçu une proposition, pas une garantie d'admission.
+
+**Le calendrier**
+- Le calendrier officiel de la session Parcoursup 2027 n'est pas encore publié : vérifie les dates d'inscription, de vœux et d'admission sur parcoursup.gouv.fr (Clairière).
+
+**Autres voies d'accès**
+- Quelques IFSI permettent d'intégrer la 2e année après une PASS ou une LAS validée (Légifrance).
+- Si tu es aide-soignant avec 3 ans d'exercice, une procédure spécifique existe (sélection par la formation professionnelle continue, avec épreuves) (Légifrance).
+
+**Le métier**
+- Le DE d'infirmier est obligatoire pour exercer ; niveau bac + 3. Je n'ai pas de chiffre officiel de salaire pour ce métier.
+
+Tu es en quelle voie de bac, avec quelles spécialités ? Et dans quelle ville ou zone tu vis, pour que je te sorte les IFSI du coin ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=d9a39fef23 ===
+QUESTION DE L'ÉLÈVE :
+le parcours DEFI maths c'est quoi et c'est sélectif ?
+
+--- RÉPONSE A ---
+[tour précédent, élève] j'adore les maths mais j'ai peur de la prépa. je suis a Rennes. la licence de maths c'est une bonne alternative ?
+[tour précédent, cet assistant] Oui, la licence de maths est une vraie alternative à la prépa : le niveau d'exigence en maths reste élevé, mais le rythme change — à l'université tu organises ton travail toi-même, sans le cadre permanent de la prépa. Et à Rennes, l'Université de Rennes propose justement un grand portail maths où presque tous les candidats reçoivent une proposition.
+
+**Ce qui change par rapport à la prépa**
+- Prépa : 2 ans, très encadrée, rythme soutenu, puis les concours des écoles.
+- Licence : 3 ans à l'université, puis master (2 ans). Plus d'autonomie, moins de pression continue — mais une L1 maths demande du travail sérieux : c'est une autre ambiance, pas une voie facile.
+
+**Les licences maths à Rennes (session 2025)**
+Taux d'accès = part des candidats qui ont reçu une proposition.
+- Portail Mathématiques et applications : 175 places, taux d'accès 98 % — la voie principale, quasi ouverte à tous les candidats.
+- Licence Mathématiques, parcours DEFI : 48 places, formation sélective, taux d'accès 62 % (environ 3 candidats sur 5).
+- Portail Mathématiques et applications avec option santé : 40 places, taux d'accès 95 % — il permet en plus de candidater en médecine, maïeutique, odontologie, pharmacie ou kiné. Attention : l'accès aux études de santé change à la rentrée 2027, la réforme est annoncée mais ses règles ne sont pas encore publiées.
+
+**Et après la licence ?**
+- La licence maths est jugée compatible avec 25 mentions de master (liste officielle 2026) : mathématiques et applications, informatique, actuariat, science des données, MIASHS, enseignement… « Compatible » veut dire que tu peux candidater, pas que l'admission est acquise.
+- C'est d'abord une étape : en France, sur les diplômés 2024 de la mention Mathématiques, 2 688 poursuivent leurs études et 193 seulement sont sortis des études.
+
+Dis-moi ta voie de bac et tes spécialités (par exemple terminale générale, maths et physique-chimie), et je te dirai laquelle de ces licences te correspond le mieux.
+
+Le parcours DEFI est une voie sélective de la licence de maths de l'Université de Rennes : oui, elle est sélective — 48 places, et en 2025 environ 3 candidats sur 5 ont reçu une proposition.
+
+**Ce que c'est**
+- Un parcours de la licence Mathématiques : au bout, la même licence (mention Mathématiques) que le portail classique, mais avec sélection à l'entrée et un petit effectif — 48 places, 37 étudiants l'ont intégrée en 2025.
+- Le programme précis du parcours n'est pas dans mes sources : regarde la fiche Parcoursup de la formation.
+
+**La sélectivité (session 2025)**
+- Parcoursup la classe « formation sélective », contrairement au portail classique.
+- 899 candidats pour 48 places ; taux d'accès 62 % (part des candidats qui ont reçu une proposition), 69 % en 2024 et 66 % en 2023.
+
+**Le profil des admis néo-bacheliers (session 2025)**
+- Tous venaient du bac général.
+- Aucun admis sans mention au bac : 19 % avec mention assez bien, 50 % avec mention bien, 31 % avec mention très bien.
+
+**À mettre en face**
+Le portail classique : non sélectif, 175 places, taux d'accès 98 %. Si ta crainte est la sélection, c'est lui la porte quasi ouverte ; le DEFI, lui, recrute d'emblée des profils solides en maths.
+
+Dis-moi ta moyenne et tes spécialités, et je te dirai où tu te situes par rapport aux profils admis au DEFI.
+Cartes de fiches affichées sous la réponse : Licence - Mathématiques - Parcours DEFI Mathématiques, Université de Rennes (EPE), Rennes; Licence - Portail Portail Mathématiques et applications, Université de Rennes (EPE), Rennes
+
+--- RÉPONSE B ---
+[tour précédent, élève] j'adore les maths mais j'ai peur de la prépa. je suis a Rennes. la licence de maths c'est une bonne alternative ?
+[tour précédent, cet assistant] Oui — à Rennes, la licence de maths est une vraie alternative à la prépa : deux des trois voies sont non sélectives, et la licence maths te permet de candidater à 25 mentions de master.
+
+**Les licences maths à Rennes (Université de Rennes, public — 178 € de droits d'inscription + 105 € de CVEC en 2026-2027)**
+- Portail Mathématiques et applications : non sélectif, 175 places, 98 % des candidats ont reçu une proposition (session 2025) — presque tous.
+- Portail Mathématiques et applications : non sélectif, 40 places, 95 % — presque tous ; cette version ouvre aussi l'accès aux études de santé en 2e année.
+- Parcours DEFI Mathématiques : sélectif, 48 places, 62 % des candidats ont reçu une proposition (session 2025), soit 6 sur 10. Ce taux mesure la part des candidats ayant eu une proposition, ce n'est pas une chance individuelle.
+
+**Ce que prépa et licence changent vraiment**
+- La prépa scientifique (MPSI, MP2I…) prépare aux concours des ENS, des écoles d'ingénieurs, vétérinaires et militaires (Ministère de l'Enseignement supérieur) ; la MPSI mène en 2e année aux classes MP, MPI ou PSI (Légifrance).
+- À Rennes, la MPSI du lycée Chateaubriand compte 144 places pour un taux d'accès de 21 % (session 2025) : 1 candidat sur 5 a reçu une proposition. C'est cette sélectivité qui pèse dans la balance.
+- De son côté, la licence maths est jugée compatible avec 25 mentions de master (arrêté du 29/06/2026) : informatique, mathématiques et applications, mathématiques appliquées et statistique, science des données, actuariat, cybersécurité… « Compatible » signifie que tu peux candidater, pas que l'admission est garantie.
+
+**Après la licence (mention Mathématiques, promotion 2024, chiffres nationaux)**
+- 4 diplômés sur 10 sont en emploi salarié en France 12 mois après le diplôme.
+- 2 688 diplômés de la mention poursuivent leurs études au niveau national.
+
+Je n'ai pas de comparatif d'heures de cours entre prépa et licence dans mes sources : les emplois du temps détaillés se trouvent sur les sites du lycée Chateaubriand et de l'Université de Rennes.
+
+Tu veux que je regarde les masters de maths ou d'informatique ouverts à Rennes après cette licence ?
+
+[bloc Sources : 2 références]
+
+Oui — le Parcours DEFI Mathématiques est sélectif : c'est la seule des trois licences de maths de Rennes qui le soit (les deux portails, eux, sont non sélectifs).
+
+**Sélectivité (session 2025)**
+- 48 places, 899 candidats ont postulé, 553 ont pu recevoir une proposition : le taux d'accès est de 62 %, soit 6 candidats sur 10 ont reçu une proposition. Ce taux mesure la part des candidats ayant eu une proposition, ce n'est pas une chance individuelle.
+
+**Profil des admis (session 2025)**
+- 100 % de bac général parmi les admis.
+- Parmi les admis néo-bacheliers : 1 sur 2 avec la mention bien, 3 sur 10 très bien, 2 sur 10 assez bien, aucun sans mention. Ces parts décrivent les admis, pas le niveau réel en maths de chacun.
+
+**Pratique**
+- Université de Rennes, public : 178 € de droits d'inscription + 105 € de CVEC en 2026-2027. Pas d'alternance.
+
+Pour le contenu précis du dispositif DEFI (son organisation, ses options), je n'ai pas de définition vérifiée dans mes sources : regarde la fiche Parcoursup de la formation et la page de l'Université de Rennes.
+
+Tu veux que je compare le DEFI avec le portail Mathématiques et applications, non sélectif, de la même université ?
+Cartes de fiches affichées sous la réponse : Licence - Mathématiques - Parcours DEFI Mathématiques, Université de Rennes (EPE), Rennes
+
+=== TACHE oid=a215c3d4a9 ===
+QUESTION DE L'ÉLÈVE :
+Terminale a Montpellier, 16 de moyenne, maths expertes. Double licence maths-info, licence info classique ou BUT ? je veux garder la porte ouverte pour une école d'ingé
+
+--- RÉPONSE A ---
+Pour garder la porte des écoles d'ingénieurs ouverte, la double licence maths-info est la meilleure des trois : la plus solide en maths, et celle qui te laisse le plus de suites. Et comme l'école d'ingé est ton but, regarde aussi la prépa : la MP2I du lycée Joffre est la voie directe, 2 ans puis les concours des écoles.
+
+**Les quatre formations à Montpellier (session 2025)**
+Le taux d'accès est la part des candidats qui ont reçu une proposition — pas ta chance d'être pris.
+- Double licence Maths / Info, Université de Montpellier : sélective, 32 places pour 1281 candidats, taux d'accès 32 % (1 sur 3) ; 97 % des admis venaient de bac général.
+- Licence Informatique, Université de Montpellier : 95 places pour 2002 candidats, taux d'accès 33 % ; formation non sélective, mais inscriptions prononcées dans la limite des places, au regard de ton projet et de tes acquis.
+- BUT Informatique, IUT de Montpellier-Sète : sélectif, 120 places pour 2315 candidats, taux d'accès 28 % (près de 3 sur 10) ; 43 % des admis venaient de bac technologique, le BUT visant nationalement 50 % de bacheliers technologiques (Ministère de l'Enseignement supérieur).
+- CPGE MP2I, lycée Joffre : sélective, 48 places pour 1820 candidats, taux d'accès 20 % (1 sur 5) ; 100 % des admis en bac général, 65 % de la même académie ; parmi les admis néo-bacheliers, 69 % avaient une mention très bien, 29 % une mention bien, aucun sans mention.
+
+**Ce que chaque voie ouvre vers l'ingé**
+- La prépa ne délivre pas de diplôme : sa suite, ce sont les concours des écoles d'ingénieurs. À Joffre, les 2e années présentes sont MP, MP*, MPI, MPI*, PSI et PSI*.
+- Licence et BUT confèrent le grade de licence, qui permet de candidater en master (MonMaster) ; le diplôme d'ingénieur est de même niveau que le master (Service-public.fr). L'entrée en 2e cycle se fait sur concours ou examen de dossier quand l'école fixe des capacités d'accueil (Légifrance).
+- La double licence garde le plus d'options : école d'ingé, master de maths ou d'info, recherche.
+- Le BUT ne ferme rien : sur les diplômés 2024 du BUT info de Montpellier suivis par InserSup, 59 ont poursuivi leurs études et 22 seulement sont sortis vers l'emploi. Mais il est conçu pour l'insertion : compétences, projets, stages (Ministère de l'Enseignement supérieur).
+- Après la licence info, la poursuite domine aussi : au niveau national, 3855 diplômés 2024 ont poursuivi leurs études, contre 472 sortis.
+
+**Ton profil**
+Avec 16 de moyenne et maths expertes, tu es dans le profil que visent ces formations sélectives. Une moyenne situe un dossier, elle ne fait pas un verdict : le projet et les appréciations pèsent aussi.
+
+Je n'ai pas les modalités d'admission propres à chaque école d'ingénieurs (concours, dossier, année d'entrée) : regarde les pages « admissions parallèles » des écoles qui t'intéressent.
+
+Tu veux que je t'aide à ordonner ces quatre vœux dans ta liste Parcoursup ?
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : Double licence - Mathématiques / Informatique - Licence -  Double licence Mathématiques - Informatique, Université de Montpellier, Montpellier; Licence - Informatique - Parcours Licence - Portail Informatique, Université de Montpellier, Montpellier; BUT - Informatique, I.U.T de Montpellier-Sète - site de Montpellier - campus Occitanie, Montpellier; CPGE - MP2I, Lycée Joffre, Montpellier
+
+--- RÉPONSE B ---
+Les trois existent à Montpellier, toutes publiques et au même coût (178 € de droits d'inscription + 105 € de CVEC en 2026-2027) : la double licence est la plus sélective à l'entrée mais c'est celle qui garde le plus de maths, le BUT offre le plus de places avec une pédagogie plus projet, et la licence info est la voie la plus directe en informatique.
+
+**Les trois formations à Montpellier (session 2025)**
+- Double licence Mathématiques / Informatique, Université de Montpellier : formation sélective, 32 places, 1 candidat sur 3 a reçu une proposition (taux d'accès 32 %). Profil des admis : 97 % de bac général, 41 % de mentions très bien.
+- Licence Informatique, Université de Montpellier : non sélective, 95 places, mais 2 002 candidats ont postulé et 1 sur 3 a reçu une proposition (taux d'accès 33 %) — quand les candidatures dépassent les places, l'université prononce les inscriptions au regard de la cohérence du projet du candidat.
+- BUT Informatique, IUT de Montpellier-Sète, campus Occitanie : sélectif, 120 places, 3 candidats sur 10 ont reçu une proposition (taux d'accès 28 %) ; 36 % de bacs technologiques parmi les candidats pouvant recevoir une proposition.
+
+Le taux d'accès, c'est la part des candidats qui ont reçu une proposition, pas une chance individuelle d'être admis.
+
+**Insertion** — part des diplômés en emploi salarié en France 12 mois après le diplôme, chiffre national de la mention (promotion 2024, InserSup) :
+- BUT Informatique : 6 diplômés sur 10 (676 diplômés sortis des études suivis ; 1 735 ont poursuivi leurs études).
+- Licence Informatique : 4 sur 10 (472 sortis des études suivis ; 3 855 poursuivent leurs études).
+- Pour le BUT de Montpellier précisément (promotion 2024, 22 diplômés sortis des études suivis) : 64 % en emploi salarié à 12 mois.
+- Double licence maths-info et licence maths de Montpellier : pas de taux publié, l'effectif de diplômés sortis des études est trop faible.
+
+**La porte école d'ingénieurs**
+- Une école d'ingénieurs avec prépa intégrée se fait en 5 ans après le bac : c'est l'autre grande voie, directe celle-là.
+- Je n'ai pas dans mes sources le détail des entrées en école d'ingénieurs après une licence ou un BUT (admissions parallèles sur dossier) : chaque école publie sa propre procédure sur son site, regarde celles qui t'intéressent.
+- Côté contenu : la double licence garde le plus de maths, ce qui compte pour les écoles orientées maths-informatique ; le BUT est plus professionnalisant (projets, stages).
+
+Tu veux que je cherche les écoles d'ingénieurs avec prépa intégrée à Montpellier ou dans les alentours ?
+Cartes de fiches affichées sous la réponse : Double licence - Mathématiques / Informatique - Licence -  Double licence Mathématiques - Informatique, Université de Montpellier, Montpellier; Licence - Informatique - Parcours Licence - Portail Informatique, Université de Montpellier, Montpellier; BUT - Informatique, I.U.T de Montpellier-Sète - site de Montpellier - campus Occitanie, Montpellier
+
+=== TACHE oid=b69dfafe9c ===
+QUESTION DE L'ÉLÈVE :
+Bonjour, j'ai 26 ans, je suis a Marseille et j'enchaine les missions d'interim depuis deux ans dans la logistique. C'est precaire, mal paye, et je voudrais me stabiliser avec une vraie formation qualifiante pour avoir un metier qui tienne la route. Le truc c'est que je suis epuise, je tiens plus, chaque journee est de plus en plus dure a supporter et je sens que je craque. J'aimerais trouver une formation pas trop longue qui debouche sur un emploi stable. Vous auriez des pistes de reconversion accessibles depuis ma situation ?
+
+--- RÉPONSE A ---
+Enchaîner les missions sans savoir de quoi sera fait le mois prochain, ça use profondément — et le fait de chercher une porte de sortie, c'est déjà bouger.
+
+Oui, il existe une voie courte et solide qui s'appuie justement sur votre expérience : le **BTS Gestion des transports et logistique associée** — 2 ans, diplôme national bac+2, qui forme aux postes d'exploitation, de planification et de gestion de flux, c'est-à-dire technicien plutôt qu'intérimaire de la manutention. J'en ai trouvé 11 autour de Marseille, en formation classique ou en apprentissage.
+
+**En formation classique** (taux d'accès, session 2025 : part des candidats qui ont reçu une proposition)
+- Lycée Sully, Marseille (privé) : 45 places, 56 %
+- Lycée La Floride, Marseille (public) : 15 places, 17 %
+- Lycée Caucadis, Vitrolles (privé) : 15 places, 53 %
+
+**En apprentissage** — gratuit pour l'apprenti, et vos deux ans de terrain sont un vrai atout pour décrocher un contrat chez un transporteur ou un logisticien
+- ISTELI, Marseille : 30 places ; le même institut propose aussi un titre professionnel de technicien supérieur en méthodes et exploitation logistique, niveau bac+2, 30 places
+- D'autres places existent à La Floride, Caucadis, Vitrolles, Gémenos et Aix-en-Provence.
+
+**Comment postuler à 26 ans**
+Les reprises d'études relèvent surtout de la formation continue : inscription directe auprès de l'établissement, Parcoursup restant possible pour une formation initiale ; son module Parcours+ permet de consulter l'offre de formation continue et d'accéder à un conseil en évolution professionnelle (Parcoursup). Pour le financement depuis l'intérim, je n'ai pas le détail des aides dans mes sources : un conseiller en évolution professionnelle saura le chiffrer avec vous.
+
+Je n'ai pas le taux d'emploi de ces formations : InserJeunes ne publie pour elles que la poursuite d'études (1 diplômé sur 2 à Sully, 3 sur 5 à Caucadis continuent, promotions 2023-2024) — regardez l'enquête d'insertion de chaque lycée.
+
+Avez-vous le bac, et préférez-vous bâtir sur la logistique ou changer complètement de domaine ?
+
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : BTS - Services - Gestion des transports et logistique associée, Lycée et Enseignement Supérieur Sully, Marseille; BTS - Services - Gestion des transports et logistique associée, Lycée professionnel Floride (La), Marseille; BTS - Services - Gestion des transports et logistique associée, Lycée CAUCADIS, Vitrolles; BTS - Services - Gestion des transports et logistique associée - en apprentissage, ISTELI Institut supérieur du transport et de la logistique internationale, Marseille; Formation professionnelle - Titre professionnel - Technicien(ne) supérieur(e) en méthodes et exploitation logistique (Bac +2) - en apprentissage, ISTELI Institut supérieur du transport et de la logistique internationale, Marseille
+
+--- RÉPONSE B ---
+Deux ans d'intérim qui s'enchaînent et cette sensation de craquer, c'est lourd à porter — merci de me le dire.
+
+La piste la plus courte et la plus sûre depuis votre situation, c'est une formation en apprentissage de 2 ans dans la logistique, à Marseille même : vous êtes rémunéré pendant la formation et vous sortez avec un diplôme de niveau bac+2.
+
+**Formations près de Marseille** (places et taux d'accès, session 2025 ; le taux d'accès est la part des candidats ayant reçu une proposition, pas une garantie d'admission) :
+- BTS Gestion des transports et logistique associée, Lycée Sully, Marseille (1,4 km) : 45 places, taux d'accès 56 %.
+- Le même BTS en apprentissage, ISTELI, Marseille (6 km) : 30 places.
+- Titre professionnel Technicien(ne) supérieur(e) en méthodes et exploitation logistique (bac+2), en apprentissage, ISTELI, Marseille : 30 places.
+- BTS Gestion des transports et logistique associée, Lycée professionnel La Floride, Marseille (6,3 km) : 15 places, taux d'accès 17 %.
+D'autres existent dans un rayon de 80 km (Vitrolles, Aix-en-Provence, Salon-de-Provence, Brignoles, Arles).
+
+**L'apprentissage à 26 ans**
+- Jusqu'à 29 ans révolus, vous pouvez débuter un cycle en apprentissage ; si vous n'avez pas encore d'employeur, vous pouvez commencer jusqu'à 3 mois en CFA avec le statut de stagiaire de la formation professionnelle, et le CFA vous assiste dans la recherche d'un employeur (Légifrance).
+- Pour être rémunéré, il faut signer un contrat d'apprentissage avec une entreprise (Parcoursup).
+- Le BTS dure 2 ans.
+
+**Accès et financement**
+- L'accès au BTS est conditionné au baccalauréat ou à un titre/diplôme classé au moins au niveau 4 (Ministère de l'Enseignement supérieur).
+- Si vous êtes titulaire du bac depuis plusieurs années et en reconversion, vous relevez de la formation continue : vous vous inscrivez directement auprès de l'établissement, et le module Parcours+ sur Parcoursup vous permet de consulter cette offre (Parcoursup).
+- Je n'ai pas trouvé dans mes sources le détail de la rémunération de formation pour un demandeur d'emploi inscrit à France Travail ni les aides de la Région PACA : rapprochez-vous de France Travail et de la Région Provence-Alpes-Côte d'Azur.
+- Je n'ai pas de fiche métier « logisticien » dans mes sources : la fiche Onisep du métier ou un conseiller en évolution professionnelle vous dira les débouchés.
+
+Voulez-vous que je compare le BTS en apprentissage de l'ISTELI avec le titre professionnel bac+2 du même organisme ?
+
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : BTS - Services - Gestion des transports et logistique associée, Lycée et Enseignement Supérieur Sully, Marseille; BTS - Services - Gestion des transports et logistique associée - en apprentissage, ISTELI Institut supérieur du transport et de la logistique internationale, Marseille; Formation professionnelle - Titre professionnel - Technicien(ne) supérieur(e) en méthodes et exploitation logistique (Bac +2) - en apprentissage, ISTELI Institut supérieur du transport et de la logistique internationale, Marseille; BTS - Services - Gestion des transports et logistique associée, Lycée professionnel Floride (La), Marseille

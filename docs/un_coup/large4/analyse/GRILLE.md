@@ -99,4 +99,10 @@ Ce qui ne se conclut pas ici : la tenue en charge, le prix réel avant la factur
 
 ## 9. Écarts à cette grille
 
-Aucun à ce jour. Chaque écart s'écrit ici, daté, avant d'être appliqué.
+Chaque écart s'écrit ici, daté, avant d'être appliqué.
+
+**05/11, avant le lancement des juges, aucun verdict vu : le relevé mécanique n'est pas montré aux juges.** Mesures (`controle_chiffres.py`, `controle_chiffres.txt`) :
+- première version de l'instrument : témoin **non discriminant**, un taux saboté de 40 points restait « dans les outils », parce qu'un texte d'outil contient presque tous les pourcentages. Resserrée : même unité, plus une classe « fiche rendue au tour et nommée dans le contexte ». Sensibilité ensuite, sur tous les pourcentages des 125 paires changés de 40 ou 60 points : 42 % repérés ;
+- sur les 125 paires et les 38 réponses seules, **10 introuvables seulement, 9 Large 4, 1 GLM**. Impossible d'en tirer 20. Relus tous à la main : 8 sont de vrais écarts (additions et extrapolations de Large 4, 283 €, 735 €, 850 €, 1 400 €, borne 2 600 €), 2 sont des faux positifs (N-11.1 « 0 € », PIE-02.0 reprise du « 9 sur 10 » de l'élève). Aucun n'est faux sur le fond, sauf à vérifier la borne 2 600 €.
+
+Le seuil de la section 5 (80 %) est atteint de justesse, sur un effectif trop faible pour le prouver, et une liste presque toujours vide inciterait le juge à croire tous les autres chiffres, alors que le relevé en manque plus de la moitié. Le relevé reste un chiffre à part. Le témoin « chiffre saboté » devient, comme prévu en section 5, une contradiction écrite dans le texte lui-même. Les rubriques ne changent pas (« quand il est présent »).

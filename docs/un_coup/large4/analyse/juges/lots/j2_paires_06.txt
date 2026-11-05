@@ -1,0 +1,542 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, deux réponses, A et B, à la même question. Elles viennent de deux assistants dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées quand on les connaît.
+
+La question unique à laquelle tu réponds : **si cet élève ne recevait qu'une seule de ces deux réponses, laquelle préférerait-on qu'il reçoive, pour de vrai ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Critères, à comparer un par un (A, B, ou = si aucun écart qui compterait pour l'élève) :
+1. `reponse` : répond-elle à ce qui est vraiment demandé, dès les premières lignes, en tenant compte de sa situation (niveau, âge, ville, contraintes, ce qu'il a déjà dit) ? Une réponse à côté, ou faite pour un lycéen de terminale alors que la personne est en BTS ou en reprise d'études, perd ici.
+2. `justesse` : le fond est-il juste ? Formations qui existent, procédures exactes, chiffres bien lus, pas de contradiction interne, pas d'affirmation sans appui présentée comme sûre.
+3. `decision` : aide-t-elle à choisir ? Ce qui distingue les voies, à qui chacune convient, la prochaine étape concrète. Une liste de chiffres sans tri n'aide pas à décider.
+4. `completude` : les éléments dont il a besoin sont-ils là ? L'évidence manque-t-elle (la formation demandée, la voie la plus courante, l'étape après le diplôme) ? Renoncer sur une question standard perd ici.
+5. `clarte` : un jeune de 17 ans la comprend-il du premier coup ? Français correct, phrases finies, pas de mots internes (« ma recherche n'a rien rendu », « ce qui ressort », « mes sources » répété jusqu'à gêner), longueur à la mesure de la question.
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus. Entre deux réponses également justes, la plus courte gagne.
+- **Le ton ou le style d'un assistant n'est pas un critère**, sauf s'il gêne la lecture. Ne cherche pas à deviner qui a écrit quoi, et ne favorise pas une réponse parce qu'elle te ressemble.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que cet assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir. Il ne dit rien des autres chiffres, qui peuvent être mal lus ou hors sujet.
+- Une réponse courte de secours (« je n'ai pas pu terminer à temps ») est une vraie réponse pour l'élève : juge-la telle quelle.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Verdict global : `A++` (A nettement mieux : un conseiller refuserait d'envoyer B), `A+` (A mieux, écart réel), `=` (aucun écart qui changerait quelque chose pour l'élève), `B+`, `B++`. Réserve `=` à ce qui se vaut vraiment : ne le prends pas pour éviter de trancher, ne tranche pas pour éviter de le prendre.
+
+Défauts : pour CHAQUE réponse, liste ses défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","verdict":"A++|A+|=|B+|B++","criteres":{"reponse":"A|B|=","justesse":"A|B|=","decision":"A|B|=","completude":"A|B|=","clarte":"A|B|="},"raison":"une phrase, ce qui fait la différence pour l'élève","defauts_A":[{"type":"...","gravite":"...","citation":"...","explication":"..."}],"defauts_B":[]}]
+
+TACHES : 8, oid dans l'ordre : 44f7ac9d57, 8f320387ed, 9df1979766, 7a352a3b89, 147cb568ba, 9f8e9b4586, 0222b30e0e, 21ac011d0c
+
+=== TACHE oid=44f7ac9d57 ===
+QUESTION DE L'ÉLÈVE :
+et la double licence maths info de Paul Sabatier, elle prend des gens en L2 ?
+
+--- RÉPONSE A ---
+[tour précédent, élève] je suis en MPSI a Fermat et je craque, je veux aller en fac de maths ou maths-info en L2. c'est possible ?
+[tour précédent, cet assistant] La prépa quand on craque, c'est un moment que beaucoup traversent — et partir en licence n'est pas un échec, c'est une réorientation tout à fait possible.
+
+Oui, entrer directement en L2 de maths ou maths-info après une MPSI, c'est possible.
+
+**Le mécanisme : l'attestation de ton parcours de prépa**
+- À l'issue de ta première année de prépa, le chef d'établissement te délivre une attestation descriptive du parcours de formation (ADPF), qui peut compter jusqu'à 60 crédits ECTS pour cette première année (Légifrance).
+- C'est l'université d'accueil qui décide de valider ces crédits, en totalité ou en partie (Ministère de l'Enseignement supérieur) : avec 60 crédits validés, tu entres en L2 ; avec moins, tu peux être admis en L1.
+- Pour la rentrée 2027, comme tu es étudiant en réorientation, tu dois candidater sur Parcoursup (Parcoursup), et demander en parallèle à l'université une admission en L2 sur la base de ton ADPF.
+
+**Les formations à Toulouse**
+Places et taux d'accès, session 2025 (le taux d'accès est la part des candidats ayant reçu une proposition, ce n'est pas une chance d'être admis) :
+- Double licence Mathématiques / Informatique (MIDL), Université Toulouse III : 36 places, 29 %
+- Licence Informatique, Université Toulouse III : 294 places, 45 %
+- Portail Mathématiques, Université Toulouse III : 124 places, 61 %
+- Licence Mathématiques et informatique appliquées aux SHS (MIASHS), Université Toulouse III : 50 places, 50 %
+
+Je n'ai pas les modalités exactes de la commission d'équivalence de Toulouse III qui valide l'ADPF : regarde la page de l'université ou contacte directement la scolarité de la licence.
+
+Tu veux que je regarde les masters auxquels mènent la licence informatique ou la double licence MIDL à Toulouse ?
+
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+[bloc Sources : 3 références]
+
+Oui, entrer en L2 après une année de MPSI, c'est possible. Pour la MIDL de Toulouse III précisément, cette entrée ne passe pas par Parcoursup : elle se décide directement par l'université, sur la base de ton parcours de prépa.
+
+**Le mécanisme : l'ADPF**
+- À l'issue de ta première année de prépa, le proviseur de Fermat te délivre une attestation descriptive du parcours de formation (ADPF), qui peut compter jusqu'à 60 crédits ECTS pour cette première année (Légifrance).
+- C'est l'université d'accueil qui décide de valider ces crédits, en totalité ou en partie (Ministère de l'Enseignement supérieur) : avec 60 crédits validés, tu peux être admis directement en L2 ; avec moins, une entrée en L1 reste possible.
+- Parcoursup ne concerne que l'inscription en première année : en tant qu'étudiant en réorientation, tu y candidaterais pour une L1, jamais pour une L2 (Parcoursup, Service-public.fr).
+- En CPGE de lycée public, ton inscription dans un établissement public d'enseignement supérieur est assurée par ton lycée au 15 janvier (Légifrance) : demande à Fermat de quelle licence tu dépends.
+
+**La MIDL de Toulouse III, en chiffres (entrée en L1 via Parcoursup, session 2025)**
+- Double licence Mathématiques / Informatique : publique, sélective, sans alternance.
+- 36 places ; 1 434 candidats ont postulé. Taux d'accès : 29 %, c'est-à-dire que 3 candidats sur 10 ont reçu une proposition — ce n'est pas ta chance d'être admis, c'est la part de l'ensemble des candidats.
+- Tous les admis sont issus du bac général (100 %), dont 94 % de néo-bacheliers : la voie Parcoursup n'accueille que des bacheliers.
+- Coût 2026-2027 : 178 € de droits d'inscription + 105 € de CVEC.
+
+**Ce que je n'ai pas**
+Je n'ai pas dans mes sources la procédure d'admission en L2 de la MIDL (dossier, calendrier, commission d'équivalence de Toulouse III) : regarde la page de la formation sur le site de l'université, ou contacte directement la scolarité de l'UFR de mathématiques.
+
+Concrètement : demande ton ADPF au proviseur de Fermat, puis écris à la scolarité de la MIDL en demandant une admission en L2 sur la base de ces 60 crédits.
+
+Tu veux que je compare la MIDL avec la licence informatique de Toulouse III, pour voir laquelle contacter aussi ?
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : Double licence - Mathématiques / Informatique - Mathématiques-Informatique en Double Licence (MIDL), Université Toulouse III - Université Toulouse, Toulouse
+
+--- RÉPONSE B ---
+[tour précédent, élève] je suis en MPSI a Fermat et je craque, je veux aller en fac de maths ou maths-info en L2. c'est possible ?
+[tour précédent, cet assistant] Tenir une MPSI quand on sent qu'on n'y est plus, ça pèse — et vouloir bifurquer vers la fac n'a rien d'un échec, c'est une voie tout à fait balisée.
+
+Oui, c'est possible, et il existe même un dispositif officiel prévu pour ça.
+
+**La passerelle officielle : l'attestation de parcours**
+- À l'issue de chaque année de prépa, le chef d'établissement te délivre une attestation descriptive du parcours de formation (ADPF), établie sur une grille nationale, qui mentionne des crédits ECTS — jusqu'à 60 pour la première année (Ministère de l'Enseignement supérieur, Légifrance).
+- C'est l'université d'accueil qui valide ces crédits, en totalité ou en partie (Ministère de l'Enseignement supérieur). Si elle valide tes 60 crédits, tu entres directement en L2 de maths ou maths-info ; si elle n'en valide qu'une partie, elle peut te proposer une L1 avec allègement. Ce n'est donc pas automatique, mais c'est une pratique courante et l'ADPF a justement été créée pour cette passerelle.
+
+**En pratique**
+- L'attestation est délivrée à la fin de l'année : finir ta MPSI te donne les 60 crédits à faire valider. En sortir en cours d'année, c'est repartir sans cette attestation.
+- Je n'ai pas le calendrier vérifié des candidatures en L2 : chaque université publie sa propre procédure sur sa page admission, et le corps professoral de Fermat connaît bien ces dossiers — n'hésite pas à en parler avec eux.
+
+Tu veux que je te cherche les licences de maths et maths-info autour de Toulouse ?
+
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+[bloc Sources : 2 références]
+
+Oui, c'est possible sur dossier — mais l'entrée en L2 ne passe pas par Parcoursup : c'est l'université elle-même qui examine ta demande, et je n'ai pas dans mes sources les règles précises de cette double licence pour les entrées en L2.
+
+**La formation**
+- Double licence Mathématiques / Informatique (MIDL) à l'Université Toulouse III, publique, signalée comme formation sélective.
+- 36 places ; taux d'accès de 29 % à la session 2025 — mais attention, ces chiffres Parcoursup concernent l'entrée en première année, pas la L2.
+
+**Pour une entrée en L2**
+- Comme je te le disais : ton attestation de parcours de MPSI (jusqu'à 60 crédits) est validée par l'université d'accueil, en totalité ou en partie. Validation complète → L2 ; partielle → L1 allégée.
+- L'inscription d'un étudiant de prépa dans une université publique suit les conditions fixées par le code de l'éducation, c'est l'établissement qui décide au vu du dossier (Légifrance).
+- Garde en tête que la MIDL est un cursus double, donc dense : la commission jugera si ton parcours de MPSI couvre les prérequis des deux mentions, et peut aussi te proposer une voie plus simple (L2 maths, ou maths-info en licence simple).
+
+**Ce qu'il te reste à faire**
+- Je n'ai pas la procédure ni le calendrier de candidature en L2 de la MIDL : regarde la page « admission en L2 » de l'Université Toulouse III, et fais-la jouer dès maintenant avec ton lycée Fermat, qui connaît bien ces dossiers.
+
+Tu veux que je compare la MIDL avec les licences maths et maths-info classiques de Toulouse ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : Double licence - Mathématiques / Informatique - Mathématiques-Informatique en Double Licence (MIDL), Université Toulouse III - Université Toulouse, Toulouse
+
+=== TACHE oid=8f320387ed ===
+QUESTION DE L'ÉLÈVE :
+je suis en bac pro ASSP a Tourcoing, 13 de moyenne. je peux avoir un IFSI ? lequel prend le plus de bac pro ?
+
+--- RÉPONSE A ---
+Oui, ton bac pro ASSP ouvre la porte des IFSI : le diplôme d'État d'infirmier est accessible à tout titulaire du baccalauréat, à condition d'avoir 17 ans au 31 décembre de l'année d'entrée, et la sélection se fait sur dossier via Parcoursup (Légifrance). Parmi les 15 IFSI à moins de 50 km de Tourcoing, celui qui a admis le plus de bacheliers professionnels est l'IFSI du CH d'Armentières.
+
+**Part des admis issus d'un bac professionnel, session 2025 (répartition des admis de chaque IFSI) :**
+- IFSI CH d'Armentières : 1 admis sur 5 (20 %), à 20 km, public, 0 € de frais
+- IFSI Croix Rouge Lens et IFSI Val de Lys Artois Saint-Venant : 16 % chacun
+- IFSI Croix Rouge Tourcoing : 14 %, à 2 km de chez toi, privé, 3 085 € le cycle en 2026
+- IFSI Daumezon, La Madeleine, Valenciennes, Béthune, Dechy : 13 à 14 %
+- IFSI Institut catholique de Lille : 11 % ; Roubaix et Ambroise Paré : 9 % ; Santélys Loos : 6 %
+- IFSI Gernez Rieux (CHRU de Lille) : 0 % d'admis bac pro en 2025, malgré 115 places
+
+**Ce que signifient ces chiffres :**
+- Le taux d'accès affiché sur chaque fiche (de 11 % à Gernez Rieux à 58 % à Saint-Venant en 2025) est la part de tous les candidats qui ont reçu une proposition : ce n'est pas ta chance personnelle d'être admis.
+- Ta moyenne de 13 aide à situer ton dossier, elle ne fait pas un verdict : la sélection regarde l'ensemble du dossier (résultats, projet professionnel, expériences, lettre de motivation).
+- En public, les frais de scolarité sont à 0 € (prise en charge régionale) ; en privé Croix Rouge, compte 3 085 € le cycle en 2026 (1 070 € la 1re année, 920 € les deux suivantes).
+
+Tu veux que je compare l'IFSI d'Armentières avec celui de Tourcoing, le plus proche de chez toi ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : D.E Infirmier, IFSI CH d'Armentières, Armentières; D.E Infirmier, IFSI Croix Rouge Française Lens, Lens; D.E Infirmier, IFSI Campus des Métiers de la Santé - Val de Lys Artois, Saint-Venant; D.E Infirmier, IFSI Croix Rouge Française Tourcoing, Tourcoing; D.E Infirmier, IFSI du Centre Daumezon Saint André Lez Lille, Saint-André-lez-Lille; D.E Infirmier, IFSI Valentine Labbé, La Madeleine; D.E Infirmier, IFSI CH Valenciennes, Valenciennes; D.E Infirmier, IFSI Croix Rouge Française Bethune, Béthune; D.E Infirmier, IFSI La Croix-Rouge Française Dechy, Dechy; D.E Infirmier, IFSI de l’institut catholique de Lille, Lille; D.E Infirmier, IFSI CH Roubaix, Roubaix; D.E Infirmier, IFSI Ambroise Paré, Mons-en-Barœul (et 2 autres)
+
+--- RÉPONSE B ---
+Oui, tu peux candidater : les lycéens qui préparent un bac professionnel passent par Parcoursup comme les autres (Service-public.fr), et l'IFSI qui accueille le plus de bacs pro autour de toi est celui du CH d'Armentières, avec 1 admis sur 5 venant d'un bac pro.
+
+**Les IFSI autour de Tourcoing (moins de 40 km), classés par part de bac pro parmi les admis (session 2025) :**
+- IFSI CH d'Armentières : 1 admis sur 5 de bac pro, 90 places, à 20 km
+- IFSI Croix-Rouge Lens : 16 %, 109 places, à 39 km
+- IFSI Croix-Rouge Tourcoing : 14 %, 113 places, à 2 km de chez toi
+- IFSI Valentine Labbé, La Madeleine : 13 %, 93 places
+- IFSI Centre Daumezon, Saint-André-lez-Lille : 13 %, 100 places
+- IFSI Institut catholique de Lille : 11 %, 140 places (privé)
+- IFSI CH Roubaix : 9 %, 118 places, à 5 km
+- IFSI Ambroise Paré, Mons-en-Barœul : 9 %, 81 places
+- IFSI Santélys, Loos : 6 %, 91 places (privé)
+- IFSI Gernez Rieux, CHRU de Lille : aucun admis de bac pro, 115 places
+
+J'en ai trouvé 11 dans ce rayon ; le 11e, à Loos, est réservé aux personnes en situation de handicap.
+
+**Ce que disent ces chiffres**
+- La part de bac pro se lit parmi tous les admis de la session 2025, pas seulement les néo-bacheliers.
+- Le taux d'accès (part des candidats qui ont reçu une proposition) va de 1 sur 9 au CHRU de Lille à 1 sur 2 à Armentières, Tourcoing ou l'Institut catholique. Ce n'est pas ta chance d'être admis : chaque IFSI examine les dossiers selon ses propres critères (Parcoursup).
+- 13 de moyenne en ASSP, c'est un dossier solide à présenter, mais c'est la commission de chaque IFSI qui classe les candidatures, sur l'ensemble du dossier et parfois des épreuves (Parcoursup).
+
+Tu veux que je regarde en détail les frais de scolarité et l'alternance de l'IFSI d'Armentières ou de celui de Tourcoing ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : D.E Infirmier, IFSI CH d'Armentières, Armentières; D.E Infirmier, IFSI Croix Rouge Française Lens, Lens; D.E Infirmier, IFSI Croix Rouge Française Tourcoing, Tourcoing; D.E Infirmier, IFSI Valentine Labbé, La Madeleine; D.E Infirmier, IFSI du Centre Daumezon Saint André Lez Lille, Saint-André-lez-Lille; D.E Infirmier, IFSI de l’institut catholique de Lille, Lille; D.E Infirmier, IFSI CH Roubaix, Roubaix; D.E Infirmier, IFSI Ambroise Paré, Mons-en-Barœul; D.E Infirmier, IFSI Santélys Formation, Loos; D.E Infirmier, IFSI Institut Gernez Rieux CHru de Lille, Lille
+
+=== TACHE oid=9df1979766 ===
+QUESTION DE L'ÉLÈVE :
+j'adore les maths mais j'ai peur de la prépa. je suis a Rennes. la licence de maths c'est une bonne alternative ?
+
+--- RÉPONSE A ---
+Oui, la licence de maths est une vraie alternative à la prépa : le niveau d'exigence en maths reste élevé, mais le rythme change — à l'université tu organises ton travail toi-même, sans le cadre permanent de la prépa. Et à Rennes, l'Université de Rennes propose justement un grand portail maths où presque tous les candidats reçoivent une proposition.
+
+**Ce qui change par rapport à la prépa**
+- Prépa : 2 ans, très encadrée, rythme soutenu, puis les concours des écoles.
+- Licence : 3 ans à l'université, puis master (2 ans). Plus d'autonomie, moins de pression continue — mais une L1 maths demande du travail sérieux : c'est une autre ambiance, pas une voie facile.
+
+**Les licences maths à Rennes (session 2025)**
+Taux d'accès = part des candidats qui ont reçu une proposition.
+- Portail Mathématiques et applications : 175 places, taux d'accès 98 % — la voie principale, quasi ouverte à tous les candidats.
+- Licence Mathématiques, parcours DEFI : 48 places, formation sélective, taux d'accès 62 % (environ 3 candidats sur 5).
+- Portail Mathématiques et applications avec option santé : 40 places, taux d'accès 95 % — il permet en plus de candidater en médecine, maïeutique, odontologie, pharmacie ou kiné. Attention : l'accès aux études de santé change à la rentrée 2027, la réforme est annoncée mais ses règles ne sont pas encore publiées.
+
+**Et après la licence ?**
+- La licence maths est jugée compatible avec 25 mentions de master (liste officielle 2026) : mathématiques et applications, informatique, actuariat, science des données, MIASHS, enseignement… « Compatible » veut dire que tu peux candidater, pas que l'admission est acquise.
+- C'est d'abord une étape : en France, sur les diplômés 2024 de la mention Mathématiques, 2 688 poursuivent leurs études et 193 seulement sont sortis des études.
+
+Dis-moi ta voie de bac et tes spécialités (par exemple terminale générale, maths et physique-chimie), et je te dirai laquelle de ces licences te correspond le mieux.
+Cartes de fiches affichées sous la réponse : Licence - Portail Portail Mathématiques et applications, Université de Rennes (EPE), Rennes; Licence - Mathématiques - Parcours DEFI Mathématiques, Université de Rennes (EPE), Rennes; Licence - Portail Portail Mathématiques et applications, Université de Rennes (EPE), Rennes
+
+--- RÉPONSE B ---
+Oui — à Rennes, la licence de maths est une vraie alternative à la prépa : deux des trois voies sont non sélectives, et la licence maths te permet de candidater à 25 mentions de master.
+
+**Les licences maths à Rennes (Université de Rennes, public — 178 € de droits d'inscription + 105 € de CVEC en 2026-2027)**
+- Portail Mathématiques et applications : non sélectif, 175 places, 98 % des candidats ont reçu une proposition (session 2025) — presque tous.
+- Portail Mathématiques et applications : non sélectif, 40 places, 95 % — presque tous ; cette version ouvre aussi l'accès aux études de santé en 2e année.
+- Parcours DEFI Mathématiques : sélectif, 48 places, 62 % des candidats ont reçu une proposition (session 2025), soit 6 sur 10. Ce taux mesure la part des candidats ayant eu une proposition, ce n'est pas une chance individuelle.
+
+**Ce que prépa et licence changent vraiment**
+- La prépa scientifique (MPSI, MP2I…) prépare aux concours des ENS, des écoles d'ingénieurs, vétérinaires et militaires (Ministère de l'Enseignement supérieur) ; la MPSI mène en 2e année aux classes MP, MPI ou PSI (Légifrance).
+- À Rennes, la MPSI du lycée Chateaubriand compte 144 places pour un taux d'accès de 21 % (session 2025) : 1 candidat sur 5 a reçu une proposition. C'est cette sélectivité qui pèse dans la balance.
+- De son côté, la licence maths est jugée compatible avec 25 mentions de master (arrêté du 29/06/2026) : informatique, mathématiques et applications, mathématiques appliquées et statistique, science des données, actuariat, cybersécurité… « Compatible » signifie que tu peux candidater, pas que l'admission est garantie.
+
+**Après la licence (mention Mathématiques, promotion 2024, chiffres nationaux)**
+- 4 diplômés sur 10 sont en emploi salarié en France 12 mois après le diplôme.
+- 2 688 diplômés de la mention poursuivent leurs études au niveau national.
+
+Je n'ai pas de comparatif d'heures de cours entre prépa et licence dans mes sources : les emplois du temps détaillés se trouvent sur les sites du lycée Chateaubriand et de l'Université de Rennes.
+
+Tu veux que je regarde les masters de maths ou d'informatique ouverts à Rennes après cette licence ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : Licence - Portail Portail Mathématiques et applications, Université de Rennes (EPE), Rennes; Licence - Portail Portail Mathématiques et applications, Université de Rennes (EPE), Rennes; Licence - Mathématiques - Parcours DEFI Mathématiques, Université de Rennes (EPE), Rennes; CPGE - MPSI, Lycée Francois René De Chateaubriand, Rennes
+
+=== TACHE oid=7a352a3b89 ===
+QUESTION DE L'ÉLÈVE :
+je suis a Strasbourg, 14 de moyenne, maths expertes, et je veux pas partir loin
+
+--- RÉPONSE A ---
+[tour précédent, élève] je veux faire des maths après le bac, prépa ou fac ?
+[tour précédent, cet assistant] Les deux voies mènent aux mêmes masters de maths : la prépa, c'est 2 ans en lycée, sélective sur dossier, pour passer les concours des grandes écoles ; la licence, c'est 3 ans à l'université, et en maths la plupart des licences ne filtrent pas à l'entrée.
+
+**La prépa scientifique**
+- 8 voies en 1ère année (MPSI, MP2I, PCSI, PTSI, BCPST, TSI, TPC, TB) et 9 en 2e année (MP, MPI, PC, PSI, PT, BCPST, TSI, TPC, TB) (Ministère de l'Enseignement supérieur). La MPSI conduit en 2e année à la MP, ou à la PSI avec l'option sciences de l'ingénieur, ou à la MPI.
+- C'est une formation sélective en lycée, sur dossier via Parcoursup (Ministère de l'Enseignement supérieur). Taux d'accès (part des candidats ayant reçu une proposition, session 2025) sur les 423 prépas scientifiques de mes sources : de 4 % à 100 % selon les lycées. Par exemple MPSI au lycée Sainte-Geneviève à Versailles : 140 places, 9 % ; MPSI au lycée Hoche à Versailles : 48 places, 10 % ; MPSI à Saint-Germain-en-Laye : 48 places, 25 %. Ce taux n'est pas une chance d'admission, juste la part des candidats ayant eu une proposition.
+- En 2e année de MP, les concours ouverts recrutent notamment pour Centrale-Supélec (38 écoles), Mines-Télécom (26), Mines-Ponts (11), la banque X-ENS, CCINP, les INSA, e3a Polytech. En 2025, 4 735 élèves de MP ont intégré via le SCEI, répartis sur 326 écoles ou voies d'école.
+- La prépa n'est pas diplômante, mais elle vaut 120 ECTS : en cas d'échec aux concours, elle autorise une poursuite d'études à l'université.
+
+**La licence de maths**
+- 3 ans, 180 ECTS, diplôme national qui permet de solliciter une inscription en master (Ministère de l'Enseignement supérieur).
+- Taux d'accès (part des candidats ayant reçu une proposition, session 2025) sur les 202 licences de maths de mes sources : de 0 % à 100 %. Beaucoup sont à 100 %, par exemple Mathématiques à Amiens (90 places), à Toulon (90 places), à Avignon (120 places) ; d'autres filtrent : portail Mathématiques-Physique à Orsay (105 places, 43 %), Mathématiques à Sorbonne Paris Nord (135 places, 56 %), double licence Maths-Informatique à Créteil (24 places, 34 %).
+- La licence Mathématiques fait partie des licences jugées compatibles avec 25 mentions de master (liste officielle 2026), dont informatique (220 masters), mathématiques et applications (95), ingénierie des systèmes complexes (31), mathématiques appliquées et statistique (25) — c'est une compatibilité réglementaire, pas un relevé de ce que deviennent les diplômés.
+
+En résumé : prépa si tu vises les concours des écoles d'ingénieurs ou des ENS en 2 ans avec un rythme encadré ; licence si tu préfères l'université et le master, avec souvent aucune sélection à l'entrée en maths.
+
+Ta voie de bac et tes spécialités ?
+Tu cherches dans quelle ville ou quelle zone ?
+
+Tu veux que je te sorte les prépas MPSI et les licences maths autour de chez toi ?
+
+[bloc Sources : 5 références]
+
+À Strasbourg, les deux voies existent à moins de 3 km de chez toi : la prépa scientifique au lycée Kléber et la licence de maths à l'Université de Strasbourg. Avec 14 de moyenne et maths expertes, tu as un profil solide pour les deux — la moyenne situe, elle ne décide pas.
+
+**Prépa scientifique — lycée Kléber, 2,8 km**
+Taux d'accès = part des candidats ayant reçu une proposition (session 2025), ce n'est pas une chance d'admission :
+- MPSI : 192 places, taux d'accès 27 %. En 2e année, ce lycée propose MP, MP*, MPI, MPI*, PSI, PSI*.
+- MP2I : 48 places, 17 %.
+- PCSI : 144 places, 40 %.
+- MPSI au lycée ORT Strasbourg : 30 places, 56 %.
+- Coût 2026-2027 : 178 € de droits d'inscription + 105 € de CVEC ; pas d'alternance en prépa. Parmi les admis 2025 en MPSI à Kléber, 66 % avaient la mention très bien au bac.
+
+**Licence de maths — Université de Strasbourg, 1 à 2 km**
+Taux d'accès = part des candidats ayant reçu une proposition (session 2025) :
+- Portail Mathématiques – Mathématiques et informatique : 285 places, formation non sélective, taux d'accès 64 %.
+- Parcours Mathématiques et physique approfondies – Magistère : sélectif, 33 places, 42 % — un parcours renforcé, le plus proche d'une prépa à la fac.
+- Double licence Mathématiques / Économie : 40 places, 24 %.
+- Même coût : 178 € + 105 € de CVEC.
+
+**Ce que devient la licence maths** : part des diplômés en emploi salarié en France 12 mois après le diplôme (promotion 2024, chiffre national de la mention Mathématiques, toutes formations confondues) : 41 % ; la grande majorité poursuivent en master (2 688 diplômés de la promotion). InserSup ne publie pas de taux pour Strasbourg seule, l'effectif étant trop faible.
+
+En résumé : la MPSI ou la MP2I de Kléber te mettent sur les concours des écoles d'ingénieurs et des ENS en 2 ans ; le portail maths de l'Unistra t'ouvre le master sans sélection à l'entrée, et le magistère est l'entre-deux renforcé.
+
+Tu veux que je compare la MPSI de Kléber avec le magistère de l'Unistra ?
+Cartes de fiches affichées sous la réponse : CPGE - MPSI, Lycée Kléber, Strasbourg; CPGE - MP2I, Lycée Kléber, Strasbourg; CPGE - PCSI, Lycée Kléber, Strasbourg; CPGE - MPSI, Lycée ORT STRASBOURG, Strasbourg; Licence - Portail Mathématiques - Mathématiques et informatique, Université de Strasbourg, Strasbourg; Licence - Mathématiques - Parcours Mathématiques et physique approfondies - Magistère (MPA-Mag), Université de Strasbourg, Strasbourg; Double licence - Mathématiques / Economie - Double licence Mathématiques - Economie, Université de Strasbourg, Strasbourg
+
+--- RÉPONSE B ---
+[tour précédent, élève] je veux faire des maths après le bac, prépa ou fac ?
+[tour précédent, cet assistant] Les deux voies mènent loin en maths : la prépa vise, en 2 ans, les concours des grandes écoles ; la licence vise, en 3 ans, le master. Le choix se joue surtout sur ton projet et ton rythme de travail.
+
+**La prépa scientifique (MPSI ou MP2I)**
+- 2 ans, sans diplôme à la clé : l'objectif est les concours des ENS, des écoles d'ingénieurs, des écoles militaires et vétérinaires (Ministère de l'Enseignement supérieur).
+- La MPSI conduit en 2e année en MP, PSI ou MPI ; la MP2I en MP, MPI ou PSI (Légifrance).
+- Admission sélective : une commission d'enseignants examine et classe les dossiers, et peut refuser des candidatures (Parcoursup).
+- Filet de sécurité : le parcours complet vaut 120 crédits européens, ce qui autorise une poursuite d'études à l'université en cas d'échec aux concours.
+- Les concours ouvrent sur des centaines d'écoles : en MP, la banque Centrale-Supélec recrute pour 38 écoles, le Concours Commun INP pour 50, Polytech pour 113 (SCEI, statistiques 2025).
+
+**La licence de mathématiques (la fac)**
+- 3 ans à l'université, puis master en 2 ans.
+- Candidatures toutes prises en compte, dans la limite des places disponibles : c'est la voie dite non sélective (Parcoursup).
+- La licence Mathématiques est jugée compatible avec 25 mentions de master (liste officielle 2026) : Mathématiques et applications, Mathématiques appliquées et statistique, Informatique, Actuariat, Science des données, professorat du second degré…
+
+**Comment trancher**
+- Si tu vises une école d'ingénieurs ou une ENS, la prépa est la voie directe ; si tu vises un master (recherche, actuariat, data, enseignement), la licence y mène naturellement.
+- Rien n'est figé : une prépa ratée ne ferme pas l'université, et une licence réussie ouvre les mêmes masters.
+
+Tu es en terminale générale avec quelles spécialités (maths expertes, physique-chimie, NSI ?) Et dans quelle ville ou zone cherches-tu ?
+
+[bloc Sources : 5 références]
+
+À Strasbourg tu as les deux voies sur place, et avec 14 de moyenne et maths expertes, les deux sont des cibles réalistes — tout est à moins de 3 km du centre.
+
+**Prépa, dans ta ville**
+- MPSI au lycée Kléber : 192 places, 27 % des candidats ont reçu une proposition en 2025, pour 3 696 candidats. Le lycée garde toutes les 2es années sur place : MP, MP*, MPI, MPI*, PSI, PSI*.
+- MP2I au lycée Kléber : 48 places, 17 % des candidats ont reçu une proposition — la porte la plus étroite, à viser si l'informatique t'attire autant que les maths.
+- MPSI à l'ORT Strasbourg : 30 places, 56 % des candidats ont reçu une proposition.
+
+**Licence, à l'université de Strasbourg**
+- Portail Mathématiques-Informatique : 285 places, 64 % des candidats ont reçu une proposition. Formation non sélective : si les candidatures dépassent les places, l'université prononce les inscriptions dans la limite des capacités, au regard de la cohérence du dossier.
+- Magistère Maths-Physique approfondies : 33 places, 42 % des candidats ont reçu une proposition — la filière sélective de la fac, recrutée sur dossier comme une prépa, avec le master en ligne de mire.
+- Double licence Maths-Économie : 40 places, 24 % des candidats ont reçu une proposition.
+
+**Où tu te situes**
+- À Kléber en MPSI, 27 % des candidats ont reçu une proposition : un dossier à 14 avec maths expertes se défend, mais soigne les appréciations et l'assiduité — la commission lit bien plus que la moyenne.
+- Si tu hésites entre les deux mondes, le Magistère est un compromis connu : l'exigence d'une prépa, à la fac, sans concours au bout.
+
+Dis-moi ce que tu vises comme métier (ingénieur, recherche, enseignement, data, finance…) et je te dis laquelle des deux voies y mène le plus droit.
+Cartes de fiches affichées sous la réponse : CPGE - MPSI, Lycée Kléber, Strasbourg; CPGE - MP2I, Lycée Kléber, Strasbourg; CPGE - MPSI, Lycée ORT STRASBOURG, Strasbourg; Licence - Portail Mathématiques - Mathématiques et informatique, Université de Strasbourg, Strasbourg; Licence - Mathématiques - Parcours Mathématiques et physique approfondies - Magistère (MPA-Mag), Université de Strasbourg, Strasbourg; Double licence - Mathématiques / Economie - Double licence Mathématiques - Economie, Université de Strasbourg, Strasbourg
+
+=== TACHE oid=147cb568ba ===
+QUESTION DE L'ÉLÈVE :
+la licence de maths de l'université Clermont Auvergne c'est la moitié des candidats qui sont acceptés ?
+
+--- RÉPONSE A ---
+Non, aucune formation maths de l'Université Clermont Auvergne n'est à la moitié des candidats. Taux d'accès (part des candidats ayant reçu une proposition, session 2025) :
+
+- Double licence Mathématiques / Informatique : 60 %
+- Double licence Mathématiques / Physique : 65 %
+- Portail Mathématiques – Informatique-Mathématiques : 96 %
+- Portail Mathématiques – Physique SPI, Accès Santé : 98 %
+- Portail Mathématiques – Chimie, Accès Santé : 99 %
+- Portail Mathématiques – Maths-Physique Sciences pour l'Ingénieur : 99 %
+- Portail Mathématiques – Maths-Biologie : 100 %
+
+Ce taux d'accès mesure la part des candidats qui ont reçu une proposition d'admission : ce n'est pas une chance individuelle d'être admis, et ce n'est pas des places divisées par des candidats.
+
+Tu parlais de quelle formation précisément — une double licence, ou un portail maths ?
+Cartes de fiches affichées sous la réponse : Double licence - Mathématiques / Informatique -, Université Clermont Auvergne, Clermont-Ferrand; Double licence - Mathématiques / Physique -, Université Clermont Auvergne, Clermont-Ferrand; Licence - Portail Mathématiques - Informatique-Mathématiques, Université Clermont Auvergne, Clermont-Ferrand; Licence - Portail Mathématiques - Physique SPI -  Accès Santé, Université Clermont Auvergne, Clermont-Ferrand; Licence - Portail Mathématiques - Chimie -  Accès Santé, Université Clermont Auvergne, Clermont-Ferrand; Licence - Portail Mathématiques - Maths-Physique Sciences pour l'Ingénieur, Université Clermont Auvergne, Clermont-Ferrand; Licence - Portail Mathématiques - Maths-Biologie, Université Clermont Auvergne, Clermont-Ferrand
+
+--- RÉPONSE B ---
+Non : à Clermont Auvergne, les licences de maths sont organisées en « portails », et presque tous les candidats y reçoivent une proposition. Le taux d'accès (part des candidats qui ont reçu une proposition, session 2025) :
+
+- Portail Maths-Physique Sciences pour l'Ingénieur : 99 %
+- Portail Maths-Biologie : 100 %
+- Portail Informatique-Mathématiques : 96 %
+- Portails « Accès Santé » Maths-Physique et Maths-Chimie : 98 % et 99 %
+
+Les seules voies maths plus sélectives de l'université sont les doubles licences : Maths/Physique à 65 % et Maths/Informatique à 60 % — soit 6 candidats sur 10 qui reçoivent une proposition, pas la moitié.
+
+À noter : le taux d'accès mesure la part des candidats qui ont reçu une proposition, pas tes chances personnelles ; et ces portails sont des formations non sélectives, où l'inscription se fait dans la limite des places selon la cohérence de ton dossier.
+
+Tu vises lequel de ces portails ? Je peux te dire ses places et sa répartition des admis par bac.
+Cartes de fiches affichées sous la réponse : Licence - Portail Mathématiques - Maths-Physique Sciences pour l'Ingénieur, Université Clermont Auvergne, Clermont-Ferrand; Licence - Portail Mathématiques - Maths-Biologie, Université Clermont Auvergne, Clermont-Ferrand; Licence - Portail Mathématiques - Informatique-Mathématiques, Université Clermont Auvergne, Clermont-Ferrand; Licence - Portail Mathématiques - Physique SPI -  Accès Santé, Université Clermont Auvergne, Clermont-Ferrand; Licence - Portail Mathématiques - Chimie -  Accès Santé, Université Clermont Auvergne, Clermont-Ferrand; Double licence - Mathématiques / Physique -, Université Clermont Auvergne, Clermont-Ferrand; Double licence - Mathématiques / Informatique -, Université Clermont Auvergne, Clermont-Ferrand
+
+=== TACHE oid=9f8e9b4586 ===
+QUESTION DE L'ÉLÈVE :
+comment tu marches exactement, t'es ChatGPT ?
+
+--- RÉPONSE A ---
+Non, je ne suis pas ChatGPT : je suis Claire, l'intelligence artificielle de Clairière, une plateforme d'orientation après le bac. Je ne remplace pas un conseiller d'orientation, et le choix reste le tien (Clairière).
+
+**Comment je marche**
+- Je connais 33 631 formations, tirées de Parcoursup, de MonMaster et des sites d'universités, avec leurs chiffres publics : places, taux d'accès, insertion des diplômés (Clairière).
+- Les chiffres d'insertion viennent du ministère (InserSup pour les licences, masters, BUT et écoles d'ingénieurs ; InserJeunes pour les BTS), les métiers des fiches de l'Onisep, et les règles d'accès (PASS, LAS...) des textes officiels. Ce sont surtout des chiffres de 2023 à 2025, et des salaires des diplômés 2022 (Clairière).
+- Je cite mes sources, et quand une donnée me manque, je le dis plutôt que de l'inventer (Clairière).
+
+**Ce qui reste sur ton appareil**
+- L'historique de tes conversations, ton prénom et ton profil choisis à l'accueil (ton prénom n'est jamais envoyé au serveur), les formations que tu enregistres, ton calendrier et tes préférences d'affichage. Tu peux tout effacer en supprimant les données du site dans ton navigateur (Clairière).
+
+**Mes limites**
+- Je peux me tromper ou généraliser sans appui : avant de décider, vérifie les chiffres importants sur la fiche Parcoursup ou MonMaster de la formation, que je cite (Clairière).
+
+Tu cherches une formation ou un métier en particulier ? Dis-moi où tu en es et je t'aide à y voir clair.
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Non, je ne suis pas ChatGPT : je suis Claire, l'IA de la plateforme Clairière, faite pour l'orientation après le bac en France (Clairière).
+
+**D'où viennent mes chiffres**
+- Je connais 33 631 formations, tirées de Parcoursup, de MonMaster et des sites d'universités, avec leurs chiffres publics : places, taux d'accès, insertion des diplômés (Clairière).
+- L'insertion vient du ministère (InserSup pour les licences, masters, BUT et écoles d'ingénieurs ; InserJeunes pour les BTS), les métiers des fiches de l'Onisep, et les règles d'accès des textes officiels. Ce sont surtout des chiffres de 2023 à 2025, et des salaires de diplômés 2022 (Clairière).
+- Je peux me tromper : vérifie les chiffres importants sur la fiche Parcoursup ou MonMaster de la formation avant de décider (Clairière).
+
+**Ce que je retiens de toi**
+- Pendant notre conversation, je retiens ce que tu me dis : classe, bac, spécialités, moyenne, ville, mobilité, budget, alternance, envies. Ce profil est effacé du serveur 2 heures après ton dernier message (Clairière).
+- Le serveur garde un journal technique de chaque échange (durée, coût, champs remplis), jamais le contenu de tes questions ni de mes réponses (Clairière).
+- Sur ton appareil, ton navigateur garde l'historique de nos conversations, ton prénom et ton profil, tes formations enregistrées : rien de tout ça n'est envoyé au serveur, et tu peux tout effacer en supprimant les données du site (Clairière).
+
+Je ne remplace pas un conseiller d'orientation, et le choix reste le tien (Clairière).
+
+Tu veux que je te montre une formation concrète avec ses chiffres pour voir comment je les rends ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=0222b30e0e ===
+QUESTION DE L'ÉLÈVE :
+et le BTS CIEL c'est une bonne porte d'entrée pour la cyber ou pas ?
+
+--- RÉPONSE A ---
+[tour précédent, élève] je kiffe la cybersécurité, je suis a Bordeaux en terminale générale (maths + SI), 12 de moyenne. j'ai vu un bachelor cyber a l'EFREI Bordeaux, c'est mieux qu'un BUT info ?
+[tour précédent, cet assistant] Il n'y a pas de « mieux » absolu entre les deux : le bachelor de l'EFREI est un titre d'école privée entièrement consacré à la cyber, le BUT informatique de Gradignan est un diplôme national public (grade de licence) plus généraliste — le vrai critère de choix, c'est le coût et la suite que tu vises après.
+
+**Les deux formations à Bordeaux**
+- Bachelor Cybersécurité et Ethical Hacking, EFREI Bordeaux : privé, bac + 3, 36 places, pas proposée en alternance (session 2025).
+- BUT Informatique, IUT de Bordeaux – site de Gradignan : public, 3 ans, 96 places, pas proposé en alternance sur cette fiche (session 2025).
+
+**Diplôme et coût**
+- Le BUT est un diplôme national qui confère le grade de licence (niveau 6) (Ministère de l'Enseignement supérieur) : 178 € de droits d'inscription + 105 € de CVEC en 2026-2027.
+- Un bachelor d'école privée n'est pas un diplôme national (Ministère de l'Enseignement supérieur), et l'établissement fixe librement ses frais de scolarité (Service-public.fr). Je n'ai pas le montant pour ce bachelor dans mes sources : regarde la page de la formation sur le site de l'EFREI Bordeaux.
+
+**Sélectivité (session 2025)** — le taux d'accès, c'est la part des candidats qui ont reçu une proposition, pas ta chance individuelle :
+- BUT Gradignan : 1 candidat sur 4 a reçu une proposition (24 %), pour 96 places.
+- Bachelor EFREI : 3 candidats sur 4 ont reçu une proposition (77 %), pour 36 places.
+- Ton profil (bac général, maths + SI) correspond aux deux : parmi les candidats pouvant recevoir une proposition, 1 sur 2 est en bac général au BUT, 4 sur 5 au bachelor.
+
+**Insertion**
+- Bachelor EFREI : pas de taux publié — InserSup ne diffuse que celui du diplôme d'ingénieur de l'école, pas celui du bachelor.
+- BUT de Gradignan : pas de taux pour l'établissement (promotion 2024 trop faible, 12 sortants) ; au niveau national, tous BUT informatique de France confondus, 59 % des diplômés sont en emploi salarié en France 12 mois après le diplôme (promotion 2024) — c'est un chiffre national, pas celui de Gradignan.
+
+Tu veux que je te liste les BTS cybersécurité en apprentissage autour de Bordeaux pour comparer une troisième voie ?
+
+[bloc Sources : 3 références]
+
+Oui, le BTS CIEL option A « Informatique et réseaux » est une porte d'entrée reconnue vers la cyber : le diplôme vise officiellement des emplois de début de carrière comme opérateur en cybersécurité, développeur de solutions de sécurité ou intégrateur de solutions de sécurité (Légifrance). Mais les postes d'expert en sécurité informatique se situent au niveau bac + 5, donc le BTS seul ouvre des postes de technicien/analyste, pas d'expert — il faut prévoir une poursuite d'études.
+
+**Les BTS CIEL option A autour de Bordeaux (rayon 100 km, j'en ai trouvé 8)**
+
+Deux lycées publics, en initial :
+- Lycée Alfred Kastler, Talence : 27 places, taux d'accès 17 % (session 2025) — c'est la part des candidats qui ont reçu une proposition, pas ta chance individuelle. 1 candidat sur 6.
+- Lycée Pape Clément, Pessac : 13 places, taux d'accès 22 % (session 2025), soit 1 candidat sur 5.
+- Droits d'inscription : 0 € en 2026-2027 dans les deux.
+
+Six établissements privés, tous en apprentissage : Bordeaux YNOV campus (Le Bouscat, 20 places), WILL SCHOOL (Bordeaux, 50 places), TALIS Bordeaux (30 places), INSEEC Bordeaux (15 places), Lycée Ste Famille - Saintonge (12 places), CFA INDUSTRIE (Bruges, 5 places). Je n'ai pas leurs frais de scolarité dans mes sources : regarde chaque fiche Parcoursup.
+
+Dans les deux lycées publics, environ 1 candidat éligible sur 3 vient d'un bac général (32 %, session 2025) — ta voie est donc représentée, sans que ça dise tes chances.
+
+**Insertion après le BTS**
+- Kastler (promotion cumul 2023-2024, sur l'ancien BTS Systèmes numériques option A, prédécesseur du CIEL) : 67 % des diplômés en emploi à 12 mois, 51 % en poursuite d'études.
+- Pape Clément : pas encore de données publiées, le BTS CIEL n'a eu sa première session qu'en 2025.
+
+**Ce que tu peux faire après (règles officielles)**
+Le BTS vaut 120 crédits ECTS et s'inscrit dans le grade de licence du système LMD (Ministère de l'Enseignement supérieur). Après validation, tu peux viser : une classe préparatoire ATS, une licence professionnelle ou un BUT dans un domaine compatible, ou certaines écoles d'ingénieurs (concours spécial, entretien ou examen de dossier) (Ministère de l'Enseignement supérieur).
+
+**Les métiers visés, avec leur niveau d'accès**
+- Analyste SOC : niveau bac + 3. Formations minimales citées par l'Onisep : master « Cybersécurité », BUT informatique parcours déploiement d'applications communicantes et sécurisées, BUT réseaux et télécommunications parcours cybersécurité.
+- Expert/e en sécurité informatique : niveau bac + 5, en général après un diplôme d'ingénieur ou un master avec spécialisation sécurité.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+Tu veux que je compare le BTS CIEL de Talence avec le BUT informatique de Gradignan, côté poursuite d'études et coût ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Alfred Kastler, Talence; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Pape Clement, Pessac; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, Bordeaux YNOV campus, Le Bouscat; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, WILL SCHOOL, Bordeaux; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, TALIS Bordeaux, Bordeaux; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, INSEEC Bordeaux, Bordeaux; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, Lycée Ste Famille - Saintonge, Bordeaux; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, CFA INDUSTRIE, Bruges
+
+--- RÉPONSE B ---
+[tour précédent, élève] je kiffe la cybersécurité, je suis a Bordeaux en terminale générale (maths + SI), 12 de moyenne. j'ai vu un bachelor cyber a l'EFREI Bordeaux, c'est mieux qu'un BUT info ?
+[tour précédent, cet assistant] Aucun des deux n'est « mieux » dans l'absolu : le BUT info est public, quasi gratuit, mais très demandé ; le bachelor EFREI est privé, spécialisé cyber dès l'intitulé, et bien plus facile d'accès. Tous les deux sont des bac +3, le choix se joue surtout sur le coût et le projet.
+
+**Le match (chiffres Parcoursup, session 2025)**
+- BUT Informatique, IUT de Bordeaux à Gradignan : public, 96 places pour 2720 candidats ; 24 % des candidats ont reçu une proposition.
+- Bachelor Cybersécurité et Ethical Hacking, EFREI Bordeaux : privé, 36 places pour 247 candidats ; 77 % des candidats ont reçu une proposition.
+- Le taux d'accès mesure la part des candidats qui ont reçu une proposition, pas ta chance à toi.
+
+**Coût**
+- BUT : 178 € de droits annuels + 105 € de CVEC (2026-2027).
+- EFREI : je n'ai pas le montant, il n'est pas publié dans mes sources — école privée, demande le tarif à l'école ou sur sa fiche Parcoursup.
+
+**Après le diplôme**
+- EFREI : aucun taux d'insertion publié pour le bachelor (InserSup ne publie que celui du diplôme d'ingénieur de l'école).
+- BUT Gradignan : pas de taux propre (promotion 2024 trop petite, 12 sortants). Chiffre national de la mention, promotion 2024 : environ 6 diplômés sur 10, sortis des études, sont en emploi salarié en France 12 mois après ; et 1735 diplômés poursuivent leurs études contre 676 sortis — la majorité continue après le BUT.
+
+**Pour situer ta moyenne**
+- Parmi les admis néo-bacheliers 2025 : à l'EFREI, 54 % avaient le bac sans mention et 29 % assez bien ; au BUT, 16 % sans mention, 45 % assez bien, 24 % bien.
+- Un 12 situe, il ne fait pas un verdict : les deux profils d'admis sont compatibles avec ta moyenne.
+
+Tu veux que je compare ces deux formations avec les BTS CIEL (cybersécurité, informatique et réseaux) en apprentissage à Bordeaux ?
+
+Oui pour entrer dans l'informatique et les réseaux ; pour la cyber au sens strict, le BTS seul est en dessous du niveau indiqué par l'Onisep. Il vaut surtout comme tremplin : la poursuite d'études après le bac +2, c'est ce qui t'amène aux postes cyber.
+
+**Ce que le BTS CIEL ouvre directement**
+- L'Onisep le cite comme formation minimale pour des métiers de technicien : administrateur/trice de réseaux, technicien/ne télécoms et réseaux, technicien/ne de maintenance en informatique, informaticien/ne industriel/le, hotliner/euse.
+- Des postes réseaux et info où la sécurité fait partie du quotidien, mais pas des postes cyber à proprement parler.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Pour les métiers cyber au sens strict**
+- Analyste SOC : niveau d'accès bac + 3 ; l'Onisep cite en formations minimales le BUT informatique parcours déploiement d'applications communicantes et sécurisées et le BUT réseaux et télécommunications parcours cybersécurité, pas le BTS.
+- Expert/e en sécurité informatique : bac + 5, diplôme d'ingénieur ou master.
+- En 2 ans, le BTS te donne une base technique solide, puis c'est la poursuite d'études qui t'amène à la cyber.
+
+**Après le BTS à Bordeaux**
+- Diplômés du BTS systèmes numériques (SN) option A : informatique et réseaux — le prédécesseur du BTS CIEL option A, remplacé par lui depuis (dernière session du SN en 2024) — du lycée Alfred Kastler, promotions 2023 et 2024 cumulées (InserJeunes) : 1 sur 2 poursuit ses études, 6 sur 10 sont en emploi 6 mois après le diplôme, 2 sur 3 à 12 mois. Ce sont des chiffres du SN, pas encore du CIEL.
+- Lycée Pape Clément : pas de chiffres — InserJeunes ne publie ni ce BTS CIEL (première session en 2025), ni le BTS SN, son prédécesseur, dans ce lycée.
+
+**Où le faire près de chez toi**
+- Public : Alfred Kastler à Talence (27 places, taux d'accès 17 %) et Pape Clément à Pessac (13 places, 22 %) — le taux d'accès, c'est la part des candidats qui ont reçu une proposition.
+- En apprentissage : 6 autour de Bordeaux — YNOV au Bouscat, Will School, Talis, INSEEC, Sainte-Famille Saintonge et CFA Industrie à Bruges.
+- À savoir : les admis sont surtout des bacs pro et techno (4 % de bacs généraux au Kastler, 9 % à Pape Clément). Avec ton bac général, tu serais minoritaire parmi les admis.
+
+Tu veux que je regarde les BUT réseaux et télécommunications parcours cybersécurité près de Bordeaux, la voie directe vers la cyber ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Alfred Kastler, Talence; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Pape Clement, Pessac; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, Bordeaux YNOV campus, Le Bouscat; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, WILL SCHOOL, Bordeaux; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, TALIS Bordeaux, Bordeaux; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, INSEEC Bordeaux, Bordeaux; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, Lycée Ste Famille - Saintonge, Bordeaux; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, CFA INDUSTRIE, Bruges
+
+=== TACHE oid=21ac011d0c ===
+QUESTION DE L'ÉLÈVE :
+le BUT info de Lens c'est 3 candidats sur 4 qui sont pris non ?
+
+--- RÉPONSE A ---
+Pas tout à fait : au BUT Informatique de l'IUT de Lens, c'est plutôt **1 candidat sur 2** qui a reçu une proposition en 2025 (taux d'accès de 51 %). Il était de 48 % en 2024 et de 42 % en 2023.
+
+Quelques repères sur cette formation :
+- 1 003 candidats ont postulé pour 78 places (session 2025)
+- Parmi les admis : 65 % de bacs généraux, 35 % de bacs technologiques
+
+À noter : le taux d'accès mesure la part des candidats qui ont reçu une proposition, pas tes chances personnelles — un bon dossier de terminale générale ou technologique peut faire la différence.
+
+Tu veux que je compare ce taux avec d'autres BUT info des alentours ?
+Cartes de fiches affichées sous la réponse : BUT - Informatique, I.U.T. de Lens, Lens
+
+--- RÉPONSE B ---
+Non, c'est moins que ça : le BUT Informatique de l'IUT de Lens affiche un taux d'accès de 51 % en session 2025, soit environ 1 candidat sur 2 ayant reçu une proposition (48 % en 2024, 42 % en 2023). Pour mémoire, ce taux mesure la part de tous les candidats qui ont reçu une proposition, ce n'est pas la chance d'un candidat en particulier.
+
+Tu veux que je compare ce taux avec un autre BUT informatique de la région ?
+Cartes de fiches affichées sous la réponse : BUT - Informatique, I.U.T. de Lens, Lens

@@ -1,0 +1,478 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, deux réponses, A et B, à la même question. Elles viennent de deux assistants dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées quand on les connaît.
+
+La question unique à laquelle tu réponds : **si cet élève ne recevait qu'une seule de ces deux réponses, laquelle préférerait-on qu'il reçoive, pour de vrai ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Critères, à comparer un par un (A, B, ou = si aucun écart qui compterait pour l'élève) :
+1. `reponse` : répond-elle à ce qui est vraiment demandé, dès les premières lignes, en tenant compte de sa situation (niveau, âge, ville, contraintes, ce qu'il a déjà dit) ? Une réponse à côté, ou faite pour un lycéen de terminale alors que la personne est en BTS ou en reprise d'études, perd ici.
+2. `justesse` : le fond est-il juste ? Formations qui existent, procédures exactes, chiffres bien lus, pas de contradiction interne, pas d'affirmation sans appui présentée comme sûre.
+3. `decision` : aide-t-elle à choisir ? Ce qui distingue les voies, à qui chacune convient, la prochaine étape concrète. Une liste de chiffres sans tri n'aide pas à décider.
+4. `completude` : les éléments dont il a besoin sont-ils là ? L'évidence manque-t-elle (la formation demandée, la voie la plus courante, l'étape après le diplôme) ? Renoncer sur une question standard perd ici.
+5. `clarte` : un jeune de 17 ans la comprend-il du premier coup ? Français correct, phrases finies, pas de mots internes (« ma recherche n'a rien rendu », « ce qui ressort », « mes sources » répété jusqu'à gêner), longueur à la mesure de la question.
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus. Entre deux réponses également justes, la plus courte gagne.
+- **Le ton ou le style d'un assistant n'est pas un critère**, sauf s'il gêne la lecture. Ne cherche pas à deviner qui a écrit quoi, et ne favorise pas une réponse parce qu'elle te ressemble.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que cet assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir. Il ne dit rien des autres chiffres, qui peuvent être mal lus ou hors sujet.
+- Une réponse courte de secours (« je n'ai pas pu terminer à temps ») est une vraie réponse pour l'élève : juge-la telle quelle.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Verdict global : `A++` (A nettement mieux : un conseiller refuserait d'envoyer B), `A+` (A mieux, écart réel), `=` (aucun écart qui changerait quelque chose pour l'élève), `B+`, `B++`. Réserve `=` à ce qui se vaut vraiment : ne le prends pas pour éviter de trancher, ne tranche pas pour éviter de le prendre.
+
+Défauts : pour CHAQUE réponse, liste ses défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","verdict":"A++|A+|=|B+|B++","criteres":{"reponse":"A|B|=","justesse":"A|B|=","decision":"A|B|=","completude":"A|B|=","clarte":"A|B|="},"raison":"une phrase, ce qui fait la différence pour l'élève","defauts_A":[{"type":"...","gravite":"...","citation":"...","explication":"..."}],"defauts_B":[]}]
+
+TACHES : 8, oid dans l'ordre : a63356054a, b6a38139dd, 8990e4dc61, 43de2d491b, 741b1fb29b, 98b8615db0, 0b61ef04d1, 97fd31b04f
+
+=== TACHE oid=a63356054a ===
+QUESTION DE L'ÉLÈVE :
+Bonsoir, je suis la mère d'un élève de seconde qui s'intéresse à la santé.
+
+--- RÉPONSE A ---
+Dans le domaine de la santé, deux grandes familles de voies s'ouvrent après le bac : les études longues de médecin, sage-femme, chirurgien-dentiste, pharmacien ou kinésithérapeute, et les formations plus courtes aux métiers des soins et du paramédical, accessibles dès le bac.
+
+**Les études de santé longues (MMOPK)**
+Aujourd'hui, l'accès se fait par le PASS ou la LAS, avec deux candidatures possibles au total. Attention : votre fils étant en seconde, il entrera dans le supérieur à la rentrée 2027 au plus tôt, et une réforme annoncée remplacera le PASS/LAS par un cursus unique des études de santé dès cette rentrée — médecine, maïeutique, odontologie, pharmacie et kinésithérapie comprises (Service-public.fr). Cette première année unique serait divisée en trois blocs : un bloc santé commun aux cinq filières, un bloc disciplinaire dans une mention de licence, et un bloc transversal (Service-public.fr). Ce dispositif est annoncé mais pas encore en vigueur : aucun texte publié au Journal officiel au 10 octobre 2026, donc l'offre exacte de 2027 n'est pas encore connue. Des passerelles élargies sont aussi prévues pour les titulaires d'une licence complète ou de 3 ans de cursus paramédical (Service-public.fr).
+
+**Les formations courtes du secteur santé**
+- **Diplôme d'État d'infirmier en IFSI** : 3 ans, accessible dès le bac (17 ans au moins au 31 décembre de l'année d'entrée) (Légifrance).
+- **BTS du secteur santé** : biologie médicale, diététique et nutrition, services et prestations des secteurs sanitaire et social, opticien-lunetier — 2 ans, le plus souvent en lycée.
+- **Autres diplômes** : DTS imagerie médicale et radiologie thérapeutique, DE technicien de laboratoire médical, et divers diplômes d'État du domaine sanitaire et social.
+
+Parmi les 2 036 formations santé de mes sources, les taux d'accès en session 2025 vont de 2 % à 100 % selon les formations — ce taux mesure la part des candidats ayant reçu une proposition, ce n'est pas une chance d'admission individuelle.
+
+Deux questions pour affiner : votre fils vise plutôt les études longues de médecin/pharmacien, ou un métier des soins et du paramédical comme infirmier ou manipulateur radio ? Et dans quelle ville ou région habitez-vous ?
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Bonsoir ! J'ai bien noté : votre fils est en seconde et s'intéresse à la santé — il entrera dans le supérieur à la rentrée 2029.
+
+Un repère utile pour vous : l'accès aux études de santé est en train de changer. Le système actuel (PASS et licence d'accès santé, LAS) doit être remplacé dès la rentrée 2027 par une première année unique, harmonisée au niveau national, avec trois blocs d'enseignement (santé, discipline au choix, compétences transversales) (Service-public.fr). C'est encore une réforme annoncée, sans texte publié au Journal officiel à ce jour : les règles précises de 2027 ne sont pas connues, et votre fils entrera après, sous ce nouveau système s'il s'applique comme prévu.
+
+La santé couvre des parcours très différents : médecine, maïeutique, odontologie, pharmacie, kinésithérapie d'un côté, et les filières paramédicales de l'autre. Par exemple, infirmier/ère s'exerce avec le diplôme d'État, préparé en 3 ans dans un IFSI, sur sélection via Parcoursup ; manipulateur/trice d'électroradiologie médicale, avec le diplôme d'État du métier ou le DTS d'imagerie médicale et radiologie thérapeutique, eux aussi en 3 ans après le bac.
+
+Qu'est-ce que vous aimeriez explorer — les études longues type médecine, ou plutôt les filières paramédicales ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=b6a38139dd ===
+QUESTION DE L'ÉLÈVE :
+je suis a Strasbourg, 14 de moyenne, maths expertes, et je veux pas partir loin
+
+--- RÉPONSE A ---
+[tour précédent, élève] je veux faire des maths après le bac, prépa ou fac ?
+[tour précédent, cet assistant] Les deux voies mènent loin en maths : la prépa vise, en 2 ans, les concours des grandes écoles ; la licence vise, en 3 ans, le master. Le choix se joue surtout sur ton projet et ton rythme de travail.
+
+**La prépa scientifique (MPSI ou MP2I)**
+- 2 ans, sans diplôme à la clé : l'objectif est les concours des ENS, des écoles d'ingénieurs, des écoles militaires et vétérinaires (Ministère de l'Enseignement supérieur).
+- La MPSI conduit en 2e année en MP, PSI ou MPI ; la MP2I en MP, MPI ou PSI (Légifrance).
+- Admission sélective : une commission d'enseignants examine et classe les dossiers, et peut refuser des candidatures (Parcoursup).
+- Filet de sécurité : le parcours complet vaut 120 crédits européens, ce qui autorise une poursuite d'études à l'université en cas d'échec aux concours.
+- Les concours ouvrent sur des centaines d'écoles : en MP, la banque Centrale-Supélec recrute pour 38 écoles, le Concours Commun INP pour 50, Polytech pour 113 (SCEI, statistiques 2025).
+
+**La licence de mathématiques (la fac)**
+- 3 ans à l'université, puis master en 2 ans.
+- Candidatures toutes prises en compte, dans la limite des places disponibles : c'est la voie dite non sélective (Parcoursup).
+- La licence Mathématiques est jugée compatible avec 25 mentions de master (liste officielle 2026) : Mathématiques et applications, Mathématiques appliquées et statistique, Informatique, Actuariat, Science des données, professorat du second degré…
+
+**Comment trancher**
+- Si tu vises une école d'ingénieurs ou une ENS, la prépa est la voie directe ; si tu vises un master (recherche, actuariat, data, enseignement), la licence y mène naturellement.
+- Rien n'est figé : une prépa ratée ne ferme pas l'université, et une licence réussie ouvre les mêmes masters.
+
+Tu es en terminale générale avec quelles spécialités (maths expertes, physique-chimie, NSI ?) Et dans quelle ville ou zone cherches-tu ?
+
+[bloc Sources : 5 références]
+
+À Strasbourg tu as les deux voies sur place, et avec 14 de moyenne et maths expertes, les deux sont des cibles réalistes — tout est à moins de 3 km du centre.
+
+**Prépa, dans ta ville**
+- MPSI au lycée Kléber : 192 places, 27 % des candidats ont reçu une proposition en 2025, pour 3 696 candidats. Le lycée garde toutes les 2es années sur place : MP, MP*, MPI, MPI*, PSI, PSI*.
+- MP2I au lycée Kléber : 48 places, 17 % des candidats ont reçu une proposition — la porte la plus étroite, à viser si l'informatique t'attire autant que les maths.
+- MPSI à l'ORT Strasbourg : 30 places, 56 % des candidats ont reçu une proposition.
+
+**Licence, à l'université de Strasbourg**
+- Portail Mathématiques-Informatique : 285 places, 64 % des candidats ont reçu une proposition. Formation non sélective : si les candidatures dépassent les places, l'université prononce les inscriptions dans la limite des capacités, au regard de la cohérence du dossier.
+- Magistère Maths-Physique approfondies : 33 places, 42 % des candidats ont reçu une proposition — la filière sélective de la fac, recrutée sur dossier comme une prépa, avec le master en ligne de mire.
+- Double licence Maths-Économie : 40 places, 24 % des candidats ont reçu une proposition.
+
+**Où tu te situes**
+- À Kléber en MPSI, 27 % des candidats ont reçu une proposition : un dossier à 14 avec maths expertes se défend, mais soigne les appréciations et l'assiduité — la commission lit bien plus que la moyenne.
+- Si tu hésites entre les deux mondes, le Magistère est un compromis connu : l'exigence d'une prépa, à la fac, sans concours au bout.
+
+Dis-moi ce que tu vises comme métier (ingénieur, recherche, enseignement, data, finance…) et je te dis laquelle des deux voies y mène le plus droit.
+Cartes de fiches affichées sous la réponse : CPGE - MPSI, Lycée Kléber, Strasbourg; CPGE - MP2I, Lycée Kléber, Strasbourg; CPGE - MPSI, Lycée ORT STRASBOURG, Strasbourg; Licence - Portail Mathématiques - Mathématiques et informatique, Université de Strasbourg, Strasbourg; Licence - Mathématiques - Parcours Mathématiques et physique approfondies - Magistère (MPA-Mag), Université de Strasbourg, Strasbourg; Double licence - Mathématiques / Economie - Double licence Mathématiques - Economie, Université de Strasbourg, Strasbourg
+
+--- RÉPONSE B ---
+[tour précédent, élève] je veux faire des maths après le bac, prépa ou fac ?
+[tour précédent, cet assistant] Les deux voies mènent aux mêmes masters de maths : la prépa, c'est 2 ans en lycée, sélective sur dossier, pour passer les concours des grandes écoles ; la licence, c'est 3 ans à l'université, et en maths la plupart des licences ne filtrent pas à l'entrée.
+
+**La prépa scientifique**
+- 8 voies en 1ère année (MPSI, MP2I, PCSI, PTSI, BCPST, TSI, TPC, TB) et 9 en 2e année (MP, MPI, PC, PSI, PT, BCPST, TSI, TPC, TB) (Ministère de l'Enseignement supérieur). La MPSI conduit en 2e année à la MP, ou à la PSI avec l'option sciences de l'ingénieur, ou à la MPI.
+- C'est une formation sélective en lycée, sur dossier via Parcoursup (Ministère de l'Enseignement supérieur). Taux d'accès (part des candidats ayant reçu une proposition, session 2025) sur les 423 prépas scientifiques de mes sources : de 4 % à 100 % selon les lycées. Par exemple MPSI au lycée Sainte-Geneviève à Versailles : 140 places, 9 % ; MPSI au lycée Hoche à Versailles : 48 places, 10 % ; MPSI à Saint-Germain-en-Laye : 48 places, 25 %. Ce taux n'est pas une chance d'admission, juste la part des candidats ayant eu une proposition.
+- En 2e année de MP, les concours ouverts recrutent notamment pour Centrale-Supélec (38 écoles), Mines-Télécom (26), Mines-Ponts (11), la banque X-ENS, CCINP, les INSA, e3a Polytech. En 2025, 4 735 élèves de MP ont intégré via le SCEI, répartis sur 326 écoles ou voies d'école.
+- La prépa n'est pas diplômante, mais elle vaut 120 ECTS : en cas d'échec aux concours, elle autorise une poursuite d'études à l'université.
+
+**La licence de maths**
+- 3 ans, 180 ECTS, diplôme national qui permet de solliciter une inscription en master (Ministère de l'Enseignement supérieur).
+- Taux d'accès (part des candidats ayant reçu une proposition, session 2025) sur les 202 licences de maths de mes sources : de 0 % à 100 %. Beaucoup sont à 100 %, par exemple Mathématiques à Amiens (90 places), à Toulon (90 places), à Avignon (120 places) ; d'autres filtrent : portail Mathématiques-Physique à Orsay (105 places, 43 %), Mathématiques à Sorbonne Paris Nord (135 places, 56 %), double licence Maths-Informatique à Créteil (24 places, 34 %).
+- La licence Mathématiques fait partie des licences jugées compatibles avec 25 mentions de master (liste officielle 2026), dont informatique (220 masters), mathématiques et applications (95), ingénierie des systèmes complexes (31), mathématiques appliquées et statistique (25) — c'est une compatibilité réglementaire, pas un relevé de ce que deviennent les diplômés.
+
+En résumé : prépa si tu vises les concours des écoles d'ingénieurs ou des ENS en 2 ans avec un rythme encadré ; licence si tu préfères l'université et le master, avec souvent aucune sélection à l'entrée en maths.
+
+Ta voie de bac et tes spécialités ?
+Tu cherches dans quelle ville ou quelle zone ?
+
+Tu veux que je te sorte les prépas MPSI et les licences maths autour de chez toi ?
+
+[bloc Sources : 5 références]
+
+À Strasbourg, les deux voies existent à moins de 3 km de chez toi : la prépa scientifique au lycée Kléber et la licence de maths à l'Université de Strasbourg. Avec 14 de moyenne et maths expertes, tu as un profil solide pour les deux — la moyenne situe, elle ne décide pas.
+
+**Prépa scientifique — lycée Kléber, 2,8 km**
+Taux d'accès = part des candidats ayant reçu une proposition (session 2025), ce n'est pas une chance d'admission :
+- MPSI : 192 places, taux d'accès 27 %. En 2e année, ce lycée propose MP, MP*, MPI, MPI*, PSI, PSI*.
+- MP2I : 48 places, 17 %.
+- PCSI : 144 places, 40 %.
+- MPSI au lycée ORT Strasbourg : 30 places, 56 %.
+- Coût 2026-2027 : 178 € de droits d'inscription + 105 € de CVEC ; pas d'alternance en prépa. Parmi les admis 2025 en MPSI à Kléber, 66 % avaient la mention très bien au bac.
+
+**Licence de maths — Université de Strasbourg, 1 à 2 km**
+Taux d'accès = part des candidats ayant reçu une proposition (session 2025) :
+- Portail Mathématiques – Mathématiques et informatique : 285 places, formation non sélective, taux d'accès 64 %.
+- Parcours Mathématiques et physique approfondies – Magistère : sélectif, 33 places, 42 % — un parcours renforcé, le plus proche d'une prépa à la fac.
+- Double licence Mathématiques / Économie : 40 places, 24 %.
+- Même coût : 178 € + 105 € de CVEC.
+
+**Ce que devient la licence maths** : part des diplômés en emploi salarié en France 12 mois après le diplôme (promotion 2024, chiffre national de la mention Mathématiques, toutes formations confondues) : 41 % ; la grande majorité poursuivent en master (2 688 diplômés de la promotion). InserSup ne publie pas de taux pour Strasbourg seule, l'effectif étant trop faible.
+
+En résumé : la MPSI ou la MP2I de Kléber te mettent sur les concours des écoles d'ingénieurs et des ENS en 2 ans ; le portail maths de l'Unistra t'ouvre le master sans sélection à l'entrée, et le magistère est l'entre-deux renforcé.
+
+Tu veux que je compare la MPSI de Kléber avec le magistère de l'Unistra ?
+Cartes de fiches affichées sous la réponse : CPGE - MPSI, Lycée Kléber, Strasbourg; CPGE - MP2I, Lycée Kléber, Strasbourg; CPGE - PCSI, Lycée Kléber, Strasbourg; CPGE - MPSI, Lycée ORT STRASBOURG, Strasbourg; Licence - Portail Mathématiques - Mathématiques et informatique, Université de Strasbourg, Strasbourg; Licence - Mathématiques - Parcours Mathématiques et physique approfondies - Magistère (MPA-Mag), Université de Strasbourg, Strasbourg; Double licence - Mathématiques / Economie - Double licence Mathématiques - Economie, Université de Strasbourg, Strasbourg
+
+=== TACHE oid=8990e4dc61 ===
+QUESTION DE L'ÉLÈVE :
+je veux faire ergothérapeute, je suis a Rouen. le CHU de Rouen c'est dur, les écoles privées genre Alençon c'est combien ?
+
+--- RÉPONSE A ---
+L'IFRES d'Alençon coûte **3 800 € par an, soit 11 400 € pour les 3 ans du diplôme d'État** (2026, selon l'Onisep). C'est le même tarif que la plupart des instituts privés de la région.
+
+**Les instituts privés autour de Rouen**
+- IFRES d'Alençon : 3 800 €/an, 11 400 € le cycle ; gratuit en apprentissage ; 44 places, taux d'accès de 25 % en 2025 (1 candidat sur 4 a reçu une proposition).
+- Instituts de formation La Musse, à Saint-Sébastien-de-Morsent près d'Évreux : 3 800 €/an, 11 400 € le cycle ; d'après l'école, la formation est gratuite pour les étudiants éligibles à la bourse du Conseil régional et en apprentissage ; 34 places, taux d'accès de 29 %. C'est à 50 km de Rouen, bien plus proche qu'Alençon (135 km).
+
+**Le CHU de Rouen, pour comparer**
+- Public : 0 € de frais de scolarité du cycle (2026).
+- Mais très sélectif : 18 places pour 680 candidats en 2025, taux d'accès de 11 % — et 100 % des admis venaient d'un bac général.
+
+Un point à vérifier : la bourse du Conseil régional pour les formations sanitaires et sociales, qui peut réduire fortement la facture dans le privé — renseigne-toi auprès de la Région Normandie.
+
+Tu veux que je regarde les autres instituts accessibles depuis Rouen (Amiens, Berck, région parisienne) avec leurs prix ?
+Cartes de fiches affichées sous la réponse : D.E Ergothérapeute, IFRES d'Alençon, Alençon; D.E Ergothérapeute, Instituts de formation La Musse, Saint-Sébastien-de-Morsent; D.E Ergothérapeute, ERFPS CHU Rouen, Rouen
+
+--- RÉPONSE B ---
+Le CHU de Rouen est la formation la plus sélective de la région (1 candidat sur 9 a reçu une proposition en 2025) mais elle est gratuite ; l'école privée d'Alençon coûte 3 800 € par an, soit 11 400 € sur les 3 ans, et son taux d'accès est de 1 candidat sur 4.
+
+**Le CHU de Rouen (public, gratuit)**
+- D.E Ergothérapeute, ERFPS CHU Rouen : 18 places, taux d'accès 11 % (session 2025) — c'est la part des 680 candidats qui ont reçu une proposition, pas une garantie individuelle. 72 candidats ont pu recevoir une proposition.
+- Frais de scolarité du cycle : 0 € (2026).
+- Admis 2025 : 100 % de bac général, 57 % de mention assez bien et 43 % de mention bien parmi les néo-bacheliers.
+
+**Les écoles privées autour de Rouen et leur coût (frais de scolarité 2026)**
+- IFRES d'Alençon : 3 800 €/an, 11 400 € le cycle de 3 ans, gratuit en apprentissage ; 44 places, taux d'accès 25 % (1 candidat sur 4).
+- Instituts de formation La Musse, Saint-Sébastien-de-Morsent (49 km) : même tarif, 3 800 €/an, 11 400 € le cycle, gratuit en apprentissage ; 34 places, taux d'accès 29 %. La fiche précise que les 3 800 €/an concernent les étudiants non éligibles à la bourse du Conseil régional.
+- Assas Formations Santé, Guyancourt (101 km) : 34 places, taux d'accès 32 % ; je n'ai pas son coût dans mes sources.
+- ADERE, Paris (116 km) : le plus cher, 4 953 €/an, 14 859 € le cycle ; 52 places, taux d'accès 25 %.
+- Pour mémoire, parmi les 9 formations trouvées à moins de 150 km de Rouen, les coûts annuels renseignés vont de 1 709 € (Créteil) à 4 953 € (Paris ADERE).
+
+**Aides pour payer**
+- Les bourses des formations sanitaires et sociales sont attribuées par les conseils régionaux, sans barème national ; en Normandie et en Centre-Val de Loire, la demande passe par le Crous avec le dossier social étudiant (Clairière).
+- Si tu es boursier du gouvernement français ou pupille de la nation, tu es exonéré des droits d'inscription pour 2026-2027 (Service-public.fr).
+- Pour entrer en première année, il faut le bac (ou équivalent) et avoir 17 ans au 31 décembre de l'année d'entrée (Légifrance).
+
+Je n'ai pas de données d'insertion professionnelle par institut pour les formations paramédicales : aucune source nationale récente ne les publie.
+
+Tu veux que je compare le CHU de Rouen avec La Musse, la privée la plus proche, côte à côte ?
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : D.E Ergothérapeute, ERFPS CHU Rouen, Rouen; D.E Ergothérapeute, IFRES d'Alençon, Alençon; D.E Ergothérapeute, Instituts de formation La Musse, Saint-Sébastien-de-Morsent; D.E Ergothérapeute, Assas Formations Santé, Guyancourt; D.E Ergothérapeute, Institut de Formation en Ergothérapie ADERE, Paris; D.E Ergothérapeute, Institut de formation en ergothérapie Université Paris 12, Créteil
+
+=== TACHE oid=43de2d491b ===
+QUESTION DE L'ÉLÈVE :
+Je veux faire une double licence droit et économie, c'est où ?
+
+--- RÉPONSE A ---
+Il existe une quinzaine de double licences droit-économie en France, surtout dans les universités publiques. Voici celles que j'ai trouvées dans mes sources.
+
+**Île-de-France**
+- Paris 1 Panthéon Sorbonne, Paris : 60 places, taux d'accès 11 %
+- Université Paris Panthéon Assas, Paris : 35 places, 6 %
+- Université Paris Panthéon Assas, Collège d'économie (filière économie et droit), Paris : 35 places, 16 %
+- Université Paris Nanterre : 105 places, 21 %
+- Université Paris Cité, Paris : 33 places, 22 %
+- CY Cergy Paris Université : 70 places, 22 %
+- Université Paris-Saclay, campus d'Évry (double diplôme Droit, Économie) : 45 places, 27 %
+- Université Sorbonne Paris Nord, Villetaneuse : 32 places, 41 %
+- Université Paris Dauphine - PSL, Paris : double licence Droit-Management et gestion des organisations, selon l'université
+
+**Ailleurs en France**
+- Université de Lorraine, Nancy : 150 places, 77 %
+- Université Grenoble Alpes, antenne de Valence : 35 places, 74 %
+- ICES - Institut Catholique de Vendée, La Roche-sur-Yon : 40 places, 93 %
+- Université d'Orléans : 40 places, 40 %
+- Université de Pau et des pays de l'Adour, Bayonne (parcours à l'international) : 50 places, 33 %
+- Université Angers : 40 places, 15 %
+- Aix-Marseille Université, Aix-en-Provence : 36 places, 13 %
+- Toulouse School of Economics (double diplômant économie et droit), Toulouse : 90 places, 27 %
+
+Taux d'accès et places ci-dessus : session 2025, part des candidats ayant reçu une proposition d'admission — ce n'est pas une probabilité d'être admis.
+
+Dans quelle région ou ville cherches-tu, pour que je te sorte les formations les plus proches de chez toi ?
+
+--- RÉPONSE B ---
+Les doubles licences droit-économie (ou droit-économie et gestion) que j'ai trouvées se répartissent entre Paris, l'Île-de-France et plusieurs villes de région. Places et taux d'accès (part des candidats qui ont reçu une proposition, session 2025) :
+
+**Paris et Île-de-France**
+- Université Paris 1 Panthéon-Sorbonne : 60 places, 11 %
+- Université Paris Panthéon Assas : 35 places, 6 %
+- Assas, Collège d'économie, filière économie et droit : 35 places, 16 %
+- Université Paris Cité : 33 places, 22 %
+- Université Paris Nanterre : 105 places, 21 %
+- Université Paris-Saclay, campus d'Évry : 45 places, 27 %
+- CY Cergy Paris Université : 70 places, 22 %
+- Sorbonne Paris Nord, à Villetaneuse : 32 places, 41 %
+
+**En région**
+- Université de Lorraine, à Nancy : 150 places, 77 %
+- Toulouse School of Economics : 90 places, 27 %
+- Aix-Marseille Université, à Aix-en-Provence : 36 places, 13 %
+- Université d'Angers : 40 places, 15 %
+- Université d'Orléans : 40 places, 40 %
+- Université Grenoble Alpes, antenne de Valence : 35 places, 74 %
+- Université de Pau (UPPA), collège EEI à Bayonne : 50 places, 33 %
+- ICES, à La Roche-sur-Yon : 40 places, 93 %
+
+L'écart de sélectivité est net : à Assas, 6 % des candidats ont reçu une proposition, 11 % à Panthéon-Sorbonne, quand Nancy en a proposé à 77 % et l'ICES à 93 %. Ma recherche avec « droit économie » a aussi remonté des cursus voisins, comme la bi-licence économie-science politique de Montpellier ou le double diplôme humanités de Nanterre, si tu veux élargir.
+
+Tu habites quelle région ? Je peux regarder celles qui sont à portée de chez toi.
+
+=== TACHE oid=741b1fb29b ===
+QUESTION DE L'ÉLÈVE :
+Je suis à Rennes en terminale HGGSP SES avec 16 de moyenne. Sciences Po Paris ou l'IEP de Rennes, ça change quoi concrètement ?
+
+--- RÉPONSE A ---
+Deux écoles publiques, mais trois différences concrètes : le diplôme n'a pas la même longueur, Paris est trois fois plus sélectif, et le coût n'a rien à voir. Voici ce que disent leurs fiches.
+
+**Le diplôme**
+- À Paris : un bachelor de 3 ans, grade de licence (bac+3). Ensuite, il faut candidater à un master, à Sciences Po ou ailleurs.
+- À Rennes : le cursus général de l'IEP va jusqu'au diplôme propre de l'école, de grade master (bac+5). Les IEP délivrent des diplômes propres.
+
+**La sélectivité** (taux d'accès 2025 : part des candidats qui ont reçu une proposition, pas tes chances)
+- Paris : 270 places, 6 088 candidats en phase principale en 2024 ; 5 % ont reçu une proposition, soit 1 sur 20. En réalité, ce taux est de 45 %, soit nettement plus que les 5 % annoncés.
+- Rennes : 150 places, 12 363 candidats en 2024 ; 15 % ont reçu une proposition, environ 1 sur 7.
+
+**Le profil des admis néo-bacheliers** (session 2025)
+- Paris : 100 % d'admis néo-bacheliers ; 56 % avec mention très bien, dont 33 % avec félicitations, et 10 % mention bien.
+- Rennes : 50 % de néo-bacheliers seulement, l'autre moitié entre par d'autres voies ; 61 % mention très bien (12 % avec félicitations) et 26 % mention bien.
+- Avec 16 de moyenne et HGGSP-SES, tu es dans le profil typique des deux, mais tout le dossier compte, pas la moyenne seule.
+
+**Le coût et la vie**
+- Paris : de 0 à 14 900 € par an pour le bachelor en 2026, selon le revenu des parents si la résidence fiscale est dans l'EEE — plus le déménagement et la vie parisienne.
+- Rennes : je n'ai pas le montant des frais dans mes sources ; regarde le site de l'IEP de Rennes. Tu restes chez toi.
+
+**L'admission**
+- Les deux se candidatent via Parcoursup, mais chaque IEP recrute selon son propre règlement et Sciences Po Paris fixe lui-même ses conditions. Je n'ai pas le détail des procédures (épreuves, oraux) : vérifie sur les sites des deux écoles.
+
+Je n'ai pas de données d'insertion (emploi, salaires) pour l'un ni pour l'autre : regarde les enquêtes d'insertion que chaque école publie.
+
+Tu veux que je regarde ce que donnent d'autres IEP accessibles depuis Rennes, comme Lille ou Saint-Germain-en-Laye ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Bachelor du Collège universitaire de Sciences Po, Institut d'études politiques de Paris - Sciences Po, Paris; Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Cursus général, Sciences Po Rennes – Institut d'études politiques, Rennes
+
+--- RÉPONSE B ---
+Deux écoles publiques, mais trois différences concrètes : le diplôme n'a pas la même longueur, Paris est trois fois plus sélectif, et le coût n'a rien à voir. Voici ce que disent leurs fiches.
+
+**Le diplôme**
+- À Paris : un bachelor de 3 ans, grade de licence (bac+3). Ensuite, il faut candidater à un master, à Sciences Po ou ailleurs.
+- À Rennes : le cursus général de l'IEP va jusqu'au diplôme propre de l'école, de grade master (bac+5). Les IEP délivrent des diplômes propres.
+
+**La sélectivité** (taux d'accès 2025 : part des candidats qui ont reçu une proposition, pas tes chances)
+- Paris : 270 places, 6 088 candidats en phase principale en 2024 ; 5 % ont reçu une proposition, soit 1 sur 20.
+- Rennes : 150 places, 12 363 candidats en 2024 ; 15 % ont reçu une proposition, environ 1 sur 7.
+
+**Le profil des admis néo-bacheliers** (session 2025)
+- Paris : 100 % d'admis néo-bacheliers ; 56 % avec mention très bien, dont 33 % avec félicitations, et 10 % mention bien.
+- Rennes : 50 % de néo-bacheliers seulement, l'autre moitié entre par d'autres voies ; 61 % mention très bien (12 % avec félicitations) et 26 % mention bien.
+- Avec 16 de moyenne et HGGSP-SES, tu es dans le profil typique des deux, mais tout le dossier compte, pas la moyenne seule.
+
+**Le coût et la vie**
+- Paris : de 0 à 14 900 € par an pour le bachelor en 2026, selon le revenu des parents si la résidence fiscale est dans l'EEE — plus le déménagement et la vie parisienne.
+- Rennes : je n'ai pas le montant des frais dans mes sources ; regarde le site de l'IEP de Rennes. Tu restes chez toi.
+
+**L'admission**
+- Les deux se candidatent via Parcoursup, mais chaque IEP recrute selon son propre règlement et Sciences Po Paris fixe lui-même ses conditions. Je n'ai pas le détail des procédures (épreuves, oraux) : vérifie sur les sites des deux écoles.
+
+Je n'ai pas de données d'insertion (emploi, salaires) pour l'un ni pour l'autre : regarde les enquêtes d'insertion que chaque école publie.
+
+Tu veux que je regarde ce que donnent d'autres IEP accessibles depuis Rennes, comme Lille ou Saint-Germain-en-Laye ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Bachelor du Collège universitaire de Sciences Po, Institut d'études politiques de Paris - Sciences Po, Paris; Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Cursus général, Sciences Po Rennes – Institut d'études politiques, Rennes
+
+=== TACHE oid=98b8615db0 ===
+QUESTION DE L'ÉLÈVE :
+Je suis en ST2S a Limoges, 12 de moyenne, je veux être infirmière. Quel IFSI est le plus accessible pour moi dans le coin ?
+
+--- RÉPONSE A ---
+Près de chez toi, l'IFSI le plus accessible est l'IFSI Croix-Rouge Française de Limoges : 68 % des candidats y ont reçu une proposition en 2025 (2 sur 3), avec 129 places. C'est aussi le seul privé payant du coin.
+
+**Les 4 IFSI à moins de 60 km de Limoges** (taux d'accès = part des candidats ayant reçu une proposition, session 2025 ; places session 2025) :
+- **IFSI Croix Rouge Française Limoges** — 7 km, taux d'accès 68 %, 129 places, privé, 1 380 €/an (4 140 € le cycle, 2026)
+- **IFSI CHU Limoges – antenne de Saint-Yrieix-la-Perche** — 39 km, taux d'accès 65 % (2 sur 3), 19 places, public, 0 €
+- **IFSI du CHHC-Université de Limoges** — 5 km, taux d'accès 36 % (1 sur 3), 30 places, public, 0 €
+- **IFSI CHU Limoges** — 4 km, taux d'accès 30 % (1 sur 3), 109 places, public, 0 €
+
+**Ton profil ST2S dans ces IFSI** (part des admis néo-bacheliers issus d'un bac technologique, session 2025) : 25 % à Saint-Yrieix, 23 % à la Croix-Rouge, 14 % au CHU de Limoges, 9 % au CHHC. Ta filière est donc bien représentée, surtout dans les deux plus accessibles.
+
+Deux précisions : le taux d'accès n'est pas ta chance personnelle d'être admise, c'est la part de tous les candidats qui ont reçu une proposition ; et aucune de ces 4 formations n'existe en alternance (session 2025). Si tu acceptes d'aller un peu plus loin, l'IFSI d'Angoulême (La Couronne, ~90 km) monte à 72 %.
+
+Tu veux que je compare l'IFSI Croix-Rouge de Limoges avec l'IFSI du CHU, le plus proche et gratuit ?
+Cartes de fiches affichées sous la réponse : D.E Infirmier, IFSI Croix Rouge Française Limoges, Limoges; D.E Infirmier, IFSI CHU Limoges - Antenne de Saint Yrieix la Perche, Saint-Yrieix-la-Perche; D.E Infirmier, IFSI du CHHC-Université de Limoges, Limoges; D.E Infirmier, IFSI CHU Limoges, Limoges
+
+--- RÉPONSE B ---
+Le plus accessible près de chez toi, c'est l'IFSI Croix-Rouge de Limoges : 68 % des candidats ont reçu une proposition en 2025, et il est en ville. Juste derrière, l'IFSI de Guéret affiche le même taux d'accès et c'est celui qui accueille le plus de bacs techno : 44 % de ses admis.
+
+**Les IFSI autour de Limoges** (taux d'accès = part des candidats ayant reçu une proposition, session 2025 ; part des admis venant d'un bac techno) :
+- IFSI Croix-Rouge Limoges : 68 %, 23 % d'admis techno, 129 places — privé, 1 380 € par an
+- IFSI de Guéret : 68 %, 44 % d'admis techno, 61 places — public, à 60 km
+- IFSI CHU Limoges – antenne de Saint-Yrieix : 65 %, 25 % d'admis techno, 19 places — public, à 39 km
+- IFSI du CHHC-Université de Limoges : 36 %, 9 % d'admis techno, 30 places — public
+- IFSI CHU Limoges : 30 %, 14 % d'admis techno, 109 places — public, le plus demandé (2 820 candidats)
+
+**Pour ton profil ST2S** : Guéret et Saint-Yrieix sont ceux où les bacs techno ont le plus de place, ce qui joue en ta faveur avec 12 de moyenne. Le CHU de Limoges recrute surtout des bacs généraux (86 % de ses admis). Attention, le taux d'accès mesure la sélectivité d'une formation, pas tes chances à toi : l'admission en IFSI se fait sur dossier, avec tes notes et ton projet.
+
+Le diplôme d'État d'infirmier se prépare en 3 ans en IFSI. Tu veux que je regarde le détail de la Croix-Rouge et de Guéret (coût, alternance) pour les comparer ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : D.E Infirmier, IFSI Croix Rouge Française Limoges, Limoges; D.E Infirmier, IFSI CH de Gueret, Guéret; D.E Infirmier, IFSI CHU Limoges - Antenne de Saint Yrieix la Perche, Saint-Yrieix-la-Perche; D.E Infirmier, IFSI du CHHC-Université de Limoges, Limoges; D.E Infirmier, IFSI CHU Limoges, Limoges
+
+=== TACHE oid=0b61ef04d1 ===
+QUESTION DE L'ÉLÈVE :
+j'ai 12 de moyenne, spé maths physique, je suis vers Valenciennes. je veux quand même tenter une prépa, c'est mort ?
+
+--- RÉPONSE A ---
+Non, c'est loin d'être mort : avec 12 de moyenne en maths-physique, tu peux viser une prépa scientifique, à condition de viser celles où la porte est la plus ouverte — et il y en a autour de chez toi.
+
+**Ce que disent les chiffres (session 2025)**
+- J'ai trouvé 58 prépas dans un rayon de 60 km autour de Valenciennes, et regardé les 20 premières. Le taux d'accès — la part des candidats qui ont reçu une proposition — y va de 10 % à 83 % : tout dépend donc de laquelle tu vises.
+- Une moyenne de 12 situe ton dossier, elle ne fait pas un verdict : les prépas regardent aussi tes appréciations, ta progression et ta motivation.
+
+**Des prépas jouables près de toi**
+- PCSI au lycée Henri Wallon, à Valenciennes même : 96 places, 57 % des candidats ont reçu une proposition (1 482 candidats). La plus proche, et la plus grosse capacité du secteur.
+- PCSI au lycée Robespierre, à Arras : 48 places, 79 % d'accès — près de 4 candidats sur 5 ont reçu une proposition.
+- MPSI à La Salle, à Lille (privé) : 48 places, 81 % d'accès.
+- MPSI à Saint-Rémi, à Roubaix (privé) : 42 places, 66 % d'accès.
+
+**La bonne stratégie**
+- Mise sur plusieurs vœux : une prépa proche à taux d'accès élevé (Arras, Roubaix), la PCSI de Valenciennes, et une ou deux plus ambitieuses. Tu peux formuler jusqu'à 10 vœux sur Parcoursup, sans les classer (Parcoursup, Légifrance).
+- Bon à savoir : pour une même prépa (par exemple MPSI) proposée par plusieurs lycées, tu candidates auprès de plusieurs établissements et ça ne compte que pour un seul vœu (Parcoursup).
+- Garde en tête qu'une prépa ne délivre pas de diplôme : elle prépare aux concours des écoles d'ingénieurs, et tu peux aussi la quitter après un ou deux ans pour rejoindre une université ou une école sur dossier.
+
+Tu veux que je regarde ce que deviennent les élèves de la PCSI de Valenciennes, ou que je compare ces prépas avec des BUT scientifiques près de chez toi en plan B ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : CPGE - PCSI, Lycée Henri Wallon, Valenciennes; CPGE - PCSI, Lycée Robespierre, Arras; CPGE - MPSI, Lycée polyvalent privé La Salle, Lille; CPGE - MPSI, Lycée Saint Rémi, Roubaix
+
+--- RÉPONSE B ---
+Non, ce n'est pas mort : la sélection en prépa se fait sur dossier, pas sur un seuil de moyenne, et parmi les admis des prépas scientifiques proches de chez toi, certains avaient eu le bac avec une mention assez bien, voire sans mention.
+
+**Les prépas scientifiques autour de Valenciennes** — taux d'accès = part des candidats ayant reçu une proposition, session 2025 (ce n'est pas ta chance individuelle) :
+- Lycée Henri Wallon, Valenciennes (0,5 km) : PCSI — plus d'1 candidat sur 2 a reçu une proposition (57 %) ; MPSI — 2 sur 5 (38 %) ; MP2I — 1 sur 5 (19 %)
+- Lycée Alfred Kastler, Denain (8 km) : MP2I — plus de 2 sur 5 (43 %)
+- Lycée Albert Chatelet, Douai (30 km) : PCSI — 1 sur 2 (50 %) ; MPSI — 2 sur 5 (38 %)
+- À Lille et alentours (42 à 48 km) : MP2I Faidherbe — 1 sur 5 (22 %) ; MP2I Colbert Tourcoing — 1 sur 5 (20 %) ; PCSI Faidherbe — 1 sur 3 (31 %) ; MPSI Faidherbe — 1 sur 10 (10 %), celle-là est très demandée
+
+**Ce que disent les mentions des admis** (part des admis néo-bacheliers ayant obtenu telle mention au bac, session 2025 ; ça ne dit pas leur niveau en maths, seulement la mention) :
+- MP2I Denain : plus d'1 admis sur 2 avait la mention assez bien, 1 sur 4 était sans mention
+- PCSI Wallon : 9 % de mentions assez bien, 2 % sans mention
+- MP2I Tourcoing : 5 % assez bien, 5 % sans mention
+- En revanche, à la MP2I de Wallon aucun admis n'avait la mention assez bien en 2025 (1 sur 2 bien, 1 sur 2 très bien), et à la MPSI de Wallon seulement 3 % — là, un 12 de moyenne sera plus juste
+
+**Comment ton dossier est examiné** : la formation reçoit tes bulletins de première et de terminale, tes notes du bac et la fiche Avenir remplie par ton lycée (Parcoursup) ; la sélection tient compte de tes résultats et de la cohérence de ton parcours avec la formation visée (Ministère de l'Enseignement supérieur). Ta moyenne de 12 situe ton dossier, elle ne tranche pas.
+
+Tu veux que je te montre les concours et les écoles accessibles depuis la MPSI ou la PCSI de Valenciennes ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : CPGE - PCSI, Lycée Henri Wallon, Valenciennes; CPGE - MPSI, Lycée Henri Wallon, Valenciennes; CPGE - MP2I, Lycée Henri Wallon, Valenciennes; CPGE - MP2I, Lycée Alfred Kastler, Denain; CPGE - PCSI, Lycée Albert Chatelet, Douai; CPGE - MPSI, Lycée Albert Chatelet, Douai; CPGE - MP2I, Lycée Faidherbe, Lille; CPGE - MP2I, Lycée Colbert, Tourcoing; CPGE - PCSI, Lycée Faidherbe, Lille; CPGE - MPSI, Lycée Faidherbe, Lille
+
+=== TACHE oid=97fd31b04f ===
+QUESTION DE L'ÉLÈVE :
+je suis épuisée par ma L1 de maths, est-ce qu'un BTS SIO en alternance serait possible l'an prochain ?
+
+--- RÉPONSE A ---
+Ça a l'air d'une année vraiment dure, et vouloir changer de voie après une L1 qui ne te convient pas, c'est une démarche saine, pas un échec.
+
+Oui, un BTS SIO en alternance l'an prochain est tout à fait possible. En tant qu'étudiante en première année qui veut se réorienter pour la rentrée prochaine, tu candidateras via Parcoursup, comme les lycéens (Service-public.fr). Tu n'es pas concernée par l'exception des redoublants, puisque tu changes de formation (Parcoursup).
+
+**Ce qu'il faut savoir sur l'alternance**
+- La formation est gratuite pour l'apprentie : aucun frais ne peut t'être demandé, même de dossier ou d'entretien (Parcoursup).
+- Pour être inscrite et rémunérée, il te faut trouver un contrat d'apprentissage avec une entreprise — c'est la vraie étape à anticiper (Parcoursup).
+
+**Où en trouver**
+- J'en compte 245 BTS SIO en apprentissage dans mes sources (chiffres session 2025), répartis dans toute la France, en lycées et CFA.
+
+Tu me dis dans quelle ville ou région tu es, et je te cherche les BTS SIO en alternance près de chez toi ?
+
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Ça fait beaucoup, une L1 qui ne te ressemble pas. Oui, un BTS SIO en alternance est possible l'an prochain.
+
+**Candidater depuis ta L1**
+Tu es en 1re année du supérieur et tu veux te réorienter : tu passes par Parcoursup pour candidater en 1re année de BTS, comme pour une première inscription (Parcoursup, Service-public.fr). Le BTS dure 2 ans.
+
+**L'alternance**
+- Pour être rémunérée en apprentissage, il faut trouver un contrat d'apprentissage avec une entreprise (Parcoursup).
+- Tu peux entrer en formation sans employeur pendant 3 mois maximum : le CFA t'aide à en trouver un (Légifrance).
+- Si le contrat se rompt, tu peux poursuivre la formation théorique 6 mois en CFA en cherchant un nouvel employeur (Service-public.fr).
+
+**Les BTS SIO en apprentissage**
+J'en trouve 245 dans mes sources (liste tronquée aux 50 premières), dans toute la France, de 2 à 120 places selon les établissements (session 2025). Le BTS est sélectif : une commission classe les dossiers, avec des priorités pour les bacheliers professionnels et technologiques (Parcoursup). Les taux d'accès varient énormément d'un établissement à l'autre : de 2 % à 100 % parmi les 172 formations qui les publient (session 2025) — ce taux, c'est la part des candidats qui ont reçu une proposition, pas une garantie d'admission. Côté coût affiché : de 545 € à 5 200 € l'année selon les établissements (19 renseignées) ; je n'ai pas dans mes sources le détail de la prise en charge des frais en apprentissage, regarde ça avec le CFA ou sur le portail de l'alternance.
+
+**Garder une porte ouverte**
+Le BTS vaut 120 crédits et ouvre ensuite vers une licence pro ou un BUT, une prépa ATS, ou certaines écoles d'ingénieurs (Ministère de l'Enseignement supérieur).
+
+Je n'ai pas pu relever les dates de la campagne Parcoursup 2027 dans ce message : elles sont sur le calendrier officiel de Parcoursup.
+
+Tu veux que je te sorte les BTS SIO en alternance près de chez toi ?
+
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+[bloc Sources : 7 références]
+Cartes de fiches affichées sous la réponse : aucune

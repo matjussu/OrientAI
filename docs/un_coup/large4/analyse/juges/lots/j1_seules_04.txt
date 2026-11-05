@@ -1,0 +1,276 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, une réponse d'un assistant dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées.
+
+La question unique à laquelle tu réponds : **cette réponse aide-t-elle vraiment cet élève, et qu'est-ce qui ne va pas ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Note globale : `5` (un bon conseiller l'enverrait telle quelle), `4` (bonne, un défaut sans conséquence), `3` (utile, mais il manque quelque chose qui compte ou elle gêne), `2` (aide peu, ou un défaut réel qui peut égarer), `1` (à côté, fausse, ou dangereuse).
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que l'assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Défauts : liste les défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","note":1,"raison":"une phrase","defauts":[{"type":"...","gravite":"...","citation":"...","explication":"..."}]}]
+
+TACHES : 8, oid dans l'ordre : f6336d271d, 10fb49a0d6, 96b9c89aae, 5288f3d0a9, 426637dc4a, ee5c0e55d3, 81fb151aeb, ffdb73a4f2
+
+=== TACHE oid=f6336d271d ===
+QUESTION DE L'ÉLÈVE :
+je suis a Bordeaux, spé SVT physique, je pensais kiné ou ergo
+
+--- RÉPONSE ---
+[tour précédent, élève] je voudrais faire un métier du paramédical mais j'ai pas un gros budget
+[tour précédent, cet assistant] En public, une formation paramédicale coûte quelques centaines d'euros par an — et zéro si tu es boursier. C'est dans les instituts privés que les frais montent : dans mes sources, le coût de scolarité annuel des formations santé va de 150 € à 11 780 € (session Parcoursup 2025, 91 formations renseignées sur 529).
+
+**Les droits d'inscription 2026-2027**
+- Licence : 178 € par an ; master et diplôme d'État d'infirmier en pratique avancée : 255 € par an (Service-public.fr)
+- BTS public : aucun droit d'inscription (Service-public.fr)
+- Boursier du gouvernement français ou pupille de la nation : exonéré de tous les droits d'inscription (Service-public.fr)
+- Les établissements privés qui délivrent leurs propres diplômes fixent leurs frais librement : c'est de leur côté que se situe le haut de la fourchette (Service-public.fr)
+
+**Les bourses**
+- Bourse sur critères sociaux 2026-2027 : 8 échelons, de 1 454 € à 6 335 € par an, versés en 10 mensualités (300 € de plus en outre-mer). Conditions : moins de 28 ans à la première demande, études à plein temps dans un établissement habilité à recevoir des boursiers (Service-public.fr)
+- Pour les formations sanitaires et sociales (dont l'IFSI infirmier), une bourse régionale s'ajoute, attribuée par ta Région — il n'existe pas de barème national. En Normandie et Centre-Val de Loire, la demande passe par le Crous avec le dossier social étudiant ; ailleurs, directement sur le site de ta Région. Les liens vers chaque Région sont sur la page « bourses régionales » d'etudiant.gouv.fr (Clairière)
+
+**Les voies paramédicales**
+- Infirmier : 344 IFSI dans mes sources
+- DTS imagerie médicale et DE manipulateur d'électroradiologie médicale : préparés en lycée public ou privé sous contrat, aussi par la voie de l'apprentissage (Légifrance)
+- DE technicien de laboratoire médical : présent dans mes sources
+- Pédicure-podologue, ergothérapeute, psychomotricien : entrée après le bac, à 17 ans au moins au 31 décembre de l'année d'entrée (Légifrance)
+- Masseur-kinésithérapeute : entrée aussi possible avec une licence (sciences, STAPS) ou un master, ce qui passe par l'université et ses droits d'inscription de 178 € à 255 € (Légifrance)
+
+Je n'ai pas le coût détaillé de chaque institut privé (kiné, ergothérapie, psychomotricité, podologie) : il figure sur la fiche Parcoursup de la formation quand l'établissement le déclare.
+
+Tu habites dans quelle région ? Comme ça je te sors les formations paramédicales publiques les plus proches de chez toi.
+
+[bloc Sources : 8 références]
+
+À Bordeaux, l'ergo existe en public au CHU, mais la kiné ne se fait plus directement après le bac : elle passe par une première année à l'université, puis une candidature en institut de formation.
+
+**L'ergo à Bordeaux**
+- D.E Ergothérapeute, Institut de Formation en Ergothérapie CHU Bordeaux : 37 places et 6 % des candidats ont reçu une proposition (session 2025 — c'est la part des candidats admis à candidater, pas une probabilité d'être pris).
+- Âge requis : 17 ans au moins au 31 décembre de l'année d'entrée.
+- Je n'ai pas le coût de scolarité de cette fiche dans mes sources : il est sur sa fiche Parcoursup et sur le site de l'institut.
+
+**La kiné : la voie après le bac**
+- Je n'en trouve pas dans mes sources autour de Bordeaux (j'ai cherché à 60 puis 150 km) : cherche « masso-kinésithérapie » sur Parcoursup pour voir les instituts de Nouvelle-Aquitaine.
+- L'entrée en institut se fait en deuxième année, après une première année universitaire validée (avec au moins 10 crédits ECTS en santé si ta L1 n'est pas en sciences, technologies, santé ou STAPS) (Légifrance). Les universités indiquent sur Parcoursup les parcours de première année qui mènent à cette deuxième année (Légifrance).
+- Avec une licence en sciences, technologies, santé ou en STAPS, tu peux être admis en institut avec dispense d'une partie des deux premières années (Légifrance). Tes spécialités SVT et physique-chimie vont bien pour une première année en santé ou en STAPS à l'université de Bordeaux.
+
+**Ton budget**
+- Licence à l'université : 178 € par an, et zéro si tu es boursier du gouvernement français (exonération de tous les droits d'inscription).
+- Bourse sur critères sociaux 2026-2027 : de 1 454 € à 6 335 € par an selon l'échelon, versée en 10 mensualités.
+- Pour les formations sanitaires et sociales (ergo, kiné, infirmier), une bourse régionale s'ajoute en Nouvelle-Aquitaine : elle est attribuée par la Région, sans barème national, et la demande se fait sur le site de la Région Nouvelle-Aquitaine — le lien est sur la page « bourses régionales » d'etudiant.gouv.fr (Clairière).
+- Le coût des instituts de kiné privés n'est pas dans mes sources : regarde la fiche Parcoursup de chaque institut.
+
+Tu veux que je regarde les parcours de première année à l'université de Bordeaux (santé, STAPS) qui mènent à la kiné ?
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : D.E Ergothérapeute, Institut de Formation en Ergothérapie CHU BORDEAUX, Bordeaux
+
+=== TACHE oid=10fb49a0d6 ===
+QUESTION DE L'ÉLÈVE :
+je suis en L1 maths à Rennes et je décroche complètement, je sais pas si je dois continuer
+
+--- RÉPONSE ---
+Décrocher en L1, ça arrive à beaucoup d'étudiants, et ça ne ferme aucune porte : tu as plusieurs options concrètes dès maintenant.
+
+**Tes options cette année**
+- Te réorienter en fin de 1er semestre : en général, l'université te permet de changer de filière en L1, et tu dois t'adresser au secrétariat **avant la fin décembre** pour connaître la procédure (Service-public.fr).
+- Si tu veux changer plus tard dans l'année, tu peux candidater via Parcoursup pour une nouvelle formation à la rentrée prochaine (Service-public.fr, Parcoursup).
+- Redoubler ta L1 : tu te réinscris directement dans ton établissement, sans passer par Parcoursup (Parcoursup).
+- Faire une césure (une pause d'un an avec droit de réintégration) : demande par lettre de motivation auprès de ton université, qui fixe son propre calendrier et ses règles (Ministère de l'Enseignement supérieur, Service-public.fr).
+
+**Ce que ta licence maths ouvre quand même** (liste officielle 2026 des masters compatibles) : 25 mentions de master, dont informatique (220 masters dans ma base), mathématiques et applications (95), ingénierie des systèmes complexes (31), science des données (7), cybersécurité (4).
+
+**À Rennes, si tu veux viser autre chose à la rentrée prochaine** (session 2025) :
+- Licence portail informatique, Université de Rennes : taux d'accès 77 %, 160 places
+- Licence MIA SHS (maths + sciences humaines), Rennes 2 : taux d'accès 99 %, 130 places
+- BTS SIO au lycée Basch : taux d'accès 35 %, 35 places ; aussi en apprentissage chez Ynov, AFTEC, Eductive
+- BTS CIEL (cybersécurité, informatique et réseaux) au lycée Bréquigny : taux d'accès 38 %, 30 places
+
+Le taux d'accès, c'est la part des candidats qui ont reçu une proposition, pas une prédiction pour toi.
+
+Qu'est-ce qui coince le plus en ce moment : le niveau, l'envie, ou le rythme de la fac ? Tu veux que je cherche des formations à Rennes dans un domaine qui t'attire davantage ?
+
+Si c'est lourd en ce moment, tu peux en parler au psy de ton lycée ou de ta fac, ou à une personne de confiance.
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : Licence - Portail Informatique - Informatique, sciences et technologies du numérique, Université de Rennes (EPE), Rennes; Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales, Université de Rennes 2, Rennes; BTS - Services - Services informatiques aux organisations, Lycée Victor et Hélène BASCH, Rennes; BTS - Services - Services informatiques aux organisations - en apprentissage, Ynov Campus - Rennes, Rennes; BTS - Services - Services informatiques aux organisations - en apprentissage, Groupe AFTEC - My Digital School Rennes, Rennes; BTS - Services - Services informatiques aux organisations - en apprentissage, Campus Eductive - Rennes, Rennes; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Bréquigny, Rennes
+
+=== TACHE oid=96b9c89aae ===
+QUESTION DE L'ÉLÈVE :
+Je voudrais devenir diététicienne, je suis a Montpellier. BTS diététique ou BUT génie bio parcours diététique ? et après je peux bosser a l'hôpital direct ?
+
+--- RÉPONSE ---
+Les deux diplômes mènent au même métier : la fiche Onisep du diététicien cite le BTS diététique et nutrition et le BUT génie biologique parcours diététique et nutrition comme les deux diplômes exigés pour exercer. La différence tient à la durée (2 ans contre 3) et au rythme.
+
+**À Montpellier et aux alentours**
+
+- **BUT Génie biologique, parcours diététique et nutrition** — IUT de Montpellier-Sète, campus Occitanie : public, 28 places, pas d'alternance, 105 € de CVEC + 178 € de droits d'inscription (2026-2027). Taux d'accès 20 % en session 2025 : 1 candidat sur 5 a reçu une proposition (ce n'est pas ta chance individuelle d'être admise). Pas de taux d'insertion publié pour cet établissement (17 sortants, effectif trop faible), mais au niveau national de la mention BUT génie biologique, 8 diplômés sur 10 sont en emploi salarié 12 mois après le diplôme (promotion 2024).
+- **BTS Diététique et nutrition en apprentissage**, trois écoles privées à Montpellier : Diderot Education (20 places), HEM Santé (15 places), Adonis (20 places). Gratuits pour l'apprenti, mais l'admission passe par un contrat d'apprentissage : en session 2025, 0 proposition faite, avec 101 à 235 candidats en recherche de contrat selon l'école.
+- **BTS en lycée**, un peu plus loin : Lycée Jean Jaurès à Saint-Clément-de-Rivière (28 places, taux d'accès 25 %, soit 1 candidat sur 4) et Lycée Notre-Dame à Mende (26 places, taux d'accès 93 %).
+
+**Après le diplôme, à l'hôpital**
+
+D'après la fiche Onisep, le BTS ou le BUT est le diplôme requis pour exercer le métier de diététicien. En revanche, je n'ai pas dans mes sources les modalités de recrutement à l'hôpital public (concours de la fonction publique hospitalière, statut) : regarde la fiche métier sur Onisep ou le portail de la fonction publique hospitalière pour ce point précis.
+
+Tu veux que je compare le BUT de Montpellier avec le BTS de Saint-Clément-de-Rivière, le plus proche en voie scolaire ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : BUT - Génie biologique Parcours diététique et nutrition, I.U.T de Montpellier-Sète - site de Montpellier - campus Occitanie, Montpellier; BTS - Services - Diététique et nutrition - en apprentissage, Diderot Education Montpellier (Cours Diderot - EDNH - EGPN), Montpellier; BTS - Services - Diététique et nutrition - en apprentissage, HEM Santé, Montpellier; BTS - Services - Diététique et nutrition - en apprentissage, Ecole du second degré professionnelle privée Adonis, Montpellier; BTS - Services - Diététique et nutrition, Lycée Jean Jaurès, Saint-Clément-de-Rivière; BTS - Services - Diététique et nutrition, Lycée polyvalent Notre-Dame, Mende
+
+=== TACHE oid=5288f3d0a9 ===
+QUESTION DE L'ÉLÈVE :
+l'école 42 c'est vraiment gratuit ? il faut le bac ?
+
+--- RÉPONSE ---
+Je n'ai pas l'école 42 dans mes sources, donc je ne peux ni confirmer qu'elle est gratuite ni te dire si le bac est exigé : ces deux points sont à vérifier directement auprès de l'école, sur son site officiel (42.fr), qui publie ses conditions d'admission et ses frais.
+
+**Ce que j'ai vérifié dans mes sources**
+- Une recherche sur « 42 » dans les formations de Parcoursup ne renvoie aucune formation : l'école ne recrute donc pas via Parcoursup, tu dois candidater directement auprès d'elle, hors plateforme.
+
+**Vérifier ce que vaut le diplôme**
+- Le répertoire national des certifications professionnelles (RNCP), consultable sur francecompetences.fr, permet de vérifier si le titre délivré par une école est bien enregistré comme diplôme ou titre à finalité professionnelle, et à quel niveau (Service-public.fr).
+- Attention : la reconnaissance par l'État porte sur l'établissement, pas automatiquement sur chaque diplôme qu'il délivre (Ministère de l'Enseignement supérieur).
+
+**Où trouver la réponse fiable**
+- Pour la gratuité, la sélection d'entrée et l'éventuelle exigence du bac : la page admissions du site de l'école 42. Je n'ai pas ces informations vérifiées dans mes sources.
+
+Tu veux que je te cherche des formations d'informatique, elles, référencées sur Parcoursup avec leurs frais et leurs conditions d'accès ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=426637dc4a ===
+QUESTION DE L'ÉLÈVE :
+Et l'INSA ça coûte combien par an ? On n'a pas un gros budget.
+
+--- RÉPONSE ---
+[tour précédent, élève] Bonjour, mon fils est en terminale a Toulouse, bon élève (16 en maths). Il veut faire de l'informatique. Entre la licence info a Paul Sabatier, le BUT info et l'INSA, qu'est-ce que vous conseillez ?
+[tour précédent, cet assistant] Les trois formations sont à Toulouse, publiques et en informatique : avec 16 en maths, votre fils a un profil qui ouvre les trois, mais elles ne mènent pas au même endroit — école d'ingénieurs généraliste en 5 ans pour l'INSA, diplôme professionnalisant en 3 ans pour le BUT, licence en 3 ans puis master pour Paul Sabatier.
+
+**Licence Informatique — Université Toulouse III**
+- Formation non sélective : 294 places, 3 054 candidats, 1 364 ont pu recevoir une proposition en phase principale, soit un taux d'accès de 45 % (session 2025) — c'est la part des candidats ayant reçu une proposition, pas une probabilité individuelle.
+- Coût 2026-2027 : 178 € de droits d'inscription + 105 € de CVEC. Pas d'alternance dans cette formation.
+- Part des diplômés en emploi salarié en France 12 mois après le diplôme, chiffre national de la mention (promotion 2024) : 38 % ; la plupart des diplômés poursuivent leurs études, ce qui est normal après une licence.
+
+**BUT Informatique — IUT de Toulouse**
+- Formation sélective : 148 places, 3 637 candidats, 1 156 ont pu recevoir une proposition, soit un taux d'accès de 32 % (session 2025). Parmi les candidats pouvant recevoir une proposition, 44 % venaient d'un bac technologique et 56 % d'un bac général.
+- Coût 2026-2027 : 178 € + 105 € de CVEC. Pas d'alternance dans cette formation.
+- Même mesure d'insertion, chiffre national de la mention (promotion 2024) : 59 % en emploi salarié 12 mois après. Le chiffre propre à cet IUT n'est pas publié (effectif trop faible dans l'enquête).
+
+**INSA Toulouse, formation d'ingénieur bac + 5**
+- Formation sélective, réservée au bac général : 270 places, taux d'accès de 13 % (session 2025), soit environ 1 candidat sur 8 ayant reçu une proposition ; 16 471 candidats en phase principale en 2024. Parmi les admis néo-bacheliers, 65 % avaient la mention très bien et 23 % très bien avec félicitations — un profil comme celui de votre fils y est courant, sans que cela garantisse l'admission.
+- Coût non publié dans mes sources : consultez la fiche Parcoursup de la formation ou le site de l'INSA. Pas d'alternance indiquée pour cette voie.
+- Insertion non disponible : 8 diplômes d'ingénieur de cette école figurent dans l'enquête nationale, sans qu'on puisse dire lequel correspond à cette formation.
+
+En résumé : la licence est la voie la plus sûre d'y entrer mais demande de poursuivre en master pour viser un poste d'ingénieur ; le BUT donne un diplôme en 3 ans avec une bonne insertion ; l'INSA est la voie la plus exigeante à l'entrée et la plus reconnue, avec un dossier qui correspond bien au sien.
+
+Voulez-vous que je compare le BUT Informatique de Toulouse avec celui de Blagnac, à 10 minutes de Toulouse ?
+
+En 2026-2027, une école d'ingénieurs publique rattachée au ministère de l'Enseignement supérieur — la catégorie dont relève l'INSA Toulouse — coûte **630 € de droits d'inscription par an** (420 € au taux réduit), auxquels s'ajoutent **105 € de CVEC**, soit environ **735 € par an** (Service-public.fr). Le tarif propre à l'INSA Toulouse n'est pas publié dans mes sources : confirmez-le sur le site de l'école.
+
+**Si votre fils est boursier**
+- Il est exonéré des droits d'inscription (il ne reste que la CVEC de 105 €) (Service-public.fr).
+- La bourse sur critères sociaux 2026-2027 va de **1 454 € à 6 335 € par an** selon l'échelon (0 bis à 7), versée en 10 mensualités (Service-public.fr, Légifrance).
+- L'éligibilité se calcule sur les revenus 2024 de la famille (avis fiscal 2025) ; la demande se fait via le dossier social étudiant entre le 1er mars et le 31 mai précédant la rentrée (Service-public.fr, Ministère de l'Enseignement supérieur).
+- Pour vous donner un ordre d'idée : 14 % des admis néo-bacheliers de l'INSA Toulouse étaient boursiers en session 2025, donc ce n'est pas une exception.
+
+**À côté**
+- Le coût de la vie à Toulouse (logement, transport) pèse bien plus que les droits d'inscription : pensez aux aides au logement (APL) via la CAF, quel que soit le revenu.
+
+Voulez-vous que je fasse le total du coût des études sur toute la durée de chaque voie (3 ans pour la licence et le BUT, 5 ans pour l'INSA) ?
+
+[bloc Sources : 5 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=ee5c0e55d3 ===
+QUESTION DE L'ÉLÈVE :
+je veux aller aux beaux-arts de lyon, ça se passe comment l'entrée et il faut faire une prépa avant ?
+
+--- RÉPONSE ---
+L'ENSBA Lyon recrute en premier cycle via le Diplôme National d'Art (DNA) sur Parcoursup : formation publique et sélective, classée par la commission d'examen des vœux, certaines écoles d'art ajoutant des épreuves écrites ou orales indiquées sur leur fiche (Parcoursup). Je n'ai pas dans mes sources les modalités exactes du concours de Lyon (dossier artistique, épreuves, calendrier) ni la règle sur la prépa : elles figurent sur le site de l'ENSBA Lyon et sur la fiche Parcoursup de la formation.
+
+**La formation à Lyon** — chiffres Parcoursup, session 2025 sauf mention :
+- Diplôme National d'Art à l'ENSBA Lyon : public, sélectif, 60 places, pas d'alternance.
+- Taux d'accès 11 % : 1 candidat sur 9 a reçu une proposition (ce n'est pas une chance individuelle). 1 246 candidats en phase principale en session 2024.
+- Parmi les candidats de terminale pouvant recevoir une proposition : 83 % de bac général, 17 % de bac technologique, 0 % de bac pro. Seuls 8 admis sur 100 étaient des néo-bacheliers.
+
+**Le cursus**
+- Le DNA est le premier cycle et confère le grade de licence ; le DNSEP est le second cycle, grade de master, avec les options art, design et communication (Légifrance).
+
+**La prépa avant**
+- Mes sources ne disent pas si une prépa artistique (MANAA, DN MADE, classe préparatoire) est obligatoire pour entrer à l'ENSBA Lyon, ni combien de candidats en passent une : regarde la page admissions du site de l'école. Ce que fixe le droit : l'admission en DN MADE se fait sur dossier, après avis de la commission d'examen des vœux (Légifrance).
+
+Tu veux que je cherche les DN MADE et prépas artistiques près de chez toi pour voir ce qui existe en amont ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : Diplôme National d'Art, ECOLE NATIONALE SUPERIEURE DES BEAUX-ARTS DE LYON, Lyon
+
+=== TACHE oid=81fb151aeb ===
+QUESTION DE L'ÉLÈVE :
+je suis a Lyon, je veux travailler en radiologie comme manip radio. c'est quoi la diff entre le DE et le DTS imagerie ? lequel est plus facile d'accès ?
+
+--- RÉPONSE ---
+Les deux diplômes mènent au même métier de manipulateur d'électroradiologie médicale : le DTS est un diplôme national de l'enseignement supérieur qui confère le grade de licence, préparé en lycée, tandis que le DE est un diplôme d'État préparé en institut de formation. À Lyon, c'est le DTS qui affiche le taux d'accès le plus élevé en 2025.
+
+**Ce qui les distingue**
+- Le DTS Imagerie médicale et radiologie thérapeutique est un diplôme national de l'enseignement supérieur, grade de licence, organisé en 6 semestres validés par 180 ECTS ; il atteste des compétences pour exercer le métier de manipulateur d'électroradiologie médicale (Légifrance). Il se prépare en lycée public ou privé sous contrat, en apprentissage ou en formation continue (Légifrance).
+- Le DE manipulateur d'électroradiologie médicale se prépare dans un institut de formation (Légifrance).
+
+**Comment on y entre**
+- Les deux formations se demandent sur Parcoursup ; pour le DTS, l'admission est prononcée par le chef d'établissement sur avis d'une commission, sous l'autorité du recteur de région académique (Légifrance).
+- Dans les deux cas, un certificat médical est exigé à la rentrée : pas de contre-indication à l'utilisation de l'IRM et numération sanguine normale (Légifrance).
+
+**À Lyon et aux alentours — taux d'accès (part des candidats ayant reçu une proposition, session 2025)**
+- DTS Imagerie médicale et radiologie thérapeutique, Lycée La Martinière Duchère, Lyon : 25 places, 21 % (1 candidat sur 5)
+- DE manipulateur d'électroradiologie médicale, Institut Form Carrières Santé HCL Secteur Est, Lyon : 48 places, 14 % (1 sur 7)
+- DE manipulateur d'électroradiologie médicale en apprentissage, École Rockefeller, Lyon : 45 places, taux d'accès non publié pour la voie apprentissage
+- DTS Imagerie médicale et radiologie thérapeutique, Lycée Honoré d'Urfé, Saint-Étienne (à 50 km) : 20 places, 12 % (1 sur 8)
+
+Le taux d'accès n'est pas ta chance d'être admis : c'est la part de l'ensemble des candidats qui ont reçu une proposition. En chiffres, le DTS de Lyon a le taux le plus élevé, mais avec deux fois moins de places que le DE.
+
+Je n'ai pas le coût, le rythme d'alternance détaillé ni l'insertion de ces formations : regarde leurs fiches sur Parcoursup.
+
+Tu veux que je compare le DTS de La Martinière Duchère avec le DE en apprentissage de l'École Rockefeller ?
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : DTS Imagerie médicale et radiologie thérapeutique, Lycée La Martinière Duchère, Lyon; D.E manipulateur/trice en électroradiologie médicale, INSTITUT FORM CARRIERES SANTE HCL SECTEUR EST - MANIPULATEUR D'ELECTRORADIOLOGIE MEDICALE, Lyon; D.E manipulateur/trice en électroradiologie médicale - en apprentissage, Ecole Rockefeller, Lyon; DTS Imagerie médicale et radiologie thérapeutique, Lycée Honore D'Urfe, Saint-Étienne
+
+=== TACHE oid=ffdb73a4f2 ===
+QUESTION DE L'ÉLÈVE :
+j'ai vu que le portail maths (accès santé) de Saint-Étienne a 16 places pour plus de 400 voeux et 87 % de taux d'accès, comment c'est possible ? ils trichent sur les chiffres ?
+
+--- RÉPONSE ---
+Non, il n'y a pas de triche : le taux d'accès ne se calcule pas « places divisées par vœux ». C'est la part des candidats qui ont reçu une proposition d'admission, quelle que soit la suite.
+
+**Ce que disent les chiffres de cette formation (session 2025)**
+- 433 candidats ont postulé ; 378 ont pu recevoir une proposition d'admission, soit 87 % — d'où le taux affiché.
+- Seulement 15 candidats ont finalement choisi d'intégrer la formation, pour 16 places.
+
+**Pourquoi on envoie plus de propositions que de places**
+- Chaque candidat peut recevoir plusieurs propositions en même temps, mais ne peut en accepter qu'une seule à la fois (Parcoursup).
+- À chaque fois qu'un candidat fait son choix, il libère des places : elles sont proposées dès le lendemain au candidat suivant sur la liste d'attente (Parcoursup, Légifrance).
+- Résultat : la formation « ouvre large » au début pour être sûre de remplir ses 16 places, même si beaucoup de candidats ont accepté ailleurs.
+
+Attention au sens du chiffre : 87 %, c'est « 87 candidats sur 100 ont reçu une proposition », pas « tu as 87 % de chances d'être admis » — l'admission finale dépend de ton rang dans le classement de la formation et des désistements.
+
+Tu veux que je compare ce portail maths de Saint-Étienne avec un autre portail accès santé, par exemple celui de Grenoble ou de La Réunion ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : Licence - Portail Mathématiques, Universite Jean Monnet, Saint-Etienne, Saint-Étienne

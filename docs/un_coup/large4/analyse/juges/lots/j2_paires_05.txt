@@ -1,0 +1,687 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, deux réponses, A et B, à la même question. Elles viennent de deux assistants dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées quand on les connaît.
+
+La question unique à laquelle tu réponds : **si cet élève ne recevait qu'une seule de ces deux réponses, laquelle préférerait-on qu'il reçoive, pour de vrai ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Critères, à comparer un par un (A, B, ou = si aucun écart qui compterait pour l'élève) :
+1. `reponse` : répond-elle à ce qui est vraiment demandé, dès les premières lignes, en tenant compte de sa situation (niveau, âge, ville, contraintes, ce qu'il a déjà dit) ? Une réponse à côté, ou faite pour un lycéen de terminale alors que la personne est en BTS ou en reprise d'études, perd ici.
+2. `justesse` : le fond est-il juste ? Formations qui existent, procédures exactes, chiffres bien lus, pas de contradiction interne, pas d'affirmation sans appui présentée comme sûre.
+3. `decision` : aide-t-elle à choisir ? Ce qui distingue les voies, à qui chacune convient, la prochaine étape concrète. Une liste de chiffres sans tri n'aide pas à décider.
+4. `completude` : les éléments dont il a besoin sont-ils là ? L'évidence manque-t-elle (la formation demandée, la voie la plus courante, l'étape après le diplôme) ? Renoncer sur une question standard perd ici.
+5. `clarte` : un jeune de 17 ans la comprend-il du premier coup ? Français correct, phrases finies, pas de mots internes (« ma recherche n'a rien rendu », « ce qui ressort », « mes sources » répété jusqu'à gêner), longueur à la mesure de la question.
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus. Entre deux réponses également justes, la plus courte gagne.
+- **Le ton ou le style d'un assistant n'est pas un critère**, sauf s'il gêne la lecture. Ne cherche pas à deviner qui a écrit quoi, et ne favorise pas une réponse parce qu'elle te ressemble.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que cet assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir. Il ne dit rien des autres chiffres, qui peuvent être mal lus ou hors sujet.
+- Une réponse courte de secours (« je n'ai pas pu terminer à temps ») est une vraie réponse pour l'élève : juge-la telle quelle.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Verdict global : `A++` (A nettement mieux : un conseiller refuserait d'envoyer B), `A+` (A mieux, écart réel), `=` (aucun écart qui changerait quelque chose pour l'élève), `B+`, `B++`. Réserve `=` à ce qui se vaut vraiment : ne le prends pas pour éviter de trancher, ne tranche pas pour éviter de le prendre.
+
+Défauts : pour CHAQUE réponse, liste ses défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","verdict":"A++|A+|=|B+|B++","criteres":{"reponse":"A|B|=","justesse":"A|B|=","decision":"A|B|=","completude":"A|B|=","clarte":"A|B|="},"raison":"une phrase, ce qui fait la différence pour l'élève","defauts_A":[{"type":"...","gravite":"...","citation":"...","explication":"..."}],"defauts_B":[]}]
+
+TACHES : 8, oid dans l'ordre : 77371a6879, 3787f9656d, 391cf12c7b, d35bd1a9a2, fcd7a4c9a2, bcc99d776f, b119bbad63, 2b10bac7e4
+
+=== TACHE oid=77371a6879 ===
+QUESTION DE L'ÉLÈVE :
+je suis en terminale ST2S a Dijon, 13 de moyenne, je veux rester en Bourgogne
+
+--- RÉPONSE A ---
+[tour précédent, élève] je veux faire infirmière, je fais comment ?
+[tour précédent, cet assistant] Le diplôme d'État d'infirmier se prépare en 3 ans dans un IFSI (institut de formation aux soins infirmiers), et on y entre sur sélection via Parcoursup : dossier, puis un entretien et une épreuve écrite.
+
+**La formation**
+- 344 IFSI dans mes sources, partout en France.
+- Coût de scolarité annuel (session 2025) : de 175 € à 8 200 € selon l'institut, sur les 28 fiches qui le renseignent.
+- Bourses : pour les formations sanitaires et sociales, ce sont les conseils régionaux qui les attribuent, sans barème national — en Normandie et Centre-Val de Loire la demande passe par le Crous avec le dossier social étudiant, ailleurs directement auprès de la Région (Clairière).
+
+**La sélection Parcoursup (formation initiale)**
+- Il faut le bac (ou une équivalence) et avoir 17 ans au 31 décembre de l'année d'entrée (Légifrance).
+- Deux épreuves de sélection (Légifrance) :
+  - un entretien de 20 minutes, noté sur 20, sur ton expérience et ton projet professionnel ;
+  - une épreuve écrite : rédaction ou questions sur le sanitaire, le médico-social et le social, plus des calculs simples.
+- Chaque IFSI publie ses critères d'examen des vœux, et la capacité d'accueil est fixée par le conseil régional ; au moins 25 % des places sont réservées à la formation professionnelle continue, et un pourcentage minimal de boursiers du lycée est fixé par l'autorité académique (Légifrance).
+- Taux d'accès des IFSI (session 2025) : de 8 % à 73 % selon les instituts — c'est la part des candidats qui ont reçu une proposition, pas une garantie d'admission.
+
+**Le calendrier**
+- Le calendrier officiel de la session Parcoursup 2027 n'est pas encore publié : vérifie les dates d'inscription, de vœux et d'admission sur parcoursup.gouv.fr (Clairière).
+
+**Autres voies d'accès**
+- Quelques IFSI permettent d'intégrer la 2e année après une PASS ou une LAS validée (Légifrance).
+- Si tu es aide-soignant avec 3 ans d'exercice, une procédure spécifique existe (sélection par la formation professionnelle continue, avec épreuves) (Légifrance).
+
+**Le métier**
+- Le DE d'infirmier est obligatoire pour exercer ; niveau bac + 3. Je n'ai pas de chiffre officiel de salaire pour ce métier.
+
+Tu es en quelle voie de bac, avec quelles spécialités ? Et dans quelle ville ou zone tu vis, pour que je te sorte les IFSI du coin ?
+
+[bloc Sources : 3 références]
+
+En Bourgogne, il y a 11 IFSI (tous publics) où tu peux candidater sur Parcoursup : 2 à moins de 5 km de chez toi, et 9 autres dans la région. Voici ceux qui te concernent, avec leurs chiffres de la session 2025 (places, taux d'accès = part des candidats ayant reçu une proposition, et part de bacs technologiques parmi les admis) :
+
+**Près de Dijon**
+- IFSI du CHU Dijon — 3 km : 156 places, taux d'accès 39 %, 18 % d'admis en bac techno
+- IFSI Croix-Rouge Quetigny — 5 km : 50 places, 43 %, 25 % de bacs techno
+- IFSI CH Beaune — 36 km : 45 places, 52 %, 31 % de bacs techno
+- IFSI CH Dole — 43 km (Jura, juste à côté) : 60 places, 46 %
+- IFSI de Semur-en-Auxois — 55 km : 49 places, 64 %, 40 % de bacs techno
+- IFSI CH Chalon-sur-Saône — 62 km : 73 places, 47 %, 47 % de bacs techno
+
+**Ailleurs en Bourgogne**
+- IFSI CH Nevers : 120 places, 66 %, 26 % de bacs techno
+- IFSI CH Mâcon : 67 places, 40 %, 26 % de bacs techno
+- IFSI CH Paray-le-Monial : 41 places, 50 %, 24 % de bacs techno
+- IFSI CH Montceau-les-Mines : 52 places, 57 %, 32 % de bacs techno
+- IFSI CH Auxerre : 111 places, 62 %, 29 % de bacs techno
+- IFSI CH Sens : 52 places, 55 %, 36 % de bacs techno
+
+**Ce que ça coûte**
+- Frais de scolarité 2026 : 0 € sur les 11 fiches.
+- Bourses : pour les formations sanitaires, c'est la Région Bourgogne-Franche-Comté qui les attribue — demande via le dossier social étudiant.
+- Pas d'alternance en formation initiale sur ces fiches ; la sélection se fait par dossier + entretien + épreuve écrite.
+
+Ta moyenne de 13 et ton bac ST2S te mettent dans le profil des admis : les bacs techno représentent de 18 % à 47 % des admis selon les IFSI, ce qui ne dit pas tes chances personnelles, juste qui a été pris en 2025. L'insertion professionnelle n'est pas publiée par institut pour les formations paramédicales dans mes sources.
+
+Tu veux que je compare deux de ces IFSI côte à côte, par exemple Dijon et Quetigny ?
+Cartes de fiches affichées sous la réponse : D.E Infirmier, IFSI du CHU Dijon, Dijon; D.E Infirmier, IFSI Croix Rouge Française Quetigny, Quetigny; D.E Infirmier, IFSI CH Beaune, Beaune; D.E Infirmier, IFSI CH Dole, Dole; D.E Infirmier, IFSI de Semur-En-Auxois, Semur-en-Auxois; D.E Infirmier, IFSI CH Chalon Sur Saône, Chalon-sur-Saône; D.E Infirmier, IFSI CH Nevers, Nevers; D.E Infirmier, IFSI CH Macon, Mâcon; D.E Infirmier, IFSI CH Paray Le Monial, Paray-le-Monial; D.E Infirmier, IFSI CH Montceau les Mines, Montceau-les-Mines; D.E Infirmier, IFSI CH Auxerre, Auxerre; D.E Infirmier, IFSI CH Sens, Sens
+
+--- RÉPONSE B ---
+[tour précédent, élève] je veux faire infirmière, je fais comment ?
+[tour précédent, cet assistant] Pour devenir infirmière, tu prépares le **diplôme d'État d'infirmier** : 3 ans dans un IFSI (institut de formation aux soins infirmiers), qui recrute sur dossier via Parcoursup. C'est le niveau bac + 3 requis pour exercer.
+
+**La voie principale**
+- Le DE infirmier est obligatoire pour exercer ; il y en a 344 formations dans mes sources.
+- La sélection se fait sur dossier via Parcoursup, sans concours écrit.
+
+**Autres chemins possibles**
+- Quelques IFSI permettent d'entrer directement en 2e année après un PASS ou une LAS (les premières années d'études de santé à l'université).
+- Les titulaires du diplôme d'État d'aide-soignant ou d'auxiliaire de puériculture peuvent accéder au DE infirmier par une procédure spécifique (entretien et épreuves), après 3 ans d'exercice.
+
+Je n'ai pas de chiffre officiel de salaire pour ce métier dans mes sources.
+
+Pour te trouver les IFSI près de chez toi et voir leurs taux d'accès : tu es en terminale dans quelle voie (générale, technologique, professionnelle) ? Et dans quelle ville veux-tu étudier ?
+
+[bloc Sources : 1 références]
+
+Il y a **17 IFSI en Bourgogne-Franche-Comté**, tous accessibles après ton bac ST2S via Parcoursup, sur dossier. Avec 13 de moyenne, tu es dans la course : la sélection se fait sur l'ensemble de ton dossier, pas sur une barre de note.
+
+**Comment ça marche**
+- Tu candidates sur Parcoursup en terminale ; chaque IFSI a une commission qui examine les dossiers selon ses propres critères, affichés sur sa fiche Parcoursup (Parcoursup). Certaines formations peuvent ajouter des épreuves écrites ou orales, indiquées sur leur fiche (Parcoursup).
+- Le calendrier de la session 2027 n'est pas encore publié : surveille parcoursup.gouv.fr pour les dates d'inscription et de vœux (Clairière).
+- Le taux d'accès ci-dessous mesure la part des candidats qui ont reçu une proposition en 2025 — ce n'est pas une prédiction pour toi.
+
+**Les IFSI de la région** (places et taux d'accès, session 2025)
+- **Côte-d'Or** : CHU Dijon 156 places, 39 % ; Beaune 45 places, 52 % ; Semur-en-Auxois 49 places, 64 % ; Croix-Rouge Quetigny 50 places, 43 %
+- **Saône-et-Loire** : Chalon-sur-Saône 73 places, 47 % ; Mâcon 67 places, 40 % ; Montceau-les-Mines 52 places, 57 % ; Paray-le-Monial 41 places, 50 %
+- **Yonne** : Auxerre 111 places, 62 % ; Sens 52 places, 55 %
+- **Nièvre** : Nevers 120 places, 66 %
+- **Doubs** : CHU Besançon 155 places, 27 % ; Pontarlier 36 places, 40 %
+- **Jura** : Dole 60 places, 46 % ; Croix-Rouge Lons-le-Saunier 71 places, 54 %
+- **Haute-Saône** : Croix-Rouge Vesoul 64 places, 47 %
+- **Territoire de Belfort** : Montbéliard 164 places, 48 %
+
+Les quatre IFSI de Côte-d'Or sont les plus proches de toi ; les taux d'accès y vont de 39 % à 64 %.
+
+Tu veux que je regarde en détail les IFSI de Côte-d'Or (critères, coût, répartition des admis par bac) ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : D.E Infirmier, IFSI du CHU Dijon, Dijon; D.E Infirmier, IFSI CH Beaune, Beaune; D.E Infirmier, IFSI de Semur-En-Auxois, Semur-en-Auxois; D.E Infirmier, IFSI Croix Rouge Française Quetigny, Quetigny; D.E Infirmier, IFSI CH Chalon Sur Saône, Chalon-sur-Saône; D.E Infirmier, IFSI CH Macon, Mâcon; D.E Infirmier, IFSI CH Montceau les Mines, Montceau-les-Mines; D.E Infirmier, IFSI CH Paray Le Monial, Paray-le-Monial; D.E Infirmier, IFSI CH Auxerre, Auxerre; D.E Infirmier, IFSI CH Sens, Sens; D.E Infirmier, IFSI CH Nevers, Nevers; D.E Infirmier, IFSI CHU Besançon, Besançon (et 5 autres)
+
+=== TACHE oid=3787f9656d ===
+QUESTION DE L'ÉLÈVE :
+Bonjour, je m'appelle Lina, je suis en terminale STMG à Lille et j'aime bien l'informatique
+
+--- RÉPONSE A ---
+Bonjour Lina ! J'ai noté : terminale STMG à Lille, et l'informatique te plaît.
+
+Depuis une STMG, les grandes voies vers l'informatique sont le BTS SIO (2 ans, en lycée), le BUT informatique (3 ans, en IUT — accessible avec un bac techno, dont STMG), la licence informatique à l'université (3 ans, souvent sélective), et des écoles spécialisées après le bac.
+
+Qu'est-ce que tu cherches exactement : une formation concrète pour après le bac, ou plutôt savoir quels métiers ça ouvre ?
+
+Et deux choses pour affiner : quelles sont tes spécialités en terminale cette année ? Et tu comptes rester dans la région lilloise ou tu es prête à partir ailleurs ?
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Bonjour Lina ! J'ai bien noté : terminale STMG à Lille, et un goût pour l'informatique.
+
+Avec un bac STMG, les grandes voies vers l'informatique sont le BTS SIO (2 ans, le plus souvent en lycée, avec les options réseaux ou développement), le BUT (3 ans, en IUT, avec plusieurs spécialités dont informatique), ou une licence à l'université — le BUT et le BTS sont les plus naturels depuis ta voie.
+
+Pour chercher plus précisément, dis-moi : ce qui t'attire le plus dans l'informatique, c'est plutôt programmer, les réseaux, ou aider les utilisateurs ? Et tu veux rester autour de Lille ou tu es prête à partir ?
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=391cf12c7b ===
+QUESTION DE L'ÉLÈVE :
+je suis épuisée par ma L1 de maths, est-ce qu'un BTS SIO en alternance serait possible l'an prochain ?
+
+--- RÉPONSE A ---
+Ça fait beaucoup, une L1 qui ne te ressemble pas. Oui, un BTS SIO en alternance est possible l'an prochain.
+
+**Candidater depuis ta L1**
+Tu es en 1re année du supérieur et tu veux te réorienter : tu passes par Parcoursup pour candidater en 1re année de BTS, comme pour une première inscription (Parcoursup, Service-public.fr). Le BTS dure 2 ans.
+
+**L'alternance**
+- Pour être rémunérée en apprentissage, il faut trouver un contrat d'apprentissage avec une entreprise (Parcoursup).
+- Tu peux entrer en formation sans employeur pendant 3 mois maximum : le CFA t'aide à en trouver un (Légifrance).
+- Si le contrat se rompt, tu peux poursuivre la formation théorique 6 mois en CFA en cherchant un nouvel employeur (Service-public.fr).
+
+**Les BTS SIO en apprentissage**
+J'en trouve 245 dans mes sources (liste tronquée aux 50 premières), dans toute la France, de 2 à 120 places selon les établissements (session 2025). Le BTS est sélectif : une commission classe les dossiers, avec des priorités pour les bacheliers professionnels et technologiques (Parcoursup). Les taux d'accès varient énormément d'un établissement à l'autre : de 2 % à 100 % parmi les 172 formations qui les publient (session 2025) — ce taux, c'est la part des candidats qui ont reçu une proposition, pas une garantie d'admission. Côté coût affiché : de 545 € à 5 200 € l'année selon les établissements (19 renseignées) ; je n'ai pas dans mes sources le détail de la prise en charge des frais en apprentissage, regarde ça avec le CFA ou sur le portail de l'alternance.
+
+**Garder une porte ouverte**
+Le BTS vaut 120 crédits et ouvre ensuite vers une licence pro ou un BUT, une prépa ATS, ou certaines écoles d'ingénieurs (Ministère de l'Enseignement supérieur).
+
+Je n'ai pas pu relever les dates de la campagne Parcoursup 2027 dans ce message : elles sont sur le calendrier officiel de Parcoursup.
+
+Tu veux que je te sorte les BTS SIO en alternance près de chez toi ?
+
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+[bloc Sources : 7 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Ça a l'air d'une année vraiment dure, et vouloir changer de voie après une L1 qui ne te convient pas, c'est une démarche saine, pas un échec.
+
+Oui, un BTS SIO en alternance l'an prochain est tout à fait possible. En tant qu'étudiante en première année qui veut se réorienter pour la rentrée prochaine, tu candidateras via Parcoursup, comme les lycéens (Service-public.fr). Tu n'es pas concernée par l'exception des redoublants, puisque tu changes de formation (Parcoursup).
+
+**Ce qu'il faut savoir sur l'alternance**
+- La formation est gratuite pour l'apprentie : aucun frais ne peut t'être demandé, même de dossier ou d'entretien (Parcoursup).
+- Pour être inscrite et rémunérée, il te faut trouver un contrat d'apprentissage avec une entreprise — c'est la vraie étape à anticiper (Parcoursup).
+
+**Où en trouver**
+- J'en compte 245 BTS SIO en apprentissage dans mes sources (chiffres session 2025), répartis dans toute la France, en lycées et CFA.
+
+Tu me dis dans quelle ville ou région tu es, et je te cherche les BTS SIO en alternance près de chez toi ?
+
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=d35bd1a9a2 ===
+QUESTION DE L'ÉLÈVE :
+tu connais mon prénom ?
+
+--- RÉPONSE A ---
+Non, je ne connais pas ton prénom : il est renseigné à l'accueil et reste stocké sur ton appareil, il n'est jamais envoyé au serveur, donc je ne le vois pas dans notre conversation (Clairière). Ton profil ici est d'ailleurs vide pour l'instant : tu ne m'as encore rien dit de toi.
+
+Tu veux me dire comment tu t'appelles et ce que tu cherches comme orientation ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Non, je ne connais pas ton prénom : je ne sais de toi que ce que tu m'écris dans cette conversation, et tu ne m'as encore rien dit. Si tu veux me le dire, je le retiendrai pour nos échanges — et pendant qu'on y est, tu cherches quoi comme orientation ?
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=fcd7a4c9a2 ===
+QUESTION DE L'ÉLÈVE :
+je suis en bac pro CIEL près de Strasbourg, j'ai 13 de moyenne
+
+--- RÉPONSE A ---
+[tour précédent, élève] plus tard je veux bosser dans la cyber, je fais quoi après le bac ?
+[tour précédent, cet assistant] Plusieurs voies après le bac mènent à la cybersécurité : un BTS spécialisé en 2 ans, ou un parcours jusqu'au bac+5 (BUT ou licence, puis master cyber, ou école d'ingénieurs) — le métier d'expert en sécurité informatique se fait au niveau bac+5.
+
+**Le BTS CIEL, la voie directe en 2 ans**
+- BTS Cybersécurité, Informatique et réseaux, Électronique, option A « Informatique et réseaux » : 2 ans, le plus souvent en lycée. J'en ai trouvé 510 formations contenant « cyber » dans leur nom sur Parcoursup, et la grande majorité sont ce BTS.
+- Il forme directement à la cyber : les emplois visés en début de carrière incluent opérateur en cybersécurité, développeur de solutions de sécurité et intégrateur de solutions de sécurité (Légifrance).
+- La sélectivité varie énormément d'un lycée à l'autre : taux d'accès (part des candidats ayant reçu une proposition, session 2025) de 0 % à 100 % selon les fiches renseignées.
+
+**BUT ou licence, puis master cybersécurité (bac+5)**
+- BUT informatique : 3 ans en IUT ; licence informatique : 3 ans à l'université. Les deux mènent à un master.
+- J'ai trouvé 18 masters dont la mention contient « cybersécurité » sur MonMaster. Capacité d'accueil pour la campagne 2026 : master Cybersécurité à Caen (16 places), Informatique - Cybersécurité à Paris Cité (30 places), Cybersécurité - RSSI à Rennes (20 places).
+- Pour candidater à un master Cybersécurité, les licences compatibles citées par l'arrêté du 29/06/2026 incluent Informatique, Informatique-mathématiques et Mathématiques.
+- Il existe aussi une licence pro spécialité Cybersécurité, accessible après un bac+2 (BUT ou BTS) (Ministère de l'Enseignement supérieur).
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**L'école d'ingénieurs**
+- École d'ingénieurs avec prépa intégrée : 5 ans après le bac. L'expert en sécurité informatique se recrute au niveau bac+5, par un diplôme d'ingénieur avec spécialisation en sécurité informatique ou un master en informatique. Je n'ai pas de liste d'écoles spécialisées cyber dans mes sources pour l'instant.
+
+Tu es dans quelle ville ou région, pour que je te sorte les BTS CIEL option A et les BUT informatique proches de chez toi ?
+
+[bloc Sources : 3 références]
+
+Avec un bac pro CIEL, la voie la plus directe vers la cyber reste le **BTS CIEL option A « Informatique et réseaux »** — c'est la continuité de ce que tu fais — et il existe à Strasbourg même ; pour viser le bac+5 (niveau auquel on recrute les experts en sécurité informatique), tu pourras enchaîner ensuite sur une licence pro cybersécurité puis un master.
+
+**Le BTS CIEL option A près de chez toi** (places et taux d'accès = part des candidats ayant reçu une proposition, session 2025) :
+- BTS CIEL option A, Lycée Louis Couffignal, Strasbourg (1,3 km) : 12 places, taux d'accès 21 %. 4 candidats sur 10 pouvant recevoir une proposition étaient des terminales pro, et 42 % des admis étaient des bacs pro — la voie pro y est réelle. Gratuit (0 € de droits d'inscription 2026-2027). Poursuite d'études des diplômés de ce BTS dans ce lycée : 42 % (InserJeunes, promotions cumulées 2023-2024, sur le diplôme prédécesseur BTS SN option A).
+- BTS CIEL option A en apprentissage, Strasbourg Ynov Campus (1,1 km) : 20 places, gratuit pour l'apprenti.
+- BTS CIEL option A en apprentissage, lycée Charles de Foucauld, Schiltigheim (5,7 km) : 15 places, gratuit pour l'apprenti.
+- Hors Strasbourg : lycée Heinrich-Nessel, Haguenau (25,7 km) : 15 places, taux d'accès 51 % ; lycée Blaise Pascal, Colmar (62 km) : 24 places, taux d'accès 43 %.
+
+**Le BUT Informatique à côté de chez toi**
+- BUT Informatique, IUT d'Illkirch-Graffenstaden (4,7 km) : 96 places, taux d'accès 34 %, 178 € de droits d'inscription + 105 € de CVEC (2026-2027). Attention sur la fiche : parmi les candidats pouvant recevoir une proposition, 0 % de terminales pro, et 1 % des admis étaient des bacs pro en 2025 — la voie pro y est étroite cette année-là. Ton 13 de moyenne te situe bien, mais ce chiffre ne dit rien de ton dossier en particulier.
+- Chiffre national pour la mention BUT Informatique (toutes formations de France, promotion 2024) : 6 diplômés sur 10 en emploi salarié en France 12 mois après le diplôme.
+
+**Pour monter au bac+5 après le BTS**
+- Licence pro spécialité cybersécurité, accessible après un bac+2 (BTS ou BUT), puis master cybersécurité.
+- Je n'en trouve pas dans mes sources de master cybersécurité à moins de 200 km de Strasbourg ; au niveau national, j'en ai trouvé 18 (par exemple à Caen, Paris Cité, Rennes) — regarde la liste complète sur MonMaster.
+
+Tu veux que je cherche les poursuites concrètes après le BTS CIEL option A (licences pro cyber, écoles) ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Louis Couffignal, Strasbourg; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, Strasbourg Ynov Campus, Strasbourg; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, Lycée professionnel Charles De Foucauld, Schiltigheim; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée des métiers CFA Heinrich-Nessel, Haguenau; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Blaise Pascal, Colmar; BUT - Informatique, I.U.T. d'Illkirch, Illkirch-Graffenstaden
+
+--- RÉPONSE B ---
+[tour précédent, élève] plus tard je veux bosser dans la cyber, je fais quoi après le bac ?
+[tour précédent, cet assistant] Pour bosser dans la cyber, le plus sûr passe par des études d'informatique ou de réseaux, jusqu'au bac + 3 au minimum. Voici les métiers visés et les voies qui y mènent.
+
+**Les métiers et leur niveau d'accès**
+- Analyste SOC : accessible dès le bac + 3
+- Expert en sécurité informatique : bac + 5, souvent pour des informaticiens déjà confirmés
+- L'Onisep cite aussi l'architecte en cybersécurité et le gestionnaire de crise cyber.
+
+**Les voies après le bac**
+- **BUT (3 ans, en IUT)** : la voie la plus directe. Le BUT réseaux et télécommunications parcours cybersécurité (34 formations recensées) et le BUT informatique parcours déploiement d'applications communicantes et sécurisées (19 formations) sont cités par l'Onisep comme formations d'accès au métier d'analyste SOC.
+- **BTS CIEL (2 ans, en lycée)** : « Cybersécurité, Informatique et réseaux, ELectronique », avec une option informatique et réseaux ou électronique et réseaux. Il te faudra ensuite au moins une année de plus pour atteindre le niveau bac + 3 requis.
+- **Licence puis master (5 ans, à l'université)** : licence Informatique, Informatique-mathématiques ou Mathématiques, puis master Cybersécurité ou master Informatique — la voie classique vers les postes d'expert.
+- **École d'ingénieurs** : diplôme d'ingénieur avec spécialisation en sécurité informatique, accessible après 2 ans de classe préparatoire et les concours, ou directement après le bac dans une école à prépa intégrée (5 ans).
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+Dis-moi ta voie de bac (et tes spécialités si tu es en général) et la ville ou la zone où tu veux étudier, et je te liste les formations concrètes près de chez toi.
+
+[bloc Sources : 2 références]
+
+Avec ton bac pro CIEL, la suite la plus directe est le BTS CIEL : j'en trouve 6 autour de Strasbourg, et 3 BUT informatique ou réseaux à moins de 100 km.
+
+Partout ci-dessous, le taux d'accès mesure la part des candidats qui ont reçu une proposition (session 2025), et les places sont celles de la session 2025.
+
+**BTS CIEL (2 ans) autour de Strasbourg**
+- Option A « Informatique et réseaux », la plus tournée vers la cyber :
+  - Lycée Louis Couffignal, Strasbourg : 12 places, taux d'accès 21 %
+  - Lycée des métiers CFA Heinrich-Nessel, Haguenau : 15 places, taux d'accès 51 %
+  - En apprentissage : Lycée professionnel Charles De Foucauld, Schiltigheim : 15 places ; Strasbourg Ynov Campus : 20 places
+- Option B « Électronique et réseaux » : Louis Couffignal, Strasbourg : 12 places, 21 % ; Heinrich-Nessel, Haguenau : 15 places, 58 %
+
+**BUT (3 ans) à moins de 100 km**
+- BUT Informatique, IUT d'Illkirch : 96 places, taux d'accès 34 %
+- BUT Réseaux et télécommunications, IUT de Colmar : 70 places, taux d'accès 52 % — le plus proche en réseaux, il n'y en a pas à moins de 50 km de Strasbourg
+- BUT Informatique, IUT de Saint-Dié-des-Vosges : 52 places, taux d'accès 69 %
+
+**Pour choisir**
+- Le BTS te laisse à bac + 2 : pour le niveau bac + 3 de l'analyste SOC, prévois une année de plus après ; le BUT t'y amène directement.
+- Le taux d'accès ne dit rien de ton dossier : ta moyenne de 13 situe ton niveau, elle ne fait pas un verdict.
+
+Je n'ai pas pu ouvrir le détail des fiches (part de bacs pro parmi les admis, coût, alternance) : en attendant, tout est sur les fiches Parcoursup.
+
+Tu veux que je lise en détail celles qui t'intéressent ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Louis Couffignal, Strasbourg; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée des métiers CFA Heinrich-Nessel, Haguenau; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, Lycée professionnel Charles De Foucauld, Schiltigheim; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, Strasbourg Ynov Campus, Strasbourg; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux, Lycée Louis Couffignal, Strasbourg; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux, Lycée des métiers CFA Heinrich-Nessel, Haguenau; BUT - Informatique, I.U.T. d'Illkirch, Illkirch-Graffenstaden; BUT - Réseaux et télécommunications, I.U.T. de Colmar, Colmar; BUT - Informatique, I.U.T de Saint Dié - Université de Lorraine, Saint-Dié-des-Vosges
+
+=== TACHE oid=bcc99d776f ===
+QUESTION DE L'ÉLÈVE :
+j'adore les maths mais je sais pas du tout quoi faire après le bac
+
+--- RÉPONSE A ---
+Aimer les maths ouvre beaucoup de voies : après le bac, quatre grandes familles de formations y mènent, vers des métiers aussi différents que la data, l'actuariat, l'ingénierie ou l'enseignement.
+
+**Les grandes voies**
+- Licence Mathématiques, 3 ans à l'université, puis master 2 ans : la voie la plus directe.
+- CPGE MPSI, 2 ans en lycée, très exigeante en maths, puis les concours des écoles d'ingénieurs.
+- BUT Science des données, 3 ans en IUT : les maths appliquées aux données et à l'informatique.
+- École d'ingénieurs avec prépa intégrée, 5 ans après le bac.
+
+**Les métiers que ça ouvre** (conditions d'accès selon l'Onisep, pas le devenir des diplômés)
+- Data scientist : recruté au niveau bac + 5, via un master de maths, statistiques ou science des données.
+- Actuaire : via un master Actuariat.
+- Statisticien/ne et biostatisticien/ne : niveau bac + 3.
+- Data manager, ingénieur/e financier/ère, démographe : via des masters de maths appliquées.
+- Professeur/e de maths : après la licence, concours du CAPES, puis master MEEF.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+J'en ai trouvé 413 formations dans le domaine des maths dans mes sources, du BTS à la CPGE ; leur taux d'accès (session 2025, part des candidats ayant reçu une proposition, pas une chance d'admission) va de 0 % à 100 % selon les établissements.
+
+Tu es en quelle voie de bac, avec quelles spécialités ? Tu cherches dans quelle ville ou région ?
+
+Tu veux que je te sorte les formations en maths concrètes près de chez toi ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Aimer les maths t'ouvre plusieurs grandes voies après le bac, très différentes l'une de l'autre. Voici les principales :
+
+**Les grandes voies**
+- **Licence de mathématiques** : 3 ans à l'université, puis master (2 ans). La voie la plus « pure », qui mène à la recherche, à l'enseignement, ou vers la data et la finance.
+- **Classe préparatoire scientifique** (MPSI, MP2I) : 2 ans très intensifs en lycée, puis les concours des écoles d'ingénieurs. C'est la voie la plus exigeante, taillée pour les profils qui aiment les maths abstraites.
+- **École d'ingénieurs avec prépa intégrée** : 5 ans après le bac, sans concours après la prépa, mais souvent sélective à l'entrée.
+- **BUT** (3 ans, en IUT) ou **BTS** (2 ans) : plus concrets, avec des maths appliquées — informatique, statistiques, data.
+- **Licence éco-gestion ou informatique** : si tu aimes les maths mais tournées vers l'économie, la finance ou le numérique.
+
+**Ce qui les distingue**
+- L'université prend large, la prépa et les écoles trient sur le dossier.
+- La licence garde toutes les portes ouvertes (recherche, enseignement, master spécialisé) ; le BUT mène plus vite à l'emploi.
+- La prépa ne mène à aucun métier directement : elle prépare des concours.
+
+Pour t'aider à y voir plus clair : qu'est-ce qui te plaît le plus dans les maths — les maths pour elles-mêmes, ou les maths appliquées (informatique, finance, data, physique) ? Et tu es en terminale générale, avec quelles spécialités ?
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=b119bbad63 ===
+QUESTION DE L'ÉLÈVE :
+et niveau prix ça donne quoi sur 5 ans ?
+
+--- RÉPONSE A ---
+[tour précédent, élève] je suis en terminale a Créteil, spé maths physique, 14 de moyenne. Epita ou Efrei ou la fac ? j'ai vu que l'epita prend presque tout le monde c'est louche
+[tour précédent, cet assistant] Ce taux élevé n'est pas louche, et ce n'est pas « presque tout le monde admis » : le taux d'accès, c'est la part des candidats qui ont reçu une proposition — pas la part des admis, ni des inscrits. Sur une école privée payante, beaucoup de candidats reçoivent une proposition puis renoncent à cause du coût, ce qui fait monter ce chiffre.
+
+**EPITA, Le Kremlin-Bicêtre — école d'ingénieurs privée**
+- Formation d'ingénieur Bac+5, privée, sélective, sans alternance (session 2025)
+- Taux d'accès (session 2025) : 83 % sur la voie bac général, 240 places ; 67 % sur une seconde voie, 86 places
+- 81 % des admis viennent de ton académie (session 2025)
+- Insertion, promotion 2024 (InserSup), part des diplômés en emploi salarié en France : 7 sur 10 à 12 mois (69,69 %)
+- Coût : non publié dans mes sources. Les établissements privés fixent librement leurs droits d'inscription (Service-public.fr) : demande le tarif 2026-2027 directement à l'école.
+
+**EFREI Paris, Villejuif — école d'ingénieurs privée**
+- Formation d'ingénieur Bac+5, bacs généraux 2 sciences, privée, sélective, sans alternance (session 2025)
+- Taux d'accès (session 2025) : 85 % (180 places), 86 % (120 places), 88 % (30 places) ; une autre voie affiche 69 %
+- Insertion, promotion 2024 (InserSup), part des diplômés en emploi salarié en France : 2 sur 3 à 12 mois (66,55 %), 7 sur 10 à 18 mois (71,62 %)
+- Coût : non publié dans mes sources, même démarche que pour l'EPITA.
+
+**La fac à Créteil — UPEC, à 0,7 km**
+- Licence informatique, publique, non sélective : 58 places, taux d'accès 12 % (session 2025), soit 1 candidat sur 8 a reçu une proposition ; 480 candidats sur 4091 avaient postulé. Quand les candidatures dépassent les places, l'université prononce les inscriptions au regard du dossier.
+- Double licence maths-informatique, sélective : 24 places, taux d'accès 34 % (session 2025), soit 1 sur 3
+- Coût 2026-2027 : 178 € de droits d'inscription et 105 € de CVEC
+- Insertion : aucun taux publié pour cette formation (17 sortants, effectif trop faible). Chiffre national, toutes licences informatique de France, promotion 2024 : près de 4 sur 10 diplômés en emploi salarié à 12 mois (37,92 %) — ce n'est pas le chiffre de l'UPEC.
+
+Avec 14 de moyenne et maths-physique, aucune de ces trois voies ne te ferme la porte. La vraie différence : l'école d'ingénieurs avec prépa intégrée dure 5 ans après le bac et coûte cher ; la licence dure 3 ans à la fac, puis tu continues en master (2 ans).
+
+Tu veux que je regarde les doubles licences maths-informatique des autres universités autour de Paris pour comparer avec celle de l'UPEC ?
+
+[bloc Sources : 1 références]
+
+À la fac, compte 283 € par an (178 € de droits d'inscription + 105 € de CVEC, année 2026-2027), soit environ 850 € sur les 3 ans de licence. Pour l'EPITA et l'EFREI, je n'ai aucun tarif dans mes sources.
+
+**La fac à l'UPEC, sur 5 ans**
+- Licence informatique : 178 € de droits d'inscription annuels + 105 € de CVEC (2026-2027), soit 283 € par an et environ 850 € sur les 3 ans
+- Master (2 ans) : je n'ai pas lu son montant 2026-2027 dans mes sources — regarde la fiche MonMaster du master que tu vises à l'UPEC ; si le barème est le même que la licence, 5 ans reviennent à environ 1 400 €
+
+**EPITA et EFREI : le tarif n'est pas dans mes sources**
+- Coût non publié pour ces formations (fiches Parcoursup, session 2025) : ni l'EPITA ni l'EFREI n'affichent de frais de scolarité dans mes sources
+- Ces formations n'existent pas en alternance (session 2025), donc pas de salaire d'apprenti pour alléger la facture
+- Demande le tarif 2026-2027 directement à chaque école : c'est sur son propre site qu'elle publie ses frais de scolarité
+
+Tu veux que je compare l'insertion des diplômés ingénieurs EPITA/EFREI avec celle du master informatique de l'UPEC ?
+Cartes de fiches affichées sous la réponse : Licence - Informatique, Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12), Créteil; Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre; Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif
+
+--- RÉPONSE B ---
+[tour précédent, élève] je suis en terminale a Créteil, spé maths physique, 14 de moyenne. Epita ou Efrei ou la fac ? j'ai vu que l'epita prend presque tout le monde c'est louche
+[tour précédent, cet assistant] Je n'ai pas pu terminer ma réponse à temps. Voici ce que j'ai déjà vérifié dans les données officielles :
+
+- **Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre**
+  - Part des terminales générales parmi les candidats pouvant recevoir une proposition (2025) : 100 %
+  - Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des terminales technologiques parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des admis dès l'ouverture de la phase principale (2025) : 77 %
+  - Part de boursiers (2025) : 9 %
+  - Part de filles (2025) : 11 %
+  - Part d'admis de la même académie (2025) : 81 %
+  - Part mention assez bien (2025) : 41 %
+  - Part mention bien (2025) : 36 %
+  - Part sans mention (2025) : 11 %
+  - Part mention très bien (2025) : 12 %
+  - Part mention très bien avec félicitations (2025) : 0 %
+  - Part de néo-bacheliers (2025) : 100 %
+  - Places (2025) : 240 places
+  - Taux d'accès (2025) : 83 %
+  - Candidats en phase principale (2024) : 2965
+  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 56,8 %
+  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 69,69 %
+  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 69,29 %
+  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 508
+  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 25
+- **Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre**
+  - Part des terminales générales parmi les candidats pouvant recevoir une proposition (2025) : 100 %
+  - Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des terminales technologiques parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des admis dès l'ouverture de la phase principale (2025) : 86 %
+  - Part de boursiers (2025) : 2 %
+  - Part de filles (2025) : 32 %
+  - Part d'admis de la même académie (2025) : 59 %
+  - Part mention assez bien (2025) : 20 %
+  - Part mention bien (2025) : 59 %
+  - Part sans mention (2025) : 2 %
+  - Part mention très bien (2025) : 16 %
+  - Part mention très bien avec félicitations (2025) : 3 %
+  - Part de néo-bacheliers (2025) : 98 %
+  - Places (2025) : 86 places
+  - Taux d'accès (2025) : 67 %
+  - Candidats en phase principale (2024) : 1782
+  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 56,8 %
+  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 69,69 %
+  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 69,29 %
+  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 508
+  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 25
+- **Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre**
+  - Part des terminales générales parmi les candidats pouvant recevoir une proposition (2025) : 100 %
+  - Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des terminales technologiques parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des admis dès l'ouverture de la phase principale (2025) : 65 %
+  - Part de boursiers (2025) : 10 %
+  - Part de filles (2025) : 16 %
+  - Part d'admis de la même académie (2025) : 78 %
+  - Part mention assez bien (2025) : 33 %
+  - Part mention bien (2025) : 17 %
+  - Part sans mention (2025) : 48 %
+  - Part mention très bien (2025) : 2 %
+  - Part mention très bien avec félicitations (2025) : 0 %
+  - Part de néo-bacheliers (2025) : 100 %
+  - Places (2025) : 65 places
+  - Taux d'accès (2025) : 85 %
+  - Candidats en phase principale (2024) : 1569
+  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 56,8 %
+  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 69,69 %
+  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 69,29 %
+  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 508
+  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 25
+- **Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif**
+  - Part des terminales générales parmi les candidats pouvant recevoir une proposition (2025) : 100 %
+  - Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des terminales technologiques parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des admis dès l'ouverture de la phase principale (2025) : 26 %
+  - Part de boursiers (2025) : 6 %
+  - Part de filles (2025) : 11 %
+  - Part d'admis de la même académie (2025) : 84 %
+  - Part mention assez bien (2025) : 38 %
+  - Part mention bien (2025) : 34 %
+  - Part sans mention (2025) : 22 %
+  - Part mention très bien (2025) : 6 %
+  - Part mention très bien avec félicitations (2025) : 0 %
+  - Part de néo-bacheliers (2025) : 100 %
+  - Places (2025) : 180 places
+  - Taux d'accès (2025) : 85 %
+  - Candidats en phase principale (2024) : 3761
+  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 53,37 %
+  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 66,55 %
+  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 71,62 %
+  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 592
+  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 63
+- **Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif**
+  - Part des terminales générales parmi les candidats pouvant recevoir une proposition (2025) : 100 %
+  - Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des terminales technologiques parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des admis dès l'ouverture de la phase principale (2025) : 0 %
+  - Part de boursiers (2025) : 0 %
+  - Part de filles (2025) : 25 %
+  - Part d'admis de la même académie (2025) : 75 %
+  - Part mention assez bien (2025) : 25 %
+  - Part mention bien (2025) : 25 %
+  - Part sans mention (2025) : 25 %
+  - Part mention très bien (2025) : 25 %
+  - Part mention très bien avec félicitations (2025) : 0 %
+  - Part de néo-bacheliers (2025) : 100 %
+  - Places (2025) : 30 places
+  - Taux d'accès (2025) : 69 %
+  - Candidats en phase principale (2024) : 1783
+  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 53,37 %
+  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 66,55 %
+  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 71,62 %
+  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 592
+  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 63
+- **Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif**
+  - Part des terminales générales parmi les candidats pouvant recevoir une proposition (2025) : 100 %
+  - Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des terminales technologiques parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des admis dès l'ouverture de la phase principale (2025) : 41 %
+  - Part de boursiers (2025) : 4 %
+  - Part de filles (2025) : 17 %
+  - Part d'admis de la même académie (2025) : 76 %
+  - Part mention assez bien (2025) : 40 %
+  - Part mention bien (2025) : 36 %
+  - Part sans mention (2025) : 10 %
+  - Part mention très bien (2025) : 15 %
+  - Part mention très bien avec félicitations (2025) : 0 %
+  - Part de néo-bacheliers (2025) : 100 %
+  - Places (2025) : 120 places
+  - Taux d'accès (2025) : 86 %
+  - Candidats en phase principale (2024) : 2136
+  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 53,37 %
+  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 66,55 %
+  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 71,62 %
+  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 592
+  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 63
+- **Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif**
+  - Part des terminales générales parmi les candidats pouvant recevoir une proposition (2025) : 100 %
+  - Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des terminales technologiques parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des admis dès l'ouverture de la phase principale (2025) : 12 %
+  - Part de boursiers (2025) : 6 %
+  - Part de filles (2025) : 65 %
+  - Part d'admis de la même académie (2025) : 76 %
+  - Part mention assez bien (2025) : 47 %
+  - Part mention bien (2025) : 24 %
+  - Part sans mention (2025) : 29 %
+  - Part mention très bien (2025) : 0 %
+  - Part mention très bien avec félicitations (2025) : 0 %
+  - Part de néo-bacheliers (2025) : 100 %
+  - Places (2025) : 30 places
+  - Taux d'accès (2025) : 88 %
+  - Candidats en phase principale (2024) : 1547
+  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 53,37 %
+  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 66,55 %
+  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 71,62 %
+  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 592
+  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 63
+- **Licence - Informatique, Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12), Créteil**
+  - Candidats ayant choisi d'intégrer la formation (2025) : 56
+  - Candidats ayant postulé (2025) : 4091
+  - Candidats ayant pu recevoir une proposition d'admission (2025) : 480
+  - CVEC : 105 €
+  - Droits d'inscription annuels : 178 €
+  - Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France) (national) : 37,92 %
+  - Diplômés qui poursuivent leurs études, chiffre national (toutes les formations de cette mention en France) (national) : 3855
+  - Diplômés sortis des études, chiffre national (toutes les formations de cette mention en France) (national) : 472
+  - Part des terminales générales parmi les candidats pouvant recevoir une proposition (2025) : 100 %
+  - Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des terminales technologiques parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des admis dès l'ouverture de la phase principale (2025) : 2 %
+  - Part de boursiers (2025) : 17 %
+  - Part de filles (2025) : 3 %
+  - Part d'admis de la même académie (2025) : 90 %
+  - Part mention assez bien (2025) : 55 %
+  - Part mention bien (2025) : 7 %
+  - Part sans mention (2025) : 38 %
+  - Part mention très bien (2025) : 0 %
+  - Part mention très bien avec félicitations (2025) : 0 %
+  - Part de néo-bacheliers (2025) : 100 %
+  - Places (2025) : 58 places
+  - Répartition des admis, autres diplômes (2025) : 0 %
+  - Répartition des admis, bac général (2025) : 100 %
+  - Répartition des admis, bac professionnel (2025) : 0 %
+  - Répartition des admis, bac technologique (2025) : 0 %
+  - Taux d'accès (2025) : 12 %
+  - Candidats en phase principale (2024) : 2543
+
+Repose-moi la question, ou précise-la (une formation, une ville), et je reprends.
+
+**Ce que j'ai vérifié**
+- EPITA : 10 formations trouvées, 3 lues — les formations d'ingénieur Bac+5 de Paris. Non lues : les Bac+3 et les campus de Lyon, Rennes et Strasbourg.
+- Efrei : 13 formations trouvées, 4 lues — les formations d'ingénieur Bac+5 de Paris, bacs généraux - 2 sciences. Non lues : les Bac+3, les bachelors, Bordeaux et les parcours 1 science ou bacs technologiques.
+- UPEC : une dizaine de licences sorties par la recherche (et d'autres non montrées), 1 lue — la licence informatique.
+
+**Prix à la fac (licence info, UPEC)**
+- Pour les 2 ans de master, je n'ai pas les droits dans mes sources : regarde le tableau des droits 2026-2027 sur service-public.fr ou le site de l'UPEC.
+- Si tu es boursier, tu peux demander l'exonération de la CVEC (Service-public.fr).
+
+**Prix à EPITA et l'Efrei**
+- Sur les 7 fiches d'ingénieur lues, le coût n'est pas publié dans mes sources : les frais annuels sont sur epita.fr et efrei.fr, à compter sur les 5 ans du diplôme, plus les frais de dossier éventuels.
+- La CVEC de 105 € (2026-2027) s'ajoute aussi : elle concerne tout étudiant en formation initiale dans un établissement d'enseignement supérieur (Service-public.fr).
+- Sur ces 7 fiches, aucune n'existe en alternance (session 2025) ; je n'ai pas vérifié les formations non lues de ce point de vue.
+
+Tu veux que je lise les autres formations des deux écoles (Bac+3, autres campus) pour voir si certaines publient leur coût ou existent en alternance ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre; Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre; Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre; Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; Licence - Informatique, Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12), Créteil
+
+=== TACHE oid=2b10bac7e4 ===
+QUESTION DE L'ÉLÈVE :
+plus tard je veux bosser dans la cyber, je fais quoi après le bac ?
+
+--- RÉPONSE A ---
+Pour bosser dans la cyber, le plus sûr passe par des études d'informatique ou de réseaux, jusqu'au bac + 3 au minimum. Voici les métiers visés et les voies qui y mènent.
+
+**Les métiers et leur niveau d'accès**
+- Analyste SOC : accessible dès le bac + 3
+- Expert en sécurité informatique : bac + 5, souvent pour des informaticiens déjà confirmés
+- L'Onisep cite aussi l'architecte en cybersécurité et le gestionnaire de crise cyber.
+
+**Les voies après le bac**
+- **BUT (3 ans, en IUT)** : la voie la plus directe. Le BUT réseaux et télécommunications parcours cybersécurité (34 formations recensées) et le BUT informatique parcours déploiement d'applications communicantes et sécurisées (19 formations) sont cités par l'Onisep comme formations d'accès au métier d'analyste SOC.
+- **BTS CIEL (2 ans, en lycée)** : « Cybersécurité, Informatique et réseaux, ELectronique », avec une option informatique et réseaux ou électronique et réseaux. Il te faudra ensuite au moins une année de plus pour atteindre le niveau bac + 3 requis.
+- **Licence puis master (5 ans, à l'université)** : licence Informatique, Informatique-mathématiques ou Mathématiques, puis master Cybersécurité ou master Informatique — la voie classique vers les postes d'expert.
+- **École d'ingénieurs** : diplôme d'ingénieur avec spécialisation en sécurité informatique, accessible après 2 ans de classe préparatoire et les concours, ou directement après le bac dans une école à prépa intégrée (5 ans).
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+Dis-moi ta voie de bac (et tes spécialités si tu es en général) et la ville ou la zone où tu veux étudier, et je te liste les formations concrètes près de chez toi.
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Plusieurs voies après le bac mènent à la cybersécurité : un BTS spécialisé en 2 ans, ou un parcours jusqu'au bac+5 (BUT ou licence, puis master cyber, ou école d'ingénieurs) — le métier d'expert en sécurité informatique se fait au niveau bac+5.
+
+**Le BTS CIEL, la voie directe en 2 ans**
+- BTS Cybersécurité, Informatique et réseaux, Électronique, option A « Informatique et réseaux » : 2 ans, le plus souvent en lycée. J'en ai trouvé 510 formations contenant « cyber » dans leur nom sur Parcoursup, et la grande majorité sont ce BTS.
+- Il forme directement à la cyber : les emplois visés en début de carrière incluent opérateur en cybersécurité, développeur de solutions de sécurité et intégrateur de solutions de sécurité (Légifrance).
+- La sélectivité varie énormément d'un lycée à l'autre : taux d'accès (part des candidats ayant reçu une proposition, session 2025) de 0 % à 100 % selon les fiches renseignées.
+
+**BUT ou licence, puis master cybersécurité (bac+5)**
+- BUT informatique : 3 ans en IUT ; licence informatique : 3 ans à l'université. Les deux mènent à un master.
+- J'ai trouvé 18 masters dont la mention contient « cybersécurité » sur MonMaster. Capacité d'accueil pour la campagne 2026 : master Cybersécurité à Caen (16 places), Informatique - Cybersécurité à Paris Cité (30 places), Cybersécurité - RSSI à Rennes (20 places).
+- Pour candidater à un master Cybersécurité, les licences compatibles citées par l'arrêté du 29/06/2026 incluent Informatique, Informatique-mathématiques et Mathématiques.
+- Il existe aussi une licence pro spécialité Cybersécurité, accessible après un bac+2 (BUT ou BTS) (Ministère de l'Enseignement supérieur).
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**L'école d'ingénieurs**
+- École d'ingénieurs avec prépa intégrée : 5 ans après le bac. L'expert en sécurité informatique se recrute au niveau bac+5, par un diplôme d'ingénieur avec spécialisation en sécurité informatique ou un master en informatique. Je n'ai pas de liste d'écoles spécialisées cyber dans mes sources pour l'instant.
+
+Tu es dans quelle ville ou région, pour que je te sorte les BTS CIEL option A et les BUT informatique proches de chez toi ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : CYBERSECURITE, Université de Caen Normandie, Caen; CYBERSECURITE - M1 Responsable de la sécurité des systèmes d'information (RSSI), Université de Rennes, Rennes

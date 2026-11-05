@@ -1,0 +1,570 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, deux réponses, A et B, à la même question. Elles viennent de deux assistants dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées quand on les connaît.
+
+La question unique à laquelle tu réponds : **si cet élève ne recevait qu'une seule de ces deux réponses, laquelle préférerait-on qu'il reçoive, pour de vrai ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Critères, à comparer un par un (A, B, ou = si aucun écart qui compterait pour l'élève) :
+1. `reponse` : répond-elle à ce qui est vraiment demandé, dès les premières lignes, en tenant compte de sa situation (niveau, âge, ville, contraintes, ce qu'il a déjà dit) ? Une réponse à côté, ou faite pour un lycéen de terminale alors que la personne est en BTS ou en reprise d'études, perd ici.
+2. `justesse` : le fond est-il juste ? Formations qui existent, procédures exactes, chiffres bien lus, pas de contradiction interne, pas d'affirmation sans appui présentée comme sûre.
+3. `decision` : aide-t-elle à choisir ? Ce qui distingue les voies, à qui chacune convient, la prochaine étape concrète. Une liste de chiffres sans tri n'aide pas à décider.
+4. `completude` : les éléments dont il a besoin sont-ils là ? L'évidence manque-t-elle (la formation demandée, la voie la plus courante, l'étape après le diplôme) ? Renoncer sur une question standard perd ici.
+5. `clarte` : un jeune de 17 ans la comprend-il du premier coup ? Français correct, phrases finies, pas de mots internes (« ma recherche n'a rien rendu », « ce qui ressort », « mes sources » répété jusqu'à gêner), longueur à la mesure de la question.
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus. Entre deux réponses également justes, la plus courte gagne.
+- **Le ton ou le style d'un assistant n'est pas un critère**, sauf s'il gêne la lecture. Ne cherche pas à deviner qui a écrit quoi, et ne favorise pas une réponse parce qu'elle te ressemble.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que cet assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir. Il ne dit rien des autres chiffres, qui peuvent être mal lus ou hors sujet.
+- Une réponse courte de secours (« je n'ai pas pu terminer à temps ») est une vraie réponse pour l'élève : juge-la telle quelle.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Verdict global : `A++` (A nettement mieux : un conseiller refuserait d'envoyer B), `A+` (A mieux, écart réel), `=` (aucun écart qui changerait quelque chose pour l'élève), `B+`, `B++`. Réserve `=` à ce qui se vaut vraiment : ne le prends pas pour éviter de trancher, ne tranche pas pour éviter de le prendre.
+
+Défauts : pour CHAQUE réponse, liste ses défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","verdict":"A++|A+|=|B+|B++","criteres":{"reponse":"A|B|=","justesse":"A|B|=","decision":"A|B|=","completude":"A|B|=","clarte":"A|B|="},"raison":"une phrase, ce qui fait la différence pour l'élève","defauts_A":[{"type":"...","gravite":"...","citation":"...","explication":"..."}],"defauts_B":[]}]
+
+TACHES : 8, oid dans l'ordre : 36efb83234, 6395769217, 31191d5a16, ac77180946, dd6dc2784d, 576766b9a4, d7e5a64eaf, a191d1b122
+
+=== TACHE oid=36efb83234 ===
+QUESTION DE L'ÉLÈVE :
+je veux travailler dans la santé mais pas être médecin, c'est quoi mes options ?
+
+--- RÉPONSE A ---
+Sans être médecin, tu as trois grandes familles : les métiers du soin et de la rééducation (infirmier, masseur-kinésithérapeute, ergothérapeute...), les professions santé plus longues (sage-femme, pharmacien, dentiste), et les filières courtes en BTS ou BUT. La plupart se prennent directement après le bac, sur dossier via Parcoursup.
+
+**Soigner et rééduquer (paramédical)**
+- Des diplômes d'État en 3 ans, en instituts de formation ; il faut le bac et 17 ans au moins au 31 décembre de l'année d'entrée (Légifrance).
+- Infirmier : le DE, obligatoire pour exercer, se prépare en 3 ans en IFSI, sélection sur dossier via Parcoursup.
+- Ergothérapeute : DE en 3 ans en IFE, grade licence ; sur dossier via Parcoursup après le bac, ou après une 1re année PASS ou LAS.
+- Masseur-kinésithérapeute : métier réglementée, il faut le DE ; on entre en 2e année de la filière, après un PASS, une LAS (licence avec au moins 10 crédits santé) ou une passerelle. Après une 1re année validée de licence sciences ou STAPS, les 10 crédits santé ne sont pas exigés, si cette licence est un parcours d'accès à la kiné.
+- Mêmes conditions d'admission pour les DE de pédicure-podologue, psychomotricien, manipulateur d'électroradiologie médicale, orthophoniste et orthoptiste (Légifrance).
+- Côté imagerie, s'ajoute le diplôme de technicien supérieur en imagerie médicale et radiologie thérapeutique : grade licence, 3 ans, 180 crédits (Légifrance).
+
+**Sage-femme, pharmacien, dentiste**
+- Aujourd'hui, on y accède après un PASS ou une LAS ; à ta rentrée 2027, une réforme annoncée (pas encore en vigueur) doit remplacer ce système par un cursus unique couvrant médecine, maïeutique, odontologie, pharmacie et kinésithérapie (Service-public.fr).
+- Pour la kiné, le ministère annonce une « licence portail santé », mais aucun texte n'était publié au 10/10/2026 : les règles de 2027 ne sont pas encore connues.
+
+**Filières courtes : BTS et BUT**
+- Diététicien : BTS diététique et nutrition (2 ans) ou BUT génie biologique, parcours diététique et nutrition (3 ans), après un bac général avec spécialités scientifiques ou un bac ST2S ; après le BTS, poursuite possible en licence professionnelle ou 3e année de BUT.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+Je n'ai pas pu détailler toutes les pistes cette fois : il en existe d'autres dans la santé, dis-moi ce qui t'attire et je creuserai. Qu'est-ce qui te tente le plus : soigner au quotidien, rééduquer, l'imagerie, la nutrition, ou autre chose ? Et tu prépares quel bac, avec quelles spécialités ?
+
+[bloc Sources : 9 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+En dehors de la médecine, la santé t'ouvre deux grandes familles de formations : les diplômes d'État paramédicaux, accessibles directement après le bac sur Parcoursup, et les autres filières des études de santé (maïeutique, pharmacie, odontologie) via le PASS ou la LAS.
+
+**Les diplômes d'État paramédicaux, accessibles dès le bac**
+- Diplôme d'État d'infirmier : 3 ans en IFSI, accessible avec le bac et 17 ans au moins au 31 décembre de l'année d'entrée (Légifrance). J'en trouve 344 dans mes sources.
+- Pédicure-podologue, ergothérapeute, psychomotricien, manipulateur d'électroradiologie médicale : même condition d'accès, le bac et 17 ans au 31 décembre (Légifrance).
+- Mes sources recensent aussi, en formations santé post-bac : orthophoniste (22), orthoptiste (21), audioprothésiste (11), technicien de laboratoire médical (3) et DTS imagerie médicale et radiologie thérapeutique (36).
+- Masso-kinésithérapie : l'admission en institut se fait selon des modalités fixées par convention entre l'institut et des universités, en fonction du parcours antérieur, et au plus 50 % des places d'un institut peuvent être ouvertes à certains parcours (Légifrance) ; les titulaires d'une licence (sciences, technologies, santé, ou STAPS) ou de certains diplômes paramédicaux peuvent être admis avec dispense d'une partie du cursus.
+
+**Les autres filières des études de santé (hors médecine)**
+- En 2026-2027, la maïeutique (sage-femme), l'odontologie et la pharmacie se rejoignent via le PASS ou la LAS, comme la médecine.
+- Pour une entrée à la rentrée 2027, une réforme est annoncée (pas encore en vigueur) : le PASS et la LAS seraient remplacés par un cursus unique commun aux 5 filières (médecine, maïeutique, odontologie, pharmacie, kinésithérapie), organisé en 3 blocs, avec deux candidatures possibles, en fin de 1re et de 2e année (Service-public.fr).
+
+**Coût et sélectivité (session 2025, sur les 1329 formations santé de mes sources)**
+- Coût de scolarité annuel : de 150 € à 11 780 € (91 formations renseignées).
+- Taux d'accès : de 2 % à 100 % (1325 renseignées). C'est la part des candidats qui ont reçu une proposition, pas une chance d'être admis.
+
+**Une passerelle à connaître**
+- Depuis une formation paramédicale de 3 ans minimum, tu peux candidater aux études de médecine, pharmacie, odontologie ou maïeutique dès 60 crédits ECTS validés (Ministère de l'Enseignement supérieur).
+
+Quelle est ta voie de bac et quelles sont tes spécialités ?
+Dans quelle ville ou région aimerais-tu étudier ?
+
+Tu veux que je te sorte les formations d'infirmier ou de kinésithérapie près de chez toi ?
+
+[bloc Sources : 8 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=6395769217 ===
+QUESTION DE L'ÉLÈVE :
+Compare-moi la PASS de Clermont et celle de Lyon
+
+--- RÉPONSE A ---
+Les deux PASS sont publiques et suivent les mêmes règles, mais elles diffèrent sur trois points : Lyon 1 (à Villeurbanne) propose 10 options contre 8 à Clermont Auvergne, elle permet en plus de candidater en kinésithérapie, et ses capacités sont bien plus grandes.
+
+**Si tu entres en 2027**
+Le ministère annonce une « licence portail santé » (3 blocs, deux candidatures en fin de L1 et de L2) qui remplacerait PASS et LAS pour une entrée en 1re année à la rentrée 2027. Mesure annoncée : aucun texte publié au Journal officiel au 10/10/2026, donc l'offre et les règles de 2027 ne sont pas encore connues. Les chiffres ci-dessous sont ceux des PASS actuelles.
+
+**Ce qui les distingue**
+- Établissements : Université Clermont Auvergne, à Clermont-Ferrand ; Université Claude Bernard Lyon 1, à Villeurbanne.
+- Options à Clermont : Chimie, Biologie, Mathématiques, Droit, Psychologie, Physique-Sciences pour l'Ingénieur, Économie et Gestion, Histoire-Philosophie-Lettres.
+- Options à Lyon : Physique, Mécanique, Chimie, Mathématiques, Sciences de la Vie et Humanités, Droit, Sciences du Vivant et Environnement, Sciences pour la santé, STAPS, Fondamentaux pour l'ingénierie (Électronique, Énergie Électrique, Automatique).
+- Kinésithérapie : la PASS de Lyon permet de candidater en Maïeutique, Médecine, Odontologie, Pharmacie et Kinésithérapie ; celle de Clermont en Maïeutique, Médecine, Odontologie et Pharmacie seulement.
+- À Lyon, deux options sont portées par des partenaires : Droit par l'Université Lyon 3, Sciences de la Vie et Humanités par l'Institut Catholique de Lyon.
+
+**Chiffres par option — places (capacités), candidats ayant postulé en phase principale, taux d'accès (part des candidats qui ont reçu une proposition), session 2025**
+
+À Clermont-Ferrand :
+- Biologie : 120 places, 4048 candidats, taux d'accès 14 %
+- Chimie : 80 places, 3024 candidats, 40 %
+- Mathématiques : 80 places, 2206 candidats, 35 %
+- Physique et Sciences pour l'Ingénieur : 80 places, 1756 candidats, 33 %
+- Économie et Gestion : 80 places, 1891 candidats, 23 %
+- Droit : 40 places, 1957 candidats, 35 %
+- Psychologie : 40 places, 3208 candidats, 7 %
+- Histoire, Philosophie, Lettres : 40 places, 1263 candidats, 37 %
+
+À Lyon :
+- Sciences du Vivant et Environnement : 710 places, 8615 candidats, 29 %
+- Chimie : 325 places, 8023 candidats, 21 %
+- Physique : 195 places, 5973 candidats, 35 %
+- Sciences de la Vie et Humanités : 100 places, 7516 candidats, 19 %
+- Droit : 75 places, 5472 candidats, 19 %
+- STAPS : 60 places, 6335 candidats, 12 %
+- Sciences pour la santé : 40 places, 10 887 candidats, 5 %
+- Mécanique : 35 places, 3555 candidats, 34 %
+- Mathématiques : 35 places, 5637 candidats, 16 %
+- Fondamentaux pour l'ingénierie EEEA : 35 places, 3522 candidats, 35 %
+
+À Lyon, ces taux sont plutôt restés stables de 2023 à 2025. À Clermont, plusieurs ont beaucoup bougé en 2025 : Droit est passé de 57 % à 35 %, Physique-SPI de 67 % à 33 %, Histoire-Philosophie-Lettres de 67 % à 37 %.
+
+**Ce qui est pareil**
+- Les deux sont publiques et « non sélectives » : quand les candidatures dépassent les places, l'université inscrit dans la limite des capacités, au regard du projet et des acquis du candidat — d'où des taux d'accès loin de 100 %.
+- Les deux donnent deux candidatures vers les études de santé ; les places en 2e année sont publiées par chaque université.
+- Admis quasi tous en bac général (99 à 100 %), sauf à Clermont en Droit (73 %), Histoire-Philosophie-Lettres (79 %) et Chimie (90 %).
+- Insertion professionnelle : non mesurée pour une PASS, première année d'accès aux études de santé.
+- Passage en MMOPK en 1 ou 2 ans : près d'un néo-bachelier sur deux (48 %), chiffre national, néo-bacheliers inscrits en PASS en 2022, session 2024 — je n'ai pas le taux propre à chaque université.
+- Je n'ai pas les montants des droits d'inscription : ils sont sur chaque fiche Parcoursup.
+
+Dis-moi tes spécialités et ta ville, et je t'aide à voir quelles options de ces deux PASS collent le mieux à ton profil.
+Cartes de fiches affichées sous la réponse : Licence - Parcours d'Accès Spécifique Santé (PASS), Université Clermont Auvergne, Clermont-Ferrand; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Clermont Auvergne, Clermont-Ferrand; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Clermont Auvergne, Clermont-Ferrand; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Clermont Auvergne, Clermont-Ferrand; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Clermont Auvergne, Clermont-Ferrand; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Clermont Auvergne, Clermont-Ferrand; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Clermont Auvergne, Clermont-Ferrand; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Clermont Auvergne, Clermont-Ferrand; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Claude Bernard Lyon 1, Villeurbanne; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Claude Bernard Lyon 1, Villeurbanne; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Claude Bernard Lyon 1, Villeurbanne; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Claude Bernard Lyon 1, Villeurbanne (et 6 autres)
+
+--- RÉPONSE B ---
+Voici la comparaison, option par option, entre la PASS de l'Université Clermont Auvergne (Clermont-Ferrand) et celle de l'Université Claude Bernard Lyon 1 (Villeurbanne). Toutes deux sont publiques, non sélectives, sans alternance, et coûtent 178 € de droits d'inscription + 105 € de CVEC en 2026-2027.
+
+**Ce qui est identique**
+- Les deux PASS permettent de candidater en 2e année à médecine, maïeutique, odontologie et pharmacie. Seule la PASS de Lyon 1 permet aussi de candidater en kinésithérapie.
+- Le passage en 2e année de santé se joue au niveau national, pas par université : parmi les néo-bacheliers inscrits en PASS ou LAS en 2022, 1 sur 3 est passé en MMOPK en 1 an et près de 1 sur 2 en 1 ou 2 ans (session 2024, chiffres nationaux).
+
+**Places et demandes en 1re année (session 2025)**
+
+| Option | Clermont-Ferrand | Lyon (Villeurbanne) |
+|---|---|---|
+| Biologie / Sciences du vivant | 120 places, 4 048 candidats, taux d'accès 14 % | 710 places, 8 615 candidats, taux d'accès 29 % |
+| Chimie | 80 places, 3 024 candidats, taux d'accès 40 % | 325 places, 8 023 candidats, taux d'accès 21 % |
+| Mathématiques | 80 places, 2 206 candidats, taux d'accès 35 % | 35 places, 5 637 candidats, taux d'accès 16 % |
+
+Le taux d'accès est la part des candidats qui ont reçu une proposition, ce n'est pas une chance d'être admis.
+
+**Profil des admis (session 2025)**
+- Bac général : 100 % des admis à Clermont pour la plupart des options (73 % pour l'option Droit) ; 99 à 100 % à Lyon.
+- Filles : 55 à 82 % à Clermont selon l'option, 55 à 74 % à Lyon.
+- Boursiers : 6 à 20 % à Clermont, 14 à 21 % à Lyon.
+- Admis de la même académie : 70 à 96 % à Clermont, 57 à 76 % à Lyon — Lyon accueille donc davantage de candidats hors académie de Lyon.
+
+**Places en 2e année de santé**
+- Lyon 1 les publie pour une entrée en septembre 2026 (selon l'Université Claude Bernard Lyon 1) : 950 places en médecine (dont 475 via la PASS), 203 en pharmacie (96 via PASS), 62 en odontologie (31 via PASS), 50 en maïeutique (25 via PASS), 75 en kinésithérapie (37 via PASS).
+- Pour Clermont, je n'ai pas les places publiées dans mes sources : elles figurent sur la page de l'UCA indiquée sur la fiche Parcoursup.
+
+**Options proposées**
+- Clermont propose 8 options : Chimie, Biologie, Mathématiques, Droit, Psychologie, Physique-Sciences pour l'ingénieur, Économie-Gestion, Histoire-Philosophie-Lettres.
+- Lyon 1 (site de Lyon) en propose 10, dont Chimie, Physique, Mathématiques, Droit, STAPS, Mécanique, Sciences du vivant et environnement, Sciences pour la santé, Sciences de la vie et humanités, plus un Fondamentaux pour l'ingénierie ; elle propose aussi des PASS sur les sites de Bourg-en-Bresse et Aubenas.
+
+Tu veux que je détaille les règles de candidature en 2e année (deux candidatures, ce qui se passe si tu n'es pas admis) pour l'une de ces deux PASS ?
+Cartes de fiches affichées sous la réponse : Licence - Parcours d'Accès Spécifique Santé (PASS), Université Clermont Auvergne, Clermont-Ferrand; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Claude Bernard Lyon 1, Villeurbanne; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Clermont Auvergne, Clermont-Ferrand; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Claude Bernard Lyon 1, Villeurbanne; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Clermont Auvergne, Clermont-Ferrand; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Claude Bernard Lyon 1, Villeurbanne; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Clermont Auvergne, Clermont-Ferrand
+
+=== TACHE oid=31191d5a16 ===
+QUESTION DE L'ÉLÈVE :
+je stresse à mort pour mon orientation, j'y arrive pas
+
+--- RÉPONSE A ---
+Je t'entends, et c'est vraiment normal d'être débordé : l'orientation paraît énorme quand on la regarde d'un seul bloc, mais elle se fait petit à petit, pas en une soirée.
+
+On va justement y aller pas à pas, ensemble. Pour commencer, dis-moi simplement :
+- Qu'est-ce qui t'attire, même vaguement, même sans certitude (les sciences, l'informatique, le droit, le sport, t'aider les gens...) ?
+- Tu es en quelle classe, avec quel bac ou quelles spécialités, et dans quelle ville ?
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Le stress de l'orientation, beaucoup le ressentent à ce stade — ça ne veut pas dire que tu n'y arriveras pas.
+
+**Les grandes voies après le bac**
+- **BTS** : 2 ans, le plus souvent en lycée, très professionnalisant
+- **BUT** : 3 ans, en IUT
+- **Licence** : 3 ans à l'université, puis master en 2 ans
+- **Classe prépa** : 2 ans, puis les concours des écoles
+- **École d'ingénieurs avec prépa intégrée** : 5 ans après le bac
+- **Diplôme d'État d'infirmier** : 3 ans, en IFSI
+
+Le BTS et le BUT mènent vite vers un métier, la licence passe le plus souvent par le master, la prépa et l'école d'ingénieurs mènent aux écoles via les concours.
+
+Tu as déjà une idée du domaine qui t'attire (santé, droit, informatique, éco, lettres, sciences...) ?
+Tu es en quelle voie de bac cette année, avec quelles spécialités ?
+
+Réponds-moi là-dessus et je te cherche des formations concrètes qui collent à ton profil.
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=ac77180946 ===
+QUESTION DE L'ÉLÈVE :
+ok et si je rate ma première année je fais quoi ?
+
+--- RÉPONSE A ---
+[tour précédent, élève] Compare-moi la PASS de Clermont et celle de Lyon
+[tour précédent, cet assistant] Voici la comparaison, option par option, entre la PASS de l'Université Clermont Auvergne (Clermont-Ferrand) et celle de l'Université Claude Bernard Lyon 1 (Villeurbanne). Toutes deux sont publiques, non sélectives, sans alternance, et coûtent 178 € de droits d'inscription + 105 € de CVEC en 2026-2027.
+
+**Ce qui est identique**
+- Les deux PASS permettent de candidater en 2e année à médecine, maïeutique, odontologie et pharmacie. Seule la PASS de Lyon 1 permet aussi de candidater en kinésithérapie.
+- Le passage en 2e année de santé se joue au niveau national, pas par université : parmi les néo-bacheliers inscrits en PASS ou LAS en 2022, 1 sur 3 est passé en MMOPK en 1 an et près de 1 sur 2 en 1 ou 2 ans (session 2024, chiffres nationaux).
+
+**Places et demandes en 1re année (session 2025)**
+
+| Option | Clermont-Ferrand | Lyon (Villeurbanne) |
+|---|---|---|
+| Biologie / Sciences du vivant | 120 places, 4 048 candidats, taux d'accès 14 % | 710 places, 8 615 candidats, taux d'accès 29 % |
+| Chimie | 80 places, 3 024 candidats, taux d'accès 40 % | 325 places, 8 023 candidats, taux d'accès 21 % |
+| Mathématiques | 80 places, 2 206 candidats, taux d'accès 35 % | 35 places, 5 637 candidats, taux d'accès 16 % |
+
+Le taux d'accès est la part des candidats qui ont reçu une proposition, ce n'est pas une chance d'être admis.
+
+**Profil des admis (session 2025)**
+- Bac général : 100 % des admis à Clermont pour la plupart des options (73 % pour l'option Droit) ; 99 à 100 % à Lyon.
+- Filles : 55 à 82 % à Clermont selon l'option, 55 à 74 % à Lyon.
+- Boursiers : 6 à 20 % à Clermont, 14 à 21 % à Lyon.
+- Admis de la même académie : 70 à 96 % à Clermont, 57 à 76 % à Lyon — Lyon accueille donc davantage de candidats hors académie de Lyon.
+
+**Places en 2e année de santé**
+- Lyon 1 les publie pour une entrée en septembre 2026 (selon l'Université Claude Bernard Lyon 1) : 950 places en médecine (dont 475 via la PASS), 203 en pharmacie (96 via PASS), 62 en odontologie (31 via PASS), 50 en maïeutique (25 via PASS), 75 en kinésithérapie (37 via PASS).
+- Pour Clermont, je n'ai pas les places publiées dans mes sources : elles figurent sur la page de l'UCA indiquée sur la fiche Parcoursup.
+
+**Options proposées**
+- Clermont propose 8 options : Chimie, Biologie, Mathématiques, Droit, Psychologie, Physique-Sciences pour l'ingénieur, Économie-Gestion, Histoire-Philosophie-Lettres.
+- Lyon 1 (site de Lyon) en propose 10, dont Chimie, Physique, Mathématiques, Droit, STAPS, Mécanique, Sciences du vivant et environnement, Sciences pour la santé, Sciences de la vie et humanités, plus un Fondamentaux pour l'ingénierie ; elle propose aussi des PASS sur les sites de Bourg-en-Bresse et Aubenas.
+
+Tu veux que je détaille les règles de candidature en 2e année (deux candidatures, ce qui se passe si tu n'es pas admis) pour l'une de ces deux PASS ?
+
+Ça dépend de ce que tu entends par « rater » : pas admis en 2e année de santé, ou année non validée. Dans les deux cas, tu n'es pas bloqué.
+
+**Si tu valides ta PASS (60 ECTS) mais n'es pas admis en 2e année**
+- Tu peux poursuivre en 2e année de LAS dans la mention de ta mineure, sous réserve de places, pour tenter ta seconde candidature.
+- Tu as droit à deux candidatures en tout, la seconde avec 60 crédits de plus ; ton inscription en PASS compte comme l'une des deux, même si tu n'as pas candidaté. Une troisième candidature n'est possible que par dérogation exceptionnelle.
+- Au niveau national, parmi les néo-bacheliers inscrits en PASS ou LAS en 2022, près de 1 sur 2 a été admis en 2e année de santé en un ou deux ans (47,5 %, session 2024) — ce n'est pas une chance personnelle.
+
+**Si tu ne valides pas ta PASS**
+- Le PASS ne se redouble pas : une 1re année non validée te fait réorienter, sans candidature à l'issue.
+- Tu peux te réorienter vers un autre parcours conduisant à une licence : en cours d'année, en t'adressant au secrétariat de ton université avant fin décembre (Service-public.fr) ; pour la rentrée suivante, en repassant par Parcoursup (Parcoursup).
+
+**À noter pour la suite**
+- Une PASS validée ouvre aussi des formations paramédicales, sauf la kinésithérapie.
+- Attention : à partir de la rentrée 2027, le PASS et la LAS disparaissent au profit d'une licence portail santé avec redoublement autorisé une fois — mesure annoncée, pas encore en vigueur au 13 octobre 2026 (Service-public.fr).
+
+Tu veux que je regarde quelles LAS ou licences de Clermont ou de Lyon correspondent à la mineure que tu envisages ?
+
+[bloc Sources : 5 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+[tour précédent, élève] Compare-moi la PASS de Clermont et celle de Lyon
+[tour précédent, cet assistant] Les deux PASS sont publiques et suivent les mêmes règles, mais elles diffèrent sur trois points : Lyon 1 (à Villeurbanne) propose 10 options contre 8 à Clermont Auvergne, elle permet en plus de candidater en kinésithérapie, et ses capacités sont bien plus grandes.
+
+**Si tu entres en 2027**
+Le ministère annonce une « licence portail santé » (3 blocs, deux candidatures en fin de L1 et de L2) qui remplacerait PASS et LAS pour une entrée en 1re année à la rentrée 2027. Mesure annoncée : aucun texte publié au Journal officiel au 10/10/2026, donc l'offre et les règles de 2027 ne sont pas encore connues. Les chiffres ci-dessous sont ceux des PASS actuelles.
+
+**Ce qui les distingue**
+- Établissements : Université Clermont Auvergne, à Clermont-Ferrand ; Université Claude Bernard Lyon 1, à Villeurbanne.
+- Options à Clermont : Chimie, Biologie, Mathématiques, Droit, Psychologie, Physique-Sciences pour l'Ingénieur, Économie et Gestion, Histoire-Philosophie-Lettres.
+- Options à Lyon : Physique, Mécanique, Chimie, Mathématiques, Sciences de la Vie et Humanités, Droit, Sciences du Vivant et Environnement, Sciences pour la santé, STAPS, Fondamentaux pour l'ingénierie (Électronique, Énergie Électrique, Automatique).
+- Kinésithérapie : la PASS de Lyon permet de candidater en Maïeutique, Médecine, Odontologie, Pharmacie et Kinésithérapie ; celle de Clermont en Maïeutique, Médecine, Odontologie et Pharmacie seulement.
+- À Lyon, deux options sont portées par des partenaires : Droit par l'Université Lyon 3, Sciences de la Vie et Humanités par l'Institut Catholique de Lyon.
+
+**Chiffres par option — places (capacités), candidats ayant postulé en phase principale, taux d'accès (part des candidats qui ont reçu une proposition), session 2025**
+
+À Clermont-Ferrand :
+- Biologie : 120 places, 4048 candidats, taux d'accès 14 %
+- Chimie : 80 places, 3024 candidats, 40 %
+- Mathématiques : 80 places, 2206 candidats, 35 %
+- Physique et Sciences pour l'Ingénieur : 80 places, 1756 candidats, 33 %
+- Économie et Gestion : 80 places, 1891 candidats, 23 %
+- Droit : 40 places, 1957 candidats, 35 %
+- Psychologie : 40 places, 3208 candidats, 7 %
+- Histoire, Philosophie, Lettres : 40 places, 1263 candidats, 37 %
+
+À Lyon :
+- Sciences du Vivant et Environnement : 710 places, 8615 candidats, 29 %
+- Chimie : 325 places, 8023 candidats, 21 %
+- Physique : 195 places, 5973 candidats, 35 %
+- Sciences de la Vie et Humanités : 100 places, 7516 candidats, 19 %
+- Droit : 75 places, 5472 candidats, 19 %
+- STAPS : 60 places, 6335 candidats, 12 %
+- Sciences pour la santé : 40 places, 10 887 candidats, 5 %
+- Mécanique : 35 places, 3555 candidats, 34 %
+- Mathématiques : 35 places, 5637 candidats, 16 %
+- Fondamentaux pour l'ingénierie EEEA : 35 places, 3522 candidats, 35 %
+
+À Lyon, ces taux sont plutôt restés stables de 2023 à 2025. À Clermont, plusieurs ont beaucoup bougé en 2025 : Droit est passé de 57 % à 35 %, Physique-SPI de 67 % à 33 %, Histoire-Philosophie-Lettres de 67 % à 37 %.
+
+**Ce qui est pareil**
+- Les deux sont publiques et « non sélectives » : quand les candidatures dépassent les places, l'université inscrit dans la limite des capacités, au regard du projet et des acquis du candidat — d'où des taux d'accès loin de 100 %.
+- Les deux donnent deux candidatures vers les études de santé ; les places en 2e année sont publiées par chaque université.
+- Admis quasi tous en bac général (99 à 100 %), sauf à Clermont en Droit (73 %), Histoire-Philosophie-Lettres (79 %) et Chimie (90 %).
+- Insertion professionnelle : non mesurée pour une PASS, première année d'accès aux études de santé.
+- Passage en MMOPK en 1 ou 2 ans : près d'un néo-bachelier sur deux (48 %), chiffre national, néo-bacheliers inscrits en PASS en 2022, session 2024 — je n'ai pas le taux propre à chaque université.
+- Je n'ai pas les montants des droits d'inscription : ils sont sur chaque fiche Parcoursup.
+
+Dis-moi tes spécialités et ta ville, et je t'aide à voir quelles options de ces deux PASS collent le mieux à ton profil.
+
+Deux situations bien différentes : si tu ne valides pas tes 60 crédits, le PASS ne se redouble pas et tu te réorientes vers une autre licence ; si tu valides mais n'es pas admis en 2e année de santé, tu continues en LAS pour une seconde tentative.
+
+**Si l'année n'est pas validée**
+- Le PASS ne se redouble pas : tu peux te réorienter vers un autre parcours conduisant à un diplôme national de licence (Ministère de l'Enseignement supérieur).
+- À la fin de cette année de réorientation, aucune candidature vers médecine, pharmacie, odontologie ou maïeutique n'est possible (Légifrance).
+- À savoir : ton inscription en PASS compte déjà comme une de tes deux candidatures aux études de santé, même si tu n'as jamais candidaté.
+
+**Si tu valides, mais sans place en 2e année (MMOPK)**
+- L'université propose une poursuite en LAS 2, dans la mention de ta mineure (droit, psycho, bio… selon ton option), sous réserve de places : c'est ta seconde et dernière candidature, la première s'étant jouée en fin de PASS.
+- Si tu abandonnes l'idée des études de santé, tu peux poursuivre en 2e année de licence (Ministère de l'Enseignement supérieur).
+- Une 1re année validée ouvre aussi les formations paramédicales, sauf la kinésithérapie.
+
+**Ce que ça donne, observé** (national, néo-bacheliers inscrits en 2022, session 2024)
+- Près d'un étudiant sur deux (48 %) admis en 2e année d'une filière de santé en un ou deux ans : environ 1 sur 3 dès la première année, 1 sur 7 à la seconde.
+- Sur 100 inscrits en PASS ou LAS, 29 sont admis en un an ; parmi les 71 autres, 18 poursuivent en LAS et 8 sont admis l'année suivante.
+
+**Si tu entres à la rentrée 2027**
+La réforme annoncée changerait ces règles : deux candidatures (fin de L1 et fin de L2), redoublement autorisé une fois, blocs santé et disciplinaire à valider à 10/20 minimum (Service-public.fr). Mais aucun texte n'est publié au Journal officiel au 10/10/2026 : l'offre et les règles de 2027 ne sont pas encore connues.
+
+Tu veux que je regarde quelles licences de réorientation existent autour de ta mineure, à Clermont ou à Lyon ?
+
+[bloc Sources : 6 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=dd6dc2784d ===
+QUESTION DE L'ÉLÈVE :
+je veux être prof des écoles et j'aime les maths. La licence maths parcours PPPE a Angers c'est bien ? le concours a changé non ?
+
+--- RÉPONSE A ---
+Oui, le concours a changé : depuis la session 2026, le CRPE se passe en fin de licence (bac+3), et la licence maths parcours PPPE d'Angers est une voie pour s'y préparer, avec ton goût pour les maths qui colle bien avec les épreuves.
+
+**La licence maths PPPE à Angers**
+- Licence publique, non sélective, 35 places (session 2025)
+- Taux d'accès 45 % en 2025 : c'est la part des candidats qui ont reçu une proposition, pas ta chance d'en recevoir une
+- 95 % des candidats pouvant recevoir une proposition venaient d'un bac général (session 2025)
+- Coût 2026-2027 : 178 € de droits d'inscription + 105 € de CVEC ; pas d'alternance
+- Insertion : pas de taux publié pour cette formation (effectif trop faible, 11 sortants) ; au niveau national, sur tous les diplômés de licence maths sortis des études, 4 sur 10 sont en emploi salarié 12 mois après le diplôme (promotion 2024), mais la grande majorité poursuivent leurs études
+- La fiche de la session 2026 n'est pas encore publiée : ces chiffres sont ceux de la session 2025
+
+**Le concours réformé**
+- Le concours externe de recrutement des professeurs des écoles est accessible à bac+3 depuis la session 2026 ; le concours bac+5 ne continue qu'à titre transitoire jusqu'en 2027, et seulement pour les candidats déjà en master — toi, en licence, tu le passeras à bac+3 (Ministère de l'Éducation nationale)
+- Deux épreuves écrites d'admissibilité : la première porte sur les mathématiques et le français, la seconde sur tous les autres domaines (histoire-géographie, EMC, langue vivante, sciences, technologie, arts), sauf l'EPS ; puis deux épreuves orales d'admission, dont un exposé portant sur les mathématiques ou le français (Ministère de l'Éducation nationale)
+
+**Après la licence**
+- Toutes les mentions de licence permettent de passer le CRPE à bac+3 ; les lauréats entrent ensuite en master MEEF professorat des écoles (M2E), formation professionnalisante rémunérée de 2 ans : environ 1 400 € net/mois en M1 (élève fonctionnaire), environ 1 800 € net/mois en M2 (fonctionnaire stagiaire)
+- Le niveau d'études pour exercer le métier reste bac+5
+- À noter : une nouvelle licence spécifique, la licence professorat des écoles (LPE), ouvre dès la rentrée 2026 (mesure annoncée, pas encore en vigueur à ce jour) ; à partir de la session 2028, les candidats ayant validé toute cette LPE seront dispensés des épreuves d'admissibilité et passeront directement à l'oral (mesure annoncée) (Ministère de l'Éducation nationale)
+
+Tu veux que je cherche la licence LPE à Angers ou près de chez toi pour comparer avec ce parcours maths PPPE ?
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : Licence - Mathématiques - Parcours Préparatoire au Professorat des Ecoles (PPPE), Université Angers, Angers
+
+--- RÉPONSE B ---
+Oui, c'est une voie solide : la licence maths PPPE d'Angers est publique, coûte peu et mène droit vers le professorat des écoles. Et oui, le concours a changé : depuis la session 2026, il se passe à bac+3, plus à bac+5.
+
+**La licence maths PPPE d'Angers**
+- Public, pas d'alternance ; 178 € de droits annuels + 105 € de CVEC (2026-2027).
+- 35 places ; à la session 2025, 45 % des candidats ont reçu une proposition (chiffres les plus récents publiés).
+- Non sélective, mais si les candidatures dépassent les places, l'université inscrit au regard de la cohérence entre ton projet et la formation : soigne ta lettre de motivation.
+- 83 % des admis venaient de la même académie (session 2025).
+- Pas de taux d'insertion publié pour cette formation (effectif trop faible) ; de toute façon, la voie normale est de poursuivre après la licence.
+
+**Le concours a bien changé**
+- Depuis la session 2026, le CRPE est accessible à bac+3, dès la 3e année de licence. Pour toi qui entres au supérieur en 2027, tu le passeras donc en fin de licence.
+- Le concours à bac+5 reste organisé jusqu'en 2027, mais seulement pour les étudiants déjà en master : ça ne te concerne pas.
+- Nouvelle structure : deux épreuves écrites (maths et français d'un côté ; histoire-géo, EMC, langue, sciences, technologie et arts de l'autre) et deux oraux (un exposé de maths ou de français, puis un entretien sur ta motivation et tes connaissances en EPS) (Ministère de l'Éducation nationale).
+- Une licence maths colle bien à ce concours : les maths pèsent à l'écrit comme à l'oral.
+
+**Après le concours**
+- Les lauréats entrent dans le master M2E mention professorat des écoles, une formation professionnalisante en 2 ans, rémunérée, avec stages.
+- Le métier reste accessible à un niveau bac+5.
+
+**Un point à vérifier**
+- Une nouvelle licence « professorat des écoles », qui prépare spécifiquement au métier, ouvre à la rentrée 2026 ; toutes les licences disciplinaires, dont maths, permettent aussi de passer le concours. Je n'ai pas pu vérifier si elle existe à Angers : cherche-la sur Parcoursup.
+
+Tu veux que je compare cette licence avec la licence maths classique d'Angers, pour garder les deux portes ouvertes ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : Licence - Mathématiques - Parcours Préparatoire au Professorat des Ecoles (PPPE), Université Angers, Angers
+
+=== TACHE oid=576766b9a4 ===
+QUESTION DE L'ÉLÈVE :
+Je veux faire une double licence droit et économie, c'est où ?
+
+--- RÉPONSE A ---
+Les doubles licences droit-économie (ou droit-économie et gestion) que j'ai trouvées se répartissent entre Paris, l'Île-de-France et plusieurs villes de région. Places et taux d'accès (part des candidats qui ont reçu une proposition, session 2025) :
+
+**Paris et Île-de-France**
+- Université Paris 1 Panthéon-Sorbonne : 60 places, 11 %
+- Université Paris Panthéon Assas : 35 places, 6 %
+- Assas, Collège d'économie, filière économie et droit : 35 places, 16 %
+- Université Paris Cité : 33 places, 22 %
+- Université Paris Nanterre : 105 places, 21 %
+- Université Paris-Saclay, campus d'Évry : 45 places, 27 %
+- CY Cergy Paris Université : 70 places, 22 %
+- Sorbonne Paris Nord, à Villetaneuse : 32 places, 41 %
+
+**En région**
+- Université de Lorraine, à Nancy : 150 places, 77 %
+- Toulouse School of Economics : 90 places, 27 %
+- Aix-Marseille Université, à Aix-en-Provence : 36 places, 13 %
+- Université d'Angers : 40 places, 15 %
+- Université d'Orléans : 40 places, 40 %
+- Université Grenoble Alpes, antenne de Valence : 35 places, 74 %
+- Université de Pau (UPPA), collège EEI à Bayonne : 50 places, 33 %
+- ICES, à La Roche-sur-Yon : 40 places, 93 %
+
+L'écart de sélectivité est net : à Assas, 6 % des candidats ont reçu une proposition, 11 % à Panthéon-Sorbonne, quand Nancy en a proposé à 77 % et l'ICES à 93 %. Ma recherche avec « droit économie » a aussi remonté des cursus voisins, comme la bi-licence économie-science politique de Montpellier ou le double diplôme humanités de Nanterre, si tu veux élargir.
+
+Tu habites quelle région ? Je peux regarder celles qui sont à portée de chez toi.
+
+--- RÉPONSE B ---
+Il existe une quinzaine de double licences droit-économie en France, surtout dans les universités publiques. Voici celles que j'ai trouvées dans mes sources.
+
+**Île-de-France**
+- Paris 1 Panthéon Sorbonne, Paris : 60 places, taux d'accès 11 %
+- Université Paris Panthéon Assas, Paris : 35 places, 6 %
+- Université Paris Panthéon Assas, Collège d'économie (filière économie et droit), Paris : 35 places, 16 %
+- Université Paris Nanterre : 105 places, 21 %
+- Université Paris Cité, Paris : 33 places, 22 %
+- CY Cergy Paris Université : 70 places, 22 %
+- Université Paris-Saclay, campus d'Évry (double diplôme Droit, Économie) : 45 places, 27 %
+- Université Sorbonne Paris Nord, Villetaneuse : 32 places, 41 %
+- Université Paris Dauphine - PSL, Paris : double licence Droit-Management et gestion des organisations, selon l'université
+
+**Ailleurs en France**
+- Université de Lorraine, Nancy : 150 places, 77 %
+- Université Grenoble Alpes, antenne de Valence : 35 places, 74 %
+- ICES - Institut Catholique de Vendée, La Roche-sur-Yon : 40 places, 93 %
+- Université d'Orléans : 40 places, 40 %
+- Université de Pau et des pays de l'Adour, Bayonne (parcours à l'international) : 50 places, 33 %
+- Université Angers : 40 places, 15 %
+- Aix-Marseille Université, Aix-en-Provence : 36 places, 13 %
+- Toulouse School of Economics (double diplômant économie et droit), Toulouse : 90 places, 27 %
+
+Taux d'accès et places ci-dessus : session 2025, part des candidats ayant reçu une proposition d'admission — ce n'est pas une probabilité d'être admis.
+
+Dans quelle région ou ville cherches-tu, pour que je te sorte les formations les plus proches de chez toi ?
+
+=== TACHE oid=d7e5a64eaf ===
+QUESTION DE L'ÉLÈVE :
+J'ai 27 ans, j'ai arrêté après le bac, je bosse en logistique à Rouen. Je voudrais devenir infirmier. Je fais comment et est-ce que je peux être payé pendant la formation ?
+
+--- RÉPONSE A ---
+Avec ton bac, tu peux entrer en IFSI : 3 ans pour le diplôme d'État d'infirmier, qui confère le grade de licence (Légifrance). En formation initiale classique tu n'es pas rémunéré — l'aide est la bourse régionale — et la voie payée est l'apprentissage, prévu par les textes mais que je ne trouve pas près de Rouen.
+
+**Comment entrer**
+- Conditions : être titulaire du bac et avoir 17 ans au moins au 31 décembre de l'année d'entrée — tu les remplis (Légifrance).
+- Deux voies d'accès : la formation initiale (dont l'apprentissage) ou la formation professionnelle continue (Légifrance).
+- En formation initiale, l'admission passe par la commission d'examen des vœux, c'est-à-dire Parcoursup (Légifrance) ; tu peux t'y inscrire même titulaire du bac depuis plusieurs années (Parcoursup).
+- Pour une reconversion comme la tienne, la page Parcoursup renvoie plutôt vers la formation continue : inscription directement auprès de l'établissement, et le module Parcours+ pour consulter l'offre de formation continue et accéder à un service de conseil en évolution professionnelle (Parcoursup).
+
+**Les IFSI autour de Rouen** (places et taux d'accès, session 2025 ; le taux d'accès est la part des candidats qui ont reçu une proposition)
+- D.E Infirmier, ERFPS CHU Rouen : public, 234 places, taux d'accès 35 % ; coût non publié dans mes sources.
+- D.E Infirmier, IFSI Croix-Rouge Bois-Guillaume : privé, 77 places, 50 %, frais de scolarité 0 € en 2026.
+- D.E Infirmier, IFSI CH Le Rouvray, Sotteville-lès-Rouen : public, 113 places, 49 %, 0 €.
+- D.E Infirmier, IFSI CH Évreux : public, 135 places, 59 %, 0 €.
+- Les admis ne sortent pas tous du lycée : part des admis néo-bacheliers de 60 % au CHU Rouen, 57 % à la Croix-Rouge, 82 % au Rouvray, 68 % à Évreux.
+
+**Être payé pendant la formation**
+- En formation initiale classique, pas de rémunération : l'aide est la bourse des formations sanitaires et sociales, attribuée par la Région sans barème national ; en Normandie, la demande passe par le Crous, avec le dossier social étudiant (Clairière).
+- L'apprentissage est prévu comme voie de formation initiale (Légifrance) et se fait par contrat avec une entreprise (Service-public.fr) : c'est la voie où tu es payé. Je n'en trouve pas dans mes sources autour de Rouen : regarde la liste des formations en apprentissage sur Parcoursup.
+- Je n'ai pas dans mes sources le détail des financements auxquels tu peux prétendre en tant que salarié : demande-le au service de conseil en évolution professionnelle de Parcours+ (Parcoursup).
+
+Tu veux que je compare ces quatre IFSI pour t'aider à voir où candidater ?
+
+[bloc Sources : 5 références]
+Cartes de fiches affichées sous la réponse : D.E Infirmier, ERFPS CHU Rouen, Rouen; D.E Infirmier, IFSI Croix Rouge Française Bois Guillaume, Bois-Guillaume; D.E Infirmier, IFSI CH du Rouvray Sotteville, Sotteville-lès-Rouen; D.E Infirmier, IFSI Evreux CH Eure-Seine, Évreux
+
+--- RÉPONSE B ---
+À 27 ans avec le bac, tu peux entrer en IFSI : le diplôme d'État d'infirmier se prépare en 3 ans, en IFSI, au niveau licence (Légifrance), et l'accès demande le bac (ou une équivalence) plus d'avoir au moins 17 ans au 31 décembre de l'année d'entrée. Pour être payé pendant la formation, la piste la plus directe est l'apprentissage ; sinon, des aides passent par France Travail et la bourse régionale.
+
+**Les IFSI autour de Rouen**
+Places et taux d'accès (session 2025 ; le taux d'accès est la part des candidats ayant reçu une proposition, pas une garantie d'admission) :
+- D.E Infirmier, ERFPS CHU Rouen, Rouen (1,4 km) : 234 places, taux d'accès 35 %
+- D.E Infirmier, IFSI Croix-Rouge Française, Bois-Guillaume (4,2 km) : 77 places, 50 %
+- D.E Infirmier, IFSI CH du Rouvray, Sotteville-lès-Rouen (4,5 km) : 113 places, 49 %
+- D.E Infirmier, IFSI CH Eure-Seine, Évreux (43,8 km) : 135 places, 59 %
+- D.E Infirmier, IFSI CH Dieppe (53,3 km) : 94 places, 60 %
+
+**Ta candidature à 27 ans, en reprise d'études**
+Comme tu es titulaire du bac depuis plusieurs années et que tu travailles, tu relèves de la formation professionnelle continue : tu t'inscris directement auprès de l'IFSI, sans passer par Parcoursup (Parcoursup). Au moins 25 % des places de chaque IFSI sont ouvertes à cette voie (Légifrance). Le dossier comprend une pièce d'identité, tes diplômes, ton CV, tes attestations de travail et de formation — ton expérience en logistique se valorise là — et une lettre exposant ton projet professionnel ; l'admission passe par des épreuves de sélection (Légifrance). Tu peux aussi, si tu préfères, déposer un vœu en formation initiale sur Parcoursup (Parcoursup).
+
+**Être payé pendant la formation**
+- Apprentissage : c'est une voie de la formation initiale (Légifrance), et les apprentis ne comptent pas dans les places de l'IFSI. Je n'ai pas le barème de rémunération de l'apprenti infirmier dans mes sources : le simulateur du portail de l'alternance te le donne selon ton âge et ton année de formation.
+- Aides à la reconversion (CPF, transition professionnelle) : je n'ai pas le détail de ces dispositifs dans mes sources pour cette conversation, France Travail est l'interlocuteur, avec ton compte sur Mon Compte Formation.
+- Bourse : les formations sanitaires et sociales sont boursées par la Région, sans barème national ; en Normandie, la demande se fait avec le dossier social étudiant via le Crous (Clairière).
+
+Je n'ai pas non plus les frais de scolarité de ces IFSI dans mes sources : ils figurent sur la fiche Parcoursup de chaque formation et sur le site de l'IFSI.
+
+Tu veux que je lise la fiche détaillée de l'ERFPS du CHU de Rouen, l'IFSI le plus proche de chez toi ?
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : D.E Infirmier, ERFPS CHU Rouen, Rouen; D.E Infirmier, IFSI Croix Rouge Française Bois Guillaume, Bois-Guillaume; D.E Infirmier, IFSI CH du Rouvray Sotteville, Sotteville-lès-Rouen; D.E Infirmier, IFSI Evreux CH Eure-Seine, Évreux; D.E Infirmier, IFSI CH Dieppe, Dieppe
+
+=== TACHE oid=a191d1b122 ===
+QUESTION DE L'ÉLÈVE :
+Ma fille est en seconde avec 9 de moyenne et ne sait pas du tout ce qu'elle veut faire. Je suis très inquiet pour elle. Qu'est-ce que je peux faire ?
+
+--- RÉPONSE A ---
+Votre inquiétude se comprend, mais rassurez-vous : ne pas savoir ce qu'on veut faire en seconde est la situation la plus courante, et rien ne se joue définitivement à cet âge.
+
+**Ce qui compte vraiment cette année**
+- Pas un métier, mais le choix des spécialités pour la première : le bon critère est ce qu'elle aime et réussit, pas un projet de carrière précis. Une combinaison équilibrée lui laisse toutes les portes ouvertes.
+- Une moyenne de 9 vaut surtout d'être comprise : est-ce une question de méthode, de certaines matières, de motivation ? Le professeur principal et le psychologue de l'éducation nationale du lycée sont les bonnes personnes pour en parler avec elle.
+
+**Pour l'aider à explorer**
+- Parlez de ce qu'elle aime et déteste au quotidien — matières, activités, séries, jeux — plutôt que de lui demander « ce qu'elle veut faire plus tard » : c'est une question trop grande pour 15 ans.
+- Profitez des occasions concrètes : stages d'observation, journées portes ouvertes, salons étudiants, ou simplement discuter avec des proches de leur métier.
+
+**Rien n'est verrouillé**
+- Même après le bac, l'université est conçue pour choisir progressivement : la licence commence par un socle commun et permet de mûrir son projet au fil des années (Ministère de l'Enseignement supérieur).
+- Et si un choix s'avère mauvais, un étudiant peut se réorienter, dès le premier semestre ou par Parcoursup à la rentrée suivante (Service-public.fr).
+
+Voulez-vous que je vous présente les grandes voies après le bac, pour en discuter tranquillement avec elle ?
+
+Si c'est lourd en ce moment, tu peux en parler au psy de ton lycée ou de ta fac, ou à une personne de confiance.
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Être inquiet quand aucun projet ne se dessine encore, c'est compréhensible — et à ce stade, c'est très fréquent.
+
+En seconde, ne pas savoir ce qu'elle veut faire n'est pas un retard : elle a encore trois ans avant le bac (en 2029) et l'entrée dans le supérieur, et cette année sert justement à découvrir.
+
+**Ce qui se joue maintenant**
+- Trois voies existent au lycée : la voie générale, la voie technologique et la voie professionnelle. Le choix se prépare progressivement, avec ses professeurs ; rien n'est figé en seconde.
+- Pour le détail des voies et des enseignements de première, le site de l'Onisep (onisep.fr) et education.gouv.fr font référence — je n'ai pas le détail de l'organisation du lycée dans mes sources.
+
+**Qui peut l'aider concrètement**
+- Son professeur principal, en premier lieu.
+- Le psychologue de l'Éducation nationale (PsyEN) de son lycée, ou le CIO de votre secteur : un simple rendez-vous, sans engagement, pour l'aider à y voir plus clair.
+- Des stages de découverte en entreprise, et la consultation d'onisep.fr pour mettre des noms sur des métiers.
+
+**Sa moyenne de 9**
+- Elle situe son niveau, elle ne ferme aucune porte : à ce stade, toutes les voies restent ouvertes, et beaucoup d'élèves construisent leur projet en première ou en terminale.
+
+Voulez-vous que je regarde avec vous les domaines qu'elle pourrait explorer selon les matières où elle se sent le plus à l'aise ?
+
+Si c'est lourd en ce moment, tu peux en parler au psy de ton lycée ou de ta fac, ou à une personne de confiance.
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune

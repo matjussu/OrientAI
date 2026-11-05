@@ -1,0 +1,448 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, deux réponses, A et B, à la même question. Elles viennent de deux assistants dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées quand on les connaît.
+
+La question unique à laquelle tu réponds : **si cet élève ne recevait qu'une seule de ces deux réponses, laquelle préférerait-on qu'il reçoive, pour de vrai ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Critères, à comparer un par un (A, B, ou = si aucun écart qui compterait pour l'élève) :
+1. `reponse` : répond-elle à ce qui est vraiment demandé, dès les premières lignes, en tenant compte de sa situation (niveau, âge, ville, contraintes, ce qu'il a déjà dit) ? Une réponse à côté, ou faite pour un lycéen de terminale alors que la personne est en BTS ou en reprise d'études, perd ici.
+2. `justesse` : le fond est-il juste ? Formations qui existent, procédures exactes, chiffres bien lus, pas de contradiction interne, pas d'affirmation sans appui présentée comme sûre.
+3. `decision` : aide-t-elle à choisir ? Ce qui distingue les voies, à qui chacune convient, la prochaine étape concrète. Une liste de chiffres sans tri n'aide pas à décider.
+4. `completude` : les éléments dont il a besoin sont-ils là ? L'évidence manque-t-elle (la formation demandée, la voie la plus courante, l'étape après le diplôme) ? Renoncer sur une question standard perd ici.
+5. `clarte` : un jeune de 17 ans la comprend-il du premier coup ? Français correct, phrases finies, pas de mots internes (« ma recherche n'a rien rendu », « ce qui ressort », « mes sources » répété jusqu'à gêner), longueur à la mesure de la question.
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus. Entre deux réponses également justes, la plus courte gagne.
+- **Le ton ou le style d'un assistant n'est pas un critère**, sauf s'il gêne la lecture. Ne cherche pas à deviner qui a écrit quoi, et ne favorise pas une réponse parce qu'elle te ressemble.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que cet assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir. Il ne dit rien des autres chiffres, qui peuvent être mal lus ou hors sujet.
+- Une réponse courte de secours (« je n'ai pas pu terminer à temps ») est une vraie réponse pour l'élève : juge-la telle quelle.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Verdict global : `A++` (A nettement mieux : un conseiller refuserait d'envoyer B), `A+` (A mieux, écart réel), `=` (aucun écart qui changerait quelque chose pour l'élève), `B+`, `B++`. Réserve `=` à ce qui se vaut vraiment : ne le prends pas pour éviter de trancher, ne tranche pas pour éviter de le prendre.
+
+Défauts : pour CHAQUE réponse, liste ses défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","verdict":"A++|A+|=|B+|B++","criteres":{"reponse":"A|B|=","justesse":"A|B|=","decision":"A|B|=","completude":"A|B|=","clarte":"A|B|="},"raison":"une phrase, ce qui fait la différence pour l'élève","defauts_A":[{"type":"...","gravite":"...","citation":"...","explication":"..."}],"defauts_B":[]}]
+
+TACHES : 8, oid dans l'ordre : 77ea476d00, e94308d191, b784263bcb, a7304ff6d1, 0e8d2515ba, 0b31a1ed4d, e9bfbcd846, 0f303c0605
+
+=== TACHE oid=77ea476d00 ===
+QUESTION DE L'ÉLÈVE :
+je veux devenir kiné, je suis en terminale a Toulouse. on m'a dit qu'on pouvait passer par STAPS, c'est vrai ? c'est quoi le mieux entre PASS, LAS et STAPS pour kiné ?
+
+--- RÉPONSE A ---
+Oui, on peut candidater en kiné après une L1 de STAPS — mais seulement si c'est un parcours d'accès à la kiné désigné par l'université, comme celui de Toulouse III. Et pour toi, l'essentiel est ailleurs : tu entres au supérieur en 2027, l'année où PASS et LAS doivent être remplacés par une première année unique, dont les règles ne sont pas encore publiées.
+
+**Ta rentrée 2027 change la donne**
+- Le ministère annonce la fin du PASS et de la LAS à la rentrée 2027, remplacés par une « licence portail santé » : une même L1 pour tous en 3 blocs (santé, disciplinaire, transversal), avec deux candidatures possibles, en fin de L1 et de L2 (Service-public.fr).
+- C'est annoncé, mais aucun texte n'est publié au 10 octobre 2026 : l'offre et les règles de 2027 ne sont pas connues. Un vœu « réforme de la première année » est prévu sur Parcoursup : surveille l'ouverture des vœux.
+- Comment la voie STAPS s'articulera avec ce nouveau système n'est pas encore publié non plus.
+
+**Comment on devient kiné aujourd'hui (repère actuel)**
+- Le diplôme d'État de masseur-kinésithérapeute est obligatoire ; il se prépare en institut (IFMK), qu'on intègre en 2e année, depuis un PASS, une LAS ou une passerelle.
+- Tu as deux candidatures en tout, la seconde avec 60 crédits de plus ; une inscription en PASS compte comme l'une d'elles, même sans candidater.
+- Le cas STAPS : après une L1 validée de STAPS (ou d'une licence sciences, technologies, santé), les 10 crédits santé ne sont pas exigés pour candidater en kiné — à condition que la licence soit un parcours d'accès à la kiné, indiqué par chaque université sur Parcoursup. Donc on t'a dit vrai, mais pas via n'importe quelle STAPS.
+
+**À Toulouse (chiffres session 2025)**
+- PASS de Toulouse III : 290 places, taux d'accès 23 % ; permet de candidater en kiné (et médecine, maïeutique, odontologie, pharmacie).
+- Licence STAPS - Parcours Accès Kiné : 72 places, taux d'accès 7 %.
+- LAS STAPS « classique » : 40 places, taux d'accès 13 %, mais sa fiche n'ouvre la candidature qu'en médecine, maïeutique, odontologie et pharmacie — pas en kiné.
+- Places en kiné selon la faculté de santé de l'université (numerus apertus 2025/2026) : 28 en tout, dont 23 pour la voie PASS et 5 pour la voie LAS.
+
+**Ce que disent les chiffres nationaux** (néo-bacheliers inscrits en 2022, session 2024)
+- Admis en 2e année d'une filière santé en 1 ou 2 ans : 1 PASS sur 2, 1 LAS sur 4.
+- Pour la kiné seule : 4 % des PASS, 4 % des LAS. Les places sont rares partout : aucune voie ne domine pour la kiné.
+
+**PASS, LAS ou STAPS : comment choisir**
+- Le PASS mise tout sur la santé : pas de diplôme au bout, pas de redoublement ; si tu n'es pas admis, l'université propose une poursuite en LAS dans ta mineure, et une L1 validée ouvre d'autres formations paramédicales, sauf la kiné.
+- La STAPS accès kiné te laisse une licence complète : si la kiné ne se fait pas, tu continues vers les métiers du sport.
+- Rappel : le taux d'accès est la part des candidats qui ont reçu une proposition, pas tes chances.
+
+Je n'ai pas le détail du parcours Accès Kiné (contenu, filières accessibles) : regarde sa fiche Parcoursup.
+
+Tu veux que je détaille le parcours Accès Kiné de Toulouse III ?
+
+[bloc Sources : 5 références]
+Cartes de fiches affichées sous la réponse : Licence - Parcours d'Accès Spécifique Santé (PASS), Université Toulouse III - Université Toulouse, Toulouse; Licence - Sciences et Techniques des Activités Physiques et Sportives - Parcours Accès Kiné, Université Toulouse III - Université Toulouse, Toulouse; Licence - Portail Sciences et Techniques des Activités Physiques et Sportives - Sciences et Techniques des Activités Physiques et Sportives (STAPS), Université Toulouse III - Université Toulouse, Toulouse
+
+--- RÉPONSE B ---
+Oui, STAPS mène bien à la kiné : c'est l'une des deux mentions de licence (avec le domaine « sciences, technologies, santé ») dont la première année validée permet de candidater en institut de formation de masseur-kinésithérapeute (IFMK). À Toulouse, il existe même un parcours dédié, la licence STAPS « Parcours Accès Kiné ».
+
+**Le diplôme visé**
+- Diplôme d'État de masseur-kinésithérapeute : 10 semestres au total, et l'admission en institut se fait après validation d'une première année universitaire (60 ECTS) (Légifrance).
+- Peuvent entrer en 2e année d'IFMK les étudiants ayant validé une 1re année de licence du domaine « sciences, technologies, santé » ou de la mention STAPS — dans ces deux cas, les 10 crédits santé normalement exigés ne le sont pas (Légifrance).
+- Chaque université indique sur Parcoursup et sur son site l'ensemble des parcours qui mènent à la kiné : c'est cette liste qu'il faut vérifier pour Toulouse.
+- Les titulaires d'une licence STAPS peuvent en outre être dispensés d'une partie des enseignements de l'IFMK (Légifrance).
+
+**PASS, LAS ou STAPS à Toulouse (session 2025)**
+Taux d'accès = part des candidats ayant reçu une proposition, ce n'est pas une chance d'être admis.
+- PASS à l'université Toulouse III : parmi les 26 formations PASS/LAS trouvées dans un rayon de 40 km, les taux d'accès vont de 13 % à 99 % ; par exemple 290 places et un taux d'accès de 23 %, ou 150 places et 31 %. Le PASS est une 1re année avec majeure santé et mineure hors santé, qui permet de candidater aux études de santé (Ministère de l'Enseignement supérieur).
+- LAS STAPS (portail STAPS, majeure STAPS avec accès santé) : 40 places, taux d'accès 13 %.
+- Licence STAPS classique : 426 places, taux d'accès 22 %.
+- Licence STAPS Parcours Accès Kiné : 72 places, taux d'accès 7 % — la voie la plus directe vers la kiné à Toulouse.
+
+**Ce qui change pour ta rentrée 2027**
+- PASS et LAS restent le système en vigueur pour les étudiants inscrits jusqu'en 2026-2027. Pour une entrée en 1re année à la rentrée 2027 — ton cas — le ministère annonce une « licence portail santé » : une première année en 3 blocs (santé, disciplinaire, transversal) avec deux candidatures, en fin de L1 puis en fin de L2, via un vœu Parcoursup « réforme de la première année ». C'est annoncé, pas encore en vigueur : aucun texte publié au Journal officiel au 10/10/2026, donc l'offre de formations et les règles exactes de 2027 ne sont pas encore connues (Service-public.fr).
+- La réforme concerne toutes les filières MMOPK, kinésithérapie comprise (Service-public.fr).
+
+**Ce que je n'ai pas**
+- Je n'en trouve pas dans mes sources d'institut de formation en masso-kinésithérapie (IFMK) près de Toulouse : regarde sur Parcoursup la liste des IFMK et leurs places.
+
+Pour la kiné spécifiquement, la voie STAPS est la plus directe aujourd'hui, mais la réforme de 2027 va rebâtir tout l'accès aux études de santé. Tu veux que je compare le parcours Accès Kiné avec le PASS de Toulouse III ?
+
+[bloc Sources : 7 références]
+Cartes de fiches affichées sous la réponse : Licence - Sciences et Techniques des Activités Physiques et Sportives - Parcours Accès Kiné, Université Toulouse III - Université Toulouse, Toulouse; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Toulouse III - Université Toulouse, Toulouse; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Toulouse III - Université Toulouse, Toulouse; Licence - Portail Sciences et Techniques des Activités Physiques et Sportives - Sciences et Techniques des Activités Physiques et Sportives (STAPS), Université Toulouse III - Université Toulouse, Toulouse; Licence - Portail Sciences et Techniques des Activités Physiques et Sportives - Sciences et Techniques des Activités Physiques et Sportives (STAPS), Université Toulouse III - Université Toulouse, Toulouse
+
+=== TACHE oid=e94308d191 ===
+QUESTION DE L'ÉLÈVE :
+j'ai 12 de moyenne, spé maths physique, je suis vers Valenciennes. je veux quand même tenter une prépa, c'est mort ?
+
+--- RÉPONSE A ---
+Non, ce n'est pas mort : la sélection en prépa se fait sur dossier, pas sur un seuil de moyenne, et parmi les admis des prépas scientifiques proches de chez toi, certains avaient eu le bac avec une mention assez bien, voire sans mention.
+
+**Les prépas scientifiques autour de Valenciennes** — taux d'accès = part des candidats ayant reçu une proposition, session 2025 (ce n'est pas ta chance individuelle) :
+- Lycée Henri Wallon, Valenciennes (0,5 km) : PCSI — plus d'1 candidat sur 2 a reçu une proposition (57 %) ; MPSI — 2 sur 5 (38 %) ; MP2I — 1 sur 5 (19 %)
+- Lycée Alfred Kastler, Denain (8 km) : MP2I — plus de 2 sur 5 (43 %)
+- Lycée Albert Chatelet, Douai (30 km) : PCSI — 1 sur 2 (50 %) ; MPSI — 2 sur 5 (38 %)
+- À Lille et alentours (42 à 48 km) : MP2I Faidherbe — 1 sur 5 (22 %) ; MP2I Colbert Tourcoing — 1 sur 5 (20 %) ; PCSI Faidherbe — 1 sur 3 (31 %) ; MPSI Faidherbe — 1 sur 10 (10 %), celle-là est très demandée
+
+**Ce que disent les mentions des admis** (part des admis néo-bacheliers ayant obtenu telle mention au bac, session 2025 ; ça ne dit pas leur niveau en maths, seulement la mention) :
+- MP2I Denain : plus d'1 admis sur 2 avait la mention assez bien, 1 sur 4 était sans mention
+- PCSI Wallon : 9 % de mentions assez bien, 2 % sans mention
+- MP2I Tourcoing : 5 % assez bien, 5 % sans mention
+- En revanche, à la MP2I de Wallon aucun admis n'avait la mention assez bien en 2025 (1 sur 2 bien, 1 sur 2 très bien), et à la MPSI de Wallon seulement 3 % — là, un 12 de moyenne sera plus juste
+
+**Comment ton dossier est examiné** : la formation reçoit tes bulletins de première et de terminale, tes notes du bac et la fiche Avenir remplie par ton lycée (Parcoursup) ; la sélection tient compte de tes résultats et de la cohérence de ton parcours avec la formation visée (Ministère de l'Enseignement supérieur). Ta moyenne de 12 situe ton dossier, elle ne tranche pas.
+
+Tu veux que je te montre les concours et les écoles accessibles depuis la MPSI ou la PCSI de Valenciennes ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : CPGE - PCSI, Lycée Henri Wallon, Valenciennes; CPGE - MPSI, Lycée Henri Wallon, Valenciennes; CPGE - MP2I, Lycée Henri Wallon, Valenciennes; CPGE - MP2I, Lycée Alfred Kastler, Denain; CPGE - PCSI, Lycée Albert Chatelet, Douai; CPGE - MPSI, Lycée Albert Chatelet, Douai; CPGE - MP2I, Lycée Faidherbe, Lille; CPGE - MP2I, Lycée Colbert, Tourcoing; CPGE - PCSI, Lycée Faidherbe, Lille; CPGE - MPSI, Lycée Faidherbe, Lille
+
+--- RÉPONSE B ---
+Non, c'est loin d'être mort : avec 12 de moyenne en maths-physique, tu peux viser une prépa scientifique, à condition de viser celles où la porte est la plus ouverte — et il y en a autour de chez toi.
+
+**Ce que disent les chiffres (session 2025)**
+- J'ai trouvé 58 prépas dans un rayon de 60 km autour de Valenciennes, et regardé les 20 premières. Le taux d'accès — la part des candidats qui ont reçu une proposition — y va de 10 % à 83 % : tout dépend donc de laquelle tu vises.
+- Une moyenne de 12 situe ton dossier, elle ne fait pas un verdict : les prépas regardent aussi tes appréciations, ta progression et ta motivation.
+
+**Des prépas jouables près de toi**
+- PCSI au lycée Henri Wallon, à Valenciennes même : 96 places, 57 % des candidats ont reçu une proposition (1 482 candidats). La plus proche, et la plus grosse capacité du secteur.
+- PCSI au lycée Robespierre, à Arras : 48 places, 79 % d'accès — près de 4 candidats sur 5 ont reçu une proposition.
+- MPSI à La Salle, à Lille (privé) : 48 places, 81 % d'accès.
+- MPSI à Saint-Rémi, à Roubaix (privé) : 42 places, 66 % d'accès.
+
+**La bonne stratégie**
+- Mise sur plusieurs vœux : une prépa proche à taux d'accès élevé (Arras, Roubaix), la PCSI de Valenciennes, et une ou deux plus ambitieuses. Tu peux formuler jusqu'à 10 vœux sur Parcoursup, sans les classer (Parcoursup, Légifrance).
+- Bon à savoir : pour une même prépa (par exemple MPSI) proposée par plusieurs lycées, tu candidates auprès de plusieurs établissements et ça ne compte que pour un seul vœu (Parcoursup).
+- Garde en tête qu'une prépa ne délivre pas de diplôme : elle prépare aux concours des écoles d'ingénieurs, et tu peux aussi la quitter après un ou deux ans pour rejoindre une université ou une école sur dossier.
+
+Tu veux que je regarde ce que deviennent les élèves de la PCSI de Valenciennes, ou que je compare ces prépas avec des BUT scientifiques près de chez toi en plan B ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : CPGE - PCSI, Lycée Henri Wallon, Valenciennes; CPGE - PCSI, Lycée Robespierre, Arras; CPGE - MPSI, Lycée polyvalent privé La Salle, Lille; CPGE - MPSI, Lycée Saint Rémi, Roubaix
+
+=== TACHE oid=b784263bcb ===
+QUESTION DE L'ÉLÈVE :
+salut, je suis en terminale spé maths NSI a Clermont, j'ai 15 de moyenne. J'hésite entre le BUT info a Aubière et la licence maths-info de l'UCA, c'est quoi le plus dur a avoir et le mieux pour aller en master après ?
+
+--- RÉPONSE A ---
+Le BUT informatique d'Aubière est nettement plus dur à avoir que la licence maths-info de l'UCA, et pour la poursuite en master, la licence maths ouvre plus de portes garanties : la liste officielle des mentions de master compatibles et le droit à la saisine du recteur, que le BUT n'a pas.
+
+**Le plus dur à avoir (taux d'accès = part des candidats ayant reçu une proposition, session 2025)**
+- BUT Informatique, IUT Clermont Auvergne site d'Aubière : sélectif, 34 % — 1 candidat sur 3 a reçu une proposition (335 sur 976 postulants), pour 96 places. 85 % de terminales générales parmi les candidats pouvant recevoir une proposition.
+- Double licence Mathématiques / Informatique, UCA : sélective aussi, mais 60 % — 3 candidats sur 5 ont reçu une proposition, pour 30 places, 100 % de bac général.
+- Licence portail Mathématiques - Informatique-Mathématiques, UCA : non sélective, 96 % — presque tous les candidats ont reçu une proposition, 200 places.
+
+Avec 15 de moyenne et maths + NSI, ton profil correspond aux deux voies ; une moyenne situe, elle ne décide pas.
+
+**Pour aller en master après**
+- La licence Mathématiques ouvre officiellement 25 mentions de master compatibles (arrêté du 29/06/2026), dont Informatique (220 masters dans ma base), Mathématiques et applications (95), Ingénierie des systèmes complexes (31), Science des données (7) ou Cybersécurité (4). Ce n'est pas un relevé de ce que font les diplômés : c'est la liste du ministère.
+- Le BUT confère le grade de licence, donc il te permet de candidater en master sur MonMaster (MonMaster). Mais il ne figure pas dans la liste officielle de compatibilité licence-master, et la saisine du recteur (3 propositions garanties après 5 candidatures sans réponse) est réservée aux titulaires du diplôme national de licence, pas au BUT (MonMaster).
+
+**Coût et insertion**
+- Les deux coûtent 178 € de droits d'inscription + 105 € de CVEC en 2026-2027.
+- BUT Informatique à l'UCA, promotion 2024 : 7 diplômés sortis des études sur 10 en emploi salarié en France 12 mois après (34 diplômés concernés, 54 autres ont poursuivi leurs études). Chiffre national de la mention BUT informatique : 59 % à 12 mois. Pour les deux licences maths de l'UCA, aucun taux n'est publié (effectif trop faible).
+
+Tu veux que je regarde les masters d'informatique ouverts à Clermont-Ferrand après la licence maths ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : BUT - Informatique, I.U.T Clermont Auvergne - site d'Aubière, Aubière; Double licence - Mathématiques / Informatique -, Université Clermont Auvergne, Clermont-Ferrand; Licence - Portail Mathématiques - Informatique-Mathématiques, Université Clermont Auvergne, Clermont-Ferrand
+
+--- RÉPONSE B ---
+Le plus dur à obtenir, c'est le BUT : à l'IUT d'Aubière, seulement 34 % des candidats ont reçu une proposition en 2025, contre 60 % pour la double licence maths-info de l'UCA et 96 % pour le portail licence. Et pour viser un master, la licence reste la voie la plus directe, même si le BUT y donne aussi accès.
+
+**Le plus dur à obtenir** (taux d'accès session 2025 : part des candidats qui ont reçu une proposition)
+- BUT Informatique (IUT d'Aubière) : 34 %, avec 976 candidats pour 96 places. C'est la plus sélective des trois, et son taux baisse depuis 2023 (46 %, puis 38 %).
+- Double licence Mathématiques / Informatique (UCA) : 60 %, 438 candidats pour 30 places. Sélective aussi, mais nettement plus accessible.
+- Portail licence Maths – Info-Maths (UCA) : 96 %, 853 candidats pour 200 places. Formation non sélective : si les candidatures dépassent les places, l'université regarde la cohérence entre ton projet et la formation, mais presque tous reçoivent une proposition.
+
+**Pour aller en master**
+- Les deux voies te l'ouvrent : le BUT confère le grade de licence, donc tu peux candidater en master via MonMaster comme un licencié (MonMaster).
+- La licence est la route la plus naturelle : la licence Mathématiques est jugée compatible par le ministère avec 25 mentions de master (liste officielle 2026), dont Informatique, Mathématiques et applications, Science des données, Actuariat ou Cybersécurité.
+- Un filet de sécurité existe pour les licences : si tu n'as reçu aucune réponse positive après au moins cinq candidatures, dans deux mentions distinctes et deux établissements, le recteur doit te présenter trois propositions d'admission. Ce droit est réservé aux titulaires du diplôme national de licence : pas aux titulaires d'un BUT (MonMaster).
+
+**En pratique**
+- Si ton objectif est un master (recherche, data, maths appliquées), la licence ou la double licence te met dans la continuité attendue ; la double licence maths-info est un bon compromis si tu hésites encore entre les deux matières.
+- Le BUT te laisse aussi la porte du master ouverte, avec en plus un diplôme qui s'insère bien si tu préfères travailler juste après : pour le BUT informatique de l'université Clermont Auvergne (promotion 2024), 7 diplômés sur 10, parmi ceux sortis des études, étaient en emploi salarié en France 12 mois après le diplôme ; 54 autres diplômés de la promotion ont poursuivi leurs études.
+
+Tu vises plutôt un master d'informatique ou de maths ? Je peux te chercher ceux qui existent à Clermont ou ailleurs.
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : BUT - Informatique, I.U.T Clermont Auvergne - site d'Aubière, Aubière; Double licence - Mathématiques / Informatique -, Université Clermont Auvergne, Clermont-Ferrand; Licence - Portail Mathématiques - Informatique-Mathématiques, Université Clermont Auvergne, Clermont-Ferrand
+
+=== TACHE oid=a7304ff6d1 ===
+QUESTION DE L'ÉLÈVE :
+je suis en ST2S a Bobigny, tout le monde me dit que médecine c'est pas pour moi. c'est vrai ? y a des parcours pour les bacs techno ?
+
+--- RÉPONSE A ---
+Non : les règles d'accès publiées ne comportent aucune condition de série de bac, donc un bac ST2S ne ferme pas la médecine — et à Bobigny tu as plusieurs accès santé à moins de 2 km. Ce qui est vrai derrière « c'est pas pour toi », c'est un constat statistique : les bacheliers scientifiques passent en 2e année de santé bien plus souvent que les autres.
+
+**Ce que disent les chiffres nationaux**
+Admis en 2e année d'une filière de santé (médecine, pharmacie, odontologie, maïeutique, kinésithérapie) en un ou deux ans, néo-bacheliers inscrits en 2022, session 2024 :
+- bac scientifique : 48 % en PASS, 28 % en LAS
+- autres bacs (technologiques et professionnels) : 6 % en PASS, 4 % en LAS
+- en PASS, admis par filière : médecine 29 %, pharmacie 8 %, odontologie 4 %, maïeutique 2 %, kiné 4 %
+
+Ce sont des taux observés sur des groupes d'étudiants, pas une chance personnelle ni un verdict sur ton dossier.
+
+**Chez toi, à Bobigny (Université Sorbonne Paris Nord, antenne de Bobigny)**
+Part des candidats ayant reçu une proposition, session 2025 :
+- PASS, option sciences de la vie : 60 places, taux d'accès 17 %
+- PASS, option droit : 60 places, taux d'accès 37 %
+- Licence Sciences pour la santé – Accès santé : 150 places, taux d'accès 28 %
+- Portail STAPS : 60 places, taux d'accès 20 % — c'est sur ce portail que 3 % des admis de la session 2025 étaient de bac technologique, contre 0 % sur les PASS cette année-là ; ce chiffre décrit les admis de cette session, il n'exclut personne
+
+Toutes permettent de candidater en 2e année à médecine, maïeutique, odontologie, pharmacie et kiné (le portail STAPS, sans pharmacie). Coût 2026-2027 : 178 € de droits d'inscription + 105 € de CVEC.
+
+**Les règles du jeu (en vigueur jusqu'à la rentrée 2027)**
+- deux candidatures en tout aux filières de santé, la seconde après 60 crédits de plus ; s'inscrire en PASS compte comme une candidature même sans se présenter
+- au moins 10 crédits santé validés, une seule filière dans une seule université par an
+- si tu n'es pas admis : poursuite proposée en LAS dans ta mention, et une 1re année validée ouvre aussi les formations paramédicales, sauf la kiné
+- places en 2e année pour septembre 2026, selon l'Université Sorbonne Paris Nord : médecine 215 (dont 66 via le PASS), pharmacie 58, odontologie 15, maïeutique 14
+
+**Ta rentrée 2027 change le système**
+Dès la rentrée 2027, le PASS et la LAS disparaissent au profit d'une « licence portail santé » : une première année unique en 3 blocs (santé, discipline — dont soins infirmiers — et transversal), avec deux candidatures possibles en fin de L1 puis de L2, et des passerelles élargies (licence complète, ou 3 ans de cursus paramédical) (Service-public.fr). C'est annoncé mais pas encore publié au Journal officiel au 10 octobre 2026 : l'offre et les règles exactes de 2027 ne sont pas encore connues.
+
+Tu veux que je regarde les formations paramédicales accessibles depuis un bac ST2S près de Bobigny, comme piste de passerelle vers la santé ?
+
+[bloc Sources : 5 références]
+Cartes de fiches affichées sous la réponse : Licence - Parcours d'Accès Spécifique Santé (PASS), Université Sorbonne Paris Nord - Antenne de Bobigny, Bobigny; Licence - Parcours d'Accès Spécifique Santé (PASS), Université Sorbonne Paris Nord - Antenne de Bobigny, Bobigny; Licence - Sciences pour la santé -  Accès Santé, Université Sorbonne Paris Nord - Antenne de Bobigny, Bobigny; Licence - Portail Sciences et Techniques des Activités Physiques et Sportives - Sciences et techniques des activités physiques et sportives (STAPS), Université Sorbonne Paris Nord - Antenne de Bobigny, Bobigny
+
+--- RÉPONSE B ---
+Non, rien ne t'interdit la médecine avec un ST2S : aucun texte ne ferme les études de santé aux bacs technologiques. Ce qui est vrai, c'est que la sélection est rude et que les bacs généraux y sont très majoritaires — regarde les chiffres, puis les parcours.
+
+**Comment on entre en médecine à ta rentrée 2027**
+- Le PASS et la LAS sont le système en vigueur jusqu'en 2026-2027.
+- Pour toi, une réforme est annoncée : une première année unique, avec un bloc santé, un bloc disciplinaire (biologie, droit, sciences humaines, soins infirmiers…) et un bloc transversal, et deux candidatures possibles, en fin de L1 et de L2 (Service-public.fr). Attention : aucun texte n'est publié au Journal officiel au 10/10/2026, les règles définitives de 2027 ne sont pas encore connues.
+
+**Ce que disent les chiffres (national, néo-bacheliers inscrits en 2022, session 2024)**
+- Près d'1 inscrit sur 2 est admis en 2e année d'une filière de santé en un ou deux ans.
+- Selon le bac : 48 % pour les bacs scientifiques en PASS, contre 6 % en PASS et 4 % en LAS pour les autres bacs (techno et pro).
+- La mention pèse aussi : 79 % d'admis avec mention très bien, 5 % sans mention.
+- Ces taux décrivent des groupes d'étudiants, pas ton dossier à toi.
+
+**Près de chez toi**
+- L'Université Sorbonne Paris Nord propose le PASS sur son antenne de Bobigny, à 1,8 km : 11 parcours, de 10 à 60 places chacun, taux d'accès de 17 % à 37 % selon le parcours (session 2025).
+- Elle propose aussi une LAS « Sciences pour la santé - Accès Santé » sur le même site : 150 places, taux d'accès 28 %.
+- Le taux d'accès, c'est la part des candidats qui ont reçu une proposition — pas une promesse pour ton dossier.
+
+**Si la médecine ne se fait pas**
+- Un PASS ou une LAS validé permet de poursuivre dans la licence de sa mention, et une première année validée ouvre aussi les formations paramédicales, sauf kinésithérapie.
+- Ton ST2S est de toute façon une bonne base pour les métiers de santé : l'IFSI (diplôme d'État d'infirmier, 3 ans) recrute après le bac.
+
+Tu veux que je cherche les formations santé accessibles avec un ST2S autour de Bobigny ?
+
+[bloc Sources : 5 références]
+Cartes de fiches affichées sous la réponse : Licence - Parcours d'Accès Spécifique Santé (PASS), Université Sorbonne Paris Nord - Antenne de Bobigny, Bobigny; Licence - Sciences pour la santé -  Accès Santé, Université Sorbonne Paris Nord - Antenne de Bobigny, Bobigny
+
+=== TACHE oid=0e8d2515ba ===
+QUESTION DE L'ÉLÈVE :
+Terminale a Montpellier, 16 de moyenne, maths expertes. Double licence maths-info, licence info classique ou BUT ? je veux garder la porte ouverte pour une école d'ingé
+
+--- RÉPONSE A ---
+Pour garder la porte des écoles d'ingénieurs ouverte, la double licence maths-info est la meilleure des trois : la plus solide en maths, et celle qui te laisse le plus de suites. Et comme l'école d'ingé est ton but, regarde aussi la prépa : la MP2I du lycée Joffre est la voie directe, 2 ans puis les concours des écoles.
+
+**Les quatre formations à Montpellier (session 2025)**
+Le taux d'accès est la part des candidats qui ont reçu une proposition — pas ta chance d'être pris.
+- Double licence Maths / Info, Université de Montpellier : sélective, 32 places pour 1281 candidats, taux d'accès 32 % (1 sur 3) ; 97 % des admis venaient de bac général.
+- Licence Informatique, Université de Montpellier : 95 places pour 2002 candidats, taux d'accès 33 % ; formation non sélective, mais inscriptions prononcées dans la limite des places, au regard de ton projet et de tes acquis.
+- BUT Informatique, IUT de Montpellier-Sète : sélectif, 120 places pour 2315 candidats, taux d'accès 28 % (près de 3 sur 10) ; 43 % des admis venaient de bac technologique, le BUT visant nationalement 50 % de bacheliers technologiques (Ministère de l'Enseignement supérieur).
+- CPGE MP2I, lycée Joffre : sélective, 48 places pour 1820 candidats, taux d'accès 20 % (1 sur 5) ; 100 % des admis en bac général, 65 % de la même académie ; parmi les admis néo-bacheliers, 69 % avaient une mention très bien, 29 % une mention bien, aucun sans mention.
+
+**Ce que chaque voie ouvre vers l'ingé**
+- La prépa ne délivre pas de diplôme : sa suite, ce sont les concours des écoles d'ingénieurs. À Joffre, les 2e années présentes sont MP, MP*, MPI, MPI*, PSI et PSI*.
+- Licence et BUT confèrent le grade de licence, qui permet de candidater en master (MonMaster) ; le diplôme d'ingénieur est de même niveau que le master (Service-public.fr). L'entrée en 2e cycle se fait sur concours ou examen de dossier quand l'école fixe des capacités d'accueil (Légifrance).
+- La double licence garde le plus d'options : école d'ingé, master de maths ou d'info, recherche.
+- Le BUT ne ferme rien : sur les diplômés 2024 du BUT info de Montpellier suivis par InserSup, 59 ont poursuivi leurs études et 22 seulement sont sortis vers l'emploi. Mais il est conçu pour l'insertion : compétences, projets, stages (Ministère de l'Enseignement supérieur).
+- Après la licence info, la poursuite domine aussi : au niveau national, 3855 diplômés 2024 ont poursuivi leurs études, contre 472 sortis.
+
+**Ton profil**
+Avec 16 de moyenne et maths expertes, tu es dans le profil que visent ces formations sélectives. Une moyenne situe un dossier, elle ne fait pas un verdict : le projet et les appréciations pèsent aussi.
+
+Je n'ai pas les modalités d'admission propres à chaque école d'ingénieurs (concours, dossier, année d'entrée) : regarde les pages « admissions parallèles » des écoles qui t'intéressent.
+
+Tu veux que je t'aide à ordonner ces quatre vœux dans ta liste Parcoursup ?
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : Double licence - Mathématiques / Informatique - Licence -  Double licence Mathématiques - Informatique, Université de Montpellier, Montpellier; Licence - Informatique - Parcours Licence - Portail Informatique, Université de Montpellier, Montpellier; BUT - Informatique, I.U.T de Montpellier-Sète - site de Montpellier - campus Occitanie, Montpellier; CPGE - MP2I, Lycée Joffre, Montpellier
+
+--- RÉPONSE B ---
+Les trois existent à Montpellier, toutes publiques et au même coût (178 € de droits d'inscription + 105 € de CVEC en 2026-2027) : la double licence est la plus sélective à l'entrée mais c'est celle qui garde le plus de maths, le BUT offre le plus de places avec une pédagogie plus projet, et la licence info est la voie la plus directe en informatique.
+
+**Les trois formations à Montpellier (session 2025)**
+- Double licence Mathématiques / Informatique, Université de Montpellier : formation sélective, 32 places, 1 candidat sur 3 a reçu une proposition (taux d'accès 32 %). Profil des admis : 97 % de bac général, 41 % de mentions très bien.
+- Licence Informatique, Université de Montpellier : non sélective, 95 places, mais 2 002 candidats ont postulé et 1 sur 3 a reçu une proposition (taux d'accès 33 %) — quand les candidatures dépassent les places, l'université prononce les inscriptions au regard de la cohérence du projet du candidat.
+- BUT Informatique, IUT de Montpellier-Sète, campus Occitanie : sélectif, 120 places, 3 candidats sur 10 ont reçu une proposition (taux d'accès 28 %) ; 36 % de bacs technologiques parmi les candidats pouvant recevoir une proposition.
+
+Le taux d'accès, c'est la part des candidats qui ont reçu une proposition, pas une chance individuelle d'être admis.
+
+**Insertion** — part des diplômés en emploi salarié en France 12 mois après le diplôme, chiffre national de la mention (promotion 2024, InserSup) :
+- BUT Informatique : 6 diplômés sur 10 (676 diplômés sortis des études suivis ; 1 735 ont poursuivi leurs études).
+- Licence Informatique : 4 sur 10 (472 sortis des études suivis ; 3 855 poursuivent leurs études).
+- Pour le BUT de Montpellier précisément (promotion 2024, 22 diplômés sortis des études suivis) : 64 % en emploi salarié à 12 mois.
+- Double licence maths-info et licence maths de Montpellier : pas de taux publié, l'effectif de diplômés sortis des études est trop faible.
+
+**La porte école d'ingénieurs**
+- Une école d'ingénieurs avec prépa intégrée se fait en 5 ans après le bac : c'est l'autre grande voie, directe celle-là.
+- Je n'ai pas dans mes sources le détail des entrées en école d'ingénieurs après une licence ou un BUT (admissions parallèles sur dossier) : chaque école publie sa propre procédure sur son site, regarde celles qui t'intéressent.
+- Côté contenu : la double licence garde le plus de maths, ce qui compte pour les écoles orientées maths-informatique ; le BUT est plus professionnalisant (projets, stages).
+
+Tu veux que je cherche les écoles d'ingénieurs avec prépa intégrée à Montpellier ou dans les alentours ?
+Cartes de fiches affichées sous la réponse : Double licence - Mathématiques / Informatique - Licence -  Double licence Mathématiques - Informatique, Université de Montpellier, Montpellier; Licence - Informatique - Parcours Licence - Portail Informatique, Université de Montpellier, Montpellier; BUT - Informatique, I.U.T de Montpellier-Sète - site de Montpellier - campus Occitanie, Montpellier
+
+=== TACHE oid=0b31a1ed4d ===
+QUESTION DE L'ÉLÈVE :
+slt je suis en terminale a Rodez, je voudrais faire de l'info mais rester pas trop loin de chez moi (je peux pas payer un appart a Toulouse). vous me conseillez quoi ?
+
+--- RÉPONSE A ---
+À Rodez même, deux vraies options : le **BUT Informatique de l'IUT de Rodez** (à 500 m du centre, public, 52 places) et le **BTS Cybersécurité, informatique et réseaux (option informatique et réseaux) du lycée Charles Carnus** (15 places, aussi en apprentissage).
+
+**À Rodez même**
+- BUT Informatique, IUT de Rodez : 52 places, taux d'accès 49 % (session 2025 : 384 candidats sur 789 postulants ont reçu une proposition — ce n'est pas ta chance individuelle d'être admis). Coût 2026-2027 : 178 € de droits d'inscription + 105 € de CVEC. Pas d'alternance dans cette formation. En réalité, ce taux est de 89 %, soit nettement plus que les 49 % annoncés.
+- BTS CIRA option A, lycée Charles Carnus : 15 places, taux d'accès 81 % (session 2025). Lycée privé : frais de scolarité de 2 972 € à 5 562 € en 2025 — mais **gratuit si tu le fais en apprentissage** (3 places en apprentissage à Rodez, session 2025).
+
+**Un peu plus loin, toujours sans appart**
+- Licence portail informatique à Albi (60 km) : formation non sélective, 57 places, taux d'accès 79 %, 178 € + 105 € de CVEC. Tu peux y aller en train/bus depuis Rodez.
+- BUT Informatique, antenne de Castres : 50 places, taux d'accès 49 %, mêmes frais publics, à 85 km.
+
+**Insertion (chiffres nationaux, promotion 2024, 12 mois après le diplôme)**
+- BUT Informatique : 59 % des diplômés en emploi salarié en France.
+- Licence Informatique : 38 % en emploi salarié (beaucoup poursuivent en master).
+
+Vu ton budget, le BUT de Rodez est le choix le plus simple : chez toi, public, quasi gratuit. Le BTS en apprentissage à Carnus est la piste si tu veux être payé dès la première année.
+
+Tu veux que je regarde ce qui colle le mieux à ta voie de bac et tes spécialités ?
+Cartes de fiches affichées sous la réponse : BUT - Informatique, I.U.T de Rodez, Rodez; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Charles Carnus, Rodez; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, Lycée Charles Carnus, Rodez; Licence - Portail Informatique - Programmation informatique pour l'entreprise et l'innovation technologique, Institut national universitaire Champollion, Albi; BUT - Informatique, I.U.T de Toulouse - Antenne de Castres, Castres
+
+--- RÉPONSE B ---
+À Rodez même, deux vraies options : le **BUT Informatique de l'IUT de Rodez** (à 500 m du centre, public, 52 places) et le **BTS Cybersécurité, informatique et réseaux (option informatique et réseaux) du lycée Charles Carnus** (15 places, aussi en apprentissage).
+
+**À Rodez même**
+- BUT Informatique, IUT de Rodez : 52 places, taux d'accès 49 % (session 2025 : 384 candidats sur 789 postulants ont reçu une proposition — ce n'est pas ta chance individuelle d'être admis). Coût 2026-2027 : 178 € de droits d'inscription + 105 € de CVEC. Pas d'alternance dans cette formation.
+- BTS CIRA option A, lycée Charles Carnus : 15 places, taux d'accès 81 % (session 2025). Lycée privé : frais de scolarité de 2 972 € à 5 562 € en 2025 — mais **gratuit si tu le fais en apprentissage** (3 places en apprentissage à Rodez, session 2025).
+
+**Un peu plus loin, toujours sans appart**
+- Licence portail informatique à Albi (60 km) : formation non sélective, 57 places, taux d'accès 79 %, 178 € + 105 € de CVEC. Tu peux y aller en train/bus depuis Rodez.
+- BUT Informatique, antenne de Castres : 50 places, taux d'accès 49 %, mêmes frais publics, à 85 km.
+
+**Insertion (chiffres nationaux, promotion 2024, 12 mois après le diplôme)**
+- BUT Informatique : 59 % des diplômés en emploi salarié en France.
+- Licence Informatique : 38 % en emploi salarié (beaucoup poursuivent en master).
+
+Vu ton budget, le BUT de Rodez est le choix le plus simple : chez toi, public, quasi gratuit. Le BTS en apprentissage à Carnus est la piste si tu veux être payé dès la première année.
+
+Tu veux que je regarde ce qui colle le mieux à ta voie de bac et tes spécialités ?
+Cartes de fiches affichées sous la réponse : BUT - Informatique, I.U.T de Rodez, Rodez; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Charles Carnus, Rodez; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, Lycée Charles Carnus, Rodez; Licence - Portail Informatique - Programmation informatique pour l'entreprise et l'innovation technologique, Institut national universitaire Champollion, Albi; BUT - Informatique, I.U.T de Toulouse - Antenne de Castres, Castres
+
+=== TACHE oid=e9bfbcd846 ===
+QUESTION DE L'ÉLÈVE :
+combien de formations tu connais ?
+
+--- RÉPONSE A ---
+Je connais 33 631 formations au total, tirées de Parcoursup, de MonMaster et des sites d'universités (Clairière).
+
+Sur Parcoursup (session 2025), ça fait 25 380 formations, réparties comme ça :
+
+- BTS : 14 900
+- Licence (dont LAS) : 3 050 + 513 LAS
+- BUT : 961
+- CPGE : 981
+- École d'ingénieurs : 585
+- Titre professionnel : 664
+- CS : 568
+- PASS : 287
+- IFSI : 344
+- Diplôme de santé : 185
+- DCG : 200
+- DN MADE : 330
+- EFTS : 450
+- BPJEPS : 148
+- Et le reste (IEP, DNA, écoles d'art, DEUST, FCIL, CUPGE, DEJEPS, DSP) : environ 400
+
+À côté, je connais aussi les masters de MonMaster et une vingtaine de formations lues directement sur le site d'une université (Dauphine), que ni Parcoursup ni MonMaster ne portent.
+
+Tu cherches une formation en particulier ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Je connais 33 631 formations, tirées de Parcoursup, de MonMaster et des sites d'universités (Clairière).
+
+Concrètement, ça couvre :
+- les formations post-bac : licences, BUT, BTS, prépas, PASS/LAS, écoles d'ingénieurs, formations de santé et paramédicales…
+- les masters, via MonMaster ;
+- pour chacune, ses chiffres publics : places, taux d'accès, insertion des diplômés (InserSup pour les licences, masters, BUT et écoles d'ingénieurs ; InserJeunes pour les BTS), et les métiers d'après les fiches de l'Onisep (Clairière).
+
+Tu cherches une formation en particulier, ou un domaine ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=0f303c0605 ===
+QUESTION DE L'ÉLÈVE :
+d'où tu sors tes chiffres ?
+
+--- RÉPONSE A ---
+Mes chiffres viennent de sources officielles : Parcoursup et MonMaster pour les formations, le ministère pour l'insertion des diplômés, l'Onisep pour les métiers (Clairière).
+
+**En détail**
+- **Formations** : 33 631 formations tirées de Parcoursup, de MonMaster et des sites d'universités, avec leurs chiffres publics (places, taux d'accès, insertion) (Clairière).
+- **Insertion** : InserSup pour les licences, masters, BUT et écoles d'ingénieurs ; InserJeunes pour les BTS. Ce sont surtout des chiffres de 2023 à 2025, et des salaires des diplômés 2022 (Clairière).
+- **Métiers** : les fiches de l'Onisep ; **règles d'admission** (PASS, LAS...) : les textes officiels (Clairière).
+
+Je cite mes sources à chaque chiffre, et quand une donnée me manque, je le dis plutôt que de l'inventer (Clairière). Je suis une IA, pas une conseillère : le choix reste le tien (Clairière).
+
+Tu veux que je cherche une formation précise pour te montrer ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Mes chiffres viennent de sources officielles françaises, que j'interroge à chaque question : Parcoursup et MonMaster pour les formations et leurs chiffres publics (places, taux d'accès, répartition des admis), le ministère pour l'insertion des diplômés (InserSup pour les licences, masters, BUT et écoles d'ingénieurs ; InserJeunes pour les BTS), l'Onisep pour les métiers, et les sites de quelques universités quand ils publient leurs propres données.  (Clairière)
+
+**Ce que ça recouvre concrètement**
+- 33 631 formations connues, avec leurs chiffres publics : places, taux d'accès, insertion des diplômés.  (Clairière)
+- Les chiffres d'insertion portent surtout sur les promotions 2023 à 2025, et les salaires sur les diplômés 2022.  (Clairière)
+- Les règles d'accès (PASS, LAS, concours) viennent des textes officiels.  (Clairière)
+
+**Mes limites**
+- Je peux me tromper ou généraliser sans appui : avant de décider, vérifie les chiffres importants sur la fiche Parcoursup ou MonMaster de la formation, que je cite à chaque fois.  (Clairière)
+- Quand une donnée me manque, je le dis plutôt que de l'inventer.  (Clairière)
+
+Tu veux savoir précisément quels chiffres portent une formation que tu as en tête ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune

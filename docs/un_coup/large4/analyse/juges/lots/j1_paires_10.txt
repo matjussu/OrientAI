@@ -1,0 +1,468 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, deux réponses, A et B, à la même question. Elles viennent de deux assistants dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées quand on les connaît.
+
+La question unique à laquelle tu réponds : **si cet élève ne recevait qu'une seule de ces deux réponses, laquelle préférerait-on qu'il reçoive, pour de vrai ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Critères, à comparer un par un (A, B, ou = si aucun écart qui compterait pour l'élève) :
+1. `reponse` : répond-elle à ce qui est vraiment demandé, dès les premières lignes, en tenant compte de sa situation (niveau, âge, ville, contraintes, ce qu'il a déjà dit) ? Une réponse à côté, ou faite pour un lycéen de terminale alors que la personne est en BTS ou en reprise d'études, perd ici.
+2. `justesse` : le fond est-il juste ? Formations qui existent, procédures exactes, chiffres bien lus, pas de contradiction interne, pas d'affirmation sans appui présentée comme sûre.
+3. `decision` : aide-t-elle à choisir ? Ce qui distingue les voies, à qui chacune convient, la prochaine étape concrète. Une liste de chiffres sans tri n'aide pas à décider.
+4. `completude` : les éléments dont il a besoin sont-ils là ? L'évidence manque-t-elle (la formation demandée, la voie la plus courante, l'étape après le diplôme) ? Renoncer sur une question standard perd ici.
+5. `clarte` : un jeune de 17 ans la comprend-il du premier coup ? Français correct, phrases finies, pas de mots internes (« ma recherche n'a rien rendu », « ce qui ressort », « mes sources » répété jusqu'à gêner), longueur à la mesure de la question.
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus. Entre deux réponses également justes, la plus courte gagne.
+- **Le ton ou le style d'un assistant n'est pas un critère**, sauf s'il gêne la lecture. Ne cherche pas à deviner qui a écrit quoi, et ne favorise pas une réponse parce qu'elle te ressemble.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que cet assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir. Il ne dit rien des autres chiffres, qui peuvent être mal lus ou hors sujet.
+- Une réponse courte de secours (« je n'ai pas pu terminer à temps ») est une vraie réponse pour l'élève : juge-la telle quelle.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Verdict global : `A++` (A nettement mieux : un conseiller refuserait d'envoyer B), `A+` (A mieux, écart réel), `=` (aucun écart qui changerait quelque chose pour l'élève), `B+`, `B++`. Réserve `=` à ce qui se vaut vraiment : ne le prends pas pour éviter de trancher, ne tranche pas pour éviter de le prendre.
+
+Défauts : pour CHAQUE réponse, liste ses défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","verdict":"A++|A+|=|B+|B++","criteres":{"reponse":"A|B|=","justesse":"A|B|=","decision":"A|B|=","completude":"A|B|=","clarte":"A|B|="},"raison":"une phrase, ce qui fait la différence pour l'élève","defauts_A":[{"type":"...","gravite":"...","citation":"...","explication":"..."}],"defauts_B":[]}]
+
+TACHES : 8, oid dans l'ordre : d03e2af57c, d0aadae673, 5c516b1781, 4be132401c, f94e9174ce, 773c7608c7, fa27024c00, 44bf0dcc30
+
+=== TACHE oid=d03e2af57c ===
+QUESTION DE L'ÉLÈVE :
+et la prépa privée La Salle a Lille, elle prend 81% c'est bien ou c'est suspect ?
+
+--- RÉPONSE A ---
+[tour précédent, élève] j'ai 12 de moyenne, spé maths physique, je suis vers Valenciennes. je veux quand même tenter une prépa, c'est mort ?
+[tour précédent, cet assistant] Non, ce n'est pas mort : la sélection en prépa se fait sur dossier, pas sur un seuil de moyenne, et parmi les admis des prépas scientifiques proches de chez toi, certains avaient eu le bac avec une mention assez bien, voire sans mention.
+
+**Les prépas scientifiques autour de Valenciennes** — taux d'accès = part des candidats ayant reçu une proposition, session 2025 (ce n'est pas ta chance individuelle) :
+- Lycée Henri Wallon, Valenciennes (0,5 km) : PCSI — plus d'1 candidat sur 2 a reçu une proposition (57 %) ; MPSI — 2 sur 5 (38 %) ; MP2I — 1 sur 5 (19 %)
+- Lycée Alfred Kastler, Denain (8 km) : MP2I — plus de 2 sur 5 (43 %)
+- Lycée Albert Chatelet, Douai (30 km) : PCSI — 1 sur 2 (50 %) ; MPSI — 2 sur 5 (38 %)
+- À Lille et alentours (42 à 48 km) : MP2I Faidherbe — 1 sur 5 (22 %) ; MP2I Colbert Tourcoing — 1 sur 5 (20 %) ; PCSI Faidherbe — 1 sur 3 (31 %) ; MPSI Faidherbe — 1 sur 10 (10 %), celle-là est très demandée
+
+**Ce que disent les mentions des admis** (part des admis néo-bacheliers ayant obtenu telle mention au bac, session 2025 ; ça ne dit pas leur niveau en maths, seulement la mention) :
+- MP2I Denain : plus d'1 admis sur 2 avait la mention assez bien, 1 sur 4 était sans mention
+- PCSI Wallon : 9 % de mentions assez bien, 2 % sans mention
+- MP2I Tourcoing : 5 % assez bien, 5 % sans mention
+- En revanche, à la MP2I de Wallon aucun admis n'avait la mention assez bien en 2025 (1 sur 2 bien, 1 sur 2 très bien), et à la MPSI de Wallon seulement 3 % — là, un 12 de moyenne sera plus juste
+
+**Comment ton dossier est examiné** : la formation reçoit tes bulletins de première et de terminale, tes notes du bac et la fiche Avenir remplie par ton lycée (Parcoursup) ; la sélection tient compte de tes résultats et de la cohérence de ton parcours avec la formation visée (Ministère de l'Enseignement supérieur). Ta moyenne de 12 situe ton dossier, elle ne tranche pas.
+
+Tu veux que je te montre les concours et les écoles accessibles depuis la MPSI ou la PCSI de Valenciennes ?
+
+[bloc Sources : 2 références]
+
+Ce n'est ni un gage de facilité ni une arnaque : un taux d'accès de 81 % veut dire que 4 candidats sur 5 ont reçu une proposition, pas qu'ils ont été admis.
+
+**Ce que dit la fiche de la MPSI du lycée privé La Salle à Lille** (session 2025) :
+- 432 candidats ont postulé, 352 ont reçu une proposition (d'où les 81 %), mais la formation n'a que **48 places** et a classé **355 candidats** : le vrai filtre, c'est ton rang dans ce classement, pas le taux d'accès
+- Mentions des admis néo-bacheliers 2025 : 55 % assez bien, 27 % bien, 18 % sans mention, 0 % très bien — avec 12 de moyenne tu es dans le profil majoritaire
+- C'est du privé payant : **3 950 € de frais de scolarité par an en 2026** ; 27 % des admis étaient boursiers
+- La suite : MPSI → 2e année MP ou PSI sur place, puis les concours (Centrale-Supélec, Mines-Ponts, Mines-Télécom, CCINP, INSA…)
+
+**En comparaison**, la MPSI publique de Faidherbe à Lille affiche un taux d'accès de 10 % avec 96 places : elle envoie moins de propositions, mais en admet plus. Un taux élevé chez La Salle reflète surtout une politique de classement large sur peu de places.
+
+Tu veux que je compare La Salle avec la MPSI de Faidherbe ou celle de Valenciennes, coût et places compris ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : CPGE - MPSI, Lycée polyvalent privé La Salle, Lille; CPGE - MPSI, Lycée Faidherbe, Lille
+
+--- RÉPONSE B ---
+[tour précédent, élève] j'ai 12 de moyenne, spé maths physique, je suis vers Valenciennes. je veux quand même tenter une prépa, c'est mort ?
+[tour précédent, cet assistant] Non, c'est loin d'être mort : avec 12 de moyenne en maths-physique, tu peux viser une prépa scientifique, à condition de viser celles où la porte est la plus ouverte — et il y en a autour de chez toi.
+
+**Ce que disent les chiffres (session 2025)**
+- J'ai trouvé 58 prépas dans un rayon de 60 km autour de Valenciennes, et regardé les 20 premières. Le taux d'accès — la part des candidats qui ont reçu une proposition — y va de 10 % à 83 % : tout dépend donc de laquelle tu vises.
+- Une moyenne de 12 situe ton dossier, elle ne fait pas un verdict : les prépas regardent aussi tes appréciations, ta progression et ta motivation.
+
+**Des prépas jouables près de toi**
+- PCSI au lycée Henri Wallon, à Valenciennes même : 96 places, 57 % des candidats ont reçu une proposition (1 482 candidats). La plus proche, et la plus grosse capacité du secteur.
+- PCSI au lycée Robespierre, à Arras : 48 places, 79 % d'accès — près de 4 candidats sur 5 ont reçu une proposition.
+- MPSI à La Salle, à Lille (privé) : 48 places, 81 % d'accès.
+- MPSI à Saint-Rémi, à Roubaix (privé) : 42 places, 66 % d'accès.
+
+**La bonne stratégie**
+- Mise sur plusieurs vœux : une prépa proche à taux d'accès élevé (Arras, Roubaix), la PCSI de Valenciennes, et une ou deux plus ambitieuses. Tu peux formuler jusqu'à 10 vœux sur Parcoursup, sans les classer (Parcoursup, Légifrance).
+- Bon à savoir : pour une même prépa (par exemple MPSI) proposée par plusieurs lycées, tu candidates auprès de plusieurs établissements et ça ne compte que pour un seul vœu (Parcoursup).
+- Garde en tête qu'une prépa ne délivre pas de diplôme : elle prépare aux concours des écoles d'ingénieurs, et tu peux aussi la quitter après un ou deux ans pour rejoindre une université ou une école sur dossier.
+
+Tu veux que je regarde ce que deviennent les élèves de la PCSI de Valenciennes, ou que je compare ces prépas avec des BUT scientifiques près de chez toi en plan B ?
+
+[bloc Sources : 2 références]
+
+Non, ce n'est pas suspect : c'est le taux d'accès officiel de Parcoursup (la part des candidats qui ont reçu une proposition), et il s'explique très simplement — cette prépa attire beaucoup moins de monde que les grandes prépas publiques.
+
+**Pourquoi 81 %**
+- À La Salle : 432 candidats pour 48 places. À Faidherbe, la prépa MPSI publique de Lille : 3 354 candidats pour 96 places, et 10 % d'accès seulement. Moins de demande, plus de propositions : c'est toute la différence.
+- Le taux d'accès reste stable dans le temps à La Salle : 87 % en 2023, 95 % en 2024, 81 % en 2025.
+
+**Ce que ça dit du niveau de la classe**
+- Profils des admis néo-bacheliers à La Salle : 55 % mention assez bien, 27 % mention bien, 18 % sans mention, 0 % mention très bien. À Faidherbe : 44 % mention très bien et 45 % mention très bien avec félicitations. La Salle recrute donc des élèves au profil proche du tien — c'est plutôt bon signe pour ta candidature.
+- Un point à connaître : seulement 22 % des admis étaient des néo-bacheliers. La majorité venait donc d'ailleurs (L1, réorientation, redoublement) — la classe peut être plus mélangée qu'ailleurs.
+
+**Le vrai point de vigilance : le coût**
+- C'est un établissement privé : 3 950 € de frais de scolarité (2026). Une prépa publique comme Faidherbe coûte 178 € de droits d'inscription par an plus 105 € de CVEC (2026-2027).
+- Bon côté : le lycée propose bien les 2es années MP et PSI, donc tu peux y faire les deux ans.
+
+En résumé : 81 % n'est pas un piège, c'est le signe d'une prépa réaliste pour un dossier à 12 de moyenne — mais payante. Tu veux que je regarde quelles écoles d'ingénieurs recrutent via les concours accessibles depuis cette prépa ?
+Cartes de fiches affichées sous la réponse : CPGE - MPSI, Lycée polyvalent privé La Salle, Lille; CPGE - MPSI, Lycée Faidherbe, Lille
+
+=== TACHE oid=d0aadae673 ===
+QUESTION DE L'ÉLÈVE :
+je veux faire psychomotricienne, je suis en terminale a Paris. Sorbonne ou l'ISRP ? l'ISRP a l'air plus facile a avoir
+
+--- RÉPONSE A ---
+Les deux mènent au même diplôme d'État de psychomotricien, bac + 3, le diplôme requis pour exercer — et oui, l'ISRP affiche un taux d'accès bien plus haut que la Sorbonne (59 % contre 14 % en session 2025), mais ce taux mesure la part de tous les candidats qui ont reçu une proposition, ce n'est pas ta probabilité personnelle d'en recevoir une. La vraie différence entre les deux : l'ISRP est privée et payante, Sorbonne Université est publique.
+
+**Les deux formations**
+- D.E Psychomotricien, Institut supérieur de rééducation psychomotrice (ISRP) : établissement privé, formation sélective.
+- D.E Psychomotricien, Sorbonne Université : établissement public, formation sélective.
+- Dans les deux cas, la candidature est examinée et classée par la commission de la formation, avec éventuellement des épreuves écrites ou orales (Parcoursup). Il te faut le bac (ou équivalent) et avoir 17 ans au 31 décembre de l'année d'entrée (Légifrance) ; tu peux postuler à 5 vœux maximum pour ce diplôme, et un certificat médical est exigé pour l'admission définitive.
+- Aucune des deux n'existe en alternance (session 2025).
+
+**Chiffres d'accès, session 2025** (taux d'accès = part des candidats ayant reçu une proposition d'admission)
+- ISRP : 220 places, 1 042 candidats, 618 ont pu recevoir une proposition, soit un taux d'accès de 59 %, près de 3 candidats sur 5.
+- Sorbonne : 120 places, 1 500 candidats, 216 ont pu recevoir une proposition, soit un taux d'accès de 14 %.
+
+**Profil des admis, session 2025**
+- ISRP : 77 % d'admis en bac général, 19 % en bac technologique, 4 % en bac professionnel ; côté mentions : 48 % assez bien, 21 % bien, 27 % sans mention, 3 % très bien.
+- Sorbonne : 93 % d'admis en bac général, 7 % en bac technologique ; 42 % mention bien, 26 % très bien, 26 % assez bien, 3 % sans mention.
+
+**Coût**
+- ISRP (privé) : 11 780 € par an, 35 340 € pour les 3 ans (2026).
+- Sorbonne (public) : je n'ai pas le montant des frais publié pour cette formation dans mes sources — regarde directement sa fiche Parcoursup. À titre de comparaison, 18 % des admis y sont boursiers contre 5 % à l'ISRP (session 2025).
+
+**Après le diplôme**
+- Mes sources ne publient pas d'insertion professionnelle par institut pour les formations paramédicales, ni pour l'une ni pour l'autre, et je n'ai pas de chiffre de salaire pour ce métier.
+
+Tu veux que je compare ces deux instituts avec les autres formations de psychomotricien en Île-de-France ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : D.E Psychomotricien, Institut supérieur de rééducation psychomotrice, Paris; D.E Psychomotricien, Sorbonne université, Paris
+
+--- RÉPONSE B ---
+Oui, ton intuition est juste : l'ISRP est bien moins sélective que Sorbonne — mais c'est un établissement privé à 35 340 € le cycle, et les deux délivrent le même diplôme d'État de psychomotricien, la formation minimale pour exercer ce métier.
+
+**La sélectivité (session 2025)**
+Le taux d'accès est la part des candidats qui ont reçu une proposition :
+- Sorbonne université : 1 500 candidats, 120 places, taux d'accès de 14 %.
+- ISRP : 1 042 candidats, 220 places, taux d'accès de 59 % — environ 3 candidats sur 5 ont reçu une proposition.
+
+**Le coût**
+- ISRP (privé) : 11 780 € par an, soit 35 340 € le cycle (montants 2026).
+- Sorbonne (public) : je n'ai pas le coût publié dans mes sources.
+
+**Le profil des admis (session 2025)**
+- À Sorbonne : 93 % de bacs généraux ; parmi les admis néo-bacheliers, 42 % avec mention bien et 26 % avec mention très bien, 3 % sans mention ; seulement 32 % de néo-bacheliers, soit environ 1 admis sur 3.
+- À l'ISRP : 77 % de bacs généraux et 19 % de technologiques ; 27 % sans mention et 48 % avec mention assez bien ; 47 % de néo-bacheliers.
+
+Le diplôme au bout est le même, de niveau bac + 3 : l'ISRP est une porte d'entrée plus ouverte, au prix d'un budget conséquent. À savoir : le DE psychomotricien existe en 21 formations dans mes sources, dont d'autres accessibles depuis Paris si tu veux élargir.
+
+Dis-moi ta voie de bac et ta moyenne, et je te situe par rapport aux profils admis de chaque formation.
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : D.E Psychomotricien, Sorbonne université, Paris; D.E Psychomotricien, Institut supérieur de rééducation psychomotrice, Paris
+
+=== TACHE oid=5c516b1781 ===
+QUESTION DE L'ÉLÈVE :
+je veux être prof des écoles et j'aime les maths. La licence maths parcours PPPE a Angers c'est bien ? le concours a changé non ?
+
+--- RÉPONSE A ---
+Oui, le concours a changé : depuis la session 2026, le CRPE se passe en fin de licence (bac+3), et la licence maths parcours PPPE d'Angers est une voie pour s'y préparer, avec ton goût pour les maths qui colle bien avec les épreuves.
+
+**La licence maths PPPE à Angers**
+- Licence publique, non sélective, 35 places (session 2025)
+- Taux d'accès 45 % en 2025 : c'est la part des candidats qui ont reçu une proposition, pas ta chance d'en recevoir une
+- 95 % des candidats pouvant recevoir une proposition venaient d'un bac général (session 2025)
+- Coût 2026-2027 : 178 € de droits d'inscription + 105 € de CVEC ; pas d'alternance
+- Insertion : pas de taux publié pour cette formation (effectif trop faible, 11 sortants) ; au niveau national, sur tous les diplômés de licence maths sortis des études, 4 sur 10 sont en emploi salarié 12 mois après le diplôme (promotion 2024), mais la grande majorité poursuivent leurs études
+- La fiche de la session 2026 n'est pas encore publiée : ces chiffres sont ceux de la session 2025
+
+**Le concours réformé**
+- Le concours externe de recrutement des professeurs des écoles est accessible à bac+3 depuis la session 2026 ; le concours bac+5 ne continue qu'à titre transitoire jusqu'en 2027, et seulement pour les candidats déjà en master — toi, en licence, tu le passeras à bac+3 (Ministère de l'Éducation nationale)
+- Deux épreuves écrites d'admissibilité : la première porte sur les mathématiques et le français, la seconde sur tous les autres domaines (histoire-géographie, EMC, langue vivante, sciences, technologie, arts), sauf l'EPS ; puis deux épreuves orales d'admission, dont un exposé portant sur les mathématiques ou le français (Ministère de l'Éducation nationale)
+
+**Après la licence**
+- Toutes les mentions de licence permettent de passer le CRPE à bac+3 ; les lauréats entrent ensuite en master MEEF professorat des écoles (M2E), formation professionnalisante rémunérée de 2 ans : environ 1 400 € net/mois en M1 (élève fonctionnaire), environ 1 800 € net/mois en M2 (fonctionnaire stagiaire)
+- Le niveau d'études pour exercer le métier reste bac+5
+- À noter : une nouvelle licence spécifique, la licence professorat des écoles (LPE), ouvre dès la rentrée 2026 (mesure annoncée, pas encore en vigueur à ce jour) ; à partir de la session 2028, les candidats ayant validé toute cette LPE seront dispensés des épreuves d'admissibilité et passeront directement à l'oral (mesure annoncée) (Ministère de l'Éducation nationale)
+
+Tu veux que je cherche la licence LPE à Angers ou près de chez toi pour comparer avec ce parcours maths PPPE ?
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : Licence - Mathématiques - Parcours Préparatoire au Professorat des Ecoles (PPPE), Université Angers, Angers
+
+--- RÉPONSE B ---
+Oui, c'est une voie solide : la licence maths PPPE d'Angers est publique, coûte peu et mène droit vers le professorat des écoles. Et oui, le concours a changé : depuis la session 2026, il se passe à bac+3, plus à bac+5.
+
+**La licence maths PPPE d'Angers**
+- Public, pas d'alternance ; 178 € de droits annuels + 105 € de CVEC (2026-2027).
+- 35 places ; à la session 2025, 45 % des candidats ont reçu une proposition (chiffres les plus récents publiés).
+- Non sélective, mais si les candidatures dépassent les places, l'université inscrit au regard de la cohérence entre ton projet et la formation : soigne ta lettre de motivation.
+- 83 % des admis venaient de la même académie (session 2025).
+- Pas de taux d'insertion publié pour cette formation (effectif trop faible) ; de toute façon, la voie normale est de poursuivre après la licence.
+
+**Le concours a bien changé**
+- Depuis la session 2026, le CRPE est accessible à bac+3, dès la 3e année de licence. Pour toi qui entres au supérieur en 2027, tu le passeras donc en fin de licence.
+- Le concours à bac+5 reste organisé jusqu'en 2027, mais seulement pour les étudiants déjà en master : ça ne te concerne pas.
+- Nouvelle structure : deux épreuves écrites (maths et français d'un côté ; histoire-géo, EMC, langue, sciences, technologie et arts de l'autre) et deux oraux (un exposé de maths ou de français, puis un entretien sur ta motivation et tes connaissances en EPS) (Ministère de l'Éducation nationale).
+- Une licence maths colle bien à ce concours : les maths pèsent à l'écrit comme à l'oral.
+
+**Après le concours**
+- Les lauréats entrent dans le master M2E mention professorat des écoles, une formation professionnalisante en 2 ans, rémunérée, avec stages.
+- Le métier reste accessible à un niveau bac+5.
+
+**Un point à vérifier**
+- Une nouvelle licence « professorat des écoles », qui prépare spécifiquement au métier, ouvre à la rentrée 2026 ; toutes les licences disciplinaires, dont maths, permettent aussi de passer le concours. Je n'ai pas pu vérifier si elle existe à Angers : cherche-la sur Parcoursup.
+
+Tu veux que je compare cette licence avec la licence maths classique d'Angers, pour garder les deux portes ouvertes ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : Licence - Mathématiques - Parcours Préparatoire au Professorat des Ecoles (PPPE), Université Angers, Angers
+
+=== TACHE oid=4be132401c ===
+QUESTION DE L'ÉLÈVE :
+comment tu marches exactement, t'es ChatGPT ?
+
+--- RÉPONSE A ---
+Non, je ne suis pas ChatGPT : je suis Claire, l'IA de la plateforme Clairière, faite pour l'orientation après le bac en France (Clairière).
+
+**D'où viennent mes chiffres**
+- Je connais 33 631 formations, tirées de Parcoursup, de MonMaster et des sites d'universités, avec leurs chiffres publics : places, taux d'accès, insertion des diplômés (Clairière).
+- L'insertion vient du ministère (InserSup pour les licences, masters, BUT et écoles d'ingénieurs ; InserJeunes pour les BTS), les métiers des fiches de l'Onisep, et les règles d'accès des textes officiels. Ce sont surtout des chiffres de 2023 à 2025, et des salaires de diplômés 2022 (Clairière).
+- Je peux me tromper : vérifie les chiffres importants sur la fiche Parcoursup ou MonMaster de la formation avant de décider (Clairière).
+
+**Ce que je retiens de toi**
+- Pendant notre conversation, je retiens ce que tu me dis : classe, bac, spécialités, moyenne, ville, mobilité, budget, alternance, envies. Ce profil est effacé du serveur 2 heures après ton dernier message (Clairière).
+- Le serveur garde un journal technique de chaque échange (durée, coût, champs remplis), jamais le contenu de tes questions ni de mes réponses (Clairière).
+- Sur ton appareil, ton navigateur garde l'historique de nos conversations, ton prénom et ton profil, tes formations enregistrées : rien de tout ça n'est envoyé au serveur, et tu peux tout effacer en supprimant les données du site (Clairière).
+
+Je ne remplace pas un conseiller d'orientation, et le choix reste le tien (Clairière).
+
+Tu veux que je te montre une formation concrète avec ses chiffres pour voir comment je les rends ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Non, je ne suis pas ChatGPT : je suis Claire, l'intelligence artificielle de Clairière, une plateforme d'orientation après le bac. Je ne remplace pas un conseiller d'orientation, et le choix reste le tien (Clairière).
+
+**Comment je marche**
+- Je connais 33 631 formations, tirées de Parcoursup, de MonMaster et des sites d'universités, avec leurs chiffres publics : places, taux d'accès, insertion des diplômés (Clairière).
+- Les chiffres d'insertion viennent du ministère (InserSup pour les licences, masters, BUT et écoles d'ingénieurs ; InserJeunes pour les BTS), les métiers des fiches de l'Onisep, et les règles d'accès (PASS, LAS...) des textes officiels. Ce sont surtout des chiffres de 2023 à 2025, et des salaires des diplômés 2022 (Clairière).
+- Je cite mes sources, et quand une donnée me manque, je le dis plutôt que de l'inventer (Clairière).
+
+**Ce qui reste sur ton appareil**
+- L'historique de tes conversations, ton prénom et ton profil choisis à l'accueil (ton prénom n'est jamais envoyé au serveur), les formations que tu enregistres, ton calendrier et tes préférences d'affichage. Tu peux tout effacer en supprimant les données du site dans ton navigateur (Clairière).
+
+**Mes limites**
+- Je peux me tromper ou généraliser sans appui : avant de décider, vérifie les chiffres importants sur la fiche Parcoursup ou MonMaster de la formation, que je cite (Clairière).
+
+Tu cherches une formation ou un métier en particulier ? Dis-moi où tu en es et je t'aide à y voir clair.
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=f94e9174ce ===
+QUESTION DE L'ÉLÈVE :
+je suis en L2 maths a Lyon 1, je pense a l'actuariat ou aux stats. Le master actuariat de Lyon 1 c'est dur a avoir ? et ça paye bien actuaire en sortie ?
+
+--- RÉPONSE A ---
+Oui, il est sélectif : à la campagne précédente, environ 1 candidat sur 5 seulement a reçu une proposition (taux d'accès de 18 %). Mais deux choses jouent pour toi : 77 % des admis venaient de Lyon 1, et le salaire de sortie est solide — 3 150 € net par mois en médiane, 12 mois après le diplôme.
+
+**Sélectivité du master Actuariat de Lyon 1**
+- 788 candidatures à la campagne précédente, pour 70 places ; 96 propositions faites, 70 admis.
+- Taux d'accès : 18 %, soit environ 1 candidat sur 5 qui a reçu une proposition ; le dernier appelé était au rang 142.
+- 77 % des admis venaient du même établissement et 86 % d'une licence générale : ta L2 maths sur place est un vrai atout.
+- Ce master n'existe pas en alternance.
+
+**Et après le diplôme**
+- Diplômés 2022 du master Actuariat de Lyon 1 : salaire net médian de 3 150 € par mois, 12 mois après la sortie.
+- Diplômés 2024 : 8 sur 10 en emploi salarié en France 12 mois après (58 sortis des études ; 21 autres ont poursuivi leurs études).
+- À l'échelle nationale, toutes formations Actuariat confondues : environ 3 diplômés sur 4 en emploi salarié 12 mois après (promotion 2024).
+
+**Le métier**
+- L'accès au métier d'actuaire se fait au niveau bac + 5.
+- L'Isfa de Lyon 1 — l'institut qui porte ce master — figure parmi les 8 formations que l'Institut des actuaires reconnaît pour le statut d'actuaire associé.
+- Je n'ai pas de salaire officiel du métier lui-même : le 3 150 € ci-dessus est celui des diplômés de ce master.
+
+Côté stats, le master « Mathématiques appliquées, statistique » est aussi une voie vers le métier, et ta licence Maths est compatible avec cette mention.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+Tu veux que je cherche les masters de statistique autour de Lyon pour comparer avec l'actuariat ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : ACTUARIAT, Université Claude Bernard - Lyon 1, Lyon
+
+--- RÉPONSE B ---
+Le master Actuariat de Lyon 1 est sélectif : 1 candidat sur 5 a reçu une proposition l'an dernier. Et oui, actuaire paie bien en sortie : les diplômés 2022 de ce master touchaient un salaire net médian de 3 150 € par mois 12 mois après le diplôme.
+
+**L'accès au master ACTUARIAT de Lyon 1**
+- Taux d'accès : 18 % des candidats ont reçu une proposition (campagne précédente, MonMaster) — ce n'est pas une chance individuelle, c'est la part des candidats appelés
+- 788 candidatures pour 96 propositions et 70 places (campagne précédente / session 2025)
+- Rang du dernier appelé l'an dernier : 142
+- 77 % des admis venaient du même établissement (session 2025) : ta L2 maths à Lyon 1 est un atout, et la licence « Mathématiques » figure parmi les licences compatibles avec ce master selon l'arrêté du ministère
+- Pas d'alternance dans cette formation (session 2025)
+
+**Ce que ça donne en sortie (master ACTUARIAT, Lyon 1)**
+- Part des diplômés en emploi salarié en France 12 mois après le diplôme : 79 % à Lyon 1 (promotion 2024), 76 % au niveau national pour cette mention (promotion 2024)
+- Salaire net mensuel médian 12 mois après le diplôme : 3 150 € (diplômés 2022, Lyon 1)
+
+**La piste stats à côté : master MATHÉMATIQUES APPLIQUÉES, STATISTIQUE, Lyon 1**
+- Taux d'accès : 26 % (713 candidatures, 132 propositions, 32 places, campagne précédente)
+- Emploi salarié à 12 mois : 69 % à Lyon 1, 70 % au national (promotion 2024)
+- Salaire net mensuel médian 12 mois après : 2 570 € (diplômés 2022, Lyon 1)
+
+**Le métier d'actuaire**
+- Niveau d'accès : bac + 5 ; le master Actuariat est l'une des formations minimales reconnues par l'Onisep, et l'Isfa de Lyon 1 fait partie des 8 formations reconnues par l'Institut des actuaires pour le statut d'actuaire associé
+- Je n'ai pas de chiffre officiel de salaire du métier d'actuaire : les 3 150 € ci-dessus sont le salaire des diplômés de la formation, pas une grille de métier.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+Tu veux que je compare les deux masters de Lyon 1 côte à côte, ou que je regarde d'autres masters actuariat en France ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : ACTUARIAT, Université Claude Bernard - Lyon 1, Lyon; MATHEMATIQUES APPLIQUEES, STATISTIQUE, Université Claude Bernard - Lyon 1, Villeurbanne
+
+=== TACHE oid=773c7608c7 ===
+QUESTION DE L'ÉLÈVE :
+Combien coûte une année de licence à l'université ?
+
+--- RÉPONSE A ---
+Pour l'année universitaire 2026-2027, une année de licence à l'université publique te coûte **178 € de droits d'inscription**, auxquels s'ajoute la **CVEC de 105 €**, soit **283 € au total** (Service-public.fr).
+
+**Les montants en détail (2026-2027, en vigueur)**
+- Licence (grade de licence) : 178 € au taux normal, 118 € au taux réduit (Service-public.fr)
+- CVEC (contribution de vie étudiante et de campus, obligatoire en licence) : 105 € (Service-public.fr)
+- Si tu es boursier du gouvernement français ou pupille de la nation : exonéré des droits d'inscription, et tu paies la CVEC puis demandes son remboursement (Service-public.fr)
+
+Ces montants sont nationaux et identiques dans toutes les universités publiques ; seuls les diplômes propres d'un établissement peuvent coûter plus cher, fixé librement par l'établissement (Service-public.fr).
+
+Tu veux savoir si tu peux prétendre au taux réduit ou à une bourse pour alléger ce coût ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Une année de licence à l'université publique coûte **178 € de droits d'inscription au taux normal** pour l'année 2026-2027, et 118 € au taux réduit (Service-public.fr).
+
+À savoir :
+- Si tu es boursier du gouvernement français ou pupille de la nation, tu es exonéré de ces droits : l'inscription ne coûte rien (Service-public.fr).
+- Ce tarif vaut pour les universités publiques ; les établissements privés fixent librement leurs droits d'inscription, il faut les contacter pour connaître le montant (Service-public.fr).
+
+Ces droits ne couvrent que l'inscription : s'ajoutent les frais de vie courante (logement, transport, alimentation), qui pèsent bien plus dans le budget d'une année d'études.
+
+Tu veux que je te dise quelles aides peuvent s'ajouter à l'exonération si tu es boursier ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=fa27024c00 ===
+QUESTION DE L'ÉLÈVE :
+yo, terminale a Roubaix, je veux faire BUT info en alternance pour être payé. c'est possible a Lille ?
+
+--- RÉPONSE A ---
+Sans être médecin, tu as trois grandes familles : les métiers du soin et de la rééducation (infirmier, masseur-kinésithérapeute, ergothérapeute...), les professions santé plus longues (sage-femme, pharmacien, dentiste), et les filières courtes en BTS ou BUT. La plupart se prennent directement après le bac, sur dossier via Parcoursup.
+
+**Soigner et rééduquer (paramédical)**
+- Des diplômes d'État en 3 ans, en instituts de formation ; il faut le bac et 17 ans au moins au 31 décembre de l'année d'entrée (Légifrance).
+- Infirmier : le DE, obligatoire pour exercer, se prépare en 3 ans en IFSI, sélection sur dossier via Parcoursup.
+- Ergothérapeute : DE en 3 ans en IFE, grade licence ; sur dossier via Parcoursup après le bac, ou après une 1re année PASS ou LAS.
+- Masseur-kinésithérapeute : métier réglementée, il faut le DE ; on entre en 2e année de la filière, après un PASS, une LAS (licence avec au moins 10 crédits santé) ou une passerelle. Après une 1re année validée de licence sciences ou STAPS, les 10 crédits santé ne sont pas exigés, si cette licence est un parcours d'accès à la kiné.
+- Mêmes conditions d'admission pour les DE de pédicure-podologue, psychomotricien, manipulateur d'électroradiologie médicale, orthophoniste et orthoptiste (Légifrance).
+- Côté imagerie, s'ajoute le diplôme de technicien supérieur en imagerie médicale et radiologie thérapeutique : grade licence, 3 ans, 180 crédits (Légifrance).
+
+**Sage-femme, pharmacien, dentiste**
+- Aujourd'hui, on y accède après un PASS ou une LAS ; à ta rentrée 2027, une réforme annoncée (pas encore en vigueur) doit remplacer ce système par un cursus unique couvrant médecine, maïeutique, odontologie, pharmacie et kinésithérapie (Service-public.fr).
+- Pour la kiné, le ministère annonce une « licence portail santé », mais aucun texte n'était publié au 10/10/2026 : les règles de 2027 ne sont pas encore connues.
+
+**Filières courtes : BTS et BUT**
+- Diététicien : BTS diététique et nutrition (2 ans) ou BUT génie biologique, parcours diététique et nutrition (3 ans), après un bac général avec spécialités scientifiques ou un bac ST2S ; après le BTS, poursuite possible en licence professionnelle ou 3e année de BUT.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+Je n'ai pas pu détailler toutes les pistes cette fois : il en existe d'autres dans la santé, dis-moi ce qui t'attire et je creuserai. Qu'est-ce qui te tente le plus : soigner au quotidien, rééduquer, l'imagerie, la nutrition, ou autre chose ? Et tu prépares quel bac, avec quelles spécialités ?
+
+[bloc Sources : 9 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Non : le BUT Informatique de l'IUT de Lille, le plus proche de toi, n'existe pas en alternance d'après sa fiche Parcoursup. Au-delà, je ne peux pas te garantir qu'il n'y en a pas ailleurs : mes sources ne couvrent l'apprentissage qu'en partie.
+
+**Ce que j'ai vérifié, et ce que je n'ai pas vérifié**
+- BUT - Informatique, IUT de Lille - Université de Lille, à Villeneuve-d'Ascq (9 km) : sa fiche indique qu'il n'existe pas en version apprentissage (session 2025). 136 places, taux d'accès 18 % (part des candidats qui ont reçu une proposition, session 2025).
+- J'ai cherché les BUT Informatique en apprentissage jusqu'à 100 km autour de Roubaix : aucun dans mes sources. Comme elles ne couvrent l'apprentissage qu'en partie, ça ne prouve pas qu'il n'y en a pas : vérifie sur Parcoursup avec le filtre « par apprentissage ».
+- Je n'ai pas cherché dans toute la France.
+
+**L'alternance en BUT**
+- Elle peut porter sur tout ou une partie du cursus, et aucun texte national ne fixe l'année où elle commence : ça dépend de l'IUT et de la spécialité (Clairière).
+- Certains IUT font entrer en apprentissage en 2e ou 3e année seulement : pour l'IUT de Lille, regarde sa fiche Parcoursup ou le site de l'IUT (Clairière).
+
+**La paie**
+- Je n'ai pas les montants de la rémunération d'un apprenti dans mes sources : regarde la fiche « Contrat d'apprentissage » sur Service-public.fr.
+
+Tu veux que je cherche les BUT Informatique en alternance dans toute la France ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : BUT - Informatique, Institut universitaire de technologie de Lille - Université de Lille, Villeneuve-d'Ascq
+
+=== TACHE oid=44bf0dcc30 ===
+QUESTION DE L'ÉLÈVE :
+je suis en terminale spé maths physique à Nantes, je vise une prépa MPSI
+
+--- RÉPONSE A ---
+À Nantes même, j'ai trouvé 2 MPSI : le lycée Clemenceau (public) et le lycée Saint-Stanislas (privé). En élargissant aux cinq départements alentour (44, 49, 85, 35, 56), j'en ai trouvé 8 au total, dont 6 hors de Nantes.
+
+**Les deux MPSI de Nantes**
+- CPGE - MPSI, Lycée général Clemenceau : public, 95 places. Droits d'inscription 178 €/an + CVEC 105 € (2026-2027). En 2e année : MP, MP*, MPI*, PSI, PSI*.
+- CPGE - MPSI, LGT Saint-Stanislas : privé, 48 places. Frais de scolarité du cycle : 2200 € (2025). En 2e année : MP, PSI.
+
+Taux d'accès (part des candidats ayant reçu une proposition, session 2025) : 11 % à Clemenceau, soit 1 candidat sur 9 ; 28 % à Saint-Stanislas, soit presque 3 sur 10. Ce n'est pas une chance individuelle, juste la part de tous les candidats qui ont eu une proposition.
+Parmi les admis néo-bacheliers 2025 : 66 % avaient la mention très bien à Clemenceau (dont 28 % avec félicitations), 71 % à Saint-Stanislas.
+
+**Les 6 autres dans les départements voisins** (places et taux d'accès, session 2025) :
+- Lycée Chateaubriand, Rennes : 144 places, 21 % (1 sur 5)
+- Lycée Henri Bergson, Angers : 48 places, 36 %
+- Lycée Saint-Benoît, Angers : 24 places, 56 %
+- Lycée Dupuy de Lôme, Lorient : 48 places, 57 %
+- Lycée Alain-René Lesage, Vannes : 48 places, 53 %
+- LGT privé Saint-François d'Assise, La Roche-sur-Yon : 24 places, 61 %
+
+**Candidater** : la sélection se fait sur dossier par les lycées, via Parcoursup, en tenant compte des résultats scolaires et de la cohérence du parcours avec la formation visée (Ministère de l'Enseignement supérieur). Tes spécialités maths et physique-chimie correspondent bien à la MPSI. Le calendrier Parcoursup 2027 n'est pas encore publié : vérifie les dates d'inscription et de vœux sur parcoursup.gouv.fr (Clairière).
+
+**Après la MPSI** : en 2e année, tu vas en MP, ou en PSI (il faut alors prendre le module optionnel sciences de l'ingénieur) ou en MPI. La prépa prépare aux concours des écoles d'ingénieurs et des ENS (banques X-ENS, Centrale-Supélec, Mines-Ponts, CCINP, e3a Polytech…) (Ministère de l'Enseignement supérieur). Elle ne délivre pas de diplôme, mais les 120 ECTS du cursus te permettent de poursuivre à l'université si les concours ne donnent rien.
+
+Tu veux que je détaille les concours ouverts après la MP, ou que je compare Clemenceau et Saint-Stanislas point par point ?
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : CPGE - MPSI, Lycée général Clemenceau, Nantes; CPGE - MPSI, LGT Saint-Stanislas, Nantes; CPGE - MPSI, Lycée Francois René De Chateaubriand, Rennes; CPGE - MPSI, Lycée général et technologique Henri Bergson, Angers; CPGE - MPSI, Lycée Saint Benoît, Angers; CPGE - MPSI, Lycée Dupuy De Lôme, Lorient; CPGE - MPSI, Lycée Alain René Lesage, Vannes; CPGE - MPSI, LGT PRIVE SAINT-FRANCOIS D'ASSISE, La Roche-sur-Yon
+
+--- RÉPONSE B ---
+Avec maths et physique-chimie en terminale, tu es sur le bon profil pour une MPSI. Autour de Nantes, j'ai trouvé 6 lycées qui en proposent une, dont 2 dans la ville même.
+
+**À Nantes**
+- MPSI au lycée Clemenceau : 95 places, taux d'accès de 11 % en 2025
+- MPSI au lycée Saint-Stanislas : 48 places, taux d'accès de 28 %
+
+**À moins de 100 km**
+- MPSI au lycée Saint-François d'Assise (privé), La Roche-sur-Yon : 24 places, taux d'accès de 61 %
+- MPSI au lycée Henri Bergson, Angers : 48 places, taux d'accès de 36 %
+- MPSI au lycée Saint-Benoît, Angers : 24 places, taux d'accès de 56 %
+- MPSI au lycée Chateaubriand, Rennes : 144 places, taux d'accès de 21 %
+
+Le taux d'accès est la part des candidats qui ont reçu une proposition en 2025 : il situe la sélectivité de chaque prépa, ce ne sont pas tes chances d'être pris.
+
+Tu veux que je compare les deux prépas de Nantes en détail ?
+Cartes de fiches affichées sous la réponse : CPGE - MPSI, Lycée général Clemenceau, Nantes; CPGE - MPSI, LGT Saint-Stanislas, Nantes; CPGE - MPSI, LGT PRIVE SAINT-FRANCOIS D'ASSISE, La Roche-sur-Yon; CPGE - MPSI, Lycée général et technologique Henri Bergson, Angers; CPGE - MPSI, Lycée Saint Benoît, Angers; CPGE - MPSI, Lycée Francois René De Chateaubriand, Rennes

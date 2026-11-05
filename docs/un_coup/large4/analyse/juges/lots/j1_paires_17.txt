@@ -1,0 +1,495 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, deux réponses, A et B, à la même question. Elles viennent de deux assistants dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées quand on les connaît.
+
+La question unique à laquelle tu réponds : **si cet élève ne recevait qu'une seule de ces deux réponses, laquelle préférerait-on qu'il reçoive, pour de vrai ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Critères, à comparer un par un (A, B, ou = si aucun écart qui compterait pour l'élève) :
+1. `reponse` : répond-elle à ce qui est vraiment demandé, dès les premières lignes, en tenant compte de sa situation (niveau, âge, ville, contraintes, ce qu'il a déjà dit) ? Une réponse à côté, ou faite pour un lycéen de terminale alors que la personne est en BTS ou en reprise d'études, perd ici.
+2. `justesse` : le fond est-il juste ? Formations qui existent, procédures exactes, chiffres bien lus, pas de contradiction interne, pas d'affirmation sans appui présentée comme sûre.
+3. `decision` : aide-t-elle à choisir ? Ce qui distingue les voies, à qui chacune convient, la prochaine étape concrète. Une liste de chiffres sans tri n'aide pas à décider.
+4. `completude` : les éléments dont il a besoin sont-ils là ? L'évidence manque-t-elle (la formation demandée, la voie la plus courante, l'étape après le diplôme) ? Renoncer sur une question standard perd ici.
+5. `clarte` : un jeune de 17 ans la comprend-il du premier coup ? Français correct, phrases finies, pas de mots internes (« ma recherche n'a rien rendu », « ce qui ressort », « mes sources » répété jusqu'à gêner), longueur à la mesure de la question.
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus. Entre deux réponses également justes, la plus courte gagne.
+- **Le ton ou le style d'un assistant n'est pas un critère**, sauf s'il gêne la lecture. Ne cherche pas à deviner qui a écrit quoi, et ne favorise pas une réponse parce qu'elle te ressemble.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que cet assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir. Il ne dit rien des autres chiffres, qui peuvent être mal lus ou hors sujet.
+- Une réponse courte de secours (« je n'ai pas pu terminer à temps ») est une vraie réponse pour l'élève : juge-la telle quelle.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Verdict global : `A++` (A nettement mieux : un conseiller refuserait d'envoyer B), `A+` (A mieux, écart réel), `=` (aucun écart qui changerait quelque chose pour l'élève), `B+`, `B++`. Réserve `=` à ce qui se vaut vraiment : ne le prends pas pour éviter de trancher, ne tranche pas pour éviter de le prendre.
+
+Défauts : pour CHAQUE réponse, liste ses défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","verdict":"A++|A+|=|B+|B++","criteres":{"reponse":"A|B|=","justesse":"A|B|=","decision":"A|B|=","completude":"A|B|=","clarte":"A|B|="},"raison":"une phrase, ce qui fait la différence pour l'élève","defauts_A":[{"type":"...","gravite":"...","citation":"...","explication":"..."}],"defauts_B":[]}]
+
+TACHES : 5, oid dans l'ordre : 4dc54b9c2c, d639158f03, 846d5a9419, 3ed983ec9c, 3de8b90448
+
+=== TACHE oid=4dc54b9c2c ===
+QUESTION DE L'ÉLÈVE :
+je voudrais faire un métier du paramédical mais j'ai pas un gros budget
+
+--- RÉPONSE A ---
+Les formations paramédicales coûtent quelques centaines d'euros de droits d'inscription par an, et des bourses régionales existent : un petit budget n'est pas un obstacle pour cette voie.
+
+**Ce que ça coûte par an**
+- Droits d'inscription 2026-2027, en taux normal puis en taux réduit : certificat de capacité d'orthoptiste 346 € puis 231 € ; diplôme d'État d'audioprothésiste 488 € puis 326 € ; certificat de capacité d'orthophoniste 565 € puis 376 € (Service-public.fr).
+- Je n'ai pas le montant des droits du diplôme d'État d'infirmier : regarde la fiche Parcoursup de l'IFSI qui t'intéresse ou son site.
+
+**Les bourses**
+- Les bourses des formations sanitaires et sociales (par exemple infirmier ou aide-soignant) sont attribuées par les conseils régionaux : il n'y a pas de barème national (Clairière).
+- En Normandie et en Centre-Val de Loire, la demande passe par le Crous avec le dossier social étudiant ; ailleurs, elle se fait auprès de ta Région, dont tu trouves le lien sur la page de etudiant.gouv.fr (Clairière).
+
+**Trois métiers et leurs voies**
+- Infirmier/ère : diplôme d'État en 3 ans en IFSI, sélection sur dossier via Parcoursup.
+- Ergothérapeute : diplôme d'État en 3 ans en IFE, après une 1re année universitaire (PASS, LAS) ou directement après le bac via Parcoursup.
+- Masseur-kinésithérapeute : diplôme d'État préparé dans la filière kinésithérapie des études de santé, où l'on entre en 2e année via un PASS, une LAS ou une passerelle, avec un nombre de places limité.
+- Si tu entres dans le supérieur à la rentrée 2027 : le ministère annonce une « licence portail santé » en remplacement du PASS et des LAS, mais aucun texte n'est publié au 10/10/2026, donc les règles de 2027 ne sont pas encore connues.
+
+Je n'ai pas pu vérifier ce coup-ci les voies d'accès des autres métiers paramédicaux (manipulateur en électroradiologie médicale, orthophoniste, audioprothésiste, orthoptiste) : dis-moi celui qui t'attire.
+
+Quel coin du paramédical t'attire le plus (soins, rééducation, imagerie, appareillage) ? Tu prépares quel bac, avec quelles spécialités ?
+
+[bloc Sources : 6 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+En public, une formation paramédicale coûte quelques centaines d'euros par an — et zéro si tu es boursier. C'est dans les instituts privés que les frais montent : dans mes sources, le coût de scolarité annuel des formations santé va de 150 € à 11 780 € (session Parcoursup 2025, 91 formations renseignées sur 529).
+
+**Les droits d'inscription 2026-2027**
+- Licence : 178 € par an ; master et diplôme d'État d'infirmier en pratique avancée : 255 € par an (Service-public.fr)
+- BTS public : aucun droit d'inscription (Service-public.fr)
+- Boursier du gouvernement français ou pupille de la nation : exonéré de tous les droits d'inscription (Service-public.fr)
+- Les établissements privés qui délivrent leurs propres diplômes fixent leurs frais librement : c'est de leur côté que se situe le haut de la fourchette (Service-public.fr)
+
+**Les bourses**
+- Bourse sur critères sociaux 2026-2027 : 8 échelons, de 1 454 € à 6 335 € par an, versés en 10 mensualités (300 € de plus en outre-mer). Conditions : moins de 28 ans à la première demande, études à plein temps dans un établissement habilité à recevoir des boursiers (Service-public.fr)
+- Pour les formations sanitaires et sociales (dont l'IFSI infirmier), une bourse régionale s'ajoute, attribuée par ta Région — il n'existe pas de barème national. En Normandie et Centre-Val de Loire, la demande passe par le Crous avec le dossier social étudiant ; ailleurs, directement sur le site de ta Région. Les liens vers chaque Région sont sur la page « bourses régionales » d'etudiant.gouv.fr (Clairière)
+
+**Les voies paramédicales**
+- Infirmier : 344 IFSI dans mes sources
+- DTS imagerie médicale et DE manipulateur d'électroradiologie médicale : préparés en lycée public ou privé sous contrat, aussi par la voie de l'apprentissage (Légifrance)
+- DE technicien de laboratoire médical : présent dans mes sources
+- Pédicure-podologue, ergothérapeute, psychomotricien : entrée après le bac, à 17 ans au moins au 31 décembre de l'année d'entrée (Légifrance)
+- Masseur-kinésithérapeute : entrée aussi possible avec une licence (sciences, STAPS) ou un master, ce qui passe par l'université et ses droits d'inscription de 178 € à 255 € (Légifrance)
+
+Je n'ai pas le coût détaillé de chaque institut privé (kiné, ergothérapie, psychomotricité, podologie) : il figure sur la fiche Parcoursup de la formation quand l'établissement le déclare.
+
+Tu habites dans quelle région ? Comme ça je te sors les formations paramédicales publiques les plus proches de chez toi.
+
+[bloc Sources : 8 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=d639158f03 ===
+QUESTION DE L'ÉLÈVE :
+le BUT GEA en alternance dès la première année c'est possible ?
+
+--- RÉPONSE A ---
+Oui, c'est possible : 24 BUT GEA se proposent en apprentissage, mais l'année de départ dépend de chaque IUT — selon Eduscol, l'alternance en BUT s'étend sur tout ou une partie du cursus, et aucun texte national ne fixe l'année où elle commence (Clairière).
+
+**Ce que j'ai trouvé**
+24 BUT GEA en apprentissage en France à la session 2025 ; j'en ai regardé 20 et lu 5 en détail. Tous publics et sélectifs, et gratuits pour l'apprenti (Code du travail).
+
+Places et candidats (vœux, session 2025) :
+- IUT Nice-Côte d'Azur : 50 places, 2 476 candidats
+- IUT de Saint-Denis : 48 places, 4 163 candidats
+- IUT de Villetaneuse : 26 places, 4 651 candidats
+- IUT Aix-Marseille, site d'Aix-en-Provence : 26 places, 1 834 candidats
+- IUT de Reims : 18 places, 788 candidats
+
+Il en existe d'autres (Lille, Metz, Nîmes, Beauvais…) que je n'ai pas lus en détail.
+
+**Deux choses à savoir**
+- Sur Parcoursup, ces parcours en apprentissage ont leur propre fiche, distincte de la voie classique.
+- Le contrat se cherche aussi : à la session 2025, 934 candidats sur la formation de Villetaneuse étaient en recherche de contrat, 738 à Nice, 640 à Saint-Denis.
+
+**À vérifier avant de candidater**
+Que l'alternance démarre bien dès la 1re année : c'est écrit sur la fiche Parcoursup de chaque formation ou sur le site de l'IUT, formation par formation (Clairière).
+
+Tu veux que je cherche les BUT GEA en apprentissage près de chez toi ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : BUT - Gestion des entreprises et des administrations - en apprentissage, I.U.T Nice-Côte d'Azur, Nice; BUT - Gestion des entreprises et des administrations - en apprentissage, I.U.T de Saint-Denis - Université Paris 13, Saint-Denis; BUT - Gestion des entreprises et des administrations - en apprentissage, I.U.T de Villetaneuse - Université Sorbonne Paris Nord, Villetaneuse; BUT - Gestion des entreprises et des administrations - en apprentissage, IUT Aix-Marseille - Site d'Aix-En-Provence, Aix-en-Provence; BUT - Gestion des entreprises et des administrations - en apprentissage, Institut Universitaire de Technologie de Reims, Reims
+
+--- RÉPONSE B ---
+Oui, ça existe : il y a 24 BUT GEA proposés en apprentissage en France (session 2025), par exemple à l'IUT de Paris – Rives de Seine (107 places), à Saint-Denis (48 places), à Nice (50 places), à Metz (25 places) ou à Reims (18 places).
+
+**Ce qui est fixé nationalement**
+- Aucun texte national ne dit à quelle année commence l'alternance en BUT : elle peut couvrir tout le cursus ou une partie, et c'est chaque IUT qui décide selon sa spécialité (Clairière). Pour savoir si une formation précise démarre l'alternance dès la 1re année, regarde sa fiche Parcoursup ou le site de l'IUT.
+
+**Comment ça se passe concrètement**
+- Tu candidate sur Parcoursup sur la voie apprentissage de la formation, et en parallèle tu dois trouver un employeur pour signer un contrat d'apprentissage : la formation est gratuite pour l'apprenti.
+- La sélection est rude : à Paris Rives de Seine, 6 552 candidats pour 107 places et 94 propositions d'admission en 2025, avec 1 322 candidats toujours en recherche de contrat.
+
+Tu veux que je cherche les BUT GEA en apprentissage près de chez toi ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : BUT - Gestion des entreprises et des administrations - en apprentissage, IUT de Paris - Rives de Seine - Université Paris Cité, Paris; BUT - Gestion des entreprises et des administrations - en apprentissage, I.U.T de Saint-Denis - Université Paris 13, Saint-Denis; BUT - Gestion des entreprises et des administrations - en apprentissage, I.U.T Nice-Côte d'Azur, Nice; BUT - Gestion des entreprises et des administrations - en apprentissage, I.U.T de Metz - Université de Lorraine, Metz; BUT - Gestion des entreprises et des administrations - en apprentissage, Institut Universitaire de Technologie de Reims, Reims
+
+=== TACHE oid=846d5a9419 ===
+QUESTION DE L'ÉLÈVE :
+je suis en bac pro ASSP a Tourcoing, 13 de moyenne. je peux avoir un IFSI ? lequel prend le plus de bac pro ?
+
+--- RÉPONSE A ---
+Oui, tu peux candidater : les lycéens qui préparent un bac professionnel passent par Parcoursup comme les autres (Service-public.fr), et l'IFSI qui accueille le plus de bacs pro autour de toi est celui du CH d'Armentières, avec 1 admis sur 5 venant d'un bac pro.
+
+**Les IFSI autour de Tourcoing (moins de 40 km), classés par part de bac pro parmi les admis (session 2025) :**
+- IFSI CH d'Armentières : 1 admis sur 5 de bac pro, 90 places, à 20 km
+- IFSI Croix-Rouge Lens : 16 %, 109 places, à 39 km
+- IFSI Croix-Rouge Tourcoing : 14 %, 113 places, à 2 km de chez toi
+- IFSI Valentine Labbé, La Madeleine : 13 %, 93 places
+- IFSI Centre Daumezon, Saint-André-lez-Lille : 13 %, 100 places
+- IFSI Institut catholique de Lille : 11 %, 140 places (privé)
+- IFSI CH Roubaix : 9 %, 118 places, à 5 km
+- IFSI Ambroise Paré, Mons-en-Barœul : 9 %, 81 places
+- IFSI Santélys, Loos : 6 %, 91 places (privé)
+- IFSI Gernez Rieux, CHRU de Lille : aucun admis de bac pro, 115 places
+
+J'en ai trouvé 11 dans ce rayon ; le 11e, à Loos, est réservé aux personnes en situation de handicap.
+
+**Ce que disent ces chiffres**
+- La part de bac pro se lit parmi tous les admis de la session 2025, pas seulement les néo-bacheliers.
+- Le taux d'accès (part des candidats qui ont reçu une proposition) va de 1 sur 9 au CHRU de Lille à 1 sur 2 à Armentières, Tourcoing ou l'Institut catholique. Ce n'est pas ta chance d'être admis : chaque IFSI examine les dossiers selon ses propres critères (Parcoursup).
+- 13 de moyenne en ASSP, c'est un dossier solide à présenter, mais c'est la commission de chaque IFSI qui classe les candidatures, sur l'ensemble du dossier et parfois des épreuves (Parcoursup).
+
+Tu veux que je regarde en détail les frais de scolarité et l'alternance de l'IFSI d'Armentières ou de celui de Tourcoing ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : D.E Infirmier, IFSI CH d'Armentières, Armentières; D.E Infirmier, IFSI Croix Rouge Française Lens, Lens; D.E Infirmier, IFSI Croix Rouge Française Tourcoing, Tourcoing; D.E Infirmier, IFSI Valentine Labbé, La Madeleine; D.E Infirmier, IFSI du Centre Daumezon Saint André Lez Lille, Saint-André-lez-Lille; D.E Infirmier, IFSI de l’institut catholique de Lille, Lille; D.E Infirmier, IFSI CH Roubaix, Roubaix; D.E Infirmier, IFSI Ambroise Paré, Mons-en-Barœul; D.E Infirmier, IFSI Santélys Formation, Loos; D.E Infirmier, IFSI Institut Gernez Rieux CHru de Lille, Lille
+
+--- RÉPONSE B ---
+Oui, ton bac pro ASSP ouvre la porte des IFSI : le diplôme d'État d'infirmier est accessible à tout titulaire du baccalauréat, à condition d'avoir 17 ans au 31 décembre de l'année d'entrée, et la sélection se fait sur dossier via Parcoursup (Légifrance). Parmi les 15 IFSI à moins de 50 km de Tourcoing, celui qui a admis le plus de bacheliers professionnels est l'IFSI du CH d'Armentières.
+
+**Part des admis issus d'un bac professionnel, session 2025 (répartition des admis de chaque IFSI) :**
+- IFSI CH d'Armentières : 1 admis sur 5 (20 %), à 20 km, public, 0 € de frais
+- IFSI Croix Rouge Lens et IFSI Val de Lys Artois Saint-Venant : 16 % chacun
+- IFSI Croix Rouge Tourcoing : 14 %, à 2 km de chez toi, privé, 3 085 € le cycle en 2026
+- IFSI Daumezon, La Madeleine, Valenciennes, Béthune, Dechy : 13 à 14 %
+- IFSI Institut catholique de Lille : 11 % ; Roubaix et Ambroise Paré : 9 % ; Santélys Loos : 6 %
+- IFSI Gernez Rieux (CHRU de Lille) : 0 % d'admis bac pro en 2025, malgré 115 places
+
+**Ce que signifient ces chiffres :**
+- Le taux d'accès affiché sur chaque fiche (de 11 % à Gernez Rieux à 58 % à Saint-Venant en 2025) est la part de tous les candidats qui ont reçu une proposition : ce n'est pas ta chance personnelle d'être admis.
+- Ta moyenne de 13 aide à situer ton dossier, elle ne fait pas un verdict : la sélection regarde l'ensemble du dossier (résultats, projet professionnel, expériences, lettre de motivation).
+- En public, les frais de scolarité sont à 0 € (prise en charge régionale) ; en privé Croix Rouge, compte 3 085 € le cycle en 2026 (1 070 € la 1re année, 920 € les deux suivantes).
+
+Tu veux que je compare l'IFSI d'Armentières avec celui de Tourcoing, le plus proche de chez toi ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : D.E Infirmier, IFSI CH d'Armentières, Armentières; D.E Infirmier, IFSI Croix Rouge Française Lens, Lens; D.E Infirmier, IFSI Campus des Métiers de la Santé - Val de Lys Artois, Saint-Venant; D.E Infirmier, IFSI Croix Rouge Française Tourcoing, Tourcoing; D.E Infirmier, IFSI du Centre Daumezon Saint André Lez Lille, Saint-André-lez-Lille; D.E Infirmier, IFSI Valentine Labbé, La Madeleine; D.E Infirmier, IFSI CH Valenciennes, Valenciennes; D.E Infirmier, IFSI Croix Rouge Française Bethune, Béthune; D.E Infirmier, IFSI La Croix-Rouge Française Dechy, Dechy; D.E Infirmier, IFSI de l’institut catholique de Lille, Lille; D.E Infirmier, IFSI CH Roubaix, Roubaix; D.E Infirmier, IFSI Ambroise Paré, Mons-en-Barœul (et 2 autres)
+
+=== TACHE oid=3ed983ec9c ===
+QUESTION DE L'ÉLÈVE :
+et niveau prix ça donne quoi sur 5 ans ?
+
+--- RÉPONSE A ---
+[tour précédent, élève] je suis en terminale a Créteil, spé maths physique, 14 de moyenne. Epita ou Efrei ou la fac ? j'ai vu que l'epita prend presque tout le monde c'est louche
+[tour précédent, cet assistant] Ce taux élevé n'est pas louche, et ce n'est pas « presque tout le monde admis » : le taux d'accès, c'est la part des candidats qui ont reçu une proposition — pas la part des admis, ni des inscrits. Sur une école privée payante, beaucoup de candidats reçoivent une proposition puis renoncent à cause du coût, ce qui fait monter ce chiffre.
+
+**EPITA, Le Kremlin-Bicêtre — école d'ingénieurs privée**
+- Formation d'ingénieur Bac+5, privée, sélective, sans alternance (session 2025)
+- Taux d'accès (session 2025) : 83 % sur la voie bac général, 240 places ; 67 % sur une seconde voie, 86 places
+- 81 % des admis viennent de ton académie (session 2025)
+- Insertion, promotion 2024 (InserSup), part des diplômés en emploi salarié en France : 7 sur 10 à 12 mois (69,69 %)
+- Coût : non publié dans mes sources. Les établissements privés fixent librement leurs droits d'inscription (Service-public.fr) : demande le tarif 2026-2027 directement à l'école.
+
+**EFREI Paris, Villejuif — école d'ingénieurs privée**
+- Formation d'ingénieur Bac+5, bacs généraux 2 sciences, privée, sélective, sans alternance (session 2025)
+- Taux d'accès (session 2025) : 85 % (180 places), 86 % (120 places), 88 % (30 places) ; une autre voie affiche 69 %
+- Insertion, promotion 2024 (InserSup), part des diplômés en emploi salarié en France : 2 sur 3 à 12 mois (66,55 %), 7 sur 10 à 18 mois (71,62 %)
+- Coût : non publié dans mes sources, même démarche que pour l'EPITA.
+
+**La fac à Créteil — UPEC, à 0,7 km**
+- Licence informatique, publique, non sélective : 58 places, taux d'accès 12 % (session 2025), soit 1 candidat sur 8 a reçu une proposition ; 480 candidats sur 4091 avaient postulé. Quand les candidatures dépassent les places, l'université prononce les inscriptions au regard du dossier.
+- Double licence maths-informatique, sélective : 24 places, taux d'accès 34 % (session 2025), soit 1 sur 3
+- Coût 2026-2027 : 178 € de droits d'inscription et 105 € de CVEC
+- Insertion : aucun taux publié pour cette formation (17 sortants, effectif trop faible). Chiffre national, toutes licences informatique de France, promotion 2024 : près de 4 sur 10 diplômés en emploi salarié à 12 mois (37,92 %) — ce n'est pas le chiffre de l'UPEC.
+
+Avec 14 de moyenne et maths-physique, aucune de ces trois voies ne te ferme la porte. La vraie différence : l'école d'ingénieurs avec prépa intégrée dure 5 ans après le bac et coûte cher ; la licence dure 3 ans à la fac, puis tu continues en master (2 ans).
+
+Tu veux que je regarde les doubles licences maths-informatique des autres universités autour de Paris pour comparer avec celle de l'UPEC ?
+
+[bloc Sources : 1 références]
+
+À la fac, compte 283 € par an (178 € de droits d'inscription + 105 € de CVEC, année 2026-2027), soit environ 850 € sur les 3 ans de licence. Pour l'EPITA et l'EFREI, je n'ai aucun tarif dans mes sources.
+
+**La fac à l'UPEC, sur 5 ans**
+- Licence informatique : 178 € de droits d'inscription annuels + 105 € de CVEC (2026-2027), soit 283 € par an et environ 850 € sur les 3 ans
+- Master (2 ans) : je n'ai pas lu son montant 2026-2027 dans mes sources — regarde la fiche MonMaster du master que tu vises à l'UPEC ; si le barème est le même que la licence, 5 ans reviennent à environ 1 400 €
+
+**EPITA et EFREI : le tarif n'est pas dans mes sources**
+- Coût non publié pour ces formations (fiches Parcoursup, session 2025) : ni l'EPITA ni l'EFREI n'affichent de frais de scolarité dans mes sources
+- Ces formations n'existent pas en alternance (session 2025), donc pas de salaire d'apprenti pour alléger la facture
+- Demande le tarif 2026-2027 directement à chaque école : c'est sur son propre site qu'elle publie ses frais de scolarité
+
+Tu veux que je compare l'insertion des diplômés ingénieurs EPITA/EFREI avec celle du master informatique de l'UPEC ?
+Cartes de fiches affichées sous la réponse : Licence - Informatique, Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12), Créteil; Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre; Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif
+
+--- RÉPONSE B ---
+[tour précédent, élève] je suis en terminale a Créteil, spé maths physique, 14 de moyenne. Epita ou Efrei ou la fac ? j'ai vu que l'epita prend presque tout le monde c'est louche
+[tour précédent, cet assistant] Je n'ai pas pu terminer ma réponse à temps. Voici ce que j'ai déjà vérifié dans les données officielles :
+
+- **Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre**
+  - Part des terminales générales parmi les candidats pouvant recevoir une proposition (2025) : 100 %
+  - Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des terminales technologiques parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des admis dès l'ouverture de la phase principale (2025) : 77 %
+  - Part de boursiers (2025) : 9 %
+  - Part de filles (2025) : 11 %
+  - Part d'admis de la même académie (2025) : 81 %
+  - Part mention assez bien (2025) : 41 %
+  - Part mention bien (2025) : 36 %
+  - Part sans mention (2025) : 11 %
+  - Part mention très bien (2025) : 12 %
+  - Part mention très bien avec félicitations (2025) : 0 %
+  - Part de néo-bacheliers (2025) : 100 %
+  - Places (2025) : 240 places
+  - Taux d'accès (2025) : 83 %
+  - Candidats en phase principale (2024) : 2965
+  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 56,8 %
+  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 69,69 %
+  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 69,29 %
+  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 508
+  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 25
+- **Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre**
+  - Part des terminales générales parmi les candidats pouvant recevoir une proposition (2025) : 100 %
+  - Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des terminales technologiques parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des admis dès l'ouverture de la phase principale (2025) : 86 %
+  - Part de boursiers (2025) : 2 %
+  - Part de filles (2025) : 32 %
+  - Part d'admis de la même académie (2025) : 59 %
+  - Part mention assez bien (2025) : 20 %
+  - Part mention bien (2025) : 59 %
+  - Part sans mention (2025) : 2 %
+  - Part mention très bien (2025) : 16 %
+  - Part mention très bien avec félicitations (2025) : 3 %
+  - Part de néo-bacheliers (2025) : 98 %
+  - Places (2025) : 86 places
+  - Taux d'accès (2025) : 67 %
+  - Candidats en phase principale (2024) : 1782
+  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 56,8 %
+  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 69,69 %
+  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 69,29 %
+  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 508
+  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 25
+- **Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre**
+  - Part des terminales générales parmi les candidats pouvant recevoir une proposition (2025) : 100 %
+  - Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des terminales technologiques parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des admis dès l'ouverture de la phase principale (2025) : 65 %
+  - Part de boursiers (2025) : 10 %
+  - Part de filles (2025) : 16 %
+  - Part d'admis de la même académie (2025) : 78 %
+  - Part mention assez bien (2025) : 33 %
+  - Part mention bien (2025) : 17 %
+  - Part sans mention (2025) : 48 %
+  - Part mention très bien (2025) : 2 %
+  - Part mention très bien avec félicitations (2025) : 0 %
+  - Part de néo-bacheliers (2025) : 100 %
+  - Places (2025) : 65 places
+  - Taux d'accès (2025) : 85 %
+  - Candidats en phase principale (2024) : 1569
+  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 56,8 %
+  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 69,69 %
+  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 69,29 %
+  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 508
+  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 25
+- **Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif**
+  - Part des terminales générales parmi les candidats pouvant recevoir une proposition (2025) : 100 %
+  - Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des terminales technologiques parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des admis dès l'ouverture de la phase principale (2025) : 26 %
+  - Part de boursiers (2025) : 6 %
+  - Part de filles (2025) : 11 %
+  - Part d'admis de la même académie (2025) : 84 %
+  - Part mention assez bien (2025) : 38 %
+  - Part mention bien (2025) : 34 %
+  - Part sans mention (2025) : 22 %
+  - Part mention très bien (2025) : 6 %
+  - Part mention très bien avec félicitations (2025) : 0 %
+  - Part de néo-bacheliers (2025) : 100 %
+  - Places (2025) : 180 places
+  - Taux d'accès (2025) : 85 %
+  - Candidats en phase principale (2024) : 3761
+  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 53,37 %
+  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 66,55 %
+  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 71,62 %
+  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 592
+  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 63
+- **Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif**
+  - Part des terminales générales parmi les candidats pouvant recevoir une proposition (2025) : 100 %
+  - Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des terminales technologiques parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des admis dès l'ouverture de la phase principale (2025) : 0 %
+  - Part de boursiers (2025) : 0 %
+  - Part de filles (2025) : 25 %
+  - Part d'admis de la même académie (2025) : 75 %
+  - Part mention assez bien (2025) : 25 %
+  - Part mention bien (2025) : 25 %
+  - Part sans mention (2025) : 25 %
+  - Part mention très bien (2025) : 25 %
+  - Part mention très bien avec félicitations (2025) : 0 %
+  - Part de néo-bacheliers (2025) : 100 %
+  - Places (2025) : 30 places
+  - Taux d'accès (2025) : 69 %
+  - Candidats en phase principale (2024) : 1783
+  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 53,37 %
+  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 66,55 %
+  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 71,62 %
+  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 592
+  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 63
+- **Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif**
+  - Part des terminales générales parmi les candidats pouvant recevoir une proposition (2025) : 100 %
+  - Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des terminales technologiques parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des admis dès l'ouverture de la phase principale (2025) : 41 %
+  - Part de boursiers (2025) : 4 %
+  - Part de filles (2025) : 17 %
+  - Part d'admis de la même académie (2025) : 76 %
+  - Part mention assez bien (2025) : 40 %
+  - Part mention bien (2025) : 36 %
+  - Part sans mention (2025) : 10 %
+  - Part mention très bien (2025) : 15 %
+  - Part mention très bien avec félicitations (2025) : 0 %
+  - Part de néo-bacheliers (2025) : 100 %
+  - Places (2025) : 120 places
+  - Taux d'accès (2025) : 86 %
+  - Candidats en phase principale (2024) : 2136
+  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 53,37 %
+  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 66,55 %
+  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 71,62 %
+  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 592
+  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 63
+- **Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif**
+  - Part des terminales générales parmi les candidats pouvant recevoir une proposition (2025) : 100 %
+  - Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des terminales technologiques parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des admis dès l'ouverture de la phase principale (2025) : 12 %
+  - Part de boursiers (2025) : 6 %
+  - Part de filles (2025) : 65 %
+  - Part d'admis de la même académie (2025) : 76 %
+  - Part mention assez bien (2025) : 47 %
+  - Part mention bien (2025) : 24 %
+  - Part sans mention (2025) : 29 %
+  - Part mention très bien (2025) : 0 %
+  - Part mention très bien avec félicitations (2025) : 0 %
+  - Part de néo-bacheliers (2025) : 100 %
+  - Places (2025) : 30 places
+  - Taux d'accès (2025) : 88 %
+  - Candidats en phase principale (2024) : 1547
+  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 53,37 %
+  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 66,55 %
+  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 71,62 %
+  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 592
+  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 63
+- **Licence - Informatique, Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12), Créteil**
+  - Candidats ayant choisi d'intégrer la formation (2025) : 56
+  - Candidats ayant postulé (2025) : 4091
+  - Candidats ayant pu recevoir une proposition d'admission (2025) : 480
+  - CVEC : 105 €
+  - Droits d'inscription annuels : 178 €
+  - Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France) (national) : 37,92 %
+  - Diplômés qui poursuivent leurs études, chiffre national (toutes les formations de cette mention en France) (national) : 3855
+  - Diplômés sortis des études, chiffre national (toutes les formations de cette mention en France) (national) : 472
+  - Part des terminales générales parmi les candidats pouvant recevoir une proposition (2025) : 100 %
+  - Part des terminales professionnelles parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des terminales technologiques parmi les candidats pouvant recevoir une proposition (2025) : 0 %
+  - Part des admis dès l'ouverture de la phase principale (2025) : 2 %
+  - Part de boursiers (2025) : 17 %
+  - Part de filles (2025) : 3 %
+  - Part d'admis de la même académie (2025) : 90 %
+  - Part mention assez bien (2025) : 55 %
+  - Part mention bien (2025) : 7 %
+  - Part sans mention (2025) : 38 %
+  - Part mention très bien (2025) : 0 %
+  - Part mention très bien avec félicitations (2025) : 0 %
+  - Part de néo-bacheliers (2025) : 100 %
+  - Places (2025) : 58 places
+  - Répartition des admis, autres diplômes (2025) : 0 %
+  - Répartition des admis, bac général (2025) : 100 %
+  - Répartition des admis, bac professionnel (2025) : 0 %
+  - Répartition des admis, bac technologique (2025) : 0 %
+  - Taux d'accès (2025) : 12 %
+  - Candidats en phase principale (2024) : 2543
+
+Repose-moi la question, ou précise-la (une formation, une ville), et je reprends.
+
+**Ce que j'ai vérifié**
+- EPITA : 10 formations trouvées, 3 lues — les formations d'ingénieur Bac+5 de Paris. Non lues : les Bac+3 et les campus de Lyon, Rennes et Strasbourg.
+- Efrei : 13 formations trouvées, 4 lues — les formations d'ingénieur Bac+5 de Paris, bacs généraux - 2 sciences. Non lues : les Bac+3, les bachelors, Bordeaux et les parcours 1 science ou bacs technologiques.
+- UPEC : une dizaine de licences sorties par la recherche (et d'autres non montrées), 1 lue — la licence informatique.
+
+**Prix à la fac (licence info, UPEC)**
+- Pour les 2 ans de master, je n'ai pas les droits dans mes sources : regarde le tableau des droits 2026-2027 sur service-public.fr ou le site de l'UPEC.
+- Si tu es boursier, tu peux demander l'exonération de la CVEC (Service-public.fr).
+
+**Prix à EPITA et l'Efrei**
+- Sur les 7 fiches d'ingénieur lues, le coût n'est pas publié dans mes sources : les frais annuels sont sur epita.fr et efrei.fr, à compter sur les 5 ans du diplôme, plus les frais de dossier éventuels.
+- La CVEC de 105 € (2026-2027) s'ajoute aussi : elle concerne tout étudiant en formation initiale dans un établissement d'enseignement supérieur (Service-public.fr).
+- Sur ces 7 fiches, aucune n'existe en alternance (session 2025) ; je n'ai pas vérifié les formations non lues de ce point de vue.
+
+Tu veux que je lise les autres formations des deux écoles (Bac+3, autres campus) pour voir si certaines publient leur coût ou existent en alternance ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre; Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre; Formation d'ingénieur Bac + 5 - Bac Série générale, EPITA Paris, Le Kremlin-Bicêtre; Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; Formation d'ingénieur Bac + 5 - Bacs généraux - 2 Sciences, EFREI Paris, Villejuif; Licence - Informatique, Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12), Créteil
+
+=== TACHE oid=3de8b90448 ===
+QUESTION DE L'ÉLÈVE :
+je veux faire de l'info mais je sais pas trop quoi ni ou
+
+--- RÉPONSE A ---
+En info après le bac, il y a cinq grandes voies, qui ne mènent pas au même endroit :
+
+**BTS, 2 ans en lycée** — le plus professionnalisant : SIO (développement, réseaux d'entreprise) ou CIEL (cybersécurité, informatique et réseaux, électronique). Souvent possible en alternance.
+
+**BUT, 3 ans en IUT** — informatique généraliste, réseaux et télécommunications, ou science des données. Plus de pratique qu'à la fac, souvent en alternance aussi.
+
+**Licence informatique, 3 ans à l'université, puis master, 2 ans** — la voie la plus théorique, qui ouvre le plus de métiers ensuite.
+
+**École d'ingénieurs** — 5 ans après le bac avec prépa intégrée, ou en entrée après un BUT ou une licence.
+
+**Titres professionnels et apprentissage** — pour entrer vite dans la vie active, en étant payé.
+
+Dans mes sources, le domaine info compte 1 138 formations en France (session 2025) : 714 BTS, 101 BUT, 82 licences, 32 écoles d'ingénieurs et 95 titres professionnels. Le taux d'accès va de 2 % à 100 % selon les formations, et le coût annuel de 545 € à 9 000 € (les formations publiques sont les moins chères).
+
+Côté métiers : le métier de développeur/euse informatique a un niveau d'accès bac+2, et la licence informatique en est citée comme formation minimale. Après un master compatible avec cette licence, 103 métiers ont ce master comme formation minimale, dont data scientist, ingénieur/e télécoms et réseaux, architecte des systèmes d'information, concepteur/trice de jeux vidéo ou délégué/e à la protection des données.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+Tu es en quelle voie de bac, et avec quelles spécialités ?
+Tu habites dans quelle ville ou région, et est-ce que tu accepterais d'étudier ailleurs ?
+
+Dès que tu me dis ça, je te sors les formations info concrètes dans ta zone.
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+L'informatique, c'est plusieurs grandes voies après le bac, assez différentes dans leur style. Voici le paysage :
+
+**Les grandes voies**
+- **BUT Informatique** — 3 ans, en IUT : la voie professionnalisante, avec alternance possible, très concrète (développement, réseaux, cybersécurité selon les parcours).
+- **BTS Services informatiques aux organisations (SIO)** — 2 ans, en lycée : plus court, orienté pratique, avec poursuite d'études possible ensuite.
+- **Licence Informatique** — 3 ans, à l'université : plus théorique, ouvre la porte du master (2 ans de plus).
+- **CPGE MP2I** — 2 ans de prépa maths-physique-info, puis les concours des écoles d'ingénieurs.
+- **Écoles d'ingénieurs avec prépa intégrée** — 5 ans après le bac, recrutement dès la terminale.
+
+**Ce qui les distingue**
+- Le BUT et le BTS mènent vite à l'emploi ; la licence et la prépa ouvrent plus large (master, écoles).
+- La prépa et les écoles demandent un très bon niveau en maths ; le BUT recrute sur dossier avec des profils variés.
+
+Pour te proposer des formations concrètes, il me faut deux choses : tu es en quelle voie de bac et avec quelles spécialités ? Et tu veux étudier où (une ville, une région, ou tu es prêt à partir partout) ?
+Cartes de fiches affichées sous la réponse : aucune

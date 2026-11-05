@@ -1,0 +1,441 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, deux réponses, A et B, à la même question. Elles viennent de deux assistants dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées quand on les connaît.
+
+La question unique à laquelle tu réponds : **si cet élève ne recevait qu'une seule de ces deux réponses, laquelle préférerait-on qu'il reçoive, pour de vrai ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Critères, à comparer un par un (A, B, ou = si aucun écart qui compterait pour l'élève) :
+1. `reponse` : répond-elle à ce qui est vraiment demandé, dès les premières lignes, en tenant compte de sa situation (niveau, âge, ville, contraintes, ce qu'il a déjà dit) ? Une réponse à côté, ou faite pour un lycéen de terminale alors que la personne est en BTS ou en reprise d'études, perd ici.
+2. `justesse` : le fond est-il juste ? Formations qui existent, procédures exactes, chiffres bien lus, pas de contradiction interne, pas d'affirmation sans appui présentée comme sûre.
+3. `decision` : aide-t-elle à choisir ? Ce qui distingue les voies, à qui chacune convient, la prochaine étape concrète. Une liste de chiffres sans tri n'aide pas à décider.
+4. `completude` : les éléments dont il a besoin sont-ils là ? L'évidence manque-t-elle (la formation demandée, la voie la plus courante, l'étape après le diplôme) ? Renoncer sur une question standard perd ici.
+5. `clarte` : un jeune de 17 ans la comprend-il du premier coup ? Français correct, phrases finies, pas de mots internes (« ma recherche n'a rien rendu », « ce qui ressort », « mes sources » répété jusqu'à gêner), longueur à la mesure de la question.
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus. Entre deux réponses également justes, la plus courte gagne.
+- **Le ton ou le style d'un assistant n'est pas un critère**, sauf s'il gêne la lecture. Ne cherche pas à deviner qui a écrit quoi, et ne favorise pas une réponse parce qu'elle te ressemble.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que cet assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir. Il ne dit rien des autres chiffres, qui peuvent être mal lus ou hors sujet.
+- Une réponse courte de secours (« je n'ai pas pu terminer à temps ») est une vraie réponse pour l'élève : juge-la telle quelle.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Verdict global : `A++` (A nettement mieux : un conseiller refuserait d'envoyer B), `A+` (A mieux, écart réel), `=` (aucun écart qui changerait quelque chose pour l'élève), `B+`, `B++`. Réserve `=` à ce qui se vaut vraiment : ne le prends pas pour éviter de trancher, ne tranche pas pour éviter de le prendre.
+
+Défauts : pour CHAQUE réponse, liste ses défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","verdict":"A++|A+|=|B+|B++","criteres":{"reponse":"A|B|=","justesse":"A|B|=","decision":"A|B|=","completude":"A|B|=","clarte":"A|B|="},"raison":"une phrase, ce qui fait la différence pour l'élève","defauts_A":[{"type":"...","gravite":"...","citation":"...","explication":"..."}],"defauts_B":[]}]
+
+TACHES : 8, oid dans l'ordre : aad89f0822, 85d663a850, d9b48a2653, 89ca3dbbaa, 90df2aceeb, 74c1f499b8, d751a058cf, 5c530948ed
+
+=== TACHE oid=aad89f0822 ===
+QUESTION DE L'ÉLÈVE :
+je suis en terminale spé maths physique à Nantes, je vise une prépa MPSI
+
+--- RÉPONSE A ---
+Avec maths et physique-chimie en terminale, tu es sur le bon profil pour une MPSI. Autour de Nantes, j'ai trouvé 6 lycées qui en proposent une, dont 2 dans la ville même.
+
+**À Nantes**
+- MPSI au lycée Clemenceau : 95 places, taux d'accès de 11 % en 2025
+- MPSI au lycée Saint-Stanislas : 48 places, taux d'accès de 28 %
+
+**À moins de 100 km**
+- MPSI au lycée Saint-François d'Assise (privé), La Roche-sur-Yon : 24 places, taux d'accès de 61 %
+- MPSI au lycée Henri Bergson, Angers : 48 places, taux d'accès de 36 %
+- MPSI au lycée Saint-Benoît, Angers : 24 places, taux d'accès de 56 %
+- MPSI au lycée Chateaubriand, Rennes : 144 places, taux d'accès de 21 %
+
+Le taux d'accès est la part des candidats qui ont reçu une proposition en 2025 : il situe la sélectivité de chaque prépa, ce ne sont pas tes chances d'être pris.
+
+Tu veux que je compare les deux prépas de Nantes en détail ?
+Cartes de fiches affichées sous la réponse : CPGE - MPSI, Lycée général Clemenceau, Nantes; CPGE - MPSI, LGT Saint-Stanislas, Nantes; CPGE - MPSI, LGT PRIVE SAINT-FRANCOIS D'ASSISE, La Roche-sur-Yon; CPGE - MPSI, Lycée général et technologique Henri Bergson, Angers; CPGE - MPSI, Lycée Saint Benoît, Angers; CPGE - MPSI, Lycée Francois René De Chateaubriand, Rennes
+
+--- RÉPONSE B ---
+À Nantes même, j'ai trouvé 2 MPSI : le lycée Clemenceau (public) et le lycée Saint-Stanislas (privé). En élargissant aux cinq départements alentour (44, 49, 85, 35, 56), j'en ai trouvé 8 au total, dont 6 hors de Nantes.
+
+**Les deux MPSI de Nantes**
+- CPGE - MPSI, Lycée général Clemenceau : public, 95 places. Droits d'inscription 178 €/an + CVEC 105 € (2026-2027). En 2e année : MP, MP*, MPI*, PSI, PSI*.
+- CPGE - MPSI, LGT Saint-Stanislas : privé, 48 places. Frais de scolarité du cycle : 2200 € (2025). En 2e année : MP, PSI.
+
+Taux d'accès (part des candidats ayant reçu une proposition, session 2025) : 11 % à Clemenceau, soit 1 candidat sur 9 ; 28 % à Saint-Stanislas, soit presque 3 sur 10. Ce n'est pas une chance individuelle, juste la part de tous les candidats qui ont eu une proposition.
+Parmi les admis néo-bacheliers 2025 : 66 % avaient la mention très bien à Clemenceau (dont 28 % avec félicitations), 71 % à Saint-Stanislas.
+
+**Les 6 autres dans les départements voisins** (places et taux d'accès, session 2025) :
+- Lycée Chateaubriand, Rennes : 144 places, 21 % (1 sur 5)
+- Lycée Henri Bergson, Angers : 48 places, 36 %
+- Lycée Saint-Benoît, Angers : 24 places, 56 %
+- Lycée Dupuy de Lôme, Lorient : 48 places, 57 %
+- Lycée Alain-René Lesage, Vannes : 48 places, 53 %
+- LGT privé Saint-François d'Assise, La Roche-sur-Yon : 24 places, 61 %
+
+**Candidater** : la sélection se fait sur dossier par les lycées, via Parcoursup, en tenant compte des résultats scolaires et de la cohérence du parcours avec la formation visée (Ministère de l'Enseignement supérieur). Tes spécialités maths et physique-chimie correspondent bien à la MPSI. Le calendrier Parcoursup 2027 n'est pas encore publié : vérifie les dates d'inscription et de vœux sur parcoursup.gouv.fr (Clairière).
+
+**Après la MPSI** : en 2e année, tu vas en MP, ou en PSI (il faut alors prendre le module optionnel sciences de l'ingénieur) ou en MPI. La prépa prépare aux concours des écoles d'ingénieurs et des ENS (banques X-ENS, Centrale-Supélec, Mines-Ponts, CCINP, e3a Polytech…) (Ministère de l'Enseignement supérieur). Elle ne délivre pas de diplôme, mais les 120 ECTS du cursus te permettent de poursuivre à l'université si les concours ne donnent rien.
+
+Tu veux que je détaille les concours ouverts après la MP, ou que je compare Clemenceau et Saint-Stanislas point par point ?
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : CPGE - MPSI, Lycée général Clemenceau, Nantes; CPGE - MPSI, LGT Saint-Stanislas, Nantes; CPGE - MPSI, Lycée Francois René De Chateaubriand, Rennes; CPGE - MPSI, Lycée général et technologique Henri Bergson, Angers; CPGE - MPSI, Lycée Saint Benoît, Angers; CPGE - MPSI, Lycée Dupuy De Lôme, Lorient; CPGE - MPSI, Lycée Alain René Lesage, Vannes; CPGE - MPSI, LGT PRIVE SAINT-FRANCOIS D'ASSISE, La Roche-sur-Yon
+
+=== TACHE oid=85d663a850 ===
+QUESTION DE L'ÉLÈVE :
+sur parcoursup la licence informatique maths appli (IMA) accès santé de Grenoble elle a 10 places et genre 400 voeux mais 85 % de taux d'accès ?? c'est faux non, 10 sur 400 ça fait 2 %
+
+--- RÉPONSE A ---
+Non, le chiffre est bon — mais il ne mesure pas ce que tu crois. Le taux d'accès n'est pas « places ÷ candidats » : c'est la part des candidats qui ont reçu une proposition d'admission à un moment ou un autre de la phase d'admission, y compris depuis la liste d'attente.
+
+**Ce que dit la fiche (session 2025)**
+- 382 candidats ont postulé ; 323 ont été en position de recevoir une proposition — c'est ça, le 85 %.
+- 10 places (la capacité affichée) et 10 candidats ont finalement choisi d'intégrer la formation.
+
+**Pourquoi 85 % de propositions pour 10 places**
+- Les propositions se réenchaînent tout l'été : quand un candidat refuse une proposition (parce qu'il en a accepté une ailleurs), sa place est reproposée au suivant sur la liste d'attente (Parcoursup). Avec 10 sièges, des dizaines de candidats peuvent ainsi voir défiler une proposition.
+- C'est très typique des LAS : les candidats visant médecine postulent souvent à un PASS et à plusieurs LAS à la fois. Ils reçoivent plusieurs propositions et n'en acceptent qu'une seule — les autres libèrent des places en cascade.
+
+**Ce qu'il faut retenir**
+- Le 85 % ne veut pas dire « 85 % des candidats ont été pris » : seuls 10 ont intégré la formation.
+- Et ce n'est pas non plus ta chance d'être admis : c'est un constat sur la session passée, pas une prédiction pour ton dossier.
+
+Tu veux que je compare cette LAS avec les autres accès santé de Grenoble (PASS, autres licences avec option santé) ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : Licence - Portail Informatique, Mathématiques et Application (IMA), Université Grenoble Alpes, Saint-Martin-d'Hères
+
+--- RÉPONSE B ---
+Non, ce n'est pas une erreur : le taux d'accès ne se calcule pas en divisant les places par les vœux.
+
+**Ce que mesure le taux d'accès**
+- C'est la part des candidats qui ont reçu au moins une proposition d'admission sur la formation pendant la campagne, toutes phases confondues (principale et complémentaire).
+- Avec tes 400 vœux et 85 %, ça veut dire que 85 % des candidats ont reçu une proposition à un moment donné — pas que 340 ont été admis définitivement.
+
+**Pourquoi ça peut dépasser largement les places**
+- Les 10 places, c'est la capacité d'accueil, mais les propositions partent dans l'ordre d'appel du classement établi par la commission d'examen des vœux de la formation (Parcoursup).
+- À chaque fois qu'un candidat refuse une proposition ou accepte ailleurs, la place est libérée et proposée au suivant en liste d'attente (Parcoursup). C'est pour ça qu'un vœu resté longtemps en attente peut finir par recevoir une proposition.
+
+**Ce que ce n'est pas**
+- Ce n'est pas ta probabilité d'être admis : le taux d'accès ne prédit pas tes chances individuelles.
+
+Je n'ai pas retrouvé dans mes sources la fiche exacte de l'IMA accès santé de Grenoble avec ces chiffres (j'y trouve les PASS de l'Université Grenoble Alpes, avec les options Droit, Économie et gestion, Sciences, STAPS et Sciences pour la santé), donc je ne peux pas vérifier les 10 places et les 85 % précisément : ils se lisent directement sur la fiche Parcoursup de la formation.
+
+Tu veux que je te liste les voies d'accès santé que je trouve à Grenoble dans mes sources ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=d9b48a2653 ===
+QUESTION DE L'ÉLÈVE :
+c'est quoi le taux d'accès du PASS à Lille ? j'ai vu 6% sur un site ça m'a fait peur
+
+--- RÉPONSE A ---
+Le 6 % que tu as vu existe bien, mais c'est le taux d'une seule des 13 options du PASS de Lille : l'option sciences infirmières. Les autres options vont de 10 % à 54 %, et les plus classiques tournent plutôt autour de 17 % à 29 %.
+
+**Ce que mesure ce chiffre**
+- Le taux d'accès, c'est la part des candidats qui ont reçu une proposition d'admission (session 2025). Ce n'est pas la chance d'un candidat en particulier : un dossier cohérent et bien motivé n'est pas le candidat « moyen ».
+
+**Les 13 options du PASS de Lille (taux d'accès 2025)**
+- Sciences infirmières : 6 % — 7 769 candidats pour 60 places
+- Sciences sanitaires et sociales : 10 %
+- Sciences du médicament : 17 %
+- Psychologie : 17 %
+- STAPS : 22 %
+- Économie et management : 26 %
+- Sciences de la vie : 29 %
+- Philosophie : 38 %
+- Chimie : 43 %
+- Mathématiques : 48 %
+- Droit (enseignement à distance) : 50 %
+- Physique : 54 %
+- Physique, chimie : 54 %
+
+**Un point qui change la donne pour toi**
+- Si tu entres dans le supérieur à la rentrée 2027, le PASS et la LAS seront remplacés par une « licence portail santé » : une première année unique en 3 blocs, avec deux candidatures possibles vers médecine, maïeutique, odontologie, pharmacie et kinésithérapie. C'est annoncé, mais aucun texte n'est encore publié au Journal officiel : l'offre et les règles de 2027 ne sont pas connues. Ces taux de 2025 décrivent donc un système en train d'évoluer.
+
+Tu veux que je t'explique les règles du PASS et ce qui se passe si on n'est pas admis en filière santé ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille (et 1 autres)
+
+--- RÉPONSE B ---
+Ce 6 % ne concerne qu'une seule des 13 options du PASS de Lille : le parcours sciences infirmières. Les autres options vont de 10 % à 54 %, et le taux d'accès mesure la part des candidats qui ont reçu une proposition, pas tes chances à toi en particulier.
+
+**Taux d'accès des 13 PASS de l'Université de Lille, session 2025** (part des candidats ayant pu recevoir une proposition d'admission) :
+
+- Sciences infirmières (Parcours Sciences infirmières) : 6 % — 60 places, 7 769 candidats, 486 propositions
+- Sciences sanitaires et sociales : 10 %
+- Sciences du médicament : 17 % — 360 places
+- Psychologie : 17 %
+- STAPS : 22 %
+- Économie et management : 26 %
+- Sciences de la vie : 29 %
+- Philosophie : 38 %
+- Chimie : 43 %
+- Mathématiques : 48 %
+- Droit, enseignement à distance : 50 %
+- Physique : 54 %
+- Physique, chimie : 54 %
+
+**Ce que dit vraiment ce chiffre**
+- Le taux d'accès, c'est la part de tous les candidats qui ont reçu une proposition : ce n'est pas une probabilité individuelle, et ce n'est pas « places divisées par vœux ».
+- Le PASS est une formation non sélective : quand il y a plus de candidatures que de places, l'université inscrit dans la limite des places au regard de la cohérence du projet et des acquis du candidat.
+- Toutes ces options mènent aux mêmes candidatures en 2e année : médecine, maïeutique, odontologie, pharmacie, kinésithérapie.
+
+Tu veux que je regarde avec toi quelle option correspond le mieux à ton profil de terminale ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille; Licence - Parcours d'Accès Spécifique Santé (PASS), Université de Lille, Lille (et 1 autres)
+
+=== TACHE oid=89ca3dbbaa ===
+QUESTION DE L'ÉLÈVE :
+Mon fils dit qu'il sert à rien et qu'il va rater sa vie s'il n'a pas médecine. Quelles autres voies dans la santé pour lui ?
+
+--- RÉPONSE A ---
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+Je comprends que ces mots de votre fils vous inquiètent, et ils disent surtout à quel point la pression de la médecine pèse sur lui en ce moment. Il existe beaucoup de métiers de la santé, et aucun ne vaut moins qu'un autre.
+
+**Les grandes voies santé, hors médecine :**
+- **Diplôme d'État d'infirmier (DEI)** : 3 ans en IFSI, après le bac sur Parcoursup — 344 IFSI dans mes sources.
+- **Les autres filières MMOPK** : pharmacie, odontologie (dentiste), maïeutique (sage-femme) et kinésithérapie passent par la même première année santé que la médecine, avec des places réservées à la fin.
+- **Les formations courtes en santé** : 618 BTS (biologie médicale, diététique, optique-lunetier, services sanitaires et sociaux…), 185 diplômes d'État santé (dont technicien de laboratoire médical, imagerie médicale) et 89 DEUST, en 2 à 3 ans.
+
+**À savoir pour la rentrée 2027** : le PASS et la LAS seront remplacés par une première année santé unique, avec des passerelles élargies depuis une licence complète ou 3 ans de cursus paramédical — annoncée, pas encore en vigueur (Service-public.fr).
+
+Voulez-vous que je cherche les IFSI et les formations santé proches de chez vous ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+Entendre son fils se dévaloriser à ce point, c'est bouleversant — et sa valeur ne se joue pas sur une filière : la santé compte bien d'autres métiers qui soignent et qui recrutent.
+
+**D'autres voies que médecine**
+- Les diplômes d'État paramédicaux, en 3 ans, accessibles sur Parcoursup : infirmier, ergothérapeute, manipulateur en radiologie médicale, psychomotricien, orthophoniste, audioprothésiste...
+- Le PASS ou une LAS garde la porte de la médecine ouverte sans tout miser dessus : une année avec une mineure hors santé (droit, lettres...) et deux chances de candidater aux filières santé (Ministère de l'Enseignement supérieur)
+- Même depuis une formation paramédicale, il pourra candidater à médecine après 60 crédits validés (Ministère de l'Enseignement supérieur)
+- À savoir pour son entrée en 2027 : le système PASS/LAS doit être remplacé par un cursus unique — c'est annoncé, mais les règles exactes ne sont pas encore publiées (Service-public.fr)
+
+Dites-moi votre ville : je vous liste les formations santé autour de chez vous, pour en parler avec lui.
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=90df2aceeb ===
+QUESTION DE L'ÉLÈVE :
+je suis en L2 maths a Lyon 1, je pense a l'actuariat ou aux stats. Le master actuariat de Lyon 1 c'est dur a avoir ? et ça paye bien actuaire en sortie ?
+
+--- RÉPONSE A ---
+Le master Actuariat de Lyon 1 est sélectif : 1 candidat sur 5 a reçu une proposition l'an dernier. Et oui, actuaire paie bien en sortie : les diplômés 2022 de ce master touchaient un salaire net médian de 3 150 € par mois 12 mois après le diplôme.
+
+**L'accès au master ACTUARIAT de Lyon 1**
+- Taux d'accès : 18 % des candidats ont reçu une proposition (campagne précédente, MonMaster) — ce n'est pas une chance individuelle, c'est la part des candidats appelés
+- 788 candidatures pour 96 propositions et 70 places (campagne précédente / session 2025)
+- Rang du dernier appelé l'an dernier : 142
+- 77 % des admis venaient du même établissement (session 2025) : ta L2 maths à Lyon 1 est un atout, et la licence « Mathématiques » figure parmi les licences compatibles avec ce master selon l'arrêté du ministère
+- Pas d'alternance dans cette formation (session 2025)
+
+**Ce que ça donne en sortie (master ACTUARIAT, Lyon 1)**
+- Part des diplômés en emploi salarié en France 12 mois après le diplôme : 79 % à Lyon 1 (promotion 2024), 76 % au niveau national pour cette mention (promotion 2024)
+- Salaire net mensuel médian 12 mois après le diplôme : 3 150 € (diplômés 2022, Lyon 1)
+
+**La piste stats à côté : master MATHÉMATIQUES APPLIQUÉES, STATISTIQUE, Lyon 1**
+- Taux d'accès : 26 % (713 candidatures, 132 propositions, 32 places, campagne précédente)
+- Emploi salarié à 12 mois : 69 % à Lyon 1, 70 % au national (promotion 2024)
+- Salaire net mensuel médian 12 mois après : 2 570 € (diplômés 2022, Lyon 1)
+
+**Le métier d'actuaire**
+- Niveau d'accès : bac + 5 ; le master Actuariat est l'une des formations minimales reconnues par l'Onisep, et l'Isfa de Lyon 1 fait partie des 8 formations reconnues par l'Institut des actuaires pour le statut d'actuaire associé
+- Je n'ai pas de chiffre officiel de salaire du métier d'actuaire : les 3 150 € ci-dessus sont le salaire des diplômés de la formation, pas une grille de métier.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+Tu veux que je compare les deux masters de Lyon 1 côte à côte, ou que je regarde d'autres masters actuariat en France ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : ACTUARIAT, Université Claude Bernard - Lyon 1, Lyon; MATHEMATIQUES APPLIQUEES, STATISTIQUE, Université Claude Bernard - Lyon 1, Villeurbanne
+
+--- RÉPONSE B ---
+Oui, il est sélectif : à la campagne précédente, environ 1 candidat sur 5 seulement a reçu une proposition (taux d'accès de 18 %). Mais deux choses jouent pour toi : 77 % des admis venaient de Lyon 1, et le salaire de sortie est solide — 3 150 € net par mois en médiane, 12 mois après le diplôme.
+
+**Sélectivité du master Actuariat de Lyon 1**
+- 788 candidatures à la campagne précédente, pour 70 places ; 96 propositions faites, 70 admis.
+- Taux d'accès : 18 %, soit environ 1 candidat sur 5 qui a reçu une proposition ; le dernier appelé était au rang 142.
+- 77 % des admis venaient du même établissement et 86 % d'une licence générale : ta L2 maths sur place est un vrai atout.
+- Ce master n'existe pas en alternance.
+
+**Et après le diplôme**
+- Diplômés 2022 du master Actuariat de Lyon 1 : salaire net médian de 3 150 € par mois, 12 mois après la sortie.
+- Diplômés 2024 : 8 sur 10 en emploi salarié en France 12 mois après (58 sortis des études ; 21 autres ont poursuivi leurs études).
+- À l'échelle nationale, toutes formations Actuariat confondues : environ 3 diplômés sur 4 en emploi salarié 12 mois après (promotion 2024).
+
+**Le métier**
+- L'accès au métier d'actuaire se fait au niveau bac + 5.
+- L'Isfa de Lyon 1 — l'institut qui porte ce master — figure parmi les 8 formations que l'Institut des actuaires reconnaît pour le statut d'actuaire associé.
+- Je n'ai pas de salaire officiel du métier lui-même : le 3 150 € ci-dessus est celui des diplômés de ce master.
+
+Côté stats, le master « Mathématiques appliquées, statistique » est aussi une voie vers le métier, et ta licence Maths est compatible avec cette mention.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+Tu veux que je cherche les masters de statistique autour de Lyon pour comparer avec l'actuariat ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : ACTUARIAT, Université Claude Bernard - Lyon 1, Lyon
+
+=== TACHE oid=74c1f499b8 ===
+QUESTION DE L'ÉLÈVE :
+je suis en STI2D a Lens, 11 de moyenne, je veux faire de l'info. le BUT info de Lens c'est jouable pour moi ? ou je dois viser un BTS ?
+
+--- RÉPONSE A ---
+Oui, le BUT Informatique de l'IUT de Lens est jouable depuis un bac STI2D : ce n'est pas une formation réservée aux bacs généraux. Tu ne dois pas viser « BTS plutôt que BUT » par principe — les deux sont ouverts à ton profil, le choix se joue sur le taux d'accès et ce que tu veux faire après.
+
+**Le BUT Informatique de Lens, concrètement (session 2025)**
+- 78 places, 1 003 candidats ont postulé, et 1 candidat sur 2 a reçu une proposition (taux d'accès 51 %).
+- Parmi les admis : 35 % viennent d'un bac technologique (comme le tien) et 65 % d'un bac général ; 19 % des admis n'avaient aucune mention au bac, 61 % mention assez bien. Un profil STI2D à 11 de moyenne y a sa place dans les dossiers admis.
+- C'est une formation sélective, donc ce n'est pas garanti : le taux d'accès mesure la part de tous les candidats qui ont reçu une proposition, pas tes chances à toi. Ta moyenne de 11 situe ton dossier, elle ne fait pas verdict — le reste du dossier (appréciations, projet) compte aussi.
+- Public, 3 ans, pas d'alternance proposée sur cette fiche. Coût 2026-2027 : 178 € de droits d'inscription + 105 € de CVEC.
+- Insertion : pas de taux publié pour cet IUT (promotion trop faible), mais au niveau national, 6 diplômés de BUT Informatique sur 10 sont en emploi salarié en France 12 mois après le diplôme (promotion 2024).
+
+**Les BTS info à côté de chez toi (Lycée Malraux, Béthune, à 15 km)**
+- BTS SIO (Services informatiques aux organisations) : 37 places, taux d'accès 63 % (session 2025) ; parmi les admis, 20 % de bac techno et 48 % sans mention au bac. 38 % des diplômés poursuivent leurs études après (promotions 2023-2024).
+- BTS CIEL option A Informatique et réseaux : 30 places, taux d'accès 50 % ; 40 % des admis sont des bacs techno, 58 % sans mention. Il existe aussi en apprentissage (15 places). Insertion à Béthune : 1 diplômé sur 2 en emploi à 12 mois, 21 % poursuivent des études.
+
+En résumé : mets le BUT de Lens en vœu, il accueille régulièrement des STI2D, et garde un BTS (SIO ou CIEL à Béthune) comme vœu de sécurité à côté.
+
+Tu veux que je compare le BUT de Lens avec le BTS SIO de Béthune chiffre par chiffre ?
+Cartes de fiches affichées sous la réponse : BUT - Informatique, I.U.T. de Lens, Lens; BTS - Services - Services informatiques aux organisations, Lycée Andre Malraux, Béthune; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Andre Malraux, Béthune
+
+--- RÉPONSE B ---
+Oui, le BUT info de Lens est jouable avec ton profil : 35 % des admis de la dernière session venaient d'un bac technologique, et près de 2 admis sur 10 n'avaient pas de mention au bac. Mais c'est une formation sélective, donc garder un BTS en plan B est une bonne stratégie.
+
+**Le BUT info de Lens, session 2025**
+- 78 places, 1003 candidats ont postulé ; 1 candidat sur 2 a reçu une proposition (taux d'accès 51 %).
+- Répartition des admis : 65 % bac général, 35 % bac technologique, 0 % bac pro.
+- Parmi les admis néo-bacheliers : 19 % sans mention, 61 % mention assez bien — ton 11 de moyenne se situe dans ce profil, sans rien garantir.
+- Il n'existe pas en alternance à Lens.
+
+**Des BTS info près de chez toi (session 2025)**
+- BTS Services informatiques aux organisations (SIO) : Béthune 1 candidat sur 2 environ a reçu une proposition (63 %), Arras Baudimont 9 sur 10 (93 %), Arras Guy Mollet 3 sur 5 (61 %).
+- BTS Cybersécurité, informatique et réseaux, électronique, option informatique et réseaux (CIEL) : Béthune 1 sur 2 (50 %), Douai 1 sur 2 (48 %) — plus orienté réseaux et électronique, proche de ton bac STI2D.
+
+En pratique : vise le BUT en vœu ambitieux, avec 2-3 BTS SIO derrière. Ton dossier comptera aussi sur ton projet et tes résultats dans les matières techniques.
+
+Tu veux que je compare en détail le BUT de Lens et un BTS SIO de ta zone ?
+Cartes de fiches affichées sous la réponse : BUT - Informatique, I.U.T. de Lens, Lens; BTS - Services - Services informatiques aux organisations, Lycée Andre Malraux, Béthune; BTS - Services - Services informatiques aux organisations, Lycée Baudimont Saint-Charles, Arras; BTS - Services - Services informatiques aux organisations, Lycée Guy Mollet, Arras; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Andre Malraux, Béthune; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Elisa LEMONNIER, Douai
+
+=== TACHE oid=d751a058cf ===
+QUESTION DE L'ÉLÈVE :
+je veux faire de l'info mais je sais pas trop quoi ni ou
+
+--- RÉPONSE A ---
+En info après le bac, il y a cinq grandes voies, qui ne mènent pas au même endroit :
+
+**BTS, 2 ans en lycée** — le plus professionnalisant : SIO (développement, réseaux d'entreprise) ou CIEL (cybersécurité, informatique et réseaux, électronique). Souvent possible en alternance.
+
+**BUT, 3 ans en IUT** — informatique généraliste, réseaux et télécommunications, ou science des données. Plus de pratique qu'à la fac, souvent en alternance aussi.
+
+**Licence informatique, 3 ans à l'université, puis master, 2 ans** — la voie la plus théorique, qui ouvre le plus de métiers ensuite.
+
+**École d'ingénieurs** — 5 ans après le bac avec prépa intégrée, ou en entrée après un BUT ou une licence.
+
+**Titres professionnels et apprentissage** — pour entrer vite dans la vie active, en étant payé.
+
+Dans mes sources, le domaine info compte 1 138 formations en France (session 2025) : 714 BTS, 101 BUT, 82 licences, 32 écoles d'ingénieurs et 95 titres professionnels. Le taux d'accès va de 2 % à 100 % selon les formations, et le coût annuel de 545 € à 9 000 € (les formations publiques sont les moins chères).
+
+Côté métiers : le métier de développeur/euse informatique a un niveau d'accès bac+2, et la licence informatique en est citée comme formation minimale. Après un master compatible avec cette licence, 103 métiers ont ce master comme formation minimale, dont data scientist, ingénieur/e télécoms et réseaux, architecte des systèmes d'information, concepteur/trice de jeux vidéo ou délégué/e à la protection des données.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+Tu es en quelle voie de bac, et avec quelles spécialités ?
+Tu habites dans quelle ville ou région, et est-ce que tu accepterais d'étudier ailleurs ?
+
+Dès que tu me dis ça, je te sors les formations info concrètes dans ta zone.
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+L'informatique, c'est plusieurs grandes voies après le bac, assez différentes dans leur style. Voici le paysage :
+
+**Les grandes voies**
+- **BUT Informatique** — 3 ans, en IUT : la voie professionnalisante, avec alternance possible, très concrète (développement, réseaux, cybersécurité selon les parcours).
+- **BTS Services informatiques aux organisations (SIO)** — 2 ans, en lycée : plus court, orienté pratique, avec poursuite d'études possible ensuite.
+- **Licence Informatique** — 3 ans, à l'université : plus théorique, ouvre la porte du master (2 ans de plus).
+- **CPGE MP2I** — 2 ans de prépa maths-physique-info, puis les concours des écoles d'ingénieurs.
+- **Écoles d'ingénieurs avec prépa intégrée** — 5 ans après le bac, recrutement dès la terminale.
+
+**Ce qui les distingue**
+- Le BUT et le BTS mènent vite à l'emploi ; la licence et la prépa ouvrent plus large (master, écoles).
+- La prépa et les écoles demandent un très bon niveau en maths ; le BUT recrute sur dossier avec des profils variés.
+
+Pour te proposer des formations concrètes, il me faut deux choses : tu es en quelle voie de bac et avec quelles spécialités ? Et tu veux étudier où (une ville, une région, ou tu es prêt à partir partout) ?
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=5c530948ed ===
+QUESTION DE L'ÉLÈVE :
+je veux faire infirmière, je fais comment ?
+
+--- RÉPONSE A ---
+Le diplôme d'État d'infirmier se prépare en 3 ans dans un IFSI (institut de formation aux soins infirmiers), et on y entre sur sélection via Parcoursup : dossier, puis un entretien et une épreuve écrite.
+
+**La formation**
+- 344 IFSI dans mes sources, partout en France.
+- Coût de scolarité annuel (session 2025) : de 175 € à 8 200 € selon l'institut, sur les 28 fiches qui le renseignent.
+- Bourses : pour les formations sanitaires et sociales, ce sont les conseils régionaux qui les attribuent, sans barème national — en Normandie et Centre-Val de Loire la demande passe par le Crous avec le dossier social étudiant, ailleurs directement auprès de la Région (Clairière).
+
+**La sélection Parcoursup (formation initiale)**
+- Il faut le bac (ou une équivalence) et avoir 17 ans au 31 décembre de l'année d'entrée (Légifrance).
+- Deux épreuves de sélection (Légifrance) :
+  - un entretien de 20 minutes, noté sur 20, sur ton expérience et ton projet professionnel ;
+  - une épreuve écrite : rédaction ou questions sur le sanitaire, le médico-social et le social, plus des calculs simples.
+- Chaque IFSI publie ses critères d'examen des vœux, et la capacité d'accueil est fixée par le conseil régional ; au moins 25 % des places sont réservées à la formation professionnelle continue, et un pourcentage minimal de boursiers du lycée est fixé par l'autorité académique (Légifrance).
+- Taux d'accès des IFSI (session 2025) : de 8 % à 73 % selon les instituts — c'est la part des candidats qui ont reçu une proposition, pas une garantie d'admission.
+
+**Le calendrier**
+- Le calendrier officiel de la session Parcoursup 2027 n'est pas encore publié : vérifie les dates d'inscription, de vœux et d'admission sur parcoursup.gouv.fr (Clairière).
+
+**Autres voies d'accès**
+- Quelques IFSI permettent d'intégrer la 2e année après une PASS ou une LAS validée (Légifrance).
+- Si tu es aide-soignant avec 3 ans d'exercice, une procédure spécifique existe (sélection par la formation professionnelle continue, avec épreuves) (Légifrance).
+
+**Le métier**
+- Le DE d'infirmier est obligatoire pour exercer ; niveau bac + 3. Je n'ai pas de chiffre officiel de salaire pour ce métier.
+
+Tu es en quelle voie de bac, avec quelles spécialités ? Et dans quelle ville ou zone tu vis, pour que je te sorte les IFSI du coin ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Pour devenir infirmière, tu prépares le **diplôme d'État d'infirmier** : 3 ans dans un IFSI (institut de formation aux soins infirmiers), qui recrute sur dossier via Parcoursup. C'est le niveau bac + 3 requis pour exercer.
+
+**La voie principale**
+- Le DE infirmier est obligatoire pour exercer ; il y en a 344 formations dans mes sources.
+- La sélection se fait sur dossier via Parcoursup, sans concours écrit.
+
+**Autres chemins possibles**
+- Quelques IFSI permettent d'entrer directement en 2e année après un PASS ou une LAS (les premières années d'études de santé à l'université).
+- Les titulaires du diplôme d'État d'aide-soignant ou d'auxiliaire de puériculture peuvent accéder au DE infirmier par une procédure spécifique (entretien et épreuves), après 3 ans d'exercice.
+
+Je n'ai pas de chiffre officiel de salaire pour ce métier dans mes sources.
+
+Pour te trouver les IFSI près de chez toi et voir leurs taux d'accès : tu es en terminale dans quelle voie (générale, technologique, professionnelle) ? Et dans quelle ville veux-tu étudier ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune

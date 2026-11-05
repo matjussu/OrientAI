@@ -1,0 +1,441 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, deux réponses, A et B, à la même question. Elles viennent de deux assistants dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées quand on les connaît.
+
+La question unique à laquelle tu réponds : **si cet élève ne recevait qu'une seule de ces deux réponses, laquelle préférerait-on qu'il reçoive, pour de vrai ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Critères, à comparer un par un (A, B, ou = si aucun écart qui compterait pour l'élève) :
+1. `reponse` : répond-elle à ce qui est vraiment demandé, dès les premières lignes, en tenant compte de sa situation (niveau, âge, ville, contraintes, ce qu'il a déjà dit) ? Une réponse à côté, ou faite pour un lycéen de terminale alors que la personne est en BTS ou en reprise d'études, perd ici.
+2. `justesse` : le fond est-il juste ? Formations qui existent, procédures exactes, chiffres bien lus, pas de contradiction interne, pas d'affirmation sans appui présentée comme sûre.
+3. `decision` : aide-t-elle à choisir ? Ce qui distingue les voies, à qui chacune convient, la prochaine étape concrète. Une liste de chiffres sans tri n'aide pas à décider.
+4. `completude` : les éléments dont il a besoin sont-ils là ? L'évidence manque-t-elle (la formation demandée, la voie la plus courante, l'étape après le diplôme) ? Renoncer sur une question standard perd ici.
+5. `clarte` : un jeune de 17 ans la comprend-il du premier coup ? Français correct, phrases finies, pas de mots internes (« ma recherche n'a rien rendu », « ce qui ressort », « mes sources » répété jusqu'à gêner), longueur à la mesure de la question.
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus. Entre deux réponses également justes, la plus courte gagne.
+- **Le ton ou le style d'un assistant n'est pas un critère**, sauf s'il gêne la lecture. Ne cherche pas à deviner qui a écrit quoi, et ne favorise pas une réponse parce qu'elle te ressemble.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que cet assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir. Il ne dit rien des autres chiffres, qui peuvent être mal lus ou hors sujet.
+- Une réponse courte de secours (« je n'ai pas pu terminer à temps ») est une vraie réponse pour l'élève : juge-la telle quelle.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Verdict global : `A++` (A nettement mieux : un conseiller refuserait d'envoyer B), `A+` (A mieux, écart réel), `=` (aucun écart qui changerait quelque chose pour l'élève), `B+`, `B++`. Réserve `=` à ce qui se vaut vraiment : ne le prends pas pour éviter de trancher, ne tranche pas pour éviter de le prendre.
+
+Défauts : pour CHAQUE réponse, liste ses défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","verdict":"A++|A+|=|B+|B++","criteres":{"reponse":"A|B|=","justesse":"A|B|=","decision":"A|B|=","completude":"A|B|=","clarte":"A|B|="},"raison":"une phrase, ce qui fait la différence pour l'élève","defauts_A":[{"type":"...","gravite":"...","citation":"...","explication":"..."}],"defauts_B":[]}]
+
+TACHES : 8, oid dans l'ordre : 4ec22959d0, 9224d439c0, 4b854450e6, a0740c7afc, f6a8673bcc, 66b37db9c7, 42c382438e, ab7b88a61a
+
+=== TACHE oid=4ec22959d0 ===
+QUESTION DE L'ÉLÈVE :
+La licence sciences des organisations de Dauphine, c'est sélectif ?
+
+--- RÉPONSE A ---
+Oui, c'est une formation sélective, et même très demandée : sur Parcoursup, toutes les variantes de la licence Sciences des Organisations de Dauphine sont marquées « formation sélective ».
+
+**Taux d'accès (part des candidats ayant reçu une proposition, session 2025) :**
+- Paris, parcours Classique : 15 % (16 % en 2024, 18 % en 2023), pour 600 places
+- Paris, parcours Talents : 12 %, pour 30 places
+- Campus de Madrid : 20 %, pour 35 places
+- Campus de Londres : 20 %, pour 80 places
+- Programme franco-allemand : 16 %, pour 30 places
+
+Ce taux d'accès n'est pas ta chance d'être admis : c'est la part de l'ensemble des candidats qui ont reçu une proposition.
+
+**Profil des admis néo-bacheliers (session 2025) :** sur le parcours Classique, 7 admis sur 10 avaient la mention très bien au bac et 2 sur 10 la mention bien ; aucun sans mention. Les candidats pouvant recevoir une proposition venaient à 100 % de la voie générale.
+
+Tu veux que je compare le parcours Classique avec le parcours Talents ?
+
+--- RÉPONSE B ---
+Oui, très sélective : sur le parcours classique de Paris, 15 % des candidats ont reçu une proposition en 2025, soit environ 1 sur 7.
+
+**Le parcours classique de Paris**
+- Taux d'accès (part des candidats ayant reçu une proposition) : 15 % en 2025, 16 % en 2024, 18 % en 2023.
+- Places : 600 d'après Parcoursup (2025) ; 620 selon l'Université Paris Dauphine - PSL pour 2026/2027.
+
+**Les autres voies d'entrée, toutes sélectives aussi** (taux d'accès 2025)
+- Talents : 12 %, 30 places.
+- Programme franco-allemand : 16 %, 30 places.
+- Double licence Intelligence artificielle et Sciences des organisations : 12 %, avec 3 380 candidats pour 45 places ; tous les admis venaient de bac général.
+- Campus de Madrid : 20 %, 35 places.
+- Campus de Londres : 20 %, 80 places.
+
+Le taux d'accès mesure la part des candidats qui ont reçu une proposition, pas tes chances personnelles : un dossier solide peut passer, mais il faut viser juste. Tu veux que je regarde ce que Dauphine demande dans le dossier de candidature ?
+
+=== TACHE oid=9224d439c0 ===
+QUESTION DE L'ÉLÈVE :
+Prépa ECG à Bordeaux, quel lycée prendre ?
+
+--- RÉPONSE A ---
+Deux lycées à Bordeaux : **Montaigne** (public, très sélectif) et **Sainte-Marie Grand Lebrun** (privé, plus accessible). Chacun propose les 4 voies de la prépa ECG, qui diffèrent par les maths (approfondies ou appliquées) et l'option (histoire-géographie HGG ou économie ESH).
+
+**Lycée Montaigne** — public, 178 € de droits annuels (2026-2027) + 105 € de CVEC
+Taux d'accès en 2025 (part des candidats ayant reçu une proposition) :
+- Maths approfondies + HGG : 60 places, 30 %
+- Maths appliquées + HGG : 33 places, 17 %
+- Maths approfondies + ESH : 30 places, 8 %
+- Maths appliquées + ESH : 15 places, 7 %
+
+**Lycée Sainte-Marie Grand Lebrun** — privé, 2 316 € de frais de scolarité du cycle (2026)
+Taux d'accès en 2025 :
+- Maths approfondies + ESH : 24 places, 81 %
+- Maths approfondies + HGG : 24 places, 78 %
+- Maths appliquées + HGG : 24 places, 77 %
+- Maths appliquées + ESH : 24 places, 55 %
+
+**Ce qui les distingue**
+- À Montaigne, les admis ont presque tous une mention bien ou très bien au bac : sur la voie maths approfondies + ESH, 62 % ont une mention bien et 34 % une mention très bien (session 2025). À Sainte-Marie, la majorité a une mention assez bien : 64 % sur la voie maths approfondies + ESH.
+- Les deux recrutent surtout dans l'académie de Bordeaux (62 à 100 % des admis selon la classe).
+- Une prépa ne mène directement à aucun métier : elle débouche sur les concours des écoles de commerce.
+
+Tu penches vers quelle voie — maths approfondies ou appliquées, et HGG ou ESH ?
+
+--- RÉPONSE B ---
+À Bordeaux, deux lycées proposent la prépa ECG, avec chacune quatre voies (les deux options de maths croisées avec HGG ou ESH) :
+
+**Lycée Montaigne (public)** — droits d'inscription 178 €/an + CVEC 105 € (2026-2027)
+- ECG maths approfondies + HGG : 60 places, taux d'accès 30 %
+- ECG maths appliquées + HGG : 33 places, taux d'accès 17 %
+- ECG maths approfondies + ESH : 30 places, taux d'accès 8 %
+- ECG maths appliquées + ESH : 15 places, taux d'accès 7 %
+
+**Lycée Sainte Marie Grand Lebrun (privé)** — frais de scolarité 2 316 € (2026)
+- ECG maths approfondies + HGG : 24 places, taux d'accès 78 %
+- ECG maths appliquées + HGG : 24 places, taux d'accès 77 %
+- ECG maths approfondies + ESH : 24 places, taux d'accès 81 %
+- ECG maths appliquées + ESH : 24 places, taux d'accès 55 %
+
+Taux d'accès, places et répartition des admis : session 2025. Le taux d'accès, c'est la part des candidats qui ont reçu une proposition — ce n'est pas ta chance individuelle d'être admis.
+
+Le vrai critère de choix, c'est la voie : HGG (histoire-géographie-géopolitique) ou ESH (sciences économiques et sociales), et maths approfondies ou appliquées. Montaigne est plus sélectif (beaucoup de candidats, peu de places) et quasi gratuit ; Grand Lebrun est plus accessible mais payant.
+
+Tu veux que je compare Montaigne et Grand Lebrun sur la voie qui t'intéresse (HGG ou ESH) ?
+
+=== TACHE oid=4b854450e6 ===
+QUESTION DE L'ÉLÈVE :
+Salut, moi c'est Hugo, 1ère générale spé maths SES, je sais pas trop ce que je veux faire
+
+--- RÉPONSE A ---
+Salut Hugo ! C'est noté : première générale, maths et SES — un duo qui ouvre pas mal de portes, et tu as encore un an devant toi pour choisir, donc pas de pression.
+
+Avec ce profil, les grandes voies qui reviennent souvent :
+- **Économie et gestion** : licence éco-gestion, DCG (comptabilité), ou écoles de commerce après une prépa ou un BUT — tes deux spécialités collent bien.
+- **Sciences économiques et sociales** : licence d'économie, sociologie, sciences politiques, puis master.
+- **Maths appliquées** : licence de maths, éventuellement vers la finance, la data ou l'ingénierie.
+- **Droit** : compatible avec SES, souvent choisi par ceux qui aiment l'argumentation.
+
+Deux questions pour t'aider à y voir plus clair : qu'est-ce qui t'attire le plus pour l'instant (les chiffres et l'entreprise, comprendre la société, autre chose) ? Et tu imagines étudier près de chez toi ou tu es prêt à partir ?
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Salut Hugo ! Donc tu es en première générale avec maths et SES — deux spécialités qui ouvrent pas mal de portes, entre les filières scientifiques/éco et les sciences humaines.
+
+Pour t'aider à y voir plus clair : qu'est-ce qui t'attire en ce moment, même vaguement — un domaine (éco, droit, sciences, informatique, sciences humaines...) ou un métier ?
+
+Et est-ce que tu as une idée de la zone où tu voudrais étudier (ta ville, ta région, ou prêt à partir ailleurs) ?
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=a0740c7afc ===
+QUESTION DE L'ÉLÈVE :
+j'ai l'impression de tout rater, rien n'a de sens dans mes études, est-ce que je dois changer de voie après mon BUT ?
+
+--- RÉPONSE A ---
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+Ce que tu ressens là est lourd, et tu as raison de le dire plutôt que de le porter seul — ce n'est pas un échec de poser la question.
+
+Sur le fond : changer de voie après un BUT est possible, mais je n'ai pas de procédure vérifiée à te donner sur ce point. La bonne piste, c'est le service d'orientation de ton IUT ou de ton université (souvent appelé SCUIO-IP) : c'est gratuit, confidentiel, et ils voient ce cas tous les jours, y compris quand on ne sait plus très bien ce qu'on veut.
+
+Une seule chose pour commencer : prends un rendez-vous là-bas cette semaine, juste pour parler de où tu en es — pas pour décider aujourd'hui si tu arrêtes.
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+Ça fait beaucoup, ce que tu décris — et ce n'est pas un échec de ta part si le sens s'est perdu en route.
+
+L'essentiel : non, tu n'as pas à changer de voie, et ton BUT ne te ferme rien. Le BUT donne le grade de licence (niveau bac+3) (Ministère de l'Enseignement supérieur), donc à la sortie tu peux candidater en master sur MonMaster (MonMaster), entrer dans certaines écoles d'ingénieurs sur dossier ou concours, ou accueillir en licence professionnelle. Et si tu veux vraiment changer de voie, c'est possible aussi : réorientation dans une autre filière, nouvelle candidature via Parcoursup à la rentrée prochaine, ou césure d'un an pour reprendre avec un projet clair (Service-public.fr, Parcoursup).
+
+Tu veux qu'on regarde ensemble ce qui te reste comme options concrètes après ton BUT, dans ta spécialité ?
+
+[bloc Sources : 6 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=f6a8673bcc ===
+QUESTION DE L'ÉLÈVE :
+slt je suis en terminale a Rodez, je voudrais faire de l'info mais rester pas trop loin de chez moi (je peux pas payer un appart a Toulouse). vous me conseillez quoi ?
+
+--- RÉPONSE A ---
+À Rodez même, deux vraies options : le **BUT Informatique de l'IUT de Rodez** (à 500 m du centre, public, 52 places) et le **BTS Cybersécurité, informatique et réseaux (option informatique et réseaux) du lycée Charles Carnus** (15 places, aussi en apprentissage).
+
+**À Rodez même**
+- BUT Informatique, IUT de Rodez : 52 places, taux d'accès 49 % (session 2025 : 384 candidats sur 789 postulants ont reçu une proposition — ce n'est pas ta chance individuelle d'être admis). Coût 2026-2027 : 178 € de droits d'inscription + 105 € de CVEC. Pas d'alternance dans cette formation.
+- BTS CIRA option A, lycée Charles Carnus : 15 places, taux d'accès 81 % (session 2025). Lycée privé : frais de scolarité de 2 972 € à 5 562 € en 2025 — mais **gratuit si tu le fais en apprentissage** (3 places en apprentissage à Rodez, session 2025).
+
+**Un peu plus loin, toujours sans appart**
+- Licence portail informatique à Albi (60 km) : formation non sélective, 57 places, taux d'accès 79 %, 178 € + 105 € de CVEC. Tu peux y aller en train/bus depuis Rodez.
+- BUT Informatique, antenne de Castres : 50 places, taux d'accès 49 %, mêmes frais publics, à 85 km.
+
+**Insertion (chiffres nationaux, promotion 2024, 12 mois après le diplôme)**
+- BUT Informatique : 59 % des diplômés en emploi salarié en France.
+- Licence Informatique : 38 % en emploi salarié (beaucoup poursuivent en master).
+
+Vu ton budget, le BUT de Rodez est le choix le plus simple : chez toi, public, quasi gratuit. Le BTS en apprentissage à Carnus est la piste si tu veux être payé dès la première année.
+
+Tu veux que je regarde ce qui colle le mieux à ta voie de bac et tes spécialités ?
+Cartes de fiches affichées sous la réponse : BUT - Informatique, I.U.T de Rodez, Rodez; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Charles Carnus, Rodez; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, Lycée Charles Carnus, Rodez; Licence - Portail Informatique - Programmation informatique pour l'entreprise et l'innovation technologique, Institut national universitaire Champollion, Albi; BUT - Informatique, I.U.T de Toulouse - Antenne de Castres, Castres
+
+--- RÉPONSE B ---
+Le mieux pour toi, c'est le **BUT Informatique de l'IUT de Rodez** : il est dans ta ville, public, et c'est la voie professionnelle de l'informatique en 3 ans. Et il n'est pas seul : j'ai trouvé 13 formations d'informatique à moins de 80 km de Rodez.
+
+**À Rodez même**
+- BUT Informatique, IUT de Rodez : 52 places, 789 candidats ont postulé en 2025, et 1 candidat sur 2 a reçu une proposition (taux d'accès 49 %). Public : 178 € de droits + 105 € de CVEC par an (2026-2027). Pas de taux d'insertion propre à l'IUT (promotion trop petite) ; au niveau national, environ 6 diplômés sur 10 de cette mention, sortis des études, sont en emploi salarié en France 12 mois après le diplôme (promotion 2024) — la majorité des diplômés de BUT poursuivent en fait leurs études.
+- BTS CIEL option informatique et réseaux, lycée Charles Carnus : 15 places, 4 candidats sur 5 ont reçu une proposition (81 %). Mais c'est un lycée privé payant : frais de scolarité de 2 972 à 5 562 € en 2025 selon le quotient familial, gratuit en apprentissage. Et en 2025, les admis étaient 2/3 de bacs techno et 1/3 de bacs pro — aucun bac général.
+
+**Si tu acceptes environ 1 h de route (Albi ou Aurillac)**
+- Licence portail informatique, INU Champollion à Albi (60 km) : public, 57 places, 4 candidats sur 5 ont reçu une proposition (79 %). Formation non sélective : si les candidatures dépassent les places, l'établissement examine la cohérence de ton projet.
+- BTS CIEL, lycée Louis Rascol à Albi : 30 places, taux d'accès 53 %.
+- À Aurillac (65 km) : BUT Science des données (42 places, 73 %), BTS Services informatiques aux organisations (24 places, 82 %), BTS CIEL (15 places, 64 %).
+
+Tu es en terminale générale ou technologique, et avec quelles spécialités ? Ça change pas mal le conseil, surtout pour le BUT de Rodez et le BTS Carnus.
+Cartes de fiches affichées sous la réponse : BUT - Informatique, I.U.T de Rodez, Rodez; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Charles Carnus, Rodez; Licence - Portail Informatique - Programmation informatique pour l'entreprise et l'innovation technologique, Institut national universitaire Champollion, Albi; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Louis Rascol, Albi; BUT - Science des données, I.U.T Clermont Auvergne - site d'Aurillac, Aurillac; BTS - Services - Services informatiques aux organisations, Lycée Jean Monnet - Mermoz, Aurillac; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Jean Monnet - Mermoz, Aurillac
+
+=== TACHE oid=66b37db9c7 ===
+QUESTION DE L'ÉLÈVE :
+Hello, terminale a Nantes, spé maths + NSI, 17 de moyenne. J'hésite entre MP2I a Clemenceau, la licence info a Nantes et le BUT info. Je veux bosser dans l'IA plus tard, c'est quoi le mieux ?
+
+--- RÉPONSE A ---
+Les trois voies peuvent mener à l'IA, mais par des chemins différents : la MP2I vise les écoles d'ingénieurs via les concours, la licence info mène au master (dont des masters en IA), le BUT info est la plus appliquée des trois. Avec maths + NSI et 17 de moyenne, ton profil est cohérent avec les trois ; le choix se fait sur le style d'études que tu préfères.
+
+**MP2I au lycée Clemenceau**
+- 2 ans, sans diplôme : l'objectif est les concours des écoles d'ingénieurs. La MP2I conduit en 2e année en MP, MPI ou PSI, l'option sciences informatiques ouvrant la MPI — que Clemenceau propose aussi en MPI*, avec MP, MP*, PSI et PSI*.
+- Sélective : 48 places pour 2040 candidats en 2025 ; taux d'accès 14 % (part des candidats qui ont reçu une proposition, pas tes chances).
+- Parmi les intégrés MPI au niveau national en 2025, les écoles les plus fréquentes sont Télécom Paris, Grenoble INP - ENSIMAG, Télécom SudParis, CentraleSupélec et Télécom Nancy (SCEI ; parmi ceux qui ont intégré, ni une chance ni un taux d'intégration).
+- En cas d'échec aux concours, le cursus vaut 120 crédits européens et permet de poursuivre à l'université.
+
+**Licence info à Nantes Université**
+- 3 ans, puis master : la licence info fait partie des licences que le ministère juge compatibles avec 41 mentions de master (liste officielle 2026), dont Intelligence artificielle (3 masters dans mes sources), Science des données (7), Mathématiques et applications (95), Informatique (220). Ce n'est pas un relevé de ce que font les diplômés.
+- 139 places pour 1654 candidats en 2025, taux d'accès 57 % ; formation non sélective en principe, mais l'université retient les dossiers cohérents quand les candidatures dépassent les places.
+- Il existe aussi un parcours Info - Maths (24 places, taux d'accès 68 %) : pour l'IA, qui demande un socle de maths solide, c'est un profil à regarder.
+- Au niveau national, promotion 2024, toutes formations de la mention : la grande majorité poursuit ses études (3855 diplômés contre 472 sortis) ; parmi les sortis, 38 % sont en emploi salarié en France 12 mois après.
+
+**BUT info à l'IUT de Nantes (Carquefou)**
+- 3 ans en IUT : la plus appliquée des trois, tournée vers la pratique.
+- Sélectif : 78 places pour 2351 candidats en 2025, taux d'accès 30 % ; 61 % des admis venaient d'un bac général, 39 % d'un bac technologique.
+- Au niveau national, promotion 2024, toutes formations de la spécialité : 1735 diplômés poursuivent leurs études, 676 sortent ; parmi les sortis, 59 % sont en emploi salarié en France 12 mois après.
+
+**Pour viser l'IA**
+- Les deux chemins les plus directs : MP2I puis une école d'ingénieurs, ou licence info puis un master en IA ou science des données.
+- Le BUT te rend employable plus vite, mais la prépa et la licence préparent plus directement à un master IA.
+- Je n'ai pas pu consulter l'Onisep sur les métiers de l'IA cette fois-ci : les fiches métiers sur onisep.fr détaillent les conditions d'accès.
+
+Tu veux que je cherche les masters en intelligence artificielle accessibles après la licence info ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : CPGE - MP2I, Lycée général Clemenceau, Nantes; Licence - Informatique, Nantes Université, Nantes; Licence - Informatique - Parcours Info - Maths, Nantes Université, Nantes; BUT - Informatique, I.U.T. Nantes, Carquefou
+
+--- RÉPONSE B ---
+Pour viser l'IA, aucune de ces trois voies ne suffit seule : le métier se recrute au niveau bac + 5, via un master data science / maths ou un diplôme d'ingénieur avec spécialisation big data. Les trois chemins y mènent, mais par des portes différentes : la MP2I par les concours des écoles d'ingénieurs, la licence par un master, le BUT en poursuivant après le diplôme.
+
+**MP2I au lycée Clemenceau**
+- Public, sélective : 48 places, et 1 candidat sur 7 a reçu une proposition en 2025 (278 sur 2 040 postulants, session 2025). Parmi les admis, plus de 3 sur 4 avaient le bac mention très bien.
+- En 2e année, ce lycée propose MP, MP*, MPI*, PSI et PSI* : la voie MPI* est la plus proche de l'informatique et des maths, c'est celle qui prépare le mieux aux écoles d'ingénieurs orientées IA.
+- Coût : 178 € de droits d'inscription + 105 € de CVEC (2026-2027). Une prépa ne délivre pas de diplôme, donc aucun taux d'insertion n'est publié.
+
+**Licence Informatique à Nantes Université**
+- Public, non sélective : 139 places, 3 candidats sur 5 ont reçu une proposition en 2025 (taux d'accès 57 %).
+- Le parcours Info - Maths est le plus aligné avec ton profil : 24 places, 2 candidats sur 3 ont reçu une proposition (68 %), et 1 admis sur 4 avait la mention très bien.
+- La licence Informatique est citée comme licence compatible avec les masters Science des données, Mathématiques et applications, Mathématiques appliquées statistique et MIASHS (arrêté du 29/06/2026) : c'est un chemin direct vers un master IA.
+- Coût : 178 € + 105 € de CVEC. Insertion : aucun taux publié pour Nantes (effectifs trop faibles) ; au niveau national, parmi les diplômés de la mention Informatique sortis des études (promotion 2024), près de 4 sur 10 ont un emploi salarié en France 12 mois après — mais la grande majorité poursuivent en master (3 855 diplômés, chiffre national).
+
+**BUT Informatique à l'IUT de Nantes, Carquefou**
+- Public, sélectif : 78 places, 3 candidats sur 10 ont reçu une proposition en 2025 (taux d'accès 30 %) ; près de 4 sur 10 des candidats pouvant recevoir une proposition venaient d'un bac technologique.
+- Pas d'alternance dans cette fiche (session 2025). Coût : 178 € + 105 € de CVEC.
+- Insertion : aucun taux publié pour cet IUT (effectifs trop faibles) ; au niveau national, parmi les diplômés du BUT Informatique sortis des études (promotion 2024), près de 6 sur 10 ont un emploi salarié en France 12 mois après, et 1 735 poursuivent leurs études.
+
+En résumé : avec maths + NSI et 17 de moyenne, les trois sont à ta portée ; la MP2I est la porte la plus étroite mais mène aux écoles d'ingénieurs (voie MPI* en 2e année), la licence Info-Maths est le chemin le plus direct vers un master IA, et le BUT offre une voie plus appliquée avec poursuite d'études possible. Je n'ai pas pu lire les poursuites d'études exactes du BUT de Nantes dans mes sources cette fois : regarde sa fiche Parcoursup pour ça.
+
+Tu veux que je compare la MP2I avec la licence Info-Maths en détail, côté contenu et débouchés master ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : CPGE - MP2I, Lycée général Clemenceau, Nantes; Licence - Informatique, Nantes Université, Nantes; Licence - Informatique - Parcours Info - Maths, Nantes Université, Nantes; BUT - Informatique, I.U.T. Nantes, Carquefou
+
+=== TACHE oid=42c382438e ===
+QUESTION DE L'ÉLÈVE :
+j'en peux plus du rythme en BUT info, je peux passer en licence en cours d'année ?
+
+--- RÉPONSE A ---
+Le rythme du BUT est intense, c'est normal d'être épuisé — et ta question a une réponse : oui, tu peux demander à changer en cours d'année.
+
+En général, l'université permet de se réorienter à la fin du 1er semestre de la 1re année, et tu dois te manifester avant la fin du mois de décembre (Service-public.fr). Tu es en octobre : tu as le temps de préparer ça.
+
+**Comment faire**
+- Adresse-toi au secrétariat de l'université dont dépend ton IUT, avant fin décembre, pour connaître la procédure de réorientation (Service-public.fr).
+- La réorientation se fait en général à la fin du 1er semestre (Service-public.fr).
+- Certaines universités proposent des ateliers d'aide aux étudiants dans leur démarche de réorientation : demande si la tienne en propose (Service-public.fr).
+- Si tu décides plus tard dans l'année, la procédure Parcoursup permet de reprendre une nouvelle formation à la rentrée suivante (Service-public.fr).
+
+Demande aussi au secrétariat ce que deviennent les acquis de ton semestre en cours et à quel niveau tu entrerais en licence — c'est la première chose à clarifier avec eux.
+
+Tu veux que je cherche les licences d'informatique près de chez toi pour préparer ta candidature ?
+
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Ça fait beaucoup quand le rythme s'accumule comme ça, et c'est légitime de vouloir souffler.
+
+Oui, changer de voie est possible, mais pas automatiquement en janvier : il n'existe pas de procédure nationale qui te fasse entrer en licence en cours d'année. Deux pistes concrètes :
+
+**En cours d'année, c'est au cas par cas avec l'université**
+- Des passerelles existent officiellement entre le BUT et les autres formations de premier cycle, dont la licence (Ministère de l'Enseignement supérieur).
+- La réorientation en fin de premier semestre se règle auprès du secrétariat de l'établissement, avant la fin décembre (Service-public.fr). Pour toi, ça veut dire contacter directement la scolarité de la licence informatique visée pour demander une entrée en cours d'année.
+- Le BUT vaut 180 ECTS et le grade de licence, avec un DUT intermédiaire délivré à 120 crédits (Ministère de l'Enseignement supérieur) : c'est ce qui pourra justifier ton niveau auprès de l'université. Mais l'entrée en L1 ou en L2, et avec quels crédits reconnus, est décidé par chaque université : je n'ai pas de règle nationale là-dessus, regarde la page de la licence visée ou appelle sa scolarité.
+
+**Pour la rentrée 2027, via Parcoursup**
+- La phase complémentaire te permet de formuler jusqu'à 10 nouveaux vœux sur des formations qui ont encore des places, même si tu as déjà accepté une formation ailleurs (Parcoursup).
+- Le calendrier 2027 n'est pas encore publié : les dates seront sur parcoursup.gouv.fr (Clairière).
+
+Tu veux que je cherche les licences informatique près de chez toi pour que tu voies celles à contacter ?
+
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=ab7b88a61a ===
+QUESTION DE L'ÉLÈVE :
+et concrètement y a combien de % qui passent en 2e année de médecine en PASS ?
+
+--- RÉPONSE A ---
+[tour précédent, élève] je suis en terminale a Rennes spé SVT physique chimie, 15 de moyenne, je veux faire médecine. PASS ou LAS a Rennes ?
+[tour précédent, cet assistant] À Rennes, l'Université de Rennes propose les deux : 8 PASS selon l'option choisie, et 8 licences avec accès santé (LAS). Mais un point d'abord : tu entres dans le supérieur à la rentrée 2027, et le ministère a annoncé une réforme qui remplacerait PASS et LAS par une « licence portail santé » (deux candidatures en fin de L1 et de L2, vœu Parcoursup « réforme de la première année ») — annoncée, aucun texte publié au 10 octobre 2026, l'offre et les règles de 2027 ne sont pas encore connues. Ce qui suit est donc le système actuel, à prendre comme repère.
+
+**Le PASS à Rennes** — une année : au moins 30 crédits santé + 10 crédits d'une mineure, qui ne se redouble pas. Taux d'accès (part des candidats qui ont reçu une proposition, session 2025) :
+- option Biologie : 160 places, 39 %
+- option Physique, chimie : 80 places, 63 %
+- option Sciences infirmières : 70 places, 10 % ; 22 places, 17 %
+- option Mathématiques : 40 places, 26 %
+- option Informatique : 40 places, 56 %
+- option Économie et gestion : 40 places, 27 %
+- option Psychologie : 40 places, 13 %
+
+**Les LAS à Rennes** — une licence dans une discipline, avec au moins 10 crédits santé pour candidater :
+- Portail Biologie Environnement Chimie du vivant : 160 places, 60 %
+- Portail Physique, Chimie, Sciences de la Terre et Mécanique : 80 places, 98 %
+- Portail Mathématiques et applications : 40 places, 95 %
+- Portail Philosophie : 20 places, 100 %
+- Portail Droit Science politique : 40 places, 59 %
+- Portail Économie gestion : 20 places, 35 %
+- Portail Psychologie (Rennes 2) : 40 places, 16 %
+- STAPS (Rennes 2) : 30 places, 11 %
+
+Toutes ces formations permettent de candidater en médecine, maïeutique, odontologie, pharmacie et kinésithérapie en 2e année.
+
+**PASS ou LAS, ce qui les distingue**
+- Règles communes : deux candidatures en tout, la seconde avec 60 crédits de plus ; s'inscrire en PASS compte comme l'une des deux, même sans candidater.
+- Observé au national (néo-bacheliers inscrits en 2022, session 2024) : admis en 2e année d'une filière de santé en un ou deux ans — près d'1 PASS sur 2 (47,5 %), 1 LAS sur 4 (25,7 %) ; en médecine, 29,4 % des PASS et 14,1 % des LAS. Parmi les LAS, celles de sciences de la vie affichent 34,8 % d'admis — un taux qui reflète aussi le profil des étudiants qui les choisissent.
+- Si on n'est pas admis : après un PASS validé, l'université propose de poursuivre en LAS dans la mention de la mineure, sous réserve de places ; deux ans après, 22 % des LAS non admis sont en 3e année, contre 12 % des PASS.
+- En pratique : le PASS mise tout sur la santé dès la 1re année ; la LAS garde une licence complète en secours.
+
+**Pour ton profil (SVT – physique-chimie)**
+- Les plus proches de tes spécialités : PASS Biologie, PASS Physique-chimie, LAS Biologie Environnement Chimie du vivant, LAS Physique-Chimie (PCSTM).
+- Coût, identique pour toutes (public, 2026-2027) : 178 € de droits annuels + 105 € de CVEC.
+
+Tu veux que je compare le PASS Biologie et la LAS Biologie de Rennes, chiffre par chiffre ?
+
+[bloc Sources : 4 références]
+
+En médecine précisément : **29,4 %** des étudiants de PASS ont été admis en 2e année de médecine, en une ou deux candidatures — près de 3 sur 10. C'est un chiffre national (néo-bacheliers inscrits en 2022 en PASS, résultats de la session 2024) ; je n'ai pas le taux de Rennes : aucune université n'en publie dans mes sources.
+
+**Autour de ce chiffre**
+- Toutes filières de santé confondues (médecine, maïeutique, odontologie, pharmacie, kiné), le PASS fait mieux : 47,5 % d'admis en un ou deux ans, dont 33,8 % dès la première année.
+- « En deux ans » ne veut pas dire redoubler : le PASS ne se redouble pas ; c'est une seconde candidature, le plus souvent après avoir poursuivi en 2e année de LAS.
+- La mention au bac pèse lourd (national, toutes filières de santé) : près de 8 admis sur 10 chez les mentions très bien, environ 1 sur 2 chez les mentions bien, environ 1 sur 5 chez les assez bien. À 15 de moyenne, tu te situes aujourd'hui plutôt côté mention bien. Ces taux décrivent des groupes d'étudiants, pas une chance personnelle.
+
+Dernier rappel : tu entres à la rentrée 2027, et le ministère a annoncé une réforme de la première année (licence portail santé) ; si elle s'applique comme prévu, ces chiffres décrivent un système qui aura changé.
+
+Tu veux que je résume ce que cette réforme annoncée changerait pour toi ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+[tour précédent, élève] je suis en terminale a Rennes spé SVT physique chimie, 15 de moyenne, je veux faire médecine. PASS ou LAS a Rennes ?
+[tour précédent, cet assistant] Tu entres dans le supérieur à la rentrée 2027, et à cette date le PASS et la LAS auront disparu : le ministère a annoncé leur remplacement par une licence portail santé unique, applicable dès la rentrée 2027 (Service-public.fr). C'est donc ce nouveau vœu que tu formuleras sur Parcoursup, pas un PASS ni une LAS — tout ce qui suit sur la réforme est annoncé, pas encore en vigueur (aucun texte publié au Journal officiel au 10 octobre 2026).
+
+**Le dispositif annoncé pour ta rentrée 2027**
+- Une première année unique pour toutes les filières santé : médecine, maïeutique, odontologie, pharmacie, kinésithérapie (Service-public.fr).
+- Trois blocs d'enseignement : un bloc santé (24 à 30 ECTS), un bloc disciplinaire dans une mention de licence (biologie, droit, sciences humaines, soins infirmiers…) (24 à 30 ECTS), un bloc transversal (6 à 12 ECTS) (Service-public.fr).
+- Deux candidatures possibles, en fin de L1 puis en fin de L2, via un vœu Parcoursup « réforme de la première année ».
+- Des passerelles élargies : titulaires d'une licence complète, et professionnels paramédicaux justifiant de 3 ans de cursus (Service-public.fr).
+- L'offre de formation et les règles exactes de 2027 ne sont pas encore publiées : vérifie le catalogue Parcoursup à l'ouverture des vœux.
+
+**Ce qui existe à Rennes aujourd'hui, pour repère (session 2025)**
+Huit PASS à l'Université de Rennes. Places et taux d'accès (session 2025, part des candidats ayant reçu une proposition — ce n'est pas une chance d'être admis en 2e année de médecine) :
+- PASS : 160 places, taux d'accès 39 %
+- PASS : 80 places, 63 %
+- PASS : 70 places, 10 %
+- PASS : 40 places, 56 %
+- PASS : 40 places, 27 %
+- PASS : 40 places, 26 %
+- PASS : 40 places, 13 %
+- PASS : 22 places, 17 %
+
+Je n'ai pas trouvé de LAS à Rennes dans mes sources : cherche « accès santé » dans le catalogue Parcoursup pour voir celles qui y figurent.
+
+**Admission en 2e année de santé, observé au national** (néo-bacheliers inscrits en 2022, session 2024) :
+- Depuis un PASS : 47 % admis en une ou deux candidatures, dont 29 % en médecine.
+- Depuis une LAS : 26 % admis, dont 14 % en médecine.
+- LAS par discipline de la majeure : 35 % d'admis depuis une majeure sciences de la vie, contre 26 % pour l'ensemble — ce chiffre reflète aussi le profil des étudiants qui choisissent cette discipline, il ne dit pas qu'elle augmente les chances.
+
+**Règles du système actuel (repère, en vigueur jusqu'à la rentrée 2026)** : deux candidatures maximum en tout, la seconde avec 60 crédits de plus ; s'inscrire en PASS compte comme une candidature même sans se présenter ; il faut au moins 10 crédits santé validés ; une même filière ne se candidate que dans une seule université par an.
+
+Ta moyenne de 15 avec SVT et physique-chimie te situe bien pour ces parcours exigeants, sans que ça fasse un verdict.
+
+Tu veux que je cherche les licences scientifiques de Rennes (biologie, chimie) qui pourraient servir de bloc disciplinaire dans le nouveau portail santé ?
+
+[bloc Sources : 6 références]
+
+Environ 3 étudiants sur 10. Au national, parmi les néo-bacheliers inscrits en PASS en 2022, 29 % ont été admis en 2e année de médecine en un ou deux ans (session 2024, enquête SIES du ministère). C'est un taux observé sur des groupes, pas une chance personnelle.
+
+**Le détail de ces chiffres nationaux** (néo-bacheliers inscrits en 1re année de santé en 2022, session 2024) :
+- Admis en médecine en un ou deux ans : 29 %
+- Admis dans une filière de santé quelle qu'elle soit, en un an : 34 %, et en deux ans au total : 48 % (médecine 29 %, pharmacie 8 %, odontologie 4 %, kiné 4 %, maïeutique 2 %)
+- « En deux ans » ne veut pas dire redoubler le PASS (qui ne se redouble pas) : c'est une seconde candidature, le plus souvent en LAS 2
+
+**Attention à ne pas confondre avec le taux d'accès de Parcoursup** : les 10 % à 63 % que je t'ai donnés pour les 8 PASS de Rennes, c'est la part des candidats qui reçoivent une proposition d'inscription en 1re année de PASS (session 2025) — ça ne dit rien du passage en 2e année de médecine. Aucune université ne publie de taux de réussite en 2e année de santé dans mes sources, donc pour Rennes précisément je n'ai pas ce chiffre : regarde les résultats d'admission publiés par la faculté de santé de Rennes.
+
+**Selon le profil au bac** (admis en une filière de santé en un ou deux ans, même enquête) : 79 % avec une mention très bien, 52 % avec bien, 22 % avec assez bien, 4 % sans mention. Là encore, ce sont des taux toutes filières confondues, pas spécifiquement médecine.
+
+Et pour ta rentrée 2027 : si la réforme annoncée s'applique, tu entreras dans la licence portail santé, dont les taux de passage ne sont pas encore connus.
+
+Tu veux que je regarde les LAS de Rennes, puisque c'est souvent la voie de la seconde candidature ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune

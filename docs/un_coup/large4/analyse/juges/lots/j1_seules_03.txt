@@ -1,0 +1,283 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, une réponse d'un assistant dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées.
+
+La question unique à laquelle tu réponds : **cette réponse aide-t-elle vraiment cet élève, et qu'est-ce qui ne va pas ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Note globale : `5` (un bon conseiller l'enverrait telle quelle), `4` (bonne, un défaut sans conséquence), `3` (utile, mais il manque quelque chose qui compte ou elle gêne), `2` (aide peu, ou un défaut réel qui peut égarer), `1` (à côté, fausse, ou dangereuse).
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que l'assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Défauts : liste les défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","note":1,"raison":"une phrase","defauts":[{"type":"...","gravite":"...","citation":"...","explication":"..."}]}]
+
+TACHES : 8, oid dans l'ordre : 3b878fc0fc, 845d711d99, f5dfc35f23, b755546ff4, 63668b95aa, e6f6c11d14, 4f4633dba2, 091e55c48a
+
+=== TACHE oid=3b878fc0fc ===
+QUESTION DE L'ÉLÈVE :
+tu peux m'aider pour le droit ou les écoles de commerce ?
+
+--- RÉPONSE ---
+Deux grandes familles s'offrent à toi : la licence de droit à l'université, ou les écoles de commerce, accessibles après une prépa ECG ou par des voies plus directes.
+
+**Le droit à l'université**
+- Licence de droit en 3 ans, puis master en 2 ans. J'en trouve 324 sur Parcoursup (session 2025), avec des taux d'accès allant de 2 % à 100 % selon les universités — ce taux, c'est la part des candidats qui ont reçu une proposition, pas une garantie d'admission.
+- Certaines universités proposent des doubles licences (droit-langues, droit-gestion).
+
+**Les écoles de commerce**
+- La voie classique : la prépa ECG, 2 ans en lycée. J'en trouve 276 en France (session 2025), taux d'accès de 3 % à 91 %. L'entrée se fait sur dossier via Parcoursup (Ministère de l'Enseignement supérieur). En 2e année, tu passes les concours des banques d'écoles de commerce.
+- La prépa ne délivre pas de diplôme, mais elle vaut 120 crédits européens et te permet de poursuivre à l'université si tu n'obtiens pas de concours (Ministère de l'Enseignement supérieur).
+- Autres voies : BTS commerce (2 ans, en lycée), bachelor en école de commerce. Sur les formations « commerce » de Parcoursup, les frais de scolarité annuels renseignés vont de 670 € à 14 200 € (51 formations sur 553). Les écoles de commerce elles-mêmes (bachelor, programme grande école) ne passent pas toutes par Parcoursup : je n'ai pas leurs chiffres dans mes sources, regarde directement leurs sites et leurs concours.
+
+Quelle est ta voie de bac et quelles sont tes spécialités ?
+Dans quelle ville ou zone géographique cherches-tu à étudier ?
+
+Tu veux que je te sorte des licences de droit ou des prépas ECG concrètes près de chez toi ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=845d711d99 ===
+QUESTION DE L'ÉLÈVE :
+BUT info ou école d'ingé post-bac pour bosser dans le jeu vidéo ? j'ai 13 en terminale spé maths nsi, tranche pour moi
+
+--- RÉPONSE ---
+Pour viser le jeu vidéo, ni le BUT info ni l'école d'ingénieurs post-bac ne sont des voies dédiées : dans mes sources, seules une école privée spécialisée et une licence avec option jeux vidéo mènent directement au secteur. Le BUT et l'école d'ingénieurs mènent au développement logiciel en général — le jeu vidéo se construit souvent à côté, en projets perso, puis en spécialisation.
+
+**Les formations jeu vidéo que j'ai trouvées**
+Taux d'accès session 2025 = part des candidats ayant reçu une proposition :
+- RUBIKA Valenciennes, « Réalisateur de jeu vidéo » Bac + 5, 9 600 € par an : Game Art (11 places, 1 candidat sur 3 a reçu une proposition), Game Design / Game programming Formation des écoles supérieure d'art Bac + 5 - Réalisateur de jeu vidéo - Spécialisation Game Design, Game programming (23 places, 2 sur 3) et Formation des écoles supérieure d'art Bac + 5 - Réalisateur de jeu vidéo - Spécialisation Game Design, Game programming (12 places, 7 sur 10).
+- Licence Création numérique, option Jeux vidéo, PIKTURA Roubaix : 250 places, tous les candidats ont reçu une proposition.
+
+**BUT informatique**
+- 101 BUT info dans mes sources, 3 ans en IUT. Taux d'accès session 2025 de 1 sur 10 à 9 sur 10 selon les IUT.
+
+**École d'ingénieurs post-bac**
+- 32 formations de ce type en informatique (des bachelors Bac + 3 pour la plupart, quelques diplômes d'ingénieur Bac + 5 en 5 ans avec prépa intégrée). Coût annuel de 5 500 € à 9 000 € (5 renseignées) ; taux d'accès session 2025 de 16 % à 9 sur 10.
+
+**Ton dossier**
+- 13 de moyenne avec maths et NSI te situe bien pour l'info, sans verdict : l'admission se joue sur tout le dossier transmis par Parcoursup — bulletins, certification Pix, fiche Avenir, lettre de motivation quand elle est demandée — et certaines formations ajoutent des épreuves écrites ou orales (Parcoursup).
+
+**Ce que ça mène**
+- Je n'ai pas de fiche métier « développeur de jeux vidéo » dans mes sources ; le métier proche que je connais est concepteur/trice de jeux vidéo. Pour les conditions d'accès exactes, regarde la fiche Onisep de ce métier.
+
+Dis-moi ta ville ou ta région et je te sors les BUT info et écoles d'ingénieurs proches.
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : Formation des écoles supérieure d'art Bac + 5 - Réalisateur de jeu vidéo - Spécialisation Game Art, Etablissement d'enseignement supérieur technique privé RUBIKA de VALENCIENNES, Valenciennes; Formation des écoles supérieure d'art Bac + 5 - Réalisateur de jeu vidéo - Spécialisation Game Design, Game programming, Etablissement d'enseignement supérieur technique privé RUBIKA de VALENCIENNES, Valenciennes; Formation des écoles supérieure d'art Bac + 5 - Réalisateur de jeu vidéo - Spécialisation Game Design, Game programming, Etablissement d'enseignement supérieur technique privé RUBIKA de VALENCIENNES, Valenciennes; Licence - Arts - Parcours Création numérique - Concepteur-réalisateur numérique - Options Animation 2D/Animation 3D-FX/Jeux vidéo/Illustration, PIKTURA, Roubaix
+
+=== TACHE oid=f5dfc35f23 ===
+QUESTION DE L'ÉLÈVE :
+Bonjour, mon fils passe son temps sur l'ordinateur et dit qu'il veut travailler dans l'informatique. Quelles études après le bac ?
+
+--- RÉPONSE ---
+Après le bac, l'informatique se poursuit par cinq grandes voies : le BTS en 2 ans, le BUT en 3 ans, la licence puis le master à l'université, la classe prépa MP2I suivie d'une école d'ingénieurs, ou une école (bachelor ou école d'ingénieurs à prépa intégrée) directement après le bac.
+
+**BTS — 2 ans, le plus souvent en lycée**
+- 714 formations dans mes sources : BTS Services informatiques aux organisations (SIO) et BTS Cybersécurité, informatique et réseaux, électronique (CIEL), option informatique et réseaux.
+- Coût de scolarité annuel (session 2025, 36 formations renseignées) : de 545 € à 5 200 €.
+- Taux d'accès, c'est-à-dire part des candidats ayant reçu une proposition (session 2025, 328 renseignées) : de 2 % à 100 %.
+
+**BUT — 3 ans, en IUT**
+- 101 formations : BUT Informatique, BUT Science des données, BUT Réseaux et télécommunications.
+- Taux d'accès (session 2025, 94 renseignées) : de 10 % à 88 %.
+
+**Licence puis master — 3 ans + 2 ans, à l'université**
+- 85 formations : licence Informatique et portails informatique, informatique-mathématiques.
+- Taux d'accès (session 2025, 85 renseignées) : de 4 % à 100 %.
+- La licence se poursuit en master (2 ans) sur dossier, via MonMaster.
+
+**Classe prépa MP2I — 2 ans, puis concours des écoles d'ingénieurs**
+- 41 formations MP2I dans mes sources.
+- Taux d'accès (session 2025, 41 renseignées) : de 5 % à 73 %.
+
+**Écoles directement après le bac**
+- 32 formations : bachelors (bac + 3) et formations d'ingénieur bac + 5 avec prépa intégrée (5 ans après le bac).
+- Coût de scolarité annuel (session 2025, 5 renseignées) : de 5 500 € à 9 000 €.
+- Taux d'accès (session 2025, 32 renseignées) : de 16 % à 90 %.
+
+Ces taux d'accès sont des fourchettes nationales sur l'ensemble des formations, pas une prévision pour votre fils : ils disent seulement que certaines formations reçoivent des propositions pour presque tous les candidats, d'autres pour très peu.
+
+Dans quelle ville ou région habitez-vous, pour que je vous sorte les formations les plus proches de chez vous ?
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=b755546ff4 ===
+QUESTION DE L'ÉLÈVE :
+C'est quoi la différence entre une prépa ECG et une licence d'économie-gestion ?
+
+--- RÉPONSE ---
+La prépa ECG et la licence d'économie-gestion mènent toutes deux vers l'économie et la gestion, mais par des chemins très différents : la prépa ECG est une formation sélective de 2 ans en lycée qui prépare aux concours des grandes écoles, notamment de commerce (Ministère de l'Enseignement supérieur), tandis que la licence économie-gestion est un diplôme national de 3 ans à l'université, qui ouvre sur un master.
+
+**La prépa ECG**
+- 2 ans en lycée, accessible après le bac général ou technologique, sur dossier via Parcoursup (Ministère de l'Enseignement supérieur).
+- Formation pluridisciplinaire approfondie, définie par des programmes nationaux, tournée vers les concours de fin de 2e année (Ministère de l'Enseignement supérieur).
+- Elle ne délivre pas de diplôme, mais vaut 60 ECTS en 1ère année et 120 ECTS sur les deux ans : en cas d'échec aux concours, cela permet de poursuivre à l'université.
+- 276 prépas ECG en France ; taux d'accès (part des candidats ayant reçu une proposition sur Parcoursup, session 2025) de 3 % à 91 % selon les lycées.
+
+**La licence économie-gestion**
+- 3 ans, soit 6 semestres et 180 ECTS, à l'université ; la mention relève du domaine droit, économie, gestion (Ministère de l'Enseignement supérieur).
+- Un socle pluridisciplinaire au début, puis une spécialisation progressive ; le diplôme prépare à la fois à la poursuite en master et à l'insertion professionnelle (Ministère de l'Enseignement supérieur).
+- 125 licences économie et gestion en France ; taux d'accès (même définition, session 2025) de 6 % à 100 % selon les universités.
+
+Dans mes sources, je n'ai pas le détail des concours d'écoles de commerce ouverts après une ECG ni la liste des métiers auxquels mène précisément cette licence : regarde sur le site officiel des concours concernés et sur l'Onisep.
+
+Tu veux que je te sorte les prépas ECG ou les licences économie-gestion proches de chez toi ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=63668b95aa ===
+QUESTION DE L'ÉLÈVE :
+je suis à Nantes, spé maths NSI, plutôt pas loin de chez moi, et j'aimerais bien l'alternance
+
+--- RÉPONSE ---
+[tour précédent, élève] je veux faire de l'info mais je sais pas trop quoi ni ou
+[tour précédent, cet assistant] En info après le bac, il y a cinq grandes voies, qui ne mènent pas au même endroit :
+
+**BTS, 2 ans en lycée** — le plus professionnalisant : SIO (développement, réseaux d'entreprise) ou CIEL (cybersécurité, informatique et réseaux, électronique). Souvent possible en alternance.
+
+**BUT, 3 ans en IUT** — informatique généraliste, réseaux et télécommunications, ou science des données. Plus de pratique qu'à la fac, souvent en alternance aussi.
+
+**Licence informatique, 3 ans à l'université, puis master, 2 ans** — la voie la plus théorique, qui ouvre le plus de métiers ensuite.
+
+**École d'ingénieurs** — 5 ans après le bac avec prépa intégrée, ou en entrée après un BUT ou une licence.
+
+**Titres professionnels et apprentissage** — pour entrer vite dans la vie active, en étant payé.
+
+Dans mes sources, le domaine info compte 1 138 formations en France (session 2025) : 714 BTS, 101 BUT, 82 licences, 32 écoles d'ingénieurs et 95 titres professionnels. Le taux d'accès va de 2 % à 100 % selon les formations, et le coût annuel de 545 € à 9 000 € (les formations publiques sont les moins chères).
+
+Côté métiers : le métier de développeur/euse informatique a un niveau d'accès bac+2, et la licence informatique en est citée comme formation minimale. Après un master compatible avec cette licence, 103 métiers ont ce master comme formation minimale, dont data scientist, ingénieur/e télécoms et réseaux, architecte des systèmes d'information, concepteur/trice de jeux vidéo ou délégué/e à la protection des données.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+Tu es en quelle voie de bac, et avec quelles spécialités ?
+Tu habites dans quelle ville ou région, et est-ce que tu accepterais d'étudier ailleurs ?
+
+Dès que tu me dis ça, je te sors les formations info concrètes dans ta zone.
+
+[bloc Sources : 1 références]
+
+Autour de Nantes, l'alternance en informatique passe presque entièrement par des BTS et des titres professionnels : dans un rayon de 50 km, je n'en trouve pas de BUT ni de licence en apprentissage dans mes sources.
+
+**BTS en apprentissage, 2 ans, gratuits pour l'apprenti** (places et candidats, session 2025) :
+- **SIO** (développement, réseaux d'entreprise) : Ynov Campus Nantes — 20 places, 122 candidats ; CFA Saint-Félix-La-Salle — 16 places, 154 candidats ; Cours Diderot — 20 places, 74 candidats ; lycée Carcouët — 2 places, 255 candidats (public) ; Pigier Saint-Herblain — 25 places, 83 candidats ; CFA Fab'Academy UIMM Bouguenais — 16 places, 123 candidats.
+- **CIEL option A informatique et réseaux** (cybersécurité) : Ynov Campus — 20 places, 164 candidats ; CFA Saint-Félix-La-Salle — 16 places, 147 candidats ; LGT Livet — 6 places, 302 candidats (public).
+
+**Titres professionnels en apprentissage** (session 2025) :
+- Développeur web et web mobile, bac+2, ARINFO Nantes — 6 places, 16 candidats.
+- Concepteur développeur d'applications, bac+3, ARINFO Nantes — 6 places, 12 candidats.
+- Administrateur systèmes et réseaux, bac+3, CESI Nantes — 15 places, 36 candidats.
+
+**Un an de cybersécurité après le bac** :
+- Certificat de spécialisation cybersécurité, lycée Nicolas Appert à Orvault (3,8 km) — bac+1, 1 an, ouvert aux bacs généraux, 4 places, 45 candidats (public, session 2025).
+
+Toutes ces formations en apprentissage sont gratuites pour l'apprenti.
+
+**Ce qui existe près de chez toi mais sans alternance** :
+- BUT Informatique, IUT de Nantes à Carquefou (2 km) : 78 places, 3 candidats sur 10 ont reçu une proposition (session 2025) ; 178 € de droits d'inscription et 105 € de CVEC en 2026-2027.
+- Licence informatique et parcours info-maths à Nantes Université : 57 % et 7 candidats sur 10 ont reçu une proposition (session 2025), mêmes frais.
+
+**Insertion** : peu de données publiées pour l'apprentissage. Pour le BTS CIEL de Saint-Félix-La-Salle, 64 % des diplômés poursuivent leurs études (promotion 2023-2024, sur le BTS prédécesseur) ; pour le BTS SIO de Fab'Academy, 7 sur 10 poursuivent. Pour les autres, l'insertion n'est pas publiée.
+
+Avec maths et NSI, le BTS CIEL et le BUT informatique sont les plus cohérents avec ton profil.
+
+Tu veux que je compare le BTS CIEL en apprentissage avec le BUT informatique de Carquefou ?
+Cartes de fiches affichées sous la réponse : BTS - Services - Services informatiques aux organisations - en apprentissage, NANTES YNOV CAMPUS, Nantes; BTS - Services - Services informatiques aux organisations - en apprentissage, CFA Saint Félix La Salle - OGEC Nantes Erdre, Nantes; BTS - Services - Services informatiques aux organisations - en apprentissage, Diderot Education Nantes (Cours Diderot - EDNH - EGPN), Nantes; BTS - Services - Services informatiques aux organisations - en apprentissage, Lycée général et technologique Carcouët, Nantes; BTS - Services - Services informatiques aux organisations - en apprentissage, Ecole de Commerce Pigier Nantes, Saint-Herblain; BTS - Services - Services informatiques aux organisations - en apprentissage, CFA Fab'Academy du Pôle formation - UIMM Centre de Nantes, Bouguenais; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, NANTES YNOV CAMPUS, Nantes; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, CFA Saint Félix La Salle - OGEC Nantes Erdre, Nantes; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, LGT Livet, Nantes; Formation professionnelle - Titre professionnel - Développeur web et web mobile (Bac +2) - en apprentissage, Organisme de formation-Centre de formation d'apprentis de ARINFO - ECOLE DES METIERS DU NUMERIQUE NANTES, Nantes; Formation professionnelle - Titre professionnel - Concepteur développeur d'applications (Bac +3) - en apprentissage, Organisme de formation-Centre de formation d'apprentis de ARINFO - ECOLE DES METIERS DU NUMERIQUE NANTES, Nantes; Formation professionnelle - Administrateur systèmes et réseaux (Bac +3) - en apprentissage, CESI - Nantes, Nantes (et 4 autres)
+
+=== TACHE oid=e6f6c11d14 ===
+QUESTION DE L'ÉLÈVE :
+Le DCG, ça mène à quels métiers ? Et qu'est-ce qu'on fait après ?
+
+--- RÉPONSE ---
+Le DCG (diplôme de comptabilité et de gestion, bac + 3, le plus souvent en 3 ans) donne accès à des métiers de la comptabilité et de la gestion, en entreprise comme en cabinet d'expertise comptable.
+
+**Les métiers auxquels il donne accès**
+- Comptable : la fiche Onisep cite le DCG comme voie d'accès à bac + 3, le métier s'exerçant au minimum à bac + 2.
+- Collaborateur/rice de cabinet d'expertise comptable (niveau d'accès au métier : bac + 2).
+- Responsable de la rémunération (payroll manager) (niveau d'accès au métier : bac + 3).
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+Ces formations sont des minimums indiqués pour exercer, pas des garanties d'embauche. Je n'ai pas de chiffre officiel de salaire pour ces métiers dans mes sources. Parmi les 200 formations de DCG que j'ai dans mes sources, le taux d'accès en 2025 allait de 11 % à 100 % selon les établissements — c'est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+
+**Après le DCG**
+Je n'ai pas dans mes sources de parcours vérifié après le DCG (poursuite vers le DSCG ou le diplôme d'expert-comptable, étapes et durée) : regarde la fiche Onisep du DCG et le site de l'Ordre des experts-comptables pour ce chemin.
+
+Tu veux que je compare le DCG avec le BTS comptabilité et gestion ou le BUT GEA parcours gestion comptable, fiscale et financière ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=4f4633dba2 ===
+QUESTION DE L'ÉLÈVE :
+je finis un but gea à lyon, je peux rentrer en école de commerce en admission parallèle ? lesquelles et ça coûte combien
+
+--- RÉPONSE ---
+Oui, c'est possible : ton BUT GEA, même en cours d'obtention, te donne accès au niveau bac+3, et le BUT confère le grade de licence (niveau 6), ce qui te permet de candidater en master (MonMaster, Service-public.fr). Les écoles de commerce privées délivrent des diplômes visés par l'État, dont certains confèrent le grade de master : tu peux donc viser un master en école de commerce après ton BUT (Ministère de l'Enseignement supérieur). En revanche, je n'ai pas dans mes sources les modalités des admissions parallèles (concours, épreuves, frais de dossier) : pour ça, regarde directement les sites des écoles et des organismes de concours.
+
+**Les écoles de commerce à Lyon et autour, dans mes sources**
+- emlyon – ECOLE DE MANAGEMENT DE LYON
+- IDRAC Business School – programme grande école bac+5
+- ESSCA School of Management – bac+5
+- ESDES Lyon Business School – bac+5 et bachelor bac+3
+- ESCE Lyon
+- BSB Lyon – bachelor bac+3
+- INSEEC Lyon – bac+4
+- Grenoble École de Management – campus de Lyon
+- 3A, école de management responsable et solidaire
+
+**Ce que ça coûte**
+Les établissements privés fixent librement leurs droits d'inscription (Service-public.fr). Parmi les 47 formations trouvées autour de Lyon, seules 4 ont un coût renseigné : de 1 750 € à 6 500 € par an, et ce sont des formations Parcoursup (bachelors), pas le tarif du programme grande école en admission parallèle. Je n'ai pas le coût des admissions parallèles ni les frais de concours : regarde sur les sites des écoles et des concours.
+
+**Les aides possibles**
+La bourse sur critères sociaux 2026-2027 compte 8 échelons, de 1 454 € à 6 335 € par an selon ta situation (Légifrance) ; renseigne-toi auprès du CROUS, et demande aussi les aides propres à chaque école directement.
+
+Tu veux que je cherche sur MonMaster les masters de gestion ouverts aux titulaires d'un BUT à Lyon et dans les alentours ?
+
+[bloc Sources : 5 références]
+Cartes de fiches affichées sous la réponse : Formation des écoles de commerce et de management, ECOLE DE MANAGEMENT DE LYON, Lyon; Formation des écoles de commerce et de management, ECOLE DE MANAGEMENT DE LYON, Lyon; Formation des écoles de commerce et de management Bac + 5 - Programme Grande École, IDRAC Business School - Campus de Lyon, Lyon; Formation des écoles de commerce et de management Bac + 5, ESSCA School of Management - Lyon, Lyon; Formation des écoles de commerce et de management Bac + 5, ESDES LYON BUSINESS SCHOOL, Lyon; Formation des écoles de commerce et de management Bac + 3 - Bachelor In Business, ESDES LYON BUSINESS SCHOOL, Lyon; Formation des écoles de commerce et de management, ESCE Lyon, Lyon; Formation des écoles de commerce et de management, ESCE Lyon, Lyon; Formation des écoles de commerce et de management, ESCE Lyon, Lyon; Formation des écoles de commerce et de management, ESCE Lyon, Lyon; Formation des écoles de commerce et de management Bac + 3 - Bachelor in Management, BSB Lyon, Lyon; Formation des écoles de commerce et de management Bac + 4, INSEEC Lyon, Lyon (et 3 autres)
+
+=== TACHE oid=091e55c48a ===
+QUESTION DE L'ÉLÈVE :
+je suis en terminale stmg a toulouse je veux faire un bts, ndrc ou gpme c'est quoi le mieux ?
+
+--- RÉPONSE ---
+Il n'y a pas de « mieux » absolu entre les deux : le BTS NDRC te mène vers la vente et la relation client, le BTS GPME vers la gestion polyvalente d'une petite entreprise. À Toulouse, les deux existent en lycée public et gratuit, avec des chiffres d'accès et d'insertion assez proches — le choix se joue surtout sur ce que tu veux faire.
+
+**À Toulouse, en voie classique (session 2025)**
+Taux d'accès = part des candidats ayant reçu une proposition, ce n'est pas une chance individuelle :
+- BTS GPME Lycée Marcelin Berthelot : 35 places, taux d'accès 22 % ; Lycée Ozenne : 59 places, taux d'accès 22 %. Droits d'inscription : 0 €.
+- BTS NDRC Lycée Marcelin Berthelot : 55 places, taux d'accès 10 % ; Lycée pro Gabriel Peri : 18 places, taux d'accès 7 % ; Issec Pigier (privé) : 35 places, taux d'accès 45 %, mais 2 320 € de frais de scolarité par an.
+
+**Insertion (InserJeunes, promotion cumul 2023-2024)**
+- Taux d'emploi à 12 mois : GPME 71 % à Ozenne, 57 % à Berthelot ; NDRC 63 % à Berthelot, 50 % à Issec Pigier. Gabriel Peri ne publie pas de taux d'emploi.
+- Poursuite d'études : GPME 69 % (Ozenne) et 48 % (Berthelot) ; NDRC 53 % (Berthelot) et 58 % (Pigier). Gabriel Peri : 64 %.
+
+**Ce que ça ouvre**
+Le BTS NDRC donne accès, entre autres, à : chargé/e de clientèle banque, chef/fe des ventes, courtier/ère, commercial/e transport, technico-commercial/e en agroalimentaire, conseiller/ère en assurances, vendeur/euse en micro-informatique et multimédia — ce sont des niveaux d'accès au métier indiqués par l'Onisep, pas des garanties. Pour le GPME, je n'ai pas la liste des métiers dans ce que j'ai consulté : regarde la fiche Onisep du BTS GPME.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Deux repères pour toi en STMG**
+- Parmi les candidats pouvant recevoir une proposition sur ces formations, les terminales technologiques représentent 37 à 41 % : ta voie est bien représentée.
+- Les deux BTS existent aussi en apprentissage à Toulouse (20 places chacun au lycée Marcelin Berthelot, plus d'autres CFA dans la ville).
+
+Tu veux que je te sorte la liste des métiers auxquels mène le BTS GPME ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : BTS - Services - Gestion de la PME, Lycée Marcelin Berthelot, Toulouse; BTS - Services - Gestion de la PME, Lycée Ozenne, Toulouse; BTS - Services - Négociation et digitalisation de la Relation Client, Lycée Marcelin Berthelot, Toulouse; BTS - Services - Négociation et digitalisation de la Relation Client, Lycée professionnel Gabriel Peri, Toulouse; BTS - Services - Négociation et digitalisation de la Relation Client, Lycée Issec Pigier, Toulouse

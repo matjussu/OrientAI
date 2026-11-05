@@ -1,0 +1,258 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, une réponse d'un assistant dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées.
+
+La question unique à laquelle tu réponds : **cette réponse aide-t-elle vraiment cet élève, et qu'est-ce qui ne va pas ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Note globale : `5` (un bon conseiller l'enverrait telle quelle), `4` (bonne, un défaut sans conséquence), `3` (utile, mais il manque quelque chose qui compte ou elle gêne), `2` (aide peu, ou un défaut réel qui peut égarer), `1` (à côté, fausse, ou dangereuse).
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que l'assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Défauts : liste les défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","note":1,"raison":"une phrase","defauts":[{"type":"...","gravite":"...","citation":"...","explication":"..."}]}]
+
+TACHES : 8, oid dans l'ordre : 86218b161d, f06955dc65, 3c7b2ec07e, 4bf81dfedb, 5b049b6279, 9cb86bd680, 091019af49, 2858d4896a
+
+=== TACHE oid=86218b161d ===
+QUESTION DE L'ÉLÈVE :
+je suis marocain, j'ai mon bac au maroc et je veux faire une licence en france, c'est par parcoursup ?
+
+--- RÉPONSE ---
+Non : si tu résides au Maroc et que tu es soumis à la demande d'admission préalable (DAP), tu ne passes pas par Parcoursup — les candidats internationaux hors Union européenne soumis à la DAP en sont explicitement exclus (Parcoursup).
+
+**Parcoursup, c'est pour qui**
+- Les lycéens qui préparent le bac (en France, en Europe, ou dans un lycée de l'AEFE) et les étudiants déjà titulaires du bac qui se réorientent en 1re année (Parcoursup, Service-public.fr).
+- Toi, titulaire du bac marocain et résident hors UE : tu es un candidat international, donc hors Parcoursup si la DAP s'applique à ta situation (Parcoursup).
+
+**Ta procédure**
+- La DAP se dépose directement auprès des universités françaises visées, ou via la procédure prévue pour ton pays de résidence. Je n'ai pas dans mes sources la page qui confirme la procédure exacte depuis le Maroc ni son calendrier pour la rentrée 2027 : consulte la page « Études en France » de Campus France pour le Maroc, et le site de chaque université qui t'intéresse.
+
+Tu veux que je cherche les licences dans le domaine qui te tente, pour que tu voies quelles universités contacter pour ta DAP ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=f06955dc65 ===
+QUESTION DE L'ÉLÈVE :
+tu peux m'aider pour le droit ou les écoles de commerce ?
+
+--- RÉPONSE ---
+Deux grandes familles s'offrent à toi : la licence de droit à l'université, ou les écoles de commerce, accessibles après une prépa ECG ou par des voies plus directes.
+
+**Le droit à l'université**
+- Licence de droit en 3 ans, puis master en 2 ans. J'en trouve 324 sur Parcoursup (session 2025), avec des taux d'accès allant de 2 % à 100 % selon les universités — ce taux, c'est la part des candidats qui ont reçu une proposition, pas une garantie d'admission.
+- Certaines universités proposent des doubles licences (droit-langues, droit-gestion).
+
+**Les écoles de commerce**
+- La voie classique : la prépa ECG, 2 ans en lycée. J'en trouve 276 en France (session 2025), taux d'accès de 3 % à 91 %. L'entrée se fait sur dossier via Parcoursup (Ministère de l'Enseignement supérieur). En 2e année, tu passes les concours des banques d'écoles de commerce.
+- La prépa ne délivre pas de diplôme, mais elle vaut 120 crédits européens et te permet de poursuivre à l'université si tu n'obtiens pas de concours (Ministère de l'Enseignement supérieur).
+- Autres voies : BTS commerce (2 ans, en lycée), bachelor en école de commerce. Sur les formations « commerce » de Parcoursup, les frais de scolarité annuels renseignés vont de 670 € à 14 200 € (51 formations sur 553). Les écoles de commerce elles-mêmes (bachelor, programme grande école) ne passent pas toutes par Parcoursup : je n'ai pas leurs chiffres dans mes sources, regarde directement leurs sites et leurs concours.
+
+Quelle est ta voie de bac et quelles sont tes spécialités ?
+Dans quelle ville ou zone géographique cherches-tu à étudier ?
+
+Tu veux que je te sorte des licences de droit ou des prépas ECG concrètes près de chez toi ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=3c7b2ec07e ===
+QUESTION DE L'ÉLÈVE :
+je finis un but gea à lyon, je peux rentrer en école de commerce en admission parallèle ? lesquelles et ça coûte combien
+
+--- RÉPONSE ---
+Oui, c'est possible : ton BUT GEA, même en cours d'obtention, te donne accès au niveau bac+3, et le BUT confère le grade de licence (niveau 6), ce qui te permet de candidater en master (MonMaster, Service-public.fr). Les écoles de commerce privées délivrent des diplômes visés par l'État, dont certains confèrent le grade de master : tu peux donc viser un master en école de commerce après ton BUT (Ministère de l'Enseignement supérieur). En revanche, je n'ai pas dans mes sources les modalités des admissions parallèles (concours, épreuves, frais de dossier) : pour ça, regarde directement les sites des écoles et des organismes de concours.
+
+**Les écoles de commerce à Lyon et autour, dans mes sources**
+- emlyon – ECOLE DE MANAGEMENT DE LYON
+- IDRAC Business School – programme grande école bac+5
+- ESSCA School of Management – bac+5
+- ESDES Lyon Business School – bac+5 et bachelor bac+3
+- ESCE Lyon
+- BSB Lyon – bachelor bac+3
+- INSEEC Lyon – bac+4
+- Grenoble École de Management – campus de Lyon
+- 3A, école de management responsable et solidaire
+
+**Ce que ça coûte**
+Les établissements privés fixent librement leurs droits d'inscription (Service-public.fr). Parmi les 47 formations trouvées autour de Lyon, seules 4 ont un coût renseigné : de 1 750 € à 6 500 € par an, et ce sont des formations Parcoursup (bachelors), pas le tarif du programme grande école en admission parallèle. Je n'ai pas le coût des admissions parallèles ni les frais de concours : regarde sur les sites des écoles et des concours.
+
+**Les aides possibles**
+La bourse sur critères sociaux 2026-2027 compte 8 échelons, de 1 454 € à 6 335 € par an selon ta situation (Légifrance) ; renseigne-toi auprès du CROUS, et demande aussi les aides propres à chaque école directement.
+
+Tu veux que je cherche sur MonMaster les masters de gestion ouverts aux titulaires d'un BUT à Lyon et dans les alentours ?
+
+[bloc Sources : 5 références]
+Cartes de fiches affichées sous la réponse : Formation des écoles de commerce et de management, ECOLE DE MANAGEMENT DE LYON, Lyon; Formation des écoles de commerce et de management, ECOLE DE MANAGEMENT DE LYON, Lyon; Formation des écoles de commerce et de management Bac + 5 - Programme Grande École, IDRAC Business School - Campus de Lyon, Lyon; Formation des écoles de commerce et de management Bac + 5, ESSCA School of Management - Lyon, Lyon; Formation des écoles de commerce et de management Bac + 5, ESDES LYON BUSINESS SCHOOL, Lyon; Formation des écoles de commerce et de management Bac + 3 - Bachelor In Business, ESDES LYON BUSINESS SCHOOL, Lyon; Formation des écoles de commerce et de management, ESCE Lyon, Lyon; Formation des écoles de commerce et de management, ESCE Lyon, Lyon; Formation des écoles de commerce et de management, ESCE Lyon, Lyon; Formation des écoles de commerce et de management, ESCE Lyon, Lyon; Formation des écoles de commerce et de management Bac + 3 - Bachelor in Management, BSB Lyon, Lyon; Formation des écoles de commerce et de management Bac + 4, INSEEC Lyon, Lyon (et 3 autres)
+
+=== TACHE oid=4bf81dfedb ===
+QUESTION DE L'ÉLÈVE :
+J'ai 35 ans, deux enfants, je suis caissière et je voudrais devenir aide-soignante. Est-ce que je dois quitter mon travail ?
+
+--- RÉPONSE ---
+Non, quitter votre emploi n'est pas la seule voie : la formation d'adulte salarié existe (formation professionnelle continue, alternance, VAE), avec des financements dédiés. Voici ce que je peux vous dire avec certitude, et où trouver le reste.
+
+**L'alternance à 35 ans**
+L'apprentissage est réservé aux personnes de 16 à 29 ans révolus (Légifrance). À 35 ans, vous sortez de cette tranche d'âge, sauf dérogations (handicap notamment) dont je n'ai pas la liste complète dans mes sources : France Travail peut vous dire si vous y avez droit.
+
+**Se former en restant salariée**
+Le projet de transition professionnelle (PTP, qui a remplacé le CIF) est le dispositif prévu pour un salarié en CDI qui part en formation longue. Ses conditions exactes (ancienneté requise, maintien de la rémunération, accord de l'employeur) ne sont pas dans mes sources : elles se lisent sur transitionspro.fr, auprès de France Travail, et auprès de l'OPCO dont dépend votre employeur.
+
+**La VAE**
+Le diplôme d'État d'aide-soignant peut aussi s'obtenir par la validation des acquis de l'expérience. Le nombre d'années d'expérience exigées pour ce diplôme n'est pas dans mes sources : le portail officiel est francevae.fr.
+
+**Financement et sélection en IFSI**
+Je n'ai pas dans mes sources le coût de la formation, les aides régionales pour les formations sanitaires et sociales, ni les modalités de sélection et le calendrier de rentrée 2027 en IFSI : la Région de votre domicile publie ses aides, et la fiche de l'IFSI visé détaille le reste. Parcoursup, lui, s'adresse aux lycéens et aux titulaires du bac qui se réorientent (Parcoursup). Être parent peut aussi jouer sur certains droits, par exemple la bourse sur critères sociaux recule sa limite d'âge d'un an par enfant élevé (Service-public.fr).
+
+Pour aller plus loin, il me manque votre région et votre ancienneté dans votre emploi actuel : dites-les-moi, ou retrouvez les conditions du PTP sur transitionspro.fr.
+
+Dans quelle région habitez-vous, pour que je cherche les IFSI proches de chez vous ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=5b049b6279 ===
+QUESTION DE L'ÉLÈVE :
+l'école 42 c'est vraiment gratuit ? il faut le bac ?
+
+--- RÉPONSE ---
+Je n'ai pas l'école 42 dans mes sources, donc je ne peux ni confirmer qu'elle est gratuite ni te dire si le bac est exigé : ces deux points sont à vérifier directement auprès de l'école, sur son site officiel (42.fr), qui publie ses conditions d'admission et ses frais.
+
+**Ce que j'ai vérifié dans mes sources**
+- Une recherche sur « 42 » dans les formations de Parcoursup ne renvoie aucune formation : l'école ne recrute donc pas via Parcoursup, tu dois candidater directement auprès d'elle, hors plateforme.
+
+**Vérifier ce que vaut le diplôme**
+- Le répertoire national des certifications professionnelles (RNCP), consultable sur francecompetences.fr, permet de vérifier si le titre délivré par une école est bien enregistré comme diplôme ou titre à finalité professionnelle, et à quel niveau (Service-public.fr).
+- Attention : la reconnaissance par l'État porte sur l'établissement, pas automatiquement sur chaque diplôme qu'il délivre (Ministère de l'Enseignement supérieur).
+
+**Où trouver la réponse fiable**
+- Pour la gratuité, la sélection d'entrée et l'éventuelle exigence du bac : la page admissions du site de l'école 42. Je n'ai pas ces informations vérifiées dans mes sources.
+
+Tu veux que je te cherche des formations d'informatique, elles, référencées sur Parcoursup avec leurs frais et leurs conditions d'accès ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=9cb86bd680 ===
+QUESTION DE L'ÉLÈVE :
+je suis en L1 maths a Lille et je me demande si ça vaut le coup de continuer, j'aime bien les stats
+
+--- RÉPONSE ---
+[tour précédent, élève] c'est quoi les métiers qu'on peut faire avec des maths ?
+[tour précédent, cet assistant] Avec des maths, on vise surtout des métiers de la donnée, de la statistique, de la finance, de l'industrie et de l'enseignement — la plupart au niveau bac+5, après un master. Voici ce que donnent mes sources.
+
+**Dès la licence (bac+3)**
+La formation minimale indiquée par l'Onisep pour ces métiers (nécessaire, pas forcément suffisante) :
+- statisticien/ne
+- médiateur/trice scientifique
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Après un master (bac+5)**
+Une licence Mathématiques permet de candidater à 25 masters dans mes sources, dont ceux qui donnent accès à ces métiers :
+- Data et statistiques : data scientist, data manager, statisticien/ne en analyse sensorielle — le niveau d'accès au métier de data scientist est bac+5 selon sa fiche Onisep
+- Banque et assurance : actuaire (niveau bac+5), gestionnaire actif/passif, analyste de crédit
+- Industrie : ingénieur/e systèmes embarqués, informaticien/ne industriel/le, architecte produit industriel, ingénieur/e de maintenance industrielle, ingénieur/e maintenance aéronautique
+- Santé et société : biostatisticien/ne, démographe, délégué/e à la protection des données
+- Autres : ingénieur/e financier/ère, ingénieur/e traitement de l'image, ingénieur/e technico-commercial/e, chargé/e d'études média, webmestre
+
+Au total, 68 métiers répartis en 8 familles sont accessibles via les masters compatibles avec une licence maths dans mes sources. Ce sont des accès indiqués par des textes officiels, pas le devenir des diplômés.
+
+**Enseignement**
+Professeur/e de maths : le concours externe du CAPES, section mathématiques, est accessible dès bac+3 depuis la session 2026, puis le master M2E « Professeur du second degré » en 2 ans, rémunéré (environ 1 400 € net/mois en M1, 1 800 € en M2), avec un engagement de 4 ans à la titularisation.
+
+**Ce que je n'ai pas**
+Je n'ai pas de fiche reliée à une formation pour « ingénieur mathématicien » ou « chercheur en mathématiques » dans mes sources ; les métiers proches cités sont ingénieur/e en automatisme ou mécatronicien/ne. Je n'ai pas non plus de chiffre officiel de salaire pour ces métiers.
+
+Tu veux que je cherche les licences mathématiques ou les masters data près de chez toi ?
+
+[bloc Sources : 3 références]
+
+Oui, ça vaut le coup : avec une licence Mathématiques, la statistique est une voie directe, et elle s'ouvre dès la licence, puis s'élargit en master.
+
+**Ce que ta licence ouvre déjà**
+- Dès bac+3, la formation minimale indiquée par l'Onisep pour exercer : statisticien/ne et médiateur/trice scientifique. C'est le minimum nécessaire, pas une garantie d'exercice.
+- En master, ta licence Mathématiques est officiellement compatible avec 25 mentions de master (arrêté du ministère de juin 2026), dont « Mathématiques appliquées, statistique » (25 masters dans mes sources), « Science des données » (7), « Actuariat » (9) et « Statistique et économie du risque » (4). Ce sont des compatibilités officielles, pas ce que font les diplômés.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Les métiers visés par ces masters** — 68 métiers dans mes sources, ce sont des accès indiqués par des textes officiels, pas le devenir des diplômés :
+- Data et stats : data scientist, data manager, statisticien/ne en analyse sensorielle, chargé/e d'études média
+- Finance et assurance : actuaire, analyste de crédit, gestionnaire actif/passif
+- Santé et société : biostatisticien/ne, démographe, délégué/e à la protection des données
+- Industrie : ingénieur/e systèmes embarqués, informaticien/ne industriel/le, ingénieur/e de maintenance industrielle
+
+**Les masters stats/data autour de Lille** — parmi ceux que j'ai trouvés en cherchant les mentions « statistique » ou « data » dans un rayon de 100 km autour de Lille :
+- Master Science des données – Data science, Université de Lille, Villeneuve-d'Ascq (8 km) : campagne précédente, 589 candidatures pour 12 places, soit 1 candidat sur 25 a reçu une proposition (taux d'accès 4 %).
+- Master Mathématiques et applications – CASSAD (calcul scientifique, statistique, analyse des données), INSA Hauts-de-France, Valenciennes (45 km) : 333 candidatures pour 18 places, 1 candidat sur 4 a reçu une proposition (taux d'accès 25 %).
+- Master Informatique – Data & IA, Institut catholique de Lille : 965 candidatures pour 50 places ; le taux d'accès n'est pas publié sur la fiche.
+- Master Informatique – Data management in biosciences, Institut catholique de Lille : 25 places ; candidatures et taux d'accès non publiés.
+
+Rappel : le taux d'accès, c'est la part des candidats qui ont reçu une proposition, pas tes chances d'être admis.
+
+**Ce que je n'ai pas** : pas de chiffres d'insertion ni de salaire pour ces masters dans ce que j'ai lu — regarde l'enquête d'insertion sur la fiche MonMaster de chaque master.
+
+Tu veux que je compare le master Data science de Lille avec le CASSAD de Valenciennes ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : SCIENCE DES DONNEES - Data science, Université de Lille, Villeneuve-d'Ascq; MATHEMATIQUES ET APPLICATIONS - CALCUL SCIENTIFIQUE - STATISTIQUE - ANALYSE DES DONNEES (CASSAD), Institut national des sciences appliquées Hauts-de-France, Valenciennes; INFORMATIQUE - Data & IA, Institut catholique de Lille, Lille; INFORMATIQUE - Data management in biosciences, Institut catholique de Lille, Lille
+
+=== TACHE oid=091019af49 ===
+QUESTION DE L'ÉLÈVE :
+j'ai un bac pro esthétique et je veux ouvrir mon institut plus tard, je fais quoi après mon bac ?
+
+--- RÉPONSE ---
+Après un bac pro esthétique, la voie qui ressort dans mes sources est le **BTS Métiers de l'esthétique-cosmétique-parfumerie** : 2 ans, le plus souvent en lycée, public ou privé.
+
+**Ce que j'ai trouvé dans mes sources**
+- 258 formations dans le domaine coiffure-esthétique : 257 BTS Métiers de l'esthétique-cosmétique-parfumerie et 1 titre professionnel, en métropole et en outre-mer. Exemples : Lycée Albert Camus à Fréjus, Lycée Esthétique de Touraine à Tours, Lycée Elisa Lemonnier à Paris, Ifom à Nantes.
+- Coût de scolarité annuel (session 2025, parmi les établissements qui le renseignent) : de 1 010 € à 4 820 € selon l'établissement.
+- Taux d'accès des BTS esthétique (session 2025, part des candidats ayant reçu une proposition, 55 établissements renseignés) : de 17 % à 100 % selon les lycées. Ce taux n'est pas ta chance d'être admis : il mesure tous les candidats, pas ton dossier.
+
+**Pour ouvrir ton institut plus tard**
+Je n'ai pas dans mes sources la fiche du métier d'esthéticienne ni la réglementation sur le diplôme exigé pour exercer en institut et créer ton entreprise : regarde la fiche Onisep du métier d'esthéticienne et renseigne-toi auprès de la Chambre de métiers et de l'artisanat de ton département. Je n'ai pas non plus trouvé d'autres voies dans ce domaine (licence pro, etc.) dans mes sources : cherche sur Parcoursup pour voir tout ce qui existe.
+
+Dans quelle ville ou quel département tu cherches, pour que je te sorte les BTS esthétique les plus proches de chez toi ?
+Cartes de fiches affichées sous la réponse : BTS - Services - Métiers de l'esthétique-cosmétique-parfumerie, Lycée Albert Camus, Fréjus; BTS - Services - Métiers de l'esthétique-cosmétique-parfumerie, Lycée Esthétique de Touraine, Tours; BTS - Services - Métiers de l'esthétique-cosmétique-parfumerie, Lycée Elisa Lemonnier, Paris; BTS - Services - Métiers de l'esthétique-cosmétique-parfumerie, Ifom, Nantes; BTS - Services - Métiers de l'esthétique-cosmétique-parfumerie, LYCEE GEN.ET TECHNOL.PRIVE LYCEE PRIVE ST ETIENNE, Metz; BTS - Services - Métiers de l'esthétique-cosmétique-parfumerie, SILVYA TERRADE - ESTHER MARIO, Toulouse; BTS - Services - Métiers de l'esthétique-cosmétique-parfumerie, Hélène Boucher Lycée des métiers des soins à la personne, Toulouse
+
+=== TACHE oid=2858d4896a ===
+QUESTION DE L'ÉLÈVE :
+je dessine depuis toujours et je veux bosser dans l'animation. les gobelins c'est possible direct apres le bac ? ca coute combien
+
+--- RÉPONSE ---
+Les Gobelins n'apparaissent pas dans mes sources : aucune formation ne ressort pour « Gobelins » à Paris dans mes recherches. Ça ne veut pas dire que ce n'est pas possible après le bac — pour les modalités d'admission et les frais, regarde la fiche de l'école sur Parcoursup et son site officiel, je n'ai ni l'un ni l'autre.
+
+En revanche, voici ce que je trouve en animation, accessible dès la sortie du bac (taux d'accès session 2025 = part des candidats ayant reçu une proposition, pas une garantie d'admission) :
+
+**DN MADE Animation — public, en lycée**
+- Paris, lycée Estienne Esaig : cinéma d'animation 3D et 2D, 12 places chacune, taux d'accès 1 %
+- Paris, institut Sainte-Geneviève : au service de la fiction et au service du réel, 16 places chacune, taux d'accès 8 % et 18 %
+- Ailleurs : Cahors, Marseille, Cournon-d'Auvergne, Roubaix, Valence, et une voie en apprentissage à Bagnolet
+
+**Écoles privées spécialisées**
+- ESRA, études supérieures en film d'animation (Bac + 3) : Paris (30 places, 44 %), Nice (30 places, 45 %), Rennes (30 places, 43 %)
+- RUBIKA Valenciennes, réalisateur de films d'animation (Bac + 5) : Formation des écoles supérieure d'art Bac + 5 - Réalisateur de films d'animation (30 places, 57 %) et Formation des écoles supérieure d'art Bac + 5 - Réalisateur de films d'animation (20 places, 40 %)
+- École MOPA Arles, conception et animation 3D (Bac + 5) : Formation des écoles supérieure d'art Bac + 5 - Expert en conception, réalisation et animation 3D, 52 places, 32 %
+- PIKTURA Roubaix, licence création numérique avec options animation 2D / 3D-FX : Licence - Arts - Parcours Création numérique - Concepteur-réalisateur numérique - Options Animation 2D/Animation 3D-FX/Jeux vidéo/Illustration, 250 places, 100 %
+
+**Coût de scolarité annuel (session 2025, tel que renseigné sur les fiches)**
+- Sur les 17 formations d'animation trouvées, 5 ont un coût publié : de 739 € (DN MADE de Valence) à 9 600 € (RUBIKA)
+- Sur les 32 formations d'écoles supérieures d'art privées trouvées : de 8 500 € à 10 170 € par an (17 renseignées)
+
+Tu veux que je compare le DN MADE animation 2D du lycée Estienne avec l'ESRA Paris, coût et insertion compris ?
+Cartes de fiches affichées sous la réponse : DN MADE - Animation - Spécialité : Cinéma d'animation 3D, Lycée Estienne Esaig, Paris; DN MADE - Animation - Spécialité : Cinéma d'Animation 2D, Lycée Estienne Esaig, Paris; DN MADE - Animation - Spécialité : Cinéma d'animation au service de la fiction, Institut Sainte-Genevieve, Paris; DN MADE - Animation - Spécialité : Cinéma d'animation au service du réel, Institut Sainte-Genevieve, Paris; DN MADE - Animation - Spécialité : Images et narration, Lycée Saint Etienne, Cahors; DN MADE - Animation - Spécialité : Animation 2D et volume, Lycée Marie Curie, Marseille; DN MADE - Animation - Spécialité : Cinéma d'animation et matériaux graphiques., Lycée René Descartes, Cournon-d'Auvergne; DN MADE - Animation - Spécialité : Cinéma d'animation 2D, E.S.AA.T., Roubaix; DN MADE - Animation, Lycée Montplaisir, Valence; DN MADE - Animation - en apprentissage - Spécialité : Motion designer, communication et technologies immersives, CFA des Métiers de la Communication et de la Création Numérique., Bagnolet; Formation des écoles supérieure d'art Bac + 3 - Etudes Supérieures en Film d'Animation, ESRA - Paris, Paris; Formation des écoles supérieure d'art Bac + 3 - Etudes Supérieures en Film d'Animation, ESRA - Nice, Nice (et 5 autres)

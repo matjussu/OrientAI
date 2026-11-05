@@ -1,0 +1,453 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, deux réponses, A et B, à la même question. Elles viennent de deux assistants dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées quand on les connaît.
+
+La question unique à laquelle tu réponds : **si cet élève ne recevait qu'une seule de ces deux réponses, laquelle préférerait-on qu'il reçoive, pour de vrai ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Critères, à comparer un par un (A, B, ou = si aucun écart qui compterait pour l'élève) :
+1. `reponse` : répond-elle à ce qui est vraiment demandé, dès les premières lignes, en tenant compte de sa situation (niveau, âge, ville, contraintes, ce qu'il a déjà dit) ? Une réponse à côté, ou faite pour un lycéen de terminale alors que la personne est en BTS ou en reprise d'études, perd ici.
+2. `justesse` : le fond est-il juste ? Formations qui existent, procédures exactes, chiffres bien lus, pas de contradiction interne, pas d'affirmation sans appui présentée comme sûre.
+3. `decision` : aide-t-elle à choisir ? Ce qui distingue les voies, à qui chacune convient, la prochaine étape concrète. Une liste de chiffres sans tri n'aide pas à décider.
+4. `completude` : les éléments dont il a besoin sont-ils là ? L'évidence manque-t-elle (la formation demandée, la voie la plus courante, l'étape après le diplôme) ? Renoncer sur une question standard perd ici.
+5. `clarte` : un jeune de 17 ans la comprend-il du premier coup ? Français correct, phrases finies, pas de mots internes (« ma recherche n'a rien rendu », « ce qui ressort », « mes sources » répété jusqu'à gêner), longueur à la mesure de la question.
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus. Entre deux réponses également justes, la plus courte gagne.
+- **Le ton ou le style d'un assistant n'est pas un critère**, sauf s'il gêne la lecture. Ne cherche pas à deviner qui a écrit quoi, et ne favorise pas une réponse parce qu'elle te ressemble.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que cet assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir. Il ne dit rien des autres chiffres, qui peuvent être mal lus ou hors sujet.
+- Une réponse courte de secours (« je n'ai pas pu terminer à temps ») est une vraie réponse pour l'élève : juge-la telle quelle.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Verdict global : `A++` (A nettement mieux : un conseiller refuserait d'envoyer B), `A+` (A mieux, écart réel), `=` (aucun écart qui changerait quelque chose pour l'élève), `B+`, `B++`. Réserve `=` à ce qui se vaut vraiment : ne le prends pas pour éviter de trancher, ne tranche pas pour éviter de le prendre.
+
+Défauts : pour CHAQUE réponse, liste ses défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","verdict":"A++|A+|=|B+|B++","criteres":{"reponse":"A|B|=","justesse":"A|B|=","decision":"A|B|=","completude":"A|B|=","clarte":"A|B|="},"raison":"une phrase, ce qui fait la différence pour l'élève","defauts_A":[{"type":"...","gravite":"...","citation":"...","explication":"..."}],"defauts_B":[]}]
+
+TACHES : 8, oid dans l'ordre : bade10f9ad, 91533f9eb0, 64c07c2eb6, 8cb220e67a, 6b46c763ef, 691927bedc, cc20f3879d, d539b0b543
+
+=== TACHE oid=bade10f9ad ===
+QUESTION DE L'ÉLÈVE :
+il y a une bourse pour les études d'infirmière ?
+
+--- RÉPONSE A ---
+Oui, il existe des bourses pour les études d'infirmier, mais elles sont attribuées par les Régions : il n'y a pas de barème national (Clairière).
+
+- La demande se fait auprès de ton conseil régional, sur son site (Clairière).
+- En Normandie et en Centre-Val de Loire, elle passe par le Crous, avec le dossier social étudiant (Clairière).
+- La page de etudiant.gouv.fr sur les bourses régionales donne le lien vers chaque Région (Clairière).
+
+Tu es dans quelle région ? Je peux te dire où adresser ta demande.
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Oui : les études d'infirmier (formation sanitaire et sociale) ouvrent droit à une bourse, mais elle est attribuée par ta Région — il n'existe pas de barème national.  (Clairière)
+
+**Demander la bourse régionale**
+- En Normandie et en Centre-Val de Loire, la demande passe par le Crous avec le dossier social étudiant (DSE) ; dans les autres régions, directement sur le site de la Région.  (Clairière)
+- La page de etudiant.gouv.fr consacrée aux bourses régionales donne le lien vers chaque Région.  (Clairière)
+- Je n'ai pas le montant de cette bourse : il varie d'une Région à l'autre, c'est sur la page de la tienne.
+
+**La bourse sur critères sociaux du Crous**
+- En 2026-2027, elle compte 8 échelons (0 bis à 7), pour un montant annuel de 1 454 € (0 bis), 2 163 € (1), 3 071 € (2), 3 828 € (3), 4 587 € (4), 5 212 € (5), 5 506 € (6) et 6 335 € (7), versé en 10 mensualités.  (Service-public.fr)
+- La demande se fait par le DSE sur etudiant.gouv.fr entre le 1er mars et le 31 mai précédant la rentrée.  (Ministère de l'Enseignement supérieur)
+
+**Les droits d'inscription**
+- Si tu es boursier du gouvernement français ou pupille de la nation, tu es exonéré des droits d'inscription pour l'année 2026-2027.  (Service-public.fr)
+
+Tu veux que je cherche les IFSI de ta région pour voir où et comment demander la bourse ?
+
+[bloc Sources : 5 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=91533f9eb0 ===
+QUESTION DE L'ÉLÈVE :
+au fait tu vas t'en souvenir demain de ce que je t'ai dit ?
+
+--- RÉPONSE A ---
+[tour précédent, élève] je suis en terminale spé maths physique à Nantes, je vise une prépa MPSI
+[tour précédent, cet assistant] À Nantes même, j'ai trouvé 2 MPSI : le lycée Clemenceau (public) et le lycée Saint-Stanislas (privé). En élargissant aux cinq départements alentour (44, 49, 85, 35, 56), j'en ai trouvé 8 au total, dont 6 hors de Nantes.
+
+**Les deux MPSI de Nantes**
+- CPGE - MPSI, Lycée général Clemenceau : public, 95 places. Droits d'inscription 178 €/an + CVEC 105 € (2026-2027). En 2e année : MP, MP*, MPI*, PSI, PSI*.
+- CPGE - MPSI, LGT Saint-Stanislas : privé, 48 places. Frais de scolarité du cycle : 2200 € (2025). En 2e année : MP, PSI.
+
+Taux d'accès (part des candidats ayant reçu une proposition, session 2025) : 11 % à Clemenceau, soit 1 candidat sur 9 ; 28 % à Saint-Stanislas, soit presque 3 sur 10. Ce n'est pas une chance individuelle, juste la part de tous les candidats qui ont eu une proposition.
+Parmi les admis néo-bacheliers 2025 : 66 % avaient la mention très bien à Clemenceau (dont 28 % avec félicitations), 71 % à Saint-Stanislas.
+
+**Les 6 autres dans les départements voisins** (places et taux d'accès, session 2025) :
+- Lycée Chateaubriand, Rennes : 144 places, 21 % (1 sur 5)
+- Lycée Henri Bergson, Angers : 48 places, 36 %
+- Lycée Saint-Benoît, Angers : 24 places, 56 %
+- Lycée Dupuy de Lôme, Lorient : 48 places, 57 %
+- Lycée Alain-René Lesage, Vannes : 48 places, 53 %
+- LGT privé Saint-François d'Assise, La Roche-sur-Yon : 24 places, 61 %
+
+**Candidater** : la sélection se fait sur dossier par les lycées, via Parcoursup, en tenant compte des résultats scolaires et de la cohérence du parcours avec la formation visée (Ministère de l'Enseignement supérieur). Tes spécialités maths et physique-chimie correspondent bien à la MPSI. Le calendrier Parcoursup 2027 n'est pas encore publié : vérifie les dates d'inscription et de vœux sur parcoursup.gouv.fr (Clairière).
+
+**Après la MPSI** : en 2e année, tu vas en MP, ou en PSI (il faut alors prendre le module optionnel sciences de l'ingénieur) ou en MPI. La prépa prépare aux concours des écoles d'ingénieurs et des ENS (banques X-ENS, Centrale-Supélec, Mines-Ponts, CCINP, e3a Polytech…) (Ministère de l'Enseignement supérieur). Elle ne délivre pas de diplôme, mais les 120 ECTS du cursus te permettent de poursuivre à l'université si les concours ne donnent rien.
+
+Tu veux que je détaille les concours ouverts après la MP, ou que je compare Clemenceau et Saint-Stanislas point par point ?
+
+[bloc Sources : 4 références]
+
+Non, je ne m'en souviendrai pas demain : ce que tu m'as dit de toi (ta classe, tes spécialités, ta ville, tes vœux) est effacé du serveur 2 heures après ton dernier message (Clairière). Ce qui reste, c'est sur ton appareil : l'historique de tes conversations et ton profil sont gardés par ton navigateur, pas chez nous, et tu peux tout effacer en supprimant les données du site (Clairière). Le serveur ne garde qu'un journal technique de chaque échange (durée, coût, noms des champs remplis), jamais le contenu de tes questions ni mes réponses (Clairière).
+
+Tu veux que je te fasse un récap de ce qu'on a vu sur les MPSI de Nantes et alentour, pour le garder de ton côté ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+[tour précédent, élève] je suis en terminale spé maths physique à Nantes, je vise une prépa MPSI
+[tour précédent, cet assistant] Avec maths et physique-chimie en terminale, tu es sur le bon profil pour une MPSI. Autour de Nantes, j'ai trouvé 6 lycées qui en proposent une, dont 2 dans la ville même.
+
+**À Nantes**
+- MPSI au lycée Clemenceau : 95 places, taux d'accès de 11 % en 2025
+- MPSI au lycée Saint-Stanislas : 48 places, taux d'accès de 28 %
+
+**À moins de 100 km**
+- MPSI au lycée Saint-François d'Assise (privé), La Roche-sur-Yon : 24 places, taux d'accès de 61 %
+- MPSI au lycée Henri Bergson, Angers : 48 places, taux d'accès de 36 %
+- MPSI au lycée Saint-Benoît, Angers : 24 places, taux d'accès de 56 %
+- MPSI au lycée Chateaubriand, Rennes : 144 places, taux d'accès de 21 %
+
+Le taux d'accès est la part des candidats qui ont reçu une proposition en 2025 : il situe la sélectivité de chaque prépa, ce ne sont pas tes chances d'être pris.
+
+Tu veux que je compare les deux prépas de Nantes en détail ?
+
+Non, pas tout. Ton profil (terminale, maths et physique-chimie, Nantes) est effacé du serveur après 2 heures sans message : demain, je ne le retrouverai pas (Clairière). Le serveur garde seulement un journal technique de l'échange — durée, coût, nom des informations remplies — jamais le contenu de tes questions ni de mes réponses (Clairière).
+
+Si tu reviens, redonne-moi l'essentiel en une phrase (« terminale maths-physique à Nantes, je vise MPSI ») et on repart de là.
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=64c07c2eb6 ===
+QUESTION DE L'ÉLÈVE :
+ok et c'est dès le début ou seulement en 2e/3e année l'alternance ?
+
+--- RÉPONSE A ---
+[tour précédent, élève] yo, terminale a Roubaix, je veux faire BUT info en alternance pour être payé. c'est possible a Lille ?
+[tour précédent, cet assistant] Non, dans mes sources il n'y a pas de BUT informatique en apprentissage autour de Lille — mais oui, il y a des formations en alternance payée en informatique tout près de chez toi, en BTS et en Bac+3.
+
+**Le BUT info près de Roubaix (en initial, pas en alternance)**
+- BUT - Informatique | IUT de Lille, Villeneuve-d'Ascq, 9 km : 136 places, taux d'accès 18 % (session 2025)
+- BUT - Science des données | IUT de Lille, site de Roubaix, 1,6 km : 80 places, taux d'accès 40 %
+- BUT - Informatique | IUT de Lens, 38,5 km : 78 places, taux d'accès 51 %
+
+Pour ces trois fiches, « existe en alternance : non » (session 2025) : la version apprentissage n'est pas proposée. Le taux d'accès, c'est la part des candidats qui ont reçu une proposition, pas ta chance à toi.
+
+**Les alternatives en apprentissage (contrat signé avec un employeur, donc rémunéré) autour de Lille**
+- BTS SIO (Services informatiques aux organisations) en apprentissage : Lycée Gaston Berger à Lille, 48 places ; ECOR/ECAR à Villeneuve-d'Ascq, 60 places ; AFPI Alternance à Marcq-en-Barœul, 13 places ; et d'autres à Lille (Cours Diderot, YNOV, My Digital School, Campus Eductive)
+- BTS CIEL option informatique et réseaux en apprentissage : Lycée Jean Rostand à Roubaix, 8 places
+- BUT - Génie électrique et informatique industrielle en apprentissage : IUT de Béthune, 13 places ; IUT de Valenciennes, 26 places
+- Titre pro Bac+3 en apprentissage au CESI Campus de Lille : Concepteur développeur d'applications, 26 places ; Administrateur systèmes et réseaux, 26 places
+
+(Places session 2025. J'ai cherché dans le Nord et le Pas-de-Calais : aucun BUT informatique en apprentissage n'y apparaît dans mes sources — vérifie quand même sur Parcoursup, qui reste la référence.)
+
+**Pour le salaire** : je n'ai pas le montant de la rémunération de l'apprenti dans mes sources : regarde la page « contrat d'apprentissage » sur service-public.fr ou France Travail pour le pourcentage du SMIC selon ton âge et ton année.
+
+Tu veux que je compare le BTS SIO en apprentissage de Lille avec le BUT informatique de Villeneuve-d'Ascq ?
+
+Pour le BUT, aucune règle nationale ne fixe l'année où commence l'alternance : ça dépend de chaque IUT et de la spécialité, et l'alternance peut couvrir tout le cursus ou seulement une partie (Clairière). Mais les BUT informatique autour de Lille n'ont pas de version en apprentissage dans mes sources. Pour les BTS et titres en apprentissage près de chez toi, tu es rémunéré dès que tu signes ton contrat d'apprentissage, quelle que soit l'année d'études (Parcoursup).
+
+**Le BUT**
+- L'alternance s'étend sur tout ou partie du cursus, et c'est l'IUT qui décide à partir de quand (Clairière) : pour un BUT précis, regarde sa fiche Parcoursup ou le site de l'IUT.
+- Les BUT informatique de Villeneuve-d'Ascq, science des données à Roubaix et informatique à Lens indiquent « existe en alternance : non » (session 2025).
+
+**Les formations en apprentissage autour de Roubaix**
+- BTS SIO : Lycée Gaston Berger à Lille, ECOR/ECAR à Villeneuve-d'Ascq, AFPI à Marcq-en-Barœul ; BTS CIEL option informatique et réseaux au Lycée Jean Rostand à Roubaix ; titres pro Bac+3 (concepteur développeur d'applications, administrateur systèmes et réseaux) au CESI Campus de Lille.
+- Sur Parcoursup, la réponse « candidature retenue sous réserve de contrat » signifie que ta candidature est retenue mais que tu dois signer un contrat d'apprentissage avec un employeur pour être admis (Parcoursup).
+- Tu peux entrer en formation jusqu'à 3 mois avant d'avoir trouvé ton employeur : pendant ces 3 mois tu es stagiaire de la formation professionnelle, non rémunéré, et le CFA t'aide à chercher (Légifrance). Une fois le contrat signé, tu dois entrer en formation dans les 3 mois (Service-public.fr).
+
+**Dès la 1re année ou seulement en 2e ?**
+- Je n'ai pas cette information vérifiée dans mes sources pour les BTS en apprentissage : regarde la fiche Parcoursup de la formation ou le site du lycée/CFA concerné.
+
+Tu veux que je lise le détail d'une de ces formations en apprentissage, par exemple le BTS SIO du Lycée Gaston Berger ?
+
+[bloc Sources : 5 références]
+Cartes de fiches affichées sous la réponse : BTS - Services - Services informatiques aux organisations - en apprentissage, Lycée Gaston Berger, Lille; BTS - Services - Services informatiques aux organisations - en apprentissage, ECOR / ECAR LILLE, Villeneuve-d'Ascq; BTS - Services - Services informatiques aux organisations - en apprentissage, AFPI ALTERNANCE CFAI LILLE METROPOLE, Marcq-en-Barœul; BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage, Lycée Jean Rostand, Roubaix; Formation professionnelle - Concepteur développeur d'applications (Bac +3) - en apprentissage, CESI Campus de Lille, Lille; Formation professionnelle - Administrateur systèmes et réseaux (Bac +3) - en apprentissage, CESI Campus de Lille, Lille
+
+--- RÉPONSE B ---
+[tour précédent, élève] yo, terminale a Roubaix, je veux faire BUT info en alternance pour être payé. c'est possible a Lille ?
+[tour précédent, cet assistant] Non : le BUT Informatique de l'IUT de Lille, le plus proche de toi, n'existe pas en alternance d'après sa fiche Parcoursup. Au-delà, je ne peux pas te garantir qu'il n'y en a pas ailleurs : mes sources ne couvrent l'apprentissage qu'en partie.
+
+**Ce que j'ai vérifié, et ce que je n'ai pas vérifié**
+- BUT - Informatique, IUT de Lille - Université de Lille, à Villeneuve-d'Ascq (9 km) : sa fiche indique qu'il n'existe pas en version apprentissage (session 2025). 136 places, taux d'accès 18 % (part des candidats qui ont reçu une proposition, session 2025).
+- J'ai cherché les BUT Informatique en apprentissage jusqu'à 100 km autour de Roubaix : aucun dans mes sources. Comme elles ne couvrent l'apprentissage qu'en partie, ça ne prouve pas qu'il n'y en a pas : vérifie sur Parcoursup avec le filtre « par apprentissage ».
+- Je n'ai pas cherché dans toute la France.
+
+**L'alternance en BUT**
+- Elle peut porter sur tout ou une partie du cursus, et aucun texte national ne fixe l'année où elle commence : ça dépend de l'IUT et de la spécialité (Clairière).
+- Certains IUT font entrer en apprentissage en 2e ou 3e année seulement : pour l'IUT de Lille, regarde sa fiche Parcoursup ou le site de l'IUT (Clairière).
+
+**La paie**
+- Je n'ai pas les montants de la rémunération d'un apprenti dans mes sources : regarde la fiche « Contrat d'apprentissage » sur Service-public.fr.
+
+Tu veux que je cherche les BUT Informatique en alternance dans toute la France ?
+
+[bloc Sources : 1 références]
+
+Pour l'IUT de Lille, la question ne se pose pas : son BUT Informatique n'existe pas en apprentissage du tout, donc ni dès la 1re année ni plus tard.
+
+En général, aucun texte national ne fixe l'année où l'alternance commence : elle peut couvrir tout ou une partie du cursus, et ça dépend de chaque IUT et de chaque spécialité. Certains commencent en 1re année, d'autres en 2e ou 3e seulement. Pour une formation précise, regarde sa fiche Parcoursup ou le site de l'IUT (Clairière).
+
+Tu veux que je cherche les BUT Informatique en alternance dans toute la France, pour voir où postuler ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=8cb220e67a ===
+QUESTION DE L'ÉLÈVE :
+la licence de maths de l'université Clermont Auvergne c'est la moitié des candidats qui sont acceptés ?
+
+--- RÉPONSE A ---
+Non, aucune formation maths de l'Université Clermont Auvergne n'est à la moitié des candidats. Taux d'accès (part des candidats ayant reçu une proposition, session 2025) :
+
+- Double licence Mathématiques / Informatique : 60 %
+- Double licence Mathématiques / Physique : 65 %
+- Portail Mathématiques – Informatique-Mathématiques : 96 %
+- Portail Mathématiques – Physique SPI, Accès Santé : 98 %
+- Portail Mathématiques – Chimie, Accès Santé : 99 %
+- Portail Mathématiques – Maths-Physique Sciences pour l'Ingénieur : 99 %
+- Portail Mathématiques – Maths-Biologie : 100 %
+
+Ce taux d'accès mesure la part des candidats qui ont reçu une proposition d'admission : ce n'est pas une chance individuelle d'être admis, et ce n'est pas des places divisées par des candidats.
+
+Tu parlais de quelle formation précisément — une double licence, ou un portail maths ?
+Cartes de fiches affichées sous la réponse : Double licence - Mathématiques / Informatique -, Université Clermont Auvergne, Clermont-Ferrand; Double licence - Mathématiques / Physique -, Université Clermont Auvergne, Clermont-Ferrand; Licence - Portail Mathématiques - Informatique-Mathématiques, Université Clermont Auvergne, Clermont-Ferrand; Licence - Portail Mathématiques - Physique SPI -  Accès Santé, Université Clermont Auvergne, Clermont-Ferrand; Licence - Portail Mathématiques - Chimie -  Accès Santé, Université Clermont Auvergne, Clermont-Ferrand; Licence - Portail Mathématiques - Maths-Physique Sciences pour l'Ingénieur, Université Clermont Auvergne, Clermont-Ferrand; Licence - Portail Mathématiques - Maths-Biologie, Université Clermont Auvergne, Clermont-Ferrand
+
+--- RÉPONSE B ---
+Non : à Clermont Auvergne, les licences de maths sont organisées en « portails », et presque tous les candidats y reçoivent une proposition. Le taux d'accès (part des candidats qui ont reçu une proposition, session 2025) :
+
+- Portail Maths-Physique Sciences pour l'Ingénieur : 99 %
+- Portail Maths-Biologie : 100 %
+- Portail Informatique-Mathématiques : 96 %
+- Portails « Accès Santé » Maths-Physique et Maths-Chimie : 98 % et 99 %
+
+Les seules voies maths plus sélectives de l'université sont les doubles licences : Maths/Physique à 65 % et Maths/Informatique à 60 % — soit 6 candidats sur 10 qui reçoivent une proposition, pas la moitié.
+
+À noter : le taux d'accès mesure la part des candidats qui ont reçu une proposition, pas tes chances personnelles ; et ces portails sont des formations non sélectives, où l'inscription se fait dans la limite des places selon la cohérence de ton dossier.
+
+Tu vises lequel de ces portails ? Je peux te dire ses places et sa répartition des admis par bac.
+Cartes de fiches affichées sous la réponse : Licence - Portail Mathématiques - Maths-Physique Sciences pour l'Ingénieur, Université Clermont Auvergne, Clermont-Ferrand; Licence - Portail Mathématiques - Maths-Biologie, Université Clermont Auvergne, Clermont-Ferrand; Licence - Portail Mathématiques - Informatique-Mathématiques, Université Clermont Auvergne, Clermont-Ferrand; Licence - Portail Mathématiques - Physique SPI -  Accès Santé, Université Clermont Auvergne, Clermont-Ferrand; Licence - Portail Mathématiques - Chimie -  Accès Santé, Université Clermont Auvergne, Clermont-Ferrand; Double licence - Mathématiques / Physique -, Université Clermont Auvergne, Clermont-Ferrand; Double licence - Mathématiques / Informatique -, Université Clermont Auvergne, Clermont-Ferrand
+
+=== TACHE oid=6b46c763ef ===
+QUESTION DE L'ÉLÈVE :
+Je suis a Poitiers, je veux faire médecine mais j'adore les maths. Je fais PASS ou la LAS maths ?
+
+--- RÉPONSE A ---
+À ta rentrée, en 2027, ni l'un ni l'autre : le PASS et la LAS sont remplacés par une première année unique, la « licence portail santé », qui comporte un bloc disciplinaire — c'est potentiellement là que tes maths entrent.  (Service-public.fr)
+
+**La réforme de 2027 (annoncée, pas encore en vigueur)**
+- Une voie unique d'accès aux études de santé (médecine, maïeutique, odontologie, pharmacie, kinésithérapie), harmonisée au niveau national.  (Service-public.fr)
+- La première année est divisée en 3 blocs : un bloc santé (24 à 30 ECTS), un bloc disciplinaire (24 à 30 ECTS) dans une mention de licence contributive (biologie, droit, sciences humaines, soins infirmiers, etc.), et un bloc transversal (6 à 12 ECTS).  (Service-public.fr)
+- Tu pourras candidater 2 fois, en fin de L1 et en fin de L2 ; il faudra valider les blocs santé et disciplinaire (au moins 10/20 chacun), et le classement se fera sur l'ensemble de ton parcours, pas sur un seul examen.  (Service-public.fr)
+- Aucun texte n'est encore publié au Journal officiel (au 10 octobre 2026) : l'offre exacte de Poitiers pour 2027 — notamment si les maths y figurent comme bloc disciplinaire — n'est pas encore connue. 
+
+**Ce qui existe aujourd'hui à Poitiers (session 2025)**
+Dans mes sources, les 13 accès santé de l'Université de Poitiers sont des LAS. Ceux qui correspondent à ton profil :
+- Licence Mathématiques - Accès Santé : 40 places ; taux d'accès 73 % (session 2025), c'est-à-dire que près de 3 candidats sur 4 ont reçu une proposition — ce n'est pas une chance d'être admis en 2e année de médecine.
+- Licence Sciences pour l'ingénieur - Accès Santé : 40 places, taux d'accès 77 % (même session, même mesure).
+
+**Les chiffres nationaux observés** (néo-bacheliers inscrits en 2022, admis en 2e année d'une filière de santé en un ou deux ans, session 2024) :
+- 47 % en PASS (dont 29 % en médecine), 26 % en LAS (dont 14 % en médecine). 
+- En LAS, selon la discipline de la majeure : 24 % pour les sciences fondamentales et applications, 26 % pour l'ensemble des LAS. Ce taux reflète aussi le profil des étudiants qui choisissent chaque discipline, ce n'est pas une garantie personnelle. 
+
+Les règles actuelles du PASS et de la LAS (deux candidatures maximum en tout, au moins 10 crédits santé validés, une même filière dans une seule université par an) s'appliquent aux étudiants inscrits jusqu'en 2026-2027, donc pas à toi. 
+
+Je n'ai pas l'offre 2027 de la licence portail santé à Poitiers (mentions du bloc disciplinaire, places, calendrier) : elle sera publiée sur Parcoursup et sur le site de l'Université de Poitiers.
+
+Tu veux que je compare la LAS maths de Poitiers avec la LAS sciences pour l'ingénieur ?
+
+[bloc Sources : 6 références]
+Cartes de fiches affichées sous la réponse : Licence - Mathématiques -  Accès Santé, Université de Poitiers, Poitiers; Licence - Sciences pour l'ingénieur -  Accès Santé, Université de Poitiers, Poitiers
+
+--- RÉPONSE B ---
+Pour une entrée dans le supérieur à la rentrée 2027, ni l'un ni l'autre : le PASS et la LAS disparaissent, remplacés par une seule première année, la « licence portail santé » — et son bloc disciplinaire est justement l'endroit où tes maths peuvent trouver leur place. C'est annoncé par le ministère, mais aucun texte n'est publié au Journal officiel au 10 octobre 2026 : les règles et l'offre de 2027 ne sont pas encore connues.
+
+**Ce que la réforme prévoit** (annoncé, applicable à la rentrée 2027)
+- Fin du PASS et du LAS : une voie unique d'accès aux études de santé, harmonisée au niveau national, pour médecine, maïeutique, odontologie, pharmacie et kinésithérapie (Service-public.fr).
+- Une première année en 3 blocs : santé (24-30 ECTS), disciplinaire (24-30 ECTS, pris dans une mention de licence : biologie, droit, sciences humaines…), transversal (6-12 ECTS) (Service-public.fr).
+- Deux candidatures possibles, en fin de L1 puis de fin de L2, via un vœu Parcoursup dédié.
+
+**Et tes maths dans tout ça**
+- Le bloc disciplinaire se prend dans une mention de licence : si Poitiers en propose une en mathématiques, tu garderas une vraie part de maths tout en préparant ta candidature en santé. L'offre de chaque université pour 2027 n'est pas encore publiée : à surveiller au moment des vœux.
+- Pour te donner un repère du système actuel (en vigueur pour les étudiants inscrits jusqu'en 2026-2027) : à Poitiers, je ne trouve pas de PASS dans mes sources, seulement 13 LAS, dont la LAS Mathématiques — 40 places, et un taux d'accès (part des candidats ayant reçu une proposition) de 73 % en session 2025. Ce système ne sera plus le tien.
+
+**À surveiller**
+- Les textes officiels et l'offre Parcoursup 2027 : mentions disciplinaires proposées, places, règles de classement — rien n'est arrêté au 10 octobre 2026.
+
+Tu veux que je t'ouvre la fiche de la LAS Mathématiques de Poitiers, pour voir comment maths et santé s'articulent aujourd'hui ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : Licence - Mathématiques -  Accès Santé, Université de Poitiers, Poitiers
+
+=== TACHE oid=691927bedc ===
+QUESTION DE L'ÉLÈVE :
+J'ai 15 de moyenne en terminale spé maths physique à Nantes. MPSI ou PCSI ? Et Clemenceau ou Clisson ?
+
+--- RÉPONSE A ---
+À Clisson, je ne trouve pas de classe préparatoire dans mes sources : le lycée Aimé Césaire y propose des BTS, mais pas de CPGE. Pour une prépa scientifique, Clemenceau est la référence publique à Nantes, et entre MPSI et PCSI, le choix se joue surtout sur ton goût : maths ou physique-chimie.
+
+**MPSI ou PCSI ?**
+- MPSI (mathématiques, physique et sciences de l'ingénieur) : elle mène en 2e année à MP, ou à PSI ou MPI si tu prends l'option sciences de l'ingénieur en deuxième période (Légifrance).
+- PCSI (physique, chimie et sciences de l'ingénieur) : elle mène à PC ou PSI, selon l'option choisie à la fin de la première période (Légifrance).
+- Les deux voies préparent aux mêmes grandes banques de concours (X-ENS, Centrale-Supélec, Mines-Ponts, CCINP, INSA, Polytech…).
+- En pratique : MPSI si tu préfères les maths, PCSI si la physique-chimie te porte davantage.
+
+**Clemenceau**
+- MPSI : 95 places, 3 975 candidats ayant postulé en 2025. Taux d'accès (part des candidats qui ont reçu une proposition) : 11 % en 2025, environ 1 sur 9 (22 % en 2024, 15 % en 2023).
+- PCSI : 143 places, 3 548 candidats. Taux d'accès : 24 % en 2025, environ 1 sur 4 (35 % en 2024).
+- Établissement public, avec toutes les 2e années sur place : MP, MP*, MPI*, PSI, PSI*. Clemenceau propose aussi une MP2I (maths, physique, informatique), si l'informatique t'attire.
+
+**Autres prépas autour de toi** (taux d'accès, session 2025)
+- Saint-Stanislas (privé, Nantes) : MPSI, 48 places, 28 % ; PCSI, 48 places, 41 %.
+- Livet (Nantes) : PTSI, 90 places, 30 % — une voie à regarder si les sciences de l'ingénieur t'attirent.
+- Saint-Nazaire : PCSI, 48 places, 61 %.
+
+Avec 15 de moyenne en spé maths-physique, tu es bien placé pour viser ces prépas, mais aucune moyenne ne fait un verdict : le taux d'accès dit combien de candidats ont reçu une proposition, pas si toi tu en recevras une.
+
+Tu te sens plus maths ou plus physique-chimie ? Dis-le-moi et je t'aide à trancher.
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : CPGE - MPSI, Lycée général Clemenceau, Nantes; CPGE - PCSI, Lycée général Clemenceau, Nantes; CPGE - MP2I, Lycée général Clemenceau, Nantes; CPGE - MPSI, LGT Saint-Stanislas, Nantes; CPGE - PCSI, LGT Saint-Stanislas, Nantes; CPGE - PTSI, LGT Livet, Nantes; CPGE - PCSI, LGT Aristide Briand, Saint-Nazaire
+
+--- RÉPONSE B ---
+Avec 15 de moyenne en spé maths et physique, les deux voies te sont ouvertes : le choix MPSI ou PCSI se joue surtout sur ta préférence entre maths et chimie comme troisième matière. À Clisson même, je ne trouve aucune classe prépa dans mes sources.
+
+**MPSI ou PCSI**
+- MPSI = mathématiques, physique et sciences de l'ingénieur ; PCSI = physique, chimie et sciences de l'ingénieur. La différence tient à cette troisième matière.
+- Après la MPSI, la 2e année conduit à la MP, ou à la PSI (avec l'option sciences de l'ingénieur) ou à la MPI. La MP prépare aux concours qui recrutent notamment à l'École polytechnique, CentraleSupélec, Mines-Ponts, Mines-Télécom, au concours commun INP et dans les INSA ; parmi les intégrations observées via le SCEI en 2025 (tous lycées confondus, ce n'est pas une chance individuelle), CentraleSupélec, Centrale Lyon et Centrale Nantes arrivent en tête après la MP, Arts et Métiers après la PSI, Telecom Paris après la MPI.
+- Pour la PCSI, je n'ai pas encore lu ses 2e années et ses concours dans cette conversation : ils se lisent sur sa fiche Parcoursup et sur les statistiques du SCEI.
+
+**Clemenceau, Nantes (public)** — session 2025 :
+- MPSI : 95 places, taux d'accès 11 % (1 candidat sur 9 a reçu une proposition). Parmi les admis néo-bacheliers : 66 % de mention très bien, dont 28 % avec félicitations.
+- PCSI : 143 places, taux d'accès 24 % (1 candidat sur 4). Parmi les admis néo-bacheliers : 75 % de mention très bien.
+- Le taux d'accès n'est pas ta chance d'être admis : c'est la part de l'ensemble des candidats qui ont reçu une proposition.
+- Coût 2026-2027, identique dans les deux voies : 178 € de droits d'inscription + 105 € de CVEC. La MPSI de Clemenceau propose en 2e année MP, MP*, MPI*, PSI et PSI*.
+
+**Autour de Nantes et de Clisson** (Loire-Atlantique, Maine-et-Loire, Vendée) — places et taux d'accès, session 2025 :
+- Nantes : MPSI et PCSI à Clemenceau (ci-dessus) ; MPSI et PCSI à Saint-Stanislas, 48 places chacune, taux d'accès 28 % et 41 %.
+- Saint-Nazaire : PCSI à Aristide Briand, 48 places, 61 %.
+- Angers : MPSI à Saint-Benoît (24 places, 56 %) ; MPSI et PCSI à Henri Bergson (48 places, 36 % et 43 %).
+- La Roche-sur-Yon : MPSI à Saint-François d'Assise, 24 places, 61 %.
+- À Clisson même : je n'en trouve pas dans mes sources — vérifie sur Parcoursup s'une formation y existe.
+
+Tu veux que je détaille les concours ouverts après la PCSI ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : CPGE - MPSI, Lycée général Clemenceau, Nantes; CPGE - PCSI, Lycée général Clemenceau, Nantes; CPGE - MPSI, LGT Saint-Stanislas, Nantes; CPGE - PCSI, LGT Saint-Stanislas, Nantes; CPGE - PCSI, LGT Aristide Briand, Saint-Nazaire; CPGE - MPSI, Lycée Saint Benoît, Angers; CPGE - MPSI, Lycée général et technologique Henri Bergson, Angers; CPGE - PCSI, Lycée général et technologique Henri Bergson, Angers; CPGE - MPSI, LGT PRIVE SAINT-FRANCOIS D'ASSISE, La Roche-sur-Yon
+
+=== TACHE oid=cc20f3879d ===
+QUESTION DE L'ÉLÈVE :
+je suis en première, je veux être avocate. licence de droit à assas ou double licence droit-éco à dauphine ? c'est quoi le plus malin
+
+--- RÉPONSE A ---
+Pour viser le métier d'avocate, la licence de droit à Assas est le chemin le plus direct. Et si le duo droit-économie t'attire, sache que Dauphine ne propose pas de double licence droit-éco dès le bac dans mes sources : on y entre par une formation généraliste, et la double licence avec le droit n'arrive qu'en 3e année.
+
+**Les deux options à Assas** (places et taux d'accès, session 2025)
+- Licence Droit : 972 places ; 11 % des candidats ont reçu une proposition, environ 1 sur 9.
+- Double licence Droit / Économie et gestion : 35 places ; 6 % des candidats ont reçu une proposition, à peu près 1 sur 17.
+- Le taux d'accès est la part des candidats qui ont reçu une proposition, pas une prédiction pour toi : ton dossier pèse.
+
+**Dauphine, un autre chemin**
+- L'entrée après le bac se fait par Sciences des Organisations, une formation généraliste de Dauphine. Je n'ai pas ses chiffres ici : regarde sa fiche Parcoursup.
+- Selon l'Université Paris Dauphine - PSL, la double licence Droit-Management et gestion des organisations se prend en 3e année de licence.
+
+**Le plus malin pour ton projet**
+- Ton cap est le droit : la licence de droit est la voie la plus directe, et celle d'Assas offre de loin le plus de places des deux établissements.
+- Tu veux l'éco sans lâcher le droit : la double licence d'Assas couvre les deux, mais avec 35 places, il faut un dossier solide — tu es justement en première, c'est maintenant que ça se construit.
+- Dauphine est le bon choix si tu hésites encore entre droit, éco et gestion : tu reportes le choix, mais tu n'y entres pas par le droit.
+- Ces chiffres sont ceux de la session 2025 ; ils auront évolué à ta candidature en terminale.
+
+**Sur le métier**
+Je n'ai pas dans mes sources le parcours exact pour devenir avocate (diplômes, examen, école du barreau) : regarde la fiche métier « Avocat » de l'Onisep ou parles-en avec ton conseiller d'orientation.
+
+Tu veux que je cherche d'autres licences de droit à Paris ou ailleurs, pour élargir tes options ?
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Pour devenir avocate, ni l'une ni l'autre n'est la voie obligée : ce sont deux licences du même domaine, et le parcours vers le barreau se décide après la licence. Le « plus malin » dépend surtout de ton dossier Parcoursup et de ce que tu veux faire à côté pendant ces trois ans.
+
+**Ce qui ressort de ma recherche**
+- À Panthéon-Assas, la licence Droit simple apparaît à l'antenne de Melun ; sur le campus de Paris, ce qui ressort ce sont la double licence Droit / Économie et gestion et les double diplômes internationaux (droit-allemand, droit-espagnol, common law, droit-italien, droit-suisse). La licence Droit du campus parisien centre n'est pas sortie de ma recherche : cherche-la sur Parcoursup.
+- À Dauphine, ce qui ressort est le « Droit-Management et gestion des organisations » (double licence), en 3e année, selon l'Université Paris Dauphine - PSL ; pour la 1re année, cherche sur Parcoursup.
+- Les deux relèvent du domaine « droit, économie, gestion » de la licence (Ministère de l'Enseignement supérieur).
+
+**Après la licence**
+- La licence dure 3 ans, à l'université.
+- Tout titulaire d'une licence a le droit à une poursuite d'études en master (MonMaster).
+- Le parcours exact pour exercer comme avocate n'est pas dans mes sources vérifiées : la fiche Onisep du métier « avocat » et le site du Conseil national des barreaux le détaillent. Ma recherche sur ce métier n'a rien rendu dans mes sources.
+
+**Licence seule ou double licence**
+- Licence droit seule : la voie classique, plus de droit pur et d'options.
+- Double licence droit-éco : deux mentions à la sortie, une charge de travail nettement plus lourde ; c'est un atout si tu hésites avec l'économie ou la gestion, pas un plus décisif pour le barreau.
+
+Je n'ai pas lu les fiches détaillées de ces formations, donc je n'ai aucun taux d'accès ni chiffre d'insertion pour elles : regarde leurs fiches sur Parcoursup (le taux d'accès y est la part des candidats ayant reçu une proposition, pas une chance d'admission).
+
+Quelle est ta voie de bac et quelles spécialités suis-tu en première (générale, techno, pro) ? Tu vises Paris centre, ou Melun et la petite couronne te vont aussi ?
+
+Tu veux que je compare la double licence droit-éco d'Assas avec le Droit-Management de Dauphine quand tu m'auras répondu ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : Licence - Droit, Université Panthéon- Assas Paris2 - Antenne Melun, Melun; Double licence - Droit / Economie et gestion -, Université Paris Panthéon Assas, Paris; Licence - Double diplôme - Licence Droit - Droits français et allemand - programme BerMüPa, Université Paris Panthéon Assas, Paris; Licence - Double diplôme - Licence Droit - Droits français et espagnol, Université Paris Panthéon Assas, Paris; Licence - Double diplôme - Licence Droit - Droits français et de Common Law, Université Paris Panthéon Assas, Paris; Licence - Double diplôme - Licence Droit - Droits français et italien - Rome, Université Paris Panthéon Assas, Paris; Licence - Double diplôme - Licence Droit - Droits français et suisse, Université Paris Panthéon Assas, Paris; Droit-Management et gestion des organisations (double licence) - 3e année de Licence, Université Paris Dauphine - PSL, Paris
+
+=== TACHE oid=d539b0b543 ===
+QUESTION DE L'ÉLÈVE :
+Je suis en terminale et je vise une prépa PCSI, c'est comment et ça mène où ?
+
+--- RÉPONSE A ---
+PCSI, c'est une première année de classe préparatoire scientifique (physique, chimie et sciences de l'ingénieur) : deux ans dans un lycée, sur sélection de dossier via Parcoursup, qui conduisent en seconde année vers PC ou PSI, puis aux concours des écoles d'ingénieurs — et aussi des ENS, des écoles vétérinaires et militaires (Ministère de l'Enseignement supérieur).
+
+**Comment ça se passe**
+- C'est une formation sélective implantée dans un lycée, avec une formation pluridisciplinaire approfondie définie par des programmes nationaux (Ministère de l'Enseignement supérieur).
+- La sélection se fait sur dossier par le lycée, via Parcoursup, en tenant compte de tes résultats et de la cohérence de ton parcours avec la formation visée (Ministère de l'Enseignement supérieur). Chaque formation a une commission d'examen des vœux, composée principalement d'enseignants, qui classe les candidatures selon des critères affichés sur sa fiche Parcoursup (Parcoursup) ; certaines formations ajoutent des épreuves écrites ou orales, modalités indiquées sur la fiche.
+- La PCSI s'adresse aux bacheliers généraux ; les voies destinées aux bacheliers technologiques sont TSI, TPC et TB (Ministère de l'Enseignement supérieur).
+- À la fin de la première année, tu passes en physique et chimie (PC) ou en physique et sciences de l'ingénieur (PSI) (Légifrance). Des classes étoilées (PSI*…) existent, avec les mêmes horaires.
+- Le cursus dure deux ans, ou trois en cas de redoublement de la seconde année. Il n'est pas diplômant, mais il donne 60 crédits européens pour la première année et 120 pour le parcours complet, ce qui autorise, en cas d'échec aux concours, une poursuite d'études à l'université.
+
+**Où ça mène**
+- Une prépa ne mène directement à aucun métier : elle prépare aux concours. Ceux de la filière scientifique s'organisent en 8 grandes banques d'épreuves : X-ENS et inter-ENS, Mines-Ponts, Centrale-Supélec, CCINP, e3a Polytech, banque filière PT, banque agro-véto, G2E — qui se subdivisent en plus d'une vingtaine de concours selon la voie (Ministère de l'Enseignement supérieur).
+- En PSI, les banques ouvertes et le nombre d'écoles ou voies d'école qui y recrutent (SCEI, statistiques 2025) : Polytech Inter-Filière (113), INSA (51), Concours Commun INP (48), Centrale-Supélec (37), CESI (26), Mines-Télécom (26), autres écoles E3A (15), Puissance Alpha (15), Avenir Prépas (20), CCINP (13, plus 3 en inter-filière), Mines-Ponts (12), EPITA-ESME-IPSA (11), Ingeni'Up (8), banque ENS Paris-Saclay–Polytechnique (4), plus Polytechnique étrangers et E3A inter-filière (1 chacun). Pour la PC, je n'ai pas le détail par banque dans mes sources, mais ce sont les mêmes grandes banques qui couvrent toute la filière.
+- Pour donner une image de la PSI : l'an passé (2025), au niveau national, tous lycées confondus, 3 896 étudiants ont intégré une école via SCEI, répartis sur 306 écoles ou voies d'école ; les 5 premières en concentrent près d'1 sur 5 — Arts et Métiers environ 7 %, ESTP Cachan 4 %, CentraleSupélec Paris-Saclay 4 %, IMT Atlantique 2 %, Centrale Méditerranée 2 %. Ce n'est ni une chance individuelle ni un taux d'intégration : SCEI ne compte pas ceux qui n'intègrent pas, et rien n'est publié par lycée.
+
+Je n'ai pas le rythme hebdomadaire précis (horaires, colles) : il est fixé par l'arrêté du 10 février 1995 et détaillé sur la fiche Parcoursup de chaque lycée.
+
+Tu veux que je cherche les lycées avec PCSI autour de chez toi ? Dis-moi ta ville.
+
+[bloc Sources : 6 références]
+
+--- RÉPONSE B ---
+La PCSI, c'est la première année de la prépa scientifique « physique, chimie et sciences de l'ingénieur » : 2 ans en lycée, qui se terminent par les concours des grandes écoles.
+
+**Comment ça se déroule**
+- En deuxième période de la première année, tu choisis une option : physique et chimie, ou physique et sciences de l'ingénieur. C'est elle qui décide de ta deuxième année : PC (physique-chimie) ou PSI (physique et sciences de l'ingénieur). L'affectation se fait à l'issue de la première période, sur décision du lycée après avis de ses instances, en tenant compte de tes vœux (Légifrance).
+- Je n'ai pas dans mes sources le détail des matières et des horaires hebdomadaires de la PCSI : regarde la fiche Parcoursup de la formation visée.
+
+**Ça mène où**
+- La filière scientifique prépare aux concours des quatre écoles normales supérieures, des écoles d'ingénieurs, des écoles vétérinaires et des écoles militaires. Les concours s'organisent en 8 grandes banques (X-ENS, Mines-Ponts, Centrale-Supélec, CCINP, e3a Polytech, banque PT, agro-véto, G2E), soit plus d'une vingtaine de concours au total (Ministère de l'Enseignement supérieur).
+- Si tu pars en PSI (option sciences de l'ingénieur), les banques qui recrutent pour cette voie sont, d'après les statistiques SCEI 2025 : Polytech (113 écoles ou voies), CCINP (48), INSA (51), Mines-Télécom (26), Centrale-Supélec (37), Mines-Ponts (12), Puissance Alpha (15), Avenir (20), E3A (15), Ingeni'Up (8), CESI (26), EPITA-ESME-IPSA (11), plus les ENS Paris-Saclay et Polytechnique.
+- Distribution observée en PSI en 2025, au niveau national, parmi les 3 896 élèves ayant intégré via les concours SCEI, tous lycées confondus : les 5 premières écoles pèsent 19 %, et les plus fréquentes sont Arts et Métiers (7 %), ESTP Cachan (4 %), CentraleSupélec (4 %), IMT Atlantique (2 %) et Centrale Méditerranée (2 %). Ce n'est ni une chance individuelle d'admission ni un taux d'intégration, et rien n'est publié par lycée.
+- En deuxième année existent aussi des classes étoilées (PC*, PSI*…) ; mes sources ne disent pas comment on y entre.
+
+**Ce que la prépa ne donne pas**
+- Deux ans de prépa ne délivrent pas de diplôme, mais valent 60 crédits européens la première année et 120 pour les deux ans : en cas d'échec aux concours, tu peux poursuivre à l'université.
+
+Tu veux que je cherche les lycées qui proposent une PCSI près de chez toi ?
+
+[bloc Sources : 5 références]

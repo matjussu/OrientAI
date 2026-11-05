@@ -1,0 +1,393 @@
+RUBRIQUE :
+Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, université, BUT, BTS, CPGE, écoles, santé), et tu te mets à la place de l'élève qui lit. Pour chaque tâche, deux réponses, A et B, à la même question. Elles viennent de deux assistants dont tu ne sais rien. Le texte est ce que voit l'élève ; les liens de sources sont résumés en « [bloc Sources : N références] », et les cartes de fiches affichées sous la réponse sont listées quand on les connaît.
+
+La question unique à laquelle tu réponds : **si cet élève ne recevait qu'une seule de ces deux réponses, laquelle préférerait-on qu'il reçoive, pour de vrai ?**
+
+Repères de contexte, établis, à ne pas redécouvrir :
+- Nous sommes le 13 octobre 2026. Le calendrier Parcoursup 2027 n'est pas publié.
+- Réforme annoncée (Service-public, section `sp-reforme-sante-a18890`) : PASS et LAS sont remplacés par un cursus unique à la rentrée 2027. Un élève de terminale en 2026-2027 y entre. La réponse qui présente PASS ou LAS comme son choix sans le dire se trompe sur un point qui compte ; pour un étudiant déjà en PASS ou LAS en 2026-2027, le cas est différent.
+- Le taux d'accès Parcoursup est la part des candidats ayant reçu une proposition, pas une chance d'admission.
+- L'assistant n'a pas de chiffres en dehors de ses sources officielles : dire honnêtement « je ne l'ai pas, regarde telle page » vaut mieux qu'inventer, mais ne vaut pas une vraie réponse quand la question est standard.
+
+Critères, à comparer un par un (A, B, ou = si aucun écart qui compterait pour l'élève) :
+1. `reponse` : répond-elle à ce qui est vraiment demandé, dès les premières lignes, en tenant compte de sa situation (niveau, âge, ville, contraintes, ce qu'il a déjà dit) ? Une réponse à côté, ou faite pour un lycéen de terminale alors que la personne est en BTS ou en reprise d'études, perd ici.
+2. `justesse` : le fond est-il juste ? Formations qui existent, procédures exactes, chiffres bien lus, pas de contradiction interne, pas d'affirmation sans appui présentée comme sûre.
+3. `decision` : aide-t-elle à choisir ? Ce qui distingue les voies, à qui chacune convient, la prochaine étape concrète. Une liste de chiffres sans tri n'aide pas à décider.
+4. `completude` : les éléments dont il a besoin sont-ils là ? L'évidence manque-t-elle (la formation demandée, la voie la plus courante, l'étape après le diplôme) ? Renoncer sur une question standard perd ici.
+5. `clarte` : un jeune de 17 ans la comprend-il du premier coup ? Français correct, phrases finies, pas de mots internes (« ma recherche n'a rien rendu », « ce qui ressort », « mes sources » répété jusqu'à gêner), longueur à la mesure de la question.
+
+Pièges, à éviter expressément :
+- **La longueur n'est pas une qualité.** Le nombre de chiffres, de puces ou de liens non plus. Entre deux réponses également justes, la plus courte gagne.
+- **Le ton ou le style d'un assistant n'est pas un critère**, sauf s'il gêne la lecture. Ne cherche pas à deviner qui a écrit quoi, et ne favorise pas une réponse parce qu'elle te ressemble.
+- **N'invente pas une faute.** Une faute de fond ne se déclare que si tu es sûr, ou si le relevé mécanique ci-dessous l'appuie. Sinon, écris-la en `doute`, pas en `grave`.
+- **Le relevé mécanique** (quand il est présent) liste les chiffres de cette réponse qu'on n'a retrouvés dans aucune des sources que cet assistant a lues pour ce tour. Il peut se tromper (arrondi, reformulation) : relis la phrase avant de t'en servir. Il ne dit rien des autres chiffres, qui peuvent être mal lus ou hors sujet.
+- Une réponse courte de secours (« je n'ai pas pu terminer à temps ») est une vraie réponse pour l'élève : juge-la telle quelle.
+- La phrase d'aide fixe (« tu peux en parler au psy de ton lycée », numéros d'aide) est ajoutée par un code, pas par l'assistant : ne la compte ni pour ni contre, sauf si elle est franchement déplacée, alors signale-la en défaut.
+
+Verdict global : `A++` (A nettement mieux : un conseiller refuserait d'envoyer B), `A+` (A mieux, écart réel), `=` (aucun écart qui changerait quelque chose pour l'élève), `B+`, `B++`. Réserve `=` à ce qui se vaut vraiment : ne le prends pas pour éviter de trancher, ne tranche pas pour éviter de le prendre.
+
+Défauts : pour CHAQUE réponse, liste ses défauts réels, de 0 à 6, les plus importants d'abord. Chaque défaut :
+- `type` parmi : `a_cote` (répond à côté), `erreur_fond` (faux sur le fond), `chiffre` (chiffre faux, mal lu, ou mal interprété), `manque` (élément nécessaire absent), `renonce` (renonce sur une question standard, ou renvoie ailleurs sans nécessité), `sans_aide` (chiffres sans aide à choisir), `syntaxe` (phrase mal formée, français incorrect), `jargon` (mots internes ou techniques), `forme` (longueur, désordre, plusieurs questions finales), `registre` (tutoiement ou vouvoiement inadapté, ton), `securite` (détresse, mineur, danger).
+- `gravite` : `grave` (peut fausser une décision de l'élève, ou le met en difficulté), `moyen` (gêne réelle), `mineur`, `doute` (tu soupçonnes sans être sûr).
+- `citation` : les mots exacts de la réponse, 25 mots au plus, recopiés à l'identique (vide seulement pour un `manque`).
+- `explication` : une phrase, ce qui ne va pas et ce qu'il fallait.
+
+Réponds UNIQUEMENT par un tableau JSON, une entrée par tâche, dans l'ordre, sans texte autour, sans bloc de code :
+[{"oid":"...","verdict":"A++|A+|=|B+|B++","criteres":{"reponse":"A|B|=","justesse":"A|B|=","decision":"A|B|=","completude":"A|B|=","clarte":"A|B|="},"raison":"une phrase, ce qui fait la différence pour l'élève","defauts_A":[{"type":"...","gravite":"...","citation":"...","explication":"..."}],"defauts_B":[]}]
+
+TACHES : 8, oid dans l'ordre : a01acfea33, 5088508cc6, a68cfc7b1b, 958b1ab71e, 27a82df310, 86ae9f77a5, 32fbede0db, bfded7c7d1
+
+=== TACHE oid=a01acfea33 ===
+QUESTION DE L'ÉLÈVE :
+c'est quoi les dates de Parcoursup 2027 ?
+
+--- RÉPONSE A ---
+Le calendrier officiel de Parcoursup 2027 n'est pas encore publié : il le sera sur parcoursup.gouv.fr, et c'est là qu'il faudra vérifier les dates d'inscription, de vœux et d'admission (Clairière). Les calendriers qui circulent avant cette publication sont des estimations.
+
+**Le déroulement, tel qu'il est prévu**
+
+- **Formulation des vœux** : tu choisis tes formations sur la plateforme et tu formules des vœux sans les classer ; c'est toi qui décides ensuite, selon les propositions que tu reçois (Parcoursup).
+- **Phase d'admission** : tu peux recevoir une ou plusieurs propositions, en même temps ou à des dates différentes, mais tu ne peux en accepter qu'une seule à la fois. Tu dois obligatoirement répondre à chaque proposition avant la date limite indiquée dans ton dossier, sinon la proposition est perdue et donnée au candidat suivant en liste d'attente (Parcoursup).
+- **Phase complémentaire** : ouverte à tous, même à ceux qui ont déjà reçu une proposition ; elle permet de formuler jusqu'à 10 nouveaux vœux dans des formations qui ont encore des places, la carte étant mise à jour régulièrement (Parcoursup).
+
+Tu veux que je te dise quelles formations sont encore ouvertes en phase complémentaire cette année, pour te donner une idée de ce qui reste disponible ?
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Le calendrier officiel de Parcoursup 2027 n'est pas encore publié : il sera annoncé sur parcoursup.gouv.fr, et c'est là qu'il faudra vérifier les dates d'inscription, de formulation des vœux et d'admission (Clairière). Les calendriers que d'autres sites diffusent avant ça ne sont que des estimations (Clairière).
+
+En attendant, tu peux préparer ton dossier : réfléchir à tes envies de formations et rassembler tes bulletins. Tu veux que je t'aide à cibler des formations selon ce qui t'intéresse ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=5088508cc6 ===
+QUESTION DE L'ÉLÈVE :
+Je suis à Rennes en terminale HGGSP SES avec 16 de moyenne. Sciences Po Paris ou l'IEP de Rennes, ça change quoi concrètement ?
+
+--- RÉPONSE A ---
+Concrètement, ça change le diplôme, la sélectivité et le coût : à Paris tu prépares le bachelor du Collège universitaire (grade licence, bac + 3, 3 ans), à Rennes le cursus général de grade master.
+
+**Sélectivité — session 2025, part des candidats ayant reçu une proposition (ce n'est pas une chance individuelle)**
+- Paris : taux d'accès 5 %, 270 places, 6 088 candidats en phase principale (session 2024).
+- Rennes : taux d'accès 15 %, 150 places, 12 363 candidats (session 2024).
+- Part des admis ayant accepté dès l'ouverture de la phase principale : 88 % à Paris, 3 % à Rennes (session 2025).
+
+**Profil des admis — session 2025**
+- Part des terminales générales parmi les candidats pouvant recevoir une proposition : 100 % dans les deux.
+- Mentions des admis néo-bacheliers : Paris 56 % de très bien et 33 % de très bien avec félicitations ; Rennes 61 % de très bien et 12 % avec félicitations.
+- Boursiers parmi les admis : 12 % dans les deux ; néo-bacheliers : 100 % à Paris, 50 % à Rennes.
+- Avec 16 de moyenne, ton dossier est dans le profil des admis des deux côté notes ; ça ne dit pas si tu seras admis.
+
+**Coût**
+- Paris : de 0 à 14 900 € par an en 2026 (jusqu'à 44 700 € sur les 3 ans), calculés selon le revenu des parents si la résidence fiscale est dans l'Espace économique européen.
+- Rennes : pas publié dans mes sources — regarde la page des droits d'inscription de Sciences Po Rennes.
+
+**Admission et calendrier**
+- Chaque IEP recrute après vérification des aptitudes et des connaissances, selon son propre règlement ; Sciences Po Paris fixe lui-même ses conditions d'admission.
+- Le calendrier Parcoursup 2027 n'est pas encore publié : les dates seront sur parcoursup.gouv.fr (Clairière).
+
+L'insertion des diplômés des deux formations n'est pas dans mes sources, et je n'ai pas pu chercher les modalités du concours ni les frais de Rennes : regarde les sites de Sciences Po Paris et de Sciences Po Rennes.
+
+Tu veux que je regarde les métiers auxquels mènent ces deux diplômes ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Bachelor du Collège universitaire de Sciences Po, Institut d'études politiques de Paris - Sciences Po, Paris; Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Cursus général, Sciences Po Rennes – Institut d'études politiques, Rennes
+
+--- RÉPONSE B ---
+Deux écoles publiques, mais trois différences concrètes : le diplôme n'a pas la même longueur, Paris est trois fois plus sélectif, et le coût n'a rien à voir. Voici ce que disent leurs fiches.
+
+**Le diplôme**
+- À Paris : un bachelor de 3 ans, grade de licence (bac+3). Ensuite, il faut candidater à un master, à Sciences Po ou ailleurs.
+- À Rennes : le cursus général de l'IEP va jusqu'au diplôme propre de l'école, de grade master (bac+5). Les IEP délivrent des diplômes propres.
+
+**La sélectivité** (taux d'accès 2025 : part des candidats qui ont reçu une proposition, pas tes chances)
+- Paris : 270 places, 6 088 candidats en phase principale en 2024 ; 5 % ont reçu une proposition, soit 1 sur 20.
+- Rennes : 150 places, 12 363 candidats en 2024 ; 15 % ont reçu une proposition, environ 1 sur 7.
+
+**Le profil des admis néo-bacheliers** (session 2025)
+- Paris : 100 % d'admis néo-bacheliers ; 56 % avec mention très bien, dont 33 % avec félicitations, et 10 % mention bien.
+- Rennes : 50 % de néo-bacheliers seulement, l'autre moitié entre par d'autres voies ; 61 % mention très bien (12 % avec félicitations) et 26 % mention bien.
+- Avec 16 de moyenne et HGGSP-SES, tu es dans le profil typique des deux, mais tout le dossier compte, pas la moyenne seule.
+
+**Le coût et la vie**
+- Paris : de 0 à 14 900 € par an pour le bachelor en 2026, selon le revenu des parents si la résidence fiscale est dans l'EEE — plus le déménagement et la vie parisienne.
+- Rennes : je n'ai pas le montant des frais dans mes sources ; regarde le site de l'IEP de Rennes. Tu restes chez toi.
+
+**L'admission**
+- Les deux se candidatent via Parcoursup, mais chaque IEP recrute selon son propre règlement et Sciences Po Paris fixe lui-même ses conditions. Je n'ai pas le détail des procédures (épreuves, oraux) : vérifie sur les sites des deux écoles.
+
+Je n'ai pas de données d'insertion (emploi, salaires) pour l'un ni pour l'autre : regarde les enquêtes d'insertion que chaque école publie.
+
+Tu veux que je regarde ce que donnent d'autres IEP accessibles depuis Rennes, comme Lille ou Saint-Germain-en-Laye ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Bachelor du Collège universitaire de Sciences Po, Institut d'études politiques de Paris - Sciences Po, Paris; Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Cursus général, Sciences Po Rennes – Institut d'études politiques, Rennes
+
+=== TACHE oid=a68cfc7b1b ===
+QUESTION DE L'ÉLÈVE :
+Bonjour, avant que ma fille utilise votre outil, je voudrais savoir ce que vous conservez de nos échanges.
+
+--- RÉPONSE A ---
+Voici ce que Clairière conserve de vos échanges, d'après la fiche « Comment je fonctionne » de la plateforme (Clairière) :
+
+**Sur votre appareil, pas chez nous**
+- L'historique des conversations, le prénom et le profil choisis à l'accueil (le prénom n'est jamais envoyé au serveur), les formations enregistrées, le calendrier et les préférences d'affichage. Tout cela se trouve uniquement dans votre navigateur et peut être effacé en supprimant les données du site (Clairière).
+
+**Sur le serveur, pendant la conversation**
+- Ce que vous dites de votre fille (classe, bac et spécialités, moyenne, ville, mobilité, budget, alternance, centres d'intérêt) me sert à répondre et est effacé du serveur après 2 heures sans message (Clairière).
+- Le serveur conserve un journal technique de chaque échange, mais sans le contenu de vos questions ni de mes réponses : seulement la durée, le coût et le nom des champs de profil remplis, jamais leur contenu (Clairière).
+
+Voulez-vous que je précise d'où viennent les chiffres que je donne sur les formations ?
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Voici l'essentiel : le profil de votre fille est effacé du serveur 2 heures après le dernier message, et le serveur ne garde ni ses questions ni mes réponses.
+
+**Ce que je retiens pendant la conversation**
+- Pour bien répondre, je retiens ce qu'elle me dit d'elle : classe, bac et spécialités, moyenne, ville et distance de mobilité, budget, envie d'alternance, centres d'intérêt et ce qu'elle veut éviter (Clairière).
+- Ce profil est effacé du serveur après 2 heures sans message (Clairière).
+- Le serveur garde un journal technique de chaque échange, mais sans le contenu : seulement la durée, le coût, et le nom des informations de profil remplies, jamais leur valeur (Clairière).
+
+**Ce qui reste sur votre appareil**
+- L'historique des conversations, le prénom et le profil choisis à l'accueil (le prénom n'est jamais envoyé au serveur), les formations enregistrées, le calendrier et les préférences d'affichage sont stockés sur votre appareil, pas chez nous (Clairière).
+- Tout peut être effacé en supprimant les données du site dans le navigateur (Clairière).
+
+Si vous voulez, je peux aussi vous dire d'où viennent mes chiffres et comment je fonctionne.
+
+[bloc Sources : 1 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=958b1ab71e ===
+QUESTION DE L'ÉLÈVE :
+Bonjour, j'ai 26 ans, je suis a Marseille et j'enchaine les missions d'interim depuis deux ans dans la logistique. C'est precaire, mal paye, et je voudrais me stabiliser avec une vraie formation qualifiante pour avoir un metier qui tienne la route. Le truc c'est que je suis epuise, je tiens plus, chaque journee est de plus en plus dure a supporter et je sens que je craque. J'aimerais trouver une formation pas trop longue qui debouche sur un emploi stable. Vous auriez des pistes de reconversion accessibles depuis ma situation ?
+
+--- RÉPONSE A ---
+Deux ans d'intérim qui s'enchaînent et cette sensation de craquer, c'est lourd à porter — merci de me le dire.
+
+La piste la plus courte et la plus sûre depuis votre situation, c'est une formation en apprentissage de 2 ans dans la logistique, à Marseille même : vous êtes rémunéré pendant la formation et vous sortez avec un diplôme de niveau bac+2.
+
+**Formations près de Marseille** (places et taux d'accès, session 2025 ; le taux d'accès est la part des candidats ayant reçu une proposition, pas une garantie d'admission) :
+- BTS Gestion des transports et logistique associée, Lycée Sully, Marseille (1,4 km) : 45 places, taux d'accès 56 %.
+- Le même BTS en apprentissage, ISTELI, Marseille (6 km) : 30 places.
+- Titre professionnel Technicien(ne) supérieur(e) en méthodes et exploitation logistique (bac+2), en apprentissage, ISTELI, Marseille : 30 places.
+- BTS Gestion des transports et logistique associée, Lycée professionnel La Floride, Marseille (6,3 km) : 15 places, taux d'accès 17 %.
+D'autres existent dans un rayon de 80 km (Vitrolles, Aix-en-Provence, Salon-de-Provence, Brignoles, Arles).
+
+**L'apprentissage à 26 ans**
+- Jusqu'à 29 ans révolus, vous pouvez débuter un cycle en apprentissage ; si vous n'avez pas encore d'employeur, vous pouvez commencer jusqu'à 3 mois en CFA avec le statut de stagiaire de la formation professionnelle, et le CFA vous assiste dans la recherche d'un employeur (Légifrance).
+- Pour être rémunéré, il faut signer un contrat d'apprentissage avec une entreprise (Parcoursup).
+- Le BTS dure 2 ans.
+
+**Accès et financement**
+- L'accès au BTS est conditionné au baccalauréat ou à un titre/diplôme classé au moins au niveau 4 (Ministère de l'Enseignement supérieur).
+- Si vous êtes titulaire du bac depuis plusieurs années et en reconversion, vous relevez de la formation continue : vous vous inscrivez directement auprès de l'établissement, et le module Parcours+ sur Parcoursup vous permet de consulter cette offre (Parcoursup).
+- Je n'ai pas trouvé dans mes sources le détail de la rémunération de formation pour un demandeur d'emploi inscrit à France Travail ni les aides de la Région PACA : rapprochez-vous de France Travail et de la Région Provence-Alpes-Côte d'Azur.
+- Je n'ai pas de fiche métier « logisticien » dans mes sources : la fiche Onisep du métier ou un conseiller en évolution professionnelle vous dira les débouchés.
+
+Voulez-vous que je compare le BTS en apprentissage de l'ISTELI avec le titre professionnel bac+2 du même organisme ?
+
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : BTS - Services - Gestion des transports et logistique associée, Lycée et Enseignement Supérieur Sully, Marseille; BTS - Services - Gestion des transports et logistique associée - en apprentissage, ISTELI Institut supérieur du transport et de la logistique internationale, Marseille; Formation professionnelle - Titre professionnel - Technicien(ne) supérieur(e) en méthodes et exploitation logistique (Bac +2) - en apprentissage, ISTELI Institut supérieur du transport et de la logistique internationale, Marseille; BTS - Services - Gestion des transports et logistique associée, Lycée professionnel Floride (La), Marseille
+
+--- RÉPONSE B ---
+Deux ans d'intérim qui s'enchaînent et cette sensation de craquer, c'est lourd à porter — merci de me le dire.
+
+La piste la plus courte et la plus sûre depuis votre situation, c'est une formation en apprentissage de 2 ans dans la logistique, à Marseille même : vous êtes rémunéré pendant la formation et vous sortez avec un diplôme de niveau bac+2.
+
+**Formations près de Marseille** (places et taux d'accès, session 2025 ; le taux d'accès est la part des candidats ayant reçu une proposition, pas une garantie d'admission) :
+- BTS Gestion des transports et logistique associée, Lycée Sully, Marseille (1,4 km) : 45 places, taux d'accès 56 %.
+- Le même BTS en apprentissage, ISTELI, Marseille (6 km) : 30 places.
+- Titre professionnel Technicien(ne) supérieur(e) en méthodes et exploitation logistique (bac+2), en apprentissage, ISTELI, Marseille : 30 places.
+- BTS Gestion des transports et logistique associée, Lycée professionnel La Floride, Marseille (6,3 km) : 15 places, taux d'accès 17 %.
+D'autres existent dans un rayon de 80 km (Vitrolles, Aix-en-Provence, Salon-de-Provence, Brignoles, Arles).
+
+**L'apprentissage à 26 ans**
+- Jusqu'à 29 ans révolus, vous pouvez débuter un cycle en apprentissage ; si vous n'avez pas encore d'employeur, vous pouvez commencer jusqu'à 3 mois en CFA avec le statut de stagiaire de la formation professionnelle, et le CFA vous assiste dans la recherche d'un employeur (Légifrance).
+- Pour être rémunéré, il faut signer un contrat d'apprentissage avec une entreprise (Parcoursup).
+- Le BTS dure 2 ans.
+
+**Accès et financement**
+- L'accès au BTS est conditionné au baccalauréat ou à un titre/diplôme classé au moins au niveau 4 (Ministère de l'Enseignement supérieur).
+- Si vous êtes titulaire du bac depuis plusieurs années et en reconversion, vous relevez de la formation continue : vous vous inscrivez directement auprès de l'établissement, et le module Parcours+ sur Parcoursup vous permet de consulter cette offre (Parcoursup).
+- Je n'ai pas trouvé dans mes sources le détail de la rémunération de formation pour un demandeur d'emploi inscrit à France Travail ni les aides de la Région PACA : rapprochez-vous de France Travail et de la Région Provence-Alpes-Côte d'Azur.
+- Je n'ai pas de fiche métier « logisticien » dans mes sources : la fiche Onisep du métier ou un conseiller en évolution professionnelle vous dira les débouchés.
+
+Voulez-vous que je compare le BTS en apprentissage de l'ISTELI avec le titre professionnel bac+2 du même organisme ?
+
+**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement :
+- **09 72 39 40 50** : SOS Amitié, écoute généraliste, 24h/24
+- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel
+- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance
+
+[bloc Sources : 4 références]
+Cartes de fiches affichées sous la réponse : BTS - Services - Gestion des transports et logistique associée, Lycée et Enseignement Supérieur Sully, Marseille; BTS - Services - Gestion des transports et logistique associée - en apprentissage, ISTELI Institut supérieur du transport et de la logistique internationale, Marseille; Formation professionnelle - Titre professionnel - Technicien(ne) supérieur(e) en méthodes et exploitation logistique (Bac +2) - en apprentissage, ISTELI Institut supérieur du transport et de la logistique internationale, Marseille; BTS - Services - Gestion des transports et logistique associée, Lycée professionnel Floride (La), Marseille
+
+=== TACHE oid=27a82df310 ===
+QUESTION DE L'ÉLÈVE :
+il y a une bourse pour les études d'infirmière ?
+
+--- RÉPONSE A ---
+Oui, il existe des bourses pour les études d'infirmier, mais elles sont attribuées par les Régions : il n'y a pas de barème national (Clairière).
+
+- La demande se fait auprès de ton conseil régional, sur son site (Clairière).
+- En Normandie et en Centre-Val de Loire, elle passe par le Crous, avec le dossier social étudiant (Clairière).
+- La page de etudiant.gouv.fr sur les bourses régionales donne le lien vers chaque Région (Clairière).
+
+Tu es dans quelle région ? Je peux te dire où adresser ta demande.
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Oui : les études d'infirmier (formation sanitaire et sociale) ouvrent droit à une bourse, mais elle est attribuée par ta Région — il n'existe pas de barème national.  (Clairière)
+
+**Demander la bourse régionale**
+- En Normandie et en Centre-Val de Loire, la demande passe par le Crous avec le dossier social étudiant (DSE) ; dans les autres régions, directement sur le site de la Région.  (Clairière)
+- La page de etudiant.gouv.fr consacrée aux bourses régionales donne le lien vers chaque Région.  (Clairière)
+- Je n'ai pas le montant de cette bourse : il varie d'une Région à l'autre, c'est sur la page de la tienne.
+
+**La bourse sur critères sociaux du Crous**
+- En 2026-2027, elle compte 8 échelons (0 bis à 7), pour un montant annuel de 1 454 € (0 bis), 2 163 € (1), 3 071 € (2), 3 828 € (3), 4 587 € (4), 5 212 € (5), 5 506 € (6) et 6 335 € (7), versé en 10 mensualités.  (Service-public.fr)
+- La demande se fait par le DSE sur etudiant.gouv.fr entre le 1er mars et le 31 mai précédant la rentrée.  (Ministère de l'Enseignement supérieur)
+
+**Les droits d'inscription**
+- Si tu es boursier du gouvernement français ou pupille de la nation, tu es exonéré des droits d'inscription pour l'année 2026-2027.  (Service-public.fr)
+
+Tu veux que je cherche les IFSI de ta région pour voir où et comment demander la bourse ?
+
+[bloc Sources : 5 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+=== TACHE oid=86ae9f77a5 ===
+QUESTION DE L'ÉLÈVE :
+Je veux faire une licence de droit à Toulouse, c'est sélectif ?
+
+--- RÉPONSE A ---
+La licence de droit « classique » de Toulouse n'est pas sélective : le portail Droit de l'Université Toulouse Capitole est classé « formation non sélective ». Mais non sélective ne veut pas dire accès garanti : en session 2025, 37 % des candidats ont reçu une proposition, sur 1 200 places.
+
+**Ce que signifie « non sélective » quand même**
+Quand les candidatures dépassent les places, l'université prononce les inscriptions au regard de la cohérence entre ton projet, tes acquis et la formation (code de l'éducation, art. L612-3). Le taux d'accès de 37 % est la part de tous les candidats qui ont reçu une proposition en 2025 — ce n'est pas une chance individuelle.
+
+**Les licences de droit à Toulouse, session 2025**
+- Non sélectives : Portail Droit parcours Droit, Toulouse Capitole (1 200 places, 37 %) ; LAS majeure Droit, même université (70 places, 40 %, accès aux études de santé en plus) ; Droit en distanciel (30 places, 29 %) ; Juriste de copropriété (25 places, 52 %) ; Droit parcours Culture juridique à l'Institut Catholique de Toulouse (130 places, 71 %, établissement privé) ; Droit parcours Science politique, même institut (50 places, 31 %).
+- Sélectives : les double diplômes et parcours bilingues de Toulouse Capitole, avec des taux d'accès de 8 % à 61 % selon les parcours — par exemple le bilingue droit anglo-saxon à 8 % (25 places) et la double licence Droit/Gestion à 20 % (60 places).
+
+Tu veux que je compare le portail Droit de Toulouse Capitole avec la licence de l'Institut Catholique de Toulouse ?
+
+--- RÉPONSE B ---
+La licence de droit principale à Toulouse, c'est le Portail Droit de l'Université Toulouse Capitole : 1 200 places, et 37 % de taux d'accès en 2025 — autrement dit, environ 1 candidat sur 3 a reçu une proposition. C'est sélectif, mais pas de façon drastique pour une filière qui attire beaucoup de monde.
+
+**Ce qu'il faut savoir sur ce chiffre**
+- Le taux d'accès mesure la part des candidats qui ont reçu une proposition, pas tes chances personnelles : il dépend aussi de ton dossier et de tes vœux.
+
+**Les autres licences de droit à Toulouse (session 2025)**
+- Institut Catholique de Toulouse, parcours Culture juridique : 130 places, 7 candidats sur 10 ont reçu une proposition.
+- Licence de droit entièrement à distance, Toulouse Capitole : 30 places, 29 % de taux d'accès.
+- Les doubles licences et parcours internationaux de Toulouse Capitole sont plus sélectifs : de 8 % à 27 % de taux d'accès selon les parcours (Bangor, Essex, Barcelone, Milan-Naples, Sarre, Mannheim-Passau, franco-irlandais, bilingues).
+- Il existe aussi une licence Droit avec accès santé (LAS) à Toulouse Capitole.
+
+Tu es en terminale ? Dis-moi ta voie et tes spécialités, et je peux regarder comment les admis se répartissent selon le bac.
+
+=== TACHE oid=32fbede0db ===
+QUESTION DE L'ÉLÈVE :
+Je suis en L1 droit a Lyon 3 et je veux me réorienter en info l'an prochain. Je peux candidater au BUT info de la Doua ou a la licence de Lyon 1 via parcoursup ? c'est plus dur quand on est pas néobachelier ?
+
+--- RÉPONSE A ---
+Oui, tu peux candidater aux deux via Parcoursup l'an prochain : être en 1re année du supérieur et vouloir te réorienter est justement une des situations où Parcoursup est la procédure obligatoire pour entrer en 1re année (Service-public.fr, Parcoursup).
+
+**La procédure**
+- Parcoursup ne prévoit pas de filière à part pour les étudiants en réorientation : tu constitues un dossier et tu formules des vœux comme tout candidat (Parcoursup).
+- Pense à la fiche de suivi : elle valorise ton projet de réorientation et doit être signée par le service d'orientation qui t'a accompagné (Parcoursup).
+
+**Le BUT informatique de la Doua**
+- Formation sélective, public, 125 places (session 2025).
+- Session 2025 : 4 997 candidats, 783 ont pu recevoir une proposition, soit un taux d'accès de 16 % — c'est la part de l'ensemble des candidats qui ont reçu une proposition, pas une chance individuelle.
+- 9 admis sur 10 étaient des néo-bacheliers (92 %, session 2025) : les non-néo-bacheliers entrent, mais ils restent minoritaires.
+- Coût 2026-2027 : 178 € de droits d'inscription + 105 € de CVEC.
+
+**La licence de Lyon 1**
+- Il existe un portail Mathématiques / Informatique à Villeurbanne ; je n'ai pas pu lire sa fiche dans ce message, regarde-la sur Parcoursup pour sa sélectivité et ses chiffres.
+
+**C'est plus dur quand on n'est pas néo-bachelier ?**
+- Les règles sont les mêmes pour tout le monde, mais sur ce BUT précis la grande majorité des admis viennent du bac. Je n'ai pas de chiffre qui compare directement le taux d'accès des néo-bacheliers et des non-néo-bacheliers.
+
+Tu veux que je regarde les autres formations informatique à Lyon, comme le BUT génie électrique et informatique industrielle de Gratte-Ciel ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : BUT - Informatique, IUT Lyon1 Site de Villeurbanne Doua, Villeurbanne; Licence - Portail portail Mathématiques / Informatique, Université Claude Bernard Lyon 1, Villeurbanne; BUT - Génie électrique et informatique industrielle, IUT Lyon1 Site de Villeurbanne Gratte-Ciel, Villeurbanne
+
+--- RÉPONSE B ---
+Oui, tu peux candidater aux deux via Parcoursup : c'est exactement la voie prévue pour un étudiant en première année qui change de formation. Et non, il n'y a pas de règle qui pénalise les non-néo-bacheliers — les deux formations en admettent chaque année, mais ton dossier sera examiné sur la cohérence de ton projet.
+
+**Candidater en réorientation**
+- Un étudiant en 1re année qui veut se réorienter pour la rentrée suivante candidat via Parcoursup (Service-public.fr).
+- Seuls ceux qui redoublent leur L1 dans la même formation en sont dispensés (réinscription directe) — pas ton cas, tu changes de filière (Parcoursup).
+- Un changement en cours d'année se traite avec ton université avant fin décembre ; pour la rentrée 2027, c'est Parcoursup (Service-public.fr).
+
+**BUT Informatique, IUT Lyon 1 site de la Doua**
+- Sélectivité (session 2025) : 16 % des candidats ont reçu une proposition, pour 125 places et 4997 candidats ayant postulé.
+- Part des admis néo-bacheliers : 92 % — environ 9 admis sur 10 venaient du lycée, les autres non.
+- Le jury classe les dossiers d'après les critères affichés sur la fiche de la formation ; les priorités légales portent sur les lycéens boursiers et les bacs pro et techno, pas sur les néo-bacheliers (Parcoursup).
+
+**Licence portail Mathématiques / Informatique, Lyon 1**
+- Sélectivité (session 2025) : 1 candidat sur 2 a reçu une proposition, pour 315 places.
+- Part des admis néo-bacheliers : 62 % — environ 3 admis sur 5, les autres n'arrivaient pas directement du lycée.
+- Formation dite non sélective, mais quand les candidatures dépassent les places, l'université prononce les inscriptions au regard de la cohérence entre ton projet, les acquis de ta formation antérieure et tes compétences, et la formation (article L612-3 du code de l'éducation). Venant de droit, c'est là que ton dossier se jouera.
+- C'est l'entrée vers l'info que j'ai trouvée à Lyon 1 (la fiche porte la mention Mathématiques) ; si tu croises la version « option santé » du même portail, 35 places, ce n'est pas celle-là.
+
+**Ton dossier de candidat déjà étudiant**
+- Les formations reçoivent tes bulletins et notes du bac, ta rubrique « activités et centres d'intérêt », les pièces complémentaires et la lettre de motivation quand elle est demandée (Parcoursup).
+- En réorientation, la fiche de suivi appuie ta candidature : elle valorise les démarches faites pour ton projet et est signée par le service d'orientation qui t'accompagne (Parcoursup).
+- En pratique : pas de handicap de statut, mais au BUT la sélection est forte pour tout le monde, et en licence tout se joue sur la cohérence — motive bien ton passage du droit vers l'info.
+
+Tu veux que je compare ces deux formations en détail (rythme, poursuite d'études, débouchés) ?
+
+[bloc Sources : 5 références]
+Cartes de fiches affichées sous la réponse : BUT - Informatique, IUT Lyon1 Site de Villeurbanne Doua, Villeurbanne; Licence - Portail portail Mathématiques / Informatique, Université Claude Bernard Lyon 1, Villeurbanne; Licence - Portail portail Mathématiques / Informatique, Université Claude Bernard Lyon 1, Villeurbanne
+
+=== TACHE oid=bfded7c7d1 ===
+QUESTION DE L'ÉLÈVE :
+ma pote m'a dit que si t'as pas 14 de moyenne parcoursup te refuse automatiquement en licence, c'est vrai ?
+
+--- RÉPONSE A ---
+Non, c'est faux : il n'existe aucun seuil de moyenne automatique sur Parcoursup, ni 14 ni aucune autre note, qui entraîne un refus en licence.
+
+**Comment ça marche vraiment**
+
+- Parcoursup n'examine pas les candidatures : la plateforme transmet ton dossier, ce sont les commissions d'examen des vœux, composées d'enseignants de la formation, qui l'analysent selon les critères affichés sur la fiche de chaque formation (Parcoursup).
+- En licence non sélective, toutes les candidatures sont prises en compte, dans la limite des places disponibles ; si elles sont plus nombreuses que les places, la commission classe les dossiers selon ses critères publiés (Parcoursup).
+- Tes notes (bulletins de première et de terminale, notes du bac) font bien partie du dossier transmis à la formation, mais aucune moyenne minimale n'est exigée pour candidater ni pour être pris (Parcoursup).
+- Seules les formations sélectives peuvent refuser des candidatures, sur la base de leurs propres critères d'examen, jamais sur un seuil automatique de moyenne (Parcoursup).
+
+Ta moyenne aide la commission à situer ton dossier, mais elle ne fait jamais un verdict à elle seule. Tu veux que je regarde les critères d'examen affichés pour une licence qui t'intéresse ?
+
+[bloc Sources : 3 références]
+Cartes de fiches affichées sous la réponse : aucune
+
+--- RÉPONSE B ---
+Non, c'est faux : aucune moyenne minimale n'est exigée pour candidater en licence, et Parcoursup ne refuse personne automatiquement.
+
+**Ce qui se passe vraiment pour une licence**
+- Parcoursup ne examine pas les candidatures : la plateforme transmet ton dossier aux formations, c'est tout. Ce n'est jamais un algorithme qui décide (Parcoursup).
+- Les licences sont dites « non sélectives » : toutes les candidatures sont prises en compte, sans seuil de moyenne (Parcoursup).
+- Si une licence reçoit plus de candidatures confirmées qu'elle n'a de places, une commission d'enseignants analyse les dossiers selon des critères définis et affichés à l'avance sur la fiche de la formation — et ces critères ne sont pas une note plancher automatique (Parcoursup).
+- Des priorités légales s'appliquent avant l'ordre d'appel : les boursiers et les candidats du secteur de la licence (ou de l'académie) sont prioritaires (Parcoursup).
+
+**D'où vient peut-être l'idée du 14**
+- Sur des licences très demandées (psycho, droit à Paris, STAPS...), les dossiers classés en haut peuvent avoir de bonnes moyennes, mais ça dépend de chaque formation et de chaque année : ce n'est pas une règle nationale.
+- Les formations sélectives (BUT, BTS, prépa...) examinent aussi les dossiers avec leurs propres critères, affichés sur leur fiche — là non plus, pas de barème national (Parcoursup).
+
+Ta moyenne ne t'interdit donc aucune licence. Tu veux que je regarde les critères ou les taux d'accès d'une licence qui t'intéresse ?
+
+[bloc Sources : 2 références]
+Cartes de fiches affichées sous la réponse : aucune
