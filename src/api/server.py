@@ -391,9 +391,12 @@ async def v2_court(corps: courts.CourtRequest, http_request: Request):
         return refus
     _check_rate_limit(http_request, prefixe="court:", maximum=_FICHES_RATE_MAX, sujet=billet.sujet if billet else None)
     if not _budget.permet(billet.classe if billet else "gratuit"):
+        logger.info(json.dumps({"route": "/v2/court", "request_id": request_id, "usage": corps.usage, "refus": "budget"}))
         return _erreur(429, "PAUSE", "Budget du jour atteint.", request_id)
     if billet is not None and corps.usage == "titre":
         etat = _tours.prendre_titre(billet.tour_id)
+        if etat != "ok":
+            logger.info(json.dumps({"route": "/v2/court", "request_id": request_id, "usage": "titre", "refus": etat, "tour_id": billet.tour_id}))
         if etat == "inconnu":
             return _erreur(403, "TOUR_INCONNU", "Aucun tour lancé sous cet identifiant.", request_id)
         if etat == "deja":

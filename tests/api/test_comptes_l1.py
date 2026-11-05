@@ -436,6 +436,17 @@ def test_reservation_compte_les_tours_en_vol(tmp_path):
     assert b.en_vol_usd == 0 and b.tours_en_vol == 0 and round(b.depense, 2) == 14.2
 
 
+def test_un_tour_en_vol_ne_passe_pas_pour_une_depense(tmp_path, monkeypatch):
+    """Vu au témoin navigateur du 05/11 : près du plafond, la réservation d'un tour faisait refuser son propre titre."""
+    monkeypatch.setenv("ORIENTIA_BUDGET_JOUR_USD", "0.6")
+    b = un_budget(tmp_path)
+    r = b.ouvrir("gratuit", "complet")
+    assert r.mode == "complet" and b.en_vol_usd == 0.5
+    assert b.permet("gratuit") and b.sante()["classes_en_pause"] == []
+    # Mais un second tour, lui, voit le premier : c'est tout le rôle de la réservation.
+    assert b.ouvrir("gratuit", "complet").mode == "pause"
+
+
 def test_cout_inconnu_compte_le_maximum(tmp_path):
     b = un_budget(tmp_path)
     b.solder(b.ouvrir("gratuit", "complet"), None)

@@ -161,10 +161,12 @@ class Budget:
             self._ecrire()
             self.alerter(cle, texte)
 
-    def _classe_en_pause(self, classe: str) -> bool:
+    def _classe_en_pause(self, classe: str, avec_vol: bool = False) -> bool:
+        """`avec_vol` : seule l'ouverture d'un tour compte ce qui est déjà parti. Ailleurs, la réservation d'un tour en cours passerait pour une
+        dépense : son propre titre serait refusé près du plafond (témoin navigateur du 05/11), et `/health` clignoterait."""
         if _sabotage() == "budget_inerte":
             return False
-        return self.depense + self.en_vol_usd >= self.parts.get(classe, 1.0) * self.plafond
+        return self.depense + (self.en_vol_usd if avec_vol else 0.0) >= self.parts.get(classe, 1.0) * self.plafond
 
     def ouvrir(self, classe: str, mode: str, motif: str | None = None) -> Reservation | None:
         """Le mode réellement servi. None si trop de tours sont en vol. Le budget atteint pour la classe vaut `pause`, motif
@@ -173,7 +175,7 @@ class Budget:
             self._tourner()
             if self.tours_en_vol >= self.tours_max:
                 return None
-            if mode != "pause" and self._classe_en_pause(classe):
+            if mode != "pause" and self._classe_en_pause(classe, avec_vol=True):
                 mode, motif = "pause", "budget"
                 self._alerter_une_fois(f"pause:{classe}", f"Clairière : classe {classe} en pause, budget du jour atteint ({self.depense:.2f} USD sur {self.plafond:.2f}).")
             elif mode == "pause":
