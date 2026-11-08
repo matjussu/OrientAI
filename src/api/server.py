@@ -45,6 +45,7 @@ from src.api import billet as billets
 from src.api import budget as budgets
 from src.api import court as courts
 from src.api import fiches as fiches_base
+from src.api import recherche as recherche_base
 from src.api import signalements
 from src.api import v2 as service_v2
 from src.api.controle_cle import ControleCle
@@ -444,6 +445,36 @@ async def v2_fiches(http_request: Request, ids: str = ""):
     service = _v2
     corps = await asyncio.to_thread(lambda: fiches_base.lire(service_v2._connexion(service.outils), liste,
                                                              appeler_modele=service.fil))
+    corps["base_sha_fichier"] = service.empreinte.get("base_sha_fichier")
+    return JSONResponse(corps, headers={"Cache-Control": "no-store"})
+
+
+# Quota propre à la recherche de la console d'administration : 30 par minute (supposé suffisant pour une personne qui
+# tape ses recherches, non mesuré). Compteur `recherche:`, séparé de `fiches:` : la console n'entame pas le quota des
+# élèves.
+_RECHERCHE_RATE_MAX = 30
+# Erreur d'outil -> code de la réponse 400 (les deux erreurs que `Outils.executer` rend sur ces outils).
+_RECHERCHE_ERREURS = {"parametres_invalides": "PARAMETRES_INVALIDES", "filtre_invalide": "FILTRE_INVALIDE"}
+
+
+@app.get("/v2/recherche", dependencies=[Depends(verify_bearer)])
+async def v2_recherche(http_request: Request):
+    """Recherche de la console (src/api/recherche.py) : `trouver_formation` si `texte` est donné, sinon
+    `chercher_formations` sur ses filtres, avec les schémas de la version servie. Aucun modèle appelé. Rend le
+    `Resultat` de l'outil, `outil`, `arguments` et `base_sha_fichier` ; 400 si l'outil refuse ses paramètres."""
+    _check_rate_limit(http_request, prefixe="recherche:", maximum=_RECHERCHE_RATE_MAX)
+    request_id = http_request.headers.get("x-request-id") or str(uuid.uuid4())
+    if _v2 is None:
+        return _erreur(503, "V2_INDISPONIBLE", f"Le v2 n'a pas démarré : {_v2_raison}", request_id)
+    service = _v2
+    try:
+        nom, args = recherche_base.requete(service.outils, http_request.query_params)
+    except recherche_base.RequeteInvalide as exc:
+        return _erreur(400, "RECHERCHE_INVALIDE", str(exc), request_id)
+    res = await asyncio.to_thread(recherche_base.executer, service.outils, nom, args, appeler_modele=service.fil)
+    if res.erreur:
+        return _erreur(400, _RECHERCHE_ERREURS.get(res.erreur, "RECHERCHE_INVALIDE"), res.texte, request_id)
+    corps = recherche_base.corps(nom, args, res)
     corps["base_sha_fichier"] = service.empreinte.get("base_sha_fichier")
     return JSONResponse(corps, headers={"Cache-Control": "no-store"})
 
