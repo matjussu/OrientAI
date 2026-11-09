@@ -21,7 +21,9 @@ Leviers de falsification (règle 9), `ORIENTIA_SABOTAGE_PROD`, jamais posés en 
 - `client_hors_ue` : le démarrage construit un client Mistral sans `server_url`, donc vers api.mistral.ai ;
 - `pipeline_v1_importe` : l'import du serveur charge le pipeline v1 ;
 - `sante_cles_reordonnees` : `/health` rend le bloc v2 avec ses clés dans un autre ordre (les mots-clés des
-  moniteurs externes disparaissent).
+  moniteurs externes disparaissent) ;
+- `debit_par_adresse` : les fiches et les signalements ignorent le sujet du billet et comptent par adresse, comme
+  avant (B368 : un seul compteur pour tous les élèves servis par une même sortie de Vercel).
 """
 from __future__ import annotations
 
@@ -342,6 +344,24 @@ def _lire_billet(http_request: Request, cid: str | None, request_id: str) -> tup
         return None, _erreur(401, "BILLET_INVALIDE", "Billet refusé.", request_id)
 
 
+def _sujet_facultatif(http_request: Request, request_id: str) -> tuple[str | None, JSONResponse | None]:
+    """Sujet du billet pour la limite de débit des fiches et des signalements (B368). Facultatif même en `exige` : ces
+    routes ne réservent rien et n'appellent aucun modèle, et la console relaie les fiches sans billet. Absent : la clé
+    reste l'adresse, comme avant. Présent mais faux : 401, comme sur les routes qui l'exigent ; un billet ne se forge pas
+    sans le secret, donc personne ne choisit son compteur."""
+    brut = http_request.headers.get("x-clairiere-billet")
+    if brut is None or billets.etat_verification()["etat"] == "off":
+        return None, None
+    try:
+        b = billets.verifier(brut, "", controler_cid=False)
+    except billets.BilletRefuse as refus:
+        logger.warning(json.dumps({"route": http_request.url.path, "request_id": request_id, "billet": refus.motif}))
+        return None, _erreur(401, "BILLET_INVALIDE", "Billet refusé.", request_id)
+    if os.environ.get("ORIENTIA_SABOTAGE_PROD") == "debit_par_adresse":
+        return None, None
+    return b.sujet, None
+
+
 @app.post("/v2/answer/stream", dependencies=[Depends(verify_bearer)])
 async def v2_answer_stream(request: V2Request, http_request: Request):
     """Cerveau v2 en SSE : docs/prod/CONTRAT-interface-v2.md (trames, erreurs, délais, vecteurs), et docs/comptes/CONTRACT.md
@@ -434,8 +454,11 @@ async def v2_fiches(http_request: Request, ids: str = ""):
     """Fiches du panneau, tirées de la base C (docs/panneau/CONTRAT-panneau.md, section 3) : aucun modèle appelé.
     `ids` : 1 à 50 identifiants `espace:code` séparés par des virgules ; un id inconnu de la base est rendu dans
     `inconnus`, sans erreur."""
-    _check_rate_limit(http_request, prefixe="fiches:", maximum=_FICHES_RATE_MAX)
     request_id = http_request.headers.get("x-request-id") or str(uuid.uuid4())
+    sujet, refus = _sujet_facultatif(http_request, request_id)
+    if refus is not None:
+        return refus
+    _check_rate_limit(http_request, prefixe="fiches:", maximum=_FICHES_RATE_MAX, sujet=sujet)
     if _v2 is None:
         return _erreur(503, "V2_INDISPONIBLE", f"Le v2 n'a pas démarré : {_v2_raison}", request_id)
     try:
@@ -479,8 +502,8 @@ async def v2_recherche(http_request: Request):
     return JSONResponse(corps, headers={"Cache-Control": "no-store"})
 
 
-# Signalements (contrat C3 de la refonte Clairière, src/api/signalements.py) : 10 par minute et par adresse (supposé
-# large : un élève signale une réponse, pas une rafale).
+# Signalements (contrat C3 de la refonte Clairière, src/api/signalements.py) : 10 par minute, par sujet du billet s'il y en
+# a un, sinon par adresse (supposé large : un élève signale une réponse, pas une rafale).
 _SIGNALEMENTS_RATE_MAX = 10
 
 
@@ -488,7 +511,11 @@ _SIGNALEMENTS_RATE_MAX = 10
 async def v2_signalements(corps: signalements.Signalement, http_request: Request):
     """Enregistre un signalement : 201 {id} à la création, 200 {id} (même id) pour un tour déjà signalé, 422 si le corps
     sort du contrat. Aucun modèle appelé."""
-    _check_rate_limit(http_request, prefixe="signalements:", maximum=_SIGNALEMENTS_RATE_MAX)
+    request_id = http_request.headers.get("x-request-id") or str(uuid.uuid4())
+    sujet, refus = _sujet_facultatif(http_request, request_id)
+    if refus is not None:
+        return refus
+    _check_rate_limit(http_request, prefixe="signalements:", maximum=_SIGNALEMENTS_RATE_MAX, sujet=sujet)
     ident, cree = await asyncio.to_thread(signalements.enregistrer, corps)
     return JSONResponse({"id": ident}, status_code=201 if cree else 200, headers={"Cache-Control": "no-store"})
 
