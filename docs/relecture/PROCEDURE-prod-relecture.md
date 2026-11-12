@@ -97,3 +97,39 @@ existants avec son délai, et le caviardage avec modèle mesuré dans les cibles
 | Comptage en cause | `railway variables $P --set ORIENTIA_RELECTURE=off` : un déploiement, sans code ; `/health` `relecture.etat` off |
 | Build en échec à la fusion | rien à défaire : la version d'avant sert, `/health` sans `relecture` |
 | Code en cause | revert du commit de fusion de #324 (`gh pr` de revert, sur go) ; témoin : `/health` sans `relecture`, `src_v2_sha` inchangé |
+
+## 5. Allumer le comptage avec le code de #327, en un seul geste (préparé le 12/11, NON joué)
+
+État relu le 12/11 à 18h20 : prod sur 919ced9b (`railway up` de bb7e25b5) ; la fusion de #327 (ee844010) est SKIPPED
+(`CI check suite failed`, déploiement 65e03c0b) ; `ORIENTIA_RELECTURE` absente ; `CLAIRIERE_SITE_URL` présente. Côté site :
+`CLAIRIERE_COMPTAGE=on` et la politique #183 en prod (Jarvis, 18h14Z). `src/` de ee844010 = celui de la tête testée
+4ef0da31 (suite complète verte, 4 831 réussis).
+
+Contexte réduit extrait de ee844010 (14 Mo), mêmes chemins COPY que le Dockerfile. Empreintes relevées sur l'extraction :
+`src_v2_sha` e9f4e54923d4 (inchangé), `src_relecture_sha` **0c48aaa0a9a5**, `consigne_classement_sha` 7625536ef986
+(inchangée depuis #324), `caviardage_sha` (dans les copies, pas dans /health) aa2e95de5c73.
+
+```
+P="-p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api"
+D=/tmp/claude-1000/-home-matteo-linux-projets-OrientIA-wt-vitesse2/5fbf1a3c-cad5-4a55-94cc-e89554d0fd09/scratchpad/deploy_ee844010
+railway variables $P --set ORIENTIA_RELECTURE=comptage --skip-deploys     # 1. aucun déploiement
+railway up "$D" $P --ci                                                    # 2. un seul déploiement, code et variable
+```
+
+Entre 1 et 2 : variable relue par son nom seulement ; aucun déploiement nouveau dans `railway deployment list`. Si le
+conteneur redémarrait entre les deux, 919ced9b lirait `comptage` : même fonction, ancien caviardage, copie toujours
+éteinte (sans `CLAIRIERE_COPIE_SECRET` ni `copie`) : sans danger.
+
+Témoins après :
+- déploiement SUCCESS (id nouveau, sans commitHash) ;
+- `/health` : v2v, `src_v2_sha` e9f4e54923d4, ok true ; `relecture` = `{"etat": "comptage", "anomalie": null,
+  "secret_copie": false, "src_relecture_sha": "0c48aaa0a9a5", "consigne_classement_sha": "7625536ef986"}` ;
+- `scripts/prod/canary_health.py` en local : VERT ;
+- un tour réel par le site (compte non bloqué) : dans les journaux du moteur, un second appel `mistral-small-2603` APRÈS
+  la réponse (le classement), puis l'avis 200 ; côté site, une ligne de comptage avec un thème ; `budget.depense_usd`
+  monte d'environ 0,0002 USD de plus par tour (mesuré le 12/11).
+
+Retour arrière :
+- comptage seul : `railway variables $P --set ORIENTIA_RELECTURE=off --skip-deploys` puis `railway redeploy $P -y` (le
+  dernier déploiement, tel quel, avec la variable à off) ; témoin `relecture.etat` off ;
+- code : `railway up` depuis le contexte de bb7e25b5 (`deploy_bb7e25b5`, encore présent), c'est-à-dire 919ced9b.
