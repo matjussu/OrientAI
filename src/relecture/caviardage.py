@@ -116,7 +116,8 @@ MOIS = r"(?:janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|n
 DATE = rf"(?:\d{{1,2}}\s*[/.-]\s*\d{{1,2}}\s*[/.-]\s*(?:\d{{4}}|\d{{2}})|\d{{1,2}}(?:er)?\s+{MOIS}(?:\s+(?:\d{{4}}|\d{{2}}))?)"
 DATE_NAISSANCE = [_r(rf"\b(?:nee?s?|naissance|ddn|anniv(?:ersaire)?)\b[^.\n]{{0,20}}?({DATE})"),
                   # Une date complète d'une année de naissance plausible pour un élève ou un parent (1950 à 2016).
-                  _r(r"(?<![\d/.-])\d{1,2}\s*[/.-]\s*\d{1,2}\s*[/.-]\s*(?:19[5-9]\d|200\d|201[0-6])(?![\d/.-])")]
+                  _r(r"(?<![\d/.-])\d{1,2}\s*[/.-]\s*\d{1,2}\s*[/.-]\s*(?:19[5-9]\d|200\d|201[0-6])(?![\d/.-])"),
+                  _r(rf"\b\d{{1,2}}(?:er)?\s+{MOIS}\s+(?:19[5-9]\d|200\d|201[0-6])\b")]
 
 VOIES = (r"(?:rue|r\.|avenue|promenade|prom\.|av\.?|boulevard|bd|allee|impasse|imp\.?|chemin|place|route|rte|quai|cours|square|residence|"
          r"cite|lotissement|hameau|lieu[- ]dit|chaussee|passage|sentier|faubourg|fbg|rond[- ]point|parvis|esplanade|ruelle|"
@@ -139,7 +140,7 @@ ADRESSE_SANS_NUMERO = _r(r"\b(?:lotissement|lieu[- ]dit|hameau|residence|cite|fe
 ADRESSE_FORMULAIRE = _r(r"\b(?:adresse|domicile)\s*(?::|=)\s*")
 ADRESSE = [_r(rf"(?<![\d,.])\d{{1,4}}\s?(?:bis|ter|b)?\s*,?\s+{VOIES}(?![a-z0-9])"),
            _r(rf"\b(?:habite|habitons|habitent|vis|vit|vivons|domicil\w*|adresse|loge|logee?)\b[^.\n]{{0,15}}?\b{VOIES}(?![a-z0-9])"),
-           _r(r"\b(?:batiment|bat\.?|appartement|appart|appt|apt|escalier|esc\.?|porte)\s*(?:n°\s*)?[a-z]?\d{0,4}[a-z]?\b"),
+           _r(r"\b(?:batiment|bat\.?|appartement|appart|appt|apt|escalier|esc\.?|porte|chambre|ch\.)\s*(?:n°\s*)?[a-z]?\d{0,4}[a-z]?\b"),
            _r(r"\b\d{1,2}\s?(?:e|eme|er|ieme)\s+etage\b")]
 # Code postal : 5 chiffres d'un département, sauf montant ou effectif.
 UNITES = (r"(?:€|euros?|eur\b|k€|etudiants?|eleves?|places?|habitants?|personnes?|candidats?|inscrits?|km|metres?|m2|h\b|"
@@ -330,8 +331,9 @@ def reperer(texte: str) -> list[Passage]:
         ajouter(m.start(), m.end(), "numero")
     for m in DATE_NAISSANCE[0].finditer(plie):
         ajouter(m.start(1), m.end(1), "date_naissance")
-    for m in DATE_NAISSANCE[1].finditer(plie):
-        ajouter(m.start(), m.end(), "date_naissance")
+    for motif in DATE_NAISSANCE[1:]:
+        for m in motif.finditer(plie):
+            ajouter(m.start(), m.end(), "date_naissance")
 
     # Adresses : la voie, puis son nom.
     for m in ADRESSE[0].finditer(plie):
