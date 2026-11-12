@@ -594,3 +594,18 @@ B340 à B344 et B359 sont pris sur `feat/vitesse-lot3`). Le commit 574d5e20 cite
 | B370 | Titre généré à côté de la question | Témoin Chrome de Jarvis, 02/11 : « Prépa ou fac à Créteil » pour V-INF-05, question sur Epita et Efrei. Un cas. | Piste de Jarvis, aucun travail : relire ce que `/api/v1/titre` reçoit et son prompt. |
 | B371 | Le compte du badge dit-il ce qu'il promet ? | Prod v2v, 02/11 : l1_mido `fiches` 15, `chiffres_verifies` 0 ; V-INF-05 18 fiches pour 7 formations affichées. Pas nouveau : v2t, l1_mido 14 et 0 (`results/demo/2026-10-30-v2t-prod-temoins/tours.json`). Ce que `fiches` compte exactement : non relu. | Lire `forme.verification`, comparer aux fiches réellement citées, puis arbitrer le libellé avec Matteo (décision 14059). |
 | B372 | Ancien domaine dans les scripts de vérification du site | `orientai-platform.fr` ne répond plus (02/11, connexion refusée) ; la prod est `clairiere.eu`. `verify/v2-prod.verif.mjs` et `verify/finitions-prod.verif.mjs` l'ont encore par défaut. | Changer le défaut, ou le lire d'une seule constante. Autres scripts non recensés. |
+
+## Comptage et conversations gardées, côté moteur (ordre 2026-11-12-1319, branche feat/relecture-contrat)
+
+Contrat v2 validé par Claudette 1 le 12/11 (vecteurs `docs/comptes/CONTRACT-vecteurs-relecture.json`). Tout est derrière
+`ORIENTIA_RELECTURE` (off par défaut). Mise en prod : après la PR « avis v2 accepté » du site en prod, sur go.
+
+| # | Sujet | Mesure | Proposition |
+|---|---|---|---|
+| B379 | Avis v2, copie, bit relecture du billet, thème au signalement | Le moteur reproduit à l'octet les vecteurs validés (CP1, corps v2 AV1 à AV15, BR1 à BR11, table `envois`) ; `src/v2` à l'octet d'origin/main. | **FAIT sur `feat/relecture-contrat`, pas en prod.** |
+| B380 | Classement du tour (thème, santé, reformulation) | Dans le filtre : 2 écarts d'aide systématiques sur 155 tours (`results/relecture/2026-11-12_routeur_comptage/`), donc appel séparé (décision (c)). Séparé : thèmes 89,8 %, santé modèle ou lexique rappel 100 % et 0 % d'études de santé écartées, 0,00019 USD par tour (`results/relecture/2026-11-12_classement_separe/`). | **FAIT, pas en prod.** |
+| B381 | Thème `international` faible | 6/11 au classement séparé (12/11). | Exemples dans la consigne, puis remesurer sur une part non lue (le banc des thèmes a servi à diagnostiquer). |
+| B382 | Reformulation : faux positifs | 7 faux positifs, 1 faux négatif sur 40 paires (12/11) ; le premier essai faisait l'inverse. | Lire les 7 paires, ajuster, remesurer. Le taux de reformulation de la console est surestimé d'ici là. |
+| B383 | Caviardage : prénoms, noms, établissement actuel, employeur, date de naissance | Règles seules sur le banc témoin jamais lu : 4/51, 3/22, 9/19, 4/8, 2/6 de fuites ; 0 sur e-mails, téléphones, numéros, liens ; 0/198 formation perdue (`docs/relecture/bancs/README.md`). | Passage du modèle codé (`src/relecture/caviardage_modele.py`), mesure sur go. Pas de copie de texte en prod avant que les cibles tiennent. |
+| B384 | Santé : sur-exclusion des images et des détresses sans diagnostic | Classement séparé, modèle ou lexique : 7 images sur 30, 4 détresses sur 10 écartées (12/11). Copies perdues, pas des fuites. | Accepté en l'état (dans le doute, rien) ; à revoir si la console montre un manque sur ces thèmes. |
+| B385 | Signalements gardés 12 mois en clair, mineurs compris | `src/api/signalements.py`, rappelé par CONCEPTION section 6 (12/11) : aucun retrait des identifiants. Incohérent avec les copies caviardées. | À traiter dans le même lot juridique (Jarvis) ; le caviardage de `src/relecture/` pourrait s'y appliquer. |
