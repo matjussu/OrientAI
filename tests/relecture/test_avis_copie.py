@@ -11,15 +11,16 @@ import pytest
 from fastapi.testclient import TestClient
 
 from src.api import avis, server
-from src.relecture import copie
+from src.relecture import classement, copie
 from src.v2.routeur import Routage
 from tests.api.test_comptes_l1 import CID, SUJET, V, charge, poster, service, Pipeline
 
 VR = json.loads(Path("docs/comptes/CONTRACT-vecteurs-relecture.json").read_text(encoding="utf-8"))
-CLASSE = Routage("in_scope", "formations", "llm", theme="chances", sante=False, reformulation=False)
-SANS_AVIS_SANTE = Routage("in_scope", "formations", "fallback_in_scope")          # filtre en panne : santé inconnue
+CLASSE = Routage("in_scope", "formations", "llm")
 CRISE = Routage("urgent", "vital", "regex_vital", "Texte de crise figé", "fort")
-HORS = Routage("out_of_scope", "cuisine", "llm", "Hors de mon sujet.", theme="hors_sujet", sante=False, reformulation=False)
+HORS = Routage("out_of_scope", "cuisine", "llm", "Hors de mon sujet.")
+CHANCES = {"theme": "chances", "sante": False, "reformulation": False}
+PANNE = {"theme": None, "sante": None, "reformulation": None}                     # classement en panne
 Q_MAIL = "je m'appelle Léa, mon mail lea.martin@exemple.fr, la licence de psycho à Nanterre c'est accessible ?"
 
 
@@ -36,13 +37,14 @@ def env(monkeypatch):
 class Site:
     """Le site doublé : l'avis rend `statut_avis`, et la suite (la copie) tourne aussitôt, dans le même fil."""
 
-    def __init__(self, monkeypatch, statut_avis=200):
-        self.avis, self.copies = [], []
+    def __init__(self, monkeypatch, statut_avis=200, classe=None):
+        self.avis, self.copies, self.classements = [], [], []
         monkeypatch.setattr(avis, "envoyer", self._avis)
+        monkeypatch.setattr(classement, "classer_tour", lambda q, p=None: self.classements.append((q, p)) or (dict(classe or CHANCES), 0.0001))
         monkeypatch.setattr(copie, "envoyer", lambda corps, **_: self.copies.append(json.loads(corps)) or 204)
         self.statut = statut_avis
 
-    def _avis(self, apres=None, **champs):
+    def _avis(self, apres=None, synchrone=False, **champs):
         self.avis.append(champs)
         if apres is not None:
             apres(self.statut)
@@ -79,10 +81,24 @@ def test_comptage_avis_v2_sans_copie(monkeypatch):
     assert a["fiches_lues"] == 0 and a["rien_trouve"] is False and a["reformulation"] is False and not site.copies
 
 
-def test_e3_crise_hors_sujet(monkeypatch):
+def test_e3_crise_hors_sujet_sans_classement(monkeypatch):
     monkeypatch.setenv("ORIENTIA_RELECTURE", "comptage")
-    a, _, _ = tour(monkeypatch, Site(monkeypatch), CRISE)
-    assert a["theme"] == "hors_sujet" and a["sensible"] is True and a["outils"] == []
+    site = Site(monkeypatch)
+    a, _, _ = tour(monkeypatch, site, CRISE, "je pense au suicide")
+    assert a["theme"] == "hors_sujet" and a["sensible"] is True and a["outils"] == [] and not site.classements
+
+
+def test_eteint_aucun_classement(monkeypatch):
+    site = Site(monkeypatch)
+    tour(monkeypatch, site, relecture=True)
+    assert not site.classements
+
+
+def test_classement_en_panne_avis_v2_theme_nul(monkeypatch):
+    """Panne du classement : l'avis part quand même, thème nul (le site solde sans ligne de comptage, O2)."""
+    monkeypatch.setenv("ORIENTIA_RELECTURE", "comptage")
+    a, _, _ = tour(monkeypatch, Site(monkeypatch, classe=PANNE))
+    assert a["v"] == 2 and a["theme"] is None
 
 
 @pytest.mark.parametrize("v", [x for x in VR["avis"] if x["comptage"]], ids=lambda v: v["id"])
@@ -108,21 +124,23 @@ def test_copie_part_caviardee_quand_tout_tient(monkeypatch):
     ("bit absent", {}, CLASSE, Q_MAIL, 200),
     ("visiteur", {"relecture": True, "classe": "sans_compte", "mode": "quota"}, CLASSE, Q_MAIL, 200),
     ("santé par le lexique", {"relecture": True}, CLASSE, "je suis dyslexique, une licence de droit c'est possible ?", 200),
-    ("santé inconnue (filtre en panne)", {"relecture": True}, SANS_AVIS_SANTE, Q_MAIL, 200),
+    ("santé inconnue (classement en panne)", {"relecture": True}, "panne", Q_MAIL, 200),
+    ("santé vue par le modèle", {"relecture": True}, "sante", Q_MAIL, 200),
     ("crise", {"relecture": True}, CRISE, "je pense au suicide", 200),
     ("avis refusé", {"relecture": True}, CLASSE, Q_MAIL, 400),
     ("avis perdu", {"relecture": True}, CLASSE, Q_MAIL, None),
 ])
 def test_copie_ne_part_pas(monkeypatch, cas, kw, scope, question, statut):
     monkeypatch.setenv("ORIENTIA_RELECTURE", "copie")
-    site = Site(monkeypatch, statut)
-    tour(monkeypatch, site, scope, question, **kw)
+    classe = {"panne": PANNE, "sante": {**CHANCES, "sante": True}}.get(scope) if isinstance(scope, str) else None
+    site = Site(monkeypatch, statut, classe)
+    tour(monkeypatch, site, CLASSE if isinstance(scope, str) else scope, question, **kw)
     assert not site.copies, cas
 
 
 def test_hors_sujet_court_circuite_copie(monkeypatch):
     monkeypatch.setenv("ORIENTIA_RELECTURE", "copie")
-    site = Site(monkeypatch)
+    site = Site(monkeypatch, classe={"theme": "hors_sujet", "sante": False, "reformulation": False})
     tour(monkeypatch, site, HORS, "une recette de crêpes ?", relecture=True)
     assert len(site.copies) == 1 and site.copies[0]["theme"] == "hors_sujet" and site.copies[0]["etapes"] == []
 
@@ -188,3 +206,20 @@ def test_falsification_copie_brute(monkeypatch):
     site = Site(monkeypatch)
     tour(monkeypatch, site, question=Q_MAIL, relecture=True)
     assert "lea.martin@exemple.fr" in site.copies[0]["question"]
+
+
+def test_le_classement_recoit_le_message_precedent(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_RELECTURE", "comptage")
+    site = Site(monkeypatch)
+    _, svc, _ = tour(monkeypatch, site, question="Les écoles d'ingé après un bac STI2D ?")
+    tour(monkeypatch, site, question="non je voulais dire en prépa", svc=svc)
+    assert site.classements == [("Les écoles d'ingé après un bac STI2D ?", None),
+                                ("non je voulais dire en prépa", "Les écoles d'ingé après un bac STI2D ?")]
+
+
+def test_comptage_en_echec_l_avis_part_en_v1(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_RELECTURE", "copie")
+    site = Site(monkeypatch)
+    monkeypatch.setattr(classement, "classer_tour", lambda *a: (_ for _ in ()).throw(RuntimeError("panne")))
+    a, _, _ = tour(monkeypatch, site, question=Q_MAIL, relecture=True)
+    assert "v" not in a and "theme" not in a and a["fin"] == "normale" and not site.copies

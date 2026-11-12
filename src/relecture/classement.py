@@ -114,3 +114,34 @@ def classer(client, modele: str, question: str, precedent: str | None = None) ->
         return lire(r.choices[0].message.content or "")
     except Exception:  # noqa: BLE001 (le classement ne touche jamais au tour)
         return {"theme": None, "sante": None, "reformulation": None}
+
+
+def classer_tour(question: str, precedent: str | None = None) -> tuple[dict, float | None]:
+    """L'appel de la prod : client Mistral dédié (point d'accès UE du pipeline), coût tiré de l'usage, comme le titre
+    (`src/api/court.py`). Sans clé ou en panne : trois None et un coût nul."""
+    from mistralai.client import Mistral
+
+    from src.api.v2 import cout_usd
+    from src.v2.pipeline import MODELE_FILTRE, SERVEUR
+
+    cle = os.environ.get("MISTRAL_API_KEY")
+    if not cle:
+        return {"theme": None, "sante": None, "reformulation": None}, 0.0
+    client = _ClientUsage(Mistral(api_key=cle, server_url=SERVEUR, timeout_ms=TIMEOUT_MS))
+    r = classer(client, MODELE_FILTRE, question, precedent)
+    u = client.usage
+    cout = cout_usd({MODELE_FILTRE: {"entree": u.prompt_tokens or 0, "sortie": u.completion_tokens or 0}}) if u else 0.0
+    return r, cout
+
+
+class _ClientUsage:
+    """Garde l'usage de la dernière réponse pour le coût, sans changer `classer`."""
+
+    def __init__(self, client):
+        self._client, self.usage = client, None
+        self.chat = self
+
+    def complete(self, **kw):
+        r = self._client.chat.complete(**kw)
+        self.usage = getattr(r, "usage", None)
+        return r

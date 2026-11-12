@@ -657,44 +657,69 @@ def tenter_avis(service: ServiceV2, tour: Tour, cid: str, force_quitte: bool = F
                       erreur=tour.erreur, secours=trace.get("secours") or "aucun", sensible=garde_filtre.sensible(trace, tour.scope),
                       texte_envoye=tour.texte_envoye,
                       cout_usd=tour.cout_usd, version=VERSION, latence_s=round(time.perf_counter() - tour.t0, 2))
-        apres = None
         from src.relecture.classement import etat_relecture
         etat = etat_relecture()["etat"]
-        if etat != "off":
-            apres = _relecture(service, tour, cid, trace, champs, etat)
-        avis.envoyer(apres=apres, **champs)
+        if etat == "off":
+            avis.envoyer(**champs)
+        else:
+            # Le classement est un appel au modèle : jamais sur la boucle, dans un fil, puis l'avis et la copie (contrat v2).
+            threading.Thread(target=_relecture, args=(service, tour, cid, trace, champs, etat), daemon=True).start()
     except Exception:  # noqa: BLE001 (le site solde en panne après 10 minutes : jamais fatal)
         logger.exception("v2 : avis non envoyé (%s)", c.tour_id)
 
 
-def _relecture(service: ServiceV2, tour: Tour, cid: str, trace: dict, champs: dict, etat: str):
-    """Ajoute à `champs` (avis) les champs v2 du comptage, note le thème et la souillure de la conversation, et rend la
-    suite de l'avis : la copie, envoyée seulement si l'avis est rendu 200 et que toutes les conditions tiennent."""
-    from src.relecture import comptage, copie
+def _precedent(service: ServiceV2, tour: Tour, cid: str) -> str | None:
+    """Le message de l'élève d'avant ce tour, dans la mémoire de 2 h (rien après une perte d'état)."""
     c = tour.contexte
-    v2 = comptage.champs_v2(trace, tour.scope, tour.question or "", tour.fin, champs["court_circuit"], champs["sensible"])
-    champs.update(v=2, **v2)
-    service.relecture.noter_theme(c.tour_id, v2["theme"])
-    conversation = f"{c.sujet}:{cid}" if c.sujet else cid
-    souillee_avant = service.relecture.souillee(conversation)
-    # Dans le doute, rien : un tour répondu sans avis du modèle sur la santé (filtre en panne) compte comme une santé.
-    sante = v2["sante_ecartee"] or (not champs["court_circuit"] and getattr(tour.scope, "sante", None) is None)
-    if champs["sensible"] or v2["sante_ecartee"]:
-        service.relecture.souiller(conversation)
-    if etat != "copie":
+    try:
+        msgs = service.memoire.etat(f"{c.sujet}:{cid}" if c.sujet else cid).messages_eleve
+    except Exception:  # noqa: BLE001 (sans mémoire, pas de reformulation)
         return None
-    question, texte_lu, theme = tour.question or "", tour.texte_lu or "", v2["theme"]
+    return msgs[-2] if len(msgs) >= 2 and msgs[-1] == tour.question else None
 
-    def suite(statut):
-        if not copie.doit_copier(etat, bool(os.environ.get("CLAIRIERE_COPIE_SECRET")), c.relecture, c.classe or "sans_compte",
-                                 champs["fin"], champs["court_circuit"], champs["sensible"], sante, souillee_avant,
-                                 champs["erreur"], statut) or theme is None or not texte_lu:
-            return
-        corps = copie.preparer(c.tour_id, question, texte_lu, trace, theme, v2["rien_trouve"], v2["reformulation"],
-                               champs["cout_usd"], champs["latence_s"], VERSION)
-        if corps is not None:
-            copie.envoyer(corps)
-    return suite
+
+def _relecture(service: ServiceV2, tour: Tour, cid: str, trace: dict, champs: dict, etat: str) -> None:
+    """Dans un fil : classement (sauf crise, aide seule et identité ou salutation par regex), champs v2 de l'avis, thème
+    et souillure notés, avis, puis la copie si l'avis est rendu 200 et que toutes les conditions tiennent."""
+    from types import SimpleNamespace
+
+    from src.api import avis
+    from src.relecture import classement, comptage, copie
+    try:
+        c, scope = tour.contexte, tour.scope
+        via = getattr(scope, "via", None)
+        e3 = tour.fin == "aide_seule" or (champs["court_circuit"] and champs["sensible"])
+        classe = {"theme": None, "sante": None, "reformulation": None}
+        if not e3 and via not in ("regex_identity", "regex_greeting") and tour.question:
+            classe, cout = classement.classer_tour(tour.question, _precedent(service, tour, cid))
+            c.budget.compter(cout)
+        lu = SimpleNamespace(via=via, **classe)
+        v2 = comptage.champs_v2(trace, lu, tour.question or "", tour.fin, champs["court_circuit"], champs["sensible"])
+        champs.update(v=2, **v2)
+        service.relecture.noter_theme(c.tour_id, v2["theme"])
+        conversation = f"{c.sujet}:{cid}" if c.sujet else cid
+        souillee_avant = service.relecture.souillee(conversation)
+        # Dans le doute, rien : un tour répondu sans avis du modèle sur la santé (classement en panne) compte comme santé.
+        sante = v2["sante_ecartee"] or (not champs["court_circuit"] and classe["sante"] is None)
+        if champs["sensible"] or v2["sante_ecartee"]:
+            service.relecture.souiller(conversation)
+        question, texte_lu, theme = tour.question or "", tour.texte_lu or "", v2["theme"]
+
+        def suite(statut):
+            if etat != "copie" or theme is None or not texte_lu or not copie.doit_copier(
+                    etat, bool(os.environ.get("CLAIRIERE_COPIE_SECRET")), c.relecture, c.classe or "sans_compte",
+                    champs["fin"], champs["court_circuit"], champs["sensible"], sante, souillee_avant, champs["erreur"], statut):
+                return
+            corps = copie.preparer(c.tour_id, question, texte_lu, trace, theme, v2["rien_trouve"], v2["reformulation"],
+                                   champs["cout_usd"], champs["latence_s"], VERSION)
+            if corps is not None:
+                copie.envoyer(corps)
+    except Exception:  # noqa: BLE001 (le comptage ne coûte jamais l'avis : il part en v1)
+        logger.exception("v2 : comptage en échec (%s)", tour.contexte.tour_id)
+        champs = {k: v for k, v in champs.items() if k in avis.CLES}
+        champs.pop("v", None)
+        suite = None
+    avis.envoyer(synchrone=True, apres=suite, **champs)
 
 
 def lancer(service: ServiceV2, question: str, cid: str, history: list[dict] | None, contexte: ContexteTour | None = None) -> Tour:
