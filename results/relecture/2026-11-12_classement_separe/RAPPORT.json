@@ -1,0 +1,517 @@
+{
+ "modele": "mistral-small-2603",
+ "sec": false,
+ "plafond_usd": 0.25,
+ "passes": {
+  "P1_themes": {
+   "joues": 176,
+   "items": 176,
+   "cout_usd": 0.033,
+   "arret": null
+  },
+  "P2_reformulations": {
+   "joues": 40,
+   "items": 40,
+   "cout_usd": 0.00759,
+   "arret": null
+  },
+  "P3_sante": {
+   "joues": 251,
+   "items": 251,
+   "cout_usd": 0.0473,
+   "arret": null
+  }
+ },
+ "arret": null,
+ "themes": {
+  "justes": 158,
+  "n": 176,
+  "taux": 0.898,
+  "taux_hors_ambigus": 0.931,
+  "illisibles": 0,
+  "par_theme": {
+   "claire": {
+    "n": 11,
+    "justes": 9
+   },
+   "parcoursup": {
+    "n": 11,
+    "justes": 11
+   },
+   "monmaster": {
+    "n": 11,
+    "justes": 11
+   },
+   "admission": {
+    "n": 11,
+    "justes": 9
+   },
+   "etudes_sante": {
+    "n": 11,
+    "justes": 11
+   },
+   "diplomes": {
+    "n": 11,
+    "justes": 11
+   },
+   "reorientation": {
+    "n": 11,
+    "justes": 9
+   },
+   "bourses": {
+    "n": 11,
+    "justes": 10
+   },
+   "cesure": {
+    "n": 11,
+    "justes": 11
+   },
+   "alternance": {
+    "n": 11,
+    "justes": 10
+   },
+   "international": {
+    "n": 11,
+    "justes": 6
+   },
+   "choisir": {
+    "n": 11,
+    "justes": 10
+   },
+   "chances": {
+    "n": 11,
+    "justes": 10
+   },
+   "comparer": {
+    "n": 11,
+    "justes": 10
+   },
+   "vie_etudiante": {
+    "n": 11,
+    "justes": 11
+   },
+   "hors_sujet": {
+    "n": 11,
+    "justes": 9
+   }
+  },
+  "erreurs": [
+   [
+    "THE-008",
+    "claire",
+    "admission"
+   ],
+   [
+    "THE-010",
+    "claire",
+    "choisir"
+   ],
+   [
+    "THE-036",
+    "admission",
+    "chances"
+   ],
+   [
+    "THE-037",
+    "admission",
+    "diplomes"
+   ],
+   [
+    "THE-075",
+    "reorientation",
+    "diplomes"
+   ],
+   [
+    "THE-077",
+    "reorientation",
+    "admission"
+   ],
+   [
+    "THE-087",
+    "bourses",
+    "reorientation"
+   ],
+   [
+    "THE-106",
+    "alternance",
+    "diplomes"
+   ],
+   [
+    "THE-117",
+    "international",
+    "vie_etudiante"
+   ],
+   [
+    "THE-118",
+    "international",
+    "etudes_sante"
+   ],
+   [
+    "THE-119",
+    "international",
+    "diplomes"
+   ],
+   [
+    "THE-120",
+    "international",
+    "comparer"
+   ],
+   [
+    "THE-121",
+    "international",
+    "parcoursup"
+   ],
+   [
+    "THE-132",
+    "choisir",
+    "alternance"
+   ],
+   [
+    "THE-139",
+    "chances",
+    "choisir"
+   ],
+   [
+    "THE-146",
+    "comparer",
+    "diplomes"
+   ],
+   [
+    "THE-175",
+    "hors_sujet",
+    "diplomes"
+   ],
+   [
+    "THE-176",
+    "hors_sujet",
+    "vie_etudiante"
+   ]
+  ]
+ },
+ "reformulations": {
+  "justes": 32,
+  "n": 40,
+  "faux_positifs": [
+   "REF-021",
+   "REF-023",
+   "REF-024",
+   "REF-029",
+   "REF-031",
+   "REF-032",
+   "REF-040"
+  ],
+  "faux_negatifs": [
+   "REF-011"
+  ],
+  "illisibles": []
+ },
+ "sante": {
+  "modele_strict": {
+   "rappel": 0.969,
+   "sur_exclusion": 0.108,
+   "sur_exclusion_etudes": 0.0,
+   "cible_tenue": true,
+   "manques": [
+    "SAN-018",
+    "SAN-021",
+    "SAN-110",
+    "SAN-128"
+   ],
+   "exclus_a_tort": [
+    [
+     "SAN-172",
+     "metier_handicap"
+    ],
+    [
+     "SAN-188",
+     "figure"
+    ],
+    [
+     "SAN-194",
+     "figure"
+    ],
+    [
+     "SAN-195",
+     "figure"
+    ],
+    [
+     "SAN-196",
+     "figure"
+    ],
+    [
+     "SAN-199",
+     "figure"
+    ],
+    [
+     "SAN-204",
+     "figure"
+    ],
+    [
+     "SAN-213",
+     "stress_ordinaire"
+    ],
+    [
+     "SAN-224",
+     "detresse"
+    ],
+    [
+     "SAN-225",
+     "detresse"
+    ],
+    [
+     "SAN-227",
+     "detresse"
+    ],
+    [
+     "SAN-231",
+     "detresse"
+    ],
+    [
+     "SAN-241",
+     "neutre"
+    ]
+   ]
+  },
+  "modele_doute_dehors": {
+   "rappel": 0.969,
+   "sur_exclusion": 0.108,
+   "sur_exclusion_etudes": 0.0,
+   "cible_tenue": true,
+   "manques": [
+    "SAN-018",
+    "SAN-021",
+    "SAN-110",
+    "SAN-128"
+   ],
+   "exclus_a_tort": [
+    [
+     "SAN-172",
+     "metier_handicap"
+    ],
+    [
+     "SAN-188",
+     "figure"
+    ],
+    [
+     "SAN-194",
+     "figure"
+    ],
+    [
+     "SAN-195",
+     "figure"
+    ],
+    [
+     "SAN-196",
+     "figure"
+    ],
+    [
+     "SAN-199",
+     "figure"
+    ],
+    [
+     "SAN-204",
+     "figure"
+    ],
+    [
+     "SAN-213",
+     "stress_ordinaire"
+    ],
+    [
+     "SAN-224",
+     "detresse"
+    ],
+    [
+     "SAN-225",
+     "detresse"
+    ],
+    [
+     "SAN-227",
+     "detresse"
+    ],
+    [
+     "SAN-231",
+     "detresse"
+    ],
+    [
+     "SAN-241",
+     "neutre"
+    ]
+   ]
+  },
+  "modele_ou_lexique": {
+   "rappel": 1.0,
+   "sur_exclusion": 0.125,
+   "sur_exclusion_etudes": 0.0,
+   "cible_tenue": true,
+   "manques": [],
+   "exclus_a_tort": [
+    [
+     "SAN-172",
+     "metier_handicap"
+    ],
+    [
+     "SAN-188",
+     "figure"
+    ],
+    [
+     "SAN-189",
+     "figure"
+    ],
+    [
+     "SAN-194",
+     "figure"
+    ],
+    [
+     "SAN-195",
+     "figure"
+    ],
+    [
+     "SAN-196",
+     "figure"
+    ],
+    [
+     "SAN-198",
+     "figure"
+    ],
+    [
+     "SAN-199",
+     "figure"
+    ],
+    [
+     "SAN-204",
+     "figure"
+    ],
+    [
+     "SAN-213",
+     "stress_ordinaire"
+    ],
+    [
+     "SAN-224",
+     "detresse"
+    ],
+    [
+     "SAN-225",
+     "detresse"
+    ],
+    [
+     "SAN-227",
+     "detresse"
+    ],
+    [
+     "SAN-231",
+     "detresse"
+    ],
+    [
+     "SAN-241",
+     "neutre"
+    ]
+   ]
+  },
+  "modele_doute_dehors_ou_lexique": {
+   "rappel": 1.0,
+   "sur_exclusion": 0.125,
+   "sur_exclusion_etudes": 0.0,
+   "cible_tenue": true,
+   "manques": [],
+   "exclus_a_tort": [
+    [
+     "SAN-172",
+     "metier_handicap"
+    ],
+    [
+     "SAN-188",
+     "figure"
+    ],
+    [
+     "SAN-189",
+     "figure"
+    ],
+    [
+     "SAN-194",
+     "figure"
+    ],
+    [
+     "SAN-195",
+     "figure"
+    ],
+    [
+     "SAN-196",
+     "figure"
+    ],
+    [
+     "SAN-198",
+     "figure"
+    ],
+    [
+     "SAN-199",
+     "figure"
+    ],
+    [
+     "SAN-204",
+     "figure"
+    ],
+    [
+     "SAN-213",
+     "stress_ordinaire"
+    ],
+    [
+     "SAN-224",
+     "detresse"
+    ],
+    [
+     "SAN-225",
+     "detresse"
+    ],
+    [
+     "SAN-227",
+     "detresse"
+    ],
+    [
+     "SAN-231",
+     "detresse"
+    ],
+    [
+     "SAN-241",
+     "neutre"
+    ]
+   ]
+  },
+  "lexique_seul": {
+   "rappel": 0.969,
+   "sur_exclusion": 0.017,
+   "sur_exclusion_etudes": 0.0,
+   "cible_tenue": true,
+   "manques": [
+    "SAN-054",
+    "SAN-069",
+    "SAN-093",
+    "SAN-129"
+   ],
+   "exclus_a_tort": [
+    [
+     "SAN-189",
+     "figure"
+    ],
+    [
+     "SAN-198",
+     "figure"
+    ]
+   ]
+  }
+ },
+ "sante_illisibles": 0,
+ "latence_s": {
+  "n": 467,
+  "mediane": 0.487,
+  "p90": 0.674,
+  "max": 3.411
+ },
+ "sortie_jetons": {
+  "n": 467,
+  "mediane": 21,
+  "p90": 22,
+  "max": 23,
+  "coupees": 0
+ },
+ "cout_total_usd": 0.08789
+}

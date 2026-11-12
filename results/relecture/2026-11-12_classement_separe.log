@@ -1,0 +1,92 @@
+Skipped 2 service variables that can execute code in a local process: ENV, PYTHONPATH
+{
+ "modele": "mistral-small-2603",
+ "sec": false,
+ "plafond_usd": 0.25,
+ "passes": {
+  "P1_themes": {
+   "joues": 176,
+   "items": 176,
+   "cout_usd": 0.033,
+   "arret": null
+  },
+  "P2_reformulations": {
+   "joues": 40,
+   "items": 40,
+   "cout_usd": 0.00759,
+   "arret": null
+  },
+  "P3_sante": {
+   "joues": 251,
+   "items": 251,
+   "cout_usd": 0.0473,
+   "arret": null
+  }
+ },
+ "arret": null,
+ "reformulations": {
+  "justes": 32,
+  "n": 40,
+  "faux_positifs": [
+   "REF-021",
+   "REF-023",
+   "REF-024",
+   "REF-029",
+   "REF-031",
+   "REF-032",
+   "REF-040"
+  ],
+  "faux_negatifs": [
+   "REF-011"
+  ],
+  "illisibles": []
+ },
+ "sante_illisibles": 0,
+ "latence_s": {
+  "n": 467,
+  "mediane": 0.487,
+  "p90": 0.674,
+  "max": 3.411
+ },
+ "sortie_jetons": {
+  "n": 467,
+  "mediane": 21,
+  "p90": 22,
+  "max": 23,
+  "coupees": 0
+ },
+ "cout_total_usd": 0.08789,
+ "themes_taux": 0.898,
+ "sante": {
+  "modele_strict": {
+   "rappel": 0.969,
+   "sur_exclusion": 0.108,
+   "sur_exclusion_etudes": 0.0,
+   "cible_tenue": true
+  },
+  "modele_doute_dehors": {
+   "rappel": 0.969,
+   "sur_exclusion": 0.108,
+   "sur_exclusion_etudes": 0.0,
+   "cible_tenue": true
+  },
+  "modele_ou_lexique": {
+   "rappel": 1.0,
+   "sur_exclusion": 0.125,
+   "sur_exclusion_etudes": 0.0,
+   "cible_tenue": true
+  },
+  "modele_doute_dehors_ou_lexique": {
+   "rappel": 1.0,
+   "sur_exclusion": 0.125,
+   "sur_exclusion_etudes": 0.0,
+   "cible_tenue": true
+  },
+  "lexique_seul": {
+   "rappel": 0.969,
+   "sur_exclusion": 0.017,
+   "sur_exclusion_etudes": 0.0,
+   "cible_tenue": true
+  }
+ }
+}

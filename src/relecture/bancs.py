@@ -47,15 +47,17 @@ def present(passage: str, texte: str | None, casse: bool = False) -> bool:
     return False
 
 
-def mesurer_caviardage(cas: list[dict] | None = None) -> dict:
+def mesurer_caviardage(cas: list[dict] | None = None, fonction=None) -> dict:
+    """`fonction(question, reponse)` rend un `Caviardage` ; par défaut, les règles seules."""
     cas = cas if cas is not None else lire("caviardage.jsonl")
+    fonction = fonction or caviarder
     if not cas:
         raise BancVide("caviardage")
     total, fuites = Counter(), Counter()
     garder_total, garder_perdus = Counter(), Counter()
     detail = defaultdict(list)
     for c in cas:
-        r = caviarder(c["question"], c.get("reponse"))
+        r = fonction(c["question"], c.get("reponse"))
         sorties = [(c["question"], r.question), (c.get("reponse"), r.reponse)]
         for item in c["retirer"]:
             total[item["etiquette"]] += 1

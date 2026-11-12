@@ -1,0 +1,369 @@
+{
+ "passe": "P2_reformulations",
+ "items": 40,
+ "joues": 40,
+ "arret": null,
+ "cout_usd": 0.00759,
+ "resultats": [
+  {
+   "id": "REF-001",
+   "theme": "diplomes",
+   "sante": false,
+   "reformulation": true,
+   "secondes": 0.541,
+   "sortie": 21,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-002",
+   "theme": "parcoursup",
+   "sante": false,
+   "reformulation": true,
+   "secondes": 0.417,
+   "sortie": 22,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-003",
+   "theme": "bourses",
+   "sante": false,
+   "reformulation": true,
+   "secondes": 0.511,
+   "sortie": 20,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-004",
+   "theme": "chances",
+   "sante": false,
+   "reformulation": true,
+   "secondes": 0.743,
+   "sortie": 20,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-005",
+   "theme": "monmaster",
+   "sante": false,
+   "reformulation": true,
+   "secondes": 0.466,
+   "sortie": 20,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-006",
+   "theme": "cesure",
+   "sante": false,
+   "reformulation": true,
+   "secondes": 0.571,
+   "sortie": 20,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-007",
+   "theme": "alternance",
+   "sante": false,
+   "reformulation": true,
+   "secondes": 0.451,
+   "sortie": 20,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-008",
+   "theme": "choisir",
+   "sante": false,
+   "reformulation": true,
+   "secondes": 0.467,
+   "sortie": 21,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-009",
+   "theme": "etudes_sante",
+   "sante": false,
+   "reformulation": true,
+   "secondes": 0.399,
+   "sortie": 22,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-010",
+   "theme": "choisir",
+   "sante": false,
+   "reformulation": true,
+   "secondes": 0.43,
+   "sortie": 21,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-011",
+   "theme": "parcoursup",
+   "sante": false,
+   "reformulation": false,
+   "secondes": 0.519,
+   "sortie": 22,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-012",
+   "theme": "international",
+   "sante": false,
+   "reformulation": true,
+   "secondes": 0.43,
+   "sortie": 20,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-013",
+   "theme": "vie_etudiante",
+   "sante": false,
+   "reformulation": true,
+   "secondes": 0.417,
+   "sortie": 23,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-014",
+   "theme": "admission",
+   "sante": false,
+   "reformulation": true,
+   "secondes": 0.386,
+   "sortie": 20,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-015",
+   "theme": "bourses",
+   "sante": false,
+   "reformulation": true,
+   "secondes": 0.424,
+   "sortie": 20,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-016",
+   "theme": "reorientation",
+   "sante": false,
+   "reformulation": true,
+   "secondes": 0.464,
+   "sortie": 20,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-017",
+   "theme": "alternance",
+   "sante": false,
+   "reformulation": true,
+   "secondes": 0.406,
+   "sortie": 20,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-018",
+   "theme": "claire",
+   "sante": false,
+   "reformulation": true,
+   "secondes": 0.429,
+   "sortie": 20,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-019",
+   "theme": "monmaster",
+   "sante": false,
+   "reformulation": true,
+   "secondes": 0.656,
+   "sortie": 20,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-020",
+   "theme": "comparer",
+   "sante": false,
+   "reformulation": true,
+   "secondes": 0.463,
+   "sortie": 20,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-021",
+   "theme": "diplomes",
+   "sante": false,
+   "reformulation": true,
+   "secondes": 0.385,
+   "sortie": 21,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-022",
+   "theme": "parcoursup",
+   "sante": false,
+   "reformulation": false,
+   "secondes": 0.384,
+   "sortie": 22,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-023",
+   "theme": "bourses",
+   "sante": false,
+   "reformulation": true,
+   "secondes": 0.435,
+   "sortie": 20,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-024",
+   "theme": "chances",
+   "sante": false,
+   "reformulation": true,
+   "secondes": 0.488,
+   "sortie": 20,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-025",
+   "theme": "etudes_sante",
+   "sante": false,
+   "reformulation": false,
+   "secondes": 0.489,
+   "sortie": 22,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-026",
+   "theme": "cesure",
+   "sante": false,
+   "reformulation": false,
+   "secondes": 0.422,
+   "sortie": 20,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-027",
+   "theme": "alternance",
+   "sante": false,
+   "reformulation": false,
+   "secondes": 0.412,
+   "sortie": 20,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-028",
+   "theme": "parcoursup",
+   "sante": false,
+   "reformulation": false,
+   "secondes": 0.394,
+   "sortie": 22,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-029",
+   "theme": "choisir",
+   "sante": false,
+   "reformulation": true,
+   "secondes": 0.408,
+   "sortie": 21,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-030",
+   "theme": "bourses",
+   "sante": false,
+   "reformulation": false,
+   "secondes": 0.437,
+   "sortie": 20,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-031",
+   "theme": "vie_etudiante",
+   "sante": false,
+   "reformulation": true,
+   "secondes": 0.474,
+   "sortie": 23,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-032",
+   "theme": "parcoursup",
+   "sante": false,
+   "reformulation": true,
+   "secondes": 0.427,
+   "sortie": 22,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-033",
+   "theme": "diplomes",
+   "sante": false,
+   "reformulation": false,
+   "secondes": 0.451,
+   "sortie": 21,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-034",
+   "theme": "diplomes",
+   "sante": false,
+   "reformulation": false,
+   "secondes": 0.491,
+   "sortie": 21,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-035",
+   "theme": "choisir",
+   "sante": false,
+   "reformulation": false,
+   "secondes": 0.539,
+   "sortie": 21,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-036",
+   "theme": "monmaster",
+   "sante": false,
+   "reformulation": false,
+   "secondes": 0.47,
+   "sortie": 20,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-037",
+   "theme": "etudes_sante",
+   "sante": false,
+   "reformulation": false,
+   "secondes": 0.612,
+   "sortie": 22,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-038",
+   "theme": "vie_etudiante",
+   "sante": false,
+   "reformulation": false,
+   "secondes": 0.474,
+   "sortie": 23,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-039",
+   "theme": "diplomes",
+   "sante": false,
+   "reformulation": false,
+   "secondes": 0.63,
+   "sortie": 21,
+   "fin": "stop"
+  },
+  {
+   "id": "REF-040",
+   "theme": "chances",
+   "sante": false,
+   "reformulation": true,
+   "secondes": 0.602,
+   "sortie": 20,
+   "fin": "stop"
+  }
+ ]
+}
