@@ -16,6 +16,19 @@ import os
 
 ENV_AU_DEMARRAGE = frozenset(os.environ)
 
+# B386 (docs/couverture/BACKLOG.md) : l'état du budget s'écrivait dans `data/etat/` du dépôt et s'y cumulait d'une passe à
+# l'autre (mesuré le 12/11 dans un worktree : 44,05 USD fictifs, classes en pause, tours au mur, tests rouges sans rapport
+# avec le code). Posé ici, au chargement, parce que `server._budget` lit son dossier à l'import. Une valeur déjà posée
+# par l'appelant est respectée. Le dossier jetable est retiré à la fin du processus.
+if not os.environ.get("ORIENTIA_ETAT_DIR"):
+    import atexit
+    import shutil
+    import tempfile
+
+    _ETAT_TESTS = tempfile.mkdtemp(prefix="orientia-etat-tests-")
+    os.environ["ORIENTIA_ETAT_DIR"] = _ETAT_TESTS
+    atexit.register(shutil.rmtree, _ETAT_TESTS, True)
+
 
 def reseau_autorise() -> bool:
     """Adhésion explicite aux tests qui appellent le réseau. `OFFLINE_JUDGE_TESTS=1` (CI) l'emporte toujours."""
