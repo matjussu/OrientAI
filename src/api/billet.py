@@ -56,6 +56,10 @@ class Billet:
     mode: str
     motif_pause: str | None
     sans_cerveau: bool = False
+    # Contrat v2 (A modifié, O1) : la case « Aider à améliorer Claire » effective au moment du billet. Absent : faux. Levé
+    # sur un visiteur ou un témoin : servi, jamais copié (`anomalie`).
+    relecture: bool = False
+    anomalie: str | None = None
 
 
 def etat_verification() -> dict:
@@ -119,7 +123,13 @@ def verifier(brut: str, cid: str, maintenant: float | None = None, controler_cid
         raise BilletRefuse("duree")
     if controler_cid and c["cid"] != cid:
         raise BilletRefuse("conversation")
-    return Billet(c["tour_id"], c["sujet"], c["cid"], c["classe"], c["mode"], motif, c.get("sans_cerveau") is True)
+    if "relecture" in c and type(c["relecture"]) is not bool:
+        raise BilletRefuse("forme")
+    relecture, anomalie = c.get("relecture") is True, None
+    if relecture and c["classe"] in ("sans_compte", "temoin"):
+        relecture, anomalie = False, f"relecture_{'sans_compte' if c['classe'] == 'sans_compte' else 'temoin'}"
+    return Billet(c["tour_id"], c["sujet"], c["cid"], c["classe"], c["mode"], motif, c.get("sans_cerveau") is True,
+                  relecture, anomalie)
 
 
 def signer(charge: dict, secret: str | None = None) -> str:

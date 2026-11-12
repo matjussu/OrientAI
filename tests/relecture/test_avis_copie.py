@@ -1,0 +1,190 @@
+"""Avis v2 et copie, de bout en bout sur la route (ordre 2026-11-12-1319 ; contrat v2 validé par Claudette 1 le 12/11).
+Harnais de `tests/api/test_comptes_l1.py` : pipeline et filtre doublés, aucun appel au modèle ni au site."""
+from __future__ import annotations
+
+import json
+import time
+import uuid
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+from src.api import avis, server
+from src.relecture import copie
+from src.v2.routeur import Routage
+from tests.api.test_comptes_l1 import CID, SUJET, V, charge, poster, service, Pipeline
+
+VR = json.loads(Path("docs/comptes/CONTRACT-vecteurs-relecture.json").read_text(encoding="utf-8"))
+CLASSE = Routage("in_scope", "formations", "llm", theme="chances", sante=False, reformulation=False)
+SANS_AVIS_SANTE = Routage("in_scope", "formations", "fallback_in_scope")          # filtre en panne : santé inconnue
+CRISE = Routage("urgent", "vital", "regex_vital", "Texte de crise figé", "fort")
+HORS = Routage("out_of_scope", "cuisine", "llm", "Hors de mon sujet.", theme="hors_sujet", sante=False, reformulation=False)
+Q_MAIL = "je m'appelle Léa, mon mail lea.martin@exemple.fr, la licence de psycho à Nanterre c'est accessible ?"
+
+
+@pytest.fixture(autouse=True)
+def env(monkeypatch):
+    for nom in ("ORIENTIA_API_KEY", "ORIENTIA_SABOTAGE_PROD", "ORIENTIA_BILLET", "CLAIRIERE_BILLET_SECRET_PRECEDENT",
+                "CLAIRIERE_SITE_URL", "CLAIRIERE_AVIS_SECRET", "ORIENTIA_RELECTURE", "ORIENTIA_SABOTAGE_RELECTURE"):
+        monkeypatch.delenv(nom, raising=False)
+    monkeypatch.setenv("CLAIRIERE_BILLET_SECRET", V["secrets_de_test"]["billet"])
+    monkeypatch.setenv("CLAIRIERE_COPIE_SECRET", VR["secrets_de_test"]["copie"])
+    server._rate_buckets.clear()
+
+
+class Site:
+    """Le site doublé : l'avis rend `statut_avis`, et la suite (la copie) tourne aussitôt, dans le même fil."""
+
+    def __init__(self, monkeypatch, statut_avis=200):
+        self.avis, self.copies = [], []
+        monkeypatch.setattr(avis, "envoyer", self._avis)
+        monkeypatch.setattr(copie, "envoyer", lambda corps, **_: self.copies.append(json.loads(corps)) or 204)
+        self.statut = statut_avis
+
+    def _avis(self, apres=None, **champs):
+        self.avis.append(champs)
+        if apres is not None:
+            apres(self.statut)
+
+
+def tour(monkeypatch, site, scope=CLASSE, question="Quelles licences d'info près de Lille ?", tour_id=None, svc=None, **ch):
+    tour_id = tour_id or f"tourR{uuid.uuid4().hex[:27]}"     # un billet ne sert qu'une fois (registre du serveur)
+    p = Pipeline(scope)
+    s = svc or service(p)
+    s.fabriquer = lambda: (__import__("tests.api.test_comptes_l1", fromlist=["ClientFaux"]).ClientFaux(), p)
+    monkeypatch.setattr(server, "_v2", s)
+    client = TestClient(server.app)
+    n = len(site.avis)
+    poster(client, charge(tour=tour_id, **ch), question=question)
+    for _ in range(100):
+        if len(site.avis) > n:
+            break
+        time.sleep(0.01)
+    return site.avis[-1], s, client
+
+
+# ── Avis ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+def test_eteint_avis_v1_sans_suite(monkeypatch):
+    site = Site(monkeypatch)
+    a, _, _ = tour(monkeypatch, site, relecture=True)
+    assert "v" not in a and "theme" not in a and not site.copies
+
+
+def test_comptage_avis_v2_sans_copie(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_RELECTURE", "comptage")
+    site = Site(monkeypatch)
+    a, _, _ = tour(monkeypatch, site, relecture=True)
+    assert a["v"] == 2 and a["theme"] == "chances" and a["sante_ecartee"] is False and a["outils"] == []
+    assert a["fiches_lues"] == 0 and a["rien_trouve"] is False and a["reformulation"] is False and not site.copies
+
+
+def test_e3_crise_hors_sujet(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_RELECTURE", "comptage")
+    a, _, _ = tour(monkeypatch, Site(monkeypatch), CRISE)
+    assert a["theme"] == "hors_sujet" and a["sensible"] is True and a["outils"] == []
+
+
+@pytest.mark.parametrize("v", [x for x in VR["avis"] if x["comptage"]], ids=lambda v: v["id"])
+def test_corps_des_vecteurs_d_avis_reproduit(v):
+    """Le moteur écrit les corps v2 valides du contrat à l'octet."""
+    assert avis.corps_avis(**json.loads(v["corps"])) == v["corps"]
+
+
+# ── Copie ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+def test_copie_part_caviardee_quand_tout_tient(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_RELECTURE", "copie")
+    site = Site(monkeypatch)
+    tour(monkeypatch, site, question=Q_MAIL, relecture=True)
+    assert len(site.copies) == 1
+    c = site.copies[0]
+    cles_cp1 = set(json.loads(next(x for x in VR["copies"] if x["id"] == "CP1")["corps"]))
+    assert set(c) == cles_cp1 and "lea.martin" not in json.dumps(c) and "[e-mail]" in c["question"]
+    assert "[prénom]" in c["question"] and "Nanterre" in c["question"] and c["reponse"] == "Réponse du cerveau."
+
+
+@pytest.mark.parametrize("cas, kw, scope, question, statut", [
+    ("bit relecture faux", {"relecture": False}, CLASSE, Q_MAIL, 200),
+    ("bit absent", {}, CLASSE, Q_MAIL, 200),
+    ("visiteur", {"relecture": True, "classe": "sans_compte", "mode": "quota"}, CLASSE, Q_MAIL, 200),
+    ("santé par le lexique", {"relecture": True}, CLASSE, "je suis dyslexique, une licence de droit c'est possible ?", 200),
+    ("santé inconnue (filtre en panne)", {"relecture": True}, SANS_AVIS_SANTE, Q_MAIL, 200),
+    ("crise", {"relecture": True}, CRISE, "je pense au suicide", 200),
+    ("avis refusé", {"relecture": True}, CLASSE, Q_MAIL, 400),
+    ("avis perdu", {"relecture": True}, CLASSE, Q_MAIL, None),
+])
+def test_copie_ne_part_pas(monkeypatch, cas, kw, scope, question, statut):
+    monkeypatch.setenv("ORIENTIA_RELECTURE", "copie")
+    site = Site(monkeypatch, statut)
+    tour(monkeypatch, site, scope, question, **kw)
+    assert not site.copies, cas
+
+
+def test_hors_sujet_court_circuite_copie(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_RELECTURE", "copie")
+    site = Site(monkeypatch)
+    tour(monkeypatch, site, HORS, "une recette de crêpes ?", relecture=True)
+    assert len(site.copies) == 1 and site.copies[0]["theme"] == "hors_sujet" and site.copies[0]["etapes"] == []
+
+
+@pytest.mark.parametrize("sabotage", [None, "souillure_oubliee"])
+def test_detresse_plus_tot_coupe_les_copies_suivantes(monkeypatch, sabotage):
+    monkeypatch.setenv("ORIENTIA_RELECTURE", "copie")
+    if sabotage:
+        monkeypatch.setenv("ORIENTIA_SABOTAGE_RELECTURE", sabotage)
+    site = Site(monkeypatch)
+    _, svc, _ = tour(monkeypatch, site, CRISE, "je pense au suicide", relecture=True)
+    a, _, _ = tour(monkeypatch, site, CLASSE, Q_MAIL, svc=svc, relecture=True)
+    assert len(site.avis) == 2 and a["fin"] == "normale" and a["sensible"] is False
+    assert bool(site.copies) is (sabotage is not None)      # levier posé : la garantie rougit
+
+
+def test_signalement_rend_le_theme(monkeypatch, tmp_path):
+    monkeypatch.setenv("ORIENTIA_SIGNALEMENTS_DIR", str(tmp_path))
+    monkeypatch.setenv("ORIENTIA_RELECTURE", "comptage")
+    site = Site(monkeypatch)
+    _, _, client = tour(monkeypatch, site, tour_id="tourR0004xxxxxxxxxxxxxxxxxxxxxxx", relecture=True)
+    corps = {"conversation_id": CID, "tour_id": "tourR0004xxxxxxxxxxxxxxxxxxxxxxx", "motif": "fausse", "detail": "",
+             "question": "q", "reponse": "r", "version": "v2v"}
+    assert client.post("/v2/signalements", json=corps).json()["theme"] == "chances"
+    assert client.post("/v2/signalements", json={**corps, "tour_id": "tourJAMAISVU0000000000000000000"}).json()["theme"] == "inconnu"
+    monkeypatch.setenv("ORIENTIA_RELECTURE", "off")
+    assert "theme" not in client.post("/v2/signalements", json={**corps, "tour_id": "tourAUTRE00000000000000000000000"}).json()
+
+
+def test_memoire_oublie_le_theme_apres_deux_heures():
+    t = [0.0]
+    m = copie.Memoire(horloge=lambda: t[0])
+    m.noter_theme("tour1", "bourses")
+    t[0] = copie.MEMOIRE_S - 1
+    assert m.theme("tour1") == "bourses"
+    t[0] = copie.MEMOIRE_S + 1
+    assert m.theme("tour1") == "inconnu"
+
+
+@pytest.mark.parametrize("cas", VR["envois"], ids=lambda c: c["cas"])
+def test_table_des_envois(cas):
+    args = {k: cas[k] for k in ("variable", "secret", "relecture", "classe", "fin", "court_circuit", "sensible", "sante",
+                                "souillee_avant", "erreur", "avis")}
+    assert copie.doit_copier(**args) is cas["copie"]
+
+
+def test_copie_trop_grosse_ne_part_pas():
+    assert copie.preparer("t", "q", "x" * (copie.MAX_OCTETS + 1), {}, "choisir", False, False, 0.1, 1.0, "v2v") is None
+
+
+# ── Falsification ──────────────────────────────────────────────────────────────────────────────────────────────────
+def test_falsification_copie_sans_condition(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_RELECTURE", "copie")
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_RELECTURE", "copie_sans_condition")
+    site = Site(monkeypatch)
+    tour(monkeypatch, site, question=Q_MAIL, relecture=False)
+    assert site.copies
+
+
+def test_falsification_copie_brute(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_RELECTURE", "copie")
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_RELECTURE", "copie_brute")
+    site = Site(monkeypatch)
+    tour(monkeypatch, site, question=Q_MAIL, relecture=True)
+    assert "lea.martin@exemple.fr" in site.copies[0]["question"]

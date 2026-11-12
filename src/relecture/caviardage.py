@@ -71,6 +71,7 @@ class Caviardage:
     retraits: dict = field(default_factory=dict)
     passages_question: list = field(default_factory=list)
     passages_reponse: list = field(default_factory=list)
+    connus: list = field(default_factory=list)      # (passage, étiquette) retirés : d'autres textes du tour les suivent
 
 
 def _r(motif: str) -> re.Pattern:
@@ -504,4 +505,12 @@ def caviarder(question: str, reponse: str | None = None) -> Caviardage:
     retraits = {e: 0 for e in ETIQUETTES}
     for p in pq + pr:
         retraits[p.etiquette] += 1
-    return Caviardage(_remplacer(question, pq), _remplacer(reponse, pr) if reponse else reponse, retraits, pq, pr)
+    return Caviardage(_remplacer(question, pq), _remplacer(reponse, pr) if reponse else reponse, retraits, pq, pr, connus)
+
+
+def suivre(texte: str, connus: list[tuple[str, str]]) -> str:
+    """Un autre texte du même tour (argument d'un outil) : ses règles, plus tout ce qui a été retiré de la question et
+    de la réponse."""
+    if not texte:
+        return texte
+    return _remplacer(texte, _suivre(texte, connus, reperer(texte)))

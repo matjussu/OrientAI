@@ -1026,14 +1026,13 @@
    }
   },
   {
-   "cas": "ORIENTIA_RELECTURE=off : aucun thème classé, la clé est quand même là",
+   "cas": "ORIENTIA_RELECTURE=off : la réponse du contrat C3, sans la clé theme (fusion neutre)",
    "tour_id": "tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
    "theme_au_tour": null,
    "age_s": 30,
    "statut": 201,
    "reponse": {
-    "id": "<uuid>",
-    "theme": "inconnu"
+    "id": "<uuid>"
    }
   }
  ],

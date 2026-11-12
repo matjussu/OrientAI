@@ -446,6 +446,8 @@ class ServiceV2:
     verificateur: dict = field(default_factory=lambda: {"demande": "actif", "mode": "actif", "anomalie": None})
     # Limite du tour (`src/api/limite_tour.py`, `choix()`), lue au démarrage ; 120 s et 150 s par défaut.
     limite: dict = field(default_factory=lambda: {"demande": None, "echeance_s": 120.0, "route_s": 150.0, "anomalie": None})
+    # Comptage et copies (ordre 2026-11-12-1319) : conversations souillées et thème des tours, 2 h, en mémoire seulement.
+    relecture: Any = field(default_factory=lambda: __import__("src.relecture.copie", fromlist=["Memoire"]).Memoire())
     _local: threading.local = field(default_factory=threading.local)
     _occupees: set = field(default_factory=set)
     _sujets: set = field(default_factory=set)
@@ -583,6 +585,8 @@ class Tour:
     texte_envoye: bool = False  # la trame de la réponse est partie : un élève parti ensuite l'a reçue (décision 14329)
     erreur: str | None = None
     avis_parti: bool = False
+    question: str | None = None     # pour la copie (contrat v2, C) : jamais écrite, oubliée avec le tour
+    texte_lu: str | None = None     # le texte de la trame `token`, tel que l'élève l'a lu
     scope: Any = None           # ce que le filtre a dit, noté par la garde : survit à un tour qui casse sans trace
 
 
@@ -595,6 +599,8 @@ class ContexteTour:
     tour_id: str | None = None
     avec_billet: bool = False
     sans_cerveau: bool = False
+    relecture: bool = False         # bit du billet, déjà ramené à faux pour un visiteur ou un témoin (contrat v2, O1)
+    classe: str | None = None
 
 
 # Historique repris après une perte d'état : 6 messages de 9 000 caractères font 54 000 caractères d'entrée par appel, pour
@@ -647,12 +653,48 @@ def tenter_avis(service: ServiceV2, tour: Tour, cid: str, force_quitte: bool = F
         r = tour.tache.result()[0] if not tour.tache.cancelled() and exc is None else {}
         # Une panne après une détresse reste sensible : `PanneModele` garde la trace (lot C, pipeline.repondre).
         trace = r.get("trace") or getattr(exc, "trace", None) or {}
-        avis.envoyer(tour_id=c.tour_id, sujet=c.sujet, fin=tour.fin, court_circuit=bool(trace.get("court_circuit")),
-                     erreur=tour.erreur, secours=trace.get("secours") or "aucun", sensible=garde_filtre.sensible(trace, tour.scope),
-                     texte_envoye=tour.texte_envoye,
-                     cout_usd=tour.cout_usd, version=VERSION, latence_s=round(time.perf_counter() - tour.t0, 2))
+        champs = dict(tour_id=c.tour_id, sujet=c.sujet, fin=tour.fin, court_circuit=bool(trace.get("court_circuit")),
+                      erreur=tour.erreur, secours=trace.get("secours") or "aucun", sensible=garde_filtre.sensible(trace, tour.scope),
+                      texte_envoye=tour.texte_envoye,
+                      cout_usd=tour.cout_usd, version=VERSION, latence_s=round(time.perf_counter() - tour.t0, 2))
+        apres = None
+        from src.v2.routeur import etat_relecture
+        etat = etat_relecture()["etat"]
+        if etat != "off":
+            apres = _relecture(service, tour, cid, trace, champs, etat)
+        avis.envoyer(apres=apres, **champs)
     except Exception:  # noqa: BLE001 (le site solde en panne après 10 minutes : jamais fatal)
         logger.exception("v2 : avis non envoyé (%s)", c.tour_id)
+
+
+def _relecture(service: ServiceV2, tour: Tour, cid: str, trace: dict, champs: dict, etat: str):
+    """Ajoute à `champs` (avis) les champs v2 du comptage, note le thème et la souillure de la conversation, et rend la
+    suite de l'avis : la copie, envoyée seulement si l'avis est rendu 200 et que toutes les conditions tiennent."""
+    from src.relecture import comptage, copie
+    c = tour.contexte
+    v2 = comptage.champs_v2(trace, tour.scope, tour.question or "", tour.fin, champs["court_circuit"], champs["sensible"])
+    champs.update(v=2, **v2)
+    service.relecture.noter_theme(c.tour_id, v2["theme"])
+    conversation = f"{c.sujet}:{cid}" if c.sujet else cid
+    souillee_avant = service.relecture.souillee(conversation)
+    # Dans le doute, rien : un tour répondu sans avis du modèle sur la santé (filtre en panne) compte comme une santé.
+    sante = v2["sante_ecartee"] or (not champs["court_circuit"] and getattr(tour.scope, "sante", None) is None)
+    if champs["sensible"] or v2["sante_ecartee"]:
+        service.relecture.souiller(conversation)
+    if etat != "copie":
+        return None
+    question, texte_lu, theme = tour.question or "", tour.texte_lu or "", v2["theme"]
+
+    def suite(statut):
+        if not copie.doit_copier(etat, bool(os.environ.get("CLAIRIERE_COPIE_SECRET")), c.relecture, c.classe or "sans_compte",
+                                 champs["fin"], champs["court_circuit"], champs["sensible"], sante, souillee_avant,
+                                 champs["erreur"], statut) or theme is None or not texte_lu:
+            return
+        corps = copie.preparer(c.tour_id, question, texte_lu, trace, theme, v2["rien_trouve"], v2["reformulation"],
+                               champs["cout_usd"], champs["latence_s"], VERSION)
+        if corps is not None:
+            copie.envoyer(corps)
+    return suite
 
 
 def lancer(service: ServiceV2, question: str, cid: str, history: list[dict] | None, contexte: ContexteTour | None = None) -> Tour:
@@ -667,7 +709,7 @@ def lancer(service: ServiceV2, question: str, cid: str, history: list[dict] | No
         e = e if isinstance(e, dict) else {"moment": "debut", "texte": e}
         loop.call_soon_threadsafe(file.put_nowait, ("etape", e))
 
-    tour = Tour(tache=None, file=file, t0=time.perf_counter(), contexte=contexte)
+    tour = Tour(tache=None, file=file, t0=time.perf_counter(), contexte=contexte, question=question)
     mode = contexte.reservation.mode if contexte is not None else "complet"
 
     def travail():
@@ -806,6 +848,7 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
             yield trame(bloc)
         # Avant le `yield`, comme `tour.fin` plus bas : le générateur peut se refermer à cet endroit même, une fois la trame livrée.
         tour.texte_envoye = _sabotage() != "texte_non_note"
+        tour.texte_lu = texte
         yield trame({"type": "token", "content": texte})
         if bloc and _sabotage() == "formations_apres_token":
             yield trame(bloc)

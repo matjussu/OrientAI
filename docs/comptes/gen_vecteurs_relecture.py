@@ -258,8 +258,8 @@ def signalements() -> list[dict]:
          "age_s": MEMOIRE_THEME_S + 1, "statut": 201, "reponse": {"id": "<uuid>", "theme": "inconnu"}},
         {"cas": "tour jamais vu (redémarrage du moteur entre le tour et le signalement)", "tour_id": "tourZZZZZZZZZZZZZZZZZZZZZZZZZZZZ",
          "theme_au_tour": None, "age_s": 30, "statut": 201, "reponse": {"id": "<uuid>", "theme": "inconnu"}},
-        {"cas": "ORIENTIA_RELECTURE=off : aucun thème classé, la clé est quand même là", "tour_id": TOUR, "theme_au_tour": None,
-         "age_s": 30, "statut": 201, "reponse": {"id": "<uuid>", "theme": "inconnu"}},
+        {"cas": "ORIENTIA_RELECTURE=off : la réponse du contrat C3, sans la clé theme (fusion neutre)", "tour_id": TOUR,
+         "theme_au_tour": None, "age_s": 30, "statut": 201, "reponse": {"id": "<uuid>"}},
     ]
 
 
