@@ -9,7 +9,8 @@ travail : les tests du dépôt contrôlent la forme utile (`tests/relecture/`).
 | Fichier | Cas | Ce qu'il juge | Mesure |
 |---|---|---|---|
 | `caviardage.jsonl` | 300 (427 passages à retirer, 673 à garder dont 450 formations) | `src/relecture/caviardage.py` | `python -m src.relecture.bancs caviardage` |
-| `caviardage_temoin.jsonl` | 150 (182 à retirer, 331 à garder dont 198 formations), second rédacteur | idem, **jamais lu** : le juge | `mesurer_caviardage(lire("caviardage_temoin.jsonl"))` |
+| `caviardage_temoin.jsonl` | 150 (182 à retirer, 331 à garder dont 198 formations), second rédacteur | idem ; **lu depuis le 12/11** (mise au point des pistes) | `mesurer_caviardage(lire("caviardage_temoin.jsonl"))` |
+| `caviardage_temoin3.jsonl` | 150 (196 à retirer, 393 à garder dont 208 formations), troisième rédacteur | mesures finales des pistes ; **échecs forts lus** (e-mail, numéro, adresse) le 12/11, le reste jamais lu | idem |
 | `sante.jsonl` | 251 (131 à écarter, 120 à garder) | `src/relecture/sante.py` | `python -m src.relecture.bancs sante` |
 | `themes.jsonl` | 176 (11 par thème, 32 cas limites annotés) | le classement du routeur (lot 1, à venir) | sur go, appels payants |
 | `reformulations.jsonl` | 40 paires (20 vraies, 20 fausses) | idem | idem |
@@ -58,3 +59,11 @@ les personnes, l'établissement actuel, l'employeur et la date de naissance atte
 - Caviardage : un établissement nommé est retiré s'il est l'**actuel** de l'élève et gardé s'il est une cible (même
   lycée des deux côtés : « lycée Jean-Jaurès », « lycée Kléber », « Henri-IV »). L'année de naissance seule n'est pas
   traitée par le banc ; les règles la gardent (comme l'âge).
+
+## Banc n°3 et suite (12/11, soir)
+
+Mesuré une fois en agrégé (règles, piste 1, piste 2 : `results/relecture/2026-11-12_caviardage_pistes/RAPPORT.md`). Puis,
+sur décision de Jarvis, ses seuls échecs FORTS ont été lus pour corriger les règles : « chez » comme arobase, numéro
+dicté en lettres, « boulvard », « hameau des X » (l'article « de » essayé avant « des »). Après correction, 0 fuite forte
+sur les trois bancs. Le banc n°3 ne juge donc plus les identifiants forts : un banc n°4 neuf, d'un quatrième rédacteur,
+centré sur eux, valide avant tout allumage.

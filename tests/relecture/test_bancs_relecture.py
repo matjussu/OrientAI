@@ -143,3 +143,20 @@ def test_falsification_sante_partout(monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_RELECTURE", "sante_partout")
     m = bancs.mesurer_sante()
     assert m["sur_exclusion"] > PLANCHER_SANTE_SUR_EXCLUSION and m["sur_exclusion_etudes_sante"] > 0
+
+
+@pytest.mark.parametrize("texte, attendu", [
+    ("écrivez-moi à amandine point roux chez exemple point fr : merci", "[e-mail]"),
+    ("mon numéro parcoursup c'est un deux trois quatre cinq six sept et je sais pas", "c'est [numéro] et je"),
+    ("j'habite 22 boulvard de la liberté 13003 marseille", "[adresse] [adresse] marseille"),
+    ("On est au hameau des Chazelles, 43170, à 40 km", "au [adresse], [adresse], à 40 km"),
+])
+def test_familles_corrigees_sur_le_banc_3(texte, attendu):
+    """Familles d'échecs forts lues sur le banc n°3 (12/11), corrigées par règles."""
+    assert attendu in caviarder(texte).question
+
+
+@pytest.mark.parametrize("texte", ["je travaille chez Renault depuis un an", "le numéro vingt et un de la liste",
+                                   "la fac de Lyon, en licence de droit"])
+def test_familles_corrigees_sans_exces(texte):
+    assert caviarder(texte).question.count("[") <= (1 if "Renault" in texte else 0)

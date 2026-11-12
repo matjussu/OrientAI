@@ -82,7 +82,8 @@ def _r(motif: str) -> re.Pattern:
 L = r"[a-z0-9]"
 MOT = r"[a-z][a-z0-9'_-]*"
 
-AROBASE = r"(?:@|\(\s*(?:at|arr?obase|arobaz)\s*\)|\[\s*at\s*\]|\b(?:at|arr?obase|arobaz)\b)"
+# « chez » ne vaut arobase que suivi d'un domaine et d'une extension (« amandine point roux chez exemple point fr »).
+AROBASE = r"(?:@|\(\s*(?:at|arr?obase|arobaz)\s*\)|\[\s*at\s*\]|\b(?:at|arr?obase|arobaz|chez)\b)"
 POINT = r"(?:\.|\(\s*(?:point|dot)\s*\)|\[\s*(?:point|dot)\s*\]|\b(?:point|dot)\b)"
 TLD = r"(?:fr|com|net|org|eu|io|be|ch|ca|info|edu|gouv)\b"
 EMAIL = [_r(r"[\w.+-]+\s?@\s?[\w-]+(?:\.[\w-]+)+"),
@@ -109,6 +110,9 @@ NUMERO = [_r(r"(?<![\w])\d{10}[a-z](?![\w])"), _r(r"(?<![\w])\d{9}[a-z]{2}(?![\w
 NUMERO_CONTEXTE = _r(r"\b(?:numero|num|n°|no|ine|matricule|identifiant|dossier|candidat|convocation|carte d'etudiant)\b"
                      r"[^.!?\n]{0,45}?(?<![\w])([a-z]{0,3}-?\d[\d -]{2,18}\d[a-z]{0,2})(?![\w])"
                      r"(?!\s*(?:points?|pts|€|euros?|/\s*20|sur \d|places?|candidats?|ans?\b|%))")
+# « mon numéro parcoursup c'est un deux trois quatre cinq six sept » : un numéro dicté en lettres.
+NUMERO_LETTRES = _r(r"\b(?:numero|num|n°|no|ine|matricule|identifiant|dossier|candidat)\b[^.!?\n]{0,30}?"
+                    rf"((?:\b{_NOMBRES}(?:-{_NOMBRES})*\b[ ,]*){{4,}})")
 # Une suite d'au moins 7 chiffres n'est ni une note ni une année ni un nombre de places : un numéro, sauf montant.
 NUMERO_LONG = _r(r"(?<!\d)(?<!\d[.,])\d{7,}(?!\d|[.,]\d)(?!\s*(?:€|euros?|eur\b|k€))")
 
@@ -119,7 +123,7 @@ DATE_NAISSANCE = [_r(rf"\b(?:nee?s?|naissance|ddn|anniv(?:ersaire)?)\b[^.\n]{{0,
                   _r(r"(?<![\d/.-])\d{1,2}\s*[/.-]\s*\d{1,2}\s*[/.-]\s*(?:19[5-9]\d|200\d|201[0-6])(?![\d/.-])"),
                   _r(rf"\b\d{{1,2}}(?:er)?\s+{MOIS}\s+(?:19[5-9]\d|200\d|201[0-6])\b")]
 
-VOIES = (r"(?:rue|r\.|avenue|promenade|prom\.|av\.?|boulevard|bd|allee|impasse|imp\.?|chemin|place|route|rte|quai|cours|square|residence|"
+VOIES = (r"(?:rue|r\.|avenue|promenade|prom\.|boul(?:e)?var?d?|bvd|bld|av\.?|boulevard|bd|allee|impasse|imp\.?|chemin|place|route|rte|quai|cours|square|residence|"
          r"cite|lotissement|hameau|lieu[- ]dit|chaussee|passage|sentier|faubourg|fbg|rond[- ]point|parvis|esplanade|ruelle|"
          r"montee|traverse|domaine|villa|clos|mail|levee|cour)")
 # Les mots qui arrêtent un nom (de rue, d'établissement, de personne).
@@ -136,7 +140,8 @@ PARTICULES = frozenset(("de", "du", "des", "d'", "la", "le", "l'", "saint", "sai
 # Sans numéro : une voie suivie d'un nom à majuscule (« Lotissement Les Chênes », « route de Vire »), ou ce qui suit
 # « Adresse : » ou « Domicile : ».
 ADRESSE_SANS_NUMERO = _r(r"\b(?:lotissement|lieu[- ]dit|hameau|residence|cite|ferme|domaine|mas|chemin|route|impasse|allee|"
-                         r"rue|avenue|boulevard|place|quai|square|villa|clos)\s+(?:(?:de|du|des|de la|de l'|d'|les|le|la|l')\s*)?")
+                         r"rue|avenue|boulevard|place|quai|square|villa|clos)\s+(?:(?:de la|de l'|des|du|de|d'|les|le|la|l')(?<=')|"
+                         r"(?:de la|des|du|de|les|le|la)\b\s*)?")
 ADRESSE_FORMULAIRE = _r(r"\b(?:adresse|domicile)\s*(?::|=)\s*")
 ADRESSE = [_r(rf"(?<![\d,.])\d{{1,4}}\s?(?:bis|ter|b)?\s*,?\s+{VOIES}(?![a-z0-9])"),
            _r(rf"\b(?:habite|habitons|habitent|vis|vit|vivons|domicil\w*|adresse|loge|logee?)\b[^.\n]{{0,15}}?\b{VOIES}(?![a-z0-9])"),
@@ -327,6 +332,9 @@ def reperer(texte: str) -> list[Passage]:
     for m in NUMERO_CONTEXTE.finditer(plie):
         if sum(c.isdigit() for c in m.group(1)) >= 4:
             ajouter(m.start(1), m.end(1), "numero")
+    for m in NUMERO_LETTRES.finditer(plie):
+        fin = m.start(1) + len(re.sub(r"(?:[ ,]+et)?[ ,]*$", "", m.group(1)))    # « et » final : la phrase continue
+        ajouter(m.start(1), fin, "numero")
     for m in NUMERO_LONG.finditer(plie):
         ajouter(m.start(), m.end(), "numero")
     for m in DATE_NAISSANCE[0].finditer(plie):
