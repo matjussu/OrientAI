@@ -28,6 +28,7 @@ Leviers de falsification (règle 9), `ORIENTIA_SABOTAGE_PROD`, jamais posés en 
 from __future__ import annotations
 
 import asyncio
+import functools
 import hmac
 import json
 import logging
@@ -305,10 +306,24 @@ async def health() -> HealthResponse:
 
 
 def _sante_relecture() -> dict:
-    """Ce qui est servi, pas ce qui est demandé : une valeur inconnue s'y lit `off` avec son anomalie (contrat v2, O3)."""
+    """Ce qui est servi, pas ce qui est demandé : une valeur inconnue s'y lit `off` avec son anomalie (contrat v2, O3).
+    Empreintes (demande de Jarvis du 12/11) : le classement n'est pas le cerveau servi, mais il porte la garantie santé
+    des copies ; on doit toujours savoir quel code et quelle consigne ont filtré."""
     from src.relecture.classement import etat_relecture
     e = etat_relecture()
-    return {"etat": e["etat"], "anomalie": e["anomalie"], "secret_copie": bool(os.environ.get("CLAIRIERE_COPIE_SECRET"))}
+    return {"etat": e["etat"], "anomalie": e["anomalie"], "secret_copie": bool(os.environ.get("CLAIRIERE_COPIE_SECRET")),
+            **_empreintes_relecture()}
+
+
+@functools.lru_cache(maxsize=1)
+def _empreintes_relecture() -> dict:
+    """Calculées une fois : le code ne change pas pendant que le processus tourne. Même calcul que `src_v2_sha`."""
+    import hashlib
+
+    from src.api.v2 import RACINE as RACINE_V2, sha_src_v2
+    from src.relecture.classement import CONSIGNE
+    return {"src_relecture_sha": sha_src_v2(RACINE_V2 / "src/relecture"),
+            "consigne_classement_sha": hashlib.sha256(CONSIGNE.encode("utf-8")).hexdigest()[:12]}
 
 
 @app.post("/answer", status_code=410)

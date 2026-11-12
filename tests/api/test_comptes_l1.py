@@ -869,7 +869,9 @@ def test_health_ajoute_en_dernier(monkeypatch):
     corps = client.get("/health").json()
     cles = list(corps)
     assert cles[-3:] == ["budget", "billet", "relecture"] and cles.index("v2") < cles.index("mistral_cle") < cles.index("budget")
-    assert corps["relecture"] == {"etat": "off", "anomalie": None, "secret_copie": False}
+    rel = corps["relecture"]
+    assert {k: rel[k] for k in ("etat", "anomalie", "secret_copie")} == {"etat": "off", "anomalie": None, "secret_copie": False}
+    assert len(rel["src_relecture_sha"]) == len(rel["consigne_classement_sha"]) == 12
     assert corps["budget"]["plafond_usd"] == 30.0 and corps["billet"]["etat"] == "verifie" and corps["billet"]["secret"] is True
     assert "secret-de-test" not in json.dumps(corps)
 
