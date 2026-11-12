@@ -3,9 +3,15 @@
 Ordre 2026-11-12-1319. **Rien de ce fichier n'a été joué.** Chaque étape a son témoin ; un témoin rouge arrête la
 procédure (section 4).
 
-**Principe : la fusion EST le déploiement.** Railway surveille `src/**` et déploie le commit de fusion de `main`
-(`docs/verificateur/PROCEDURE-prod-v2v.md`, section 4). Fusionner #324 met donc le code en prod, éteint : aucune variable
-à poser avant. Le comptage s'allume ensuite par une variable, un déploiement, sans code.
+**Principe, CORRIGÉ le 12/11 après la fusion de #324 : la fusion n'est le déploiement QUE si la CI GitHub passe.**
+Railway surveille `src/**` ET attend la suite de vérifications GitHub du commit (option « attendre la CI »). Mesuré le
+12/11 : la fusion de #324 (bb7e25b5) a été sautée, `skippedReason: "CI check suite failed"` (déploiement 16a7384c), parce
+que GitHub Actions ne démarre plus aucun job (« recent account payments have failed or your spending limit needs to be
+increased », annotation du job `pytest deterministe (bloquant)`). Tant que la facturation bloque Actions : aucune fusion
+ne se déploie, et le canary ne tourne pas (dernier succès le 11/11 à 06h37Z).
+
+Voie de déploiement dans ce cas, sans toucher aux réglages Railway : `railway up` depuis un contexte de build réduit
+extrait du commit de fusion (section 1 bis). Le comptage s'allume ensuite par une variable, un déploiement, sans code.
 
 `P="-p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api"` ; `H=https://orientia-api-production.up.railway.app/health`.
 
@@ -40,6 +46,21 @@ curl -s $H | jq '{v: .v2.version, sha: .v2.src_v2_sha, ok: .v2.ok, billet: .bill
 | un tour réel par le site | réponse normale ; au site, l'avis arrive en v1, aucune ligne de comptage (variable éteinte) |
 
 `src_relecture_sha` de la tête de code 3df26b17 : `cdb2f576003b` ; à relire sur la tête fusionnée si un commit de code s’ajoute.
+
+## 1 bis. Si la CI GitHub est bloquée : `railway up` depuis le commit de fusion (sur accord de Jarvis)
+
+Le contexte ne contient que ce que le `Dockerfile` copie, tiré du commit par `git archive` : l'image est celle d'un
+déploiement lancé par GitHub. Arbre entier : 1,3 Go ; contexte : 14 Mo (mesuré sur bb7e25b5).
+
+```
+D=<dossier jetable> ; rm -rf $D ; mkdir -p $D
+CHEMINS=$(git show <fusion>:Dockerfile | grep -E "^COPY " | awk '{print $2}' | sed 's:/$::' | sort -u)
+git archive <fusion> Dockerfile .dockerignore $CHEMINS | tar -x -C $D
+# témoin avant envoi : sha_src_v2($D/src/v2) == empreinte attendue ; sha_src_v2($D/src/relecture) relevé
+cd $D && railway up . $P --ci
+```
+
+Limite : ce déploiement n'a pas de `commitHash` dans Railway ; la trace est l'empreinte lue dans `/health`.
 
 ## 2. Allumer le comptage (sur go, quand la politique dit le comptage)
 
