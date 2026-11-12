@@ -19,8 +19,10 @@ import json
 import os
 import re
 
-from src.relecture.caviardage import (ARRETS, EXCLUS, PRENOMS, Caviardage, Passage, _remplacer, _sans_recouvrement,
-                                      _suivre, caviarder, plier)
+from pathlib import Path
+
+from src.relecture.caviardage import (ARRETS, CLASSES, COMMUNES_TOUTES, EPONYMES, EXCLUS, PRENOMS, Caviardage, Passage,
+                                      _remplacer, _sans_recouvrement, _suivre, caviarder, plier)
 
 MAX_TOKENS = 400
 TIMEOUT_MS = 10000
@@ -34,6 +36,21 @@ MARQUES = re.compile(
     r"dans|avec)|(?:mon|ma|son|sa) (?:patron|patronne|employeur|maitre d'apprentissage|tuteur|tutrice|entreprise|alternance|"
     r"apprentissage|stage)|nee? (?:le|en)|date de naissance)\b\s*[:,]?\s*")
 MOT = re.compile(r"[^\W\d_][\w'’-]*", re.UNICODE)
+
+# Ce qui n'est jamais un identifiant, retiré des candidats SAUF s'il suit une marque de contexte (« je suis au »...).
+# Mesure qui l'a imposé (mise au point sur le banc n°2, 12/11) : sans ce filtre, le modèle dit oui à presque tout, et
+# 15/198 formations, 10/36 villes, 4/5 personnes publiques sont perdues.
+_ICI = Path(__file__).parent
+LIEUX = COMMUNES_TOUTES | frozenset(json.loads((_ICI / "communes.json").read_text(encoding="utf-8"))["lieux"])
+SIGLES = frozenset(k for f in ("sigles.json", "sigles_base.json")
+                   for k in (lambda d: d.get("sigles", d))(json.loads((_ICI.parent / "v2" / f).read_text(encoding="utf-8")))
+                   if not k.startswith("_"))
+EPONYMES_SET = frozenset(EPONYMES)
+# Liste de rédaction, non exhaustive : mots de formation et plateformes publiques (pas des identifiants).
+FORMATION = re.compile(r"^(?:bts|but|dut|cpge|prepa|licence|master|bachelor|mba|cap|bac|bp|bm|pass|las|ifsi|ifmk|iut|insa|ens|"
+                       r"parcoursup|monmaster|sciences po|staps|mpsi|pcsi|ptsi|mp2i|bcpst|ecg|hypokhagne|khagne|crous|caf|onisep|"
+                       r"france travail|linkedin|youtube|instagram|tiktok|snapchat|discord|whatsapp|google|terminale|premiere|"
+                       r"seconde|tle|universite|ecole|lycee|college|institut|campus|cfa|apec|pole emploi|erasmus|europe|france)\b")
 
 CONSIGNE = """Tu aides à retirer les identifiants d'un échange entre un élève et Claire, l'assistante d'orientation de
 Clairière, avant qu'il soit gardé pour améliorer Claire. Des identifiants sont déjà remplacés par des étiquettes entre
@@ -57,6 +74,12 @@ def _sabotage() -> str | None:
     return s if s == "candidats_ignores" else None
 
 
+def _jamais(plie_candidat: str) -> bool:
+    c = plie_candidat.strip(" '’,.").replace("-", " ")
+    return (c in LIEUX or c in SIGLES or c in EPONYMES_SET or any(c in e for e in EPONYMES_SET if " " in c)
+            or bool(FORMATION.match(c)) or bool(re.match(CLASSES + r"\b", c)))
+
+
 def candidats(texte: str) -> list[tuple[int, int]]:
     """Passages candidats (début, fin) dans un texte déjà caviardé par les règles, sans étiquette déjà posée."""
     if not texte:
@@ -64,8 +87,9 @@ def candidats(texte: str) -> list[tuple[int, int]]:
     plie = plier(texte)
     vus: list[tuple[int, int]] = []
 
-    def ajouter(a: int, b: int) -> None:
-        if b > a and "[" not in texte[a:b] and "]" not in texte[a:b] and plie[a:b].strip("'’") not in EXCLUS:
+    def ajouter(a: int, b: int, contexte: bool = False) -> None:
+        if b > a and "[" not in texte[a:b] and "]" not in texte[a:b] and plie[a:b].strip("'’") not in EXCLUS \
+                and (contexte or not _jamais(plie[a:b])):
             vus.append((a, b))
 
     mots = list(MOT.finditer(texte))
@@ -88,7 +112,7 @@ def candidats(texte: str) -> list[tuple[int, int]]:
             if texte[fin:w.start()].strip(" ") or plier(w.group()) in ("et", "mais", "car", "je", "j'", "pour", "en", "a"):
                 break
             fin = w.end()
-        ajouter(m.end(), fin)
+        ajouter(m.end(), fin, contexte=True)
     uniques = sorted(set(vus))
     return uniques[:MAX_CANDIDATS]
 

@@ -98,8 +98,14 @@ def main() -> None:
               "etablissements": {"fichier": a.etablissements.name, "sha256": sha(a.etablissements)},
               "prenoms": prenoms, "ambigus": ambigus, "communes": prenoms_communes, "eponymes": sorted(eponymes)}
     # Toutes les communes, pliées : le caviardage coupe un nom de rue ou d'établissement avant « de Montreuil ».
-    SORTIE_COMMUNES.write_text(json.dumps({"_": "Généré par docs/relecture/gen_prenoms.py (table commune de la base C).",
-                                           "communes": sorted({c.replace("-", " ") for c in communes})}, ensure_ascii=False) + "\n", encoding="utf-8")
+    # Lieux plus larges, gardés comme les villes (décision 5) : régions (table commune de la base C) et départements
+    # (champ `departement` du corpus des formations, `--etablissements`).
+    regions = {forme(r).replace("-", " ") for (r,) in con.execute("SELECT DISTINCT region FROM commune") if r}
+    departements = {forme(f["departement"]).replace("-", " ") for f in json.loads(a.etablissements.read_text(encoding="utf-8"))
+                    if f.get("departement")}
+    SORTIE_COMMUNES.write_text(json.dumps({"_": "Généré par docs/relecture/gen_prenoms.py (base C ; départements : corpus des formations).",
+                                           "communes": sorted({c.replace("-", " ") for c in communes}),
+                                           "lieux": sorted(regions | departements)}, ensure_ascii=False) + "\n", encoding="utf-8")
     SORTIE.write_text(json.dumps(sortie, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     print(SORTIE, sha(SORTIE), len(prenoms), "prénoms,", len(ambigus), "ambigus,", len(prenoms_communes), "communes,", len(eponymes), "éponymes")
 
