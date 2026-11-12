@@ -160,3 +160,9 @@ def test_familles_corrigees_sur_le_banc_3(texte, attendu):
                                    "la fac de Lyon, en licence de droit"])
 def test_familles_corrigees_sans_exces(texte):
     assert caviarder(texte).question.count("[") <= (1 if "Renault" in texte else 0)
+
+
+def test_le_mesureur_voit_un_code_postal_colle_a_la_ville():
+    """Banc n°4 (12/11) : « 75011Paris » porte deux passages. Avant, une fuite collée était invisible (faux vert)."""
+    assert bancs.present("75011", "j'habite 75011Paris") and bancs.present("Paris", "j'habite 75011Paris")
+    assert not bancs.present("Léa", "Léandre") and not bancs.present("12", "123")
