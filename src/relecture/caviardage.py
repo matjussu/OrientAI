@@ -30,7 +30,7 @@ ETIQUETTES = {"prenom": "[prénom]", "nom": "[nom]", "email": "[e-mail]", "telep
               "employeur": "[employeur]", "lien": "[lien]"}
 # Quand deux règles se recouvrent, la première de cette liste l'emporte (puis la plus longue).
 PRIORITE = ("email", "lien", "telephone", "numero", "date_naissance", "adresse", "etablissement", "employeur", "nom", "prenom")
-SABOTAGES = tuple(f"muet_{e}" for e in ETIQUETTES) + ("reponse_libre", "formations_caviardees")
+SABOTAGES = tuple(f"muet_{e}" for e in ETIQUETTES) + ("reponse_libre", "formations_caviardees", "signes_ignores")
 
 _LEXIQUE = json.loads(Path(__file__).with_name("prenoms.json").read_text(encoding="utf-8"))
 PRENOMS = frozenset(_LEXIQUE["prenoms"])
@@ -82,7 +82,8 @@ def _r(motif: str) -> re.Pattern:
 L = r"[a-z0-9]"
 MOT = r"[a-z][a-z0-9'_-]*"
 
-AROBASE = r"(?:@|\(\s*(?:at|arr?obase|arobaz)\s*\)|\[\s*at\s*\]|\b(?:at|arr?obase|arobaz)\b)"
+# « chez » ne vaut arobase que suivi d'un domaine et d'une extension (« amandine point roux chez exemple point fr »).
+AROBASE = r"(?:@|\(\s*(?:at|arr?obase|arobaz)\s*\)|\[\s*at\s*\]|\b(?:at|arr?obase|arobaz|chez)\b)"
 POINT = r"(?:\.|\(\s*(?:point|dot)\s*\)|\[\s*(?:point|dot)\s*\]|\b(?:point|dot)\b)"
 TLD = r"(?:fr|com|net|org|eu|io|be|ch|ca|info|edu|gouv)\b"
 EMAIL = [_r(r"[\w.+-]+\s?@\s?[\w-]+(?:\.[\w-]+)+"),
@@ -109,6 +110,9 @@ NUMERO = [_r(r"(?<![\w])\d{10}[a-z](?![\w])"), _r(r"(?<![\w])\d{9}[a-z]{2}(?![\w
 NUMERO_CONTEXTE = _r(r"\b(?:numero|num|n°|no|ine|matricule|identifiant|dossier|candidat|convocation|carte d'etudiant)\b"
                      r"[^.!?\n]{0,45}?(?<![\w])([a-z]{0,3}-?\d[\d -]{2,18}\d[a-z]{0,2})(?![\w])"
                      r"(?!\s*(?:points?|pts|€|euros?|/\s*20|sur \d|places?|candidats?|ans?\b|%))")
+# « mon numéro parcoursup c'est un deux trois quatre cinq six sept » : un numéro dicté en lettres.
+NUMERO_LETTRES = _r(r"\b(?:numero|num|n°|no|ine|matricule|identifiant|dossier|candidat)\b[^.!?\n]{0,30}?"
+                    rf"((?:\b{_NOMBRES}(?:-{_NOMBRES})*\b[ ,]*){{4,}})")
 # Une suite d'au moins 7 chiffres n'est ni une note ni une année ni un nombre de places : un numéro, sauf montant.
 NUMERO_LONG = _r(r"(?<!\d)(?<!\d[.,])\d{7,}(?!\d|[.,]\d)(?!\s*(?:€|euros?|eur\b|k€))")
 
@@ -116,9 +120,10 @@ MOIS = r"(?:janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|n
 DATE = rf"(?:\d{{1,2}}\s*[/.-]\s*\d{{1,2}}\s*[/.-]\s*(?:\d{{4}}|\d{{2}})|\d{{1,2}}(?:er)?\s+{MOIS}(?:\s+(?:\d{{4}}|\d{{2}}))?)"
 DATE_NAISSANCE = [_r(rf"\b(?:nee?s?|naissance|ddn|anniv(?:ersaire)?)\b[^.\n]{{0,20}}?({DATE})"),
                   # Une date complète d'une année de naissance plausible pour un élève ou un parent (1950 à 2016).
-                  _r(r"(?<![\d/.-])\d{1,2}\s*[/.-]\s*\d{1,2}\s*[/.-]\s*(?:19[5-9]\d|200\d|201[0-6])(?![\d/.-])")]
+                  _r(r"(?<![\d/.-])\d{1,2}\s*[/.-]\s*\d{1,2}\s*[/.-]\s*(?:19[5-9]\d|200\d|201[0-6])(?![\d/.-])"),
+                  _r(rf"\b\d{{1,2}}(?:er)?\s+{MOIS}\s+(?:19[5-9]\d|200\d|201[0-6])\b")]
 
-VOIES = (r"(?:rue|r\.|avenue|promenade|prom\.|av\.?|boulevard|bd|allee|impasse|imp\.?|chemin|place|route|rte|quai|cours|square|residence|"
+VOIES = (r"(?:rue|r\.|avenue|promenade|prom\.|boul(?:e)?var?d?|bvd|bld|av\.?|boulevard|bd|allee|impasse|imp\.?|chemin|place|route|rte|quai|cours|square|residence|"
          r"cite|lotissement|hameau|lieu[- ]dit|chaussee|passage|sentier|faubourg|fbg|rond[- ]point|parvis|esplanade|ruelle|"
          r"montee|traverse|domaine|villa|clos|mail|levee|cour)")
 # Les mots qui arrêtent un nom (de rue, d'établissement, de personne).
@@ -135,11 +140,12 @@ PARTICULES = frozenset(("de", "du", "des", "d'", "la", "le", "l'", "saint", "sai
 # Sans numéro : une voie suivie d'un nom à majuscule (« Lotissement Les Chênes », « route de Vire »), ou ce qui suit
 # « Adresse : » ou « Domicile : ».
 ADRESSE_SANS_NUMERO = _r(r"\b(?:lotissement|lieu[- ]dit|hameau|residence|cite|ferme|domaine|mas|chemin|route|impasse|allee|"
-                         r"rue|avenue|boulevard|place|quai|square|villa|clos)\s+(?:(?:de|du|des|de la|de l'|d'|les|le|la|l')\s*)?")
+                         r"rue|avenue|boulevard|place|quai|square|villa|clos)\s+(?:(?:de la|de l'|des|du|de|d'|les|le|la|l')(?<=')|"
+                         r"(?:de la|des|du|de|les|le|la)\b\s*)?")
 ADRESSE_FORMULAIRE = _r(r"\b(?:adresse|domicile)\s*(?::|=)\s*")
 ADRESSE = [_r(rf"(?<![\d,.])\d{{1,4}}\s?(?:bis|ter|b)?\s*,?\s+{VOIES}(?![a-z0-9])"),
            _r(rf"\b(?:habite|habitons|habitent|vis|vit|vivons|domicil\w*|adresse|loge|logee?)\b[^.\n]{{0,15}}?\b{VOIES}(?![a-z0-9])"),
-           _r(r"\b(?:batiment|bat\.?|appartement|appart|appt|apt|escalier|esc\.?|porte)\s*(?:n°\s*)?[a-z]?\d{0,4}[a-z]?\b"),
+           _r(r"\b(?:batiment|bat\.?|appartement|appart|appt|apt|escalier|esc\.?|porte|chambre|ch\.)\s*(?:n°\s*)?[a-z]?\d{0,4}[a-z]?\b"),
            _r(r"\b\d{1,2}\s?(?:e|eme|er|ieme)\s+etage\b")]
 # Code postal : 5 chiffres d'un département, sauf montant ou effectif.
 UNITES = (r"(?:€|euros?|eur\b|k€|etudiants?|eleves?|places?|habitants?|personnes?|candidats?|inscrits?|km|metres?|m2|h\b|"
@@ -326,12 +332,16 @@ def reperer(texte: str) -> list[Passage]:
     for m in NUMERO_CONTEXTE.finditer(plie):
         if sum(c.isdigit() for c in m.group(1)) >= 4:
             ajouter(m.start(1), m.end(1), "numero")
+    for m in NUMERO_LETTRES.finditer(plie):
+        fin = m.start(1) + len(re.sub(r"(?:[ ,]+et)?[ ,]*$", "", m.group(1)))    # « et » final : la phrase continue
+        ajouter(m.start(1), fin, "numero")
     for m in NUMERO_LONG.finditer(plie):
         ajouter(m.start(), m.end(), "numero")
     for m in DATE_NAISSANCE[0].finditer(plie):
         ajouter(m.start(1), m.end(1), "date_naissance")
-    for m in DATE_NAISSANCE[1].finditer(plie):
-        ajouter(m.start(), m.end(), "date_naissance")
+    for motif in DATE_NAISSANCE[1:]:
+        for m in motif.finditer(plie):
+            ajouter(m.start(), m.end(), "date_naissance")
 
     # Adresses : la voie, puis son nom.
     for m in ADRESSE[0].finditer(plie):
@@ -556,3 +566,34 @@ def suivre(texte: str, connus: list[tuple[str, str]]) -> str:
     if not texte:
         return texte
     return _remplacer(texte, _suivre(texte, connus, reperer(texte)))
+
+
+# ── Signes forts résiduels : dans le doute, pas de copie (décision de Matteo 15272, go de Jarvis du 12/11) ──────────
+# Mesure qui l'a imposé : sur le banc n°4 (formes adverses, jamais lu), les règles laissaient passer e-mail 4/23,
+# téléphone 8/24, adresse 5/51, lien 5/16. Corriger règle après règle ne converge pas : un tour où il RESTE un signe
+# d'identifiant fort après le caviardage n'est pas copié. Liste fermée, écrite sans regarder le banc n°4 ; appliquée au
+# texte DÉJÀ caviardé, une étiquette posée n'est pas un signe.
+_SUSPECT = r"(?:\S*\d\S*\d\S*|\S*@\S*|\S+[._]\S+|point|arr?obase|chez|at)"
+SIGNES_FORTS = {
+    "arobase": _r(r"@|\barr?obase\b|\barobaz\b|\(\s*at\s*\)|\[\s*at\s*\]|\(\s*a\s*\)"),
+    # Domaine DÉGUISÉ seulement : « parcoursup.fr » cité par un élève n'est pas un identifiant ; une vraie adresse porte un @.
+    "domaine": _r(r"\b(?:point|dot)\s*(?:fr|com|net|org|eu|io|be|ch)\b|\(\s*(?:point|dot)\s*\)|\[\s*(?:point|dot)\s*\]"),
+    "chiffres": _r(r"(?<!\d)(?:\d[\s./-]?){6,}(?!\d)"),
+    "chiffres_en_lettres": _r(rf"(?:\b{_NOMBRES}(?:-{_NOMBRES})*\b[ ,]*){{5,}}"),
+    "pseudo": _r(r"(?<![\w.])#\d{3,}|\b\w+#\d{3,}\b"),
+    "lien": _r(r"\bhttps?://|\bwww\.|\b(?:instagram|tiktok|linkedin|facebook|snapchat|discord|twitch)\.(?:com|gg|fr)\b"),
+    "contact_suivi": _r(r"\b(?:mail|e-mail|email|courriel|tel|tél|telephone|portable|whatsapp|insta|instagram|snap|snapchat|"
+                        r"discord|tiktok|linkedin|twitter|pseudo|adresse|domicile|habite|joindre|contacter)\b"
+                        rf"[^.!?\n\[]{{0,30}}?\b{_SUSPECT}"),
+}
+# Les plages d'années et les montants ne sont pas des numéros (« 2025-2026 », « 15 000 € »).
+_PAS_UN_NUMERO = _r(r"\b(?:19|20)\d{2}\s*[-/]\s*(?:19|20)?\d{2}\b|\d[\d\s.]*\s*(?:€|euros?|eur\b|k€|%)")
+
+
+def signes_forts(texte: str) -> list[str]:
+    """Les signes d'identifiant fort qui restent dans un texte déjà caviardé (vide : rien de suspect)."""
+    if not texte or os.environ.get("ORIENTIA_SABOTAGE_RELECTURE") == "signes_ignores":
+        return []
+    plie = plier(_PAS_UN_NUMERO.sub(" ", texte))
+    plie = re.sub(r"\[[^\]]*\]", " ", plie)     # une étiquette posée n'est pas un signe
+    return [nom for nom, motif in SIGNES_FORTS.items() if motif.search(plie)]

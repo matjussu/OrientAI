@@ -19,7 +19,7 @@ import threading
 import time
 from collections import OrderedDict
 
-from src.relecture.caviardage import caviarder, suivre
+from src.relecture.caviardage import caviarder, signes_forts, suivre
 from src.relecture.comptage import OUTILS, _n, fiches_lues
 
 logger = logging.getLogger("orientia.relecture.copie")
@@ -96,7 +96,8 @@ def _caviarder_valeur(v, connus):
 
 def preparer(tour_id: str, question: str, reponse_lue: str, trace: dict, theme: str, rien_trouve: bool,
              reformulation: bool, cout_usd, latence_s, version: str) -> str | None:
-    """Le corps de la copie, ou None s'il dépasse MAX_OCTETS. Clés : exactement celles du vecteur CP1."""
+    """Le corps de la copie, ou None s'il dépasse MAX_OCTETS ou s'il RESTE un signe d'identifiant fort après le
+    caviardage (décision de Matteo 15272 : dans le doute, pas de copie). Clés : exactement celles du vecteur CP1."""
     if _sabotage() == "copie_brute":
         q, r, retraits, connus = question, reponse_lue, {}, []
     else:
@@ -108,6 +109,11 @@ def preparer(tour_id: str, question: str, reponse_lue: str, trace: dict, theme: 
         etapes.append({"outil": o.get("nom") if o.get("nom") in OUTILS else "inconnu",
                        "args": _caviarder_valeur(args if isinstance(args, (dict, list)) else str(args or ""), connus),
                        "n": _n(o)})
+    if _sabotage() != "copie_brute":
+        reste = signes_forts(q) + signes_forts(r or "") + signes_forts(json.dumps(etapes, ensure_ascii=False))
+        if reste:
+            logger.info("copie %s : signe fort résiduel (%s), non envoyée", tour_id, ",".join(sorted(set(reste))))
+            return None
     corps = json.dumps({"v": 1, "tour_id": tour_id, "question": q, "reponse": r, "retraits": retraits, "theme": theme,
                         "fiches": fiches_lues(trace), "rien_trouve": rien_trouve, "reformulation": reformulation,
                         "etapes": etapes, "cout_usd": cout_usd, "latence_s": latence_s, "version": version},

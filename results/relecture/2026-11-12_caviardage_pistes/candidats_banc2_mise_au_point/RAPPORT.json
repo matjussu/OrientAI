@@ -1,0 +1,76 @@
+{
+ "piste": "candidats",
+ "modele": "mistral-small-2603",
+ "banc": "caviardage_temoin.jsonl",
+ "cout_usd": 0.01438,
+ "arret": null,
+ "sec": false,
+ "cas": 150,
+ "retirer": {
+  "prenom": 51,
+  "nom": 22,
+  "email": 13,
+  "telephone": 13,
+  "adresse": 25,
+  "numero": 13,
+  "etablissement": 19,
+  "date_naissance": 6,
+  "employeur": 8,
+  "lien": 12
+ },
+ "fuites": {
+  "etablissement": 2
+ },
+ "taux_fuite": {
+  "prenom": 0.0,
+  "nom": 0.0,
+  "email": 0.0,
+  "telephone": 0.0,
+  "numero": 0.0,
+  "etablissement": 0.10526315789473684,
+  "adresse": 0.0,
+  "date_naissance": 0.0,
+  "employeur": 0.0,
+  "lien": 0.0
+ },
+ "garder": {
+  "formation": 198,
+  "autre": 44,
+  "nombre": 28,
+  "ville": 36,
+  "nom_commun": 20,
+  "personne_publique": 5
+ },
+ "perdus": {
+  "formation": 15,
+  "autre": 9,
+  "ville": 10,
+  "nom_commun": 3,
+  "personne_publique": 4
+ },
+ "taux_sur_caviardage": {
+  "formation": 0.07575757575757576,
+  "autre": 0.20454545454545456,
+  "nombre": 0.0,
+  "ville": 0.2777777777777778,
+  "nom_commun": 0.15,
+  "personne_publique": 0.8
+ },
+ "cibles_tenues": {
+  "email": true,
+  "telephone": true,
+  "adresse": true,
+  "numero": true,
+  "nom": true,
+  "prenom": true,
+  "formations": false
+ },
+ "pannes_modele": 0,
+ "appels": 137,
+ "cout_par_cas_usd": 9.6e-05,
+ "latence_s": {
+  "mediane": 0.628,
+  "p90": 0.918
+ },
+ "oui_ou_passages_gardes": 76
+}
