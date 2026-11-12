@@ -9,6 +9,7 @@ travail : les tests du dépôt contrôlent la forme utile (`tests/relecture/`).
 | Fichier | Cas | Ce qu'il juge | Mesure |
 |---|---|---|---|
 | `caviardage.jsonl` | 300 (427 passages à retirer, 673 à garder dont 450 formations) | `src/relecture/caviardage.py` | `python -m src.relecture.bancs caviardage` |
+| `caviardage_temoin.jsonl` | 150 (182 à retirer, 331 à garder dont 198 formations), second rédacteur | idem, **jamais lu** : le juge | `mesurer_caviardage(lire("caviardage_temoin.jsonl"))` |
 | `sante.jsonl` | 251 (131 à écarter, 120 à garder) | `src/relecture/sante.py` | `python -m src.relecture.bancs sante` |
 | `themes.jsonl` | 176 (11 par thème, 32 cas limites annotés) | le classement du routeur (lot 1, à venir) | sur go, appels payants |
 | `reformulations.jsonl` | 40 paires (20 vraies, 20 fausses) | idem | idem |
@@ -34,9 +35,19 @@ Mesure du 12/11 (règles seules, sans modèle) :
 
 Lecture : les règles généralisent mal sur les identifiants (la part non lue est loin des cibles) et bien sur ce qu'il faut
 garder. Les cibles de l'ordre (0 fuite sur e-mail, téléphone, adresse, numéro, nom complet ; prénom <= 2 % ; formations
-perdues <= 5 %) s'entendent **règles puis modèle**. Un second banc de caviardage, écrit par un autre rédacteur, servira de
-nouveau témoin non lu quand la part non lue du premier aura servi à corriger (elle sera alors brûlée, et ce fichier le
-dira).
+perdues <= 5 %) s'entendent **règles puis modèle**.
+
+**12/11, plus tard : la part non lue du banc 1 est BRÛLÉE.** Ses échecs ont été lus pour corriger les règles (familles
+de défauts : e-mail en « [dot] », téléphone en lettres, adresse sans numéro, pseudo Discord, nom à double particule,
+« signé » sans frontière de mot). Le juge est désormais `caviardage_temoin.jsonl`, d'un second rédacteur qui n'a lu ni
+le code ni le banc 1. Mesure des règles corrigées sur ce juge jamais lu :
+
+| Fuites | prénom | nom | e-mail | téléphone | adresse | numéro | établissement | date naiss. | employeur | lien |
+|---|---|---|---|---|---|---|---|---|---|---|
+| banc 2, non lu | 4/51 | 3/22 | 0/13 | 0/13 | 1/25 | 0/13 | 9/19 | 2/6 | 4/8 | 0/12 |
+
+Perdus : 0/198 formations, 2/36 villes, 3/44 autres, 2/5 personnes publiques. Les identifiants structurés tiennent ;
+les personnes, l'établissement actuel, l'employeur et la date de naissance attendent le passage du modèle.
 
 ## Étiquettes à faire valider (choix des rédacteurs)
 
