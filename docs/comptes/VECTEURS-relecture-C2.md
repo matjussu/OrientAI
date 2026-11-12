@@ -101,3 +101,14 @@ l'avis v2 ni à E3 (la crise par regex court-circuite avant l'appel).
 Conséquence côté moteur : le routeur est dans `src/v2`, donc `src_v2_sha` change. Pour qu'une fusion seule ne change
 pas le filtre servi, la consigne actuelle reste à l'octet avec `ORIENTIA_RELECTURE=off` ; la consigne étendue ne sert
 qu'en `comptage` ou `copie`. Les mesures sont payantes et attendent le go de Matteo.
+
+## 7. Amendement H (12/11, demande de Jarvis) : la copie porte ce qui l'a filtrée
+
+Deux champs de plus dans la copie, requis, 12 caractères hexadécimaux chacun :
+- `consigne_classement_sha` : empreinte de la consigne du classement séparé (`src/relecture/classement.py`, `CONSIGNE`),
+  la même que `relecture.consigne_classement_sha` de `/health` ;
+- `caviardage_sha` : empreinte de `src/relecture/caviardage.py` ET des données que ses règles lisent (`prenoms.json`,
+  `communes.json`), même calcul que `src_v2_sha`. Choix de C2 : une liste de prénoms changée change le caviardage autant
+  que le code.
+Vecteurs : CP1 à CP4 les portent (valeurs DE TEST `aaaaaaaaaaaa` et `bbbbbbbbbbbb`) ; CP-R9 (champ absent) et CP-R10
+(valeur qui n'est pas de l'hexadécimal sur 12) sont refusés en 400.

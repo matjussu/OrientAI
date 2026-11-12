@@ -1,0 +1,28 @@
+{
+ "passes": [
+  {
+   "piste": "candidats",
+   "banc": "caviardage_temoin.jsonl",
+   "sortie": "results/relecture/2026-11-12_caviardage_pistes/candidats_banc2_mise_au_point",
+   "cout_usd": 0.01438
+  },
+  {
+   "piste": "candidats",
+   "banc": "caviardage_temoin.jsonl",
+   "sortie": "results/relecture/2026-11-12_caviardage_pistes/candidats_banc2_mise_au_point_2",
+   "cout_usd": 0.00681
+  },
+  {
+   "piste": "candidats",
+   "banc": "caviardage_temoin3.jsonl",
+   "sortie": "results/relecture/2026-11-12_caviardage_pistes/candidats_banc3_final",
+   "cout_usd": 0.00808
+  },
+  {
+   "piste": "fort",
+   "banc": "caviardage_temoin3.jsonl",
+   "sortie": "results/relecture/2026-11-12_caviardage_pistes/fort_banc3_final",
+   "cout_usd": 0.03971
+  }
+ ]
+}

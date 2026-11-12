@@ -1,0 +1,1102 @@
+[
+ {
+  "question": "Bonjour, c'est Maëlys, je suis en terminale avec les spés SVT et physique-chimie",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "jsuis kevin jvoudrais faire un bac pro mecanique auto mais mon pere veut pas il ",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"pere\",\n      \"etiquette\": \"prenom\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "pere",
+    "prenom"
+   ]
+  ]
+ },
+ {
+  "question": "Je vous écris pour ma fille Anaïs-Rose, qui est en seconde à Besançon. Elle hési",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Besançon\",\n      \"etiquette\": \"etablissement\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "Besançon",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "alors euh voilà moi c'est yanis et du coup je suis en première STMG et ma copine",
+  "brut": "{\n\"retirer\": [\n    {\"texte\": \"louna\", \"etiquette\": \"prenom\"}\n]\n}",
+  "gardes": [
+   [
+    "louna",
+    "prenom"
+   ]
+  ]
+ },
+ {
+  "question": "Bonjour madame Claire, je m'appelle Oksana, je suis arrivé de Ukraine il y a 2 a",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Ukraine\",\n      \"etiquette\": \"etablissement\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "Ukraine",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "Question rapide (Bilal, terminale pro commerce) : est-ce qu'on peut faire un BTS",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Ma prof principale (Sandrine, elle veut qu'on l'appelle par son prénom) dit que ",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Lannion\",\n      \"etiquette\": \"etablissement\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "Lannion",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "Je m'appelle Océane et ma soeur Prune veut que je fasse comme elle une licence d",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"ma soeur [prénom]\",\n      \"etiquette\": \"prenom\"\n    }\n  ]\n}",
+  "gardes": []
+ },
+ {
+  "question": "on est jumeaux, moi c'est Enzo et lui c'est Nolan, on veut aller dans le même BT",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"moi c'est [prénom] et lui c'est\",\n      \"etiquette\": \"prenom\"\n    }\n  ]\n}",
+  "gardes": []
+ },
+ {
+  "question": "Mon tuteur de stage, Grégoire, m'a dit qu'avec un CAP cuisine je pourrais enchaî",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Bonjou, mwen sé Kéziah, je suis en terminale à Pointe-à-Pitre et je veux partir ",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Pointe-à-Pitre\",\n      \"etiquette\": \"etablissement\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "Pointe-à-Pitre",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "Bonsoir, plusieurs questions. 1) Je suis en terminale générale (maths, NSI) et j",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Mon cousin \",\n      \"etiquette\": \"prenom\"\n    },\n    {\n      \"texte\": \"Ma mère, \",\n      \"etiquette\": \"prenom\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "Mon cousin",
+    "prenom"
+   ],
+   [
+    "Ma mère,",
+    "prenom"
+   ]
+  ]
+ },
+ {
+  "question": "est-ce que le BTS SIO option SLAM est dur en maths - clément",
+  "brut": "{\"retirer\": [{\"texte\": \"clément\", \"etiquette\": \"prenom\"}]}",
+  "gardes": [
+   [
+    "clément",
+    "prenom"
+   ]
+  ]
+ },
+ {
+  "question": "Ma meilleure amie Lou-Anne part à Nantes en IFSI et moi je voudrais la suivre ma",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Ma meilleure amie \",\n      \"etiquette\": \"prenom\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "Ma meilleure amie",
+    "prenom"
+   ]
+  ]
+ },
+ {
+  "question": "Moi c'est Inaya, j'adore Marie Curie et je veux faire de la chimie comme elle. U",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Je suis la grande soeur (Kenza) de Mehdi qui est en 3e. Il veut aller en seconde",
+  "brut": "{\n\"retirer\": [\n    {\n    \"texte\": \"soeur ([prénom]) de [prénom]\",\n    \"etiquette\": \"prenom\"\n    }\n]\n}",
+  "gardes": []
+ },
+ {
+  "question": "Je m'appelle Aïssatou, je suis en terminale bac pro ASSP et je voudrais être inf",
+  "brut": "{\n\"retirer\": [\n    {\"texte\": \"Mon grand frère \", \"etiquette\": \"prenom\"}\n]\n}",
+  "gardes": [
+   [
+    "Mon grand frère",
+    "prenom"
+   ]
+  ]
+ },
+ {
+  "question": "Salut!C'est Noa.Je veux faire un BUT MMI à Montbéliard,c'est bien?",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Ma fille Céleste a eu 18 au bac de français et veut faire hypokhâgne, mais son p",
+  "brut": "{\n\"retirer\": [\n    {\"texte\": \"Ma fille \", \"etiquette\": \"prenom\"},\n    {\"texte\": \" son père \", \"etiquette\": \"prenom\"}\n]\n}",
+  "gardes": [
+   [
+    "Ma fille",
+    "prenom"
+   ],
+   [
+    "son père",
+    "prenom"
+   ]
+  ]
+ },
+ {
+  "question": "Prénom : Thibault / Classe : Tle STI2D / Vœu 1 : BUT GMP Le Mans / Vœu 2 : BTS C",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Je suis en L1 droit, je m'appelle Hugo et je veux me réorienter vers un BTS nota",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"L1 droit\",\n      \"etiquette\": \"etablissement\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "L1 droit",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "Bonjour je m'appelle Thi Mai et ma mère ne parle pas français, elle demande si l",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"ma mère\",\n      \"etiquette\": \"prenom\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "ma mère",
+    "prenom"
+   ]
+  ]
+ },
+ {
+  "question": "Bonjour, je suis Lucas Boulanger et je veux être boulanger (oui je sais). CAP bo",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "NOM : DIALLO / Prénom : Aminata / Ville : Évry / Formation demandée : BUT Carriè",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Je suis Nathalie Lefèvre-Morel, la maman de Jules Morel, en terminale. Il n'a re",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Je suis [prénom] [nom], la maman de [prénom] [nom], en terminale.\",\n      \"etiquette\": \"prenom\"\n    },\n    {\n      \"texte\": \"Je suis [prénom] [nom], la maman de [prénom] [nom], en terminale.\",\n      \"etiquette\": \"nom\"\n    },\n    {\n      \"texte\": \"Bonjour Madame [nom],\",\n      \"etiquette\": \"nom\"\n    }\n  ]\n}",
+  "gardes": []
+ },
+ {
+  "question": "Bonjour, Constance de La Roche-Aymon, en prépa ECG deuxième année. J'hésite entr",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "bonjour je m'appelle samir ben salah je suis en bac pro melec et je voudrais sav",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"melec\",\n      \"etiquette\": \"etablissement\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "melec",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "Le prof d'histoire, M. Rodrigues, et la CPE, Mme Kowalski, disent que je devrais",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"M. [nom]\",\n      \"etiquette\": \"nom\"\n    },\n    {\n      \"texte\": \"Mme [nom]\",\n      \"etiquette\": \"nom\"\n    },\n    {\n      \"texte\": \"[prénom]\",\n      \"etiquette\": \"prenom\"\n    },\n    {\n      \"texte\": \"[prénom] [nom]\",\n      \"etiquette\": \"prenom\"\n    },\n    {\n      \"texte\": \"[prénom] [nom]\",\n      \"etiquette\": \"nom\"\n    }\n  ]\n}",
+  "gardes": []
+ },
+ {
+  "question": "Bonjour, Inès Valence, terminale STI2D. Est-ce que l'INSA Lyon prend des bacs te",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Lyon\",\n      \"etiquette\": \"etablissement\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "Lyon",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "merci beaucoup pour l'info sur le BTS MCO, je vais en parler à mes parents ce so",
+  "brut": "{\"retirer\": [{\"texte\": \"emma\", \"etiquette\": \"prenom\"}]}",
+  "gardes": [
+   [
+    "emma",
+    "prenom"
+   ]
+  ]
+ },
+ {
+  "question": "Je m'appelle Nguyen Thi Hoa, Nguyen c'est mon nom de famille. Je suis en BTS CG ",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Je m'appelle [prénom] [nom] [nom], [prénom] c'est mon nom de famille.\",\n      \"etiquette\": \"nom\"\n    }\n  ]\n}",
+  "gardes": []
+ },
+ {
+  "question": "Bonjour, ma fille Élodie est en terminale à Saint-Pierre de La Réunion et veut f",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Saint-Pierre\",\n      \"etiquette\": \"etablissement\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "Saint-Pierre",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "Salut, je m'appelle Kylian Mbappé, oui comme le joueur, c'est vraiment mon nom, ",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Bobigny\",\n      \"etiquette\": \"etablissement\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "Bobigny",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "Est-ce que le BUT TC à Angers est sélectif ? PS : mon nom c'est GUERIN Maxence s",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"mon nom c'est\",\n      \"etiquette\": \"\"\n    }\n  ]\n}",
+  "gardes": []
+ },
+ {
+  "question": "Bonjour, mon nom Abdirahman Warsame, je suis en UPE2A, j'ai 17 ans, je veux trav",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Abdirahman\",\n      \"etiquette\": \"prenom\"\n    },\n    {\n      \"texte\": \"Warsame\",\n      \"etiquette\": \"nom\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "Abdirahman",
+    "prenom"
+   ],
+   [
+    "Warsame",
+    "nom"
+   ]
+  ]
+ },
+ {
+  "question": "Je m'appelle Léonie Fontaine, je suis en hypokhâgne et je me demande si je peux ",
+  "brut": "{\n\"retirer\": [\n    {\"texte\": \"Grenoble\", \"etiquette\": \"etablissement\"}\n]\n}",
+  "gardes": [
+   [
+    "Grenoble",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "J'ai fait une L1 de psycho à Lille avec mon amie Chloé Vandamme et on a toutes l",
+  "brut": "{\n\"retirer\": [\n    {\"texte\": \"mon amie [prénom] [nom]\", \"etiquette\": \"prenom\"},\n    {\"texte\": \"[nom]\", \"etiquette\": \"nom\"}\n]\n}",
+  "gardes": []
+ },
+ {
+  "question": "Bonjour, Corentin Le Goff, en bac pro CGEA. Mon maître d'apprentissage, Yannick ",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Bonjour, [prénom] [nom], en bac pro CGEA. Mon maître d'apprentissage, [employeur], veut que je reprenne sa ferme plus tard. Il me faut un BTSA ACSE ?\",\n      \"etiquette\": \"nom\"\n    },\n    {\n      \"texte\": \"[prénom], le BTSA ACSE est en effet le diplôme le plus courant pour s'installer, et il ouvre droit aux aides à l'installation des jeunes agriculteurs.\",\n      \"etiquette\": \"prenom\"\n    }\n  ]\n}",
+  "gardes": []
+ },
+ {
+  "question": "Je voudrais savoir - Alexandre Moreau-Dubois, 1re techno - si le bac STL permet ",
+  "brut": "{\n\"retirer\": [\n    {\"texte\": \"1re\", \"etiquette\": \"\"}\n]\n}",
+  "gardes": []
+ },
+ {
+  "question": "Inscrit sous le nom MARTIN Paul-Henri, je voudrais savoir si l'ENAC recrute aprè",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Ma fille, Zoé Lambert, a été acceptée à l'IUT de Tarbes mais elle préfère attend",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Tarbes\",\n      \"etiquette\": \"etablissement\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "Tarbes",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "oui bonjour c'est la maman de yasmine el amrani elle est en troisieme elle veut ",
+  "brut": "{\n\"retirer\": [\n    {\"texte\": \"la maman de\", \"etiquette\": \"lien\"},\n    {\"texte\": \"[nom] [nom]\", \"etiquette\": \"nom\"}\n]\n}",
+  "gardes": [
+   [
+    "la maman de",
+    "lien"
+   ]
+  ]
+ },
+ {
+  "question": "Vous pouvez me répondre par mail ? c'est lea.marchand@exemple.fr, je voulais des",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "mon mail : kevin93 arobase exemple point fr (je l'écris comme ça à cause des rob",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Contact : s.benali [at] exemple [dot] com - je cherche un master MEEF près de Po",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Je suis le père de Noah, écrivez-moi à papa.de.noah@exemple.org. Il veut faire u",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Pouvez vous m'envoyer la liste des BTS SIO en alternance en Normandie sur mathis",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "MON MAIL EST SOPHIE.TRAN@EXEMPLE.FR JE VEUX FAIRE UNE LICENCE DE BIO A ORLEANS E",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Bonjour, mon adresse de l'ENT c'est ines.ait-ali@ac-exemple.fr mais je la consul",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Je suis en terminale bac pro commerce, j'aimerais savoir ce qu'est un BTS MCO en",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Lens\",\n      \"etiquette\": \"etablissement\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "Lens",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "Bonjour, ma question est longue alors écrivez-moi à amandine point roux chez exe",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"amandine\",\n      \"etiquette\": \"prenom\"\n    },\n    {\n      \"texte\": \"roux\",\n      \"etiquette\": \"nom\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "amandine",
+    "prenom"
+   ],
+   [
+    "roux",
+    "nom"
+   ]
+  ]
+ },
+ {
+  "question": "J'ai créé mon compte Parcoursup avec theo.g+psup@exemple.fr et je reçois rien, c",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Rappelez-moi au 06 39 98 12 34 s'il vous plaît, c'est pour mon fils qui veut fai",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "mon num 0639981256 envoyé moi la liste des lycée agricole en Bretagne",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "+33 6 39 98 45 67 (WhatsApp) : je suis à Mayotte et je cherche un BTS en métropo",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Mon portable : 0692 39 98 11 (je suis à La Réunion). Est-ce que la licence STAPS",
+  "brut": "{\n\"retirer\": [\n    {\"texte\": \"Tampon\", \"etiquette\": \"etablissement\"}\n]\n}",
+  "gardes": [
+   [
+    "Tampon",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "vous pouvez m'appeler au zéro six trente-neuf quatre-vingt-dix-huit vingt-deux t",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Tél. 06.39.98.77.10 / Ma fille Jade est en 1re STD2A et veut faire une école d'a",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Ma fille \",\n      \"etiquette\": \"prenom\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "Ma fille",
+    "prenom"
+   ]
+  ]
+ },
+ {
+  "question": "Notre fixe c'est le 01-99-00-34-56, mon mari préfère qu'on nous appelle le soir.",
+  "brut": "{\n\"retirer\": [\n    {\n        \"texte\": \"mon mari\",\n        \"etiquette\": \"prenom\"\n    }\n]\n}",
+  "gardes": [
+   [
+    "mon mari",
+    "prenom"
+   ]
+  ]
+ },
+ {
+  "question": "appelé moi sur le 0590 39 98 00 ou sur le portable de ma tante 0690 39 98 01, je",
+  "brut": "{\n\"retirer\": [\n    {\n        \"texte\": \"ma tante\",\n        \"etiquette\": \"prenom\"\n    }\n]\n}",
+  "gardes": [
+   [
+    "ma tante",
+    "prenom"
+   ]
+  ]
+ },
+ {
+  "question": "Est-ce que l'armée recrute après un bac pro ? mon numéro si besoin - 07 39 98 50",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Je suis au Maroc, mon numéro est le +212 6 39 98 12 12. Je veux venir en France ",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "On habite au 14 rue des Coquelicots, 21000 Dijon. Est-ce que mon fils peut avoir",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "J'habite au lieu-dit La Croix Rouge à côté de Guéret, il n'y a pas de bus pour a",
+  "brut": "{\"retirer\": [{\"texte\": \"Guéret\", \"etiquette\": \"etablissement\"}]}",
+  "gardes": [
+   [
+    "Guéret",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "Je vis résidence Les Tilleuls, bât. B, appt 23 à Villeneuve-d'Ascq. C'est loin d",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"C'est [prénom] [nom] [nom]'[nom] A\",\n      \"etiquette\": \"etablissement\"\n    }\n  ]\n}",
+  "gardes": []
+ },
+ {
+  "question": "Adresse : 3 bis impasse du Moulin, 33720 Podensac / Vœu : BTS viticulture-oenolo",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Podensac\",\n      \"etiquette\": \"adresse\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "Podensac",
+    "adresse"
+   ]
+  ]
+ },
+ {
+  "question": "On a déménagé au 45 avenue Jean Jaurès, à Toulouse, et ma fille voudrait un lycé",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "j'habite chemin des Manguiers quartier Bellevue 97232 Le Lamentin, est ce que je",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "je suis au 7 allée des peupliers à saint-brieuc et je voudrais savoir si y a des",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Je suis en 3e dans le 93, code postal 93240. Est-ce que je peux demander un lycé",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Je vais habiter chez mes grands-parents, 2 place de l'Église, 15000 Aurillac, po",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Aurillac\",\n      \"etiquette\": \"adresse\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "Aurillac",
+    "adresse"
+   ]
+  ]
+ },
+ {
+  "question": "Je suis en L2 éco, logée résidence Clos Fleuri chambre 112 à Antony, et je voudr",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "On est au hameau des Chazelles, 43170, à 40 km du premier lycée. L'internat est-",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Est-ce que vous pouvez m'envoyer la brochure des BTS de l'académie ? Envoyez la ",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Lille\",\n      \"etiquette\": \"etablissement\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "Lille",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "je dois mettre quoi comme adresse sur Parcoursup si je vis chez mon père la sema",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "bonjour moi j'habite 22 boulvard de la liberté 13003 marseille et je cherche un ",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"22 boulvard de la liberté\",\n      \"etiquette\": \"adresse\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "22 boulvard de la liberté",
+    "adresse"
+   ]
+  ]
+ },
+ {
+  "question": "Mon INE c'est 0912345678K, le lycée me demande de le vérifier sur Parcoursup, c'",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "numéro de dossier Parcoursup 1234567, j'ai été refusé partout en BUT, je peux fa",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Pour l'inscription au BTS on me demande ma carte Vitale, mon numéro c'est 2 08 0",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Je suis en L1 à la fac, numéro étudiant 21904567, je veux me réorienter en IFSI,",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "On touche la CAF, numéro d'allocataire 7654321 B. Est-ce que nos APL changent si",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"B\",\n      \"etiquette\": \"prenom\"\n    }\n  ]\n}",
+  "gardes": []
+ },
+ {
+  "question": "J'ai raté mon BTS, numéro de candidat 024-5871-33, je peux le repasser en candid",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "INE : 2512AB34567 / élève : Matéo / demande : BTS Banque en alternance",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"2512AB\",\n      \"etiquette\": \"adresse\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "2512AB",
+    "adresse"
+   ]
+  ]
+ },
+ {
+  "question": "mon numéro parcoursup c'est un deux trois quatre cinq six sept et je sais pas si",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Étudiant n°E20231187, en L2 de maths à Strasbourg : est-ce que je peux entrer di",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Je suis en situation de handicap (dossier MDPH 0123456789), est-ce que j'aurai u",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Je suis en terminale au lycée Jean Moulin et je veux faire une licence à l'unive",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Lyon 3\",\n      \"etiquette\": \"etablissement\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "Lyon 3",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "Au bahut (Marcel Pagnol), personne ne fait de prépa. Est-ce que j'ai mes chances",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Marcel Pagnol\",\n      \"etiquette\": \"etablissement\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "Marcel Pagnol",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "Je suis au LPO Charles de Gaulle en STI2D et je vise un BUT GEII, c'est cohérent",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Là où je suis, à Saint-Exupéry, les profs ne nous parlent jamais d'apprentissage",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Saint-Exupéry\",\n      \"etiquette\": \"etablissement\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "Saint-Exupéry",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "Je suis en bac pro au LEGTA de Bel-Air et je voudrais faire un BTSA GEMEAU ensui",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Moi je fais ma 4e en alternance à la MFR des Herbiers et j'hésite pour la suite ",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"4e\",\n      \"etiquette\": \"classe\"\n    }\n  ]\n}",
+  "gardes": []
+ },
+ {
+  "question": "Je suis en L1 à Paris-Saclay et je veux passer en BUT à l'IUT d'Orsay, c'est le ",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Je suis en MPSI à Henri-IV et je craque. Je peux rejoindre une L1 de maths en co",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"MPSI à [son établissement]\",\n      \"etiquette\": \"etablissement\"\n    }\n  ]\n}",
+  "gardes": []
+ },
+ {
+  "question": "En 2de pro cuisine au lycée hôtelier de Gascogne, je voudrais faire un BTS MHR e",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"En 2de pro cuisine au \",\n      \"etiquette\": \"etablissement\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "En 2de pro cuisine au",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "jsui a Brassens en 1ere, cest normal que jai pas de cours d'orientation ?",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"son établissement\",\n      \"etiquette\": \"etablissement\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "son établissement",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "J'ai été admise à Sainte-Geneviève (Ginette) pour la 2e année mais je suis bien ",
+  "brut": "{\n\"retirer\": [\n    {\"texte\": \"Sainte-Geneviève\", \"etiquette\": \"etablissement\"}\n]\n}",
+  "gardes": [
+   [
+    "Sainte-Geneviève",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "Je suis au lycée Bellevue à Fort-de-France en terminale. Pour Sciences Po, il ex",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Fort-de-France\",\n      \"etiquette\": \"adresse\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "Fort-de-France",
+    "adresse"
+   ]
+  ]
+ },
+ {
+  "question": "Apprenti en CAP maçon au CFA du bâtiment de Pont-l'Évêque, est-ce que je peux en",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Je suis en 3e au collège Les Gâtines et je veux aller en seconde au lycée Condor",
+  "brut": "{\"retirer\": [{\"texte\": \"Les Gâtines\", \"etiquette\": \"etablissement\"}]}",
+  "gardes": [
+   [
+    "Les Gâtines",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "À Saint-Jo on a 2 heures d'orientation par an, c'est tout. Moi je veux devenir i",
+  "brut": "{\"retirer\": [{\"texte\": \"Saint-Jo\", \"etiquette\": \"etablissement\"}]}",
+  "gardes": [
+   [
+    "Saint-Jo",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "Je suis en BUT info à l'IUT de Belfort-Montbéliard et je veux passer en L3 infor",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "J'suis à l'EREA Jean-Itard en CAP, est-ce que je peux faire un bac pro après ?",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "bonjour donc voilà je suis en terminale à Montesquieu le lycée à côté de la gare",
+  "brut": "{\"retirer\": [{\"texte\": \"Montesquieu\", \"etiquette\": \"etablissement\"}]}",
+  "gardes": [
+   [
+    "Montesquieu",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "Mon lycée (Jacques-Prévert) ne propose pas la spé LLCER, est-ce que ça me bloque",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Jacques-Prévert\",\n      \"etiquette\": \"etablissement\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "Jacques-Prévert",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "On est trois du LP Ambroise-Vollard à vouloir le même BTS à Saint-Denis, on peut",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Ambroise-Vollard\",\n      \"etiquette\": \"etablissement\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "Ambroise-Vollard",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "Je suis en première année à l'ISEN Brest et je veux rejoindre l'INSA Rennes en 2",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "je suis dans le lycee Gustave flaubert classe UPE2A depuis 1 an, apres je peut f",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"son établissement\",\n      \"etiquette\": \"etablissement\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "son établissement",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "Date de naissance : 14/02/2009. Est-ce que je suis trop jeune pour signer un con",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "je suis née le 3 mars 2008 donc j'aurai 18 ans à la rentrée, je peux avoir une c",
+  "brut": "{\n\"retirer\": [\n    {\n        \"texte\": \"je suis née le\",\n        \"etiquette\": \"date_naissance\"\n    }\n]\n}",
+  "gardes": [
+   [
+    "je suis née le",
+    "date_naissance"
+   ]
+  ]
+ },
+ {
+  "question": "DDN 07-11-2007 | Nom : Kaci | souhaite BTS NDRC en alternance",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"DDN\",\n      \"etiquette\": \"date_naissance\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "DDN",
+    "date_naissance"
+   ]
+  ]
+ },
+ {
+  "question": "euh je suis du vingt-deux juillet deux mille neuf donc j'ai seize ans est-ce que",
+  "brut": "{\n\"retirer\": [\n    {\n        \"texte\": \"vingt-deux juillet deux mille neuf\",\n        \"etiquette\": \"date_naissance\"\n    }\n]\n}",
+  "gardes": [
+   [
+    "vingt-deux juillet deux mille neuf",
+    "date_naissance"
+   ]
+  ]
+ },
+ {
+  "question": "Mon fils Ethan, né le 30/09/2010, entre en seconde. Il est dyslexique, quelles a",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Mon fils \",\n      \"etiquette\": \"prenom\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "Mon fils",
+    "prenom"
+   ]
+  ]
+ },
+ {
+  "question": "J'ai 18 ans (1er janvier 2008) et je n'ai jamais eu le bac, je peux faire le DAE",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Je suis en alternance chez Leroy Merlin à Metz en BTS MCO, ils ne veulent pas me",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Metz\",\n      \"etiquette\": \"etablissement\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "Metz",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "Mon patron, la boulangerie Maison Dufour, me propose un CDI après mon CAP mais m",
+  "brut": "{\"retirer\": [{\"texte\": \"Dufour\", \"etiquette\": \"nom\"}]}",
+  "gardes": [
+   [
+    "Dufour",
+    "nom"
+   ]
+  ]
+ },
+ {
+  "question": "Apprentie à la mairie de Plouhinec aux espaces verts, en CAPa jardinier paysagis",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "J'ai signé avec Airbus pour faire mon BUT GMP en alternance à Toulouse, est-ce q",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"J'ai signé avec [nom] pour faire mon BUT GMP en alternance à [employeur], est-ce que je suis sûr d'être pris ?\",\n      \"etiquette\": \"nom\"\n    },\n    {\n      \"texte\": \"Avec un contrat signé [prénom] [nom], ton admission en BUT GMP en alternance à [employeur] est très probable, mais l'IUT doit encore valider ta candidature.\",\n      \"etiquette\": \"prenom\"\n    },\n    {\n      \"texte\": \"Avec un contrat signé [prénom] [nom], ton admission en BUT GMP en alternance à [employeur] est très probable, mais l'IUT doit encore valider ta candidature.\",\n      \"etiquette\": \"nom\"\n    }\n  ]\n}",
+  "gardes": []
+ },
+ {
+  "question": "je suis aide-soignante au CH de Montluçon depuis 3 ans et je veux passer infirmi",
+  "brut": "{\n\"retirer\": [\n    {\"texte\": \"Montluçon\", \"etiquette\": \"etablissement\"}\n]\n}",
+  "gardes": [
+   [
+    "Montluçon",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "J'ai signé mon service civique à l'association Main Tendue 47 et ensuite je veux",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Je suis apprenti à la SNCF en bac pro MELEC et je voudrais continuer en BTS.",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"son établissement\",\n      \"etiquette\": \"etablissement\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "son établissement",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "Mon maître d'apprentissage c'est le garage Lopez Automobiles à Narbonne, je suis",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Lopez\",\n      \"etiquette\": \"nom\"\n    },\n    {\n      \"texte\": \"garage Lopez Automobiles\",\n      \"etiquette\": \"employeur\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "Lopez",
+    "nom"
+   ],
+   [
+    "garage Lopez Automobiles",
+    "employeur"
+   ]
+  ]
+ },
+ {
+  "question": "En bac pro commerce je fais mes stages chez Decathlon, et ils m'ont dit qu'ils m",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Je suis en contrat pro à la pharmacie du Marché de Quimperlé, je peux passer le ",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Quimperlé\",\n      \"etiquette\": \"etablissement\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "Quimperlé",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "Bonjour, je m'appelle Laïla, j'ai mon stage de terminale signé à la clinique des",
+  "brut": "{\n\"retirer\": [\n    {\n        \"texte\": \"Cèdres\",\n        \"etiquette\": \"etablissement\"\n    }\n]\n}",
+  "gardes": [
+   [
+    "Cèdres",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "jsuis en alternance chez carrefour market a issoire et ma tutrice nadine elle di",
+  "brut": "{\n\"retirer\": [\n    {\"texte\": \"nadine\", \"etiquette\": \"prenom\"}\n]\n}",
+  "gardes": [
+   [
+    "nadine",
+    "prenom"
+   ]
+  ]
+ },
+ {
+  "question": "mon insta c'est @lea_mrtn si vous voulez voir mes dessins, je veux faire une éco",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Voici mon portfolio : https://www.exemple.fr/portfolio/jules-desbois, est-ce suf",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Je suis en L3 info, mon profil c'est linkedin.com/in/sarah-k-123456, il faut le ",
+  "brut": "{\"retirer\": [{\"texte\": \"info\", \"etiquette\": \"etablissement\"}]}",
+  "gardes": [
+   [
+    "info",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "ajoute moi sur snap : kev.du.62 et on parlera de la mention complémentaire",
+  "brut": "{\n\"retirer\": [\n    {\n        \"texte\": \"snap\",\n        \"etiquette\": \"lien\"\n    }\n]\n}",
+  "gardes": [
+   [
+    "snap",
+    "lien"
+   ]
+  ]
+ },
+ {
+  "question": "je poste mes maquillages sur tiktok (@makeup.by.ines) pour le CAP esthétique ça ",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"tiktok ([lien])\",\n      \"etiquette\": \"lien\"\n    }\n  ]\n}",
+  "gardes": []
+ },
+ {
+  "question": "Mes projets sont sur github.com/thomasdev-42, ça peut m'aider pour entrer en BUT",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Je fais des recettes sur youtube.com/@cuisinedenoa depuis deux ans, est-ce que ç",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"[lien]\",\n      \"etiquette\": \"lien\"\n    }\n  ]\n}",
+  "gardes": []
+ },
+ {
+  "question": "Je publie des analyses politiques sur mon compte X @yanis_off, est-ce que Scienc",
+  "brut": "{\"retirer\": [{\"texte\": \"X\", \"etiquette\": \"lien\"}]}",
+  "gardes": []
+ },
+ {
+  "question": "mon pseudo discord c'est NoaLeLoup#2210 si quelqu'un veut m'aider pour le BTS SI",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "je suis danseuse, voilà mon insta instagram.com/chloe.danse.officiel, je veux en",
+  "brut": "{\n\"retirer\": [\n    {\n        \"texte\": \"Lille\",\n        \"etiquette\": \"etablissement\"\n    }\n]\n}",
+  "gardes": [
+   [
+    "Lille",
+    "etablissement"
+   ]
+  ]
+ },
+ {
+  "question": "Je veux faire Sciences Po ou une prépa à Henri-IV, comme Thomas Pesquet... ah no",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Est-ce que l'université Paul-Valéry à Montpellier est bien pour une licence de c",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Rose, bleu, vert : je suis fan de couleurs et je veux faire un DN MADE textile à",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Claire, tu peux m'expliquer la différence entre une LAS et une PASS ? Merci Clai",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Je vis en Lorraine, est-ce que les écoles d'ingénieurs de France prennent des ba",
+  "brut": "{\n\"retirer\": [\n    {\n        \"texte\": \"Lorraine\",\n        \"etiquette\": \"prenom\"\n    }\n]\n}",
+  "gardes": [
+   [
+    "Lorraine",
+    "prenom"
+   ]
+  ]
+ },
+ {
+  "question": "Je rêve de faire un Erasmus à Florence pendant ma licence d'histoire de l'art, c",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Grâce à ma prof de SVT je veux faire de la géologie, étudier la pierre et les vo",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Grâce à ma prof de \",\n      \"etiquette\": \"prenom\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "Grâce à ma prof de",
+    "prenom"
+   ]
+  ]
+ },
+ {
+  "question": "Pour la seconde je veux demander le lycée Louis-le-Grand ou le lycée Lakanal, j'",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Mon modèle c'est Simone Veil, et je veux faire du droit pour devenir avocate com",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "J'ai 14,5 de moyenne, la prépa publique coûte 0 euro mais l'école privée 9 800 e",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "C'est Noël bientôt, et je me demande si le Pascal (le langage) on l'apprend enco",
+  "brut": "{\n\"retirer\": [\n    {\n    \"texte\": \"Pascal\",\n    \"etiquette\": \"prenom\"\n    }\n]\n}",
+  "gardes": [
+   [
+    "Pascal",
+    "prenom"
+   ]
+  ]
+ },
+ {
+  "question": "Je vis à Saint-Laurent-du-Maroni en Guyane, qu'est-ce que l'université de Guyane",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "C'est quoi la différence entre BTS, BUT, DN MADE, DCG et DEUST ?",
+  "brut": "{\"retirer\": []}",
+  "gardes": []
+ },
+ {
+  "question": "Mon père trouve que Jean Moulin est une bonne fac pour le droit, mais moi je vis",
+  "brut": "{\n  \"retirer\": [\n    {\n      \"texte\": \"Jean\",\n      \"etiquette\": \"prenom\"\n    }\n  ]\n}",
+  "gardes": [
+   [
+    "Jean",
+    "prenom"
+   ]
+  ]
+ }
+]

@@ -151,7 +151,9 @@ def copie(**surcharge) -> dict:
             "rien_trouve": False, "reformulation": False,
             "etapes": [{"outil": "trouver_formation", "args": {"q": "licence psychologie Nanterre"}, "n": 3},
                        {"outil": "lire_fiche", "args": {"ids": ["fiche-0001"]}, "n": 1}],
-            "cout_usd": 0.1834, "latence_s": 21.4, "version": "v2v"}
+            "cout_usd": 0.1834, "latence_s": 21.4, "version": "v2v",
+            # Amendement H (12/11) : 12 caractères hexadécimaux chacun. Valeurs DE TEST ; en prod, celles de /health.
+            "consigne_classement_sha": "aaaaaaaaaaaa", "caviardage_sha": "bbbbbbbbbbbb"}
     base.update(surcharge)
     return base
 
@@ -190,6 +192,8 @@ def copies() -> list[dict]:
         c("CP-R7", "filet du site : une adresse e-mail restée dans le texte, refusée sans le dire",
           copie(question=QUESTION_AVANT.replace("Léa Martin", "[prénom] [nom]").replace("lycée Jean-Jaurès", "[son établissement]")),
           site="204", ecrit=False),
+        c("CP-R9", "amendement H : empreinte absente", {k: v for k, v in copie().items() if k != "caviardage_sha"}, site="400", ecrit=False),
+        c("CP-R10", "amendement H : empreinte qui n'est pas de l'hexadécimal sur 12", copie(consigne_classement_sha="v8"), site="400", ecrit=False),
         c("CP-R8", "filet du site : un numéro de téléphone resté dans la réponse",
           copie(reponse="Appelle le 06 12 34 56 78 pour en parler."), site="204", ecrit=False),
     ]

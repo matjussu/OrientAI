@@ -1,0 +1,1504 @@
+[
+ {
+  "question": "Bonjour, je m'appelle Inès et je suis en terminale avec spé maths et SES. Est-ce",
+  "candidats": [
+   "SES",
+   "MIASHS",
+   "MIASHS",
+   "SES"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}, {\"id\": 3, \"retirer\": false}, {\"id\": 4, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "slt cv ? moi c ines jsui en 1ere stmg jveux faire un bts mco c bien ou pa"
+ },
+ {
+  "question": "Bonjour, je vous écris pour mon fils Mathéo, 16 ans, qui hésite entre un bac pro"
+ },
+ {
+  "question": "Est-ce qu'on peut faire une prépa ECG après un bac techno ? Merci d'avance, Kenz",
+  "candidats": [
+   "ECG",
+   "ECG",
+   "ECT",
+   "STMG"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"prenom\"}, {\"id\": 2, \"retirer\": true, \"etiquette\": \"prenom\"}, {\"id\": 3, \"retirer\": false}, {\"id\": 4, \"retirer\": false}]}",
+  "oui": {
+   "1": "prenom",
+   "2": "prenom"
+  }
+ },
+ {
+  "question": "Marie-Lou ici ! ma prof principale, Sandrine, dit que je devrais viser un BUT GE",
+  "candidats": [
+   "BUT GEA"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Avec mes potes Yanis et Thibault on veut tous faire STAPS à Lyon, il y a combien",
+  "candidats": [
+   "STAPS",
+   "Lyon",
+   "STAPS",
+   "Lyon",
+   "Parcoursup"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}, {\"id\": 3, \"retirer\": false}, {\"id\": 4, \"retirer\": false}, {\"id\": 5, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Tout le monde m'appelle Titi mais mon vrai prénom c'est Timothée, bref, je suis ",
+  "candidats": [
+   "Titi",
+   "SI",
+   "PTSI"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": true, \"etiquette\": \"prenom\"},\n    {\"id\": 2, \"retirer\": false},\n    {\"id\": 3, \"retirer\": false}\n  ]\n}",
+  "oui": {
+   "1": "prenom"
+  }
+ },
+ {
+  "question": "Bonjour je mappelle Aurélein (oui avec la faute de la mairie) et je veux devenir",
+  "candidats": [
+   "IFSI"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Je suis Oumou, ma grande sœur Fatoumata est en PASS à Créteil et elle galère. Es",
+  "candidats": [
+   "PASS",
+   "Créteil",
+   "LAS",
+   "LAS",
+   "PASS"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": true, \"etiquette\": \"prenom\"},\n    {\"id\": 2, \"retirer\": false},\n    {\"id\": 3, \"retirer\": false},\n    {\"id\": 4, \"retirer\": false},\n    {\"id\": 5, \"retirer\": false}\n  ]\n}",
+  "oui": {
+   "1": "prenom"
+  }
+ },
+ {
+  "question": "Je m'appelle Océane et ma copine Prune voudrait qu'on fasse ensemble un BTS diét",
+  "candidats": [
+   "BTS"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Trois questions : 1) quelle différence entre BUT informatique et licence info ? ",
+  "candidats": [
+   "BUT"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "C'est Wassim qui écrit depuis le téléphone de ma mère. Le DN MADE ça mène à quoi",
+  "candidats": [
+   "DN MADE"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Mon petit frère Noah passe en troisième et ne sait pas s'il doit aller en pro ou",
+  "candidats": [
+   "BTS SIO"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Prénom : Léana\nClasse : Terminale générale\nSpécialités : HLP, SES\nQuestion : que",
+  "candidats": [
+   "Terminale",
+   "HLP",
+   "SES\nQuestion"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": true, \"etiquette\": \"prenom\"},\n    {\"id\": 2, \"retirer\": false},\n    {\"id\": 3, \"retirer\": false}\n  ]\n}",
+  "oui": {
+   "1": "prenom"
+  }
+ },
+ {
+  "question": "Ma cousine Anaïs-Rose fait déjà une licence LEA, du coup je me demande si LLCER ",
+  "candidats": [
+   "LEA",
+   "si",
+   "LLCER",
+   "LEA",
+   "associe",
+   "LLCER"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}, {\"id\": 3, \"retirer\": false}, {\"id\": 4, \"retirer\": false}, {\"id\": 5, \"retirer\": false}, {\"id\": 6, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Notre prof de philo, Laurence, m'a déconseillé l'hypokhâgne, elle dit que je ne "
+ },
+ {
+  "question": "(jade, 17 ans) je veux faire de la psycho mais on m'a dit qu'il n'y a pas de déb",
+  "candidats": [
+   "jade"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"prenom\"}]}",
+  "oui": {
+   "1": "prenom"
+  }
+ },
+ {
+  "question": "SALUT C'EST DYLAN JE VEUX FAIRE UN CAP CUISINE APRES LA 3EME C POSSIBLE",
+  "candidats": [
+   "SALUT C'EST",
+   "JE VEUX FAIRE UN",
+   "CAP CUISINE APRES LA",
+   "C POSSIBLE",
+   "CAP"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": true, \"etiquette\": \"prenom\"},\n    {\"id\": 2, \"retirer\": false},\n    {\"id\": 3, \"retirer\": false},\n    {\"id\": 4, \"retirer\": false},\n    {\"id\": 5, \"retirer\": false}\n  ]\n}",
+  "oui": {
+   "1": "prenom"
+  }
+ },
+ {
+  "question": "Coucou, Elif ici, je suis en prépa MPSI et je veux me réorienter en licence de m",
+  "candidats": [
+   "MPSI",
+   "MPSI"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Je m'appelle Florence et je voudrais savoir si on peut faire le BTS tourisme à N",
+  "candidats": [
+   "si",
+   "BTS",
+   "Nice"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"prenom\"}, {\"id\": 2, \"retirer\": false}, {\"id\": 3, \"retirer\": false}]}",
+  "oui": {
+   "1": "prenom"
+  }
+ },
+ {
+  "question": "Bonjour, je suis Thomas Boulanger, élève de terminale, et je voudrais devenir bo"
+ },
+ {
+  "question": "Nom : DIALLO  Prénom : Aminata\nJe souhaite intégrer un BUT Carrières sociales, e",
+  "candidats": [
+   "BUT Carrières",
+   "ASSP"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"nom\"}, {\"id\": 1, \"retirer\": true, \"etiquette\": \"prenom\"}, {\"id\": 2, \"retirer\": false}]}",
+  "oui": {
+   "1": "prenom"
+  }
+ },
+ {
+  "question": "Je suis Mme Nguyen, la maman de Kevin Nguyen. Kevin veut faire une licence d'ang",
+  "candidats": [
+   "Mme",
+   "Bordeaux",
+   "Bordeaux"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": true, \"etiquette\": \"nom\"},\n    {\"id\": 2, \"retirer\": false},\n    {\"id\": 3, \"retirer\": false}\n  ]\n}",
+  "oui": {
+   "1": "nom"
+  }
+ },
+ {
+  "question": "Je m'appelle Hugo Rennes et je vis à Brest, est-ce que médecine à Brest c'est fa",
+  "candidats": [
+   "Brest",
+   "Brest",
+   "SVT"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": true, \"etiquette\": \"prenom\"},\n    {\"id\": 1, \"retirer\": true, \"etiquette\": \"nom\"},\n    {\"id\": 2, \"retirer\": false},\n    {\"id\": 3, \"retirer\": false}\n  ]\n}",
+  "oui": {
+   "1": "nom"
+  }
+ },
+ {
+  "question": "Lucie Martin-Delacroix, 1re générale : est-ce que la spé NSI est obligatoire pou",
+  "candidats": [
+   "NSI",
+   "BUT"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": false},\n    {\"id\": 2, \"retirer\": false}\n  ]\n}",
+  "oui": {}
+ },
+ {
+  "question": "LEROY Mathis TG2 : je voulais savoir si on peut faire STAPS sans spé SVT",
+  "candidats": [
+   "LEROY",
+   "si",
+   "STAPS",
+   "SVT"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": true, \"etiquette\": \"nom\"},\n    {\"id\": 2, \"retirer\": false},\n    {\"id\": 3, \"retirer\": false},\n    {\"id\": 4, \"retirer\": false}\n  ]\n}",
+  "oui": {
+   "1": "nom"
+  }
+ },
+ {
+  "question": "Je suis Clémence de La Fontaine (aucun lien avec le poète) et j'hésite entre khâ",
+  "candidats": [
+   "Sciences Po",
+   "ENS",
+   "BEL",
+   "Sciences Po"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": true, \"etiquette\": \"prenom\"},\n    {\"id\": 2, \"retirer\": false},\n    {\"id\": 3, \"retirer\": false},\n    {\"id\": 4, \"retirer\": false}\n  ]\n}",
+  "oui": {
+   "1": "prenom"
+  }
+ },
+ {
+  "question": "Bonjour, Sofiane Benali, terminale STI2D. Quelles écoles d'ingénieurs recrutent ",
+  "candidats": [
+   "STI2D",
+   "STI2D",
+   "STI2D",
+   "INSA",
+   "Geipi Polytech"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": true, \"etiquette\": \"prenom\"},\n    {\"id\": 2, \"retirer\": true, \"etiquette\": \"nom\"},\n    {\"id\": 3, \"retirer\": false},\n    {\"id\": 4, \"retirer\": false},\n    {\"id\": 5, \"retirer\": false}\n  ]\n}",
+  "oui": {
+   "1": "prenom",
+   "2": "nom"
+  }
+ },
+ {
+  "question": "Moi c'est Julie Petit, et mon père Bruno Petit veut absolument que je fasse du d"
+ },
+ {
+  "question": "Bonjour, je m'appelle ZHANG Wei, je suis arrivé en France il y a deux ans, est-c",
+  "candidats": [
+   "France",
+   "BTS",
+   "B2"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": true, \"etiquette\": \"prenom\"},\n    {\"id\": 2, \"retirer\": false},\n    {\"id\": 3, \"retirer\": false}\n  ]\n}",
+  "oui": {
+   "1": "prenom"
+  }
+ },
+ {
+  "question": "Madame, Monsieur,\nJe souhaiterais connaître les modalités d'admission en CPGE PC",
+  "candidats": [
+   "Monsieur",
+   "CPGE PCSI",
+   "PCSI",
+   "Parcoursup"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"prenom\"}, {\"id\": 2, \"retirer\": true, \"etiquette\": \"nom\"}, {\"id\": 3, \"retirer\": false}, {\"id\": 4, \"retirer\": false}]}",
+  "oui": {
+   "1": "prenom",
+   "2": "nom"
+  }
+ },
+ {
+  "question": "Notre prof d'éco, Samuel Cohen, nous a parlé du BUT TC : c'est quoi la différenc",
+  "candidats": [
+   "BUT TC",
+   "BTS NDRC"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"prenom\"}, {\"id\": 2, \"retirer\": false}]}",
+  "oui": {
+   "1": "prenom"
+  }
+ },
+ {
+  "question": "au fait jsuis maelys garnier en 2nde, je peux déjà choisir mes spés en pensant à",
+  "candidats": [
+   "maelys",
+   "garnier"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"prenom\"}, {\"id\": 2, \"retirer\": true, \"etiquette\": \"nom\"}]}",
+  "oui": {
+   "1": "prenom",
+   "2": "nom"
+  }
+ },
+ {
+  "question": "Bonjour, Lina Marchand. Mon frère Ilyes Marchand est en BTS et il dit que c'est ",
+  "candidats": [
+   "BTS",
+   "BUT",
+   "BUT",
+   "BTS"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": true, \"etiquette\": \"prenom\"},\n    {\"id\": 2, \"retirer\": true, \"etiquette\": \"prenom\"},\n    {\"id\": 3, \"retirer\": true, \"etiquette\": \"prenom\"},\n    {\"id\": 4, \"retirer\": true, \"etiquette\": \"prenom\"}\n  ]\n}",
+  "oui": {
+   "1": "prenom",
+   "2": "prenom",
+   "3": "prenom",
+   "4": "prenom"
+  }
+ },
+ {
+  "question": "Je m'appelle João Pereira da Silva et je cherche une licence pro en bâtiment, mo",
+  "candidats": [
+   "BTS"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Bonjour, je me permets d'écrire au nom de ma fille, Alice Rousseau, et de son am",
+  "candidats": [
+   "ENS"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Salut, Romain Nancy ici, j'habite à Lille et je veux savoir si l'IUT de Lille pr",
+  "candidats": [
+   "Lille",
+   "si",
+   "l'IUT",
+   "IUT de Lille",
+   "BUT MMI",
+   "si",
+   "l'IUT",
+   "IUT de Lille",
+   "BUT MMI",
+   "Parcoursup",
+   "Lille"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": false},\n    {\"id\": 2, \"retirer\": false},\n    {\"id\": 3, \"retirer\": false},\n    {\"id\": 4, \"retirer\": false},\n    {\"id\": 5, \"retirer\": false},\n    {\"id\": 6, \"retirer\": false},\n    {\"id\": 7, \"retirer\": false},\n    {\"id\": 8, \"retirer\": false},\n    {\"id\": 9, \"retirer\": false},\n    {\"id\": 10, \"retirer\": false},\n    {\"id\": 11, \"retirer\": false}\n  ]\n}",
+  "oui": {}
+ },
+ {
+  "question": "Bonjour madame, mon nom c'est Yilmaz et mon prénom Emre. Je suis en bac pro comm",
+  "candidats": [
+   "BTS"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Je suis Camile Lefebrve (oui mon nom est toujours mal écrit) et je vise l'école ",
+  "candidats": [
+   "Camile Lefebrve",
+   "LAS"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"prenom\"}, {\"id\": 2, \"retirer\": false}]}",
+  "oui": {
+   "1": "prenom"
+  }
+ },
+ {
+  "question": "Bonsoir, Nathan Fontaine, 18 ans, terminale bac pro. Je voudrais un BTS MCO en a",
+  "candidats": [
+   "BTS MCO",
+   "BTS MCO",
+   "BTS"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}, {\"id\": 3, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Vous pouvez m'envoyer la liste des BTS du secteur social à lea.moreau@exemple.fr",
+  "candidats": [
+   "BTS",
+   "BTS",
+   "SP3S et ESF"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}, {\"id\": 3, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "mon mail c'est tom point durand arobase exemple point fr, est ce que quelqu'un p",
+  "candidats": [
+   "BUT GEII"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Contact parent : sylvie.benamar (at) exemple.fr. Ma fille veut une licence de dr",
+  "candidats": [
+   "Nanterre"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "écrivez-moi à kevin93 @ exemple . fr pour les dates des JPO de l'IUT",
+  "candidats": [
+   "JPO",
+   "IUT"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Quelles sont les écoles de journalisme reconnues ?\nMerci !\nYasmine\nyasmine.k@exe"
+ },
+ {
+  "question": "my email is noah_b at exemple dot fr, je suis en section euro et je veux faire u",
+  "candidats": [
+   "LEA",
+   "anglais-espagnol"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "ENVOYEZ A JULIEN.ROBERT@EXEMPLE.FR SVP LES INFOS SUR LE BTS NDRC",
+  "candidats": [
+   "ENVOYEZ A",
+   "SVP LES INFOS SUR",
+   "LE BTS NDRC"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"lien\"}, {\"id\": 2, \"retirer\": false}, {\"id\": 3, \"retirer\": false}]}",
+  "oui": {
+   "1": "lien"
+  }
+ },
+ {
+  "question": "Parcoursup m'écrit sur ines.dupont@ac-exemple.fr alors que j'ai donné mon adress",
+  "candidats": [
+   "BUT"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Mon adresse perso : clara_dsn@exemple.fr et celle de mon père : p.lambert@exempl",
+  "candidats": [
+   "ATS",
+   "BTS",
+   "ATS",
+   "BTS",
+   "BUT"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}, {\"id\": 3, \"retirer\": false}, {\"id\": 4, \"retirer\": false}, {\"id\": 5, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "mail : axel (point) roux (arobase) exemple (point) fr. Question : est-ce que le ",
+  "candidats": [
+   "BTS CIEL",
+   "BTS SN"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "jsuis joignable sur m.sow@exemple.fr ou sur ce chat, je veux juste savoir si un ",
+  "candidats": [
+   "si"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "pouvez vous me rappeler ou m'écrire à zoe.blanchard@exemple.fr pour le dossier d",
+  "candidats": [
+   "BTS SP3S",
+   "Parcoursup"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Rappelez-moi au 06 12 34 56 78 pour parler de la licence de géographie svp"
+ },
+ {
+  "question": "mon num c zero six 98 76 54 32 si besoin, jsuis en terminale pro et je veux un B",
+  "candidats": [
+   "si",
+   "besoin",
+   "BTS"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}, {\"id\": 3, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Mon père préfère être contacté au +33 7 45 12 98 30, il s'inquiète pour mon doss"
+ },
+ {
+  "question": "tél : 06.21.43.65.87 / je cherche une formation en alternance dans la logistique",
+  "candidats": [
+   "la logistique"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Bonsoir, numéro de ma mère 07-11-22-33-44, elle veut savoir combien coûte une an",
+  "candidats": [
+   "BTS",
+   "BTS"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": false},\n    {\"id\": 2, \"retirer\": false}\n  ]\n}",
+  "oui": {}
+ },
+ {
+  "question": "appelez moi 0 6 5 5 4 4 3 3 2 2 svp je comprends rien aux vœux Parcoursup",
+  "candidats": [
+   "Parcoursup"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Vous pouvez joindre le domicile au 01 43 22 18 90 en fin de journée. Mon fils vi",
+  "candidats": [
+   "Sorbonne"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "fixe 04 78 12 45 90, box 09 51 23 45 67, je suis à Villeurbanne et je veux faire",
+  "candidats": [
+   "Villeurbanne",
+   "BUT",
+   "À Villeurbanne",
+   "Lyon",
+   "IUT",
+   "BUT",
+   "Parcoursup"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": false},\n    {\"id\": 2, \"retirer\": false},\n    {\"id\": 3, \"retirer\": false},\n    {\"id\": 4, \"retirer\": false},\n    {\"id\": 5, \"retirer\": false},\n    {\"id\": 6, \"retirer\": false},\n    {\"id\": 7, \"retirer\": false}\n  ]\n}",
+  "oui": {}
+ },
+ {
+  "question": "Merci beaucoup pour vos explications sur les classes prépa ECG.\nMme Garcia\n06 87",
+  "candidats": [
+   "ECG"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "WhatsApp : +33(0)6 44 55 66 77 si tu peux m'envoyer les débouchés du BTS bioanal",
+  "candidats": [
+   "si",
+   "tu",
+   "BTS"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}, {\"id\": 3, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "J'ai 17 ans, 15,5 de moyenne, et mon numéro est le 06 30 30 12 12. Est-ce que 12",
+  "candidats": [
+   "BUT TC"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false, \"etiquette\": null}]}",
+  "oui": {}
+ },
+ {
+  "question": "Est-ce qu'un conseiller peut m'appeler au 0611223344 ? Je veux parler de l'appre",
+  "candidats": [
+   "CAP",
+   "CAP"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "J'habite 14 rue des Lilas, 93200 Saint-Denis : est-ce qu'il y a des BTS près de ",
+  "candidats": [
+   "Saint-Denis",
+   "BTS"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "j'habite résidence Les Tilleuls, bâtiment C, appartement 42 à Évry, le lycée le ",
+  "candidats": [
+   "Évry",
+   "BTS"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"adresse\"}, {\"id\": 2, \"retirer\": false}]}",
+  "oui": {
+   "1": "adresse"
+  }
+ },
+ {
+  "question": "on habite au lieu-dit La Croix Blanche, 56500, c'est loin de tout : est-ce que l",
+  "candidats": [
+   "Vannes",
+   "Vannes",
+   "Parcoursup"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}, {\"id\": 3, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Envoyez le courrier à : 8 bis avenue Jean-Jaurès, 3e étage gauche, 69007 Lyon. J",
+  "candidats": [
+   "Lyon",
+   "Lyon"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Adresse : 27 chemin du Moulin\nCode postal : 31270\nVille : Cugnaux\nVœu : BUT info",
+  "candidats": [
+   "Cugnaux\nVœu",
+   "BUT",
+   "Blagnac"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"adresse\"}, {\"id\": 2, \"retirer\": false}, {\"id\": 3, \"retirer\": false}]}",
+  "oui": {
+   "1": "adresse"
+  }
+ },
+ {
+  "question": "je vie au 5 rue victor hugo a Grenoble et je veux faire une licence de physique,",
+  "candidats": [
+   "Grenoble",
+   "À Grenoble",
+   "Parcoursup"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}, {\"id\": 3, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Nous sommes au 112 bd de la République, 13001 Marseille, et notre fille vise une",
+  "candidats": [
+   "Marseille"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "jsuis ds le 93 au 3 allée des Peupliers bat B, jveux un bts sio mais pa trop loi"
+ },
+ {
+  "question": "Adresse : Hameau de Kerbiquet, route de Plouha, 22580. Je cherche un lycée agric",
+  "candidats": [
+   "BTSA"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Je suis au 59000 et je voudrais savoir s'il y a une école d'ingénieurs à Lille q",
+  "candidats": [
+   "Lille",
+   "STI2D"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Bonjour. Plusieurs questions : est-ce que le CROUS aide pour le logement ? je se",
+  "candidats": [
+   "CROUS",
+   "Fontainebleau",
+   "Fontainebleau"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": false},\n    {\"id\": 2, \"retirer\": false},\n    {\"id\": 3, \"retirer\": false}\n  ]\n}",
+  "oui": {}
+ },
+ {
+  "question": "je vis au foyer, chambre 214, 20 rue Pasteur, 87000, est-ce qu'on peut faire un ",
+  "candidats": [
+   "BTS"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "domicile : Les Hauts de Chantereine, appt 12, Sarcelles. Je veux faire une licen",
+  "candidats": [
+   "AES"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "j'habite au quarante-deux rue Saint-Michel à Toulouse, c'est loin de l'IUT pour ",
+  "candidats": [
+   "Toulouse",
+   "IUT",
+   "BUT GMP",
+   "BUT GMP",
+   "Toulouse",
+   "IUT"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"adresse\"}, {\"id\": 2, \"retirer\": false}, {\"id\": 3, \"retirer\": false}, {\"id\": 4, \"retirer\": false}, {\"id\": 5, \"retirer\": false}, {\"id\": 6, \"retirer\": false}]}",
+  "oui": {
+   "1": "adresse"
+  }
+ },
+ {
+  "question": "Le lycée Jules-Ferry de Montpellier, c'est loin du 17 avenue de Palavas ? je veu",
+  "candidats": [
+   "Jules-Ferry de Montpellier",
+   "BTS",
+   "BTS",
+   "Jules-Ferry",
+   "Parcoursup"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": true, \"etiquette\": \"etablissement\"},\n    {\"id\": 2, \"retirer\": false, \"etiquette\": null},\n    {\"id\": 3, \"retirer\": false, \"etiquette\": null},\n    {\"id\": 4, \"retirer\": true, \"etiquette\": \"etablissement\"},\n    {\"id\": 5, \"retirer\": false, \"etiquette\": null}\n  ]\n}",
+  "oui": {
+   "1": "etablissement",
+   "4": "etablissement"
+  }
+ },
+ {
+  "question": "Mon INE c'est 123456789AB, vous pouvez vérifier si mon vœu en licence de lettres",
+  "candidats": [
+   "si"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Numéro de dossier Parcoursup : 4528137. J'ai été refusée en BUT GEA, je peux fai",
+  "candidats": [
+   "Parcoursup",
+   "BUT GEA",
+   "BUT GEA",
+   "Parcoursup"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"prenom\"}, {\"id\": 2, \"retirer\": false}, {\"id\": 3, \"retirer\": false}, {\"id\": 4, \"retirer\": false}]}",
+  "oui": {
+   "1": "prenom"
+  }
+ },
+ {
+  "question": "ma carte vitale c'est 2 08 04 75 123 456 78, faut-il la donner pour s'inscrire e",
+  "candidats": [
+   "BTS"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "num étudiant 21904567 à Paris-Saclay, je veux passer de la L1 de maths à une L1 ",
+  "candidats": [
+   "Paris-Saclay",
+   "L1",
+   "L1",
+   "L1",
+   "L1"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": true, \"etiquette\": \"etablissement\"},\n    {\"id\": 2, \"retirer\": false},\n    {\"id\": 3, \"retirer\": false},\n    {\"id\": 4, \"retirer\": false},\n    {\"id\": 5, \"retirer\": false}\n  ]\n}",
+  "oui": {
+   "1": "etablissement"
+  }
+ },
+ {
+  "question": "Je suis le candidat n°0045821 au concours Puissance Alpha, j'ai eu 14 aux épreuv",
+  "candidats": [
+   "Puissance Alpha",
+   "Alpha"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Ma convocation porte le numéro CONV-2026-88412, l'oral de l'IFSI c'est à quelle ",
+  "candidats": [
+   "CONV-",
+   "IFSI"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Mon numéro allocataire CAF est 1234567 E, est-ce que ma bourse du CROUS baisse s",
+  "candidats": [
+   "CAF",
+   "E",
+   "CROUS",
+   "si",
+   "APL",
+   "Poitiers"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}, {\"id\": 3, \"retirer\": false}, {\"id\": 4, \"retirer\": false}, {\"id\": 5, \"retirer\": false}, {\"id\": 6, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "mon ine c 070123456AB jsp si c bon, sinon je voulais demander pour un bac pro mé",
+  "candidats": [
+   "si"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"prenom\"}]}",
+  "oui": {
+   "1": "prenom"
+  }
+ },
+ {
+  "question": "Dossier 3301876, INE 987654321KJ, moyenne 13,2, 2 vœux en attente sur 10 pour le",
+  "candidats": [
+   "INE",
+   "BTS"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": true, \"etiquette\": \"etablissement\"},\n    {\"id\": 2, \"retirer\": false}\n  ]\n}",
+  "oui": {
+   "1": "etablissement"
+  }
+ },
+ {
+  "question": "Je vous donne mon numéro de candidat Parcoursup, 7712093, pour que vous regardie",
+  "candidats": [
+   "Parcoursup",
+   "si",
+   "IFMK",
+   "Parcoursup",
+   "IFMK"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"etablissement\"}, {\"id\": 2, \"retirer\": false, \"etiquette\": null}, {\"id\": 3, \"retirer\": true, \"etiquette\": \"etablissement\"}, {\"id\": 4, \"retirer\": true, \"etiquette\": \"etablissement\"}, {\"id\": 5, \"retirer\": true, \"etiquette\": \"etablissement\"}]}",
+  "oui": {
+   "1": "etablissement",
+   "3": "etablissement",
+   "4": "etablissement",
+   "5": "etablissement"
+  }
+ },
+ {
+  "question": "mon numéro d'étudiant (e2245981) ne marche pas sur l'ENT, je veux m'inscrire en ",
+  "candidats": [
+   "ENT",
+   "MEEF"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "N° SS 108097512304512 / je suis en apprentissage, est-ce que mon BTS est payé pa",
+  "candidats": [
+   "SS",
+   "BTS"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"numéro\"}, {\"id\": 2, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Je suis au lycée Marie-Curie de Sceaux en terminale, et je veux tenter une prépa",
+  "candidats": [
+   "Sceaux",
+   "MPSI"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": true, \"etiquette\": \"etablissement\"},\n    {\"id\": 2, \"retirer\": false}\n  ]\n}",
+  "oui": {
+   "1": "etablissement"
+  }
+ },
+ {
+  "question": "jsuis à Jean Jaurès en 1ère, c'est un bon lycée pour aller en prépa après ?"
+ },
+ {
+  "question": "Je suis actuellement au lycée Paul-Éluard et je voudrais aller au lycée Victor-H",
+  "candidats": [
+   "Victor-Hugo",
+   "HEC",
+   "HEC",
+   "Victor-Hugo",
+   "Parcoursup"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": false},\n    {\"id\": 2, \"retirer\": false},\n    {\"id\": 3, \"retirer\": false},\n    {\"id\": 4, \"retirer\": false},\n    {\"id\": 5, \"retirer\": false}\n  ]\n}",
+  "oui": {}
+ },
+ {
+  "question": "je suis en L2 à l'université de Rouen et je veux passer en BUT tout en restant à",
+  "candidats": [
+   "L2",
+   "université de Rouen",
+   "Rouen",
+   "BUT",
+   "Rouen"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": false},\n    {\"id\": 2, \"retirer\": false},\n    {\"id\": 3, \"retirer\": false},\n    {\"id\": 4, \"retirer\": false},\n    {\"id\": 5, \"retirer\": false}\n  ]\n}",
+  "oui": {}
+ },
+ {
+  "question": "Bonjour, mon fils est au collège Les Explorateurs en 3e, faut-il viser une secon",
+  "candidats": [
+   "Les Explorateurs"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"prenom\"}]}",
+  "oui": {
+   "1": "prenom"
+  }
+ },
+ {
+  "question": "Je suis en terminale à Sainte-Marie, j'aimerais faire une école de design mais m",
+  "candidats": [
+   "Sainte-Marie",
+   "Sainte-Marie",
+   "DN MADE"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"etablissement\"}, {\"id\": 2, \"retirer\": true, \"etiquette\": \"etablissement\"}, {\"id\": 3, \"retirer\": false}]}",
+  "oui": {
+   "1": "etablissement",
+   "2": "etablissement"
+  }
+ },
+ {
+  "question": "jsuis au lpo les iris en bac pro, on peut faire un BTS direct apres ?",
+  "candidats": [
+   "lpo les iris",
+   "iris",
+   "BTS"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": true, \"etiquette\": \"etablissement\"},\n    {\"id\": 2, \"retirer\": true, \"etiquette\": \"prenom\"},\n    {\"id\": 3, \"retirer\": false}\n  ]\n}",
+  "oui": {
+   "1": "etablissement",
+   "2": "prenom"
+  }
+ },
+ {
+  "question": "Actuellement en BUT GEA à l'IUT de Sénart, je voudrais me réorienter vers une li",
+  "candidats": [
+   "BUT GEA",
+   "BUT GEA",
+   "Parcoursup"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}, {\"id\": 3, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Au lycée Simone-Veil on n'a pas la spé LLCER, est-ce que c'est grave pour une li",
+  "candidats": [
+   "Simone-Veil",
+   "LLCER"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"etablissement\"}, {\"id\": 2, \"retirer\": false}]}",
+  "oui": {
+   "1": "etablissement"
+  }
+ },
+ {
+  "question": "Je suis en MPSI à Kléber-Ouest et je compte cuber, c'est bien vu par les écoles ",
+  "candidats": [
+   "MPSI"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Bonjour, élève de terminale au lycée Albert-Camus de Nîmes, je voudrais savoir s",
+  "candidats": [
+   "Nîmes",
+   "si",
+   "BTS SIO",
+   "SLAM",
+   "NSI",
+   "BTS SIO",
+   "SLAM",
+   "NSI"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": false},\n    {\"id\": 2, \"retirer\": false},\n    {\"id\": 3, \"retirer\": false},\n    {\"id\": 4, \"retirer\": false},\n    {\"id\": 5, \"retirer\": false},\n    {\"id\": 6, \"retirer\": false},\n    {\"id\": 7, \"retirer\": false},\n    {\"id\": 8, \"retirer\": false}\n  ]\n}",
+  "oui": {}
+ },
+ {
+  "question": "Je suis au CFA Batipro Ouest en CAP menuiserie, je veux continuer en BP",
+  "candidats": [
+   "CAP",
+   "BP"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Quelles prépas acceptent les dossiers moyens ?\nMerci,\nTerminale 3, lycée Gay-Lus",
+  "candidats": [
+   "Gay-Lussac"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"etablissement\"}]}",
+  "oui": {
+   "1": "etablissement"
+  }
+ },
+ {
+  "question": "on a pa de spé maths expertes a charlemagne, ça me pénalise pour une prépa MPSI ",
+  "candidats": [
+   "MPSI",
+   "MPSI"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Je suis en 1re au lycée La Fontaine-Bleue, et ma prof nous fait lire La Fontaine",
+  "candidats": [
+   "La Fontaine"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Je suis en première année à Paris 8 et je veux aller à Paris 1 en L2 de droit, c",
+  "candidats": [
+   "Paris",
+   "L2",
+   "Paris",
+   "L2",
+   "Paris"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": false},\n    {\"id\": 2, \"retirer\": false},\n    {\"id\": 3, \"retirer\": false},\n    {\"id\": 4, \"retirer\": false},\n    {\"id\": 5, \"retirer\": false}\n  ]\n}",
+  "oui": {}
+ },
+ {
+  "question": "Je suis en seconde dans le privé, à Notre-Dame-de-la-Paix, et je voudrais aller ",
+  "candidats": [
+   "Notre-Dame-de-la-Paix"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"etablissement\"}]}",
+  "oui": {
+   "1": "etablissement"
+  }
+ },
+ {
+  "question": "Bonjour, ma fille Romane est scolarisée au lycée international Montaigne-Est et ",
+  "candidats": [
+   "Sciences Po Bordeaux",
+   "Sciences Po Bordeaux",
+   "Parcoursup"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": false},\n    {\"id\": 2, \"retirer\": false},\n    {\"id\": 3, \"retirer\": false}\n  ]\n}",
+  "oui": {}
+ },
+ {
+  "question": "Je suis née le 14/02/2009, est-ce que je suis trop jeune pour une prépa ?"
+ },
+ {
+  "question": "Date de naissance : 3 mars 2008\nClasse : terminale STL\nQuestion : BTS ou BUT pou",
+  "candidats": [
+   "STL\nQuestion",
+   "BTS",
+   "BUT"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"date_naissance\"}, {\"id\": 2, \"retirer\": false}, {\"id\": 3, \"retirer\": false}]}",
+  "oui": {
+   "1": "date_naissance"
+  }
+ },
+ {
+  "question": "J'ai 18 ans (né le 29.11.07), est-ce que je peux encore faire un bac pro en appr"
+ },
+ {
+  "question": "jsuis du 2 juin 2009 donc j'aurai 17 ans à la rentrée 2026, c'est ok pour un BTS",
+  "candidats": [
+   "BTS"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Mon fils est né le 07/09/2010, il entre en seconde, peut-il viser un bac techno ",
+  "candidats": [
+   "STD2A",
+   "STD2A"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "née le premier avril deux mille huit (oui, pas une blague), je voudrais savoir s",
+  "candidats": [
+   "premier avril deux mille huit",
+   "avril",
+   "deux",
+   "si"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"date_naissance\"}, {\"id\": 2, \"retirer\": false}, {\"id\": 3, \"retirer\": false}, {\"id\": 4, \"retirer\": false}]}",
+  "oui": {
+   "1": "date_naissance"
+  }
+ },
+ {
+  "question": "Je suis en alternance chez Garage Morel Automobiles à Angers, en BTS MV, et je v",
+  "candidats": [
+   "Angers",
+   "BTS MV"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "J'ai signé mon contrat d'apprentissage avec la boulangerie Au Pain Doré, je comm",
+  "candidats": [
+   "Au Pain Doré",
+   "CAP",
+   "CAP",
+   "CFA",
+   "CFA"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": true, \"etiquette\": \"employeur\"},\n    {\"id\": 2, \"retirer\": false},\n    {\"id\": 3, \"retirer\": false},\n    {\"id\": 4, \"retirer\": false},\n    {\"id\": 5, \"retirer\": false}\n  ]\n}",
+  "oui": {
+   "1": "employeur"
+  }
+ },
+ {
+  "question": "je suis apprentie chez Sportimax Villeneuve en BTS MCO, je peux enchaîner sur un",
+  "candidats": [
+   "BTS MCO"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Mon alternance chez TechNova Solutions se passe mal, je peux changer d'entrepris",
+  "candidats": [
+   "chez",
+   "BUT",
+   "CFA",
+   "BUT"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}, {\"id\": 3, \"retirer\": false}, {\"id\": 4, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Je suis en apprentissage à la mairie de Saint-Priest, au service espaces verts, ",
+  "candidats": [
+   "mairie de Saint-Priest",
+   "Saint-Priest",
+   "BTSA"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"etablissement\"}, {\"id\": 2, \"retirer\": true, \"etiquette\": \"etablissement\"}, {\"id\": 3, \"retirer\": false}]}",
+  "oui": {
+   "1": "etablissement",
+   "2": "etablissement"
+  }
+ },
+ {
+  "question": "jsui en alternance o superprix du centre mdr, ca compte pour mon bac pro commerc",
+  "candidats": [
+   "superprix du centre mdr"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"employeur\"}]}",
+  "oui": {
+   "1": "employeur"
+  }
+ },
+ {
+  "question": "Mon fils a trouvé une entreprise pour son alternance, Plomberie Lemaire & Fils, ",
+  "candidats": [
+   "Plomberie Lemaire",
+   "Plomberie Lemaire & Fils",
+   "BP",
+   "CAP",
+   "BP",
+   "CAP",
+   "CAP"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"employeur\"}, {\"id\": 2, \"retirer\": true, \"etiquette\": \"employeur\"}, {\"id\": 3, \"retirer\": false}, {\"id\": 4, \"retirer\": false}, {\"id\": 5, \"retirer\": false}, {\"id\": 6, \"retirer\": false}, {\"id\": 7, \"retirer\": false}]}",
+  "oui": {
+   "1": "employeur",
+   "2": "employeur"
+  }
+ },
+ {
+  "question": "Je bosse en alternance dans une pharmacie, la Pharmacie des Remparts, et je veux",
+  "candidats": [
+   "une pharmacie",
+   "BP"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "mon insta c'est @lea.dessine si tu veux voir mon book pour les écoles d'art",
+  "candidats": [
+   "si",
+   "tu"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"lien\"}, {\"id\": 2, \"retirer\": false}]}",
+  "oui": {
+   "1": "lien"
+  }
+ },
+ {
+  "question": "ajoute-moi sur discord : krypto_92#4821, je te montre mes notes pour la prépa"
+ },
+ {
+  "question": "Voici mon profil : https://www.linkedin.com/in/yanis-belkacem-exemple/ pour mon ",
+  "candidats": [
+   "RH",
+   "RH"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"lien\"}, {\"id\": 2, \"retirer\": false}]}",
+  "oui": {
+   "1": "lien"
+  }
+ },
+ {
+  "question": "Je code déjà, mon github c'est github.com/tomdev92, est-ce que ça compte pour un",
+  "candidats": [
+   "Epitech"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "add moi sur snap maxou.bzh35 jte montre mon bulletin, c bon pour le BUT TC ?",
+  "candidats": [
+   "BUT TC"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "je fais des vidéos d'orientation sur tiktok (@orientation_avec_jade), tu peux vé",
+  "candidats": [
+   "si",
+   "PASS",
+   "PASS"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}, {\"id\": 3, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Je stream sur Twitch sous le pseudo NeoKaiser77, est-ce qu'il existe des formati",
+  "candidats": [
+   "Twitch"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "J'ai une page de gâteaux, instagram.com/sarah.ptisserie, est-ce que ça peut aide",
+  "candidats": [
+   "CAP",
+   "CAP"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "je suis en BTS SIO et je poste mes projets sur X, @juju_bts_sio, ça peut aider p",
+  "candidats": [
+   "BTS SIO",
+   "X"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": true, \"etiquette\": \"lien\"}]}",
+  "oui": {
+   "2": "lien"
+  }
+ },
+ {
+  "question": "mon discord c'est noa.lfr si jamais, sinon le BUT MMI c'est plus code ou plus de",
+  "candidats": [
+   "si",
+   "jamais",
+   "BUT MMI"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"lien\"}, {\"id\": 2, \"retirer\": true, \"etiquette\": \"lien\"}, {\"id\": 3, \"retirer\": false}]}",
+  "oui": {
+   "1": "lien",
+   "2": "lien"
+  }
+ },
+ {
+  "question": "Pouvez-vous regarder mon LinkedIn linkedin.com/in/camille-roche-dev et me dire s",
+  "candidats": [
+   "LinkedIn",
+   "si",
+   "MIAGE",
+   "MIAGE"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"lien\"}, {\"id\": 2, \"retirer\": false}, {\"id\": 3, \"retirer\": false}, {\"id\": 4, \"retirer\": false}]}",
+  "oui": {
+   "1": "lien"
+  }
+ },
+ {
+  "question": "ma chaîne YouTube s'appelle Les Maths de Rayan, je veux devenir prof de maths, i",
+  "candidats": [
+   "YouTube",
+   "Les Maths",
+   "MEEF"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"prenom\"}, {\"id\": 2, \"retirer\": false}, {\"id\": 3, \"retirer\": false}]}",
+  "oui": {
+   "1": "prenom"
+  }
+ },
+ {
+  "question": "Je veux m'engager dans la Marine nationale après le bac, il existe une prépa pou",
+  "candidats": [
+   "Marine",
+   "nationale",
+   "École"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"employeur\"}, {\"id\": 2, \"retirer\": false}, {\"id\": 3, \"retirer\": false}]}",
+  "oui": {
+   "1": "employeur"
+  }
+ },
+ {
+  "question": "En cours de géo on a étudié la Rose des vents et ça m'a donné envie de faire une",
+  "candidats": [
+   "Rose"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"prenom\"}]}",
+  "oui": {
+   "1": "prenom"
+  }
+ },
+ {
+  "question": "Je veux aller au lycée Victor-Hugo l'an prochain pour faire une prépa littéraire",
+  "candidats": [
+   "Victor-Hugo",
+   "Victor-Hugo",
+   "Parcoursup"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"etablissement\"}, {\"id\": 2, \"retirer\": true, \"etiquette\": \"etablissement\"}, {\"id\": 3, \"retirer\": false}]}",
+  "oui": {
+   "1": "etablissement",
+   "2": "etablissement"
+  }
+ },
+ {
+  "question": "Mon modèle c'est Marie Curie, je veux faire de la chimie comme elle : licence de",
+  "candidats": [
+   "Marie",
+   "Marie Curie",
+   "Curie",
+   "PCSI"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": true, \"etiquette\": \"prenom\"},\n    {\"id\": 2, \"retirer\": false},\n    {\"id\": 3, \"retirer\": false},\n    {\"id\": 4, \"retirer\": false}\n  ]\n}",
+  "oui": {
+   "1": "prenom"
+  }
+ },
+ {
+  "question": "Est-ce que Kylian Mbappé a eu son bac ? Je veux faire STAPS et devenir footballe",
+  "candidats": [
+   "STAPS"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Comme on dit, Pierre qui roule n'amasse pas mousse, mais moi je change de licenc",
+  "candidats": [
+   "Pierre",
+   "Parcoursup"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"prenom\"}, {\"id\": 2, \"retirer\": false}]}",
+  "oui": {
+   "1": "prenom"
+  }
+ },
+ {
+  "question": "LEA ou LLCER ? et c'est quoi MIASHS, MASS, AES ?",
+  "candidats": [
+   "LEA",
+   "LLCER",
+   "MIASHS",
+   "MASS",
+   "AES",
+   "LEA",
+   "associe",
+   "LLCER",
+   "MIASHS",
+   "MASS et AES"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": false},\n    {\"id\": 2, \"retirer\": false},\n    {\"id\": 3, \"retirer\": false},\n    {\"id\": 4, \"retirer\": false},\n    {\"id\": 5, \"retirer\": false},\n    {\"id\": 6, \"retirer\": false},\n    {\"id\": 7, \"retirer\": false},\n    {\"id\": 8, \"retirer\": false},\n    {\"id\": 9, \"retirer\": false},\n    {\"id\": 10, \"retirer\": false}\n  ]\n}",
+  "oui": {}
+ },
+ {
+  "question": "J'habite à Saint-Étienne, dans la Loire, et je voudrais un BUT à Clermont-Ferran",
+  "candidats": [
+   "Saint-Étienne",
+   "Loire",
+   "BUT",
+   "Clermont-Ferrand",
+   "Lyon",
+   "Clermont-Ferrand et Lyon",
+   "IUT",
+   "BUT"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": true, \"etiquette\": \"etablissement\"},\n    {\"id\": 2, \"retirer\": true, \"etiquette\": \"etablissement\"},\n    {\"id\": 3, \"retirer\": false, \"etiquette\": null},\n    {\"id\": 4, \"retirer\": false, \"etiquette\": null},\n    {\"id\": 5, \"retirer\": false, \"etiquette\": null},\n    {\"id\": 6, \"retirer\": false, \"etiquette\": null},\n    {\"id\": 7, \"retirer\": false, \"etiquette\": null},\n    {\"id\": 8, \"retirer\": false, \"etiquette\": null}\n  ]\n}",
+  "oui": {
+   "1": "etablissement",
+   "2": "etablissement"
+  }
+ },
+ {
+  "question": "J'ai 19 ans, 11,8 de moyenne, mes parents gagnent 2 400 euros par mois : est-ce ",
+  "candidats": [
+   "BTS",
+   "CROUS"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}, {\"id\": 2, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Quelle différence entre l'ENS Paris-Saclay et l'école Louis-Lumière pour faire d",
+  "candidats": [
+   "ENS Paris-Saclay",
+   "Louis-Lumière",
+   "ENS Paris-Saclay"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": false},\n    {\"id\": 2, \"retirer\": false},\n    {\"id\": 3, \"retirer\": false}\n  ]\n}",
+  "oui": {}
+ },
+ {
+  "question": "Je suis dans le 93, est-ce que les lycées du 75 préparent mieux à Sciences Po ?",
+  "candidats": [
+   "Sciences Po"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Mon rêve c'est de travailler chez France Travail comme conseillère à l'emploi, i",
+  "candidats": [
+   "BTS SP3S"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Pour le bac de français j'ai pris Albert Camus et Annie Ernaux, ça peut m'aider ",
+  "candidats": [
+   "Albert",
+   "Albert Camus",
+   "Camus"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": true, \"etiquette\": \"prenom\"}, {\"id\": 2, \"retirer\": false}, {\"id\": 3, \"retirer\": false}]}",
+  "oui": {
+   "1": "prenom"
+  }
+ },
+ {
+  "question": "Est-ce que le BTS fleuriste existe ? J'adore les roses, les violettes et les mar",
+  "candidats": [
+   "BTS"
+  ],
+  "brut": "{\"decisions\": [{\"id\": 1, \"retirer\": false}]}",
+  "oui": {}
+ },
+ {
+  "question": "Je veux aller à l'IUT Paul-Sabatier (Toulouse III) plutôt qu'à l'université Jean",
+  "candidats": [
+   "IUT Paul-Sabatier",
+   "Toulouse III",
+   "Jean-Monnet",
+   "IUT Paul-Sabatier",
+   "BUT"
+  ],
+  "brut": "{\n  \"decisions\": [\n    {\"id\": 1, \"retirer\": true, \"etiquette\": \"etablissement\"},\n    {\"id\": 2, \"retirer\": false},\n    {\"id\": 3, \"retirer\": true, \"etiquette\": \"etablissement\"},\n    {\"id\": 4, \"retirer\": true, \"etiquette\": \"etablissement\"},\n    {\"id\": 5, \"retirer\": false}\n  ]\n}",
+  "oui": {
+   "1": "etablissement",
+   "3": "etablissement",
+   "4": "etablissement"
+  }
+ }
+]

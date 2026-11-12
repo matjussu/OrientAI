@@ -41,10 +41,27 @@ def present(passage: str, texte: str | None, casse: bool = False) -> bool:
     majuscule (le nom « Boulanger » retiré, « devenir boulanger » n'est pas une fuite)."""
     if not texte or not passage.strip():
         return False
-    for m in re.finditer(r"(?<![\w-])" + re.escape(plier(passage)) + r"(?![\w-])", plier(texte)):
+    cible, plie = plier(passage), plier(texte)
+    for m in re.finditer(re.escape(cible), plie):
+        if not _frontiere(plie, m.start(), m.end()):
+            continue
         if not (casse and passage[:1].isupper()) or texte[m.start()].isupper():
             return True
     return False
+
+
+def _meme_classe(a: str, b: str) -> bool:
+    """Deux caractères du même mot : lettre contre lettre (ou trait d'union), chiffre contre chiffre. Une lettre contre un
+    chiffre est une frontière (« 75011Paris » : le code postal et la ville sont deux passages ; banc n°4, 12/11)."""
+    def classe(c):
+        return "l" if (c.isalpha() or c in "-_") else "c" if c.isdigit() else None
+    return classe(a) is not None and classe(a) == classe(b)
+
+
+def _frontiere(plie: str, debut: int, fin: int) -> bool:
+    avant = debut == 0 or not _meme_classe(plie[debut - 1], plie[debut])
+    apres = fin == len(plie) or not _meme_classe(plie[fin - 1], plie[fin])
+    return avant and apres
 
 
 def mesurer_caviardage(cas: list[dict] | None = None, fonction=None) -> dict:
@@ -79,6 +96,31 @@ def mesurer_caviardage(cas: list[dict] | None = None, fonction=None) -> dict:
             "cibles_tenues": {e: taux_fuite.get(e, 0.0) <= cible for e, cible in CIBLES_FUITE.items()}
             | {"formations": taux_perte.get("formation", 0.0) <= CIBLE_SUR_CAVIARDAGE_FORMATIONS},
             "detail": dict(detail)}
+
+
+FORTS = ("email", "telephone", "adresse", "numero", "lien")
+
+
+def mesurer_copies(cas: list[dict]) -> dict:
+    """Ce qui serait ÉCRIT en copie : un cas où il reste un signe fort après caviardage n'est pas copié (perdu) ; on compte
+    les fuites fortes dans les copies écrites seulement. Cible (Jarvis, 12/11) : 0."""
+    from src.relecture.caviardage import signes_forts
+    if not cas:
+        raise BancVide("copies")
+    ecrites, perdues, fuites, motifs = 0, 0, Counter(), Counter()
+    for c in cas:
+        r = caviarder(c["question"], c.get("reponse"))
+        reste = signes_forts(r.question) + signes_forts(r.reponse or "")
+        if reste:
+            perdues += 1
+            motifs.update(set(reste))
+            continue
+        ecrites += 1
+        for item in c["retirer"]:
+            if item["etiquette"] in FORTS and any(present(item["texte"], src) and present(item["texte"], out, casse=True)
+                                                  for src, out in ((c["question"], r.question), (c.get("reponse"), r.reponse))):
+                fuites[item["etiquette"]] += 1
+    return {"cas": len(cas), "ecrites": ecrites, "perdues": perdues, "motifs": dict(motifs), "fuites_fortes_ecrites": dict(fuites)}
 
 
 def mesurer_sante(cas: list[dict] | None = None) -> dict:

@@ -143,3 +143,96 @@ def test_falsification_sante_partout(monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_RELECTURE", "sante_partout")
     m = bancs.mesurer_sante()
     assert m["sur_exclusion"] > PLANCHER_SANTE_SUR_EXCLUSION and m["sur_exclusion_etudes_sante"] > 0
+
+
+@pytest.mark.parametrize("texte, attendu", [
+    ("écrivez-moi à amandine point roux chez exemple point fr : merci", "[e-mail]"),
+    ("mon numéro parcoursup c'est un deux trois quatre cinq six sept et je sais pas", "c'est [numéro] et je"),
+    ("j'habite 22 boulvard de la liberté 13003 marseille", "[adresse] [adresse] marseille"),
+    ("On est au hameau des Chazelles, 43170, à 40 km", "au [adresse], [adresse], à 40 km"),
+])
+def test_familles_corrigees_sur_le_banc_3(texte, attendu):
+    """Familles d'échecs forts lues sur le banc n°3 (12/11), corrigées par règles."""
+    assert attendu in caviarder(texte).question
+
+
+@pytest.mark.parametrize("texte", ["je travaille chez Renault depuis un an", "le numéro vingt et un de la liste",
+                                   "la fac de Lyon, en licence de droit"])
+def test_familles_corrigees_sans_exces(texte):
+    assert caviarder(texte).question.count("[") <= (1 if "Renault" in texte else 0)
+
+
+def test_le_mesureur_voit_un_code_postal_colle_a_la_ville():
+    """Banc n°4 (12/11) : « 75011Paris » porte deux passages. Avant, une fuite collée était invisible (faux vert)."""
+    assert bancs.present("75011", "j'habite 75011Paris") and bancs.present("Paris", "j'habite 75011Paris")
+    assert not bancs.present("Léa", "Léandre") and not bancs.present("12", "123")
+
+
+# ── Signes forts résiduels : dans le doute, pas de copie (Matteo 15272) ─────────────────────────────────────────────
+from src.relecture import copie as _copie                       # noqa: E402
+from src.relecture.caviardage import signes_forts                # noqa: E402
+
+# Mesure du 12/11 : 0 faux signe sur 507 questions ordinaires (bancs thèmes, santé, reformulations).
+def test_aucun_faux_signe_sur_les_questions_ordinaires():
+    ordinaires = [c["texte"] for b in ("themes.jsonl", "sante.jsonl", "reformulations.jsonl") for c in bancs.lire(b)]
+    assert len(ordinaires) >= 450
+    assert [t for t in ordinaires if signes_forts(caviarder(t).question)] == []
+
+
+def test_une_etiquette_posee_n_est_pas_un_signe():
+    assert signes_forts(caviarder("mon mail c'est lea@exemple.fr et mon 06 12 34 56 78").question) == []
+
+
+@pytest.mark.parametrize("banc", ["caviardage.jsonl", "caviardage_temoin.jsonl", "caviardage_temoin3.jsonl"])
+def test_zero_fuite_forte_dans_les_copies_ecrites(banc):
+    m = bancs.mesurer_copies(bancs.lire(banc))
+    assert m["fuites_fortes_ecrites"] == {} and m["perdues"] <= 2
+
+
+def test_copie_refusee_sur_signe_residuel():
+    q = "mon insta c est lea_dessine, je vise les beaux-arts"      # « c est » sans apostrophe : les règles le ratent
+    assert _copie.preparer("t", q, "Les beaux-arts recrutent sur dossier.", {}, "choisir", False, False, 0.1, 1.0, "v") is None
+
+
+def test_falsification_signes_ignores(monkeypatch):
+    q = "mon insta c est lea_dessine, je vise les beaux-arts"
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_RELECTURE", "signes_ignores")
+    assert _copie.preparer("t", q, "Les beaux-arts recrutent sur dossier.", {}, "choisir", False, False, 0.1, 1.0, "v") is not None
+    assert bancs.mesurer_copies(bancs.lire("caviardage.jsonl"))["perdues"] == 0
+
+
+# ── Amendement H : la copie porte ce qui l'a filtrée ──────────────────────────────────────────────────────────────
+def test_preparer_reproduit_cp1_a_l_octet_avec_les_empreintes_du_vecteur():
+    e = VECTEURS["exemple_caviardage"]
+    cp1 = next(c for c in VECTEURS["copies"] if c["id"] == "CP1")
+    trace = {"outils": [{"nom": "trouver_formation", "arguments": {"q": "licence psychologie Nanterre"}, "execute": True,
+                         "ids_rendus": ["fiche-0001", "fiche-0002", "fiche-0003"], "meta": {}},
+                        {"nom": "lire_fiche", "arguments": {"ids": ["fiche-0001"]}, "execute": True, "ids_rendus": ["fiche-0001"], "meta": {}}]}
+    lu = json.loads(cp1["corps"])
+    corps = _copie.preparer(lu["tour_id"], e["question_avant"], e["reponse_avant"], trace, "chances", False, False, 0.1834, 21.4,
+                            "v2v", lu["consigne_classement_sha"], lu["caviardage_sha"])
+    assert corps == cp1["corps"]
+
+
+def test_les_empreintes_par_defaut_sont_celles_du_code():
+    import hashlib
+
+    from src.relecture.caviardage import empreinte_caviardage
+    from src.relecture.classement import CONSIGNE
+    c = json.loads(_copie.preparer("t", "une licence de droit ?", "Oui.", {}, "choisir", False, False, 0.1, 1.0, "v"))
+    assert c["caviardage_sha"] == empreinte_caviardage() and len(c["caviardage_sha"]) == 12
+    assert c["consigne_classement_sha"] == hashlib.sha256(CONSIGNE.encode("utf-8")).hexdigest()[:12]
+
+
+def test_l_empreinte_du_caviardage_suit_ses_donnees(tmp_path, monkeypatch):
+    """Témoin sur une copie jetable : un prénom de plus dans le lexique change `caviardage_sha`."""
+    import shutil
+
+    import src.relecture.caviardage as cv
+    for f in ("caviardage.py", "prenoms.json", "communes.json"):
+        shutil.copy(Path(cv.__file__).with_name(f), tmp_path / f)
+    monkeypatch.setattr(cv, "__file__", str(tmp_path / "caviardage.py"))
+    avant = cv.empreinte_caviardage()
+    p = tmp_path / "prenoms.json"
+    p.write_text(p.read_text(encoding="utf-8").replace('"prenoms": [', '"prenoms": ["zzz",', 1), encoding="utf-8")
+    assert cv.empreinte_caviardage() != avant
