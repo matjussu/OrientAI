@@ -597,3 +597,15 @@ def signes_forts(texte: str) -> list[str]:
     plie = plier(_PAS_UN_NUMERO.sub(" ", texte))
     plie = re.sub(r"\[[^\]]*\]", " ", plie)     # une étiquette posée n'est pas un signe
     return [nom for nom, motif in SIGNES_FORTS.items() if motif.search(plie)]
+
+
+def empreinte_caviardage() -> str:
+    """Amendement H du contrat (12/11) : l'empreinte de ce qui a caviardé une copie. Le code de ce module ET les données
+    que ses règles lisent (lexique des prénoms, communes) : une liste changée change le caviardage autant que le code.
+    Même calcul que `src_v2_sha` (nom puis octets, fichiers triés)."""
+    import hashlib
+    paquet = hashlib.sha256()
+    for f in sorted(("caviardage.py", "prenoms.json", "communes.json")):
+        p = Path(__file__).with_name(f)
+        paquet.update(p.name.encode() + p.read_bytes())
+    return paquet.hexdigest()[:12]

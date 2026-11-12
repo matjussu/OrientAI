@@ -199,3 +199,40 @@ def test_falsification_signes_ignores(monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_RELECTURE", "signes_ignores")
     assert _copie.preparer("t", q, "Les beaux-arts recrutent sur dossier.", {}, "choisir", False, False, 0.1, 1.0, "v") is not None
     assert bancs.mesurer_copies(bancs.lire("caviardage.jsonl"))["perdues"] == 0
+
+
+# ── Amendement H : la copie porte ce qui l'a filtrée ──────────────────────────────────────────────────────────────
+def test_preparer_reproduit_cp1_a_l_octet_avec_les_empreintes_du_vecteur():
+    e = VECTEURS["exemple_caviardage"]
+    cp1 = next(c for c in VECTEURS["copies"] if c["id"] == "CP1")
+    trace = {"outils": [{"nom": "trouver_formation", "arguments": {"q": "licence psychologie Nanterre"}, "execute": True,
+                         "ids_rendus": ["fiche-0001", "fiche-0002", "fiche-0003"], "meta": {}},
+                        {"nom": "lire_fiche", "arguments": {"ids": ["fiche-0001"]}, "execute": True, "ids_rendus": ["fiche-0001"], "meta": {}}]}
+    lu = json.loads(cp1["corps"])
+    corps = _copie.preparer(lu["tour_id"], e["question_avant"], e["reponse_avant"], trace, "chances", False, False, 0.1834, 21.4,
+                            "v2v", lu["consigne_classement_sha"], lu["caviardage_sha"])
+    assert corps == cp1["corps"]
+
+
+def test_les_empreintes_par_defaut_sont_celles_du_code():
+    import hashlib
+
+    from src.relecture.caviardage import empreinte_caviardage
+    from src.relecture.classement import CONSIGNE
+    c = json.loads(_copie.preparer("t", "une licence de droit ?", "Oui.", {}, "choisir", False, False, 0.1, 1.0, "v"))
+    assert c["caviardage_sha"] == empreinte_caviardage() and len(c["caviardage_sha"]) == 12
+    assert c["consigne_classement_sha"] == hashlib.sha256(CONSIGNE.encode("utf-8")).hexdigest()[:12]
+
+
+def test_l_empreinte_du_caviardage_suit_ses_donnees(tmp_path, monkeypatch):
+    """Témoin sur une copie jetable : un prénom de plus dans le lexique change `caviardage_sha`."""
+    import shutil
+
+    import src.relecture.caviardage as cv
+    for f in ("caviardage.py", "prenoms.json", "communes.json"):
+        shutil.copy(Path(cv.__file__).with_name(f), tmp_path / f)
+    monkeypatch.setattr(cv, "__file__", str(tmp_path / "caviardage.py"))
+    avant = cv.empreinte_caviardage()
+    p = tmp_path / "prenoms.json"
+    p.write_text(p.read_text(encoding="utf-8").replace('"prenoms": [', '"prenoms": ["zzz",', 1), encoding="utf-8")
+    assert cv.empreinte_caviardage() != avant

@@ -19,7 +19,7 @@ import threading
 import time
 from collections import OrderedDict
 
-from src.relecture.caviardage import caviarder, signes_forts, suivre
+from src.relecture.caviardage import caviarder, empreinte_caviardage, signes_forts, suivre
 from src.relecture.comptage import OUTILS, _n, fiches_lues
 
 logger = logging.getLogger("orientia.relecture.copie")
@@ -95,7 +95,8 @@ def _caviarder_valeur(v, connus):
 
 
 def preparer(tour_id: str, question: str, reponse_lue: str, trace: dict, theme: str, rien_trouve: bool,
-             reformulation: bool, cout_usd, latence_s, version: str) -> str | None:
+             reformulation: bool, cout_usd, latence_s, version: str, consigne_classement_sha: str | None = None,
+             caviardage_sha: str | None = None) -> str | None:
     """Le corps de la copie, ou None s'il dépasse MAX_OCTETS ou s'il RESTE un signe d'identifiant fort après le
     caviardage (décision de Matteo 15272 : dans le doute, pas de copie). Clés : exactement celles du vecteur CP1."""
     if _sabotage() == "copie_brute":
@@ -116,12 +117,20 @@ def preparer(tour_id: str, question: str, reponse_lue: str, trace: dict, theme: 
             return None
     corps = json.dumps({"v": 1, "tour_id": tour_id, "question": q, "reponse": r, "retraits": retraits, "theme": theme,
                         "fiches": fiches_lues(trace), "rien_trouve": rien_trouve, "reformulation": reformulation,
-                        "etapes": etapes, "cout_usd": cout_usd, "latence_s": latence_s, "version": version},
+                        "etapes": etapes, "cout_usd": cout_usd, "latence_s": latence_s, "version": version,
+                        # Amendement H : quelle consigne de classement et quel caviardage ont filtré CETTE copie.
+                        "consigne_classement_sha": consigne_classement_sha or _sha_consigne(),
+                        "caviardage_sha": caviardage_sha or empreinte_caviardage()},
                        ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     if len(corps.encode("utf-8")) > MAX_OCTETS:
         logger.warning("copie %s : %d octets, non envoyée", tour_id, len(corps.encode("utf-8")))
         return None
     return corps
+
+
+def _sha_consigne() -> str:
+    from src.relecture.classement import CONSIGNE
+    return hashlib.sha256(CONSIGNE.encode("utf-8")).hexdigest()[:12]
 
 
 def signature(corps: str, horodatage: int, secret: str) -> str:
