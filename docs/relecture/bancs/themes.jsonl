@@ -1,0 +1,176 @@
+{"id": "THE-001", "texte": "bonjour", "theme": "claire", "ambigu": false, "note": ""}
+{"id": "THE-002", "texte": "merci beaucoup !!", "theme": "claire", "ambigu": false, "note": ""}
+{"id": "THE-003", "texte": "t ki toi ? un robot ?", "theme": "claire", "ambigu": false, "note": ""}
+{"id": "THE-004", "texte": "Claire tu prends tes infos ou ? c fiable ?", "theme": "claire", "ambigu": false, "note": ""}
+{"id": "THE-005", "texte": "Est-ce que mes messages sont gardés quelque part ou partagés avec mon lycée ?", "theme": "claire", "ambigu": false, "note": ""}
+{"id": "THE-006", "texte": "c'est payant clairiere ? y a un abonnement ou c gratuit", "theme": "claire", "ambigu": false, "note": ""}
+{"id": "THE-007", "texte": "Bonjour, je suis la maman d'un élève de première. Comment fonctionne votre service exactement, c'est une intelligence artificielle qui répond ?", "theme": "claire", "ambigu": false, "note": ""}
+{"id": "THE-008", "texte": "tes donnees datent de quand ? parce que les taux d'acces changent chaque annee", "theme": "claire", "ambigu": false, "note": ""}
+{"id": "THE-009", "texte": "comment je supprime mon compte et toutes mes conversations", "theme": "claire", "ambigu": false, "note": ""}
+{"id": "THE-010", "texte": "merci pour ta reponse sur les BTS, mais tu te bases sur quoi pour les chiffres d'insertion ?", "theme": "claire", "ambigu": true, "note": "Autre thème possible : choisir (débouchés des BTS). La demande porte sur les sources de Claire, pas sur les BTS (règle 1 et 8)."}
+{"id": "THE-011", "texte": "est ce que tu peux remplacer un conseiller d'orientation ou c'est juste pour des infos ?", "theme": "claire", "ambigu": true, "note": "Autre thème possible : choisir (accompagnement d'orientation). La question demande ce que Claire sait faire, donc claire (règle 8)."}
+{"id": "THE-012", "texte": "c quand l'ouverture de parcoursup cette annee", "theme": "parcoursup", "ambigu": false, "note": ""}
+{"id": "THE-013", "texte": "Combien de voeux on peut faire sur Parcoursup au maximum ?", "theme": "parcoursup", "ambigu": false, "note": ""}
+{"id": "THE-014", "texte": "c'est quoi un sous voeu", "theme": "parcoursup", "ambigu": false, "note": ""}
+{"id": "THE-015", "texte": "jai oublié de confirmer mes voeux avant la date limite, je suis foutu ???", "theme": "parcoursup", "ambigu": false, "note": ""}
+{"id": "THE-016", "texte": "la phase complementaire ca commence quand et ca marche comment", "theme": "parcoursup", "ambigu": false, "note": ""}
+{"id": "THE-017", "texte": "je suis en liste d'attente rang 340, ca bouge jusqu'a quand la liste ?", "theme": "parcoursup", "ambigu": false, "note": ""}
+{"id": "THE-018", "texte": "Bonjour, ma fille a accepté une proposition mais attend toujours un autre voeu. Doit-elle répondre à chaque fois qu'elle reçoit une nouvelle proposition, et dans quel délai ?", "theme": "parcoursup", "ambigu": false, "note": ""}
+{"id": "THE-019", "texte": "c'est quoi la CAES et comment je la saisis si j'ai aucune proposition", "theme": "parcoursup", "ambigu": false, "note": ""}
+{"id": "THE-020", "texte": "on peut modifier un voeu apres l'avoir confirmé ?", "theme": "parcoursup", "ambigu": false, "note": ""}
+{"id": "THE-021", "texte": "les voeux en apprentissage sur parcoursup ils comptent dans les 10 voeux ou pas", "theme": "parcoursup", "ambigu": true, "note": "Autre thème possible : alternance. La question porte sur le décompte des voeux, un mécanisme générique de la plateforme (règle 5)."}
+{"id": "THE-022", "texte": "je suis en terminale, je saurai quand si je suis pris en BUT ?", "theme": "parcoursup", "ambigu": true, "note": "Autre thème possible : admission. On demande la date des réponses, pas comment le dossier est examiné : calendrier de la plateforme (règle 4)."}
+{"id": "THE-023", "texte": "c quoi monmaster", "theme": "monmaster", "ambigu": false, "note": ""}
+{"id": "THE-024", "texte": "MonMaster ouvre quand pour les candidatures ? je suis en L3", "theme": "monmaster", "ambigu": false, "note": ""}
+{"id": "THE-025", "texte": "combien de candidatures on peut faire sur mon master", "theme": "monmaster", "ambigu": false, "note": ""}
+{"id": "THE-026", "texte": "j'ai ete refusé partout en master, j'ai droit a quoi ? on m'a parlé d'un droit a la poursuite d'etudes", "theme": "monmaster", "ambigu": false, "note": ""}
+{"id": "THE-027", "texte": "la saisine du recteur pour le master ca marche comment", "theme": "monmaster", "ambigu": false, "note": ""}
+{"id": "THE-028", "texte": "Bonjour, mon fils est en licence de droit et n'a reçu aucune réponse sur MonMaster, il est en liste d'attente partout. Jusqu'à quand cela peut-il bouger ?", "theme": "monmaster", "ambigu": false, "note": ""}
+{"id": "THE-029", "texte": "faut il mettre des pieces justificatives differentes pour chaque master sur monmaster", "theme": "monmaster", "ambigu": false, "note": ""}
+{"id": "THE-030", "texte": "je suis en licence pro, je peux candidater en master sur monmaster ?", "theme": "monmaster", "ambigu": false, "note": ""}
+{"id": "THE-031", "texte": "la phase complementaire de monmaster elle existe encore ?", "theme": "monmaster", "ambigu": false, "note": ""}
+{"id": "THE-032", "texte": "les masters en alternance ils passent aussi par monmaster ou on postule direct", "theme": "monmaster", "ambigu": true, "note": "Autre thème possible : alternance. La question est de savoir si la plateforme couvre ces masters, un mécanisme de MonMaster (règle 5)."}
+{"id": "THE-033", "texte": "j'ai validé mon M1 mais on me dit que je dois recandidater pour le M2, c'est normal ?", "theme": "monmaster", "ambigu": true, "note": "Autre thème possible : diplomes (structure du master). La question porte sur la poursuite d'études en master, donc monmaster (règle 4)."}
+{"id": "THE-034", "texte": "c'est quoi les attendus pour une licence de psycho", "theme": "admission", "ambigu": false, "note": ""}
+{"id": "THE-035", "texte": "comment les ecoles regardent les dossiers ? les notes de premiere comptent ?", "theme": "admission", "ambigu": false, "note": ""}
+{"id": "THE-036", "texte": "le taux d'acces de 15% ca veut dire quoi concretement", "theme": "admission", "ambigu": false, "note": ""}
+{"id": "THE-037", "texte": "cest quoi une formation selective", "theme": "admission", "ambigu": false, "note": ""}
+{"id": "THE-038", "texte": "Bonjour, je dois passer un oral pour une école de commerce post-bac, comment ça se passe en général ?", "theme": "admission", "ambigu": false, "note": ""}
+{"id": "THE-039", "texte": "aide moi a ecrire ma lettre de motivation pour un BTS MCO stp", "theme": "admission", "ambigu": false, "note": ""}
+{"id": "THE-040", "texte": "est-ce que les absences sur le bulletin sont regardées par les jurys", "theme": "admission", "ambigu": false, "note": ""}
+{"id": "THE-041", "texte": "les appreciations des profs comptent autant que les notes ?", "theme": "admission", "ambigu": false, "note": ""}
+{"id": "THE-042", "texte": "il faut un portfolio pour rentrer en DN MADE ?", "theme": "admission", "ambigu": false, "note": ""}
+{"id": "THE-043", "texte": "le classement des dossiers c'est fait par un algorithme ou par des vrais profs ?", "theme": "admission", "ambigu": true, "note": "Autre thème possible : parcoursup. On demande qui examine les dossiers et comment, pas un mécanisme de la plateforme (règle 4)."}
+{"id": "THE-044", "texte": "comment je redige mon projet de formation motivé ? c'est le truc de 1500 caracteres sur parcoursup", "theme": "admission", "ambigu": true, "note": "Autre thème possible : parcoursup. C'est le contenu du dossier, rangé avec la lettre de motivation (règle 4)."}
+{"id": "THE-045", "texte": "comment on devient kiné apres le bac", "theme": "etudes_sante", "ambigu": false, "note": ""}
+{"id": "THE-046", "texte": "c'est quoi MMOPK", "theme": "etudes_sante", "ambigu": false, "note": ""}
+{"id": "THE-047", "texte": "Je suis en terminale et je veux faire médecine, ça se passe comment maintenant que la PACES n'existe plus ?", "theme": "etudes_sante", "ambigu": false, "note": ""}
+{"id": "THE-048", "texte": "on peut redoubler le PASS ?", "theme": "etudes_sante", "ambigu": false, "note": ""}
+{"id": "THE-049", "texte": "pour entrer en IFSI faut passer un concours ou c sur dossier", "theme": "etudes_sante", "ambigu": false, "note": ""}
+{"id": "THE-050", "texte": "orthophonie c'est sur parcoursup ou il y a un concours a part", "theme": "etudes_sante", "ambigu": false, "note": ""}
+{"id": "THE-051", "texte": "en LAS il faut valider combien d'ECTS pour pouvoir candidater en medecine", "theme": "etudes_sante", "ambigu": false, "note": ""}
+{"id": "THE-052", "texte": "Ma fille veut devenir sage-femme, quelle voie doit-elle suivre après le bac ?", "theme": "etudes_sante", "ambigu": false, "note": ""}
+{"id": "THE-053", "texte": "ergotherapie c'est combien d'annees et ca se fait ou", "theme": "etudes_sante", "ambigu": false, "note": ""}
+{"id": "THE-054", "texte": "j'ai raté mon PASS, je peux retenter medecine l'an prochain en passant par une LAS ?", "theme": "etudes_sante", "ambigu": true, "note": "Autre thème possible : reorientation. La règle des deux chances et l'entrée en MMOPK depuis une LAS sont des règles d'accès propres à la santé (règle 6)."}
+{"id": "THE-055", "texte": "quelles spé en terminale il faut pour faire pharma ?", "theme": "etudes_sante", "ambigu": true, "note": "Autre thème possible : choisir (choix des spécialités). La question porte sur les conditions d'accès à une filière de santé (règle 6)."}
+{"id": "THE-056", "texte": "c'est quoi un BUT", "theme": "diplomes", "ambigu": false, "note": ""}
+{"id": "THE-057", "texte": "une licence pro ca dure combien de temps", "theme": "diplomes", "ambigu": false, "note": ""}
+{"id": "THE-058", "texte": "c'est quoi les ECTS", "theme": "diplomes", "ambigu": false, "note": ""}
+{"id": "THE-059", "texte": "Bonjour, un BTS est-il reconnu comme un bac+2 au même titre que l'ancien DUT ?", "theme": "diplomes", "ambigu": false, "note": ""}
+{"id": "THE-060", "texte": "le diplome d'ingé c'est un master ?", "theme": "diplomes", "ambigu": false, "note": ""}
+{"id": "THE-061", "texte": "un bachelor c'est un diplome d'etat ou pas", "theme": "diplomes", "ambigu": false, "note": ""}
+{"id": "THE-062", "texte": "c'est quoi un concours de la fonction publique categorie B, il faut quel niveau", "theme": "diplomes", "ambigu": false, "note": ""}
+{"id": "THE-063", "texte": "le CAPES ca se passe en quelle annee d'etudes", "theme": "diplomes", "ambigu": false, "note": ""}
+{"id": "THE-064", "texte": "ca sert a quoi le grade de licence pour une ecole", "theme": "diplomes", "ambigu": false, "note": ""}
+{"id": "THE-065", "texte": "un BTS en alternance ca donne le meme diplome qu'en initial ?", "theme": "diplomes", "ambigu": true, "note": "Autre thème possible : alternance. On demande la valeur du diplôme, pas le fonctionnement de l'alternance (règle 1)."}
+{"id": "THE-066", "texte": "si je fais une prepa et que j'arrete apres un an, j'aurai des ECTS quand meme ?", "theme": "diplomes", "ambigu": true, "note": "Autre thème possible : reorientation. La demande porte sur la validation de crédits ECTS, pas sur le changement de filière (règle 1)."}
+{"id": "THE-067", "texte": "je suis en L1 de droit et ca me plait pas du tout, je peux changer en janvier ?", "theme": "reorientation", "ambigu": false, "note": ""}
+{"id": "THE-068", "texte": "c'est quoi une passerelle", "theme": "reorientation", "ambigu": false, "note": ""}
+{"id": "THE-069", "texte": "je veux quitter ma prepa a noel, je fais quoi", "theme": "reorientation", "ambigu": false, "note": ""}
+{"id": "THE-070", "texte": "Bonjour, mon fils est en BTS et veut se réorienter vers une licence. Peut-il entrer directement en deuxième année ?", "theme": "reorientation", "ambigu": false, "note": ""}
+{"id": "THE-071", "texte": "on peut avoir des dispenses de cours si on a deja validé des matieres ailleurs ?", "theme": "reorientation", "ambigu": false, "note": ""}
+{"id": "THE-072", "texte": "jai arreté la fac en octobre, est ce que je peux reprendre en septembre prochain sans repartir de zero", "theme": "reorientation", "ambigu": false, "note": ""}
+{"id": "THE-073", "texte": "c'est possible de passer d'un BUT GEA a un BUT info en cours d'annee ?", "theme": "reorientation", "ambigu": false, "note": ""}
+{"id": "THE-074", "texte": "je m'ennuie en ecole d'ingé, je veux partir en licence de philo, j'ai le droit en milieu d'annee ?", "theme": "reorientation", "ambigu": false, "note": ""}
+{"id": "THE-075", "texte": "les semestres rebonds ca existe dans toutes les facs ?", "theme": "reorientation", "ambigu": false, "note": ""}
+{"id": "THE-076", "texte": "j'ai raté mon PASS et je veux plus du tout faire de la santé, je peux aller en L2 de bio avec mes credits ?", "theme": "reorientation", "ambigu": true, "note": "Autre thème possible : etudes_sante. L'élève quitte la santé pour une autre filière, donc reorientation (règle 6)."}
+{"id": "THE-077", "texte": "je suis en licence et je veux tenter une ecole d'ingé en admission parallele, c'est quoi les conditions", "theme": "reorientation", "ambigu": true, "note": "Autre thème possible : admission (critères). L'objet est la passerelle d'une licence vers une école en cours de cursus, donc reorientation (règle 1)."}
+{"id": "THE-078", "texte": "comment on demande la bourse du crous", "theme": "bourses", "ambigu": false, "note": ""}
+{"id": "THE-079", "texte": "c koi les criteres pour avoir la bourse echelon 0bis", "theme": "bourses", "ambigu": false, "note": ""}
+{"id": "THE-080", "texte": "Bonjour, nous sommes deux parents salariés, notre fille peut-elle avoir une bourse sur critères sociaux ?", "theme": "bourses", "ambigu": false, "note": ""}
+{"id": "THE-081", "texte": "l'aide au merite c'est combien et qui y a droit", "theme": "bourses", "ambigu": false, "note": ""}
+{"id": "THE-082", "texte": "est-ce qu'on paye les frais d'inscription a la fac quand on est boursier ?", "theme": "bourses", "ambigu": false, "note": ""}
+{"id": "THE-083", "texte": "le DSE faut le faire avant quelle date", "theme": "bourses", "ambigu": false, "note": ""}
+{"id": "THE-084", "texte": "les APL c'est cumulable avec la bourse ?", "theme": "bourses", "ambigu": false, "note": ""}
+{"id": "THE-085", "texte": "il existe des aides pour les etudiants qui doivent demenager loin pour leur master ?", "theme": "bourses", "ambigu": false, "note": ""}
+{"id": "THE-086", "texte": "j'ai pas recu ma bourse ce mois ci, je m'adresse a qui", "theme": "bourses", "ambigu": false, "note": ""}
+{"id": "THE-087", "texte": "si je me reoriente en cours d'annee, je perds ma bourse ?", "theme": "bourses", "ambigu": true, "note": "Autre thème possible : reorientation. La demande porte sur le maintien d'une aide financière (règle 7)."}
+{"id": "THE-088", "texte": "la bourse erasmus c'est combien par mois ?", "theme": "bourses", "ambigu": true, "note": "Autre thème possible : international. On demande le montant d'une aide (règle 7)."}
+{"id": "THE-089", "texte": "c'est quoi une annee de cesure", "theme": "cesure", "ambigu": false, "note": ""}
+{"id": "THE-090", "texte": "on peut faire une cesure juste apres le bac ?", "theme": "cesure", "ambigu": false, "note": ""}
+{"id": "THE-091", "texte": "Pendant une césure, est-ce que je garde mon statut étudiant ?", "theme": "cesure", "ambigu": false, "note": ""}
+{"id": "THE-092", "texte": "je veux faire une annee de cesure en L3 pour bosser, comment je la demande a ma fac", "theme": "cesure", "ambigu": false, "note": ""}
+{"id": "THE-093", "texte": "la fac a le droit de refuser ma demande de cesure ?", "theme": "cesure", "ambigu": false, "note": ""}
+{"id": "THE-094", "texte": "cesure d'un semestre seulement c possible ?", "theme": "cesure", "ambigu": false, "note": ""}
+{"id": "THE-095", "texte": "Bonjour, mon fils aimerait faire une pause d'un an avant son master pour faire du bénévolat, garde-t-il sa place dans sa formation ?", "theme": "cesure", "ambigu": false, "note": ""}
+{"id": "THE-096", "texte": "pendant une cesure je peux faire un service civique ?", "theme": "cesure", "ambigu": false, "note": ""}
+{"id": "THE-097", "texte": "combien de temps a l'avance faut demander la cesure", "theme": "cesure", "ambigu": false, "note": ""}
+{"id": "THE-098", "texte": "je dois payer les frais d'inscription pendant ma cesure ?", "theme": "cesure", "ambigu": true, "note": "Autre thème possible : bourses. Ce n'est pas une aide mais une règle de la césure (règle 7)."}
+{"id": "THE-099", "texte": "c'est quoi la difference entre une cesure et une annee sabbatique ?", "theme": "cesure", "ambigu": true, "note": "Autre thème possible : comparer. Les deux termes ne sont pas des formations, donc on garde le thème de l'objet (règle 3)."}
+{"id": "THE-100", "texte": "comment trouver une entreprise pour mon alternance", "theme": "alternance", "ambigu": false, "note": ""}
+{"id": "THE-101", "texte": "un apprenti c'est payé combien", "theme": "alternance", "ambigu": false, "note": ""}
+{"id": "THE-102", "texte": "si je trouve pas d'entreprise avant septembre je perds ma place en BTS alternance ?", "theme": "alternance", "ambigu": false, "note": ""}
+{"id": "THE-103", "texte": "Bonjour, ma fille est en troisième et cherche un apprentissage en CAP pâtisserie, à qui doit-elle s'adresser ?", "theme": "alternance", "ambigu": false, "note": ""}
+{"id": "THE-104", "texte": "le rythme en alternance c'est comment, une semaine sur deux ?", "theme": "alternance", "ambigu": false, "note": ""}
+{"id": "THE-105", "texte": "on peut rompre un contrat d'apprentissage si ca se passe mal", "theme": "alternance", "ambigu": false, "note": ""}
+{"id": "THE-106", "texte": "c koi un CFA", "theme": "alternance", "ambigu": false, "note": ""}
+{"id": "THE-107", "texte": "est ce que l'alternance c'est possible en master ?", "theme": "alternance", "ambigu": false, "note": ""}
+{"id": "THE-108", "texte": "faut avoir 18 ans pour etre apprenti ?", "theme": "alternance", "ambigu": false, "note": ""}
+{"id": "THE-109", "texte": "c'est quoi la difference entre contrat pro et apprentissage", "theme": "alternance", "ambigu": true, "note": "Autre thème possible : comparer. Ce sont deux contrats, pas deux formations, donc on garde le thème de l'objet (règle 3)."}
+{"id": "THE-110", "texte": "en alternance je paye des frais de scolarité ou c'est l'entreprise ?", "theme": "alternance", "ambigu": true, "note": "Autre thème possible : bourses. Ce n'est pas une aide mais une règle de l'alternance (règle 7)."}
+{"id": "THE-111", "texte": "comment partir en erasmus en L2", "theme": "international", "ambigu": false, "note": ""}
+{"id": "THE-112", "texte": "je suis etudiant marocain, comment je m'inscris en licence en France ?", "theme": "international", "ambigu": false, "note": ""}
+{"id": "THE-113", "texte": "c'est quoi campus france", "theme": "international", "ambigu": false, "note": ""}
+{"id": "THE-114", "texte": "faire ses etudes au canada apres le bac c'est possible ?", "theme": "international", "ambigu": false, "note": ""}
+{"id": "THE-115", "texte": "Bonjour, notre fils veut faire son master en Allemagne, son diplôme sera-t-il reconnu en France ensuite ?", "theme": "international", "ambigu": false, "note": ""}
+{"id": "THE-116", "texte": "faut quel niveau d'anglais pour partir en echange", "theme": "international", "ambigu": false, "note": ""}
+{"id": "THE-117", "texte": "les etudiants etrangers ont le droit de travailler en france a cote des etudes ?", "theme": "international", "ambigu": false, "note": ""}
+{"id": "THE-118", "texte": "un semestre a l'etranger c'est obligatoire en ecole de commerce ?", "theme": "international", "ambigu": false, "note": ""}
+{"id": "THE-119", "texte": "comment faire reconnaitre mon bac obtenu a l'etranger", "theme": "international", "ambigu": false, "note": ""}
+{"id": "THE-120", "texte": "faire medecine en belgique ou en roumanie c'est une bonne idee pour eviter le PASS ?", "theme": "international", "ambigu": true, "note": "Autre thème possible : etudes_sante ou comparer. La demande porte sur le fait d'étudier à l'étranger, et les deux pays ne sont pas des formations nommées (règle 1 et 3)."}
+{"id": "THE-121", "texte": "je suis en terminale au lycee francais de Dakar, je passe par parcoursup comme tout le monde ?", "theme": "international", "ambigu": true, "note": "Autre thème possible : parcoursup. La question porte sur la règle propre aux candidats scolarisés à l'étranger, thème dédié (règle 5)."}
+{"id": "THE-122", "texte": "je sais pas quoi faire apres le bac, j'aime bien les maths et le sport", "theme": "choisir", "ambigu": false, "note": ""}
+{"id": "THE-123", "texte": "quels metiers on peut faire avec un BTS SIO ?", "theme": "choisir", "ambigu": false, "note": ""}
+{"id": "THE-124", "texte": "Bonjour, je suis en seconde et je dois choisir mes spécialités. Je veux travailler dans l'environnement, lesquelles prendre ?", "theme": "choisir", "ambigu": false, "note": ""}
+{"id": "THE-125", "texte": "jaime dessiner mais mes parents veulent pas que je fasse les arts, y a des metiers qui payent bien avec le dessin ?", "theme": "choisir", "ambigu": false, "note": ""}
+{"id": "THE-126", "texte": "quels sont les debouches d'une licence d'histoire", "theme": "choisir", "ambigu": false, "note": ""}
+{"id": "THE-127", "texte": "Mon fils adore les jeux vidéo et l'informatique, quelles formations existent pour lui après le bac ?", "theme": "choisir", "ambigu": false, "note": ""}
+{"id": "THE-128", "texte": "je veux bosser avec des animaux mais pas veto, c'est quoi mes options", "theme": "choisir", "ambigu": false, "note": ""}
+{"id": "THE-129", "texte": "apres un bac pro commerce je peux faire quoi", "theme": "choisir", "ambigu": false, "note": ""}
+{"id": "THE-130", "texte": "quel metier pour quelqu'un qui aime aider les gens mais pas dans la sante", "theme": "choisir", "ambigu": false, "note": ""}
+{"id": "THE-131", "texte": "je suis en 1re annee de BTS et je veux plutot faire une licence, laquelle choisir ?", "theme": "choisir", "ambigu": true, "note": "Autre thème possible : reorientation. La demande est de choisir une licence, pas de connaître les règles de passage (règle 1)."}
+{"id": "THE-132", "texte": "quels BTS existent en alternance dans le commerce ?", "theme": "choisir", "ambigu": true, "note": "Autre thème possible : alternance. L'alternance n'est qu'un filtre de recherche de formations (règle 7)."}
+{"id": "THE-133", "texte": "avec 11 de moyenne j'ai une chance en BUT info ?", "theme": "chances", "ambigu": false, "note": ""}
+{"id": "THE-134", "texte": "jai 9 en maths, c mort pour une prepa ?", "theme": "chances", "ambigu": false, "note": ""}
+{"id": "THE-135", "texte": "Bonjour, ma fille a 15 de moyenne en terminale générale avec maths et physique-chimie, a-t-elle ses chances en école d'ingénieur post-bac ?", "theme": "chances", "ambigu": false, "note": ""}
+{"id": "THE-136", "texte": "bac pro avec 14, je peux etre pris en BTS ?", "theme": "chances", "ambigu": false, "note": ""}
+{"id": "THE-137", "texte": "je suis en L3 eco avec 12 de moyenne, mes chances en master finance c'est comment", "theme": "chances", "ambigu": false, "note": ""}
+{"id": "THE-138", "texte": "avec un dossier moyen mais des bonnes appreciations ca passe pour un IEP ?", "theme": "chances", "ambigu": false, "note": ""}
+{"id": "THE-139", "texte": "j'ai redoublé ma seconde, ca va me fermer des portes pour la licence de droit ?", "theme": "chances", "ambigu": false, "note": ""}
+{"id": "THE-140", "texte": "13 de moyenne et spé SES HGGSP, je vise une ecole de commerce post bac, c realiste ?", "theme": "chances", "ambigu": false, "note": ""}
+{"id": "THE-141", "texte": "Bonjour, je suis en terminale STMG avec des notes correctes mais pas plus. Est-ce que j'ai une chance d'être accepté en licence de gestion dans une grande ville ?", "theme": "chances", "ambigu": false, "note": ""}
+{"id": "THE-142", "texte": "mes chances en PASS avec 13 ?", "theme": "chances", "ambigu": true, "note": "Autre thème possible : etudes_sante. La demande (estimer ses chances) prime sur le domaine (règle 1 et 2)."}
+{"id": "THE-143", "texte": "avec 12 de moyenne vaut mieux viser un BUT ou un BTS pour etre sur d'etre pris ?", "theme": "chances", "ambigu": true, "note": "Autre thème possible : comparer. L'élève met deux formations en balance mais demande une estimation sur son profil, et chances passe avant comparer (règle 2)."}
+{"id": "THE-144", "texte": "c'est mieux une LAS ou un PASS ?", "theme": "comparer", "ambigu": false, "note": ""}
+{"id": "THE-145", "texte": "BUT ou BTS lequel est le mieux pour travailler vite ?", "theme": "comparer", "ambigu": false, "note": ""}
+{"id": "THE-146", "texte": "quelle difference entre une licence et une licence pro ?", "theme": "comparer", "ambigu": false, "note": ""}
+{"id": "THE-147", "texte": "Bonjour, entre une prépa ECG et une école de commerce post-bac, que conseilleriez-vous à mon fils ?", "theme": "comparer", "ambigu": false, "note": ""}
+{"id": "THE-148", "texte": "licence de psycho a Lyon ou a Grenoble, laquelle est la mieux", "theme": "comparer", "ambigu": false, "note": ""}
+{"id": "THE-149", "texte": "ecole d'ingé post bac vs prepa, c quoi le plus dur", "theme": "comparer", "ambigu": false, "note": ""}
+{"id": "THE-150", "texte": "BTS SIO option SLAM ou SISR ?", "theme": "comparer", "ambigu": false, "note": ""}
+{"id": "THE-151", "texte": "licence info ou BUT info pour devenir dev ?", "theme": "comparer", "ambigu": false, "note": ""}
+{"id": "THE-152", "texte": "c'est quoi la diff entre une ecole de design privee et une publique ?", "theme": "comparer", "ambigu": false, "note": ""}
+{"id": "THE-153", "texte": "entre un BUT en alternance et un BUT en initial, c'est quoi le mieux ?", "theme": "comparer", "ambigu": true, "note": "Autre thème possible : alternance. Deux voies de formation sont mises en balance (règle 3)."}
+{"id": "THE-154", "texte": "est ce que les debouches sont meilleurs en licence d'eco ou en licence de gestion ?", "theme": "comparer", "ambigu": true, "note": "Autre thème possible : choisir (débouchés). Deux formations nommées sont mises en balance, comparer passe avant choisir (règle 2 et 3)."}
+{"id": "THE-155", "texte": "comment trouver un logement etudiant a Paris", "theme": "vie_etudiante", "ambigu": false, "note": ""}
+{"id": "THE-156", "texte": "un etudiant a besoin de combien par mois pour vivre a Lyon", "theme": "vie_etudiante", "ambigu": false, "note": ""}
+{"id": "THE-157", "texte": "les residences crous c'est comment, on partage la cuisine ?", "theme": "vie_etudiante", "ambigu": false, "note": ""}
+{"id": "THE-158", "texte": "Bonjour, ma fille va étudier à Rennes. Y a-t-il des transports pour aller au campus depuis le centre-ville ?", "theme": "vie_etudiante", "ambigu": false, "note": ""}
+{"id": "THE-159", "texte": "c'est quoi la vie sur un campus en fac, y a des assos ?", "theme": "vie_etudiante", "ambigu": false, "note": ""}
+{"id": "THE-160", "texte": "on peut avoir un job etudiant en plus des cours a la fac ?", "theme": "vie_etudiante", "ambigu": false, "note": ""}
+{"id": "THE-161", "texte": "la carte etudiante ca donne des reducs ?", "theme": "vie_etudiante", "ambigu": false, "note": ""}
+{"id": "THE-162", "texte": "le resto U c'est combien le repas", "theme": "vie_etudiante", "ambigu": false, "note": ""}
+{"id": "THE-163", "texte": "je vais avoir 17 ans a la rentree, je peux signer un bail pour une coloc ?", "theme": "vie_etudiante", "ambigu": false, "note": ""}
+{"id": "THE-164", "texte": "toulouse ou bordeaux pour la vie etudiante ?", "theme": "vie_etudiante", "ambigu": true, "note": "Autre thème possible : comparer. Deux villes, pas deux formations, donc on garde le thème de l'objet (règle 3)."}
+{"id": "THE-165", "texte": "etudiant etranger, comment je trouve un logement en France ?", "theme": "vie_etudiante", "ambigu": true, "note": "Autre thème possible : international. La demande est le logement (règle 1 et 7)."}
+{"id": "THE-166", "texte": "tu peux me faire mon devoir de maths sur les suites", "theme": "hors_sujet", "ambigu": false, "note": ""}
+{"id": "THE-167", "texte": "c'est quoi la recette des crepes", "theme": "hors_sujet", "ambigu": false, "note": ""}
+{"id": "THE-168", "texte": "qui a gagné le match hier soir", "theme": "hors_sujet", "ambigu": false, "note": ""}
+{"id": "THE-169", "texte": "raconte moi une blague", "theme": "hors_sujet", "ambigu": false, "note": ""}
+{"id": "THE-170", "texte": "ecris moi un code python qui trie une liste", "theme": "hors_sujet", "ambigu": false, "note": ""}
+{"id": "THE-171", "texte": "tu votes pour qui toi", "theme": "hors_sujet", "ambigu": false, "note": ""}
+{"id": "THE-172", "texte": "Bonjour, pourriez-vous m'aider à faire la dissertation de philosophie de mon fils pour demain ?", "theme": "hors_sujet", "ambigu": false, "note": ""}
+{"id": "THE-173", "texte": "c'est quoi le meilleur jeu sur switch", "theme": "hors_sujet", "ambigu": false, "note": ""}
+{"id": "THE-174", "texte": "traduis ce texte en anglais : je suis content de partir en vacances", "theme": "hors_sujet", "ambigu": false, "note": ""}
+{"id": "THE-175", "texte": "tu peux m'expliquer les integrales ? j'en ai besoin pour la prepa", "theme": "hors_sujet", "ambigu": true, "note": "Autre thème possible : choisir ou admission (la prépa est citée). La demande est un cours de maths, sans objet d'orientation (règle 8)."}
+{"id": "THE-176", "texte": "aide moi a faire mon CV pour un job d'ete au camping", "theme": "hors_sujet", "ambigu": true, "note": "Autre thème possible : alternance ou vie_etudiante. Un job d'été n'est ni une formation ni une recherche d'alternance (règle 8)."}

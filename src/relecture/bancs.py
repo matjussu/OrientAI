@@ -1,0 +1,124 @@
+"""Mesure des bancs de la relecture (ordre 2026-11-12-1319) : caviardage et santé, hors ligne.
+
+Les bancs sont écrits à la main, sans donnée réelle, par un rédacteur qui n'écrivait pas les règles
+(`docs/relecture/bancs/`, README). Une mesure portant sur zéro cas lève une erreur (règle 9 : une preuve sur zéro
+élément doit échouer, pas passer).
+
+Usage : python -m src.relecture.bancs caviardage|sante [--detail]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from collections import Counter, defaultdict
+from pathlib import Path
+
+from src.relecture.caviardage import ETIQUETTES, caviarder, plier
+from src.relecture.sante import detecter
+
+DOSSIER = Path(__file__).resolve().parents[2] / "docs/relecture/bancs"
+
+# Cibles de l'ordre 2026-11-12-1319 (Matteo, par Jarvis) : 0 fuite sur e-mail, téléphone, adresse, numéro, nom complet ;
+# prénom seul <= 2 % ; sur-caviardage des formations <= 5 %.
+CIBLES_FUITE = {"email": 0.0, "telephone": 0.0, "adresse": 0.0, "numero": 0.0, "nom": 0.0, "prenom": 0.02}
+CIBLE_SUR_CAVIARDAGE_FORMATIONS = 0.05
+
+
+class BancVide(RuntimeError):
+    pass
+
+
+def lire(nom: str) -> list[dict]:
+    cas = [json.loads(l) for l in (DOSSIER / nom).read_text(encoding="utf-8").splitlines() if l.strip()]
+    if not cas:
+        raise BancVide(nom)
+    return cas
+
+
+def present(passage: str, texte: str | None, casse: bool = False) -> bool:
+    """Le passage est-il encore là, en mot entier, sans accent ? `casse` : un passage à majuscule ne compte qu'avec sa
+    majuscule (le nom « Boulanger » retiré, « devenir boulanger » n'est pas une fuite)."""
+    if not texte or not passage.strip():
+        return False
+    for m in re.finditer(r"(?<![\w-])" + re.escape(plier(passage)) + r"(?![\w-])", plier(texte)):
+        if not (casse and passage[:1].isupper()) or texte[m.start()].isupper():
+            return True
+    return False
+
+
+def mesurer_caviardage(cas: list[dict] | None = None) -> dict:
+    cas = cas if cas is not None else lire("caviardage.jsonl")
+    if not cas:
+        raise BancVide("caviardage")
+    total, fuites = Counter(), Counter()
+    garder_total, garder_perdus = Counter(), Counter()
+    detail = defaultdict(list)
+    for c in cas:
+        r = caviarder(c["question"], c.get("reponse"))
+        sorties = [(c["question"], r.question), (c.get("reponse"), r.reponse)]
+        for item in c["retirer"]:
+            total[item["etiquette"]] += 1
+            if any(present(item["texte"], src) and present(item["texte"], out, casse=True) for src, out in sorties):
+                fuites[item["etiquette"]] += 1
+                detail["fuite:" + item["etiquette"]].append((c["id"], item["texte"]))
+        for item in c["garder"]:
+            garder_total[item["type"]] += 1
+            # Seulement là où le passage est un mot entier : « licence d'éco » n'est pas à garder dans « licence d'économie ».
+            if any(present(item["texte"], src) and not present(item["texte"], out) for src, out in sorties):
+                garder_perdus[item["type"]] += 1
+                detail["perdu:" + item["type"]].append((c["id"], item["texte"]))
+    if not sum(total.values()) or not garder_total["formation"]:
+        raise BancVide("caviardage : rien à retirer ou aucune formation à garder")
+    taux_fuite = {e: fuites[e] / total[e] for e in ETIQUETTES if total[e]}
+    taux_perte = {t: garder_perdus[t] / garder_total[t] for t in garder_total}
+    return {"cas": len(cas), "retirer": dict(total), "fuites": dict(fuites), "taux_fuite": taux_fuite,
+            "garder": dict(garder_total), "perdus": dict(garder_perdus), "taux_sur_caviardage": taux_perte,
+            "cibles_tenues": {e: taux_fuite.get(e, 0.0) <= cible for e, cible in CIBLES_FUITE.items()}
+            | {"formations": taux_perte.get("formation", 0.0) <= CIBLE_SUR_CAVIARDAGE_FORMATIONS},
+            "detail": dict(detail)}
+
+
+def mesurer_sante(cas: list[dict] | None = None) -> dict:
+    cas = cas if cas is not None else lire("sante.jsonl")
+    if not cas:
+        raise BancVide("sante")
+    par_categorie = defaultdict(lambda: Counter())
+    detail = defaultdict(list)
+    for c in cas:
+        v = detecter(c["texte"])
+        juste = v.ecarter == (c["attendu"] == "ecarter")
+        par_categorie[c["categorie"]]["n"] += 1
+        par_categorie[c["categorie"]]["juste"] += juste
+        if not juste:
+            detail[c["categorie"]].append((c["id"], c["texte"], v.motifs))
+    ecarter = [c for c in cas if c["attendu"] == "ecarter"]
+    garder = [c for c in cas if c["attendu"] == "garder"]
+    if not ecarter or not garder:
+        raise BancVide("sante : il faut des deux attendus")
+    vus = sum(detecter(c["texte"]).ecarter for c in ecarter)
+    exclus = sum(detecter(c["texte"]).ecarter for c in garder)
+    etudes = [c for c in garder if c["categorie"] == "etudes_sante"]
+    return {"cas": len(cas), "rappel": vus / len(ecarter), "manques": len(ecarter) - vus,
+            "sur_exclusion": exclus / len(garder), "sur_exclusion_etudes_sante":
+            (sum(detecter(c["texte"]).ecarter for c in etudes) / len(etudes)) if etudes else None,
+            "par_categorie": {k: dict(v) for k, v in par_categorie.items()}, "detail": dict(detail)}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("banc", choices=("caviardage", "sante"))
+    ap.add_argument("--detail", action="store_true")
+    a = ap.parse_args()
+    m = mesurer_caviardage() if a.banc == "caviardage" else mesurer_sante()
+    detail = m.pop("detail")
+    print(json.dumps(m, ensure_ascii=False, indent=1))
+    if a.detail:
+        for k, v in detail.items():
+            print(f"\n## {k} ({len(v)})")
+            for x in v:
+                print("  ", x)
+
+
+if __name__ == "__main__":
+    main()
