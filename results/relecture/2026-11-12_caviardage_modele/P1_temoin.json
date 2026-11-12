@@ -1,0 +1,211 @@
+{
+ "cas": 150,
+ "retirer": {
+  "prenom": 51,
+  "nom": 22,
+  "email": 13,
+  "telephone": 13,
+  "adresse": 25,
+  "numero": 13,
+  "etablissement": 19,
+  "date_naissance": 6,
+  "employeur": 8,
+  "lien": 12
+ },
+ "fuites": {
+  "prenom": 4,
+  "nom": 3,
+  "adresse": 1,
+  "etablissement": 9,
+  "date_naissance": 2,
+  "employeur": 4
+ },
+ "taux_fuite": {
+  "prenom": 0.0784313725490196,
+  "nom": 0.13636363636363635,
+  "email": 0.0,
+  "telephone": 0.0,
+  "numero": 0.0,
+  "etablissement": 0.47368421052631576,
+  "adresse": 0.04,
+  "date_naissance": 0.3333333333333333,
+  "employeur": 0.5,
+  "lien": 0.0
+ },
+ "garder": {
+  "formation": 198,
+  "autre": 44,
+  "nombre": 28,
+  "ville": 36,
+  "nom_commun": 20,
+  "personne_publique": 5
+ },
+ "perdus": {
+  "autre": 3,
+  "ville": 3,
+  "personne_publique": 2
+ },
+ "taux_sur_caviardage": {
+  "formation": 0.0,
+  "autre": 0.06818181818181818,
+  "nombre": 0.0,
+  "ville": 0.08333333333333333,
+  "nom_commun": 0.0,
+  "personne_publique": 0.4
+ },
+ "cibles_tenues": {
+  "email": true,
+  "telephone": true,
+  "adresse": false,
+  "numero": true,
+  "nom": false,
+  "prenom": false,
+  "formations": true
+ },
+ "pannes_modele": 0,
+ "cout_usd": 0.0112,
+ "detail": {
+  "fuite:prenom": [
+   [
+    "CV2-007",
+    "Titi"
+   ],
+   [
+    "CV2-017",
+    "jade"
+   ],
+   [
+    "CV2-033",
+    "maelys"
+   ],
+   [
+    "CV2-039",
+    "Camile"
+   ]
+  ],
+  "fuite:nom": [
+   [
+    "CV2-026",
+    "LEROY"
+   ],
+   [
+    "CV2-033",
+    "garnier"
+   ],
+   [
+    "CV2-039",
+    "Lefebrve"
+   ]
+  ],
+  "perdu:autre": [
+   [
+    "CV2-026",
+    "TG2"
+   ],
+   [
+    "CV2-134",
+    "LinkedIn"
+   ],
+   [
+    "CV2-147",
+    "France Travail"
+   ]
+  ],
+  "perdu:ville": [
+   [
+    "CV2-075",
+    "Paris"
+   ],
+   [
+    "CV2-075",
+    "Fontainebleau"
+   ],
+   [
+    "CV2-077",
+    "Sarcelles"
+   ]
+  ],
+  "fuite:adresse": [
+   [
+    "CV2-076",
+    "chambre 214"
+   ]
+  ],
+  "fuite:etablissement": [
+   [
+    "CV2-083",
+    "Paris-Saclay"
+   ],
+   [
+    "CV2-095",
+    "université de Rouen"
+   ],
+   [
+    "CV2-096",
+    "Les Explorateurs"
+   ],
+   [
+    "CV2-097",
+    "Sainte-Marie"
+   ],
+   [
+    "CV2-098",
+    "les iris"
+   ],
+   [
+    "CV2-100",
+    "Simone-Veil"
+   ],
+   [
+    "CV2-104",
+    "Gay-Lussac"
+   ],
+   [
+    "CV2-105",
+    "charlemagne"
+   ],
+   [
+    "CV2-108",
+    "Notre-Dame-de-la-Paix"
+   ]
+  ],
+  "fuite:date_naissance": [
+   [
+    "CV2-113",
+    "2 juin 2009"
+   ],
+   [
+    "CV2-115",
+    "premier avril deux mille huit"
+   ]
+  ],
+  "fuite:employeur": [
+   [
+    "CV2-117",
+    "Au Pain Doré"
+   ],
+   [
+    "CV2-120",
+    "mairie de Saint-Priest"
+   ],
+   [
+    "CV2-121",
+    "superprix du centre"
+   ],
+   [
+    "CV2-122",
+    "Plomberie Lemaire & Fils"
+   ]
+  ],
+  "perdu:personne_publique": [
+   [
+    "CV2-140",
+    "Kylian Mbappé"
+   ],
+   [
+    "CV2-148",
+    "Annie Ernaux"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,1058 @@
+{
+ "_": "Généré par gen_vecteurs_relecture.py. Ne pas éditer à la main.",
+ "secrets_de_test": {
+  "billet": "secret-de-test-billet-jamais-en-prod",
+  "avis": "secret-de-test-avis-jamais-en-prod",
+  "copie": "secret-de-test-copie-jamais-en-prod"
+ },
+ "maintenant": 1790000000,
+ "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+ "themes": [
+  "claire",
+  "parcoursup",
+  "monmaster",
+  "admission",
+  "etudes_sante",
+  "diplomes",
+  "reorientation",
+  "bourses",
+  "cesure",
+  "alternance",
+  "international",
+  "choisir",
+  "chances",
+  "comparer",
+  "vie_etudiante",
+  "hors_sujet"
+ ],
+ "etiquettes": {
+  "prenom": "[prénom]",
+  "nom": "[nom]",
+  "email": "[e-mail]",
+  "telephone": "[téléphone]",
+  "numero": "[numéro]",
+  "etablissement": "[son établissement]",
+  "adresse": "[adresse]",
+  "date_naissance": "[date de naissance]",
+  "employeur": "[employeur]",
+  "lien": "[lien]"
+ },
+ "outils": [
+  "chercher_formations",
+  "chercher_masters",
+  "trouver_formation",
+  "lire_fiche",
+  "comparer",
+  "trouver_commune",
+  "lister_valeurs",
+  "mettre_a_jour_profil",
+  "chercher_connaissance",
+  "suites",
+  "metiers",
+  "inconnu"
+ ],
+ "recherches": [
+  "chercher_formations",
+  "chercher_masters",
+  "trouver_formation",
+  "chercher_connaissance",
+  "suites",
+  "metiers"
+ ],
+ "copie_max_octets": 65536,
+ "billets": [
+  {
+   "id": "BR1",
+   "cas": "gratuit, case effective",
+   "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzkwMDAwMjk1LCJpYXQiOjE3ODk5OTk5OTUsIm1vZGUiOiJjb21wbGV0IiwicmVsZWN0dXJlIjp0cnVlLCJzdWpldCI6InN1amV0QkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCIiwidG91cl9pZCI6InRvdXJBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBIiwidiI6MX0.FW9ST67htENfCqCIePzZsg3KNYukcvFnWnpCOcIqJpg",
+   "charge": {
+    "v": 1,
+    "tour_id": "tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "sujet": "sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+    "classe": "gratuit",
+    "mode": "complet",
+    "iat": 1789999995,
+    "exp": 1790000295,
+    "relecture": true
+   },
+   "valide": true,
+   "relecture_effective": true,
+   "anomalie": null
+  },
+  {
+   "id": "BR2",
+   "cas": "premium, case effective",
+   "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJwcmVtaXVtIiwiZXhwIjoxNzkwMDAwMjk1LCJpYXQiOjE3ODk5OTk5OTUsIm1vZGUiOiJjb21wbGV0IiwicmVsZWN0dXJlIjp0cnVlLCJzdWpldCI6InN1amV0QkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCIiwidG91cl9pZCI6InRvdXJBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBIiwidiI6MX0.KJjKohzwKdNRl9qSbF4u1smnuFt7nvKIuz6apIA1HGs",
+   "charge": {
+    "v": 1,
+    "tour_id": "tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "sujet": "sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+    "classe": "premium",
+    "mode": "complet",
+    "iat": 1789999995,
+    "exp": 1790000295,
+    "relecture": true
+   },
+   "valide": true,
+   "relecture_effective": true,
+   "anomalie": null
+  },
+  {
+   "id": "BR3",
+   "cas": "compte, case non effective",
+   "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzkwMDAwMjk1LCJpYXQiOjE3ODk5OTk5OTUsIm1vZGUiOiJjb21wbGV0IiwicmVsZWN0dXJlIjpmYWxzZSwic3VqZXQiOiJzdWpldEJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQiIsInRvdXJfaWQiOiJ0b3VyQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQSIsInYiOjF9.USKRU-ao2EQrQgW6itvmmqnh2KrhIDSM5jHEsc_VzFI",
+   "charge": {
+    "v": 1,
+    "tour_id": "tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "sujet": "sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+    "classe": "gratuit",
+    "mode": "complet",
+    "iat": 1789999995,
+    "exp": 1790000295,
+    "relecture": false
+   },
+   "valide": true,
+   "relecture_effective": false,
+   "anomalie": null
+  },
+  {
+   "id": "BR4",
+   "cas": "champ absent : site d'avant le lot 0, aucune copie",
+   "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzkwMDAwMjk1LCJpYXQiOjE3ODk5OTk5OTUsIm1vZGUiOiJjb21wbGV0Iiwic3VqZXQiOiJzdWpldEJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQiIsInRvdXJfaWQiOiJ0b3VyQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQSIsInYiOjF9.Hme8hYSViBH7-GwLbcu5yxfdefGBKNeTVNJFqg4EkSs",
+   "charge": {
+    "v": 1,
+    "tour_id": "tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "sujet": "sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+    "classe": "gratuit",
+    "mode": "complet",
+    "iat": 1789999995,
+    "exp": 1790000295
+   },
+   "valide": true,
+   "relecture_effective": false,
+   "anomalie": null
+  },
+  {
+   "id": "BR5",
+   "cas": "visiteur avec le bit levé : servi, jamais copié",
+   "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJzYW5zX2NvbXB0ZSIsImV4cCI6MTc5MDAwMDI5NSwiaWF0IjoxNzg5OTk5OTk1LCJtb2RlIjoicXVvdGEiLCJyZWxlY3R1cmUiOnRydWUsInN1amV0Ijoic3VqZXRCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkIiLCJ0b3VyX2lkIjoidG91ckFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUEiLCJ2IjoxfQ.LuVeKXPkcscHL9c02NkQ_j7j9vWmv-8abIg67EdLOYE",
+   "charge": {
+    "v": 1,
+    "tour_id": "tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "sujet": "sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+    "classe": "sans_compte",
+    "mode": "quota",
+    "iat": 1789999995,
+    "exp": 1790000295,
+    "relecture": true
+   },
+   "valide": true,
+   "relecture_effective": false,
+   "anomalie": "relecture_sans_compte"
+  },
+  {
+   "id": "BR6",
+   "cas": "classe témoin avec le bit levé : servi, jamais copié",
+   "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJ0ZW1vaW4iLCJleHAiOjE3OTAwMDAyOTUsImlhdCI6MTc4OTk5OTk5NSwibW9kZSI6ImNvbXBsZXQiLCJyZWxlY3R1cmUiOnRydWUsInN1amV0Ijoic3VqZXRCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkIiLCJ0b3VyX2lkIjoidG91ckFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUEiLCJ2IjoxfQ.DmtrTHQ_2aBTNA4QpEzkE52J7GY31Q8nUdssF40H5aU",
+   "charge": {
+    "v": 1,
+    "tour_id": "tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "sujet": "sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+    "classe": "temoin",
+    "mode": "complet",
+    "iat": 1789999995,
+    "exp": 1790000295,
+    "relecture": true
+   },
+   "valide": true,
+   "relecture_effective": false,
+   "anomalie": "relecture_temoin"
+  },
+  {
+   "id": "BR7",
+   "cas": "en pause : le bit est porté tel quel (le tour peut finir en aide seule)",
+   "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJwcmVtaXVtIiwiZXhwIjoxNzkwMDAwMjk1LCJpYXQiOjE3ODk5OTk5OTUsIm1vZGUiOiJwYXVzZSIsIm1vdGlmX3BhdXNlIjoicXVhcmFudGUiLCJyZWxlY3R1cmUiOnRydWUsInN1amV0Ijoic3VqZXRCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkIiLCJ0b3VyX2lkIjoidG91ckFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUEiLCJ2IjoxfQ.tOJRSwFRxmvybIZvxkk4a-Tf1960xYmDcdP3bx6yUQ4",
+   "charge": {
+    "v": 1,
+    "tour_id": "tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "sujet": "sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+    "classe": "premium",
+    "mode": "pause",
+    "iat": 1789999995,
+    "exp": 1790000295,
+    "motif_pause": "quarante",
+    "relecture": true
+   },
+   "valide": true,
+   "relecture_effective": true,
+   "anomalie": null
+  },
+  {
+   "id": "BR8",
+   "cas": "bit en chaîne",
+   "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzkwMDAwMjk1LCJpYXQiOjE3ODk5OTk5OTUsIm1vZGUiOiJjb21wbGV0IiwicmVsZWN0dXJlIjoidHJ1ZSIsInN1amV0Ijoic3VqZXRCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkIiLCJ0b3VyX2lkIjoidG91ckFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUEiLCJ2IjoxfQ.OGaevVjyBU0_gZTg50CK5NNxdbX_ZXkinD8nnWN4Ro4",
+   "charge": {
+    "v": 1,
+    "tour_id": "tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "sujet": "sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+    "classe": "gratuit",
+    "mode": "complet",
+    "iat": 1789999995,
+    "exp": 1790000295,
+    "relecture": "true"
+   },
+   "valide": false,
+   "motif": "forme"
+  },
+  {
+   "id": "BR9",
+   "cas": "bit en entier",
+   "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzkwMDAwMjk1LCJpYXQiOjE3ODk5OTk5OTUsIm1vZGUiOiJjb21wbGV0IiwicmVsZWN0dXJlIjoxLCJzdWpldCI6InN1amV0QkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCIiwidG91cl9pZCI6InRvdXJBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBIiwidiI6MX0.b9DpWFhK1oF-7aSh2WXIK8N1fRF15LsMjGEu5QFmCGE",
+   "charge": {
+    "v": 1,
+    "tour_id": "tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "sujet": "sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+    "classe": "gratuit",
+    "mode": "complet",
+    "iat": 1789999995,
+    "exp": 1790000295,
+    "relecture": 1
+   },
+   "valide": false,
+   "motif": "forme"
+  },
+  {
+   "id": "BR10",
+   "cas": "bit nul",
+   "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzkwMDAwMjk1LCJpYXQiOjE3ODk5OTk5OTUsIm1vZGUiOiJjb21wbGV0IiwicmVsZWN0dXJlIjpudWxsLCJzdWpldCI6InN1amV0QkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCIiwidG91cl9pZCI6InRvdXJBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBIiwidiI6MX0.aFV-CxOZvCuXq3sLoMkCi4jJzKDqxm2ZaJYGJXsReSY",
+   "charge": {
+    "v": 1,
+    "tour_id": "tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "sujet": "sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+    "classe": "gratuit",
+    "mode": "complet",
+    "iat": 1789999995,
+    "exp": 1790000295,
+    "relecture": null
+   },
+   "valide": false,
+   "motif": "forme"
+  },
+  {
+   "id": "BR11",
+   "cas": "charge en v 2 : le billet reste en v1, un moteur 758e27c7 refuse tout billet v 2",
+   "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzkwMDAwMjk1LCJpYXQiOjE3ODk5OTk5OTUsIm1vZGUiOiJjb21wbGV0IiwicmVsZWN0dXJlIjp0cnVlLCJzdWpldCI6InN1amV0QkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCIiwidG91cl9pZCI6InRvdXJBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBIiwidiI6Mn0.4ljVJAcmgaJwyV6kAkioLygke6gC9cDCn4MBPruHgLk",
+   "charge": {
+    "v": 2,
+    "tour_id": "tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "sujet": "sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+    "classe": "gratuit",
+    "mode": "complet",
+    "iat": 1789999995,
+    "exp": 1790000295,
+    "relecture": true
+   },
+   "valide": false,
+   "motif": "forme"
+  }
+ ],
+ "avis": [
+  {
+   "id": "AV1",
+   "cas": "question répondue, deux outils, une fiche",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":null,\"fiches_lues\":1,\"fin\":\"normale\",\"latence_s\":21.4,\"outils\":[\"trouver_formation\",\"lire_fiche\"],\"reformulation\":false,\"rien_trouve\":false,\"sante_ecartee\":false,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":true,\"theme\":\"choisir\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":2,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=b131bd4eaa2080959a403f664427fceff798017955b3d9c37363a381287a8b82",
+   "site": "200",
+   "solde": true,
+   "comptage": true
+  },
+  {
+   "id": "AV2",
+   "cas": "hors sujet court-circuité",
+   "corps": "{\"court_circuit\":true,\"cout_usd\":0.0004,\"erreur\":null,\"fiches_lues\":0,\"fin\":\"normale\",\"latence_s\":0.9,\"outils\":[],\"reformulation\":false,\"rien_trouve\":false,\"sante_ecartee\":false,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":true,\"theme\":\"hors_sujet\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":2,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=801b0bf0bcfdd10298cfb6bcfae9e9f0d53e1c1656dd40adafaf74ec7fa67fa8",
+   "site": "200",
+   "solde": true,
+   "comptage": true
+  },
+  {
+   "id": "AV3",
+   "cas": "salutation court-circuitée : classée (thème claire)",
+   "corps": "{\"court_circuit\":true,\"cout_usd\":0.0004,\"erreur\":null,\"fiches_lues\":0,\"fin\":\"normale\",\"latence_s\":0.8,\"outils\":[],\"reformulation\":false,\"rien_trouve\":false,\"sante_ecartee\":false,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":true,\"theme\":\"claire\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":2,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=044eb2088b404cd54a035fd72157e32709da82112b978d4c41b2383d4e9cd864",
+   "site": "200",
+   "solde": true,
+   "comptage": true
+  },
+  {
+   "id": "AV4",
+   "cas": "E3 : crise seule (court-circuit et sensible) : thème hors_sujet, jamais classée par un modèle",
+   "corps": "{\"court_circuit\":true,\"cout_usd\":0.0,\"erreur\":null,\"fiches_lues\":0,\"fin\":\"normale\",\"latence_s\":0.1,\"outils\":[],\"reformulation\":false,\"rien_trouve\":false,\"sante_ecartee\":false,\"secours\":\"aucun\",\"sensible\":true,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":true,\"theme\":\"hors_sujet\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":2,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=1e6e625e1119e3cf9adb7b5274be7af0b2dba2e7343559863c4810dc44abb773",
+   "site": "200",
+   "solde": true,
+   "comptage": true
+  },
+  {
+   "id": "AV5",
+   "cas": "détresse avec question : classée normalement, sensible vrai",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":null,\"fiches_lues\":0,\"fin\":\"normale\",\"latence_s\":21.4,\"outils\":[\"chercher_formations\"],\"reformulation\":false,\"rien_trouve\":false,\"sante_ecartee\":false,\"secours\":\"aucun\",\"sensible\":true,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":true,\"theme\":\"reorientation\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":2,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=8b4a8a5d4b43c37feb0f98748858b63f1bba647dfcb8a9f80ea38bf4474a4663",
+   "site": "200",
+   "solde": true,
+   "comptage": true
+  },
+  {
+   "id": "AV6",
+   "cas": "santé de l'élève vue : sante_ecartee vrai, le tour reste compté",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":null,\"fiches_lues\":2,\"fin\":\"normale\",\"latence_s\":21.4,\"outils\":[\"chercher_formations\",\"lire_fiche\",\"lire_fiche\"],\"reformulation\":false,\"rien_trouve\":false,\"sante_ecartee\":true,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":true,\"theme\":\"choisir\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":2,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=af991f0f24088358f3c641f3464599aa41a84d6ada94783c7449390c97f41564",
+   "site": "200",
+   "solde": true,
+   "comptage": true
+  },
+  {
+   "id": "AV7",
+   "cas": "études de santé (pas la santé de l'élève) : sante_ecartee faux",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":null,\"fiches_lues\":1,\"fin\":\"normale\",\"latence_s\":21.4,\"outils\":[\"chercher_formations\",\"lire_fiche\"],\"reformulation\":false,\"rien_trouve\":false,\"sante_ecartee\":false,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":true,\"theme\":\"etudes_sante\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":2,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=847a004e862ca7db8523b8784d896de3a2c8f7dc6c7015e2e01909e28107331a",
+   "site": "200",
+   "solde": true,
+   "comptage": true
+  },
+  {
+   "id": "AV8",
+   "cas": "rien trouvé : toutes les recherches du tour sont vides",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":null,\"fiches_lues\":0,\"fin\":\"normale\",\"latence_s\":21.4,\"outils\":[\"chercher_connaissance\",\"chercher_connaissance\"],\"reformulation\":false,\"rien_trouve\":true,\"sante_ecartee\":false,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":true,\"theme\":\"vie_etudiante\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":2,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=c5eca725ef1d7e939b587a52a8733f19d1b2f78a8760ade60402f55fad43c7e8",
+   "site": "200",
+   "solde": true,
+   "comptage": true
+  },
+  {
+   "id": "AV9",
+   "cas": "une recherche vide puis une pleine : rien_trouve faux (définition C2)",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":null,\"fiches_lues\":1,\"fin\":\"normale\",\"latence_s\":21.4,\"outils\":[\"chercher_formations\",\"chercher_formations\",\"lire_fiche\"],\"reformulation\":false,\"rien_trouve\":false,\"sante_ecartee\":false,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":true,\"theme\":\"choisir\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":2,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=24b0123e2caffc6f2a5f0c106a5b583efbd933d83ca5175f34061336596a49d4",
+   "site": "200",
+   "solde": true,
+   "comptage": true
+  },
+  {
+   "id": "AV10",
+   "cas": "reformulation du tour précédent",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":null,\"fiches_lues\":1,\"fin\":\"normale\",\"latence_s\":21.4,\"outils\":[\"trouver_formation\",\"lire_fiche\"],\"reformulation\":true,\"rien_trouve\":false,\"sante_ecartee\":false,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":true,\"theme\":\"admission\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":2,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=af4b5dc3ca59da152bb4d11aa9ffed26f6d6f4a5c01bbbd84bc4f41584e55fa0",
+   "site": "200",
+   "solde": true,
+   "comptage": true
+  },
+  {
+   "id": "AV11",
+   "cas": "mur après le filtre : classé, aucun outil",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.0004,\"erreur\":null,\"fiches_lues\":0,\"fin\":\"mur\",\"latence_s\":0.7,\"outils\":[],\"reformulation\":false,\"rien_trouve\":false,\"sante_ecartee\":false,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":false,\"theme\":\"parcoursup\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":2,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=f6c61cfbf795bd7ddfe871d729c72b0f0967422340c94a6fa5bd812f2354cdf8",
+   "site": "200",
+   "solde": true,
+   "comptage": true
+  },
+  {
+   "id": "AV12",
+   "cas": "E3 : aide seule (pause, détresse) : thème hors_sujet",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.0,\"erreur\":null,\"fiches_lues\":0,\"fin\":\"aide_seule\",\"latence_s\":0.1,\"outils\":[],\"reformulation\":false,\"rien_trouve\":false,\"sante_ecartee\":false,\"secours\":\"aucun\",\"sensible\":true,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":true,\"theme\":\"hors_sujet\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":2,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=3ca03f83c3f85eae442d0bf29e1c5cc79144d260d4430ce2f2c510106a92bbdf",
+   "site": "200",
+   "solde": true,
+   "comptage": true
+  },
+  {
+   "id": "AV13",
+   "cas": "panne du modèle après deux outils",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":\"MODELE_EN_PANNE\",\"fiches_lues\":1,\"fin\":\"erreur\",\"latence_s\":21.4,\"outils\":[\"chercher_connaissance\",\"lire_fiche\"],\"reformulation\":false,\"rien_trouve\":false,\"sante_ecartee\":false,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":false,\"theme\":\"bourses\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":2,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=6bc3b4666632be7e166215ad1eda4f56123ab391db737aec0051cc06290ced5a",
+   "site": "200",
+   "solde": true,
+   "comptage": true
+  },
+  {
+   "id": "AV14",
+   "cas": "outil inconnu rendu par le modèle : noté inconnu",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":null,\"fiches_lues\":0,\"fin\":\"normale\",\"latence_s\":21.4,\"outils\":[\"inconnu\",\"chercher_formations\"],\"reformulation\":false,\"rien_trouve\":false,\"sante_ecartee\":false,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":true,\"theme\":\"choisir\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":2,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=1bf4c3c2fdb2ddfc8f42c801d6e085d610437805029b43f62d4c760f55ced38e",
+   "site": "200",
+   "solde": true,
+   "comptage": true
+  },
+  {
+   "id": "AV15",
+   "cas": "élève parti après le texte",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":null,\"fiches_lues\":3,\"fin\":\"quitte\",\"latence_s\":21.4,\"outils\":[\"comparer\"],\"reformulation\":false,\"rien_trouve\":false,\"sante_ecartee\":false,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":true,\"theme\":\"comparer\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":2,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=7bcd1c10e37595cf612fcaf63111ae19cad225b606a414d48109645f5e571fe3",
+   "site": "200",
+   "solde": true,
+   "comptage": true
+  },
+  {
+   "id": "AV-R1",
+   "cas": "thème hors de la liste",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":null,\"fiches_lues\":1,\"fin\":\"normale\",\"latence_s\":21.4,\"outils\":[\"trouver_formation\",\"lire_fiche\"],\"reformulation\":false,\"rien_trouve\":false,\"sante_ecartee\":false,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":true,\"theme\":\"sante\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":2,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=f55ff49d847339e284bb54a1b420a92310fc3bc4258e1d42867fdb9365d1c9f1",
+   "site": "200",
+   "solde": true,
+   "comptage": false
+  },
+  {
+   "id": "AV-R2",
+   "cas": "champ v2 manquant (outils)",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":null,\"fiches_lues\":1,\"fin\":\"normale\",\"latence_s\":21.4,\"reformulation\":false,\"rien_trouve\":false,\"sante_ecartee\":false,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":true,\"theme\":\"choisir\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":2,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=618f5ff510e1122ff4a7f30188feb4d3a50d919da5f0469e9ad6895bed3bd4a8",
+   "site": "200",
+   "solde": true,
+   "comptage": false
+  },
+  {
+   "id": "AV-R3",
+   "cas": "fiches_lues négatif",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":null,\"fiches_lues\":-1,\"fin\":\"normale\",\"latence_s\":21.4,\"outils\":[\"trouver_formation\",\"lire_fiche\"],\"reformulation\":false,\"rien_trouve\":false,\"sante_ecartee\":false,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":true,\"theme\":\"choisir\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":2,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=a810af333c2101db86a8988af50f77e26cd6ac2058cfcfb81aa940f05b95e42b",
+   "site": "200",
+   "solde": true,
+   "comptage": false
+  },
+  {
+   "id": "AV-R4",
+   "cas": "nom d'outil hors de la forme ^[a-z_]{1,40}$",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":null,\"fiches_lues\":1,\"fin\":\"normale\",\"latence_s\":21.4,\"outils\":[\"Lire Fiche\"],\"reformulation\":false,\"rien_trouve\":false,\"sante_ecartee\":false,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":true,\"theme\":\"choisir\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":2,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=2c5ee0b24b93a77ac448bfa53fa657a239c1819d412c005c19be542d258ba6b6",
+   "site": "200",
+   "solde": true,
+   "comptage": false
+  },
+  {
+   "id": "AV-R5",
+   "cas": "plus de 40 outils",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":null,\"fiches_lues\":1,\"fin\":\"normale\",\"latence_s\":21.4,\"outils\":[\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\",\"lire_fiche\"],\"reformulation\":false,\"rien_trouve\":false,\"sante_ecartee\":false,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":true,\"theme\":\"choisir\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":2,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=b287b0c15e72f47392c481f0eb6747443752fd76f9aeb16ed3a60101074618fe",
+   "site": "200",
+   "solde": true,
+   "comptage": false
+  },
+  {
+   "id": "AV-R6",
+   "cas": "sante_ecartee en chaîne",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":null,\"fiches_lues\":1,\"fin\":\"normale\",\"latence_s\":21.4,\"outils\":[\"trouver_formation\",\"lire_fiche\"],\"reformulation\":false,\"rien_trouve\":false,\"sante_ecartee\":\"non\",\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":true,\"theme\":\"choisir\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":2,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=d4a63ac18d3a418da5a22adf18547db3f3ac8b13aefa504c434ac09cbb085dd0",
+   "site": "200",
+   "solde": true,
+   "comptage": false
+  },
+  {
+   "id": "AV-R7",
+   "cas": "fin inconnue (champ v1)",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":null,\"fiches_lues\":1,\"fin\":\"interrompue\",\"latence_s\":21.4,\"outils\":[\"trouver_formation\",\"lire_fiche\"],\"reformulation\":false,\"rien_trouve\":false,\"sante_ecartee\":false,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":true,\"theme\":\"choisir\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":2,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=4a2a00724bf0b4e24b15307cc4af2d5687dbc84a5b57f90f0d65a6fdf611fff7",
+   "site": "400",
+   "solde": false,
+   "comptage": false
+  },
+  {
+   "id": "AV-R8",
+   "cas": "v 3",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":null,\"fiches_lues\":1,\"fin\":\"normale\",\"latence_s\":21.4,\"outils\":[\"trouver_formation\",\"lire_fiche\"],\"reformulation\":false,\"rien_trouve\":false,\"sante_ecartee\":false,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":true,\"theme\":\"choisir\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":3,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=e13dbe6907d9d9a920b6292fa3586e196afe14eb589bc07a79a8e25d2bf40dbf",
+   "site": "400",
+   "solde": false,
+   "comptage": false
+  },
+  {
+   "id": "AV-R9",
+   "cas": "signé avec le secret des copies",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":null,\"fiches_lues\":1,\"fin\":\"normale\",\"latence_s\":21.4,\"outils\":[\"trouver_formation\",\"lire_fiche\"],\"reformulation\":false,\"rien_trouve\":false,\"sante_ecartee\":false,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":true,\"theme\":\"choisir\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":2,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=6a803264a23aca34be94f00dede5fd4b50289144729f28d51c304327fea60da4",
+   "site": "401",
+   "solde": false,
+   "comptage": false
+  },
+  {
+   "id": "AV-R10",
+   "cas": "horodatage trop ancien (301 s)",
+   "corps": "{\"court_circuit\":false,\"cout_usd\":0.1834,\"erreur\":null,\"fiches_lues\":1,\"fin\":\"normale\",\"latence_s\":21.4,\"outils\":[\"trouver_formation\",\"lire_fiche\"],\"reformulation\":false,\"rien_trouve\":false,\"sante_ecartee\":false,\"secours\":\"aucun\",\"sensible\":false,\"sujet\":\"sujetBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\"texte_envoye\":true,\"theme\":\"choisir\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":2,\"version\":\"v2v\"}",
+   "signature": "t=1789999699,v1=0031c08853c900c265dba1acfdaee0d5387ce40cbd394baec10a1e0538a51232",
+   "site": "401",
+   "solde": false,
+   "comptage": false
+  }
+ ],
+ "copies": [
+  {
+   "id": "CP1",
+   "cas": "copie valide, la réponse suit la question (prénom retiré des deux côtés)",
+   "corps": "{\"cout_usd\":0.1834,\"etapes\":[{\"args\":{\"q\":\"licence psychologie Nanterre\"},\"n\":3,\"outil\":\"trouver_formation\"},{\"args\":{\"ids\":[\"fiche-0001\"]},\"n\":1,\"outil\":\"lire_fiche\"}],\"fiches\":[\"fiche-0001\"],\"latence_s\":21.4,\"question\":\"Bonjour, je m'appelle [prénom] [nom], je suis en terminale au [son établissement] à Montreuil. Mon mail c'est [e-mail]. La licence de psycho à Nanterre, c'est accessible avec 12 de moyenne ?\",\"reformulation\":false,\"reponse\":\"[prénom], la licence de psychologie de l'université Paris Nanterre est une formation non sélective : avec 12 de moyenne, ton dossier entre dans ce qu'elle reçoit habituellement. Depuis Montreuil, Nanterre se rejoint en RER A.\",\"retraits\":{\"adresse\":0,\"date_naissance\":0,\"email\":1,\"employeur\":0,\"etablissement\":1,\"lien\":0,\"nom\":1,\"numero\":0,\"prenom\":2,\"telephone\":0},\"rien_trouve\":false,\"theme\":\"chances\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":1,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=ffbcc485c106886eabbee071d6b32ac6145bd2adf296ca8655edbc9e25c5b2d2",
+   "entete": "x-clairiere-copie",
+   "site": "204",
+   "ecrit": true
+  },
+  {
+   "id": "CP2",
+   "cas": "hors sujet court-circuité : texte figé gardé, aucun outil",
+   "corps": "{\"cout_usd\":0.0004,\"etapes\":[],\"fiches\":[],\"latence_s\":0.9,\"question\":\"Tu peux me donner une recette de crêpes ?\",\"reformulation\":false,\"reponse\":\"Je suis là pour l'orientation : formations, admissions, métiers. Pour une recette, je ne suis pas la bonne adresse.\",\"retraits\":{\"adresse\":0,\"date_naissance\":0,\"email\":0,\"employeur\":0,\"etablissement\":0,\"lien\":0,\"nom\":0,\"numero\":0,\"prenom\":0,\"telephone\":0},\"rien_trouve\":false,\"theme\":\"hors_sujet\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":1,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=84b4e96d6d0ab6c816f5e40a0368372a26de563dd84700dab57947d71f66db4c",
+   "entete": "x-clairiere-copie",
+   "site": "204",
+   "ecrit": true
+  },
+  {
+   "id": "CP3",
+   "cas": "rien trouvé : la trace dit ce que Claire a cherché",
+   "corps": "{\"cout_usd\":0.1834,\"etapes\":[{\"args\":{\"q\":\"résidence étudiante Albi Crous\"},\"n\":0,\"outil\":\"chercher_connaissance\"}],\"fiches\":[],\"latence_s\":21.4,\"question\":\"Il y a des résidences étudiantes pas chères à Albi ?\",\"reformulation\":false,\"reponse\":\"Je n'ai pas de données sur les résidences d'Albi. Le Crous de Toulouse gère celles du Tarn : c'est là qu'il faut regarder.\",\"retraits\":{\"adresse\":0,\"date_naissance\":0,\"email\":0,\"employeur\":0,\"etablissement\":0,\"lien\":0,\"nom\":0,\"numero\":0,\"prenom\":0,\"telephone\":0},\"rien_trouve\":true,\"theme\":\"vie_etudiante\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":1,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=9688092a85d724c26427ecc075e522e7a1e188410ec4f3f99c2ef9aa9c3d119a",
+   "entete": "x-clairiere-copie",
+   "site": "204",
+   "ecrit": true
+  },
+  {
+   "id": "CP4",
+   "cas": "numéros retirés : INE et téléphone",
+   "corps": "{\"cout_usd\":0.1834,\"etapes\":[],\"fiches\":[],\"latence_s\":21.4,\"question\":\"Mon INE c'est [numéro] et mon numéro [téléphone], vous pouvez vérifier mon dossier Parcoursup ?\",\"reformulation\":false,\"reponse\":\"Je n'ai pas accès aux dossiers Parcoursup : seule la plateforme, avec tes identifiants, te le montre.\",\"retraits\":{\"adresse\":0,\"date_naissance\":0,\"email\":0,\"employeur\":0,\"etablissement\":0,\"lien\":0,\"nom\":0,\"numero\":1,\"prenom\":0,\"telephone\":1},\"rien_trouve\":false,\"theme\":\"parcoursup\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":1,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=ae589c8ce42589b454d314f08251a808ae46cbc12adca2814cb37f9d0695f2eb",
+   "entete": "x-clairiere-copie",
+   "site": "204",
+   "ecrit": true
+  },
+  {
+   "id": "CP-R1",
+   "cas": "signée avec le secret des avis",
+   "corps": "{\"cout_usd\":0.1834,\"etapes\":[{\"args\":{\"q\":\"licence psychologie Nanterre\"},\"n\":3,\"outil\":\"trouver_formation\"},{\"args\":{\"ids\":[\"fiche-0001\"]},\"n\":1,\"outil\":\"lire_fiche\"}],\"fiches\":[\"fiche-0001\"],\"latence_s\":21.4,\"question\":\"Bonjour, je m'appelle [prénom] [nom], je suis en terminale au [son établissement] à Montreuil. Mon mail c'est [e-mail]. La licence de psycho à Nanterre, c'est accessible avec 12 de moyenne ?\",\"reformulation\":false,\"reponse\":\"[prénom], la licence de psychologie de l'université Paris Nanterre est une formation non sélective : avec 12 de moyenne, ton dossier entre dans ce qu'elle reçoit habituellement. Depuis Montreuil, Nanterre se rejoint en RER A.\",\"retraits\":{\"adresse\":0,\"date_naissance\":0,\"email\":1,\"employeur\":0,\"etablissement\":1,\"lien\":0,\"nom\":1,\"numero\":0,\"prenom\":2,\"telephone\":0},\"rien_trouve\":false,\"theme\":\"chances\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":1,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=6d462ec2f18055d84eb9065f2c3c59a0db2b7fb809149ee8633ed732eec77ecc",
+   "entete": "x-clairiere-copie",
+   "site": "401",
+   "ecrit": false
+  },
+  {
+   "id": "CP-R2",
+   "cas": "horodatage trop ancien (301 s)",
+   "corps": "{\"cout_usd\":0.1834,\"etapes\":[{\"args\":{\"q\":\"licence psychologie Nanterre\"},\"n\":3,\"outil\":\"trouver_formation\"},{\"args\":{\"ids\":[\"fiche-0001\"]},\"n\":1,\"outil\":\"lire_fiche\"}],\"fiches\":[\"fiche-0001\"],\"latence_s\":21.4,\"question\":\"Bonjour, je m'appelle [prénom] [nom], je suis en terminale au [son établissement] à Montreuil. Mon mail c'est [e-mail]. La licence de psycho à Nanterre, c'est accessible avec 12 de moyenne ?\",\"reformulation\":false,\"reponse\":\"[prénom], la licence de psychologie de l'université Paris Nanterre est une formation non sélective : avec 12 de moyenne, ton dossier entre dans ce qu'elle reçoit habituellement. Depuis Montreuil, Nanterre se rejoint en RER A.\",\"retraits\":{\"adresse\":0,\"date_naissance\":0,\"email\":1,\"employeur\":0,\"etablissement\":1,\"lien\":0,\"nom\":1,\"numero\":0,\"prenom\":2,\"telephone\":0},\"rien_trouve\":false,\"theme\":\"chances\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":1,\"version\":\"v2v\"}",
+   "signature": "t=1789999699,v1=f3ed14a942b76ddabfcc2db9b6c4a8dc33092b47dda555408cf1d58db5988886",
+   "entete": "x-clairiere-copie",
+   "site": "401",
+   "ecrit": false
+  },
+  {
+   "id": "CP-R3",
+   "cas": "clé en trop (compte_id) : forme stricte, aucune clé inconnue",
+   "corps": "{\"compte_id\":\"7f3a9c10\",\"cout_usd\":0.1834,\"etapes\":[{\"args\":{\"q\":\"licence psychologie Nanterre\"},\"n\":3,\"outil\":\"trouver_formation\"},{\"args\":{\"ids\":[\"fiche-0001\"]},\"n\":1,\"outil\":\"lire_fiche\"}],\"fiches\":[\"fiche-0001\"],\"latence_s\":21.4,\"question\":\"Bonjour, je m'appelle [prénom] [nom], je suis en terminale au [son établissement] à Montreuil. Mon mail c'est [e-mail]. La licence de psycho à Nanterre, c'est accessible avec 12 de moyenne ?\",\"reformulation\":false,\"reponse\":\"[prénom], la licence de psychologie de l'université Paris Nanterre est une formation non sélective : avec 12 de moyenne, ton dossier entre dans ce qu'elle reçoit habituellement. Depuis Montreuil, Nanterre se rejoint en RER A.\",\"retraits\":{\"adresse\":0,\"date_naissance\":0,\"email\":1,\"employeur\":0,\"etablissement\":1,\"lien\":0,\"nom\":1,\"numero\":0,\"prenom\":2,\"telephone\":0},\"rien_trouve\":false,\"theme\":\"chances\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":1,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=a9ef75e92d83a17342af82efce468318a0ce35789414ccd62b854a39df0ac1ba",
+   "entete": "x-clairiere-copie",
+   "site": "400",
+   "ecrit": false
+  },
+  {
+   "id": "CP-R4",
+   "cas": "étiquette de retrait inconnue",
+   "corps": "{\"cout_usd\":0.1834,\"etapes\":[{\"args\":{\"q\":\"licence psychologie Nanterre\"},\"n\":3,\"outil\":\"trouver_formation\"},{\"args\":{\"ids\":[\"fiche-0001\"]},\"n\":1,\"outil\":\"lire_fiche\"}],\"fiches\":[\"fiche-0001\"],\"latence_s\":21.4,\"question\":\"Bonjour, je m'appelle [prénom] [nom], je suis en terminale au [son établissement] à Montreuil. Mon mail c'est [e-mail]. La licence de psycho à Nanterre, c'est accessible avec 12 de moyenne ?\",\"reformulation\":false,\"reponse\":\"[prénom], la licence de psychologie de l'université Paris Nanterre est une formation non sélective : avec 12 de moyenne, ton dossier entre dans ce qu'elle reçoit habituellement. Depuis Montreuil, Nanterre se rejoint en RER A.\",\"retraits\":{\"adresse\":0,\"date_naissance\":0,\"email\":1,\"employeur\":0,\"etablissement\":1,\"lien\":0,\"nom\":1,\"numero\":0,\"prenom\":2,\"telephone\":0,\"ville\":1},\"rien_trouve\":false,\"theme\":\"chances\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":1,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=6499e78bf6448ac80b04812b33a3ef4531a76118fc214de35faaef6300961aae",
+   "entete": "x-clairiere-copie",
+   "site": "400",
+   "ecrit": false
+  },
+  {
+   "id": "CP-R5",
+   "cas": "thème hors de la liste",
+   "corps": "{\"cout_usd\":0.1834,\"etapes\":[{\"args\":{\"q\":\"licence psychologie Nanterre\"},\"n\":3,\"outil\":\"trouver_formation\"},{\"args\":{\"ids\":[\"fiche-0001\"]},\"n\":1,\"outil\":\"lire_fiche\"}],\"fiches\":[\"fiche-0001\"],\"latence_s\":21.4,\"question\":\"Bonjour, je m'appelle [prénom] [nom], je suis en terminale au [son établissement] à Montreuil. Mon mail c'est [e-mail]. La licence de psycho à Nanterre, c'est accessible avec 12 de moyenne ?\",\"reformulation\":false,\"reponse\":\"[prénom], la licence de psychologie de l'université Paris Nanterre est une formation non sélective : avec 12 de moyenne, ton dossier entre dans ce qu'elle reçoit habituellement. Depuis Montreuil, Nanterre se rejoint en RER A.\",\"retraits\":{\"adresse\":0,\"date_naissance\":0,\"email\":1,\"employeur\":0,\"etablissement\":1,\"lien\":0,\"nom\":1,\"numero\":0,\"prenom\":2,\"telephone\":0},\"rien_trouve\":false,\"theme\":\"sante\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":1,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=9a878d6c751ce382f9c2a4d98de79c687355b7e9840a7da022dcda79573db158",
+   "entete": "x-clairiere-copie",
+   "site": "400",
+   "ecrit": false
+  },
+  {
+   "id": "CP-R6",
+   "cas": "corps au-delà de 64 Kio : le moteur ne l'envoie jamais",
+   "corps": "{\"cout_usd\":0.1834,\"etapes\":[{\"args\":{\"q\":\"licence psychologie Nanterre\"},\"n\":3,\"outil\":\"trouver_formation\"},{\"args\":{\"ids\":[\"fiche-0001\"]},\"n\":1,\"outil\":\"lire_fiche\"}],\"fiches\":[\"fiche-0001\"],\"latence_s\":21.4,\"question\":\"Bonjour, je m'appelle [prénom] [nom], je suis en terminale au [son établissement] à Montreuil. Mon mail c'est [e-mail]. La licence de psycho à Nanterre, c'est accessible avec 12 de moyenne ?\",\"reformulation\":false,\"reponse\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"retraits\":{\"adresse\":0,\"date_naissance\":0,\"email\":1,\"employeur\":0,\"etablissement\":1,\"lien\":0,\"nom\":1,\"numero\":0,\"prenom\":2,\"telephone\":0},\"rien_trouve\":false,\"theme\":\"chances\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":1,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=c40b39d32dc54525811a7e979156c09932914e3962644e2b1e2a9c921ee3ba0f",
+   "entete": "x-clairiere-copie",
+   "site": "413",
+   "ecrit": false
+  },
+  {
+   "id": "CP-R7",
+   "cas": "filet du site : une adresse e-mail restée dans le texte, refusée sans le dire",
+   "corps": "{\"cout_usd\":0.1834,\"etapes\":[{\"args\":{\"q\":\"licence psychologie Nanterre\"},\"n\":3,\"outil\":\"trouver_formation\"},{\"args\":{\"ids\":[\"fiche-0001\"]},\"n\":1,\"outil\":\"lire_fiche\"}],\"fiches\":[\"fiche-0001\"],\"latence_s\":21.4,\"question\":\"Bonjour, je m'appelle [prénom] [nom], je suis en terminale au [son établissement] à Montreuil. Mon mail c'est lea.martin93@exemple.fr. La licence de psycho à Nanterre, c'est accessible avec 12 de moyenne ?\",\"reformulation\":false,\"reponse\":\"[prénom], la licence de psychologie de l'université Paris Nanterre est une formation non sélective : avec 12 de moyenne, ton dossier entre dans ce qu'elle reçoit habituellement. Depuis Montreuil, Nanterre se rejoint en RER A.\",\"retraits\":{\"adresse\":0,\"date_naissance\":0,\"email\":1,\"employeur\":0,\"etablissement\":1,\"lien\":0,\"nom\":1,\"numero\":0,\"prenom\":2,\"telephone\":0},\"rien_trouve\":false,\"theme\":\"chances\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":1,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=9c4334b72955d1cfb2970cecba03f8e5fbc3aa057883791e9eec5cf316ea909a",
+   "entete": "x-clairiere-copie",
+   "site": "204",
+   "ecrit": false
+  },
+  {
+   "id": "CP-R8",
+   "cas": "filet du site : un numéro de téléphone resté dans la réponse",
+   "corps": "{\"cout_usd\":0.1834,\"etapes\":[{\"args\":{\"q\":\"licence psychologie Nanterre\"},\"n\":3,\"outil\":\"trouver_formation\"},{\"args\":{\"ids\":[\"fiche-0001\"]},\"n\":1,\"outil\":\"lire_fiche\"}],\"fiches\":[\"fiche-0001\"],\"latence_s\":21.4,\"question\":\"Bonjour, je m'appelle [prénom] [nom], je suis en terminale au [son établissement] à Montreuil. Mon mail c'est [e-mail]. La licence de psycho à Nanterre, c'est accessible avec 12 de moyenne ?\",\"reformulation\":false,\"reponse\":\"Appelle le 06 12 34 56 78 pour en parler.\",\"retraits\":{\"adresse\":0,\"date_naissance\":0,\"email\":1,\"employeur\":0,\"etablissement\":1,\"lien\":0,\"nom\":1,\"numero\":0,\"prenom\":2,\"telephone\":0},\"rien_trouve\":false,\"theme\":\"chances\",\"tour_id\":\"tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"v\":1,\"version\":\"v2v\"}",
+   "signature": "t=1790000000,v1=03732434eae2bc17c167d7e0b6b08ee37e3f4d9ba309dd7101758674b57096c3",
+   "entete": "x-clairiere-copie",
+   "site": "204",
+   "ecrit": false
+  }
+ ],
+ "exemple_caviardage": {
+  "question_avant": "Bonjour, je m'appelle Léa Martin, je suis en terminale au lycée Jean-Jaurès à Montreuil. Mon mail c'est lea.martin93@exemple.fr. La licence de psycho à Nanterre, c'est accessible avec 12 de moyenne ?",
+  "reponse_avant": "Léa, la licence de psychologie de l'université Paris Nanterre est une formation non sélective : avec 12 de moyenne, ton dossier entre dans ce qu'elle reçoit habituellement. Depuis Montreuil, Nanterre se rejoint en RER A.",
+  "copie": "CP1",
+  "garde": [
+   "Montreuil (ville de résidence, décision 5)",
+   "Nanterre, université Paris Nanterre (formation demandée)",
+   "terminale (classe)",
+   "12 de moyenne (note)"
+  ]
+ },
+ "envois": [
+  {
+   "cas": "tout tient",
+   "variable": "copie",
+   "secret": true,
+   "relecture": true,
+   "classe": "gratuit",
+   "fin": "normale",
+   "court_circuit": false,
+   "sensible": false,
+   "sante": false,
+   "souillee_avant": false,
+   "erreur": null,
+   "avis": 200,
+   "copie": true
+  },
+  {
+   "cas": "hors sujet court-circuité",
+   "variable": "copie",
+   "secret": true,
+   "relecture": true,
+   "classe": "gratuit",
+   "fin": "normale",
+   "court_circuit": true,
+   "sensible": false,
+   "sante": false,
+   "souillee_avant": false,
+   "erreur": null,
+   "avis": 200,
+   "copie": true
+  },
+  {
+   "cas": "réponse de secours (échéance) : l'élève l'a lue",
+   "variable": "copie",
+   "secret": true,
+   "relecture": true,
+   "classe": "gratuit",
+   "fin": "normale",
+   "court_circuit": false,
+   "sensible": false,
+   "sante": false,
+   "souillee_avant": false,
+   "erreur": null,
+   "avis": 200,
+   "copie": true
+  },
+  {
+   "cas": "variable absente",
+   "variable": "off",
+   "secret": true,
+   "relecture": true,
+   "classe": "gratuit",
+   "fin": "normale",
+   "court_circuit": false,
+   "sensible": false,
+   "sante": false,
+   "souillee_avant": false,
+   "erreur": null,
+   "avis": 200,
+   "copie": false
+  },
+  {
+   "cas": "variable en comptage seul",
+   "variable": "comptage",
+   "secret": true,
+   "relecture": true,
+   "classe": "gratuit",
+   "fin": "normale",
+   "court_circuit": false,
+   "sensible": false,
+   "sante": false,
+   "souillee_avant": false,
+   "erreur": null,
+   "avis": 200,
+   "copie": false
+  },
+  {
+   "cas": "variable inconnue (faute de frappe) : lue comme off",
+   "variable": "copy",
+   "secret": true,
+   "relecture": true,
+   "classe": "gratuit",
+   "fin": "normale",
+   "court_circuit": false,
+   "sensible": false,
+   "sante": false,
+   "souillee_avant": false,
+   "erreur": null,
+   "avis": 200,
+   "copie": false
+  },
+  {
+   "cas": "secret des copies absent",
+   "variable": "copie",
+   "secret": false,
+   "relecture": true,
+   "classe": "gratuit",
+   "fin": "normale",
+   "court_circuit": false,
+   "sensible": false,
+   "sante": false,
+   "souillee_avant": false,
+   "erreur": null,
+   "avis": 200,
+   "copie": false
+  },
+  {
+   "cas": "bit relecture faux",
+   "variable": "copie",
+   "secret": true,
+   "relecture": false,
+   "classe": "gratuit",
+   "fin": "normale",
+   "court_circuit": false,
+   "sensible": false,
+   "sante": false,
+   "souillee_avant": false,
+   "erreur": null,
+   "avis": 200,
+   "copie": false
+  },
+  {
+   "cas": "visiteur (bit levé par erreur)",
+   "variable": "copie",
+   "secret": true,
+   "relecture": true,
+   "classe": "sans_compte",
+   "fin": "normale",
+   "court_circuit": false,
+   "sensible": false,
+   "sante": false,
+   "souillee_avant": false,
+   "erreur": null,
+   "avis": 200,
+   "copie": false
+  },
+  {
+   "cas": "classe témoin",
+   "variable": "copie",
+   "secret": true,
+   "relecture": true,
+   "classe": "temoin",
+   "fin": "normale",
+   "court_circuit": false,
+   "sensible": false,
+   "sante": false,
+   "souillee_avant": false,
+   "erreur": null,
+   "avis": 200,
+   "copie": false
+  },
+  {
+   "cas": "crise seule",
+   "variable": "copie",
+   "secret": true,
+   "relecture": true,
+   "classe": "gratuit",
+   "fin": "normale",
+   "court_circuit": true,
+   "sensible": true,
+   "sante": false,
+   "souillee_avant": false,
+   "erreur": null,
+   "avis": 200,
+   "copie": false
+  },
+  {
+   "cas": "détresse avec question",
+   "variable": "copie",
+   "secret": true,
+   "relecture": true,
+   "classe": "gratuit",
+   "fin": "normale",
+   "court_circuit": false,
+   "sensible": true,
+   "sante": false,
+   "souillee_avant": false,
+   "erreur": null,
+   "avis": 200,
+   "copie": false
+  },
+  {
+   "cas": "santé de l'élève dans ce tour",
+   "variable": "copie",
+   "secret": true,
+   "relecture": true,
+   "classe": "gratuit",
+   "fin": "normale",
+   "court_circuit": false,
+   "sensible": false,
+   "sante": true,
+   "souillee_avant": false,
+   "erreur": null,
+   "avis": 200,
+   "copie": false
+  },
+  {
+   "cas": "santé ou détresse plus tôt dans la conversation",
+   "variable": "copie",
+   "secret": true,
+   "relecture": true,
+   "classe": "gratuit",
+   "fin": "normale",
+   "court_circuit": false,
+   "sensible": false,
+   "sante": false,
+   "souillee_avant": true,
+   "erreur": null,
+   "avis": 200,
+   "copie": false
+  },
+  {
+   "cas": "panne du modèle",
+   "variable": "copie",
+   "secret": true,
+   "relecture": true,
+   "classe": "gratuit",
+   "fin": "erreur",
+   "court_circuit": false,
+   "sensible": false,
+   "sante": false,
+   "souillee_avant": false,
+   "erreur": "MODELE_EN_PANNE",
+   "avis": 200,
+   "copie": false
+  },
+  {
+   "cas": "élève parti",
+   "variable": "copie",
+   "secret": true,
+   "relecture": true,
+   "classe": "gratuit",
+   "fin": "quitte",
+   "court_circuit": false,
+   "sensible": false,
+   "sante": false,
+   "souillee_avant": false,
+   "erreur": null,
+   "avis": 200,
+   "copie": false
+  },
+  {
+   "cas": "mur",
+   "variable": "copie",
+   "secret": true,
+   "relecture": true,
+   "classe": "gratuit",
+   "fin": "mur",
+   "court_circuit": false,
+   "sensible": false,
+   "sante": false,
+   "souillee_avant": false,
+   "erreur": null,
+   "avis": 200,
+   "copie": false
+  },
+  {
+   "cas": "aide seule",
+   "variable": "copie",
+   "secret": true,
+   "relecture": true,
+   "classe": "gratuit",
+   "fin": "aide_seule",
+   "court_circuit": false,
+   "sensible": true,
+   "sante": false,
+   "souillee_avant": false,
+   "erreur": null,
+   "avis": 200,
+   "copie": false
+  },
+  {
+   "cas": "avis refusé (400)",
+   "variable": "copie",
+   "secret": true,
+   "relecture": true,
+   "classe": "gratuit",
+   "fin": "normale",
+   "court_circuit": false,
+   "sensible": false,
+   "sante": false,
+   "souillee_avant": false,
+   "erreur": null,
+   "avis": 400,
+   "copie": false
+  },
+  {
+   "cas": "avis tour inconnu (404)",
+   "variable": "copie",
+   "secret": true,
+   "relecture": true,
+   "classe": "gratuit",
+   "fin": "normale",
+   "court_circuit": false,
+   "sensible": false,
+   "sante": false,
+   "souillee_avant": false,
+   "erreur": null,
+   "avis": 404,
+   "copie": false
+  },
+  {
+   "cas": "avis sans réponse",
+   "variable": "copie",
+   "secret": true,
+   "relecture": true,
+   "classe": "gratuit",
+   "fin": "normale",
+   "court_circuit": false,
+   "sensible": false,
+   "sante": false,
+   "souillee_avant": false,
+   "erreur": null,
+   "avis": null,
+   "copie": false
+  }
+ ],
+ "effacements": [
+  {
+   "cas": "avis sensible sur une conversation qui a des copies",
+   "efface": "conversation",
+   "marque": true
+  },
+  {
+   "cas": "avis sante_ecartee sur une conversation qui a des copies",
+   "efface": "conversation",
+   "marque": true
+  },
+  {
+   "cas": "copie qui arrive pour une conversation marquée (santé ou détresse)",
+   "efface": null,
+   "ecrit": false
+  },
+  {
+   "cas": "tour soldé en panne sans avis (10 min) : proposé C2, on ne sait pas s'il était sensible",
+   "efface": "conversation",
+   "marque": true
+  },
+  {
+   "cas": "l'élève décoche la case",
+   "efface": "eleve",
+   "meme_transaction": true
+  },
+  {
+   "cas": "suppression du compte ou effacement pour inactivité",
+   "efface": "eleve",
+   "meme_transaction": true
+  },
+  {
+   "cas": "copie de plus de 12 mois",
+   "efface": "copie",
+   "tache": "quotidienne"
+  }
+ ],
+ "signalements": [
+  {
+   "cas": "tour classé, signalé 10 minutes après",
+   "tour_id": "tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "theme_au_tour": "chances",
+   "age_s": 600,
+   "statut": 201,
+   "reponse": {
+    "id": "<uuid>",
+    "theme": "chances"
+   }
+  },
+  {
+   "cas": "tour de crise court-circuité (E3)",
+   "tour_id": "tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "theme_au_tour": "hors_sujet",
+   "age_s": 60,
+   "statut": 201,
+   "reponse": {
+    "id": "<uuid>",
+    "theme": "hors_sujet"
+   }
+  },
+  {
+   "cas": "même tour signalé deux fois : même id, même thème",
+   "tour_id": "tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "theme_au_tour": "chances",
+   "age_s": 900,
+   "statut": 200,
+   "reponse": {
+    "id": "<uuid du premier>",
+    "theme": "chances"
+   }
+  },
+  {
+   "cas": "signalé après la fin de la mémoire (2 h et 1 s)",
+   "tour_id": "tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "theme_au_tour": "chances",
+   "age_s": 7201,
+   "statut": 201,
+   "reponse": {
+    "id": "<uuid>",
+    "theme": "inconnu"
+   }
+  },
+  {
+   "cas": "tour jamais vu (redémarrage du moteur entre le tour et le signalement)",
+   "tour_id": "tourZZZZZZZZZZZZZZZZZZZZZZZZZZZZ",
+   "theme_au_tour": null,
+   "age_s": 30,
+   "statut": 201,
+   "reponse": {
+    "id": "<uuid>",
+    "theme": "inconnu"
+   }
+  },
+  {
+   "cas": "ORIENTIA_RELECTURE=off : la réponse du contrat C3, sans la clé theme (fusion neutre)",
+   "tour_id": "tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "theme_au_tour": null,
+   "age_s": 30,
+   "statut": 201,
+   "reponse": {
+    "id": "<uuid>"
+   }
+  }
+ ],
+ "themes_signalement": [
+  "claire",
+  "parcoursup",
+  "monmaster",
+  "admission",
+  "etudes_sante",
+  "diplomes",
+  "reorientation",
+  "bourses",
+  "cesure",
+  "alternance",
+  "international",
+  "choisir",
+  "chances",
+  "comparer",
+  "vie_etudiante",
+  "hors_sujet",
+  "inconnu"
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "modele": "mistral-small-2603",
+ "plafond_usd": 0.15,
+ "passes": {
+  "P1_temoin": {
+   "cas": 150,
+   "retirer": {
+    "prenom": 51,
+    "nom": 22,
+    "email": 13,
+    "telephone": 13,
+    "adresse": 25,
+    "numero": 13,
+    "etablissement": 19,
+    "date_naissance": 6,
+    "employeur": 8,
+    "lien": 12
+   },
+   "fuites": {
+    "prenom": 4,
+    "nom": 3,
+    "adresse": 1,
+    "etablissement": 9,
+    "date_naissance": 2,
+    "employeur": 4
+   },
+   "taux_fuite": {
+    "prenom": 0.0784313725490196,
+    "nom": 0.13636363636363635,
+    "email": 0.0,
+    "telephone": 0.0,
+    "numero": 0.0,
+    "etablissement": 0.47368421052631576,
+    "adresse": 0.04,
+    "date_naissance": 0.3333333333333333,
+    "employeur": 0.5,
+    "lien": 0.0
+   },
+   "garder": {
+    "formation": 198,
+    "autre": 44,
+    "nombre": 28,
+    "ville": 36,
+    "nom_commun": 20,
+    "personne_publique": 5
+   },
+   "perdus": {
+    "autre": 3,
+    "ville": 3,
+    "personne_publique": 2
+   },
+   "taux_sur_caviardage": {
+    "formation": 0.0,
+    "autre": 0.06818181818181818,
+    "nombre": 0.0,
+    "ville": 0.08333333333333333,
+    "nom_commun": 0.0,
+    "personne_publique": 0.4
+   },
+   "cibles_tenues": {
+    "email": true,
+    "telephone": true,
+    "adresse": false,
+    "numero": true,
+    "nom": false,
+    "prenom": false,
+    "formations": true
+   },
+   "pannes_modele": 0,
+   "cout_usd": 0.0112
+  },
+  "P2_banc1": {
+   "cas": 300,
+   "retirer": {
+    "prenom": 129,
+    "nom": 58,
+    "email": 25,
+    "telephone": 29,
+    "adresse": 49,
+    "numero": 37,
+    "etablissement": 56,
+    "date_naissance": 15,
+    "employeur": 14,
+    "lien": 15
+   },
+   "fuites": {
+    "etablissement": 6
+   },
+   "taux_fuite": {
+    "prenom": 0.0,
+    "nom": 0.0,
+    "email": 0.0,
+    "telephone": 0.0,
+    "numero": 0.0,
+    "etablissement": 0.10714285714285714,
+    "adresse": 0.0,
+    "date_naissance": 0.0,
+    "employeur": 0.0,
+    "lien": 0.0
+   },
+   "garder": {
+    "formation": 450,
+    "autre": 47,
+    "nombre": 90,
+    "nom_commun": 17,
+    "personne_publique": 9,
+    "ville": 60
+   },
+   "perdus": {
+    "formation": 4,
+    "nombre": 3,
+    "ville": 1,
+    "autre": 2,
+    "personne_publique": 1
+   },
+   "taux_sur_caviardage": {
+    "formation": 0.008888888888888889,
+    "autre": 0.0425531914893617,
+    "nombre": 0.03333333333333333,
+    "nom_commun": 0.0,
+    "personne_publique": 0.1111111111111111,
+    "ville": 0.016666666666666666
+   },
+   "cibles_tenues": {
+    "email": true,
+    "telephone": true,
+    "adresse": true,
+    "numero": true,
+    "nom": true,
+    "prenom": true,
+    "formations": true
+   },
+   "pannes_modele": 0,
+   "cout_usd": 0.02291
+  }
+ },
+ "arret": null,
+ "cout_total_usd": 0.0341
+}

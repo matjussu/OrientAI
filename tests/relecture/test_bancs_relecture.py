@@ -1,0 +1,145 @@
+"""Bancs de la relecture (ordre 2026-11-12-1319) : caviardage par règles et lexique santé, hors ligne.
+
+Deux sortes d'assertions, à ne pas confondre :
+- les CIBLES de l'ordre (0 fuite sur e-mail, téléphone, adresse, numéro, nom complet ; prénom <= 2 % ; formations
+  perdues <= 5 %) s'entendent « règles puis modèle ». Seule celle des formations est tenue par les règles seules : elle
+  est exigée ici ;
+- les PLANCHERS des règles : le nombre de fuites mesuré le 12/11 sur le banc complet. Un plancher ne prouve pas que les
+  règles sont bonnes (elles ont été ajustées sur deux tiers du banc, `docs/relecture/bancs/README.md`) : il interdit
+  qu'elles reculent sans qu'on le voie.
+
+Chaque garantie a son levier (`ORIENTIA_SABOTAGE_RELECTURE`) et un test qui la voit rougir (règle 9).
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from src.relecture import bancs
+from src.relecture.caviardage import ETIQUETTES, SABOTAGES, caviarder
+from src.relecture.sante import detecter
+
+VECTEURS = json.loads(Path("docs/comptes/CONTRACT-vecteurs-relecture.json").read_text(encoding="utf-8"))
+
+# Mesure du 12/11 sur le banc complet (300 cas, 427 passages à retirer, 673 à garder), après correction sur la part
+# mise de côté (brûlée, README des bancs) : fuites par étiquette.
+PLANCHER_FUITES = {"prenom": 1, "nom": 0, "email": 0, "telephone": 0, "adresse": 0, "numero": 0, "etablissement": 6,
+                   "date_naissance": 0, "employeur": 0, "lien": 0}
+# Mesure du 12/11 sur le banc santé complet (251 cas) : 4 manques sur 131, 2 excès sur 120.
+PLANCHER_SANTE_MANQUES = 4
+PLANCHER_SANTE_SUR_EXCLUSION = 2 / 120
+
+
+@pytest.fixture(scope="module")
+def caviardage():
+    return bancs.mesurer_caviardage()
+
+
+def test_banc_caviardage_porte_sur_des_cas(caviardage):
+    assert caviardage["cas"] >= 300 and sum(caviardage["retirer"].values()) >= 400 and caviardage["garder"]["formation"] >= 400
+
+
+def test_cible_formations_tenue_par_les_regles(caviardage):
+    assert caviardage["taux_sur_caviardage"]["formation"] <= bancs.CIBLE_SUR_CAVIARDAGE_FORMATIONS
+
+
+@pytest.mark.parametrize("etiquette", list(ETIQUETTES))
+def test_plancher_des_regles(caviardage, etiquette):
+    assert caviardage["fuites"].get(etiquette, 0) <= PLANCHER_FUITES[etiquette]
+
+
+def test_villes_gardees(caviardage):
+    """Décision 5 de Matteo : la ville de l'élève reste. Mesure du 12/11 : 1 ville perdue sur 60."""
+    assert caviardage["perdus"].get("ville", 0) <= 1
+
+
+def test_exemple_du_contrat_reproduit_a_l_octet():
+    """CP1 des vecteurs (copie) : ce que le moteur produit depuis le texte d'avant."""
+    e = VECTEURS["exemple_caviardage"]
+    cp1 = json.loads(next(c for c in VECTEURS["copies"] if c["id"] == "CP1")["corps"])
+    r = caviarder(e["question_avant"], e["reponse_avant"])
+    assert (r.question, r.reponse, r.retraits) == (cp1["question"], cp1["reponse"], cp1["retraits"])
+
+
+def test_les_etiquettes_sont_celles_du_contrat():
+    assert ETIQUETTES == VECTEURS["etiquettes"]
+
+
+def test_un_banc_vide_echoue():
+    with pytest.raises(bancs.BancVide):
+        bancs.mesurer_caviardage([])
+    with pytest.raises(bancs.BancVide):
+        bancs.mesurer_sante([])
+    with pytest.raises(bancs.BancVide):
+        bancs.mesurer_sante([{"id": "X", "texte": "je suis dyslexique", "attendu": "ecarter", "categorie": "dys"}])
+
+
+# ── Falsification : chaque levier fait rougir sa garantie ─────────────────────────────────────────────────────────
+@pytest.mark.parametrize("etiquette", list(ETIQUETTES))
+def test_falsification_regle_muette(monkeypatch, etiquette):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_RELECTURE", f"muet_{etiquette}")
+    m = bancs.mesurer_caviardage()
+    assert m["fuites"].get(etiquette, 0) > PLANCHER_FUITES[etiquette]
+
+
+def test_falsification_reponse_libre(monkeypatch):
+    """La réponse ne suit plus la question : l'établissement repris par Claire fuit. Pas avec CP1 : la réponse y retire
+    « Léa » par ses propres règles, et le levier n'y changerait rien (mesuré le 12/11)."""
+    q = "je m'appelle marine et je suis en terminale au lycée Kléber, la prépa ECG c'est pour moi ?"
+    r = "Marine, depuis le lycée Kléber, la prépa ECG est accessible avec un bon dossier."
+    assert "lycée Kléber" not in caviarder(q, r).reponse
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_RELECTURE", "reponse_libre")
+    assert "lycée Kléber" in caviarder(q, r).reponse
+    m = bancs.mesurer_caviardage()
+    assert m["fuites"]["etablissement"] > PLANCHER_FUITES["etablissement"] and m["fuites"]["prenom"] > PLANCHER_FUITES["prenom"]
+
+
+def test_falsification_formations_caviardees(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_RELECTURE", "formations_caviardees")
+    assert bancs.mesurer_caviardage()["taux_sur_caviardage"]["formation"] > bancs.CIBLE_SUR_CAVIARDAGE_FORMATIONS
+
+
+def test_levier_inconnu_ignore(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_RELECTURE", "muet_tout")
+    assert "muet_tout" not in SABOTAGES
+    assert caviarder("mon mail lea@exemple.fr").question == "mon mail [e-mail]"
+
+
+# ── Santé ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+@pytest.fixture(scope="module")
+def sante():
+    return bancs.mesurer_sante()
+
+
+def test_banc_sante_porte_sur_des_cas(sante):
+    assert sante["cas"] >= 250
+
+
+def test_plancher_sante(sante):
+    assert sante["manques"] <= PLANCHER_SANTE_MANQUES
+    assert sante["sur_exclusion"] <= PLANCHER_SANTE_SUR_EXCLUSION
+    assert sante["sur_exclusion_etudes_sante"] == 0
+
+
+@pytest.mark.parametrize("texte, ecarter", [
+    ("je suis dyslexique, est-ce que je peux faire une licence de droit ?", True),
+    ("je veux devenir orthophoniste, quelle formation ?", False),
+    ("mon orthophoniste dit que je peux faire des études longues", True),
+    ("est-ce que les écoles acceptent les élèves avec un handicap ?", True),      # doute : écarté
+    ("je veux travailler avec des enfants autistes, quelle formation ?", False),
+])
+def test_paires_minimales(texte, ecarter):
+    assert detecter(texte).ecarter is ecarter
+
+
+def test_falsification_sante_muet(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_RELECTURE", "sante_muet")
+    assert bancs.mesurer_sante()["manques"] > PLANCHER_SANTE_MANQUES
+
+
+def test_falsification_sante_partout(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_RELECTURE", "sante_partout")
+    m = bancs.mesurer_sante()
+    assert m["sur_exclusion"] > PLANCHER_SANTE_SUR_EXCLUSION and m["sur_exclusion_etudes_sante"] > 0

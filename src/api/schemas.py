@@ -104,6 +104,8 @@ class HealthResponse(BaseModel):
     # Contrat comptes, section 5 : budget du jour et état de la vérification du billet. Ajoutés en dernier, même raison.
     budget: dict | None = None
     billet: dict | None = None
+    # Comptage et copies (ordre 2026-11-12-1319) : état de `ORIENTIA_RELECTURE` et présence du secret des copies. Dernier.
+    relecture: dict | None = None
 
 
 class V2Request(BaseModel):

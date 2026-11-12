@@ -28,6 +28,7 @@ Leviers de falsification (règle 9), `ORIENTIA_SABOTAGE_PROD`, jamais posés en 
 from __future__ import annotations
 
 import asyncio
+import functools
 import hmac
 import json
 import logging
@@ -300,7 +301,29 @@ async def health() -> HealthResponse:
         signalements_ecriture=await asyncio.to_thread(signalements.controle_ecriture),
         budget=await asyncio.to_thread(_budget.sante),
         billet=_sante_billet(),
+        relecture=_sante_relecture(),
     )
+
+
+def _sante_relecture() -> dict:
+    """Ce qui est servi, pas ce qui est demandé : une valeur inconnue s'y lit `off` avec son anomalie (contrat v2, O3).
+    Empreintes (demande de Jarvis du 12/11) : le classement n'est pas le cerveau servi, mais il porte la garantie santé
+    des copies ; on doit toujours savoir quel code et quelle consigne ont filtré."""
+    from src.relecture.classement import etat_relecture
+    e = etat_relecture()
+    return {"etat": e["etat"], "anomalie": e["anomalie"], "secret_copie": bool(os.environ.get("CLAIRIERE_COPIE_SECRET")),
+            **_empreintes_relecture()}
+
+
+@functools.lru_cache(maxsize=1)
+def _empreintes_relecture() -> dict:
+    """Calculées une fois : le code ne change pas pendant que le processus tourne. Même calcul que `src_v2_sha`."""
+    import hashlib
+
+    from src.api.v2 import RACINE as RACINE_V2, sha_src_v2
+    from src.relecture.classement import CONSIGNE
+    return {"src_relecture_sha": sha_src_v2(RACINE_V2 / "src/relecture"),
+            "consigne_classement_sha": hashlib.sha256(CONSIGNE.encode("utf-8")).hexdigest()[:12]}
 
 
 @app.post("/answer", status_code=410)
@@ -396,7 +419,10 @@ async def v2_answer_stream(request: V2Request, http_request: Request):
         _tours.marquer(billet.tour_id)    # après les verrous : un 409 ne consomme pas le tour, la reprise rejoue le même
     contexte = service_v2.ContexteTour(reservation=reservation, budget=_budget, sujet=billet.sujet if billet else None,
                                        tour_id=billet.tour_id if billet else None, avec_billet=billet is not None,
-                                       sans_cerveau=bool(billet and billet.sans_cerveau))
+                                       sans_cerveau=bool(billet and billet.sans_cerveau),
+                                       relecture=bool(billet and billet.relecture), classe=billet.classe if billet else None)
+    if billet is not None and billet.anomalie:
+        logger.warning("billet %s : %s (servi, jamais copié)", billet.tour_id, billet.anomalie)
     history = [m.model_dump() for m in request.history] if request.history else None
     try:
         tour = service_v2.lancer(_v2, question, request.conversation_id, history, contexte)
@@ -517,7 +543,13 @@ async def v2_signalements(corps: signalements.Signalement, http_request: Request
         return refus
     _check_rate_limit(http_request, prefixe="signalements:", maximum=_SIGNALEMENTS_RATE_MAX, sujet=sujet)
     ident, cree = await asyncio.to_thread(signalements.enregistrer, corps)
-    return JSONResponse({"id": ident}, status_code=201 if cree else 200, headers={"Cache-Control": "no-store"})
+    contenu = {"id": ident}
+    # E1 (contrat v2) : avec le comptage allumé, le thème du tour tant qu'il est dans la mémoire de 2 h, sinon « inconnu ».
+    # Éteint, la réponse reste celle du contrat C3 (la clé seule `id`) : la fusion ne change rien.
+    from src.relecture.classement import etat_relecture
+    if etat_relecture()["etat"] != "off":
+        contenu["theme"] = _v2.relecture.theme(corps.tour_id) if _v2 is not None else "inconnu"
+    return JSONResponse(contenu, status_code=201 if cree else 200, headers={"Cache-Control": "no-store"})
 
 
 _SONDE_MAX_S = 300
