@@ -23,9 +23,10 @@ from src.relecture.sante import detecter
 
 VECTEURS = json.loads(Path("docs/comptes/CONTRACT-vecteurs-relecture.json").read_text(encoding="utf-8"))
 
-# Mesure du 12/11 sur le banc complet (300 cas, 427 passages à retirer, 673 à garder) : fuites par étiquette.
-PLANCHER_FUITES = {"prenom": 6, "nom": 4, "email": 1, "telephone": 1, "adresse": 2, "numero": 0, "etablissement": 7,
-                   "date_naissance": 0, "employeur": 2, "lien": 3}
+# Mesure du 12/11 sur le banc complet (300 cas, 427 passages à retirer, 673 à garder), après correction sur la part
+# mise de côté (brûlée, README des bancs) : fuites par étiquette.
+PLANCHER_FUITES = {"prenom": 1, "nom": 0, "email": 0, "telephone": 0, "adresse": 0, "numero": 0, "etablissement": 6,
+                   "date_naissance": 0, "employeur": 0, "lien": 0}
 # Mesure du 12/11 sur le banc santé complet (251 cas) : 4 manques sur 131, 2 excès sur 120.
 PLANCHER_SANTE_MANQUES = 4
 PLANCHER_SANTE_SUR_EXCLUSION = 2 / 120

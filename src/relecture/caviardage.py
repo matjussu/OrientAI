@@ -83,19 +83,23 @@ L = r"[a-z0-9]"
 MOT = r"[a-z][a-z0-9'_-]*"
 
 AROBASE = r"(?:@|\(\s*(?:at|arr?obase|arobaz)\s*\)|\[\s*at\s*\]|\b(?:at|arr?obase|arobaz)\b)"
-POINT = r"(?:\.|\(\s*(?:point|dot)\s*\)|\b(?:point|dot)\b)"
+POINT = r"(?:\.|\(\s*(?:point|dot)\s*\)|\[\s*(?:point|dot)\s*\]|\b(?:point|dot)\b)"
 TLD = r"(?:fr|com|net|org|eu|io|be|ch|ca|info|edu|gouv)\b"
 EMAIL = [_r(r"[\w.+-]+\s?@\s?[\w-]+(?:\.[\w-]+)+"),
          _r(rf"\b[\w+-]+(?:\s*{POINT}\s*[\w+-]+)*\s*{AROBASE}\s*[\w-]+(?:\s*{POINT}\s*[\w-]+)*?\s*{POINT}\s*{TLD}")]
 
-LIEN = [_r(r"\bhttps?://\S+"), _r(r"\bwww\.\S+"),
+LIEN = [_r(r"\bhttps?://\S+"), _r(r"\bwww\.\S+"), _r(r"(?<![\w#])[a-z0-9_.]{2,32}#\d{4}\b"),
         _r(r"\b(?:instagram|tiktok|linkedin|facebook|twitter|snapchat|github|youtube|discord)\.(?:com|fr|gg)/\S*"),
         _r(r"(?<![\w.@])@[a-z0-9_.]{2,30}")]
 # « mon insta c'est lea_mrtn » : seul le pseudo part.
-LIEN_PSEUDO = _r(r"\b(?:mon|ma|son|sa)\s+(?:compte\s+)?(?:insta(?:gram)?|snap(?:chat)?|tiktok|discord|linkedin|twitter|ig|pseudo)"
-                 r"\s*(?::|c'est|=|est)?\s*@?([a-z0-9_.-]{3,40})")
+# « mon insta c'est lea_mrtn », « snap : yanis.b2009 », « sur discord kenzo » : seul le pseudo part. Sans « mon » ni « : »,
+# le pseudo doit porter un chiffre, un point ou un tiret bas (« insta c'est nul » ne retire rien).
+LIEN_PSEUDO = _r(r"\b(?:(mon|ma|son|sa)\s+(?:compte\s+)?|sur\s+)?(?:insta(?:gram)?|snap(?:chat)?|tiktok|discord|linkedin|twitter|"
+                 r"twitch|ig|pseudo)\b\s*(:|c'est|=|est)?\s*@?([a-z0-9_.-]{3,40})")
 
-TELEPHONE = [_r(r"(?<![\d])(?:(?:\+|00)\s?33\s?(?:\(0\)\s?)?[1-9]|0[1-9])(?:[\s.-]?\d{2}){4}(?!\d)"),
+_NOMBRES = (r"(?:zero|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|"
+            r"vingt|trente|quarante|cinquante|soixante|cent|et)")
+TELEPHONE = [_r(rf"\bzero[ -]+(?:un|deux|trois|quatre|cinq|six|sept|huit|neuf)\b(?:[ ,.-]+{_NOMBRES}(?:-{_NOMBRES})*\b){{3,12}}"),_r(r"(?<![\d])(?:(?:\+|00)\s?33\s?(?:\(0\)\s?)?[1-9]|0[1-9])(?:[\s.-]?\d{2}){4}(?!\d)"),
              _r(r"(?<![\d])0(?:[\s.-]\d){9}(?![\d])")]
 
 NUMERO = [_r(r"(?<![\w])\d{10}[a-z](?![\w])"), _r(r"(?<![\w])\d{9}[a-z]{2}(?![\w])"),
@@ -128,6 +132,11 @@ ARRETS = frozenset(("a", "au", "aux", "et", "je", "j", "jsuis", "dans", "pour", 
 PARTICULES = frozenset(("de", "du", "des", "d'", "la", "le", "l'", "saint", "sainte", "st", "ste", "da", "di", "van",
                         "von", "der", "den", "ben", "el", "al", "n'", "mc", "o'"))
 
+# Sans numéro : une voie suivie d'un nom à majuscule (« Lotissement Les Chênes », « route de Vire »), ou ce qui suit
+# « Adresse : » ou « Domicile : ».
+ADRESSE_SANS_NUMERO = _r(r"\b(?:lotissement|lieu[- ]dit|hameau|residence|cite|ferme|domaine|mas|chemin|route|impasse|allee|"
+                         r"rue|avenue|boulevard|place|quai|square|villa|clos)\s+(?:(?:de|du|des|de la|de l'|d'|les|le|la|l')\s*)?")
+ADRESSE_FORMULAIRE = _r(r"\b(?:adresse|domicile)\s*(?::|=)\s*")
 ADRESSE = [_r(rf"(?<![\d,.])\d{{1,4}}\s?(?:bis|ter|b)?\s*,?\s+{VOIES}(?![a-z0-9])"),
            _r(rf"\b(?:habite|habitons|habitent|vis|vit|vivons|domicil\w*|adresse|loge|logee?)\b[^.\n]{{0,15}}?\b{VOIES}(?![a-z0-9])"),
            _r(r"\b(?:batiment|bat\.?|appartement|appart|appt|apt|escalier|esc\.?|porte)\s*(?:n°\s*)?[a-z]?\d{0,4}[a-z]?\b"),
@@ -140,7 +149,7 @@ CODE_POSTAL = _r(rf"(?<![\d€$])(?<!\d[.,])(?:0[1-9]|[1-8]\d|9[0-8])\d{{3}}(?!\
 
 TYPES_ETAB = (r"(?:lycee(?:\s+(?:pro|professionnel|general|technologique|agricole|polyvalent|prive|public|militaire|"
               r"international|francais))?|lp|legt|lgt|college|universite|univ|fac|faculte|iut|ecole|institut|institution|cfa|mfr|"
-              r"erea|ufr|campus|lyc)")
+              r"erea|ufr|campus|lyc|clg|coll)")
 # Ce qui dit « là où je suis » : l'établissement qui suit est l'actuel, retiré. Sans ce contexte, c'est une cible, gardée.
 SUJET = (r"(?:je suis|j'suis|jsuis|jsui|chui|on est|nous sommes|il est|elle est|eleve|scolarisee?|inscrite?|interne|"
          r"externe|demi-pensionnaire|j'etudie|je redouble|j'y suis|actuellement|en ce moment|etablissement\s*(?::|=)|"
@@ -160,15 +169,22 @@ POSSESSIF = _r(r"\b(?:mon|ma|notre|de mon|de ma)\s+" + TYPES_ETAB + r"\b\s*(?:ac
                r"est|=)?\s*(?:(?:le|la|l')\s*)?(?:" + TYPES_ETAB + r"\b)?")
 
 EMPLOI = _r(r"\b(?:je suis (?:en alternance|en apprentissage|apprentie?|alternante?|en contrat pro\w*|en stage|salariee?)|"
-            r"en alternance|en apprentissage|apprentie?|je (?:bosse|travaille|taffe|commence|signe)|je suis embauchee?|"
+            r"en alternance|en apprentissage|en contrat pro\w*|apprentie?|je (?:bosse|travaille|taffe|commence|signe)|je suis embauchee?|"
+            r"(?:signer|signe|signe) (?:mon|un|le) contrat(?: d'apprentissage| pro\w*| de professionnalisation)?|"
             r"j'ai signe|j'ai trouve (?:une|mon) (?:alternance|apprentissage|entreprise|contrat|patron)|l'entreprise qui m'a "
             r"(?:prise?|embauchee?|recrutee?|accepte\w*)|mon (?:entreprise|patron|employeur|maitre d'apprentissage|tuteur|"
             r"alternance|apprentissage|contrat)|ma (?:boite|patronne|tutrice|maitre d'apprentissage|societe))\b[^.\n]{0,45}?"
-            r"(?:\b(chez|dans l'entreprise|dans la (?:boite|societe)|c'est|a la|a l'|au|a)\s+|(,|:)\s*(?:c'est\s+)?)")
-PRENOM_CONTEXTE = _r(r"\b(?:je m'?\s?app?ell?e?s?|jm'?app?ell?e?|j'm'app?ell?e?|moi c'est|mon (?:prenom|petit nom) (?:c'est|est)|"
+            r"(?:\b(chez|dans l'entreprise|dans la (?:boite|societe)|c'est|a la|a l'|au|a|avec la|avec le|avec l')\s+|(,|:)\s*(?:c'est\s+)?)")
+PRENOM_CONTEXTE = _r(r"\b(?:(?:je m'?\s?app?ell?e?s?|jm'?app?ell?e?|j'm'app?ell?e?|moi c'est|mon (?:prenom|petit nom) (?:c'est|est)|"
                      r"prenom\s*(?::|=)|signee?\s*:?|je me nomme|on m'appelle|mon nom (?:c'est|est)|je suis la maman de|"
-                     r"(?:la |le )?(?:maman|mere|papa|pere|parent|tante|oncle|tuteur|tutrice) (?:de|d')|"
+                     r"(?:la |le )?(?:maman|mere|papa|pere|parent|tante|oncle|tuteur|tutrice) (?:de|d'))\b|"
                      r"(?:^|[.!?\n]\s*)(?:je suis|jsuis|jsui|chui|j'suis|c'est|ici)(?=\s+[a-z]+\s*(?:[,.!]|et\b|$|\s+(?:a l'appareil|en|de|d')\b)))\s*")
+# « jsuis wassim bensaid, », « moi c mamadou », « mamadou diallo jsuis en 2nde » : un prénom du lexique, en minuscules
+# comprises, après une présentation ou en tête du message ; le mot suivant est son nom s'il ferme la présentation.
+PRESENTATION = _r(r"(?:^|[.!?\n,]\s*|\b(?:slt|salut|bonjour|coucou|hello|bjr|hey|bonsoir)\s+)(?:je suis|jsuis|jsui|chui|j'suis|"
+                  r"moi c'est|moi c|c'est|ici|moi)\s+([a-z][a-z-]+)(?:\s+([a-z][a-z'-]+))?")
+TETE = _r(r"^\s*([a-z][a-z-]+)\s+([a-z][a-z'-]+)\s+(?=(?:jsuis|jsui|je suis|j'suis|chui|en|j'ai|jai)\b)")
+FIN_PRESENTATION = _r(r"\s*(?:[,.!?;:]|$|\bet\b|\b(?:jsuis|jsui|je|j'|jveux|jveu|jai|j'ai|en|de|d')\b)")
 # Formulaire : « Nom : Fontaine », « Nom de famille : Rousseau ».
 NOM_CONTEXTE = _r(r"\bnom(?: de famille)?\s*(?::|=)\s*")
 # « Ibrahima à l'appareil ».
@@ -297,7 +313,10 @@ def reperer(texte: str) -> list[Passage]:
         for m in motif.finditer(plie):
             ajouter(m.start(), m.end(), "lien")
     for m in LIEN_PSEUDO.finditer(plie):
-        ajouter(m.start(1), m.end(1), "lien")
+        pseudo = m.group(3)
+        if pseudo in ARRETS or not (m.group(1) or m.group(2) == ":" or re.search(r"[\d._]", pseudo)):
+            continue
+        ajouter(m.start(3), m.end(3), "lien")
     for motif in TELEPHONE:
         for m in motif.finditer(plie):
             ajouter(m.start(), m.end(), "telephone")
@@ -328,6 +347,20 @@ def reperer(texte: str) -> list[Passage]:
             ajouter(m.start(), m.end(), "adresse")
     for m in ADRESSE[3].finditer(plie):
         ajouter(m.start(), m.end(), "adresse")
+    for m in re.finditer(r"\blot\s*n?°?\s*\d{1,4}\b", plie):
+        ajouter(m.start(), m.end(), "adresse")
+    for m in ADRESSE_SANS_NUMERO.finditer(plie):
+        n = _nom_apres(texte, plie, m.end(), 4, True)
+        if n and texte[n[0]].isupper():
+            ajouter(m.start(), n[1], "adresse")
+    for m in ADRESSE_FORMULAIRE.finditer(plie):
+        fin_phrase = re.search(r"[.;\n/]|$", plie[m.end():])
+        segment = plie[m.end():m.end() + fin_phrase.start()]
+        # Jusqu'à la ville : un code postal ou une commune finale restent à leurs règles (la ville est gardée).
+        coupe = re.search(r",?\s*(?:\d{5}\b|$)", segment)
+        a, b = m.end(), m.end() + (coupe.start() if coupe else len(segment))
+        if b > a and not re.sub(r"[ ,-]", " ", plie[a:b]).strip() in COMMUNES_TOUTES:
+            ajouter(a, b, "adresse")
     for m in CODE_POSTAL.finditer(plie):
         ajouter(m.start(), m.end(), "adresse")
 
@@ -386,6 +419,15 @@ def reperer(texte: str) -> list[Passage]:
     for m in APPAREIL.finditer(plie):
         if m.group(1) in PRENOMS:
             ajouter(m.start(1), m.end(1), "prenom")
+    for m in list(PRESENTATION.finditer(plie)) + list(TETE.finditer(plie)):
+        p1 = m.group(1)
+        if p1 not in PRENOMS or p1 in EXCLUS or p1 in AMBIGUS:
+            continue
+        ajouter(m.start(1), m.end(1), "prenom")
+        p2 = m.group(2)
+        if p2 and p2 not in ARRETS and p2 not in PRENOMS and FIN_PRESENTATION.match(plie, m.end(2)) \
+                and not re.match(CLASSES + r"\b", p2):
+            ajouter(m.start(2), m.end(2), "nom")
     m = OUVERTURE.match(plie)
     if m and m.group(1) in PRENOMS and m.group(1) not in EXCLUS:
         ajouter(m.start(1), m.end(1), "prenom")
@@ -435,7 +477,7 @@ def reperer(texte: str) -> list[Passage]:
                 and not LIEU.search(plie[max(0, a - 20):a]):
             ajouter(b + suite2.start(1), b + suite2.end(1), "nom")
             ajouter(b + suite2.start(2), b + suite2.end(2), "nom")
-        suite = re.match(r"[ \t]+((?:(?:de|du|des|da|di|van|von|le|la|ben|el|al|d'|n')\s*)?[a-z][a-z'-]*)", plie[b:])
+        suite = re.match(r"[ \t]+((?:(?:de|du|des|da|di|van|von|le|la|ben|el|al|d'|n')\s*){0,2}[a-z][a-z'-]*)", plie[b:])
         if suite:
             sa, sb = b + suite.start(1), b + suite.end(1)
             dernier = re.search(r"[a-z][a-z'-]*$", plie[sa:sb])
