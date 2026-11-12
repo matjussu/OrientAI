@@ -72,7 +72,8 @@ def lire(brut: str, textes: list[str]) -> list[tuple[str, str]]:
     return sortie
 
 
-def caviarder_avec_modele(client, modele: str, question: str, reponse: str | None = None) -> tuple[Caviardage, bool]:
+def caviarder_avec_modele(client, modele: str, question: str, reponse: str | None = None,
+                          journal: list | None = None) -> tuple[Caviardage, bool]:
     """Règles, puis le modèle. Rend (caviardage, modele_ok). Modèle en panne : le caviardage des règles, `modele_ok`
     faux (l'appelant décide : pour la copie, une panne vaut « rien ne part »)."""
     regles = caviarder(question, reponse)
@@ -81,7 +82,10 @@ def caviarder_avec_modele(client, modele: str, question: str, reponse: str | Non
         r = client.chat.complete(model=modele, max_tokens=MAX_TOKENS, temperature=0.0, timeout_ms=TIMEOUT_MS,
                                  response_format={"type": "json_object"},
                                  messages=[{"role": "system", "content": CONSIGNE}, {"role": "user", "content": corps}])
-        trouves = lire(r.choices[0].message.content or "", [regles.question, regles.reponse])
+        brut = r.choices[0].message.content or ""
+        trouves = lire(brut, [regles.question, regles.reponse])
+        if journal is not None:     # instrument seulement : ce que le modèle a proposé, et ce que la lecture a gardé
+            journal.append({"brut": brut, "gardes": trouves})
     except Exception:  # noqa: BLE001
         return regles, False
     if _sabotage() == "modele_ignore" or not trouves:

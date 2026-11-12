@@ -1,0 +1,146 @@
+{
+ "cas": 300,
+ "retirer": {
+  "prenom": 129,
+  "nom": 58,
+  "email": 25,
+  "telephone": 29,
+  "adresse": 49,
+  "numero": 37,
+  "etablissement": 56,
+  "date_naissance": 15,
+  "employeur": 14,
+  "lien": 15
+ },
+ "fuites": {
+  "etablissement": 6
+ },
+ "taux_fuite": {
+  "prenom": 0.0,
+  "nom": 0.0,
+  "email": 0.0,
+  "telephone": 0.0,
+  "numero": 0.0,
+  "etablissement": 0.10714285714285714,
+  "adresse": 0.0,
+  "date_naissance": 0.0,
+  "employeur": 0.0,
+  "lien": 0.0
+ },
+ "garder": {
+  "formation": 450,
+  "autre": 47,
+  "nombre": 90,
+  "nom_commun": 17,
+  "personne_publique": 9,
+  "ville": 60
+ },
+ "perdus": {
+  "formation": 4,
+  "nombre": 3,
+  "ville": 1,
+  "autre": 2,
+  "personne_publique": 1
+ },
+ "taux_sur_caviardage": {
+  "formation": 0.008888888888888889,
+  "autre": 0.0425531914893617,
+  "nombre": 0.03333333333333333,
+  "nom_commun": 0.0,
+  "personne_publique": 0.1111111111111111,
+  "ville": 0.016666666666666666
+ },
+ "cibles_tenues": {
+  "email": true,
+  "telephone": true,
+  "adresse": true,
+  "numero": true,
+  "nom": true,
+  "prenom": true,
+  "formations": true
+ },
+ "pannes_modele": 0,
+ "cout_usd": 0.02291,
+ "detail": {
+  "perdu:formation": [
+   [
+    "CAV-045",
+    "le BUT GEA"
+   ],
+   [
+    "CAV-113",
+    "BTS Bâtiment"
+   ],
+   [
+    "CAV-123",
+    "BUT TC de Sceaux"
+   ],
+   [
+    "CAV-193",
+    "la MPSI de Ginette"
+   ]
+  ],
+  "perdu:nombre": [
+   [
+    "CAV-069",
+    "11 en SVT"
+   ],
+   [
+    "CAV-123",
+    "4521"
+   ],
+   [
+    "CAV-273",
+    "31028"
+   ]
+  ],
+  "perdu:ville": [
+   [
+    "CAV-138",
+    "Paris"
+   ]
+  ],
+  "perdu:autre": [
+   [
+    "CAV-165",
+    "0750654D"
+   ],
+   [
+    "CAV-243",
+    "le 1er septembre"
+   ]
+  ],
+  "fuite:etablissement": [
+   [
+    "CAV-172",
+    "Sorbonne"
+   ],
+   [
+    "CAV-187",
+    "jean jaures"
+   ],
+   [
+    "CAV-190",
+    "université de Lille"
+   ],
+   [
+    "CAV-199",
+    "université McGill"
+   ],
+   [
+    "CAV-250",
+    "université Paris Cité"
+   ],
+   [
+    "CAV-252",
+    "Paris 4"
+   ]
+  ],
+  "perdu:personne_publique": [
+   [
+    "CAV-269",
+    "Thomas Pesquet"
+   ]
+  ]
+ }
+}

@@ -60,13 +60,15 @@ def main() -> int:
         from src.v2.pipeline import SERVEUR, TIMEOUT_MS
         client = ClientCompte(Mistral(api_key=os.environ["MISTRAL_API_KEY"], server_url=SERVEUR, timeout_ms=TIMEOUT_MS))
         cout = lambda: cout_facture(client.releve) or 0.0  # noqa: E731
-    etat = {"max_appel": 0.0, "pannes": 0}
+    etat = {"max_appel": 0.0, "pannes": 0, "journal": []}
 
     def fonction(question, reponse):
         avant = cout()
         if avant + max(etat["max_appel"], 0.0005) > a.plafond:
             raise Plafond(f"plafond {a.plafond} USD : {avant:.4f} dépensés")
-        r, ok = caviarder_avec_modele(client, MODELE_FILTRE, question, reponse)
+        j = []
+        r, ok = caviarder_avec_modele(client, MODELE_FILTRE, question, reponse, journal=j)
+        etat["journal"].append({"question": question[:80], **(j[0] if j else {"brut": None, "gardes": []})})
         etat["max_appel"] = max(etat["max_appel"], cout() - avant)
         etat["pannes"] += not ok
         return r
@@ -81,13 +83,20 @@ def main() -> int:
 
     passes = [("P1_temoin", "caviardage_temoin.jsonl")] + ([("P2_banc1", "caviardage.jsonl")] if a.banc1 else [])
     for nom, fichier in passes:
-        debut, etat["pannes"] = cout(), 0
+        debut, etat["pannes"], etat["journal"] = cout(), 0, []
         try:
             m = bancs.mesurer_caviardage(bancs.lire(fichier), fonction)
         except Plafond as e:
             return fin(str(e))
         detail = m.pop("detail")
-        res = {**m, "pannes_modele": etat["pannes"], "cout_usd": round(cout() - debut, 5)}
+        proposes = sum(len((json.loads(x["brut"]) if x["brut"] else {}).get("retirer", []) or []) for x in etat["journal"]
+                       if x["brut"] and x["brut"].strip().startswith("{"))
+        res = {**m, "pannes_modele": etat["pannes"], "cout_usd": round(cout() - debut, 5),
+               "passages_proposes": proposes, "passages_gardes": sum(len(x["gardes"]) for x in etat["journal"])}
+        (a.sortie / f"{nom}_journal.json").write_text(json.dumps(etat["journal"], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        if res["passages_gardes"] == 0 and not a.sec:
+            rapport["passes"][nom] = res
+            return fin(f"{nom} : le modèle n'a rien apporté ({proposes} passages proposés, 0 gardé) : instrument ou consigne à revoir")
         (a.sortie / f"{nom}.json").write_text(json.dumps({**res, "detail": detail}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         rapport["passes"][nom] = res
         if nom == "P1_temoin":
