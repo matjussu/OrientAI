@@ -98,7 +98,7 @@ existants avec son délai, et le caviardage avec modèle mesuré dans les cibles
 | Build en échec à la fusion | rien à défaire : la version d'avant sert, `/health` sans `relecture` |
 | Code en cause | revert du commit de fusion de #324 (`gh pr` de revert, sur go) ; témoin : `/health` sans `relecture`, `src_v2_sha` inchangé |
 
-## 5. Allumer le comptage avec le code de #327, en un seul geste (préparé le 12/11, NON joué)
+## 5. Allumer le comptage avec le code de #327, en un seul geste (JOUÉ le 12/11 à 19h33Z)
 
 État relu le 12/11 à 18h20 : prod sur 919ced9b (`railway up` de bb7e25b5) ; la fusion de #327 (ee844010) est SKIPPED
 (`CI check suite failed`, déploiement 65e03c0b) ; `ORIENTIA_RELECTURE` absente ; `CLAIRIERE_SITE_URL` présente. Côté site :
@@ -133,3 +133,11 @@ Retour arrière :
 - comptage seul : `railway variables $P --set ORIENTIA_RELECTURE=off --skip-deploys` puis `railway redeploy $P -y` (le
   dernier déploiement, tel quel, avec la variable à off) ; témoin `relecture.etat` off ;
 - code : `railway up` depuis le contexte de bb7e25b5 (`deploy_bb7e25b5`, encore présent), c'est-à-dire 919ced9b.
+
+**Joué le 12/11/2026** sur la phrase de Matteo tapée dans le terminal de Claudette 2 (« J'autorise Claudette 2 à poser
+ORIENTIA_RELECTURE=comptage sur le moteur et à le déployer en prod au commit ee844010 (fusion de la #327) avec la
+commande railway up qu'elle a préparée. »), après la relecture du contexte par Jarvis (un `__pycache__` laissé par le
+calcul d'empreintes, retiré ; `diff -r` contre git archive ee844010 : identique). Étape 1 : variable relue, aucun
+déploiement. Étape 2 : déploiement **4edf21fd**, SUCCESS à 19h33Z ; 919ced9b passé en REMOVED. Témoins : `/health`
+v2v, `src_v2_sha` e9f4e54923d4 inchangé, `relecture` = comptage, `src_relecture_sha` 0c48aaa0a9a5,
+`consigne_classement_sha` 7625536ef986 ; canary local VERT. Témoin fonctionnel (tour réel par le site) : côté Jarvis.
