@@ -57,10 +57,19 @@ D=<dossier jetable> ; rm -rf $D ; mkdir -p $D
 CHEMINS=$(git show <fusion>:Dockerfile | grep -E "^COPY " | awk '{print $2}' | sed 's:/$::' | sort -u)
 git archive <fusion> Dockerfile .dockerignore $CHEMINS | tar -x -C $D
 # témoin avant envoi : sha_src_v2($D/src/v2) == empreinte attendue ; sha_src_v2($D/src/relecture) relevé
-cd $D && railway up . $P --ci
+cd $D && railway up "$D" $P --ci      # chemin ABSOLU : « railway up . » s'arrête à « Indexing... prefix not found » (12/11)
 ```
 
 Limite : ce déploiement n'a pas de `commitHash` dans Railway ; la trace est l'empreinte lue dans `/health`.
+
+**Joué le 12/11/2026** sur autorisation directe de Matteo (« J'autorise Claudette 2 à déployer en prod le moteur au commit
+bb7e25b5 (fusion de la #324) avec la commande railway up qu'elle a préparée »), après l'accord de Jarvis qui avait
+réextrait et comparé le contexte. Premier essai avec `.` : arrêt à l'indexation, rien envoyé, aucun déploiement créé.
+Second essai, chemin absolu : déploiement Railway **919ced9b**, SUCCESS à 15h33Z, image `sha256:535e2507...`. Témoins :
+`/health` v2v, `src_v2_sha` e9f4e54923d4 inchangé (prompt, base, corpus inchangés), ok true ; `relecture` = off,
+anomalie nulle, secret_copie false, `src_relecture_sha` cdb2f576003b, `consigne_classement_sha` 7625536ef986 ; dernières
+clés `[signalements_ecriture, budget, billet, relecture]` ; canary joué en local (`scripts/prod/canary_health.py`) :
+VERT. Retour arrière prêt : redeploy de 5a0b8e6b (758e27c7), sur go de Jarvis.
 
 ## 2. Allumer le comptage (sur go, quand la politique dit le comptage)
 
