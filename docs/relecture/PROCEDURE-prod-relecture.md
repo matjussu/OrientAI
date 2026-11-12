@@ -39,7 +39,7 @@ curl -s $H | jq '{v: .v2.version, sha: .v2.src_v2_sha, ok: .v2.ok, billet: .bill
 | canary | `gh workflow run canary-answer.yml` puis vert (empreintes inchangées) |
 | un tour réel par le site | réponse normale ; au site, l'avis arrive en v1, aucune ligne de comptage (variable éteinte) |
 
-`src_relecture_sha` de la tête 4bb8ca19 : `1a78887e1677` ; à relire sur la tête fusionnée si un commit de code s'ajoute.
+`src_relecture_sha` de la tête de code 3df26b17 : `cdb2f576003b` ; à relire sur la tête fusionnée si un commit de code s’ajoute.
 
 ## 2. Allumer le comptage (sur go, quand la politique dit le comptage)
 
