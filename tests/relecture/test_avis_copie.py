@@ -24,6 +24,25 @@ PANNE = {"theme": None, "sante": None, "reformulation": None}                   
 Q_MAIL = "je m'appelle Léa, mon mail lea.martin@exemple.fr, la licence de psycho à Nanterre c'est accessible ?"
 
 
+SUJET_DU_TEST = {"valeur": SUJET}
+
+
+@pytest.fixture(autouse=True)
+def sujet_unique():
+    """Un sujet d'élève par test : le quota du jour compte par sujet, et une vingtaine de tours sous le même sujet finissent
+    au mur (mesuré le 12/11 : le 21e test du fichier prenait `fin = mur`, donc aucune copie). Même sujet dans un test."""
+    SUJET_DU_TEST["valeur"] = f"sujet{uuid.uuid4().hex[:27]}"
+
+
+@pytest.fixture(autouse=True)
+def budget_a_part(monkeypatch, tmp_path):
+    """Un budget neuf par test, dans un dossier jetable. Le budget du serveur s'écrit sinon dans `data/etat/` du dépôt
+    et s'y cumule d'une passe à l'autre (mesuré le 12/11 : 44 USD fictifs, classe gratuite en pause, tours au mur ;
+    B386)."""
+    from src.api import budget
+    monkeypatch.setattr(server, "_budget", budget.Budget(dossier=tmp_path, alerter=lambda *_: None))
+
+
 @pytest.fixture(autouse=True)
 def env(monkeypatch):
     for nom in ("ORIENTIA_API_KEY", "ORIENTIA_SABOTAGE_PROD", "ORIENTIA_BILLET", "CLAIRIERE_BILLET_SECRET_PRECEDENT",
@@ -45,13 +64,18 @@ class Site:
         self.statut = statut_avis
 
     def _avis(self, apres=None, synchrone=False, **champs):
-        self.avis.append(champs)
-        if apres is not None:
-            apres(self.statut)
+        # L'avis n'est noté qu'APRÈS sa suite : le test qui attend l'avis attend aussi la copie. Noté avant, une
+        # assertion « aucune copie » pouvait passer avant que la copie parte (course vue sous la suite complète, 12/11).
+        try:
+            if apres is not None:
+                apres(self.statut)
+        finally:
+            self.avis.append(champs)
 
 
 def tour(monkeypatch, site, scope=CLASSE, question="Quelles licences d'info près de Lille ?", tour_id=None, svc=None, **ch):
     tour_id = tour_id or f"tourR{uuid.uuid4().hex[:27]}"     # un billet ne sert qu'une fois (registre du serveur)
+    ch.setdefault("sujet", SUJET_DU_TEST["valeur"])
     p = Pipeline(scope)
     s = svc or service(p)
     s.fabriquer = lambda: (__import__("tests.api.test_comptes_l1", fromlist=["ClientFaux"]).ClientFaux(), p)
@@ -122,7 +146,7 @@ def test_copie_part_caviardee_quand_tout_tient(monkeypatch):
 @pytest.mark.parametrize("cas, kw, scope, question, statut", [
     ("bit relecture faux", {"relecture": False}, CLASSE, Q_MAIL, 200),
     ("bit absent", {}, CLASSE, Q_MAIL, 200),
-    ("visiteur", {"relecture": True, "classe": "sans_compte", "mode": "quota"}, CLASSE, Q_MAIL, 200),
+    ("visiteur", {"relecture": True, "classe": "sans_compte"}, CLASSE, Q_MAIL, 200),
     ("santé par le lexique", {"relecture": True}, CLASSE, "je suis dyslexique, une licence de droit c'est possible ?", 200),
     ("santé inconnue (classement en panne)", {"relecture": True}, "panne", Q_MAIL, 200),
     ("santé vue par le modèle", {"relecture": True}, "sante", Q_MAIL, 200),
@@ -134,7 +158,9 @@ def test_copie_ne_part_pas(monkeypatch, cas, kw, scope, question, statut):
     monkeypatch.setenv("ORIENTIA_RELECTURE", "copie")
     classe = {"panne": PANNE, "sante": {**CHANCES, "sante": True}}.get(scope) if isinstance(scope, str) else None
     site = Site(monkeypatch, statut, classe)
-    tour(monkeypatch, site, CLASSE if isinstance(scope, str) else scope, question, **kw)
+    a, _, _ = tour(monkeypatch, site, CLASSE if isinstance(scope, str) else scope, question, **kw)
+    # Le tour est allé au bout : sinon « aucune copie » serait vrai pour une autre raison (un mur, par exemple).
+    assert a["fin"] == "normale", cas
     assert not site.copies, cas
 
 

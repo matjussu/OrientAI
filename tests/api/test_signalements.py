@@ -162,6 +162,7 @@ def test_health_porte_l_ecriture_en_derniere_cle(client, tmp_path):
     r = client.get("/health")
     corps = r.json()
     assert corps["signalements_ecriture"]["ok"] is True
-    # L'intention : `v2` et `mistral_cle`, cherchés par les moniteurs, ne bougent pas. Le contrat comptes ajoute `budget` et `billet` après.
-    assert list(corps)[-3:] == ["signalements_ecriture", "budget", "billet"]
+    # L'intention : `v2` et `mistral_cle`, cherchés par les moniteurs, ne bougent pas. Le contrat comptes ajoute `budget` et `billet` après,
+    # le comptage (ordre 2026-11-12-1319) `relecture` en dernier.
+    assert list(corps)[-4:] == ["signalements_ecriture", "budget", "billet", "relecture"]
     assert r.text.index('"mistral_cle"') < r.text.index('"signalements_ecriture"')
