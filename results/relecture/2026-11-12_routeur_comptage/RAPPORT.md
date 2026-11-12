@@ -2,7 +2,7 @@
 
 Ordre 2026-11-12-1319, décision de Matteo 15221 (classement dans l'appel du routeur), go payant de Jarvis (plafond dur
 0,60 USD). Code mesuré : commit bf5d5a44 (`src/v2/routeur.py`, consigne étendue derrière `ORIENTIA_RELECTURE`).
-Instrument : `docs/relecture/mesures/routeur_comptage.py`. Modèle : `mistral-small-2603`, celui du pipeline. Données
+Instrument : `docs/relecture/mesures/routeur_comptage.py` du même commit (retiré ensuite avec le code : décision (c) de Jarvis, appel séparé, `src/v2` remis à l'octet d'`origin/main`). Modèle : `mistral-small-2603`, celui du pipeline. Données
 brutes : `P*.json` et `RAPPORT.json` de ce dossier (identifiants et décisions, aucun texte d'élève : les bancs sont
 écrits à la main).
 

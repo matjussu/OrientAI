@@ -658,7 +658,7 @@ def tenter_avis(service: ServiceV2, tour: Tour, cid: str, force_quitte: bool = F
                       texte_envoye=tour.texte_envoye,
                       cout_usd=tour.cout_usd, version=VERSION, latence_s=round(time.perf_counter() - tour.t0, 2))
         apres = None
-        from src.v2.routeur import etat_relecture
+        from src.relecture.classement import etat_relecture
         etat = etat_relecture()["etat"]
         if etat != "off":
             apres = _relecture(service, tour, cid, trace, champs, etat)

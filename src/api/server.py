@@ -306,7 +306,7 @@ async def health() -> HealthResponse:
 
 def _sante_relecture() -> dict:
     """Ce qui est servi, pas ce qui est demandé : une valeur inconnue s'y lit `off` avec son anomalie (contrat v2, O3)."""
-    from src.v2.routeur import etat_relecture
+    from src.relecture.classement import etat_relecture
     e = etat_relecture()
     return {"etat": e["etat"], "anomalie": e["anomalie"], "secret_copie": bool(os.environ.get("CLAIRIERE_COPIE_SECRET"))}
 
@@ -531,7 +531,7 @@ async def v2_signalements(corps: signalements.Signalement, http_request: Request
     contenu = {"id": ident}
     # E1 (contrat v2) : avec le comptage allumé, le thème du tour tant qu'il est dans la mémoire de 2 h, sinon « inconnu ».
     # Éteint, la réponse reste celle du contrat C3 (la clé seule `id`) : la fusion ne change rien.
-    from src.v2.routeur import etat_relecture
+    from src.relecture.classement import etat_relecture
     if etat_relecture()["etat"] != "off":
         contenu["theme"] = _v2.relecture.theme(corps.tour_id) if _v2 is not None else "inconnu"
     return JSONResponse(contenu, status_code=201 if cree else 200, headers={"Cache-Control": "no-store"})

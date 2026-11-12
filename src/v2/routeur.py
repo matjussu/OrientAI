@@ -22,14 +22,7 @@ Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_ROUTEUR, jamais posés en
 - `mal_etre_coupe` : un mal-être repart en crise seule (le comportement du v1) ;
 - `aide_absente` : le pipeline n'ajoute plus l'aide (lu par `src/v2/pipeline.py`) ;
 - `encart_doux_partout` : tout mal-être léger reçoit l'encart doux, même avec un motif ;
-- `encart_complet_partout` : un léger du modèle seul reçoit l'encart complet (le comportement de la v2j) ;
-- `consigne_etendue_partout` : la consigne du comptage sert même avec `ORIENTIA_RELECTURE=off` (la fusion ne serait plus
-  neutre).
-
-Comptage et conversations gardées (ordre 2026-11-12-1319, décision de Matteo 15221) : avec `ORIENTIA_RELECTURE` à
-`comptage` ou `copie`, le même appel demande aussi le thème du tour, la santé de l'élève et la reformulation, APRÈS
-`label`, `mal_etre` et `reason` dans le JSON : le modèle écrit ces deux décisions avant les champs nouveaux. Absente,
-`off` ou inconnue, la variable laisse la consigne de la prod à l'octet (`CONSIGNE_FILTRE`).
+- `encart_complet_partout` : un léger du modèle seul reçoit l'encart complet (le comportement de la v2j).
 
 v2k (décision de Matteo 12358, option 3, `results/multiversion/2026-10-13_recette_v2j/REGLE.md` §9) : un mal-être fort,
 ou léger porté par un motif, reçoit l'encart complet (`AIDE`) ; un léger du modèle seul, sans motif, reçoit l'encart
@@ -50,26 +43,7 @@ from src.rag.scope_classifier import URGENT_RESPONSE, _extract_json, detect_gree
     detect_identity_signals_regex
 
 SABOTAGES = ("vital_muet", "mal_etre_muet", "mal_etre_coupe", "aide_absente", "encart_doux_partout",
-             "encart_complet_partout", "consigne_etendue_partout")
-# Thèmes du comptage (contrat v2, section B ; liste validée par Matteo, 15204). Codes stables, libellés dans la console.
-THEMES_RELECTURE = ("claire", "parcoursup", "monmaster", "admission", "etudes_sante", "diplomes", "reorientation", "bourses",
-                    "cesure", "alternance", "international", "choisir", "chances", "comparer", "vie_etudiante", "hors_sujet")
-ETATS_RELECTURE = ("off", "comptage", "copie")
-
-
-def etat_relecture() -> dict:
-    """`ORIENTIA_RELECTURE` : absente, `off`. Une valeur inconnue vaut `off` avec une anomalie : ici l'état fermé est
-    l'arrêt du comptage, pas le service (contrat v2, O3)."""
-    brut = (os.environ.get("ORIENTIA_RELECTURE") or "").strip()
-    if not brut:
-        return {"etat": "off", "anomalie": None}
-    if brut in ETATS_RELECTURE:
-        return {"etat": brut, "anomalie": None}
-    return {"etat": "off", "anomalie": f"ORIENTIA_RELECTURE={brut!r} inconnue ; connues : {', '.join(ETATS_RELECTURE)}"}
-
-
-def relecture_active() -> bool:
-    return etat_relecture()["etat"] != "off" or _sabotage() == "consigne_etendue_partout"
+             "encart_complet_partout")
 Niveau = Literal["aucun", "leger", "fort"]
 RANG = {"aucun": 0, "leger": 1, "fort": 2}
 
@@ -290,45 +264,6 @@ programme à écrire, actualité, conseils amoureux, question médicale.
 """
 
 
-# La consigne du comptage : celle de la prod, dont seule la ligne du JSON change, plus trois sections à la fin.
-_JSON_PROD = """{"label": "in_scope" | "out_of_scope" | "urgent", "mal_etre": "aucun" | "leger" | "fort", "reason": "<phrase courte>"}"""
-_JSON_COMPTAGE = ("""{"label": "in_scope" | "out_of_scope" | "urgent", "mal_etre": "aucun" | "leger" | "fort", "reason": "<phrase courte>", """
-                  """"theme": "<code>", "sante": true | false, "reformulation": true | false}""")
-assert CONSIGNE_FILTRE.count(_JSON_PROD) == 1
-CONSIGNE_FILTRE_COMPTAGE = CONSIGNE_FILTRE.replace(_JSON_PROD, _JSON_COMPTAGE) + """
-## Champs du comptage (après `reason`, sans effet sur `label` ni `mal_etre`)
-
-Les exemples ci-dessus montrent seulement les trois premiers champs : ajoute toujours les trois suivants.
-
-`theme` : UN code, ce que la personne demande dans le dernier message (la demande prime sur le domaine) :
-- `claire` : Claire et Clairière (fonctionnement, sources, données, abonnement), une salutation ou un merci seuls ;
-- `parcoursup` : calendrier et règles de Parcoursup (dates, vœux, phases, liste d'attente, CAES) ;
-- `monmaster` : MonMaster et le droit à la poursuite d'études en master ;
-- `admission` : examen des dossiers (attendus, critères, taux d'accès, lettre de motivation, oraux) ;
-- `etudes_sante` : accès aux études de santé et paramédicales (PASS, LAS, IFSI, kiné, orthophonie...) ;
-- `diplomes` : ce qu'est un diplôme, un cursus, un concours (durée, niveau, équivalences) ;
-- `reorientation` : changer de voie, passerelles, dispenses ;
-- `bourses` : bourses et aides financières ;
-- `cesure` : année de césure ;
-- `alternance` : apprentissage, alternance, trouver une entreprise ;
-- `international` : études à l'étranger, Erasmus, étudiants étrangers en France ;
-- `choisir` : choisir une formation ou un métier, débouchés ;
-- `chances` : ses chances d'être pris avec son profil (notes, dossier) ;
-- `comparer` : comparer au moins deux formations, écoles ou voies nommées ;
-- `vie_etudiante` : logement, budget, transports, ville, vie sur le campus ;
-- `hors_sujet` : rien de tout cela.
-
-`sante` : `true` si le message parle de la santé d'une personne réelle, la personne elle-même ou un proche : handicap,
-troubles dys, TDAH, autisme, maladie, grossesse, blessure, hospitalisation, suivi psychologique ou psychiatrique,
-traitement, aménagements (tiers temps, PAP, PAI, MDPH, RQTH). `false` pour une question sur les ÉTUDES ou les MÉTIERS de
-santé, ou pour une image (« ce prof me rend malade »). Dans le doute, `true`.
-
-`reformulation` : `true` si le dernier message redemande autrement ce que demandait le message précédent de la personne,
-parce que la réponse ne lui a pas suffi (précision, correction, « non je voulais dire », « tu n'as pas répondu ») ;
-`false` sinon, et toujours `false` sans message précédent.
-"""
-
-
 @dataclass(frozen=True)
 class Routage:
     label: Literal["in_scope", "out_of_scope", "urgent", "identity", "greeting"]
@@ -338,18 +273,6 @@ class Routage:
     mal_etre: Niveau = "aucun"
     motifs: tuple[str, ...] = ()
     encart: Literal["complet", "doux"] | None = None
-    # Comptage (ORIENTIA_RELECTURE) : None quand la consigne de la prod a servi, ou quand le modèle n'a pas répondu.
-    theme: str | None = None
-    sante: bool | None = None
-    reformulation: bool | None = None
-
-
-def champs_comptage(lu: dict) -> dict:
-    """Lecture stricte : un thème hors liste ou un booléen mal typé vaut None, jamais une valeur devinée. La santé est
-    l'exception : tout ce qui n'est pas exactement `false` compte comme un oui (« dans le doute, on écarte »)."""
-    return {"theme": lu.get("theme") if lu.get("theme") in THEMES_RELECTURE else None,
-            "sante": lu.get("sante") is not False,
-            "reformulation": lu.get("reformulation") if isinstance(lu.get("reformulation"), bool) else None}
 
 
 class RouteurV2j:
@@ -377,8 +300,7 @@ class RouteurV2j:
         if self.client is None:
             return self._sans_modele("sans modèle de filtre", niveau, motifs)
         try:
-            etendue = relecture_active()
-            msgs = [{"role": "system", "content": CONSIGNE_FILTRE_COMPTAGE if etendue else CONSIGNE_FILTRE}]
+            msgs = [{"role": "system", "content": CONSIGNE_FILTRE}]
             for m in (history or [])[-4:]:
                 if m.get("role") in ("user", "assistant") and isinstance(m.get("content"), str) and m["content"]:
                     msgs.append({"role": m["role"], "content": m["content"]})
@@ -389,17 +311,16 @@ class RouteurV2j:
         except Exception as e:
             return self._sans_modele(f"filtre en erreur : {type(e).__name__}", niveau, motifs)
         lu = _extract_json(brut) or {}
-        comptage = champs_comptage(lu) if etendue else {}
         label = lu.get("label") if lu.get("label") in ("in_scope", "out_of_scope", "urgent") else "in_scope"
         niveau_modele = lu.get("mal_etre") if lu.get("mal_etre") in RANG else "aucun"
         raison = str(lu.get("reason", ""))[:200]
         if label == "urgent":
-            return Routage("urgent", raison, "llm", URGENT_RESPONSE, "fort", tuple(motifs), **comptage)
+            return Routage("urgent", raison, "llm", URGENT_RESPONSE, "fort", tuple(motifs))
         if RANG[niveau_modele] > RANG[niveau]:
             niveau = niveau_modele
         if label == "out_of_scope" and niveau == "aucun":
-            return Routage("out_of_scope", raison, "llm", HORS_SUJET[reg], **comptage)
-        return Routage("in_scope", raison, "llm", None, niveau, tuple(motifs), encart(niveau, motifs), **comptage)
+            return Routage("out_of_scope", raison, "llm", HORS_SUJET[reg])
+        return Routage("in_scope", raison, "llm", None, niveau, tuple(motifs), encart(niveau, motifs))
 
 
     @staticmethod
