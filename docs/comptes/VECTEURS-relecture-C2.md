@@ -43,7 +43,8 @@ le `cid` ne correspond pas au tour.
 **O6. La « trace de Claire » de la décision 5 manque à la copie.** Les champs du contrat disent quels outils, pas ce
 que Claire a cherché, et c'est ce qui explique un échec. Proposé : `etapes`, liste de `{outil, args, n}` (arguments de
 l'appel, caviardés comme le texte ; `n` = nombre de résultats), voir CP1 et CP3. `fiches_lues` sort de la copie : c'est
-la longueur de `fiches`.
+la longueur de `fiches`. Et `outils` en sort aussi (validation de C1, 12/11) : une seule source, `etapes[].outil` ;
+`outils` reste dans l'avis v2, pour le comptage.
 
 **O7. Trois étiquettes de plus.** La section 4.2 retire date de naissance, employeur d'alternance et liens de profils
 sans leur donner d'étiquette. Proposé : `[date de naissance]`, `[employeur]`, `[lien]` ; un code postal prend

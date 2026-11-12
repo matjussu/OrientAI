@@ -146,7 +146,8 @@ def copie(**surcharge) -> dict:
             "reponse": ("[prénom], la licence de psychologie de l'université Paris Nanterre est une formation non sélective : avec 12 "
                         "de moyenne, ton dossier entre dans ce qu'elle reçoit habituellement. Depuis Montreuil, Nanterre se rejoint en RER A."),
             "retraits": retraits(prenom=2, nom=1, email=1, etablissement=1),
-            "theme": "chances", "outils": ["trouver_formation", "lire_fiche"], "fiches": ["fiche-0001"],
+            # Pas de `outils` dans la copie (validation de C1, 12/11) : une seule source, `etapes[].outil`.
+            "theme": "chances", "fiches": ["fiche-0001"],
             "rien_trouve": False, "reformulation": False,
             "etapes": [{"outil": "trouver_formation", "args": {"q": "licence psychologie Nanterre"}, "n": 3},
                        {"outil": "lire_fiche", "args": {"ids": ["fiche-0001"]}, "n": 1}],
@@ -169,16 +170,16 @@ def copies() -> list[dict]:
         c("CP2", "hors sujet court-circuité : texte figé gardé, aucun outil",
           copie(question="Tu peux me donner une recette de crêpes ?", reponse="Je suis là pour l'orientation : formations, "
                 "admissions, métiers. Pour une recette, je ne suis pas la bonne adresse.", retraits=retraits(), theme="hors_sujet",
-                outils=[], fiches=[], etapes=[], cout_usd=0.0004, latence_s=0.9)),
+                fiches=[], etapes=[], cout_usd=0.0004, latence_s=0.9)),
         c("CP3", "rien trouvé : la trace dit ce que Claire a cherché",
           copie(question="Il y a des résidences étudiantes pas chères à Albi ?", reponse="Je n'ai pas de données sur les "
                 "résidences d'Albi. Le Crous de Toulouse gère celles du Tarn : c'est là qu'il faut regarder.", retraits=retraits(),
-                theme="vie_etudiante", outils=["chercher_connaissance"], fiches=[], rien_trouve=True,
+                theme="vie_etudiante", fiches=[], rien_trouve=True,
                 etapes=[{"outil": "chercher_connaissance", "args": {"q": "résidence étudiante Albi Crous"}, "n": 0}])),
         c("CP4", "numéros retirés : INE et téléphone",
           copie(question="Mon INE c'est [numéro] et mon numéro [téléphone], vous pouvez vérifier mon dossier Parcoursup ?",
                 reponse="Je n'ai pas accès aux dossiers Parcoursup : seule la plateforme, avec tes identifiants, te le montre.",
-                retraits=retraits(numero=1, telephone=1), theme="parcoursup", outils=[], fiches=[], etapes=[])),
+                retraits=retraits(numero=1, telephone=1), theme="parcoursup", fiches=[], etapes=[])),
         c("CP-R1", "signée avec le secret des avis", copie(), site="401", ecrit=False, secret=SECRET_AVIS),
         c("CP-R2", "horodatage trop ancien (301 s)", copie(), site="401", ecrit=False, t=MAINTENANT - 301),
         c("CP-R3", "clé en trop (compte_id) : forme stricte, aucune clé inconnue", {**copie(), "compte_id": "7f3a9c10"}, site="400", ecrit=False),
