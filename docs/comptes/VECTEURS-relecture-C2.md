@@ -61,11 +61,13 @@ le moteur garantit et teste : `court_circuit` ou `fin` dans `mur`, `aide_seule` 
 `rien_trouve = false` ; `reformulation` est faux sur un tour court-circuité ; un nom d'outil hors du catalogue part en
 `inconnu` (AV14), jamais la chaîne du modèle.
 
-## 3. E1 : signalement et abandon (proposition, C1 décide)
+## 3. E1 : signalement et abandon (fermé le 12/11, proposition de C1 retenue)
 
-L'abandon est déjà dans l'avis (`fin = quitte`), donc dans la ligne. Le signalement arrive après : le site peut garder
-`tour_id → ligne de comptage` sur la ligne du tour (qui porte déjà le compte), et poser le drapeau puis oublier le lien
-à l'effacement normal des tours. La table `comptages` elle-même ne porte jamais ce lien.
+L'abandon est déjà dans l'avis (`fin = quitte`). Pour le signalement, le moteur rend le **thème** du tour dans la
+réponse de `POST /v2/signalements` : `{id, theme}`. Le thème est connu tant que le tour est dans la mémoire de 2 h du
+moteur ; au-delà, ou pour un tour jamais vu (redémarrage), ou avec `ORIENTIA_RELECTURE=off`, `theme` vaut `inconnu`,
+une 17e valeur propre à cette réponse, jamais dans l'avis (vecteurs `signalements`, `themes_signalement`). Le site tient
+un compteur agrégé à part, sans lien du tour vers la ligne de comptage.
 
 ## 4. La copie, côté moteur
 
@@ -89,8 +91,12 @@ sait pas s'il était sensible (`effacements`).
 
 ## 6. Ce qui n'est pas dans le contrat mais coûte
 
-Le thème, le drapeau santé du modèle et la reformulation demandent un appel de classement par tour, pour tout le monde,
-visiteurs compris. Deux façons, tranchées au lot 1 sur mesure : un appel court après le tour (aucune latence ajoutée,
-ne touche pas au filtre de crise), ou des champs de plus dans le JSON du filtre existant (aucun appel de plus, mais
-toucher au filtre exige de rejouer son banc de crise). Coût supposé 0,0001 à 0,0003 USD par tour (CONCEPTION, section
-7) : il sera mesuré sur le banc avant tout éclaireur payant.
+Décision de Matteo (15221, 12/11) : le thème, le drapeau santé et la reformulation sont demandés **au routeur, dans
+l'appel qu'il fait déjà** (`src/v2/routeur.py`, mistral-small, JSON, température 0, `max_tokens` 200), pas dans un appel
+séparé. Deux conditions mesurées, sinon retour à l'appel séparé : le banc détresse du routeur rejoué avant et après,
+même résultat ; la latence ajoutée mesurée (médiane, p90) et `max_tokens` suffisant. Rien ne change aux champs de
+l'avis v2 ni à E3 (la crise par regex court-circuite avant l'appel).
+
+Conséquence côté moteur : le routeur est dans `src/v2`, donc `src_v2_sha` change. Pour qu'une fusion seule ne change
+pas le filtre servi, la consigne actuelle reste à l'octet avec `ORIENTIA_RELECTURE=off` ; la consigne étendue ne sert
+qu'en `comptage` ou `copie`. Les mesures sont payantes et attendent le go de Matteo.

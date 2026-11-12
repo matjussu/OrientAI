@@ -238,6 +238,30 @@ def envois() -> list[dict]:
     return [{"cas": nom, **ok, **s, "copie": doit_copier(**{**ok, **s})} for nom, s in cas]
 
 
+# ── E1. Signalement : le moteur rend le thème du tour (décision du 12/11, proposition de C1) ─────────────────────
+
+MEMOIRE_THEME_S = 7200   # la mémoire des conversations du moteur : 2 h (politique, section 4)
+
+
+def signalements() -> list[dict]:
+    """Réponse de `POST /v2/signalements` : `id` comme avant, plus `theme`. « inconnu » est une valeur de CETTE réponse
+    seulement (le tour a quitté la mémoire du moteur, ou il n'y est jamais passé) ; l'avis n'en porte jamais."""
+    return [
+        {"cas": "tour classé, signalé 10 minutes après", "tour_id": TOUR, "theme_au_tour": "chances", "age_s": 600,
+         "statut": 201, "reponse": {"id": "<uuid>", "theme": "chances"}},
+        {"cas": "tour de crise court-circuité (E3)", "tour_id": TOUR, "theme_au_tour": "hors_sujet", "age_s": 60,
+         "statut": 201, "reponse": {"id": "<uuid>", "theme": "hors_sujet"}},
+        {"cas": "même tour signalé deux fois : même id, même thème", "tour_id": TOUR, "theme_au_tour": "chances", "age_s": 900,
+         "statut": 200, "reponse": {"id": "<uuid du premier>", "theme": "chances"}},
+        {"cas": "signalé après la fin de la mémoire (2 h et 1 s)", "tour_id": TOUR, "theme_au_tour": "chances",
+         "age_s": MEMOIRE_THEME_S + 1, "statut": 201, "reponse": {"id": "<uuid>", "theme": "inconnu"}},
+        {"cas": "tour jamais vu (redémarrage du moteur entre le tour et le signalement)", "tour_id": "tourZZZZZZZZZZZZZZZZZZZZZZZZZZZZ",
+         "theme_au_tour": None, "age_s": 30, "statut": 201, "reponse": {"id": "<uuid>", "theme": "inconnu"}},
+        {"cas": "ORIENTIA_RELECTURE=off : aucun thème classé, la clé est quand même là", "tour_id": TOUR, "theme_au_tour": None,
+         "age_s": 30, "statut": 201, "reponse": {"id": "<uuid>", "theme": "inconnu"}},
+    ]
+
+
 # ── D. Effacements (site seul) ─────────────────────────────────────────────────────────────────────────────────
 
 def effacements() -> list[dict]:
@@ -258,7 +282,8 @@ def main() -> None:
               "maintenant": MAINTENANT, "cid": CID, "themes": list(THEMES), "etiquettes": ETIQUETTES, "outils": list(OUTILS),
               "recherches": list(RECHERCHES), "copie_max_octets": COPIE_MAX_OCTETS,
               "billets": billets(), "avis": avis_v2(), "copies": copies(), "exemple_caviardage": exemple_caviardage(),
-              "envois": envois(), "effacements": effacements()}
+              "envois": envois(), "effacements": effacements(),
+              "signalements": signalements(), "themes_signalement": list(THEMES) + ["inconnu"]}
     chemin = Path(__file__).with_name("CONTRACT-vecteurs-relecture.json")
     chemin.write_text(json.dumps(sortie, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(chemin, hashlib.sha256(chemin.read_bytes()).hexdigest()[:12], len(sortie["billets"]), len(sortie["avis"]),

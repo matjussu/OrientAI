@@ -968,5 +968,92 @@
    "efface": "copie",
    "tache": "quotidienne"
   }
+ ],
+ "signalements": [
+  {
+   "cas": "tour classé, signalé 10 minutes après",
+   "tour_id": "tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "theme_au_tour": "chances",
+   "age_s": 600,
+   "statut": 201,
+   "reponse": {
+    "id": "<uuid>",
+    "theme": "chances"
+   }
+  },
+  {
+   "cas": "tour de crise court-circuité (E3)",
+   "tour_id": "tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "theme_au_tour": "hors_sujet",
+   "age_s": 60,
+   "statut": 201,
+   "reponse": {
+    "id": "<uuid>",
+    "theme": "hors_sujet"
+   }
+  },
+  {
+   "cas": "même tour signalé deux fois : même id, même thème",
+   "tour_id": "tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "theme_au_tour": "chances",
+   "age_s": 900,
+   "statut": 200,
+   "reponse": {
+    "id": "<uuid du premier>",
+    "theme": "chances"
+   }
+  },
+  {
+   "cas": "signalé après la fin de la mémoire (2 h et 1 s)",
+   "tour_id": "tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "theme_au_tour": "chances",
+   "age_s": 7201,
+   "statut": 201,
+   "reponse": {
+    "id": "<uuid>",
+    "theme": "inconnu"
+   }
+  },
+  {
+   "cas": "tour jamais vu (redémarrage du moteur entre le tour et le signalement)",
+   "tour_id": "tourZZZZZZZZZZZZZZZZZZZZZZZZZZZZ",
+   "theme_au_tour": null,
+   "age_s": 30,
+   "statut": 201,
+   "reponse": {
+    "id": "<uuid>",
+    "theme": "inconnu"
+   }
+  },
+  {
+   "cas": "ORIENTIA_RELECTURE=off : aucun thème classé, la clé est quand même là",
+   "tour_id": "tourAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "theme_au_tour": null,
+   "age_s": 30,
+   "statut": 201,
+   "reponse": {
+    "id": "<uuid>",
+    "theme": "inconnu"
+   }
+  }
+ ],
+ "themes_signalement": [
+  "claire",
+  "parcoursup",
+  "monmaster",
+  "admission",
+  "etudes_sante",
+  "diplomes",
+  "reorientation",
+  "bourses",
+  "cesure",
+  "alternance",
+  "international",
+  "choisir",
+  "chances",
+  "comparer",
+  "vie_etudiante",
+  "hors_sujet",
+  "inconnu"
  ]
 }
