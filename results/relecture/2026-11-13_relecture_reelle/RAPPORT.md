@@ -76,3 +76,15 @@ seule réponse. Les bancs disent surtout que rien n'a fui de plus ; le gain se m
 B391 : un lycée au nom de personne écrit par l'élève lui-même (« Jacques Decour ou Chaptal pour la MPSI ? ») part encore
 de la question, et « MPSI à Jacques Decour » est lu comme l'établissement actuel. Mesure : 867 établissements sur 5 967
 de la base servie commencent par un prénom du lexique suivi d'un mot à majuscule.
+
+## 5. Suite complète et témoin d'environnement (13/11 après-midi)
+
+- Tests de la relecture : 171 verts sur dfa14b7b.
+- Suite complète sur dfa14b7b : coupée par une borne de 30 min à 98 %, avec 101 échecs, tous dans des tests de donnée.
+  Les 93 tests non joués, rejoués à part : 1 échec, 3 erreurs.
+- Témoin : ces 194 ids rejoués un fichier à la fois, sous chien de garde (C: disponible < 10 Go : arrêt), sur la branche
+  puis sur ee844010 (git archive, même donnée). 105 rouges des deux côtés, **identiques ligne à ligne** : ils tiennent à
+  la base locale du worktree (v2r, `53587eaf2615`, B393), pas au correctif. Traces :
+  `_orientai-ref/recuperation-conversations-2026-11-12/temoin-2026-11-13/` (`temoin.sh`, `rouges_*.txt`, `garde.log`).
+- Ces échecs ont causé les plantages WSL du jour : chaque échec garde sa copie de la base (348 Mo), soit ~35 Go sur la
+  suite, plus que l'espace libre de C: (B392, `mesure.tsv`).
