@@ -33,3 +33,10 @@ if not os.environ.get("ORIENTIA_ETAT_DIR"):
 def reseau_autorise() -> bool:
     """Adhésion explicite aux tests qui appellent le réseau. `OFFLINE_JUDGE_TESTS=1` (CI) l'emporte toujours."""
     return os.environ.get("ORIENTIA_TESTS_RESEAU") == "1" and os.environ.get("OFFLINE_JUDGE_TESTS") != "1"
+
+
+# B392 (garde disque) : refus de copier un gros fichier sous 10 Go disponibles, et gros fichiers du `tmp_path` effacés
+# même en échec. Détail et mesure : `tests/garde_disque.py`.
+from tests.garde_disque import _garde_disque_tmp_path, installer as _installer_garde_disque  # noqa: E402,F401
+
+_installer_garde_disque()
