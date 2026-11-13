@@ -1,0 +1,265 @@
+{
+ "caviardage.jsonl": {
+  "cas": 300,
+  "fuites": {
+   "prenom": 1,
+   "etablissement": 6
+  },
+  "retirer": {
+   "prenom": 129,
+   "nom": 58,
+   "email": 25,
+   "telephone": 29,
+   "adresse": 49,
+   "numero": 37,
+   "etablissement": 56,
+   "date_naissance": 15,
+   "employeur": 14,
+   "lien": 15
+  },
+  "perdus": {
+   "formation": 3,
+   "nombre": 2,
+   "ville": 1,
+   "autre": 2,
+   "personne_publique": 1
+  },
+  "garder": {
+   "formation": 450,
+   "autre": 47,
+   "nombre": 90,
+   "nom_commun": 17,
+   "personne_publique": 9,
+   "ville": 60
+  },
+  "copies": {
+   "ecrites": 298,
+   "perdues": 2,
+   "motifs": {
+    "contact_suivi": 2
+   },
+   "fuites_fortes_ecrites": {}
+  },
+  "retraits_reponse": {
+   "prenom": 54,
+   "nom": 4,
+   "adresse": 1,
+   "etablissement": 12,
+   "employeur": 4
+  },
+  "retraits_question": {
+   "prenom": 135,
+   "nom": 75,
+   "email": 26,
+   "telephone": 35,
+   "adresse": 61,
+   "numero": 32,
+   "etablissement": 51,
+   "date_naissance": 15,
+   "employeur": 13,
+   "lien": 14
+  }
+ },
+ "caviardage_temoin.jsonl": {
+  "cas": 150,
+  "fuites": {
+   "prenom": 4,
+   "nom": 3,
+   "etablissement": 9,
+   "date_naissance": 1,
+   "employeur": 4
+  },
+  "retirer": {
+   "prenom": 51,
+   "nom": 22,
+   "email": 13,
+   "telephone": 13,
+   "adresse": 25,
+   "numero": 13,
+   "etablissement": 19,
+   "date_naissance": 6,
+   "employeur": 8,
+   "lien": 12
+  },
+  "perdus": {
+   "autre": 3,
+   "ville": 2,
+   "personne_publique": 2
+  },
+  "garder": {
+   "formation": 198,
+   "autre": 44,
+   "nombre": 28,
+   "ville": 36,
+   "nom_commun": 20,
+   "personne_publique": 5
+  },
+  "copies": {
+   "ecrites": 149,
+   "perdues": 1,
+   "motifs": {
+    "contact_suivi": 1
+   },
+   "fuites_fortes_ecrites": {}
+  },
+  "retraits_reponse": {
+   "prenom": 14,
+   "email": 1,
+   "telephone": 1,
+   "adresse": 1,
+   "numero": 1,
+   "etablissement": 2,
+   "lien": 2
+  },
+  "retraits_question": {
+   "prenom": 56,
+   "nom": 31,
+   "email": 14,
+   "telephone": 12,
+   "numero": 14,
+   "adresse": 27,
+   "etablissement": 12,
+   "date_naissance": 5,
+   "employeur": 2,
+   "lien": 10
+  }
+ },
+ "caviardage_temoin3.jsonl": {
+  "cas": 150,
+  "fuites": {
+   "prenom": 5,
+   "nom": 3,
+   "etablissement": 7,
+   "date_naissance": 1,
+   "employeur": 6
+  },
+  "retirer": {
+   "prenom": 64,
+   "nom": 26,
+   "email": 10,
+   "telephone": 11,
+   "adresse": 25,
+   "numero": 10,
+   "etablissement": 22,
+   "date_naissance": 6,
+   "employeur": 12,
+   "lien": 10
+  },
+  "perdus": {
+   "autre": 5,
+   "ville": 6,
+   "formation": 3,
+   "nom_commun": 2
+  },
+  "garder": {
+   "formation": 208,
+   "ville": 66,
+   "nombre": 24,
+   "nom_commun": 29,
+   "autre": 62,
+   "personne_publique": 4
+  },
+  "copies": {
+   "ecrites": 148,
+   "perdues": 2,
+   "motifs": {
+    "contact_suivi": 2
+   },
+   "fuites_fortes_ecrites": {}
+  },
+  "retraits_reponse": {
+   "prenom": 19,
+   "nom": 4,
+   "adresse": 1,
+   "etablissement": 10,
+   "employeur": 1
+  },
+  "retraits_question": {
+   "prenom": 69,
+   "nom": 34,
+   "employeur": 5,
+   "etablissement": 24,
+   "email": 10,
+   "telephone": 12,
+   "numero": 8,
+   "adresse": 24,
+   "date_naissance": 5,
+   "lien": 11
+  }
+ },
+ "caviardage_temoin4.jsonl": {
+  "cas": 150,
+  "fuites": {
+   "prenom": 1,
+   "email": 4,
+   "telephone": 8,
+   "adresse": 5,
+   "lien": 5,
+   "nom": 2,
+   "etablissement": 2,
+   "employeur": 1
+  },
+  "retirer": {
+   "email": 23,
+   "prenom": 21,
+   "telephone": 24,
+   "adresse": 51,
+   "numero": 23,
+   "lien": 16,
+   "nom": 8,
+   "etablissement": 8,
+   "employeur": 6,
+   "date_naissance": 4
+  },
+  "perdus": {
+   "ville": 9,
+   "nom_commun": 2,
+   "autre": 5,
+   "formation": 1,
+   "personne_publique": 1
+  },
+  "garder": {
+   "formation": 155,
+   "ville": 70,
+   "nombre": 27,
+   "autre": 86,
+   "nom_commun": 66,
+   "personne_publique": 1
+  },
+  "copies": {
+   "ecrites": 135,
+   "perdues": 15,
+   "motifs": {
+    "arobase": 2,
+    "domaine": 1,
+    "contact_suivi": 7,
+    "chiffres": 8
+   },
+   "fuites_fortes_ecrites": {
+    "email": 1,
+    "telephone": 2,
+    "adresse": 3,
+    "lien": 5
+   }
+  },
+  "retraits_reponse": {
+   "email": 1,
+   "etablissement": 3,
+   "adresse": 3,
+   "prenom": 6,
+   "nom": 2
+  },
+  "retraits_question": {
+   "email": 19,
+   "prenom": 27,
+   "adresse": 55,
+   "telephone": 14,
+   "etablissement": 12,
+   "numero": 27,
+   "employeur": 4,
+   "lien": 12,
+   "nom": 12,
+   "date_naissance": 4
+  }
+ }
+}

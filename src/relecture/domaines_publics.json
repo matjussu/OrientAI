@@ -1,0 +1,37 @@
+{
+ "_": "Domaines des liens que Claire peut citer, extraits de ses sources par scripts/relecture/extraire_domaines_publics.py ; réseaux sociaux exclus. Ne pas éditer à la main.",
+ "entrees": {
+  "fichiers_lus": 19,
+  "base_sha_fichier": "2e86c1b31161"
+ },
+ "domaines": [
+  "ac-versailles.fr",
+  "avocat.fr",
+  "concours-agro-veto.net",
+  "concours-centrale-supelec.fr",
+  "concours-commun-inp.fr",
+  "concours-mines-telecom.fr",
+  "concoursminesponts.fr",
+  "droit.org",
+  "education.fr",
+  "francetravail.fr",
+  "gouv.fr",
+  "justice.fr",
+  "onisep.fr",
+  "parcoursup.fr",
+  "polytechnique.edu",
+  "psl.eu",
+  "scei-concours.fr",
+  "u-bordeaux.fr",
+  "u-paris.fr",
+  "umontpellier.fr",
+  "unistra.fr",
+  "univ-amu.fr",
+  "univ-lille.fr",
+  "univ-lyon1.fr",
+  "univ-nantes.fr",
+  "univ-paris13.fr",
+  "univ-reims.fr",
+  "utoulouse.fr"
+ ]
+}
