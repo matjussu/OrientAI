@@ -19,7 +19,7 @@ import threading
 import time
 from collections import OrderedDict
 
-from src.relecture.caviardage import caviarder, empreinte_caviardage, signes_forts, suivre
+from src.relecture.caviardage import LIEUX_ARGUMENTS, caviarder, empreinte_caviardage, signes_forts, suivre
 from src.relecture.comptage import OUTILS, _n, fiches_lues
 
 logger = logging.getLogger("orientia.relecture.copie")
@@ -84,31 +84,39 @@ class Memoire:
             return v[0] if v else "inconnu"
 
 
-def _caviarder_valeur(v, connus):
+def _caviarder_valeur(v, connus, eleve, lieu: bool = False):
+    """Les arguments d'une étape. Sous une clé de lieu (`communes`, `zone_visee`...), une commune n'est jamais une personne."""
     if isinstance(v, str):
-        return suivre(v, connus)
+        return suivre(v, connus, lieu, eleve)
     if isinstance(v, list):
-        return [_caviarder_valeur(x, connus) for x in v]
+        return [_caviarder_valeur(x, connus, eleve, lieu) for x in v]
     if isinstance(v, dict):
-        return {k: _caviarder_valeur(x, connus) for k, x in v.items()}
+        return {k: _caviarder_valeur(x, connus, eleve, lieu or k in LIEUX_ARGUMENTS) for k, x in v.items()}
     return v
 
 
 def preparer(tour_id: str, question: str, reponse_lue: str, trace: dict, theme: str, rien_trouve: bool,
              reformulation: bool, cout_usd, latence_s, version: str, consigne_classement_sha: str | None = None,
-             caviardage_sha: str | None = None) -> str | None:
+             caviardage_sha: str | None = None, precedents: list[str] | tuple | None = ()) -> str | None:
     """Le corps de la copie, ou None s'il dépasse MAX_OCTETS ou s'il RESTE un signe d'identifiant fort après le
-    caviardage (décision de Matteo 15272 : dans le doute, pas de copie). Clés : exactement celles du vecteur CP1."""
+    caviardage (décision de Matteo 15272 : dans le doute, pas de copie). Clés : exactement celles du vecteur CP1.
+    `precedents` : les messages de l'élève avant ce tour (même conversation). La réponse ne suit plus que les messages
+    de l'élève (ordre 2026-11-13-0921) : None, c'est-à-dire des messages précédents illisibles, et rien ne part, car un
+    prénom donné plus tôt et repris par Claire ne serait plus retiré."""
+    if precedents is None and _sabotage() != "copie_brute":
+        logger.info("copie %s : messages précédents illisibles, non envoyée", tour_id)
+        return None
     if _sabotage() == "copie_brute":
         q, r, retraits, connus = question, reponse_lue, {}, []
     else:
-        c = caviarder(question, reponse_lue)
+        c = caviarder(question, reponse_lue, precedents)
         q, r, retraits, connus = c.question, c.reponse, c.retraits, c.connus
     etapes = []
     for o in (trace or {}).get("outils") or []:
         args = o.get("arguments")
         etapes.append({"outil": o.get("nom") if o.get("nom") in OUTILS else "inconnu",
-                       "args": _caviarder_valeur(args if isinstance(args, (dict, list)) else str(args or ""), connus),
+                       "args": _caviarder_valeur(args if isinstance(args, (dict, list)) else str(args or ""), connus,
+                                                 [question] + list(precedents or ())),
                        "n": _n(o)})
     if _sabotage() != "copie_brute":
         reste = signes_forts(q) + signes_forts(r or "") + signes_forts(json.dumps(etapes, ensure_ascii=False))

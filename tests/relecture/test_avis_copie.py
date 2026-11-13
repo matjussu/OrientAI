@@ -249,3 +249,26 @@ def test_comptage_en_echec_l_avis_part_en_v1(monkeypatch):
     monkeypatch.setattr(classement, "classer_tour", lambda *a: (_ for _ in ()).throw(RuntimeError("panne")))
     a, _, _ = tour(monkeypatch, site, question=Q_MAIL, relecture=True)
     assert "v" not in a and "theme" not in a and a["fin"] == "normale" and not site.copies
+
+
+# ── Messages précédents (ordre 2026-11-13-0921 : la réponse ne suit plus que les messages de l'élève) ──────────────
+def test_la_copie_recoit_les_messages_precedents(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_RELECTURE", "copie")
+    site = Site(monkeypatch)
+    vus = []
+    vrai = copie.preparer
+    monkeypatch.setattr(copie, "preparer", lambda *a, **k: vus.append(k.get("precedents")) or vrai(*a, **k))
+    _, svc, _ = tour(monkeypatch, site, question="je m'appelle maelys, la prépa ECG ça vaut quoi ?", relecture=True)
+    tour(monkeypatch, site, question="et à Lyon ?", relecture=True, svc=svc)
+    assert len(site.copies) == 2
+    assert "je m'appelle maelys, la prépa ECG ça vaut quoi ?" in vus[1] and "et à Lyon ?" in vus[1]
+
+
+def test_memoire_illisible_pas_de_copie(monkeypatch):
+    """Sans les messages précédents, un prénom donné plus tôt et repris par Claire ne serait plus retiré : rien ne part."""
+    monkeypatch.setenv("ORIENTIA_RELECTURE", "copie")
+    from src.api import v2 as sv2
+    monkeypatch.setattr(sv2, "_messages_eleve", lambda *a: None)
+    site = Site(monkeypatch)
+    tour(monkeypatch, site, question=Q_MAIL, relecture=True)
+    assert site.avis and site.copies == []

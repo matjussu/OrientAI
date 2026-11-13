@@ -678,6 +678,19 @@ def _precedent(service: ServiceV2, tour: Tour, cid: str) -> str | None:
     return msgs[-2] if len(msgs) >= 2 and msgs[-1] == tour.question else None
 
 
+def _messages_eleve(service: ServiceV2, tour: Tour, cid: str) -> list[str] | None:
+    """Tout ce que l'élève a écrit dans cette conversation et que Claire a pu lire : ses messages en mémoire et ceux de
+    l'historique repris du front après une perte d'état. None si la mémoire est illisible : la copie ne part pas
+    (ordre 2026-11-13-0921, la réponse ne suit plus que les messages de l'élève)."""
+    c = tour.contexte
+    try:
+        etat = service.memoire.etat(f"{c.sujet}:{cid}" if c.sujet else cid)
+        textes = [m.get("content") or "" for m in etat.historique if m.get("role") == "user"] + list(etat.messages_eleve)
+    except Exception:  # noqa: BLE001 (dans le doute, pas de copie)
+        return None
+    return [t for i, t in enumerate(textes) if t and t not in textes[:i]]
+
+
 def _relecture(service: ServiceV2, tour: Tour, cid: str, trace: dict, champs: dict, etat: str) -> None:
     """Dans un fil : classement (sauf crise, aide seule et identité ou salutation par regex), champs v2 de l'avis, thème
     et souillure notés, avis, puis la copie si l'avis est rendu 200 et que toutes les conditions tiennent."""
@@ -711,7 +724,8 @@ def _relecture(service: ServiceV2, tour: Tour, cid: str, trace: dict, champs: di
                     champs["fin"], champs["court_circuit"], champs["sensible"], sante, souillee_avant, champs["erreur"], statut):
                 return
             corps = copie.preparer(c.tour_id, question, texte_lu, trace, theme, v2["rien_trouve"], v2["reformulation"],
-                                   champs["cout_usd"], champs["latence_s"], VERSION)
+                                   champs["cout_usd"], champs["latence_s"], VERSION,
+                                   precedents=_messages_eleve(service, tour, cid))
             if corps is not None:
                 copie.envoyer(corps)
     except Exception:  # noqa: BLE001 (le comptage ne coûte jamais l'avis : il part en v1)

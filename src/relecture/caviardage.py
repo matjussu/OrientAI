@@ -4,6 +4,21 @@ Hors ligne, sans modèle. Un modèle passera ensuite sur ce que les règles rate
 question l'est aussi dans la réponse (« la réponse suit la question ») : un prénom donné par l'élève et repris par Claire
 part des deux côtés, même sans majuscule ni accent.
 
+La réponse de Claire et les arguments de ses étapes SUIVENT les messages de l'élève (ordre 2026-11-13-0921, première
+relecture réelle du 13/11) : un prénom, un nom, un établissement ou un employeur n'y est retiré que s'il a été retiré
+de la question ou d'un message précédent de la même conversation, ou si une règle le désigne dans la réponse ET qu'il
+figure dans un message de l'élève (« Romain, pour savoir... » rattrape « Salut, Romain Nancy ici », que la question
+ratait : banc témoin, CV2-037). Avant, ces règles prenaient « Jacques Decour » (un lycée de la liste des MPSI, absent
+de la question) pour un prénom et un nom, et « Paris » (argument `communes`) pour un prénom. Les identifiants forts
+(`REGLES_REPONSE` : e-mail, téléphone, numéro, date de naissance, adresse, lien) restent retirés partout où une règle
+les voit : Claire remet en forme ce qu'on lui donne (« jean point dupont chez gmail point com » devient
+« jean.dupont@gmail.com »), et une forme déguisée ratée dans la question peut être rattrapée sous sa forme canonique.
+Les arguments de lieu (`LIEUX_ARGUMENTS`) ne perdent jamais une commune pour un prénom ou un nom.
+
+Un lien vers un domaine que Claire cite dans ses propres sources (`domaines_publics.json`, extrait par
+`scripts/relecture/extraire_domaines_publics.py`, réseaux sociaux exclus) n'est pas un identifiant : il est gardé, des
+deux côtés, et rien à l'intérieur n'est retiré (« g_ta_cod=45640 » n'est pas un code postal).
+
 Retiré, avec son étiquette : prénoms et noms de l'élève et de ses proches, e-mails, téléphones, adresses et codes
 postaux, numéros (INE, Parcoursup, sécurité sociale, étudiant), l'établissement ACTUEL de l'élève, date de naissance,
 employeur d'alternance, liens de profils. Gardé : formations et écoles demandées, villes (décision 5 de Matteo), classe,
@@ -14,7 +29,9 @@ Ce code vit hors de `src/v2` : il ne change pas `src_v2_sha`, l'empreinte du cer
 Leviers de falsification (règle 9), `ORIENTIA_SABOTAGE_RELECTURE`, jamais posés en prod :
 - `muet_<etiquette>` (ex. `muet_email`) : la règle de cette étiquette ne retire plus rien ;
 - `reponse_libre` : la réponse ne suit plus la question ;
-- `formations_caviardees` : tout mot à majuscule est retiré (le sur-caviardage doit rougir).
+- `formations_caviardees` : tout mot à majuscule est retiré (le sur-caviardage doit rougir) ;
+- `reponse_regles_completes` : la réponse et les étapes repassent par toutes les règles (le comportement d'avant le
+  13/11 : le cas réel de la relecture doit rougir).
 """
 from __future__ import annotations
 
@@ -30,7 +47,12 @@ ETIQUETTES = {"prenom": "[prénom]", "nom": "[nom]", "email": "[e-mail]", "telep
               "employeur": "[employeur]", "lien": "[lien]"}
 # Quand deux règles se recouvrent, la première de cette liste l'emporte (puis la plus longue).
 PRIORITE = ("email", "lien", "telephone", "numero", "date_naissance", "adresse", "etablissement", "employeur", "nom", "prenom")
-SABOTAGES = tuple(f"muet_{e}" for e in ETIQUETTES) + ("reponse_libre", "formations_caviardees", "signes_ignores")
+SABOTAGES = tuple(f"muet_{e}" for e in ETIQUETTES) + ("reponse_libre", "formations_caviardees", "signes_ignores",
+                                                      "reponse_regles_completes")
+# Ce que les règles retirent encore dans la réponse et les étapes, sans que la question l'ait retiré (voir l'en-tête).
+REGLES_REPONSE = frozenset(("email", "lien", "telephone", "numero", "date_naissance", "adresse"))
+# Les arguments d'outils qui portent un lieu : une commune n'y est jamais une personne.
+LIEUX_ARGUMENTS = frozenset(("commune", "communes", "zone_visee", "ville", "villes", "region", "departement", "lieu"))
 
 _LEXIQUE = json.loads(Path(__file__).with_name("prenoms.json").read_text(encoding="utf-8"))
 PRENOMS = frozenset(_LEXIQUE["prenoms"])
@@ -38,6 +60,7 @@ AMBIGUS = frozenset(_LEXIQUE["ambigus"])
 COMMUNES = frozenset(_LEXIQUE["communes"])
 COMMUNES_TOUTES = frozenset(json.loads(Path(__file__).with_name("communes.json").read_text(encoding="utf-8"))["communes"])
 EPONYMES = tuple(sorted(_LEXIQUE["eponymes"], key=len, reverse=True))
+DOMAINES_PUBLICS = frozenset(json.loads(Path(__file__).with_name("domaines_publics.json").read_text(encoding="utf-8"))["domaines"])
 # Le nom de l'assistante : « Bonjour Claire » n'est pas un prénom d'élève. Le contexte (« je m'appelle Claire ») le retire.
 EXCLUS = frozenset({"claire", "clairiere"})
 
@@ -45,6 +68,23 @@ EXCLUS = frozenset({"claire", "clairiere"})
 def _sabotage() -> str | None:
     s = os.environ.get("ORIENTIA_SABOTAGE_RELECTURE") or None
     return s if s in SABOTAGES else None
+
+
+URL = re.compile(r"\bhttps?://\S+|\bwww\.\S+", re.IGNORECASE)
+
+
+def lien_public(url: str) -> bool:
+    """Un lien vers un domaine que Claire cite dans ses sources (`DOMAINES_PUBLICS`, ou tout `gouv.fr`). Un « @ » dans le
+    lien (adresse ou profil) le fait retirer quand même."""
+    m = re.match(r"(?:https?://)?([a-z0-9.-]+)", url.strip().lower())
+    if not m or "@" in url:
+        return False
+    hote = m.group(1).rstrip(".")
+    return any(hote == d or hote.endswith("." + d) for d in DOMAINES_PUBLICS | {"gouv.fr"})
+
+
+def _liens_publics(texte: str) -> list[tuple[int, int]]:
+    return [(m.start(), m.end()) for m in URL.finditer(texte) if lien_public(m.group())]
 
 
 def plier(texte: str) -> str:
@@ -296,8 +336,9 @@ def _dans(zones, a, b) -> bool:
     return any(x <= a and b <= y for x, y in zones)
 
 
-def reperer(texte: str) -> list[Passage]:
-    """Les passages à retirer d'un texte, par règles seules, sans recouvrement."""
+def reperer(texte: str, etiquettes: frozenset | None = None) -> list[Passage]:
+    """Les passages à retirer d'un texte, par règles seules, sans recouvrement. `etiquettes` : seules ces règles-là
+    (la réponse et les étapes : `REGLES_REPONSE`). Un lien public est gardé, et rien n'est retiré à l'intérieur."""
     if not texte:
         return []
     plie = plier(texte)
@@ -305,7 +346,7 @@ def reperer(texte: str) -> list[Passage]:
     trouves: list[Passage] = []
 
     def ajouter(a: int, b: int, etiquette: str) -> None:
-        if s == f"muet_{etiquette}" or b <= a:
+        if s == f"muet_{etiquette}" or b <= a or (etiquettes is not None and etiquette not in etiquettes):
             return
         while a < b and texte[a] in " \t,:;.!?()\"'": a += 1
         while b > a and texte[b - 1] in " \t,:;.!?()\"'": b -= 1
@@ -499,6 +540,8 @@ def reperer(texte: str) -> list[Passage]:
         for a, b, _ in _jetons(plie, 0):
             if texte[a].isupper():
                 trouves.append(Passage(a, b, "nom"))
+    publics = _liens_publics(texte)
+    trouves = [p for p in trouves if all(p.fin <= a or b <= p.debut for a, b in publics)]
     return _sans_recouvrement(trouves)
 
 
@@ -511,11 +554,13 @@ def _sans_recouvrement(passages: list[Passage]) -> list[Passage]:
     return sorted(garde, key=lambda p: p.debut)
 
 
-def _suivre(texte: str, connus: list[tuple[str, str]], deja: list[Passage]) -> list[Passage]:
+def _suivre(texte: str, connus: list[tuple[str, str]], deja: list[Passage], lieu: bool = False) -> list[Passage]:
     """Retire de `texte` chaque passage déjà retiré ailleurs (même mot, sans casse ni accent), et le nom seul d'un
-    établissement (« Jean-Jaurès » après « lycée Jean-Jaurès »)."""
+    établissement (« Jean-Jaurès » après « lycée Jean-Jaurès »). Une commune retirée comme prénom ou nom n'est pas suivie
+    là où elle est employée comme lieu (« à Paris »), ni dans un argument de lieu (`lieu`)."""
     plie = plier(texte)
     ajouts = list(deja)
+    publics = _liens_publics(texte)
     for brut, etiquette in connus:
         cible = plier(brut).strip()
         # Un nom de personne donné avec sa majuscule ne se reprend qu'avec sa majuscule : « Boulanger » retiré ne retire
@@ -529,8 +574,15 @@ def _suivre(texte: str, connus: list[tuple[str, str]], deja: list[Passage]) -> l
         for v in variantes:
             if len(v) < 2:
                 continue
+            commune = etiquette in ("prenom", "nom") and re.sub(r"-", " ", v) in COMMUNES_TOUTES
+            if commune and lieu:
+                continue
             for m in re.finditer(r"(?<![\w-])" + re.escape(v) + r"(?![\w-])", plie):
                 if majuscule and not texte[m.start()].isupper():
+                    continue
+                if commune and LIEU.search(plie[max(0, m.start() - 20):m.start()]):
+                    continue
+                if any(a <= m.start() < b for a, b in publics):
                     continue
                 ajouts.append(Passage(m.start(), m.end(), etiquette))
     return _sans_recouvrement(ajouts)
@@ -544,13 +596,46 @@ def _remplacer(texte: str, passages: list[Passage]) -> str:
     return "".join(morceaux) + texte[pos:]
 
 
-def caviarder(question: str, reponse: str | None = None) -> Caviardage:
-    """Retire les identifiants de la question, puis de la réponse : règles sur chacune, et tout ce qui est retiré d'un
-    côté l'est de l'autre."""
+def _ecrit_par_eleve(brut: str, etiquette: str, eleve: list[str]) -> bool:
+    """Le passage figure-t-il, en mot entier, dans un message de l'élève ? Une commune ne compte pas là où l'élève
+    l'emploie comme lieu (« à Paris »)."""
+    cible = plier(brut).strip()
+    if len(cible) < 2:
+        return False
+    commune = etiquette in ("prenom", "nom") and re.sub(r"-", " ", cible) in COMMUNES_TOUTES
+    for texte in eleve:
+        plie = plier(texte or "")
+        for m in re.finditer(r"(?<![\w-])" + re.escape(cible) + r"(?![\w-])", plie):
+            if not (commune and LIEU.search(plie[max(0, m.start() - 20):m.start()])):
+                return True
+    return False
+
+
+def reperer_suivant(texte: str, eleve: list[str], lieu: bool = False) -> list[Passage]:
+    """La réponse ou un argument d'étape : les règles fortes partout, les autres seulement sur ce que l'élève a écrit.
+    `lieu` : un argument de lieu, où aucune personne n'est cherchée."""
+    if _sabotage() == "reponse_regles_completes":
+        return reperer(texte)
+    garde = []
+    for p in reperer(texte):
+        if p.etiquette in REGLES_REPONSE:
+            garde.append(p)
+        elif not (lieu and p.etiquette in ("prenom", "nom")) and _ecrit_par_eleve(texte[p.debut:p.fin], p.etiquette, eleve):
+            garde.append(p)
+    return garde
+
+
+def caviarder(question: str, reponse: str | None = None, precedents: list[str] | tuple = ()) -> Caviardage:
+    """Retire les identifiants de la question (toutes les règles), puis de la réponse (`reperer_suivant`) ; tout ce qui
+    est retiré de la question, d'un message précédent de l'élève (`precedents`, même conversation) ou de la réponse
+    l'est partout."""
+    eleve = [question] + list(precedents or ())
     pq = reperer(question)
-    pr = reperer(reponse) if reponse else []
-    connus = [(question[p.debut:p.fin], p.etiquette) for p in pq] + ([(reponse[p.debut:p.fin], p.etiquette) for p in pr]
-                                                                      if reponse else [])
+    pr = reperer_suivant(reponse, eleve) if reponse else []
+    connus = [(question[p.debut:p.fin], p.etiquette) for p in pq]
+    for texte in precedents or ():
+        connus += [(texte[p.debut:p.fin], p.etiquette) for p in reperer(texte)]
+    connus += [(reponse[p.debut:p.fin], p.etiquette) for p in pr] if reponse else []
     pq = _suivre(question, connus, pq)
     if reponse and _sabotage() != "reponse_libre":
         pr = _suivre(reponse, connus, pr)
@@ -560,12 +645,13 @@ def caviarder(question: str, reponse: str | None = None) -> Caviardage:
     return Caviardage(_remplacer(question, pq), _remplacer(reponse, pr) if reponse else reponse, retraits, pq, pr, connus)
 
 
-def suivre(texte: str, connus: list[tuple[str, str]]) -> str:
-    """Un autre texte du même tour (argument d'un outil) : ses règles, plus tout ce qui a été retiré de la question et
-    de la réponse."""
+def suivre(texte: str, connus: list[tuple[str, str]], lieu: bool = False, eleve: list[str] | tuple = ()) -> str:
+    """Un autre texte du même tour (argument d'un outil) : comme la réponse (`reperer_suivant` sur les messages de l'élève
+    `eleve`), plus tout ce qui a été retiré de la question, des messages précédents et de la réponse. `lieu` : un argument
+    de lieu, où une commune n'est jamais une personne."""
     if not texte:
         return texte
-    return _remplacer(texte, _suivre(texte, connus, reperer(texte)))
+    return _remplacer(texte, _suivre(texte, connus, reperer_suivant(texte, list(eleve), lieu), lieu))
 
 
 # ── Signes forts résiduels : dans le doute, pas de copie (décision de Matteo 15272, go de Jarvis du 12/11) ──────────
@@ -594,6 +680,8 @@ def signes_forts(texte: str) -> list[str]:
     """Les signes d'identifiant fort qui restent dans un texte déjà caviardé (vide : rien de suspect)."""
     if not texte or os.environ.get("ORIENTIA_SABOTAGE_RELECTURE") == "signes_ignores":
         return []
+    # Un lien public gardé par le caviardage n'est pas un signe (ordre 2026-11-13-0921).
+    texte = URL.sub(lambda m: " " if lien_public(m.group()) else m.group(), texte)
     plie = plier(_PAS_UN_NUMERO.sub(" ", texte))
     plie = re.sub(r"\[[^\]]*\]", " ", plie)     # une étiquette posée n'est pas un signe
     return [nom for nom, motif in SIGNES_FORTS.items() if motif.search(plie)]
@@ -601,11 +689,12 @@ def signes_forts(texte: str) -> list[str]:
 
 def empreinte_caviardage() -> str:
     """Amendement H du contrat (12/11) : l'empreinte de ce qui a caviardé une copie. Le code de ce module ET les données
-    que ses règles lisent (lexique des prénoms, communes) : une liste changée change le caviardage autant que le code.
+    que ses règles lisent (lexique des prénoms, communes, domaines publics) : une liste changée change le caviardage
+    autant que le code.
     Même calcul que `src_v2_sha` (nom puis octets, fichiers triés)."""
     import hashlib
     paquet = hashlib.sha256()
-    for f in sorted(("caviardage.py", "prenoms.json", "communes.json")):
+    for f in sorted(("caviardage.py", "prenoms.json", "communes.json", "domaines_publics.json")):
         p = Path(__file__).with_name(f)
         paquet.update(p.name.encode() + p.read_bytes())
     return paquet.hexdigest()[:12]

@@ -225,14 +225,19 @@ def test_les_empreintes_par_defaut_sont_celles_du_code():
 
 
 def test_l_empreinte_du_caviardage_suit_ses_donnees(tmp_path, monkeypatch):
-    """Témoin sur une copie jetable : un prénom de plus dans le lexique change `caviardage_sha`."""
+    """Témoin sur une copie jetable : un prénom de plus dans le lexique, ou un domaine public de plus, change
+    `caviardage_sha`."""
     import shutil
 
     import src.relecture.caviardage as cv
-    for f in ("caviardage.py", "prenoms.json", "communes.json"):
+    for f in ("caviardage.py", "prenoms.json", "communes.json", "domaines_publics.json"):
         shutil.copy(Path(cv.__file__).with_name(f), tmp_path / f)
     monkeypatch.setattr(cv, "__file__", str(tmp_path / "caviardage.py"))
     avant = cv.empreinte_caviardage()
     p = tmp_path / "prenoms.json"
     p.write_text(p.read_text(encoding="utf-8").replace('"prenoms": [', '"prenoms": ["zzz",', 1), encoding="utf-8")
     assert cv.empreinte_caviardage() != avant
+    apres_prenom = cv.empreinte_caviardage()
+    d = tmp_path / "domaines_publics.json"
+    d.write_text(d.read_text(encoding="utf-8").replace('"domaines": [', '"domaines": ["zzz.fr",', 1), encoding="utf-8")
+    assert cv.empreinte_caviardage() != apres_prenom
