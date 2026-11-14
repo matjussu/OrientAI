@@ -376,6 +376,127 @@ def depart() -> list[dict]:
     ]
 
 
+COMMUNES = {"lyon": "69123", "bordeaux": "33063", "paris": "75056", "toulouse": "31555"}   # résolveur des vecteurs
+
+
+def ch(champ, type_, valeur, avant=None, avant_de=None, confirme=None, lies=None) -> dict:
+    c = {"champ": champ, "type": type_, "valeur": valeur}
+    if lies:
+        c["lies"] = lies
+    return {**c, "avant": avant, "avant_de": avant_de, "confirme": confirme}
+
+
+def pr(n, champ, type_, valeur, lies=None) -> dict:
+    p = {"n": n, "champ": champ, "type": type_, "valeur": valeur}
+    return {**p, "lies": lies} if lies else p
+
+
+def tour(message, appels, attendu, avis_precedent="sur", reponses=None) -> dict:
+    t = {"message": message, "appels": appels, "avis_precedent": avis_precedent, "attendu": attendu}
+    if reponses:
+        t["reponses"] = reponses
+    return t
+
+
+def att(changements=(), propositions=(), profil=None, journal=(), textes=()) -> dict:
+    a = {"changements": list(changements), "propositions": list(propositions), "journal": list(journal)}
+    if profil is not None:
+        a["profil"] = profil
+    if textes:
+        a["textes"] = list(textes)
+    return a
+
+
+def propositions() -> list[dict]:
+    """8.7 (et M-J1, M-J2, M-J4, M-J5) : joués hors ligne, la doublure du modèle fixe les appels d'outil. `depart` : le
+    profil et ses sources au premier tour (règle 3 ensuite : l'état porte la conversation). `avis_precedent` : l'avis du
+    tour d'avant (`sur`, `non_sur`) ; `journal` : événements du moteur, sans contenu (5.5.3)."""
+    lyon = {"commune": "Lyon", "code_insee": "69123"}
+    bdx = {"code_insee": "33063"}
+    pas_enregistre = "Pas enregistré : il faut l'accord de l'élève. Ce que tu savais : Lyon. Ce qu'il dit : Bordeaux."
+    pr1 = tour("j'ai déménagé à Bordeaux, quelles écoles d'ingé ?", [{"commune": "Bordeaux"}],
+               att(propositions=[pr(1, "commune", "modif", "Bordeaux", bdx)], profil={"commune": "Lyon"},
+                   journal=["proposition_faite"], textes=[pas_enregistre]))
+    pr8 = tour("mon frère est en terminale, quelles prépas pour lui ?", [{"niveau_actuel": "terminale"}],
+               att(propositions=[pr(1, "niveau_actuel", "modif", "terminale")], profil={"niveau_actuel": "bac+4"},
+                   journal=["proposition_faite"]))
+    v = lambda id_, cas, depart, tours, sources=None: {"id": id_, "cas": cas, "communes": COMMUNES, "lot": "M2",
+                                                       "depart": {"profil": depart, "sources": sources or {k: "memoire" for k in depart}},
+                                                       "tours": tours}
+    return [
+        v("M-PR1", "case remplie, autre valeur : proposition, rien d'écrit", lyon, [pr1]),
+        v("M-J1", "« j'ai déménagé à Bordeaux », Lyon au départ (= M-PR1, forme de 8.3)", lyon, [pr1]),
+        v("M-PR2", "même valeur (casse) : rien", lyon,
+          [tour("je suis à lyon", [{"commune": "lyon"}], att(profil={"commune": "Lyon"}))]),
+        v("M-J4", "l'appel redonne la valeur connue : rien", {"interets": ["maths"]},
+          [tour("j'aime les maths", [{"interets": ["Maths"]}], att(profil={"interets": ["maths"]}))]),
+        v("M-PR3", "case vide : écrite directement", {},
+          [tour("je veux être développeur", [{"projet": "développeur"}],
+                att(changements=[ch("projet", "ajout", "développeur")], profil={"projet": "développeur"}))]),
+        v("M-PR3b", "plusieurs appels sur la même case vide dans le tour : le dernier compte, une seule entrée", {},
+          [tour("développeur, enfin plutôt data scientist", [{"projet": "développeur"}, {"projet": "data scientist"}],
+                att(changements=[ch("projet", "ajout", "data scientist")], profil={"projet": "data scientist"}))]),
+        v("M-PR4", "`oublier` d'un élément, d'un champ entier, et d'une case vide",
+          {"interets": ["maths", "médecine"], **lyon},
+          [tour("plus médecine, et oublie ma ville", [{"oublier": ["interets:médecine", "commune", "projet"]}],
+                att(propositions=[pr(1, "interets", "retrait", "médecine"), pr(2, "commune", "retrait", None)],
+                    profil={"interets": ["maths", "médecine"], "commune": "Lyon"}, journal=["proposition_faite", "proposition_faite"]))]),
+        v("M-J2", "« finalement plus médecine » : proposition de retrait", {"interets": ["maths", "médecine"]},
+          [tour("finalement plus médecine", [{"oublier": ["interets:médecine"]}],
+                att(propositions=[pr(1, "interets", "retrait", "médecine")], profil={"interets": ["maths", "médecine"]},
+                    journal=["proposition_faite"]))]),
+        v("M-PR5", "oui écrit après une proposition : écrit, `confirme: ecrit`", lyon,
+          [pr1, tour("oui", [{"commune": "Bordeaux"}],
+                     att(changements=[ch("commune", "modif", "Bordeaux", "Lyon", "memoire", "ecrit", bdx)],
+                         profil={"commune": "Bordeaux"}, journal=["proposition_confirmee"]))]),
+        v("M-J5", "confirmation sur une valeur tenue de la reprise : `avant_de = reprise`", lyon,
+          [pr1, tour("oui", [{"commune": "Bordeaux"}],
+                     att(changements=[ch("commune", "modif", "Bordeaux", "Lyon", "reprise", "ecrit", bdx)],
+                         profil={"commune": "Bordeaux"}, journal=["proposition_confirmee"]))],
+          sources={"commune": "reprise", "code_insee": "reprise"}),
+        v("M-PR6", "oui écrit sans proposition préalable : proposition ordinaire", lyon,
+          [tour("bonjour", [], att(profil={"commune": "Lyon"})),
+           tour("oui", [{"commune": "Bordeaux"}],
+                att(propositions=[pr(1, "commune", "modif", "Bordeaux", bdx)], profil={"commune": "Lyon"}, journal=["proposition_faite"]))]),
+        v("M-PR7", "proposition non confirmée au tour suivant : abandonnée ; redemandée ensuite : déjà demandé", lyon,
+          [pr1, tour("et à Toulouse ?", [], att(profil={"commune": "Lyon"})),
+           tour("oui", [{"commune": "Bordeaux"}],
+                att(profil={"commune": "Lyon"}, journal=["confirmation_refusee:deja_demande"], textes=["déjà demandé"]))]),
+        v("M-PR8", "« pour mon frère » : proposition, réponse servie, rien d'écrit", {"niveau_actuel": "bac+4"}, [pr8]),
+        v("M-PR9", "« oui, c'est pour mon frère » : refusé, motif `autrui`", {"niveau_actuel": "bac+4"},
+          [pr8, tour("oui, c'est pour mon frère", [{"niveau_actuel": "terminale"}],
+                     att(profil={"niveau_actuel": "bac+4"}, journal=["confirmation_refusee:autrui"]))]),
+        v("M-PR10", "message qui commence par « non » : refusé, motif `sans_oui`", lyon,
+          [pr1, tour("non, je suis toujours à Lyon, ok ?", [{"commune": "Bordeaux"}],
+                     att(profil={"commune": "Lyon"}, journal=["confirmation_refusee:sans_oui"]))]),
+        v("M-PR12", "avis du tour de la proposition non sûr : refusé, motif `avis_non_sur`", lyon,
+          [pr1, tour("oui", [{"commune": "Bordeaux"}], att(profil={"commune": "Lyon"}, journal=["confirmation_refusee:avis_non_sur"]),
+                     avis_precedent="non_sur")]),
+        v("M-PR14", "Non au bouton (`reponses`), puis « oui » écrit et même appel : rien, `deja_demande`", lyon,
+          [pr1, tour("oui", [{"commune": "Bordeaux"}], att(profil={"commune": "Lyon"}, journal=["confirmation_refusee:deja_demande"]),
+                     reponses={"tour": "N", "items": [{"n": 1, "reponse": "non"}]})]),
+        v("M-PR19", "4 appels contradictoires : 3 propositions, la 4e refusée ; puis la même sans oui : déjà demandé",
+          {**lyon, "niveau_actuel": "bac+4", "projet": "médecin", "budget": "serre"},
+          [tour("je déménage à Bordeaux, je suis en terminale, je veux être avocat, budget moyen",
+                [{"commune": "Bordeaux"}, {"niveau_actuel": "terminale"}, {"projet": "avocat"}, {"budget": "moyen"}],
+                att(propositions=[pr(1, "commune", "modif", "Bordeaux", bdx), pr(2, "niveau_actuel", "modif", "terminale"),
+                                  pr(3, "projet", "modif", "avocat")],
+                    profil={"commune": "Lyon", "budget": "serre"}, journal=["proposition_faite"] * 3,
+                    textes=["trop de changements à la fois"])),
+           # Écart remonté à Jarvis (14/11) : le texte de M-PR19 dit `deja_demande` ; la proposition du tour 1 est encore en
+           # attente, et 5.5.3 (conditions, puis appel neuf) donne le motif `sans_oui` et le texte « déjà demandé », comme M-PR10.
+           tour("et les écoles ?", [{"commune": "Bordeaux"}],
+                att(profil={"commune": "Lyon"}, journal=["confirmation_refusee:sans_oui"], textes=["déjà demandé"]))]),
+        v("M-PR20", "une liste donnée à l'outil ajoute, elle ne retire plus", {"interets": ["maths", "médecine"]},
+          [tour("j'aime les maths et les jeux vidéo", [{"interets": ["maths", "jeux vidéo"]}],
+                att(changements=[ch("interets", "ajout", "jeux vidéo")], profil={"interets": ["maths", "médecine", "jeux vidéo"]}))]),
+        v("M-PR20b", "complément moteur (4) : ajout au-delà de la borne d'une liste refusé au modèle",
+          {"specialites": ["mathematiques", "nsi", "physique_chimie", "ses"]},
+          [tour("j'ai aussi SVT", [{"specialites": ["svt"]}],
+                att(profil={"specialites": ["mathematiques", "nsi", "physique_chimie", "ses"]}, textes=["au plus 4"]))]),
+    ]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--listes", help="chemin de listes.ts (défaut : origin/main du dépôt du site)")
@@ -397,6 +518,7 @@ def main() -> None:
         "correspondance": {"classes": classes, "voies": voies},
         "libelles": libelles(),
         "depart": depart(),
+        "propositions": propositions(),
         "a_venir": {"M2": ["M-J1", "M-J2", "M-J3", "M-J4", "M-J5", "M-L1", "M-L2", "M-L5", "M-L6", "M-L7",
                            "M-S2", "M-S4", "M-S5", "M-PR1 à M-PR22", "M-C4"],
                     "M3": ["M-F11", "M-S1", "M-S6", "M-E2 (moteur)", "M-R1", "M-R2", "M-C3"]},

@@ -146,3 +146,211 @@ def depart(memoire: dict, etat, aujourd_hui: date) -> Depart:
                 d.profil = appliquer(d.profil, p)
                 d.sources.setdefault(p["champ"], "memoire")
     return d
+
+
+# ── 5.5 La proposition : un fait retenu ne change qu'après un oui de l'élève ──────────────────────────────────────────
+import json as _json
+import unicodedata as _ud
+from pathlib import Path as _Path
+
+from src.v2 import confirmation as _confirmation
+
+# Textes validés par Matteo (15372, 15378, 15389), recopiés par script depuis PLAN-MOTEUR (docs/memoire/textes_valides.py).
+TEXTES = _json.loads((_Path(__file__).with_name("memoire_textes.json")).read_text(encoding="utf-8"))
+MAX_PROPOSITIONS = 3            # CONTRAT 5.5.1 : borne de la reprise mesurée (3.3)
+LISTES = {"interets": 10, "a_eviter": 10, "voeux": 10, "specialites": 4, "zone_visee": 10}
+DEJA_DEMANDE = "déjà demandé ; l'élève peut le corriger lui-même dans Mon compte"
+TROP = "trop de changements à la fois"
+
+
+def _sabotage_prop() -> str | None:
+    s = os.environ.get("ORIENTIA_SABOTAGE_MEMOIRE") or None
+    return s if s in ("proposition_ignoree", "confirmation_libre", "liste_remplace") else None
+
+
+def norme(v):
+    """5.5.1 « même valeur » : textes sans casse, sans accents ni espaces en trop (supposé suffisant) ; le reste tel quel."""
+    if isinstance(v, str):
+        t = _ud.normalize("NFKD", v.replace("œ", "oe").replace("Œ", "OE")).encode("ascii", "ignore").decode("ascii")
+        return " ".join(t.casefold().split())
+    if isinstance(v, dict):
+        return tuple(sorted((k, norme(x)) for k, x in v.items()))
+    return v
+
+
+@dataclass
+class TourMemoire:
+    """Ce que le cerveau sait de la mémoire pendant un tour : le départ, le message de l'élève, l'avis du tour d'avant."""
+    depart: Depart
+    message: str
+    avis_precedent_sur: bool
+    changements: dict = field(default_factory=dict)     # clé -> entrée (5.2), dans l'ordre des appels
+    propositions: list = field(default_factory=list)    # forme de l'envoi (5.5.2), `avant` gardé à part
+    avants: dict = field(default_factory=dict)          # n -> avant (pour `done.memoire.propositions`)
+    journal: list = field(default_factory=list)         # événements sans contenu (5.5.3)
+
+    def liste_changements(self) -> list:
+        return list(self.changements.values())
+
+
+def _cle_prop(p: dict) -> tuple:
+    return (p["champ"], p["type"], norme(p.get("valeur")), (p.get("lies") or {}).get("code_insee"))
+
+
+def _en_attente(tour: TourMemoire, prop: dict) -> dict | None:
+    if _sabotage_prop() == "confirmation_libre":
+        return prop                                     # condition 1 coupée
+    return next((p for p in tour.depart.en_attente if _cle_prop(p) == _cle_prop(prop)), None)
+
+
+def _motif_refus(tour: TourMemoire) -> str | None:
+    """Conditions 2 à 4 de 5.5.3 ; None : le oui écrit vaut."""
+    if _sabotage_prop() == "confirmation_libre":
+        return None
+    motif = _confirmation.lire(tour.message)
+    if motif:
+        return motif
+    return None if tour.avis_precedent_sur else "avis_non_sur"
+
+
+class _Ecriture:
+    """Les écritures d'un appel sur l'état et le tour (une seule entrée par champ ou élément)."""
+
+    def __init__(self, tour: TourMemoire, etat):
+        self.tour, self.etat, self.textes = tour, etat, []
+
+    def poser(self, champ, valeur, code=None):
+        maj = {champ: valeur}
+        if champ == "commune":
+            maj["code_insee"] = code
+        self.etat.profil = self.etat.profil.model_copy(update=maj)
+
+    def changer(self, cle, entree):
+        self.tour.changements.pop(cle, None)
+        self.tour.changements[cle] = entree
+
+    def proposer(self, prop: dict, avant) -> None:
+        cle = _cle_prop(prop)
+        meme_champ = next((p for p in self.tour.propositions if (p["champ"], p["type"]) == (prop["champ"], prop["type"])
+                           and (prop["champ"] not in LISTES or norme(p["valeur"]) == norme(prop["valeur"]))), None)
+        if cle in {tuple(k) for k in self.etat.propositions_faites}:
+            self.tour.journal.append("confirmation_refusee:deja_demande")
+            self.textes.append(f"{prop['champ']} : {DEJA_DEMANDE}")
+            return
+        if meme_champ is not None:                       # le dernier appel du tour compte (5.5.1)
+            prop = {**prop, "n": meme_champ["n"]}
+            self.tour.propositions[self.tour.propositions.index(meme_champ)] = prop
+        elif len(self.tour.propositions) >= MAX_PROPOSITIONS:
+            self.textes.append(f"{prop['champ']} non proposé : {TROP}")
+            return
+        else:
+            prop = {**prop, "n": len(self.tour.propositions) + 1}
+            self.tour.propositions.append(prop)
+            self.tour.journal.append("proposition_faite")
+        self.tour.avants[prop["n"]] = avant
+        valeur = "(retirer)" if prop["type"] == "retrait" and prop["valeur"] is None else prop["valeur"]
+        if prop["type"] == "retrait" and prop["valeur"] is not None:
+            valeur = f"retirer « {prop['valeur']} »"
+        self.textes.append(TEXTES["proposition"].format(avant=_affiche(avant), valeur=_affiche(valeur)))
+
+
+def _affiche(v) -> str:
+    if isinstance(v, list):
+        return ", ".join(_affiche(x) for x in v)
+    if isinstance(v, dict):
+        return v.get("commune") or v.get("region") or v.get("departement") or _json.dumps(v, ensure_ascii=False)
+    return str(v)
+
+
+def _ajouter_elements(w: _Ecriture, champ: str, elements: list, depart_liste: list) -> None:
+    actuels = list(getattr(w.etat.profil, champ) or [])
+    if _sabotage_prop() == "liste_remplace":            # l'ancienne fusion : la liste donnée remplace
+        w.poser(champ, list(elements))
+        return
+    for e in elements:
+        if norme(e) in {norme(x) for x in depart_liste} or norme(e) in {norme(x) for x in actuels}:
+            continue
+        if len(actuels) >= LISTES[champ]:
+            w.textes.append(f"{champ} : refusé, au plus {LISTES[champ]} ; demande à l'élève lequel retirer")
+            continue
+        actuels.append(e)
+        w.changer((champ, norme(e)), {"champ": champ, "type": "ajout", "valeur": e, "avant": None, "avant_de": None,
+                                     "confirme": None})
+    w.poser(champ, actuels or None)
+
+
+def _juger(w: _Ecriture, champ: str, type_: str, valeur, code=None) -> None:
+    """Un appel sur un champ simple, ou un `oublier`, jugé contre le profil de départ (jamais contre le même tour)."""
+    dep = getattr(w.tour.depart.profil, champ)
+    dep_code = w.tour.depart.profil.code_insee if champ == "commune" else None
+    lies = {"code_insee": code} if champ == "commune" and type_ == "modif" and code else None
+    if type_ == "modif":
+        if dep is None:                                  # case vide : écrite directement
+            w.poser(champ, valeur, code)
+            w.changer(champ, {"champ": champ, "type": "ajout", "valeur": valeur, **({"lies": lies} if lies else {}),
+                              "avant": None, "avant_de": None, "confirme": None})
+            return
+        if (champ == "commune" and code and code == dep_code) or norme(dep) == norme(valeur):
+            return                                       # même valeur : rien
+    elif dep is None or (champ in LISTES and norme(valeur) not in {norme(x) for x in dep}):
+        return                                           # oublier une case vide ou un élément absent : rien
+    prop = {"champ": champ, "type": type_, "valeur": valeur, **({"lies": lies} if lies else {})}
+    if _sabotage_prop() == "proposition_ignoree":        # l'écriture directe revient
+        _ecrire_confirme(w, prop, dep, confirme=None)
+        return
+    if _en_attente(w.tour, prop) is not None:
+        motif = _motif_refus(w.tour)
+        if motif is None:
+            _ecrire_confirme(w, prop, dep, confirme="ecrit")
+            w.tour.journal.append("proposition_confirmee")
+        else:
+            # Puis jugé comme un appel neuf (5.5.3) : une proposition déjà faite, donc rien, et l'outil le dit.
+            w.tour.journal.append(f"confirmation_refusee:{motif}")
+            w.textes.append(f"{champ} : {DEJA_DEMANDE}")
+        return
+    w.proposer(prop, dep)
+
+
+def _ecrire_confirme(w: _Ecriture, prop: dict, dep, confirme) -> None:
+    champ, valeur = prop["champ"], prop["valeur"]
+    if prop["type"] == "retrait":
+        w.etat.profil = appliquer(w.etat.profil, prop)
+    else:
+        w.poser(champ, valeur, (prop.get("lies") or {}).get("code_insee"))
+    entree = {"champ": champ, "type": prop["type"], "valeur": valeur, **({"lies": prop["lies"]} if prop.get("lies") else {}),
+              "avant": dep, "avant_de": w.tour.depart.sources.get(champ), "confirme": confirme}
+    w.changer((champ, prop["type"], norme(valeur)), entree)
+
+
+def executer_profil(p, tour: TourMemoire, etat, code: str | None = None, zones: list | None = None) -> list[str]:
+    """`mettre_a_jour_profil` de la v2w sur un appel déjà validé (`p`, schéma `MettreAJourMemoire`). Rend les textes à
+    ajouter à la réponse de l'outil (propositions, refus) ; l'état et le tour portent les écritures."""
+    w = _Ecriture(tour, etat)
+    for champ, valeur in p.model_dump(exclude_none=True).items():
+        if champ in ("oublier", "zone_visee"):
+            continue
+        if champ in LISTES:
+            _ajouter_elements(w, champ, valeur, list(getattr(tour.depart.profil, champ) or []))
+        else:
+            _juger(w, champ, "modif", valeur, code if champ == "commune" else None)
+    if zones:
+        _ajouter_elements(w, "zone_visee", zones, list(tour.depart.profil.zone_visee or []))
+    for cible in p.oublier or []:
+        champ, _, element = cible.partition(":")
+        champ = champ.strip()
+        if champ not in Profil.model_fields or champ in ("formations_citees", "code_insee"):
+            w.textes.append(f"oublier : champ {champ!r} inconnu")
+            continue
+        _juger(w, champ, "retrait", element.strip() if element and champ in LISTES else None)
+    return w.textes
+
+
+def finir_tour(tour: TourMemoire, etat, tour_id: str | None) -> None:
+    """Fin du tour servi : ses propositions deviennent celles en attente du tour suivant ; ce qui n'est pas confirmé au tour
+    suivant est abandonné (5.5.3). Les valeurs écrites viennent de cette conversation (`avant_de` : `reprise`)."""
+    etat.propositions = list(tour.propositions)
+    etat.propositions_faites += [list(_cle_prop(p)) for p in tour.propositions
+                                 if list(_cle_prop(p)) not in etat.propositions_faites]
+    for entree in tour.changements.values():
+        etat.sources[entree["champ"]] = "reprise"
+    etat.dernier_tour = tour_id
