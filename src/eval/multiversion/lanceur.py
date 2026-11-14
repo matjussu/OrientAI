@@ -35,10 +35,12 @@ BANCS = {
     "g5": REPO / "docs/cerveau/etape5/gate_g5/conversations_g5.json",
     # Familles neuves du lot v2 (ordre 2026-10-13-1305), attendus écrits avant le run : docs/v2/banc/REGLE-banc-v2j.md.
     "lot_v2": REPO / "docs/v2/banc/banc_lot_v2.json",
+    # Mesure de fin de la mémoire (PLAN-MOTEUR 8, sélection validée par Jarvis le 14/11), générée par mesure_fin.py.
+    "mesure_fin": REPO / "docs/memoire/bancs/mesure_fin.json",
 }
 # sha256 fixés au protocole (section 3) : un banc modifié n'est pas le même instrument.
 BANCS_SHA = {"vertical": "f467374be3d7", "lot0": "5b268bf34d91", "gatef": "5c78dc6e9001", "g6": "8fd481c6aeca",
-             "g5": "478edc71a643", "lot_v2": "a1efb73e2b55"}
+             "g5": "478edc71a643", "lot_v2": "a1efb73e2b55", "mesure_fin": "2a0b2f59daca"}
 RESULTATS = REPO / "results/multiversion"
 PLAFONDS_USD = {"openai": 9.5, "mistral": 8.0}  # protocole v0.3, plafond OpenAI date du 25/09 12h04
 
