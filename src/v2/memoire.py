@@ -192,6 +192,8 @@ class TourMemoire:
     liste_pleine: bool = False
     liste_ajouts: list = field(default_factory=list)
     liste_retraits: list = field(default_factory=list)
+    liste_offerte: bool = False                         # `ma_liste` dans le catalogue du tour (5.5.5, D5)
+    resumes: list = field(default_factory=list)         # résumés reçus, pour la 2e ligne du bloc de la consigne
 
     def liste_changements(self) -> list:
         return list(self.changements.values())

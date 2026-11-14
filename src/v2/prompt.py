@@ -34,6 +34,10 @@
   puce « selon l'université », l'exception des métiers cités par une université, la désignation d'une fiche du site).
   Nom donné par Jarvis le 30/10 (la v9 existe sur la branche de Claudette 2). Validée par Matteo le 30/10 (13863,
   relayé par Jarvis : les 4 changements, diff v8 -> v10).
+- v11 : mémoire de l'élève, version v2w, ordre 2026-11-14-1900 (`docs/cerveau/v2/prompt_conseiller_v11.txt`, écrit par
+  `docs/cerveau/v2/v11_depuis_v10.py` depuis la v10 à l'octet : trois puces sous la règle de la l.57, lues dans
+  `src/v2/memoire_textes.json`, recopiées par script depuis PLAN-MOTEUR 3.2). Puces validées par Matteo (15372, 15378).
+  Le fichier lui-même (sha ci-dessous) reste à comparer par Jarvis au texte validé.
 """
 from __future__ import annotations
 
@@ -47,7 +51,7 @@ CHEMINS = {"v0": DOSSIER / "etape3/prompt_conseiller_v0.txt", "v1": DOSSIER / "e
            "v4": DOSSIER / "forme/prompt_conseiller_v4.txt", "v5": DOSSIER / "metiers/prompt_conseiller_v5.txt",
            "v6": DOSSIER / "metiers/prompt_conseiller_v6.txt", "v7": DOSSIER / "v2/prompt_conseiller_v7.txt",
            "v7.1": DOSSIER / "v2/prompt_conseiller_v7_1.txt", "v8": DOSSIER / "v2/prompt_conseiller_v8.txt",
-           "v10": DOSSIER / "v2/prompt_conseiller_v10.txt"}
+           "v10": DOSSIER / "v2/prompt_conseiller_v10.txt", "v11": DOSSIER / "v2/prompt_conseiller_v11.txt"}
 # sha256 du FICHIER validé (octets), celui que Jarvis a comparé à la pièce jointe reçue par Matteo (cmp identique).
 VALIDES = {"v1": "145f0dd5a53c7b91b3393d0c111a795345125aba1a1641dc2559f14943e02352",
            "v2": "7df9873cc206db5eac610608993a4759947f9e3edf1a414a351caf4c83a7fde6",
@@ -58,7 +62,8 @@ VALIDES = {"v1": "145f0dd5a53c7b91b3393d0c111a795345125aba1a1641dc2559f14943e023
            "v7": "2bd4e134727df984d8d586eca1f06e9cf43ff7115f8ec5f0ddef778495b65f43",
            "v7.1": "e1c46652af9e684381b79b3e5e96169114701045a2925ff6f4a76df9d6ae65f1",
            "v8": "6cc3df7891b47eb46a9f7409395549301f383bd70462cebb685cee483184eec1",
-           "v10": "8c50fd5d24421a0c44b8979fb21acfe588c21c4dac5da62f23d7b3dac7c192b6"}
+           "v10": "8c50fd5d24421a0c44b8979fb21acfe588c21c4dac5da62f23d7b3dac7c192b6",
+           "v11": "b76f2e49189ea79747a4d71368e0ce15714f223e36652d6bea65345c2e961ee3"}
 
 
 class PromptModifie(RuntimeError):
@@ -98,7 +103,7 @@ def note_date(jour) -> str:
 EMPLACEMENT_PERIMETRE = "{{PERIMETRE}}"
 
 
-def systeme(profil: dict, version: str = "v1", perimetre: str | None = None) -> str:
+def systeme(profil: dict, version: str = "v1", perimetre: str | None = None, memoire: dict | None = None) -> str:
     """v8 : `perimetre` remplit l'emplacement {{PERIMETRE}} (phrase calculée depuis la base) ; un prompt qui porte
     l'emplacement refuse de se rendre sans elle, et une phrase donnée à un prompt sans emplacement est refusée aussi."""
     bloc = json.dumps(profil, ensure_ascii=False) if profil else "(vide : l'élève n'a encore rien dit de lui)"
@@ -107,4 +112,32 @@ def systeme(profil: dict, version: str = "v1", perimetre: str | None = None) -> 
         raise ValueError(f"prompt {version} : emplacement du périmètre et phrase de périmètre ne vont pas ensemble")
     if perimetre is not None:
         texte = texte.replace(EMPLACEMENT_PERIMETRE, perimetre)
-    return f"{texte}\n\nProfil de l'élève, tel qu'enregistré dans cette conversation : {bloc}"
+    if memoire is None:
+        return f"{texte}\n\nProfil de l'élève, tel qu'enregistré dans cette conversation : {bloc}"
+    return f"{texte}\n\n{bloc_memoire(profil, memoire)}"
+
+
+def _jour_et_mois(iso: str) -> str:
+    a, m, j = (int(x) for x in iso[:10].split("-"))
+    return f"{'1er' if j == 1 else j} {MOIS[m - 1]}"
+
+
+def bloc_memoire(profil: dict, memoire: dict) -> str:
+    """v2w : le bloc de mémoire validé tel quel par Matteo (15389, PLAN-MOTEUR 3.1), lu dans `src/v2/memoire_textes.json`.
+    Ligne 1 toujours ; ligne 2 s'il y a des résumés ; ligne 3 s'il y a une proposition en attente. Puis Ma liste, si elle
+    est offerte (PLAN-MOTEUR 4 bis). `memoire` : `resumes` [{date, texte}], `en_attente` [(champ, avant, valeur)],
+    `liste` [(nom, id)]."""
+    from src.v2.memoire import TEXTES
+    l1, l2, l3 = TEXTES["bloc"]
+    vu = json.dumps(profil, ensure_ascii=False) if profil else "(vide : l'élève n'a encore rien dit de lui)"
+    lignes = [l1.replace("{profil JSON}", vu)]
+    if memoire.get("resumes"):
+        tete = l2.split(" : ", 1)[0]
+        lignes.append(f"{tete} : " + " ; ".join(f"{_jour_et_mois(r['date'])} : {r['texte']}" for r in memoire["resumes"]))
+    if memoire.get("en_attente"):
+        gabarit = l3.split(" : {champ}", 1)
+        entrees = " ; ".join(f"{c} : {a} devient {v}" for c, a, v in memoire["en_attente"])
+        lignes.append(f"{gabarit[0]} : {entrees}" + gabarit[1].split("{valeur}", 1)[1])
+    if memoire.get("liste"):
+        lignes.append("Ma liste de l'élève : " + " ; ".join(f"{n} [[{i}]]" for n, i in memoire["liste"]))
+    return "\n".join(lignes)

@@ -878,7 +878,7 @@ def test_health_ajoute_en_dernier(monkeypatch):
 
 def test_src_v2_inchange():
     """La garantie de ce lot : aucune ligne de `src/v2`, donc le cerveau mesuré reste servi."""
-    assert sv2.sha_src_v2() == sv2.ATTENDU_V2V["src_v2_sha"]
+    assert sv2.sha_src_v2() == sv2.ATTENDU["src_v2_sha"]
 
 
 # ─────────────────────────── La garde autour du vrai Pipeline, sans réseau ───────────────────────────

@@ -181,6 +181,8 @@ class EtatConversation:
     sources: dict = field(default_factory=dict)
     propositions_faites: list = field(default_factory=list)
     liste_ajoutes: list = field(default_factory=list)          # v2w : ajoutés à Ma liste par Claire dans la conversation
+    avis_surs: list = field(default_factory=list)              # v2w : tours dont l'avis est parti v2, sans sensible ni santé
+    tour_memoire: object = None                                 # v2w : contexte du tour en cours (src/v2/memoire.py)
 
 
 def noter_resultat(nom: str, res, etat: EtatConversation, fil: bool, metiers: bool) -> None:
@@ -386,7 +388,8 @@ class Pipeline:
                  horloge: Callable[[], float] = time.time, connaissance: bool = False, conversation: bool = False,
                  fil: bool = False, metiers: bool = False, sources_par_lien: bool = False, routeur_v2j: bool = False,
                  lecture_office: bool = False, date_du_jour: Callable[[], date] | None = None,
-                 compact: bool = False, plafond_sortie: int | None = None, verificateur: str = "actif"):
+                 compact: bool = False, plafond_sortie: int | None = None, verificateur: str = "actif",
+                 memoire: bool = False):
         from src.rag.scope_classifier import ScopeClassifier
         from src.v2.routeur import RouteurV2j
         self.client = client
@@ -420,6 +423,17 @@ class Pipeline:
         self.catalogue = catalogue(connaissance, conversation, fil, metiers, sources_par_lien, lot_v2=routeur_v2j,
                                    eco=getattr(self.outils, "perimetre", None) is not None, compact=compact,
                                    l4=getattr(self.outils, "l4", False))
+        # v2w (CONTRAT-memoire v1.4) : deux catalogues, figés chacun par le test du catalogue ; `ma_liste` n'est offert que
+        # mémoire allumée et liste lue (5.5.5, D5). Sans `memoire`, le catalogue de la v2v à l'octet.
+        if memoire and not getattr(self.outils, "memoire", False):
+            raise ValueError("memoire=True demande des outils dont activer_memoire a été appelé")
+        self.memoire = memoire
+        if memoire:
+            kw_cat = dict(lot_v2=routeur_v2j, eco=getattr(self.outils, "perimetre", None) is not None, compact=compact,
+                          l4=getattr(self.outils, "l4", False), memoire=True)
+            self.catalogue = catalogue(connaissance, conversation, fil, metiers, sources_par_lien, **kw_cat)
+            self.catalogue_liste = catalogue(connaissance, conversation, fil, metiers, sources_par_lien, **kw_cat, ma_liste=True)
+        self._catalogue_tour = None
         self.plafond_sortie = plafond_sortie
         if verificateur not in MODES_VERIFICATEUR:
             raise ValueError(f"verificateur={verificateur!r} inconnu ; connus : {', '.join(MODES_VERIFICATEUR)}")
@@ -442,7 +456,7 @@ class Pipeline:
 
     # appel au modèle, avec nouvelles tentatives (429 mesuré sur GLM au banc D : attente plus longue)
     def _appel(self, messages: list[dict], outils: bool, trace: dict, repli: bool = False):
-        kw = {"tools": self.catalogue, "tool_choice": "auto"} if outils else {}
+        kw = {"tools": self._catalogue_tour or self.catalogue, "tool_choice": "auto"} if outils else {}
         if self.reasoning_effort:
             kw["reasoning_effort"] = self.reasoning_effort
         plafond = (REPLI_SORTIE if repli else self.plafond_sortie) if self.plafond_sortie else None
@@ -674,8 +688,10 @@ class Pipeline:
         return vf.suites_non_adossees(texte, self.outils.lexique_masters, rendues)
 
     def repondre(self, message: str, etat: EtatConversation,
-                 on_etape: Callable[[dict], None] | None = None) -> dict:
+                 on_etape: Callable[[dict], None] | None = None, memoire: dict | None = None) -> dict:
         t0 = time.time()
+        if self.memoire:
+            self._ouvrir_memoire(message, etat, memoire or {})
         trace: dict = {"profil_avant": etat.profil.pour_le_modele(), "outils": [], "etapes": [], "appels_modele": [],
                        "brouillons": [], "verifications": [], "phrases_retirees": [], "plafond_atteint": False,
                        "latence_s": {}}
@@ -690,6 +706,51 @@ class Pipeline:
             raise
         finally:
             self._fin_tour = None
+            self._catalogue_tour = None
+
+    def _ouvrir_memoire(self, message: str, etat: EtatConversation, memoire: dict) -> None:
+        """v2w : profil de départ du tour (CONTRAT-memoire 4.1), puis le contexte de la mémoire pour l'outil et la consigne.
+        `memoire` : les blocs lus par `src/api/memoire.py` (valides, santé écartée), ou {} sans mémoire."""
+        from src.v2 import memoire as vm
+        jour = self.date_du_jour() if self.date_du_jour is not None else date_de_paris()
+        d = vm.depart(memoire, etat, jour)
+        etat.profil, etat.sources = d.profil, dict(d.sources)
+        offerte = (memoire.get("allumee") is True and memoire.get("liste") is not None) or vm._sabotage_prop() == "liste_sans_garde"
+        tour = vm.TourMemoire(d, message, etat.dernier_tour in etat.avis_surs, liste=list(memoire.get("liste") or []),
+                              liste_pleine=bool(memoire.get("liste_pleine")))
+        tour.liste_offerte, tour.resumes = offerte, list(memoire.get("resumes") or [])
+        etat.tour_memoire = tour
+        self._catalogue_tour = self.catalogue_liste if offerte else self.catalogue
+
+    def _contexte_memoire(self, etat: EtatConversation) -> dict | None:
+        """Ce que le bloc de mémoire de la consigne porte (PLAN-MOTEUR 3.1 et 4 bis)."""
+        tour = getattr(etat, "tour_memoire", None)
+        if not self.memoire or tour is None:
+            return None
+        from src.v2.memoire import _affiche
+        attente = []
+        for p in tour.depart.en_attente:
+            avant = getattr(tour.depart.profil, p["champ"], None)
+            valeur = "(retiré)" if p["type"] == "retrait" else p["valeur"]
+            attente.append((p["champ"], _affiche(p["valeur"] if p["type"] == "retrait" and p["valeur"] else avant), _affiche(valeur)))
+        liste = []
+        if tour.liste_offerte:
+            par_id = getattr(self.outils, "par_id", None) or {}
+            for i in tour.liste:
+                if i in par_id:                          # M-F8 : un identifiant absent de la base est ignoré
+                    liste.append((self._nom_formation(i), i))
+        return {"resumes": tour.resumes, "en_attente": attente, "liste": liste}
+
+    def _textes_eleve(self, etat: EtatConversation) -> list[str]:
+        """Ce que le vérificateur tient pour dit par l'élève. v2w (B407) : aussi ses messages repris par l'historique après
+        une perte d'état, sinon un chiffre dit avant la perte devient non adossé. Les valeurs du profil n'y sont pas : le
+        vérificateur ne lit que des pourcentages, des euros, des places et des effectifs (`chiffres`, mesuré le 14/11 :
+        « 14 de moyenne », « 80 km », « 16 en maths » ne sont pas des chiffres contrôlés), et le motif de B401 (PLAN-MOTEUR
+        3.3) ne tient donc pas."""
+        textes = list(etat.messages_eleve)
+        if self.memoire:
+            textes += [m.get("content") or "" for m in etat.historique if m.get("role") == "user"]
+        return textes
 
     def _repondre(self, message: str, etat: EtatConversation, on_etape: Callable[[dict], None] | None, trace: dict,
                   t0: float) -> dict:
@@ -709,7 +770,7 @@ class Pipeline:
 
         # 2. cerveau, puis 3. vérificateur : une réécriture (chiffres non adossés, mal nommés, absences), puis retrait
         t1 = time.time()
-        eleve = chiffres_eleve(etat.messages_eleve)
+        eleve = chiffres_eleve(self._textes_eleve(etat))
         try:
             final = self._cerveau(message, etat, eleve, trace, on_etape, historique)
         except Echeance as e:
@@ -725,7 +786,7 @@ class Pipeline:
         # v8 (lot 1 éco-gestion, B119) : la phrase de périmètre vient des outils, calculée depuis la base.
         perimetre = getattr(self.outils, "perimetre", None)
         systeme = prompts.systeme(etat.profil.pour_le_modele(), self.prompt,
-                                  perimetre.phrase() if perimetre is not None else None)
+                                  perimetre.phrase() if perimetre is not None else None, memoire=self._contexte_memoire(etat))
         if self.date_du_jour is not None:
             jour = self.date_du_jour()
             trace["date_du_jour"] = jour.isoformat()
@@ -958,7 +1019,7 @@ class Pipeline:
 
     def _fin(self, message: str, reponse: str, etat: EtatConversation, trace: dict, t0: float,
              court_circuit: bool = False) -> dict:
-        eleve = chiffres_eleve(etat.messages_eleve)
+        eleve = chiffres_eleve(self._textes_eleve(etat))
         vfin = verifier(reponse, etat.valeurs, eleve)
         vfin["mal_nommes"] = vf.mal_nommes(reponse, vfin["adosses"], etat.valeurs)
         vfin["absences"] = vf.absences(reponse) if vf.motif_incomplet(trace["outils"]) else []
