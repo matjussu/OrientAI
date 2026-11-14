@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Génère CONTRAT-memoire-vecteurs.json : les vecteurs partagés du contrat de la mémoire de l'élève (CONTRAT v1.4, section 8).
+"""Génère CONTRAT-memoire-vecteurs.json : les vecteurs partagés du contrat de la mémoire de l'élève (CONTRAT v1.5, section 8).
 
 Aucun vecteur n'est tapé à la main dans le contrat : ils sortent de ce script, copié à l'octet dans les deux dépôts (moteur :
 docs/memoire/, site : docs/memoire/), et rejoués par leurs tests. Un écart entre le texte du contrat et ces vecteurs est un
@@ -483,8 +483,8 @@ def propositions() -> list[dict]:
                                   pr(3, "projet", "modif", "avocat")],
                     profil={"commune": "Lyon", "budget": "serre"}, journal=["proposition_faite"] * 3,
                     textes=["trop de changements à la fois"])),
-           # Écart remonté à Jarvis (14/11) : le texte de M-PR19 dit `deja_demande` ; la proposition du tour 1 est encore en
-           # attente, et 5.5.3 (conditions, puis appel neuf) donne le motif `sans_oui` et le texte « déjà demandé », comme M-PR10.
+           # CONTRAT v1.5 : la proposition du tour 1 est encore en attente ; 5.5.3 (conditions, puis appel neuf) donne le
+           # motif `sans_oui` et le texte « déjà demandé », comme M-PR10.
            tour("et les écoles ?", [{"commune": "Bordeaux"}],
                 att(profil={"commune": "Lyon"}, journal=["confirmation_refusee:sans_oui"], textes=["déjà demandé"]))]),
         v("M-PR20", "une liste donnée à l'outil ajoute, elle ne retire plus", {"interets": ["maths", "médecine"]},
@@ -535,7 +535,7 @@ def main() -> None:
     classes, voies = correspondance(listes)
     sortie = {
         "_": "Généré par gen_vecteurs_memoire.py. Ne pas éditer à la main.",
-        "contrat": "v1.4",
+        "contrat": "v1.5",
         "sources": {"profil_py": sha((RACINE / "src/v2/profil.py").read_bytes()), "listes_ts": sha_listes, "base": sha_base},
         "bornes": {"memoire": BORNE, "resumes": 5, "resume_texte": 240, "liste": 30, "echeances": 3, "echeance_libelle": 160,
                    "echeance_source": 120, "reponses": 3, "propositions": 3, "formations_citees_reprise": 27,

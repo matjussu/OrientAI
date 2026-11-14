@@ -100,3 +100,31 @@ def test_b401_sans_objet_le_verificateur_ne_controle_ni_moyenne_ni_distance():
     from src.v2.verificateur import chiffres
     for phrase in ("Avec tes 14 de moyenne, tu peux viser", "à 80 km de chez toi", "14/20 de moyenne", "avec 16 en maths"):
         assert chiffres(phrase) == [], phrase
+
+
+@pytest.mark.parametrize("memoire", [
+    {"resumes": [], "en_attente": [], "liste": []},
+    {"resumes": [{"date": "2026-11-03", "texte": "Cherchait une licence de droit à Lille."}], "en_attente": [], "liste": []},
+    {"resumes": [{"date": "2026-11-12", "texte": "Hésitait entre deux BTS."}, {"date": "2026-11-01", "texte": "Visait Toulouse."}],
+     "en_attente": [("commune", "Lyon", "Bordeaux"), ("interets", "médecine", "(retiré)")], "liste": [("BUT GEA, IUT Rennes", "psup:1")]},
+])
+def test_le_gabarit_d_exemple_du_bloc_n_est_jamais_servi(memoire):
+    """Demande de Jarvis (re lot-done M2) : la 2e ligne validée porte un EXEMPLE (« 12 novembre : Cherchait un BUT
+    informatique près de Lyon [...] ; 5 novembre : ... »). Seul son début est un gabarit ; les vrais résumés le remplacent."""
+    from src.v2 import prompt
+    texte = prompt.systeme({"commune": "Lyon"}, "v11", "P", memoire=memoire)
+    for fuite in ("BUT informatique près de Lyon", "hésitait avec un BTS SIO", "5 novembre : ...", "{profil JSON}", "{champ}",
+                  "{avant}", "{valeur}"):
+        assert fuite not in texte, fuite
+    if memoire["resumes"]:
+        assert "Ses dernières conversations avec toi, résumées : " in texte
+        assert all(r["texte"] in texte for r in memoire["resumes"])
+    else:
+        assert "Ses dernières conversations" not in texte
+    assert ("En attente de sa réponse" in texte) is bool(memoire["en_attente"])
+
+
+def test_consigne_v11_servie_sans_exemple_ni_emplacement():
+    from src.v2 import prompt
+    assert "BUT informatique près de Lyon" not in prompt.TEXTES["v11"]
+    assert prompt.systeme({}, "v11", "P", memoire={"resumes": [], "en_attente": [], "liste": []}).count("Ce que tu sais de l'élève") == 1
