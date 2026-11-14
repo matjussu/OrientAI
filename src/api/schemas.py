@@ -106,6 +106,8 @@ class HealthResponse(BaseModel):
     billet: dict | None = None
     # Comptage et copies (ordre 2026-11-12-1319) : état de `ORIENTIA_RELECTURE` et présence du secret des copies. Dernier.
     relecture: dict | None = None
+    # Mémoire de l'élève (CONTRAT-memoire v1.4, 3.2) : état servi de `ORIENTIA_MEMOIRE` et présence du secret d'envoi. Dernier.
+    memoire: dict | None = None
 
 
 class V2Request(BaseModel):
@@ -116,6 +118,9 @@ class V2Request(BaseModel):
     question: str = Field(min_length=3, max_length=500)
     conversation_id: str = Field(pattern=r"^[A-Za-z0-9_-]{8,64}$")
     history: list[HistoryMessage] | None = Field(default=None, max_length=6)
+    # Mémoire de l'élève (CONTRAT-memoire v1.4, section 3), composée par le serveur du site. Toute valeur est acceptée ici :
+    # `src/api/memoire.py` la lit bloc par bloc, et une mémoire invalide ne coûte jamais un 422 (3.3).
+    memoire: Any = None
 
 
 class ErrorResponse(BaseModel):

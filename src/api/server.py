@@ -302,7 +302,14 @@ async def health() -> HealthResponse:
         budget=await asyncio.to_thread(_budget.sante),
         billet=_sante_billet(),
         relecture=_sante_relecture(),
+        memoire=_sante_memoire(),
     )
+
+
+def _sante_memoire() -> dict:
+    """Ce qui est servi : `on` sans comptage s'y lit `effectif` faux, avec son anomalie (CONTRAT-memoire 3.2)."""
+    from src.api.memoire import etat_memoire
+    return {**etat_memoire(), "secret": bool(os.environ.get("CLAIRIERE_MEMOIRE_SECRET"))}
 
 
 def _sante_relecture() -> dict:
