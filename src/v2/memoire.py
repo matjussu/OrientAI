@@ -356,9 +356,8 @@ def executer_profil(p, tour: TourMemoire, etat, code: str | None = None, zones: 
 
 
 # ── M5, relance R1 (RELANCES-partie-moteur, tranché par Matteo 15376 ; B408) ───────────────────────────────────────
-# BROUILLON, à valider par Matteo avant la fusion (texte de consigne neuf : ni dans la v11 ni dans le bloc validé 15389).
-ECHEANCE = ("Échéance proche pour cet élève : {libelle}, le {jour} ({source}). Si sa question touche à son orientation, "
-            "dis-le-lui en une phrase à la fin de ta réponse, une seule fois dans cette conversation ; sinon, n'en parle pas.")
+# Validée telle quelle par Matteo (15410), recopiée par script depuis PLAN-MOTEUR 3.1 ter dans memoire_textes.json.
+ECHEANCE = TEXTES["echeance"]
 JOURS = ("lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche")
 MOIS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre")
 

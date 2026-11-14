@@ -1,6 +1,6 @@
 """Lot M5, relance R1 (RELANCES-partie-moteur, Matteo 15376 ; B408) : l'échéance proche reçue du site entre dans le bloc de
-la consigne tant que Claire ne l'a pas dite, une fois par conversation. Texte de la ligne : BROUILLON, à valider par Matteo
-avant la fusion. Aucun modèle, aucune base."""
+la consigne tant que Claire ne l'a pas dite, une fois par conversation. Texte de la ligne validé par Matteo (15410).
+Aucun modèle, aucune base."""
 from __future__ import annotations
 
 from datetime import date
@@ -56,9 +56,7 @@ def test_sans_echeance_aucune_ligne():
     assert "Échéance proche" not in _consigne(p, etat)
 
 
-def test_texte_de_l_echeance_marque_brouillon():
-    """Condition de fusion de la v2w : ce texte doit être validé par Matteo, puis lu dans memoire_textes.json par script.
-    Ce test rougira quand la ligne passera dans les textes validés : il faudra alors le retirer, avec le marqueur."""
-    import inspect
-    assert "BROUILLON, à valider par Matteo" in inspect.getsource(vm)
-    assert "echeance" not in vm.TEXTES
+def test_texte_de_l_echeance_est_le_texte_valide():
+    """Validé tel quel par Matteo (15410), lu dans memoire_textes.json (recopié par script depuis PLAN-MOTEUR 3.1 ter)."""
+    assert vm.ECHEANCE is vm.TEXTES["echeance"]
+    assert vm.ECHEANCE.startswith("Échéance proche pour cet élève : {libelle}, le {jour} ({source}).")
