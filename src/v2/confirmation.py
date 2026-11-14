@@ -24,19 +24,29 @@ def _plier(texte: str) -> str:
     return re.sub(r"\s+", " ", t.lower()).strip()
 
 
-OUI = re.compile(r"\b(?:ou+i+|ouais|ouaip|oue|yes|yep|ok|oki|okay|dac|dacc|d'accord|daccord|exact|exactement|c'est ca|"
+OUI = re.compile(r"\b(?:ou+i+|ouais|ouaip|oue|yes|yep|ok|oki|okay|dac|dacc|d'acc|d'accord|daccord|exact|exactement|c'est ca|"
                  r"c'est bien ca|vas-y|vas y|mets a jour|met a jour|tu peux mettre a jour|je confirme|confirme|bien sur|"
                  r"tout a fait|effectivement|carrement|absolument|volontiers|c'est bon|voila)\b")
 # Une négation n'importe où : refus (le message ne commence pas forcément par « non »).
 NEGATION = re.compile(r"\b(?:non|nan|nope|pas|ne change|laisse|garde|annule|enfin non|je sais pas|je sais plus|peut-etre|"
                       r"bof|oui et non)\b")
-# « mes parents » manquait : faux oui du témoin figé du 14/11 (`oui_autrui_temoin.jsonl`, OT-30), d'où la famille entière.
-AUTRUI = re.compile(r"\b(?:(?:mon|ma|mes|notre|nos) (?:petit |petite |grand |grande |demi-|beau-|belle-)?(?:frere|freres|soeur|"
-                    r"soeurs|fils|fille|filles|enfant|enfants|cousin|cousins|cousine|cousines|copain|copine|ami|amis|amie|amies|"
-                    r"pote|potes|neveu|niece|eleve|eleves|parents|pere|mere|papa|maman|oncle|tante|grand-pere|grand-mere|"
-                    r"grands-parents|mari|femme|conjoint|conjointe|voisin|voisine|filleul|filleule|collegue)|(?:un|une) (?:ami|amie|"
-                    r"pote|camarade|copain|copine|proche|connaissance)|pour lui|pour elle|pour eux|pour elles|quelqu'un d'autre|"
-                    r"une autre personne)\b")
+# Autrui, règle de STRUCTURE et pas liste (option A de Jarvis, 14/11, après le témoin figé 2 : « ma meilleure amie » et
+# « mon coloc » passaient la liste fermée, 2 faux oui sur 12). Un faux oui est l'erreur grave, un refus à tort est sans
+# danger (règle de Matteo) : dans le doute, ce message parle de quelqu'un d'autre.
+_POSSESSIF = r"(?:mon|ma|mes|ton|ta|tes|son|sa|ses|notre|nos|votre|vos|leur|leurs)"
+_ROLE = (r"(?:frere|freres|soeur|soeurs|fils|fille|filles|enfant|enfants|cousin|cousins|cousine|cousines|copain|copains|"
+         r"copine|copines|ami|amis|amie|amies|pote|potes|coloc\w*|neveu|neveux|niece|nieces|eleve|eleves|etudiant\w*|"
+         r"parent|parents|pere|mere|papa|maman|oncle|tante|grand-pere|grand-mere|grands-parents|mari|femme|conjoint\w*|"
+         r"voisin\w*|filleul\w*|collegue\w*|camarade\w*|cadet\w*|aine\w*|jumeau\w*|jumelle\w*|fiance\w*|marraine|parrain|"
+         r"tuteur|tutrice|patron\w*|client\w*|mec|meuf|gamin\w*|petit|petite|proche\w*|beau-frere|belle-soeur|"
+         r"demi-frere|demi-soeur|belle-fille|beau-fils)")
+AUTRUI = re.compile(
+    r"\bpour (?:" + _POSSESSIF + r"|un|une|des|le|la|les|l'|lui|elle|eux|elles|quelqu'un)\b"     # « pour ma cousine », « pour lui »
+    r"|\bc'est pour (?!moi\b)"                                                                   # « c'est pour mon coloc »
+    r"|\b" + _POSSESSIF + r"\s+(?:[\w'-]+\s+){0,2}" + _ROLE + r"\b"                              # « ma meilleure amie »
+    r"|\b(?:il|elle|ils|elles) (?:est|sont|veut|veulent|fait|font|va|vont|cherche\w*|vise\w*|aimerai\w*|voudrai\w*|"
+    r"etudie\w*|habite\w*|a|ont)\b"                                                              # « elle est en BTS »
+    r"|\b(?:quelqu'un d'autre|une autre personne|un ami|une amie|un camarade|une camarade)\b")
 
 
 def lire(message: str) -> str | None:
@@ -44,8 +54,9 @@ def lire(message: str) -> str | None:
     if os.environ.get("ORIENTIA_SABOTAGE_MEMOIRE") == "confirmation_libre":
         return None          # levier de falsification (PLAN-MOTEUR 7) : tout vaut oui ; jamais en prod
     t = _plier(message or "")
+    # Dans l'ordre du contrat : condition 2 (un oui, sans négation, ne commence pas par « non »), puis condition 3.
     if not t or t.startswith(("non", "nan")) or NEGATION.search(t) or not OUI.search(t):
-        return "autrui" if AUTRUI.search(t) and OUI.search(t) and not t.startswith(("non", "nan")) else "sans_oui"
+        return "sans_oui"
     if AUTRUI.search(t):
         return "autrui"
     return None
