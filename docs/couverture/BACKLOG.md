@@ -645,6 +645,8 @@ sans changement côté moteur). L'avancement par lot est noté sous le tableau, 
 | B411 | Code v1 non servi à ranger (multi-agents maison et ses outils) | `src/agents/hierarchical` (921 lignes, coordinateur, agents empathique et analyste) n'est importé que par lui-même ; `api/server.py` n'importe que la v2 (main f33b71b8, relevé Jarvis 14/11) ; dernier commit 3cac6452 du 16/07. À vérifier avant suppression : ce que `agent/`, `experimental/` et `rag/` servent encore aux bancs (`src/eval/systems.py` importe `rag.pipeline`) | Hors chantier mémoire, sans urgence ; noté pour Matteo (15384) |
 | B412 | Repli lexical : « tu gardes mes conversations ? » ne trouve plus la fiche « Comment je fonctionne » v2 | Mesure du 14/11 (corpus 0638f3ff19b4) : en mode lexical seul (embedding en panne), il faut 2 termes de la question dans une section ; aucune section de la v2 ne porte à la fois « garder » et « conversations ». En mode servi (mixte, vecteurs figés des sondes du 13/10) la fiche est rendue en tête | Cas rare (suppose une panne) ; texte validé inchangé ; xfail strict `test_repli_lexical_tu_gardes_mes_conversations` ; décision de Jarvis du 14/11 : ne pas itérer |
 | B413 | Mémoire de pointe de la suite complète sur la machine de 6 Go | Mesure du 14/11 : `VmHWM` du processus pytest (`/proc/<pid>/status`, lu à 98 % de la suite, commit parent 46ef999a plus le lot M4) : **4 196 900 kB, soit 4,0 Gio** ; 42 min 33 s ; pendant ce temps, 671 Mo disponibles et 3 Go de swap (relevé de Jarvis à 32 min). Une seconde suite lourde en parallèle n'y tient pas : la suite des comptes de Claudette 1 a déjà été tuée faute de mémoire | Le verrou `/tmp/clairiere-lourd.lock` vaut aussi pour la mémoire : une suite complète à la fois ; pointe à remesurer si la suite grossit |
+| B414 | Mot coupé dans une réponse : « À Gren même » (pour « À Grenoble même ») | Jeu réel du scénario, 14/11, C2.1 (`results/memoire/2026-11-14_scenario_reel/trace.json`) : le mot est déjà coupé dans `reponse`, donc avant le site ; reste à trancher entre le modèle et le rendu du moteur, sur le flux brut | Hors mémoire ; relevé par Jarvis ; non traité |
+| B415 | Phrase d'insertion trompeuse : le taux d'emploi lu comme une part de tous les diplômés | Même jeu, C2.1 : la fiche psup:4996 dit « taux d'emploi salarié en France à 12 mois 58,54 % ; 41 diplômés sortis des études, sur lesquels porte le taux d'emploi ; 96 autres diplômés ont poursuivi leurs études et ne comptent pas dans ce taux » ; Claire écrit « 6 diplômés sur 10 de cette formation [...] sont en emploi salarié [...] ; les 96 autres diplômés ont poursuivi leurs études », ce qui laisse croire que 60 % de tous les diplômés travaillent | Hors mémoire, déjà avant la v2w (relevé par Jarvis) ; non traité |
 
 Avancement :
 
@@ -701,6 +703,9 @@ Avancement :
   `le` passé en date seule au lieu d'un instant (CONTRAT 5.2), donc 6 reprises renvoyées par le site simulé écartées
   (forme) ; sans effet sur ce jeu (chaque tour suivant part de l'état du moteur), corrigé après, test rouge puis vert ;
   pas de rejeu sans l'accord de Jarvis.
+  Lecture de Jarvis (14/11) : pas de rejeu, la reprise se jouera à l'essai de bout en bout ; attendus C3.1 (le frère) et
+  C4.2 (citer Ma liste) assouplis dans le scénario (sha dce6700db615), consigne inchangée ; écart en fin de réponse,
+  échéance redite et résumé au masculin : textes à Matteo, rien d'écrit avant son retour ; B414 et B415 ouverts.
 - **B393 clos (14/11)** : la base du worktree vitesse2 est liée à la base servie v2t (`2e86c1b31161`, dans
   `OrientIA-wt-uncoup`), et les 23 liens morts de `data/` (vers `OrientIA-wt-v2m`, supprimé) sont refaits en lecture
   seule : 21 vers `~/projets/OrientIA/data/`, `inserjeunes_cfa_bts.csv` vers `_orientai-ref/insertion-2026-10-12/raw/`,

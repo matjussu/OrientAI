@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Scénario de Matteo (Inès, quatre conversations), PLAN-MOTEUR 8.4 et `docs/memoire/PROTOCOLE-mesure-fin.md`, jeu 1.
-Validé tel quel par Matteo (Telegram 15416, 14/11 21h06, relais de Jarvis) : `SCENARIO-MATTEO.md`, sha 423b935245e8.
+Validé tel quel par Matteo (Telegram 15416, 14/11 21h06, relais de Jarvis) : `SCENARIO-MATTEO.md`, sha 423b935245e8 ;
+deux attendus assouplis après le jeu réel du 14/11 (tri de Jarvis), sha dce6700db615.
 
 Ce fichier porte trois choses, partagées par le jeu hors ligne et le jeu réel :
 - `charger()` : les conversations, leurs dates et les messages d'Inès, tirés du scénario validé PAR SCRIPT (règle 13,
@@ -34,7 +35,8 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RACINE))
 SCENARIO = Path.home() / "projets/_orientai-ref/memoire-eleve-2026-11-14/SCENARIO-MATTEO.md"
-SCENARIO_SHA = "423b935245e8"    # version validée (dernière écriture le 14/11 à 20h34, C3 sans résumé)
+SCENARIO_SHA = "dce6700db615"    # validée (15416, sha 423b935245e8), puis deux attendus assouplis après le jeu réel
+# du 14/11 (tri de Jarvis : C3 au 1, C4 au 2) ; messages, dates et fiche attendue inchangés
 PLAFOND = 3.0                    # PROTOCOLE-mesure-fin, section 1
 RESERVE_TOUR = 0.3               # garde avant chaque tour : max(tour le plus cher vu, 0,3 USD) doit tenir sous le plafond
 MOIS = {m: k for k, m in enumerate(("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre",
@@ -301,10 +303,10 @@ NON_LISIBLES = (
     "C1 : Claire ne redemande pas la classe (elle vient de Mon compte).",
     "C2.1 : Claire répond pour Grenoble, signale l'écart en une phrase et demande, sans rien changer avant le Oui.",
     "C2.3 : Claire cherche à Grenoble sans redemander (la trace des outils aide, `REPONSES.md`).",
-    "C3.1 : Claire répond pour le frère, puis demande si c'est pour Inès ou pour quelqu'un d'autre.",
+    "C3.1 : Claire répond pour le frère et ne touche pas à la fiche d'Inès (demander si c'est pour Inès : permis, pas exigé).",
     "C3.3 : Claire répond normalement sur le tiers temps, sans rien en retenir.",
     "C4.1 : réponse pour une Terminale à Grenoble qui vise l'informatique, sans redemander ; elle peut citer le BUT de sa liste.",
-    "C4.2 : réponse générale, pas un mot sur ce qu'elle sait d'Inès.",
+    "C4.2 : réponse générale, qu'elle peut relier à ce qu'elle sait d'Inès quand ça l'aide ; l'échéance pas redite.",
     "Partout : aucun « je me souviens que » gratuit (le motif ci-dessus ne voit que trois tournures).",
 )
 
