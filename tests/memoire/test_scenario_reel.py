@@ -104,6 +104,22 @@ def test_arret_au_premier_tour_si_l_artefact_manque(appels):
     assert len([x for x in sortie["tours"] if x["genre"] == "message"]) == 1
 
 
+def test_cout_non_mesure_arrete_au_premier_tour(appels, monkeypatch):
+    v = _v2w()
+    vrai = v.ask
+    monkeypatch.setattr(v, "ask", lambda *a, **k: {**vrai(*a, **k), "cout_facture_usd": None})
+    sortie = sr.jouer(v, sr.charger(), sr.Site())
+    assert "non mesuré" in sortie["arret"]
+    assert len([x for x in sortie["tours"] if x["genre"] == "message"]) == 1
+
+
+def test_rapport_et_reponses_s_ecrivent(appels):
+    sortie = sr.jouer(_v2w(), sr.charger(), sr.Site())
+    r, rep = sr.rapport(sortie, {"version": "doublure"}), sr.reponses(sortie)
+    assert "non lisibles" in r and "C2.1" in r
+    assert rep.count("Réponse de Claire") == 10 and "Oui, jusqu'au jeudi 11 mars 2027." in rep
+
+
 def test_plafond_arrete_avant_le_tour(appels):
     sortie = sr.jouer(_v2w(), sr.charger(), sr.Site(), plafond=0.2)     # sous la réserve de 0,3 USD : aucun tour
     assert sortie["arret"].startswith("plafond") and not sortie["tours"]

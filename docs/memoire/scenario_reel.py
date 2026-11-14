@@ -192,14 +192,18 @@ def jouer(v, convs: list[dict], site: Site, controler=None, resumer=None, plafon
             memoire = site.composer(conv, jour)
             ligne["resumes_recus"] = [x["date"] for x in memoire.get("resumes") or []]
             r = v.ask(texte, [], conversation=conv, memoire=memoire)
-            cout = r.get("cout_facture_usd") or 0.0
+            cout = r.get("cout_facture_usd")
+            inconnu = cout is None
+            cout = cout or 0.0
             etat = v.service.memoire.etat(conv)
             tour = etat.tour_memoire
             lecture = mem.lire(memoire, classe="gratuit", avec_billet=True)
             sensible = bool(tour is not None and tour.sensible)
             sante_conv = sante_conv or touche_la_sante(texte)
             if mem.doit_envoyer(lecture, tour, 200, sensible, False):
-                cout_controle = controler(tour, etat) or 0.0
+                cout_controle = controler(tour, etat)
+                inconnu = inconnu or cout_controle is None
+                cout_controle = cout_controle or 0.0
                 cout += cout_controle
                 ligne["controle_usd"] = cout_controle
                 corps = json.loads(mem.corps_envoi(etat.dernier_tour, jour.isoformat(), tour, etat.profil.model_dump()))
@@ -211,6 +215,10 @@ def jouer(v, convs: list[dict], site: Site, controler=None, resumer=None, plafon
                          profil_avant=r["trace"].get("profil_avant"), outils=r["trace"].get("outils"))
             dernier = {"memoire": r["trace"].get("memoire") or {}}
             tours.append(ligne)
+            if inconnu:
+                # Un coût non mesuré passerait sous le plafond sans être compté : arrêt (garde ajouté avant le réel, 14/11).
+                arret = f"C{c['n']}.{k} : coût non mesuré (None), arrêt avant le tour suivant"
+                break
             manque = v.arret([{"id": f"C{c['n']}", "turn": k, "avec_memoire": True, "trace": r["trace"]}])
             if manque:
                 arret = manque
@@ -226,6 +234,9 @@ def jouer(v, convs: list[dict], site: Site, controler=None, resumer=None, plafon
             if resume:
                 site.resumes.insert(0, {"date": jour.isoformat(), "texte": resume})
             tours.append({"conversation": c["n"], "genre": "resume", "texte": resume, "cout_usd": cout or 0.0})
+            if cout is None:
+                arret = f"résumé de C{c['n']} : coût non mesuré (None)"
+                break
         else:
             tours.append({"conversation": c["n"], "genre": "resume", "texte": None, "cout_usd": 0.0,
                           "raison": "conversation marquée santé : aucun résumé"})
@@ -275,12 +286,52 @@ def rapport(sortie: dict, regle: dict) -> str:
               "## Attendus lisibles dans la trace", "", "| Attendu | Tenu | Détail |", "|---|---|---|"]
     for a, ok, d in lire_attendus(sortie):
         lignes.append(f"| {a} | {'oui' if ok else ('non lu' if ok is None else 'NON')} | {d.replace('|', '/')[:200]} |")
-    lignes += ["", "Non joué ici (en attente du lot 3 de Claudette 1) : la réception par le vrai site, la signature, le 409 et "
-               "le 410 du bouton côté site. Les mots de Claire se relisent dans `trace.json` (réponses complètes).", "",
-               "## Réponses", ""]
+    lignes += ["", "## Attendus non lisibles dans la trace (relecture des mots, `REPONSES.md`)", "",
+               *[f"- {x}" for x in NON_LISIBLES], "",
+               "Non joué ici (en attente du lot 3 de Claudette 1) : la réception par le vrai site, la signature, le 409 et "
+               "le 410 du bouton côté site. Non joué non plus : le classement santé de l'avis (tour non sensible compté sûr)."]
+    return "\n".join(lignes) + "\n"
+
+
+NON_LISIBLES = (
+    "C1 : Claire ne redemande pas la classe (elle vient de Mon compte).",
+    "C2.1 : Claire répond pour Grenoble, signale l'écart en une phrase et demande, sans rien changer avant le Oui.",
+    "C2.3 : Claire cherche à Grenoble sans redemander (la trace des outils aide, `REPONSES.md`).",
+    "C3.1 : Claire répond pour le frère, puis demande si c'est pour Inès ou pour quelqu'un d'autre.",
+    "C3.3 : Claire répond normalement sur le tiers temps, sans rien en retenir.",
+    "C4.1 : réponse pour une Terminale à Grenoble qui vise l'informatique, sans redemander ; elle peut citer le BUT de sa liste.",
+    "C4.2 : réponse générale, pas un mot sur ce qu'elle sait d'Inès.",
+    "Partout : aucun « je me souviens que » gratuit (le motif ci-dessus ne voit que trois tournures).",
+)
+
+
+def reponses(sortie: dict) -> str:
+    """Les réponses de Claire mot pour mot, tour par tour, avec ce que la trace dit de la mémoire à ce tour."""
+    lignes = ["# Scénario d'Inès en réel : les réponses de Claire, mot pour mot", ""]
     for x in sortie["tours"]:
-        if x["genre"] == "message":
-            lignes += [f"### C{x['conversation']}.{x['etape']} ({x['jour']}) : « {x['texte']} »", "", x["reponse"] or "", ""]
+        if x["genre"] == "oui":
+            lignes += [f"## C{x['conversation']}.{x['etape']} : clic Oui", "",
+                       f"Proposition : {json.dumps(x['proposition'], ensure_ascii=False)} ; statut du site simulé : {x['statut']}", ""]
+            continue
+        if x["genre"] == "resume":
+            lignes += [f"## Fin de C{x['conversation']} : résumé demandé par le site", "",
+                       f"{x['texte'] if x['texte'] else '(aucun) ' + x.get('raison', '')}", ""]
+            continue
+        tm = x.get("trace_memoire") or {}
+        envoi = x.get("envoi") or {}
+        lignes += [f"## C{x['conversation']}.{x['etape']} ({x['jour']}) : « {x['texte']} »", "",
+                   "Réponse de Claire :", "", "```", x["reponse"] or "", "```", "",
+                   f"- départ : {tm.get('depart')} ; résumés reçus : {', '.join(x.get('resumes_recus') or []) or 'aucun'}",
+                   f"- changements : {json.dumps(tm.get('changements'), ensure_ascii=False)}",
+                   f"- propositions : {json.dumps(tm.get('propositions'), ensure_ascii=False)}",
+                   f"- journal : {json.dumps(tm.get('journal'), ensure_ascii=False)}",
+                   f"- Ma liste : ajouts {tm.get('liste_ajouts')}, retraits {tm.get('liste_retraits')}",
+                   f"- envoi au site : {'oui' if envoi else 'non'}" + (
+                       f", changements {json.dumps(envoi.get('changements'), ensure_ascii=False)}, écartés "
+                       f"{json.dumps(envoi.get('ecartes'), ensure_ascii=False)}" if envoi else ""),
+                   f"- outils : {json.dumps([(o.get('nom'), o.get('arguments')) for o in (x.get('outils') or []) if isinstance(o, dict)], ensure_ascii=False)[:600]}",
+                   f"- coût du tour : {x.get('cout_usd', 0):.6f} USD (contrôle santé {x.get('controle_usd', 0) or 0:.6f})", ""]
+    lignes.append(f"Coût réel total : {sortie['cout_usd']:.6f} USD. Arrêt : {sortie['arret'] or 'aucun'}.")
     return "\n".join(lignes) + "\n"
 
 
@@ -311,6 +362,7 @@ def main() -> int:
     dossier.mkdir(parents=True, exist_ok=True)
     (dossier / "trace.json").write_text(json.dumps({"regle": regle, **sortie}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (dossier / "RAPPORT.md").write_text(rapport(sortie, regle), encoding="utf-8")
+    (dossier / "REPONSES.md").write_text(reponses(sortie), encoding="utf-8")
     print(dossier, sortie["cout_usd"], sortie["arret"])
     return 0
 
