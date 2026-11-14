@@ -85,6 +85,17 @@ class Profil(_Champs):
     # Lieux visés résolus par l'outil : {"region": nom} | {"departement": code} | {"commune": nom, "code_insee": code}.
     zone_visee: list[dict] | None = None
     formations_citees: list[str] = Field(default_factory=list)
+    # Mémoire de l'élève, décision 1 (CONTRAT-memoire v1.4, section 4) : écrits seulement par l'outil de la v2w, lus par
+    # la reprise et la mémoire ; vides pour les versions d'avant, qui ne les rendent jamais au modèle.
+    projet: str | None = Field(None, max_length=120)
+    voeux: list[str] | None = Field(None, max_length=10)
+
+    @field_validator("voeux")
+    @classmethod
+    def _voeux_courts(cls, v: list[str] | None) -> list[str] | None:
+        if v is not None and any(len(x) > 120 for x in v):
+            raise ValueError("chaque vœu fait au plus 120 caractères")
+        return v
 
     def fusionner(self, maj: _Champs, code_insee: str | None = None, zone_visee: list[dict] | None = None) -> "Profil":
         donnees = self.model_dump()

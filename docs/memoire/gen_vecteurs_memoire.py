@@ -290,13 +290,90 @@ def libelles() -> dict:
     return sortie
 
 
-def oubli() -> list[dict]:
-    """8.8, côté moteur : M-O2. Les autres vecteurs de 8.8 sont du site."""
-    m = {"v": 1, "allumee": True, "compte": {"classe": "Terminale", "voie": "Technologique", "classe_le": "2026-09-03"}, "profil": {}}
-    return [{"id": "M-O2", "cas": "état perdu, reprise absente, profil vide (après un oubli), Terminale au compte",
-             "entree": {"memoire": m, "etat_perdu": True, "aujourd_hui": AUJOURD_HUI},
-             "attendu": {"depart": "memoire", "profil_depart": {"niveau_actuel": "terminale", "statut": "lyceen"}},
-             "lot": "M2"}]
+def depart_v(id_, cas, memoire, attendu, etat=None, aujourd_hui=AUJOURD_HUI) -> dict:
+    """Un vecteur du profil de départ (CONTRAT 4.1 à 4.4). `etat` None : état du moteur perdu (règle 1) ; sinon l'état
+    vivant, avec le dernier tour servi et ses propositions. `profil_depart` se compare sans `code_insee` (résolu par la
+    base) ni `formations_citees`."""
+    return {"id": id_, "cas": cas, "entree": {"memoire": memoire, "etat": etat, "aujourd_hui": aujourd_hui},
+            "attendu": attendu, "lot": "M2"}
+
+
+def m_(**blocs) -> dict:
+    return {"v": 1, "allumee": True, **blocs}
+
+
+def reprise_(tour, profil, propositions=(), le=LE) -> dict:
+    return {"le": le, "tour_id": tour, "profil": profil, "propositions": list(propositions)}
+
+
+TOUR_N1 = "tourM" + "A" * 27     # un tour plus ancien que TOUR_N
+BORDEAUX = {"n": 1, "champ": "commune", "type": "modif", "valeur": "Bordeaux", "lies": {"code_insee": "33063"}}
+
+
+def depart() -> list[dict]:
+    lyon = {"commune": "Lyon", "code_insee": "69123"}
+    return [
+        depart_v("M-P1", "état perdu : `reprise.profil` (Lyon) l'emporte sur `profil` plus récent (Paris)",
+                 m_(profil={"commune": {"valeur": "Paris", "maj_le": "2026-11-13"}}, reprise=reprise_(TOUR_N, lyon)),
+                 {"depart": "reprise", "profil_depart": {"commune": "Lyon"}, "sources": {"commune": "reprise"}}),
+        depart_v("M-P2", "classe du compte (Licence 1, 03/09/2026) plus récente que `niveau_actuel` (terminale, 10/06)",
+                 m_(compte={"classe": "Licence 1", "voie": "Sciences et techno", "classe_le": "2026-09-03"},
+                    profil={"niveau_actuel": {"valeur": "terminale", "maj_le": "2026-06-10"}}),
+                 {"depart": "memoire", "profil_depart": {"niveau_actuel": "bac+1", "statut": "etudiant"},
+                  "sources": {"niveau_actuel": "memoire", "statut": "memoire"}}),
+        depart_v("M-P3", "`niveau_actuel` du 10/06/2026, compte absent, le 14/11/2026 : vieilli, champ vide",
+                 m_(profil={"niveau_actuel": {"valeur": "terminale", "maj_le": "2026-06-10"}}),
+                 {"depart": "memoire", "profil_depart": {}, "sources": {}}),
+        depart_v("M-P3b", "complément moteur (4.3) : reprise d'une conversation de juin rouverte en novembre, ni niveau, ni statut, "
+                 "ni vœux ; la commune reste",
+                 m_(reprise=reprise_(TOUR_N, {**lyon, "niveau_actuel": "terminale", "statut": "lyceen", "voeux": ["BUT info"]},
+                                     le="2026-06-12T10:00:00Z")),
+                 {"depart": "reprise", "profil_depart": {"commune": "Lyon"}, "sources": {"commune": "reprise"}}),
+        depart_v("M-P3c", "complément moteur (4.3) : un vœu de juin vieilli, celui d'octobre gardé ; `projet` ne vieillit pas",
+                 m_(profil={"voeux": [{"valeur": "PASS à Lyon", "maj_le": "2026-06-01"}, {"valeur": "BUT info", "maj_le": "2026-10-02"}],
+                            "projet": {"valeur": "développeur", "maj_le": "2026-03-01"}}),
+                 {"depart": "memoire", "profil_depart": {"voeux": ["BUT info"], "projet": "développeur"},
+                  "sources": {"voeux": "memoire", "projet": "memoire"}}),
+        depart_v("M-O2", "état perdu, reprise absente, profil vide (après un oubli), Terminale au compte",
+                 m_(compte={"classe": "Terminale", "voie": "Technologique", "classe_le": "2026-09-03"}, profil={}),
+                 {"depart": "memoire", "profil_depart": {"niveau_actuel": "terminale", "statut": "lyceen"},
+                  "sources": {"niveau_actuel": "memoire", "statut": "memoire"}}),
+        depart_v("M-C4", "état vivant (Lyon), `reprise.tour_id` = dernier tour servi, le site y a mis Bordeaux (oui donné dans B) : "
+                 "règle 2, départ Bordeaux",
+                 m_(reprise=reprise_(TOUR_N, {"commune": "Bordeaux", "code_insee": "33063"})),
+                 {"depart": "reprise", "profil_depart": {"commune": "Bordeaux"}, "sources": {"commune": "reprise"}, "en_attente": []},
+                 etat={"profil": lyon, "dernier_tour": TOUR_N, "propositions": [], "sources": {"commune": "memoire"}}),
+        depart_v("M-C3", "état vivant, reprise d'un tour plus ancien (envoi de N perdu) portant la correction Paris : règle 3, "
+                 "l'état l'emporte, `depart = etat`",
+                 m_(reprise=reprise_(TOUR_N1, {"commune": "Paris", "code_insee": "75056"})),
+                 {"depart": "etat", "profil_depart": {"commune": "Lyon"}, "sources": {"commune": "memoire"}},
+                 etat={"profil": lyon, "dernier_tour": TOUR_N, "propositions": [], "sources": {"commune": "memoire"}}),
+        depart_v("M-C3b", "M-C3, tour N+2 : la reprise de N+1 arrive, porte Paris : règle 2, départ Paris",
+                 m_(reprise=reprise_(TOUR_N, {"commune": "Paris", "code_insee": "75056"})),
+                 {"depart": "reprise", "profil_depart": {"commune": "Paris"}, "sources": {"commune": "reprise"}},
+                 etat={"profil": lyon, "dernier_tour": TOUR_N, "propositions": [], "sources": {"commune": "memoire"}}),
+        depart_v("M-PR21", "règle 3, `reponses = {tour N, [{1, non}]}` : la proposition n'est plus en attente, rien n'est écrit",
+                 m_(reponses={"tour_id": TOUR_N, "items": [{"n": 1, "reponse": "non"}]}),
+                 {"depart": "etat", "profil_depart": {"commune": "Lyon"}, "sources": {"commune": "memoire"}, "en_attente": []},
+                 etat={"profil": lyon, "dernier_tour": TOUR_N, "propositions": [BORDEAUX], "sources": {"commune": "memoire"}}),
+        depart_v("M-PR22", "règle 3, `reponses = {tour N, [{1, oui}]}` sur Bordeaux : départ Bordeaux, plus en attente",
+                 m_(reponses={"tour_id": TOUR_N, "items": [{"n": 1, "reponse": "oui"}]}),
+                 {"depart": "etat", "profil_depart": {"commune": "Bordeaux"}, "sources": {"commune": "memoire"}, "en_attente": []},
+                 etat={"profil": lyon, "dernier_tour": TOUR_N, "propositions": [BORDEAUX], "sources": {"commune": "memoire"}}),
+        depart_v("M-PR17", "état vivant, reprise d'un tour plus ancien : la proposition de N vient de l'état, en attente",
+                 m_(reprise=reprise_(TOUR_N1, lyon)),
+                 {"depart": "etat", "profil_depart": {"commune": "Lyon"}, "sources": {"commune": "memoire"}, "en_attente": [BORDEAUX]},
+                 etat={"profil": lyon, "dernier_tour": TOUR_N, "propositions": [BORDEAUX], "sources": {"commune": "memoire"}}),
+        depart_v("M-PR13", "état vivant, Oui au bouton appliqué par le site à la reprise du dernier tour (Bordeaux, proposition "
+                 "retirée) : règle 2, départ Bordeaux, rien en attente",
+                 m_(reprise=reprise_(TOUR_N, {"commune": "Bordeaux", "code_insee": "33063"}),
+                    reponses={"tour_id": TOUR_N, "items": [{"n": 1, "reponse": "oui"}]}),
+                 {"depart": "reprise", "profil_depart": {"commune": "Bordeaux"}, "sources": {"commune": "reprise"}, "en_attente": []},
+                 etat={"profil": lyon, "dernier_tour": TOUR_N, "propositions": [BORDEAUX], "sources": {"commune": "memoire"}}),
+        depart_v("M-R2", "mémoire éteinte, `reprise` seule (état perdu) : départ = reprise, rien du compte",
+                 {"v": 1, "allumee": False, "reprise": reprise_(TOUR_N, lyon)},
+                 {"depart": "reprise", "profil_depart": {"commune": "Lyon"}, "sources": {"commune": "reprise"}}),
+    ]
 
 
 def main() -> None:
@@ -319,8 +396,8 @@ def main() -> None:
         "forme": forme(ids, absent),
         "correspondance": {"classes": classes, "voies": voies},
         "libelles": libelles(),
-        "oubli": oubli(),
-        "a_venir": {"M2": ["M-P1", "M-P2", "M-P3", "M-J1", "M-J2", "M-J3", "M-J4", "M-J5", "M-L1", "M-L2", "M-L5", "M-L6", "M-L7",
+        "depart": depart(),
+        "a_venir": {"M2": ["M-J1", "M-J2", "M-J3", "M-J4", "M-J5", "M-L1", "M-L2", "M-L5", "M-L6", "M-L7",
                            "M-S2", "M-S4", "M-S5", "M-PR1 à M-PR22", "M-C4"],
                     "M3": ["M-F11", "M-S1", "M-S6", "M-E2 (moteur)", "M-R1", "M-R2", "M-C3"]},
     }

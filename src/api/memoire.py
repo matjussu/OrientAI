@@ -53,14 +53,6 @@ CLASSES_COMPTE = ("Seconde", "Première", "Terminale", "BTS", "BUT", "Prépa", "
 VOIES_COMPTE = ("Générale et technologique", "Professionnelle", "Générale", "Technologique", "Sciences et techno", "Santé",
                 "Droit", "Économie, gestion", "Lettres, langues", "Sciences humaines", "Arts", "Autre")
 
-# CONTRAT 4.4 : `niveau_actuel` est l'année suivie (Licence 1 = bac+1, Master 1 = bac+4 ; `metiers.py:120`).
-_NIVEAU_DE_LA_CLASSE = {"Seconde": "seconde", "Première": "premiere", "Terminale": "terminale", "Licence 1": "bac+1",
-                        "Licence 2": "bac+2", "Licence 3": "bac+3", "Master 1": "bac+4", "Master 2": "bac+5"}
-_STATUT_DE_LA_CLASSE = {**{c: "lyceen" for c in ("Seconde", "Première", "Terminale")},
-                        **{c: "etudiant" for c in ("BTS", "BUT", "Prépa", "Licence 1", "Licence 2", "Licence 3",
-                                                   "Master 1", "Master 2")}}
-_VOIE_BAC = {"Générale": "generale", "Professionnelle": "professionnelle"}
-
 # 8.6 : libellés français des codes des listes fermées, pour les boutons de proposition et Mon compte. **Brouillon du
 # lot M0, à faire valider** (texte vu par l'élève) : ni tu ni vous, des groupes nominaux.
 LIBELLES: dict[str, dict] = {
@@ -110,19 +102,10 @@ def taille(d: Any) -> int:
 
 
 class ProfilReprise(Profil):
-    """Le profil plat d'une reprise (CONTRAT 5.2) : celui de la conversation, plus les deux champs de la décision 1.
-    Les deux champs passent dans `src/v2/profil.py` au lot M2 ; d'ici là ils ne servent qu'à lire la mémoire."""
+    """Le profil plat d'une reprise (CONTRAT 5.2) : celui de la conversation (`projet` et `voeux` compris depuis le lot
+    M2), `formations_citees` bornées à 27 et identifiants au motif."""
 
-    projet: str | None = Field(None, max_length=120)
-    voeux: list[str] | None = Field(None, max_length=10)
     formations_citees: list[str] = Field(default_factory=list, max_length=MAX_CITEES_REPRISE)
-
-    @field_validator("voeux")
-    @classmethod
-    def _voeux_courts(cls, v):
-        if v is not None and any(len(x) > 120 for x in v):
-            raise ValueError("chaque vœu fait au plus 120 caractères")
-        return v
 
     @field_validator("zone_visee")
     @classmethod
@@ -394,12 +377,6 @@ def _fini(lecture: Lecture, request_id: str | None) -> Lecture:
 
 
 def depuis_compte(compte: dict) -> dict:
-    """CONTRAT 4.4 : ce que la classe et la voie du compte disent du profil. Rien pour une valeur sans correspondance."""
-    sortie = {}
-    if n := _NIVEAU_DE_LA_CLASSE.get(compte.get("classe")):
-        sortie["niveau_actuel"] = n
-    if s := _STATUT_DE_LA_CLASSE.get(compte.get("classe")):
-        sortie["statut"] = s
-    if v := _VOIE_BAC.get(compte.get("voie")):
-        sortie["voie_bac"] = v
-    return sortie
+    """CONTRAT 4.4 : une seule table, celle du cerveau (`src/v2/memoire.py`, couverte par `src_v2_sha`)."""
+    from src.v2.memoire import depuis_compte as table
+    return table(compte)

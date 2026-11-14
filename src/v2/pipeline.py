@@ -173,6 +173,13 @@ class EtatConversation:
     textes_outils: list = field(default_factory=list)
     # v2j (M5, B78) : fiches lues par lire_fiche ou comparer, tous tours (la lecture d'office lit les autres).
     ids_lus: list = field(default_factory=list)
+    # v2w, mémoire de l'élève (CONTRAT-memoire v1.4, 4.1 et 5.5) : le dernier tour servi (None : état neuf ou perdu),
+    # les propositions de ce tour en attente d'un oui, d'où vient chaque valeur du profil (`memoire` ou `reprise`, pour
+    # `avant_de`), et les propositions déjà faites dans la conversation (une fois par conversation).
+    dernier_tour: str | None = None
+    propositions: list = field(default_factory=list)
+    sources: dict = field(default_factory=dict)
+    propositions_faites: list = field(default_factory=list)
 
 
 def noter_resultat(nom: str, res, etat: EtatConversation, fil: bool, metiers: bool) -> None:

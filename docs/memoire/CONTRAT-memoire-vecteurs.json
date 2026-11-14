@@ -2,7 +2,7 @@
  "_": "Généré par gen_vecteurs_memoire.py. Ne pas éditer à la main.",
  "contrat": "v1.4",
  "sources": {
-  "profil_py": "7e436556e173",
+  "profil_py": "06ffda735c04",
   "listes_ts": "0a5992016956",
   "base": "2e86c1b31161"
  },
@@ -3083,7 +3083,181 @@
    "false": "rester près de chez soi"
   }
  },
- "oubli": [
+ "depart": [
+  {
+   "id": "M-P1",
+   "cas": "état perdu : `reprise.profil` (Lyon) l'emporte sur `profil` plus récent (Paris)",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "profil": {
+      "commune": {
+       "valeur": "Paris",
+       "maj_le": "2026-11-13"
+      }
+     },
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Lyon",
+       "code_insee": "69123"
+      },
+      "propositions": []
+     }
+    },
+    "etat": null,
+    "aujourd_hui": "2026-11-14"
+   },
+   "attendu": {
+    "depart": "reprise",
+    "profil_depart": {
+     "commune": "Lyon"
+    },
+    "sources": {
+     "commune": "reprise"
+    }
+   },
+   "lot": "M2"
+  },
+  {
+   "id": "M-P2",
+   "cas": "classe du compte (Licence 1, 03/09/2026) plus récente que `niveau_actuel` (terminale, 10/06)",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "compte": {
+      "classe": "Licence 1",
+      "voie": "Sciences et techno",
+      "classe_le": "2026-09-03"
+     },
+     "profil": {
+      "niveau_actuel": {
+       "valeur": "terminale",
+       "maj_le": "2026-06-10"
+      }
+     }
+    },
+    "etat": null,
+    "aujourd_hui": "2026-11-14"
+   },
+   "attendu": {
+    "depart": "memoire",
+    "profil_depart": {
+     "niveau_actuel": "bac+1",
+     "statut": "etudiant"
+    },
+    "sources": {
+     "niveau_actuel": "memoire",
+     "statut": "memoire"
+    }
+   },
+   "lot": "M2"
+  },
+  {
+   "id": "M-P3",
+   "cas": "`niveau_actuel` du 10/06/2026, compte absent, le 14/11/2026 : vieilli, champ vide",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "profil": {
+      "niveau_actuel": {
+       "valeur": "terminale",
+       "maj_le": "2026-06-10"
+      }
+     }
+    },
+    "etat": null,
+    "aujourd_hui": "2026-11-14"
+   },
+   "attendu": {
+    "depart": "memoire",
+    "profil_depart": {},
+    "sources": {}
+   },
+   "lot": "M2"
+  },
+  {
+   "id": "M-P3b",
+   "cas": "complément moteur (4.3) : reprise d'une conversation de juin rouverte en novembre, ni niveau, ni statut, ni vœux ; la commune reste",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "reprise": {
+      "le": "2026-06-12T10:00:00Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Lyon",
+       "code_insee": "69123",
+       "niveau_actuel": "terminale",
+       "statut": "lyceen",
+       "voeux": [
+        "BUT info"
+       ]
+      },
+      "propositions": []
+     }
+    },
+    "etat": null,
+    "aujourd_hui": "2026-11-14"
+   },
+   "attendu": {
+    "depart": "reprise",
+    "profil_depart": {
+     "commune": "Lyon"
+    },
+    "sources": {
+     "commune": "reprise"
+    }
+   },
+   "lot": "M2"
+  },
+  {
+   "id": "M-P3c",
+   "cas": "complément moteur (4.3) : un vœu de juin vieilli, celui d'octobre gardé ; `projet` ne vieillit pas",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "profil": {
+      "voeux": [
+       {
+        "valeur": "PASS à Lyon",
+        "maj_le": "2026-06-01"
+       },
+       {
+        "valeur": "BUT info",
+        "maj_le": "2026-10-02"
+       }
+      ],
+      "projet": {
+       "valeur": "développeur",
+       "maj_le": "2026-03-01"
+      }
+     }
+    },
+    "etat": null,
+    "aujourd_hui": "2026-11-14"
+   },
+   "attendu": {
+    "depart": "memoire",
+    "profil_depart": {
+     "voeux": [
+      "BUT info"
+     ],
+     "projet": "développeur"
+    },
+    "sources": {
+     "voeux": "memoire",
+     "projet": "memoire"
+    }
+   },
+   "lot": "M2"
+  },
   {
    "id": "M-O2",
    "cas": "état perdu, reprise absente, profil vide (après un oubli), Terminale au compte",
@@ -3098,7 +3272,7 @@
      },
      "profil": {}
     },
-    "etat_perdu": true,
+    "etat": null,
     "aujourd_hui": "2026-11-14"
    },
    "attendu": {
@@ -3106,6 +3280,392 @@
     "profil_depart": {
      "niveau_actuel": "terminale",
      "statut": "lyceen"
+    },
+    "sources": {
+     "niveau_actuel": "memoire",
+     "statut": "memoire"
+    }
+   },
+   "lot": "M2"
+  },
+  {
+   "id": "M-C4",
+   "cas": "état vivant (Lyon), `reprise.tour_id` = dernier tour servi, le site y a mis Bordeaux (oui donné dans B) : règle 2, départ Bordeaux",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Bordeaux",
+       "code_insee": "33063"
+      },
+      "propositions": []
+     }
+    },
+    "etat": {
+     "profil": {
+      "commune": "Lyon",
+      "code_insee": "69123"
+     },
+     "dernier_tour": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+     "propositions": [],
+     "sources": {
+      "commune": "memoire"
+     }
+    },
+    "aujourd_hui": "2026-11-14"
+   },
+   "attendu": {
+    "depart": "reprise",
+    "profil_depart": {
+     "commune": "Bordeaux"
+    },
+    "sources": {
+     "commune": "reprise"
+    },
+    "en_attente": []
+   },
+   "lot": "M2"
+  },
+  {
+   "id": "M-C3",
+   "cas": "état vivant, reprise d'un tour plus ancien (envoi de N perdu) portant la correction Paris : règle 3, l'état l'emporte, `depart = etat`",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourMAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Paris",
+       "code_insee": "75056"
+      },
+      "propositions": []
+     }
+    },
+    "etat": {
+     "profil": {
+      "commune": "Lyon",
+      "code_insee": "69123"
+     },
+     "dernier_tour": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+     "propositions": [],
+     "sources": {
+      "commune": "memoire"
+     }
+    },
+    "aujourd_hui": "2026-11-14"
+   },
+   "attendu": {
+    "depart": "etat",
+    "profil_depart": {
+     "commune": "Lyon"
+    },
+    "sources": {
+     "commune": "memoire"
+    }
+   },
+   "lot": "M2"
+  },
+  {
+   "id": "M-C3b",
+   "cas": "M-C3, tour N+2 : la reprise de N+1 arrive, porte Paris : règle 2, départ Paris",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Paris",
+       "code_insee": "75056"
+      },
+      "propositions": []
+     }
+    },
+    "etat": {
+     "profil": {
+      "commune": "Lyon",
+      "code_insee": "69123"
+     },
+     "dernier_tour": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+     "propositions": [],
+     "sources": {
+      "commune": "memoire"
+     }
+    },
+    "aujourd_hui": "2026-11-14"
+   },
+   "attendu": {
+    "depart": "reprise",
+    "profil_depart": {
+     "commune": "Paris"
+    },
+    "sources": {
+     "commune": "reprise"
+    }
+   },
+   "lot": "M2"
+  },
+  {
+   "id": "M-PR21",
+   "cas": "règle 3, `reponses = {tour N, [{1, non}]}` : la proposition n'est plus en attente, rien n'est écrit",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "reponses": {
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "items": [
+       {
+        "n": 1,
+        "reponse": "non"
+       }
+      ]
+     }
+    },
+    "etat": {
+     "profil": {
+      "commune": "Lyon",
+      "code_insee": "69123"
+     },
+     "dernier_tour": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+     "propositions": [
+      {
+       "n": 1,
+       "champ": "commune",
+       "type": "modif",
+       "valeur": "Bordeaux",
+       "lies": {
+        "code_insee": "33063"
+       }
+      }
+     ],
+     "sources": {
+      "commune": "memoire"
+     }
+    },
+    "aujourd_hui": "2026-11-14"
+   },
+   "attendu": {
+    "depart": "etat",
+    "profil_depart": {
+     "commune": "Lyon"
+    },
+    "sources": {
+     "commune": "memoire"
+    },
+    "en_attente": []
+   },
+   "lot": "M2"
+  },
+  {
+   "id": "M-PR22",
+   "cas": "règle 3, `reponses = {tour N, [{1, oui}]}` sur Bordeaux : départ Bordeaux, plus en attente",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "reponses": {
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "items": [
+       {
+        "n": 1,
+        "reponse": "oui"
+       }
+      ]
+     }
+    },
+    "etat": {
+     "profil": {
+      "commune": "Lyon",
+      "code_insee": "69123"
+     },
+     "dernier_tour": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+     "propositions": [
+      {
+       "n": 1,
+       "champ": "commune",
+       "type": "modif",
+       "valeur": "Bordeaux",
+       "lies": {
+        "code_insee": "33063"
+       }
+      }
+     ],
+     "sources": {
+      "commune": "memoire"
+     }
+    },
+    "aujourd_hui": "2026-11-14"
+   },
+   "attendu": {
+    "depart": "etat",
+    "profil_depart": {
+     "commune": "Bordeaux"
+    },
+    "sources": {
+     "commune": "memoire"
+    },
+    "en_attente": []
+   },
+   "lot": "M2"
+  },
+  {
+   "id": "M-PR17",
+   "cas": "état vivant, reprise d'un tour plus ancien : la proposition de N vient de l'état, en attente",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourMAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Lyon",
+       "code_insee": "69123"
+      },
+      "propositions": []
+     }
+    },
+    "etat": {
+     "profil": {
+      "commune": "Lyon",
+      "code_insee": "69123"
+     },
+     "dernier_tour": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+     "propositions": [
+      {
+       "n": 1,
+       "champ": "commune",
+       "type": "modif",
+       "valeur": "Bordeaux",
+       "lies": {
+        "code_insee": "33063"
+       }
+      }
+     ],
+     "sources": {
+      "commune": "memoire"
+     }
+    },
+    "aujourd_hui": "2026-11-14"
+   },
+   "attendu": {
+    "depart": "etat",
+    "profil_depart": {
+     "commune": "Lyon"
+    },
+    "sources": {
+     "commune": "memoire"
+    },
+    "en_attente": [
+     {
+      "n": 1,
+      "champ": "commune",
+      "type": "modif",
+      "valeur": "Bordeaux",
+      "lies": {
+       "code_insee": "33063"
+      }
+     }
+    ]
+   },
+   "lot": "M2"
+  },
+  {
+   "id": "M-PR13",
+   "cas": "état vivant, Oui au bouton appliqué par le site à la reprise du dernier tour (Bordeaux, proposition retirée) : règle 2, départ Bordeaux, rien en attente",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Bordeaux",
+       "code_insee": "33063"
+      },
+      "propositions": []
+     },
+     "reponses": {
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "items": [
+       {
+        "n": 1,
+        "reponse": "oui"
+       }
+      ]
+     }
+    },
+    "etat": {
+     "profil": {
+      "commune": "Lyon",
+      "code_insee": "69123"
+     },
+     "dernier_tour": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+     "propositions": [
+      {
+       "n": 1,
+       "champ": "commune",
+       "type": "modif",
+       "valeur": "Bordeaux",
+       "lies": {
+        "code_insee": "33063"
+       }
+      }
+     ],
+     "sources": {
+      "commune": "memoire"
+     }
+    },
+    "aujourd_hui": "2026-11-14"
+   },
+   "attendu": {
+    "depart": "reprise",
+    "profil_depart": {
+     "commune": "Bordeaux"
+    },
+    "sources": {
+     "commune": "reprise"
+    },
+    "en_attente": []
+   },
+   "lot": "M2"
+  },
+  {
+   "id": "M-R2",
+   "cas": "mémoire éteinte, `reprise` seule (état perdu) : départ = reprise, rien du compte",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": false,
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Lyon",
+       "code_insee": "69123"
+      },
+      "propositions": []
+     }
+    },
+    "etat": null,
+    "aujourd_hui": "2026-11-14"
+   },
+   "attendu": {
+    "depart": "reprise",
+    "profil_depart": {
+     "commune": "Lyon"
+    },
+    "sources": {
+     "commune": "reprise"
     }
    },
    "lot": "M2"
@@ -3113,9 +3673,6 @@
  ],
  "a_venir": {
   "M2": [
-   "M-P1",
-   "M-P2",
-   "M-P3",
    "M-J1",
    "M-J2",
    "M-J3",
