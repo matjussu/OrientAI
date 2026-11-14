@@ -180,6 +180,7 @@ class EtatConversation:
     propositions: list = field(default_factory=list)
     sources: dict = field(default_factory=dict)
     propositions_faites: list = field(default_factory=list)
+    liste_ajoutes: list = field(default_factory=list)          # v2w : ajoutés à Ma liste par Claire dans la conversation
 
 
 def noter_resultat(nom: str, res, etat: EtatConversation, fil: bool, metiers: bool) -> None:

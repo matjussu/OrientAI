@@ -140,3 +140,13 @@ class MettreAJourMemoire(MettreAJourProfilE5):
         if v is not None and any(len(x) > 120 for x in v):
             raise ValueError("chaque vœu fait au plus 120 caractères")
         return v
+
+
+class MaListe(BaseModel):
+    """Ajoute à Ma liste de l'élève une formation qu'il demande d'ajouter ou qui l'intéresse nettement, ou en retire une,
+    seulement quand il le demande. Seulement des identifiants de fiche déjà rendus par un outil dans cette conversation."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    action: Literal["ajouter", "retirer"]
+    ids: list[str] = Field(min_length=1, max_length=3, description="identifiants de fiche, ex. psup:8343")

@@ -497,6 +497,34 @@ def propositions() -> list[dict]:
     ]
 
 
+def ma_liste() -> list[dict]:
+    """Outil `ma_liste` (CONTRAT 5.5.5, PLAN-MOTEUR 4 bis) : identifiants rendus dans la conversation seulement, 3 mouvements
+    par tour, liste pleine refusée à l'ajout. M-L5 (outil absent mémoire éteinte) se joue sur le catalogue (lot M2f)."""
+    rendus = ["psup:8343", "psup:10001", "univ:d00d02afede", "mm:0900816N1CXR", "psup_app:10010"]
+    v = lambda id_, cas, appels, attendu, liste=(), pleine=False: {
+        "id": id_, "cas": cas, "lot": "M2", "entree": {"liste": list(liste), "liste_pleine": pleine, "ids_rendus": rendus,
+                                                     "appels": appels}, "attendu": attendu}
+    return [
+        v("M-L1", "4 ajouts dans un tour : 3 gardés, le 4e refusé", [{"action": "ajouter", "ids": rendus[:3]},
+                                                                     {"action": "ajouter", "ids": [rendus[3]]}],
+          {"ajouts": rendus[:3], "retraits": [], "textes": ["3 mouvements"]}),
+        v("M-J3", "ajout d'un identifiant jamais rendu dans la conversation : refusé", [{"action": "ajouter", "ids": ["psup:7777"]}],
+          {"ajouts": [], "retraits": [], "textes": ["jamais rendu"]}),
+        v("M-L2", "= M-J3", [{"action": "ajouter", "ids": ["psup:7777"]}], {"ajouts": [], "retraits": [], "textes": ["jamais rendu"]}),
+        v("M-L6", "liste pleine : ajouter refusé ; retirer accepté", [{"action": "ajouter", "ids": [rendus[0]]},
+                                                                      {"action": "retirer", "ids": ["psup:10001"]}],
+          {"ajouts": [], "retraits": ["psup:10001"], "textes": ["Ma liste est pleine : l'élève doit d'abord en retirer une"]},
+          liste=["psup:10001", "psup:20002"], pleine=True),
+        v("M-L7", "retrait demandé par l'élève : dans `liste_retraits`", [{"action": "retirer", "ids": ["psup:20002"]}],
+          {"ajouts": [], "retraits": ["psup:20002"]}, liste=["psup:10001", "psup:20002"]),
+        v("M-L7b", "complément moteur (4 bis) : retrait d'un identifiant absent de la liste reçue et jamais ajouté : refusé",
+          [{"action": "retirer", "ids": ["psup:9999"]}], {"ajouts": [], "retraits": [], "textes": ["pas dans Ma liste"]},
+          liste=["psup:10001"]),
+        v("M-L7c", "complément moteur : un identifiant déjà dans Ma liste n'est pas rajouté", [{"action": "ajouter", "ids": ["psup:8343"]}],
+          {"ajouts": [], "retraits": [], "textes": ["déjà dans Ma liste"]}, liste=["psup:8343"]),
+    ]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--listes", help="chemin de listes.ts (défaut : origin/main du dépôt du site)")
@@ -519,6 +547,7 @@ def main() -> None:
         "libelles": libelles(),
         "depart": depart(),
         "propositions": propositions(),
+        "ma_liste": ma_liste(),
         "a_venir": {"M2": ["M-J1", "M-J2", "M-J3", "M-J4", "M-J5", "M-L1", "M-L2", "M-L5", "M-L6", "M-L7",
                            "M-S2", "M-S4", "M-S5", "M-PR1 à M-PR22", "M-C4"],
                     "M3": ["M-F11", "M-S1", "M-S6", "M-E2 (moteur)", "M-R1", "M-R2", "M-C3"]},

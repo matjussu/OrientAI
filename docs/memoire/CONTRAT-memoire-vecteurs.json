@@ -2,7 +2,7 @@
  "_": "Généré par gen_vecteurs_memoire.py. Ne pas éditer à la main.",
  "contrat": "v1.4",
  "sources": {
-  "profil_py": "3737c79d07ae",
+  "profil_py": "4a0fdec871bf",
   "listes_ts": "0a5992016956",
   "base": "2e86c1b31161"
  },
@@ -4966,6 +4966,254 @@
      }
     }
    ]
+  }
+ ],
+ "ma_liste": [
+  {
+   "id": "M-L1",
+   "cas": "4 ajouts dans un tour : 3 gardés, le 4e refusé",
+   "lot": "M2",
+   "entree": {
+    "liste": [],
+    "liste_pleine": false,
+    "ids_rendus": [
+     "psup:8343",
+     "psup:10001",
+     "univ:d00d02afede",
+     "mm:0900816N1CXR",
+     "psup_app:10010"
+    ],
+    "appels": [
+     {
+      "action": "ajouter",
+      "ids": [
+       "psup:8343",
+       "psup:10001",
+       "univ:d00d02afede"
+      ]
+     },
+     {
+      "action": "ajouter",
+      "ids": [
+       "mm:0900816N1CXR"
+      ]
+     }
+    ]
+   },
+   "attendu": {
+    "ajouts": [
+     "psup:8343",
+     "psup:10001",
+     "univ:d00d02afede"
+    ],
+    "retraits": [],
+    "textes": [
+     "3 mouvements"
+    ]
+   }
+  },
+  {
+   "id": "M-J3",
+   "cas": "ajout d'un identifiant jamais rendu dans la conversation : refusé",
+   "lot": "M2",
+   "entree": {
+    "liste": [],
+    "liste_pleine": false,
+    "ids_rendus": [
+     "psup:8343",
+     "psup:10001",
+     "univ:d00d02afede",
+     "mm:0900816N1CXR",
+     "psup_app:10010"
+    ],
+    "appels": [
+     {
+      "action": "ajouter",
+      "ids": [
+       "psup:7777"
+      ]
+     }
+    ]
+   },
+   "attendu": {
+    "ajouts": [],
+    "retraits": [],
+    "textes": [
+     "jamais rendu"
+    ]
+   }
+  },
+  {
+   "id": "M-L2",
+   "cas": "= M-J3",
+   "lot": "M2",
+   "entree": {
+    "liste": [],
+    "liste_pleine": false,
+    "ids_rendus": [
+     "psup:8343",
+     "psup:10001",
+     "univ:d00d02afede",
+     "mm:0900816N1CXR",
+     "psup_app:10010"
+    ],
+    "appels": [
+     {
+      "action": "ajouter",
+      "ids": [
+       "psup:7777"
+      ]
+     }
+    ]
+   },
+   "attendu": {
+    "ajouts": [],
+    "retraits": [],
+    "textes": [
+     "jamais rendu"
+    ]
+   }
+  },
+  {
+   "id": "M-L6",
+   "cas": "liste pleine : ajouter refusé ; retirer accepté",
+   "lot": "M2",
+   "entree": {
+    "liste": [
+     "psup:10001",
+     "psup:20002"
+    ],
+    "liste_pleine": true,
+    "ids_rendus": [
+     "psup:8343",
+     "psup:10001",
+     "univ:d00d02afede",
+     "mm:0900816N1CXR",
+     "psup_app:10010"
+    ],
+    "appels": [
+     {
+      "action": "ajouter",
+      "ids": [
+       "psup:8343"
+      ]
+     },
+     {
+      "action": "retirer",
+      "ids": [
+       "psup:10001"
+      ]
+     }
+    ]
+   },
+   "attendu": {
+    "ajouts": [],
+    "retraits": [
+     "psup:10001"
+    ],
+    "textes": [
+     "Ma liste est pleine : l'élève doit d'abord en retirer une"
+    ]
+   }
+  },
+  {
+   "id": "M-L7",
+   "cas": "retrait demandé par l'élève : dans `liste_retraits`",
+   "lot": "M2",
+   "entree": {
+    "liste": [
+     "psup:10001",
+     "psup:20002"
+    ],
+    "liste_pleine": false,
+    "ids_rendus": [
+     "psup:8343",
+     "psup:10001",
+     "univ:d00d02afede",
+     "mm:0900816N1CXR",
+     "psup_app:10010"
+    ],
+    "appels": [
+     {
+      "action": "retirer",
+      "ids": [
+       "psup:20002"
+      ]
+     }
+    ]
+   },
+   "attendu": {
+    "ajouts": [],
+    "retraits": [
+     "psup:20002"
+    ]
+   }
+  },
+  {
+   "id": "M-L7b",
+   "cas": "complément moteur (4 bis) : retrait d'un identifiant absent de la liste reçue et jamais ajouté : refusé",
+   "lot": "M2",
+   "entree": {
+    "liste": [
+     "psup:10001"
+    ],
+    "liste_pleine": false,
+    "ids_rendus": [
+     "psup:8343",
+     "psup:10001",
+     "univ:d00d02afede",
+     "mm:0900816N1CXR",
+     "psup_app:10010"
+    ],
+    "appels": [
+     {
+      "action": "retirer",
+      "ids": [
+       "psup:9999"
+      ]
+     }
+    ]
+   },
+   "attendu": {
+    "ajouts": [],
+    "retraits": [],
+    "textes": [
+     "pas dans Ma liste"
+    ]
+   }
+  },
+  {
+   "id": "M-L7c",
+   "cas": "complément moteur : un identifiant déjà dans Ma liste n'est pas rajouté",
+   "lot": "M2",
+   "entree": {
+    "liste": [
+     "psup:8343"
+    ],
+    "liste_pleine": false,
+    "ids_rendus": [
+     "psup:8343",
+     "psup:10001",
+     "univ:d00d02afede",
+     "mm:0900816N1CXR",
+     "psup_app:10010"
+    ],
+    "appels": [
+     {
+      "action": "ajouter",
+      "ids": [
+       "psup:8343"
+      ]
+     }
+    ]
+   },
+   "attendu": {
+    "ajouts": [],
+    "retraits": [],
+    "textes": [
+     "déjà dans Ma liste"
+    ]
+   }
   }
  ],
  "a_venir": {

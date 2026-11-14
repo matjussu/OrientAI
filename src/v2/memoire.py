@@ -165,7 +165,7 @@ TROP = "trop de changements à la fois"
 
 def _sabotage_prop() -> str | None:
     s = os.environ.get("ORIENTIA_SABOTAGE_MEMOIRE") or None
-    return s if s in ("proposition_ignoree", "confirmation_libre", "liste_remplace") else None
+    return s if s in ("proposition_ignoree", "confirmation_libre", "liste_remplace", "liste_libre", "liste_sans_garde") else None
 
 
 def norme(v):
@@ -188,6 +188,10 @@ class TourMemoire:
     propositions: list = field(default_factory=list)    # forme de l'envoi (5.5.2), `avant` gardé à part
     avants: dict = field(default_factory=dict)          # n -> avant (pour `done.memoire.propositions`)
     journal: list = field(default_factory=list)         # événements sans contenu (5.5.3)
+    liste: list = field(default_factory=list)           # Ma liste reçue (30 plus récents), mémoire allumée seulement
+    liste_pleine: bool = False
+    liste_ajouts: list = field(default_factory=list)
+    liste_retraits: list = field(default_factory=list)
 
     def liste_changements(self) -> list:
         return list(self.changements.values())
@@ -354,3 +358,40 @@ def finir_tour(tour: TourMemoire, etat, tour_id: str | None) -> None:
     for entree in tour.changements.values():
         etat.sources[entree["champ"]] = "reprise"
     etat.dernier_tour = tour_id
+
+
+# ── 5.5.5 Ma liste : la demande vaut confirmation, le code borne l'outil ─────────────────────────────────────────────
+MAX_MOUVEMENTS = 3
+PLEINE = "Ma liste est pleine : l'élève doit d'abord en retirer une"
+
+
+def executer_liste(p, tour: TourMemoire, etat) -> list[str]:
+    """`ma_liste` (schéma `MaListe`). Un ajout n'accepte qu'un identifiant déjà rendu par un outil dans la conversation
+    (`etat.ids_rendus`) ; un retrait, un identifiant de la liste reçue ou ajouté dans la conversation ; 3 mouvements par
+    tour ; liste pleine : ajout refusé, retrait permis."""
+    textes = []
+    sabote = _sabotage_prop()
+    for i in p.ids:
+        if len(tour.liste_ajouts) + len(tour.liste_retraits) >= MAX_MOUVEMENTS:
+            textes.append(f"{i} : refusé, 3 mouvements de Ma liste par réponse au plus")
+            continue
+        if p.action == "ajouter":
+            if tour.liste_pleine and sabote != "liste_sans_garde":
+                textes.append(PLEINE)
+            elif i not in etat.ids_rendus and sabote != "liste_libre":
+                textes.append(f"{i} : refusé, identifiant jamais rendu par un outil dans cette conversation")
+            elif i in tour.liste or i in etat.liste_ajoutes:
+                textes.append(f"{i} : déjà dans Ma liste")
+            else:
+                tour.liste_ajouts.append(i)
+                etat.liste_ajoutes.append(i)
+                textes.append(f"{i} : ajouté à Ma liste")
+        else:
+            if i in tour.liste or i in etat.liste_ajoutes:
+                tour.liste_retraits.append(i)
+                if i in etat.liste_ajoutes:
+                    etat.liste_ajoutes.remove(i)
+                textes.append(f"{i} : retiré de Ma liste")
+            else:
+                textes.append(f"{i} : refusé, pas dans Ma liste")
+    return textes
