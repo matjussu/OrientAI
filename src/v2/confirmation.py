@@ -54,14 +54,41 @@ AUTRUI = re.compile(
 PRENOM = re.compile(r"\b(?:pour|[Cc]['\u2019]est)\s+[A-ZÀÂÄÉÈÊËÎÏÔÖÙÛÜÇ][a-zà-ÿ'-]+")
 
 
-def lire(message: str) -> str | None:
-    """None : le message vaut un oui à la proposition. Sinon le motif du refus, `sans_oui` ou `autrui` (5.5.3, journal)."""
+# Option C (Jarvis, 14/11, après le témoin figé 4 : 9 faux oui sur 15 avec la règle de structure) : le message n'est fait
+# QUE de mots permis. Tout mot hors de cette liste vaut un marqueur d'autrui (précision de lecture de 5.5.3, CONTRAT
+# section 11). Faux oui nul par construction : parler d'un autre demande un nom, un prénom ou un pronom, et la liste n'en
+# porte aucun ; un nom propre n'est permis que s'il est dans la valeur proposée. Mots pliés (minuscules, sans accents),
+# découpés sur tout ce qui n'est ni lettre ni chiffre (« j'ai » : « j », « ai »).
+PERMIS = frozenset("""
+oui ouais ouaip oue yes yep ok oki okay dac dacc acc accord daccord exact exactement ca bien vas y mets met mettre jour
+confirme sur tout fait effectivement carrement absolument volontiers bon voila merci beaucoup c est change changer
+changez peux tu parfait top nickel cool super vrai juste correct stp svp
+je j ai suis me m moi habite vis demenage demenagee passe passee inscrit inscrite admis admise abandonne abandonnee
+arrete arretee veux voudrais vise prefere finalement desormais maintenant plus aussi depuis mois dernier derniere annee
+semaine
+a au aux en le la les l de du des d et dans
+""".split())
+_MOT = re.compile(r"[a-z0-9]+")
+
+
+def _mots(texte) -> list[str]:
+    return _MOT.findall(_plier(str(texte))) if texte is not None else []
+
+
+def lire(message: str, valeur=None) -> str | None:
+    """None : le message vaut un oui à la proposition dont `valeur` est la valeur proposée (jamais `avant` : « non,
+    toujours Master » ne doit pas passer). Sinon le motif du refus, `sans_oui` ou `autrui` (5.5.3, journal)."""
     if os.environ.get("ORIENTIA_SABOTAGE_MEMOIRE") == "confirmation_libre":
         return None          # levier de falsification (PLAN-MOTEUR 7) : tout vaut oui ; jamais en prod
     t = _plier(message or "")
     # Dans l'ordre du contrat : condition 2 (un oui, sans négation, ne commence pas par « non »), puis condition 3.
     if not t or t.startswith(("non", "nan")) or NEGATION.search(t) or not OUI.search(t):
         return "sans_oui"
-    if AUTRUI.search(t) or PRENOM.search(message):
+    de_la_valeur = set(_mots(valeur))
+    if AUTRUI.search(t):                                   # filtre redondant, gardé : il ne coûte rien
+        return "autrui"
+    if any(set(_mots(m.group().split(None, 1)[-1])) - de_la_valeur for m in PRENOM.finditer(message)):
+        return "autrui"
+    if any(m not in PERMIS and m not in de_la_valeur and not re.fullmatch(r"ou+i+", m) for m in _mots(t)):
         return "autrui"
     return None

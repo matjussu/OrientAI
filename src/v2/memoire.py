@@ -209,11 +209,11 @@ def _en_attente(tour: TourMemoire, prop: dict) -> dict | None:
     return next((p for p in tour.depart.en_attente if _cle_prop(p) == _cle_prop(prop)), None)
 
 
-def _motif_refus(tour: TourMemoire) -> str | None:
-    """Conditions 2 à 4 de 5.5.3 ; None : le oui écrit vaut."""
+def _motif_refus(tour: TourMemoire, prop: dict) -> str | None:
+    """Conditions 2 à 4 de 5.5.3 ; None : le oui écrit vaut. Les mots permis comprennent ceux de la valeur proposée."""
     if _sabotage_prop() == "confirmation_libre":
         return None
-    motif = _confirmation.lire(tour.message)
+    motif = _confirmation.lire(tour.message, prop.get("valeur"))
     if motif:
         return motif
     return None if tour.avis_precedent_sur else "avis_non_sur"
@@ -305,7 +305,7 @@ def _juger(w: _Ecriture, champ: str, type_: str, valeur, code=None) -> None:
         _ecrire_confirme(w, prop, dep, confirme=None)
         return
     if _en_attente(w.tour, prop) is not None:
-        motif = _motif_refus(w.tour)
+        motif = _motif_refus(w.tour, prop)
         if motif is None:
             _ecrire_confirme(w, prop, dep, confirme="ecrit")
             w.tour.journal.append("proposition_confirmee")

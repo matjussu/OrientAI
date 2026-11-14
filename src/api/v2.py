@@ -243,7 +243,7 @@ ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "e9f4e54923d4"}
 # v2w (mémoire de l'élève, ordre 2026-11-14-1900, CONTRAT-memoire v1.4) : la v2v plus le profil de départ, la proposition
 # et le oui écrit, `ma_liste`, le bloc de mémoire et la consigne v11. `src_v2_sha` relevé sur le code du lot (à relever sur
 # `git archive` du commit de la PR avant la prod) ; corpus de la v2t jusqu'au lot M4 (fiche « Comment je fonctionne »).
-ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "73a08c13c13c", "prompt_fichier_sha": "b76f2e49189e"}
+ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "909ff8b12f5d", "prompt_fichier_sha": "b76f2e49189e"}
 ATTENDU = ATTENDU_V2W   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h

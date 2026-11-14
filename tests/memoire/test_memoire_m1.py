@@ -81,19 +81,47 @@ def test_le_lexique_des_phrases_n_est_pas_modifie():
 
 # --- Oui écrit et autrui -----------------------------------------------------------------------------------------------
 
-@pytest.mark.parametrize("c", OUI + OUI_TEMOIN, ids=lambda c: c["id"])
-def test_oui_ecrit(c, monkeypatch):
+BANCS_OUI = ["oui_autrui.jsonl", "oui_autrui_temoin.jsonl", "oui_autrui_temoin2.jsonl", "oui_autrui_temoin3.jsonl",
+             "oui_autrui_temoin4.jsonl"]
+# Option C (liste blanche du message, 14/11) : vrais oui gardés SANS valeur proposée, relevés le 14/11 sur la règle C.
+# Plancher contre une régression ; la garantie, elle, est le zéro faux oui. Avec la valeur proposée, le témoin 5 mesure.
+PLANCHERS = {"oui_autrui.jsonl": 20, "oui_autrui_temoin.jsonl": 11, "oui_autrui_temoin2.jsonl": 7,
+             "oui_autrui_temoin3.jsonl": 2, "oui_autrui_temoin4.jsonl": 5}
+
+
+@pytest.mark.parametrize("banc", BANCS_OUI)
+def test_zero_faux_oui(banc, monkeypatch):
+    """La garantie de 5.5.3 (règle de Matteo : un faux oui est l'erreur grave) : aucun refus attendu n'est lu comme un oui,
+    et le motif attendu, quand le banc le donne, est rendu."""
     monkeypatch.delenv("ORIENTIA_SABOTAGE_MEMOIRE", raising=False)
-    r = confirmation.lire(c["message"])
-    if c["attendu"] == "oui":
-        assert r is None
-    else:
-        assert r is not None and r == c.get("motif", r)
+    refus = [c for c in _jsonl(banc) if c["attendu"] == "refus"]
+    assert [c["id"] for c in refus if confirmation.lire(c["message"]) is None] == []
+    assert [c["id"] for c in refus if "motif" in c and confirmation.lire(c["message"]) != c["motif"]] == []
+
+
+@pytest.mark.parametrize("banc", BANCS_OUI)
+def test_vrais_oui_gardes_au_plancher(banc, monkeypatch):
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_MEMOIRE", raising=False)
+    gardes = sum(c["attendu"] == "oui" and confirmation.lire(c["message"]) is None for c in _jsonl(banc))
+    assert gardes >= PLANCHERS[banc]
+
+
+@pytest.mark.parametrize("message, valeur, attendu", [
+    ("oui, Nantes", "Nantes", None), ("oui, Nantes", None, "autrui"),           # un nom propre seulement s'il est proposé
+    ("c'est ça, c'est Lille", "Lille", None),
+    ("non, toujours Master", "terminale", "sans_oui"),                           # `avant` n'est jamais permis
+    ("oui, Tom est en terminale", "terminale", "autrui"),                        # témoin 4 : le prénom n'est pas permis
+    ("ok, Lucas me l'a demandé", "Bordeaux", "autrui"),
+    ("oui j'ai déménagé à Bordeaux", "Bordeaux", None),
+])
+def test_liste_blanche_et_valeur_proposee(message, valeur, attendu, monkeypatch):
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_MEMOIRE", raising=False)
+    assert confirmation.lire(message, valeur) == attendu
 
 
 def test_bancs_oui_assez_larges():
-    for banc in (OUI, OUI_TEMOIN):
-        assert sum(c["attendu"] == "oui" for c in banc) >= 15 and sum(c["attendu"] == "refus" for c in banc) >= 15
+    for banc in (OUI, OUI_TEMOIN, *[_jsonl(b) for b in BANCS_OUI[2:]]):
+        assert sum(c["attendu"] == "oui" for c in banc) >= 12 and sum(c["attendu"] == "refus" for c in banc) >= 15
     assert sum(c.get("motif") == "autrui" for c in OUI) >= 10
 
 
