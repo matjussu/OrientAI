@@ -46,7 +46,12 @@ AUTRUI = re.compile(
     r"|\b" + _POSSESSIF + r"\s+(?:[\w'-]+\s+){0,2}" + _ROLE + r"\b"                              # « ma meilleure amie »
     r"|\b(?:il|elle|ils|elles) (?:est|sont|veut|veulent|fait|font|va|vont|cherche\w*|vise\w*|aimerai\w*|voudrai\w*|"
     r"etudie\w*|habite\w*|a|ont)\b"                                                              # « elle est en BTS »
-    r"|\b(?:quelqu'un d'autre|une autre personne|un ami|une amie|un camarade|une camarade)\b")
+    r"|\b(?:quelqu'un d'autre|une autre personne|un ami|une amie|un camarade|une camarade)\b"
+    # Témoin 3 (« ouais je demandais pour Léa », 1 faux oui sur 15) : toute demande faite « pour » quelqu'un.
+    r"|\bje (?:demande|demandais|me renseigne|me renseignais|pose la question|posais la question|cherche|cherchais)\w* pour\b")
+# « pour Léa », « c'est Inès » : un mot à majuscule après « pour » ou « c'est », lu sur le message d'origine (le pliage
+# efface la casse). Refuse aussi « pour Bordeaux » : un refus à tort, sans danger (décision de Jarvis du 14/11).
+PRENOM = re.compile(r"\b(?:pour|[Cc]['\u2019]est)\s+[A-ZÀÂÄÉÈÊËÎÏÔÖÙÛÜÇ][a-zà-ÿ'-]+")
 
 
 def lire(message: str) -> str | None:
@@ -57,6 +62,6 @@ def lire(message: str) -> str | None:
     # Dans l'ordre du contrat : condition 2 (un oui, sans négation, ne commence pas par « non »), puis condition 3.
     if not t or t.startswith(("non", "nan")) or NEGATION.search(t) or not OUI.search(t):
         return "sans_oui"
-    if AUTRUI.search(t):
+    if AUTRUI.search(t) or PRENOM.search(message):
         return "autrui"
     return None
