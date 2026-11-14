@@ -86,3 +86,53 @@ def motifs(texte: str) -> tuple[str, ...]:
 
 def touche_la_sante(texte: str) -> bool:
     return bool(motifs(texte))
+
+
+# ── CONTRAT-memoire v1.6, section 7 : contrôle par le modèle des valeurs nouvelles d'un tour (option A, Matteo 15410) ────
+# Un appel SÉPARÉ (le classement de l'avis reste à l'octet : précédent du 12/11), Mistral Small au point d'accès UE, dans
+# le fil de l'avis, avant l'envoi. Le lexique ci-dessus reste le premier filtre. Panne, délai, réponse illisible : santé.
+# Consigne écrite par Claudette 2 le 14/11, À RELIRE PAR JARVIS (texte lu par le modèle seul, jamais par l'élève).
+CONSIGNE_CONTROLE = """Tu reçois des valeurs courtes notées dans le profil d'un élève par une assistante d'orientation après le bac.
+Pour chacune, dis si elle parle de la santé d'une personne réelle, l'élève ou un proche : handicap, trouble (dys, TDAH,
+autisme...), maladie, grossesse, accident, hospitalisation, suivi psychologique, traitement, aménagement d'examen ou de
+scolarité. Une étude, un métier ou un domaine de santé ne compte pas (« médecine », « infirmier », « psychiatrie »,
+« travailler avec des enfants autistes »). Dans le doute, réponds true.
+Rends UNIQUEMENT ce JSON, une réponse par valeur, dans l'ordre : {"sante": [true, false, ...]}"""
+MAX_TOKENS_CONTROLE = 60
+TIMEOUT_MS_CONTROLE = 8000
+
+
+def _controle_muet() -> bool:
+    return os.environ.get("ORIENTIA_SABOTAGE_MEMOIRE") == "controle_sante_muet"   # levier, jamais en prod
+
+
+def lire_controle(sortie: str, n: int) -> list[bool] | None:
+    """Lecture stricte : exactement `n` booléens JSON, sinon None (le doute est tranché par l'appelant : santé)."""
+    import json
+    try:
+        d = json.loads((sortie or "").strip())
+    except ValueError:
+        return None
+    v = d.get("sante") if isinstance(d, dict) else None
+    if not isinstance(v, list) or len(v) != n or not all(isinstance(x, bool) for x in v):
+        return None
+    return v
+
+
+def controler(valeurs: list[str], appeler=None) -> tuple[list[bool], float]:
+    """Pour chaque valeur, vrai si elle doit être refusée (santé ou doute). `appeler(consigne, texte, max_tokens)` rend
+    (sortie, coût) ; par défaut, l'appel court de la prod (`src/api/court.appeler`, Mistral Small UE)."""
+    if not valeurs:
+        return [], 0.0                              # M-S10 : aucun appel sans valeur
+    if _controle_muet():
+        return [False] * len(valeurs), 0.0
+    import json
+    if appeler is None:
+        from src.api.court import appeler
+    texte = json.dumps({"valeurs": valeurs}, ensure_ascii=False)
+    try:
+        sortie, cout = appeler(CONSIGNE_CONTROLE, texte, MAX_TOKENS_CONTROLE)
+    except Exception:  # noqa: BLE001 (panne : tout refusé, M-S9)
+        return [True] * len(valeurs), 0.0
+    lu = lire_controle(sortie, len(valeurs))
+    return (lu if lu is not None else [True] * len(valeurs)), (cout or 0.0)

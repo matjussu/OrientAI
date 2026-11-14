@@ -196,6 +196,7 @@ class TourMemoire:
     resumes: list = field(default_factory=list)         # résumés reçus, pour la 2e ligne du bloc de la consigne
     sensible: bool = False                              # tour de détresse (routeur) : rien ne s'écrit, rien ne se propose
     echeances: list = field(default_factory=list)       # M5 (R1) : échéances proches reçues, pas encore dites
+    ecartes_modele: list = field(default_factory=list)  # v1.6 : champs dont une valeur a été refusée par le contrôle santé
 
     def liste_changements(self) -> list:
         return list(self.changements.values())

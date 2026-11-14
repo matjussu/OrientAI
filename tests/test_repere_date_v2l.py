@@ -77,7 +77,7 @@ def test_la_fabrique_date_la_v2l_seulement_et_le_banc_fige_la_date(monkeypatch):
     from src.api import v2 as sv2
 
     class OutilsLot:
-        conversation = fil = metiers_actif = metiers_v06 = lot_v2 = True
+        conversation = fil = metiers_actif = metiers_v06 = lot_v2 = memoire = True
 
     monkeypatch.setenv("MISTRAL_API_KEY", "test")
     monkeypatch.delenv("ORIENTIA_DATE_FIGEE", raising=False)

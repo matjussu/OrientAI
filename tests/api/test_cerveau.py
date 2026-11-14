@@ -271,7 +271,7 @@ def test_pipeline_sans_bascule_tombe_en_panne(monkeypatch):
 
 
 class OutilsLot:
-    conversation = fil = metiers_actif = metiers_v06 = lot_v2 = True
+    conversation = fil = metiers_actif = metiers_v06 = lot_v2 = memoire = True
 
 
 @pytest.fixture

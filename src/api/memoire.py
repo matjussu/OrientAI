@@ -461,6 +461,41 @@ def _sortie(tour) -> tuple[list, list, list]:
     return changements, propositions, sorted(set(ecartes))
 
 
+def controler_valeurs(tour, etat, appeler=None) -> float:
+    """v1.6 : les valeurs texte nouvelles du tour (champs filtrés santé), passées au contrôle par le modèle ; une valeur
+    refusée sort du tour (changements, propositions), de l'état du moteur (profil, propositions en attente : le « oui »
+    écrit du tour suivant ne la confirme pas) et part en `ecartes`. Rend le coût."""
+    from src.api.memoire_sante import controler
+    lexique, cibles = [], []
+    for genre, liste in (("c", tour.liste_changements()), ("p", list(tour.propositions))):
+        for x in liste:
+            if x["champ"] in CHAMPS_SANTE and isinstance(x.get("valeur"), str):
+                # Le lexique reste le premier filtre : ce qu'il voit est refusé sans appel au modèle.
+                (lexique if _sante(x["valeur"]) else cibles).append((genre, x))
+    refus, cout = controler([x[1]["valeur"] for x in cibles], appeler)
+    for (genre, x), refuse in [*((y, True) for y in lexique), *zip(cibles, refus)]:
+        if not refuse:
+            continue
+        tour.ecartes_modele.append(x["champ"])
+        if genre == "c":
+            for cle in [k for k, v in tour.changements.items() if v is x]:
+                del tour.changements[cle]
+            _retirer_du_profil(etat, x["champ"], x["valeur"])
+        else:
+            tour.propositions[:] = [p for p in tour.propositions if p is not x]
+            etat.propositions[:] = [p for p in etat.propositions if (p["n"], p["champ"]) != (x["n"], x["champ"])]
+    return cout
+
+
+def _retirer_du_profil(etat, champ: str, valeur: str) -> None:
+    actuel = getattr(etat.profil, champ)
+    if isinstance(actuel, list):
+        reste = [v for v in actuel if v != valeur]
+        etat.profil = etat.profil.model_copy(update={champ: reste or None})
+    elif actuel == valeur:
+        etat.profil = etat.profil.model_copy(update={champ: None})
+
+
 def done_memoire(lecture: Lecture, tour, sensible: bool) -> dict:
     """5.3 : marques d'affichage seulement. Aucune valeur du profil, sauf celles des propositions (« X devient Y »)."""
     d = {"v": V, "lue": lecture.lue, "blocs_ecartes": list(lecture.blocs_ecartes), "a_change": False, "liste_ajouts": [],
@@ -478,6 +513,7 @@ def corps_envoi(tour_id: str, le: str, tour, profil: dict) -> str:
     """5.2 : le corps de l'envoi signé. `profil` : celui de la conversation après le tour (plat). Formations citées coupées
     aux 27 plus récentes (3.3, M-F11) ; l'état les garde toutes."""
     changements, propositions, ecartes = _sortie(tour)
+    ecartes = list(ecartes) + list(getattr(tour, "ecartes_modele", []))
     plat, touches = _profil_sans_sante({k: v for k, v in profil.items() if v not in (None, [], "")})
     if "formations_citees" in plat:
         plat["formations_citees"] = plat["formations_citees"][-MAX_CITEES_REPRISE:]

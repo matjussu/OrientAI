@@ -115,6 +115,15 @@ class Claire(Pipeline):
         return r
 
 
+@pytest.fixture(autouse=True)
+def _controle_qui_laisse_passer(monkeypatch):
+    """Le contrôle santé par le modèle (v1.6) est testé à part (test_memoire_v16_controle.py) : ici, une doublure qui ne
+    refuse rien, pour que ces tests gardent leur objet. Aucun appel réseau dans tous les cas."""
+    from src.api import court
+    monkeypatch.setattr(court, "appeler", lambda consigne, texte, mt: (
+        __import__("json").dumps({"sante": [False] * len(__import__("json").loads(texte)["valeurs"])}), 0.0))
+
+
 @pytest.fixture
 def jeu(monkeypatch):
     monkeypatch.setenv("ORIENTIA_MEMOIRE", "on")

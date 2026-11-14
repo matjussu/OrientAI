@@ -243,7 +243,7 @@ ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "e9f4e54923d4"}
 # v2w (mémoire de l'élève, ordre 2026-11-14-1900, CONTRAT-memoire v1.4) : la v2v plus le profil de départ, la proposition
 # et le oui écrit, `ma_liste`, le bloc de mémoire et la consigne v11. `src_v2_sha` relevé sur le code du lot (à relever sur
 # `git archive` du commit de la PR avant la prod) ; corpus de la v2t jusqu'au lot M4 (fiche « Comment je fonctionne »).
-ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "97d0561690a6", "prompt_fichier_sha": "b76f2e49189e"}
+ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "1daac0220a4b", "prompt_fichier_sha": "b76f2e49189e"}
 ATTENDU = ATTENDU_V2W   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
@@ -767,6 +767,10 @@ def _memoire_apres_avis(tour: Tour, statut: int | None, sensible: bool, sante: b
             del tour.etat.avis_surs[:-20]
         from src.api import memoire as mem
         if mem.doit_envoyer(c.memoire, tour.tour_memoire, statut, sensible, sante):
+            # v1.6 : contrôle santé des valeurs nouvelles par le modèle, avant l'envoi ; coût compté au budget.
+            cout = mem.controler_valeurs(tour.tour_memoire, tour.etat)
+            if cout and c.budget is not None:
+                c.budget.compter(cout)
             mem.envoyer(mem.corps_envoi(c.tour_id, c.le or "", tour.tour_memoire, tour.etat.profil.model_dump()))
     except Exception:  # noqa: BLE001
         logger.exception("v2 : mémoire après l'avis en échec (%s)", getattr(tour.contexte, "tour_id", None))
