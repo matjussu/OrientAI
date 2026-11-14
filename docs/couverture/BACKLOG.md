@@ -669,3 +669,10 @@ Avancement :
 - **Lot M5 (14/11)** : B408 fait (échéance proche dans le bloc, une fois par conversation), texte validé par Matteo (15410).
 - **Lot M6 (14/11)** : scénario de Matteo hors ligne vert (`tests/memoire/test_scenario_hors_ligne.py`) ; lanceur v2w et
   banc de la mesure figé (`docs/memoire/bancs/mesure_fin.json`, sha 2a0b2f59daca) ; réel et mesure de fin sur go.
+- **B393 clos (14/11)** : la base du worktree vitesse2 est liée à la base servie v2t (`2e86c1b31161`, dans
+  `OrientIA-wt-uncoup`), et les 23 liens morts de `data/` (vers `OrientIA-wt-v2m`, supprimé) sont refaits en lecture
+  seule : 21 vers `~/projets/OrientIA/data/`, `inserjeunes_cfa_bts.csv` vers `_orientai-ref/insertion-2026-10-12/raw/`,
+  `insersup_masters_ensemble_2022.csv` vers une sauvegarde de même empreinte que le verrou. Les archives ONISEP, ROME et
+  RNCP sont liées depuis `_orientai-ref/metiers/bruts-2026-10-05/`. `sources_officielles` rend 29 sources sur 29 OK.
+  Témoin : les 8 fichiers de données qui échouaient (105 rouges le 13/11, puis 67 sur des fichiers absents) passent
+  **242 sur 242**, sous verrou et sous garde, sur une copie propre de dfb258ef.
