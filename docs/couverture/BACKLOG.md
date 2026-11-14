@@ -650,3 +650,22 @@ Avancement :
   `memoire` de `/health`), champ `memoire` de `V2Request`, `docs/memoire/gen_vecteurs_memoire.py` et
   `CONTRAT-memoire-vecteurs.json` (8.1, M-P4, 8.6, M-O2) ; `tests/memoire/`, `tests/api/test_memoire_health.py`. Rien
   n'est branché sur le tour : `ORIENTIA_MEMOIRE` absent, `lire` rend None. Libellés de 8.6 : brouillon, à valider.
+- **Lot M1 (14/11)** : B396 (santé des valeurs courtes, `src/api/memoire_sante.py`) et marqueurs du oui écrit
+  (`src/v2/confirmation.py`). Témoins figés écrits avant mesure. Santé, lexique seul : 13 sur 20 au témoin 2. Oui écrit :
+  la liste fermée puis la règle de structure laissaient passer des faux oui pour un proche (2 sur 12, 1 sur 15, 9 sur
+  15) ; option C de Jarvis, le message n'est fait que de mots permis : 0 faux oui sur 18 au témoin 5, 7 vrais oui gardés
+  sur 12 (les autres passent par le bouton).
+- **Lot M2 (14/11)** : B397 à B402 et B410 faits (profil de départ, proposition et oui écrit, listes qui ajoutent,
+  `oublier`, `ma_liste`, bloc de mémoire, consigne v11, version v2w) ; B401 sans objet (le vérificateur ne lit que pct,
+  eur, places et effectif, mesuré) ; B407 fait (messages repris par l'historique comptés).
+- **Lot M3 (14/11)** : B403 et B406 faits (envoi signé après l'avis, `done.memoire`, `/v2/court` usage `memoire`). Essai
+  réel avec la route du site : en attente du lot 3 du site.
+- **CONTRAT v1.6 (14/11)**, contrôle santé des valeurs nouvelles par le modèle (option A, Matteo 15410) : témoin figé 2
+  joué une fois, lexique puis modèle **20 sur 20, 0 sur 20 écarté à tort**, coût réel 0,001343 USD pour 40 appels.
+  **Réserve : 20 valeurs à écarter et 20 à garder, petit échantillon ; 20 sur 20 n'établit pas un contrôle infaillible.**
+  Second chiffre : les cas de santé du scénario réel et de la mesure de fin.
+- **Lot M4 (14/11)** : B405, script prêt et non appliqué (`docs/memoire/corpus_b405.py`) ; B404, fiche v2 en validation
+  chez Matteo. Un seul changement du corpus et un seul calcul d'embeddings (environ 0,015 USD, sur go) pour les deux.
+- **Lot M5 (14/11)** : B408 fait (échéance proche dans le bloc, une fois par conversation), texte validé par Matteo (15410).
+- **Lot M6 (14/11)** : scénario de Matteo hors ligne vert (`tests/memoire/test_scenario_hors_ligne.py`) ; lanceur v2w et
+  banc de la mesure figé (`docs/memoire/bancs/mesure_fin.json`, sha 2a0b2f59daca) ; réel et mesure de fin sur go.
