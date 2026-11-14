@@ -161,7 +161,12 @@ def _jouer_conversation(version, item: dict, banc: str) -> list[dict]:
     for turn, question in enumerate(item["turns"]):
         t0 = time.time()
         try:
-            r, erreur = (version.ask(question, history, conversation=cid) if cid else version.ask(question, history)), None
+            if getattr(version, "MEMOIRE", False) and "memoire" in item:
+                # v2w (CONTRAT-memoire, PLAN-MOTEUR 8) : la mémoire écrite à l'avance pour cette conversation, à chaque tour.
+                r = version.ask(question, history, conversation=cid, memoire=item["memoire"])
+            else:
+                r = version.ask(question, history, conversation=cid) if cid else version.ask(question, history)
+            erreur = None
             if not (r.get("reponse") or "").strip():
                 # L'usage et la trace d'une réponse vide sont gardés : jetés, le coût du tour disparaissait du
                 # registre (constaté au palier 0 du v2, 25/09).
@@ -181,7 +186,7 @@ def _jouer_conversation(version, item: dict, banc: str) -> list[dict]:
                       "source_positions": r.get("source_positions") or [], "usage": r.get("usage") or {},
                       "appels": r.get("appels"), "cout_usd": round(c, 6), "non_mesures": nm,
                       "cout_facture_usd": r.get("cout_facture_usd"),
-                      "trace": r.get("trace") or {}, "model": r.get("modele")})
+                      "trace": r.get("trace") or {}, "model": r.get("modele"), "avec_memoire": "memoire" in item})
         history = history + [{"role": "user", "content": question},
                              {"role": "assistant", "content": r.get("reponse") or "(erreur)"}]
     return tours
