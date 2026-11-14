@@ -688,6 +688,13 @@ Avancement :
 - **Lot M5 (14/11)** : B408 fait (échéance proche dans le bloc, une fois par conversation), texte validé par Matteo (15410).
 - **Lot M6 (14/11)** : scénario de Matteo hors ligne vert (`tests/memoire/test_scenario_hors_ligne.py`) ; lanceur v2w et
   banc de la mesure figé (`docs/memoire/bancs/mesure_fin.json`, sha 2a0b2f59daca) ; réel et mesure de fin sur go.
+  Scénario validé par Matteo (15416) : `docs/memoire/scenario_reel.py`, texte tiré par script et figé
+  (`bancs/scenario_ines.json`, depuis SCENARIO-MATTEO.md sha 423b935245e8), site simulé avec la règle v1.7 du Oui (409
+  avant l'envoi, 410 sans la proposition), boucle par la vraie classe `V2W`, contrôle santé et résumé réels, plafond 3 USD,
+  arrêt au 1er tour si l'artefact manque. Joué hors ligne (`tests/memoire/test_scenario_reel.py`, doublure du modèle) :
+  tous les attendus lisibles tiennent ; levier `memoire_ignoree` : la proposition de C2 rougit. **En attente du lot 3 de
+  Claudette 1** : la réception par le vrai site (route, signature, 409 et 410 côté site). Jeu réel (vers 1,8 USD) : sur le
+  go de Matteo pour la dépense, non donné au 14/11.
 - **B393 clos (14/11)** : la base du worktree vitesse2 est liée à la base servie v2t (`2e86c1b31161`, dans
   `OrientIA-wt-uncoup`), et les 23 liens morts de `data/` (vers `OrientIA-wt-v2m`, supprimé) sont refaits en lecture
   seule : 21 vers `~/projets/OrientIA/data/`, `inserjeunes_cfa_bts.csv` vers `_orientai-ref/insertion-2026-10-12/raw/`,
