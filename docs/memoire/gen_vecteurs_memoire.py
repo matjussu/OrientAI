@@ -535,7 +535,7 @@ def main() -> None:
     classes, voies = correspondance(listes)
     sortie = {
         "_": "Généré par gen_vecteurs_memoire.py. Ne pas éditer à la main.",
-        "contrat": "v1.5",
+        "contrat": "v1.7",
         "sources": {"profil_py": sha((RACINE / "src/v2/profil.py").read_bytes()), "listes_ts": sha_listes, "base": sha_base},
         "bornes": {"memoire": BORNE, "resumes": 5, "resume_texte": 240, "liste": 30, "echeances": 3, "echeance_libelle": 160,
                    "echeance_source": 120, "reponses": 3, "propositions": 3, "formations_citees_reprise": 27,

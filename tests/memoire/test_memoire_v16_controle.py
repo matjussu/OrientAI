@@ -105,3 +105,13 @@ def test_lecture_stricte():
     assert ms.lire_controle('{"sante": [true, false]}', 2) == [True, False]
     assert ms.lire_controle('{"sante": [true, false]}', 3) is None
     assert ms.lire_controle('{"sante": [1, 0]}', 2) is None
+
+
+def test_v17_un_oui_au_bouton_sur_une_proposition_refusee_n_ecrit_rien_cote_moteur():
+    """CONTRAT v1.7 (trou trouvé par Claudette 1, fermé côté site) : même si le site renvoyait un Oui pour une proposition
+    refusée par le contrôle, le moteur ne l'applique pas, la proposition n'étant plus en attente dans son état."""
+    t, etat = _tour([{"projet": "licence de géo, malgré une polyarthrite"}], profil={"projet": "géographe"})
+    n = t.propositions[0]["n"]
+    mem.controler_valeurs(t, etat, modele(lambda v: "polyarthrite" in v))
+    d = vm.depart({"reponses": {"tour_id": etat.dernier_tour, "items": [{"n": n, "reponse": "oui"}]}}, etat, date(2026, 11, 14))
+    assert d.profil.projet == "géographe" and d.en_attente == []

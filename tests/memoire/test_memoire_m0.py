@@ -47,8 +47,8 @@ def test_vecteurs_a_jour_du_profil():
     assert V["sources"]["profil_py"] == hashlib.sha256((RACINE / "src/v2/profil.py").read_bytes()).hexdigest()[:12]
 
 
-def test_vecteurs_contrat_v15():
-    assert V["contrat"] == "v1.5"
+def test_vecteurs_contrat_v17():
+    assert V["contrat"] == "v1.7"
 
 
 # --- 8.1 Forme -----------------------------------------------------------------------------------------------------
