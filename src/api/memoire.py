@@ -380,3 +380,146 @@ def depuis_compte(compte: dict) -> dict:
     """CONTRAT 4.4 : une seule table, celle du cerveau (`src/v2/memoire.py`, couverte par `src_v2_sha`)."""
     from src.v2.memoire import depuis_compte as table
     return table(compte)
+
+
+# ── Lot M3 : ce que le cerveau reçoit, ce que le moteur rend (CONTRAT 3, 5.2, 5.3, 7) ─────────────────────────────────
+CHAMPS_SANTE = ("specialite_bac_pro", "moyenne_detail", "interets", "a_eviter", "projet", "voeux")   # 4 : « filtré santé »
+
+
+def _sante(valeur) -> bool:
+    from src.api.memoire_sante import touche_la_sante
+    return isinstance(valeur, str) and touche_la_sante(valeur)
+
+
+def _sabotage_m3() -> str | None:
+    s = os.environ.get("ORIENTIA_SABOTAGE_MEMOIRE") or None
+    return s if s in ("sensible_retenu", "reprise_ignoree", "memoire_ignoree") else None
+
+
+def pour_le_cerveau(lecture: Lecture | None) -> dict:
+    """Les blocs lus, pour `src/v2/memoire.py`, avec la santé écartée champ par champ à l'entrée (Q6 A, M-S5) : défense
+    en profondeur, une valeur reçue qui touche la santé n'entre jamais dans la consigne. Rien n'est nommé du contenu."""
+    if lecture is None or _sabotage_m3() == "memoire_ignoree":
+        return {}
+    m: dict = {"allumee": lecture.allumee}
+    for bloc in ("compte", "liste", "liste_pleine", "resumes", "echeances", "reponses"):
+        if bloc in lecture.blocs_lus:
+            m[bloc] = getattr(lecture, bloc)
+    if "profil" in lecture.blocs_lus:
+        profil = {}
+        for champ, brut in lecture.profil.items():
+            if champ in CHAMPS_SANTE and isinstance(brut, list):
+                garde = [e for e in brut if not _sante(e["valeur"])]
+                if garde:
+                    profil[champ] = garde
+            elif not (champ in CHAMPS_SANTE and _sante(brut["valeur"])):
+                profil[champ] = brut
+        m["profil"] = profil
+    if "resumes" in m:
+        m["resumes"] = [r for r in m["resumes"] if not _sante(r["texte"])]
+    if "reprise" in lecture.blocs_lus and _sabotage_m3() != "reprise_ignoree":
+        r = dict(lecture.reprise)
+        r["profil"] = _profil_sans_sante(r["profil"])[0]
+        r["propositions"] = [p for p in r["propositions"] if not (p["champ"] in CHAMPS_SANTE and _sante(p.get("valeur")))]
+        m["reprise"] = r
+    return m
+
+
+def _profil_sans_sante(profil: dict) -> tuple[dict, list[str]]:
+    """Le profil plat sans ce qui touche la santé ; rend aussi les champs touchés."""
+    sortie, touches = {}, []
+    for champ, v in profil.items():
+        if champ in CHAMPS_SANTE and isinstance(v, list):
+            garde = [x for x in v if not _sante(x)]
+            if len(garde) != len(v):
+                touches.append(champ)
+            if garde:
+                sortie[champ] = garde
+        elif champ in CHAMPS_SANTE and _sante(v):
+            touches.append(champ)
+        else:
+            sortie[champ] = v
+    return sortie, touches
+
+
+def _sortie(tour) -> tuple[list, list, list]:
+    """Changements et propositions du tour sans ce qui touche la santé ; `ecartes` : les champs dont une valeur NOUVELLE
+    de ce tour a été retirée (5.2), jamais leur contenu."""
+    ecartes = []
+    changements = []
+    for c in tour.liste_changements():
+        if c["champ"] in CHAMPS_SANTE and _sante(c.get("valeur")):
+            ecartes.append(c["champ"])
+        else:
+            changements.append(c)
+    propositions = []
+    for p in tour.propositions:
+        if p["champ"] in CHAMPS_SANTE and _sante(p.get("valeur")):
+            ecartes.append(p["champ"])
+        else:
+            propositions.append(p)
+    return changements, propositions, sorted(set(ecartes))
+
+
+def done_memoire(lecture: Lecture, tour, sensible: bool) -> dict:
+    """5.3 : marques d'affichage seulement. Aucune valeur du profil, sauf celles des propositions (« X devient Y »)."""
+    d = {"v": V, "lue": lecture.lue, "blocs_ecartes": list(lecture.blocs_ecartes), "a_change": False, "liste_ajouts": [],
+         "liste_retraits": [], "propositions": []}
+    if tour is None or (sensible and _sabotage_m3() != "sensible_retenu"):
+        return d
+    changements, propositions, _ = _sortie(tour)
+    d["a_change"] = bool(changements)
+    d["liste_ajouts"], d["liste_retraits"] = list(tour.liste_ajouts), list(tour.liste_retraits)
+    d["propositions"] = [{**p, "avant": tour.avants.get(p["n"])} for p in propositions]
+    return d
+
+
+def corps_envoi(tour_id: str, le: str, tour, profil: dict) -> str:
+    """5.2 : le corps de l'envoi signé. `profil` : celui de la conversation après le tour (plat). Formations citées coupées
+    aux 27 plus récentes (3.3, M-F11) ; l'état les garde toutes."""
+    changements, propositions, ecartes = _sortie(tour)
+    plat, touches = _profil_sans_sante({k: v for k, v in profil.items() if v not in (None, [], "")})
+    if "formations_citees" in plat:
+        plat["formations_citees"] = plat["formations_citees"][-MAX_CITEES_REPRISE:]
+    corps = {"v": V, "tour_id": tour_id, "le": le, "depart": tour.depart.regle, "profil": plat, "changements": changements,
+             "propositions": propositions, "ecartes": sorted(set(ecartes) | set(touches)),
+             "liste": {"ajouts": list(tour.liste_ajouts), "retraits": list(tour.liste_retraits)}}
+    return json.dumps(corps, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def doit_envoyer(lecture: Lecture | None, tour, statut_avis: int | None, sensible: bool, sante: bool) -> bool:
+    """5.1 : avis rendu 200 ; tour non sensible ; `sante_ecartee` faux (un classement en panne compte comme santé) ; classe
+    qui a droit à la mémoire ; une mémoire ou un changement existe."""
+    if lecture is None or tour is None or not lecture.envoi_permis or statut_avis != 200 or sante:
+        return False
+    if sensible and _sabotage_m3() != "sensible_retenu":
+        return False
+    return lecture.lue or bool(tour.changements) or bool(tour.propositions) or bool(tour.liste_ajouts or tour.liste_retraits)
+
+
+def envoyer(corps: str, attendre=None) -> int | None:
+    """Sur le modèle de la copie (`src/relecture/copie.py`) : un essai, un second à 5 s sur erreur réseau ou 5xx, puis
+    `memoire_perdue` au journal ; secret dédié `CLAIRIERE_MEMOIRE_SECRET`. Rend le statut final."""
+    import time
+
+    from src.relecture.copie import _poster, signature
+    attendre = attendre or time.sleep
+    site, secret = os.environ.get("CLAIRIERE_SITE_URL"), os.environ.get("CLAIRIERE_MEMOIRE_SECRET")
+    if not site or not secret:
+        logger.warning(json.dumps({"memoire": "memoire_perdue", "motif": "secret_absent"}))
+        return None
+    url = f"{site.rstrip('/')}/api/v1/moteur/memoire"
+    statut = None
+    for pause in (0.0, 5.0):
+        attendre(pause)
+        try:
+            statut = _poster(url, corps, signature(corps, int(time.time()), secret))
+        except Exception as exc:  # noqa: BLE001 (réseau : un second essai, puis l'oubli)
+            logger.warning("memoire : essai en échec (%s)", type(exc).__name__)
+            statut = None
+            continue
+        if statut < 500:
+            break
+    if statut != 204:
+        logger.warning(json.dumps({"memoire": "memoire_perdue", "statut": statut}))
+    return statut

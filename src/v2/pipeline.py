@@ -794,6 +794,10 @@ class Pipeline:
                 systeme = f"{systeme}\n\n{prompts.note_date(jour)}"     # après le prompt : préfixe du cache inchangé
         msgs = [{"role": "system", "content": systeme}, *historique, {"role": "user", "content": message}]
         niveau = (trace.get("filtre") or {}).get("mal_etre", "aucun") if self.routeur_v2j else "aucun"
+        if self.memoire and getattr(etat, "tour_memoire", None) is not None and niveau in ("leger", "fort"):
+            # CONTRAT-memoire 5.5.1 et 7 : tour sensible, aucune proposition ni changement, et Claire ne reçoit pas le texte
+            # qui lui ferait demander « je mets à jour ? » pendant une détresse.
+            etat.tour_memoire.sensible = True
         if niveau != "aucun":
             from src.v2.routeur import NOTE_MODELE
             doux = (trace.get("filtre") or {}).get("encart") == "doux"

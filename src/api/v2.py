@@ -243,7 +243,7 @@ ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "e9f4e54923d4"}
 # v2w (mémoire de l'élève, ordre 2026-11-14-1900, CONTRAT-memoire v1.4) : la v2v plus le profil de départ, la proposition
 # et le oui écrit, `ma_liste`, le bloc de mémoire et la consigne v11. `src_v2_sha` relevé sur le code du lot (à relever sur
 # `git archive` du commit de la PR avant la prod) ; corpus de la v2t jusqu'au lot M4 (fiche « Comment je fonctionne »).
-ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "909ff8b12f5d", "prompt_fichier_sha": "b76f2e49189e"}
+ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "dc68fdb52678", "prompt_fichier_sha": "b76f2e49189e"}
 ATTENDU = ATTENDU_V2W   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
@@ -599,6 +599,8 @@ class Tour:
     question: str | None = None     # pour la copie (contrat v2, C) : jamais écrite, oubliée avec le tour
     texte_lu: str | None = None     # le texte de la trame `token`, tel que l'élève l'a lu
     scope: Any = None           # ce que le filtre a dit, noté par la garde : survit à un tour qui casse sans trace
+    etat: Any = None            # v2w : l'état de la conversation, pour noter l'avis sûr et préparer l'envoi de mémoire
+    tour_memoire: Any = None    # v2w : contexte de mémoire du tour (src/v2/memoire.py), après le tour
 
 
 @dataclass
@@ -612,6 +614,10 @@ class ContexteTour:
     sans_cerveau: bool = False
     relecture: bool = False         # bit du billet, déjà ramené à faux pour un visiteur ou un témoin (contrat v2, O1)
     classe: str | None = None
+    # v2w (CONTRAT-memoire v1.5) : la mémoire lue par `src/api/memoire.py` (None : interrupteur coupé), et l'heure de
+    # réception de la question (UTC, `le` de l'envoi, 5.2).
+    memoire: Any = None
+    le: str | None = None
 
 
 # Historique repris après une perte d'état : 6 messages de 9 000 caractères font 54 000 caractères d'entrée par appel, pour
@@ -730,6 +736,7 @@ def _relecture(service: ServiceV2, tour: Tour, cid: str, trace: dict, champs: di
         question, texte_lu, theme = tour.question or "", tour.texte_lu or "", v2["theme"]
 
         def suite(statut):
+            _memoire_apres_avis(tour, statut, champs["sensible"], sante)
             if etat != "copie" or theme is None or not texte_lu or not copie.doit_copier(
                     etat, bool(os.environ.get("CLAIRIERE_COPIE_SECRET")), c.relecture, c.classe or "sans_compte",
                     champs["fin"], champs["court_circuit"], champs["sensible"], sante, souillee_avant, champs["erreur"], statut):
@@ -745,6 +752,24 @@ def _relecture(service: ServiceV2, tour: Tour, cid: str, trace: dict, champs: di
         champs.pop("v", None)
         suite = None
     avis.envoyer(synchrone=True, apres=suite, **champs)
+
+
+def _memoire_apres_avis(tour: Tour, statut: int | None, sensible: bool, sante: bool) -> None:
+    """v2w, dans le fil de l'avis (CONTRAT-memoire 5.1 et 5.5.3) : l'avis v2 rendu 200, sans `sensible` ni santé (doute =
+    santé), rend ce tour « sûr » pour un oui écrit au tour suivant (condition 4) ; puis l'envoi de mémoire, s'il a lieu.
+    Jamais fatal : la copie et l'avis ne dépendent pas de la mémoire."""
+    try:
+        c = tour.contexte
+        if tour.etat is None or c is None or not c.tour_id:
+            return
+        if statut == 200 and not sensible and not sante:
+            tour.etat.avis_surs.append(c.tour_id)
+            del tour.etat.avis_surs[:-20]
+        from src.api import memoire as mem
+        if mem.doit_envoyer(c.memoire, tour.tour_memoire, statut, sensible, sante):
+            mem.envoyer(mem.corps_envoi(c.tour_id, c.le or "", tour.tour_memoire, tour.etat.profil.model_dump()))
+    except Exception:  # noqa: BLE001
+        logger.exception("v2 : mémoire après l'avis en échec (%s)", getattr(tour.contexte, "tour_id", None))
 
 
 def lancer(service: ServiceV2, question: str, cid: str, history: list[dict] | None, contexte: ContexteTour | None = None) -> Tour:
@@ -785,7 +810,13 @@ def lancer(service: ServiceV2, question: str, cid: str, history: list[dict] | No
                 classifieur = pipeline.classifieur
                 garde = pipeline.classifieur = GardeFiltre(classifieur, mode)
             try:
-                r = pipeline.repondre(question, etat, on_etape=on_etape)
+                if getattr(pipeline, "memoire", False) is True:      # v2w : le pipeline construit avec la mémoire
+                    from src.api import memoire as mem
+                    m = mem.pour_le_cerveau(contexte.memoire if contexte is not None else None)
+                    r = pipeline.repondre(question, etat, on_etape=on_etape, memoire=m)
+                    tour.etat, tour.tour_memoire = etat, getattr(etat, "tour_memoire", None)
+                else:
+                    r = pipeline.repondre(question, etat, on_etape=on_etape)
             except ArretFiltre as arret:
                 # Le pipeline a noté le message avant le filtre : il sort de la mémoire, le texte reste dans la barre de l'élève.
                 if etat.messages_eleve and etat.messages_eleve[-1] == question:
@@ -799,6 +830,13 @@ def lancer(service: ServiceV2, question: str, cid: str, history: list[dict] | No
                 raise
             if fournisseurs is not None:
                 r["fournisseurs_cerveau"] = fournisseurs
+            if tour.tour_memoire is not None:
+                # 5.5.3 : les propositions de ce tour attendent un oui au tour suivant ; le dernier tour servi est celui-ci.
+                import uuid
+
+                from src.v2 import memoire as vm
+                vm.finir_tour(tour.tour_memoire, etat, (contexte.tour_id if contexte is not None else None)
+                              or f"t{uuid.uuid4().hex[:20]}")
             return r, releve.par_modele()
         finally:
             if classifieur is not None:
@@ -924,6 +962,11 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
         if tour.contexte is not None and tour.contexte.avec_billet:
             from src.api.garde_filtre import sensible
             fin_tour["sensible"] = sensible(trace, tour.scope)   # contrat comptes, 3.2 : seulement avec un billet
+        if tour.contexte is not None and tour.contexte.memoire is not None:
+            # CONTRAT-memoire 5.3 : marques d'affichage seulement ; absent tant que ORIENTIA_MEMOIRE est coupée (M-F0).
+            from src.api import memoire as mem
+            from src.api.garde_filtre import sensible as _sensible
+            fin_tour["memoire"] = mem.done_memoire(tour.contexte.memoire, tour.tour_memoire, _sensible(trace, tour.scope))
         if mesure_cout:
             # Fumée plafonnée (CONTRAT-prod, section 8) : le coût du tour, seulement pour qui le demande avec la clé.
             fin_tour["cout_usd"] = cout_usd(usage)

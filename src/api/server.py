@@ -424,10 +424,15 @@ async def v2_answer_stream(request: V2Request, http_request: Request):
         return _erreur(503, "V2_INDISPONIBLE", "Trop de tours en cours.", request_id)
     if billet is not None:
         _tours.marquer(billet.tour_id)    # après les verrous : un 409 ne consomme pas le tour, la reprise rejoue le même
+    from src.api import memoire as _mem
     contexte = service_v2.ContexteTour(reservation=reservation, budget=_budget, sujet=billet.sujet if billet else None,
                                        tour_id=billet.tour_id if billet else None, avec_billet=billet is not None,
                                        sans_cerveau=bool(billet and billet.sans_cerveau),
-                                       relecture=bool(billet and billet.relecture), classe=billet.classe if billet else None)
+                                       relecture=bool(billet and billet.relecture), classe=billet.classe if billet else None,
+                                       # CONTRAT-memoire 3 : lue bloc par bloc, jamais de 422 ; None interrupteur coupé.
+                                       memoire=_mem.lire(request.memoire, classe=billet.classe if billet else None,
+                                                         avec_billet=billet is not None, request_id=request_id),
+                                       le=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     if billet is not None and billet.anomalie:
         logger.warning("billet %s : %s (servi, jamais copié)", billet.tour_id, billet.anomalie)
     history = [m.model_dump() for m in request.history] if request.history else None
@@ -444,6 +449,28 @@ async def v2_answer_stream(request: V2Request, http_request: Request):
     return StreamingResponse(gen, media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache, no-transform", "X-Accel-Buffering": "no",
                                       "Connection": "keep-alive"})
+
+
+_resumes_memoire = courts.ResumesMemoire()
+
+
+async def _court_memoire(corps, billet, request_id: str):
+    """Usage `memoire` (CONTRAT-memoire v1.5, section 6) : mémoire effective et classe qui y a droit (3.2), un résumé par
+    tour, consigne du moteur et contrôles de sortie."""
+    from src.api import memoire as _mem
+    if not _mem.etat_memoire()["effectif"] or billet is None or billet.classe not in _mem.DROITS:
+        return _erreur(403, "MEMOIRE_COUPEE", "Mémoire indisponible pour ce compte.", request_id)
+    if not _resumes_memoire.prendre(billet.tour_id):
+        return _erreur(409, "BILLET_DEJA_UTILISE", "Ce tour a déjà son résumé.", request_id)
+    try:
+        texte, cout = await asyncio.to_thread(courts.resumer_memoire, corps.messages_eleve, corps.formations or [])
+    except Exception as exc:  # noqa: BLE001 (le site a son secours : une ligne sans modèle, Q3 A)
+        logger.error(json.dumps({"route": "/v2/court", "request_id": request_id, "usage": "memoire", "erreur": type(exc).__name__}))
+        return _erreur(502, "MODELE_EN_PANNE", "Le modèle n'a pas répondu.", request_id)
+    _budget.compter(cout)
+    logger.info(json.dumps({"route": "/v2/court", "request_id": request_id, "usage": "memoire", "cout_usd": cout,
+                            "texte": texte is not None}))
+    return JSONResponse({"texte": texte, "modele": courts.MODELE_COURT, "cout_usd": cout}, headers={"Cache-Control": "no-store"})
 
 
 @app.post("/v2/court", dependencies=[Depends(verify_bearer)])
@@ -467,6 +494,8 @@ async def v2_court(corps: courts.CourtRequest, http_request: Request):
             return _erreur(409, "BILLET_DEJA_UTILISE", "Ce tour a déjà son titre.", request_id)
     if billet is not None and corps.usage == "resume" and not _resumes.prendre(billet.sujet, _budget.jour):
         return _erreur(429, "RATE_LIMITED", "Trop de résumés aujourd'hui.", request_id)
+    if corps.usage == "memoire":
+        return await _court_memoire(corps, billet, request_id)
     try:
         texte, cout = await asyncio.to_thread(courts.appeler, corps.systeme, corps.texte, corps.max_tokens)
     except Exception as exc:  # noqa: BLE001 (le site garde la question coupée, comme aujourd'hui en cas d'échec)

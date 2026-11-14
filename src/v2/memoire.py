@@ -194,6 +194,7 @@ class TourMemoire:
     liste_retraits: list = field(default_factory=list)
     liste_offerte: bool = False                         # `ma_liste` dans le catalogue du tour (5.5.5, D5)
     resumes: list = field(default_factory=list)         # résumés reçus, pour la 2e ligne du bloc de la consigne
+    sensible: bool = False                              # tour de détresse (routeur) : rien ne s'écrit, rien ne se propose
 
     def liste_changements(self) -> list:
         return list(self.changements.values())
@@ -331,6 +332,8 @@ def _ecrire_confirme(w: _Ecriture, prop: dict, dep, confirme) -> None:
 def executer_profil(p, tour: TourMemoire, etat, code: str | None = None, zones: list | None = None) -> list[str]:
     """`mettre_a_jour_profil` de la v2w sur un appel déjà validé (`p`, schéma `MettreAJourMemoire`). Rend les textes à
     ajouter à la réponse de l'outil (propositions, refus) ; l'état et le tour portent les écritures."""
+    if tour.sensible:
+        return []                                        # 5.5.1 : tour sensible, aucune proposition, aucun changement
     w = _Ecriture(tour, etat)
     for champ, valeur in p.model_dump(exclude_none=True).items():
         if champ in ("oublier", "zone_visee"):
