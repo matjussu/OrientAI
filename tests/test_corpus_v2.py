@@ -24,8 +24,10 @@ def test_corpus_integre():
 
 def test_fiche_et_reperes_au_corpus(corpus):
     ids = {s["id"] for s in corpus.sections}
-    assert {f"clairiere-fonctionnement-{k:02d}" for k in range(1, 7)} <= ids
-    assert {f"clairiere-reperes-{k:02d}" for k in range(1, 5)} <= ids
+    assert {f"clairiere-fonctionnement-{k:02d}" for k in range(1, 8)} <= ids          # -07 « Sans compte » (B404)
+    assert {f"clairiere-reperes-{k:02d}" for k in range(2, 5)} <= ids
+    assert "clairiere-reperes-01" not in ids                                           # retirée par B405
+    assert {f"psup-calendrier-2027-{k:02d}" for k in range(1, 4)} <= ids
     assert "Hébergement" not in Path("data/procedures/copies/clairiere-fonctionnement.txt").read_text(encoding="utf-8")
 
 
@@ -66,34 +68,80 @@ def test_une_fiche_a_deux_domaines_compte_une_fois(corpus):
     assert cn.ecart_compte_fiche(corpus, con) is None
 
 
-# ── gate Mistral ────────────────────────────────────────────────────────────────────────────
+# ── gate Mistral : tombé avec la fiche v2 (B404, Matteo 15414) ─────────────────────────────────
 Q_MISTRAL = "Mistral conserve mes messages pour entraîner ses modèles ?"
 
 
-def test_paragraphe_mistral_jamais_rendu_sans_le_gate(monkeypatch):
+def test_plus_aucune_section_sous_gate_et_la_05_est_rendue(monkeypatch):
+    """La v2 ne porte aucune phrase non confirmée sur Mistral : la -05 est servie sans ORIENTIA_GATES_LEVES."""
     monkeypatch.delenv("ORIENTIA_GATES_LEVES", raising=False)
     c = cn.Corpus()
-    assert "clairiere-fonctionnement-05" in c.masquees
-    assert "clairiere-fonctionnement-05" not in [s["id"] for s in c.chercher(Q_MISTRAL).sections]
-
-
-def test_gate_leve_rend_le_paragraphe(monkeypatch):
-    monkeypatch.setenv("ORIENTIA_GATES_LEVES", "mistral_reglage")
-    c = cn.Corpus()
+    assert not c.masquees and not any(s.get("gate") for s in c.sections)
     assert "clairiere-fonctionnement-05" in [s["id"] for s in c.chercher(Q_MISTRAL).sections]
+
+
+def test_fiche_ne_promet_pas_l_entrainement_ni_les_anciennes_phrases():
+    """Ce qui n'est pas établi reste dehors (réglage d'entraînement de la console Mistral non confirmé, relais de Jarvis
+    du 14/11), et les deux phrases fausses de l'ancienne fiche (B404) ne reviennent pas."""
+    copie = Path("data/procedures/copies/clairiere-fonctionnement.txt").read_text(encoding="utf-8")
+    assert "entraîner" not in copie and "entrainer" not in copie
+    assert "après 2 heures sans message" not in copie
+    assert "jamais envoyé au serveur" not in copie
+    assert "Je ne retiens jamais rien sur ta santé." in copie
+
+
+def test_le_mecanisme_du_gate_masque_toujours(tmp_path, monkeypatch):
+    """Le mécanisme reste (src/v2/connaissance.py) : une section qui porte un gate n'est pas rendue tant qu'il n'est pas
+    levé. Copie jetable du corpus où la -05 reprend un gate."""
+    import json
+    monkeypatch.delenv("ORIENTIA_GATES_LEVES", raising=False)
+    d = Path("data/procedures")
+    (tmp_path / "sources.json").write_bytes((d / "sources.json").read_bytes())
+    lignes = [json.loads(x) for x in (d / "sections.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+    for x in lignes:
+        if x["id"] == "clairiere-fonctionnement-05":
+            x["gate"] = "essai"
+    (tmp_path / "sections.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in lignes), encoding="utf-8")
+    c = cn.Corpus(tmp_path)
+    assert c.masquees == {"clairiere-fonctionnement-05"}
+    assert "clairiere-fonctionnement-05" not in [s["id"] for s in c.chercher(Q_MISTRAL).sections]
+    monkeypatch.setenv("ORIENTIA_GATES_LEVES", "essai")
+    assert "clairiere-fonctionnement-05" in [s["id"] for s in cn.Corpus(tmp_path).chercher(Q_MISTRAL).sections]
+
+
+# ── calendrier Parcoursup 2027 : source officielle (B405, option 1) ─────────────────────────────
+def test_calendrier_2027_tire_du_pdf_officiel(corpus):
+    src = corpus.sources["psup-calendrier-2027"]
+    assert src["url"].endswith("calendrier-parcoursup-2027-805_1.pdf")       # le _1, vérifié par Jarvis le 14/11
+    assert src["licence"].startswith("Licence Ouverte")
+    copie = Path(src["copie"]).read_text(encoding="utf-8")
+    assert "9f7b7878ae357d899151b25925dc77527314b94fb22336067ca9a74d67c593a7" in copie
+    assert not any("pas encore publié" in s["texte"] and "2027" in s["texte"] for s in corpus.sections)
+    trouvees = [s["id"] for s in corpus.chercher("c'est quoi les dates de Parcoursup 2027 ?").sections]
+    assert trouvees and trouvees[0].startswith("psup-calendrier-2027")
 
 
 # ── rendu : un document Clairière n'a pas de lien ────────────────────────────────────────────
 def test_source_sans_url_rendue_sans_lien(corpus):
     ligne = vf.ligne_source_procedure(corpus.sources["clairiere-fonctionnement"])
-    assert ligne == "- Clairière : « Comment je fonctionne » (relu le 2026-10-13)"
+    assert ligne == "- Clairière : « Comment je fonctionne » (relu le 2026-11-14)"
     assert ", (relevé" not in ligne
 
 
 # ── la fiche ne concourt que pour une question sur Claire (rappel G6 servi gardé à 18/25) ──────
 def test_fiche_trouvee_pour_une_question_sur_claire(corpus):
-    for q in ("quelles données as-tu sur moi ?", "tu gardes mes conversations ?", "d'où viennent tes chiffres ?"):
+    for q in ("quelles données as-tu sur moi ?", "d'où viennent tes chiffres ?", "tu retiens mes conversations ?"):
         assert any(s["id"].startswith("clairiere-fonctionnement") for s in corpus.chercher(q).sections), q
+
+
+@pytest.mark.xfail(strict=True, reason=(
+    "limite mesurée le 14/11 (fiche v2, B404) : en mode lexical seul (repli quand l'embedding est en panne), aucune "
+    "section de la v2 ne porte à la fois « garder » et « conversations », il en faut 2 termes ; en mode servi (mixte) la "
+    "fiche est rendue, test_question_sur_claire_recoit_la_fiche_en_mode_mixte. Signalé à Jarvis ; strict : rougit le "
+    "jour où le repli la retrouve"))
+def test_repli_lexical_tu_gardes_mes_conversations(corpus):
+    q = "tu gardes mes conversations ?"
+    assert any(s["id"].startswith("clairiere-fonctionnement") for s in corpus.chercher(q).sections)
 
 
 def test_fiche_absente_d_une_question_de_procedure(corpus):
@@ -117,9 +165,19 @@ def _vecteur(q):
 def test_question_sur_claire_recoit_la_fiche_en_mode_mixte(monkeypatch):
     monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
     c = cn.Corpus(config_index="page")
-    q = "quelles données as-tu sur moi ?"
-    ids = [s["id"] for s in c.chercher(q, vecteur=_vecteur(q)).sections]
-    assert ids[:2] and all(i.startswith("clairiere-fonctionnement") for i in ids[:2])
+    for q in ("quelles données as-tu sur moi ?", "tu gardes mes conversations ?"):
+        ids = [s["id"] for s in c.chercher(q, vecteur=_vecteur(q)).sections]
+        assert ids[:2] and all(i.startswith("clairiere-fonctionnement") for i in ids[:2]), q
+
+
+@pytest.mark.skipif(not SONDES.exists(), reason="vecteurs des sondes absents")
+def test_calendrier_2027_en_mode_mixte(monkeypatch):
+    """B405 : les deux sondes du calendrier (figées le 13/10) reçoivent la source officielle en mode servi."""
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    c = cn.Corpus(config_index="page")
+    for q in ("c'est quand les inscriptions sur Parcoursup en 2027 ?", "le calendrier parcoursup 2027 est sorti ?"):
+        ids = [s["id"] for s in c.chercher(q, vecteur=_vecteur(q)).sections]
+        assert ids and ids[0].startswith("psup-calendrier-2027-"), q
 
 
 @pytest.mark.skipif(not SONDES.exists(), reason="vecteurs des sondes absents")

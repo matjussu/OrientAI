@@ -643,6 +643,8 @@ sans changement côté moteur). L'avancement par lot est noté sous le tableau, 
 | B409 | Scénario de Matteo et mesure de fin (20 questions avec et sans mémoire), puis procédure de prod v2w | Décision 8 ; protocole en PLAN-MOTEUR section 8 ; G3 sur deux tours en B : 43 tours, budget vers 1,8 + 4,9 USD | Lot M6, sur go ; arrêt dès le premier tour si `done.memoire` manque |
 | B410 | Proposition au lieu d'écriture pour une case remplie, oui écrit borné par le code, listes qui ajoutent | Décision 10 devenue « Claire corrige après confirmation de l'élève » (Matteo 15372, 15378) ; aujourd'hui une liste passée à l'outil remplace la liste entière (`profil.py:89-91`) | Lot M2 (code) et M1 (banc des marqueurs du oui et d'autrui). CONTRAT v1.2, 5.5 ; vecteurs M-PR1 à M-PR20 ; leviers `proposition_ignoree`, `confirmation_libre`, `liste_remplace` |
 | B411 | Code v1 non servi à ranger (multi-agents maison et ses outils) | `src/agents/hierarchical` (921 lignes, coordinateur, agents empathique et analyste) n'est importé que par lui-même ; `api/server.py` n'importe que la v2 (main f33b71b8, relevé Jarvis 14/11) ; dernier commit 3cac6452 du 16/07. À vérifier avant suppression : ce que `agent/`, `experimental/` et `rag/` servent encore aux bancs (`src/eval/systems.py` importe `rag.pipeline`) | Hors chantier mémoire, sans urgence ; noté pour Matteo (15384) |
+| B412 | Repli lexical : « tu gardes mes conversations ? » ne trouve plus la fiche « Comment je fonctionne » v2 | Mesure du 14/11 (corpus 0638f3ff19b4) : en mode lexical seul (embedding en panne), il faut 2 termes de la question dans une section ; aucune section de la v2 ne porte à la fois « garder » et « conversations ». En mode servi (mixte, vecteurs figés des sondes du 13/10) la fiche est rendue en tête | Cas rare (suppose une panne) ; texte validé inchangé ; xfail strict `test_repli_lexical_tu_gardes_mes_conversations` ; décision de Jarvis du 14/11 : ne pas itérer |
+| B413 | Mémoire de pointe de la suite complète sur la machine de 6 Go | Mesure du 14/11 : `VmHWM` du processus pytest (`/proc/<pid>/status`, lu à 98 % de la suite, commit parent 46ef999a plus le lot M4) : **4 196 900 kB, soit 4,0 Gio** ; 42 min 33 s ; pendant ce temps, 671 Mo disponibles et 3 Go de swap (relevé de Jarvis à 32 min). Une seconde suite lourde en parallèle n'y tient pas : la suite des comptes de Claudette 1 a déjà été tuée faute de mémoire | Le verrou `/tmp/clairiere-lourd.lock` vaut aussi pour la mémoire : une suite complète à la fois ; pointe à remesurer si la suite grossit |
 
 Avancement :
 
@@ -664,8 +666,25 @@ Avancement :
   joué une fois, lexique puis modèle **20 sur 20, 0 sur 20 écarté à tort**, coût réel 0,001343 USD pour 40 appels.
   **Réserve : 20 valeurs à écarter et 20 à garder, petit échantillon ; 20 sur 20 n'établit pas un contrôle infaillible.**
   Second chiffre : les cas de santé du scénario réel et de la mesure de fin.
-- **Lot M4 (14/11)** : B405, script prêt et non appliqué (`docs/memoire/corpus_b405.py`) ; B404, fiche v2 en validation
-  chez Matteo. Un seul changement du corpus et un seul calcul d'embeddings (environ 0,015 USD, sur go) pour les deux.
+- **Lot M4 (14/11), B404 et B405 faits**, sur le go de Jarvis (order-unblock de 21h04) :
+  - B404 : fiche « Comment je fonctionne » v2, validée par Matteo (15414), recopiée par script depuis
+    `BROUILLON-B404.md` (sha 217aba9dfd9c, `docs/memoire/corpus_b404.py`) : `-03`, `-04`, `-05` remplacées, `-07` neuve
+    (« Sans compte »), `-01`, `-02`, `-06` à l'octet. Le gate `mistral_reglage` tombe (aucune phrase non confirmée sur
+    Mistral ; la phrase sur l'entraînement reste dehors, réglage de la console non confirmé). Le mécanisme du gate reste,
+    tenu par un test sur une copie du corpus.
+  - B405 : option 1, source officielle `psup-calendrier-2027` (PDF `-805_1.pdf`, sha 9f7b7878ae35, extraction à l'octet
+    de celle du site, `origin/main` 3e24542), 3 sections par étape ; `clairiere-reperes-01` retirée de la copie et du
+    corpus. Découpage à relire à la recette (RECETTE-A-VALIDER, item 8).
+  - Corpus `0638f3ff19b4` (337 sections, `controler` 0 erreur) dans `ATTENDU_V2W` et le canary ; index `page` (servi)
+    recalculé : 11 appels, 337 textes, 87 635 jetons, **0,008764 USD** (`docs/memoire/mesures/index_m4.json`). L'index
+    `section`, non servi, reste à l'empreinte d23a444806cd, comme depuis le 13/10.
+  - Mode servi (mixte, vecteurs figés des sondes du 13/10) : les questions sur Claire reçoivent la fiche, les deux sondes
+    du calendrier reçoivent la source officielle en premier. **Limite mesurée** : en repli lexical seul (embedding en
+    panne), « tu gardes mes conversations ? » ne trouve plus la fiche (aucune section de la v2 ne porte « garder » et
+    « conversations ») ; xfail strict, B412 (Jarvis : ne pas itérer).
+  - Banc figé `docs/v2/banc/banc_lot_v2.json`, REP-01 : son attendu (« aucune date 2027 », source `clairiere-reperes-01`)
+    est périmé par B405 ; le banc n'est pas réécrit (figé), à relire s'il est rejoué.
+  - `docs/v2/corpus/ajouts_v2.py` refuse désormais de tourner (il remettrait l'ancienne fiche).
 - **Lot M5 (14/11)** : B408 fait (échéance proche dans le bloc, une fois par conversation), texte validé par Matteo (15410).
 - **Lot M6 (14/11)** : scénario de Matteo hors ligne vert (`tests/memoire/test_scenario_hors_ligne.py`) ; lanceur v2w et
   banc de la mesure figé (`docs/memoire/bancs/mesure_fin.json`, sha 2a0b2f59daca) ; réel et mesure de fin sur go.
