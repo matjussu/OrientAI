@@ -183,6 +183,7 @@ class EtatConversation:
     liste_ajoutes: list = field(default_factory=list)          # v2w : ajoutés à Ma liste par Claire dans la conversation
     avis_surs: list = field(default_factory=list)              # v2w : tours dont l'avis est parti v2, sans sensible ni santé
     tour_memoire: object = None                                 # v2w : contexte du tour en cours (src/v2/memoire.py)
+    echeances_dites: list = field(default_factory=list)        # v2w, M5 : échéances déjà dites (une fois par conversation)
 
 
 def noter_resultat(nom: str, res, etat: EtatConversation, fil: bool, metiers: bool) -> None:
@@ -719,6 +720,7 @@ class Pipeline:
         tour = vm.TourMemoire(d, message, etat.dernier_tour in etat.avis_surs, liste=list(memoire.get("liste") or []),
                               liste_pleine=bool(memoire.get("liste_pleine")))
         tour.liste_offerte, tour.resumes = offerte, list(memoire.get("resumes") or [])
+        tour.echeances = vm.echeances_a_dire(memoire.get("echeances"), etat)
         etat.tour_memoire = tour
         self._catalogue_tour = self.catalogue_liste if offerte else self.catalogue
 
@@ -739,7 +741,8 @@ class Pipeline:
             for i in tour.liste:
                 if i in par_id:                          # M-F8 : un identifiant absent de la base est ignoré
                     liste.append((self._nom_formation(i), i))
-        return {"resumes": tour.resumes, "en_attente": attente, "liste": liste}
+        from src.v2.memoire import lignes_echeances
+        return {"resumes": tour.resumes, "en_attente": attente, "liste": liste, "echeances": lignes_echeances(tour.echeances)}
 
     def _textes_eleve(self, etat: EtatConversation) -> list[str]:
         """Ce que le vérificateur tient pour dit par l'élève. v2w (B407) : aussi ses messages repris par l'historique après

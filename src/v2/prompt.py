@@ -140,4 +140,5 @@ def bloc_memoire(profil: dict, memoire: dict) -> str:
         lignes.append(f"{gabarit[0]} : {entrees}" + gabarit[1].split("{valeur}", 1)[1])
     if memoire.get("liste"):
         lignes.append("Ma liste de l'élève : " + " ; ".join(f"{n} [[{i}]]" for n, i in memoire["liste"]))
+    lignes += memoire.get("echeances") or []          # M5 (R1) : lignes écrites par `src/v2/memoire.lignes_echeances`
     return "\n".join(lignes)

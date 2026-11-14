@@ -195,6 +195,7 @@ class TourMemoire:
     liste_offerte: bool = False                         # `ma_liste` dans le catalogue du tour (5.5.5, D5)
     resumes: list = field(default_factory=list)         # résumés reçus, pour la 2e ligne du bloc de la consigne
     sensible: bool = False                              # tour de détresse (routeur) : rien ne s'écrit, rien ne se propose
+    echeances: list = field(default_factory=list)       # M5 (R1) : échéances proches reçues, pas encore dites
 
     def liste_changements(self) -> list:
         return list(self.changements.values())
@@ -354,7 +355,37 @@ def executer_profil(p, tour: TourMemoire, etat, code: str | None = None, zones: 
     return w.textes
 
 
-def finir_tour(tour: TourMemoire, etat, tour_id: str | None) -> None:
+# ── M5, relance R1 (RELANCES-partie-moteur, tranché par Matteo 15376 ; B408) ───────────────────────────────────────
+# BROUILLON, à valider par Matteo avant la fusion (texte de consigne neuf : ni dans la v11 ni dans le bloc validé 15389).
+ECHEANCE = ("Échéance proche pour cet élève : {libelle}, le {jour} ({source}). Si sa question touche à son orientation, "
+            "dis-le-lui en une phrase à la fin de ta réponse, une seule fois dans cette conversation ; sinon, n'en parle pas.")
+JOURS = ("lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche")
+MOIS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre")
+
+
+def jour_en_lettres(iso: str) -> str:
+    d = date.fromisoformat(iso)
+    return f"{JOURS[d.weekday()]} {'1er' if d.day == 1 else d.day} {MOIS[d.month - 1]} {d.year}"
+
+
+def echeances_a_dire(echeances: list, etat) -> list:
+    """Les échéances reçues que Claire n'a pas encore dites dans cette conversation (une fois par conversation)."""
+    return [e for e in echeances or [] if e["id"] not in etat.echeances_dites]
+
+
+def lignes_echeances(echeances: list) -> list[str]:
+    return [ECHEANCE.format(libelle=e["libelle"], jour=jour_en_lettres(e["date"]), source=e["source"]) for e in echeances]
+
+
+def _dite(echeance: dict, reponse: str) -> bool:
+    """La réponse a dit l'échéance : son jour et son mois y sont (« 11 mars », « 1er avril » ou « 1 avril »)."""
+    d = date.fromisoformat(echeance["date"])
+    t = norme(reponse)
+    jours = ("1er", "1") if d.day == 1 else (str(d.day),)
+    return any(f"{j} {norme(MOIS[d.month - 1])}" in t for j in jours)
+
+
+def finir_tour(tour: TourMemoire, etat, tour_id: str | None, reponse: str = "") -> None:
     """Fin du tour servi : ses propositions deviennent celles en attente du tour suivant ; ce qui n'est pas confirmé au tour
     suivant est abandonné (5.5.3). Les valeurs écrites viennent de cette conversation (`avant_de` : `reprise`)."""
     etat.propositions = list(tour.propositions)
@@ -363,6 +394,7 @@ def finir_tour(tour: TourMemoire, etat, tour_id: str | None) -> None:
     for entree in tour.changements.values():
         etat.sources[entree["champ"]] = "reprise"
     etat.dernier_tour = tour_id
+    etat.echeances_dites += [e["id"] for e in tour.echeances if _dite(e, reponse) and e["id"] not in etat.echeances_dites]
 
 
 # ── 5.5.5 Ma liste : la demande vaut confirmation, le code borne l'outil ─────────────────────────────────────────────
