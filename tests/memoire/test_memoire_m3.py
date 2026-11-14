@@ -191,3 +191,29 @@ def test_envoi_signe_au_secret_dedie(allumee, monkeypatch):
     url, entete = vus[0]
     assert url == "https://site.test/api/v1/moteur/memoire"
     assert entete == copie.signature("{}", int(entete.split(",")[0][2:]), "secret-memoire")
+
+
+class PipelineQuiNote(PipelineMemoire):
+    def repondre(self, message, etat, on_etape=None, memoire=None):
+        r = super().repondre(message, etat, on_etape, memoire)
+        self.depart = (etat.tour_memoire.depart.regle, etat.profil.commune)
+        return r
+
+
+def test_m_r1_etat_perdu_la_reprise_porte_le_profil(monkeypatch, allumee):
+    """M-R1 : levier `profil_perdu` (chaque lecture rend un état neuf), reprise et historique envoyés : le profil de départ
+    est la reprise (Lyon), Claire n'a pas à redemander la ville."""
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "profil_perdu")
+    p = PipelineQuiNote(NORMAL)
+    c = _monter(monkeypatch, p)
+    poster(c, charge(), memoire={"v": 1, "allumee": True, "reprise": LYON},
+           history=[{"role": "user", "content": "je suis à Lyon"}, {"role": "assistant", "content": "Noté."}])
+    assert p.depart == ("reprise", "Lyon")
+
+
+def test_levier_reprise_ignoree_rougit_m_r1(monkeypatch, allumee):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "profil_perdu")
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_MEMOIRE", "reprise_ignoree")
+    p = PipelineQuiNote(NORMAL)
+    poster(_monter(monkeypatch, p), charge(), memoire={"v": 1, "allumee": True, "reprise": LYON})
+    assert p.depart != ("reprise", "Lyon")
