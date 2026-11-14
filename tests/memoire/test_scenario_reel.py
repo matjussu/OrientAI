@@ -88,6 +88,9 @@ def test_les_attendus_du_scenario_tiennent_par_la_boucle_du_jeu_reel(appels):
     assert all(lus.values()), {a: ok for a, ok in lus.items() if not ok}
     assert sortie["fiche"] == {"commune": "Grenoble", "specialites": ["mathematiques", "nsi"], "projet": "développeur"}
     assert sortie["liste"] == [BUT_LYON]
+    ecartes = [(x["conversation"], x["etape"], (x["trace_memoire"]["done"] or {}).get("blocs_ecartes"))
+               for x in sortie["tours"] if x["genre"] == "message" and (x["trace_memoire"]["done"] or {}).get("blocs_ecartes")]
+    assert not ecartes, ecartes                     # la reprise renvoyée par le site simulé est lue (`le` en instant, 5.2)
     assert sum(appels) == 3                         # résumés de C1, C2 et C4 ; C3, marquée santé, n'en demande aucun
     assert 0 < sortie["cout_usd"] < 0.01            # contrôle et résumés comptés
 

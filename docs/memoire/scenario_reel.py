@@ -206,7 +206,11 @@ def jouer(v, convs: list[dict], site: Site, controler=None, resumer=None, plafon
                 cout_controle = cout_controle or 0.0
                 cout += cout_controle
                 ligne["controle_usd"] = cout_controle
-                corps = json.loads(mem.corps_envoi(etat.dernier_tour, jour.isoformat(), tour, etat.profil.model_dump()))
+                # `le` : un instant (CONTRAT 5.2, `memoire.INSTANT`), que le moteur relit dans la reprise ; à la date forcée,
+                # midi UTC. Le passage réel du 14/11 passait la date seule : ses reprises ont été écartées (forme), sans
+                # effet sur ce jeu, où chaque tour part de l'état du moteur (`depart: etat`).
+                le = f"{jour.isoformat()}T12:00:00Z"
+                corps = json.loads(mem.corps_envoi(etat.dernier_tour, le, tour, etat.profil.model_dump()))
                 ligne["envoi"] = corps
                 site.recevoir(conv, corps, jour)
             total += cout

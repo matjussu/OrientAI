@@ -695,6 +695,12 @@ Avancement :
   tous les attendus lisibles tiennent ; levier `memoire_ignoree` : la proposition de C2 rougit. **En attente du lot 3 de
   Claudette 1** : la réception par le vrai site (route, signature, 409 et 410 côté site). Jeu réel (vers 1,8 USD) : sur le
   go de Matteo pour la dépense, non donné au 14/11.
+  **Joué une fois en réel le 14/11 à 22h59** (go de Matteo 15421 ; commit ecc1a0a5 ; cerveau Mistral, même modèle que la
+  prod) : coût réel **0,253911 USD** (estimé vers 1,8, plafond 3), aucun arrêt ; 10 attendus lisibles sur 10 tenus
+  (`results/memoire/2026-11-14_scenario_reel/`, RAPPORT.md, REPONSES.md mot pour mot). Défaut du script, pas du moteur :
+  `le` passé en date seule au lieu d'un instant (CONTRAT 5.2), donc 6 reprises renvoyées par le site simulé écartées
+  (forme) ; sans effet sur ce jeu (chaque tour suivant part de l'état du moteur), corrigé après, test rouge puis vert ;
+  pas de rejeu sans l'accord de Jarvis.
 - **B393 clos (14/11)** : la base du worktree vitesse2 est liée à la base servie v2t (`2e86c1b31161`, dans
   `OrientIA-wt-uncoup`), et les 23 liens morts de `data/` (vers `OrientIA-wt-v2m`, supprimé) sont refaits en lecture
   seule : 21 vers `~/projets/OrientIA/data/`, `inserjeunes_cfa_bts.csv` vers `_orientai-ref/insertion-2026-10-12/raw/`,
