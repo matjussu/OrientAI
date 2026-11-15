@@ -40,7 +40,7 @@ from src.base_c import outils as bc
 from src.collect.communes import cle_nom
 from src.collect.insertion import norme_libelle
 from src.eval.format_d import INSERTION_RENDUE, Formats
-from src.v2.profil import MettreAJourProfil, MettreAJourProfilE5
+from src.v2.profil import MaListe, MettreAJourMemoire, MettreAJourProfil, MettreAJourProfilE5
 
 SIGLES = {k: v for k, v in json.loads((Path(__file__).with_name("sigles.json")).read_text(encoding="utf-8")).items()
           if not k.startswith("_")}
@@ -618,15 +618,17 @@ def compacter(cat: list[dict]) -> list[dict]:
 
 def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool = False,
               metiers: bool = False, metiers_v06: bool = False, lot_v2: bool = False, eco: bool = False,
-              compact: bool = False, l4: bool = False) -> list[dict]:
+              compact: bool = False, l4: bool = False, memoire: bool = False, ma_liste: bool = False) -> list[dict]:
     """Description envoyée au modèle, tirée des schémas Pydantic. `conversation` (étape 5) remplace le schéma de
     `mettre_a_jour_profil` à sa place ; sans lui, le catalogue est celui de l'étape 6 à l'octet près (section 13.5).
     `fil` (v2g) remplace les deux recherches à leur place et ajoute `suites` à la fin ; sans lui, le catalogue est
     celui de la v2f à l'octet près (test_catalogue_v2f_inchange). `compact` (v2o, lot vitesse L2) : `compacter` ; sans
-    lui, le catalogue des versions antérieures reste à l'octet."""
+    lui, le catalogue des versions antérieures reste à l'octet. `memoire` (v2w, CONTRAT-memoire 5.5) : schéma
+    `MettreAJourMemoire` à sa place ; `ma_liste` : l'outil ajouté à la fin, seulement mémoire allumée et liste lue (5.5.5,
+    D5) ; sans eux, le catalogue de la v2v reste à l'octet."""
     schemas = dict(TOUS_SCHEMAS if connaissance else SCHEMAS)
     if conversation:
-        schemas["mettre_a_jour_profil"] = MettreAJourProfilE5
+        schemas["mettre_a_jour_profil"] = MettreAJourMemoire if memoire else MettreAJourProfilE5
     if fil:
         schemas.update(SCHEMAS_FIL)
     if metiers:     # v2h : ajouté à la fin, le reste du catalogue v2g à l'octet
@@ -641,6 +643,8 @@ def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool 
             schemas.update(SCHEMAS_L4)
             if "metiers" in schemas:    # B232 : paramètre `famille`
                 schemas.update(SCHEMAS_METIERS_L4)
+    if memoire and ma_liste:
+        schemas["ma_liste"] = MaListe
     cat = [{"type": "function", "function": {"name": nom, "description": (m.__doc__ or "").strip(),
                                              "parameters": m.model_json_schema()}}
            for nom, m in schemas.items()]
@@ -879,6 +883,13 @@ class Outils:
         cles = list(dict.fromkeys(cles))
         return self.perimetre.note(cles) if cles else None
 
+    def activer_memoire(self) -> None:
+        """v2w (CONTRAT-memoire v1.4, 5.5) : `mettre_a_jour_profil` propose au lieu d'écrire une case remplie, et `ma_liste`
+        existe quand le tour l'offre. Demande `conversation=True` (schéma de l'étape 5 et mise à jour partielle)."""
+        if not self.conversation:
+            raise ValueError("activer_memoire demande des outils construits avec Outils(conversation=True)")
+        self.memoire = True
+
     def activer_lot_v2(self) -> None:
         """v2j : chercher_connaissance accepte le thème T0 (fiche de Claire)."""
         self.lot_v2 = True
@@ -968,6 +979,9 @@ class Outils:
         if self.perimetre is not None and self.metiers_v06:
             connus = {**connus, **SCHEMAS_ECO, **(SCHEMAS_L4 if self.l4 else {}),
                       **(SCHEMAS_METIERS_L4 if self.l4 and self.metiers_actif else {})}
+        if nom == "ma_liste" and getattr(self, "memoire", False) and getattr(getattr(etat, "tour_memoire", None),
+                                                                            "liste_offerte", False):
+            return self._ma_liste(arguments, etat)
         if nom not in connus:
             proches = difflib.get_close_matches(nom, list(connus), n=3, cutoff=0.4)
             return Resultat(texte=f"erreur : outil {nom!r} inconnu ; outils proches : {proches}", erreur="outil_inconnu")
@@ -2305,7 +2319,7 @@ class Outils:
             return Resultat(texte="erreur : arguments illisibles (JSON attendu)", erreur="parametres_invalides")
         if not isinstance(args, dict):
             return Resultat(texte="erreur : arguments illisibles (objet JSON attendu)", erreur="parametres_invalides")
-        schema = MettreAJourProfilE5
+        schema = MettreAJourMemoire if getattr(self, "memoire", False) else MettreAJourProfilE5
         args = _objets_decodes(args, schema)
         refus: list[str] = []
         try:
@@ -2334,7 +2348,13 @@ class Outils:
                 except bc.FiltreInvalide as e:
                     refus.append(f"zone non enregistrée : {e}")
             zones = zones or None
-        if etat is not None:
+        tour = getattr(etat, "tour_memoire", None) if etat is not None else None
+        if getattr(self, "memoire", False) and tour is not None:
+            # v2w (CONTRAT-memoire 5.5) : jugé contre le profil de départ, une case remplie est proposée, jamais écrite.
+            from src.v2 import memoire as vm
+            refus += vm.executer_profil(p, tour, etat, code, zones)
+            profil = etat.profil.pour_le_modele()
+        elif etat is not None:
             etat.profil = etat.profil.fusionner(p, code, zones)
             profil = etat.profil.pour_le_modele()
         else:
@@ -2343,6 +2363,19 @@ class Outils:
         if refus:
             texte += "\nNon enregistré (le reste l'est) : " + " | ".join(refus)
         return Resultat(texte=texte, meta={"profil": profil, "refus": refus})
+
+    def _ma_liste(self, arguments, etat) -> Resultat:
+        """v2w : `ma_liste` (CONTRAT-memoire 5.5.5), offert seulement mémoire allumée et liste lue."""
+        from src.v2 import memoire as vm
+        try:
+            args = json.loads(arguments) if isinstance(arguments, str) else (arguments or {})
+            p = MaListe.model_validate(args)
+        except ValueError as e:
+            texte = _erreur_validation(e, MaListe) if isinstance(e, ValidationError) else "arguments illisibles (JSON attendu)"
+            return Resultat(texte=f"erreur : {texte}", erreur="parametres_invalides")
+        textes = vm.executer_liste(p, etat.tour_memoire, etat)
+        return Resultat(texte=" | ".join(textes), meta={"liste_ajouts": list(etat.tour_memoire.liste_ajouts),
+                                                         "liste_retraits": list(etat.tour_memoire.liste_retraits)})
 
     def _zone(self, lieu: str) -> dict:
         """Un lieu visé : une région (nom), un département (numéro) ou une commune (nom ou code INSEE)."""

@@ -35,10 +35,12 @@ BANCS = {
     "g5": REPO / "docs/cerveau/etape5/gate_g5/conversations_g5.json",
     # Familles neuves du lot v2 (ordre 2026-10-13-1305), attendus écrits avant le run : docs/v2/banc/REGLE-banc-v2j.md.
     "lot_v2": REPO / "docs/v2/banc/banc_lot_v2.json",
+    # Mesure de fin de la mémoire (PLAN-MOTEUR 8, sélection validée par Jarvis le 14/11), générée par mesure_fin.py.
+    "mesure_fin": REPO / "docs/memoire/bancs/mesure_fin.json",
 }
 # sha256 fixés au protocole (section 3) : un banc modifié n'est pas le même instrument.
 BANCS_SHA = {"vertical": "f467374be3d7", "lot0": "5b268bf34d91", "gatef": "5c78dc6e9001", "g6": "8fd481c6aeca",
-             "g5": "478edc71a643", "lot_v2": "a1efb73e2b55"}
+             "g5": "478edc71a643", "lot_v2": "a1efb73e2b55", "mesure_fin": "2a0b2f59daca"}
 RESULTATS = REPO / "results/multiversion"
 PLAFONDS_USD = {"openai": 9.5, "mistral": 8.0}  # protocole v0.3, plafond OpenAI date du 25/09 12h04
 
@@ -161,7 +163,12 @@ def _jouer_conversation(version, item: dict, banc: str) -> list[dict]:
     for turn, question in enumerate(item["turns"]):
         t0 = time.time()
         try:
-            r, erreur = (version.ask(question, history, conversation=cid) if cid else version.ask(question, history)), None
+            if getattr(version, "MEMOIRE", False) and "memoire" in item:
+                # v2w (CONTRAT-memoire, PLAN-MOTEUR 8) : la mémoire écrite à l'avance pour cette conversation, à chaque tour.
+                r = version.ask(question, history, conversation=cid, memoire=item["memoire"])
+            else:
+                r = version.ask(question, history, conversation=cid) if cid else version.ask(question, history)
+            erreur = None
             if not (r.get("reponse") or "").strip():
                 # L'usage et la trace d'une réponse vide sont gardés : jetés, le coût du tour disparaissait du
                 # registre (constaté au palier 0 du v2, 25/09).
@@ -181,7 +188,7 @@ def _jouer_conversation(version, item: dict, banc: str) -> list[dict]:
                       "source_positions": r.get("source_positions") or [], "usage": r.get("usage") or {},
                       "appels": r.get("appels"), "cout_usd": round(c, 6), "non_mesures": nm,
                       "cout_facture_usd": r.get("cout_facture_usd"),
-                      "trace": r.get("trace") or {}, "model": r.get("modele")})
+                      "trace": r.get("trace") or {}, "model": r.get("modele"), "avec_memoire": "memoire" in item})
         history = history + [{"role": "user", "content": question},
                              {"role": "assistant", "content": r.get("reponse") or "(erreur)"}]
     return tours

@@ -61,9 +61,10 @@ LICENCES = ("Licence Ouverte", "texte officiel")      # section 2.1 : Etalab 2.0
 # et des renvois vers les pages officielles.
 LICENCES = (*LICENCES, "document Clairière, relu par Matteo")
 # Une section peut porter un gate (`"gate": "<nom>"`) : elle reste au corpus (l'index sémantique ne change pas) mais
-# n'est jamais rendue tant que son nom n'est pas dans ORIENTIA_GATES_LEVES (liste séparée par des virgules). Seul gate :
-# `mistral_reglage`, la phrase sur la conservation chez Mistral, fausse tant que Matteo n'a pas confirmé le réglage de
-# son compte (ordre 2026-10-13-1305, GATE PROD).
+# n'est jamais rendue tant que son nom n'est pas dans ORIENTIA_GATES_LEVES (liste séparée par des virgules). Aucune
+# section n'en porte depuis la fiche v2 (B404, Matteo 15414, 14/11) : le seul gate, `mistral_reglage` (ordre
+# 2026-10-13-1305), est tombé avec la phrase qu'il gardait. Le mécanisme reste, tenu par
+# tests/test_corpus_v2.py::test_le_mecanisme_du_gate_masque_toujours.
 
 
 # La fiche « Comment je fonctionne » (thème T0) ne concourt que pour une question sur Claire, ses données ou son

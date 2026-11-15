@@ -85,6 +85,17 @@ class Profil(_Champs):
     # Lieux visés résolus par l'outil : {"region": nom} | {"departement": code} | {"commune": nom, "code_insee": code}.
     zone_visee: list[dict] | None = None
     formations_citees: list[str] = Field(default_factory=list)
+    # Mémoire de l'élève, décision 1 (CONTRAT-memoire v1.4, section 4) : écrits seulement par l'outil de la v2w, lus par
+    # la reprise et la mémoire ; vides pour les versions d'avant, qui ne les rendent jamais au modèle.
+    projet: str | None = Field(None, max_length=120)
+    voeux: list[str] | None = Field(None, max_length=10)
+
+    @field_validator("voeux")
+    @classmethod
+    def _voeux_courts(cls, v: list[str] | None) -> list[str] | None:
+        if v is not None and any(len(x) > 120 for x in v):
+            raise ValueError("chaque vœu fait au plus 120 caractères")
+        return v
 
     def fusionner(self, maj: _Champs, code_insee: str | None = None, zone_visee: list[dict] | None = None) -> "Profil":
         donnees = self.model_dump()
@@ -102,3 +113,40 @@ class Profil(_Champs):
 
     def pour_le_modele(self) -> dict:
         return {k: v for k, v in self.model_dump().items() if v not in (None, [], "")}
+
+
+# v2w, mémoire de l'élève (CONTRAT-memoire v1.4, 4 et 5.5 ; PLAN-MOTEUR v1.1, 2.2 et 2.4) : le schéma envoyé au modèle par
+# la v2w seulement ; les versions d'avant gardent `MettreAJourProfilE5` à l'octet. La phrase sur la santé suit `SANS_NOM`.
+SANS_SANTE = "jamais la santé de l'élève ou d'un proche (handicap, trouble, maladie, suivi, aménagement)"
+
+
+class MettreAJourMemoire(MettreAJourProfilE5):
+    """Enregistre ce que l'élève a dit de lui. Ne renseigner que ce qu'il a dit ; un champ absent reste inchangé. Une
+    valeur refusée n'empêche pas d'enregistrer les autres : l'outil dit laquelle, avec les valeurs admises. Une liste
+    ajoute ses éléments nouveaux et n'en retire aucun. Jamais la santé de l'élève ou d'un proche."""
+
+    interets: list[str] | None = Field(None, max_length=10, description=SANS_NOM + " ; " + SANS_SANTE)
+    a_eviter: list[str] | None = Field(None, max_length=10, description="ce que l'élève exclut (jamais une inclusion) ; "
+                                       + SANS_NOM + " ; " + SANS_SANTE)
+    projet: str | None = Field(None, max_length=120, description="le métier ou le projet que l'élève vise ; " + SANS_SANTE)
+    voeux: list[str] | None = Field(None, max_length=10, description="formations qu'il a demandées ou compte demander ; "
+                                    + SANS_SANTE)
+    oublier: list[str] | None = Field(None, max_length=5, description="ce que l'élève dit ne plus être vrai : un champ "
+                                      "(« commune ») ou un champ et une valeur (« interets:médecine »)")
+
+    @field_validator("voeux")
+    @classmethod
+    def _voeux_courts(cls, v: list[str] | None) -> list[str] | None:
+        if v is not None and any(len(x) > 120 for x in v):
+            raise ValueError("chaque vœu fait au plus 120 caractères")
+        return v
+
+
+class MaListe(BaseModel):
+    """Ajoute à Ma liste de l'élève une formation qu'il demande d'ajouter ou qui l'intéresse nettement, ou en retire une,
+    seulement quand il le demande. Seulement des identifiants de fiche déjà rendus par un outil dans cette conversation."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    action: Literal["ajouter", "retirer"]
+    ids: list[str] = Field(min_length=1, max_length=3, description="identifiants de fiche, ex. psup:8343")

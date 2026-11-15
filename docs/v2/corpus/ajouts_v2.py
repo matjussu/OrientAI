@@ -9,6 +9,10 @@
    ses mentions légales (`/fr/mentions-legales-70`, lues le 13/10) n'autorisent que la réutilisation non commerciale,
    « à titre gratuit ou onéreux » compris.
 Usage : python docs/v2/corpus/ajouts_v2.py
+
+N'EST PLUS À REJOUER depuis le 14/11 : la fiche « Comment je fonctionne » a été remplacée par la v2
+(`docs/memoire/corpus_b404.py`, B404) et le repère du calendrier retiré (`docs/memoire/corpus_b405.py`, B405). Rejoué,
+il remettrait l'ancienne fiche ; `main` refuse donc de tourner.
 """
 from __future__ import annotations
 
@@ -66,6 +70,7 @@ def blocs(copie: str) -> dict[str, str]:
 
 
 def main() -> int:
+    raise SystemExit("remplacé par docs/memoire/corpus_b404.py et corpus_b405.py (14/11) : ne plus rejouer")
     sources = json.loads((D / "sources.json").read_text(encoding="utf-8"))
     sections = [json.loads(x) for x in (D / "sections.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
     par_source = {s["source_id"] for s in sources}

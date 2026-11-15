@@ -29,7 +29,7 @@ class Doublure:
 def test_src_v2_a_l_octet_d_origin_main():
     """Le filtre de la prod n'est pas touché : la fusion ne change pas l'empreinte du cerveau servi."""
     from src.api import v2 as sv2
-    assert sv2.sha_src_v2() == sv2.ATTENDU_V2V["src_v2_sha"]
+    assert sv2.sha_src_v2() == sv2.ATTENDU["src_v2_sha"]
 
 
 @pytest.mark.parametrize("brut, attendu", [

@@ -11,7 +11,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="joue une version sur un banc")
     r.add_argument("--version", required=True)
-    r.add_argument("--banc", required=True, choices=["vertical", "lot0", "gatef", "g6", "g5", "lot_v2"])
+    r.add_argument("--banc", required=True, choices=["vertical", "lot0", "gatef", "g6", "g5", "lot_v2", "mesure_fin"])
     r.add_argument("--tag", required=True)
     r.add_argument("--limite", default="", help="ids de conversations séparés par des virgules (défaut : tout)")
     r.add_argument("--empreinte-prod", default="", help="URL /health : l'empreinte de la version doit y être égale")

@@ -142,7 +142,7 @@ def test_sabotage_catalogue_non_compacte_fait_rougir(monkeypatch):
 
 # ── Fabrique de la v2o ─────────────────────────────────────────────────────────────────────
 class _OutilsLot:
-    conversation = fil = metiers_actif = metiers_v06 = lot_v2 = True
+    conversation = fil = metiers_actif = metiers_v06 = lot_v2 = memoire = True
 
 
 def test_fabrique_v2o_compacte_sans_plafond_et_v2l_non(monkeypatch):

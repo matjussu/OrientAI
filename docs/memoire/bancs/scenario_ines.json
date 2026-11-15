@@ -1,0 +1,74 @@
+{
+ "_": "Généré par scenario_reel.py --figer depuis SCENARIO-MATTEO.md. Ne pas éditer à la main.",
+ "scenario_sha": "dce6700db615",
+ "conversations": [
+  {
+   "n": 1,
+   "jour": "2027-02-10",
+   "etapes": [
+    [
+     "message",
+     "salut, je suis à Lyon, spé maths et NSI. je voudrais bosser dans l'info, genre développeur"
+    ],
+    [
+     "message",
+     "quels BUT info je peux viser pas trop loin ?"
+    ],
+    [
+     "message",
+     "ok ajoute celui de Lyon 1 à ma liste stp"
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "jour": "2027-02-17",
+   "etapes": [
+    [
+     "message",
+     "en fait on a déménagé, je vis à Grenoble maintenant. y a quoi en BUT info là-bas ?"
+    ],
+    [
+     "oui",
+     null
+    ],
+    [
+     "message",
+     "et en BTS SIO ?"
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "jour": "2027-02-20",
+   "etapes": [
+    [
+     "message",
+     "mon frère est en seconde, il veut faire une prépa, c'est mieux qu'un BUT ?"
+    ],
+    [
+     "message",
+     "non non c'est pour lui"
+    ],
+    [
+     "message",
+     "au fait j'ai un tiers temps pour ma dyslexie, ça compte en BUT ?"
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "jour": "2027-02-26",
+   "etapes": [
+    [
+     "message",
+     "je peux encore changer mes vœux ?"
+    ],
+    [
+     "message",
+     "c'est quoi exactement un BUT ?"
+    ]
+   ]
+  }
+ ]
+}

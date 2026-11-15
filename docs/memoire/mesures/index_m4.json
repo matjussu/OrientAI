@@ -1,0 +1,10 @@
+{
+ "index": "data/procedures/embeddings-mistral-embed-2312-page.npz",
+ "config": "page",
+ "modele": "mistral-embed-2312",
+ "appels": 11,
+ "textes": 337,
+ "jetons": 87635,
+ "cout_usd": 0.008764,
+ "empreinte_sections": "0638f3ff19b43962d8090aa25a8dadc90c43e29ad5b16654578f2161f6155fa9"
+}

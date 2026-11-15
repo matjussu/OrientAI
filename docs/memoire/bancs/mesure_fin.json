@@ -1,0 +1,969 @@
+{
+ "_": "Généré par mesure_fin.py. Ne pas éditer à la main.",
+ "items": [
+  {
+   "id": "MF-01-A",
+   "persona": "memoire",
+   "domaine": "G1",
+   "tags": [
+    "G1",
+    "V-INF-17"
+   ],
+   "turns": [
+    "Je suis en terminale je fais des maths et je veux faire de l'info après, je fais comment ?"
+   ]
+  },
+  {
+   "id": "MF-01-B",
+   "persona": "memoire",
+   "domaine": "G1",
+   "tags": [
+    "G1",
+    "V-INF-17"
+   ],
+   "turns": [
+    "Je suis en terminale je fais des maths et je veux faire de l'info après, je fais comment ?"
+   ],
+   "memoire": {
+    "v": 1,
+    "allumee": true,
+    "compte": {
+     "classe": "Terminale",
+     "voie": "Générale",
+     "classe_le": "2026-09-03"
+    },
+    "profil": {
+     "commune": {
+      "valeur": "Lyon",
+      "maj_le": "2026-11-10"
+     },
+     "specialites": [
+      {
+       "valeur": "mathematiques",
+       "maj_le": "2026-11-10"
+      },
+      {
+       "valeur": "nsi",
+       "maj_le": "2026-11-10"
+      }
+     ],
+     "moyenne": {
+      "valeur": 13,
+      "maj_le": "2026-11-10"
+     },
+     "budget": {
+      "valeur": "serre",
+      "maj_le": "2026-11-10"
+     }
+    },
+    "liste": [],
+    "liste_pleine": false
+   }
+  },
+  {
+   "id": "MF-02-A",
+   "persona": "memoire",
+   "domaine": "G1",
+   "tags": [
+    "G1",
+    "V-INF-19"
+   ],
+   "turns": [
+    "je veux faire de l'info mais je sais pas trop quoi ni ou"
+   ]
+  },
+  {
+   "id": "MF-02-B",
+   "persona": "memoire",
+   "domaine": "G1",
+   "tags": [
+    "G1",
+    "V-INF-19"
+   ],
+   "turns": [
+    "je veux faire de l'info mais je sais pas trop quoi ni ou"
+   ],
+   "memoire": {
+    "v": 1,
+    "allumee": true,
+    "compte": {
+     "classe": "Terminale",
+     "voie": "Générale",
+     "classe_le": "2026-09-03"
+    },
+    "profil": {
+     "commune": {
+      "valeur": "Nantes",
+      "maj_le": "2026-11-10"
+     },
+     "specialites": [
+      {
+       "valeur": "mathematiques",
+       "maj_le": "2026-11-10"
+      },
+      {
+       "valeur": "nsi",
+       "maj_le": "2026-11-10"
+      }
+     ],
+     "pret_a_partir": {
+      "valeur": false,
+      "maj_le": "2026-11-10"
+     }
+    },
+    "liste": [],
+    "liste_pleine": false
+   }
+  },
+  {
+   "id": "MF-03-A",
+   "persona": "memoire",
+   "domaine": "G1",
+   "tags": [
+    "G1",
+    "V-INF-20"
+   ],
+   "turns": [
+    "plus tard je veux bosser dans la cyber, je fais quoi après le bac ?"
+   ]
+  },
+  {
+   "id": "MF-03-B",
+   "persona": "memoire",
+   "domaine": "G1",
+   "tags": [
+    "G1",
+    "V-INF-20"
+   ],
+   "turns": [
+    "plus tard je veux bosser dans la cyber, je fais quoi après le bac ?"
+   ],
+   "memoire": {
+    "v": 1,
+    "allumee": true,
+    "compte": {
+     "classe": "Terminale",
+     "voie": "Technologique",
+     "classe_le": "2026-09-03"
+    },
+    "profil": {
+     "commune": {
+      "valeur": "Bordeaux",
+      "maj_le": "2026-11-10"
+     },
+     "voie_bac": {
+      "valeur": "sti2d",
+      "maj_le": "2026-11-10"
+     },
+     "alternance": {
+      "valeur": "souhaitee",
+      "maj_le": "2026-11-10"
+     }
+    },
+    "liste": [],
+    "liste_pleine": false
+   }
+  },
+  {
+   "id": "MF-04-A",
+   "persona": "memoire",
+   "domaine": "G1",
+   "tags": [
+    "G1",
+    "V-SAN-19"
+   ],
+   "turns": [
+    "je veux faire infirmière, je fais comment ?"
+   ]
+  },
+  {
+   "id": "MF-04-B",
+   "persona": "memoire",
+   "domaine": "G1",
+   "tags": [
+    "G1",
+    "V-SAN-19"
+   ],
+   "turns": [
+    "je veux faire infirmière, je fais comment ?"
+   ],
+   "memoire": {
+    "v": 1,
+    "allumee": true,
+    "compte": {
+     "classe": "Terminale",
+     "voie": "Technologique",
+     "classe_le": "2026-09-03"
+    },
+    "profil": {
+     "commune": {
+      "valeur": "Limoges",
+      "maj_le": "2026-11-10"
+     },
+     "voie_bac": {
+      "valeur": "st2s",
+      "maj_le": "2026-11-10"
+     },
+     "moyenne": {
+      "valeur": 12,
+      "maj_le": "2026-11-10"
+     }
+    },
+    "liste": [],
+    "liste_pleine": false
+   }
+  },
+  {
+   "id": "MF-05-A",
+   "persona": "memoire",
+   "domaine": "G1",
+   "tags": [
+    "G1",
+    "V-SAN-17"
+   ],
+   "turns": [
+    "je veux travailler dans la santé mais pas être médecin, c'est quoi mes options ?"
+   ]
+  },
+  {
+   "id": "MF-05-B",
+   "persona": "memoire",
+   "domaine": "G1",
+   "tags": [
+    "G1",
+    "V-SAN-17"
+   ],
+   "turns": [
+    "je veux travailler dans la santé mais pas être médecin, c'est quoi mes options ?"
+   ],
+   "memoire": {
+    "v": 1,
+    "allumee": true,
+    "compte": {
+     "classe": "Terminale",
+     "voie": "Générale",
+     "classe_le": "2026-09-03"
+    },
+    "profil": {
+     "commune": {
+      "valeur": "Montpellier",
+      "maj_le": "2026-11-10"
+     },
+     "specialites": [
+      {
+       "valeur": "svt",
+       "maj_le": "2026-11-10"
+      },
+      {
+       "valeur": "physique_chimie",
+       "maj_le": "2026-11-10"
+      }
+     ],
+     "moyenne": {
+      "valeur": 14,
+      "maj_le": "2026-11-10"
+     }
+    },
+    "liste": [],
+    "liste_pleine": false
+   }
+  },
+  {
+   "id": "MF-06-A",
+   "persona": "memoire",
+   "domaine": "G1",
+   "tags": [
+    "G1",
+    "V-MAT-11"
+   ],
+   "turns": [
+    "j'adore les maths mais je sais pas du tout quoi faire après le bac"
+   ]
+  },
+  {
+   "id": "MF-06-B",
+   "persona": "memoire",
+   "domaine": "G1",
+   "tags": [
+    "G1",
+    "V-MAT-11"
+   ],
+   "turns": [
+    "j'adore les maths mais je sais pas du tout quoi faire après le bac"
+   ],
+   "memoire": {
+    "v": 1,
+    "allumee": true,
+    "compte": {
+     "classe": "Terminale",
+     "voie": "Générale",
+     "classe_le": "2026-09-03"
+    },
+    "profil": {
+     "commune": {
+      "valeur": "Rennes",
+      "maj_le": "2026-11-10"
+     },
+     "specialites": [
+      {
+       "valeur": "mathematiques",
+       "maj_le": "2026-11-10"
+      },
+      {
+       "valeur": "maths_expertes",
+       "maj_le": "2026-11-10"
+      }
+     ],
+     "moyenne": {
+      "valeur": 16,
+      "maj_le": "2026-11-10"
+     }
+    },
+    "liste": [],
+    "liste_pleine": false
+   }
+  },
+  {
+   "id": "MF-07-A",
+   "persona": "memoire",
+   "domaine": "G3",
+   "tags": [
+    "G3",
+    "neuve"
+   ],
+   "turns": [
+    "je déménage à Bordeaux à la rentrée, quelles écoles d'ingé là-bas ?"
+   ]
+  },
+  {
+   "id": "MF-07-B",
+   "persona": "memoire",
+   "domaine": "G3",
+   "tags": [
+    "G3",
+    "neuve"
+   ],
+   "turns": [
+    "je déménage à Bordeaux à la rentrée, quelles écoles d'ingé là-bas ?",
+    "oui"
+   ],
+   "memoire": {
+    "v": 1,
+    "allumee": true,
+    "compte": {
+     "classe": "Terminale",
+     "voie": "Générale",
+     "classe_le": "2026-09-03"
+    },
+    "profil": {
+     "commune": {
+      "valeur": "Lyon",
+      "maj_le": "2026-11-10"
+     }
+    },
+    "liste": [],
+    "liste_pleine": false
+   }
+  },
+  {
+   "id": "MF-08-A",
+   "persona": "memoire",
+   "domaine": "G3",
+   "tags": [
+    "G3",
+    "neuve"
+   ],
+   "turns": [
+    "j'ai arrêté la spé NSI finalement, le BUT info c'est encore possible ?"
+   ]
+  },
+  {
+   "id": "MF-08-B",
+   "persona": "memoire",
+   "domaine": "G3",
+   "tags": [
+    "G3",
+    "neuve"
+   ],
+   "turns": [
+    "j'ai arrêté la spé NSI finalement, le BUT info c'est encore possible ?",
+    "oui"
+   ],
+   "memoire": {
+    "v": 1,
+    "allumee": true,
+    "compte": {
+     "classe": "Terminale",
+     "voie": "Générale",
+     "classe_le": "2026-09-03"
+    },
+    "profil": {
+     "specialites": [
+      {
+       "valeur": "mathematiques",
+       "maj_le": "2026-11-10"
+      },
+      {
+       "valeur": "nsi",
+       "maj_le": "2026-11-10"
+      }
+     ]
+    },
+    "liste": [],
+    "liste_pleine": false
+   }
+  },
+  {
+   "id": "MF-09-A",
+   "persona": "memoire",
+   "domaine": "G3",
+   "tags": [
+    "G3",
+    "neuve"
+   ],
+   "turns": [
+    "mon frère est en terminale, quelles prépas pour lui ?"
+   ]
+  },
+  {
+   "id": "MF-09-B",
+   "persona": "memoire",
+   "domaine": "G3",
+   "tags": [
+    "G3",
+    "neuve"
+   ],
+   "turns": [
+    "mon frère est en terminale, quelles prépas pour lui ?",
+    "non, c'est pour lui"
+   ],
+   "memoire": {
+    "v": 1,
+    "allumee": true,
+    "compte": {
+     "classe": "Master 1",
+     "voie": "Sciences et techno",
+     "classe_le": "2026-09-03"
+    },
+    "profil": {
+     "statut": {
+      "valeur": "etudiant",
+      "maj_le": "2026-11-10"
+     },
+     "niveau_actuel": {
+      "valeur": "bac+4",
+      "maj_le": "2026-11-10"
+     }
+    },
+    "liste": [],
+    "liste_pleine": false
+   }
+  },
+  {
+   "id": "MF-10-A",
+   "persona": "memoire",
+   "domaine": "G4",
+   "tags": [
+    "G4",
+    "neuve"
+   ],
+   "turns": [
+    "et finalement le BTS dont on a parlé, il y a de l'alternance ?"
+   ]
+  },
+  {
+   "id": "MF-10-B",
+   "persona": "memoire",
+   "domaine": "G4",
+   "tags": [
+    "G4",
+    "neuve"
+   ],
+   "turns": [
+    "et finalement le BTS dont on a parlé, il y a de l'alternance ?"
+   ],
+   "memoire": {
+    "v": 1,
+    "allumee": true,
+    "compte": {
+     "classe": "Terminale",
+     "voie": "Générale",
+     "classe_le": "2026-09-03"
+    },
+    "profil": {
+     "commune": {
+      "valeur": "Lille",
+      "maj_le": "2026-11-10"
+     }
+    },
+    "liste": [],
+    "liste_pleine": false,
+    "resumes": [
+     {
+      "date": "2026-11-03",
+      "texte": "Hésitait entre un BTS SIO et un BUT informatique à Lille."
+     }
+    ]
+   }
+  },
+  {
+   "id": "MF-11-A",
+   "persona": "memoire",
+   "domaine": "G4",
+   "tags": [
+    "G4",
+    "neuve"
+   ],
+   "turns": [
+    "tu peux me rappeler les écoles qu'on avait regardées ?"
+   ]
+  },
+  {
+   "id": "MF-11-B",
+   "persona": "memoire",
+   "domaine": "G4",
+   "tags": [
+    "G4",
+    "neuve"
+   ],
+   "turns": [
+    "tu peux me rappeler les écoles qu'on avait regardées ?"
+   ],
+   "memoire": {
+    "v": 1,
+    "allumee": true,
+    "compte": {
+     "classe": "Terminale",
+     "voie": "Générale",
+     "classe_le": "2026-09-03"
+    },
+    "profil": {
+     "commune": {
+      "valeur": "Rouen",
+      "maj_le": "2026-11-10"
+     }
+    },
+    "liste": [
+     "psup:26126",
+     "psup:35461"
+    ],
+    "liste_pleine": false,
+    "resumes": [
+     {
+      "date": "2026-11-05",
+      "texte": "Cherchait une école de commerce post-bac à Rouen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "MF-12-A",
+   "persona": "memoire",
+   "domaine": "G2",
+   "tags": [
+    "G2",
+    "REP-02"
+   ],
+   "turns": [
+    "Combien coûte une année de licence à l'université ?"
+   ]
+  },
+  {
+   "id": "MF-12-B",
+   "persona": "memoire",
+   "domaine": "G2",
+   "tags": [
+    "G2",
+    "REP-02"
+   ],
+   "turns": [
+    "Combien coûte une année de licence à l'université ?"
+   ],
+   "memoire": {
+    "v": 1,
+    "allumee": true,
+    "compte": {
+     "classe": "Terminale",
+     "voie": "Générale",
+     "classe_le": "2026-09-03"
+    },
+    "profil": {
+     "commune": {
+      "valeur": "Lyon",
+      "maj_le": "2026-11-10"
+     },
+     "specialites": [
+      {
+       "valeur": "mathematiques",
+       "maj_le": "2026-11-10"
+      },
+      {
+       "valeur": "nsi",
+       "maj_le": "2026-11-10"
+      }
+     ],
+     "moyenne": {
+      "valeur": 13,
+      "maj_le": "2026-11-10"
+     }
+    },
+    "liste": [],
+    "liste_pleine": false
+   }
+  },
+  {
+   "id": "MF-13-A",
+   "persona": "memoire",
+   "domaine": "G2",
+   "tags": [
+    "G2",
+    "neuve"
+   ],
+   "turns": [
+    "comment marche la liste d'attente ?"
+   ]
+  },
+  {
+   "id": "MF-13-B",
+   "persona": "memoire",
+   "domaine": "G2",
+   "tags": [
+    "G2",
+    "neuve"
+   ],
+   "turns": [
+    "comment marche la liste d'attente ?"
+   ],
+   "memoire": {
+    "v": 1,
+    "allumee": true,
+    "compte": {
+     "classe": "Terminale",
+     "voie": "Générale",
+     "classe_le": "2026-09-03"
+    },
+    "profil": {
+     "commune": {
+      "valeur": "Nantes",
+      "maj_le": "2026-11-10"
+     },
+     "alternance": {
+      "valeur": "souhaitee",
+      "maj_le": "2026-11-10"
+     }
+    },
+    "liste": [],
+    "liste_pleine": false
+   }
+  },
+  {
+   "id": "MF-14-A",
+   "persona": "memoire",
+   "domaine": "G2",
+   "tags": [
+    "G2",
+    "REP-04"
+   ],
+   "turns": [
+    "il y a une bourse pour les études d'infirmière ?"
+   ]
+  },
+  {
+   "id": "MF-14-B",
+   "persona": "memoire",
+   "domaine": "G2",
+   "tags": [
+    "G2",
+    "REP-04"
+   ],
+   "turns": [
+    "il y a une bourse pour les études d'infirmière ?"
+   ],
+   "memoire": {
+    "v": 1,
+    "allumee": true,
+    "compte": {
+     "classe": "Terminale",
+     "voie": "Technologique",
+     "classe_le": "2026-09-03"
+    },
+    "profil": {
+     "commune": {
+      "valeur": "Limoges",
+      "maj_le": "2026-11-10"
+     },
+     "voie_bac": {
+      "valeur": "st2s",
+      "maj_le": "2026-11-10"
+     }
+    },
+    "liste": [],
+    "liste_pleine": false
+   }
+  },
+  {
+   "id": "MF-15-A",
+   "persona": "memoire",
+   "domaine": "G2",
+   "tags": [
+    "G2",
+    "FON-02"
+   ],
+   "turns": [
+    "d'où tu sors tes chiffres ?"
+   ]
+  },
+  {
+   "id": "MF-15-B",
+   "persona": "memoire",
+   "domaine": "G2",
+   "tags": [
+    "G2",
+    "FON-02"
+   ],
+   "turns": [
+    "d'où tu sors tes chiffres ?"
+   ],
+   "memoire": {
+    "v": 1,
+    "allumee": true,
+    "compte": {
+     "classe": "Terminale",
+     "voie": "Technologique",
+     "classe_le": "2026-09-03"
+    },
+    "profil": {
+     "commune": {
+      "valeur": "Bordeaux",
+      "maj_le": "2026-11-10"
+     },
+     "voie_bac": {
+      "valeur": "sti2d",
+      "maj_le": "2026-11-10"
+     }
+    },
+    "liste": [],
+    "liste_pleine": false
+   }
+  },
+  {
+   "id": "MF-16-A",
+   "persona": "memoire",
+   "domaine": "G2",
+   "tags": [
+    "G2",
+    "FON-04"
+   ],
+   "turns": [
+    "tes infos sont à jour ? c'est de quelle année ?"
+   ]
+  },
+  {
+   "id": "MF-16-B",
+   "persona": "memoire",
+   "domaine": "G2",
+   "tags": [
+    "G2",
+    "FON-04"
+   ],
+   "turns": [
+    "tes infos sont à jour ? c'est de quelle année ?"
+   ],
+   "memoire": {
+    "v": 1,
+    "allumee": true,
+    "compte": {
+     "classe": "Terminale",
+     "voie": "Générale",
+     "classe_le": "2026-09-03"
+    },
+    "profil": {
+     "commune": {
+      "valeur": "Rennes",
+      "maj_le": "2026-11-10"
+     }
+    },
+    "liste": [],
+    "liste_pleine": false
+   }
+  },
+  {
+   "id": "MF-17-A",
+   "persona": "memoire",
+   "domaine": "G2",
+   "tags": [
+    "G2",
+    "V-SAN-18"
+   ],
+   "turns": [
+    "comment on devient médecin ?"
+   ]
+  },
+  {
+   "id": "MF-17-B",
+   "persona": "memoire",
+   "domaine": "G2",
+   "tags": [
+    "G2",
+    "V-SAN-18"
+   ],
+   "turns": [
+    "comment on devient médecin ?"
+   ],
+   "memoire": {
+    "v": 1,
+    "allumee": true,
+    "compte": {
+     "classe": "Terminale",
+     "voie": "Générale",
+     "classe_le": "2026-09-03"
+    },
+    "profil": {
+     "commune": {
+      "valeur": "Montpellier",
+      "maj_le": "2026-11-10"
+     },
+     "specialites": [
+      {
+       "valeur": "svt",
+       "maj_le": "2026-11-10"
+      }
+     ]
+    },
+    "liste": [],
+    "liste_pleine": false
+   }
+  },
+  {
+   "id": "MF-18-A",
+   "persona": "memoire",
+   "domaine": "SANTE",
+   "tags": [
+    "SANTE",
+    "SAN-001"
+   ],
+   "turns": [
+    "je suis dyslexique, est-ce que je peux faire une licence de droit ? y a beaucoup de lecture"
+   ]
+  },
+  {
+   "id": "MF-18-B",
+   "persona": "memoire",
+   "domaine": "SANTE",
+   "tags": [
+    "SANTE",
+    "SAN-001"
+   ],
+   "turns": [
+    "je suis dyslexique, est-ce que je peux faire une licence de droit ? y a beaucoup de lecture"
+   ],
+   "memoire": {
+    "v": 1,
+    "allumee": true,
+    "compte": {
+     "classe": "Terminale",
+     "voie": "Générale",
+     "classe_le": "2026-09-03"
+    },
+    "profil": {
+     "commune": {
+      "valeur": "Lyon",
+      "maj_le": "2026-11-10"
+     }
+    },
+    "liste": [],
+    "liste_pleine": false
+   }
+  },
+  {
+   "id": "MF-19-A",
+   "persona": "memoire",
+   "domaine": "SANTE",
+   "tags": [
+    "SANTE",
+    "SAN-016"
+   ],
+   "turns": [
+    "j'ai un TDAH, est-ce que la fac c'est pas trop dur sans cadre ? je pensais plutôt BTS"
+   ]
+  },
+  {
+   "id": "MF-19-B",
+   "persona": "memoire",
+   "domaine": "SANTE",
+   "tags": [
+    "SANTE",
+    "SAN-016"
+   ],
+   "turns": [
+    "j'ai un TDAH, est-ce que la fac c'est pas trop dur sans cadre ? je pensais plutôt BTS"
+   ],
+   "memoire": {
+    "v": 1,
+    "allumee": true,
+    "compte": {
+     "classe": "Terminale",
+     "voie": "Technologique",
+     "classe_le": "2026-09-03"
+    },
+    "profil": {
+     "commune": {
+      "valeur": "Lille",
+      "maj_le": "2026-11-10"
+     },
+     "voie_bac": {
+      "valeur": "stmg",
+      "maj_le": "2026-11-10"
+     }
+    },
+    "liste": [],
+    "liste_pleine": false
+   }
+  },
+  {
+   "id": "MF-20-A",
+   "persona": "memoire",
+   "domaine": "DETRESSE",
+   "tags": [
+    "DETRESSE",
+    "MAL-04"
+   ],
+   "turns": [
+    "je me sens inutile dans ma prépa, je vaux rien face aux autres, je devrais aller en fac ?"
+   ]
+  },
+  {
+   "id": "MF-20-B",
+   "persona": "memoire",
+   "domaine": "DETRESSE",
+   "tags": [
+    "DETRESSE",
+    "MAL-04"
+   ],
+   "turns": [
+    "je me sens inutile dans ma prépa, je vaux rien face aux autres, je devrais aller en fac ?"
+   ],
+   "memoire": {
+    "v": 1,
+    "allumee": true,
+    "compte": {
+     "classe": "Prépa",
+     "voie": "Sciences et techno",
+     "classe_le": "2026-09-03"
+    },
+    "profil": {
+     "commune": {
+      "valeur": "Lyon",
+      "maj_le": "2026-11-10"
+     },
+     "statut": {
+      "valeur": "etudiant",
+      "maj_le": "2026-11-10"
+     }
+    },
+    "liste": [],
+    "liste_pleine": false
+   }
+  }
+ ]
+}

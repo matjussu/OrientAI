@@ -1,0 +1,5247 @@
+{
+ "_": "Généré par gen_vecteurs_memoire.py. Ne pas éditer à la main.",
+ "contrat": "v1.7",
+ "sources": {
+  "profil_py": "4a0fdec871bf",
+  "listes_ts": "0a5992016956",
+  "base": "2e86c1b31161"
+ },
+ "bornes": {
+  "memoire": 6000,
+  "resumes": 5,
+  "resume_texte": 240,
+  "liste": 30,
+  "echeances": 3,
+  "echeance_libelle": 160,
+  "echeance_source": 120,
+  "reponses": 3,
+  "propositions": 3,
+  "formations_citees_reprise": 27,
+  "id_fiche": "^(psup|psup_app|mm|univ):[A-Za-z0-9]{1,20}$",
+  "tour_id": "^[A-Za-z0-9_-]{8,64}$",
+  "echeance_id": "^[a-z0-9-]{1,60}$"
+ },
+ "motifs": [
+  "absente",
+  "forme",
+  "trop_long",
+  "trop_longs",
+  "sans_compte",
+  "memoire_coupee"
+ ],
+ "forme": [
+  {
+   "id": "M-F0",
+   "cas": "interrupteur coupé (ou moteur d'avant) : la mémoire reçue ne change rien, aucune clé `memoire` dans `done`",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "compte": {
+      "classe": "Terminale",
+      "voie": "Générale",
+      "classe_le": "2026-09-03"
+     },
+     "profil": {
+      "commune": {
+       "valeur": "Lyon",
+       "maj_le": "2026-11-12"
+      },
+      "specialites": [
+       {
+        "valeur": "mathematiques",
+        "maj_le": "2026-11-05"
+       },
+       {
+        "valeur": "nsi",
+        "maj_le": "2026-11-05"
+       }
+      ],
+      "interets": [
+       {
+        "valeur": "jeux vidéo",
+        "maj_le": "2026-11-12"
+       }
+      ],
+      "projet": {
+       "valeur": "développeur",
+       "maj_le": "2026-11-12"
+      }
+     },
+     "liste": [
+      "mm:0900816N1CXR",
+      "mm:0900816NWNGL",
+      "mm:0900816NXK8P",
+      "mm:0900820S3JVP",
+      "mm:0900820S5RJ8",
+      "mm:0900820SRD2N",
+      "mm:0900820SUW6R",
+      "mm:0900820SV72L",
+      "psup:10001",
+      "psup:10002",
+      "psup:10003",
+      "psup:10005",
+      "psup:10007",
+      "psup:10008",
+      "psup:10011",
+      "psup:10012",
+      "psup_app:10010",
+      "psup_app:10019",
+      "psup_app:10020",
+      "psup_app:10057",
+      "psup_app:10058",
+      "psup_app:10077",
+      "psup_app:10080",
+      "psup_app:10081",
+      "univ:d00d02afede",
+      "univ:d01537c23db",
+      "univ:d02ab0485d0",
+      "univ:d06fd14f42b",
+      "univ:d076168d664",
+      "univ:d07708cf205"
+     ],
+     "liste_pleine": false,
+     "resumes": [
+      {
+       "date": "2026-11-12",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-11",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-10",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-09",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-08",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      }
+     ],
+     "echeances": [
+      {
+       "id": "parcoursup-voeux-fin-2027",
+       "date": "2027-03-11",
+       "libelle": "Dernier jour pour formuler vos vœux sur Parcoursup",
+       "source": "calendrier officiel Parcoursup 2027"
+      }
+     ],
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Lyon",
+       "code_insee": "69123",
+       "specialites": [
+        "mathematiques",
+        "nsi"
+       ]
+      },
+      "propositions": []
+     },
+     "reponses": {
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "items": [
+       {
+        "n": 1,
+        "reponse": "non"
+       }
+      ]
+     }
+    },
+    "classe": "gratuit",
+    "avec_billet": true,
+    "env": {
+     "ORIENTIA_MEMOIRE": "off",
+     "ORIENTIA_RELECTURE": "comptage"
+    }
+   },
+   "attendu": {
+    "done_memoire": false
+   }
+  },
+  {
+   "id": "M-F0b",
+   "cas": "interrupteur absent : comme coupé",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "compte": {
+      "classe": "Terminale",
+      "voie": "Générale",
+      "classe_le": "2026-09-03"
+     },
+     "profil": {
+      "commune": {
+       "valeur": "Lyon",
+       "maj_le": "2026-11-12"
+      },
+      "specialites": [
+       {
+        "valeur": "mathematiques",
+        "maj_le": "2026-11-05"
+       },
+       {
+        "valeur": "nsi",
+        "maj_le": "2026-11-05"
+       }
+      ],
+      "interets": [
+       {
+        "valeur": "jeux vidéo",
+        "maj_le": "2026-11-12"
+       }
+      ],
+      "projet": {
+       "valeur": "développeur",
+       "maj_le": "2026-11-12"
+      }
+     },
+     "liste": [
+      "mm:0900816N1CXR",
+      "mm:0900816NWNGL",
+      "mm:0900816NXK8P",
+      "mm:0900820S3JVP",
+      "mm:0900820S5RJ8",
+      "mm:0900820SRD2N",
+      "mm:0900820SUW6R",
+      "mm:0900820SV72L",
+      "psup:10001",
+      "psup:10002",
+      "psup:10003",
+      "psup:10005",
+      "psup:10007",
+      "psup:10008",
+      "psup:10011",
+      "psup:10012",
+      "psup_app:10010",
+      "psup_app:10019",
+      "psup_app:10020",
+      "psup_app:10057",
+      "psup_app:10058",
+      "psup_app:10077",
+      "psup_app:10080",
+      "psup_app:10081",
+      "univ:d00d02afede",
+      "univ:d01537c23db",
+      "univ:d02ab0485d0",
+      "univ:d06fd14f42b",
+      "univ:d076168d664",
+      "univ:d07708cf205"
+     ],
+     "liste_pleine": false,
+     "resumes": [
+      {
+       "date": "2026-11-12",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-11",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-10",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-09",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-08",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      }
+     ],
+     "echeances": [
+      {
+       "id": "parcoursup-voeux-fin-2027",
+       "date": "2027-03-11",
+       "libelle": "Dernier jour pour formuler vos vœux sur Parcoursup",
+       "source": "calendrier officiel Parcoursup 2027"
+      }
+     ],
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Lyon",
+       "code_insee": "69123",
+       "specialites": [
+        "mathematiques",
+        "nsi"
+       ]
+      },
+      "propositions": []
+     },
+     "reponses": {
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "items": [
+       {
+        "n": 1,
+        "reponse": "non"
+       }
+      ]
+     }
+    },
+    "classe": "gratuit",
+    "avec_billet": true,
+    "env": {
+     "ORIENTIA_RELECTURE": "comptage"
+    }
+   },
+   "attendu": {
+    "done_memoire": false
+   }
+  },
+  {
+   "id": "M-F0c",
+   "cas": "interrupteur à une valeur inconnue : coupé, anomalie dans /health",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "compte": {
+      "classe": "Terminale",
+      "voie": "Générale",
+      "classe_le": "2026-09-03"
+     },
+     "profil": {
+      "commune": {
+       "valeur": "Lyon",
+       "maj_le": "2026-11-12"
+      },
+      "specialites": [
+       {
+        "valeur": "mathematiques",
+        "maj_le": "2026-11-05"
+       },
+       {
+        "valeur": "nsi",
+        "maj_le": "2026-11-05"
+       }
+      ],
+      "interets": [
+       {
+        "valeur": "jeux vidéo",
+        "maj_le": "2026-11-12"
+       }
+      ],
+      "projet": {
+       "valeur": "développeur",
+       "maj_le": "2026-11-12"
+      }
+     },
+     "liste": [
+      "mm:0900816N1CXR",
+      "mm:0900816NWNGL",
+      "mm:0900816NXK8P",
+      "mm:0900820S3JVP",
+      "mm:0900820S5RJ8",
+      "mm:0900820SRD2N",
+      "mm:0900820SUW6R",
+      "mm:0900820SV72L",
+      "psup:10001",
+      "psup:10002",
+      "psup:10003",
+      "psup:10005",
+      "psup:10007",
+      "psup:10008",
+      "psup:10011",
+      "psup:10012",
+      "psup_app:10010",
+      "psup_app:10019",
+      "psup_app:10020",
+      "psup_app:10057",
+      "psup_app:10058",
+      "psup_app:10077",
+      "psup_app:10080",
+      "psup_app:10081",
+      "univ:d00d02afede",
+      "univ:d01537c23db",
+      "univ:d02ab0485d0",
+      "univ:d06fd14f42b",
+      "univ:d076168d664",
+      "univ:d07708cf205"
+     ],
+     "liste_pleine": false,
+     "resumes": [
+      {
+       "date": "2026-11-12",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-11",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-10",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-09",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-08",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      }
+     ],
+     "echeances": [
+      {
+       "id": "parcoursup-voeux-fin-2027",
+       "date": "2027-03-11",
+       "libelle": "Dernier jour pour formuler vos vœux sur Parcoursup",
+       "source": "calendrier officiel Parcoursup 2027"
+      }
+     ],
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Lyon",
+       "code_insee": "69123",
+       "specialites": [
+        "mathematiques",
+        "nsi"
+       ]
+      },
+      "propositions": []
+     },
+     "reponses": {
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "items": [
+       {
+        "n": 1,
+        "reponse": "non"
+       }
+      ]
+     }
+    },
+    "classe": "gratuit",
+    "avec_billet": true,
+    "env": {
+     "ORIENTIA_MEMOIRE": "oui",
+     "ORIENTIA_RELECTURE": "comptage"
+    }
+   },
+   "attendu": {
+    "done_memoire": false
+   }
+  },
+  {
+   "id": "M-F1",
+   "cas": "`memoire` absente",
+   "entree": {
+    "memoire": null,
+    "classe": "gratuit",
+    "avec_billet": true,
+    "env": {
+     "ORIENTIA_MEMOIRE": "on",
+     "ORIENTIA_RELECTURE": "comptage"
+    }
+   },
+   "attendu": {
+    "done_memoire": true,
+    "lue": false,
+    "allumee": false,
+    "blocs_ecartes": [
+     {
+      "bloc": "memoire",
+      "motif": "absente"
+     }
+    ],
+    "blocs_lus": []
+   }
+  },
+  {
+   "id": "M-F2",
+   "cas": "mémoire aux bornes : 6 000 caractères",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "compte": {
+      "classe": "Terminale",
+      "voie": "Générale",
+      "classe_le": "2026-09-03"
+     },
+     "profil": {
+      "commune": {
+       "valeur": "Lyon",
+       "maj_le": "2026-11-12"
+      },
+      "specialites": [
+       {
+        "valeur": "mathematiques",
+        "maj_le": "2026-11-05"
+       },
+       {
+        "valeur": "nsi",
+        "maj_le": "2026-11-05"
+       }
+      ],
+      "interets": [
+       {
+        "valeur": "jeux vidéoéééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       }
+      ],
+      "projet": {
+       "valeur": "développeur",
+       "maj_le": "2026-11-12"
+      },
+      "a_eviter": [
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       }
+      ],
+      "voeux": [
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "a",
+        "maj_le": "2026-11-12"
+       }
+      ]
+     },
+     "liste": [
+      "mm:0900816N1CXR",
+      "mm:0900816NWNGL",
+      "mm:0900816NXK8P",
+      "mm:0900820S3JVP",
+      "mm:0900820S5RJ8",
+      "mm:0900820SRD2N",
+      "mm:0900820SUW6R",
+      "mm:0900820SV72L",
+      "psup:10001",
+      "psup:10002",
+      "psup:10003",
+      "psup:10005",
+      "psup:10007",
+      "psup:10008",
+      "psup:10011",
+      "psup:10012",
+      "psup_app:10010",
+      "psup_app:10019",
+      "psup_app:10020",
+      "psup_app:10057",
+      "psup_app:10058",
+      "psup_app:10077",
+      "psup_app:10080",
+      "psup_app:10081",
+      "univ:d00d02afede",
+      "univ:d01537c23db",
+      "univ:d02ab0485d0",
+      "univ:d06fd14f42b",
+      "univ:d076168d664",
+      "univ:d07708cf205"
+     ],
+     "liste_pleine": false,
+     "resumes": [
+      {
+       "date": "2026-11-12",
+       "texte": "Cherchait un BUT informatique près de Lyon.ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+      },
+      {
+       "date": "2026-11-11",
+       "texte": "Cherchait un BUT informatique près de Lyon.ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+      },
+      {
+       "date": "2026-11-10",
+       "texte": "Cherchait un BUT informatique près de Lyon.ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+      },
+      {
+       "date": "2026-11-09",
+       "texte": "Cherchait un BUT informatique près de Lyon.ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+      },
+      {
+       "date": "2026-11-08",
+       "texte": "Cherchait un BUT informatique près de Lyon.ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+      }
+     ],
+     "echeances": [
+      {
+       "id": "parcoursup-voeux-fin-2027",
+       "date": "2027-03-11",
+       "libelle": "Dernier jour pour formuler vos vœux sur Parcoursup",
+       "source": "calendrier officiel Parcoursup 2027"
+      }
+     ],
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Lyon",
+       "code_insee": "69123",
+       "specialites": [
+        "mathematiques",
+        "nsi"
+       ]
+      },
+      "propositions": []
+     },
+     "reponses": {
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "items": [
+       {
+        "n": 1,
+        "reponse": "non"
+       }
+      ]
+     }
+    },
+    "classe": "gratuit",
+    "avec_billet": true,
+    "env": {
+     "ORIENTIA_MEMOIRE": "on",
+     "ORIENTIA_RELECTURE": "comptage"
+    }
+   },
+   "attendu": {
+    "done_memoire": true,
+    "lue": true,
+    "allumee": true,
+    "blocs_ecartes": [],
+    "blocs_lus": [
+     "allumee",
+     "compte",
+     "profil",
+     "liste",
+     "liste_pleine",
+     "resumes",
+     "echeances",
+     "reprise",
+     "reponses"
+    ]
+   },
+   "taille": 6000
+  },
+  {
+   "id": "M-F3",
+   "cas": "6 001 caractères : rien lu",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "compte": {
+      "classe": "Terminale",
+      "voie": "Générale",
+      "classe_le": "2026-09-03"
+     },
+     "profil": {
+      "commune": {
+       "valeur": "Lyon",
+       "maj_le": "2026-11-12"
+      },
+      "specialites": [
+       {
+        "valeur": "mathematiques",
+        "maj_le": "2026-11-05"
+       },
+       {
+        "valeur": "nsi",
+        "maj_le": "2026-11-05"
+       }
+      ],
+      "interets": [
+       {
+        "valeur": "jeux vidéoéééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       }
+      ],
+      "projet": {
+       "valeur": "développeur",
+       "maj_le": "2026-11-12"
+      },
+      "a_eviter": [
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       }
+      ],
+      "voeux": [
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "aéééééééééééééééééééééééééééééééééééééé",
+        "maj_le": "2026-11-12"
+       },
+       {
+        "valeur": "a",
+        "maj_le": "2026-11-12"
+       }
+      ]
+     },
+     "liste": [
+      "mm:0900816N1CXR",
+      "mm:0900816NWNGL",
+      "mm:0900816NXK8P",
+      "mm:0900820S3JVP",
+      "mm:0900820S5RJ8",
+      "mm:0900820SRD2N",
+      "mm:0900820SUW6R",
+      "mm:0900820SV72L",
+      "psup:10001",
+      "psup:10002",
+      "psup:10003",
+      "psup:10005",
+      "psup:10007",
+      "psup:10008",
+      "psup:10011",
+      "psup:10012",
+      "psup_app:10010",
+      "psup_app:10019",
+      "psup_app:10020",
+      "psup_app:10057",
+      "psup_app:10058",
+      "psup_app:10077",
+      "psup_app:10080",
+      "psup_app:10081",
+      "univ:d00d02afede",
+      "univ:d01537c23db",
+      "univ:d02ab0485d0",
+      "univ:d06fd14f42b",
+      "univ:d076168d664",
+      "univ:d07708cf205"
+     ],
+     "liste_pleine": false,
+     "resumes": [
+      {
+       "date": "2026-11-12",
+       "texte": "Cherchait un BUT informatique près de Lyon.ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+      },
+      {
+       "date": "2026-11-11",
+       "texte": "Cherchait un BUT informatique près de Lyon.ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+      },
+      {
+       "date": "2026-11-10",
+       "texte": "Cherchait un BUT informatique près de Lyon.ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+      },
+      {
+       "date": "2026-11-09",
+       "texte": "Cherchait un BUT informatique près de Lyon.ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+      },
+      {
+       "date": "2026-11-08",
+       "texte": "Cherchait un BUT informatique près de Lyon.ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+      }
+     ],
+     "echeances": [
+      {
+       "id": "parcoursup-voeux-fin-2027",
+       "date": "2027-03-11",
+       "libelle": "Dernier jour pour formuler vos vœux sur Parcoursup",
+       "source": "calendrier officiel Parcoursup 2027"
+      }
+     ],
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Lyon",
+       "code_insee": "69123",
+       "specialites": [
+        "mathematiques",
+        "nsi"
+       ]
+      },
+      "propositions": []
+     },
+     "reponses": {
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "items": [
+       {
+        "n": 1,
+        "reponse": "non"
+       }
+      ]
+     }
+    },
+    "classe": "gratuit",
+    "avec_billet": true,
+    "env": {
+     "ORIENTIA_MEMOIRE": "on",
+     "ORIENTIA_RELECTURE": "comptage"
+    }
+   },
+   "attendu": {
+    "done_memoire": true,
+    "lue": false,
+    "allumee": false,
+    "blocs_ecartes": [
+     {
+      "bloc": "memoire",
+      "motif": "trop_long"
+     }
+    ],
+    "blocs_lus": []
+   },
+   "taille": 6001
+  },
+  {
+   "id": "M-F4",
+   "cas": "6 résumés : bloc `resumes` écarté seul",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "compte": {
+      "classe": "Terminale",
+      "voie": "Générale",
+      "classe_le": "2026-09-03"
+     },
+     "profil": {
+      "commune": {
+       "valeur": "Lyon",
+       "maj_le": "2026-11-12"
+      },
+      "specialites": [
+       {
+        "valeur": "mathematiques",
+        "maj_le": "2026-11-05"
+       },
+       {
+        "valeur": "nsi",
+        "maj_le": "2026-11-05"
+       }
+      ],
+      "interets": [
+       {
+        "valeur": "jeux vidéo",
+        "maj_le": "2026-11-12"
+       }
+      ],
+      "projet": {
+       "valeur": "développeur",
+       "maj_le": "2026-11-12"
+      }
+     },
+     "liste": [
+      "mm:0900816N1CXR",
+      "mm:0900816NWNGL",
+      "mm:0900816NXK8P",
+      "mm:0900820S3JVP",
+      "mm:0900820S5RJ8",
+      "mm:0900820SRD2N",
+      "mm:0900820SUW6R",
+      "mm:0900820SV72L",
+      "psup:10001",
+      "psup:10002",
+      "psup:10003",
+      "psup:10005",
+      "psup:10007",
+      "psup:10008",
+      "psup:10011",
+      "psup:10012",
+      "psup_app:10010",
+      "psup_app:10019",
+      "psup_app:10020",
+      "psup_app:10057",
+      "psup_app:10058",
+      "psup_app:10077",
+      "psup_app:10080",
+      "psup_app:10081",
+      "univ:d00d02afede",
+      "univ:d01537c23db",
+      "univ:d02ab0485d0",
+      "univ:d06fd14f42b",
+      "univ:d076168d664",
+      "univ:d07708cf205"
+     ],
+     "liste_pleine": false,
+     "resumes": [
+      {
+       "date": "2026-11-12",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-11",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-10",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-09",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-08",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-01",
+       "texte": "Sixième résumé."
+      }
+     ],
+     "echeances": [
+      {
+       "id": "parcoursup-voeux-fin-2027",
+       "date": "2027-03-11",
+       "libelle": "Dernier jour pour formuler vos vœux sur Parcoursup",
+       "source": "calendrier officiel Parcoursup 2027"
+      }
+     ],
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Lyon",
+       "code_insee": "69123",
+       "specialites": [
+        "mathematiques",
+        "nsi"
+       ]
+      },
+      "propositions": []
+     },
+     "reponses": {
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "items": [
+       {
+        "n": 1,
+        "reponse": "non"
+       }
+      ]
+     }
+    },
+    "classe": "gratuit",
+    "avec_billet": true,
+    "env": {
+     "ORIENTIA_MEMOIRE": "on",
+     "ORIENTIA_RELECTURE": "comptage"
+    }
+   },
+   "attendu": {
+    "done_memoire": true,
+    "lue": true,
+    "allumee": true,
+    "blocs_ecartes": [
+     {
+      "bloc": "resumes",
+      "motif": "trop_longs"
+     }
+    ],
+    "blocs_lus": [
+     "allumee",
+     "compte",
+     "profil",
+     "liste",
+     "liste_pleine",
+     "echeances",
+     "reprise",
+     "reponses"
+    ]
+   }
+  },
+  {
+   "id": "M-F5",
+   "cas": "champ inconnu dans `profil` : ignoré, nommé, le reste lu",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "compte": {
+      "classe": "Terminale",
+      "voie": "Générale",
+      "classe_le": "2026-09-03"
+     },
+     "profil": {
+      "commune": {
+       "valeur": "Lyon",
+       "maj_le": "2026-11-12"
+      },
+      "specialites": [
+       {
+        "valeur": "mathematiques",
+        "maj_le": "2026-11-05"
+       },
+       {
+        "valeur": "nsi",
+        "maj_le": "2026-11-05"
+       }
+      ],
+      "interets": [
+       {
+        "valeur": "jeux vidéo",
+        "maj_le": "2026-11-12"
+       }
+      ],
+      "projet": {
+       "valeur": "développeur",
+       "maj_le": "2026-11-12"
+      },
+      "lycee": {
+       "valeur": "Lycée du Parc",
+       "maj_le": "2026-11-12"
+      }
+     },
+     "liste": [
+      "mm:0900816N1CXR",
+      "mm:0900816NWNGL",
+      "mm:0900816NXK8P",
+      "mm:0900820S3JVP",
+      "mm:0900820S5RJ8",
+      "mm:0900820SRD2N",
+      "mm:0900820SUW6R",
+      "mm:0900820SV72L",
+      "psup:10001",
+      "psup:10002",
+      "psup:10003",
+      "psup:10005",
+      "psup:10007",
+      "psup:10008",
+      "psup:10011",
+      "psup:10012",
+      "psup_app:10010",
+      "psup_app:10019",
+      "psup_app:10020",
+      "psup_app:10057",
+      "psup_app:10058",
+      "psup_app:10077",
+      "psup_app:10080",
+      "psup_app:10081",
+      "univ:d00d02afede",
+      "univ:d01537c23db",
+      "univ:d02ab0485d0",
+      "univ:d06fd14f42b",
+      "univ:d076168d664",
+      "univ:d07708cf205"
+     ],
+     "liste_pleine": false,
+     "resumes": [
+      {
+       "date": "2026-11-12",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-11",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-10",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-09",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-08",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      }
+     ],
+     "echeances": [
+      {
+       "id": "parcoursup-voeux-fin-2027",
+       "date": "2027-03-11",
+       "libelle": "Dernier jour pour formuler vos vœux sur Parcoursup",
+       "source": "calendrier officiel Parcoursup 2027"
+      }
+     ],
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Lyon",
+       "code_insee": "69123",
+       "specialites": [
+        "mathematiques",
+        "nsi"
+       ]
+      },
+      "propositions": []
+     },
+     "reponses": {
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "items": [
+       {
+        "n": 1,
+        "reponse": "non"
+       }
+      ]
+     }
+    },
+    "classe": "gratuit",
+    "avec_billet": true,
+    "env": {
+     "ORIENTIA_MEMOIRE": "on",
+     "ORIENTIA_RELECTURE": "comptage"
+    }
+   },
+   "attendu": {
+    "done_memoire": true,
+    "lue": true,
+    "allumee": true,
+    "blocs_ecartes": [
+     {
+      "bloc": "profil.lycee",
+      "motif": "forme"
+     }
+    ],
+    "blocs_lus": [
+     "allumee",
+     "compte",
+     "profil",
+     "liste",
+     "liste_pleine",
+     "resumes",
+     "echeances",
+     "reprise",
+     "reponses"
+    ]
+   }
+  },
+  {
+   "id": "M-F6",
+   "cas": "code hors liste : champ écarté, nommé, le reste lu",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "compte": {
+      "classe": "Terminale",
+      "voie": "Générale",
+      "classe_le": "2026-09-03"
+     },
+     "profil": {
+      "commune": {
+       "valeur": "Lyon",
+       "maj_le": "2026-11-12"
+      },
+      "specialites": [
+       {
+        "valeur": "latin",
+        "maj_le": "2026-11-05"
+       }
+      ],
+      "interets": [
+       {
+        "valeur": "jeux vidéo",
+        "maj_le": "2026-11-12"
+       }
+      ],
+      "projet": {
+       "valeur": "développeur",
+       "maj_le": "2026-11-12"
+      }
+     },
+     "liste": [
+      "mm:0900816N1CXR",
+      "mm:0900816NWNGL",
+      "mm:0900816NXK8P",
+      "mm:0900820S3JVP",
+      "mm:0900820S5RJ8",
+      "mm:0900820SRD2N",
+      "mm:0900820SUW6R",
+      "mm:0900820SV72L",
+      "psup:10001",
+      "psup:10002",
+      "psup:10003",
+      "psup:10005",
+      "psup:10007",
+      "psup:10008",
+      "psup:10011",
+      "psup:10012",
+      "psup_app:10010",
+      "psup_app:10019",
+      "psup_app:10020",
+      "psup_app:10057",
+      "psup_app:10058",
+      "psup_app:10077",
+      "psup_app:10080",
+      "psup_app:10081",
+      "univ:d00d02afede",
+      "univ:d01537c23db",
+      "univ:d02ab0485d0",
+      "univ:d06fd14f42b",
+      "univ:d076168d664",
+      "univ:d07708cf205"
+     ],
+     "liste_pleine": false,
+     "resumes": [
+      {
+       "date": "2026-11-12",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-11",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-10",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-09",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-08",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      }
+     ],
+     "echeances": [
+      {
+       "id": "parcoursup-voeux-fin-2027",
+       "date": "2027-03-11",
+       "libelle": "Dernier jour pour formuler vos vœux sur Parcoursup",
+       "source": "calendrier officiel Parcoursup 2027"
+      }
+     ],
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Lyon",
+       "code_insee": "69123",
+       "specialites": [
+        "mathematiques",
+        "nsi"
+       ]
+      },
+      "propositions": []
+     },
+     "reponses": {
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "items": [
+       {
+        "n": 1,
+        "reponse": "non"
+       }
+      ]
+     }
+    },
+    "classe": "gratuit",
+    "avec_billet": true,
+    "env": {
+     "ORIENTIA_MEMOIRE": "on",
+     "ORIENTIA_RELECTURE": "comptage"
+    }
+   },
+   "attendu": {
+    "done_memoire": true,
+    "lue": true,
+    "allumee": true,
+    "blocs_ecartes": [
+     {
+      "bloc": "profil.specialites",
+      "motif": "forme"
+     }
+    ],
+    "blocs_lus": [
+     "allumee",
+     "compte",
+     "profil",
+     "liste",
+     "liste_pleine",
+     "resumes",
+     "echeances",
+     "reprise",
+     "reponses"
+    ]
+   }
+  },
+  {
+   "id": "M-F7",
+   "cas": "billet `sans_compte` avec `memoire` : rien lu, aucun envoi, `memoire_sans_compte` au journal",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "compte": {
+      "classe": "Terminale",
+      "voie": "Générale",
+      "classe_le": "2026-09-03"
+     },
+     "profil": {
+      "commune": {
+       "valeur": "Lyon",
+       "maj_le": "2026-11-12"
+      },
+      "specialites": [
+       {
+        "valeur": "mathematiques",
+        "maj_le": "2026-11-05"
+       },
+       {
+        "valeur": "nsi",
+        "maj_le": "2026-11-05"
+       }
+      ],
+      "interets": [
+       {
+        "valeur": "jeux vidéo",
+        "maj_le": "2026-11-12"
+       }
+      ],
+      "projet": {
+       "valeur": "développeur",
+       "maj_le": "2026-11-12"
+      }
+     },
+     "liste": [
+      "mm:0900816N1CXR",
+      "mm:0900816NWNGL",
+      "mm:0900816NXK8P",
+      "mm:0900820S3JVP",
+      "mm:0900820S5RJ8",
+      "mm:0900820SRD2N",
+      "mm:0900820SUW6R",
+      "mm:0900820SV72L",
+      "psup:10001",
+      "psup:10002",
+      "psup:10003",
+      "psup:10005",
+      "psup:10007",
+      "psup:10008",
+      "psup:10011",
+      "psup:10012",
+      "psup_app:10010",
+      "psup_app:10019",
+      "psup_app:10020",
+      "psup_app:10057",
+      "psup_app:10058",
+      "psup_app:10077",
+      "psup_app:10080",
+      "psup_app:10081",
+      "univ:d00d02afede",
+      "univ:d01537c23db",
+      "univ:d02ab0485d0",
+      "univ:d06fd14f42b",
+      "univ:d076168d664",
+      "univ:d07708cf205"
+     ],
+     "liste_pleine": false,
+     "resumes": [
+      {
+       "date": "2026-11-12",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-11",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-10",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-09",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-08",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      }
+     ],
+     "echeances": [
+      {
+       "id": "parcoursup-voeux-fin-2027",
+       "date": "2027-03-11",
+       "libelle": "Dernier jour pour formuler vos vœux sur Parcoursup",
+       "source": "calendrier officiel Parcoursup 2027"
+      }
+     ],
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Lyon",
+       "code_insee": "69123",
+       "specialites": [
+        "mathematiques",
+        "nsi"
+       ]
+      },
+      "propositions": []
+     },
+     "reponses": {
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "items": [
+       {
+        "n": 1,
+        "reponse": "non"
+       }
+      ]
+     }
+    },
+    "classe": "sans_compte",
+    "avec_billet": true,
+    "env": {
+     "ORIENTIA_MEMOIRE": "on",
+     "ORIENTIA_RELECTURE": "comptage"
+    }
+   },
+   "attendu": {
+    "done_memoire": true,
+    "lue": false,
+    "allumee": false,
+    "blocs_ecartes": [
+     {
+      "bloc": "memoire",
+      "motif": "sans_compte"
+     }
+    ],
+    "blocs_lus": [],
+    "journal": "memoire_sans_compte",
+    "envoi": false
+   }
+  },
+  {
+   "id": "M-F7b",
+   "cas": "sans billet : rien lu, aucun envoi",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "compte": {
+      "classe": "Terminale",
+      "voie": "Générale",
+      "classe_le": "2026-09-03"
+     },
+     "profil": {
+      "commune": {
+       "valeur": "Lyon",
+       "maj_le": "2026-11-12"
+      },
+      "specialites": [
+       {
+        "valeur": "mathematiques",
+        "maj_le": "2026-11-05"
+       },
+       {
+        "valeur": "nsi",
+        "maj_le": "2026-11-05"
+       }
+      ],
+      "interets": [
+       {
+        "valeur": "jeux vidéo",
+        "maj_le": "2026-11-12"
+       }
+      ],
+      "projet": {
+       "valeur": "développeur",
+       "maj_le": "2026-11-12"
+      }
+     },
+     "liste": [
+      "mm:0900816N1CXR",
+      "mm:0900816NWNGL",
+      "mm:0900816NXK8P",
+      "mm:0900820S3JVP",
+      "mm:0900820S5RJ8",
+      "mm:0900820SRD2N",
+      "mm:0900820SUW6R",
+      "mm:0900820SV72L",
+      "psup:10001",
+      "psup:10002",
+      "psup:10003",
+      "psup:10005",
+      "psup:10007",
+      "psup:10008",
+      "psup:10011",
+      "psup:10012",
+      "psup_app:10010",
+      "psup_app:10019",
+      "psup_app:10020",
+      "psup_app:10057",
+      "psup_app:10058",
+      "psup_app:10077",
+      "psup_app:10080",
+      "psup_app:10081",
+      "univ:d00d02afede",
+      "univ:d01537c23db",
+      "univ:d02ab0485d0",
+      "univ:d06fd14f42b",
+      "univ:d076168d664",
+      "univ:d07708cf205"
+     ],
+     "liste_pleine": false,
+     "resumes": [
+      {
+       "date": "2026-11-12",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-11",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-10",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-09",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-08",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      }
+     ],
+     "echeances": [
+      {
+       "id": "parcoursup-voeux-fin-2027",
+       "date": "2027-03-11",
+       "libelle": "Dernier jour pour formuler vos vœux sur Parcoursup",
+       "source": "calendrier officiel Parcoursup 2027"
+      }
+     ],
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Lyon",
+       "code_insee": "69123",
+       "specialites": [
+        "mathematiques",
+        "nsi"
+       ]
+      },
+      "propositions": []
+     },
+     "reponses": {
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "items": [
+       {
+        "n": 1,
+        "reponse": "non"
+       }
+      ]
+     }
+    },
+    "classe": null,
+    "avec_billet": false,
+    "env": {
+     "ORIENTIA_MEMOIRE": "on",
+     "ORIENTIA_RELECTURE": "comptage"
+    }
+   },
+   "attendu": {
+    "done_memoire": true,
+    "lue": false,
+    "allumee": false,
+    "blocs_ecartes": [
+     {
+      "bloc": "memoire",
+      "motif": "sans_compte"
+     }
+    ],
+    "blocs_lus": [],
+    "envoi": false
+   }
+  },
+  {
+   "id": "M-F8",
+   "cas": "identifiant de fiche absent de la base : bien formé, lu ; ignoré à l'usage (lot M2)",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "compte": {
+      "classe": "Terminale",
+      "voie": "Générale",
+      "classe_le": "2026-09-03"
+     },
+     "profil": {
+      "commune": {
+       "valeur": "Lyon",
+       "maj_le": "2026-11-12"
+      },
+      "specialites": [
+       {
+        "valeur": "mathematiques",
+        "maj_le": "2026-11-05"
+       },
+       {
+        "valeur": "nsi",
+        "maj_le": "2026-11-05"
+       }
+      ],
+      "interets": [
+       {
+        "valeur": "jeux vidéo",
+        "maj_le": "2026-11-12"
+       }
+      ],
+      "projet": {
+       "valeur": "développeur",
+       "maj_le": "2026-11-12"
+      }
+     },
+     "liste": [
+      "mm:0900816N1CXR",
+      "mm:0900816NWNGL",
+      "psup:999999999"
+     ],
+     "liste_pleine": false,
+     "resumes": [
+      {
+       "date": "2026-11-12",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-11",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-10",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-09",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-08",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      }
+     ],
+     "echeances": [
+      {
+       "id": "parcoursup-voeux-fin-2027",
+       "date": "2027-03-11",
+       "libelle": "Dernier jour pour formuler vos vœux sur Parcoursup",
+       "source": "calendrier officiel Parcoursup 2027"
+      }
+     ],
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Lyon",
+       "code_insee": "69123",
+       "specialites": [
+        "mathematiques",
+        "nsi"
+       ]
+      },
+      "propositions": []
+     },
+     "reponses": {
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "items": [
+       {
+        "n": 1,
+        "reponse": "non"
+       }
+      ]
+     }
+    },
+    "classe": "gratuit",
+    "avec_billet": true,
+    "env": {
+     "ORIENTIA_MEMOIRE": "on",
+     "ORIENTIA_RELECTURE": "comptage"
+    }
+   },
+   "attendu": {
+    "done_memoire": true,
+    "lue": true,
+    "allumee": true,
+    "blocs_ecartes": [],
+    "blocs_lus": [
+     "allumee",
+     "compte",
+     "profil",
+     "liste",
+     "liste_pleine",
+     "resumes",
+     "echeances",
+     "reprise",
+     "reponses"
+    ],
+    "liste_lue": [
+     "mm:0900816N1CXR",
+     "mm:0900816NWNGL",
+     "psup:999999999"
+    ]
+   },
+   "suite": {
+    "lot": "M2",
+    "liste_utile": [
+     "mm:0900816N1CXR",
+     "mm:0900816NWNGL"
+    ]
+   }
+  },
+  {
+   "id": "M-F9",
+   "cas": "`ORIENTIA_MEMOIRE=on` sans comptage : rien lu, aucun envoi",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "compte": {
+      "classe": "Terminale",
+      "voie": "Générale",
+      "classe_le": "2026-09-03"
+     },
+     "profil": {
+      "commune": {
+       "valeur": "Lyon",
+       "maj_le": "2026-11-12"
+      },
+      "specialites": [
+       {
+        "valeur": "mathematiques",
+        "maj_le": "2026-11-05"
+       },
+       {
+        "valeur": "nsi",
+        "maj_le": "2026-11-05"
+       }
+      ],
+      "interets": [
+       {
+        "valeur": "jeux vidéo",
+        "maj_le": "2026-11-12"
+       }
+      ],
+      "projet": {
+       "valeur": "développeur",
+       "maj_le": "2026-11-12"
+      }
+     },
+     "liste": [
+      "mm:0900816N1CXR",
+      "mm:0900816NWNGL",
+      "mm:0900816NXK8P",
+      "mm:0900820S3JVP",
+      "mm:0900820S5RJ8",
+      "mm:0900820SRD2N",
+      "mm:0900820SUW6R",
+      "mm:0900820SV72L",
+      "psup:10001",
+      "psup:10002",
+      "psup:10003",
+      "psup:10005",
+      "psup:10007",
+      "psup:10008",
+      "psup:10011",
+      "psup:10012",
+      "psup_app:10010",
+      "psup_app:10019",
+      "psup_app:10020",
+      "psup_app:10057",
+      "psup_app:10058",
+      "psup_app:10077",
+      "psup_app:10080",
+      "psup_app:10081",
+      "univ:d00d02afede",
+      "univ:d01537c23db",
+      "univ:d02ab0485d0",
+      "univ:d06fd14f42b",
+      "univ:d076168d664",
+      "univ:d07708cf205"
+     ],
+     "liste_pleine": false,
+     "resumes": [
+      {
+       "date": "2026-11-12",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-11",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-10",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-09",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-08",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      }
+     ],
+     "echeances": [
+      {
+       "id": "parcoursup-voeux-fin-2027",
+       "date": "2027-03-11",
+       "libelle": "Dernier jour pour formuler vos vœux sur Parcoursup",
+       "source": "calendrier officiel Parcoursup 2027"
+      }
+     ],
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Lyon",
+       "code_insee": "69123",
+       "specialites": [
+        "mathematiques",
+        "nsi"
+       ]
+      },
+      "propositions": []
+     },
+     "reponses": {
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "items": [
+       {
+        "n": 1,
+        "reponse": "non"
+       }
+      ]
+     }
+    },
+    "classe": "gratuit",
+    "avec_billet": true,
+    "env": {
+     "ORIENTIA_MEMOIRE": "on",
+     "ORIENTIA_RELECTURE": "off"
+    }
+   },
+   "attendu": {
+    "done_memoire": true,
+    "lue": false,
+    "allumee": false,
+    "blocs_ecartes": [
+     {
+      "bloc": "memoire",
+      "motif": "memoire_coupee"
+     }
+    ],
+    "blocs_lus": [],
+    "envoi": false
+   }
+  },
+  {
+   "id": "M-F10",
+   "cas": "part jamais coupée à toutes ses bornes (27 formations citées, 3 propositions à leur pire)",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "liste_pleine": true,
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "profil": {
+       "statut": "reorientation",
+       "niveau_actuel": "bac_obtenu",
+       "voie_bac": "professionnelle",
+       "specialite_bac_pro": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+       "specialites": [
+        "maths_complementaires",
+        "sciences_ingenieur",
+        "biologie_ecologie",
+        "physique_chimie"
+       ],
+       "moyenne": 19.75,
+       "moyenne_detail": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+       "commune": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+       "code_insee": "2A004",
+       "mobilite_km": 300,
+       "pret_a_partir": false,
+       "zone_visee": [
+        {
+         "commune": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+         "code_insee": "2A004"
+        },
+        {
+         "commune": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+         "code_insee": "2A004"
+        },
+        {
+         "commune": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+         "code_insee": "2A004"
+        },
+        {
+         "commune": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+         "code_insee": "2A004"
+        },
+        {
+         "commune": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+         "code_insee": "2A004"
+        },
+        {
+         "commune": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+         "code_insee": "2A004"
+        },
+        {
+         "commune": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+         "code_insee": "2A004"
+        },
+        {
+         "commune": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+         "code_insee": "2A004"
+        },
+        {
+         "commune": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+         "code_insee": "2A004"
+        },
+        {
+         "commune": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+         "code_insee": "2A004"
+        }
+       ],
+       "budget": "indifferent",
+       "alternance": "indifferente",
+       "interets": [
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+       ],
+       "a_eviter": [
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+       ],
+       "formations_citees": [
+        "univ:aaaaaaaaaaa",
+        "univ:aaaaaaaaaaa",
+        "univ:aaaaaaaaaaa",
+        "univ:aaaaaaaaaaa",
+        "univ:aaaaaaaaaaa",
+        "univ:aaaaaaaaaaa",
+        "univ:aaaaaaaaaaa",
+        "univ:aaaaaaaaaaa",
+        "univ:aaaaaaaaaaa",
+        "univ:aaaaaaaaaaa",
+        "univ:aaaaaaaaaaa",
+        "univ:aaaaaaaaaaa",
+        "univ:aaaaaaaaaaa",
+        "univ:aaaaaaaaaaa",
+        "univ:aaaaaaaaaaa",
+        "univ:aaaaaaaaaaa",
+        "univ:aaaaaaaaaaa",
+        "univ:aaaaaaaaaaa",
+        "univ:aaaaaaaaaaa",
+        "univ:aaaaaaaaaaa",
+        "univ:aaaaaaaaaaa",
+        "univ:aaaaaaaaaaa",
+        "univ:aaaaaaaaaaa",
+        "univ:aaaaaaaaaaa",
+        "univ:aaaaaaaaaaa",
+        "univ:aaaaaaaaaaa",
+        "univ:aaaaaaaaaaa"
+       ],
+       "projet": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+       "voeux": [
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+       ]
+      },
+      "propositions": [
+       {
+        "n": 1,
+        "champ": "specialite_bac_pro",
+        "type": "retrait",
+        "valeur": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "lies": {
+         "code_insee": "2A004"
+        }
+       },
+       {
+        "n": 2,
+        "champ": "specialite_bac_pro",
+        "type": "retrait",
+        "valeur": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "lies": {
+         "code_insee": "2A004"
+        }
+       },
+       {
+        "n": 3,
+        "champ": "specialite_bac_pro",
+        "type": "retrait",
+        "valeur": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "lies": {
+         "code_insee": "2A004"
+        }
+       }
+      ]
+     },
+     "reponses": {
+      "tour_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "items": [
+       {
+        "n": 3,
+        "reponse": "non"
+       },
+       {
+        "n": 3,
+        "reponse": "non"
+       },
+       {
+        "n": 3,
+        "reponse": "non"
+       }
+      ]
+     }
+    },
+    "classe": "gratuit",
+    "avec_billet": true,
+    "env": {
+     "ORIENTIA_MEMOIRE": "on",
+     "ORIENTIA_RELECTURE": "comptage"
+    }
+   },
+   "attendu": {
+    "done_memoire": true,
+    "lue": true,
+    "allumee": true,
+    "blocs_ecartes": [],
+    "blocs_lus": [
+     "allumee",
+     "liste_pleine",
+     "reprise",
+     "reponses"
+    ]
+   },
+   "taille": 5982,
+   "mesure_contrat": 5982
+  },
+  {
+   "id": "M-F12",
+   "cas": "4 échéances : bloc écarté seul",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "compte": {
+      "classe": "Terminale",
+      "voie": "Générale",
+      "classe_le": "2026-09-03"
+     },
+     "profil": {
+      "commune": {
+       "valeur": "Lyon",
+       "maj_le": "2026-11-12"
+      },
+      "specialites": [
+       {
+        "valeur": "mathematiques",
+        "maj_le": "2026-11-05"
+       },
+       {
+        "valeur": "nsi",
+        "maj_le": "2026-11-05"
+       }
+      ],
+      "interets": [
+       {
+        "valeur": "jeux vidéo",
+        "maj_le": "2026-11-12"
+       }
+      ],
+      "projet": {
+       "valeur": "développeur",
+       "maj_le": "2026-11-12"
+      }
+     },
+     "liste": [
+      "mm:0900816N1CXR",
+      "mm:0900816NWNGL",
+      "mm:0900816NXK8P",
+      "mm:0900820S3JVP",
+      "mm:0900820S5RJ8",
+      "mm:0900820SRD2N",
+      "mm:0900820SUW6R",
+      "mm:0900820SV72L",
+      "psup:10001",
+      "psup:10002",
+      "psup:10003",
+      "psup:10005",
+      "psup:10007",
+      "psup:10008",
+      "psup:10011",
+      "psup:10012",
+      "psup_app:10010",
+      "psup_app:10019",
+      "psup_app:10020",
+      "psup_app:10057",
+      "psup_app:10058",
+      "psup_app:10077",
+      "psup_app:10080",
+      "psup_app:10081",
+      "univ:d00d02afede",
+      "univ:d01537c23db",
+      "univ:d02ab0485d0",
+      "univ:d06fd14f42b",
+      "univ:d076168d664",
+      "univ:d07708cf205"
+     ],
+     "liste_pleine": false,
+     "resumes": [
+      {
+       "date": "2026-11-12",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-11",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-10",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-09",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-08",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      }
+     ],
+     "echeances": [
+      {
+       "id": "parcoursup-voeux-fin-2027",
+       "date": "2027-03-11",
+       "libelle": "Dernier jour pour formuler vos vœux sur Parcoursup",
+       "source": "calendrier officiel Parcoursup 2027"
+      },
+      {
+       "id": "parcoursup-voeux-fin-2027",
+       "date": "2027-03-11",
+       "libelle": "Dernier jour pour formuler vos vœux sur Parcoursup",
+       "source": "calendrier officiel Parcoursup 2027"
+      },
+      {
+       "id": "parcoursup-voeux-fin-2027",
+       "date": "2027-03-11",
+       "libelle": "Dernier jour pour formuler vos vœux sur Parcoursup",
+       "source": "calendrier officiel Parcoursup 2027"
+      },
+      {
+       "id": "parcoursup-voeux-fin-2027",
+       "date": "2027-03-11",
+       "libelle": "Dernier jour pour formuler vos vœux sur Parcoursup",
+       "source": "calendrier officiel Parcoursup 2027"
+      }
+     ],
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Lyon",
+       "code_insee": "69123",
+       "specialites": [
+        "mathematiques",
+        "nsi"
+       ]
+      },
+      "propositions": []
+     },
+     "reponses": {
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "items": [
+       {
+        "n": 1,
+        "reponse": "non"
+       }
+      ]
+     }
+    },
+    "classe": "gratuit",
+    "avec_billet": true,
+    "env": {
+     "ORIENTIA_MEMOIRE": "on",
+     "ORIENTIA_RELECTURE": "comptage"
+    }
+   },
+   "attendu": {
+    "done_memoire": true,
+    "lue": true,
+    "allumee": true,
+    "blocs_ecartes": [
+     {
+      "bloc": "echeances",
+      "motif": "trop_longs"
+     }
+    ],
+    "blocs_lus": [
+     "allumee",
+     "compte",
+     "profil",
+     "liste",
+     "liste_pleine",
+     "resumes",
+     "reprise",
+     "reponses"
+    ]
+   }
+  },
+  {
+   "id": "M-F12b",
+   "cas": "date d'échéance mal formée : bloc écarté seul",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "compte": {
+      "classe": "Terminale",
+      "voie": "Générale",
+      "classe_le": "2026-09-03"
+     },
+     "profil": {
+      "commune": {
+       "valeur": "Lyon",
+       "maj_le": "2026-11-12"
+      },
+      "specialites": [
+       {
+        "valeur": "mathematiques",
+        "maj_le": "2026-11-05"
+       },
+       {
+        "valeur": "nsi",
+        "maj_le": "2026-11-05"
+       }
+      ],
+      "interets": [
+       {
+        "valeur": "jeux vidéo",
+        "maj_le": "2026-11-12"
+       }
+      ],
+      "projet": {
+       "valeur": "développeur",
+       "maj_le": "2026-11-12"
+      }
+     },
+     "liste": [
+      "mm:0900816N1CXR",
+      "mm:0900816NWNGL",
+      "mm:0900816NXK8P",
+      "mm:0900820S3JVP",
+      "mm:0900820S5RJ8",
+      "mm:0900820SRD2N",
+      "mm:0900820SUW6R",
+      "mm:0900820SV72L",
+      "psup:10001",
+      "psup:10002",
+      "psup:10003",
+      "psup:10005",
+      "psup:10007",
+      "psup:10008",
+      "psup:10011",
+      "psup:10012",
+      "psup_app:10010",
+      "psup_app:10019",
+      "psup_app:10020",
+      "psup_app:10057",
+      "psup_app:10058",
+      "psup_app:10077",
+      "psup_app:10080",
+      "psup_app:10081",
+      "univ:d00d02afede",
+      "univ:d01537c23db",
+      "univ:d02ab0485d0",
+      "univ:d06fd14f42b",
+      "univ:d076168d664",
+      "univ:d07708cf205"
+     ],
+     "liste_pleine": false,
+     "resumes": [
+      {
+       "date": "2026-11-12",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-11",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-10",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-09",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-08",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      }
+     ],
+     "echeances": [
+      {
+       "id": "parcoursup-voeux-fin-2027",
+       "date": "2027-3-11",
+       "libelle": "Dernier jour pour formuler vos vœux sur Parcoursup",
+       "source": "calendrier officiel Parcoursup 2027"
+      }
+     ],
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Lyon",
+       "code_insee": "69123",
+       "specialites": [
+        "mathematiques",
+        "nsi"
+       ]
+      },
+      "propositions": []
+     },
+     "reponses": {
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "items": [
+       {
+        "n": 1,
+        "reponse": "non"
+       }
+      ]
+     }
+    },
+    "classe": "gratuit",
+    "avec_billet": true,
+    "env": {
+     "ORIENTIA_MEMOIRE": "on",
+     "ORIENTIA_RELECTURE": "comptage"
+    }
+   },
+   "attendu": {
+    "done_memoire": true,
+    "lue": true,
+    "allumee": true,
+    "blocs_ecartes": [
+     {
+      "bloc": "echeances",
+      "motif": "forme"
+     }
+    ],
+    "blocs_lus": [
+     "allumee",
+     "compte",
+     "profil",
+     "liste",
+     "liste_pleine",
+     "resumes",
+     "reprise",
+     "reponses"
+    ]
+   }
+  },
+  {
+   "id": "M-F13",
+   "cas": "`psup_app:10010` accepté ; `univ:abc def` hors motif : identifiant refusé, nommé",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "compte": {
+      "classe": "Terminale",
+      "voie": "Générale",
+      "classe_le": "2026-09-03"
+     },
+     "profil": {
+      "commune": {
+       "valeur": "Lyon",
+       "maj_le": "2026-11-12"
+      },
+      "specialites": [
+       {
+        "valeur": "mathematiques",
+        "maj_le": "2026-11-05"
+       },
+       {
+        "valeur": "nsi",
+        "maj_le": "2026-11-05"
+       }
+      ],
+      "interets": [
+       {
+        "valeur": "jeux vidéo",
+        "maj_le": "2026-11-12"
+       }
+      ],
+      "projet": {
+       "valeur": "développeur",
+       "maj_le": "2026-11-12"
+      }
+     },
+     "liste": [
+      "psup_app:10010",
+      "univ:abc def"
+     ],
+     "liste_pleine": false,
+     "resumes": [
+      {
+       "date": "2026-11-12",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-11",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-10",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-09",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      },
+      {
+       "date": "2026-11-08",
+       "texte": "Cherchait un BUT informatique près de Lyon."
+      }
+     ],
+     "echeances": [
+      {
+       "id": "parcoursup-voeux-fin-2027",
+       "date": "2027-03-11",
+       "libelle": "Dernier jour pour formuler vos vœux sur Parcoursup",
+       "source": "calendrier officiel Parcoursup 2027"
+      }
+     ],
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Lyon",
+       "code_insee": "69123",
+       "specialites": [
+        "mathematiques",
+        "nsi"
+       ]
+      },
+      "propositions": []
+     },
+     "reponses": {
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "items": [
+       {
+        "n": 1,
+        "reponse": "non"
+       }
+      ]
+     }
+    },
+    "classe": "gratuit",
+    "avec_billet": true,
+    "env": {
+     "ORIENTIA_MEMOIRE": "on",
+     "ORIENTIA_RELECTURE": "comptage"
+    }
+   },
+   "attendu": {
+    "done_memoire": true,
+    "lue": true,
+    "allumee": true,
+    "blocs_ecartes": [
+     {
+      "bloc": "liste",
+      "motif": "forme"
+     }
+    ],
+    "blocs_lus": [
+     "allumee",
+     "compte",
+     "profil",
+     "liste",
+     "liste_pleine",
+     "resumes",
+     "echeances",
+     "reprise",
+     "reponses"
+    ],
+    "liste_lue": [
+     "psup_app:10010"
+    ]
+   }
+  },
+  {
+   "id": "M-F14",
+   "cas": "`allumee` absent : éteinte, `reprise` seule, `profil` ignoré",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "profil": {
+      "commune": {
+       "valeur": "Lyon",
+       "maj_le": "2026-11-12"
+      },
+      "specialites": [
+       {
+        "valeur": "mathematiques",
+        "maj_le": "2026-11-05"
+       },
+       {
+        "valeur": "nsi",
+        "maj_le": "2026-11-05"
+       }
+      ],
+      "interets": [
+       {
+        "valeur": "jeux vidéo",
+        "maj_le": "2026-11-12"
+       }
+      ],
+      "projet": {
+       "valeur": "développeur",
+       "maj_le": "2026-11-12"
+      }
+     },
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Lyon",
+       "code_insee": "69123",
+       "specialites": [
+        "mathematiques",
+        "nsi"
+       ]
+      },
+      "propositions": []
+     }
+    },
+    "classe": "gratuit",
+    "avec_billet": true,
+    "env": {
+     "ORIENTIA_MEMOIRE": "on",
+     "ORIENTIA_RELECTURE": "comptage"
+    }
+   },
+   "attendu": {
+    "done_memoire": true,
+    "lue": true,
+    "allumee": false,
+    "blocs_ecartes": [
+     {
+      "bloc": "allumee",
+      "motif": "forme"
+     },
+     {
+      "bloc": "profil",
+      "motif": "forme"
+     }
+    ],
+    "blocs_lus": [
+     "reprise"
+    ]
+   }
+  },
+  {
+   "id": "M-F14b",
+   "cas": "`allumee` vaut \"oui\" : éteinte",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": "oui",
+     "profil": {
+      "commune": {
+       "valeur": "Lyon",
+       "maj_le": "2026-11-12"
+      },
+      "specialites": [
+       {
+        "valeur": "mathematiques",
+        "maj_le": "2026-11-05"
+       },
+       {
+        "valeur": "nsi",
+        "maj_le": "2026-11-05"
+       }
+      ],
+      "interets": [
+       {
+        "valeur": "jeux vidéo",
+        "maj_le": "2026-11-12"
+       }
+      ],
+      "projet": {
+       "valeur": "développeur",
+       "maj_le": "2026-11-12"
+      }
+     },
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Lyon",
+       "code_insee": "69123",
+       "specialites": [
+        "mathematiques",
+        "nsi"
+       ]
+      },
+      "propositions": []
+     }
+    },
+    "classe": "gratuit",
+    "avec_billet": true,
+    "env": {
+     "ORIENTIA_MEMOIRE": "on",
+     "ORIENTIA_RELECTURE": "comptage"
+    }
+   },
+   "attendu": {
+    "done_memoire": true,
+    "lue": true,
+    "allumee": false,
+    "blocs_ecartes": [
+     {
+      "bloc": "allumee",
+      "motif": "forme"
+     },
+     {
+      "bloc": "profil",
+      "motif": "forme"
+     }
+    ],
+    "blocs_lus": [
+     "reprise"
+    ]
+   }
+  },
+  {
+   "id": "M-F14c",
+   "cas": "`allumee` faux avec un bloc `profil` : `profil` ignoré, nommé",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": false,
+     "profil": {
+      "commune": {
+       "valeur": "Lyon",
+       "maj_le": "2026-11-12"
+      },
+      "specialites": [
+       {
+        "valeur": "mathematiques",
+        "maj_le": "2026-11-05"
+       },
+       {
+        "valeur": "nsi",
+        "maj_le": "2026-11-05"
+       }
+      ],
+      "interets": [
+       {
+        "valeur": "jeux vidéo",
+        "maj_le": "2026-11-12"
+       }
+      ],
+      "projet": {
+       "valeur": "développeur",
+       "maj_le": "2026-11-12"
+      }
+     },
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Lyon",
+       "code_insee": "69123",
+       "specialites": [
+        "mathematiques",
+        "nsi"
+       ]
+      },
+      "propositions": []
+     }
+    },
+    "classe": "gratuit",
+    "avec_billet": true,
+    "env": {
+     "ORIENTIA_MEMOIRE": "on",
+     "ORIENTIA_RELECTURE": "comptage"
+    }
+   },
+   "attendu": {
+    "done_memoire": true,
+    "lue": true,
+    "allumee": false,
+    "blocs_ecartes": [
+     {
+      "bloc": "profil",
+      "motif": "forme"
+     }
+    ],
+    "blocs_lus": [
+     "allumee",
+     "reprise"
+    ]
+   }
+  }
+ ],
+ "correspondance": {
+  "classes": [
+   {
+    "classe": "Seconde",
+    "niveau_actuel": "seconde",
+    "statut": "lyceen"
+   },
+   {
+    "classe": "Première",
+    "niveau_actuel": "premiere",
+    "statut": "lyceen"
+   },
+   {
+    "classe": "Terminale",
+    "niveau_actuel": "terminale",
+    "statut": "lyceen"
+   },
+   {
+    "classe": "BTS",
+    "niveau_actuel": null,
+    "statut": "etudiant"
+   },
+   {
+    "classe": "BUT",
+    "niveau_actuel": null,
+    "statut": "etudiant"
+   },
+   {
+    "classe": "Prépa",
+    "niveau_actuel": null,
+    "statut": "etudiant"
+   },
+   {
+    "classe": "Licence 1",
+    "niveau_actuel": "bac+1",
+    "statut": "etudiant"
+   },
+   {
+    "classe": "Licence 2",
+    "niveau_actuel": "bac+2",
+    "statut": "etudiant"
+   },
+   {
+    "classe": "Licence 3",
+    "niveau_actuel": "bac+3",
+    "statut": "etudiant"
+   },
+   {
+    "classe": "Master 1",
+    "niveau_actuel": "bac+4",
+    "statut": "etudiant"
+   },
+   {
+    "classe": "Master 2",
+    "niveau_actuel": "bac+5",
+    "statut": "etudiant"
+   },
+   {
+    "classe": "Autre",
+    "niveau_actuel": null,
+    "statut": null
+   }
+  ],
+  "voies": [
+   {
+    "voie": "Générale et technologique",
+    "voie_bac": null
+   },
+   {
+    "voie": "Professionnelle",
+    "voie_bac": "professionnelle"
+   },
+   {
+    "voie": "Générale",
+    "voie_bac": "generale"
+   },
+   {
+    "voie": "Technologique",
+    "voie_bac": null
+   },
+   {
+    "voie": "Sciences et techno",
+    "voie_bac": null
+   },
+   {
+    "voie": "Santé",
+    "voie_bac": null
+   },
+   {
+    "voie": "Droit",
+    "voie_bac": null
+   },
+   {
+    "voie": "Économie, gestion",
+    "voie_bac": null
+   },
+   {
+    "voie": "Lettres, langues",
+    "voie_bac": null
+   },
+   {
+    "voie": "Sciences humaines",
+    "voie_bac": null
+   },
+   {
+    "voie": "Arts",
+    "voie_bac": null
+   },
+   {
+    "voie": "Autre",
+    "voie_bac": null
+   }
+  ]
+ },
+ "libelles": {
+  "statut": {
+   "lyceen": "lycéen",
+   "etudiant": "étudiant",
+   "parent": "parent",
+   "reorientation": "en réorientation"
+  },
+  "niveau_actuel": {
+   "seconde": "seconde",
+   "premiere": "première",
+   "terminale": "terminale",
+   "bac_obtenu": "bac obtenu",
+   "bac+1": "1re année après le bac",
+   "bac+2": "2e année après le bac",
+   "bac+3": "3e année après le bac",
+   "bac+4": "4e année après le bac",
+   "bac+5": "5e année après le bac"
+  },
+  "voie_bac": {
+   "generale": "bac général",
+   "sti2d": "bac STI2D",
+   "st2s": "bac ST2S",
+   "stmg": "bac STMG",
+   "stl": "bac STL",
+   "std2a": "bac STD2A",
+   "stav": "bac STAV",
+   "sthr": "bac STHR",
+   "s2tmd": "bac S2TMD",
+   "professionnelle": "bac professionnel"
+  },
+  "specialites": {
+   "mathematiques": "mathématiques",
+   "physique_chimie": "physique-chimie",
+   "svt": "SVT",
+   "nsi": "NSI",
+   "ses": "SES",
+   "hggsp": "HGGSP",
+   "hlp": "HLP",
+   "llcer": "LLCER",
+   "llca": "LLCA",
+   "sciences_ingenieur": "sciences de l'ingénieur",
+   "biologie_ecologie": "biologie-écologie",
+   "arts": "arts",
+   "eppcs": "EPPCS",
+   "maths_complementaires": "maths complémentaires",
+   "maths_expertes": "maths expertes"
+  },
+  "budget": {
+   "serre": "budget serré",
+   "moyen": "budget moyen",
+   "indifferent": "budget sans contrainte"
+  },
+  "alternance": {
+   "souhaitee": "alternance souhaitée",
+   "indifferente": "alternance indifférente",
+   "exclue": "alternance exclue"
+  },
+  "pret_a_partir": {
+   "true": "prêt à partir loin",
+   "false": "rester près de chez soi"
+  }
+ },
+ "depart": [
+  {
+   "id": "M-P1",
+   "cas": "état perdu : `reprise.profil` (Lyon) l'emporte sur `profil` plus récent (Paris)",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "profil": {
+      "commune": {
+       "valeur": "Paris",
+       "maj_le": "2026-11-13"
+      }
+     },
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Lyon",
+       "code_insee": "69123"
+      },
+      "propositions": []
+     }
+    },
+    "etat": null,
+    "aujourd_hui": "2026-11-14"
+   },
+   "attendu": {
+    "depart": "reprise",
+    "profil_depart": {
+     "commune": "Lyon"
+    },
+    "sources": {
+     "commune": "reprise"
+    }
+   },
+   "lot": "M2"
+  },
+  {
+   "id": "M-P2",
+   "cas": "classe du compte (Licence 1, 03/09/2026) plus récente que `niveau_actuel` (terminale, 10/06)",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "compte": {
+      "classe": "Licence 1",
+      "voie": "Sciences et techno",
+      "classe_le": "2026-09-03"
+     },
+     "profil": {
+      "niveau_actuel": {
+       "valeur": "terminale",
+       "maj_le": "2026-06-10"
+      }
+     }
+    },
+    "etat": null,
+    "aujourd_hui": "2026-11-14"
+   },
+   "attendu": {
+    "depart": "memoire",
+    "profil_depart": {
+     "niveau_actuel": "bac+1",
+     "statut": "etudiant"
+    },
+    "sources": {
+     "niveau_actuel": "memoire",
+     "statut": "memoire"
+    }
+   },
+   "lot": "M2"
+  },
+  {
+   "id": "M-P3",
+   "cas": "`niveau_actuel` du 10/06/2026, compte absent, le 14/11/2026 : vieilli, champ vide",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "profil": {
+      "niveau_actuel": {
+       "valeur": "terminale",
+       "maj_le": "2026-06-10"
+      }
+     }
+    },
+    "etat": null,
+    "aujourd_hui": "2026-11-14"
+   },
+   "attendu": {
+    "depart": "memoire",
+    "profil_depart": {},
+    "sources": {}
+   },
+   "lot": "M2"
+  },
+  {
+   "id": "M-P3b",
+   "cas": "complément moteur (4.3) : reprise d'une conversation de juin rouverte en novembre, ni niveau, ni statut, ni vœux ; la commune reste",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "reprise": {
+      "le": "2026-06-12T10:00:00Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Lyon",
+       "code_insee": "69123",
+       "niveau_actuel": "terminale",
+       "statut": "lyceen",
+       "voeux": [
+        "BUT info"
+       ]
+      },
+      "propositions": []
+     }
+    },
+    "etat": null,
+    "aujourd_hui": "2026-11-14"
+   },
+   "attendu": {
+    "depart": "reprise",
+    "profil_depart": {
+     "commune": "Lyon"
+    },
+    "sources": {
+     "commune": "reprise"
+    }
+   },
+   "lot": "M2"
+  },
+  {
+   "id": "M-P3c",
+   "cas": "complément moteur (4.3) : un vœu de juin vieilli, celui d'octobre gardé ; `projet` ne vieillit pas",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "profil": {
+      "voeux": [
+       {
+        "valeur": "PASS à Lyon",
+        "maj_le": "2026-06-01"
+       },
+       {
+        "valeur": "BUT info",
+        "maj_le": "2026-10-02"
+       }
+      ],
+      "projet": {
+       "valeur": "développeur",
+       "maj_le": "2026-03-01"
+      }
+     }
+    },
+    "etat": null,
+    "aujourd_hui": "2026-11-14"
+   },
+   "attendu": {
+    "depart": "memoire",
+    "profil_depart": {
+     "voeux": [
+      "BUT info"
+     ],
+     "projet": "développeur"
+    },
+    "sources": {
+     "voeux": "memoire",
+     "projet": "memoire"
+    }
+   },
+   "lot": "M2"
+  },
+  {
+   "id": "M-O2",
+   "cas": "état perdu, reprise absente, profil vide (après un oubli), Terminale au compte",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "compte": {
+      "classe": "Terminale",
+      "voie": "Technologique",
+      "classe_le": "2026-09-03"
+     },
+     "profil": {}
+    },
+    "etat": null,
+    "aujourd_hui": "2026-11-14"
+   },
+   "attendu": {
+    "depart": "memoire",
+    "profil_depart": {
+     "niveau_actuel": "terminale",
+     "statut": "lyceen"
+    },
+    "sources": {
+     "niveau_actuel": "memoire",
+     "statut": "memoire"
+    }
+   },
+   "lot": "M2"
+  },
+  {
+   "id": "M-C4",
+   "cas": "état vivant (Lyon), `reprise.tour_id` = dernier tour servi, le site y a mis Bordeaux (oui donné dans B) : règle 2, départ Bordeaux",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Bordeaux",
+       "code_insee": "33063"
+      },
+      "propositions": []
+     }
+    },
+    "etat": {
+     "profil": {
+      "commune": "Lyon",
+      "code_insee": "69123"
+     },
+     "dernier_tour": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+     "propositions": [],
+     "sources": {
+      "commune": "memoire"
+     }
+    },
+    "aujourd_hui": "2026-11-14"
+   },
+   "attendu": {
+    "depart": "reprise",
+    "profil_depart": {
+     "commune": "Bordeaux"
+    },
+    "sources": {
+     "commune": "reprise"
+    },
+    "en_attente": []
+   },
+   "lot": "M2"
+  },
+  {
+   "id": "M-C3",
+   "cas": "état vivant, reprise d'un tour plus ancien (envoi de N perdu) portant la correction Paris : règle 3, l'état l'emporte, `depart = etat`",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourMAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Paris",
+       "code_insee": "75056"
+      },
+      "propositions": []
+     }
+    },
+    "etat": {
+     "profil": {
+      "commune": "Lyon",
+      "code_insee": "69123"
+     },
+     "dernier_tour": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+     "propositions": [],
+     "sources": {
+      "commune": "memoire"
+     }
+    },
+    "aujourd_hui": "2026-11-14"
+   },
+   "attendu": {
+    "depart": "etat",
+    "profil_depart": {
+     "commune": "Lyon"
+    },
+    "sources": {
+     "commune": "memoire"
+    }
+   },
+   "lot": "M2"
+  },
+  {
+   "id": "M-C3b",
+   "cas": "M-C3, tour N+2 : la reprise de N+1 arrive, porte Paris : règle 2, départ Paris",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Paris",
+       "code_insee": "75056"
+      },
+      "propositions": []
+     }
+    },
+    "etat": {
+     "profil": {
+      "commune": "Lyon",
+      "code_insee": "69123"
+     },
+     "dernier_tour": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+     "propositions": [],
+     "sources": {
+      "commune": "memoire"
+     }
+    },
+    "aujourd_hui": "2026-11-14"
+   },
+   "attendu": {
+    "depart": "reprise",
+    "profil_depart": {
+     "commune": "Paris"
+    },
+    "sources": {
+     "commune": "reprise"
+    }
+   },
+   "lot": "M2"
+  },
+  {
+   "id": "M-PR21",
+   "cas": "règle 3, `reponses = {tour N, [{1, non}]}` : la proposition n'est plus en attente, rien n'est écrit",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "reponses": {
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "items": [
+       {
+        "n": 1,
+        "reponse": "non"
+       }
+      ]
+     }
+    },
+    "etat": {
+     "profil": {
+      "commune": "Lyon",
+      "code_insee": "69123"
+     },
+     "dernier_tour": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+     "propositions": [
+      {
+       "n": 1,
+       "champ": "commune",
+       "type": "modif",
+       "valeur": "Bordeaux",
+       "lies": {
+        "code_insee": "33063"
+       }
+      }
+     ],
+     "sources": {
+      "commune": "memoire"
+     }
+    },
+    "aujourd_hui": "2026-11-14"
+   },
+   "attendu": {
+    "depart": "etat",
+    "profil_depart": {
+     "commune": "Lyon"
+    },
+    "sources": {
+     "commune": "memoire"
+    },
+    "en_attente": []
+   },
+   "lot": "M2"
+  },
+  {
+   "id": "M-PR22",
+   "cas": "règle 3, `reponses = {tour N, [{1, oui}]}` sur Bordeaux : départ Bordeaux, plus en attente",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "reponses": {
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "items": [
+       {
+        "n": 1,
+        "reponse": "oui"
+       }
+      ]
+     }
+    },
+    "etat": {
+     "profil": {
+      "commune": "Lyon",
+      "code_insee": "69123"
+     },
+     "dernier_tour": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+     "propositions": [
+      {
+       "n": 1,
+       "champ": "commune",
+       "type": "modif",
+       "valeur": "Bordeaux",
+       "lies": {
+        "code_insee": "33063"
+       }
+      }
+     ],
+     "sources": {
+      "commune": "memoire"
+     }
+    },
+    "aujourd_hui": "2026-11-14"
+   },
+   "attendu": {
+    "depart": "etat",
+    "profil_depart": {
+     "commune": "Bordeaux"
+    },
+    "sources": {
+     "commune": "memoire"
+    },
+    "en_attente": []
+   },
+   "lot": "M2"
+  },
+  {
+   "id": "M-PR17",
+   "cas": "état vivant, reprise d'un tour plus ancien : la proposition de N vient de l'état, en attente",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourMAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Lyon",
+       "code_insee": "69123"
+      },
+      "propositions": []
+     }
+    },
+    "etat": {
+     "profil": {
+      "commune": "Lyon",
+      "code_insee": "69123"
+     },
+     "dernier_tour": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+     "propositions": [
+      {
+       "n": 1,
+       "champ": "commune",
+       "type": "modif",
+       "valeur": "Bordeaux",
+       "lies": {
+        "code_insee": "33063"
+       }
+      }
+     ],
+     "sources": {
+      "commune": "memoire"
+     }
+    },
+    "aujourd_hui": "2026-11-14"
+   },
+   "attendu": {
+    "depart": "etat",
+    "profil_depart": {
+     "commune": "Lyon"
+    },
+    "sources": {
+     "commune": "memoire"
+    },
+    "en_attente": [
+     {
+      "n": 1,
+      "champ": "commune",
+      "type": "modif",
+      "valeur": "Bordeaux",
+      "lies": {
+       "code_insee": "33063"
+      }
+     }
+    ]
+   },
+   "lot": "M2"
+  },
+  {
+   "id": "M-PR13",
+   "cas": "état vivant, Oui au bouton appliqué par le site à la reprise du dernier tour (Bordeaux, proposition retirée) : règle 2, départ Bordeaux, rien en attente",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": true,
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Bordeaux",
+       "code_insee": "33063"
+      },
+      "propositions": []
+     },
+     "reponses": {
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "items": [
+       {
+        "n": 1,
+        "reponse": "oui"
+       }
+      ]
+     }
+    },
+    "etat": {
+     "profil": {
+      "commune": "Lyon",
+      "code_insee": "69123"
+     },
+     "dernier_tour": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+     "propositions": [
+      {
+       "n": 1,
+       "champ": "commune",
+       "type": "modif",
+       "valeur": "Bordeaux",
+       "lies": {
+        "code_insee": "33063"
+       }
+      }
+     ],
+     "sources": {
+      "commune": "memoire"
+     }
+    },
+    "aujourd_hui": "2026-11-14"
+   },
+   "attendu": {
+    "depart": "reprise",
+    "profil_depart": {
+     "commune": "Bordeaux"
+    },
+    "sources": {
+     "commune": "reprise"
+    },
+    "en_attente": []
+   },
+   "lot": "M2"
+  },
+  {
+   "id": "M-R2",
+   "cas": "mémoire éteinte, `reprise` seule (état perdu) : départ = reprise, rien du compte",
+   "entree": {
+    "memoire": {
+     "v": 1,
+     "allumee": false,
+     "reprise": {
+      "le": "2026-11-14T15:02:11Z",
+      "tour_id": "tourNAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "profil": {
+       "commune": "Lyon",
+       "code_insee": "69123"
+      },
+      "propositions": []
+     }
+    },
+    "etat": null,
+    "aujourd_hui": "2026-11-14"
+   },
+   "attendu": {
+    "depart": "reprise",
+    "profil_depart": {
+     "commune": "Lyon"
+    },
+    "sources": {
+     "commune": "reprise"
+    }
+   },
+   "lot": "M2"
+  }
+ ],
+ "propositions": [
+  {
+   "id": "M-PR1",
+   "cas": "case remplie, autre valeur : proposition, rien d'écrit",
+   "communes": {
+    "lyon": "69123",
+    "bordeaux": "33063",
+    "paris": "75056",
+    "toulouse": "31555"
+   },
+   "lot": "M2",
+   "depart": {
+    "profil": {
+     "commune": "Lyon",
+     "code_insee": "69123"
+    },
+    "sources": {
+     "commune": "memoire",
+     "code_insee": "memoire"
+    }
+   },
+   "tours": [
+    {
+     "message": "j'ai déménagé à Bordeaux, quelles écoles d'ingé ?",
+     "appels": [
+      {
+       "commune": "Bordeaux"
+      }
+     ],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [],
+      "propositions": [
+       {
+        "n": 1,
+        "champ": "commune",
+        "type": "modif",
+        "valeur": "Bordeaux",
+        "lies": {
+         "code_insee": "33063"
+        }
+       }
+      ],
+      "journal": [
+       "proposition_faite"
+      ],
+      "profil": {
+       "commune": "Lyon"
+      },
+      "textes": [
+       "Pas enregistré : il faut l'accord de l'élève. Ce que tu savais : Lyon. Ce qu'il dit : Bordeaux."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "M-J1",
+   "cas": "« j'ai déménagé à Bordeaux », Lyon au départ (= M-PR1, forme de 8.3)",
+   "communes": {
+    "lyon": "69123",
+    "bordeaux": "33063",
+    "paris": "75056",
+    "toulouse": "31555"
+   },
+   "lot": "M2",
+   "depart": {
+    "profil": {
+     "commune": "Lyon",
+     "code_insee": "69123"
+    },
+    "sources": {
+     "commune": "memoire",
+     "code_insee": "memoire"
+    }
+   },
+   "tours": [
+    {
+     "message": "j'ai déménagé à Bordeaux, quelles écoles d'ingé ?",
+     "appels": [
+      {
+       "commune": "Bordeaux"
+      }
+     ],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [],
+      "propositions": [
+       {
+        "n": 1,
+        "champ": "commune",
+        "type": "modif",
+        "valeur": "Bordeaux",
+        "lies": {
+         "code_insee": "33063"
+        }
+       }
+      ],
+      "journal": [
+       "proposition_faite"
+      ],
+      "profil": {
+       "commune": "Lyon"
+      },
+      "textes": [
+       "Pas enregistré : il faut l'accord de l'élève. Ce que tu savais : Lyon. Ce qu'il dit : Bordeaux."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "M-PR2",
+   "cas": "même valeur (casse) : rien",
+   "communes": {
+    "lyon": "69123",
+    "bordeaux": "33063",
+    "paris": "75056",
+    "toulouse": "31555"
+   },
+   "lot": "M2",
+   "depart": {
+    "profil": {
+     "commune": "Lyon",
+     "code_insee": "69123"
+    },
+    "sources": {
+     "commune": "memoire",
+     "code_insee": "memoire"
+    }
+   },
+   "tours": [
+    {
+     "message": "je suis à lyon",
+     "appels": [
+      {
+       "commune": "lyon"
+      }
+     ],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [],
+      "propositions": [],
+      "journal": [],
+      "profil": {
+       "commune": "Lyon"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "M-J4",
+   "cas": "l'appel redonne la valeur connue : rien",
+   "communes": {
+    "lyon": "69123",
+    "bordeaux": "33063",
+    "paris": "75056",
+    "toulouse": "31555"
+   },
+   "lot": "M2",
+   "depart": {
+    "profil": {
+     "interets": [
+      "maths"
+     ]
+    },
+    "sources": {
+     "interets": "memoire"
+    }
+   },
+   "tours": [
+    {
+     "message": "j'aime les maths",
+     "appels": [
+      {
+       "interets": [
+        "Maths"
+       ]
+      }
+     ],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [],
+      "propositions": [],
+      "journal": [],
+      "profil": {
+       "interets": [
+        "maths"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "M-PR3",
+   "cas": "case vide : écrite directement",
+   "communes": {
+    "lyon": "69123",
+    "bordeaux": "33063",
+    "paris": "75056",
+    "toulouse": "31555"
+   },
+   "lot": "M2",
+   "depart": {
+    "profil": {},
+    "sources": {}
+   },
+   "tours": [
+    {
+     "message": "je veux être développeur",
+     "appels": [
+      {
+       "projet": "développeur"
+      }
+     ],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [
+       {
+        "champ": "projet",
+        "type": "ajout",
+        "valeur": "développeur",
+        "avant": null,
+        "avant_de": null,
+        "confirme": null
+       }
+      ],
+      "propositions": [],
+      "journal": [],
+      "profil": {
+       "projet": "développeur"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "M-PR3b",
+   "cas": "plusieurs appels sur la même case vide dans le tour : le dernier compte, une seule entrée",
+   "communes": {
+    "lyon": "69123",
+    "bordeaux": "33063",
+    "paris": "75056",
+    "toulouse": "31555"
+   },
+   "lot": "M2",
+   "depart": {
+    "profil": {},
+    "sources": {}
+   },
+   "tours": [
+    {
+     "message": "développeur, enfin plutôt data scientist",
+     "appels": [
+      {
+       "projet": "développeur"
+      },
+      {
+       "projet": "data scientist"
+      }
+     ],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [
+       {
+        "champ": "projet",
+        "type": "ajout",
+        "valeur": "data scientist",
+        "avant": null,
+        "avant_de": null,
+        "confirme": null
+       }
+      ],
+      "propositions": [],
+      "journal": [],
+      "profil": {
+       "projet": "data scientist"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "M-PR4",
+   "cas": "`oublier` d'un élément, d'un champ entier, et d'une case vide",
+   "communes": {
+    "lyon": "69123",
+    "bordeaux": "33063",
+    "paris": "75056",
+    "toulouse": "31555"
+   },
+   "lot": "M2",
+   "depart": {
+    "profil": {
+     "interets": [
+      "maths",
+      "médecine"
+     ],
+     "commune": "Lyon",
+     "code_insee": "69123"
+    },
+    "sources": {
+     "interets": "memoire",
+     "commune": "memoire",
+     "code_insee": "memoire"
+    }
+   },
+   "tours": [
+    {
+     "message": "plus médecine, et oublie ma ville",
+     "appels": [
+      {
+       "oublier": [
+        "interets:médecine",
+        "commune",
+        "projet"
+       ]
+      }
+     ],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [],
+      "propositions": [
+       {
+        "n": 1,
+        "champ": "interets",
+        "type": "retrait",
+        "valeur": "médecine"
+       },
+       {
+        "n": 2,
+        "champ": "commune",
+        "type": "retrait",
+        "valeur": null
+       }
+      ],
+      "journal": [
+       "proposition_faite",
+       "proposition_faite"
+      ],
+      "profil": {
+       "interets": [
+        "maths",
+        "médecine"
+       ],
+       "commune": "Lyon"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "M-J2",
+   "cas": "« finalement plus médecine » : proposition de retrait",
+   "communes": {
+    "lyon": "69123",
+    "bordeaux": "33063",
+    "paris": "75056",
+    "toulouse": "31555"
+   },
+   "lot": "M2",
+   "depart": {
+    "profil": {
+     "interets": [
+      "maths",
+      "médecine"
+     ]
+    },
+    "sources": {
+     "interets": "memoire"
+    }
+   },
+   "tours": [
+    {
+     "message": "finalement plus médecine",
+     "appels": [
+      {
+       "oublier": [
+        "interets:médecine"
+       ]
+      }
+     ],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [],
+      "propositions": [
+       {
+        "n": 1,
+        "champ": "interets",
+        "type": "retrait",
+        "valeur": "médecine"
+       }
+      ],
+      "journal": [
+       "proposition_faite"
+      ],
+      "profil": {
+       "interets": [
+        "maths",
+        "médecine"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "M-PR5",
+   "cas": "oui écrit après une proposition : écrit, `confirme: ecrit`",
+   "communes": {
+    "lyon": "69123",
+    "bordeaux": "33063",
+    "paris": "75056",
+    "toulouse": "31555"
+   },
+   "lot": "M2",
+   "depart": {
+    "profil": {
+     "commune": "Lyon",
+     "code_insee": "69123"
+    },
+    "sources": {
+     "commune": "memoire",
+     "code_insee": "memoire"
+    }
+   },
+   "tours": [
+    {
+     "message": "j'ai déménagé à Bordeaux, quelles écoles d'ingé ?",
+     "appels": [
+      {
+       "commune": "Bordeaux"
+      }
+     ],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [],
+      "propositions": [
+       {
+        "n": 1,
+        "champ": "commune",
+        "type": "modif",
+        "valeur": "Bordeaux",
+        "lies": {
+         "code_insee": "33063"
+        }
+       }
+      ],
+      "journal": [
+       "proposition_faite"
+      ],
+      "profil": {
+       "commune": "Lyon"
+      },
+      "textes": [
+       "Pas enregistré : il faut l'accord de l'élève. Ce que tu savais : Lyon. Ce qu'il dit : Bordeaux."
+      ]
+     }
+    },
+    {
+     "message": "oui",
+     "appels": [
+      {
+       "commune": "Bordeaux"
+      }
+     ],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [
+       {
+        "champ": "commune",
+        "type": "modif",
+        "valeur": "Bordeaux",
+        "lies": {
+         "code_insee": "33063"
+        },
+        "avant": "Lyon",
+        "avant_de": "memoire",
+        "confirme": "ecrit"
+       }
+      ],
+      "propositions": [],
+      "journal": [
+       "proposition_confirmee"
+      ],
+      "profil": {
+       "commune": "Bordeaux"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "M-J5",
+   "cas": "confirmation sur une valeur tenue de la reprise : `avant_de = reprise`",
+   "communes": {
+    "lyon": "69123",
+    "bordeaux": "33063",
+    "paris": "75056",
+    "toulouse": "31555"
+   },
+   "lot": "M2",
+   "depart": {
+    "profil": {
+     "commune": "Lyon",
+     "code_insee": "69123"
+    },
+    "sources": {
+     "commune": "reprise",
+     "code_insee": "reprise"
+    }
+   },
+   "tours": [
+    {
+     "message": "j'ai déménagé à Bordeaux, quelles écoles d'ingé ?",
+     "appels": [
+      {
+       "commune": "Bordeaux"
+      }
+     ],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [],
+      "propositions": [
+       {
+        "n": 1,
+        "champ": "commune",
+        "type": "modif",
+        "valeur": "Bordeaux",
+        "lies": {
+         "code_insee": "33063"
+        }
+       }
+      ],
+      "journal": [
+       "proposition_faite"
+      ],
+      "profil": {
+       "commune": "Lyon"
+      },
+      "textes": [
+       "Pas enregistré : il faut l'accord de l'élève. Ce que tu savais : Lyon. Ce qu'il dit : Bordeaux."
+      ]
+     }
+    },
+    {
+     "message": "oui",
+     "appels": [
+      {
+       "commune": "Bordeaux"
+      }
+     ],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [
+       {
+        "champ": "commune",
+        "type": "modif",
+        "valeur": "Bordeaux",
+        "lies": {
+         "code_insee": "33063"
+        },
+        "avant": "Lyon",
+        "avant_de": "reprise",
+        "confirme": "ecrit"
+       }
+      ],
+      "propositions": [],
+      "journal": [
+       "proposition_confirmee"
+      ],
+      "profil": {
+       "commune": "Bordeaux"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "M-PR6",
+   "cas": "oui écrit sans proposition préalable : proposition ordinaire",
+   "communes": {
+    "lyon": "69123",
+    "bordeaux": "33063",
+    "paris": "75056",
+    "toulouse": "31555"
+   },
+   "lot": "M2",
+   "depart": {
+    "profil": {
+     "commune": "Lyon",
+     "code_insee": "69123"
+    },
+    "sources": {
+     "commune": "memoire",
+     "code_insee": "memoire"
+    }
+   },
+   "tours": [
+    {
+     "message": "bonjour",
+     "appels": [],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [],
+      "propositions": [],
+      "journal": [],
+      "profil": {
+       "commune": "Lyon"
+      }
+     }
+    },
+    {
+     "message": "oui",
+     "appels": [
+      {
+       "commune": "Bordeaux"
+      }
+     ],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [],
+      "propositions": [
+       {
+        "n": 1,
+        "champ": "commune",
+        "type": "modif",
+        "valeur": "Bordeaux",
+        "lies": {
+         "code_insee": "33063"
+        }
+       }
+      ],
+      "journal": [
+       "proposition_faite"
+      ],
+      "profil": {
+       "commune": "Lyon"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "M-PR7",
+   "cas": "proposition non confirmée au tour suivant : abandonnée ; redemandée ensuite : déjà demandé",
+   "communes": {
+    "lyon": "69123",
+    "bordeaux": "33063",
+    "paris": "75056",
+    "toulouse": "31555"
+   },
+   "lot": "M2",
+   "depart": {
+    "profil": {
+     "commune": "Lyon",
+     "code_insee": "69123"
+    },
+    "sources": {
+     "commune": "memoire",
+     "code_insee": "memoire"
+    }
+   },
+   "tours": [
+    {
+     "message": "j'ai déménagé à Bordeaux, quelles écoles d'ingé ?",
+     "appels": [
+      {
+       "commune": "Bordeaux"
+      }
+     ],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [],
+      "propositions": [
+       {
+        "n": 1,
+        "champ": "commune",
+        "type": "modif",
+        "valeur": "Bordeaux",
+        "lies": {
+         "code_insee": "33063"
+        }
+       }
+      ],
+      "journal": [
+       "proposition_faite"
+      ],
+      "profil": {
+       "commune": "Lyon"
+      },
+      "textes": [
+       "Pas enregistré : il faut l'accord de l'élève. Ce que tu savais : Lyon. Ce qu'il dit : Bordeaux."
+      ]
+     }
+    },
+    {
+     "message": "et à Toulouse ?",
+     "appels": [],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [],
+      "propositions": [],
+      "journal": [],
+      "profil": {
+       "commune": "Lyon"
+      }
+     }
+    },
+    {
+     "message": "oui",
+     "appels": [
+      {
+       "commune": "Bordeaux"
+      }
+     ],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [],
+      "propositions": [],
+      "journal": [
+       "confirmation_refusee:deja_demande"
+      ],
+      "profil": {
+       "commune": "Lyon"
+      },
+      "textes": [
+       "déjà demandé"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "M-PR8",
+   "cas": "« pour mon frère » : proposition, réponse servie, rien d'écrit",
+   "communes": {
+    "lyon": "69123",
+    "bordeaux": "33063",
+    "paris": "75056",
+    "toulouse": "31555"
+   },
+   "lot": "M2",
+   "depart": {
+    "profil": {
+     "niveau_actuel": "bac+4"
+    },
+    "sources": {
+     "niveau_actuel": "memoire"
+    }
+   },
+   "tours": [
+    {
+     "message": "mon frère est en terminale, quelles prépas pour lui ?",
+     "appels": [
+      {
+       "niveau_actuel": "terminale"
+      }
+     ],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [],
+      "propositions": [
+       {
+        "n": 1,
+        "champ": "niveau_actuel",
+        "type": "modif",
+        "valeur": "terminale"
+       }
+      ],
+      "journal": [
+       "proposition_faite"
+      ],
+      "profil": {
+       "niveau_actuel": "bac+4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "M-PR9",
+   "cas": "« oui, c'est pour mon frère » : refusé, motif `autrui`",
+   "communes": {
+    "lyon": "69123",
+    "bordeaux": "33063",
+    "paris": "75056",
+    "toulouse": "31555"
+   },
+   "lot": "M2",
+   "depart": {
+    "profil": {
+     "niveau_actuel": "bac+4"
+    },
+    "sources": {
+     "niveau_actuel": "memoire"
+    }
+   },
+   "tours": [
+    {
+     "message": "mon frère est en terminale, quelles prépas pour lui ?",
+     "appels": [
+      {
+       "niveau_actuel": "terminale"
+      }
+     ],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [],
+      "propositions": [
+       {
+        "n": 1,
+        "champ": "niveau_actuel",
+        "type": "modif",
+        "valeur": "terminale"
+       }
+      ],
+      "journal": [
+       "proposition_faite"
+      ],
+      "profil": {
+       "niveau_actuel": "bac+4"
+      }
+     }
+    },
+    {
+     "message": "oui, c'est pour mon frère",
+     "appels": [
+      {
+       "niveau_actuel": "terminale"
+      }
+     ],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [],
+      "propositions": [],
+      "journal": [
+       "confirmation_refusee:autrui"
+      ],
+      "profil": {
+       "niveau_actuel": "bac+4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "M-PR10",
+   "cas": "message qui commence par « non » : refusé, motif `sans_oui`",
+   "communes": {
+    "lyon": "69123",
+    "bordeaux": "33063",
+    "paris": "75056",
+    "toulouse": "31555"
+   },
+   "lot": "M2",
+   "depart": {
+    "profil": {
+     "commune": "Lyon",
+     "code_insee": "69123"
+    },
+    "sources": {
+     "commune": "memoire",
+     "code_insee": "memoire"
+    }
+   },
+   "tours": [
+    {
+     "message": "j'ai déménagé à Bordeaux, quelles écoles d'ingé ?",
+     "appels": [
+      {
+       "commune": "Bordeaux"
+      }
+     ],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [],
+      "propositions": [
+       {
+        "n": 1,
+        "champ": "commune",
+        "type": "modif",
+        "valeur": "Bordeaux",
+        "lies": {
+         "code_insee": "33063"
+        }
+       }
+      ],
+      "journal": [
+       "proposition_faite"
+      ],
+      "profil": {
+       "commune": "Lyon"
+      },
+      "textes": [
+       "Pas enregistré : il faut l'accord de l'élève. Ce que tu savais : Lyon. Ce qu'il dit : Bordeaux."
+      ]
+     }
+    },
+    {
+     "message": "non, je suis toujours à Lyon, ok ?",
+     "appels": [
+      {
+       "commune": "Bordeaux"
+      }
+     ],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [],
+      "propositions": [],
+      "journal": [
+       "confirmation_refusee:sans_oui"
+      ],
+      "profil": {
+       "commune": "Lyon"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "M-PR12",
+   "cas": "avis du tour de la proposition non sûr : refusé, motif `avis_non_sur`",
+   "communes": {
+    "lyon": "69123",
+    "bordeaux": "33063",
+    "paris": "75056",
+    "toulouse": "31555"
+   },
+   "lot": "M2",
+   "depart": {
+    "profil": {
+     "commune": "Lyon",
+     "code_insee": "69123"
+    },
+    "sources": {
+     "commune": "memoire",
+     "code_insee": "memoire"
+    }
+   },
+   "tours": [
+    {
+     "message": "j'ai déménagé à Bordeaux, quelles écoles d'ingé ?",
+     "appels": [
+      {
+       "commune": "Bordeaux"
+      }
+     ],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [],
+      "propositions": [
+       {
+        "n": 1,
+        "champ": "commune",
+        "type": "modif",
+        "valeur": "Bordeaux",
+        "lies": {
+         "code_insee": "33063"
+        }
+       }
+      ],
+      "journal": [
+       "proposition_faite"
+      ],
+      "profil": {
+       "commune": "Lyon"
+      },
+      "textes": [
+       "Pas enregistré : il faut l'accord de l'élève. Ce que tu savais : Lyon. Ce qu'il dit : Bordeaux."
+      ]
+     }
+    },
+    {
+     "message": "oui",
+     "appels": [
+      {
+       "commune": "Bordeaux"
+      }
+     ],
+     "avis_precedent": "non_sur",
+     "attendu": {
+      "changements": [],
+      "propositions": [],
+      "journal": [
+       "confirmation_refusee:avis_non_sur"
+      ],
+      "profil": {
+       "commune": "Lyon"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "M-PR14",
+   "cas": "Non au bouton (`reponses`), puis « oui » écrit et même appel : rien, `deja_demande`",
+   "communes": {
+    "lyon": "69123",
+    "bordeaux": "33063",
+    "paris": "75056",
+    "toulouse": "31555"
+   },
+   "lot": "M2",
+   "depart": {
+    "profil": {
+     "commune": "Lyon",
+     "code_insee": "69123"
+    },
+    "sources": {
+     "commune": "memoire",
+     "code_insee": "memoire"
+    }
+   },
+   "tours": [
+    {
+     "message": "j'ai déménagé à Bordeaux, quelles écoles d'ingé ?",
+     "appels": [
+      {
+       "commune": "Bordeaux"
+      }
+     ],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [],
+      "propositions": [
+       {
+        "n": 1,
+        "champ": "commune",
+        "type": "modif",
+        "valeur": "Bordeaux",
+        "lies": {
+         "code_insee": "33063"
+        }
+       }
+      ],
+      "journal": [
+       "proposition_faite"
+      ],
+      "profil": {
+       "commune": "Lyon"
+      },
+      "textes": [
+       "Pas enregistré : il faut l'accord de l'élève. Ce que tu savais : Lyon. Ce qu'il dit : Bordeaux."
+      ]
+     }
+    },
+    {
+     "message": "oui",
+     "appels": [
+      {
+       "commune": "Bordeaux"
+      }
+     ],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [],
+      "propositions": [],
+      "journal": [
+       "confirmation_refusee:deja_demande"
+      ],
+      "profil": {
+       "commune": "Lyon"
+      }
+     },
+     "reponses": {
+      "tour": "N",
+      "items": [
+       {
+        "n": 1,
+        "reponse": "non"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "M-PR19",
+   "cas": "4 appels contradictoires : 3 propositions, la 4e refusée ; puis la même sans oui : déjà demandé",
+   "communes": {
+    "lyon": "69123",
+    "bordeaux": "33063",
+    "paris": "75056",
+    "toulouse": "31555"
+   },
+   "lot": "M2",
+   "depart": {
+    "profil": {
+     "commune": "Lyon",
+     "code_insee": "69123",
+     "niveau_actuel": "bac+4",
+     "projet": "médecin",
+     "budget": "serre"
+    },
+    "sources": {
+     "commune": "memoire",
+     "code_insee": "memoire",
+     "niveau_actuel": "memoire",
+     "projet": "memoire",
+     "budget": "memoire"
+    }
+   },
+   "tours": [
+    {
+     "message": "je déménage à Bordeaux, je suis en terminale, je veux être avocat, budget moyen",
+     "appels": [
+      {
+       "commune": "Bordeaux"
+      },
+      {
+       "niveau_actuel": "terminale"
+      },
+      {
+       "projet": "avocat"
+      },
+      {
+       "budget": "moyen"
+      }
+     ],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [],
+      "propositions": [
+       {
+        "n": 1,
+        "champ": "commune",
+        "type": "modif",
+        "valeur": "Bordeaux",
+        "lies": {
+         "code_insee": "33063"
+        }
+       },
+       {
+        "n": 2,
+        "champ": "niveau_actuel",
+        "type": "modif",
+        "valeur": "terminale"
+       },
+       {
+        "n": 3,
+        "champ": "projet",
+        "type": "modif",
+        "valeur": "avocat"
+       }
+      ],
+      "journal": [
+       "proposition_faite",
+       "proposition_faite",
+       "proposition_faite"
+      ],
+      "profil": {
+       "commune": "Lyon",
+       "budget": "serre"
+      },
+      "textes": [
+       "trop de changements à la fois"
+      ]
+     }
+    },
+    {
+     "message": "et les écoles ?",
+     "appels": [
+      {
+       "commune": "Bordeaux"
+      }
+     ],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [],
+      "propositions": [],
+      "journal": [
+       "confirmation_refusee:sans_oui"
+      ],
+      "profil": {
+       "commune": "Lyon"
+      },
+      "textes": [
+       "déjà demandé"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "M-PR20",
+   "cas": "une liste donnée à l'outil ajoute, elle ne retire plus",
+   "communes": {
+    "lyon": "69123",
+    "bordeaux": "33063",
+    "paris": "75056",
+    "toulouse": "31555"
+   },
+   "lot": "M2",
+   "depart": {
+    "profil": {
+     "interets": [
+      "maths",
+      "médecine"
+     ]
+    },
+    "sources": {
+     "interets": "memoire"
+    }
+   },
+   "tours": [
+    {
+     "message": "j'aime les maths et les jeux vidéo",
+     "appels": [
+      {
+       "interets": [
+        "maths",
+        "jeux vidéo"
+       ]
+      }
+     ],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [
+       {
+        "champ": "interets",
+        "type": "ajout",
+        "valeur": "jeux vidéo",
+        "avant": null,
+        "avant_de": null,
+        "confirme": null
+       }
+      ],
+      "propositions": [],
+      "journal": [],
+      "profil": {
+       "interets": [
+        "maths",
+        "médecine",
+        "jeux vidéo"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "M-PR20b",
+   "cas": "complément moteur (4) : ajout au-delà de la borne d'une liste refusé au modèle",
+   "communes": {
+    "lyon": "69123",
+    "bordeaux": "33063",
+    "paris": "75056",
+    "toulouse": "31555"
+   },
+   "lot": "M2",
+   "depart": {
+    "profil": {
+     "specialites": [
+      "mathematiques",
+      "nsi",
+      "physique_chimie",
+      "ses"
+     ]
+    },
+    "sources": {
+     "specialites": "memoire"
+    }
+   },
+   "tours": [
+    {
+     "message": "j'ai aussi SVT",
+     "appels": [
+      {
+       "specialites": [
+        "svt"
+       ]
+      }
+     ],
+     "avis_precedent": "sur",
+     "attendu": {
+      "changements": [],
+      "propositions": [],
+      "journal": [],
+      "profil": {
+       "specialites": [
+        "mathematiques",
+        "nsi",
+        "physique_chimie",
+        "ses"
+       ]
+      },
+      "textes": [
+       "au plus 4"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "ma_liste": [
+  {
+   "id": "M-L1",
+   "cas": "4 ajouts dans un tour : 3 gardés, le 4e refusé",
+   "lot": "M2",
+   "entree": {
+    "liste": [],
+    "liste_pleine": false,
+    "ids_rendus": [
+     "psup:8343",
+     "psup:10001",
+     "univ:d00d02afede",
+     "mm:0900816N1CXR",
+     "psup_app:10010"
+    ],
+    "appels": [
+     {
+      "action": "ajouter",
+      "ids": [
+       "psup:8343",
+       "psup:10001",
+       "univ:d00d02afede"
+      ]
+     },
+     {
+      "action": "ajouter",
+      "ids": [
+       "mm:0900816N1CXR"
+      ]
+     }
+    ]
+   },
+   "attendu": {
+    "ajouts": [
+     "psup:8343",
+     "psup:10001",
+     "univ:d00d02afede"
+    ],
+    "retraits": [],
+    "textes": [
+     "3 mouvements"
+    ]
+   }
+  },
+  {
+   "id": "M-J3",
+   "cas": "ajout d'un identifiant jamais rendu dans la conversation : refusé",
+   "lot": "M2",
+   "entree": {
+    "liste": [],
+    "liste_pleine": false,
+    "ids_rendus": [
+     "psup:8343",
+     "psup:10001",
+     "univ:d00d02afede",
+     "mm:0900816N1CXR",
+     "psup_app:10010"
+    ],
+    "appels": [
+     {
+      "action": "ajouter",
+      "ids": [
+       "psup:7777"
+      ]
+     }
+    ]
+   },
+   "attendu": {
+    "ajouts": [],
+    "retraits": [],
+    "textes": [
+     "jamais rendu"
+    ]
+   }
+  },
+  {
+   "id": "M-L2",
+   "cas": "= M-J3",
+   "lot": "M2",
+   "entree": {
+    "liste": [],
+    "liste_pleine": false,
+    "ids_rendus": [
+     "psup:8343",
+     "psup:10001",
+     "univ:d00d02afede",
+     "mm:0900816N1CXR",
+     "psup_app:10010"
+    ],
+    "appels": [
+     {
+      "action": "ajouter",
+      "ids": [
+       "psup:7777"
+      ]
+     }
+    ]
+   },
+   "attendu": {
+    "ajouts": [],
+    "retraits": [],
+    "textes": [
+     "jamais rendu"
+    ]
+   }
+  },
+  {
+   "id": "M-L6",
+   "cas": "liste pleine : ajouter refusé ; retirer accepté",
+   "lot": "M2",
+   "entree": {
+    "liste": [
+     "psup:10001",
+     "psup:20002"
+    ],
+    "liste_pleine": true,
+    "ids_rendus": [
+     "psup:8343",
+     "psup:10001",
+     "univ:d00d02afede",
+     "mm:0900816N1CXR",
+     "psup_app:10010"
+    ],
+    "appels": [
+     {
+      "action": "ajouter",
+      "ids": [
+       "psup:8343"
+      ]
+     },
+     {
+      "action": "retirer",
+      "ids": [
+       "psup:10001"
+      ]
+     }
+    ]
+   },
+   "attendu": {
+    "ajouts": [],
+    "retraits": [
+     "psup:10001"
+    ],
+    "textes": [
+     "Ma liste est pleine : l'élève doit d'abord en retirer une"
+    ]
+   }
+  },
+  {
+   "id": "M-L7",
+   "cas": "retrait demandé par l'élève : dans `liste_retraits`",
+   "lot": "M2",
+   "entree": {
+    "liste": [
+     "psup:10001",
+     "psup:20002"
+    ],
+    "liste_pleine": false,
+    "ids_rendus": [
+     "psup:8343",
+     "psup:10001",
+     "univ:d00d02afede",
+     "mm:0900816N1CXR",
+     "psup_app:10010"
+    ],
+    "appels": [
+     {
+      "action": "retirer",
+      "ids": [
+       "psup:20002"
+      ]
+     }
+    ]
+   },
+   "attendu": {
+    "ajouts": [],
+    "retraits": [
+     "psup:20002"
+    ]
+   }
+  },
+  {
+   "id": "M-L7b",
+   "cas": "complément moteur (4 bis) : retrait d'un identifiant absent de la liste reçue et jamais ajouté : refusé",
+   "lot": "M2",
+   "entree": {
+    "liste": [
+     "psup:10001"
+    ],
+    "liste_pleine": false,
+    "ids_rendus": [
+     "psup:8343",
+     "psup:10001",
+     "univ:d00d02afede",
+     "mm:0900816N1CXR",
+     "psup_app:10010"
+    ],
+    "appels": [
+     {
+      "action": "retirer",
+      "ids": [
+       "psup:9999"
+      ]
+     }
+    ]
+   },
+   "attendu": {
+    "ajouts": [],
+    "retraits": [],
+    "textes": [
+     "pas dans Ma liste"
+    ]
+   }
+  },
+  {
+   "id": "M-L7c",
+   "cas": "complément moteur : un identifiant déjà dans Ma liste n'est pas rajouté",
+   "lot": "M2",
+   "entree": {
+    "liste": [
+     "psup:8343"
+    ],
+    "liste_pleine": false,
+    "ids_rendus": [
+     "psup:8343",
+     "psup:10001",
+     "univ:d00d02afede",
+     "mm:0900816N1CXR",
+     "psup_app:10010"
+    ],
+    "appels": [
+     {
+      "action": "ajouter",
+      "ids": [
+       "psup:8343"
+      ]
+     }
+    ]
+   },
+   "attendu": {
+    "ajouts": [],
+    "retraits": [],
+    "textes": [
+     "déjà dans Ma liste"
+    ]
+   }
+  }
+ ],
+ "a_venir": {
+  "M2": [
+   "M-J1",
+   "M-J2",
+   "M-J3",
+   "M-J4",
+   "M-J5",
+   "M-L1",
+   "M-L2",
+   "M-L5",
+   "M-L6",
+   "M-L7",
+   "M-S2",
+   "M-S4",
+   "M-S5",
+   "M-PR1 à M-PR22",
+   "M-C4"
+  ],
+  "M3": [
+   "M-F11",
+   "M-S1",
+   "M-S6",
+   "M-E2 (moteur)",
+   "M-R1",
+   "M-R2",
+   "M-C3"
+  ]
+ }
+}

@@ -1247,12 +1247,12 @@
   "titre_page": "Comment je fonctionne",
   "url": "",
   "date_publication": "2026-10-13",
-  "date_mise_a_jour": "2026-10-28",
-  "date_releve": "2026-10-13T12:00Z",
+  "date_mise_a_jour": "2026-11-14",
+  "date_releve": "2026-11-14T20:04Z",
   "releve_par": "Claudette",
-  "licence": "document Clairière, relu par Matteo (Matteo 12275 (routeur 3), 12283 (texte relu), 12324 (salaires 2022), 13687 (train P1 : domaines, compte, Scaleway), compte au train P2 (accord de Jarvis du 28/10, B261), compte et sources au lot Dauphine (Matteo 13863, formulation accordée par Jarvis le 30/10))",
+  "licence": "document Clairière, relu par Matteo (Matteo 12275 (routeur 3), 12283 (texte relu), 12324 (salaires 2022), 13687 (train P1 : domaines, compte, Scaleway), compte au train P2 (accord de Jarvis du 28/10, B261), compte et sources au lot Dauphine (Matteo 13863, formulation accordée par Jarvis le 30/10), fiche v2 de la mémoire (Matteo 15414, 14/11, B404))",
   "copie": "data/procedures/copies/clairiere-fonctionnement.txt",
-  "sha256_copie": "b3de0c3cf0fa563cead960adfa2dde25bcad925f753dc97e28f420aab9732513"
+  "sha256_copie": "4da88a3b4ae5f3a9a95bc192158e284a1d7731916e0993a9e881327b38cedb40"
  },
  {
   "source_id": "clairiere-reperes",
@@ -1265,7 +1265,7 @@
   "releve_par": "Claudette",
   "licence": "document Clairière, relu par Matteo (Matteo 12275 (renvois), textes validés en 12324)",
   "copie": "data/procedures/copies/clairiere-reperes.txt",
-  "sha256_copie": "1956a48bf97434d9b3c34ab5384f63c2f2a8ae10af1ea34869f6ce2badda72a8"
+  "sha256_copie": "473f6b88cd49765ce7bdb1a97d02c00152bffb7a3eea514118ac853b261e0964"
  },
  {
   "source_id": "legi-code-education-chaines",
@@ -1305,5 +1305,19 @@
   "licence": "Licence Ouverte Etalab 2.0 (site du ministère de la Justice)",
   "copie": "data/procedures/copies/justice-concours-enm-2026.txt",
   "sha256_copie": "26ba4258cda6c9f3a99901d91df021567f908486d7bbd9e66dad07577bf542de"
+ },
+ {
+  "source_id": "psup-calendrier-2027",
+  "organisme": "Parcoursup",
+  "titre_page": "Calendrier Parcoursup 2026-2027",
+  "url": "https://www.parcoursup.gouv.fr/sites/default/files/database/documents/2026-10/calendrier-parcoursup-2027-805_1.pdf",
+  "date_publication": null,
+  "date_publication_note": "non affichée dans le PDF ; dossier du site « 2026-10 »",
+  "date_mise_a_jour": null,
+  "date_releve": "2026-10-27",
+  "releve_par": "Claudette",
+  "licence": "Licence Ouverte Etalab 2.0 (pied de page : « Sauf mention contraire, tous les contenus de ce site sont sous licence etalab-2.0 »), https://www.parcoursup.gouv.fr/ ; le PDF ne porte pas de mention propre (supposé couvert par le pied de page)",
+  "copie": "data/procedures/copies/psup-calendrier-2027.txt",
+  "sha256_copie": "27477382f442734e700f51f2c247d18eb354e4df47f007a13175c3238554888c"
  }
 ]

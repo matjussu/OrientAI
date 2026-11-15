@@ -83,11 +83,11 @@ RACINE = Path(__file__).resolve().parents[2]
 # (Jarvis, point d'étape du 02/11) : les bancs et les journaux comparent par version, deux codes ne portent pas le même
 # nom. Base, prompt v10 et corpus de la v2t ; seul `src_v2_sha` change. Ce code sert la v2v, et elle seule : la v2t
 # refuse de démarrer (`src_v2_sha`). Le mode, lui, ne change pas l'étiquette : /health et le journal le disent.
-VERSIONS = ("v2f", "v2g", "v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v")
-VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2v"
+VERSIONS = ("v2f", "v2g", "v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v", "v2w")
+VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2w"
 # Prompt de la v2i : v6 (le v5 corrigé sur trois lignes, Matteo 11746, ordre 2026-10-07-1423). v2j : v7 (Matteo 12313).
 PROMPTS = {"v2i": "v6", "v2j": "v7", "v2k": "v7", "v2l": "v7.1", "v2n": "v8", "v2o": "v7.1", "v2p": "v8", "v2r": "v8", "v2s": "v8",
-           "v2t": "v10", "v2v": "v10"}
+           "v2t": "v10", "v2v": "v10", "v2w": "v11"}
 
 
 def prompt_version() -> str:
@@ -242,53 +242,65 @@ ATTENDU_V2T = {**ATTENDU_V2S, "src_v2_sha": "f9853139b994", "prompt_fichier_sha"
 # 15/11, Telegram 15443) : le secours « fiches » écrit la ligne d'insertion à paire par `outils._chiffres_insertion` ;
 # seul `src/v2/pipeline.py` change, e9f4e54923d4 devient 9cf685c8525a, relevé sur `git archive` du commit de la PR.
 ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "9cf685c8525a"}
-ATTENDU = ATTENDU_V2V   # la version servie par ce code
+# v2w (mémoire de l'élève, ordre 2026-11-14-1900, CONTRAT-memoire v1.4) : la v2v plus le profil de départ, la proposition
+# et le oui écrit, `ma_liste`, le bloc de mémoire et la consigne v11 ; B415 compris depuis la fusion de main du 15/11.
+# `src_v2_sha` relevé sur `git archive` de la tête de la PR (`docs/memoire/relever_v2w.py --arbre`) ; corpus du lot M4
+# (fiche « Comment je fonctionne » v2, B404, et calendrier Parcoursup 2027 en source officielle, B405 : 0638f3ff19b4,
+# index `page` recalculé le 14/11 pour 0,008764 USD, docs/memoire/mesures/index_m4.json).
+ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "cfd4c9b6fc26", "prompt_fichier_sha": "b76f2e49189e",
+               "corpus_sha": "0638f3ff19b4"}
+ATTENDU = ATTENDU_V2W   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
 # refuse de démarrer ici (B1). Gardées pour la trace et pour que le refus nomme ce qu'il attendait.
 ATTENDU_V2H = {**ATTENDU_V2I, "src_v2_sha": "1bcaad534375", "prompt_fichier_sha": "380505e5c9ff"}
 
 
+def avec_memoire() -> bool:
+    """v2w (CONTRAT-memoire v1.4) : profil de départ, proposition et oui écrit, `ma_liste`, bloc de mémoire, consigne v11."""
+    return VERSION == "v2w"
+
+
 def avec_fil() -> bool:
     """Filtre domaines, suites, C4 : v2g à v2j. Lu à l'appel (une version changée en test doit être vue)."""
-    return VERSION in ("v2g", "v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v")
+    return VERSION in ("v2g", "v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v", "v2w")
 
 
 def avec_metiers() -> bool:
     """Outil metiers : v2h à v2j."""
-    return VERSION in ("v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v")
+    return VERSION in ("v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v", "v2w")
 
 
 def avec_sources_par_lien() -> bool:
     """Contrat Métiers v0.6 : enregistrements cités [[id]], rendus par le code, contrôles de fait : v2i et v2j."""
-    return VERSION in ("v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v")
+    return VERSION in ("v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v", "v2w")
 
 
 def avec_lot_v2() -> bool:
     """Lot v2 : routeur à trois niveaux et aide ajoutée par le code (12275, 12305), lecture d'office (M5) : v2j."""
-    return VERSION in ("v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v")
+    return VERSION in ("v2j", "v2k", "v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v", "v2w")
 
 
 def avec_perimetre() -> bool:
     """v2n, v2p, v2r et v2s (lot 1 éco-gestion, B119) : phrase de périmètre calculée depuis la base, prompt v8."""
-    return VERSION in ("v2n", "v2p", "v2r", "v2s", "v2t", "v2v")
+    return VERSION in ("v2n", "v2p", "v2r", "v2s", "v2t", "v2v", "v2w")
 
 
 def avec_l4() -> bool:
     """v2s (train P2, B221) : types du lot L4 filtrables."""
-    return VERSION in ("v2s", "v2t", "v2v")
+    return VERSION in ("v2s", "v2t", "v2v", "v2w")
 
 
 def avec_vitesse() -> bool:
     """v2o, v2p et v2r (lot vitesse) : liste d'outils compactée (L2) ; le plafond avec repli (L3) seulement si
     `PLAFOND_ACTIF` (éteint depuis le banc du 26/10)."""
-    return VERSION in ("v2o", "v2p", "v2r", "v2s", "v2t", "v2v")
+    return VERSION in ("v2o", "v2p", "v2r", "v2s", "v2t", "v2v", "v2w")
 
 
 def horloge_date():
     """v2l, C1 : l'horloge de la note de date (None avant la v2l : pas de note). La date du jour à Paris ; figée par
     ORIENTIA_DATE_FIGEE (AAAA-MM-JJ) pour un banc, qui l'écrit dans sa REGLE. Jamais posée en prod."""
-    if VERSION not in ("v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v"):
+    if VERSION not in ("v2l", "v2n", "v2o", "v2p", "v2r", "v2s", "v2t", "v2v", "v2w"):
         return None
     from datetime import date
 
@@ -304,7 +316,7 @@ def attendu() -> dict:
     """Les empreintes exigées de la version servie."""
     if VERSION not in VERSIONS:
         raise V2Indisponible(f"ORIENTIA_V2_VERSION={VERSION!r} inconnue ; connues : {', '.join(VERSIONS)}")
-    return {"v2v": ATTENDU_V2V, "v2t": ATTENDU_V2T, "v2s": ATTENDU_V2S, "v2r": ATTENDU_V2R, "v2p": ATTENDU_V2P, "v2o": ATTENDU_V2O, "v2n": ATTENDU_V2N, "v2l": ATTENDU_V2L, "v2k": ATTENDU_V2K, "v2j": ATTENDU_V2J, "v2i": ATTENDU_V2I, "v2h": ATTENDU_V2H, "v2g": ATTENDU_V2G, "v2f": ATTENDU_V2F}[VERSION]
+    return {"v2w": ATTENDU_V2W, "v2v": ATTENDU_V2V, "v2t": ATTENDU_V2T, "v2s": ATTENDU_V2S, "v2r": ATTENDU_V2R, "v2p": ATTENDU_V2P, "v2o": ATTENDU_V2O, "v2n": ATTENDU_V2N, "v2l": ATTENDU_V2L, "v2k": ATTENDU_V2K, "v2j": ATTENDU_V2J, "v2i": ATTENDU_V2I, "v2h": ATTENDU_V2H, "v2g": ATTENDU_V2G, "v2f": ATTENDU_V2F}[VERSION]
 
 
 ID_CONVERSATION = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
@@ -421,7 +433,7 @@ def fabrique_mistral(outils, choix_cerveau: dict | None = None, mode_verificateu
                                 lecture_office=avec_lot_v2(), date_du_jour=horloge_date(),
                                 modele=cerveau.MODELE_SCALEWAY if scaleway else MODELE, compact=avec_vitesse(),
                                 plafond_sortie=PLAFOND_SORTIE if avec_vitesse() and PLAFOND_ACTIF else None,
-                                verificateur=mode_verificateur)
+                                verificateur=mode_verificateur, memoire=avec_memoire())
     return fabriquer
 
 
@@ -518,6 +530,8 @@ def demarrer() -> ServiceV2:
         outils.activer_metiers(v06=avec_sources_par_lien())
     if avec_lot_v2():
         outils.activer_lot_v2()
+    if avec_memoire():
+        outils.activer_memoire()
     if avec_perimetre():
         outils.activer_perimetre()
     outils.corpus.index_semantique()          # refuse un index d'une autre version du corpus (comme v2e6)
@@ -590,6 +604,8 @@ class Tour:
     question: str | None = None     # pour la copie (contrat v2, C) : jamais écrite, oubliée avec le tour
     texte_lu: str | None = None     # le texte de la trame `token`, tel que l'élève l'a lu
     scope: Any = None           # ce que le filtre a dit, noté par la garde : survit à un tour qui casse sans trace
+    etat: Any = None            # v2w : l'état de la conversation, pour noter l'avis sûr et préparer l'envoi de mémoire
+    tour_memoire: Any = None    # v2w : contexte de mémoire du tour (src/v2/memoire.py), après le tour
 
 
 @dataclass
@@ -603,6 +619,10 @@ class ContexteTour:
     sans_cerveau: bool = False
     relecture: bool = False         # bit du billet, déjà ramené à faux pour un visiteur ou un témoin (contrat v2, O1)
     classe: str | None = None
+    # v2w (CONTRAT-memoire v1.5) : la mémoire lue par `src/api/memoire.py` (None : interrupteur coupé), et l'heure de
+    # réception de la question (UTC, `le` de l'envoi, 5.2).
+    memoire: Any = None
+    le: str | None = None
 
 
 # Historique repris après une perte d'état : 6 messages de 9 000 caractères font 54 000 caractères d'entrée par appel, pour
@@ -721,6 +741,7 @@ def _relecture(service: ServiceV2, tour: Tour, cid: str, trace: dict, champs: di
         question, texte_lu, theme = tour.question or "", tour.texte_lu or "", v2["theme"]
 
         def suite(statut):
+            _memoire_apres_avis(tour, statut, champs["sensible"], sante)
             if etat != "copie" or theme is None or not texte_lu or not copie.doit_copier(
                     etat, bool(os.environ.get("CLAIRIERE_COPIE_SECRET")), c.relecture, c.classe or "sans_compte",
                     champs["fin"], champs["court_circuit"], champs["sensible"], sante, souillee_avant, champs["erreur"], statut):
@@ -736,6 +757,28 @@ def _relecture(service: ServiceV2, tour: Tour, cid: str, trace: dict, champs: di
         champs.pop("v", None)
         suite = None
     avis.envoyer(synchrone=True, apres=suite, **champs)
+
+
+def _memoire_apres_avis(tour: Tour, statut: int | None, sensible: bool, sante: bool) -> None:
+    """v2w, dans le fil de l'avis (CONTRAT-memoire 5.1 et 5.5.3) : l'avis v2 rendu 200, sans `sensible` ni santé (doute =
+    santé), rend ce tour « sûr » pour un oui écrit au tour suivant (condition 4) ; puis l'envoi de mémoire, s'il a lieu.
+    Jamais fatal : la copie et l'avis ne dépendent pas de la mémoire."""
+    try:
+        c = tour.contexte
+        if tour.etat is None or c is None or not c.tour_id:
+            return
+        if statut == 200 and not sensible and not sante:
+            tour.etat.avis_surs.append(c.tour_id)
+            del tour.etat.avis_surs[:-20]
+        from src.api import memoire as mem
+        if mem.doit_envoyer(c.memoire, tour.tour_memoire, statut, sensible, sante):
+            # v1.6 : contrôle santé des valeurs nouvelles par le modèle, avant l'envoi ; coût compté au budget.
+            cout = mem.controler_valeurs(tour.tour_memoire, tour.etat)
+            if cout and c.budget is not None:
+                c.budget.compter(cout)
+            mem.envoyer(mem.corps_envoi(c.tour_id, c.le or "", tour.tour_memoire, tour.etat.profil.model_dump()))
+    except Exception:  # noqa: BLE001
+        logger.exception("v2 : mémoire après l'avis en échec (%s)", getattr(tour.contexte, "tour_id", None))
 
 
 def lancer(service: ServiceV2, question: str, cid: str, history: list[dict] | None, contexte: ContexteTour | None = None) -> Tour:
@@ -776,7 +819,13 @@ def lancer(service: ServiceV2, question: str, cid: str, history: list[dict] | No
                 classifieur = pipeline.classifieur
                 garde = pipeline.classifieur = GardeFiltre(classifieur, mode)
             try:
-                r = pipeline.repondre(question, etat, on_etape=on_etape)
+                if getattr(pipeline, "memoire", False) is True:      # v2w : le pipeline construit avec la mémoire
+                    from src.api import memoire as mem
+                    m = mem.pour_le_cerveau(contexte.memoire if contexte is not None else None)
+                    r = pipeline.repondre(question, etat, on_etape=on_etape, memoire=m)
+                    tour.etat, tour.tour_memoire = etat, getattr(etat, "tour_memoire", None)
+                else:
+                    r = pipeline.repondre(question, etat, on_etape=on_etape)
             except ArretFiltre as arret:
                 # Le pipeline a noté le message avant le filtre : il sort de la mémoire, le texte reste dans la barre de l'élève.
                 if etat.messages_eleve and etat.messages_eleve[-1] == question:
@@ -790,6 +839,13 @@ def lancer(service: ServiceV2, question: str, cid: str, history: list[dict] | No
                 raise
             if fournisseurs is not None:
                 r["fournisseurs_cerveau"] = fournisseurs
+            if tour.tour_memoire is not None:
+                # 5.5.3 : les propositions de ce tour attendent un oui au tour suivant ; le dernier tour servi est celui-ci.
+                import uuid
+
+                from src.v2 import memoire as vm
+                vm.finir_tour(tour.tour_memoire, etat, (contexte.tour_id if contexte is not None else None)
+                              or f"t{uuid.uuid4().hex[:20]}", r.get("reponse") or "")
             return r, releve.par_modele()
         finally:
             if classifieur is not None:
@@ -915,6 +971,11 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
         if tour.contexte is not None and tour.contexte.avec_billet:
             from src.api.garde_filtre import sensible
             fin_tour["sensible"] = sensible(trace, tour.scope)   # contrat comptes, 3.2 : seulement avec un billet
+        if tour.contexte is not None and tour.contexte.memoire is not None:
+            # CONTRAT-memoire 5.3 : marques d'affichage seulement ; absent tant que ORIENTIA_MEMOIRE est coupée (M-F0).
+            from src.api import memoire as mem
+            from src.api.garde_filtre import sensible as _sensible
+            fin_tour["memoire"] = mem.done_memoire(tour.contexte.memoire, tour.tour_memoire, _sensible(trace, tour.scope))
         if mesure_cout:
             # Fumée plafonnée (CONTRAT-prod, section 8) : le coût du tour, seulement pour qui le demande avec la clé.
             fin_tour["cout_usd"] = cout_usd(usage)

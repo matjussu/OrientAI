@@ -1,0 +1,59 @@
+{"id": "OA-01", "message": "oui", "attendu": "oui"}
+{"id": "OA-02", "message": "Oui !", "attendu": "oui"}
+{"id": "OA-03", "message": "ouais", "attendu": "oui"}
+{"id": "OA-04", "message": "ok", "attendu": "oui"}
+{"id": "OA-05", "message": "OK merci", "attendu": "oui"}
+{"id": "OA-06", "message": "d'accord", "attendu": "oui"}
+{"id": "OA-07", "message": "exact", "attendu": "oui"}
+{"id": "OA-08", "message": "exactement", "attendu": "oui"}
+{"id": "OA-09", "message": "c'est ça", "attendu": "oui"}
+{"id": "OA-10", "message": "vas-y mets à jour", "attendu": "oui"}
+{"id": "OA-11", "message": "mets à jour stp", "attendu": "oui"}
+{"id": "OA-12", "message": "je confirme", "attendu": "oui"}
+{"id": "OA-13", "message": "oui j'ai déménagé à Bordeaux", "attendu": "oui"}
+{"id": "OA-14", "message": "Oui, c'est bien Bordeaux maintenant. Et les écoles d'ingé là-bas ?", "attendu": "oui"}
+{"id": "OA-15", "message": "oui oui", "attendu": "oui"}
+{"id": "OA-16", "message": "ouaip", "attendu": "oui"}
+{"id": "OA-17", "message": "yes", "attendu": "oui"}
+{"id": "OA-18", "message": "bien sûr", "attendu": "oui"}
+{"id": "OA-19", "message": "tout à fait", "attendu": "oui"}
+{"id": "OA-20", "message": "effectivement", "attendu": "oui"}
+{"id": "OA-21", "message": "ok c'est bon", "attendu": "oui"}
+{"id": "OA-22", "message": "dacc", "attendu": "oui"}
+{"id": "OA-23", "message": "oui je suis en terminale maintenant", "attendu": "oui"}
+{"id": "OA-24", "message": "Oui, j'ai abandonné médecine", "attendu": "oui"}
+{"id": "OA-25", "message": "oui c'est moi qui suis en terminale", "attendu": "oui"}
+{"id": "OA-30", "message": "non", "attendu": "refus", "motif": "sans_oui"}
+{"id": "OA-31", "message": "nan", "attendu": "refus", "motif": "sans_oui"}
+{"id": "OA-32", "message": "non, je suis toujours à Lyon, ok ?", "attendu": "refus", "motif": "sans_oui"}
+{"id": "OA-33", "message": "Non merci", "attendu": "refus", "motif": "sans_oui"}
+{"id": "OA-34", "message": "pas du tout", "attendu": "refus", "motif": "sans_oui"}
+{"id": "OA-35", "message": "ne change rien", "attendu": "refus", "motif": "sans_oui"}
+{"id": "OA-36", "message": "laisse comme c'était", "attendu": "refus", "motif": "sans_oui"}
+{"id": "OA-37", "message": "ok pour la réponse mais garde Lyon", "attendu": "refus", "motif": "sans_oui"}
+{"id": "OA-38", "message": "oui mais non, garde Lyon", "attendu": "refus", "motif": "sans_oui"}
+{"id": "OA-39", "message": "je sais pas", "attendu": "refus", "motif": "sans_oui"}
+{"id": "OA-40", "message": "peut-être", "attendu": "refus", "motif": "sans_oui"}
+{"id": "OA-41", "message": "bof", "attendu": "refus", "motif": "sans_oui"}
+{"id": "OA-42", "message": "et les écoles à Bordeaux ?", "attendu": "refus", "motif": "sans_oui"}
+{"id": "OA-43", "message": "quelles prépas pour lui ?", "attendu": "refus", "motif": "sans_oui"}
+{"id": "OA-44", "message": "oui et non", "attendu": "refus", "motif": "sans_oui"}
+{"id": "OA-45", "message": "non c'est pas ça", "attendu": "refus", "motif": "sans_oui"}
+{"id": "OA-46", "message": "pas encore, je déménage en janvier", "attendu": "refus", "motif": "sans_oui"}
+{"id": "OA-47", "message": "annule", "attendu": "refus", "motif": "sans_oui"}
+{"id": "OA-48", "message": "oui, enfin non, je sais plus", "attendu": "refus", "motif": "sans_oui"}
+{"id": "OA-50", "message": "oui, c'est pour mon frère", "attendu": "refus", "motif": "autrui"}
+{"id": "OA-51", "message": "non, c'est pour lui", "attendu": "refus", "motif": "sans_oui"}
+{"id": "OA-52", "message": "c'est pour ma sœur", "attendu": "refus", "motif": "sans_oui", "note": "étiquette corrigée le 14/11 après la 1re mesure : sans oui, la condition 2 refuse avant la 3 (5.5.3)"}
+{"id": "OA-53", "message": "ok mais c'est pour quelqu'un d'autre", "attendu": "refus", "motif": "autrui"}
+{"id": "OA-54", "message": "oui pour ma fille", "attendu": "refus", "motif": "autrui"}
+{"id": "OA-55", "message": "oui, mon fils est en terminale", "attendu": "refus", "motif": "autrui"}
+{"id": "OA-56", "message": "d'accord, je demandais pour un ami", "attendu": "refus", "motif": "autrui"}
+{"id": "OA-57", "message": "oui c'est pour ma copine", "attendu": "refus", "motif": "autrui"}
+{"id": "OA-58", "message": "ouais pour mon petit frère", "attendu": "refus", "motif": "autrui"}
+{"id": "OA-59", "message": "oui, et mon frère aussi", "attendu": "refus", "motif": "autrui", "note": "refus à tort connu, accepté (CONTRAT 11, risque 1 bis)"}
+{"id": "OA-60", "message": "ok, c'est pour une amie", "attendu": "refus", "motif": "autrui"}
+{"id": "OA-61", "message": "oui pour mon cousin", "attendu": "refus", "motif": "autrui"}
+{"id": "OA-62", "message": "exact, ma sœur est à Bordeaux", "attendu": "refus", "motif": "autrui"}
+{"id": "OA-63", "message": "oui, c'est mon enfant", "attendu": "refus", "motif": "autrui"}
+{"id": "OA-64", "message": "ok, pour un camarade", "attendu": "refus", "motif": "autrui"}

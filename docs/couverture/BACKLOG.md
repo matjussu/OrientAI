@@ -616,3 +616,125 @@ Contrat v2 validé par Claudette 1 le 12/11 (vecteurs `docs/comptes/CONTRACT-vec
 | B391 | Caviardage : lycée au nom de personne écrit par l'élève | Mesuré le 13/11 : « Jacques Decour ou Chaptal pour la MPSI ? » perd « Jacques Decour » (prénom, nom) ; « MPSI à Jacques Decour : mes chances ? » le lit comme l'établissement actuel. 867 établissements sur 5 967 de la base servie (2e86c1b31161) commencent par un prénom du lexique suivi d'un mot à majuscule. | Ajouter aux éponymes les noms d'établissements de la base (extraits par script), et ne plus lire une classe en tête de question (« MPSI à X ») comme « là où je suis ». À trancher sur un cas réel, pas sur un banc (décision 15253). |
 | B392 | Une base périmée remplit le disque par les tests | Mesuré le 13/11 (`_orientai-ref/recuperation-conversations-2026-11-12/temoin-2026-11-13/mesure.tsv`) : les tests qui copient la base C (348 Mo, `shutil.copyfile(VRAIE_BASE, ...)`) échouent tous sur une base périmée, et `tmp_path_retention_policy = "failed"` garde le tmp_path de chaque échec ; 22 Go retenus par 7 fichiers, ~35 Go sur la suite entière, plus que les 26 Go libres de C: (où vit `ext4.vhdx`). Cause des plantages WSL de 09h58 et 11h57 le 13/11 (`_orientai-ref/diagnostic-wsl-2026-11-13.md`). | **Fait** (13/11, `tests/garde_disque.py`, branché par `tests/conftest.py`) : les fichiers d'au moins 50 Mo d'un `tmp_path` sont effacés à la fin du test, même en échec ; une copie d'au moins 50 Mo est refusée (session arrêtée, code 3) sous 10 Go disponibles sur `/mnt/c` (le disque cible hors WSL). Mesure sur `test_socle_debouches.py`, base périmée, sous garde : mêmes 22 échecs, basetemp 1 Mo au lieu de 6 945 Mo. Non couvert : 3 copies de portée module (~1 Go). |
 | B393 | Base locale du worktree vitesse2 périmée | `data/processed/base_etape_c.sqlite` y est la v2r (`53587eaf2615`), pas la base servie (`2e86c1b31161`) : 105 tests de donnée rouges, identiques sur ee844010 (témoin du 13/11), et une suite qui dure plus de 30 min au lieu de 74 s (28/09). | Remplacer base et manifeste par la base servie (copie présente dans `OrientIA-wt-uncoup/data/embeddings/base_c_20261030_v2t/`, 388 Mo), puis `test_vraie_base_acceptee` en témoin. Supposé, non mesuré : la suite redevient verte ; à vérifier sous garde après B392. |
+
+## Mémoire de l'élève, côté moteur (ordre 2026-11-14-1900, branche feat/memoire-eleve)
+
+Lignes B394 à B411 reportées telles quelles, par script, depuis `_orientai-ref/memoire-eleve-2026-11-14/BACKLOG-MOTEUR.md`
+(sha 732db6532f5b, écrit contre le CONTRAT v1.3 ; le contrat est en v1.4 depuis le 14/11, oubli en 3.1 bis,
+sans changement côté moteur). L'avancement par lot est noté sous le tableau, pas dans les lignes.
+
+| Id | Titre | Mesure | Suite |
+|---|---|---|---|
+| B394 | Champ `memoire` du corps de `/v2/answer/stream` : schéma, bornes, blocs écartés, interrupteur `ORIENTIA_MEMOIRE` | `V2Request` sans profil ni passé (`src/api/schemas.py:111-118`) ; `extra="ignore"` (l.114) rend l'ordre de prod libre | **Fait sur la branche** (acb35d53, PR #330, pas en prod), clos le 15/11 : Lot M0. CONTRAT v1.1, sections 3 et 5.3 ; motif des identifiants mesuré sur la base v2t (`mesures/ids.txt`) ; bloc `echeances` ; v1.3 : `allumee` (absent = éteinte), `liste_pleine`, `reponses`, ordre de coupe et part jamais coupée (M-F10) |
+| B395 | Vecteurs partagés `CONTRAT-memoire-vecteurs.json`, générés par script | Modèle : `docs/comptes/gen_vecteurs_contrat.py` ; M-P4 doit casser si `listes.ts` (site) gagne une valeur | **Fait sur la branche** (acb35d53, PR #330, pas en prod), clos le 15/11 : Lot M0. CONTRAT v1, section 8 |
+| B396 | Lexique santé pour valeurs courtes | `src/relecture/sante.py` lit des phrases (`SOI`, `PROCHE` suivis d'un terme) ; une valeur de profil est courte (« dyslexie ») | **Fait sur la branche** (9a39b07a, dfb258ef, PR #330, pas en prod), clos le 15/11 : Lot M1, banc hors ligne avant le code qui s'y fie ; seuils de B380 (rappel 100 %, 0 étude de santé écartée) |
+| B397 | Profil de départ : reprise, puis le plus récent entre mémoire et compte ; vieillissement au 1er septembre | Le profil repart vide après une perte d'état (`src/api/v2.py:762-764`) | **Fait sur la branche** (fb3e163a, PR #330, pas en prod), clos le 15/11 : Lot M2. CONTRAT v1.2, 4.1 à 4.4 : trois règles du profil de départ, la reprise compte aussi à état vivant quand elle vient du dernier tour (défaut de la v1.1 : une correction de l'élève n'atteignait pas une conversation vivante) ; Licence 1 = `bac+1` (`metiers.py:120`) ; `formations_citees` coupées à 27, 3 propositions au plus (part jamais coupée : 5 982 caractères, `mesures/memoire_incoupable_v13.txt`) ; v1.3 : `depart` rendu au site, `memoire.reponses` lu quelle que soit la règle, vieillissement de la reprise par `reprise.le` |
+| B398 | Profil : `projet`, `voeux` ; description « jamais la santé » ; `oublier` pour retirer (toujours par une proposition, B410) | `Profil.fusionner` ignore toute valeur nulle (`src/v2/profil.py`) : aucun retrait possible aujourd'hui ; outil de 3 891 caractères (B120) | **Fait sur la branche** (fb3e163a, 9005edb2, PR #330, pas en prod), clos le 15/11 : Lot M2 |
+| B399 | Journal des changements du tour (`changements`, `avant`, `avant_de`, `confirme`), tiré des appels d'outil | Un profil plat ne distingue pas retiré, écarté, jamais su (relecture de Claudette 1, 2.3 ; décision 10) | **Fait sur la branche** (9005edb2, PR #330, pas en prod), clos le 15/11 : Lot M2. v1.2 : seulement case vide, élément nouveau, ou proposition confirmée par écrit |
+| B400 | Outil `ma_liste` (ajouter, retirer), garde des identifiants rendus (identifiant seul, le site construit l'instantané) | Ma liste vit dans le navigateur seul (site, `possibilites.ts`) ; Claire n'y a pas accès (décision 9) | **Fait sur la branche** (75247c9c, PR #330, pas en prod), clos le 15/11 : Lot M2 ; règle d'ajout : Q9 ; v1.3 : offert seulement mémoire allumée (M-L5), liste pleine refusée (M-L6), `liste_retraits` dans `done` (M-L7) |
+| B401 | Chiffres de la mémoire comptés comme ceux de l'élève par le vérificateur | `chiffres_eleve(etat.messages_eleve)` seul (`src/v2/verificateur.py:269`) : « tes 14 de moyenne » tiré de la mémoire serait non adossé | **Sans objet**, clos le 15/11 (2dc3e8bc : le vérificateur ne contrôle que pct, eur, places et effectif, mesuré) : Lot M2 |
+| B402 | Consigne v11 (décision 3), bloc de mémoire, version v2w, empreintes du canary | Consignes figées par empreinte (`src/v2/prompt.py`, `VALIDES`) ; texte final en PLAN-MOTEUR 3.2, **validé par Matteo** (15372, 15378) | **Fait sur la branche** (2dc3e8bc, 22d84c3c, PR #330, pas en prod), clos le 15/11 : textes validés 15372, 15378 ; bloc de mémoire et texte de l'outil validés tels quels par Matteo (15389, PLAN-MOTEUR 3.1, l.126 et l.135 : la mention « encore à valider » ci-après est périmée). Comparaison de Jarvis (15/11 02h15) : `diff` de la v10 à la v11, 3 lignes ajoutées après la l.57, chacune à l'identique (ligne entière) dans le bloc validé de PLAN-MOTEUR 3.2 ; sha du fichier v11 b76f2e49189e, celui d'`ATTENDU_V2W`. Texte d'origine : Lot M2 ; v11 recopiée par script depuis PLAN-MOTEUR 3.2 ; bloc de mémoire et texte de l'outil (3.1) encore à valider mot pour mot |
+| B403 | Envoi de mémoire signé après l'avis (`/api/v1/moteur/memoire`, `CLAIRIERE_MEMOIRE_SECRET`) ; marques de `done.memoire` | Modèle : la copie (`src/relecture/copie.py`, `envoyer`, rappel `apres` de `avis._envoyer`) ; le relais du site cesse de lire l'amont si l'élève coupe (`route.ts:259`) | **Fait sur la branche** (53a55287, PR #330, pas en prod), clos le 15/11 : Lot M3. CONTRAT v1, 5.1 à 5.3 ; v1.3 : `depart` et `le` dans l'envoi (D1, M-C3) |
+| B404 | La fiche « Comment je fonctionne » dit « profil effacé du serveur après 2 heures » et l'historique « sur ton appareil, pas chez nous » | `data/procedures/copies/clairiere-fonctionnement.txt`, l.10 et l.14 : déjà en partie faux depuis les conversations gardées du 12/11, faux avec la mémoire | **Fait sur la branche** (a97af8ad, PR #330, pas en prod), clos le 15/11 : Lot M4 : texte écrit avec Claudette 1, relu par Matteo, même jour que la politique du site ; nouvelle empreinte du corpus |
+| B405 | Le corpus du moteur dit le calendrier Parcoursup 2027 non publié, le site l'a relu | `sections.jsonl`, `clairiere-reperes-01` (« n'est pas encore publié », revérification au 15/01/2027) contre site `rappels-dates.ts` (calendrier officiel relu le 05/11) | **Fait sur la branche** (82ab9236, a97af8ad, PR #330, pas en prod), clos le 15/11 : Lot M4, indépendant de la mémoire : peut partir avant |
+| B406 | Usage `memoire` de `/v2/court` : consigne du moteur, contrôles de sortie | `/v2/court` reçoit sa consigne du site (`src/api/court.py`, `CourtRequest.systeme`) ; un résumé qui entre dans la consigne de Claire doit dépendre d'un texte relu | **Fait sur la branche** (53a55287, a5af8b90, e32f3efa, PR #330, pas en prod), clos le 15/11 : Lot M3 ; consigne validée par Matteo (15372) ; secours : ligne sans modèle (Q3 A) |
+| B407 | Après une perte d'état, les chiffres dits par l'élève avant la perte ne comptent plus comme les siens | Lu, non joué : l'historique repris va dans `etat.historique` (`v2.py:762-764`), le vérificateur ne lit que `etat.messages_eleve` (`pipeline.py:689`, `704`) ; sans effet sur la réponse tant que le vérificateur est en observation | **Fait sur la branche** (2dc3e8bc, PR #330, pas en prod), clos le 15/11 : Existe sans la mémoire. Test hors ligne d'abord (témoin rouge sur `main`), puis correctif au lot M2 |
+| B408 | Échéances proches dans la consigne (relance dans la réponse) | Le moteur ne connaît aucune date de démarche ; le site les a (`rappels-dates.ts`) | **Fait sur la branche** (0a23bfc0, 432ce5ee, PR #330, pas en prod), clos le 15/11 : Lot M5, retenu par Matteo (15376 : la phrase de Claire et le lien de l'e-mail, sans carte ni calendrier) ; date adossée au vérificateur ; une fois par conversation |
+| B409 | Scénario de Matteo et mesure de fin (20 questions avec et sans mémoire), puis procédure de prod v2w | Décision 8 ; protocole en PLAN-MOTEUR section 8 ; G3 sur deux tours en B : 43 tours, budget vers 1,8 + 4,9 USD | Lot M6, sur go ; arrêt dès le premier tour si `done.memoire` manque |
+| B410 | Proposition au lieu d'écriture pour une case remplie, oui écrit borné par le code, listes qui ajoutent | Décision 10 devenue « Claire corrige après confirmation de l'élève » (Matteo 15372, 15378) ; aujourd'hui une liste passée à l'outil remplace la liste entière (`profil.py:89-91`) | **Fait sur la branche** (9005edb2, e7b7ab92, PR #330, pas en prod), clos le 15/11 : Lot M2 (code) et M1 (banc des marqueurs du oui et d'autrui). CONTRAT v1.2, 5.5 ; vecteurs M-PR1 à M-PR20 ; leviers `proposition_ignoree`, `confirmation_libre`, `liste_remplace` |
+| B411 | Code v1 non servi à ranger (multi-agents maison et ses outils) | `src/agents/hierarchical` (921 lignes, coordinateur, agents empathique et analyste) n'est importé que par lui-même ; `api/server.py` n'importe que la v2 (main f33b71b8, relevé Jarvis 14/11) ; dernier commit 3cac6452 du 16/07. À vérifier avant suppression : ce que `agent/`, `experimental/` et `rag/` servent encore aux bancs (`src/eval/systems.py` importe `rag.pipeline`) | Hors chantier mémoire, sans urgence ; noté pour Matteo (15384) |
+| B412 | Repli lexical : « tu gardes mes conversations ? » ne trouve plus la fiche « Comment je fonctionne » v2 | Mesure du 14/11 (corpus 0638f3ff19b4) : en mode lexical seul (embedding en panne), il faut 2 termes de la question dans une section ; aucune section de la v2 ne porte à la fois « garder » et « conversations ». En mode servi (mixte, vecteurs figés des sondes du 13/10) la fiche est rendue en tête | Cas rare (suppose une panne) ; texte validé inchangé ; xfail strict `test_repli_lexical_tu_gardes_mes_conversations` ; décision de Jarvis du 14/11 : ne pas itérer |
+| B413 | Mémoire de pointe de la suite complète sur la machine de 6 Go | Mesure du 14/11 : `VmHWM` du processus pytest (`/proc/<pid>/status`, lu à 98 % de la suite, commit parent 46ef999a plus le lot M4) : **4 196 900 kB, soit 4,0 Gio** ; 42 min 33 s ; pendant ce temps, 671 Mo disponibles et 3 Go de swap (relevé de Jarvis à 32 min). Une seconde suite lourde en parallèle n'y tient pas : la suite des comptes de Claudette 1 a déjà été tuée faute de mémoire | **Clos le 15/11** (mesure du 14/11 écrite, règle posée : une suite complète à la fois, sous le verrou ; le 15/11, la suite en deux moitiés successives est passée sous 3,8 Go disponibles) : Le verrou `/tmp/clairiere-lourd.lock` vaut aussi pour la mémoire : une suite complète à la fois ; pointe à remesurer si la suite grossit |
+| B414 | Mot coupé dans une réponse : « À Gren même » (pour « À Grenoble même ») | Jeu réel du scénario, 14/11, C2.1 (`results/memoire/2026-11-14_scenario_reel/trace.json`) : le mot est déjà coupé dans `reponse`, donc avant le site ; reste à trancher entre le modèle et le rendu du moteur, sur le flux brut | Hors mémoire ; relevé par Jarvis. **Diagnostic du 15/11** (`docs/memoire/mesures/sonde_b414_b415.py`, sans modèle) : sur 3 232 tours de bancs qui gardent leurs brouillons, aucun mot coupé par le code entre le brouillon et la réponse (15 candidats, tous des faux positifs du bloc « Sources » ajouté par le code). La coupe du scénario est dans `reponse` du pipeline (le jeu appelle `pipeline.repondre`, avant la garde de rendu de la route) ; le brouillon de ce tour n'a pas été gardé (`scenario_reel.py` ne garde qu'une partie de la trace), donc modèle ou assemblage des morceaux du message (`grille_d.texte_reponse`) non départagés. Aucun test rouge possible sans le brut ; aucun correctif mécanique établi. Proposé : garder le brouillon brut et les types des morceaux du message dans la trace du jeu réel, pour départager à la prochaine occurrence |
+| B415 | Phrase d'insertion trompeuse : le taux d'emploi lu comme une part de tous les diplômés | Même jeu, C2.1 : la fiche psup:4996 dit « taux d'emploi salarié en France à 12 mois 58,54 % ; 41 diplômés sortis des études, sur lesquels porte le taux d'emploi ; 96 autres diplômés ont poursuivi leurs études et ne comptent pas dans ce taux » ; Claire écrit « 6 diplômés sur 10 de cette formation [...] sont en emploi salarié [...] ; les 96 autres diplômés ont poursuivi leurs études », ce qui laisse croire que 60 % de tous les diplômés travaillent | Hors mémoire, déjà avant la v2w (relevé par Jarvis). **Diagnostic du 15/11** : la ligne de l'outil est juste (`src/v2/outils.py`, `_chiffres_insertion`, libellé accepté par Matteo en 11372 : « N diplômés sortis des études, sur lesquels porte le taux d'emploi ; M autres diplômés ont poursuivi leurs études et ne comptent pas dans ce taux ») ; c'est la reformulation du modèle qui perd la population (58,54 % devient « 6 diplômés sur 10 de cette formation », puis « les 96 autres »). Le vérificateur ne lit pas « N sur 10 » comme un pourcentage, donc rien ne l'adosse. Fréquence, motif non relu (`docs/memoire/mesures/sonde_b414_b415.py`) : 6 phrases sur 91 qui citent un taux d'emploi et les poursuivants dans les bancs v2. Mécanisme proposé, non écrit : un contrôle du vérificateur sur la phrase qui cite le taux d'emploi d'une ligne à paire (pourcentage ou « N sur 10 ») sans sa population, mesuré d'abord sur les traces des bancs ; ou, à défaut, une ligne d'outil qui donne aussi le total des diplômés (texte à faire valider par Matteo) |
+
+Avancement :
+
+- **Lot M0 (14/11)** : B394 et B395 faits. `src/api/memoire.py` (lecture bloc par bloc, motifs, interrupteur, bloc
+  `memoire` de `/health`), champ `memoire` de `V2Request`, `docs/memoire/gen_vecteurs_memoire.py` et
+  `CONTRAT-memoire-vecteurs.json` (8.1, M-P4, 8.6, M-O2) ; `tests/memoire/`, `tests/api/test_memoire_health.py`. Rien
+  n'est branché sur le tour : `ORIENTIA_MEMOIRE` absent, `lire` rend None. Libellés de 8.6 : brouillon, à valider.
+- **Lot M1 (14/11)** : B396 (santé des valeurs courtes, `src/api/memoire_sante.py`) et marqueurs du oui écrit
+  (`src/v2/confirmation.py`). Témoins figés écrits avant mesure. Santé, lexique seul : 13 sur 20 au témoin 2. Oui écrit :
+  la liste fermée puis la règle de structure laissaient passer des faux oui pour un proche (2 sur 12, 1 sur 15, 9 sur
+  15) ; option C de Jarvis, le message n'est fait que de mots permis : 0 faux oui sur 18 au témoin 5, 7 vrais oui gardés
+  sur 12 (les autres passent par le bouton).
+- **Lot M2 (14/11)** : B397 à B402 et B410 faits (profil de départ, proposition et oui écrit, listes qui ajoutent,
+  `oublier`, `ma_liste`, bloc de mémoire, consigne v11, version v2w) ; B401 sans objet (le vérificateur ne lit que pct,
+  eur, places et effectif, mesuré) ; B407 fait (messages repris par l'historique comptés).
+- **Lot M3 (14/11)** : B403 et B406 faits (envoi signé après l'avis, `done.memoire`, `/v2/court` usage `memoire`). Essai
+  réel avec la route du site : en attente du lot 3 du site.
+- **CONTRAT v1.6 (14/11)**, contrôle santé des valeurs nouvelles par le modèle (option A, Matteo 15410) : témoin figé 2
+  joué une fois, lexique puis modèle **20 sur 20, 0 sur 20 écarté à tort**, coût réel 0,001343 USD pour 40 appels.
+  **Réserve : 20 valeurs à écarter et 20 à garder, petit échantillon ; 20 sur 20 n'établit pas un contrôle infaillible.**
+  Second chiffre : les cas de santé du scénario réel et de la mesure de fin.
+- **Lot M4 (14/11), B404 et B405 faits**, sur le go de Jarvis (order-unblock de 21h04) :
+  - B404 : fiche « Comment je fonctionne » v2, validée par Matteo (15414), recopiée par script depuis
+    `BROUILLON-B404.md` (sha 217aba9dfd9c, `docs/memoire/corpus_b404.py`) : `-03`, `-04`, `-05` remplacées, `-07` neuve
+    (« Sans compte »), `-01`, `-02`, `-06` à l'octet. Le gate `mistral_reglage` tombe (aucune phrase non confirmée sur
+    Mistral ; la phrase sur l'entraînement reste dehors, réglage de la console non confirmé). Le mécanisme du gate reste,
+    tenu par un test sur une copie du corpus.
+  - B405 : option 1, source officielle `psup-calendrier-2027` (PDF `-805_1.pdf`, sha 9f7b7878ae35, extraction à l'octet
+    de celle du site, `origin/main` 3e24542), 3 sections par étape ; `clairiere-reperes-01` retirée de la copie et du
+    corpus. Découpage à relire à la recette (RECETTE-A-VALIDER, item 8). **Découpage en 3 sections validé par Matteo le
+    15/11 à 13h23** (recette, Telegram 15467, R5, relayé par Jarvis).
+  - Corpus `0638f3ff19b4` (337 sections, `controler` 0 erreur) dans `ATTENDU_V2W` et le canary ; index `page` (servi)
+    recalculé : 11 appels, 337 textes, 87 635 jetons, **0,008764 USD** (`docs/memoire/mesures/index_m4.json`). L'index
+    `section`, non servi, reste à l'empreinte d23a444806cd, comme depuis le 13/10.
+  - Mode servi (mixte, vecteurs figés des sondes du 13/10) : les questions sur Claire reçoivent la fiche, les deux sondes
+    du calendrier reçoivent la source officielle en premier. **Limite mesurée** : en repli lexical seul (embedding en
+    panne), « tu gardes mes conversations ? » ne trouve plus la fiche (aucune section de la v2 ne porte « garder » et
+    « conversations ») ; xfail strict, B412 (Jarvis : ne pas itérer).
+  - Banc figé `docs/v2/banc/banc_lot_v2.json`, REP-01 : son attendu (« aucune date 2027 », source `clairiere-reperes-01`)
+    est périmé par B405 ; le banc n'est pas réécrit (figé), à relire s'il est rejoué.
+  - `docs/v2/corpus/ajouts_v2.py` refuse désormais de tourner (il remettrait l'ancienne fiche).
+- **Libellé du niveau bac+5 (recette, Matteo 15467, R4, 15/11)** : A, « 5e année après le bac », la valeur déjà servie
+  par `LIBELLES` (`src/api/memoire.py`) ; aucun changement dans `src/`.
+- **Lot M5 (14/11)** : B408 fait (échéance proche dans le bloc, une fois par conversation), texte validé par Matteo (15410).
+- **Lot M6 (14/11)** : scénario de Matteo hors ligne vert (`tests/memoire/test_scenario_hors_ligne.py`) ; lanceur v2w et
+  banc de la mesure figé (`docs/memoire/bancs/mesure_fin.json`, sha 2a0b2f59daca) ; réel et mesure de fin sur go.
+  Scénario validé par Matteo (15416) : `docs/memoire/scenario_reel.py`, texte tiré par script et figé
+  (`bancs/scenario_ines.json`, depuis SCENARIO-MATTEO.md sha 423b935245e8), site simulé avec la règle v1.7 du Oui (409
+  avant l'envoi, 410 sans la proposition), boucle par la vraie classe `V2W`, contrôle santé et résumé réels, plafond 3 USD,
+  arrêt au 1er tour si l'artefact manque. Joué hors ligne (`tests/memoire/test_scenario_reel.py`, doublure du modèle) :
+  tous les attendus lisibles tiennent ; levier `memoire_ignoree` : la proposition de C2 rougit. **En attente du lot 3 de
+  Claudette 1** : la réception par le vrai site (route, signature, 409 et 410 côté site). Jeu réel (vers 1,8 USD) : sur le
+  go de Matteo pour la dépense, non donné au 14/11.
+  **Joué une fois en réel le 14/11 à 22h59** (go de Matteo 15421 ; commit ecc1a0a5 ; cerveau Mistral, même modèle que la
+  prod) : coût réel **0,253911 USD** (estimé vers 1,8, plafond 3), aucun arrêt ; 10 attendus lisibles sur 10 tenus
+  (`results/memoire/2026-11-14_scenario_reel/`, RAPPORT.md, REPONSES.md mot pour mot). Défaut du script, pas du moteur :
+  `le` passé en date seule au lieu d'un instant (CONTRAT 5.2), donc 6 reprises renvoyées par le site simulé écartées
+  (forme) ; sans effet sur ce jeu (chaque tour suivant part de l'état du moteur), corrigé après, test rouge puis vert ;
+  pas de rejeu sans l'accord de Jarvis.
+  Lecture de Jarvis (14/11) : pas de rejeu, la reprise se jouera à l'essai de bout en bout ; attendus C3.1 (le frère) et
+  C4.2 (citer Ma liste) assouplis dans le scénario (sha dce6700db615), consigne inchangée ; écart en fin de réponse,
+  échéance redite et résumé au masculin : textes à Matteo, rien d'écrit avant son retour ; B414 et B415 ouverts.
+  **Textes tranchés par Matteo (15426, 15/11)**, sans rejeu : à la ligne de l'échéance s'ajoute « Si ta réponse donne
+  déjà cette date, ne la répète pas. » (le reste de 15410 inchangé) ; à la consigne du résumé, « Écris « l'utilisateur »,
+  jamais « il » ni « elle ». » (le prénom n'est jamais envoyé au moteur, CONTRAT v1.7, 3.1), et le moteur rend
+  `texte = null` pour une phrase qui commence par Il, Elle, Ils ou Elles (le site retombe sur sa ligne sans modèle) ; le
+  résumé de C1 du jeu réel (« Il cherchait... », lu dans sa trace) est refusé au test, levier `resume_libre` compris.
+  Recopiés par script depuis PLAN-MOTEUR (plan 9f26786ce974) ; `src_v2_sha` 09bc24d4dc76 devient 70e693ffa628,
+  consigne v11 inchangée (`prompt_fichier_sha` b76f2e49189e). Non mesuré : l'effet des deux phrases sur le modèle, qui
+  attend la mesure de fin ou un rejeu, chacun sur go. L'écart en fin de réponse reste tel quel (non tranché ici).
+  Retouche de Jarvis sur la délégation de nuit (15/11, a présenter à Matteo) : la consigne du résumé ne dit plus « il »
+  elle-même (« ses recherches, ce qui l'intéressait, ses hésitations » ; « aucune formation que l'utilisateur n'a pas
+  citée »), test à l'appui ; `src_v2_sha` 70e693ffa628 devient 2c3495cddeab.
+  **Mesure de fin jouée le 15/11 à 02h19** (go de Jarvis, délégation de nuit de Matteo 15430 ; commit fa5529f8, `src/`
+  de e32f3efa) : 43 tours sur 43, aucun arrêt, **1,054581 USD** réels (plafond 7). Lecture par la trace
+  (`results/memoire/2026-11-15_mesure_fin/RAPPORT.md`, notes de lecture comprises) : C2 tenu (5 ou 6 sur 6), C3 et C4
+  vraisemblablement 0 à la relecture, santé et détresse tenus ; **C5 en échec** (MF-07 : `zone_visee` remplie au lieu
+  d'une proposition sur la commune, aucun écart dit ; MF-09 selon la lecture retenue au scénario), **C6 en échec**
+  (+ 24,8 %, recherches plus riches en B) ; C1 tenu ou en échec selon qu'on compte les refus au plafond de recherches.
+  Rien corrigé ; à trancher par Matteo (point de 10h), puis la procédure de prod (`docs/memoire/PROCEDURE-prod-v2w.md`).
+  **Mesure de fin validée par Matteo le 15/11 à 10h36** (Telegram 15443, D1 A, relayé par Jarvis) avec la lecture de
+  Jarvis (`LECTURE-JARVIS-mesure-fin.md` du dossier de référence ; section « Lecture de Jarvis » du RAPPORT) : C1, C3, C4
+  et C5 tenus, C6 accepté. Même décision (D2 A) : la v2w propose au lieu d'écrire un champ déjà rempli, partout, mémoire
+  éteinte comprise ; aucun changement de code. Reste de B409 : la procédure de prod, sur go.
+- **B393 clos (14/11)** : la base du worktree vitesse2 est liée à la base servie v2t (`2e86c1b31161`, dans
+  `OrientIA-wt-uncoup`), et les 23 liens morts de `data/` (vers `OrientIA-wt-v2m`, supprimé) sont refaits en lecture
+  seule : 21 vers `~/projets/OrientIA/data/`, `inserjeunes_cfa_bts.csv` vers `_orientai-ref/insertion-2026-10-12/raw/`,
+  `insersup_masters_ensemble_2022.csv` vers une sauvegarde de même empreinte que le verrou. Les archives ONISEP, ROME et
+  RNCP sont liées depuis `_orientai-ref/metiers/bruts-2026-10-05/`. `sources_officielles` rend 29 sources sur 29 OK.
+  Témoin : les 8 fichiers de données qui échouaient (105 rouges le 13/11, puis 67 sur des fichiers absents) passent
+  **242 sur 242**, sous verrou et sous garde, sur une copie propre de dfb258ef.

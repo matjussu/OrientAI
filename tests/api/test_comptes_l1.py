@@ -868,7 +868,7 @@ def test_health_ajoute_en_dernier(monkeypatch):
     client, _ = monter(monkeypatch)
     corps = client.get("/health").json()
     cles = list(corps)
-    assert cles[-3:] == ["budget", "billet", "relecture"] and cles.index("v2") < cles.index("mistral_cle") < cles.index("budget")
+    assert cles[-4:] == ["budget", "billet", "relecture", "memoire"] and cles.index("v2") < cles.index("mistral_cle") < cles.index("budget")
     rel = corps["relecture"]
     assert {k: rel[k] for k in ("etat", "anomalie", "secret_copie")} == {"etat": "off", "anomalie": None, "secret_copie": False}
     assert len(rel["src_relecture_sha"]) == len(rel["consigne_classement_sha"]) == 12
@@ -878,7 +878,7 @@ def test_health_ajoute_en_dernier(monkeypatch):
 
 def test_src_v2_inchange():
     """La garantie de ce lot : aucune ligne de `src/v2`, donc le cerveau mesuré reste servi."""
-    assert sv2.sha_src_v2() == sv2.ATTENDU_V2V["src_v2_sha"]
+    assert sv2.sha_src_v2() == sv2.ATTENDU["src_v2_sha"]
 
 
 # ─────────────────────────── La garde autour du vrai Pipeline, sans réseau ───────────────────────────
