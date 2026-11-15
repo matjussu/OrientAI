@@ -717,6 +717,13 @@ Avancement :
   Retouche de Jarvis sur la délégation de nuit (15/11, a présenter à Matteo) : la consigne du résumé ne dit plus « il »
   elle-même (« ses recherches, ce qui l'intéressait, ses hésitations » ; « aucune formation que l'utilisateur n'a pas
   citée »), test à l'appui ; `src_v2_sha` 70e693ffa628 devient 2c3495cddeab.
+  **Mesure de fin jouée le 15/11 à 02h19** (go de Jarvis, délégation de nuit de Matteo 15430 ; commit fa5529f8, `src/`
+  de e32f3efa) : 43 tours sur 43, aucun arrêt, **1,054581 USD** réels (plafond 7). Lecture par la trace
+  (`results/memoire/2026-11-15_mesure_fin/RAPPORT.md`, notes de lecture comprises) : C2 tenu (5 ou 6 sur 6), C3 et C4
+  vraisemblablement 0 à la relecture, santé et détresse tenus ; **C5 en échec** (MF-07 : `zone_visee` remplie au lieu
+  d'une proposition sur la commune, aucun écart dit ; MF-09 selon la lecture retenue au scénario), **C6 en échec**
+  (+ 24,8 %, recherches plus riches en B) ; C1 tenu ou en échec selon qu'on compte les refus au plafond de recherches.
+  Rien corrigé ; à trancher par Matteo (point de 10h), puis la procédure de prod (`docs/memoire/PROCEDURE-prod-v2w.md`).
 - **B393 clos (14/11)** : la base du worktree vitesse2 est liée à la base servie v2t (`2e86c1b31161`, dans
   `OrientIA-wt-uncoup`), et les 23 liens morts de `data/` (vers `OrientIA-wt-v2m`, supprimé) sont refaits en lecture
   seule : 21 vers `~/projets/OrientIA/data/`, `inserjeunes_cfa_bts.csv` vers `_orientai-ref/insertion-2026-10-12/raw/`,
