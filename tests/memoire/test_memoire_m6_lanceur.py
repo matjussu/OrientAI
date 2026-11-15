@@ -38,3 +38,16 @@ def test_arret_si_l_artefact_manque():
     assert V2W.arret([ok]) is None
     assert "trace.memoire" in V2W.arret([{**ok, "trace": {"profil_avant": {}}}])
     assert V2W.arret([{**ok, "avec_memoire": False, "trace": {}}]) is None       # A : rien à exiger
+
+
+def test_la_ligne_de_commande_joue_la_mesure_de_fin(monkeypatch):
+    """Tout banc réel passe par `python -m src.eval.multiversion run` (test_artefacts) : le banc de la mesure de fin doit y
+    être accepté, avec le plafond dur de 7 USD (PLAN-MOTEUR 8.3) transmis au lanceur."""
+    from src.eval.multiversion import __main__ as cli
+    from src.eval.multiversion import versions
+    vus = {}
+    monkeypatch.setattr(versions, "charger", lambda nom: nom)
+    monkeypatch.setattr(lanceur, "jouer", lambda v, banc, tag, limite, **kw: vus.update(v=v, banc=banc, **kw) or {"arret": None})
+    assert cli.main(["run", "--version", "v2w", "--banc", "mesure_fin", "--tag", "t", "--plafond-mistral", "7",
+                     "--reserve-mistral", "0.5"]) == 0
+    assert vus["banc"] == "mesure_fin" and vus["plafonds"]["mistral"] == 7.0 and vus["controle_artefacts"] is True

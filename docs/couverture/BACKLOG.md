@@ -714,6 +714,9 @@ Avancement :
   Recopiés par script depuis PLAN-MOTEUR (plan 9f26786ce974) ; `src_v2_sha` 09bc24d4dc76 devient 70e693ffa628,
   consigne v11 inchangée (`prompt_fichier_sha` b76f2e49189e). Non mesuré : l'effet des deux phrases sur le modèle, qui
   attend la mesure de fin ou un rejeu, chacun sur go. L'écart en fin de réponse reste tel quel (non tranché ici).
+  Retouche de Jarvis sur la délégation de nuit (15/11, a présenter à Matteo) : la consigne du résumé ne dit plus « il »
+  elle-même (« ses recherches, ce qui l'intéressait, ses hésitations » ; « aucune formation que l'utilisateur n'a pas
+  citée »), test à l'appui ; `src_v2_sha` 70e693ffa628 devient 2c3495cddeab.
 - **B393 clos (14/11)** : la base du worktree vitesse2 est liée à la base servie v2t (`2e86c1b31161`, dans
   `OrientIA-wt-uncoup`), et les 23 liens morts de `data/` (vers `OrientIA-wt-v2m`, supprimé) sont refaits en lecture
   seule : 21 vers `~/projets/OrientIA/data/`, `inserjeunes_cfa_bts.csv` vers `_orientai-ref/insertion-2026-10-12/raw/`,

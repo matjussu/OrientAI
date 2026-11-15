@@ -113,6 +113,17 @@ def test_consigne_du_resume_dit_l_utilisateur_jamais_il_ni_elle():
     assert "prénom" not in TEXTES["resume"]
 
 
+def test_la_consigne_du_resume_ne_dit_plus_il_elle_meme():
+    """Jarvis, délégation de nuit (15/11), règle de Matteo 15426 appliquée à la consigne elle-même : hors de la phrase qui
+    l'interdit, aucun « il » ni « elle » isolé."""
+    import re
+    reste = TEXTES["resume"].replace("Écris « l'utilisateur », jamais « il » ni « elle ».", "")
+    assert reste != TEXTES["resume"]
+    assert not re.search(r"\b(?:il|elle)s?\b", reste, flags=re.I), re.findall(r".{20}\b(?:il|elle)s?\b.{20}", reste, flags=re.I)
+    assert "à l'imparfait, sans tutoyer : ses recherches, ce qui l'intéressait, ses hésitations." in TEXTES["resume"]
+    assert "aucune formation que l'utilisateur n'a pas citée." in TEXTES["resume"]
+
+
 @pytest.mark.parametrize("sortie", [C1_REEL, "Elle cherchait un BUT.", "L'utilisateur cherchait un BUT. Il hésitait.",
                                     "L'utilisateur visait Lyon ! Ils déménageaient.", "Elles cherchaient un BTS."])
 def test_une_phrase_qui_commence_par_il_ou_elle_texte_null(sortie, modele):
