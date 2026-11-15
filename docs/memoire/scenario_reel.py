@@ -218,7 +218,9 @@ def jouer(v, convs: list[dict], site: Site, controler=None, resumer=None, plafon
             total += cout
             plus_cher = max(plus_cher, cout)
             ligne.update(reponse=r["reponse"], cout_usd=cout, trace_memoire=r["trace"].get("memoire"),
-                         profil_avant=r["trace"].get("profil_avant"), outils=r["trace"].get("outils"))
+                         profil_avant=r["trace"].get("profil_avant"), outils=r["trace"].get("outils"),
+                         # B414 (15/11) : le brut du modèle et le relevé de ses appels, pour départager une coupe.
+                         brouillons=r["trace"].get("brouillons"), appels_modele=r["trace"].get("appels_modele"))
             dernier = {"memoire": r["trace"].get("memoire") or {}}
             tours.append(ligne)
             if inconnu:

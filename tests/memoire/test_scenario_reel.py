@@ -93,6 +93,10 @@ def test_les_attendus_du_scenario_tiennent_par_la_boucle_du_jeu_reel(appels):
     assert not ecartes, ecartes                     # la reprise renvoyée par le site simulé est lue (`le` en instant, 5.2)
     assert sum(appels) == 3                         # résumés de C1, C2 et C4 ; C3, marquée santé, n'en demande aucun
     assert 0 < sortie["cout_usd"] < 0.01            # contrôle et résumés comptés
+    # B414 (15/11) : le brouillon brut et le relevé des appels au modèle sont gardés, pour départager une coupe à la prochaine
+    # occurrence (modèle ou assemblage du message).
+    msg = [x for x in sortie["tours"] if x["genre"] == "message"]
+    assert all("brouillons" in x and "appels_modele" in x for x in msg)
 
 
 def test_levier_memoire_ignoree_rougit_la_proposition_de_c2(appels, monkeypatch):
