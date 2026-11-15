@@ -238,10 +238,9 @@ ATTENDU_V2S = {**ATTENDU_V2R, "src_v2_sha": "6bc4f7b1fc4a", "corpus_sha": "a553a
 ATTENDU_V2T = {**ATTENDU_V2S, "src_v2_sha": "f9853139b994", "prompt_fichier_sha": "8c50fd5d2442", "corpus_sha": "feb4fb4806ed",
                "base_sha256": "2e86c1b311619db8da68b20e069a27663c4d3cdadb12bcc4e93e0bd3976300b8"}
 # Empreintes de la v2v : celles de la v2t, sauf `src_v2_sha` (pipeline : mode du vérificateur), relevé sur `git archive`
-# du commit de la PR (docs/verificateur/CONCEPTION-observation.md, section 5). B415 (15/11, branche
-# feat/b415-secours-insertion, à valider par Matteo : texte servi) : le secours « fiches » écrit la ligne d'insertion à
-# paire par `outils._chiffres_insertion` ; seul `src/v2/pipeline.py` change, e9f4e54923d4 devient 9cf685c8525a, relevé
-# sur `git archive` de la branche (à relever de nouveau sur le commit de la PR avant la prod).
+# du commit de la PR (docs/verificateur/CONCEPTION-observation.md, section 5). B415 (texte servi validé par Matteo le
+# 15/11, Telegram 15443) : le secours « fiches » écrit la ligne d'insertion à paire par `outils._chiffres_insertion` ;
+# seul `src/v2/pipeline.py` change, e9f4e54923d4 devient 9cf685c8525a, relevé sur `git archive` du commit de la PR.
 ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "9cf685c8525a"}
 ATTENDU = ATTENDU_V2V   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
