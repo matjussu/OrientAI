@@ -1087,8 +1087,32 @@ def _chiffres_du_secours(valeurs: list[dict]) -> list[str]:
         if notion not in par_notion or annee > par_notion[notion][0]:
             par_notion[notion] = (annee, v)
     out = []
+    paire = _insertion_a_paire(par_notion)
     for notion, (annee, v) in par_notion.items():
+        if paire is not None and notion.startswith("insertion."):
+            if paire not in out:
+                out.append(paire)                   # à la place de la première ligne d'insertion, une seule fois
+            continue
         precision = ", ".join(filter(None, ["national" if v.get("portee") == "nationale" else None, annee or None]))
         libelle = v.get("libelle") or notion
         out.append(f"{libelle}" + (f" ({precision})" if precision else "") + f" : {vf._fmt(v['valeur'], v['unite'])}")
     return out
+
+
+def _insertion_a_paire(par_notion: dict) -> str | None:
+    """B415 (15/11) : quand la ligne d'insertion porte sortants ET poursuivants, le secours l'écrit comme l'outil, en une
+    ligne, par la même fonction (`outils._chiffres_insertion`, libellé accepté par Matteo en 11372) : le taux d'emploi
+    garde sa population. Avant : taux puis effectifs sur des lignes à part (39 phrases distinctes du secours relevées sur
+    les bancs v2, mesure à blanc du 15/11, `docs/memoire/mesures/MESURE-B415.md` de feat/memoire-eleve). None sans
+    paire, avec une portée (prédécesseur, national) ou sans libellé : le secours d'avant."""
+    from src.v2.outils import _chiffres_insertion
+    ins = {n: v for n, (_, v) in par_notion.items() if n.startswith("insertion.")}
+    if not {"insertion.effectif_sortants", "insertion.effectif_poursuivants"} <= set(ins):
+        return None
+    if any(v.get("portee") not in (None, "formation") for v in ins.values()):
+        return None
+    libelle = ins["insertion.effectif_sortants"].get("libelle") or ""
+    if " (" not in libelle or not libelle.endswith(")"):
+        return None
+    lg = {n.split(".", 1)[1]: v["valeur"] for n, v in ins.items()}
+    return "Insertion" + libelle[libelle.index(" ("):] + " : " + " ; ".join(_chiffres_insertion(lg))
