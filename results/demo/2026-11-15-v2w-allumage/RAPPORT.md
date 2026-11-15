@@ -30,6 +30,20 @@ Le témoin d'avant (`results/demo/2026-11-15-v2w-prod-temoins/court_memoire_off.
 **Dépense de l'allumage : 0,000054 USD** (le résumé). La chaîne réelle par le site (deux conversations d'un compte
 témoin, reprise, proposition puis Oui, 204 au journal) est jouée par Claudette 1, plafond 1 USD (go de Jarvis).
 
+## Chaîne réelle par le site (Claudette 1, 18h58 à 19h01Z), relevée dans le journal du moteur
+
+Journal du déploiement 897839e5 (`logs_chaine.jsonl`) :
+
+| Route | Lignes | Coût |
+|---|---|---|
+| `/v2/answer/stream`, v2w | 3 tours (conversations 6ca6161b, c4090c44 deux fois) | 0,182301 + 0,120645 + 0,101983 = **0,404929 USD** |
+| `/v2/court` usage `memoire` | 2 résumés (18h59:01, 18h59:51), `texte` rendu | 0,000040 + 0,000080 = **0,000120 USD** |
+| `/v2/court` usage `titre` | 2 titres (18h59:01, 18h59:55) | 0,000054 + 0,000052 = **0,000106 USD** |
+| Envoi de la mémoire au site (`POST /api/v1/moteur/memoire`) | 3 envois, après chaque tour | **204** à chaque fois ; 0 `memoire_perdue` |
+
+`/v2/court` de la chaîne : **0,000226 USD**. Le texte des résumés n'est pas au journal (le moteur n'y écrit que `texte`
+vrai ou faux) ; celui que Jarvis a relevé (une préférence non dite) est noté en B418.
+
 ## Appris
 
 - `railway up` est SKIPPED quand les chemins surveillés de Railway (`src/**`) ne changent pas par rapport au déploiement
