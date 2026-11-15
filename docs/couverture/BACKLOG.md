@@ -724,6 +724,10 @@ Avancement :
   d'une proposition sur la commune, aucun écart dit ; MF-09 selon la lecture retenue au scénario), **C6 en échec**
   (+ 24,8 %, recherches plus riches en B) ; C1 tenu ou en échec selon qu'on compte les refus au plafond de recherches.
   Rien corrigé ; à trancher par Matteo (point de 10h), puis la procédure de prod (`docs/memoire/PROCEDURE-prod-v2w.md`).
+  **Mesure de fin validée par Matteo le 15/11 à 10h36** (Telegram 15443, D1 A, relayé par Jarvis) avec la lecture de
+  Jarvis (`LECTURE-JARVIS-mesure-fin.md` du dossier de référence ; section « Lecture de Jarvis » du RAPPORT) : C1, C3, C4
+  et C5 tenus, C6 accepté. Même décision (D2 A) : la v2w propose au lieu d'écrire un champ déjà rempli, partout, mémoire
+  éteinte comprise ; aucun changement de code. Reste de B409 : la procédure de prod, sur go.
 - **B393 clos (14/11)** : la base du worktree vitesse2 est liée à la base servie v2t (`2e86c1b31161`, dans
   `OrientIA-wt-uncoup`), et les 23 liens morts de `data/` (vers `OrientIA-wt-v2m`, supprimé) sont refaits en lecture
   seule : 21 vers `~/projets/OrientIA/data/`, `inserjeunes_cfa_bts.csv` vers `_orientai-ref/insertion-2026-10-12/raw/`,

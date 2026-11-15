@@ -23,3 +23,7 @@ go de dépense de Jarvis sur la délégation de nuit de Matteo (15430), ordre 20
   l'envoi au site (`trace.memoire.done` dit ce que le site recevrait) ; aucun juge payant.
 - **Lecture** : chaque critère dans la trace, par motif puis relecture de Jarvis ; le rapport dit ce qui n'a pas pu être
   lu. Réponses mot pour mot dans `REPONSES.md`.
+
+**Validée le 15/11 à 10h36 par Matteo** (Telegram 15443, D1 A, relayé par Jarvis), avec la lecture de Jarvis
+(`LECTURE-JARVIS-mesure-fin.md` du dossier de référence ; `results/memoire/2026-11-15_mesure_fin/RAPPORT.md`, section
+« Lecture de Jarvis »). Ajout après coup : la règle ci-dessus n'a pas changé.
