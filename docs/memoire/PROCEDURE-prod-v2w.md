@@ -144,6 +144,9 @@ B415 (#331, sauté par Railway) et la v2w en `off`. Pas de `commitHash` côté R
 
 ## 5. Témoins après déploiement
 
+**Joués le 15/11/2026** sur le déploiement 491e578e (`railway up` de f3048a50, section 4 bis) : 5.1 à 5.5 VERTS, 4 tours
+réels pour 0,300455 USD ; 5.6 au geste de Jarvis. Rapport : `results/demo/2026-11-15-v2w-prod-temoins/RAPPORT.md`.
+
 1. `/health` : bloc `v2` égal à `docs/prod/empreintes_attendues.json` de `main` (v2w), `ok` true ; cerveau Scaleway,
    secours Mistral ; **`memoire` = `{"etat": "off", "effectif": false, "anomalie": null, "secret": false}`** ;
    `relecture` et `billet` inchangés ; `mistral_cle` actif.
