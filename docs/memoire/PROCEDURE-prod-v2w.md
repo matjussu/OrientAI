@@ -215,6 +215,14 @@ lecteurs, puis effacement. Le saut de ligne final est retiré à la création : 
    cd $D2 && railway up "$D2" $P --ci
    ```
 
+**Mesuré au geste du 15/11 (19h36 Paris) : ce `railway up` est SKIPPED** (déploiement e7aff692, « no changes detected
+in watch paths, build will skip »). Le filtre des chemins surveillés de Railway s'applique aussi à `railway up` : un
+contexte dont `src/` est identique au déploiement actif ne se construit pas. Le `railway up` de 15h59 était passé parce
+que `src/` changeait (B415 et v2w). `ORIENTIA_MEMOIRE=on` était déjà posée (`--skip-deploys`) : variables à `on`, service
+à `off`. Voie retenue par Jarvis : « Redeploy » de 491e578e au tableau de bord Railway, par Matteo (même image,
+variables du moment) ; ni `railway redeploy` en CLI (il vise le dernier déploiement, SKIPPED), ni l'API. **Pour un
+changement de variable seule, la voie est ce clic, pas `railway up`.** Même chose pour le retour arrière à `off`.
+
 ### 6.3 Témoins après l'allumage
 
 1. Déploiement SUCCESS ; `/health` : `ok` true, bloc `v2` inchangé (v2w, cfd4c9b6fc26, b76f2e49189e, 0638f3ff19b4),
@@ -237,7 +245,7 @@ tête de main, comme elle l'a préparé ». Une seule phrase pour les deux temps
 
 **Éteindre la mémoire, sans code (UN déploiement)** : si un témoin de la section 6 rougit, ou sur décision.
 ```
-railway variable set ORIENTIA_MEMOIRE=off --skip-deploys $P > /dev/null     # puis le railway up de 6.2.3, même tête
+railway variable set ORIENTIA_MEMOIRE=off --skip-deploys $P > /dev/null     # puis « Redeploy » du déploiement actif au tableau de bord
 ```
 Pas de pose sans `--skip-deploys` tant que la CI ne démarre pas (section 6, corrigé du 15/11). Vérifier d'abord que la
 tête de `main` est la v2w. Témoins : SUCCESS ; `/health` `memoire.etat` `off` ; canary vert. Ce
