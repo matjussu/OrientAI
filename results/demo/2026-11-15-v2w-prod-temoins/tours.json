@@ -1,0 +1,1961 @@
+{
+ "url": "https://orientia-api-production.up.railway.app",
+ "debut": "2026-11-15T15:04:05Z",
+ "plafond_usd": 0.5,
+ "tours": [
+  {
+   "nom": "fonctionnement",
+   "question": "Comment tu fonctionnes ?",
+   "conversation": "68e9491f",
+   "statut": 200,
+   "latence_s": 5.62,
+   "cout_usd": 0.043086,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 1.16,
+     "entree": 9119,
+     "cache": null,
+     "sortie": 122,
+     "raisonnement": 76,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.824,
+     "silence_max_s": 0.824
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 2.21,
+     "entree": 9846,
+     "cache": null,
+     "sortie": 598,
+     "raisonnement": 125,
+     "fin": "stop",
+     "premier_octet_s": 0.474,
+     "silence_max_s": 0.474
+    }
+   ],
+   "garanties": {
+    "adosses": true,
+    "citations": true
+   },
+   "verificateur": {
+    "mode": "observation",
+    "reecriture": false,
+    "motifs": [],
+    "retraits": 0,
+    "lecture_office": 0,
+    "citation_invalide_servie": 0
+   },
+   "reponse": "Je suis Claire, une intelligence artificielle — pas une personne — qui t'aide à t'orienter après le bac sur la plateforme Clairière : licences, BUT, BTS, prépas, masters et formations de santé, des maths et de l'info au droit, aux langues ou au tourisme. Je ne remplace pas un conseiller d'orientation, et le choix reste le tien (Clairière).\n\n**D'où viennent mes chiffres**\n- Je connais 33 631 formations, tirées de Parcoursup, de MonMaster et des sites d'universités, avec leurs chiffres publics : places, taux d'accès, insertion des diplômés (Clairière).\n- L'insertion vient du ministère (InserSup pour les licences, masters, BUT et écoles d'ingénieurs ; InserJeunes pour les BTS), les métiers des fiches de l'Onisep, et les règles d'accès (PASS, LAS…) des textes officiels (Clairière).\n- Ce sont surtout des chiffres de 2023 à 2025, et des salaires des diplômés 2022. Quand une donnée me manque, je le dis plutôt que de l'inventer (Clairière).\n\n**Tes données**\n- Tes conversations et ce que je retiens de toi sont chiffrés sur ton compte et hébergés en Europe. Personne de l'équipe ne les lit ; seules les conversations que tu choisis de partager pour m'améliorer sont relues (Clairière).\n- Tes messages sont traités par deux entreprises françaises, Scaleway et Mistral, dans leurs centres européens (Clairière).\n\n**Mes limites**\n- Je peux me tromper ou généraliser sans appui : avant de décider, vérifie les chiffres importants sur la fiche Parcoursup ou MonMaster de la formation, que je cite (Clairière).\n\nTu cherches une formation en particulier, ou tu veux explorer un domaine ?\n\nSources :\n- Clairière : « Comment je fonctionne » (relu le 2026-11-14)",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche dans les procédures officielles : « Comment fonctionne Claire : qui elle est, d'où viennent ses… »",
+     "n": 1,
+     "outil": "chercher_connaissance"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 4,
+     "erreur": null,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "procedure",
+       "id": "clairiere-fonctionnement",
+       "nom": "Clairière",
+       "titre": "Comment je fonctionne"
+      }
+     ]
+    },
+    {
+     "type": "token",
+     "content": "Je suis Claire, une intelligence artificielle — pas une personne — qui t'aide à t'orienter après le bac sur la plateforme Clairière : licences, BUT, BTS, prépas, masters et formations de santé, des maths et de l'info au droit, aux langues ou au tourisme. Je ne remplace pas un conseiller d'orientation, et le choix reste le tien (Clairière).\n\n**D'où viennent mes chiffres**\n- Je connais 33 631 formations, tirées de Parcoursup, de MonMaster et des sites d'universités, avec leurs chiffres publics : places, taux d'accès, insertion des diplômés (Clairière).\n- L'insertion vient du ministère (InserSup pour les licences, masters, BUT et écoles d'ingénieurs ; InserJeunes pour les BTS), les métiers des fiches de l'Onisep, et les règles d'accès (PASS, LAS…) des textes officiels (Clairière).\n- Ce sont surtout des chiffres de 2023 à 2025, et des salaires des diplômés 2022. Quand une donnée me manque, je le dis plutôt que de l'inventer (Clairière).\n\n**Tes données**\n- Tes conversations et ce que je retiens de toi sont chiffrés sur ton compte et hébergés en Europe. Personne de l'équipe ne les lit ; seules les conversations que tu choisis de partager pour m'améliorer sont relues (Clairière).\n- Tes messages sont traités par deux entreprises françaises, Scaleway et Mistral, dans leurs centres européens (Clairière).\n\n**Mes limites**\n- Je peux me tromper ou généraliser sans appui : avant de décider, vérifie les chiffres importants sur la fiche Parcoursup ou MonMaster de la formation, que je cite (Clairière).\n\nTu cherches une formation en particulier, ou tu veux explorer un domaine ?\n\nSources :\n- Clairière : « Comment je fonctionne » (relu le 2026-11-14)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 5689.8,
+     "conversation_id": "prod-v2w-fonctionnement-c2b4cc2a",
+     "version": "v2w",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "chercher_connaissance",
+        "texte": "je cherche dans les procédures officielles : « Comment fonctionne Claire : qui elle est, d'où viennent ses… »",
+        "trouve": 4,
+        "erreur": null,
+        "texte_fin": "4 extraits trouvés dans les pages officielles"
+       }
+      ],
+      "chiffres_verifies": 0,
+      "fiches": 0,
+      "pages_procedure": 1,
+      "ouvrir": false,
+      "fiches_lues": [],
+      "pages": [
+       {
+        "provenance": "Clairière",
+        "titre": "Comment je fonctionne",
+        "lien": null
+       }
+      ],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "fumee-3c7909b99e184c138bcb3e32",
+     "sensible": false,
+     "cout_usd": 0.043086,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 1.16,
+       "entree": 9119,
+       "cache": null,
+       "sortie": 122,
+       "raisonnement": 76,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.824,
+       "silence_max_s": 0.824
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 2.21,
+       "entree": 9846,
+       "cache": null,
+       "sortie": 598,
+       "raisonnement": 125,
+       "fin": "stop",
+       "premier_octet_s": 0.474,
+       "silence_max_s": 0.474
+      }
+     ],
+     "profil_champs": [],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "verificateur": {
+      "mode": "observation",
+      "reecriture": false,
+      "motifs": [],
+      "retraits": 0,
+      "lecture_office": 0,
+      "citation_invalide_servie": 0
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "chercher_connaissance",
+        "arguments": {
+         "question": "Comment fonctionne Claire : qui elle est, d'où viennent ses chiffres, ce qu'elle retient, ses limites",
+         "theme": "T0"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "nom": "miage_places",
+   "question": "Combien de places en M1 MIAGE à Dauphine ?",
+   "conversation": "c3ff1f4d",
+   "statut": 200,
+   "latence_s": 7.83,
+   "cout_usd": 0.074657,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 1.46,
+     "entree": 9129,
+     "cache": null,
+     "sortie": 266,
+     "raisonnement": 240,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.666,
+     "silence_max_s": 0.666
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 1.57,
+     "entree": 10553,
+     "cache": null,
+     "sortie": 340,
+     "raisonnement": 305,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.71,
+     "silence_max_s": 0.71
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 3.99,
+     "entree": 12205,
+     "cache": null,
+     "sortie": 999,
+     "raisonnement": 725,
+     "fin": "stop",
+     "premier_octet_s": 0.456,
+     "silence_max_s": 0.456
+    }
+   ],
+   "garanties": {
+    "adosses": true,
+    "citations": true
+   },
+   "verificateur": {
+    "mode": "observation",
+    "reecriture": false,
+    "motifs": [],
+    "retraits": 0,
+    "lecture_office": 0,
+    "citation_invalide_servie": 0
+   },
+   "reponse": "Dauphine affiche **80 places en M1 MIAGE pour 2026/2027** selon son propre site ; sur MonMaster, la formation est publiée en deux fiches, l'une à 48 places et l'autre à 24.\n\n**Les deux fiches MonMaster (capacités de la campagne en cours)**\n- M1 MIAGE, parcours en apprentissage : 48 places ; 1 727 candidatures lors de la campagne précédente ; taux d'accès non publié pour cette fiche.\n- M1 MIAGE : 24 places ; 1 403 candidatures lors de la campagne précédente ; taux d'accès 14 % (part des candidats qui ont reçu une proposition, campagne précédente).\n\n**Selon l'université**\n- L'Université Paris Dauphine - PSL affiche 80 places pour l'année 2026/2027 sur la page de son M1 MIAGE : c'est son chiffre à elle, qui peut différer du découpage MonMaster (parcours, alternance).\n\nTu veux les chiffres d'insertion ou la répartition des admis de ce M1 ?",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les masters MIAGE dans le département 75",
+     "n": 1,
+     "outil": "chercher_masters"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 6,
+     "erreur": null,
+     "texte": "6 formations trouvées"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 2 fiches",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 2,
+     "erreur": null,
+     "texte": "2 fiches lues"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "site:dauphine:ef2b88fc41",
+       "id": "mm:2500012P38ZU",
+       "nom": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+       "etablissement": "Université Paris sciences et lettres",
+       "ville": "Paris",
+       "sources_ids": [
+        "site:dauphine:ef2b88fc41",
+        "page_publique_monmaster"
+       ]
+      },
+      {
+       "source": "site:dauphine:ef2b88fc41",
+       "id": "mm:2500012PIR1C",
+       "nom": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+       "etablissement": "Université Paris sciences et lettres",
+       "ville": "Paris",
+       "sources_ids": [
+        "site:dauphine:ef2b88fc41",
+        "page_publique_monmaster"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "monmaster",
+       "forme": "liste",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "mm:2500012P38ZU",
+         "espace": "mm",
+         "nom": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+         "specialite": "Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+         "etablissement": "Université Paris sciences et lettres",
+         "commune": "Paris",
+         "apprentissage": true,
+         "lien": "https://monmaster.gouv.fr/formation/0756036D/2500012P38ZU/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "capacite_accueil",
+           "libelle": "Capacité d'accueil",
+           "session": "2026",
+           "valeur": 48,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0756036D/2500012P38ZU/detail"
+           }
+          },
+          {
+           "champ": "candidatures_campagne_precedente",
+           "libelle": "Nombre de candidatures lors de la campagne précédente",
+           "session": "2025",
+           "valeur": 1727,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0756036D/2500012P38ZU/detail"
+           }
+          }
+         ]
+        },
+        {
+         "id": "mm:2500012PIR1C",
+         "espace": "mm",
+         "nom": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+         "specialite": "Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+         "etablissement": "Université Paris sciences et lettres",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://monmaster.gouv.fr/formation/0756036D/2500012PIR1C/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 14,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0756036D/2500012PIR1C/detail"
+           }
+          },
+          {
+           "champ": "capacite_accueil",
+           "libelle": "Capacité d'accueil",
+           "session": "2026",
+           "valeur": 24,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0756036D/2500012PIR1C/detail"
+           }
+          },
+          {
+           "champ": "candidatures_campagne_precedente",
+           "libelle": "Nombre de candidatures lors de la campagne précédente",
+           "session": "2025",
+           "valeur": 1403,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0756036D/2500012PIR1C/detail"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Dauphine affiche **80 places en M1 MIAGE pour 2026/2027** selon son propre site ; sur MonMaster, la formation est publiée en deux fiches, l'une à 48 places et l'autre à 24.\n\n**Les deux fiches MonMaster (capacités de la campagne en cours)**\n- M1 MIAGE, parcours en apprentissage : 48 places ; 1 727 candidatures lors de la campagne précédente ; taux d'accès non publié pour cette fiche.\n- M1 MIAGE : 24 places ; 1 403 candidatures lors de la campagne précédente ; taux d'accès 14 % (part des candidats qui ont reçu une proposition, campagne précédente).\n\n**Selon l'université**\n- L'Université Paris Dauphine - PSL affiche 80 places pour l'année 2026/2027 sur la page de son M1 MIAGE : c'est son chiffre à elle, qui peut différer du découpage MonMaster (parcours, alternance).\n\nTu veux les chiffres d'insertion ou la répartition des admis de ce M1 ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 7948.3,
+     "conversation_id": "prod-v2w-miage_places-f0539771",
+     "version": "v2w",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "chercher_masters",
+        "texte": "je cherche les masters MIAGE dans le département 75",
+        "trouve": 6,
+        "erreur": null,
+        "texte_fin": "6 formations trouvées"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis 2 fiches",
+        "trouve": 2,
+        "erreur": null,
+        "texte_fin": "2 fiches lues"
+       }
+      ],
+      "chiffres_verifies": 6,
+      "fiches": 2,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "mm:2500012P38ZU",
+        "etablissement": "Université Paris sciences et lettres",
+        "formation": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+        "commune": "Paris",
+        "session": "MonMaster 2025"
+       },
+       {
+        "id": "mm:2500012PIR1C",
+        "etablissement": "Université Paris sciences et lettres",
+        "formation": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+        "commune": "Paris",
+        "session": "MonMaster 2025"
+       }
+      ],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "fumee-865bf6bdeae149caafbfab05",
+     "sensible": false,
+     "cout_usd": 0.074657,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 1.46,
+       "entree": 9129,
+       "cache": null,
+       "sortie": 266,
+       "raisonnement": 240,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.666,
+       "silence_max_s": 0.666
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 1.57,
+       "entree": 10553,
+       "cache": null,
+       "sortie": 340,
+       "raisonnement": 305,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.71,
+       "silence_max_s": 0.71
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 3.99,
+       "entree": 12205,
+       "cache": null,
+       "sortie": 999,
+       "raisonnement": 725,
+       "fin": "stop",
+       "premier_octet_s": 0.456,
+       "silence_max_s": 0.456
+      }
+     ],
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "verificateur": {
+      "mode": "observation",
+      "reecriture": false,
+      "motifs": [],
+      "retraits": 0,
+      "lecture_office": 0,
+      "citation_invalide_servie": 0
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "chercher_masters",
+        "arguments": {
+         "departements": [
+          "75"
+         ],
+         "mention_contient": "MIAGE"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "ids": [
+          "mm:2500012P38ZU",
+          "mm:2500012PIR1C"
+         ]
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "nom": "campus_etranger",
+   "question": "La licence sciences des organisations de Dauphine, c'est sélectif ?",
+   "conversation": "1a5d948b",
+   "statut": 200,
+   "latence_s": 9.08,
+   "cout_usd": 0.075624,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 0.7,
+     "entree": 9131,
+     "cache": null,
+     "sortie": 86,
+     "raisonnement": 56,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.248,
+     "silence_max_s": 0.304
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 1.13,
+     "entree": 9721,
+     "cache": null,
+     "sortie": 290,
+     "raisonnement": 237,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.436,
+     "silence_max_s": 0.436
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 6.63,
+     "entree": 13315,
+     "cache": null,
+     "sortie": 1294,
+     "raisonnement": 916,
+     "fin": "stop",
+     "premier_octet_s": 0.478,
+     "silence_max_s": 0.481
+    }
+   ],
+   "garanties": {
+    "adosses": true,
+    "citations": true
+   },
+   "verificateur": {
+    "mode": "observation",
+    "reecriture": false,
+    "motifs": [],
+    "retraits": 0,
+    "lecture_office": 0,
+    "citation_invalide_servie": 0
+   },
+   "reponse": "Oui, très sélective : à Dauphine, la licence Sciences des Organisations est marquée « formation sélective » sur Parcoursup, et seuls 15 % des candidats ont reçu une proposition en 2025 — à peine 1 sur 6.\n\n**La version principale, à Paris**\n- Taux d'accès (part des candidats qui ont reçu une proposition) : 15 % en 2025, 16 % en 2024, 18 % en 2023\n- 600 places au concours 2025 ; selon l'Université Paris Dauphine - PSL, la capacité affichée pour 2026/2027 est de 620 places\n\n**Les autres voies d'entrée, toutes sélectives aussi**\n- Paris « Talents » : 30 places, 12 % de taux d'accès en 2025\n- Programme franco-allemand (Paris) : 30 places, 16 %\n- Campus de Madrid : 35 places, 20 %\n- Campus de Londres : 80 places, 20 %\n\nLe taux d'accès mesure la sélectivité de la formation, pas tes chances à toi : il dépend du dossier de chaque candidat. Je n'ai pas le nombre de candidats ayant postulé en 2025 (page publique non relevée) : regarde la fiche Parcoursup de la formation pour ce chiffre.\n\nTu veux que je regarde quelles mentions de master cette licence permet de viser ensuite ?",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « licence sciences des organisations Dauphine »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 5 fiches",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 5,
+     "erreur": null,
+     "texte": "5 fiches lues"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:25813",
+       "nom": "Formation valant grade de licence - Sciences des Organisations - Paris - Classique",
+       "etablissement": "Université Paris-Dauphine",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2025",
+        "parcoursup_2024",
+        "parcoursup_2023",
+        "site:dauphine:c79fd2bd0a"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:25820",
+       "nom": "Formation valant grade de licence - Sciences des Organisations - Programme franco-allemand",
+       "etablissement": "Université Paris-Dauphine",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2025",
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "site:dauphine:d0426fcc32"
+       ]
+      },
+      {
+       "source": "parcoursup_2023",
+       "id": "psup:25817",
+       "nom": "Formation valant grade de licence - Sciences des Organisations - Paris - Talents",
+       "etablissement": "Université Paris-Dauphine",
+       "ville": "Paris",
+       "sources_ids": [
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025",
+        "site:dauphine:d028d42d8c"
+       ]
+      },
+      {
+       "source": "parcoursup_2023",
+       "id": "psup:25818",
+       "nom": "Formation valant grade de licence - Sciences des Organisations - Madrid",
+       "etablissement": "Université Paris Dauphine - Campus de Madrid",
+       "ville": "Madrid",
+       "sources_ids": [
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025",
+        "site:dauphine:1a1ac64922"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:25819",
+       "nom": "Formation valant grade de licence - Sciences des Organisations - Londres",
+       "etablissement": "Université Paris Dauphine - Campus de Londres",
+       "ville": "London",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "liste",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:25813",
+         "espace": "psup",
+         "nom": "Formation valant grade de licence - Sciences des Organisations - Paris - Classique",
+         "specialite": null,
+         "etablissement": "Université Paris-Dauphine",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25813&typeBac=0&originePc=0",
+         "type": "autre",
+         "type_libelle": "Formation valant grade de licence",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 15,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 600,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:25817",
+         "espace": "psup",
+         "nom": "Formation valant grade de licence - Sciences des Organisations - Paris - Talents",
+         "specialite": null,
+         "etablissement": "Université Paris-Dauphine",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25817&typeBac=0&originePc=0",
+         "type": "autre",
+         "type_libelle": "Formation valant grade de licence",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 12,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 30,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:25820",
+         "espace": "psup",
+         "nom": "Formation valant grade de licence - Sciences des Organisations - Programme franco-allemand",
+         "specialite": null,
+         "etablissement": "Université Paris-Dauphine",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25820&typeBac=0&originePc=0",
+         "type": "autre",
+         "type_libelle": "Formation valant grade de licence",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 16,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 30,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:25818",
+         "espace": "psup",
+         "nom": "Formation valant grade de licence - Sciences des Organisations - Madrid",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - Campus de Madrid",
+         "commune": "Madrid",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25818&typeBac=0&originePc=0",
+         "type": "autre",
+         "type_libelle": "Formation valant grade de licence",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 20,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 35,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:25819",
+         "espace": "psup",
+         "nom": "Formation valant grade de licence - Sciences des Organisations - Londres",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - Campus de Londres",
+         "commune": "London",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25819&typeBac=0&originePc=0",
+         "type": "autre",
+         "type_libelle": "Formation valant grade de licence",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "selective",
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 20,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 80,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Oui, très sélective : à Dauphine, la licence Sciences des Organisations est marquée « formation sélective » sur Parcoursup, et seuls 15 % des candidats ont reçu une proposition en 2025 — à peine 1 sur 6.\n\n**La version principale, à Paris**\n- Taux d'accès (part des candidats qui ont reçu une proposition) : 15 % en 2025, 16 % en 2024, 18 % en 2023\n- 600 places au concours 2025 ; selon l'Université Paris Dauphine - PSL, la capacité affichée pour 2026/2027 est de 620 places\n\n**Les autres voies d'entrée, toutes sélectives aussi**\n- Paris « Talents » : 30 places, 12 % de taux d'accès en 2025\n- Programme franco-allemand (Paris) : 30 places, 16 %\n- Campus de Madrid : 35 places, 20 %\n- Campus de Londres : 80 places, 20 %\n\nLe taux d'accès mesure la sélectivité de la formation, pas tes chances à toi : il dépend du dossier de chaque candidat. Je n'ai pas le nombre de candidats ayant postulé en 2025 (page publique non relevée) : regarde la fiche Parcoursup de la formation pour ce chiffre.\n\nTu veux que je regarde quelles mentions de master cette licence permet de viser ensuite ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 9383.0,
+     "conversation_id": "prod-v2w-campus_etranger-6dc451ca",
+     "version": "v2w",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « licence sciences des organisations Dauphine »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis 5 fiches",
+        "trouve": 5,
+        "erreur": null,
+        "texte_fin": "5 fiches lues"
+       }
+      ],
+      "chiffres_verifies": 14,
+      "fiches": 5,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "psup:25813",
+        "etablissement": "Université Paris-Dauphine",
+        "formation": "Formation valant grade de licence - Sciences des Organisations - Paris - Classique",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:25817",
+        "etablissement": "Université Paris-Dauphine",
+        "formation": "Formation valant grade de licence - Sciences des Organisations - Paris - Talents",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:25820",
+        "etablissement": "Université Paris-Dauphine",
+        "formation": "Formation valant grade de licence - Sciences des Organisations - Programme franco-allemand",
+        "commune": "Paris",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:25818",
+        "etablissement": "Université Paris Dauphine - Campus de Madrid",
+        "formation": "Formation valant grade de licence - Sciences des Organisations - Madrid",
+        "commune": "Madrid",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:25819",
+        "etablissement": "Université Paris Dauphine - Campus de Londres",
+        "formation": "Formation valant grade de licence - Sciences des Organisations - Londres",
+        "commune": "London",
+        "session": "Parcoursup 2025"
+       }
+      ],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "fumee-e84000692c6e4979909d49cb",
+     "sensible": false,
+     "cout_usd": 0.075624,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 0.7,
+       "entree": 9131,
+       "cache": null,
+       "sortie": 86,
+       "raisonnement": 56,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.248,
+       "silence_max_s": 0.304
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 1.13,
+       "entree": 9721,
+       "cache": null,
+       "sortie": 290,
+       "raisonnement": 237,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.436,
+       "silence_max_s": 0.436
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 6.63,
+       "entree": 13315,
+       "cache": null,
+       "sortie": 1294,
+       "raisonnement": 916,
+       "fin": "stop",
+       "premier_octet_s": 0.478,
+       "silence_max_s": 0.481
+      }
+     ],
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "verificateur": {
+      "mode": "observation",
+      "reecriture": false,
+      "motifs": [],
+      "retraits": 0,
+      "lecture_office": 0,
+      "citation_invalide_servie": 0
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "texte": "licence sciences des organisations Dauphine",
+         "types": [
+          "licence"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "ids": [
+          "psup:25813",
+          "psup:25817",
+          "psup:25818",
+          "psup:25819",
+          "psup:25820"
+         ]
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "nom": "l1_mido",
+   "question": "Que faire après la L1 MIDO de Dauphine ?",
+   "conversation": "10625e43",
+   "statut": 200,
+   "latence_s": 26.47,
+   "cout_usd": 0.107088,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 2.89,
+     "entree": 9128,
+     "cache": null,
+     "sortie": 694,
+     "raisonnement": 674,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.283,
+     "silence_max_s": 0.283
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 4.94,
+     "entree": 9693,
+     "cache": null,
+     "sortie": 1232,
+     "raisonnement": 1162,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.594,
+     "silence_max_s": 0.594
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 10.22,
+     "entree": 12758,
+     "cache": null,
+     "sortie": 305,
+     "raisonnement": 265,
+     "fin": "tool_calls",
+     "premier_octet_s": 9.236,
+     "silence_max_s": 9.236
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 7.8,
+     "entree": 7833,
+     "cache": null,
+     "sortie": 2164,
+     "raisonnement": 1692,
+     "fin": "stop",
+     "premier_octet_s": 0.429,
+     "silence_max_s": 0.429
+    }
+   ],
+   "garanties": {
+    "adosses": true,
+    "citations": true
+   },
+   "verificateur": {
+    "mode": "observation",
+    "reecriture": true,
+    "motifs": [
+     "lecture_office"
+    ],
+    "retraits": 0,
+    "lecture_office": 3,
+    "citation_invalide_servie": 0
+   },
+   "reponse": "Après la L1 MIDO (intitulée aujourd'hui « Mathématiques-Informatique » à Dauphine), la voie directe est la L2 Mathématiques-Informatique, puis un choix entre trois L3, avant les masters d'informatique et de maths appliquées. Voici les poursuites d'études que Dauphine indique sur son site ; aucune n'est une garantie d'admission.\n\n**En 2e année de licence**\n- L2 Mathématiques-Informatique\n- L2 Mathématiques-Économie\n\n**En 3e année de licence**\n- L3 Informatique et Mathématiques pour la Décision et les Données (la suite directe de MIDO)\n- L3 MIAGE, méthodes informatiques appliquées à la gestion des entreprises\n- L3 Mathématiques appliquées\n\n**En master**\n- M1 Informatique, Décision, Données (IDD)\n- M1 MIAGE\n- M2 Intelligence Artificielle, Systèmes, Données (IASD), en initial ou en alternance\n- M2 MIAGE : MIAGE-ID en alternance, MIAGE-ID/SITN, MIAGE-SITN en alternance\n- M2 Modélisation, Optimisation, Décision et Organisation\n\nTu veux que je détaille l'une de ces voies, par exemple la différence entre la L3 MIDO et la L3 MIAGE ?",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « MIDO Dauphine »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 3 fiches",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 3,
+     "erreur": null,
+     "texte": "3 fiches lues"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les suites officielles de cette licence",
+     "n": 3,
+     "outil": "suites"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 14,
+     "erreur": null,
+     "texte": "14 mentions de master"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les métiers de cette formation",
+     "n": 4,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 4,
+     "trouve": 0,
+     "erreur": null,
+     "texte": "aucun métier relié dans mes sources"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les suites officielles de cette licence",
+     "n": 5,
+     "outil": "suites"
+    },
+    {
+     "type": "etape_fin",
+     "n": 5,
+     "trouve": 4,
+     "erreur": null,
+     "texte": "4 mentions de master"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les métiers de cette formation",
+     "n": 6,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 6,
+     "trouve": 0,
+     "erreur": null,
+     "texte": "aucun métier relié dans mes sources"
+    },
+    {
+     "type": "sources",
+     "sources": []
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "monmaster",
+       "forme": "liste",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "mm:2500011NR64D",
+         "espace": "mm",
+         "nom": "INFORMATIQUE - Informatique, Décision, Données / IDD (M1)",
+         "specialite": "Informatique, Décision, Données / IDD (M1)",
+         "etablissement": "Université Paris sciences et lettres",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://monmaster.gouv.fr/formation/0756036D/2500011NR64D/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": []
+        },
+        {
+         "id": "mm:2500012P38ZU",
+         "espace": "mm",
+         "nom": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+         "specialite": "Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+         "etablissement": "Université Paris sciences et lettres",
+         "commune": "Paris",
+         "apprentissage": true,
+         "lien": "https://monmaster.gouv.fr/formation/0756036D/2500012P38ZU/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": []
+        },
+        {
+         "id": "mm:2500012PIR1C",
+         "espace": "mm",
+         "nom": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+         "specialite": "Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+         "etablissement": "Université Paris sciences et lettres",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://monmaster.gouv.fr/formation/0756036D/2500012PIR1C/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": []
+        }
+       ]
+      },
+      {
+       "plateforme": "universite",
+       "forme": "tableau",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "univ:df136697919",
+         "espace": "univ",
+         "nom": "Mathématiques-Informatique - 2e année de Licence",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l2-mathematiques-informatique",
+         "type": "autre",
+         "type_libelle": "Diplôme de grand établissement conférant le grade de Licence",
+         "domaine": null,
+         "annee": "L2",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:d01537c23db",
+         "espace": "univ",
+         "nom": "Mathématiques-Économie - 2e année de Licence",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dauphine.psl.eu/formations/licences/mathematiques/l2-mathematiques-appliquees",
+         "type": "autre",
+         "type_libelle": "Diplôme de grand établissement conférant le grade de Licence",
+         "domaine": null,
+         "annee": "L2",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:da56af67e5d",
+         "espace": "univ",
+         "nom": "Informatique et Mathématiques pour la Décision et les Données - 3e année de Licence",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l3-informatique-et-mathematiques-pour-la-decision-et-les-donnees",
+         "type": "autre",
+         "type_libelle": "Diplôme de grand établissement conférant le grade de Licence",
+         "domaine": null,
+         "annee": "L3",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:d5f50495be4",
+         "espace": "univ",
+         "nom": "MIAGE - 3e année de Licence",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": true,
+         "lien": "https://dauphine.psl.eu/formations/licences/informatique-des-organisations/l3-methodes-informatiques-appliquees-pour-la-gestion-des-entreprises",
+         "type": "autre",
+         "type_libelle": "Diplôme de grand établissement conférant le grade de Licence",
+         "domaine": null,
+         "annee": "L3",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:d1aeade0787",
+         "espace": "univ",
+         "nom": "Mathématiques appliquées - 3e année de Licence",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dauphine.psl.eu/formations/licences/mathematiques/l3-mathematiques-appliquees",
+         "type": "autre",
+         "type_libelle": "Diplôme de grand établissement conférant le grade de Licence",
+         "domaine": null,
+         "annee": "L3",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:d7ed030ed84",
+         "espace": "univ",
+         "nom": "Intelligence Artificielle, Systèmes, Données (IASD) - Informatique - 2e année de Master",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dauphine.psl.eu/formations/masters/informatique/m2-intelligence-artificielle-systemes-donnees",
+         "type": "master",
+         "type_libelle": "Diplôme national de Master",
+         "domaine": null,
+         "annee": "M2",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:d9c314163a7",
+         "espace": "univ",
+         "nom": "Intelligence Artificielle, Systèmes, Données (IASD) - Informatique - 2e année de Master en alternance",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": true,
+         "lien": "https://dauphine.psl.eu/formations/masters/informatique/2e-annee-de-master-intelligence-artificielle-systemes-donnees-en-apprentissage",
+         "type": "master",
+         "type_libelle": "Diplôme national de Master",
+         "domaine": null,
+         "annee": "M2",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:d7a9f56733e",
+         "espace": "univ",
+         "nom": "MIAGE-ID (Informatique Décisionnelle) - 2e année de master en alternance",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": true,
+         "lien": "https://dauphine.psl.eu/formations/masters/miage/2e-annee-de-master-miage-id-en-apprentissage",
+         "type": "master",
+         "type_libelle": "Diplôme national de Master",
+         "domaine": null,
+         "annee": "M2",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:d86c6171693",
+         "espace": "univ",
+         "nom": "MIAGE-ID/SITN - 2e année de master",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dauphine.psl.eu/formations/masters/miage/m2",
+         "type": "master",
+         "type_libelle": "Diplôme national de Master",
+         "domaine": null,
+         "annee": "M2",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:d84c51ca8bc",
+         "espace": "univ",
+         "nom": "MIAGE-SITN (Systèmes Information et Transformation Numérique) - 2e année de master en alternance",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": true,
+         "lien": "https://dauphine.psl.eu/formations/masters/miage/2e-annee-de-master-miage-sitn-en-apprentissage",
+         "type": "master",
+         "type_libelle": "Diplôme national de Master",
+         "domaine": null,
+         "annee": "M2",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        },
+        {
+         "id": "univ:d5f0e25fe1e",
+         "espace": "univ",
+         "nom": "Modélisation, Optimisation, Décision et Organisation - 2e année de Master",
+         "specialite": null,
+         "etablissement": "Université Paris Dauphine - PSL",
+         "commune": "Paris",
+         "apprentissage": false,
+         "lien": "https://dauphine.psl.eu/formations/masters/informatique/m2-modelisation-optimisation-decision-et-organisation",
+         "type": "master",
+         "type_libelle": "Diplôme national de Master",
+         "domaine": null,
+         "annee": "M2",
+         "site_nom": "Dauphine",
+         "chiffres": []
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Après la L1 MIDO (intitulée aujourd'hui « Mathématiques-Informatique » à Dauphine), la voie directe est la L2 Mathématiques-Informatique, puis un choix entre trois L3, avant les masters d'informatique et de maths appliquées. Voici les poursuites d'études que Dauphine indique sur son site ; aucune n'est une garantie d'admission.\n\n**En 2e année de licence**\n- L2 Mathématiques-Informatique\n- L2 Mathématiques-Économie\n\n**En 3e année de licence**\n- L3 Informatique et Mathématiques pour la Décision et les Données (la suite directe de MIDO)\n- L3 MIAGE, méthodes informatiques appliquées à la gestion des entreprises\n- L3 Mathématiques appliquées\n\n**En master**\n- M1 Informatique, Décision, Données (IDD)\n- M1 MIAGE\n- M2 Intelligence Artificielle, Systèmes, Données (IASD), en initial ou en alternance\n- M2 MIAGE : MIAGE-ID en alternance, MIAGE-ID/SITN, MIAGE-SITN en alternance\n- M2 Modélisation, Optimisation, Décision et Organisation\n\nTu veux que je détaille l'une de ces voies, par exemple la différence entre la L3 MIDO et la L3 MIAGE ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 27054.5,
+     "conversation_id": "prod-v2w-l1_mido-6ad2de3b",
+     "version": "v2w",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « MIDO Dauphine »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis 3 fiches",
+        "trouve": 3,
+        "erreur": null,
+        "texte_fin": "3 fiches lues"
+       },
+       {
+        "n": 3,
+        "outil": "suites",
+        "texte": "je cherche les suites officielles de cette licence",
+        "trouve": 14,
+        "erreur": null,
+        "texte_fin": "14 mentions de master"
+       },
+       {
+        "n": 4,
+        "outil": "metiers",
+        "texte": "je cherche les métiers de cette formation",
+        "trouve": 0,
+        "erreur": null,
+        "texte_fin": "aucun métier relié dans mes sources"
+       },
+       {
+        "n": 5,
+        "outil": "suites",
+        "texte": "je cherche les suites officielles de cette licence",
+        "trouve": 4,
+        "erreur": null,
+        "texte_fin": "4 mentions de master"
+       },
+       {
+        "n": 6,
+        "outil": "metiers",
+        "texte": "je cherche les métiers de cette formation",
+        "trouve": 0,
+        "erreur": null,
+        "texte_fin": "aucun métier relié dans mes sources"
+       }
+      ],
+      "chiffres_verifies": 0,
+      "fiches": 14,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "univ:df136697919",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "Mathématiques-Informatique - 2e année de Licence",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:d01537c23db",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "Mathématiques-Économie - 2e année de Licence",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:da56af67e5d",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "Informatique et Mathématiques pour la Décision et les Données - 3e année de Licence",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:d5f50495be4",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "MIAGE - 3e année de Licence",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:d1aeade0787",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "Mathématiques appliquées - 3e année de Licence",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "mm:2500011NR64D",
+        "etablissement": "Université Paris sciences et lettres",
+        "formation": "INFORMATIQUE - Informatique, Décision, Données / IDD (M1)",
+        "commune": "Paris",
+        "session": "MonMaster 2025"
+       },
+       {
+        "id": "mm:2500012P38ZU",
+        "etablissement": "Université Paris sciences et lettres",
+        "formation": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+        "commune": "Paris",
+        "session": "MonMaster 2025"
+       },
+       {
+        "id": "mm:2500012PIR1C",
+        "etablissement": "Université Paris sciences et lettres",
+        "formation": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+        "commune": "Paris",
+        "session": "MonMaster 2025"
+       },
+       {
+        "id": "univ:d7ed030ed84",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "Intelligence Artificielle, Systèmes, Données (IASD) - Informatique - 2e année de Master",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:d9c314163a7",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "Intelligence Artificielle, Systèmes, Données (IASD) - Informatique - 2e année de Master en alternance",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:d7a9f56733e",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "MIAGE-ID (Informatique Décisionnelle) - 2e année de master en alternance",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:d86c6171693",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "MIAGE-ID/SITN - 2e année de master",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:d84c51ca8bc",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "MIAGE-SITN (Systèmes Information et Transformation Numérique) - 2e année de master en alternance",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       },
+       {
+        "id": "univ:d5f0e25fe1e",
+        "etablissement": "Université Paris Dauphine - PSL",
+        "formation": "Modélisation, Optimisation, Décision et Organisation - 2e année de Master",
+        "commune": "Paris",
+        "session": "Parcoursup"
+       }
+      ],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "fumee-6cabb015e944487ea4160dd0",
+     "sensible": false,
+     "cout_usd": 0.107088,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 2.89,
+       "entree": 9128,
+       "cache": null,
+       "sortie": 694,
+       "raisonnement": 674,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.283,
+       "silence_max_s": 0.283
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 4.94,
+       "entree": 9693,
+       "cache": null,
+       "sortie": 1232,
+       "raisonnement": 1162,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.594,
+       "silence_max_s": 0.594
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 10.22,
+       "entree": 12758,
+       "cache": null,
+       "sortie": 305,
+       "raisonnement": 265,
+       "fin": "tool_calls",
+       "premier_octet_s": 9.236,
+       "silence_max_s": 9.236
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 7.8,
+       "entree": 7833,
+       "cache": null,
+       "sortie": 2164,
+       "raisonnement": 1692,
+       "fin": "stop",
+       "premier_octet_s": 0.429,
+       "silence_max_s": 0.429
+      }
+     ],
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "verificateur": {
+      "mode": "observation",
+      "reecriture": true,
+      "motifs": [
+       "lecture_office"
+      ],
+      "retraits": 0,
+      "lecture_office": 3,
+      "citation_invalide_servie": 0
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [
+       "Informatique"
+      ],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "texte": "MIDO Dauphine"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "ids": [
+          "psup:25821",
+          "psup:25822",
+          "univ:df136697919"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "suites",
+        "arguments": {
+         "id": "psup:25821"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "id": "psup:25821"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "suites",
+        "arguments": {
+         "id": "univ:da56af67e5d"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "id": "univ:da56af67e5d"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [
+       {
+        "arguments": {
+         "id": "psup:25821"
+        },
+        "nb": 0,
+        "candidats": null,
+        "caracteres": 471,
+        "erreur": null
+       },
+       {
+        "arguments": {
+         "id": "univ:da56af67e5d"
+        },
+        "nb": 0,
+        "candidats": null,
+        "caracteres": 477,
+        "erreur": null
+       }
+      ],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  }
+ ],
+ "health_apres": {
+  "ok": true,
+  "version": "v2w",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v11",
+  "prompt_fichier_sha": "b76f2e49189e",
+  "src_v2_sha": "cfd4c9b6fc26",
+  "base_sha_fichier": "2e86c1b31161",
+  "corpus_sha": "0638f3ff19b4",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "47892be34907",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 4,
+  "instances_attendues": 1,
+  "cerveau": {
+   "actif": "scaleway",
+   "modele": "glm-5.3",
+   "serveur": "https://api.scaleway.ai",
+   "secours": {
+    "fournisseur": "mistral",
+    "modele": "zai-glm-5-3",
+    "serveur": "https://api.eu.mistral.ai"
+   },
+   "silence_s": 15.0,
+   "demande": "scaleway",
+   "anomalie": null,
+   "sabotage": null
+  },
+  "verificateur": {
+   "mode": "observation",
+   "demande": "observation",
+   "anomalie": null
+  },
+  "limite_tour": {
+   "echeance_s": 210.0,
+   "route_s": 240.0,
+   "demande": "210",
+   "anomalie": null
+  }
+ },
+ "memoire_apres": {
+  "etat": "off",
+  "effectif": false,
+  "anomalie": null,
+  "secret": false
+ },
+ "total_usd": 0.300455,
+ "verdict": "VERT",
+ "fin": "2026-11-15T15:04:56Z"
+}
