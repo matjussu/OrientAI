@@ -38,7 +38,8 @@ ba59ccac SKIPPED), la fusion ne déploie pas** ; le déploiement passe alors par
   - corpus M4 : la fiche « Comment je fonctionne » v2 et le calendrier 2027 ;
   - le pipeline v2w est construit avec la mémoire (`avec_memoire()` vaut vrai pour la v2w, `v2.py:257` ;
     `outils.activer_memoire()`, `v2.py:532`) : `mettre_a_jour_profil` propose au lieu d'écrire une case déjà remplie,
-    **dans la conversation**, même en `off` (supposé d'après `outils.py:887`, à vérifier en 3.3) ; la lecture du bloc
+    **dans la conversation**, même en `off` (décision de Matteo 15443, D2 A ; joué sans modèle le 15/11, 3.3 et 3.4 : une commune déjà
+    remplie est proposée, jamais écrite) ; la lecture du bloc
     `memoire` du site, elle, est coupée ;
   - `/health` gagne le bloc `memoire` (`etat`, `effectif`, `anomalie`, `secret`) ; `/v2/court` gagne l'usage `memoire`
     (403 tant que `off`).
@@ -87,6 +88,28 @@ ba59ccac SKIPPED), la fusion ne déploie pas** ; le déploiement passe alors par
    `CHEMINS`). Disque relevé avant et après. **À rejouer si la tête change sur `src/`, `data/procedures/`,
    `Dockerfile` ou les prompts.**
 5. **Lanceur des témoins de prod** joué à sec sur des lignes de la v2v : rouge (version), vert sur les mêmes passées en v2w.
+
+**Joués le 15/11/2026 sur la tête 3eb6f73bde72635be4599c3266af690ef7eb13dd** (fusion de `main` acb5bcb4 et la procédure ;
+ordre de Jarvis du 15/11, 14h56) :
+
+1. Suite complète hors ligne en deux moitiés, sous le verrou et `garde.sh` (base v2t liée, `2e86c1b31161`) : 146 fichiers,
+   3 127 réussis, 25 ignorés, 1 xfail (B412), 0 échec, 14 min 41 s ; 147 fichiers, 3 065 réussis, 32 ignorés, 0 échec,
+   23 min 40 s. Total 6 192 réussis, 0 échec. Ignorés : anciennes bases, bruts hors git, tests qui demandent le réseau.
+   CI GitHub : `pytest deterministe` rouge en 2 s, job non démarré (annotation : « recent account payments have failed »).
+2. Sur `git archive` de acb5bcb4 (même `src/`, `data/procedures/` et `Dockerfile` que la tête) : `src_v2_sha`
+   cfd4c9b6fc26, corpus 0638f3ff19b4, prompt v11 b76f2e49189e ; égaux à `ATTENDU_V2W` et au canary.
+3. Démarrage réseau coupé (`docs/memoire/temoin/temoin_demarrage.py`, sortie `docs/memoire/temoin/demarrage.txt`) : les
+   cinq cas attendus. v2v refusée : « src_v2_sha = cfd4c9b6fc26 au lieu de 9cf685c8525a ; corpus_sha = 0638f3ff19b4 au
+   lieu de feb4fb4806ed ». Deux tours sans modèle en `off`, chacun clos par `finir_tour` comme dans `v2.py` : Lyon
+   écrite (case vide), puis Nantes **proposée**, Lyon gardée. Une première passe sans `finir_tour` écrivait Nantes : c'était
+   le témoin, faux (état lu comme perdu, `dernier_tour` None), pas le code ; `v2.py` clôt toujours le tour, avec un id
+   tiré au hasard sans billet.
+4. Image `orientia-v2w:3eb6f73b` (`46ae7ae17e54`, contexte de 14 Mo tiré par `git archive` des chemins `COPY`, 1,2 Go),
+   `--network none` (`docs/memoire/temoin/image.txt`) : le serveur du `CMD` démarre, `/health` lu dans le conteneur, `ok`
+   true, v2w, empreintes égales ; `memoire` `off` sans variable, `on` et `effectif` avec `on` et `copie` ; dernières clés
+   `[billet, relecture, memoire]`. Les cinq cas de 3.3 rejoués dans l'image, mêmes sorties, Nantes proposée. v11 (13 058
+   octets, b76f2e49189e), `memoire_textes.json` et `sections.jsonl` présents. C: libre 16 545 Mo avant, 16 504 après.
+5. Non joué (pas demandé dans l'ordre du 15/11) : le lanceur des témoins de prod à sec.
 
 **STOP ICI** : rapport à Jarvis ; la section 4 attend le go de Matteo et le merge-approval.
 
@@ -174,6 +197,7 @@ que le site a déjà gardé reste chez lui (CONTRAT, oubli et effacement côté 
 
 - L'effet en prod des deux phrases de 15426 (échéance non répétée, résumé sans Il ni Elle) sur le modèle : jouées hors
   ligne seulement (doublure) ; la mesure de fin ou un rejeu le dira.
-- La proposition au lieu de l'écriture en `off` (section 0) : lue dans le code, pas jouée.
+- La proposition au lieu de l'écriture en `off` (section 0) : jouée sans modèle (3.3, 3.4) ; ce que le modèle en fait
+  (phrase d'écart, question) n'est pas joué en `off`.
 - La chaîne avec le vrai site : attend le lot 3 de Claudette 1 et l'essai de bout en bout.
-- L'image construite et démarrée : à jouer (3.4).
+- L'image en prod : la construction de Railway n'est pas celle de 3.4 ; le témoin reste `/health` après le déploiement.
