@@ -706,6 +706,14 @@ Avancement :
   Lecture de Jarvis (14/11) : pas de rejeu, la reprise se jouera à l'essai de bout en bout ; attendus C3.1 (le frère) et
   C4.2 (citer Ma liste) assouplis dans le scénario (sha dce6700db615), consigne inchangée ; écart en fin de réponse,
   échéance redite et résumé au masculin : textes à Matteo, rien d'écrit avant son retour ; B414 et B415 ouverts.
+  **Textes tranchés par Matteo (15426, 15/11)**, sans rejeu : à la ligne de l'échéance s'ajoute « Si ta réponse donne
+  déjà cette date, ne la répète pas. » (le reste de 15410 inchangé) ; à la consigne du résumé, « Écris « l'utilisateur »,
+  jamais « il » ni « elle ». » (le prénom n'est jamais envoyé au moteur, CONTRAT v1.7, 3.1), et le moteur rend
+  `texte = null` pour une phrase qui commence par Il, Elle, Ils ou Elles (le site retombe sur sa ligne sans modèle) ; le
+  résumé de C1 du jeu réel (« Il cherchait... », lu dans sa trace) est refusé au test, levier `resume_libre` compris.
+  Recopiés par script depuis PLAN-MOTEUR (plan 9f26786ce974) ; `src_v2_sha` 09bc24d4dc76 devient 70e693ffa628,
+  consigne v11 inchangée (`prompt_fichier_sha` b76f2e49189e). Non mesuré : l'effet des deux phrases sur le modèle, qui
+  attend la mesure de fin ou un rejeu, chacun sur go. L'écart en fin de réponse reste tel quel (non tranché ici).
 - **B393 clos (14/11)** : la base du worktree vitesse2 est liée à la base servie v2t (`2e86c1b31161`, dans
   `OrientIA-wt-uncoup`), et les 23 liens morts de `data/` (vers `OrientIA-wt-v2m`, supprimé) sont refaits en lecture
   seule : 21 vers `~/projets/OrientIA/data/`, `inserjeunes_cfa_bts.csv` vers `_orientai-ref/insertion-2026-10-12/raw/`,

@@ -60,3 +60,5 @@ def test_texte_de_l_echeance_est_le_texte_valide():
     """Validé tel quel par Matteo (15410), lu dans memoire_textes.json (recopié par script depuis PLAN-MOTEUR 3.1 ter)."""
     assert vm.ECHEANCE is vm.TEXTES["echeance"]
     assert vm.ECHEANCE.startswith("Échéance proche pour cet élève : {libelle}, le {jour} ({source}).")
+    # Phrase ajoutée par Matteo (15426, 15/11) après le jeu réel, où l'échéance était redite dans la réponse (C4.1) :
+    assert vm.ECHEANCE.endswith("sinon, n'en parle pas. Si ta réponse donne déjà cette date, ne la répète pas.")

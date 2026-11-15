@@ -83,6 +83,9 @@ class CompteurResumes:
 # ── Usage `memoire` (CONTRAT-memoire v1.5, section 6 ; PLAN-MOTEUR 6) ─────────────────────────────────────────────────
 MAX_RESUME = 240
 _NOMBRE = re.compile(r"\d+(?:[.,]\d+)?")
+# Une phrase qui commence par un pronom : la consigne dit « l'utilisateur », jamais « il » ni « elle » (Matteo 15426, après
+# le résumé de C1 du jeu réel du scénario, « Il cherchait... », results/memoire/2026-11-14_scenario_reel/trace.json).
+_PRONOM = re.compile(r"(?:^|[.!?…]\s+)(?:Il|Elle|Ils|Elles)\b")
 
 
 def _resume_libre() -> bool:
@@ -91,8 +94,8 @@ def _resume_libre() -> bool:
 
 def resumer_memoire(messages: list[str], formations: list[str]) -> tuple[str | None, float | None]:
     """Le résumé d'une conversation passée pour la mémoire. `None` si l'entrée ou la sortie touche le lexique santé, si la
-    sortie porte un chiffre absent des messages de l'élève, ou si le modèle n'a rien rendu d'utilisable. Une entrée qui
-    touche la santé ne part jamais au modèle (aucun coût)."""
+    sortie porte un chiffre absent des messages de l'élève, si une de ses phrases commence par Il, Elle, Ils ou Elles, ou si
+    le modèle n'a rien rendu d'utilisable. Une entrée qui touche la santé ne part jamais au modèle (aucun coût)."""
     from src.api.memoire_sante import touche_la_sante
     from src.v2.memoire import TEXTES
     libre = _resume_libre()
@@ -107,7 +110,7 @@ def resumer_memoire(messages: list[str], formations: list[str]) -> tuple[str | N
         return sortie or None, cout
     dits = {n.replace(",", ".") for m in messages for n in _NOMBRE.findall(m)}
     if (not sortie or sortie == "RIEN" or len(sortie) > MAX_RESUME or touche_la_sante(sortie)
-            or any(n.replace(",", ".") not in dits for n in _NOMBRE.findall(sortie))):
+            or any(n.replace(",", ".") not in dits for n in _NOMBRE.findall(sortie)) or _PRONOM.search(sortie)):
         return None, cout
     return sortie, cout
 

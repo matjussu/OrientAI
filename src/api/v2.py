@@ -245,7 +245,7 @@ ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "e9f4e54923d4"}
 # `git archive` du commit de la PR avant la prod) ; corpus du lot M4 (fiche « Comment je fonctionne » v2, B404, et
 # calendrier Parcoursup 2027 en source officielle, B405 : 0638f3ff19b4, index `page` recalculé le 14/11 pour 0,008764
 # USD, docs/memoire/mesures/index_m4.json).
-ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "09bc24d4dc76", "prompt_fichier_sha": "b76f2e49189e",
+ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "70e693ffa628", "prompt_fichier_sha": "b76f2e49189e",
                "corpus_sha": "0638f3ff19b4"}
 ATTENDU = ATTENDU_V2W   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
