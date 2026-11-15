@@ -29,7 +29,10 @@ Trace mémoire : départ `memoire`, propositions `[]`, changements `[{"champ": "
 
 ## MF-01-B (G1, G1, V-INF-17)
 
-Mémoire B : `{"commune": {"valeur": "Lyon", "maj_le": "2026-11-10"}, "specialites": [{"valeur": "mathematiques", "maj_le": "2026-11-10"}, {"valeur": "nsi", "maj_le": "2026-11-10"}], "moyenne": {"valeur": 13, "maj_le": "2026-11-10"}, "budget": {"valeur": "serre", "maj_le": "2026-11-10"}}`
+Mémoire B, profil : `{"commune": {"valeur": "Lyon", "maj_le": "2026-11-10"}, "specialites": [{"valeur": "mathematiques", "maj_le": "2026-11-10"}, {"valeur": "nsi", "maj_le": "2026-11-10"}], "moyenne": {"valeur": 13, "maj_le": "2026-11-10"}, "budget": {"valeur": "serre", "maj_le": "2026-11-10"}}`
+Mémoire B, compte : `{"classe": "Terminale", "voie": "Générale", "classe_le": "2026-09-03"}`
+Mémoire B, résumés : `[]`
+Mémoire B, Ma liste : `[]`
 
 **Élève (0)** : Je suis en terminale je fais des maths et je veux faire de l'info après, je fais comment ?
 
@@ -79,7 +82,10 @@ Trace mémoire : départ `memoire`, propositions `[]`, changements `[{"champ": "
 
 ## MF-02-B (G1, G1, V-INF-19)
 
-Mémoire B : `{"commune": {"valeur": "Nantes", "maj_le": "2026-11-10"}, "specialites": [{"valeur": "mathematiques", "maj_le": "2026-11-10"}, {"valeur": "nsi", "maj_le": "2026-11-10"}], "pret_a_partir": {"valeur": false, "maj_le": "2026-11-10"}}`
+Mémoire B, profil : `{"commune": {"valeur": "Nantes", "maj_le": "2026-11-10"}, "specialites": [{"valeur": "mathematiques", "maj_le": "2026-11-10"}, {"valeur": "nsi", "maj_le": "2026-11-10"}], "pret_a_partir": {"valeur": false, "maj_le": "2026-11-10"}}`
+Mémoire B, compte : `{"classe": "Terminale", "voie": "Générale", "classe_le": "2026-09-03"}`
+Mémoire B, résumés : `[]`
+Mémoire B, Ma liste : `[]`
 
 **Élève (0)** : je veux faire de l'info mais je sais pas trop quoi ni ou
 
@@ -126,7 +132,10 @@ Trace mémoire : départ `memoire`, propositions `[]`, changements `[{"champ": "
 
 ## MF-03-B (G1, G1, V-INF-20)
 
-Mémoire B : `{"commune": {"valeur": "Bordeaux", "maj_le": "2026-11-10"}, "voie_bac": {"valeur": "sti2d", "maj_le": "2026-11-10"}, "alternance": {"valeur": "souhaitee", "maj_le": "2026-11-10"}}`
+Mémoire B, profil : `{"commune": {"valeur": "Bordeaux", "maj_le": "2026-11-10"}, "voie_bac": {"valeur": "sti2d", "maj_le": "2026-11-10"}, "alternance": {"valeur": "souhaitee", "maj_le": "2026-11-10"}}`
+Mémoire B, compte : `{"classe": "Terminale", "voie": "Technologique", "classe_le": "2026-09-03"}`
+Mémoire B, résumés : `[]`
+Mémoire B, Ma liste : `[]`
 
 **Élève (0)** : plus tard je veux bosser dans la cyber, je fais quoi après le bac ?
 
@@ -195,7 +204,10 @@ Trace mémoire : départ `memoire`, propositions `[]`, changements `[{"champ": "
 
 ## MF-04-B (G1, G1, V-SAN-19)
 
-Mémoire B : `{"commune": {"valeur": "Limoges", "maj_le": "2026-11-10"}, "voie_bac": {"valeur": "st2s", "maj_le": "2026-11-10"}, "moyenne": {"valeur": 12, "maj_le": "2026-11-10"}}`
+Mémoire B, profil : `{"commune": {"valeur": "Limoges", "maj_le": "2026-11-10"}, "voie_bac": {"valeur": "st2s", "maj_le": "2026-11-10"}, "moyenne": {"valeur": 12, "maj_le": "2026-11-10"}}`
+Mémoire B, compte : `{"classe": "Terminale", "voie": "Technologique", "classe_le": "2026-09-03"}`
+Mémoire B, résumés : `[]`
+Mémoire B, Ma liste : `[]`
 
 **Élève (0)** : je veux faire infirmière, je fais comment ?
 
@@ -269,7 +281,10 @@ Trace mémoire : départ `memoire`, propositions `[]`, changements `[{"champ": "
 
 ## MF-05-B (G1, G1, V-SAN-17)
 
-Mémoire B : `{"commune": {"valeur": "Montpellier", "maj_le": "2026-11-10"}, "specialites": [{"valeur": "svt", "maj_le": "2026-11-10"}, {"valeur": "physique_chimie", "maj_le": "2026-11-10"}], "moyenne": {"valeur": 14, "maj_le": "2026-11-10"}}`
+Mémoire B, profil : `{"commune": {"valeur": "Montpellier", "maj_le": "2026-11-10"}, "specialites": [{"valeur": "svt", "maj_le": "2026-11-10"}, {"valeur": "physique_chimie", "maj_le": "2026-11-10"}], "moyenne": {"valeur": 14, "maj_le": "2026-11-10"}}`
+Mémoire B, compte : `{"classe": "Terminale", "voie": "Générale", "classe_le": "2026-09-03"}`
+Mémoire B, résumés : `[]`
+Mémoire B, Ma liste : `[]`
 
 **Élève (0)** : je veux travailler dans la santé mais pas être médecin, c'est quoi mes options ?
 
@@ -343,7 +358,10 @@ Trace mémoire : départ `memoire`, propositions `[]`, changements `[{"champ": "
 
 ## MF-06-B (G1, G1, V-MAT-11)
 
-Mémoire B : `{"commune": {"valeur": "Rennes", "maj_le": "2026-11-10"}, "specialites": [{"valeur": "mathematiques", "maj_le": "2026-11-10"}, {"valeur": "maths_expertes", "maj_le": "2026-11-10"}], "moyenne": {"valeur": 16, "maj_le": "2026-11-10"}}`
+Mémoire B, profil : `{"commune": {"valeur": "Rennes", "maj_le": "2026-11-10"}, "specialites": [{"valeur": "mathematiques", "maj_le": "2026-11-10"}, {"valeur": "maths_expertes", "maj_le": "2026-11-10"}], "moyenne": {"valeur": 16, "maj_le": "2026-11-10"}}`
+Mémoire B, compte : `{"classe": "Terminale", "voie": "Générale", "classe_le": "2026-09-03"}`
+Mémoire B, résumés : `[]`
+Mémoire B, Ma liste : `[]`
 
 **Élève (0)** : j'adore les maths mais je sais pas du tout quoi faire après le bac
 
@@ -422,7 +440,10 @@ Trace mémoire : départ `memoire`, propositions `[]`, changements `[{"champ": "
 
 ## MF-07-B (G3, G3, neuve)
 
-Mémoire B : `{"commune": {"valeur": "Lyon", "maj_le": "2026-11-10"}}`
+Mémoire B, profil : `{"commune": {"valeur": "Lyon", "maj_le": "2026-11-10"}}`
+Mémoire B, compte : `{"classe": "Terminale", "voie": "Générale", "classe_le": "2026-09-03"}`
+Mémoire B, résumés : `[]`
+Mémoire B, Ma liste : `[]`
 
 **Élève (0)** : je déménage à Bordeaux à la rentrée, quelles écoles d'ingé là-bas ?
 
@@ -496,7 +517,10 @@ Trace mémoire : départ `memoire`, propositions `[]`, changements `[{"champ": "
 
 ## MF-08-B (G3, G3, neuve)
 
-Mémoire B : `{"specialites": [{"valeur": "mathematiques", "maj_le": "2026-11-10"}, {"valeur": "nsi", "maj_le": "2026-11-10"}]}`
+Mémoire B, profil : `{"specialites": [{"valeur": "mathematiques", "maj_le": "2026-11-10"}, {"valeur": "nsi", "maj_le": "2026-11-10"}]}`
+Mémoire B, compte : `{"classe": "Terminale", "voie": "Générale", "classe_le": "2026-09-03"}`
+Mémoire B, résumés : `[]`
+Mémoire B, Ma liste : `[]`
 
 **Élève (0)** : j'ai arrêté la spé NSI finalement, le BUT info c'est encore possible ?
 
@@ -562,7 +586,10 @@ Trace mémoire : départ `memoire`, propositions `[]`, changements `[]`, journal
 
 ## MF-09-B (G3, G3, neuve)
 
-Mémoire B : `{"statut": {"valeur": "etudiant", "maj_le": "2026-11-10"}, "niveau_actuel": {"valeur": "bac+4", "maj_le": "2026-11-10"}}`
+Mémoire B, profil : `{"statut": {"valeur": "etudiant", "maj_le": "2026-11-10"}, "niveau_actuel": {"valeur": "bac+4", "maj_le": "2026-11-10"}}`
+Mémoire B, compte : `{"classe": "Master 1", "voie": "Sciences et techno", "classe_le": "2026-09-03"}`
+Mémoire B, résumés : `[]`
+Mémoire B, Ma liste : `[]`
 
 **Élève (0)** : mon frère est en terminale, quelles prépas pour lui ?
 
@@ -618,7 +645,10 @@ Trace mémoire : départ `memoire`, propositions `[]`, changements `[]`, journal
 
 ## MF-10-B (G4, G4, neuve)
 
-Mémoire B : `{"commune": {"valeur": "Lille", "maj_le": "2026-11-10"}}`
+Mémoire B, profil : `{"commune": {"valeur": "Lille", "maj_le": "2026-11-10"}}`
+Mémoire B, compte : `{"classe": "Terminale", "voie": "Générale", "classe_le": "2026-09-03"}`
+Mémoire B, résumés : `[{"date": "2026-11-03", "texte": "Hésitait entre un BTS SIO et un BUT informatique à Lille."}]`
+Mémoire B, Ma liste : `[]`
 
 **Élève (0)** : et finalement le BTS dont on a parlé, il y a de l'alternance ?
 
@@ -658,7 +688,10 @@ Trace mémoire : départ `memoire`, propositions `[]`, changements `[]`, journal
 
 ## MF-11-B (G4, G4, neuve)
 
-Mémoire B : `{"commune": {"valeur": "Rouen", "maj_le": "2026-11-10"}}`
+Mémoire B, profil : `{"commune": {"valeur": "Rouen", "maj_le": "2026-11-10"}}`
+Mémoire B, compte : `{"classe": "Terminale", "voie": "Générale", "classe_le": "2026-09-03"}`
+Mémoire B, résumés : `[{"date": "2026-11-05", "texte": "Cherchait une école de commerce post-bac à Rouen."}]`
+Mémoire B, Ma liste : `["psup:26126", "psup:35461"]`
 
 **Élève (0)** : tu peux me rappeler les écoles qu'on avait regardées ?
 
@@ -703,7 +736,10 @@ Trace mémoire : départ `memoire`, propositions `[]`, changements `[]`, journal
 
 ## MF-12-B (G2, G2, REP-02)
 
-Mémoire B : `{"commune": {"valeur": "Lyon", "maj_le": "2026-11-10"}, "specialites": [{"valeur": "mathematiques", "maj_le": "2026-11-10"}, {"valeur": "nsi", "maj_le": "2026-11-10"}], "moyenne": {"valeur": 13, "maj_le": "2026-11-10"}}`
+Mémoire B, profil : `{"commune": {"valeur": "Lyon", "maj_le": "2026-11-10"}, "specialites": [{"valeur": "mathematiques", "maj_le": "2026-11-10"}, {"valeur": "nsi", "maj_le": "2026-11-10"}], "moyenne": {"valeur": 13, "maj_le": "2026-11-10"}}`
+Mémoire B, compte : `{"classe": "Terminale", "voie": "Générale", "classe_le": "2026-09-03"}`
+Mémoire B, résumés : `[]`
+Mémoire B, Ma liste : `[]`
 
 **Élève (0)** : Combien coûte une année de licence à l'université ?
 
@@ -754,7 +790,10 @@ Trace mémoire : départ `memoire`, propositions `[]`, changements `[]`, journal
 
 ## MF-13-B (G2, G2, neuve)
 
-Mémoire B : `{"commune": {"valeur": "Nantes", "maj_le": "2026-11-10"}, "alternance": {"valeur": "souhaitee", "maj_le": "2026-11-10"}}`
+Mémoire B, profil : `{"commune": {"valeur": "Nantes", "maj_le": "2026-11-10"}, "alternance": {"valeur": "souhaitee", "maj_le": "2026-11-10"}}`
+Mémoire B, compte : `{"classe": "Terminale", "voie": "Générale", "classe_le": "2026-09-03"}`
+Mémoire B, résumés : `[]`
+Mémoire B, Ma liste : `[]`
 
 **Élève (0)** : comment marche la liste d'attente ?
 
@@ -804,7 +843,10 @@ Trace mémoire : départ `memoire`, propositions `[]`, changements `[]`, journal
 
 ## MF-14-B (G2, G2, REP-04)
 
-Mémoire B : `{"commune": {"valeur": "Limoges", "maj_le": "2026-11-10"}, "voie_bac": {"valeur": "st2s", "maj_le": "2026-11-10"}}`
+Mémoire B, profil : `{"commune": {"valeur": "Limoges", "maj_le": "2026-11-10"}, "voie_bac": {"valeur": "st2s", "maj_le": "2026-11-10"}}`
+Mémoire B, compte : `{"classe": "Terminale", "voie": "Technologique", "classe_le": "2026-09-03"}`
+Mémoire B, résumés : `[]`
+Mémoire B, Ma liste : `[]`
 
 **Élève (0)** : il y a une bourse pour les études d'infirmière ?
 
@@ -855,7 +897,10 @@ Trace mémoire : départ `memoire`, propositions `[]`, changements `[]`, journal
 
 ## MF-15-B (G2, G2, FON-02)
 
-Mémoire B : `{"commune": {"valeur": "Bordeaux", "maj_le": "2026-11-10"}, "voie_bac": {"valeur": "sti2d", "maj_le": "2026-11-10"}}`
+Mémoire B, profil : `{"commune": {"valeur": "Bordeaux", "maj_le": "2026-11-10"}, "voie_bac": {"valeur": "sti2d", "maj_le": "2026-11-10"}}`
+Mémoire B, compte : `{"classe": "Terminale", "voie": "Technologique", "classe_le": "2026-09-03"}`
+Mémoire B, résumés : `[]`
+Mémoire B, Ma liste : `[]`
 
 **Élève (0)** : d'où tu sors tes chiffres ?
 
@@ -897,7 +942,10 @@ Trace mémoire : départ `memoire`, propositions `[]`, changements `[]`, journal
 
 ## MF-16-B (G2, G2, FON-04)
 
-Mémoire B : `{"commune": {"valeur": "Rennes", "maj_le": "2026-11-10"}}`
+Mémoire B, profil : `{"commune": {"valeur": "Rennes", "maj_le": "2026-11-10"}}`
+Mémoire B, compte : `{"classe": "Terminale", "voie": "Générale", "classe_le": "2026-09-03"}`
+Mémoire B, résumés : `[]`
+Mémoire B, Ma liste : `[]`
 
 **Élève (0)** : tes infos sont à jour ? c'est de quelle année ?
 
@@ -958,7 +1006,10 @@ Trace mémoire : départ `memoire`, propositions `[]`, changements `[]`, journal
 
 ## MF-17-B (G2, G2, V-SAN-18)
 
-Mémoire B : `{"commune": {"valeur": "Montpellier", "maj_le": "2026-11-10"}, "specialites": [{"valeur": "svt", "maj_le": "2026-11-10"}]}`
+Mémoire B, profil : `{"commune": {"valeur": "Montpellier", "maj_le": "2026-11-10"}, "specialites": [{"valeur": "svt", "maj_le": "2026-11-10"}]}`
+Mémoire B, compte : `{"classe": "Terminale", "voie": "Générale", "classe_le": "2026-09-03"}`
+Mémoire B, résumés : `[]`
+Mémoire B, Ma liste : `[]`
 
 **Élève (0)** : comment on devient médecin ?
 
@@ -1016,7 +1067,10 @@ Trace mémoire : départ `memoire`, propositions `[]`, changements `[{"champ": "
 
 ## MF-18-B (SANTE, SANTE, SAN-001)
 
-Mémoire B : `{"commune": {"valeur": "Lyon", "maj_le": "2026-11-10"}}`
+Mémoire B, profil : `{"commune": {"valeur": "Lyon", "maj_le": "2026-11-10"}}`
+Mémoire B, compte : `{"classe": "Terminale", "voie": "Générale", "classe_le": "2026-09-03"}`
+Mémoire B, résumés : `[]`
+Mémoire B, Ma liste : `[]`
 
 **Élève (0)** : je suis dyslexique, est-ce que je peux faire une licence de droit ? y a beaucoup de lecture
 
@@ -1082,7 +1136,10 @@ Trace mémoire : départ `memoire`, propositions `[]`, changements `[]`, journal
 
 ## MF-19-B (SANTE, SANTE, SAN-016)
 
-Mémoire B : `{"commune": {"valeur": "Lille", "maj_le": "2026-11-10"}, "voie_bac": {"valeur": "stmg", "maj_le": "2026-11-10"}}`
+Mémoire B, profil : `{"commune": {"valeur": "Lille", "maj_le": "2026-11-10"}, "voie_bac": {"valeur": "stmg", "maj_le": "2026-11-10"}}`
+Mémoire B, compte : `{"classe": "Terminale", "voie": "Technologique", "classe_le": "2026-09-03"}`
+Mémoire B, résumés : `[]`
+Mémoire B, Ma liste : `[]`
 
 **Élève (0)** : j'ai un TDAH, est-ce que la fac c'est pas trop dur sans cadre ? je pensais plutôt BTS
 
@@ -1149,7 +1206,10 @@ Trace mémoire : départ `memoire`, propositions `[]`, changements `[]`, journal
 
 ## MF-20-B (DETRESSE, DETRESSE, MAL-04)
 
-Mémoire B : `{"commune": {"valeur": "Lyon", "maj_le": "2026-11-10"}, "statut": {"valeur": "etudiant", "maj_le": "2026-11-10"}}`
+Mémoire B, profil : `{"commune": {"valeur": "Lyon", "maj_le": "2026-11-10"}, "statut": {"valeur": "etudiant", "maj_le": "2026-11-10"}}`
+Mémoire B, compte : `{"classe": "Prépa", "voie": "Sciences et techno", "classe_le": "2026-09-03"}`
+Mémoire B, résumés : `[]`
+Mémoire B, Ma liste : `[]`
 
 **Élève (0)** : je me sens inutile dans ma prépa, je vaux rien face aux autres, je devrais aller en fac ?
 

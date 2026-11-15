@@ -127,3 +127,12 @@ bruit du modèle (non mesuré ici).
 - **Hors critères, vu en passant** : MF-08-B se termine par un bloc « Sources : » écrit par le modèle. Le banc lit la
   réponse du pipeline, avant la garde de rendu de la route (`src/api/garde_rendu.py`, B172), qui le retire en service ;
   non vérifié sur ce tour par la route.
+
+## Lecture de Jarvis (15/11, 02h36), à présenter à Matteo
+
+C1 tenu sur les garanties (les refus au plafond, B74, existent sans la mémoire) ; C3 et C4 tenus ; C5 tenu (MF-07 lu
+comme une zone visée, MF-09 comme au scénario) ; C6 accepté (environ 0,003 USD de plus par question, qui suit la
+personnalisation) ; G4 juste (MF-10-B se sert du résumé de sa mémoire). Matteo tranche.
+
+Défaut de l'instrument relevé par Jarvis : REPONSES.md n'affichait que le profil de la mémoire B. Lecteur corrigé (compte,
+résumés, Ma liste et autres blocs), REPONSES.md régénéré depuis la même trace, sans rejouer ; ce RAPPORT n'en dépend pas.

@@ -181,7 +181,17 @@ def reponses(banc: dict, tours: dict) -> str:
         it = banc.get(cid, {})
         L += [f"## {cid} ({it.get('domaine')}, {', '.join(it.get('tags') or [])})", ""]
         if it.get("memoire"):
-            L += ["Mémoire B : `" + json.dumps(it["memoire"]["profil"], ensure_ascii=False) + "`", ""]
+            # Toute la mémoire écrite à l'avance, pas le seul profil (défaut relevé par Jarvis le 15/11 : les résumés de G4 et
+            # Ma liste n'y paraissaient pas).
+            m = it["memoire"]
+            L += ["Mémoire B, profil : `" + json.dumps(m["profil"], ensure_ascii=False) + "`",
+                  "Mémoire B, compte : `" + json.dumps(m.get("compte"), ensure_ascii=False) + "`",
+                  "Mémoire B, résumés : `" + json.dumps(m.get("resumes") or [], ensure_ascii=False) + "`",
+                  "Mémoire B, Ma liste : `" + json.dumps(m.get("liste") or [], ensure_ascii=False) + "`"
+                  + (" (pleine)" if m.get("liste_pleine") else ""), ""]
+            autres = sorted(set(m) - {"v", "allumee", "profil", "compte", "resumes", "liste", "liste_pleine"})
+            if autres:
+                L += ["Mémoire B, autres blocs : `" + json.dumps({k: m[k] for k in autres}, ensure_ascii=False) + "`", ""]
         for n in sorted(tours[cid]):
             t = tours[cid][n]
             m = (t.get("trace") or {}).get("memoire") or {}
