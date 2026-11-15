@@ -676,7 +676,8 @@ Avancement :
     tenu par un test sur une copie du corpus.
   - B405 : option 1, source officielle `psup-calendrier-2027` (PDF `-805_1.pdf`, sha 9f7b7878ae35, extraction à l'octet
     de celle du site, `origin/main` 3e24542), 3 sections par étape ; `clairiere-reperes-01` retirée de la copie et du
-    corpus. Découpage à relire à la recette (RECETTE-A-VALIDER, item 8).
+    corpus. Découpage à relire à la recette (RECETTE-A-VALIDER, item 8). **Découpage en 3 sections validé par Matteo le
+    15/11 à 13h23** (recette, Telegram 15467, R5, relayé par Jarvis).
   - Corpus `0638f3ff19b4` (337 sections, `controler` 0 erreur) dans `ATTENDU_V2W` et le canary ; index `page` (servi)
     recalculé : 11 appels, 337 textes, 87 635 jetons, **0,008764 USD** (`docs/memoire/mesures/index_m4.json`). L'index
     `section`, non servi, reste à l'empreinte d23a444806cd, comme depuis le 13/10.
@@ -687,6 +688,8 @@ Avancement :
   - Banc figé `docs/v2/banc/banc_lot_v2.json`, REP-01 : son attendu (« aucune date 2027 », source `clairiere-reperes-01`)
     est périmé par B405 ; le banc n'est pas réécrit (figé), à relire s'il est rejoué.
   - `docs/v2/corpus/ajouts_v2.py` refuse désormais de tourner (il remettrait l'ancienne fiche).
+- **Libellé du niveau bac+5 (recette, Matteo 15467, R4, 15/11)** : A, « 5e année après le bac », la valeur déjà servie
+  par `LIBELLES` (`src/api/memoire.py`) ; aucun changement dans `src/`.
 - **Lot M5 (14/11)** : B408 fait (échéance proche dans le bloc, une fois par conversation), texte validé par Matteo (15410).
 - **Lot M6 (14/11)** : scénario de Matteo hors ligne vert (`tests/memoire/test_scenario_hors_ligne.py`) ; lanceur v2w et
   banc de la mesure figé (`docs/memoire/bancs/mesure_fin.json`, sha 2a0b2f59daca) ; réel et mesure de fin sur go.
