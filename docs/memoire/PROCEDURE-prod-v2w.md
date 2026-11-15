@@ -18,12 +18,14 @@ témoin rougit arrête la procédure (section 7 si un geste de prod a déjà eu 
 
 ## 0. Ce que la PR embarque
 
-PR #330, `feat/memoire-eleve`, base `main` (f33b71b8 au 15/11), brouillon. `src/**` est surveillé par Railway : **la
-fusion déploie**.
+PR #330, `feat/memoire-eleve`, base `main` (8798745c au 15/11, B415 fusionné par #331 ; `main` fusionné dans la branche
+le 15/11, sans réécriture), brouillon. `src/**` est surveillé par Railway, qui attend la CI GitHub : **tant que
+GitHub Actions ne démarre aucun job (facturation, constaté le 12/11 et de nouveau le 15/11 sur #331, déploiement
+ba59ccac SKIPPED), la fusion ne déploie pas** ; le déploiement passe alors par `railway up` (section 4 bis).
 
 - **Version servie : v2w** (`ATTENDU = ATTENDU_V2W`, `src/api/v2.py`). Empreintes : celles de la v2v sauf
-  - `src_v2_sha` : **à relever sur `git archive` du commit de la PR** (2c3495cddeab sur `git archive` de e32f3efa, 15/11,
-    après les textes de 15426 et la retouche de Jarvis ; toute modification de `src/v2` le change) ;
+  - `src_v2_sha` : **à relever sur `git archive` du commit de la PR** (2c3495cddeab sur `git archive` de e32f3efa, 15/11 ;
+    cfd4c9b6fc26 sur `git archive` du commit de fusion de `main`, qui apporte B415 dans `pipeline.py` ; toute modification de `src/v2` le change) ;
   - `prompt_fichier_sha` b76f2e49189e (consigne v11 : la v10 plus trois puces validées, 15372 et 15378) ;
   - `corpus_sha` 0638f3ff19b4 (lot M4 : fiche « Comment je fonctionne » v2, B404 ; calendrier Parcoursup 2027 en source
     officielle, B405 ; index `page` recalculé le 14/11, `docs/memoire/mesures/index_m4.json`).
@@ -53,7 +55,7 @@ fusion déploie**.
 
 | Fait | Attendu |
 |---|---|
-| Prod (`/health`) | v2v, e9f4e54923d4, 8c50fd5d2442, 2e86c1b31161 / 47892be34907, feb4fb4806ed, `ok` true (lu le 15/11 à 00h40) ; `relecture.etat` `copie` ; pas de bloc `memoire` |
+| Prod (`/health`) | v2v, e9f4e54923d4, 8c50fd5d2442, 2e86c1b31161 / 47892be34907, feb4fb4806ed, `ok` true (lu le 15/11 à 00h40, et par Jarvis à 13h55Z : B415 fusionné mais pas déployé) ; `relecture.etat` `copie` ; pas de bloc `memoire` |
 | Variables (noms seulement) | `ORIENTIA_BASE_C_PATH` sur `base_c_20261030_v2t/` ; ni `ORIENTIA_MEMOIRE`, ni `ORIENTIA_V2_VERSION`, ni `ORIENTIA_SABOTAGE_*` ; `CLAIRIERE_MEMOIRE_SECRET` absente (posée en section 6 seulement) |
 | `main` | ancêtre de la tête (`git merge-base --is-ancestor origin/main <tête>`) ; sinon fusion de `main` dans la branche, annoncée au peer, et section 3 rejouée |
 | Tête | sha COMPLET noté ; `src_v2_sha` de `git archive <tête>` = celui d'`ATTENDU_V2W` et de `docs/prod/empreintes_attendues.json` (`docs/memoire/relever_v2w.py --arbre <copie>` le recalcule) ; `corpus_sha` de la copie = 0638f3ff19b4 |
@@ -78,7 +80,7 @@ fusion déploie**.
 3. **Démarrage, réseau coupé**, sur la copie : v2w sans variable (`memoire.etat` `off`, `effectif` false) ; avec
    `ORIENTIA_MEMOIRE=on` et `ORIENTIA_RELECTURE=copie` (`on`, `effectif` true) ; `on` sans relecture (`effectif` false,
    anomalie) ; valeur inconnue (`off`, anomalie) ; `ORIENTIA_V2_VERSION=v2v` refusée (« src_v2_sha = ... au lieu de
-   e9f4e54923d4 »). Plus un tour doublé en `off` qui dit si une case remplie est proposée ou écrite (section 0).
+   9cf685c8525a », la v2v de `main` avec B415). Plus un tour doublé en `off` qui dit si une case remplie est proposée ou écrite (section 0).
 4. **Image** (règle du 01/10 : l'image qui démarre fait foi), construite depuis `git archive` de la tête, jouée
    `--network none`, `MISTRAL_API_KEY=factice`, base v2t montée en lecture seule au chemin de prod : les cas de 3.3 ;
    la v11 et `src/v2/memoire_textes.json` présents (`tests/api/test_image_prompts.py` ne garde que les prompts de
@@ -98,12 +100,32 @@ variable à poser.**
 2. `railway deployment list $P --json` jusqu'à l'état final du déploiement du commit de fusion : SUCCESS. Un build en
    échec laisse la v2v servir : `/health` reste v2v, section 5.1 rouge, rien à défaire.
 
+## 4 bis. Si la CI GitHub ne démarre pas : `railway up` depuis le commit de fusion (geste de Matteo, sur go)
+
+Voie déjà jouée le 12/11 pour la relecture (`docs/relecture/PROCEDURE-prod-relecture.md`, section 1 bis, déploiement
+919ced9b). Le contexte ne contient que ce que le `Dockerfile` copie, tiré du commit de fusion par `git archive`.
+
+```
+D=<dossier jetable> ; rm -rf $D ; mkdir -p $D
+CHEMINS=$(git show <fusion>:Dockerfile | grep -E "^COPY " | awk '{print $2}' | sed 's:/$::' | sort -u)
+git archive <fusion> Dockerfile .dockerignore $CHEMINS | tar -x -C $D
+# témoin avant envoi : sha_src_v2($D/src/v2) == ATTENDU_V2W ; corpus de $D/data/procedures/sections.jsonl == 0638f3ff19b4
+cd $D && railway up "$D" $P --ci      # chemin ABSOLU : « railway up . » s'arrête à « Indexing... prefix not found » (12/11)
+```
+
+Le classifieur refuse ce geste sur le seul accord de Jarvis (12/11) : il faut l'autorisation écrite de Matteo dans le
+terminal de Claudette 2, sur le modèle du 12/11 : « J'autorise Claudette 2 à déployer en prod le moteur au commit
+<sha de la fusion de #330> (fusion de la #330) avec la commande railway up qu'elle a préparée ». Ce déploiement emporte
+B415 (#331, sauté par Railway) et la v2w en `off`. Pas de `commitHash` côté Railway : la trace est l'empreinte de
+`/health`. Ancre de retour : l'ID du déploiement actif avant le geste (`railway deployment list $P --json`), noté ici.
+
 ## 5. Témoins après déploiement
 
 1. `/health` : bloc `v2` égal à `docs/prod/empreintes_attendues.json` de `main` (v2w), `ok` true ; cerveau Scaleway,
    secours Mistral ; **`memoire` = `{"etat": "off", "effectif": false, "anomalie": null, "secret": false}`** ;
    `relecture` et `billet` inchangés ; `mistral_cle` actif.
-2. Canary : `gh workflow run canary-answer.yml`, run vert sur le sha de la fusion.
+2. Canary : `gh workflow run canary-answer.yml`, run vert sur le sha de la fusion ; si Actions ne démarre pas, le
+   contrôle local `python scripts/prod/canary_health.py` (comme le 12/11).
 3. Trois vraies questions (**payant, plafond 0,50 USD, sur le go de la section 4**), mêmes questions que la v2v, plus
    « comment tu fonctionnes ? » (fiche v2 servie). Vert si chaque tour aboutit, `done.version` v2w, aucun secours.
 4. Lignes de journal relues : une par tour, v2w ; aucune ligne `memoire_perdue` (rien ne part au site en `off`).
@@ -142,7 +164,8 @@ que le site a déjà gardé reste chez lui (CONTRAT, oubli et effacement côté 
 
 **À la v2v (revert)** : si c'est la v2w elle-même qui est en cause (consigne v11, corpus M4, proposition en `off`).
 1. Branche de revert (`git revert -m 1 <sha de la fusion>`), PR vers `main`, CI verte, annoncée au peer avant.
-2. Fusion du revert (`--match-head-commit`). Témoins : SUCCESS ; `/health` = v2v, e9f4e54923d4, prompt 8c50fd5d2442,
+2. Fusion du revert (`--match-head-commit`), déployée par la section 4 bis si la CI ne démarre pas. Témoins : SUCCESS ;
+   `/health` = v2v avec B415, 9cf685c8525a (e9f4e54923d4 si on revient au déploiement actuel par un redeploy), prompt 8c50fd5d2442,
    corpus feb4fb4806ed ; canary vert. Base inchangée : aucune variable de base à remettre.
 3. `ORIENTIA_MEMOIRE` et `CLAIRIERE_MEMOIRE_SECRET` peuvent rester posées : la v2v ne les lit pas (à vérifier par
    `git grep` sur le commit du revert). Les retirer ensuite sans déployer.
