@@ -161,31 +161,94 @@ réels pour 0,300455 USD ; 5.6 au geste de Jarvis. Rapport : `results/demo/2026-
 
 ## 6. Allumage (go à part de Matteo, après le site)
 
-Préalable : la PR du site (lot 3 de Claudette 1) en prod, route `/api/v1/moteur/memoire` servie ; l'essai de bout en bout
-local vert (moteur v2w et vrai site, reprise comprise).
+Préparé le 15/11 (ordre de Jarvis, 17h08 Paris ; Matteo 15495 : « Go texte puis on allume »). **Rien de cette section
+n'est joué.** Ordre : (1) textes légaux du lot 8 publiés par Claudette 1 ; (2) secret posé des deux côtés ; (3) site
+allumé ; (4) moteur allumé, UN déploiement. Le moteur en `on` sans le site allumé lit une mémoire absente et n'envoie
+rien d'utile (section 0) ; le secret seul, `off`, ne change rien au service.
 
-1. `CLAIRIERE_MEMOIRE_SECRET` posée côté site (Vercel) puis côté moteur, même valeur, jamais lue ni affichée :
+**Corrigé le 15/11 :** poser une variable sans `--skip-deploys` redéploie le dernier commit de `main` depuis la source
+(`docs/comptes/PROCEDURE-prod-L1.md`, section Variables), et Railway attend la CI GitHub, qui ne démarre pas : les
+fusions de #330 et #332 ont été SKIPPED (dcde656d, fe6a53ae, mesuré) ; un déploiement par variable le serait sans doute
+aussi (supposé, non essayé). Et
+`railway redeploy` (CLI 5.74) redéploie « le dernier déploiement du service », sans choix d'id : au 15/11 à 16h10Z c'est
+fe6a53ae, SKIPPED, sans image (fusion de #332) ; ce qu'il en ferait n'est **pas établi**. Le déploiement de l'allumage
+passe donc par la voie jouée le 15/11 (section 4 bis) : `railway up` du contexte tiré de la tête de `main`, les deux
+variables posées avant avec `--skip-deploys`.
+
+`P="-p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api"`
+
+### 6.1 Le secret, jamais affiché ni écrit dans un message
+
+Même valeur sur Vercel et sur Railway (`CLAIRIERE_MEMOIRE_SECRET` des deux côtés : `src/api/memoire.py`, `envoyer` ;
+`src/lib/comptes/reception-memoire.ts` du site, HMAC sur la chaîne brute, sans contrainte de forme). Un fichier, deux
+lecteurs, puis effacement. Le saut de ligne final est retiré à la création : les deux côtés lisent les mêmes octets.
+
+1. Claudette 2 crée (même utilisateur Linux que Claudette 1) :
    ```
-   railway variables -p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api --set CLAIRIERE_MEMOIRE_SECRET=<valeur> --skip-deploys
+   D=~/.config/clairiere/allumage-memoire ; ( umask 077 ; mkdir -m 700 $D && openssl rand -base64 32 | tr -d '\n' > $D/secret )
+   stat -c '%a %s' $D $D/secret            # 700 ; 600 et 44 octets
+   sha256sum $D/secret | cut -c1-8         # empreinte courte, notée ; la valeur n'est jamais lue à l'écran
    ```
-   Témoin : nom relu, aucun déploiement nouveau.
-2. ```
-   railway variables -p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api --set ORIENTIA_MEMOIRE=on
+2. Claudette 2 pose le côté moteur, sortie jetée (la sortie d'une commande de variable peut porter la valeur) :
    ```
-   Sans `--skip-deploys` : Railway déploie le dernier commit de `main` ; vérifier d'abord que c'est la v2w.
-3. Témoins : déploiement SUCCESS ; `/health` `memoire` = `{"etat": "on", "effectif": true, "anomalie": null, "secret":
-   true}` ; canary vert ; un compte témoin (classe `temoin`) joue deux conversations : la 2e reprend la commune dite à la
-   1re, un changement de commune est proposé puis accepté par le bouton Oui (200), le site a reçu l'envoi signé (204
-   dans le journal, aucune `memoire_perdue`) ; le résumé de la 1re est rendu ou `null` (jamais une phrase en Il ou Elle).
-   Plafond payant à fixer avec le go.
+   railway variable set CLAIRIERE_MEMOIRE_SECRET --stdin --skip-deploys $P < $D/secret > /dev/null ; echo $?
+   ```
+   Témoins : code 0 ; nom présent dans la liste des noms ; empreinte courte de la valeur de Railway (lue par un tube
+   Python qui n'imprime que les 8 premiers caractères du sha256) égale à celle du fichier ; `railway deployment list` :
+   aucun déploiement nouveau.
+3. Claudette 1 pose le côté site depuis le même fichier (forme de `docs/comptes/PROCEDURE-mise-en-service.md` du site) :
+   `vercel env add CLAIRIERE_MEMOIRE_SECRET production --sensitive --yes < $D/secret`, empreinte courte du fichier
+   relue juste avant, égale à celle du point 1. Puis elle efface : `shred -u $D/secret && rmdir $D`.
+4. Claudette 2 relit l'absence (`ls $D` en échec). Jarvis coordonne les deux temps ; aucun des deux agents ne lit la
+   valeur, aucun message ne la porte.
+
+### 6.2 Le moteur, après le site allumé
+
+1. Juste avant : hors des minutes :15 à :35 ; aucun tour en cours ; `/health` v2w cfd4c9b6fc26, `memoire.etat` `off`,
+   `secret` false : la variable posée en 6.1 n'est lue qu'au démarrage du processus, elle n'apparaît qu'après le
+   déploiement de 6.2.3 (ce n'est pas un rouge).
+2. `railway variable set ORIENTIA_MEMOIRE=on --skip-deploys $P > /dev/null ; echo $?` ; aucun déploiement nouveau.
+3. Contexte tiré de la tête de `main` (21e23e1d au 15/11, même `src/` que f3048a50) et `railway up`, comme en 4 bis :
+   ```
+   D2=<dossier jetable> ; CHEMINS=$(git show <tête>:Dockerfile | grep -E "^COPY " | awk '{print $2}' | sed 's:/$::' | sort -u)
+   git archive <tête> Dockerfile .dockerignore $CHEMINS | tar -x -C $D2   # témoin : sha_src_v2($D2/src/v2) == cfd4c9b6fc26
+   cd $D2 && railway up "$D2" $P --ci
+   ```
+
+**Mesuré au geste du 15/11 (19h36 Paris) : ce `railway up` est SKIPPED** (déploiement e7aff692, « no changes detected
+in watch paths, build will skip »). Le filtre des chemins surveillés de Railway s'applique aussi à `railway up` : un
+contexte dont `src/` est identique au déploiement actif ne se construit pas. Le `railway up` de 15h59 était passé parce
+que `src/` changeait (B415 et v2w). `ORIENTIA_MEMOIRE=on` était déjà posée (`--skip-deploys`) : variables à `on`, service
+à `off`. Voie retenue par Jarvis : « Redeploy » de 491e578e au tableau de bord Railway, par Matteo (même image,
+variables du moment) ; ni `railway redeploy` en CLI (il vise le dernier déploiement, SKIPPED), ni l'API. **Pour un
+changement de variable seule, la voie est ce clic, pas `railway up`.** Même chose pour le retour arrière à `off`.
+
+### 6.3 Témoins après l'allumage
+
+1. Déploiement SUCCESS ; `/health` : `ok` true, bloc `v2` inchangé (v2w, cfd4c9b6fc26, b76f2e49189e, 0638f3ff19b4),
+   **`memoire` = `{"etat": "on", "effectif": true, "anomalie": null, "secret": true}`**, `relecture.etat` `copie`
+   (sans elle, `effectif` serait false) ; canary local VERT (`scripts/prod/canary_health.py`).
+2. Journal du déploiement : démarrage complet, aucune erreur, aucune `memoire_perdue`.
+3. `/v2/court` usage `memoire`, billet `temoin` : n'est plus 403 (`results/demo/2026-11-15-v2w-prod-temoins/court_memoire_off.py`
+   rougit, c'est le témoin attendu) ; payant (un résumé), à jouer seulement sur go.
+4. Chaîne réelle par le site (Claudette 1 ou Jarvis, compte témoin, payant, plafond à fixer avec le go) : deux
+   conversations ; la 2e reprend la commune de la 1re ; un changement de commune proposé puis accepté par le bouton Oui ;
+   l'envoi signé reçu par le site (204 au journal, aucune `memoire_perdue`) ; le résumé de la 1re rendu ou `null`
+   (jamais une phrase en Il ou Elle).
+
+**Phrase de Matteo, dans le terminal de Claudette 2, avant 6.1.2 :** « J'autorise Claudette 2 à poser
+CLAIRIERE_MEMOIRE_SECRET et ORIENTIA_MEMOIRE=on sur le moteur de prod puis à le redéployer par railway up depuis la
+tête de main, comme elle l'a préparé ». Une seule phrase pour les deux temps ; Claudette 2 attend le signal de Jarvis
+(site allumé) entre 6.1 et 6.2.
 
 ## 7. Retour arrière
 
 **Éteindre la mémoire, sans code (UN déploiement)** : si un témoin de la section 6 rougit, ou sur décision.
 ```
-railway variables -p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api --set ORIENTIA_MEMOIRE=off
+railway variable set ORIENTIA_MEMOIRE=off --skip-deploys $P > /dev/null     # puis « Redeploy » du déploiement actif au tableau de bord
 ```
-Vérifier d'abord que la tête de `main` est la v2w. Témoins : SUCCESS ; `/health` `memoire.etat` `off` ; canary vert. Ce
+Pas de pose sans `--skip-deploys` tant que la CI ne démarre pas (section 6, corrigé du 15/11). Vérifier d'abord que la
+tête de `main` est la v2w. Témoins : SUCCESS ; `/health` `memoire.etat` `off` ; canary vert. Ce
 que le site a déjà gardé reste chez lui (CONTRAT, oubli et effacement côté site).
 
 **À la v2v (revert)** : si c'est la v2w elle-même qui est en cause (consigne v11, corpus M4, proposition en `off`).
