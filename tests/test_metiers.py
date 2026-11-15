@@ -413,8 +413,8 @@ def test_api_v2h_fabrique_metiers_et_garde_ses_empreintes(monkeypatch):
     assert sv2.attendu() is sv2.ATTENDU_V2S and sv2.ATTENDU_V2S["src_v2_sha"] == "6bc4f7b1fc4a" != sv2.sha_src_v2()
     monkeypatch.setattr(sv2, "VERSION", "v2t")    # v2v (vérificateur, 02/11) : la v2t exige le code de la prod du 30/10
     assert sv2.attendu() is sv2.ATTENDU_V2T and sv2.ATTENDU_V2T["src_v2_sha"] == "f9853139b994" != sv2.sha_src_v2()
-    monkeypatch.setattr(sv2, "VERSION", "v2v")    # v2w (mémoire de l'élève) : la v2v exige le code de la prod du 02/11
-    assert sv2.attendu() is sv2.ATTENDU_V2V and sv2.ATTENDU_V2V["src_v2_sha"] == "e9f4e54923d4" != sv2.sha_src_v2()
+    monkeypatch.setattr(sv2, "VERSION", "v2v")    # v2w (mémoire de l'élève) : la v2v exige le code de main avec B415 (#331)
+    assert sv2.attendu() is sv2.ATTENDU_V2V and sv2.ATTENDU_V2V["src_v2_sha"] == "9cf685c8525a" != sv2.sha_src_v2()
     monkeypatch.setattr(sv2, "VERSION", "v2w")
     assert sv2.attendu() is sv2.ATTENDU_V2W and sv2.ATTENDU_V2W["src_v2_sha"] == sv2.sha_src_v2()
     monkeypatch.setattr(sv2, "VERSION", "v2g")

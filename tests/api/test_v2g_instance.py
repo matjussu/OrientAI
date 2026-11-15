@@ -42,7 +42,7 @@ def test_seule_la_v2w_demarre_sur_ce_code(monkeypatch):
     if sv2._sha256_fichier(base) != sv2.ATTENDU["base_sha256"]:
         pytest.skip("la base locale n'est pas la base métiers mesurée")
     assert sv2.verifier_empreintes(base)["src_v2_sha"] == sv2.ATTENDU["src_v2_sha"]
-    for version, motif in (("v2v", "e9f4e54923d4"), ("v2t", "f9853139b994"), ("v2s", "6bc4f7b1fc4a"), ("v2r", "bcfb243c8b67"), ("v2p", "1fdc4860dbb1"), ("v2l", "d10e3f72768e"), ("v2k", "d590950cd67d"), ("v2j", "20043fb9764f"), ("v2i", "43f463190956"), ("v2h", "1bcaad534375"),
+    for version, motif in (("v2v", "9cf685c8525a"), ("v2t", "f9853139b994"), ("v2s", "6bc4f7b1fc4a"), ("v2r", "bcfb243c8b67"), ("v2p", "1fdc4860dbb1"), ("v2l", "d10e3f72768e"), ("v2k", "d590950cd67d"), ("v2j", "20043fb9764f"), ("v2i", "43f463190956"), ("v2h", "1bcaad534375"),
                            ("v2g", "ce n'est pas le cerveau mesuré")):
         monkeypatch.setattr(sv2, "VERSION", version)
         with pytest.raises(sv2.V2Indisponible, match=motif):

@@ -238,14 +238,16 @@ ATTENDU_V2S = {**ATTENDU_V2R, "src_v2_sha": "6bc4f7b1fc4a", "corpus_sha": "a553a
 ATTENDU_V2T = {**ATTENDU_V2S, "src_v2_sha": "f9853139b994", "prompt_fichier_sha": "8c50fd5d2442", "corpus_sha": "feb4fb4806ed",
                "base_sha256": "2e86c1b311619db8da68b20e069a27663c4d3cdadb12bcc4e93e0bd3976300b8"}
 # Empreintes de la v2v : celles de la v2t, sauf `src_v2_sha` (pipeline : mode du vérificateur), relevé sur `git archive`
-# du commit de la PR (docs/verificateur/CONCEPTION-observation.md, section 5).
-ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "e9f4e54923d4"}
+# du commit de la PR (docs/verificateur/CONCEPTION-observation.md, section 5). B415 (texte servi validé par Matteo le
+# 15/11, Telegram 15443) : le secours « fiches » écrit la ligne d'insertion à paire par `outils._chiffres_insertion` ;
+# seul `src/v2/pipeline.py` change, e9f4e54923d4 devient 9cf685c8525a, relevé sur `git archive` du commit de la PR.
+ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "9cf685c8525a"}
 # v2w (mémoire de l'élève, ordre 2026-11-14-1900, CONTRAT-memoire v1.4) : la v2v plus le profil de départ, la proposition
-# et le oui écrit, `ma_liste`, le bloc de mémoire et la consigne v11. `src_v2_sha` relevé sur le code du lot (à relever sur
-# `git archive` du commit de la PR avant la prod) ; corpus du lot M4 (fiche « Comment je fonctionne » v2, B404, et
-# calendrier Parcoursup 2027 en source officielle, B405 : 0638f3ff19b4, index `page` recalculé le 14/11 pour 0,008764
-# USD, docs/memoire/mesures/index_m4.json).
-ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "2c3495cddeab", "prompt_fichier_sha": "b76f2e49189e",
+# et le oui écrit, `ma_liste`, le bloc de mémoire et la consigne v11 ; B415 compris depuis la fusion de main du 15/11.
+# `src_v2_sha` relevé sur `git archive` de la tête de la PR (`docs/memoire/relever_v2w.py --arbre`) ; corpus du lot M4
+# (fiche « Comment je fonctionne » v2, B404, et calendrier Parcoursup 2027 en source officielle, B405 : 0638f3ff19b4,
+# index `page` recalculé le 14/11 pour 0,008764 USD, docs/memoire/mesures/index_m4.json).
+ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "cfd4c9b6fc26", "prompt_fichier_sha": "b76f2e49189e",
                "corpus_sha": "0638f3ff19b4"}
 ATTENDU = ATTENDU_V2W   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
