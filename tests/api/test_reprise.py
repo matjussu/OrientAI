@@ -356,3 +356,13 @@ def test_vecteurs_etats(v, monkeypatch):
 def test_arret_d_un_tour_fini_ne_change_pas_son_avis(monkeypatch):
     client, _, _ = _client(monkeypatch)
     assert _poster(client, B["A1"]).status_code == 204
+
+
+@pytest.mark.parametrize("valeur,etat", [("on", "on"), ("", "off"), ("oui", "off")])
+def test_health_dit_l_etat_servi(valeur, etat, monkeypatch):
+    """Témoin de l'allumage : seule la valeur exacte `on` allume, et /health le dit (le bloc est le dernier, après `memoire`)."""
+    monkeypatch.setenv("ORIENTIA_REPRISE", valeur)
+    monkeypatch.setattr(server, "_v2", service(Pipeline()))
+    corps = TestClient(server.app).get("/health").json()
+    assert corps["reprise"]["etat"] == etat and corps["reprise"]["garde_s"] == sv2.GARDE_REPRISE_S
+    assert list(corps)[-1] == "reprise"

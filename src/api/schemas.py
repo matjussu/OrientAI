@@ -108,6 +108,8 @@ class HealthResponse(BaseModel):
     relecture: dict | None = None
     # Mémoire de l'élève (CONTRAT-memoire v1.4, 3.2) : état servi de `ORIENTIA_MEMOIRE` et présence du secret d'envoi. Dernier.
     memoire: dict | None = None
+    # Contrat de reprise (docs/reprise/CONTRACT.md, 2) : état servi de `ORIENTIA_REPRISE`, garde, tours gardés. Dernier.
+    reprise: dict | None = None
 
 
 class V2Request(BaseModel):

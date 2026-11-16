@@ -1,6 +1,6 @@
 # Contrat site-moteur : la réponse ne se perd plus (reprise d'un tour)
 
-Version 1.0, 16/11/2026, Claudette 1, ordre 2026-11-16-1105. v0.2 : réponse introuvable après un redémarrage, section 6.1 (réserve de Jarvis). v1.0 : choix de Matteo 1 A, 2 A, 3 A (15539), go des lots. v1.1 : précisions du lot M (journal, avis qui attend le lecteur présent). v1.2 : précisions des lots S1 et S2 (issue `echec`, déclencheurs, identité du visiteur, plafond des visiteurs, gel non mesuré). **Choix tranchés par Matteo le 16/11 (15539) : 1 A, 2 A, 3 A.**
+Version 1.0, 16/11/2026, Claudette 1, ordre 2026-11-16-1105. v0.2 : réponse introuvable après un redémarrage, section 6.1 (réserve de Jarvis). v1.0 : choix de Matteo 1 A, 2 A, 3 A (15539), go des lots. v1.1 : précisions du lot M (journal, avis qui attend le lecteur présent). v1.2 : précisions des lots S1 et S2 (issue `echec`, déclencheurs, identité du visiteur, plafond des visiteurs, gel non mesuré). v1.3 : témoin `/health`. **Choix tranchés par Matteo le 16/11 (15539) : 1 A, 2 A, 3 A.**
 Copie à l'octet dans les deux dépôts : moteur `docs/reprise/`, site `docs/reponse-retrouvee/`. Mêmes vecteurs :
 `CONTRACT-vecteurs.json`, produits par `gen_vecteurs_reprise.py`, jamais tapés à la main.
 Mesure qui motive le contrat : `docs/reponse-retrouvee/PHASE1-MESURE.md` du site (16/11, `3b88763`).
@@ -24,6 +24,8 @@ Ce qui ne change pas :
 |---|---|---|---|---|
 | moteur | `ORIENTIA_REPRISE` | `off`, `on` | `off` | `off` : comportement d'avant pour l'avis (section 5), route de reprise en 404 `REPRISE_COUPEE`. La production des trames est la même dans les deux cas (section 3) |
 | site | `CLAIRIERE_REPRISE` | `on`, autre | fermé | figé au build, comme `CLAIRIERE_COMPTES`. Fermé : le client d'avant |
+
+Témoin côté moteur : `/health`, bloc `reprise` (`etat`, `garde_s`, `tours_gardes`), le dernier du JSON ; la variable posée seule ne prouve rien.
 
 Ordre d'allumage : moteur déployé en `off`, site déployé en `on`, puis moteur passé en `on`. Un site allumé devant un moteur en
 `off` reçoit des 404 de reprise, et montre « réponse non retrouvée » (section 7.4) au lieu de « Connexion perdue ». À aucun moment

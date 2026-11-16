@@ -303,7 +303,14 @@ async def health() -> HealthResponse:
         billet=_sante_billet(),
         relecture=_sante_relecture(),
         memoire=_sante_memoire(),
+        reprise=_sante_reprise(),
     )
+
+
+def _sante_reprise() -> dict:
+    """Le témoin de l'allumage (docs/reprise/CONTRACT.md, 2) : la variable posée seule ne prouve rien, ce bloc dit ce qui est servi."""
+    return {"etat": "on" if service_v2.reprise_active() else "off", "garde_s": service_v2.garde_reprise_s(),
+            "tours_gardes": len(_v2.gardes) if _v2 is not None else 0, "sabotage": service_v2._sabotage()}
 
 
 def _sante_memoire() -> dict:
