@@ -1,7 +1,8 @@
 # Vague 2 : le milieu des études (L2, L3, licence pro, M2) et les poursuites nationales, conception
 
-Ordre 2026-11-16-1340 (périmètre C, Matteo 15538). Claudette 2, 16/11/2026. **À relire par Jarvis avant toute
-construction** ; deux choix (section 4) ; le premier est un choix produit.
+Ordre 2026-11-16-1340 (périmètre C, Matteo 15538). Claudette 2, 16/11/2026. **Relue par Jarvis le 16/11 : choix 1 = A
+(tranché par Jarvis par délégation, signalé à Matteo au récap du soir, renversable), choix 2 = A ; go construction.**
+Mise en prod au train 1 seulement, sur go de Matteo.
 Règle 13 : chaque chiffre cite sa mesure (bruts dans `_orientai-ref/v2-milieu-2026-11-16/bruts/`).
 
 ## 1. Ce que l'élève n'a pas aujourd'hui, mesuré
@@ -36,8 +37,15 @@ Raccord à la base :
    d'entrée, son établissement, sa commune, les inscrits, et l'insertion InserSup quand elle existe.
 3. **Poursuites nationales** d'Onisep, en liens `poursuite_possible` entre diplômes nationaux, source citée (ODbL) :
    d'abord les 287 dont les deux bouts sont en base, puis ceux qui arrivent sur les licences pro neuves.
-4. Ce que Claire dira quand une donnée manque : « capacité et conditions d'entrée en L2 : non publiées nationalement,
-   chaque université fixe les siennes » (raison écrite dans la base, comme pour les formations neuves du catalogue).
+4. Ce que Claire dira quand une donnée manque, en raison écrite dans la base (comme pour les formations neuves du
+   catalogue), sans phrase forcée par le code :
+   - L2 et L3 : « capacité et conditions d'entrée : non publiées dans les jeux nationaux, chaque université fixe les
+     siennes » ;
+   - M2 : « capacité d'accueil en M2 : non publiée dans les jeux nationaux (MonMaster ne recrute qu'en M1) ; certaines
+     universités la publient sur leur site ». Mesure du 16/11 : les 8 167 lignes de MonMaster 2025 sont toutes des
+     entrées en M1 (aucun champ d'année d'entrée, aucun compte d'admis en M2) ; Dauphine publie la capacité de ses
+     masters sur son site (141 fiches `univ` avec `site_capacite`), et la base la sert « selon l'université ». C'est la
+     donnée qui manquait à Q08 du banc avant, où Claire promettait de chercher des capacités de M2 (B440).
 
 ## 4. Deux choix
 
