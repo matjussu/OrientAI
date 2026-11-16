@@ -41,7 +41,18 @@ CIBLES = {
     "metier_par_ressemblance": "T-METIER-EXACT",
     "metier_sans_relecture": "T-METIER-RELU",
     "metier_sens_observe": "T-METIER-NATURE",
-    "metier_salaire": "T-METIER-SANS-SALAIRE",
+    "metier_salaire": "T-METIER-INDICATEURS",
+    # Vague métiers (ordre 2026-11-16-2350, src.collect.metiers_vm).
+    "metier_salaire_chiffre_altere": "T-METIER-SALAIRE-EXACT",
+    "metier_salaire_autre_fiche": "T-METIER-SALAIRE-EXACT",
+    "metier_salaire_coupe": "T-METIER-SALAIRE-EXACT",
+    "metier_salaire_perdu": "T-METIER-SALAIRE-COMPTE",
+    "metier_salaire_numerique": "T-METIER-SANS-CALCUL",
+    "metier_salaire_exclu": "T-METIER-SALAIRE-EXCLU",
+    "metier_salaire_suspect_non_relu": "T-METIER-SALAIRE-RELU",
+    "metier_marche_altere": "T-METIER-SALAIRE-EXACT",
+    "metier_citee_inventee": "T-METIER-CITEES",
+    "metier_citee_rejetee": "T-METIER-REJET-CACHE",
     "metier_source_fermee": "T-METIER-LICENCE",
     "metier_statut_expose": "T-METIER-STATUT",
     "metier_decision_orpheline": "T-METIER-DECIDE",
@@ -84,14 +95,28 @@ def test_base_propre_verte():
     assert gm.controler(lecture(BASE)) == {}
 
 
+@pytest.fixture(scope="module")
+def base_en_memoire():
+    """La base lue une fois en mémoire. Mesure du 17/11 : une copie disque par levier (36 leviers, 420 Mo chacune)
+    écrirait environ 15 Go sous tmp_path, que pytest garde après le run, avec C: à 11,7 Go libres."""
+    ref = sqlite3.connect(":memory:")
+    with lecture(BASE) as disque:
+        disque.backup(ref)
+    yield ref
+    ref.close()
+
+
 @SANS_BASE
 @pytest.mark.parametrize("nom", sorted(CIBLES))
-def test_sabotage_rougit_sa_cible(nom, tmp_path):
-    c = copie(tmp_path)
-    with sqlite3.connect(c) as con:
+def test_sabotage_rougit_sa_cible(nom, base_en_memoire):
+    con = sqlite3.connect(":memory:")
+    base_en_memoire.backup(con)
+    try:
         assert CIBLES[nom] not in gm.controler(con)
         gd.saboter(con, nom)
         assert CIBLES[nom] in gm.controler(con), f"{nom} n'a pas fait rougir {CIBLES[nom]}"
+    finally:
+        con.close()
 
 
 def test_page_alteree_refusee(monkeypatch):

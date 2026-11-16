@@ -42,6 +42,7 @@ from pathlib import Path
 
 from src.collect.graphe_fil_maths import EXPOSES, id_mention
 from src.collect.insertion import norme_libelle
+from src.collect.metiers_vm import INDICATEURS_VM
 
 RACINE = Path(__file__).resolve().parents[2]
 REFERENCES = RACINE / "data/reference/metiers"
@@ -100,8 +101,10 @@ MENTION_MEEF_1 = "MEEF 1ER DEGRE"
 # Chimie Informatique), les mêmes que celles de tout le graphe dont le libellé porte INFORMATI.
 MOT_INFORMATIQUE = "INFORMATI"
 CLE_INFO = "dom:aff:info"
-# R3 : un noeud métier ne porte que ces indicateurs, et aucun salaire.
-INDICATEURS_METIER = ("niveau_acces_metier", "voie_acces_metier", "competences_metier")
+# Liste fermée des indicateurs d'un noeud métier (T-METIER-INDICATEURS). R3 (« aucun salaire ») est levée par l'ordre
+# 2026-11-16-2350 pour le SEUL texte cité de l'Onisep, attribué et sans chiffre calculé (choix C1 tranché par Jarvis le
+# 16/11) : aucun salaire chiffré d'une autre source (InserSup, par exemple) n'entre jamais sur un métier.
+INDICATEURS_METIER = ("niveau_acces_metier", "voie_acces_metier", "competences_metier", *INDICATEURS_VM)
 INDICATEURS_ETAPE = ("etape_condition_acces", "etape_modalite", "etape_duree", "etape_remuneration", "etape_transition")
 # R2 (Matteo 11546) : les compétences ROME restent en base mais ne sont pas montrées (codes v3 parents trop larges) ;
 # la vue fait_metier_lu ne les rend pas.
@@ -178,6 +181,8 @@ class Sources:
     fl: dict[str, str] = field(default_factory=dict)
     # B16 : ce qu'Idéo-Actions dit d'une FOR (type, nature, niveau de sortie, durée), compté sur ses actions de formation.
     for_actions: dict[str, dict[str, Counter]] = field(default_factory=dict)
+    # Vague métiers : textes cités de chaque fiche (salaire du débutant, marché du travail), MET.n -> indicateur -> texte.
+    sections: dict[str, dict[str, str]] = field(default_factory=dict)
 
     @staticmethod
     def charger_pages() -> dict[str, Path]:
@@ -234,6 +239,8 @@ class Sources:
                 s.rncp_rome[r["Numero_Fiche"]].add(r["Codes_Rome_Code"])
         s.pages = cls.charger_pages()
         s.fl = parcours_ouverts()
+        from src.collect import metiers_vm
+        s.sections = metiers_vm.lire_sections(chemin_verifie(SOURCE_FICHES))
         return s
 
     def rncp(self, fo: str) -> list[str]:
@@ -255,6 +262,8 @@ class ReferencesMetiers:
     lot4_lignes: list[dict] = field(default_factory=list)
     # Lot 4 : liens vers un métier ajoutés par nous sur un texte officiel (`liens_metiers_ajoutes.csv`).
     ajouts: list[dict] = field(default_factory=list)
+    # Vague métiers : textes de salaire relus après le détecteur (`salaires_relus.csv`, verdict garde ou exclu).
+    salaires_relus: dict[str, dict] = field(default_factory=dict)
 
     @classmethod
     def charger(cls) -> "ReferencesMetiers":
@@ -285,6 +294,8 @@ class ReferencesMetiers:
             r.lot4.setdefault(x["noeud"], x)
             r.lot4_lignes.append(x)
         r.ajouts = lire_csv(REFERENCES / "liens_metiers_ajoutes.csv")
+        from src.collect import metiers_vm
+        r.salaires_relus = metiers_vm.lire_relus(REFERENCES / "salaires_relus.csv")
         for x in [*r.relecture.values(), *r.alias.values(), *r.etapes, *r.decides.values(), *r.noms,
                   *r.sante.values(), *r.lot4_lignes, *r.ajouts]:
             if x["statut"] == "valide" and (not x["relu_par"] or not x["relu_le"]):
@@ -296,7 +307,7 @@ class ReferencesMetiers:
         return [REFERENCES / n for n in ("relecture_mentions.csv", "alias_mention_metier.csv", "etapes_relevees.csv",
                                          "liens_metiers_decides.csv", "noms_metiers_relus.csv",
                                          "correspondance_for_sante.csv", "correspondance_for_lot4.csv",
-                                         "liens_metiers_ajoutes.csv")] \
+                                         "liens_metiers_ajoutes.csv", "salaires_relus.csv")] \
             + sorted(PAGES.glob("*"))
 
 
@@ -608,6 +619,42 @@ class Metiers:
         self.comptes["lot4_options_parcours"] = len(lot4)
         self.mention_vers_metiers(lot4)
         self.ajouts()
+        self.vague_metiers()
+
+    def vague_metiers(self) -> None:
+        """Vague métiers (ordre 2026-11-16-2350), en dernier : tous les liens sont posés. L2 : un noeud par fiche de
+        l'Onisep, relié ou non (aucun lien créé ici). L1 et C3 : textes cités exactement. C2 : formations minimales
+        qu'aucun diplôme de la base ne porte (une formation portée par un diplôme n'y entre jamais, que son lien soit
+        validé, proposé ou rejeté)."""
+        from src.collect import metiers_vm as vm
+        for met in sorted(self.par_met):
+            self.noeud_metier(met)
+        # Une FOR est reliée à un métier si un diplôme qui la porte a un lien accessible_avec vers lui (tout statut).
+        for_de: dict[str, set[str]] = defaultdict(set)
+        for i in self.g.identifiant.values():
+            if i["systeme"] == "onisep_for":
+                for_de[i["noeud_id"]].add(i["valeur"])
+        reliees: dict[str, set[str]] = defaultdict(set)
+        for (de, vers, nature) in self.g.lien:
+            if nature == "accessible_avec":
+                reliees[vers] |= for_de.get(de, set())
+        communs = {"famille": "contexte", "unite": "texte", "statistique": "texte", "source_id": SOURCE_FICHES,
+                   "millesime": MILLESIME_FICHES, "population": "sans objet (fiche métier)",
+                   "denominateur_type": "inconnu"}
+        for noeud in sorted(n for n, x in self.g.noeud.items() if x["type_noeud"] == "metier"):
+            met = noeud[4:]
+            textes = self.s.sections.get(met, {})
+            valeurs = {vm.IND_SALAIRE: vm.salaire_retenu(met, textes.get(vm.IND_SALAIRE), self.refs.salaires_relus),
+                       vm.IND_MARCHE: textes.get(vm.IND_MARCHE),
+                       vm.IND_NON_RELIEES: vm.fait_non_reliees(self.par_met[met], reliees[noeud])}
+            origines = {vm.IND_SALAIRE: "vie_professionnelle:Salaire du débutant",
+                        vm.IND_MARCHE: "vie_professionnelle:Intégrer le marché du travail",
+                        vm.IND_NON_RELIEES: "formations_min_requise"}
+            for ind, valeur in valeurs.items():
+                if valeur:
+                    self.g.ajouter_fait({**communs, "portee": noeud, "indicateur": ind, "valeur_texte": valeur,
+                                         "origine": f"{SOURCE_FICHES}:{met}:{origines[ind]}"})
+                    self.comptes[f"vm_{ind}"] += 1
 
     def meta(self) -> dict:
         return {"comptes": dict(sorted(self.comptes.items()))}
@@ -854,7 +901,7 @@ def controler(con: sqlite3.Connection, refs: ReferencesMetiers | None = None) ->
            OR (l.nature = 'poursuite_possible' AND (a.type_noeud NOT IN ('diplome_national', 'etape')
                                                     OR b.type_noeud <> 'etape'))
             LIMIT 5"""),
-        "T-METIER-SANS-SALAIRE": q(f"""SELECT f.fait_id FROM fait f JOIN noeud n ON n.noeud_id = f.portee
+        "T-METIER-INDICATEURS": q(f"""SELECT f.fait_id FROM fait f JOIN noeud n ON n.noeud_id = f.portee
             WHERE n.type_noeud = 'metier' AND f.indicateur NOT IN ({', '.join(repr(i) for i in INDICATEURS_METIER)})
             LIMIT 5"""),
         "T-METIER-STATUT": q(f"""SELECT lu.de, lu.metier, l.statut FROM metier_lu lu JOIN lien l ON l.de = lu.de
@@ -883,6 +930,9 @@ def controler(con: sqlite3.Connection, refs: ReferencesMetiers | None = None) ->
             "SELECT de, vers FROM lien WHERE vers = ? AND nature = 'poursuite_possible'", ETAPES["concours_nsi"])
             if not (de.startswith("dn:licence:") and licences_informatique({de: ("licence", de.split(":", 2)[2])}))][:5],
     }
+    from src.collect import metiers_vm
+    from src.collect.sources_officielles import chemin_verifie
+    fautes.update(metiers_vm.controler(con, chemin_verifie(SOURCE_FICHES), refs.salaires_relus))
     return {k: v for k, v in fautes.items() if v}
 
 
@@ -909,6 +959,77 @@ def alarmes(con: sqlite3.Connection) -> list[str]:
 
 
 # ── Sabotages (ORIENTIA_SABOTAGE_SOCLE=metier_*, etape_*) ──────────────────────────────────
+def _saboter_vm(con: sqlite3.Connection, nom: str) -> None:
+    """Leviers de la vague métiers : chacun casse une garantie de `metiers_vm.controler` dans la base construite."""
+    from src.collect import metiers_vm as vm
+    un = lambda sql, *a: con.execute(sql, a).fetchone()  # noqa: E731
+    sal = vm.IND_SALAIRE
+    if nom == "metier_salaire_chiffre_altere":
+        fid, txt = un("SELECT fait_id, valeur_texte FROM fait WHERE indicateur = ? AND valeur_texte GLOB '*[0-9]*' "
+                      "ORDER BY fait_id", sal)
+        i = re.search(r"\d", txt).start()
+        con.execute("UPDATE fait SET valeur_texte = ? WHERE fait_id = ?",
+                    (txt[:i] + str((int(txt[i]) + 1) % 10) + txt[i + 1:], fid))
+    elif nom == "metier_salaire_autre_fiche":
+        (a, ta), (b, tb) = con.execute("SELECT fait_id, valeur_texte FROM fait WHERE indicateur = ? ORDER BY fait_id "
+                                       "LIMIT 2", (sal,)).fetchall()
+        con.execute("UPDATE fait SET valeur_texte = ? WHERE fait_id = ?", (tb, a))
+    elif nom == "metier_salaire_coupe":
+        fid, txt = un("SELECT fait_id, valeur_texte FROM fait WHERE indicateur = ? AND valeur_texte LIKE '%, %' "
+                      "ORDER BY fait_id", sal)
+        con.execute("UPDATE fait SET valeur_texte = ? WHERE fait_id = ?", (txt.split(", ")[0], fid))
+    elif nom == "metier_salaire_perdu":
+        con.execute("DELETE FROM fait WHERE fait_id = (SELECT min(fait_id) FROM fait WHERE indicateur = ?)", (sal,))
+    elif nom == "metier_salaire_numerique":
+        con.execute("UPDATE fait SET valeur_num = 1890 WHERE fait_id = (SELECT min(fait_id) FROM fait "
+                    "WHERE indicateur = ?)", (sal,))
+    elif nom == "metier_salaire_exclu":
+        relus = ReferencesMetiers.charger().salaires_relus
+        met = sorted(m for m, x in relus.items() if x["verdict"] == "exclu")[0]
+        modele = un("SELECT * FROM fait WHERE indicateur = ? ORDER BY fait_id", sal)
+        cols = [d[0] for d in con.execute("SELECT * FROM fait LIMIT 0").description]
+        ligne = dict(zip(cols, modele), portee=f"met:{met}", fait_id=f"met:{met}|{sal}|sabotage")
+        con.execute(f"INSERT INTO fait ({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})",
+                    [ligne[c] for c in cols])
+    elif nom == "metier_salaire_suspect_non_relu":
+        # Un second montant pour le même statut, ajouté à un texte que personne n'a relu.
+        relus = ReferencesMetiers.charger().salaires_relus
+        fid, txt = next((f, t) for f, p, t in con.execute(
+            "SELECT fait_id, portee, valeur_texte FROM fait WHERE indicateur = ? AND valeur_texte GLOB '*[0-9]*' "
+            "ORDER BY fait_id", (sal,)) if p[4:] not in relus and "\n" not in t)
+        con.execute("UPDATE fait SET valeur_texte = ? WHERE fait_id = ?",
+                    (txt + "\n" + re.sub(r"\d", "7", txt, count=1), fid))
+    elif nom == "metier_marche_altere":
+        fid, txt = un("SELECT fait_id, valeur_texte FROM fait WHERE indicateur = ? AND valeur_texte LIKE '%' || "
+                      "char(10) || '%' ORDER BY fait_id", vm.IND_MARCHE)
+        con.execute("UPDATE fait SET valeur_texte = ? WHERE fait_id = ?", (txt.rsplit("\n", 1)[0], fid))
+    elif nom == "metier_citee_inventee":
+        fid, txt = un("SELECT fait_id, valeur_texte FROM fait WHERE indicateur = ? ORDER BY fait_id", vm.IND_NON_RELIEES)
+        con.execute("UPDATE fait SET valeur_texte = ? WHERE fait_id = ?",
+                    (json.dumps([*json.loads(txt), {"for": "FOR.0", "libelle": "formation inventée"}],
+                                ensure_ascii=False), fid))
+    elif nom == "metier_citee_rejetee":
+        # La FOR d'un lien que Matteo a rejeté, réexposée dans la liste des formations non reliées du métier.
+        de, met, fo = un("SELECT l.de, l.vers, i.valeur FROM lien l JOIN identifiant i ON i.noeud_id = l.de "
+                         "AND i.systeme = 'onisep_for' WHERE l.nature = 'accessible_avec' AND l.statut = 'rejete' "
+                         "ORDER BY l.de, l.vers")
+        lib = un("SELECT libelle FROM noeud WHERE noeud_id = ?", de)[0]
+        ancien = un("SELECT fait_id, valeur_texte FROM fait WHERE portee = ? AND indicateur = ?", met, vm.IND_NON_RELIEES)
+        nouveau = json.dumps([*(json.loads(ancien[1]) if ancien else []), {"for": fo, "libelle": lib}],
+                             ensure_ascii=False)
+        if ancien:
+            con.execute("UPDATE fait SET valeur_texte = ? WHERE fait_id = ?", (nouveau, ancien[0]))
+        else:
+            modele = un("SELECT * FROM fait WHERE indicateur = ? ORDER BY fait_id", vm.IND_NON_RELIEES)
+            cols = [d[0] for d in con.execute("SELECT * FROM fait LIMIT 0").description]
+            ligne = dict(zip(cols, modele), portee=met, valeur_texte=nouveau,
+                         fait_id=f"{met}|{vm.IND_NON_RELIEES}|sabotage")
+            con.execute(f"INSERT INTO fait ({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})",
+                        [ligne[c] for c in cols])
+    else:
+        raise ValueError(f"sabotage vague métiers inconnu : {nom}")
+
+
 def saboter(con: sqlite3.Connection, nom: str) -> None:
     un = lambda sql, *a: con.execute(sql, a).fetchone()  # noqa: E731
     if nom == "metier_brut_altere":
@@ -936,6 +1057,8 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
         con.execute("INSERT INTO fait (fait_id, portee, indicateur, famille, valeur_num, unite, millesime, source_id, "
                     "origine, statistique, courant) VALUES (?, ?, 'salaire_median_net', 'insertion', 2100, "
                     "'eur_net_mensuel', '2024', 'insersup', 'sabotage', 'mediane', 1)", (f"{met}|salaire|sabotage", met))
+    elif nom.startswith(("metier_salaire_", "metier_marche_", "metier_citee_")):
+        _saboter_vm(con, nom)
     elif nom == "metier_source_fermee":
         # La source des fiches passe « non établie », un lien relu reste lisible, et la vue ne filtre plus la licence.
         con.execute("UPDATE source SET licence_statut = 'non_etablie', licence_etablie = 0 WHERE source_id = ?",

@@ -782,3 +782,18 @@ B438 et B439 sont réservés à Claudette 1 (renumérotation arbitrée par Jarvi
 | B444 | `mesures.est_v2` ne connaît pas la v2w | Liste arrêtée à la v2v (`src/eval/multiversion/mesures.py:87`) ; sans effet sur le banc avant (lu par `lire.py`) | Corriger avant tout `rapport` du lanceur sur la v2w |
 | B445 | Formations neuves du catalogue non classées | Catalogue 2026 : 558 sur 2 752 (463 codes inconnus en 2025, dont 125 licences professorat des écoles et 138 formations professionnelles ; 83 codes ambigus ; 16 départements non établis ; 1 commune absente), `catalogue_2026/session_catalogue_2026.manifest.json` | Lignes de table relues pour les types neufs (LPE d'abord) ; à refaire sur le catalogue 2027 le 17/12 |
 | B446 | Décisions de domaine des formations renommées, à confirmer | psup:39395, psup:26468, psup:47713 vers data_ia ; psup:12543 gardée en informatique (règle I12) ; décision Jarvis du 16/11 par délégation | Confirmation de Matteo au récap du soir |
+
+## Vague métiers (17/11/2026, ordre 2026-11-16-2350, Claudette 1)
+
+Conception : `docs/metiers/vm/CONCEPTION-VM.md`. B432 et B433 sont traités par la vague pour leur part « salaire » et
+« métiers lisibles » ; ce qui reste est ci-dessous. Numéros libres vérifiés le 16/11 (`git grep` des fichiers de backlog
+de toutes les branches distantes : B440 à B446 pris, rien au-delà).
+
+| # | Sujet | Mesure | Proposition |
+|---|---|---|---|
+| B447 | Médecine, pharmacie, maïeutique : aucun lien métier | 17 métiers Onisep (chirurgien, pédiatre, pharmacien...) citent un diplôme d'État de docteur que la base ne porte pas (`_orientai-ref/vague-metiers-2026-11-17/mesures/ecart_detail.json`) ; médecin et 4 autres passent par `sante.metier_mmopk` | Chaîne d'étapes sourcée (PASS ou LAS, études, DE), texte officiel lu en entier, comme le professorat (contrat Métiers, section 5) |
+| B448 | Avenir d'un métier par la DARES | Licence non établie (une docstring de `src/collect/dares_metiers_2030.py` annonce Etalab 2.0, sans relevé) ; aucun brut verrouillé (seul `data/processed/dares_metiers_2030.json`) ; grain FAP, pas métier ; données de 2022 | Relever la licence à la source, verrouiller le brut, décider du grain (famille de métiers, attribuée) |
+| B449 | Brut Onisep fiches métiers du 06/11 non lu | 1 138 fiches annoncées contre 1 124 dans le brut verrouillé du 15/09 ; textes de salaire possiblement changés | Télécharger, diff fiche par fiche, rejouer le détecteur `metiers_vm.suspect` et la relecture (salaires_relus.csv) ; avec le catalogue 2027 |
+| B450 | C5 ne voit pas les métiers sans lien | Le lexique de C5 reste borné aux métiers reliés (`metiers.lexique`, `TableNoms.relies`) : une phrase qui nomme un des 563 métiers sans lien n'est pas contrôlée sur l'attribution ; les montants restent adossés par le contrôle des chiffres (valeurs structurées) | Mesurer sur les réponses historiques ce qu'un lexique élargi relèverait (faux positifs sur des noms courants) avant d'élargir |
+| B451 | Licences pro de la vague 2 sans lien vers les métiers | Les 122 nœuds `dn:lp` portent leur FOR Onisep, sans aucun lien `accessible_avec` (construction VM du 17/11) ; ces FOR apparaissent donc dans les formations « non reliées » de leurs métiers | Construire les liens `dn:lp` vers métier par la même règle que les autres diplômes (FOR minimale, `propose` puis relecture), après la construction des nœuds de la vague 2 (L3 de la vague) |
+| B452 | Le test des leviers métiers copiait la base sur disque | `test_sabotage_rougit_sa_cible` : une copie de 420 Mo par levier sous `tmp_path`, gardée par pytest ; 36 leviers, environ 15 Go, avec C: à 11,7 Go libres (17/11) | Fait sur la branche : copie en mémoire (`base_en_memoire`) ; les 3 autres tests à copie disque restent (1,3 Go) |
