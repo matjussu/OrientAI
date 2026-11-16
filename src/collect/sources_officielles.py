@@ -81,6 +81,13 @@ SOURCES: dict[str, Source] = {
             "Licence Ouverte v2.0",
         ),
         Source(
+            "cartographie_parcoursup_2026", "data/raw/cartographie_parcoursup_2026.csv",
+            f"{_ESR}/fr-esr-cartographie_formations_parcoursup/exports/csv"
+            "?delimiter=%3B&where=annee%3D%222026%22",
+            "MESR (SIES), jeu fr-esr-cartographie_formations_parcoursup, année 2026 (catalogue de la session 2026)",
+            "Licence Ouverte v2.0",
+        ),
+        Source(
             "insee_cog_communes_2025", "data/raw/insee_cog/v_commune_2025.csv",
             f"{_INSEE}/v_commune_2025.csv",
             "INSEE, Code officiel géographique 2025, communes", "Licence Ouverte v2.0",
