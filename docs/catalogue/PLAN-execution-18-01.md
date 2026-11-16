@@ -64,6 +64,9 @@ Durée ajoutée par train : environ une demi-journée (script, page, lecture, s�
   en 28 s, 38 s et 49 s, jusqu'à 2,2 Go de mémoire ; l'étape C a été **arrêtée par manque de mémoire** (environ 700 Mo
   libres, quatre sessions Claude et Chrome ouverts), son pic n'est pas mesuré. Construire quand rien d'autre de lourd
   ne tourne ; deux constructions en même temps ne tiennent pas.
+- **Étape C en deux commandes** (`--sans-controles` puis `--controler-seulement`), chacune sous les 10 min d'une
+  commande : mesuré le 16/11 sur secteur, 4 min 28 pour la construction (2,9 Go) et 1 min 40 pour les contrôles (170 Mo),
+  contre 5 min 37 en un seul processus, verdict identique à l'octet (`docs/catalogue/processus-a-part/MESURE.md`).
 - **Disque** : C: à 14 Go libres le 16/11 (arrêt sous 10 Go). Le disque Linux vit dans un fichier sur C: : chaque
   construction complète écrit environ 1 Go (corpus et base). Les bases à blanc se suppriment après leur diff.
 - **Un seul dépôt, deux agents** : chacun son worktree, commits étroits, toute opération sur `.git` annoncée (règle 14).

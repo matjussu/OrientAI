@@ -14,6 +14,12 @@ Levier de sabotage (audit, jamais en usage normal) : `ORIENTIA_SABOTAGE_C=<nom>`
 
 Usage :
     python -m src.collect.base_etape_c [--corpus data/processed/formations_etape_b2.json] [--sortie DIR]
+
+En deux processus (chacun sous les 10 min d'une commande, ordre 2026-11-16-1340) :
+    python -m src.collect.base_etape_c --corpus ... --sortie DIR --sans-controles   # écrit DIR/base_etape_c.sqlite.a_controler
+    python -m src.collect.base_etape_c --sortie DIR --controler-seulement           # contrôle, puis promeut ou refuse
+Les deux commandes doivent voir les mêmes variables `ORIENTIA_SABOTAGE_*` : le contrôleur refuse sinon. Les
+contrôles et la promotion sont la même fonction (`controler_et_promouvoir`) que dans la commande en un seul processus.
 """
 from __future__ import annotations
 
@@ -26,6 +32,7 @@ import os
 import re
 import sqlite3
 import sys
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -1256,7 +1263,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--ecrire-reference-derive", action="store_true",
                     help="geste nommé : fige les faits de cette construction comme référence du contrôle de dérive "
                          "(data/reference/debouches/derive_reference.csv)")
+    deux_temps = ap.add_mutually_exclusive_group()
+    deux_temps.add_argument("--sans-controles", action="store_true",
+                            help="construit et écrit <sortie>/base_etape_c.sqlite.a_controler, sans contrôle")
+    deux_temps.add_argument("--controler-seulement", action="store_true",
+                            help="contrôle <sortie>/base_etape_c.sqlite.a_controler, puis le promeut ou le refuse")
     args = ap.parse_args(argv)
+    if args.sans_controles and args.ecrire_reference_derive:
+        print("--ecrire-reference-derive se passe à l'étape des contrôles (--controler-seulement)", file=sys.stderr)
+        return 2
 
     sabotage = os.environ.get("ORIENTIA_SABOTAGE_C") or None
     if sabotage and sabotage not in SABOTAGES:
@@ -1269,6 +1284,15 @@ def main(argv: list[str] | None = None) -> int:
     args.sortie.mkdir(parents=True, exist_ok=True)
     base = args.sortie / f"base_etape_c{suffixe}.sqlite"
     manifeste = args.sortie / f"base_etape_c{suffixe}.manifest.json"
+    a_controler = base.with_name(base.name + ".a_controler")
+    if args.controler_seulement:
+        if not a_controler.exists():
+            print(f"rien à contrôler : {a_controler} absent (le construire par --sans-controles)", file=sys.stderr)
+            return 2
+        return controler_et_promouvoir(a_controler, base, manifeste, sabotage, args.sortie, suffixe,
+                                       ecrire_reference_derive=args.ecrire_reference_derive,
+                                       sans_copie_resultats=args.sans_copie_resultats)
+    debut = time.perf_counter()
 
     corpus_octets = args.corpus.read_bytes()
     corpus = json.loads(corpus_octets)
@@ -1367,12 +1391,56 @@ def main(argv: list[str] | None = None) -> int:
             "sabotage": sabotage, "entrees": entrees, "comptes_construction": dict(sorted(lignes.comptes.items())),
             "exclusions": c.inclusion.exclusions_postbac, "fil_maths": fil.meta(),
             "metiers": metiers.meta(), "insertion_nationale": nationale.meta(), "annees_ouvertes": annees.meta(), "fiches_sise": fiches_sise.meta(), "poursuites_onisep": poursuites.meta(), "site_dauphine": site.meta()}
+    # Ce que les contrôles lisent de la construction elle-même (et non du fichier) : écrit dans le fichier, relu puis
+    # retiré par controler_et_promouvoir, dans ce processus comme dans un autre.
+    meta[CLE_ETAT] = {"fautes_lot": {k: v[:5] for k, v in c.fautes_lot.items() if v},   # lot PASS/LAS : B31, bloc santé
+                      "alarmes": constructeur_graphe.alarmes + rangement.alarmes + fil.alarmes + metiers.alarmes,
+                      "sabotages": leviers_sabotage()}
     # Construction dans un fichier provisoire : une base refusée par un contrôle bloquant ne prend jamais la place
     # de la base attendue (contrat 1 : « rejeté par construction », la construction s'arrête).
     provisoire = base.with_name(base.name + ".en_construction")
     ecrire_sqlite(lignes, sources, c.champs, meta, provisoire, graphe)
+    print(f"durée de la construction : {time.perf_counter() - debut:.0f} s", file=sys.stderr)
+    if args.sans_controles:
+        provisoire.replace(a_controler)
+        print(f"construite, non contrôlée : {a_controler}")
+        return 0
+    return controler_et_promouvoir(provisoire, base, manifeste, sabotage, args.sortie, suffixe,
+                                   ecrire_reference_derive=args.ecrire_reference_derive,
+                                   sans_copie_resultats=args.sans_copie_resultats)
+
+
+CLE_ETAT = "etat_construction"
+
+
+def leviers_sabotage() -> dict[str, str]:
+    """Les variables ORIENTIA_SABOTAGE_* vues par ce processus : la construction et ses contrôles doivent voir les mêmes."""
+    return {k: v for k, v in sorted(os.environ.items()) if k.startswith("ORIENTIA_SABOTAGE_") and v}
+
+
+def controler_et_promouvoir(provisoire: Path, base: Path, manifeste: Path, sabotage: str | None, sortie: Path,
+                            suffixe: str, *, ecrire_reference_derive: bool, sans_copie_resultats: bool) -> int:
+    """Contrôles bloquants sur le fichier écrit, puis promotion (base, exports, manifeste) ou refus (`.refusee`).
+
+    Ne lit que le fichier et les références : appelée dans le processus de la construction, ou dans un autre
+    (`--controler-seulement`), elle fait la même chose."""
+    debut = time.perf_counter()
     with sqlite3.connect(provisoire) as con:
-        if args.ecrire_reference_derive:
+        meta = {k: json.loads(v) for k, v in con.execute("SELECT cle, valeur FROM meta")}
+        etat = meta.pop(CLE_ETAT, None)
+        if etat is None:
+            print(f"{provisoire} ne porte pas l'état de sa construction : refusé sans contrôle", file=sys.stderr)
+            return 2
+        if etat["sabotages"] != leviers_sabotage():
+            print(f"leviers de sabotage différents de ceux de la construction : {etat['sabotages']} contre "
+                  f"{leviers_sabotage()} ; refusé sans contrôle", file=sys.stderr)
+            return 2
+        con.execute("DELETE FROM meta WHERE cle = ?", (CLE_ETAT,))
+    refs = graphe_debouches.References.charger()
+    sabotage_socle = graphe_debouches.sabotage()
+    onisep_brut = graphe_poursuites_onisep.lire_poursuites(chemin_verifie(graphe_poursuites_onisep.SOURCE))
+    with sqlite3.connect(provisoire) as con:
+        if ecrire_reference_derive:
             n = graphe_debouches.ecrire_reference_derive(con, graphe_debouches.REFERENCES / "derive_reference.csv")
             print(f"référence de dérive figée : {n} faits")
             refs = graphe_debouches.References.charger()
@@ -1384,12 +1452,12 @@ def main(argv: list[str] | None = None) -> int:
             controles_domaine.saboter(con, sabotage)
         fautes, alarmes = graphe_debouches.controler(con, refs)
         fautes.update(controles_domaine.controler_tous(con))   # un lot par ligne de controles_lots.csv (L0), dont l'éco
-        fautes.update({k: v[:5] for k, v in c.fautes_lot.items() if v})       # lot PASS/LAS : B31, bloc santé
+        fautes.update(etat["fautes_lot"])                       # lot PASS/LAS : B31, bloc santé, vus à la construction
         fautes.update({k: v[:5] for k, v in sites_universite.controler(con).items()})   # lot Dauphine
         fautes.update(graphe_annees_ouvertes.controler(con))                              # vague 2, années ouvertes
         fautes.update(graphe_fiches_sise.controler(con))                                  # vague 2, fiches neuves
         fautes.update(graphe_poursuites_onisep.controler(con, onisep_brut))              # vague 2, poursuites Onisep
-        alarmes = constructeur_graphe.alarmes + rangement.alarmes + fil.alarmes + metiers.alarmes + alarmes
+        alarmes = etat["alarmes"] + alarmes
         if not refs.derive:
             fautes["T-DERIVE"] = [("référence de dérive absente : la construire par --ecrire-reference-derive",)]
         meta["controles_socle"] = {"fautes": {k: [list(map(str, x)) for x in v] for k, v in fautes.items()},
@@ -1398,6 +1466,7 @@ def main(argv: list[str] | None = None) -> int:
                     (json.dumps(meta["controles_socle"], ensure_ascii=False, sort_keys=True),))
     for a in alarmes:
         print(f"alarme : {a}")
+    print(f"durée des contrôles : {time.perf_counter() - debut:.0f} s", file=sys.stderr)
     if fautes:
         refusee = base.with_name(base.name + ".refusee")
         provisoire.replace(refusee)
@@ -1411,18 +1480,18 @@ def main(argv: list[str] | None = None) -> int:
             con.execute("CREATE TABLE fantome (cle TEXT PRIMARY KEY, valeur NUMERIC)")
             con.execute("INSERT INTO fantome VALUES ('psup:7596', 42)")
     empreinte, comptes = empreinte_canonique(base)
-    export_meta = {"genere_le": _maintenant(), "corpus_sha256": entrees["corpus"]["sha256"][:12],
+    export_meta = {"genere_le": _maintenant(), "corpus_sha256": meta["entrees"]["corpus"]["sha256"][:12],
                    "base_empreinte": empreinte[:12], "commande": meta["commande"], "sabotage": sabotage,
                    "perimetre": "post-bac Parcoursup et apprentissage des domaines informatique, cyber, data/IA, santé, "
                                 "maths (règles M01-M03) et économie-gestion (règles E01-E09), masters info, maths et "
                                 "économie-gestion MonMaster 2025"}
-    exports = exporter(base, args.sortie / f"base_etape_c{suffixe}.explorateur.json",
-                       args.sortie / f"base_etape_c{suffixe}_formations.csv", export_meta)
+    exports = exporter(base, sortie / f"base_etape_c{suffixe}.explorateur.json",
+                       sortie / f"base_etape_c{suffixe}_formations.csv", export_meta)
     doc = {"genere_le": export_meta["genere_le"], **meta,
            "sortie": {"chemin": str(base), "sha256_fichier": sha256_fichier(base), "empreinte_canonique": empreinte,
                       "lignes": comptes}, "exports": exports}
     manifeste.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    if not sabotage and not args.sans_copie_resultats:
+    if not sabotage and not sans_copie_resultats:
         RESULTATS.mkdir(parents=True, exist_ok=True)
         (RESULTATS / "manifest_base.json").write_text(manifeste.read_text(encoding="utf-8"), encoding="utf-8")
     print(f"{base}  empreinte {empreinte[:12]}  {comptes}")
