@@ -689,6 +689,12 @@ class Constructeur:
     def admission(self, f: dict, id_: str, espace: str, type_: str) -> None:
         cod = f["cod_aff_form"]
         src = "parcoursup_2025" if espace == "psup" else "parcoursup_apprentissage_2025"
+        # Vague 1 : une formation neuve du catalogue demandé n'était pas dans la session 2025 ; ses chiffres de 2025 sont
+        # absents pour cette raison-là, pas parce que la source laisse le champ vide. Sans catalogue : ensemble vide.
+        if not hasattr(self, "_neuves_catalogue"):
+            from src.collect.session_catalogue import fiches_du_catalogue
+            self._neuves_catalogue = (fiches_du_catalogue() or {}).get("neuves", set())
+        neuve = id_ in self._neuves_catalogue
         hist = (f.get("admission") or {}).get("historique") or {}
         for nom, c in self.champs.items():
             if c["parent"] or c["type_valeur"] in ("groupe", "booleen") or not champ_s_applique(c, espace, type_):
@@ -701,10 +707,10 @@ class Constructeur:
                 ident = f"cod_aff_form={cod};champ={officiel}"
                 if espace == "psup_app":
                     v = chemin(f, self.CHEMINS_APPRENTISSAGE[nom])
-                    present = True
+                    present = not neuve
                 elif s == "2025":
                     v = chemin(f, self.CHEMINS_2025[nom])
-                    present = True
+                    present = not neuve
                 else:
                     present = s in hist
                     v = hist.get(s, {}).get(self.CHEMINS_HISTORIQUE[nom]) if present else None
@@ -712,7 +718,10 @@ class Constructeur:
                 if v is None:
                     # Formation absente du jeu de la session : aucune ligne source ne porte ce chiffre,
                     # donc pas d'identifiant (sinon il pointerait vers une ligne qui n'existe pas).
-                    raison = (f"formation absente du jeu Parcoursup {s}" if not present
+                    raison = (f"formation absente du jeu Parcoursup {s} : nouvelle au catalogue "
+                              f"{os.environ.get('ORIENTIA_CATALOGUE')}, les chiffres de sa première session ne sont pas "
+                              "encore publiés" if neuve and s == "2025" else
+                              f"formation absente du jeu Parcoursup {s}" if not present
                               else "la source ne publie pas cette valeur pour cette formation (champ vide)")
                     self.l.valeur.append(_v(id_, nom, s, unite=c["unite"], statut="non_disponible", raison=raison,
                                             source_id=source_s, millesime=f"session {s}",
