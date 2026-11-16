@@ -94,20 +94,28 @@ class ControlesDomaine:
         lignes = self.lignes_attendues()
         attendus = set(lignes)
         en_base = {r[0] for r in q("SELECT id FROM formation")}
+        # Vague 1, catalogue neuf (docs/catalogue/CONCEPTION-repetition-2026.md) : une fiche attendue que le catalogue a
+        # fait sortir n'est pas une absence fautive ; une fiche hors des listes n'est admise que si elle est une neuve
+        # que ce catalogue a classée. Tout le reste (fiche ancienne qui change de domaine, fiche ni attendue ni neuve)
+        # reste une faute. Sans catalogue demandé, `cat` vaut None et rien ne change.
+        from src.collect.session_catalogue import fiches_du_catalogue
+        cat = fiches_du_catalogue()
+        sorties, neuves = (cat["sorties"], cat["neuves"]) if cat else (set(), set())
+        attendus_presents = attendus - sorties
         if self.domaine == "*":
             domaine_base = dict(q("SELECT id, domaine FROM formation"))
             par_nsf = {r[0] for r in q(f"SELECT f.id FROM formation f WHERE {self.selection}")}
             fautes: dict[str, list] = {f"{t}-PERIMETRE": (
-                [(i, "attendue, absente de la base") for i in sorted(attendus - en_base)]
+                [(i, "attendue, absente de la base") for i in sorted(attendus_presents - en_base)]
                 + [(i, f"domaine {domaine_base[i]!r}, attendu {lignes[i]['domaine']!r}") for i in sorted(attendus & en_base)
                    if domaine_base[i] != lignes[i]["domaine"]]
-                + [(i, "fiche du lot hors de la liste attendue") for i in sorted(par_nsf - attendus)])[:5]}
+                + [(i, "fiche du lot hors de la liste attendue") for i in sorted(par_nsf - attendus - neuves)])[:5]}
         else:
             du_domaine = {r[0] for r in q("SELECT id FROM formation WHERE domaine = ?", self.domaine)}
             fautes = {
-                f"{t}-PERIMETRE": ([(i, "attendue, absente de la base") for i in sorted(attendus - en_base)]
+                f"{t}-PERIMETRE": ([(i, "attendue, absente de la base") for i in sorted(attendus_presents - en_base)]
                                    + [(i, f"{self.libelle_domaine()}, hors de la liste attendue")
-                                      for i in sorted(du_domaine - attendus)])[:5],
+                                      for i in sorted(du_domaine - attendus - neuves)])[:5],
             }
         avant = {x["id"]: x["domaine"] for x in _lire(self.references / self.avant)}
         changes = {x["id"]: x for x in _lire(self.references / self.changements)}
@@ -116,6 +124,8 @@ class ControlesDomaine:
         domaine = dict(q("SELECT id, domaine FROM formation"))
         recouvrement = []
         for fid, dom in sorted(avant.items()):
+            if fid in sorties and fid not in domaine:
+                continue
             c = changes.get(fid)
             attendu = c["apres"] if c and c["avant"] == dom else dom
             if domaine.get(fid) != attendu:

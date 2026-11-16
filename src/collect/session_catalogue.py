@@ -105,6 +105,19 @@ def catalogue_demande() -> dict | None:
     return {"annee": annee, "manifeste_sha256": sha256(sortie / f"session_catalogue_{annee}.manifest.json")}
 
 
+def fiches_du_catalogue() -> dict[str, set[str]] | None:
+    """Pour les contrôles de la base : ids de fiche sortis du catalogue demandé et ids neufs qu'il a classés ; None
+    sans catalogue demandé (les contrôles gardent alors leur sens d'avant, à l'identique)."""
+    annee = os.environ.get("ORIENTIA_CATALOGUE")
+    if not annee:
+        return None
+    sortie = Path(os.environ.get("ORIENTIA_CATALOGUE_DIR") or SORTIE_DEFAUT)
+    ids = json.loads((sortie / f"session_catalogue_{annee}.ids.json").read_text(encoding="utf-8"))
+    pref = {"psup": "psup:", "app": "psup_app:"}
+    return {"sorties": {pref[e] + g for e, v in ids["ids_sortis"].items() for g in v},
+            "neuves": {pref[e] + g for e, v in ids["ids_neuves"].items() for g in v}}
+
+
 def chemin_cartographie() -> Path:
     """Catalogue dont la chaîne lit les intitulés et les identifiants Paysage : celui de N si demandé, sinon 2025."""
     return chemin_verifie(f"cartographie_parcoursup_{os.environ.get('ORIENTIA_CATALOGUE') or SESSION_SOURCE}")
@@ -206,7 +219,7 @@ def construire(annee: str, catalogue: Path, sessions: dict[str, Path]) -> tuple[
     sorties = {e: [] for e in par_gta}
     rapport = {"annee": annee, "motifs_neuves": Counter(), "gardees": Counter(), "neuves": Counter(), "non_classees": Counter(),
                "non_classees_par_type": Counter(), "sorties": {}, "neuves_etab_inconnu": Counter(),
-               "ids_sortis": {}, "ids_non_classes": [], "temoin_classement_sur_2025": temoin_classement}
+               "ids_sortis": {}, "ids_non_classes": [], "ids_neuves": {"psup": [], "app": []}, "temoin_classement_sur_2025": temoin_classement}
     for g, c in cat.items():
         espace = "app" if c["app"] else "psup"
         if g in par_gta[espace]:
@@ -251,6 +264,7 @@ def construire(annee: str, catalogue: Path, sessions: dict[str, Path]) -> tuple[
                 ligne["taux_acces_ens"] = soeur.get("taux_acces_ens", "")
         sorties[espace].append(ligne)
         rapport["neuves"][espace] += 1
+        rapport["ids_neuves"][espace].append(g)
 
     for e in par_gta:
         absentes = [g for g in par_gta[e] if g not in cat]
@@ -281,7 +295,7 @@ def main(argv: list[str] | None = None) -> int:
         "sabotage": sabotage(),
         "sorties": {},
         "rapport": {k: (dict(v) if isinstance(v, Counter) else v) for k, v in rapport.items()
-                    if k not in ("ids_sortis", "ids_non_classes")},
+                    if k not in ("ids_sortis", "ids_non_classes", "ids_neuves")},
     }
     for e, lignes in fichiers["sorties"].items():
         chemin = args.sortie / f"session_catalogue_{args.annee}_{e}.csv"
@@ -291,7 +305,8 @@ def main(argv: list[str] | None = None) -> int:
             w.writerows(lignes)
         manifeste["sorties"][e] = {"chemin": chemin.name, "lignes": len(lignes), "sha256": sha256(chemin)}
     (args.sortie / f"session_catalogue_{args.annee}.ids.json").write_text(
-        json.dumps({"ids_sortis": rapport["ids_sortis"], "ids_non_classes": rapport["ids_non_classes"]},
+        json.dumps({"ids_sortis": rapport["ids_sortis"], "ids_non_classes": rapport["ids_non_classes"],
+                    "ids_neuves": rapport["ids_neuves"]},
                    ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (args.sortie / f"session_catalogue_{args.annee}.manifest.json").write_text(
         json.dumps(manifeste, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

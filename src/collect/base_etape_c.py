@@ -601,7 +601,8 @@ class Constructeur:
             "filiere": filiere or None, "specialite": f.get("precision_formation"), "apprentissage": apprentissage,
             "selectivite": f.get("selectivite_code"), "domaine": f.get("domaine"),
             "domaine_regle": f.get("domaine_regle"), "region_academique": None,
-            "lien_officiel": f.get("lien_form_psup"), "derniere_session": "2025",
+            # Vague 1 : la session du catalogue qui porte la fiche (ses chiffres gardent chacun la leur, 2025).
+            "lien_officiel": f.get("lien_form_psup"), "derniere_session": os.environ.get("ORIENTIA_CATALOGUE") or "2025",
         })
         self.lieu_postbac(f, id_, espace)
         self.admission(f, id_, espace, type_)

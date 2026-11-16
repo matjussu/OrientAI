@@ -870,8 +870,12 @@ def controler(con: sqlite3.Connection, refs: ReferencesMetiers | None = None) ->
             LIMIT 5"""),
         "T-ETAPE-EXTRAIT": extraits[:5],
         # Une décision sur un lien nommé qui ne désigne aucun lien construit ne décide rien : refusée.
+        # Vague 1 (catalogue neuf) : une décision dont le diplôme n'a plus aucun nœud dans la base, parce que toutes
+        # ses formations sont sorties du catalogue demandé, est sans objet, pas fausse ; elle n'est pas comptée.
+        # Sans catalogue demandé, rien ne change (la condition sur `sans_objet` est vide).
         "T-METIER-DECIDE": [k for k in sorted(refs.decides) if not q(
-            "SELECT 1 FROM lien WHERE de = ? AND vers = ? AND nature = 'accessible_avec'", *k)][:5],
+            "SELECT 1 FROM lien WHERE de = ? AND vers = ? AND nature = 'accessible_avec'", *k)
+            and k not in decisions_sans_objet(con, refs)][:5],
         "T-ETAPE-PERIODE": q("""SELECT portee, indicateur, periode_fin FROM fait_metier_lu WHERE periode_fin IS NOT NULL
             AND CAST(periode_fin AS INTEGER) < CAST(strftime('%Y', 'now') AS INTEGER) LIMIT 5"""),
         # B15 : le CAPES NSI ne part que d'une licence dont la mention porte « informatique », quel que soit son statut.
@@ -882,8 +886,24 @@ def controler(con: sqlite3.Connection, refs: ReferencesMetiers | None = None) ->
     return {k: v for k, v in fautes.items() if v}
 
 
+def decisions_sans_objet(con: sqlite3.Connection, refs) -> set:
+    """Décisions de métier dont le diplôme n'a plus de nœud dans la base construite sur un catalogue demandé. Ce que
+    la fonction vérifie : l'absence du nœud, et rien d'autre. Que cette absence vienne de la sortie de toutes ses
+    formations est SUPPOSÉ ; vérifié à la main pour le seul cas du catalogue 2026 (DEJEPS tennis, seule formation
+    psup_app:38851, sortie du catalogue, docs/catalogue/RAPPORT-repetition-2026.md). Chaque décision écartée est
+    écrite en alarme. Vide sans catalogue."""
+    from src.collect.session_catalogue import fiches_du_catalogue
+    cat = fiches_du_catalogue()
+    if not cat:
+        return set()
+    presents = {r[0] for r in con.execute("SELECT noeud_id FROM noeud WHERE type_noeud = 'diplome_national'")}
+    return {k for k in refs.decides if k[0] not in presents}
+
+
 def alarmes(con: sqlite3.Connection) -> list[str]:
-    return [f"liens métiers à relire (propose) : {n} par la règle {regle}" for regle, n in con.execute(
+    sans_objet = [f"décision de métier sans objet au catalogue demandé (diplôme absent de la base) : {k[0]} -> {k[1]}"
+                  for k in sorted(decisions_sans_objet(con, ReferencesMetiers.charger()))]
+    return sans_objet + [f"liens métiers à relire (propose) : {n} par la règle {regle}" for regle, n in con.execute(
         "SELECT regle_id, count(*) FROM lien WHERE nature IN ('accessible_avec', 'poursuite_possible') "
         "AND statut = 'propose' GROUP BY 1 ORDER BY 1")]
 
