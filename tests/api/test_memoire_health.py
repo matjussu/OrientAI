@@ -19,7 +19,8 @@ def _sante(monkeypatch, **env) -> dict:
 
 
 def test_memoire_derniere_cle(monkeypatch):
-    assert list(_sante(monkeypatch))[-1] == "memoire"
+    # Après `memoire`, seul le bloc de la reprise (contrat de reprise, 2), ajouté depuis.
+    assert list(_sante(monkeypatch))[-2:] == ["memoire", "reprise"]
 
 
 def test_memoire_coupee_par_defaut(monkeypatch):

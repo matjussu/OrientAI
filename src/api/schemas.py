@@ -108,6 +108,8 @@ class HealthResponse(BaseModel):
     relecture: dict | None = None
     # Mémoire de l'élève (CONTRAT-memoire v1.4, 3.2) : état servi de `ORIENTIA_MEMOIRE` et présence du secret d'envoi. Dernier.
     memoire: dict | None = None
+    # Contrat de reprise (docs/reprise/CONTRACT.md, 2) : état servi de `ORIENTIA_REPRISE`, garde, tours gardés. Dernier.
+    reprise: dict | None = None
 
 
 class V2Request(BaseModel):
@@ -121,6 +123,14 @@ class V2Request(BaseModel):
     # Mémoire de l'élève (CONTRAT-memoire v1.4, section 3), composée par le serveur du site. Toute valeur est acceptée ici :
     # `src/api/memoire.py` la lit bloc par bloc, et une mémoire invalide ne coûte jamais un 422 (3.3).
     memoire: Any = None
+
+
+class RepriseRequest(BaseModel):
+    """Corps de `POST /v2/answer/reprise` et `/v2/answer/arret` (docs/reprise/CONTRACT.md, 4.2 et 4.3)."""
+
+    model_config = ConfigDict(extra="ignore")
+
+    conversation_id: str = Field(pattern=r"^[A-Za-z0-9_-]{8,64}$")
 
 
 class ErrorResponse(BaseModel):

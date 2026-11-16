@@ -7,7 +7,8 @@ Vecteurs : docs/comptes/CONTRACT-vecteurs.json, rejoués par tests/api/test_bill
 
 Leviers de falsification (règle 9), `ORIENTIA_SABOTAGE_PROD`, jamais posés en prod :
 - `billet_non_verifie` : la signature n'est plus contrôlée ;
-- `billet_rejouable` : un `tour_id` déjà lancé repart.
+- `billet_rejouable` : un `tour_id` déjà lancé repart ;
+- `usage_ignore` : le champ `usage` n'est plus contrôlé par les routes (contrat de reprise, docs/reprise/CONTRACT.md, 4).
 """
 from __future__ import annotations
 
@@ -32,11 +33,14 @@ AVANCE_MAX_S = 30
 # expiré à 300 s. Le titre part à la première trame : 10 minutes le couvrent (contrat, section 5).
 GARDE_TOUR_S = 900.0
 ETATS = ("off", "verifie", "exige")
+# Contrat de reprise (docs/reprise/CONTRACT.md, 4) : absent pour le billet d'un envoi ; `reprise` et `arret` ne valent que
+# pour leur route. Une valeur inconnue est une forme refusée.
+USAGES = ("reprise", "arret")
 
 
 def _sabotage() -> str | None:
     s = os.environ.get("ORIENTIA_SABOTAGE_PROD") or None
-    return s if s in ("billet_non_verifie", "billet_rejouable") else None
+    return s if s in ("billet_non_verifie", "billet_rejouable", "usage_ignore") else None
 
 
 class BilletRefuse(Exception):
@@ -60,6 +64,12 @@ class Billet:
     # sur un visiteur ou un témoin : servi, jamais copié (`anomalie`).
     relecture: bool = False
     anomalie: str | None = None
+    usage: str | None = None
+
+
+def usage_accepte(billet: Billet, attendu: str | None) -> bool:
+    """Le billet sert à cette route (contrat de reprise, 4) : `None` pour l'envoi et le titre, `reprise`, `arret`."""
+    return billet.usage == attendu or _sabotage() == "usage_ignore"
 
 
 def etat_verification() -> dict:
@@ -125,11 +135,14 @@ def verifier(brut: str, cid: str, maintenant: float | None = None, controler_cid
         raise BilletRefuse("conversation")
     if "relecture" in c and type(c["relecture"]) is not bool:
         raise BilletRefuse("forme")
+    usage = c.get("usage")
+    if usage is not None and usage not in USAGES:
+        raise BilletRefuse("forme")
     relecture, anomalie = c.get("relecture") is True, None
     if relecture and c["classe"] in ("sans_compte", "temoin"):
         relecture, anomalie = False, f"relecture_{'sans_compte' if c['classe'] == 'sans_compte' else 'temoin'}"
     return Billet(c["tour_id"], c["sujet"], c["cid"], c["classe"], c["mode"], motif, c.get("sans_cerveau") is True,
-                  relecture, anomalie)
+                  relecture, anomalie, usage)
 
 
 def signer(charge: dict, secret: str | None = None) -> str:

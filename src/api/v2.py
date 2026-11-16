@@ -17,6 +17,11 @@ Leviers de falsification (règle 9), `ORIENTIA_SABOTAGE_PROD`, jamais posés en 
 - `fin_apres_flux_non_journalisee` : un tour qui finit après la fin de son flux (coupure, client parti) n'écrit pas la
   ligne de sa fin.
 - `texte_non_note` : le texte de la réponse part sans que l'avis le dise (décision 14329).
+Contrat de reprise (docs/reprise/CONTRACT.md) : le tour vit dans le moteur, le flux n'en est qu'une fenêtre. Leviers :
+- `lecteur_coupe_producteur` : un lecteur qui se ferme avant la fin arrête la production du tour ;
+- `garde_infinie` : un tour fini n'est jamais purgé ;
+- `avis_quitte` : interrupteur allumé, un tour fini sans lecteur part encore en `quitte` ;
+- `reprise_sans_sujet` : la reprise ne contrôle plus le sujet du tour (`src/api/server.py`).
 Leviers de la forme (blocs, liens, sources, règle) : `src/api/forme.py`. Garde de rendu (B174) :
 `src/api/garde_rendu.py`.
 
@@ -33,6 +38,7 @@ import os
 import re
 import threading
 import time
+from collections import OrderedDict
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
@@ -323,7 +329,8 @@ ID_CONVERSATION = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
 HEARTBEAT_S = 15.0
 SABOTAGES = ("garde_reponse_vide", "verrou_absent", "empreinte_ignoree", "formations_apres_token",
              "coupure_sans_releve", "fin_apres_flux_non_journalisee", "verrou_sujet_absent", "historique_non_borne",
-             "avis_perdu", "texte_non_note")
+             "avis_perdu", "texte_non_note", "lecteur_coupe_producteur", "garde_infinie", "avis_quitte",
+             "reprise_sans_sujet")
 
 
 def _sabotage() -> str | None:
@@ -466,6 +473,8 @@ class ServiceV2:
     _occupees: set = field(default_factory=set)
     _sujets: set = field(default_factory=set)
     _verrou: threading.Lock = field(default_factory=threading.Lock)
+    # Contrat de reprise, 3 : les tours lisibles par une reprise, par `tour_id`, purgés après la garde (interrupteur allumé).
+    gardes: OrderedDict = field(default_factory=OrderedDict)
 
     def fil(self) -> tuple[Any, Any]:
         if getattr(self._local, "pipeline", None) is None:
@@ -606,6 +615,17 @@ class Tour:
     scope: Any = None           # ce que le filtre a dit, noté par la garde : survit à un tour qui casse sans trace
     etat: Any = None            # v2w : l'état de la conversation, pour noter l'avis sûr et préparer l'envoi de mémoire
     tour_memoire: Any = None    # v2w : contexte de mémoire du tour (src/v2/memoire.py), après le tour
+    # Contrat de reprise, 3 : trames rangées par le producteur, lues par un ou plusieurs lecteurs (premier envoi, reprises).
+    cid: str | None = None
+    request_id: str | None = None
+    trames: list = field(default_factory=list)      # (genre, octets) ; genre : trame, token, terminale
+    nouvelle: Any = None        # asyncio.Event remplacé à chaque trame rangée : réveille les lecteurs
+    producteur: Any = None      # la tâche qui produit les trames
+    fin_produite: str | None = None   # la fin que le producteur a constatée ; `fin` reste celle de l'avis
+    termine: bool = False
+    fini_a: float | None = None
+    arrete: bool = False        # Arrêter de l'élève (route d'arrêt)
+    lecteurs: int = 0
 
 
 @dataclass
@@ -793,7 +813,7 @@ def lancer(service: ServiceV2, question: str, cid: str, history: list[dict] | No
         e = e if isinstance(e, dict) else {"moment": "debut", "texte": e}
         loop.call_soon_threadsafe(file.put_nowait, ("etape", e))
 
-    tour = Tour(tache=None, file=file, t0=time.perf_counter(), contexte=contexte, question=question)
+    tour = Tour(tache=None, file=file, t0=time.perf_counter(), contexte=contexte, question=question, cid=cid)
     mode = contexte.reservation.mode if contexte is not None else "complet"
 
     def travail():
@@ -874,8 +894,9 @@ def lancer(service: ServiceV2, question: str, cid: str, history: list[dict] | No
     return tour
 
 
-async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure_cout: bool = False):
-    """Trames du contrat : `etape*` puis `sources`, `token`, `done` ; ou `etape*` puis `error`."""
+async def _trames_du_tour(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure_cout: bool = False):
+    """Trames du contrat : `etape*` puis `sources`, `token`, `done` ; ou `etape*` puis `error`. Consommé par `produire`
+    seulement, jamais par un client : un élève qui part ne referme plus ce générateur (contrat de reprise, 3)."""
     loop = asyncio.get_running_loop()
     tache, file, t0 = tour.tache, tour.file, tour.t0
     budget = service.limite["route_s"]      # lu au démarrage (`src/api/limite_tour.py`), au-dessus de l'échéance
@@ -886,7 +907,7 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
             if reste <= 0:
                 yield trame({"type": "error", "error": f"Stream exceeded {budget}s total budget.",
                              "code": "ORIENTIA_TIMEOUT", "request_id": request_id})
-                tour.fin, tour.erreur = "erreur", "ORIENTIA_TIMEOUT"
+                tour.fin_produite, tour.erreur = "erreur", "ORIENTIA_TIMEOUT"
                 if _sabotage() == "coupure_sans_releve":
                     _journal(request_id, cid, t0, erreur="ORIENTIA_TIMEOUT")
                 else:
@@ -912,7 +933,7 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
             logger.exception("v2 : tour en échec (%s)", request_id)
             yield trame({"type": "error", "error": "Le modèle n'a pas répondu." if code == "MODELE_EN_PANNE"
                          else str(exc)[:200], "code": code, "request_id": request_id})
-            tour.fin, tour.erreur = "erreur", code
+            tour.fin_produite, tour.erreur = "erreur", code
             _journal(request_id, cid, t0, usage=getattr(exc, "usage", None), erreur=code,
                      fournisseurs=getattr(exc, "fournisseurs", None), releve=tour.releve)
             return
@@ -921,7 +942,7 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
             reservation = tour.contexte.reservation
             code_mur = ("PAUSE" if reservation.mode == "pause"
                         else "COMPTE_REQUIS" if reservation.classe == "sans_compte" else "QUOTA_EPUISE")
-            tour.fin = "mur"
+            tour.fin_produite = "mur"
             yield trame({"type": "mur", "code": code_mur, "motif": reservation.motif if reservation.mode == "pause" else None,
                          "aide": bool(r.get("aide_mur")), "request_id": request_id})
             _journal(request_id, cid, t0, r=r, usage=usage, releve=tour.releve)
@@ -929,7 +950,7 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
         texte = (r.get("reponse") or "").strip()
         if not texte and _sabotage() != "garde_reponse_vide":
             yield trame({"type": "error", "error": "Réponse vide.", "code": "REPONSE_VIDE", "request_id": request_id})
-            tour.fin, tour.erreur = "erreur", "REPONSE_VIDE"
+            tour.fin_produite, tour.erreur = "erreur", "REPONSE_VIDE"
             _journal(request_id, cid, t0, r=r, usage=usage, erreur="REPONSE_VIDE", releve=tour.releve)
             return
         trace = r["trace"] = r.get("trace") or {}
@@ -943,8 +964,7 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
         yield trame({"type": "sources", "sources": sources_de(r, service.outils)})
         if bloc and _sabotage() != "formations_apres_token":
             yield trame(bloc)
-        # Avant le `yield`, comme `tour.fin` plus bas : le générateur peut se refermer à cet endroit même, une fois la trame livrée.
-        tour.texte_envoye = _sabotage() != "texte_non_note"
+        # `texte_envoye` est posé par le lecteur qui cède cette trame (`lire`) : produite n'est pas envoyée.
         tour.texte_lu = texte
         yield trame({"type": "token", "content": texte})
         if bloc and _sabotage() == "formations_apres_token":
@@ -1013,22 +1033,159 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
                     "sens_ajoute": trace.get("sens_ajoute", False),
                     "attribution_fautive": [x["phrase"] for x in
                                             (trace.get("verification_finale") or {}).get("attribution_fautive") or []]}
-        # Avant le `yield` : le navigateur peut fermer à la réception de `done`, et le générateur se referme alors ici. L'élève a toute sa réponse, ce n'est pas un élève parti.
-        tour.fin = "aide_seule" if trace.get("arret") == "aide_seule" else "normale"
+        tour.fin_produite = "aide_seule" if trace.get("arret") == "aide_seule" else "normale"
         yield trame(fin_tour)
         _journal(request_id, cid, t0, r=r, usage=usage, releve=tour.releve)
     finally:
-        # Flux quitté avant sa dernière trame : l'élève est parti. Le fil fini, l'avis part (par le rappel du fil sinon).
-        if tour.fin is None:
-            tour.fin = "quitte"
-        tenter_avis(service, tour, cid)
-        if not tache.done():
-            logger.info(json.dumps({"route": "/v2/answer/stream", "request_id": request_id,
-                                    "evenement": "flux_quitte_avant_la_fin_du_tour"}))
-            if _sabotage() != "fin_apres_flux_non_journalisee":
-                # Le fil ne s'annule pas (`asyncio.to_thread`) : il va au bout et consomme encore. Sa fin écrit une
-                # seconde ligne, avec tout ce que le tour a consommé (ordre 2026-10-26-1100).
-                tache.add_done_callback(lambda t: _journal_fin_apres_flux(t, request_id, cid, tour))
+        # Trame terminale produite alors que le fil tourne encore : la limite de la route l'a coupé. Le fil ne s'annule pas
+        # (`asyncio.to_thread`) : il va au bout et consomme encore ; sa fin écrit une seconde ligne, avec tout ce que le
+        # tour a consommé (ordre 2026-10-26-1100).
+        if not tache.done() and _sabotage() != "fin_apres_flux_non_journalisee":
+            tache.add_done_callback(lambda t: _journal_fin_apres_flux(t, request_id, cid, tour))
+
+
+# ── Contrat de reprise (docs/reprise/CONTRACT.md) : producteur, lecteurs, garde ─────────────────────────────────────
+
+GARDE_REPRISE_S = 7200.0        # 3 : la durée de l'état de travail du moteur (`conversations.TTL_DEFAUT_S`)
+MAX_GARDES = 5000               # borne de mémoire, supposée comme `conversations.MAX_CONVERSATIONS` (aucune mesure de charge)
+TRAME_ARRETE = "ARRETE"
+
+
+def reprise_active() -> bool:
+    """`ORIENTIA_REPRISE` : `on` allume la reprise et l'avis à la fin du producteur ; absente ou autre valeur : comportement
+    d'avant (contrat, 2). Lue à chaque appel : un changement de variable passe par un redéploiement de toute façon."""
+    return (os.environ.get("ORIENTIA_REPRISE") or "").strip() == "on"
+
+
+def garde_reprise_s() -> float:
+    brut = os.environ.get("ORIENTIA_REPRISE_GARDE_S")
+    return float(brut) if brut else GARDE_REPRISE_S
+
+
+def _genre(octets: bytes) -> str:
+    try:
+        t = json.loads(octets[len(b"data: "):].decode("utf-8")).get("type")
+    except (ValueError, UnicodeDecodeError, AttributeError):
+        return "trame"
+    return "token" if t == "token" else "terminale" if t in ("done", "error", "mur") else "trame"
+
+
+def _signaler(tour: Tour) -> None:
+    ev, tour.nouvelle = tour.nouvelle, asyncio.Event()
+    if ev is not None:
+        ev.set()
+
+
+async def produire(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure_cout: bool = False) -> None:
+    """Range chaque trame du tour, qu'un lecteur soit là ou non (contrat, 3). Interrupteur allumé, l'avis part à la fin
+    réelle avec la fin produite : un élève parti avant la fin donne `normale` (choix 1 A de Matteo, 15539)."""
+    try:
+        async for octets in _trames_du_tour(service, tour, cid, request_id, mesure_cout):
+            if octets == KEEPALIVE:
+                continue
+            tour.trames.append((_genre(octets), octets))
+            _signaler(tour)
+    except asyncio.CancelledError:
+        if tour.fin_produite is None:
+            tour.fin_produite, tour.erreur = "erreur", tour.erreur or "INTERNAL"
+    except Exception:  # noqa: BLE001 (le producteur ne tombe jamais sans trame terminale)
+        logger.exception("v2 : producteur du tour en échec (%s)", request_id)
+        if tour.fin_produite is None:
+            tour.fin_produite, tour.erreur = "erreur", tour.erreur or "INTERNAL"
+            tour.trames.append(("terminale", trame({"type": "error", "error": "Erreur interne.", "code": "INTERNAL",
+                                                   "request_id": request_id})))
+    finally:
+        tour.termine, tour.fini_a = True, time.monotonic()
+        _signaler(tour)
+        if reprise_active():
+            sans_lecteur = tour.lecteurs == 0 and _sabotage() == "avis_quitte"
+            tour.fin = "quitte" if tour.arrete or sans_lecteur else (tour.fin_produite or "erreur")
+            if tour.lecteurs == 0:
+                tenter_avis(service, tour, cid)
+            else:
+                # Un lecteur est là : l'avis attend qu'il ait cédé ses trames (`lire`), pour que `texte_envoye` dise vrai.
+                # Secours : un lecteur qui ne finirait jamais ne retient pas l'avis plus que le délai d'un élève parti.
+                asyncio.get_running_loop().call_later(DELAI_AVIS_QUITTE_S, tenter_avis, service, tour, cid)
+
+
+async def lire(service: ServiceV2, tour: Tour, cid: str, reprise: bool = False):
+    """Un lecteur : toutes les trames rangées depuis la première, puis les suivantes, keepalive pendant les silences.
+    Fermé, il ne touche ni au producteur ni au fil. Interrupteur coupé, c'est lui qui pose la fin de l'avis, comme
+    l'ancien `flux` : `quitte` s'il se ferme avant la trame terminale."""
+    i, fin_vue = 0, False
+    tour.lecteurs += 1
+    try:
+        while True:
+            while i < len(tour.trames) and not tour.arrete:
+                genre, octets = tour.trames[i]
+                i += 1
+                # Avant le `yield` : le générateur peut se refermer à cet endroit même, une fois la trame livrée.
+                if genre == "token" and _sabotage() != "texte_non_note":
+                    tour.texte_envoye = True
+                if genre == "terminale":
+                    fin_vue = True
+                    if not reprise_active():
+                        tour.fin = tour.fin_produite
+                yield octets
+                if genre == "terminale":
+                    return
+            if tour.arrete:
+                fin_vue = True
+                yield trame({"type": "error", "error": "Arrêté.", "code": TRAME_ARRETE, "request_id": tour.request_id})
+                return
+            if tour.termine:
+                return
+            ev = tour.nouvelle
+            try:
+                await asyncio.wait_for(ev.wait(), HEARTBEAT_S)
+            except asyncio.TimeoutError:
+                yield KEEPALIVE
+    finally:
+        tour.lecteurs -= 1
+        if not fin_vue:
+            logger.info(json.dumps({"route": "/v2/answer/reprise" if reprise else "/v2/answer/stream",
+                                    "request_id": tour.request_id, "evenement": "lecteur_ferme_avant_la_fin",
+                                    "trames_cedees": i}))
+            if _sabotage() == "lecteur_coupe_producteur" and tour.producteur is not None:
+                tour.producteur.cancel()
+        if not reprise_active():
+            if tour.fin is None:
+                tour.fin = "quitte"
+            tenter_avis(service, tour, cid)
+        elif tour.termine and tour.lecteurs == 0:
+            tenter_avis(service, tour, cid)       # le dernier lecteur présent à la fin du tour a fini : l'avis part
+
+
+def demarrer_production(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure_cout: bool = False) -> None:
+    """Lance le producteur une fois, et garde le tour pour une reprise si l'interrupteur est allumé."""
+    if tour.producteur is not None:
+        return
+    tour.cid, tour.request_id, tour.nouvelle = cid, request_id, asyncio.Event()
+    tour.producteur = asyncio.ensure_future(produire(service, tour, cid, request_id, mesure_cout))
+    tid = tour.contexte.tour_id if tour.contexte is not None else None
+    if tid and reprise_active():
+        with service._verrou:
+            service.gardes[tid] = tour
+            service.gardes.move_to_end(tid)
+            while len(service.gardes) > MAX_GARDES:
+                service.gardes.popitem(last=False)
+
+
+def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure_cout: bool = False):
+    """Le flux du premier envoi : le producteur est lancé ici, avant toute lecture, et le flux rendu n'en est qu'un
+    lecteur. Un élève qui part ferme son lecteur ; le tour, lui, va au bout (contrat de reprise, 1 et 3)."""
+    demarrer_production(service, tour, cid, request_id, mesure_cout)
+    return lire(service, tour, cid)
+
+
+def retrouver(service: ServiceV2, tour_id: str) -> Tour | None:
+    """Le tour gardé, ou None (inconnu, purgé après la garde, ou moteur redémarré). Purge paresseuse (contrat, 3)."""
+    maintenant, garde = time.monotonic(), garde_reprise_s()
+    with service._verrou:
+        if _sabotage() != "garde_infinie":
+            for k in [k for k, t in service.gardes.items() if t.termine and t.fini_a is not None and maintenant - t.fini_a > garde]:
+                del service.gardes[k]
+        return service.gardes.get(tour_id)
 
 
 def _journal_fin_apres_flux(tache, request_id: str, cid: str, tour: Tour) -> None:
