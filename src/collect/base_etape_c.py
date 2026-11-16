@@ -33,7 +33,8 @@ from zoneinfo import ZoneInfo
 from src.base_c import (
     ALIAS_REGIONS, CLES, CLES_GRAPHE, REGIONS, SANS_SESSION, SCHEMA, SCHEMA_GRAPHE, normaliser_departement,
 )
-from src.collect import (controles_eco, graphe_annees_ouvertes, graphe_debouches, graphe_domaines, graphe_fil_maths,
+from src.collect import (controles_eco, graphe_annees_ouvertes, graphe_debouches, graphe_domaines, graphe_fiches_sise,
+                         graphe_fil_maths,
                          graphe_insertion_nationale,
                          graphe_metiers, controles_domaine, sites_universite)
 from src.collect.communes import ReferentielCommunes, cle_nom
@@ -1319,6 +1320,11 @@ def main(argv: list[str] | None = None) -> int:
                                            c.centres, lire_csv(chemin_verifie("insersup")), c.affichage_sise,
                                            c.inclusion)
     site.construire()
+    # Vague 2 : fiches neuves nées de SISE (licences pro, L3 et M2 sans ancre), posées après le lot Dauphine.
+    fiches_sise = graphe_fiches_sise.FichesSise(constructeur_graphe, lignes.formation, lignes.lieu,
+                                                lire_csv(chemin_verifie("sise_diplomes_2024_25")), c.centres,
+                                                c.affichage_sise, c.inclusion, annees.servies)
+    fiches_sise.construire()
     sources += site.sources(refs.sources[sites_universite.FAMILLE])
     graphe["noeud"] = list(constructeur_graphe.g.noeud.values())
     graphe["identifiant"] = list(constructeur_graphe.g.identifiant.values())
@@ -1352,7 +1358,7 @@ def main(argv: list[str] | None = None) -> int:
     meta = {"commande": "python -m src.collect.base_etape_c", "contrat": "results/donnee_etape_c/CONTRACT.md v1.2",
             "sabotage": sabotage, "entrees": entrees, "comptes_construction": dict(sorted(lignes.comptes.items())),
             "exclusions": c.inclusion.exclusions_postbac, "fil_maths": fil.meta(),
-            "metiers": metiers.meta(), "insertion_nationale": nationale.meta(), "annees_ouvertes": annees.meta(), "site_dauphine": site.meta()}
+            "metiers": metiers.meta(), "insertion_nationale": nationale.meta(), "annees_ouvertes": annees.meta(), "fiches_sise": fiches_sise.meta(), "site_dauphine": site.meta()}
     # Construction dans un fichier provisoire : une base refusée par un contrôle bloquant ne prend jamais la place
     # de la base attendue (contrat 1 : « rejeté par construction », la construction s'arrête).
     provisoire = base.with_name(base.name + ".en_construction")
@@ -1373,6 +1379,7 @@ def main(argv: list[str] | None = None) -> int:
         fautes.update({k: v[:5] for k, v in c.fautes_lot.items() if v})       # lot PASS/LAS : B31, bloc santé
         fautes.update({k: v[:5] for k, v in sites_universite.controler(con).items()})   # lot Dauphine
         fautes.update(graphe_annees_ouvertes.controler(con))                              # vague 2, années ouvertes
+        fautes.update(graphe_fiches_sise.controler(con))                                  # vague 2, fiches neuves
         alarmes = constructeur_graphe.alarmes + rangement.alarmes + fil.alarmes + metiers.alarmes + alarmes
         if not refs.derive:
             fautes["T-DERIVE"] = [("référence de dérive absente : la construire par --ecrire-reference-derive",)]

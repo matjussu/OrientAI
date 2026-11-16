@@ -65,6 +65,8 @@ class AnneesOuvertes:
         self.formations = formations
         self.sabotage = sabotage()
         self.comptes: Counter = Counter()
+        # Clés SISE servies à une fiche de la base : les autres L3 et M2 deviennent des fiches neuves (graphe_fiches_sise).
+        self.servies: set[tuple] = set()
         # (paysage, type de fiche, mention normée) -> {indicateur: [effectif, codes SISE, libellé, établissement]}
         self.sise: dict[tuple, dict[str, list]] = defaultdict(dict)
         for r in sise:
@@ -133,6 +135,7 @@ class AnneesOuvertes:
                                          "valeur_num": 1, "unite": "places", "millesime": MILLESIME,
                                          "source_id": SOURCE, "statistique": "nombre"})
                 self.g.ajouter_lien(f["id"], noeud, REGLE, version, preuve=f"paysage={k[0]} ; mention={mention}")
+                self.servies.add(k)
                 servi = True
             self.comptes[f"{f['type']}:{'années servies' if servi else 'pas de ligne SISE'}"] += 1
         if self.sabotage == "annees_sans_sise":

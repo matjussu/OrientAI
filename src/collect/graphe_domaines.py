@@ -525,7 +525,10 @@ WHERE l.nature = 'rangee_dans' AND l.statut IN ('exact_code', 'valide')
 
 # site_dauphine_2026 (lot Dauphine, accord de Jarvis du 30/10) : le rangement d'une fiche née d'un site vers la branche
 # propre dom:site, exact par construction ; son affichage reste « propose » faute de ligne relue (F1, B330).
-EXACTS = ("domaine_mention_insersup", "domaine_secteur_monmaster", "domaine_specialite_but", "site_dauphine_2026")
+# sise_fiches_neuves (vague 2, ordre 2026-11-16-1340, conception V2 relue par Jarvis le 16/11, choix 2 = A) : même
+# rangement que le lot Dauphine, vers la même branche dom:site, exact par construction.
+EXACTS = ("domaine_mention_insersup", "domaine_secteur_monmaster", "domaine_specialite_but", "site_dauphine_2026",
+          "sise_fiches_neuves")
 
 
 def regle_relue(refs: ReferencesDomaines, de: str, vers: str, nature: str, regle: str, preuve: str | None) -> tuple:

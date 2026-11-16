@@ -916,7 +916,7 @@ def controler(con: sqlite3.Connection, refs: References) -> tuple[dict[str, list
             LEFT JOIN identifiant b ON b.noeud_id = l.vers AND b.systeme = 'libelle_officiel_norme'
             WHERE (l.statut = 'exact_code' OR (l.statut = 'valide' AND v.type_formation IN ({coherence})))
             AND l.regle_id NOT IN ('{RATTACHEMENT_PREDECESSEUR}', '{RATTACHEMENT_CFA}', '{RATTACHEMENT_CFA_PREDECESSEUR}',
-                                   '{RATTACHEMENT_INGENIEUR}', 'sise_annees_ouvertes')
+                                   '{RATTACHEMENT_INGENIEUR}', 'sise_annees_ouvertes', 'sise_fiches_neuves')
             AND (a.valeur IS NULL OR b.valeur IS NULL OR a.valeur <> b.valeur OR NOT EXISTS (
                 SELECT 1 FROM identifiant x JOIN identifiant y ON y.noeud_id = l.vers AND y.systeme = x.systeme
                 AND y.valeur = x.valeur WHERE x.noeud_id = l.de

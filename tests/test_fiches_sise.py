@@ -1,0 +1,111 @@
+"""Fiches neuves nées de SISE (src/collect/graphe_fiches_sise.py), hors ligne, sur des données fabriquées.
+
+Garanties (conception V2, section 7) et leur falsification : une fiche porte sa clé SISE ; son nœud d'inscrits ne porte
+que des inscrits ; une L3 ancrée par une fiche de la base ne devient pas une fiche neuve.
+"""
+from __future__ import annotations
+
+import sqlite3
+
+import pytest
+
+from src.collect import graphe_fiches_sise as gf
+from src.collect import sites_universite as su
+from src.collect.graphe_debouches import Graphe
+
+
+class Constructeur:
+    def __init__(self):
+        self.g = Graphe()
+
+    def version(self, regle):
+        return "test"
+
+
+class Inclusion:
+    def domaine_master(self, secteur, mention=None):
+        return "sise"
+
+
+def _l(typ, niveau, intitule, diplom, effectif, sect="06", commune="37261"):
+    return {"typ_diplome_lib": typ, "niveau_lib": niveau, "libelle_intitule_1": intitule, "libelle_intitule_2": "",
+            "diplom": diplom, "effectif": str(effectif), "etablissement_id_paysage": "PAY1",
+            "etablissement_lib": "Université de Tours", "etablissement_id_uai": "0370800U",
+            "implantation_code_commune": commune, "etablissement_code_commune": commune, "etablissement_commune": "Tours",
+            "etablissement_region": "Centre-Val de Loire", "etablissement_academie": "Orléans-Tours",
+            "etablissement_id_departement": "D037", "sect_disciplinaire": sect, "sect_disciplinaire_lib": "Sciences de la vie",
+            "discipline": "09"}
+
+
+SISE = [
+    _l("Licence professionnelle", "Sans précision", "Bio-industries et biotechnologies", "3000001", 25),
+    _l("Licence professionnelle", "Sans précision", "Bio-industries et biotechnologies", "3000001", 5),  # même clé
+    _l("Licence LMD", "3ème année", "Biologie", "2000001", 60),        # ancrée : pas de fiche neuve
+    _l("Licence LMD", "3ème année", "Administration publique", "2000002", 40),   # sans ancre : fiche neuve
+    _l("Master LMD", "2ème année", "Biologie santé", "4000001", 30),   # sans ancre : fiche neuve
+]
+CENTRES = {"37261": {"code": "37261", "nom": "Tours", "centre": {"coordinates": [0.69, 47.39]}, "codeDepartement": "37"}}
+SERVIES = {("PAY1", "licence", "BIOLOGIE")}
+
+
+def _construire(monkeypatch, levier=None):
+    if levier:
+        monkeypatch.setenv("ORIENTIA_SABOTAGE_FICHES_SISE", levier)
+    else:
+        monkeypatch.delenv("ORIENTIA_SABOTAGE_FICHES_SISE", raising=False)
+    c, formations, lieux = Constructeur(), [], []
+    f = gf.FichesSise(c, formations, lieux, SISE, CENTRES, {("sect", "06"): "vie"}, Inclusion(), SERVIES)
+    f.construire()
+    return c.g, formations, lieux
+
+
+def _base(g, formations) -> sqlite3.Connection:
+    con = sqlite3.connect(":memory:")
+    con.execute("CREATE TABLE formation (id)")
+    con.execute("CREATE TABLE noeud (noeud_id, cree_par_regle, libelle)")
+    con.execute("CREATE TABLE fait (portee, indicateur, population)")
+    con.execute("CREATE TABLE identifiant (noeud_id, systeme, valeur, source_id)")
+    con.executemany("INSERT INTO formation VALUES (?)", [(f["id"],) for f in formations])
+    con.executemany("INSERT INTO noeud VALUES (?,?,?)", [(n["noeud_id"], n["cree_par_regle"], n["libelle"])
+                                                         for n in g.noeud.values()])
+    con.executemany("INSERT INTO fait VALUES (?,?,?)", [(x["portee"], x["indicateur"], x.get("population"))
+                                                        for x in g.fait.values()])
+    con.executemany("INSERT INTO identifiant VALUES (?,?,?,?)",
+                    [(i["noeud_id"], i["systeme"], i["valeur"], i["source_id"]) for i in g.identifiant.values()])
+    return con
+
+
+def test_fiches_neuves_et_rien_d_autre(monkeypatch):
+    g, formations, lieux = _construire(monkeypatch)
+    par = {f["type_libelle"] + ":" + f["filiere"]: f for f in formations}
+    assert set(par) == {"Licence professionnelle:Bio-industries et biotechnologies", "Licence:Administration publique",
+                        "Master:Biologie santé"}                                  # la L3 de Biologie est ancrée
+    lp = par["Licence professionnelle:Bio-industries et biotechnologies"]
+    assert lp["espace"] == "univ" and lp["type"] == "autre" and lp["domaine"] == su.DOMAINE and lp["apprentissage"] == 0
+    assert {l["id"]: l["commune"] for l in lieux}[lp["id"]] == "Tours"
+    inscrits = [x for x in g.fait.values() if x["portee"] == f"an:sise:fiche:{lp['id']}"]
+    assert [(x["indicateur"], x["valeur_num"], x["denombre_par_nous"]) for x in inscrits] == [("inscrits_lp", 30, 1)]
+    assert ("domaine_cle_site" in {s for (n, s, v) in g.identifiant if n == lp["id"]})
+    assert g.lien[(lp["id"], su.POSTE_SITE, "rangee_dans")]["role"] == "principal"
+
+
+def test_controle_vert(monkeypatch):
+    g, formations, _ = _construire(monkeypatch)
+    assert gf.controler(_base(g, formations)) == {}
+
+
+@pytest.mark.parametrize("levier,controle", [("fiche_sans_cle", "T-SISE-FICHE"), ("fiche_avec_capacite", "T-SISE-FICHE"),
+                                              ("libelle_entree", "T-SISE-LIBELLE")])
+def test_falsification(levier, controle, monkeypatch):
+    g, formations, _ = _construire(monkeypatch, levier)
+    assert gf.controler(_base(g, formations)).get(controle), levier
+
+
+def test_aucun_libelle_ne_dit_entree(monkeypatch):
+    g, formations, _ = _construire(monkeypatch)
+    assert not any("entrée" in f["intitule"].lower() for f in formations)
+    assert any(f["intitule"].endswith("3e année (L3)") for f in formations)
+
+
+def test_departement_sise():
+    assert gf._dep("D037") == "37" and gf._dep("D971") == "971" and gf._dep(None) is None
