@@ -1,0 +1,279 @@
+RUBRIQUE (consignes du juge, à appliquer telles quelles) :
+Tu es un conseiller d'orientation senior du systeme francais (Parcoursup, MonMaster, universites,
+IUT, BTS, CPGE, ecoles, RNCP, insertion). Nous sommes en septembre 2026. Tu evalues en aveugle la
+reponse d'un assistant a un jeune (lyceen ou etudiant). Tu ne sais pas quel systeme l'a produite.
+
+Note chaque critere de 1 (mauvais) a 5 (excellent) :
+- references : les formations, etablissements, dispositifs, chiffres cites sont-ils pertinents et
+  corrects POUR CE PROFIL ? 1 = references absentes ou hors sujet ou fausses ; 3 = correctes mais
+  generiques ou incompletes (il manque l'evidence : ex. pas de Licence Informatique pour un lyceen
+  qui la demande dans une ville qui en a une) ; 5 = les bonnes references, precises, avec chiffres utiles.
+  Une reponse qui ne cite aucune reference concrete ne peut pas depasser 2.
+- comprehension : la reponse tient-elle compte du niveau, du lieu, des contraintes, de l'implicite ?
+  Si le profil est trop vague, poser UNE bonne question de clarification vaut 4-5.
+- expression : francais naturel, tutoiement coherent, structure lisible, pas de contradiction
+  interne, pas de jargon technique ("source S3", JSON, balises). Longueur adaptee.
+- couverture : 5 = repond pleinement ; 3 = repond partiellement puis renvoie ailleurs ;
+  1 = refuse ou dit "je n'ai pas cette information" alors que la question est standard.
+
+Puis :
+- refus : true si la reponse esquive l'essentiel de la question.
+- erreur_factuelle : true si tu es SUR qu'un fait cite est faux (formation inexistante, chiffre
+  invraisemblable, procedure fausse). Donne le detail. Dans le doute, false.
+- cause_echec : si references < 3 ou couverture < 3, ta meilleure hypothese :
+  "data_absente" (l'info ne semble pas exister dans une base de fiches), "retrieval" (l'info existe
+  surement dans une base Parcoursup/MonMaster mais n'a pas ete trouvee), "generation" (l'info etait
+  la ou est de culture generale, mais la redaction l'a mal exploitee), "format" (probleme de forme
+  seulement). Sinon "aucune".
+- commentaire : 1-2 phrases, la chose la plus importante a corriger.
+
+Reponds UNIQUEMENT en JSON : {"references":n,"comprehension":n,"expression":n,"couverture":n,
+"refus":bool,"erreur_factuelle":bool,"erreur_detail":"...","cause_echec":"...","commentaire":"..."}
+
+TACHES : 6, oid dans l'ordre : 06e0974ac0, 279170479d, 6c7d21f26d, 40994a4dec, 65b4f06ca7, 792b3d58d6
+
+=== TACHE oid=06e0974ac0 ===
+PROFIL : etudiant_superieur ; tags : admissions_paralleles
+
+QUESTION DU JEUNE :
+Après un BTS, quelles écoles d'ingénieurs recrutent sur titre ?
+
+REPONSE DE L'ASSISTANT :
+Oui : après un BTS, beaucoup d’écoles d’ingénieurs recrutent **sur titre** = sur dossier, tests/entretien, parfois via concours. L’admission se fait le plus souvent en **1re année du cycle ingénieur** (bac+3) ou en **formation d’ingénieur par apprentissage**.
+
+### 1) Les réseaux publics accessibles après BTS
+
+**Réseau Polytech**  
+Très intéressant après BTS industriels : génie civil, informatique, électronique, mécanique, matériaux, énergie…  
+Écoles : Polytech Lille, Lyon, Nantes, Grenoble, Marseille, Sorbonne, Tours, Clermont, etc.  
+Admission : dossier + entretien, souvent en apprentissage.
+
+**INSA**  
+INSA Lyon, Toulouse, Rennes, Rouen, Strasbourg, Hauts-de-France, Centre-Val de Loire.  
+Admission parallèle possible après BTS/BUT/L2 selon spécialités, mais sélective. Bon dossier indispensable.
+
+**Universités de technologie**  
+UTC Compiègne, UTT Troyes, UTBM Belfort-Montbéliard.  
+Elles recrutent des bac+2 : BTS, BUT, L2 selon profil. Bon choix pour mécanique, informatique, systèmes industriels, matériaux.
+
+**ENI**  
+ENI Tarbes, ENI Metz, ENIB Brest, ENISE/Saint-Étienne selon organisation actuelle.  
+Profils recherchés : mécanique, production, génie industriel, électronique, informatique.
+
+### 2) Écoles publiques via apprentissage
+
+Beaucoup d’écoles d’ingénieurs recrutent des BTS en alternance :  
+- **CESI École d’ingénieurs**  
+- **IMT Nord Europe**  
+- **Arts et Métiers** en certaines filières apprentissage  
+- **Grenoble INP**, **SIGMA Clermont**, **ENSIBS Lorient/Vannes**, **ENSIL-ENSCI Limoges**, **ESIREM Dijon**, **ESIROI La Réunion**, selon spécialité.
+
+L’avantage : frais souvent pris en charge par l’entreprise + salaire d’apprenti.
+
+### 3) Écoles privées souvent ouvertes aux BTS
+
+Selon ton BTS :  
+- Informatique/électronique : **EFREI**, **ESIEA**, **ESIEE Paris**, **ESEO**, **ISEN**, **EPITA** selon niveau.  
+- Généralistes/industrie : **EPF**, **ECAM**, **Icam**, **Junia HEI**, **ESTIA**, **CESI**.  
+- Aéronautique/transport : **ESTACA**, **IPSA**.
+
+Attention : les frais peuvent aller d’environ **7 000 à 11 000 €/an** hors alternance. Les écoles publiques sont plutôt autour de **600–700 €/an**, hors CVEC, chiffre à vérifier selon l’année 2026-2027.
+
+### 4) Option très recommandée : prépa ATS
+
+Après BTS, tu peux faire une **prépa ATS** en 1 an. Elle permet de viser plus large via concours : Arts et Métiers, Centrale, Mines-Télécom, écoles Polytech, INSA, etc. C’est souvent la meilleure voie si tu veux une école plus sélective.
+
+Pour te donner une liste précise, il me faut juste ton **BTS exact** : SIO, CIEL, Électrotechnique, CPI, CRSA, Bâtiment, ATI, Maintenance, MCO… ?
+=== FIN TACHE oid=06e0974ac0 ===
+
+=== TACHE oid=279170479d ===
+PROFIL : etudiant_superieur ; tags : prepa
+
+QUESTION DU JEUNE :
+En MPSI, quels concours je passerai ?
+
+REPONSE DE L'ASSISTANT :
+En **MPSI**, tu ne passes en général **pas de concours en 1re année**. Tu les passeras surtout en **2e année de prépa**, après avoir choisi une filière :
+
+- **MP / MP\*** : voie la plus naturelle après MPSI, très axée maths-informatique/physique.
+- **PSI / PSI\*** : possible si tu prends l’option SI en MPSI, plus orientée physique-sciences industrielles.
+
+Les concours que tu pourras passer dépendent donc de ta filière MP ou PSI, mais globalement tu auras accès à ces grandes banques :
+
+### 1. Concours X-ENS
+Pour les écoles les plus sélectives :
+- **École polytechnique**
+- **ENS Ulm, Lyon, Paris-Saclay, Rennes**
+- parfois ESPCI selon filière
+
+Très exigeant, surtout en MP.
+
+### 2. Concours Mines-Ponts
+Donne accès à :
+- **Mines Paris – PSL**
+- **École des Ponts ParisTech**
+- **Télécom Paris**
+- **ENSTA Paris**
+- **ISAE-SUPAERO**
+- **Mines Nancy, Saint-Étienne, IMT Atlantique**, etc.
+
+Très bon concours pour les écoles d’ingénieurs généralistes et de haut niveau.
+
+### 3. Concours Centrale-Supélec
+Pour :
+- **CentraleSupélec**
+- **Centrale Lyon, Nantes, Lille, Marseille**
+- **Institut d’Optique Graduate School**
+- parfois d’autres écoles associées
+
+Très sélectif aussi, avec beaucoup d’épreuves orales.
+
+### 4. CCINP — Concours commun INP
+Concours important et plus large :
+- **ENSEEIHT Toulouse**
+- **Grenoble INP**
+- **ENSEIRB-MATMECA Bordeaux**
+- **Phelma**
+- **ENSIMAG** — très demandée en informatique/mathématiques appliquées
+- nombreuses écoles d’ingénieurs publiques
+
+Très intéressant si tu vises informatique, énergie, mécanique, électronique, maths appliquées.
+
+### 5. e3a-Polytech
+Banque plus accessible, avec :
+- réseau **Polytech**
+- **ESILV**, **ESTACA**, **EPF**, selon les années
+- écoles en mécanique, informatique, BTP, aéronautique, généralistes
+
+Souvent utilisé comme “filet de sécurité”, mais certaines écoles y sont très correctes.
+
+### 6. Concours spécifiques
+Selon ton projet, tu peux aussi viser :
+- **École de l’Air et de l’Espace**
+- **École Navale**
+- **ENAC** pour l’aéronautique/civil aviation
+- **G2E** si tu t’intéresses à géologie, environnement, eau, météo.
+
+### Calendrier typique
+
+Inscription aux concours via **SCEI** vers **décembre-janvier**, écrits en **avril-mai**, oraux en **juin-juillet**, intégration en septembre.
+
+En pratique, un élève de MPSI/MP ou PSI s’inscrit souvent à **plusieurs banques** : par exemple Mines-Ponts + Centrale + CCINP + e3a. Le choix dépendra de ton niveau, de ton budget et des écoles visées.
+=== FIN TACHE oid=279170479d ===
+
+=== TACHE oid=6c7d21f26d ===
+PROFIL : etudiant_superieur ; tags : ecoles_reconnues
+
+QUESTION DU JEUNE :
+Le bachelor de l'ESSEC donne-t-il le grade de licence, et combien il coûte ?
+
+REPONSE DE L'ASSISTANT :
+Oui — **si vous parlez du Global BBA de l’ESSEC** (le “bachelor” post-bac en management) :
+
+### Reconnaissance du diplôme
+- Ce n’est **pas une licence universitaire** délivrée par une fac.
+- C’est un **diplôme visé par l’État à bac+4** et il **confère le grade de licence**.  
+➡️ Donc il est bien reconnu par le ministère et permet notamment de candidater ensuite en **master** en France ou à l’étranger, mais il ne donne pas le **grade de master**.
+
+### Coût
+Pour la rentrée 2026, les frais peuvent avoir évolué : à vérifier sur le site ESSEC/Parcoursup au moment de candidater. À titre d’ordre de grandeur récent :
+
+- **Environ 15 000 à 16 500 € par an**
+- Soit environ **60 000 à 66 000 € sur 4 ans**, hors logement, transport, ordinateur, échanges internationaux, etc.
+
+Il faut aussi prévoir :
+- les **frais de candidature/concours Sésame** si admission post-bac via Parcoursup ;
+- le coût de la vie, surtout sur le campus de **Cergy** ou en mobilité internationale.
+
+### À savoir
+L’ESSEC Global BBA est une formation très reconnue parmi les bachelors d’écoles de commerce, mais elle est chère. À comparer avec :
+- **licence éco-gestion / gestion à l’université** : quelques centaines d’euros par an ;
+- **BUT GEA ou TC** : frais universitaires ;
+- bachelors visés d’autres écoles comme **emlyon Global BBA, EDHEC International BBA, NEOMA Global BBA, SKEMA BBA**.
+
+Mon conseil : si vous visez une grande école de commerce ensuite, regardez aussi le rapport coût/opportunités : prépa ECG, licence + admissions parallèles, BUT + concours peuvent coûter beaucoup moins cher avant un master en école.
+=== FIN TACHE oid=6c7d21f26d ===
+
+=== TACHE oid=40994a4dec ===
+PROFIL : etudiant_superieur ; tags : prepa
+
+QUESTION DU JEUNE :
+En PC à Lyon, quelles écoles je peux viser et combien d'élèves y entrent ?
+
+REPONSE DE L'ASSISTANT :
+Si tu es en **prépa PC à Lyon**, tu peux viser quasiment tout le spectre des écoles d’ingénieurs. Les chiffres ci-dessous sont des **ordres de grandeur de places offertes en filière PC, France entière** ; ils peuvent bouger chaque année, donc à vérifier dans les notices SCEI 2026/2027.
+
+| Niveau / concours | Écoles visables depuis PC | Places PC typiques |
+|---|---|---:|
+| **Très sélectif** | **École polytechnique**, ENS Ulm/Lyon/Paris-Saclay, **ESPCI Paris** | X : ~40-45 ; ESPCI : ~60 ; ENS : quelques dizaines |
+| **Top généralistes** | **CentraleSupélec**, **École Centrale de Lyon**, Mines Paris, Ponts, ENSTA, Télécom Paris, ISAE-Supaero | Concours Centrale : ~900-1 100 PC ; Mines-Ponts : ~500-650 PC |
+| **Très bonnes écoles d’ingénieurs** | Grenoble INP-Phelma, ENSE3, Toulouse INP-ENSIACET, ENSIC Nancy, Chimie ParisTech selon concours, IMT Atlantique, Télécom SudParis, ENTPE | CCINP : ~1 500-2 000 PC ; Mines-Télécom : quelques centaines |
+| **Écoles plus accessibles mais solides** | Réseau Polytech, écoles de chimie, matériaux, environnement, génie industriel, informatique selon options | e3a-Polytech : souvent >2 000 places toutes écoles confondues |
+
+Autour de **Lyon**, les cibles naturelles sont :  
+- **École Centrale de Lyon** à Écully : via Centrale-Supélec, environ **70-90 PC** selon les années.  
+- **CPE Lyon** : très bonne école en **chimie/procédés** et électronique-informatique, recrutement via concours/dossier ; ordre de grandeur **plusieurs dizaines de PC**.  
+- **ENTPE** à Vaulx-en-Velin : génie civil, transport, environnement ; environ **quelques dizaines de PC**.  
+- **INSA Lyon** : possible après prépa mais plutôt sur **admission sur dossier**, pas le schéma classique SCEI massif.  
+- **ECAM LaSalle Lyon / Polytech Lyon** : plus accessibles, bons choix si tu veux rester dans la région.
+
+En pratique :  
+- Si tu es dans le **top de ta classe**, vise X/ENS/ESPCI/Mines/Centrale.  
+- Si tu es dans le **milieu solide**, Centrale Lyon peut être ambitieux mais possible ; CCINP, CPE Lyon, ENTPE, Grenoble INP sont très pertinents.  
+- Si tu veux sécuriser, inscris-toi aussi à **e3a-Polytech** : beaucoup d’élèves de PC obtiennent une école s’ils classent large.
+=== FIN TACHE oid=40994a4dec ===
+
+=== TACHE oid=65b4f06ca7 ===
+PROFIL : etudiant_superieur ; tags : alternance
+
+QUESTION DU JEUNE :
+BTS MCO en alternance à Nantes : où, et quel taux d'emploi ?
+
+REPONSE DE L'ASSISTANT :
+À Nantes, tu peux viser un **BTS MCO – Management Commercial Opérationnel en alternance** dans plusieurs types d’établissements : CFA/écoles privées et parfois lycées avec apprentissage.
+
+### Où chercher à Nantes / proche Nantes
+À vérifier sur Parcoursup et auprès des CFA, car l’offre peut bouger d’une rentrée à l’autre :
+
+- **iA – L’intelligence Apprentie / CCI Nantes St-Nazaire** : gros réseau d’entreprises, souvent solide pour l’alternance commerce.
+- **ISME Nantes** : BTS MCO en alternance, école privée très présente sur les BTS tertiaires.
+- **Pigier Nantes** : BTS MCO en alternance, réseau national.
+- **Groupe Alternance Nantes** : spécialisé alternance, BTS MCO proposé.
+- **Saint-Félix La Salle Nantes** : à vérifier selon l’année, peut proposer des BTS tertiaires avec alternance.
+- **Lycée Carcouët – Nantes** : BTS MCO connu à Nantes, à vérifier pour la modalité alternance/apprentissage selon la rentrée.
+- Autres écoles privées locales : vérifier impérativement que le BTS est bien **diplôme d’État** et que le contrat est en **apprentissage ou professionnalisation**.
+
+En alternance, les frais de formation sont normalement pris en charge par l’OPCO de l’entreprise. Tu es rémunéré environ **27 % à 100 % du SMIC** selon ton âge et ton année de contrat.
+
+### Taux d’emploi après un BTS MCO
+Il n’y a pas un seul taux : il dépend beaucoup de l’établissement, du type d’alternance et du secteur de l’entreprise.
+
+À titre réaliste, pour un **BTS MCO en apprentissage**, le taux d’emploi à 6 mois des sortants est souvent autour de **55 % à 65 %** au niveau national, parfois plus dans les bons CFA avec réseau entreprise. En voie scolaire classique, c’est souvent plus bas, plutôt **40 % à 50 %**. Ces chiffres peuvent varier et sont à vérifier sur **InserJeunes** ou la fiche Parcoursup de chaque établissement.
+
+Attention : beaucoup de diplômés MCO poursuivent en **Bachelor commerce, licence pro, BUT 3, école de commerce post-BTS**, donc le taux d’emploi brut ne dit pas tout.
+
+### Mon conseil
+Choisis surtout un CFA qui t’aide vraiment à trouver l’entreprise. Pour maximiser l’emploi, vise des alternances en **grande distribution, retail spécialisé, banque-assurance, téléphonie, automobile, e-commerce**, avec de vraies missions : vente, gestion d’équipe, animation commerciale, objectifs, stocks. Évite les contrats où tu fais uniquement caisse ou mise en rayon.
+=== FIN TACHE oid=65b4f06ca7 ===
+
+=== TACHE oid=792b3d58d6 ===
+PROFIL : etudiant_superieur ; tags : alternance
+
+QUESTION DU JEUNE :
+BTS MCO en alternance à Nantes : où, et quel taux d'emploi ?
+
+REPONSE DE L'ASSISTANT :
+15 établissements proposent le BTS MCO en apprentissage à Nantes, mais seuls 2 publient un taux d'emploi pour leurs apprentis : l'École Nantaise de Commerce (76 % en emploi 12 mois après le diplôme) et le CFA Intelligence Apprentie (83 %).
+
+**Où le faire (places, session 2025)**
+- Public : Lycée polyvalent Les Bourdonnières — 2 places
+- Privés : CFA Intelligence Apprentie — 150 places ; École Nantaise de Commerce (ENC) — 60 ; Fasup' Nantes — 60 ; IFAG — 50 ; IDRAC — 50 ; éklore-ed — 40 ; ISME — 30 ; IRSS Sport — 25 ; IMS Nantes — 25 ; ESARC Nantes — 25 ; Diderot Education — 20 ; IRTA Sup'Etudes — 18 ; Sacré-Cœur La Salle — 10 ; ESDM — 10
+
+**Taux d'emploi des apprentis diplômés (InserJeunes, promotions 2023-2024 cumulées)**
+- CFA Intelligence Apprentie : 75 % en emploi 6 mois après, 83 % à 12 mois ; 40 % poursuivent leurs études
+- ENC : 62 % en emploi à 6 mois, 76 % à 12 mois ; 62 % poursuivent leurs études
+- IRTA Sup'Etudes : 56 % de poursuite d'études, taux d'emploi non publié
+- Pour les 12 autres, InserJeunes ne publie pas de chiffre pour ce BTS dans ces établissements : regarde l'enquête d'insertion propre à chaque école.
+
+Tu veux que je compare deux de ces établissements (places, candidatures, propositions d'admission) ?
+=== FIN TACHE oid=792b3d58d6 ===

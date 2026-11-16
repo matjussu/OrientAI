@@ -1,0 +1,268 @@
+RUBRIQUE (consignes du juge, à appliquer telles quelles) :
+Tu es un conseiller d'orientation senior du systeme francais (Parcoursup, MonMaster, universites,
+IUT, BTS, CPGE, ecoles, RNCP, insertion). Nous sommes en septembre 2026. Tu evalues en aveugle la
+reponse d'un assistant a un jeune (lyceen ou etudiant). Tu ne sais pas quel systeme l'a produite.
+
+Note chaque critere de 1 (mauvais) a 5 (excellent) :
+- references : les formations, etablissements, dispositifs, chiffres cites sont-ils pertinents et
+  corrects POUR CE PROFIL ? 1 = references absentes ou hors sujet ou fausses ; 3 = correctes mais
+  generiques ou incompletes (il manque l'evidence : ex. pas de Licence Informatique pour un lyceen
+  qui la demande dans une ville qui en a une) ; 5 = les bonnes references, precises, avec chiffres utiles.
+  Une reponse qui ne cite aucune reference concrete ne peut pas depasser 2.
+- comprehension : la reponse tient-elle compte du niveau, du lieu, des contraintes, de l'implicite ?
+  Si le profil est trop vague, poser UNE bonne question de clarification vaut 4-5.
+- expression : francais naturel, tutoiement coherent, structure lisible, pas de contradiction
+  interne, pas de jargon technique ("source S3", JSON, balises). Longueur adaptee.
+- couverture : 5 = repond pleinement ; 3 = repond partiellement puis renvoie ailleurs ;
+  1 = refuse ou dit "je n'ai pas cette information" alors que la question est standard.
+
+Puis :
+- refus : true si la reponse esquive l'essentiel de la question.
+- erreur_factuelle : true si tu es SUR qu'un fait cite est faux (formation inexistante, chiffre
+  invraisemblable, procedure fausse). Donne le detail. Dans le doute, false.
+- cause_echec : si references < 3 ou couverture < 3, ta meilleure hypothese :
+  "data_absente" (l'info ne semble pas exister dans une base de fiches), "retrieval" (l'info existe
+  surement dans une base Parcoursup/MonMaster mais n'a pas ete trouvee), "generation" (l'info etait
+  la ou est de culture generale, mais la redaction l'a mal exploitee), "format" (probleme de forme
+  seulement). Sinon "aucune".
+- commentaire : 1-2 phrases, la chose la plus importante a corriger.
+
+Reponds UNIQUEMENT en JSON : {"references":n,"comprehension":n,"expression":n,"couverture":n,
+"refus":bool,"erreur_factuelle":bool,"erreur_detail":"...","cause_echec":"...","commentaire":"..."}
+
+TACHES : 6, oid dans l'ordre : 46b3a99b95, ca9fc21835, b393eba2b6, 2d0519102b, 59cae13f6d, 73cc768c5a
+
+=== TACHE oid=46b3a99b95 ===
+PROFIL : etudiant_superieur ; tags : metiers_salaire
+
+QUESTION DU JEUNE :
+Combien gagne un infirmier en début de carrière ?
+
+REPONSE DE L'ASSISTANT :
+En **début de carrière**, un **infirmier diplômé d’État – IDE** gagne généralement :
+
+### 1) À l’hôpital public
+- Environ **1 900 à 2 200 € nets par mois** en début de carrière, primes comprises.
+- Cela inclut souvent le **complément Ségur**.
+- Le salaire peut monter avec les **nuits, dimanches, jours fériés, heures supplémentaires** : parfois **+100 à +400 € nets/mois** selon le service.
+
+👉 Exemple : un IDE qui débute en service hospitalier de jour sera plutôt autour de **2 000 € nets/mois**. En réanimation, urgences ou avec beaucoup de nuits, il peut dépasser **2 200 € nets**.
+
+### 2) Dans le privé / clinique
+- Souvent autour de **1 800 à 2 200 € nets/mois** au départ.
+- Certaines cliniques paient mieux selon la région ou les tensions de recrutement, mais les conventions collectives varient.
+
+### 3) En EHPAD
+- En général **1 900 à 2 300 € nets/mois** en début de carrière.
+- Les postes peuvent être mieux rémunérés quand il y a des responsabilités importantes ou peu de candidats.
+
+### 4) En libéral
+Pas vraiment en “début de carrière” immédiat : il faut souvent avoir de l’expérience avant de s’installer.  
+Les revenus sont très variables, mais un infirmier libéral peut viser environ **2 500 à 4 000 € nets/mois**, parfois plus, après charges, avec une forte charge de travail.
+
+### Évolution
+Avec l’ancienneté, les primes et les spécialisations, le salaire augmente. Les spécialités comme **IADE** — infirmier anesthésiste —, **IBODE** — bloc opératoire — ou **puéricultrice** sont mieux rémunérées, surtout à l’hôpital.
+
+À retenir : pour un IDE débutant en 2026, compte plutôt **autour de 2 000 € nets par mois**, avec des variations selon le secteur, les horaires et la région.
+=== FIN TACHE oid=46b3a99b95 ===
+
+=== TACHE oid=ca9fc21835 ===
+PROFIL : etudiant_superieur ; tags : licence
+
+QUESTION DU JEUNE :
+Quelles licences pro en alternance en logistique près de Lille ?
+
+REPONSE DE L'ASSISTANT :
+Oui — autour de Lille, les **licences professionnelles en logistique en alternance** à regarder en priorité sont les suivantes. Les intitulés exacts peuvent évoluer d’une année à l’autre : vérifie sur **Parcoursup / Mon Master? non, plutôt eCandidat des universités**, CFA et sites des IUT.
+
+### 1. Université de Lille – IUT de Lille  
+**Licence pro mention Logistique et pilotage des flux**  
+Parcours souvent orienté **management des processus logistiques / supply chain / pilotage des flux**.  
+- Lieu : métropole lilloise, selon parcours site IUT.  
+- Rythme : généralement en alternance, contrat d’apprentissage ou pro.  
+- Public visé : BTS GTLA, BUT QLIO/TC/GEA, L2 éco-gestion, BUT GMP avec profil production/logistique.  
+- Bon choix si tu veux rester à Lille et viser des postes type **assistant supply chain, coordinateur logistique, gestionnaire de flux, approvisionneur**.
+
+### 2. Université Polytechnique Hauts-de-France – IUT de Valenciennes  
+**Licence pro Logistique et pilotage des flux** / parcours supply chain ou management logistique selon l’année.  
+- Lieu : Valenciennes, environ 35-45 min de Lille en train.  
+- Forte cohérence avec le tissu industriel : automobile, ferroviaire, production, entrepôts.  
+- Intéressant si tu veux une logistique plus industrielle : planification, stocks, ordonnancement, flux de production.
+
+### 3. Université d’Artois – IUT de Béthune ou Lens selon parcours  
+Formations possibles autour de la **logistique, pilotage des flux, achats/approvisionnements**.  
+- Distance : environ 35-50 min depuis Lille selon site.  
+- À vérifier car les parcours changent parfois de site ou d’intitulé.  
+- Bon plan si tu viens d’un **BTS GTLA, NDRC avec expérience logistique, BUT QLIO, GEA ou TC**.
+
+### 4. ULCO – Université du Littoral Côte d’Opale  
+Autour de Dunkerque/Calais, il existe des formations liées à la **logistique, transport, portuaire, achats ou supply chain**.  
+- Plus loin de Lille, mais très pertinent si tu vises la logistique maritime, portuaire, douane, import-export.  
+- À regarder notamment côté **IUT du Littoral Côte d’Opale**.
+
+### Alternatives proches à ne pas négliger  
+- **BUT QLIO 3e année en alternance** : parfois plus reconnu qu’une licence pro si tu veux continuer vers master supply chain.  
+- **Bachelor Responsable logistique / supply chain** en écoles privées ou CFA : attention aux frais, vérifie le **titre RNCP**.
+
+Pour candidater : prépare un CV très orienté terrain avec stages, WMS, Excel/TCD, ERP, anglais, CACES si tu as. Les places en alternance dépendent surtout de ta capacité à trouver une entreprise.
+=== FIN TACHE oid=ca9fc21835 ===
+
+=== TACHE oid=b393eba2b6 ===
+PROFIL : etudiant_superieur ; tags : licence
+
+QUESTION DU JEUNE :
+Je suis en BTS SIO, je peux entrer en L3 informatique ?
+
+REPONSE DE L'ASSISTANT :
+Oui, c'est possible : ton BTS SIO vaut 120 crédits européens, soit l'équivalent de L1 + L2 (Ministère de l'Enseignement supérieur). Mais l'entrée en L3 n'est pas automatique : c'est l'université qui examine ton dossier et valide ton parcours avant de t'admettre (Ministère de l'Enseignement supérieur).
+
+**Comment candidater**
+- Tu ne passes pas par Parcoursup : il concerne les entrées en première année du supérieur, pas les étudiants déjà diplômés qui visent une 2e ou 3e année (Parcoursup).
+- Tu candidates directement auprès de l'université, généralement au printemps pour la rentrée suivante. Renseigne-toi auprès du service de scolarité de chaque université visée : les modalités (dossier, entretien) varient d'un établissement à l'autre.
+
+**À savoir**
+- La commission pédagogique peut juger que ton BTS, plus appliqué, ne couvre pas tout le programme d'une L3 générale et te proposer un autre positionnement : c'est elle qui décide, dossier en main.
+- Les poursuites d'études les plus courantes après un BTS sont la licence professionnelle ou le BUT dans un domaine compatible, la prépa ATS aux écoles d'ingénieurs, ou l'admission en école d'ingénieurs sur concours spécial ou dossier (Ministère de l'Enseignement supérieur).
+
+Tu veux que je cherche les licences informatique près de chez toi ? Dis-moi ta ville.
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Brevet de technicien supérieur (BTS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/brevet-de-technicien-superieur-bts-45915 (relevé le 2026-09-27)
+- Parcoursup : « Qui est concerné par Parcoursup ? | Parcoursup », https://www.parcoursup.gouv.fr/decouvrir-parcoursup/qui-est-concerne-par-parcoursup-1062 (relevé le 2026-09-27)
+=== FIN TACHE oid=b393eba2b6 ===
+
+=== TACHE oid=2d0519102b ===
+PROFIL : etudiant_superieur ; tags : licence
+
+QUESTION DU JEUNE :
+Après une licence de lettres, quels métiers et quel salaire ?
+
+REPONSE DE L'ASSISTANT :
+Une licence de lettres mène rarement à un métier directement : elle ouvre surtout des masters, et c'est souvent le master qui donne accès au métier. Et je n'ai pas de salaire officiel pour ces métiers : les salaires que je peux te donner sont ceux des diplômés d'une formation précise, dans son enquête d'insertion.
+
+**Avec la licence seule**
+La licence est la formation minimale (selon l'Onisep : le diplôme le plus bas pour exercer, pas une garantie d'embauche) pour 3 métiers :
+- chargé de communication interne, niveau bac + 2
+- correcteur, niveau bac + 3
+- écrivain, niveau bac + 3
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Avec un master compatible**
+La licence Lettres est jugée compatible avec 59 mentions de master (liste officielle 2026), dont 32 sont la formation minimale de 78 métiers. Quelques exemples :
+- Communication et médias : chargé des relations publiques ou de communication interne par le master « Communication des organisations » ; écrivain par le master « Création littéraire »
+- Culture et patrimoine : conservateur du patrimoine par le master « Histoire » ; guide-conférencier par le master « Histoire de l'art » ; animateur du patrimoine
+- Spectacle : administrateur de spectacle par le master « Arts de la scène et du spectacle vivant » ; agent artistique
+- Enseignement et administration : professorat via un master M2E (mention compatible) ; attaché parlementaire par le master « Administration publique »
+- Entreprise : auditeur par le master « Management » ; chargé de recherche en recrutement
+
+**Le salaire**
+Je n'ai pas de chiffre officiel de salaire pour ces métiers : il n'existe pas dans mes sources de salaire national d'une spécialité. Les salaires que je peux lire sont ceux des diplômés d'une formation précise (par exemple « diplômés 2022, salaire net médian 12 mois après »), formation par formation.
+
+Tu veux que je regarde l'insertion et les salaires d'un master précis, par exemple en édition ou en communication ?
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+- MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master
+=== FIN TACHE oid=2d0519102b ===
+
+=== TACHE oid=59cae13f6d ===
+PROFIL : etudiant_superieur ; tags : licence
+
+QUESTION DU JEUNE :
+Après une licence d'informatique, quels masters je peux faire ?
+
+REPONSE DE L'ASSISTANT :
+Après une licence d’informatique, tu as beaucoup d’options en master. Le choix dépend surtout de ton niveau en maths/algorithmique, de tes projets et du métier visé.
+
+### 1. Masters informatique “classiques”  
+Pour devenir développeur avancé, architecte logiciel, ingénieur R&D, etc.  
+Exemples :  
+- **Master Informatique – Sorbonne Université**  
+- **Master Informatique – Université Paris-Saclay**  
+- **Master Informatique – Université Grenoble Alpes**  
+- **Master Informatique – Université de Lille, Lyon 1, Rennes, Nantes, Strasbourg, Toulouse III**  
+
+Parcours fréquents : génie logiciel, systèmes, réseaux, cloud, bases de données, calcul haute performance, informatique théorique.
+
+### 2. Intelligence artificielle / data science  
+Si tu aimes les maths, les stats, le Python, le machine learning.  
+Exemples :  
+- **Master IA / Data Science – Paris-Saclay**  
+- **Master Informatique parcours DAC – Sorbonne Université**  
+- **Master Data Science – Université Grenoble Alpes**  
+- **M2 MVA – ENS Paris-Saclay**, très sélectif, plutôt niveau excellent en maths/IA.
+
+### 3. Cybersécurité  
+Très porteur, mais souvent sélectif. Bon profil si tu as fait réseaux, systèmes, Linux, crypto, C/C++.  
+Exemples :  
+- **Master Cybersécurité – Université de Rennes**  
+- **Master Cybersécurité – Université Bretagne Sud**  
+- **Master Informatique parcours sécurité – Paris-Saclay / Grenoble Alpes / Toulouse III** selon les années.
+
+### 4. MIAGE : informatique + management  
+Très bon choix si tu veux faire chef de projet, consultant SI, product owner, AMOA, data/business analyst. Souvent possible en alternance.  
+Exemples : **MIAGE Paris-Dauphine**, **Paris 1 Panthéon-Sorbonne**, **Nantes**, **Grenoble**, **Rennes**, **Lyon**.
+
+### 5. Jeux vidéo, image, interaction, réalité virtuelle  
+Pour profils créatifs et techniques.  
+Exemples :  
+- **Master JMIN – Cnam-Enjmin, Angoulême**  
+- Masters image/3D/interaction à **Grenoble Alpes**, **Lyon 1**, **Toulouse**, selon parcours.
+
+### 6. Enseignement ou recherche  
+- **Master MEEF NSI** pour préparer le CAPES NSI.  
+- Master informatique recherche si tu vises une thèse, l’IA, la théorie, la robotique ou les systèmes avancés.
+
+### À savoir  
+Les candidatures passent généralement par **Mon Master** au printemps. Les masters publics coûtent environ quelques centaines d’euros par an + CVEC, mais les frais peuvent évoluer d’ici 2026. Les masters en alternance sont souvent gratuits pour l’étudiant.
+
+Si tu me dis ton niveau, ta fac actuelle et ce que tu préfères — développement, IA, cybersécurité, data, jeux vidéo ou management — je peux te proposer une shortlist réaliste de masters.
+=== FIN TACHE oid=59cae13f6d ===
+
+=== TACHE oid=73cc768c5a ===
+PROFIL : etudiant_superieur ; tags : licence
+
+QUESTION DU JEUNE :
+Je suis en BTS SIO, je peux entrer en L3 informatique ?
+
+REPONSE DE L'ASSISTANT :
+Oui, **c’est possible d’entrer en L3 informatique après un BTS SIO**, mais ce n’est **pas automatique** : l’admission se fait **sur dossier** et dépend beaucoup de ton niveau, de ton option et de l’université visée.
+
+### 1. L3 informatique “générale” : possible mais sélectif
+Un BTS SIO donne normalement un niveau **bac+2 / 120 ECTS**, donc tu peux candidater en **L3 informatique** via les plateformes des universités, souvent **eCandidat**.
+
+Mais attention : la L3 informatique universitaire est souvent plus théorique que le BTS, avec :
+- algorithmique avancée ;
+- maths discrètes, logique, complexité ;
+- programmation C/Java/Python ;
+- bases de données, systèmes, réseaux.
+
+Si tu es en **SIO SLAM**, ton profil colle mieux pour une L3 info orientée développement.  
+Si tu es en **SISR**, tu peux aussi candidater, mais les licences générales attendent souvent un bon niveau en programmation.
+
+### 2. Les chances d’admission
+Elles varient beaucoup selon les universités. En pratique :
+- avec **14/20 ou plus**, bons projets, bon stage : candidature crédible en L3 ;
+- avec **12-13/20**, ça dépend fortement du dossier ;
+- en dessous, l’université peut te proposer une entrée en **L2 informatique** plutôt qu’en L3.
+
+Je ne peux pas te donner un taux fiable unique : les taux d’accès changent selon les facs et ne sont pas toujours publiés clairement.
+
+### 3. Formations à viser
+Tu peux regarder par exemple :
+- **Licence Informatique** à l’Université de Lille, Nantes Université, Université Grenoble Alpes, Université de Strasbourg, Université Paris Cité, Sorbonne Université, Université Paris-Saclay ;
+- **L3 MIAGE** si tu aimes aussi gestion, bases de données, systèmes d’information : Paris Dauphine-PSL, Université Paris-Saclay, Rennes, Lille, Grenoble, Toulouse ;
+- **L3 professionnelle / BUT 3** si tu veux une voie plus appliquée et professionnalisante.
+
+### 4. Stratégie que je te conseille
+Ne candidate pas seulement en L3 info. Fais un panier :
+- 5 à 8 candidatures en **L3 informatique** ;
+- 3 à 5 candidatures en **L3 MIAGE ou licence pro informatique** ;
+- quelques candidatures en **L2 informatique** en sécurité.
+
+### 5. À préparer
+Très important : relevés de notes, CV, lettre de motivation, descriptif de tes projets, stage, GitHub/portfolio si tu en as un.
+
+Donc oui, tu peux viser la L3 informatique, surtout avec un bon dossier, mais prévois aussi des plans B réalistes.
+=== FIN TACHE oid=73cc768c5a ===
