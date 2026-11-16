@@ -298,7 +298,7 @@ def jouer(version, banc: str, tag: str, limite: list[str] | None = None, log=pri
             # vides ; sinon arrêt du banc (`src/eval/multiversion/artefacts.py`).
             if controle_artefacts and arret is None and len(run_tours) == len(tours):
                 from src.eval.multiversion.artefacts import manques_lanceur
-                m = manques_lanceur(tours)
+                m = manques_lanceur(tours, trace_v2=version.nom.startswith("v2"))
                 arret = f"contrôle d'artefacts après la 1re conversation (13779) : {m}" if m else None
                 log(arret or "contrôle d'artefacts après la 1re conversation (13779) : complet")
             # Arrêt propre à une version (v2 : pannes, garantie rouge ; CONTRAT-etape3 section 9).

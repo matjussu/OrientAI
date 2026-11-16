@@ -106,3 +106,13 @@ def test_une_echeance_sans_appel_abouti_n_est_pas_un_artefact_manquant():
     sans = copy.deepcopy(conv)
     next(x for x in sans if x["turn"] == 1)["trace"].pop("echeance")
     assert any("appels_modele vide" in m for m in af.manques_lanceur(sans))
+
+
+def test_version_sans_cerveau_v2_controlee_sans_les_champs_de_trace_v2():
+    """16/11 : la 1re conversation de `chatgpt` a été arrêtée à tort (champs de trace du cerveau v2 absents). Pour une
+    version sans ce cerveau, la réponse, l'usage et le coût facturé restent exigés ; les champs v2, non."""
+    tour = {"id": "Q01", "turn": 0, "error": None, "answer": "réponse", "trace": {"modele_rendu": "gpt-5.5"},
+            "usage": {"gpt-5.5": {"entree": 10, "sortie": 20}}, "cout_facture_usd": 0.04}
+    assert af.manques_lanceur([tour], trace_v2=False) == []
+    assert af.manques_lanceur([tour], trace_v2=True) != []          # la v2 garde toutes ses exigences
+    assert af.manques_lanceur([{**tour, "answer": ""}], trace_v2=False) == ["Q01.0 : answer vide"]
