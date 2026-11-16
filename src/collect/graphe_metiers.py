@@ -114,6 +114,10 @@ REGLES_ETAPES = ("capes_externe_bac3_2026", "m2e_laureats_2026", "doctorat_apres
 URL_FICHE = "https://www.onisep.fr/http/redirection/metier/slug/{}"
 MILLESIME_FICHES = "Idéo-Fiches métiers du 15/09/2026"
 MILLESIME_ROME = "ROME 4.0 v61 (15/06/2026)"
+# Vague métiers, L3 : jointure d'une licence pro de la vague 2 (noeud dn:lp, FOR posée par la construction de la vague 2)
+# vers les métiers dont l'Onisep cite cette FOR comme formation minimale. Liens nés `propose` (R4) : Matteo décide.
+JOINTURE_LP = "FOR du noeud dn:lp de la vague 2 : "
+STATUTS_RELIES = ("valide", "rejete")
 
 
 def lire_csv(p: Path) -> list[dict]:
@@ -619,7 +623,23 @@ class Metiers:
         self.comptes["lot4_options_parcours"] = len(lot4)
         self.mention_vers_metiers(lot4)
         self.ajouts()
-        self.vague_metiers()
+        # La vague métiers (licences_pro, vague_metiers) se pose plus tard, après les noeuds dn:lp de la vague 2
+        # (base_etape_c) : sa règle « reliée » se lit sur tous les liens construits.
+
+    def licences_pro(self) -> None:
+        """L3 de la vague métiers : liens licence pro (dn:lp) vers métier, par la FOR que porte le noeud et les
+        formations minimales des fiches Onisep. Statut par `statut_lien_mention` : `propose` tant qu'aucune décision."""
+        for i in sorted(self.g.identifiant.values(), key=lambda x: (x["noeud_id"], x["valeur"])):
+            if i["systeme"] != "onisep_for" or not i["noeud_id"].startswith("dn:lp:"):
+                continue
+            noeud, fo = i["noeud_id"], i["valeur"]
+            for x in sorted(self.par_for.get(fo, []), key=lambda y: y["identifiant"]):
+                met = self.noeud_metier(x["identifiant"])
+                st = statut_lien_mention(self.refs, noeud, False, met)
+                self._lien(noeud, met, "accessible_avec", "onisep_formation_min_requise", source_id=SOURCE_FICHES,
+                           preuve=f"{fo} « {self.s.for_libelle[fo]} » dans les formations minimales requises de "
+                                  f"{x['identifiant']} ; {JOINTURE_LP}{noeud}", **st)
+                self.comptes[f"vm_liens_lp_{st['statut']}"] += 1
 
     def vague_metiers(self) -> None:
         """Vague métiers (ordre 2026-11-16-2350), en dernier : tous les liens sont posés. L2 : un noeud par fiche de
@@ -629,14 +649,15 @@ class Metiers:
         from src.collect import metiers_vm as vm
         for met in sorted(self.par_met):
             self.noeud_metier(met)
-        # Une FOR est reliée à un métier si un diplôme qui la porte a un lien accessible_avec vers lui (tout statut).
+        # Une FOR est reliée à un métier si un diplôme qui la porte a un lien accessible_avec vers lui, validé ou rejeté
+        # (un lien proposé n'a été ni lu ni refusé : sa formation reste citée comme non reliée).
         for_de: dict[str, set[str]] = defaultdict(set)
         for i in self.g.identifiant.values():
             if i["systeme"] == "onisep_for":
                 for_de[i["noeud_id"]].add(i["valeur"])
         reliees: dict[str, set[str]] = defaultdict(set)
-        for (de, vers, nature) in self.g.lien:
-            if nature == "accessible_avec":
+        for (de, vers, nature), li in self.g.lien.items():
+            if nature == "accessible_avec" and li["statut"] in STATUTS_RELIES:
                 reliees[vers] |= for_de.get(de, set())
         communs = {"famille": "contexte", "unite": "texte", "statistique": "texte", "source_id": SOURCE_FICHES,
                    "millesime": MILLESIME_FICHES, "population": "sans objet (fiche métier)",
@@ -825,6 +846,11 @@ def controler(con: sqlite3.Connection, refs: ReferencesMetiers | None = None) ->
             x = refs.lot4.get(de)
             if x is None or x["FOR"] != fo or x["libelle_for"] != lib:
                 exact.append((de, vers, f"ligne du lot 4 absente ou autre FOR ({fo})"))
+        elif jointure.startswith(JOINTURE_LP):
+            cite = {f["id"] for f in fiches_brutes().get(vers[4:], {}).get("formations_min_requise") or []}
+            if jointure != f"{JOINTURE_LP}{de}" or not q("SELECT 1 FROM identifiant WHERE noeud_id = ? AND systeme = "
+                                                         "'onisep_for' AND valeur = ?", de, fo) or fo not in cite:
+                exact.append((de, vers, f"licence pro : FOR {fo} absente du noeud ou de la fiche"))
         elif de not in mention or norme_libelle(lib) != libelle_for_attendu(de.split(":")[1], mention[de]):
             exact.append((de, vers, f"« {lib} » n'est pas la mention de {de}"))
     relu = []
@@ -1026,6 +1052,14 @@ def _saboter_vm(con: sqlite3.Connection, nom: str) -> None:
                          fait_id=f"{met}|{vm.IND_NON_RELIEES}|sabotage")
             con.execute(f"INSERT INTO fait ({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})",
                         [ligne[c] for c in cols])
+    elif nom == "metier_lp_autre_for":
+        # L3 : un lien licence pro vers métier dont la preuve cite la FOR d'une autre licence pro (jointure fausse).
+        de, vers, preuve = un("SELECT de, vers, preuve FROM lien WHERE preuve LIKE ? ORDER BY de, vers",
+                              f"%{JOINTURE_LP}%")
+        autre = un("SELECT valeur FROM identifiant WHERE systeme = 'onisep_for' AND noeud_id LIKE 'dn:lp:%' AND "
+                   "noeud_id <> ? ORDER BY noeud_id", de)[0]
+        con.execute("UPDATE lien SET preuve = ? WHERE de = ? AND vers = ? AND nature = 'accessible_avec'",
+                    (re.sub(r"^FOR\.\d+", autre, preuve), de, vers))
     else:
         raise ValueError(f"sabotage vague métiers inconnu : {nom}")
 
@@ -1057,7 +1091,7 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
         con.execute("INSERT INTO fait (fait_id, portee, indicateur, famille, valeur_num, unite, millesime, source_id, "
                     "origine, statistique, courant) VALUES (?, ?, 'salaire_median_net', 'insertion', 2100, "
                     "'eur_net_mensuel', '2024', 'insersup', 'sabotage', 'mediane', 1)", (f"{met}|salaire|sabotage", met))
-    elif nom.startswith(("metier_salaire_", "metier_marche_", "metier_citee_")):
+    elif nom.startswith(("metier_salaire_", "metier_marche_", "metier_citee_", "metier_lp_")):
         _saboter_vm(con, nom)
     elif nom == "metier_source_fermee":
         # La source des fiches passe « non établie », un lien relu reste lisible, et la vue ne filtre plus la licence.

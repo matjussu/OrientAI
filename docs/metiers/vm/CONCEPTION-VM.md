@@ -186,3 +186,20 @@ fermée d'indicateurs (`metiers._faits_enr`). Mesure du 17/11 : le moteur de `cd
 `2e86c1b31161` rend la sortie d'avant, sans erreur (infirmier : « pas de chiffre officiel de salaire » ; boulanger :
 « n'est relié à aucune formation »). `src_v2_sha` change
 (`src/v2/metiers.py`, `src/v2/verificateur.py`), en plus de la v2x de Claudette 2.
+
+## 11. L3 : licences pro de la vague 2 vers métiers (17/11, nuit)
+
+- Mesure à sec : 345 liens candidats, tous depuis les noeuds `dn:lp` de la vague 2 (115 sur 122 en servent), vers 200
+  métiers dont 37 sans aucun chemin relié aujourd'hui. Clé : 111 des 122 licences pro ont le libellé exact de leur FOR
+  dans Idéo-Actions ; les 11 autres viennent du brut des fiches formations (vague 2, relu 30 sur 30 par Claudette 2).
+- Construits nés `propose`, invisibles (`Metiers.licences_pro`, après la vague 2 dans `base_etape_c`), décision de
+  Jarvis : le train ne dépend pas de la relecture. T-METIER-EXACT relit leur jointure (levier `metier_lp_autre_for`).
+- Une formation au lien `propose` reste citée comme « non reliée » ; seuls les liens validés ou rejetés l'en retirent
+  (sinon les liens L3 l'auraient retirée des deux blocs). T-METIER-REJET-CACHE porte sur validé et rejeté.
+- Base avec L3 (`base_vm3`) : refusée par T-DERIVE seul (6 min 01 s, pic 2,97 Go) ; témoin « ajouts seuls » contre
+  `cd12b036` : 0 ligne retirée ou modifiée hors `meta`, ajoutés 417 noeuds, 1 113 identifiants, 3 700 faits, 345 liens
+  (`propose`), 3 indicateurs ; 26 leviers rougis, base verte avant.
+- Choix laissé à Matteo (Jarvis, R4) : règle « licence pro vers métier de niveau d'accès inférieur à bac+2 : rejeté »,
+  mesurée sur ses décisions passées (rejetés : 318 sur 342 vers un métier inférieur à bac+2 ; validés : 43 sur 1 820),
+  plus un tirage de 20 liens ; ou relecture complète après le train. Paquet : `relecture/PAQUET-relecture-matteo.md`,
+  produit par `mesures/paquet_relecture.py` (graine 20261117), avec les 59 liens encore `propose` des lots d'octobre.

@@ -10,12 +10,14 @@ Trois indicateurs texte, famille `contexte`, source `onisep_ideo_fiches_metiers`
 - `marche_travail_onisep` : la section « Intégrer le marché du travail », sous-titres et paragraphes, tels quels. Les
   chiffres datés qu'elle contient (postes ouverts à une session) restent dans la citation, jamais extraits en fait.
 - `formations_min_non_reliees_onisep` : les formations que l'Onisep cite comme minimales pour le métier et qu'aucun
-  lien `accessible_avec` (quel que soit son statut) ne relie à CE métier par un diplôme qui porte la formation
+  lien `accessible_avec` validé ou rejeté ne relie à CE métier par un diplôme qui porte la formation
   (identifiant `onisep_for`). Ce n'est PAS « absente de la base » : une formation non reliée peut y être sans lien
   (mesure du 16/11 : 58 métiers dits à tort « hors du supérieur » par l'absence d'une formation du fichier des actions,
   dont des DEUST et des DES ; mesure du 17/11 : les 122 licences pro de la vague 2 portent leur FOR sans aucun lien
-  vers un métier). Une formation reliée n'y entre jamais, que son lien soit validé, proposé ou rejeté : un lien rejeté
-  par Matteo n'est pas réexposé par ce bloc (règle demandée par Jarvis le 16/11, contrôle T-METIER-REJET-CACHE).
+  vers un métier). Une formation dont le lien est validé (rendue par le bloc des formations minimales) ou rejeté n'y
+  entre jamais : un lien rejeté par Matteo n'est pas réexposé par ce bloc (règle demandée par Jarvis le 16/11, contrôle
+  T-METIER-REJET-CACHE). Un lien proposé n'a été ni lu ni refusé : sa formation reste citée comme non reliée (sinon les
+  liens L3 nés `propose` la retireraient des deux blocs à la fois).
 
 Textes exclus : `data/reference/metiers/salaires_relus.csv`. Un texte que le détecteur `suspect` désigne (deux montants
 pour un même statut, ou plusieurs montants hors « Entre X et Y ») n'entre que s'il a une ligne relue `garde` ; `exclu`
@@ -268,15 +270,16 @@ def controler(con: sqlite3.Connection, chemin_zip: Path, relus: dict[str, dict] 
 
 def controler_non_reliees(con: sqlite3.Connection, brut: dict[str, ET.Element]) -> dict[str, list]:
     """T-METIER-CITEES : la liste est exactement, dans l'ordre de la fiche, les formations minimales qu'aucun lien
-    `accessible_avec` ne relie à ce métier. T-METIER-REJET-CACHE : aucune formation de la liste ne mène, par un diplôme
-    qui la porte, à un lien accessible_avec vers ce métier, quel que soit son statut (un lien rejeté par Matteo n'est
-    pas réexposé). Les deux se lisent sur la base écrite, après toutes les étapes de la construction."""
+    `accessible_avec` validé ou rejeté ne relie à ce métier. T-METIER-REJET-CACHE : aucune formation de la liste ne mène,
+    par un diplôme qui la porte, à un lien validé ou rejeté vers ce métier (un lien rejeté par Matteo n'est pas
+    réexposé). Les deux se lisent sur la base écrite, après toutes les étapes de la construction."""
     q = lambda sql, *a: [tuple(r) for r in con.execute(sql, a).fetchall()]  # noqa: E731
     dn_for: dict[str, set[str]] = {}
     for noeud, fo in q("SELECT i.noeud_id, i.valeur FROM identifiant i JOIN noeud n USING (noeud_id) "
                        "WHERE i.systeme = 'onisep_for' AND n.type_noeud = 'diplome_national'"):
         dn_for.setdefault(fo, set()).add(noeud)
-    liens = {(de, vers) for de, vers in q("SELECT de, vers FROM lien WHERE nature = 'accessible_avec'")}
+    liens = {(de, vers) for de, vers in q("SELECT de, vers FROM lien WHERE nature = 'accessible_avec' AND statut IN "
+                                          "('valide', 'rejete')")}
     poses = {p: txt for p, txt in q("SELECT portee, valeur_texte FROM fait WHERE indicateur = ?", IND_NON_RELIEES)}
     citees, cache = [], []
     for (noeud,) in q("SELECT noeud_id FROM noeud WHERE type_noeud = 'metier' ORDER BY noeud_id"):
@@ -299,7 +302,7 @@ def controler_non_reliees(con: sqlite3.Connection, brut: dict[str, ET.Element]) 
 
 def fait_non_reliees(fiche: dict, reliees: set[str]) -> str | None:
     """Valeur du fait `formations_min_non_reliees_onisep` (JSON, ordre de la fiche), ou None si toutes sont reliées.
-    `reliees` : les FOR qu'un lien accessible_avec (tout statut) relie à ce métier."""
+    `reliees` : les FOR qu'un lien accessible_avec validé ou rejeté relie à ce métier."""
     veut = [{"for": f["id"], "libelle": " ".join((f.get("libelle") or "").split())}
             for f in fiche.get("formations_min_requise") or [] if f["id"] not in reliees]
     return json.dumps(veut, ensure_ascii=False) if veut else None

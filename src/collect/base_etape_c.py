@@ -1332,6 +1332,10 @@ def main(argv: list[str] | None = None) -> int:
     onisep_brut = graphe_poursuites_onisep.lire_poursuites(chemin_verifie(graphe_poursuites_onisep.SOURCE))
     poursuites = graphe_poursuites_onisep.PoursuitesOnisep(constructeur_graphe, lignes.formation, onisep_brut)
     poursuites.construire()
+    # Vague métiers (ordre 2026-11-16-2350) : liens des licences pro de la vague 2 (L3, propose), puis un noeud par
+    # fiche Onisep et ses textes cités, en dernier (la règle « reliée » se lit sur tous les liens construits).
+    metiers.licences_pro()
+    metiers.vague_metiers()
     sources += site.sources(refs.sources[sites_universite.FAMILLE])
     graphe["noeud"] = list(constructeur_graphe.g.noeud.values())
     graphe["identifiant"] = list(constructeur_graphe.g.identifiant.values())

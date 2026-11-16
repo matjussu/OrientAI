@@ -131,6 +131,7 @@ SABOTAGES = {
     "metier_marche_altere": "T-METIER-SALAIRE-EXACT : une phrase retirée du texte « marché du travail »",
     "metier_citee_inventee": "T-METIER-CITEES : une formation non reliée qui n'est pas citée par la fiche",
     "metier_citee_rejetee": "T-METIER-REJET-CACHE : une formation au lien rejeté réexposée comme non reliée",
+    "metier_lp_autre_for": "T-METIER-EXACT : un lien licence pro vers métier par la FOR d'une autre licence pro",
     "metier_source_fermee": "T-METIER-LICENCE : la source des fiches « non établie » rendue par metier_lu",
     "metier_statut_expose": "T-METIER-STATUT : metier_lu et etape_lue rendent aussi les liens propose",
     "metier_decision_orpheline": "T-METIER-DECIDE : une décision de Matteo qui ne désigne plus aucun lien construit",

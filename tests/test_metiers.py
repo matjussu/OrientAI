@@ -53,6 +53,7 @@ CIBLES = {
     "metier_marche_altere": "T-METIER-SALAIRE-EXACT",
     "metier_citee_inventee": "T-METIER-CITEES",
     "metier_citee_rejetee": "T-METIER-REJET-CACHE",
+    "metier_lp_autre_for": "T-METIER-EXACT",
     "metier_source_fermee": "T-METIER-LICENCE",
     "metier_statut_expose": "T-METIER-STATUT",
     "metier_decision_orpheline": "T-METIER-DECIDE",
