@@ -112,4 +112,4 @@ Relevé sur le lot Dauphine (`src/collect/sites_universite.py`) et sur la base s
 - **Aucune L3 n'est créée. Une M2 ou une licence pro n'est pas créée si sa mention a déjà une jumelle en base dans le
   même département.** Mesure : `relecture/RELECTURE-doublons-sise.md`, avec 26 doublons sur 30 L3 et 8 sur 30 M2 au
   premier tirage, et 0 certain sur 30 M2 au second tirage après correction. Contrôle `T-SISE-DOUBLON`, falsifié.
-- Résultat : 1 086 licences pro et 183 M2. Les inscrits ne restent que sur ces fiches.
+- Résultat : 1 086 licences pro et 181 M2 (les 2 M2 probables du second tirage sont retirées par `data/reference/sise_fiches_exclues.csv`, avec motif, décision de Jarvis par délégation). Les inscrits ne restent que sur ces fiches.

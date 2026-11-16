@@ -50,6 +50,10 @@ SERVIES = {("PAY1", "licence", "BIOLOGIE")}
 
 
 def _construire(monkeypatch, levier=None, master_voisin=False):
+    exclues = {"licence_pro|PAY1|3000001"} if levier in ("exclusion_ignoree", "exclusion") else set()
+    monkeypatch.setattr(gf, "exclusions", lambda chemin=None: exclues)
+    if levier == "exclusion":   # la liste seule, sans sabotage
+        levier = None
     if levier:
         monkeypatch.setenv("ORIENTIA_SABOTAGE_FICHES_SISE", levier)
     else:
@@ -118,9 +122,10 @@ def test_m2_co_accreditee_et_lp_jumelle_non_creees(monkeypatch):
 @pytest.mark.parametrize("levier,controle", [("fiche_sans_cle", "T-SISE-FICHE"), ("fiche_avec_capacite", "T-SISE-FICHE"),
                                               ("libelle_entree", "T-SISE-LIBELLE"), ("l3_creee", "T-SISE-DOUBLON"),
                                               ("m2_coaccredite", "T-SISE-DOUBLON"),
-                                              ("lp_double", "T-SISE-DOUBLON")])
+                                              ("lp_double", "T-SISE-DOUBLON"), ("exclusion_ignoree", "T-SISE-DOUBLON")])
 def test_falsification(levier, controle, monkeypatch):
-    g, formations, lieux = _construire(monkeypatch, levier, master_voisin=controle == "T-SISE-DOUBLON")
+    g, formations, lieux = _construire(monkeypatch, levier,
+                                       master_voisin=levier in ("l3_creee", "m2_coaccredite", "lp_double"))
     assert gf.controler(_base(g, formations, lieux)).get(controle), levier
 
 
@@ -186,3 +191,13 @@ def test_insertion_falsification_autre_code():
     c.g.ajouter_identifiant("de:insersup:PAY1:9999999", "sise_diplome", "9999999")
     c.g.ajouter_lien(lp["id"], "de:insersup:PAY1:9999999", gf.REGLE_INSERTION, "v")
     assert gf.controler(_base(c.g, formations)).get("T-SISE-FICHE")
+
+
+def test_exclusion_relue_retire_la_fiche(monkeypatch):
+    g, formations, lieux = _construire(monkeypatch, "exclusion")
+    assert not any(f["type_libelle"] == "Licence professionnelle" for f in formations)
+    assert gf.controler(_base(g, formations, lieux)) == {}
+
+
+def test_liste_d_exclusion_du_depot_lisible():
+    assert {"M2|klrvr|master|BIOLOGIE SANTE", "M2|cqyN7|master|MATHEMATIQUES"} <= gf.exclusions()

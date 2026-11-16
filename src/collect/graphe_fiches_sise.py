@@ -27,15 +27,18 @@ Une fiche par clé :
 
 Leviers de falsification (jamais en usage normal), ORIENTIA_SABOTAGE_FICHES_SISE = fiche_sans_cle (aucune clé SISE),
 fiche_avec_capacite (une capacité posée) font refuser la construction par T-SISE-FICHE ; l3_creee (les L3 sont
-créées), m2_coaccredite et lp_double (le filtre du département est levé) par T-SISE-DOUBLON.
+créées), m2_coaccredite et lp_double (le filtre du département est levé), exclusion_ignoree (la liste
+data/reference/sise_fiches_exclues.csv n'est pas lue) par T-SISE-DOUBLON.
 """
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 import os
 import sqlite3
 from collections import Counter, defaultdict
+from pathlib import Path
 
 from src.collect import sites_universite as su
 from src.collect.graphe_annees_ouvertes import MILLESIME, SOURCE
@@ -47,7 +50,18 @@ REGLE = "sise_fiches_neuves"
 REGLE_INSERTION = "sise_lp_insersup"
 POPULATION = "diplômés sortants, ensemble (genre, nationalité, régime d'inscription)"
 NATURE = "sise"
-SABOTAGES = ("fiche_sans_cle", "fiche_avec_capacite", "libelle_entree", "l3_creee", "m2_coaccredite", "lp_double")
+SABOTAGES = ("fiche_sans_cle", "fiche_avec_capacite", "libelle_entree", "l3_creee", "m2_coaccredite", "lp_double", "exclusion_ignoree")
+# Doublons probables relus à la main, retirés un par un avec motif (relecture du 16/11, décision de Jarvis par délégation).
+EXCLUSIONS = Path(__file__).resolve().parents[2] / "data" / "reference" / "sise_fiches_exclues.csv"
+
+
+def exclusions(chemin: Path = EXCLUSIONS) -> set[str]:
+    with open(chemin, encoding="utf-8") as f:
+        lignes = list(csv.DictReader(f, delimiter=";"))
+    for x in lignes:
+        if not (x["cle_sise"] and x["motif"] and x["relecture"] and x["decide_par"]):
+            raise ValueError(f"sise_fiches_exclues.csv : ligne sans clé, motif, relecture ou décideur : {x}")
+    return {x["cle_sise"] for x in lignes}
 INDICATEUR_INSCRITS = {"licence_pro": "inscrits_lp", "L3": "inscrits_l3", "M2": "inscrits_m2"}
 
 
@@ -144,6 +158,10 @@ class FichesSise:
                 if k not in self.servies:
                     self.groupes[("M2",) + k].append(r)
 
+        exclues = set() if self.sabotage == "exclusion_ignoree" else exclusions()
+        for cle in [k for k in self.groupes if "|".join(k) in exclues]:
+            del self.groupes[cle]
+            self.comptes[f"{cle[0]}:non créée, exclue après relecture (sise_fiches_exclues.csv)"] += 1
         for cle in [k for k in self.groupes if k[0] == "licence_pro"]:
             lignes = self.groupes[cle]
             deps = {d for x in lignes for d in self._departements(x)}
@@ -349,6 +367,9 @@ def controler(con: sqlite3.Connection) -> dict[str, list]:
             "JOIN lieu l ON l.id = f.id WHERE n.cree_par_regle = ? AND f.type_libelle = 'Licence professionnelle'", (REGLE,)):
         if (str(d), forme(filiere)) in lp:
             doublons.append((fid, "licence pro née de SISE, licence pro de même mention en base dans le département"))
+    exclues = exclusions()
+    doublons += [(fid, "fiche exclue après relecture") for fid, cle in con.execute(
+        "SELECT i.noeud_id, i.valeur FROM identifiant i WHERE i.systeme = 'cle_sise'") if cle in exclues]
     if doublons:
         out["T-SISE-DOUBLON"] = doublons[:5]
     mots = ("entrée", "entree", "admission", "admis ", "accès en", "acces en")
