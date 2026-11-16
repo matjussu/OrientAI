@@ -88,6 +88,16 @@ SOURCES: dict[str, Source] = {
             "Licence Ouverte v2.0",
         ),
         Source(
+            "sise_diplomes_2024_25", "data/raw/sise_diplomes_2024_25.csv",
+            f"{_ESR}/fr-esr-principaux-diplomes-et-formations-prepares-etablissements-publics/exports/csv"
+            "?delimiter=%3B&where=annee_universitaire%3D%222024-25%22%20and%20typ_diplome_lib%20in%20(%22Licence%20LMD%22"
+            "%2C%22Licence%20professionnelle%22%2C%22Licence%20professionnelle%20en%202%20ou%203%20ans%22%2C"
+            "%22Master%20LMD%22%2C%22Master%20enseignement%22)",
+            "MESR (SIES), jeu fr-esr-principaux-diplomes-et-formations-prepares-etablissements-publics, année 2024-25 "
+            "(licences, licences pro, masters)",
+            "Licence Ouverte v2.0",
+        ),
+        Source(
             "insee_cog_communes_2025", "data/raw/insee_cog/v_commune_2025.csv",
             f"{_INSEE}/v_commune_2025.csv",
             "INSEE, Code officiel géographique 2025, communes", "Licence Ouverte v2.0",

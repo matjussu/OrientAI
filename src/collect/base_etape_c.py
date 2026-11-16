@@ -33,7 +33,8 @@ from zoneinfo import ZoneInfo
 from src.base_c import (
     ALIAS_REGIONS, CLES, CLES_GRAPHE, REGIONS, SANS_SESSION, SCHEMA, SCHEMA_GRAPHE, normaliser_departement,
 )
-from src.collect import (controles_eco, graphe_debouches, graphe_domaines, graphe_fil_maths, graphe_insertion_nationale,
+from src.collect import (controles_eco, graphe_annees_ouvertes, graphe_debouches, graphe_domaines, graphe_fil_maths,
+                         graphe_insertion_nationale,
                          graphe_metiers, controles_domaine, sites_universite)
 from src.collect.communes import ReferentielCommunes, cle_nom
 from src.collect.session_catalogue import catalogue_demande, chemin_session, paysage_par_gta
@@ -1273,7 +1274,8 @@ def main(argv: list[str] | None = None) -> int:
     lignes = c.construire()
     refs = graphe_debouches.References.charger()
     sources = graphe_debouches.colonnes_source(c.table_sources() + [graphe_fil_maths.source_annexe(),
-                                                                     graphe_fil_maths.source_salaires_2022(c.verrou)]
+                                                                     graphe_fil_maths.source_salaires_2022(c.verrou),
+                                                                     graphe_annees_ouvertes.source_ligne(c.verrou)]
                                                + graphe_metiers.sources_table(), refs)
     constructeur_graphe = graphe_debouches.ConstructeurGraphe(
         lignes.formation, lignes.valeur, lignes.insertion_ligne, corpus,
@@ -1303,6 +1305,10 @@ def main(argv: list[str] | None = None) -> int:
     nationale = graphe_insertion_nationale.InsertionNationale(constructeur_graphe, lignes.formation,
                                                               lire_csv(chemin_verifie("insersup")))
     nationale.construire()
+    # Vague 2 (ordre 2026-11-16-1340) : années ouvertes (inscrits en L2, L3, M2) des licences et masters déjà en base.
+    annees = graphe_annees_ouvertes.AnneesOuvertes(constructeur_graphe, lignes.formation,
+                                                   lire_csv(chemin_verifie("sise_diplomes_2024_25")))
+    annees.construire()
     # Métiers (ordre 2026-10-05-1505, phase B) : noeuds métier, liens propose, étapes génériques, lus par rien.
     refs_metiers = graphe_metiers.ReferencesMetiers.charger()
     metiers = graphe_metiers.Metiers(constructeur_graphe, fil, graphe_metiers.Sources.charger(), refs_metiers)
@@ -1329,7 +1335,7 @@ def main(argv: list[str] | None = None) -> int:
                                                      "monmaster_2025", "geo_api_communes", "insee_cog_communes_2025",
                                                      "insersup", "insersup_salaires_2022", "inserjeunes_bts",
                                                      "inserjeunes_cfa_bts",
-                                                     "cartographie_parcoursup_2025")},
+                                                     "cartographie_parcoursup_2025", "sise_diplomes_2024_25")},
         # Vague 1 : catalogue qui a piloté les lignes de session, et manifeste des fichiers écrits par session_catalogue.
         "catalogue": catalogue_demande(),
         "references_debouches": {p.name: sha256_fichier(p) for p in refs.fichiers()},
@@ -1346,7 +1352,7 @@ def main(argv: list[str] | None = None) -> int:
     meta = {"commande": "python -m src.collect.base_etape_c", "contrat": "results/donnee_etape_c/CONTRACT.md v1.2",
             "sabotage": sabotage, "entrees": entrees, "comptes_construction": dict(sorted(lignes.comptes.items())),
             "exclusions": c.inclusion.exclusions_postbac, "fil_maths": fil.meta(),
-            "metiers": metiers.meta(), "insertion_nationale": nationale.meta(), "site_dauphine": site.meta()}
+            "metiers": metiers.meta(), "insertion_nationale": nationale.meta(), "annees_ouvertes": annees.meta(), "site_dauphine": site.meta()}
     # Construction dans un fichier provisoire : une base refusée par un contrôle bloquant ne prend jamais la place
     # de la base attendue (contrat 1 : « rejeté par construction », la construction s'arrête).
     provisoire = base.with_name(base.name + ".en_construction")
@@ -1366,6 +1372,7 @@ def main(argv: list[str] | None = None) -> int:
         fautes.update(controles_domaine.controler_tous(con))   # un lot par ligne de controles_lots.csv (L0), dont l'éco
         fautes.update({k: v[:5] for k, v in c.fautes_lot.items() if v})       # lot PASS/LAS : B31, bloc santé
         fautes.update({k: v[:5] for k, v in sites_universite.controler(con).items()})   # lot Dauphine
+        fautes.update(graphe_annees_ouvertes.controler(con))                              # vague 2, années ouvertes
         alarmes = constructeur_graphe.alarmes + rangement.alarmes + fil.alarmes + metiers.alarmes + alarmes
         if not refs.derive:
             fautes["T-DERIVE"] = [("référence de dérive absente : la construire par --ecrire-reference-derive",)]

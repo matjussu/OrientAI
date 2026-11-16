@@ -907,13 +907,16 @@ def controler(con: sqlite3.Connection, refs: References) -> tuple[dict[str, list
         # B17 : la règle du prédécesseur relie par construction un AUTRE diplôme (le SN pour un CIEL) ; elle sort de
         # T-COHERENCE et passe sous T-B17-OPTION, qui vérifie pour elle même lycée, CIEL, SN et même option. Lot insertion :
         # les deux règles du jeu CFA (fiches sans clé fine) en sortent aussi et passent sous T-APPRENTISSAGE et T-B17-OPTION.
+        # Vague 2 (ordre 2026-11-16-1340) : les années ouvertes (règle sise_annees_ouvertes) relient au grain de la
+        # mention, pas de la clé fine ; elles sortent aussi de T-COHERENCE et passent sous T-ANNEES
+        # (src/collect/graphe_annees_ouvertes.py), qui contrôle Paysage et mention.
         "T-COHERENCE": q(f"""SELECT l.de, l.vers, a.valeur, b.valeur FROM lien l
             JOIN noeud v ON v.noeud_id = l.vers AND v.type_noeud = 'diplome_etablissement'
             LEFT JOIN identifiant a ON a.noeud_id = l.de AND a.systeme = 'cle_fine'
             LEFT JOIN identifiant b ON b.noeud_id = l.vers AND b.systeme = 'libelle_officiel_norme'
             WHERE (l.statut = 'exact_code' OR (l.statut = 'valide' AND v.type_formation IN ({coherence})))
             AND l.regle_id NOT IN ('{RATTACHEMENT_PREDECESSEUR}', '{RATTACHEMENT_CFA}', '{RATTACHEMENT_CFA_PREDECESSEUR}',
-                                   '{RATTACHEMENT_INGENIEUR}')
+                                   '{RATTACHEMENT_INGENIEUR}', 'sise_annees_ouvertes')
             AND (a.valeur IS NULL OR b.valeur IS NULL OR a.valeur <> b.valeur OR NOT EXISTS (
                 SELECT 1 FROM identifiant x JOIN identifiant y ON y.noeud_id = l.vers AND y.systeme = x.systeme
                 AND y.valeur = x.valeur WHERE x.noeud_id = l.de
