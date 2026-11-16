@@ -146,6 +146,23 @@ def avis() -> list[dict]:
             for n, i, var, f, t in lignes]
 
 
+def introuvables() -> list[dict]:
+    """Section 6.1 : le relais reçoit 404 TOUR_INCONNU ; ce qu'il fait selon la ligne `tours` de (sujet, tour_cle)."""
+    return [
+        {"nom": "I1 aucune ligne", "ligne": None, "attendu": {"action": "rien"}},
+        {"nom": "I2 tour lancé, moteur redémarré pendant le tour", "ligne": {"etat": "lance"}, "attendu": {"action": "solder_en_panne"}},
+        {"nom": "I3 tour réservé, jamais lancé", "ligne": {"etat": "reserve"}, "attendu": {"action": "solder_en_panne"}},
+        {"nom": "I4 fini et compté, jamais cédé", "ligne": {"etat": "solde", "commercial": 1, "texte_envoye": False, "rendue_introuvable_le": None},
+         "attendu": {"action": "rendre_la_question"}},
+        {"nom": "I5 fini et lu", "ligne": {"etat": "solde", "commercial": 1, "texte_envoye": True, "rendue_introuvable_le": None},
+         "attendu": {"action": "rien"}},
+        {"nom": "I6 déjà rendue (deuxième reprise introuvable)", "ligne": {"etat": "solde", "commercial": 1, "texte_envoye": False,
+         "rendue_introuvable_le": "2026-11-16T12:00:00Z"}, "attendu": {"action": "rien"}},
+        {"nom": "I7 non comptée (arrêtée, panne, détresse)", "ligne": {"etat": "solde", "commercial": 0, "texte_envoye": False,
+         "rendue_introuvable_le": None}, "attendu": {"action": "rien"}},
+    ]
+
+
 def main() -> None:
     v = {
         "_": "Vecteurs du contrat de reprise (docs/reprise/CONTRACT.md). Produits par gen_vecteurs_reprise.py, jamais tapés.",
@@ -157,10 +174,11 @@ def main() -> None:
         "etats_reprise": etats_reprise(),
         "lectures": lectures(),
         "avis": avis(),
+        "introuvables": introuvables(),
     }
     sortie = Path(__file__).with_name("CONTRACT-vecteurs.json")
     sortie.write_text(json.dumps(v, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"{sortie} : {len(v['billets'])} billets, {len(v['etats_reprise'])} états, {len(v['lectures'])} lectures, {len(v['avis'])} avis")
+    print(f"{sortie} : {len(v['billets'])} billets, {len(v['etats_reprise'])} états, {len(v['lectures'])} lectures, {len(v['avis'])} avis, {len(v['introuvables'])} introuvables")
 
 
 if __name__ == "__main__":

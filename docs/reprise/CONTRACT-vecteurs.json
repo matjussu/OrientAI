@@ -668,5 +668,80 @@
         "cout": 1
       }
     }
+  ],
+  "introuvables": [
+    {
+      "nom": "I1 aucune ligne",
+      "ligne": null,
+      "attendu": {
+        "action": "rien"
+      }
+    },
+    {
+      "nom": "I2 tour lancé, moteur redémarré pendant le tour",
+      "ligne": {
+        "etat": "lance"
+      },
+      "attendu": {
+        "action": "solder_en_panne"
+      }
+    },
+    {
+      "nom": "I3 tour réservé, jamais lancé",
+      "ligne": {
+        "etat": "reserve"
+      },
+      "attendu": {
+        "action": "solder_en_panne"
+      }
+    },
+    {
+      "nom": "I4 fini et compté, jamais cédé",
+      "ligne": {
+        "etat": "solde",
+        "commercial": 1,
+        "texte_envoye": false,
+        "rendue_introuvable_le": null
+      },
+      "attendu": {
+        "action": "rendre_la_question"
+      }
+    },
+    {
+      "nom": "I5 fini et lu",
+      "ligne": {
+        "etat": "solde",
+        "commercial": 1,
+        "texte_envoye": true,
+        "rendue_introuvable_le": null
+      },
+      "attendu": {
+        "action": "rien"
+      }
+    },
+    {
+      "nom": "I6 déjà rendue (deuxième reprise introuvable)",
+      "ligne": {
+        "etat": "solde",
+        "commercial": 1,
+        "texte_envoye": false,
+        "rendue_introuvable_le": "2026-11-16T12:00:00Z"
+      },
+      "attendu": {
+        "action": "rien"
+      }
+    },
+    {
+      "nom": "I7 non comptée (arrêtée, panne, détresse)",
+      "ligne": {
+        "etat": "solde",
+        "commercial": 0,
+        "texte_envoye": false,
+        "rendue_introuvable_le": null
+      },
+      "attendu": {
+        "action": "rien"
+      }
+    }
   ]
 }

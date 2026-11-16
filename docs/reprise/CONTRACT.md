@@ -1,6 +1,6 @@
 # Contrat site-moteur : la réponse ne se perd plus (reprise d'un tour)
 
-Version 0.1, 16/11/2026, Claudette 1, ordre 2026-11-16-1105. **Proposition : rien n'est codé avant le go de Matteo.**
+Version 0.2, 16/11/2026, Claudette 1, ordre 2026-11-16-1105 (v0.2 : réponse introuvable après un redémarrage, section 6.1, réserve de Jarvis). **Proposition : rien n'est codé avant le go de Matteo.**
 Copie à l'octet dans les deux dépôts : moteur `docs/reprise/`, site `docs/reponse-retrouvee/`. Mêmes vecteurs :
 `CONTRACT-vecteurs.json`, produits par `gen_vecteurs_reprise.py`, jamais tapés à la main.
 Mesure qui motive le contrat : `docs/reponse-retrouvee/PHASE1-MESURE.md` du site (16/11, `3b88763`).
@@ -27,14 +27,14 @@ Ce qui ne change pas :
 
 Ordre d'allumage : moteur déployé en `off`, site déployé en `on`, puis moteur passé en `on`. Un site allumé devant un moteur en
 `off` reçoit des 404 de reprise, et montre « réponse non retrouvée » (section 7.4) au lieu de « Connexion perdue ». À aucun moment
-une question n'est comptée sans que la réponse puisse être retrouvée.
+une question ne reste comptée sans que sa réponse ait pu être retrouvée (section 6.1).
 
 ## 3. Moteur : production et lecture
 
 - **Producteur.** Un par tour, lancé avec le tour (`lancer`). Il fait ce que fait aujourd'hui `flux` (étapes, échéance de la route, `sources`, `formations`, `token`, `done` ou `error` ou `mur`, journal du tour), mais il range chaque trame dans `tour.trames` au lieu de la céder. Il ne dépend d'aucun lecteur. Il pose `tour.fin` à la fin : `normale`, `aide_seule`, `erreur` ou `mur`. Les keepalive ne sont pas rangés.
 - **Lecteur.** Un par flux ouvert (premier envoi ou reprise). Il cède les trames rangées depuis l'index 0, puis attend les suivantes, avec un keepalive toutes les `HEARTBEAT_S` sans trame neuve. Il s'arrête après la trame terminale. Quand il cède la trame `token`, il pose `tour.texte_envoye = True` (même sens qu'aujourd'hui : la trame est partie vers l'élève). Un lecteur qui se ferme ne touche ni au producteur ni au fil.
 - **Plusieurs lecteurs** d'un même tour reçoivent les mêmes trames, dans le même ordre (deux onglets, une reprise pendant que le premier flux vit encore).
-- **Garde.** Un tour reste lisible `ORIENTIA_REPRISE_GARDE_S` après la fin de son producteur, 7 200 s par défaut, c'est-à-dire la durée de la mémoire des conversations (`memoire_ttl_s`). La purge est paresseuse, à chaque ouverture de lecteur. Un redémarrage oublie tout, comme la mémoire des conversations.
+- **Garde.** Un tour reste lisible `ORIENTIA_REPRISE_GARDE_S` après la fin de son producteur, 7 200 s par défaut, c'est-à-dire la durée de la mémoire des conversations (`memoire_ttl_s`). La purge est paresseuse, à chaque ouverture de lecteur. Un redémarrage (mise en prod, panne) oublie tout, comme la mémoire des conversations : les réponses en attente sont perdues, et le site les rend (section 6.1).
 - **Journal.** La ligne de tour est écrite par le producteur, une seule fois, à la fin réelle. Les événements `flux_quitte_avant_la_fin_du_tour` et `fin_apres_le_flux` disparaissent. Ils sont remplacés par `lecteur_ferme_avant_la_fin` (request_id, index de la dernière trame cédée) et par `reprise_ouverte` (request_id, nombre de trames rejouées).
 
 ## 4. Routes du moteur
@@ -93,6 +93,21 @@ La règle du site (`solde`, compteur.ts) ne change dans aucun des deux cas.
   - Aucune réservation et aucun décompte. Les codes du moteur passent tels quels (404 `TOUR_INCONNU`, 404 `REPRISE_COUPEE`).
   - Comptes fermés ou sans secrets : 404 `REPRISE_COUPEE` sans appel.
 - `POST /api/v1/ask/arret`, corps `{conversation_id, tour_cle}` : même calcul, billet `usage: "arret"`, relaie `/v2/answer/arret`, rend 204.
+### 6.1 Réponse introuvable : la question est rendue
+
+Le moteur rend 404 `TOUR_INCONNU` pour un tour qu'il a oublié : redémarrage pendant ou après le tour, garde passée. Le relais regarde alors la ligne `tours` de (sujet, `tour_cle`), une seule fois par tour :
+
+| Ligne `tours` | Ce que fait le relais |
+|---|---|
+| absente (comptes fermés, ou tour jamais réservé) | rien |
+| `reserve` ou `lance` (moteur redémarré pendant le tour, aucun avis ne viendra) | la solde en panne tout de suite, comme le solde de panne des 10 minutes : la question est rendue |
+| `solde`, `commercial` = 1 et `texte_envoye` = faux (réponse finie, jamais cédée à l'élève) | rend la question (`quotas` moins 1, plafonds du visiteur moins 1), pose `rendue_introuvable_le` |
+| `solde` avec `texte_envoye` = vrai, ou déjà rendue | rien : la réponse a été lue, ou la question est déjà rendue |
+
+Il faut deux colonnes nouvelles dans `tours` (migration du lot S2) : `texte_envoye` (boolean, de l'avis, faux s'il est absent) et `rendue_introuvable_le` (timestamptz).
+
+Limite assumée : une réponse lue dans un autre onglet par le flux d'origine porte `texte_envoye` = vrai et n'est pas rendue. Une réponse lue seulement par une reprise après l'avis (choix A) garde `texte_envoye` = faux : si elle devient ensuite introuvable sur un autre appareil, elle est rendue. Ce cas joue en faveur de l'élève.
+
 - Un tiers ne peut rien reprendre : le `tour_id` se calcule avec le secret du sujet, à partir de l'identité de l'appel. Une `tour_cle` volée ne sert à rien sous une autre identité. **Limite assumée** : un visiteur sans cookie dont l'adresse change (téléphone qui passe du Wi-Fi à la 4G) a un autre sujet, et sa reprise rend `TOUR_INCONNU`.
 
 ## 7. Site : client
@@ -110,7 +125,7 @@ La règle du site (`solde`, compteur.ts) ne change dans aucun des deux cas.
    - connexion fermée : reprise au retour au premier plan ;
    - onglet rechargé : reprise à l'ouverture.
 4. **Issues.**
-   - 404 `TOUR_INCONNU` : la question est marquée `introuvable`, ligne « Cette réponse n'a pas pu être retrouvée. », bouton « Reposer la question » (un tour neuf, une nouvelle `tour_cle`).
+   - 404 `TOUR_INCONNU` : la question est marquée `introuvable`, ligne « Cette réponse n'a pas pu être retrouvée. Cette question ne compte pas. », bouton « Reposer la question » (un tour neuf, une nouvelle `tour_cle`). Jamais « Connexion perdue » dans ce cas.
    - 404 `REPRISE_COUPEE` : même ligne.
    - Coupure du réseau : « Connexion perdue. La réponse s'affichera au retour du réseau. », sans bouton, effacée dès que la reprise reçoit une trame.
 5. **Deux onglets.** Un seul onglet lit un tour à la fois : verrou du navigateur `navigator.locks` nommé `clairiere-tour:<tour_cle>`. L'autre onglet montre l'attente, et la réponse arrive par la synchronisation du stockage qui existe déjà. Si l'onglet qui lisait se ferme, le verrou se libère et l'autre reprend. La réponse se range une fois par `tour_id` (une deuxième écriture du même tour est ignorée).
@@ -123,7 +138,8 @@ La règle du site (`solde`, compteur.ts) ne change dans aucun des deux cas.
 - `billets` : billets de reprise et d'arrêt signés, et leurs refus ;
 - `reprise` : réponses de la route selon l'état du tour ;
 - `lecture` : suites de trames rejouées ;
-- `avis` : `fin` et `texte_envoye` selon le départ, l'arrêt et l'interrupteur, avec le solde du site attendu.
+- `avis` : `fin` et `texte_envoye` selon le départ, l'arrêt et l'interrupteur, avec le solde du site attendu ;
+- `introuvables` : ce que fait le relais d'un 404 `TOUR_INCONNU` selon la ligne `tours` (section 6.1).
 
 Le moteur les rejoue dans `tests/api/test_reprise.py`, le site dans `src/lib/reprise/__tests__/vecteurs.test.ts`. Le billet de reprise du site est
 vérifié par le vérificateur du moteur : c'est le croisement des deux côtés.
