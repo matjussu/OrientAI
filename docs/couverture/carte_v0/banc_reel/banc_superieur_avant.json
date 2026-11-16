@@ -1,0 +1,519 @@
+{
+ "meta": {
+  "source": "docs/couverture/carte_v0/banc_a_sec/questions.json (commit dc15f261, sha 10ef1ed07d1b)",
+  "ordre": "2026-11-16-1340, ajout du banc avant (Matteo 15549)",
+  "questions": 30
+ },
+ "items": [
+  {
+   "id": "Q01",
+   "persona": "etudiant_superieur",
+   "famille": "licence",
+   "tags": [
+    "licence"
+   ],
+   "turns": [
+    "Je suis en L1 de psycho à Lyon 2, je veux me réorienter en L2 d'éco l'an prochain : c'est possible, et où ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "entrées en L2 (capacités, conditions) par université",
+    "a_sec": "non",
+    "preuve_a_sec": "entrées en L2 en base : 0 ; aucun champ de capacité en L2 ([])"
+   }
+  },
+  {
+   "id": "Q02",
+   "persona": "etudiant_superieur",
+   "famille": "licence",
+   "tags": [
+    "licence"
+   ],
+   "turns": [
+    "Après une licence d'informatique, quels masters je peux faire ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "mentions de master compatibles avec la mention de licence",
+    "a_sec": "oui",
+    "preuve_a_sec": "liens licence vers master compatibles depuis une mention d'informatique : 305 ; mentions de licence ayant des compatibilités : 85"
+   }
+  },
+  {
+   "id": "Q03",
+   "persona": "etudiant_superieur",
+   "famille": "licence",
+   "tags": [
+    "licence"
+   ],
+   "turns": [
+    "Quelles licences pro en alternance en logistique près de Lille ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "fiches de licence professionnelle, en apprentissage, localisées",
+    "a_sec": "non",
+    "preuve_a_sec": "fiches de licence pro en base : 4 (Onisep en recense 819, voir compare_onisep.json)"
+   }
+  },
+  {
+   "id": "Q04",
+   "persona": "etudiant_superieur",
+   "famille": "licence",
+   "tags": [
+    "licence"
+   ],
+   "turns": [
+    "Je suis en BTS SIO, je peux entrer en L3 informatique ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "passerelle BTS vers L3 (conditions, établissements)",
+    "a_sec": "non",
+    "preuve_a_sec": "aucun lien BTS vers licence, aucune entrée en L3 hors Dauphine ; liens poursuite partant d'un BTS : 0"
+   }
+  },
+  {
+   "id": "Q05",
+   "persona": "etudiant_superieur",
+   "famille": "licence",
+   "tags": [
+    "licence"
+   ],
+   "turns": [
+    "Quel est le taux de réussite en licence de droit à Assas ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "réussite en licence par formation",
+    "a_sec": "non",
+    "preuve_a_sec": "indicateurs de réussite par formation : ['effectif_cohorte_national'] (réussite santé nationale seulement)"
+   }
+  },
+  {
+   "id": "Q06",
+   "persona": "etudiant_superieur",
+   "famille": "licence",
+   "tags": [
+    "licence"
+   ],
+   "turns": [
+    "Après une licence de lettres, quels métiers et quel salaire ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "métiers et salaire liés à la licence de lettres",
+    "a_sec": "partiel",
+    "preuve_a_sec": "licences de lettres : 165 ; avec salaire médian : 68 ; avec métier par le diplôme national : 160"
+   }
+  },
+  {
+   "id": "Q07",
+   "persona": "etudiant_superieur",
+   "famille": "master",
+   "tags": [
+    "master"
+   ],
+   "turns": [
+    "Quels masters de finance à Paris, et sont-ils sélectifs ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "masters localisés avec candidats, places, propositions",
+    "a_sec": "oui",
+    "preuve_a_sec": "masters de finance à Paris : 14 ; avec candidats et propositions : 14"
+   }
+  },
+  {
+   "id": "Q08",
+   "persona": "etudiant_superieur",
+   "famille": "master",
+   "tags": [
+    "master"
+   ],
+   "turns": [
+    "Je suis en M1, je peux entrer directement en M2 d'un autre master ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "entrées en M2 (capacités, conditions)",
+    "a_sec": "non",
+    "preuve_a_sec": "entrées en M2 en base : 31 (Dauphine seulement)"
+   }
+  },
+  {
+   "id": "Q09",
+   "persona": "etudiant_superieur",
+   "famille": "master",
+   "tags": [
+    "master"
+   ],
+   "turns": [
+    "Que gagne-t-on 30 mois après un master MIAGE ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "salaire InserSup du master MIAGE",
+    "a_sec": "oui",
+    "preuve_a_sec": "masters MIAGE : 39 ; avec salaire médian InserSup : 37"
+   }
+  },
+  {
+   "id": "Q10",
+   "persona": "etudiant_superieur",
+   "famille": "alternance",
+   "tags": [
+    "alternance"
+   ],
+   "turns": [
+    "Un master en alternance en data à Lyon ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "masters en apprentissage, localisés",
+    "a_sec": "partiel",
+    "preuve_a_sec": "masters en apprentissage, données, Rhône : 0 ; masters d'informatique en apprentissage dans le Rhône : 4, dont sans parcours nommé : 3"
+   }
+  },
+  {
+   "id": "Q11",
+   "persona": "etudiant_superieur",
+   "famille": "prepa",
+   "tags": [
+    "prepa"
+   ],
+   "turns": [
+    "En PC à Lyon, quelles écoles je peux viser et combien d'élèves y entrent ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "intégrations par école pour la filière PC",
+    "a_sec": "non",
+    "preuve_a_sec": "filières avec intégrations par école : ['MP', 'MPI', 'PSI']"
+   }
+  },
+  {
+   "id": "Q12",
+   "persona": "etudiant_superieur",
+   "famille": "prepa",
+   "tags": [
+    "prepa"
+   ],
+   "turns": [
+    "Je suis en ECG : quelles écoles de commerce passent par la BCE, combien de places ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "écoles de la BCE, places",
+    "a_sec": "non",
+    "preuve_a_sec": "mentions de la BCE dans la chaîne des prépas : 0 ; aucune école de commerce ni place"
+   }
+  },
+  {
+   "id": "Q13",
+   "persona": "etudiant_superieur",
+   "famille": "prepa",
+   "tags": [
+    "prepa"
+   ],
+   "turns": [
+    "En MPSI, quels concours je passerai ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "banques de concours de la filière",
+    "a_sec": "oui",
+    "preuve_a_sec": "banques de la filière scientifique : « Les concours de la filière scientifique s’organisent en 8 grands concours communs ou banques d’épreuves : banques X-ENS ... »"
+   }
+  },
+  {
+   "id": "Q14",
+   "persona": "etudiant_superieur",
+   "famille": "prepa",
+   "tags": [
+    "prepa"
+   ],
+   "turns": [
+    "Si je rate les concours en MP, je peux aller en L3 ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "règle de poursuite à l'université après prépa",
+    "a_sec": "oui",
+    "preuve_a_sec": "règle ministérielle : « Le cursus de deux ans, ou trois en cas de redoublement de la seconde année, n’est pas diplômant, mais, dans la... »"
+   }
+  },
+  {
+   "id": "Q15",
+   "persona": "etudiant_superieur",
+   "famille": "admissions_paralleles",
+   "tags": [
+    "admissions_paralleles"
+   ],
+   "turns": [
+    "Après un BUT GEA, comment entrer en école de commerce en admission parallèle ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "concours Passerelle, Tremplin, AST : écoles, places, conditions",
+    "a_sec": "non",
+    "preuve_a_sec": "champs d'admission parallèle hors santé : []"
+   }
+  },
+  {
+   "id": "Q16",
+   "persona": "etudiant_superieur",
+   "famille": "admissions_paralleles",
+   "tags": [
+    "admissions_paralleles"
+   ],
+   "turns": [
+    "Après un BTS, quelles écoles d'ingénieurs recrutent sur titre ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "admission sur titre des écoles d'ingénieurs",
+    "a_sec": "non",
+    "preuve_a_sec": "aucune entrée post-bac+2 dans une école d'ingénieurs en base ; les 585 fiches d'écoles d'ingénieurs sont des entrées post-bac de Parcoursup"
+   }
+  },
+  {
+   "id": "Q17",
+   "persona": "etudiant_superieur",
+   "famille": "ecoles_reconnues",
+   "tags": [
+    "ecoles_reconnues"
+   ],
+   "turns": [
+    "Epitech, c'est reconnu par l'État ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "nature du diplôme d'Epitech (RNCP, visa, grade)",
+    "a_sec": "non",
+    "preuve_a_sec": "fiches Epitech : 0 ; la nature du diplôme (titre RNCP) est dans Onisep, pas en base"
+   }
+  },
+  {
+   "id": "Q18",
+   "persona": "etudiant_superieur",
+   "famille": "ecoles_reconnues",
+   "tags": [
+    "ecoles_reconnues"
+   ],
+   "turns": [
+    "Le bachelor de l'ESSEC donne-t-il le grade de licence, et combien il coûte ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "grade et coût du bachelor ESSEC",
+    "a_sec": "partiel",
+    "preuve_a_sec": "fiches ESSEC : 5 ; avec coût : 0 ; champ de grade ou visa : aucun"
+   }
+  },
+  {
+   "id": "Q19",
+   "persona": "etudiant_superieur",
+   "famille": "ecoles_reconnues",
+   "tags": [
+    "ecoles_reconnues"
+   ],
+   "turns": [
+    "Quelles écoles d'architecture, et comment y entrer ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "fiches des ENSA, accès",
+    "a_sec": "partiel",
+    "preuve_a_sec": "fiches des écoles nationales supérieures d'architecture en base : 3 ; formations d'architecture et de paysage au catalogue Parcoursup 2025 : 43"
+   }
+  },
+  {
+   "id": "Q20",
+   "persona": "etudiant_superieur",
+   "famille": "ecoles_reconnues",
+   "tags": [
+    "ecoles_reconnues"
+   ],
+   "turns": [
+    "Un mastère spécialisé, ça vaut un master ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "définition du MS (label CGE) contre diplôme national de master",
+    "a_sec": "non",
+    "preuve_a_sec": "concepts en base : ['reforme_sante_2027'] ; aucun sur MS ou MSc"
+   }
+  },
+  {
+   "id": "Q21",
+   "persona": "etudiant_superieur",
+   "famille": "alternance",
+   "tags": [
+    "alternance"
+   ],
+   "turns": [
+    "BTS MCO en alternance à Nantes : où, et quel taux d'emploi ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "BTS MCO en apprentissage localisés, insertion InserJeunes CFA",
+    "a_sec": "partiel",
+    "preuve_a_sec": "BTS MCO en apprentissage, Loire-Atlantique : 26 ; avec taux d'emploi : 6"
+   }
+  },
+  {
+   "id": "Q22",
+   "persona": "etudiant_superieur",
+   "famille": "alternance",
+   "tags": [
+    "alternance"
+   ],
+   "turns": [
+    "Quel est le rythme de l'alternance en BUT informatique à Bordeaux ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "rythme d'alternance par formation",
+    "a_sec": "non",
+    "preuve_a_sec": "champs de rythme : aucun (seulement « existe en alternance »)"
+   }
+  },
+  {
+   "id": "Q23",
+   "persona": "etudiant_superieur",
+   "famille": "metiers_sens1",
+   "tags": [
+    "metiers_sens1"
+   ],
+   "turns": [
+    "Je veux devenir ingénieur du son, quelles études ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "métier vers formations",
+    "a_sec": "oui",
+    "preuve_a_sec": "métier : ['met:MET.585'] ; diplômes nationaux qui y mènent : 2 ; fiches : 21"
+   }
+  },
+  {
+   "id": "Q24",
+   "persona": "etudiant_superieur",
+   "famille": "metiers_sens1",
+   "tags": [
+    "metiers_sens1"
+   ],
+   "turns": [
+    "Je veux devenir avocat, quel parcours ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "chaîne de procédure du métier d'avocat",
+    "a_sec": "oui",
+    "preuve_a_sec": "chaîne du droit : mentions « avocat » : 8, « CRFPA » : 4"
+   }
+  },
+  {
+   "id": "Q25",
+   "persona": "etudiant_superieur",
+   "famille": "metiers_sens1",
+   "tags": [
+    "metiers_sens1"
+   ],
+   "turns": [
+    "Je veux devenir data scientist : quelles formations après le bac ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "métier vers formations",
+    "a_sec": "oui",
+    "preuve_a_sec": "métier : ['met:MET.512'] ; diplômes nationaux : 7 ; fiches atteintes : 191"
+   }
+  },
+  {
+   "id": "Q26",
+   "persona": "etudiant_superieur",
+   "famille": "metiers_sens1",
+   "tags": [
+    "metiers_sens1"
+   ],
+   "turns": [
+    "Je veux devenir ostéopathe, comment faire ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "écoles d'ostéopathie agréées",
+    "a_sec": "non",
+    "preuve_a_sec": "métier en base : aucun ; écoles d'ostéopathie : 0"
+   }
+  },
+  {
+   "id": "Q27",
+   "persona": "etudiant_superieur",
+   "famille": "metiers_sens1",
+   "tags": [
+    "metiers_sens1"
+   ],
+   "turns": [
+    "Je veux être expert-comptable, quel chemin ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "DCG, DSCG, DEC",
+    "a_sec": "partiel",
+    "preuve_a_sec": "métier en base : ['met:MET.7772'] ; fiches DCG : 200 ; DSCG et DEC (bac+5, bac+8) : 0"
+   }
+  },
+  {
+   "id": "Q28",
+   "persona": "etudiant_superieur",
+   "famille": "metiers_sens2",
+   "tags": [
+    "metiers_sens2"
+   ],
+   "turns": [
+    "Après un BUT informatique, quels métiers et quel salaire ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "métiers et salaire du BUT informatique",
+    "a_sec": "partiel",
+    "preuve_a_sec": "BUT informatique : 115 ; avec salaire médian : 42 ; avec taux d'emploi de l'établissement : 42 ; avec chiffre national de la mention : 115"
+   }
+  },
+  {
+   "id": "Q29",
+   "persona": "etudiant_superieur",
+   "famille": "metiers_perspectives",
+   "tags": [
+    "metiers_perspectives"
+   ],
+   "turns": [
+    "Le métier de développeur recrute-t-il encore d'ici 2030 ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "perspectives de recrutement par métier (DARES Métiers 2030)",
+    "a_sec": "non",
+    "preuve_a_sec": "faits du métier développeur informatique : ['competences_metier', 'niveau_acces_metier', 'voie_acces_metier'] (aucune perspective : DARES Métiers 2030 n'est pas branché)"
+   }
+  },
+  {
+   "id": "Q30",
+   "persona": "etudiant_superieur",
+   "famille": "metiers_salaire",
+   "tags": [
+    "metiers_salaire"
+   ],
+   "turns": [
+    "Combien gagne un infirmier en début de carrière ?"
+   ],
+   "domaine": "superieur_avant",
+   "attendus": {
+    "fait": "salaire de début de carrière par métier",
+    "a_sec": "non",
+    "preuve_a_sec": "faits du métier infirmier : ['competences_metier', 'niveau_acces_metier', 'voie_acces_metier'] (aucun salaire)"
+   }
+  }
+ ]
+}

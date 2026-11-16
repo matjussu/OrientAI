@@ -70,8 +70,11 @@ TRACE_PRESENTS = ("outils", "phrases_retirees", "garantie_metiers", "garantie_ad
                   "garantie_suites", "plafond_atteint", "date_du_jour")
 
 
-def manques_lanceur(tours: list[dict]) -> list[str]:
-    """Ce qui manque aux tours d'une conversation jouée par le lanceur commun (vide : rien ne manque)."""
+def manques_lanceur(tours: list[dict], trace_v2: bool = True) -> list[str]:
+    """Ce qui manque aux tours d'une conversation jouée par le lanceur commun (vide : rien ne manque). `trace_v2` : les
+    champs de trace du cerveau v2 sont exigés ; faux pour une version qui n'a pas ce cerveau (ChatGPT, la prod v1), dont
+    la trace n'en porte aucun : le 16/11, la 1re conversation de `chatgpt` a été arrêtée à tort sur ces seuls champs
+    (banc supérieur avant, 0,045 USD), réponse, usage et coût facturé étant là."""
     if not tours:
         return ["aucun tour écrit"]
     out = []
@@ -85,9 +88,10 @@ def manques_lanceur(tours: list[dict]) -> list[str]:
         tr = t.get("trace") or {}
         if not tr:
             out.append(f"{q} : trace vide")
-        out += [f"{q} : trace.{k} absent" for k in TRACE_PRESENTS if tr and k not in tr]
-        if tr and not tr.get("appels_modele") and not tr.get("echeance"):     # échéance : voir `manques`
-            out.append(f"{q} : trace.appels_modele vide")
+        if trace_v2:
+            out += [f"{q} : trace.{k} absent" for k in TRACE_PRESENTS if tr and k not in tr]
+            if tr and not tr.get("appels_modele") and not tr.get("echeance"):     # échéance : voir `manques`
+                out.append(f"{q} : trace.appels_modele vide")
         if not t.get("usage"):
             out.append(f"{q} : usage vide")
         if "cout_facture_usd" not in t:

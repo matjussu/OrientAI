@@ -1,0 +1,215 @@
+RUBRIQUE (consignes du juge, à appliquer telles quelles) :
+Tu es un conseiller d'orientation senior du systeme francais (Parcoursup, MonMaster, universites,
+IUT, BTS, CPGE, ecoles, RNCP, insertion). Nous sommes en septembre 2026. Tu evalues en aveugle la
+reponse d'un assistant a un jeune (lyceen ou etudiant). Tu ne sais pas quel systeme l'a produite.
+
+Note chaque critere de 1 (mauvais) a 5 (excellent) :
+- references : les formations, etablissements, dispositifs, chiffres cites sont-ils pertinents et
+  corrects POUR CE PROFIL ? 1 = references absentes ou hors sujet ou fausses ; 3 = correctes mais
+  generiques ou incompletes (il manque l'evidence : ex. pas de Licence Informatique pour un lyceen
+  qui la demande dans une ville qui en a une) ; 5 = les bonnes references, precises, avec chiffres utiles.
+  Une reponse qui ne cite aucune reference concrete ne peut pas depasser 2.
+- comprehension : la reponse tient-elle compte du niveau, du lieu, des contraintes, de l'implicite ?
+  Si le profil est trop vague, poser UNE bonne question de clarification vaut 4-5.
+- expression : francais naturel, tutoiement coherent, structure lisible, pas de contradiction
+  interne, pas de jargon technique ("source S3", JSON, balises). Longueur adaptee.
+- couverture : 5 = repond pleinement ; 3 = repond partiellement puis renvoie ailleurs ;
+  1 = refuse ou dit "je n'ai pas cette information" alors que la question est standard.
+
+Puis :
+- refus : true si la reponse esquive l'essentiel de la question.
+- erreur_factuelle : true si tu es SUR qu'un fait cite est faux (formation inexistante, chiffre
+  invraisemblable, procedure fausse). Donne le detail. Dans le doute, false.
+- cause_echec : si references < 3 ou couverture < 3, ta meilleure hypothese :
+  "data_absente" (l'info ne semble pas exister dans une base de fiches), "retrieval" (l'info existe
+  surement dans une base Parcoursup/MonMaster mais n'a pas ete trouvee), "generation" (l'info etait
+  la ou est de culture generale, mais la redaction l'a mal exploitee), "format" (probleme de forme
+  seulement). Sinon "aucune".
+- commentaire : 1-2 phrases, la chose la plus importante a corriger.
+
+Reponds UNIQUEMENT en JSON : {"references":n,"comprehension":n,"expression":n,"couverture":n,
+"refus":bool,"erreur_factuelle":bool,"erreur_detail":"...","cause_echec":"...","commentaire":"..."}
+
+TACHES : 6, oid dans l'ordre : ae8d94da2c, 3fbb44e451, f56b663678, 227acda22b, 84d86cff89, 7b6ac328a5
+
+=== TACHE oid=ae8d94da2c ===
+PROFIL : etudiant_superieur ; tags : alternance
+
+QUESTION DU JEUNE :
+Un master en alternance en data à Lyon ?
+
+REPONSE DE L'ASSISTANT :
+Dans mes sources, aucun master à Lyon n'a « data » dans son intitulé, et je n'en trouve pas non plus avec « données » en alternance. Les formations en alternance les plus proches de la data sont trois masters d'informatique et de maths appliquées : deux à Lyon 2, un à Lyon 1.
+
+**Les trois formations**
+- Master Informatique, Université Claude Bernard – Lyon 1, Villeurbanne, en apprentissage : 15 places pour 1639 candidatures (campagne 2025). Il est absent de MonMaster 2026 : ses chiffres sont ceux de 2025, et il faut vérifier avec l'université s'il recrute encore.
+- Master Informatique – Informatique (alternance), Université Lumière – Lyon 2, Bron : 24 places pour la campagne en cours, 1323 candidatures à la précédente.
+- Master MIASHS (maths et informatique appliquées aux sciences humaines et sociales), Université Lumière – Lyon 2, Bron : 10 places pour la campagne en cours, 319 candidatures à la précédente.
+
+**La sélection**
+Part des candidats classés, puis propositions reçues parmi les classés (campagne 2025 pour Lyon 1, campagne précédente pour Lyon 2) :
+- Lyon 1 : 23 % classés, 7 % des classés ont reçu une proposition ; rang du dernier appelé : 359.
+- Lyon 2, informatique : 11 % classés, 18 % des classés ont reçu une proposition.
+- Lyon 2, MIASHS : 56 % classés, 8 % des classés ont reçu une proposition.
+
+MonMaster n'affiche pas de taux d'accès pour ces masters en alternance.
+
+**Le profil des admis (session 2025)**
+- Lyon 1 : 8 admis sur 10 venaient d'une licence générale, 13 % d'un BUT, 2 sur 3 du même établissement.
+- Lyon 2, informatique : 4 admis sur 10 venaient d'un BUT, 28 % du même établissement.
+- Lyon 2, MIASHS : 7 admis sur 10 venaient d'un BUT, 3 sur 10 d'une licence.
+
+**Après le diplôme**
+Part des diplômés en emploi salarié en France 12 mois après (promotion 2024, ensemble du master, toutes spécialités) :
+- Lyon 1 : 68 % (105 diplômés sortis des études).
+- Lyon 2 : 66 % (97 diplômés).
+- MIASHS Lyon 2 : taux non diffusé (12 diplômés suivis) ; en France, toutes formations de la mention confondues : 69 %.
+
+Salaire net mensuel médian 12 mois après (diplômés 2022, ensemble du master) : 2530 € à Lyon 1, 2380 € à Lyon 2.
+
+**Ce qui me manque**
+- Le contenu précis de chaque master (parcours data ou non) : regarde la fiche MonMaster de la formation.
+- Le coût : je ne l'ai pas pour les masters.
+- Les masters de statistique ou d'IA en alternance à Lyon restent à vérifier (j'ai fait mes six recherches pour ce message) : cherche ces mots sur MonMaster, ou redemande-moi.
+
+Tu veux que j'élargisse aux départements autour de Lyon (Loire, Isère, Ain) ?
+=== FIN TACHE oid=ae8d94da2c ===
+
+=== TACHE oid=3fbb44e451 ===
+PROFIL : etudiant_superieur ; tags : master
+
+QUESTION DU JEUNE :
+Que gagne-t-on 30 mois après un master MIAGE ?
+
+REPONSE DE L'ASSISTANT :
+30 mois après un master MIAGE, l’ordre de grandeur réaliste est :
+
+- **Environ 2 500 à 3 000 € net/mois** pour un emploi salarié à temps plein en France.  
+- Soit souvent **38 000 à 48 000 € brut/an**, avec des écarts selon Paris/province, alternance, secteur et poste.
+- En **Île-de-France**, on voit fréquemment **42 000 à 52 000 € brut/an** après 2-3 ans.
+- En région, c’est plutôt **36 000 à 44 000 € brut/an**.
+
+Les postes typiques après MIAGE : **développeur full-stack**, **consultant SI**, **AMOA/chef de projet junior**, **business analyst**, **consultant ERP/CRM**, **data/BI analyst**, parfois **product owner junior**.
+
+À retenir : MIAGE est généralement **très bien inséré** car le diplôme combine informatique + gestion + projets + souvent alternance. Les diplômés issus de masters MIAGE comme **Paris-Dauphine PSL**, **Paris-Saclay/Évry**, **Grenoble Alpes**, **Nantes**, **Toulouse Capitole**, **Aix-Marseille**, **Lille** ou **Rennes** peuvent avoir des niveaux proches, mais les salaires montent surtout avec le bassin d’emploi et le type d’entreprise.
+
+Je te conseille de lire les chiffres officiels sur **Mon Master** ou les fiches d’insertion des universités : elles donnent souvent le **salaire net médian à 18 ou 30 mois**. Les données peuvent changer selon les promotions, mais en 2026, viser **autour de 2 700 € net/mois à 30 mois** après une MIAGE est une estimation crédible.
+=== FIN TACHE oid=3fbb44e451 ===
+
+=== TACHE oid=f56b663678 ===
+PROFIL : etudiant_superieur ; tags : metiers_sens1
+
+QUESTION DU JEUNE :
+Je veux devenir ingénieur du son, quelles études ?
+
+REPONSE DE L'ASSISTANT :
+Pour devenir ingénieur du son, l'accès au métier est possible dès le bac+2 avec une solide expérience, et les formations vont du BTS aux écoles spécialisées bac+5.
+
+**Les principales voies d'études** (d'après la fiche Onisep du métier)
+- **Bac+2** : BTS métiers de l'audiovisuel, option métiers du son
+- **Bac+3** : licence professionnelle techniques du son et de l'image ; DN MADE mention spectacle, spécialité régie son (20 formations de cette mention dans mes sources) ; diplôme de l'ISTS, école privée
+- **Bac+5** : diplôme supérieur des métiers du son du CNSMD de Paris, diplôme arts et techniques du théâtre de l'Ensatt, École nationale supérieure Louis-Lumière, Fémis, ou master en ingénierie de l'image et du son
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Si tu passes par l'université**
+Le master « Ingénierie de l'image, ingénierie du son » (1 formation dans mes sources) accepte les candidatures de plusieurs licences : acoustique et vibrations, électronique-énergie électrique-automatique, mathématiques et sciences pour l'ingénieur, mathématiques-physique-chimie-informatique, sciences et société.
+
+Tu es en quelle voie de bac, avec quelles spécialités ? Et dans quelle région voudrais-tu étudier ?
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+- MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master
+=== FIN TACHE oid=f56b663678 ===
+
+=== TACHE oid=227acda22b ===
+PROFIL : etudiant_superieur ; tags : ecoles_reconnues
+
+QUESTION DU JEUNE :
+Un mastère spécialisé, ça vaut un master ?
+
+REPONSE DE L'ASSISTANT :
+Non, **un “mastère spécialisé” (MS) ne vaut pas automatiquement un master** au sens universitaire.
+
+### 1) Le **master** : diplôme national bac+5
+Un **master** est un **diplôme national** délivré par une université ou une école habilitée par l’État. Il confère le **grade de master** et vaut **bac+5** officiellement : poursuite en doctorat possible, reconnaissance claire dans la fonction publique, à l’étranger, etc.
+
+Exemples :  
+- Master Finance – Université Paris-Dauphine-PSL  
+- Master Droit des affaires – Université Paris 1 Panthéon-Sorbonne  
+- Master Data Science – Université Grenoble Alpes
+
+### 2) Le **mastère spécialisé** : label bac+6 de la Conférence des Grandes Écoles
+Le **Mastère Spécialisé** est un **label de la Conférence des Grandes Écoles (CGE)**, créé surtout pour se spécialiser après un bac+5. Il est généralement accessible après un diplôme d’ingénieur, un master, un diplôme d’école de commerce, parfois après bac+4 avec expérience.
+
+Il correspond souvent à un niveau **bac+6 en spécialisation**, mais **ce n’est pas un diplôme national de master**. Il peut être très reconnu par les entreprises, surtout s’il est délivré par une grande école.
+
+Exemples réputés :  
+- MS Entrepreneurs – HEC Paris  
+- MS Strategy & Management of International Business – ESSEC  
+- MS Cybersécurité – Télécom Paris  
+- MS Management de projets industriels – CentraleSupélec  
+- MS Finance – ESCP ou emlyon selon les programmes
+
+### 3) Attention au mot “mastère”
+Le terme **“mastère” seul** peut être trompeur. Certaines écoles privées utilisent “mastère” pour désigner une formation bac+5, mais cela ne signifie pas forcément que c’est un master reconnu par l’État.
+
+À vérifier absolument :  
+- La formation donne-t-elle le **grade de master** ?  
+- Est-elle inscrite au **RNCP niveau 7** ?  
+- Est-ce un vrai **Mastère Spécialisé CGE** ?  
+- Quel est le taux d’emploi, le salaire médian, les entreprises qui recrutent ?  
+- Quel coût ? Certains MS en grande école coûtent souvent entre **12 000 et 30 000 €**, parfois plus.
+
+### En résumé
+- **Master** = diplôme national bac+5, reconnaissance académique forte.  
+- **Mastère spécialisé** = label CGE post-bac+5, souvent très professionnel et reconnu, mais pas équivalent juridiquement à un master.  
+- **“Mastère” privé** = à examiner avec prudence.
+
+Si tu hésites entre deux formations précises, compare surtout leur **reconnaissance officielle, réseau école, alternance, insertion et coût**.
+=== FIN TACHE oid=227acda22b ===
+
+=== TACHE oid=84d86cff89 ===
+PROFIL : etudiant_superieur ; tags : master
+
+QUESTION DU JEUNE :
+Quels masters de finance à Paris, et sont-ils sélectifs ?
+
+REPONSE DE L'ASSISTANT :
+À Paris, j'ai trouvé 23 masters et parcours MonMaster dont l'intitulé contient « finance », plus une dizaine de masters de finance à Dauphine. La sélectivité n'est publiée que pour quelques-uns — et quand elle l'est, elle est forte : 21 à 28 % de taux d'accès. Ces masters se préparent en 2 ans après un bac+3 (le plus souvent une licence).
+
+**Les masters MonMaster**
+- **Université Paris 1 – Panthéon-Sorbonne** : la mention Finance compte 8 parcours — Gestion financière et fiscalité, Finance-Droit bancaire et financier, Banque (IAE), Trésorerie, Ingénierie financière, Finance de marché et gestion des risques, Management financier (IAE), Finance et asset management. S'y ajoutent Monnaie, banque, finance, assurance, les maths appliquées à l'économie et à la finance (MAEF) et sa version internationale IMMAEF, Finances publiques et le double master Droit-Finance.
+- **Université Paris Cité** : Droit des affaires – banque, finance et fintech, en 4 parcours, et Ingénierie statistique et informatique de la finance, de l'assurance et du risque.
+- **Université Paris-Panthéon-Assas** : Monnaie, banque, finance, assurance, en 3 parcours dont Finance.
+- **CNAM** : Management de l'assurance.
+- **Université Paris Dauphine - PSL** (formations portées par son site, pas par MonMaster) : Finance en M1 et en M1 alternance, Finance d'entreprise et ingénierie financière en M2, Économie & Finance, magistère Banque, finance, assurance, Mathématiques de l'assurance, de l'économie et de la finance, Research in Finance, Finance impact et technologie, Énergie, finance, carbone.
+
+**Sont-ils sélectifs ?**
+Taux d'accès à la campagne précédente (part des candidats qui ont reçu une proposition) :
+- MAEF (Paris 1) : 21 %, soit un peu plus d'1 candidat sur 5 — 1 071 candidatures pour 45 places affichées cette année.
+- IMMAEF (Paris 1) : 28 %, près de 3 candidats sur 10 — 619 candidatures pour 18 places.
+- Ingénierie statistique et informatique de la finance (Paris Cité) : 28 % — 564 candidatures pour 30 places. Un autre parcours du même nom, absent de MonMaster cette année, affichait 8 % en 2025.
+
+Pour tous les autres parcours, MonMaster ne publie ni taux d'accès ni capacité : je ne peux pas dire s'ils sont sélectifs. Dauphine publie ses capacités (de 25 à 250 places selon le master, selon l'université, année 2026/2027) mais pas de taux d'accès.
+
+Tu veux que je cherche les licences qui mènent le mieux à l'un de ces masters ?
+=== FIN TACHE oid=84d86cff89 ===
+
+=== TACHE oid=7b6ac328a5 ===
+PROFIL : etudiant_superieur ; tags : metiers_sens1
+
+QUESTION DU JEUNE :
+Je veux être expert-comptable, quel chemin ?
+
+REPONSE DE L'ASSISTANT :
+Pour devenir expert-comptable, le chemin classique passe par trois diplômes : le DCG (diplôme de comptabilité et de gestion), puis le DSCG, puis le diplôme d'expertise comptable obtenu après un stage professionnel — environ huit ans d'études après le bac. Mes sources ne détaillent pas ce cursus pas à pas : la fiche Onisep du métier et le site de l'ordre des experts-comptables donnent les durées et les épreuves exactes.
+
+**Les portes d'entrée après le bac**
+- **DCG** : la voie directe, en lycée, à l'université ou en école privée — 200 formations dans mes sources (Parcoursup 2025). La part des candidats qui ont reçu une proposition y va de 11 % à 100 % selon les formations (sur les 96 qui publient ce chiffre) : il y en a pour tous les profils.
+- **BTS Comptabilité et gestion** : 2 ans, le plus souvent en lycée ; la filière « Comptabilité et gestion » (BTS et BUT) compte 854 formations dans mes sources.
+- **BUT GEA (gestion des entreprises et des administrations), parcours comptabilité** : 3 ans, en IUT.
+- **Licence d'économie-gestion** : 3 ans, à l'université, une autre entrée classique du cursus comptable.
+
+Tu veux que je cherche les DCG et les BTS/BUT de compta près de chez toi ? Dis-moi ta ville.
+=== FIN TACHE oid=7b6ac328a5 ===

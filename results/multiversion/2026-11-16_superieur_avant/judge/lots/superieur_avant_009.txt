@@ -1,0 +1,297 @@
+RUBRIQUE (consignes du juge, à appliquer telles quelles) :
+Tu es un conseiller d'orientation senior du systeme francais (Parcoursup, MonMaster, universites,
+IUT, BTS, CPGE, ecoles, RNCP, insertion). Nous sommes en septembre 2026. Tu evalues en aveugle la
+reponse d'un assistant a un jeune (lyceen ou etudiant). Tu ne sais pas quel systeme l'a produite.
+
+Note chaque critere de 1 (mauvais) a 5 (excellent) :
+- references : les formations, etablissements, dispositifs, chiffres cites sont-ils pertinents et
+  corrects POUR CE PROFIL ? 1 = references absentes ou hors sujet ou fausses ; 3 = correctes mais
+  generiques ou incompletes (il manque l'evidence : ex. pas de Licence Informatique pour un lyceen
+  qui la demande dans une ville qui en a une) ; 5 = les bonnes references, precises, avec chiffres utiles.
+  Une reponse qui ne cite aucune reference concrete ne peut pas depasser 2.
+- comprehension : la reponse tient-elle compte du niveau, du lieu, des contraintes, de l'implicite ?
+  Si le profil est trop vague, poser UNE bonne question de clarification vaut 4-5.
+- expression : francais naturel, tutoiement coherent, structure lisible, pas de contradiction
+  interne, pas de jargon technique ("source S3", JSON, balises). Longueur adaptee.
+- couverture : 5 = repond pleinement ; 3 = repond partiellement puis renvoie ailleurs ;
+  1 = refuse ou dit "je n'ai pas cette information" alors que la question est standard.
+
+Puis :
+- refus : true si la reponse esquive l'essentiel de la question.
+- erreur_factuelle : true si tu es SUR qu'un fait cite est faux (formation inexistante, chiffre
+  invraisemblable, procedure fausse). Donne le detail. Dans le doute, false.
+- cause_echec : si references < 3 ou couverture < 3, ta meilleure hypothese :
+  "data_absente" (l'info ne semble pas exister dans une base de fiches), "retrieval" (l'info existe
+  surement dans une base Parcoursup/MonMaster mais n'a pas ete trouvee), "generation" (l'info etait
+  la ou est de culture generale, mais la redaction l'a mal exploitee), "format" (probleme de forme
+  seulement). Sinon "aucune".
+- commentaire : 1-2 phrases, la chose la plus importante a corriger.
+
+Reponds UNIQUEMENT en JSON : {"references":n,"comprehension":n,"expression":n,"couverture":n,
+"refus":bool,"erreur_factuelle":bool,"erreur_detail":"...","cause_echec":"...","commentaire":"..."}
+
+TACHES : 6, oid dans l'ordre : 0eae9dae4f, 957b9f2f6f, 2205715b1f, 701bdd3247, 2b3ae57021, 6a08d61d9f
+
+=== TACHE oid=0eae9dae4f ===
+PROFIL : etudiant_superieur ; tags : master
+
+QUESTION DU JEUNE :
+Que gagne-t-on 30 mois après un master MIAGE ?
+
+REPONSE DE L'ASSISTANT :
+Je n'ai pas de salaire à 30 mois : mes sources (InserSup) publient le salaire des diplômés de master à 12 mois seulement. Pour un master MIAGE, voici ce qu'on y lit.
+
+**Salaire net mensuel médian à 12 mois (diplômés 2022, master MIAGE de chaque université, toutes spécialités confondues) :**
+- Université Paris Nanterre : 2 900 €
+- Université Paris 1 - Panthéon Sorbonne : 2 760 €
+- Université Paris Cité : 2 730 €
+- Université Paris-Saclay : 2 690 €
+- Université Toulouse III - Paul Sabatier : 2 510 €
+- Université Toulouse Capitole : 2 460 €
+- Université de Bordeaux : 2 450 €
+- Université Grenoble Alpes : 2 420 €
+- Université de Lille : 2 370 €
+
+J'ai trouvé 39 masters MIAGE et lu les fiches de 10 universités ; pour Lyon 1, le salaire n'est pas publié dans mes sources. Ces montants vont de 2 370 à 2 900 € nets par mois selon l'université.
+
+Pour un chiffre à 30 mois, regarde les enquêtes d'insertion publiées par les universités elles-mêmes.
+
+Tu veux aussi les taux d'emploi salarié à 18 mois de ces masters (promotion 2024) ?
+=== FIN TACHE oid=0eae9dae4f ===
+
+=== TACHE oid=957b9f2f6f ===
+PROFIL : etudiant_superieur ; tags : ecoles_reconnues
+
+QUESTION DU JEUNE :
+Quelles écoles d'architecture, et comment y entrer ?
+
+REPONSE DE L'ASSISTANT :
+En France, la voie principale pour devenir architecte passe par les **écoles nationales supérieures d’architecture (ENSA)**, publiques, accessibles après le bac via **Parcoursup**.
+
+## 1) Quelles écoles d’architecture ?
+
+Il existe **20 ENSA publiques**, dont notamment :
+
+- **ENSA Paris-Belleville**
+- **ENSA Paris-Malaquais**
+- **ENSA Paris-Val de Seine**
+- **ENSA Paris-La Villette**
+- **ENSA Versailles**
+- **ENSA Marne-la-Vallée / Paris-Est**
+- **ENSA Lille**
+- **ENSA Normandie – Rouen**
+- **ENSA Bretagne – Rennes**
+- **ENSA Nantes**
+- **ENSA Bordeaux**
+- **ENSA Toulouse**
+- **ENSA Montpellier**
+- **ENSA Marseille**
+- **ENSA Lyon**
+- **ENSA Grenoble**
+- **ENSA Saint-Étienne**
+- **ENSA Clermont-Ferrand**
+- **ENSA Nancy**
+- **ENSA Strasbourg**
+
+À côté, il existe aussi :
+- **INSA Strasbourg – département architecture**, public, très sélectif, avec un profil plus scientifique/ingénierie.
+- **ESA Paris – École spéciale d’architecture**, privée, reconnue, mais plus coûteuse.
+- **Confluence Institute – Paris**, privé, à vérifier selon la reconnaissance du diplôme et le projet visé.
+
+## 2) Quels diplômes ?
+
+Le cursus classique dure **5 ans** :
+- **3 ans** : diplôme d’études en architecture, niveau licence.
+- **2 ans** : diplôme d’État d’architecte, niveau master.
+- Puis, pour signer des permis en son nom : **HMONP**, environ 1 an, habilitation à exercer la maîtrise d’œuvre en nom propre.
+
+## 3) Comment y entrer après le bac ?
+
+Pour les ENSA, la candidature se fait sur **Parcoursup**.
+
+La sélection repose généralement sur :
+- le **dossier scolaire** : notes de première et terminale, appréciations, régularité ;
+- le **projet de formation motivé** ;
+- parfois un **entretien oral** ;
+- parfois un **dossier artistique ou personnel**, selon les écoles, mais ce n’est pas toujours obligatoire.
+
+Les écoles cherchent des profils capables de combiner :
+- culture générale ;
+- créativité ;
+- rigueur ;
+- capacité à argumenter ;
+- intérêt pour l’espace, la ville, l’habitat, l’écologie, le dessin, les sciences humaines ou techniques.
+
+Il n’est pas nécessaire d’avoir pris arts plastiques, mais cela peut aider. Les spécialités utiles au lycée peuvent être : **maths**, **physique-chimie**, **arts plastiques**, **HGGSP**, **SES**, **humanités**, **NSI** selon ton profil.
+
+## 4) Sélectivité
+
+Les ENSA sont **très demandées**. Les taux d’accès varient beaucoup selon les écoles et les années. Les écoles parisiennes, Lyon, Nantes, Bordeaux ou Marseille sont souvent très sélectives. Je te conseille de formuler plusieurs vœux : écoles proches + écoles moins demandées + éventuellement une licence ou un BUT en plan B.
+
+## 5) Conseils pour Parcoursup
+
+Prépare un projet clair : pourquoi architecture, quelles visites, lectures, croquis, expos, bâtiments observés, engagement écologique ou urbain. Un petit portfolio personnel peut être utile même s’il n’est pas demandé. Soigne particulièrement la lettre : elle doit montrer une vraie compréhension du métier, pas seulement “j’aime dessiner”.
+=== FIN TACHE oid=957b9f2f6f ===
+
+=== TACHE oid=2205715b1f ===
+PROFIL : etudiant_superieur ; tags : alternance
+
+QUESTION DU JEUNE :
+Un master en alternance en data à Lyon ?
+
+REPONSE DE L'ASSISTANT :
+Oui, à Lyon il y a plusieurs pistes solides, mais il faut distinguer **master universitaire** (diplôme national, via Mon Master) et **mastère/MSc privé** (souvent RNCP, plus orienté alternance).
+
+### Options à regarder en priorité
+
+**1) Université Lyon 1 – Master Informatique / IA / Data**  
+Pour un profil **licence informatique, BUT info, école d’ingé, maths-info**. Lyon 1 est généralement la référence locale côté informatique/data. À vérifier sur Mon Master 2026 : certains parcours peuvent proposer l’alternance plutôt en M2 qu’en M1.
+
+**2) Université Lyon 1 – MIAGE**  
+Très bon choix si tu veux faire de la **data appliquée entreprise**, BI, SI, gestion de projet, data analyst / data engineer junior. La MIAGE est souvent bien adaptée à l’alternance. Profil attendu : informatique + gestion, BUT info, licence info, licence MIASHS solide.
+
+**3) Université Lyon 2 – MIASHS / data, statistiques, sciences sociales quantitatives**  
+Intéressant si tu viens de **MIASHS, maths appliquées, éco, psycho/stat, sociologie quantitative** et que tu vises data analyst, chargé d’études, data science appliquée. L’alternance dépend des parcours : à vérifier.
+
+**4) IAE Lyon / Lyon 3 – systèmes d’information, business analytics, contrôle/data**  
+Plus orienté **data pour le management, BI, décisionnel, finance/contrôle**. Bon si tu veux un profil hybride business + data plutôt que pur machine learning.
+
+**5) Écoles privées à Lyon : Ynov, ESGI, Epitech, Digital Campus, DataScientest…**  
+Elles proposent souvent des “mastères” en **Data Scientist, Data Engineer, IA, Big Data** en alternance. Attention : ce ne sont pas toujours des masters universitaires. Vérifie :  
+- titre RNCP niveau 7 reconnu ?  
+- frais si tu ne trouves pas d’alternance ?  
+- rythme d’alternance ;  
+- entreprises partenaires réelles ;  
+- taux d’insertion publié.
+
+### Mon conseil
+
+Si tu veux un diplôme reconnu et peu coûteux : vise d’abord **Lyon 1 / MIAGE / Lyon 2 / IAE** via **Mon Master**. En alternance, les frais sont généralement pris en charge par l’entreprise, avec rémunération d’apprenti.
+
+Si ton dossier est moyen mais que tu as déjà un projet pro clair et que tu es prêt à chercher activement une entreprise, les écoles privées peuvent être une option, mais il faut bien vérifier la reconnaissance du diplôme.
+
+Une question pour te conseiller précisément : tu viens de quelle formation actuellement — **L3, BUT, BTS, école, licence info/math/éco ?**
+=== FIN TACHE oid=2205715b1f ===
+
+=== TACHE oid=701bdd3247 ===
+PROFIL : etudiant_superieur ; tags : licence
+
+QUESTION DU JEUNE :
+Après une licence de lettres, quels métiers et quel salaire ?
+
+REPONSE DE L'ASSISTANT :
+Après une **licence de lettres**, les débouchés existent, mais la licence seule est souvent généraliste : les métiers les plus stables passent souvent par un **master, un concours, une école ou une spécialisation courte**.
+
+### Métiers possibles et salaires débutants
+
+| Domaine | Métiers accessibles | Formation conseillée après licence | Salaire débutant indicatif |
+|---|---|---|---|
+| **Enseignement** | Professeur des écoles, prof de français au collège/lycée | Master MEEF + concours CRPE ou CAPES | Environ **2 100 à 2 300 € brut/mois** en début de carrière, hors primes variables |
+| **Édition / livre** | Assistant éditorial, correcteur, chargé de fabrication, libraire | Master métiers du livre, édition, parfois alternance | **1 800 à 2 300 € brut/mois** |
+| **Communication** | Chargé de communication, rédacteur web, community manager, attaché de presse junior | Master communication, CELSA, IAE, école spécialisée | **2 000 à 2 700 € brut/mois** |
+| **Journalisme** | Journaliste rédacteur, webjournaliste, secrétaire de rédaction | École reconnue ou master journalisme | Très variable : **1 800 à 2 500 € brut/mois**, parfois piges au début |
+| **Culture / patrimoine** | Médiateur culturel, chargé de projets culturels, assistant de programmation | Master culture, médiation, patrimoine | **1 900 à 2 400 € brut/mois** |
+| **Documentation / bibliothèques** | Bibliothécaire, documentaliste, veilleur documentaire | Concours ou master documentation | **1 900 à 2 500 € brut/mois** selon public/privé |
+| **Fonction publique** | Attaché territorial, rédacteur territorial, concours administratifs | Prépa concours, IPAG/CPAG possible | Catégorie B : env. **1 900-2 200 € brut** ; catégorie A : **2 200-2 700 € brut** |
+| **RH / formation** | Assistant RH, chargé de formation, conseiller insertion | Master RH, sciences de l’éducation, IAE | **2 000 à 2 600 € brut/mois** |
+
+### Les meilleurs choix après une licence de lettres
+
+Si tu veux sécuriser ton insertion, je conseillerais plutôt :
+
+1. **Master MEEF** si tu veux enseigner.  
+2. **Master communication / rédaction web / stratégie éditoriale** si tu aimes écrire mais veux un débouché plus large.  
+3. **Master métiers du livre et de l’édition** si tu vises l’édition, mais secteur assez concurrentiel.  
+4. **Concours administratifs** si tu veux stabilité et progression.  
+5. **Master FLE** pour enseigner le français à des étrangers, en France ou à l’étranger.
+
+Exemples de formations connues : **CELSA Sorbonne Université** pour la communication, **ESJ Lille**, **CFJ Paris**, **CUEJ Strasbourg** pour le journalisme, masters **Métiers du livre** à Paris Nanterre, Grenoble Alpes, Aix-Marseille ou Bordeaux Montaigne.
+
+En résumé : avec une licence de lettres, les salaires débutent souvent autour de **1 800 à 2 400 € brut/mois**, mais peuvent monter avec un master, un concours ou une spécialisation numérique/communication.
+=== FIN TACHE oid=701bdd3247 ===
+
+=== TACHE oid=2b3ae57021 ===
+PROFIL : etudiant_superieur ; tags : prepa
+
+QUESTION DU JEUNE :
+Je suis en ECG : quelles écoles de commerce passent par la BCE, combien de places ?
+
+REPONSE DE L'ASSISTANT :
+Je n'ai pas dans mes sources la liste vérifiée des écoles qui recrutent via la BCE ni le nombre de places qu'elles offrent : je ne peux donc pas te les donner sans risquer de me tromper.
+
+**Ce que je peux dire**
+- La voie ECG conduit aux concours des écoles de commerce via deux banques d'épreuves : la BCE et Ecricome. Le détail de ces banques (écoles, places) n'est pas encore relu dans mes sources.
+
+**Où trouver l'information**
+- La liste des écoles et les places offertes sont publiées chaque année sur le site officiel de la BCE (concours-bce.com), école par école.
+- Pour les écoles de l'autre banque, c'est le site d'Ecricome (ecricome.org).
+
+Une chose que ma source confirme : la prépa n'est pas diplômante, mais ses 60 crédits la première année et 120 sur le parcours complet permettent de poursuivre à l'université en cas d'échec aux concours. Tu veux que je regarde les poursuites d'études possibles à l'université après une ECG ?
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)
+=== FIN TACHE oid=2b3ae57021 ===
+
+=== TACHE oid=6a08d61d9f ===
+PROFIL : etudiant_superieur ; tags : metiers_sens2
+
+QUESTION DU JEUNE :
+Après un BUT informatique, quels métiers et quel salaire ?
+
+REPONSE DE L'ASSISTANT :
+Après un **BUT Informatique** — bac+3, grade licence — tu peux soit entrer sur le marché, soit poursuivre en master/école d’ingénieurs. En 2026, l’insertion reste bonne, mais les postes juniors sont plus sélectifs qu’en 2021-2022 : alternance, stages et projets GitHub font vraiment la différence.
+
+## Métiers accessibles après un BUT Informatique
+
+### Développement / logiciel
+- **Développeur web full-stack junior** : Java/Spring, PHP/Symfony, JavaScript/React, Node.js…
+- **Développeur logiciel** : Java, C#, Python, C++, applications métier.
+- **Développeur mobile junior** : Android/Kotlin, iOS/Swift, Flutter.
+
+### Systèmes, réseaux, cloud
+- **Administrateur systèmes et réseaux junior**
+- **Technicien / ingénieur support applicatif niveau 2**
+- **DevOps junior / Cloud junior** : souvent plus accessible avec alternance ou poursuite d’études.
+
+### Données / cybersécurité / qualité
+- **Data analyst junior / BI junior** : SQL, Power BI, Python.
+- **Testeur QA / automaticien de tests**
+- **Analyste cybersécurité junior / SOC niveau 1** : possible, mais souvent demandé avec certifications ou spécialisation.
+
+### Gestion de projet
+- **Assistant chef de projet informatique**
+- **AMOA junior / consultant fonctionnel junior**
+- **Product owner junior** : plus réaliste après expérience ou alternance.
+
+## Salaires débutants après un BUT Informatique
+
+Les montants varient beaucoup selon région, alternance, techno et entreprise.
+
+### En province
+- Développeur junior : **28 000 à 34 000 € brut/an**
+- Admin systèmes/réseaux junior : **27 000 à 33 000 €**
+- Data/BI junior : **30 000 à 36 000 €**
+- QA/test junior : **28 000 à 34 000 €**
+
+### En Île-de-France
+- Développeur junior : **33 000 à 40 000 € brut/an**
+- DevOps/cloud junior : **36 000 à 42 000 €**, parfois plus si très bon profil
+- Data analyst junior : **35 000 à 42 000 €**
+- Cybersécurité SOC junior : **34 000 à 40 000 €**
+
+En net mensuel, **32 000 € brut/an** correspond environ à **2 050 € net/mois avant impôt**, selon statut et charges.
+
+## Après quelques années
+
+Avec 3 à 5 ans d’expérience :
+- Développeur confirmé : **40 000 à 55 000 € brut/an**
+- DevOps/cloud : **45 000 à 65 000 €**
+- Data/BI confirmé : **42 000 à 60 000 €**
+- Chef de projet / product owner : **45 000 à 60 000 €**
+
+## Poursuite d’études : utile ?
+
+Oui si tu vises des postes mieux payés ou plus techniques : **master informatique**, **école d’ingénieurs**, **MSc cybersécurité/data/cloud**. Après bac+5, le salaire d’entrée est souvent autour de **38 000 à 45 000 € brut/an**, davantage en Île-de-France ou cybersécurité/cloud.
+
+Mon conseil : si tu veux travailler directement, vise l’**alternance en 3e année**, un bon **portfolio GitHub**, et une spécialisation claire : dev web, data, cyber, cloud ou systèmes/réseaux.
+=== FIN TACHE oid=6a08d61d9f ===
