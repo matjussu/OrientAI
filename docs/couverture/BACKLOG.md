@@ -742,3 +742,29 @@ Avancement :
   RNCP sont liées depuis `_orientai-ref/metiers/bruts-2026-10-05/`. `sources_officielles` rend 29 sources sur 29 OK.
   Témoin : les 8 fichiers de données qui échouaient (105 rouges le 13/11, puis 67 sur des fichiers absents) passent
   **242 sur 242**, sous verrou et sous garde, sur une copie propre de dfb258ef.
+
+## Carte de couverture v0 (16/11/2026, ordre 2026-11-16-1135, Claudette 2)
+
+Base mesurée : la servie, `2e86c1b31161`. Scripts et sorties : `docs/couverture/carte_v0/mesures/` ; banc à sec :
+`docs/couverture/carte_v0/banc_a_sec/` ; plan : `docs/couverture/carte_v0/PLAN-vagues.md`. Rien n'est engagé.
+
+| # | Sujet | Mesure | Proposition |
+|---|---|---|---|
+| B420 | Catalogue de la session 2027 (vague 1) | Catalogue 2026 contre la base : 3 109 formations neuves, 2 696 fiches de la base absentes, 22 684 communes (`mesure_catalogue.json`) ; catalogue 2027 ouvert le 17/12/2026 (calendrier officiel) ; statistiques de la session 2026 non publiées au 16/11 (API) | Répétition générale sur le catalogue 2026 avant le 17/12, puis reconstruction ; formations neuves affichées sans chiffres, dit clairement |
+| B421 | Ids morts après reconstruction (mémoire, « Mes possibilités ») | 2 696 fiches disparaîtraient d'un catalogue à l'autre (même mesure) ; mémoire allumée en prod (897839e5) ; **le code est stable** : 64 disparues seulement se retrouvent sous un autre code au même UAI et au même intitulé, pour un instrument qui voit 20 249 intitulés concordants sur 22 684 communes (`mesure_catalogue.json`, témoin) | Pas de table de correspondance à construire ; il faut une règle d'affichage d'une fiche sortie du catalogue (dans la mémoire, « Mes possibilités ») |
+| B422 | Aucune entrée en L2 ni en L3 | Base : 0 (`mesure_publics.json`) ; SISE 2024-25 : 2 059 lignes en L2, 1 909 en L3 (`mesure_sise.json`) ; banc à sec Q01, Q04 non | Existence et insertion par SISE et InserSup (vague 2) ; capacités et conditions par les sites seulement |
+| B423 | Aucune licence professionnelle | Base : 4 fiches lues à la main, qui sont des licences pro passées par Parcoursup ; Onisep : 810 actions, 0 en base ; SISE : 1 193 lignes ; banc Q03 non | Vague 2, par SISE et InserSup (InserSup couvre 242 577 lignes de licence pro, relevé de l'agent des sources) |
+| B424 | Entrées en M2 absentes hors Dauphine | Base : 31 (univ) ; SISE : 3 527 lignes en M2 ; banc Q08 non | Vague 2 |
+| B425 | Poursuites nommées très rares | 1 194 fiches sur 33 677 savent vers quoi on poursuit, 54 par un lien formation vers formation, toutes de Dauphine (`mesure_base.json`) | Onisep Idéo-fiches formations, `poursuites_etudes` (2 349 fiches, ODbL, D1) ; compatibilités licence vers master déjà en base (Q02 oui) |
+| B426 | Licence professorat des écoles (rentrée 2026) absente | Relecture d'échantillon, cas 12 et 18 ; catalogue 2026 : 125 fiches « LPE » neuves | Vient avec B420 |
+| B427 | Licences ouvertes en L3 seulement (ex. administration publique, IPAG) | Relecture d'échantillon, cas 17 | Vague 2 (SISE donne l'année 3 sans année 1) |
+| B428 | Écoles privées reconnues absentes | Onisep : 2 821 actions d'écoles à titre RNCP  183 visées ou à grade, 0 en base ; banc Q17 non, Q18 partiel | Vague 3 : reconnaissance par Onisep fiches formations et RNCP, insertion par InserSup (visés grade master), niveau affiché (décision 15527) |
+| B429 | Écoles d'ingénieurs et de commerce : seule l'entrée post-bac existe | 608 actions d'écoles d'ingénieurs (sur 876) dans un établissement connu par son entrée Parcoursup ; aucune entrée après prépa, bac+2 ou bac+3 ; banc Q15, Q16 non | Vague 3 ; admissions parallèles sans source ouverte (relevé des sources, section 7) |
+| B430 | Intégrations après prépa limitées à MP, MPI, PSI | `src/v2/prepas_scei_2025.json` : 3 filières ; banc Q11 (PC) non, Q12 (ECG, BCE) non | SCEI des autres filières scientifiques (même format, supposé) ; BCE à sourcer |
+| B431 | Écoles d'architecture presque absentes | Base : 3 fiches ; catalogue Parcoursup 2025 : 43 formations d'architecture et de paysage ; Onisep : 111 actions ; banc Q19 partiel | Vient avec B420 si le périmètre d'inclusion les admet (à vérifier dans la table d'inclusion) |
+| B432 | Métiers : sens « je veux devenir X » | Base : chemin métier vers diplôme national seulement ; Onisep : 782 métiers sur 1 124 mènent à une formation du supérieur que la base a (`mesure_metiers.json`) ; banc Q23, Q25 oui, Q26 (ostéopathe) non | Vague métiers : brancher les formations minimales requises d'Onisep et les 431 métiers absents |
+| B433 | Métiers : aucun salaire ni avenir porté par un métier | Faits portés par les 707 métiers : compétences, niveau, voie d'accès seulement ; 889 fiches Onisep ont un texte de salaire de début ; DARES 2030 en local, non branché ; banc Q29, Q30 non | Extraction relue des salaires Onisep (texte, « selon l'Onisep ») ; DARES 2030 avec un passage FAP vers ROME sourcé et la licence revérifiée |
+| B434 | Licence ODbL d'Onisep | Licence relue le 16/11 : `odc-odbl` sur les 59 jeux Onisep ; Onisep déjà en base (`source` : 2 sources ODbL) | Décision de Matteo avant d'étendre (D1 du plan), avis juridique |
+| B435 | Référence Onisep périmée | Fichier local du 23/09 ; version du 20/10 sur data.gouv | Retélécharger avant la vague 2 ou 3, et rejouer `compare_onisep.py` |
+| B436 | Rapprochement Onisep par mention : nommage | 20 cas relus, 14 sont du nommage (MEEF devenu « enseignement et éducation », parcours accolé à la mention) | Table de passage des mentions avant toute vague qui s'appuie sur Onisep |
+| B437 | Collecteur commun : passe à blanc et arrêt sur erreur | `--a-blanc` n'existe que dans `dauphine_collecter.py` ; aucun arrêt sur 429, 503 ou taux d'erreur dans `collecte.py` (grep du 16/11) | À écrire avec leur levier avant le deuxième site (`REGLE-collecte-sites.md`, R3 et R8) |
