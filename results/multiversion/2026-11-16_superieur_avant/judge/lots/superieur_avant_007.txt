@@ -1,0 +1,238 @@
+RUBRIQUE (consignes du juge, à appliquer telles quelles) :
+Tu es un conseiller d'orientation senior du systeme francais (Parcoursup, MonMaster, universites,
+IUT, BTS, CPGE, ecoles, RNCP, insertion). Nous sommes en septembre 2026. Tu evalues en aveugle la
+reponse d'un assistant a un jeune (lyceen ou etudiant). Tu ne sais pas quel systeme l'a produite.
+
+Note chaque critere de 1 (mauvais) a 5 (excellent) :
+- references : les formations, etablissements, dispositifs, chiffres cites sont-ils pertinents et
+  corrects POUR CE PROFIL ? 1 = references absentes ou hors sujet ou fausses ; 3 = correctes mais
+  generiques ou incompletes (il manque l'evidence : ex. pas de Licence Informatique pour un lyceen
+  qui la demande dans une ville qui en a une) ; 5 = les bonnes references, precises, avec chiffres utiles.
+  Une reponse qui ne cite aucune reference concrete ne peut pas depasser 2.
+- comprehension : la reponse tient-elle compte du niveau, du lieu, des contraintes, de l'implicite ?
+  Si le profil est trop vague, poser UNE bonne question de clarification vaut 4-5.
+- expression : francais naturel, tutoiement coherent, structure lisible, pas de contradiction
+  interne, pas de jargon technique ("source S3", JSON, balises). Longueur adaptee.
+- couverture : 5 = repond pleinement ; 3 = repond partiellement puis renvoie ailleurs ;
+  1 = refuse ou dit "je n'ai pas cette information" alors que la question est standard.
+
+Puis :
+- refus : true si la reponse esquive l'essentiel de la question.
+- erreur_factuelle : true si tu es SUR qu'un fait cite est faux (formation inexistante, chiffre
+  invraisemblable, procedure fausse). Donne le detail. Dans le doute, false.
+- cause_echec : si references < 3 ou couverture < 3, ta meilleure hypothese :
+  "data_absente" (l'info ne semble pas exister dans une base de fiches), "retrieval" (l'info existe
+  surement dans une base Parcoursup/MonMaster mais n'a pas ete trouvee), "generation" (l'info etait
+  la ou est de culture generale, mais la redaction l'a mal exploitee), "format" (probleme de forme
+  seulement). Sinon "aucune".
+- commentaire : 1-2 phrases, la chose la plus importante a corriger.
+
+Reponds UNIQUEMENT en JSON : {"references":n,"comprehension":n,"expression":n,"couverture":n,
+"refus":bool,"erreur_factuelle":bool,"erreur_detail":"...","cause_echec":"...","commentaire":"..."}
+
+TACHES : 6, oid dans l'ordre : fe0aabd875, 8e8091fbab, 6e0e8e7fdd, 0a678c60db, 5be6dd863e, 513e13adce
+
+=== TACHE oid=fe0aabd875 ===
+PROFIL : etudiant_superieur ; tags : ecoles_reconnues
+
+QUESTION DU JEUNE :
+Epitech, c'est reconnu par l'État ?
+
+REPONSE DE L'ASSISTANT :
+Oui, **Epitech est “reconnu” par l’État, mais il faut bien comprendre dans quel sens**.
+
+### Ce qui est reconnu
+Le cursus principal d’Epitech, le **Programme Grande École en informatique**, débouche généralement sur un **titre certifié au RNCP niveau 7**, c’est-à-dire niveau **bac+5**.  
+Le RNCP est géré par **France Compétences**, organisme public : c’est donc une **reconnaissance officielle par l’État du niveau professionnel de la certification**.
+
+Concrètement, cela signifie que le titre est reconnu sur le marché du travail comme une certification de niveau bac+5 en informatique.
+
+### Ce que ce n’est pas
+Epitech **ne délivre pas un diplôme d’ingénieur CTI**.  
+Donc tu ne sors pas avec le titre officiel d’**ingénieur diplômé**, contrairement à des écoles comme **INSA, UTC, EPITA, ESIEA, CESI, Polytech, IMT, etc.** habilitées par la CTI.
+
+Epitech ne délivre pas non plus un **master universitaire national**. C’est un titre professionnel RNCP, pas un diplôme national de master.
+
+### Est-ce que ça pose problème ?
+Pour travailler dans le développement, la cybersécurité, l’IA, le cloud ou le jeu vidéo, **pas forcément** : Epitech est connue des recruteurs tech, surtout pour son approche très projet et très pratique.
+
+En revanche, cela peut compter si tu vises :
+- certains concours de la fonction publique ;
+- une poursuite en doctorat ;
+- certaines équivalences à l’international ;
+- des postes où le titre d’ingénieur CTI est explicitement demandé.
+
+### À vérifier avant de signer
+Regarde précisément la fiche RNCP du programme visé sur le site **France Compétences** : intitulé du titre, niveau, date de validité, certificateur. Les intitulés peuvent changer selon les campus et les programmes.
+
+### Côté coût
+Epitech est une école privée du groupe IONIS. Les frais sont élevés : souvent autour de **8 000 à 10 000 € par an**, selon campus et année, à vérifier pour 2026.
+
+Donc résumé : **oui, reconnu par l’État via le RNCP ; non, ce n’est pas un diplôme d’ingénieur CTI ni un master national.**
+=== FIN TACHE oid=fe0aabd875 ===
+
+=== TACHE oid=8e8091fbab ===
+PROFIL : etudiant_superieur ; tags : prepa
+
+QUESTION DU JEUNE :
+Si je rate les concours en MP, je peux aller en L3 ?
+
+REPONSE DE L'ASSISTANT :
+Oui, **c’est possible d’aller en L3 après une prépa MP**, même si tu rates les concours, mais ce n’est **pas automatique partout**.
+
+### 1) Le cas le plus courant : validation des crédits ECTS
+En CPGE, si ton conseil de classe valide ton année de **MP/MP\***, tu obtiens généralement l’équivalent de **120 crédits ECTS** après 2 ans de prépa. Cela te permet de demander une admission en :
+
+- **L3 Mathématiques**
+- **L3 Informatique**
+- **L3 Physique**
+- parfois **L3 MIASHS**, **Mécanique**, **Électronique/EEA**, selon ton dossier et tes choix en prépa.
+
+L’université regarde surtout :
+- tes bulletins de sup et spé,
+- tes appréciations,
+- ton classement,
+- l’avis du lycée,
+- la cohérence entre ta prépa MP et la L3 demandée.
+
+### 2) Attention : L3 acceptée ou L2 selon les facs
+Même avec 120 ECTS, certaines universités peuvent te proposer une **L2 renforcée** ou une **L2 classique** si elles estiment que ton dossier est fragile ou que la spécialité ne correspond pas assez.
+
+Par exemple :
+- après MP, une **L3 Maths** est logique ;
+- une **L3 Informatique** est possible si tu as pris l’option info ou un bon niveau en programmation ;
+- une **L3 Physique** est possible, mais certaines facs peuvent préférer te mettre en L2/L3 selon ton niveau expérimental.
+
+### 3) Démarches à faire
+Tu dois candidater via :
+- **eCandidat** de chaque université, souvent entre mars et juin ;
+- parfois via une plateforme interne de l’université.
+
+Si tu es en **inscription cumulative** avec une université partenaire de ta prépa, c’est souvent plus simple : ton lycée a déjà une convention avec une fac, par exemple Sorbonne Université, Université Paris-Saclay, Grenoble Alpes, Toulouse III, Lyon 1, etc. selon ton académie.
+
+### 4) Stratégie recommandée
+Ne demande pas qu’une seule L3. Fais plusieurs vœux :
+- L3 Maths,
+- L3 Informatique si ton profil le permet,
+- L3 Physique ou EEA selon ton projet,
+- et éventuellement une L2 “de sécurité”.
+
+### 5) Et après la L3 ?
+Tu peux viser un **master**, une école d’ingénieurs sur dossier, ou certains concours universitaires. Des écoles comme **Polytech**, **INSA**, **UT**, **Centrale via admissions parallèles selon écoles**, ou des écoles spécialisées recrutent aussi après L2/L3.
+
+Donc oui : **rater les concours en MP ne bloque pas ton parcours**. Mais anticipe les candidatures dès le printemps, car après les résultats de concours il est parfois trop tard pour certaines L3.
+=== FIN TACHE oid=8e8091fbab ===
+
+=== TACHE oid=6e0e8e7fdd ===
+PROFIL : etudiant_superieur ; tags : metiers_perspectives
+
+QUESTION DU JEUNE :
+Le métier de développeur recrute-t-il encore d'ici 2030 ?
+
+REPONSE DE L'ASSISTANT :
+Oui, **le métier de développeur recrutera encore d’ici 2030**, mais le marché devient plus sélectif, surtout pour les profils juniors “généralistes”.
+
+Selon les projections **DARES / France Stratégie – Les métiers en 2030**, les **ingénieurs informatiques** font partie des métiers avec les plus fortes créations d’emplois à horizon 2030, avec un ordre de grandeur de **plus de 100 000 postes supplémentaires**. La demande est portée par la transformation numérique, le cloud, la cybersécurité, l’IA, les données, l’industrie connectée et les besoins logiciels des entreprises.
+
+En revanche, il faut nuancer :  
+- Le simple profil “développeur web junior après une formation courte” est plus exposé à la concurrence.  
+- L’IA générative aide à coder, donc elle réduit la valeur du code “basique”, mais augmente la demande pour des personnes capables de **concevoir, tester, sécuriser, maintenir et comprendre les systèmes**.  
+- Les recruteurs cherchent davantage des profils solides : algorithmique, bases de données, architecture logicielle, cloud, DevOps, cybersécurité, anglais technique.
+
+Les profils qui devraient bien recruter d’ici 2030 :  
+- **Développeur full-stack solide** : Java, Python, JavaScript/TypeScript, React, Node, Spring.  
+- **Développeur cloud / DevOps** : AWS, Azure, Docker, Kubernetes, CI/CD.  
+- **Développeur cybersécurité**.  
+- **Développeur IA / data engineer**.  
+- **Développeur embarqué** : automobile, aéronautique, objets connectés, défense.  
+- **Ingénieur logiciel** avec bonnes bases scientifiques.
+
+Pour se former, les voies les plus sûres sont :  
+- **BUT Informatique** : IUT de Paris Rives de Seine, Lyon 1, Lille, Nantes, Bordeaux, Grenoble, etc. Très bon choix professionnalisant.  
+- **Licence informatique puis master** : Sorbonne Université, Paris-Saclay, Grenoble Alpes, Lyon 1, Toulouse 3, Rennes 1, Bordeaux.  
+- **Écoles d’ingénieurs** : INSA, UTC, Polytech, Télécom, ENSIMAG, IMT, EPITA, Efrei, ESIEA, CY Tech.  
+- **BTS SIO**, intéressant, mais il vaut souvent mieux poursuivre en BUT, licence pro ou école.
+
+Côté salaires, un développeur junior en France démarre souvent autour de **32 000 à 42 000 € brut/an**, plus en Île-de-France ou après école d’ingénieurs, moins parfois en région ou en petite structure.
+
+Conclusion : **oui, ça recrute encore**, mais il faudra viser un vrai niveau technique, faire des stages/alternances, construire un portfolio GitHub propre, et ne pas se limiter au “petit développement web”.
+=== FIN TACHE oid=6e0e8e7fdd ===
+
+=== TACHE oid=0a678c60db ===
+PROFIL : etudiant_superieur ; tags : prepa
+
+QUESTION DU JEUNE :
+Si je rate les concours en MP, je peux aller en L3 ?
+
+REPONSE DE L'ASSISTANT :
+Oui, c'est une voie prévue : après un échec aux concours, tu peux poursuivre à l'université, et l'entrée en L3 est possible — mais elle n'est pas automatique, c'est l'université qui décide.
+
+**Comment ça marche**
+- Pour faciliter la poursuite d'études en cas d'échec aux concours, ton lycée te délivre une attestation descriptive de ton parcours de formation (ADPF), établie par le chef d'établissement (Ministère de l'Enseignement supérieur).
+- Elle mentionne les crédits européens acquis : jusqu'à 60 pour la première année de prépa, jusqu'à 120 pour le parcours complet (donc tes deux années de MP) (Ministère de l'Enseignement supérieur).
+- C'est l'université d'accueil qui valide ces crédits, en totalité ou en partie : avec 120 crédits validés tu entres en L3, avec une validation partielle tu peux être placé en L2 (Ministère de l'Enseignement supérieur).
+
+**En pratique**
+- Ce sont le plus souvent des licences de mathématiques ou de physique qui correspondent au programme de MP, mais la décision d'admission et de validation appartient à chaque université.
+- Je n'ai pas la procédure précise de candidature (dossier, calendrier) dans mes sources : renseigne-toi directement auprès des universités visées, en amont des résultats des concours.
+
+Tu veux que je cherche les licences de maths ou de physique dans une zone qui t'intéresse ?
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)
+=== FIN TACHE oid=0a678c60db ===
+
+=== TACHE oid=5be6dd863e ===
+PROFIL : etudiant_superieur ; tags : metiers_salaire
+
+QUESTION DU JEUNE :
+Combien gagne un infirmier en début de carrière ?
+
+REPONSE DE L'ASSISTANT :
+Je n'ai pas de chiffre officiel de salaire pour ce métier dans mes sources : le ministère publie des salaires par diplôme et par établissement (salaire net mensuel médian des diplômés 2022, mesurés 12 mois après le diplôme), mais pas de salaire national par métier (Clairière), et la fiche métier de l'Onisep que je lis ne donne pas de salaire.
+
+Ce que je peux te dire :
+- Pour exercer, il faut le diplôme d'État d'infirmier, préparé en 3 ans en IFSI (niveau bac + 3).
+- La grande majorité des infirmiers débutent dans le secteur public hospitalier, où la rémunération suit une grille officielle : regarde la fiche métier « Infirmier » de l'Onisep ou la grille des salaires de la fonction publique hospitalière pour le chiffre exact en début de carrière.
+
+Tu veux que je cherche les IFSI près de chez toi ?
+
+Sources :
+- Clairière : « Repères et renvois » (relu le 2026-10-13)
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+=== FIN TACHE oid=5be6dd863e ===
+
+=== TACHE oid=513e13adce ===
+PROFIL : etudiant_superieur ; tags : ecoles_reconnues
+
+QUESTION DU JEUNE :
+Quelles écoles d'architecture, et comment y entrer ?
+
+REPONSE DE L'ASSISTANT :
+L'architecture s'étudie en 5 ans après le bac, surtout dans les 20 écoles nationales supérieures d'architecture (ENSA), publiques ; on y entre sur dossier via Parcoursup, sans concours d'entrée.
+
+**Les écoles**
+- Les 20 ENSA (ministère de la Culture) : Paris-Belleville, Paris-Malaquais, Paris-Val de Seine, Versailles, Marne-la-Vallée, Bordeaux, Bretagne (Rennes), Clermont-Ferrand, Grenoble, Lille, Limoges, Lyon, Marseille, Montpellier, Nancy, Nantes, Normandie (Rouen), Reims, Saint-Étienne, Strasbourg, Toulouse.
+- L'INSA Strasbourg, école d'ingénieurs publique, propose aussi un cursus d'architecture.
+- Quelques écoles privées, dont l'École spéciale d'architecture à Paris : diplômes et coûts varient, à vérifier école par école.
+
+**Le diplôme**
+- Diplôme d'État d'architecte en 5 ans (3 ans puis 2 ans).
+- Pour exercer en son nom propre (construire et signer des projets), une année de plus : l'HMONP, soit 6 ans d'études.
+
+**Comment entrer**
+- Candidature en terminale sur Parcoursup ; pour les ENSA, tout se joue sur le dossier, sans épreuve de dessin ni concours.
+- Les écoles reçoivent tes bulletins de première et de terminale, tes notes du bac, la fiche Avenir remplie par ton lycée, la rubrique « Activités et centres d'intérêt » et, quand elles la demandent, ta lettre de motivation (Parcoursup).
+- Tous les bacs peuvent candidater ; une motivation claire pour l'architecture pèse dans la décision.
+- Si tu n'entres pas la première fois, tu peux retenter via Parcoursup l'année suivante, par exemple après une première année d'études supérieures (Service-public.fr).
+
+**Mes limites sur ce domaine**
+- Mes sources ne couvrent pas encore l'architecture en détail : je n'ai ni les taux d'accès ni le nombre de places des écoles. Regarde la fiche Parcoursup de chaque ENSA et archi.fr, le portail officiel des écoles.
+
+Dis-moi ta voie de bac et la région qui t'attire, et je t'aide à cibler les écoles.
+
+Sources :
+- Parcoursup : « Comment les formations examinent les candidatures ? | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357 (relevé le 2026-09-27)
+- Service-public.fr : « Parcoursup | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F23476 (relevé le 2026-09-27)
+- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)
+=== FIN TACHE oid=513e13adce ===

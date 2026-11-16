@@ -11,13 +11,16 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="joue une version sur un banc")
     r.add_argument("--version", required=True)
-    r.add_argument("--banc", required=True, choices=["vertical", "lot0", "gatef", "g6", "g5", "lot_v2", "mesure_fin"])
+    r.add_argument("--banc", required=True, choices=["vertical", "lot0", "gatef", "g6", "g5", "lot_v2", "mesure_fin",
+                                                        "superieur_avant"])
     r.add_argument("--tag", required=True)
     r.add_argument("--limite", default="", help="ids de conversations séparés par des virgules (défaut : tout)")
     r.add_argument("--empreinte-prod", default="", help="URL /health : l'empreinte de la version doit y être égale")
     r.add_argument("--budget-tag", default="", help="registre de budget d'un autre tag (essai à blanc)")
     r.add_argument("--plafond-mistral", type=float, default=None,
                    help="plafond Mistral cumulé du registre, en USD (paliers du v2 : CONTRAT-etape3 section 9)")
+    r.add_argument("--plafond-openai", type=float, default=None,
+                   help="plafond OpenAI cumulé du registre, en USD (banc supérieur avant : 2,00)")
     r.add_argument("--reserve-mistral", type=float, default=None,
                    help="réserve minimale par conversation, en USD (banc de recette du 12/10 : 0,26)")
     j = sub.add_parser("juger", help="prépare ou collecte le juge")
@@ -44,8 +47,9 @@ def main(argv: list[str] | None = None) -> int:
         stats = jouer(charger(a.version), a.banc, a.tag, [x for x in a.limite.split(",") if x] or None,
                       empreinte_attendue=attendue, budget_tag=a.budget_tag or None, controle_artefacts=True,
                       reserves={"mistral": a.reserve_mistral} if a.reserve_mistral is not None else None,
-                      plafonds=({**PLAFONDS_USD, "mistral": a.plafond_mistral} if a.plafond_mistral is not None
-                                else PLAFONDS_USD))
+                      plafonds={**PLAFONDS_USD,
+                                **({"mistral": a.plafond_mistral} if a.plafond_mistral is not None else {}),
+                                **({"openai": a.plafond_openai} if a.plafond_openai is not None else {})})
         return 1 if stats["arret"] else 0
     if a.cmd == "juger":
         from src.eval.multiversion import juge

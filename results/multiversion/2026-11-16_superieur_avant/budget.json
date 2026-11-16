@@ -1,0 +1,87 @@
+{
+ "plafonds_usd": {
+  "openai": 9.5,
+  "mistral": 3.0
+ },
+ "depense_usd": {
+  "mistral": 1.294272,
+  "openai": 1.090035
+ },
+ "max_conversation_usd": {
+  "mistral": 0.162513,
+  "openai": 0.1064
+ },
+ "non_mesures": 0,
+ "runs": [
+  {
+   "at": "2026-11-16T15:10:07+01:00",
+   "version": "chatgpt",
+   "banc": "superieur_avant",
+   "banc_sha256": "2367a55410da47aedc78fbde1868b906b3fd4edf4fdf05fd85ce5b381cb6fa82",
+   "git_commit": "18407517f7fcfab1a593691426620da93bd1c452",
+   "git_dirty": false,
+   "empreinte": {
+    "modele": "gpt-5.5",
+    "prompt_systeme": "SYSTEM_PROMPT_BASELINE"
+   },
+   "tours_joues": 1,
+   "erreurs": 0,
+   "cout_usd": 0.0455,
+   "secondes": 29,
+   "arret": "contrôle d'artefacts après la 1re conversation (13779) : ['Q01.0 : trace.outils absent', 'Q01.0 : trace.phrases_retirees absent', 'Q01.0 : trace.garantie_metiers absent', 'Q01.0 : trace.garantie_adosses absent', 'Q01.0 : trace.garantie_citations absent', 'Q01.0 : trace.garantie_suites absent', 'Q01.0 : trace.plafond_atteint absent', 'Q01.0 : trace.date_du_jour absent', 'Q01.0 : trace.appels_modele vide']",
+   "restantes": 14,
+   "fichier": "chatgpt__superieur_avant.jsonl"
+  },
+  {
+   "at": "2026-11-16T15:23:58+01:00",
+   "version": "chatgpt",
+   "banc": "superieur_avant",
+   "banc_sha256": "2367a55410da47aedc78fbde1868b906b3fd4edf4fdf05fd85ce5b381cb6fa82",
+   "git_commit": "6ed65e8435ab06ff17e5bbf46ea69ef69a045803",
+   "git_dirty": false,
+   "empreinte": {
+    "modele": "gpt-5.5",
+    "prompt_systeme": "SYSTEM_PROMPT_BASELINE"
+   },
+   "tours_joues": 29,
+   "erreurs": 0,
+   "cout_usd": 1.0446,
+   "secondes": 240,
+   "arret": null,
+   "restantes": 0,
+   "fichier": "chatgpt__superieur_avant.jsonl"
+  },
+  {
+   "at": "2026-11-16T15:36:35+01:00",
+   "version": "v2w",
+   "banc": "superieur_avant",
+   "banc_sha256": "2367a55410da47aedc78fbde1868b906b3fd4edf4fdf05fd85ce5b381cb6fa82",
+   "git_commit": "6ed65e8435ab06ff17e5bbf46ea69ef69a045803",
+   "git_dirty": false,
+   "empreinte": {
+    "version": "v2w",
+    "modele": "zai-glm-5-3",
+    "modele_filtre": "mistral-small-2603",
+    "serveur": "https://api.eu.mistral.ai",
+    "prompt": "v11",
+    "prompt_fichier_sha": "b76f2e49189e",
+    "src_v2_sha": "cfd4c9b6fc26",
+    "base_sha_fichier": "2e86c1b31161",
+    "corpus_sha": "0638f3ff19b4",
+    "config_index": "page",
+    "seuil_cosinus": 0.82,
+    "base_empreinte": "47892be34907"
+   },
+   "tours_joues": 5,
+   "erreurs": 0,
+   "cout_usd": 0.3125,
+   "secondes": 175,
+   "cout_facture_usd": 0.159418,
+   "garde": "facture",
+   "arret": null,
+   "restantes": 0,
+   "fichier": "v2w__superieur_avant.jsonl"
+  }
+ ],
+ "estimations": []
+}

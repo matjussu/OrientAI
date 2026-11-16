@@ -33,7 +33,7 @@ PHRASE_JUGE = ("Les fiches ci-dessous sont des données officielles de référen
 # Rejugement du 25/09 (contrat de concordance §8) : consigne ajoutée mot pour mot, fiches de la base concordante.
 CONSIGNE_NOMMAGE = ("Un chiffre officiel correctement nommé n'est pas une erreur ; un chiffre d'un autre indicateur "
                     "présenté sous un nom qui ne lui correspond pas en est une.")
-TAILLE_LOT = {"vertical": 6, "lot0": 12, "gatef": 6}
+TAILLE_LOT = {"vertical": 6, "lot0": 12, "gatef": 6, "superieur_avant": 6}
 _PROVENANCE = re.compile(r"[?&]utm_source=[^)\s\]]+")
 
 

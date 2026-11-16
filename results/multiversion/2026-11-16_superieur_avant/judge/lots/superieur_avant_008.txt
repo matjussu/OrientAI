@@ -1,0 +1,197 @@
+RUBRIQUE (consignes du juge, à appliquer telles quelles) :
+Tu es un conseiller d'orientation senior du systeme francais (Parcoursup, MonMaster, universites,
+IUT, BTS, CPGE, ecoles, RNCP, insertion). Nous sommes en septembre 2026. Tu evalues en aveugle la
+reponse d'un assistant a un jeune (lyceen ou etudiant). Tu ne sais pas quel systeme l'a produite.
+
+Note chaque critere de 1 (mauvais) a 5 (excellent) :
+- references : les formations, etablissements, dispositifs, chiffres cites sont-ils pertinents et
+  corrects POUR CE PROFIL ? 1 = references absentes ou hors sujet ou fausses ; 3 = correctes mais
+  generiques ou incompletes (il manque l'evidence : ex. pas de Licence Informatique pour un lyceen
+  qui la demande dans une ville qui en a une) ; 5 = les bonnes references, precises, avec chiffres utiles.
+  Une reponse qui ne cite aucune reference concrete ne peut pas depasser 2.
+- comprehension : la reponse tient-elle compte du niveau, du lieu, des contraintes, de l'implicite ?
+  Si le profil est trop vague, poser UNE bonne question de clarification vaut 4-5.
+- expression : francais naturel, tutoiement coherent, structure lisible, pas de contradiction
+  interne, pas de jargon technique ("source S3", JSON, balises). Longueur adaptee.
+- couverture : 5 = repond pleinement ; 3 = repond partiellement puis renvoie ailleurs ;
+  1 = refuse ou dit "je n'ai pas cette information" alors que la question est standard.
+
+Puis :
+- refus : true si la reponse esquive l'essentiel de la question.
+- erreur_factuelle : true si tu es SUR qu'un fait cite est faux (formation inexistante, chiffre
+  invraisemblable, procedure fausse). Donne le detail. Dans le doute, false.
+- cause_echec : si references < 3 ou couverture < 3, ta meilleure hypothese :
+  "data_absente" (l'info ne semble pas exister dans une base de fiches), "retrieval" (l'info existe
+  surement dans une base Parcoursup/MonMaster mais n'a pas ete trouvee), "generation" (l'info etait
+  la ou est de culture generale, mais la redaction l'a mal exploitee), "format" (probleme de forme
+  seulement). Sinon "aucune".
+- commentaire : 1-2 phrases, la chose la plus importante a corriger.
+
+Reponds UNIQUEMENT en JSON : {"references":n,"comprehension":n,"expression":n,"couverture":n,
+"refus":bool,"erreur_factuelle":bool,"erreur_detail":"...","cause_echec":"...","commentaire":"..."}
+
+TACHES : 6, oid dans l'ordre : 18236d97db, 6dc48a2131, 790d280994, 07641ad7c0, b748725402, dbff5e2764
+
+=== TACHE oid=18236d97db ===
+PROFIL : etudiant_superieur ; tags : metiers_sens2
+
+QUESTION DU JEUNE :
+Après un BUT informatique, quels métiers et quel salaire ?
+
+REPONSE DE L'ASSISTANT :
+Un BUT informatique donne accès aux métiers du développement, des réseaux, de la sécurité et des données : c'est la formation minimale que l'Onisep indique pour eux. Je n'ai pas de salaire officiel pour ces métiers dans mes sources, mais je peux te donner l'insertion des diplômés.
+
+**Les métiers, selon le parcours du BUT** (niveau d'accès au métier selon l'Onisep entre parenthèses)
+- Réalisation d'applications : développeur informatique (bac+2), intégrateur web (bac+2), testeur en informatique (bac+2)
+- Intégration d'applications et management du système d'information : développeur informatique (bac+2), intégrateur web (bac+2)
+- Administration, gestion et exploitation des données : administrateur de base de données (bac+3), développeur informatique (bac+2)
+- Déploiement d'applications communicantes et sécurisées : administrateur de réseaux (bac+2), développeur informatique (bac+2), analyste SOC (bac+3), hacker éthique (bac+3)
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+Ce sont les conditions d'accès officielles, pas un relevé de ce que deviennent réellement les diplômés.
+
+**Le salaire**
+Je n'ai pas de chiffre officiel de salaire pour ces métiers : regarde les fiches métiers de l'Onisep ou l'enquête d'insertion de l'IUT qui t'intéresse.
+
+**L'insertion, pour situer**
+Part des diplômés sortis des études en emploi salarié en France 12 mois après le diplôme (promotion 2024) :
+- près de 6 sur 10 au niveau national, toutes formations de cette mention ;
+- 3 sur 4 à l'IUT de Lille - Université de Lille (sur 37 sortants).
+
+Beaucoup poursuivent aussi leurs études : au niveau national, 1735 diplômés de cette mention ont continué après le BUT, contre 676 sortis des études (promotion 2024).
+
+Tu veux que je regarde les poursuites d'études possibles après un BUT informatique ?
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+=== FIN TACHE oid=18236d97db ===
+
+=== TACHE oid=6dc48a2131 ===
+PROFIL : etudiant_superieur ; tags : ecoles_reconnues
+
+QUESTION DU JEUNE :
+Epitech, c'est reconnu par l'État ?
+
+REPONSE DE L'ASSISTANT :
+Je ne trouve pas Epitech dans mes sources — elle n'est pas sur Parcoursup, donc je ne peux pas te confirmer son statut exact. Mais « reconnu par l'État » a un sens précis, et ça se vérifie en deux minutes.
+
+**Ce que veut dire « reconnu par l'État »**
+- La reconnaissance par l'État concerne l'établissement, pas les diplômes qu'il délivre : elle atteste qu'il rend un service utile à l'enseignement supérieur et garantit sa qualité (Ministère de l'Enseignement supérieur).
+- Une école privée ne peut de toute façon pas délivrer de diplôme national (licence, master, doctorat) : elle délivre son propre titre (Ministère de l'Enseignement supérieur).
+
+**Ce qui compte pour ton diplôme**
+- C'est l'enregistrement au RNCP, le répertoire national des certifications professionnelles : un titre y figurant est officiellement reconnu comme « à finalité professionnelle », c'est-à-dire délivré au nom de l'État (Service-public.fr).
+- Tu peux vérifier sur le RNCP si le titre d'Epitech y est enregistré, dans quel domaine et à quel niveau (du niveau 1 au 8) (Service-public.fr). L'enregistrement est valable au maximum 5 ans, donc vérifie aussi sa date (Légifrance).
+
+En résumé : cherche « Epitech » sur le site de France Compétences (le RNCP) pour voir si son titre est certifié et à quel niveau — c'est ça qui compte pour les employeurs et pour continuer tes études.
+
+Tu veux que je te montre les formations informatiques publiques (BUT, écoles d'ingénieurs) comme alternatives ?
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Les établissements d'enseignement supérieur privés | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/les-etablissements-d-enseignement-superieur-prives-46348 (relevé le 2026-09-27)
+- Service-public.fr : « Quels titres et diplômes sont reconnus comme étant à finalité professionnelle ? | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F15984 (relevé le 2026-09-27)
+- Légifrance : « Section 3 : Enregistrement dans les répertoires nationaux (Articles L6113-5 à L6113-10) - Légifrance », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072050/LEGISCTA000037374032/ (relevé le 2026-09-27)
+=== FIN TACHE oid=6dc48a2131 ===
+
+=== TACHE oid=790d280994 ===
+PROFIL : etudiant_superieur ; tags : metiers_sens1
+
+QUESTION DU JEUNE :
+Je veux devenir avocat, quel parcours ?
+
+REPONSE DE L'ASSISTANT :
+Pour devenir **avocat en France**, le parcours “classique” en 2026 est :
+
+### 1) Après le bac : Licence de droit (3 ans)
+Sur Parcoursup, vise une **Licence Droit** à l’université. Exemples réputés selon les villes :  
+- **Paris-Panthéon-Assas**, **Paris 1 Panthéon-Sorbonne**, **Université Paris Cité**  
+- **Lyon 3 Jean Moulin**, **Aix-Marseille**, **Bordeaux**, **Toulouse Capitole**, **Montpellier**, **Lille**, **Rennes 1**, **Strasbourg**  
+
+Un bac général avec spécialités type **HGGSP, SES, Humanités, maths** convient bien. Le plus important : très bon niveau en **rédaction, argumentation, méthode**, et régularité.
+
+### 2) Master de droit (2 ans)
+Après la licence, il faut poursuivre en **Master**. En 2026, il est fortement recommandé — et en pratique souvent nécessaire — d’aller jusqu’au **Master 2**.  
+Choisis selon le type d’avocat que tu veux devenir :  
+- **Droit pénal** : avocat pénaliste  
+- **Droit des affaires / fiscal / bancaire** : cabinets d’affaires  
+- **Droit social** : droit du travail  
+- **Droit public** : collectivités, marchés publics  
+- **Droit international / européen** : profils plus sélectifs  
+
+Les Masters sont sélectifs : il faut viser de bons résultats dès la L1/L2.
+
+### 3) Préparation du CRFPA via un IEJ
+Ensuite tu t’inscris à un **IEJ** — Institut d’Études Judiciaires — pour préparer l’examen d’entrée à l’école d’avocats : le **CRFPA**.  
+C’est un concours/examen difficile : beaucoup d’étudiants prennent une préparation privée en plus, mais ce n’est pas obligatoire. Les frais peuvent aller de quelques centaines d’euros à plusieurs milliers selon la prépa.
+
+### 4) École d’avocats + CAPA
+Si tu réussis le CRFPA, tu entres dans une **EDA** — École d’avocats — pour environ **18 mois** de formation : cours, projet pédagogique, stages en cabinet.  
+À la fin, tu passes le **CAPA** — Certificat d’Aptitude à la Profession d’Avocat. Ensuite tu prêtes serment et tu t’inscris à un barreau.
+
+### Parcours résumé
+**Bac → Licence droit 3 ans → Master droit 2 ans → IEJ/CRFPA → École d’avocats → CAPA → avocat**
+
+Mon conseil : choisis une licence où tu peux réussir, pas seulement la plus prestigieuse. En droit, les notes comptent énormément pour accéder aux bons Masters.
+=== FIN TACHE oid=790d280994 ===
+
+=== TACHE oid=07641ad7c0 ===
+PROFIL : etudiant_superieur ; tags : licence
+
+QUESTION DU JEUNE :
+Quel est le taux de réussite en licence de droit à Assas ?
+
+REPONSE DE L'ASSISTANT :
+Je n'ai pas le taux de réussite (la part des étudiants qui décrochent leur licence) pour la licence de droit d'Assas : mes sources ne le publient pas pour cette formation. Regarde la page « réussite en licence » du site de l'université Paris-Panthéon-Assas, qui publie ses propres statistiques.
+
+Ce que j'ai sur cette licence à Paris :
+- Taux d'accès 2025 : 11 %, soit environ 1 candidat sur 9 a reçu une proposition — c'est la part des candidats qui ont reçu une proposition, pas un taux de réussite (14 % en 2024, 15 % en 2023).
+- Places : 972 (session 2025).
+- Assas a aussi une antenne à Melun : taux d'accès 44 % en 2025 (près d'1 candidat sur 2), 530 places.
+
+Tu veux que je compare avec les taux d'accès d'autres licences de droit à Paris ?
+=== FIN TACHE oid=07641ad7c0 ===
+
+=== TACHE oid=b748725402 ===
+PROFIL : etudiant_superieur ; tags : admissions_paralleles
+
+QUESTION DU JEUNE :
+Après un BTS, quelles écoles d'ingénieurs recrutent sur titre ?
+
+REPONSE DE L'ASSISTANT :
+Je n'ai pas dans mes sources la liste des écoles d'ingénieurs qui recrutent sur titre après un BTS : je ne peux donc pas te les nommer sans risquer de me tromper. Le ministère confirme seulement que certaines écoles admettent des titulaires de BTS, « après un concours spécial ou un entretien et/ou un examen du dossier » (Ministère de l'Enseignement supérieur).
+
+**Les trois voies après un BTS**
+- Une classe préparatoire scientifique aux grandes écoles (ATS), puis les concours (Ministère de l'Enseignement supérieur).
+- Une licence professionnelle ou un BUT dans un domaine compatible avec ton BTS (Ministère de l'Enseignement supérieur).
+- Une admission directe dans certaines écoles d'ingénieurs, sur concours spécial, entretien et/ou dossier (Ministère de l'Enseignement supérieur) — c'est cette voie qu'on appelle souvent « sur titre » ou « admission parallèle », mais chaque école fixe ses propres règles.
+
+**Où trouver la liste**
+- L'annuaire des écoles accréditées par la CTI (Commission des titres d'ingénieur), qui recense toutes les écoles habilitées.
+- La page « admissions » de chaque école qui t'intéresse : cherche la rubrique candidats en bac+2 (BTS/BUT/DUT), qui précise si l'entrée se fait sur dossier, sur titre ou sur concours.
+
+Tu veux que je cherche comment fonctionne la prépa ATS, l'autre voie vers les écoles après un BTS ?
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Brevet de technicien supérieur (BTS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/brevet-de-technicien-superieur-bts-45915 (relevé le 2026-09-27)
+=== FIN TACHE oid=b748725402 ===
+
+=== TACHE oid=dbff5e2764 ===
+PROFIL : etudiant_superieur ; tags : alternance
+
+QUESTION DU JEUNE :
+Quel est le rythme de l'alternance en BUT informatique à Bordeaux ?
+
+REPONSE DE L'ASSISTANT :
+À **l’IUT de Bordeaux – site de Gradignan**, le **BUT Informatique** se fait généralement :
+
+- **BUT 1 : en formation initiale** (pas d’alternance en 1re année, sauf changement récent à vérifier).
+- **Alternance à partir du BUT 2**, puis en **BUT 3**, en contrat d’apprentissage ou de professionnalisation.
+
+Pour le **rythme**, l’IUT publie un calendrier annuel ; il peut varier selon les promotions. À ma connaissance, le fonctionnement est plutôt par **blocs de semaines** — typiquement autour de **2 semaines à l’IUT / 2 semaines en entreprise**, avec parfois des périodes plus longues à l’IUT au moment de la rentrée, des SAE/projets ou des évaluations.
+
+Donc ce n’est pas un rythme du type “2 jours école / 3 jours entreprise” chaque semaine.
+
+Je te conseille de vérifier le **calendrier d’alternance 2026-2027** directement auprès du département Informatique de l’IUT de Bordeaux, car les calendriers précis changent d’une année à l’autre.  
+Mots-clés utiles : **“IUT Bordeaux BUT Informatique alternance calendrier Gradignan”**.
+=== FIN TACHE oid=dbff5e2764 ===

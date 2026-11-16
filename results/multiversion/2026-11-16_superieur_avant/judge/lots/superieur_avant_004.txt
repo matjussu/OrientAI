@@ -1,0 +1,241 @@
+RUBRIQUE (consignes du juge, à appliquer telles quelles) :
+Tu es un conseiller d'orientation senior du systeme francais (Parcoursup, MonMaster, universites,
+IUT, BTS, CPGE, ecoles, RNCP, insertion). Nous sommes en septembre 2026. Tu evalues en aveugle la
+reponse d'un assistant a un jeune (lyceen ou etudiant). Tu ne sais pas quel systeme l'a produite.
+
+Note chaque critere de 1 (mauvais) a 5 (excellent) :
+- references : les formations, etablissements, dispositifs, chiffres cites sont-ils pertinents et
+  corrects POUR CE PROFIL ? 1 = references absentes ou hors sujet ou fausses ; 3 = correctes mais
+  generiques ou incompletes (il manque l'evidence : ex. pas de Licence Informatique pour un lyceen
+  qui la demande dans une ville qui en a une) ; 5 = les bonnes references, precises, avec chiffres utiles.
+  Une reponse qui ne cite aucune reference concrete ne peut pas depasser 2.
+- comprehension : la reponse tient-elle compte du niveau, du lieu, des contraintes, de l'implicite ?
+  Si le profil est trop vague, poser UNE bonne question de clarification vaut 4-5.
+- expression : francais naturel, tutoiement coherent, structure lisible, pas de contradiction
+  interne, pas de jargon technique ("source S3", JSON, balises). Longueur adaptee.
+- couverture : 5 = repond pleinement ; 3 = repond partiellement puis renvoie ailleurs ;
+  1 = refuse ou dit "je n'ai pas cette information" alors que la question est standard.
+
+Puis :
+- refus : true si la reponse esquive l'essentiel de la question.
+- erreur_factuelle : true si tu es SUR qu'un fait cite est faux (formation inexistante, chiffre
+  invraisemblable, procedure fausse). Donne le detail. Dans le doute, false.
+- cause_echec : si references < 3 ou couverture < 3, ta meilleure hypothese :
+  "data_absente" (l'info ne semble pas exister dans une base de fiches), "retrieval" (l'info existe
+  surement dans une base Parcoursup/MonMaster mais n'a pas ete trouvee), "generation" (l'info etait
+  la ou est de culture generale, mais la redaction l'a mal exploitee), "format" (probleme de forme
+  seulement). Sinon "aucune".
+- commentaire : 1-2 phrases, la chose la plus importante a corriger.
+
+Reponds UNIQUEMENT en JSON : {"references":n,"comprehension":n,"expression":n,"couverture":n,
+"refus":bool,"erreur_factuelle":bool,"erreur_detail":"...","cause_echec":"...","commentaire":"..."}
+
+TACHES : 6, oid dans l'ordre : a1c4b8133b, 4ef28fc45a, 468ca48636, f17f08e308, 85cb1bb30e, a8764fcea6
+
+=== TACHE oid=a1c4b8133b ===
+PROFIL : etudiant_superieur ; tags : metiers_sens1
+
+QUESTION DU JEUNE :
+Je veux devenir ostéopathe, comment faire ?
+
+REPONSE DE L'ASSISTANT :
+Pour devenir **ostéopathe en France**, la voie classique est une **formation en 5 ans après le bac** dans une **école agréée par le ministère de la Santé**. Attention : ce n’est pas un diplôme d’État comme kiné ou médecin, mais un **diplôme d’ostéopathe** donnant le droit d’user du titre, uniquement si l’école est agréée.
+
+### 1) Après le bac : entrer en école d’ostéopathie
+Tu peux candidater directement après un **bac général** ou technologique. Les spécialités utiles au lycée :  
+- **SVT** très recommandée  
+- **Physique-chimie** utile  
+- éventuellement **maths complémentaires**  
+Un bac ST2S peut aussi être cohérent, mais certaines écoles privilégient les profils solides en sciences.
+
+Les admissions se font souvent **hors Parcoursup**, sur dossier + entretien, parfois tests. Certaines écoles peuvent être visibles sur Parcoursup selon les années, mais il faut vérifier école par école.
+
+### 2) La formation
+La formation dure généralement **5 ans**, avec environ **4 860 heures** de cours et de pratique clinique. Tu étudies : anatomie, physiologie, biomécanique, sémiologie, techniques ostéopathiques, stages cliniques, prise en charge de patients.
+
+### 3) Bien choisir ton école
+C’est le point le plus important. Il faut absolument vérifier que l’école est **agréée** pour l’année où tu entres, sur le site du ministère de la Santé. Les agréments peuvent changer.
+
+Exemples d’écoles connues — à vérifier en 2026 avant candidature :  
+- **ESO Paris – École Supérieure d’Ostéopathie**, Champs-sur-Marne  
+- **ISOstéo Lyon**  
+- **CEESO Paris / CEESO Lyon**  
+- **IdHEO Nantes**  
+- **COP Aix-Marseille**  
+- **Institut Toulousain d’Ostéopathie**
+
+### 4) Coût et débouchés
+Les écoles sont majoritairement privées : compte souvent **8 000 à 10 000 € par an**, donc environ **40 000 à 50 000 €** sur 5 ans, parfois plus avec matériel, logement, déplacements.
+
+Côté emploi, il faut être lucide : beaucoup d’ostéopathes s’installent en **libéral**, et le marché est assez concurrentiel dans certaines villes. Les revenus au début peuvent être irréguliers. L’ostéopathie n’est pas remboursée par la Sécurité sociale, seulement parfois par les mutuelles.
+
+### 5) Alternative possible
+Tu peux aussi faire d’abord **kiné**, médecine ou une autre profession de santé, puis te spécialiser en ostéopathie. C’est plus long, mais souvent plus sécurisant professionnellement.
+
+Si tu es en terminale, je te conseille de candidater à plusieurs écoles agréées et de comparer : coût, clinique interne, nombre d’heures de pratique, taux d’abandon, réseau d’anciens élèves.
+=== FIN TACHE oid=a1c4b8133b ===
+
+=== TACHE oid=4ef28fc45a ===
+PROFIL : etudiant_superieur ; tags : prepa
+
+QUESTION DU JEUNE :
+Je suis en ECG : quelles écoles de commerce passent par la BCE, combien de places ?
+
+REPONSE DE L'ASSISTANT :
+En **ECG**, le concours **BCE** donne accès surtout aux Programmes Grande École suivants. Les **places 2027 ne sont peut-être pas encore définitivement publiées** en septembre 2026 : je te mets les **ordres de grandeur des dernières sessions**, à vérifier dans la notice BCE.
+
+| École via BCE | Places prépa environ |
+|---|---:|
+| **HEC Paris** | ~400 |
+| **ESSEC Business School** | ~420 |
+| **ESCP Business School** | ~410 |
+| **emlyon business school** | ~540 |
+| **EDHEC Business School** | ~520 |
+| **SKEMA Business School** | ~550 |
+| **Audencia** | ~500 |
+| **Grenoble École de Management – GEM** | ~490 |
+| **TBS Education** | ~420 |
+| **ICN Business School** | ~250-300 |
+| **Burgundy School of Business – BSB** | ~250-270 |
+| **Institut Mines-Télécom Business School – IMT-BS** | ~180-220 |
+| **Excelia Business School** | ~100-150 |
+| **EM Normandie** | ~100-150 |
+| **EMLV** | ~100-150 |
+| **INSEEC Grande École** | ~100-130 |
+| **ISC Paris** | ~100-130 |
+| **ESC Clermont Business School** | ~70-90 |
+| **EDC Paris Business School** | ~50-80 |
+| **South Champagne Business School – SCBS** | ~50-60 |
+| **ISG** | ~40-60 |
+| **Brest Business School** | ~30-40 |
+
+Au total, la **BCE représente environ 5 800 à 6 200 places** selon les années et le périmètre exact retenu.
+
+Attention : certaines écoles que les ECG visent aussi ne sont **pas dans la BCE** mais dans **Ecricome** : **NEOMA, KEDGE, Rennes School of Business, Montpellier Business School, EM Strasbourg**. Il faut donc souvent s’inscrire aux **deux concours BCE + Ecricome** pour maximiser tes chances.
+
+Mon conseil : si tu es en ECG, ne raisonne pas seulement “prestige” ; regarde aussi les **barres d’admissibilité**, les coefficients selon tes forces — maths, géopo/ESH, langues — et les frais de scolarité, souvent autour de **45 000 à 60 000 €** sur le Programme Grande École dans les écoles les plus chères.
+=== FIN TACHE oid=4ef28fc45a ===
+
+=== TACHE oid=468ca48636 ===
+PROFIL : etudiant_superieur ; tags : ecoles_reconnues
+
+QUESTION DU JEUNE :
+Le bachelor de l'ESSEC donne-t-il le grade de licence, et combien il coûte ?
+
+REPONSE DE L'ASSISTANT :
+Je ne trouve pas le Bachelor de l'ESSEC dans mes sources : je ne peux donc ni te confirmer son grade ni t'en donner le coût. Voici ce que disent les règles officielles pour y voir clair.
+
+**Ce que dit la règle générale**
+- Un établissement d'enseignement supérieur privé ne peut pas délivrer de diplôme national comme la licence : son bachelor n'est donc pas une licence au sens strict (Ministère de l'Enseignement supérieur).
+- En revanche, un diplôme privé peut être autorisé à conférer le grade de licence à ses titulaires, s'il remplit des critères sur les acquisitions visées et l'organisation de la formation (Ministère de l'Enseignement supérieur). C'est le cas de certains diplômes d'écoles de commerce, à côté des IEP et de certaines écoles d'ingénieurs et de journalisme (MonMaster).
+- Les écoles de commerce privées peuvent aussi faire viser leurs diplômes par le ministère, après évaluation de la commission d'évaluation des formations de gestion (CEFDG) ; certains diplômes visés confèrent le grade de master (Ministère de l'Enseignement supérieur).
+
+**Pour l'ESSEC précisément**
+- Le grade éventuel figure dans l'arrêté ministériel qui vise le diplôme : vérifie sur le site de l'ESSEC (rubrique du Bachelor) ou sur www.cefdg.fr.
+- Le coût (frais de scolarité annuels) est publié par l'école elle-même : regarde la page officielle du Bachelor de l'ESSEC.
+
+Le grade compte si tu envisages un master ensuite : un diplôme conférant le grade de licence permet de candidater en master, alors qu'un diplôme sans cette reconnaissance laisse l'appréciation à chaque établissement (MonMaster). Tu veux que je cherche des formations de gestion alternatives, avec leurs coûts ?
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Les établissements d'enseignement supérieur privés | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/les-etablissements-d-enseignement-superieur-prives-46348 (relevé le 2026-09-27)
+- Ministère de l'Enseignement supérieur : « La licence | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/la-licence-46163 (relevé le 2026-09-27)
+- MonMaster : « Qui peut candidater sur Mon Master ? — La plateforme nationale des masters », https://information.monmaster.gouv.fr/qui-peut-candidater-sur-mon-master/ (relevé le 2026-09-27)
+=== FIN TACHE oid=468ca48636 ===
+
+=== TACHE oid=f17f08e308 ===
+PROFIL : etudiant_superieur ; tags : master
+
+QUESTION DU JEUNE :
+Quels masters de finance à Paris, et sont-ils sélectifs ?
+
+REPONSE DE L'ASSISTANT :
+Oui : **les masters de finance à Paris sont globalement sélectifs**, surtout ceux orientés marchés, corporate finance, asset management, audit/transaction services. La sélection se fait en général à l’entrée en **M1** via **Mon Master** ou plateformes propres selon les établissements.
+
+### Masters publics / universitaires réputés à Paris-IDF
+
+- **Université Paris Dauphine-PSL** – Master Finance : parcours finance d’entreprise, marchés financiers, asset management, banque, etc.  
+  Très sélectif. Dauphine est une référence nationale en finance. Bon niveau attendu en maths, stats, économétrie, compta/finance, anglais.
+
+- **Université Paris 1 Panthéon-Sorbonne** – Masters en **Finance**, **Monnaie Banque Finance Assurance**, **Finance d’entreprise et ingénierie financière** selon parcours.  
+  Sélectif, avec forte demande. Bon dossier en éco-gestion, économie, MIASHS ou équivalent.
+
+- **Université Paris-Panthéon-Assas** – Masters orientés **banque-finance**, finance d’entreprise, droit financier selon parcours.  
+  Sélectif, intéressant si tu as un profil économie-gestion ou droit/finance.
+
+- **IAE Paris-Sorbonne Business School** – Masters en finance, contrôle, audit, management financier.  
+  Sélectif, souvent apprécié pour l’alternance et la proximité entreprises.
+
+- **Université Paris Nanterre** – Master **Monnaie Banque Finance Assurance**, finance, contrôle des risques.  
+  Sélectif mais généralement un peu moins fermé que Dauphine ou Sorbonne sur certains parcours.
+
+- **Université Paris Cité / Gustave Eiffel / Paris-Saclay** en Île-de-France : parcours en finance, risques, data/finance ou économie financière selon les années. À regarder selon ton profil.
+
+### Grandes écoles et écoles privées à Paris
+
+- **HEC Paris**, **ESSEC**, **ESCP Business School** : MSc / Master in Finance, spécialisations corporate finance, investment banking, financial markets.  
+  Très sélectifs, souvent excellents pour banque d’affaires, conseil, marchés. Coût élevé : souvent **20 000 à 40 000 €+** selon programme.
+
+- **Sciences Po Paris** – Master **Finance and Strategy**.  
+  Très sélectif, bon pour stratégie, conseil, corporate finance, secteur public/privé. Frais variables selon revenus.
+
+- **SKEMA, NEOMA, EDHEC, emlyon** ont aussi des MSc finance accessibles depuis Paris ou avec campus/présence francilienne selon programmes, mais ce ne sont pas tous des masters nationaux.
+
+### Niveau de sélectivité
+
+Pour les meilleurs masters parisiens, vise au minimum :  
+- bonnes notes en L2/L3, idéalement **mention assez bien/bien** ;  
+- solides bases en **finance, comptabilité, statistiques, maths, économie** ;  
+- stage, alternance ou expérience associative finance ;  
+- anglais correct, parfois TOEIC/IELTS ;  
+- projet professionnel clair.
+
+En université publique, les frais restent modérés, autour de quelques centaines d’euros par an, hors CVEC, sauf cas particuliers. En école privée, le coût est beaucoup plus élevé. Les taux d’accès exacts changent chaque année : il faut vérifier sur **Mon Master 2026** et les sites des établissements.
+=== FIN TACHE oid=f17f08e308 ===
+
+=== TACHE oid=85cb1bb30e ===
+PROFIL : etudiant_superieur ; tags : metiers_sens1
+
+QUESTION DU JEUNE :
+Je veux devenir avocat, quel parcours ?
+
+REPONSE DE L'ASSISTANT :
+Pour devenir avocat, tu passes d'abord par des études de droit à l'université : une licence de droit (3 ans), puis un master (2 ans). La formation professionnelle propre aux avocats vient ensuite — ses règles ne sont pas détaillées dans mes sources, la fiche métier Onisep de l'avocat les donne.
+
+**Les étapes**
+- **Licence de droit** : 3 ans à l'université (6 semestres, 180 crédits) (Ministère de l'Enseignement supérieur). Tu y postules sur Parcoursup dès la terminale. Elle prépare à la fois à la poursuite d'études et à l'insertion (Ministère de l'Enseignement supérieur), et son organisation te laisse le temps de mûrir ton projet.
+- **Master** : 2 ans après la licence ; la licence permet de solliciter une inscription en cursus master (Ministère de l'Enseignement supérieur). Les candidatures se font sur MonMaster.
+- **École de formation des avocats (CRFPA)** : c'est la dernière étape avant l'exercice. Je n'ai pas dans mes sources ses conditions d'entrée ni son contenu : regarde la fiche métier Onisep « avocat », ou le site du Conseil national des barreaux.
+
+Tu es en terminale, avec quel bac et quelles spécialités ? Et dans quelle ville ou région veux-tu étudier, pour que je cherche les licences de droit ?
+
+Sources :
+- Ministère de l'Enseignement supérieur : « La licence | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/la-licence-46163 (relevé le 2026-09-27)
+=== FIN TACHE oid=85cb1bb30e ===
+
+=== TACHE oid=a8764fcea6 ===
+PROFIL : etudiant_superieur ; tags : prepa
+
+QUESTION DU JEUNE :
+En PC à Lyon, quelles écoles je peux viser et combien d'élèves y entrent ?
+
+REPONSE DE L'ASSISTANT :
+Depuis une PC, tu intègres les écoles par concours : les grandes banques d'épreuves sont X-ENS et inter-ENS, Mines-Ponts, Centrale-Supélec, CCINP, e3a Polytech, banque filière PT, banque agro-véto et G2E. Je n'ai pas dans mes sources les places offertes à la voie PC ni le nombre d'intégrés par école : chaque concours les publie sur son site officiel.
+
+**Les concours après une PC**
+- La filière scientifique prépare aux concours des quatre écoles normales supérieures, des écoles d'ingénieurs, des écoles vétérinaires et des écoles militaires (Ministère de l'Enseignement supérieur).
+- Huit grandes banques d'épreuves : X-ENS et inter-ENS, Mines-Ponts, Centrale-Supélec, CCINP, e3a Polytech, banque filière PT, banque agro-véto, G2E (Ministère de l'Enseignement supérieur).
+- Chacune se subdivise en plusieurs concours selon la voie d'origine (MP, PC, PSI...), soit plus d'une vingtaine de concours au total ; en PC, tu passes ceux ouverts à ta voie (Ministère de l'Enseignement supérieur).
+
+**Combien d'élèves y entrent**
+- Mes sources couvrent Parcoursup (entrée après le bac) et MonMaster, pas les concours de prépa : je n'ai ni les places offertes aux PC, ni le nombre d'intégrés par école ou par concours.
+- Les places offertes par filière et les rapports des concours sont publiés sur les sites officiels des banques d'épreuves : c'est là qu'il faut regarder.
+
+**Côté Lyon**
+- Je ne peux pas te dire quelles écoles lyonnaises recrutent des PC par concours : je n'ai pas cette information vérifiée.
+- Ce que mes sources montrent autour de Lyon, c'est l'entrée après le bac : parmi les écoles d'ingénieurs, INSA Lyon, Polytech Lyon, CPE Lyon, ECAM LaSalle, ISARA, ESME Sudria — leurs chiffres concernent les bacheliers, pas les préparationnaires.
+
+Tu veux que je regarde l'une de ces écoles lyonnaises en détail ?
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)
+=== FIN TACHE oid=a8764fcea6 ===

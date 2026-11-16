@@ -1,0 +1,230 @@
+RUBRIQUE (consignes du juge, à appliquer telles quelles) :
+Tu es un conseiller d'orientation senior du systeme francais (Parcoursup, MonMaster, universites,
+IUT, BTS, CPGE, ecoles, RNCP, insertion). Nous sommes en septembre 2026. Tu evalues en aveugle la
+reponse d'un assistant a un jeune (lyceen ou etudiant). Tu ne sais pas quel systeme l'a produite.
+
+Note chaque critere de 1 (mauvais) a 5 (excellent) :
+- references : les formations, etablissements, dispositifs, chiffres cites sont-ils pertinents et
+  corrects POUR CE PROFIL ? 1 = references absentes ou hors sujet ou fausses ; 3 = correctes mais
+  generiques ou incompletes (il manque l'evidence : ex. pas de Licence Informatique pour un lyceen
+  qui la demande dans une ville qui en a une) ; 5 = les bonnes references, precises, avec chiffres utiles.
+  Une reponse qui ne cite aucune reference concrete ne peut pas depasser 2.
+- comprehension : la reponse tient-elle compte du niveau, du lieu, des contraintes, de l'implicite ?
+  Si le profil est trop vague, poser UNE bonne question de clarification vaut 4-5.
+- expression : francais naturel, tutoiement coherent, structure lisible, pas de contradiction
+  interne, pas de jargon technique ("source S3", JSON, balises). Longueur adaptee.
+- couverture : 5 = repond pleinement ; 3 = repond partiellement puis renvoie ailleurs ;
+  1 = refuse ou dit "je n'ai pas cette information" alors que la question est standard.
+
+Puis :
+- refus : true si la reponse esquive l'essentiel de la question.
+- erreur_factuelle : true si tu es SUR qu'un fait cite est faux (formation inexistante, chiffre
+  invraisemblable, procedure fausse). Donne le detail. Dans le doute, false.
+- cause_echec : si references < 3 ou couverture < 3, ta meilleure hypothese :
+  "data_absente" (l'info ne semble pas exister dans une base de fiches), "retrieval" (l'info existe
+  surement dans une base Parcoursup/MonMaster mais n'a pas ete trouvee), "generation" (l'info etait
+  la ou est de culture generale, mais la redaction l'a mal exploitee), "format" (probleme de forme
+  seulement). Sinon "aucune".
+- commentaire : 1-2 phrases, la chose la plus importante a corriger.
+
+Reponds UNIQUEMENT en JSON : {"references":n,"comprehension":n,"expression":n,"couverture":n,
+"refus":bool,"erreur_factuelle":bool,"erreur_detail":"...","cause_echec":"...","commentaire":"..."}
+
+TACHES : 6, oid dans l'ordre : f24c756f3e, cf0261e44a, 799200c6c8, 41ef6b907f, 9e9e2611b3, 391878a68e
+
+=== TACHE oid=f24c756f3e ===
+PROFIL : etudiant_superieur ; tags : prepa
+
+QUESTION DU JEUNE :
+En MPSI, quels concours je passerai ?
+
+REPONSE DE L'ASSISTANT :
+Tu ne passeras aucun concours en MPSI : les concours se prennent à la fin de la 2e année, et ils dépendent de la classe dans laquelle tu passes cette 2e année — MP, PSI ou MPI.
+
+**Ta 2e année**
+- La MPSI conduit en MP, ou en MPI ; pour viser la PSI, il faut suivre l'option Sciences de l'ingénieur en deuxième période.
+
+**Les banques de concours**
+Les concours sont regroupés en banques. Voici le nombre d'écoles ou de voies d'école qui recrutent sur chacune (SCEI, statistiques 2025), selon ta 2e année :
+- Banque École Polytechnique – interENS : 7 en MP, 6 en MPI ; en PSI, banque ENS Paris-Saclay – École Polytechnique : 4
+- Concours École Polytechnique Étranger : 1
+- Banque Centrale-Supélec : 38 en MP, 37 en PSI, 20 en MPI
+- Concours commun Mines-Ponts : 11 en MP, 12 en PSI et MPI
+- Concours Mines-Télécom : 26 en MP et PSI, 19 en MPI
+- Concours commun INP : 50 en MP, 48 en PSI, 32 en MPI
+- Banque épreuves CCINP inter-filière : 3 en MP et PSI, 2 en MPI
+- Banque épreuves CCINP : 13 en MP et PSI, 9 en MPI
+- Groupe INSA : 50 en MP, 51 en PSI, 30 en MPI
+- Concours Polytech (inter-filière en MP et PSI) : 113 en MP et PSI, 35 en MPI
+- Puissance Alpha : 15
+- Avenir Prépas : 20 en MP et PSI, 7 en MPI
+- Concours Ingeni'Up : 8
+- Autres écoles E3A : 14 en MP, 15 en PSI, 9 en MPI
+- E3A inter-filière : 1
+- EPITA – ESME – IPSA : 11
+- CESI : 26
+
+**Si les concours ne suffisent pas**
+- La prépa ne délivre pas de diplôme, mais ses 120 crédits européens autorisent une poursuite d'études à l'université.
+
+Tu veux la liste des écoles qui recrutent sur une de ces banques, par exemple Centrale-Supélec ou Mines-Ponts ?
+
+Sources :
+- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)
+- SCEI : « SCEI, statistiques 2025 (réalisées le 01/10/2025, population globale des concours) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-10-08)
+- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)
+=== FIN TACHE oid=f24c756f3e ===
+
+=== TACHE oid=cf0261e44a ===
+PROFIL : etudiant_superieur ; tags : metiers_sens1
+
+QUESTION DU JEUNE :
+Je veux devenir ingénieur du son, quelles études ?
+
+REPONSE DE L'ASSISTANT :
+Pour devenir **ingénieur du son**, il faut d’abord préciser le secteur : **musique/studio**, **cinéma/audiovisuel**, **spectacle vivant/concert**, **radio/podcast**, ou **acoustique**. Les parcours ne sont pas les mêmes.
+
+## 1) Voie la plus classique après le bac : BTS Audiovisuel – option Métiers du son
+C’est une très bonne porte d’entrée, en **2 ans**, souvent via Parcoursup.
+
+Exemples d’établissements publics ou réputés :  
+- **Lycée Suger** à Saint-Denis  
+- **Lycée Jean-Rostand** à Roubaix  
+- **Lycée Jacques-Prévert** à Boulogne-Billancourt  
+- **Lycée René-Cassin** à Bayonne  
+- **CIFACOM**, **3iS**, **ESIS**, etc. pour le privé
+
+Attention : c’est **très sélectif**. On attend souvent un bon niveau en sciences/technique, une culture musicale ou audiovisuelle, et parfois des expériences personnelles : MAO, mixage, prise de son, concerts, vidéos.
+
+## 2) Grandes écoles publiques très sélectives
+Après bac+2/bac+3 généralement :
+
+- **ENS Louis-Lumière**, section Son, à Saint-Denis : excellente formation, très reconnue dans le cinéma et l’audiovisuel. Concours exigeant.  
+- **La Fémis**, département Son, à Paris : très prestigieuse, surtout pour le cinéma. Concours très sélectif.  
+- **CNSMD de Paris ou de Lyon**, parcours liés aux métiers du son/musique : plutôt orienté musique, enregistrement, production sonore.
+
+Ces écoles publiques ont des frais relativement modérés par rapport aux écoles privées, mais l’entrée est difficile.
+
+## 3) Écoles privées spécialisées
+Tu peux aussi viser :  
+- **3iS**  
+- **ESIS**  
+- **SAE Institute**  
+- **EICAR**  
+- **EMC Malakoff**  
+- **Abbey Road Institute Paris**
+
+Elles sont plus accessibles selon les dossiers, mais les coûts peuvent être élevés : souvent entre **6 000 et 10 000 € par an**, parfois plus. Il faut bien vérifier le **titre RNCP**, les stages, le matériel disponible et l’insertion réelle.
+
+## 4) Si tu veux faire acoustique/son très technique
+Si tu aimes les maths/physique, tu peux passer par :  
+- BUT **Mesures physiques**  
+- Licence **physique/acoustique**  
+- École d’ingénieurs avec spécialisation acoustique, par exemple **Le Mans Université – acoustique**, **INSA**, **UTC**, etc.
+
+## Conseil concret
+Commence dès maintenant à te constituer un **portfolio sonore** : prises de son, mixages, morceaux, captations live, projets vidéo. C’est souvent déterminant.
+
+Si tu me dis ton niveau actuel — seconde, première, terminale, étudiant — et si tu préfères musique, cinéma ou concert, je peux te proposer un parcours précis.
+=== FIN TACHE oid=cf0261e44a ===
+
+=== TACHE oid=799200c6c8 ===
+PROFIL : etudiant_superieur ; tags : metiers_sens1
+
+QUESTION DU JEUNE :
+Je veux devenir data scientist : quelles formations après le bac ?
+
+REPONSE DE L'ASSISTANT :
+Data scientist, c'est un métier de niveau bac + 5 : après le bac, tu choisis d'abord une formation de premier cycle (licence, BUT, prépa ou école d'ingénieur), puis tu poursuis vers un master ou un diplôme d'ingénieur.
+
+**Ce que demande le métier**
+- Recrutement au minimum au niveau bac + 5, souvent après une première expérience de data analyst.
+- Masters cités : science des données, statistiques, mathématiques appliquées, informatique, MIAGE, big data, machine learning… ou diplôme d'ingénieur avec double compétence maths-informatique.
+
+**Les voies après le bac**
+- **Licence** (3 ans, à l'université) : informatique, mathématiques, informatique-mathématiques, économie-mathématiques ou MIASHS sont parmi les licences officiellement compatibles avec un master Science des données.
+- **BUT Science des données** (3 ans, en IUT) : j'en compte 15 en France, avec des taux d'accès en 2025 allant de 11 % à 88 % selon l'IUT — par exemple à Niort ou Carcassonne. Pour atteindre le bac + 5 requis, on poursuit ensuite, par exemple en master.
+- **Prépa scientifique** (2 ans) puis les concours des écoles d'ingénieur, ou **école d'ingénieurs post-bac avec prépa intégrée** (5 ans) : la fiche métier cite le diplôme d'ingénieur avec spécialisation big data comme voie d'accès.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+Pour te proposer des formations concrètes près de chez toi : tu es en terminale générale avec des maths, ou dans une autre voie ? Et dans quelle ville ou région cherches-tu ?
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+=== FIN TACHE oid=799200c6c8 ===
+
+=== TACHE oid=41ef6b907f ===
+PROFIL : etudiant_superieur ; tags : master
+
+QUESTION DU JEUNE :
+Je suis en M1, je peux entrer directement en M2 d'un autre master ?
+
+REPONSE DE L'ASSISTANT :
+Oui, c'est possible, mais ce n'est pas automatique : l'entrée directe en M2 est de droit seulement si tu as validé la M1 de ce même master ; pour un master différent, c'est l'université qui décide au vu de ton dossier (Légifrance).
+
+**Comment ça se passe**
+- L'accès en M2 est garanti aux étudiants qui ont validé la première année de cette formation ; ce droit ne s'étend pas à un autre master (Légifrance).
+- Pour un master différent, l'établissement examine ta candidature : dossier, parfois entretien ou concours, dans la limite de ses capacités d'accueil (MonMaster).
+- MonMaster ne sert qu'aux candidatures en M1 : depuis 2023, la plateforme couvre uniquement la première année des masters (MonMaster). Pour une entrée directe en M2, tu candidates donc directement auprès de l'université, sur sa propre plateforme (e-candidat ou équivalent).
+
+**Ce que le jury regarde**
+- La proximité entre ta M1 et celle du master visé : plus les contenus sont proches, plus ta demande a de chances d'aboutir ; s'ils sont trop éloignés, l'établissement peut te proposer de refaire une M1 dans sa maquette.
+- Tes résultats de M1, ton projet et les prérequis du M2 visé.
+
+Tu vises quel master en M2 ? Je peux te chercher ses capacités d'accueil et ses chiffres de candidatures.
+
+Sources :
+- Légifrance : « Article L612-6-1 - Code de l'éducation - Légifrance », https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033694146 (relevé le 2026-09-27)
+- MonMaster : « La candidature — La plateforme nationale des masters », https://information.monmaster.gouv.fr/candidater/ (relevé le 2026-09-27)
+- MonMaster : « La plateforme Mon Master — La plateforme nationale des masters », https://information.monmaster.gouv.fr/la-plateforme-mon-master/ (relevé le 2026-09-27)
+=== FIN TACHE oid=41ef6b907f ===
+
+=== TACHE oid=9e9e2611b3 ===
+PROFIL : etudiant_superieur ; tags : admissions_paralleles
+
+QUESTION DU JEUNE :
+Après un BUT GEA, comment entrer en école de commerce en admission parallèle ?
+
+REPONSE DE L'ASSISTANT :
+Après un BUT GEA, tu entres en école de commerce par candidature directe, hors Parcoursup : chaque école — ou un concours commun à plusieurs écoles — sélectionne sur dossier, tests et entretien. Avec ton BUT (bac+3), tu vises en général l'entrée en 1re année du cycle master de l'école, pour ressortir bac+5.
+
+**Ce que vaut ton BUT**
+- Le BUT est une licence professionnelle organisée en 180 crédits européens, délivrée en IUT (Légifrance) : un diplôme national bac+3, reconnu pour une candidature en admission parallèle.
+- Côté écoles : les écoles de commerce privées peuvent être autorisées par le ministère, après évaluation de la commission d'évaluation des formations de gestion (CEFDG), à délivrer des diplômes visés — c'est le gage officiel de qualité — et certains donnent le grade de master (Ministère de l'Enseignement supérieur). Vise un diplôme visé.
+
+**La démarche, en général**
+- Tu postules directement auprès de chaque école, ou via un concours commun d'admission parallèle qui ouvre les portes de plusieurs écoles (Passerelle, Tremplin, par exemple).
+- La sélection se fait sur dossier (notes, stages, alternance), tests et entretien ; les épreuves exactes dépendent de chaque concours ou école.
+- Le niveau d'entrée — 1re année du programme ou directement le cycle master — et les équivalences sont fixés par chaque école.
+- Tu prépares ton dossier pendant ta 3e année de BUT.
+
+**Ce que je n'ai pas**
+Je n'ai pas les règles détaillées de ces concours (calendrier, épreuves, frais) dans mes sources vérifiées : regarde les sites officiels des concours et des écoles qui t'intéressent.
+
+Tu veux que je cherche les BUT GEA près de chez toi ?
+
+Sources :
+- Légifrance : « Arrêté du 6 décembre 2019 portant réforme de la licence professionnelle - Légifrance », https://www.legifrance.gouv.fr/loda/id/LEGITEXT000039491826/ (relevé le 2026-09-27)
+- Ministère de l'Enseignement supérieur : « Les établissements d'enseignement supérieur privés | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/les-etablissements-d-enseignement-superieur-prives-46348 (relevé le 2026-09-27)
+=== FIN TACHE oid=9e9e2611b3 ===
+
+=== TACHE oid=391878a68e ===
+PROFIL : etudiant_superieur ; tags : licence
+
+QUESTION DU JEUNE :
+Quel est le taux de réussite en licence de droit à Assas ?
+
+REPONSE DE L'ASSISTANT :
+À **Paris-Panthéon-Assas (ex-Paris 2), licence de droit**, il faut distinguer deux indicateurs :
+
+1. **Réussite en L1 / passage en L2** : c’est l’année la plus sélective “par l’échec”.  
+   → Les derniers ordres de grandeur publics que j’ai en tête placent la réussite/passage en 2e année autour de **45 à 55 %** selon les années et les cohortes.
+
+2. **Obtention de la licence de droit en 3 ans** : parmi les étudiants entrés en L1.  
+   → Ordre de grandeur : environ **45 à 55 % en 3 ans**, et davantage si l’on compte l’obtention en **3 ou 4 ans** — plutôt autour de **60 à 70 %**.
+
+Ces chiffres peuvent varier selon le campus/parcours : **Paris-Vaugirard**, **Melun**, doubles licences, parcours renforcés, etc. Les données exactes 2025-2026 peuvent avoir changé ; le plus fiable est de regarder la **fiche Parcoursup 2026 de “Licence Droit – Université Paris-Panthéon-Assas”**, rubrique “réussite et insertion”, ou l’**Observatoire de la réussite** de l’université.
+
+À retenir : Assas a un très bon niveau académique en droit, mais la **L1 reste exigeante** : beaucoup d’étudiants échouent ou se réorientent, surtout à cause de la méthode juridique — dissertation, commentaire d’arrêt, cas pratique — plus que du volume de cours seul.
+=== FIN TACHE oid=391878a68e ===
