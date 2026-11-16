@@ -903,8 +903,11 @@ def controler(con: sqlite3.Connection, refs: References) -> tuple[dict[str, list
             -- la clé EXACTE de la mention de la fiche (T-NATIONAL) ; comme pour les mentions, le domaine vient d'elle.
             AND v.noeud_id NOT LIKE 'nat:insersup:%'
             AND substr(f.domaine_portee, 1, instr(f.domaine_portee, ':') - 1) NOT IN ({supposes})
+            -- Vague 2 : une fiche univ née de SISE porte le domaine technique site_universite ; son domaine de discipline
+            -- est celui de sa clé (identifiant domaine_cle_site), auquel le fait d'insertion est comparé.
             AND NOT EXISTS (SELECT 1 FROM compatibilite_domaine d WHERE d.systeme || ':' || d.discipline = f.domaine_portee
-            AND d.domaine = fm.domaine) LIMIT 5"""),
+            AND d.domaine IN (fm.domaine, (SELECT i.valeur FROM identifiant i WHERE i.noeud_id = l.de
+                                           AND i.systeme = 'domaine_cle_site'))) LIMIT 5"""),
         # B17 : la règle du prédécesseur relie par construction un AUTRE diplôme (le SN pour un CIEL) ; elle sort de
         # T-COHERENCE et passe sous T-B17-OPTION, qui vérifie pour elle même lycée, CIEL, SN et même option. Lot insertion :
         # les deux règles du jeu CFA (fiches sans clé fine) en sortent aussi et passent sous T-APPRENTISSAGE et T-B17-OPTION.
@@ -917,7 +920,8 @@ def controler(con: sqlite3.Connection, refs: References) -> tuple[dict[str, list
             LEFT JOIN identifiant b ON b.noeud_id = l.vers AND b.systeme = 'libelle_officiel_norme'
             WHERE (l.statut = 'exact_code' OR (l.statut = 'valide' AND v.type_formation IN ({coherence})))
             AND l.regle_id NOT IN ('{RATTACHEMENT_PREDECESSEUR}', '{RATTACHEMENT_CFA}', '{RATTACHEMENT_CFA_PREDECESSEUR}',
-                                   '{RATTACHEMENT_INGENIEUR}', 'sise_annees_ouvertes', 'sise_fiches_neuves')
+                                   '{RATTACHEMENT_INGENIEUR}', 'sise_annees_ouvertes', 'sise_fiches_neuves',
+                                   'sise_lp_insersup')
             AND (a.valeur IS NULL OR b.valeur IS NULL OR a.valeur <> b.valeur OR NOT EXISTS (
                 SELECT 1 FROM identifiant x JOIN identifiant y ON y.noeud_id = l.vers AND y.systeme = x.systeme
                 AND y.valeur = x.valeur WHERE x.noeud_id = l.de

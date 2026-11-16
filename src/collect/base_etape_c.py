@@ -1323,7 +1323,8 @@ def main(argv: list[str] | None = None) -> int:
     # Vague 2 : fiches neuves nées de SISE (licences pro, L3 et M2 sans ancre), posées après le lot Dauphine.
     fiches_sise = graphe_fiches_sise.FichesSise(constructeur_graphe, lignes.formation, lignes.lieu,
                                                 lire_csv(chemin_verifie("sise_diplomes_2024_25")), c.centres,
-                                                c.affichage_sise, c.inclusion, annees.servies)
+                                                c.affichage_sise, c.inclusion, annees.servies, lignes.valeur,
+                                                lire_csv(chemin_verifie("insersup")))
     fiches_sise.construire()
     sources += site.sources(refs.sources[sites_universite.FAMILLE])
     graphe["noeud"] = list(constructeur_graphe.g.noeud.values())

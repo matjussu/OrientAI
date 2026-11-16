@@ -23,15 +23,20 @@ fiche_avec_capacite (une capacité posée). Chacun doit faire refuser la constru
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import sqlite3
 from collections import Counter, defaultdict
 
 from src.collect import sites_universite as su
 from src.collect.graphe_annees_ouvertes import MILLESIME, SOURCE
-from src.collect.insertion import norme_libelle
+from src.collect.insertion import ORDRE_PROMOS, CalculInsertion, norme_libelle
 
 REGLE = "sise_fiches_neuves"
+# Insertion d'une licence pro neuve : la ligne InserSup du même établissement (Paysage, actuel ou non) et du même code de
+# diplôme SISE, exacte par construction ; une seule ligne de la promotion la plus récente, sinon rien (refus compté).
+REGLE_INSERTION = "sise_lp_insersup"
+POPULATION = "diplômés sortants, ensemble (genre, nationalité, régime d'inscription)"
 NATURE = "sise"
 SABOTAGES = ("fiche_sans_cle", "fiche_avec_capacite", "libelle_entree")
 INDICATEUR_INSCRITS = {"licence_pro": "inscrits_lp", "L3": "inscrits_l3", "M2": "inscrits_m2"}
@@ -42,6 +47,13 @@ def sabotage() -> str | None:
     if s is not None and s not in SABOTAGES:
         raise ValueError(f"ORIENTIA_SABOTAGE_FICHES_SISE={s!r} inconnu ; connus : {', '.join(SABOTAGES)}")
     return s
+
+
+def _entier(texte) -> int | None:
+    try:
+        return int(float(str(texte).replace(",", ".")))
+    except (TypeError, ValueError):
+        return None
 
 
 def _dep(code: str | None) -> str | None:
@@ -58,11 +70,18 @@ def id_fiche(cle: str) -> str:
 
 class FichesSise:
     def __init__(self, constructeur, formations: list[dict], lieux: list[dict], sise: list[dict], centres: dict,
-                 affichage_sise: dict, inclusion, servies: set) -> None:
+                 affichage_sise: dict, inclusion, servies: set, valeurs: list[dict] | None = None,
+                 insersup: list[dict] | None = None) -> None:
         self.c, self.g = constructeur, constructeur.g
         self.formations, self.lieux = formations, lieux
         self.centres, self.affichage_sise, self.inclusion = centres, affichage_sise, inclusion
         self.servies = servies
+        self.valeurs = valeurs if valeurs is not None else []
+        self.insersup: dict[tuple, list[dict]] = defaultdict(list)
+        for x in insersup or []:
+            if (x.get("type_diplome_long") or "").startswith("Licence professionnelle"):
+                for p in {x.get("id_paysage"), x.get("id_paysage_actuel")} - {None, ""}:
+                    self.insersup[(p, x.get("diplome"))].append(x)
         # Nom du département par son code, lu sur les lieux déjà en base (le référentiel des communes n'a que le code ;
         # sans lui l'en-tête d'une fiche affichait « Brive-la-Gaillarde (None) », relevé du 16/11).
         self.noms_departement = {l["code_departement"]: l["departement"] for l in lieux
@@ -183,6 +202,49 @@ class FichesSise:
                                 preuve="fiche née de SISE (vague 2)")
             self.g.lien[(id_, su.POSTE_SITE, "rangee_dans")]["role"] = "principal"
             self.comptes[f"{sorte}:fiches"] += 1
+            if sorte == "licence_pro":
+                self._insertion(id_, paysage, codes)
+
+    def _insertion(self, id_: str, paysage: str, codes: list[str]) -> None:
+        """Insertion InserSup d'une licence pro neuve (modèle : masters du fil des maths, graphe_fil_maths)."""
+        lignes = [x for code in codes for x in self.insersup.get((paysage, code), [])]
+        lignes = list({x["id"]: x for x in lignes}.values())
+        if not lignes:
+            self.comptes["licence_pro:insertion aucune ligne"] += 1
+            return
+        promo = next((p for p in ORDRE_PROMOS if any(x["promo"] == p for x in lignes)), None)
+        candidates = [x for x in lignes if x["promo"] == promo]
+        if len(candidates) != 1:
+            self.comptes["licence_pro:insertion refusée (plusieurs lignes ou promotion hors liste)"] += 1
+            return
+        r = candidates[0]
+        publiee = CalculInsertion.ligne_insersup(r)
+        per = publiee["perimetre"]
+        noeud = f"de:insersup:{r['id_paysage_actuel']}:{r['diplome']}"
+        attributs = {"dispositif": "InserSup", "regime": "ensemble", "granularite": per["granularite"],
+                     "etablissement": per["etablissement"], "diplome": per["diplome"],
+                     "perimetre_json": json.dumps(per, ensure_ascii=False, sort_keys=True)}
+        self.g.ajouter_noeud(noeud, "diplome_etablissement", f"{r['libelle_diplome']} ({r['uo_lib']})", REGLE_INSERTION,
+                             type_formation=r["type_diplome"], attributs=attributs)
+        for sys_, val in (("paysage", r["id_paysage"]), ("paysage", r["id_paysage_actuel"]), ("uai", r["etablissement"]),
+                          ("sise_diplome", r["diplome"]), ("libelle_officiel_norme", norme_libelle(r["libelle_diplome"]))):
+            self.g.ajouter_identifiant(noeud, sys_, val, "insersup")
+        ligne = {p["colonne"]: None for p in self.c.proj_insertion}
+        ligne.update({"id": id_, **publiee["indicateurs"], "effectif_sortants": publiee["effectif_sortants"],
+                      "effectif_poursuivants": publiee["effectif_poursuivants"],
+                      "non_diffuse": json.dumps(publiee["non_diffuse"], ensure_ascii=False)})
+        communs = {"millesime": r["promo"], "source_id": "insersup", "population": POPULATION,
+                   "methode_code": "insersup_appariement", "origine": f"insersup:id={r['id']}",
+                   "domaine_portee": f"insersup_sectdis:{r['sectdis_lib']}"}
+        effectifs = {h: ("sortants", _entier(r.get(f"nb_sortants_{h}"))) for h in (6, 12, 18)}
+        self.c._faits_ligne(noeud, ligne, communs, effectifs)
+        self.g.ajouter_lien(id_, noeud, REGLE_INSERTION, self.c.version(REGLE_INSERTION), ordre=1,
+                            preuve=communs["origine"])
+        self.valeurs.append({"id": id_, "champ": "insertion", "session": "-", "valeur_num": 1, "valeur_texte": "InserSup",
+                             "unite": "lignes", "statut": "disponible", "raison": None, "source_id": "insersup",
+                             "millesime": f"promotion {r['promo']}", "identifiant_source": f"insersup:id={r['id']}",
+                             "rattachement": REGLE_INSERTION, "portee": "formation"})
+        self.comptes["licence_pro:insertion rattachée"] += 1
 
     def meta(self) -> dict:
         return {"regle": REGLE, "nature": NATURE, "millesime": MILLESIME, "sabotage": self.sabotage,
@@ -199,6 +261,11 @@ def controler(con: sqlite3.Connection) -> dict[str, list]:
     fautes += [(r[0], r[1]) for r in con.execute(
         "SELECT f.portee, f.indicateur FROM fait f JOIN noeud n ON n.noeud_id = f.portee WHERE n.cree_par_regle = ? "
         "AND f.indicateur NOT IN ('inscrits_lp', 'inscrits_l3', 'inscrits_m2')", (REGLE,))]
+    # L'insertion d'une licence pro neuve vient du même code de diplôme SISE que la fiche (règle exacte par construction).
+    fautes += [(de, vers, "insertion d'un autre code de diplôme") for de, vers in con.execute(
+        "SELECT l.de, l.vers FROM lien l WHERE l.regle_id = ? AND NOT EXISTS (SELECT 1 FROM identifiant a JOIN identifiant b "
+        "ON b.noeud_id = l.vers AND b.systeme = 'sise_diplome' AND b.valeur = a.valeur WHERE a.noeud_id = l.de "
+        "AND a.systeme = 'sise_diplome')", (REGLE_INSERTION,))]
     out = {"T-SISE-FICHE": fautes[:5]} if fautes else {}
     # T-SISE-LIBELLE (Matteo, relayé par Jarvis le 16/11) : aucun libellé de fiche, de nœud ou de population des deux règles
     # SISE ne dit qu'on peut ENTRER dans l'année. Mesurable par mots ; levier : ORIENTIA_SABOTAGE_FICHES_SISE=libelle_entree.

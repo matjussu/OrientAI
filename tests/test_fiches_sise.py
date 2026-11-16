@@ -66,6 +66,8 @@ def _base(g, formations) -> sqlite3.Connection:
     con.execute("CREATE TABLE noeud (noeud_id, cree_par_regle, libelle)")
     con.execute("CREATE TABLE fait (portee, indicateur, population)")
     con.execute("CREATE TABLE identifiant (noeud_id, systeme, valeur, source_id)")
+    con.execute("CREATE TABLE lien (de, vers, regle_id)")
+    con.executemany("INSERT INTO lien VALUES (?,?,?)", [(l["de"], l["vers"], l["regle_id"]) for l in g.lien.values()])
     con.executemany("INSERT INTO formation VALUES (?)", [(f["id"],) for f in formations])
     con.executemany("INSERT INTO noeud VALUES (?,?,?)", [(n["noeud_id"], n["cree_par_regle"], n["libelle"])
                                                          for n in g.noeud.values()])
@@ -121,3 +123,47 @@ def test_arrondissement_rattache_a_sa_commune(monkeypatch):
     gf.FichesSise(c, formations, lieux, [_l("Licence professionnelle", "Sans précision", "Edition", "3000009", 10,
                                             commune="75106")], centres, {("sect", "06"): "vie"}, Inclusion(), set()).construire()
     assert (lieux[0]["commune"], lieux[0]["code_insee"], lieux[0]["arrondissement"]) == ("Paris", "75056", "75106")
+
+
+
+class ConstructeurInsertion(Constructeur):
+    proj_insertion = [{"colonne": "taux_emploi_salarie_fr_12m"}, {"colonne": "salaire_median_net_12m_eur"}]
+
+    def _faits_ligne(self, noeud, ligne, communs, effectifs):
+        self.g.ajouter_fait({"portee": noeud, "indicateur": "taux_emploi_salarie_fr", "valeur_num":
+                             ligne["taux_emploi_salarie_fr_12m"], "horizon_mois": 12, "millesime": communs["millesime"]})
+
+
+def _ins(diplome, paysage="PAY1", promo="2024", taux="85"):
+    return {"id": f"I{diplome}{promo}", "type_diplome_long": "Licence professionnelle", "type_diplome": "Licence professionnelle",
+            "id_paysage": paysage, "id_paysage_actuel": paysage, "diplome": diplome, "promo": promo,
+            "uo_lib": "Université de Tours", "libelle_diplome": "Bio-industries", "etablissement": "0370800U",
+            "sectdis_lib": "Sciences de la vie", "tx_sortants_en_emploi_sal_fr_12": taux}
+
+
+@pytest.mark.parametrize("levier", [None, "fiche_sans_cle"])
+def test_insertion_licence_pro_meme_code(levier, monkeypatch):
+    if levier:
+        monkeypatch.setenv("ORIENTIA_SABOTAGE_FICHES_SISE", levier)
+    else:
+        monkeypatch.delenv("ORIENTIA_SABOTAGE_FICHES_SISE", raising=False)
+    c, formations, valeurs = ConstructeurInsertion(), [], []
+    gf.FichesSise(c, formations, [], SISE, CENTRES, {("sect", "06"): "vie"}, Inclusion(), SERVIES, valeurs,
+                  [_ins("3000001"), _ins("3000001", promo="2023"), _ins("9999999")]).construire()
+    lp = next(f for f in formations if f["type_libelle"] == "Licence professionnelle")
+    noeud = "de:insersup:PAY1:3000001"
+    assert (lp["id"], noeud, "releve_de") in c.g.lien
+    assert [v for v in valeurs if v["id"] == lp["id"]][0]["millesime"] == "promotion 2024"
+    assert [f["valeur_num"] for f in c.g.fait.values() if f["portee"] == noeud] == [85.0]
+
+
+def test_insertion_falsification_autre_code():
+    """Le contrôle refuse une insertion venue d'un autre code de diplôme (lien posé à la main, comme un sabotage)."""
+    c, formations = ConstructeurInsertion(), []
+    gf.FichesSise(c, formations, [], SISE, CENTRES, {("sect", "06"): "vie"}, Inclusion(), SERVIES, [],
+                  [_ins("3000001")]).construire()
+    lp = next(f for f in formations if f["type_libelle"] == "Licence professionnelle")
+    c.g.ajouter_noeud("de:insersup:PAY1:9999999", "diplome_etablissement", "x", gf.REGLE_INSERTION)
+    c.g.ajouter_identifiant("de:insersup:PAY1:9999999", "sise_diplome", "9999999")
+    c.g.ajouter_lien(lp["id"], "de:insersup:PAY1:9999999", gf.REGLE_INSERTION, "v")
+    assert gf.controler(_base(c.g, formations)).get("T-SISE-FICHE")
