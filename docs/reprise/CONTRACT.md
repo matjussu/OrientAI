@@ -1,6 +1,6 @@
 # Contrat site-moteur : la réponse ne se perd plus (reprise d'un tour)
 
-Version 1.0, 16/11/2026, Claudette 1, ordre 2026-11-16-1105. v0.2 : réponse introuvable après un redémarrage, section 6.1 (réserve de Jarvis). v1.0 : choix de Matteo 1 A, 2 A, 3 A (15539), go des lots. v1.1 : précisions du lot M (journal, avis qui attend le lecteur présent). **Choix tranchés par Matteo le 16/11 (15539) : 1 A, 2 A, 3 A.**
+Version 1.0, 16/11/2026, Claudette 1, ordre 2026-11-16-1105. v0.2 : réponse introuvable après un redémarrage, section 6.1 (réserve de Jarvis). v1.0 : choix de Matteo 1 A, 2 A, 3 A (15539), go des lots. v1.1 : précisions du lot M (journal, avis qui attend le lecteur présent). v1.2 : précisions des lots S1 et S2 (issue `echec`, déclencheurs, identité du visiteur, plafond des visiteurs, gel non mesuré). **Choix tranchés par Matteo le 16/11 (15539) : 1 A, 2 A, 3 A.**
 Copie à l'octet dans les deux dépôts : moteur `docs/reprise/`, site `docs/reponse-retrouvee/`. Mêmes vecteurs :
 `CONTRACT-vecteurs.json`, produits par `gen_vecteurs_reprise.py`, jamais tapés à la main.
 Mesure qui motive le contrat : `docs/reponse-retrouvee/PHASE1-MESURE.md` du site (16/11, `3b88763`).
@@ -101,29 +101,29 @@ Le moteur rend 404 `TOUR_INCONNU` pour un tour qu'il a oublié : redémarrage pe
 |---|---|
 | absente (comptes fermés, ou tour jamais réservé) | rien |
 | `reserve` ou `lance` (moteur redémarré pendant le tour, aucun avis ne viendra) | la solde en panne tout de suite, comme le solde de panne des 10 minutes : la question est rendue |
-| `solde`, `commercial` = 1 et `texte_envoye` = faux (réponse finie, jamais cédée à l'élève) | rend la question (`quotas` moins 1, plafonds du visiteur moins 1), pose `rendue_introuvable_le` |
+| `solde`, `commercial` = 1 et `texte_envoye` = faux (réponse finie, jamais cédée à l'élève) | rend la question (`quotas` moins 1, `commercial` à 0), pose `rendue_introuvable_le`. Le plafond des visiteurs suit le coût, pas la question (revue du 05/11) : il reste |
 | `solde` avec `texte_envoye` = vrai, ou déjà rendue | rien : la réponse a été lue, ou la question est déjà rendue |
 
-Il faut deux colonnes nouvelles dans `tours` (migration du lot S2) : `texte_envoye` (boolean, de l'avis, faux s'il est absent) et `rendue_introuvable_le` (timestamptz).
+Il faut deux colonnes nouvelles dans `tours` (migration `0015_reprise.sql`) : `texte_envoye` (boolean, de l'avis, faux s'il est absent) et `rendue_introuvable_le` (timestamptz). Elles ne sont lues ni écrites que reprise ouverte : la migration se joue en prod avant l'allumage, le code peut partir avant elle.
 
 Limite assumée : une réponse lue dans un autre onglet par le flux d'origine porte `texte_envoye` = vrai et n'est pas rendue. Une réponse lue seulement par une reprise après l'avis (choix A) garde `texte_envoye` = faux : si elle devient ensuite introuvable sur un autre appareil, elle est rendue. Ce cas joue en faveur de l'élève.
 
-- Un tiers ne peut rien reprendre : le `tour_id` se calcule avec le secret du sujet, à partir de l'identité de l'appel. Une `tour_cle` volée ne sert à rien sous une autre identité. **Limite assumée** : un visiteur sans cookie dont l'adresse change (téléphone qui passe du Wi-Fi à la 4G) a un autre sujet, et sa reprise rend `TOUR_INCONNU`.
+- Un tiers ne peut rien reprendre : le `tour_id` se calcule avec le secret du sujet, à partir de l'identité de l'appel. Une `tour_cle` volée ne sert à rien sous une autre identité. L'identité d'un visiteur est son cookie (`identite.ts`), pas son adresse : changer de réseau ne change pas son sujet. **Limite assumée** : comptes fermés (relais de L1 seul), le sujet vient de l'adresse du jour ; un téléphone qui passe du Wi-Fi à la 4G a alors un autre sujet, et sa reprise rend `TOUR_INCONNU`. Un visiteur sans cookie n'a aucun tour à reprendre : 404 sans appel au moteur.
 
 ## 7. Site : client
 
-1. **La question en attente porte sa clé.** Le message de l'élève est rangé avec `tour_cle`. Une conversation dont le dernier message est une question avec `tour_cle`, sans réponse et sans marque d'issue (`arretee`, `introuvable`), est **en attente**.
+1. **La question en attente porte sa clé.** Le message de l'élève est rangé avec `tour_cle`. Une conversation dont le dernier message est une question avec `tour_cle`, sans réponse et sans marque d'issue, est **en attente**. Issues : `arretee` (Arrêter), `introuvable` (404 de la reprise), `echec` (le moteur a répondu par une panne : la ligne de 4.3 revient au rechargement, sans reprise inutile).
 2. **Le tour vit au-dessus des pages.** L'exécution du tour passe de la page de conversation (`useTour`) à un fournisseur posé dans la coquille, indexé par conversation. Changer de page dans Clairière ne coupe plus rien (constat 3). La page de conversation n'est qu'une vue de ce tour. L'arrivée animée de la réponse ne joue que si la page est affichée à cet instant. Sinon, la réponse est là, sans animation, au retour.
 3. **Reprise automatique.** Pour une conversation en attente sans flux vivant dans l'onglet, le client ouvre `/api/v1/ask/reprise`, et traite les trames par le même code que le premier envoi. Déclencheurs :
-   - l'ouverture de la page de la conversation ;
-   - le retour de l'onglet au premier plan (`visibilitychange`, `pageshow`) ;
+   - l'arrivée sur le site, et l'ouverture de la page de la conversation ;
+   - le retour de l'onglet au premier plan (`visibilitychange`, `pageshow`, `focus`) et le dégel d'une page (`resume`) ;
    - le retour du réseau (`online`) ;
    - une coupure du flux qui n'est pas un Arrêter (essais à 1 s, 3 s, 10 s, puis toutes les 30 s tant que l'onglet est visible et en ligne).
 
    Ce qui couvre les trois issues possibles de Safari sur iPhone :
-   - page gelée seulement : le flux reprend seul (phase 1, mesuré sur le proxy) ;
-   - connexion fermée : reprise au retour au premier plan ;
-   - onglet rechargé : reprise à l'ouverture.
+   - page gelée seulement : le flux reprend seul s'il a survécu, sinon la coupure déclenche la reprise (le gel n'a pas été mesuré : le gel CDP sans écran ne gèle rien, correction de PHASE1-MESURE.md) ;
+   - connexion fermée : reprise au retour au premier plan (mesuré sur le proxy : coupure TCP réelle, `visibilitychange` synthétique) ;
+   - onglet rechargé : reprise à l'ouverture (mesuré : rechargement, fermeture puis réouverture).
 4. **Issues.**
    - 404 `TOUR_INCONNU` : la question est marquée `introuvable`, ligne « Cette réponse n'a pas pu être retrouvée. Cette question ne compte pas. », bouton « Reposer la question » (un tour neuf, une nouvelle `tour_cle`). Jamais « Connexion perdue » dans ce cas.
    - 404 `REPRISE_COUPEE` : même ligne.
