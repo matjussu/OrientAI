@@ -51,16 +51,20 @@ def jeu(tmp_path):
         _psup("2", fili="BTS", fil="Tourisme"),                                     # sortie du catalogue
         _psup("3", fili="Licence", form="Licence - Arts", fil="Musicologie"),        # gardée, code ambigu
         _psup("4", fili="Licence_Las", form="Licence - Arts", fil="Musicologie"),    # gardée, code ambigu
+        dict(_psup("5", uai="0200001C"), dep="20", dep_lib="", acad_mies="Corse"),  # code sans nom (cas réel de 2025)
     ]
     cat = [
         _cat("1", "100", "BTS - Services - Tourisme"),
         _cat("3", "200", "Licence - Musicologie", tf="Licence"),
         _cat("4", "200", "Licence - Musicologie - Accès Santé (LAS)", tf="Etudes de santé,Licence"),
+        _cat("5", "100", "BTS - Services - Tourisme", uai="0200001C"),
         _cat("10", "100", "BTS - Services - Tourisme"),                              # neuve, code univoque
         _cat("11", "200", "Licence - Musicologie - Accès Santé (LAS)", tf="Etudes de santé,Licence"),  # ambigu, LAS
         _cat("12", "200", "Licence - Musicologie", tf="Licence", uai="0999999Z"),    # ambigu, non LAS, étab inconnu
         _cat("13", "999", "Licence - Professorat des écoles", tf="Licence,LPE"),      # code inconnu : dehors
         dict(_cat("14", "100", "BTS - Services - Tourisme", uai="0888888Y"), departement="Atlantis"),  # dép. inconnu
+        dict(_cat("15", "100", "BTS - Services - Tourisme", uai="0777777X"), commune=""),  # sans commune : dehors
+        dict(_cat("16", "100", "BTS - Services - Tourisme", uai="0666666W"), departement=""),  # sans département
         _cat("20", "100", "BTS - Services - Tourisme", app="Formations en apprentissage"),  # neuve en apprentissage
     ]
     app = [dict(_psup("30"), acad_mies_id="A01")]
@@ -78,7 +82,7 @@ def _construire(jeu):
 
 def test_une_ligne_par_gta_du_catalogue_et_aucune_autre(jeu):
     lignes, rapport = _construire(jeu)
-    assert set(lignes["psup"]) == {"1", "3", "4", "10", "11", "12"}
+    assert set(lignes["psup"]) == {"1", "3", "4", "5", "10", "11", "12"}
     assert set(lignes["app"]) == {"20"}
     assert rapport["ids_sortis"]["psup"] == ["2"] and rapport["ids_sortis"]["app"] == ["30"]
 
@@ -97,7 +101,7 @@ def test_classement_univoque_acces_sante_et_refus(jeu):
     assert lignes["psup"]["11"]["fili"] == "Licence_Las"
     assert lignes["psup"]["12"]["fili"] == "Licence"
     assert "13" not in lignes["psup"] and "14" not in lignes["psup"]
-    assert rapport["ids_non_classes"] == ["13", "14"]
+    assert rapport["ids_non_classes"] == ["13", "14", "15", "16"]
 
 
 def test_heritage_de_l_etablissement_et_rien_de_devine_sinon(jeu):

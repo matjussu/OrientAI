@@ -185,7 +185,8 @@ def construire(annee: str, catalogue: Path, sessions: dict[str, Path]) -> tuple[
         for li in lignes.values():
             noms[norme(li.get("dep_lib"))].add(li.get("dep", ""))
             acads[li.get("dep", "")].add(li.get("acad_mies", ""))
-        dep_par_nom[e] = {k: next(iter(v)) for k, v in noms.items() if len(v) == 1}
+        # Un nom vide n'apprend rien (une ligne corse de 2025 a un code sans nom).
+        dep_par_nom[e] = {k: next(iter(v)) for k, v in noms.items() if k and len(v) == 1}
         acad_par_dep[e] = {k: next(iter(v)) for k, v in acads.items() if len(v) == 1}
 
     sorties = {e: [] for e in par_gta}
@@ -215,8 +216,11 @@ def construire(annee: str, catalogue: Path, sessions: dict[str, Path]) -> tuple[
             ligne.update({k: v for k, v in heritage.items() if k in ligne})
         else:
             dep = dep_par_nom[espace].get(norme(c["departement"]))
-            if not dep:
-                rapport["non_classees"]["département non établi"] += 1
+            motif = None if dep else "département non établi"
+            if dep and not c["commune"].strip():
+                motif = "commune absente du catalogue"
+            if motif:
+                rapport["non_classees"][motif] += 1
                 rapport["non_classees_par_type"][c["tf"]] += 1
                 rapport["ids_non_classes"].append(g)
                 continue
