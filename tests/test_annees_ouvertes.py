@@ -52,7 +52,7 @@ def _graphe(monkeypatch, levier=None):
                               ("mm:1", "dn:master:PHYSIQUE", "PAY1")):
         c.g.ajouter_identifiant(fid, "paysage", pay)
         c.g.ajouter_lien(fid, mention, "r", "v")
-    a = ga.AnneesOuvertes(c, FORMATIONS, SISE)
+    a = ga.AnneesOuvertes(c, FORMATIONS, SISE, poser=True)
     a.construire()
     return c.g, a
 
@@ -94,3 +94,16 @@ def test_controle_vert_sans_sabotage(monkeypatch):
 def test_falsification(levier, monkeypatch):
     g, _ = _graphe(monkeypatch, levier)
     assert ga.controler(_base(g)).get("T-ANNEES"), levier
+
+
+def test_par_defaut_rien_n_est_pose_mais_les_cles_ancrees_sont_connues(monkeypatch):
+    """Décision de Matteo du 16/11 (15573) : aucun inscrit sur les fiches existantes ; les clés ancrées restent connues."""
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_ANNEES", raising=False)
+    c = Constructeur()
+    for fid, mention, pay in (("psup:1", "dn:licence:ECONOMIE ET GESTION", "PAY1"), ("mm:1", "dn:master:PHYSIQUE", "PAY1")):
+        c.g.ajouter_identifiant(fid, "paysage", pay)
+        c.g.ajouter_lien(fid, mention, "r", "v")
+    a = ga.AnneesOuvertes(c, FORMATIONS, SISE)
+    a.construire()
+    assert not c.g.fait and not any(n.startswith("an:") for n in c.g.noeud)
+    assert ("PAY1", "licence", "ECONOMIE ET GESTION") in a.servies and ("PAY1", "master", "PHYSIQUE") in a.servies

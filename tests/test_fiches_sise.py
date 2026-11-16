@@ -1,7 +1,8 @@
 """Fiches neuves nées de SISE (src/collect/graphe_fiches_sise.py), hors ligne, sur des données fabriquées.
 
 Garanties (conception V2, section 7) et leur falsification : une fiche porte sa clé SISE ; son nœud d'inscrits ne porte
-que des inscrits ; une L3 ancrée par une fiche de la base ne devient pas une fiche neuve.
+que des inscrits ; aucune L3 ne devient une fiche (relecture des doublons du 16/11) ; une M2 dont la mention sert
+déjà un master de la base dans le même département ne devient pas une fiche (co-accréditation).
 """
 from __future__ import annotations
 
@@ -48,27 +49,38 @@ CENTRES = {"37261": {"code": "37261", "nom": "Tours", "centre": {"coordinates": 
 SERVIES = {("PAY1", "licence", "BIOLOGIE")}
 
 
-def _construire(monkeypatch, levier=None):
+def _construire(monkeypatch, levier=None, master_voisin=False):
     if levier:
         monkeypatch.setenv("ORIENTIA_SABOTAGE_FICHES_SISE", levier)
     else:
         monkeypatch.delenv("ORIENTIA_SABOTAGE_FICHES_SISE", raising=False)
     c, formations = Constructeur(), []
     lieux = [{"id": "psup:9", "code_departement": "37", "departement": "Indre-et-Loire"}]   # un lieu déjà en base
+    if master_voisin:   # même mention, autre établissement du département (co-accréditation)
+        formations.append({"id": "mm:7", "espace": "mm", "type": "master", "intitule": "BIOLOGIE SANTE - Parcours X",
+                           "filiere": "BIOLOGIE SANTE"})
+        lieux.append({"id": "mm:7", "code_departement": "37", "departement": "Indre-et-Loire"})
+        formations.append({"id": "psup:8", "espace": "psup", "type": "autre", "type_libelle": "Licence professionnelle",
+                           "intitule": "Licence professionnelle - En apprentissage - Bio-industries et biotechnologies "
+                                       "parcours Y", "filiere": "x"})
+        lieux.append({"id": "psup:8", "code_departement": "37", "departement": "Indre-et-Loire"})
     f = gf.FichesSise(c, formations, lieux, SISE, CENTRES, {("sect", "06"): "vie"}, Inclusion(), SERVIES)
     f.construire()
     return c.g, formations, lieux
 
 
-def _base(g, formations) -> sqlite3.Connection:
+def _base(g, formations, lieux=()) -> sqlite3.Connection:
     con = sqlite3.connect(":memory:")
-    con.execute("CREATE TABLE formation (id)")
+    con.execute("CREATE TABLE formation (id, type, filiere, intitule, espace, type_libelle)")
+    con.execute("CREATE TABLE lieu (id, code_departement)")
     con.execute("CREATE TABLE noeud (noeud_id, cree_par_regle, libelle)")
     con.execute("CREATE TABLE fait (portee, indicateur, population)")
     con.execute("CREATE TABLE identifiant (noeud_id, systeme, valeur, source_id)")
     con.execute("CREATE TABLE lien (de, vers, regle_id)")
     con.executemany("INSERT INTO lien VALUES (?,?,?)", [(l["de"], l["vers"], l["regle_id"]) for l in g.lien.values()])
-    con.executemany("INSERT INTO formation VALUES (?)", [(f["id"],) for f in formations])
+    con.executemany("INSERT INTO formation VALUES (?,?,?,?,?,?)", [(f["id"], f["type"], f.get("filiere"), f["intitule"],
+                                                                    f["espace"], f.get("type_libelle")) for f in formations])
+    con.executemany("INSERT INTO lieu VALUES (?,?)", [(l["id"], l.get("code_departement")) for l in lieux])
     con.executemany("INSERT INTO noeud VALUES (?,?,?)", [(n["noeud_id"], n["cree_par_regle"], n["libelle"])
                                                          for n in g.noeud.values()])
     con.executemany("INSERT INTO fait VALUES (?,?,?)", [(x["portee"], x["indicateur"], x.get("population"))
@@ -81,8 +93,7 @@ def _base(g, formations) -> sqlite3.Connection:
 def test_fiches_neuves_et_rien_d_autre(monkeypatch):
     g, formations, lieux = _construire(monkeypatch)
     par = {f["type_libelle"] + ":" + f["filiere"]: f for f in formations}
-    assert set(par) == {"Licence professionnelle:Bio-industries et biotechnologies", "Licence:Administration publique",
-                        "Master:Biologie santé"}                                  # la L3 de Biologie est ancrée
+    assert set(par) == {"Licence professionnelle:Bio-industries et biotechnologies", "Master:Biologie santé"}   # aucune L3
     lp = par["Licence professionnelle:Bio-industries et biotechnologies"]
     assert lp["espace"] == "univ" and lp["type"] == "autre" and lp["domaine"] == su.DOMAINE and lp["apprentissage"] == 0
     assert {l["id"]: l.get("commune") for l in lieux}[lp["id"]] == "Tours"
@@ -94,21 +105,29 @@ def test_fiches_neuves_et_rien_d_autre(monkeypatch):
 
 
 def test_controle_vert(monkeypatch):
-    g, formations, _ = _construire(monkeypatch)
-    assert gf.controler(_base(g, formations)) == {}
+    g, formations, lieux = _construire(monkeypatch)
+    assert gf.controler(_base(g, formations, lieux)) == {}
+
+
+def test_m2_co_accreditee_et_lp_jumelle_non_creees(monkeypatch):
+    g, formations, lieux = _construire(monkeypatch, master_voisin=True)
+    assert not any(f["espace"] == "univ" and f["type"] in ("master", "autre") for f in formations)
+    assert gf.controler(_base(g, formations, lieux)) == {}
 
 
 @pytest.mark.parametrize("levier,controle", [("fiche_sans_cle", "T-SISE-FICHE"), ("fiche_avec_capacite", "T-SISE-FICHE"),
-                                              ("libelle_entree", "T-SISE-LIBELLE")])
+                                              ("libelle_entree", "T-SISE-LIBELLE"), ("l3_creee", "T-SISE-DOUBLON"),
+                                              ("m2_coaccredite", "T-SISE-DOUBLON"),
+                                              ("lp_double", "T-SISE-DOUBLON")])
 def test_falsification(levier, controle, monkeypatch):
-    g, formations, _ = _construire(monkeypatch, levier)
-    assert gf.controler(_base(g, formations)).get(controle), levier
+    g, formations, lieux = _construire(monkeypatch, levier, master_voisin=controle == "T-SISE-DOUBLON")
+    assert gf.controler(_base(g, formations, lieux)).get(controle), levier
 
 
 def test_aucun_libelle_ne_dit_entree(monkeypatch):
     g, formations, _ = _construire(monkeypatch)
     assert not any("entrée" in f["intitule"].lower() for f in formations)
-    assert any(f["intitule"].endswith("3e année (L3)") for f in formations)
+    assert any(f["intitule"].endswith("2e année (M2)") for f in formations)
 
 
 def test_departement_sise():

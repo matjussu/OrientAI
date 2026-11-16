@@ -103,3 +103,13 @@ Relevé sur le lot Dauphine (`src/collect/sites_universite.py`) et sur la base s
   absents par nature ; pour `sise` : « formation hors Parcoursup et MonMaster : capacité et conditions d'entrée non
   publiées dans les jeux nationaux ». C'est le seul endroit où `src_v2_sha` ou l'empreinte du moteur bougent : à signaler
   à Jarvis au moment du commit.
+
+## 8. Revirement du 16/11 (Matteo 15573, relayé par Jarvis)
+
+- **Les années ouvertes ne sont plus posées.** Aucun inscrit en L2, L3 ou M2 n'apparaît sur une fiche existante : ils
+  n'apprennent rien à un lycéen, qui candidate à une licence et pas à une année, et ils pourraient laisser croire à une
+  entrée possible. `graphe_annees_ouvertes` ne sert plus qu'à repérer les clés déjà en base (`poser=False`).
+- **Aucune L3 n'est créée. Une M2 ou une licence pro n'est pas créée si sa mention a déjà une jumelle en base dans le
+  même département.** Mesure : `relecture/RELECTURE-doublons-sise.md`, avec 26 doublons sur 30 L3 et 8 sur 30 M2 au
+  premier tirage, et 0 certain sur 30 M2 au second tirage après correction. Contrôle `T-SISE-DOUBLON`, falsifié.
+- Résultat : 1 086 licences pro et 183 M2. Les inscrits ne restent que sur ces fiches.

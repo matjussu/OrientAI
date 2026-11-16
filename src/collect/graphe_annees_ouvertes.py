@@ -59,9 +59,14 @@ def noeud_id(paysage: str, type_: str, mention: str) -> str:
 
 
 class AnneesOuvertes:
-    def __init__(self, constructeur, formations: list[dict], sise: list[dict]) -> None:
+    def __init__(self, constructeur, formations: list[dict], sise: list[dict], poser: bool = False) -> None:
+        """`poser` : faux depuis la décision de Matteo du 16/11 (15573, relayée par Jarvis) : des inscrits en L2 ou L3 sur
+        une fiche de licence n'apprennent rien à un lycéen (on candidate à une licence, pas à une L1) et peuvent laisser
+        croire à une entrée possible. Le module ne calcule plus que les clés ancrées (`servies`), dont les fiches neuves
+        ont besoin pour ne pas doubler une formation déjà en base ; rien n'est posé dans la base."""
         self.c = constructeur
         self.g = constructeur.g
+        self.poser = poser
         self.formations = formations
         self.sabotage = sabotage()
         self.comptes: Counter = Counter()
@@ -90,7 +95,7 @@ class AnneesOuvertes:
         return None
 
     def construire(self) -> None:
-        version = self.c.version(REGLE)
+        version = self.c.version(REGLE) if self.poser else None
         paysages: dict[str, set] = defaultdict(set)
         for (noeud, systeme, valeur) in self.g.identifiant:
             if systeme == "paysage":
@@ -111,6 +116,10 @@ class AnneesOuvertes:
             for p in sorted(paysages.get(f["id"], ())):
                 k = self._cle_sise(p, f["type"], mention)
                 if k is None:
+                    continue
+                self.servies.add(k)
+                servi = True
+                if not self.poser:
                     continue
                 noeud = noeud_id(*k)
                 annees = self.sise[k]
@@ -135,15 +144,14 @@ class AnneesOuvertes:
                                          "valeur_num": 1, "unite": "places", "millesime": MILLESIME,
                                          "source_id": SOURCE, "statistique": "nombre"})
                 self.g.ajouter_lien(f["id"], noeud, REGLE, version, preuve=f"paysage={k[0]} ; mention={mention}")
-                self.servies.add(k)
-                servi = True
             self.comptes[f"{f['type']}:{'années servies' if servi else 'pas de ligne SISE'}"] += 1
         if self.sabotage == "annees_sans_sise":
             self.g.ajouter_noeud("an:sise:FAUX:licence:FAUX", "diplome_etablissement", "faux", REGLE,
                                  type_formation="sise", attributs={"annee_universitaire": MILLESIME})
 
     def meta(self) -> dict:
-        return {"regle": REGLE, "millesime": MILLESIME, "sabotage": self.sabotage,
+        return {"regle": REGLE, "millesime": MILLESIME, "sabotage": self.sabotage, "poser": self.poser,
+                "cles_ancrees": len(self.servies),
                 "comptes": dict(sorted(self.comptes.items()))}
 
 

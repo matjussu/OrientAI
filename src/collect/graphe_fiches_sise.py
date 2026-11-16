@@ -14,11 +14,20 @@ le lot Dauphine), et un lien vers son nœud d'inscrits. Jamais une capacité, un
 SISE ne les publie pas.
 
 Une fiche par clé :
-- licence pro : (Paysage, code de diplôme SISE), toutes les lignes de la clé additionnées ;
-- L3 et M2 : (Paysage, type, mention normée) qu'aucune fiche de la base n'ancre (`AnneesOuvertes.servies`).
+- licence pro : (Paysage, code de diplôme SISE), toutes les lignes de la clé additionnées, sauf si une licence pro de
+  la base (Parcoursup) de même mention normée sert dans le même département (mesure du 16/11 : les 4 licences pro de
+  Parcoursup avaient chacune leur jumelle née de SISE) ;
+- M2 : (Paysage, type, mention normée) qu'aucune fiche de la base n'ancre (`AnneesOuvertes.servies`), ET qu'aucun master
+  de la base (MonMaster) de même mention normée ne sert dans le même département (co-accréditation, autre identifiant
+  Paysage d'une composante, mention tronquée dans un nœud dn:).
+- L3 : AUCUNE fiche. Relecture du 16/11 (docs/catalogue/relecture/RELECTURE-doublons-sise.md, graine 20261116) :
+  26 des 30 L3 tirées doublaient une licence déjà en base (portail Parcoursup, mention écrite autrement, autre
+  identifiant Paysage, autre site de la même université) ; une L3 est une année d'une licence, pas une entrée.
+  Même relecture pour les M2 : 8 sur 30, tous des co-accréditations, que le filtre par département retire.
 
 Leviers de falsification (jamais en usage normal), ORIENTIA_SABOTAGE_FICHES_SISE = fiche_sans_cle (aucune clé SISE),
-fiche_avec_capacite (une capacité posée). Chacun doit faire refuser la construction (T-SISE-FICHE).
+fiche_avec_capacite (une capacité posée) font refuser la construction par T-SISE-FICHE ; l3_creee (les L3 sont
+créées), m2_coaccredite et lp_double (le filtre du département est levé) par T-SISE-DOUBLON.
 """
 from __future__ import annotations
 
@@ -38,7 +47,7 @@ REGLE = "sise_fiches_neuves"
 REGLE_INSERTION = "sise_lp_insersup"
 POPULATION = "diplômés sortants, ensemble (genre, nationalité, régime d'inscription)"
 NATURE = "sise"
-SABOTAGES = ("fiche_sans_cle", "fiche_avec_capacite", "libelle_entree")
+SABOTAGES = ("fiche_sans_cle", "fiche_avec_capacite", "libelle_entree", "l3_creee", "m2_coaccredite", "lp_double")
 INDICATEUR_INSCRITS = {"licence_pro": "inscrits_lp", "L3": "inscrits_l3", "M2": "inscrits_m2"}
 
 
@@ -47,6 +56,34 @@ def sabotage() -> str | None:
     if s is not None and s not in SABOTAGES:
         raise ValueError(f"ORIENTIA_SABOTAGE_FICHES_SISE={s!r} inconnu ; connus : {', '.join(SABOTAGES)}")
     return s
+
+
+def forme(texte: str | None) -> str:
+    """Mention normée, au pluriel près (« Analyse et politique économiques » contre « ... économique » : 14 M2 jumelles
+    d'un master de la base au second tirage du 16/11 n'étaient séparées que par un S final)."""
+    return " ".join(w[:-1] if len(w) > 3 and w.endswith(("S", "X")) else w for w in norme_libelle(texte).split())
+
+
+def masters_par_departement(formations: list[dict], lieux: list[dict]) -> set[tuple[str, str]]:
+    """(département, mention normée) des masters de la base (MonMaster, intitulé « MENTION - parcours »)."""
+    deps: dict[str, set] = defaultdict(set)
+    for l in lieux:
+        if l.get("code_departement"):
+            deps[l["id"]].add(str(l["code_departement"]))
+    return {(d, forme(f["intitule"].split(" - ")[0])) for f in formations
+            if f.get("espace") == "mm" for d in deps.get(f["id"], ())}
+
+
+def lp_par_departement(formations: list[dict], lieux: list[dict]) -> set[tuple[str, str]]:
+    """(département, mention normée) des licences pro de la base (Parcoursup : « Licence professionnelle - [En
+    apprentissage - ] MENTION [parcours] » ; chaque segment après le premier compte comme mention possible)."""
+    deps: dict[str, set] = defaultdict(set)
+    for l in lieux:
+        if l.get("code_departement"):
+            deps[l["id"]].add(str(l["code_departement"]))
+    return {(d, forme(seg)) for f in formations
+            if f.get("espace") != "univ" and f.get("type_libelle") == "Licence professionnelle"
+            for seg in f["intitule"].split(" - ")[1:] for d in deps.get(f["id"], ())}
 
 
 def _entier(texte) -> int | None:
@@ -89,6 +126,8 @@ class FichesSise:
         self.sabotage = sabotage()
         self.comptes: Counter = Counter()
         self.groupes: dict[tuple, list[dict]] = defaultdict(list)
+        self.masters_base = masters_par_departement(formations, lieux)
+        self.lp_base = lp_par_departement(formations, lieux)
         for r in sise:
             t, n = r["typ_diplome_lib"], r["niveau_lib"]
             p = r.get("etablissement_id_paysage")
@@ -96,7 +135,7 @@ class FichesSise:
                 continue
             if t.startswith("Licence professionnelle"):
                 self.groupes[("licence_pro", p, r["diplom"])].append(r)
-            elif t == "Licence LMD" and n == "3ème année":
+            elif t == "Licence LMD" and n == "3ème année" and self.sabotage == "l3_creee":
                 k = (p, "licence", norme_libelle(r["libelle_intitule_1"]))
                 if k not in self.servies:
                     self.groupes[("L3",) + k].append(r)
@@ -104,6 +143,27 @@ class FichesSise:
                 k = (p, "master", norme_libelle(r["libelle_intitule_1"]))
                 if k not in self.servies:
                     self.groupes[("M2",) + k].append(r)
+
+        for cle in [k for k in self.groupes if k[0] == "licence_pro"]:
+            lignes = self.groupes[cle]
+            deps = {d for x in lignes for d in self._departements(x)}
+            mention = forme(lignes[0]["libelle_intitule_1"])
+            if self.sabotage != "lp_double" and any((d, mention) in self.lp_base for d in deps):
+                del self.groupes[cle]
+                self.comptes["licence_pro:non créée, licence pro de même mention en base dans le département"] += 1
+        for cle in [k for k in self.groupes if k[0] == "M2"]:
+            deps = {d for x in self.groupes[cle] for d in self._departements(x)}
+            if self.sabotage != "m2_coaccredite" and any((d, forme(cle[3])) in self.masters_base for d in deps):
+                del self.groupes[cle]
+                self.comptes["M2:non créée, master de même mention en base dans le département"] += 1
+
+    def _departements(self, r: dict) -> set[str]:
+        out = {_dep(r.get("etablissement_id_departement"))}
+        for code in (r.get("implantation_code_commune"), r.get("etablissement_code_commune")):
+            # Code INSEE de la commune : département sur 3 caractères outre-mer (97x), sur 2 sinon (2A, 2B compris).
+            if code:
+                out.add(code[:3] if code.startswith("97") else code[:2])
+        return out - {None, ""}
 
     def _domaine(self, lignes: list[dict]) -> tuple[str | None, str]:
         """Domaine de la clé par le secteur disciplinaire SISE (même chemin que le lot Dauphine) ; None si les lignes ne
@@ -269,6 +329,28 @@ def controler(con: sqlite3.Connection) -> dict[str, list]:
     out = {"T-SISE-FICHE": fautes[:5]} if fautes else {}
     # T-SISE-LIBELLE (Matteo, relayé par Jarvis le 16/11) : aucun libellé de fiche, de nœud ou de population des deux règles
     # SISE ne dit qu'on peut ENTRER dans l'année. Mesurable par mots ; levier : ORIENTIA_SABOTAGE_FICHES_SISE=libelle_entree.
+    # T-SISE-DOUBLON (crainte n°1 de Matteo, 16/11) : aucune L3 née de SISE ; aucune M2 née de SISE dont la mention sert
+    # déjà un master de la base dans le même département. Leviers : l3_creee, m2_coaccredite.
+    doublons = [(r[0], "L3 née de SISE") for r in con.execute(
+        "SELECT f.id FROM formation f JOIN noeud n ON n.noeud_id = f.id WHERE n.cree_par_regle = ? AND f.type = 'licence'",
+        (REGLE,))]
+    base = {(str(d), forme(i.split(" - ")[0])) for i, d in con.execute(
+        "SELECT f.intitule, l.code_departement FROM formation f JOIN lieu l ON l.id = f.id WHERE f.espace = 'mm'")}
+    for fid, filiere, d in con.execute(
+            "SELECT f.id, f.filiere, l.code_departement FROM formation f JOIN noeud n ON n.noeud_id = f.id "
+            "JOIN lieu l ON l.id = f.id WHERE n.cree_par_regle = ? AND f.type = 'master'", (REGLE,)):
+        if (str(d), forme(filiere)) in base:
+            doublons.append((fid, "M2 née de SISE, master de même mention en base dans le département"))
+    lp = {(str(d), forme(seg)) for i, d in con.execute(
+        "SELECT f.intitule, l.code_departement FROM formation f JOIN lieu l ON l.id = f.id WHERE f.espace <> 'univ' "
+        "AND f.type_libelle = 'Licence professionnelle'") for seg in i.split(" - ")[1:]}
+    for fid, filiere, d in con.execute(
+            "SELECT f.id, f.filiere, l.code_departement FROM formation f JOIN noeud n ON n.noeud_id = f.id "
+            "JOIN lieu l ON l.id = f.id WHERE n.cree_par_regle = ? AND f.type_libelle = 'Licence professionnelle'", (REGLE,)):
+        if (str(d), forme(filiere)) in lp:
+            doublons.append((fid, "licence pro née de SISE, licence pro de même mention en base dans le département"))
+    if doublons:
+        out["T-SISE-DOUBLON"] = doublons[:5]
     mots = ("entrée", "entree", "admission", "admis ", "accès en", "acces en")
     libelles = [r for r in con.execute(
         "SELECT n.noeud_id, n.libelle FROM noeud n WHERE n.cree_par_regle IN (?, 'sise_annees_ouvertes')", (REGLE,))]
