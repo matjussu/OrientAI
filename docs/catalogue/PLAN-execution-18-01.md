@@ -45,6 +45,19 @@ sont plus au catalogue ; la 2026 en est plus proche que la 2025, et le train 1 r
 17/12. Si Matteo préfère n'aller en prod qu'une fois sur le 2027, P1 devient une recette sans prod : rien d'autre ne
 change.
 
+## 2 bis. Revue humaine avant chaque train (Matteo 15569, relayé par Jarvis le 16/11)
+
+Avant le go de prod de CHAQUE train (1, 2, 3), en plus des contrôles, des témoins et du banc :
+- une **page de revue de 20 fiches neuves ou modifiées**, tirées au hasard par un script (graine écrite dans la page,
+  tirage rejouable), **stratifiées par famille** du train : années ouvertes, licences pro, MEEF, M2 neufs, poursuites,
+  métiers (selon ce que le train porte) ;
+- chaque fiche **telle que Claire la lit** (sortie de `lire_fiche`), chaque valeur avec sa source cliquable ;
+- **lisible sur iPhone** : une fiche par bloc, aucun tableau large ;
+- Matteo ou Ella la parcourt en 10 minutes et signale. **Une erreur trouvée = on cherche toutes ses sœurs** (même
+  règle, même source) avant de livrer, et on ajoute le contrôle qui l'aurait attrapée.
+
+Durée ajoutée par train : environ une demi-journée (script, page, lecture, sœurs éventuelles), comprise dans la marge.
+
 ## 3. Dépendances et règles de partage
 
 - **Une construction de base à la fois** sur la machine (verrou `clairiere-lourd`). Mesure du 16/11 : étapes A, B et B2
