@@ -11,6 +11,20 @@ pendant les fêtes** (trains du 22/12 et du 12/01). Ce n'est pas le code qui bor
 et les décisions : c'est ce que le retour d'expérience de l'éco-gestion a mesuré (1 h 47 de code, 14 h 39 actives).
 Les écoles privées passent en dernier ; ce sont elles qui glissent si un train échoue sa recette.
 
+## 1 bis. Où en est la répétition (V1a), 16/11 au soir
+
+- Témoin vert : la chaîne de main, rejouée depuis les bruts verrouillés, redonne le corpus de la base servie
+  (`8b4c63e7f491`) et une base d'empreinte canonique `47892be34907`, celle que `/health` annonce. Étape C : 5 min 18 s,
+  pic 3,4 Go. Le point d'accès unique ne change rien sans catalogue (même run).
+- Catalogue 2026 : 2 194 formations neuves classées sur 2 752 (refusées avec motif : 463 codes inconnus en 2025, 83
+  ambigus, 16 départements non établis, 1 commune absente) ; règle des codes ambigus contrôlée sur 2025 : 2 287 justes,
+  1 fausse sur 2 288 tranchées.
+- La chaîne va au bout sur le catalogue 2026 (étape C : 4 min 29 s, pic 2,9 Go) et produit 33 159 formations ; **la base
+  est refusée par 15 contrôles bloquants**, comme prévu par leur conception : ils portent des listes relues sur la
+  session 2025 (formations « attendues » sorties du catalogue, neuves sans domaine décidé). Reste à faire pour V1a :
+  trier ces contrôles (conséquence normale d'un catalogue neuf, à rendre paramétrique, ou défaut), écrire la session
+  du catalogue sur les fiches (`derniere_session` vaut encore 2025 partout), puis test d'accès et éclaireur.
+
 ## 2. Lots
 
 | Lot | Contenu | Qui | Début | Fin visée | Dépend de |
