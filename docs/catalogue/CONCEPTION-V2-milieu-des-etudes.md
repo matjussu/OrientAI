@@ -79,3 +79,27 @@ Raccord à la base :
 Estimation (supposée) : 6 à 9 jours, comme au plan. Dépend des deux choix ; avec A et A, la part moteur est petite.
 Ordre : choix relus, construction des années ouvertes (le plus simple, le plus de valeur sur Q01), fiches neuves des
 licences pro, poursuites Onisep, puis le reste.
+
+## 7. Détail de construction des fiches neuves (écrit le 16/11, avant le code)
+
+Relevé sur le lot Dauphine (`src/collect/sites_universite.py`) et sur la base servie, le 16/11 :
+- **Identifiant** : `univ:` suivi de 10 caractères tirés de `paysage|diplôme SISE|année`, déterministe ; le motif des
+  identifiants du moteur (`univ:[A-Za-z0-9]{1,20}`, `src/api/memoire.py`, `src/api/fiches.py`) l'accepte sans changement.
+- **Type** : précédent de la base, une licence pro est de type `autre`, libellé « Licence professionnelle » (les 4
+  licences pro passées par Parcoursup) ; L3 et M2 sans ancre : `licence` et `master`, avec l'année dans les attributs du
+  nœud (`annee`, comme Dauphine) ; MEEF : `master`.
+- **Nature** : attribut `nature` du nœud, `sise` (les fiches de Dauphine restent `site_universite`, par défaut quand
+  l'attribut manque, pour ne rien changer à la base servie).
+- **Lieu** : commune d'implantation de la ligne SISE (code INSEE), sinon commune de l'établissement.
+- **Domaine** : par le secteur disciplinaire SISE de la ligne (`sect_disciplinaire`), avec la table d'affichage SISE
+  déjà utilisée pour les masters (`affiche_comme.csv`) ; une fiche dont le domaine ne se calcule pas est comptée, pas
+  devinée. Contrairement aux fiches de Dauphine (conception B du lot Dauphine), une fiche `sise` est rangée dans son
+  domaine national : c'est ce qui la rend trouvable par domaine et par ville (Q03 du banc avant).
+- **Insertion** : la ligne InserSup du même établissement et du même code de diplôme, quand elle existe (926 licences pro
+  sur 1 092 couples), par le même mécanisme de nœud que les autres fiches.
+- **Contrôles** : `T-UNIV-CLE` (aujourd'hui : une clé de site) devient fonction de la nature ; une fiche `sise` doit
+  porter son identifiant `sise_diplome` et son Paysage. Levier de sabotage par contrôle neuf.
+- **Moteur** (`src/api/forme.py`, `src/api/fiches.py`, `RAISON_UNIV`) : libellé de la source et raison des chiffres
+  absents par nature ; pour `sise` : « formation hors Parcoursup et MonMaster : capacité et conditions d'entrée non
+  publiées dans les jeux nationaux ». C'est le seul endroit où `src_v2_sha` ou l'empreinte du moteur bougent : à signaler
+  à Jarvis au moment du commit.
