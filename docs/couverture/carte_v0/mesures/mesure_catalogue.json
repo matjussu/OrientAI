@@ -1,0 +1,205 @@
+{
+ "carto": {
+  "chemin": "/tmp/claude-1000/-home-matteo-linux-projets-OrientIA-wt-vitesse2/d899b120-ec9d-4f4e-8e2f-9bb1819a358b/scratchpad/moi/carto_2026.csv",
+  "sha256": "72592af36ee4",
+  "lignes": 25793,
+  "annee": [
+   "2026"
+  ]
+ },
+ "base_sha_fichier": "2e86c1b31161",
+ "fiches_parcoursup_en_base": 25380,
+ "catalogue_codes": 25793,
+ "communes_aux_deux": 22684,
+ "neuves_au_catalogue": 3109,
+ "neuves_par_type": [
+  [
+   "BTS - BTSA - BTSM",
+   1253
+  ],
+  [
+   "Formations professionnelles",
+   270
+  ],
+  [
+   "Formations des écoles d'ingénieurs",
+   205
+  ],
+  [
+   "Certificats de spécialisation et FCIL",
+   195
+  ],
+  [
+   "Licence",
+   155
+  ],
+  [
+   "Licence,LPE - Licence Professorat des Ecoles",
+   125
+  ],
+  [
+   "Formations aux métiers du sport",
+   85
+  ],
+  [
+   "Diplômes d'université ou d'établissement",
+   84
+  ],
+  [
+   "Formations aux métiers du sport,Certificats de spécialisation et FCIL",
+   79
+  ],
+  [
+   "Formations préparatoires à l'enseignement supérieur",
+   70
+  ],
+  [
+   "Formations des écoles de commerce et de management",
+   61
+  ],
+  [
+   "Formations aux métiers de l'hôtellerie restauration,Formations préparatoires à l'enseignement supérieur",
+   57
+  ],
+  [
+   "Licence sélective,Licence",
+   54
+  ],
+  [
+   "C.M.I - Cursus Master en Ingénierie,Licence sélective",
+   53
+  ],
+  [
+   "Licence sélective",
+   53
+  ],
+  [
+   "Formations d'architecture, du paysage et du patrimoine",
+   45
+  ],
+  [
+   "Formations d'art, de design et du spectacle vivant",
+   41
+  ],
+  [
+   "Etudes de santé,Licence",
+   27
+  ],
+  [
+   "Etudes de santé,BTS - BTSA - BTSM",
+   25
+  ],
+  [
+   "DCG",
+   24
+  ],
+  [
+   "Formations aux métiers de l'hôtellerie restauration",
+   20
+  ],
+  [
+   "Licence professionnelle",
+   17
+  ],
+  [
+   "Formations diplômantes du travail social",
+   13
+  ],
+  [
+   "DEUST",
+   13
+  ],
+  [
+   "Etudes de santé",
+   10
+  ]
+ ],
+ "neuves_en_apprentissage": 1748,
+ "disparues_du_catalogue": 2696,
+ "disparues_par_type": [
+  [
+   "bts",
+   1553
+  ],
+  [
+   "titre_pro",
+   286
+  ],
+  [
+   "autre",
+   275
+  ],
+  [
+   "licence",
+   214
+  ],
+  [
+   "ecole_ingenieur",
+   91
+  ],
+  [
+   "bpjeps",
+   89
+  ],
+  [
+   "las",
+   64
+  ],
+  [
+   "efts",
+   23
+  ],
+  [
+   "pass",
+   16
+  ],
+  [
+   "deust",
+   15
+  ],
+  [
+   "fcil",
+   14
+  ],
+  [
+   "but",
+   13
+  ],
+  [
+   "ifsi",
+   8
+  ],
+  [
+   "cpge",
+   8
+  ],
+  [
+   "iep",
+   7
+  ],
+  [
+   "dsp",
+   6
+  ],
+  [
+   "dn_made",
+   5
+  ],
+  [
+   "diplome_sante",
+   4
+  ],
+  [
+   "cupge",
+   2
+  ],
+  [
+   "dna",
+   2
+  ],
+  [
+   "dejeps",
+   1
+  ]
+ ]
+}
