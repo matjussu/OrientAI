@@ -63,6 +63,10 @@ class FichesSise:
         self.formations, self.lieux = formations, lieux
         self.centres, self.affichage_sise, self.inclusion = centres, affichage_sise, inclusion
         self.servies = servies
+        # Nom du département par son code, lu sur les lieux déjà en base (le référentiel des communes n'a que le code ;
+        # sans lui l'en-tête d'une fiche affichait « Brive-la-Gaillarde (None) », relevé du 16/11).
+        self.noms_departement = {l["code_departement"]: l["departement"] for l in lieux
+                                 if l.get("code_departement") and l.get("departement")}
         self.sabotage = sabotage()
         self.comptes: Counter = Counter()
         self.groupes: dict[tuple, list[dict]] = defaultdict(list)
@@ -109,13 +113,14 @@ class FichesSise:
             self.lieux.append({"id": id_, "rang": 1, "libelle": r["etablissement_lib"], "commune": c["nom"],
                                "code_insee": code, "arrondissement": arrondissement,
                                "code_departement": c.get("codeDepartement"),
-                               "departement": None, "region": r.get("etablissement_region"),
+                               "departement": self.noms_departement.get(c.get("codeDepartement")), "region": r.get("etablissement_region"),
                                "academie": r.get("etablissement_academie"), "lat": lat, "lon": lon,
                                "precision_geo": "commune", "source_id": "geo_api_communes"})
         else:
             self.lieux.append({"id": id_, "rang": 1, "libelle": r["etablissement_lib"],
                                "commune": r.get("etablissement_commune"), "code_insee": None, "arrondissement": None,
-                               "code_departement": _dep(r.get("etablissement_id_departement")), "departement": None,
+                               "code_departement": _dep(r.get("etablissement_id_departement")),
+                               "departement": self.noms_departement.get(_dep(r.get("etablissement_id_departement"))),
                                "region": r.get("etablissement_region"), "academie": r.get("etablissement_academie"),
                                "lat": None, "lon": None, "precision_geo": "non_disponible", "source_id": SOURCE})
             self.comptes["lieu sans commune géolocalisée"] += 1

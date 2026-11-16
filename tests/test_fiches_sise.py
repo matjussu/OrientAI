@@ -53,7 +53,8 @@ def _construire(monkeypatch, levier=None):
         monkeypatch.setenv("ORIENTIA_SABOTAGE_FICHES_SISE", levier)
     else:
         monkeypatch.delenv("ORIENTIA_SABOTAGE_FICHES_SISE", raising=False)
-    c, formations, lieux = Constructeur(), [], []
+    c, formations = Constructeur(), []
+    lieux = [{"id": "psup:9", "code_departement": "37", "departement": "Indre-et-Loire"}]   # un lieu déjà en base
     f = gf.FichesSise(c, formations, lieux, SISE, CENTRES, {("sect", "06"): "vie"}, Inclusion(), SERVIES)
     f.construire()
     return c.g, formations, lieux
@@ -82,7 +83,8 @@ def test_fiches_neuves_et_rien_d_autre(monkeypatch):
                         "Master:Biologie santé"}                                  # la L3 de Biologie est ancrée
     lp = par["Licence professionnelle:Bio-industries et biotechnologies"]
     assert lp["espace"] == "univ" and lp["type"] == "autre" and lp["domaine"] == su.DOMAINE and lp["apprentissage"] == 0
-    assert {l["id"]: l["commune"] for l in lieux}[lp["id"]] == "Tours"
+    assert {l["id"]: l.get("commune") for l in lieux}[lp["id"]] == "Tours"
+    assert {l["id"]: l["departement"] for l in lieux}[lp["id"]] == "Indre-et-Loire"
     inscrits = [x for x in g.fait.values() if x["portee"] == f"an:sise:fiche:{lp['id']}"]
     assert [(x["indicateur"], x["valeur_num"], x["denombre_par_nous"]) for x in inscrits] == [("inscrits_lp", 30, 1)]
     assert ("domaine_cle_site" in {s for (n, s, v) in g.identifiant if n == lp["id"]})

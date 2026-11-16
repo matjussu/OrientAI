@@ -649,7 +649,8 @@ SELECT {", ".join(COLONNES_VALEUR)} FROM valeur
 UNION ALL
 SELECT fe.id, p.colonne, '-', fe.valeur_num, fe.valeur_texte, fe.unite, 'disponible', NULL, fe.source_id,
        fe.millesime, fe.origine, fe.regle_id,
-       CASE fe.type_noeud_portee WHEN 'etablissement' THEN 'universite' ELSE 'nationale' END
+       CASE fe.type_noeud_portee WHEN 'etablissement' THEN 'universite' WHEN 'diplome_etablissement' THEN 'universite'
+            ELSE 'nationale' END
 FROM fait_expose fe
 JOIN projection_lecture p ON p.indicateur = fe.indicateur AND p.cible = 'valeur' AND p.horizon_mois IS fe.horizon_mois
 WHERE fe.non_diffuse = 0;
