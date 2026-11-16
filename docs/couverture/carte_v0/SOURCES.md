@@ -173,4 +173,5 @@ data.gouv « admission parallèle » : 0 ; « Passerelle » : 2 jeux hors sujet 
   « Etalab 2.0 » dans le collecteur, **non revérifiée** (la page DARES rend un captcha). Non branchée à la base : aucun
   fait métier n'en vient (`mesure_base.json`). Passage FAP vers ROME nécessaire, à sourcer.
 - **Calendrier Parcoursup 2027** : ouverture du catalogue le jeudi 17/12/2026, inscriptions le lundi 18/01/2027 (PDF du
-  ministère, `parcoursup.gouv.fr/.../2026-10/calendrier-parcoursup-2027-805.pdf`, lu par recherche le 16/11).
+  ministère, `parcoursup.gouv.fr/.../2026-10/calendrier-parcoursup-2027-805.pdf`, ouvert et lu le 16/11, page 2 :
+  « JEUDI 17 DÉCEMBRE 2026, Ouverture de la carte des formations 2027 », « DU LUNDI 18 JANVIER AU JEUDI 11 MARS 2027 »).

@@ -3,6 +3,7 @@
 Pour Matteo. Ordre 2026-11-16-1135, Claudette 2, 16/11/2026. Mesures faites sur la base qui sert les élèves aujourd'hui,
 sans toucher à la prod ni rien payer. Chaque chiffre renvoie à un script de `docs/couverture/carte_v0/mesures/`.
 Quand un chiffre est une estimation, c'est écrit.
+Version lisible et commentable (page de revue) : https://claude.ai/artifact/C5A9qS1XKJoCHrkBsDprSq
 
 ## 1. En une page
 
