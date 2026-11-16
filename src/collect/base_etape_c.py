@@ -36,6 +36,7 @@ from src.base_c import (
 from src.collect import (controles_eco, graphe_debouches, graphe_domaines, graphe_fil_maths, graphe_insertion_nationale,
                          graphe_metiers, controles_domaine, sites_universite)
 from src.collect.communes import ReferentielCommunes, cle_nom
+from src.collect.session_catalogue import catalogue_demande, chemin_cartographie, chemin_session
 from src.collect.sources_officielles import RACINE, charger_verrou, chemin_verifie
 from src.collect.inclusion import TABLE as TABLE_INCLUSION, Inclusion
 from src.collect.mentions_decidees import MentionsDecidees
@@ -265,9 +266,9 @@ class Constructeur:
     # Bruts verrouillés : un sha divergent lève avant toute écriture.
     def _charger_bruts(self) -> None:
         self.geo_psup = {r["cod_aff_form"]: coord(r["g_olocalisation_des_formations"])
-                         for r in lire_csv(chemin_verifie("parcoursup_2025"))}
+                         for r in lire_csv(chemin_session("psup"))}
         self.geo_app = {r["cod_aff_form"]: coord(r["g_olocalisation_des_formations"])
-                        for r in lire_csv(chemin_verifie("parcoursup_apprentissage_2025"))}
+                        for r in lire_csv(chemin_session("app"))}
         self.masters_bruts = json.loads(chemin_verifie("monmaster_2025").read_bytes())
         self.communes_geo = json.loads(chemin_verifie("geo_api_communes").read_bytes())
         self.ref_communes = ReferentielCommunes(chemin_verifie("insee_cog_communes_2025"),
@@ -1267,7 +1268,7 @@ def main(argv: list[str] | None = None) -> int:
     constructeur_graphe = graphe_debouches.ConstructeurGraphe(
         lignes.formation, lignes.valeur, lignes.insertion_ligne, corpus,
         lire_csv(chemin_verifie("insersup")), lire_csv(chemin_verifie("inserjeunes_bts")), refs,
-        {l["gta"]: l["etablissement_id_paysage"] for l in lire_csv(chemin_verifie("cartographie_parcoursup_2025"))
+        {l["gta"]: l["etablissement_id_paysage"] for l in lire_csv(chemin_cartographie())
          if l.get("etablissement_id_paysage")},
         inserjeunes_cfa=lire_csv(chemin_verifie("inserjeunes_cfa_bts")))
     graphe, lignes.valeur = constructeur_graphe.construire()
@@ -1320,6 +1321,8 @@ def main(argv: list[str] | None = None) -> int:
                                                      "insersup", "insersup_salaires_2022", "inserjeunes_bts",
                                                      "inserjeunes_cfa_bts",
                                                      "cartographie_parcoursup_2025")},
+        # Vague 1 : catalogue qui a piloté les lignes de session, et manifeste des fichiers écrits par session_catalogue.
+        "catalogue": catalogue_demande(),
         "references_debouches": {p.name: sha256_fichier(p) for p in refs.fichiers()},
         "references_domaines": {p.name: sha256_fichier(p) for p in refs_domaines.fichiers()},
         "references_fil_maths": {p.name: sha256_fichier(p) for p in refs_fil.fichiers()},

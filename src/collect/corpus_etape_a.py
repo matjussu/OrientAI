@@ -51,6 +51,7 @@ from src.collect.parcoursup import (
     domaine_cascade,
     extract_fiche,
 )
+from src.collect.session_catalogue import chemin_cartographie, chemin_session
 from src.collect.sources_officielles import RACINE, charger_verrou, chemin_verifie
 from src.collect.trends import compute_trends, load_historical_snapshots
 from src.collect.types_formation import decrire, niveau_vise
@@ -104,9 +105,9 @@ class ConstructeurEtapeA:
     @classmethod
     def depuis_sources(cls) -> ConstructeurEtapeA:
         officiel = pd.read_csv(
-            chemin_verifie("parcoursup_2025"), sep=";", dtype=str, keep_default_na=False, na_values=[""]
+            chemin_session("psup"), sep=";", dtype=str, keep_default_na=False, na_values=[""]
         )
-        carto = pd.read_csv(chemin_verifie("cartographie_parcoursup_2025"), sep=";", dtype=str)
+        carto = pd.read_csv(chemin_cartographie(), sep=";", dtype=str)
         return cls(
             officiel=officiel,
             intitules={g: _intitule_cartographie(nm) for g, nm in zip(carto["gta"], carto["nm"])},

@@ -34,6 +34,7 @@ from src.collect.couts import CalculCout
 from src.collect.domaines import charger_table
 from src.collect.inclusion import TABLE as TABLE_INCLUSION, Inclusion
 from src.collect.insertion import CalculInsertion
+from src.collect.session_catalogue import chemin_cartographie, chemin_session
 from src.collect.sources_officielles import RACINE, charger_verrou, chemin_verifie
 from src.collect.valeur_sourcee import Referentiel
 
@@ -65,12 +66,12 @@ class ConstructeurEtapeB1:
         communes = ReferentielCommunes(chemin_verifie("insee_cog_communes_2025"), chemin_verifie("insee_cog_comer_2025"))
         paysage = {
             ligne["gta"]: ligne["etablissement_id_paysage"]
-            for ligne in lire_csv(chemin_verifie("cartographie_parcoursup_2025"))
+            for ligne in lire_csv(chemin_cartographie())
             if ligne.get("etablissement_id_paysage")
         }
         return cls(
             cout=CalculCout(lire_csv(chemin_verifie("onisep_ideo_actions_es")), ref),
-            alternance=Alternance(lire_csv(chemin_verifie("parcoursup_apprentissage_2025")), communes, ref),
+            alternance=Alternance(lire_csv(chemin_session("app")), communes, ref),
             insertion=CalculInsertion(
                 lire_csv(chemin_verifie("insersup")), lire_csv(chemin_verifie("inserjeunes_bts")), paysage, ref,
                 inserjeunes_cfa=lire_csv(chemin_verifie("inserjeunes_cfa_bts")),

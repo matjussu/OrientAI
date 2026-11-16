@@ -96,6 +96,20 @@ def chemin_session(espace: str) -> Path:
     return chemin
 
 
+def catalogue_demande() -> dict | None:
+    """Pour le manifeste de la base : l'année du catalogue demandé et l'empreinte du manifeste de ses lignes."""
+    annee = os.environ.get("ORIENTIA_CATALOGUE")
+    if not annee:
+        return None
+    sortie = Path(os.environ.get("ORIENTIA_CATALOGUE_DIR") or SORTIE_DEFAUT)
+    return {"annee": annee, "manifeste_sha256": sha256(sortie / f"session_catalogue_{annee}.manifest.json")}
+
+
+def chemin_cartographie() -> Path:
+    """Catalogue dont la chaîne lit les intitulés et les identifiants Paysage : celui de N si demandé, sinon 2025."""
+    return chemin_verifie(f"cartographie_parcoursup_{os.environ.get('ORIENTIA_CATALOGUE') or SESSION_SOURCE}")
+
+
 class Classeur:
     """Filière et intitulés de groupe d'une neuve, appris sur les formations présentes les deux années."""
 
