@@ -37,10 +37,14 @@ BANCS = {
     "lot_v2": REPO / "docs/v2/banc/banc_lot_v2.json",
     # Mesure de fin de la mémoire (PLAN-MOTEUR 8, sélection validée par Jarvis le 14/11), générée par mesure_fin.py.
     "mesure_fin": REPO / "docs/memoire/bancs/mesure_fin.json",
+    # Banc réel « supérieur, avant » (ordre 2026-11-16-1340, go Matteo 15549) : les 30 questions figées du banc à sec
+    # (commit dc15f261), écrites par docs/couverture/carte_v0/banc_reel/ecrire_banc.py.
+    "superieur_avant": REPO / "docs/couverture/carte_v0/banc_reel/banc_superieur_avant.json",
 }
 # sha256 fixés au protocole (section 3) : un banc modifié n'est pas le même instrument.
 BANCS_SHA = {"vertical": "f467374be3d7", "lot0": "5b268bf34d91", "gatef": "5c78dc6e9001", "g6": "8fd481c6aeca",
-             "g5": "478edc71a643", "lot_v2": "a1efb73e2b55", "mesure_fin": "2a0b2f59daca"}
+             "g5": "478edc71a643", "lot_v2": "a1efb73e2b55", "mesure_fin": "2a0b2f59daca",
+             "superieur_avant": "2367a55410da"}
 RESULTATS = REPO / "results/multiversion"
 PLAFONDS_USD = {"openai": 9.5, "mistral": 8.0}  # protocole v0.3, plafond OpenAI date du 25/09 12h04
 
