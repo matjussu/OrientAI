@@ -288,5 +288,15 @@
     "sha256": "b4cc0544cce8d941067e6757a4e4729359e454bc0b44887ef111a8b150feb37d",
     "octets": 3682932,
     "lignes": 5110
+  },
+  "cartographie_parcoursup_2026": {
+    "chemin": "data/raw/cartographie_parcoursup_2026.csv",
+    "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-cartographie_formations_parcoursup/exports/csv?delimiter=%3B&where=annee%3D%222026%22",
+    "producteur": "MESR (SIES), jeu fr-esr-cartographie_formations_parcoursup, année 2026 (catalogue de la session 2026)",
+    "licence": "Licence Ouverte v2.0",
+    "telecharge_le": "2026-11-16",
+    "sha256": "72592af36ee42f997a78a50ec71644ac64714bd1ff04a3c86f75bf4bf37b1720",
+    "octets": 15968175,
+    "lignes": 25793
   }
 }

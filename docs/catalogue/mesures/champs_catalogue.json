@@ -1,0 +1,191 @@
+{
+ "entrees": {
+  "catalogue": {
+   "chemin": "/home/matteo_linux/projets/_orientai-ref/carte-v0-2026-11-16/bruts/carto_2026.csv",
+   "sha256": "72592af36ee4"
+  },
+  "psup_2025": "5bb0e6604c7d",
+  "app_2025": "f62883510741"
+ },
+ "catalogue": 25793,
+ "presentes_en_2025": {
+  "psup": 13536,
+  "app": 9505
+ },
+ "neuves": 2752,
+ "sorties": {
+  "psup": 716,
+  "app": 2031
+ },
+ "neuves_en_apprentissage": 1746,
+ "cles": {
+  "code_formation": {
+   "valeurs": 732,
+   "univoques": 689,
+   "neuves_cle_connue": 2289,
+   "neuves_cle_univoque": 1907,
+   "neuves_cle_inconnue_par_type": [
+    [
+     "Formations professionnelles",
+     138
+    ],
+    [
+     "Licence,LPE - Licence Professorat des Ecoles",
+     125
+    ],
+    [
+     "Formations aux métiers du sport,Certificats de spécialisation et FCIL",
+     79
+    ],
+    [
+     "Formations aux métiers du sport",
+     59
+    ],
+    [
+     "Formations d'art, de design et du spectacle vivant",
+     33
+    ],
+    [
+     "Licence sélective",
+     9
+    ],
+    [
+     "DEUST",
+     4
+    ],
+    [
+     "Certificats de spécialisation et FCIL",
+     4
+    ],
+    [
+     "C.M.I - Cursus Master en Ingénierie,Licence sélective",
+     2
+    ],
+    [
+     "C.M.I - Cursus Master en Ingénierie,Etudes de santé,Licence sélective",
+     2
+    ],
+    [
+     "Diplômes d'université ou d'établissement",
+     2
+    ],
+    [
+     "Licence",
+     2
+    ]
+   ]
+  },
+  "nmc": {
+   "valeurs": 720,
+   "univoques": 671,
+   "neuves_cle_connue": 2290,
+   "neuves_cle_univoque": 1890,
+   "neuves_cle_inconnue_par_type": [
+    [
+     "Formations professionnelles",
+     138
+    ],
+    [
+     "Licence,LPE - Licence Professorat des Ecoles",
+     125
+    ],
+    [
+     "Formations aux métiers du sport,Certificats de spécialisation et FCIL",
+     79
+    ],
+    [
+     "Formations aux métiers du sport",
+     59
+    ],
+    [
+     "Formations d'art, de design et du spectacle vivant",
+     33
+    ],
+    [
+     "Licence sélective",
+     9
+    ],
+    [
+     "DEUST",
+     4
+    ],
+    [
+     "Certificats de spécialisation et FCIL",
+     4
+    ],
+    [
+     "C.M.I - Cursus Master en Ingénierie,Licence sélective",
+     2
+    ],
+    [
+     "C.M.I - Cursus Master en Ingénierie,Etudes de santé,Licence sélective",
+     2
+    ],
+    [
+     "Diplômes d'université ou d'établissement",
+     2
+    ],
+    [
+     "Licence",
+     2
+    ]
+   ]
+  },
+  "rnd": {
+   "valeurs": 23041,
+   "univoques": 23041,
+   "neuves_cle_connue": 50,
+   "neuves_cle_univoque": 50,
+   "neuves_cle_inconnue_par_type": [
+    [
+     "BTS - BTSA - BTSM",
+     1253
+    ],
+    [
+     "Formations professionnelles",
+     270
+    ],
+    [
+     "Formations des écoles d'ingénieurs",
+     203
+    ],
+    [
+     "Certificats de spécialisation et FCIL",
+     195
+    ],
+    [
+     "Licence",
+     152
+    ],
+    [
+     "Licence,LPE - Licence Professorat des Ecoles",
+     125
+    ],
+    [
+     "Formations aux métiers du sport",
+     85
+    ],
+    [
+     "Formations aux métiers du sport,Certificats de spécialisation et FCIL",
+     79
+    ],
+    [
+     "Formations des écoles de commerce et de management",
+     54
+    ],
+    [
+     "Formations d'art, de design et du spectacle vivant",
+     41
+    ],
+    [
+     "Licence sélective,Licence",
+     32
+    ],
+    [
+     "Etudes de santé,Licence",
+     27
+    ]
+   ]
+  }
+ }
+}

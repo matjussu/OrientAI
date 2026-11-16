@@ -1,0 +1,5712 @@
+{
+ "base": "/home/matteo_linux/projets/_orientai-ref/catalogue-2026-11-16/catalogue_2026/base_etape_c.sqlite.refusee",
+ "echantillon": {
+  "bts": [
+   "psup:12136",
+   "psup:13416",
+   "psup:15338"
+  ],
+  "autre": [
+   "psup:15306",
+   "psup:28940",
+   "psup:31997"
+  ],
+  "efts": [
+   "psup:25096",
+   "psup:50979",
+   "psup:51648"
+  ],
+  "but": [
+   "psup:29073",
+   "psup:43425",
+   "psup:44145"
+  ],
+  "fcil": [
+   "psup:29247",
+   "psup:50171",
+   "psup:50900"
+  ],
+  "licence": [
+   "psup:32568",
+   "psup:35165",
+   "psup:36080"
+  ],
+  "ecole_ingenieur": [
+   "psup:33148",
+   "psup:33150",
+   "psup:35734"
+  ],
+  "iep": [
+   "psup:34465",
+   "psup:34466",
+   "psup:34475"
+  ],
+  "dn_made": [
+   "psup:36155",
+   "psup:51718",
+   "psup:52020"
+  ],
+  "bpjeps": [
+   "psup:36323",
+   "psup:37558",
+   "psup:37560"
+  ],
+  "dna": [
+   "psup:50612",
+   "psup:50613"
+  ],
+  "las": [
+   "psup:50641",
+   "psup:50680",
+   "psup:50779"
+  ],
+  "diplome_sante": [
+   "psup:50818",
+   "psup:51328",
+   "psup:51329"
+  ],
+  "cpge": [
+   "psup:50975",
+   "psup:52111",
+   "psup:52112"
+  ],
+  "deust": [
+   "psup:51310",
+   "psup:51469",
+   "psup:52149"
+  ],
+  "pass": [
+   "psup:51631",
+   "psup:52256",
+   "psup:52258"
+  ],
+  "dsp": [
+   "psup:51905",
+   "psup:52153",
+   "psup_app:53228"
+  ],
+  "ifsi": [
+   "psup:52645",
+   "psup:53170"
+  ],
+  "titre_pro": [
+   "psup_app:33555",
+   "psup_app:34385",
+   "psup_app:34473"
+  ]
+ },
+ "lignes": [
+  {
+   "groupe": "neuve",
+   "id": "psup:15306",
+   "type": "autre",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:15306",
+   "type": "autre",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:15306",
+   "type": "autre",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:15306",
+   "type": "autre",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:15306",
+   "type": "autre",
+   "outil": "chercher_formations",
+   "formulation": "mot « renouvelables »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:15306",
+   "type": "autre",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:15306] Certificat de Spécialisation - Techn. en énergies renouvelables opt. b énergie thermique | Lycée professionnel Blanchet | Basse-Terre (Guadeloupe) | Privé | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=15306&typeBac="
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:28940",
+   "type": "autre",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:28940",
+   "type": "autre",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:28940",
+   "type": "autre",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:28940",
+   "type": "autre",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:28940",
+   "type": "autre",
+   "outil": "chercher_formations",
+   "formulation": "mot « International »",
+   "rang": 2
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:28940",
+   "type": "autre",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:28940] Formation des écoles de commerce et de management Bac + 3 - Bachelor International Communication et Technology | EFREI Paris | Villejuif (Val-de-Marne) | Privé | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=28940&typ"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:31997",
+   "type": "autre",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 5
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:31997",
+   "type": "autre",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 5
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:31997",
+   "type": "autre",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 5
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:31997",
+   "type": "autre",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 5
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:31997",
+   "type": "autre",
+   "outil": "chercher_formations",
+   "formulation": "mot « management »",
+   "rang": 15
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:31997",
+   "type": "autre",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:31997] Formation des écoles de commerce et de management Bac + 4 | ECOLE DE MANAGEMENT DE LYON | Lyon (Rhône) | Privé | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=31997&typeBac=0&originePc=0\n- Existe en alternance : non ("
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:36323",
+   "type": "bpjeps",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:36323",
+   "type": "bpjeps",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:36323",
+   "type": "bpjeps",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:36323",
+   "type": "bpjeps",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:36323",
+   "type": "bpjeps",
+   "outil": "chercher_formations",
+   "formulation": "mot « Spécialité »",
+   "rang": 2
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:36323",
+   "type": "bpjeps",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:36323] BPJEPS - Spécialité Educateur sportif - Mention Multi-activités physiques ou sportives pour tous | CREPS des Pays de la Loire - Antenne de Sable sur Sarthe (72) | Sablé-sur-Sarthe (Sarthe) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/aff"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:37558",
+   "type": "bpjeps",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:37558",
+   "type": "bpjeps",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:37558",
+   "type": "bpjeps",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:37558",
+   "type": "bpjeps",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:37558",
+   "type": "bpjeps",
+   "outil": "chercher_formations",
+   "formulation": "mot « Préparation »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:37558",
+   "type": "bpjeps",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:37558] BPJEPS - Spécialité Educateur sportif - Mention Activités aquatiques et de la natation - Préparation incluse au permis bateau Côtier et Fluvial | IPSO FORMATIONS - Campus LYON (Villeurbanne - 69) | Lyon (Rhône) | Inconnu | fiche officielle : https://dossierappel.parcoursup.fr/Cand"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:37560",
+   "type": "bpjeps",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:37560",
+   "type": "bpjeps",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:37560",
+   "type": "bpjeps",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:37560",
+   "type": "bpjeps",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:37560",
+   "type": "bpjeps",
+   "outil": "chercher_formations",
+   "formulation": "mot « Préparation »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:37560",
+   "type": "bpjeps",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:37560] BPJEPS - Spécialité Educateur sportif - Mention Activités aquatiques et de la natation - Préparation incluse au permis bateau Côtier et Fluvial | IPSO FORMATIONS - Campus GRENOBLE (38) | Grenoble (Isère) | Inconnu | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/p"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:12136",
+   "type": "bts",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:12136",
+   "type": "bts",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:12136",
+   "type": "bts",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:12136",
+   "type": "bts",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:12136",
+   "type": "bts",
+   "outil": "chercher_formations",
+   "formulation": "mot « prestations »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:12136",
+   "type": "bts",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:12136] BTS - Services - Services et prestations des secteurs sanitaire et social | spécialité Services et prestations des secteurs sanitaire et social | Lycée Fesch | Ajaccio (Corse-du-Sud) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherF"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:13416",
+   "type": "bts",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:13416",
+   "type": "bts",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:13416",
+   "type": "bts",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:13416",
+   "type": "bts",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:13416",
+   "type": "bts",
+   "outil": "chercher_formations",
+   "formulation": "mot « International »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:13416",
+   "type": "bts",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:13416] BTS - Services - Commerce International | spécialité Commerce International | Lycée Lamartine | Mâcon (Saône-et-loire) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=13416&typeBac=0&originePc=0\n- Diplôme : B"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:15338",
+   "type": "bts",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:15338",
+   "type": "bts",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:15338",
+   "type": "bts",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:15338",
+   "type": "bts",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:15338",
+   "type": "bts",
+   "outil": "chercher_formations",
+   "formulation": "mot « Production »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:15338",
+   "type": "bts",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:15338] BTS - Production - Bioqualité | spécialité Bioqualité | Lycée La Mennais | Papeete (Polynésie française) | Privé | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=15338&typeBac=0&originePc=0\n- Diplôme : BTS bioqualité ("
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:29073",
+   "type": "but",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:29073",
+   "type": "but",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:29073",
+   "type": "but",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:29073",
+   "type": "but",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:29073",
+   "type": "but",
+   "outil": "chercher_formations",
+   "formulation": "mot « assistance »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:29073",
+   "type": "but",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:29073] BUT - Carrières sociales Parcours assistance sociale | spécialité Carrières sociales Parcours assistance sociale | IUT de Paris - Rives de Seine - Université Paris Cité | Paris (Paris) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/affiche"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:43425",
+   "type": "but",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:43425",
+   "type": "but",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:43425",
+   "type": "but",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:43425",
+   "type": "but",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:43425",
+   "type": "but",
+   "outil": "chercher_formations",
+   "formulation": "mot « Environnement »",
+   "rang": 4
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:43425",
+   "type": "but",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:43425] BUT - Hygiène Sécurité Environnement | spécialité Hygiène Sécurité Environnement | I.U.T de la Martinique | Schœlcher (Martinique) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=43425&typeBac=0&originePc=0\n-"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:44145",
+   "type": "but",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:44145",
+   "type": "but",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:44145",
+   "type": "but",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:44145",
+   "type": "but",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:44145",
+   "type": "but",
+   "outil": "chercher_formations",
+   "formulation": "mot « Énergétiques »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:44145",
+   "type": "but",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:44145] BUT - Métiers de la Transition et de l'Efficacité Énergétiques | spécialité Métiers de la Transition et de l'Efficacité Énergétiques | I.U.T de Corte | Corte (Haute-Corse) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormati"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50975",
+   "type": "cpge",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50975",
+   "type": "cpge",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50975",
+   "type": "cpge",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50975",
+   "type": "cpge",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50975",
+   "type": "cpge",
+   "outil": "chercher_formations",
+   "formulation": "mot « MP2I »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50975",
+   "type": "cpge",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:50975] CPGE - MP2I | voie MP2I (mathématiques, physique, ingénierie et informatique) | Ecole des Pupilles de l'Air - lycée de la défense | Montbonnot-Saint-Martin (Isère) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52111",
+   "type": "cpge",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52111",
+   "type": "cpge",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52111",
+   "type": "cpge",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52111",
+   "type": "cpge",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52111",
+   "type": "cpge",
+   "outil": "chercher_formations",
+   "formulation": "mot « Mathématiques »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52111",
+   "type": "cpge",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:52111] CPGE - ECG - Mathématiques appliquées + HGG | voie ECG - Mathématiques appliquées + HGG | Lycée Michelet | Vanves (Hauts-de-Seine) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=52111&typeBac=0&originePc=0\n-"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52112",
+   "type": "cpge",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52112",
+   "type": "cpge",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52112",
+   "type": "cpge",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52112",
+   "type": "cpge",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52112",
+   "type": "cpge",
+   "outil": "chercher_formations",
+   "formulation": "mot « Mathématiques »",
+   "rang": 3
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52112",
+   "type": "cpge",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:52112] CPGE - ECG - Mathématiques appliquées + HGG | voie ECG - Mathématiques appliquées + HGG | Lycée Emmanuel d'Alzon | Nîmes (Gard) | Privé | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=52112&typeBac=0&originePc=0\n- Cla"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51310",
+   "type": "deust",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51310",
+   "type": "deust",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51310",
+   "type": "deust",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 2
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51310",
+   "type": "deust",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51310",
+   "type": "deust",
+   "outil": "chercher_formations",
+   "formulation": "mot « culturelles »",
+   "rang": 3
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51310",
+   "type": "deust",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:51310] DEUST - Animation et gestion des activités physiques, sportives ou culturelles | Université d'Evry Val d'Essonne | Évry-Courcouronnes (Essonne) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=51310&typeBac=0&"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51469",
+   "type": "deust",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51469",
+   "type": "deust",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51469",
+   "type": "deust",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51469",
+   "type": "deust",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51469",
+   "type": "deust",
+   "outil": "chercher_formations",
+   "formulation": "mot « culturelles »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51469",
+   "type": "deust",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:51469] DEUST - Animation et gestion des activités physiques, sportives ou culturelles | UFR Faculté des Sciences du Sport et du Mouvement Humain (Montauban - 82) | Montauban (Tarn-et-Garonne) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/affiche"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52149",
+   "type": "deust",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52149",
+   "type": "deust",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52149",
+   "type": "deust",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52149",
+   "type": "deust",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52149",
+   "type": "deust",
+   "outil": "chercher_formations",
+   "formulation": "mot « culturelles »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52149",
+   "type": "deust",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:52149] DEUST - Animation et gestion des activités physiques, sportives ou culturelles | Université de Reims Champagne-Ardenne | Reims (Marne) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=52149&typeBac=0&originePc"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50818",
+   "type": "diplome_sante",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50818",
+   "type": "diplome_sante",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50818",
+   "type": "diplome_sante",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50818",
+   "type": "diplome_sante",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50818",
+   "type": "diplome_sante",
+   "outil": "chercher_formations",
+   "formulation": "mot « Orthophoniste »",
+   "rang": null
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50818",
+   "type": "diplome_sante",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:50818] Certificat de capacité d'Orthophoniste | UFR de Médecine Odontologie Pharmacie (Saint-Pierre - 974) | Saint-Pierre (La Réunion) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=50818&typeBac=0&originePc=0\n- Ex"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51328",
+   "type": "diplome_sante",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51328",
+   "type": "diplome_sante",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51328",
+   "type": "diplome_sante",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51328",
+   "type": "diplome_sante",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51328",
+   "type": "diplome_sante",
+   "outil": "chercher_formations",
+   "formulation": "mot « électroradiologie »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51328",
+   "type": "diplome_sante",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:51328] D.E manipulateur/trice en électroradiologie médicale | IFMEM CHU BORDEAUX | Pessac (Gironde) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=51328&typeBac=0&originePc=0\n- Existe en alternance : non (session 2"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51329",
+   "type": "diplome_sante",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51329",
+   "type": "diplome_sante",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51329",
+   "type": "diplome_sante",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51329",
+   "type": "diplome_sante",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51329",
+   "type": "diplome_sante",
+   "outil": "chercher_formations",
+   "formulation": "mot « électroradiologie »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51329",
+   "type": "diplome_sante",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:51329] D.E manipulateur/trice en électroradiologie médicale | IFMEM CHU BORDEAUX - Antenne de Bayonne | Bayonne (Pyrénées-atlantiques) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=51329&typeBac=0&originePc=0\n- Ex"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:36155",
+   "type": "dn_made",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:36155",
+   "type": "dn_made",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:36155",
+   "type": "dn_made",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 2
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:36155",
+   "type": "dn_made",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:36155",
+   "type": "dn_made",
+   "outil": "chercher_formations",
+   "formulation": "mot « Espace »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:36155",
+   "type": "dn_made",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:36155] DN MADE - Espace | Lycée de Raoul Georges NICOLO | Basse-Terre (Guadeloupe) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=36155&typeBac=0&originePc=0\n- Diplôme : DN MADE mention espace (diplôme national des"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51718",
+   "type": "dn_made",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51718",
+   "type": "dn_made",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51718",
+   "type": "dn_made",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51718",
+   "type": "dn_made",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51718",
+   "type": "dn_made",
+   "outil": "chercher_formations",
+   "formulation": "mot « traditionnelles »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51718",
+   "type": "dn_made",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:51718] DN MADE - Animation - Spécialité : techniques traditionnelles et numériques | Lycée Image et Son | Angoulême (Charente) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=51718&typeBac=0&originePc=0\n- Diplôme : "
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52020",
+   "type": "dn_made",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52020",
+   "type": "dn_made",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52020",
+   "type": "dn_made",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52020",
+   "type": "dn_made",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52020",
+   "type": "dn_made",
+   "outil": "chercher_formations",
+   "formulation": "mot « Innovation »",
+   "rang": 3
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52020",
+   "type": "dn_made",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:52020] DN MADE - Innovation sociale - Spécialité Design d'objet, espace et graphisme | Lycée Francois Magendie | Bordeaux (Gironde) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=52020&typeBac=0&originePc=0\n- Diplô"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50612",
+   "type": "dna",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50612",
+   "type": "dna",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50612",
+   "type": "dna",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50612",
+   "type": "dna",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50612",
+   "type": "dna",
+   "outil": "chercher_formations",
+   "formulation": "mot « National »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50612",
+   "type": "dna",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:50612] Diplôme National d'Art | Ecole Supérieure d'Art et Design Le Havre-Rouen (ESADHaR) site de Rouen | Rouen (Seine-Maritime) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=50612&typeBac=0&originePc=0\n- Existe e"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50613",
+   "type": "dna",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50613",
+   "type": "dna",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50613",
+   "type": "dna",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50613",
+   "type": "dna",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50613",
+   "type": "dna",
+   "outil": "chercher_formations",
+   "formulation": "mot « National »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50613",
+   "type": "dna",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:50613] Diplôme National d'Art | Ecole Supérieure d'Art et Design Le Havre-Rouen (ESADHaR) site du Havre | Le Havre (Seine-Maritime) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=50613&typeBac=0&originePc=0\n- Exist"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51905",
+   "type": "dsp",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51905",
+   "type": "dsp",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51905",
+   "type": "dsp",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51905",
+   "type": "dsp",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51905",
+   "type": "dsp",
+   "outil": "chercher_formations",
+   "formulation": "mot « gendarmerie »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51905",
+   "type": "dsp",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:51905] DSP - Formation aux métiers de la sécurité et de la gendarmerie | Facultés libres de l'ouest - UCO - Brest | Brest (Finistère) | Privé | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=51905&typeBac=0&originePc=0\n- Exis"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52153",
+   "type": "dsp",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52153",
+   "type": "dsp",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52153",
+   "type": "dsp",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52153",
+   "type": "dsp",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52153",
+   "type": "dsp",
+   "outil": "chercher_formations",
+   "formulation": "mot « gendarmerie »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52153",
+   "type": "dsp",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:52153] DSP - Formation aux métiers de la sécurité et de la gendarmerie | Institut Supérieur de l'Enseignement Privé de Polynésie | Papeete (Polynésie française) | Privé | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=52153&t"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup_app:53228",
+   "type": "dsp",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup_app:53228",
+   "type": "dsp",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup_app:53228",
+   "type": "dsp",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup_app:53228",
+   "type": "dsp",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup_app:53228",
+   "type": "dsp",
+   "outil": "chercher_formations",
+   "formulation": "mot « administratif »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup_app:53228",
+   "type": "dsp",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup_app:53228] DSP - Assistant administratif commercial et comptable - en apprentissage | LAHO Aisne - Laon | Laon (Aisne) | Privé | formation non sélective | en apprentissage | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=5322"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:33148",
+   "type": "ecole_ingenieur",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:33148",
+   "type": "ecole_ingenieur",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:33148",
+   "type": "ecole_ingenieur",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:33148",
+   "type": "ecole_ingenieur",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:33148",
+   "type": "ecole_ingenieur",
+   "outil": "chercher_formations",
+   "formulation": "mot « Ingénieur »",
+   "rang": 9
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:33148",
+   "type": "ecole_ingenieur",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:33148] Formation d'ingénieur Bac + 5 -  Ingénieur en Mécanique | CY TECH - Université de Cergy-Pontoise | Cergy (Val-d'oise) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=33148&typeBac=0&originePc=0\n- Existe en al"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:33150",
+   "type": "ecole_ingenieur",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:33150",
+   "type": "ecole_ingenieur",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:33150",
+   "type": "ecole_ingenieur",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:33150",
+   "type": "ecole_ingenieur",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:33150",
+   "type": "ecole_ingenieur",
+   "outil": "chercher_formations",
+   "formulation": "mot « Architecte »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:33150",
+   "type": "ecole_ingenieur",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:33150] Formation d'ingénieur Bac + 5 - Double diplôme en 6 ans - Ingénieur Génie civil / Architecte | CY TECH - Université de Cergy-Pontoise | Cergy (Val-d'oise) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=33150"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:35734",
+   "type": "ecole_ingenieur",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:35734",
+   "type": "ecole_ingenieur",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:35734",
+   "type": "ecole_ingenieur",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:35734",
+   "type": "ecole_ingenieur",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:35734",
+   "type": "ecole_ingenieur",
+   "outil": "chercher_formations",
+   "formulation": "mot « informatique »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:35734",
+   "type": "ecole_ingenieur",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:35734] Formation d'ingénieur Bac + 5 - Double diplôme en 6 ans : Ingénieur informatique / Designer | CY Ecole de Design | Saint-Germain-en-Laye (Yvelines) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35734&typeBa"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:25096",
+   "type": "efts",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:25096",
+   "type": "efts",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:25096",
+   "type": "efts",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:25096",
+   "type": "efts",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:25096",
+   "type": "efts",
+   "outil": "chercher_formations",
+   "formulation": "mot « Educateur »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:25096",
+   "type": "efts",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:25096] D.E Educateur de Jeunes Enfants | IRTS ANTENNE DE MAYOTTE | Mamoudzou (Mayotte) | Privé | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25096&typeBac=0&originePc=0\n- Diplôme : diplôme d'État d'éducateur de jeunes enfa"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50979",
+   "type": "efts",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50979",
+   "type": "efts",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50979",
+   "type": "efts",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50979",
+   "type": "efts",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50979",
+   "type": "efts",
+   "outil": "chercher_formations",
+   "formulation": "mot « Spécialisé »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50979",
+   "type": "efts",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:50979] D.E Educateur Spécialisé | Institut de Travail Social et de Recherche Sociale - Meaux | Meaux (Seine-et-Marne) | Privé | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=50979&typeBac=0&originePc=0\n- Diplôme : diplôme d'"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51648",
+   "type": "efts",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51648",
+   "type": "efts",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51648",
+   "type": "efts",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51648",
+   "type": "efts",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51648",
+   "type": "efts",
+   "outil": "chercher_formations",
+   "formulation": "mot « Spécialisé »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51648",
+   "type": "efts",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:51648] D.E Educateur Spécialisé | ARIFTS Association Régionale pour l'Institut de Formation en Travail Social - Laval (53) | Laval (Mayenne) | Inconnu | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=51648&typeBac=0&originePc"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:29247",
+   "type": "fcil",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:29247",
+   "type": "fcil",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:29247",
+   "type": "fcil",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:29247",
+   "type": "fcil",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:29247",
+   "type": "fcil",
+   "outil": "chercher_formations",
+   "formulation": "mot « instruments »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:29247",
+   "type": "fcil",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:29247] FCIL - Lutherie des instruments à cordes pincées | Lycée professionnel des métiers Francois Mitterrand | Château-Chinon (Ville) (Nièvre) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=29247&typeBac=0&origine"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50171",
+   "type": "fcil",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50171",
+   "type": "fcil",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50171",
+   "type": "fcil",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50171",
+   "type": "fcil",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50171",
+   "type": "fcil",
+   "outil": "chercher_formations",
+   "formulation": "mot « Eclairagiste »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50171",
+   "type": "fcil",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:50171] FCIL - Electricien Eclairagiste | Lycée Irene et Frederic Joliot Curie | Sète (Hérault) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=50171&typeBac=0&originePc=0\n- Existe en alternance : non (session 2025, "
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50900",
+   "type": "fcil",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50900",
+   "type": "fcil",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50900",
+   "type": "fcil",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50900",
+   "type": "fcil",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50900",
+   "type": "fcil",
+   "outil": "chercher_formations",
+   "formulation": "mot « Maintenance »",
+   "rang": 3
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50900",
+   "type": "fcil",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:50900] FCIL - Maintenance des véhicules électriques à batterie | Lycée G A R A C | Argenteuil (Val-d'oise) | Privé | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=50900&typeBac=0&originePc=0\n- Existe en alternance : non (ses"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:34465",
+   "type": "iep",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:34465",
+   "type": "iep",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:34465",
+   "type": "iep",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:34465",
+   "type": "iep",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:34465",
+   "type": "iep",
+   "outil": "chercher_formations",
+   "formulation": "mot « University »",
+   "rang": 2
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:34465",
+   "type": "iep",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:34465] Double diplôme Sciences Po - Hong Kong University - Europe-Asia Minor - English track | Sciences Po - campus du Havre - Institut d'études politiques | Le Havre (Seine-Maritime) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFo"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:34466",
+   "type": "iep",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 2
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:34466",
+   "type": "iep",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 2
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:34466",
+   "type": "iep",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 2
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:34466",
+   "type": "iep",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 2
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:34466",
+   "type": "iep",
+   "outil": "chercher_formations",
+   "formulation": "mot « programme »",
+   "rang": 2
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:34466",
+   "type": "iep",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:34466] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Double diplôme Sciences Po (Europe-Asia programme) | Sciences Po - campus du Havre - Institut d'études politiques | Le Havre (Seine-Maritime) | Public | fiche officielle : https://dossier"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:34475",
+   "type": "iep",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 2
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:34475",
+   "type": "iep",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 2
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:34475",
+   "type": "iep",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 2
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:34475",
+   "type": "iep",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 2
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:34475",
+   "type": "iep",
+   "outil": "chercher_formations",
+   "formulation": "mot « Programme »",
+   "rang": 2
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:34475",
+   "type": "iep",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:34475] Double diplôme Sciences Po (Programme européen franco-allemand) | Sciences Po - campus de Nancy - Institut d'études politiques | Nancy (Meurthe-et-Moselle) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=3447"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52645",
+   "type": "ifsi",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52645",
+   "type": "ifsi",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52645",
+   "type": "ifsi",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52645",
+   "type": "ifsi",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52645",
+   "type": "ifsi",
+   "outil": "chercher_formations",
+   "formulation": "mot « Infirmier »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52645",
+   "type": "ifsi",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:52645] D.E Infirmier | PROJET PROFESSIONNEL PLUS (Saint-Laurent-du-Maroni - 973) | Saint-Laurent-du-Maroni (Guyane) | Inconnu | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=52645&typeBac=0&originePc=0\n- Existe en alternance"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:53170",
+   "type": "ifsi",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:53170",
+   "type": "ifsi",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:53170",
+   "type": "ifsi",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:53170",
+   "type": "ifsi",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:53170",
+   "type": "ifsi",
+   "outil": "chercher_formations",
+   "formulation": "mot « Infirmier »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:53170",
+   "type": "ifsi",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:53170] D.E Infirmier | IFSI CHR Metz - Site de Peltre - rentrée en septembre (57) | Peltre (Moselle) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=53170&typeBac=0&originePc=0\n- Existe en alternance : non (session "
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50641",
+   "type": "las",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50641",
+   "type": "las",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50641",
+   "type": "las",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50641",
+   "type": "las",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50641",
+   "type": "las",
+   "outil": "chercher_formations",
+   "formulation": "mot « Psychologie »",
+   "rang": 2
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50641",
+   "type": "las",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:50641] Licence - Psychologie -  Accès Santé (LAS) | majeure Psychologie | Le Mans Université | Le Mans (Sarthe) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=50641&typeBac=0&originePc=0\n- Pour qui (ministère, doss"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50680",
+   "type": "las",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50680",
+   "type": "las",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50680",
+   "type": "las",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50680",
+   "type": "las",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50680",
+   "type": "las",
+   "outil": "chercher_formations",
+   "formulation": "mot « Intelligence »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50680",
+   "type": "las",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:50680] Licence - Sciences pour la santé - Intelligence Artificielle et Santé -  Accès Santé (LAS) | majeure Sciences pour la santé - Intelligence Artificielle et Santé | Université Grenoble Alpes | Saint-Martin-d'Hères (Isère) | Public | fiche officielle : https://dossierappel.parcoursup"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50779",
+   "type": "las",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50779",
+   "type": "las",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50779",
+   "type": "las",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50779",
+   "type": "las",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50779",
+   "type": "las",
+   "outil": "chercher_formations",
+   "formulation": "mot « Sciences »",
+   "rang": null
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:50779",
+   "type": "las",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:50779] Licence - Sciences de la terre - Physique et chimie pour la planète  -  Accès Santé (LAS) | majeure Sciences de la terre - Physique et chimie pour la planète | Université Paris Cité | Paris (Paris) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/f"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:32568",
+   "type": "licence",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 2
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:32568",
+   "type": "licence",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 2
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:32568",
+   "type": "licence",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 2
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:32568",
+   "type": "licence",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 2
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:32568",
+   "type": "licence",
+   "outil": "chercher_formations",
+   "formulation": "mot « Spécialité »",
+   "rang": null
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:32568",
+   "type": "licence",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:32568] Licence - Double diplôme - Licence Sciences de la vie - Sciences et Sciences sociales / Spécialité Sciences de la Vie | mention Sciences de la vie | Institut d'études politiques de Paris - Sciences Po | Paris (Paris) | Public | fiche officielle : https://dossierappel.parcoursup.fr"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:35165",
+   "type": "licence",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 2
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:35165",
+   "type": "licence",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 11
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:35165",
+   "type": "licence",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": null
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:35165",
+   "type": "licence",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 11
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:35165",
+   "type": "licence",
+   "outil": "chercher_formations",
+   "formulation": "mot « Sciences »",
+   "rang": null
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:35165",
+   "type": "licence",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:35165] Double licence - Sciences - Droit | mention Chimie | Sorbonne université | Paris (Paris) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35165&typeBac=0&originePc=0\n- Existe en alternance : non (session 2025,"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:36080",
+   "type": "licence",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 2
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:36080",
+   "type": "licence",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 2
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:36080",
+   "type": "licence",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 2
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:36080",
+   "type": "licence",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 2
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:36080",
+   "type": "licence",
+   "outil": "chercher_formations",
+   "formulation": "mot « Préparatoire »",
+   "rang": 2
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:36080",
+   "type": "licence",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:36080] Licence - Sciences de l'éducation et de la formation - Parcours Préparatoire au Professorat des Ecoles (PPPE) - Bilingue Français-Breton | mention Sciences de l'éducation et de la formation | Université de Brest (EPE) (29) | Brest (Finistère) | Public | fiche officielle : https://"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51631",
+   "type": "pass",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51631",
+   "type": "pass",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51631",
+   "type": "pass",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51631",
+   "type": "pass",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51631",
+   "type": "pass",
+   "outil": "chercher_formations",
+   "formulation": "mot « Biotechnologies »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:51631",
+   "type": "pass",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:51631] Licence - Parcours d'Accès Spécifique Santé (PASS) - option Biomatériaux et Biotechnologies pour le Vivant | Université de Rouen Normandie - Campus Evreux | Évreux (Eure) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormatio"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52256",
+   "type": "pass",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52256",
+   "type": "pass",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52256",
+   "type": "pass",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52256",
+   "type": "pass",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52256",
+   "type": "pass",
+   "outil": "chercher_formations",
+   "formulation": "mot « infirmières »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52256",
+   "type": "pass",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:52256] Licence - Parcours d'Accès Spécifique Santé (PASS) - option Sciences infirmières | Nantes Université (La Roche) | La Roche-sur-Yon (Vendée) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=52256&typeBac=0&orig"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52258",
+   "type": "pass",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52258",
+   "type": "pass",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52258",
+   "type": "pass",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52258",
+   "type": "pass",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52258",
+   "type": "pass",
+   "outil": "chercher_formations",
+   "formulation": "mot « infirmières »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup:52258",
+   "type": "pass",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup:52258] Licence - Parcours d'Accès Spécifique Santé (PASS) - option Sciences infirmières | Nantes Université | Nantes (Loire-Atlantique) | Public | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=52258&typeBac=0&originePc=0\n- P"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup_app:33555",
+   "type": "titre_pro",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup_app:33555",
+   "type": "titre_pro",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup_app:33555",
+   "type": "titre_pro",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup_app:33555",
+   "type": "titre_pro",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup_app:33555",
+   "type": "titre_pro",
+   "outil": "chercher_formations",
+   "formulation": "mot « apprentissage »",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup_app:33555",
+   "type": "titre_pro",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup_app:33555] Formation professionnelle - Responsable Commercial et Marketing (Bac +3) - en apprentissage | ESMP Ecole Supérieure | Sancé (Saône-et-Loire) | Privé | formation non sélective | en apprentissage | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/aff"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup_app:34385",
+   "type": "titre_pro",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup_app:34385",
+   "type": "titre_pro",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup_app:34385",
+   "type": "titre_pro",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup_app:34385",
+   "type": "titre_pro",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup_app:34385",
+   "type": "titre_pro",
+   "outil": "chercher_formations",
+   "formulation": "mot « apprentissage »",
+   "rang": null
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup_app:34385",
+   "type": "titre_pro",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup_app:34385] Formation professionnelle - Assistant juridique (Bac +2) - en apprentissage | MEWO | Metz (Moselle) | Privé | formation non sélective | en apprentissage | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=34385&typeBa"
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup_app:34473",
+   "type": "titre_pro",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup_app:34473",
+   "type": "titre_pro",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup_app:34473",
+   "type": "titre_pro",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup_app:34473",
+   "type": "titre_pro",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup_app:34473",
+   "type": "titre_pro",
+   "outil": "chercher_formations",
+   "formulation": "mot « professionnel »",
+   "rang": null
+  },
+  {
+   "groupe": "neuve",
+   "id": "psup_app:34473",
+   "type": "titre_pro",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": true,
+   "extrait": "[fiche psup_app:34473] Formation professionnelle - Titre professionnel - Technicien(ne) supérieur(e) en méthodes et exploitation logistique (Bac +2) - en apprentissage | Organisme de formation-Centre de formation d'apprentis Aftral Saint Paul (974) | Saint-Paul (La Réunion) | Inconnu | formation non"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10042",
+   "type": "autre",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10042",
+   "type": "autre",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10042",
+   "type": "autre",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10042",
+   "type": "autre",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10042",
+   "type": "autre",
+   "outil": "chercher_formations",
+   "formulation": "mot « Comptabilité »",
+   "rang": 2
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10042",
+   "type": "autre",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:10042] Diplôme de Comptabilité et de Gestion | Lycée Jean-Baptiste Poquelin | Saint-Germain-en-Laye (Yvelines) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10042&typeBac=0&originePc=0\n- Dipl"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10097",
+   "type": "autre",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10097",
+   "type": "autre",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10097",
+   "type": "autre",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10097",
+   "type": "autre",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10097",
+   "type": "autre",
+   "outil": "chercher_formations",
+   "formulation": "mot « Comptabilité »",
+   "rang": 2
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10097",
+   "type": "autre",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:10097] Diplôme de Comptabilité et de Gestion | Lycée Notre Dame du Grandchamp | Versailles (Yvelines) | Privé | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10097&typeBac=0&originePc=0\n- Diplôme : dipl"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10169",
+   "type": "autre",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10169",
+   "type": "autre",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10169",
+   "type": "autre",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10169",
+   "type": "autre",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10169",
+   "type": "autre",
+   "outil": "chercher_formations",
+   "formulation": "mot « Comptabilité »",
+   "rang": 2
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10169",
+   "type": "autre",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:10169] Diplôme de Comptabilité et de Gestion | Lycée des Métiers Édouard Gand | Amiens (Somme) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10169&typeBac=0&originePc=0\n- Diplôme : diplôme de"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21272",
+   "type": "bpjeps",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21272",
+   "type": "bpjeps",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21272",
+   "type": "bpjeps",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21272",
+   "type": "bpjeps",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21272",
+   "type": "bpjeps",
+   "outil": "chercher_formations",
+   "formulation": "mot « Spécialité »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21272",
+   "type": "bpjeps",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:21272] BPJEPS - Spécialité Educateur sportif - Mention Activités aquatiques et de la natation | Centre de Ressources, d'Expertise et de Performance Sportive de Bordeaux (CREPS) | Talence (Gironde) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Cand"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21275",
+   "type": "bpjeps",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21275",
+   "type": "bpjeps",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21275",
+   "type": "bpjeps",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21275",
+   "type": "bpjeps",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21275",
+   "type": "bpjeps",
+   "outil": "chercher_formations",
+   "formulation": "mot « Spécialité »",
+   "rang": 2
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21275",
+   "type": "bpjeps",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:21275] BPJEPS - Spécialité Educateur sportif - Mention Activités physiques pour tous | Centre de Ressources, d'Expertise et de Performance Sportive de Bordeaux (CREPS) | Talence (Gironde) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/pub"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21279",
+   "type": "bpjeps",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21279",
+   "type": "bpjeps",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21279",
+   "type": "bpjeps",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21279",
+   "type": "bpjeps",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21279",
+   "type": "bpjeps",
+   "outil": "chercher_formations",
+   "formulation": "mot « Spécialité »",
+   "rang": 3
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21279",
+   "type": "bpjeps",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:21279] BPJEPS - Spécialité Educateur sportif - Mention Judo-Jujitsu | Centre de Ressources, d'Expertise et de Performance Sportive de Bordeaux (CREPS) | Talence (Gironde) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/affich"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10028",
+   "type": "bts",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10028",
+   "type": "bts",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10028",
+   "type": "bts",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10028",
+   "type": "bts",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10028",
+   "type": "bts",
+   "outil": "chercher_formations",
+   "formulation": "mot « managériale »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10028",
+   "type": "bts",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:10028] BTS - Services - Support à l'action managériale | spécialité Support à l'action managériale | Lycée Saint Exupéry | Mantes-la-Jolie (Yvelines) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10029",
+   "type": "bts",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10029",
+   "type": "bts",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10029",
+   "type": "bts",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10029",
+   "type": "bts",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10029",
+   "type": "bts",
+   "outil": "chercher_formations",
+   "formulation": "mot « Comptabilité »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10029",
+   "type": "bts",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:10029] BTS - Services - Comptabilité et gestion | spécialité Comptabilité et gestion | Lycée Saint Exupéry | Mantes-la-Jolie (Yvelines) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10029&typ"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10031",
+   "type": "bts",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10031",
+   "type": "bts",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10031",
+   "type": "bts",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10031",
+   "type": "bts",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10031",
+   "type": "bts",
+   "outil": "chercher_formations",
+   "formulation": "mot « Electrotechnique »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10031",
+   "type": "bts",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:10031] BTS - Production - Electrotechnique | spécialité Electrotechnique | Lycée Jean Rostand | Mantes-la-Jolie (Yvelines) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10031&typeBac=0&origin"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10011",
+   "type": "but",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10011",
+   "type": "but",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10011",
+   "type": "but",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10011",
+   "type": "but",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10011",
+   "type": "but",
+   "outil": "chercher_formations",
+   "formulation": "mot « maintenance »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10011",
+   "type": "but",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:10011] BUT - Génie industriel et maintenance | spécialité Génie industriel et maintenance | I.U.T. de Mantes en Yvelines | Mantes-la-Jolie (Yvelines) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10012",
+   "type": "but",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10012",
+   "type": "but",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10012",
+   "type": "but",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10012",
+   "type": "but",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10012",
+   "type": "but",
+   "outil": "chercher_formations",
+   "formulation": "mot « productique »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10012",
+   "type": "but",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:10012] BUT - Génie mécanique et productique | spécialité Génie mécanique et productique | I.U.T. de Mantes en Yvelines | Mantes-la-Jolie (Yvelines) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_c"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10014",
+   "type": "but",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10014",
+   "type": "but",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10014",
+   "type": "but",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10014",
+   "type": "but",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10014",
+   "type": "but",
+   "outil": "chercher_formations",
+   "formulation": "mot « administrations »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10014",
+   "type": "but",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:10014] BUT - Gestion des entreprises et des administrations | spécialité Gestion des entreprises et des administrations | I.U.T. de Mantes en Yvelines | Mantes-la-Jolie (Yvelines) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fich"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10021",
+   "type": "cpge",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10021",
+   "type": "cpge",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10021",
+   "type": "cpge",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10021",
+   "type": "cpge",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10021",
+   "type": "cpge",
+   "outil": "chercher_formations",
+   "formulation": "mot « MPSI »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10021",
+   "type": "cpge",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:10021] CPGE - MPSI | voie MPSI (mathématiques, physique et sciences de l'ingénieur) | Lycée Jeanne D'Albret | Saint-Germain-en-Laye (Yvelines) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10022",
+   "type": "cpge",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10022",
+   "type": "cpge",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10022",
+   "type": "cpge",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10022",
+   "type": "cpge",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10022",
+   "type": "cpge",
+   "outil": "chercher_formations",
+   "formulation": "mot « PCSI »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10022",
+   "type": "cpge",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:10022] CPGE - PCSI | voie PCSI (physique, chimie et sciences de l'ingénieur) | Lycée Jeanne D'Albret | Saint-Germain-en-Laye (Yvelines) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10022&typ"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10024",
+   "type": "cpge",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10024",
+   "type": "cpge",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10024",
+   "type": "cpge",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 4
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10024",
+   "type": "cpge",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10024",
+   "type": "cpge",
+   "outil": "chercher_formations",
+   "formulation": "mot « Lettres »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10024",
+   "type": "cpge",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:10024] CPGE - Lettres | voie Lettres | Lycée Jeanne D'Albret | Saint-Germain-en-Laye (Yvelines) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10024&typeBac=0&originePc=0\n- Classe préparatoire"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10698",
+   "type": "deust",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10698",
+   "type": "deust",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10698",
+   "type": "deust",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10698",
+   "type": "deust",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10698",
+   "type": "deust",
+   "outil": "chercher_formations",
+   "formulation": "mot « Entièrement »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10698",
+   "type": "deust",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:10698] DEUST - Webmaster et métiers de l'internet - Entièrement en distanciel | Université de Limoges | Limoges (Haute-Vienne) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10698&typeBac=0&or"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:11707",
+   "type": "deust",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:11707",
+   "type": "deust",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:11707",
+   "type": "deust",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:11707",
+   "type": "deust",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:11707",
+   "type": "deust",
+   "outil": "chercher_formations",
+   "formulation": "mot « biologiques »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:11707",
+   "type": "deust",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:11707] DEUST - Analyse des milieux biologiques | Université de Corte | Corte (Haute-Corse) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11707&typeBac=0&originePc=0\n- Existe en alternance : n"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:12396",
+   "type": "deust",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:12396",
+   "type": "deust",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:12396",
+   "type": "deust",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:12396",
+   "type": "deust",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:12396",
+   "type": "deust",
+   "outil": "chercher_formations",
+   "formulation": "mot « Surveillance »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:12396",
+   "type": "deust",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:12396] DEUST - Animation et gestion des activités physiques, sportives ou culturelles - Parcours Natation, Activités Aquatiques et Surveillance | Université Clermont Auvergne | Clermont-Ferrand (Puy-de-dôme) | Public | formation sélective | fiche officielle : https://dossierappel.parcour"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10535",
+   "type": "diplome_sante",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10535",
+   "type": "diplome_sante",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10535",
+   "type": "diplome_sante",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10535",
+   "type": "diplome_sante",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10535",
+   "type": "diplome_sante",
+   "outil": "chercher_formations",
+   "formulation": "mot « thérapeutique »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10535",
+   "type": "diplome_sante",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:10535] DTS Imagerie médicale et radiologie thérapeutique | Lycée polyvalent privé Notre Dame | Fontenay-le-Comte (Vendée) | Privé | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10535&typeBac=0&origineP"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10671",
+   "type": "diplome_sante",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10671",
+   "type": "diplome_sante",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10671",
+   "type": "diplome_sante",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10671",
+   "type": "diplome_sante",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10671",
+   "type": "diplome_sante",
+   "outil": "chercher_formations",
+   "formulation": "mot « thérapeutique »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10671",
+   "type": "diplome_sante",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:10671] DTS Imagerie médicale et radiologie thérapeutique | Lycée Suzanne Valadon | Limoges (Haute-Vienne) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10671&typeBac=0&originePc=0\n- Existe en"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:11378",
+   "type": "diplome_sante",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:11378",
+   "type": "diplome_sante",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:11378",
+   "type": "diplome_sante",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:11378",
+   "type": "diplome_sante",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:11378",
+   "type": "diplome_sante",
+   "outil": "chercher_formations",
+   "formulation": "mot « thérapeutique »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:11378",
+   "type": "diplome_sante",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:11378] DTS Imagerie médicale et radiologie thérapeutique | Lycée Antoine de Saint Exupery | Créteil (Val-de-Marne) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11378&typeBac=0&originePc=0\n- "
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21535",
+   "type": "dn_made",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21535",
+   "type": "dn_made",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21535",
+   "type": "dn_made",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21535",
+   "type": "dn_made",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21535",
+   "type": "dn_made",
+   "outil": "chercher_formations",
+   "formulation": "mot « architecture »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21535",
+   "type": "dn_made",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:21535] DN MADE - Espace - Spécialité : Scénarii de l'architecture et des espaces construits | Lycée Le Corbusier | Illkirch-Graffenstaden (Bas-Rhin) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21537",
+   "type": "dn_made",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21537",
+   "type": "dn_made",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21537",
+   "type": "dn_made",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21537",
+   "type": "dn_made",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21537",
+   "type": "dn_made",
+   "outil": "chercher_formations",
+   "formulation": "mot « spécialité »",
+   "rang": 2
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21537",
+   "type": "dn_made",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:21537] DN MADE - Graphisme - spécialité Édition, identité, motion design | Lycée Le Corbusier | Illkirch-Graffenstaden (Bas-Rhin) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=21537&typeBac=0"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21539",
+   "type": "dn_made",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21539",
+   "type": "dn_made",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21539",
+   "type": "dn_made",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21539",
+   "type": "dn_made",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21539",
+   "type": "dn_made",
+   "outil": "chercher_formations",
+   "formulation": "mot « territoires »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:21539",
+   "type": "dn_made",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:21539] DN MADE - Innovation sociale - Spécialité : Design, territoires et société : produit et graphisme | Lycée Le Corbusier | Illkirch-Graffenstaden (Bas-Rhin) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFo"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:12030",
+   "type": "dna",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:12030",
+   "type": "dna",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:12030",
+   "type": "dna",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:12030",
+   "type": "dna",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:12030",
+   "type": "dna",
+   "outil": "chercher_formations",
+   "formulation": "mot « National »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:12030",
+   "type": "dna",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:12030] Diplôme National d'Art | Ecole supérieure d'art et de design d'Orléans | Orléans (Loiret) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=12030&typeBac=0&originePc=0\n- Existe en alternan"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:12035",
+   "type": "dna",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:12035",
+   "type": "dna",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:12035",
+   "type": "dna",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:12035",
+   "type": "dna",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:12035",
+   "type": "dna",
+   "outil": "chercher_formations",
+   "formulation": "mot « National »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:12035",
+   "type": "dna",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:12035] Diplôme National d'Art | Ecole supérieure d'art annecy alpes | Annecy (Haute-Savoie) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=12035&typeBac=0&originePc=0\n- Existe en alternance : "
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:18090",
+   "type": "dna",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:18090",
+   "type": "dna",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:18090",
+   "type": "dna",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:18090",
+   "type": "dna",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:18090",
+   "type": "dna",
+   "outil": "chercher_formations",
+   "formulation": "mot « National »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:18090",
+   "type": "dna",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:18090] Diplôme National d'Art | Ecole nationale supérieure d'arts de Paris-Cergy | Cergy (Val-d'oise) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=18090&typeBac=0&originePc=0\n- Existe en alt"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:32300",
+   "type": "dsp",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:32300",
+   "type": "dsp",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:32300",
+   "type": "dsp",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:32300",
+   "type": "dsp",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:32300",
+   "type": "dsp",
+   "outil": "chercher_formations",
+   "formulation": "mot « Développement »",
+   "rang": null
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:32300",
+   "type": "dsp",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:32300] DSP - Développement et exploitation de parcs informatiques | CNAM PARIS | Saint-Denis (Seine-Saint-Denis) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=32300&typeBac=0&originePc=0\n- Ex"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:32304",
+   "type": "dsp",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:32304",
+   "type": "dsp",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:32304",
+   "type": "dsp",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:32304",
+   "type": "dsp",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:32304",
+   "type": "dsp",
+   "outil": "chercher_formations",
+   "formulation": "mot « gendarmerie »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:32304",
+   "type": "dsp",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:32304] DSP - Formation aux métiers de la sécurité et de la gendarmerie | Facultés libres de l'Ouest - UCO ANGERS | Angers (Maine-et-Loire) | Privé | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=32304&t"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:32715",
+   "type": "dsp",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:32715",
+   "type": "dsp",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:32715",
+   "type": "dsp",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:32715",
+   "type": "dsp",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:32715",
+   "type": "dsp",
+   "outil": "chercher_formations",
+   "formulation": "mot « construction »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:32715",
+   "type": "dsp",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:32715] DSP - Patrimoine bâti : métiers de la construction et du patrimoine | CY Cergy Paris Université - INSPÉ de l’académie de Versailles | Saint-Germain-en-Laye (Yvelines) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/aff"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10",
+   "type": "ecole_ingenieur",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10",
+   "type": "ecole_ingenieur",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10",
+   "type": "ecole_ingenieur",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10",
+   "type": "ecole_ingenieur",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10",
+   "type": "ecole_ingenieur",
+   "outil": "chercher_formations",
+   "formulation": "mot « général »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10",
+   "type": "ecole_ingenieur",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:10] Formation d'ingénieur Bac + 5 - Bac général | Polytech Dijon | Dijon (Côte-d'Or) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10&typeBac=0&originePc=0\n- Existe en alternance : non (sessi"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:100",
+   "type": "ecole_ingenieur",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:100",
+   "type": "ecole_ingenieur",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:100",
+   "type": "ecole_ingenieur",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:100",
+   "type": "ecole_ingenieur",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:100",
+   "type": "ecole_ingenieur",
+   "outil": "chercher_formations",
+   "formulation": "mot « scientifique »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:100",
+   "type": "ecole_ingenieur",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:100] Formation d'ingénieur Bac + 5 - Bac série générale avec la spécialité Maths en Terminale + une spécialité scientifique | EPF Troyes | Rosières-près-Troyes (Aube) | Privé | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFic"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:101",
+   "type": "ecole_ingenieur",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:101",
+   "type": "ecole_ingenieur",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:101",
+   "type": "ecole_ingenieur",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:101",
+   "type": "ecole_ingenieur",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:101",
+   "type": "ecole_ingenieur",
+   "outil": "chercher_formations",
+   "formulation": "mot « scientifique »",
+   "rang": null
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:101",
+   "type": "ecole_ingenieur",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:101] Formation d'ingénieur Bac + 5 - Bac série générale avec la spécialité Maths en Terminale + une spécialité scientifique | EIGSI La Rochelle | La Rochelle (Charente-Maritime) | Privé | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23429",
+   "type": "efts",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23429",
+   "type": "efts",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23429",
+   "type": "efts",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23429",
+   "type": "efts",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23429",
+   "type": "efts",
+   "outil": "chercher_formations",
+   "formulation": "mot « Spécialisé »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23429",
+   "type": "efts",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:23429] D.E Educateur Spécialisé | ENSEIS - Etablissement de la Haute-Savoie - Ecole de formation sanitaire et sociale | Annecy (Haute-Savoie) | Privé | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=2342"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23430",
+   "type": "efts",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23430",
+   "type": "efts",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23430",
+   "type": "efts",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23430",
+   "type": "efts",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23430",
+   "type": "efts",
+   "outil": "chercher_formations",
+   "formulation": "mot « Educateur »",
+   "rang": 2
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23430",
+   "type": "efts",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:23430] D.E Educateur de Jeunes Enfants | ENSEIS - Etablissement de la Haute-Savoie - Ecole de formation sanitaire et sociale | Annecy (Haute-Savoie) | Privé | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_c"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23431",
+   "type": "efts",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23431",
+   "type": "efts",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23431",
+   "type": "efts",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23431",
+   "type": "efts",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23431",
+   "type": "efts",
+   "outil": "chercher_formations",
+   "formulation": "mot « Assistant »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23431",
+   "type": "efts",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:23431] D.E Assistant de Service Social | ENSEIS - Etablissement de la Haute-Savoie - Ecole de formation sanitaire et sociale | Annecy (Haute-Savoie) | Privé | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_c"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:16205",
+   "type": "fcil",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:16205",
+   "type": "fcil",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:16205",
+   "type": "fcil",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:16205",
+   "type": "fcil",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:16205",
+   "type": "fcil",
+   "outil": "chercher_formations",
+   "formulation": "mot « compétition »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:16205",
+   "type": "fcil",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:16205] FCIL - Mécanicien en compétition automobile - Option monoplace | Centre scolaire Notre-Dame | Nevers (Nièvre) | Privé | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=16205&typeBac=0&originePc=0\n-"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23514",
+   "type": "fcil",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23514",
+   "type": "fcil",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23514",
+   "type": "fcil",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23514",
+   "type": "fcil",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23514",
+   "type": "fcil",
+   "outil": "chercher_formations",
+   "formulation": "mot « Technique »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23514",
+   "type": "fcil",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:23514] FCIL - Contrôle Technique | Lycée professionnel des métiers Jeannette Guyot | Chalon-sur-Saône (Saône-et-loire) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23514&typeBac=0&originePc="
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23685",
+   "type": "fcil",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23685",
+   "type": "fcil",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23685",
+   "type": "fcil",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23685",
+   "type": "fcil",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23685",
+   "type": "fcil",
+   "outil": "chercher_formations",
+   "formulation": "mot « Merchandising »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23685",
+   "type": "fcil",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:23685] FCIL - Visual Merchandising | Lycée professionnel Régional Abbe Gregoire | Paris (Paris) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23685&typeBac=0&originePc=0\n- Existe en alternanc"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:17181",
+   "type": "iep",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:17181",
+   "type": "iep",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:17181",
+   "type": "iep",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:17181",
+   "type": "iep",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:17181",
+   "type": "iep",
+   "outil": "chercher_formations",
+   "formulation": "mot « Sciences »",
+   "rang": 3
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:17181",
+   "type": "iep",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:17181] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master | Sciences Po Grenoble - Institut d'études politiques | Saint-Martin-d'Hères (Isère) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/f"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:25777",
+   "type": "iep",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:25777",
+   "type": "iep",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:25777",
+   "type": "iep",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:25777",
+   "type": "iep",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:25777",
+   "type": "iep",
+   "outil": "chercher_formations",
+   "formulation": "mot « universitaire »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:25777",
+   "type": "iep",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:25777] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Licence - Bachelor du Collège universitaire de Sciences Po | Institut d'études politiques de Paris - Sciences Po | Paris (Paris) | Public | formation sélective | fiche officielle : https://dossiera"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:25824",
+   "type": "iep",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:25824",
+   "type": "iep",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:25824",
+   "type": "iep",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:25824",
+   "type": "iep",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:25824",
+   "type": "iep",
+   "outil": "chercher_formations",
+   "formulation": "mot « Sciences »",
+   "rang": 2
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:25824",
+   "type": "iep",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:25824] Sciences Po / Instituts d'études politiques - Sciences Humaines et Sociales - Grade Master - Cursus général | Sciences Po Aix – Institut d'études politiques | Aix-en-Provence (Bouches-du-Rhône) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23015",
+   "type": "ifsi",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23015",
+   "type": "ifsi",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23015",
+   "type": "ifsi",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 2
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23015",
+   "type": "ifsi",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23015",
+   "type": "ifsi",
+   "outil": "chercher_formations",
+   "formulation": "mot « Infirmier »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23015",
+   "type": "ifsi",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:23015] D.E Infirmier | IFSI Bichat (AP-HP) | Paris (Paris) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23015&typeBac=0&originePc=0\n- Existe en alternance : non (session 2025, S1). Définitio"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23016",
+   "type": "ifsi",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23016",
+   "type": "ifsi",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23016",
+   "type": "ifsi",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23016",
+   "type": "ifsi",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23016",
+   "type": "ifsi",
+   "outil": "chercher_formations",
+   "formulation": "mot « Infirmier »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23016",
+   "type": "ifsi",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:23016] D.E Infirmier | IFSI Beaujon René Auffray (AP-HP) | Clichy (Hauts-de-Seine) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23016&typeBac=0&originePc=0\n- Existe en alternance : non (sess"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23018",
+   "type": "ifsi",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23018",
+   "type": "ifsi",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23018",
+   "type": "ifsi",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23018",
+   "type": "ifsi",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23018",
+   "type": "ifsi",
+   "outil": "chercher_formations",
+   "formulation": "mot « Infirmier »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:23018",
+   "type": "ifsi",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:23018] D.E Infirmier | IFSI Camille Claudel CH Argenteuil | Argenteuil (Val-d'oise) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23018&typeBac=0&originePc=0\n- Existe en alternance : non (ses"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26472",
+   "type": "las",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26472",
+   "type": "las",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26472",
+   "type": "las",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26472",
+   "type": "las",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26472",
+   "type": "las",
+   "outil": "chercher_formations",
+   "formulation": "mot « Sciences »",
+   "rang": 13
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26472",
+   "type": "las",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:26472] Licence - Portail Sciences pour la santé | majeure Sciences pour la santé | Université de Limoges | Limoges (Haute-Vienne) | Public | formation non sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26472&typeB"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26607",
+   "type": "las",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 2
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26607",
+   "type": "las",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 2
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26607",
+   "type": "las",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 2
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26607",
+   "type": "las",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 2
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26607",
+   "type": "las",
+   "outil": "chercher_formations",
+   "formulation": "mot « Portail »",
+   "rang": 2
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26607",
+   "type": "las",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:26607] Licence - Portail Droit | majeure Droit - Université de Bordeaux - Antenne d'Agen | Université de Bordeaux - Antenne d'Agen | Agen (Lot-et-Garonne) | Public | formation non sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheForma"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26648",
+   "type": "las",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26648",
+   "type": "las",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26648",
+   "type": "las",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26648",
+   "type": "las",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26648",
+   "type": "las",
+   "outil": "chercher_formations",
+   "formulation": "mot « Biologie »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26648",
+   "type": "las",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:26648] Licence - Portail Biologie Chimie -  Accès Santé | majeure Biologie Chimie | Université Clermont Auvergne | Clermont-Ferrand (Puy-de-dôme) | Public | formation non sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10001",
+   "type": "licence",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10001",
+   "type": "licence",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10001",
+   "type": "licence",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10001",
+   "type": "licence",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10001",
+   "type": "licence",
+   "outil": "chercher_formations",
+   "formulation": "mot « Parcours »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10001",
+   "type": "licence",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:10001] Licence - Lettres - Parcours Lettres Modernes | mention Lettres | Université de Versailles - Saint Quentin en Yvelines | Guyancourt (Yvelines) | Public | formation non sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10002",
+   "type": "licence",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10002",
+   "type": "licence",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10002",
+   "type": "licence",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10002",
+   "type": "licence",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10002",
+   "type": "licence",
+   "outil": "chercher_formations",
+   "formulation": "mot « civilisations »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10002",
+   "type": "licence",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:10002] Licence - Langues, littératures et civilisations étrangères et régionales - Parcours Espagnol | mention Langues, littératures et civilisations étrangères et régionales | Université de Versailles - Saint Quentin en Yvelines | Guyancourt (Yvelines) | Public | formation non sélective"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10003",
+   "type": "licence",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10003",
+   "type": "licence",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10003",
+   "type": "licence",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10003",
+   "type": "licence",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10003",
+   "type": "licence",
+   "outil": "chercher_formations",
+   "formulation": "mot « civilisations »",
+   "rang": 2
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:10003",
+   "type": "licence",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:10003] Licence - Langues, littératures et civilisations étrangères et régionales - Parcours Anglais | mention Langues, littératures et civilisations étrangères et régionales | Université de Versailles - Saint Quentin en Yvelines | Guyancourt (Yvelines) | Public | formation non sélective "
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26626",
+   "type": "pass",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26626",
+   "type": "pass",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26626",
+   "type": "pass",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": null
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26626",
+   "type": "pass",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": null
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26626",
+   "type": "pass",
+   "outil": "chercher_formations",
+   "formulation": "mot « Spécifique »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26626",
+   "type": "pass",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:26626] Licence - Parcours d'Accès Spécifique Santé (PASS) | option Chimie | Université Clermont Auvergne | Clermont-Ferrand (Puy-de-dôme) | Public | formation non sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=266"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26630",
+   "type": "pass",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 2
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26630",
+   "type": "pass",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 2
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26630",
+   "type": "pass",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": null
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26630",
+   "type": "pass",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": null
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26630",
+   "type": "pass",
+   "outil": "chercher_formations",
+   "formulation": "mot « Spécifique »",
+   "rang": 2
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26630",
+   "type": "pass",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:26630] Licence - Parcours d'Accès Spécifique Santé (PASS) | option Biologie | Université Clermont Auvergne | Clermont-Ferrand (Puy-de-dôme) | Public | formation non sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=2"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26631",
+   "type": "pass",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 3
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26631",
+   "type": "pass",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 3
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26631",
+   "type": "pass",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": null
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26631",
+   "type": "pass",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": null
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26631",
+   "type": "pass",
+   "outil": "chercher_formations",
+   "formulation": "mot « Spécifique »",
+   "rang": 3
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:26631",
+   "type": "pass",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:26631] Licence - Parcours d'Accès Spécifique Santé (PASS) | option Mathématiques | Université Clermont Auvergne | Clermont-Ferrand (Puy-de-dôme) | Public | formation non sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:39833",
+   "type": "titre_pro",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:39833",
+   "type": "titre_pro",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:39833",
+   "type": "titre_pro",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:39833",
+   "type": "titre_pro",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:39833",
+   "type": "titre_pro",
+   "outil": "chercher_formations",
+   "formulation": "mot « distribution »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:39833",
+   "type": "titre_pro",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:39833] DEUST - Technicien en qualité et distribution des produits alimentaires | Université de Lille | Lille (Nord) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=39833&typeBac=0&originePc=0\n-"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:39834",
+   "type": "titre_pro",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:39834",
+   "type": "titre_pro",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:39834",
+   "type": "titre_pro",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:39834",
+   "type": "titre_pro",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:39834",
+   "type": "titre_pro",
+   "outil": "chercher_formations",
+   "formulation": "mot « environnement »",
+   "rang": 3
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:39834",
+   "type": "titre_pro",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:39834] DEUST - Technicien en environnement et déchets | Université de Lille | Lille (Nord) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=39834&typeBac=0&originePc=0\n- Existe en alternance : n"
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:7395",
+   "type": "titre_pro",
+   "outil": "trouver_formation",
+   "formulation": "intitulé complet",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:7395",
+   "type": "titre_pro",
+   "outil": "trouver_formation",
+   "formulation": "nom court",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:7395",
+   "type": "titre_pro",
+   "outil": "trouver_formation",
+   "formulation": "c'est quoi X",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:7395",
+   "type": "titre_pro",
+   "outil": "trouver_formation",
+   "formulation": "X ça mène où",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:7395",
+   "type": "titre_pro",
+   "outil": "chercher_formations",
+   "formulation": "mot « Technicien »",
+   "rang": 1
+  },
+  {
+   "groupe": "temoin",
+   "id": "psup:7395",
+   "type": "titre_pro",
+   "outil": "lire_fiche",
+   "formulation": "id",
+   "rang": 1,
+   "raison_nouvelle": false,
+   "extrait": "[fiche psup:7395] DEUST - Technicien de la mer et du littoral | Université du littoral - Site de Calais - | Calais (Pas-de-Calais) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=7395&typeBac=0&originePc=0"
+  }
+ ],
+ "comptes": {
+  "neuve:chercher_formations:rouge": 6,
+  "neuve:chercher_formations:vert": 49,
+  "neuve:lire_fiche:vert": 55,
+  "neuve:trouver_formation:rouge": 1,
+  "neuve:trouver_formation:vert": 219,
+  "temoin:chercher_formations:rouge": 2,
+  "temoin:chercher_formations:vert": 55,
+  "temoin:lire_fiche:vert": 57,
+  "temoin:trouver_formation:rouge": 6,
+  "temoin:trouver_formation:vert": 222
+ }
+}

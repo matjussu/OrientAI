@@ -1,0 +1,358 @@
+{
+ "base": "/home/matteo_linux/projets/_orientai-ref/catalogue-2026-11-16/catalogue_2026/base_etape_c.sqlite.refusee",
+ "fiches": 33159,
+ "lots": {
+  "ECO": {
+   "comptes": {
+    "absente:sortie_du_catalogue": 1012,
+    "hors_liste:neuve": 821,
+    "recouvrement:sortie_du_catalogue": 246,
+    "recouvrement:domaine_NON_EXPLIQUE": 9
+   },
+   "exemples": {
+    "absente:sortie_du_catalogue": [
+     "psup:10647",
+     "psup:10973",
+     "psup:11798",
+     "psup:11828"
+    ],
+    "hors_liste:neuve": [
+     "psup:13416",
+     "psup:15340",
+     "psup:27766",
+     "psup:28845"
+    ],
+    "recouvrement:sortie_du_catalogue": [
+     "psup:10916",
+     "psup:13055",
+     "psup:15536",
+     "psup:24139"
+    ],
+    "recouvrement:domaine_NON_EXPLIQUE": [
+     [
+      "psup:12543",
+      "informatique",
+      "cyber"
+     ],
+     [
+      "psup:22030",
+      "informatique",
+      "cyber"
+     ],
+     [
+      "psup:22934",
+      "informatique",
+      "cyber"
+     ],
+     [
+      "psup:33152",
+      "informatique",
+      "ingenieur"
+     ]
+    ]
+   }
+  },
+  "BTS": {
+   "comptes": {
+    "absente:sortie_du_catalogue": 1454,
+    "hors_liste:neuve": 1176,
+    "recouvrement:sortie_du_catalogue": 345,
+    "recouvrement:domaine_NON_EXPLIQUE": 10
+   },
+   "exemples": {
+    "absente:sortie_du_catalogue": [
+     "psup:10375",
+     "psup:10526",
+     "psup:10647",
+     "psup:11798"
+    ],
+    "hors_liste:neuve": [
+     "psup:12136",
+     "psup:13416",
+     "psup:15338",
+     "psup:15340"
+    ],
+    "recouvrement:sortie_du_catalogue": [
+     "psup:10916",
+     "psup:10973",
+     "psup:13055",
+     "psup:14695"
+    ],
+    "recouvrement:domaine_NON_EXPLIQUE": [
+     [
+      "psup:12543",
+      "informatique",
+      "cyber"
+     ],
+     [
+      "psup:22030",
+      "informatique",
+      "cyber"
+     ],
+     [
+      "psup:22934",
+      "informatique",
+      "cyber"
+     ],
+     [
+      "psup:33152",
+      "informatique",
+      "ingenieur"
+     ]
+    ]
+   }
+  },
+  "MM": {
+   "comptes": {
+    "recouvrement:sortie_du_catalogue": 1614,
+    "recouvrement:domaine_NON_EXPLIQUE": 10
+   },
+   "exemples": {
+    "recouvrement:sortie_du_catalogue": [
+     "psup:10916",
+     "psup:10973",
+     "psup:11798",
+     "psup:11828"
+    ],
+    "recouvrement:domaine_NON_EXPLIQUE": [
+     [
+      "psup:12543",
+      "informatique",
+      "cyber"
+     ],
+     [
+      "psup:22030",
+      "informatique",
+      "cyber"
+     ],
+     [
+      "psup:22934",
+      "informatique",
+      "cyber"
+     ],
+     [
+      "psup:33152",
+      "informatique",
+      "ingenieur"
+     ]
+    ]
+   }
+  },
+  "L3": {
+   "comptes": {
+    "absente:sortie_du_catalogue": 179,
+    "hors_liste:neuve": 105,
+    "recouvrement:sortie_du_catalogue": 1614,
+    "recouvrement:domaine_NON_EXPLIQUE": 10
+   },
+   "exemples": {
+    "absente:sortie_du_catalogue": [
+     "psup:10552",
+     "psup:10557",
+     "psup:10915",
+     "psup:11085"
+    ],
+    "hors_liste:neuve": [
+     "psup:29073",
+     "psup:32568",
+     "psup:35165",
+     "psup:36080"
+    ],
+    "recouvrement:sortie_du_catalogue": [
+     "psup:10916",
+     "psup:10973",
+     "psup:11798",
+     "psup:11828"
+    ],
+    "recouvrement:domaine_NON_EXPLIQUE": [
+     [
+      "psup:12543",
+      "informatique",
+      "cyber"
+     ],
+     [
+      "psup:22030",
+      "informatique",
+      "cyber"
+     ],
+     [
+      "psup:22934",
+      "informatique",
+      "cyber"
+     ],
+     [
+      "psup:33152",
+      "informatique",
+      "ingenieur"
+     ]
+    ]
+   }
+  },
+  "L4": {
+   "comptes": {
+    "absente:sortie_du_catalogue": 680,
+    "domaine_change:NON_EXPLIQUEE": 2,
+    "hors_liste:neuve": 565,
+    "hors_liste:NON_EXPLIQUEE": 3,
+    "recouvrement:sortie_du_catalogue": 1978,
+    "recouvrement:domaine_NON_EXPLIQUE": 10
+   },
+   "exemples": {
+    "absente:sortie_du_catalogue": [
+     "psup:10943",
+     "psup:12194",
+     "psup:13029",
+     "psup:19684"
+    ],
+    "domaine_change:NON_EXPLIQUEE": [
+     [
+      "psup:26468",
+      "ingenieur",
+      "data_ia"
+     ],
+     [
+      "psup:47713",
+      "ingenieur",
+      "data_ia"
+     ]
+    ],
+    "hors_liste:neuve": [
+     "psup:15306",
+     "psup:25096",
+     "psup:29247",
+     "psup:33148"
+    ],
+    "hors_liste:NON_EXPLIQUEE": [
+     "psup:33152",
+     "psup:39030",
+     "psup:44399"
+    ],
+    "recouvrement:sortie_du_catalogue": [
+     "psup:10375",
+     "psup:10526",
+     "psup:10552",
+     "psup:10557"
+    ],
+    "recouvrement:domaine_NON_EXPLIQUE": [
+     [
+      "psup:12543",
+      "informatique",
+      "cyber"
+     ],
+     [
+      "psup:22030",
+      "informatique",
+      "cyber"
+     ],
+     [
+      "psup:22934",
+      "informatique",
+      "cyber"
+     ],
+     [
+      "psup:33152",
+      "informatique",
+      "ingenieur"
+     ]
+    ]
+   }
+  }
+ },
+ "autres_controles": {
+  "T-COHERENCE": {
+   "nombre": 3,
+   "exemples": [
+    [
+     "psup:11628",
+     "de:insersup:RS4WF:2300002",
+     "DROIT",
+     "DROIT"
+    ],
+    [
+     "psup:11641",
+     "de:insersup:RS4WF:2300002",
+     "DROIT",
+     "DROIT"
+    ],
+    [
+     "psup:27089",
+     "de:insersup:g6rwB:2300005",
+     "None",
+     "ECONOMIE ET GESTION"
+    ]
+   ]
+  },
+  "T-DERIVE": {
+   "nombre": 1,
+   "exemples": [
+    [
+     "couverture",
+     "73 faits sur 40869 hors de la référence de dérive : la réécrire par --ecrire-reference-derive (B137)",
+     "inserjeunes_bts",
+     "cumul 2023-2024",
+     "de:inserjeunes:9710746J:32221031309",
+     "taux_emploi",
+     "12"
+    ]
+   ]
+  },
+  "T-METIER-DECIDE": {
+   "nombre": 1,
+   "exemples": [
+    [
+     "dn:dejeps:DEJEPS SPECIALITE PERFECTIONNEMENT SPORTIF MENTION TENNIS",
+     "met:MET.783"
+    ]
+   ]
+  },
+  "T-PRINCIPAL": {
+   "nombre": 5,
+   "exemples": [
+    [
+     "psup:14513",
+     "0",
+     "None"
+    ],
+    [
+     "psup:22030",
+     "0",
+     "None"
+    ],
+    [
+     "psup:22934",
+     "0",
+     "None"
+    ],
+    [
+     "psup:27089",
+     "0",
+     "None"
+    ]
+   ]
+  },
+  "T-RESUME": {
+   "nombre": 3,
+   "exemples": [
+    [
+     "psup:11628",
+     "lignes sans résumé disponible",
+     "None"
+    ],
+    [
+     "psup:11641",
+     "lignes sans résumé disponible",
+     "None"
+    ],
+    [
+     "psup:27089",
+     "lignes sans résumé disponible",
+     "None"
+    ]
+   ]
+  }
+ },
+ "sessions": {
+  "2025": 33029,
+  "-": 130
+ }
+}

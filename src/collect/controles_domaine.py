@@ -22,6 +22,7 @@ sur les fiches dont la ligne d'affichage est validée (les autres attendent la r
 from __future__ import annotations
 
 import csv
+import os
 import sqlite3
 from dataclasses import dataclass
 from pathlib import Path
@@ -94,28 +95,48 @@ class ControlesDomaine:
         lignes = self.lignes_attendues()
         attendus = set(lignes)
         en_base = {r[0] for r in q("SELECT id FROM formation")}
+        # Vague 1, catalogue neuf (docs/catalogue/CONCEPTION-repetition-2026.md) : une fiche attendue que le catalogue a
+        # fait sortir n'est pas une absence fautive ; une fiche hors des listes n'est admise que si elle est une neuve
+        # que ce catalogue a classée. Tout le reste (fiche ancienne qui change de domaine, fiche ni attendue ni neuve)
+        # reste une faute. Sans catalogue demandé, `cat` vaut None et rien ne change.
+        from src.collect.session_catalogue import fiches_du_catalogue
+        cat = fiches_du_catalogue()
+        sorties, neuves = (cat["sorties"], cat["neuves"]) if cat else (set(), set())
+        attendus_presents = attendus - sorties
+        # Changements de domaine décidés : une ligne qui porte une colonne `catalogue` ne vaut que pour la base construite
+        # sur ce catalogue (formation renommée au catalogue 2026, décision Jarvis du 16/11) ; sans catalogue demandé, ou
+        # sur un autre, la fiche garde le domaine de la liste. Une ligne sans `catalogue` vaut toujours (lots d'avant).
+        courant = os.environ.get("ORIENTIA_CATALOGUE") or ""
+        changes = {x["id"]: x for x in _lire(self.references / self.changements)
+                   if not (x.get("catalogue") or "").strip() or x["catalogue"].strip() == courant}
+
+        def attendu_liste(i: str) -> str:
+            c = changes.get(i)
+            return c["apres"] if c and c["avant"] == lignes[i]["domaine"] else lignes[i]["domaine"]
+
         if self.domaine == "*":
             domaine_base = dict(q("SELECT id, domaine FROM formation"))
             par_nsf = {r[0] for r in q(f"SELECT f.id FROM formation f WHERE {self.selection}")}
             fautes: dict[str, list] = {f"{t}-PERIMETRE": (
-                [(i, "attendue, absente de la base") for i in sorted(attendus - en_base)]
-                + [(i, f"domaine {domaine_base[i]!r}, attendu {lignes[i]['domaine']!r}") for i in sorted(attendus & en_base)
-                   if domaine_base[i] != lignes[i]["domaine"]]
-                + [(i, "fiche du lot hors de la liste attendue") for i in sorted(par_nsf - attendus)])[:5]}
+                [(i, "attendue, absente de la base") for i in sorted(attendus_presents - en_base)]
+                + [(i, f"domaine {domaine_base[i]!r}, attendu {attendu_liste(i)!r}") for i in sorted(attendus & en_base)
+                   if domaine_base[i] != attendu_liste(i)]
+                + [(i, "fiche du lot hors de la liste attendue") for i in sorted(par_nsf - attendus - neuves)])[:5]}
         else:
             du_domaine = {r[0] for r in q("SELECT id FROM formation WHERE domaine = ?", self.domaine)}
             fautes = {
-                f"{t}-PERIMETRE": ([(i, "attendue, absente de la base") for i in sorted(attendus - en_base)]
+                f"{t}-PERIMETRE": ([(i, "attendue, absente de la base") for i in sorted(attendus_presents - en_base)]
                                    + [(i, f"{self.libelle_domaine()}, hors de la liste attendue")
-                                      for i in sorted(du_domaine - attendus)])[:5],
+                                      for i in sorted(du_domaine - attendus - neuves)])[:5],
             }
         avant = {x["id"]: x["domaine"] for x in _lire(self.references / self.avant)}
-        changes = {x["id"]: x for x in _lire(self.references / self.changements)}
         if not avant:
             raise ValueError(f"{self.avant} vide : la preuve porterait sur zéro fiche")
         domaine = dict(q("SELECT id, domaine FROM formation"))
         recouvrement = []
         for fid, dom in sorted(avant.items()):
+            if fid in sorties and fid not in domaine:
+                continue
             c = changes.get(fid)
             attendu = c["apres"] if c and c["avant"] == dom else dom
             if domaine.get(fid) != attendu:
@@ -127,8 +148,13 @@ class ControlesDomaine:
             affiches = {(r[0], r[1]) for r in q(f"""{AFFICHE} SELECT l.de, a.aff FROM lien l JOIN affiche a ON a.poste = l.vers
                 WHERE l.nature = 'rangee_dans' AND l.role = 'principal' AND l.statut <> 'rejete'""")}
             # Colonne `affichage` de la liste quand le domaine n'est pas une clé d'affichage (informatique -> info).
-            sans = [(i,) for i in valides
-                    if (i, f"dom:aff:{lignes[i].get('affichage') or lignes[i]['domaine']}") not in affiches]
+            def aff(i: str) -> str:
+                c = changes.get(i)
+                if c and c["avant"] == lignes[i]["domaine"] and (c.get("affichage_apres") or "").strip():
+                    return c["affichage_apres"].strip()
+                return lignes[i].get("affichage") or lignes[i]["domaine"]
+
+            sans = [(i,) for i in valides if (i, f"dom:aff:{aff(i)}") not in affiches]
         else:
             sans = q(f"""{AFFICHE} SELECT f.id FROM formation f WHERE f.domaine = ? AND NOT EXISTS (
                 SELECT 1 FROM lien l JOIN affiche a ON a.poste = l.vers WHERE l.de = f.id AND l.nature = 'rangee_dans'
