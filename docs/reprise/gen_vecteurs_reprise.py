@@ -98,7 +98,7 @@ def etats_reprise() -> list[dict]:
         {"nom": "E2 tour en cours", "interrupteur": "on", "tour": "en_cours", "attendu": {"statut": 200, "code": None}},
         {"nom": "E3 tour fini, dans la garde", "interrupteur": "on", "tour": "fini", "attendu": {"statut": 200, "code": None}},
         {"nom": "E4 tour fini, garde passée", "interrupteur": "on", "tour": "purge", "attendu": {"statut": 404, "code": "TOUR_INCONNU"}},
-        {"nom": "E5 tour arrêté par l'élève", "interrupteur": "on", "tour": "arrete", "attendu": {"statut": 404, "code": "TOUR_INCONNU"}},
+        {"nom": "E5 tour arrêté par l'élève", "interrupteur": "on", "tour": "arrete", "attendu": {"statut": 404, "code": "TOUR_ARRETE"}},
     ]
 
 
@@ -151,7 +151,11 @@ def introuvables() -> list[dict]:
     return [
         {"nom": "I1 aucune ligne", "ligne": None, "attendu": {"action": "rien"}},
         {"nom": "I2 tour lancé, moteur redémarré pendant le tour", "ligne": {"etat": "lance"}, "attendu": {"action": "solder_en_panne"}},
-        {"nom": "I3 tour réservé, jamais lancé", "ligne": {"etat": "reserve"}, "attendu": {"action": "solder_en_panne"}},
+        {"nom": "I3 tour réservé, pas encore lancé par le moteur (course : reprise avant l'appel du relais)", "ligne": {"etat": "reserve"},
+         "attendu": {"action": "en_preparation"}},
+        {"nom": "I8 tour lancé, reprise sous une autre conversation", "ligne": {"etat": "lance"}, "autre_conversation": True, "attendu": {"action": "rien"}},
+        {"nom": "I9 fini, compté, jamais cédé, reprise sous une autre conversation", "ligne": {"etat": "solde", "commercial": 1, "texte_envoye": False,
+         "rendue_introuvable_le": None}, "autre_conversation": True, "attendu": {"action": "rien"}},
         {"nom": "I4 fini et compté, jamais cédé", "ligne": {"etat": "solde", "commercial": 1, "texte_envoye": False, "rendue_introuvable_le": None},
          "attendu": {"action": "rendre_la_question"}},
         {"nom": "I5 fini et lu", "ligne": {"etat": "solde", "commercial": 1, "texte_envoye": True, "rendue_introuvable_le": None},

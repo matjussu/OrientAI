@@ -495,9 +495,13 @@ async def v2_answer_reprise(corps: RepriseRequest, http_request: Request):
     if not service_v2.reprise_active():
         return _erreur(404, "REPRISE_COUPEE", "Reprise coupée.", request_id)
     tour = _tour_de(billet, corps.conversation_id)
-    if tour is None or tour.arrete:
+    if tour is None:
         logger.info(json.dumps({"route": "/v2/answer/reprise", "request_id": request_id, "evenement": "reprise_inconnue"}))
         return _erreur(404, "TOUR_INCONNU", "Tour inconnu.", request_id)
+    if tour.arrete:
+        # À son propriétaire seulement (sujet et conversation contrôlés) : arrêté n'est pas oublié. Le site ne solde rien, l'avis
+        # `quitte` arrive à la fin du fil (relecture du 16/11 : confondus, le relais soldait en panne et l'avis ne comptait plus).
+        return _erreur(404, "TOUR_ARRETE", "Tour arrêté.", request_id)
     logger.info(json.dumps({"route": "/v2/answer/reprise", "request_id": request_id, "evenement": "reprise_ouverte",
                             "trames_rangees": len(tour.trames), "fini": tour.termine}))
     return StreamingResponse(service_v2.lire(_v2, tour, corps.conversation_id, reprise=True), media_type="text/event-stream",

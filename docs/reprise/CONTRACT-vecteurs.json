@@ -394,7 +394,7 @@
       "tour": "arrete",
       "attendu": {
         "statut": 404,
-        "code": "TOUR_INCONNU"
+        "code": "TOUR_ARRETE"
       }
     }
   ],
@@ -687,12 +687,35 @@
       }
     },
     {
-      "nom": "I3 tour réservé, jamais lancé",
+      "nom": "I3 tour réservé, pas encore lancé par le moteur (course : reprise avant l'appel du relais)",
       "ligne": {
         "etat": "reserve"
       },
       "attendu": {
-        "action": "solder_en_panne"
+        "action": "en_preparation"
+      }
+    },
+    {
+      "nom": "I8 tour lancé, reprise sous une autre conversation",
+      "ligne": {
+        "etat": "lance"
+      },
+      "autre_conversation": true,
+      "attendu": {
+        "action": "rien"
+      }
+    },
+    {
+      "nom": "I9 fini, compté, jamais cédé, reprise sous une autre conversation",
+      "ligne": {
+        "etat": "solde",
+        "commercial": 1,
+        "texte_envoye": false,
+        "rendue_introuvable_le": null
+      },
+      "autre_conversation": true,
+      "attendu": {
+        "action": "rien"
       }
     },
     {

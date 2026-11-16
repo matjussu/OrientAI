@@ -164,7 +164,7 @@ def test_vecteurs_lecture(v, monkeypatch):
 def test_compte_des_vecteurs():
     # Une preuve sur zéro élément doit échouer.
     assert len(V["billets"]) == 12 and len(V["etats_reprise"]) == 5 and len(V["lectures"]) == 4 and len(V["avis"]) == 7
-    assert len(V["introuvables"]) == 7
+    assert len(V["introuvables"]) == 9
 
 
 def test_levier_lecteur_coupe_producteur(monkeypatch):
