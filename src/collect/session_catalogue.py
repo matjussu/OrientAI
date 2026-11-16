@@ -176,6 +176,18 @@ def construire(annee: str, catalogue: Path, sessions: dict[str, Path]) -> tuple[
         for li in lignes.values():
             etab[e].setdefault(li["cod_uai"].upper(), {c: li.get(c, "") for c in CHAMPS_ETABLISSEMENT})
 
+    # Département d'une neuve dont l'établissement n'existait pas : le catalogue n'a que le nom ; le code et
+    # l'académie viennent des lignes de 2025 du même fichier, où nom -> code et code -> académie sont univoques
+    # (mesuré le 16/11 : 0 nom ambigu sur 106 et 102, 0 code à plusieurs académies). Noms comparés sans accents.
+    dep_par_nom, acad_par_dep = {e: {} for e in par_gta}, {e: {} for e in par_gta}
+    for e, lignes in par_gta.items():
+        noms, acads = defaultdict(set), defaultdict(set)
+        for li in lignes.values():
+            noms[norme(li.get("dep_lib"))].add(li.get("dep", ""))
+            acads[li.get("dep", "")].add(li.get("acad_mies", ""))
+        dep_par_nom[e] = {k: next(iter(v)) for k, v in noms.items() if len(v) == 1}
+        acad_par_dep[e] = {k: next(iter(v)) for k, v in acads.items() if len(v) == 1}
+
     sorties = {e: [] for e in par_gta}
     rapport = {"annee": annee, "motifs_neuves": Counter(), "gardees": Counter(), "neuves": Counter(), "non_classees": Counter(),
                "non_classees_par_type": Counter(), "sorties": {}, "neuves_etab_inconnu": Counter(),
@@ -202,7 +214,14 @@ def construire(annee: str, catalogue: Path, sessions: dict[str, Path]) -> tuple[
         if heritage:
             ligne.update({k: v for k, v in heritage.items() if k in ligne})
         else:
+            dep = dep_par_nom[espace].get(norme(c["departement"]))
+            if not dep:
+                rapport["non_classees"]["département non établi"] += 1
+                rapport["non_classees_par_type"][c["tf"]] += 1
+                rapport["ids_non_classes"].append(g)
+                continue
             rapport["neuves_etab_inconnu"][espace] += 1
+            ligne.update({"dep": dep, "acad_mies": acad_par_dep[espace].get(dep, "")})
             ligne.update({"g_ea_lib_vx": c["etab_nom"], "ville_etab": c["commune"], "dep_lib": c["departement"],
                           "region_etab_aff": c["region"],
                           "contrat_etab": "Public" if c["tc"] == "Publics" else ""})

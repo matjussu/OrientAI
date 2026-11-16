@@ -60,6 +60,7 @@ def jeu(tmp_path):
         _cat("11", "200", "Licence - Musicologie - Accès Santé (LAS)", tf="Etudes de santé,Licence"),  # ambigu, LAS
         _cat("12", "200", "Licence - Musicologie", tf="Licence", uai="0999999Z"),    # ambigu, non LAS, étab inconnu
         _cat("13", "999", "Licence - Professorat des écoles", tf="Licence,LPE"),      # code inconnu : dehors
+        dict(_cat("14", "100", "BTS - Services - Tourisme", uai="0888888Y"), departement="Atlantis"),  # dép. inconnu
         _cat("20", "100", "BTS - Services - Tourisme", app="Formations en apprentissage"),  # neuve en apprentissage
     ]
     app = [dict(_psup("30"), acad_mies_id="A01")]
@@ -95,13 +96,16 @@ def test_classement_univoque_acces_sante_et_refus(jeu):
     assert lignes["psup"]["10"]["fili"] == "BTS" and lignes["psup"]["10"]["fil_lib_voe_acc"] == "Tourisme"
     assert lignes["psup"]["11"]["fili"] == "Licence_Las"
     assert lignes["psup"]["12"]["fili"] == "Licence"
-    assert "13" not in lignes["psup"] and rapport["ids_non_classes"] == ["13"]
+    assert "13" not in lignes["psup"] and "14" not in lignes["psup"]
+    assert rapport["ids_non_classes"] == ["13", "14"]
 
 
 def test_heritage_de_l_etablissement_et_rien_de_devine_sinon(jeu):
     lignes, rapport = _construire(jeu)
     assert lignes["psup"]["10"]["acad_mies"] == "Paris"
-    assert lignes["psup"]["12"]["acad_mies"] == "" and lignes["psup"]["12"]["contrat_etab"] == "Public"
+    # établissement inconnu : département et académie par le nom (univoques en 2025), le reste du catalogue seul
+    assert lignes["psup"]["12"]["dep"] == "75" and lignes["psup"]["12"]["acad_mies"] == "Paris"
+    assert lignes["psup"]["12"]["contrat_etab"] == "Public" and lignes["psup"]["12"]["g_ea_lib_vx"] == "Lycée A"
     assert rapport["neuves_etab_inconnu"]["psup"] == 1
 
 
