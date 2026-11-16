@@ -1,6 +1,6 @@
 # Contrat site-moteur : la réponse ne se perd plus (reprise d'un tour)
 
-Version 1.0, 16/11/2026, Claudette 1, ordre 2026-11-16-1105. v0.2 : réponse introuvable après un redémarrage, section 6.1 (réserve de Jarvis). v1.0 : choix de Matteo 1 A, 2 A, 3 A (15539), go des lots. **Choix tranchés par Matteo le 16/11 (15539) : 1 A, 2 A, 3 A.**
+Version 1.0, 16/11/2026, Claudette 1, ordre 2026-11-16-1105. v0.2 : réponse introuvable après un redémarrage, section 6.1 (réserve de Jarvis). v1.0 : choix de Matteo 1 A, 2 A, 3 A (15539), go des lots. v1.1 : précisions du lot M (journal, avis qui attend le lecteur présent). **Choix tranchés par Matteo le 16/11 (15539) : 1 A, 2 A, 3 A.**
 Copie à l'octet dans les deux dépôts : moteur `docs/reprise/`, site `docs/reponse-retrouvee/`. Mêmes vecteurs :
 `CONTRACT-vecteurs.json`, produits par `gen_vecteurs_reprise.py`, jamais tapés à la main.
 Mesure qui motive le contrat : `docs/reponse-retrouvee/PHASE1-MESURE.md` du site (16/11, `3b88763`).
@@ -35,7 +35,7 @@ une question ne reste comptée sans que sa réponse ait pu être retrouvée (sec
 - **Lecteur.** Un par flux ouvert (premier envoi ou reprise). Il cède les trames rangées depuis l'index 0, puis attend les suivantes, avec un keepalive toutes les `HEARTBEAT_S` sans trame neuve. Il s'arrête après la trame terminale. Quand il cède la trame `token`, il pose `tour.texte_envoye = True` (même sens qu'aujourd'hui : la trame est partie vers l'élève). Un lecteur qui se ferme ne touche ni au producteur ni au fil.
 - **Plusieurs lecteurs** d'un même tour reçoivent les mêmes trames, dans le même ordre (deux onglets, une reprise pendant que le premier flux vit encore).
 - **Garde.** Un tour reste lisible `ORIENTIA_REPRISE_GARDE_S` après la fin de son producteur, 7 200 s par défaut, la durée de l'état de travail du moteur (`memoire_ttl_s`). La purge est paresseuse, à chaque ouverture de lecteur. Un redémarrage (mise en prod, panne) oublie tout, comme l'état de travail du moteur : les réponses en attente sont perdues, et le site les rend (section 6.1).
-- **Journal.** La ligne de tour est écrite par le producteur, une seule fois, à la fin réelle. Les événements `flux_quitte_avant_la_fin_du_tour` et `fin_apres_le_flux` disparaissent. Ils sont remplacés par `lecteur_ferme_avant_la_fin` (request_id, index de la dernière trame cédée) et par `reprise_ouverte` (request_id, nombre de trames rejouées).
+- **Journal.** La ligne de tour est écrite par le producteur, une seule fois, à la fin réelle, que l'élève soit là ou non. `flux_quitte_avant_la_fin_du_tour` disparaît, remplacé par `lecteur_ferme_avant_la_fin` (request_id, `trames_cedees`). `reprise_ouverte` (request_id, `trames_rangees`, `fini`) et `reprise_inconnue` notent les reprises, et `tour_arrete` l'arrêt. `fin_apres_le_flux` ne reste que pour un tour coupé par la limite de la route (`ORIENTIA_TIMEOUT`), dont le fil va au bout après la trame terminale.
 
 ## 4. Routes du moteur
 
@@ -75,7 +75,7 @@ Mêmes entrée, sorties et codes. Seule différence : le flux rendu est un lecte
 trame terminale, et l'avis part à la fin du fil.
 
 `ORIENTIA_REPRISE` = `on`, **choix A de Matteo, recommandé** (section 9, question 1) :
-- l'avis part à la fin du producteur, avec la `fin` qu'il a posée (`normale`, `aide_seule`, `erreur`, `mur`) et le `texte_envoye` du moment (vrai si un lecteur avait déjà cédé `token`) ;
+- l'avis part à la fin du producteur, avec la `fin` qu'il a posée (`normale`, `aide_seule`, `erreur`, `mur`). Si un lecteur est ouvert à cet instant, l'avis attend qu'il ait fini de céder ses trames (au plus `DELAI_AVIS_QUITTE_S`, 30 s), pour que `texte_envoye` dise vrai pour l'élève resté sur la page. Sans lecteur, il part tout de suite, avec `texte_envoye` = faux ;
 - un élève parti avant la fin donne donc `fin` = `normale` : la question compte, comme une question lue, et sa réponse l'attend ;
 - **tour arrêté** (4.3) : `fin` = `quitte`, `texte_envoye` = la valeur du moment. La règle 4.3 du contrat comptes s'applique telle quelle : sans texte, la question ne compte pas.
 

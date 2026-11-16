@@ -123,6 +123,14 @@ class V2Request(BaseModel):
     memoire: Any = None
 
 
+class RepriseRequest(BaseModel):
+    """Corps de `POST /v2/answer/reprise` et `/v2/answer/arret` (docs/reprise/CONTRACT.md, 4.2 et 4.3)."""
+
+    model_config = ConfigDict(extra="ignore")
+
+    conversation_id: str = Field(pattern=r"^[A-Za-z0-9_-]{8,64}$")
+
+
 class ErrorResponse(BaseModel):
     error: str
     code: str

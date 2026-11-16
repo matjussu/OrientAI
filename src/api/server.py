@@ -42,7 +42,7 @@ from datetime import datetime, timezone
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import JSONResponse, Response, StreamingResponse
 
 from src.api import billet as billets
 from src.api import budget as budgets
@@ -52,7 +52,7 @@ from src.api import recherche as recherche_base
 from src.api import signalements
 from src.api import v2 as service_v2
 from src.api.controle_cle import ControleCle
-from src.api.schemas import ErrorResponse, HealthResponse, V2Request
+from src.api.schemas import ErrorResponse, HealthResponse, RepriseRequest, V2Request
 
 if os.environ.get("ORIENTIA_SABOTAGE_PROD") == "pipeline_v1_importe":
     import src.rag.factory  # noqa: F401 (levier de falsification : le défaut que le lot 3 interdit)
@@ -402,6 +402,10 @@ async def v2_answer_stream(request: V2Request, http_request: Request):
         return refus
     if billet is not None:
         request_id = billet.tour_id      # une seule identité par tour (contrat, 2.2) : c'est aussi `done.tour_id`
+        if not billets.usage_accepte(billet, None):
+            # Contrat de reprise, 4.1 : un billet de reprise ou d'arrêt ne lance jamais un tour.
+            logger.warning(json.dumps({"route": "/v2/answer/stream", "request_id": request_id, "billet": "usage"}))
+            return _erreur(401, "BILLET_INVALIDE", "Billet refusé.", request_id)
         if _tours.deja_lance(billet.tour_id):
             return _erreur(409, "BILLET_DEJA_UTILISE", "Ce tour a déjà été lancé.", request_id)
     _check_rate_limit(http_request, sujet=billet.sujet if billet else None)
@@ -451,6 +455,67 @@ async def v2_answer_stream(request: V2Request, http_request: Request):
                                       "Connection": "keep-alive"})
 
 
+def _billet_de_reprise(http_request: Request, cid: str, usage: str, request_id: str) -> tuple[billets.Billet | None, JSONResponse | None]:
+    """Contrat de reprise, 4.2 et 4.3 : billet obligatoire, quel que soit `ORIENTIA_BILLET`, et de cet usage."""
+    billet, refus = _lire_billet(http_request, cid, request_id)
+    if refus is not None:
+        return None, refus
+    if billet is None or not billets.usage_accepte(billet, usage):
+        logger.warning(json.dumps({"route": http_request.url.path, "request_id": request_id, "billet": "absent" if billet is None else "usage"}))
+        return None, _erreur(401, "BILLET_INVALIDE", "Billet refusé.", request_id)
+    return billet, None
+
+
+def _tour_de(billet: billets.Billet, cid: str):
+    """Le tour gardé de ce billet, s'il appartient à ce sujet et à cette conversation ; None sinon, sans dire pourquoi."""
+    tour = service_v2.retrouver(_v2, billet.tour_id) if _v2 is not None else None
+    if tour is None or tour.contexte is None:
+        return None
+    meme_sujet = tour.contexte.sujet == billet.sujet or service_v2._sabotage() == "reprise_sans_sujet"
+    return tour if meme_sujet and tour.cid == cid else None
+
+
+@app.post("/v2/answer/reprise", dependencies=[Depends(verify_bearer)])
+async def v2_answer_reprise(corps: RepriseRequest, http_request: Request):
+    """Rouvre une fenêtre sur un tour : toutes ses trames depuis la première, puis la suite s'il n'est pas fini
+    (docs/reprise/CONTRACT.md, 4.2). Aucun verrou, aucune réservation, aucun appel de modèle."""
+    request_id = http_request.headers.get("x-request-id") or str(uuid.uuid4())
+    billet, refus = _billet_de_reprise(http_request, corps.conversation_id, "reprise", request_id)
+    if refus is not None:
+        return refus
+    request_id = billet.tour_id
+    _check_rate_limit(http_request, sujet=billet.sujet)
+    if not service_v2.reprise_active():
+        return _erreur(404, "REPRISE_COUPEE", "Reprise coupée.", request_id)
+    tour = _tour_de(billet, corps.conversation_id)
+    if tour is None or tour.arrete:
+        logger.info(json.dumps({"route": "/v2/answer/reprise", "request_id": request_id, "evenement": "reprise_inconnue"}))
+        return _erreur(404, "TOUR_INCONNU", "Tour inconnu.", request_id)
+    logger.info(json.dumps({"route": "/v2/answer/reprise", "request_id": request_id, "evenement": "reprise_ouverte",
+                            "trames_rangees": len(tour.trames), "fini": tour.termine}))
+    return StreamingResponse(service_v2.lire(_v2, tour, corps.conversation_id, reprise=True), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache, no-transform", "X-Accel-Buffering": "no",
+                                      "Connection": "keep-alive"})
+
+
+@app.post("/v2/answer/arret", dependencies=[Depends(verify_bearer)])
+async def v2_answer_arret(corps: RepriseRequest, http_request: Request):
+    """Arrêter de l'élève (docs/reprise/CONTRACT.md, 4.3) : les lecteurs se ferment, la reprise ne rend plus rien, et la
+    question ne compte pas sans texte. Le fil va au bout. 204 dans tous les cas, sans dire si le tour existe."""
+    request_id = http_request.headers.get("x-request-id") or str(uuid.uuid4())
+    billet, refus = _billet_de_reprise(http_request, corps.conversation_id, "arret", request_id)
+    if refus is not None:
+        return refus
+    _check_rate_limit(http_request, sujet=billet.sujet)
+    tour = _tour_de(billet, corps.conversation_id) if service_v2.reprise_active() else None
+    if tour is not None and not tour.arrete:
+        tour.arrete = True
+        service_v2._signaler(tour)
+        logger.info(json.dumps({"route": "/v2/answer/arret", "request_id": billet.tour_id, "evenement": "tour_arrete",
+                                "fini": tour.termine}))
+    return Response(status_code=204)
+
+
 _resumes_memoire = courts.ResumesMemoire()
 
 
@@ -480,6 +545,8 @@ async def v2_court(corps: courts.CourtRequest, http_request: Request):
     billet, refus = _lire_billet(http_request, None, request_id)
     if refus is not None:
         return refus
+    if billet is not None and not billets.usage_accepte(billet, None):
+        return _erreur(401, "BILLET_INVALIDE", "Billet refusé.", request_id)
     _check_rate_limit(http_request, prefixe="court:", maximum=_FICHES_RATE_MAX, sujet=billet.sujet if billet else None)
     if not _budget.permet(billet.classe if billet else "gratuit"):
         logger.info(json.dumps({"route": "/v2/court", "request_id": request_id, "usage": corps.usage, "refus": "budget"}))
