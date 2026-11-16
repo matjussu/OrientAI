@@ -34,6 +34,7 @@ from src.base_c import (
     ALIAS_REGIONS, CLES, CLES_GRAPHE, REGIONS, SANS_SESSION, SCHEMA, SCHEMA_GRAPHE, normaliser_departement,
 )
 from src.collect import (controles_eco, graphe_annees_ouvertes, graphe_debouches, graphe_domaines, graphe_fiches_sise,
+                         graphe_poursuites_onisep,
                          graphe_fil_maths,
                          graphe_insertion_nationale,
                          graphe_metiers, controles_domaine, sites_universite)
@@ -1276,7 +1277,8 @@ def main(argv: list[str] | None = None) -> int:
     refs = graphe_debouches.References.charger()
     sources = graphe_debouches.colonnes_source(c.table_sources() + [graphe_fil_maths.source_annexe(),
                                                                      graphe_fil_maths.source_salaires_2022(c.verrou),
-                                                                     graphe_annees_ouvertes.source_ligne(c.verrou)]
+                                                                     graphe_annees_ouvertes.source_ligne(c.verrou),
+                                                                     graphe_poursuites_onisep.source_ligne(c.verrou)]
                                                + graphe_metiers.sources_table(), refs)
     constructeur_graphe = graphe_debouches.ConstructeurGraphe(
         lignes.formation, lignes.valeur, lignes.insertion_ligne, corpus,
@@ -1326,6 +1328,10 @@ def main(argv: list[str] | None = None) -> int:
                                                 c.affichage_sise, c.inclusion, annees.servies, lignes.valeur,
                                                 lire_csv(chemin_verifie("insersup")))
     fiches_sise.construire()
+    # Vague 2 : poursuites d'études nationales de l'Onisep, après les licences pro nées de SISE (arrivées dn:lp).
+    onisep_brut = graphe_poursuites_onisep.lire_poursuites(chemin_verifie(graphe_poursuites_onisep.SOURCE))
+    poursuites = graphe_poursuites_onisep.PoursuitesOnisep(constructeur_graphe, lignes.formation, onisep_brut)
+    poursuites.construire()
     sources += site.sources(refs.sources[sites_universite.FAMILLE])
     graphe["noeud"] = list(constructeur_graphe.g.noeud.values())
     graphe["identifiant"] = list(constructeur_graphe.g.identifiant.values())
@@ -1342,7 +1348,8 @@ def main(argv: list[str] | None = None) -> int:
                                                      "monmaster_2025", "geo_api_communes", "insee_cog_communes_2025",
                                                      "insersup", "insersup_salaires_2022", "inserjeunes_bts",
                                                      "inserjeunes_cfa_bts",
-                                                     "cartographie_parcoursup_2025", "sise_diplomes_2024_25")},
+                                                     "cartographie_parcoursup_2025", "sise_diplomes_2024_25",
+                                                     "onisep_ideo_fiches_formations")},
         # Vague 1 : catalogue qui a piloté les lignes de session, et manifeste des fichiers écrits par session_catalogue.
         "catalogue": catalogue_demande(),
         "references_debouches": {p.name: sha256_fichier(p) for p in refs.fichiers()},
@@ -1359,7 +1366,7 @@ def main(argv: list[str] | None = None) -> int:
     meta = {"commande": "python -m src.collect.base_etape_c", "contrat": "results/donnee_etape_c/CONTRACT.md v1.2",
             "sabotage": sabotage, "entrees": entrees, "comptes_construction": dict(sorted(lignes.comptes.items())),
             "exclusions": c.inclusion.exclusions_postbac, "fil_maths": fil.meta(),
-            "metiers": metiers.meta(), "insertion_nationale": nationale.meta(), "annees_ouvertes": annees.meta(), "fiches_sise": fiches_sise.meta(), "site_dauphine": site.meta()}
+            "metiers": metiers.meta(), "insertion_nationale": nationale.meta(), "annees_ouvertes": annees.meta(), "fiches_sise": fiches_sise.meta(), "poursuites_onisep": poursuites.meta(), "site_dauphine": site.meta()}
     # Construction dans un fichier provisoire : une base refusée par un contrôle bloquant ne prend jamais la place
     # de la base attendue (contrat 1 : « rejeté par construction », la construction s'arrête).
     provisoire = base.with_name(base.name + ".en_construction")
@@ -1381,6 +1388,7 @@ def main(argv: list[str] | None = None) -> int:
         fautes.update({k: v[:5] for k, v in sites_universite.controler(con).items()})   # lot Dauphine
         fautes.update(graphe_annees_ouvertes.controler(con))                              # vague 2, années ouvertes
         fautes.update(graphe_fiches_sise.controler(con))                                  # vague 2, fiches neuves
+        fautes.update(graphe_poursuites_onisep.controler(con, onisep_brut))              # vague 2, poursuites Onisep
         alarmes = constructeur_graphe.alarmes + rangement.alarmes + fil.alarmes + metiers.alarmes + alarmes
         if not refs.derive:
             fautes["T-DERIVE"] = [("référence de dérive absente : la construire par --ecrire-reference-derive",)]

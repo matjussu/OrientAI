@@ -70,3 +70,18 @@ Onisep leur donnerait une **fausse attribution**. Il y a aussi deux autres obsta
 - **Où l'afficher** :
   - dans `lire_fiche` en mode `detail` seulement, comme les inscrits (choix prudent) ;
   - ou aussi en mode essentiel, en une ligne de compte (« 7 poursuites citées par l'Onisep, `detail=true` »).
+
+## 6. État au 16/11, 19h40 (GO de Jarvis : développer maintenant, en prod seulement avec le train 1)
+
+- Construit dans `src/collect/graphe_poursuites_onisep.py` : nœuds `dn:lp:`, nature `poursuite_onisep` (schéma de la
+  table `lien` élargi), règles `onisep_poursuite` et `sise_lp_mention`, source au verrou (`onisep_ideo_fiches_formations`,
+  URL de data.onisep.fr vérifiée par l'empreinte). T-FIL-NIVEAU admet les deux liens neufs. Base construite : 632 liens,
+  contrôles verts sauf T-DERIVE (geste du train).
+- T-ONISEP-POURSUITE vérifie le couple dans le brut, l'identifiant Onisep aux deux bouts, la mention exacte et le FOR posé
+  sur un `dn:lp:`. Il est falsifié par trois leviers (`tests/test_poursuites_onisep.py`).
+- Moteur : `src/v2/poursuites.py`, appelé par `lire_fiche`. En essentiel, une ligne de compte ; en détail, la liste par
+  diplôme de départ, chaque arrivée avec son nombre de fiches en base. Levier `poursuites_sans_attribution`
+  (`tests/test_v2_poursuites.py`). `src_v2_sha` change.
+- Test d'accès hors ligne (`relecture/acces/`), mots d'un élève puis `trouver_formation` puis `lire_fiche` : **5 sur 5
+  verts** (BTS comptabilité et gestion, BTS SIO, licence de droit, BUT MMI, BTS maintenance des systèmes). La section
+  apparaît en essentiel et en détail.

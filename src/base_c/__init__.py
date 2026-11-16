@@ -245,7 +245,7 @@ CREATE TABLE lien (
     vers TEXT NOT NULL REFERENCES noeud(noeud_id),
     nature TEXT NOT NULL CHECK (nature IN ('releve_de', 'mene_a_observe', 'mene_a_reglementaire',
         'compatible_reglementaire', 'alimente', 'sous_domaine_de', 'affiche_comme', 'rangee_dans',
-        'accessible_avec', 'rncp_vise', 'poursuite_possible', 'poursuite_site')),
+        'accessible_avec', 'rncp_vise', 'poursuite_possible', 'poursuite_site', 'poursuite_onisep')),
     statut TEXT NOT NULL CHECK (statut IN ('exact_code', 'propose', 'valide', 'rejete')),
     regle_id TEXT NOT NULL REFERENCES regle(regle_id),
     regle_version TEXT NOT NULL,

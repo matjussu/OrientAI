@@ -654,7 +654,14 @@ def controler(con: sqlite3.Connection, refs: ReferencesFil | None = None) -> dic
              -- Train P2 (B225) : une formation spécifique du lot L4 vers le diplôme de son type (même type des deux côtés).
              OR (l.nature = 'releve_de' AND l.regle_id = 'correspondance_for_lot4_2026' AND a.type_noeud = 'formation'
                  AND a.type_formation = b.type_formation
-                 AND b.type_formation IN ('efts', 'dn_made', 'dna', 'deust', 'dejeps', 'titre_pro', 'iep'))) LIMIT 5""")
+                 AND b.type_formation IN ('efts', 'dn_made', 'dna', 'deust', 'dejeps', 'titre_pro', 'iep'))
+             -- Vague 2 (poursuites Onisep) : une licence pro née de SISE (typée « autre ») vers le noeud de sa mention ;
+             -- une poursuite d'études nationale de l'Onisep d'un diplôme national vers un autre, à tout niveau
+             -- (contrôlée par T-ONISEP-POURSUITE, graphe_poursuites_onisep).
+             OR (l.nature = 'releve_de' AND l.regle_id = 'sise_lp_mention' AND a.type_noeud = 'formation'
+                 AND a.type_formation = 'autre' AND b.type_formation = 'licence_pro')
+             OR (l.nature = 'poursuite_onisep' AND l.regle_id = 'onisep_poursuite'
+                 AND a.type_noeud = 'diplome_national')) LIMIT 5""")
         + q("""SELECT l.de, l.vers, l.nature FROM lien l JOIN noeud a ON a.noeud_id = l.de
             JOIN noeud b ON b.noeud_id = l.vers WHERE l.nature = 'compatible_reglementaire'
             AND (a.type_noeud <> 'diplome_national' OR b.type_noeud <> 'diplome_national') LIMIT 5"""),

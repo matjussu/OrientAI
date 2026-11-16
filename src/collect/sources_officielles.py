@@ -120,6 +120,13 @@ SOURCES: dict[str, Source] = {
             f"{_ONISEP}/5fe0808a2da6f/5fe0808a2da6f.zip", "Onisep, Idéo-Fiches métiers (XML du 15/09/2026)", "ODbL",
         ),
         Source(
+            # Vague 2 (poursuites nationales) : même producteur et même licence ; l'URL est celle de data.onisep.fr,
+            # vérifiée le 16/11/2026 par l'empreinte (identique au brut mesuré, sha 4fc73fba123e).
+            "onisep_ideo_fiches_formations", "data/raw/onisep_ideo_fiches_formations.zip",
+            "https://data.onisep.fr/api/v1/downloads/5fe07a9ecc960/5fe07a9ecc960.zip",
+            "Onisep, Idéo-Fiches formations (XML du 21/10/2026), poursuites d'études nationales", "ODbL",
+        ),
+        Source(
             "rome_4_0_v61", "data/raw/metiers/rome_RefRomeCsv_v61.zip",
             "https://api.francetravail.fr/api-nomenclatureemploi/v1/open-data/csv",
             "France Travail, ROME 4.0 version 61 (publié le 15/06/2026), toutes les données en CSV", "Licence Ouverte",

@@ -14,6 +14,7 @@ Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_V2 :
 - `cs_intitule_prefiltre` : un intitulé qui nomme un certificat de spécialisation repasse par le pré-filtre par mot
   (suite du rebanc B16, B.2) ;
 - `catalogue_non_compacte` : le catalogue de la v2o part tel que pydantic le produit (lot vitesse, L2).
+- `poursuites_sans_attribution` : les poursuites Onisep de `lire_fiche` perdent l'attribution et la réserve (vague 2).
 
 Étape 5 (docs/cerveau/etape5/CONTRAT-etape5.md, choix E5-2 à E5-4), seulement quand `conversation=True` (version v2e5) :
 `mettre_a_jour_profil` prend le schéma `MettreAJourProfilE5`, enregistre ce qui est valide quand une valeur est refusée,
@@ -99,7 +100,8 @@ RAYON_COMMUNE_KM = 20.0
 # avec commune des bancs d'octobre (« BUT informatique » à Montreuil : Orsay, Cergy, Fontainebleau), où le filtre fait ce
 # que l'élève demande (docs/couverture/p2/mesures/b240_appels_reels.json).
 AILLEURS_MAX = 5
-SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine", "ex_aequo_coupes", "libelles_absents",
+SABOTAGES = ("poursuites_sans_attribution",   # vague 2 : poursuites Onisep rendues sans attribution (src/v2/poursuites.py)
+             "essentiel_tout", "definitions_supprimees", "intitule_sous_chaine", "ex_aequo_coupes", "libelles_absents",
              "appel_entier_refuse", "zone_ignoree", "portee_insertion_absente", "effectifs_juxtaposes",
              "compte_candidats_rendu", "cs_intitule_prefiltre", "fiche_sans_nature", "cs_non_filtrable", "cs_voisin_tu",
              "cs_trouver_ignore", "prefiltre_plafonne", "types_figes", "cs_voisin_apres", "prepa_metiers",
@@ -2014,6 +2016,13 @@ class Outils:
                 reste = f", et {len(noms) - AUTRES_MAX} autres" if len(noms) > AUTRES_MAX else ""
                 lignes.append(f"- {len(noms)} autres chiffres sur cette fiche (lire_fiche avec detail=true), dont : "
                               + ", ".join(noms[:AUTRES_MAX]) + reste)
+        # Vague 2 (GO de Jarvis du 16/11) : poursuites d'études citées par l'Onisep pour le diplôme de la fiche ; un compte
+        # en mode essentiel, la liste en détail (src/v2/poursuites.py). Rien sans lien `poursuite_onisep` en base.
+        from src.collect.graphe_debouches import LICENCES_EXPOSEES, STATUTS_EXPOSES
+        from src.v2 import poursuites as po
+        ps = po.lire(self.base.con, fiche["formation"]["id"], STATUTS_EXPOSES, LICENCES_EXPOSEES)
+        if ps:
+            lignes += po.rendre(ps, detail, f._renvoi(sources, po.SOURCE))
         lignes.append(f._legende(sources))
         return Resultat(texte="\n".join(lignes), valeurs=valeurs, ids=[fiche["formation"]["id"]],
                         meta={"detail": detail, "valeurs_rendues": len(gardees), "valeurs_fiche": len(tout)})
