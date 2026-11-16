@@ -1,0 +1,672 @@
+{
+  "_": "Vecteurs du contrat de reprise (docs/reprise/CONTRACT.md). Produits par gen_vecteurs_reprise.py, jamais tapés.",
+  "secrets_de_test": {
+    "billet": "secret-de-test-billet-jamais-en-prod",
+    "sujet": "secret-de-test-sujet-jamais-en-prod"
+  },
+  "maintenant": 1790000000,
+  "identites": {
+    "entree": "compte:cpt_vecteur_reprise",
+    "sujet": "J0E92Q1qY2DbVcK8fgl6lSI31ZHf3T9t",
+    "autre_entree": "compte:cpt_vecteur_autre",
+    "autre_sujet": "4zmgDG7wlanpB1ElBQt4puZKLdrmOZI5",
+    "tour_cle": "cleVecteurReprise0001",
+    "tour_id": "9-uWeLU1aqTnZj-KdXlZy7Devs07fEa_",
+    "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"
+  },
+  "billets": [
+    {
+      "nom": "R1 reprise valide",
+      "route": "/v2/answer/reprise",
+      "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzkwMDAwMzAwLCJpYXQiOjE3OTAwMDAwMDAsIm1vZGUiOiJjb21wbGV0Iiwic3VqZXQiOiJKMEU5MlExcVkyRGJWY0s4ZmdsNmxTSTMxWkhmM1Q5dCIsInRvdXJfaWQiOiI5LXVXZUxVMWFxVG5aai1LZFhsWnk3RGV2czA3ZkVhXyIsInVzYWdlIjoicmVwcmlzZSIsInYiOjF9.4Q1Qf_d_cWXJ5Ab-P_4gcT7Cjp0cPZl6lSO7exugr9U",
+      "charge": {
+        "v": 1,
+        "tour_id": "9-uWeLU1aqTnZj-KdXlZy7Devs07fEa_",
+        "sujet": "J0E92Q1qY2DbVcK8fgl6lSI31ZHf3T9t",
+        "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+        "classe": "gratuit",
+        "mode": "complet",
+        "iat": 1790000000,
+        "exp": 1790000300,
+        "usage": "reprise"
+      },
+      "corps": {
+        "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"
+      },
+      "tour_connu": {
+        "tour_id": "9-uWeLU1aqTnZj-KdXlZy7Devs07fEa_",
+        "sujet": "J0E92Q1qY2DbVcK8fgl6lSI31ZHf3T9t",
+        "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"
+      },
+      "attendu": {
+        "statut": 200,
+        "code": null
+      }
+    },
+    {
+      "nom": "R2 billet du flux (sans usage) présenté à la reprise",
+      "route": "/v2/answer/reprise",
+      "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzkwMDAwMzAwLCJpYXQiOjE3OTAwMDAwMDAsIm1vZGUiOiJjb21wbGV0Iiwic3VqZXQiOiJKMEU5MlExcVkyRGJWY0s4ZmdsNmxTSTMxWkhmM1Q5dCIsInRvdXJfaWQiOiI5LXVXZUxVMWFxVG5aai1LZFhsWnk3RGV2czA3ZkVhXyIsInYiOjF9.AHIdf9fORglEJFhg4Ma5b77OlZxpBrrmWTILB3SuVGo",
+      "charge": {
+        "v": 1,
+        "tour_id": "9-uWeLU1aqTnZj-KdXlZy7Devs07fEa_",
+        "sujet": "J0E92Q1qY2DbVcK8fgl6lSI31ZHf3T9t",
+        "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+        "classe": "gratuit",
+        "mode": "complet",
+        "iat": 1790000000,
+        "exp": 1790000300
+      },
+      "corps": {
+        "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"
+      },
+      "tour_connu": {
+        "tour_id": "9-uWeLU1aqTnZj-KdXlZy7Devs07fEa_",
+        "sujet": "J0E92Q1qY2DbVcK8fgl6lSI31ZHf3T9t",
+        "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"
+      },
+      "attendu": {
+        "statut": 401,
+        "code": "BILLET_INVALIDE"
+      }
+    },
+    {
+      "nom": "R3 billet d'arrêt présenté à la reprise",
+      "route": "/v2/answer/reprise",
+      "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzkwMDAwMzAwLCJpYXQiOjE3OTAwMDAwMDAsIm1vZGUiOiJjb21wbGV0Iiwic3VqZXQiOiJKMEU5MlExcVkyRGJWY0s4ZmdsNmxTSTMxWkhmM1Q5dCIsInRvdXJfaWQiOiI5LXVXZUxVMWFxVG5aai1LZFhsWnk3RGV2czA3ZkVhXyIsInVzYWdlIjoiYXJyZXQiLCJ2IjoxfQ.x6fRifWSGTt9YZp6XJfmusETdkgplD0W4NA_EwWsLwQ",
+      "charge": {
+        "v": 1,
+        "tour_id": "9-uWeLU1aqTnZj-KdXlZy7Devs07fEa_",
+        "sujet": "J0E92Q1qY2DbVcK8fgl6lSI31ZHf3T9t",
+        "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+        "classe": "gratuit",
+        "mode": "complet",
+        "iat": 1790000000,
+        "exp": 1790000300,
+        "usage": "arret"
+      },
+      "corps": {
+        "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"
+      },
+      "tour_connu": {
+        "tour_id": "9-uWeLU1aqTnZj-KdXlZy7Devs07fEa_",
+        "sujet": "J0E92Q1qY2DbVcK8fgl6lSI31ZHf3T9t",
+        "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"
+      },
+      "attendu": {
+        "statut": 401,
+        "code": "BILLET_INVALIDE"
+      }
+    },
+    {
+      "nom": "R4 billet de reprise présenté au flux",
+      "route": "/v2/answer/stream",
+      "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzkwMDAwMzAwLCJpYXQiOjE3OTAwMDAwMDAsIm1vZGUiOiJjb21wbGV0Iiwic3VqZXQiOiJKMEU5MlExcVkyRGJWY0s4ZmdsNmxTSTMxWkhmM1Q5dCIsInRvdXJfaWQiOiI5LXVXZUxVMWFxVG5aai1LZFhsWnk3RGV2czA3ZkVhXyIsInVzYWdlIjoicmVwcmlzZSIsInYiOjF9.4Q1Qf_d_cWXJ5Ab-P_4gcT7Cjp0cPZl6lSO7exugr9U",
+      "charge": {
+        "v": 1,
+        "tour_id": "9-uWeLU1aqTnZj-KdXlZy7Devs07fEa_",
+        "sujet": "J0E92Q1qY2DbVcK8fgl6lSI31ZHf3T9t",
+        "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+        "classe": "gratuit",
+        "mode": "complet",
+        "iat": 1790000000,
+        "exp": 1790000300,
+        "usage": "reprise"
+      },
+      "corps": {
+        "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"
+      },
+      "tour_connu": {
+        "tour_id": "9-uWeLU1aqTnZj-KdXlZy7Devs07fEa_",
+        "sujet": "J0E92Q1qY2DbVcK8fgl6lSI31ZHf3T9t",
+        "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"
+      },
+      "attendu": {
+        "statut": 401,
+        "code": "BILLET_INVALIDE"
+      }
+    },
+    {
+      "nom": "R5 autre sujet, même tour_id",
+      "route": "/v2/answer/reprise",
+      "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzkwMDAwMzAwLCJpYXQiOjE3OTAwMDAwMDAsIm1vZGUiOiJjb21wbGV0Iiwic3VqZXQiOiI0em1nREc3d2xhbnBCMUVsQlF0NHB1WktMZHJtT1pJNSIsInRvdXJfaWQiOiI5LXVXZUxVMWFxVG5aai1LZFhsWnk3RGV2czA3ZkVhXyIsInVzYWdlIjoicmVwcmlzZSIsInYiOjF9.AjoLdgnubDNzjqtJcL6eO6RdYBgeS_QG6sNHXEk7z-M",
+      "charge": {
+        "v": 1,
+        "tour_id": "9-uWeLU1aqTnZj-KdXlZy7Devs07fEa_",
+        "sujet": "4zmgDG7wlanpB1ElBQt4puZKLdrmOZI5",
+        "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+        "classe": "gratuit",
+        "mode": "complet",
+        "iat": 1790000000,
+        "exp": 1790000300,
+        "usage": "reprise"
+      },
+      "corps": {
+        "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"
+      },
+      "tour_connu": {
+        "tour_id": "9-uWeLU1aqTnZj-KdXlZy7Devs07fEa_",
+        "sujet": "J0E92Q1qY2DbVcK8fgl6lSI31ZHf3T9t",
+        "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"
+      },
+      "attendu": {
+        "statut": 404,
+        "code": "TOUR_INCONNU"
+      }
+    },
+    {
+      "nom": "R6 cid du billet différent du corps",
+      "route": "/v2/answer/reprise",
+      "billet": "v1.eyJjaWQiOiI3ZDNlMmExMC05YzRiLTRmNmUtOGExZC01YjJjM2U0ZjVhNjAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzkwMDAwMzAwLCJpYXQiOjE3OTAwMDAwMDAsIm1vZGUiOiJjb21wbGV0Iiwic3VqZXQiOiJKMEU5MlExcVkyRGJWY0s4ZmdsNmxTSTMxWkhmM1Q5dCIsInRvdXJfaWQiOiI5LXVXZUxVMWFxVG5aai1LZFhsWnk3RGV2czA3ZkVhXyIsInVzYWdlIjoicmVwcmlzZSIsInYiOjF9.3UWV3XEhqLMUThkjktTuY_56ZJWFp59weJddTtgEtis",
+      "charge": {
+        "v": 1,
+        "tour_id": "9-uWeLU1aqTnZj-KdXlZy7Devs07fEa_",
+        "sujet": "J0E92Q1qY2DbVcK8fgl6lSI31ZHf3T9t",
+        "cid": "7d3e2a10-9c4b-4f6e-8a1d-5b2c3e4f5a60",
+        "classe": "gratuit",
+        "mode": "complet",
+        "iat": 1790000000,
+        "exp": 1790000300,
+        "usage": "reprise"
+      },
+      "corps": {
+        "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"
+      },
+      "tour_connu": {
+        "tour_id": "9-uWeLU1aqTnZj-KdXlZy7Devs07fEa_",
+        "sujet": "J0E92Q1qY2DbVcK8fgl6lSI31ZHf3T9t",
+        "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"
+      },
+      "attendu": {
+        "statut": 401,
+        "code": "BILLET_INVALIDE"
+      }
+    },
+    {
+      "nom": "R7 cid du billet et du corps d'une autre conversation que le tour",
+      "route": "/v2/answer/reprise",
+      "billet": "v1.eyJjaWQiOiI3ZDNlMmExMC05YzRiLTRmNmUtOGExZC01YjJjM2U0ZjVhNjAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzkwMDAwMzAwLCJpYXQiOjE3OTAwMDAwMDAsIm1vZGUiOiJjb21wbGV0Iiwic3VqZXQiOiJKMEU5MlExcVkyRGJWY0s4ZmdsNmxTSTMxWkhmM1Q5dCIsInRvdXJfaWQiOiI5LXVXZUxVMWFxVG5aai1LZFhsWnk3RGV2czA3ZkVhXyIsInVzYWdlIjoicmVwcmlzZSIsInYiOjF9.3UWV3XEhqLMUThkjktTuY_56ZJWFp59weJddTtgEtis",
+      "charge": {
+        "v": 1,
+        "tour_id": "9-uWeLU1aqTnZj-KdXlZy7Devs07fEa_",
+        "sujet": "J0E92Q1qY2DbVcK8fgl6lSI31ZHf3T9t",
+        "cid": "7d3e2a10-9c4b-4f6e-8a1d-5b2c3e4f5a60",
+        "classe": "gratuit",
+        "mode": "complet",
+        "iat": 1790000000,
+        "exp": 1790000300,
+        "usage": "reprise"
+      },
+      "corps": {
+        "conversation_id": "7d3e2a10-9c4b-4f6e-8a1d-5b2c3e4f5a60"
+      },
+      "tour_connu": {
+        "tour_id": "9-uWeLU1aqTnZj-KdXlZy7Devs07fEa_",
+        "sujet": "J0E92Q1qY2DbVcK8fgl6lSI31ZHf3T9t",
+        "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"
+      },
+      "attendu": {
+        "statut": 404,
+        "code": "TOUR_INCONNU"
+      }
+    },
+    {
+      "nom": "R8 tour inconnu",
+      "route": "/v2/answer/reprise",
+      "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzkwMDAwMzAwLCJpYXQiOjE3OTAwMDAwMDAsIm1vZGUiOiJjb21wbGV0Iiwic3VqZXQiOiJKMEU5MlExcVkyRGJWY0s4ZmdsNmxTSTMxWkhmM1Q5dCIsInRvdXJfaWQiOiJNOHVpT0kzeGJNVktwVVlLS1dkYVZGLUJabHdzWmR0TiIsInVzYWdlIjoicmVwcmlzZSIsInYiOjF9.j9gWTLQxu-qyLaE7KQXueaByzFQl8QfUoKp2QTqtEzk",
+      "charge": {
+        "v": 1,
+        "tour_id": "M8uiOI3xbMVKpUYKKWdaVF-BZlwsZdtN",
+        "sujet": "J0E92Q1qY2DbVcK8fgl6lSI31ZHf3T9t",
+        "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+        "classe": "gratuit",
+        "mode": "complet",
+        "iat": 1790000000,
+        "exp": 1790000300,
+        "usage": "reprise"
+      },
+      "corps": {
+        "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"
+      },
+      "tour_connu": {
+        "tour_id": "9-uWeLU1aqTnZj-KdXlZy7Devs07fEa_",
+        "sujet": "J0E92Q1qY2DbVcK8fgl6lSI31ZHf3T9t",
+        "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"
+      },
+      "attendu": {
+        "statut": 404,
+        "code": "TOUR_INCONNU"
+      }
+    },
+    {
+      "nom": "R9 billet expiré",
+      "route": "/v2/answer/reprise",
+      "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzg5OTk5OTk5LCJpYXQiOjE3ODk5OTk2OTksIm1vZGUiOiJjb21wbGV0Iiwic3VqZXQiOiJKMEU5MlExcVkyRGJWY0s4ZmdsNmxTSTMxWkhmM1Q5dCIsInRvdXJfaWQiOiI5LXVXZUxVMWFxVG5aai1LZFhsWnk3RGV2czA3ZkVhXyIsInVzYWdlIjoicmVwcmlzZSIsInYiOjF9.LFlucemj4I7KBEt72BEvsvTwwiy54K6PT9BCgmNsmcc",
+      "charge": {
+        "v": 1,
+        "tour_id": "9-uWeLU1aqTnZj-KdXlZy7Devs07fEa_",
+        "sujet": "J0E92Q1qY2DbVcK8fgl6lSI31ZHf3T9t",
+        "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+        "classe": "gratuit",
+        "mode": "complet",
+        "iat": 1789999699,
+        "exp": 1789999999,
+        "usage": "reprise"
+      },
+      "corps": {
+        "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"
+      },
+      "tour_connu": {
+        "tour_id": "9-uWeLU1aqTnZj-KdXlZy7Devs07fEa_",
+        "sujet": "J0E92Q1qY2DbVcK8fgl6lSI31ZHf3T9t",
+        "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"
+      },
+      "attendu": {
+        "statut": 401,
+        "code": "BILLET_INVALIDE"
+      }
+    },
+    {
+      "nom": "A1 arrêt valide",
+      "route": "/v2/answer/arret",
+      "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzkwMDAwMzAwLCJpYXQiOjE3OTAwMDAwMDAsIm1vZGUiOiJjb21wbGV0Iiwic3VqZXQiOiJKMEU5MlExcVkyRGJWY0s4ZmdsNmxTSTMxWkhmM1Q5dCIsInRvdXJfaWQiOiI5LXVXZUxVMWFxVG5aai1LZFhsWnk3RGV2czA3ZkVhXyIsInVzYWdlIjoiYXJyZXQiLCJ2IjoxfQ.x6fRifWSGTt9YZp6XJfmusETdkgplD0W4NA_EwWsLwQ",
+      "charge": {
+        "v": 1,
+        "tour_id": "9-uWeLU1aqTnZj-KdXlZy7Devs07fEa_",
+        "sujet": "J0E92Q1qY2DbVcK8fgl6lSI31ZHf3T9t",
+        "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+        "classe": "gratuit",
+        "mode": "complet",
+        "iat": 1790000000,
+        "exp": 1790000300,
+        "usage": "arret"
+      },
+      "corps": {
+        "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"
+      },
+      "tour_connu": {
+        "tour_id": "9-uWeLU1aqTnZj-KdXlZy7Devs07fEa_",
+        "sujet": "J0E92Q1qY2DbVcK8fgl6lSI31ZHf3T9t",
+        "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"
+      },
+      "attendu": {
+        "statut": 204,
+        "code": null
+      }
+    },
+    {
+      "nom": "A2 arrêt d'un tour inconnu : même réponse",
+      "route": "/v2/answer/arret",
+      "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzkwMDAwMzAwLCJpYXQiOjE3OTAwMDAwMDAsIm1vZGUiOiJjb21wbGV0Iiwic3VqZXQiOiJKMEU5MlExcVkyRGJWY0s4ZmdsNmxTSTMxWkhmM1Q5dCIsInRvdXJfaWQiOiJNOHVpT0kzeGJNVktwVVlLS1dkYVZGLUJabHdzWmR0TiIsInVzYWdlIjoiYXJyZXQiLCJ2IjoxfQ.cQnS8v7Kxn1P-raCrh6ae0iHhyjeWCK_rcWBUDkQFUg",
+      "charge": {
+        "v": 1,
+        "tour_id": "M8uiOI3xbMVKpUYKKWdaVF-BZlwsZdtN",
+        "sujet": "J0E92Q1qY2DbVcK8fgl6lSI31ZHf3T9t",
+        "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+        "classe": "gratuit",
+        "mode": "complet",
+        "iat": 1790000000,
+        "exp": 1790000300,
+        "usage": "arret"
+      },
+      "corps": {
+        "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"
+      },
+      "tour_connu": {
+        "tour_id": "9-uWeLU1aqTnZj-KdXlZy7Devs07fEa_",
+        "sujet": "J0E92Q1qY2DbVcK8fgl6lSI31ZHf3T9t",
+        "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"
+      },
+      "attendu": {
+        "statut": 204,
+        "code": null
+      }
+    },
+    {
+      "nom": "A3 billet de reprise présenté à l'arrêt",
+      "route": "/v2/answer/arret",
+      "billet": "v1.eyJjaWQiOiIwYjZmNGMxZS01ZDJhLTRlN2ItOWYzYy0yYTFkOGU2YjdjOTAiLCJjbGFzc2UiOiJncmF0dWl0IiwiZXhwIjoxNzkwMDAwMzAwLCJpYXQiOjE3OTAwMDAwMDAsIm1vZGUiOiJjb21wbGV0Iiwic3VqZXQiOiJKMEU5MlExcVkyRGJWY0s4ZmdsNmxTSTMxWkhmM1Q5dCIsInRvdXJfaWQiOiI5LXVXZUxVMWFxVG5aai1LZFhsWnk3RGV2czA3ZkVhXyIsInVzYWdlIjoicmVwcmlzZSIsInYiOjF9.4Q1Qf_d_cWXJ5Ab-P_4gcT7Cjp0cPZl6lSO7exugr9U",
+      "charge": {
+        "v": 1,
+        "tour_id": "9-uWeLU1aqTnZj-KdXlZy7Devs07fEa_",
+        "sujet": "J0E92Q1qY2DbVcK8fgl6lSI31ZHf3T9t",
+        "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+        "classe": "gratuit",
+        "mode": "complet",
+        "iat": 1790000000,
+        "exp": 1790000300,
+        "usage": "reprise"
+      },
+      "corps": {
+        "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"
+      },
+      "tour_connu": {
+        "tour_id": "9-uWeLU1aqTnZj-KdXlZy7Devs07fEa_",
+        "sujet": "J0E92Q1qY2DbVcK8fgl6lSI31ZHf3T9t",
+        "cid": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"
+      },
+      "attendu": {
+        "statut": 401,
+        "code": "BILLET_INVALIDE"
+      }
+    }
+  ],
+  "etats_reprise": [
+    {
+      "nom": "E1 interrupteur coupé",
+      "interrupteur": "off",
+      "tour": "fini",
+      "attendu": {
+        "statut": 404,
+        "code": "REPRISE_COUPEE"
+      }
+    },
+    {
+      "nom": "E2 tour en cours",
+      "interrupteur": "on",
+      "tour": "en_cours",
+      "attendu": {
+        "statut": 200,
+        "code": null
+      }
+    },
+    {
+      "nom": "E3 tour fini, dans la garde",
+      "interrupteur": "on",
+      "tour": "fini",
+      "attendu": {
+        "statut": 200,
+        "code": null
+      }
+    },
+    {
+      "nom": "E4 tour fini, garde passée",
+      "interrupteur": "on",
+      "tour": "purge",
+      "attendu": {
+        "statut": 404,
+        "code": "TOUR_INCONNU"
+      }
+    },
+    {
+      "nom": "E5 tour arrêté par l'élève",
+      "interrupteur": "on",
+      "tour": "arrete",
+      "attendu": {
+        "statut": 404,
+        "code": "TOUR_INCONNU"
+      }
+    }
+  ],
+  "lectures": [
+    {
+      "nom": "L1 premier lecteur, du début à la fin",
+      "ouvert_apres": 0,
+      "attendu": [
+        {
+          "type": "etape",
+          "texte": "Je cherche les formations",
+          "n": 1,
+          "outil": "chercher_formations"
+        },
+        {
+          "type": "etape_fin",
+          "n": 1,
+          "trouve": 3,
+          "erreur": null,
+          "texte": ""
+        },
+        {
+          "type": "etape",
+          "texte": "Je lis les fiches",
+          "n": 2,
+          "outil": "lire_fiche"
+        },
+        {
+          "type": "etape_fin",
+          "n": 2,
+          "trouve": 1,
+          "erreur": null,
+          "texte": ""
+        },
+        {
+          "type": "sources",
+          "sources": []
+        },
+        {
+          "type": "token",
+          "content": "Réponse de vecteur."
+        },
+        {
+          "type": "done",
+          "latency_ms": 1000.0,
+          "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+          "version": "v2w",
+          "secours": "aucun",
+          "court_circuit": false,
+          "verification": null,
+          "tour_id": "9-uWeLU1aqTnZj-KdXlZy7Devs07fEa_"
+        }
+      ]
+    },
+    {
+      "nom": "L2 reprise au milieu du tour",
+      "ouvert_apres": 3,
+      "attendu": [
+        {
+          "type": "etape",
+          "texte": "Je cherche les formations",
+          "n": 1,
+          "outil": "chercher_formations"
+        },
+        {
+          "type": "etape_fin",
+          "n": 1,
+          "trouve": 3,
+          "erreur": null,
+          "texte": ""
+        },
+        {
+          "type": "etape",
+          "texte": "Je lis les fiches",
+          "n": 2,
+          "outil": "lire_fiche"
+        },
+        {
+          "type": "etape_fin",
+          "n": 2,
+          "trouve": 1,
+          "erreur": null,
+          "texte": ""
+        },
+        {
+          "type": "sources",
+          "sources": []
+        },
+        {
+          "type": "token",
+          "content": "Réponse de vecteur."
+        },
+        {
+          "type": "done",
+          "latency_ms": 1000.0,
+          "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+          "version": "v2w",
+          "secours": "aucun",
+          "court_circuit": false,
+          "verification": null,
+          "tour_id": "9-uWeLU1aqTnZj-KdXlZy7Devs07fEa_"
+        }
+      ]
+    },
+    {
+      "nom": "L3 reprise après la fin",
+      "ouvert_apres": 7,
+      "attendu": [
+        {
+          "type": "etape",
+          "texte": "Je cherche les formations",
+          "n": 1,
+          "outil": "chercher_formations"
+        },
+        {
+          "type": "etape_fin",
+          "n": 1,
+          "trouve": 3,
+          "erreur": null,
+          "texte": ""
+        },
+        {
+          "type": "etape",
+          "texte": "Je lis les fiches",
+          "n": 2,
+          "outil": "lire_fiche"
+        },
+        {
+          "type": "etape_fin",
+          "n": 2,
+          "trouve": 1,
+          "erreur": null,
+          "texte": ""
+        },
+        {
+          "type": "sources",
+          "sources": []
+        },
+        {
+          "type": "token",
+          "content": "Réponse de vecteur."
+        },
+        {
+          "type": "done",
+          "latency_ms": 1000.0,
+          "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90",
+          "version": "v2w",
+          "secours": "aucun",
+          "court_circuit": false,
+          "verification": null,
+          "tour_id": "9-uWeLU1aqTnZj-KdXlZy7Devs07fEa_"
+        }
+      ]
+    },
+    {
+      "nom": "L4 tour arrêté pendant la lecture, après 2 trames",
+      "ouvert_apres": 0,
+      "arret_apres": 2,
+      "attendu": [
+        {
+          "type": "etape",
+          "texte": "Je cherche les formations",
+          "n": 1,
+          "outil": "chercher_formations"
+        },
+        {
+          "type": "etape_fin",
+          "n": 1,
+          "trouve": 3,
+          "erreur": null,
+          "texte": ""
+        },
+        {
+          "type": "error",
+          "error": "Arrêté.",
+          "code": "ARRETE",
+          "request_id": "9-uWeLU1aqTnZj-KdXlZy7Devs07fEa_"
+        }
+      ]
+    }
+  ],
+  "avis": [
+    {
+      "nom": "V1 élève resté jusqu'à la fin",
+      "interrupteur": "on",
+      "variante": "A",
+      "attendu_avis": {
+        "fin": "normale",
+        "texte_envoye": true
+      },
+      "attendu_solde": {
+        "commercial": 1,
+        "cout": 1
+      }
+    },
+    {
+      "nom": "V2 élève parti avant la fin, jamais revenu",
+      "interrupteur": "on",
+      "variante": "A",
+      "attendu_avis": {
+        "fin": "normale",
+        "texte_envoye": false
+      },
+      "attendu_solde": {
+        "commercial": 1,
+        "cout": 1
+      }
+    },
+    {
+      "nom": "V3 élève parti, revenu par une reprise avant la fin",
+      "interrupteur": "on",
+      "variante": "A",
+      "attendu_avis": {
+        "fin": "normale",
+        "texte_envoye": true
+      },
+      "attendu_solde": {
+        "commercial": 1,
+        "cout": 1
+      }
+    },
+    {
+      "nom": "V4 élève qui arrête avant le texte",
+      "interrupteur": "on",
+      "variante": "A",
+      "attendu_avis": {
+        "fin": "quitte",
+        "texte_envoye": false
+      },
+      "attendu_solde": {
+        "commercial": 0,
+        "cout": 1
+      }
+    },
+    {
+      "nom": "V5 interrupteur coupé, élève parti avant la fin (comportement d'avant)",
+      "interrupteur": "off",
+      "variante": null,
+      "attendu_avis": {
+        "fin": "quitte",
+        "texte_envoye": false
+      },
+      "attendu_solde": {
+        "commercial": 0,
+        "cout": 1
+      }
+    },
+    {
+      "nom": "V6 variante B, élève parti, revenu lire dans la garde",
+      "interrupteur": "on",
+      "variante": "B",
+      "attendu_avis": {
+        "fin": "normale",
+        "texte_envoye": true
+      },
+      "attendu_solde": {
+        "commercial": 1,
+        "cout": 1
+      }
+    },
+    {
+      "nom": "V7 variante B, élève parti, jamais revenu (avis à la purge)",
+      "interrupteur": "on",
+      "variante": "B",
+      "attendu_avis": {
+        "fin": "quitte",
+        "texte_envoye": false
+      },
+      "attendu_solde": {
+        "commercial": 0,
+        "cout": 1
+      }
+    }
+  ]
+}
