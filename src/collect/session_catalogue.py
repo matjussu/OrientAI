@@ -110,6 +110,20 @@ def chemin_cartographie() -> Path:
     return chemin_verifie(f"cartographie_parcoursup_{os.environ.get('ORIENTIA_CATALOGUE') or SESSION_SOURCE}")
 
 
+def paysage_par_gta() -> dict[str, str]:
+    """Identifiant Paysage de l'établissement de chaque formation : celui du catalogue lu, et à défaut celui du
+    catalogue 2025 pour la même formation. Mesure du 16/11 : le catalogue 2026 a perdu l'identifiant de 200 formations
+    présentes en 2025 (59 à l'université de Brest, 48 à Montpellier Paul-Valéry...) et n'en a changé que 2 ; sans repli,
+    leur insertion se décroche (T-COHERENCE, T-RESUME). Sans catalogue demandé, le repli est le fichier lui-même."""
+    def lire_paysage(p: Path) -> dict[str, str]:
+        return {li["gta"]: li["etablissement_id_paysage"] for li in lire(p)[1] if li.get("etablissement_id_paysage")}
+
+    paysage = lire_paysage(chemin_verifie(f"cartographie_parcoursup_{SESSION_SOURCE}"))
+    if os.environ.get("ORIENTIA_CATALOGUE"):
+        paysage.update(lire_paysage(chemin_cartographie()))
+    return paysage
+
+
 class Classeur:
     """Filière et intitulés de groupe d'une neuve, appris sur les formations présentes les deux années."""
 

@@ -227,9 +227,17 @@ class ConstructeurEtapeA:
             position = par_code[str(soeur["cod_aff_form"])] if soeur else len(sortie) - 1
             nouvelles_apres.setdefault(position, []).append(fiche)
         self.stats["reference_hors_officiel"] = len(set(par_code) - vus)
+        # Vague 1 (catalogue neuf) : une fiche Parcoursup de la référence dont le code n'a plus de ligne officielle
+        # est une formation sortie du catalogue ; elle est retirée. Mesure du 16/11 : 0 sur la session 2025 (le
+        # comportement servi ne change pas), 620 sur le catalogue 2026, dont 38 arrivaient jusqu'en base.
+        retirees = {par_code[c] for c in set(par_code) - vus}
+        self.stats["retirees_hors_catalogue"] = len(retirees)
 
         resultat: list[dict] = []
         for i, fiche in enumerate(sortie):
+            if i in retirees:
+                resultat.extend(nouvelles_apres.get(i, []))
+                continue
             resultat.append(fiche)
             resultat.extend(nouvelles_apres.get(i, []))
         return resultat

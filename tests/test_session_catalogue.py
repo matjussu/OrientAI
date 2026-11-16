@@ -143,3 +143,17 @@ def test_falsification_chemin_par_defaut(monkeypatch, tmp_path):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_CATALOGUE", "defaut")
     with pytest.raises(AssertionError):
         test_chemin_par_defaut_inchange(monkeypatch, tmp_path)
+
+
+def test_paysage_repli_sur_2025_pour_la_meme_formation(monkeypatch, tmp_path):
+    c25 = _ecrire(tmp_path / "c25.csv", ["gta", "etablissement_id_paysage"],
+                  [{"gta": "1", "etablissement_id_paysage": "AAA"}, {"gta": "2", "etablissement_id_paysage": "BBB"}])
+    c26 = _ecrire(tmp_path / "c26.csv", ["gta", "etablissement_id_paysage"],
+                  [{"gta": "1", "etablissement_id_paysage": ""}, {"gta": "2", "etablissement_id_paysage": "CCC"},
+                   {"gta": "3", "etablissement_id_paysage": "DDD"}])
+    monkeypatch.setattr(sc, "chemin_verifie", lambda nom: c25 if nom.endswith("2025") else c26)
+    monkeypatch.delenv("ORIENTIA_CATALOGUE", raising=False)
+    assert sc.paysage_par_gta() == {"1": "AAA", "2": "BBB"}
+    monkeypatch.setenv("ORIENTIA_CATALOGUE", "2026")
+    # perdu en 2026 : repli sur 2025 ; changé : celui de 2026 ; neuf : celui de 2026
+    assert sc.paysage_par_gta() == {"1": "AAA", "2": "CCC", "3": "DDD"}

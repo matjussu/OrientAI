@@ -36,7 +36,7 @@ from src.base_c import (
 from src.collect import (controles_eco, graphe_debouches, graphe_domaines, graphe_fil_maths, graphe_insertion_nationale,
                          graphe_metiers, controles_domaine, sites_universite)
 from src.collect.communes import ReferentielCommunes, cle_nom
-from src.collect.session_catalogue import catalogue_demande, chemin_cartographie, chemin_session
+from src.collect.session_catalogue import catalogue_demande, chemin_session, paysage_par_gta
 from src.collect.sources_officielles import RACINE, charger_verrou, chemin_verifie
 from src.collect.inclusion import TABLE as TABLE_INCLUSION, Inclusion
 from src.collect.mentions_decidees import MentionsDecidees
@@ -1268,8 +1268,7 @@ def main(argv: list[str] | None = None) -> int:
     constructeur_graphe = graphe_debouches.ConstructeurGraphe(
         lignes.formation, lignes.valeur, lignes.insertion_ligne, corpus,
         lire_csv(chemin_verifie("insersup")), lire_csv(chemin_verifie("inserjeunes_bts")), refs,
-        {l["gta"]: l["etablissement_id_paysage"] for l in lire_csv(chemin_cartographie())
-         if l.get("etablissement_id_paysage")},
+        paysage_par_gta(),
         inserjeunes_cfa=lire_csv(chemin_verifie("inserjeunes_cfa_bts")))
     graphe, lignes.valeur = constructeur_graphe.construire()
     # Domaines (ordre 2026-10-03-1255, M1) : ajoutés au graphe, lus par rien.

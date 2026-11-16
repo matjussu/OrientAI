@@ -143,3 +143,21 @@ def test_mesure_banc_et_temoin():
     r = mesurer(banc, corpus, lambda f: f["t"])
     assert (r["presents"], r["chiffres_mesures"], r["temoin_hasard"]) == (1, 2, 0.0)
     assert r["absents"] == [{"fiche": "psup:2", "champ": "t", "valeur": 55, "unite": "%"}]
+
+
+def test_fiche_de_reference_sortie_du_catalogue_retiree(constructeur, reference):
+    """Vague 1 : une fiche Parcoursup de la référence sans ligne officielle (sortie du catalogue) est retirée ; les
+    autres sources restent. Le témoin rouge : sans le retrait, la fiche 99999 resterait dans le corpus."""
+    sortie = {"source": "parcoursup", "cod_aff_form": "99999", "nom": "BTS fermé", "etablissement": "Lycée Y",
+              "ville": "Lille", "domaine": "eco_gestion"}
+    corpus = constructeur.construire(reference + [sortie])
+    codes = [f.get("cod_aff_form") for f in corpus if f.get("source") == "parcoursup"]
+    assert "99999" not in codes and codes == ["27163", "29183", "1"]
+    assert constructeur.stats["retirees_hors_catalogue"] == 1
+    assert corpus[0]["source"] == "monmaster"
+
+
+def test_session_2025_rien_n_est_retire(constructeur, reference):
+    """Sur la session servie, toute fiche de référence a sa ligne officielle : rien n'est retiré (mesure du 16/11 : 0)."""
+    constructeur.construire(reference)
+    assert constructeur.stats["retirees_hors_catalogue"] == 0
