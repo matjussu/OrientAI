@@ -1,6 +1,6 @@
 # Contrat site-moteur : la réponse ne se perd plus (reprise d'un tour)
 
-Version 0.2, 16/11/2026, Claudette 1, ordre 2026-11-16-1105 (v0.2 : réponse introuvable après un redémarrage, section 6.1, réserve de Jarvis). **Proposition : rien n'est codé avant le go de Matteo.**
+Version 1.0, 16/11/2026, Claudette 1, ordre 2026-11-16-1105. v0.2 : réponse introuvable après un redémarrage, section 6.1 (réserve de Jarvis). v1.0 : choix de Matteo 1 A, 2 A, 3 A (15539), go des lots. **Choix tranchés par Matteo le 16/11 (15539) : 1 A, 2 A, 3 A.**
 Copie à l'octet dans les deux dépôts : moteur `docs/reprise/`, site `docs/reponse-retrouvee/`. Mêmes vecteurs :
 `CONTRACT-vecteurs.json`, produits par `gen_vecteurs_reprise.py`, jamais tapés à la main.
 Mesure qui motive le contrat : `docs/reponse-retrouvee/PHASE1-MESURE.md` du site (16/11, `3b88763`).
@@ -16,7 +16,7 @@ reprise rejoue tout depuis la première trame, puis suit le tour s'il n'est pas 
 
 Ce qui ne change pas :
 - le billet, le verrou par conversation et par compte, le budget, la forme des trames (contrat d'interface v2), le relais ;
-- la mémoire des conversations du moteur, qui garde déjà la réponse 2 h pour le tour suivant. La reprise ne crée **aucune donnée nouvelle** : les trames vivent dans le même processus, jamais sur disque, et pas plus longtemps que cette mémoire.
+- l'état de travail de Claire dans le moteur (profil déduit, derniers messages, chiffres et fiches lus : `src/v2/pipeline.py`, `EtatConversation`), qui contient déjà la réponse et dure 2 h d'inactivité (`src/v2/conversations.py`, `TTL_DEFAUT_S`). Ce n'est pas la conversation de l'élève : celle-ci reste dans « Vos questions » et, avec un compte, sur nos serveurs, sans durée (politique de confidentialité, section 2). La reprise ne crée **aucune donnée nouvelle** : les trames vivent dans le même processus que cet état de travail, jamais sur disque, 2 h au plus après la fin du tour.
 
 ## 2. Interrupteurs
 
@@ -34,7 +34,7 @@ une question ne reste comptée sans que sa réponse ait pu être retrouvée (sec
 - **Producteur.** Un par tour, lancé avec le tour (`lancer`). Il fait ce que fait aujourd'hui `flux` (étapes, échéance de la route, `sources`, `formations`, `token`, `done` ou `error` ou `mur`, journal du tour), mais il range chaque trame dans `tour.trames` au lieu de la céder. Il ne dépend d'aucun lecteur. Il pose `tour.fin` à la fin : `normale`, `aide_seule`, `erreur` ou `mur`. Les keepalive ne sont pas rangés.
 - **Lecteur.** Un par flux ouvert (premier envoi ou reprise). Il cède les trames rangées depuis l'index 0, puis attend les suivantes, avec un keepalive toutes les `HEARTBEAT_S` sans trame neuve. Il s'arrête après la trame terminale. Quand il cède la trame `token`, il pose `tour.texte_envoye = True` (même sens qu'aujourd'hui : la trame est partie vers l'élève). Un lecteur qui se ferme ne touche ni au producteur ni au fil.
 - **Plusieurs lecteurs** d'un même tour reçoivent les mêmes trames, dans le même ordre (deux onglets, une reprise pendant que le premier flux vit encore).
-- **Garde.** Un tour reste lisible `ORIENTIA_REPRISE_GARDE_S` après la fin de son producteur, 7 200 s par défaut, c'est-à-dire la durée de la mémoire des conversations (`memoire_ttl_s`). La purge est paresseuse, à chaque ouverture de lecteur. Un redémarrage (mise en prod, panne) oublie tout, comme la mémoire des conversations : les réponses en attente sont perdues, et le site les rend (section 6.1).
+- **Garde.** Un tour reste lisible `ORIENTIA_REPRISE_GARDE_S` après la fin de son producteur, 7 200 s par défaut, la durée de l'état de travail du moteur (`memoire_ttl_s`). La purge est paresseuse, à chaque ouverture de lecteur. Un redémarrage (mise en prod, panne) oublie tout, comme l'état de travail du moteur : les réponses en attente sont perdues, et le site les rend (section 6.1).
 - **Journal.** La ligne de tour est écrite par le producteur, une seule fois, à la fin réelle. Les événements `flux_quitte_avant_la_fin_du_tour` et `fin_apres_le_flux` disparaissent. Ils sont remplacés par `lecteur_ferme_avant_la_fin` (request_id, index de la dernière trame cédée) et par `reprise_ouverte` (request_id, nombre de trames rejouées).
 
 ## 4. Routes du moteur
@@ -149,7 +149,7 @@ vérifié par le vérificateur du moteur : c'est le croisement des deux côtés.
 1. **Quand la question compte** :
    - A, recommandé : quand Claire a fini de répondre, même si l'élève était ailleurs ;
    - B : seulement quand l'élève revient lire la réponse.
-2. **Combien de temps la réponse attend** : 2 h, recommandé (la durée de la mémoire de la conversation), ou moins. Plus long demanderait de garder les réponses sur disque : hors de ce contrat.
+2. **Combien de temps une réponse pas encore vue attend** : 2 h après la fin du tour, recommandé (la durée de l'état de travail du moteur, pas celle des conversations, qui restent gardées), ou moins. Plus long demanderait de garder les réponses sur disque : hors de ce contrat.
 3. **Le signe pendant la navigation** :
    - recommandé : symbole et point dans « Vos questions », et un point sur le menu du téléphone ;
    - en plus, possible : une ligne discrète en bas de l'écran à l'arrivée, « Claire a répondu. Voir ».
