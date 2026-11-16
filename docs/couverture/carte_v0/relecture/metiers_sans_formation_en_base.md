@@ -9,7 +9,7 @@ Sur 1 124 métiers (`mesures/mesure_metiers.json`) :
 - 150 ont une formation requise hors du supérieur (CAP, bac pro, ou formation absente du fichier du supérieur) ;
 - **55 ont une formation requise dans le supérieur, mais aucune action de cette formation n'est en base.**
 
-Les 55, rangés par la famille Onisep la plus fréquente de leurs actions (calcul fait en ligne de commande le 16/11 sur ces entrées, non versionné en script) :
+Les 55, rangés par la famille Onisep la plus fréquente de leurs actions (`mesures/metiers_sans_formation.py`, sortie `metiers_sans_formation.json`) :
 
 | Métiers | Famille de la formation requise | Exemples |
 |---|---|---|
