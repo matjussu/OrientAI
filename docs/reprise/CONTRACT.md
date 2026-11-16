@@ -108,7 +108,8 @@ Le moteur rend 404 `TOUR_INCONNU` pour un tour qu'il ne connaît pas : pas encor
 |---|---|
 | absente (comptes fermés, ou tour jamais réservé) | rien, `compte` = `null` |
 | conversation différente de celle de la reprise (`conversation_hache` ≠ sha256 du cid) | rien : une reprise envoyée sous une autre conversation reçoit aussi « inconnu », et ne solde jamais rien |
-| `reserve` (le relais n'a pas encore lancé le tour au moteur) | rien ; 409 `TOUR_EN_PREPARATION`, la reprise est à refaire. Si le relais meurt avant de lancer, le solde de panne des 10 minutes rend la question |
+| `reserve` (le relais n'a pas encore lancé le tour au moteur) | rien ; 409 `TOUR_EN_PREPARATION`, la reprise est à refaire |
+| `reserve` depuis plus que le délai de panne (`CLAIRIERE_SOLDE_PANNE_MINUTES`, 10 min : le relais est mort avant d'appeler le moteur) | la solde en panne : la question est rendue, et le client ne relance plus sans fin (contre-relecture du 16/11) |
 | `lance` (le moteur range le tour AVANT que le relais ne le marque lancé : `demarrer_production` est appelé avant la réponse du flux ; ne plus le connaître, c'est avoir redémarré) | la solde en panne tout de suite, aucun avis ne viendra : la question est rendue |
 | `solde`, `commercial` = 1 et `texte_envoye` = faux (réponse finie, jamais cédée à l'élève) | rend la question (`quotas` moins 1, `commercial` à 0), pose `rendue_introuvable_le`. Le plafond des visiteurs suit le coût, pas la question (revue du 05/11) : il reste |
 | `solde` avec `texte_envoye` = vrai, ou déjà rendue | rien : la réponse a été lue, ou la question est déjà rendue |
@@ -152,7 +153,7 @@ Limite assumée : une réponse dont le texte a été livré, puis perdu avant d'
 - `reprise` : réponses de la route selon l'état du tour ;
 - `lecture` : suites de trames rejouées ;
 - `avis` : `fin` et `texte_envoye` selon le départ, l'arrêt et l'interrupteur, avec le solde du site attendu ;
-- `introuvables` : ce que fait le relais d'un 404 `TOUR_INCONNU` selon la ligne `tours` et la conversation de la reprise (section 6.1), I1 à I9.
+- `introuvables` : ce que fait le relais d'un 404 `TOUR_INCONNU` selon la ligne `tours` et la conversation de la reprise (section 6.1), I1 à I10.
 
 Le moteur les rejoue dans `tests/api/test_reprise.py`, le site dans `src/lib/reprise/__tests__/vecteurs.test.ts`. Le billet de reprise du site est
 vérifié par le vérificateur du moteur : c'est le croisement des deux côtés.

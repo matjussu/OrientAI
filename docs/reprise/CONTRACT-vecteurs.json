@@ -696,6 +696,16 @@
       }
     },
     {
+      "nom": "I10 tour réservé depuis plus que le délai de panne (relais mort avant le moteur)",
+      "ligne": {
+        "etat": "reserve"
+      },
+      "anciennete_min": 11,
+      "attendu": {
+        "action": "solder_en_panne"
+      }
+    },
+    {
       "nom": "I8 tour lancé, reprise sous une autre conversation",
       "ligne": {
         "etat": "lance"

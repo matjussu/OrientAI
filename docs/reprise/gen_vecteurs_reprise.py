@@ -153,6 +153,8 @@ def introuvables() -> list[dict]:
         {"nom": "I2 tour lancé, moteur redémarré pendant le tour", "ligne": {"etat": "lance"}, "attendu": {"action": "solder_en_panne"}},
         {"nom": "I3 tour réservé, pas encore lancé par le moteur (course : reprise avant l'appel du relais)", "ligne": {"etat": "reserve"},
          "attendu": {"action": "en_preparation"}},
+        {"nom": "I10 tour réservé depuis plus que le délai de panne (relais mort avant le moteur)", "ligne": {"etat": "reserve"},
+         "anciennete_min": 11, "attendu": {"action": "solder_en_panne"}},
         {"nom": "I8 tour lancé, reprise sous une autre conversation", "ligne": {"etat": "lance"}, "autre_conversation": True, "attendu": {"action": "rien"}},
         {"nom": "I9 fini, compté, jamais cédé, reprise sous une autre conversation", "ligne": {"etat": "solde", "commercial": 1, "texte_envoye": False,
          "rendue_introuvable_le": None}, "autre_conversation": True, "attendu": {"action": "rien"}},
