@@ -1,0 +1,79 @@
+{
+ "entrees": {
+  "onisep_metiers": {
+   "chemin": "/tmp/claude-1000/-home-matteo-linux-projets-OrientIA-wt-vitesse2/d899b120-ec9d-4f4e-8e2f-9bb1819a358b/scratchpad/moi/Onisep_Ideo_Fiches_Metiers_15092026.xml",
+   "sha256": "cf5da2471987"
+  },
+  "onisep_es": {
+   "chemin": "/home/matteo_linux/projets/OrientIA/data/raw/onisep/ideo_actions_es.csv",
+   "sha256": "8be533eb71b0"
+  },
+  "rncp_standard": {
+   "chemin": "/tmp/claude-1000/-home-matteo-linux-projets-OrientIA-wt-vitesse2/d899b120-ec9d-4f4e-8e2f-9bb1819a358b/scratchpad/moi/export_fiches_CSV_Standard_2026_10_04.csv",
+   "sha256": "2ded34fa8962"
+  },
+  "rncp_rome": {
+   "chemin": "/tmp/claude-1000/-home-matteo-linux-projets-OrientIA-wt-vitesse2/d899b120-ec9d-4f4e-8e2f-9bb1819a358b/scratchpad/moi/export_fiches_CSV_Rome_2026_10_04.csv",
+   "sha256": "07d084c98ada"
+  },
+  "rncp_certif": {
+   "chemin": "/tmp/claude-1000/-home-matteo-linux-projets-OrientIA-wt-vitesse2/d899b120-ec9d-4f4e-8e2f-9bb1819a358b/scratchpad/moi/export_fiches_CSV_Certificateurs_2026_10_04.csv",
+   "sha256": "116dd7cc1882"
+  },
+  "rome_codes": {
+   "chemin": "/tmp/claude-1000/-home-matteo-linux-projets-OrientIA-wt-vitesse2/d899b120-ec9d-4f4e-8e2f-9bb1819a358b/scratchpad/moi/unix_referentiel_code_rome_v461_utf8.csv",
+   "sha256": "875b30daee85"
+  },
+  "base": {
+   "chemin": "/home/matteo_linux/projets/OrientIA-wt-uncoup/data/embeddings/base_c_20261030_v2t/base_etape_c.sqlite",
+   "sha256": "2e86c1b31161"
+  }
+ },
+ "onisep_metiers": 1124,
+ "sens1_devenir_x": {
+  "metiers": 1124,
+  "formation_requise_dans_le_superieur": 839,
+  "actions_atteintes": 110510,
+  "actions_atteintes_en_base": 95595,
+  "au_moins_une_action_en_base": 782,
+  "sans_formation_requise": 137,
+  "formation_requise_hors_superieur": 148,
+  "avec_texte_salaire": 889,
+  "avec_code_rome": 931
+ },
+ "sens1_exemples_sans_action_en_base": [
+  "contrôleur / euse aérien/ne -> école spécialisée, diplôme visé (1 actions, 0 en base)",
+  "maquilleur/euse artistique -> école spécialisée, certificat d'école (non reconnu) (2 actions, 0 en base)",
+  "avocat/e d'affaires -> autre diplôme d'État (12 actions, 0 en base)",
+  "machiniste-constructeur/trice ou machiniste plateau -> école spécialisée, titre RNCP (3 actions, 0 en base)",
+  "officier/ère de police -> concours et fonction publique (1 actions, 0 en base)",
+  "ostéopathe -> santé (PASS, LAS, IFSI, autres) (25 actions, 0 en base)",
+  "réalisateur/trice 3D -> école spécialisée, certificat d'école (non reconnu) (3 actions, 0 en base)",
+  "moniteur/trice de ski -> sport (BPJEPS, DEJEPS) (3 actions, 0 en base)",
+  "gendarme -> diplôme d'université (DU) (4 actions, 0 en base)",
+  "auxiliaire vétérinaire -> école spécialisée, certificat d'école (non reconnu) (24 actions, 0 en base)",
+  "avocat/e -> autre diplôme d'État (12 actions, 0 en base)",
+  "gardien/ne de la paix -> concours et fonction publique (10 actions, 0 en base)"
+ ],
+ "sens2_actions_vers_metiers_par_rncp_rome": {
+  "actions": 28588,
+  "avec_code_rncp": 12642,
+  "rncp_actif": 12367,
+  "rncp_avec_rome": 12638,
+  "rncp_avec_rome_et_en_base": 6779
+ },
+ "rncp_actifs_niveaux_5_a_8": {
+  "NIV5": 666,
+  "total_actifs_niv5_8": 3661,
+  "avec_rome": 3661,
+  "NIV7": 1782,
+  "NIV6": 1212,
+  "NIV8": 1
+ },
+ "rome4_fiches": 1911,
+ "base": {
+  "noeuds_metier": 707,
+  "metiers_onisep_en_base": 707,
+  "faits_salaire_ou_perspective_sur_metier": 0
+ }
+}

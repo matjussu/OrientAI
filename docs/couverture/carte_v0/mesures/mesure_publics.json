@@ -1,0 +1,86 @@
+{
+ "base_sha_fichier": "2e86c1b31161",
+ "onisep_sha": "8be533eb71b0",
+ "publics": {
+  "lyceen": {
+   "fiches_parcoursup": 25380,
+   "avec_taux_acces": 14220,
+   "avec_places": 25380,
+   "avec_cout": 22532,
+   "session_servie": "2025"
+  },
+  "licence": {
+   "entrees_L1_en_base": 3050,
+   "entrees_L2_L3_en_base": 0,
+   "licences_pro_onisep": 819,
+   "licences_pro_en_base": 0,
+   "insertion_ou_poursuite_L1": 2672,
+   "poursuite_nommee": 659,
+   "metier_par_diplome_national": 2319
+  },
+  "master": {
+   "entrees_M1_monmaster": 8167,
+   "entrees_M2_en_base": 31,
+   "insertion": 6957,
+   "salaire": 6506,
+   "metier_par_diplome_national": 5966,
+   "admis_par_origine (part venant de licence, BUT...)": 7686
+  },
+  "prepa_grandes_ecoles": {
+   "fiches_cpge_cupge": 1007,
+   "filieres_avec_integrations_par_ecole (SCEI)": [
+    "MP",
+    "MPI",
+    "PSI"
+   ],
+   "lignes_ecole_par_filiere": {
+    "MP": 407,
+    "MPI": 243,
+    "PSI": 404
+   },
+   "fiches_ecole_ingenieur_post_prepa_en_base": 0,
+   "actions_onisep_diplome_ingenieur": 538,
+   "actions_onisep_ecole_commerce_visee_bac4_5": 162
+  },
+  "admissions_paralleles": {
+   "champs_de_la_base_qui_en_parlent": [
+    "capacites_mmopk_kinesitherapie_passerelles",
+    "capacites_mmopk_maieutique_passerelles",
+    "capacites_mmopk_medecine_passerelles",
+    "capacites_mmopk_odontologie_passerelles",
+    "capacites_mmopk_pharmacie_passerelles"
+   ],
+   "note": "capacites_mmopk_*_passerelles (santé) seulement ; rien pour les écoles de commerce ou d'ingénieurs"
+  },
+  "ecoles_reconnues": {
+   "bachelor (grade de licence ou visa) : actions": 106,
+   "bachelor (grade de licence ou visa) : en base": 59,
+   "bachelor (grade de licence ou visa) : privé": 57,
+   "école d'ingénieurs : actions": 868,
+   "école d'ingénieurs : en base": 601,
+   "école d'ingénieurs : privé": 302,
+   "école de commerce : actions": 285,
+   "école de commerce : en base": 240,
+   "école de commerce : privé": 279,
+   "école spécialisée, diplôme visé : actions": 75,
+   "école spécialisée, diplôme visé : en base": 0,
+   "école spécialisée, diplôme visé : privé": 71,
+   "école spécialisée, grade de licence : actions": 75,
+   "école spécialisée, grade de licence : en base": 0,
+   "école spécialisée, grade de licence : privé": 6,
+   "école spécialisée, grade de master : actions": 32,
+   "école spécialisée, grade de master : en base": 0,
+   "école spécialisée, grade de master : privé": 3,
+   "école spécialisée, titre RNCP : actions": 2837,
+   "école spécialisée, titre RNCP : en base": 0,
+   "école spécialisée, titre RNCP : privé": 2826
+  },
+  "alternance": {
+   "fiches_apprentissage_parcoursup": 11521,
+   "masters_ouverts_en_apprentissage": 1158,
+   "liens_formation_vers_version_apprentissage": 7071,
+   "fiches_apprentissage_avec_insertion": 1522,
+   "reference_onisep_apprentissage": "absente du fichier lu (temps plein seulement)"
+  }
+ }
+}
