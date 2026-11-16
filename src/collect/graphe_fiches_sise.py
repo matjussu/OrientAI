@@ -96,11 +96,19 @@ class FichesSise:
 
     def _lieu(self, id_: str, r: dict) -> None:
         code = r.get("implantation_code_commune") or r.get("etablissement_code_commune")
+        # Paris, Lyon, Marseille : SISE donne l'arrondissement (751xx, 6938x, 132xx), le référentiel des communes la commune
+        # (mesure du 16/11 : 1 573 lignes SISE sur un code d'arrondissement absent du référentiel).
+        arrondissement = None
+        for prefixe, commune in (("751", "75056"), ("6938", "69123"), ("132", "13055")):
+            if code and code.startswith(prefixe) and code not in self.centres:
+                arrondissement, code = code, commune
+                break
         c = self.centres.get(code)
         if c:
             lon, lat = c["centre"]["coordinates"]
             self.lieux.append({"id": id_, "rang": 1, "libelle": r["etablissement_lib"], "commune": c["nom"],
-                               "code_insee": code, "arrondissement": None, "code_departement": c.get("codeDepartement"),
+                               "code_insee": code, "arrondissement": arrondissement,
+                               "code_departement": c.get("codeDepartement"),
                                "departement": None, "region": r.get("etablissement_region"),
                                "academie": r.get("etablissement_academie"), "lat": lat, "lon": lon,
                                "precision_geo": "commune", "source_id": "geo_api_communes"})

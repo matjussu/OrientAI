@@ -109,3 +109,13 @@ def test_aucun_libelle_ne_dit_entree(monkeypatch):
 
 def test_departement_sise():
     assert gf._dep("D037") == "37" and gf._dep("D971") == "971" and gf._dep(None) is None
+
+
+def test_arrondissement_rattache_a_sa_commune(monkeypatch):
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_FICHES_SISE", raising=False)
+    c, formations, lieux = Constructeur(), [], []
+    centres = {**CENTRES, "75056": {"code": "75056", "nom": "Paris", "centre": {"coordinates": [2.35, 48.86]},
+                                    "codeDepartement": "75"}}
+    gf.FichesSise(c, formations, lieux, [_l("Licence professionnelle", "Sans précision", "Edition", "3000009", 10,
+                                            commune="75106")], centres, {("sect", "06"): "vie"}, Inclusion(), set()).construire()
+    assert (lieux[0]["commune"], lieux[0]["code_insee"], lieux[0]["arrondissement"]) == ("Paris", "75056", "75106")
