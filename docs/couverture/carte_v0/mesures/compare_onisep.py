@@ -94,7 +94,7 @@ EQUIV_BASE = {
 
 
 def famille_onisep(ligne: dict) -> str:
-    t = ligne["FOR type"]
+    t = (ligne["FOR type"] or "").strip()  # le fichier du 20/10 porte des espaces de fin (« cycle préparatoire intégré »)
     if t == "formation d'école spécialisée":
         nat = ligne["FOR nature du certificat"]
         return {

@@ -18,16 +18,31 @@ from pathlib import Path
 ICI = Path(__file__).resolve().parent
 
 
+def norme(t: str | None) -> str:
+    import re
+    import unicodedata
+    t = unicodedata.normalize("NFKD", (t or "").lower())
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", " ", t).strip()
+
+
 def main(carto: Path, base: Path) -> dict:
     lignes = list(csv.DictReader(open(carto, encoding="utf-8-sig"), delimiter=";"))
     cat = {li["gta"]: li for li in lignes if li.get("gta")}
     con = sqlite3.connect(f"file:{base}?mode=ro", uri=True)
-    en_base = {}
-    for espace, ident, typ in con.execute("SELECT espace, identifiant_source, type FROM formation "
-                                          "WHERE espace IN ('psup','psup_app')"):
+    en_base, cle_base = {}, {}
+    for espace, ident, typ, uai, intitule in con.execute(
+            "SELECT espace, identifiant_source, type, uai, intitule FROM formation WHERE espace IN ('psup','psup_app')"):
         en_base[ident] = (espace, typ)
+        cle_base[ident] = ((uai or "").upper(), norme(intitule))
     neuves = [cat[g] for g in cat if g not in en_base]
     disparues = [g for g in en_base if g not in cat]
+    # Une disparue est-elle renumérotée ? Même UAI et même intitulé sous un autre code. Témoin de l'instrument : sur
+    # les fiches présentes des deux côtés, la part dont l'intitulé concorde (s'il est bas, l'instrument est aveugle).
+    cle_cat = {(li["etab_uai"].upper(), norme(li["nm"])) for li in lignes}
+    communes = [g for g in en_base if g in cat]
+    temoin = sum(cle_base[g][1] == norme(cat[g]["nm"]) for g in communes)
+    renumerotees = sum(cle_base[g] in cle_cat for g in disparues)
     return {
         "carto": {"chemin": str(carto), "sha256": hashlib.sha256(carto.read_bytes()).hexdigest()[:12],
                   "lignes": len(lignes), "annee": sorted({li["annee"] for li in lignes})},
@@ -40,6 +55,8 @@ def main(carto: Path, base: Path) -> dict:
         "neuves_en_apprentissage": sum(bool(li["app"]) for li in neuves),
         "disparues_du_catalogue": len(disparues),
         "disparues_par_type": Counter(en_base[g][1] for g in disparues).most_common(),
+        "disparues_retrouvees_sous_un_autre_code": renumerotees,
+        "temoin_intitule_concordant_sur_les_communes": f"{temoin} sur {len(communes)}",
     }
 
 

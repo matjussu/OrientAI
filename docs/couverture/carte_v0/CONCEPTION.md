@@ -35,16 +35,18 @@ au grain de l'établissement, pas un compte de fiches.
 Témoin, mesuré le 16/11 : les familles que la base porte en entier depuis Parcoursup sortent à 94 % (BTS), 95 % (BUT),
 97 % (CPGE). Le rapprochement par UAI seul sortait 7 % sur les masters alors que la base porte les 8 167 parcours de
 MonMaster : l'UAI d'Onisep est celui de la composante, celui de MonMaster celui de l'université. D'où le second
-rapprochement par (département, mention), qui remonte les masters à 78 % et les licences à 79 %. Le reste mêle des
+rapprochement par (département, mention), qui remonte les masters à 78 % et les licences à 79 % (mêmes taux sur la version du 20/10). Le reste mêle des
 écarts de nommage et de vrais manques : **à relire sur échantillon** avant d'être écrit comme un manque (section 5).
 
 ## 3. Sources
 
-Bruts locaux (déjà au dépôt de référence, aucun téléchargement) :
+Bruts locaux :
 
 | Source | Fichier | Date | sha256 (12) |
 |---|---|---|---|
-| Onisep Idéo-actions de formation du supérieur | `~/projets/OrientIA/data/raw/onisep/ideo_actions_es.csv` | téléchargé le 23/09/2026 | `8be533eb71b0` |
+| Onisep Idéo-actions de formation du supérieur (référence de la carte) | `_orientai-ref/carte-v0-2026-11-16/bruts/ideo_es_2026-10-20.csv` (28 499 actions) | version du 20/10/2026, téléchargée le 16/11 | `a0aa9c8070aa` |
+| Onisep, version précédente (relecture d'échantillon seulement) | `~/projets/OrientIA/data/raw/onisep/ideo_actions_es.csv` (28 588 actions) | téléchargé le 23/09/2026 | `8be533eb71b0` |
+| Catalogue Parcoursup 2026 | `_orientai-ref/carte-v0-2026-11-16/bruts/carto_2026.csv` | relu par l'API le 16/11 | `72592af36ee4` |
 | Onisep Idéo-fiches métiers | `_orientai-ref/metiers/bruts-2026-10-05/onisep_ideo_fiches_metiers.zip` (XML du 15/09/2026) | 05/10 | voir `mesure_metiers.json` |
 | RNCP, export France compétences | `.../rncp_export_fiches_csv_2026-10-05.zip` (CSV du 04/10/2026) | 05/10 | idem |
 | ROME 4.0 v61 | `.../rome_RefRomeCsv_v61.zip` (publié le 15/06/2026) | 05/10 | idem |

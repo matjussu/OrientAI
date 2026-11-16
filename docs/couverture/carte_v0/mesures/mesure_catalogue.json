@@ -1,6 +1,6 @@
 {
  "carto": {
-  "chemin": "/tmp/claude-1000/-home-matteo-linux-projets-OrientIA-wt-vitesse2/d899b120-ec9d-4f4e-8e2f-9bb1819a358b/scratchpad/moi/carto_2026.csv",
+  "chemin": "/home/matteo_linux/projets/_orientai-ref/carte-v0-2026-11-16/bruts/carto_2026.csv",
   "sha256": "72592af36ee4",
   "lignes": 25793,
   "annee": [
@@ -201,5 +201,7 @@
    "dejeps",
    1
   ]
- ]
+ ],
+ "disparues_retrouvees_sous_un_autre_code": 64,
+ "temoin_intitule_concordant_sur_les_communes": "20249 sur 22684"
 }

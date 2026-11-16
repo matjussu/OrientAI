@@ -1,6 +1,6 @@
 {
  "base_sha_fichier": "2e86c1b31161",
- "onisep_sha": "8be533eb71b0",
+ "onisep_sha": "a0aa9c8070aa",
  "publics": {
   "lyceen": {
    "fiches_parcoursup": 25380,
@@ -12,7 +12,7 @@
   "licence": {
    "entrees_L1_en_base": 3050,
    "entrees_L2_L3_en_base": 0,
-   "licences_pro_onisep": 819,
+   "licences_pro_onisep": 810,
    "licences_pro_en_base": 0,
    "insertion_ou_poursuite_L1": 2672,
    "poursuite_nommee": 659,
@@ -39,8 +39,8 @@
     "PSI": 404
    },
    "fiches_ecole_ingenieur_post_prepa_en_base": 0,
-   "actions_onisep_diplome_ingenieur": 538,
-   "actions_onisep_ecole_commerce_visee_bac4_5": 162
+   "actions_onisep_diplome_ingenieur": 536,
+   "actions_onisep_ecole_commerce_visee_bac4_5": 161
   },
   "admissions_paralleles": {
    "champs_de_la_base_qui_en_parlent": [
@@ -53,27 +53,27 @@
    "note": "capacites_mmopk_*_passerelles (santé) seulement ; rien pour les écoles de commerce ou d'ingénieurs"
   },
   "ecoles_reconnues": {
-   "bachelor (grade de licence ou visa) : actions": 106,
-   "bachelor (grade de licence ou visa) : en base": 59,
+   "bachelor (grade de licence ou visa) : actions": 108,
+   "bachelor (grade de licence ou visa) : en base": 61,
    "bachelor (grade de licence ou visa) : privé": 57,
-   "école d'ingénieurs : actions": 868,
-   "école d'ingénieurs : en base": 601,
-   "école d'ingénieurs : privé": 302,
-   "école de commerce : actions": 285,
-   "école de commerce : en base": 240,
-   "école de commerce : privé": 279,
-   "école spécialisée, diplôme visé : actions": 75,
+   "école d'ingénieurs : actions": 876,
+   "école d'ingénieurs : en base": 608,
+   "école d'ingénieurs : privé": 309,
+   "école de commerce : actions": 284,
+   "école de commerce : en base": 239,
+   "école de commerce : privé": 278,
+   "école spécialisée, diplôme visé : actions": 76,
    "école spécialisée, diplôme visé : en base": 0,
-   "école spécialisée, diplôme visé : privé": 71,
+   "école spécialisée, diplôme visé : privé": 72,
    "école spécialisée, grade de licence : actions": 75,
    "école spécialisée, grade de licence : en base": 0,
    "école spécialisée, grade de licence : privé": 6,
    "école spécialisée, grade de master : actions": 32,
    "école spécialisée, grade de master : en base": 0,
    "école spécialisée, grade de master : privé": 3,
-   "école spécialisée, titre RNCP : actions": 2837,
+   "école spécialisée, titre RNCP : actions": 2821,
    "école spécialisée, titre RNCP : en base": 0,
-   "école spécialisée, titre RNCP : privé": 2826
+   "école spécialisée, titre RNCP : privé": 2810
   },
   "alternance": {
    "fiches_apprentissage_parcoursup": 11521,

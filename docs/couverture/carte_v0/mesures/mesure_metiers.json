@@ -5,8 +5,8 @@
    "sha256": "cf5da2471987"
   },
   "onisep_es": {
-   "chemin": "/home/matteo_linux/projets/OrientIA/data/raw/onisep/ideo_actions_es.csv",
-   "sha256": "8be533eb71b0"
+   "chemin": "/home/matteo_linux/projets/_orientai-ref/carte-v0-2026-11-16/bruts/ideo_es_2026-10-20.csv",
+   "sha256": "a0aa9c8070aa"
   },
   "rncp_standard": {
    "chemin": "/tmp/claude-1000/-home-matteo-linux-projets-OrientIA-wt-vitesse2/d899b120-ec9d-4f4e-8e2f-9bb1819a358b/scratchpad/moi/export_fiches_CSV_Standard_2026_10_04.csv",
@@ -32,19 +32,18 @@
  "onisep_metiers": 1124,
  "sens1_devenir_x": {
   "metiers": 1124,
-  "formation_requise_dans_le_superieur": 839,
-  "actions_atteintes": 110510,
-  "actions_atteintes_en_base": 95595,
+  "formation_requise_dans_le_superieur": 837,
+  "actions_atteintes": 110051,
+  "actions_atteintes_en_base": 95516,
   "au_moins_une_action_en_base": 782,
   "sans_formation_requise": 137,
-  "formation_requise_hors_superieur": 148,
+  "formation_requise_hors_superieur": 150,
   "avec_texte_salaire": 889,
   "avec_code_rome": 931
  },
  "sens1_exemples_sans_action_en_base": [
   "contrôleur / euse aérien/ne -> école spécialisée, diplôme visé (1 actions, 0 en base)",
   "maquilleur/euse artistique -> école spécialisée, certificat d'école (non reconnu) (2 actions, 0 en base)",
-  "avocat/e d'affaires -> autre diplôme d'État (12 actions, 0 en base)",
   "machiniste-constructeur/trice ou machiniste plateau -> école spécialisée, titre RNCP (3 actions, 0 en base)",
   "officier/ère de police -> concours et fonction publique (1 actions, 0 en base)",
   "ostéopathe -> santé (PASS, LAS, IFSI, autres) (25 actions, 0 en base)",
@@ -52,15 +51,16 @@
   "moniteur/trice de ski -> sport (BPJEPS, DEJEPS) (3 actions, 0 en base)",
   "gendarme -> diplôme d'université (DU) (4 actions, 0 en base)",
   "auxiliaire vétérinaire -> école spécialisée, certificat d'école (non reconnu) (24 actions, 0 en base)",
-  "avocat/e -> autre diplôme d'État (12 actions, 0 en base)",
-  "gardien/ne de la paix -> concours et fonction publique (10 actions, 0 en base)"
+  "gardien/ne de la paix -> concours et fonction publique (10 actions, 0 en base)",
+  "disc-jockey (disque-jockey) -> école spécialisée, titre RNCP (2 actions, 0 en base)",
+  "moniteur/trice d'activités équestres -> sport (BPJEPS, DEJEPS) (5 actions, 0 en base)"
  ],
  "sens2_actions_vers_metiers_par_rncp_rome": {
-  "actions": 28588,
-  "avec_code_rncp": 12642,
-  "rncp_actif": 12367,
-  "rncp_avec_rome": 12638,
-  "rncp_avec_rome_et_en_base": 6779
+  "actions": 28499,
+  "avec_code_rncp": 12702,
+  "rncp_actif": 12543,
+  "rncp_avec_rome": 12674,
+  "rncp_avec_rome_et_en_base": 6855
  },
  "rncp_actifs_niveaux_5_a_8": {
   "NIV5": 666,
