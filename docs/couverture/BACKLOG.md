@@ -768,3 +768,17 @@ Base mesurée : la servie, `2e86c1b31161`. Scripts et sorties : `docs/couverture
 | B435 | Référence Onisep périmée | Fichier local du 23/09 ; version du 20/10 sur data.gouv | Retélécharger avant la vague 2 ou 3, et rejouer `compare_onisep.py` |
 | B436 | Rapprochement Onisep par mention : nommage | 20 cas relus, 14 sont du nommage (MEEF devenu « enseignement et éducation », parcours accolé à la mention) | Table de passage des mentions avant toute vague qui s'appuie sur Onisep |
 | B437 | Collecteur commun : passe à blanc et arrêt sur erreur | `--a-blanc` n'existe que dans `dauphine_collecter.py` ; aucun arrêt sur 429, 503 ou taux d'erreur dans `collecte.py` (grep du 16/11) | À écrire avec leur levier avant le deuxième site (`REGLE-collecte-sites.md`, R3 et R8) |
+
+## Banc « supérieur, avant » et répétition du catalogue 2026 (16/11/2026, ordre 2026-11-16-1340, Claudette 2)
+
+B438 et B439 sont réservés à Claudette 1 (renumérotation arbitrée par Jarvis le 16/11).
+
+| # | Sujet | Mesure | Proposition |
+|---|---|---|---|
+| B440 | Promesse intenable sur les M2 | Banc avant, Q08 (`results/multiversion/2026-11-16_superieur_avant/`) : Claire finit par « Je peux te chercher ses capacités d'accueil et ses chiffres de candidatures » pour un M2 ; la base a 31 entrées en M2, toutes de Dauphine (`docs/couverture/carte_v0/mesures/mesure_publics.json`) | Corriger par la donnée (vague 2, entrées en M2) ou par le mécanisme qui décrit ce que l'outil couvre ; pas de phrase forcée |
+| B441 | Q06 : la donnée existe, Claire ne la trouve pas (licence de lettres, métiers et salaire) | À sec partiel (165 licences de lettres, 68 avec salaire médian, 160 avec métier par le diplôme national) ; réel FAIBLE (réf. 3, couv. 2), le juge relève un refus de tout ordre de grandeur | Rejouer la trace du tour (outils appelés, fiches lues) avant toute correction |
+| B442 | Q18 : la donnée existe en partie, Claire ne la trouve pas (bachelor ESSEC) | À sec partiel (5 fiches ESSEC en base, aucun coût, aucun champ de grade) ; réel FAIBLE (réf. 2, couv. 2) | Lire la trace ; le grade relève de la vague 3 (écoles reconnues) |
+| B443 | Le banc à sec est aveugle au corpus de procédures | Q01 et Q08 notées « non » à sec, BONNE en réel, sourcées par Service-public, Légifrance, MonMaster (`data/procedures/`) | Ajouter au banc à sec une recherche dans le corpus de procédures, avant le prochain rejeu |
+| B444 | `mesures.est_v2` ne connaît pas la v2w | Liste arrêtée à la v2v (`src/eval/multiversion/mesures.py:87`) ; sans effet sur le banc avant (lu par `lire.py`) | Corriger avant tout `rapport` du lanceur sur la v2w |
+| B445 | Formations neuves du catalogue non classées | Catalogue 2026 : 558 sur 2 752 (463 codes inconnus en 2025, dont 125 licences professorat des écoles et 138 formations professionnelles ; 83 codes ambigus ; 16 départements non établis ; 1 commune absente), `catalogue_2026/session_catalogue_2026.manifest.json` | Lignes de table relues pour les types neufs (LPE d'abord) ; à refaire sur le catalogue 2027 le 17/12 |
+| B446 | Décisions de domaine des formations renommées, à confirmer | psup:39395, psup:26468, psup:47713 vers data_ia ; psup:12543 gardée en informatique (règle I12) ; décision Jarvis du 16/11 par délégation | Confirmation de Matteo au récap du soir |
