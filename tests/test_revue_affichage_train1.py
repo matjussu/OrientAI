@@ -25,3 +25,11 @@ def test_identifiant_deduit_espace_univ():
     from src.collect.base_etape_c import identifiant_deduit
     assert identifiant_deduit("univ:s0021e93f4e6", "univ", "inscrits") is None
     assert identifiant_deduit("psup:7596", "psup", "taux_acces_ens").startswith("cod_aff_form=7596;champ=")
+
+
+def test_raison_page_d_une_nouvelle():
+    from src.collect.base_etape_c import RAISON_PAGE_NEUVE, raison_page
+    assert raison_page("page publique non relevée", "2025", neuve=True, non_publiee=False) == RAISON_PAGE_NEUVE
+    assert raison_page("page publique non relevée", "2025", neuve=True, non_publiee=True) == "page publique non relevée"
+    assert raison_page("page publique non relevée", "2026", neuve=True, non_publiee=False) == "page publique non relevée"
+    assert raison_page(None, "2025", neuve=True, non_publiee=False) is None

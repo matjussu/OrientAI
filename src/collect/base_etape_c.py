@@ -99,6 +99,7 @@ SABOTAGES = {
     "alternance": "un lien d'alternance supprimé",
     "alternance_neuve_dite_non": "C4 : une formation absente de la session 2025 dite « pas en alternance »",
     "double_une_mention": "C5 : une double licence relue ne dit que sa première mention",
+    "page_neuve_non_relevee": "une nouvelle du catalogue 2026 dite « page publique non relevée » sur sa session 2025",
     "table_orpheline": "une table que l'audit ne connaît pas ajoutée à la base",
     "concordance_valeur": "un chiffre de page publique modifié (+1) : candidats ayant postulé de psup:7596",
     "b31_prefixe_partout": "B31 : les règles de type sur l'intitulé passent en tête (798 PASS et LAS deviennent licence)",
@@ -266,6 +267,18 @@ def alternance_non_fondee(neuve: bool, existe_en_apprentissage: bool) -> bool:
     return neuve and not existe_en_apprentissage
 
 
+# Revue des 20 fiches du 17/11 (décision de Jarvis) : un chiffre de session 2025 d'une page publique, sur une formation
+# NOUVELLE au catalogue 2026, n'est pas « page non relevée » : il n'existe pas. Une formation « sans chiffres publiés »
+# (déjà au catalogue 2025) garde la raison du relevé. Levier ORIENTIA_SABOTAGE_C=page_neuve_non_relevee.
+RAISON_PAGE_NEUVE = "formation nouvelle au catalogue 2026 : pas encore de session, donc pas de chiffres de candidats"
+
+
+def raison_page(raison_absente: str | None, session: str, neuve: bool, non_publiee: bool) -> str | None:
+    if raison_absente and session == "2025" and neuve and not non_publiee:
+        return RAISON_PAGE_NEUVE
+    return raison_absente
+
+
 # C5 de la revue d'affichage du 17/11 (défaut aussi en prod : 243 doubles licences dont la fiche ne portait que la
 # première mention) : une double licence relue (`doubles_licences.csv`, classe double_licence, ligne valide) dit ses deux
 # mentions. Le rangement du graphe lit la table, pas ce texte ; une « licence + autre » garde sa spécialité, d'où le graphe
@@ -369,6 +382,14 @@ class Constructeur:
     def page_postbac(self, id_: str, espace: str, cod: str) -> None:
         lu, releve_le = self.pages_psup.get(cod, (None, None))
         raison_absente = None if lu is not None else self._raison_page_absente(f"psup/{cod}.html")
+        if not hasattr(self, "_neuves_catalogue"):
+            from src.collect.session_catalogue import fiches_du_catalogue
+            fc = fiches_du_catalogue() or {}
+            self._neuves_catalogue = fc.get("neuves", set())
+            self._non_publiees_catalogue = fc.get("sans_chiffres_publies", set())
+        neuve, non_publiee = id_ in self._neuves_catalogue, id_ in self._non_publiees_catalogue
+        if self.sabotage == "page_neuve_non_relevee":
+            neuve = False
         for nom, c in self.champs.items():
             officiel = par_espace(c["nom_officiel"]).get(espace, "")
             if not officiel.startswith(PREFIXE_PAGE) or nom.startswith("sante."):   # santé : sante_page (lot PASS/LAS)
@@ -389,7 +410,8 @@ class Constructeur:
                             millesime=f"session {s}, page relevée le {releve_le[:10]}" if releve_le else f"session {s}",
                             identifiant=f"g_ta_cod={cod};libelle={c['libelle_page']}")
                 if v is None:
-                    raison = raison_absente or "la page publique n'affiche pas ce chiffre pour cette formation"
+                    raison = raison_page(raison_absente, s, neuve, non_publiee) or \
+                        "la page publique n'affiche pas ce chiffre pour cette formation"
                     self.l.valeur.append(_v(id_, nom, s, statut="non_disponible", raison=raison, **base))
                     continue
                 if v.get("annee") is not None and str(v["annee"]) != s:

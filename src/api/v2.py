@@ -258,10 +258,13 @@ ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "9cf685c8525a"}
 # Vague métiers (ordre 2026-11-16-2350, branche feat/vague-metiers, relevé sur git archive de 3e5064ef) : src_v2_sha
 # 6b0761a39a19 ; à merger avec le train 1 et sa base, jamais avant (la base VM fait lever KeyError à l'ancien moteur).
 # Train 1 (feat/train-1, 17/11) : src_v2_sha relevé sur git archive du code assemblé ; base du train promue (geste
-# T-DERIVE du 17/11, docs/catalogue/train1/DERIVE-reference-2026-11-17.md), canonique d0a98214c9a7 ; locale jusqu'au go
-# de Matteo pour le train (volume et ORIENTIA_BASE_C_PATH avec le déploiement, jamais avant).
+# T-DERIVE du 17/11, docs/catalogue/train1/DERIVE-reference-2026-11-17.md), canonique d0a98214c9a7, refaite après le
+# banc pour la seule raison des chiffres de page publique des nouvelles (décision de Jarvis du 17/11 ; diff : 7 024
+# raisons changées sur 878 fiches, tout le reste identique, docs/catalogue/train1/RAISON-nouvelles-2026-11-17.md) :
+# fichier 989775fc3c26, canonique fcf7540265c2 ; locale jusqu'au go de Matteo pour le train (volume et
+# ORIENTIA_BASE_C_PATH avec le déploiement, jamais avant).
 ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "b1b84e41afe7", "prompt_fichier_sha": "b76f2e49189e",
-               "corpus_sha": "7f55d16cf496", "base_sha256": "22f16f78ce2055f86071599d69a689ef85d02a4f7ac1bda543c6d741ac3c479c"}
+               "corpus_sha": "7f55d16cf496", "base_sha256": "989775fc3c263a3b61c355f01ab0c1a112d0b9f63321e1e8f926a2fd800ab501"}
 ATTENDU = ATTENDU_V2W   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h

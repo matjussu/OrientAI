@@ -149,6 +149,19 @@ def controler_raisons(con) -> dict[str, list]:
             fautes.append((id_, f"raison {raison!r}, attendu « {attendu} »"))
     if fc["neuves"] and not vues:     # une preuve portant sur zéro fiche doit échouer
         fautes.append(("*", "aucune neuve en base ne porte de raison de chiffres absents"))
+    # Revue des 20 fiches du 17/11 (décision de Jarvis) : sur une vraie nouvelle (absente du catalogue de 2025), un
+    # chiffre de session 2025 d'une page publique dit qu'il n'y a pas encore eu de session, jamais « page non relevée ».
+    vues_page = set()
+    for id_, raison in con.execute(
+            "SELECT id, raison FROM valeur WHERE statut = 'non_disponible' AND session = ? "
+            "AND source_id = 'page_publique_parcoursup'", (SESSION_SOURCE,)):
+        if id_ not in fc["neuves"] or id_.split(":", 1)[1] in prec:
+            continue
+        vues_page.add(id_)
+        if "pas encore de session" not in (raison or ""):
+            fautes.append((id_, f"page publique : raison {raison!r}, attendu « pas encore de session »"))
+    if fc["neuves"] and not vues_page:
+        fautes.append(("*", "aucune nouvelle en base ne porte de chiffre de page publique absent"))
     return {"T-CATALOGUE-RAISON": fautes[:5] + ([("...", f"{len(fautes)} fautes")] if len(fautes) > 5 else [])} \
         if fautes else {}
 
