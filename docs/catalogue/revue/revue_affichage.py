@@ -40,7 +40,8 @@ def familles(con: sqlite3.Connection, ids_session: dict, rng: random.Random) -> 
     neuves = {pref[e] + g for e, v in ids_session["ids_neuves"].items() for g in v} & en_base
     non_publiees = {pref[e] + g for e, v in ids_session.get("ids_sans_chiffres_publies", {}).items() for g in v} & en_base
     lp = q("SELECT id FROM formation WHERE type_libelle = 'Licence professionnelle' AND espace = 'univ'")
-    lp_2_3 = q("SELECT id FROM formation WHERE type_libelle = 'Licence professionnelle' AND intitule LIKE '%(en 2 ou 3 ans)'")
+    lp_2_3 = q("SELECT f.id FROM formation f JOIN fait x ON x.portee = 'an:sise:fiche:' || f.id "
+               "WHERE f.type_libelle = 'Licence professionnelle' AND x.population LIKE '%2 ou 3 ans%'")
     m2 = q("SELECT f.id FROM formation f JOIN noeud n ON n.noeud_id = f.id WHERE n.cree_par_regle = ? AND f.type = 'master'",
            REGLE_SISE)
     with (RACINE / "docs/catalogue/b445/doubles_2026.csv").open(encoding="utf-8") as fh:
