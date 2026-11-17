@@ -38,6 +38,9 @@ NEUF = {"licences_pro": ("Insertion (InserSup", "Inscrits"), "m2_sans_ancre": ("
         "neuves_catalogue_2026": ("Candidats ayant postulé", "Places"),
         "chiffres_non_publies": ("Candidats ayant postulé", "Places"),
         "doubles_diplomes": ("Coût", "Droits", "Frais"), "poursuites_onisep": ("Poursuites",)}
+# Mots en clair ajoutés à une fiche pour Matteo (décision de Jarvis du 17/11, critère 13655 des doubles licences).
+NOTES = {"psup:35165": "En clair : une licence de chimie avec un programme de droit (Parcoursup la range en mention "
+                       "Chimie, une seule mention nommée), pas une double licence mal lue."}
 SOURCES = {"licences_pro": "ministère de l'Enseignement supérieur (SIES : InserSup, inscrits SISE)",
            "m2_sans_ancre": "ministère de l'Enseignement supérieur (SIES : inscrits SISE)",
            "neuves_catalogue_2026": "catalogue Parcoursup 2026", "chiffres_non_publies": "catalogue Parcoursup 2026",
@@ -117,7 +120,7 @@ def main(base: Path, ids_json: Path, sortie: Path, graine: int) -> int:
         for x in rng.sample(sorted(fams[fam]["ids"]), q):
             n += 1
             nom, neuf = entree(o, con, fam, x)
-            corps = neuf or ["(rien de neuf affiché pour cette fiche)"]
+            corps = ([NOTES[x]] if x in NOTES else []) + (neuf or ["(rien de neuf affiché pour cette fiche)"])
             blocs.append(f"{n}. [{TITRES[fam]}] {nom}\n" + "\n".join(f"   {y}" for y in corps)
                          + f"\n   Source : {SOURCES[fam]}\n   ({x})")
     messages, courant = [], ""
