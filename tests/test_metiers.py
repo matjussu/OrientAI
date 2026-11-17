@@ -41,7 +41,21 @@ CIBLES = {
     "metier_par_ressemblance": "T-METIER-EXACT",
     "metier_sans_relecture": "T-METIER-RELU",
     "metier_sens_observe": "T-METIER-NATURE",
-    "metier_salaire": "T-METIER-SANS-SALAIRE",
+    "metier_salaire": "T-METIER-INDICATEURS",
+    # Vague métiers (ordre 2026-11-16-2350, src.collect.metiers_vm).
+    "metier_salaire_chiffre_altere": "T-METIER-SALAIRE-EXACT",
+    "metier_salaire_autre_fiche": "T-METIER-SALAIRE-EXACT",
+    "metier_salaire_coupe": "T-METIER-SALAIRE-EXACT",
+    "metier_salaire_perdu": "T-METIER-SALAIRE-COMPTE",
+    "metier_salaire_numerique": "T-METIER-SANS-CALCUL",
+    "metier_salaire_exclu": "T-METIER-SALAIRE-EXCLU",
+    "metier_salaire_suspect_non_relu": "T-METIER-SALAIRE-RELU",
+    "metier_marche_altere": "T-METIER-SALAIRE-EXACT",
+    "metier_citee_inventee": "T-METIER-CITEES",
+    "metier_citee_rejetee": "T-METIER-REJET-CACHE",
+    "metier_lp_autre_for": "T-METIER-EXACT",
+    "metier_lp_regle_inversee": "T-METIER-L3",                 # règle de Matteo 15603
+    "metier_lp_propose_reste": "T-METIER-L3",
     "metier_source_fermee": "T-METIER-LICENCE",
     "metier_statut_expose": "T-METIER-STATUT",
     "metier_decision_orpheline": "T-METIER-DECIDE",
@@ -84,14 +98,28 @@ def test_base_propre_verte():
     assert gm.controler(lecture(BASE)) == {}
 
 
+@pytest.fixture(scope="module")
+def base_en_memoire():
+    """La base lue une fois en mémoire. Mesure du 17/11 : une copie disque par levier (36 leviers, 420 Mo chacune)
+    écrirait environ 15 Go sous tmp_path, que pytest garde après le run, avec C: à 11,7 Go libres."""
+    ref = sqlite3.connect(":memory:")
+    with lecture(BASE) as disque:
+        disque.backup(ref)
+    yield ref
+    ref.close()
+
+
 @SANS_BASE
 @pytest.mark.parametrize("nom", sorted(CIBLES))
-def test_sabotage_rougit_sa_cible(nom, tmp_path):
-    c = copie(tmp_path)
-    with sqlite3.connect(c) as con:
+def test_sabotage_rougit_sa_cible(nom, base_en_memoire):
+    con = sqlite3.connect(":memory:")
+    base_en_memoire.backup(con)
+    try:
         assert CIBLES[nom] not in gm.controler(con)
         gd.saboter(con, nom)
         assert CIBLES[nom] in gm.controler(con), f"{nom} n'a pas fait rougir {CIBLES[nom]}"
+    finally:
+        con.close()
 
 
 def test_page_alteree_refusee(monkeypatch):
@@ -157,7 +185,9 @@ def test_seul_ce_qui_est_relu_est_lisible():
     assert lus == valides
     # Relecture P2 (13739, Base P2 (7bcdbbe0b031, 29/10, B246)) : + 110 liens des formations Onisep des spécifiques (B225, onisep_formation_min_requise)
     # et + 1 lien du CRPE vers professeur des écoles (B201, L10).
-    assert len(lus) == 597 + 211 + 590 + 315 + 110 + 1, len(lus)
+    # Vague métiers, L3 (Matteo 15603, règle + tirage de 20, 17/11) : + 279 liens licence pro validés (66 rejetés),
+    # mesure du 17/11 sur la base VM base_vm4.
+    assert len(lus) == 597 + 211 + 590 + 315 + 110 + 1 + 279, len(lus)
     assert (gm.ETAPES["m2e_nsi"], "met:MET.51") in lus                   # L8 relue (11812)
     assert ("dn:licence:INFORMATIQUE", "met:MET.554") not in lus          # retiré (R1)
     assert (gm.ETAPES["doctorat"], "met:MET.880") in lus                  # L5 relue (11551)

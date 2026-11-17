@@ -1,0 +1,15 @@
+metier;verdict;motif;relu_par;relu_le;message
+MET.221;exclu;texte contradictoire dans la source : « à partir de 2175 euros brut par mois » puis « environ 1458 euros brut par mois » pour le même débutant;Jarvis;2026-11-16;ordre 2026-11-16-2350, validation des 4 exclusions (dans le doute, pas de chiffre)
+MET.889;exclu;deux montants sans statut distinct : « à partir de 1867 euros brut par mois, 1801 euros brut, hébergement et nourriture pris en charge »;Jarvis;2026-11-16;ordre 2026-11-16-2350, validation des 4 exclusions (dans le doute, pas de chiffre)
+MET.43;exclu;deux montants (2171 et 2196 euros) pour le même statut « certifié, l'année de titularisation »;Jarvis;2026-11-16;ordre 2026-11-16-2350, validation des 4 exclusions (dans le doute, pas de chiffre)
+MET.85;exclu;deux montants (2171 et 2196 euros) pour le même statut « professeur certifié, l'année de titularisation »;Jarvis;2026-11-16;ordre 2026-11-16-2350, validation des 4 exclusions (dans le doute, pas de chiffre)
+MET.110;garde;second montant = équivalent hebdomadaire du premier, dit par la source (« soit de 834 à 1047 euros par semaine »);Claudette 1;2026-11-17;relecture du détecteur, échantillon VM graine 20261117
+MET.122;garde;second montant = fin de carrière, statut distinct dit par la source;Claudette 1;2026-11-17;relecture du détecteur, échantillon VM graine 20261117
+MET.193;garde;second montant = équivalent hebdomadaire du premier (« soit 1124 euros bruts par semaine »);Claudette 1;2026-11-17;relecture du détecteur, échantillon VM graine 20261117
+MET.194;garde;second montant = équivalent hebdomadaire du premier (« soit 1094 euros / semaine »);Claudette 1;2026-11-17;relecture du détecteur, échantillon VM graine 20261117
+MET.315;garde;second montant = équivalent hebdomadaire du premier (« soit 1533 euros par semaine »);Claudette 1;2026-11-17;relecture du détecteur, échantillon VM graine 20261117
+MET.42;garde;montants de statuts distincts dits par la source (mensualisé en création, cachet de répétition, cachet de représentation);Claudette 1;2026-11-17;relecture du détecteur, échantillon VM graine 20261117
+MET.421;garde;second montant = équivalent hebdomadaire du premier (« soit 1124 euros brut par semaine »);Claudette 1;2026-11-17;relecture du détecteur, échantillon VM graine 20261117
+MET.69;garde;second montant = équivalent hebdomadaire du premier (« soit 947 euros par semaine »);Claudette 1;2026-11-17;relecture du détecteur, échantillon VM graine 20261117
+MET.834;garde;montants d'unités distinctes dits par la source (par jour de croisière, par mile de convoyage);Claudette 1;2026-11-17;relecture du détecteur, échantillon VM graine 20261117
+MET.941;garde;montants de prestations distinctes dits par la source (visite, conférence en salle, autres);Claudette 1;2026-11-17;relecture du détecteur, échantillon VM graine 20261117
