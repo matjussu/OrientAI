@@ -101,7 +101,7 @@ RAYON_COMMUNE_KM = 20.0
 # que l'élève demande (docs/couverture/p2/mesures/b240_appels_reels.json).
 AILLEURS_MAX = 5
 SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclue",   # licence pro à part (17/11)
-             "lp_trouvees_par_licence", "vide_avant_site", "lp_texte_non_lu",
+             "lp_trouvees_par_licence", "vide_avant_site", "lp_texte_non_lu", "insertion_sans_raison",
              "poursuites_sans_attribution",   # vague 2 : poursuites Onisep rendues sans attribution (src/v2/poursuites.py)
              "essentiel_tout", "definitions_supprimees", "intitule_sous_chaine", "ex_aequo_coupes", "libelles_absents",
              "appel_entier_refuse", "zone_ignoree", "portee_insertion_absente", "effectifs_juxtaposes",
@@ -2091,7 +2091,8 @@ class Outils:
         valeurs = _valeurs_structurees(fiche["formation"]["id"], gardees, self.libelles)
         if detail or "insertion" in gardees:
             for lg in fiche["insertion"]:
-                chiffres = _chiffres_insertion(lg)
+                master_du_fil = self.fil and fiche["formation"]["espace"] == "mm"
+                chiffres = _chiffres_insertion(lg, dire_sans_taux=not master_du_fil)
                 if chiffres:
                     ligne = (f"- Insertion ({lg['dispositif']}, promotion {lg['promotion']}, {lg['diplome']}, "
                              f"{lg['etablissement']}, {f._renvoi(sources, lg['source_id'])}) : " + " ; ".join(chiffres))
@@ -2609,19 +2610,51 @@ def _ancien_bts(relation: str | None, diplome: str | None) -> str | None:
     return diplome.split(" (", 1)[0]
 
 
-def _chiffres_insertion(lg: dict) -> list[str]:
+def _diplomes(n) -> str:
+    """« 1 diplômé », « 12 diplômés » (revue des 20 fiches du 17/11, Matteo 15637 : « 1 autres diplômés »)."""
+    return f"{_fr(n)} diplômé" + ("" if float(n) == 1 else "s")
+
+
+# Revue des 20 fiches du 17/11 (Matteo 15637) : une ligne InserSup sans aucun taux disait « diplômés sortis des études,
+# suivis à 12 mois 12 diplômés », sans dire pourquoi il n'y a pas de taux. Mesure du 17/11 sur les 1 018 lignes InserSup
+# des licences pro de la base du train : les 465 lignes sans taux ont toutes moins de 20 diplômés sortis, les 553 avec
+# taux en ont toutes 20 ou plus. La règle de diffusion du ministère n'a pas été lue dans sa documentation (supposée
+# d'après cette séparation) : la phrase dit le fait mesuré (moins de 20), pas une règle. Levier
+# ORIENTIA_SABOTAGE_V2=insertion_sans_raison.
+SEUIL_DIFFUSION_INSERSUP = 20
+
+
+def _raison_sans_taux(lg: dict) -> str | None:
+    if sabotage() == "insertion_sans_raison":
+        return None
+    if any(lg.get(col) is not None for col, _, u in INSERTION_RENDUE if u == "%"):
+        return None
+    e = lg.get("effectif_sortants")
+    if e is not None and e < SEUIL_DIFFUSION_INSERSUP:
+        return (f"taux non publié par le ministère : effectif trop faible ({_diplomes(e)} sortis des études, moins de "
+                f"{SEUIL_DIFFUSION_INSERSUP})")
+    return "taux non publié par le ministère"
+
+
+def _chiffres_insertion(lg: dict, dire_sans_taux: bool = True) -> list[str]:
     """Chiffres d'une ligne d'insertion. Sortants et poursuivants sont deux populations disjointes (contrat débouchés,
     population « hors poursuivants » ; Polytechnique : 22 sortants pour 521 poursuivants) : juxtaposés, le modèle
     écrivait « 36 sortis, dont 11 qui poursuivent » (3 réponses sur 3, results/demo/2026-10-04-reserve/LECTURE.md).
-    Libellé accepté par Matteo (11372)."""
+    Libellé accepté par Matteo (11372). `dire_sans_taux` : faux pour un master du fil, dont la portée le dit déjà
+    (« taux non diffusé par la source », `_portee_insertion_master`)."""
     paire = (lg.get("effectif_sortants") is not None and lg.get("effectif_poursuivants") is not None
              and sabotage() != "effectifs_juxtaposes")
     chiffres = [f"{lib} {_fr(lg[col])} {u}" for col, lib, u in INSERTION_RENDUE
                 if lg.get(col) is not None and not (paire and col in ("effectif_sortants", "effectif_poursuivants"))]
     if paire:
-        chiffres.append(f"{_fr(lg['effectif_sortants'])} diplômés sortis des études, sur lesquels porte le taux "
-                        f"d'emploi ; {_fr(lg['effectif_poursuivants'])} autres diplômés ont poursuivi leurs études et "
-                        "ne comptent pas dans ce taux")
+        p = lg["effectif_poursuivants"]
+        un = float(p) == 1
+        chiffres.append(f"{_diplomes(lg['effectif_sortants'])} sortis des études, sur lesquels porte le taux "
+                        f"d'emploi ; {_fr(p)} {'autre diplômé a' if un else 'autres diplômés ont'} poursuivi "
+                        f"{'ses' if un else 'leurs'} études et ne {'compte' if un else 'comptent'} pas dans ce taux")
+    raison = _raison_sans_taux(lg) if (chiffres and dire_sans_taux) else None
+    if raison:
+        chiffres.append(raison)
     return chiffres
 
 

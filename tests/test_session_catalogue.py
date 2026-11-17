@@ -259,11 +259,20 @@ def test_falsification_b445(levier, test, jeu_b445, monkeypatch):
 
 
 # T-CATALOGUE-RAISON : contrôle de la base, relu sur le catalogue précédent brut (pas sur la liste du correctif).
-def _base_raisons(tmp_path, raisons: dict[str, str]):
+PAGE_NEUVE = "formation nouvelle au catalogue 2026 : pas encore de session, donc pas de chiffres de candidats"
+
+
+def _base_raisons(tmp_path, raisons: dict[str, str], pages: dict[str, str] | None = None):
+    """`raisons` : raison du jeu Parcoursup par fiche ; `pages` : raison d'un chiffre de page publique de session 2025
+    (par défaut, la bonne raison pour chaque vraie nouvelle de `raisons`, c'est-à-dire hors du catalogue 2025)."""
     import sqlite3
     con = sqlite3.connect(tmp_path / "b.sqlite")
-    con.execute("CREATE TABLE valeur (id TEXT, session TEXT, statut TEXT, raison TEXT)")
-    con.executemany("INSERT INTO valeur VALUES (?, '2025', 'non_disponible', ?)", raisons.items())
+    con.execute("CREATE TABLE valeur (id TEXT, session TEXT, statut TEXT, raison TEXT, source_id TEXT)")
+    con.executemany("INSERT INTO valeur VALUES (?, '2025', 'non_disponible', ?, 'parcoursup_2025')", raisons.items())
+    if pages is None:
+        pages = {i: PAGE_NEUVE for i, r in raisons.items() if "nouvelle au catalogue" in r}
+    con.executemany("INSERT INTO valeur VALUES (?, '2025', 'non_disponible', ?, 'page_publique_parcoursup')",
+                    pages.items())
     return con
 
 
@@ -288,6 +297,27 @@ def test_controle_raison_rougit_sur_une_raison_fausse(monkeypatch, tmp_path):
     _catalogue_precedent(monkeypatch, tmp_path, {"psup:40", "psup:46"})
     con = _base_raisons(tmp_path, {"psup:40": NOUVELLE, "psup:46": NOUVELLE})      # le défaut trouvé le 17/11
     assert [f[0] for f in sc.controler_raisons(con)["T-CATALOGUE-RAISON"]] == ["psup:46"]
+
+
+def test_controle_raison_de_page_rougit_sur_page_non_relevee(monkeypatch, tmp_path):
+    """Revue des 20 fiches du 17/11 : une vraie nouvelle dite « page publique non relevée » sur sa session 2025."""
+    _catalogue_precedent(monkeypatch, tmp_path, {"psup:40", "psup:46"})
+    con = _base_raisons(tmp_path, {"psup:40": NOUVELLE, "psup:46": NON_PUBLIES}, {"psup:40": "page publique non relevée"})
+    assert [f[0] for f in sc.controler_raisons(con)["T-CATALOGUE-RAISON"]] == ["psup:40"]
+
+
+def test_controle_raison_de_page_garde_celle_d_une_non_publiee(monkeypatch, tmp_path):
+    """psup:46 existait en 2025 : « page publique non relevée » reste juste pour elle."""
+    _catalogue_precedent(monkeypatch, tmp_path, {"psup:40", "psup:46"})
+    con = _base_raisons(tmp_path, {"psup:40": NOUVELLE, "psup:46": NON_PUBLIES},
+                        {"psup:40": PAGE_NEUVE, "psup:46": "page publique non relevée"})
+    assert sc.controler_raisons(con) == {}
+
+
+def test_controle_raison_de_page_rougit_sans_chiffre_de_page(monkeypatch, tmp_path):
+    _catalogue_precedent(monkeypatch, tmp_path, {"psup:40"})
+    con = _base_raisons(tmp_path, {"psup:40": NOUVELLE}, {})
+    assert "T-CATALOGUE-RAISON" in sc.controler_raisons(con)
 
 
 def test_controle_raison_rougit_sur_zero_fiche(monkeypatch, tmp_path):
