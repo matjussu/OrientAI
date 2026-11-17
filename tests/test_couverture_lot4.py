@@ -145,7 +145,8 @@ def test_ciel_a_seul_a_un_principal_supplementaire():
     # Relecture L4, section 6 bis (13712) : une double relue garde ses deux principaux, sans le principal supplémentaire de
     # sa filière. Base P2 (7bcdbbe0b031, 29/10) : les 2 doubles Sciences et technologies / Musicologie.
     doubles = {x["id"] for x in _lire_domaines("doubles_licences.csv") if x["statut"] == "valide"}
-    assert sorted(toutes & doubles) == ["psup:19206", "psup:28459"]
+    # Train 1 (catalogue 2026, 17/11) : psup:19206 est sortie du catalogue 2026 ; la table garde sa ligne.
+    assert sorted(toutes & doubles) == ["psup:28459"]
     assert len(ciel) == 297 and ciel <= toutes and sup == toutes - doubles
     for (cles,) in con.execute("SELECT group_concat(cle) FROM (SELECT id, cle FROM rangement_lu WHERE role = "
                                "'principal' AND id IN (SELECT id FROM formation WHERE filiere = ?) ORDER BY id, ordre) "
@@ -181,10 +182,12 @@ def test_chaque_fiche_du_lot_atteint_un_metier():
                                       "l.regle_id = ? AND l.vers NOT LIKE 'dn:cs:%' " + hors_eco, (gm.REGLE_LOT4,))}
     par = dict(con.execute("SELECT filiere, count(*) FROM formation WHERE id IN (%s) GROUP BY filiere"
                            % ",".join("?" * len(avec)), sorted(avec)).fetchall())
-    assert len(fiches) == len(avec) == 977
-    assert par["Services informatiques aux organisations"] == 417 and par[CIEL_A] == 297
-    assert par["Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux"] == 162
-    assert par["Informatique"] + par["Réseaux et télécommunications"] + par["Science des données"] == 101
+    # Train 1 (catalogue 2026, mesuré le 17/11 contre la base v2t) : 977 -> 976 (99 fiches sorties, 98 neuves) ; SIO 417
+    # -> 409, CIEL A 297, CIEL B 162 -> 170, BUT info, R&T et science des données 101 -> 100.
+    assert len(fiches) == len(avec) == 976
+    assert par["Services informatiques aux organisations"] == 409 and par[CIEL_A] == 297
+    assert par["Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux"] == 170
+    assert par["Informatique"] + par["Réseaux et télécommunications"] + par["Science des données"] == 100
 
 
 @SANS_BASE
@@ -255,7 +258,12 @@ def test_chaque_option_et_parcours_garde_un_metier_et_les_rejetes_sont_injoignab
     # autres lignes relues gardent un métier.
     relecture = {x["formation_onisep"].split()[0]: x for x in csv.DictReader((RACINE / "docs/couverture/l1/relecture/4_metiers_par_specialite.csv").open(encoding="utf-8"), delimiter=";")}
     relues = [x for x in _lire("correspondance_for_lot4.csv") if x["statut"] == "valide"]
-    sans = {x["noeud"] for x in relues if not con.execute("SELECT 1 FROM metier_lu WHERE de = ?", (x["noeud"],)).fetchone()}
+    # Train 1 (catalogue 2026, 17/11) : une ligne relue dont le diplôme n'a plus de noeud en base (toutes ses formations
+    # sorties du catalogue : titres pro « Responsable en logistique AFTRAL » et « Chef de projets digitaux », DEUST
+    # « Production, contrôles et qualité des produits de santé ») n'a plus de métier à porter.
+    presents = {r[0] for r in con.execute("SELECT noeud_id FROM noeud")}
+    sans = {x["noeud"] for x in relues if x["noeud"] in presents
+            and not con.execute("SELECT 1 FROM metier_lu WHERE de = ?", (x["noeud"],)).fetchone()}
     attendus = {x["noeud"] for x in relues if x["message"] == "13645"
                 and relecture[x["FOR"]]["metiers"] == relecture[x["FOR"]]["sous_bac2"]}
     # Relecture L3 (13655, recopiée par le lot L4) : même règle, lue dans la section 5 de la relecture L3 par diplôme.
@@ -272,6 +280,9 @@ def test_chaque_option_et_parcours_garde_un_metier_et_les_rejetes_sont_injoignab
                      and relecture_p2[x["noeud"]]["metiers"] == relecture_p2[x["noeud"]]["sous_bac2"]}
     else:
         sans -= {x["noeud"] for x in relues if x["message"] == "13739"}
+    # Train 1 : les attendus dont le diplôme n'a plus de noeud (DEJEPS tennis, titre pro « Responsable en développement
+    # commercial et marketing ECORIS », sortis du catalogue 2026) sortent aussi de la comparaison.
+    attendus &= presents
     assert attendus and sans == attendus
     # Injoignables depuis les noeuds du lot 4 (informatique) ; depuis le lot 1 éco-gestion, MET.489 est atteint par une
     # mention éco relue en 13393, ce qui ne dit rien de ce rejet.
