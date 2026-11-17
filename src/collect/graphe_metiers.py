@@ -268,6 +268,8 @@ class ReferencesMetiers:
     ajouts: list[dict] = field(default_factory=list)
     # Vague métiers : textes de salaire relus après le détecteur (`salaires_relus.csv`, verdict garde ou exclu).
     salaires_relus: dict[str, dict] = field(default_factory=dict)
+    # Vague métiers, L3 : règle de statut des liens licence pro vers métier (`regle_licences_pro.csv`, Matteo 15603).
+    regle_lp: dict | None = None
 
     @classmethod
     def charger(cls) -> "ReferencesMetiers":
@@ -300,8 +302,15 @@ class ReferencesMetiers:
         r.ajouts = lire_csv(REFERENCES / "liens_metiers_ajoutes.csv")
         from src.collect import metiers_vm
         r.salaires_relus = metiers_vm.lire_relus(REFERENCES / "salaires_relus.csv")
+        (r.regle_lp,) = lire_csv(REFERENCES / "regle_licences_pro.csv")          # une seule règle, sinon refus
+        if None in r.regle_lp or None in r.regle_lp.values():                    # « ; » dans un champ : colonnes décalées
+            raise ValueError("regle_licences_pro.csv : ligne de largeur différente de l'en-tête")
+        for k in ("niveaux_rejetes", "niveaux_valides"):
+            r.regle_lp[k] = set(r.regle_lp[k].split("|"))
+        if r.regle_lp["niveaux_rejetes"] & r.regle_lp["niveaux_valides"]:
+            raise ValueError("regle_licences_pro.csv : un niveau dans les deux listes")
         for x in [*r.relecture.values(), *r.alias.values(), *r.etapes, *r.decides.values(), *r.noms,
-                  *r.sante.values(), *r.lot4_lignes, *r.ajouts]:
+                  *r.sante.values(), *r.lot4_lignes, *r.ajouts, r.regle_lp]:
             if x["statut"] == "valide" and (not x["relu_par"] or not x["relu_le"]):
                 raise ValueError(f"ligne valide sans relecteur ni date : {x}")
         return r
@@ -311,7 +320,7 @@ class ReferencesMetiers:
         return [REFERENCES / n for n in ("relecture_mentions.csv", "alias_mention_metier.csv", "etapes_relevees.csv",
                                          "liens_metiers_decides.csv", "noms_metiers_relus.csv",
                                          "correspondance_for_sante.csv", "correspondance_for_lot4.csv",
-                                         "liens_metiers_ajoutes.csv", "salaires_relus.csv")] \
+                                         "liens_metiers_ajoutes.csv", "salaires_relus.csv", "regle_licences_pro.csv")] \
             + sorted(PAGES.glob("*"))
 
 
@@ -327,6 +336,13 @@ def statut_lien_mention(refs: ReferencesMetiers, mention: str, alias: bool, meti
         return {"statut": "propose", "relu_par": None, "relu_le": None}
     if d is not None:
         return {"statut": d["statut"], "relu_par": d["relu_par"] or None, "relu_le": d["relu_le"] or None}
+    if mention.startswith("dn:lp:") and metier and refs.regle_lp and refs.regle_lp["statut"] == "valide":
+        # Vague métiers, L3 (Matteo 15603) : statut par le niveau d'accès de la fiche ; hors des deux listes, propose.
+        g = refs.regle_lp
+        niveau = ((fiches_brutes().get(metier.removeprefix("met:")) or {}).get("niveau_acces_min") or {}).get("libelle")
+        st = "rejete" if niveau in g["niveaux_rejetes"] else "valide" if niveau in g["niveaux_valides"] else None
+        if st:
+            return {"statut": st, "relu_par": g["relu_par"], "relu_le": g["relu_le"]}
     r = refs.relecture.get(mention)
     if r is None:
         return {"statut": "propose", "relu_par": None, "relu_le": None}
@@ -636,9 +652,12 @@ class Metiers:
             for x in sorted(self.par_for.get(fo, []), key=lambda y: y["identifiant"]):
                 met = self.noeud_metier(x["identifiant"])
                 st = statut_lien_mention(self.refs, noeud, False, met)
+                regle = self.refs.regle_lp
+                motif = (f"regle_licences_pro.csv:{regle['regle_id']} ({regle['note'].split(' ; ')[0]})"
+                         if st["statut"] != "propose" and (noeud, met) not in self.refs.decides else None)
                 self._lien(noeud, met, "accessible_avec", "onisep_formation_min_requise", source_id=SOURCE_FICHES,
                            preuve=f"{fo} « {self.s.for_libelle[fo]} » dans les formations minimales requises de "
-                                  f"{x['identifiant']} ; {JOINTURE_LP}{noeud}", **st)
+                                  f"{x['identifiant']} ; {JOINTURE_LP}{noeud}", motif=motif, **st)
                 self.comptes[f"vm_liens_lp_{st['statut']}"] += 1
 
     def vague_metiers(self) -> None:
@@ -959,6 +978,20 @@ def controler(con: sqlite3.Connection, refs: ReferencesMetiers | None = None) ->
     from src.collect import metiers_vm
     from src.collect.sources_officielles import chemin_verifie
     fautes.update(metiers_vm.controler(con, chemin_verifie(SOURCE_FICHES), refs.salaires_relus))
+    # L3 (Matteo 15603) : chaque lien licence pro vers métier porte le statut que la règle donne au niveau d'accès de la
+    # fiche, relu ici sur la table et le brut, sans passer par statut_lien_mention ; aucun ne reste propose.
+    l3 = []
+    g = refs.regle_lp
+    for de, vers, st, motif in q("SELECT de, vers, statut, motif FROM lien WHERE nature = 'accessible_avec' AND de "
+                                 "LIKE 'dn:lp:%'"):
+        if g is None or g["statut"] != "valide" or (de, vers) in refs.decides:
+            continue
+        niveau = ((fiches_brutes().get(vers.removeprefix("met:")) or {}).get("niveau_acces_min") or {}).get("libelle")
+        veut = ("rejete" if niveau in g["niveaux_rejetes"] else "valide" if niveau in g["niveaux_valides"]
+                else "niveau hors des listes de la règle")
+        if st != veut or not (motif or "").startswith(f"regle_licences_pro.csv:{g['regle_id']}"):
+            l3.append((de, vers, st, veut, niveau))
+    fautes["T-METIER-L3"] = l3[:5]
     return {k: v for k, v in fautes.items() if v}
 
 
@@ -1052,6 +1085,13 @@ def _saboter_vm(con: sqlite3.Connection, nom: str) -> None:
                          fait_id=f"{met}|{vm.IND_NON_RELIEES}|sabotage")
             con.execute(f"INSERT INTO fait ({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})",
                         [ligne[c] for c in cols])
+    elif nom == "metier_lp_regle_inversee":
+        # Un lien que la règle rejette (métier sous bac+2) passé valide, relecteur et motif gardés.
+        con.execute("UPDATE lien SET statut = 'valide' WHERE rowid = (SELECT min(rowid) FROM lien WHERE de LIKE "
+                    "'dn:lp:%' AND nature = 'accessible_avec' AND statut = 'rejete')")
+    elif nom == "metier_lp_propose_reste":
+        con.execute("UPDATE lien SET statut = 'propose', relu_par = NULL, relu_le = NULL, motif = NULL WHERE rowid = "
+                    "(SELECT min(rowid) FROM lien WHERE de LIKE 'dn:lp:%' AND nature = 'accessible_avec')")
     elif nom == "metier_lp_autre_for":
         # L3 : un lien licence pro vers métier dont la preuve cite la FOR d'une autre licence pro (jointure fausse).
         de, vers, preuve = un("SELECT de, vers, preuve FROM lien WHERE preuve LIKE ? ORDER BY de, vers",

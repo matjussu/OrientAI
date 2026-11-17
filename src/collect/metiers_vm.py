@@ -122,6 +122,8 @@ def lire_relus(chemin: Path = RELUS) -> dict[str, dict]:
         lignes = list(csv.DictReader(fh, delimiter=";"))
     out: dict[str, dict] = {}
     for x in lignes:
+        if None in x or None in x.values():           # un « ; » dans un champ décale les colonnes sans erreur
+            raise ValueError(f"salaires_relus.csv : ligne de largeur différente de l'en-tête {x}")
         if x["metier"] in out:
             raise ValueError(f"salaires_relus.csv : métier en double {x['metier']}")
         if x["verdict"] not in VERDICTS or not x["motif"] or not x["relu_par"] or not x["relu_le"]:

@@ -59,7 +59,9 @@ LIBELLES_RELIES = {"licence": "des licences", "master": "des masters", "doctorat
                    # Train P2 (B225) : formations spécifiques du lot L4, reliées après la relecture de Matteo.
                    "efts": "des diplômes du travail social", "dn_made": "des DN MADE", "dna": "des DNA",
                    "deust": "des DEUST", "dejeps": "des DEJEPS", "titre_pro": "des titres professionnels",
-                   "iep": "des IEP"}
+                   "iep": "des IEP",
+                   # Vague métiers, L3 (Matteo 15603, 17/11) : licences pro de la vague 2 reliées par la règle de niveau.
+                   "licence_pro": "des licences professionnelles"}
 SANS_METIER_DIRECT = "l'Onisep ne décrit pas de métier pour cette mention seule"
 METIER_PAS_RELIE = ("« {metier} » : je n'ai pas encore relié ce métier aux formations de ma base (sont reliés, après "
                     "relecture : {relies}).")

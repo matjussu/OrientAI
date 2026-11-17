@@ -54,6 +54,8 @@ CIBLES = {
     "metier_citee_inventee": "T-METIER-CITEES",
     "metier_citee_rejetee": "T-METIER-REJET-CACHE",
     "metier_lp_autre_for": "T-METIER-EXACT",
+    "metier_lp_regle_inversee": "T-METIER-L3",                 # règle de Matteo 15603
+    "metier_lp_propose_reste": "T-METIER-L3",
     "metier_source_fermee": "T-METIER-LICENCE",
     "metier_statut_expose": "T-METIER-STATUT",
     "metier_decision_orpheline": "T-METIER-DECIDE",
@@ -183,7 +185,9 @@ def test_seul_ce_qui_est_relu_est_lisible():
     assert lus == valides
     # Relecture P2 (13739, Base P2 (7bcdbbe0b031, 29/10, B246)) : + 110 liens des formations Onisep des spécifiques (B225, onisep_formation_min_requise)
     # et + 1 lien du CRPE vers professeur des écoles (B201, L10).
-    assert len(lus) == 597 + 211 + 590 + 315 + 110 + 1, len(lus)
+    # Vague métiers, L3 (Matteo 15603, règle + tirage de 20, 17/11) : + 279 liens licence pro validés (66 rejetés),
+    # mesure du 17/11 sur la base VM base_vm4.
+    assert len(lus) == 597 + 211 + 590 + 315 + 110 + 1 + 279, len(lus)
     assert (gm.ETAPES["m2e_nsi"], "met:MET.51") in lus                   # L8 relue (11812)
     assert ("dn:licence:INFORMATIQUE", "met:MET.554") not in lus          # retiré (R1)
     assert (gm.ETAPES["doctorat"], "met:MET.880") in lus                  # L5 relue (11551)
