@@ -87,6 +87,22 @@ brouillon. Version servie : **v2w** (inchangée), empreintes d'`ATTENDU_V2W` (`s
    train et **absente de la base v2t servie** (licence pro `univ:s8949965feaf`, PASS de Chalon `psup:52262`, salaire du
    métier « chef/fe d'exploitation des remontées mécaniques ») : un témoin vert ne peut venir que du train.
 
+**Joués le 17/11/2026 sur la tête 585f72a0bfef5a520800ad9ca6730d57eaf9d855** (go de Jarvis du 17/11, section 3) :
+
+1. Suite complète, réseau coupé (`unshare -rn`), sous le verrou et `garde.sh`, base du train liée, catalogue lu dans la
+   base (`ORIENTIA_CATALOGUE_DIR`), en 30 tranches et `test_v2_lotC` à part : **6 343 réussis**, 63 ignorés, 1 xfail,
+   8 échecs, tous d'environnement : 7 tests qui servent un serveur local (`test_flux_scaleway`, `test_fumee_v2`), que
+   `unshare -rn` coupe, rejoués sans lui : 25 sur 25 verts avec `test_hors_ligne` ; `test_etat_hors_depot` : `data/etat`
+   du worktree est un lien vers un autre worktree. Avant : 58 échecs sur la même base ; 52 venaient de la base (attentes
+   recalées une à une, écart nommé par le catalogue 2026), 3 défauts de code corrigés (catalogue lu dans
+   l'environnement du relecteur, schéma de la route de recherche, cartes du juge), B469 et B470 au backlog.
+2. Empreintes sur `git archive` de la tête : src_v2_sha 370fa0340033, prompt b76f2e49189e, corpus 7f55d16cf496 ; égales
+   à `ATTENDU_V2W` et au canary.
+3. Démarrage réseau coupé : v2w démarre sur la base du train ; refus sur la base v2t.
+4. Image : `docs/catalogue/train1/temoin_image.txt` (empreintes du train servies dans le conteneur, contre-témoin v2t
+   refusé) ; image retirée ensuite.
+5 et 6. Comme écrit plus haut (porte à sec : 4 écarts sur la prod ; accès des 3 témoins).
+
 **STOP ICI** : rapport à Jarvis ; la section 4 attend le go de Matteo.
 
 ## 4. Base sur le volume (aucun déploiement)
