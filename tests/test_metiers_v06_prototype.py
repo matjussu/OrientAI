@@ -58,7 +58,10 @@ def test_identifiants_distincts_et_stables(con):
     # 22/10, base 3bf1c42f6f27) : + 37 m-. Aucun id de prod (8f1827b322de) retiré ni changé, mesuré le 22/10 sur 83e045a43393 et 3bf1c42f6f27.
     # Base P2 (7bcdbbe0b031, 29/10, B246) : 6 653, une clé par enregistrement des vues (1 824 m-, 3 465 c-, 1 311 f-, 49 e- + 4 groupes), identique sur
     # la base du 28/10 (80174b854543). La stabilité des ids de prod n'est pas re-mesurée ici (base L3 absente).
-    assert len(ids) == 6653
+    # Vague métiers (17/11, ordre 2026-11-16-2350) : 10 018 = 6 653 + 3 365 f- (885 salaires, 852 textes marché, 931 listes
+    # de formations non reliées, niveau des 417 métiers neufs, voie d'accès de 280 d'entre eux). Mesuré sur la base VM
+    # 0397e8be8489 contre la référence construite sur git archive de cd12b036 : 0 id retiré, 0 changé.
+    assert len(ids) == 10018
     assert mt.ident("m", "dn:master:ACTUARIAT|met:MET.x|accessible_avec") == mt.ident(
         "m", "dn:master:ACTUARIAT|met:MET.x|accessible_avec")
 

@@ -816,7 +816,8 @@ def _proches(t: TableNoms, nom: str) -> list[str]:
     for f, noeuds in t.porteurs.items():
         if _contient(cles, f):
             out |= noeuds
-    return sorted(out, key=lambda n: t.libelle[n])
+    # Vague métiers : la phrase dit « Métiers reliés » ; un métier sans lien n'y entre pas (comme avant la vague).
+    return sorted((n for n in out if t.est_relie(n)), key=lambda n: t.libelle[n])
 
 
 def _par_libelle(t: TableNoms, noeud: str, nom: str) -> bool:
@@ -861,8 +862,10 @@ def vers_parcours(con, table: TableNoms, metier: str, niveau_eleve: str | None =
                         for x in proches[:MAX_CANDIDATS]],
                       *([f"(et {reste} autres)"] if reste > 0 else []), RAPPELER]
             return "\n".join(lignes), _meta(con, [], False, candidats=[table.libelle[x] for x in proches])
-        flous = difflib.get_close_matches(norme_libelle(metier), list(table.porteurs), n=5, cutoff=0.6)
-        noms = list(dict.fromkeys(table.libelle[n] for f in flous for n in sorted(table.porteurs[f])))
+        relies = [f for f, ns in table.porteurs.items() if any(table.est_relie(n) for n in ns)]
+        flous = difflib.get_close_matches(norme_libelle(metier), relies, n=5, cutoff=0.6)
+        noms = list(dict.fromkeys(table.libelle[n] for f in flous for n in sorted(table.porteurs[f])
+                                  if table.est_relie(n)))
         suite = f" Métiers proches que je connais : {noms}." if noms else ""
         phrase_relies(con)
         return METIER_SANS_FORMATION.format(metier=metier) + suite, _meta(con, [], False,
@@ -1265,11 +1268,12 @@ def _faits_enr(con, portee: str, metier_url: str | None = None) -> list[dict]:
         if relation == "remuneration" and _sabotage() != "metiers_sans_valeurs":
             e["valeurs"] = [{"valeur": c.value, "unite": c.unit, "id": i, "cle": "etape_remuneration",
                              "source_id": sid} for c in extract_claims(val)]
-        if relation in ("salaire", "marche") and _sabotage() != "metiers_sans_valeurs":
-            # Vague métiers : les montants du texte cité, adossés par construction au contrôle des chiffres.
-            e["valeurs"] = [{"valeur": c.value, "unite": c.unit, "id": i, "cle": ind, "source_id": sid}
-                            for c in extract_claims(val.replace("\u202f", " "))]
+        if relation in ("salaire", "marche"):
             e["millesime"] = millesime
+            if _sabotage() != "metiers_sans_valeurs":
+                # Vague métiers : les montants du texte cité, adossés par construction au contrôle des chiffres.
+                e["valeurs"] = [{"valeur": c.value, "unite": c.unit, "id": i, "cle": ind, "source_id": sid}
+                                for c in extract_claims(val.replace("\u202f", " "))]
         out.append(e)
     return out
 
