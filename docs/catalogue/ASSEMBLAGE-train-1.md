@@ -1,6 +1,6 @@
 # Train 1 : plan d'assemblage (préparé le 17/11/2026, nuit)
 
-Ordre 2026-11-16-1340, train 1 du 04 au 09/12 (plafond) : catalogue 2026, métiers, milieu des études. Rien en prod sans
+Ordre 2026-11-16-1340, train 1 du 04 au 09/12 (plafond) : catalogue 2026, métiers, entrées en cours d'études et licences pro. Rien en prod sans
 go de Matteo relayé par Jarvis ; aucune modification de la base servie. Ce plan dit quoi assembler, dans quel ordre, et
 où sont les pièges déjà mesurés. Il ne contient aucun geste fait.
 
@@ -8,7 +8,7 @@ où sont les pièges déjà mesurés. Il ne contient aucun geste fait.
 
 | Pièce | Branche, tête | Contenu | Part avec |
 |---|---|---|---|
-| Milieu des études (V2) | `feat/v2-milieu-des-etudes`, cd12b036 puis c420980b et les commits B445 | 1 086 licences pro et 181 M2 neuves, poursuites Onisep (v2x, 632 liens) | sa base |
+| Entrées en cours d'études et licences pro (V2) | `feat/v2-milieu-des-etudes`, cd12b036 puis c420980b et les commits B445 | 1 086 licences pro et 181 M2 neuves, poursuites Onisep (v2x, 632 liens) | sa base |
 | Étape C en deux processus | même branche, c420980b | `--sans-controles`, `--controler-seulement` (`docs/catalogue/processus-a-part/MESURE.md`) | rien (outil) |
 | B445, catalogue 2026 | même branche, commits du 17/11 | classeur élargi, table de classement, raison des chiffres non publiés + T-CATALOGUE-RAISON, LPE en enseignement, 82 spécialités en non précisé, 60 doubles relus (`docs/catalogue/b445/LECTURE-B445.md`) | la base du catalogue |
 | Vague métiers (VM) | `feat/vague-metiers`, 98298404 et 6700988d (Claudette 1), partie de cd12b036 | salaires et marché du travail Onisep, 1 124 métiers lisibles | **base ET moteur VM ensemble** (`docs/metiers/vm/CONCEPTION-VM.md`, section 10 : l'ancien moteur lève KeyError `marche_travail_onisep` sur la base VM) |

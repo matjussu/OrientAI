@@ -1,4 +1,7 @@
-# Vague 2 : le milieu des études (L2, L3, licence pro, M2) et les poursuites nationales, conception
+# Vague 2 : entrées en cours d'études et licences pro (L2, L3, licence pro, M2) et poursuites nationales, conception
+
+Libellé du lot changé le 17/11 à la demande de Matteo (15610) : une licence pro est une licence à part, pas une année du
+milieu d'une licence. Le nom de la branche et de ce fichier ne changent pas (cités ailleurs).
 
 Ordre 2026-11-16-1340 (périmètre C, Matteo 15538). Claudette 2, 16/11/2026. **Relue par Jarvis le 16/11 : choix 1 = A
 (tranché par Jarvis par délégation, signalé à Matteo au récap du soir, renversable), choix 2 = A ; go construction.**

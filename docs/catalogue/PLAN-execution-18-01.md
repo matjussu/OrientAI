@@ -30,7 +30,7 @@ Les écoles privées passent en dernier ; ce sont elles qui glissent si un train
 | Lot | Contenu | Qui | Début | Fin visée | Dépend de |
 |---|---|---|---|---|---|
 | V1a | Répétition générale sur le catalogue 2026 : module `session_catalogue`, chaîne branchée, base à blanc, témoin, test d'accès, éclaireur | Claudette 2 | 16/11 | 24/11 | rien |
-| V2 | Milieu des études : L2, L3, licences pro, M2 (existence par SISE, insertion par InserSup), poursuites nationales (Onisep fiches formations) ; sans capacités | Claudette 2 | 24/11 | 04/12 | V1a (chaîne) |
+| V2 | Entrées en cours d'études et licences pro : L2, L3, licences pro (formations à part entière), M2 (existence par SISE, insertion par InserSup), poursuites nationales (Onisep fiches formations) ; sans capacités | Claudette 2 | 24/11 | 04/12 | V1a (chaîne) |
 | VM | Métiers : 431 métiers Onisep manquants, sens « je veux devenir X » par les formations minimales requises, salaires de début (texte Onisep relu, « selon l'Onisep ») | Claudette 1 | ~20/11 (sa fin d'ordre) | 04/12 | rien côté base ; moteur `metiers` |
 | P1 | **Train 1** : base du catalogue 2026 + VM + V2, recette, procédure de prod | les deux | 04/12 | 09/12 (prod sur go) | V1a, V2, VM |
 | V3a | Prépas des autres filières (SCEI : PC, PT, TSI, BCPST ; BCE si sourçable) | Claudette 1 | 07/12 | 11/12 | rien (fichier à plat du moteur) |
