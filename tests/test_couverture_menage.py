@@ -218,7 +218,7 @@ def test_c5_levier_types_figes(v2i, levier):
 def _hors_filtre(calcules: dict[str, str]) -> set[str]:
     # La version recettée, v2s (types du lot L4) ; v2n jusqu'à P1. Base P2 (7bcdbbe0b031, 29/10, B246) : avec les types de la v2n, 940 fiches reliées
     # du lot L4 (EFTS 450, DN MADE 330, DEUST 100, DNA 57, DEJEPS 3) seraient hors d'atteinte ; avec ceux de la v2s, 0.
-    filtrables = set(get_args(o.TypeFormationL4))
+    filtrables = set(get_args(o.TypeFormationLP))     # v2w (17/11) : avec le type calculé licence_pro
     stockes = {x for t in filtrables if t not in calcules for x in bc.DEPLIAGE_TYPES.get(t, (t,))}
     conds = [f"f.type IN ({','.join('?' * len(stockes))})", "f.espace = 'mm'"] + \
         [c for t, c in calcules.items() if t in filtrables]
@@ -234,7 +234,9 @@ def test_c6_fiches_reliees_atteignables():
 
 
 def test_c6_temoin_sans_type_calcule():
-    assert len(_hors_filtre({}) - EXCEPTIONS_TYPE_RELIE) == 768     # Base P2 (7bcdbbe0b031, 29/10, B246) : 568 CS + 200 DCG (282 sur L3 : 82 + 200)
+    # Base du train 1 (17/11, feat/train-1, base refusée par le seul T-DERIVE) : 1 088 licences pro + 619 CS + 195 DCG.
+    # Avant : 768 sur la base P2 (7bcdbbe0b031, 29/10, B246) : 568 CS + 200 DCG (282 sur L3 : 82 + 200).
+    assert len(_hors_filtre({}) - EXCEPTIONS_TYPE_RELIE) == 1902
 
 
 # ── C9 (T3) : refus générique de metiers avec les diplômes proches ────────────────────────
