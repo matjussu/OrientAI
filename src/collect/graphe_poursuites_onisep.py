@@ -93,6 +93,9 @@ class PoursuitesOnisep:
             self.g.ajouter_identifiant(noeud, "mention_officielle_norme", mention, "sise_diplomes_2024_25")
             for fid in sorted(ids):
                 self.g.ajouter_lien(fid, noeud, REGLE_LP, version_lp, preuve=f"mention normée = {mention}")
+                # Vague métiers (B451, relevé par Claudette 2 sur feat/train-1 le 17/11) : sans source, `lien_lu` (jointure
+                # sur `source`) écartait ces 1 086 liens sans erreur, et `metiers(id=...)` ne trouvait pas le diplôme.
+                self.g.lien[(fid, noeud, "releve_de")]["source_id"] = "sise_diplomes_2024_25"
         par_for: dict[str, list[str]] = defaultdict(list)
         for (noeud, systeme, valeur) in self.g.identifiant:
             if systeme == "onisep_for" and noeud.startswith("dn:"):

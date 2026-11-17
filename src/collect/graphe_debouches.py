@@ -134,6 +134,7 @@ SABOTAGES = {
     "metier_lp_autre_for": "T-METIER-EXACT : un lien licence pro vers métier par la FOR d'une autre licence pro",
     "metier_lp_regle_inversee": "T-METIER-L3 : un lien licence pro vers un métier sous bac+2 passé valide",
     "metier_lp_propose_reste": "T-METIER-L3 : un lien licence pro resté propose malgré la règle de Matteo",
+    "metier_vue_source_nulle": "T-VUE-PROJECTION : des liens releve_de sans source, écartés par lien_lu sans erreur",
     "metier_source_fermee": "T-METIER-LICENCE : la source des fiches « non établie » rendue par metier_lu",
     "metier_statut_expose": "T-METIER-STATUT : metier_lu et etape_lue rendent aussi les liens propose",
     "metier_decision_orpheline": "T-METIER-DECIDE : une décision de Matteo qui ne désigne plus aucun lien construit",

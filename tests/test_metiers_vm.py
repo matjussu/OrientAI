@@ -174,3 +174,75 @@ def test_lexique_c5_borne_aux_metiers_relies():
         lex = mt.lexique(con, t)
         assert lex and all(t.est_relie(n) for n, _ in lex.values())
         assert "BOULANGER" not in lex
+
+
+# ── B451 (17/11) : les licences pro reliées par la règle de Matteo 15603, atteintes par le diplôme ───────────────────
+MENTION_LP = "licence pro mention métiers de l'informatique : applications web"
+NOEUD_LP = "dn:lp:METIERS DE L INFORMATIQUE APPLICATIONS WEB"
+
+
+def _relie_lp() -> bool:
+    if not _base_vm():
+        return False
+    with sqlite3.connect(f"file:{BASE_VM}?mode=ro", uri=True) as con:
+        return con.execute("SELECT 1 FROM metier_lu WHERE de = ? LIMIT 1", (NOEUD_LP,)).fetchone() is not None
+
+
+SANS_LP = pytest.mark.skipif(not _relie_lp(), reason="base sans licence pro reliée (règle de Matteo 15603)")
+
+
+@SANS_LP
+def test_licence_pro_par_sa_mention(outils_vm, monkeypatch):
+    r = outils_vm.executer("metiers", {"mention": MENTION_LP})
+    assert not r.erreur and r.meta["nb"] > 0, r.texte
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "lp_mention_ignoree")          # levier : la lecture d'avant
+    assert outils_vm.executer("metiers", {"mention": MENTION_LP}).erreur
+
+
+@SANS_LP
+def test_licence_pro_par_sa_fiche(outils_vm):
+    """Une fiche licence pro née de SISE atteint ses métiers par son diplôme : le lien releve_de porte une source et
+    `lien_lu` le projette (le défaut du 17/11 : 1 086 liens sans source, « Pas de métiers »)."""
+    with sqlite3.connect(f"file:{BASE_VM}?mode=ro", uri=True) as con:
+        (fid,) = con.execute("SELECT de FROM lien WHERE vers = ? AND nature = 'releve_de' ORDER BY de LIMIT 1",
+                             (NOEUD_LP,)).fetchone()
+        assert con.execute("SELECT 1 FROM lien_lu WHERE de = ? AND vers = ?", (fid, NOEUD_LP)).fetchone()
+    r = outils_vm.executer("metiers", {"id": fid})
+    assert not r.erreur and r.meta["nb"] > 0 and "Pas de métiers" not in r.texte, r.texte
+
+
+@SANS_LP
+def test_chaque_type_de_diplome_par_sa_fiche_et_par_son_libelle(outils_vm, monkeypatch):
+    """Relecture du 17/11 : toutes les entrées de l'outil, pour chaque type de diplôme relié (mesure du 17/11 : 16 types,
+    6 refusés par leur libellé avant `_libelle_exact`, la licence pro refusée par sa fiche et sa mention avant B451)."""
+    con = outils_vm.base.con
+    types = con.execute("""SELECT n.type_formation, min(lu.de) FROM metier_lu lu JOIN noeud n ON n.noeud_id = lu.de
+                           WHERE n.type_noeud = 'diplome_national' GROUP BY 1 ORDER BY 1""").fetchall()
+    assert len(types) >= 16
+
+    def rouges() -> list:
+        out = []
+        for typ, dn in types:
+            lib = con.execute("SELECT libelle FROM noeud WHERE noeud_id = ?", (dn,)).fetchone()[0]
+            (fiche,) = con.execute("SELECT de FROM lien_lu WHERE vers = ? AND nature = 'releve_de' ORDER BY de LIMIT 1",
+                                   (dn,)).fetchone() or (None,)
+            mention = f"{typ} {lib}" if typ in ("licence", "master") else lib
+            for kw in ({"id": fiche}, {"mention": mention}):
+                r = outils_vm.executer("metiers", kw) if all(kw.values()) else None
+                if r is None or r.erreur or not (r.meta or {}).get("nb"):
+                    out.append((typ, kw))
+        return out
+
+    assert rouges() == []
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "libelle_exact_ignore")
+    assert {t for t, _ in rouges()} == {"dejeps", "deust", "dn_made", "dna", "efts", "titre_pro"}
+
+
+@SANS_LP
+def test_liste_d_un_diplome_dit_vrai_sur_les_salaires(outils_vm, monkeypatch):
+    """Relecture du 17/11 (C6) : « pas de chiffre officiel de salaire pour ces métiers » était faux sur le BTS SIO."""
+    r = outils_vm.executer("metiers", {"mention": "BTS services informatiques aux organisations"})
+    assert "l'Onisep en donne un pour" in r.texte and "pas de chiffre officiel de salaire" not in r.texte
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "vm_sans_textes")
+    assert "pas de chiffre officiel de salaire" in outils_vm.executer(
+        "metiers", {"mention": "BTS services informatiques aux organisations"}).texte

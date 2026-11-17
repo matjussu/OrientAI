@@ -992,7 +992,38 @@ def controler(con: sqlite3.Connection, refs: ReferencesMetiers | None = None) ->
         if st != veut or not (motif or "").startswith(f"regle_licences_pro.csv:{g['regle_id']}"):
             l3.append((de, vers, st, veut, niveau))
     fautes["T-METIER-L3"] = l3[:5]
+    fautes["T-VUE-PROJECTION"] = projection_des_vues(con)[:5]
     return {k: v for k, v in fautes.items() if v}
+
+
+# Natures que `lien_lu` projette (graphe_fil_maths.vue_lien) et statuts exposés : recopiés ici pour que le contrôle ne
+# lise pas la définition de la vue qu'il contrôle.
+NATURES_LIEN_LU = ("compatible_reglementaire", "mene_a_observe", "mene_a_reglementaire", "alimente")
+
+
+def projection_des_vues(con: sqlite3.Connection) -> list[tuple]:
+    """T-VUE-PROJECTION (B451, 17/11) : tout lien exposé de la table `lien` d'une nature que lit le moteur est projeté par
+    sa vue (`lien_lu`, `metier_lu`), sauf si sa source existe et que sa licence n'est pas exposée (exclusion voulue). Un
+    lien sans source, ou dont la source manque à la table `source`, est une absence muette : faute."""
+    from src.collect.graphe_debouches import LICENCES_EXPOSEES
+    q = lambda sql, *a: {tuple(r) for r in con.execute(sql, a).fetchall()}  # noqa: E731
+    licences = dict(con.execute("SELECT source_id, licence_statut FROM source").fetchall())
+    expose = ", ".join(repr(s) for s in EXPOSES)
+    attendus = q(f"""SELECT l.de, l.vers, l.nature, l.source_id FROM lien l JOIN noeud v ON v.noeud_id = l.vers
+        WHERE l.statut IN ({expose}) AND (l.nature IN ({', '.join(repr(n) for n in NATURES_LIEN_LU)})
+              OR (l.nature = 'releve_de' AND v.type_noeud = 'diplome_national'))""")
+    lus = q("SELECT de, vers, nature FROM lien_lu")
+    metier_att = q(f"""SELECT l.de, l.vers, 'accessible_avec', l.source_id FROM lien l JOIN noeud v ON v.noeud_id = l.vers
+        WHERE l.nature = 'accessible_avec' AND v.type_noeud = 'metier' AND l.statut IN ({expose})""")
+    lus |= q("SELECT de, metier, 'accessible_avec' FROM metier_lu")
+    fautes = []
+    for de, vers, nature, sid in sorted(attendus | metier_att):
+        if (de, vers, nature) in lus:
+            continue
+        if sid in licences and licences[sid] not in LICENCES_EXPOSEES:
+            continue                                   # source fermée : exclusion voulue (P8)
+        fautes.append((de, vers, nature, sid or "sans source"))
+    return fautes
 
 
 def decisions_sans_objet(con: sqlite3.Connection, refs) -> set:
@@ -1085,6 +1116,11 @@ def _saboter_vm(con: sqlite3.Connection, nom: str) -> None:
                          fait_id=f"{met}|{vm.IND_NON_RELIEES}|sabotage")
             con.execute(f"INSERT INTO fait ({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})",
                         [ligne[c] for c in cols])
+    elif nom == "metier_vue_source_nulle":
+        # Le défaut du 17/11 (B451) : des liens releve_de vers un diplôme sans source ; lien_lu les écarte sans erreur.
+        con.execute("UPDATE lien SET source_id = NULL WHERE rowid IN (SELECT l.rowid FROM lien l JOIN noeud v ON "
+                    "v.noeud_id = l.vers WHERE l.nature = 'releve_de' AND v.type_noeud = 'diplome_national' "
+                    "ORDER BY l.de, l.vers LIMIT 3)")
     elif nom == "metier_lp_regle_inversee":
         # Un lien que la règle rejette (métier sous bac+2) passé valide, relecteur et motif gardés.
         con.execute("UPDATE lien SET statut = 'valide' WHERE rowid = (SELECT min(rowid) FROM lien WHERE de LIKE "
@@ -1131,7 +1167,7 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
         con.execute("INSERT INTO fait (fait_id, portee, indicateur, famille, valeur_num, unite, millesime, source_id, "
                     "origine, statistique, courant) VALUES (?, ?, 'salaire_median_net', 'insertion', 2100, "
                     "'eur_net_mensuel', '2024', 'insersup', 'sabotage', 'mediane', 1)", (f"{met}|salaire|sabotage", met))
-    elif nom.startswith(("metier_salaire_", "metier_marche_", "metier_citee_", "metier_lp_")):
+    elif nom.startswith(("metier_salaire_", "metier_marche_", "metier_citee_", "metier_lp_", "metier_vue_")):
         _saboter_vm(con, nom)
     elif nom == "metier_source_fermee":
         # La source des fiches passe « non établie », un lien relu reste lisible, et la vue ne filtre plus la licence.
