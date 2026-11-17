@@ -269,7 +269,9 @@ ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "9cf685c8525a"}
 # references_metiers de meta, fichier 0cf2d76283bc, canonique inchangée 03cf2b976d58 ; lire_fiche identique sur 3 490
 # fiches (une sur dix, témoin : 73 écarts avec le moteur de 66c237ac). Locale jusqu'au go de Matteo pour le train (volume
 # et ORIENTIA_BASE_C_PATH avec le déploiement, jamais avant).
-ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "370fa0340033", "prompt_fichier_sha": "b76f2e49189e",
+# Relecture de l'affichage de la prod (ordre 2026-11-17-2011, PR moteur) : src_v2_sha 4a6533353fc4 relevé sur git
+# archive de 05444dfe (avant 370fa0340033, train 1) ; base, prompt et corpus inchangés.
+ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "4a6533353fc4", "prompt_fichier_sha": "b76f2e49189e",
                "corpus_sha": "7f55d16cf496", "base_sha256": "0cf2d76283bc60759456450a7cb7134b4e0ec9afe8d7aa4b9639a2054454d03c"}
 ATTENDU = ATTENDU_V2W   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code

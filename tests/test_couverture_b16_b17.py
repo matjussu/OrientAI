@@ -115,7 +115,7 @@ def test_cs_cybersecurite_atteint_ses_deux_metiers_et_dit_ce_qu_il_est():
 def test_cs_sno_atteint_seulement_la_maintenance_et_dit_sa_duree():
     t = fiche(lecture(), "psup:33625")
     assert "technicien/ne de maintenance en informatique" in t and "installateur" not in t
-    assert "1 an (32 formations), 2 ans (1 formation)" in t
+    assert "durée habituelle : 1 an (la plus fréquente" in t      # M12b (relecture de la prod) : plus la répartition
 
 
 @SANS_BASE
@@ -346,7 +346,7 @@ def test_b1b_cs_par_son_sigle():
     assert mt.cs_demande(con, "CS services numériques aux organisations")[0] == [
         "dn:cs:SERVICES NUMERIQUES AUX ORGANISATIONS"]
     assert "technicien/ne de maintenance en informatique" in texte
-    assert "durée : 1 an (32 formations), 2 ans (1 formation)" in texte
+    assert "durée habituelle : 1 an (la plus fréquente" in texte   # M12b (relecture de la prod)
 
 
 @SANS_BASE
