@@ -250,3 +250,22 @@ identifiants d'enregistrement (10 018, mesuré : 0 retiré, 0 changé).
   verts sur 122 avant le report d'empreinte, puis verts.
 - Défaut trouvé avant la construction : un « ; » dans le texte de la règle décalait les colonnes du CSV sans erreur
   (simulation : 345 propose au lieu de 279/66) ; garde de largeur ajoutée aux tables de la vague.
+
+## 14. B451 : licences pro invisibles par le diplôme (17/11, relevé sur feat/train-1)
+
+- Mesuré sur `base_vm4` : `metier_lu` projetait bien les 279 liens (entrée par le métier juste) ; mais les 1 086 liens
+  `releve_de` fiche licence pro vers `dn:lp` (vague 2, `graphe_poursuites_onisep.py`) n'avaient pas de source, et
+  `lien_lu` (jointure sur `source`) les écartait sans erreur : `metiers(id=<fiche LP>)` rendait « Pas de métiers », le
+  compte côté métier « 0 formation ». L'outil ne lisait pas non plus « licence pro mention X ».
+- Pourquoi mes preuves ne l'ont pas vu : le témoin « ajouts seuls » compare des tables, pas ce que les vues projettent ;
+  le test d'accès ne jouait que l'entrée par le métier, celle que j'avais construite, pas les entrées que la décision
+  de Matteo ouvrait (fiche et mention de licence pro).
+- Correctifs : source SISE sur ces liens ; contrôle T-VUE-PROJECTION (table contre vues, pour chaque nature lue ;
+  1 086 fautes sur la base fautive, rien d'autre) ; lecture de « licence pro » ; compte et libellé côté métier justes ;
+  phrase de salaire vraie en mode liste (C6) ; libellé exact des diplômes du lot L4 (B456, défaut de prod trouvé par
+  le test de toutes les entrées). src_v2_sha 5efb98b79aaa.
+- Témoin `vm4` (reconstruite sur git archive de 42a33c37, après une suppression prématurée de ma part) -> `vm5` : seule
+  `source_id` des 1 086 liens change, et `meta`. 29 leviers rougis, base verte avant. Test d'accès de toutes les
+  entrées : 16 types x 2 entrées, 0 rouge.
+- Ouvert, à l'assemblage du train 1 (B457) : les 1 086 fiches licence pro, désormais reliées, ne sont atteintes par
+  aucun type filtrable de `chercher_formations` (C6 rouge, masqué jusqu'ici par le défaut de source).
