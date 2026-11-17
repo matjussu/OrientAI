@@ -15,6 +15,7 @@ autre formation, d'un autre lieu ou d'une moyenne.
 """
 from __future__ import annotations
 
+import os
 import re
 import unicodedata
 from collections import defaultdict
@@ -170,6 +171,10 @@ def _valeur_vide() -> dict:
     }
 
 
+# Même motif que graphe_domaines.EST_DOUBLE (doubles licences et doubles diplômes).
+EST_DOUBLE = re.compile(r"\bdouble[- ](licence|dipl[ôo]me)\b", re.I)
+
+
 # ── attribution ────────────────────────────────────────────────────────────────────────────
 class CalculCout:
     """Coût d'une fiche. `lignes_onisep` : lignes du CSV Idéo-Actions (dict par colonne)."""
@@ -193,6 +198,15 @@ class CalculCout:
         fili = fiche.get("fili_code")
         valeur = _valeur_vide() | {"annee_tarif": ANNEE_UNIVERSITAIRE}
         if fili in FILIERES_CYCLE_LICENCE or fiche.get("type_formation") in TYPES_CYCLE_LICENCE:
+            # B3 de la revue d'affichage du 17/11 (défaut aussi en prod : 345 doubles diplômes à 178 euros, le bachelor
+            # Sciences Po affichant de 0 à 14 900 euros par an) : le barème national ne vaut que pour la licence, pas pour
+            # le second diplôme d'un double diplôme. Levier ORIENTIA_SABOTAGE_COUTS=double_bareme.
+            nom = " ".join(x for x in (fiche.get("nom"), fiche.get("intitule_officiel")) if x)
+            if EST_DOUBLE.search(nom) and os.environ.get("ORIENTIA_SABOTAGE_COUTS") != "double_bareme":
+                return self.ref.non_disponible(
+                    "double diplôme : le barème national des droits ne vaut que pour la licence, pas pour le second "
+                    "diplôme, dont le coût n'est pas publié dans nos sources", "tableau_droits_2026_2027",
+                    ANNEE_UNIVERSITAIRE, rattachement="double_diplome")
             valeur |= {"droits_inscription_eur": DROITS_CYCLE_LICENCE_EUR, "cvec_eur": CVEC_EUR,
                        "cvec_source": "service_public_f36520"}
             source = "tableau_droits_2026_2027"
