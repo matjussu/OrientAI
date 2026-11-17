@@ -169,7 +169,7 @@ def test_compte_de_la_fiche_sur_la_base_servie():
     33 631, + 130 fiches nées du site de Dauphine, comptées normalement (Matteo 13863)."""
     from src.v2 import connaissance as cn
     with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
-        assert cn.compte_base(con) == 33631
+        assert cn.compte_base(con) == 34846   # train 1 : fiche validée par Matteo 15626 (34 846)
 
 
 # ── Relecture P1 (Matteo 13687) : phrase fixe sur les écoles spécifiques, à retirer en P2 (B235) ──────────────────
