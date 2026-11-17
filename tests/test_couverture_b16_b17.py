@@ -214,7 +214,8 @@ def test_i_175_ciel_en_voie_scolaire_avec_un_taux_du_sn():
     assert len(fiches) == 172 and par == {"A": 118, "B": 54}
     assert all("systemes numeriques" in r[3] and "prédécesseur du BTS CIEL" in r[3] for r in scolaires)
     apprentis = {r[0] for r in rows if r[2] and any(v is not None for v in r[4:])}
-    assert len(apprentis) == 10 and all("(en apprentissage, apprentis de ce CFA)" in r[3] for r in rows if r[2])
+    # Train 1 : 10 -> 9 CIEL en apprentissage avec un taux, psup_app:30347 sorti du catalogue 2026 (17/11).
+    assert len(apprentis) == 9 and all("(en apprentissage, apprentis de ce CFA)" in r[3] for r in rows if r[2])
 
 
 @SANS_BASE
