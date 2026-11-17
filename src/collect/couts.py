@@ -15,11 +15,13 @@ autre formation, d'un autre lieu ou d'une moyenne.
 """
 from __future__ import annotations
 
+import csv
 import os
 import re
 import unicodedata
 from collections import defaultdict
 from dataclasses import dataclass
+from pathlib import Path
 
 from src.collect.valeur_sourcee import Referentiel
 
@@ -175,6 +177,46 @@ def _valeur_vide() -> dict:
 EST_DOUBLE = re.compile(r"\bdouble[- ](licence|dipl[ôo]me)\b", re.I)
 
 
+DOUBLES = Path(__file__).resolve().parents[2] / "data/reference/domaines/doubles_licences.csv"
+# Sous-catégories de la relecture 13655 (docs/couverture/l4/classer_doubles_13655.py) et notes de B445 qui disent qu'il
+# n'y a qu'une licence : le barème s'applique.
+UNE_SEULE_LICENCE = ("parcours_de_la_licence", "mention_double_par_elle_meme")
+RAISONS_DOUBLE = {
+    "deux_licences": "double licence : deux inscriptions en licence ; le coût d'une double inscription n'est pas dans nos "
+                     "sources",
+    "licence_et_autre": "double diplôme : la licence et un autre diplôme qui n'est pas une licence ; le coût de cet autre "
+                        "diplôme n'est pas dans nos sources",
+    "second_non_etabli": "double diplôme dont l'intitulé n'établit pas le second diplôme ; son coût n'est pas dans nos "
+                         "sources",
+    "non_relu": "double diplôme non relu : le coût de la double inscription n'est pas dans nos sources",
+}
+
+
+def charger_doubles(chemin: Path = DOUBLES) -> dict[str, dict]:
+    if not chemin.exists():
+        return {}
+    with chemin.open(encoding="utf-8", newline="") as fh:
+        return {x["id"]: x for x in csv.DictReader(fh, delimiter=";")}
+
+
+def categorie_double(ligne: dict | None) -> str:
+    if ligne is None:
+        return "non_relu"
+    note = ligne.get("note") or ""
+    if ligne["classe"] == "double_licence" or note.startswith("double_seconde_non_nommee"):
+        return "deux_licences"
+    if note.startswith(UNE_SEULE_LICENCE) or "une mention, deux langues" in note:
+        return "licence_seule"
+    if note.startswith("seconde_mention_non_etablie"):
+        return "second_non_etabli"
+    return "licence_et_autre"
+
+
+def raison_cout_double(ligne: dict | None) -> str | None:
+    """Raison exacte de l'absence de coût d'un double diplôme, ou None quand la fiche n'est qu'une licence."""
+    return RAISONS_DOUBLE.get(categorie_double(ligne))
+
+
 # ── attribution ────────────────────────────────────────────────────────────────────────────
 class CalculCout:
     """Coût d'une fiche. `lignes_onisep` : lignes du CSV Idéo-Actions (dict par colonne)."""
@@ -185,8 +227,9 @@ class CalculCout:
     COL_COUT = "AF coût scolarité"
     COL_ID = "Action de Formation (AF) identifiant Onisep"
 
-    def __init__(self, lignes_onisep: list[dict], referentiel: Referentiel) -> None:
+    def __init__(self, lignes_onisep: list[dict], referentiel: Referentiel, doubles: dict[str, dict] | None = None) -> None:
         self.ref = referentiel
+        self.doubles = charger_doubles() if doubles is None else doubles
         self.par_uai: dict[str, list[dict]] = defaultdict(list)
         for ligne in lignes_onisep:
             self.par_uai[(ligne.get(self.COL_UAI) or "").strip()].append(ligne)
@@ -201,12 +244,17 @@ class CalculCout:
             # B3 de la revue d'affichage du 17/11 (défaut aussi en prod : 345 doubles diplômes à 178 euros, le bachelor
             # Sciences Po affichant de 0 à 14 900 euros par an) : le barème national ne vaut que pour la licence, pas pour
             # le second diplôme d'un double diplôme. Levier ORIENTIA_SABOTAGE_COUTS=double_bareme.
+            # N2 de la contre-relecture du 17/11 : la raison dit vrai selon la classe relue de la fiche
+            # (doubles_licences.csv) ; une fiche qui n'est qu'une licence (parcours, mention à deux disciplines, LLCER à
+            # deux langues) garde le barème. Le coût d'une double inscription n'est affirmé nulle part (texte des droits
+            # non lu en entier).
             nom = " ".join(x for x in (fiche.get("nom"), fiche.get("intitule_officiel")) if x)
             if EST_DOUBLE.search(nom) and os.environ.get("ORIENTIA_SABOTAGE_COUTS") != "double_bareme":
-                return self.ref.non_disponible(
-                    "double diplôme : le barème national des droits ne vaut que pour la licence, pas pour le second "
-                    "diplôme, dont le coût n'est pas publié dans nos sources", "tableau_droits_2026_2027",
-                    ANNEE_UNIVERSITAIRE, rattachement="double_diplome")
+                pref = "psup_app:" if fiche.get("source") == "parcoursup_apprentissage" else "psup:"
+                raison = raison_cout_double(self.doubles.get(f"{pref}{fiche.get('cod_aff_form')}"))
+                if raison:
+                    return self.ref.non_disponible(raison, "tableau_droits_2026_2027", ANNEE_UNIVERSITAIRE,
+                                                   rattachement="double_diplome")
             valeur |= {"droits_inscription_eur": DROITS_CYCLE_LICENCE_EUR, "cvec_eur": CVEC_EUR,
                        "cvec_source": "service_public_f36520"}
             source = "tableau_droits_2026_2027"

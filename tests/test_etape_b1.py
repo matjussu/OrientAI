@@ -461,16 +461,44 @@ def test_controle_alternance_rougit(par_code, ajout, defaut):
     assert defaut in controler_etape_b(f, t)
 
 
-# B3 de la revue d'affichage du 17/11 (défaut aussi en prod : 345 doubles diplômes à 178 euros) : le barème national
-# des droits ne vaut que pour la licence ; un double diplôme ne le reçoit pas, il dit pourquoi.
-@pytest.mark.parametrize("nom", ["Licence - Double diplôme - Licence Lettres - Humanités littéraires et Sciences sociales",
-                                 "Double licence - Droit / Science politique -"])
-def test_double_diplome_sans_bareme_de_licence(ref, nom, monkeypatch):
-    monkeypatch.delenv("ORIENTIA_SABOTAGE_COUTS", raising=False)
+# B3 de la revue d'affichage du 17/11 (défaut aussi en prod : 345 doubles diplômes à 178 euros), puis N2 de la
+# contre-relecture : la raison dit vrai selon la classe relue (doubles_licences.csv) ; une fiche qui n'est qu'une licence
+# garde le barème.
+def _double(ref, ligne, nom="Double licence - Droit / Science politique -"):
     fiche = copy.deepcopy(FICHES["43422"])
     fiche["nom"] = fiche["intitule_officiel"] = nom
-    cout = CalculCout([], ref).calculer(fiche)
-    assert cout["statut"] == "non_disponible" and "double diplôme" in cout["raison"]
+    return CalculCout([], ref, doubles={f"psup:{fiche['cod_aff_form']}": ligne} if ligne else {}).calculer(fiche)
+
+
+def test_double_licence_sans_cout_affirme(ref, monkeypatch):
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_COUTS", raising=False)
+    cout = _double(ref, {"classe": "double_licence", "note": ""})
+    assert cout["statut"] == "non_disponible" and "double inscription n'est pas dans nos sources" in cout["raison"]
+
+
+def test_licence_et_autre_diplome(ref, monkeypatch):
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_COUTS", raising=False)
+    cout = _double(ref, {"classe": "licence_plus_autre", "note": "licence_plus_du : DU de droit"})
+    assert cout["statut"] == "non_disponible" and "un autre diplôme qui n'est pas une licence" in cout["raison"]
+
+
+def test_une_seule_licence_garde_le_bareme(ref, monkeypatch):
+    """N2 : psup:51915, LLCER anglais-espagnol, une seule mention : 178 euros s'appliquent (rouge avec la règle d'avant)."""
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_COUTS", raising=False)
+    cout = _double(ref, {"classe": "licence_plus_autre", "note": "B445, catalogue 2026 : LLCER Anglais - Espagnol : une "
+                                                                   "mention, deux langues"})
+    assert cout["statut"] == "disponible" and cout["valeur"]["droits_inscription_eur"] == 178
+
+
+def test_categories_sur_la_table_relue():
+    from src.collect.couts import categorie_double, charger_doubles
+    d = charger_doubles()
+    assert categorie_double(d["psup:28143"]) == "deux_licences"
+    assert categorie_double(d["psup:51915"]) == "licence_seule"
+    assert categorie_double(d["psup:51052"]) == "licence_et_autre"
+    assert categorie_double(d["psup:13724"]) == "second_non_etabli"
+    assert categorie_double(d["psup:30860"]) == "deux_licences"      # « Sciences - Philosophie », seconde non nommée
+    assert categorie_double(None) == "non_relu"
 
 
 def test_double_licence_du_jeu_sans_bareme(par_code):
@@ -480,7 +508,5 @@ def test_double_licence_du_jeu_sans_bareme(par_code):
 def test_double_diplome_falsification(ref, monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_COUTS", "double_bareme")
     with pytest.raises(AssertionError):
-        fiche = copy.deepcopy(FICHES["43422"])
-        fiche["nom"] = fiche["intitule_officiel"] = "Double licence - Droit / Science politique -"
-        cout = CalculCout([], ref).calculer(fiche)
+        cout = _double(ref, {"classe": "double_licence", "note": ""})
         assert cout["statut"] == "non_disponible"

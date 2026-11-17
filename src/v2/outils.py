@@ -101,7 +101,7 @@ RAYON_COMMUNE_KM = 20.0
 # que l'élève demande (docs/couverture/p2/mesures/b240_appels_reels.json).
 AILLEURS_MAX = 5
 SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclue",   # licence pro à part (17/11)
-             "lp_trouvees_par_licence", "vide_avant_site",
+             "lp_trouvees_par_licence", "vide_avant_site", "lp_texte_non_lu",
              "poursuites_sans_attribution",   # vague 2 : poursuites Onisep rendues sans attribution (src/v2/poursuites.py)
              "essentiel_tout", "definitions_supprimees", "intitule_sous_chaine", "ex_aequo_coupes", "libelles_absents",
              "appel_entier_refuse", "zone_ignoree", "portee_insertion_absente", "effectifs_juxtaposes",
@@ -760,6 +760,19 @@ def commune_par_complement(base: bc.Base, nom: str) -> dict | None:
         if len(retenues) == 1:
             return retenues[0]
     return None
+
+
+_LICENCE_PRO = re.compile(r"\b(licences? pro(fessionnelles?)?|lp)\b")
+_ALTERNANCE = re.compile(r"\b(en )?(alternance|apprentissage)\b")
+
+
+def texte_licence_pro(texte: str) -> str | None:
+    """Le texte sans « licence pro » / « licence professionnelle » / « LP » (ni « en alternance », que la source SISE ne
+    renseigne pas, B454), ou None s'il ne nomme pas une licence pro."""
+    t = normaliser(texte)
+    if not _LICENCE_PRO.search(t):
+        return None
+    return " ".join(_ALTERNANCE.sub(" ", _LICENCE_PRO.sub(" ", t)).split())
 
 
 def normaliser(texte: str) -> str:
@@ -2186,9 +2199,19 @@ class Outils:
             p = p.model_copy(update={"types": sante[0], "texte": sante[1] or p.texte})
             ts = termes(sante[1]) if sante[1] else []
         else:
-            ts = termes(p.texte)
-            if not ts:
-                raise bc.FiltreInvalide("texte sans mot utile : donner l'intitulé, l'établissement ou la ville")
+            # N1 de la contre-relecture du 17/11 : « licence pro Lyon », « LP Lyon » ne rendaient aucune licence pro
+            # (« LP » trouvait des masters « en LP », lycée professionnel). Comme la voie santé, « licence pro » et « LP »
+            # deviennent le type « licence_pro », le reste du texte est cherché. Levier `lp_texte_non_lu`.
+            reste = None
+            if not p.types and getattr(self, "licence_pro", False) and sabotage() != "lp_texte_non_lu":
+                reste = texte_licence_pro(p.texte)
+            if reste is not None:
+                p = p.model_copy(update={"types": ["licence_pro"]})
+                ts = termes(reste) if reste.strip() else []
+            else:
+                ts = termes(p.texte)
+                if not ts:
+                    raise bc.FiltreInvalide("texte sans mot utile : donner l'intitulé, l'établissement ou la ville")
         codes, centres = None, []
         if p.commune:
             cands = bc.trouver_commune(self.base, p.commune)

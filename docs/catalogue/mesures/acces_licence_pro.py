@@ -30,4 +30,11 @@ r["licence_pro alternance Le Mans : fiches hors Le Mans"] = sum(1 for l in t.spl
                                                                  and not l.rstrip().endswith("Le Mans"))
 t = ch({"types": ["licence_pro"], "communes": ["Le Mans"]}).texte
 r["licence_pro Le Mans : consigne du vide encore la"] = "0 dans la base ne veut pas dire 0" in t
+# N1 de la contre-relecture du 17/11 : « licence pro <ville> » et « LP <ville> » par trouver_formation (levier lp_texte_non_lu).
+for texte in ("licence pro Lyon", "licence pro Le Mans", "licence pro informatique Lyon", "LP Lyon",
+              "licence pro en alternance Lyon"):
+    t = o.executer("trouver_formation", {"texte": texte}).texte
+    lignes = [x for x in t.split("\n") if x.startswith("- [")]
+    r[f"trouver_formation {texte!r} : licences pro / lignes / masters MEEF"] = (
+        f"{sum('Licence professionnelle' in x for x in lignes)} / {len(lignes)} / {t.count('MEEF')}")
 print(json.dumps(r, ensure_ascii=False, indent=1))
