@@ -257,7 +257,7 @@ ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "9cf685c8525a"}
 # (avant cfd4c9b6fc26 en prod) ; à merger avec le train 1, dans le même déploiement que la base, jamais avant.
 # Vague métiers (ordre 2026-11-16-2350, branche feat/vague-metiers, relevé sur git archive de ff2a645f) : src_v2_sha
 # 7d95dc9aee18 ; à merger avec le train 1 et sa base, jamais avant (la base VM fait lever KeyError à l'ancien moteur).
-ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "7d95dc9aee18", "prompt_fichier_sha": "b76f2e49189e",
+ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "dfbb47bd0dcd", "prompt_fichier_sha": "b76f2e49189e",
                "corpus_sha": "0638f3ff19b4"}
 ATTENDU = ATTENDU_V2W   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
