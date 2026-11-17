@@ -30,7 +30,9 @@ LEVIERS = ("sante_metiers", "sante_filiere_en_trop", "sante_sans_pour_qui", "san
            "sante_kine_jointe_partout", "sante_places_voie_seule",
            "non_selective_sans_definition",
            # M10e (relecture de la prod) : le point 6 de la PASS servi à la LAS.
-           "sante_point6_pass_seul")
+           "sante_point6_pass_seul",
+           # M17d, M17f, M17g (relecture de la prod) : les phrases d'avant (kiné, « non indiqué », note sans réforme).
+           "sante_phrases_avant")
 
 
 def sabotage() -> str | None:
@@ -181,6 +183,24 @@ def pour_qui(niveau: str | None, enrs: dict | None) -> str:
     return base
 
 
+def filieres_absentes(raison: str | None) -> str:
+    """M17f (relecture de la prod) : « non indiqué sur la fiche Parcoursup » affirmait une absence sur 25 fiches dont la
+    page n'a pas été lue (raison « page publique non relevée », mesure du 17/11, relecture-prod/M17.md) ; la raison le dit
+    maintenant. Levier `sante_phrases_avant`."""
+    if raison and "non relev" in raison and sabotage() != "sante_phrases_avant":
+        return "page Parcoursup de cette formation non relevée : à lire sur sa fiche officielle"
+    return f"non indiqué sur la fiche Parcoursup ({raison or 'champ absent'})"
+
+
+def note_reforme() -> str:
+    """M17g (relecture de la prod) : la note des recherches PASS/LAS disait le système au présent, sans la réforme
+    annoncée pour 2027 que `lire_fiche` et `suites` disent (pour_qui). Vide sous le levier `sante_phrases_avant`."""
+    if sabotage() == "sante_phrases_avant":
+        return ""
+    return (" Pour une entrée en 1re année à la rentrée 2027, le ministère annonce une « licence portail santé » ; "
+            + DONNEES["reforme"]["statut"] + ".")
+
+
 def _voie_fiche(fiche: dict) -> str:
     return "PASS" if fiche["type"] == "pass" else "LAS"
 
@@ -311,8 +331,7 @@ def chaine(fid: str | None = None, fiche: dict | None = None, voie: str | None =
             lignes.append(f"2. D'après sa fiche Parcoursup 2026 (bloc « Accès santé », relevé du 25/09/2026), cette "
                           f"formation permet de candidater en : {', '.join(filieres)}.")
         else:
-            lignes.append(f"2. Filières où cette formation permet de candidater : non indiqué sur la fiche Parcoursup "
-                          f"({raison or 'champ absent'}).")
+            lignes.append(f"2. Filières où cette formation permet de candidater : {filieres_absentes(raison)}.")
         if lien:
             lignes.append(f"   Places en 2e année publiées par l'université (lien de la fiche Parcoursup, non vérifié "
                           f"par OrientAI) : {lien}")
@@ -401,8 +420,17 @@ def chaine(fid: str | None = None, fiche: dict | None = None, voie: str | None =
             cas = las_
         else:
             cas = f"pour un PASS, {pass_} ; pour une LAS, {las_}"
-        lignes.append(f"6. Si on n'est pas admis : {cas} ; une 1re année validée ouvre aussi des formations "
-                      f"paramédicales, sauf la kinésithérapie [[{ids['auxiliaire_medical']}]]. Observé ({dev['portee']}) "
+        # M17d (relecture de la prod) : « ouvre aussi des formations paramédicales, sauf la kinésithérapie » perdait
+        # « peuvent être admis, dans des conditions prévues par arrêté » (R631-1) et semblait contredire la ligne 2, où la
+        # kinésithérapie figure parmi les filières candidatables. Levier `sante_phrases_avant`.
+        if sabotage() == "sante_phrases_avant":
+            para = (f"une 1re année validée ouvre aussi des formations paramédicales, sauf la kinésithérapie "
+                    f"[[{ids['auxiliaire_medical']}]]")
+        else:
+            para = (f"une 1re année validée permet aussi d'être admis, dans des conditions fixées par arrêté, dans "
+                    f"d'autres formations paramédicales ; ce dispositif exclut la kinésithérapie, qui a sa propre voie "
+                    f"d'accès par le PASS ou la LAS [[{ids['auxiliaire_medical']}]]")
+        lignes.append(f"6. Si on n'est pas admis : {cas} ; {para}. Observé ({dev['portee']}) "
                       f"[[{i_dev}]] : « {dev['citations'][0]} »")
     # 7. après l'admission
     if sabotage() == "sante_metiers":
@@ -486,7 +514,7 @@ def ligne_fiche(con, fid: str, fiche: dict, niveau: str | None = None) -> list[s
     out = [f"- {pour_qui(niveau, None)[3:]}"] if sabotage() != "sante_sans_pour_qui" else []
     filieres, lien, raison = _filieres_fiche(con, fid)
     out.append("- " + (f"Permet de candidater en (fiche Parcoursup 2026) : {', '.join(filieres)}" if filieres else
-                       f"Filières où candidater : non indiqué sur la fiche Parcoursup ({raison or 'champ absent'})")
+                       f"Filières où candidater : {filieres_absentes(raison)}")
                + (f" ; places en 2e année, page de l'université : {lien}" if lien else "") + ".")
     st = DONNEES["strasbourg"]
     if (fiche.get("etablissement") or "").startswith(st["etablissement"]):

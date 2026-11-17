@@ -36,6 +36,10 @@ par mécanisme corrigé :
 - `intitule_exact_apres` (M6h) : à score égal, `trouver_formation` départage par id, l'intitulé exact après sa voisine ;
 - `duree_repartition` (M12b, M12c) : la ligne « Diplôme » rend la répartition nationale des durées et « niveau de sortie :
   bac + 1 » pour les CS (src/v2/metiers.py) ;
+- `dauphine_avant` (M18) : « en apprentissage » dans l'en-tête d'une fiche du site d'une université, intitulés d'UE et
+  de métiers non rendus, dates de candidature sans la mention de l'année absente ;
+- `jargon_moteur_avant` (M19, part moteur) : « N autres chiffres » sans la ligne de coût non disponible, « sa fiche en
+  cite N » (src/v2/metiers.py), le type brut « (autre) » dans `suites` ;
 - `departement_none` (M20) : l'en-tête d'une fiche sans département écrit « <commune> (None) » (src/eval/format_d.py).
 
 Étape 5 (docs/cerveau/etape5/CONTRAT-etape5.md, choix E5-2 à E5-4), seulement quand `conversation=True` (version v2e5) :
@@ -136,7 +140,7 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # Correctifs de l'éclaireur (RAPPORT.md du 10/10, D-1 à D-3).
              "sante_valeurs_partielles", "sante_kine_sans_exception", "sante_kine_sans_condition",
              "sante_regles_connaissance_absentes", "sante_kine_jointe_partout",
-             "sante_places_voie_seule", "non_selective_sans_definition", "sante_point6_pass_seul",
+             "sante_places_voie_seule", "non_selective_sans_definition", "sante_point6_pass_seul", "sante_phrases_avant",
              # B72 (ordre 2026-10-13-0836) : mots de discipline ignorés ; littéral non départagé avant l'enrichissement.
              "enrichissement_ignore", "litteral_apres",
              # B75 (ordre 2026-10-13-1117) : la table des sigles tirée de la base est ignorée.
@@ -172,7 +176,8 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # Relecture de la prod (ordre 2026-11-17-2011) : un levier par mécanisme, voir la docstring du module.
              "suites_sans_onisep", "mention_master_exacte", "comparer_cout_sans_objet", "alternance_critere_tu",
              "ligne_sans_type", "departement_none", "master_formation_minimale", "chaines_hors_cible",
-             "las_compte_national", "sante_ligatures_perdues", "intitule_exact_apres", "duree_repartition")
+             "las_compte_national", "sante_ligatures_perdues", "intitule_exact_apres", "duree_repartition",
+             "dauphine_avant", "jargon_moteur_avant")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -1218,7 +1223,7 @@ class Outils:
         reste = " ".join(m for m in mots if m not in self._MOTS_SANTE)
         note = ("Lu comme une demande de " + {"PASS": "PASS", "LAS": "LAS (licence avec accès santé)"}.get(
             voie or "", "PASS ou LAS") + " : on n'entre pas directement en médecine, pharmacie, maïeutique ou "
-                "odontologie après le bac ; on y candidate en 2e année depuis un PASS ou une LAS.")
+                "odontologie après le bac ; on y candidate en 2e année depuis un PASS ou une LAS." + st.note_reforme())
         if "paces" in mots:
             note += " La PACES n'existe plus depuis 2020 : elle a été remplacée par le PASS et la LAS."
         return types, reste, note
@@ -1871,8 +1876,10 @@ class Outils:
                 # (« formation valant grade de licence », type autre) recevait la raison des licences non reliées, fausse
                 # pour elle : psup:25821 est rangée en informatique. Seulement le type « autre » : un master ou une
                 # licence garde la raison d'avant (test_v2_fil, test_suites_d_une_fiche_suit_ses_mentions_rendues).
-                lib = self.par_id[fid].get("type_libelle") or self.par_id[fid].get("type")
-                return Resultat(texte=f"{quoi} : aucune suite connue dans ma base. Cette formation ({lib}) ne relève "
+                lib = self.par_id[fid].get("type_libelle") or (self.par_id[fid].get("type")
+                                                               if sabotage() == "jargon_moteur_avant" else None)
+                lib = f" ({lib})" if lib else ""     # M19 : jamais « (autre) », le code de type brut
+                return Resultat(texte=f"{quoi} : aucune suite connue dans ma base. Cette formation{lib} ne relève "
                                       "d'aucune mention nationale de licence : elle n'est pas dans la liste officielle "
                                       "2026 des suites, qui part des mentions nationales.",
                                 meta={"nb": 0, "mentions_master": [], "raison": "sans_mention_nationale"})
@@ -2187,6 +2194,7 @@ class Outils:
             definir = champ not in definies and sabotage() != "definitions_supprimees"
             alt = self._ligne_alternance(fiche, entrees, sources, definir) if champ == "alternance" else None
             lignes.append(alt or f._ligne_champ(champ, entrees, sources, avec_definition=definir))
+            lignes += self._textes_site(fiche["formation"]["id"], champ, entrees)
             definies.add(champ)
         valeurs = _valeurs_structurees(fiche["formation"]["id"], gardees, self.libelles)
         if detail or "insertion" in gardees:
@@ -2228,7 +2236,13 @@ class Outils:
                                     "libelle": "" if sabotage() == "libelles_absents" else
                                     f"Places en apprentissage, {al['etablissement']}, {al['commune']}"})
         else:
-            autres = sorted({notion(k) for k in tout} - _essentiel() - {"cout"})
+            # M19 (relecture de la prod) : la ligne « Coût : non disponible » de la vue détaillée n'était ni comptée ni
+            # nommée (11 554 fiches au coût non disponible, mesure du 17/11) ; un coût disponible n'a pas de ligne à lui
+            # (ses détails sont comptés à part). Levier `jargon_moteur_avant` : le compte d'avant.
+            cout = tout.get("cout")
+            sans = {"cout"} if (sabotage() == "jargon_moteur_avant" or cout is None
+                                or cout["statut"] == "disponible") else set()
+            autres = sorted({notion(k) for k in tout} - _essentiel() - sans)
             if autres:
                 noms = [self.libelles.get(n) or n for n in autres]
                 reste = f", et {len(noms) - AUTRES_MAX} autres" if len(noms) > AUTRES_MAX else ""
@@ -2297,6 +2311,29 @@ class Outils:
             nd = ((self.formats.champs.get("alternance") or {}).get("ne_dit_pas") or "").strip()
             ligne += f". Définition : {definition}" + (f". Ne dit pas : {nd.rstrip('.')}" if nd else "")
         return ligne
+
+    SITE_INTITULES = ("site_programme_ue", "site_metiers", "site_metiers_onisep")
+
+    def _textes_site(self, fid: str, champ: str, entrees: list) -> list[str]:
+        """M18b, M18c (relecture de la prod) : une valeur du site d'une université qui porte un nombre ET des intitulés
+        (unités d'enseignement, métiers) ne rendait que le nombre, alors que sa définition promet « nombre et
+        intitulés » (148 fiches pour le programme, 34 pour les métiers, mesure du 17/11) ; les dates de candidature sont
+        citées sans année par la page (101 fiches sur 101), ce qui est dit. Levier `dauphine_avant`."""
+        if sabotage() == "dauphine_avant" or not champ.startswith("site_"):
+            return []
+        v = entrees[0][1] if len(entrees) == 1 else None
+        if v is None or v["statut"] != "disponible":
+            return []
+        if champ == "site_candidature" and "dates citées" in str(v.get("valeur")) \
+                and not re.search(r"\b20\d\d\b", str(v.get("valeur"))):
+            return ["  Ces dates sont citées sans année par la page de l'université : à revérifier sur son site avant "
+                    "de candidater."]
+        if champ in self.SITE_INTITULES:
+            r = self.base.con.execute("SELECT valeur_texte FROM valeur WHERE id = ? AND champ = ? AND valeur_texte IS NOT "
+                                      "NULL", (fid, champ)).fetchone()
+            if r and r[0]:
+                return [f"  Intitulés, tels que la page les cite : {r[0]}"]
+        return []
 
     def _masters_en_alternance(self) -> dict[tuple, list[str]]:
         """M1 : masters marqués en alternance par (intitulé, établissement), lus une fois."""

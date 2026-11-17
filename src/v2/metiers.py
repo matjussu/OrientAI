@@ -1163,6 +1163,8 @@ V06_MINIMALES_COMPTE = ("Formation minimale (Onisep) : la fiche Onisep cite {n} 
                         "base ; liste limitée :")
 V06_MINIMALES_TOUTES = "Formation minimale (Onisep) : {phrase} ; liste complète :"
 V06_UNE_DES = "sa fiche en cite {n}"
+# M19 (relecture de la prod) : « sa fiche en cite 12 » ne disait ni quelle fiche ni quoi ; levier `jargon_moteur_avant`.
+V06_UNE_DES_M19 = "la fiche Onisep du métier cite {n} formations minimales"
 V06_SEULE = "seule citée par sa fiche"
 V06_COMPAT_LIMITE = " (l'arrêté cite {n} licences compatibles, dont {k} dans ma base ; liste limitée)"
 
@@ -1391,7 +1393,8 @@ def _suffixe_fiche(con, e: dict) -> str:
         e["liste_limitee"] = k > 1
         return ""
     e["liste_limitee"] = n > 1
-    return V06_UNE_DES.format(n=n) if n > 1 else V06_SEULE
+    une_des = V06_UNE_DES if _sabotage_outils() == "jargon_moteur_avant" else V06_UNE_DES_M19
+    return une_des.format(n=n) if n > 1 else V06_SEULE
 
 
 def _ce_qu_est(con, noeud: str) -> str:

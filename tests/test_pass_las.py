@@ -165,7 +165,8 @@ def test_k_outil_2_sans_bloc_dit_non_indique(v2i):
                              "AND v.champ = 'sante.filieres_candidatables' AND v.statut = 'non_disponible' "
                              "ORDER BY v.id").fetchone()
     sources = [i for i in sans if i in v2i.par_id] or ([temoin[0]] if temoin else [])
-    assert sources and "non indiqué sur la fiche Parcoursup" in _t(v2i, "suites", id=sources[0])
+    # M17f (relecture de la prod) : la page n'a pas été lue, la sortie le dit au lieu de « non indiqué ».
+    assert sources and "page Parcoursup de cette formation non relevée" in _t(v2i, "suites", id=sources[0])
 
 
 @base_du_lot
@@ -201,7 +202,7 @@ def test_k_outil_3_lyceen_entend_que_le_systeme_annonce_le_concerne():
 
 # ── K-outil-4 : règles ───────────────────────────────────────────────────────────────────
 REGLES = ("deux candidatures en tout", "l'inscription en PASS compte comme une des deux", "ne se redouble pas",
-          "propose une poursuite en LAS dans la mention suivie", "sauf la kinésithérapie")
+          "propose une poursuite en LAS dans la mention suivie", "exclut la kinésithérapie")   # M17d
 
 
 @base_du_lot

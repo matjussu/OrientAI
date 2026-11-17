@@ -61,6 +61,17 @@ def _unite(u: str | None) -> str:
     return {"EUR": "euros", "%": "%", None: "", "": ""}.get(u, u or "")
 
 
+def _apprentissage_entete(form: dict) -> str | None:
+    """M18a (relecture de la prod) : une fiche née d'un site d'université (espace `univ`) est marquée « apprentissage »
+    dès que le site cite une alternance ; 26 sur 55 à Dauphine sont aussi en formation initiale (mesure du 17/11,
+    relecture-prod/M18.md). L'en-tête le dit selon l'université, sans « en apprentissage » seul. Levier `dauphine_avant`."""
+    if not form.get("apprentissage"):
+        return None
+    if form.get("espace") == "univ" and os.environ.get("ORIENTIA_SABOTAGE_V2") != "dauphine_avant":
+        return "alternance possible (selon l'université)"
+    return "en apprentissage"
+
+
 def _definition_courte(champ: dict) -> str:
     d = champ.get("definition") or ""
     if "En clair :" in d:
@@ -122,7 +133,7 @@ class Formats:
                      or os.environ.get("ORIENTIA_SABOTAGE_V2") == "departement_none"
                      else lieu.get("commune")) if lieu.get("commune") else None,
                     form.get("statut"), form.get("selectivite"),
-                    "en apprentissage" if form.get("apprentissage") else None]
+                    _apprentissage_entete(form)]
         lien = f" | fiche officielle : {form['lien_officiel']}" if form.get("lien_officiel") else ""
         return f"[fiche {form['id']}] " + " | ".join(m for m in morceaux if m) + lien
 

@@ -335,3 +335,66 @@ def test_m12_duree_habituelle_et_cs(o, sabote):
     assert "niveau de sortie : bac + 2 ; durée : 2 ans" in _diplome(o, "psup:9555")     # un seul cas : inchangé
     sabote("duree_repartition")
     assert "(32 formations)" in _diplome(o, "psup:33625")
+
+
+# ── M17d, M17f, M17g : phrases du chemin santé ───────────────────────────────────────────────────────────────────────
+def _temoin_m17(o) -> bool:
+    suites = o.executer("suites", {"id": "psup:50641"}).texte          # PASS ou LAS neuve, page non relevée
+    fiche = o.executer("lire_fiche", {"id": "psup:50641"}).texte
+    note = o.executer("trouver_formation", {"texte": "PASS à Lille"}).texte.splitlines()[0]
+    return ("non indiqué sur la fiche" not in suites + fiche and "page Parcoursup de cette formation non relevée" in fiche
+            and "dans des conditions fixées par arrêté" in suites and "sauf la kinésithérapie" not in suites
+            and "rentrée 2027" in note and "licence portail santé" in note)
+
+
+def test_m17_phrases_sante(o, sabote):
+    assert _temoin_m17(o)
+
+
+def test_m17_levier_rougit(o, sabote):
+    sabote("sante_phrases_avant")
+    assert not _temoin_m17(o)
+
+
+# ── M18 : fiches du site de Dauphine ──────────────────────────────────────────────────────────────────────────────────
+def _temoin_m18(o) -> bool:
+    t = o.executer("lire_fiche", {"id": "univ:d7a9f56733e", "detail": True}).texte
+    tete = t.splitlines()[0]
+    return ("alternance possible (selon l'université)" in tete and "| en apprentissage" not in tete
+            and "Intitulés, tels que la page les cite : Data scientist" in t and "citées sans année" in t)
+
+
+def test_m18_dauphine(o, sabote):
+    assert _temoin_m18(o)
+
+
+def test_m18_levier_rougit(o, sabote):
+    sabote("dauphine_avant")
+    assert not _temoin_m18(o)
+
+
+# ── M19, part moteur ──────────────────────────────────────────────────────────────────────────────────────────────────
+def _temoin_m19(o) -> bool:
+    """psup:31184 : coût non disponible, rendu en détail, absent du compte « autres chiffres » ; psup:25819 : « (autre) »."""
+    t = o.executer("lire_fiche", {"id": "psup:31184"}).texte
+    autres = next(l for l in t.splitlines() if "autres chiffres sur cette fiche" in l)
+    b326 = o.executer("suites", {"id": "psup:25819"}).texte
+    return "Coût" in autres and "(autre)" not in b326
+
+
+def test_m19_compte_et_type_brut(o, sabote):
+    assert _temoin_m19(o)
+    detail = o.executer("lire_fiche", {"id": "psup:31184", "detail": True}).texte
+    n_detail = sum(1 for l in detail.splitlines() if l.startswith("- ") and " : " in l and not l.startswith(
+        ("- Existe en apprentissage", "- Insertion (", "- Poursuites", "- Diplôme :")))
+    import re
+    t = o.executer("lire_fiche", {"id": "psup:31184"}).texte
+    n_essentiel = sum(1 for l in t.splitlines() if l.startswith("- ") and "autres chiffres" not in l
+                      and not l.startswith(("- Insertion (", "- Poursuites", "- Diplôme :")))
+    n_autres = int(re.search(r"- (\d+) autres chiffres", t).group(1))
+    assert n_essentiel + n_autres == n_detail
+
+
+def test_m19_levier_rougit(o, sabote):
+    sabote("jargon_moteur_avant")
+    assert not _temoin_m19(o)
