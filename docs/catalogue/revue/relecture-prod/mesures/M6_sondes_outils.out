@@ -1,0 +1,89 @@
+### trouver_formation({"texte": "PASS à Schœlcher"})
+Lu comme une demande de PASS : on n'entre pas directement en médecine, pharmacie, maïeutique ou odontologie après le bac ; on y candidate en 2e année depuis un PASS ou une LAS.
+Aucun PASS à cet endroit, mais 463 LAS (licences avec accès santé) : la même recherche avec « LAS ».
+aucune formation ne correspond à 'a schlcher' ; établissements proches : ['Lycée Victor Schoelcher', 'Paris BTS Bachelor', 'Lycée Malherbe', 'IFSI Rochefort', 'Lycée Hélène Boucher']. 0 dans la base ne veut pas dire 0 en réalité : la base couvre en détail l'informatique et le numérique, les maths, la physique-chimie, les sciences de l'ingénieur, les sciences de la vie, la santé, le sport, l'économie et la gestion, le droit, les lettres, les langues et la communication, les sciences humaines, les arts, le design et l'image, le tourisme, l'hôtellerie et la restauration, le transport et la logistique, la coiffure et l
+
+### trouver_formation({"texte": "PASS à Schoelcher"})
+Lu comme une demande de PASS : on n'entre pas directement en médecine, pharmacie, maïeutique ou odontologie après le bac ; on y candidate en 2e année depuis un PASS ou une LAS.
+9 candidat(s) (à lire avec lire_fiche) :
+- [psup:26823] Licence - Parcours d'Accès Spécifique Santé (PASS) (option mineure 
+
+### trouver_formation({"texte": "LAS à Vandœuvre-lès-Nancy"})
+Lu comme une demande de LAS (licence avec accès santé) : on n'entre pas directement en médecine, pharmacie, maïeutique ou odontologie après le bac ; on y candidate en 2e année depuis un PASS ou une LAS.
+7 candidat(s) (à lire avec lire_fiche) :
+- [psup:26951] Licence - Portail Sciences et Techniques des Activités Physiques et Sportives (majeure Sciences et Techniques des Activités Physiques et Spor
+
+### trouver_formation({"texte": "PASS à Poitiers"})
+Lu comme une demande de PASS : on n'entre pas directement en médecine, pharmacie, maïeutique ou odontologie après le bac ; on y candidate en 2e année depuis un PASS ou une LAS.
+Aucun PASS à cet endroit, mais 463 LAS (licences avec accès santé) : la même recherche avec « LAS ».
+aucune formation ne correspond à 'a poitiers' ; établissements proches : ['ISME Poitiers', 'TALIS Poitiers', 'I.U.T. Poiti
+
+### trouver_formation({"texte": "BTS à Vandœuvre-lès-Nancy"})
+les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :
+- [psup_app:49121] BTS - Services - Opticien-Lunetier - en apprentissage (spécialité Opticien-Lunetier) | Organisme de formation-Centre de formation d'apprentis BIOMEWO de Vandoeuvre-les-Nancy | Vandœuvre-lès-
+
+### chercher_formations({"types": ["cs"], "communes": ["81004"]})
+Filtres appliqués : {"session": "2025", "types": ["cs"], "communes": ["81004"]}
+0 formation(s) trouvée(s)
+0 dans la base ne veut pas dire 0 en réalité : la base couvre en détail l'informatique et le numérique, les maths, la physique-chimie, les sciences de l'ingénieur, les sciences de la vie, la santé, le sport, l'économie et la gestion, le droit, les lettres, les langues et la communication, les 
+
+### chercher_formations({"intitule_contient": "Certificat de Spécialisation", "communes": ["81004"]})
+Filtres appliqués : {"session": "2025", "filieres": ["Accueil dans les transports", "Accueil-réception", "Art de la dorure à chaud", "Assistance, conseil, vente à distance", "Aéronautique option avionique", "Aéronautique option avions à moteurs à pistons", "Aéronautique option avions à moteurs à turbines", "Aéronautique option hélicoptères à moteurs à turbines", "Cybersécurité", "Maintenance des installations oléohydrauliques et pneumatiques", "Maquettes et prototypes", "Mécatronique navale", "Métiers du bar", "Production et réparation de produits électroniques", "Services numériques aux organisations", "Sommellerie", "Technicien(ne) ascensoriste (service et modernisation)", "Technicien(ne) 
+
+### chercher_formations({"types": ["licence"], "communes": ["72181"], "intitule_contient": "Droit"})
+Filtres appliqués : {"session": "2025", "types": ["las", "licence"], "communes": ["72181"], "intitule_contient": "Droit", "intitule_regle": "chaque mot du motif commence un mot de l'intitulé ; sigles dépliés"}
+4 formation(s) trouvée(s)
+- [psup:26861] Licence - Portail Droit - Parcours Droit Général | Le Mans Université | Le Mans : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 72 % (session 2025, S2)
+- [psup:43229] Licence - Droit - Parcours Common Law and Legal English (CLLE) | Le Mans Université | Le Mans : Places : 20 places (session 2025, S2) ; Taux d'accès : 23 % (session 2025, S2)
+- [psup:43230] Licence - Droit - Parcours Humanités | Le Mans Université | Le Mans : Places : 20 places (session 2025, S2) ; Taux d'accès : 46 % (session 2025, S2)
+- [psup:8736] Licence - Portail Droit - Parcours Droit Général | Le Mans Université | Le Mans : Places : 2
+
+### chercher_formations({"intitule_contient": "médico-économique", "communes": ["75056"]})
+Filtres appliqués : {"session": "2025", "communes": ["75056"], "intitule_contient": "médico-économique", "intitule_regle": "chaque mot du motif commence un mot de l'intitulé ; sigles dépliés"}
+0 formation(s) trouvée(s)
+0 dans la base ne veut pas dire 0 en réalité : la base couvre en détail l'informatique et le numérique, les maths, la physique-chimie, les sciences de l'ingénieur, les sciences de la vie, la santé, le sport, l'économie et la gestion, le droit, les lettres, les langues et la commun
+
+### chercher_formations({"intitule_contient": "medico-economique", "communes": ["75056"]})
+Filtres appliqués : {"session": "2025", "communes": ["75056"], "intitule_contient": "medico-economique", "intitule_regle": "chaque mot du motif commence un mot de l'intitulé ; sigles dépliés"}
+0 formation(s) trouvée(s)
+0 dans la base ne veut pas dire 0 en réalité : la base couvre en détail l'informatique et le numérique, les maths, la physique-chimie, les sciences de l'ingénieur, les sciences de la vie, la santé, le sport, l'économie et la gestion, le droit, les lettres, les langues et la commun
+
+### chercher_formations({"intitule_contient": "économique", "communes": ["75056"]})
+Filtres appliqués : {"session": "2025", "communes": ["75056"], "intitule_contient": "économique", "intitule_regle": "chaque mot du motif commence un mot de l'intitulé ; sigles dépliés"}
+7 formation(s) trouvée(s)
+- [psup:32337] Licence - Portail Economie - Sciences Economiques et Sociales | Universit
+
+### lire_fiche({"id": "psup:39312"})
+[fiche psup:39312] Formation Bac + 3 | UniLaSalle Beauvais | Beauvais (Oise) | Privé | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=39312&typeBac=0&originePc=0
+- Candidats ayant postulé : non disponible (session 2025, page publique non relevée). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire
+- Insertion professionnelle : non disponible (le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)). Définition : Taux d'emploi des 
+
+### trouver_formation({"texte": "D.E Educateur Spécialisé - en apprentissage", "commune": "21231"})
+les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :
+- [psup_app:23706] D.E Educateur Technique Spécialisé - en apprentissage | IRTESS | Dijon (score 1.0)
+- [psup_app:23708] D.E Educateur Spécialisé - en apprentissage | IRTESS | Dijon (score 1.0)
+- [psup:23714] D.E Educateur Technique Spécialisé | IRTESS | Dijon (score 0.75)
+- [psup:24826] D.E Educateur Spécialisé | IRTESS | Dijon (score 0.75)
+- [psup_app:23707] D.E Educateur de Jeunes Enfants - en apprentissage | IRTESS | Dijon (score 0.75)
+- [psup:24825] D.E Educateur de Jeunes Enfants | IRTESS | Dijon (
+
+### chercher_formations({"types": ["pass"], "communes": ["97229"]})
+Filtres appliqués : {"session": "2025", "types": ["pass"], "communes": ["97229"]}
+9 formation(s) trouvée(s)
+- [psup:26823] Licence - Parcours d'Accès Spécifique Santé (PASS) | Université des Antilles - Pôle Martinique | Schœlcher : Places : 50 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 100 % (session 2025, S2)
+- [psup:26825] Licence - Parcours d'Accès Spécifique Santé (PASS) | Université des Antilles - Pôle Martinique | Schœlcher : Places : 50 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 100 % (session 2025, S2)
+- [psup:26826] Licence - Parcours d'Accès Spécifique Santé (PASS) | Université des Antilles - Pôle Martinique | Schœlcher : Places : 21 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 35 % (session 2025, S2)
+- [psup:26828] Licence - Parcours d'Accès Spécifique Santé (PASS) | Université des Antilles - Pôl
+
+### comparer({"ids": ["psup:26861", "psup:8736"]})
+Formations comparées :
+- [psup:26861] Licence - Portail Droit - Parcours Droit Général | Le Mans Université | Le Mans
+- [psup:8736] Licence - Portail Droit - Parcours Droit Général | Le Mans Université | Le Mans
+- Taux d'accès, session 2025 : [psup:26861] 72 % (session 2025, S1) ; [psup:8736] 75 % (session 2025, S1)
+- Taux d'accès, session 2024 : [psup:26861] 96 % (session 2024, S2) ; [psup:8736] 100 % (session 2024, S2)
+- Taux d'accès, session 2023 : [psup:26861] 92 % (session 2023, S3) ; [psup:8736] 87 % (session 2023, S3)
+- Places, session 2025 : [psup:26861] 15 places (session 2025, page relevée le 2026-09-25, S4) ; [psup:8736] 220 places (session 2025, S1)
+- Places, session 2024 : [psup:26861] 15 places (session 2024, S2) ; [psup:8736] 260 places (session 2024, S2)
+- Places, session 2023 : [psup:26861] 15 places (session 2023, S3) ; [psup:8736] 300 places (session 2023, S3)
+- Répart
+

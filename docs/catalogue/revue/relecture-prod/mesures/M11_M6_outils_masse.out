@@ -1,0 +1,25 @@
+suites(id) sur 34895 fiches :
+  26469 phrase « seules les licences rangées en maths, info, éco » ; dont 11004 fiches à qui lire_fiche donne des poursuites Onisep
+  2960 suites de licence (annexe)
+  2744 phrase « ne relève d'aucune mention nationale » (B326) ; dont 40 fiches à qui lire_fiche donne des poursuites Onisep
+  2722 autre (chaîne santé, prépa, L4, site)
+  par type (phrase, type) : [(('phrase « seules les ', 'bts'), 14625), (('phrase « seules les ', 'master'), 8360), (('phrase « ne relève d', 'autre'), 2744), (('phrase « seules les ', 'but'), 957), (('phrase « seules les ', 'ecole_ingenieur'), 700), (('phrase « seules les ', 'titre_pro'), 647), (('phrase « seules les ', 'ifsi'), 338), (('phrase « seules les ', 'licence'), 212), (('phrase « seules les ', 'diplome_sante'), 188), (('phrase « seules les ', 'deust'), 156), (('phrase « seules les ', 'bpjeps'), 139), (('phrase « seules les ', 'fcil'), 121)]
+
+mentions de master de l'annexe : 389 ; comptées 0 dans la base : 85 ; dont avec une mention de la base à moins de 7 % d'écart : 21
+   'Analyse et politique économiques' -> 'ANALYSE ET POLITIQUE ECONOMIQUE' (20 masters)
+   "Approches créatives de l'espace public" -> 'APPROCHE CREATIVE DE L ESPACE PUBLIC' (1 masters)
+   'Biodiversité, écologie, évolution' -> 'BIODIVERSITE ECOLOGIE ET EVOLUTION' (78 masters)
+   'Direction de projet ou établissement culturels' -> 'DIRECTION DE PROJETS OU ETABLISSEMENTS CULTURELS' (29 masters)
+   'Direction de projet ou établissements culturels' -> 'DIRECTION DE PROJETS OU ETABLISSEMENTS CULTURELS' (29 masters)
+   'Ethnologie' -> 'ETHOLOGIE' (2 masters)
+   'Gestion du patrimoine' -> 'GESTION DE PATRIMOINE' (15 masters)
+   'Humanités et inductries créatives' -> 'HUMANITES ET INDUSTRIES CREATIVES' (15 masters)
+   'Industrie culturelle' -> 'INDUSTRIES CULTURELLES' (4 masters)
+   'Innovation, entreprises et société' -> 'INNOVATION ENTREPRISE ET SOCIETE' (28 masters)
+   'Intelligence artificielle/ Artificial Intelligence' -> 'IA INTELLIGENCE ARTIFICIELLE AI ARTIFICIAL INTELLIGENCE' (1 masters)
+   'Langue et sociétés' -> 'LANGUES ET SOCIETES' (57 masters)
+Traceback (most recent call last):
+  File "/tmp/claude-1000/-home-matteo-linux-projets/90047ee0-48e8-41ef-8a53-0ebf7c619fd5/scratchpad/etape3/mesures/M11_M6_outils_masse.py", line 53, in <module>
+    insee = sorted(f["codes_insee"])[0] if f["codes_insee"] else None
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: '<' not supported between instances of 'str' and 'NoneType'

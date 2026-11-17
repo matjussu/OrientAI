@@ -1,0 +1,42 @@
+mentions de l'annexe comptées 0 : 85
+   'Analyse et politique économiques' -> 'ANALYSE ET POLITIQUE ECONOMIQUE' (20 masters)
+   "Approches créatives de l'espace public" -> 'APPROCHE CREATIVE DE L ESPACE PUBLIC' (1 masters)
+   'Biodiversité, écologie, évolution' -> 'BIODIVERSITE ECOLOGIE ET EVOLUTION' (78 masters)
+   'Direction de projet ou établissement culturels' -> 'DIRECTION DE PROJETS OU ETABLISSEMENTS CULTURELS' (29 masters)
+   'Direction de projet ou établissements culturels' -> 'DIRECTION DE PROJETS OU ETABLISSEMENTS CULTURELS' (29 masters)
+   'Ethnologie' -> 'ETHOLOGIE' (2 masters)
+   'Gestion du patrimoine' -> 'GESTION DE PATRIMOINE' (15 masters)
+   'Humanités et inductries créatives' -> 'HUMANITES ET INDUSTRIES CREATIVES' (15 masters)
+   'Industrie culturelle' -> 'INDUSTRIES CULTURELLES' (4 masters)
+   'Innovation, entreprises et société' -> 'INNOVATION ENTREPRISE ET SOCIETE' (28 masters)
+   'Intelligence artificielle/ Artificial Intelligence' -> 'IA INTELLIGENCE ARTIFICIELLE AI ARTIFICIAL INTELLIGENCE' (1 masters)
+   'Langue et sociétés' -> 'LANGUES ET SOCIETES' (57 masters)
+   'Langues et société' -> 'LANGUES ET SOCIETES' (57 masters)
+   'Marketting, vente' -> 'MARKETING VENTE' (131 masters)
+   'Muséologie, musée-expographie' -> 'MUSEOLOGIE MUSEO EXPOGRAPHIE' (2 masters)
+   "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation" -> 'METIERS DE L ENSEIGNEMENT DE L EDUCATION ET DE LA FORMATION MEEF PRATIQUES ET INGENIERIE DE LA FORMATION' (56 masters)
+   "Métiers des études, du conseil et de l'intervention" -> 'METIERS DES ETUDES DU CONSEIL ET DE L INTERVENTION MECI' (3 masters)
+   'Patrimoines et musées' -> 'PATRIMOINE ET MUSEES' (16 masters)
+   'STAPS: activité physique adaptée et et santé' -> 'STAPS ACTIVITE PHYSIQUE ADAPTEE ET SANTE' (53 masters)
+   'Sciences et culture du visuel' -> 'SCIENCES ET CULTURES DU VISUEL' (1 masters)
+   'Sciences politiques' -> 'SCIENCE POLITIQUE' (67 masters)
+
+communes avec LAS sans PASS : 58 ; communes avec PASS : 45
+
+G8-08 rejoué : chercher_masters(médico-économique) contient univ:daf5e11ee76 : True
+
+trouver_formation(intitulé exact, commune) sur 1500 fiches tirées (graine 20261118) : [('en tête', 1197), ('montrée, pas en tête', 292), ('absente des montrées', 11)]
+  montrée, pas en tête
+     ('mm:1602990FXTGQ', 'ARTS, LETTRES ET CIVILISATIONS - Lettres et Arts', ['mm:1602990F2HA6', 'mm:1602990FDW71'])
+     ('psup:29058', "Licence - Parcours d'Accès Spécifique Santé (PASS)", ['psup:27423', 'psup:27425'])
+     ('mm:1801019HVP5M', 'DROIT PRIVE', ['mm:1801019HDI8S', 'mm:1801019HQNF7'])
+     ('psup_app:33529', 'BTS - Services - Négociation et digitalisation de la Relation Client -', ['psup_app:26486', 'psup_app:29803'])
+     ('mm:2000066XWXVB', 'CREATION NUMERIQUE - Journalisme Tous Médias', ['mm:2000066XHVIB', 'mm:2000066XWXVB'])
+     ('mm:2000327FZW6S', 'GESTION DE PRODUCTION, LOGISTIQUE, ACHATS - Management portuaire et ma', ['mm:2000327FU8MN', 'mm:2000327FZW6S'])
+  absente des montrées
+     ('psup_app:37703', 'BTS - Services - Comptabilité et gestion - en apprentissage', ['psup_app:13024', 'psup_app:18862'])
+     ('psup_app:41990', 'BTS - Services - Management Commercial Opérationnel - en apprentissage', ['psup_app:13267', 'psup_app:19631'])
+     ('mm:1303247YXG7N', "METIERS DE L'ENSEIGNEMENT, DE L'EDUCATION ET DE LA FORMATION (MEEF), 2", ['univ:s1d5126bf6e2', 'univ:s26f7dc9cfa1'])
+     ('mm:1604344XTVFZ', 'GEOGRAPHIE', ['mm:1105262V43Z5', 'mm:1105262V4LVC'])
+     ('psup_app:40152', 'BTS - Services - Management Commercial Opérationnel - en apprentissage', ['psup_app:13267', 'psup_app:19631'])
+     ('psup_app:49243', 'BTS - Services - Professions immobilières - en apprentissage', ['psup_app:27749', 'psup_app:30275'])
