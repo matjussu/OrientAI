@@ -234,3 +234,19 @@ donc sans la vague métiers.
 Défauts trouvés par la suite et corrigés chez moi : la phrase « Métiers reliés dont le nom contient ces mots » listait
 des métiers sans lien (table élargie) ; `millesime` absent sous le levier `metiers_sans_valeurs` ; le compte des
 identifiants d'enregistrement (10 018, mesuré : 0 retiré, 0 changé).
+
+## 13. Décision de Matteo 15603 sur L3 (17/11 au matin)
+
+- Règle adoptée, tirage de 20 relu (« je ne vois rien d'absurde ») : `data/reference/metiers/regle_licences_pro.csv`
+  (R1, listes fermées de niveaux). 279 liens validés, 66 rejetés, relecteur Matteo, motif
+  `regle_licences_pro.csv:R1 (décideur Matteo 15603 ...)`. Les 59 liens d'octobre restent `propose` (non tranchés).
+- Contrôle T-METIER-L3, indépendant de `statut_lien_mention` ; leviers `metier_lp_regle_inversee`,
+  `metier_lp_propose_reste`. Moteur : « des licences professionnelles » dans `LIBELLES_RELIES` (garde de
+  `phrase_relies`) ; src_v2_sha 7d95dc9aee18 (git archive de ff2a645f).
+- Base `base_vm4` (5 min 42 s), refusée par T-DERIVE seul. Témoin contre `base_vm3` (elle-même « ajouts seuls » contre
+  `cd12b036`, choix accepté par Jarvis) : 345 liens L3 changés (statut, relecteur, date, motif ; même clé), 200 listes
+  de formations non reliées (171 raccourcies, 29 vides retirées ; les formations sorties sont exactement les 345 FOR
+  des liens décidés, aucune entrée), `meta` ; rien d'autre. 28 leviers rougis, base verte avant. Tests métiers : 121
+  verts sur 122 avant le report d'empreinte, puis verts.
+- Défaut trouvé avant la construction : un « ; » dans le texte de la règle décalait les colonnes du CSV sans erreur
+  (simulation : 345 propose au lieu de 279/66) ; garde de largeur ajoutée aux tables de la vague.
