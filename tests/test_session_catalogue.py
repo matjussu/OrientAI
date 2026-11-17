@@ -157,3 +157,140 @@ def test_paysage_repli_sur_2025_pour_la_meme_formation(monkeypatch, tmp_path):
     monkeypatch.setenv("ORIENTIA_CATALOGUE", "2026")
     # perdu en 2026 : repli sur 2025 ; changé : celui de 2026 ; neuf : celui de 2026
     assert sc.paysage_par_gta() == {"1": "AAA", "2": "CCC", "3": "DDD"}
+
+
+# ── B445 : classement des neuves non classées (docs/catalogue/b445/LECTURE-B445.md) ────────────────────────────────
+ENTETE_TABLE = ["id", "critere", "valeur", "espace", "fili", "form_lib_voe_acc", "fil_lib_voe_acc", "statut", "relu_par",
+                "relu_le", "preuve", "note"]
+
+
+def _ligne_table(id_, critere, valeur, groupe, espace="psup", statut="valide"):
+    return {"id": id_, "critere": critere, "valeur": valeur, "espace": espace, "fili": groupe[0],
+            "form_lib_voe_acc": groupe[1], "fil_lib_voe_acc": groupe[2], "statut": statut,
+            "relu_par": "test" if statut == "valide" else "", "relu_le": "2026-11-17" if statut == "valide" else ""}
+
+
+@pytest.fixture
+def jeu_b445(tmp_path):
+    psup = [
+        _psup("1", fili="Licence", form="Licence - Sciences humaines et sociales", fil="Histoire"),
+        _psup("2", fili="Licence", form="Licence - Sciences humaines et sociales", fil="Histoire"),
+        _psup("3", fili="Licence", form="Licence - Arts-lettres-langues", fil="Histoire"),
+        _psup("4", fili="Licence", form="Licence - Arts", fil="Musicologie"),           # même code, mention différente
+        _psup("5", fili="Licence", form="Licence - Arts", fil="Cinéma"),
+        _psup("6", fili="Autre formation", form="DSP", fil="DSP - Ancien"),             # sortie en 2026 : code 700 appris
+    ]
+    cat = [
+        _cat("1", "300", "Licence - Histoire", tf="Licence"),
+        _cat("2", "300", "Licence - Histoire", tf="Licence"),
+        _cat("3", "300", "Licence - Histoire", tf="Licence"),
+        _cat("4", "400", "Licence - Musicologie", tf="Licence"),
+        _cat("5", "400", "Licence - Cinéma", tf="Licence"),
+        _cat("40", "300", "Licence - Histoire - Parcours Monde", tf="Licence"),      # mention commune : groupe fréquent
+        _cat("41", "400", "Licence - Arts du spectacle", tf="Licence"),              # mentions différentes : dehors
+        _cat("42", "700", "DSP - Neuf", tf="Diplômes d'université"),                  # code connu par les sorties 2025
+        _cat("43", "800", "Formation professionnelle - Gestionnaire paie (Bac +3)", tf="Formations professionnelles"),
+        _cat("44", "801", "CUPGE - Informatique", tf="Licence sélective"),             # ligne par gta
+        _cat("45", "802", "Formation non relue - X", tf="Licence"),                   # ligne de table non relue
+        _cat("46", "300", "Licence - Histoire", tf="Licence"),                        # déjà au catalogue 2025, sans chiffres
+    ]
+    precedent = [{"gta": g, "code_formation": c} for g, c in
+                 (("1", "300"), ("2", "300"), ("3", "300"), ("4", "400"), ("5", "400"), ("6", "700"), ("46", "300"))]
+    table = [
+        _ligne_table("P", "prefixe_nom", "Formation professionnelle - ", ("Autre formation", "Formation professionnelle",
+                                                                          "{reste}")),
+        _ligne_table("G", "gta", "44", ("Autre formation", "CUPGE - Sciences, technologie, santé", "Informatique")),
+        _ligne_table("N", "prefixe_nom", "Formation non relue - ", ("Licence", "Licence", "{reste}"), statut="a_relire"),
+    ]
+    return (_ecrire(tmp_path / "cat.csv", ENTETE_CAT, cat),
+            {"psup": _ecrire(tmp_path / "psup.csv", ENTETE_PSUP, psup),
+             "app": _ecrire(tmp_path / "app.csv", ENTETE_APP, [])},
+            _ecrire(tmp_path / "c25.csv", ["gta", "code_formation"], precedent),
+            _ecrire(tmp_path / "table.csv", ENTETE_TABLE, table))
+
+
+def _construire_b445(jeu_b445):
+    cat, sessions, precedent, table = jeu_b445
+    fichiers, rapport = sc.construire("2026", cat, sessions, precedent, sc.charger_table(table))
+    return {li["cod_aff_form"]: li for li in fichiers["sorties"]["psup"]}, rapport
+
+
+def test_b445_mention_commune_garde_filiere_et_mention(jeu_b445):
+    lignes, rapport = _construire_b445(jeu_b445)
+    assert (lignes["40"]["fili"], lignes["40"]["form_lib_voe_acc"], lignes["40"]["fil_lib_voe_acc"]) == \
+        ("Licence", "Licence - Sciences humaines et sociales", "Histoire")      # 2 contre 1
+    assert "41" not in lignes and "41" in rapport["ids_non_classes"]           # Musicologie ou Cinéma : rien de deviné
+
+
+def test_b445_code_appris_sur_les_sorties_de_2025(jeu_b445):
+    lignes, _ = _construire_b445(jeu_b445)
+    assert lignes["42"]["fil_lib_voe_acc"] == "DSP - Ancien"
+
+
+def test_b445_table_par_prefixe_et_par_gta_relues_seulement(jeu_b445):
+    lignes, rapport = _construire_b445(jeu_b445)
+    assert lignes["43"]["fil_lib_voe_acc"] == "Gestionnaire paie (Bac +3)"
+    assert lignes["43"]["form_lib_voe_acc"] == "Formation professionnelle"
+    assert lignes["44"]["form_lib_voe_acc"] == "CUPGE - Sciences, technologie, santé"
+    assert "45" not in lignes and "45" in rapport["ids_non_classes"]           # ligne non relue : sans effet
+
+
+def test_b445_neuve_deja_au_catalogue_precedent(jeu_b445):
+    _, rapport = _construire_b445(jeu_b445)
+    assert rapport["ids_sans_chiffres_publies"]["psup"] == ["46"]
+    assert "40" in rapport["ids_neuves"]["psup"] and "40" not in rapport["ids_sans_chiffres_publies"]["psup"]
+
+
+def test_b445_ligne_de_table_validee_sans_relecteur_refusee(tmp_path):
+    t = _ecrire(tmp_path / "t.csv", ENTETE_TABLE, [dict(_ligne_table("X", "gta", "1", ("a", "b", "c")), relu_par="")])
+    with pytest.raises(ValueError, match="sans relecteur"):
+        sc.charger_table(t)
+
+
+@pytest.mark.parametrize("levier,test", [
+    ("mention_commune", test_b445_mention_commune_garde_filiere_et_mention),
+    ("table", test_b445_table_par_prefixe_et_par_gta_relues_seulement),
+    ("raison", test_b445_neuve_deja_au_catalogue_precedent),
+])
+def test_falsification_b445(levier, test, jeu_b445, monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_CATALOGUE", levier)
+    with pytest.raises(AssertionError):
+        test(jeu_b445)
+
+
+# T-CATALOGUE-RAISON : contrôle de la base, relu sur le catalogue précédent brut (pas sur la liste du correctif).
+def _base_raisons(tmp_path, raisons: dict[str, str]):
+    import sqlite3
+    con = sqlite3.connect(tmp_path / "b.sqlite")
+    con.execute("CREATE TABLE valeur (id TEXT, session TEXT, statut TEXT, raison TEXT)")
+    con.executemany("INSERT INTO valeur VALUES (?, '2025', 'non_disponible', ?)", raisons.items())
+    return con
+
+
+def _catalogue_precedent(monkeypatch, tmp_path, neuves):
+    c25 = _ecrire(tmp_path / "c25.csv", ["gta", "code_formation"], [{"gta": "46", "code_formation": "1"}])
+    monkeypatch.setattr(sc, "chemin_verifie", lambda nom: c25)
+    monkeypatch.setattr(sc, "fiches_du_catalogue", lambda: {"neuves": neuves, "sorties": set(),
+                                                             "sans_chiffres_publies": set()})
+
+
+NOUVELLE = "formation absente du jeu Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ..."
+NON_PUBLIES = "formation absente du jeu Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation"
+
+
+def test_controle_raison_juste(monkeypatch, tmp_path):
+    _catalogue_precedent(monkeypatch, tmp_path, {"psup:40", "psup:46"})
+    con = _base_raisons(tmp_path, {"psup:40": NOUVELLE, "psup:46": NON_PUBLIES})
+    assert sc.controler_raisons(con) == {}
+
+
+def test_controle_raison_rougit_sur_une_raison_fausse(monkeypatch, tmp_path):
+    _catalogue_precedent(monkeypatch, tmp_path, {"psup:40", "psup:46"})
+    con = _base_raisons(tmp_path, {"psup:40": NOUVELLE, "psup:46": NOUVELLE})      # le défaut trouvé le 17/11
+    assert [f[0] for f in sc.controler_raisons(con)["T-CATALOGUE-RAISON"]] == ["psup:46"]
+
+
+def test_controle_raison_rougit_sur_zero_fiche(monkeypatch, tmp_path):
+    _catalogue_precedent(monkeypatch, tmp_path, {"psup:40"})
+    con = _base_raisons(tmp_path, {})
+    assert "T-CATALOGUE-RAISON" in sc.controler_raisons(con)

@@ -30,7 +30,7 @@ Les écoles privées passent en dernier ; ce sont elles qui glissent si un train
 | Lot | Contenu | Qui | Début | Fin visée | Dépend de |
 |---|---|---|---|---|---|
 | V1a | Répétition générale sur le catalogue 2026 : module `session_catalogue`, chaîne branchée, base à blanc, témoin, test d'accès, éclaireur | Claudette 2 | 16/11 | 24/11 | rien |
-| V2 | Milieu des études : L2, L3, licences pro, M2 (existence par SISE, insertion par InserSup), poursuites nationales (Onisep fiches formations) ; sans capacités | Claudette 2 | 24/11 | 04/12 | V1a (chaîne) |
+| V2 | Entrées en cours d'études et licences pro : L2, L3, licences pro (formations à part entière), M2 (existence par SISE, insertion par InserSup), poursuites nationales (Onisep fiches formations) ; sans capacités | Claudette 2 | 24/11 | 04/12 | V1a (chaîne) |
 | VM | Métiers : 431 métiers Onisep manquants, sens « je veux devenir X » par les formations minimales requises, salaires de début (texte Onisep relu, « selon l'Onisep ») | Claudette 1 | ~20/11 (sa fin d'ordre) | 04/12 | rien côté base ; moteur `metiers` |
 | P1 | **Train 1** : base du catalogue 2026 + VM + V2, recette, procédure de prod | les deux | 04/12 | 09/12 (prod sur go) | V1a, V2, VM |
 | V3a | Prépas des autres filières (SCEI : PC, PT, TSI, BCPST ; BCE si sourçable) | Claudette 1 | 07/12 | 11/12 | rien (fichier à plat du moteur) |
@@ -45,12 +45,28 @@ sont plus au catalogue ; la 2026 en est plus proche que la 2025, et le train 1 r
 17/12. Si Matteo préfère n'aller en prod qu'une fois sur le 2027, P1 devient une recette sans prod : rien d'autre ne
 change.
 
+## 2 bis. Revue humaine avant chaque train (Matteo 15569, relayé par Jarvis le 16/11)
+
+Avant le go de prod de CHAQUE train (1, 2, 3), en plus des contrôles, des témoins et du banc :
+- une **page de revue de 20 fiches neuves ou modifiées**, tirées au hasard par un script (graine écrite dans la page,
+  tirage rejouable), **stratifiées par famille** du train : années ouvertes, licences pro, MEEF, M2 neufs, poursuites,
+  métiers (selon ce que le train porte) ;
+- chaque fiche **telle que Claire la lit** (sortie de `lire_fiche`), chaque valeur avec sa source cliquable ;
+- **lisible sur iPhone** : une fiche par bloc, aucun tableau large ;
+- Matteo ou Ella la parcourt en 10 minutes et signale. **Une erreur trouvée = on cherche toutes ses sœurs** (même
+  règle, même source) avant de livrer, et on ajoute le contrôle qui l'aurait attrapée.
+
+Durée ajoutée par train : environ une demi-journée (script, page, lecture, sœurs éventuelles), comprise dans la marge.
+
 ## 3. Dépendances et règles de partage
 
 - **Une construction de base à la fois** sur la machine (verrou `clairiere-lourd`). Mesure du 16/11 : étapes A, B et B2
   en 28 s, 38 s et 49 s, jusqu'à 2,2 Go de mémoire ; l'étape C a été **arrêtée par manque de mémoire** (environ 700 Mo
   libres, quatre sessions Claude et Chrome ouverts), son pic n'est pas mesuré. Construire quand rien d'autre de lourd
   ne tourne ; deux constructions en même temps ne tiennent pas.
+- **Étape C en deux commandes** (`--sans-controles` puis `--controler-seulement`), chacune sous les 10 min d'une
+  commande : mesuré le 16/11 sur secteur, 4 min 28 pour la construction (2,9 Go) et 1 min 40 pour les contrôles (170 Mo),
+  contre 5 min 37 en un seul processus, verdict identique à l'octet (`docs/catalogue/processus-a-part/MESURE.md`).
 - **Disque** : C: à 14 Go libres le 16/11 (arrêt sous 10 Go). Le disque Linux vit dans un fichier sur C: : chaque
   construction complète écrit environ 1 Go (corpus et base). Les bases à blanc se suppriment après leur diff.
 - **Un seul dépôt, deux agents** : chacun son worktree, commits étroits, toute opération sur `.git` annoncée (règle 14).

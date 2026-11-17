@@ -253,7 +253,9 @@ ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "9cf685c8525a"}
 # `src_v2_sha` relevé sur `git archive` de la tête de la PR (`docs/memoire/relever_v2w.py --arbre`) ; corpus du lot M4
 # (fiche « Comment je fonctionne » v2, B404, et calendrier Parcoursup 2027 en source officielle, B405 : 0638f3ff19b4,
 # index `page` recalculé le 14/11 pour 0,008764 USD, docs/memoire/mesures/index_m4.json).
-ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "cfd4c9b6fc26", "prompt_fichier_sha": "b76f2e49189e",
+# Vague 2 (poursuites Onisep dans lire_fiche, GO de Jarvis du 16/11, ordre 2026-11-16-1340) : src_v2_sha 9f1fa1bbf3d4
+# (avant cfd4c9b6fc26 en prod) ; à merger avec le train 1, dans le même déploiement que la base, jamais avant.
+ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "9f1fa1bbf3d4", "prompt_fichier_sha": "b76f2e49189e",
                "corpus_sha": "0638f3ff19b4"}
 ATTENDU = ATTENDU_V2W   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
