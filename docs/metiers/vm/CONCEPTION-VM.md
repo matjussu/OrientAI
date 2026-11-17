@@ -203,3 +203,34 @@ fermée d'indicateurs (`metiers._faits_enr`). Mesure du 17/11 : le moteur de `cd
   mesurée sur ses décisions passées (rejetés : 318 sur 342 vers un métier inférieur à bac+2 ; validés : 43 sur 1 820),
   plus un tirage de 20 liens ; ou relecture complète après le train. Paquet : `relecture/PAQUET-relecture-matteo.md`,
   produit par `mesures/paquet_relecture.py` (graine 20261117), avec les 59 liens encore `propose` des lots d'octobre.
+
+## 12. Suite complète du moteur (17/11, nuit), base VM avec L3, code b3c7b172 puis 4c2c8f82
+
+Jouée par tranches sous verrou et `garde.sh` (plafond 570 s par tranche), sur la base `base_vm3` (fichier
+`0397e8be8489`) liée en lecture seule. Comptes relevés sur la sortie de chaque tranche :
+
+| Tranche | Verts | Échecs |
+|---|---|---|
+| 00 | 1 100 | 1 (empreinte de base) |
+| 01 | 739 | 0 |
+| 02a | 437 | 3 (2 vague 2 ; 1 corrigé chez moi, puis vert) |
+| 02b | 743 | 0 |
+| 03 | 1 147 | 5 (2 vague 2 ; 3 corrigés chez moi, puis verts) |
+| 04 | 838 | 0 |
+| 05a | 757 | 1 (T-DERIVE) |
+| 05c | 119 | 1 (vague 2) |
+| 05d (`test_v2_lotC.py` seul, plafond 3 000 s) | 22 | 0 (29 min 31 s, B453) |
+| 05e (254 premiers) et 05f (89 restants) | 253 + 89 | 1 (vague 2) |
+| Rejeu après correctifs (92 fichiers qui lisent les outils) | 2 242 | 3 (vague 2) |
+
+**8 échecs restants, tous attendus au train côté vague 2** : `test_vraie_base_acceptee` (empreinte de base),
+`test_fiche_cite_le_compte_de_la_base_servie` et `test_compte_de_la_fiche_sur_la_base_servie` (34 898 formations contre
+33 631), `test_c5_levier_types_figes` (« autre » 2 712 contre 1 626), `test_g7_aucun_nombre_lu_dans_un_marqueur_sur_toute_la_base`
+(34 944 contre 33 677), `test_ex_aequo_caches_signales_et_options_montrees` (1 016 contre 974),
+`test_masters_valides_gardent_t_domaine` et `test_socle_debouches::test_base_propre_verte` (T-DERIVE). **A/B** : les
+8 échouent à l'identique sur la base de référence construite sur git archive de `cd12b036` (même code, autre base),
+donc sans la vague métiers.
+
+Défauts trouvés par la suite et corrigés chez moi : la phrase « Métiers reliés dont le nom contient ces mots » listait
+des métiers sans lien (table élargie) ; `millesime` absent sous le levier `metiers_sans_valeurs` ; le compte des
+identifiants d'enregistrement (10 018, mesuré : 0 retiré, 0 changé).
