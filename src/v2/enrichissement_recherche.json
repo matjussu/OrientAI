@@ -19,7 +19,8 @@
  "empreintes": {
   "ideo_actions_es": "8be533eb71b0",
   "rncp_export": "1cb8def69658",
-  "base": "9b47dad5f5e5"
+  "base": "ed20697b9429",
+  "recompte": "train 1, 17/11 : comptes par intitulé recomptés sur cette base (les sources Idéo et RNCP ne sont pas relues ; l'export RNCP du 05/10 n'est pas dans le dépôt)"
  },
  "liste_blanche_formacode": [
   "43405",
@@ -50,7 +51,7 @@
   {
    "mots": "Psychomotricité",
    "intitules": {
-    "D.E Psychomotricien": 21
+    "D.E Psychomotricien": 22
    },
    "source": {
     "type": "formacode",
@@ -67,7 +68,7 @@
   {
    "mots": "Orthophonie",
    "intitules": {
-    "Certificat de capacité d'Orthophoniste": 22
+    "Certificat de capacité d'Orthophoniste": 23
    },
    "source": {
     "type": "formacode",
@@ -84,8 +85,7 @@
   {
    "mots": "Ergothérapie",
    "intitules": {
-    "D.E Ergothérapeute": 28,
-    "D.E Ergothérapeute - en apprentissage": 1
+    "D.E Ergothérapeute": 27
    },
    "source": {
     "type": "formacode",
@@ -136,8 +136,8 @@
   {
    "mots": "soins infirmiers",
    "intitules": {
-    "D.E Infirmier": 341,
-    "D.E Infirmier - Réservé aux personnes en situation de handicap": 3
+    "D.E Infirmier": 336,
+    "D.E Infirmier - Réservé aux personnes en situation de handicap": 2
    },
    "source": {
     "type": "filiere_parcoursup",

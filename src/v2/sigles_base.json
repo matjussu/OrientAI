@@ -1,9 +1,9 @@
 {
  "_regle": "Chaque lecture s'extrait de la base, jamais à la main : un intitulé ou une spécialité qui écrit « forme longue (SIGLE) » donne le sigle et sa lecture, la plus courte fin de la forme longue dont les initiales des mots pleins (hors mots vides) forment le sigle. Une lecture n'est gardée que si elle est écrite d'un seul tenant dans l'intitulé ou la spécialité d'au moins une fiche (la règle de `sigles.json`). Un sigle déjà dans `sigles.json` (table relue à la main) est laissé à elle. Un sigle écrit seul (hors de sa parenthèse) dans plus d'intitulés que sa forme longue désigne d'abord autre chose : il est écarté et tracé (mesure du 13/10 sur la base 9b47dad5f5e5 : « PCSI » seul dans 139 intitulés de CPGE, sa forme longue dans 8 licences ; ajouté, il aurait fait sortir ces licences pour un élève qui demande la prépa).",
- "_base": "7bcdbbe0b031",
+ "_base": "ed20697b9429",
  "_ecartes": {
   "bim": {
-   "seul": 16,
+   "seul": 6,
    "forme_longue": 2
   },
   "cadre": {
@@ -22,6 +22,10 @@
    "seul": 9,
    "forme_longue": 1
   },
+  "isi": {
+   "seul": 2,
+   "forme_longue": 1
+  },
   "mer": {
    "seul": 20,
    "forme_longue": 1
@@ -34,20 +38,24 @@
    "seul": 4,
    "forme_longue": 2
   },
+  "pcm": {
+   "seul": 3,
+   "forme_longue": 1
+  },
   "pcsi": {
-   "seul": 141,
+   "seul": 140,
    "forme_longue": 12
   },
   "sti": {
-   "seul": 57,
+   "seul": 89,
    "forme_longue": 4
   },
   "stl": {
-   "seul": 20,
+   "seul": 19,
    "forme_longue": 1
   },
   "terre": {
-   "seul": 203,
+   "seul": 195,
    "forme_longue": 1
   },
   "the": {
@@ -271,16 +279,6 @@
    "vu_dans": {
     "approche pluridisciplinaire des pathologies chroniques et motrices": [
      "mm:1702623C6GN5"
-    ]
-   }
-  },
-  "apt": {
-   "lectures": [
-    "activites pour tous"
-   ],
-   "vu_dans": {
-    "activites pour tous": [
-     "psup:22233"
     ]
    }
   },
@@ -593,7 +591,7 @@
     "comptabilite controle audit": [
      "mm:1800886P8NQA",
      "mm:1800886PGKIN",
-     "psup:49889"
+     "psup:53104"
     ]
    }
   },
@@ -1349,8 +1347,7 @@
    ],
    "vu_dans": {
     "education formation enseignement culture": [
-     "psup:17345",
-     "psup:18641"
+     "psup:17345"
     ]
    }
   },
@@ -1472,8 +1469,7 @@
    ],
    "vu_dans": {
     "etude de la langue francaise": [
-     "psup:28937",
-     "psup:44434"
+     "psup:28937"
     ]
    }
   },
@@ -1744,6 +1740,16 @@
    "vu_dans": {
     "filiere integree france espagne": [
      "psup:25932"
+    ]
+   }
+  },
+  "fifi": {
+   "lectures": [
+    "filiere integree france italie"
+   ],
+   "vu_dans": {
+    "filiere integree france italie": [
+     "psup:51249"
     ]
    }
   },
@@ -2394,20 +2400,6 @@
     ]
    }
   },
-  "isi": {
-   "lectures": [
-    "ingenierie de la securite incendie",
-    "ingenierie de la statistique et informatique"
-   ],
-   "vu_dans": {
-    "ingenierie de la securite incendie": [
-     "mm:1800847WA178"
-    ],
-    "ingenierie de la statistique et informatique": [
-     "psup:48585"
-    ]
-   }
-  },
   "isme": {
    "lectures": [
     "information scientifique et mediation en environnement"
@@ -2477,6 +2469,18 @@
      "mm:2200232CGDA1",
      "mm:2200232CGDFN",
      "mm:2200232CGEAV"
+    ]
+   }
+  },
+  "lame": {
+   "lectures": [
+    "licence acces aux metiers de l enseignement"
+   ],
+   "vu_dans": {
+    "licence acces aux metiers de l enseignement": [
+     "psup:51929",
+     "psup:51930",
+     "psup:51931"
     ]
    }
   },
@@ -2960,8 +2964,8 @@
    "vu_dans": {
     "mathematiques physique chimie": [
      "psup:32596",
-     "psup:32599",
-     "psup:32680"
+     "psup:51477",
+     "psup:51479"
     ]
    }
   },
@@ -3002,6 +3006,18 @@
    "vu_dans": {
     "modelisation pharmacocinetique pharmacodynamique": [
      "mm:2100117CJB4S"
+    ]
+   }
+  },
+  "mppe": {
+   "lectures": [
+    "mediations politiques publiques educatives"
+   ],
+   "vu_dans": {
+    "mediations politiques publiques educatives": [
+     "psup:51022",
+     "psup:51023",
+     "psup:51024"
     ]
    }
   },
@@ -3284,13 +3300,13 @@
     ]
    }
   },
-  "pcm": {
+  "pcge": {
    "lectures": [
-    "politiques conflits memoires"
+    "physique chimie geosciences et environnement"
    ],
    "vu_dans": {
-    "politiques conflits memoires": [
-     "mm:1800199SMQHD"
+    "physique chimie geosciences et environnement": [
+     "psup:52373"
     ]
    }
   },
@@ -3330,28 +3346,6 @@
     ]
    }
   },
-  "pcst": {
-   "lectures": [
-    "physique chimie sciences de la terre"
-   ],
-   "vu_dans": {
-    "physique chimie sciences de la terre": [
-     "psup:10915",
-     "psup:27922",
-     "psup:39184"
-    ]
-   }
-  },
-  "pcsti": {
-   "lectures": [
-    "physique chimie sciences de la terre et ingenierie"
-   ],
-   "vu_dans": {
-    "physique chimie sciences de la terre et ingenierie": [
-     "psup:32498"
-    ]
-   }
-  },
   "pcstm": {
    "lectures": [
     "physique chimie sciences de la terre et mecanique"
@@ -3359,7 +3353,8 @@
    "vu_dans": {
     "physique chimie sciences de la terre et mecanique": [
      "psup:26776",
-     "psup:26778"
+     "psup:26778",
+     "psup:51932"
     ]
    }
   },
@@ -3528,17 +3523,12 @@
   },
   "pppe": {
    "lectures": [
-    "parcours preparatoire au professorat de ecoles",
     "parcours preparatoire au professorat des ecoles"
    ],
    "vu_dans": {
-    "parcours preparatoire au professorat de ecoles": [
-     "psup:45810"
-    ],
     "parcours preparatoire au professorat des ecoles": [
-     "psup:31807",
-     "psup:32075",
-     "psup:32168"
+     "psup:35956",
+     "psup:36080"
     ]
    }
   },
@@ -4142,7 +4132,8 @@
    ],
    "vu_dans": {
     "sciences de la vie de la terre et de l environnement": [
-     "psup:16549"
+     "psup:16549",
+     "psup:43331"
     ]
    }
   },
