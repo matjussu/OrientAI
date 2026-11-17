@@ -36,6 +36,7 @@ import csv
 import hashlib
 import json
 import os
+import re
 import sqlite3
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -50,7 +51,8 @@ REGLE = "sise_fiches_neuves"
 REGLE_INSERTION = "sise_lp_insersup"
 POPULATION = "diplômés sortants, ensemble (genre, nationalité, régime d'inscription)"
 NATURE = "sise"
-SABOTAGES = ("fiche_sans_cle", "fiche_avec_capacite", "libelle_entree", "l3_creee", "m2_coaccredite", "lp_double", "exclusion_ignoree")
+SABOTAGES = ("fiche_sans_cle", "fiche_avec_capacite", "libelle_entree", "l3_creee", "m2_coaccredite", "lp_double", "exclusion_ignoree",
+             "lp_annee_l3")
 # Doublons probables relus à la main, retirés un par un avec motif (relecture du 16/11, décision de Jarvis par délégation).
 EXCLUSIONS = Path(__file__).resolve().parents[2] / "data" / "reference" / "sise_fiches_exclues.csv"
 
@@ -231,7 +233,10 @@ class FichesSise:
             codes = sorted({x["diplom"] for x in lignes})
             id_ = id_fiche("|".join(cle))
             lib = r["libelle_intitule_1"] + (f" - {r['libelle_intitule_2']}" if r.get("libelle_intitule_2") else "")
-            type_, type_lib, annee = {"licence_pro": ("autre", "Licence professionnelle", "L3"),
+            # Une licence pro est une formation à part, pas la 3e année d'une licence (Matteo 15610, 17/11) : son année
+            # de graphe est « LP », que le moteur ne range pas avec les années d'une licence (T-LP-A-PART).
+            type_, type_lib, annee = {"licence_pro": ("autre", "Licence professionnelle",
+                                                      "L3" if self.sabotage == "lp_annee_l3" else "LP"),
                                       "L3": ("licence", "Licence", "L3"), "M2": ("master", "Master", "M2")}[sorte]
             # L'intitulé nomme l'année ; il ne dit jamais qu'on peut y entrer (Matteo, relayé par Jarvis le 16/11 : des
             # inscrits prouvent que l'année existe, pas qu'on y entre depuis une autre formation). T-SISE-LIBELLE.
@@ -381,4 +386,35 @@ def controler(con: sqlite3.Connection) -> dict[str, list]:
     mauvais = [(i, l) for i, l in libelles if any(m in (l or "").lower() for m in mots)]
     if mauvais:
         out["T-SISE-LIBELLE"] = mauvais[:5]
+    out.update(controler_lp_a_part(con))
     return out
+
+
+ANNEE_DE_LICENCE = re.compile(r"\b(L[123]|[123](e|re|ème|ere) année|troisième année|année de licence)\b", re.I)
+
+
+def controler_lp_a_part(con: sqlite3.Connection) -> dict[str, list]:
+    """T-LP-A-PART (Matteo 15610, 17/11) : une licence pro née de SISE est une formation à part entière. Son libellé de
+    type est « Licence professionnelle », son intitulé commence par lui, son année de graphe est « LP » (jamais une année
+    de licence), et aucun libellé de sa fiche, de son nœud ou de ses chiffres ne nomme une année de licence. Levier :
+    ORIENTIA_SABOTAGE_FICHES_SISE=lp_annee_l3."""
+    lignes = con.execute(
+        "SELECT f.id, f.intitule, f.type_libelle, json_extract(n.attributs_json, '$.annee'), n.libelle FROM formation f "
+        "JOIN noeud n ON n.noeud_id = f.id WHERE n.cree_par_regle = ? AND f.type_libelle = 'Licence professionnelle'",
+        (REGLE,)).fetchall()
+    # Sans licence pro (toutes exclues, ou source sans licence pro), la garantie est sans objet ; elle se falsifie par le
+    # levier, et le compte réel se relit sur la base construite (1 088 licences pro le 17/11).
+    fautes = []
+    for fid, intitule, type_lib, annee, libelle in lignes:
+        if annee != "LP":
+            fautes.append((fid, f"année de graphe {annee!r}, attendu 'LP'"))
+        if not (intitule or "").startswith("Licence professionnelle"):
+            fautes.append((fid, f"intitulé {intitule!r}"))
+        for texte in (intitule, libelle):
+            if ANNEE_DE_LICENCE.search(texte or ""):
+                fautes.append((fid, f"libellé qui nomme une année de licence : {texte!r}"))
+    fautes += [(portee, f"chiffre {ind!r} : {pop!r}") for portee, ind, pop in con.execute(
+        "SELECT f.portee, f.indicateur, f.population FROM fait f JOIN noeud n ON n.noeud_id = f.portee "
+        "WHERE n.libelle LIKE 'Licence professionnelle%' AND n.cree_par_regle = ?", (REGLE,))
+        if ind != "inscrits_lp" or ANNEE_DE_LICENCE.search(pop or "")]
+    return {"T-LP-A-PART": fautes[:5] + ([("...", f"{len(fautes)} fautes")] if len(fautes) > 5 else [])} if fautes else {}

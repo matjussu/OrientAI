@@ -6,6 +6,7 @@ déjà un master de la base dans le même département ne devient pas une fiche 
 """
 from __future__ import annotations
 
+import json
 import sqlite3
 
 import pytest
@@ -77,7 +78,7 @@ def _base(g, formations, lieux=()) -> sqlite3.Connection:
     con = sqlite3.connect(":memory:")
     con.execute("CREATE TABLE formation (id, type, filiere, intitule, espace, type_libelle)")
     con.execute("CREATE TABLE lieu (id, code_departement)")
-    con.execute("CREATE TABLE noeud (noeud_id, cree_par_regle, libelle)")
+    con.execute("CREATE TABLE noeud (noeud_id, cree_par_regle, libelle, attributs_json)")
     con.execute("CREATE TABLE fait (portee, indicateur, population)")
     con.execute("CREATE TABLE identifiant (noeud_id, systeme, valeur, source_id)")
     con.execute("CREATE TABLE lien (de, vers, regle_id)")
@@ -85,8 +86,9 @@ def _base(g, formations, lieux=()) -> sqlite3.Connection:
     con.executemany("INSERT INTO formation VALUES (?,?,?,?,?,?)", [(f["id"], f["type"], f.get("filiere"), f["intitule"],
                                                                     f["espace"], f.get("type_libelle")) for f in formations])
     con.executemany("INSERT INTO lieu VALUES (?,?)", [(l["id"], l.get("code_departement")) for l in lieux])
-    con.executemany("INSERT INTO noeud VALUES (?,?,?)", [(n["noeud_id"], n["cree_par_regle"], n["libelle"])
-                                                         for n in g.noeud.values()])
+    con.executemany("INSERT INTO noeud VALUES (?,?,?,?)", [(n["noeud_id"], n["cree_par_regle"], n["libelle"],
+                                                            n.get("attributs_json"))
+                                                           for n in g.noeud.values()])
     con.executemany("INSERT INTO fait VALUES (?,?,?)", [(x["portee"], x["indicateur"], x.get("population"))
                                                         for x in g.fait.values()])
     con.executemany("INSERT INTO identifiant VALUES (?,?,?,?)",
@@ -122,7 +124,8 @@ def test_m2_co_accreditee_et_lp_jumelle_non_creees(monkeypatch):
 @pytest.mark.parametrize("levier,controle", [("fiche_sans_cle", "T-SISE-FICHE"), ("fiche_avec_capacite", "T-SISE-FICHE"),
                                               ("libelle_entree", "T-SISE-LIBELLE"), ("l3_creee", "T-SISE-DOUBLON"),
                                               ("m2_coaccredite", "T-SISE-DOUBLON"),
-                                              ("lp_double", "T-SISE-DOUBLON"), ("exclusion_ignoree", "T-SISE-DOUBLON")])
+                                              ("lp_double", "T-SISE-DOUBLON"), ("exclusion_ignoree", "T-SISE-DOUBLON"),
+                                              ("lp_annee_l3", "T-LP-A-PART")])
 def test_falsification(levier, controle, monkeypatch):
     g, formations, lieux = _construire(monkeypatch, levier,
                                        master_voisin=levier in ("l3_creee", "m2_coaccredite", "lp_double"))
@@ -201,3 +204,19 @@ def test_exclusion_relue_retire_la_fiche(monkeypatch):
 
 def test_liste_d_exclusion_du_depot_lisible():
     assert {"M2|klrvr|master|BIOLOGIE SANTE", "M2|cqyN7|master|MATHEMATIQUES"} <= gf.exclusions()
+
+
+def test_licence_pro_formation_a_part(monkeypatch):
+    """Matteo 15610 (17/11) : une licence pro n'est pas la 3e année d'une licence ; son année de graphe est « LP »."""
+    g, formations, lieux = _construire(monkeypatch)
+    lp = next(f for f in formations if f["type_libelle"] == "Licence professionnelle")
+    assert json.loads(g.noeud[lp["id"]]["attributs_json"])["annee"] == "LP"
+    assert lp["intitule"].startswith("Licence professionnelle") and not gf.ANNEE_DE_LICENCE.search(lp["intitule"])
+    assert gf.controler_lp_a_part(_base(g, formations, lieux)) == {}
+
+
+def test_lp_a_part_rougit_sur_un_intitule_d_annee(monkeypatch):
+    g, formations, lieux = _construire(monkeypatch)
+    lp = next(f for f in formations if f["type_libelle"] == "Licence professionnelle")
+    lp["intitule"] += ", 3e année (L3)"
+    assert gf.controler_lp_a_part(_base(g, formations, lieux))["T-LP-A-PART"][0][0] == lp["id"]
