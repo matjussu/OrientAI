@@ -46,6 +46,7 @@ from src.collect import (controles_eco, graphe_annees_ouvertes, graphe_debouches
                          graphe_insertion_nationale,
                          graphe_metiers, controles_domaine, sites_universite)
 from src.collect.communes import ReferentielCommunes, cle_nom
+from src.collect import session_catalogue
 from src.collect.session_catalogue import catalogue_demande, chemin_session, paysage_par_gta
 from src.collect.sources_officielles import RACINE, charger_verrou, chemin_verifie
 from src.collect.inclusion import TABLE as TABLE_INCLUSION, Inclusion
@@ -533,6 +534,19 @@ class Constructeur:
             d = self.mention_decidee.ligne(fili, mention)
             if d and d["statut"] == "valide" and d["niveau"] == "sect":
                 sect = {d["code"]}
+            elif d and d["statut"] == "valide" and d["nomenclature"] == "nsf" and d["niveau"] == "grp":
+                # B445 (LPE, décision Jarvis du 16/11) : une mention neuve qu'aucun secteur SISE ne range entre au groupe
+                # NSF écrit, affiché par la ligne de affiche_comme.csv de ce groupe (333 : enseignement, Matteo 13712).
+                # Le graphe des domaines lit la même ligne (graphe_domaines._decidee).
+                from src.collect.nsf_bts import GroupesBTS
+                if getattr(self, "affichage_nsf", None) is None:
+                    self.affichage_nsf = GroupesBTS.charger([], [])
+                a = self.affichage_nsf.cle_affichage(d["code"])
+                if not a:
+                    self.l.compte(f"exclues:{fili}:mention_decidee_nsf_sans_affichage")
+                    return None
+                self.l.compte(f"entrees_par_filiere:{fili}:mention_decidee_nsf")
+                return {**f, "domaine": a[0], "domaine_regle": f"MENTION:nsf:grp:{d['code']}"}
         cle = None
         if len(sect) == 1:
             code = next(iter(sect))
@@ -701,10 +715,14 @@ class Constructeur:
         src = "parcoursup_2025" if espace == "psup" else "parcoursup_apprentissage_2025"
         # Vague 1 : une formation neuve du catalogue demandé n'était pas dans la session 2025 ; ses chiffres de 2025 sont
         # absents pour cette raison-là, pas parce que la source laisse le champ vide. Sans catalogue : ensemble vide.
+        # B445 : une neuve déjà au catalogue de 2025 n'est pas nouvelle, Parcoursup n'a pas publié ses chiffres.
         if not hasattr(self, "_neuves_catalogue"):
             from src.collect.session_catalogue import fiches_du_catalogue
-            self._neuves_catalogue = (fiches_du_catalogue() or {}).get("neuves", set())
+            fc = fiches_du_catalogue() or {}
+            self._neuves_catalogue = fc.get("neuves", set())
+            self._non_publiees_catalogue = fc.get("sans_chiffres_publies", set())
         neuve = id_ in self._neuves_catalogue
+        non_publiee = id_ in self._non_publiees_catalogue
         hist = (f.get("admission") or {}).get("historique") or {}
         for nom, c in self.champs.items():
             if c["parent"] or c["type_valeur"] in ("groupe", "booleen") or not champ_s_applique(c, espace, type_):
@@ -728,7 +746,9 @@ class Constructeur:
                 if v is None:
                     # Formation absente du jeu de la session : aucune ligne source ne porte ce chiffre,
                     # donc pas d'identifiant (sinon il pointerait vers une ligne qui n'existe pas).
-                    raison = (f"formation absente du jeu Parcoursup {s} : nouvelle au catalogue "
+                    raison = (f"formation absente du jeu Parcoursup {s} : chiffres non publiés par Parcoursup pour "
+                              "cette formation" if neuve and non_publiee and s == "2025" else
+                              f"formation absente du jeu Parcoursup {s} : nouvelle au catalogue "
                               f"{os.environ.get('ORIENTIA_CATALOGUE')}, les chiffres de sa première session ne sont pas "
                               "encore publiés" if neuve and s == "2025" else
                               f"formation absente du jeu Parcoursup {s}" if not present
@@ -1457,6 +1477,7 @@ def controler_et_promouvoir(provisoire: Path, base: Path, manifeste: Path, sabot
         fautes.update(graphe_annees_ouvertes.controler(con))                              # vague 2, années ouvertes
         fautes.update(graphe_fiches_sise.controler(con))                                  # vague 2, fiches neuves
         fautes.update(graphe_poursuites_onisep.controler(con, onisep_brut))              # vague 2, poursuites Onisep
+        fautes.update(session_catalogue.controler_raisons(con))                           # B445, raison des chiffres absents
         alarmes = etat["alarmes"] + alarmes
         if not refs.derive:
             fautes["T-DERIVE"] = [("référence de dérive absente : la construire par --ecrire-reference-derive",)]
