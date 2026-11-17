@@ -264,10 +264,13 @@ ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "9cf685c8525a"}
 # fichier 989775fc3c26, canonique fcf7540265c2 ; puis corrections de la revue des 20 fiches (Matteo 15637) : définition
 # des inscrits de licence pro dans la table champ (seule différence, avec l'empreinte de la table des champs dans meta),
 # fichier ed20697b9429, canonique 03cf2b976d58 ; src_v2_sha e84dba987b03 relevé sur git archive de c52f6cd8 (ligne
-# InserSup sans taux, accord). Locale jusqu'au go de Matteo pour le train (volume et ORIENTIA_BASE_C_PATH avec le
-# déploiement, jamais avant).
-ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "e84dba987b03", "prompt_fichier_sha": "b76f2e49189e",
-               "corpus_sha": "7f55d16cf496", "base_sha256": "ed20697b9429a9f091cafb37400ffcf6b26ce20dba598e92e8614157b704e5c2"}
+# InserSup sans taux, accord). Puis tables tirées de la base recomptées (sigles, enrichissement, correspondance du lot 4,
+# 17/11) : src_v2_sha 370fa0340033 relevé sur git archive de 64670258 ; base refaite pour la seule entrée
+# references_metiers de meta, fichier 0cf2d76283bc, canonique inchangée 03cf2b976d58 ; lire_fiche identique sur 3 490
+# fiches (une sur dix, témoin : 73 écarts avec le moteur de 66c237ac). Locale jusqu'au go de Matteo pour le train (volume
+# et ORIENTIA_BASE_C_PATH avec le déploiement, jamais avant).
+ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "370fa0340033", "prompt_fichier_sha": "b76f2e49189e",
+               "corpus_sha": "7f55d16cf496", "base_sha256": "0cf2d76283bc60759456450a7cb7134b4e0ec9afe8d7aa4b9639a2054454d03c"}
 ATTENDU = ATTENDU_V2W   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
