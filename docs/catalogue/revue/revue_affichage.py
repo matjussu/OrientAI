@@ -53,14 +53,17 @@ def familles(con: sqlite3.Connection, ids_session: dict, rng: random.Random) -> 
     metiers_nr = q("SELECT DISTINCT n.libelle FROM noeud n JOIN fait f ON f.portee = n.noeud_id "
                    "WHERE n.type_noeud = 'metier' AND f.indicateur = 'formations_min_non_reliees_onisep'")
     return {
-        "licences_pro": {"tirees": tirer(lp, rng, N - 1) + tirer(lp_2_3, rng, 1), "population": len(lp),
+        "licences_pro": {"tirees": tirer(lp, rng, N - 1) + tirer(lp_2_3, rng, 1), "population": len(lp), "ids": lp,
                          "note": "dont 1 classée « en 2 ou 3 ans » par SISE"},
-        "m2_sans_ancre": {"tirees": tirer(m2, rng), "population": len(m2)},
-        "neuves_catalogue_2026": {"tirees": tirer(sorted(neuves - non_publiees), rng), "population": len(neuves - non_publiees)},
-        "chiffres_non_publies": {"tirees": tirer(sorted(non_publiees), rng), "population": len(non_publiees)},
-        "doubles_diplomes": {"tirees": tirer(doubles, rng), "population": len(doubles)},
-        "poursuites_onisep": {"tirees": tirer(poursuites, rng), "population": len(poursuites)},
+        "m2_sans_ancre": {"tirees": tirer(m2, rng), "population": len(m2), "ids": m2},
+        "neuves_catalogue_2026": {"tirees": tirer(sorted(neuves - non_publiees), rng), "population": len(neuves - non_publiees),
+                                  "ids": sorted(neuves - non_publiees)},
+        "chiffres_non_publies": {"tirees": tirer(sorted(non_publiees), rng), "population": len(non_publiees),
+                                 "ids": sorted(non_publiees)},
+        "doubles_diplomes": {"tirees": tirer(doubles, rng), "population": len(doubles), "ids": doubles},
+        "poursuites_onisep": {"tirees": tirer(poursuites, rng), "population": len(poursuites), "ids": poursuites},
         "metiers": {"tirees": tirer(metiers, rng, N - 2) + tirer(metiers_nr, rng, 2), "population": len(set(metiers) | set(metiers_nr)),
+                    "ids": sorted(set(metiers) | set(metiers_nr)),
                     "outil": "metiers", "note": "3 avec salaire ou marché du travail, 2 avec formations non reliées"},
     }
 
