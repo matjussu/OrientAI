@@ -549,6 +549,17 @@ def _mention_demandee(con, mention: str | None) -> tuple[str, str]:
             return cle, trouve[0]
         connues = {r[0]: r[1] for r in con.execute(
             "SELECT noeud_id, libelle FROM noeud WHERE type_noeud = 'diplome_national' AND noeud_id LIKE 'dn:lp:%'")}
+        # Contre-passe de la relecture du 17/11 : « licence pro aménagement paysager » désigne la SEULE licence pro dont la
+        # mention normée commence par ces mots entiers (« AMENAGEMENT PAYSAGER CONCEPTION GESTION ENTRETIEN »). Clé
+        # fermée : début exact sur des mots entiers, un seul diplôme ; plusieurs, ou aucun, et la demande est refusée.
+        if _sabotage() != "lp_prefixe_ignore":
+            debut = cle + " "
+            par_debut = [k for k in connues if k.startswith(debut)]
+            if len(par_debut) == 1:
+                return par_debut[0], connues[par_debut[0]]
+            if len(par_debut) > 1:
+                raise bc.FiltreInvalide(f"mention {mention!r} : plusieurs licences pro commencent ainsi, précise : "
+                                        f"{sorted(connues[k] for k in par_debut)}")
         proches = difflib.get_close_matches(cle, list(connues), n=5, cutoff=0.6)
         raise bc.FiltreInvalide(f"mention {mention!r} inconnue de ma base ; licences pro proches : "
                                 f"{[connues[p] for p in proches]}")
