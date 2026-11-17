@@ -165,11 +165,19 @@ def test_doubles_licences_couvre_exactement_les_intitules_de_double():
     # docs/domaines/doubles_licences.py sur la base L3 du 27/10 (137 double_licence, 121 a_relire), proposés.
     # Lot L4 : 258 relus en 13655 (validés) ; 2 doubles neufs entrés par les mentions tranchées (Sciences et technologies /
     # Musicologie), à relire (relecture L4).
-    assert {r["id"] for r in lignes} == attendus and len(attendus) == 380
+    # Train 1 (catalogue 2026, lu dans la base, mesuré le 17/11) : la table garde les lignes des doubles sorties du
+    # catalogue (17, toutes dans ses sorties) ; aucune double de la base ne lui manque ; 380 -> 423 doubles en base
+    # (60 lignes neuves relues, docs/catalogue/train1).
+    from src.collect.session_catalogue import fiches_du_catalogue
+    sorties = (fiches_du_catalogue(con) or {"sorties": set()})["sorties"]
+    table = {r["id"] for r in lignes}
+    assert attendus <= table and table - attendus <= sorties and len(attendus) == 423
     # Relecture L4, section 6 bis (13712, 28/10) : les 2 doubles neufs classés double_licence, validés ; plus aucune ligne
     # à relire. Table relue le 29/10 (base P2 7bcdbbe0b031, B246) : 243 double_licence, 137 licence_plus_autre.
     assert {r["classe"] for r in lignes} == {"double_licence", "licence_plus_autre"}
-    assert sum(r["statut"] == "valide" for r in lignes) == 120 + 258 + 2
+    # Train 1 (B445, 17/11) : + 60 lignes des doubles neuves du catalogue 2026, classées par Claudette 2 sur le critère de
+    # Matteo 13655 (délégation de Jarvis du 16/11), validées ; table de 440 lignes, toutes validées.
+    assert sum(r["statut"] == "valide" for r in lignes) == 120 + 258 + 2 + 60 == len(lignes)
 
 
 def test_nsf_extraite_aux_comptes_du_decret():
@@ -237,7 +245,17 @@ def test_aucun_secondaire_ne_repete_un_principal():
     # rangées dans la branche dom:site, dont l'affichage reste « propose » ; elles n'ont pas de bloc, par décision. Base
     # 0942519dcc0e (30/10) : 130 fiches, lues dans la base.
     a_relire |= {r[0] for r in con.execute("SELECT id FROM formation WHERE espace = 'univ'")}
-    assert len(blocs) == len(ids) and {i for i, b in blocs.items() if not b} == a_relire
+    # Train 1 (catalogue 2026, lu dans la base, mesuré le 17/11) : les fiches des listes sorties du catalogue ne sont plus
+    # en base (59) ; les neuves dont le rangement n'est pas validé n'ont pas de bloc, comme les lignes « propose » et
+    # « sans_domaine » des listes (292 : titres pro 124, CS 89, BPJEPS 34, FCIL 24, IEP 10 en groupe NSF 128 non
+    # validé, DEJEPS 5, et 6 autres, règles SPEC de domaine_regle).
+    from src.collect.session_catalogue import fiches_du_catalogue
+    cat = fiches_du_catalogue(con) or {"sorties": set(), "neuves": set()}
+    sans_bloc = {i for i, b in blocs.items() if not b}
+    assert len(blocs) == len(ids) and sans_bloc - cat["neuves"] == a_relire - cat["sorties"]
+    assert all(r.startswith("SPEC:") for (r,) in con.execute(
+        "SELECT domaine_regle FROM formation WHERE id IN (%s)" % ",".join("?" * len(sans_bloc - a_relire)),
+        sorted(sans_bloc - a_relire)))
     for b in blocs.values():
         if b:
             assert not {p["cle"] for p in b["principaux"]} & {s["cle"] for s in b["secondaires"]}

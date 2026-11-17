@@ -113,13 +113,38 @@ def catalogue_demande() -> dict | None:
     return {"annee": annee, "manifeste_sha256": sha256(sortie / f"session_catalogue_{annee}.manifest.json")}
 
 
-def fiches_du_catalogue() -> dict[str, set[str]] | None:
+def catalogue_de_la_base(con) -> dict | None:
+    """Catalogue demandé à la construction de cette base (`{"annee", "manifeste_sha256"}`, `meta.entrees.catalogue`),
+    None sans catalogue."""
+    ligne = con.execute("SELECT valeur FROM meta WHERE cle = 'entrees'").fetchone()
+    return (json.loads(ligne[0]) if ligne else {}).get("catalogue")
+
+
+def fiches_du_catalogue(con=None) -> dict[str, set[str]] | None:
     """Pour les contrôles de la base : ids de fiche sortis du catalogue demandé et ids neufs qu'il a classés ; None
-    sans catalogue demandé (les contrôles gardent alors leur sens d'avant, à l'identique)."""
-    annee = os.environ.get("ORIENTIA_CATALOGUE")
-    if not annee:
-        return None
-    sortie = Path(os.environ.get("ORIENTIA_CATALOGUE_DIR") or SORTIE_DEFAUT)
+    sans catalogue demandé (les contrôles gardent alors leur sens d'avant, à l'identique).
+
+    Avec `con` (une base construite) : le catalogue est celui de la base (`meta.entrees.catalogue`), jamais celui de
+    l'environnement de celui qui relit. Le 17/11, T-ECO-PERIMETRE et T-CATALOGUE-RAISON lisaient ORIENTIA_CATALOGUE :
+    la base du train 1 était verte dans sa passe de contrôle et rouge dans tests/test_eco_gestion_lot1.py, lancé sans
+    la variable (même défaut que T-METIER-DECIDE, corrigé par Claudette 1). Les listes sont relues dans le fichier ids
+    du dossier du catalogue, dont le manifeste doit porter l'empreinte gardée par la base : fichier absent ou empreinte
+    différente, c'est une erreur, jamais un None silencieux. Sans `con` (pendant la construction) : l'environnement."""
+    if con is not None:
+        cat = catalogue_de_la_base(con)
+        if not cat:
+            return None
+        annee = cat["annee"]
+        sortie = Path(os.environ.get("ORIENTIA_CATALOGUE_DIR") or SORTIE_DEFAUT)
+        manifeste = sortie / f"session_catalogue_{annee}.manifest.json"
+        if not manifeste.exists() or sha256(manifeste) != cat.get("manifeste_sha256"):
+            raise ValueError(f"catalogue {annee} de la base introuvable ou différent dans {sortie} (manifeste "
+                             f"{cat.get('manifeste_sha256', '')[:12]} attendu) : poser ORIENTIA_CATALOGUE_DIR")
+    else:
+        annee = os.environ.get("ORIENTIA_CATALOGUE")
+        if not annee:
+            return None
+        sortie = Path(os.environ.get("ORIENTIA_CATALOGUE_DIR") or SORTIE_DEFAUT)
     ids = json.loads((sortie / f"session_catalogue_{annee}.ids.json").read_text(encoding="utf-8"))
     pref = {"psup": "psup:", "app": "psup_app:"}
     return {"sorties": {pref[e] + g for e, v in ids["ids_sortis"].items() for g in v},
@@ -133,7 +158,7 @@ def controler_raisons(con) -> dict[str, list]:
     """T-CATALOGUE-RAISON (B445) : une neuve en base dit pourquoi ses chiffres de 2025 manquent, et la raison suit la
     présence de sa formation au catalogue de 2025, relue ici dans le brut verrouillé, pas dans la liste écrite par
     `construire` (un défaut de la liste ne doit pas rendre le contrôle aveugle). Vide sans catalogue demandé."""
-    fc = fiches_du_catalogue()
+    fc = fiches_du_catalogue(con)
     if not fc:
         return {}
     prec = {li["gta"] for li in lire(chemin_verifie(f"cartographie_parcoursup_{SESSION_SOURCE}"))[1] if li.get("gta")}

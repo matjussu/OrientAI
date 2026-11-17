@@ -8,6 +8,8 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
+import json
+
 import pytest
 
 from src.collect import session_catalogue as sc
@@ -279,7 +281,7 @@ def _base_raisons(tmp_path, raisons: dict[str, str], pages: dict[str, str] | Non
 def _catalogue_precedent(monkeypatch, tmp_path, neuves):
     c25 = _ecrire(tmp_path / "c25.csv", ["gta", "code_formation"], [{"gta": "46", "code_formation": "1"}])
     monkeypatch.setattr(sc, "chemin_verifie", lambda nom: c25)
-    monkeypatch.setattr(sc, "fiches_du_catalogue", lambda: {"neuves": neuves, "sorties": set(),
+    monkeypatch.setattr(sc, "fiches_du_catalogue", lambda *_: {"neuves": neuves, "sorties": set(),
                                                              "sans_chiffres_publies": set()})
 
 
@@ -331,3 +333,42 @@ def test_contrat_lu_dans_le_catalogue():
     assert sc.contrat_du_catalogue("Privés") == "Privé"
     assert sc.contrat_du_catalogue("Privés en contrat avec l’Etat / EESC") == "Privé"
     assert sc.contrat_du_catalogue("") == ""
+
+
+# Le catalogue d'une base se lit dans la base (17/11 : même base, deux verdicts selon ORIENTIA_CATALOGUE du relecteur).
+def _base_avec_catalogue(tmp_path, cat: dict | None):
+    import sqlite3
+    con = sqlite3.connect(tmp_path / "m.sqlite")
+    con.execute("CREATE TABLE meta (cle TEXT, valeur TEXT)")
+    con.execute("INSERT INTO meta VALUES ('entrees', ?)", (json.dumps({"catalogue": cat} if cat else {}),))
+    return con
+
+
+def _dossier_catalogue(tmp_path):
+    d = tmp_path / "cat"
+    d.mkdir()
+    (d / "session_catalogue_2026.manifest.json").write_text("{}", encoding="utf-8")
+    (d / "session_catalogue_2026.ids.json").write_text(json.dumps(
+        {"ids_sortis": {"psup": ["1"]}, "ids_neuves": {"app": ["2"]}, "ids_sans_chiffres_publies": {}}), encoding="utf-8")
+    return d
+
+
+def test_catalogue_lu_dans_la_base_pas_dans_l_environnement(monkeypatch, tmp_path):
+    d = _dossier_catalogue(tmp_path)
+    monkeypatch.setenv("ORIENTIA_CATALOGUE_DIR", str(d))
+    monkeypatch.delenv("ORIENTIA_CATALOGUE", raising=False)
+    con = _base_avec_catalogue(tmp_path, {"annee": "2026", "manifeste_sha256": sc.sha256(d / "session_catalogue_2026.manifest.json")})
+    fc = sc.fiches_du_catalogue(con)
+    assert fc["sorties"] == {"psup:1"} and fc["neuves"] == {"psup_app:2"}
+    monkeypatch.setenv("ORIENTIA_CATALOGUE", "2026")          # une base sans catalogue reste sans catalogue
+    autre = tmp_path / "autre"
+    autre.mkdir()
+    assert sc.fiches_du_catalogue(_base_avec_catalogue(autre, None)) is None
+
+
+def test_catalogue_de_la_base_introuvable_echoue(monkeypatch, tmp_path):
+    d = _dossier_catalogue(tmp_path)
+    monkeypatch.setenv("ORIENTIA_CATALOGUE_DIR", str(d))
+    con = _base_avec_catalogue(tmp_path, {"annee": "2026", "manifeste_sha256": "0" * 64})   # autre manifeste
+    with pytest.raises(ValueError, match="introuvable ou différent"):
+        sc.fiches_du_catalogue(con)
