@@ -1,12 +1,16 @@
-"""Revue humaine de 20 fiches avant le train 1 (Matteo 15569) : message Telegram, une entrée courte par fiche.
+"""Revue humaine de 20 fiches avant le train 1 (Matteo 15569 ; format de Jarvis du 17/11) : messages Telegram.
 
 Usage : PYTHONPATH=. python docs/catalogue/revue/revue_20_fiches.py <base> <ids.json de session_catalogue> <sortie.txt> [graine]
 
-Tirage stratifié par famille (graine écrite en tête du message, 15569 par défaut : le numéro de la demande de Matteo),
-sur la base et le code du train : licences pro 4, M2 sans ancre 3, neuves du catalogue 2026 3, chiffres non publiés 2,
-doubles diplômes 3, poursuites Onisep 3, métiers 2. Pour chaque fiche : numéro, nom, ce que Claire en dit (les premières
-lignes de lire_fiche essentiel, ou de metiers, telles qu'elles sortent), ses sources et son lien. Matteo répond « ok » ou
-par numéros.
+Tirage stratifié par famille, inchangé depuis la première version (graine 15569 par défaut : le numéro de la demande de
+Matteo ; mêmes populations, même ordre, donc mêmes fiches) : licences pro 4, M2 sans ancre 3, neuves du catalogue 2026 3,
+chiffres non publiés 2, doubles diplômes 3, poursuites Onisep 3, métiers 2.
+
+Par fiche, en français simple et SANS troncature : ce que c'est (nom, lieu), CE QUI EST NEUF dans sa famille (les lignes
+de lire_fiche en détail, ou de metiers, qui portent la nouveauté, nettoyées des renvois [[...]], S1 et « portée »), la
+source en clair, l'identifiant. Les sources de l'outil metiers sont ses enregistrements [[f-...]] (Onisep), pas une ligne
+« Sources : » : la première version les lisait mal et écrivait « aucune source citée » (revue de Jarvis du 17/11).
+4 messages au plus, coupés entre deux fiches. Matteo répond « ok » ou par numéros.
 """
 from __future__ import annotations
 
@@ -26,22 +30,76 @@ from src.v2.outils import Outils  # noqa: E402
 
 QUOTAS = {"licences_pro": 4, "m2_sans_ancre": 3, "neuves_catalogue_2026": 3, "chiffres_non_publies": 2,
           "doubles_diplomes": 3, "poursuites_onisep": 3, "metiers": 2}
-NOMS = {"licences_pro": "Licence pro", "m2_sans_ancre": "M2 sans L1/M1 en base", "neuves_catalogue_2026": "Nouvelle 2026",
-        "chiffres_non_publies": "Sans chiffres publiés", "doubles_diplomes": "Double diplôme",
-        "poursuites_onisep": "Poursuites Onisep", "metiers": "Métier"}
+TITRES = {"licences_pro": "Licence pro", "m2_sans_ancre": "Master, 2e année seule dans ma base",
+          "neuves_catalogue_2026": "Nouvelle au catalogue 2026", "chiffres_non_publies": "Sans chiffres publiés",
+          "doubles_diplomes": "Double diplôme", "poursuites_onisep": "Poursuites citées par l'Onisep", "metiers": "Métier"}
+# Lignes qui portent la nouveauté de chaque famille (début de ligne de lire_fiche en détail).
+NEUF = {"licences_pro": ("Insertion (InserSup", "Inscrits"), "m2_sans_ancre": ("Inscrits", "Insertion (InserSup"),
+        "neuves_catalogue_2026": ("Candidats ayant postulé", "Places"),
+        "chiffres_non_publies": ("Candidats ayant postulé", "Places"),
+        "doubles_diplomes": ("Coût", "Droits", "Frais"), "poursuites_onisep": ("Poursuites",)}
+SOURCES = {"licences_pro": "ministère de l'Enseignement supérieur (SIES : InserSup, inscrits SISE)",
+           "m2_sans_ancre": "ministère de l'Enseignement supérieur (SIES : inscrits SISE)",
+           "neuves_catalogue_2026": "catalogue Parcoursup 2026", "chiffres_non_publies": "catalogue Parcoursup 2026",
+           "doubles_diplomes": "Parcoursup et barème des droits d'inscription", "poursuites_onisep": "Onisep",
+           "metiers": "Onisep (fiche métier)"}
 
 
-def court(texte: str, n: int = 3, largeur: int = 230) -> list[str]:
-    lignes = [x for x in texte.split("\n") if x.startswith("- ")][:n]
-    return [x if len(x) <= largeur else x[:largeur - 1] + "…" for x in lignes]
+def nettoyer(ligne: str) -> str:
+    ligne = re.sub(r"\[\[[a-z]-[0-9a-f]+\]\]\s*", "", ligne)
+    ligne = re.sub(r",? ?portée [a-z_]+", "", ligne)
+    ligne = re.sub(r", S\d+\)", ")", ligne)
+    ligne = re.sub(r" ?\(S\d+\)", "", ligne)
+    return ligne.lstrip("- ").strip()
 
 
-def sources(texte: str) -> str:
-    m = re.search(r"^Sources : (.*)$", texte, re.M)
-    if not m:
-        return "aucune source citée"
-    noms = re.findall(r"S\d+ ([^;]+?)(?: ;|$)", m.group(1))
-    return " ; ".join(n.split(",")[0].strip() for n in noms)[:200]
+def lignes_neuves(texte: str, debuts: tuple[str, ...]) -> list[str]:
+    out = []
+    for d in debuts:
+        for y in texte.split("\n"):
+            if nettoyer(y).startswith(d) and nettoyer(y) not in out:
+                out.append(nettoyer(y))
+    return out
+
+
+def court(ligne: str) -> str:
+    """Une ligne de lire_fiche en français court : sans sa définition, et pour un chiffre absent sur plusieurs sessions,
+    la session la plus récente seule (les suivantes disent la même absence)."""
+    ligne = re.split(r"\. Définition : ", ligne)[0]
+    ligne = re.sub(r" ; non disponible \(session 20\d\d[^)]*\)", "", ligne)
+    ligne = re.sub(r"\(InserSup, promotion ([\d,]+), [^)]*\)", lambda m: f"(InserSup, promotion {m.group(1).replace(',', '-')})",
+                   ligne)
+    if ligne.startswith("Inscrits"):
+        ligne += " ; Claire précise que ce chiffre ne dit pas qu'on peut y entrer"
+    return ligne
+
+
+def entree_metier(t: str) -> list[str]:
+    out = []
+    for y in (nettoyer(z) for z in t.split("\n")):
+        if y.startswith("niveau d'accès"):
+            out.append("Niveau pour exercer : " + y.split(" : ", 1)[1].split(" (")[0])
+        elif y.startswith("Formation minimale"):
+            out.append("Formations minimales : " + y.split(" : ", 1)[1].rstrip(" ;:").replace(" ; liste limitée", ""))
+        elif y.startswith("Salaire :") or y.startswith("salaire du débutant"):
+            out.append("Salaire : " + (y.split(" : ", 1)[1] if y.startswith("salaire") else "pas de chiffre officiel"))
+        elif y.startswith("intégrer le marché du travail"):
+            out.append("Marché du travail : texte de l'Onisep cité tel quel, non daté par la source")
+    return out
+
+
+def entree(o, con, fam: str, x: str) -> tuple[str, list[str]]:
+    if fam == "metiers":
+        return f"{x} (métier)", entree_metier(o.executer("metiers", {"metier": x}).texte)
+    detail = o.executer("lire_fiche", {"id": x, "detail": True}).texte
+    nom = re.sub(r"^\[fiche [^]]+\] ", "", detail.split("\n")[0])
+    nom = re.sub(r" \| fiche officielle : \S+", "", nom)
+    neuf = [court(y) for y in lignes_neuves(detail, NEUF[fam])]
+    if fam == "doubles_diplomes":
+        r = con.execute("SELECT specialite FROM formation WHERE id = ?", (x,)).fetchone()
+        if r and r[0]:
+            neuf.insert(0, f"Mentions lues par nous : {r[0].removeprefix('mentions ')}")
+    return nom, neuf
 
 
 def main(base: Path, ids_json: Path, sortie: Path, graine: int) -> int:
@@ -56,27 +114,12 @@ def main(base: Path, ids_json: Path, sortie: Path, graine: int) -> int:
     blocs, n = [f"Revue de 20 fiches avant le train 1 (tirage par famille, graine {graine}). Réponds « ok » ou les "
                 "numéros qui posent problème."], 0
     for fam, q in QUOTAS.items():
-        population = fams[fam]["ids"]
-        for x in rng.sample(sorted(population), q):
+        for x in rng.sample(sorted(fams[fam]["ids"]), q):
             n += 1
-            if fam == "metiers":
-                t = o.executer("metiers", {"metier": x}).texte
-                entete = f"{n}. [{NOMS[fam]}] {x}"
-                lignes = [y[:170] for y in t.split("\n")[1:4] if y.strip()]
-                lien = ""
-            else:
-                t = o.executer("lire_fiche", {"id": x, "detail": False}).texte
-                nom = re.sub(r"^\[fiche [^]]+\] ", "", t.split("\n")[0])[:160]
-                entete = f"{n}. [{NOMS[fam]}] {nom}"
-                lignes = [y for y in court(t, 2, 170) if "autre chiffre" not in y and "autres chiffres" not in y]
-                if not lignes:     # rien d'autre en essentiel : la première ligne du détail
-                    t = o.executer("lire_fiche", {"id": x, "detail": True}).texte
-                    lignes = court(t, 1, 170)
-                r = con.execute("SELECT lien_officiel FROM formation WHERE id = ?", (x,)).fetchone()
-                lien = f"\n   lien : {r[0]}" if r and r[0] else ""
-            blocs.append(entete + "\n" + "\n".join(f"   {y}" for y in lignes) + f"\n   sources : {sources(t)}" + lien
-                         + f"\n   ({x})")
-    # Messages Telegram de 4 096 caractères au plus, coupés entre deux fiches.
+            nom, neuf = entree(o, con, fam, x)
+            corps = neuf or ["(rien de neuf affiché pour cette fiche)"]
+            blocs.append(f"{n}. [{TITRES[fam]}] {nom}\n" + "\n".join(f"   {y}" for y in corps)
+                         + f"\n   Source : {SOURCES[fam]}\n   ({x})")
     messages, courant = [], ""
     for b in blocs:
         if courant and len(courant) + len(b) + 2 > 3900:
