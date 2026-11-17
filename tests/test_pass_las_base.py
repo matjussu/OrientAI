@@ -78,11 +78,18 @@ def con():
 def test_b31_les_11_fiches_attendues_sont_retypees(con):
     attendus = json.loads(ATTENDUS.read_text(encoding="utf-8"))["attendus"]
     assert len(attendus) == 11
+    # Train 1 (catalogue 2026, lu dans la base, 17/11) : psup_app:45640 et psup_app:45918 (BTS en apprentissage) sont
+    # sortis du catalogue 2026 ; les 9 autres restent retypées.
+    from src.collect.session_catalogue import fiches_du_catalogue
+    sorties = (fiches_du_catalogue(con) or {"sorties": set()})["sorties"]
+    assert sum(a["id"] in sorties for a in attendus) == 2
     for a in attendus:
+        if a["id"] in sorties:
+            continue
         assert con.execute("SELECT type FROM formation WHERE id = ?", (a["id"],)).fetchone()[0] == a["apres"], a
     assert con.execute("SELECT count(*) FROM formation WHERE intitule LIKE 'CUPGE - %' AND type <> 'cupge'").fetchone()[0] == 0
     assert con.execute("SELECT type, count(*) FROM formation WHERE type IN ('pass', 'las') GROUP BY type").fetchall() \
-        == [("las", 513), ("pass", 287)]
+        == [("las", 463), ("pass", 282)]   # train 1 : LAS 64 sorties, 14 neuves ; PASS 16 sorties, 11 neuves (17/11)
 
 
 @base_du_lot
