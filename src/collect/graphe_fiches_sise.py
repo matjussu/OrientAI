@@ -245,8 +245,7 @@ class FichesSise:
             self.comptes[f"{sorte}:domaine " + ("calculé" if dom else "non calculé")] += 1
             self.formations.append({
                 "id": id_, "espace": "univ", "identifiant_source": f"sise:{'|'.join(cle[1:])}",
-                "intitule": (f"{type_lib} {lib}" + (" (en 2 ou 3 ans)" if en_2_ou_3_ans(lignes) else ""))
-                if sorte == "licence_pro" else f"{type_lib} {lib}, {nom_annee}",
+                "intitule": f"{type_lib} {lib}" if sorte == "licence_pro" else f"{type_lib} {lib}, {nom_annee}",
                 "etablissement": r["etablissement_lib"], "uai": r.get("etablissement_id_uai"), "statut": "Public",
                 "statut_detaille": None, "type": type_, "type_libelle": type_lib, "filiere": r["libelle_intitule_1"],
                 "specialite": r.get("libelle_intitule_2") or None, "apprentissage": 0, "selectivite": None,
@@ -275,7 +274,11 @@ class FichesSise:
             self.g.ajouter_fait({"portee": noeud, "indicateur": ind, "famille": "contexte", "valeur_num": effectif,
                                  "unite": "inscrits", "millesime": MILLESIME, "source_id": SOURCE,
                                  "statistique": "effectif", "methode_code": "sise_effectif_annee",
-                                 "population": f"inscrits en {MILLESIME}, tous publics",
+                                 # Mention de la source, attribuée à SISE, jamais dans l'intitulé (revue du 17/11 : elle s'y
+                                 # lisait comme une durée affirmée par nous).
+                                 "population": f"inscrits en {MILLESIME}, tous publics" + (
+                                     " ; SISE classe ce diplôme en « licence professionnelle en 2 ou 3 ans »"
+                                     if sorte == "licence_pro" and en_2_ou_3_ans(lignes) else ""),
                                  "denombre_par_nous": int(len(lignes) > 1), "origine": f"sise:{paysage}:{','.join(codes)}"})
             if self.sabotage == "fiche_avec_capacite":
                 self.g.ajouter_fait({"portee": noeud, "indicateur": "capacite_accueil_l2", "famille": "capacite",

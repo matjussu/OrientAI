@@ -97,6 +97,7 @@ SABOTAGES = {
     "insertion": "un taux d'emploi InserSup à 6 mois modifié (+1) : psup:7596, ligne 1",
     "indicateur_inconnu": "un indicateur d'insertion sans colonne ajouté (doit être refusé à la construction)",
     "alternance": "un lien d'alternance supprimé",
+    "alternance_neuve_dite_non": "C4 : une formation absente de la session 2025 dite « pas en alternance »",
     "table_orpheline": "une table que l'audit ne connaît pas ajoutée à la base",
     "concordance_valeur": "un chiffre de page publique modifié (+1) : candidats ayant postulé de psup:7596",
     "b31_prefixe_partout": "B31 : les règles de type sur l'intitulé passent en tête (798 PASS et LAS deviennent licence)",
@@ -253,6 +254,17 @@ def _num(x):
 
 
 # ── Construction ───────────────────────────────────────────────────────────────────────────
+# C4 de la revue d'affichage du 17/11 : le jeu apprentissage de la session 2025 ne dit rien d'une formation qui n'y
+# figure pas (neuve du catalogue, ou chiffres non publiés) ; « pas en alternance » serait affirmé sans source. Un « oui »
+# reste : il cite une formation en apprentissage réelle de la session 2025.
+RAISON_ALTERNANCE_NEUVE = ("formation absente de la session 2025 : le jeu apprentissage de cette session ne dit pas si "
+                           "elle existe en alternance")
+
+
+def alternance_non_fondee(neuve: bool, existe_en_apprentissage: bool) -> bool:
+    return neuve and not existe_en_apprentissage
+
+
 class Constructeur:
     def __init__(self, corpus: list[dict], sabotage: str | None = None, avec_verrou: bool = True,
                  inclusion: Inclusion | None = None):
@@ -830,6 +842,16 @@ class Constructeur:
             return
         val = env["valeur"]
         sid = self._source_enveloppe(env)
+        if not hasattr(self, "_neuves_catalogue"):
+            from src.collect.session_catalogue import fiches_du_catalogue
+            fc = fiches_du_catalogue() or {}
+            self._neuves_catalogue = fc.get("neuves", set())
+            self._non_publiees_catalogue = fc.get("sans_chiffres_publies", set())
+        if alternance_non_fondee(id_ in self._neuves_catalogue, bool(val.get("existe_en_apprentissage"))) \
+                and self.sabotage != "alternance_neuve_dite_non":
+            self.l.valeur.append(_v(id_, "alternance", SANS_SESSION, statut="non_disponible", raison=RAISON_ALTERNANCE_NEUVE,
+                                    source_id=sid, millesime=env.get("millesime")))
+            return
         self.l.valeur.append(_v(id_, "alternance", SANS_SESSION, num=1 if val.get("existe_en_apprentissage") else 0,
                                 unite="0/1", source_id=sid, millesime=env.get("millesime"),
                                 rattachement=env.get("rattachement")))

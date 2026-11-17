@@ -101,6 +101,7 @@ RAYON_COMMUNE_KM = 20.0
 # que l'élève demande (docs/couverture/p2/mesures/b240_appels_reels.json).
 AILLEURS_MAX = 5
 SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclue",   # licence pro à part (17/11)
+             "lp_trouvees_par_licence", "vide_avant_site",
              "poursuites_sans_attribution",   # vague 2 : poursuites Onisep rendues sans attribution (src/v2/poursuites.py)
              "essentiel_tout", "definitions_supprimees", "intitule_sous_chaine", "ex_aequo_coupes", "libelles_absents",
              "appel_entier_refuse", "zone_ignoree", "portee_insertion_absente", "effectifs_juxtaposes",
@@ -843,6 +844,9 @@ class Outils:
         # Lot 1 éco-gestion : fiches du type calculé « dcg » (bc.TYPES_CALCULES), pour trouver_formation et lister_valeurs.
         self.dcg_ids = frozenset(r[0] for r in b.con.execute(
             f"SELECT f.id FROM formation f WHERE {bc.TYPES_CALCULES['dcg']}"))
+        # Licence pro à part entière (Matteo 15610) : fiches du type calculé « licence_pro », pour trouver_formation.
+        self.lp_ids = frozenset(r[0] for r in b.con.execute(
+            f"SELECT f.id FROM formation f WHERE {bc.TYPES_CALCULES['licence_pro']}"))
         # B240 : établissement Paysage de chaque fiche (cartographie Parcoursup, MonMaster), quand la base le porte ; et
         # les fiches à l'étranger qui en ont un (3 sur 21 sur la base L4, mesure du 28/10).
         self.paysage_de = dict(b.con.execute(
@@ -1395,12 +1399,6 @@ class Outils:
                 continue
             if domaines and s["cle"] not in domaines:
                 continue
-            if apprentissage is not None and bool(self._apprentissage_site(fid)) != bool(apprentissage):
-                # Une fiche née de SISE porte apprentissage = 0 parce que SISE ne dit rien de l'alternance (B454) : elle
-                # n'est ni gardée comme en alternance ni écartée en silence ; rendue à part. Levier `alternance_sise_exclue`.
-                if s.get("nature") == "sise" and sabotage() != "alternance_sise_exclue":
-                    alternance_inconnue.append(f)
-                continue
             if statut == "prive":
                 continue                                            # les fiches du site sont publiques
             if communes and not set(communes) & f["codes_insee"]:
@@ -1413,6 +1411,13 @@ class Outils:
                 d = [bc.haversine_km(lat, lon, *centre) for lat, lon in f["coords"]]
                 if not d or min(d) > pres_de["rayon_km"]:
                     continue
+            # Après tous les autres filtres (C2 de la revue du 17/11 : placé avant, il perdait la commune).
+            if apprentissage is not None and bool(self._apprentissage_site(fid)) != bool(apprentissage):
+                # Une fiche née de SISE porte apprentissage = 0 parce que SISE ne dit rien de l'alternance (B454) : elle
+                # n'est ni gardée comme en alternance ni écartée en silence ; rendue à part. Levier `alternance_sise_exclue`.
+                if s.get("nature") == "sise" and sabotage() != "alternance_sise_exclue":
+                    alternance_inconnue.append(f)
+                continue
             gardes.append(f)
         if not gardes and not alternance_inconnue:
             return r
@@ -1459,6 +1464,13 @@ class Outils:
                 lignes.append(f"... et {len(g) - limite} autre(s).")
             rendus += g[:limite]
             r.meta["alternance_non_renseignee"] = [f["id"] for f in g]
+        # C3 de la revue du 17/11 : une recherche nationale vide disait « 0 formation(s) trouvée(s) » et « dis je n'en
+        # trouve pas » avant de lister les fiches SISE ou du site. Le compte nomme ses plateformes et la consigne du vide
+        # part. Levier `vide_avant_site`.
+        if rendus and sabotage() != "vide_avant_site" and "\n0 formation(s) trouvée(s)" in "\n" + r.texte:
+            r.texte = ("\n" + r.texte).replace("\n0 formation(s) trouvée(s)", "\n0 formation(s) trouvée(s) sur Parcoursup et "
+                                                "MonMaster ; d'autres sources en donnent ci-dessous", 1)[1:]
+            r.texte = r.texte.replace(self.perimetre_vide, "").replace("\n\n", "\n").rstrip("\n")
         r.texte += "\n" + "\n".join(lignes)
         r.meta["site"] = [f["id"] for f in gardes]
         r.ids = [*r.ids, *(f["id"] for f in rendus)]     # désignables : rendus par un outil
@@ -2102,7 +2114,7 @@ class Outils:
             if autres:
                 noms = [self.libelles.get(n) or n for n in autres]
                 reste = f", et {len(noms) - AUTRES_MAX} autres" if len(noms) > AUTRES_MAX else ""
-                lignes.append(f"- {len(noms)} autres chiffres sur cette fiche (lire_fiche avec detail=true), dont : "
+                lignes.append(f"- {len(noms)} {'autre chiffre' if len(noms) == 1 else 'autres chiffres'} sur cette fiche (lire_fiche avec detail=true), dont : "
                               + ", ".join(noms[:AUTRES_MAX]) + reste)
         # Vague 2 (GO de Jarvis du 16/11) : poursuites d'études citées par l'Onisep pour le diplôme de la fiche ; un compte
         # en mode essentiel, la liste en détail (src/v2/poursuites.py). Rien sans lien `poursuite_onisep` en base.
@@ -2200,11 +2212,23 @@ class Outils:
 
         cands, par_enrichi, hors = [], set(), []
         enrichir = sabotage() != "enrichissement_ignore"
+        # B2 de la revue d'affichage du 17/11 : « licence informatique Lyon » rendait 4 licences pro au score plein. Un
+        # texte qui dit « licence » sans « pro », « professionnelle » ni « LP » ne rend jamais une licence pro (décision de
+        # Jarvis du 17/11) ; le type « licence_pro » les rend. Levier `lp_trouvees_par_licence`.
+        lp_actif = getattr(self, "licence_pro", False)
+        demande_lp = bool(types and "licence_pro" in types)
+        mots_texte = set(normaliser(p.texte).split())
+        exclure_lp = (lp_actif and not demande_lp and bool(mots_texte & {"licence", "licences"})
+                      and not mots_texte & {"pro", "professionnelle", "professionnelles", "lp"}
+                      and sabotage() != "lp_trouvees_par_licence")
         for f in self.index:
+            if exclure_lp and f["id"] in self.lp_ids:
+                continue
             mots = f["mots_enrichis"] if enrichir and f["enrichi_norm"] else f["mots"]
             if types and f["type"] not in types and not ("cs" in types and f["id"] in self.cs_filiere) \
                     and not ("cupge" in types and self._cupge_par_intitule(f)) \
-                    and not ("dcg" in types and f["id"] in self.dcg_ids) and f["id"] not in grade:
+                    and not ("dcg" in types and f["id"] in self.dcg_ids) and f["id"] not in grade \
+                    and not (demande_lp and f["id"] in self.lp_ids):
                 continue
             if cs_nomme is not None and f["id"] not in cs_nomme:
                 continue

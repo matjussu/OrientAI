@@ -19,4 +19,15 @@ t = o.executer("trouver_formation", {"texte": "LP métiers du notariat Brive"}).
 r["trouver LP notariat : en tete"] = t.split("\n")[1][:80] if "\n" in t else t[:80]
 t = ch({"types": ["licence_pro"], "intitule_contient": "administration et sécurité des systèmes et des réseaux"}).texte
 r["apres BTS SIO : licences pro de la poursuite"] = t.count("Licence professionnelle")
+# Formulations qui avaient échappé (revue d'affichage du 17/11, B2, C2, C3) : plusieurs formulations, plusieurs outils.
+for texte in ("licence informatique Lyon", "licence commerce Cergy", "c'est quoi une licence en gestion"):
+    r[f"trouver_formation {texte!r} : licences pro"] = o.executer("trouver_formation", {"texte": texte}).texte.count(
+        "Licence professionnelle ")
+r["trouver_formation types licence_pro 'notariat' : licences pro"] = o.executer(
+    "trouver_formation", {"texte": "métiers du notariat", "types": ["licence_pro"]}).texte.count("Licence professionnelle ")
+t = ch({"types": ["licence_pro"], "communes": ["Le Mans"], "apprentissage": True}).texte
+r["licence_pro alternance Le Mans : fiches hors Le Mans"] = sum(1 for l in t.split("\n") if l.startswith("- [univ:")
+                                                                 and not l.rstrip().endswith("Le Mans"))
+t = ch({"types": ["licence_pro"], "communes": ["Le Mans"]}).texte
+r["licence_pro Le Mans : consigne du vide encore la"] = "0 dans la base ne veut pas dire 0" in t
 print(json.dumps(r, ensure_ascii=False, indent=1))

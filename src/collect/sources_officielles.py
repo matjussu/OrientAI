@@ -146,7 +146,8 @@ SOURCES: dict[str, Source] = {
         Source(
             "insersup", "data/raw/insersup_diplomes_ensemble_2023_2024.csv",
             f"{_ESR}/fr-esr-insersup/exports/csv?delimiter=%3B&where={_INSERSUP_FILTRE}",
-            "MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), diplômés, promos 2023 et 2024",
+            "MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), diplômés des promotions 2023 et 2024, dont lignes "
+            "cumulées 2022-2023 et 2023-2024",
             "Licence Ouverte v2.0",
         ),
         # Lot v2 (ordre 2026-10-13-1305, GO de Jarvis sur décision de Matteo 12275, « salaires là où ils existent ») :
