@@ -56,6 +56,7 @@ CIBLES = {
     "metier_lp_autre_for": "T-METIER-EXACT",
     "metier_lp_regle_inversee": "T-METIER-L3",                 # règle de Matteo 15603
     "metier_lp_propose_reste": "T-METIER-L3",
+    "metier_vue_source_nulle": "T-VUE-PROJECTION",            # B451 (17/11)
     "metier_source_fermee": "T-METIER-LICENCE",
     "metier_statut_expose": "T-METIER-STATUT",
     "metier_decision_orpheline": "T-METIER-DECIDE",

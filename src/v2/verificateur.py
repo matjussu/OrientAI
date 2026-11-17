@@ -96,7 +96,8 @@ SABOTAGES = ("fraction_laisse_passer", "fraction_sans_notion", "intro_ignoree", 
              "diplomes_au_pluriel", "dcg_mention_ignoree", "perimetre_fige", "perimetre_sans_droit",
              "perimetre_sans_rattaches",
              # Vague métiers (ordre 2026-11-16-2350) : la table des noms d'avant (reliés seuls) ; outil sans les textes.
-             "noms_relies_seuls", "vm_sans_textes", "sans_lien_comme_relie")
+             "noms_relies_seuls", "vm_sans_textes", "sans_lien_comme_relie", "lp_mention_ignoree",
+             "libelle_exact_ignore")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."

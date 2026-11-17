@@ -484,7 +484,7 @@ def _meta(con, metiers: list[tuple[str, str]], sens: bool, sources: dict[str, se
 # déjà le type (« diplôme d'État d'infirmier », « BTS diététique et nutrition »).
 NIVEAUX_SANTE = ("diplome_etat", "certificat_capacite", "dts", "bts")
 # Lot 4 : niveaux dont le libellé du noeud porte déjà le diplôme (« BTS ... », « BUT ... parcours ... »).
-NIVEAUX_DIPLOMES = (*NIVEAUX_SANTE, "but", "cs", "dcg")  # B16 : le libellé d'un CS dit déjà son type (« CS cybersécurité ») ;
+NIVEAUX_DIPLOMES = (*NIVEAUX_SANTE, "but", "cs", "dcg", "licence_pro")  # B16 : le libellé d'un CS dit déjà son type (« CS cybersécurité ») ;
 # lot 1 éco-gestion : celui du DCG aussi (« diplôme de comptabilité et de gestion »)
 
 
@@ -538,11 +538,28 @@ def _mention_demandee(con, mention: str | None) -> tuple[str, str]:
     """Clé `dn:` et libellé d'une mention demandée avec son niveau. v0.5 (mineur, audit C m5) : « d' » accepté, et un
     sigle calculé (initiales des mots pleins : MIASHS) désigne sa mention s'il n'en désigne qu'une. Couverture, lot 2 :
     un diplôme de santé se demande par son libellé (« BTS diététique et nutrition »)."""
+    lp = re.match(r"\s*licences?\s+pro(?:fessionnelles?)?\s+(?:mention\s+|en\s+|de\s+|d['’]\s*)?(.+)$", mention or "",
+                  re.I)
+    if lp and _sabotage() != "lp_mention_ignoree":
+        # Vague métiers (B451) : une licence pro de la vague 2 se demande par « licence pro (mention) X ».
+        cle = f"dn:lp:{norme_libelle(lp.group(1))}"
+        trouve = con.execute("SELECT libelle FROM noeud WHERE noeud_id = ? AND type_noeud = 'diplome_national'",
+                             (cle,)).fetchone()
+        if trouve:
+            return cle, trouve[0]
+        connues = {r[0]: r[1] for r in con.execute(
+            "SELECT noeud_id, libelle FROM noeud WHERE type_noeud = 'diplome_national' AND noeud_id LIKE 'dn:lp:%'")}
+        proches = difflib.get_close_matches(cle, list(connues), n=5, cutoff=0.6)
+        raise bc.FiltreInvalide(f"mention {mention!r} inconnue de ma base ; licences pro proches : "
+                                f"{[connues[p] for p in proches]}")
     m = re.match(r"\s*(licence|master)s?\s+(?:mention\s+|en\s+|de\s+|d['’]\s*)?(.+)$", mention or "", re.I)
     if not m:
         sante = _sante_demandee(con, mention or "")
         if sante:
             return sante
+        exact = _libelle_exact(con, mention or "")
+        if exact:
+            return exact
         refus = ("précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme "
                  "de santé, ex. « BTS diététique et nutrition »")
         if _sabotage() == "refus_generique":
@@ -566,6 +583,27 @@ def _mention_demandee(con, mention: str | None) -> tuple[str, str]:
         raise bc.FiltreInvalide(f"mention {mention!r} inconnue de ma base ; mentions proches : "
                                 f"{[connues[p] for p in proches]}")
     return cle, f"{niveau} {connues[cle]}"
+
+
+TYPES_LIBELLE_EXACT = ("dejeps", "deust", "dn_made", "dna", "efts", "titre_pro", "iep")
+
+
+def _libelle_exact(con, mention: str) -> tuple[str, str] | None:
+    """Relecture du 17/11 : un diplôme demandé par son libellé exact (« DEUST métiers des bibliothèques et de la
+    documentation », « DN MADE mention animation ») est trouvé, par égalité du libellé normé d'un seul noeud
+    `diplome_national`. Mesure du 17/11 (docs/metiers/vm/mesures/test_acces_diplomes.py) : 6 types sur 16 (DEJEPS,
+    DEUST, DN MADE, DNA, EFTS, titres pro) refusés par leur propre libellé avant. Clé fermée : égalité, jamais
+    ressemblance ; un libellé porté par deux noeuds n'est pas tranché. Levier `libelle_exact_ignore`.
+    Bornée aux types sans lecteur dédié (`TYPES_LIBELLE_EXACT`) : le CS, le BTS, le BUT et les diplômes de santé ont leurs
+    règles (B16, B1 : « cs cybersécurité » en minuscules n'est pas un CS, test_b1_sigle_en_minuscules ; la comparaison
+    normée ignore la casse et l'aurait rendu)."""
+    if _sabotage() == "libelle_exact_ignore":
+        return None
+    cle = norme_libelle(mention)
+    trouves = [(n, lib) for n, lib, typ in con.execute(
+        "SELECT noeud_id, libelle, type_formation FROM noeud WHERE type_noeud = 'diplome_national'")
+        if typ in TYPES_LIBELLE_EXACT and norme_libelle(lib) == cle]
+    return trouves[0] if len(trouves) == 1 else None
 
 
 def _norme_lot4(texte: str) -> str:
@@ -1553,8 +1591,24 @@ def depuis_formation_v06(con, par_id: dict, fid: str | None, mention: str | None
                     lignes.append(garde)
         if etapes:
             lignes.append(V06_CONDITIONS)
-    texte = "\n".join([V06_TETE_FORMATION.format(quoi=quoi), *lignes, SANS_SALAIRE])
+    texte = "\n".join([V06_TETE_FORMATION.format(quoi=quoi), *lignes, _phrase_salaire_liste(con, meta)])
     return texte, {**meta, "enregistrements": enrs}, []
+
+
+V06_SALAIRE_LISTE = ("Salaire de début : l'Onisep en donne un pour {k} de ces {n} métiers ; pour le citer, appelle metiers "
+                     "avec le nom exact du métier.")
+
+
+def _phrase_salaire_liste(con, meta: dict) -> str:
+    """Relecture du 17/11 (C6) : la liste d'un diplôme disait « pas de chiffre officiel de salaire pour ces métiers »
+    alors que la base porte le salaire Onisep de la plupart. La phrase dit ce que la base porte, sans montant ici (un
+    montant ne se cite qu'avec son métier et sa précision, sortie par métier)."""
+    ids = list(dict.fromkeys(meta.get("metiers_ids") or []))
+    if not ids or _sabotage() == "vm_sans_textes":
+        return SANS_SALAIRE
+    k = con.execute(f"SELECT count(DISTINCT portee) FROM fait_metier_lu WHERE indicateur = 'salaire_debutant_onisep' "
+                    f"AND portee IN ({', '.join('?' * len(ids))})", ids).fetchone()[0]
+    return V06_SALAIRE_LISTE.format(k=k, n=len(ids)) if k else SANS_SALAIRE
 
 
 def vers_parcours_v06(con, table: TableNoms, metier: str, niveau_eleve: str | None = None) -> tuple[str, dict,
