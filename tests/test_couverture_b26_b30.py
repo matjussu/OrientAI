@@ -90,7 +90,8 @@ def test_m1_lire_fiche_dit_la_duree_des_deux_cs(v2i):
 def test_m1_les_cs_et_eux_seuls(v2i):
     # B16 : 82 CS (Cybersécurité 43, services numériques aux organisations 39). Base P2 (7bcdbbe0b031, 29/10, B246) : 568, les CS du lot L4 en plus
     # (24 filières ; `lister_valeurs` les somme à 568, la condition SQL du type calculé aussi).
-    assert len(v2i.cs_filiere) == 568
+    # Train 1 (catalogue 2026, mesuré le 17/11 contre la base v2t, filière par filière) : 568 -> 619 CS, Cybersécurité 43 -> 50 (2 sorties, 9 neuves), SNO 39 -> 37 (7 sorties, 5 neuves) ; 24 filières, inchangées.
+    assert len(v2i.cs_filiere) == 619
     assert all("- Diplôme : CS " in lire(v2i, id=i) for i in v2i.cs_filiere)
     assert "- Diplôme :" not in lire(v2i, id="psup:10118", detail=True)
 
@@ -103,19 +104,19 @@ def test_m1_levier_et_v2h(v2i, v2h, levier):
 
 # ── M2 (B26) : type calculé « cs », v2i seulement ─────────────────────────────────────────
 def test_m2_type_cs_filtre_toutes_les_fiches(v2i):
-    assert _compte(chercher(v2i, types=["cs"], limite=1)) == len(v2i.cs_filiere) == 568
-    assert _compte(chercher(v2i, types=["cs"], filieres=["Cybersécurité"], limite=1)) == 43
+    assert _compte(chercher(v2i, types=["cs"], limite=1)) == len(v2i.cs_filiere) == 619   # train 1 (test_m1)
+    assert _compte(chercher(v2i, types=["cs"], filieres=["Cybersécurité"], limite=1)) == 50
     t = chercher(v2i, types=["cs"], intitule_contient="services numériques aux organisations", limite=50)
-    assert _compte(t) == 39 and all(i in v2i.cs_filiere for i in _ids(t))
+    assert _compte(t) == 37 and all(i in v2i.cs_filiere for i in _ids(t))
     t = trouver(v2i, texte="services numériques aux organisations", types=["cs"])
     assert len(_ids(t)) == 10 and all(i in v2i.cs_filiere for i in _ids(t))
 
 
 def test_m2_lister_valeurs(v2i):
-    assert "cs (568)" in v2i.executer("lister_valeurs", {"champ": "type"}).texte
+    assert "cs (619)" in v2i.executer("lister_valeurs", {"champ": "type"}).texte   # train 1 (test_m1)
     t = v2i.executer("lister_valeurs", {"champ": "filiere", "types": ["cs"]}).texte
     # Base P2 (7bcdbbe0b031, 29/10, B246) : 24 filières de CS ; les deux de B16 gardent leurs comptes.
-    assert "Cybersécurité (43)" in t and f"{SNO} (39)" in t and len(re.findall(r" \(\d+\)", t)) == 24
+    assert "Cybersécurité (50)" in t and f"{SNO} (37)" in t and len(re.findall(r" \(\d+\)", t)) == 24
 
 
 def test_m2_autre_reste_refuse_et_libelle_d_etape():
@@ -145,20 +146,20 @@ def test_m2_catalogue_v2i_change_seulement_par_cs():
 
 
 # ── M3 (B26) : la filière d'un CS nommée dans une recherche typée sans « cs » ──────────────
-def test_m3_d2_dit_les_39_fiches_et_leur_unite(v2i):
+def test_m3_d2_dit_les_fiches_et_leur_unite(v2i):
     t = chercher(v2i, intitule_contient="services numériques aux organisations", types=["bts"], limite=5)
     assert _compte(t) == 0
     # Lot ménage, M3 (09/10) : sur un résultat vide, la ligne passe avant la consigne d'élargir ; elle n'est plus la
     # dernière (critère C11 de docs/couverture/menage/CRITERE-menage.md).
     ligne = next(x for x in t.splitlines() if x.startswith("Certificats de spécialisation :"))
-    assert ligne.startswith(f"Certificats de spécialisation : 39 fiche(s) de la filière « {SNO} »")
+    assert ligne.startswith(f"Certificats de spécialisation : 37 fiche(s) de la filière « {SNO} »")   # 39 sur la v2t
     assert PAS_DES_LYCEES in ligne and "« cs »" in ligne
 
 
 def test_m3_cybersecurite_seul_et_trouver(v2i):
-    assert "43 fiche(s) de la filière « Cybersécurité »" in chercher(v2i, intitule_contient="cybersécurité",
+    assert "50 fiche(s) de la filière « Cybersécurité »" in chercher(v2i, intitule_contient="cybersécurité",
                                                                       types=["titre_pro"])
-    assert f"39 fiche(s) de la filière « {SNO} »" in trouver(v2i, texte="services numériques aux organisations",
+    assert f"37 fiche(s) de la filière « {SNO} »" in trouver(v2i, texte="services numériques aux organisations",
                                                              types=["bts"])
 
 

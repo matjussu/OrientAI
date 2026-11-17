@@ -78,8 +78,10 @@ def _chercher(x, **a):
 
 
 # Discipline, motif de l'intitulé du diplôme, fiches du diplôme rendues (limite 20), mesurées le 13/10.
-ACCES = [("orthophonie", "%Orthophoniste%", 19), ("ergothérapie", "%Ergoth_rapeute%", 16),
-         ("psychomotricité", "%Psychomotricien%", 20), ("orthoptie", "%Orthoptiste%", 16),
+# Train 1 (catalogue 2026, mesuré le 17/11 contre la base v2t) : ergothérapie et orthoptie 16 -> 17, la licence
+# psup:36394 (sortie du catalogue 2026) quitte les 20 premiers et laisse entrer psup:26286 et psup:39660 (diplômes).
+ACCES = [("orthophonie", "%Orthophoniste%", 19), ("ergothérapie", "%Ergoth_rapeute%", 17),
+         ("psychomotricité", "%Psychomotricien%", 20), ("orthoptie", "%Orthoptiste%", 17),
          ("podologie", "%P_dicure-Podologue%", 14), ("audioprothèse", "%Audioproth_siste%", 11)]
 
 
@@ -98,8 +100,10 @@ def test_levier_enrichissement_ignore_fait_rougir_l_acces(v2i, diplome, levier, 
 
 @sur_base
 @pytest.mark.parametrize("mot", ["soins infirmiers", "infirmiers"])
-def test_soins_infirmiers_couvre_les_344_ifsi(v2i, levier, mot):
-    assert _chercher(v2i, intitule_contient=mot).meta["nb_resultats"] == 344
+def test_soins_infirmiers_couvre_les_ifsi(v2i, levier, mot):
+    # 344 sur la v2t ; train 1 (catalogue 2026, mesuré le 17/11) : 338 = - 8 IFSI sorties du catalogue 2026 (7 « D.E
+    # Infirmier », 1 « réservé aux personnes en situation de handicap ») + 2 neuves.
+    assert _chercher(v2i, intitule_contient=mot).meta["nb_resultats"] == 338
     levier("enrichissement_ignore")
     assert _chercher(v2i, intitule_contient=mot).meta["nb_resultats"] == 0
 
@@ -129,7 +133,7 @@ def test_litteral_avant_enrichissement_chercher(v2i, levier):
     """« orthophonie » sans lieu : 23 fiches pour 20 rendues ; la seule correspondance littérale (la licence de
     préparation psup:4591) reste rendue, en tête."""
     r = _chercher(v2i, intitule_contient="orthophonie")
-    assert r.meta["nb_resultats"] == 23 and r.ids[0] == "psup:4591"
+    assert r.meta["nb_resultats"] == 24 and r.ids[0] == "psup:4591"   # 23 sur la v2t ; train 1 : + 1 CCO neuve (17/11)
     levier("litteral_apres")
     assert "psup:4591" not in _chercher(v2i, intitule_contient="orthophonie").ids
 
