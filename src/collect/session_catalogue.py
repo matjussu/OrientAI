@@ -294,6 +294,14 @@ class Classeur:
         return dict(c)
 
 
+def contrat_du_catalogue(tc: str | None) -> str:
+    """Contrat d'un établissement inconnu en 2025, lu dans le catalogue (`tc`). Revue d'affichage du 17/11 : « Privés » était
+    laissé vide, d'où 657 fiches au statut « Inconnu » (0 en prod). Mesure du 17/11 sur les formations des deux années :
+    `tc` concorde avec le contrat de 2025 dans 23 038 cas sur 23 041."""
+    t = (tc or "").strip()
+    return "Public" if t == "Publics" else "Privé" if t.startswith("Privés") else ""
+
+
 def construire(annee: str, catalogue: Path, sessions: dict[str, Path], precedent: Path | None = None,
                table: list[LigneTable] | None = None) -> tuple[dict, dict]:
     """`precedent` : le catalogue de la session des lignes (2025). Il donne le code des formations de 2025 sorties du
@@ -370,7 +378,7 @@ def construire(annee: str, catalogue: Path, sessions: dict[str, Path], precedent
             ligne.update({"dep": dep, "acad_mies": acad_par_dep[espace].get(dep, "")})
             ligne.update({"g_ea_lib_vx": c["etab_nom"], "ville_etab": c["commune"], "dep_lib": c["departement"],
                           "region_etab_aff": c["region"],
-                          "contrat_etab": "Public" if c["tc"] == "Publics" else ""})
+                          "contrat_etab": contrat_du_catalogue(c["tc"])})
             if "etablissement_id_paysage" in ligne:
                 ligne["etablissement_id_paysage"] = c["etablissement_id_paysage"]
         if sabotage() == "chiffre":

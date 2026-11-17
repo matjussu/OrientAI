@@ -294,3 +294,10 @@ def test_controle_raison_rougit_sur_zero_fiche(monkeypatch, tmp_path):
     _catalogue_precedent(monkeypatch, tmp_path, {"psup:40"})
     con = _base_raisons(tmp_path, {})
     assert "T-CATALOGUE-RAISON" in sc.controler_raisons(con)
+
+
+def test_contrat_lu_dans_le_catalogue():
+    assert sc.contrat_du_catalogue("Publics") == "Public"
+    assert sc.contrat_du_catalogue("Privés") == "Privé"
+    assert sc.contrat_du_catalogue("Privés en contrat avec l’Etat / EESC") == "Privé"
+    assert sc.contrat_du_catalogue("") == ""

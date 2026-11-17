@@ -2123,7 +2123,8 @@ class Outils:
         ps = po.lire(self.base.con, fiche["formation"]["id"], STATUTS_EXPOSES, LICENCES_EXPOSEES)
         if ps:
             lignes += po.rendre(ps, detail, f._renvoi(sources, po.SOURCE))
-        lignes.append(f._legende(sources))
+        if sources:     # mineur de la revue du 17/11 : plus de « Sources : » vide quand aucun chiffre n'est rendu
+            lignes.append(f._legende(sources))
         return Resultat(texte="\n".join(lignes), valeurs=valeurs, ids=[fiche["formation"]["id"]],
                         meta={"detail": detail, "valeurs_rendues": len(gardees), "valeurs_fiche": len(tout)})
 

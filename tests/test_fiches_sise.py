@@ -225,3 +225,10 @@ def test_lp_a_part_rougit_sur_un_intitule_d_annee(monkeypatch):
 def test_mention_sise_en_2_ou_3_ans():
     assert gf.en_2_ou_3_ans([{"typ_diplome_lib": "Licence professionnelle en 2 ou 3 ans"}])
     assert not gf.en_2_ou_3_ans([{"typ_diplome_lib": "Licence professionnelle"}])
+
+
+def test_intitule_sise_sans_type_repete():
+    assert gf.intitule_sise("Master", "Master integre franco-allemand", "2e année (M2)") == \
+        "Master integre franco-allemand, 2e année (M2)"
+    assert gf.intitule_sise("Master", "Droit", "2e année (M2)") == "Master Droit, 2e année (M2)"
+    assert gf.intitule_sise("Licence professionnelle", "Optique", None) == "Licence professionnelle Optique"

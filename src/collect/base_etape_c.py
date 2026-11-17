@@ -98,6 +98,7 @@ SABOTAGES = {
     "indicateur_inconnu": "un indicateur d'insertion sans colonne ajouté (doit être refusé à la construction)",
     "alternance": "un lien d'alternance supprimé",
     "alternance_neuve_dite_non": "C4 : une formation absente de la session 2025 dite « pas en alternance »",
+    "double_une_mention": "C5 : une double licence relue ne dit que sa première mention",
     "table_orpheline": "une table que l'audit ne connaît pas ajoutée à la base",
     "concordance_valeur": "un chiffre de page publique modifié (+1) : candidats ayant postulé de psup:7596",
     "b31_prefixe_partout": "B31 : les règles de type sur l'intitulé passent en tête (798 PASS et LAS deviennent licence)",
@@ -265,6 +266,23 @@ def alternance_non_fondee(neuve: bool, existe_en_apprentissage: bool) -> bool:
     return neuve and not existe_en_apprentissage
 
 
+# C5 de la revue d'affichage du 17/11 (défaut aussi en prod : 243 doubles licences dont la fiche ne portait que la
+# première mention) : une double licence relue (`doubles_licences.csv`, classe double_licence, ligne valide) dit ses deux
+# mentions. Le rangement du graphe lit la table, pas ce texte ; une « licence + autre » garde sa spécialité, d'où le graphe
+# tire la mention. Levier ORIENTIA_SABOTAGE_C=double_une_mention.
+DOUBLES = RACINE / "data/reference/domaines/doubles_licences.csv"
+
+
+def charger_doubles(chemin: Path = DOUBLES) -> dict[str, dict]:
+    return {x["id"]: x for x in lire_csv(chemin) if x["classe"] == "double_licence" and x["statut"] == "valide"}
+
+
+def specialite_double(precision: str | None, ligne: dict | None) -> str | None:
+    if not ligne:
+        return precision
+    return f"mentions {ligne['mention_1']} et {ligne['mention_2']} (double licence)"
+
+
 class Constructeur:
     def __init__(self, corpus: list[dict], sabotage: str | None = None, avec_verrou: bool = True,
                  inclusion: Inclusion | None = None):
@@ -273,6 +291,7 @@ class Constructeur:
         self.inclusion = inclusion or Inclusion.charger()
         self.groupes_bts = None   # lot L1 : chargés à la première fiche entrée par sa filière
         self.specifiques = None   # lot L4 : table des formations spécifiques, chargée à la première fiche du lot
+        self.doubles = charger_doubles()   # C5 (17/11) : doubles licences relues, leurs deux mentions
         self.sise_mentions = None  # lot L3 : secteurs SISE des mentions InserSup, chargés à la première licence ou au premier BUT
         # Lot L2 : (niveau SISE, code) -> clé d'affichage, toutes lignes SISE de affiche_comme.csv (quel que soit le statut).
         self.affichage_sise = {(r["niveau"], r["code"]): r["affichage"]
@@ -634,7 +653,9 @@ class Constructeur:
             "id": id_, "espace": espace, "identifiant_source": cod, "intitule": f.get("nom") or "",
             "etablissement": f.get("etablissement"), "uai": f.get("cod_uai"), "statut": f.get("statut"),
             "statut_detaille": f.get("statut_detaille"), "type": type_, "type_libelle": f.get("type_formation"),
-            "filiere": filiere or None, "specialite": f.get("precision_formation"), "apprentissage": apprentissage,
+            "filiere": filiere or None,
+            "specialite": f.get("precision_formation") if self.sabotage == "double_une_mention" else
+            specialite_double(f.get("precision_formation"), self.doubles.get(id_)), "apprentissage": apprentissage,
             "selectivite": f.get("selectivite_code"), "domaine": f.get("domaine"),
             "domaine_regle": f.get("domaine_regle"), "region_academique": None,
             # Vague 1 : la session du catalogue qui porte la fiche (ses chiffres gardent chacun la leur, 2025).

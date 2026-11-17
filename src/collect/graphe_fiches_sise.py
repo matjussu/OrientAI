@@ -245,7 +245,7 @@ class FichesSise:
             self.comptes[f"{sorte}:domaine " + ("calculé" if dom else "non calculé")] += 1
             self.formations.append({
                 "id": id_, "espace": "univ", "identifiant_source": f"sise:{'|'.join(cle[1:])}",
-                "intitule": f"{type_lib} {lib}" if sorte == "licence_pro" else f"{type_lib} {lib}, {nom_annee}",
+                "intitule": intitule_sise(type_lib, lib, None if sorte == "licence_pro" else nom_annee),
                 "etablissement": r["etablissement_lib"], "uai": r.get("etablissement_id_uai"), "statut": "Public",
                 "statut_detaille": None, "type": type_, "type_libelle": type_lib, "filiere": r["libelle_intitule_1"],
                 "specialite": r.get("libelle_intitule_2") or None, "apprentissage": 0, "selectivite": None,
@@ -395,6 +395,13 @@ def controler(con: sqlite3.Connection) -> dict[str, list]:
 
 
 ANNEE_DE_LICENCE = re.compile(r"\b(L[123]|[123](e|re|ème|ere) année|troisième année|année de licence)\b", re.I)
+
+
+def intitule_sise(type_lib: str, lib: str, nom_annee: str | None) -> str:
+    """Intitulé d'une fiche née de SISE. Le libellé SISE commence parfois par le type (« Master integre franco-allemand
+    ... ») : il n'est pas répété (revue d'affichage du 17/11 : « Master Master integre »)."""
+    tete = lib if lib.lower().startswith(type_lib.lower() + " ") else f"{type_lib} {lib}"
+    return f"{tete}, {nom_annee}" if nom_annee else tete
 
 
 def en_2_ou_3_ans(lignes: list[dict]) -> bool:

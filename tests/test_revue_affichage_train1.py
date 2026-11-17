@@ -9,3 +9,12 @@ def test_neuve_sans_alternance_connue_non_fondee():
     assert not alternance_non_fondee(neuve=True, existe_en_apprentissage=True)
     assert not alternance_non_fondee(neuve=False, existe_en_apprentissage=False)
     assert "ne dit pas" in RAISON_ALTERNANCE_NEUVE and "alternance_neuve_dite_non" in SABOTAGES
+
+
+def test_double_licence_dit_ses_deux_mentions():
+    from src.collect.base_etape_c import charger_doubles, specialite_double
+    ligne = {"mention_1": "Droit", "mention_2": "Science politique"}
+    assert specialite_double("mention Droit", ligne) == "mentions Droit et Science politique (double licence)"
+    assert specialite_double("mention Droit", None) == "mention Droit"
+    d = charger_doubles()
+    assert d["psup:50981"]["mention_2"] == "Science politique" and all(x["classe"] == "double_licence" for x in d.values())
