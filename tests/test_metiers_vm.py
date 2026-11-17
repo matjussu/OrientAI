@@ -246,3 +246,19 @@ def test_liste_d_un_diplome_dit_vrai_sur_les_salaires(outils_vm, monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "vm_sans_textes")
     assert "pas de chiffre officiel de salaire" in outils_vm.executer(
         "metiers", {"mention": "BTS services informatiques aux organisations"}).texte
+
+
+@SANS_LP
+def test_licence_pro_par_le_debut_de_sa_mention(outils_vm, monkeypatch):
+    """Contre-passe de la relecture du 17/11 : « licence pro aménagement paysager » désigne la seule licence pro dont la
+    mention commence par ces mots (« ... conception gestion entretien »). Mots entiers, un seul diplôme, sinon refus."""
+    r = outils_vm.executer("metiers", {"mention": "licence pro aménagement paysager"})
+    assert not r.erreur and r.meta["nb"] > 0, r.texte
+    con = outils_vm.base.con
+    # Un début porté par plusieurs licences pro n'est jamais tranché (mesuré : « métiers de l'industrie » en porte plusieurs).
+    n = con.execute("SELECT count(*) FROM noeud WHERE noeud_id LIKE 'dn:lp:METIERS DE L INDUSTRIE %'").fetchone()[0]
+    assert n > 1 and outils_vm.executer("metiers", {"mention": "licence pro métiers de l'industrie"}).erreur
+    # Un mot coupé n'est pas un début de mention (« aménagement pays » n'est pas « aménagement paysager »).
+    assert outils_vm.executer("metiers", {"mention": "licence pro aménagement pays"}).erreur
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "lp_prefixe_ignore")
+    assert outils_vm.executer("metiers", {"mention": "licence pro aménagement paysager"}).erreur
