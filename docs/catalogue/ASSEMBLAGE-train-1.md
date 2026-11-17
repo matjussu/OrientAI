@@ -52,3 +52,7 @@ Non compris : P3 (4 campus étrangers, conception de jour, modèle B262).
 - La garde du disque coupe à 10 Go libres sur C: : une construction complète écrit environ 1 Go. Supprimer les bases à
   blanc après leur diff rend la place à C: sur cette machine (mesure de Jarvis du 11/11 et du 17/11).
 - Deux agents se reprennent le verrou entre deux commandes : demander une fenêtre à Jarvis pour une C en deux temps.
+- Échecs attendus de la suite du moteur sur la base V2, relevés par Claudette 1 (17/11, relayés par Jarvis) : comptes de
+  formations (34 944 au lieu de 33 677), compte de la fiche du corpus (33 631), « autre » 2 712 au lieu de 1 626
+  (+1 086 licences pro), T-DERIVE (dont `test_socle_debouches`). Ce sont des comptes à remettre à la base du train,
+  pas des régressions : chacun se relève sur la base assemblée, avec l'empreinte de base attendue.
