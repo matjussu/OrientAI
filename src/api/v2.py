@@ -545,6 +545,7 @@ def demarrer() -> ServiceV2:
         outils.activer_lot_v2()
     if avec_memoire():
         outils.activer_memoire()
+        outils.activer_licence_pro()     # licence pro à part entière (Matteo 15610), en v2w seulement
     if avec_perimetre():
         outils.activer_perimetre()
     outils.corpus.index_semantique()          # refuse un index d'une autre version du corpus (comme v2e6)

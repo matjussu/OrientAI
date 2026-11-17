@@ -431,7 +431,8 @@ class Pipeline:
         self.memoire = memoire
         if memoire:
             kw_cat = dict(lot_v2=routeur_v2j, eco=getattr(self.outils, "perimetre", None) is not None, compact=compact,
-                          l4=getattr(self.outils, "l4", False), memoire=True)
+                          l4=getattr(self.outils, "l4", False), memoire=True,
+                          licence_pro=getattr(self.outils, "licence_pro", False))
             self.catalogue = catalogue(connaissance, conversation, fil, metiers, sources_par_lien, **kw_cat)
             self.catalogue_liste = catalogue(connaissance, conversation, fil, metiers, sources_par_lien, **kw_cat, ma_liste=True)
         self._catalogue_tour = None

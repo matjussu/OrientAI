@@ -220,3 +220,8 @@ def test_lp_a_part_rougit_sur_un_intitule_d_annee(monkeypatch):
     lp = next(f for f in formations if f["type_libelle"] == "Licence professionnelle")
     lp["intitule"] += ", 3e année (L3)"
     assert gf.controler_lp_a_part(_base(g, formations, lieux))["T-LP-A-PART"][0][0] == lp["id"]
+
+
+def test_mention_sise_en_2_ou_3_ans():
+    assert gf.en_2_ou_3_ans([{"typ_diplome_lib": "Licence professionnelle en 2 ou 3 ans"}])
+    assert not gf.en_2_ou_3_ans([{"typ_diplome_lib": "Licence professionnelle"}])

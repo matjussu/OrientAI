@@ -1,0 +1,40 @@
+levier=aucun
+{
+ "licence a Brive : licences pro": 0,
+ "licence_pro a Brive : licences pro": 2,
+ "  en-tete SISE": true,
+ "  site de l'universite": false,
+ "licence_pro alternance Lyon : section non renseignee": true,
+ "trouver LP notariat : en tete": "- [univ:scf21cf481cc] Licence professionnelle Metiers du notariat | Université d",
+ "apres BTS SIO : licences pro de la poursuite": 11
+}
+levier=lp_avec_licences
+{
+ "licence a Brive : licences pro": 2,
+ "licence_pro a Brive : licences pro": 2,
+ "  en-tete SISE": true,
+ "  site de l'universite": false,
+ "licence_pro alternance Lyon : section non renseignee": true,
+ "trouver LP notariat : en tete": "- [univ:scf21cf481cc] Licence professionnelle Metiers du notariat | Université d",
+ "apres BTS SIO : licences pro de la poursuite": 11
+}
+levier=source_site_pour_sise
+{
+ "licence a Brive : licences pro": 0,
+ "licence_pro a Brive : licences pro": 2,
+ "  en-tete SISE": false,
+ "  site de l'universite": true,
+ "licence_pro alternance Lyon : section non renseignee": true,
+ "trouver LP notariat : en tete": "- [univ:scf21cf481cc] Licence professionnelle Metiers du notariat | Université d",
+ "apres BTS SIO : licences pro de la poursuite": 11
+}
+levier=alternance_sise_exclue
+{
+ "licence a Brive : licences pro": 0,
+ "licence_pro a Brive : licences pro": 2,
+ "  en-tete SISE": true,
+ "  site de l'universite": false,
+ "licence_pro alternance Lyon : section non renseignee": false,
+ "trouver LP notariat : en tete": "- [univ:scf21cf481cc] Licence professionnelle Metiers du notariat | Université d",
+ "apres BTS SIO : licences pro de la poursuite": 11
+}

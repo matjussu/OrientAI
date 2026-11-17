@@ -245,7 +245,8 @@ class FichesSise:
             self.comptes[f"{sorte}:domaine " + ("calculé" if dom else "non calculé")] += 1
             self.formations.append({
                 "id": id_, "espace": "univ", "identifiant_source": f"sise:{'|'.join(cle[1:])}",
-                "intitule": f"{type_lib} {lib}" if sorte == "licence_pro" else f"{type_lib} {lib}, {nom_annee}",
+                "intitule": (f"{type_lib} {lib}" + (" (en 2 ou 3 ans)" if en_2_ou_3_ans(lignes) else ""))
+                if sorte == "licence_pro" else f"{type_lib} {lib}, {nom_annee}",
                 "etablissement": r["etablissement_lib"], "uai": r.get("etablissement_id_uai"), "statut": "Public",
                 "statut_detaille": None, "type": type_, "type_libelle": type_lib, "filiere": r["libelle_intitule_1"],
                 "specialite": r.get("libelle_intitule_2") or None, "apprentissage": 0, "selectivite": None,
@@ -391,6 +392,13 @@ def controler(con: sqlite3.Connection) -> dict[str, list]:
 
 
 ANNEE_DE_LICENCE = re.compile(r"\b(L[123]|[123](e|re|ème|ere) année|troisième année|année de licence)\b", re.I)
+
+
+def en_2_ou_3_ans(lignes: list[dict]) -> bool:
+    """SISE classe certaines licences pro en « Licence professionnelle en 2 ou 3 ans » (60 lignes en 2024-25, mesure du
+    17/11) : la mention de la source se garde sur la fiche (décision de Jarvis du 17/11) ; elle ne se déduit jamais
+    ailleurs (une licence pro compte de 60 à 180 crédits, arrêté du 6/12/2019, art. 2)."""
+    return any(x.get("typ_diplome_lib") == "Licence professionnelle en 2 ou 3 ans" for x in lignes)
 
 
 def controler_lp_a_part(con: sqlite3.Connection) -> dict[str, list]:
