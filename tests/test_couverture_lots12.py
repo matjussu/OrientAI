@@ -119,7 +119,12 @@ def test_double_llcer_hors_annexe_reste_en_alarme():
     # dont la mention n'a pas la graphie de l'annexe (B213) ; l'écart de 14 n'est pas expliqué (à vérifier). Le double
     # LLCER reste sans lien (assertion d'au-dessus).
     # Base P2 (7bcdbbe0b031, 29/10, B246) : 86 (alias de mention de l'annexe relus en 13655, recopiés au lot L4) ; compte de la construction (meta).
-    assert comptes["licences_sans_mention_annexe"] == 86
+    # Train 1 (catalogue 2026, mesuré le 17/11 contre la base v2t) : 212 = 86 - 4 sorties + 126 licences « Professorat des
+    # écoles » neuves (aucune ligne côté licence dans l'annexe de l'arrêté du 29/06/2026,
+    # data/reference/debouches/sources/compat_licence_master_2026.csv : la mention n'y figure que côté master, M2E) + 4
+    # licences STAPS « portail » neuves (l'annexe nomme les STAPS par parcours ; 82 STAPS sans mention sur les deux bases,
+    # 4 sorties remplacées par 4 neuves) ; B469.
+    assert comptes["licences_sans_mention_annexe"] == 212
 
 
 @SANS_BASE
