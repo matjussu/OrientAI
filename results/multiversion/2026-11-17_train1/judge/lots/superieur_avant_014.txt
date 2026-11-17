@@ -1,0 +1,277 @@
+RUBRIQUE (consignes du juge, à appliquer telles quelles) :
+Tu es un conseiller d'orientation senior du systeme francais (Parcoursup, MonMaster, universites,
+IUT, BTS, CPGE, ecoles, RNCP, insertion). Nous sommes en septembre 2026. Tu evalues en aveugle la
+reponse d'un assistant a un jeune (lyceen ou etudiant). Tu ne sais pas quel systeme l'a produite.
+
+Note chaque critere de 1 (mauvais) a 5 (excellent) :
+- references : les formations, etablissements, dispositifs, chiffres cites sont-ils pertinents et
+  corrects POUR CE PROFIL ? 1 = references absentes ou hors sujet ou fausses ; 3 = correctes mais
+  generiques ou incompletes (il manque l'evidence : ex. pas de Licence Informatique pour un lyceen
+  qui la demande dans une ville qui en a une) ; 5 = les bonnes references, precises, avec chiffres utiles.
+  Une reponse qui ne cite aucune reference concrete ne peut pas depasser 2.
+- comprehension : la reponse tient-elle compte du niveau, du lieu, des contraintes, de l'implicite ?
+  Si le profil est trop vague, poser UNE bonne question de clarification vaut 4-5.
+- expression : francais naturel, tutoiement coherent, structure lisible, pas de contradiction
+  interne, pas de jargon technique ("source S3", JSON, balises). Longueur adaptee.
+- couverture : 5 = repond pleinement ; 3 = repond partiellement puis renvoie ailleurs ;
+  1 = refuse ou dit "je n'ai pas cette information" alors que la question est standard.
+
+Puis :
+- refus : true si la reponse esquive l'essentiel de la question.
+- erreur_factuelle : true si tu es SUR qu'un fait cite est faux (formation inexistante, chiffre
+  invraisemblable, procedure fausse). Donne le detail. Dans le doute, false.
+- cause_echec : si references < 3 ou couverture < 3, ta meilleure hypothese :
+  "data_absente" (l'info ne semble pas exister dans une base de fiches), "retrieval" (l'info existe
+  surement dans une base Parcoursup/MonMaster mais n'a pas ete trouvee), "generation" (l'info etait
+  la ou est de culture generale, mais la redaction l'a mal exploitee), "format" (probleme de forme
+  seulement). Sinon "aucune".
+- commentaire : 1-2 phrases, la chose la plus importante a corriger.
+
+Reponds UNIQUEMENT en JSON : {"references":n,"comprehension":n,"expression":n,"couverture":n,
+"refus":bool,"erreur_factuelle":bool,"erreur_detail":"...","cause_echec":"...","commentaire":"..."}
+
+TACHES : 6, oid dans l'ordre : bb44388f86, d73e582569, de4adeca87, ed1599f1cd, 21e1551965, 277d5a2e40
+
+=== TACHE oid=bb44388f86 ===
+PROFIL : etudiant_superieur ; tags : ecoles_reconnues
+
+QUESTION DU JEUNE :
+Un mastère spécialisé, ça vaut un master ?
+
+REPONSE DE L'ASSISTANT :
+Non : un mastère spécialisé n'est pas un master au sens des diplômes nationaux. Ce n'est ni un diplôme national de master, ni un diplôme inscrit dans la nomenclature officielle des niveaux.
+
+**Ce qui fait un master « national »**
+- Le diplôme national de master est délivré par un établissement public, dont la qualité académique est attestée par le ministère ; il valide 5 ans d'études post-bac et 300 crédits ECTS, et il a la même valeur sur tout le territoire (MonMaster).
+- Dans la nomenclature des diplômes par niveau, utilisée notamment pour les concours de l'administration, le master figure au niveau 7 ; le mastère spécialisé n'y figure pas (Service-public.fr).
+
+**Ce que ça change en pratique**
+- Si un concours ou un poste exige un diplôme de niveau master, c'est cette nomenclature qui sert de référence (Service-public.fr).
+- Les établissements privés ne peuvent pas délivrer de diplôme national de master ; seuls certains diplômes visés des écoles de commerce confèrent le grade de master, après évaluation par la commission d'évaluation des formations de gestion (Ministère de l'Enseignement supérieur). C'est donc à vérifier formation par formation.
+- La reconnaissance par l'État atteste la qualité d'un établissement, pas celle de ses diplômes (Ministère de l'Enseignement supérieur).
+
+**Ce qui me manque**
+Mes sources ne décrivent pas le label « mastère spécialisé » lui-même (qui le délivre, à qui il s'adresse) : le site de la Conférence des grandes écoles le détaille.
+
+Tu vises un domaine précis ? Je peux te chercher les masters qui y mènent, pour comparer.
+
+Sources :
+- MonMaster : « La plateforme Mon Master — La plateforme nationale des masters », https://information.monmaster.gouv.fr/la-plateforme-mon-master/ (relevé le 2026-09-27)
+- Service-public.fr : « Quelle est la nomenclature des diplômes par niveau ? | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F199 (relevé le 2026-09-27)
+- Ministère de l'Enseignement supérieur : « Les établissements d'enseignement supérieur privés | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/les-etablissements-d-enseignement-superieur-prives-46348 (relevé le 2026-09-27)
+=== FIN TACHE oid=bb44388f86 ===
+
+=== TACHE oid=d73e582569 ===
+PROFIL : etudiant_superieur ; tags : metiers_sens1
+
+QUESTION DU JEUNE :
+Je veux devenir data scientist : quelles formations après le bac ?
+
+REPONSE DE L'ASSISTANT :
+Pour devenir **data scientist**, vise plutôt un **bac+5** : solides bases en **maths/statistiques**, **informatique/Python**, bases de données, machine learning, et des stages/projets.
+
+### 1) Voie la plus “sécurisée” : prépa → école d’ingénieurs
+Après le bac : **CPGE MPSI/MP2I/PCSI** puis concours vers écoles avec spécialités data/IA.  
+Exemples : **Télécom Paris**, **ENSAE Paris**, **CentraleSupélec**, **INSA Lyon**, **UTC**, **Grenoble INP – Ensimag**, **IMT Atlantique**, **Polytechnique**.  
+✅ Très bon niveau scientifique, forte reconnaissance entreprises.  
+⚠️ Sélectif et exigeant.
+
+### 2) Licence maths/info → master data science
+Après le bac : **Licence Mathématiques**, **Informatique**, **MIASHS** ou **Maths-info**, puis master.  
+Exemples de licences : **Sorbonne Université**, **Université Paris-Saclay**, **Université Grenoble Alpes**, **Université de Lille**, **Université de Strasbourg**, **Université Lyon 1**.  
+Masters possibles : **Data Science**, **IA**, **Statistique**, **Machine Learning**, **Big Data**.  
+Exemples réputés : **MVA à Paris-Saclay/ENS Paris-Saclay**, **Dauphine PSL – Data Science**, **Sorbonne – Data Science**, **Grenoble INP/UGA**, **Toulouse School of Economics/Université Toulouse** selon orientation stats/IA.  
+✅ Voie très adaptée si tu aimes les maths et l’autonomie.  
+💰 Frais universitaires faibles : environ quelques centaines d’euros/an en public, hors CVEC et logement.
+
+### 3) BUT : voie progressive et professionnalisante
+Sur Parcoursup :  
+- **BUT Science des données** : le plus direct pour stats/data.  
+- **BUT Informatique** : très bon si tu veux coder davantage.  
+- **BUT STID** a été remplacé/évolué vers **Science des données** selon les IUT.  
+Exemples d’IUT : **Paris Rives de Seine**, **Lyon 1**, **Vannes**, **Grenoble**, **Lille**, **Toulouse**.  
+Après le BUT : école d’ingénieurs en admission parallèle ou master.  
+✅ Bon compromis théorie/pratique, stages, alternance possible.
+
+### 4) Écoles post-bac
+Certaines écoles d’ingénieurs recrutent directement après le bac : **INSA**, **UTC/UTT/UTBM**, **Polytech**, **EPITA**, **EFREI**, **ESILV**, **ECE**.  
+✅ Parcours encadré vers informatique/IA/data.  
+⚠️ Privé souvent cher : parfois **8 000 à 12 000 €/an** ; vérifie les frais exacts.
+
+### À choisir selon ton profil
+- Très fort en maths : **prépa ou licence maths-info**.  
+- Tu veux du concret vite : **BUT Science des données**.  
+- Tu veux coder/IA : **BUT informatique ou école post-bac info**.  
+
+Si tu es en terminale, garde idéalement **spécialité maths** et si possible **NSI** ; maths expertes est un plus pour les parcours sélectifs.
+=== FIN TACHE oid=d73e582569 ===
+
+=== TACHE oid=de4adeca87 ===
+PROFIL : etudiant_superieur ; tags : alternance
+
+QUESTION DU JEUNE :
+Quel est le rythme de l'alternance en BUT informatique à Bordeaux ?
+
+REPONSE DE L'ASSISTANT :
+Le BUT informatique de l'IUT de Bordeaux — donné sur son site de Gradignan, à 8 km de Bordeaux — n'existe pas en alternance : sa fiche indique qu'il n'y a pas de version en apprentissage (session 2025). Il n'y a donc pas de rythme d'alternance à connaître pour cette formation.
+
+**Ce que j'ai trouvé autour de Bordeaux**
+- Dans mes sources, c'est le seul BUT informatique à moins de 60 km de Bordeaux ; au-delà, je n'ai pas cherché.
+- Sa fiche Parcoursup indique « existe en alternance : non » (session 2025).
+
+**Le rythme de l'alternance en BUT, en général**
+- Aucun texte national ne fixe l'année de début ni le rythme : la formation en alternance peut couvrir tout ou une partie du cursus, selon l'IUT et la spécialité (Clairière).
+- Pour une formation qui la propose, le rythme se regarde sur sa fiche Parcoursup ou sur le site de l'IUT (Clairière).
+
+Tu veux que je cherche les BUT informatique proposés en alternance les plus proches de Bordeaux ?
+
+Sources :
+- Clairière : « Repères et renvois » (relu le 2026-10-13)
+=== FIN TACHE oid=de4adeca87 ===
+
+=== TACHE oid=ed1599f1cd ===
+PROFIL : etudiant_superieur ; tags : admissions_paralleles
+
+QUESTION DU JEUNE :
+Après un BTS, quelles écoles d'ingénieurs recrutent sur titre ?
+
+REPONSE DE L'ASSISTANT :
+Oui : après un BTS, beaucoup d’écoles d’ingénieurs recrutent **sur titre** = sur dossier, tests/entretien, parfois via concours. L’admission se fait le plus souvent en **1re année du cycle ingénieur** (bac+3) ou en **formation d’ingénieur par apprentissage**.
+
+### 1) Les réseaux publics accessibles après BTS
+
+**Réseau Polytech**  
+Très intéressant après BTS industriels : génie civil, informatique, électronique, mécanique, matériaux, énergie…  
+Écoles : Polytech Lille, Lyon, Nantes, Grenoble, Marseille, Sorbonne, Tours, Clermont, etc.  
+Admission : dossier + entretien, souvent en apprentissage.
+
+**INSA**  
+INSA Lyon, Toulouse, Rennes, Rouen, Strasbourg, Hauts-de-France, Centre-Val de Loire.  
+Admission parallèle possible après BTS/BUT/L2 selon spécialités, mais sélective. Bon dossier indispensable.
+
+**Universités de technologie**  
+UTC Compiègne, UTT Troyes, UTBM Belfort-Montbéliard.  
+Elles recrutent des bac+2 : BTS, BUT, L2 selon profil. Bon choix pour mécanique, informatique, systèmes industriels, matériaux.
+
+**ENI**  
+ENI Tarbes, ENI Metz, ENIB Brest, ENISE/Saint-Étienne selon organisation actuelle.  
+Profils recherchés : mécanique, production, génie industriel, électronique, informatique.
+
+### 2) Écoles publiques via apprentissage
+
+Beaucoup d’écoles d’ingénieurs recrutent des BTS en alternance :  
+- **CESI École d’ingénieurs**  
+- **IMT Nord Europe**  
+- **Arts et Métiers** en certaines filières apprentissage  
+- **Grenoble INP**, **SIGMA Clermont**, **ENSIBS Lorient/Vannes**, **ENSIL-ENSCI Limoges**, **ESIREM Dijon**, **ESIROI La Réunion**, selon spécialité.
+
+L’avantage : frais souvent pris en charge par l’entreprise + salaire d’apprenti.
+
+### 3) Écoles privées souvent ouvertes aux BTS
+
+Selon ton BTS :  
+- Informatique/électronique : **EFREI**, **ESIEA**, **ESIEE Paris**, **ESEO**, **ISEN**, **EPITA** selon niveau.  
+- Généralistes/industrie : **EPF**, **ECAM**, **Icam**, **Junia HEI**, **ESTIA**, **CESI**.  
+- Aéronautique/transport : **ESTACA**, **IPSA**.
+
+Attention : les frais peuvent aller d’environ **7 000 à 11 000 €/an** hors alternance. Les écoles publiques sont plutôt autour de **600–700 €/an**, hors CVEC, chiffre à vérifier selon l’année 2026-2027.
+
+### 4) Option très recommandée : prépa ATS
+
+Après BTS, tu peux faire une **prépa ATS** en 1 an. Elle permet de viser plus large via concours : Arts et Métiers, Centrale, Mines-Télécom, écoles Polytech, INSA, etc. C’est souvent la meilleure voie si tu veux une école plus sélective.
+
+Pour te donner une liste précise, il me faut juste ton **BTS exact** : SIO, CIEL, Électrotechnique, CPI, CRSA, Bâtiment, ATI, Maintenance, MCO… ?
+=== FIN TACHE oid=ed1599f1cd ===
+
+=== TACHE oid=21e1551965 ===
+PROFIL : etudiant_superieur ; tags : metiers_sens1
+
+QUESTION DU JEUNE :
+Je veux devenir avocat, quel parcours ?
+
+REPONSE DE L'ASSISTANT :
+Pour devenir **avocat en France**, le parcours “classique” en 2026 est :
+
+### 1) Après le bac : Licence de droit (3 ans)
+Sur Parcoursup, vise une **Licence Droit** à l’université. Exemples réputés selon les villes :  
+- **Paris-Panthéon-Assas**, **Paris 1 Panthéon-Sorbonne**, **Université Paris Cité**  
+- **Lyon 3 Jean Moulin**, **Aix-Marseille**, **Bordeaux**, **Toulouse Capitole**, **Montpellier**, **Lille**, **Rennes 1**, **Strasbourg**  
+
+Un bac général avec spécialités type **HGGSP, SES, Humanités, maths** convient bien. Le plus important : très bon niveau en **rédaction, argumentation, méthode**, et régularité.
+
+### 2) Master de droit (2 ans)
+Après la licence, il faut poursuivre en **Master**. En 2026, il est fortement recommandé — et en pratique souvent nécessaire — d’aller jusqu’au **Master 2**.  
+Choisis selon le type d’avocat que tu veux devenir :  
+- **Droit pénal** : avocat pénaliste  
+- **Droit des affaires / fiscal / bancaire** : cabinets d’affaires  
+- **Droit social** : droit du travail  
+- **Droit public** : collectivités, marchés publics  
+- **Droit international / européen** : profils plus sélectifs  
+
+Les Masters sont sélectifs : il faut viser de bons résultats dès la L1/L2.
+
+### 3) Préparation du CRFPA via un IEJ
+Ensuite tu t’inscris à un **IEJ** — Institut d’Études Judiciaires — pour préparer l’examen d’entrée à l’école d’avocats : le **CRFPA**.  
+C’est un concours/examen difficile : beaucoup d’étudiants prennent une préparation privée en plus, mais ce n’est pas obligatoire. Les frais peuvent aller de quelques centaines d’euros à plusieurs milliers selon la prépa.
+
+### 4) École d’avocats + CAPA
+Si tu réussis le CRFPA, tu entres dans une **EDA** — École d’avocats — pour environ **18 mois** de formation : cours, projet pédagogique, stages en cabinet.  
+À la fin, tu passes le **CAPA** — Certificat d’Aptitude à la Profession d’Avocat. Ensuite tu prêtes serment et tu t’inscris à un barreau.
+
+### Parcours résumé
+**Bac → Licence droit 3 ans → Master droit 2 ans → IEJ/CRFPA → École d’avocats → CAPA → avocat**
+
+Mon conseil : choisis une licence où tu peux réussir, pas seulement la plus prestigieuse. En droit, les notes comptent énormément pour accéder aux bons Masters.
+=== FIN TACHE oid=21e1551965 ===
+
+=== TACHE oid=277d5a2e40 ===
+PROFIL : etudiant_superieur ; tags : prepa
+
+QUESTION DU JEUNE :
+Si je rate les concours en MP, je peux aller en L3 ?
+
+REPONSE DE L'ASSISTANT :
+Oui, **c’est possible d’aller en L3 après une prépa MP**, même si tu rates les concours, mais ce n’est **pas automatique partout**.
+
+### 1) Le cas le plus courant : validation des crédits ECTS
+En CPGE, si ton conseil de classe valide ton année de **MP/MP\***, tu obtiens généralement l’équivalent de **120 crédits ECTS** après 2 ans de prépa. Cela te permet de demander une admission en :
+
+- **L3 Mathématiques**
+- **L3 Informatique**
+- **L3 Physique**
+- parfois **L3 MIASHS**, **Mécanique**, **Électronique/EEA**, selon ton dossier et tes choix en prépa.
+
+L’université regarde surtout :
+- tes bulletins de sup et spé,
+- tes appréciations,
+- ton classement,
+- l’avis du lycée,
+- la cohérence entre ta prépa MP et la L3 demandée.
+
+### 2) Attention : L3 acceptée ou L2 selon les facs
+Même avec 120 ECTS, certaines universités peuvent te proposer une **L2 renforcée** ou une **L2 classique** si elles estiment que ton dossier est fragile ou que la spécialité ne correspond pas assez.
+
+Par exemple :
+- après MP, une **L3 Maths** est logique ;
+- une **L3 Informatique** est possible si tu as pris l’option info ou un bon niveau en programmation ;
+- une **L3 Physique** est possible, mais certaines facs peuvent préférer te mettre en L2/L3 selon ton niveau expérimental.
+
+### 3) Démarches à faire
+Tu dois candidater via :
+- **eCandidat** de chaque université, souvent entre mars et juin ;
+- parfois via une plateforme interne de l’université.
+
+Si tu es en **inscription cumulative** avec une université partenaire de ta prépa, c’est souvent plus simple : ton lycée a déjà une convention avec une fac, par exemple Sorbonne Université, Université Paris-Saclay, Grenoble Alpes, Toulouse III, Lyon 1, etc. selon ton académie.
+
+### 4) Stratégie recommandée
+Ne demande pas qu’une seule L3. Fais plusieurs vœux :
+- L3 Maths,
+- L3 Informatique si ton profil le permet,
+- L3 Physique ou EEA selon ton projet,
+- et éventuellement une L2 “de sécurité”.
+
+### 5) Et après la L3 ?
+Tu peux viser un **master**, une école d’ingénieurs sur dossier, ou certains concours universitaires. Des écoles comme **Polytech**, **INSA**, **UT**, **Centrale via admissions parallèles selon écoles**, ou des écoles spécialisées recrutent aussi après L2/L3.
+
+Donc oui : **rater les concours en MP ne bloque pas ton parcours**. Mais anticipe les candidatures dès le printemps, car après les résultats de concours il est parfois trop tard pour certaines L3.
+=== FIN TACHE oid=277d5a2e40 ===

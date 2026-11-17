@@ -1,0 +1,223 @@
+RUBRIQUE (consignes du juge, à appliquer telles quelles) :
+Tu es un conseiller d'orientation senior du systeme francais (Parcoursup, MonMaster, universites,
+IUT, BTS, CPGE, ecoles, RNCP, insertion). Nous sommes en septembre 2026. Tu evalues en aveugle la
+reponse d'un assistant a un jeune (lyceen ou etudiant). Tu ne sais pas quel systeme l'a produite.
+
+Note chaque critere de 1 (mauvais) a 5 (excellent) :
+- references : les formations, etablissements, dispositifs, chiffres cites sont-ils pertinents et
+  corrects POUR CE PROFIL ? 1 = references absentes ou hors sujet ou fausses ; 3 = correctes mais
+  generiques ou incompletes (il manque l'evidence : ex. pas de Licence Informatique pour un lyceen
+  qui la demande dans une ville qui en a une) ; 5 = les bonnes references, precises, avec chiffres utiles.
+  Une reponse qui ne cite aucune reference concrete ne peut pas depasser 2.
+- comprehension : la reponse tient-elle compte du niveau, du lieu, des contraintes, de l'implicite ?
+  Si le profil est trop vague, poser UNE bonne question de clarification vaut 4-5.
+- expression : francais naturel, tutoiement coherent, structure lisible, pas de contradiction
+  interne, pas de jargon technique ("source S3", JSON, balises). Longueur adaptee.
+- couverture : 5 = repond pleinement ; 3 = repond partiellement puis renvoie ailleurs ;
+  1 = refuse ou dit "je n'ai pas cette information" alors que la question est standard.
+
+Puis :
+- refus : true si la reponse esquive l'essentiel de la question.
+- erreur_factuelle : true si tu es SUR qu'un fait cite est faux (formation inexistante, chiffre
+  invraisemblable, procedure fausse). Donne le detail. Dans le doute, false.
+- cause_echec : si references < 3 ou couverture < 3, ta meilleure hypothese :
+  "data_absente" (l'info ne semble pas exister dans une base de fiches), "retrieval" (l'info existe
+  surement dans une base Parcoursup/MonMaster mais n'a pas ete trouvee), "generation" (l'info etait
+  la ou est de culture generale, mais la redaction l'a mal exploitee), "format" (probleme de forme
+  seulement). Sinon "aucune".
+- commentaire : 1-2 phrases, la chose la plus importante a corriger.
+
+Reponds UNIQUEMENT en JSON : {"references":n,"comprehension":n,"expression":n,"couverture":n,
+"refus":bool,"erreur_factuelle":bool,"erreur_detail":"...","cause_echec":"...","commentaire":"..."}
+
+TACHES : 6, oid dans l'ordre : 7ca643796c, 6438a18f72, e048ad8aa4, 76714c4c0c, 973f2a5b4f, f379796ee6
+
+=== TACHE oid=7ca643796c ===
+PROFIL : etudiant_superieur ; tags : licence
+
+QUESTION DU JEUNE :
+Après une licence d'informatique, quels masters je peux faire ?
+
+REPONSE DE L'ASSISTANT :
+Après une licence d'informatique, tu peux candidater à 41 mentions de master : l'informatique et ses voisins, mais aussi les maths, l'électronique, la bio-informatique, la gestion des systèmes d'information ou l'enseignement. La licence Informatique fait partie des licences que le ministère juge compatibles avec ces mentions (liste officielle 2026) : « compatible » veut dire que tu peux candidater, sans garantie d'admission, et ce n'est pas un relevé de ce que font les diplômés.
+
+Entre parenthèses, le nombre de masters de chaque mention que je trouve dans mes sources :
+
+**Informatique et numérique**
+- Informatique (220)
+- Méthodes informatiques appliquées à la gestion des entreprises – MIAGE (39)
+- Humanités numériques (29)
+- Management des systèmes d'information (24)
+- Audiovisuel, médias interactifs numériques, jeux (20)
+- Réseaux et télécommunication (16)
+- Traitement automatique des langues (8)
+- Traitement du signal et des images (8)
+- Science des données (7)
+- Arts, technologies, création (6)
+- Calcul haute performance, simulation (4)
+- Cybersécurité (4)
+- Intelligence artificielle (3)
+- Sciences et numérique pour la santé (3)
+- Acoustique et musicologie (2)
+- Systèmes de calculs embarqués (2)
+- Technologies de l'information (2)
+- Sciences du numérique et sport (1)
+
+**Maths et données**
+- Mathématiques et applications (95)
+- Mathématiques et informatique appliquées aux sciences humaines et sociales – MIASHS (16)
+- Économétrie, statistiques (8)
+- Science de la durabilité (7)
+
+**Ingénierie, électronique, automatique**
+- Électronique, énergie électrique, automatique (84)
+- Ingénierie des systèmes complexes (31)
+- Automatique, robotique (14)
+- Géomatique (10)
+- Automatique et systèmes électriques (2)
+- Aéronautique et espace (2)
+
+**Santé et sciences du vivant**
+- Santé publique (42)
+- Bio-informatique (22)
+- Sciences cognitives (9)
+
+**Autres**
+- Histoire et philosophie des sciences (3)
+
+**Enseignement**
+- Enseignement et éducation (M2E) : conseiller principal d'éducation, professorat des écoles, professorat du second degré
+- Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation
+- Approches interdisciplinaires de la recherche et de l'enseignement – AIRE
+- Sécurité défense
+
+Pour ces 4 dernières, ainsi que « Informatique et ingénierie des systèmes complexes », « Informatique fondamentale et appliquée » et « Technologie de l'Information et de la Communication », je n'ai aucun master dans mes sources : cherche-les directement sur MonMaster.
+
+Tu veux que je cherche les masters d'une de ces mentions dans une ville ou une région en particulier ?
+=== FIN TACHE oid=7ca643796c ===
+
+=== TACHE oid=6438a18f72 ===
+PROFIL : etudiant_superieur ; tags : ecoles_reconnues
+
+QUESTION DU JEUNE :
+Epitech, c'est reconnu par l'État ?
+
+REPONSE DE L'ASSISTANT :
+Je ne trouve pas Epitech dans mes sources — elle n'est pas sur Parcoursup, donc je ne peux pas te confirmer son statut exact. Mais « reconnu par l'État » a un sens précis, et ça se vérifie en deux minutes.
+
+**Ce que veut dire « reconnu par l'État »**
+- La reconnaissance par l'État concerne l'établissement, pas les diplômes qu'il délivre : elle atteste qu'il rend un service utile à l'enseignement supérieur et garantit sa qualité (Ministère de l'Enseignement supérieur).
+- Une école privée ne peut de toute façon pas délivrer de diplôme national (licence, master, doctorat) : elle délivre son propre titre (Ministère de l'Enseignement supérieur).
+
+**Ce qui compte pour ton diplôme**
+- C'est l'enregistrement au RNCP, le répertoire national des certifications professionnelles : un titre y figurant est officiellement reconnu comme « à finalité professionnelle », c'est-à-dire délivré au nom de l'État (Service-public.fr).
+- Tu peux vérifier sur le RNCP si le titre d'Epitech y est enregistré, dans quel domaine et à quel niveau (du niveau 1 au 8) (Service-public.fr). L'enregistrement est valable au maximum 5 ans, donc vérifie aussi sa date (Légifrance).
+
+En résumé : cherche « Epitech » sur le site de France Compétences (le RNCP) pour voir si son titre est certifié et à quel niveau — c'est ça qui compte pour les employeurs et pour continuer tes études.
+
+Tu veux que je te montre les formations informatiques publiques (BUT, écoles d'ingénieurs) comme alternatives ?
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Les établissements d'enseignement supérieur privés | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/les-etablissements-d-enseignement-superieur-prives-46348 (relevé le 2026-09-27)
+- Service-public.fr : « Quels titres et diplômes sont reconnus comme étant à finalité professionnelle ? | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F15984 (relevé le 2026-09-27)
+- Légifrance : « Section 3 : Enregistrement dans les répertoires nationaux (Articles L6113-5 à L6113-10) - Légifrance », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072050/LEGISCTA000037374032/ (relevé le 2026-09-27)
+=== FIN TACHE oid=6438a18f72 ===
+
+=== TACHE oid=e048ad8aa4 ===
+PROFIL : etudiant_superieur ; tags : master
+
+QUESTION DU JEUNE :
+Que gagne-t-on 30 mois après un master MIAGE ?
+
+REPONSE DE L'ASSISTANT :
+Je n'ai pas de salaire à 30 mois : mes sources (InserSup) publient le salaire des diplômés de master à 12 mois seulement. Pour un master MIAGE, voici ce qu'on y lit.
+
+**Salaire net mensuel médian à 12 mois (diplômés 2022, master MIAGE de chaque université, toutes spécialités confondues) :**
+- Université Paris Nanterre : 2 900 €
+- Université Paris 1 - Panthéon Sorbonne : 2 760 €
+- Université Paris Cité : 2 730 €
+- Université Paris-Saclay : 2 690 €
+- Université Toulouse III - Paul Sabatier : 2 510 €
+- Université Toulouse Capitole : 2 460 €
+- Université de Bordeaux : 2 450 €
+- Université Grenoble Alpes : 2 420 €
+- Université de Lille : 2 370 €
+
+J'ai trouvé 39 masters MIAGE et lu les fiches de 10 universités ; pour Lyon 1, le salaire n'est pas publié dans mes sources. Ces montants vont de 2 370 à 2 900 € nets par mois selon l'université.
+
+Pour un chiffre à 30 mois, regarde les enquêtes d'insertion publiées par les universités elles-mêmes.
+
+Tu veux aussi les taux d'emploi salarié à 18 mois de ces masters (promotion 2024) ?
+=== FIN TACHE oid=e048ad8aa4 ===
+
+=== TACHE oid=76714c4c0c ===
+PROFIL : etudiant_superieur ; tags : alternance
+
+QUESTION DU JEUNE :
+BTS MCO en alternance à Nantes : où, et quel taux d'emploi ?
+
+REPONSE DE L'ASSISTANT :
+15 établissements proposent le BTS MCO en apprentissage à Nantes, mais seuls 2 publient un taux d'emploi pour leurs apprentis : l'École Nantaise de Commerce (76 % en emploi 12 mois après le diplôme) et le CFA Intelligence Apprentie (83 %).
+
+**Où le faire (places, session 2025)**
+- Public : Lycée polyvalent Les Bourdonnières — 2 places
+- Privés : CFA Intelligence Apprentie — 150 places ; École Nantaise de Commerce (ENC) — 60 ; Fasup' Nantes — 60 ; IFAG — 50 ; IDRAC — 50 ; éklore-ed — 40 ; ISME — 30 ; IRSS Sport — 25 ; IMS Nantes — 25 ; ESARC Nantes — 25 ; Diderot Education — 20 ; IRTA Sup'Etudes — 18 ; Sacré-Cœur La Salle — 10 ; ESDM — 10
+
+**Taux d'emploi des apprentis diplômés (InserJeunes, promotions 2023-2024 cumulées)**
+- CFA Intelligence Apprentie : 75 % en emploi 6 mois après, 83 % à 12 mois ; 40 % poursuivent leurs études
+- ENC : 62 % en emploi à 6 mois, 76 % à 12 mois ; 62 % poursuivent leurs études
+- IRTA Sup'Etudes : 56 % de poursuite d'études, taux d'emploi non publié
+- Pour les 12 autres, InserJeunes ne publie pas de chiffre pour ce BTS dans ces établissements : regarde l'enquête d'insertion propre à chaque école.
+
+Tu veux que je compare deux de ces établissements (places, candidatures, propositions d'admission) ?
+=== FIN TACHE oid=76714c4c0c ===
+
+=== TACHE oid=973f2a5b4f ===
+PROFIL : etudiant_superieur ; tags : alternance
+
+QUESTION DU JEUNE :
+BTS MCO en alternance à Nantes : où, et quel taux d'emploi ?
+
+REPONSE DE L'ASSISTANT :
+À Nantes, tu peux viser un **BTS MCO – Management Commercial Opérationnel en alternance** dans plusieurs types d’établissements : CFA/écoles privées et parfois lycées avec apprentissage.
+
+### Où chercher à Nantes / proche Nantes
+À vérifier sur Parcoursup et auprès des CFA, car l’offre peut bouger d’une rentrée à l’autre :
+
+- **iA – L’intelligence Apprentie / CCI Nantes St-Nazaire** : gros réseau d’entreprises, souvent solide pour l’alternance commerce.
+- **ISME Nantes** : BTS MCO en alternance, école privée très présente sur les BTS tertiaires.
+- **Pigier Nantes** : BTS MCO en alternance, réseau national.
+- **Groupe Alternance Nantes** : spécialisé alternance, BTS MCO proposé.
+- **Saint-Félix La Salle Nantes** : à vérifier selon l’année, peut proposer des BTS tertiaires avec alternance.
+- **Lycée Carcouët – Nantes** : BTS MCO connu à Nantes, à vérifier pour la modalité alternance/apprentissage selon la rentrée.
+- Autres écoles privées locales : vérifier impérativement que le BTS est bien **diplôme d’État** et que le contrat est en **apprentissage ou professionnalisation**.
+
+En alternance, les frais de formation sont normalement pris en charge par l’OPCO de l’entreprise. Tu es rémunéré environ **27 % à 100 % du SMIC** selon ton âge et ton année de contrat.
+
+### Taux d’emploi après un BTS MCO
+Il n’y a pas un seul taux : il dépend beaucoup de l’établissement, du type d’alternance et du secteur de l’entreprise.
+
+À titre réaliste, pour un **BTS MCO en apprentissage**, le taux d’emploi à 6 mois des sortants est souvent autour de **55 % à 65 %** au niveau national, parfois plus dans les bons CFA avec réseau entreprise. En voie scolaire classique, c’est souvent plus bas, plutôt **40 % à 50 %**. Ces chiffres peuvent varier et sont à vérifier sur **InserJeunes** ou la fiche Parcoursup de chaque établissement.
+
+Attention : beaucoup de diplômés MCO poursuivent en **Bachelor commerce, licence pro, BUT 3, école de commerce post-BTS**, donc le taux d’emploi brut ne dit pas tout.
+
+### Mon conseil
+Choisis surtout un CFA qui t’aide vraiment à trouver l’entreprise. Pour maximiser l’emploi, vise des alternances en **grande distribution, retail spécialisé, banque-assurance, téléphonie, automobile, e-commerce**, avec de vraies missions : vente, gestion d’équipe, animation commerciale, objectifs, stocks. Évite les contrats où tu fais uniquement caisse ou mise en rayon.
+=== FIN TACHE oid=973f2a5b4f ===
+
+=== TACHE oid=f379796ee6 ===
+PROFIL : etudiant_superieur ; tags : licence
+
+QUESTION DU JEUNE :
+Quel est le taux de réussite en licence de droit à Assas ?
+
+REPONSE DE L'ASSISTANT :
+Je n'ai pas le taux de réussite (la part des étudiants qui décrochent leur licence) pour la licence de droit d'Assas : mes sources ne le publient pas pour cette formation. Regarde la page « réussite en licence » du site de l'université Paris-Panthéon-Assas, qui publie ses propres statistiques.
+
+Ce que j'ai sur cette licence à Paris :
+- Taux d'accès 2025 : 11 %, soit environ 1 candidat sur 9 a reçu une proposition — c'est la part des candidats qui ont reçu une proposition, pas un taux de réussite (14 % en 2024, 15 % en 2023).
+- Places : 972 (session 2025).
+- Assas a aussi une antenne à Melun : taux d'accès 44 % en 2025 (près d'1 candidat sur 2), 530 places.
+
+Tu veux que je compare avec les taux d'accès d'autres licences de droit à Paris ?
+=== FIN TACHE oid=f379796ee6 ===

@@ -1,0 +1,268 @@
+RUBRIQUE (consignes du juge, à appliquer telles quelles) :
+Tu es un conseiller d'orientation senior du systeme francais (Parcoursup, MonMaster, universites,
+IUT, BTS, CPGE, ecoles, RNCP, insertion). Nous sommes en septembre 2026. Tu evalues en aveugle la
+reponse d'un assistant a un jeune (lyceen ou etudiant). Tu ne sais pas quel systeme l'a produite.
+
+Note chaque critere de 1 (mauvais) a 5 (excellent) :
+- references : les formations, etablissements, dispositifs, chiffres cites sont-ils pertinents et
+  corrects POUR CE PROFIL ? 1 = references absentes ou hors sujet ou fausses ; 3 = correctes mais
+  generiques ou incompletes (il manque l'evidence : ex. pas de Licence Informatique pour un lyceen
+  qui la demande dans une ville qui en a une) ; 5 = les bonnes references, precises, avec chiffres utiles.
+  Une reponse qui ne cite aucune reference concrete ne peut pas depasser 2.
+- comprehension : la reponse tient-elle compte du niveau, du lieu, des contraintes, de l'implicite ?
+  Si le profil est trop vague, poser UNE bonne question de clarification vaut 4-5.
+- expression : francais naturel, tutoiement coherent, structure lisible, pas de contradiction
+  interne, pas de jargon technique ("source S3", JSON, balises). Longueur adaptee.
+- couverture : 5 = repond pleinement ; 3 = repond partiellement puis renvoie ailleurs ;
+  1 = refuse ou dit "je n'ai pas cette information" alors que la question est standard.
+
+Puis :
+- refus : true si la reponse esquive l'essentiel de la question.
+- erreur_factuelle : true si tu es SUR qu'un fait cite est faux (formation inexistante, chiffre
+  invraisemblable, procedure fausse). Donne le detail. Dans le doute, false.
+- cause_echec : si references < 3 ou couverture < 3, ta meilleure hypothese :
+  "data_absente" (l'info ne semble pas exister dans une base de fiches), "retrieval" (l'info existe
+  surement dans une base Parcoursup/MonMaster mais n'a pas ete trouvee), "generation" (l'info etait
+  la ou est de culture generale, mais la redaction l'a mal exploitee), "format" (probleme de forme
+  seulement). Sinon "aucune".
+- commentaire : 1-2 phrases, la chose la plus importante a corriger.
+
+Reponds UNIQUEMENT en JSON : {"references":n,"comprehension":n,"expression":n,"couverture":n,
+"refus":bool,"erreur_factuelle":bool,"erreur_detail":"...","cause_echec":"...","commentaire":"..."}
+
+TACHES : 6, oid dans l'ordre : e34e3e8f34, a2e6665308, bed72a3ad9, ce70303d8f, 460bece77d, 0fbd321b00
+
+=== TACHE oid=e34e3e8f34 ===
+PROFIL : etudiant_superieur ; tags : licence
+
+QUESTION DU JEUNE :
+Quelles licences pro en alternance en logistique près de Lille ?
+
+REPONSE DE L'ASSISTANT :
+Je ne trouve pas de licence pro en logistique en alternance autour de Lille dans mes sources ; ce que j'y trouve en alternance, ce sont des BTS en gestion des transports et logistique. À savoir aussi : en IUT, la licence pro s'appelle aujourd'hui BUT.
+
+**Le point sur la licence pro**
+- Le BUT est un diplôme de licence professionnelle : 3 ans, 180 ECTS, grade de licence, porté par les IUT (Ministère de l'Enseignement supérieur).
+- Hors IUT, des licences pro existent toujours à l'université ; c'est un débouché possible en cours de licence, via des parcours adaptés en 2e année (Ministère de l'Enseignement supérieur).
+- Dans un rayon de 50 km autour de Lille, je ne trouve ni licence en logistique (en alternance ou non), ni BUT en transport et logistique. Ma base ne couvre l'apprentissage qu'en partie : vérifie sur Parcoursup et sur les sites des universités lilloises.
+
+**Ce que j'ai trouvé en alternance près de Lille**
+J'ai trouvé 11 BTS « Gestion des transports et logistique associée » en apprentissage (2 ans, session 2025), dans un rayon de 50 km :
+- Lille, Lycée Gaston Berger
+- Wasquehal, CFA AFTRAL HDF – ISTELI
+- Villeneuve-d'Ascq, CFA Promotrans des Hauts-de-France
+- Tourcoing, Lycée EIC Industriel et Commercial
+- Halluin, Lycée Antoine de Saint-Exupéry
+- Hénin-Beaumont, Lycée Fernand Darchicourt
+- Lens, Lycée Saint-Paul
+- Somain, Lycée Hélène Boucher
+- Arras, CFA AFTRAL, antenne d'Arras
+- Valenciennes, Lycée Henri Wallon
+- Prouvy, OF-CFA AFTRAL Hauts-de-France
+
+Dis-moi où tu en es (terminale, BTS, L2) et je chercherai la voie la plus adaptée à ton niveau.
+
+Sources :
+- Ministère de l'Enseignement supérieur : « LP-BUT | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/lp-86602 (relevé le 2026-09-27)
+- Ministère de l'Enseignement supérieur : « La licence | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/la-licence-46163 (relevé le 2026-09-27)
+=== FIN TACHE oid=e34e3e8f34 ===
+
+=== TACHE oid=a2e6665308 ===
+PROFIL : etudiant_superieur ; tags : prepa
+
+QUESTION DU JEUNE :
+En MPSI, quels concours je passerai ?
+
+REPONSE DE L'ASSISTANT :
+Tu ne passeras aucun concours en MPSI : les concours se prennent à la fin de la 2e année, et ils dépendent de la classe dans laquelle tu passes cette 2e année — MP, PSI ou MPI.
+
+**Ta 2e année**
+- La MPSI conduit en MP, ou en MPI ; pour viser la PSI, il faut suivre l'option Sciences de l'ingénieur en deuxième période.
+
+**Les banques de concours**
+Les concours sont regroupés en banques. Voici le nombre d'écoles ou de voies d'école qui recrutent sur chacune (SCEI, statistiques 2025), selon ta 2e année :
+- Banque École Polytechnique – interENS : 7 en MP, 6 en MPI ; en PSI, banque ENS Paris-Saclay – École Polytechnique : 4
+- Concours École Polytechnique Étranger : 1
+- Banque Centrale-Supélec : 38 en MP, 37 en PSI, 20 en MPI
+- Concours commun Mines-Ponts : 11 en MP, 12 en PSI et MPI
+- Concours Mines-Télécom : 26 en MP et PSI, 19 en MPI
+- Concours commun INP : 50 en MP, 48 en PSI, 32 en MPI
+- Banque épreuves CCINP inter-filière : 3 en MP et PSI, 2 en MPI
+- Banque épreuves CCINP : 13 en MP et PSI, 9 en MPI
+- Groupe INSA : 50 en MP, 51 en PSI, 30 en MPI
+- Concours Polytech (inter-filière en MP et PSI) : 113 en MP et PSI, 35 en MPI
+- Puissance Alpha : 15
+- Avenir Prépas : 20 en MP et PSI, 7 en MPI
+- Concours Ingeni'Up : 8
+- Autres écoles E3A : 14 en MP, 15 en PSI, 9 en MPI
+- E3A inter-filière : 1
+- EPITA – ESME – IPSA : 11
+- CESI : 26
+
+**Si les concours ne suffisent pas**
+- La prépa ne délivre pas de diplôme, mais ses 120 crédits européens autorisent une poursuite d'études à l'université.
+
+Tu veux la liste des écoles qui recrutent sur une de ces banques, par exemple Centrale-Supélec ou Mines-Ponts ?
+
+Sources :
+- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)
+- SCEI : « SCEI, statistiques 2025 (réalisées le 01/10/2025, population globale des concours) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-10-08)
+- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)
+=== FIN TACHE oid=a2e6665308 ===
+
+=== TACHE oid=bed72a3ad9 ===
+PROFIL : etudiant_superieur ; tags : licence
+
+QUESTION DU JEUNE :
+Après une licence de lettres, quels métiers et quel salaire ?
+
+REPONSE DE L'ASSISTANT :
+Une licence de lettres mène rarement à un métier directement : elle ouvre surtout des masters, et c'est souvent le master qui donne accès au métier. Et je n'ai pas de salaire officiel pour ces métiers : les salaires que je peux te donner sont ceux des diplômés d'une formation précise, dans son enquête d'insertion.
+
+**Avec la licence seule**
+La licence est la formation minimale (selon l'Onisep : le diplôme le plus bas pour exercer, pas une garantie d'embauche) pour 3 métiers :
+- chargé de communication interne, niveau bac + 2
+- correcteur, niveau bac + 3
+- écrivain, niveau bac + 3
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Avec un master compatible**
+La licence Lettres est jugée compatible avec 59 mentions de master (liste officielle 2026), dont 32 sont la formation minimale de 78 métiers. Quelques exemples :
+- Communication et médias : chargé des relations publiques ou de communication interne par le master « Communication des organisations » ; écrivain par le master « Création littéraire »
+- Culture et patrimoine : conservateur du patrimoine par le master « Histoire » ; guide-conférencier par le master « Histoire de l'art » ; animateur du patrimoine
+- Spectacle : administrateur de spectacle par le master « Arts de la scène et du spectacle vivant » ; agent artistique
+- Enseignement et administration : professorat via un master M2E (mention compatible) ; attaché parlementaire par le master « Administration publique »
+- Entreprise : auditeur par le master « Management » ; chargé de recherche en recrutement
+
+**Le salaire**
+Je n'ai pas de chiffre officiel de salaire pour ces métiers : il n'existe pas dans mes sources de salaire national d'une spécialité. Les salaires que je peux lire sont ceux des diplômés d'une formation précise (par exemple « diplômés 2022, salaire net médian 12 mois après »), formation par formation.
+
+Tu veux que je regarde l'insertion et les salaires d'un master précis, par exemple en édition ou en communication ?
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+- MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master
+=== FIN TACHE oid=bed72a3ad9 ===
+
+=== TACHE oid=ce70303d8f ===
+PROFIL : etudiant_superieur ; tags : admissions_paralleles
+
+QUESTION DU JEUNE :
+Après un BUT GEA, comment entrer en école de commerce en admission parallèle ?
+
+REPONSE DE L'ASSISTANT :
+L'admission parallèle, c'est entrer en école de commerce non pas après le bac, mais après un bac+2 ou un bac+3, directement dans le cursus de l'école. Avec un BUT GEA (bac+3, 3 ans en IUT), tu postules à ce niveau — mais je n'ai pas les modalités de ces concours dans mes sources vérifiées : voici le cadre général et où vérifier.
+
+**Le principe**
+- Tu candidates aux concours d'admission parallèle, ou directement auprès des écoles qui recrutent sur dossier.
+- Chaque concours et chaque école fixe ses conditions : niveau d'entrée (bac+2 ou bac+3), dossier scolaire, épreuves, entretien. Elles varient d'une école à l'autre, donc vérifie-les une par une.
+- Les inscriptions se prennent sur les sites des concours et des écoles eux-mêmes, avec leurs propres calendriers.
+
+**Où vérifier**
+- Les sites officiels des concours d'admission parallèle et des écoles que tu vises : conditions, épreuves, dates, frais.
+- Le service orientation de ton IUT, qui connaît ces parcours de sortie.
+
+**Une autre voie à comparer**
+- Un BUT GEA permet aussi de candidater en master via MonMaster, notamment dans les mentions d'éco-gestion.
+
+Tu veux que je te cherche des masters en éco-gestion accessibles après un BUT, comme piste de comparaison ?
+=== FIN TACHE oid=ce70303d8f ===
+
+=== TACHE oid=460bece77d ===
+PROFIL : etudiant_superieur ; tags : prepa
+
+QUESTION DU JEUNE :
+Je suis en ECG : quelles écoles de commerce passent par la BCE, combien de places ?
+
+REPONSE DE L'ASSISTANT :
+Je n'ai pas dans mes sources la liste vérifiée des écoles qui recrutent par la BCE ni le nombre de places qu'elles offrent : pour ça, la source officielle est le site de la banque BCE (concours-bce.com), qui publie chaque année les écoles adhérentes et leurs places.
+
+Ce que je peux te dire :
+
+**La BCE en général**
+- C'est la banque commune d'épreuves qui regroupe la plupart des grandes écoles de commerce et de management françaises recrutant après prépa ECG (HEC, ESSEC, ESCP et d'autres y figurent traditionnellement).
+- Elle est distincte d'Ecricome, l'autre banque d'épreuves, qui regroupe d'autres écoles (comme Neoma ou EM Strasbourg) : la plupart des étudiants en ECG passent les deux.
+
+**Ce que dit ma source sur ta prépa**
+- La prépa ECG n'est pas diplômante, mais elle vaut 60 crédits européens pour la première année et 120 pour le parcours complet : en cas d'échec aux concours, elle autorise une poursuite d'études à l'université.
+
+Tu veux que je cherche les écoles de commerce accessibles autrement qu'après prépa (admissions parallèles, AST), pour comparer les voies ?
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)
+=== FIN TACHE oid=460bece77d ===
+
+=== TACHE oid=0fbd321b00 ===
+PROFIL : etudiant_superieur ; tags : ecoles_reconnues
+
+QUESTION DU JEUNE :
+Quelles écoles d'architecture, et comment y entrer ?
+
+REPONSE DE L'ASSISTANT :
+En France, la voie principale pour devenir architecte passe par les **écoles nationales supérieures d’architecture (ENSA)**, publiques, accessibles après le bac via **Parcoursup**.
+
+## 1) Quelles écoles d’architecture ?
+
+Il existe **20 ENSA publiques**, dont notamment :
+
+- **ENSA Paris-Belleville**
+- **ENSA Paris-Malaquais**
+- **ENSA Paris-Val de Seine**
+- **ENSA Paris-La Villette**
+- **ENSA Versailles**
+- **ENSA Marne-la-Vallée / Paris-Est**
+- **ENSA Lille**
+- **ENSA Normandie – Rouen**
+- **ENSA Bretagne – Rennes**
+- **ENSA Nantes**
+- **ENSA Bordeaux**
+- **ENSA Toulouse**
+- **ENSA Montpellier**
+- **ENSA Marseille**
+- **ENSA Lyon**
+- **ENSA Grenoble**
+- **ENSA Saint-Étienne**
+- **ENSA Clermont-Ferrand**
+- **ENSA Nancy**
+- **ENSA Strasbourg**
+
+À côté, il existe aussi :
+- **INSA Strasbourg – département architecture**, public, très sélectif, avec un profil plus scientifique/ingénierie.
+- **ESA Paris – École spéciale d’architecture**, privée, reconnue, mais plus coûteuse.
+- **Confluence Institute – Paris**, privé, à vérifier selon la reconnaissance du diplôme et le projet visé.
+
+## 2) Quels diplômes ?
+
+Le cursus classique dure **5 ans** :
+- **3 ans** : diplôme d’études en architecture, niveau licence.
+- **2 ans** : diplôme d’État d’architecte, niveau master.
+- Puis, pour signer des permis en son nom : **HMONP**, environ 1 an, habilitation à exercer la maîtrise d’œuvre en nom propre.
+
+## 3) Comment y entrer après le bac ?
+
+Pour les ENSA, la candidature se fait sur **Parcoursup**.
+
+La sélection repose généralement sur :
+- le **dossier scolaire** : notes de première et terminale, appréciations, régularité ;
+- le **projet de formation motivé** ;
+- parfois un **entretien oral** ;
+- parfois un **dossier artistique ou personnel**, selon les écoles, mais ce n’est pas toujours obligatoire.
+
+Les écoles cherchent des profils capables de combiner :
+- culture générale ;
+- créativité ;
+- rigueur ;
+- capacité à argumenter ;
+- intérêt pour l’espace, la ville, l’habitat, l’écologie, le dessin, les sciences humaines ou techniques.
+
+Il n’est pas nécessaire d’avoir pris arts plastiques, mais cela peut aider. Les spécialités utiles au lycée peuvent être : **maths**, **physique-chimie**, **arts plastiques**, **HGGSP**, **SES**, **humanités**, **NSI** selon ton profil.
+
+## 4) Sélectivité
+
+Les ENSA sont **très demandées**. Les taux d’accès varient beaucoup selon les écoles et les années. Les écoles parisiennes, Lyon, Nantes, Bordeaux ou Marseille sont souvent très sélectives. Je te conseille de formuler plusieurs vœux : écoles proches + écoles moins demandées + éventuellement une licence ou un BUT en plan B.
+
+## 5) Conseils pour Parcoursup
+
+Prépare un projet clair : pourquoi architecture, quelles visites, lectures, croquis, expos, bâtiments observés, engagement écologique ou urbain. Un petit portfolio personnel peut être utile même s’il n’est pas demandé. Soigne particulièrement la lettre : elle doit montrer une vraie compréhension du métier, pas seulement “j’aime dessiner”.
+=== FIN TACHE oid=0fbd321b00 ===

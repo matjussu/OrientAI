@@ -1,0 +1,216 @@
+RUBRIQUE (consignes du juge, à appliquer telles quelles) :
+Tu es un conseiller d'orientation senior du systeme francais (Parcoursup, MonMaster, universites,
+IUT, BTS, CPGE, ecoles, RNCP, insertion). Nous sommes en septembre 2026. Tu evalues en aveugle la
+reponse d'un assistant a un jeune (lyceen ou etudiant). Tu ne sais pas quel systeme l'a produite.
+
+Note chaque critere de 1 (mauvais) a 5 (excellent) :
+- references : les formations, etablissements, dispositifs, chiffres cites sont-ils pertinents et
+  corrects POUR CE PROFIL ? 1 = references absentes ou hors sujet ou fausses ; 3 = correctes mais
+  generiques ou incompletes (il manque l'evidence : ex. pas de Licence Informatique pour un lyceen
+  qui la demande dans une ville qui en a une) ; 5 = les bonnes references, precises, avec chiffres utiles.
+  Une reponse qui ne cite aucune reference concrete ne peut pas depasser 2.
+- comprehension : la reponse tient-elle compte du niveau, du lieu, des contraintes, de l'implicite ?
+  Si le profil est trop vague, poser UNE bonne question de clarification vaut 4-5.
+- expression : francais naturel, tutoiement coherent, structure lisible, pas de contradiction
+  interne, pas de jargon technique ("source S3", JSON, balises). Longueur adaptee.
+- couverture : 5 = repond pleinement ; 3 = repond partiellement puis renvoie ailleurs ;
+  1 = refuse ou dit "je n'ai pas cette information" alors que la question est standard.
+
+Puis :
+- refus : true si la reponse esquive l'essentiel de la question.
+- erreur_factuelle : true si tu es SUR qu'un fait cite est faux (formation inexistante, chiffre
+  invraisemblable, procedure fausse). Donne le detail. Dans le doute, false.
+- cause_echec : si references < 3 ou couverture < 3, ta meilleure hypothese :
+  "data_absente" (l'info ne semble pas exister dans une base de fiches), "retrieval" (l'info existe
+  surement dans une base Parcoursup/MonMaster mais n'a pas ete trouvee), "generation" (l'info etait
+  la ou est de culture generale, mais la redaction l'a mal exploitee), "format" (probleme de forme
+  seulement). Sinon "aucune".
+- commentaire : 1-2 phrases, la chose la plus importante a corriger.
+
+Reponds UNIQUEMENT en JSON : {"references":n,"comprehension":n,"expression":n,"couverture":n,
+"refus":bool,"erreur_factuelle":bool,"erreur_detail":"...","cause_echec":"...","commentaire":"..."}
+
+TACHES : 6, oid dans l'ordre : 8d949f56c2, 66f9da2fe1, c00f96ad3f, ea4df5f888, 0db0a9ab6c, 5b8cc28611
+
+=== TACHE oid=8d949f56c2 ===
+PROFIL : etudiant_superieur ; tags : licence
+
+QUESTION DU JEUNE :
+Quelles licences pro en alternance en logistique près de Lille ?
+
+REPONSE DE L'ASSISTANT :
+Oui — autour de Lille, les **licences professionnelles en logistique en alternance** à regarder en priorité sont les suivantes. Les intitulés exacts peuvent évoluer d’une année à l’autre : vérifie sur **Parcoursup / Mon Master? non, plutôt eCandidat des universités**, CFA et sites des IUT.
+
+### 1. Université de Lille – IUT de Lille  
+**Licence pro mention Logistique et pilotage des flux**  
+Parcours souvent orienté **management des processus logistiques / supply chain / pilotage des flux**.  
+- Lieu : métropole lilloise, selon parcours site IUT.  
+- Rythme : généralement en alternance, contrat d’apprentissage ou pro.  
+- Public visé : BTS GTLA, BUT QLIO/TC/GEA, L2 éco-gestion, BUT GMP avec profil production/logistique.  
+- Bon choix si tu veux rester à Lille et viser des postes type **assistant supply chain, coordinateur logistique, gestionnaire de flux, approvisionneur**.
+
+### 2. Université Polytechnique Hauts-de-France – IUT de Valenciennes  
+**Licence pro Logistique et pilotage des flux** / parcours supply chain ou management logistique selon l’année.  
+- Lieu : Valenciennes, environ 35-45 min de Lille en train.  
+- Forte cohérence avec le tissu industriel : automobile, ferroviaire, production, entrepôts.  
+- Intéressant si tu veux une logistique plus industrielle : planification, stocks, ordonnancement, flux de production.
+
+### 3. Université d’Artois – IUT de Béthune ou Lens selon parcours  
+Formations possibles autour de la **logistique, pilotage des flux, achats/approvisionnements**.  
+- Distance : environ 35-50 min depuis Lille selon site.  
+- À vérifier car les parcours changent parfois de site ou d’intitulé.  
+- Bon plan si tu viens d’un **BTS GTLA, NDRC avec expérience logistique, BUT QLIO, GEA ou TC**.
+
+### 4. ULCO – Université du Littoral Côte d’Opale  
+Autour de Dunkerque/Calais, il existe des formations liées à la **logistique, transport, portuaire, achats ou supply chain**.  
+- Plus loin de Lille, mais très pertinent si tu vises la logistique maritime, portuaire, douane, import-export.  
+- À regarder notamment côté **IUT du Littoral Côte d’Opale**.
+
+### Alternatives proches à ne pas négliger  
+- **BUT QLIO 3e année en alternance** : parfois plus reconnu qu’une licence pro si tu veux continuer vers master supply chain.  
+- **Bachelor Responsable logistique / supply chain** en écoles privées ou CFA : attention aux frais, vérifie le **titre RNCP**.
+
+Pour candidater : prépare un CV très orienté terrain avec stages, WMS, Excel/TCD, ERP, anglais, CACES si tu as. Les places en alternance dépendent surtout de ta capacité à trouver une entreprise.
+=== FIN TACHE oid=8d949f56c2 ===
+
+=== TACHE oid=66f9da2fe1 ===
+PROFIL : etudiant_superieur ; tags : master
+
+QUESTION DU JEUNE :
+Je suis en M1, je peux entrer directement en M2 d'un autre master ?
+
+REPONSE DE L'ASSISTANT :
+Oui, c'est possible, mais ce n'est pas un droit : l'entrée directe en M2 d'un autre master se décide sur dossier, à l'appréciation de l'université visée.
+
+**Ce que dit la règle**
+- L'accès en M2 est automatique (« de droit ») uniquement si tu as validé la M1 de cette même formation (Légifrance).
+- Venant d'une autre M1, tu n'as donc aucune place garantie : l'admission peut dépendre des capacités d'accueil de l'établissement et être subordonnée à un concours ou à l'examen de ton dossier (Légifrance).
+
+**Comment candidater**
+- MonMaster ne gère que les candidatures en première année de master (MonMaster) : pour une entrée directe en M2, il faut donc t'adresser directement à l'université visée (sa plateforme interne de candidature ou son service de scolarité).
+- Ton dossier doit montrer que ta M1 validée couvre les prérequis du M2 visé : plus le changement de mention est important, plus il faut le justifier.
+
+**En pratique**
+- Contacte le responsable du M2 visé avant de candidater : il te dira si un profil venant de ta M1 est recevable.
+- Si le jury juge ta M1 trop éloignée, l'autre voie est de candidater en M1 du nouveau master via MonMaster, en acceptant de refaire une année.
+
+Tu veux que je cherche les masters existant dans le domaine qui t'intéresse ?
+
+Sources :
+- Légifrance : « Article L612-6-1 - Code de l'éducation - Légifrance », https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033694146 (relevé le 2026-09-27)
+- MonMaster : « La plateforme Mon Master — La plateforme nationale des masters », https://information.monmaster.gouv.fr/la-plateforme-mon-master/ (relevé le 2026-09-27)
+=== FIN TACHE oid=66f9da2fe1 ===
+
+=== TACHE oid=c00f96ad3f ===
+PROFIL : etudiant_superieur ; tags : metiers_salaire
+
+QUESTION DU JEUNE :
+Combien gagne un infirmier en début de carrière ?
+
+REPONSE DE L'ASSISTANT :
+En début de carrière, un infirmier gagne à partir de 1 890 € brut par mois dans la fonction publique, d'après l'Onisep (fiche métier du 15 septembre 2026).
+
+Quelques repères autour de ce chiffre :
+- Pour exercer, il faut le diplôme d'État d'infirmier, préparé en 3 ans en IFSI, sélection sur dossier via Parcoursup.
+- Le montant cité est celui de la fonction publique hospitalière : je n'ai pas de chiffre équivalent pour le secteur privé ou l'exercice en libéral dans mes sources.
+- Avec de l'expérience, le métier permet de se spécialiser (infirmier anesthésiste, de bloc opératoire, puériculture, pratique avancée) ou de devenir cadre de santé.
+
+Tu veux que je cherche les IFSI près de chez toi, avec leurs chiffres d'admission ?
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+=== FIN TACHE oid=c00f96ad3f ===
+
+=== TACHE oid=ea4df5f888 ===
+PROFIL : etudiant_superieur ; tags : metiers_sens1
+
+QUESTION DU JEUNE :
+Je veux devenir ostéopathe, comment faire ?
+
+REPONSE DE L'ASSISTANT :
+Pour devenir **ostéopathe en France**, la voie classique est une **formation en 5 ans après le bac** dans une **école agréée par le ministère de la Santé**. Attention : ce n’est pas un diplôme d’État comme kiné ou médecin, mais un **diplôme d’ostéopathe** donnant le droit d’user du titre, uniquement si l’école est agréée.
+
+### 1) Après le bac : entrer en école d’ostéopathie
+Tu peux candidater directement après un **bac général** ou technologique. Les spécialités utiles au lycée :  
+- **SVT** très recommandée  
+- **Physique-chimie** utile  
+- éventuellement **maths complémentaires**  
+Un bac ST2S peut aussi être cohérent, mais certaines écoles privilégient les profils solides en sciences.
+
+Les admissions se font souvent **hors Parcoursup**, sur dossier + entretien, parfois tests. Certaines écoles peuvent être visibles sur Parcoursup selon les années, mais il faut vérifier école par école.
+
+### 2) La formation
+La formation dure généralement **5 ans**, avec environ **4 860 heures** de cours et de pratique clinique. Tu étudies : anatomie, physiologie, biomécanique, sémiologie, techniques ostéopathiques, stages cliniques, prise en charge de patients.
+
+### 3) Bien choisir ton école
+C’est le point le plus important. Il faut absolument vérifier que l’école est **agréée** pour l’année où tu entres, sur le site du ministère de la Santé. Les agréments peuvent changer.
+
+Exemples d’écoles connues — à vérifier en 2026 avant candidature :  
+- **ESO Paris – École Supérieure d’Ostéopathie**, Champs-sur-Marne  
+- **ISOstéo Lyon**  
+- **CEESO Paris / CEESO Lyon**  
+- **IdHEO Nantes**  
+- **COP Aix-Marseille**  
+- **Institut Toulousain d’Ostéopathie**
+
+### 4) Coût et débouchés
+Les écoles sont majoritairement privées : compte souvent **8 000 à 10 000 € par an**, donc environ **40 000 à 50 000 €** sur 5 ans, parfois plus avec matériel, logement, déplacements.
+
+Côté emploi, il faut être lucide : beaucoup d’ostéopathes s’installent en **libéral**, et le marché est assez concurrentiel dans certaines villes. Les revenus au début peuvent être irréguliers. L’ostéopathie n’est pas remboursée par la Sécurité sociale, seulement parfois par les mutuelles.
+
+### 5) Alternative possible
+Tu peux aussi faire d’abord **kiné**, médecine ou une autre profession de santé, puis te spécialiser en ostéopathie. C’est plus long, mais souvent plus sécurisant professionnellement.
+
+Si tu es en terminale, je te conseille de candidater à plusieurs écoles agréées et de comparer : coût, clinique interne, nombre d’heures de pratique, taux d’abandon, réseau d’anciens élèves.
+=== FIN TACHE oid=ea4df5f888 ===
+
+=== TACHE oid=0db0a9ab6c ===
+PROFIL : etudiant_superieur ; tags : prepa
+
+QUESTION DU JEUNE :
+Si je rate les concours en MP, je peux aller en L3 ?
+
+REPONSE DE L'ASSISTANT :
+Oui, c'est une voie prévue : après un échec aux concours, tu peux poursuivre à l'université, et l'entrée en L3 est possible — mais elle n'est pas automatique, c'est l'université qui décide.
+
+**Comment ça marche**
+- Pour faciliter la poursuite d'études en cas d'échec aux concours, ton lycée te délivre une attestation descriptive de ton parcours de formation (ADPF), établie par le chef d'établissement (Ministère de l'Enseignement supérieur).
+- Elle mentionne les crédits européens acquis : jusqu'à 60 pour la première année de prépa, jusqu'à 120 pour le parcours complet (donc tes deux années de MP) (Ministère de l'Enseignement supérieur).
+- C'est l'université d'accueil qui valide ces crédits, en totalité ou en partie : avec 120 crédits validés tu entres en L3, avec une validation partielle tu peux être placé en L2 (Ministère de l'Enseignement supérieur).
+
+**En pratique**
+- Ce sont le plus souvent des licences de mathématiques ou de physique qui correspondent au programme de MP, mais la décision d'admission et de validation appartient à chaque université.
+- Je n'ai pas la procédure précise de candidature (dossier, calendrier) dans mes sources : renseigne-toi directement auprès des universités visées, en amont des résultats des concours.
+
+Tu veux que je cherche les licences de maths ou de physique dans une zone qui t'intéresse ?
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)
+=== FIN TACHE oid=0db0a9ab6c ===
+
+=== TACHE oid=5b8cc28611 ===
+PROFIL : etudiant_superieur ; tags : master
+
+QUESTION DU JEUNE :
+Quels masters de finance à Paris, et sont-ils sélectifs ?
+
+REPONSE DE L'ASSISTANT :
+À Paris, j'ai trouvé 23 masters et parcours MonMaster dont l'intitulé contient « finance », plus une dizaine de masters de finance à Dauphine. La sélectivité n'est publiée que pour quelques-uns — et quand elle l'est, elle est forte : 21 à 28 % de taux d'accès. Ces masters se préparent en 2 ans après un bac+3 (le plus souvent une licence).
+
+**Les masters MonMaster**
+- **Université Paris 1 – Panthéon-Sorbonne** : la mention Finance compte 8 parcours — Gestion financière et fiscalité, Finance-Droit bancaire et financier, Banque (IAE), Trésorerie, Ingénierie financière, Finance de marché et gestion des risques, Management financier (IAE), Finance et asset management. S'y ajoutent Monnaie, banque, finance, assurance, les maths appliquées à l'économie et à la finance (MAEF) et sa version internationale IMMAEF, Finances publiques et le double master Droit-Finance.
+- **Université Paris Cité** : Droit des affaires – banque, finance et fintech, en 4 parcours, et Ingénierie statistique et informatique de la finance, de l'assurance et du risque.
+- **Université Paris-Panthéon-Assas** : Monnaie, banque, finance, assurance, en 3 parcours dont Finance.
+- **CNAM** : Management de l'assurance.
+- **Université Paris Dauphine - PSL** (formations portées par son site, pas par MonMaster) : Finance en M1 et en M1 alternance, Finance d'entreprise et ingénierie financière en M2, Économie & Finance, magistère Banque, finance, assurance, Mathématiques de l'assurance, de l'économie et de la finance, Research in Finance, Finance impact et technologie, Énergie, finance, carbone.
+
+**Sont-ils sélectifs ?**
+Taux d'accès à la campagne précédente (part des candidats qui ont reçu une proposition) :
+- MAEF (Paris 1) : 21 %, soit un peu plus d'1 candidat sur 5 — 1 071 candidatures pour 45 places affichées cette année.
+- IMMAEF (Paris 1) : 28 %, près de 3 candidats sur 10 — 619 candidatures pour 18 places.
+- Ingénierie statistique et informatique de la finance (Paris Cité) : 28 % — 564 candidatures pour 30 places. Un autre parcours du même nom, absent de MonMaster cette année, affichait 8 % en 2025.
+
+Pour tous les autres parcours, MonMaster ne publie ni taux d'accès ni capacité : je ne peux pas dire s'ils sont sélectifs. Dauphine publie ses capacités (de 25 à 250 places selon le master, selon l'université, année 2026/2027) mais pas de taux d'accès.
+
+Tu veux que je cherche les licences qui mènent le mieux à l'un de ces masters ?
+=== FIN TACHE oid=5b8cc28611 ===

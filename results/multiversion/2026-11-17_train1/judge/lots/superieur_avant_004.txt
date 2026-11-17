@@ -1,0 +1,182 @@
+RUBRIQUE (consignes du juge, à appliquer telles quelles) :
+Tu es un conseiller d'orientation senior du systeme francais (Parcoursup, MonMaster, universites,
+IUT, BTS, CPGE, ecoles, RNCP, insertion). Nous sommes en septembre 2026. Tu evalues en aveugle la
+reponse d'un assistant a un jeune (lyceen ou etudiant). Tu ne sais pas quel systeme l'a produite.
+
+Note chaque critere de 1 (mauvais) a 5 (excellent) :
+- references : les formations, etablissements, dispositifs, chiffres cites sont-ils pertinents et
+  corrects POUR CE PROFIL ? 1 = references absentes ou hors sujet ou fausses ; 3 = correctes mais
+  generiques ou incompletes (il manque l'evidence : ex. pas de Licence Informatique pour un lyceen
+  qui la demande dans une ville qui en a une) ; 5 = les bonnes references, precises, avec chiffres utiles.
+  Une reponse qui ne cite aucune reference concrete ne peut pas depasser 2.
+- comprehension : la reponse tient-elle compte du niveau, du lieu, des contraintes, de l'implicite ?
+  Si le profil est trop vague, poser UNE bonne question de clarification vaut 4-5.
+- expression : francais naturel, tutoiement coherent, structure lisible, pas de contradiction
+  interne, pas de jargon technique ("source S3", JSON, balises). Longueur adaptee.
+- couverture : 5 = repond pleinement ; 3 = repond partiellement puis renvoie ailleurs ;
+  1 = refuse ou dit "je n'ai pas cette information" alors que la question est standard.
+
+Puis :
+- refus : true si la reponse esquive l'essentiel de la question.
+- erreur_factuelle : true si tu es SUR qu'un fait cite est faux (formation inexistante, chiffre
+  invraisemblable, procedure fausse). Donne le detail. Dans le doute, false.
+- cause_echec : si references < 3 ou couverture < 3, ta meilleure hypothese :
+  "data_absente" (l'info ne semble pas exister dans une base de fiches), "retrieval" (l'info existe
+  surement dans une base Parcoursup/MonMaster mais n'a pas ete trouvee), "generation" (l'info etait
+  la ou est de culture generale, mais la redaction l'a mal exploitee), "format" (probleme de forme
+  seulement). Sinon "aucune".
+- commentaire : 1-2 phrases, la chose la plus importante a corriger.
+
+Reponds UNIQUEMENT en JSON : {"references":n,"comprehension":n,"expression":n,"couverture":n,
+"refus":bool,"erreur_factuelle":bool,"erreur_detail":"...","cause_echec":"...","commentaire":"..."}
+
+TACHES : 6, oid dans l'ordre : 1bb030ec7f, 990b713488, 99f1ab3351, 2efcf567cb, 4d54debd8a, bd1e438320
+
+=== TACHE oid=1bb030ec7f ===
+PROFIL : etudiant_superieur ; tags : prepa
+
+QUESTION DU JEUNE :
+En PC à Lyon, quelles écoles je peux viser et combien d'élèves y entrent ?
+
+REPONSE DE L'ASSISTANT :
+Depuis une PC, tu intègres les écoles par concours : les grandes banques d'épreuves sont X-ENS et inter-ENS, Mines-Ponts, Centrale-Supélec, CCINP, e3a Polytech, banque filière PT, banque agro-véto et G2E. Je n'ai pas dans mes sources les places offertes à la voie PC ni le nombre d'intégrés par école : chaque concours les publie sur son site officiel.
+
+**Les concours après une PC**
+- La filière scientifique prépare aux concours des quatre écoles normales supérieures, des écoles d'ingénieurs, des écoles vétérinaires et des écoles militaires (Ministère de l'Enseignement supérieur).
+- Huit grandes banques d'épreuves : X-ENS et inter-ENS, Mines-Ponts, Centrale-Supélec, CCINP, e3a Polytech, banque filière PT, banque agro-véto, G2E (Ministère de l'Enseignement supérieur).
+- Chacune se subdivise en plusieurs concours selon la voie d'origine (MP, PC, PSI...), soit plus d'une vingtaine de concours au total ; en PC, tu passes ceux ouverts à ta voie (Ministère de l'Enseignement supérieur).
+
+**Combien d'élèves y entrent**
+- Mes sources couvrent Parcoursup (entrée après le bac) et MonMaster, pas les concours de prépa : je n'ai ni les places offertes aux PC, ni le nombre d'intégrés par école ou par concours.
+- Les places offertes par filière et les rapports des concours sont publiés sur les sites officiels des banques d'épreuves : c'est là qu'il faut regarder.
+
+**Côté Lyon**
+- Je ne peux pas te dire quelles écoles lyonnaises recrutent des PC par concours : je n'ai pas cette information vérifiée.
+- Ce que mes sources montrent autour de Lyon, c'est l'entrée après le bac : parmi les écoles d'ingénieurs, INSA Lyon, Polytech Lyon, CPE Lyon, ECAM LaSalle, ISARA, ESME Sudria — leurs chiffres concernent les bacheliers, pas les préparationnaires.
+
+Tu veux que je regarde l'une de ces écoles lyonnaises en détail ?
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)
+=== FIN TACHE oid=1bb030ec7f ===
+
+=== TACHE oid=990b713488 ===
+PROFIL : etudiant_superieur ; tags : licence
+
+QUESTION DU JEUNE :
+Quelles licences pro en alternance en logistique près de Lille ?
+
+REPONSE DE L'ASSISTANT :
+Je n'ai pas pu terminer ma réponse à temps. Voici ce que j'ai déjà vérifié dans les données officielles :
+
+- **Licence professionnelle Logistique et pilotage des flux, Université d'Artois, Béthune**
+  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2023,2024, LOGISTIQUE ET PILOTAGE DES FLUX) : 8
+
+Repose-moi la question, ou précise-la (une formation, une ville), et je reprends.
+=== FIN TACHE oid=990b713488 ===
+
+=== TACHE oid=99f1ab3351 ===
+PROFIL : etudiant_superieur ; tags : licence
+
+QUESTION DU JEUNE :
+Je suis en L1 de psycho à Lyon 2, je veux me réorienter en L2 d'éco l'an prochain : c'est possible, et où ?
+
+REPONSE DE L'ASSISTANT :
+Oui : la réorientation depuis une L1 est prévue (Service-public.fr), et pour une L2 économie à la rentrée 2027, tu as de quoi faire à Lyon — ta propre université propose la mention Économie et gestion.
+
+**Comment faire**
+- En cours d'année : la réorientation est en général possible à la fin du 1er semestre de L1 ; demande la procédure au secrétariat de Lyon 2 avant fin décembre (Service-public.fr).
+- Pour la rentrée 2027 : Parcoursup permet de reprendre une nouvelle formation à la prochaine rentrée (Service-public.fr), mais il concerne les inscriptions en première année (Parcoursup) — tu repartirais donc en L1. Pour une entrée directement en L2, je n'ai pas de procédure nationale dans mes sources : chaque université fixe la sienne, demande le calendrier et les conditions (valider ta L1 ? quel dossier ?) à son service de scolarité.
+- Ce que l'université regarde : quand les candidatures dépassent les places, les inscriptions sont prononcées dans la limite des capacités, au regard de la cohérence entre ton projet, tes acquis antérieurs et tes compétences (art. L612-3 du Code de l'éducation, d'après la fiche de la licence de Lyon 2). Ta L1 de psycho compte parmi ces acquis.
+
+**Où, dans le Rhône**
+J'y ai trouvé 27 licences éco-gestion ; voici les mentions principales. Les places indiquées sont celles de l'entrée en L1 via Parcoursup (session 2025) : elles situent la formation, pas ton admission en L2.
+- Lyon 2 : licence Économie et gestion, 5 parcours (34 à 150 places) ; licence Administration économique et sociale, 8 parcours (2 à 75 places).
+- Lyon 3 : licence Gestion, parcours Gestion et management (710 places) ; parcours Business Management, en partie en anglais (45 places) ; doubles licences LEA/Gestion, dont anglais-allemand, anglais-coréen et anglais-portugais.
+- Lyon 1 (Villeurbanne) : double licence Mathématiques/Économie (50 places).
+- Institution des Chartreux (Lyon) : double diplôme licence Gestion – BTS Comptabilité, parcours CCA (35 places).
+
+Je n'ai cherché que dans le Rhône : je n'ai pas regardé Saint-Étienne ni Grenoble. Tu veux que je cherche les licences éco-gestion là-bas ?
+
+Sources :
+- Service-public.fr : « Un étudiant peut-il se réorienter pendant la première année d'université ? | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F31063 (relevé le 2026-09-27)
+- Parcoursup : « Qui est concerné par Parcoursup ? | Parcoursup », https://www.parcoursup.gouv.fr/decouvrir-parcoursup/qui-est-concerne-par-parcoursup-1062 (relevé le 2026-09-27)
+=== FIN TACHE oid=99f1ab3351 ===
+
+=== TACHE oid=2efcf567cb ===
+PROFIL : etudiant_superieur ; tags : metiers_perspectives
+
+QUESTION DU JEUNE :
+Le métier de développeur recrute-t-il encore d'ici 2030 ?
+
+REPONSE DE L'ASSISTANT :
+Mes sources ne contiennent pas de prévisions de recrutement par métier à l'horizon 2030 : je ne peux donc pas te dire si le métier « recrutera », ni combien. Les projections officielles de besoins de main-d'œuvre par métier sont publiées par France Stratégie et la Dares (rapport « Les métiers en 2030 ») : c'est là qu'il faut regarder.
+
+**Ce que disent mes sources aujourd'hui**
+- Le métier « développeur/euse informatique » figure dans la base Onisep, avec un niveau d'accès à partir du bac + 2.
+- Selon l'Onisep, les diplômes vont du bac + 2 (techniciens) au bac + 5 (ingénieurs), « les jeunes diplômés sont appréciés et les formations en alternance sont un bon moyen de mettre un pied dans l'entreprise ».
+
+**Les formations minimales citées par l'Onisep**
+- BTS services informatiques aux organisations, option solutions logicielles et applications métiers
+- BUT informatique, notamment le parcours réalisation d'applications
+- Licence Informatique, puis master Informatique
+- Diplôme d'ingénieur en informatique ou école spécialisée avec filière programmation
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+Je n'ai pas de chiffre officiel de salaire pour ce métier dans mes sources.
+
+Tu veux que je cherche les formations qui y mènent près de chez toi ?
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+=== FIN TACHE oid=2efcf567cb ===
+
+=== TACHE oid=4d54debd8a ===
+PROFIL : etudiant_superieur ; tags : metiers_sens1
+
+QUESTION DU JEUNE :
+Je veux devenir avocat, quel parcours ?
+
+REPONSE DE L'ASSISTANT :
+Pour devenir avocat, il te faut environ 7 ans d'études après le bac : une licence de droit, puis un master 2 en droit, puis l'école d'avocats (CRFPA), qui délivre le certificat d'aptitude à la profession d'avocat (Capa).
+
+**Le parcours étape par étape**
+- **Licence de droit** : 3 ans à l'université, 180 crédits ; elle prépare à la poursuite d'études en master (Ministère de l'Enseignement supérieur).
+- **Master de droit** : 2 ans (bac+5). L'admission se fait sur dossier, entretien ou concours selon l'établissement, sur le mérite académique uniquement, sans priorité géographique ; d'où l'importance de soigner ton dossier et de diversifier tes candidatures (MonMaster). Peuvent candidater les titulaires d'un diplôme bac+3 conférant le grade de licence (licence, licence pro, BUT, IEP...) (MonMaster).
+- **Examen d'entrée au CRFPA** (le « pré-Capa »), après le master 2 en droit.
+- **Formation au CRFPA** (école d'avocats) : 18 mois — 6 mois de cours, 6 mois de projet pédagogique individuel, 6 mois de stage en cabinet avec un mémoire — sanctionnée par le Capa.
+- **Serment et inscription au barreau** de ton choix : tu peux alors exercer. Niveau d'accès au métier : bac+7.
+
+**À savoir sur le métier**
+- Les honoraires ne sont pas réglementés : la rémunération d'un débutant varie selon le temps passé, la difficulté du dossier, le client, la notoriété, le lieu et la spécialité.
+- Les débuts sont souvent modestes : il faut faire ses preuves avant d'intégrer un grand cabinet ou de se voir confier des dossiers d'envergure ; les spécialistes du droit des affaires et du conseil aux entreprises sont particulièrement recherchés.
+
+Pour t'aider à concrétiser la première étape : tu passes quel bac, avec quelles spécialités ? Et tu veux étudier dans quelle ville ou région ? Dès que tu me le dis, je te liste les licences de droit de la zone.
+
+Sources :
+- Ministère de l'Enseignement supérieur : « La licence | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/la-licence-46163 (relevé le 2026-09-27)
+- MonMaster : « La candidature — La plateforme nationale des masters », https://information.monmaster.gouv.fr/candidater/ (relevé le 2026-09-27)
+- MonMaster : « Qui peut candidater sur Mon Master ? — La plateforme nationale des masters », https://information.monmaster.gouv.fr/qui-peut-candidater-sur-mon-master/ (relevé le 2026-09-27)
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+=== FIN TACHE oid=4d54debd8a ===
+
+=== TACHE oid=bd1e438320 ===
+PROFIL : etudiant_superieur ; tags : ecoles_reconnues
+
+QUESTION DU JEUNE :
+Un mastère spécialisé, ça vaut un master ?
+
+REPONSE DE L'ASSISTANT :
+Non — ou pas exactement, et je préfère être claire : mes sources ne couvrent pas le mastère spécialisé, donc je ne peux pas te donner de réponse vérifiée sur son équivalence.
+
+Ce que je peux dire :
+- Un **master** est un diplôme national de niveau bac+5 : 2 ans après une licence, délivré par une université (ou une école habilitée).
+- Un **mastère spécialisé** (MS) est un label décerné par la **Conférence des grandes écoles (CGE)**, pas un diplôme national. Son équivalence exacte dépend de son enregistrement au **RNCP** (Répertoire national des certifications professionnelles), tenu par France Compétences.
+
+Pour vérifier la valeur d'un MS précis :
+- Regarde sa fiche sur le **site de la CGE** (ms.cge-ecoles.fr), qui recense les mastères labellisés ;
+- Cherche son **niveau d'enregistrement au RNCP** sur francecompetences.fr : c'est ce qui atteste officiellement son niveau de certification.
+
+Tu compares les deux pour un projet précis ? Dis-moi lequel, je peux t'aider à chercher les formations correspondantes.
+=== FIN TACHE oid=bd1e438320 ===

@@ -1,0 +1,128 @@
+RUBRIQUE (consignes du juge, à appliquer telles quelles) :
+Tu es un conseiller d'orientation senior du systeme francais (Parcoursup, MonMaster, universites,
+IUT, BTS, CPGE, ecoles, RNCP, insertion). Nous sommes en septembre 2026. Tu evalues en aveugle la
+reponse d'un assistant a un jeune (lyceen ou etudiant). Tu ne sais pas quel systeme l'a produite.
+
+Note chaque critere de 1 (mauvais) a 5 (excellent) :
+- references : les formations, etablissements, dispositifs, chiffres cites sont-ils pertinents et
+  corrects POUR CE PROFIL ? 1 = references absentes ou hors sujet ou fausses ; 3 = correctes mais
+  generiques ou incompletes (il manque l'evidence : ex. pas de Licence Informatique pour un lyceen
+  qui la demande dans une ville qui en a une) ; 5 = les bonnes references, precises, avec chiffres utiles.
+  Une reponse qui ne cite aucune reference concrete ne peut pas depasser 2.
+- comprehension : la reponse tient-elle compte du niveau, du lieu, des contraintes, de l'implicite ?
+  Si le profil est trop vague, poser UNE bonne question de clarification vaut 4-5.
+- expression : francais naturel, tutoiement coherent, structure lisible, pas de contradiction
+  interne, pas de jargon technique ("source S3", JSON, balises). Longueur adaptee.
+- couverture : 5 = repond pleinement ; 3 = repond partiellement puis renvoie ailleurs ;
+  1 = refuse ou dit "je n'ai pas cette information" alors que la question est standard.
+
+Puis :
+- refus : true si la reponse esquive l'essentiel de la question.
+- erreur_factuelle : true si tu es SUR qu'un fait cite est faux (formation inexistante, chiffre
+  invraisemblable, procedure fausse). Donne le detail. Dans le doute, false.
+- cause_echec : si references < 3 ou couverture < 3, ta meilleure hypothese :
+  "data_absente" (l'info ne semble pas exister dans une base de fiches), "retrieval" (l'info existe
+  surement dans une base Parcoursup/MonMaster mais n'a pas ete trouvee), "generation" (l'info etait
+  la ou est de culture generale, mais la redaction l'a mal exploitee), "format" (probleme de forme
+  seulement). Sinon "aucune".
+- commentaire : 1-2 phrases, la chose la plus importante a corriger.
+
+Reponds UNIQUEMENT en JSON : {"references":n,"comprehension":n,"expression":n,"couverture":n,
+"refus":bool,"erreur_factuelle":bool,"erreur_detail":"...","cause_echec":"...","commentaire":"..."}
+
+TACHES : 3, oid dans l'ordre : 1b670aa700, 63197ae458, 2414f09075
+
+=== TACHE oid=1b670aa700 ===
+PROFIL : etudiant_superieur ; tags : licence
+
+QUESTION DU JEUNE :
+Je suis en L1 de psycho à Lyon 2, je veux me réorienter en L2 d'éco l'an prochain : c'est possible, et où ?
+
+REPONSE DE L'ASSISTANT :
+Oui, te réorienter après une L1, c'est possible (Service-public.fr). Mais une entrée directe en L2 d'éco ne passe pas par Parcoursup, qui ne gère que les inscriptions en 1re année (Service-public.fr) : la demande se fait auprès de chaque université visée, et Parcoursup reste ton plan B pour repartir en L1 éco.
+
+**Les chemins pour la rentrée 2027**
+- **L2 direct, sur dossier** : je n'ai pas la procédure exacte (calendrier, pièces demandées) dans mes sources — demande-la à la scolarité de chaque université visée. Et rien ne garantit d'avance une entrée en L2 après une L1 d'une autre mention : fais les demandes tôt, avec un plan B.
+- **Plan B : une L1 éco via Parcoursup** : ton cas y est prévu, un étudiant en 1re année qui se réoriente pour la rentrée suivante candidater via Parcoursup (Service-public.fr). Ces licences sont dites « non sélectives », mais quand les candidatures dépassent les places, l'établissement inscrit dans la limite des places au vu de la cohérence entre ton projet, tes acquis et la formation : soigne le projet dans ton dossier.
+- **Dès janvier, si tu veux accélérer** : la réorientation en fin de 1er semestre de L1 est en général possible ; la demande se fait au secrétariat de ton université avant fin décembre (Service-public.fr).
+
+**Où : les licences éco autour de Lyon**
+Chiffres d'entrée en L1 via Parcoursup, session 2025 : places, et taux d'accès (part des candidats qui ont reçu une proposition). Ils décrivent l'entrée en L1, pas une admission en L2.
+
+- **Lyon 2** (ton université) : licence Économie et gestion, 5 parcours — de 34 à 150 places, taux d'accès de 19 à 39 % ; licence Administration économique et sociale (AES), 8 parcours — de 2 à 75 places, taux d'accès de 31 à 57 %.
+- **Lyon 3** : licence Gestion, parcours Gestion et management — 710 places, taux d'accès 41 % ; parcours Business Management — 45 places, 7 % ; 9 doubles licences LEA/Gestion de 10 à 30 places, par exemple Anglais-Allemand et Anglais-Espagnol.
+- **Lyon 1** (Villeurbanne) : double licence Mathématiques/Économie — 50 places, 46 %.
+- **Saint-Étienne** (50 km, Jean Monnet) : licence Économie — 45 places, 61 % — et son parcours International — 30 places, 33 % ; licence Gestion — 200 places, 34 % ; portail AES à Roanne (67 km) — 170 places, 97 %.
+- **Bourg-en-Bresse** (58 km) : Gestion et management, campus de Lyon 3 — 90 places, 51 %.
+- **À 90-105 km** : portail Économie et gestion de Grenoble Alpes — 520 places, 82 % ; le même à Valence — 77 places, 70 % ; AES à Chambéry (Savoie Mont Blanc) — 60 places, 70 % ; Économie et gestion à Annecy — 190 places, 44 %.
+
+Il existe aussi quelques licences nouvelles au catalogue 2026, sans chiffres publiés pour l'instant, comme la licence Économie en double diplôme avec l'IEP de Lyon à Saint-Étienne. Pour une entrée directe en L2, ce sont ces mêmes universités à contacter, en commençant par le secrétariat de Lyon 2 (Service-public.fr).
+
+Tu veux que je compare la licence Économie et gestion et l'AES de Lyon 2, pour voir laquelle colle le mieux à ton projet ?
+
+Sources :
+- Service-public.fr : « Un étudiant peut-il se réorienter pendant la première année d'université ? | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F31063 (relevé le 2026-09-27)
+- Service-public.fr : « Parcoursup | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F23476 (relevé le 2026-09-27)
+=== FIN TACHE oid=1b670aa700 ===
+
+=== TACHE oid=63197ae458 ===
+PROFIL : etudiant_superieur ; tags : licence
+
+QUESTION DU JEUNE :
+Quelles licences pro en alternance en logistique près de Lille ?
+
+REPONSE DE L'ASSISTANT :
+Je ne trouve pas de licence pro en logistique en alternance autour de Lille dans mes sources ; ce que j'y trouve en alternance, ce sont des BTS en gestion des transports et logistique. À savoir aussi : en IUT, la licence pro s'appelle aujourd'hui BUT.
+
+**Le point sur la licence pro**
+- Le BUT est un diplôme de licence professionnelle : 3 ans, 180 ECTS, grade de licence, porté par les IUT (Ministère de l'Enseignement supérieur).
+- Hors IUT, des licences pro existent toujours à l'université ; c'est un débouché possible en cours de licence, via des parcours adaptés en 2e année (Ministère de l'Enseignement supérieur).
+- Dans un rayon de 50 km autour de Lille, je ne trouve ni licence en logistique (en alternance ou non), ni BUT en transport et logistique. Ma base ne couvre l'apprentissage qu'en partie : vérifie sur Parcoursup et sur les sites des universités lilloises.
+
+**Ce que j'ai trouvé en alternance près de Lille**
+J'ai trouvé 11 BTS « Gestion des transports et logistique associée » en apprentissage (2 ans, session 2025), dans un rayon de 50 km :
+- Lille, Lycée Gaston Berger
+- Wasquehal, CFA AFTRAL HDF – ISTELI
+- Villeneuve-d'Ascq, CFA Promotrans des Hauts-de-France
+- Tourcoing, Lycée EIC Industriel et Commercial
+- Halluin, Lycée Antoine de Saint-Exupéry
+- Hénin-Beaumont, Lycée Fernand Darchicourt
+- Lens, Lycée Saint-Paul
+- Somain, Lycée Hélène Boucher
+- Arras, CFA AFTRAL, antenne d'Arras
+- Valenciennes, Lycée Henri Wallon
+- Prouvy, OF-CFA AFTRAL Hauts-de-France
+
+Dis-moi où tu en es (terminale, BTS, L2) et je chercherai la voie la plus adaptée à ton niveau.
+
+Sources :
+- Ministère de l'Enseignement supérieur : « LP-BUT | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/lp-86602 (relevé le 2026-09-27)
+- Ministère de l'Enseignement supérieur : « La licence | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/la-licence-46163 (relevé le 2026-09-27)
+=== FIN TACHE oid=63197ae458 ===
+
+=== TACHE oid=2414f09075 ===
+PROFIL : etudiant_superieur ; tags : licence
+
+QUESTION DU JEUNE :
+Quelles licences pro en alternance en logistique près de Lille ?
+
+REPONSE DE L'ASSISTANT :
+Je trouve 2 licences pro en logistique autour de Lille dans mes sources — à Béthune (Université d'Artois) et à Cambrai (UPHF) — mais aucune n'y est indiquée en alternance : c'est à vérifier auprès de chaque université.
+
+**Les deux formations**
+- Licence pro Logistique et pilotage des flux, Université d'Artois, Béthune (moins de 50 km de Lille) : 15 inscrits (2024-25)
+- Licence pro Logistique et pilotage des flux, Université Polytechnique Hauts-de-France, Cambrai (entre 50 et 100 km) : 1 inscrit (2024-25)
+
+**Après le diplôme**
+- Diplômés sortis des études, en emploi salarié en France 12 mois après : 7 sur 10 à l'UPHF (promotions 2022-2023, 28 diplômés suivis ; 44 autres ont poursuivi leurs études et ne comptent pas dans ce taux) ; à Artois, 8 diplômés suivis (promotions 2023-2024), taux non publié.
+
+**Alternance et candidature**
+- Le rythme d'apprentissage n'est pas renseigné dans mes sources pour ces deux licences : demande-le à chaque université.
+- Elles ne sont pas sur Parcoursup ni MonMaster : renseigne-toi sur la candidature directement auprès des universités.
+
+**À savoir**
+- Une licence pro est une 3e année de licence : on y entre après un bac+2 (BTS, BUT2, L2), pas directement après le bac.
+- J'ai cherché les intitulés contenant « logistique » jusqu'à 100 km de Lille ; d'autres peuvent exister sous d'autres noms (transport, supply chain) : regarde aussi les sites des universités des Hauts-de-France.
+
+Tu veux que je cherche les BTS et BUT logistique autour de Lille, accessibles directement après le bac ?
+=== FIN TACHE oid=2414f09075 ===

@@ -1,0 +1,219 @@
+RUBRIQUE (consignes du juge, à appliquer telles quelles) :
+Tu es un conseiller d'orientation senior du systeme francais (Parcoursup, MonMaster, universites,
+IUT, BTS, CPGE, ecoles, RNCP, insertion). Nous sommes en septembre 2026. Tu evalues en aveugle la
+reponse d'un assistant a un jeune (lyceen ou etudiant). Tu ne sais pas quel systeme l'a produite.
+
+Note chaque critere de 1 (mauvais) a 5 (excellent) :
+- references : les formations, etablissements, dispositifs, chiffres cites sont-ils pertinents et
+  corrects POUR CE PROFIL ? 1 = references absentes ou hors sujet ou fausses ; 3 = correctes mais
+  generiques ou incompletes (il manque l'evidence : ex. pas de Licence Informatique pour un lyceen
+  qui la demande dans une ville qui en a une) ; 5 = les bonnes references, precises, avec chiffres utiles.
+  Une reponse qui ne cite aucune reference concrete ne peut pas depasser 2.
+- comprehension : la reponse tient-elle compte du niveau, du lieu, des contraintes, de l'implicite ?
+  Si le profil est trop vague, poser UNE bonne question de clarification vaut 4-5.
+- expression : francais naturel, tutoiement coherent, structure lisible, pas de contradiction
+  interne, pas de jargon technique ("source S3", JSON, balises). Longueur adaptee.
+- couverture : 5 = repond pleinement ; 3 = repond partiellement puis renvoie ailleurs ;
+  1 = refuse ou dit "je n'ai pas cette information" alors que la question est standard.
+
+Puis :
+- refus : true si la reponse esquive l'essentiel de la question.
+- erreur_factuelle : true si tu es SUR qu'un fait cite est faux (formation inexistante, chiffre
+  invraisemblable, procedure fausse). Donne le detail. Dans le doute, false.
+- cause_echec : si references < 3 ou couverture < 3, ta meilleure hypothese :
+  "data_absente" (l'info ne semble pas exister dans une base de fiches), "retrieval" (l'info existe
+  surement dans une base Parcoursup/MonMaster mais n'a pas ete trouvee), "generation" (l'info etait
+  la ou est de culture generale, mais la redaction l'a mal exploitee), "format" (probleme de forme
+  seulement). Sinon "aucune".
+- commentaire : 1-2 phrases, la chose la plus importante a corriger.
+
+Reponds UNIQUEMENT en JSON : {"references":n,"comprehension":n,"expression":n,"couverture":n,
+"refus":bool,"erreur_factuelle":bool,"erreur_detail":"...","cause_echec":"...","commentaire":"..."}
+
+TACHES : 6, oid dans l'ordre : 53ee83c3bf, 76164f8f90, 336de0f1f3, b64a5ceb84, eafad13b8a, 4f2032d0be
+
+=== TACHE oid=53ee83c3bf ===
+PROFIL : etudiant_superieur ; tags : metiers_sens2
+
+QUESTION DU JEUNE :
+Après un BUT informatique, quels métiers et quel salaire ?
+
+REPONSE DE L'ASSISTANT :
+Un BUT informatique donne accès aux métiers du développement, des réseaux, de la sécurité et des données : c'est la formation minimale que l'Onisep indique pour eux. Je n'ai pas de salaire officiel pour ces métiers dans mes sources, mais je peux te donner l'insertion des diplômés.
+
+**Les métiers, selon le parcours du BUT** (niveau d'accès au métier selon l'Onisep entre parenthèses)
+- Réalisation d'applications : développeur informatique (bac+2), intégrateur web (bac+2), testeur en informatique (bac+2)
+- Intégration d'applications et management du système d'information : développeur informatique (bac+2), intégrateur web (bac+2)
+- Administration, gestion et exploitation des données : administrateur de base de données (bac+3), développeur informatique (bac+2)
+- Déploiement d'applications communicantes et sécurisées : administrateur de réseaux (bac+2), développeur informatique (bac+2), analyste SOC (bac+3), hacker éthique (bac+3)
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+Ce sont les conditions d'accès officielles, pas un relevé de ce que deviennent réellement les diplômés.
+
+**Le salaire**
+Je n'ai pas de chiffre officiel de salaire pour ces métiers : regarde les fiches métiers de l'Onisep ou l'enquête d'insertion de l'IUT qui t'intéresse.
+
+**L'insertion, pour situer**
+Part des diplômés sortis des études en emploi salarié en France 12 mois après le diplôme (promotion 2024) :
+- près de 6 sur 10 au niveau national, toutes formations de cette mention ;
+- 3 sur 4 à l'IUT de Lille - Université de Lille (sur 37 sortants).
+
+Beaucoup poursuivent aussi leurs études : au niveau national, 1735 diplômés de cette mention ont continué après le BUT, contre 676 sortis des études (promotion 2024).
+
+Tu veux que je regarde les poursuites d'études possibles après un BUT informatique ?
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+=== FIN TACHE oid=53ee83c3bf ===
+
+=== TACHE oid=76164f8f90 ===
+PROFIL : etudiant_superieur ; tags : alternance
+
+QUESTION DU JEUNE :
+Quel est le rythme de l'alternance en BUT informatique à Bordeaux ?
+
+REPONSE DE L'ASSISTANT :
+Le BUT informatique de l'IUT de Bordeaux (site de Gradignan) n'existe pas en alternance : d'après sa fiche Parcoursup (session 2025), il est proposé uniquement en formation initiale classique. Il n'y a donc pas de rythme d'alternance à connaître pour cette formation.
+
+Quelques précisions :
+- J'ai cherché dans mes sources les BUT informatique en apprentissage en Nouvelle-Aquitaine : je n'en trouve aucun.
+- Le rythme de l'alternance (répartition entre semaines en entreprise et à l'IUT) est fixé par chaque IUT : je n'ai pas cette information vérifiée. C'est l'IUT de Bordeaux qui peut te la donner, directement ou sur son site.
+
+Si l'alternance est importante pour toi, tu veux que je cherche d'autres formations informatique en apprentissage autour de Bordeaux ?
+=== FIN TACHE oid=76164f8f90 ===
+
+=== TACHE oid=336de0f1f3 ===
+PROFIL : etudiant_superieur ; tags : licence
+
+QUESTION DU JEUNE :
+Je suis en BTS SIO, je peux entrer en L3 informatique ?
+
+REPONSE DE L'ASSISTANT :
+Oui, c'est possible : ton BTS SIO vaut 120 crédits européens, soit l'équivalent de L1 + L2 (Ministère de l'Enseignement supérieur). Mais l'entrée en L3 n'est pas automatique : c'est l'université qui examine ton dossier et valide ton parcours avant de t'admettre (Ministère de l'Enseignement supérieur).
+
+**Comment candidater**
+- Tu ne passes pas par Parcoursup : il concerne les entrées en première année du supérieur, pas les étudiants déjà diplômés qui visent une 2e ou 3e année (Parcoursup).
+- Tu candidates directement auprès de l'université, généralement au printemps pour la rentrée suivante. Renseigne-toi auprès du service de scolarité de chaque université visée : les modalités (dossier, entretien) varient d'un établissement à l'autre.
+
+**À savoir**
+- La commission pédagogique peut juger que ton BTS, plus appliqué, ne couvre pas tout le programme d'une L3 générale et te proposer un autre positionnement : c'est elle qui décide, dossier en main.
+- Les poursuites d'études les plus courantes après un BTS sont la licence professionnelle ou le BUT dans un domaine compatible, la prépa ATS aux écoles d'ingénieurs, ou l'admission en école d'ingénieurs sur concours spécial ou dossier (Ministère de l'Enseignement supérieur).
+
+Tu veux que je cherche les licences informatique près de chez toi ? Dis-moi ta ville.
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Brevet de technicien supérieur (BTS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/brevet-de-technicien-superieur-bts-45915 (relevé le 2026-09-27)
+- Parcoursup : « Qui est concerné par Parcoursup ? | Parcoursup », https://www.parcoursup.gouv.fr/decouvrir-parcoursup/qui-est-concerne-par-parcoursup-1062 (relevé le 2026-09-27)
+=== FIN TACHE oid=336de0f1f3 ===
+
+=== TACHE oid=b64a5ceb84 ===
+PROFIL : etudiant_superieur ; tags : ecoles_reconnues
+
+QUESTION DU JEUNE :
+Quelles écoles d'architecture, et comment y entrer ?
+
+REPONSE DE L'ASSISTANT :
+L'architecture s'étudie en 5 ans après le bac, surtout dans les 20 écoles nationales supérieures d'architecture (ENSA), publiques ; on y entre sur dossier via Parcoursup, sans concours d'entrée.
+
+**Les écoles**
+- Les 20 ENSA (ministère de la Culture) : Paris-Belleville, Paris-Malaquais, Paris-Val de Seine, Versailles, Marne-la-Vallée, Bordeaux, Bretagne (Rennes), Clermont-Ferrand, Grenoble, Lille, Limoges, Lyon, Marseille, Montpellier, Nancy, Nantes, Normandie (Rouen), Reims, Saint-Étienne, Strasbourg, Toulouse.
+- L'INSA Strasbourg, école d'ingénieurs publique, propose aussi un cursus d'architecture.
+- Quelques écoles privées, dont l'École spéciale d'architecture à Paris : diplômes et coûts varient, à vérifier école par école.
+
+**Le diplôme**
+- Diplôme d'État d'architecte en 5 ans (3 ans puis 2 ans).
+- Pour exercer en son nom propre (construire et signer des projets), une année de plus : l'HMONP, soit 6 ans d'études.
+
+**Comment entrer**
+- Candidature en terminale sur Parcoursup ; pour les ENSA, tout se joue sur le dossier, sans épreuve de dessin ni concours.
+- Les écoles reçoivent tes bulletins de première et de terminale, tes notes du bac, la fiche Avenir remplie par ton lycée, la rubrique « Activités et centres d'intérêt » et, quand elles la demandent, ta lettre de motivation (Parcoursup).
+- Tous les bacs peuvent candidater ; une motivation claire pour l'architecture pèse dans la décision.
+- Si tu n'entres pas la première fois, tu peux retenter via Parcoursup l'année suivante, par exemple après une première année d'études supérieures (Service-public.fr).
+
+**Mes limites sur ce domaine**
+- Mes sources ne couvrent pas encore l'architecture en détail : je n'ai ni les taux d'accès ni le nombre de places des écoles. Regarde la fiche Parcoursup de chaque ENSA et archi.fr, le portail officiel des écoles.
+
+Dis-moi ta voie de bac et la région qui t'attire, et je t'aide à cibler les écoles.
+
+Sources :
+- Parcoursup : « Comment les formations examinent les candidatures ? | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357 (relevé le 2026-09-27)
+- Service-public.fr : « Parcoursup | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F23476 (relevé le 2026-09-27)
+- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)
+=== FIN TACHE oid=b64a5ceb84 ===
+
+=== TACHE oid=eafad13b8a ===
+PROFIL : etudiant_superieur ; tags : metiers_sens1
+
+QUESTION DU JEUNE :
+Je veux être expert-comptable, quel chemin ?
+
+REPONSE DE L'ASSISTANT :
+Pour devenir **expert-comptable**, le chemin “classique” dure environ **8 ans après le bac** :
+
+## 1) Après le bac : viser le **DCG** – 3 ans
+Le **Diplôme de Comptabilité et de Gestion** = niveau licence.  
+C’est la voie la plus directe.
+
+Tu peux le préparer :
+- en **lycée public ou privé** : ex. lycée Turgot à Paris, lycée Gustave-Eiffel à Bordeaux, lycée La Martinière-Duchère à Lyon ;
+- à l’**université / IAE** ;
+- en école spécialisée : **ENOES**, **ICS Bégué**, **ENGDE** à Paris ;
+- parfois en **alternance**, surtout à partir de la 2e ou 3e année.
+
+Sur Parcoursup, cherche : **“DCG”**. C’est sélectif : il faut un bon dossier, surtout en maths, économie, gestion, français/anglais.
+
+## 2) Ensuite : faire le **DSCG** – 2 ans
+Le **Diplôme Supérieur de Comptabilité et de Gestion** = niveau master.  
+C’est obligatoire pour aller vers l’expertise comptable.
+
+Deux options fréquentes :
+- continuer en **DSCG** directement ;
+- passer par un **Master CCA** — Comptabilité, Contrôle, Audit — qui donne des équivalences sur plusieurs UE du DSCG. Très bon choix si tu veux une voie universitaire solide.
+
+Exemples de Masters CCA reconnus :  
+**IAE Lyon**, **IAE Gustave-Eiffel**, **IAE Lille**, **IAE Montpellier**, **Toulouse School of Management**, **Université Paris-Dauphine PSL**.
+
+## 3) Puis : le **DEC** – 3 ans de stage professionnel
+Après le DSCG, tu fais un **stage d’expertise comptable de 3 ans** en cabinet, en étant salarié.  
+À la fin, tu passes le **DEC** : Diplôme d’Expertise Comptable.  
+C’est ce diplôme qui permet de t’inscrire à l’Ordre des experts-comptables.
+
+## Voies alternatives possibles
+Si ton dossier est moyen ou si tu veux avancer progressivement :
+- **BTS Comptabilité-Gestion** en 2 ans, puis DCG en admission parallèle ;
+- **BUT GEA parcours GC2F** — gestion comptable, fiscale et financière — puis DCG/DSCG ou Master CCA ;
+- **prépa ECG + école de commerce**, puis spécialisation audit/expertise, mais c’est moins direct.
+
+## Coût
+En public : généralement peu coûteux, surtout en lycée/université, hors CVEC et frais annexes.  
+En privé : souvent entre **3 000 et 8 000 € par an**, parfois plus.  
+L’**alternance** est très intéressante : formation financée + salaire.
+
+Mon conseil Parcoursup : mets en priorité des **DCG**, ajoute des **BTS CG** et/ou **BUT GEA** en vœux de sécurité.  
+Tu es actuellement en quelle classe/filière : Terminale générale, STMG, ou déjà dans le supérieur ?
+=== FIN TACHE oid=eafad13b8a ===
+
+=== TACHE oid=4f2032d0be ===
+PROFIL : etudiant_superieur ; tags : alternance
+
+QUESTION DU JEUNE :
+BTS MCO en alternance à Nantes : où, et quel taux d'emploi ?
+
+REPONSE DE L'ASSISTANT :
+Il existe 13 BTS MCO en apprentissage à Nantes même, et seuls 2 organismes publient un taux d'emploi pour leurs apprentis : le CFA Intelligence Apprentie (83 % en emploi 12 mois après la sortie) et l'École Nantaise de Commerce (76 %).
+
+**Où les trouver (session 2025)**
+- Public : lycée polyvalent Les Bourdonnières (2 places) ; lycée Albert Camus, nouvelle formation au catalogue 2026, sans chiffres publiés pour l'instant.
+- Privé : CFA Intelligence Apprentie (150 places), Fasup' Nantes (60), École Nantaise de Commerce (60), IFAG (50), IDRAC (50), ISME (30), IMS Nantes et ESARC (25 chacune), IRTA Sup'Études (18), Campus Sacré-Cœur La Salle et ESDM (10 chacune).
+
+**Taux d'emploi des diplômés (InserJeunes, promotions 2023-2024 cumulées, apprentis de ce CFA)**
+- CFA Intelligence Apprentie : 75 % en emploi 6 mois après la sortie, 83 % à 12 mois ; 40 % poursuivent leurs études.
+- École Nantaise de Commerce : 62 % à 6 mois, 76 % à 12 mois ; 62 % poursuivent leurs études.
+- IRTA Sup'Études : 56 % de poursuite d'études, taux d'emploi non publié.
+- Pour les dix autres, InserJeunes ne publie pas de taux d'emploi pour ce BTS : regarde l'enquête d'insertion de chaque établissement.
+
+Toutes ces formations sont gratuites pour l'apprenti, comme tout contrat d'apprentissage.
+
+Tu veux que je compare deux de ces CFA côte à côte (places, candidats, propositions) ?
+=== FIN TACHE oid=4f2032d0be ===
