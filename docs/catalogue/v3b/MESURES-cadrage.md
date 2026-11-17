@@ -4,7 +4,7 @@ Ordre 2026-11-16-1340, suite (Jarvis, 17/11, Matteo 15656) : **phase de mesure s
 gratuite. Rien n'est conçu ni construit, la base et le moteur n'ont pas été touchés. La note dit ce que les sources
 donnent et ce que cela permet ; elle ne recommande pas de périmètre. Claudette 2.
 
-- Scripts et sorties : `mesures/` (`m1`, `m2`, `m3`, `m5`, chaque chiffre vient d'un `.json` à côté ; le point 4 est une lecture de textes, sans script).
+- Scripts et sorties : `mesures/` (`m1`, `m2`, `m3`, `m5`, `m6`, chaque chiffre vient d'un `.json` à côté ; le point 4 est une lecture de textes, sans script).
 - Fichiers bruts et textes lus : `~/projets/_orientai-ref/v3b-mesures-2026-11-17/` (`bruts/`, `textes/`), hors dépôt.
 - Lancement : `cd docs/catalogue/v3b/mesures && python3 m1_onisep_familles.py` (de même pour les autres).
 
@@ -115,7 +115,7 @@ au RNCP (RNCP40810, jusqu'au 31/08/2030).
 |---|---|---|---|---|---|
 | Arrêté ESRS2604539A (BO n° 10, 05/03/2026) | grades et visas **accordés à cette session** : 4 tableaux (ingénieurs, commerce, conjoints, autres), 63 lignes de niveau par motif (64 diplômes comptés à la lecture de la page) ; sites, dates de début et de fin du visa et du grade, niveau | non : page HTML et PDF du BO | Licence Ouverte 2.0 (pied de page du site du ministère, lu le 17/11) | 12/02/2026 | lu en entier. **Ce n'est pas la liste complète**, seulement les décisions de la session |
 | Arrêté ESRS2617415A (BO n° 28, 09/07/2026) | diplômes **visés de gestion**, avec leur **INF** (identifiant national de formation) : 204 INF ; HEC, ESSEC, Kedge, EDHEC et ESCP y sont, avec des visas ouverts de 2022 à 2026 | non : PDF (tableau, mise en page coupée) | idem | 25/06/2026 | lu ; **aucune école d'« autres secteurs »** (Gobelins, Rubika, Strate : 0 ligne). Complet pour la gestion : supposé, non établi |
-| BO spécial n° 1 du 16/01/2025 (ESRS2433701X) | publié chaque année : liste **consolidée** des visés et grades au 01/09/2024, **places par voie d'admission** (BCE, Écricome, Sésame, Passerelle, Tremplin), épreuves | PDF lu (3 pages de sommaire). Les 4 annexes sont des téléchargements, refusés (403) à la lecture automatique | idem | 16/01/2025 | **non lu**. Le BO spécial n° 1 de 2026 porte sur un autre sujet (référentiels des professeurs) ; aucune édition 2026 de la liste trouvée |
+| BO spécial n° 1 du 16/01/2025 (ESRS2433701X) | publié chaque année : liste **consolidée** des visés et grades au 01/09/2024, **places par voie d'admission** (BCE, Écricome, Sésame, Passerelle, Tremplin), épreuves | PDF lu (3 pages de sommaire). Les 4 annexes sont des téléchargements, refusés (403) à la lecture automatique | idem | 16/01/2025 | liste lue, 3 annexes refusées ; places 2026 lues dans une autre publication (section 7). Le BO spécial n° 1 de 2026 porte sur un autre sujet (référentiels des professeurs) |
 | Arrêté CTI ESRS2529305A (JO du 21/01/2026) | **situation complète** des écoles accréditées au 01/09/2025 : statut, titre, **voie de formation** (étudiant 482, apprenti 396, formation continue 422 lignes), partenariats, dates | PDF du JO (copie sur le site de la CTI) | non vérifiée | 11/12/2025 | lu. Décalage mesuré : le titre d'ingénieur d'ISART Digital (RNCP42023, effet au 01/09/2026) n'y est pas |
 | EESPIG (L. 732-1) | qualification par arrêtés successifs au BO ; dernier trouvé : renouvellement du 09/01/2026 (ESRS2600983A) | aucun : data.gouv « EESPIG » 0 résultat, catalogue du ministère (217 jeux) 0 | - | - | non lu (seul un extrait de recherche) |
 | Écoles techniques privées reconnues par l'État (L. 443-2, R. 443-1) | reconnaissance prononcée une à une, par décret ou arrêté | aucune liste consolidée trouvée | - | - | non trouvée |
@@ -200,9 +200,69 @@ des faux positifs (« Article 4 », « administrateur »), corrigés par un moti
   rendait 0 INF : le script échoue désormais sur un compte nul.
 - La comparaison certificateur contre école passe par le SIREN de l'Onisep 1c. Un groupe à plusieurs SIREN peut être
   compté « tiers » à tort.
-- Non lus : les annexes du BO spécial du 16/01/2025 (téléchargement refusé), les arrêtés EESPIG, le décret
+- Non lus : trois des quatre annexes du BO spécial du 16/01/2025 (refusées, section 7), les arrêtés EESPIG, le décret
   2001-295 (CEFDG). La licence de l'arrêté CTI (JO) n'a pas été relevée.
 - Une correction en cours de mesure : un premier `grep` sur le BO n° 28, tronqué par `head`, laissait croire HEC,
   Kedge et Audencia absents. Recompté sans troncature, ils y sont.
 
-Backlog ouvert par ces mesures : B500 à B507 (`docs/couverture/BACKLOG.md`).
+## 7. Places par voie d'admission : les publications du ministère (mesure du 18/11/2026)
+
+Demande de Jarvis et de Matteo (15671). `m6_places_admission.json`, `RELECTURE-places-2026.md`. Les fichiers sont dans
+`textes/annexes/`, hors dépôt.
+
+**Ce qui a été lu, et ce qui reste refusé** :
+- les 4 annexes du BO spécial n° 1 du 16/01/2025 (ESRS2433701X). La « Liste des établissements » est un PDF statique,
+  lu (52 pages, liste en vigueur au 01/09/2024). Les annexes « Admissions », « Épreuves de sélection » et « Procédure
+  de gestion » rendent **403** à curl, puis dans Chrome fenêtré par l'adresse directe, puis par un clic sur le lien
+  depuis la page du BO (18/11, avec l'accord de Matteo). Non contourné davantage : **non lues** ;
+- une **édition plus récente** existe pour les places : « Nombre de places offertes au titre de la session de concours
+  2026, par les établissements d'enseignement supérieur techniques privés et consulaires ». C'est un PDF statique du
+  site du ministère, 52 pages, créé le 20/02/2026, lu ;
+- aucune édition 2026 de la **liste consolidée** n'a été trouvée. Les arrêtés de juin 2024 et de juin 2025 (annexes
+  en PDF statiques, lues) sont des listes d'autorisations sans places, comme celui du 25/06/2026 (section 3) ;
+- les épreuves ne sont que dans l'annexe refusée : le PDF des places 2026 cite le mot « épreuve » 2 fois.
+
+**Ce que contient le PDF des places 2026** (5 annexes, comptes par motif) :
+
+| Annexe | Contenu | Programmes repérés | Voies citées (lignes) |
+|---|---|---|---|
+| 1 | banques et concours communs : BCE, Ecricome Prépa, Accès, EGC, Passerelle, Ecricome Bachelor, Tremplin bac+2 et bac+3, Sésame (adresse, téléphone) | - | - |
+| 2 | **programmes grande école** : places après prépa par banque, puis admissions sur titres en 1re et en 2e année | 21 « programme grande école », 8 « (Bac+N) » | BCE 19, Ecricome 19, Tremplin 10, Passerelle 6, AST 12, international 22 |
+| 3 | **autres programmes de gestion** (post-bac, bachelors, diplômes nommés) : admission principale (banque, concours propre ou dossier) et places sur titres en 1re, 2e, 3e et 4e année | 144 « (Bac+N) », 18 PGE | EGC 35, dossier 21, Sésame 20, Accès 6, Ecricome 5, AST 4, international 146 |
+| 4 | **autres secteurs** (intelligence artificielle, communication, design...) | 42 « (Bac+N) » | dossier 1, international 4 |
+| 5 | diplômes **conjoints** | 9 « (Bac+N) » | dossier 4, international 5 |
+
+- **Après prépa** (annexe 2, sommes par motif « banque nombre », non relues ligne à ligne) : BCE 4 820 places,
+  ECRICOME PREPA 1 970, autres lignes Ecricome 75, littéraires 340. La somme Ecricome est corroborée : la presse
+  donne 1 970 places Ecricome pour 2026. Un premier motif « Ecricome N » rendait 0.
+- **Après bac+2 ou bac+3** : Passerelle et Tremplin apparaissent par école et par année. Exemples lus : BSB,
+  Passerelle bac+2 50 et bac+3 1 000 ; EM Normandie, Passerelle 1 80 et Passerelle 2 600 ; EDHEC, BCE 490 et
+  littéraires 55, concours propres en 1re année, 225 places « Concours France » et 250 places « International » en 2e
+  année.
+- **Après le bac** : par la banque post-bac (Sésame, Accès, Ecricome Bachelor, EGC), par un concours propre ou sur
+  dossier (annexe 3).
+- **Année** : session de concours 2026, donc rentrée 2026. Les places 2027 ne sont pas publiées.
+- **Forme** : un tableau Word converti en PDF, avec des cellules sur plusieurs lignes et des nombres à espace
+  (« 1 100 » pour l'ESCP). Aucun identifiant de diplôme (ni INF, ni RNCP) : le seul lien est le nom de l'école et
+  l'intitulé du programme.
+
+**Couverture des diplômes visés de gestion** (les 204 INF du BO n° 28) :
+- **au niveau de l'école** : sur les 123 INF qu'InserSup nomme, l'école est dans les places 2026 pour **120** (74 par
+  le nom, 46 par le sigle relu à la main). 3 n'y sont pas (EGC du Pacifique Sud, l'Institut international de commerce
+  et de distribution). Les 81 INF absents d'InserSup ne sont pas mesurés ;
+- **au niveau du diplôme** : non mesuré. Les places sont données par programme, pas par INF : relier un INF à sa
+  ligne de places demande un rapprochement d'intitulés à faire et à relire ;
+- la liste au 01/09/2024 du BO spécial compte 176 diplômes de gestion, 40 d'autres secteurs et 8 conjoints (motif
+  « Niveau N »). Le BO n° 28 de 2026 compte 204 INF de gestion.
+
+**Licence** : le PDF des places 2026 ne porte aucune mention. Le pied de page du site du ministère dit « Sauf mention
+contraire, tous les contenus de ce site sont sous licence etalab-2.0 » (lu le 17/11). La liste du BO spécial porte
+« © Ministère chargé de l'enseignement supérieur et de la recherche » : la portée de cette mention face à la licence
+du site n'est **pas vérifiée**.
+
+**Ce que cela permet de mesurer pour l'admission** : pour une école de gestion visée, la source donne les **voies**
+(prépa par banque, titres en 1re ou 2e année, post-bac), le **nombre de places** par voie pour la session 2026, et la
+banque qui organise. Elle ne donne ni les épreuves (annexe refusée), ni le calendrier, ni la sélectivité (candidats
+contre places).
+
+Backlog ouvert par ces mesures : B500 à B508 (`docs/couverture/BACKLOG.md`).

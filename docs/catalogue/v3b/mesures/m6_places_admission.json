@@ -1,0 +1,899 @@
+{
+ "places 2026, par annexe": {
+  "Annexe 1": {
+   "lignes_de_texte": 53,
+   "programmes « (Bac+N) »": 0,
+   "programmes « programme grande école »": 0,
+   "lignes citant chaque voie": {
+    "BCE": 1,
+    "Ecricome": 3,
+    "Passerelle": 2,
+    "Tremplin": 2,
+    "Sésame": 1,
+    "Accès": 1,
+    "EGC": 2,
+    "AST (admission sur titre)": 0,
+    "admission sur dossier": 0,
+    "international": 0
+   }
+  },
+  "Annexe 2": {
+   "lignes_de_texte": 160,
+   "programmes « (Bac+N) »": 8,
+   "programmes « programme grande école »": 21,
+   "lignes citant chaque voie": {
+    "BCE": 19,
+    "Ecricome": 19,
+    "Passerelle": 6,
+    "Tremplin": 10,
+    "Sésame": 0,
+    "Accès": 0,
+    "EGC": 0,
+    "AST (admission sur titre)": 12,
+    "admission sur dossier": 0,
+    "international": 22
+   }
+  },
+  "Annexe 3": {
+   "lignes_de_texte": 1055,
+   "programmes « (Bac+N) »": 144,
+   "programmes « programme grande école »": 18,
+   "lignes citant chaque voie": {
+    "BCE": 2,
+    "Ecricome": 5,
+    "Passerelle": 2,
+    "Tremplin": 0,
+    "Sésame": 20,
+    "Accès": 6,
+    "EGC": 35,
+    "AST (admission sur titre)": 4,
+    "admission sur dossier": 21,
+    "international": 146
+   }
+  },
+  "Annexe 4": {
+   "lignes_de_texte": 279,
+   "programmes « (Bac+N) »": 42,
+   "programmes « programme grande école »": 0,
+   "lignes citant chaque voie": {
+    "BCE": 0,
+    "Ecricome": 0,
+    "Passerelle": 0,
+    "Tremplin": 0,
+    "Sésame": 0,
+    "Accès": 0,
+    "EGC": 0,
+    "AST (admission sur titre)": 0,
+    "admission sur dossier": 1,
+    "international": 4
+   }
+  },
+  "Annexe 5": {
+   "lignes_de_texte": 65,
+   "programmes « (Bac+N) »": 9,
+   "programmes « programme grande école »": 0,
+   "lignes citant chaque voie": {
+    "BCE": 0,
+    "Ecricome": 0,
+    "Passerelle": 0,
+    "Tremplin": 0,
+    "Sésame": 0,
+    "Accès": 0,
+    "EGC": 0,
+    "AST (admission sur titre)": 0,
+    "admission sur dossier": 4,
+    "international": 5
+   }
+  }
+ },
+ "annexe 2, sommes par motif « banque nombre » (prépas, non relues ligne à ligne)": {
+  "BCE": 4820,
+  "ECRICOME PREPA": 1970,
+  "ECRICOME (autre ligne)": 75,
+  "Littéraires": 340
+ },
+ "liste au 01/09/2024 (BO spécial 2025), diplômes par section (motif « Niveau N »)": {
+  "1.1 commerce et gestion": 176,
+  "1.2 autres secteurs": 40,
+  "1.3 conjoints": 8
+ },
+ "rapprochement des 204 INF du BO n° 28, par le nom d'école d'InserSup": {
+  "école citée dans les places 2026": 74,
+  "école citée dans la liste au 01/09/2024": 74,
+  "INF sans nom (absent d'InserSup)": 81,
+  "école non retrouvée dans les places 2026": 49,
+  "école non retrouvée dans la liste au 01/09/2024": 49,
+  "école retrouvée par sigle relu (après le nom)": 46,
+  "école absente des places 2026 après relecture": 3
+ },
+ "INF du BO n° 28": 204,
+ "detail": {
+  "7700002C": {
+   "uo_lib": "Institut Lyfe",
+   "cle": "lyfe",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700004E": {
+   "uo_lib": "Clermont school of business",
+   "cle": "clermont",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700005F": {
+   "uo_lib": "Clermont school of business",
+   "cle": "clermont",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700006G": {
+   "uo_lib": "École supérieure du commerce extérieur",
+   "cle": "exterieur",
+   "places_2026": false,
+   "liste_2024": true,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700007H": {
+   "uo_lib": "École des hautes études commerciales de Paris",
+   "cle": "hautes",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700009K": {
+   "uo_lib": "École des hautes études commerciales de Paris",
+   "cle": "hautes",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700010M": {
+   "uo_lib": "École des hautes études commerciales de Paris",
+   "cle": "hautes",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700011N": {
+   "uo_lib": "École des hautes études commerciales de Paris",
+   "cle": "hautes",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700014R": {
+   "uo_lib": "École des hautes études commerciales de Paris",
+   "cle": "hautes",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700017U": {
+   "uo_lib": "École des hautes études commerciales de Paris",
+   "cle": "hautes",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700018V": {
+   "uo_lib": "Ecole supérieure de commerce d'Amiens Picardie",
+   "cle": "amiens picardie",
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700020X": {
+   "uo_lib": "École de commerce européenne Bordeaux",
+   "cle": "europeenne bordeaux",
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700021Y": {
+   "uo_lib": "Paris School of Business",
+   "cle": null,
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700022Z": {
+   "uo_lib": "Paris School of Business",
+   "cle": null,
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700023A": {
+   "uo_lib": "Institut catholique de Lyon",
+   "cle": "catholique",
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700024B": {
+   "uo_lib": "Institut catholique de Lyon",
+   "cle": "catholique",
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700025C": {
+   "uo_lib": "École de commerce et de gestion Centrest",
+   "cle": "centrest",
+   "places_2026": false,
+   "liste_2024": true,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700026D": {
+   "uo_lib": "École de Gestion et de Commerce de Valence",
+   "cle": "valence",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700027E": {
+   "uo_lib": "Institut supérieur du commerce de Paris",
+   "cle": null,
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700028F": {
+   "uo_lib": "Institut supérieur du commerce de Paris",
+   "cle": null,
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700029G": {
+   "uo_lib": "EGC du Pacifique Sud",
+   "cle": "egc pacifique",
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": false
+  },
+  "7700030H": {
+   "uo_lib": "École de gestion et de commerce de La Réunion",
+   "cle": "reunion",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700034N": {
+   "uo_lib": "Institut Supérieur de Gestion de Paris",
+   "cle": null,
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700035P": {
+   "uo_lib": "Institut Supérieur de Gestion de Paris",
+   "cle": null,
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700036Q": {
+   "uo_lib": "École supérieure de commerce et de développement 3A",
+   "cle": "developpement",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700037R": {
+   "uo_lib": "SUP de V",
+   "cle": "sup",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700039T": {
+   "uo_lib": "TBS Education",
+   "cle": "tbs",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700041V": {
+   "uo_lib": "TBS Education",
+   "cle": "tbs",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700042W": {
+   "uo_lib": "ESCP Business School",
+   "cle": "escp",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700043X": {
+   "uo_lib": "ESCP Business School",
+   "cle": "escp",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700044Y": {
+   "uo_lib": "ESCP Business School",
+   "cle": "escp",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700045Z": {
+   "uo_lib": "ESCP Business School",
+   "cle": "escp",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700046A": {
+   "uo_lib": "ESCP Business School",
+   "cle": "escp",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700047B": {
+   "uo_lib": "ESCP Business School",
+   "cle": "escp",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700049D": {
+   "uo_lib": "EDC Paris Business School",
+   "cle": "edc",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700053H": {
+   "uo_lib": "EDC Paris Business School",
+   "cle": "edc",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700054J": {
+   "uo_lib": "École supérieure des sciences économiques et commerciales",
+   "cle": null,
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700057N": {
+   "uo_lib": "École supérieure des sciences économiques et commerciales",
+   "cle": null,
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700058P": {
+   "uo_lib": "École supérieure des sciences économiques et commerciales",
+   "cle": null,
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700059Q": {
+   "uo_lib": "École supérieure des sciences économiques et commerciales",
+   "cle": null,
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700060R": {
+   "uo_lib": "École supérieure des sciences économiques et commerciales",
+   "cle": null,
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700061S": {
+   "uo_lib": "École supérieure des sciences économiques et commerciales",
+   "cle": null,
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700062T": {
+   "uo_lib": "École supérieure des sciences économiques et commerciales",
+   "cle": null,
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700063U": {
+   "uo_lib": "École supérieure des sciences économiques et commerciales",
+   "cle": null,
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700064V": {
+   "uo_lib": "Institut des études économiques et commerciales de Paris",
+   "cle": null,
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700065W": {
+   "uo_lib": "École de gestion et de commerce de Normandie",
+   "cle": "normandie",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700067Y": {
+   "uo_lib": "Institut supérieur des sciences, techniques et économie commerciale de Paris",
+   "cle": "techniques economie",
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700068Z": {
+   "uo_lib": "Institut supérieur des sciences, techniques et économie commerciale de Paris",
+   "cle": "techniques economie",
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700069A": {
+   "uo_lib": "Rennes School of Business",
+   "cle": "rennes",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700072D": {
+   "uo_lib": "Rennes School of Business",
+   "cle": "rennes",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700073E": {
+   "uo_lib": "Rennes School of Business",
+   "cle": "rennes",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700075G": {
+   "uo_lib": "Rennes School of Business",
+   "cle": "rennes",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700078K": {
+   "uo_lib": "Rennes School of Business",
+   "cle": "rennes",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700079M": {
+   "uo_lib": "École de gestion et de commerce de la Martinique",
+   "cle": "martinique",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700081P": {
+   "uo_lib": "MBS",
+   "cle": "mbs",
+   "places_2026": true,
+   "liste_2024": false
+  },
+  "7700082Q": {
+   "uo_lib": "MBS",
+   "cle": "mbs",
+   "places_2026": true,
+   "liste_2024": false
+  },
+  "7700083R": {
+   "uo_lib": "MBS",
+   "cle": "mbs",
+   "places_2026": true,
+   "liste_2024": false
+  },
+  "7700084S": {
+   "uo_lib": "Skema Business School",
+   "cle": "skema",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700086U": {
+   "uo_lib": "Skema Business School",
+   "cle": "skema",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700087V": {
+   "uo_lib": "Skema Business School",
+   "cle": "skema",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700088W": {
+   "uo_lib": "Skema Business School",
+   "cle": "skema",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700092A": {
+   "uo_lib": "KEDGE Business School",
+   "cle": "kedge",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700093B": {
+   "uo_lib": "KEDGE Business School",
+   "cle": "kedge",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700094C": {
+   "uo_lib": "KEDGE Business School",
+   "cle": "kedge",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700096E": {
+   "uo_lib": "KEDGE Business School",
+   "cle": "kedge",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700097F": {
+   "uo_lib": "KEDGE Business School",
+   "cle": "kedge",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700098G": {
+   "uo_lib": "École de gestion et de commerce d'Occitanie",
+   "cle": "occitanie",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700099H": {
+   "uo_lib": "ICN Business School",
+   "cle": "icn",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700102M": {
+   "uo_lib": "ICN Business School",
+   "cle": "icn",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700106R": {
+   "uo_lib": "GEM Alpine Business School",
+   "cle": "gem alpine",
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700107S": {
+   "uo_lib": "GEM Alpine Business School",
+   "cle": "gem alpine",
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700109U": {
+   "uo_lib": "GEM Alpine Business School",
+   "cle": "gem alpine",
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700111W": {
+   "uo_lib": "École supérieure des technologies et des affaires de Belfort",
+   "cle": "technologies affaires",
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700112X": {
+   "uo_lib": "European Business School Paris",
+   "cle": "european",
+   "places_2026": false,
+   "liste_2024": true,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700113Y": {
+   "uo_lib": "Neoma Business School",
+   "cle": "neoma",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700114Z": {
+   "uo_lib": "Neoma Business School",
+   "cle": "neoma",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700116B": {
+   "uo_lib": "Neoma Business School",
+   "cle": "neoma",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700118D": {
+   "uo_lib": "Neoma Business School",
+   "cle": "neoma",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700120F": {
+   "uo_lib": "IPAG Business School",
+   "cle": "ipag",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700121G": {
+   "uo_lib": "IPAG Business School",
+   "cle": "ipag",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700122H": {
+   "uo_lib": "Institut européen d'administration des affaires",
+   "cle": "europeen administration",
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700124K": {
+   "uo_lib": "Institut européen d'administration des affaires",
+   "cle": "europeen administration",
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700125M": {
+   "uo_lib": "Institut européen d'administration des affaires",
+   "cle": "europeen administration",
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700126N": {
+   "uo_lib": "École de commerce et de gestion de Lille",
+   "cle": "lille",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700129R": {
+   "uo_lib": "Burgundy School of Business",
+   "cle": "burgundy",
+   "places_2026": false,
+   "liste_2024": true,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700132U": {
+   "uo_lib": "INISUP",
+   "cle": "inisup",
+   "places_2026": false,
+   "liste_2024": true,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700135X": {
+   "uo_lib": "EM Lyon Business School",
+   "cle": null,
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700136Y": {
+   "uo_lib": "EM Lyon Business School",
+   "cle": null,
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700140C": {
+   "uo_lib": "École des hautes études commerciales du nord",
+   "cle": "hautes nord",
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700141D": {
+   "uo_lib": "École des hautes études commerciales du nord",
+   "cle": "hautes nord",
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700142E": {
+   "uo_lib": "École des hautes études commerciales du nord",
+   "cle": "hautes nord",
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700143F": {
+   "uo_lib": "École des hautes études commerciales du nord",
+   "cle": "hautes nord",
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700144G": {
+   "uo_lib": "École des hautes études commerciales du nord",
+   "cle": "hautes nord",
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700145H": {
+   "uo_lib": "École des hautes études commerciales du nord",
+   "cle": "hautes nord",
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700146J": {
+   "uo_lib": "éklore-ed School of Management",
+   "cle": "eklore",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700149N": {
+   "uo_lib": "Pôle universitaire Léonard-de-Vinci",
+   "cle": "pole universitaire",
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700151Q": {
+   "uo_lib": "Pôle universitaire Léonard-de-Vinci",
+   "cle": "pole universitaire",
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700152R": {
+   "uo_lib": "Ecole de commerce et de gestion de Guyane",
+   "cle": "guyane",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700153S": {
+   "uo_lib": "École de commerce et de gestion du Mans",
+   "cle": "mans",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700154T": {
+   "uo_lib": "Y SCHOOLS",
+   "cle": "schools",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700155U": {
+   "uo_lib": "Y SCHOOLS",
+   "cle": "schools",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700156V": {
+   "uo_lib": "Y SCHOOLS",
+   "cle": "schools",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700157W": {
+   "uo_lib": "Y SCHOOLS",
+   "cle": "schools",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700158X": {
+   "uo_lib": "École de gestion et de commerce de Sud Management",
+   "cle": "sud",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700159Y": {
+   "uo_lib": "EM Normandie Business School",
+   "cle": "normandie",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700161A": {
+   "uo_lib": "EM Normandie Business School",
+   "cle": "normandie",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700162B": {
+   "uo_lib": "EM Normandie Business School",
+   "cle": "normandie",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700164D": {
+   "uo_lib": "IDRAC Business School",
+   "cle": "idrac",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700165E": {
+   "uo_lib": "Institut Mines-Télécom",
+   "cle": "mines telecom",
+   "places_2026": true,
+   "liste_2024": false
+  },
+  "7700166F": {
+   "uo_lib": "Institut Mines-Télécom",
+   "cle": "mines telecom",
+   "places_2026": true,
+   "liste_2024": false
+  },
+  "7700167G": {
+   "uo_lib": "Audencia Business School",
+   "cle": "audencia",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700169J": {
+   "uo_lib": "Audencia Business School",
+   "cle": "audencia",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700171M": {
+   "uo_lib": "FERRANDI Paris",
+   "cle": "ferrandi",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700172N": {
+   "uo_lib": "FERRANDI Paris",
+   "cle": "ferrandi",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700174Q": {
+   "uo_lib": "Excelia Group",
+   "cle": "excelia",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700176S": {
+   "uo_lib": "Excelia Group",
+   "cle": "excelia",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700178U": {
+   "uo_lib": "Institut international de commerce et de distribution de Paris",
+   "cle": "distribution",
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": false
+  },
+  "7700179V": {
+   "uo_lib": "Institut international de commerce et de distribution de Paris",
+   "cle": "distribution",
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": false
+  },
+  "7700181X": {
+   "uo_lib": "École supérieure des sciences commerciales d'Angers",
+   "cle": "angers",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700182Y": {
+   "uo_lib": "École supérieure des sciences commerciales d'Angers",
+   "cle": "angers",
+   "places_2026": true,
+   "liste_2024": true
+  },
+  "7700183Z": {
+   "uo_lib": "Institut d'économie scientifique et de gestion",
+   "cle": "economie scientifique",
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700185B": {
+   "uo_lib": "Institut d'économie scientifique et de gestion",
+   "cle": "economie scientifique",
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  },
+  "7700186C": {
+   "uo_lib": "Institut d'économie scientifique et de gestion",
+   "cle": "economie scientifique",
+   "places_2026": false,
+   "liste_2024": false,
+   "places_2026_par_sigle_relu": true
+  }
+ }
+}
