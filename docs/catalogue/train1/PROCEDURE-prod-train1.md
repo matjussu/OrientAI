@@ -103,7 +103,7 @@ brouillon. Version servie : **v2w** (inchangée), empreintes d'`ATTENDU_V2W` (`s
    refusé) ; image retirée ensuite.
 5 et 6. Comme écrit plus haut (porte à sec : 4 écarts sur la prod ; accès des 3 témoins).
 
-**STOP ICI** : rapport à Jarvis ; la section 4 attend le go de Matteo.
+**STOP ICI** : rapport à Jarvis ; les sections 4 et 5 attendent la phrase unique de Matteo (section 8).
 
 ## 4. Base sur le volume (aucun déploiement)
 
@@ -124,7 +124,11 @@ C'est CE fichier qui part, jamais une base reconstruite :
    autres dossiers inchangés ; **empreinte sur le volume** (fichiers retéléchargés puis `sha256sum`, égaux aux valeurs
    ci-dessus) ; aucun déploiement nouveau ; `/health` toujours v2w cfd4c9b6fc26 sur la base v2t.
 
-**STOP ICI** : rapport à Jarvis ; la section 5 attend son go et le merge-approval.
+**ARRÊT AUTOMATIQUE** (décision de Matteo relayée par Jarvis le 17/11 : une seule phrase pour les sections 4 et 5) : si
+l'empreinte du fichier retéléchargé du volume n'est pas **0cf2d76283bc** (60759456450a7cb7134b4e0ec9afe8d7aa4b9639a2054454d03c),
+ou celle du manifeste pas 5546f167a65a, ou si un autre témoin du point 3 rougit : arrêt avant la section 5, aucune
+variable posée, rien fusionné ; rapport à Jarvis. Le dossier envoyé reste sur le volume sans effet (le service lit
+encore `base_c_20261030_v2t/`). Sinon : section 5 enchaînée, sans autre phrase.
 
 ## 5. Variable, fusion et déploiement = mise en prod, en UN déploiement
 
@@ -136,9 +140,10 @@ du §1.
    ```
    Témoin : variable relue (ce nom seulement) ; aucun déploiement nouveau ; `/health` toujours cfd4c9b6fc26 (la
    variable n'est lue qu'au démarrage du processus).
-2. Aussitôt : `gh pr merge <n> --merge --match-head-commit <sha COMPLET de la tête du §1>` (merge-approval relayé par
-   Jarvis ; si le garde-fou refuse : `order-blocked`, pas de contournement ; **si la fusion n'a pas lieu, la variable
-   est remise sur `base_c_20261030_v2t/` en `--skip-deploys` avant toute autre chose**). Témoin : sha de la fusion.
+2. Aussitôt : `gh pr ready 339`, puis `gh pr merge 339 --merge --match-head-commit <sha COMPLET de la tête du §1>`
+   (autorisés par la phrase unique de Matteo, qui tient lieu de merge-approval, relayée par Jarvis le 17/11 ; si le
+   garde-fou refuse : `order-blocked`, pas de contournement ; **si la fusion n'a pas lieu, la variable est remise sur
+   `base_c_20261030_v2t/` en `--skip-deploys` avant toute autre chose**). Témoin : sha de la fusion.
 3. `railway deployment list $P --json` jusqu'à l'état final du déploiement du commit de fusion : SUCCESS (le montage du
    volume a pris jusqu'à 11 min le 30/10). S'il est SKIPPED (CI GitHub qui ne démarre pas, comme les 12/11 et 15/11) :
    section 5 bis. Un build en échec laisse l'ancien déploiement servir avec l'ANCIENNE variable lue à son démarrage :
@@ -158,6 +163,9 @@ cd "$D" && railway up "$D" $P --ci      # chemin ABSOLU (« railway up . » éch
 Le classifieur refuse ce geste sur le seul accord de Jarvis (12/11) : il faut la phrase de Matteo (section 8).
 
 ## 6. Témoins après déploiement (budget 0,40 USD)
+
+Donnés par Jarvis (délégation de Matteo du 16/11, rappelée le 17/11) : Claudette 2 joue les points 1, 2 et 4 dès le
+déploiement en SUCCESS, et les 3 tours du point 3 sur le go de Jarvis.
 
 Dossier : `results/demo/2026-11-17-train1-prod-temoins/` (lanceur `temoins_prod.py`, ÉCRIT, porte jouée à sec le
 17/11, tours NON joués).
@@ -205,17 +213,18 @@ nouveau moteur sur l'ancienne (il refuse de démarrer).
 
 ## 8. Les phrases exactes de Matteo
 
-Dans le terminal de Claudette 2, chacune à son tour (le classifieur refuse ces gestes sur le seul accord de Jarvis) :
+Décision de Matteo relayée par Jarvis le 17/11 : UNE seule phrase pour les sections 4 et 5, tapée dans le terminal de
+Claudette 2 (le classifieur refuse ces gestes sur le seul accord de Jarvis), avec l'arrêt automatique entre les deux
+(fin de la section 4) ; pas de « go merge » séparé, la phrase autorise la fusion de #339. Les témoins de la section 6
+sont donnés par Jarvis.
 
-1. Avant la section 4 : « J'autorise Claudette 2 à envoyer la base du train 1 (0cf2d76283bc) et son manifeste sur le
-   volume de prod, dans base_c_20261117_train1, avec les commandes qu'elle a préparées ».
-2. Avant la section 5 : « J'autorise Claudette 2 à poser ORIENTIA_BASE_C_PATH sur base_c_20261117_train1 en
-   --skip-deploys, à fusionner la PR #339 du train 1 et, si Railway saute le déploiement, à déployer en prod le moteur au
-   commit de la fusion avec la commande railway up qu'elle a préparée ».
-3. Sur Telegram, par Jarvis : « go merge #339 » (merge-approval), après la phrase 2.
-4. Si la section 7 est nécessaire : Matteo pose lui-même le « Redeploy » de c0f44e52 ; la variable est remise par
-   Claudette 2 sur la phrase « J'autorise Claudette 2 à remettre ORIENTIA_BASE_C_PATH sur base_c_20261030_v2t en
-   --skip-deploys ».
+1. Phrase unique (sections 4 et 5) : « J'autorise Claudette 2 à mettre le train 1 en prod : envoyer la base
+   0cf2d76283bc et son manifeste sur le volume dans base_c_20261117_train1, s'arrêter si l'empreinte relue sur le
+   volume n'est pas 0cf2d76283bc, sinon poser ORIENTIA_BASE_C_PATH sur base_c_20261117_train1 en --skip-deploys, passer
+   la PR #339 en prête et la fusionner, et si Railway saute le déploiement, déployer le moteur au commit de la fusion
+   avec la commande railway up qu'elle a préparée ».
+2. Retour arrière (section 7), s'il le faut : la phrase « J'autorise Claudette 2 à remettre ORIENTIA_BASE_C_PATH sur
+   base_c_20261030_v2t en --skip-deploys », puis Matteo clique lui-même « Redeploy » sur c0f44e52 dans Railway.
 
 ## 9. Ce qui n'est pas établi
 
