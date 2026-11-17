@@ -16,7 +16,7 @@ procédure (section 7 si un geste de prod a déjà eu lieu). **STOP avant la sec
 
 ## 0. Ce que le train embarque
 
-Branche `feat/train-1` (tête ec0d3951 au 17/11, poussée ; `main` 95b34624 est son ancêtre), PR vers `main` à ouvrir en
+Branche `feat/train-1` (`main` 95b34624 est son ancêtre), PR #339 vers `main`, ouverte en
 brouillon. Version servie : **v2w** (inchangée), empreintes d'`ATTENDU_V2W` (`src/api/v2.py`) et du canary
 (`docs/prod/empreintes_attendues.json`) :
 
@@ -210,9 +210,9 @@ Dans le terminal de Claudette 2, chacune à son tour (le classifieur refuse ces 
 1. Avant la section 4 : « J'autorise Claudette 2 à envoyer la base du train 1 (0cf2d76283bc) et son manifeste sur le
    volume de prod, dans base_c_20261117_train1, avec les commandes qu'elle a préparées ».
 2. Avant la section 5 : « J'autorise Claudette 2 à poser ORIENTIA_BASE_C_PATH sur base_c_20261117_train1 en
-   --skip-deploys, à fusionner la PR du train 1 et, si Railway saute le déploiement, à déployer en prod le moteur au
+   --skip-deploys, à fusionner la PR #339 du train 1 et, si Railway saute le déploiement, à déployer en prod le moteur au
    commit de la fusion avec la commande railway up qu'elle a préparée ».
-3. Sur Telegram, par Jarvis : « go merge #<n> » (merge-approval), après la phrase 2.
+3. Sur Telegram, par Jarvis : « go merge #339 » (merge-approval), après la phrase 2.
 4. Si la section 7 est nécessaire : Matteo pose lui-même le « Redeploy » de c0f44e52 ; la variable est remise par
    Claudette 2 sur la phrase « J'autorise Claudette 2 à remettre ORIENTIA_BASE_C_PATH sur base_c_20261030_v2t en
    --skip-deploys ».
