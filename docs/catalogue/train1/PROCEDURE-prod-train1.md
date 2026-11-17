@@ -22,10 +22,10 @@ brouillon. Version servie : **v2w** (inchangée), empreintes d'`ATTENDU_V2W` (`s
 
 | Empreinte | Prod au 17/11 | Train |
 |---|---|---|
-| `src_v2_sha` | cfd4c9b6fc26 | **b1b84e41afe7** (relevé sur `git archive` de b123f887 ; `src/v2` inchangé depuis) |
+| `src_v2_sha` | cfd4c9b6fc26 | **e84dba987b03** (relevé sur `git archive` de c52f6cd8 ; b1b84e41afe7 au banc) |
 | `prompt_fichier_sha` | b76f2e49189e | b76f2e49189e (inchangé) |
 | `corpus_sha` | 0638f3ff19b4 | **7f55d16cf496** (fiche « Comment je fonctionne » : 34 846 formations, Matteo 15626) |
-| base, fichier / canonique | 2e86c1b31161 / 47892be34907 | **989775fc3c26 / fcf7540265c2** |
+| base, fichier / canonique | 2e86c1b31161 / 47892be34907 | **ed20697b9429 / 03cf2b976d58** |
 
 - Contenu : catalogue Parcoursup 2026 (sorties, nouvelles, sans chiffres publiés, B445) ; licence pro à part entière
   (Matteo 15610 : jamais dans une recherche de licence, type `licence_pro`, alternance non renseignée, source SISE dite
@@ -37,7 +37,10 @@ brouillon. Version servie : **v2w** (inchangée), empreintes d'`ATTENDU_V2W` (`s
 - **Cerveau** : inchangé, Scaleway `glm-5.3`, secours Mistral.
 - **Mesuré** : banc du 17/11 (30 questions du supérieur, 10 conversations lycéens, juge aveugle) et rejeu ciblé ; base
   du banc 22f16f78ce20, refaite ensuite pour les seules raisons des nouvelles (7 024 raisons, aucune valeur ; pas de
-  rejeu, décision de Jarvis). Le moteur n'a pas changé depuis le banc (`src_v2_sha` identique).
+  rejeu, décision de Jarvis), puis corrections de la revue des 20 fiches (Matteo 15637) : texte d'une ligne InserSup
+  sans taux (raison dite), accord « 1 autre diplômé », « ne dit pas » des inscrits de licence pro. Moteur changé pour
+  ces textes seulement (b1b84e41afe7 au banc, e84dba987b03 ensuite) ; base : seule la définition `inscrits_lp` change
+  (diff du 17/11). Pas de rebanc : aucune valeur lue ne change (décision de Jarvis).
 
 ## 1. État à relever au moment du geste (lecture seule)
 
@@ -47,7 +50,7 @@ brouillon. Version servie : **v2w** (inchangée), empreintes d'`ATTENDU_V2W` (`s
 | Déploiement actif | **c0f44e52-8339-4f88-b5ca-198c4122025e**, SUCCESS du 16/11 à 21h03Z (lu le 17/11) : c'est l'**ancre de retour**, relue et notée ici au geste |
 | Variables (noms seulement) | `ORIENTIA_BASE_C_PATH` sur `base_c_20261030_v2t/` ; ni `ORIENTIA_V2_VERSION` ni `ORIENTIA_SABOTAGE_*` |
 | `main` | ancêtre de la tête (`git merge-base --is-ancestor origin/main <tête>`) ; sinon fusion de `main` dans la branche, annoncée au peer avant, et section 3 rejouée |
-| Tête | sha COMPLET noté ; `src_v2_sha` de `git archive <tête>` = b1b84e41afe7 ; `corpus_sha` de la copie = 7f55d16cf496 |
+| Tête | sha COMPLET noté ; `src_v2_sha` de `git archive <tête>` = e84dba987b03 ; `corpus_sha` de la copie = 7f55d16cf496 |
 | PR | MERGEABLE ; dépôt PRIVATE (`gh repo view --json visibility`) ; CI GitHub : si elle ne démarre toujours pas (facturation, 12/11 et 15/11), voie de la section 5 bis |
 | Tour en cours | aucune ligne `POST /v2/answer/stream` des 3 dernières minutes sans ligne de tour après elle |
 | Heure | hors des minutes :15 à :35 (canary à :23) pour les sections 5 et 7 |
@@ -69,7 +72,7 @@ brouillon. Version servie : **v2w** (inchangée), empreintes d'`ATTENDU_V2W` (`s
    `ATTENDU_V2W` et au canary.
 3. **Démarrage, réseau coupé**, sur la copie, base du train en lecture seule : v2w démarre ; sur l'ancienne base, la
    v2w **refuse** (`V2Indisponible` « ce n'est pas le cerveau mesuré : base_sha256 = 2e86c1b31161 au lieu de
-   989775fc3c26 ») : base et moteur vont ensemble. Les deux faits le 17/11 sur l'arbre de travail, réseau coupé ; à
+   ed20697b9429 », remesuré le 17/11 après les corrections) : base et moteur vont ensemble. Les deux faits le 17/11 sur l'arbre de travail, réseau coupé ; à
    refaire sur la copie de la tête.
 4. **Image** (règle du 01/10 : l'image qui démarre fait foi), construite depuis `git archive` de la tête, jouée
    `--network none`, `MISTRAL_API_KEY=factice`, base du train montée en lecture seule au chemin de prod : `/health` dans
@@ -86,19 +89,19 @@ brouillon. Version servie : **v2w** (inchangée), empreintes d'`ATTENDU_V2W` (`s
 ## 4. Base sur le volume (aucun déploiement)
 
 C'est CE fichier qui part, jamais une base reconstruite :
-`~/projets/_orientai-ref/train1-2026-11-17-raisons/base_etape_c.sqlite`,
-**989775fc3c263a3b61c355f01ab0c1a112d0b9f63321e1e8f926a2fd800ab501** (426 754 048 octets), et son manifeste
-**52f85a32248e6740bc662eccbcb20b7c18e4f0360a76db28bddbdc2c3b2e78cb** (1 161 050 octets).
+`~/projets/_orientai-ref/train1-2026-11-17-c/base_etape_c.sqlite`,
+**ed20697b9429a9f091cafb37400ffcf6b26ce20dba598e92e8614157b704e5c2** (426 754 048 octets), et son manifeste
+**23e21213b880008aa49255345492deb855e36cfdead5624e94cc64b6ad03b61f** (1 161 044 octets).
 
-0. Copie de secours AVANT l'upload : `~/projets/.orientia-bases-ref/train1_989775fc3c26.sqlite` et `.manifest.json`,
+0. Copie de secours AVANT l'upload : `~/projets/.orientia-bases-ref/train1_ed20697b9429.sqlite` et `.manifest.json`,
    `sha256sum` relu sur la copie ; C: au moins 10 Go après.
 1. Témoin avant l'upload : `sha256sum` des deux fichiers (valeurs ci-dessus).
 2. Upload, deux commandes seules et littérales :
    ```
-   railway volume -p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api files --volume orientia-api-volume upload /home/matteo_linux/projets/_orientai-ref/train1-2026-11-17-raisons/base_etape_c.sqlite /base_c_20261117_train1/base_etape_c.sqlite
-   railway volume -p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api files --volume orientia-api-volume upload /home/matteo_linux/projets/_orientai-ref/train1-2026-11-17-raisons/base_etape_c.manifest.json /base_c_20261117_train1/base_etape_c.manifest.json
+   railway volume -p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api files --volume orientia-api-volume upload /home/matteo_linux/projets/_orientai-ref/train1-2026-11-17-c/base_etape_c.sqlite /base_c_20261117_train1/base_etape_c.sqlite
+   railway volume -p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api files --volume orientia-api-volume upload /home/matteo_linux/projets/_orientai-ref/train1-2026-11-17-c/base_etape_c.manifest.json /base_c_20261117_train1/base_etape_c.manifest.json
    ```
-3. Témoins : `list /base_c_20261117_train1 --json` (426 754 048 et 1 161 050 octets) ; `base_c_20261030_v2t/` et les
+3. Témoins : `list /base_c_20261117_train1 --json` (426 754 048 et 1 161 044 octets) ; `base_c_20261030_v2t/` et les
    autres dossiers inchangés ; **empreinte sur le volume** (fichiers retéléchargés puis `sha256sum`, égaux aux valeurs
    ci-dessus) ; aucun déploiement nouveau ; `/health` toujours v2w cfd4c9b6fc26 sur la base v2t.
 
@@ -130,7 +133,7 @@ chemins surveillés ne la sautera pas (le `railway up` du 15/11 à 19h36, SKIPPE
 D=<dossier jetable> ; rm -rf "${D:?}" ; mkdir -p "$D"
 CHEMINS=$(git show <fusion>:Dockerfile | grep -E "^COPY " | awk '{print $2}' | sed 's:/$::' | sort -u)
 git archive <fusion> Dockerfile .dockerignore $CHEMINS | tar -x -C "$D"
-# témoins avant envoi : sha_src_v2($D/src/v2) == b1b84e41afe7 ; corpus de $D/data/procedures/sections.jsonl == 7f55d16cf496
+# témoins avant envoi : sha_src_v2($D/src/v2) == e84dba987b03 ; corpus de $D/data/procedures/sections.jsonl == 7f55d16cf496
 cd "$D" && railway up "$D" $P --ci      # chemin ABSOLU (« railway up . » échoue, 12/11)
 ```
 Le classifieur refuse ce geste sur le seul accord de Jarvis (12/11) : il faut la phrase de Matteo (section 8).
@@ -140,8 +143,8 @@ Le classifieur refuse ce geste sur le seul accord de Jarvis (12/11) : il faut la
 Dossier : `results/demo/2026-11-17-train1-prod-temoins/` (lanceur `temoins_prod.py`, ÉCRIT, porte jouée à sec le
 17/11, tours NON joués).
 
-1. `/health` : bloc `v2` égal à `docs/prod/empreintes_attendues.json` de `main` (v2w, b1b84e41afe7, b76f2e49189e,
-   989775fc3c26 / fcf7540265c2, 7f55d16cf496), `ok` true ; cerveau Scaleway, secours Mistral, `anomalie` et `sabotage`
+1. `/health` : bloc `v2` égal à `docs/prod/empreintes_attendues.json` de `main` (v2w, e84dba987b03, b76f2e49189e,
+   ed20697b9429 / 03cf2b976d58, 7f55d16cf496), `ok` true ; cerveau Scaleway, secours Mistral, `anomalie` et `sabotage`
    null ; `memoire` on, effective, secret ; `mistral_cle` actif. Rouge : un seul écart.
 2. Canary : `gh workflow run canary-answer.yml` sur le sha de la fusion ; si Actions ne démarre pas, contrôle local
    `python scripts/prod/canary_health.py` (comme le 12/11).
@@ -185,7 +188,7 @@ nouveau moteur sur l'ancienne (il refuse de démarrer).
 
 Dans le terminal de Claudette 2, chacune à son tour (le classifieur refuse ces gestes sur le seul accord de Jarvis) :
 
-1. Avant la section 4 : « J'autorise Claudette 2 à envoyer la base du train 1 (989775fc3c26) et son manifeste sur le
+1. Avant la section 4 : « J'autorise Claudette 2 à envoyer la base du train 1 (ed20697b9429) et son manifeste sur le
    volume de prod, dans base_c_20261117_train1, avec les commandes qu'elle a préparées ».
 2. Avant la section 5 : « J'autorise Claudette 2 à poser ORIENTIA_BASE_C_PATH sur base_c_20261117_train1 en
    --skip-deploys, à fusionner la PR du train 1 et, si Railway saute le déploiement, à déployer en prod le moteur au

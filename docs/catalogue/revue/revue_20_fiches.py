@@ -68,12 +68,13 @@ def lignes_neuves(texte: str, debuts: tuple[str, ...]) -> list[str]:
 def court(ligne: str) -> str:
     """Une ligne de lire_fiche en français court : sans sa définition, et pour un chiffre absent sur plusieurs sessions,
     la session la plus récente seule (les suivantes disent la même absence)."""
+    nd = re.search(r"Ne dit pas : (.*?)\.?$", ligne)
     ligne = re.split(r"\. Définition : ", ligne)[0]
     ligne = re.sub(r" ; non disponible \(session 20\d\d[^)]*\)", "", ligne)
     ligne = re.sub(r"\(InserSup, promotion ([\d,]+), [^)]*\)", lambda m: f"(InserSup, promotion {m.group(1).replace(',', '-')})",
                    ligne)
-    if ligne.startswith("Inscrits"):
-        ligne += " ; Claire précise que ce chiffre ne dit pas qu'on peut y entrer"
+    if ligne.startswith("Inscrits") and nd:
+        ligne += f" ; Claire précise que ce chiffre ne dit pas : {nd.group(1)[0].lower()}{nd.group(1)[1:]}"
     return ligne
 
 

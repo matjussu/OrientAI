@@ -261,10 +261,13 @@ ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "9cf685c8525a"}
 # T-DERIVE du 17/11, docs/catalogue/train1/DERIVE-reference-2026-11-17.md), canonique d0a98214c9a7, refaite après le
 # banc pour la seule raison des chiffres de page publique des nouvelles (décision de Jarvis du 17/11 ; diff : 7 024
 # raisons changées sur 878 fiches, tout le reste identique, docs/catalogue/train1/RAISON-nouvelles-2026-11-17.md) :
-# fichier 989775fc3c26, canonique fcf7540265c2 ; locale jusqu'au go de Matteo pour le train (volume et
-# ORIENTIA_BASE_C_PATH avec le déploiement, jamais avant).
-ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "b1b84e41afe7", "prompt_fichier_sha": "b76f2e49189e",
-               "corpus_sha": "7f55d16cf496", "base_sha256": "989775fc3c263a3b61c355f01ab0c1a112d0b9f63321e1e8f926a2fd800ab501"}
+# fichier 989775fc3c26, canonique fcf7540265c2 ; puis corrections de la revue des 20 fiches (Matteo 15637) : définition
+# des inscrits de licence pro dans la table champ (seule différence, avec l'empreinte de la table des champs dans meta),
+# fichier ed20697b9429, canonique 03cf2b976d58 ; src_v2_sha e84dba987b03 relevé sur git archive de c52f6cd8 (ligne
+# InserSup sans taux, accord). Locale jusqu'au go de Matteo pour le train (volume et ORIENTIA_BASE_C_PATH avec le
+# déploiement, jamais avant).
+ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "e84dba987b03", "prompt_fichier_sha": "b76f2e49189e",
+               "corpus_sha": "7f55d16cf496", "base_sha256": "ed20697b9429a9f091cafb37400ffcf6b26ce20dba598e92e8614157b704e5c2"}
 ATTENDU = ATTENDU_V2W   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
