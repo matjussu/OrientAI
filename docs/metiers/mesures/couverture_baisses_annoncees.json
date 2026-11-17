@@ -7,6 +7,20 @@
       "nouvelle": 10,
       "motif": "B31 (lot PASS/LAS, ordre 2026-10-10-0815) : les fiches « CUPGE - » et les 2 BTS en apprentissage typés « autre » sont retypés cupge et bts ; reclassement, pas une perte : cupge passe de 11 à 19, et « atteignent_un_metier » reste 0 pour autre comme pour cupge (mesuré le 10/10 sur 943d7a1d9d2d et 3b0cd297de49). Écrite APRÈS la première construction de la base du lot, quand la garde l'a signalée : écart à la règle « avant la construction », dit au point d'étape.",
       "decision": "Matteo 11956 (B31 avec la prochaine base) et 12041 (go sur la base neuve du lot PASS/LAS)"
+    },
+    {
+      "valeur": "par_type_entree|licence_MIASHS|fiches",
+      "ancienne": 30,
+      "nouvelle": 27,
+      "motif": "Train 1, catalogue Parcoursup 2026 (ordre 2026-11-16-1340) : les licences MIASHS psup:26392, psup:36265 et psup:32734 sont sorties du catalogue 2026 (session_catalogue_2026.ids.json), aucune neuve MIASHS ; mesuré le 17/11 sur la base du train ed20697b9429 contre la base v2t 2e86c1b31161. Pas une perte de couverture : les 27 restantes atteignent toutes un métier. Écrite APRÈS la construction, au recalage des tests de la section 3 de la procédure du train 1.",
+      "decision": "Matteo 15630 (banc du train 1 accepté, catalogue 2026) ; recalage relayé par Jarvis (méthode validée le 17/11)"
+    },
+    {
+      "valeur": "par_type_entree|licence_MIASHS|atteignent_un_metier",
+      "ancienne": 30,
+      "nouvelle": 27,
+      "motif": "Train 1, catalogue Parcoursup 2026 (ordre 2026-11-16-1340) : les licences MIASHS psup:26392, psup:36265 et psup:32734 sont sorties du catalogue 2026 (session_catalogue_2026.ids.json), aucune neuve MIASHS ; mesuré le 17/11 sur la base du train ed20697b9429 contre la base v2t 2e86c1b31161. Pas une perte de couverture : les 27 restantes atteignent toutes un métier. Écrite APRÈS la construction, au recalage des tests de la section 3 de la procédure du train 1.",
+      "decision": "Matteo 15630 (banc du train 1 accepté, catalogue 2026) ; recalage relayé par Jarvis (méthode validée le 17/11)"
     }
   ]
 }
