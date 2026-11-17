@@ -59,7 +59,9 @@ TOURS = [
     ("licence_pro", "La licence pro Commerce et distribution de l'Université Clermont Auvergne, les diplômés trouvent du "
                     "travail ?", "96"),
     # Métier avec salaire (vague métiers) : salaire du débutant cité tel quel de l'Onisep, « Entre 3000 et 2500 euros ».
-    ("metier_salaire", "Chef d'exploitation des remontées mécaniques, ça gagne combien en début de carrière ?", "3000"),
+    # 17/11, premier passage : Claire écrit « 3 000 » (espace des milliers) ; le critère « 3000 » seul a donné un faux rouge.
+    ("metier_salaire", "Chef d'exploitation des remontées mécaniques, ça gagne combien en début de carrière ?",
+     ("3000", "3 000", "3\u202f000", "3\u00a0000")),
     # Formation nouvelle au catalogue 2026 : psup:52262 (PASS option Droit, Chalon-sur-Saône), sans session 2025.
     ("nouvelle_2026", "Le PASS option droit à Chalon-sur-Saône, c'est sélectif ?", "2026"),
 ]
@@ -97,7 +99,9 @@ def sans_garanties_en_observation(ev: list[dict]) -> list[dict]:
     return [*ev[:-1], {**fin, "garanties": {}}]
 
 
-def tours(sortie: Path) -> int:
+def tours(sortie: Path, seulement: list[str] | None = None, deja_usd: float = 0.0) -> int:
+    """`seulement` : noms des tours à jouer (les autres sont sautés) ; `deja_usd` : dépense d'un passage précédent, comptée
+    dans le plafond (17/11 : 3e tour seul après un faux rouge, plafond total de 0,40 USD, go de Jarvis)."""
     import httpx
 
     from scripts.prod.fumee_v2 import lire_flux
@@ -111,7 +115,10 @@ def tours(sortie: Path) -> int:
            "tours": []}
     total, pire = 0.0, "VERT"
     with httpx.Client() as client:
+        total = deja_usd
         for nom, question, attendu in TOURS:
+            if seulement and nom not in seulement:
+                continue
             sante = client.get(f"{URL}/health", timeout=30).json()
             v2 = sante.get("v2")
             ecarts = (ecarts_sante(v2, "scaleway") + ecarts_mode((v2 or {}).get("verificateur"))
@@ -129,7 +136,8 @@ def tours(sortie: Path) -> int:
             total += cout or 0.0
             v, motifs = verdict(sans_garanties_en_observation(ev), "scaleway")
             texte = "".join(e.get("content") or "" for e in ev if e.get("type") == "token")
-            if attendu and attendu not in texte:
+            attendus = (attendu,) if isinstance(attendu, str) else (attendu or ())
+            if attendus and not any(x in texte for x in attendus):
                 v, motifs = "ROUGE", motifs + [f"« {attendu} » absent de la réponse"]
             if fin.get("version") != VERSION:
                 v, motifs = "ROUGE", motifs + [f"version servie {fin.get('version')}"]
@@ -223,12 +231,15 @@ def lignes(fichier: Path, logs: Path) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
-    sp.add_parser("tours").add_argument("--sortie", required=True, type=Path)
+    a1 = sp.add_parser("tours")
+    a1.add_argument("--sortie", required=True, type=Path)
+    a1.add_argument("--seulement", nargs="*")
+    a1.add_argument("--deja-usd", type=float, default=0.0)
     a2 = sp.add_parser("lignes")
     a2.add_argument("tours", type=Path)
     a2.add_argument("logs", type=Path)
     a = ap.parse_args()
-    return tours(a.sortie) if a.cmd == "tours" else lignes(a.tours, a.logs)
+    return tours(a.sortie, a.seulement, a.deja_usd) if a.cmd == "tours" else lignes(a.tours, a.logs)
 
 
 if __name__ == "__main__":

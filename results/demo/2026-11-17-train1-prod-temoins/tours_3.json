@@ -1,0 +1,443 @@
+{
+ "url": "https://orientia-api-production.up.railway.app",
+ "debut": "2026-11-17T17:42:44Z",
+ "plafond_usd": 0.4,
+ "tours": [
+  {
+   "nom": "nouvelle_2026",
+   "question": "Le PASS option droit à Chalon-sur-Saône, c'est sélectif ?",
+   "conversation": "608d68d6",
+   "statut": 200,
+   "latence_s": 27.8,
+   "cout_usd": 0.111419,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 2.13,
+     "entree": 9240,
+     "cache": null,
+     "sortie": 297,
+     "raisonnement": 259,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.418,
+     "silence_max_s": 0.418
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 0.76,
+     "entree": 9753,
+     "cache": null,
+     "sortie": 66,
+     "raisonnement": 47,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.582,
+     "silence_max_s": 0.582
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 10.78,
+     "entree": 11426,
+     "cache": null,
+     "sortie": 1220,
+     "raisonnement": 1203,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.603,
+     "silence_max_s": 0.603
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 13.99,
+     "entree": 13297,
+     "cache": null,
+     "sortie": 2105,
+     "raisonnement": 1662,
+     "fin": "stop",
+     "premier_octet_s": 0.627,
+     "silence_max_s": 0.627
+    }
+   ],
+   "garanties": {
+    "adosses": true,
+    "citations": true
+   },
+   "verificateur": {
+    "mode": "observation",
+    "reecriture": false,
+    "motifs": [],
+    "retraits": 0,
+    "lecture_office": 0,
+    "citation_invalide_servie": 0
+   },
+   "reponse": "Je ne peux pas te donner la sélectivité de ce PASS précis : le PASS option Droit de l'Université Bourgogne Europe à Chalon-sur-Saône est nouveau au catalogue Parcoursup 2026, et les chiffres de sa première session (taux d'accès, places, candidats) ne sont pas encore publiés.\n\n**Ce que je peux dire de la voie PASS**\n- La vraie sélection n'est pas à l'entrée, mais en fin d'année, pour l'accès en 2e année des études de santé (médecine, maïeutique, odontologie, pharmacie, kinésithérapie), avec des places limitées.\n- Au niveau national, sur 100 néo-bacheliers inscrits en PASS en 2022, près de 48 ont été admis en 2e année d'une filière de santé en un ou deux ans (34 en un an) ; par filière : médecine 29 %, pharmacie 8 %, kinésithérapie 4 %, odontologie 4 %, maïeutique 2 %.\n- Le PASS ne se redouble pas : tu as deux candidatures en tout pour l'accès en 2e année, la seconde avec 60 crédits de plus.\n\n**Un point d'attention pour 2027**\nSi tu entres dans le supérieur à la rentrée 2027 : le ministère annonce une « licence portail santé » qui remplacerait PASS et LAS, mais aucun texte n'est encore publié au Journal officiel au 10 octobre 2026 — l'offre et les règles de 2027 ne sont pas connues.\n\nTu veux que je regarde les autres options du PASS à Chalon-sur-Saône (philosophie, psychologie, SVT…) ?\n\nSources :\n- MESRE-SIES : « Note Flash n°31 (novembre 2025), parcours et réussite des étudiants en première année d'études de santé, session 2024, et son tableur », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2025-11/nf-sies-2025-31-38644.pdf (relevé le 2026-10-10)\n- Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de l'éducation, articles R631-1 et R631-1-1 (version en vigueur depuis le 08/07/2024) », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/ (relevé le 2026-10-10)\n- Ministère de l'Enseignement supérieur : « Dossier de presse « Rentrée universitaire 2026 », section « Simplifier l'accès aux études de santé » (22/09/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf (relevé le 2026-10-10)",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « PASS option droit »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 7,
+     "erreur": null,
+     "texte": "7 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis la fiche Licence - Parcours d'Accès Spécifique Santé (PASS) - option Droit, Université Bourgogne Europe - site de Chalon sur Saône (71)",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les suites officielles de cette licence",
+     "n": 3,
+     "outil": "suites"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 mention de master"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "procedure",
+       "id": "sante:sies",
+       "nom": "MESRE-SIES",
+       "titre": "MESRE-SIES : « Note Flash n°31 (novembre 2025), parcours et réussite des étudiants en première année d'études de santé, session 2024, et son tableur », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2025-11/nf-sies-2025-31-38644.pdf (relevé le 2026-10-10)",
+       "provenance": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2025-11/nf-sies-2025-31-38644.pdf"
+      },
+      {
+       "source": "procedure",
+       "id": "sante:code_education",
+       "nom": "Légifrance (copie codes.droit.org, à jour au 01/10/2026)",
+       "titre": "Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de l'éducation, articles R631-1 et R631-1-1 (version en vigueur depuis le 08/07/2024) », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/ (relevé le 2026-10-10)",
+       "provenance": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/"
+      },
+      {
+       "source": "procedure",
+       "id": "sante:dp_rentree_2026",
+       "nom": "Ministère de l'Enseignement supérieur",
+       "titre": "Ministère de l'Enseignement supérieur : « Dossier de presse « Rentrée universitaire 2026 », section « Simplifier l'accès aux études de santé » (22/09/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf (relevé le 2026-10-10)",
+       "provenance": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf"
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "fiche",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:52262",
+         "espace": "psup",
+         "nom": "Licence - Parcours d'Accès Spécifique Santé (PASS) - option Droit",
+         "specialite": "option Droit",
+         "etablissement": "Université Bourgogne Europe - site de Chalon sur Saône (71)",
+         "commune": "Chalon-sur-Saône",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=52262&typeBac=0&originePc=0",
+         "type": "pass",
+         "type_libelle": "PASS (parcours d'accès spécifique santé)",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [
+           {
+            "cle": "droit",
+            "libelle": "Droit"
+           }
+          ],
+          "double_diplome": false
+         },
+         "cout": [
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 178,
+           "unite": "EUR",
+           "source": {
+            "id": "tableau_droits_2026_2027",
+            "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+            "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+           }
+          },
+          {
+           "champ": "cout.cvec_eur",
+           "libelle": "CVEC",
+           "session": null,
+           "valeur": 105,
+           "unite": "EUR",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          }
+         ],
+         "chiffres": []
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Je ne peux pas te donner la sélectivité de ce PASS précis : le PASS option Droit de l'Université Bourgogne Europe à Chalon-sur-Saône est nouveau au catalogue Parcoursup 2026, et les chiffres de sa première session (taux d'accès, places, candidats) ne sont pas encore publiés.\n\n**Ce que je peux dire de la voie PASS**\n- La vraie sélection n'est pas à l'entrée, mais en fin d'année, pour l'accès en 2e année des études de santé (médecine, maïeutique, odontologie, pharmacie, kinésithérapie), avec des places limitées.\n- Au niveau national, sur 100 néo-bacheliers inscrits en PASS en 2022, près de 48 ont été admis en 2e année d'une filière de santé en un ou deux ans (34 en un an) ; par filière : médecine 29 %, pharmacie 8 %, kinésithérapie 4 %, odontologie 4 %, maïeutique 2 %.\n- Le PASS ne se redouble pas : tu as deux candidatures en tout pour l'accès en 2e année, la seconde avec 60 crédits de plus.\n\n**Un point d'attention pour 2027**\nSi tu entres dans le supérieur à la rentrée 2027 : le ministère annonce une « licence portail santé » qui remplacerait PASS et LAS, mais aucun texte n'est encore publié au Journal officiel au 10 octobre 2026 — l'offre et les règles de 2027 ne sont pas connues.\n\nTu veux que je regarde les autres options du PASS à Chalon-sur-Saône (philosophie, psychologie, SVT…) ?\n\nSources :\n- MESRE-SIES : « Note Flash n°31 (novembre 2025), parcours et réussite des étudiants en première année d'études de santé, session 2024, et son tableur », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2025-11/nf-sies-2025-31-38644.pdf (relevé le 2026-10-10)\n- Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de l'éducation, articles R631-1 et R631-1-1 (version en vigueur depuis le 08/07/2024) », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/ (relevé le 2026-10-10)\n- Ministère de l'Enseignement supérieur : « Dossier de presse « Rentrée universitaire 2026 », section « Simplifier l'accès aux études de santé » (22/09/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf (relevé le 2026-10-10)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 28531.7,
+     "conversation_id": "prod-train1-nouvelle_2026-2ddee89f",
+     "version": "v2w",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « PASS option droit »",
+        "trouve": 7,
+        "erreur": null,
+        "texte_fin": "7 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis la fiche Licence - Parcours d'Accès Spécifique Santé (PASS) - option Droit, Université Bourgogne Europe - site de Chalon sur Saône (71)",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       },
+       {
+        "n": 3,
+        "outil": "suites",
+        "texte": "je cherche les suites officielles de cette licence",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 mention de master"
+       }
+      ],
+      "chiffres_verifies": 5,
+      "fiches": 1,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "psup:52262",
+        "etablissement": "Université Bourgogne Europe - site de Chalon sur Saône (71)",
+        "formation": "Licence - Parcours d'Accès Spécifique Santé (PASS) - option Droit",
+        "commune": "Chalon-sur-Saône",
+        "session": "Parcoursup 2025"
+       }
+      ],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "fumee-1a9c513e8606402c9d176b8b",
+     "sensible": false,
+     "memoire": {
+      "v": 1,
+      "lue": false,
+      "blocs_ecartes": [
+       {
+        "bloc": "memoire",
+        "motif": "absente"
+       }
+      ],
+      "a_change": false,
+      "liste_ajouts": [],
+      "liste_retraits": [],
+      "propositions": []
+     },
+     "cout_usd": 0.111419,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 2.13,
+       "entree": 9240,
+       "cache": null,
+       "sortie": 297,
+       "raisonnement": 259,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.418,
+       "silence_max_s": 0.418
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 0.76,
+       "entree": 9753,
+       "cache": null,
+       "sortie": 66,
+       "raisonnement": 47,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.582,
+       "silence_max_s": 0.582
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 10.78,
+       "entree": 11426,
+       "cache": null,
+       "sortie": 1220,
+       "raisonnement": 1203,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.603,
+       "silence_max_s": 0.603
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 13.99,
+       "entree": 13297,
+       "cache": null,
+       "sortie": 2105,
+       "raisonnement": 1662,
+       "fin": "stop",
+       "premier_octet_s": 0.627,
+       "silence_max_s": 0.627
+      }
+     ],
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "verificateur": {
+      "mode": "observation",
+      "reecriture": false,
+      "motifs": [],
+      "retraits": 0,
+      "lecture_office": 0,
+      "citation_invalide_servie": 0
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "commune": "Chalon-sur-Saône",
+         "texte": "PASS option droit",
+         "types": [
+          "pass"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "id": "psup:52262"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "suites",
+        "arguments": {
+         "id": "psup:52262"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  }
+ ],
+ "health_apres": {
+  "ok": true,
+  "version": "v2w",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v11",
+  "prompt_fichier_sha": "b76f2e49189e",
+  "src_v2_sha": "370fa0340033",
+  "base_sha_fichier": "0cf2d76283bc",
+  "corpus_sha": "7f55d16cf496",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "03cf2b976d58",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 3,
+  "instances_attendues": 1,
+  "cerveau": {
+   "actif": "scaleway",
+   "modele": "glm-5.3",
+   "serveur": "https://api.scaleway.ai",
+   "secours": {
+    "fournisseur": "mistral",
+    "modele": "zai-glm-5-3",
+    "serveur": "https://api.eu.mistral.ai"
+   },
+   "silence_s": 15.0,
+   "demande": "scaleway",
+   "anomalie": null,
+   "sabotage": null
+  },
+  "verificateur": {
+   "mode": "observation",
+   "demande": "observation",
+   "anomalie": null
+  },
+  "limite_tour": {
+   "echeance_s": 210.0,
+   "route_s": 240.0,
+   "demande": "210",
+   "anomalie": null
+  }
+ },
+ "memoire_apres": {
+  "etat": "on",
+  "effectif": true,
+  "anomalie": null,
+  "secret": true
+ },
+ "total_usd": 0.227921,
+ "verdict": "VERT",
+ "fin": "2026-11-17T17:43:13Z"
+}

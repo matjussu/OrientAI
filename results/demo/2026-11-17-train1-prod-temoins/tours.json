@@ -1,0 +1,612 @@
+{
+ "url": "https://orientia-api-production.up.railway.app",
+ "debut": "2026-11-17T17:40:30Z",
+ "plafond_usd": 0.4,
+ "tours": [
+  {
+   "nom": "licence_pro",
+   "question": "La licence pro Commerce et distribution de l'Université Clermont Auvergne, les diplômés trouvent du travail ?",
+   "conversation": "25afd3d7",
+   "statut": 200,
+   "latence_s": 35.95,
+   "cout_usd": 0.070861,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 1.3,
+     "entree": 9247,
+     "cache": null,
+     "sortie": 98,
+     "raisonnement": 65,
+     "fin": "tool_calls",
+     "premier_octet_s": 0.9,
+     "silence_max_s": 0.9
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 1.86,
+     "entree": 9757,
+     "cache": null,
+     "sortie": 82,
+     "raisonnement": 53,
+     "fin": "tool_calls",
+     "premier_octet_s": 1.214,
+     "silence_max_s": 1.214
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 30.07,
+     "entree": 10140,
+     "cache": null,
+     "sortie": 1708,
+     "raisonnement": 1496,
+     "fin": "stop",
+     "premier_octet_s": 0.849,
+     "silence_max_s": 0.849
+    }
+   ],
+   "garanties": {
+    "adosses": true,
+    "citations": true
+   },
+   "verificateur": {
+    "mode": "observation",
+    "reecriture": false,
+    "motifs": [],
+    "retraits": 0,
+    "lecture_office": 0,
+    "citation_invalide_servie": 0
+   },
+   "reponse": "Oui, et plutôt bien : à 12 mois du diplôme, tous les diplômés sortis des études de cette licence pro ont un emploi salarié en France.\n\n**Part des diplômés en emploi salarié en France (InserSup, promotions 2022 et 2023 cumulées, diplômés sortis des études)**\n- à 6 mois : 96 %\n- à 12 mois : 100 %\n- à 18 mois : 85 %\n\nCes taux portent sur 26 diplômés sortis des études ; 8 autres ont poursuivi leurs études et ne comptent pas dedans. Sur un aussi petit nombre, les taux peuvent varier d'une promotion à l'autre.\n\nJe n'ai pas le salaire de sortie de cette formation : regarde l'enquête d'insertion de l'université.\n\nTu veux que je te dise les métiers que cette licence pro permet de viser ?",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « licence pro Commerce et distribution Clermont Auvergne »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis la fiche Licence professionnelle Commerce et distribution, Université Clermont Auvergne",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "insersup",
+       "id": "univ:s8949965feaf",
+       "nom": "Licence professionnelle Commerce et distribution",
+       "etablissement": "Université Clermont Auvergne",
+       "ville": "Clermont-Ferrand",
+       "sources_ids": [
+        "insersup"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "universite",
+       "forme": "fiche",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "univ:s8949965feaf",
+         "espace": "univ",
+         "nom": "Licence professionnelle Commerce et distribution",
+         "specialite": null,
+         "etablissement": "Université Clermont Auvergne",
+         "commune": "Clermont-Ferrand",
+         "apprentissage": false,
+         "lien": null,
+         "type": "autre",
+         "type_libelle": "Licence professionnelle",
+         "domaine": null,
+         "annee": "LP",
+         "chiffres": [
+          {
+           "champ": "insertion.effectif_poursuivants",
+           "libelle": "Insertion, diplômés qui poursuivent (InserSup, promotion 2022,2023, COMMERCE ET DISTRIBUTION)",
+           "session": null,
+           "valeur": 8,
+           "unite": "effectif",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          },
+          {
+           "champ": "insertion.effectif_sortants",
+           "libelle": "Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2022,2023, COMMERCE ET DISTRIBUTION)",
+           "session": null,
+           "valeur": 26,
+           "unite": "effectif",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          },
+          {
+           "champ": "insertion.taux_emploi_salarie_fr_12m",
+           "libelle": "Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2022,2023, COMMERCE ET DISTRIBUTION)",
+           "session": null,
+           "valeur": 100,
+           "unite": "pct",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          },
+          {
+           "champ": "insertion.taux_emploi_salarie_fr_18m",
+           "libelle": "Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2022,2023, COMMERCE ET DISTRIBUTION)",
+           "session": null,
+           "valeur": 84.62,
+           "unite": "pct",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          },
+          {
+           "champ": "insertion.taux_emploi_salarie_fr_6m",
+           "libelle": "Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2022,2023, COMMERCE ET DISTRIBUTION)",
+           "session": null,
+           "valeur": 96.15,
+           "unite": "pct",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Oui, et plutôt bien : à 12 mois du diplôme, tous les diplômés sortis des études de cette licence pro ont un emploi salarié en France.\n\n**Part des diplômés en emploi salarié en France (InserSup, promotions 2022 et 2023 cumulées, diplômés sortis des études)**\n- à 6 mois : 96 %\n- à 12 mois : 100 %\n- à 18 mois : 85 %\n\nCes taux portent sur 26 diplômés sortis des études ; 8 autres ont poursuivi leurs études et ne comptent pas dedans. Sur un aussi petit nombre, les taux peuvent varier d'une promotion à l'autre.\n\nJe n'ai pas le salaire de sortie de cette formation : regarde l'enquête d'insertion de l'université.\n\nTu veux que je te dise les métiers que cette licence pro permet de viser ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 36877.4,
+     "conversation_id": "prod-train1-licence_pro-3fa5fccb",
+     "version": "v2w",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « licence pro Commerce et distribution Clermont Auvergne »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis la fiche Licence professionnelle Commerce et distribution, Université Clermont Auvergne",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       }
+      ],
+      "chiffres_verifies": 4,
+      "fiches": 1,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "univ:s8949965feaf",
+        "etablissement": "Université Clermont Auvergne",
+        "formation": "Licence professionnelle Commerce et distribution",
+        "commune": "Clermont-Ferrand",
+        "session": "Parcoursup"
+       }
+      ],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "fumee-7080a787bb964cc5a155e6c1",
+     "sensible": false,
+     "memoire": {
+      "v": 1,
+      "lue": false,
+      "blocs_ecartes": [
+       {
+        "bloc": "memoire",
+        "motif": "absente"
+       }
+      ],
+      "a_change": false,
+      "liste_ajouts": [],
+      "liste_retraits": [],
+      "propositions": []
+     },
+     "cout_usd": 0.070861,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 1.3,
+       "entree": 9247,
+       "cache": null,
+       "sortie": 98,
+       "raisonnement": 65,
+       "fin": "tool_calls",
+       "premier_octet_s": 0.9,
+       "silence_max_s": 0.9
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 1.86,
+       "entree": 9757,
+       "cache": null,
+       "sortie": 82,
+       "raisonnement": 53,
+       "fin": "tool_calls",
+       "premier_octet_s": 1.214,
+       "silence_max_s": 1.214
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 30.07,
+       "entree": 10140,
+       "cache": null,
+       "sortie": 1708,
+       "raisonnement": 1496,
+       "fin": "stop",
+       "premier_octet_s": 0.849,
+       "silence_max_s": 0.849
+      }
+     ],
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "verificateur": {
+      "mode": "observation",
+      "reecriture": false,
+      "motifs": [],
+      "retraits": 0,
+      "lecture_office": 0,
+      "citation_invalide_servie": 0
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "texte": "licence pro Commerce et distribution Clermont Auvergne",
+         "types": [
+          "licence_pro"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "detail": true,
+         "id": "univ:s8949965feaf"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "nom": "metier_salaire",
+   "question": "Chef d'exploitation des remontées mécaniques, ça gagne combien en début de carrière ?",
+   "conversation": "3a2a9ee4",
+   "statut": 200,
+   "latence_s": 11.84,
+   "cout_usd": 0.045641,
+   "verdict": "ROUGE",
+   "motifs": [
+    "« 3000 » absent de la réponse"
+   ],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 3.76,
+     "entree": 9244,
+     "cache": null,
+     "sortie": 201,
+     "raisonnement": 177,
+     "fin": "tool_calls",
+     "premier_octet_s": 1.306,
+     "silence_max_s": 1.306
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 7.23,
+     "entree": 10200,
+     "cache": null,
+     "sortie": 776,
+     "raisonnement": 537,
+     "fin": "stop",
+     "premier_octet_s": 3.702,
+     "silence_max_s": 3.702
+    }
+   ],
+   "garanties": {
+    "adosses": false,
+    "citations": true
+   },
+   "verificateur": {
+    "mode": "observation",
+    "reecriture": true,
+    "motifs": [
+     "chiffres_non_adosses"
+    ],
+    "retraits": 1,
+    "lecture_office": 0,
+    "citation_invalide_servie": 0
+   },
+   "reponse": "Selon l'Onisep, un chef d'exploitation des remontées mécaniques en début de carrière gagne entre 2 500 et 3 000 euros brut par mois, montant variable selon les responsabilités et la taille de la station, le travail étant souvent saisonnier dans les petites stations.\n\n**À savoir sur le « début de carrière »**\n- Il est rare de débuter directement à ce poste : l'accès se fait souvent par promotion interne, après avoir été responsable de service exploitation et maintenance ou adjoint du directeur d'exploitation.\n- Le niveau d'accès au métier est bac + 5, avec des voies possibles dès bac + 2 (BTS électrotechnique, BUT génie mécanique) selon l'importance de l'exploitation.\n\nTu veux que je cherche les formations (BUT, master, école d'ingénieurs) qui mènent à ce métier ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche le chemin vers le métier chef d'exploitation des remontées mécaniques",
+     "n": 1,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 métier trouvé"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « chef/fe d'exploitation des remontées mécaniques »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.934"
+      }
+     ]
+    },
+    {
+     "type": "token",
+     "content": "Selon l'Onisep, un chef d'exploitation des remontées mécaniques en début de carrière gagne entre 2 500 et 3 000 euros brut par mois, montant variable selon les responsabilités et la taille de la station, le travail étant souvent saisonnier dans les petites stations.\n\n**À savoir sur le « début de carrière »**\n- Il est rare de débuter directement à ce poste : l'accès se fait souvent par promotion interne, après avoir été responsable de service exploitation et maintenance ou adjoint du directeur d'exploitation.\n- Le niveau d'accès au métier est bac + 5, avec des voies possibles dès bac + 2 (BTS électrotechnique, BUT génie mécanique) selon l'importance de l'exploitation.\n\nTu veux que je cherche les formations (BUT, master, école d'ingénieurs) qui mènent à ce métier ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 12144.4,
+     "conversation_id": "prod-train1-metier_salaire-dc965d01",
+     "version": "v2w",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "metiers",
+        "texte": "je cherche le chemin vers le métier chef d'exploitation des remontées mécaniques",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 métier trouvé"
+       }
+      ],
+      "chiffres_verifies": 0,
+      "fiches": 0,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "fumee-8f81fd6560b94a14ab300030",
+     "sensible": false,
+     "memoire": {
+      "v": 1,
+      "lue": false,
+      "blocs_ecartes": [
+       {
+        "bloc": "memoire",
+        "motif": "absente"
+       }
+      ],
+      "a_change": false,
+      "liste_ajouts": [],
+      "liste_retraits": [],
+      "propositions": []
+     },
+     "cout_usd": 0.045641,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 3.76,
+       "entree": 9244,
+       "cache": null,
+       "sortie": 201,
+       "raisonnement": 177,
+       "fin": "tool_calls",
+       "premier_octet_s": 1.306,
+       "silence_max_s": 1.306
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 7.23,
+       "entree": 10200,
+       "cache": null,
+       "sortie": 776,
+       "raisonnement": 537,
+       "fin": "stop",
+       "premier_octet_s": 3.702,
+       "silence_max_s": 3.702
+      }
+     ],
+     "profil_champs": [],
+     "garanties": {
+      "adosses": false,
+      "citations": true
+     },
+     "verificateur": {
+      "mode": "observation",
+      "reecriture": true,
+      "motifs": [
+       "chiffres_non_adosses"
+      ],
+      "retraits": 1,
+      "lecture_office": 0,
+      "citation_invalide_servie": 0
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "metiers",
+        "arguments": {
+         "metier": "chef d'exploitation des remontées mécaniques"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [
+       "chef/fe d'exploitation des remontées mécaniques"
+      ],
+      "metiers_rendus": [
+       "chef/fe d'exploitation des remontées mécaniques"
+      ],
+      "appels": [
+       {
+        "arguments": {
+         "metier": "chef d'exploitation des remontées mécaniques"
+        },
+        "nb": 1,
+        "candidats": null,
+        "caracteres": 3275,
+        "erreur": null
+       }
+      ],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  }
+ ],
+ "arret": "arrêt au premier rouge, après « metier_salaire »",
+ "health_apres": {
+  "ok": true,
+  "version": "v2w",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v11",
+  "prompt_fichier_sha": "b76f2e49189e",
+  "src_v2_sha": "370fa0340033",
+  "base_sha_fichier": "0cf2d76283bc",
+  "corpus_sha": "7f55d16cf496",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "03cf2b976d58",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 2,
+  "instances_attendues": 1,
+  "cerveau": {
+   "actif": "scaleway",
+   "modele": "glm-5.3",
+   "serveur": "https://api.scaleway.ai",
+   "secours": {
+    "fournisseur": "mistral",
+    "modele": "zai-glm-5-3",
+    "serveur": "https://api.eu.mistral.ai"
+   },
+   "silence_s": 15.0,
+   "demande": "scaleway",
+   "anomalie": null,
+   "sabotage": null
+  },
+  "verificateur": {
+   "mode": "observation",
+   "demande": "observation",
+   "anomalie": null
+  },
+  "limite_tour": {
+   "echeance_s": 210.0,
+   "route_s": 240.0,
+   "demande": "210",
+   "anomalie": null
+  }
+ },
+ "memoire_apres": {
+  "etat": "on",
+  "effectif": true,
+  "anomalie": null,
+  "secret": true
+ },
+ "total_usd": 0.116502,
+ "verdict": "ROUGE",
+ "fin": "2026-11-17T17:41:20Z"
+}
