@@ -169,6 +169,46 @@ def test_relecture_11546_recopiee():
         ("met:MET.554", "rejete"), ("met:MET.436", "rejete"), ("met:MET.28", "rejete"), ("met:MET.762", "rejete")}
 
 
+SORTIS_CATALOGUE_2026 = {
+    ("dn:deust:DEUST PRODUCTION CONTROLES ET QUALITE DES PRODUITS DE SANTE", "met:MET.175"),
+    ("dn:titre_pro:CHEF DE PROJETS DIGITAUX", "met:MET.422"),
+    ("dn:titre_pro:CHEF DE PROJETS DIGITAUX", "met:MET.450"),
+    ("dn:titre_pro:CHEF DE PROJETS DIGITAUX", "met:MET.501"),
+    ("dn:titre_pro:RESPONSABLE EN LOGISTIQUE AFTRAL", "met:MET.143"),
+}
+
+
+def _base_jouet(catalogue: dict | None, refs) -> sqlite3.Connection:
+    """Les seules tables lues par `decisions_sans_objet` : tous les diplômes décidés présents sauf le DEJEPS tennis."""
+    con = sqlite3.connect(":memory:")
+    con.execute("CREATE TABLE noeud (noeud_id TEXT, type_noeud TEXT)")
+    con.execute("CREATE TABLE meta (cle TEXT, valeur TEXT)")
+    con.executemany("INSERT INTO noeud VALUES (?, 'diplome_national')",
+                    [(d,) for d in {k[0] for k in refs.decides} if d != TENNIS[0]])
+    entrees = {"corpus": {}} | ({"catalogue": catalogue} if catalogue else {})
+    con.execute("INSERT INTO meta VALUES ('entrees', ?)", (json.dumps(entrees),))
+    return con
+
+
+TENNIS = ("dn:dejeps:DEJEPS SPECIALITE PERFECTIONNEMENT SPORTIF MENTION TENNIS", "met:MET.783")
+
+
+def test_decision_sans_objet_suit_le_catalogue_de_la_base_pas_l_environnement(monkeypatch):
+    """Base du train 1 refusée par ce fichier lancé sans ORIENTIA_CATALOGUE, acceptée par sa passe de contrôle (17/11) :
+    le verdict sur une base dépend de la façon dont elle a été construite, lue dans sa meta."""
+    refs = gm.ReferencesMetiers.charger()
+    assert TENNIS in refs.decides
+    avec, sans = _base_jouet({"annee": "2026", "manifeste_sha256": "x"}, refs), _base_jouet(None, refs)
+    monkeypatch.delenv("ORIENTIA_CATALOGUE", raising=False)
+    assert gm.decisions_sans_objet(avec, refs) == {TENNIS}
+    assert gm.decisions_sans_objet(sans, refs) == set()
+    # La variable de celui qui relit ne décide plus : posée sur une base construite sans catalogue, rien n'est excusé.
+    monkeypatch.setenv("ORIENTIA_CATALOGUE", "2026")
+    monkeypatch.setenv("ORIENTIA_CATALOGUE_DIR", "/chemin/absent")
+    assert gm.decisions_sans_objet(sans, refs) == set()
+    assert gm.decisions_sans_objet(avec, refs) == {TENNIS}
+
+
 @SANS_BASE
 def test_seul_ce_qui_est_relu_est_lisible():
     con = lecture(BASE)
@@ -188,7 +228,15 @@ def test_seul_ce_qui_est_relu_est_lisible():
     # et + 1 lien du CRPE vers professeur des écoles (B201, L10).
     # Vague métiers, L3 (Matteo 15603, règle + tirage de 20, 17/11) : + 279 liens licence pro validés (66 rejetés),
     # mesure du 17/11 sur la base VM base_vm4.
-    assert len(lus) == 597 + 211 + 590 + 315 + 110 + 1 + 279, len(lus)
+    # Catalogue 2026 (train 1) : les diplômes dont toutes les formations sont sorties du catalogue n'ont plus de nœud,
+    # donc plus de lien. Mesure du 17/11, base du train 1 989775fc3c26 contre base VM base_vm5 : 2 098 contre 2 103 ;
+    # les 5 liens ci-dessous, extraits par docs/metiers/vm/mesures/sortis_catalogue_2026.py, et toutes leurs formations
+    # (psup:4387, psup_app:44873, psup_app:48455, 48467, 48572, 49017, 49022) sont dans `ids_sortis` du catalogue 2026.
+    sortis = set()
+    if (gm.catalogue_de_la_base(con) or {}).get("annee") == "2026":
+        assert not SORTIS_CATALOGUE_2026 & lus
+        sortis = SORTIS_CATALOGUE_2026
+    assert len(lus) == 597 + 211 + 590 + 315 + 110 + 1 + 279 - len(sortis), len(lus)
     assert (gm.ETAPES["m2e_nsi"], "met:MET.51") in lus                   # L8 relue (11812)
     assert ("dn:licence:INFORMATIQUE", "met:MET.554") not in lus          # retiré (R1)
     assert (gm.ETAPES["doctorat"], "met:MET.880") in lus                  # L5 relue (11551)

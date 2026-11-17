@@ -1026,15 +1026,24 @@ def projection_des_vues(con: sqlite3.Connection) -> list[tuple]:
     return fautes
 
 
+def catalogue_de_la_base(con: sqlite3.Connection) -> dict | None:
+    """Catalogue demandé à la construction de cette base (`{"annee", "manifeste_sha256"}`), None sans catalogue."""
+    ligne = con.execute("SELECT valeur FROM meta WHERE cle = 'entrees'").fetchone()
+    return (json.loads(ligne[0]) if ligne else {}).get("catalogue")
+
+
 def decisions_sans_objet(con: sqlite3.Connection, refs) -> set:
     """Décisions de métier dont le diplôme n'a plus de nœud dans la base construite sur un catalogue demandé. Ce que
     la fonction vérifie : l'absence du nœud, et rien d'autre. Que cette absence vienne de la sortie de toutes ses
     formations est SUPPOSÉ ; vérifié à la main pour le seul cas du catalogue 2026 (DEJEPS tennis, seule formation
     psup_app:38851, sortie du catalogue, docs/catalogue/RAPPORT-repetition-2026.md). Chaque décision écartée est
-    écrite en alarme. Vide sans catalogue."""
-    from src.collect.session_catalogue import fiches_du_catalogue
-    cat = fiches_du_catalogue()
-    if not cat:
+    écrite en alarme. Vide sans catalogue.
+
+    Le catalogue se lit dans la base contrôlée (`meta.entrees.catalogue`, écrit par la construction avant ses
+    contrôles), pas dans l'environnement de celui qui la relit : le 17/11, la base du train 1 (989775fc3c26, construite
+    avec ORIENTIA_CATALOGUE=2026) était refusée par tests/test_metiers.py, lancé sans la variable, et acceptée par sa
+    propre passe de contrôle. Même base, même code, deux verdicts."""
+    if not catalogue_de_la_base(con):
         return set()
     presents = {r[0] for r in con.execute("SELECT noeud_id FROM noeud WHERE type_noeud = 'diplome_national'")}
     return {k for k in refs.decides if k[0] not in presents}
