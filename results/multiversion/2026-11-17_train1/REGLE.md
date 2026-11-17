@@ -58,4 +58,12 @@ Score d'un tour = somme des quatre critères (sur 20).
 
 ## 6. Code joué (rempli avant le premier tour)
 
+- Branche `feat/train-1`, commit 520fea3e (code et corpus du banc ; cette section est commitée juste après, sans toucher
+  `src/`). `src_v2_sha` b1b84e41afe7 (relevé sur `git archive` de b123f887, `src/v2` inchangé depuis), prompt
+  b76f2e49189e, corpus 7f55d16cf496 (fiche « Comment je fonctionne » au compte du train, Matteo 15626, index recalculé).
+- Démarrage à blanc de la v2w, hors réseau, sur la base promue : vert (17/11).
+
 ## 7. Base promue (geste T-DERIVE)
+
+`~/projets/_orientai-ref/train1-2026-11-17/base_etape_c.sqlite` : fichier 22f16f78ce20, empreinte canonique d0a98214c9a7,
+34 895 formations, tous les contrôles verts. Bilan du geste : `docs/catalogue/train1/DERIVE-reference-2026-11-17.md`.
