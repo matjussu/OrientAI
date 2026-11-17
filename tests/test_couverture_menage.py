@@ -264,14 +264,14 @@ def test_c9_bts_cybersecurite(v2i):
     assert p[0].startswith("BTS cybersécurité, informatique et réseaux, électronique option A")
     # Lot prépas (B36) : le CS proposé comme proche dit ce qu'il est et son niveau de sortie.
     cs = [x for x in p if x.startswith("CS cybersécurité")]
-    assert len(cs) == 1 and "niveau de sortie : bac + 1" in cs[0], p
+    assert len(cs) == 1 and "années d'études après le bac : 1 an" in cs[0], p
     assert len(p) <= 5
 
 
 def test_c9_bts_sno(v2i):
     premier = _proches(_refus(v2i, "BTS services numériques aux organisations"))[0]
     assert premier.startswith("CS services numériques aux organisations (certificat de spécialisation") and \
-        "niveau de sortie : bac + 1" in premier, premier
+        "années d'études après le bac : 1 an" in premier, premier
 
 
 def test_c9_niveau_toujours_dit(v2i):

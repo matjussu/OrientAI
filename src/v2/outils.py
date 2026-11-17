@@ -27,6 +27,16 @@ par mécanisme corrigé :
   la marque « même établissement » ou « autre établissement de la commune ».
 - `ligne_sans_type` (M6b, M6e, M6g) : la ligne de liste et l'en-tête de `comparer` sans la LAS, le bachelor, la
   spécialité, l'apprentissage, ni la marque des homonymes.
+- `master_formation_minimale` (M14) : le bloc des métiers par les masters compatibles d'une licence (src/v2/metiers.py)
+  dit « est la formation minimale » sans le niveau d'accès du métier ;
+- `chaines_hors_cible` (M10a, M10f) : la chaîne des écoles d'art servie au type « ecole_art », et les règles du travail
+  social servies à tous ses diplômes (src/v2/chaines_l4.py) ;
+- `las_compte_national` (M6a) : « Aucun PASS à cet endroit, mais 463 LAS » sans lieu résolu ;
+- `sante_ligatures_perdues` (M6a) : la normalisation du chemin santé perd « œ » (« Schœlcher » devient « schlcher ») ;
+- `intitule_exact_apres` (M6h) : à score égal, `trouver_formation` départage par id, l'intitulé exact après sa voisine ;
+- `duree_repartition` (M12b, M12c) : la ligne « Diplôme » rend la répartition nationale des durées et « niveau de sortie :
+  bac + 1 » pour les CS (src/v2/metiers.py) ;
+- `departement_none` (M20) : l'en-tête d'une fiche sans département écrit « <commune> (None) » (src/eval/format_d.py).
 
 Étape 5 (docs/cerveau/etape5/CONTRAT-etape5.md, choix E5-2 à E5-4), seulement quand `conversation=True` (version v2e5) :
 `mettre_a_jour_profil` prend le schéma `MettreAJourProfilE5`, enregistre ce qui est valide quand une valeur est refusée,
@@ -126,7 +136,7 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # Correctifs de l'éclaireur (RAPPORT.md du 10/10, D-1 à D-3).
              "sante_valeurs_partielles", "sante_kine_sans_exception", "sante_kine_sans_condition",
              "sante_regles_connaissance_absentes", "sante_kine_jointe_partout",
-             "sante_places_voie_seule", "non_selective_sans_definition",
+             "sante_places_voie_seule", "non_selective_sans_definition", "sante_point6_pass_seul",
              # B72 (ordre 2026-10-13-0836) : mots de discipline ignorés ; littéral non départagé avant l'enrichissement.
              "enrichissement_ignore", "litteral_apres",
              # B75 (ordre 2026-10-13-1117) : la table des sigles tirée de la base est ignorée.
@@ -161,7 +171,8 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              "grade_ignore", "grade_elargi",
              # Relecture de la prod (ordre 2026-11-17-2011) : un levier par mécanisme, voir la docstring du module.
              "suites_sans_onisep", "mention_master_exacte", "comparer_cout_sans_objet", "alternance_critere_tu",
-             "ligne_sans_type")
+             "ligne_sans_type", "departement_none", "master_formation_minimale", "chaines_hors_cible",
+             "las_compte_national", "sante_ligatures_perdues", "intitule_exact_apres", "duree_repartition")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -213,11 +224,15 @@ DESCRIPTION_TYPES_LP = (DESCRIPTION_TYPES_L4 + " ; « licence_pro » : licences 
 TYPES_PHRASE = {"pass": "PASS", "las": "LAS", "licence": "licences", "but": "BUT", "bts": "BTS",
                 "cpge": "prépas (CPGE)", "cupge": "prépas universitaires", "ifsi": "IFSI",
                 "diplome_sante": "diplômes paramédicaux", "ecole_ingenieur": "écoles d'ingénieurs",
-                "titre_pro": "titres professionnels", "cs": "certificats de spécialisation", "dcg": "DCG",
+                "titre_pro": "formations professionnelles (titres et certifications)", "cs": "certificats de spécialisation",
+                "dcg": "DCG",
                 "efts": "diplômes du travail social", "deust": "DEUST", "dn_made": "DN MADE",
                 "dna": "diplômes nationaux d'art (DNA)", "ecole_art": "écoles supérieures d'art", "bpjeps": "BPJEPS",
                 "dejeps": "DEJEPS", "iep": "IEP (Sciences Po)", "fcil": "FCIL", "dsp": "DSP",
                 "licence_pro": "licences professionnelles"}
+# M6d (relecture de la prod) : « titres professionnels » nommait un type qui en compte 274 sur 647 ; le reste sont des
+# certifications d'écoles et 4 DEUST (mesure du 17/11, relecture-prod/M6.md). Le libellé ne dit plus « titre
+# professionnel ». « inscrits au RNCP », proposé par le rapport, n'est pas repris : non mesuré fiche par fiche.
 # B29, lot ménage (go de Matteo 11950) : types de la base que le filtre `types` n'admet pas, chacun avec sa raison. Les
 # énumérations restent déclarées (le catalogue du modèle ne bouge pas à l'octet) ; c'est l'ouverture qui vérifie
 # qu'elles suivent la base (verifier_types). Mesure du 09/10 sur 943d7a1d9d2d : 13 types stockés = 11 filtrables + ces 2.
@@ -807,7 +822,7 @@ def texte_licence_pro(texte: str) -> str | None:
 
 
 def normaliser(texte: str) -> str:
-    s = (texte or "").replace("œ", "oe").replace("Œ", "OE").lower()
+    s = (texte or "").replace("œ", "oe").replace("Œ", "OE").replace("æ", "ae").replace("Æ", "AE").lower()
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii")
     s = re.sub(r"\b(?:[a-z]\.){2,}[a-z]?\.?", lambda m: m.group(0).replace(".", ""), s)  # I.U.T. -> iut
     s = re.sub(r"[^a-z0-9]+", " ", s)
@@ -1783,7 +1798,7 @@ class Outils:
         cle = cl.cle_de_fiche(f)
         if cle is None:
             return None
-        texte, meta, valeurs = cl.chaine(cle, f"[{f['id']}] {f['intitule']}")
+        texte, meta, valeurs = cl.chaine(cle, f"[{f['id']}] {f['intitule']}", fiche=f)
         return Resultat(texte=texte, valeurs=valeurs, meta=meta)
 
     @staticmethod
@@ -2427,7 +2442,15 @@ class Outils:
                     par_enrichi.add(f["id"])
         # B72 : à score égal, une correspondance littérale passe avant une correspondance par un mot de discipline.
         apres = sabotage() != "litteral_apres"
-        cands.sort(key=lambda x: (-x[0], apres and x[1]["id"] in par_enrichi, x[3], x[1]["id"]))
+        # M6h (relecture de la prod) : à score égal, une fiche dont l'intitulé n'a aucun mot hors du texte demandé passe
+        # devant une voisine qui contient tous ses mots et d'autres (« Educateur Spécialisé » derrière « Educateur
+        # Technique Spécialisé », départagés par id). Mesure du 17/11 (relecture-prod/M6.md) : 1 000 fiches pas en tête
+        # d'une recherche par leur intitulé exact et leur commune ; 11 sur 1 500 tirées absentes des fiches montrées, le
+        # groupe d'égalité étant coupé par id. Levier `intitule_exact_apres`.
+        exact = sabotage() != "intitule_exact_apres"
+        mots_demandes = set(normaliser(p.texte).split())
+        cands.sort(key=lambda x: (-x[0], apres and x[1]["id"] in par_enrichi,
+                                  exact and not set(x[1]["intitule_norm"].split()) <= mots_demandes, x[3], x[1]["id"]))
         groupe = sum(1 for c in cands if cands and c[0] == cands[0][0])
         n = groupe if CANDIDATS < groupe <= GROUPE_MAX and sabotage() != "ex_aequo_coupes" else CANDIDATS
         garde = cands[:n]
@@ -2442,7 +2465,8 @@ class Outils:
             etabs = sorted({f["etablissement"] for f in self.index})
             proches = difflib.get_close_matches(p.texte, etabs, n=5, cutoff=0.3)
             return self._avec_cs_voisins(
-                Resultat(texte=(sante[2] + "\n" if sante else "") + self._las_sur_place(sante, distance)
+                Resultat(texte=(sante[2] + "\n" if sante else "") + self._las_sur_place(sante, distance,
+                                                                                    lieu=codes is not None)
                          + f"aucune formation ne correspond à {p.texte!r} ; établissements proches : {proches}. "
                          + self.perimetre_vide, meta=meta), p.types, None, p.texte, voisins)
         # B23, correctif 1 (go de Matteo 11860) : une recherche tronquée ne dit plus son nombre de candidats. Il compte
@@ -2490,11 +2514,17 @@ class Outils:
         pleins = {self.paysage_de[f["id"]] for s, f, _, _ in garde if s >= 1.0 and f["id"] in self.paysage_de}
         return sorted((f for s, f in hors if s >= 1.0 and self.paysage_de[f["id"]] in pleins), key=lambda f: f["id"])
 
-    def _las_sur_place(self, sante, distance) -> str:
+    def _las_sur_place(self, sante, distance, lieu: bool = True) -> str:
         """Lot PASS/LAS : un PASS cherché là où il n'y en a pas, mais où il y a des LAS (Poitiers, Strasbourg : leurs
-        universités n'ont que des LAS). Archive F-HSAN-09 (v2f) : le modèle ne savait pas si Poitiers avait un PASS."""
+        universités n'ont que des LAS). Archive F-HSAN-09 (v2f) : le modèle ne savait pas si Poitiers avait un PASS.
+        M6a (relecture de la prod) : sans commune en paramètre, `distance` vaut 0 pour toute fiche et le compte était
+        celui des 463 LAS de France, écrit « à cet endroit » (« PASS à Poitiers », mesure du 17/11). Le compte n'est dit
+        que pour un lieu résolu. Levier `las_compte_national`."""
         if not sante or sante[0] != ["pass"]:
             return ""
+        if not lieu and sabotage() != "las_compte_national":
+            return ("Aucun PASS ne correspond à cette recherche ; des LAS (licences avec accès santé) peuvent exister au "
+                    "même endroit : la même recherche avec « LAS », et la commune en paramètre pour un compte sur place.\n")
         n = sum(1 for f in self.index if f["type"] == "las" and distance(f) is not None)
         return (f"Aucun PASS à cet endroit, mais {n} LAS (licences avec accès santé) : la même recherche avec « LAS ».\n"
                 if n else "")

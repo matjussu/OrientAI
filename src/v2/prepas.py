@@ -47,6 +47,13 @@ LIBELLE_A_REPRENDRE = ("Libellé à reprendre : « la [2e année] prépare aux c
 BORNES = "l'an passé (2025), au niveau national, tous lycées confondus, parmi ceux qui ont intégré via SCEI"
 HORS_LOT = ("La chaîne de cette voie n'est pas encore relue dans ma base (sont relues : MPSI et MP2I, et les CUPGE "
             "par leur fiche).")
+# M10d (relecture de la prod) : la phrase d'avant était du jargon de relecture (« relue dans ma base ») ; celle-ci est
+# écrite pour l'élève. Les voies bio et techno (BCPST, TB, TPC : 68 fiches) n'ont aucune 2e année MP, MPI ou PSI : les
+# classes étoilées « (MP*, MPI*, PSI*…) » ne leur sont plus servies (mesure du 17/11, relecture-prod/M10.md). Levier
+# `prepa_generique_partout` : la phrase et les classes étoilées d'avant.
+HORS_LOT_ELEVE = ("Je n'ai pas encore le détail de la suite de cette voie (2e année et concours qui lui sont propres) ; "
+                  "je l'ai pour MPSI et MP2I, et pour les CUPGE par leur fiche.")
+VOIES_SANS_ETOILE = frozenset({"BCPST", "TB", "TPC"})
 # Un CUPGE est un parcours de licence d'université : la phrase des CPGE (« ne délivre pas de diplôme ») n'y est pas établie.
 PHRASE_CUPGE = ("Un CUPGE est un parcours d'université qui prépare aux grandes écoles ; ce qu'il prépare dépend de "
                 "l'université, et aucun métier n'est relié à ce parcours dans ma base.")
@@ -280,16 +287,18 @@ def chaine(voie: str, fid: str | None = None, fiche: dict | None = None,
         fils = []
         voies = " ; ".join(f"{v} -> {', '.join(x['deuxiemes_annees'])}" for v, x in CHAINE["arrete"]["voies"].items())
         if fiche:
-            lignes.append(f"1. Voie de cette fiche : {fiche.get('filiere') or '?'}. {HORS_LOT}")
+            hors = HORS_LOT if sabotage() == "prepa_generique_partout" else HORS_LOT_ELEVE
+            lignes.append(f"1. Voie de cette fiche : {fiche.get('filiere') or '?'}. {hors}")
         else:
             lignes.append(f"1. La suite dépend de la voie de 1re année. Voies relues ici : {voies} (arrêté du "
                           "10/02/1995, art. 2) ; les autres voies ne sont pas encore relues dans ma base.")
-    et = CHAINE["arrete"]["etoile"]
-    e = _enr("arrete1995|etoile", "classes_etoilees", "arrete_1995", et["phrase"])
-    enrs[e["id"]] = e
-    lignes.append(f"   Classes étoilées (MP*, MPI*, PSI*…) [[{e['id']}]] : l'arrêté les nomme « affectées d'une étoile "
-                  "(*) », avec les mêmes horaires. Comment on y entre, et ce qu'elles changent aux concours : non dit "
-                  "par ces sources.")
+    if not (fiche and fiche.get("filiere") in VOIES_SANS_ETOILE and sabotage() != "prepa_generique_partout"):
+        et = CHAINE["arrete"]["etoile"]
+        e = _enr("arrete1995|etoile", "classes_etoilees", "arrete_1995", et["phrase"])
+        enrs[e["id"]] = e
+        lignes.append(f"   Classes étoilées (MP*, MPI*, PSI*…) [[{e['id']}]] : l'arrêté les nomme « affectées d'une "
+                      "étoile (*) », avec les mêmes horaires. Comment on y entre, et ce qu'elles changent aux concours : "
+                      "non dit par ces sources.")
     if fid and fid in CHAINE["lycees"]["fiches"]:
         ly = CHAINE["lycees"]["fiches"][fid]
         e = _enr(f"mesr2025|{fid}", "deuxieme_annee_sur_place", "mesr_cpge",

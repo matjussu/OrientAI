@@ -132,7 +132,7 @@ def test_sortie_d_une_licence_dit_le_total_des_masters(rejeu, monkeypatch):
     # (relectures 13645 : métiers des masters neufs).
     # Train P2 (B232) : sortie regroupée par famille ROME ; B272 (29/10) y remet le total, perdu par le regroupement.
     # Base P2 (7bcdbbe0b031, 29/10) : 25 et 11 inchangés, et `suites` rend aussi « 25 mentions de master compatibles ».
-    attendu = mt.V06_FAMILLES_TOTAL.format(n=25, k=11)
+    attendu = mt.V06_FAMILLES_TOTAL_M14.format(n=25, k=11)   # M14, relecture de la prod
     assert attendu in r.texte and mt.V06_SUITES not in r.texte
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "liste_complete")
     r = rejeu.outils.executer("metiers", json.dumps(args), EtatConversation())

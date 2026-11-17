@@ -28,7 +28,9 @@ LEVIERS = ("sante_metiers", "sante_filiere_en_trop", "sante_sans_pour_qui", "san
            "sante_deux_ans_redoublement", "sante_national_altere", "sante_acces_ignore", "sante_valeurs_partielles",
            "sante_kine_sans_exception", "sante_kine_sans_condition", "sante_regles_connaissance_absentes",
            "sante_kine_jointe_partout", "sante_places_voie_seule",
-           "non_selective_sans_definition")
+           "non_selective_sans_definition",
+           # M10e (relecture de la prod) : le point 6 de la PASS servi à la LAS.
+           "sante_point6_pass_seul")
 
 
 def sabotage() -> str | None:
@@ -48,7 +50,13 @@ LYCEENS = {"seconde", "premiere", "terminale"}
 
 
 def _norme(texte: str | None) -> str:
-    s = unicodedata.normalize("NFKD", (texte or "").lower()).encode("ascii", "ignore").decode("ascii")
+    """M6a (relecture de la prod) : « œ » et « æ » deviennent « oe » et « ae », comme dans `outils.normaliser` et
+    `communes.cle_nom` ; NFKD seul les effaçait (« Schœlcher » -> « schlcher » : 31 PASS et LAS de Schœlcher et de
+    Vandœuvre introuvables par une demande santé, mesure du 17/11). Levier `sante_ligatures_perdues`."""
+    t = (texte or "").lower()
+    if sabotage() != "sante_ligatures_perdues":
+        t = t.replace("œ", "oe").replace("æ", "ae")
+    s = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode("ascii")
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9]+", " ", s)).strip()
 
 
@@ -377,10 +385,23 @@ def chaine(fid: str | None = None, fiche: dict | None = None, voie: str | None =
         dev = n["devenir"]
         i_dev = _enr(enrs, "sies|devenir", "devenir_national", "sies", " ".join(dev["citations"]))
         _val_citation(valeurs, dev["citations"][0], i_dev, "sies.citation.devenir", dev["portee"])
-        lignes.append(f"6. Si on n'est pas admis : après un PASS validé, l'université propose une poursuite en LAS dans "
-                      f"la mention suivie (celle de la mineure), sous réserve de places [[{ids['poursuite_apres_pass']}]] ; "
-                      f"une 1re année non validée ne se redouble pas en PASS (réorientation, sans candidature à l'issue) "
-                      f"[[{ids['pas_de_redoublement_pass']}]] ; une 1re année validée ouvre aussi des formations "
+        pass_ = (f"après un PASS validé, l'université propose une poursuite en LAS dans la mention suivie (celle de la "
+                 f"mineure), sous réserve de places [[{ids['poursuite_apres_pass']}]] ; une 1re année non validée ne se "
+                 f"redouble pas en PASS (réorientation, sans candidature à l'issue) [[{ids['pas_de_redoublement_pass']}]]")
+        # M10e (relecture de la prod) : la conception prévoyait la branche LAS (CONCEPTION-lot-pass-las.md, maillon 6 :
+        # « la licence continue, 2e chance en L2 ou L3 ») ; le code servait le texte du PASS aux 463 LAS, alors que la
+        # règle citée (R631-1) ouvre le redoublement de la LAS dans sa mention.
+        las_ = (f"après une LAS validée, les études continuent dans la licence (2e année) [[{regle('las')}]], et une "
+                f"seconde candidature reste possible avec au moins 60 crédits de plus [[{regle('deux_candidatures')}]] ; "
+                f"une 1re année de LAS non validée peut se redoubler dans la mention de licence, sans crédits de santé et "
+                f"sans candidature à l'issue [[{ids['pas_de_redoublement_pass']}]]")
+        if sabotage() == "sante_point6_pass_seul" or voies == ["PASS"]:
+            cas = pass_
+        elif voies == ["LAS"]:
+            cas = las_
+        else:
+            cas = f"pour un PASS, {pass_} ; pour une LAS, {las_}"
+        lignes.append(f"6. Si on n'est pas admis : {cas} ; une 1re année validée ouvre aussi des formations "
                       f"paramédicales, sauf la kinésithérapie [[{ids['auxiliaire_medical']}]]. Observé ({dev['portee']}) "
                       f"[[{i_dev}]] : « {dev['citations'][0]} »")
     # 7. après l'admission

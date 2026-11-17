@@ -323,7 +323,7 @@ def test_licence_maths_sortie_bornee_et_famille_complete(monkeypatch, sabotage):
     assert 2 <= len(familles) <= 9
     code = familles[0].split(", code ")[1].split(")")[0]
     f = outils.executer("metiers", {"mention": "licence Mathématiques", "famille": code}, EtatConversation())
-    assert f.erreur is None and mt.V06_FAMILLE_TETE.split("{")[0] in f.texte
+    assert f.erreur is None and mt.V06_FAMILLE_TETE_M14.split("{")[0] in f.texte
     cites = {i for i in re.findall(r"\[\[(m-[0-9a-f]+)\]\]", f.texte)}
     assert cites and cites <= set(f.meta["enregistrements"])              # chaque métier rendu est citable
 

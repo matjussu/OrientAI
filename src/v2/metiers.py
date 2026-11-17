@@ -1406,8 +1406,29 @@ def _ce_qu_est(con, noeud: str) -> str:
     def dire(v) -> str:
         return v if isinstance(v, str) else ", ".join(f"{x['valeur']} ({x['actions']} formation{'s' * (x['actions'] > 1)})"
                                                       for x in v)
-    morceaux = [dire(a["type"]), dire(a["nature"]), f"niveau de sortie : {dire(a['niveau_sortie'])}",
-                f"durée : {dire(a['duree'])}", "Onisep, Idéo-Actions"]
+    if _sabotage_outils() == "duree_repartition":
+        morceaux = [dire(a["type"]), dire(a["nature"]), f"niveau de sortie : {dire(a['niveau_sortie'])}",
+                    f"durée : {dire(a['duree'])}", "Onisep, Idéo-Actions"]
+        return f" ({' ; '.join(morceaux)})"
+    # M12b et M12c (relecture de la prod) : la répartition nationale « 3 ans (75 formations), 2 ans (2 formations) » était
+    # posée sur 4 896 fiches comme leur durée ; la durée la plus fréquente est rendue, et l'existence d'autres durées dite
+    # sans compte. Les CS lisaient « niveau de sortie : bac + 1 » comme un diplôme au-dessus du bac (619 fiches) : pour
+    # eux, ce champ Onisep se dit en années d'études après le bac (mesure du 17/11, relecture-prod/M12.md). Levier
+    # `duree_repartition`.
+    duree = a["duree"]
+    if isinstance(duree, list):
+        habituelle = max(duree, key=lambda x: (x["actions"], x["valeur"]))["valeur"]
+        duree = (f"durée habituelle : {habituelle} (la plus fréquente ; quelques formations de ce diplôme ont une autre "
+                 "durée)" if len(duree) > 1 else f"durée : {habituelle}")
+    else:
+        duree = f"durée : {duree}"
+    niveau = dire(a["niveau_sortie"])
+    ans = re.fullmatch(r"bac \+ (\d+)", niveau or "")
+    if noeud.startswith("dn:cs:") and ans:
+        niveau = f"années d'études après le bac : {ans.group(1)} an{'s' if int(ans.group(1)) > 1 else ''}"
+    else:
+        niveau = f"niveau de sortie : {niveau}"
+    morceaux = [dire(a["type"]), dire(a["nature"]), niveau, duree, "Onisep, Idéo-Actions"]
     return f" ({' ; '.join(morceaux)})"
 
 
@@ -1438,6 +1459,26 @@ V06_FAMILLES_TOTAL = ("Masters compatibles avec cette licence (MESR, arrêté du
 V06_FAMILLE_TETE = ("Métiers de la famille « {libelle} » dont un master compatible avec cette licence (MESR, arrêté du "
                     "29/06/2026) est la formation minimale (Onisep), chacun avec les masters qui y mènent :")
 V06_FAMILLES_FIN = "Pour la liste complète d'une famille : metiers avec la même mention et `famille` (code : {codes})."
+# M14 (relecture de la prod, arbitrage de Jarvis du 17/11 : formulation seule) : le champ Onisep « formations minimales
+# requises » liste toutes les formations d'accès d'un métier, de bac + 2 à bac + 5. Sur 907 liens master vers métier,
+# 228 mènent à un métier d'accès sous bac + 5 (86 bac + 2, 135 bac + 3, 7 bac + 4), exposés sur 2 960 licences (mesure
+# du 17/11, relecture-prod/M14.md) : « le master est la formation minimale de chef de rayon » contredit la source, qui
+# dit bac + 2. Les phrases du bloc ne disent plus « est la formation minimale », et chaque métier porte son niveau
+# d'accès. Levier : `master_formation_minimale` (les phrases d'avant, sans niveau).
+V06_FAMILLES_M14 = ("Métiers pour lesquels l'Onisep cite un master compatible avec cette licence (MESR, arrêté du "
+                    "29/06/2026) parmi les formations d'accès : {n} métiers par {k} masters des sources de Clairière, en "
+                    "{g} familles (grands domaines du ROME, France Travail) ; chaque métier avec son niveau d'accès selon "
+                    "l'Onisep et un master qui y mène :")
+V06_FAMILLES_TOTAL_M14 = ("Masters compatibles avec cette licence (MESR, arrêté du 29/06/2026) : {n} dans les sources de "
+                          "Clairière, tous dans l'outil suites ; l'Onisep cite {k} d'entre eux parmi les formations d'accès "
+                          "des métiers ci-dessous.")
+V06_FAMILLE_TETE_M14 = ("Métiers de la famille « {libelle} » pour lesquels l'Onisep cite un master compatible avec cette "
+                        "licence (MESR, arrêté du 29/06/2026) parmi les formations d'accès, chacun avec son niveau d'accès "
+                        "selon l'Onisep et les masters qui y mènent :")
+
+
+def _m14() -> bool:
+    return _sabotage_outils() != "master_formation_minimale"
 
 
 def _sabotage_outils() -> str | None:
@@ -1473,18 +1514,21 @@ def _bloc_familles(con, men: str, avec_metiers: list, directs: set[str], enrs: d
     def couple(m: str, s: str) -> str:
         c, e = _compat(con, men, s), _lien_metier(con, s, m)
         enrs[c["id"]], enrs[e["id"]] = c, e
-        return f"{_ligne(e)} {noms[m]} par le master « {lib_master[s]} » {_ligne(c)}"
+        niveau = _niveau(con, m) if _m14() else None
+        niveau = f" (niveau d'accès : {niveau})" if niveau else ""
+        return (f"{_ligne(e)} {noms[m]}{niveau} par le master "
+                f"« {lib_master[s]} » {_ligne(c)}")
 
     if famille:
         if famille not in groupes:
             return [f"Aucun métier de la famille {famille!r} par les masters compatibles ; familles présentes : "
                     + ", ".join(f"{k} ({libelle[k]})" for k in sorted(groupes))]
-        lignes = [V06_FAMILLE_TETE.format(libelle=libelle[famille])]
+        lignes = [(V06_FAMILLE_TETE_M14 if _m14() else V06_FAMILLE_TETE).format(libelle=libelle[famille])]
         for m in groupes[famille]:
             lignes.append("- " + " ; ".join(couple(m, s) for s in sorted(par_metier[m], key=lambda s: lib_master[s])))
         return lignes
     ordre = sorted(groupes, key=lambda k: (-len(groupes[k]), libelle[k]))
-    lignes = [V06_FAMILLES.format(n=len(par_metier), k=len(avec_metiers), g=len(groupes))]
+    lignes = [(V06_FAMILLES_M14 if _m14() else V06_FAMILLES).format(n=len(par_metier), k=len(avec_metiers), g=len(groupes))]
     for k in ordre:
         reps = groupes[k][:REPRESENTANTS]
         reste = len(groupes[k]) - len(reps)
@@ -1558,7 +1602,8 @@ def depuis_formation_v06(con, par_id: dict, fid: str | None, mention: str | None
                 lignes.append(f"- {_ligne(e)} {lm}" + _parenthese(niveau and NIVEAU_METIER.format(niveau=niveau)))
         if avec_metiers and (regroupe or famille) and _sabotage_outils() != "metiers_non_regroupes":
             if not famille and len(avec_metiers) < len(suites) and _sabotage() != "liste_complete":
-                lignes.append(V06_FAMILLES_TOTAL.format(n=len(suites), k=len(avec_metiers)))
+                lignes.append((V06_FAMILLES_TOTAL_M14 if _m14() else V06_FAMILLES_TOTAL).format(n=len(suites),
+                                                                                              k=len(avec_metiers)))
             lignes += _bloc_familles(con, men, avec_metiers, {m for m, _ in directs}, enrs, famille)
         elif avec_metiers:
             lignes.append(V06_SUITES_COMPTE.format(n=len(suites), k=len(avec_metiers))

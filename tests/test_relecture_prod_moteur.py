@@ -220,3 +220,118 @@ def test_m6_homonymes_sans_difference_en_base_le_disent(o, sabote):
 def test_m6_levier_rend_la_ligne_nue_et_rougit(o, sabote):
     sabote("ligne_sans_type")
     assert not _temoin_m6(o)
+
+
+# ── M20 et M6d ────────────────────────────────────────────────────────────────────────────────────────────────────────
+def test_m20_pas_de_none_dans_l_en_tete(o, sabote):
+    """8 283 fiches (masters, site d'université) n'ont pas de département : « Paris (None) »."""
+    t = o.executer("lire_fiche", {"id": "mm:0900820SV72L"}).texte
+    assert "(None)" not in t and "| Paris" in t
+    sabote("departement_none")
+    assert "Paris (None)" in o.executer("lire_fiche", {"id": "mm:0900820SV72L"}).texte
+
+
+def test_m6d_le_type_titre_pro_ne_dit_plus_titres_professionnels():
+    """Libellé seul : garantie structurelle (une table), vérifiée par la valeur, sans levier."""
+    from src.api.clairiere import TYPES_SINGULIER
+    from src.v2.outils import TYPES_PHRASE
+    assert "titres professionnels" not in TYPES_PHRASE["titre_pro"]
+    assert TYPES_PHRASE["titre_pro"].startswith("formations professionnelles")
+    assert TYPES_SINGULIER["titre_pro"] == "formation professionnelle"
+
+
+# ── M14 : le bloc des métiers par les masters ne dit plus « formation minimale » ──────────────────────────────────────
+def _temoin_m14(o) -> bool:
+    t = o.executer("metiers", {"mention": "licence Economie et gestion"}).texte
+    return ("est la formation minimale" not in t and "(niveau d'accès : bac + 3) par le master" in t
+            and "parmi les formations d'accès" in t)
+
+
+def test_m14_niveau_d_acces_et_formulation(o, sabote):
+    assert _temoin_m14(o)
+
+
+def test_m14_levier_rend_formation_minimale_et_rougit(o, sabote):
+    sabote("master_formation_minimale")
+    assert not _temoin_m14(o)
+    assert "est la formation minimale" in o.executer("metiers", {"mention": "licence Economie et gestion"}).texte
+
+
+# ── M10 : chaînes servies hors de leur cible ──────────────────────────────────────────────────────────────────────────
+def _temoin_m10(o) -> bool:
+    """a : psup:26163 (école d'art privée) recevait « le DNSEP confère le grade de master » ; f : un EJE (psup:23430)
+    recevait la durée de l'éducateur spécialisé ; e : une LAS (psup:26861) recevait « ne se redouble pas en PASS » ;
+    d : une BCPST (psup:10045) recevait les classes étoilées MP*, MPI*, PSI*."""
+    art = o.executer("lire_fiche", {"id": "psup:26163"}).texte + o.executer("suites", {"id": "psup:26163"}).texte
+    eje = o.executer("suites", {"id": "psup:23430"}).texte
+    las = next(l for l in o.executer("suites", {"id": "psup:26861"}).texte.splitlines() if l.startswith("6."))
+    bcpst = o.executer("suites", {"id": "psup:10045"}).texte
+    return ("grade de master" not in art and "Éducateur spécialisé : six semestres" not in eje
+            and "après une LAS validée" in las and "ne se redouble pas en PASS" not in las
+            and "MP*" not in bcpst and "relue dans ma base" not in bcpst)
+
+
+def test_m10_chaines_dans_leur_cible(o, sabote):
+    assert _temoin_m10(o)
+    es = o.executer("suites", {"id": "psup:23429"}).texte
+    assert "Éducateur spécialisé : six semestres" in es and "Les cinq diplômes d'État" in es
+    assert "Note de lecture" not in es
+    assert "MP*" in o.executer("suites", {"mention": "MPSI"}).texte
+    both = o.executer("suites", {"mention": "PASS ou LAS"}).texte
+    assert "pour un PASS, après un PASS validé" in both and "pour une LAS, après une LAS validée" in both
+
+
+@pytest.mark.parametrize("levier", ["chaines_hors_cible", "sante_point6_pass_seul", "prepa_generique_partout"])
+def test_m10_leviers_rougissent(o, sabote, levier):
+    sabote(levier)
+    assert not _temoin_m10(o)
+
+
+# ── M6a : « œ » dans le chemin santé ; compte des LAS sans lieu ───────────────────────────────────────────────────────
+def _temoin_m6a(o) -> bool:
+    scho = o.executer("trouver_formation", {"texte": "PASS à Schœlcher"}).texte
+    poit = o.executer("trouver_formation", {"texte": "PASS à Poitiers"}).texte
+    return "[psup:26823]" in scho and "463 LAS" not in poit and "à cet endroit" not in poit
+
+
+def test_m6a_schoelcher_et_compte_local(o, sabote):
+    assert _temoin_m6a(o)
+    t = o.executer("trouver_formation", {"texte": "PASS", "commune": "Poitiers"}).texte
+    assert "Aucun PASS à cet endroit, mais 13 LAS" in t
+
+
+@pytest.mark.parametrize("levier", ["las_compte_national", "sante_ligatures_perdues"])
+def test_m6a_leviers_rougissent(o, sabote, levier):
+    sabote(levier)
+    assert not _temoin_m6a(o)
+
+
+# ── M6h : l'intitulé exact passe devant sa voisine au même score ─────────────────────────────────────────────────────
+def _premier(o, texte: str, commune: str) -> str:
+    import re
+    t = o.executer("trouver_formation", {"texte": texte, "commune": commune}).texte
+    return re.findall(r"^- \[([^\]]+)\]", t, re.M)[0]
+
+
+def test_m6h_intitule_exact_en_tete(o, sabote):
+    """G4-12 : psup_app:23706 (Educateur Technique Spécialisé) passait devant psup_app:23708, l'intitulé exact.
+    Rejeu du tirage de la mesure (1 500 fiches, graine 20261118) : 1 197 en tête sous le levier (chiffre du rapport),
+    1 240 corrigé (18/11)."""
+    assert _premier(o, "D.E Educateur Spécialisé - en apprentissage", "21231") == "psup_app:23708"
+    sabote("intitule_exact_apres")
+    assert _premier(o, "D.E Educateur Spécialisé - en apprentissage", "21231") == "psup_app:23706"
+
+
+# ── M12b, M12c : la ligne « Diplôme » ─────────────────────────────────────────────────────────────────────────────────
+def _diplome(o, fid: str) -> str:
+    return next(l for l in o.executer("lire_fiche", {"id": fid}).texte.splitlines() if l.startswith("- Diplôme :"))
+
+
+def test_m12_duree_habituelle_et_cs(o, sabote):
+    """psup:33625 (CS SNO) : « niveau de sortie : bac + 1 ; durée : 1 an (32 formations), 2 ans (1 formation) »."""
+    t = _diplome(o, "psup:33625")
+    assert "durée habituelle : 1 an" in t and "(32 formations)" not in t and "bac + 1" not in t
+    assert "années d'études après le bac : 1 an" in t
+    assert "niveau de sortie : bac + 2 ; durée : 2 ans" in _diplome(o, "psup:9555")     # un seul cas : inchangé
+    sabote("duree_repartition")
+    assert "(32 formations)" in _diplome(o, "psup:33625")

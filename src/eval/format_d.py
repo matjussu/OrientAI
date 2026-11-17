@@ -117,7 +117,10 @@ class Formats:
         if specialite and specialite.lower() in form["intitule"].lower():
             specialite = None
         morceaux = [form["intitule"], specialite, form.get("etablissement"),
-                    f"{lieu.get('commune')} ({lieu.get('departement')})" if lieu.get("commune") else None,
+                    # M20 (relecture de la prod) : pas de « (None) » quand le département manque (8 283 fiches, 17/11).
+                    (f"{lieu.get('commune')} ({lieu.get('departement')})" if lieu.get("departement")
+                     or os.environ.get("ORIENTIA_SABOTAGE_V2") == "departement_none"
+                     else lieu.get("commune")) if lieu.get("commune") else None,
                     form.get("statut"), form.get("selectivite"),
                     "en apprentissage" if form.get("apprentissage") else None]
         lien = f" | fiche officielle : {form['lien_officiel']}" if form.get("lien_officiel") else ""
