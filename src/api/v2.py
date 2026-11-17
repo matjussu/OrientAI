@@ -261,7 +261,7 @@ ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "9cf685c8525a"}
 # T-DERIVE du 17/11, docs/catalogue/train1/DERIVE-reference-2026-11-17.md), canonique d0a98214c9a7 ; locale jusqu'au go
 # de Matteo pour le train (volume et ORIENTIA_BASE_C_PATH avec le déploiement, jamais avant).
 ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "b1b84e41afe7", "prompt_fichier_sha": "b76f2e49189e",
-               "corpus_sha": "0638f3ff19b4", "base_sha256": "22f16f78ce2055f86071599d69a689ef85d02a4f7ac1bda543c6d741ac3c479c"}
+               "corpus_sha": "7f55d16cf496", "base_sha256": "22f16f78ce2055f86071599d69a689ef85d02a4f7ac1bda543c6d741ac3c479c"}
 ATTENDU = ATTENDU_V2W   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
