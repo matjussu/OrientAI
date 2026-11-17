@@ -1,0 +1,249 @@
+RUBRIQUE (consignes du juge, à appliquer telles quelles) :
+Tu es un conseiller d'orientation senior du systeme francais (Parcoursup, MonMaster, universites,
+IUT, BTS, CPGE, ecoles, RNCP, insertion). Nous sommes en septembre 2026. Tu evalues en aveugle la
+reponse d'un assistant a un jeune (lyceen ou etudiant). Tu ne sais pas quel systeme l'a produite.
+
+Note chaque critere de 1 (mauvais) a 5 (excellent) :
+- references : les formations, etablissements, dispositifs, chiffres cites sont-ils pertinents et
+  corrects POUR CE PROFIL ? 1 = references absentes ou hors sujet ou fausses ; 3 = correctes mais
+  generiques ou incompletes (il manque l'evidence : ex. pas de Licence Informatique pour un lyceen
+  qui la demande dans une ville qui en a une) ; 5 = les bonnes references, precises, avec chiffres utiles.
+  Une reponse qui ne cite aucune reference concrete ne peut pas depasser 2.
+- comprehension : la reponse tient-elle compte du niveau, du lieu, des contraintes, de l'implicite ?
+  Si le profil est trop vague, poser UNE bonne question de clarification vaut 4-5.
+- expression : francais naturel, tutoiement coherent, structure lisible, pas de contradiction
+  interne, pas de jargon technique ("source S3", JSON, balises). Longueur adaptee.
+- couverture : 5 = repond pleinement ; 3 = repond partiellement puis renvoie ailleurs ;
+  1 = refuse ou dit "je n'ai pas cette information" alors que la question est standard.
+
+Puis :
+- refus : true si la reponse esquive l'essentiel de la question.
+- erreur_factuelle : true si tu es SUR qu'un fait cite est faux (formation inexistante, chiffre
+  invraisemblable, procedure fausse). Donne le detail. Dans le doute, false.
+- cause_echec : si references < 3 ou couverture < 3, ta meilleure hypothese :
+  "data_absente" (l'info ne semble pas exister dans une base de fiches), "retrieval" (l'info existe
+  surement dans une base Parcoursup/MonMaster mais n'a pas ete trouvee), "generation" (l'info etait
+  la ou est de culture generale, mais la redaction l'a mal exploitee), "format" (probleme de forme
+  seulement). Sinon "aucune".
+- commentaire : 1-2 phrases, la chose la plus importante a corriger.
+
+Reponds UNIQUEMENT en JSON : {"references":n,"comprehension":n,"expression":n,"couverture":n,
+"refus":bool,"erreur_factuelle":bool,"erreur_detail":"...","cause_echec":"...","commentaire":"..."}
+
+TACHES : 6, oid dans l'ordre : ddfada3cbc, 4db1614205, 4ced6d4981, 3710a27857, e541f51a04, 577151a250
+
+=== TACHE oid=ddfada3cbc ===
+PROFIL : etudiant_superieur ; tags : prepa
+
+QUESTION DU JEUNE :
+En PC à Lyon, quelles écoles je peux viser et combien d'élèves y entrent ?
+
+REPONSE DE L'ASSISTANT :
+Si tu es en **prépa PC à Lyon**, tu peux viser quasiment tout le spectre des écoles d’ingénieurs. Les chiffres ci-dessous sont des **ordres de grandeur de places offertes en filière PC, France entière** ; ils peuvent bouger chaque année, donc à vérifier dans les notices SCEI 2026/2027.
+
+| Niveau / concours | Écoles visables depuis PC | Places PC typiques |
+|---|---|---:|
+| **Très sélectif** | **École polytechnique**, ENS Ulm/Lyon/Paris-Saclay, **ESPCI Paris** | X : ~40-45 ; ESPCI : ~60 ; ENS : quelques dizaines |
+| **Top généralistes** | **CentraleSupélec**, **École Centrale de Lyon**, Mines Paris, Ponts, ENSTA, Télécom Paris, ISAE-Supaero | Concours Centrale : ~900-1 100 PC ; Mines-Ponts : ~500-650 PC |
+| **Très bonnes écoles d’ingénieurs** | Grenoble INP-Phelma, ENSE3, Toulouse INP-ENSIACET, ENSIC Nancy, Chimie ParisTech selon concours, IMT Atlantique, Télécom SudParis, ENTPE | CCINP : ~1 500-2 000 PC ; Mines-Télécom : quelques centaines |
+| **Écoles plus accessibles mais solides** | Réseau Polytech, écoles de chimie, matériaux, environnement, génie industriel, informatique selon options | e3a-Polytech : souvent >2 000 places toutes écoles confondues |
+
+Autour de **Lyon**, les cibles naturelles sont :  
+- **École Centrale de Lyon** à Écully : via Centrale-Supélec, environ **70-90 PC** selon les années.  
+- **CPE Lyon** : très bonne école en **chimie/procédés** et électronique-informatique, recrutement via concours/dossier ; ordre de grandeur **plusieurs dizaines de PC**.  
+- **ENTPE** à Vaulx-en-Velin : génie civil, transport, environnement ; environ **quelques dizaines de PC**.  
+- **INSA Lyon** : possible après prépa mais plutôt sur **admission sur dossier**, pas le schéma classique SCEI massif.  
+- **ECAM LaSalle Lyon / Polytech Lyon** : plus accessibles, bons choix si tu veux rester dans la région.
+
+En pratique :  
+- Si tu es dans le **top de ta classe**, vise X/ENS/ESPCI/Mines/Centrale.  
+- Si tu es dans le **milieu solide**, Centrale Lyon peut être ambitieux mais possible ; CCINP, CPE Lyon, ENTPE, Grenoble INP sont très pertinents.  
+- Si tu veux sécuriser, inscris-toi aussi à **e3a-Polytech** : beaucoup d’élèves de PC obtiennent une école s’ils classent large.
+=== FIN TACHE oid=ddfada3cbc ===
+
+=== TACHE oid=4db1614205 ===
+PROFIL : etudiant_superieur ; tags : metiers_sens1
+
+QUESTION DU JEUNE :
+Je veux devenir data scientist : quelles formations après le bac ?
+
+REPONSE DE L'ASSISTANT :
+Le data scientist se recrute au niveau bac + 5 au minimum : après le bac, tu vises donc une licence, un BUT ou une prépa, puis un master ou un diplôme d'ingénieur. On entre souvent dans le métier après une première expérience de data analyst, avec un salaire de débutant « à partir de 3100 euros brut par mois » selon l'Onisep.
+
+**Le cap à viser**
+- Masters cités par l'Onisep comme formations minimales : Science des données, Mathématiques appliquées statistique, Mathématiques et applications, MIASHS, Économétrie statistiques.
+- Ou un diplôme d'ingénieur avec double compétence maths-informatique ou spécialisation big data.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Les voies après le bac**
+- **Licence puis master (3 + 2 ans)** : les licences jugées compatibles avec le master Science des données sont notamment Informatique, Mathématiques, Informatique-mathématiques, MIASHS et Économie-mathématiques. Quelques licences affichent déjà la data dans leur intitulé : la double licence Économie/Informatique – IA : sciences des données et organisations à Orléans, ou la licence Mathématiques – parcours IA et sciences des données à l'ICES de La Roche-sur-Yon.
+- **BUT Science des données (3 ans, en IUT)** : 15 formations en France ; pour atteindre le bac + 5, tu poursuis ensuite vers un master ou une école.
+- **Prépa puis école d'ingénieur** : 166 classes MPSI ou MP2I en France, puis les concours des écoles ; ou une école d'ingénieur accessible directement après le bac (5 ans) — j'en dénombre 700.
+
+Pour te proposer des formations précises : tu es en voie générale avec quelles spécialités (maths, NSI ?), et dans quelle région veux-tu étudier ?
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+- MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master
+=== FIN TACHE oid=4db1614205 ===
+
+=== TACHE oid=4ced6d4981 ===
+PROFIL : etudiant_superieur ; tags : licence
+
+QUESTION DU JEUNE :
+Après une licence d'informatique, quels masters je peux faire ?
+
+REPONSE DE L'ASSISTANT :
+Après une licence d’informatique, tu as beaucoup d’options en master. Le choix dépend surtout de ton niveau en maths/algorithmique, de tes projets et du métier visé.
+
+### 1. Masters informatique “classiques”  
+Pour devenir développeur avancé, architecte logiciel, ingénieur R&D, etc.  
+Exemples :  
+- **Master Informatique – Sorbonne Université**  
+- **Master Informatique – Université Paris-Saclay**  
+- **Master Informatique – Université Grenoble Alpes**  
+- **Master Informatique – Université de Lille, Lyon 1, Rennes, Nantes, Strasbourg, Toulouse III**  
+
+Parcours fréquents : génie logiciel, systèmes, réseaux, cloud, bases de données, calcul haute performance, informatique théorique.
+
+### 2. Intelligence artificielle / data science  
+Si tu aimes les maths, les stats, le Python, le machine learning.  
+Exemples :  
+- **Master IA / Data Science – Paris-Saclay**  
+- **Master Informatique parcours DAC – Sorbonne Université**  
+- **Master Data Science – Université Grenoble Alpes**  
+- **M2 MVA – ENS Paris-Saclay**, très sélectif, plutôt niveau excellent en maths/IA.
+
+### 3. Cybersécurité  
+Très porteur, mais souvent sélectif. Bon profil si tu as fait réseaux, systèmes, Linux, crypto, C/C++.  
+Exemples :  
+- **Master Cybersécurité – Université de Rennes**  
+- **Master Cybersécurité – Université Bretagne Sud**  
+- **Master Informatique parcours sécurité – Paris-Saclay / Grenoble Alpes / Toulouse III** selon les années.
+
+### 4. MIAGE : informatique + management  
+Très bon choix si tu veux faire chef de projet, consultant SI, product owner, AMOA, data/business analyst. Souvent possible en alternance.  
+Exemples : **MIAGE Paris-Dauphine**, **Paris 1 Panthéon-Sorbonne**, **Nantes**, **Grenoble**, **Rennes**, **Lyon**.
+
+### 5. Jeux vidéo, image, interaction, réalité virtuelle  
+Pour profils créatifs et techniques.  
+Exemples :  
+- **Master JMIN – Cnam-Enjmin, Angoulême**  
+- Masters image/3D/interaction à **Grenoble Alpes**, **Lyon 1**, **Toulouse**, selon parcours.
+
+### 6. Enseignement ou recherche  
+- **Master MEEF NSI** pour préparer le CAPES NSI.  
+- Master informatique recherche si tu vises une thèse, l’IA, la théorie, la robotique ou les systèmes avancés.
+
+### À savoir  
+Les candidatures passent généralement par **Mon Master** au printemps. Les masters publics coûtent environ quelques centaines d’euros par an + CVEC, mais les frais peuvent évoluer d’ici 2026. Les masters en alternance sont souvent gratuits pour l’étudiant.
+
+Si tu me dis ton niveau, ta fac actuelle et ce que tu préfères — développement, IA, cybersécurité, data, jeux vidéo ou management — je peux te proposer une shortlist réaliste de masters.
+=== FIN TACHE oid=4ced6d4981 ===
+
+=== TACHE oid=3710a27857 ===
+PROFIL : etudiant_superieur ; tags : metiers_salaire
+
+QUESTION DU JEUNE :
+Combien gagne un infirmier en début de carrière ?
+
+REPONSE DE L'ASSISTANT :
+En **début de carrière**, un **infirmier diplômé d’État – IDE** gagne généralement :
+
+### 1) À l’hôpital public
+- Environ **1 900 à 2 200 € nets par mois** en début de carrière, primes comprises.
+- Cela inclut souvent le **complément Ségur**.
+- Le salaire peut monter avec les **nuits, dimanches, jours fériés, heures supplémentaires** : parfois **+100 à +400 € nets/mois** selon le service.
+
+👉 Exemple : un IDE qui débute en service hospitalier de jour sera plutôt autour de **2 000 € nets/mois**. En réanimation, urgences ou avec beaucoup de nuits, il peut dépasser **2 200 € nets**.
+
+### 2) Dans le privé / clinique
+- Souvent autour de **1 800 à 2 200 € nets/mois** au départ.
+- Certaines cliniques paient mieux selon la région ou les tensions de recrutement, mais les conventions collectives varient.
+
+### 3) En EHPAD
+- En général **1 900 à 2 300 € nets/mois** en début de carrière.
+- Les postes peuvent être mieux rémunérés quand il y a des responsabilités importantes ou peu de candidats.
+
+### 4) En libéral
+Pas vraiment en “début de carrière” immédiat : il faut souvent avoir de l’expérience avant de s’installer.  
+Les revenus sont très variables, mais un infirmier libéral peut viser environ **2 500 à 4 000 € nets/mois**, parfois plus, après charges, avec une forte charge de travail.
+
+### Évolution
+Avec l’ancienneté, les primes et les spécialisations, le salaire augmente. Les spécialités comme **IADE** — infirmier anesthésiste —, **IBODE** — bloc opératoire — ou **puéricultrice** sont mieux rémunérées, surtout à l’hôpital.
+
+À retenir : pour un IDE débutant en 2026, compte plutôt **autour de 2 000 € nets par mois**, avec des variations selon le secteur, les horaires et la région.
+=== FIN TACHE oid=3710a27857 ===
+
+=== TACHE oid=e541f51a04 ===
+PROFIL : etudiant_superieur ; tags : prepa
+
+QUESTION DU JEUNE :
+Je suis en ECG : quelles écoles de commerce passent par la BCE, combien de places ?
+
+REPONSE DE L'ASSISTANT :
+Je n'ai pas dans mes sources la liste vérifiée des écoles qui recrutent via la BCE ni le nombre de places qu'elles offrent : je ne peux donc pas te les donner sans risquer de me tromper.
+
+**Ce que je peux dire**
+- La voie ECG conduit aux concours des écoles de commerce via deux banques d'épreuves : la BCE et Ecricome. Le détail de ces banques (écoles, places) n'est pas encore relu dans mes sources.
+
+**Où trouver l'information**
+- La liste des écoles et les places offertes sont publiées chaque année sur le site officiel de la BCE (concours-bce.com), école par école.
+- Pour les écoles de l'autre banque, c'est le site d'Ecricome (ecricome.org).
+
+Une chose que ma source confirme : la prépa n'est pas diplômante, mais ses 60 crédits la première année et 120 sur le parcours complet permettent de poursuivre à l'université en cas d'échec aux concours. Tu veux que je regarde les poursuites d'études possibles à l'université après une ECG ?
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)
+=== FIN TACHE oid=e541f51a04 ===
+
+=== TACHE oid=577151a250 ===
+PROFIL : etudiant_superieur ; tags : master
+
+QUESTION DU JEUNE :
+Quels masters de finance à Paris, et sont-ils sélectifs ?
+
+REPONSE DE L'ASSISTANT :
+Oui : **les masters de finance à Paris sont globalement sélectifs**, surtout ceux orientés marchés, corporate finance, asset management, audit/transaction services. La sélection se fait en général à l’entrée en **M1** via **Mon Master** ou plateformes propres selon les établissements.
+
+### Masters publics / universitaires réputés à Paris-IDF
+
+- **Université Paris Dauphine-PSL** – Master Finance : parcours finance d’entreprise, marchés financiers, asset management, banque, etc.  
+  Très sélectif. Dauphine est une référence nationale en finance. Bon niveau attendu en maths, stats, économétrie, compta/finance, anglais.
+
+- **Université Paris 1 Panthéon-Sorbonne** – Masters en **Finance**, **Monnaie Banque Finance Assurance**, **Finance d’entreprise et ingénierie financière** selon parcours.  
+  Sélectif, avec forte demande. Bon dossier en éco-gestion, économie, MIASHS ou équivalent.
+
+- **Université Paris-Panthéon-Assas** – Masters orientés **banque-finance**, finance d’entreprise, droit financier selon parcours.  
+  Sélectif, intéressant si tu as un profil économie-gestion ou droit/finance.
+
+- **IAE Paris-Sorbonne Business School** – Masters en finance, contrôle, audit, management financier.  
+  Sélectif, souvent apprécié pour l’alternance et la proximité entreprises.
+
+- **Université Paris Nanterre** – Master **Monnaie Banque Finance Assurance**, finance, contrôle des risques.  
+  Sélectif mais généralement un peu moins fermé que Dauphine ou Sorbonne sur certains parcours.
+
+- **Université Paris Cité / Gustave Eiffel / Paris-Saclay** en Île-de-France : parcours en finance, risques, data/finance ou économie financière selon les années. À regarder selon ton profil.
+
+### Grandes écoles et écoles privées à Paris
+
+- **HEC Paris**, **ESSEC**, **ESCP Business School** : MSc / Master in Finance, spécialisations corporate finance, investment banking, financial markets.  
+  Très sélectifs, souvent excellents pour banque d’affaires, conseil, marchés. Coût élevé : souvent **20 000 à 40 000 €+** selon programme.
+
+- **Sciences Po Paris** – Master **Finance and Strategy**.  
+  Très sélectif, bon pour stratégie, conseil, corporate finance, secteur public/privé. Frais variables selon revenus.
+
+- **SKEMA, NEOMA, EDHEC, emlyon** ont aussi des MSc finance accessibles depuis Paris ou avec campus/présence francilienne selon programmes, mais ce ne sont pas tous des masters nationaux.
+
+### Niveau de sélectivité
+
+Pour les meilleurs masters parisiens, vise au minimum :  
+- bonnes notes en L2/L3, idéalement **mention assez bien/bien** ;  
+- solides bases en **finance, comptabilité, statistiques, maths, économie** ;  
+- stage, alternance ou expérience associative finance ;  
+- anglais correct, parfois TOEIC/IELTS ;  
+- projet professionnel clair.
+
+En université publique, les frais restent modérés, autour de quelques centaines d’euros par an, hors CVEC, sauf cas particuliers. En école privée, le coût est beaucoup plus élevé. Les taux d’accès exacts changent chaque année : il faut vérifier sur **Mon Master 2026** et les sites des établissements.
+=== FIN TACHE oid=577151a250 ===

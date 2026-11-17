@@ -82,7 +82,7 @@
   "insersup": {
     "chemin": "data/raw/insersup_diplomes_ensemble_2023_2024.csv",
     "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)",
-    "producteur": "MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), diplômés, promos 2023 et 2024",
+    "producteur": "MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), diplômés des promotions 2023 et 2024, dont lignes cumulées 2022-2023 et 2023-2024",
     "licence": "Licence Ouverte v2.0",
     "telecharge_le": "2026-09-23",
     "sha256": "4845bf46822621cfcec540c66a6dbabb96cb117510379f3a693ee2d5ddb9253e",
@@ -298,5 +298,25 @@
     "sha256": "72592af36ee42f997a78a50ec71644ac64714bd1ff04a3c86f75bf4bf37b1720",
     "octets": 15968175,
     "lignes": 25793
+  },
+  "sise_diplomes_2024_25": {
+    "chemin": "data/raw/sise_diplomes_2024_25.csv",
+    "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-principaux-diplomes-et-formations-prepares-etablissements-publics/exports/csv?delimiter=%3B&where=annee_universitaire%3D%222024-25%22%20and%20typ_diplome_lib%20in%20(%22Licence%20LMD%22%2C%22Licence%20professionnelle%22%2C%22Licence%20professionnelle%20en%202%20ou%203%20ans%22%2C%22Master%20LMD%22%2C%22Master%20enseignement%22)",
+    "producteur": "MESR (SIES), jeu fr-esr-principaux-diplomes-et-formations-prepares-etablissements-publics, année 2024-25 (licences, licences pro, masters)",
+    "licence": "Licence Ouverte v2.0",
+    "telecharge_le": "2026-11-16",
+    "sha256": "26fddfd9a27f6578ce80b5adc6439b9e561947372c3e0a1bc5872967e2be13cd",
+    "octets": 12138419,
+    "lignes": 13902
+  },
+  "onisep_ideo_fiches_formations": {
+    "chemin": "data/raw/onisep_ideo_fiches_formations.zip",
+    "url": "https://data.onisep.fr/api/v1/downloads/5fe07a9ecc960/5fe07a9ecc960.zip",
+    "producteur": "Onisep, Idéo-Fiches formations (XML du 21/10/2026), poursuites d'études nationales",
+    "licence": "ODbL",
+    "telecharge_le": "2026-11-16",
+    "sha256": "4fc73fba123e6593a9cc94d95a9325f2eee550e1e1270a7d002398586d4db2a3",
+    "octets": 1471067,
+    "lignes": 0
   }
 }

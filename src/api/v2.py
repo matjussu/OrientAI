@@ -253,8 +253,24 @@ ATTENDU_V2V = {**ATTENDU_V2T, "src_v2_sha": "9cf685c8525a"}
 # `src_v2_sha` relevé sur `git archive` de la tête de la PR (`docs/memoire/relever_v2w.py --arbre`) ; corpus du lot M4
 # (fiche « Comment je fonctionne » v2, B404, et calendrier Parcoursup 2027 en source officielle, B405 : 0638f3ff19b4,
 # index `page` recalculé le 14/11 pour 0,008764 USD, docs/memoire/mesures/index_m4.json).
-ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "cfd4c9b6fc26", "prompt_fichier_sha": "b76f2e49189e",
-               "corpus_sha": "0638f3ff19b4"}
+# Vague 2 (poursuites Onisep dans lire_fiche, GO de Jarvis du 16/11, ordre 2026-11-16-1340) : src_v2_sha 9f1fa1bbf3d4
+# (avant cfd4c9b6fc26 en prod) ; à merger avec le train 1, dans le même déploiement que la base, jamais avant.
+# Vague métiers (ordre 2026-11-16-2350, branche feat/vague-metiers, relevé sur git archive de 3e5064ef) : src_v2_sha
+# 6b0761a39a19 ; à merger avec le train 1 et sa base, jamais avant (la base VM fait lever KeyError à l'ancien moteur).
+# Train 1 (feat/train-1, 17/11) : src_v2_sha relevé sur git archive du code assemblé ; base du train promue (geste
+# T-DERIVE du 17/11, docs/catalogue/train1/DERIVE-reference-2026-11-17.md), canonique d0a98214c9a7, refaite après le
+# banc pour la seule raison des chiffres de page publique des nouvelles (décision de Jarvis du 17/11 ; diff : 7 024
+# raisons changées sur 878 fiches, tout le reste identique, docs/catalogue/train1/RAISON-nouvelles-2026-11-17.md) :
+# fichier 989775fc3c26, canonique fcf7540265c2 ; puis corrections de la revue des 20 fiches (Matteo 15637) : définition
+# des inscrits de licence pro dans la table champ (seule différence, avec l'empreinte de la table des champs dans meta),
+# fichier ed20697b9429, canonique 03cf2b976d58 ; src_v2_sha e84dba987b03 relevé sur git archive de c52f6cd8 (ligne
+# InserSup sans taux, accord). Puis tables tirées de la base recomptées (sigles, enrichissement, correspondance du lot 4,
+# 17/11) : src_v2_sha 370fa0340033 relevé sur git archive de 64670258 ; base refaite pour la seule entrée
+# references_metiers de meta, fichier 0cf2d76283bc, canonique inchangée 03cf2b976d58 ; lire_fiche identique sur 3 490
+# fiches (une sur dix, témoin : 73 écarts avec le moteur de 66c237ac). Locale jusqu'au go de Matteo pour le train (volume
+# et ORIENTIA_BASE_C_PATH avec le déploiement, jamais avant).
+ATTENDU_V2W = {**ATTENDU_V2V, "src_v2_sha": "370fa0340033", "prompt_fichier_sha": "b76f2e49189e",
+               "corpus_sha": "7f55d16cf496", "base_sha256": "0cf2d76283bc60759456450a7cb7134b4e0ec9afe8d7aa4b9639a2054454d03c"}
 ATTENDU = ATTENDU_V2W   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
@@ -541,6 +557,7 @@ def demarrer() -> ServiceV2:
         outils.activer_lot_v2()
     if avec_memoire():
         outils.activer_memoire()
+        outils.activer_licence_pro()     # licence pro à part entière (Matteo 15610), en v2w seulement
     if avec_perimetre():
         outils.activer_perimetre()
     outils.corpus.index_semantique()          # refuse un index d'une autre version du corpus (comme v2e6)

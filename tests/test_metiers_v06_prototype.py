@@ -58,7 +58,15 @@ def test_identifiants_distincts_et_stables(con):
     # 22/10, base 3bf1c42f6f27) : + 37 m-. Aucun id de prod (8f1827b322de) retiré ni changé, mesuré le 22/10 sur 83e045a43393 et 3bf1c42f6f27.
     # Base P2 (7bcdbbe0b031, 29/10, B246) : 6 653, une clé par enregistrement des vues (1 824 m-, 3 465 c-, 1 311 f-, 49 e- + 4 groupes), identique sur
     # la base du 28/10 (80174b854543). La stabilité des ids de prod n'est pas re-mesurée ici (base L3 absente).
-    assert len(ids) == 6653
+    # Vague métiers (17/11, ordre 2026-11-16-2350) : 10 018 = 6 653 + 3 365 f- (885 salaires, 852 textes marché, 931 listes
+    # de formations non reliées, niveau des 417 métiers neufs, voie d'accès de 280 d'entre eux). Mesuré sur la base VM
+    # 0397e8be8489 contre la référence construite sur git archive de cd12b036 : 0 id retiré, 0 changé.
+    # Règle L3 de Matteo 15603 (17/11, base_vm4) : 10 268 = 10 018 + 279 m- (liens licence pro validés) - 29 f- (listes de
+    # formations non reliées devenues vides) ; mesuré : 4 647 f-, 3 465 c-, 2 103 m-, 53 e-.
+    # Train 1 (catalogue 2026, mesuré le 17/11 contre la base v2t) : 10 247 = 10 268 - 5 m- (liens de 3 diplômes sortis
+    # du catalogue, nommés par Claudette 1 sur fix/metiers-comptes-train1) - 16 c- (les 16 compatibilités de la licence
+    # « Acoustique et vibrations », dont les 2 fiches, psup:15917 et psup:43227 du Mans, sont sorties du catalogue).
+    assert len(ids) == 10247
     assert mt.ident("m", "dn:master:ACTUARIAT|met:MET.x|accessible_avec") == mt.ident(
         "m", "dn:master:ACTUARIAT|met:MET.x|accessible_avec")
 

@@ -22,7 +22,6 @@ sur les fiches dont la ligne d'affichage est validée (les autres attendent la r
 from __future__ import annotations
 
 import csv
-import os
 import sqlite3
 from dataclasses import dataclass
 from pathlib import Path
@@ -99,14 +98,14 @@ class ControlesDomaine:
         # fait sortir n'est pas une absence fautive ; une fiche hors des listes n'est admise que si elle est une neuve
         # que ce catalogue a classée. Tout le reste (fiche ancienne qui change de domaine, fiche ni attendue ni neuve)
         # reste une faute. Sans catalogue demandé, `cat` vaut None et rien ne change.
-        from src.collect.session_catalogue import fiches_du_catalogue
-        cat = fiches_du_catalogue()
+        from src.collect.session_catalogue import catalogue_de_la_base, fiches_du_catalogue
+        cat = fiches_du_catalogue(con)
         sorties, neuves = (cat["sorties"], cat["neuves"]) if cat else (set(), set())
         attendus_presents = attendus - sorties
         # Changements de domaine décidés : une ligne qui porte une colonne `catalogue` ne vaut que pour la base construite
         # sur ce catalogue (formation renommée au catalogue 2026, décision Jarvis du 16/11) ; sans catalogue demandé, ou
         # sur un autre, la fiche garde le domaine de la liste. Une ligne sans `catalogue` vaut toujours (lots d'avant).
-        courant = os.environ.get("ORIENTIA_CATALOGUE") or ""
+        courant = (catalogue_de_la_base(con) or {}).get("annee") or ""     # celui de la base (17/11)
         changes = {x["id"]: x for x in _lire(self.references / self.changements)
                    if not (x.get("catalogue") or "").strip() or x["catalogue"].strip() == courant}
 

@@ -12,7 +12,8 @@ catalogue de l'année N et des jeux de session 2025, deux fichiers au format exa
 - une formation de 2025 absente du catalogue : aucune ligne.
 
 Une neuve est classée (filière et intitulés de groupe) par le `code_formation` du catalogue, appris sur les formations
-présentes aux deux années ; elle hérite des champs de son établissement (même UAI, même fichier) quand il existait en
+présentes aux deux années, à défaut sur les formations de 2025 sorties du catalogue, à défaut par une ligne relue de
+`data/reference/catalogue/classement_neuves.csv` (B445, docs/catalogue/b445/LECTURE-B445.md) ; elle hérite des champs de son établissement (même UAI, même fichier) quand il existait en
 2025. Ce qui ne peut pas être établi reste vide ; une neuve dont la filière ne peut pas être établie n'a pas de ligne,
 et elle est comptée avec son motif dans le rapport. Rien n'est deviné.
 
@@ -24,7 +25,10 @@ Leviers de falsification (règle 9), `ORIENTIA_SABOTAGE_CATALOGUE`, jamais posé
 - `defaut` : le chemin par défaut rend un fichier privé de sa dernière ligne ;
 - `ligne` : une ligne de 2025 absente du catalogue est gardée ;
 - `chiffre` : une neuve reçoit le taux d'accès d'une formation de 2025 de même code ;
-- `classement` : un code ambigu est tranché au premier candidat.
+- `classement` : un code ambigu est tranché au premier candidat ;
+- `mention_commune` : la règle du groupe le plus fréquent s'applique même quand filière ou mention diffèrent ;
+- `table` : une ligne de classement non relue est appliquée ;
+- `raison` : une neuve déjà au catalogue précédent n'est pas reconnue (sa raison dirait « nouvelle »).
 
 Usage :
     python -m src.collect.session_catalogue --annee 2026 [--sortie data/processed]
@@ -41,6 +45,7 @@ import sys
 import tempfile
 import unicodedata
 from collections import Counter, defaultdict
+from dataclasses import dataclass
 from pathlib import Path
 
 from src.collect.sources_officielles import RACINE, chemin_verifie
@@ -55,6 +60,9 @@ CHAMPS_ETABLISSEMENT = ("g_ea_lib_vx", "contrat_etab", "dep", "dep_lib", "region
                         "etablissement_id_paysage", "acad_mies_id", "region_etab_aff_id")
 RAISON_NEUVE = ("formation nouvelle du catalogue {annee} : les chiffres de sa première session ne sont pas encore "
                 "publiés")
+# B445 (défaut trouvé le 17/11, décision Jarvis du 16/11) : 106 neuves du catalogue 2026 étaient déjà au catalogue 2025,
+# absentes des chiffres de la session 2025. Elles ne sont pas nouvelles : Parcoursup n'a pas publié leurs chiffres.
+RAISON_NON_PUBLIES = "chiffres non publiés par Parcoursup pour cette formation (session {session})"
 
 
 def sabotage() -> str | None:
@@ -105,17 +113,82 @@ def catalogue_demande() -> dict | None:
     return {"annee": annee, "manifeste_sha256": sha256(sortie / f"session_catalogue_{annee}.manifest.json")}
 
 
-def fiches_du_catalogue() -> dict[str, set[str]] | None:
+def catalogue_de_la_base(con) -> dict | None:
+    """Catalogue demandé à la construction de cette base (`{"annee", "manifeste_sha256"}`, `meta.entrees.catalogue`),
+    None sans catalogue."""
+    ligne = con.execute("SELECT valeur FROM meta WHERE cle = 'entrees'").fetchone()
+    return (json.loads(ligne[0]) if ligne else {}).get("catalogue")
+
+
+def fiches_du_catalogue(con=None) -> dict[str, set[str]] | None:
     """Pour les contrôles de la base : ids de fiche sortis du catalogue demandé et ids neufs qu'il a classés ; None
-    sans catalogue demandé (les contrôles gardent alors leur sens d'avant, à l'identique)."""
-    annee = os.environ.get("ORIENTIA_CATALOGUE")
-    if not annee:
-        return None
-    sortie = Path(os.environ.get("ORIENTIA_CATALOGUE_DIR") or SORTIE_DEFAUT)
+    sans catalogue demandé (les contrôles gardent alors leur sens d'avant, à l'identique).
+
+    Avec `con` (une base construite) : le catalogue est celui de la base (`meta.entrees.catalogue`), jamais celui de
+    l'environnement de celui qui relit. Le 17/11, T-ECO-PERIMETRE et T-CATALOGUE-RAISON lisaient ORIENTIA_CATALOGUE :
+    la base du train 1 était verte dans sa passe de contrôle et rouge dans tests/test_eco_gestion_lot1.py, lancé sans
+    la variable (même défaut que T-METIER-DECIDE, corrigé par Claudette 1). Les listes sont relues dans le fichier ids
+    du dossier du catalogue, dont le manifeste doit porter l'empreinte gardée par la base : fichier absent ou empreinte
+    différente, c'est une erreur, jamais un None silencieux. Sans `con` (pendant la construction) : l'environnement."""
+    if con is not None:
+        cat = catalogue_de_la_base(con)
+        if not cat:
+            return None
+        annee = cat["annee"]
+        sortie = Path(os.environ.get("ORIENTIA_CATALOGUE_DIR") or SORTIE_DEFAUT)
+        manifeste = sortie / f"session_catalogue_{annee}.manifest.json"
+        if not manifeste.exists() or sha256(manifeste) != cat.get("manifeste_sha256"):
+            raise ValueError(f"catalogue {annee} de la base introuvable ou différent dans {sortie} (manifeste "
+                             f"{cat.get('manifeste_sha256', '')[:12]} attendu) : poser ORIENTIA_CATALOGUE_DIR")
+    else:
+        annee = os.environ.get("ORIENTIA_CATALOGUE")
+        if not annee:
+            return None
+        sortie = Path(os.environ.get("ORIENTIA_CATALOGUE_DIR") or SORTIE_DEFAUT)
     ids = json.loads((sortie / f"session_catalogue_{annee}.ids.json").read_text(encoding="utf-8"))
     pref = {"psup": "psup:", "app": "psup_app:"}
     return {"sorties": {pref[e] + g for e, v in ids["ids_sortis"].items() for g in v},
-            "neuves": {pref[e] + g for e, v in ids["ids_neuves"].items() for g in v}}
+            "neuves": {pref[e] + g for e, v in ids["ids_neuves"].items() for g in v},
+            # Fichier d'avant B445 : clé absente, ensemble vide (la raison « formation nouvelle » vaut alors pour toutes).
+            "sans_chiffres_publies": {pref[e] + g for e, v in ids.get("ids_sans_chiffres_publies", {}).items()
+                                      for g in v}}
+
+
+def controler_raisons(con) -> dict[str, list]:
+    """T-CATALOGUE-RAISON (B445) : une neuve en base dit pourquoi ses chiffres de 2025 manquent, et la raison suit la
+    présence de sa formation au catalogue de 2025, relue ici dans le brut verrouillé, pas dans la liste écrite par
+    `construire` (un défaut de la liste ne doit pas rendre le contrôle aveugle). Vide sans catalogue demandé."""
+    fc = fiches_du_catalogue(con)
+    if not fc:
+        return {}
+    prec = {li["gta"] for li in lire(chemin_verifie(f"cartographie_parcoursup_{SESSION_SOURCE}"))[1] if li.get("gta")}
+    fautes, vues = [], set()
+    for id_, raison in con.execute(
+            "SELECT id, raison FROM valeur WHERE statut = 'non_disponible' AND session = ? "
+            "AND raison LIKE 'formation absente du jeu Parcoursup %'", (SESSION_SOURCE,)):
+        if id_ not in fc["neuves"]:
+            continue
+        vues.add(id_)
+        attendu = "chiffres non publiés" if id_.split(":", 1)[1] in prec else "nouvelle au catalogue"
+        if attendu not in raison:
+            fautes.append((id_, f"raison {raison!r}, attendu « {attendu} »"))
+    if fc["neuves"] and not vues:     # une preuve portant sur zéro fiche doit échouer
+        fautes.append(("*", "aucune neuve en base ne porte de raison de chiffres absents"))
+    # Revue des 20 fiches du 17/11 (décision de Jarvis) : sur une vraie nouvelle (absente du catalogue de 2025), un
+    # chiffre de session 2025 d'une page publique dit qu'il n'y a pas encore eu de session, jamais « page non relevée ».
+    vues_page = set()
+    for id_, raison in con.execute(
+            "SELECT id, raison FROM valeur WHERE statut = 'non_disponible' AND session = ? "
+            "AND source_id = 'page_publique_parcoursup'", (SESSION_SOURCE,)):
+        if id_ not in fc["neuves"] or id_.split(":", 1)[1] in prec:
+            continue
+        vues_page.add(id_)
+        if "pas encore de session" not in (raison or ""):
+            fautes.append((id_, f"page publique : raison {raison!r}, attendu « pas encore de session »"))
+    if fc["neuves"] and not vues_page:
+        fautes.append(("*", "aucune nouvelle en base ne porte de chiffre de page publique absent"))
+    return {"T-CATALOGUE-RAISON": fautes[:5] + ([("...", f"{len(fautes)} fautes")] if len(fautes) > 5 else [])} \
+        if fautes else {}
 
 
 def chemin_cartographie() -> Path:
@@ -137,20 +210,82 @@ def paysage_par_gta() -> dict[str, str]:
     return paysage
 
 
-class Classeur:
-    """Filière et intitulés de groupe d'une neuve, appris sur les formations présentes les deux années."""
+TABLE_CLASSEMENT = RACINE / "data/reference/catalogue/classement_neuves.csv"
+RESTE = "{reste}"
 
-    def __init__(self, communes: list[tuple[dict, dict]]):
-        self.par_code: dict[str, set[tuple]] = defaultdict(set)
+
+@dataclass
+class LigneTable:
+    id: str
+    critere: str            # « gta » (une fiche) ou « prefixe_nom » (une famille, mesurée sur 2025)
+    valeur: str
+    espace: str             # « psup », « app » ou « * »
+    groupe: tuple[str, str, str]
+
+
+def charger_table(chemin: Path = TABLE_CLASSEMENT) -> list[LigneTable]:
+    """Lignes de classement des neuves dont le code est inconnu en 2025 (B445). Seules les lignes valides et relues
+    comptent ; une ligne mal formée arrête tout."""
+    if not Path(chemin).exists():
+        return []
+    lignes = []
+    for x in lire(Path(chemin))[1]:
+        if x["critere"] not in ("gta", "prefixe_nom") or x["espace"] not in ("psup", "app", "*"):
+            raise ValueError(f"{Path(chemin).name} : ligne {x['id']} mal formée ({x['critere']!r}, {x['espace']!r})")
+        if RESTE in x["fil_lib_voe_acc"] and x["critere"] != "prefixe_nom":
+            raise ValueError(f"{Path(chemin).name} : ligne {x['id']}, {RESTE} hors d'une ligne par préfixe")
+        valide = x["statut"] == "valide" and x["relu_par"].strip() and x["relu_le"].strip()
+        if x["statut"] == "valide" and not valide:
+            raise ValueError(f"{Path(chemin).name} : ligne {x['id']} validée sans relecteur")
+        if valide or sabotage() == "table":
+            lignes.append(LigneTable(x["id"], x["critere"], x["valeur"], x["espace"],
+                                     (x["fili"], x["form_lib_voe_acc"], x["fil_lib_voe_acc"])))
+    return lignes
+
+
+class Classeur:
+    """Filière et intitulés de groupe d'une neuve, appris sur les formations de 2025.
+
+    Ordre (docs/catalogue/CONCEPTION-repetition-2026.md, section 3, et B445) : le code des formations présentes les
+    deux années ; à défaut, le code des formations de 2025 sorties du catalogue ; à défaut, la table de classement."""
+
+    def __init__(self, communes: list[tuple[dict, dict]], sorties_2025: list[tuple[str, dict]] = (),
+                 table: list[LigneTable] | None = None):
+        self.par_code: dict[str, Counter] = defaultdict(Counter)
         for cat, ligne in communes:
-            self.par_code[cat["code_formation"]].add(tuple(ligne[c] for c in GROUPE))
+            self.par_code[cat["code_formation"]][tuple(ligne[c] for c in GROUPE)] += 1
+        # B445 : un code dont toutes les formations ont quitté le catalogue reste connu par elles (code lu dans le
+        # catalogue 2025). Mesure du 17/11 : code identique d'une année à l'autre pour 22 800 communes sur 23 012.
+        self.par_code_2025: dict[str, Counter] = defaultdict(Counter)
+        for code, ligne in sorties_2025:
+            self.par_code_2025[code][tuple(ligne[c] for c in GROUPE)] += 1
+        self.par_gta = {t.valeur: t for t in (table or []) if t.critere == "gta"}
+        self.prefixes = sorted((t for t in (table or []) if t.critere == "prefixe_nom"), key=lambda t: -len(t.valeur))
+
+    def _table(self, cat: dict) -> tuple[tuple | None, str]:
+        espace = "app" if cat.get("app") else "psup"
+        t = self.par_gta.get(cat["gta"])
+        if t and t.espace in (espace, "*"):
+            return t.groupe, f"table de classement ({t.id})"
+        for t in self.prefixes:
+            if t.espace in (espace, "*") and cat["nm"].startswith(t.valeur):
+                reste = cat["nm"][len(t.valeur):].strip()
+                if RESTE in t.groupe[2] and not reste:
+                    continue
+                return (t.groupe[0], t.groupe[1], t.groupe[2].replace(RESTE, reste)), f"table de classement ({t.id})"
+        return None, "code_formation inconnu en 2025"
 
     def classer(self, cat: dict) -> tuple[tuple | None, str]:
-        candidats = self.par_code.get(cat["code_formation"])
-        if not candidats:
-            return None, "code_formation inconnu en 2025"
+        freq = self.par_code.get(cat["code_formation"])
+        origine = "code"
+        if not freq:
+            freq = self.par_code_2025.get(cat["code_formation"])
+            origine = "code des formations sorties en 2025"
+        if not freq:
+            return self._table(cat)
+        candidats = set(freq)
         if len(candidats) == 1:
-            return next(iter(candidats)), "code univoque"
+            return next(iter(candidats)), "code univoque" if origine == "code" else f"{origine}, univoque"
         if sabotage() == "classement":
             return sorted(candidats)[0], "code ambigu, premier candidat (sabotage)"
         nom = norme(cat["nm"])
@@ -164,16 +299,25 @@ class Classeur:
             voulu = {"Licence_Las"}
         else:
             voulu = None
-        retenus = [c for c in candidats if (c[0] in voulu if voulu else c[0] not in ("PASS", "Licence_Las"))]
+        retenus = sorted(c for c in candidats if (c[0] in voulu if voulu else c[0] not in ("PASS", "Licence_Las")))
         if len(retenus) == 1:
             return retenus[0], "code ambigu, tranché par l'accès santé"
-        par_intitule = [c for c in (retenus or candidats) if norme(c[2]) and norme(c[2]) in nom]
+        par_intitule = [c for c in (retenus or sorted(candidats)) if norme(c[2]) and norme(c[2]) in nom]
         if len(par_intitule) == 1:
             return par_intitule[0], "code ambigu, tranché par l'intitulé"
+        # B445 : candidats de même filière et même filière détaillée (la mention d'une licence), qui ne diffèrent que
+        # par le groupe disciplinaire. Mesure du 17/11 sur les 1 270 licences ambiguës de 2025
+        # (docs/catalogue/mesures/b445_temoins.py, b445_lecteurs_du_groupe.json) : le groupe le plus fréquent est faux 156 fois, et tous les
+        # lecteurs du groupe dans la chaîne (règles de domaine, cascade vers l'inclusion, type_l4) lisent la même chose
+        # 1 270 fois sur 1 270. Égalité de fréquence : premier dans l'ordre alphabétique.
+        if retenus and (len({(c[0], c[2]) for c in retenus}) == 1 or sabotage() == "mention_commune"):
+            return min(retenus, key=lambda c: (-freq[c], c)), "code ambigu, mention commune (groupe le plus fréquent)"
         return None, f"code ambigu ({len(candidats)} candidats, {len(retenus)} par l'accès santé)"
 
     def valider(self, communes: list[tuple[dict, dict]]) -> dict:
-        """Témoin : la règle des codes ambigus, jouée sur les formations dont on connaît la vraie filière (2025)."""
+        """Témoin : la règle des codes ambigus, jouée sur les formations dont on connaît la vraie filière (2025).
+        `fausses` compte un triplet faux ; `fausses_filiere` une filière ou une filière détaillée fausse, la seule faute
+        que lisent les modules de la chaîne pour une licence (B445)."""
         c = Counter()
         for cat, ligne in communes:
             if len(self.par_code.get(cat["code_formation"], ())) < 2:
@@ -184,19 +328,34 @@ class Classeur:
             c["tranchees"] += groupe is not None
             c["justes"] += groupe == vrai
             c["fausses"] += groupe is not None and groupe != vrai
+            c["fausses_filiere"] += groupe is not None and (groupe[0], groupe[2]) != (vrai[0], vrai[2])
         return dict(c)
 
 
-def construire(annee: str, catalogue: Path, sessions: dict[str, Path]) -> tuple[dict, dict]:
+def contrat_du_catalogue(tc: str | None) -> str:
+    """Contrat d'un établissement inconnu en 2025, lu dans le catalogue (`tc`). Revue d'affichage du 17/11 : « Privés » était
+    laissé vide, d'où 657 fiches au statut « Inconnu » (0 en prod). Mesure du 17/11 sur les formations des deux années :
+    `tc` concorde avec le contrat de 2025 dans 23 038 cas sur 23 041."""
+    t = (tc or "").strip()
+    return "Public" if t == "Publics" else "Privé" if t.startswith("Privés") else ""
+
+
+def construire(annee: str, catalogue: Path, sessions: dict[str, Path], precedent: Path | None = None,
+               table: list[LigneTable] | None = None) -> tuple[dict, dict]:
+    """`precedent` : le catalogue de la session des lignes (2025). Il donne le code des formations de 2025 sorties du
+    catalogue N, et dit quelles neuves y étaient déjà (sans chiffres publiés). `table` : lignes de classement."""
     _, cat_lignes = lire(catalogue)
     cat = {li["gta"]: li for li in cat_lignes if li.get("gta")}
+    cat_prec = {li["gta"]: li for li in lire(precedent)[1] if li.get("gta")} if precedent else {}
     entetes, par_gta = {}, {}
     for espace, p in sessions.items():
         entetes[espace], lignes = lire(p)
         par_gta[espace] = {li["cod_aff_form"]: li for li in lignes}
 
     communes = [(cat[g], par_gta[e][g]) for e in par_gta for g in par_gta[e] if g in cat]
-    classeur = Classeur(communes)
+    sorties_2025 = [(cat_prec[g]["code_formation"], par_gta[e][g]) for e in par_gta for g in par_gta[e]
+                    if g not in cat and g in cat_prec]
+    classeur = Classeur(communes, sorties_2025, table)
     temoin_classement = classeur.valider(communes)
     etab = {e: {} for e in par_gta}
     for e, lignes in par_gta.items():
@@ -219,7 +378,9 @@ def construire(annee: str, catalogue: Path, sessions: dict[str, Path]) -> tuple[
     sorties = {e: [] for e in par_gta}
     rapport = {"annee": annee, "motifs_neuves": Counter(), "gardees": Counter(), "neuves": Counter(), "non_classees": Counter(),
                "non_classees_par_type": Counter(), "sorties": {}, "neuves_etab_inconnu": Counter(),
-               "ids_sortis": {}, "ids_non_classes": [], "ids_neuves": {"psup": [], "app": []}, "temoin_classement_sur_2025": temoin_classement}
+               "ids_sortis": {}, "ids_non_classes": [], "ids_neuves": {"psup": [], "app": []}, "temoin_classement_sur_2025": temoin_classement,
+               # B445 : neuves dont le gta était déjà au catalogue précédent, absentes des chiffres publiés de sa session
+               "ids_sans_chiffres_publies": {"psup": [], "app": []}, "neuves_sans_chiffres_publies": Counter()}
     for g, c in cat.items():
         espace = "app" if c["app"] else "psup"
         if g in par_gta[espace]:
@@ -255,7 +416,7 @@ def construire(annee: str, catalogue: Path, sessions: dict[str, Path]) -> tuple[
             ligne.update({"dep": dep, "acad_mies": acad_par_dep[espace].get(dep, "")})
             ligne.update({"g_ea_lib_vx": c["etab_nom"], "ville_etab": c["commune"], "dep_lib": c["departement"],
                           "region_etab_aff": c["region"],
-                          "contrat_etab": "Public" if c["tc"] == "Publics" else ""})
+                          "contrat_etab": contrat_du_catalogue(c["tc"])})
             if "etablissement_id_paysage" in ligne:
                 ligne["etablissement_id_paysage"] = c["etablissement_id_paysage"]
         if sabotage() == "chiffre":
@@ -265,6 +426,9 @@ def construire(annee: str, catalogue: Path, sessions: dict[str, Path]) -> tuple[
         sorties[espace].append(ligne)
         rapport["neuves"][espace] += 1
         rapport["ids_neuves"][espace].append(g)
+        if g in cat_prec and sabotage() != "raison":
+            rapport["ids_sans_chiffres_publies"][espace].append(g)
+            rapport["neuves_sans_chiffres_publies"][espace] += 1
 
     for e in par_gta:
         absentes = [g for g in par_gta[e] if g not in cat]
@@ -282,20 +446,24 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     catalogue = chemin_verifie(f"cartographie_parcoursup_{args.annee}")
     sessions = {e: chemin_verifie(n) for e, n in BRUTS.items()}
-    fichiers, rapport = construire(args.annee, catalogue, sessions)
+    precedent = chemin_verifie(f"cartographie_parcoursup_{SESSION_SOURCE}")
+    fichiers, rapport = construire(args.annee, catalogue, sessions, precedent, charger_table())
     args.sortie.mkdir(parents=True, exist_ok=True)
     manifeste = {
         "commande": f"python -m src.collect.session_catalogue --annee {args.annee}",
         "conception": "docs/catalogue/CONCEPTION-repetition-2026.md",
         "entrees": {f"cartographie_parcoursup_{args.annee}": sha256(catalogue),
                     **{n: sha256(sessions[e]) for e, n in BRUTS.items()},
+                    f"cartographie_parcoursup_{SESSION_SOURCE}": sha256(precedent),
+                    "table_classement": sha256(TABLE_CLASSEMENT) if TABLE_CLASSEMENT.exists() else None,
                     "verrou": sha256(RACINE / "data/reference/sources_officielles.json")},
         "session_des_chiffres_gardes": SESSION_SOURCE,
         "raison_chiffres_neuves": RAISON_NEUVE.format(annee=args.annee),
+        "raison_chiffres_non_publies": RAISON_NON_PUBLIES.format(session=SESSION_SOURCE),
         "sabotage": sabotage(),
         "sorties": {},
         "rapport": {k: (dict(v) if isinstance(v, Counter) else v) for k, v in rapport.items()
-                    if k not in ("ids_sortis", "ids_non_classes", "ids_neuves")},
+                    if k not in ("ids_sortis", "ids_non_classes", "ids_neuves", "ids_sans_chiffres_publies")},
     }
     for e, lignes in fichiers["sorties"].items():
         chemin = args.sortie / f"session_catalogue_{args.annee}_{e}.csv"
@@ -306,7 +474,7 @@ def main(argv: list[str] | None = None) -> int:
         manifeste["sorties"][e] = {"chemin": chemin.name, "lignes": len(lignes), "sha256": sha256(chemin)}
     (args.sortie / f"session_catalogue_{args.annee}.ids.json").write_text(
         json.dumps({"ids_sortis": rapport["ids_sortis"], "ids_non_classes": rapport["ids_non_classes"],
-                    "ids_neuves": rapport["ids_neuves"]},
+                    "ids_neuves": rapport["ids_neuves"], "ids_sans_chiffres_publies": rapport["ids_sans_chiffres_publies"]},
                    ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (args.sortie / f"session_catalogue_{args.annee}.manifest.json").write_text(
         json.dumps(manifeste, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

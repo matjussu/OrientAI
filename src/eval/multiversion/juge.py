@@ -96,7 +96,11 @@ def preparer(tag: str, graine: str, bancs: tuple[str, ...] = ("vertical",), doss
     if (juge / "label_mapping.json").exists():
         raise SystemExit(f"{juge}/label_mapping.json existe déjà : un seul passage, pas de nouvelle préparation")
     from src.eval.multiversion.lanceur import charger_banc
-    du_jour = _cartes_vertical() if (cartes_figees is None or versions_cartes_du_jour) else {}
+    # Train 1 (17/11) : les cartes du vertical ne sont rendues que si le vertical est jugé. La base du train n'a plus
+    # psup:27545 (sortie du catalogue 2026), que `results/banc_e/exposition.json` expose : rendre ces cartes sans en avoir
+    # besoin faisait tomber la préparation d'un autre banc. Juger le vertical sur une base sans ces fiches demande
+    # --cartes-figees (B470).
+    du_jour = _cartes_vertical() if ("vertical" in bancs and (cartes_figees is None or versions_cartes_du_jour)) else {}
     cartes = {"vertical": charger_cartes_figees(cartes_figees) if cartes_figees is not None else du_jour,
               "gatef": _cartes_gatef() if "gatef" in bancs else {}}
     items = {b: {i["id"]: i for i in charger_banc(b)[0]} for b in BANCS}

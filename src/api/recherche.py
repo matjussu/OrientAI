@@ -53,6 +53,10 @@ def schema_servi(outils, nom: str):
     if outils.perimetre is not None and outils.metiers_v06:
         connus.update({**ov.SCHEMAS_ECO, **(ov.SCHEMAS_L4 if outils.l4 else {}),
                        **(ov.SCHEMAS_METIERS_L4 if outils.l4 and outils.metiers_actif else {})})
+        # v2w, licence pro à part (Matteo 15610) : la recopie avait manqué ce bloc ; trouvé le 17/11 par le test
+        # d'égalité avec le catalogue du modèle (tests/api/test_recherche_route.py), rouge sur la base du train.
+        if outils.l4 and getattr(outils, "licence_pro", False):
+            connus.update(ov.SCHEMAS_LP)
     return connus[nom]
 
 

@@ -1,0 +1,15 @@
+Témoin d'image du train 1 (section 3.4 de PROCEDURE-prod-train1.md), 17/11/2026 vers 17h57.
+Image orientia-train1:585f72a0 (45366070049b, 1,2 Go), construite depuis git archive de la tête
+585f72a0bfef5a520800ad9ca6730d57eaf9d855 (chemins COPY du Dockerfile, contexte 15 Mo), sous verrou et garde.sh 10240.
+C: libre : 11 700 Mo avant la construction, 10 490 Mo après.
+
+Cas 1 : --network none, MISTRAL_API_KEY et SCALEWAY_API_KEY factices, ORIENTIA_CERVEAU=scaleway, ORIENTIA_MEMOIRE=on,
+ORIENTIA_RELECTURE=copie, ORIENTIA_VERIFICATEUR=observation, ORIENTIA_ECHEANCE_S=210, base du train
+(~/projets/_orientai-ref/train1-2026-11-17-d/) montée en lecture seule au chemin de prod
+data/embeddings/base_c_20261117_train1/ ; /health lu dans le conteneur :
+  ok true ; v2 : ok true, v2w, src_v2_sha 370fa0340033, prompt b76f2e49189e, base 0cf2d76283bc / 03cf2b976d58,
+  corpus 7f55d16cf496 ; memoire on, effectif true, anomalie null (secret false : CLAIRIERE_MEMOIRE_SECRET non posé ici,
+  posé en prod) ; relecture copie ; vérificateur observation ; échéance 210 ; cerveau scaleway ; dernières clés
+  [billet, relecture, memoire, reprise] ; journal du conteneur : 0 ligne error ou traceback.
+Cas 2 (contre-témoin) : même image, base v2t (2e86c1b31161) au chemin base_c_20261030_v2t/ : ok false, v2.ok false,
+  « ce n'est pas le cerveau mesuré : base_sha256 = 2e86c1b31161 au lieu de 0cf2d76283bc ». Base et moteur vont ensemble.

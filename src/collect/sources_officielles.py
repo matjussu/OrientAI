@@ -88,6 +88,16 @@ SOURCES: dict[str, Source] = {
             "Licence Ouverte v2.0",
         ),
         Source(
+            "sise_diplomes_2024_25", "data/raw/sise_diplomes_2024_25.csv",
+            f"{_ESR}/fr-esr-principaux-diplomes-et-formations-prepares-etablissements-publics/exports/csv"
+            "?delimiter=%3B&where=annee_universitaire%3D%222024-25%22%20and%20typ_diplome_lib%20in%20(%22Licence%20LMD%22"
+            "%2C%22Licence%20professionnelle%22%2C%22Licence%20professionnelle%20en%202%20ou%203%20ans%22%2C"
+            "%22Master%20LMD%22%2C%22Master%20enseignement%22)",
+            "MESR (SIES), jeu fr-esr-principaux-diplomes-et-formations-prepares-etablissements-publics, année 2024-25 "
+            "(licences, licences pro, masters)",
+            "Licence Ouverte v2.0",
+        ),
+        Source(
             "insee_cog_communes_2025", "data/raw/insee_cog/v_commune_2025.csv",
             f"{_INSEE}/v_commune_2025.csv",
             "INSEE, Code officiel géographique 2025, communes", "Licence Ouverte v2.0",
@@ -110,6 +120,13 @@ SOURCES: dict[str, Source] = {
             f"{_ONISEP}/5fe0808a2da6f/5fe0808a2da6f.zip", "Onisep, Idéo-Fiches métiers (XML du 15/09/2026)", "ODbL",
         ),
         Source(
+            # Vague 2 (poursuites nationales) : même producteur et même licence ; l'URL est celle de data.onisep.fr,
+            # vérifiée le 16/11/2026 par l'empreinte (identique au brut mesuré, sha 4fc73fba123e).
+            "onisep_ideo_fiches_formations", "data/raw/onisep_ideo_fiches_formations.zip",
+            "https://data.onisep.fr/api/v1/downloads/5fe07a9ecc960/5fe07a9ecc960.zip",
+            "Onisep, Idéo-Fiches formations (XML du 21/10/2026), poursuites d'études nationales", "ODbL",
+        ),
+        Source(
             "rome_4_0_v61", "data/raw/metiers/rome_RefRomeCsv_v61.zip",
             "https://api.francetravail.fr/api-nomenclatureemploi/v1/open-data/csv",
             "France Travail, ROME 4.0 version 61 (publié le 15/06/2026), toutes les données en CSV", "Licence Ouverte",
@@ -129,7 +146,8 @@ SOURCES: dict[str, Source] = {
         Source(
             "insersup", "data/raw/insersup_diplomes_ensemble_2023_2024.csv",
             f"{_ESR}/fr-esr-insersup/exports/csv?delimiter=%3B&where={_INSERSUP_FILTRE}",
-            "MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), diplômés, promos 2023 et 2024",
+            "MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), diplômés des promotions 2023 et 2024, dont lignes "
+            "cumulées 2022-2023 et 2023-2024",
             "Licence Ouverte v2.0",
         ),
         # Lot v2 (ordre 2026-10-13-1305, GO de Jarvis sur décision de Matteo 12275, « salaires là où ils existent ») :

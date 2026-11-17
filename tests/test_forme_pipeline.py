@@ -177,7 +177,9 @@ def test_g7_aucun_nombre_lu_dans_un_marqueur_sur_toute_la_base():
     # 3 945 + 2 585 du lot 1 éco-gestion, mesuré le 22/10 sur 83e045a43393 et 3bf1c42f6f27 ; Base P2 (7bcdbbe0b031, 29/10, B246) : 33 547 fiches.
     # Lot Dauphine, v2t (0942519dcc0e, 30/10) : + 130 fiches univ: nées du site, désignables depuis F1 ; G7 doit tenir
     # sur elles aussi (marqueur [[univ:...]]).
-    assert len(ids) == 33677 and lus == 0
+    # Train 1 (catalogue 2026, mesuré le 17/11 contre la base v2t) : 34 895 = 33 677 - 2 696 fiches sorties + 2 645
+    # neuves + 1 088 licences professionnelles et 181 M2 nés de SISE (espace univ).
+    assert len(ids) == 34895 and lus == 0
     # Témoin positif dans le même test : sans lui, le zéro ne prouverait rien.
     temoin = "La formation [[psup:2495]] a 52 places. Selon la page [[s1]], il faut 3 ans."
     assert [(c.value, c.unit) for c in vf.chiffres(temoin)] == [(52.0, "places")]

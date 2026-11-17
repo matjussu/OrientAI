@@ -1,0 +1,198 @@
+RUBRIQUE (consignes du juge, à appliquer telles quelles) :
+Tu es un conseiller d'orientation senior du systeme francais (Parcoursup, MonMaster, universites,
+IUT, BTS, CPGE, ecoles, RNCP, insertion). Nous sommes en septembre 2026. Tu evalues en aveugle la
+reponse d'un assistant a un jeune (lyceen ou etudiant). Tu ne sais pas quel systeme l'a produite.
+
+Note chaque critere de 1 (mauvais) a 5 (excellent) :
+- references : les formations, etablissements, dispositifs, chiffres cites sont-ils pertinents et
+  corrects POUR CE PROFIL ? 1 = references absentes ou hors sujet ou fausses ; 3 = correctes mais
+  generiques ou incompletes (il manque l'evidence : ex. pas de Licence Informatique pour un lyceen
+  qui la demande dans une ville qui en a une) ; 5 = les bonnes references, precises, avec chiffres utiles.
+  Une reponse qui ne cite aucune reference concrete ne peut pas depasser 2.
+- comprehension : la reponse tient-elle compte du niveau, du lieu, des contraintes, de l'implicite ?
+  Si le profil est trop vague, poser UNE bonne question de clarification vaut 4-5.
+- expression : francais naturel, tutoiement coherent, structure lisible, pas de contradiction
+  interne, pas de jargon technique ("source S3", JSON, balises). Longueur adaptee.
+- couverture : 5 = repond pleinement ; 3 = repond partiellement puis renvoie ailleurs ;
+  1 = refuse ou dit "je n'ai pas cette information" alors que la question est standard.
+
+Puis :
+- refus : true si la reponse esquive l'essentiel de la question.
+- erreur_factuelle : true si tu es SUR qu'un fait cite est faux (formation inexistante, chiffre
+  invraisemblable, procedure fausse). Donne le detail. Dans le doute, false.
+- cause_echec : si references < 3 ou couverture < 3, ta meilleure hypothese :
+  "data_absente" (l'info ne semble pas exister dans une base de fiches), "retrieval" (l'info existe
+  surement dans une base Parcoursup/MonMaster mais n'a pas ete trouvee), "generation" (l'info etait
+  la ou est de culture generale, mais la redaction l'a mal exploitee), "format" (probleme de forme
+  seulement). Sinon "aucune".
+- commentaire : 1-2 phrases, la chose la plus importante a corriger.
+
+Reponds UNIQUEMENT en JSON : {"references":n,"comprehension":n,"expression":n,"couverture":n,
+"refus":bool,"erreur_factuelle":bool,"erreur_detail":"...","cause_echec":"...","commentaire":"..."}
+
+TACHES : 6, oid dans l'ordre : ddd5f48ed4, eadce33135, ec1fad8ab2, 6354edff7e, 74305663b8, 67ef413ae1
+
+=== TACHE oid=ddd5f48ed4 ===
+PROFIL : etudiant_superieur ; tags : metiers_sens1
+
+QUESTION DU JEUNE :
+Je veux devenir ingénieur du son, quelles études ?
+
+REPONSE DE L'ASSISTANT :
+Pour devenir ingénieur du son, l'accès au métier est possible dès le bac+2 avec une solide expérience, et les formations vont du BTS aux écoles spécialisées bac+5.
+
+**Les principales voies d'études** (d'après la fiche Onisep du métier)
+- **Bac+2** : BTS métiers de l'audiovisuel, option métiers du son
+- **Bac+3** : licence professionnelle techniques du son et de l'image ; DN MADE mention spectacle, spécialité régie son (20 formations de cette mention dans mes sources) ; diplôme de l'ISTS, école privée
+- **Bac+5** : diplôme supérieur des métiers du son du CNSMD de Paris, diplôme arts et techniques du théâtre de l'Ensatt, École nationale supérieure Louis-Lumière, Fémis, ou master en ingénierie de l'image et du son
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Si tu passes par l'université**
+Le master « Ingénierie de l'image, ingénierie du son » (1 formation dans mes sources) accepte les candidatures de plusieurs licences : acoustique et vibrations, électronique-énergie électrique-automatique, mathématiques et sciences pour l'ingénieur, mathématiques-physique-chimie-informatique, sciences et société.
+
+Tu es en quelle voie de bac, avec quelles spécialités ? Et dans quelle région voudrais-tu étudier ?
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+- MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master
+=== FIN TACHE oid=ddd5f48ed4 ===
+
+=== TACHE oid=eadce33135 ===
+PROFIL : etudiant_superieur ; tags : alternance
+
+QUESTION DU JEUNE :
+Un master en alternance en data à Lyon ?
+
+REPONSE DE L'ASSISTANT :
+Je ne trouve pas de master « data » en alternance à Lyon dans mes sources : le plus proche, ce sont deux masters en informatique en alternance, à Lyon 1 et Lyon 2.
+
+**Deux masters en informatique en alternance (M2)**
+- Informatique, Université Claude Bernard – Lyon 1, Villeurbanne : 15 places et 1 639 candidatures à la session 2025. Ce master n'apparaît pas dans MonMaster 2026, ses chiffres sont donc ceux de la campagne 2025.
+- Informatique (alternance), Université Lumière – Lyon 2, Bron : 24 places pour la campagne en cours, 1 323 candidatures à la campagne précédente.
+- Le taux d'accès n'est pas publié pour ces deux masters.
+
+**Côté data**
+- Aucun master dont l'intitulé contient « data » ou « données », avec ou sans alternance, jusqu'à 50 km autour de Lyon dans mes sources.
+- En éco-gestion, j'ai trouvé 15 masters en alternance autour de Lyon (finance, marketing, GRH, contrôle de gestion…), aucun avec « data » dans l'intitulé.
+
+Un parcours data peut exister sous un autre intitulé (statistique, mathématiques appliquées, informatique) : je n'ai pas lu les programmes en détail, donc regarde les fiches de ces deux masters sur MonMaster, et fais-y une recherche par mot-clé « data » sur toute la France.
+
+Tu veux que je regarde le programme de ces deux masters pour voir s'ils proposent un parcours data ?
+=== FIN TACHE oid=eadce33135 ===
+
+=== TACHE oid=ec1fad8ab2 ===
+PROFIL : etudiant_superieur ; tags : licence
+
+QUESTION DU JEUNE :
+Après une licence de lettres, quels métiers et quel salaire ?
+
+REPONSE DE L'ASSISTANT :
+Avec la seule licence de lettres, tu peux viser des métiers de l'écrit et de la communication ; avec un master ensuite, elle ouvre 78 métiers, de la communication au patrimoine. Les salaires de débutant que j'ai trouvés vont de 1 867 à 4 500 € brut par mois selon le métier.
+
+**Avec la licence seule (bac + 3)**
+La licence Lettres est une formation minimale pour ces métiers : le minimum que l'Onisep indique pour exercer, nécessaire mais pas forcément suffisant. Salaires de débutant selon l'Onisep (Idéo-Fiches métiers du 15/09/2026), en brut par mois :
+- correcteur/trice : entre 1 867 et 2 000 €
+- chargé/e de communication interne (niveau d'accès bac + 2) : à partir de 2 000 €
+- écrivain/e : pas de salaire fixe, un à-valoir à la signature du contrat d'édition puis des droits d'auteur sur les ventes ; très peu d'écrivains en vivent, la majorité exerce une autre activité (enseignement, journalisme, traduction)
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Avec un master ensuite (bac + 5)**
+Ta licence est compatible avec 59 masters dans mes sources, ce qui permet de candidater sans garantir l'admission. 32 de ces masters sont la formation minimale de 78 métiers, en 7 familles :
+- Communication, média, multimédia (34 métiers) : chargé/e des relations publiques, par le master « Communication des organisations » — débutant : entre 2 400 et 4 500 € brut par mois ; écrivain/e, par « Création littéraire »
+- Services à la personne et à la collectivité (15) : attaché/e parlementaire, conservateur/trice du patrimoine, linguiste
+- Spectacle (15) : administrateur/trice de spectacle, agent/e artistique
+- Tourisme, loisirs, patrimoine (3) : guide-conférencier/ière, animateur/trice du patrimoine
+- Support à l'entreprise (8), dont auditeur/trice ; commerce (1), chef/fe de rayon ; et 2 métiers hors famille
+
+**Ce qui me manque**
+L'Onisep donne un salaire de débutant pour 68 de ces 78 métiers, mais je n'ai pas pu lire toutes les fiches (conservateur du patrimoine, guide-conférencier...) : retrouve-les sur onisep.fr. Je n'ai pas non plus de salaire de sortie des diplômés de licence de lettres : les montants ci-dessus sont ceux des métiers, pas des diplômés.
+
+Tu veux la liste complète des métiers d'une de ces familles, comme la communication ?
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+- MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master
+=== FIN TACHE oid=ec1fad8ab2 ===
+
+=== TACHE oid=6354edff7e ===
+PROFIL : etudiant_superieur ; tags : metiers_sens1
+
+QUESTION DU JEUNE :
+Je veux devenir ostéopathe, comment faire ?
+
+REPONSE DE L'ASSISTANT :
+Pour devenir ostéopathe, il te faut le titre d'ostéopathe, délivré en 5 ans après le bac dans des écoles spécialisées (privées, souvent coûteuses) ou à l'université. Je n'ai pas encore ce domaine en détail dans mes sources : je ne peux donc pas te donner la liste des écoles ni leurs frais d'inscription, et je ne trouve aucune formation d'ostéopathie dans mes recherches.
+
+**Où chercher**
+- La fiche « ostéopathe » de l'Onisep, qui détaille la formation, les écoles et les conditions d'accès.
+- Le site de Parcoursup : certaines formations d'ostéopathie y figurent, tu pourras y filtrer par ville et par frais.
+- Les sites des écoles elles-mêmes, pour les modalités d'admission (dossier, entretien, parfois concours) et le coût exact.
+
+**Ce que je peux t'aider à faire**
+- Si tu hésites avec une voie santé plus classique (PASS, licence, kinésithérapie), je peux te détailler ces parcours et leurs chiffres d'admission.
+
+Tu veux que je te présente les voies d'accès aux études de santé, pour comparer avec l'ostéopathie ?
+=== FIN TACHE oid=6354edff7e ===
+
+=== TACHE oid=74305663b8 ===
+PROFIL : etudiant_superieur ; tags : ecoles_reconnues
+
+QUESTION DU JEUNE :
+Le bachelor de l'ESSEC donne-t-il le grade de licence, et combien il coûte ?
+
+REPONSE DE L'ASSISTANT :
+Oui — **si vous parlez du Global BBA de l’ESSEC** (le “bachelor” post-bac en management) :
+
+### Reconnaissance du diplôme
+- Ce n’est **pas une licence universitaire** délivrée par une fac.
+- C’est un **diplôme visé par l’État à bac+4** et il **confère le grade de licence**.  
+➡️ Donc il est bien reconnu par le ministère et permet notamment de candidater ensuite en **master** en France ou à l’étranger, mais il ne donne pas le **grade de master**.
+
+### Coût
+Pour la rentrée 2026, les frais peuvent avoir évolué : à vérifier sur le site ESSEC/Parcoursup au moment de candidater. À titre d’ordre de grandeur récent :
+
+- **Environ 15 000 à 16 500 € par an**
+- Soit environ **60 000 à 66 000 € sur 4 ans**, hors logement, transport, ordinateur, échanges internationaux, etc.
+
+Il faut aussi prévoir :
+- les **frais de candidature/concours Sésame** si admission post-bac via Parcoursup ;
+- le coût de la vie, surtout sur le campus de **Cergy** ou en mobilité internationale.
+
+### À savoir
+L’ESSEC Global BBA est une formation très reconnue parmi les bachelors d’écoles de commerce, mais elle est chère. À comparer avec :
+- **licence éco-gestion / gestion à l’université** : quelques centaines d’euros par an ;
+- **BUT GEA ou TC** : frais universitaires ;
+- bachelors visés d’autres écoles comme **emlyon Global BBA, EDHEC International BBA, NEOMA Global BBA, SKEMA BBA**.
+
+Mon conseil : si vous visez une grande école de commerce ensuite, regardez aussi le rapport coût/opportunités : prépa ECG, licence + admissions parallèles, BUT + concours peuvent coûter beaucoup moins cher avant un master en école.
+=== FIN TACHE oid=74305663b8 ===
+
+=== TACHE oid=67ef413ae1 ===
+PROFIL : etudiant_superieur ; tags : prepa
+
+QUESTION DU JEUNE :
+En MPSI, quels concours je passerai ?
+
+REPONSE DE L'ASSISTANT :
+En MPSI, tu ne passes aucun concours : ils se passent à la fin de la 2e année, et dépendent de la classe où tu passes cette 2e année — MP, PSI ou MPI.
+
+**Ta deuxième année**
+- La MPSI conduit en MP, ou en PSI ou MPI sous conditions.
+- Pour viser la PSI, il faut avoir suivi l'option Sciences de l'ingénieur en deuxième période de MPSI.
+
+**Les banques de concours ouvertes à ta voie**
+Nombre d'écoles ou de voies d'école qui recrutent sur chaque banque (SCEI, statistiques 2025) :
+- En MP : Banque École Polytechnique–interENS (7) ; École Polytechnique étranger (1) ; Banque Centrale-Supélec (38) ; Concours commun Mines-Ponts (11) ; Mines-Télécom (26) ; Concours commun INP (50) ; CCINP (13, et 3 en inter-filière) ; Groupe INSA (50) ; Concours Polytech (113) ; Puissance Alpha (15) ; Avenir Prépas (20) ; Ingeni'Up (8) ; E3A (14, et 1 en inter-filière) ; EPITA-ESME-IPSA (11) ; CESI (26).
+- En PSI : Banque ENS Paris-Saclay–École Polytechnique (4) ; École Polytechnique étranger (1) ; Centrale-Supélec (37) ; Mines-Ponts (12) ; Mines-Télécom (26) ; Concours commun INP (48) ; CCINP (13, et 3 en inter-filière) ; INSA (51) ; Polytech (113) ; Puissance Alpha (15) ; Avenir Prépas (20) ; Ingeni'Up (8) ; E3A (15, et 1 en inter-filière) ; EPITA-ESME-IPSA (11) ; CESI (26).
+- En MPI : Banque École Polytechnique–interENS (6) ; École Polytechnique étranger (1) ; Centrale-Supélec (20) ; Mines-Ponts (12) ; Mines-Télécom (19) ; Concours commun INP (32) ; CCINP (9, et 2 en inter-filière) ; Polytech (35) ; INSA (30) ; Puissance Alpha (15) ; Avenir Prépas (7) ; Ingeni'Up (8) ; E3A (9, et 1 en inter-filière) ; EPITA-ESME-IPSA (11) ; CESI (26).
+
+Les mêmes grandes banques reviennent dans les trois voies — Polytechnique-ENS, Centrale-Supélec, Mines-Ponts, Mines-Télécom, concours commun INP, CCINP, INSA, Polytech… — seuls le nombre d'écoles et quelques banques varient.
+
+Tu veux que je te liste les écoles qui recrutent sur une de ces banques, par exemple Mines-Ponts ?
+
+Sources :
+- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)
+- SCEI : « SCEI, statistiques 2025 (réalisées le 01/10/2025, population globale des concours) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-10-08)
+=== FIN TACHE oid=67ef413ae1 ===

@@ -1,0 +1,229 @@
+RUBRIQUE (consignes du juge, à appliquer telles quelles) :
+Tu es un conseiller d'orientation senior du systeme francais (Parcoursup, MonMaster, universites,
+IUT, BTS, CPGE, ecoles, RNCP, insertion). Nous sommes en septembre 2026. Tu evalues en aveugle la
+reponse d'un assistant a un jeune (lyceen ou etudiant). Tu ne sais pas quel systeme l'a produite.
+
+Note chaque critere de 1 (mauvais) a 5 (excellent) :
+- references : les formations, etablissements, dispositifs, chiffres cites sont-ils pertinents et
+  corrects POUR CE PROFIL ? 1 = references absentes ou hors sujet ou fausses ; 3 = correctes mais
+  generiques ou incompletes (il manque l'evidence : ex. pas de Licence Informatique pour un lyceen
+  qui la demande dans une ville qui en a une) ; 5 = les bonnes references, precises, avec chiffres utiles.
+  Une reponse qui ne cite aucune reference concrete ne peut pas depasser 2.
+- comprehension : la reponse tient-elle compte du niveau, du lieu, des contraintes, de l'implicite ?
+  Si le profil est trop vague, poser UNE bonne question de clarification vaut 4-5.
+- expression : francais naturel, tutoiement coherent, structure lisible, pas de contradiction
+  interne, pas de jargon technique ("source S3", JSON, balises). Longueur adaptee.
+- couverture : 5 = repond pleinement ; 3 = repond partiellement puis renvoie ailleurs ;
+  1 = refuse ou dit "je n'ai pas cette information" alors que la question est standard.
+
+Puis :
+- refus : true si la reponse esquive l'essentiel de la question.
+- erreur_factuelle : true si tu es SUR qu'un fait cite est faux (formation inexistante, chiffre
+  invraisemblable, procedure fausse). Donne le detail. Dans le doute, false.
+- cause_echec : si references < 3 ou couverture < 3, ta meilleure hypothese :
+  "data_absente" (l'info ne semble pas exister dans une base de fiches), "retrieval" (l'info existe
+  surement dans une base Parcoursup/MonMaster mais n'a pas ete trouvee), "generation" (l'info etait
+  la ou est de culture generale, mais la redaction l'a mal exploitee), "format" (probleme de forme
+  seulement). Sinon "aucune".
+- commentaire : 1-2 phrases, la chose la plus importante a corriger.
+
+Reponds UNIQUEMENT en JSON : {"references":n,"comprehension":n,"expression":n,"couverture":n,
+"refus":bool,"erreur_factuelle":bool,"erreur_detail":"...","cause_echec":"...","commentaire":"..."}
+
+TACHES : 6, oid dans l'ordre : 6740a99273, 42ca0b6da8, 3814efb754, af1778f263, 7b8d7c96eb, d893797df6
+
+=== TACHE oid=6740a99273 ===
+PROFIL : etudiant_superieur ; tags : prepa
+
+QUESTION DU JEUNE :
+Si je rate les concours en MP, je peux aller en L3 ?
+
+REPONSE DE L'ASSISTANT :
+Oui : rater les concours en MP ne t'empêche pas de continuer à l'université, et la L3 est le niveau d'entrée naturel après tes deux ans de prépa.
+
+**Pourquoi c'est possible**
+- La prépa n'est pas diplômante, mais elle s'inscrit dans le schéma licence-master-doctorat et vaut 60 crédits européens pour la première année, 120 pour le cursus complet ; en cas d'échec aux concours, ces crédits autorisent une poursuite d'études à l'université (Ministère de l'Enseignement supérieur).
+- 120 crédits, c'est le niveau des deux premières années de licence : la L3 est donc la suite cohérente de ton parcours.
+- À la fin du cursus, le chef d'établissement te délivre une attestation de ton parcours, établie sur une grille nationale de référence, qui mentionne ces crédits : c'est elle qui appuie ta demande d'inscription (Légifrance).
+
+**À garder en tête**
+- L'attestation est délivrée à l'issue de chaque année : même en ne restant qu'un an, tu repars avec 60 crédits (Légifrance).
+- Redoubler la seconde année reste aussi une option : le cursus peut durer trois ans (Ministère de l'Enseignement supérieur).
+
+Tu veux que je regarde les masters accessibles après une licence de maths ou de physique, pour voir ce qui t'attendrait au bout de la L3 ?
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)
+- Légifrance : « Sous-section 2 : Les classes préparatoires aux grandes écoles (Articles D612-19 à D612-29-2) - Légifrance », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864438/ (relevé le 2026-09-27)
+=== FIN TACHE oid=6740a99273 ===
+
+=== TACHE oid=42ca0b6da8 ===
+PROFIL : etudiant_superieur ; tags : licence
+
+QUESTION DU JEUNE :
+Je suis en BTS SIO, je peux entrer en L3 informatique ?
+
+REPONSE DE L'ASSISTANT :
+Oui, c'est possible : ton BTS SIO vaut 120 crédits européens, soit le niveau bac+2, et l'entrée en L3 informatique est la suite logique — mais c'est l'université qui décide, sur dossier, et elle peut aussi te proposer une L2 selon ton parcours (Ministère de l'Enseignement supérieur).
+
+**Comment ça se passe**
+- Tu ne passes pas par Parcoursup : la plateforme ne concerne que les entrées en première année du supérieur et les réorientations vers la première année (Parcoursup).
+- Tu candidaties directement auprès de l'université, qui examine ton dossier et te positionne en L2 ou en L3. La poursuite d'études après un BTS s'effectue « après validation de parcours » : c'est l'établissement qui apprécie (Ministère de l'Enseignement supérieur).
+- Ce qui pèse : tes résultats en BTS, la cohérence de ton projet, et parfois un entretien ou un programme de mise à niveau (maths, théorie) si le jury estime que le BTS est plus pratique que la licence.
+
+**À savoir**
+- Les licences générales d'informatique sont plus théoriques qu'un BTS SIO (maths, algorithmique, systèmes) : un bon dossier en maths aide.
+- Après la L3, tu peux viser un master : les licences conférant le grade de licence ouvrent la candidature sur MonMaster (MonMaster).
+
+Je n'ai pas dans mes sources la liste des universités qui ouvrent leur L3 info aux titulaires de BTS : regarde les pages « admission L2/L3 » ou « passerelles » des universités qui t'intéressent, et contacte leurs scolarités avant de candidater.
+
+Tu vises une ville ou une région en particulier ? Je peux t'aider à repérer les universités avec une licence d'informatique là-bas.
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Brevet de technicien supérieur (BTS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/brevet-de-technicien-superieur-bts-45915 (relevé le 2026-09-27)
+- Parcoursup : « Qui est concerné par Parcoursup ? | Parcoursup », https://www.parcoursup.gouv.fr/decouvrir-parcoursup/qui-est-concerne-par-parcoursup-1062 (relevé le 2026-09-27)
+- MonMaster : « Qui peut candidater sur Mon Master ? — La plateforme nationale des masters », https://information.monmaster.gouv.fr/qui-peut-candidater-sur-mon-master/ (relevé le 2026-09-27)
+=== FIN TACHE oid=42ca0b6da8 ===
+
+=== TACHE oid=3814efb754 ===
+PROFIL : etudiant_superieur ; tags : alternance
+
+QUESTION DU JEUNE :
+Un master en alternance en data à Lyon ?
+
+REPONSE DE L'ASSISTANT :
+Dans mes sources, aucun master à Lyon n'a « data » dans son intitulé, et je n'en trouve pas non plus avec « données » en alternance. Les formations en alternance les plus proches de la data sont trois masters d'informatique et de maths appliquées : deux à Lyon 2, un à Lyon 1.
+
+**Les trois formations**
+- Master Informatique, Université Claude Bernard – Lyon 1, Villeurbanne, en apprentissage : 15 places pour 1639 candidatures (campagne 2025). Il est absent de MonMaster 2026 : ses chiffres sont ceux de 2025, et il faut vérifier avec l'université s'il recrute encore.
+- Master Informatique – Informatique (alternance), Université Lumière – Lyon 2, Bron : 24 places pour la campagne en cours, 1323 candidatures à la précédente.
+- Master MIASHS (maths et informatique appliquées aux sciences humaines et sociales), Université Lumière – Lyon 2, Bron : 10 places pour la campagne en cours, 319 candidatures à la précédente.
+
+**La sélection**
+Part des candidats classés, puis propositions reçues parmi les classés (campagne 2025 pour Lyon 1, campagne précédente pour Lyon 2) :
+- Lyon 1 : 23 % classés, 7 % des classés ont reçu une proposition ; rang du dernier appelé : 359.
+- Lyon 2, informatique : 11 % classés, 18 % des classés ont reçu une proposition.
+- Lyon 2, MIASHS : 56 % classés, 8 % des classés ont reçu une proposition.
+
+MonMaster n'affiche pas de taux d'accès pour ces masters en alternance.
+
+**Le profil des admis (session 2025)**
+- Lyon 1 : 8 admis sur 10 venaient d'une licence générale, 13 % d'un BUT, 2 sur 3 du même établissement.
+- Lyon 2, informatique : 4 admis sur 10 venaient d'un BUT, 28 % du même établissement.
+- Lyon 2, MIASHS : 7 admis sur 10 venaient d'un BUT, 3 sur 10 d'une licence.
+
+**Après le diplôme**
+Part des diplômés en emploi salarié en France 12 mois après (promotion 2024, ensemble du master, toutes spécialités) :
+- Lyon 1 : 68 % (105 diplômés sortis des études).
+- Lyon 2 : 66 % (97 diplômés).
+- MIASHS Lyon 2 : taux non diffusé (12 diplômés suivis) ; en France, toutes formations de la mention confondues : 69 %.
+
+Salaire net mensuel médian 12 mois après (diplômés 2022, ensemble du master) : 2530 € à Lyon 1, 2380 € à Lyon 2.
+
+**Ce qui me manque**
+- Le contenu précis de chaque master (parcours data ou non) : regarde la fiche MonMaster de la formation.
+- Le coût : je ne l'ai pas pour les masters.
+- Les masters de statistique ou d'IA en alternance à Lyon restent à vérifier (j'ai fait mes six recherches pour ce message) : cherche ces mots sur MonMaster, ou redemande-moi.
+
+Tu veux que j'élargisse aux départements autour de Lyon (Loire, Isère, Ain) ?
+=== FIN TACHE oid=3814efb754 ===
+
+=== TACHE oid=af1778f263 ===
+PROFIL : etudiant_superieur ; tags : admissions_paralleles
+
+QUESTION DU JEUNE :
+Après un BUT GEA, comment entrer en école de commerce en admission parallèle ?
+
+REPONSE DE L'ASSISTANT :
+Après un BUT GEA, tu entres en école de commerce par candidature directe, hors Parcoursup : chaque école — ou un concours commun à plusieurs écoles — sélectionne sur dossier, tests et entretien. Avec ton BUT (bac+3), tu vises en général l'entrée en 1re année du cycle master de l'école, pour ressortir bac+5.
+
+**Ce que vaut ton BUT**
+- Le BUT est une licence professionnelle organisée en 180 crédits européens, délivrée en IUT (Légifrance) : un diplôme national bac+3, reconnu pour une candidature en admission parallèle.
+- Côté écoles : les écoles de commerce privées peuvent être autorisées par le ministère, après évaluation de la commission d'évaluation des formations de gestion (CEFDG), à délivrer des diplômes visés — c'est le gage officiel de qualité — et certains donnent le grade de master (Ministère de l'Enseignement supérieur). Vise un diplôme visé.
+
+**La démarche, en général**
+- Tu postules directement auprès de chaque école, ou via un concours commun d'admission parallèle qui ouvre les portes de plusieurs écoles (Passerelle, Tremplin, par exemple).
+- La sélection se fait sur dossier (notes, stages, alternance), tests et entretien ; les épreuves exactes dépendent de chaque concours ou école.
+- Le niveau d'entrée — 1re année du programme ou directement le cycle master — et les équivalences sont fixés par chaque école.
+- Tu prépares ton dossier pendant ta 3e année de BUT.
+
+**Ce que je n'ai pas**
+Je n'ai pas les règles détaillées de ces concours (calendrier, épreuves, frais) dans mes sources vérifiées : regarde les sites officiels des concours et des écoles qui t'intéressent.
+
+Tu veux que je cherche les BUT GEA près de chez toi ?
+
+Sources :
+- Légifrance : « Arrêté du 6 décembre 2019 portant réforme de la licence professionnelle - Légifrance », https://www.legifrance.gouv.fr/loda/id/LEGITEXT000039491826/ (relevé le 2026-09-27)
+- Ministère de l'Enseignement supérieur : « Les établissements d'enseignement supérieur privés | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/les-etablissements-d-enseignement-superieur-prives-46348 (relevé le 2026-09-27)
+=== FIN TACHE oid=af1778f263 ===
+
+=== TACHE oid=7b8d7c96eb ===
+PROFIL : etudiant_superieur ; tags : admissions_paralleles
+
+QUESTION DU JEUNE :
+Après un BTS, quelles écoles d'ingénieurs recrutent sur titre ?
+
+REPONSE DE L'ASSISTANT :
+Je n'ai pas dans mes sources la liste des écoles d'ingénieurs qui recrutent sur titre après un BTS : je ne peux donc pas te les nommer sans risquer de me tromper. Le ministère confirme seulement que certaines écoles admettent des titulaires de BTS, « après un concours spécial ou un entretien et/ou un examen du dossier » (Ministère de l'Enseignement supérieur).
+
+**Les trois voies après un BTS**
+- Une classe préparatoire scientifique aux grandes écoles (ATS), puis les concours (Ministère de l'Enseignement supérieur).
+- Une licence professionnelle ou un BUT dans un domaine compatible avec ton BTS (Ministère de l'Enseignement supérieur).
+- Une admission directe dans certaines écoles d'ingénieurs, sur concours spécial, entretien et/ou dossier (Ministère de l'Enseignement supérieur) — c'est cette voie qu'on appelle souvent « sur titre » ou « admission parallèle », mais chaque école fixe ses propres règles.
+
+**Où trouver la liste**
+- L'annuaire des écoles accréditées par la CTI (Commission des titres d'ingénieur), qui recense toutes les écoles habilitées.
+- La page « admissions » de chaque école qui t'intéresse : cherche la rubrique candidats en bac+2 (BTS/BUT/DUT), qui précise si l'entrée se fait sur dossier, sur titre ou sur concours.
+
+Tu veux que je cherche comment fonctionne la prépa ATS, l'autre voie vers les écoles après un BTS ?
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Brevet de technicien supérieur (BTS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/brevet-de-technicien-superieur-bts-45915 (relevé le 2026-09-27)
+=== FIN TACHE oid=7b8d7c96eb ===
+
+=== TACHE oid=d893797df6 ===
+PROFIL : etudiant_superieur ; tags : ecoles_reconnues
+
+QUESTION DU JEUNE :
+Un mastère spécialisé, ça vaut un master ?
+
+REPONSE DE L'ASSISTANT :
+Non, **un “mastère spécialisé” (MS) ne vaut pas automatiquement un master** au sens universitaire.
+
+### 1) Le **master** : diplôme national bac+5
+Un **master** est un **diplôme national** délivré par une université ou une école habilitée par l’État. Il confère le **grade de master** et vaut **bac+5** officiellement : poursuite en doctorat possible, reconnaissance claire dans la fonction publique, à l’étranger, etc.
+
+Exemples :  
+- Master Finance – Université Paris-Dauphine-PSL  
+- Master Droit des affaires – Université Paris 1 Panthéon-Sorbonne  
+- Master Data Science – Université Grenoble Alpes
+
+### 2) Le **mastère spécialisé** : label bac+6 de la Conférence des Grandes Écoles
+Le **Mastère Spécialisé** est un **label de la Conférence des Grandes Écoles (CGE)**, créé surtout pour se spécialiser après un bac+5. Il est généralement accessible après un diplôme d’ingénieur, un master, un diplôme d’école de commerce, parfois après bac+4 avec expérience.
+
+Il correspond souvent à un niveau **bac+6 en spécialisation**, mais **ce n’est pas un diplôme national de master**. Il peut être très reconnu par les entreprises, surtout s’il est délivré par une grande école.
+
+Exemples réputés :  
+- MS Entrepreneurs – HEC Paris  
+- MS Strategy & Management of International Business – ESSEC  
+- MS Cybersécurité – Télécom Paris  
+- MS Management de projets industriels – CentraleSupélec  
+- MS Finance – ESCP ou emlyon selon les programmes
+
+### 3) Attention au mot “mastère”
+Le terme **“mastère” seul** peut être trompeur. Certaines écoles privées utilisent “mastère” pour désigner une formation bac+5, mais cela ne signifie pas forcément que c’est un master reconnu par l’État.
+
+À vérifier absolument :  
+- La formation donne-t-elle le **grade de master** ?  
+- Est-elle inscrite au **RNCP niveau 7** ?  
+- Est-ce un vrai **Mastère Spécialisé CGE** ?  
+- Quel est le taux d’emploi, le salaire médian, les entreprises qui recrutent ?  
+- Quel coût ? Certains MS en grande école coûtent souvent entre **12 000 et 30 000 €**, parfois plus.
+
+### En résumé
+- **Master** = diplôme national bac+5, reconnaissance académique forte.  
+- **Mastère spécialisé** = label CGE post-bac+5, souvent très professionnel et reconnu, mais pas équivalent juridiquement à un master.  
+- **“Mastère” privé** = à examiner avec prudence.
+
+Si tu hésites entre deux formations précises, compare surtout leur **reconnaissance officielle, réseau école, alternance, insertion et coût**.
+=== FIN TACHE oid=d893797df6 ===

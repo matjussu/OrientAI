@@ -96,7 +96,9 @@ def test_domaines_filtre_le_principal_et_decompte_par_type(fil):
     # CPGE ; masters 313 (180).
     # Base P2 (7bcdbbe0b031, 29/10, B246) : 199 licences, autant qu'en SQL (rangement principal maths), dont 14 Sciences et technologies (second principal
     # maths, 13655) ; les 3 autres de plus que L3 ne sont pas décomposées (à vérifier). CPGE et masters inchangés.
-    assert r.meta["par_type"]["licence"] == 199 and r.meta["par_type"]["cpge"] == 165 and "las" not in r.meta["par_type"]
+    # Train 1 (catalogue 2026, rangement principal maths, mesuré le 17/11 contre la base v2t) : licences 199 -> 183 (28
+    # sorties, 12 neuves) ; CPGE 165 -> 166 (1 neuve).
+    assert r.meta["par_type"]["licence"] == 183 and r.meta["par_type"]["cpge"] == 166 and "las" not in r.meta["par_type"]
     assert "Par type : " in r.texte
     m = fil.executer("chercher_masters", {"domaines": ["maths"], "limite": 5})
     assert m.meta["par_type"] == {"master": 313}

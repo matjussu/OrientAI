@@ -156,7 +156,16 @@ def test_k_outil_2_filieres_egales_au_compte_independant(v2i):
 def test_k_outil_2_sans_bloc_dit_non_indique(v2i):
     sans = [f["id"] for f in json.loads(MESURE_BLOC.read_text(encoding="utf-8"))["fiches"] if not f["bloc_acces_sante"]]
     assert len(sans) == 80
-    assert "non indiqué sur la fiche Parcoursup" in _t(v2i, "suites", id=sans[0])
+    # Train 1 (catalogue 2026, mesuré le 17/11) : les 80 fiches de la mesure sont toutes sorties du catalogue 2026, et
+    # toute PASS ou LAS dont la page est relevée porte le bloc (720). Le témoin prend une PASS ou LAS dont la page n'est
+    # pas relevée (25 neuves), lue dans la base : l'outil dit de même « non indiqué sur la fiche Parcoursup ».
+    import sqlite3
+    with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
+        temoin = con.execute("SELECT v.id FROM valeur v JOIN formation f ON f.id = v.id WHERE f.type IN ('pass', 'las') "
+                             "AND v.champ = 'sante.filieres_candidatables' AND v.statut = 'non_disponible' "
+                             "ORDER BY v.id").fetchone()
+    sources = [i for i in sans if i in v2i.par_id] or ([temoin[0]] if temoin else [])
+    assert sources and "non indiqué sur la fiche Parcoursup" in _t(v2i, "suites", id=sources[0])
 
 
 @base_du_lot
@@ -274,9 +283,10 @@ def test_places_de_la_fiche_avec_l_entree_en_2e_annee(v2i):
 
 # ── Accès A1 à A6 (test d'accès, mesures/acces_pass_las.py) ─────────────────────────────────
 @base_du_lot
-def test_a3_las_par_intitule_trouve_les_513(v2i):
+def test_a3_las_par_intitule_trouve_les_las(v2i):
     r = v2i.executer("chercher_formations", {"intitule_contient": "LAS"})
-    assert r.meta["nb_resultats"] == 513
+    # 513 sur la v2t ; train 1 (catalogue 2026, mesuré le 17/11 contre la base v2t) : 463 = 513 - 64 sorties + 14 neuves.
+    assert r.meta["nb_resultats"] == 463
 
 
 @base_du_lot

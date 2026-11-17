@@ -1,0 +1,421 @@
+{
+ "P-PRO-APP": {
+  "comptes": {
+   "formations": 649,
+   "justes": 640,
+   "fausses": 9,
+   "filiere et groupe justes": 649,
+   "justes aux espaces pres": 640
+  },
+  "exemples_fausses": [
+   {
+    "nm": "Formation professionnelle - Titre professionnel - Technicien(ne) supérieur(e) en méthodes et exploitation logistique (Bac +2) - en apprentissage - Entièrement en distanciel",
+    "vrai": [
+     "5_Formation professionnelle",
+     "Formation professionnelle",
+     "Titre professionnel - Technicien(ne) supérieur(e) en méthodes et exploitation logistique (Bac +2) - en apprentissage"
+    ],
+    "regle": [
+     "5_Formation professionnelle",
+     "Formation professionnelle",
+     "Titre professionnel - Technicien(ne) supérieur(e) en méthodes et exploitation logistique (Bac +2) - en apprentissage - Entièrement en distanciel"
+    ]
+   },
+   {
+    "nm": "Formation professionnelle - Titre professionnel - Technicien(ne) supérieur(e) en méthodes et exploitation logistique (Bac +2) - en apprentissage - Entièrement en distanciel",
+    "vrai": [
+     "5_Formation professionnelle",
+     "Formation professionnelle",
+     "Titre professionnel - Technicien(ne) supérieur(e) en méthodes et exploitation logistique (Bac +2) - en apprentissage"
+    ],
+    "regle": [
+     "5_Formation professionnelle",
+     "Formation professionnelle",
+     "Titre professionnel - Technicien(ne) supérieur(e) en méthodes et exploitation logistique (Bac +2) - en apprentissage - Entièrement en distanciel"
+    ]
+   },
+   {
+    "nm": "Formation professionnelle - Développeur Informatique (Bac +2) - en apprentissage - Entièrement en distanciel",
+    "vrai": [
+     "5_Formation professionnelle",
+     "Formation professionnelle",
+     "Développeur Informatique (Bac +2) - en apprentissage"
+    ],
+    "regle": [
+     "5_Formation professionnelle",
+     "Formation professionnelle",
+     "Développeur Informatique (Bac +2) - en apprentissage - Entièrement en distanciel"
+    ]
+   },
+   {
+    "nm": "Formation professionnelle - Titre professionnel - Négociateur technico-commercial (Bac +2) - en apprentissage - Entièrement en distanciel",
+    "vrai": [
+     "5_Formation professionnelle",
+     "Formation professionnelle",
+     "Titre professionnel - Négociateur technico-commercial (Bac +2) - en apprentissage"
+    ],
+    "regle": [
+     "5_Formation professionnelle",
+     "Formation professionnelle",
+     "Titre professionnel - Négociateur technico-commercial (Bac +2) - en apprentissage - Entièrement en distanciel"
+    ]
+   },
+   {
+    "nm": "Formation professionnelle - Chargé d'études en rénovation énergétique (Bac +2) - en apprentissage - Entièrement en distanciel",
+    "vrai": [
+     "5_Formation professionnelle",
+     "Formation professionnelle",
+     "Chargé d'études en rénovation énergétique (Bac +2) - en apprentissage"
+    ],
+    "regle": [
+     "5_Formation professionnelle",
+     "Formation professionnelle",
+     "Chargé d'études en rénovation énergétique (Bac +2) - en apprentissage - Entièrement en distanciel"
+    ]
+   }
+  ]
+ },
+ "P-PRO-PSUP": {
+  "comptes": {
+   "formations": 1,
+   "justes": 0,
+   "fausses": 1,
+   "filiere et groupe justes": 1,
+   "justes aux espaces pres": 0
+  },
+  "exemples_fausses": [
+   {
+    "nm": "Formation professionnelle - Aumônerie protestante, médiation et société - Entièrement en distanciel",
+    "vrai": [
+     "Autre formation",
+     "Formation professionnelle",
+     "Aumônerie protestante, médiation et société"
+    ],
+    "regle": [
+     "Autre formation",
+     "Formation professionnelle",
+     "Aumônerie protestante, médiation et société - Entièrement en distanciel"
+    ]
+   }
+  ]
+ },
+ "P-BPJEPS-APP": {
+  "comptes": {
+   "formations": 69,
+   "justes": 69,
+   "fausses": 0,
+   "filiere et groupe justes": 69,
+   "justes aux espaces pres": 69
+  },
+  "exemples_fausses": []
+ },
+ "P-BPJEPS-PSUP": {
+  "comptes": {
+   "formations": 79,
+   "justes": 72,
+   "fausses": 7,
+   "filiere et groupe justes": 79,
+   "justes aux espaces pres": 72
+  },
+  "exemples_fausses": [
+   {
+    "nm": "BPJEPS - Spécialité Educateur sportif - Mention Activités de la forme - Option : Cours collectifs",
+    "vrai": [
+     "Autre formation",
+     "BPJEPS",
+     "Spécialité Educateur sportif - Mention Activités de la forme"
+    ],
+    "regle": [
+     "Autre formation",
+     "BPJEPS",
+     "Spécialité Educateur sportif - Mention Activités de la forme - Option : Cours collectifs"
+    ]
+   },
+   {
+    "nm": "BPJEPS - Spécialité Educateur sportif - Mention Activités de la forme - Options : Cours collectifs et Haltérophilie musculation",
+    "vrai": [
+     "Autre formation",
+     "BPJEPS",
+     "Spécialité Educateur sportif - Mention Activités de la forme"
+    ],
+    "regle": [
+     "Autre formation",
+     "BPJEPS",
+     "Spécialité Educateur sportif - Mention Activités de la forme - Options : Cours collectifs et Haltérophilie musculation"
+    ]
+   },
+   {
+    "nm": "BPJEPS - Spécialité Educateur sportif - Mention Activités de la forme - Option : Cours collectifs",
+    "vrai": [
+     "Autre formation",
+     "BPJEPS",
+     "Spécialité Educateur sportif - Mention Activités de la forme"
+    ],
+    "regle": [
+     "Autre formation",
+     "BPJEPS",
+     "Spécialité Educateur sportif - Mention Activités de la forme - Option : Cours collectifs"
+    ]
+   },
+   {
+    "nm": "BPJEPS - Spécialité Educateur sportif - Mention Activités de la forme - Option : Haltérophilie musculation",
+    "vrai": [
+     "Autre formation",
+     "BPJEPS",
+     "Spécialité Educateur sportif - Mention Activités de la forme"
+    ],
+    "regle": [
+     "Autre formation",
+     "BPJEPS",
+     "Spécialité Educateur sportif - Mention Activités de la forme - Option : Haltérophilie musculation"
+    ]
+   },
+   {
+    "nm": "BPJEPS - Spécialité Educateur sportif - Mention Activités de la forme - Bi-option : Haltérophilie - Musculation et Cours collectifs",
+    "vrai": [
+     "Autre formation",
+     "BPJEPS",
+     "Spécialité Educateur sportif - Mention Activités de la forme"
+    ],
+    "regle": [
+     "Autre formation",
+     "BPJEPS",
+     "Spécialité Educateur sportif - Mention Activités de la forme - Bi-option : Haltérophilie - Musculation et Cours collectifs"
+    ]
+   }
+  ]
+ },
+ "P-DEJEPS-APP": {
+  "comptes": {
+   "formations": 1,
+   "justes": 1,
+   "fausses": 0,
+   "filiere et groupe justes": 1,
+   "justes aux espaces pres": 1
+  },
+  "exemples_fausses": []
+ },
+ "P-DEJEPS-PSUP": {
+  "comptes": {
+   "formations": 2,
+   "justes": 2,
+   "fausses": 0,
+   "filiere et groupe justes": 2,
+   "justes aux espaces pres": 2
+  },
+  "exemples_fausses": []
+ },
+ "P-CS-APP": {
+  "comptes": {
+   "formations": 403,
+   "justes": 403,
+   "fausses": 0,
+   "filiere et groupe justes": 403,
+   "justes aux espaces pres": 403
+  },
+  "exemples_fausses": []
+ },
+ "P-CS-PSUP": {
+  "comptes": {
+   "formations": 364,
+   "justes": 362,
+   "fausses": 2,
+   "filiere et groupe justes": 364,
+   "justes aux espaces pres": 362
+  },
+  "exemples_fausses": [
+   {
+    "nm": "Certificat de Spécialisation - Sommellerie - option vins de champagne",
+    "vrai": [
+     "Autre formation",
+     "Certificat de Spécialisation",
+     "Sommellerie"
+    ],
+    "regle": [
+     "Autre formation",
+     "Certificat de Spécialisation",
+     "Sommellerie - option vins de champagne"
+    ]
+   },
+   {
+    "nm": "Certificat de Spécialisation - Animation-gestion de projets dans le secteur sportif - Mention Activités Pour Tous (APT)",
+    "vrai": [
+     "Autre formation",
+     "Certificat de Spécialisation",
+     "Animation-gestion de projets dans le secteur sportif"
+    ],
+    "regle": [
+     "Autre formation",
+     "Certificat de Spécialisation",
+     "Animation-gestion de projets dans le secteur sportif - Mention Activités Pour Tous (APT)"
+    ]
+   }
+  ]
+ },
+ "P-CSA-APP": {
+  "comptes": {
+   "formations": 241,
+   "justes": 241,
+   "fausses": 0,
+   "filiere et groupe justes": 241,
+   "justes aux espaces pres": 241
+  },
+  "exemples_fausses": []
+ },
+ "P-DEUST-APP": {
+  "comptes": {
+   "formations": 102,
+   "justes": 95,
+   "fausses": 7,
+   "filiere et groupe justes": 102,
+   "justes aux espaces pres": 95
+  },
+  "exemples_fausses": [
+   {
+    "nm": "DEUST - Animation et gestion des activités physiques, sportives ou culturelles - en apprentissage - Animation du football",
+    "vrai": [
+     "3_DEUST",
+     "DEUST",
+     "Animation et gestion des activités physiques, sportives ou culturelles - en apprentissage"
+    ],
+    "regle": [
+     "3_DEUST",
+     "DEUST",
+     "Animation et gestion des activités physiques, sportives ou culturelles - en apprentissage - Animation du football"
+    ]
+   },
+   {
+    "nm": "DEUST - Animation et gestion des activités physiques, sportives ou culturelles - en apprentissage - Parcours Football",
+    "vrai": [
+     "3_DEUST",
+     "DEUST",
+     "Animation et gestion des activités physiques, sportives ou culturelles - en apprentissage"
+    ],
+    "regle": [
+     "3_DEUST",
+     "DEUST",
+     "Animation et gestion des activités physiques, sportives ou culturelles - en apprentissage - Parcours Football"
+    ]
+   },
+   {
+    "nm": "DEUST - Animation et gestion des activités physiques, sportives ou culturelles - Parcours Football - en apprentissage",
+    "vrai": [
+     "3_DEUST",
+     "DEUST",
+     "Animation et gestion des activités physiques, sportives ou culturelles - en apprentissage"
+    ],
+    "regle": [
+     "3_DEUST",
+     "DEUST",
+     "Animation et gestion des activités physiques, sportives ou culturelles - Parcours Football - en apprentissage"
+    ]
+   },
+   {
+    "nm": "DEUST - Animation et gestion des activités physiques, sportives ou culturelles - en apprentissage - Parcours Natation, activités aquatiques et surveillance - en apprentissage",
+    "vrai": [
+     "3_DEUST",
+     "DEUST",
+     "Animation et gestion des activités physiques, sportives ou culturelles - en apprentissage"
+    ],
+    "regle": [
+     "3_DEUST",
+     "DEUST",
+     "Animation et gestion des activités physiques, sportives ou culturelles - en apprentissage - Parcours Natation, activités aquatiques et surveillance - en apprentissage"
+    ]
+   },
+   {
+    "nm": "DEUST - Animation et gestion des activités physiques, sportives ou culturelles - en apprentissage - Parcours Multisports",
+    "vrai": [
+     "3_DEUST",
+     "DEUST",
+     "Animation et gestion des activités physiques, sportives ou culturelles - en apprentissage"
+    ],
+    "regle": [
+     "3_DEUST",
+     "DEUST",
+     "Animation et gestion des activités physiques, sportives ou culturelles - en apprentissage - Parcours Multisports"
+    ]
+   }
+  ]
+ },
+ "P-DEUST-PSUP": {
+  "comptes": {
+   "formations": 57,
+   "justes": 38,
+   "fausses": 19,
+   "filiere et groupe justes": 57,
+   "justes aux espaces pres": 38
+  },
+  "exemples_fausses": [
+   {
+    "nm": "DEUST - Animation et gestion des activités physiques, sportives ou culturelles - Parcours Animation, activités sportives, loisirs et gestion de structures",
+    "vrai": [
+     "Autre formation",
+     "DEUST",
+     "Animation et gestion des activités physiques, sportives ou culturelles"
+    ],
+    "regle": [
+     "Autre formation",
+     "DEUST",
+     "Animation et gestion des activités physiques, sportives ou culturelles - Parcours Animation, activités sportives, loisirs et gestion de structures"
+    ]
+   },
+   {
+    "nm": "DEUST - Animation et gestion des activités physiques, sportives ou culturelles - Parcours Animation",
+    "vrai": [
+     "Autre formation",
+     "DEUST",
+     "Animation et gestion des activités physiques, sportives ou culturelles"
+    ],
+    "regle": [
+     "Autre formation",
+     "DEUST",
+     "Animation et gestion des activités physiques, sportives ou culturelles - Parcours Animation"
+    ]
+   },
+   {
+    "nm": "DEUST - Animation et gestion des activités physiques, sportives ou culturelles - Parcours natation, activités aquatiques et surveillance",
+    "vrai": [
+     "Autre formation",
+     "DEUST",
+     "Animation et gestion des activités physiques, sportives ou culturelles"
+    ],
+    "regle": [
+     "Autre formation",
+     "DEUST",
+     "Animation et gestion des activités physiques, sportives ou culturelles - Parcours natation, activités aquatiques et surveillance"
+    ]
+   },
+   {
+    "nm": "DEUST - Animation et gestion des activités physiques, sportives ou culturelles - Parcours Natation activités aquatiques et surveillance",
+    "vrai": [
+     "Autre formation",
+     "DEUST",
+     "Animation et gestion des activités physiques, sportives ou culturelles"
+    ],
+    "regle": [
+     "Autre formation",
+     "DEUST",
+     "Animation et gestion des activités physiques, sportives ou culturelles - Parcours Natation activités aquatiques et surveillance"
+    ]
+   },
+   {
+    "nm": "DEUST - Animation et gestion des activités physiques, sportives ou culturelles - Parcours Natation, Activités Aquatiques et Surveillance",
+    "vrai": [
+     "Autre formation",
+     "DEUST",
+     "Animation et gestion des activités physiques, sportives ou culturelles"
+    ],
+    "regle": [
+     "Autre formation",
+     "DEUST",
+     "Animation et gestion des activités physiques, sportives ou culturelles - Parcours Natation, Activités Aquatiques et Surveillance"
+    ]
+   }
+  ]
+ },
+ "P-LPE": {
+  "comptes": {},
+  "exemples_fausses": []
+ }
+}

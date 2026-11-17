@@ -1,0 +1,609 @@
+{
+ "liens_deux_bouts": 632,
+ "tirage": [
+  {
+   "depart_for": "FOR.11463",
+   "depart_onisep": "licence mention philosophie",
+   "depart_base": [
+    {
+     "noeud": "dn:licence:PHILOSOPHIE",
+     "libelle": "Philosophie"
+    }
+   ],
+   "arrivee_for": "FOR.5032",
+   "arrivee_onisep": "master mention histoire et philosophie des sciences",
+   "arrivee_base": [
+    {
+     "noeud": "dn:master:HISTOIRE ET PHILOSOPHIE DES SCIENCES",
+     "libelle": "Histoire et philosophie des sciences"
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.4904",
+   "depart_onisep": "licence mention sciences de l'éducation et de la formation",
+   "depart_base": [
+    {
+     "noeud": "dn:licence:SCIENCES DE L EDUCATION ET DE LA FORMATION",
+     "libelle": "Sciences de l'éducation et de la formation"
+    }
+   ],
+   "arrivee_for": "FOR.10956",
+   "arrivee_onisep": "licence pro mention intervention sociale : accompagnement social",
+   "arrivee_base": [
+    {
+     "mention_lp": "INTERVENTION SOCIALE ACCOMPAGNEMENT SOCIAL",
+     "fiches": 5,
+     "exemple": [
+      "univ:s02c8fc25d15",
+      "Université Jean Monnet - Saint-Etienne"
+     ]
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.10529",
+   "depart_onisep": "BTS comptabilité et gestion",
+   "depart_base": [
+    {
+     "noeud": "dn:bts:COMPTABILITE ET GESTION",
+     "libelle": "BTS comptabilité et gestion"
+    }
+   ],
+   "arrivee_for": "FOR.11218",
+   "arrivee_onisep": "licence pro mention management et gestion des organisations",
+   "arrivee_base": [
+    {
+     "mention_lp": "MANAGEMENT ET GESTION DES ORGANISATIONS",
+     "fiches": 26,
+     "exemple": [
+      "univ:s1220bb8c877",
+      "Université de Limoges"
+     ]
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.10289",
+   "depart_onisep": "licence mention psychologie",
+   "depart_base": [
+    {
+     "noeud": "dn:licence:PSYCHOLOGIE",
+     "libelle": "Psychologie"
+    }
+   ],
+   "arrivee_for": "FOR.10956",
+   "arrivee_onisep": "licence pro mention intervention sociale : accompagnement social",
+   "arrivee_base": [
+    {
+     "mention_lp": "INTERVENTION SOCIALE ACCOMPAGNEMENT SOCIAL",
+     "fiches": 5,
+     "exemple": [
+      "univ:s02c8fc25d15",
+      "Université Jean Monnet - Saint-Etienne"
+     ]
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.10172",
+   "depart_onisep": "licence mention économie",
+   "depart_base": [
+    {
+     "noeud": "dn:licence:ECONOMIE",
+     "libelle": "Economie"
+    }
+   ],
+   "arrivee_for": "FOR.10311",
+   "arrivee_onisep": "master mention économie appliquée",
+   "arrivee_base": [
+    {
+     "noeud": "dn:master:ECONOMIE APPLIQUEE",
+     "libelle": "Économie appliquée"
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.11621",
+   "depart_onisep": "licence mention géographie et aménagement",
+   "depart_base": [
+    {
+     "noeud": "dn:licence:GEOGRAPHIE ET AMENAGEMENT",
+     "libelle": "Géographie et aménagement"
+    }
+   ],
+   "arrivee_for": "FOR.10353",
+   "arrivee_onisep": "master mention géopolitique",
+   "arrivee_base": [
+    {
+     "noeud": "dn:master:GEOPOLITIQUE",
+     "libelle": "Géopolitique"
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.6775",
+   "depart_onisep": "BTS métiers de la mesure",
+   "depart_base": [
+    {
+     "noeud": "dn:bts:METIERS DE LA MESURE",
+     "libelle": "BTS métiers de la mesure"
+    }
+   ],
+   "arrivee_for": "FOR.11576",
+   "arrivee_onisep": "licence pro mention chimie et physique des matériaux",
+   "arrivee_base": [
+    {
+     "mention_lp": "CHIMIE ET PHYSIQUE DES MATERIAUX",
+     "fiches": 5,
+     "exemple": [
+      "univ:s5d5b5d23e54",
+      "Sorbonne Université"
+     ]
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.290",
+   "depart_onisep": "BTS géologie appliquée",
+   "depart_base": [
+    {
+     "noeud": "dn:bts:GEOLOGIE APPLIQUEE",
+     "libelle": "BTS géologie appliquée"
+    }
+   ],
+   "arrivee_for": "FOR.11108",
+   "arrivee_onisep": "licence mention sciences de la vie et de la Terre",
+   "arrivee_base": [
+    {
+     "noeud": "dn:licence:SCIENCES DE LA VIE ET DE LA TERRE",
+     "libelle": "Sciences de la vie et de la Terre"
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.7964",
+   "depart_onisep": "BUT métiers de la transition et de l'efficacité énergétiques parcours optimisation énergétique pour le bâtiment et l'industrie",
+   "depart_base": [
+    {
+     "noeud": "dn:but:METIERS DE LA TRANSITION ET DE L EFFICACITE ENERGETIQUES PARCOURS OPTIMISATION ENERGETIQUE POUR LE BATIMENT ET L INDUSTRIE",
+     "libelle": "BUT métiers de la transition et de l'efficacité énergétiques parcours optimisation énergétique pour le bâtiment et l'industrie"
+    }
+   ],
+   "arrivee_for": "FOR.10040",
+   "arrivee_onisep": "master mention énergétique, thermique",
+   "arrivee_base": [
+    {
+     "noeud": "dn:master:ENERGETIQUE THERMIQUE",
+     "libelle": "Énergétique, thermique"
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.7541",
+   "depart_onisep": "BTS maintenance des systèmes option C systèmes éoliens",
+   "depart_base": [
+    {
+     "noeud": "dn:bts:MAINTENANCE DES SYSTEMES OPTION C SYSTEMES EOLIENS",
+     "libelle": "BTS maintenance des systèmes option C systèmes éoliens"
+    }
+   ],
+   "arrivee_for": "FOR.11356",
+   "arrivee_onisep": "licence pro mention maintenance des systèmes industriels, de production et d'énergie",
+   "arrivee_base": [
+    {
+     "mention_lp": "MAINTENANCE DES SYSTEMES INDUSTRIELS DE PRODUCTION ET D ENERGIE",
+     "fiches": 7,
+     "exemple": [
+      "univ:s20deafe1ece",
+      "Université d'Artois"
+     ]
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.11135",
+   "depart_onisep": "licence mention lettres",
+   "depart_base": [
+    {
+     "noeud": "dn:licence:LETTRES",
+     "libelle": "Lettres"
+    }
+   ],
+   "arrivee_for": "FOR.9610",
+   "arrivee_onisep": "master mention information, communication",
+   "arrivee_base": [
+    {
+     "noeud": "dn:master:INFORMATION COMMUNICATION",
+     "libelle": "Information, communication"
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.11543",
+   "depart_onisep": "licence mention histoire de l'art et archéologie",
+   "depart_base": [
+    {
+     "noeud": "dn:licence:HISTOIRE DE L ART ET ARCHEOLOGIE",
+     "libelle": "Histoire de l'art et archéologie"
+    }
+   ],
+   "arrivee_for": "FOR.10366",
+   "arrivee_onisep": "master mention direction de projets ou établissements culturels",
+   "arrivee_base": [
+    {
+     "noeud": "dn:master:DIRECTION DE PROJETS OU ETABLISSEMENTS CULTURELS",
+     "libelle": "Direction de projets ou établissements culturels"
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.10072",
+   "depart_onisep": "licence mention sciences du langage",
+   "depart_base": [
+    {
+     "noeud": "dn:licence:SCIENCES DU LANGAGE",
+     "libelle": "Sciences du langage"
+    }
+   ],
+   "arrivee_for": "FOR.10029",
+   "arrivee_onisep": "master mention langues et sociétés",
+   "arrivee_base": [
+    {
+     "noeud": "dn:master:LANGUES ET SOCIETES",
+     "libelle": "Langues et sociétés"
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.11622",
+   "depart_onisep": "licence mention histoire",
+   "depart_base": [
+    {
+     "noeud": "dn:licence:HISTOIRE",
+     "libelle": "Histoire"
+    }
+   ],
+   "arrivee_for": "FOR.6750",
+   "arrivee_onisep": "master mention culture, patrimoine et médiation",
+   "arrivee_base": [
+    {
+     "noeud": "dn:master:CULTURE PATRIMOINE ET MEDIATION",
+     "libelle": "Culture, patrimoine et médiation"
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.8473",
+   "depart_onisep": "BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux",
+   "depart_base": [
+    {
+     "noeud": "dn:bts:CYBERSECURITE INFORMATIQUE ET RESEAUX ELECTRONIQUE OPTION B ELECTRONIQUE ET RESEAUX",
+     "libelle": "BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux"
+    }
+   ],
+   "arrivee_for": "FOR.10296",
+   "arrivee_onisep": "licence mention sciences pour l'ingénieur",
+   "arrivee_base": [
+    {
+     "noeud": "dn:licence:SCIENCES POUR L INGENIEUR",
+     "libelle": "Sciences pour l'ingénieur"
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.10290",
+   "depart_onisep": "licence mention physique",
+   "depart_base": [
+    {
+     "noeud": "dn:licence:PHYSIQUE",
+     "libelle": "Physique"
+    }
+   ],
+   "arrivee_for": "FOR.11576",
+   "arrivee_onisep": "licence pro mention chimie et physique des matériaux",
+   "arrivee_base": [
+    {
+     "mention_lp": "CHIMIE ET PHYSIQUE DES MATERIAUX",
+     "fiches": 5,
+     "exemple": [
+      "univ:s5d5b5d23e54",
+      "Sorbonne Université"
+     ]
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.5987",
+   "depart_onisep": "BTS services informatiques aux organisations option A solutions d'infrastructure, systèmes et réseaux",
+   "depart_base": [
+    {
+     "noeud": "dn:bts:SERVICES INFORMATIQUES AUX ORGANISATIONS OPTION A SOLUTIONS D INFRASTRUCTURE SYSTEMES ET RESEAUX",
+     "libelle": "BTS services informatiques aux organisations option A solutions d'infrastructure, systèmes et réseaux"
+    }
+   ],
+   "arrivee_for": "FOR.11055",
+   "arrivee_onisep": "licence pro mention métiers de l'informatique : administration et sécurité des systèmes et des réseaux",
+   "arrivee_base": [
+    {
+     "mention_lp": "METIERS DE L INFORMATIQUE ADMINISTRATION ET SECURITE DES SYSTEMES ET DES RESEAUX",
+     "fiches": 11,
+     "exemple": [
+      "univ:s06a3362fd7d",
+      "Lyon-I université"
+     ]
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.10072",
+   "depart_onisep": "licence mention sciences du langage",
+   "depart_base": [
+    {
+     "noeud": "dn:licence:SCIENCES DU LANGAGE",
+     "libelle": "Sciences du langage"
+    }
+   ],
+   "arrivee_for": "FOR.11242",
+   "arrivee_onisep": "licence pro mention métiers du livre : édition et commerce du livre",
+   "arrivee_base": [
+    {
+     "mention_lp": "METIERS DU LIVRE EDITION ET COMMERCE DU LIVRE",
+     "fiches": 6,
+     "exemple": [
+      "univ:s6ba7d22a922",
+      "Université de Haute-Alsace"
+     ]
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.11463",
+   "depart_onisep": "licence mention philosophie",
+   "depart_base": [
+    {
+     "noeud": "dn:licence:PHILOSOPHIE",
+     "libelle": "Philosophie"
+    }
+   ],
+   "arrivee_for": "FOR.11225",
+   "arrivee_onisep": "licence pro mention métiers de l'information : métiers du journalisme et de la presse",
+   "arrivee_base": [
+    {
+     "mention_lp": "METIERS DE L INFORMATION METIERS DU JOURNALISME ET DE LA PRESSE",
+     "fiches": 4,
+     "exemple": [
+      "univ:s1aad5f636f9",
+      "Université de Perpignan Via Domitia"
+     ]
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.1884",
+   "depart_onisep": "BTS conception et industrialisation en microtechniques",
+   "depart_base": [
+    {
+     "noeud": "dn:bts:CONCEPTION ET INDUSTRIALISATION EN MICROTECHNIQUES",
+     "libelle": "BTS conception et industrialisation en microtechniques"
+    }
+   ],
+   "arrivee_for": "FOR.11245",
+   "arrivee_onisep": "licence pro mention métiers de l'électronique : fabrication de cartes et sous-ensembles électroniques",
+   "arrivee_base": [
+    {
+     "mention_lp": "METIERS DE L ELECTRONIQUE FABRICATION DE CARTES ET SOUS ENSEMBLES ELECTRONIQUES",
+     "fiches": 1,
+     "exemple": [
+      "univ:s9d5e5b49af0",
+      "Université de Toulouse"
+     ]
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.575",
+   "depart_onisep": "BTS métiers de la chimie",
+   "depart_base": [
+    {
+     "noeud": "dn:bts:METIERS DE LA CHIMIE",
+     "libelle": "BTS métiers de la chimie"
+    }
+   ],
+   "arrivee_for": "FOR.11369",
+   "arrivee_onisep": "licence pro mention qualité, hygiène, sécurité, santé, environnement",
+   "arrivee_base": [
+    {
+     "mention_lp": "QUALITE HYGIENE SECURITE SANTE ENVIRONNEMENT",
+     "fiches": 22,
+     "exemple": [
+      "univ:s2043b029fd1",
+      "Université Paris Cité"
+     ]
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.10711",
+   "depart_onisep": "BTSA développement et animation de projets territoriaux",
+   "depart_base": [
+    {
+     "noeud": "dn:bts:DEVELOPPEMENT ET ANIMATION DE PROJETS TERRITORIAUX",
+     "libelle": "BTSA développement et animation de projets territoriaux"
+    }
+   ],
+   "arrivee_for": "FOR.11351",
+   "arrivee_onisep": "licence pro mention métiers de la protection et de la gestion de l'environnement",
+   "arrivee_base": [
+    {
+     "mention_lp": "METIERS DE LA PROTECTION ET DE LA GESTION DE L ENVIRONNEMENT",
+     "fiches": 26,
+     "exemple": [
+      "univ:s1ca51c6a43a",
+      "Université Grenoble Alpes"
+     ]
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.9166",
+   "depart_onisep": "BTS métiers de l'eau",
+   "depart_base": [
+    {
+     "noeud": "dn:bts:METIERS DE L EAU",
+     "libelle": "BTS métiers de l'eau"
+    }
+   ],
+   "arrivee_for": "FOR.11605",
+   "arrivee_onisep": "licence pro mention génie des procédés pour l'environnement",
+   "arrivee_base": [
+    {
+     "mention_lp": "GENIE DES PROCEDES POUR L ENVIRONNEMENT",
+     "fiches": 2,
+     "exemple": [
+      "univ:sa210ec2a490",
+      "Institut national universitaire Jean-François Champollion"
+     ]
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.8010",
+   "depart_onisep": "BUT métiers du multimédia et de l'internet parcours stratégie de communication numérique et design d'expérience",
+   "depart_base": [
+    {
+     "noeud": "dn:but:METIERS DU MULTIMEDIA ET DE L INTERNET PARCOURS STRATEGIE DE COMMUNICATION NUMERIQUE ET DESIGN D EXPERIENCE",
+     "libelle": "BUT métiers du multimédia et de l'internet parcours stratégie de communication numérique et design d'expérience"
+    }
+   ],
+   "arrivee_for": "FOR.11883",
+   "arrivee_onisep": "master mention création numérique",
+   "arrivee_base": [
+    {
+     "noeud": "dn:master:CREATION NUMERIQUE",
+     "libelle": "Création numérique"
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.6862",
+   "depart_onisep": "CS art de la dorure à chaud",
+   "depart_base": [
+    {
+     "noeud": "dn:cs:CS ART DE LA DORURE A CHAUD",
+     "libelle": "CS art de la dorure à chaud"
+    }
+   ],
+   "arrivee_for": "FOR.5501",
+   "arrivee_onisep": "DN MADE mention livre",
+   "arrivee_base": [
+    {
+     "noeud": "dn:dn_made:DN MADE MENTION LIVRE",
+     "libelle": "DN MADE mention livre"
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.11083",
+   "depart_onisep": "BTS environnement nucléaire",
+   "depart_base": [
+    {
+     "noeud": "dn:bts:ENVIRONNEMENT NUCLEAIRE",
+     "libelle": "BTS environnement nucléaire"
+    }
+   ],
+   "arrivee_for": "FOR.12976",
+   "arrivee_onisep": "licence pro mention gestion et maintenance des installations énergétiques",
+   "arrivee_base": [
+    {
+     "mention_lp": "GESTION ET MAINTENANCE DES INSTALLATIONS ENERGETIQUES",
+     "fiches": 3,
+     "exemple": [
+      "univ:s4e75099df6c",
+      "Université Sorbonne Paris Nord"
+     ]
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.1153",
+   "depart_onisep": "BTS fonderie",
+   "depart_base": [
+    {
+     "noeud": "dn:bts:FONDERIE",
+     "libelle": "BTS fonderie"
+    }
+   ],
+   "arrivee_for": "FOR.11576",
+   "arrivee_onisep": "licence pro mention chimie et physique des matériaux",
+   "arrivee_base": [
+    {
+     "mention_lp": "CHIMIE ET PHYSIQUE DES MATERIAUX",
+     "fiches": 5,
+     "exemple": [
+      "univ:s5d5b5d23e54",
+      "Sorbonne Université"
+     ]
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.9722",
+   "depart_onisep": "licence mention droit",
+   "depart_base": [
+    {
+     "noeud": "dn:licence:DROIT",
+     "libelle": "Droit"
+    }
+   ],
+   "arrivee_for": "FOR.9615",
+   "arrivee_onisep": "master mention droit",
+   "arrivee_base": [
+    {
+     "noeud": "dn:master:DROIT",
+     "libelle": "Droit"
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.11622",
+   "depart_onisep": "licence mention histoire",
+   "depart_base": [
+    {
+     "noeud": "dn:licence:HISTOIRE",
+     "libelle": "Histoire"
+    }
+   ],
+   "arrivee_for": "FOR.11225",
+   "arrivee_onisep": "licence pro mention métiers de l'information : métiers du journalisme et de la presse",
+   "arrivee_base": [
+    {
+     "mention_lp": "METIERS DE L INFORMATION METIERS DU JOURNALISME ET DE LA PRESSE",
+     "fiches": 4,
+     "exemple": [
+      "univ:s1aad5f636f9",
+      "Université de Perpignan Via Domitia"
+     ]
+    }
+   ]
+  },
+  {
+   "depart_for": "FOR.10826",
+   "depart_onisep": "licence mention humanités",
+   "depart_base": [
+    {
+     "noeud": "dn:licence:HUMANITES",
+     "libelle": "Humanités"
+    }
+   ],
+   "arrivee_for": "FOR.5032",
+   "arrivee_onisep": "master mention histoire et philosophie des sciences",
+   "arrivee_base": [
+    {
+     "noeud": "dn:master:HISTOIRE ET PHILOSOPHIE DES SCIENCES",
+     "libelle": "Histoire et philosophie des sciences"
+    }
+   ]
+  }
+ ]
+}

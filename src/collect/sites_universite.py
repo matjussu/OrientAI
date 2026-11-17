@@ -437,9 +437,11 @@ def controler(con) -> dict[str, list]:
                              "WHERE v.champ LIKE 'site\\_%' ESCAPE '\\' AND (s.url IS NULL OR s.source_id NOT LIKE 'site:%')")
     fautes["T-UNIV-NATIONAL"] = q("SELECT id, champ FROM valeur WHERE source_id LIKE 'site:%' "
                                   "AND champ NOT LIKE 'site\\_%' ESCAPE '\\'")
+    # Vague 2 : une fiche `univ` de nature sise porte sa clé SISE (contrôlée par T-SISE-FICHE, graphe_fiches_sise).
     fautes["T-UNIV-CLE"] = q("SELECT f.id FROM formation f WHERE f.espace = 'univ' AND NOT EXISTS (SELECT 1 FROM "
-                             "identifiant i WHERE i.noeud_id = f.id AND i.systeme IN ('cle_insersup_site', "
-                             "'cle_mention_site') AND i.source_id LIKE 'site:%')")
+                             "identifiant i WHERE i.noeud_id = f.id AND ((i.systeme IN ('cle_insersup_site', "
+                             "'cle_mention_site') AND i.source_id LIKE 'site:%') OR (i.systeme = 'cle_sise' AND "
+                             "i.source_id = 'sise_diplomes_2024_25')))")
     vues = {r[0] for r in q("SELECT name FROM sqlite_master WHERE type = 'view'")}
     fautes["T-UNIV-ETAPES"] = q("SELECT de, vers FROM etape_lue WHERE de LIKE 'univ:%' OR vers LIKE 'univ:%' "
                                 "OR regle_id LIKE 'site\\_%' ESCAPE '\\'") if "etape_lue" in vues else \

@@ -14,6 +14,7 @@ Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_V2 :
 - `cs_intitule_prefiltre` : un intitulé qui nomme un certificat de spécialisation repasse par le pré-filtre par mot
   (suite du rebanc B16, B.2) ;
 - `catalogue_non_compacte` : le catalogue de la v2o part tel que pydantic le produit (lot vitesse, L2).
+- `poursuites_sans_attribution` : les poursuites Onisep de `lire_fiche` perdent l'attribution et la réserve (vague 2).
 
 Étape 5 (docs/cerveau/etape5/CONTRAT-etape5.md, choix E5-2 à E5-4), seulement quand `conversation=True` (version v2e5) :
 `mettre_a_jour_profil` prend le schéma `MettreAJourProfilE5`, enregistre ce qui est valide quand une valeur est refusée,
@@ -99,7 +100,10 @@ RAYON_COMMUNE_KM = 20.0
 # avec commune des bancs d'octobre (« BUT informatique » à Montreuil : Orsay, Cergy, Fontainebleau), où le filtre fait ce
 # que l'élève demande (docs/couverture/p2/mesures/b240_appels_reels.json).
 AILLEURS_MAX = 5
-SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine", "ex_aequo_coupes", "libelles_absents",
+SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclue",   # licence pro à part (17/11)
+             "lp_trouvees_par_licence", "vide_avant_site", "lp_texte_non_lu", "insertion_sans_raison",
+             "poursuites_sans_attribution",   # vague 2 : poursuites Onisep rendues sans attribution (src/v2/poursuites.py)
+             "essentiel_tout", "definitions_supprimees", "intitule_sous_chaine", "ex_aequo_coupes", "libelles_absents",
              "appel_entier_refuse", "zone_ignoree", "portee_insertion_absente", "effectifs_juxtaposes",
              "compte_candidats_rendu", "cs_intitule_prefiltre", "fiche_sans_nature", "cs_non_filtrable", "cs_voisin_tu",
              "cs_trouver_ignore", "prefiltre_plafonne", "types_figes", "cs_voisin_apres", "prepa_metiers",
@@ -181,6 +185,12 @@ DESCRIPTION_TYPES_L4 = (DESCRIPTION_TYPES_ECO + " ; « efts » : diplômes d'Ét
                         "formations des écoles supérieures d'art ; « bpjeps », « dejeps » : brevet et diplôme d'État de la "
                         "jeunesse, de l'éducation populaire et du sport ; « iep » : instituts d'études politiques (Sciences Po) ; « fcil » : "
                         "formations complémentaires d'initiative locale ; « dsp » : diplômes de spécialisation professionnelle")
+# Licence pro à part entière (Matteo 15610, décision de Jarvis du 17/11 ; docs/catalogue/CONCEPTION-licence-pro-moteur.md) :
+# type calculé de la base (bc.TYPES_CALCULES), filtrable en v2w seulement (avec la mémoire) ; les versions antérieures
+# gardent leur énumération et leur catalogue à l'octet. Une recherche « licence » ne rend jamais une licence pro.
+TypeFormationLP = Literal[(*get_args(TypeFormationL4), "licence_pro")]
+DESCRIPTION_TYPES_LP = (DESCRIPTION_TYPES_L4 + " ; « licence_pro » : licences professionnelles (jamais rendues par "
+                        "« licence » ; les BUT ont leur type « but »)")
 # Lot B (docs/forme/CONTRAT-forme-lotB.md, section 4.2) : libellés fixes, jamais un code brut à l'écran. Table fixe et
 # non lue dans la base : le libellé le plus fréquent de `diplome_sante` est « DTS Imagerie médicale et radiologie
 # thérapeutique » (36 sur 185, mesuré le 01/10), qui nommerait mal toute la catégorie (amendement v1.1 du contrat).
@@ -191,13 +201,15 @@ TYPES_PHRASE = {"pass": "PASS", "las": "LAS", "licence": "licences", "but": "BUT
                 "titre_pro": "titres professionnels", "cs": "certificats de spécialisation", "dcg": "DCG",
                 "efts": "diplômes du travail social", "deust": "DEUST", "dn_made": "DN MADE",
                 "dna": "diplômes nationaux d'art (DNA)", "ecole_art": "écoles supérieures d'art", "bpjeps": "BPJEPS",
-                "dejeps": "DEJEPS", "iep": "IEP (Sciences Po)", "fcil": "FCIL", "dsp": "DSP"}
+                "dejeps": "DEJEPS", "iep": "IEP (Sciences Po)", "fcil": "FCIL", "dsp": "DSP",
+                "licence_pro": "licences professionnelles"}
 # B29, lot ménage (go de Matteo 11950) : types de la base que le filtre `types` n'admet pas, chacun avec sa raison. Les
 # énumérations restent déclarées (le catalogue du modèle ne bouge pas à l'octet) ; c'est l'ouverture qui vérifie
 # qu'elles suivent la base (verifier_types). Mesure du 09/10 sur 943d7a1d9d2d : 13 types stockés = 11 filtrables + ces 2.
 EXCLUS_DU_FILTRE = {"master": "servi par chercher_masters",
                     "autre": "fiches sans type ; les CS en sont tirés par le type calculé « cs »",
-                    "dcg": "type calculé du lot 1 éco-gestion, filtrable en v2n seulement (TypeFormationEco)"}
+                    "dcg": "type calculé du lot 1 éco-gestion, filtrable en v2n seulement (TypeFormationEco)",
+                    "licence_pro": "type calculé (licence pro à part entière), filtrable en v2w seulement (TypeFormationLP)"}
 
 
 def verifier_types(types_base, l4: bool = False) -> None:
@@ -533,6 +545,29 @@ class MetiersL4(MetiersV06):
 
 SCHEMAS_L4: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormationsL4,
                                           "trouver_formation": TrouverFormationL4, "lister_valeurs": ListerValeursL4}
+
+
+class ChercherFormationsLP(ChercherFormationsL4):
+    __doc__ = ChercherFormationsL4.__doc__
+    model_config = {**ChercherFormationsL4.model_config}
+    types: list[TypeFormationLP] | None = Field(None, description=DESCRIPTION_TYPES_LP)
+
+
+class TrouverFormationLP(TrouverFormationL4):
+    __doc__ = TrouverFormationL4.__doc__
+    model_config = {**TrouverFormationL4.model_config}
+    types: list[TypeFormationLP] | None = Field(None, max_length=len(get_args(TypeFormationLP)),
+                                                description=DESCRIPTION_TYPES_LP)
+
+
+class ListerValeursLP(ListerValeursL4):
+    __doc__ = ListerValeursL4.__doc__
+    model_config = {**ListerValeursL4.model_config}
+    types: list[TypeFormationLP] | None = Field(None, description=DESCRIPTION_TYPES_LP)
+
+
+SCHEMAS_LP: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormationsLP,
+                                          "trouver_formation": TrouverFormationLP, "lister_valeurs": ListerValeursLP}
 SCHEMAS_METIERS_L4: dict[str, type[BaseModel]] = {"metiers": MetiersL4}
 # Lot prépas (D2, Matteo 11993) : `suites` s'étend aux prépas en v2i seulement, les autres versions gardent leur schéma.
 SCHEMAS_CS: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormationsCs,
@@ -618,7 +653,8 @@ def compacter(cat: list[dict]) -> list[dict]:
 
 def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool = False,
               metiers: bool = False, metiers_v06: bool = False, lot_v2: bool = False, eco: bool = False,
-              compact: bool = False, l4: bool = False, memoire: bool = False, ma_liste: bool = False) -> list[dict]:
+              compact: bool = False, l4: bool = False, memoire: bool = False, ma_liste: bool = False,
+              licence_pro: bool = False) -> list[dict]:
     """Description envoyée au modèle, tirée des schémas Pydantic. `conversation` (étape 5) remplace le schéma de
     `mettre_a_jour_profil` à sa place ; sans lui, le catalogue est celui de l'étape 6 à l'octet près (section 13.5).
     `fil` (v2g) remplace les deux recherches à leur place et ajoute `suites` à la fin ; sans lui, le catalogue est
@@ -643,6 +679,8 @@ def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool 
             schemas.update(SCHEMAS_L4)
             if "metiers" in schemas:    # B232 : paramètre `famille`
                 schemas.update(SCHEMAS_METIERS_L4)
+            if licence_pro:             # licence pro à part entière (v2w) : type « licence_pro », chaque outil à sa place
+                schemas.update(SCHEMAS_LP)
     if memoire and ma_liste:
         schemas["ma_liste"] = MaListe
     cat = [{"type": "function", "function": {"name": nom, "description": (m.__doc__ or "").strip(),
@@ -722,6 +760,19 @@ def commune_par_complement(base: bc.Base, nom: str) -> dict | None:
         if len(retenues) == 1:
             return retenues[0]
     return None
+
+
+_LICENCE_PRO = re.compile(r"\b(licences? pro(fessionnelles?)?|lp)\b")
+_ALTERNANCE = re.compile(r"\b(en )?(alternance|apprentissage)\b")
+
+
+def texte_licence_pro(texte: str) -> str | None:
+    """Le texte sans « licence pro » / « licence professionnelle » / « LP » (ni « en alternance », que la source SISE ne
+    renseigne pas, B454), ou None s'il ne nomme pas une licence pro."""
+    t = normaliser(texte)
+    if not _LICENCE_PRO.search(t):
+        return None
+    return " ".join(_ALTERNANCE.sub(" ", _LICENCE_PRO.sub(" ", t)).split())
 
 
 def normaliser(texte: str) -> str:
@@ -806,6 +857,9 @@ class Outils:
         # Lot 1 éco-gestion : fiches du type calculé « dcg » (bc.TYPES_CALCULES), pour trouver_formation et lister_valeurs.
         self.dcg_ids = frozenset(r[0] for r in b.con.execute(
             f"SELECT f.id FROM formation f WHERE {bc.TYPES_CALCULES['dcg']}"))
+        # Licence pro à part entière (Matteo 15610) : fiches du type calculé « licence_pro », pour trouver_formation.
+        self.lp_ids = frozenset(r[0] for r in b.con.execute(
+            f"SELECT f.id FROM formation f WHERE {bc.TYPES_CALCULES['licence_pro']}"))
         # B240 : établissement Paysage de chaque fiche (cartographie Parcoursup, MonMaster), quand la base le porte ; et
         # les fiches à l'étranger qui en ont un (3 sur 21 sur la base L4, mesure du 28/10).
         self.paysage_de = dict(b.con.execute(
@@ -816,14 +870,15 @@ class Outils:
         # Lot Dauphine, F1 (CONCEPTION-F1.md, B329) : fiches nées d'un site d'université, hors rangement national
         # (conception B). La recherche les trouve par leur année, le domaine de leur clé et leur lieu.
         self.site: dict[str, dict] = {}
-        for fid, annee, dom, dep, region in b.con.execute(
-                "SELECT f.id, json_extract(n.attributs_json, '$.annee'), "
+        for fid, annee, nature_, millesime, dom, dep, region in b.con.execute(
+                "SELECT f.id, json_extract(n.attributs_json, '$.annee'), json_extract(n.attributs_json, '$.nature'), "
+                "json_extract(n.attributs_json, '$.annee_universitaire'), "
                 "(SELECT i.valeur FROM identifiant i WHERE i.noeud_id = f.id AND i.systeme = 'domaine_cle_site'), "
                 "(SELECT l.code_departement FROM lieu l WHERE l.id = f.id AND l.rang = 1), "
                 "(SELECT l.region FROM lieu l WHERE l.id = f.id AND l.rang = 1) "
                 "FROM formation f JOIN noeud n ON n.noeud_id = f.id WHERE f.espace = 'univ'"):
             self.site[fid] = {"annee": annee, "cle": _REGLES_PERIMETRE["inclusion"].get(dom) if dom else None,
-                              "departement": dep, "region": region}
+                              "departement": dep, "region": region, "nature": nature_, "millesime": millesime}
         # D-R1-2 : fiches « autre » qui disent le grade de licence ou de master (GRADE_PAR_LIBELLE).
         self.grade = {t: frozenset(r[0] for r in b.con.execute(f"SELECT f.id FROM formation f WHERE {c}"))
                       for t, c in _grade_par_libelle().items()}
@@ -889,6 +944,11 @@ class Outils:
         if not self.conversation:
             raise ValueError("activer_memoire demande des outils construits avec Outils(conversation=True)")
         self.memoire = True
+
+    def activer_licence_pro(self) -> None:
+        """v2w, licence pro à part entière (Matteo 15610) : type calculé « licence_pro » filtrable ; les fiches de licence
+        pro (année « LP ») ne sont jointes qu'à une recherche de ce type."""
+        self.licence_pro = True
 
     def activer_lot_v2(self) -> None:
         """v2j : chercher_connaissance accepte le thème T0 (fiche de Claire)."""
@@ -979,6 +1039,8 @@ class Outils:
         if self.perimetre is not None and self.metiers_v06:
             connus = {**connus, **SCHEMAS_ECO, **(SCHEMAS_L4 if self.l4 else {}),
                       **(SCHEMAS_METIERS_L4 if self.l4 and self.metiers_actif else {})}
+            if self.l4 and getattr(self, "licence_pro", False):     # v2w : type « licence_pro » (Matteo 15610)
+                connus = {**connus, **SCHEMAS_LP}
         if nom == "ma_liste" and getattr(self, "memoire", False) and getattr(getattr(etat, "tour_memoire", None),
                                                                             "liste_offerte", False):
             return self._ma_liste(arguments, etat)
@@ -1324,13 +1386,24 @@ class Outils:
             return r
         if any(x is not None and x != [] for x in exclusifs) or filieres:
             return r                    # filtre propre aux plateformes nationales (filière, secteur, région académique)
-        if types and not {"licence", "autre"} & set(types) and annees == ("L2", "L3"):
+        annees = set(annees)
+        if annees == {"L2", "L3"}:
+            if types and not {"licence", "autre"} & set(types):
+                annees = set()
+            # Licence pro à part entière (Matteo 15610, décision de Jarvis du 17/11) : ses fiches (année « LP ») ne sont
+            # jointes que si le type « licence_pro » est demandé, jamais à une recherche « licence ». Levier
+            # `lp_avec_licences` : jointes aussi aux licences.
+            if getattr(self, "licence_pro", False) and types and "licence_pro" in types:
+                annees.add("LP")
+            if sabotage() == "lp_avec_licences" and (not types or "licence" in types):
+                annees.add("LP")
+        if not annees:
             return r
         ts = termes(intitule) if intitule else []
         centre = None
         if pres_de:
             centre = next(((c["lat"], c["lon"]) for c in [self._centre_commune(pres_de["code_insee"])] if c), None)
-        gardes = []
+        gardes, alternance_inconnue = [], []
         for fid, s in sorted(self.site.items()):
             f = self.par_id.get(fid)
             if f is None or s["annee"] not in annees:
@@ -1338,8 +1411,6 @@ class Outils:
             if ts and not self._garde_intitule(fid, ts, enrichi=True):
                 continue
             if domaines and s["cle"] not in domaines:
-                continue
-            if apprentissage is not None and bool(self._apprentissage_site(fid)) != bool(apprentissage):
                 continue
             if statut == "prive":
                 continue                                            # les fiches du site sont publiques
@@ -1353,25 +1424,69 @@ class Outils:
                 d = [bc.haversine_km(lat, lon, *centre) for lat, lon in f["coords"]]
                 if not d or min(d) > pres_de["rayon_km"]:
                     continue
+            # Après tous les autres filtres (C2 de la revue du 17/11 : placé avant, il perdait la commune).
+            if apprentissage is not None and bool(self._apprentissage_site(fid)) != bool(apprentissage):
+                # Une fiche née de SISE porte apprentissage = 0 parce que SISE ne dit rien de l'alternance (B454) : elle
+                # n'est ni gardée comme en alternance ni écartée en silence ; rendue à part. Levier `alternance_sise_exclue`.
+                if s.get("nature") == "sise" and sabotage() != "alternance_sise_exclue":
+                    alternance_inconnue.append(f)
+                continue
             gardes.append(f)
-        if not gardes:
+        if not gardes and not alternance_inconnue:
             return r
         if any(x is not None for x in chiffres) and sabotage() != "univ_classee_sans_valeur":
-            r.texte += (f"\n{len(gardes)} formation(s) lue(s) sur le site d'une université passent les autres filtres, mais "
+            r.texte += (f"\n{len(gardes)} formation(s) lue(s) sur le site d'une université ou recensée(s) par le ministère "
+                        "(SISE) passent les autres filtres, mais "
                         "ne publient pas le chiffre demandé (taux d'accès, places, parts de bacs, capacité) : elles ne "
                         "sont pas listées.")
             r.meta["site_ecartees"] = len(gardes)
             return r
-        lignes = [f"Formations lues sur le site d'une université qui passent les mêmes filtres : {len(gardes)} "
-                  "(source : le site de l'université ; ni Parcoursup ni MonMaster ne les portent ; à lire avec "
-                  "lire_fiche)."]
-        lignes += [f"- [{f['id']}] {f['intitule']} | {f['etablissement']} | {f['commune']} (selon l'université)"
-                   for f in gardes[:limite]]
-        if len(gardes) > limite:
-            lignes.append(f"... et {len(gardes) - limite} autre(s).")
+        # Libellé de la source par nature (conception V2, section 7 ; oubli constaté le 17/11) : une fiche née de SISE
+        # n'est pas lue sur le site d'une université. Levier `source_site_pour_sise` : l'ancien libellé pour toutes.
+        def nature(f):
+            n = self.site[f["id"]].get("nature")
+            return "sise" if n == "sise" and sabotage() != "source_site_pour_sise" else "site"
+        lignes, rendus = [], []
+        par_nature = {"site": [f for f in gardes if nature(f) == "site"], "sise": [f for f in gardes if nature(f) == "sise"]}
+        if par_nature["site"]:
+            g = par_nature["site"]
+            lignes.append(f"Formations lues sur le site d'une université qui passent les mêmes filtres : {len(g)} "
+                          "(source : le site de l'université ; ni Parcoursup ni MonMaster ne les portent ; à lire avec "
+                          "lire_fiche).")
+            lignes += [f"- [{f['id']}] {f['intitule']} | {f['etablissement']} | {f['commune']} (selon l'université)"
+                       for f in g[:limite]]
+            if len(g) > limite:
+                lignes.append(f"... et {len(g) - limite} autre(s).")
+            rendus += g[:limite]
+        if par_nature["sise"]:
+            g = par_nature["sise"]
+            millesimes = ", ".join(sorted({self.site[f["id"]].get("millesime") or "?" for f in g}))
+            lignes.append(f"Formations recensées par le ministère (SISE, inscrits {millesimes}) qui passent les mêmes "
+                          f"filtres : {len(g)} (ni Parcoursup ni MonMaster ne les portent ; capacité et conditions "
+                          "d'entrée non publiées dans les jeux nationaux ; à lire avec lire_fiche).")
+            lignes += [f"- [{f['id']}] {f['intitule']} | {f['etablissement']} | {f['commune']}" for f in g[:limite]]
+            if len(g) > limite:
+                lignes.append(f"... et {len(g) - limite} autre(s).")
+            rendus += g[:limite]
+        if alternance_inconnue:
+            g = alternance_inconnue
+            lignes.append(f"Formations recensées par le ministère (SISE) qui passent les autres filtres, dont l'alternance "
+                          f"n'est pas renseignée par la source : {len(g)} (ni comptées en alternance, ni hors alternance).")
+            lignes += [f"- [{f['id']}] {f['intitule']} | {f['etablissement']} | {f['commune']}" for f in g[:limite]]
+            if len(g) > limite:
+                lignes.append(f"... et {len(g) - limite} autre(s).")
+            rendus += g[:limite]
+            r.meta["alternance_non_renseignee"] = [f["id"] for f in g]
+        # C3 de la revue du 17/11 : une recherche nationale vide disait « 0 formation(s) trouvée(s) » et « dis je n'en
+        # trouve pas » avant de lister les fiches SISE ou du site. Le compte nomme ses plateformes et la consigne du vide
+        # part. Levier `vide_avant_site`.
+        if rendus and sabotage() != "vide_avant_site" and "\n0 formation(s) trouvée(s)" in "\n" + r.texte:
+            r.texte = ("\n" + r.texte).replace("\n0 formation(s) trouvée(s)", "\n0 formation(s) trouvée(s) sur Parcoursup et "
+                                                "MonMaster ; d'autres sources en donnent ci-dessous", 1)[1:]
+            r.texte = r.texte.replace(self.perimetre_vide, "").replace("\n\n", "\n").rstrip("\n")
         r.texte += "\n" + "\n".join(lignes)
         r.meta["site"] = [f["id"] for f in gardes]
-        r.ids = [*r.ids, *(f["id"] for f in gardes[:limite])]     # désignables : rendus par un outil
+        r.ids = [*r.ids, *(f["id"] for f in rendus)]     # désignables : rendus par un outil
         return r
 
     def _apprentissage_site(self, fid: str) -> bool:
@@ -1976,7 +2091,8 @@ class Outils:
         valeurs = _valeurs_structurees(fiche["formation"]["id"], gardees, self.libelles)
         if detail or "insertion" in gardees:
             for lg in fiche["insertion"]:
-                chiffres = _chiffres_insertion(lg)
+                master_du_fil = self.fil and fiche["formation"]["espace"] == "mm"
+                chiffres = _chiffres_insertion(lg, dire_sans_taux=not master_du_fil)
                 if chiffres:
                     ligne = (f"- Insertion ({lg['dispositif']}, promotion {lg['promotion']}, {lg['diplome']}, "
                              f"{lg['etablissement']}, {f._renvoi(sources, lg['source_id'])}) : " + " ; ".join(chiffres))
@@ -2012,9 +2128,17 @@ class Outils:
             if autres:
                 noms = [self.libelles.get(n) or n for n in autres]
                 reste = f", et {len(noms) - AUTRES_MAX} autres" if len(noms) > AUTRES_MAX else ""
-                lignes.append(f"- {len(noms)} autres chiffres sur cette fiche (lire_fiche avec detail=true), dont : "
+                lignes.append(f"- {len(noms)} {'autre chiffre' if len(noms) == 1 else 'autres chiffres'} sur cette fiche (lire_fiche avec detail=true), dont : "
                               + ", ".join(noms[:AUTRES_MAX]) + reste)
-        lignes.append(f._legende(sources))
+        # Vague 2 (GO de Jarvis du 16/11) : poursuites d'études citées par l'Onisep pour le diplôme de la fiche ; un compte
+        # en mode essentiel, la liste en détail (src/v2/poursuites.py). Rien sans lien `poursuite_onisep` en base.
+        from src.collect.graphe_debouches import LICENCES_EXPOSEES, STATUTS_EXPOSES
+        from src.v2 import poursuites as po
+        ps = po.lire(self.base.con, fiche["formation"]["id"], STATUTS_EXPOSES, LICENCES_EXPOSEES)
+        if ps:
+            lignes += po.rendre(ps, detail, f._renvoi(sources, po.SOURCE))
+        if sources:     # mineur de la revue du 17/11 : plus de « Sources : » vide quand aucun chiffre n'est rendu
+            lignes.append(f._legende(sources))
         return Resultat(texte="\n".join(lignes), valeurs=valeurs, ids=[fiche["formation"]["id"]],
                         meta={"detail": detail, "valeurs_rendues": len(gardees), "valeurs_fiche": len(tout)})
 
@@ -2076,9 +2200,19 @@ class Outils:
             p = p.model_copy(update={"types": sante[0], "texte": sante[1] or p.texte})
             ts = termes(sante[1]) if sante[1] else []
         else:
-            ts = termes(p.texte)
-            if not ts:
-                raise bc.FiltreInvalide("texte sans mot utile : donner l'intitulé, l'établissement ou la ville")
+            # N1 de la contre-relecture du 17/11 : « licence pro Lyon », « LP Lyon » ne rendaient aucune licence pro
+            # (« LP » trouvait des masters « en LP », lycée professionnel). Comme la voie santé, « licence pro » et « LP »
+            # deviennent le type « licence_pro », le reste du texte est cherché. Levier `lp_texte_non_lu`.
+            reste = None
+            if not p.types and getattr(self, "licence_pro", False) and sabotage() != "lp_texte_non_lu":
+                reste = texte_licence_pro(p.texte)
+            if reste is not None:
+                p = p.model_copy(update={"types": ["licence_pro"]})
+                ts = termes(reste) if reste.strip() else []
+            else:
+                ts = termes(p.texte)
+                if not ts:
+                    raise bc.FiltreInvalide("texte sans mot utile : donner l'intitulé, l'établissement ou la ville")
         codes, centres = None, []
         if p.commune:
             cands = bc.trouver_commune(self.base, p.commune)
@@ -2103,11 +2237,23 @@ class Outils:
 
         cands, par_enrichi, hors = [], set(), []
         enrichir = sabotage() != "enrichissement_ignore"
+        # B2 de la revue d'affichage du 17/11 : « licence informatique Lyon » rendait 4 licences pro au score plein. Un
+        # texte qui dit « licence » sans « pro », « professionnelle » ni « LP » ne rend jamais une licence pro (décision de
+        # Jarvis du 17/11) ; le type « licence_pro » les rend. Levier `lp_trouvees_par_licence`.
+        lp_actif = getattr(self, "licence_pro", False)
+        demande_lp = bool(types and "licence_pro" in types)
+        mots_texte = set(normaliser(p.texte).split())
+        exclure_lp = (lp_actif and not demande_lp and bool(mots_texte & {"licence", "licences"})
+                      and not mots_texte & {"pro", "professionnelle", "professionnelles", "lp"}
+                      and sabotage() != "lp_trouvees_par_licence")
         for f in self.index:
+            if exclure_lp and f["id"] in self.lp_ids:
+                continue
             mots = f["mots_enrichis"] if enrichir and f["enrichi_norm"] else f["mots"]
             if types and f["type"] not in types and not ("cs" in types and f["id"] in self.cs_filiere) \
                     and not ("cupge" in types and self._cupge_par_intitule(f)) \
-                    and not ("dcg" in types and f["id"] in self.dcg_ids) and f["id"] not in grade:
+                    and not ("dcg" in types and f["id"] in self.dcg_ids) and f["id"] not in grade \
+                    and not (demande_lp and f["id"] in self.lp_ids):
                 continue
             if cs_nomme is not None and f["id"] not in cs_nomme:
                 continue
@@ -2464,19 +2610,51 @@ def _ancien_bts(relation: str | None, diplome: str | None) -> str | None:
     return diplome.split(" (", 1)[0]
 
 
-def _chiffres_insertion(lg: dict) -> list[str]:
+def _diplomes(n) -> str:
+    """« 1 diplômé », « 12 diplômés » (revue des 20 fiches du 17/11, Matteo 15637 : « 1 autres diplômés »)."""
+    return f"{_fr(n)} diplômé" + ("" if float(n) == 1 else "s")
+
+
+# Revue des 20 fiches du 17/11 (Matteo 15637) : une ligne InserSup sans aucun taux disait « diplômés sortis des études,
+# suivis à 12 mois 12 diplômés », sans dire pourquoi il n'y a pas de taux. Mesure du 17/11 sur les 1 018 lignes InserSup
+# des licences pro de la base du train : les 465 lignes sans taux ont toutes moins de 20 diplômés sortis, les 553 avec
+# taux en ont toutes 20 ou plus. La règle de diffusion du ministère n'a pas été lue dans sa documentation (supposée
+# d'après cette séparation) : la phrase dit le fait mesuré (moins de 20), pas une règle. Levier
+# ORIENTIA_SABOTAGE_V2=insertion_sans_raison.
+SEUIL_DIFFUSION_INSERSUP = 20
+
+
+def _raison_sans_taux(lg: dict) -> str | None:
+    if sabotage() == "insertion_sans_raison":
+        return None
+    if any(lg.get(col) is not None for col, _, u in INSERTION_RENDUE if u == "%"):
+        return None
+    e = lg.get("effectif_sortants")
+    if e is not None and e < SEUIL_DIFFUSION_INSERSUP:
+        return (f"taux non publié par le ministère : effectif trop faible ({_diplomes(e)} sortis des études, moins de "
+                f"{SEUIL_DIFFUSION_INSERSUP})")
+    return "taux non publié par le ministère"
+
+
+def _chiffres_insertion(lg: dict, dire_sans_taux: bool = True) -> list[str]:
     """Chiffres d'une ligne d'insertion. Sortants et poursuivants sont deux populations disjointes (contrat débouchés,
     population « hors poursuivants » ; Polytechnique : 22 sortants pour 521 poursuivants) : juxtaposés, le modèle
     écrivait « 36 sortis, dont 11 qui poursuivent » (3 réponses sur 3, results/demo/2026-10-04-reserve/LECTURE.md).
-    Libellé accepté par Matteo (11372)."""
+    Libellé accepté par Matteo (11372). `dire_sans_taux` : faux pour un master du fil, dont la portée le dit déjà
+    (« taux non diffusé par la source », `_portee_insertion_master`)."""
     paire = (lg.get("effectif_sortants") is not None and lg.get("effectif_poursuivants") is not None
              and sabotage() != "effectifs_juxtaposes")
     chiffres = [f"{lib} {_fr(lg[col])} {u}" for col, lib, u in INSERTION_RENDUE
                 if lg.get(col) is not None and not (paire and col in ("effectif_sortants", "effectif_poursuivants"))]
     if paire:
-        chiffres.append(f"{_fr(lg['effectif_sortants'])} diplômés sortis des études, sur lesquels porte le taux "
-                        f"d'emploi ; {_fr(lg['effectif_poursuivants'])} autres diplômés ont poursuivi leurs études et "
-                        "ne comptent pas dans ce taux")
+        p = lg["effectif_poursuivants"]
+        un = float(p) == 1
+        chiffres.append(f"{_diplomes(lg['effectif_sortants'])} sortis des études, sur lesquels porte le taux "
+                        f"d'emploi ; {_fr(p)} {'autre diplômé a' if un else 'autres diplômés ont'} poursuivi "
+                        f"{'ses' if un else 'leurs'} études et ne {'compte' if un else 'comptent'} pas dans ce taux")
+    raison = _raison_sans_taux(lg) if (chiffres and dire_sans_taux) else None
+    if raison:
+        chiffres.append(raison)
     return chiffres
 
 

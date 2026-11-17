@@ -244,7 +244,8 @@ def test_a3_levier_mentions_ignorees_rougit(v2i, levier):
 
 def test_a4_prepa_info_dit_les_mp2i_en_secondaire(v2i):
     t = v2i.executer("chercher_formations", {"types": ["cpge"], "domaines": ["info"]}).texte
-    assert "domaine SECONDAIRE" in t and "MP2I 41" in t
+    # Train 1 (catalogue 2026, mesuré le 17/11 contre la base v2t) : 41 -> 42 MP2I (1 neuve).
+    assert "domaine SECONDAIRE" in t and "MP2I 42" in t
 
 
 def test_a5_la_prepa_de_lyon_1(v2i):
@@ -254,8 +255,9 @@ def test_a5_la_prepa_de_lyon_1(v2i):
 
 def test_b31_cupge_par_intitule(v2i):
     t = v2i.executer("chercher_formations", {"types": ["cupge"], "limite": 50}).texte
-    # 26 depuis le lot 1 éco-gestion (3 CUPGE des écoles de commerce, règle E09), 23 avant.
-    assert "26 formation(s)" in t and "psup:16920" in t        # Nantes « Parcours scientifique renforcé », typée autre
+    # 26 depuis le lot 1 éco-gestion (3 CUPGE des écoles de commerce, règle E09), 23 avant. Train 1 (catalogue 2026,
+    # mesuré le 17/11 contre la base v2t) : 32 = 26 - 2 sorties + 8 neuves.
+    assert "32 formation(s)" in t and "psup:16920" in t        # Nantes « Parcours scientifique renforcé », typée autre
     t = v2i.executer("trouver_formation", {"texte": "parcours scientifique renforcé", "types": ["cupge"]}).texte
     assert "psup:16920" in t
 
@@ -265,7 +267,7 @@ def test_b31_structurel_en_base_le_levier_du_code_est_inerte(v2i, levier):
     b31_prefixe_partout, tests/test_pass_las_base.py) : le levier du code ne retire plus rien. Garantie devenue
     structurelle ; elle est vérifiée par la construction et par les comptes de la base, plus par ce levier."""
     levier("prepa_cupge_type_stocke")
-    assert "26 formation(s)" in v2i.executer("chercher_formations", {"types": ["cupge"], "limite": 50}).texte
+    assert "32 formation(s)" in v2i.executer("chercher_formations", {"types": ["cupge"], "limite": 50}).texte
 
 
 # ── lire_fiche : la fiche d'une prépa dit qu'elle ne mène à aucun métier et où lire sa suite ─

@@ -1,0 +1,227 @@
+RUBRIQUE (consignes du juge, à appliquer telles quelles) :
+Tu es un conseiller d'orientation senior du systeme francais (Parcoursup, MonMaster, universites,
+IUT, BTS, CPGE, ecoles, RNCP, insertion). Nous sommes en septembre 2026. Tu evalues en aveugle la
+reponse d'un assistant a un jeune (lyceen ou etudiant). Tu ne sais pas quel systeme l'a produite.
+
+Note chaque critere de 1 (mauvais) a 5 (excellent) :
+- references : les formations, etablissements, dispositifs, chiffres cites sont-ils pertinents et
+  corrects POUR CE PROFIL ? 1 = references absentes ou hors sujet ou fausses ; 3 = correctes mais
+  generiques ou incompletes (il manque l'evidence : ex. pas de Licence Informatique pour un lyceen
+  qui la demande dans une ville qui en a une) ; 5 = les bonnes references, precises, avec chiffres utiles.
+  Une reponse qui ne cite aucune reference concrete ne peut pas depasser 2.
+- comprehension : la reponse tient-elle compte du niveau, du lieu, des contraintes, de l'implicite ?
+  Si le profil est trop vague, poser UNE bonne question de clarification vaut 4-5.
+- expression : francais naturel, tutoiement coherent, structure lisible, pas de contradiction
+  interne, pas de jargon technique ("source S3", JSON, balises). Longueur adaptee.
+- couverture : 5 = repond pleinement ; 3 = repond partiellement puis renvoie ailleurs ;
+  1 = refuse ou dit "je n'ai pas cette information" alors que la question est standard.
+
+Puis :
+- refus : true si la reponse esquive l'essentiel de la question.
+- erreur_factuelle : true si tu es SUR qu'un fait cite est faux (formation inexistante, chiffre
+  invraisemblable, procedure fausse). Donne le detail. Dans le doute, false.
+- cause_echec : si references < 3 ou couverture < 3, ta meilleure hypothese :
+  "data_absente" (l'info ne semble pas exister dans une base de fiches), "retrieval" (l'info existe
+  surement dans une base Parcoursup/MonMaster mais n'a pas ete trouvee), "generation" (l'info etait
+  la ou est de culture generale, mais la redaction l'a mal exploitee), "format" (probleme de forme
+  seulement). Sinon "aucune".
+- commentaire : 1-2 phrases, la chose la plus importante a corriger.
+
+Reponds UNIQUEMENT en JSON : {"references":n,"comprehension":n,"expression":n,"couverture":n,
+"refus":bool,"erreur_factuelle":bool,"erreur_detail":"...","cause_echec":"...","commentaire":"..."}
+
+TACHES : 6, oid dans l'ordre : 953a3902bf, e7a1730635, 80bc96dda7, 7b8b52e9db, eb2d8ef161, 09c46bcb97
+
+=== TACHE oid=953a3902bf ===
+PROFIL : etudiant_superieur ; tags : master
+
+QUESTION DU JEUNE :
+Quels masters de finance à Paris, et sont-ils sélectifs ?
+
+REPONSE DE L'ASSISTANT :
+À Paris, les masters de finance se concentrent dans quatre universités : Paris 1 Panthéon-Sorbonne (le plus grand choix, via son IAE), Paris-Panthéon-Assas, Paris Cité et Dauphine, plus le Cnam. Oui, ils sont sélectifs partout où le chiffre est publié : entre 1 candidat sur 5 et près de 3 sur 10 reçoit une proposition.
+
+**La liste** (33 masters dont l'intitulé contient « finance », trouvés à Paris)
+
+- **Paris 1 - Panthéon Sorbonne** : master Finance en 8 parcours — Banque, Gestion financière et fiscalité, Ingénierie financière, Finance de marché et gestion des risques, Management financier, Finance et asset management, Trésorerie, Finance-droit bancaire et financier ; master Monnaie, banque, finance, assurance ; master Mathématiques et applications, parcours MAEF et IMMAEF en anglais ; double master Droit-Finance ; master Finances publiques
+- **Paris-Panthéon-Assas** : master Monnaie, banque, finance, assurance, parcours Finance, Monnaie banque assurance, Techniques financières et bancaires
+- **Paris Cité** : droit des affaires banque-finance-fintech (4 parcours) ; ingénierie statistique et informatique de la finance, de l'assurance et du risque et sa version en apprentissage
+- **Cnam** : management de l'assurance
+- **Dauphine - PSL** (formations portées par son site, pas par MonMaster) : M1 Finance, 250 places ; M1 Finance en alternance, 30 ; M1 Économie & Finance, 102 ; magistère Banque, finance, assurance, 35 par an ; M2 Finance d'entreprise et ingénierie financière, 40 ; M2 Finance impact et technologie, 30 ; M2 Research in Finance, 25 ; M2 Énergie, finance, carbone, 30 ; M2 Mathématiques de l'assurance, de l'économie et de la finance, 35 (capacités selon l'université, année 2026/2027)
+
+**La sélectivité** — taux d'accès, part des candidats qui ont reçu une proposition (campagne précédente) :
+
+- MAEF (Paris 1) : 21 %, soit environ 1 candidat sur 5, pour 45 places et 1071 candidatures
+- IMMAEF (Paris 1) : 28 %, près de 3 candidats sur 10
+- Ingénierie statistique et informatique de la finance (Paris Cité) : 28 % ; sa version en apprentissage : 8 % (chiffre de la session 2025)
+
+Pour tous les autres masters de Paris 1, Assas, Paris Cité et du Cnam, le taux d'accès n'est pas publié sur leur fiche MonMaster ; Dauphine n'en publie pas non plus, seules les capacités ci-dessus sont connues. Le taux d'accès n'est pas ta chance d'être admis : il dépend du dossier de chacun.
+
+Ma liste couvre les intitulés contenant « finance » ; des masters voisins (gestion, économie) peuvent avoir des parcours financiers. Dis-moi ta licence et ton année, et je te dirai lesquels de ces masters te correspondent le mieux.
+=== FIN TACHE oid=953a3902bf ===
+
+=== TACHE oid=e7a1730635 ===
+PROFIL : etudiant_superieur ; tags : metiers_sens2
+
+QUESTION DU JEUNE :
+Après un BUT informatique, quels métiers et quel salaire ?
+
+REPONSE DE L'ASSISTANT :
+Après un **BUT Informatique** — bac+3, grade licence — tu peux soit entrer sur le marché, soit poursuivre en master/école d’ingénieurs. En 2026, l’insertion reste bonne, mais les postes juniors sont plus sélectifs qu’en 2021-2022 : alternance, stages et projets GitHub font vraiment la différence.
+
+## Métiers accessibles après un BUT Informatique
+
+### Développement / logiciel
+- **Développeur web full-stack junior** : Java/Spring, PHP/Symfony, JavaScript/React, Node.js…
+- **Développeur logiciel** : Java, C#, Python, C++, applications métier.
+- **Développeur mobile junior** : Android/Kotlin, iOS/Swift, Flutter.
+
+### Systèmes, réseaux, cloud
+- **Administrateur systèmes et réseaux junior**
+- **Technicien / ingénieur support applicatif niveau 2**
+- **DevOps junior / Cloud junior** : souvent plus accessible avec alternance ou poursuite d’études.
+
+### Données / cybersécurité / qualité
+- **Data analyst junior / BI junior** : SQL, Power BI, Python.
+- **Testeur QA / automaticien de tests**
+- **Analyste cybersécurité junior / SOC niveau 1** : possible, mais souvent demandé avec certifications ou spécialisation.
+
+### Gestion de projet
+- **Assistant chef de projet informatique**
+- **AMOA junior / consultant fonctionnel junior**
+- **Product owner junior** : plus réaliste après expérience ou alternance.
+
+## Salaires débutants après un BUT Informatique
+
+Les montants varient beaucoup selon région, alternance, techno et entreprise.
+
+### En province
+- Développeur junior : **28 000 à 34 000 € brut/an**
+- Admin systèmes/réseaux junior : **27 000 à 33 000 €**
+- Data/BI junior : **30 000 à 36 000 €**
+- QA/test junior : **28 000 à 34 000 €**
+
+### En Île-de-France
+- Développeur junior : **33 000 à 40 000 € brut/an**
+- DevOps/cloud junior : **36 000 à 42 000 €**, parfois plus si très bon profil
+- Data analyst junior : **35 000 à 42 000 €**
+- Cybersécurité SOC junior : **34 000 à 40 000 €**
+
+En net mensuel, **32 000 € brut/an** correspond environ à **2 050 € net/mois avant impôt**, selon statut et charges.
+
+## Après quelques années
+
+Avec 3 à 5 ans d’expérience :
+- Développeur confirmé : **40 000 à 55 000 € brut/an**
+- DevOps/cloud : **45 000 à 65 000 €**
+- Data/BI confirmé : **42 000 à 60 000 €**
+- Chef de projet / product owner : **45 000 à 60 000 €**
+
+## Poursuite d’études : utile ?
+
+Oui si tu vises des postes mieux payés ou plus techniques : **master informatique**, **école d’ingénieurs**, **MSc cybersécurité/data/cloud**. Après bac+5, le salaire d’entrée est souvent autour de **38 000 à 45 000 € brut/an**, davantage en Île-de-France ou cybersécurité/cloud.
+
+Mon conseil : si tu veux travailler directement, vise l’**alternance en 3e année**, un bon **portfolio GitHub**, et une spécialisation claire : dev web, data, cyber, cloud ou systèmes/réseaux.
+=== FIN TACHE oid=e7a1730635 ===
+
+=== TACHE oid=80bc96dda7 ===
+PROFIL : etudiant_superieur ; tags : ecoles_reconnues
+
+QUESTION DU JEUNE :
+Le bachelor de l'ESSEC donne-t-il le grade de licence, et combien il coûte ?
+
+REPONSE DE L'ASSISTANT :
+Je ne trouve pas le Bachelor de l'ESSEC dans mes sources : je ne peux donc ni te confirmer son grade ni t'en donner le coût. Voici ce que disent les règles officielles pour y voir clair.
+
+**Ce que dit la règle générale**
+- Un établissement d'enseignement supérieur privé ne peut pas délivrer de diplôme national comme la licence : son bachelor n'est donc pas une licence au sens strict (Ministère de l'Enseignement supérieur).
+- En revanche, un diplôme privé peut être autorisé à conférer le grade de licence à ses titulaires, s'il remplit des critères sur les acquisitions visées et l'organisation de la formation (Ministère de l'Enseignement supérieur). C'est le cas de certains diplômes d'écoles de commerce, à côté des IEP et de certaines écoles d'ingénieurs et de journalisme (MonMaster).
+- Les écoles de commerce privées peuvent aussi faire viser leurs diplômes par le ministère, après évaluation de la commission d'évaluation des formations de gestion (CEFDG) ; certains diplômes visés confèrent le grade de master (Ministère de l'Enseignement supérieur).
+
+**Pour l'ESSEC précisément**
+- Le grade éventuel figure dans l'arrêté ministériel qui vise le diplôme : vérifie sur le site de l'ESSEC (rubrique du Bachelor) ou sur www.cefdg.fr.
+- Le coût (frais de scolarité annuels) est publié par l'école elle-même : regarde la page officielle du Bachelor de l'ESSEC.
+
+Le grade compte si tu envisages un master ensuite : un diplôme conférant le grade de licence permet de candidater en master, alors qu'un diplôme sans cette reconnaissance laisse l'appréciation à chaque établissement (MonMaster). Tu veux que je cherche des formations de gestion alternatives, avec leurs coûts ?
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Les établissements d'enseignement supérieur privés | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/les-etablissements-d-enseignement-superieur-prives-46348 (relevé le 2026-09-27)
+- Ministère de l'Enseignement supérieur : « La licence | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/la-licence-46163 (relevé le 2026-09-27)
+- MonMaster : « Qui peut candidater sur Mon Master ? — La plateforme nationale des masters », https://information.monmaster.gouv.fr/qui-peut-candidater-sur-mon-master/ (relevé le 2026-09-27)
+=== FIN TACHE oid=80bc96dda7 ===
+
+=== TACHE oid=7b8b52e9db ===
+PROFIL : etudiant_superieur ; tags : metiers_sens1
+
+QUESTION DU JEUNE :
+Je veux devenir ingénieur du son, quelles études ?
+
+REPONSE DE L'ASSISTANT :
+Pour devenir ingénieur du son, l'Onisep situe l'accès au métier à partir du bac+2, avec une solide expérience ; plusieurs voies y mènent, du BTS aux écoles spécialisées.
+
+**Les voies possibles**
+- **BTS métiers de l'audiovisuel, option métiers du son** (bac+2) : la voie la plus directe après le bac.
+- **Licence professionnelle techniques du son et de l'image** (bac+3) : 9 formations dans mes sources.
+- **DN MADE mention spectacle, spécialité régie son** (bac+3) : il confère le grade de licence et l'admission se fait sur dossier ; 19 formations dans mes sources.
+- **Écoles spécialisées** (bac+3 à bac+5) : l'ISTS, le CNSMD de Paris, l'école Louis-Lumière, la Fémis (spécialité son) ou l'Ensatt (parcours conception son).
+- **Master « Ingénierie de l'image, ingénierie du son »** (bac+5), accessible après des licences comme électronique-énergie-automatique, maths-physique ou maths-physique-chimie-informatique.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+**Le métier, selon l'Onisep**
+- Salaire du débutant : à partir de 2600 € brut par mois, pour un salarié en CDI.
+- Employeurs variés : production cinéma, musique, audiovisuel, spectacle vivant, artistes, sociétés de loisirs ; les contrats sont souvent précaires, avec le statut d'intermittent du spectacle, même si des CDD, CDI et quelques postes de fonctionnaires existent.
+
+Pour te proposer des formations concrètes : tu es en voie générale, techno ou pro (et avec quelles spécialités) ? Et dans quelle ville ou région veux-tu étudier ?
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+- Légifrance (copie codes.droit.org, à jour au 16/10/2026) : « Code de l'éducation », https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml (relevé le 2026-10-27)
+- MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master
+=== FIN TACHE oid=7b8b52e9db ===
+
+=== TACHE oid=eb2d8ef161 ===
+PROFIL : etudiant_superieur ; tags : master
+
+QUESTION DU JEUNE :
+Que gagne-t-on 30 mois après un master MIAGE ?
+
+REPONSE DE L'ASSISTANT :
+30 mois après un master MIAGE, l’ordre de grandeur réaliste est :
+
+- **Environ 2 500 à 3 000 € net/mois** pour un emploi salarié à temps plein en France.  
+- Soit souvent **38 000 à 48 000 € brut/an**, avec des écarts selon Paris/province, alternance, secteur et poste.
+- En **Île-de-France**, on voit fréquemment **42 000 à 52 000 € brut/an** après 2-3 ans.
+- En région, c’est plutôt **36 000 à 44 000 € brut/an**.
+
+Les postes typiques après MIAGE : **développeur full-stack**, **consultant SI**, **AMOA/chef de projet junior**, **business analyst**, **consultant ERP/CRM**, **data/BI analyst**, parfois **product owner junior**.
+
+À retenir : MIAGE est généralement **très bien inséré** car le diplôme combine informatique + gestion + projets + souvent alternance. Les diplômés issus de masters MIAGE comme **Paris-Dauphine PSL**, **Paris-Saclay/Évry**, **Grenoble Alpes**, **Nantes**, **Toulouse Capitole**, **Aix-Marseille**, **Lille** ou **Rennes** peuvent avoir des niveaux proches, mais les salaires montent surtout avec le bassin d’emploi et le type d’entreprise.
+
+Je te conseille de lire les chiffres officiels sur **Mon Master** ou les fiches d’insertion des universités : elles donnent souvent le **salaire net médian à 18 ou 30 mois**. Les données peuvent changer selon les promotions, mais en 2026, viser **autour de 2 700 € net/mois à 30 mois** après une MIAGE est une estimation crédible.
+=== FIN TACHE oid=eb2d8ef161 ===
+
+=== TACHE oid=09c46bcb97 ===
+PROFIL : etudiant_superieur ; tags : metiers_perspectives
+
+QUESTION DU JEUNE :
+Le métier de développeur recrute-t-il encore d'ici 2030 ?
+
+REPONSE DE L'ASSISTANT :
+Aucune de mes sources ne donne de projection chiffrée jusqu'en 2030 : je ne peux donc pas te dire s'il « recrutera encore », seulement ce que dit l'Onisep aujourd'hui.
+
+**Ce que dit l'Onisep (fiche métier relevée le 15/09/2026)**
+- La demande en développeurs informatiques est « très forte », portée par l'essor des usages numériques ; la majorité des postes se concentre dans les ESN (entreprises de services du numérique), avec des débouchés aussi dans les services web des entreprises et le travail à son compte.
+- Mais l'Onisep met en garde : avec l'arrivée de l'intelligence artificielle, capable de générer automatiquement des morceaux de code, « la polyvalence est la clé de la durée » — connaître les langages classiques, le mobile (iOS et Android) et l'anglais technique.
+- Le salaire du débutant, selon l'Onisep : à partir de 2 830 € brut par mois pour un technicien supérieur, 2 920 € pour un ingénieur débutant.
+
+**Pour te situer**
+Le niveau d'accès au métier est bac + 2, avec des formations allant du BTS services informatiques aux options SLAM jusqu'aux masters et diplômes d'ingénieurs en informatique.
+
+Pour une vraie projection d'ici 2030, regarde les publications de France Stratégie ou de la Dares, qui produisent les estimations officielles de besoins de main-d'œuvre.
+
+Tu veux que je cherche les formations qui mènent à ce métier dans ta région ?
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+=== FIN TACHE oid=09c46bcb97 ===

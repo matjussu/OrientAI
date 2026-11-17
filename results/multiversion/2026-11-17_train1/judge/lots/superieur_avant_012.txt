@@ -1,0 +1,250 @@
+RUBRIQUE (consignes du juge, à appliquer telles quelles) :
+Tu es un conseiller d'orientation senior du systeme francais (Parcoursup, MonMaster, universites,
+IUT, BTS, CPGE, ecoles, RNCP, insertion). Nous sommes en septembre 2026. Tu evalues en aveugle la
+reponse d'un assistant a un jeune (lyceen ou etudiant). Tu ne sais pas quel systeme l'a produite.
+
+Note chaque critere de 1 (mauvais) a 5 (excellent) :
+- references : les formations, etablissements, dispositifs, chiffres cites sont-ils pertinents et
+  corrects POUR CE PROFIL ? 1 = references absentes ou hors sujet ou fausses ; 3 = correctes mais
+  generiques ou incompletes (il manque l'evidence : ex. pas de Licence Informatique pour un lyceen
+  qui la demande dans une ville qui en a une) ; 5 = les bonnes references, precises, avec chiffres utiles.
+  Une reponse qui ne cite aucune reference concrete ne peut pas depasser 2.
+- comprehension : la reponse tient-elle compte du niveau, du lieu, des contraintes, de l'implicite ?
+  Si le profil est trop vague, poser UNE bonne question de clarification vaut 4-5.
+- expression : francais naturel, tutoiement coherent, structure lisible, pas de contradiction
+  interne, pas de jargon technique ("source S3", JSON, balises). Longueur adaptee.
+- couverture : 5 = repond pleinement ; 3 = repond partiellement puis renvoie ailleurs ;
+  1 = refuse ou dit "je n'ai pas cette information" alors que la question est standard.
+
+Puis :
+- refus : true si la reponse esquive l'essentiel de la question.
+- erreur_factuelle : true si tu es SUR qu'un fait cite est faux (formation inexistante, chiffre
+  invraisemblable, procedure fausse). Donne le detail. Dans le doute, false.
+- cause_echec : si references < 3 ou couverture < 3, ta meilleure hypothese :
+  "data_absente" (l'info ne semble pas exister dans une base de fiches), "retrieval" (l'info existe
+  surement dans une base Parcoursup/MonMaster mais n'a pas ete trouvee), "generation" (l'info etait
+  la ou est de culture generale, mais la redaction l'a mal exploitee), "format" (probleme de forme
+  seulement). Sinon "aucune".
+- commentaire : 1-2 phrases, la chose la plus importante a corriger.
+
+Reponds UNIQUEMENT en JSON : {"references":n,"comprehension":n,"expression":n,"couverture":n,
+"refus":bool,"erreur_factuelle":bool,"erreur_detail":"...","cause_echec":"...","commentaire":"..."}
+
+TACHES : 6, oid dans l'ordre : f0261fa13f, 4521a79f2f, 5c1f17be5e, 28b91551b6, f7e5902384, 7c2f7ff033
+
+=== TACHE oid=f0261fa13f ===
+PROFIL : etudiant_superieur ; tags : metiers_sens1
+
+QUESTION DU JEUNE :
+Je veux devenir ingénieur du son, quelles études ?
+
+REPONSE DE L'ASSISTANT :
+Pour devenir **ingénieur du son**, il faut d’abord préciser le secteur : **musique/studio**, **cinéma/audiovisuel**, **spectacle vivant/concert**, **radio/podcast**, ou **acoustique**. Les parcours ne sont pas les mêmes.
+
+## 1) Voie la plus classique après le bac : BTS Audiovisuel – option Métiers du son
+C’est une très bonne porte d’entrée, en **2 ans**, souvent via Parcoursup.
+
+Exemples d’établissements publics ou réputés :  
+- **Lycée Suger** à Saint-Denis  
+- **Lycée Jean-Rostand** à Roubaix  
+- **Lycée Jacques-Prévert** à Boulogne-Billancourt  
+- **Lycée René-Cassin** à Bayonne  
+- **CIFACOM**, **3iS**, **ESIS**, etc. pour le privé
+
+Attention : c’est **très sélectif**. On attend souvent un bon niveau en sciences/technique, une culture musicale ou audiovisuelle, et parfois des expériences personnelles : MAO, mixage, prise de son, concerts, vidéos.
+
+## 2) Grandes écoles publiques très sélectives
+Après bac+2/bac+3 généralement :
+
+- **ENS Louis-Lumière**, section Son, à Saint-Denis : excellente formation, très reconnue dans le cinéma et l’audiovisuel. Concours exigeant.  
+- **La Fémis**, département Son, à Paris : très prestigieuse, surtout pour le cinéma. Concours très sélectif.  
+- **CNSMD de Paris ou de Lyon**, parcours liés aux métiers du son/musique : plutôt orienté musique, enregistrement, production sonore.
+
+Ces écoles publiques ont des frais relativement modérés par rapport aux écoles privées, mais l’entrée est difficile.
+
+## 3) Écoles privées spécialisées
+Tu peux aussi viser :  
+- **3iS**  
+- **ESIS**  
+- **SAE Institute**  
+- **EICAR**  
+- **EMC Malakoff**  
+- **Abbey Road Institute Paris**
+
+Elles sont plus accessibles selon les dossiers, mais les coûts peuvent être élevés : souvent entre **6 000 et 10 000 € par an**, parfois plus. Il faut bien vérifier le **titre RNCP**, les stages, le matériel disponible et l’insertion réelle.
+
+## 4) Si tu veux faire acoustique/son très technique
+Si tu aimes les maths/physique, tu peux passer par :  
+- BUT **Mesures physiques**  
+- Licence **physique/acoustique**  
+- École d’ingénieurs avec spécialisation acoustique, par exemple **Le Mans Université – acoustique**, **INSA**, **UTC**, etc.
+
+## Conseil concret
+Commence dès maintenant à te constituer un **portfolio sonore** : prises de son, mixages, morceaux, captations live, projets vidéo. C’est souvent déterminant.
+
+Si tu me dis ton niveau actuel — seconde, première, terminale, étudiant — et si tu préfères musique, cinéma ou concert, je peux te proposer un parcours précis.
+=== FIN TACHE oid=f0261fa13f ===
+
+=== TACHE oid=4521a79f2f ===
+PROFIL : etudiant_superieur ; tags : prepa
+
+QUESTION DU JEUNE :
+En MPSI, quels concours je passerai ?
+
+REPONSE DE L'ASSISTANT :
+En **MPSI**, tu ne passes en général **pas de concours en 1re année**. Tu les passeras surtout en **2e année de prépa**, après avoir choisi une filière :
+
+- **MP / MP\*** : voie la plus naturelle après MPSI, très axée maths-informatique/physique.
+- **PSI / PSI\*** : possible si tu prends l’option SI en MPSI, plus orientée physique-sciences industrielles.
+
+Les concours que tu pourras passer dépendent donc de ta filière MP ou PSI, mais globalement tu auras accès à ces grandes banques :
+
+### 1. Concours X-ENS
+Pour les écoles les plus sélectives :
+- **École polytechnique**
+- **ENS Ulm, Lyon, Paris-Saclay, Rennes**
+- parfois ESPCI selon filière
+
+Très exigeant, surtout en MP.
+
+### 2. Concours Mines-Ponts
+Donne accès à :
+- **Mines Paris – PSL**
+- **École des Ponts ParisTech**
+- **Télécom Paris**
+- **ENSTA Paris**
+- **ISAE-SUPAERO**
+- **Mines Nancy, Saint-Étienne, IMT Atlantique**, etc.
+
+Très bon concours pour les écoles d’ingénieurs généralistes et de haut niveau.
+
+### 3. Concours Centrale-Supélec
+Pour :
+- **CentraleSupélec**
+- **Centrale Lyon, Nantes, Lille, Marseille**
+- **Institut d’Optique Graduate School**
+- parfois d’autres écoles associées
+
+Très sélectif aussi, avec beaucoup d’épreuves orales.
+
+### 4. CCINP — Concours commun INP
+Concours important et plus large :
+- **ENSEEIHT Toulouse**
+- **Grenoble INP**
+- **ENSEIRB-MATMECA Bordeaux**
+- **Phelma**
+- **ENSIMAG** — très demandée en informatique/mathématiques appliquées
+- nombreuses écoles d’ingénieurs publiques
+
+Très intéressant si tu vises informatique, énergie, mécanique, électronique, maths appliquées.
+
+### 5. e3a-Polytech
+Banque plus accessible, avec :
+- réseau **Polytech**
+- **ESILV**, **ESTACA**, **EPF**, selon les années
+- écoles en mécanique, informatique, BTP, aéronautique, généralistes
+
+Souvent utilisé comme “filet de sécurité”, mais certaines écoles y sont très correctes.
+
+### 6. Concours spécifiques
+Selon ton projet, tu peux aussi viser :
+- **École de l’Air et de l’Espace**
+- **École Navale**
+- **ENAC** pour l’aéronautique/civil aviation
+- **G2E** si tu t’intéresses à géologie, environnement, eau, météo.
+
+### Calendrier typique
+
+Inscription aux concours via **SCEI** vers **décembre-janvier**, écrits en **avril-mai**, oraux en **juin-juillet**, intégration en septembre.
+
+En pratique, un élève de MPSI/MP ou PSI s’inscrit souvent à **plusieurs banques** : par exemple Mines-Ponts + Centrale + CCINP + e3a. Le choix dépendra de ton niveau, de ton budget et des écoles visées.
+=== FIN TACHE oid=4521a79f2f ===
+
+=== TACHE oid=5c1f17be5e ===
+PROFIL : etudiant_superieur ; tags : licence
+
+QUESTION DU JEUNE :
+Quel est le taux de réussite en licence de droit à Assas ?
+
+REPONSE DE L'ASSISTANT :
+Je n'ai pas le taux de réussite de la licence de droit d'Assas : la part des étudiants qui valident leur année ou décrochent leur licence n'est pas publiée dans mes sources, ni sur la fiche Parcoursup de la formation.
+
+Ce que dit sa fiche (session 2025) :
+- Taux d'accès : 11 % — c'est la part des candidats qui ont reçu une proposition, pas une mesure de la réussite une fois inscrit (14 % en 2024, 15 % en 2023).
+- Places : 972.
+- L'université propose la même licence sur son antenne de Melun, avec un taux d'accès de 44 % en 2025.
+
+Pour le taux de réussite en L1 ou sur les trois ans de licence, regarde le site de l'université Paris-Panthéon-Assas, qui publie le suivi de ses promotions.
+
+Tu veux les chiffres d'admission complets de cette licence (candidats, propositions, profil des admis) ?
+=== FIN TACHE oid=5c1f17be5e ===
+
+=== TACHE oid=28b91551b6 ===
+PROFIL : etudiant_superieur ; tags : metiers_sens2
+
+QUESTION DU JEUNE :
+Après un BUT informatique, quels métiers et quel salaire ?
+
+REPONSE DE L'ASSISTANT :
+Le BUT informatique donne accès à des métiers du développement, des réseaux, des données et de la cybersécurité ; en début de carrière, les salaires démarrent autour de 2500 à 2900 euros brut par mois selon le métier, d'après l'Onisep.
+
+**Les métiers, parcours par parcours**
+L'Onisep indique le BUT informatique comme formation minimale pour ces métiers :
+- Administration, gestion et exploitation des données : administrateur/trice de base de données, développeur/euse informatique.
+- Déploiement d'applications communicantes et sécurisées : administrateur/trice de réseaux, analyste SOC, développeur/euse informatique, hacker/euse (pirate informatique) éthique.
+- Intégration d'applications et management du système d'information : développeur/euse informatique, intégrateur/trice web.
+- Réalisation d'applications : développeur/euse informatique, intégrateur/trice web, testeur/euse en informatique.
+
+Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.
+
+« Formation minimale » veut dire le niveau nécessaire pour exercer : le BUT y donne accès, sans garantir le poste.
+
+**Salaire du débutant dans le métier, selon l'Onisep** (fiches métiers du 15/09/2026, en brut par mois) :
+- Développeur/euse informatique : à partir de 2830 euros pour un technicien supérieur, 2920 pour un ingénieur débutant.
+- Administrateur/trice de base de données : à partir de 2750 euros.
+- Administrateur/trice de réseaux : à partir de 2750 euros.
+- Analyste SOC : à partir de 2500 euros pour un bac + 3, selon les compétences, la région et le secteur.
+
+Je n'ai pas pu chercher le salaire du débutant pour hacker éthique, intégrateur web et testeur en informatique : regarde leur fiche métier sur le site de l'Onisep.
+
+Tu veux que je compare les parcours du BUT informatique pour t'aider à choisir ?
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+=== FIN TACHE oid=28b91551b6 ===
+
+=== TACHE oid=f7e5902384 ===
+PROFIL : etudiant_superieur ; tags : ecoles_reconnues
+
+QUESTION DU JEUNE :
+Le bachelor de l'ESSEC donne-t-il le grade de licence, et combien il coûte ?
+
+REPONSE DE L'ASSISTANT :
+Je n'ai pas pu terminer ma réponse à temps. Repose-moi la question, ou précise-la (une formation, une ville), et je reprends.
+=== FIN TACHE oid=f7e5902384 ===
+
+=== TACHE oid=7c2f7ff033 ===
+PROFIL : etudiant_superieur ; tags : ecoles_reconnues
+
+QUESTION DU JEUNE :
+Quelles écoles d'architecture, et comment y entrer ?
+
+REPONSE DE L'ASSISTANT :
+Les études d'architecte se font principalement dans les écoles nationales supérieures d'architecture (ENSA), un réseau d'écoles publiques réparties dans toute la France. Ce domaine n'est pas encore couvert en détail par mes sources : voici donc l'essentiel, sans chiffres, et où vérifier la suite.
+
+**Les écoles**
+- Les ENSA forment au métier d'architecte et délivrent le diplôme d'État d'architecte.
+- Des écoles privées d'architecture existent aussi : avant de t'engager, vérifie sur leur site que leur diplôme est reconnu par l'État.
+
+**Comment y entrer**
+- Je n'ai pas dans mes sources la procédure vérifiée (plateforme de candidature, calendrier, épreuves éventuelles) : consulte le portail officiel des études d'architecture du ministère de la Culture, et les fiches des écoles sur Parcoursup.
+- Les modalités exactes de sélection varient d'une école à l'autre : elles sont publiées par chaque école, regarde-les une par une.
+
+**Les pistes voisines, couvertes par mes sources**
+- Mes sources détaillent le design et les arts : le DN MADE (métiers d'art et design) et les écoles supérieures d'art, des voies qui peuvent t'intéresser si le dessin, le projet ou l'espace t'attirent.
+
+Dis-moi ta voie de bac et ta ville, et je te cherche les formations design et arts autour de toi.
+
+Sources :
+- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)
+=== FIN TACHE oid=7c2f7ff033 ===

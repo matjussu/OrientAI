@@ -37,7 +37,11 @@ TYPES_CALCULES = {"cs": "f.id IN (SELECT de FROM lien_lu WHERE nature = 'releve_
                   # formation ») ; leur règle d'entrée E07 de la table A les désigne. Mesure du 22/10 (C6,
                   # tests/test_couverture_menage.py) : sans ce type, 200 DCG reliés à des métiers relus n'étaient
                   # atteignables par aucun type filtrable.
-                  "dcg": "f.domaine_regle = 'E07'"}
+                  "dcg": "f.domaine_regle = 'E07'",
+                  # Licence pro à part entière (Matteo 15610, Jarvis 17/11, docs/catalogue/CONCEPTION-licence-pro-moteur.md) :
+                  # les fiches que Parcoursup et SISE appellent « Licence professionnelle » (type stocké « autre »). Les BUT,
+                  # licence professionnelle en IUT par leur nom d'usage (arrêté du 6/12/2019, art. 2), gardent leur type.
+                  "licence_pro": "f.type_libelle = 'Licence professionnelle'"}
 # Les tris et les seuils peuvent porter sur un champ non montré (open data gardée pour les filtres, contrat de
 # concordance du 25/09) ; sa valeur n'est jamais renvoyée.
 TRIS_POSTBAC = ("taux_acces", "places", "candidats_ont_postule", "part_bac_general_neobacheliers_bilan_final",

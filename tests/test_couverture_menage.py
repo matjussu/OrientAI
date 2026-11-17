@@ -82,8 +82,9 @@ def chercher(x, **a):
 
 
 # ── C1 (T1, B24) : pré-filtre sans plafond ────────────────────────────────────────────────
-TEMOINS_T1 = [({"intitule_contient": "CIEL", "types": ["bts"]}, 459),   # 458 + psup_app:45918 (B31, lot PASS/LAS)
-              ({"intitule_contient": "Services numériques aux organisations", "limite": 50}, 39),
+# Train 1 (catalogue 2026, base ed20697b9429, mesuré le 17/11 contre la base v2t, écart nommé par session_catalogue_2026.ids.json) : CIEL 459 -> 467 (47 fiches sorties, 55 neuves) ; SNO 39 -> 37 (7 sorties, 5 neuves).
+TEMOINS_T1 = [({"intitule_contient": "CIEL", "types": ["bts"]}, 467),   # 458 + psup_app:45918 (B31, lot PASS/LAS), puis train 1
+              ({"intitule_contient": "Services numériques aux organisations", "limite": 50}, 37),
               # Base L3 (train P1, mesuré le 27/10) : 6, dont 2 licences de Strasbourg dont un parcours dit « Écritures
               # professionnelles » (psup:43129, psup:43168 ; règle de la recherche : chaque mot commence un mot de
               # l'intitulé) ; 4 intitulés portent l'expression entière (compté en SQL), comme sur la v2p.
@@ -113,7 +114,7 @@ def test_c1_plus_de_contradiction_zero_tronque(v2i):
 
 def test_c1_la_liste_rendue_reste_limitee(v2i):
     r = v2i.executer("chercher_formations", {"intitule_contient": "CIEL", "types": ["bts"], "limite": 5})
-    assert len(r.ids) == 5 and r.meta["tronque"] and r.meta["nb_resultats"] == 459   # B31 : + psup_app:45918
+    assert len(r.ids) == 5 and r.meta["tronque"] and r.meta["nb_resultats"] == 467   # B31 : + psup_app:45918 ; train 1 : 467 (TEMOINS_T1)
 
 
 def test_c1_levier_prefiltre_plafonne(v2i, levier):
@@ -144,7 +145,7 @@ def test_c3_types_lus_dans_la_base(base_type_neuf):
         from src.collect.base_etape_c import TYPES_L4
         assert set(bc.types_admis(b)) == {"pass", "las", "licence", "but", "bts", "cpge", "cupge", "ifsi",
                                           "diplome_sante", "ecole_ingenieur", "titre_pro", "master", "autre", "cs",
-                                          "dcg"} | set(TYPES_L4)
+                                          "dcg", "licence_pro"} | set(TYPES_L4)   # licence_pro : train 1 (Matteo 15610)
     finally:
         b.fermer()
 
@@ -192,7 +193,7 @@ def _valeurs_type(x) -> dict[str, int]:
 
 def test_c5_lister_valeurs_type_v2i(v2i):
     v = _valeurs_type(v2i)
-    assert set(v) == set(get_args(o.TypeFormationCs)) and v["cs"] == 568      # Base P2 (7bcdbbe0b031, 29/10, B246) : CS du lot L4 en plus
+    assert set(v) == set(get_args(o.TypeFormationCs)) and v["cs"] == 619      # Base P2 (7bcdbbe0b031, 29/10, B246) : CS du lot L4 en plus ; Train 1 (catalogue 2026, base ed20697b9429, mesuré le 17/11 contre la base v2t, écart nommé par session_catalogue_2026.ids.json) : 568 -> 619 (54 sorties, 105 neuves)
 
 
 def test_c5_lister_valeurs_type_v2h(v2h):
@@ -211,14 +212,18 @@ def test_c5_levier_types_figes(v2i, levier):
     # Base v2t du lot Dauphine (4be6b21b9e9d, 30/10, mesuré) : + 99 « autre » et + 31 « master » nés du site de Dauphine
     # (grade d'établissement, et masters nationaux du site), tous avec un lieu (Paris ou Tunis) ; lister_valeurs les
     # compte comme les autres fiches.
-    assert v["autre"] == 1626 and v["master"] == 8185
+    # Train 1 (catalogue 2026, base ed20697b9429, mesuré le 17/11 contre la base v2t) : « autre » 1 626 -> 2 779 = - 275
+    # fiches sorties du catalogue 2026 + 340 neuves + 1 088 licences professionnelles nées de SISE (espace univ, type
+    # stocké « autre », rendues sous le type calculé licence_pro hors levier) ; masters 8 185 -> 8 366 = + 181 M2 nés de
+    # SISE (espace univ, inscrits_m2, DERIVE-reference-2026-11-17.md), aucun master perdu.
+    assert v["autre"] == 2779 and v["master"] == 8366
 
 
 # ── C6 (T2) : chaque fiche d'un diplôme relié est atteignable par un type filtrable ───────
 def _hors_filtre(calcules: dict[str, str]) -> set[str]:
     # La version recettée, v2s (types du lot L4) ; v2n jusqu'à P1. Base P2 (7bcdbbe0b031, 29/10, B246) : avec les types de la v2n, 940 fiches reliées
     # du lot L4 (EFTS 450, DN MADE 330, DEUST 100, DNA 57, DEJEPS 3) seraient hors d'atteinte ; avec ceux de la v2s, 0.
-    filtrables = set(get_args(o.TypeFormationL4))
+    filtrables = set(get_args(o.TypeFormationLP))     # v2w (17/11) : avec le type calculé licence_pro
     stockes = {x for t in filtrables if t not in calcules for x in bc.DEPLIAGE_TYPES.get(t, (t,))}
     conds = [f"f.type IN ({','.join('?' * len(stockes))})", "f.espace = 'mm'"] + \
         [c for t, c in calcules.items() if t in filtrables]
@@ -234,7 +239,9 @@ def test_c6_fiches_reliees_atteignables():
 
 
 def test_c6_temoin_sans_type_calcule():
-    assert len(_hors_filtre({}) - EXCEPTIONS_TYPE_RELIE) == 768     # Base P2 (7bcdbbe0b031, 29/10, B246) : 568 CS + 200 DCG (282 sur L3 : 82 + 200)
+    # Base du train 1 (17/11, feat/train-1, base refusée par le seul T-DERIVE) : 1 088 licences pro + 619 CS + 195 DCG.
+    # Avant : 768 sur la base P2 (7bcdbbe0b031, 29/10, B246) : 568 CS + 200 DCG (282 sur L3 : 82 + 200).
+    assert len(_hors_filtre({}) - EXCEPTIONS_TYPE_RELIE) == 1902
 
 
 # ── C9 (T3) : refus générique de metiers avec les diplômes proches ────────────────────────
@@ -293,6 +300,10 @@ def test_c9_levier_refus_generique(v2i, levier):
 from src.v2 import verificateur as vf  # noqa: E402
 
 PLUS_DE_50 = "Ce CS est proposé dans un grand nombre de lycées en France (j'en vois plus de 50 dans ma base)."
+# Pipeline (base réelle) : la base du train porte exactement 50 CS en cybersécurité (43 sur la v2t, 2 sorties du
+# catalogue 2026, 9 neuves ; mesuré le 17/11), « 50 » y est donc adossé par la sortie d'outil ; le tour du pipeline prend
+# un nombre qu'aucune sortie ne porte.
+PLUS_DE_70 = "Ce CS est proposé dans un grand nombre de lycées en France (j'en vois plus de 70 dans ma base)."
 
 
 def test_c10_releve_le_plus_de_50():
@@ -380,7 +391,7 @@ class _Filtre:
 
 def _tour_plus_de_50(v2i):
     from src.v2.pipeline import EtatConversation, Pipeline
-    texte = "Le CS cybersécurité dure un an. " + PLUS_DE_50
+    texte = "Le CS cybersécurité dure un an. " + PLUS_DE_70
     modele = _Modele([_msg(appels=[("chercher_formations", {"intitule_contient": "cybersécurité", "types": ["cs"]})]),
                       _msg(texte), _msg(texte)])
     p = Pipeline(modele, outils=v2i, classifieur=_Filtre(), connaissance=True, conversation=True, fil=True,
@@ -390,11 +401,11 @@ def _tour_plus_de_50(v2i):
 
 def test_c10_pipeline_reecrit_puis_retire(v2i):
     r, modele = _tour_plus_de_50(v2i)
-    assert "« plus de 50 dans ma base »" in modele.recus[2]["messages"][-1]["content"]
-    assert "plus de 50" not in r["reponse"] and "dure un an" in r["reponse"]
+    assert "« plus de 70 dans ma base »" in modele.recus[2]["messages"][-1]["content"]
+    assert "plus de 70" not in r["reponse"] and "dure un an" in r["reponse"]
 
 
 def test_c10_pipeline_levier(v2i, levier):
     levier("comptes_non_controles")
     r, modele = _tour_plus_de_50(v2i)
-    assert len(modele.recus) == 2 and "plus de 50" in r["reponse"]
+    assert len(modele.recus) == 2 and "plus de 70" in r["reponse"]

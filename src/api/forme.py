@@ -69,10 +69,11 @@ def fiche(con: sqlite3.Connection, id_: str) -> dict | None:
     if f["espace"] == "univ":
         # Année lue sur le site (L2, L3, M1, M2) : la frise place une fiche d'un type « autre » par elle. Nom d'usage de
         # l'université : le bouton « Voir sur le site de Dauphine » (Matteo 13863), lu dans la donnée.
-        a = con.execute("SELECT json_extract(attributs_json, '$.annee'), json_extract(attributs_json, '$.site_nom') "
-                        "FROM noeud WHERE noeud_id = ?", (id_,)).fetchone()
+        a = con.execute("SELECT json_extract(attributs_json, '$.annee'), json_extract(attributs_json, '$.site_nom'), "
+                        "json_extract(attributs_json, '$.nature') FROM noeud WHERE noeud_id = ?", (id_,)).fetchone()
         f["annee"] = a[0] if a and a[0] not in (None, "?") else None
         f["site_nom"] = a[1] if a else None
+        f["nature"] = a[2] if a else None     # « sise » (vague 2) ou « site_universite » (Dauphine) : libellé de source
     return f
 
 

@@ -1,0 +1,210 @@
+RUBRIQUE (consignes du juge, à appliquer telles quelles) :
+Tu es un conseiller d'orientation senior du systeme francais (Parcoursup, MonMaster, universites,
+IUT, BTS, CPGE, ecoles, RNCP, insertion). Nous sommes en septembre 2026. Tu evalues en aveugle la
+reponse d'un assistant a un jeune (lyceen ou etudiant). Tu ne sais pas quel systeme l'a produite.
+
+Note chaque critere de 1 (mauvais) a 5 (excellent) :
+- references : les formations, etablissements, dispositifs, chiffres cites sont-ils pertinents et
+  corrects POUR CE PROFIL ? 1 = references absentes ou hors sujet ou fausses ; 3 = correctes mais
+  generiques ou incompletes (il manque l'evidence : ex. pas de Licence Informatique pour un lyceen
+  qui la demande dans une ville qui en a une) ; 5 = les bonnes references, precises, avec chiffres utiles.
+  Une reponse qui ne cite aucune reference concrete ne peut pas depasser 2.
+- comprehension : la reponse tient-elle compte du niveau, du lieu, des contraintes, de l'implicite ?
+  Si le profil est trop vague, poser UNE bonne question de clarification vaut 4-5.
+- expression : francais naturel, tutoiement coherent, structure lisible, pas de contradiction
+  interne, pas de jargon technique ("source S3", JSON, balises). Longueur adaptee.
+- couverture : 5 = repond pleinement ; 3 = repond partiellement puis renvoie ailleurs ;
+  1 = refuse ou dit "je n'ai pas cette information" alors que la question est standard.
+
+Puis :
+- refus : true si la reponse esquive l'essentiel de la question.
+- erreur_factuelle : true si tu es SUR qu'un fait cite est faux (formation inexistante, chiffre
+  invraisemblable, procedure fausse). Donne le detail. Dans le doute, false.
+- cause_echec : si references < 3 ou couverture < 3, ta meilleure hypothese :
+  "data_absente" (l'info ne semble pas exister dans une base de fiches), "retrieval" (l'info existe
+  surement dans une base Parcoursup/MonMaster mais n'a pas ete trouvee), "generation" (l'info etait
+  la ou est de culture generale, mais la redaction l'a mal exploitee), "format" (probleme de forme
+  seulement). Sinon "aucune".
+- commentaire : 1-2 phrases, la chose la plus importante a corriger.
+
+Reponds UNIQUEMENT en JSON : {"references":n,"comprehension":n,"expression":n,"couverture":n,
+"refus":bool,"erreur_factuelle":bool,"erreur_detail":"...","cause_echec":"...","commentaire":"..."}
+
+TACHES : 6, oid dans l'ordre : c7fb4785ae, fa8fe5602f, 69e503d5b2, 899f33dce7, 8e9f30fb8c, 3c121c77e6
+
+=== TACHE oid=c7fb4785ae ===
+PROFIL : etudiant_superieur ; tags : ecoles_reconnues
+
+QUESTION DU JEUNE :
+Epitech, c'est reconnu par l'État ?
+
+REPONSE DE L'ASSISTANT :
+Oui, **Epitech est “reconnu” par l’État, mais il faut bien comprendre dans quel sens**.
+
+### Ce qui est reconnu
+Le cursus principal d’Epitech, le **Programme Grande École en informatique**, débouche généralement sur un **titre certifié au RNCP niveau 7**, c’est-à-dire niveau **bac+5**.  
+Le RNCP est géré par **France Compétences**, organisme public : c’est donc une **reconnaissance officielle par l’État du niveau professionnel de la certification**.
+
+Concrètement, cela signifie que le titre est reconnu sur le marché du travail comme une certification de niveau bac+5 en informatique.
+
+### Ce que ce n’est pas
+Epitech **ne délivre pas un diplôme d’ingénieur CTI**.  
+Donc tu ne sors pas avec le titre officiel d’**ingénieur diplômé**, contrairement à des écoles comme **INSA, UTC, EPITA, ESIEA, CESI, Polytech, IMT, etc.** habilitées par la CTI.
+
+Epitech ne délivre pas non plus un **master universitaire national**. C’est un titre professionnel RNCP, pas un diplôme national de master.
+
+### Est-ce que ça pose problème ?
+Pour travailler dans le développement, la cybersécurité, l’IA, le cloud ou le jeu vidéo, **pas forcément** : Epitech est connue des recruteurs tech, surtout pour son approche très projet et très pratique.
+
+En revanche, cela peut compter si tu vises :
+- certains concours de la fonction publique ;
+- une poursuite en doctorat ;
+- certaines équivalences à l’international ;
+- des postes où le titre d’ingénieur CTI est explicitement demandé.
+
+### À vérifier avant de signer
+Regarde précisément la fiche RNCP du programme visé sur le site **France Compétences** : intitulé du titre, niveau, date de validité, certificateur. Les intitulés peuvent changer selon les campus et les programmes.
+
+### Côté coût
+Epitech est une école privée du groupe IONIS. Les frais sont élevés : souvent autour de **8 000 à 10 000 € par an**, selon campus et année, à vérifier pour 2026.
+
+Donc résumé : **oui, reconnu par l’État via le RNCP ; non, ce n’est pas un diplôme d’ingénieur CTI ni un master national.**
+=== FIN TACHE oid=c7fb4785ae ===
+
+=== TACHE oid=fa8fe5602f ===
+PROFIL : etudiant_superieur ; tags : metiers_sens1
+
+QUESTION DU JEUNE :
+Je veux être expert-comptable, quel chemin ?
+
+REPONSE DE L'ASSISTANT :
+Pour devenir expert-comptable, le chemin classique passe par trois diplômes : le DCG (diplôme de comptabilité et de gestion), puis le DSCG, puis le diplôme d'expertise comptable obtenu après un stage professionnel — environ huit ans d'études après le bac. Mes sources ne détaillent pas ce cursus pas à pas : la fiche Onisep du métier et le site de l'ordre des experts-comptables donnent les durées et les épreuves exactes.
+
+**Les portes d'entrée après le bac**
+- **DCG** : la voie directe, en lycée, à l'université ou en école privée — 200 formations dans mes sources (Parcoursup 2025). La part des candidats qui ont reçu une proposition y va de 11 % à 100 % selon les formations (sur les 96 qui publient ce chiffre) : il y en a pour tous les profils.
+- **BTS Comptabilité et gestion** : 2 ans, le plus souvent en lycée ; la filière « Comptabilité et gestion » (BTS et BUT) compte 854 formations dans mes sources.
+- **BUT GEA (gestion des entreprises et des administrations), parcours comptabilité** : 3 ans, en IUT.
+- **Licence d'économie-gestion** : 3 ans, à l'université, une autre entrée classique du cursus comptable.
+
+Tu veux que je cherche les DCG et les BTS/BUT de compta près de chez toi ? Dis-moi ta ville.
+=== FIN TACHE oid=fa8fe5602f ===
+
+=== TACHE oid=69e503d5b2 ===
+PROFIL : etudiant_superieur ; tags : admissions_paralleles
+
+QUESTION DU JEUNE :
+Après un BTS, quelles écoles d'ingénieurs recrutent sur titre ?
+
+REPONSE DE L'ASSISTANT :
+Après un BTS, l'entrée en école d'ingénieurs se fait par concours spécial, entretien et/ou examen du dossier — mais je n'ai pas de liste vérifiée des écoles qui recrutent sur titre : chaque école fixe ses propres règles et les publie sur son site (Ministère de l'Enseignement supérieur).
+
+**Les voies possibles après un BTS** (Ministère de l'Enseignement supérieur) :
+- une classe préparatoire scientifique aux grandes écoles **ATS** (1 an, conçue pour les titulaires de BTS/BUT), puis les concours ;
+- une licence professionnelle ou un BUT dans un domaine compatible ;
+- une admission directe dans certaines écoles d'ingénieurs, sur concours spécial ou entretien et/ou dossier.
+
+**Pour savoir quelles écoles recrutent sur titre** : regarde la rubrique « admissions parallèles » ou « admission après BTS/BUT » du site de chaque école qui t'intéresse — c'est là que se trouvent les modalités (dossier, entretien, concours propre) et le niveau d'entrée (1re, 2e ou 3e année selon l'école et ton BTS).
+
+Tu fais (ou vises) quel BTS, et dans quelle région ? Je peux déjà te chercher les prépas ATS proches de chez toi.
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Brevet de technicien supérieur (BTS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/brevet-de-technicien-superieur-bts-45915 (relevé le 2026-09-27)
+=== FIN TACHE oid=69e503d5b2 ===
+
+=== TACHE oid=899f33dce7 ===
+PROFIL : etudiant_superieur ; tags : prepa
+
+QUESTION DU JEUNE :
+En PC à Lyon, quelles écoles je peux viser et combien d'élèves y entrent ?
+
+REPONSE DE L'ASSISTANT :
+À Lyon, la physique-chimie en prépa s'appelle la voie PCSI (physique, chimie et sciences de l'ingénieur) : 5 lycées l'ouvrent. Ce sont des classes préparatoires, pas des écoles : 2 ans après le bac, puis les concours des écoles.
+
+**Les 5 prépas PCSI**
+Places, élèves ayant choisi d'intégrer, et taux d'accès — la part des candidats qui ont reçu une proposition — à la session 2025 :
+- Lycée du Parc (public) : 142 places, 152 entrées, taux d'accès 17 % pour 6285 candidats.
+- Lycée La Martinière Monplaisir (public) : 144 places, 140 entrées, taux d'accès 28 % pour 5230 candidats.
+- Lycée Jean Perrin (public) : 48 places, 55 entrées, taux d'accès 47 % pour 2432 candidats.
+- Lycée Aux Lazaristes (privé) : 45 places, 52 entrées, taux d'accès 18 % pour 2903 candidats.
+- Lycée Assomption Bellevue (privé) : 42 places, 46 entrées, taux d'accès 76 % pour 769 candidats.
+
+**La voie TPC, si tu passes un bac technologique**
+- Lycée La Martinière-Diderot (public), mêmes chiffres, session 2025 : 24 places, 17 entrées, taux d'accès 56 % pour 199 candidats. Tous ses admis 2025 venaient d'un bac technologique.
+
+**Pour viser juste**
+Part des admis avec une mention très bien au bac (2025) : 59 % à La Martinière Monplaisir, 54 % aux Lazaristes, 53 % au Parc, 40 % à Jean Perrin, 3 % à Assomption Bellevue. Du Parc et les Lazaristes, aux taux d'accès les plus bas, prennent en outre 44 % de leurs admis avec les félicitations du jury ; à l'autre bout, Assomption Bellevue admet 63 % de mentions bien et 17 % d'admis sans mention.
+
+Je n'ai pas la liste des écoles d'ingénieurs qui recrutent depuis chacune de ces prépas : elle est sur le site de chaque lycée. Dis-moi ta voie de bac et tes moyennes de maths et de physique, et je situerai lesquelles sont les plus à ta portée.
+=== FIN TACHE oid=899f33dce7 ===
+
+=== TACHE oid=8e9f30fb8c ===
+PROFIL : etudiant_superieur ; tags : metiers_sens1
+
+QUESTION DU JEUNE :
+Je veux être expert-comptable, quel chemin ?
+
+REPONSE DE L'ASSISTANT :
+Le chemin de l'expertise comptable est balisé : 8 ans après le bac, dont 5 ans d'études (DCG puis DSCG) et 3 ans de stage rémunéré en cabinet, avant le diplôme final. Le niveau d'accès au métier est bac + 8.
+
+**Les étapes**
+- **DCG** (diplôme de comptabilité et de gestion), 3 ans : il permet de devenir comptable ou de poursuivre.
+- **DSCG** (diplôme supérieur de comptabilité et de gestion), 2 ans : vers le métier de responsable comptable, puis l'expertise.
+- **3 ans de pratique professionnelle**, salarié, puis les épreuves du **DEC** (diplôme d'expertise comptable).
+
+**Ce qu'il faut savoir**
+- Le parcours est « à tiroirs » : tu peux t'arrêter au DCG ou au DSCG pour travailler en cabinet ou en entreprise, puis reprendre plus tard.
+- Le secteur recrute les jeunes diplômés, de préférence bac + 5 : environ 6 500 experts-comptables stagiaires en début de carrière et 130 000 salariés dans les cabinets.
+- Salaire du débutant, selon l'Onisep : « à partir de 4 100 euros brut par mois ».
+
+Le DCG se prépare dans plusieurs types d'établissements après le bac — je peux te chercher ceux qui existent près de chez toi. Tu es en terminale, et dans quelle ville ?
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+=== FIN TACHE oid=8e9f30fb8c ===
+
+=== TACHE oid=3c121c77e6 ===
+PROFIL : etudiant_superieur ; tags : licence
+
+QUESTION DU JEUNE :
+Je suis en BTS SIO, je peux entrer en L3 informatique ?
+
+REPONSE DE L'ASSISTANT :
+Oui, **c’est possible d’entrer en L3 informatique après un BTS SIO**, mais ce n’est **pas automatique** : l’admission se fait **sur dossier** et dépend beaucoup de ton niveau, de ton option et de l’université visée.
+
+### 1. L3 informatique “générale” : possible mais sélectif
+Un BTS SIO donne normalement un niveau **bac+2 / 120 ECTS**, donc tu peux candidater en **L3 informatique** via les plateformes des universités, souvent **eCandidat**.
+
+Mais attention : la L3 informatique universitaire est souvent plus théorique que le BTS, avec :
+- algorithmique avancée ;
+- maths discrètes, logique, complexité ;
+- programmation C/Java/Python ;
+- bases de données, systèmes, réseaux.
+
+Si tu es en **SIO SLAM**, ton profil colle mieux pour une L3 info orientée développement.  
+Si tu es en **SISR**, tu peux aussi candidater, mais les licences générales attendent souvent un bon niveau en programmation.
+
+### 2. Les chances d’admission
+Elles varient beaucoup selon les universités. En pratique :
+- avec **14/20 ou plus**, bons projets, bon stage : candidature crédible en L3 ;
+- avec **12-13/20**, ça dépend fortement du dossier ;
+- en dessous, l’université peut te proposer une entrée en **L2 informatique** plutôt qu’en L3.
+
+Je ne peux pas te donner un taux fiable unique : les taux d’accès changent selon les facs et ne sont pas toujours publiés clairement.
+
+### 3. Formations à viser
+Tu peux regarder par exemple :
+- **Licence Informatique** à l’Université de Lille, Nantes Université, Université Grenoble Alpes, Université de Strasbourg, Université Paris Cité, Sorbonne Université, Université Paris-Saclay ;
+- **L3 MIAGE** si tu aimes aussi gestion, bases de données, systèmes d’information : Paris Dauphine-PSL, Université Paris-Saclay, Rennes, Lille, Grenoble, Toulouse ;
+- **L3 professionnelle / BUT 3** si tu veux une voie plus appliquée et professionnalisante.
+
+### 4. Stratégie que je te conseille
+Ne candidate pas seulement en L3 info. Fais un panier :
+- 5 à 8 candidatures en **L3 informatique** ;
+- 3 à 5 candidatures en **L3 MIAGE ou licence pro informatique** ;
+- quelques candidatures en **L2 informatique** en sécurité.
+
+### 5. À préparer
+Très important : relevés de notes, CV, lettre de motivation, descriptif de tes projets, stage, GitHub/portfolio si tu en as un.
+
+Donc oui, tu peux viser la L3 informatique, surtout avec un bon dossier, mais prévois aussi des plans B réalistes.
+=== FIN TACHE oid=3c121c77e6 ===

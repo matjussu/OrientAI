@@ -92,7 +92,8 @@ def test_m_82_certificats_sur_82_avec_un_metier():
                                       "WHERE l.nature = 'releve_de' AND l.vers LIKE 'dn:cs:%'")}
     du_lot = {r[0] for r in con.execute("SELECT id FROM formation WHERE intitule LIKE 'Certificat de Spécialisation%' "
                                         "AND domaine_regle LIKE 'SPEC:%'")}
-    assert len(cs) == 82 and avec == cs and not (avec & du_lot)
+    # Train 1 (catalogue 2026, mesuré le 17/11 contre la base v2t) : 82 -> 87 CS d'avant le lot L4 (9 sorties, 14 neuves).
+    assert len(cs) == 87 and avec == cs and not (avec & du_lot)
 
 
 @SANS_BASE
@@ -208,10 +209,13 @@ def test_i_175_ciel_en_voie_scolaire_avec_un_taux_du_sn():
     scolaires = [r for r in rows if not r[2]]
     fiches = {r[0] for r in scolaires if any(v is not None for v in r[4:])}
     par = {o: sum(1 for r in scolaires if r[0] in fiches and f"Option {o}" in r[1]) for o in "AB"}
-    assert len(fiches) == 175 and par == {"A": 119, "B": 56}
+    # Train 1 (catalogue 2026, mesuré le 17/11 contre la base v2t) : 175 -> 172, A 119 -> 118, B 56 -> 54 : psup:4499
+    # (option A), psup:22030 et psup:22934 (option B) sortis du catalogue 2026 ; les CIEL neuves n'ont pas de ligne.
+    assert len(fiches) == 172 and par == {"A": 118, "B": 54}
     assert all("systemes numeriques" in r[3] and "prédécesseur du BTS CIEL" in r[3] for r in scolaires)
     apprentis = {r[0] for r in rows if r[2] and any(v is not None for v in r[4:])}
-    assert len(apprentis) == 10 and all("(en apprentissage, apprentis de ce CFA)" in r[3] for r in rows if r[2])
+    # Train 1 : 10 -> 9 CIEL en apprentissage avec un taux, psup_app:30347 sorti du catalogue 2026 (17/11).
+    assert len(apprentis) == 9 and all("(en apprentissage, apprentis de ce CFA)" in r[3] for r in rows if r[2])
 
 
 @SANS_BASE
@@ -382,14 +386,16 @@ def _chercher(args: dict) -> str:
 @SANS_BASE
 def test_b2a_recherche_d_un_cs_par_son_nom():
     t = _chercher({"intitule_contient": "certificat de spécialisation cybersécurité"})
-    assert "43 formation(s) trouvée(s)" in t and '"filieres": ["Cybersécurité"]' in t
-    assert "14 formation(s) trouvée(s)" in _chercher({"intitule_contient": "certificat de spécialisation cybersécurité",
+    # Train 1 (catalogue 2026, 17/11) : 43 -> 50 (2 sorties, 9 neuves), dont 14 -> 18 en apprentissage.
+    assert "50 formation(s) trouvée(s)" in t and '"filieres": ["Cybersécurité"]' in t
+    assert "18 formation(s) trouvée(s)" in _chercher({"intitule_contient": "certificat de spécialisation cybersécurité",
                                                       "apprentissage": True})
 
 
 @SANS_BASE
 def test_b2b_recherche_d_un_cs_par_son_sigle():
-    assert "39 formation(s) trouvée(s)" in _chercher({"intitule_contient": "CS services numériques aux organisations"})
+    # Train 1 (catalogue 2026, 17/11) : 39 -> 37 (7 sorties, 5 neuves).
+    assert "37 formation(s) trouvée(s)" in _chercher({"intitule_contient": "CS services numériques aux organisations"})
 
 
 @SANS_BASE
@@ -418,7 +424,9 @@ def test_b3a_la_phrase_nomme_ce_que_la_base_relie():
     # Base P2 (7bcdbbe0b031, 29/10, B246) : + les types du lot L4 reliés par B225 (13739) ; l'étape du CRPE (B201) n'y entre pas (B270).
     assert mt.phrase_relies(con) == ("des licences, des masters, des doctorats, des BUT, des BTS, des certificats de "
                                      "spécialisation, des diplômes de santé, le DCG, des diplômes du travail social, "
-                                     "des DN MADE, des DNA, des DEUST, des DEJEPS et des titres professionnels")
+                                     "des DN MADE, des DNA, des DEUST, des DEJEPS, des titres professionnels et des "
+                                     "licences professionnelles")
+    # Vague métiers, L3 (Matteo 15603, 17/11) : + les licences pro reliées par la règle de niveau (mesuré sur base_vm4).
     # Train P2 (B225, 13739) : la phrase n'est plus montrée au modèle (jargon de base) ; elle reste calculée et vérifiée.
     assert mt.pas_relie(con) == mt.PAS_DE_METIERS and "relié" not in mt.PAS_DE_METIERS.split("ni de")[0]
 
