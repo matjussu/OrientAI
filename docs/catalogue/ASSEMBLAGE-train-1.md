@@ -24,8 +24,10 @@ Non compris : P3 (4 campus étrangers, conception de jour, modèle B262).
 3. Conflits attendus, tous de texte :
    - `src/api/v2.py` (`ATTENDU_V2W`) et `docs/prod/empreintes_attendues.json` : 9f1fa1bbf3d4 chez moi, a23a4d6d6272 chez
      Claudette 1. Je n'ai pas touché `src/v2` après cd12b036 (mesure du 17/11 : `git diff --name-only cd12b036 HEAD`
-     sans `src/v2`), donc l'empreinte de `src/v2` assemblé devrait être a23a4d6d6272 (supposé, à relever sur le code
-     assemblé : `git archive` puis le calcul de `src/api/v2.py`, jamais recopiée). Si P1 entre, elle change encore.
+     sans `src/v2`) : c'est la branche de Claudette 1 qui fixe l'empreinte de `src/v2` assemblé. Dernière valeur
+     annoncée (Jarvis, 17/11 vers 02h10) : 8d73faf56be6, relevée sur `git archive` de b3c7b172 (tête 29a03264, deux
+     défauts corrigés dans `src/v2` après a23a4d6d6272). Supposé pour le code fusionné : à relever dessus (`git archive`
+     puis le calcul de `src/api/v2.py`), jamais recopiée. Si P1 entre, elle change encore.
    - `docs/couverture/BACKLOG.md` : lignes ajoutées des deux côtés (B445 chez moi, B447 à B452 chez elle).
 4. Construction de la base du train sur le code assemblé, catalogue 2026 :
    `session_catalogue --annee 2026`, puis A, B, B2 avec `ORIENTIA_CATALOGUE=2026 ORIENTIA_CATALOGUE_DIR=<dossier>`,
