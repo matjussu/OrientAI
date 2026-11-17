@@ -18,3 +18,10 @@ def test_double_licence_dit_ses_deux_mentions():
     assert specialite_double("mention Droit", None) == "mention Droit"
     d = charger_doubles()
     assert d["psup:50981"]["mention_2"] == "Science politique" and all(x["classe"] == "double_licence" for x in d.values())
+
+
+def test_identifiant_deduit_espace_univ():
+    """Première promotion d'une base V2 (17/11) : l'export plantait (KeyError « univ ») sur un chiffre SISE."""
+    from src.collect.base_etape_c import identifiant_deduit
+    assert identifiant_deduit("univ:s0021e93f4e6", "univ", "inscrits") is None
+    assert identifiant_deduit("psup:7596", "psup", "taux_acces_ens").startswith("cod_aff_form=7596;champ=")

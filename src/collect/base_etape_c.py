@@ -1205,9 +1205,14 @@ def empreinte_canonique(base: Path, sauf=("meta",)) -> tuple[str, dict]:
 CLE_IDENTIFIANT = {"psup": "cod_aff_form", "psup_app": "cod_aff_form", "mm": "ifc"}
 
 
-def identifiant_deduit(id_: str, espace: str, nom_officiel: str) -> str:
-    """Identifiant qu'un chiffre porte par défaut ; l'export v1.3 l'écrit null et l'écran le reconstruit."""
-    return f"{CLE_IDENTIFIANT[espace]}={id_.split(':', 1)[1]};champ={par_espace(nom_officiel).get(espace, '')}"
+def identifiant_deduit(id_: str, espace: str, nom_officiel: str) -> str | None:
+    """Identifiant qu'un chiffre porte par défaut ; l'export v1.3 l'écrit null et l'écran le reconstruit. None pour un
+    espace sans règle de déduction (« univ » : les chiffres SISE portent leur propre identifiant, gardé tel quel dans
+    l'export ; défaut latent trouvé à la première promotion d'une base V2, le 17/11 : KeyError « univ »)."""
+    cle = CLE_IDENTIFIANT.get(espace)
+    if cle is None:
+        return None
+    return f"{cle}={id_.split(':', 1)[1]};champ={par_espace(nom_officiel).get(espace, '')}"
 
 
 def exporter(base: Path, json_sortie: Path, csv_sortie: Path, meta: dict) -> dict:
