@@ -63,7 +63,10 @@ def test_identifiants_distincts_et_stables(con):
     # 0397e8be8489 contre la référence construite sur git archive de cd12b036 : 0 id retiré, 0 changé.
     # Règle L3 de Matteo 15603 (17/11, base_vm4) : 10 268 = 10 018 + 279 m- (liens licence pro validés) - 29 f- (listes de
     # formations non reliées devenues vides) ; mesuré : 4 647 f-, 3 465 c-, 2 103 m-, 53 e-.
-    assert len(ids) == 10268
+    # Train 1 (catalogue 2026, mesuré le 17/11 contre la base v2t) : 10 247 = 10 268 - 5 m- (liens de 3 diplômes sortis
+    # du catalogue, nommés par Claudette 1 sur fix/metiers-comptes-train1) - 16 c- (les 16 compatibilités de la licence
+    # « Acoustique et vibrations », dont les 2 fiches, psup:15917 et psup:43227 du Mans, sont sorties du catalogue).
+    assert len(ids) == 10247
     assert mt.ident("m", "dn:master:ACTUARIAT|met:MET.x|accessible_avec") == mt.ident(
         "m", "dn:master:ACTUARIAT|met:MET.x|accessible_avec")
 
