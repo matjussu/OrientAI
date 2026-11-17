@@ -16,6 +16,18 @@ Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_V2 :
 - `catalogue_non_compacte` : le catalogue de la v2o part tel que pydantic le produit (lot vitesse, L2).
 - `poursuites_sans_attribution` : les poursuites Onisep de `lire_fiche` perdent l'attribution et la réserve (vague 2).
 
+Relecture de l'affichage de la prod (ordre 2026-11-17-2011, docs/catalogue/revue/RAPPORT-relecture-prod.md), un levier
+par mécanisme corrigé :
+- `suites_sans_onisep` (M11) : `suites` d'une fiche hors de l'annexe ignore ses poursuites Onisep et rend la phrase figée
+  d'avant (« seules les licences rangées en maths... ») ;
+- `mention_master_exacte` (M11, G8-05) : les masters de la base comptés par égalité exacte de la mention (pluriel compris).
+- `comparer_cout_sans_objet` (M7) : `comparer` écrit « sans objet » pour un coût inconnu, gratuit ou publié autrement, et
+  ne dit rien d'une fiche qui n'a aucun chiffre comparé.
+- `alternance_critere_tu` (M1, M3) : « Existe en alternance » rendu « oui » ou « non » nus, liens d'apprentissage sans
+  la marque « même établissement » ou « autre établissement de la commune ».
+- `ligne_sans_type` (M6b, M6e, M6g) : la ligne de liste et l'en-tête de `comparer` sans la LAS, le bachelor, la
+  spécialité, l'apprentissage, ni la marque des homonymes.
+
 Étape 5 (docs/cerveau/etape5/CONTRAT-etape5.md, choix E5-2 à E5-4), seulement quand `conversation=True` (version v2e5) :
 `mettre_a_jour_profil` prend le schéma `MettreAJourProfilE5`, enregistre ce qui est valide quand une valeur est refusée,
 et résout `zone_visee`. Leviers :
@@ -146,7 +158,10 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # Recette v2t, R1 : capacité du site hors de l'essentiel ; metiers d'une fiche du site sans ses métiers cités.
              "capacite_site_hors_essentiel", "metiers_site_ignores",
              # D-R1-2 : filtre de type sans les fiches qui disent le grade ; ou élargi à toute fiche « autre ».
-             "grade_ignore", "grade_elargi")
+             "grade_ignore", "grade_elargi",
+             # Relecture de la prod (ordre 2026-11-17-2011) : un levier par mécanisme, voir la docstring du module.
+             "suites_sans_onisep", "mention_master_exacte", "comparer_cout_sans_objet", "alternance_critere_tu",
+             "ligne_sans_type")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -566,8 +581,24 @@ class ListerValeursLP(ListerValeursL4):
     types: list[TypeFormationLP] | None = Field(None, description=DESCRIPTION_TYPES_LP)
 
 
+class SuitesLP(SuitesCs):
+    """Suites d'études. D'une licence : les mentions de master que le ministère juge compatibles avec sa mention (liste
+    officielle 2026), et combien de masters de la base portent chacune. D'un autre diplôme (BTS, BUT, DEUST, titre
+    professionnel...) : les poursuites d'études que l'Onisep cite après lui, au niveau national, sans garantie
+    d'admission. D'une prépa (MPSI, MP2I, CUPGE) : la 2e année et sa présence dans le lycée, les concours de chaque 2e
+    année et les écoles qui y recrutent, avec leurs sources ; une prépa ne mène directement à aucun métier. D'un PASS ou
+    d'une LAS : pour qui (réforme de la rentrée 2027), les filières de santé où la fiche permet de candidater, les règles
+    (deux candidatures), les places publiées, les taux nationaux, la suite si l'on n'est pas admis, les diplômes au
+    bout. Donne une mention (« Mathématiques », « MPSI », « PASS », « LAS ») OU l'identifiant d'une fiche. Ce n'est pas
+    un relevé de ce que font les diplômés."""
+    model_config = {**SuitesCs.model_config}
+
+
+# M11 (relecture de la prod, contrat de `suites` étendu aux poursuites Onisep par Jarvis le 17/11) : la description de
+# `suites` le dit en v2w seulement ; les versions antérieures gardent leur catalogue à l'octet.
 SCHEMAS_LP: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormationsLP,
-                                          "trouver_formation": TrouverFormationLP, "lister_valeurs": ListerValeursLP}
+                                          "trouver_formation": TrouverFormationLP, "lister_valeurs": ListerValeursLP,
+                                          "suites": SuitesLP}
 SCHEMAS_METIERS_L4: dict[str, type[BaseModel]] = {"metiers": MetiersL4}
 # Lot prépas (D2, Matteo 11993) : `suites` s'étend aux prépas en v2i seulement, les autres versions gardent leur schéma.
 SCHEMAS_CS: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormationsCs,
@@ -909,8 +940,14 @@ class Outils:
             self.mention_de = {r[0]: r[1] for r in b.con.execute(
                 "SELECT id, filiere FROM formation WHERE espace = 'mm' AND filiere IS NOT NULL")}
             self.masters_par_mention: dict[str, int] = {}
+            self.masters_par_mention_sp: dict[str, int] = {}
             for m in self.mention_de.values():
                 self.masters_par_mention[norme_libelle(m)] = self.masters_par_mention.get(norme_libelle(m), 0) + 1
+                cle = _sans_pluriel(norme_libelle(m))
+                self.masters_par_mention_sp[cle] = self.masters_par_mention_sp.get(cle, 0) + 1
+            # M11 (relecture de la prod) : la base porte-t-elle des poursuites Onisep ? Sinon `suites` n'en dit rien.
+            self.poursuites_en_base = b.con.execute(
+                "SELECT 1 FROM lien WHERE nature = 'poursuite_onisep' LIMIT 1").fetchone() is not None
         finally:
             b.fermer()
         self.fil = True
@@ -1024,6 +1061,7 @@ class Outils:
                         "coords": [(x["lat"], x["lon"]) for x in ls if x["lat"] is not None],
                         "etab_norm": normaliser(f["etablissement"] or ""), "specialite": f["specialite"],
                         "filiere": f["filiere"], "domaine_regle": f["domaine_regle"],   # B212 (prepas.py)
+                        "type_libelle": f["type_libelle"],     # M6b, M6e (relecture de la prod) : _designation
                         "intitule_norm": normaliser(f["intitule"] or "")})
         return out
 
@@ -1109,9 +1147,10 @@ class Outils:
             dist = f" | {str(it['distance_km']).replace('.', ',')} km" if it.get("distance_km") is not None else ""
             chiffres = [f._ligne_champ(ch, ent, sources, avec_definition=False)[2:]
                         for ch, ent in f._par_champ(it["valeurs"]).items()]
-            lignes.append(f"- [{it['id']}] {it['intitule']} | {it['etablissement']} | {it['commune']}{dist}"
-                          + (" : " + " ; ".join(chiffres) if chiffres else ""))
+            lignes.append(f"- [{it['id']}] {self._designation(it['id'], it['intitule'])} | {it['etablissement']} | "
+                          f"{it['commune']}{dist}" + (" : " + " ; ".join(chiffres) if chiffres else ""))
             valeurs += _valeurs_structurees(it["id"], it["valeurs"], self.libelles)
+        lignes = _homonymes_marques(lignes)
         if res["nb_resultats"] == 0:
             entete.append(self.perimetre_vide)
         texte = "\n".join(entete + lignes + ([f._legende(sources)] if sources else []))
@@ -1809,6 +1848,9 @@ class Outils:
         if not licences:
             if site is not None:
                 return site
+            onisep = self._suites_onisep(fid, quoi, licence_non_reliee=not sans_mention) if p.id else None
+            if onisep is not None:
+                return onisep
             if sans_mention and p.id and self.par_id[fid].get("type") == "autre":
                 # B326 (lot Dauphine, témoin B324 du 30/10) : une fiche rattachée à aucune mention nationale de licence
                 # (« formation valant grade de licence », type autre) recevait la raison des licences non reliées, fausse
@@ -1819,17 +1861,14 @@ class Outils:
                                       "d'aucune mention nationale de licence : elle n'est pas dans la liste officielle "
                                       "2026 des suites, qui part des mentions nationales.",
                                 meta={"nb": 0, "mentions_master": [], "raison": "sans_mention_nationale"})
-            # Couverture, lot 1 (07/10) : les licences rangées en informatique sont reliées aussi (CLES_PERIMETRE) ; lot 1
-            # éco-gestion (22/10) : celles rangées en économie et gestion aussi.
-            return Resultat(texte=f"{quoi} : aucune suite connue dans ma base (seules les licences rangées en maths, en "
-                                  "informatique ou en économie et gestion sont reliées à la liste officielle 2026).",
+            return Resultat(texte=self._sans_suite(fid if p.id else None, quoi, len(couvertes)),
                             meta={"nb": 0, "mentions_master": []})
         lignes, mentions = [], []
         for lic in licences:
             # Masters de la base par mention : toutes les fiches MonMaster, mention normée comme pour les liens du fil
             # (F1, mention_master_annexe_2026), et pas seulement les 180 reliées au fil : sinon « aucun master
             # Informatique » serait faux (constaté au premier essai, 04/10).
-            compat = [(m, self.masters_par_mention.get(norme_libelle(m), 0)) for (m,) in con.execute(
+            compat = [(m, self._masters_de_mention(m)) for (m,) in con.execute(
                 "SELECT libelle_vers FROM lien_lu WHERE de = ? AND nature = 'compatible_reglementaire'", (lic,))]
             compat = sorted(compat, key=lambda r: (-r[1], r[0]))
             lignes.append(f"Licence {couvertes[lic]} : {len(compat)} mentions de master compatibles.")
@@ -1848,6 +1887,51 @@ class Outils:
             officiel.ids = [*officiel.ids, *site.ids]
             officiel.meta = {**officiel.meta, "suites_site": site.meta}
         return officiel
+
+    def _masters_de_mention(self, mention: str) -> int:
+        """Masters de la base qui portent une mention de l'annexe : égalité du libellé normé, sinon au pluriel près (M11,
+        G8-05 : « aucun master MEEF pratique et ingénierie » quand la base en a 56 au pluriel)."""
+        n = self.masters_par_mention.get(norme_libelle(mention), 0)
+        if n or sabotage() == "mention_master_exacte":
+            return n
+        return self.masters_par_mention_sp.get(_sans_pluriel(norme_libelle(mention)), 0)
+
+    def _suites_onisep(self, fid: str, quoi: str, licence_non_reliee: bool = False) -> Resultat | None:
+        """M11 (relecture de la prod, contrat de `suites` étendu par Jarvis le 17/11, délégation de Matteo) : une fiche
+        hors de l'annexe des licences reçoit les poursuites d'études que l'Onisep cite après son diplôme, les mêmes que
+        `lire_fiche` (src/v2/poursuites.py, même attribution, même réserve). Mesure du 17/11 sur la base servie
+        (relecture-prod/M11.md) : 26 469 fiches recevaient « aucune suite connue », dont 11 004 à qui `lire_fiche` donnait
+        des poursuites Onisep. None sans poursuite."""
+        from src.collect.graphe_debouches import LICENCES_EXPOSEES, STATUTS_EXPOSES
+        from src.v2 import poursuites as po
+        if sabotage() == "suites_sans_onisep":
+            return None
+        ps = po.lire(self.base.con, fid, STATUTS_EXPOSES, LICENCES_EXPOSEES)
+        if not ps:
+            return None
+        sources: list[str] = []
+        hors = ("sa mention de licence n'y est pas reliée dans ma base" if licence_non_reliee
+                else "cette fiche n'en fait pas partie")
+        lignes = [f"Suites de {quoi}. La liste officielle 2026 des suites relie des mentions nationales de licence à des "
+                  f"masters, {hors} ; voici les poursuites que l'Onisep cite après son diplôme.",
+                  *po.rendre(ps, True, self.formats._renvoi(sources, po.SOURCE)), self.formats._legende(sources)]
+        return Resultat(texte="\n".join(lignes),
+                        meta={"nb": len(ps), "mentions_master": [], "poursuites_onisep": [x["vers"] for x in ps]})
+
+    def _sans_suite(self, fid: str | None, quoi: str, nb_licences: int) -> str:
+        """M11 : ce que `suites` couvre, dit à partir de la base, au lieu de la phrase figée d'avant (« seules les licences
+        rangées en maths, en informatique ou en économie et gestion »), périmée depuis les lots de domaines : 26 469
+        fiches la recevaient (relecture-prod/M11.md). Le levier `suites_sans_onisep` rend la phrase d'avant."""
+        if sabotage() == "suites_sans_onisep":
+            return (f"{quoi} : aucune suite connue dans ma base (seules les licences rangées en maths, en informatique "
+                    "ou en économie et gestion sont reliées à la liste officielle 2026).")
+        onisep = " ; l'Onisep ne cite aucune poursuite d'études après ce diplôme dans ma base" if self.poursuites_en_base else ""
+        if fid and self.par_id[fid].get("espace") == "mm":
+            return (f"{quoi} : aucune suite connue dans ma base. C'est un master : la liste officielle 2026 des suites "
+                    f"part d'une mention nationale de licence vers les masters{onisep}.")
+        return (f"{quoi} : aucune suite connue dans ma base. Dans ma base, la liste officielle 2026 des suites relie "
+                f"{nb_licences} mentions nationales de licence à des masters, et cette fiche n'est rattachée à aucune "
+                f"d'elles{onisep}.")
 
     # Lot Dauphine (B322, contrat docs/universites/dauphine/lot/CONTRAT-lot-dauphine.md, 3.4 et 4) : poursuites lues sur
     # le site de l'université (nature poursuite_site), par année, chacune avec sa page. Lues dans `lien` et non dans
@@ -2086,7 +2170,8 @@ class Outils:
             definies.add("non_selective")
         for champ, entrees in f._par_champ(gardees).items():
             definir = champ not in definies and sabotage() != "definitions_supprimees"
-            lignes.append(f._ligne_champ(champ, entrees, sources, avec_definition=definir))
+            alt = self._ligne_alternance(fiche, entrees, sources, definir) if champ == "alternance" else None
+            lignes.append(alt or f._ligne_champ(champ, entrees, sources, avec_definition=definir))
             definies.add(champ)
         valeurs = _valeurs_structurees(fiche["formation"]["id"], gardees, self.libelles)
         if detail or "insertion" in gardees:
@@ -2114,9 +2199,13 @@ class Outils:
                              f"Insertion, {lib} ({lg['dispositif']}, promotion {lg['promotion']}, {lg['diplome']})"}
                             for col, lib, u in INSERTION_RENDUE if lg.get(col) is not None and u in INSERTION_UNITE]
         if detail:
+            marquer = sabotage() != "alternance_critere_tu"
             for al in fiche["alternance_liens"]:
                 cap = f", {_fr(al['capacite'])} places" if al.get("capacite") is not None else ""
-                lignes.append(f"- Existe en apprentissage : {al['etablissement']}, {al['commune']}{cap} "
+                # M3 (= B467) : chaque lien dit s'il vient du même établissement ou de la seule commune.
+                marque = ("" if not marquer else " (même établissement)" if al.get("rattachee_par") == "uai"
+                          else " (autre établissement de la commune)" if al.get("rattachee_par") == "commune" else "")
+                lignes.append(f"- Existe en apprentissage{marque} : {al['etablissement']}, {al['commune']}{cap} "
                               f"({al['id_apprentissage']})")
                 if al.get("capacite") is not None:
                     valeurs.append({"valeur": float(al["capacite"]), "unite": "places", "id": al["id_apprentissage"],
@@ -2141,6 +2230,69 @@ class Outils:
             lignes.append(f._legende(sources))
         return Resultat(texte="\n".join(lignes), valeurs=valeurs, ids=[fiche["formation"]["id"]],
                         meta={"detail": detail, "valeurs_rendues": len(gardees), "valeurs_fiche": len(tout)})
+
+    def _ligne_alternance(self, fiche: dict, entrees: list, sources: list[str], definir: bool) -> str | None:
+        """M1 et M3 (relecture de la prod) : la ligne « Existe en alternance » dit le critère au lieu d'un « oui » ou d'un
+        « non » nus. Le contrat de la donnée l'exige (results/donnee_etape_b/CONTRACT.md, 4 b, périmètre confirmé par
+        Matteo 10584 : « avec rattachement qui dit le critère employé ») ; le rendu le perdait. Mesure du 17/11 sur la
+        base servie (relecture-prod/M1.md, M3.md) : 17 357 « non » nus, dont 572 masters à jumelle en alternance ; 292
+        « oui » tenus de la seule commune (B467). None hors de ces cas (valeur absente, non disponible, plusieurs
+        sessions) : la ligne générique. Levier : `alternance_critere_tu`."""
+        if sabotage() == "alternance_critere_tu" or len(entrees) != 1:
+            return None
+        v = entrees[0][1]
+        if v["statut"] != "disponible" or v.get("valeur") not in (0, 1):
+            return None
+        espace, fid = fiche["formation"]["espace"], fiche["formation"]["id"]
+        renvoi = f"{v.get('millesime') or ''}, {self.formats._renvoi(sources, v.get('source_id'))}".strip(", ")
+        if espace == "mm":
+            if v["valeur"]:
+                texte = "oui, MonMaster marque cette entrée en alternance"
+            else:
+                texte = "cette entrée MonMaster n'est pas marquée en alternance"
+                jumelles = [j for j in self._masters_en_alternance().get(
+                    (fiche["formation"]["intitule"], fiche["formation"]["etablissement"]), []) if j != fid]
+                if jumelles:
+                    texte += (" ; le même master existe en alternance dans cet établissement : "
+                              + ", ".join(f"[{j}]" for j in jumelles))
+            definition = "Pour un master : MonMaster marque chaque entrée en alternance ou non"
+        elif espace == "psup":
+            liens = fiche["alternance_liens"]
+            uai = [al for al in liens if al.get("rattachee_par") == "uai"]
+            if v["valeur"] and uai:
+                texte = "oui, le même diplôme existe en apprentissage dans cet établissement"
+                if len(uai) < len(liens):
+                    texte += ", et dans d'autres établissements de la commune"
+                texte += " (liste dans le détail)"
+            elif v["valeur"] and liens:
+                texte = ("pas dans cet établissement ; le même diplôme existe en apprentissage dans la commune, dans "
+                         "d'autres établissements (liste dans le détail)")
+            elif v["valeur"]:
+                return None
+            else:
+                texte = ("aucune entrée en apprentissage en 1re année pour ce diplôme dans le jeu Parcoursup, ni dans "
+                         "cet établissement ni dans sa commune ; une alternance plus tard dans le cursus n'est pas couverte")
+            definition = ("Pour une formation Parcoursup : le même diplôme proposé en apprentissage, en 1re année, dans le "
+                          "même établissement ou la même commune (jeu Parcoursup de l'apprentissage)")
+        else:
+            return None
+        libelle = (self.formats.champs.get("alternance") or {}).get("libelle") or "Existe en alternance"
+        ligne = f"- {libelle} : {texte} ({renvoi})"
+        if definir:
+            nd = ((self.formats.champs.get("alternance") or {}).get("ne_dit_pas") or "").strip()
+            ligne += f". Définition : {definition}" + (f". Ne dit pas : {nd.rstrip('.')}" if nd else "")
+        return ligne
+
+    def _masters_en_alternance(self) -> dict[tuple, list[str]]:
+        """M1 : masters marqués en alternance par (intitulé, établissement), lus une fois."""
+        if getattr(self, "_mm_alternance", None) is None:
+            self._mm_alternance: dict[tuple, list[str]] = {}
+            for fid, intitule, etab in self.base.con.execute(
+                    "SELECT f.id, f.intitule, f.etablissement FROM formation f JOIN valeur v ON v.id = f.id "
+                    "AND v.champ = 'alternance' AND v.valeur_num = 1 AND v.statut = 'disponible' "
+                    "WHERE f.espace = 'mm' ORDER BY f.id"):
+                self._mm_alternance.setdefault((intitule, etab), []).append(fid)
+        return self._mm_alternance
 
     def _nature_diplome(self, fid: str) -> list[str]:
         """B30, M1 (go de Matteo 11929) : le diplôme auquel la fiche est reliée, avec sa nature, son niveau et sa durée
@@ -2383,9 +2535,9 @@ class Outils:
                 raise bc.FiltreInvalide(f"formation {i!r} inconnue ; la retrouver avec trouver_formation") from None
         f = self.formats
         sources: list[str] = []
-        lignes = ["Formations comparées :"] + [
-            f"- [{i}] {fi['formation']['intitule']} | {fi['formation']['etablissement']} | "
-            f"{(fi['lieux'] or [{}])[0].get('commune')}" for i, fi in fiches.items()]
+        lignes = ["Formations comparées :"] + _homonymes_marques([
+            f"- [{i}] {self._designation(i, fi['formation']['intitule'])} | {fi['formation']['etablissement']} | "
+            f"{(fi['lieux'] or [{}])[0].get('commune')}" for i, fi in fiches.items()])
         valeurs = []
         for c in champs:
             cles = sorted({k for fi in fiches.values() for k in fi["valeurs"] if notion(k) == c},
@@ -2395,7 +2547,9 @@ class Outils:
                 morceaux = []
                 for i, fi in fiches.items():
                     v = fi["valeurs"].get(cle)
-                    if v is None:
+                    if v is None and c.startswith("cout.") and sabotage() != "comparer_cout_sans_objet":
+                        morceaux.append(f"[{i}] " + self._cout_absent(fi, sources))
+                    elif v is None:
                         a_la_notion = any(notion(k) == c for k in fi["valeurs"])
                         morceaux.append(f"[{i}] " + ("non publié pour cette session" if a_la_notion
                                                      else "sans objet pour cette formation"))
@@ -2407,8 +2561,64 @@ class Outils:
                         valeurs += _valeurs_structurees(i, {cle: v}, self.libelles)
                 titre = (self.libelles.get(c) or c) + (f", session {session}" if session else "")
                 lignes.append(f"- {titre} : " + " ; ".join(morceaux))
+        # M7 (relecture de la prod) : une fiche qui ne porte aucun des chiffres comparés le dit, avec ce qu'elle porte.
+        # Mesure du 17/11 : 1 399 fiches univ (SISE, Dauphine) recevaient une comparaison vide ou faite de « sans objet ».
+        if sabotage() != "comparer_cout_sans_objet":
+            for i, fi in fiches.items():
+                if not any(notion(k) in champs for k in fi["valeurs"]):
+                    portees = sorted({self.libelles.get(notion(k)) or notion(k) for k in fi["valeurs"]})
+                    lignes.append(f"- [{i}] ne porte aucun des chiffres comparés ici"
+                                  + (f" ; sa fiche porte : {', '.join(portees)} (lire_fiche)" if portees else "") + ".")
         lignes.append(f._legende(sources))
         return Resultat(texte="\n".join(lignes), valeurs=valeurs, ids=ids, meta={"champs": champs})
+
+    def _designation(self, fid: str, intitule: str | None) -> str:
+        """M6b, M6e, M6g (relecture de la prod) : l'intitulé d'une ligne de liste ou de comparaison, suivi de ce qui
+        distingue la fiche quand l'intitulé ne le dit pas : la LAS, le bachelor d'école d'ingénieurs, la spécialité
+        (option, voie, majeure, mention), l'apprentissage. Mesure du 17/11 sur la base servie (relecture-prod/M6.md) : 388
+        LAS au nom exact d'une licence (Le Mans : « 15 places » lu pour la licence, qui en a 220), 75 bachelors rendus
+        « école d'ingénieur », 3 799 fiches indiscernables dans une liste, 2 324 séparables par ces marques. Levier :
+        `ligne_sans_type`."""
+        f = self.par_id.get(fid)
+        if f is None or sabotage() == "ligne_sans_type":
+            return intitule or ""
+        texte, norme = intitule or "", f.get("intitule_norm") or ""
+        marques = []
+        if f["type"] == "las" and not re.search(r"(las|l as|acces sante)", norme):
+            marques.append("LAS : licence avec option accès santé")
+        if f["type"] == "ecole_ingenieur" and "bachelor" in (f.get("type_libelle") or "").lower() \
+                and "bachelor" not in norme:
+            marques.append("bachelor d'école d'ingénieurs, bac + 3")
+        sp = f.get("specialite")
+        # La spécialité seulement si l'un de ses mots manque à l'intitulé (« voie ECG - Mathématiques approfondies + HGG »
+        # sous « CPGE - ECG - Mathématiques approfondies + HGG » n'apporte rien).
+        mots_sp = set(normaliser(re.sub(r"^\s*(voie|mention|majeure|option|sp[ée]cialit[ée])\s+", "", sp or "",
+                                        flags=re.I)).split())
+        if sp and not mots_sp <= set(norme.split()):
+            marques.append(sp)
+        if f["espace"] == "psup_app" and "apprentissage" not in norme:
+            marques.append("en apprentissage")
+        return texte + (f" ({' ; '.join(marques)})" if marques else "")
+
+    def _cout_absent(self, fi: dict, sources: list[str]) -> str:
+        """M7 (relecture de la prod) : une ligne de coût d'une fiche qui n'a pas ce montant dit l'état du coût que
+        lire_fiche rend, jamais « sans objet » (lu « pas de frais » face à une école à 8 500 euros). Mesure du 17/11 sur
+        la base servie (relecture-prod/M7.md) : 24 127 fiches, dont 11 554 au coût non disponible, 11 802 gratuites pour
+        l'apprenti, 258 à fourchette, 513 au seul coût du cycle. Levier : `comparer_cout_sans_objet`."""
+        vals = fi["valeurs"]
+        cout = vals.get("cout")
+        if cout is not None and cout["statut"] != "disponible":
+            return f"non disponible ({cout.get('raison')})"
+        texte = vals.get("cout.texte_source")
+        if texte is not None and texte["statut"] == "disponible":
+            return (f"pas publié sous cette forme ; texte de la source : « {texte['valeur']} » "
+                    f"({texte.get('millesime')}, {self.formats._renvoi(sources, texte.get('source_id'))})")
+        autres = [(k, v) for k, v in vals.items() if notion(k).startswith("cout.") and v["statut"] == "disponible"]
+        if autres:
+            return "pas publié sous cette forme ; la fiche publie : " + " ; ".join(
+                f"{(self.libelles.get(notion(k)) or k).lower()} {self.formats._valeur_lisible(v)} "
+                f"({self.formats._renvoi(sources, v.get('source_id'))})" for k, v in sorted(autres))
+        return "coût absent de ma base pour cette formation"
 
     def chercher_connaissance(self, p: ChercherConnaissance, etat=None, embed=None) -> Resultat:
         """Section 4 du CONTRAT-etape6. En mode mixte, l'embedding de la question vient de `embed` (client du fil) ;
@@ -2579,6 +2789,29 @@ def _objets_decodes(args: dict, schema: type[BaseModel]) -> dict:
         except ValueError:
             pass
     return out
+
+
+def _homonymes_marques(lignes: list[str]) -> list[str]:
+    """M6g : deux lignes que rien ne sépare (même intitulé, mêmes marques, même établissement, même commune) le disent ;
+    la base ne porte pas ce qui les distingue (1 475 fiches mesurées le 17/11). Levier : `ligne_sans_type`."""
+    if sabotage() == "ligne_sans_type":
+        return lignes
+    def cle(l: str) -> str:
+        return re.sub(r"^- \[[^\]]+\] ", "", l).split(" : ", 1)[0]
+    vus: dict[str, int] = {}
+    for l in lignes:
+        vus[cle(l)] = vus.get(cle(l), 0) + 1
+    return [l.replace(" | ", " (homonyme d'une autre fiche de cette liste, à distinguer par lire_fiche) | ", 1)
+            if vus[cle(l)] > 1 else l for l in lignes]
+
+
+def _sans_pluriel(norme: str) -> str:
+    """M11, G8-05 (relecture de la prod) : une mention normée sans la marque du pluriel de chaque mot de plus de 3 lettres.
+    Mesure du 18/11 sur la base 0cf2d76283bc (docs/catalogue/revue/relecture-prod/M11.md) : sur 85 mentions de l'annexe
+    comptées à zéro master, 12 se retrouvent ainsi (« Sciences politiques » contre SCIENCE POLITIQUE, 67 masters ; MEEF
+    « pratique et ingénierie », 56) ; parmi les mentions de la base, une seule paire se confond, et c'est la même mention
+    (DROIT et DROITS DES ESPACES ET DES ACTIVITES MARITIMES). « Ethnologie » contre ETHOLOGIE reste à zéro."""
+    return " ".join(w[:-1] if len(w) > 3 and w[-1] in "SX" else w for w in norme.split())
 
 
 def _contient(texte_norm: str, lecture: str) -> bool:

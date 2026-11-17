@@ -1,0 +1,222 @@
+"""Relecture de l'affichage de la prod, PR moteur (ordre 2026-11-17-2011, étape 4).
+
+Un bloc par mécanisme de docs/catalogue/revue/RAPPORT-relecture-prod.md : le défaut mesuré sur la base servie
+(0cf2d76283bc), la correction, et le levier ORIENTIA_SABOTAGE_V2 qui rend le comportement d'avant et fait rougir le
+témoin. Les ids viennent des fiches de mesure (relecture-prod/M<n>.md). Ignoré sans la base du train 1.
+"""
+from __future__ import annotations
+
+import sqlite3
+from pathlib import Path
+
+import pytest
+
+RACINE = Path(__file__).resolve().parents[1]
+BASE = RACINE / "data/processed/base_etape_c.sqlite"
+
+
+def _base_train1() -> bool:
+    if not BASE.exists():
+        return False
+    with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
+        return con.execute("SELECT 1 FROM lien WHERE nature = 'poursuite_onisep' LIMIT 1").fetchone() is not None
+
+
+pytestmark = pytest.mark.skipif(not _base_train1(), reason="base du train 1 (poursuites Onisep) absente")
+
+
+@pytest.fixture(scope="module")
+def o():
+    """Les outils comme la prod v2w les ouvre (docs/catalogue/revue/relecture_prod.py, même appel)."""
+    from src.v2.outils import Outils
+    o = Outils(conversation=True, fil=True, l4=True)
+    o.activer_metiers(v06=True)
+    o.activer_lot_v2()
+    o.activer_licence_pro()
+    o.activer_perimetre()
+    return o
+
+
+@pytest.fixture
+def sabote(monkeypatch):
+    def poser(levier: str | None):
+        if levier:
+            monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", levier)
+        else:
+            monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    poser(None)
+    return poser
+
+
+# ── M11 : suites ──────────────────────────────────────────────────────────────────────────────────────────────────────
+PHRASE_FIGEE = "seules les licences rangées en maths"
+
+
+def _temoin_m11(o) -> bool:
+    """Le BTS CIEL en apprentissage (psup_app:41401) : lire_fiche lui donne 11 poursuites Onisep, suites disait « aucune
+    suite connue »."""
+    r = o.executer("suites", {"id": "psup_app:41401"})
+    return ("citées par l'Onisep" in r.texte and "aucune suite connue" not in r.texte
+            and r.meta.get("poursuites_onisep") and r.meta["nb"] == len(r.meta["poursuites_onisep"]))
+
+
+def test_m11_suites_rend_les_poursuites_onisep(o, sabote):
+    assert _temoin_m11(o)
+    r = o.executer("suites", {"id": "psup:10011"})     # BUT GIM : poursuites par parcours
+    assert "master mention électronique, énergie électrique, automatique" in r.texte
+    assert "aucune n'est une garantie d'admission" in r.texte and "Sources : S1 Onisep" in r.texte
+
+
+def test_m11_levier_rend_la_phrase_figee_et_rougit(o, sabote):
+    sabote("suites_sans_onisep")
+    assert not _temoin_m11(o)
+    assert PHRASE_FIGEE in o.executer("suites", {"id": "psup_app:41401"}).texte
+
+
+def test_m11_sans_poursuite_dit_ce_que_l_outil_couvre(o, sabote):
+    master = o.executer("suites", {"id": "mm:0900816N1CXR"}).texte
+    deust = o.executer("suites", {"id": "psup:39833"}).texte
+    for t in (master, deust):
+        assert PHRASE_FIGEE not in t and "aucune suite connue dans ma base" in t
+        assert "l'Onisep ne cite aucune poursuite" in t
+    assert "C'est un master" in master
+    nb = len({r[0] for r in o.base.con.execute(
+        "SELECT DISTINCT de FROM lien_lu WHERE nature = 'compatible_reglementaire'")})
+    assert f"relie {nb} mentions nationales de licence" in deust
+
+
+def test_m11_b326_garde_sa_raison(o, sabote):
+    r = o.executer("suites", {"id": "psup:25819"})
+    assert r.meta.get("raison") == "sans_mention_nationale" and PHRASE_FIGEE not in r.texte
+
+
+def test_m11_phrase_d_etape(o, sabote):
+    from src.v2.pipeline import phrase_resultat, trouve
+    r = o.executer("suites", {"id": "psup_app:41401"})
+    assert phrase_resultat("suites", r, trouve("suites", r)).endswith("citées par l'Onisep")
+
+
+def test_m11_acces_un_bts_trouve_par_ses_mots_a_ses_poursuites(o, sabote):
+    """Test d'accès : l'élève nomme son BTS, la fiche trouvée a des suites."""
+    import re
+    r = o.executer("trouver_formation", {"texte": "BTS CIEL option électronique et réseaux en apprentissage"})
+    ids = re.findall(r"\[((?:psup|psup_app):\d+)\]", r.texte)
+    assert ids
+    assert "citées par l'Onisep" in o.executer("suites", {"id": ids[0]}).texte
+
+
+def _meef(o) -> str:
+    return next(l for l in o.executer("suites", {"mention": "Histoire"}).texte.splitlines()
+                if "pratique et ingénierie de la formation" in l)
+
+
+def test_m11_g805_mention_au_pluriel_pres(o, sabote):
+    """L'annexe écrit « pratique et ingénierie », la base « PRATIQUES ET INGENIERIE » (56 masters)."""
+    assert "56 masters de cette mention" in _meef(o)
+    sabote("mention_master_exacte")
+    assert "aucun master de cette mention" in _meef(o)
+
+
+def test_m11_catalogue_v2w_seul_change():
+    from src.v2.outils import catalogue
+    kw = dict(connaissance=True, conversation=True, fil=True, metiers=True, metiers_v06=True, lot_v2=True, eco=True,
+              compact=True, l4=True, memoire=True)
+    desc = {f["function"]["name"]: f["function"]["description"] for f in catalogue(**kw, licence_pro=True)}
+    assert "l'Onisep cite" in desc["suites"]
+    avant = {f["function"]["name"]: f["function"]["description"] for f in catalogue(**kw)}
+    assert "l'Onisep" not in avant["suites"]
+
+
+# ── M7 : comparer ─────────────────────────────────────────────────────────────────────────────────────────────────────
+def _ligne(texte: str, debut: str) -> str:
+    return next(l for l in texte.splitlines() if l.startswith(debut))
+
+
+def _temoin_m7(o) -> bool:
+    """ESDES (psup:31184, coût non disponible) et un apprentissage gratuit (psup_app:23708) face à l'EMLV à 8 500 euros
+    (psup:50683) : « sans objet » se lisait « pas de frais »."""
+    t = o.executer("comparer", {"ids": ["psup:31184", "psup:50683", "psup_app:23708"]}).texte
+    an = _ligne(t, "- Frais de scolarité par an")
+    return ("[psup:31184] non disponible (aucune formation Onisep" in an and "gratuite pour l'apprenti" in an
+            and "sans objet" not in an)
+
+
+def test_m7_comparer_rend_l_etat_du_cout(o, sabote):
+    assert _temoin_m7(o)
+    t = o.executer("comparer", {"ids": ["psup:23234", "psup:50683"]}).texte    # IFSI : fourchette, pas de coût du cycle
+    assert "de 1400 euros jusqu'à 4200 euros" in _ligne(t, "- Frais de scolarité du cycle")
+
+
+def test_m7_levier_rend_sans_objet_et_rougit(o, sabote):
+    sabote("comparer_cout_sans_objet")
+    assert not _temoin_m7(o)
+
+
+def test_m7_fiche_sans_chiffre_comparable_le_dit(o, sabote):
+    t = o.executer("comparer", {"ids": ["univ:df136697919", "psup:50683"]}).texte
+    assert "[univ:df136697919] ne porte aucun des chiffres comparés ici ; sa fiche porte : Candidature" in t
+    assert "[univ:df136697919] coût absent de ma base" in t
+    assert "[psup:50683] ne porte aucun" not in t
+    sabote("comparer_cout_sans_objet")
+    assert "ne porte aucun des chiffres" not in o.executer("comparer", {"ids": ["univ:df136697919", "psup:50683"]}).texte
+
+
+# ── M1 et M3 : « Existe en alternance » ───────────────────────────────────────────────────────────────────────────────
+def _alternance(o, fid: str) -> str:
+    t = o.executer("lire_fiche", {"id": fid, "detail": True}).texte
+    return "\n".join(l for l in t.splitlines() if l.startswith(("- Existe en alternance", "- Existe en apprentissage")))
+
+
+def _temoin_m1_m3(o) -> bool:
+    """psup:31184 (« non » nu, 17 357 fiches) ; psup:9555, le témoin B467 : « oui » tenu de la seule commune, l'INFN
+    n'a aucun apprentissage ; mm:0900820SV72L : sa jumelle mm:0900820SRD2N est en alternance."""
+    non, b467, mm = _alternance(o, "psup:31184"), _alternance(o, "psup:9555"), _alternance(o, "mm:0900820SV72L")
+    return (": non" not in non and "ni dans cet établissement ni dans sa commune" in non
+            and ": oui" not in b467 and "pas dans cet établissement" in b467
+            and "(autre établissement de la commune) : H3 Campus Paris" in b467
+            and "[mm:0900820SRD2N]" in mm)
+
+
+def test_m1_m3_le_critere_est_dit(o, sabote):
+    assert _temoin_m1_m3(o)
+    mixte = _alternance(o, "psup:11750")
+    assert "oui, le même diplôme existe en apprentissage dans cet établissement, et dans d'autres" in mixte
+    assert "(même établissement) : Lycée professionnel Augustin Arron" in mixte
+    assert "oui, MonMaster marque cette entrée" in _alternance(o, "mm:0900820SRD2N")
+
+
+def test_m1_m3_levier_rend_oui_non_nus_et_rougit(o, sabote):
+    sabote("alternance_critere_tu")
+    assert not _temoin_m1_m3(o)
+    assert "- Existe en alternance : non (" in _alternance(o, "psup:31184")
+
+
+# ── M6b, M6e, M6g : ce que la ligne de liste et l'en-tête de comparer disent ─────────────────────────────────────────
+def _temoin_m6(o) -> bool:
+    """Le Mans : la LAS psup:26861 (15 places) portait le nom exact de la licence psup:8736 (220 places) ; psup:39312,
+    bachelor d'UniLaSalle, s'affichait « Formation Bac + 3 »."""
+    t = o.executer("comparer", {"ids": ["psup:26861", "psup:8736", "psup:39312"]}).texte
+    return ("[psup:26861] Licence - Portail Droit - Parcours Droit Général (LAS : licence avec option accès santé) |" in t
+            and "[psup:8736] Licence - Portail Droit - Parcours Droit Général | Le Mans" in t
+            and "[psup:39312] Formation Bac + 3 (bachelor d'école d'ingénieurs, bac + 3) |" in t)
+
+
+def test_m6_la_ligne_dit_ce_qui_distingue(o, sabote):
+    assert _temoin_m6(o)
+    t = o.executer("chercher_formations", {"types": ["licence"], "communes": ["72181"],
+                                           "intitule_contient": "Droit"}).texte
+    assert "(LAS : licence avec option accès santé)" in t
+
+
+def test_m6_homonymes_sans_difference_en_base_le_disent(o, sabote):
+    from collections import Counter
+    c = Counter((o._designation(f["id"], f["intitule"]), f["etablissement"], f["commune"]) for f in o.index)
+    (des, etab, _), _n = next((k, n) for k, n in sorted(c.items(), key=lambda x: str(x)) if n > 1 and k[0])
+    ids = [f["id"] for f in o.index if o._designation(f["id"], f["intitule"]) == des and f["etablissement"] == etab][:2]
+    t = o.executer("comparer", {"ids": ids}).texte
+    assert t.count("homonyme d'une autre fiche de cette liste") == 2
+
+
+def test_m6_levier_rend_la_ligne_nue_et_rougit(o, sabote):
+    sabote("ligne_sans_type")
+    assert not _temoin_m6(o)
