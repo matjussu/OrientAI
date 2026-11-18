@@ -1,0 +1,159 @@
+"""V3b couche 1 : table RELUE des places 2026 par programme et par école (contrôle T-V3B-PLACES).
+
+Entrée : `proposition_places.json` (`proposer_places.py`, sur `places_2026_lignes.json` d'`extraire_places.py`).
+Relecture ligne à ligne par Claudette 2 le 18/11/2026 : chaque proposition « nomme » et « seul_du_niveau » lue contre
+le titre RNCP, chaque ligne non départagée ou sans diplôme du niveau décidée ici. Une décision est indexée par le numéro
+de ligne ET le début de son texte : si l'extraction renumérote, l'écriture échoue au lieu de prêter des places.
+
+Statuts : `lie` (la ligne de places porte ce diplôme du périmètre), `hors_perimetre` (programme absent du périmètre :
+exécutif, titre RNCP, diplôme sorti du lot ou école hors lot), `non_departage` (plusieurs diplômes possibles, rien
+d'écrit ne départage). Sortie : `data/reference/v3b_places_2026.csv`, une ligne par porte d'entrée (colonne, libellé,
+nombre, page du PDF).
+"""
+from __future__ import annotations
+
+import csv
+import json
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ICI = Path(__file__).resolve().parent
+DEPOT = ICI.parents[3]
+SORTIE = DEPOT / "data/reference/v3b_places_2026.csv"
+RELECTEUR = "Claudette 2, 18/11/2026"
+SOURCE = "Places offertes, session de concours 2026, établissements techniques privés et consulaires (ministère, 02/2026)"
+
+H = "hors_perimetre"
+ND = "non_departage"
+
+
+def lie(rncp: str, motif: str) -> tuple:
+    return ("lie", rncp, motif)
+
+
+# n -> (début attendu du texte, (statut, rncp, motif))
+DECISIONS = {
+    17: ("SCBS - South Champagne", lie("RNCP36682", "annexe 2, programme grande école après prépa : le PGE de SCBS")),
+    26: ("Kedge Business School Programme supérieur de gestion", (H, "", "bachelor Kedge (bac+3) : aucun code RNCP à "
+                                                                    "l'Onisep, sorti du lot (CONCEPTION, section 2, sort b)")),
+    39: ("Kedge Business School EBP International", lie("RNCP42245", "« EBP International » = titre RNCP")),
+    42: ("NEOMA Programme TEMA", lie("RNCP42260", "« TEMA » = titre RNCP (tech et management)")),
+    44: ("SKEMA Business School Diplôme d’études supérieures en management international des en",
+         lie("RNCP40811", "titre RNCP, bac+4 (DESMIE)")),
+    68: ("Audencia Business School Programme Politiques Publiques", (H, "", "programme absent du périmètre")),
+    69: ("Audencia Business School Diplôme d’études supérieures en communication", (H, "", "Audencia SciencesCom : fiche "
+                                                                                        "RNCP échue, sortie du lot")),
+    70: ("Audencia Business School Bachelor en Management de Projet", (H, "", "programme absent du périmètre")),
+    74: ("BSB (ESC Dijon- Bourgogne) Diplôme d’études spécialisées en management des industries",
+         lie("RNCP39441", "titre RNCP « études spécialisées en management des industries créatives », bac+5")),
+    83: ("EDHEC Business School Diplôme en administration des affaires internationales", (H, "", "programme absent du "
+                                                                                                  "périmètre")),
+    84: ("EDHEC Business School Diplôme pour cadres dirigeants", (H, "", "formation de cadres, absente du périmètre")),
+    86: ("EDHEC Business School Diplôme Supéreiur en Gestion des Affaires", (H, "", "programme absent du périmètre")),
+    94: ("EM Lyon business school - Diplôme d’études supérieures en management avancé", (H, "", "programme absent du "
+                                                                                               "périmètre")),
+    100: ("ESC Amiens Diplôme en Management et gestion opérationnelle", (ND, "", "seul bac+5 de l'école au périmètre : "
+                                                                        "le programme grande école ; la ligne nomme un "
+                                                                        "autre intitulé, rien ne les relie")),
+    104: ("ESCP Business School Diplôme d’enseignement supérieur en management international", (H, "", "programme "
+                                                                                                    "absent du périmètre")),
+    106: ("ESCP Business School Diplôme en sciences du management", (H, "", "programme absent du périmètre")),
+    107: ("ESCP Business School Diplôme pour dirigeants", (H, "", "formation de dirigeants, absente du périmètre")),
+    108: ("ESCP Business School Diplôme pour cadres", (H, "", "formation de cadres, absente du périmètre")),
+    113: ("ESLSCA DES Finance", (H, "", "bac+5 ; le seul diplôme ESLSCA du périmètre est le bachelor finance (bac+3)")),
+    115: ("ESSCA Diplôme avancé en management durable", (H, "", "autre programme que le PGE ; absent du périmètre")),
+    116: ("ESSCA Diplôme d’Etudes Spécialisées en Management et Innovation", (H, "", "autre programme que le PGE ; absent "
+                                                                                "du périmètre")),
+    117: ("ESSEC Business School - Diplôme en gestion stratégique", (H, "", "formation de cadres, absente du périmètre")),
+    119: ("ESSEC Business School - Bachelor en sciences du management – Diplôme d’études supérieures en management, "
+          "sciences humaines", (H, "", "programme absent du périmètre")),
+    127: ("Ferrandi Paris Diplôme manager dans l'hôtellerie restauration",
+          lie("RNCP41942", "« manager dans l'hôtellerie restauration (MHR) » = titre RNCP « management dans l'hôtellerie "
+                           "restauration »")),
+    130: ("GEM - Diplôme d’Etudes Supérieures en Management, IA", (H, "", "autre programme que le DES en management "
+                                                                         "international ; absent du périmètre")),
+    134: ("GEM - Diplôme d’études en stratégie", (H, "", "programme absent du périmètre")),
+    136: ("HEC Diplôme en économie financière", (H, "", "programme absent du périmètre")),
+    141: ("HEC Diplôme en sciences du management", (ND, "", "peut être le programme grande école (RNCP39431) sous un "
+                                                            "autre nom ; rien d'écrit ne les relie")),
+    142: ("HEC Diplôme en gestion et administration", (H, "", "formation de cadres, absente du périmètre")),
+    143: ("HEC - Diplôme de gestion des entreprises pour dirigeants", (H, "", "formation de dirigeants, absente du "
+                                                                             "périmètre")),
+    144: ("HEC - Diplôme en innovation et entrepreneuriat", (H, "", "programme absent du périmètre")),
+    153: ("IÉSEG Diplôme d’études spécialisées en management international",
+          lie("RNCP41034", "titre RNCP (DESMI), bac+5")),
+    154: ("IÉSEG Diplôme de direction des activités", (H, "", "programme absent du périmètre")),
+    161: ("IPAG Business School Diplôme d'études supérieures en gestion", (H, "", "bachelor IPAG : aucun code RNCP à "
+                                                                               "l'Onisep, sorti du lot (sort b)")),
+    167: ("ISG Paris Diplôme d’études spécialisées en management et gestion de projets",
+          lie("RNCP38874", "titre RNCP, bac+5")),
+    174: ("Montpellier Business School (MBS School of Business) Diplôme de Responsable", (H, "", "autre programme que le "
+                                                                                              "bachelor du périmètre")),
+    180: ("PSB (Paris School of Business) Programme en Tech for Management",
+          lie("RNCP41051", "« Tech for Management » : management technologique (même lecture que le rattachement)")),
+    183: ("Rennes School of business Diplôme supérieur en logistique", lie("RNCP41232", "titre RNCP, bac+5")),
+    189: ("SCBS (Troyes) Diplôme Supérieur de management international", (H, "", "programme absent du périmètre")),
+    190: ("SKEMA Business School Diplôme manager d'affaires", (H, "", "programme absent du périmètre")),
+    191: ("SKEMA Business School Diplôme d'études spécialisées en management international",
+          lie("RNCP41056", "titre RNCP (DESMI), bac+5")),
+    193: ("SUP de V Diplôme Manager en stratégie", (H, "", "bac+5 ; le seul diplôme de Sup de V au périmètre est bac+3")),
+    197: ("ESCE Diplôme d'Etudes Avancées en Commerce International", lie("RNCP41190", "titre RNCP (DEACI)")),
+    200: ("Audencia SciencesCom", (H, "", "Audencia SciencesCom : fiche RNCP échue, sortie du lot")),
+    228: ("HEC Bachelor en sciences du management", (H, "", "bachelor HEC absent du périmètre")),
+    232: ("IFM Diplôme de manager mode et luxe", (ND, "", "l'IFM a une autre ligne « manager international mode et "
+                                                          "luxe » (233, liée à RNCP42683) ; celle-ci ne nomme pas le même "
+                                                          "diplôme et aucun autre ne lui correspond")),
+    243: ("Audencia et Audencia SciencesCom", (H, "", "diplôme conjoint en design et communication, absent du "
+                                                      "périmètre ; la proposition le prêtait au bachelor d'Audencia")),
+    244: ("Audencia Business School / Ecole Centrale Nantes", (H, "", "« Bachelor Big Data » ; la proposition le prêtait "
+                                                                      "au Global BBA (RNCP42387), autre diplôme")),
+    245: ("ESSEC et CY Cergy Paris Université", (H, "", "diplôme ACT absent du périmètre")),
+    248: ("EMLV et ESILV", (H, "", "bachelor hybride EMLV et ESILV absent du périmètre")),
+}
+MOTIF_DEFAUT = {"nomme": "la ligne nomme le diplôme (titre RNCP inclus, ou programme grande école), même niveau",
+                "seul_du_niveau": "seul diplôme de l'école à ce niveau au périmètre",
+                "hors_perimetre": "école absente du périmètre"}
+
+
+def main() -> None:
+    prop = json.loads((ICI / "proposition_places.json").read_text(encoding="utf-8"))["lignes"]
+    par_n = {r["n"]: r for r in prop}
+    for n, (debut, _) in DECISIONS.items():
+        if n not in par_n or not par_n[n]["ecole_programme"].startswith(debut):
+            raise SystemExit(f"ligne {n} : texte inattendu ({par_n.get(n, {}).get('ecole_programme', '')[:60]!r})")
+    lignes, sans = [], []
+    for r in prop:
+        if r["n"] in DECISIONS:
+            statut, rncp, motif = DECISIONS[r["n"]][1]
+        elif r["proposition"] in ("nomme", "seul_du_niveau"):
+            statut, rncp, motif = "lie", r["rncp_proposes"][0], MOTIF_DEFAUT[r["proposition"]]
+        elif r["proposition"] == "hors_perimetre":
+            statut, rncp, motif = H, "", MOTIF_DEFAUT["hors_perimetre"]
+        else:
+            sans.append(r["n"])
+            continue
+        for p in r["portes"] or [{"colonne": "", "libelle": "", "places_texte": "", "nombre": None,
+                                  "page": r["pages"][0]}]:
+            lignes.append({"n": r["n"], "annexe": r["annexe"], "rubrique": r["rubrique"], "pages": " ".join(map(str, r["pages"])),
+                           "ecole_programme": r["ecole_programme"], "statut": statut, "rncp": rncp, "motif": motif,
+                           "porte_colonne": p["colonne"], "porte_libelle": p["libelle"], "places_texte": p["places_texte"],
+                           "nombre": "" if p["nombre"] is None else p["nombre"], "page": p["page"],
+                           "source": SOURCE, "relecteur": RELECTEUR})
+    if sans:
+        raise SystemExit(f"lignes sans décision : {sans}")
+    # Une ligne de places ne va qu'à un diplôme (par construction) ; un diplôme peut recevoir plusieurs lignes (portes).
+    with open(SORTIE, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(lignes[0]), delimiter=";")
+        w.writeheader()
+        w.writerows(lignes)
+    rangs = {(x["n"], x["statut"]) for x in lignes}
+    par_rncp = defaultdict(set)
+    for x in lignes:
+        if x["statut"] == "lie":
+            par_rncp[x["rncp"]].add(x["n"])
+    print(json.dumps({"lignes_de_places": len(prop), "statuts": dict(Counter(s for _, s in rangs)),
+                      "portes_ecrites": len(lignes), "diplomes_lies": len(par_rncp)}, ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    main()
