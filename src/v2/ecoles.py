@@ -239,6 +239,18 @@ def bloc_d4(o, r, p, commun: dict, niveau: str):
 
 
 # ── Fiche ─────────────────────────────────────────────────────────────────────────────────────
+def prix_ecole(o, fid: str) -> bool:
+    """R1 du prix (Jarvis, 18/11) : la fiche porte un prix de la couche 1 (nombre ou fourchette), donc c'est lui seul qui
+    sort ; le coût Onisep de la base (`cout.*`) est retiré du rendu. Levier `prix_double` : les deux sortent."""
+    num, txt = (getattr(o, "ecole_val", {}).get(fid) or {}).get("ecole_prix", (None, None))
+    return _sab() != "prix_double" and (num is not None or bool(txt))
+
+
+def _gratuit(fiche: dict, champs: tuple[str, ...]) -> bool:
+    return any(k.split("@", 1)[0] in champs and v.get("statut") == "disponible" and v.get("valeur") in (1, 1.0, "1", True)
+               for k, v in fiche["valeurs"].items())
+
+
 def est_champ_ecole(cle: str) -> bool:
     return cle.split("@", 1)[0].startswith(CHAMPS_ECOLE_PREFIXE)
 
@@ -264,7 +276,18 @@ def lignes_ecole(o, fiche: dict) -> tuple[list[str], list[dict]]:
         lignes.append("- Ce que vaut le diplôme : " + valeur[0].lower() + valeur[1:])
     if _sab() == "mot_reconnue":
         lignes.append("- C'est une école reconnue par l'État.")
-    lignes.append("- Prix : " + (txt("ecole_prix") or "non publié par l'Onisep pour ce lieu") + ".")
+    prix = txt("ecole_prix")
+    if (fiche["formation"]["espace"] == "psup_app" and _sab() != "prix_double"
+            and _gratuit(fiche, ("cout.gratuit_pour_l_apprenti", "cout.gratuit_en_apprentissage"))):
+        # R2 (Jarvis, 18/11) : sur une fiche d'apprentissage gratuite pour l'apprenti, le prix de l'école n'est jamais
+        # donné seul. Mesure du 18/11 : 6 fiches, chacune rattachée à une action Onisep (même diplôme, même lieu) dont le
+        # texte de prix dit lui-même « gratuit en apprentissage ».
+        lignes.append("- Prix : gratuit pour l'apprenti (selon la fiche)" + (
+            f" ; hors apprentissage, pour le même diplôme dans ce lieu : {prix}" if prix else "") + ".")
+    else:
+        app = (" ; gratuit en apprentissage (selon l'école)" if prix and _sab() != "prix_double"
+               and _gratuit(fiche, ("cout.gratuit_en_apprentissage",)) else "")
+        lignes.append("- Prix : " + (prix or "non publié par l'Onisep pour ce lieu") + app + ".")
     structurees = []
     if num("ecole_prix") is not None:
         structurees.append({"valeur": float(num("ecole_prix")), "unite": "eur", "id": fid, "cle": "ecole_prix",

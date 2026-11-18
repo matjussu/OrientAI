@@ -144,7 +144,7 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              "sante_places_voie_seule", "sante_las_somme_seule", "cs_par_lien_seul", "lieu_compose", "sante_parts_sans_ecart", "non_selective_sans_definition", "sante_point6_pass_seul", "sante_phrases_avant",
              # V3b couche 1, C3 (src/v2/ecoles.py) : écoles privées et concours communs.
              "jointure_ecole_eteinte", "bloc_melange", "bloc_sans_grade", "bloc_master_porte", "mot_reconnue",
-             "echeance_affichee", "concours_ignores",
+             "echeance_affichee", "concours_ignores", "prix_double",
              "sante_arrondi_flottant",
              # B72 (ordre 2026-10-13-0836) : mots de discipline ignorés ; littéral non départagé avant l'enrichissement.
              "enrichissement_ignore", "litteral_apres",
@@ -2284,6 +2284,10 @@ class Outils:
         # générique (leur valeur est une phrase ou un JSON) ; ils ne comptent pas dans les « autres chiffres ».
         from src.v2 import ecoles as ec
         tout = {k: v for k, v in tout.items() if not ec.est_champ_ecole(k)}
+        if ec.prix_ecole(self, fiche["formation"]["id"]):
+            # R1 (Jarvis, 18/11) : une fiche d'école n'affiche qu'un prix, celui de sa fiche type ; le coût Onisep de la
+            # base (`cout.*`, 52 fiches, mesure du 18/11) sort du rendu et du compte des autres chiffres.
+            tout = {k: v for k, v in tout.items() if not notion(k).startswith("cout")}
         gardees = tout if detail else {k: v for k, v in tout.items() if notion(k) in _essentiel()}
         sources: list[str] = []
         l_ecole, v_ecole = ec.lignes_ecole(self, fiche)
@@ -2770,6 +2774,7 @@ class Outils:
             if c not in self.notions_base:
                 proches = difflib.get_close_matches(c, sorted(self.notions_base), n=5, cutoff=0.5)
                 raise bc.FiltreInvalide(f"champ {c!r} inconnu ; champs proches : {proches}")
+        from src.v2 import ecoles as ec                 # V3b, R1 du prix
         fiches = {}
         for i in ids:
             try:
@@ -2793,7 +2798,9 @@ class Outils:
                 morceaux = []
                 for i, fi in fiches.items():
                     v = fi["valeurs"].get(cle)
-                    if v is None and c.startswith("cout.") and sabotage() != "comparer_cout_sans_objet":
+                    if c.startswith("cout") and ec.prix_ecole(self, i):          # R1 : un seul prix, celui de l'école
+                        morceaux.append(f"[{i}] voir le prix de l'école ci-dessous")
+                    elif v is None and c.startswith("cout.") and sabotage() != "comparer_cout_sans_objet":
                         morceaux.append(f"[{i}] " + self._cout_absent(fi, sources))
                     elif v is None:
                         a_la_notion = any(notion(k) == c for k in fi["valeurs"])

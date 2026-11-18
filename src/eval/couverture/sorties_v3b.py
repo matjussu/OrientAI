@@ -138,3 +138,23 @@ def entree(texte: str) -> list[str]:
     if j is not None and (i is None or i > j):
         return ["valeur du diplôme sans l'entrée et la durée avant elle"]
     return []
+
+
+# Prix en double (R1, R2 de Jarvis, 18/11) : libellés des champs `cout.*` de la base tels que `lire_fiche` les rend
+# (data/reference/champs_etape_c.csv, colonne libellé).
+COUT_LIBELLES = ("Frais de scolarité", "Texte publié par la source", "Droits d'inscription", "Gratuit pour l'apprenti",
+                 "Gratuit en apprentissage (selon l'école)")
+
+
+def prix(texte: str, espace: str, gratuit_apprenti: bool) -> list[str]:
+    """Une fiche d'école rend une ligne « Prix » et aucune ligne ni aucun nom de coût de la base ; sur une fiche
+    d'apprentissage gratuite pour l'apprenti, la ligne le dit."""
+    lignes = texte.split("\n")
+    p = [l for l in lignes if l.startswith("- Prix")]
+    fautes = [] if len(p) == 1 else [f"{len(p)} lignes Prix"]
+    fautes += [f"coût de la base rendu : {l[:80]}" for l in lignes
+               if any(l.startswith("- " + c) for c in COUT_LIBELLES)
+               or ("autres chiffres" in l and any(c in l for c in COUT_LIBELLES))]
+    if espace == "psup_app" and gratuit_apprenti and p and "gratuit pour l'apprenti" not in p[0]:
+        fautes.append(f"apprentissage gratuit, prix seul : {p[0][:80]}")
+    return fautes

@@ -97,3 +97,48 @@ def test_leviers_du_moteur(outils, monkeypatch, levier, controle):
         avant = jouer(outils, "chercher_formations", args).texte
         types = {i: (v.get("ecole_rncp_type") or (None, None))[1] for i, v in outils.ecole_val.items()}
         assert S.bloc(avant, apres, types, {})
+
+
+def _fiches_deux_prix(o) -> dict[str, tuple[str, bool]]:
+    """Fiches d'école qui portent aussi un coût de la base (`cout.*`) : {id: (espace, gratuit pour l'apprenti)}."""
+    r = {}
+    for i, ch, v in o.base.con.execute("SELECT id, champ, valeur_num FROM valeur WHERE champ LIKE 'cout%' AND statut = "
+                                       "'disponible'"):
+        if i in o.ecole_val:
+            esp, g = r.get(i, (i.split(":")[0], False))
+            r[i] = (esp, g or (ch in ("cout.gratuit_pour_l_apprenti", "cout.gratuit_en_apprentissage") and v == 1))
+    return r
+
+
+@avec_base
+@pytest.mark.parametrize("detail", [False, True])
+def test_un_seul_prix_par_fiche_d_ecole(outils, monkeypatch, detail):
+    """R1 et R2 (Jarvis, 18/11) sur toutes les fiches concernées de la base (52 le 18/11, dont 6 d'apprentissage)."""
+    from src.eval.couverture import sorties_v3b as S
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    fiches = _fiches_deux_prix(outils)
+    assert len(fiches) == 52 and sum(1 for e, g in fiches.values() if e == "psup_app" and g) == 6
+    fautes = {i: S.prix(jouer(outils, "lire_fiche", {"ids": [i], "detail": detail}).texte, e, g)
+              for i, (e, g) in fiches.items()}
+    assert {i: f for i, f in fautes.items() if f} == {}
+
+
+@avec_base
+def test_levier_prix_double_fait_rougir(outils, monkeypatch):
+    from src.eval.couverture import sorties_v3b as S
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "prix_double")
+    fiches = _fiches_deux_prix(outils)
+    rouges = [i for i, (e, g) in fiches.items()
+              if S.prix(jouer(outils, "lire_fiche", {"ids": [i], "detail": True}).texte, e, g)]
+    assert len(rouges) == len(fiches)
+    app = [i for i, (e, g) in fiches.items() if e == "psup_app" and g]
+    assert all("gratuit pour l'apprenti" not in jouer(outils, "lire_fiche", {"ids": [i]}).texte for i in app)
+
+
+@avec_base
+def test_comparer_un_seul_prix(outils, monkeypatch):
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    t = jouer(outils, "comparer", {"ids": ["psup:23905", "psup:26156"]}).texte
+    assert "8950" not in t.replace(" ", "") and "voir le prix de l'école ci-dessous" in t
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "prix_double")       # levier : le coût de la base revient
+    assert "8950" in jouer(outils, "comparer", {"ids": ["psup:23905", "psup:26156"]}).texte.replace(" ", "")
