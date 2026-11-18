@@ -1,0 +1,351 @@
+{
+ "servi": [
+  {
+   "vise": "univ:e2db8799d00",
+   "formulation": "ESMOD",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "ESMOD"
+   },
+   "erreur": null,
+   "verdict": "VERT",
+   "texte": "1 candidat(s) (à lire avec lire_fiche) :\n- [univ:e2db8799d00] directeur de création mode et industries créatives, entrée après un bac+3 | ESMOD international | Paris (score 1.0)"
+  },
+  {
+   "vise": "univ:e2db8799d00",
+   "formulation": "je veux faire directeur de création dans la mode",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "directeur de création mode"
+   },
+   "erreur": null,
+   "verdict": "VERT",
+   "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [univ:e2db8799d00] directeur de création mode et industries créatives, entrée après un bac+3 | ESMOD international | Paris (score 1.0)\n- [psup:21593] DN MADE - Matériaux - Spécialité : Recherche et création textile/surface, mode, cadre de vie, image | Lycée La Martinière-Diderot | Lyon (score 0.67)\n- [psup:24096] DN MADE - Mode - Spécialité : Modes plurielles : Création vêtements, accessoires, images | Lycée Denis Diderot | Marseille (score 0.67)\n- [psup:24391] DN MADE - Mode - Spécialité recherche et création: collection ,matière et communication de mode | Lycée Choiseul | Tours (score 0.67)\n- [psup:24729] DN MADE - Mode - Spécialité : Création - Développement de collection de mode | Lycée Sévigné | Tourcoing (score 0.67)\n- [psup:30912] DN MADE - Mode - Création mode, Textile et Image | Lycée Ambroise Vollard | Saint-Pierre (score 0.67)\n- [mm:1601780R2VSX] MODE - Mode | Université Lumière - Lyon 2 | Lyon (score 0.33)\n- [mm:1106071Z5U2T] CREATION ARTISTIQUE - Danse Thérapie | Université Paris Cité | Paris (score 0.33)\n- [mm:1106071Z7GQ1] CREATION ARTISTIQUE - Arts plastiques thérapie | Université Paris Cité | Paris (score 0.33)\n- [mm:1106071ZQEAH] CREATION ARTISTIQUE - Dramathérapie | Université Paris Cité | Paris (score 0.33)\n233 candidats ont le même score que le 10e, dont 229 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé)."
+  },
+  {
+   "vise": "univ:e2db8799d00",
+   "formulation": "une école de stylisme à Paris après une licence",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "stylisme",
+    "commune": "Paris"
+   },
+   "erreur": null,
+   "verdict": "ROUGE",
+   "texte": "1 candidat(s) (à lire avec lire_fiche) :\n- [psup:21963] DN MADE - Mode - Spécialité : Stylisme, image et médiatisation | Esaa Duperré | Paris (score 1.0)"
+  },
+  {
+   "vise": "univ:e2db8799d00",
+   "formulation": "formation de styliste à Paris",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "styliste",
+    "commune": "Paris"
+   },
+   "erreur": null,
+   "verdict": "ROUGE",
+   "texte": "aucune formation ne correspond à 'styliste' ; établissements proches : ['Lycée Alexis Monteil', 'Lycée Albert Einstein', 'Lycée Astier', 'Lycée Joliot-Curie', 'Lycée Joliot Curie']. 0 dans la base ne veut pas dire 0 en réalité : la base couvre en détail l'informatique et le numérique, les maths, la physique-chimie, les sciences de l'ingénieur, les sciences de la vie, la santé, le sport, l'économie et la gestion, le droit, les lettres, les langues et la communication, les sciences humaines, les arts, le design et l'image, le tourisme, l'hôtellerie et la restauration, le transport et la logistique, la coiffure et l'esthétique, la sécurité, ainsi que l'enseignement et l'éducation, et l'apprentissage seulement en partie. Les écoles d'architecture et certaines formations post-bac d'établissement (mises à niveau, diplômes d'université) n'y sont pas encore. Élargis ou reformule la recherche ; sinon dis « je n'en trouve pas dans ma base », jamais « il n'en existe pas »."
+  },
+  {
+   "vise": "univ:e2db8799d00",
+   "formulation": "un master dans la mode",
+   "outil": "chercher_masters",
+   "arguments": {
+    "mention_contient": "mode"
+   },
+   "erreur": null,
+   "verdict": "VERT",
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"mention_contient\": \"mode\"}\n122 formation(s) trouvée(s), liste tronquée aux 20 premières\n- [mm:0900820SRD2N] BIO-INFORMATIQUE - In Silico Drug Design - Modélisation des Macromolécules (simple diplôme) (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres) | Université Paris Cité | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:0900820SV72L] BIO-INFORMATIQUE - In Silico Drug Design - Modélisation des Macromolécules (simple diplôme) (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres) | Université Paris Cité | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:0900827ZU58L] MONNAIE, BANQUE, FINANCE, ASSURANCE - Ingénierie FInancière et Modélisation | Université Sorbonne Paris Nord | Villetaneuse : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:0901184NNWE5] SC"
+  },
+  {
+   "vise": "univ:e3bd9db5c24",
+   "formulation": "Besign",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "Besign"
+   },
+   "erreur": null,
+   "verdict": "VERT",
+   "texte": "1 candidat(s) (à lire avec lire_fiche) :\n- [univ:e3bd9db5c24] designer, entrée après le bac | Besign - The Sustainable Design School | Cagnes-sur-Mer (score 1.0)"
+  },
+  {
+   "vise": "univ:e3bd9db5c24",
+   "formulation": "The Sustainable Design School",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "Sustainable Design School"
+   },
+   "erreur": null,
+   "verdict": "VERT",
+   "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [univ:e3bd9db5c24] designer, entrée après le bac | Besign - The Sustainable Design School | Cagnes-sur-Mer (score 1.0)\n- [psup:27159] Formation des écoles supérieure d'art Bac + 3 - Bachelor Créativité et Design | KEDGE BUSINESS SCHOOL - Site de Marseille | Marseille (score 0.67)\n- [psup:52794] Formation des écoles de commerce et de management Bac + 3 - Bachelor en IA et Management spécialisation IA et Design Digital | SKEMA Business School- Campus Grand Paris (Suresnes - 92) | Suresnes (score 0.67)\n- [mm:1604295UCLZA] DESIGN | Université Paris 1 - Panthéon Sorbonne | Paris (score 0.33)\n- [mm:1800326ECRTA] DESIGN | Université de Lorraine | Nancy (score 0.33)\n- [mm:0900820S3JVP] BIO-INFORMATIQUE - In Silico Drug Design - Molécules Bioactives  (simple diplôme) | Université Paris Cité | Paris (score 0.33)\n- [mm:0900820S5RJ8] BIO-INFORMATIQUE - In Silico Drug Design - Molécules Bioactives (double diplôme Franco-Italien) | Université Paris Cité | Paris (score 0.33)\n- [mm:0900820SRD2N] BIO-INFORMATIQUE - In Silico Drug Design - Modélisation des Macromolécules (simple diplôme) (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres) | Université Paris Cité | Paris (score 0.33)\n- [mm:0900820SV72L] BIO-INFORMATIQUE - In Silico Drug Design - Modélisation des Macromolécules (simple diplôme) (homonyme : même nom, établissement et commun"
+  },
+  {
+   "vise": "univ:e3bd9db5c24",
+   "formulation": "école de design à Cagnes-sur-Mer",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "design",
+    "commune": "Cagnes-sur-Mer"
+   },
+   "erreur": null,
+   "verdict": "VERT",
+   "texte": "3 candidat(s) (à lire avec lire_fiche) :\n- [univ:e3bd9db5c24] designer, entrée après le bac | Besign - The Sustainable Design School | Cagnes-sur-Mer (score 1.0)\n- [psup:24348] DN MADE - Objet - Spécialité : Design produit, usage, conception, innovation, production | Lycée Léonard De Vinci | Antibes (9,7 km) (score 1.0)\n- [psup:24345] DN MADE - Numérique - Spécialité : Design d'interfaces, motion design et dispositifs interactifs | Lycée René Goscinny | Drap (18,2 km) (score 1.0)"
+  },
+  {
+   "vise": "univ:e3bd9db5c24",
+   "formulation": "devenir designer après le bac, à Nice ou autour",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "designer",
+    "departements": [
+     "06"
+    ]
+   },
+   "erreur": null,
+   "verdict": "ROUGE",
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"departements\": [\"06\"], \"intitule_contient\": \"designer\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}\n0 formation(s) trouvée(s)\n0 dans la base ne veut pas dire 0 en réalité : la base couvre en détail l'informatique et le numérique, les maths, la physique-chimie, les sciences de l'ingénieur, les sciences de la vie, la santé, le sport, l'économie et la gestion, le droit, les lettres, les langues et la communication, les sciences humaines, les arts, le design et l'image, le tourisme, l'hôtellerie et la restauration, le transport et la logistique, la coiffure et l'esthétique, la sécurité, ainsi que l'enseignement et l'éducation, et l'apprentissage seulement en partie. Les écoles d'architecture et certaines formations post-bac d'établissement (mises à niveau, diplômes d'université) n'y sont pas encore. Élargis ou reformule la recherche ; sinon dis « je n'en trouve pas dans ma base », jamais « il n'en existe pas »."
+  },
+  {
+   "vise": "univ:e3bd9db5c24",
+   "formulation": "une formation de design écoresponsable",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "design durable"
+   },
+   "erreur": null,
+   "verdict": "ROUGE",
+   "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:24103] DN MADE - Objet - Spécialité : Design pour une industrie durable | Lycée Jean Perrin | Marseille (score 1.0)\n- [psup:32705] DN MADE - Matériaux - SPÉCIALITÉ : TEXTILE -  PARCOURS : design de résilience, prospective et développement durable | Lycée Louis-Armand | Mulhouse (score 1.0)\n- [psup:40083] DN MADE - Objet - Design de·produits / conception durable et soutenable | Lycée la Tourrache | La Garde (score 1.0)\n- [psup_app:32706] DN MADE - Matériaux - en apprentissage - SPÉCIALITÉ : TEXTILE - PARCOURS : design de résilience, prospective et développement durable | Lycée Louis-Armand | Mulhouse (score 1.0)\n- [mm:1604295UCLZA] DESIGN | Université Paris 1 - Panthéon Sorbonne | Paris (score 0.5)\n- [mm:1800326ECRTA] DESIGN | Université de Lorraine | Nancy (score 0.5)\n- [mm:0900820S3JVP] BIO-INFORMATIQUE - In Silico Drug Design - Molécules Bioactives  (simple diplôme) | Université Paris Cité | Paris (score 0.5)\n- [mm:0900820S5RJ8] BIO-INFORMATIQUE - In Silico Drug Design - Molécules Bioactives (double diplôme Franco-Italien) | Université Paris Cité | Paris (score 0.5)\n- [mm:0900820SRD2N] BIO-INFORMATIQUE - In Silico Drug Design - Modélisation des Macromolécules (simple diplôme) (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres) | Université Paris Cité | Paris (score 0.5)\n- [mm:0900820SV72L] BIO-INFORMATIQUE - In "
+  },
+  {
+   "vise": "univ:ebb1200083c",
+   "formulation": "le MSc de HEC et Polytechnique",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "MSc HEC Polytechnique"
+   },
+   "erreur": null,
+   "verdict": "ROUGE",
+   "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [mm:1501354GKSRL] MATHEMATIQUES ET APPLICATIONS - M1 - Mathématiques Appliquées | Institut polytechnique de Paris | Palaiseau (score 0.33)\n- [mm:1501525TCWZ8] INGENIERIE NUCLEAIRE - M1 - Nuclear Engineering | Institut polytechnique de Paris | Palaiseau (score 0.33)\n- [mm:1501600ZIMRY] GESTION DE PATRIMOINE - CONSEIL EN GESTION ET TRANSMISSION DE PATRIMOINE | Université Polytechnique Hauts-de-France | Valenciennes (score 0.33)\n- [mm:1501829YWEQT] DESIGN - M1 Recherche en Design | Institut polytechnique de Paris | Palaiseau (score 0.33)\n- [mm:1502087DMUTJ] SOCIOLOGIE - M1  - Sociologie Quantitative et Démographie | Institut polytechnique de Paris | Palaiseau (score 0.33)\n- [mm:1502394M2N18] DROIT DE L'IMMOBILIER - DROIT ET FINANCEMENT DE L'IMMOBILIER (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres) | Université Polytechnique Hauts-de-France | Valenciennes (score 0.33)\n- [mm:1502394MWAU7] DROIT DE L'IMMOBILIER - DROIT ET FINANCEMENT DE L'IMMOBILIER (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres) | Université Polytechnique Hauts-de-France | Valenciennes (score 0.33)\n- [mm:1502423U6VJE] NUTRITION ET SCIENCES DES ALIMENTS - MAITRISE DE LA QUALITE ET DES RISQUES POUR LES BONNES PRATIQUES DE FABRICATION EN INDUSTRIE AGRO-ALIMENTAIRE (homonyme : même nom, é"
+  },
+  {
+   "vise": "univ:ebb1200083c",
+   "formulation": "X-HEC",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "X-HEC"
+   },
+   "erreur": null,
+   "verdict": "ROUGE",
+   "texte": "5 candidat(s) (à lire avec lire_fiche) :\n- [mm:1604308HKEH7] DROIT DES AFFAIRES - Droit des affaires parcours HEC | Université Paris 1 - Panthéon Sorbonne | Paris (score 0.5)\n- [psup:17415] Licence - Humanités - Parcours Lettres classiques et/ou Lettres, cultures et patrimoine | Institut Saint-Pie X | Paris (score 0.5)\n- [psup:9553] Licence - Histoire | Institut Saint-Pie X | Paris (score 0.5)\n- [univ:e6a19ca1f41] diplôme en finance internationale (HEC Paris), entrée après un bac+3 | École des Hautes Études Commerciales de Paris | Jouy-en-Josas (score 0.5)\n- [univ:ea14baf1a08] diplôme du programme grande école d'HEC Paris, entrée après une prépa ou un bac+2 | École des Hautes Études Commerciales de Paris | Jouy-en-Josas (score 0.5)"
+  },
+  {
+   "vise": "univ:ebb1200083c",
+   "formulation": "Master of Science and Technology",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "Master of Science and Technology"
+   },
+   "erreur": null,
+   "verdict": "VERT",
+   "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [univ:ebb1200083c] Master of Science and Technology, entrée après un bac+3 | École des Hautes Études Commerciales de Paris | Jouy-en-Josas (score 1.0)\n- [mm:0900916WQ3HF] SCIENCES DU LANGAGE - Logos - Philosophy, Linguistics, Logic and Computer Science | Université Paris Cité | Paris (score 0.75)\n- [mm:1501637PV6GQ] INFORMATIQUE - M1 Quantum and Distributed Computer Science (PR1063) | Université Paris-Saclay | Gif-sur-Yvette (score 0.75)\n- [mm:1602453XIGN6] MATHEMATIQUES APPLIQUEES, STATISTIQUE - Ingénierie des risques économiques et financiers - Finance, Actuariat, Economic Risks and Data Science | Université de Bordeaux | Pessac (score 0.75)\n- [mm:1900318WEB3V] GENIE MECANIQUE - AM2S (Advanced Manufacturing and Materials Science) | Arts et Métiers Sciences et Technologies | Aix-en-Provence (score 0.75)\n- [mm:2000280ENTQ7] INFORMATIQUE - INFORMATION TECHNOLOGY FOR SMART AND SUSTAINABLE MOBILITY (IT4SSM) | Institut national des sciences appliquées Hauts-de-France | Valenciennes (score 0.75)\n- [mm:2100219P2Y3X] SCIENCE DE LA DURABILITE - Tropical Biodiversity and Ecosystems (TROPIMUNDO) | Université de la Nouvelle-Calédonie | NOUMÉA (score 0.75)\n- [mm:2200011N3KHN] SCIENCE DE LA DURABILITE - GREEN - Master of Applied Social Sciences in Energy and environmental Transitions (ASSET) (homonyme : même nom, établissement et commune que 3 autres fiches ; rien ici ne les distingue, chacune a s"
+  },
+  {
+   "vise": "univ:ebb1200083c",
+   "formulation": "un master science et technologie à HEC",
+   "outil": "chercher_masters",
+   "arguments": {
+    "mention_contient": "science et technologie"
+   },
+   "erreur": null,
+   "verdict": "ROUGE",
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"mention_contient\": \"science et technologie\"}\n1 formation(s) trouvée(s)\n- [mm:1900276AVT8D] INFORMATIQUE - Science et technologie du logiciel (STL) | Sorbonne Université | Paris : Nombre de candidatures lors de la campagne précédente : 977 candidatures (campagne précédente, relevé du 2026-09-25, S1) ; Capacité d'accueil : 32 places (campagne en cours, relevé du 2026-09-25, S1) ; non disponible (la fiche publique affiche la capacité de la campagne en cours (2026)) ; Taux d'accès : 18 % (campagne précédente, relevé du 2026-09-25, S1)\nSources : S1 Fiches publiques MonMaster (API publique de la fiche), relevé OrientAI\nFormations recensées par le ministère (SISE, inscrits 2024-25) qui passent les mêmes filtres : 2 (ni Parcoursup ni MonMaster ne les portent ; capacité et conditions d'entrée non publiées dans les jeux nationaux ; à lire avec lire_fiche).\n- [univ:s32424690fa6] Master Sciences de l'univers et technologies spatiales, 2e année (M2) | Université Paris sciences et lettres | Paris\n- [univ:sa1db13b4a3c] Master Sciences et technologie de l'agriculture, de l'alimentation et de l'environnement, 2e année (M2) | Université Paris-Saclay | Montpellier"
+  },
+  {
+   "vise": "univ:ebb1200083c",
+   "formulation": "master à HEC à Jouy-en-Josas",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "HEC master",
+    "commune": "Jouy-en-Josas"
+   },
+   "erreur": null,
+   "verdict": "ROUGE",
+   "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [mm:1604308HKEH7] DROIT DES AFFAIRES - Droit des affaires parcours HEC | Université Paris 1 - Panthéon Sorbonne | Paris (score 1.0)\n- [mm:1501525TCWZ8] INGENIERIE NUCLEAIRE - M1 - Nuclear Engineering | Institut polytechnique de Paris | Palaiseau (3,2 km) (score 0.5)\n- [mm:1501525TJZE3] INGENIERIE NUCLEAIRE - Nuclear Energy (M1) | Université Paris sciences et lettres | Saclay (3,2 km) (score 0.5)\n- [mm:1501525TS1WA] INGENIERIE NUCLEAIRE - M1 Nuclear Engineering (PR1162) | Université Paris-Saclay | Orsay (3,2 km) (score 0.5)\n- [mm:2000156V47Q3] INFORMATIQUE - M1 - Parallel and Distributed Systems | Institut polytechnique de Paris | Palaiseau (3,2 km) (score 0.5)\n- [mm:2000156V7WJI] INFORMATIQUE - M1 - Cyber Physical Systems | Institut polytechnique de Paris | Palaiseau (3,2 km) (score 0.5)\n- [mm:2000156VDUGW] INFORMATIQUE - M1 - Foundations of Computer Science | Institut polytechnique de Paris | Saclay (3,2 km) (score 0.5)\n- [mm:2000156VMT6J] INFORMATIQUE - M1 - Data and Artificial Intelligence | Institut polytechnique de Paris | Palaiseau (3,2 km) (score 0.5)\n- [mm:2000156VQK6W] INFORMATIQUE - M1 - Interaction, Graphic and Design | Institut polytechnique de Paris | Palaiseau (3,2 km) (score 0.5)\n- [mm:2000156VY6IM] INFORMATIQUE - M1 - Operation Research | Institut polytechnique de Paris | Saclay (3,2 km) (score 0.5)\n1479 candidats ont le même score que le 10e, dont 1470 non montrés : p"
+  }
+ ],
+ "alias": [
+  {
+   "vise": "univ:e2db8799d00",
+   "formulation": "ESMOD",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "ESMOD"
+   },
+   "erreur": null,
+   "verdict": "VERT",
+   "texte": "1 candidat(s) (à lire avec lire_fiche) :\n- [univ:e2db8799d00] directeur de création mode et industries créatives, entrée après un bac+3 | ESMOD international | Paris (score 1.0)"
+  },
+  {
+   "vise": "univ:e2db8799d00",
+   "formulation": "je veux faire directeur de création dans la mode",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "directeur de création mode"
+   },
+   "erreur": null,
+   "verdict": "VERT",
+   "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [univ:e2db8799d00] directeur de création mode et industries créatives, entrée après un bac+3 | ESMOD international | Paris (score 1.0)\n- [psup:21593] DN MADE - Matériaux - Spécialité : Recherche et création textile/surface, mode, cadre de vie, image | Lycée La Martinière-Diderot | Lyon (score 0.67)\n- [psup:24096] DN MADE - Mode - Spécialité : Modes plurielles : Création vêtements, accessoires, images | Lycée Denis Diderot | Marseille (score 0.67)\n- [psup:24391] DN MADE - Mode - Spécialité recherche et création: collection ,matière et communication de mode | Lycée Choiseul | Tours (score 0.67)\n- [psup:24729] DN MADE - Mode - Spécialité : Création - Développement de collection de mode | Lycée Sévigné | Tourcoing (score 0.67)\n- [psup:30912] DN MADE - Mode - Création mode, Textile et Image | Lycée Ambroise Vollard | Saint-Pierre (score 0.67)\n- [mm:1601780R2VSX] MODE - Mode | Université Lumière - Lyon 2 | Lyon (score 0.33)\n- [mm:1106071Z5U2T] CREATION ARTISTIQUE - Danse Thérapie | Université Paris Cité | Paris (score 0.33)\n- [mm:1106071Z7GQ1] CREATION ARTISTIQUE - Arts plastiques thérapie | Université Paris Cité | Paris (score 0.33)\n- [mm:1106071ZQEAH] CREATION ARTISTIQUE - Dramathérapie | Université Paris Cité | Paris (score 0.33)\n233 candidats ont le même score que le 10e, dont 229 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé)."
+  },
+  {
+   "vise": "univ:e2db8799d00",
+   "formulation": "une école de stylisme à Paris après une licence",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "stylisme",
+    "commune": "Paris"
+   },
+   "erreur": null,
+   "verdict": "ROUGE",
+   "texte": "1 candidat(s) (à lire avec lire_fiche) :\n- [psup:21963] DN MADE - Mode - Spécialité : Stylisme, image et médiatisation | Esaa Duperré | Paris (score 1.0)"
+  },
+  {
+   "vise": "univ:e2db8799d00",
+   "formulation": "formation de styliste à Paris",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "styliste",
+    "commune": "Paris"
+   },
+   "erreur": null,
+   "verdict": "ROUGE",
+   "texte": "aucune formation ne correspond à 'styliste' ; établissements proches : ['Lycée Alexis Monteil', 'Lycée Albert Einstein', 'Lycée Astier', 'Lycée Joliot-Curie', 'Lycée Joliot Curie']. 0 dans la base ne veut pas dire 0 en réalité : la base couvre en détail l'informatique et le numérique, les maths, la physique-chimie, les sciences de l'ingénieur, les sciences de la vie, la santé, le sport, l'économie et la gestion, le droit, les lettres, les langues et la communication, les sciences humaines, les arts, le design et l'image, le tourisme, l'hôtellerie et la restauration, le transport et la logistique, la coiffure et l'esthétique, la sécurité, ainsi que l'enseignement et l'éducation, et l'apprentissage seulement en partie. Les écoles d'architecture et certaines formations post-bac d'établissement (mises à niveau, diplômes d'université) n'y sont pas encore. Élargis ou reformule la recherche ; sinon dis « je n'en trouve pas dans ma base », jamais « il n'en existe pas »."
+  },
+  {
+   "vise": "univ:e2db8799d00",
+   "formulation": "un master dans la mode",
+   "outil": "chercher_masters",
+   "arguments": {
+    "mention_contient": "mode"
+   },
+   "erreur": null,
+   "verdict": "VERT",
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"mention_contient\": \"mode\"}\n122 formation(s) trouvée(s), liste tronquée aux 20 premières\n- [mm:0900820SRD2N] BIO-INFORMATIQUE - In Silico Drug Design - Modélisation des Macromolécules (simple diplôme) (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres) | Université Paris Cité | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:0900820SV72L] BIO-INFORMATIQUE - In Silico Drug Design - Modélisation des Macromolécules (simple diplôme) (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres) | Université Paris Cité | Paris : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:0900827ZU58L] MONNAIE, BANQUE, FINANCE, ASSURANCE - Ingénierie FInancière et Modélisation | Université Sorbonne Paris Nord | Villetaneuse : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:0901184NNWE5] SC"
+  },
+  {
+   "vise": "univ:e3bd9db5c24",
+   "formulation": "Besign",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "Besign"
+   },
+   "erreur": null,
+   "verdict": "VERT",
+   "texte": "1 candidat(s) (à lire avec lire_fiche) :\n- [univ:e3bd9db5c24] designer, entrée après le bac | Besign - The Sustainable Design School | Cagnes-sur-Mer (score 1.0)"
+  },
+  {
+   "vise": "univ:e3bd9db5c24",
+   "formulation": "The Sustainable Design School",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "Sustainable Design School"
+   },
+   "erreur": null,
+   "verdict": "VERT",
+   "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [univ:e3bd9db5c24] designer, entrée après le bac | Besign - The Sustainable Design School | Cagnes-sur-Mer (score 1.0)\n- [psup:27159] Formation des écoles supérieure d'art Bac + 3 - Bachelor Créativité et Design | KEDGE BUSINESS SCHOOL - Site de Marseille | Marseille (score 0.67)\n- [psup:52794] Formation des écoles de commerce et de management Bac + 3 - Bachelor en IA et Management spécialisation IA et Design Digital | SKEMA Business School- Campus Grand Paris (Suresnes - 92) | Suresnes (score 0.67)\n- [mm:1604295UCLZA] DESIGN | Université Paris 1 - Panthéon Sorbonne | Paris (score 0.33)\n- [mm:1800326ECRTA] DESIGN | Université de Lorraine | Nancy (score 0.33)\n- [mm:0900820S3JVP] BIO-INFORMATIQUE - In Silico Drug Design - Molécules Bioactives  (simple diplôme) | Université Paris Cité | Paris (score 0.33)\n- [mm:0900820S5RJ8] BIO-INFORMATIQUE - In Silico Drug Design - Molécules Bioactives (double diplôme Franco-Italien) | Université Paris Cité | Paris (score 0.33)\n- [mm:0900820SRD2N] BIO-INFORMATIQUE - In Silico Drug Design - Modélisation des Macromolécules (simple diplôme) (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres) | Université Paris Cité | Paris (score 0.33)\n- [mm:0900820SV72L] BIO-INFORMATIQUE - In Silico Drug Design - Modélisation des Macromolécules (simple diplôme) (homonyme : même nom, établissement et commun"
+  },
+  {
+   "vise": "univ:e3bd9db5c24",
+   "formulation": "école de design à Cagnes-sur-Mer",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "design",
+    "commune": "Cagnes-sur-Mer"
+   },
+   "erreur": null,
+   "verdict": "VERT",
+   "texte": "3 candidat(s) (à lire avec lire_fiche) :\n- [univ:e3bd9db5c24] designer, entrée après le bac | Besign - The Sustainable Design School | Cagnes-sur-Mer (score 1.0)\n- [psup:24348] DN MADE - Objet - Spécialité : Design produit, usage, conception, innovation, production | Lycée Léonard De Vinci | Antibes (9,7 km) (score 1.0)\n- [psup:24345] DN MADE - Numérique - Spécialité : Design d'interfaces, motion design et dispositifs interactifs | Lycée René Goscinny | Drap (18,2 km) (score 1.0)"
+  },
+  {
+   "vise": "univ:e3bd9db5c24",
+   "formulation": "devenir designer après le bac, à Nice ou autour",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "designer",
+    "departements": [
+     "06"
+    ]
+   },
+   "erreur": null,
+   "verdict": "ROUGE",
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"departements\": [\"06\"], \"intitule_contient\": \"designer\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}\n0 formation(s) trouvée(s)\n0 dans la base ne veut pas dire 0 en réalité : la base couvre en détail l'informatique et le numérique, les maths, la physique-chimie, les sciences de l'ingénieur, les sciences de la vie, la santé, le sport, l'économie et la gestion, le droit, les lettres, les langues et la communication, les sciences humaines, les arts, le design et l'image, le tourisme, l'hôtellerie et la restauration, le transport et la logistique, la coiffure et l'esthétique, la sécurité, ainsi que l'enseignement et l'éducation, et l'apprentissage seulement en partie. Les écoles d'architecture et certaines formations post-bac d'établissement (mises à niveau, diplômes d'université) n'y sont pas encore. Élargis ou reformule la recherche ; sinon dis « je n'en trouve pas dans ma base », jamais « il n'en existe pas »."
+  },
+  {
+   "vise": "univ:e3bd9db5c24",
+   "formulation": "une formation de design écoresponsable",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "design durable"
+   },
+   "erreur": null,
+   "verdict": "ROUGE",
+   "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:24103] DN MADE - Objet - Spécialité : Design pour une industrie durable | Lycée Jean Perrin | Marseille (score 1.0)\n- [psup:32705] DN MADE - Matériaux - SPÉCIALITÉ : TEXTILE -  PARCOURS : design de résilience, prospective et développement durable | Lycée Louis-Armand | Mulhouse (score 1.0)\n- [psup:40083] DN MADE - Objet - Design de·produits / conception durable et soutenable | Lycée la Tourrache | La Garde (score 1.0)\n- [psup_app:32706] DN MADE - Matériaux - en apprentissage - SPÉCIALITÉ : TEXTILE - PARCOURS : design de résilience, prospective et développement durable | Lycée Louis-Armand | Mulhouse (score 1.0)\n- [mm:1604295UCLZA] DESIGN | Université Paris 1 - Panthéon Sorbonne | Paris (score 0.5)\n- [mm:1800326ECRTA] DESIGN | Université de Lorraine | Nancy (score 0.5)\n- [mm:0900820S3JVP] BIO-INFORMATIQUE - In Silico Drug Design - Molécules Bioactives  (simple diplôme) | Université Paris Cité | Paris (score 0.5)\n- [mm:0900820S5RJ8] BIO-INFORMATIQUE - In Silico Drug Design - Molécules Bioactives (double diplôme Franco-Italien) | Université Paris Cité | Paris (score 0.5)\n- [mm:0900820SRD2N] BIO-INFORMATIQUE - In Silico Drug Design - Modélisation des Macromolécules (simple diplôme) (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres) | Université Paris Cité | Paris (score 0.5)\n- [mm:0900820SV72L] BIO-INFORMATIQUE - In "
+  },
+  {
+   "vise": "univ:ebb1200083c",
+   "formulation": "le MSc de HEC et Polytechnique",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "MSc HEC Polytechnique"
+   },
+   "erreur": null,
+   "verdict": "ROUGE",
+   "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [mm:1501354GKSRL] MATHEMATIQUES ET APPLICATIONS - M1 - Mathématiques Appliquées | Institut polytechnique de Paris | Palaiseau (score 0.33)\n- [mm:1501525TCWZ8] INGENIERIE NUCLEAIRE - M1 - Nuclear Engineering | Institut polytechnique de Paris | Palaiseau (score 0.33)\n- [mm:1501600ZIMRY] GESTION DE PATRIMOINE - CONSEIL EN GESTION ET TRANSMISSION DE PATRIMOINE | Université Polytechnique Hauts-de-France | Valenciennes (score 0.33)\n- [mm:1501829YWEQT] DESIGN - M1 Recherche en Design | Institut polytechnique de Paris | Palaiseau (score 0.33)\n- [mm:1502087DMUTJ] SOCIOLOGIE - M1  - Sociologie Quantitative et Démographie | Institut polytechnique de Paris | Palaiseau (score 0.33)\n- [mm:1502394M2N18] DROIT DE L'IMMOBILIER - DROIT ET FINANCEMENT DE L'IMMOBILIER (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres) | Université Polytechnique Hauts-de-France | Valenciennes (score 0.33)\n- [mm:1502394MWAU7] DROIT DE L'IMMOBILIER - DROIT ET FINANCEMENT DE L'IMMOBILIER (homonyme : même nom, établissement et commune que 1 autre fiche ; rien ici ne les distingue, chacune a ses chiffres) | Université Polytechnique Hauts-de-France | Valenciennes (score 0.33)\n- [mm:1502423U6VJE] NUTRITION ET SCIENCES DES ALIMENTS - MAITRISE DE LA QUALITE ET DES RISQUES POUR LES BONNES PRATIQUES DE FABRICATION EN INDUSTRIE AGRO-ALIMENTAIRE (homonyme : même nom, é"
+  },
+  {
+   "vise": "univ:ebb1200083c",
+   "formulation": "X-HEC",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "X-HEC"
+   },
+   "erreur": null,
+   "verdict": "ROUGE",
+   "texte": "5 candidat(s) (à lire avec lire_fiche) :\n- [mm:1604308HKEH7] DROIT DES AFFAIRES - Droit des affaires parcours HEC | Université Paris 1 - Panthéon Sorbonne | Paris (score 0.5)\n- [psup:17415] Licence - Humanités - Parcours Lettres classiques et/ou Lettres, cultures et patrimoine | Institut Saint-Pie X | Paris (score 0.5)\n- [psup:9553] Licence - Histoire | Institut Saint-Pie X | Paris (score 0.5)\n- [univ:e6a19ca1f41] diplôme en finance internationale (HEC Paris), entrée après un bac+3 | École des Hautes Études Commerciales de Paris | Jouy-en-Josas (score 0.5)\n- [univ:ea14baf1a08] diplôme du programme grande école d'HEC Paris, entrée après une prépa ou un bac+2 | École des Hautes Études Commerciales de Paris | Jouy-en-Josas (score 0.5)"
+  },
+  {
+   "vise": "univ:ebb1200083c",
+   "formulation": "Master of Science and Technology",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "Master of Science and Technology"
+   },
+   "erreur": null,
+   "verdict": "VERT",
+   "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [univ:ebb1200083c] Master of Science and Technology, entrée après un bac+3 | École des Hautes Études Commerciales de Paris | Jouy-en-Josas (score 1.0)\n- [mm:0900916WQ3HF] SCIENCES DU LANGAGE - Logos - Philosophy, Linguistics, Logic and Computer Science | Université Paris Cité | Paris (score 0.75)\n- [mm:1501637PV6GQ] INFORMATIQUE - M1 Quantum and Distributed Computer Science (PR1063) | Université Paris-Saclay | Gif-sur-Yvette (score 0.75)\n- [mm:1602453XIGN6] MATHEMATIQUES APPLIQUEES, STATISTIQUE - Ingénierie des risques économiques et financiers - Finance, Actuariat, Economic Risks and Data Science | Université de Bordeaux | Pessac (score 0.75)\n- [mm:1900318WEB3V] GENIE MECANIQUE - AM2S (Advanced Manufacturing and Materials Science) | Arts et Métiers Sciences et Technologies | Aix-en-Provence (score 0.75)\n- [mm:2000280ENTQ7] INFORMATIQUE - INFORMATION TECHNOLOGY FOR SMART AND SUSTAINABLE MOBILITY (IT4SSM) | Institut national des sciences appliquées Hauts-de-France | Valenciennes (score 0.75)\n- [mm:2100219P2Y3X] SCIENCE DE LA DURABILITE - Tropical Biodiversity and Ecosystems (TROPIMUNDO) | Université de la Nouvelle-Calédonie | NOUMÉA (score 0.75)\n- [mm:2200011N3KHN] SCIENCE DE LA DURABILITE - GREEN - Master of Applied Social Sciences in Energy and environmental Transitions (ASSET) (homonyme : même nom, établissement et commune que 3 autres fiches ; rien ici ne les distingue, chacune a s"
+  },
+  {
+   "vise": "univ:ebb1200083c",
+   "formulation": "un master science et technologie à HEC",
+   "outil": "chercher_masters",
+   "arguments": {
+    "mention_contient": "science et technologie"
+   },
+   "erreur": null,
+   "verdict": "VERT",
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"mention_contient\": \"science et technologie\"}\n1 formation(s) trouvée(s)\n- [mm:1900276AVT8D] INFORMATIQUE - Science et technologie du logiciel (STL) | Sorbonne Université | Paris : Nombre de candidatures lors de la campagne précédente : 977 candidatures (campagne précédente, relevé du 2026-09-25, S1) ; Capacité d'accueil : 32 places (campagne en cours, relevé du 2026-09-25, S1) ; non disponible (la fiche publique affiche la capacité de la campagne en cours (2026)) ; Taux d'accès : 18 % (campagne précédente, relevé du 2026-09-25, S1)\nSources : S1 Fiches publiques MonMaster (API publique de la fiche), relevé OrientAI\nFormations lues sur le site d'une université qui passent les mêmes filtres : 1 (source : le site de l'université ; ni Parcoursup ni MonMaster ne les portent ; à lire avec lire_fiche).\n- [univ:ebb1200083c] Master of Science and Technology, entrée après un bac+3 | École des Hautes Études Commerciales de Paris | Jouy-en-Josas (selon l'université)\nFormations recensées par le ministère (SISE, inscrits 2024-25) qui passent les mêmes filtres : 2 (ni Parcoursup ni MonMaster ne les portent ; capacité et conditions d'entrée non publiées dans les jeux nationaux ; à lire avec lire_fiche).\n- [univ:s32424690fa6] Master Sciences de l'univers et technologies spatiales, 2e année (M2) | Université Paris sciences et lettres | Paris\n- [univ:sa1db13b4a3c] Master Sciences et technologie de l'agriculture, de l'alimentation et de l'environnement, 2e "
+  },
+  {
+   "vise": "univ:ebb1200083c",
+   "formulation": "master à HEC à Jouy-en-Josas",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "HEC master",
+    "commune": "Jouy-en-Josas"
+   },
+   "erreur": null,
+   "verdict": "ROUGE",
+   "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [mm:1604308HKEH7] DROIT DES AFFAIRES - Droit des affaires parcours HEC | Université Paris 1 - Panthéon Sorbonne | Paris (score 1.0)\n- [mm:1501525TCWZ8] INGENIERIE NUCLEAIRE - M1 - Nuclear Engineering | Institut polytechnique de Paris | Palaiseau (3,2 km) (score 0.5)\n- [mm:1501525TJZE3] INGENIERIE NUCLEAIRE - Nuclear Energy (M1) | Université Paris sciences et lettres | Saclay (3,2 km) (score 0.5)\n- [mm:1501525TS1WA] INGENIERIE NUCLEAIRE - M1 Nuclear Engineering (PR1162) | Université Paris-Saclay | Orsay (3,2 km) (score 0.5)\n- [mm:2000156V47Q3] INFORMATIQUE - M1 - Parallel and Distributed Systems | Institut polytechnique de Paris | Palaiseau (3,2 km) (score 0.5)\n- [mm:2000156V7WJI] INFORMATIQUE - M1 - Cyber Physical Systems | Institut polytechnique de Paris | Palaiseau (3,2 km) (score 0.5)\n- [mm:2000156VDUGW] INFORMATIQUE - M1 - Foundations of Computer Science | Institut polytechnique de Paris | Saclay (3,2 km) (score 0.5)\n- [mm:2000156VMT6J] INFORMATIQUE - M1 - Data and Artificial Intelligence | Institut polytechnique de Paris | Palaiseau (3,2 km) (score 0.5)\n- [mm:2000156VQK6W] INFORMATIQUE - M1 - Interaction, Graphic and Design | Institut polytechnique de Paris | Palaiseau (3,2 km) (score 0.5)\n- [mm:2000156VY6IM] INFORMATIQUE - M1 - Operation Research | Institut polytechnique de Paris | Saclay (3,2 km) (score 0.5)\n1479 candidats ont le même score que le 10e, dont 1470 non montrés : p"
+  }
+ ],
+ "alias_recopies": 827
+}

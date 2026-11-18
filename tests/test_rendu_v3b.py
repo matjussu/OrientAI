@@ -42,3 +42,11 @@ def test_chaque_levier_rougit(monkeypatch, levier, controle):
 def test_sous_50_pas_de_phrase(monkeypatch):
     monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
     assert R.MOITIE not in R.ligne_devenir({**DEV, "part_autre": 49.4, "part_poursuite": 29.6})
+
+
+def test_entree_avant_valeur(monkeypatch):
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    juste = R.ligne_entree("On y entre après le bac, pour 3 ans ; on en sort à bac+3.") + "\nLe diplôme est contrôlé par l'État."
+    assert S.entree(juste) == []
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "entree_omise")
+    assert S.entree(R.ligne_entree("On y entre après le bac, pour 3 ans.") + "\nLe diplôme est contrôlé par l'État.")

@@ -194,7 +194,9 @@ def main() -> None:
 # ── Messages Telegram pour Matteo (demande de Jarvis du 18/11) : 5 messages de 4 fiches, sans tableau, sans jargon,
 # sans tiret long. Places et devenir : phrases de la fiche type, par `src/eval/couverture/rendu_v3b.py` (celles que C3
 # servira). Le code RNCP et la référence au Code de l'éducation restent dans la fiche, pas dans le message.
-GLOSSAIRE = [(r"\bAST\b", "AST : admission sur titres, c'est-à-dire directement en cours de cursus"),
+GLOSSAIRE = [(r"(?i)concours propre", "concours propre : concours organisé par l'école elle-même, et non par une banque "
+              "commune (le document range les voies en « Banque / Concours propre / Admission sur dossier »)"),
+             (r"\bAST\b", "AST : admission sur titres, c'est-à-dire directement en cours de cursus"),
              (r"concours commun à plusieurs écoles", "BCE, Ecricome, Sésame, Passerelle, ACCÈS, concours EGC : concours "
               "communs à plusieurs écoles (liste de l'annexe 1 du document du ministère)")]
 
@@ -212,7 +214,7 @@ def fiche_eleve(i: int, f: dict, v: dict) -> str:
     from src.eval.couverture import rendu_v3b as R
     t = lambda c: (v.get(c) or (None, None))[1]          # noqa: E731
     num = lambda c: (v.get(c) or (None, None))[0]        # noqa: E731
-    lignes = [f"{i}. {_nom(f)}, {f['etablissement']}, {f.get('commune') or '?'}."]
+    lignes = [f"{i}. {_nom(f)}, {f['etablissement']}, {f.get('commune') or '?'}.", R.ligne_entree(t("ecole_entree"))]
     valeur = re.sub(r"\s*\(RNCP\d+\)", "", phrase_valeur(t("ecole_valeur_diplome") or ""))
     valeur = re.sub(r"\s*\(Code de l'éducation[^)]*\)", "", valeur)
     valeur = re.sub(r"^Il est ", "Le diplôme est ", valeur)                 # point g de Jarvis : phrase complète

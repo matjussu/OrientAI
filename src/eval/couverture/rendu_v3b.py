@@ -100,6 +100,14 @@ def ligne_places(places: list[dict]) -> str | None:
     return texte
 
 
+def ligne_entree(texte: str | None) -> str:
+    """Retour de Matteo (15742) : avant la valeur du diplôme, après quoi on y entre et pour combien d'années ; l'absence
+    se dit. Levier `entree_omise`."""
+    if _sab() == "entree_omise":
+        return ""
+    return texte or "Durée et niveau d'entrée : non publiés par l'Onisep pour ce lieu."
+
+
 def ligne_devenir(dev: dict | None) -> str | None:
     if not dev:
         return None          # aucune ligne relue, ou moins de 20 diplômés : rien n'est dit (conception, section 6)

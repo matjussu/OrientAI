@@ -40,6 +40,7 @@ def _valeurs(fid: str, cle: str, neuve: bool = False) -> list[tuple]:
           + f" : {a['rncp_type'].lower()}, jusqu'au {_long(a['rncp_fin'])}.")]
     if neuve:
         v.append(("ecole_porte", None, a["porte"]))
+    v.append(("ecole_entree", None, f"On y entre, pour {a['duree_ans']} ans ; on en sort à bac+{a['sortie_bac_plus']}."))
     p = a["prix"]
     if p["statut"] == "total":
         v += [("ecole_prix_total", p["total"], None), ("ecole_prix", p["moyen_an"], f"environ {p['moyen_an']} euros")]
@@ -154,6 +155,8 @@ TEMOINS = {
     # INSEEC Grande École (ligne 14, lieux à Bordeaux, Lyon et Paris) sans « pour toute l'école ».
     "places_portee_tue": ("T-V3B-PORTEE", ajouter(
         ("psup:26157", "ecole_places_2026", None, json.dumps(_places(14, T["places"][14][0]["rncp"]))))),
+    "entree_absente": ("T-V3B-ENTREE", lambda lignes: [x for x in lignes if not (x[0] == "psup:26156"
+                                                                                   and x[1] == "ecole_entree")]),
     "tiers_par_siren": ("T-V3B-TIERS", ajouter(
         ("psup:26156", "ecole_delivre_par", None, "Le diplôme est délivré par CentraleSupélec."))),
     "taux_brut_seul": ("T-V3B-EMPLOI", remplacer(
@@ -256,4 +259,4 @@ def test_leviers_tous_temoins():
     """Chaque contrôle nommé a son levier, et chaque levier de base a son témoin fautif ici."""
     base_ = {v for k, v in C.LEVIERS.items() if k in C.CONTROLES}
     assert base_ == set(TEMOINS), base_ ^ set(TEMOINS)
-    assert len(C.LEVIERS) == 16          # 15 contrôles (dont CAMPUS, TOTAL, INCOHERENT, PORTEE) et la garde de licence
+    assert len(C.LEVIERS) == 17          # 16 contrôles (dont CAMPUS, TOTAL, INCOHERENT, PORTEE, ENTREE) et la licence
