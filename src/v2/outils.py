@@ -128,6 +128,9 @@ RAYON_COMMUNE_KM = 20.0
 # que l'élève demande (docs/couverture/p2/mesures/b240_appels_reels.json).
 AILLEURS_MAX = 5
 SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclue",   # licence pro à part (17/11)
+             # Relecture d'affichage V3b (18/11), points 2 à 5 et 7.
+             "national_taux_seul", "homonyme_avant", "lien_places_sans_reserve", "session_sans_millesime",
+             "tiret_long_garde", "etablissement_taux_seul",
              "lp_trouvees_par_licence", "vide_avant_site", "lp_texte_non_lu", "insertion_sans_raison",
              "poursuites_sans_attribution",   # vague 2 : poursuites Onisep rendues sans attribution (src/v2/poursuites.py)
              "essentiel_tout", "definitions_supprimees", "intitule_sous_chaine", "ex_aequo_coupes", "libelles_absents",
@@ -656,6 +659,14 @@ CS_PAR_INTITULE = {"cs": "(f.intitule LIKE 'Certificat de Spécialisation - %' "
 LIEU_A_VERIFIER = "lieu des cours à vérifier sur la fiche officielle"
 
 
+_TIRETS_LONGS = re.compile("[\u2013\u2014]")
+
+
+def sans_tiret_long(texte: str) -> str:
+    """Point 7 de la relecture V3b : demi-cadratin et cadratin deviennent un tiret simple."""
+    return _TIRETS_LONGS.sub("-", texte)
+
+
 def lieu_a_verifier(lieux: list[dict] | None) -> bool:
     return bool(lieux) and lieux[0].get("precision_geo") == "a_verifier" and sabotage() != "lieu_compose"
 
@@ -1122,6 +1133,16 @@ class Outils:
 
     # exécution
     def executer(self, nom: str, arguments: str | dict | None, etat=None, embed=None) -> Resultat:
+        """Relecture d'affichage V3b (18/11, point 7) : aucun tiret long dans une sortie d'outil. Les intitulés officiels
+        en portent (Parcoursup, Dauphine : « Comptabilité, demi-cadratin, Contrôle- Audit », S-09, S-10, S-31 ; 126 fiches de la base du
+        train, mesure du 18/11) ; le modèle les recopiait. Un seul point de passage pour toutes les sorties ; le texte
+        seul est touché, les valeurs structurées gardent l'intitulé de la base. Levier `tiret_long_garde`."""
+        r = self._executer(nom, arguments, etat, embed)
+        if sabotage() != "tiret_long_garde" and r.texte:
+            r.texte = sans_tiret_long(r.texte)
+        return r
+
+    def _executer(self, nom: str, arguments: str | dict | None, etat=None, embed=None) -> Resultat:
         connus = {**TOUS_SCHEMAS, **SCHEMAS_FIL} if self.fil else TOUS_SCHEMAS
         if self.metiers_actif:
             connus = {**connus, **SCHEMAS_METIERS}
@@ -1562,7 +1583,7 @@ class Outils:
             millesimes = ", ".join(sorted({self.site[f["id"]].get("millesime") or "?" for f in g}))
             lignes.append(f"Formations recensées par le ministère (SISE, inscrits {millesimes}) qui passent les mêmes "
                           f"filtres : {len(g)} (ni Parcoursup ni MonMaster ne les portent ; capacité et conditions "
-                          "d'entrée non publiées dans les jeux nationaux ; à lire avec lire_fiche).")
+                          "d'entrée non publiées dans les données nationales ; à lire avec lire_fiche).")
             lignes += [f"- [{f['id']}] {f['intitule']} | {f['etablissement']} | {f['commune']}" for f in g[:limite]]
             if len(g) > limite:
                 lignes.append(f"... et {len(g) - limite} autre(s).")
@@ -2263,17 +2284,32 @@ class Outils:
             from src.v2 import sante as st
             lignes.append(st.definition_non_selective())
             definies.add("non_selective")
+        nationales = None if sabotage() == "national_taux_seul" else parts_nationales(gardees)
         for champ, entrees in f._par_champ(gardees).items():
+            if nationales is not None and champ in NATIONAUX:
+                if champ == NATIONAUX[0] or NATIONAUX[0] not in gardees:
+                    lignes.append(_ligne_nationale(nationales, f._renvoi(sources, nationales["source_id"])))
+                continue
             definir = champ not in definies and sabotage() != "definitions_supprimees"
             alt = self._ligne_alternance(fiche, entrees, sources, definir) if champ == "alternance" else None
             lignes.append(alt or f._ligne_champ(champ, entrees, sources, avec_definition=definir))
             lignes += self._textes_site(fiche["formation"]["id"], champ, entrees)
             definies.add(champ)
-        valeurs = _valeurs_structurees(fiche["formation"]["id"], gardees, self.libelles)
+        valeurs = _valeurs_structurees(fiche["formation"]["id"],
+                                       {k: v for k, v in gardees.items() if nationales is None or notion(k) not in NATIONAUX},
+                                       self.libelles)
+        if nationales is not None and nationales["parts"]:
+            valeurs += [{"valeur": float(x), "unite": "pct", "id": fiche["formation"]["id"], "cle": f"insertion_nationale.{k}",
+                         "source_id": nationales["source_id"], "portee": "nationale",
+                         "libelle": f"Diplômés de la mention en France, 12 mois après, {lib} (chiffre national)"}
+                        for (k, lib), x in zip(PARTS_NATIONALES, nationales["parts"])]
+            valeurs.append({"valeur": float(nationales["suivis"]), "unite": "effectif", "id": fiche["formation"]["id"],
+                            "cle": "insertion_nationale.suivis", "source_id": nationales["source_id"], "portee": "nationale",
+                            "libelle": "Diplômés de la mention suivis en France (chiffre national)"})
         if detail or "insertion" in gardees:
             for lg in fiche["insertion"]:
                 master_du_fil = self.fil and fiche["formation"]["espace"] == "mm"
-                chiffres = _chiffres_insertion(lg, dire_sans_taux=not master_du_fil)
+                chiffres = _chiffres_insertion(lg, dire_sans_taux=not master_du_fil, detail=detail)
                 if chiffres:
                     ligne = (f"- Insertion ({lg['dispositif']}, promotion {lg['promotion']}, {lg['diplome']}, "
                              f"{lg['etablissement']}, {f._renvoi(sources, lg['source_id'])}) : " + " ; ".join(chiffres))
@@ -2294,6 +2330,18 @@ class Outils:
                              "libelle": "" if sabotage() == "libelles_absents" else
                              f"Insertion, {lib} ({lg['dispositif']}, promotion {lg['promotion']}, {lg['diplome']})"}
                             for col, lib, u in INSERTION_RENDUE if lg.get(col) is not None and u in INSERTION_UNITE]
+                # Point 2, grain de l'établissement : les trois parts écrites sont déclarées au vérificateur des chiffres,
+                # comme les taux (qui restent déclarés : le secours recalcule les parts depuis eux).
+                tp = parts_insersup(lg)
+                if tp is not None:
+                    lib_ = f"({lg['dispositif']}, promotion {lg['promotion']}, {lg['diplome']})"
+                    valeurs += [{"valeur": float(x), "unite": "pct", "portee": pred, "id": fiche["formation"]["id"],
+                                 "cle": f"insertion.part_{k}", "source_id": lg["source_id"],
+                                 "libelle": f"Insertion, diplômés suivis à 12 mois, {nom} {lib_}"}
+                                for (k, nom), x in zip(PARTS_NATIONALES, tp[1])]
+                    valeurs.append({"valeur": float(tp[0]), "unite": "effectif", "portee": pred, "id": fiche["formation"]["id"],
+                                    "cle": "insertion.diplomes_suivis", "source_id": lg["source_id"],
+                                    "libelle": f"Insertion, diplômés suivis à 12 mois {lib_}"})
         if detail:
             marquer = sabotage() != "alternance_critere_tu"
             for al in fiche["alternance_liens"]:
@@ -2381,10 +2429,10 @@ class Outils:
             elif v["valeur"]:
                 return None
             else:
-                texte = ("aucune entrée en apprentissage en 1re année pour ce diplôme dans le jeu Parcoursup, ni dans "
+                texte = ("aucune entrée en apprentissage en 1re année pour ce diplôme dans les données Parcoursup, ni dans "
                          "cet établissement ni dans sa commune ; une alternance plus tard dans le cursus n'est pas couverte")
             definition = ("Pour une formation Parcoursup : le même diplôme proposé en apprentissage, en 1re année, dans le "
-                          "même établissement ou la même commune (jeu Parcoursup de l'apprentissage)")
+                          "même établissement ou la même commune (données Parcoursup de l'apprentissage)")
         elif espace == "psup":
             # R2 (contre-relecture de la PR A, 18/11) : la phrase ne dit que ce que la donnée tient. Mesure du 18/11 sur
             # la base servie 0cf2d76283bc : 811 fiches à alternance = 0 ont une fiche d'apprentissage de même type,
@@ -2886,6 +2934,13 @@ class Outils:
         que ni le statut ni la sélectivité ne séparent, 31 séparés par la sélectivité, 222 dont chaque fiche a son propre
         lien officiel."""
         extra = {r[0]: (r[1], r[2]) for r in b.con.execute("SELECT id, selectivite, lien_officiel FROM formation")}
+        # Relecture d'affichage V3b (18/11, point 3, S-09) : 8 licences CNAM INTEC disaient « rien ici ne les distingue »
+        # pour 4 d'entre elles et « seule la sélectivité les distingue » pour les 4 autres, dans la même sortie. Deux
+        # causes : depuis M4, une sélectivité que la source ne dit pas est vide, et un groupe {vide, sélective} faisait dire
+        # « seule la sélectivité » aux unes et « rien » aux autres ; et le lieu « à vérifier » (M16), affiché sur la ligne,
+        # n'entrait pas dans la comparaison. Désormais la comparaison porte sur ce que la ligne affiche : la sélectivité
+        # dite et le lieu à vérifier.
+        a_verifier = {r[0] for r in b.con.execute("SELECT id FROM lieu WHERE rang = 1 AND precision_geo = 'a_verifier'")}
         groupes: dict[tuple, list[str]] = {}
         for f in self.index:
             groupes.setdefault((self._designation(f["id"], f["intitule"]), f["etablissement"], f["commune"]),
@@ -2895,10 +2950,14 @@ class Outils:
             if len(ids) < 2:
                 continue
             selectivites = {extra[i][0] for i in ids}
+            lieux = {i in a_verifier for i in ids}
             liens = [extra[i][1] for i in ids]
+            signature = {i: (extra[i][0], i in a_verifier) for i in ids}
             for i in ids:
                 out[i] = {"autres": len(ids) - 1,
                           "selectivite": extra[i][0] if len(selectivites) > 1 else None,
+                          "selectivite_differe": len(selectivites) > 1, "lieu_differe": len(lieux) > 1,
+                          "meme_ligne": sum(1 for j in ids if j != i and signature[j] == signature[i]),
                           "liens_propres": None not in liens and len(set(liens)) == len(liens)}
         return out
 
@@ -2911,12 +2970,23 @@ class Outils:
         n = h["autres"]
         texte = f"homonyme : même nom, établissement et commune que {n} autre{'s' if n > 1 else ''} fiche" \
                 + ("s" if n > 1 else "")
+        chiffres = "chacune a ses chiffres" + (" et sa fiche officielle (lien dans lire_fiche)" if h["liens_propres"]
+                                               else "")
+        if sabotage() == "homonyme_avant":       # le texte d'avant le point 3
+            if h["selectivite"]:
+                return f" ({texte} ; seule la sélectivité les distingue, celle-ci : {h['selectivite']})"
+            return f" ({texte} ; rien ici ne les distingue, {chiffres})"
+        differe = [x for x, oui in (("la sélectivité dite", h["selectivite_differe"]),
+                                    ("le lieu des cours", h["lieu_differe"])) if oui]
+        if not differe:
+            return f" ({texte} ; rien ici ne les distingue, {chiffres})"
+        texte += " ; elles diffèrent par " + " et ".join(differe)
         if h["selectivite"]:
-            texte += f" ; seule la sélectivité les distingue, celle-ci : {h['selectivite']}"
-        else:
-            texte += " ; rien ici ne les distingue, chacune a ses chiffres" \
-                     + (" et sa fiche officielle (lien dans lire_fiche)" if h["liens_propres"] else "")
-        return f" ({texte})"
+            texte += f", celle-ci : {h['selectivite']}"
+        m = h["meme_ligne"]
+        if m:
+            texte += f" ; {m} {'autre a' if m == 1 else 'autres ont'} la même ligne que celle-ci"
+        return f" ({texte} ; {chiffres})"
 
     def _nom_liste(self, fid: str, intitule: str | None) -> str:
         """L'intitulé d'une ligne de liste (`_designation`) suivi de la marque d'homonymie (R1). Toutes les listes de
@@ -3202,12 +3272,60 @@ def _raison_sans_taux(lg: dict) -> str | None:
         return None
     e = lg.get("effectif_sortants")
     if e is not None and e < SEUIL_DIFFUSION_INSERSUP:
-        return (f"taux non publié par le ministère : effectif trop faible ({_diplomes(e)} sortis des études, moins de "
-                f"{SEUIL_DIFFUSION_INSERSUP})")
+        # Relecture d'affichage V3b (18/11, point 1) : « effectif trop faible » est une cause que la source ne dit pas ;
+        # le fait mesuré reste (moins de 20 sortis), la cause part.
+        return f"taux non publié par le ministère ({_diplomes(e)} sortis des études, moins de {SEUIL_DIFFUSION_INSERSUP})"
     return "taux non publié par le ministère"
 
 
-def _chiffres_insertion(lg: dict, dire_sans_taux: bool = True) -> list[str]:
+# Relecture d'affichage V3b, point 2 au grain de l'établissement (décision de Matteo 15782 du 18/11, option A, relayée par
+# Jarvis) : la ligne InserSup d'une formation commence par trois parts entières qui font 100 sur les diplômés suivis
+# (sortis + poursuivants), avec l'effectif ; les autres taux (6 et 18 mois) ne viennent qu'en vue détaillée, dits sur ceux
+# qui ont arrêté leurs études. Mots alignés sur les écoles de la couche 1 (`src/eval/couverture/rendu_v3b.py`, branche
+# feat/v3b-couche1-c3). Mesure du 18/11 sur la base du train (mesures/insertion_trois_parts.json de
+# docs/catalogue/revue/relecture-v3b) : 8 163 fiches à taux à 12 mois, les deux effectifs présents sur toutes, nombre en
+# emploi recalculé à 0,03 de l'entier au plus ; la poursuite est majoritaire sur 2 197 (licence 1 345). Levier
+# `etablissement_taux_seul`.
+MOITIE = "La source ne suit pas plus de la moitié des diplômés : ces chiffres disent peu de leur emploi réel."
+
+
+def phrase_trois_parts(suivis: int, parts: list[int], de_qui: str = "") -> str:
+    e, p, a = parts
+    t = (f"Que deviennent les {format(suivis, ',').replace(',', ' ')} diplômés suivis{de_qui}, 12 mois après : {e} % ont "
+         f"un emploi salarié en France ; {p} % continuent leurs études en France ; {a} % sont dans une autre situation que "
+         "la source ne détaille pas")
+    return t + (f". {MOITIE[:-1]}" if a >= 50 else "")
+
+
+def parts_insersup(lg: dict) -> tuple[int, list[int]] | None:
+    """(diplômés suivis, trois parts) d'une ligne InserSup qui porte son taux à 12 mois et ses deux effectifs ; sinon None."""
+    tx, s_, p_ = lg.get("taux_emploi_salarie_fr_12m"), lg.get("effectif_sortants"), lg.get("effectif_poursuivants")
+    if tx is None or s_ is None or p_ is None or sabotage() == "etablissement_taux_seul":
+        return None
+    total = float(s_) + float(p_)
+    if total <= 0:
+        return None
+    return int(total), trois_parts(round(float(tx) * float(s_) / 100), float(p_), total)
+
+
+def _chiffres_insertion(lg: dict, dire_sans_taux: bool = True, detail: bool = True) -> list[str]:
+    tp = parts_insersup(lg)
+    if tp is not None:
+        suivis, parts = tp
+        chiffres = [phrase_trois_parts(suivis, parts)]
+        autres = [f"{lib.replace('taux d' + chr(39) + 'emploi salarié en France ', '')} {_fr(lg[col])} %"
+                  for col, lib, u in INSERTION_RENDUE
+                  if col in ("taux_emploi_salarie_fr_6m", "taux_emploi_salarie_fr_18m") and lg.get(col) is not None]
+        if detail and autres:
+            chiffres.append(f"sur les {_diplomes(lg['effectif_sortants'])} sortis des études seulement (ceux qui ont arrêté "
+                            "leurs études), taux d'emploi salarié en France " + ", ".join(autres))
+        if lg.get("salaire_median_net_12m_eur") is not None:
+            chiffres.append(f"salaire net mensuel médian à 12 mois {_fr(lg['salaire_median_net_12m_eur'])} euros (salariés)")
+        return chiffres
+    return _chiffres_insertion_avant(lg, dire_sans_taux)
+
+
+def _chiffres_insertion_avant(lg: dict, dire_sans_taux: bool = True) -> list[str]:
     """Chiffres d'une ligne d'insertion. Sortants et poursuivants sont deux populations disjointes (contrat débouchés,
     population « hors poursuivants » ; Polytechnique : 22 sortants pour 521 poursuivants) : juxtaposés, le modèle
     écrivait « 36 sortis, dont 11 qui poursuivent » (3 réponses sur 3, results/demo/2026-10-04-reserve/LECTURE.md).
@@ -3227,6 +3345,55 @@ def _chiffres_insertion(lg: dict, dire_sans_taux: bool = True) -> list[str]:
     if raison:
         chiffres.append(raison)
     return chiffres
+
+
+# Relecture d'affichage V3b (18/11, point 2, S-13 ; accord de Jarvis du 18/11, règle de Matteo 15704 pour les écoles
+# appliquée à la même source) : le bloc national d'InserSup montrait « Emploi salarié en France à 12 mois : 72,61 % », taux
+# dont le dénominateur est les seuls sortis des études (471, contre 1 536 qui poursuivent : brut InserSup, ligne
+# « National » de la licence Sciences de l'éducation, nb_sortants_en_emploi_sal_fr_12 = 342). Lu seul, il fait croire que
+# 72 % des diplômés travaillent ; 17 % le font. Le bloc dit désormais trois parts entières qui font 100, sur les diplômés
+# suivis (sortis + poursuivants : la source ne publie pas d'autre effectif). Le nombre en emploi est recalculé (taux x
+# sortis) : écart à l'entier de 0,114 au plus sur les 9 594 fiches du train (mesures/insertion_trois_parts.json de
+# docs/catalogue/revue/relecture-v3b). Levier `national_taux_seul`.
+NATIONAUX = ("insertion_nationale_emploi_salarie_fr", "insertion_nationale_sortants", "insertion_nationale_poursuivants")
+PARTS_NATIONALES = (("emploi_salarie_fr", "en emploi salarié en France"), ("poursuite", "poursuivent leurs études"),
+                    ("autre", "dans une autre situation"))
+
+
+def trois_parts(emploi: float, poursuite: float, total: float) -> list[int]:
+    """Parts entières qui font 100 (plus grand reste) ; `total` > 0."""
+    brut = [100 * emploi / total, 100 * poursuite / total, 100 * (total - emploi - poursuite) / total]
+    ent = [int(x) for x in brut]
+    for k in sorted(range(3), key=lambda k: -(brut[k] - ent[k]))[:100 - sum(ent)]:
+        ent[k] += 1
+    return ent
+
+
+def parts_nationales(valeurs: dict) -> dict | None:
+    """Le bloc national d'une fiche, en trois parts ; None si la fiche n'en porte aucune valeur ; `parts` vide si une des
+    trois manque (le taux n'est jamais dit seul)."""
+    lu = {notion(k): v for k, v in valeurs.items() if notion(k) in NATIONAUX}
+    if not lu:
+        return None
+    dispo = {k: v for k, v in lu.items() if v.get("statut") == "disponible" and v.get("valeur") is not None}
+    un = next(iter(dispo.values()), next(iter(lu.values())))
+    out = {"source_id": un.get("source_id"), "millesime": un.get("millesime"), "parts": [], "suivis": None}
+    if len(dispo) == 3:
+        sortis, poursuite = float(dispo[NATIONAUX[1]]["valeur"]), float(dispo[NATIONAUX[2]]["valeur"])
+        emploi = round(float(dispo[NATIONAUX[0]]["valeur"]) * sortis / 100)
+        if sortis + poursuite > 0:
+            out["parts"] = trois_parts(emploi, poursuite, sortis + poursuite)
+            out["suivis"] = int(sortis + poursuite)
+    return out
+
+
+def _ligne_nationale(n: dict, renvoi: str) -> str:
+    quand = f"promotion {n['millesime']}, " if n.get("millesime") else ""
+    if not n["parts"]:
+        return ("- Que deviennent les diplômés de cette mention en France, 12 mois après (chiffre national) : non disponible "
+                "(la source ne publie pas les trois effectifs qui permettent de le dire)")
+    return (f"- Chiffre national de la mention, pas celui de cette formation (InserSup, {quand}{renvoi}) : "
+            + phrase_trois_parts(n["suivis"], n["parts"], " de cette mention en France"))
 
 
 def _portee_insertion_master(lg: dict) -> str:

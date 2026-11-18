@@ -279,8 +279,11 @@ def test_k_outil_8_metier_vers_voie(v2i, metier, diplome):
 @base_du_lot
 def test_places_de_la_fiche_avec_l_entree_en_2e_annee(v2i):
     t = _t(v2i, "suites", id=PASS_LILLE_MATHS)
-    # Base de contrôle de la PR B (18/11, 614aab176ff7) : Lille sur le numerus apertus 2027-2028, dont le texte ne dit pas l'entrée visée (M17c, règle D4).
-    assert PLACES_LILLE_MEDECINE in t and "« numerus apertus MMOPK 2027-2028" in t and "ne dit pas quelle entrée" in t
+    # Lille sur le numerus apertus 2027-2028, dont le texte ne dit pas en toutes lettres l'entrée visée (M17c, règle D4) ;
+    # phrase retouchée par le point 4 de la relecture d'affichage V3b (18/11) : elle est dans la base, donc verte à partir
+    # de la base reconstruite avec ce commit (rouge sur la base de contrôle 614aab176ff7, qui porte la phrase d'avant).
+    assert PLACES_LILLE_MEDECINE in t and "« numerus apertus MMOPK 2027-2028" in t and \
+        "sans dire en toutes lettres quelle entrée en 2e année elle désigne" in t
 
 
 # ── Accès A1 à A6 (test d'accès, mesures/acces_pass_las.py) ─────────────────────────────────
