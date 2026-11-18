@@ -154,3 +154,22 @@ def test_m20_falsification():
     assert "departement_vide" in SABOTAGES
     with pytest.raises(AssertionError):
         test_m20_departement_rempli_depuis_son_code(sabotage="departement_vide")
+
+
+# ── M9 : définitions du taux d'accès et de la part admise dès l'ouverture ───────────────────────────────────
+def _champs():
+    from src.collect.base_etape_c import TABLE_CHAMPS
+    with open(TABLE_CHAMPS, encoding="utf-8") as f:
+        return {r["champ"]: r for r in csv.DictReader(f, delimiter=";")}
+
+
+def test_m9_definitions_lues_par_le_moteur():
+    """Ce que le moteur rend (`_definition_courte`) : la lecture juste, pour les deux espaces du taux d'accès."""
+    from src.eval.format_d import _definition_courte
+    champs = _champs()
+    taux, part = _definition_courte(champs["taux_acces"]), _definition_courte(champs["part_admis_debut_pp"])
+    assert "rang du dernier appelé" in taux and "Pour un master" in taux and "candidatures" in taux
+    assert "non la part de ceux qui en ont reçu une" in taux
+    assert "reçu leur proposition dès l'ouverture" in part and "non la part de ceux qui l'ont acceptée" in part
+    # M19 : plus de double négation sous « Ne dit pas : »
+    assert not champs["taux_acces"]["ne_dit_pas"].lower().startswith("pas ")
