@@ -141,7 +141,7 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # Correctifs de l'éclaireur (RAPPORT.md du 10/10, D-1 à D-3).
              "sante_valeurs_partielles", "sante_kine_sans_exception", "sante_kine_sans_condition",
              "sante_regles_connaissance_absentes", "sante_kine_jointe_partout",
-             "sante_places_voie_seule", "non_selective_sans_definition", "sante_point6_pass_seul", "sante_phrases_avant",
+             "sante_places_voie_seule", "sante_las_somme_seule", "non_selective_sans_definition", "sante_point6_pass_seul", "sante_phrases_avant",
              "sante_arrondi_flottant",
              # B72 (ordre 2026-10-13-0836) : mots de discipline ignorés ; littéral non départagé avant l'enrichissement.
              "enrichissement_ignore", "litteral_apres",

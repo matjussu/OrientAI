@@ -14,6 +14,7 @@ verrouillé (`data/raw/sante/`, empreinte au verrou `data/reference/sources_offi
 """
 from __future__ import annotations
 
+import os
 import re
 from dataclasses import dataclass, field
 
@@ -314,9 +315,12 @@ class CalculSante:
         if c is None:
             return {**self._non_disponible_recherche(r, "l'université ne publie pas ses capacités MMOPK sur les pages consultées"),
                     "portee": "universite"}
+        from src.collect.sante_universites import ventiler_las
         valeur = {
             "universite": universite, "rentree": c.rentree, "total": c.total,
-            "par_filiere": {f: c.par_filiere.get(f) for f in FILIERES_MMOPK},
+            # M17a : LAS 1 et LAS 2 ou 3 séparées quand la ligne LAS est une somme publiée (`ventiler_las`).
+            "par_filiere": {f: ventiler_las(c.par_filiere.get(f), os.environ.get("ORIENTIA_SABOTAGE_SANTE"))
+                            for f in FILIERES_MMOPK},
             "voies_publiees": list(c.voies_publiees), "texte_source": " ".join(c.extraits), "note": c.note,
             # Filières publiées dans un autre document (kinésithérapie à Bordeaux et à Lyon 1).
             "sources_complementaires": [

@@ -80,8 +80,50 @@ def test_audit_sies_vert_puis_rouge_sur_valeur_alteree():
 
 
 # ── audit des capacités : extraits, nombres, sommes ────────────────────────────────────────
+# M17c (18/11) : la prod lit Lille sur le numerus apertus 2027-2028, un scan sans couche texte (LECTURE_VISUELLE). L'audit
+# des extraits garde son exemple à couche texte : l'entrée Lille de la rentrée 2026, figée ici telle qu'elle était au
+# collecteur (a836afdf), avec son texte `lille_2026.txt`.
+LILLE_2026 = sante.Capacites(
+    universite="Université de Lille",
+    source_id="univ_lille_mmopk_2026",
+    rentree="2026",
+    total=None,
+    par_filiere={
+        "medecine": {"total": 560, "PASS": 276, "LAS": 244, "passerelles": 34, "autres": 6,
+                     "detail": {"L-AS 1": 69, "L-AS 2/3": 175, "Candidats intra UE": 0, "Candidats hors UE": 6},
+                     "somme_de": {"LAS": ["L-AS 1", "L-AS 2/3"], "autres": ["Candidats intra UE", "Candidats hors UE"]}},
+        "maieutique": {"total": 53, "PASS": 25, "LAS": 22, "passerelles": 4, "autres": 2,
+                       "detail": {"L-AS 1": 6, "L-AS 2/3": 16, "Candidats intra UE": 1, "Candidats hors UE": 1},
+                       "somme_de": {"LAS": ["L-AS 1", "L-AS 2/3"], "autres": ["Candidats intra UE", "Candidats hors UE"]}},
+        "odontologie": {"total": 90, "PASS": 44, "LAS": 39, "passerelles": 6, "autres": 1,
+                        "detail": {"L-AS 1": 11, "L-AS 2/3": 28, "Candidats intra UE": 0, "Candidats hors UE": 1},
+                        "somme_de": {"LAS": ["L-AS 1", "L-AS 2/3"], "autres": ["Candidats intra UE", "Candidats hors UE"]}},
+        "pharmacie": {"total": 220, "PASS": 108, "LAS": 96, "passerelles": 11, "autres": 5,
+                      "detail": {"L-AS 1": 30, "L-AS 2/3": 66, "Candidats intra UE": 3, "Candidats hors UE": 2},
+                      "somme_de": {"LAS": ["L-AS 1", "L-AS 2/3"], "autres": ["Candidats intra UE", "Candidats hors UE"]}},
+        "kinesitherapie": {"total": 230, "PASS": 62, "LAS": 168,
+                           "detail": {"L-AS 1": 99, "L-AS 2/3": 69},
+                           "somme_de": {"LAS": ["L-AS 1", "L-AS 2/3"]}},
+    },
+    voies_publiees=("PASS", "LAS", "passerelles"),
+    extraits=(
+        "Capacités d'accueil en 2ème année des études de Médecine, Maïeutique, Odontologie, Pharmacie et",
+        "Masso-Kinésithérapie à l'Université de Lille pour la rentrée universitaire 2026",
+        "MEDECINE MAIEUTIQUE ODONTOLOGIE PHARMACIE KINE",
+        "TOTAL dont : 560 53 90 220 230",
+        "Passerelles 34 4 6 11 -",
+        "Candidats intra UE 0 1 0 3 -",
+        "Candidats hors UE 6 1 1 2 -",
+        "PASS 276 25 44 108 62",
+        "L-AS 1 69 6 11 30 99",
+        "L-AS 2/3 175 16 28 66 69",
+        "Lille, le 1er octobre 2024,",
+    ),
+)
+
+
 def _lille():
-    return sante_universites.RECHERCHES["Université de Lille"].capacites
+    return LILLE_2026
 
 
 def test_audit_capacites_lille_vert():
@@ -136,11 +178,13 @@ def test_capacites_du_panel(corpus):
     cap = _fiche(corpus, "pass_lille")["sante"]["capacites_universite"]
     assert cap["statut"] == "disponible" and cap["portee"] == "universite"
     assert cap["valeur"]["par_filiere"]["medecine"]["PASS"] == 276
-    assert re.search(r"PASS 276 25 44 108 62", LILLE)
-    assert cap["source"]["url"].endswith("2026-27-numerus-apertus.pdf") and len(cap["source"]["sha256"]) == 64
-    # D4 (lot PASS/LAS) : l'entrée en 2e année visée, relue dans le document, est dans la donnée et dans le millésime.
-    assert cap["valeur"]["entree_2e_annee"] == "septembre 2026"
-    assert cap["millesime"].startswith("entrée en 2e année en septembre 2026")
+    assert "PASS 276 24 39 108 62" in sante_universites.RECHERCHES["Université de Lille"].capacites.extraits
+    assert cap["source"]["url"].endswith("2027-28-numerus-apertus.pdf") and len(cap["source"]["sha256"]) == 64
+    # D4 (lot PASS/LAS) : l'entrée en 2e année visée n'est jamais déduite de l'année seule ; M17c, le document 2027-2028
+    # ne dit que « numerus apertus MMOPK 2027-2028 ».
+    assert cap["valeur"]["entree_2e_annee"] is None
+    assert cap["millesime"].startswith("« numerus apertus MMOPK 2027-2028") and "ne dit pas" in cap["millesime"]
+    assert cap["valeur"]["par_filiere"]["medecine"]["LAS1"] == 69          # M17a : parts de la somme LAS
 
 
 def test_raisons_non_disponible(corpus):

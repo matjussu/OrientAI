@@ -318,5 +318,15 @@
     "sha256": "4fc73fba123e6593a9cc94d95a9325f2eee550e1e1270a7d002398586d4db2a3",
     "octets": 1471067,
     "lignes": 0
+  },
+  "univ_lille_mmopk_2027_2028": {
+    "chemin": "data/raw/sante/lille_mmopk_2027_2028.pdf",
+    "url": "https://ufr3s.univ-lille.fr/fileufr3s/user_upload/ufr3s-formations/pass-las/generalites/2027-28-numerus-apertus.pdf",
+    "producteur": "Université de Lille, UFR3S, délibération CUFR3S-2025-104 du 18/09/2025, numerus apertus MMOPK 2027-2028",
+    "licence": "document public de l'université",
+    "telecharge_le": "2026-11-18",
+    "sha256": "1f758f3ea9a1031a9ec1a18f1e4281164d8d4bdbdc34973a173c74fca82f1753",
+    "octets": 374460,
+    "lignes": 2473
   }
 }

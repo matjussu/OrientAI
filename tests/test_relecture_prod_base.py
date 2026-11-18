@@ -418,3 +418,80 @@ def test_m19_falsification(tmp_path):
     con = _base_textes(tmp_path, "Frais par an.", "coût des masters non renseigné")
     saboter(con)
     assert [f[1] for f in controler(con)["T-JARGON"]] == ["non relevé"]
+
+
+# ── M17a : la ligne LAS est une somme de LAS 1 et LAS 2 ou 3, désormais dite ──────────────────────────────────────────
+def test_m17a_ventilation_des_39_filieres(sabotage=None):
+    from src.collect.sante_universites import RECHERCHES, ventiler_las
+    lille = ventiler_las(RECHERCHES["Université de Lille"].capacites.par_filiere["medecine"], sabotage)
+    assert (lille["LAS"], lille["LAS1"], lille["LAS23"]) == (244, 69, 175)
+    lyon = ventiler_las(RECHERCHES["Université Claude Bernard Lyon 1"].capacites.par_filiere["medecine"], sabotage)
+    assert (lyon["LAS1"], lyon["LAS23"]) == (82 + 60, 165 + 120)        # deux facultés, chemins « A > B »
+    ventilees = [f for r in RECHERCHES.values() if r.capacites for f in r.capacites.par_filiere.values()
+                 if "LAS1" in ventiler_las(f, sabotage)]
+    assert len(ventilees) == 39                                         # M17.md : 39 filières sommées
+
+
+def test_m17a_libelle_inconnu_ou_somme_fausse_echoue():
+    from src.collect.sante_universites import ventiler_las
+    with pytest.raises(ValueError, match="non rangé"):
+        ventiler_las({"LAS": 3, "detail": {"LAS X": 1, "LAS 1": 2}, "somme_de": {"LAS": ["LAS X", "LAS 1"]}})
+    with pytest.raises(ValueError, match="!= LAS publié"):
+        ventiler_las({"LAS": 4, "detail": {"LAS 2-3": 1, "LAS 1": 2}, "somme_de": {"LAS": ["LAS 2-3", "LAS 1"]}})
+    assert ventiler_las({"LAS": 5, "detail": {}}) == {"LAS": 5, "detail": {}}     # pas de somme : rien d'inventé
+
+
+def test_m17a_falsification():
+    with pytest.raises(AssertionError):
+        test_m17a_ventilation_des_39_filieres(sabotage="las_parts_inversees")
+
+
+def _base_places(tmp_path, avec_parts=True):
+    import sqlite3
+    con = sqlite3.connect(tmp_path / "p.sqlite")
+    con.execute("CREATE TABLE source (source_id TEXT, libelle TEXT, url TEXT, licence TEXT, collecte TEXT)")
+    con.execute("INSERT INTO source VALUES ('u', 'Université de Lille, UFR3S', 'https://x', 'publique', '2026-11-18')")
+    con.execute("CREATE TABLE fait_expose (id TEXT, indicateur TEXT, valeur_num REAL, millesime TEXT, source_id TEXT)")
+    faits = {"pass": 276, "las": 244, "passerelles": 34, "total": 560} | ({"las1": 69, "las23": 175} if avec_parts else {})
+    con.executemany("INSERT INTO fait_expose VALUES ('psup:1', ?, ?, 'numerus apertus 2027-2028', 'u')",
+                    [(f"capacites_mmopk_medecine_{k}", v) for k, v in faits.items()])
+    return con
+
+
+def test_m17a_places_dites_avec_leurs_parts(tmp_path):
+    from src.v2.sante import _places
+    valeurs = []
+    (ligne,) = _places(_base_places(tmp_path), "psup:1", "LAS", {}, valeurs)
+    assert "244 pour les LAS (dont 69 en LAS 1 et 175 en LAS 2 ou 3)" in ligne
+    assert {v["valeur"] for v in valeurs} >= {69.0, 175.0}             # les deux parts sont citables (vérificateur)
+    (avant,) = _places(_base_places_sans(tmp_path), "psup:1", "LAS", {}, [])
+    assert "244 pour les LAS," in avant and "LAS 1" not in avant        # base d'avant : la somme seule, comme avant
+
+
+def _base_places_sans(tmp_path):
+    d = tmp_path / "sans"
+    d.mkdir()
+    return _base_places(d, avec_parts=False)
+
+
+def test_m17a_falsification_moteur(tmp_path, monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "sante_las_somme_seule")
+    with pytest.raises(AssertionError):
+        test_m17a_places_dites_avec_leurs_parts(tmp_path)
+
+
+# ── M17c : Lille sur le document le plus récent publié (numerus apertus 2027-2028) ───────────────────────────────────
+def test_m17c_lille_document_2027_2028():
+    from src.collect.sante_universites import ENTREES_2E_ANNEE, LECTURE_VISUELLE, RECHERCHES
+    from src.collect.sources_officielles import chemin_verifie
+    c = RECHERCHES["Université de Lille"].capacites
+    assert c.source_id == "univ_lille_mmopk_2027_2028" and c.source_id in LECTURE_VISUELLE
+    assert ENTREES_2E_ANNEE[c.source_id][0] is None                    # l'année seule ne dit pas l'entrée visée
+    for f, v in c.par_filiere.items():                                  # chaque colonne refait son total publié
+        assert v["PASS"] + v["LAS"] + (v.get("passerelles") or 0) + (v.get("autres") or 0) == v["total"], f
+    assert [c.par_filiere[f]["total"] for f in ("medecine", "maieutique", "odontologie", "pharmacie", "kinesitherapie")] \
+        == [560, 50, 80, 235, 245]
+    from src.collect.sources_officielles import RACINE, SOURCES, charger_verrou
+    assert charger_verrou()[c.source_id]["sha256"].startswith("1f758f3ea9a1")   # téléchargé le 18/11 (verrou)
+    if (RACINE / SOURCES[c.source_id].chemin).exists():                         # brut hors git : contrôlé s'il est là
+        assert chemin_verifie(c.source_id).name == "lille_mmopk_2027_2028.pdf"

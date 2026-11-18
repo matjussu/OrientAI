@@ -195,6 +195,11 @@ SOURCES: dict[str, Source] = {
             "Université de Lille, UFR3S, capacités d'accueil en 2e année MMOPK pour la rentrée 2026", "document public de l'université",
         ),
         Source(
+            "univ_lille_mmopk_2027_2028", "data/raw/sante/lille_mmopk_2027_2028.pdf",
+            "https://ufr3s.univ-lille.fr/fileufr3s/user_upload/ufr3s-formations/pass-las/generalites/2027-28-numerus-apertus.pdf",
+            "Université de Lille, UFR3S, délibération CUFR3S-2025-104 du 18/09/2025, numerus apertus MMOPK 2027-2028", "document public de l'université",
+        ),
+        Source(
             "univ_lyon1_mmop_2026_2027", "data/raw/sante/lyon1_mmop_2026_2027.pdf",
             "https://lyon-sud.univ-lyon1.fr/medias/fichier/capacites-d-accueil-mmop-2026-2027_1774602177702-pdf",
             "Université Claude Bernard Lyon 1, délibération du CA du 23/09/2025, capacités d'accueil MMOP 2026-2027", "document public de l'université",

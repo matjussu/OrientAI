@@ -5,8 +5,8 @@ Chaque nombre est recopié à la main du document de l'université (page ou PDF)
 reprend les lignes du document qui portent les nombres, telles que `pdftotext -layout` les rend
 (espaces réduits) ; `src.eval.donnee.audit_sante` les y cherche.
 
-Deux documents n'ont pas de couche texte exploitable : Nantes (scan, aucune couche texte) et
-Lyon 1 MMOP (couche texte corrompue : « 202 -202 », « 27 8 16 2 5 0 » là où l'image porte
+Trois documents n'ont pas de couche texte exploitable : Nantes et Lille 2027-2028 (scans, aucune couche
+texte ; Lille relu le 18/11/2026) et Lyon 1 MMOP (couche texte corrompue : « 202 -202 », « 27 8 16 2 5 0 » là où l'image porte
 « 2026-2027 » et « 275 82 165 28 550 »). Leurs extraits sont transcrits de l'image, relue par
 Claudette le 23/09/2026 ; `LECTURE_VISUELLE` les signale à l'audit, qui les rend NON MESURÉ au
 lieu de les compter verts.
@@ -23,7 +23,7 @@ from src.collect.sante import Capacites, PassageUniversite, Recherche  # noqa: F
 LUE_LE = "2026-09-23"
 
 # Sources dont les extraits ne peuvent pas être cherchés dans une couche texte (voir en-tête).
-LECTURE_VISUELLE = {"univ_nantes_mmopk_2026_2027", "univ_lyon1_mmop_2026_2027"}
+LECTURE_VISUELLE = {"univ_nantes_mmopk_2026_2027", "univ_lyon1_mmop_2026_2027", "univ_lille_mmopk_2027_2028"}
 
 RECHERCHES: dict[str, Recherche] = {}
 
@@ -37,6 +37,8 @@ ENTREES_2E_ANNEE: dict[str, tuple[str | None, str]] = {
     "univ_nantes_mmopk_2026_2027": ("septembre 2026", "Capacités d'accueil 2026-2027 pour MMOP-K 1er cycle (2ème et "
                                                       "3ème année), délibération du 19/09/2025"),
     "univ_lille_mmopk_2026": ("septembre 2026", "Capacités d'accueil en 2ème année [...] pour la rentrée universitaire 2026"),
+    # M17c (18/11) : le document ne dit que l'année du numerus apertus ; rien n'est déduit de l'écriture de l'année seule.
+    "univ_lille_mmopk_2027_2028": (None, "numerus apertus MMOPK 2027-2028, délibération CUFR3S-2025-104 du 18/09/2025"),
     "univ_lyon1_mmop_2026_2027": ("septembre 2026", "capacités d'accueil en 2ème ou 3ème année [...] pour l'année "
                                                     "universitaire 2026-2027, délibération du 23/09/2025"),
     "univ_montpellier_mmop_2026_2027": ("septembre 2026", "places ouvertes en DFGS2 en 2026-2027 (inscrits en 2025-2026)"),
@@ -47,6 +49,51 @@ ENTREES_2E_ANNEE: dict[str, tuple[str | None, str]] = {
                                                      "2024"),
     "univ_toulouse_mmopk_2025_2026": (None, "NUMERUS APERTUS PASS-LAS 2025/2026, document du 21/07/2025"),
 }
+
+
+# M17a de la relecture de la prod (docs/catalogue/revue/relecture-prod/M17.md) : la ligne « LAS » de chaque université est
+# une somme de lignes publiées (LAS 1 et LAS 2 ou 3), affichée sans le dire (Lille, médecine : 244 lus, dont 69 pour une
+# LAS 1). Chaque ligne additionnée est rangée ici dans sa part. Libellés extraits par script des `somme_de["LAS"]` de
+# RECHERCHES (18/11, 22 libellés sur 9 universités) ; un libellé absent de ces deux tables fait échouer la construction
+# (`ventiler_las`). Bordeaux : « LAS 60 ECTS » = 1re année de licence, « LAS 120 ECTS et Licences 2 et 3 » = 2e ou 3e.
+# Paris Cité : « L.AS 2/3, Master » compte aussi des masters, rangé en LAS 2 ou 3 (le document ne les sépare pas).
+LAS_1 = frozenset({
+    "Faculté de médecine Lyon Est > LAS1", "Faculté de médecine Lyon Sud > LAS1", "GROUPE 2 - LAS1",
+    "Groupe de parcours 2 (LAS 1 UCBL, Lyon 3, Institut Catholique de Lyon)", "L-AS 1", "L.AS 1", "LAS 1",
+    "LAS 60 ECTS Université de Bordeaux et PAU", "LAS-1", "LAS1",
+})
+LAS_2_3 = frozenset({
+    "Faculté de médecine Lyon Est > LAS2/LAS3", "Faculté de médecine Lyon Sud > LAS2/LAS3", "GROUPE 1 LAS2-LAS3",
+    "Groupe de parcours 3 (LAS 2 et LAS 3 UCBL, Lyon 2, Lyon 3, Institut Catholique de Lyon)", "L-AS 2 et 3",
+    "L.AS 2/3, Master", "LAS 120 ECTS et Licences 2 et 3 Université de Bordeaux et PAU", "LAS 2 et 3", "LAS 2 et LAS 3",
+    "LAS 2-3", "LAS-2+3", "LAS2/LAS3",
+})
+
+
+def _lire_detail(detail: dict, chemin: str):
+    v = detail
+    for morceau in chemin.split(" > "):
+        v = v[morceau]
+    return v
+
+
+def ventiler_las(filiere: dict | None, sabotage: str | None = None) -> dict | None:
+    """La filière avec `LAS1` et `LAS23` quand sa ligne LAS est une somme publiée ; sinon telle quelle. Échoue si un
+    libellé additionné n'est rangé dans aucune part, ou si les deux parts ne refont pas la somme publiée. Levier
+    `ORIENTIA_SABOTAGE_SANTE=las_parts_inversees` : les deux parts échangées (le témoin d'affichage doit rougir)."""
+    lignes = ((filiere or {}).get("somme_de") or {}).get("LAS")
+    if not lignes:
+        return filiere
+    parts = {"LAS1": 0, "LAS23": 0}
+    for x in lignes:
+        if (x in LAS_1) == (x in LAS_2_3):
+            raise ValueError(f"libellé LAS non rangé (ou rangé deux fois) : {x!r}")
+        parts["LAS1" if x in LAS_1 else "LAS23"] += _lire_detail(filiere["detail"], x)
+    if parts["LAS1"] + parts["LAS23"] != filiere["LAS"]:
+        raise ValueError(f"LAS 1 ({parts['LAS1']}) + LAS 2 ou 3 ({parts['LAS23']}) != LAS publié ({filiere['LAS']})")
+    if sabotage == "las_parts_inversees":
+        parts = {"LAS1": parts["LAS23"], "LAS23": parts["LAS1"]}
+    return {**filiere, **parts}
 
 
 def _ajouter(r: Recherche) -> None:
@@ -186,8 +233,13 @@ _ajouter(Recherche(
 ))
 
 # ── Université de Lille ───────────────────────────────────────────────────────────────────
-# PDF « Capacités d'accueil en 2ème année ... pour la rentrée universitaire 2026 », signé le
-# 1er octobre 2024 par la présidente du jury (seule version 2026 trouvée en ligne le 23/09/2026).
+# M17c de la relecture de la prod (docs/catalogue/revue/relecture-prod/M17.md) : 13 fiches Parcoursup de Lille lient le
+# document 2027-2028 alors que les places venaient de celui de la rentrée 2026 (signé le 1er octobre 2024, seule version
+# trouvée le 23/09/2026). Règle : l'entrée la plus récente publiée, l'année dite. Délibération CUFR3S-2025-104 du conseil
+# de l'UFR3S du 18/09/2025, « numerus apertus MMOPK 2027-2028 », approuvée par la CFVU du 27/11/2025 ; téléchargée le
+# 18/11/2026. Scan sans couche texte : extraits transcrits de l'image (pdftoppm -r 110), relue par Claudette le 18/11/2026,
+# chaque colonne contrôlée par son total (560, 50, 80, 235, 245). ICL : places réservées à l'Institut catholique de Lille,
+# comptées dans le total du document, rangées dans `autres` avec les candidats de l'UE et hors UE.
 _ajouter(Recherche(
     universite="Université de Lille",
     urls=(
@@ -196,42 +248,42 @@ _ajouter(Recherche(
         "https://pass.univ-lille.fr",
     ),
     date=LUE_LE,
-    constat="capacités publiées (rentrée 2026) ; aucun taux de passage MMOPK publié sur ces pages",
+    constat="capacités publiées (numerus apertus 2027-2028) ; aucun taux de passage MMOPK publié sur ces pages",
     capacites=Capacites(
         universite="Université de Lille",
-        source_id="univ_lille_mmopk_2026",
-        rentree="2026",
+        source_id="univ_lille_mmopk_2027_2028",
+        rentree="2027-2028",
         total=None,
         par_filiere={
             "medecine": {"total": 560, "PASS": 276, "LAS": 244, "passerelles": 34, "autres": 6,
-                         "detail": {"L-AS 1": 69, "L-AS 2/3": 175, "Candidats intra UE": 0, "Candidats hors UE": 6},
-                         "somme_de": {"LAS": ["L-AS 1", "L-AS 2/3"], "autres": ["Candidats intra UE", "Candidats hors UE"]}},
-            "maieutique": {"total": 53, "PASS": 25, "LAS": 22, "passerelles": 4, "autres": 2,
-                           "detail": {"L-AS 1": 6, "L-AS 2/3": 16, "Candidats intra UE": 1, "Candidats hors UE": 1},
-                           "somme_de": {"LAS": ["L-AS 1", "L-AS 2/3"], "autres": ["Candidats intra UE", "Candidats hors UE"]}},
-            "odontologie": {"total": 90, "PASS": 44, "LAS": 39, "passerelles": 6, "autres": 1,
-                            "detail": {"L-AS 1": 11, "L-AS 2/3": 28, "Candidats intra UE": 0, "Candidats hors UE": 1},
-                            "somme_de": {"LAS": ["L-AS 1", "L-AS 2/3"], "autres": ["Candidats intra UE", "Candidats hors UE"]}},
-            "pharmacie": {"total": 220, "PASS": 108, "LAS": 96, "passerelles": 11, "autres": 5,
-                          "detail": {"L-AS 1": 30, "L-AS 2/3": 66, "Candidats intra UE": 3, "Candidats hors UE": 2},
-                          "somme_de": {"LAS": ["L-AS 1", "L-AS 2/3"], "autres": ["Candidats intra UE", "Candidats hors UE"]}},
-            "kinesitherapie": {"total": 230, "PASS": 62, "LAS": 168,
-                               "detail": {"L-AS 1": 99, "L-AS 2/3": 69},
-                               "somme_de": {"LAS": ["L-AS 1", "L-AS 2/3"]}},
+                         "detail": {"L-AS 1": 69, "L-AS 2 et 3": 175, "Candidats intra UE": 0, "Candidats hors UE": 6, "ICL": 0},
+                         "somme_de": {"LAS": ["L-AS 1", "L-AS 2 et 3"], "autres": ["Candidats intra UE", "Candidats hors UE", "ICL"]}},
+            "maieutique": {"total": 50, "PASS": 24, "LAS": 21, "passerelles": 3, "autres": 2,
+                           "detail": {"L-AS 1": 6, "L-AS 2 et 3": 15, "Candidats intra UE": 1, "Candidats hors UE": 1, "ICL": 0},
+                           "somme_de": {"LAS": ["L-AS 1", "L-AS 2 et 3"], "autres": ["Candidats intra UE", "Candidats hors UE", "ICL"]}},
+            "odontologie": {"total": 80, "PASS": 39, "LAS": 34, "passerelles": 6, "autres": 1,
+                            "detail": {"L-AS 1": 9, "L-AS 2 et 3": 25, "Candidats intra UE": 0, "Candidats hors UE": 1, "ICL": 0},
+                            "somme_de": {"LAS": ["L-AS 1", "L-AS 2 et 3"], "autres": ["Candidats intra UE", "Candidats hors UE", "ICL"]}},
+            "pharmacie": {"total": 235, "PASS": 108, "LAS": 96, "passerelles": 11, "autres": 20,
+                          "detail": {"L-AS 1": 30, "L-AS 2 et 3": 66, "Candidats intra UE": 3, "Candidats hors UE": 2, "ICL": 15},
+                          "somme_de": {"LAS": ["L-AS 1", "L-AS 2 et 3"], "autres": ["Candidats intra UE", "Candidats hors UE", "ICL"]}},
+            "kinesitherapie": {"total": 245, "PASS": 62, "LAS": 168, "autres": 15,
+                               "detail": {"L-AS 1": 99, "L-AS 2 et 3": 69, "ICL": 15},
+                               "somme_de": {"LAS": ["L-AS 1", "L-AS 2 et 3"], "autres": ["ICL"]}},
         },
         voies_publiees=("PASS", "LAS", "passerelles"),
         extraits=(
-            "Capacités d'accueil en 2ème année des études de Médecine, Maïeutique, Odontologie, Pharmacie et",
-            "Masso-Kinésithérapie à l'Université de Lille pour la rentrée universitaire 2026",
-            "MEDECINE MAIEUTIQUE ODONTOLOGIE PHARMACIE KINE",
-            "TOTAL dont : 560 53 90 220 230",
-            "Passerelles 34 4 6 11 -",
+            "Délibération CUFR3S-2025-104 de la séance du conseil de l'UFR3S du 18 septembre 2025 relative au numerus apertus MMOPK 2027-2028",
+            "Médecine Maïeutique Odontologie Pharmacie Kiné",
+            "Total dont 560 50 80 235 245",
+            "Passerelles 34 3 6 11 -",
             "Candidats intra UE 0 1 0 3 -",
             "Candidats hors UE 6 1 1 2 -",
-            "PASS 276 25 44 108 62",
-            "L-AS 1 69 6 11 30 99",
-            "L-AS 2/3 175 16 28 66 69",
-            "Lille, le 1er octobre 2024,",
+            "PASS 276 24 39 108 62",
+            "ICL 0 0 0 15 15",
+            "L-AS 1 69 6 9 30 99",
+            "L-AS 2 et 3 175 15 25 66 69",
+            "Fait à Lille, le 18 septembre 2025.",
         ),
     ),
 ))
