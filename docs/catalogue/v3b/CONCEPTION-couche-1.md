@@ -346,7 +346,11 @@ qui a la valeur d'une licence sort dans une recherche « licence », dans un blo
 jamais mêlé. Motif : donner toutes les informations à l'élève, ni le diriger ni le protéger. Même logique pour les
 masters, avec la porte d'entrée à bac+3 ou bac+4 (section 6).
 
-**Reste à Matteo : D9.**
+Tranchée par Matteo (15709, 18/11) : **D9, option A**, banc des 10 questions en deux passages (avant, après), plafond
+3,50 USD au total ; 1,75 USD pour le passage « avant » (Jarvis). Passage « avant » joué le 18/11 : 0,553 USD facturés,
+`results/multiversion/2026-11-18_v3b_avant/` (`REGLE.md`, `LECTURE.md`).
+
+Toutes les décisions sont tranchées.
 
 | | Question | Mesure | Ma proposition |
 |---|---|---|---|
@@ -358,7 +362,7 @@ masters, avec la porte d'entrée à bac+3 ou bac+4 (section 6).
 | D6 | Emploi InserSup du certificateur sur un lieu partenaire | cas 5 | ne pas l'afficher (portée non établie) |
 | D7 | Arrondi de la moyenne par an | fiche type « environ 18 000 » | au millier au-dessus de 10 000 euros, à la centaine en dessous |
 | D8 | Une fiche par porte d'entrée pour un même diplôme (programme post-bac sur Parcoursup et entrée en cours d'études en fiche neuve, ex. EM Normandie, EMLV) | section 3 | oui, comme l'Onisep : l'élève cherche par où il entre |
-| D9 | Banc des 10 questions : 2 passages (avant, après) | plan : 1,00 USD pour l'éclaireur de V3b | plafond annoncé 3,50 USD pour les deux (~0,15 USD par question et par passage, marge comprise) |
+| D9 | Banc des 10 questions : 2 passages (avant, après) | plan : 1,00 USD pour l'éclaireur de V3b | **tranchée par Matteo (15709) : option A**, 3,50 USD pour les deux ; avant joué le 18/11, 0,553 USD |
 
 ## 10. Plan de recette
 
