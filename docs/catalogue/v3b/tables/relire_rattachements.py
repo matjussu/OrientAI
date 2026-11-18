@@ -277,6 +277,25 @@ APRES_RELECTURE = {
 }
 DECISIONS.update(APRES_RELECTURE)
 
+# Fiches hors du lieu de l'action (Jarvis, 18/11, après R-30 : une fiche ne s'enrichit avec les données d'une action que
+# si elle est au lieu de cette action ; sinon ni prix, ni places, ni emploi). Mesure : `mesurer_lieux_fiches.py`
+# (`mesure_lieux_fiches.json`), adresse Onisep géocodée par l'IGN. Les autres fiches à plus de 300 m des coordonnées
+# Onisep (49) sont au même UAI, sous l'unique adresse Onisep de cet UAI, et le nom du catalogue nomme la commune du lieu.
+EMLYON = ("aucune action Onisep du Global BBA hors de Lyon (une seule, AF.109421 ; le lieu emlyon de Paris, 0755975M, "
+          "ne l'a pas) ; fiche publique Parcoursup introuvable (404, lue le 18/11)")
+DISTANCE = "l'action Onisep est « cours en présentiel » : un vœu entièrement à distance n'est pas au lieu de l'action"
+HORS_LIEU = {
+    "psup:31997": "catalogue 2026 à Saint-Étienne (commune et coordonnées, à 48,7 km de l'adresse du lieu) ; " + EMLYON,
+    "psup:39327": "catalogue 2026 à Saint-Étienne, à 48,7 km, et « entièrement à distance » ; " + EMLYON,
+    "psup:39326": "catalogue 2026 à Paris, à 392 km, et « entièrement à distance » ; " + EMLYON,
+    "psup:31992": "« Entièrement en distanciel » (catalogue et fiche Parcoursup, lue le 18/11) ; " + DISTANCE,
+    "psup:47821": "« réservée aux Sportifs de Haut Niveau uniquement - Entièrement en distanciel » (catalogue) ; " + DISTANCE,
+    "psup:39083": "« Enseigné sur le campus de la FLD à Issy-les-Moulineaux » (fiche Parcoursup, lue le 18/11) ; catalogue à "
+                  "Issy-les-Moulineaux, à 216 km du lieu de Roubaix ; aucune action Onisep de ce diplôme à Issy",
+    "psup:39107": "même vœu double diplôme au catalogue 2026, à Issy-les-Moulineaux, à 216 km du lieu de Roubaix ; aucune "
+                  "action Onisep de ce diplôme à Issy",
+}
+
 # InserSup : corrections de la proposition (`insersup_propose`), clé « AF|UAI ». Valeur : (UAI, code) ou None, et motif.
 INSERSUP = {
     # Après la seconde passe du relecteur des 144 (Jarvis, 18/11) : liens à un autre UAI dont la ligne ne nomme pas
@@ -309,7 +328,7 @@ def main() -> None:
         raise SystemExit(f"décisions sur des lignes absentes de la proposition : {inconnues}")
     con = sqlite3.connect(f"file:{BASE}?immutable=1", uri=True)
     en_base = {r[0] for r in con.execute("SELECT id FROM formation WHERE espace IN ('psup','psup_app')")}
-    lignes, manque = [], []
+    lignes, manque, vus_hors = [], [], set()
     for l in prop:
         k = f"{l['AF']}|{l['uai']}"
         if k in DECISIONS:
@@ -321,7 +340,13 @@ def main() -> None:
         else:
             manque.append(k)
             continue
-        for f in dec["fiches"]:
+        hors = [f for f in dec["fiches"] if f in HORS_LIEU]
+        if hors:
+            dec = dict(dec, fiches=[f for f in dec["fiches"] if f not in HORS_LIEU],
+                       motif=dec["motif"] + " ; fiches hors du lieu de l'action, sans enrichissement : "
+                       + " ; ".join(f"{f} ({HORS_LIEU[f]})" for f in hors))
+            vus_hors.update(hors)
+        for f in dec["fiches"] + hors:
             if f not in en_base:
                 raise SystemExit(f"{k} : fiche {f} absente de la base servie")
         if dec["statut"] not in ("rattache_nomme", "rattache_probable") and dec["fiches"]:
@@ -341,11 +366,13 @@ def main() -> None:
         lignes.append({"cle": k, "AF": l["AF"], "uai": l["uai"], "classe": l["classe"], "lieu": l["lieu"],
                        "commune": l["commune"], "intitule_onisep": l["intitule_onisep"], "rncp": l["rncp"],
                        "rncp_type": l["rncp_type"], "sortie": l["sortie"], "statut": dec["statut"],
-                       "fiches": " ".join(dec["fiches"]), "motif": dec["motif"], "insersup_uai": ins_u,
+                       "fiches": " ".join(dec["fiches"]), "fiches_hors_lieu": " ".join(hors), "motif": dec["motif"], "insersup_uai": ins_u,
                        "insersup_diplome": ins_c, "insersup_portee": portee, "insersup_motif": imotif,
                        "relecteur": RELECTEUR})
     if manque:
         raise SystemExit(f"{len(manque)} ligne(s) sans décision : {manque}")
+    if set(HORS_LIEU) - vus_hors:
+        raise SystemExit(f"fiches hors lieu absentes des lignes rattachées : {sorted(set(HORS_LIEU) - vus_hors)}")
     # Contrôle bloquant T-V3B-RATTACHE : une fiche ne reçoit jamais deux diplômes.
     par_fiche = defaultdict(list)
     for x in lignes:

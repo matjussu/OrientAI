@@ -117,7 +117,7 @@ def test_base_servie_rougit_tant_que_la_donnee_manque():
     assert "T-V3B-PRESENCE" in out
     attendu = (sum(len(r["fiches"].split()) for r in T["rattachements"].values() if r["statut"] in C.RATTACHE)
                + sum(1 for a in T["actions"].values() if a["rattachement"] in C.NEUVE_PERMISE))
-    assert attendu == 232 + 154               # tables arrêtées du 18/11 : 232 fiches rattachées, 154 fiches neuves
+    assert attendu == 225 + 154               # tables arrêtées du 18/11 : 225 fiches rattachées (7 hors lieu, R-30), 154 fiches neuves
     assert len(out["T-V3B-RECO"]) == attendu  # chacune manque, une faute chacune
 
 
