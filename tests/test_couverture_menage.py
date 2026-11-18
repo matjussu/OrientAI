@@ -287,7 +287,7 @@ def test_c9_rien_de_proche_dit_ce_qui_est_relie(v2i):
     # Train P2 (B225, texte validé en 13739) : plus de liste de ce qui est relié, le texte interne sans « relié ».
     from src.v2 import metiers as mt
     t = _refus(v2i, "Astrophysique")
-    assert "diplômes proches" not in t and mt.PAS_DE_METIERS in t
+    assert "diplômes proches" not in t and mt.PAS_DE_METIERS_SOURCE in t
 
 
 def test_c9_levier_refus_generique(v2i, levier):

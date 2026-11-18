@@ -50,6 +50,14 @@ PAS_DE_METIERS = ("Pas de métiers dans les sources de Clairière pour cette for
                   "répéter). Pour l'élève : dis ce que tu sais de la formation (ce qu'elle prépare, ses suites, sa fiche "
                   "officielle), et pour les métiers oriente-le vers la fiche Onisep de la formation ou vers un conseiller "
                   "d'orientation ; ne parle ni de base, ni de relecture, ni de « relié ».")
+# R8 (contre-relecture de la PR A, 18/11) : « dis ce que tu sais [...] ses suites » invitait à citer des suites de
+# mémoire, alors que l'outil suites répond « aucune suite connue » pour la même fiche (G4-13, G5 N2, DSP psup:51905).
+# La consigne renvoie aux deux outils qui ont une source. Levier `metiers_r8_avant` : le texte d'avant.
+PAS_DE_METIERS_SOURCE = ("Pas de métiers dans les sources de Clairière pour cette formation (information interne, à ne "
+                         "pas répéter). Pour l'élève : dis ce que sa fiche dit de la formation (lire_fiche, sa fiche "
+                         "officielle) et seulement les suites que l'outil suites rend, sans en ajouter de mémoire ; pour "
+                         "les métiers oriente-le vers la fiche Onisep de la formation ou vers un conseiller "
+                         "d'orientation ; ne parle ni de base, ni de relecture, ni de « relié ».")
 # Suite du rebanc B.3 (Matteo 11894) : libellé lisible de chaque type de `metier_lu`, dans l'ordre de la phrase. Un type
 # relié sans libellé fait échouer l'ouverture (`verifier_base`) plutôt que d'être tu.
 LIBELLES_RELIES = {"licence": "des licences", "master": "des masters", "doctorat": "des doctorats", "but": "des BUT",
@@ -225,7 +233,7 @@ def pas_relie(con: sqlite3.Connection) -> str:
     """Train P2 (B225) : le texte interne, sans la liste de ce que la base relie (« sont reliés, après relecture : »,
     jargon de base) ; le libellé de chaque type relié reste vérifié par `phrase_relies`."""
     phrase_relies(con)
-    return PAS_DE_METIERS
+    return PAS_DE_METIERS if _sabotage() == "metiers_r8_avant" else PAS_DE_METIERS_SOURCE
 
 
 def table_noms(con: sqlite3.Connection) -> TableNoms:
@@ -1581,8 +1589,12 @@ def depuis_formation_v06(con, par_id: dict, fid: str | None, mention: str | None
                                lib)
         if not directs and not ajouts and not avec_metiers and not etapes:
             continue
+        # R8 (contre-relecture de la PR A, 18/11) : le code de type sortait tel quel, « Titre_pro assistant de direction
+        # (Pigier) » pour une formation d'école spécialisée (G7 N2, psup_app:48690), « Dejeps DEJEPS spécialité ... ».
+        # Le libellé du nœud suffit. Levier `metiers_r8_avant`.
         lignes.append(f"{lib[:1].upper()}{lib[1:]}{_ce_qu_est(con, men)} :" if typ in NIVEAUX_DIPLOMES
-                      else f"{typ.capitalize()} {lib} :")
+                      else f"{typ.capitalize()} {lib} :" if _sabotage() == "metiers_r8_avant"
+                      else f"{lib[:1].upper()}{lib[1:]} :")
         acces = _acces_cs(men)
         if acces:
             lignes.append(acces)
@@ -1667,6 +1679,9 @@ def _phrase_salaire_liste(con, meta: dict) -> str:
         return SANS_SALAIRE
     k = con.execute(f"SELECT count(DISTINCT portee) FROM fait_metier_lu WHERE indicateur = 'salaire_debutant_onisep' "
                     f"AND portee IN ({', '.join('?' * len(ids))})", ids).fetchone()[0]
+    if k and len(ids) == 1 and _sabotage() != "metiers_r8_avant":     # R8 (G7 N2) : « pour 1 de ces 1 métiers »
+        return ("Salaire de début : l'Onisep en donne un pour ce métier ; pour le citer, appelle metiers avec le nom "
+                "exact du métier.")
     return V06_SALAIRE_LISTE.format(k=k, n=len(ids)) if k else SANS_SALAIRE
 
 

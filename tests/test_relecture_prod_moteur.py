@@ -577,3 +577,23 @@ def test_r9_un_au_singulier(o, sabote):
     assert "[psup:44300]" in t and "Places : 1 place (" in t and not re.search(r"(?<!\d)1 places", t)
     sabote("pluriel_sur_un")
     assert "Places : 1 places (" in o.executer("chercher_formations", {"types": ["iep"], "communes": ["54395"]}).texte
+
+
+# ── R8 (contre-relecture de la PR A, 18/11) : metiers ─────────────────────────────────────────────────────────────────
+def _temoin_r8(o) -> bool:
+    """psup_app:48690 : « Titre_pro assistant de direction (Pigier) » pour une formation d'école spécialisée (G7 N2) ;
+    DSP psup:51905 : « dis ce que tu sais [...] ses suites » quand suites répond « aucune suite connue » (G4-13)."""
+    pigier = o.executer("metiers", {"id": "psup_app:48690"}).texte
+    dsp = o.executer("metiers", {"id": "psup:51905"}).texte
+    return ("Titre_pro" not in pigier and "Assistant de direction (Pigier) :" in pigier
+            and "pour 1 de ces 1 métiers" not in pigier
+            and "seulement les suites que l'outil suites rend" in dsp and "ses suites" not in dsp)
+
+
+def test_r8_metiers_sans_code_ni_suites_de_memoire(o, sabote):
+    assert _temoin_r8(o)
+
+
+def test_r8_levier_rougit(o, sabote):
+    sabote("metiers_r8_avant")
+    assert not _temoin_r8(o)

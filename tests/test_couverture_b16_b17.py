@@ -428,7 +428,7 @@ def test_b3a_la_phrase_nomme_ce_que_la_base_relie():
                                      "licences professionnelles")
     # Vague métiers, L3 (Matteo 15603, 17/11) : + les licences pro reliées par la règle de niveau (mesuré sur base_vm4).
     # Train P2 (B225, 13739) : la phrase n'est plus montrée au modèle (jargon de base) ; elle reste calculée et vérifiée.
-    assert mt.pas_relie(con) == mt.PAS_DE_METIERS and "relié" not in mt.PAS_DE_METIERS.split("ni de")[0]
+    assert mt.pas_relie(con) == mt.PAS_DE_METIERS_SOURCE and "relié" not in mt.PAS_DE_METIERS_SOURCE.split("ni de")[0]
 
 
 @SANS_BASE
