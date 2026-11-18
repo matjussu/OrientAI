@@ -100,12 +100,16 @@ def main() -> None:
     m7 = json.loads((ICI.parent / "mesures/m7_detail.json").read_text(encoding="utf-8"))
     post = [a for a in m7 if a["classe"] in ("D1", "D2", "N1", "N2")]
     exige(len(post), "actions post-bac")
-    actions = {r["Action de Formation (AF) identifiant Onisep"]: r for r in lire_csv("actions")}
+    # Une action Onisep peut être listée à deux lieux (4 cas, B524) : l'index par identifiant seul garde le dernier lieu
+    # et prête son nom au premier (défaut vu par le relecteur, R-15 et R-28, 18/11). Index par (action, UAI).
+    actions = {}
+    for r in lire_csv("actions"):
+        actions[(r["Action de Formation (AF) identifiant Onisep"], r["ENS code UAI"].strip())] = r
     xml = fiches_xml()
 
     def sigle(af: str) -> str:
         """Sigle de la fiche Onisep (1d) de la formation de l'action (« PGE »), vide si la fiche manque."""
-        f = xml.get(for_id(actions[af]["FOR URL et ID Onisep"]))
+        f = xml.get(for_id(next(r for (x, _), r in actions.items() if x == af)["FOR URL et ID Onisep"]))
         return (f.findtext("sigle") or "").strip() if f is not None else ""
 
     con = sqlite3.connect(f"file:{BASE}?immutable=1", uri=True)
@@ -165,7 +169,7 @@ def main() -> None:
     def ecole(a: dict) -> set[str]:
         """Mots du nom de l'école : nom du lieu Onisep et étiquette entre parenthèses de l'intitulé (« (ESSEC) »)."""
         tag = re.findall(r"\(([^)]*)\)", a["intitule_onisep"])
-        return (mots(actions[a["AF"]]["Lieu d'enseignement (ENS) libellé"]) | set().union(*(mots(x) for x in tag))) \
+        return (mots(actions[(a["AF"], a["uai"])]["Lieu d'enseignement (ENS) libellé"]) | set().union(*(mots(x) for x in tag))) \
             - {"ecole", "institut"}
 
     def insersup(a: dict) -> list[dict]:
@@ -189,7 +193,7 @@ def main() -> None:
 
     # N1, N2 : fiches du catalogue de la même commune dont le nom partage un mot avec le nom du lieu Onisep.
     def voisines(a: dict) -> list[str]:
-        r = actions[a["AF"]]
+        r = actions[(a["AF"], a["uai"])]
         cle = mots(r["Lieu d'enseignement (ENS) libellé"])
         out = []
         for code, c in cat.items():
@@ -226,7 +230,7 @@ def main() -> None:
 
     lignes = []
     for a in post:
-        r = actions[a["AF"]]
+        r = actions[(a["AF"], a["uai"])]
         cles = mots(a["intitule_onisep"]) | mots(a["rncp_intitule"]) | mots(sigle(a["AF"]))
         # Nom commercial lu dans InserSup : une ligne du même niveau dont le libellé contient TOUS les mots
         # distinctifs de l'intitulé RNCP (ex. « ... MANAGEMENT INTERNATIONAL (GLOBAL BBA) DE L'ESSEC ») prête ses

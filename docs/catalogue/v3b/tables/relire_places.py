@@ -109,10 +109,52 @@ DECISIONS = {
                                                                       "au Global BBA (RNCP42387), autre diplôme")),
     245: ("ESSEC et CY Cergy Paris Université", (H, "", "diplôme ACT absent du périmètre")),
     248: ("EMLV et ESILV", (H, "", "bachelor hybride EMLV et ESILV absent du périmètre")),
+    # Après la relecture indépendante (18/11) : liens « seul du niveau » dont le certificateur RNCP a plusieurs diplômes
+    # visés ou à grade du même niveau européen ; chacun décidé par une preuve écrite, sinon retiré.
+    33: ("EM Normandie Bachelor en sciences du management – Diplôme d’études supérieures en administration",
+         lie("RNCP40724", "la ligne dit « (Bac+4) » ; des deux diplômes de niveau 6 du certificateur, l'Onisep ne sort à "
+                          "bac+4 que RNCP40724 (RNCP40726 : bac+3)")),
+    89: ("Eklore-ed School of Management (ex ESC Pau (Ecole supérieure de commerce de Pau) Bachelor en sciences du "
+         "management – diplôme management", (H, "", "« diplôme management (ex management relations clients) » : un autre "
+                                                    "diplôme du certificateur que RNCP40447 (ligne 91), absent du "
+                                                    "périmètre")),
+    148: ("ICN Business School IBBA", lie("RNCP41047", "la ligne dit « IBBA (Bac+4) » ; la fiche Parcoursup 52270 écrit "
+                                                       "« Diplôme de manager international - IBBA » ; seul diplôme du "
+                                                       "certificateur sorti à bac+4 selon l'Onisep")),
+    159: ("Institut Lyfe (ex-Institut Paul Bocuse) Diplôme de management international de l’hôtellerie",
+          lie("RNCP42709", "titre RNCP « management international de l'hôtellerie, de la restauration » nommé")),
+    164: ("ISC Paris Bachelor en sciences du management – Diplôme d’études supérieures en management (Bac+4)",
+          lie("RNCP41032", "la ligne dit « (Bac+4) » ; des deux diplômes de niveau 6 du certificateur, l'Onisep ne sort à "
+                           "bac+4 que RNCP41032 (RNCP41008 : bac+3)")),
+    207: ("ESD Troyes Diplôme de designer concepteur de projets", lie("RNCP41146", "titre RNCP « Designer Concepteur de "
+                                                                                    "projet » nommé")),
 }
 MOTIF_DEFAUT = {"nomme": "la ligne nomme le diplôme (titre RNCP inclus, ou programme grande école), même niveau",
-                "seul_du_niveau": "seul diplôme de l'école à ce niveau au périmètre",
+                "seul_du_niveau": "la ligne ne nomme pas le diplôme ; preuve écrite : le certificateur RNCP de l'école n'a "
+                                  "qu'un diplôme visé ou à grade actif de ce niveau européen (export RNCP du 17/11)",
                 "hors_perimetre": "école absente du périmètre"}
+TYPES = {"Diplôme visé", "Diplôme visé grade de licence", "Diplôme visé grade de master",
+         "Diplôme conférant le grade de Licence", "Diplôme conférant le grade de Master"}
+
+
+def seul_au_rncp(code: str, niveau: int | None) -> bool:
+    """Le certificateur (hors ministère) du diplôme n'a, dans l'export RNCP du 17/11, qu'un diplôme visé ou à grade
+    actif de ce niveau européen (bac+3 et bac+4 : niveau 6 ; bac+5 : niveau 7 ; sans niveau : celui du diplôme)."""
+    import re
+    import sys
+    sys.path.insert(0, str(ICI.parent / "mesures"))
+    from communs import lire_csv
+    std = {r["Numero_Fiche"]: r for r in lire_csv("rncp_standard")}
+    sir = lambda x: re.sub(r"\D", "", x or "")[:9]  # noqa: E731
+    cert, par = defaultdict(set), defaultdict(set)
+    for r in lire_csv("rncp_certificateurs"):
+        if "MINISTERE" not in r["Nom_Certificateur"]:
+            cert[r["Numero_Fiche"]].add(sir(r["Siret_Certificateur"]))
+            par[sir(r["Siret_Certificateur"])].add(r["Numero_Fiche"])
+    niv = {3: "NIV6", 4: "NIV6", 5: "NIV7"}.get(niveau, std[code]["Nomenclature_Europe_Niveau"])
+    autres = {f for x in cert[code] for f in par[x] if std.get(f, {}).get("Abrege_Intitule", "").strip() in TYPES
+              and std[f].get("Actif") == "ACTIVE" and std[f]["Nomenclature_Europe_Niveau"] == niv}
+    return autres == {code}
 
 
 def main() -> None:
@@ -125,8 +167,13 @@ def main() -> None:
     for r in prop:
         if r["n"] in DECISIONS:
             statut, rncp, motif = DECISIONS[r["n"]][1]
-        elif r["proposition"] in ("nomme", "seul_du_niveau"):
-            statut, rncp, motif = "lie", r["rncp_proposes"][0], MOTIF_DEFAUT[r["proposition"]]
+        elif r["proposition"] == "nomme":
+            statut, rncp, motif = "lie", r["rncp_proposes"][0], MOTIF_DEFAUT["nomme"]
+        elif r["proposition"] == "seul_du_niveau":
+            if not seul_au_rncp(r["rncp_proposes"][0], r["niveau"]):
+                sans.append(r["n"])       # lien sans preuve écrite et sans décision : l'écriture échoue
+                continue
+            statut, rncp, motif = "lie", r["rncp_proposes"][0], MOTIF_DEFAUT["seul_du_niveau"]
         elif r["proposition"] == "hors_perimetre":
             statut, rncp, motif = H, "", MOTIF_DEFAUT["hors_perimetre"]
         else:

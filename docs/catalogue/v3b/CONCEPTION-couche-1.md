@@ -350,6 +350,10 @@ Tranchée par Matteo (15709, 18/11) : **D9, option A**, banc des 10 questions en
 3,50 USD au total ; 1,75 USD pour le passage « avant » (Jarvis). Passage « avant » joué le 18/11 : 0,553 USD facturés,
 `results/multiversion/2026-11-18_v3b_avant/` (`REGLE.md`, `LECTURE.md`).
 
+Tranchée par Matteo (15724, 18/11) : **B523, option A** (question née des tables relues) : quand InserSup ne publie
+l'emploi qu'à l'UAI de l'école certificatrice du même réseau, il s'affiche avec la mention « chiffres de l'école, tous
+campus confondus » ; un diplôme délivré par une autre école reste sans emploi affiché (D6).
+
 Toutes les décisions sont tranchées.
 
 | | Question | Mesure | Ma proposition |
