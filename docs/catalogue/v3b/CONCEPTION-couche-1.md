@@ -131,7 +131,7 @@ d'identifiant), mais il faut changer, avec un levier de sabotage chacun : la joi
 ## 6. Texte exact rendu, cinq cas réels
 
 Texte de `lire_fiche` en mode court, ce que le modèle lit. Les phrases du « ce que vaut le diplôme » sont celles de la
-fiche type validée par Matteo ; le mot officiel suit, marqué « à ne donner que si l'élève le demande ». Les chiffres
+fiche type validée par Matteo ; le mot officiel et la date de fin du visa suivent, marqués « à ne donner que si l'élève le demande » (date lue au RNCP, décision D2 de Matteo). Les chiffres
 viennent des mesures citées ; les `univ:e…` sont calculés à la construction.
 
 **Cas 1, bachelor de l'ESSEC** (enrichi, `psup:26156` ; rattachement à lever entre 26156 et 26157, section 3)
@@ -139,7 +139,7 @@ viennent des mesures citées ; les `univ:e…` sont calculés à la construction
 [fiche psup:26156] Formation des écoles de commerce et de management | ESSEC Business School | Cergy (Val-d'oise) | Privé | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/...g_ta_cod=26156...
 - Diplôme préparé : bachelor en sciences du management, diplôme d'études supérieures de management international (Global BBA) (Onisep, S1).
 - On y entre après le bac, pour 4 ans (Onisep, S1).
-- Ce que vaut le diplôme : il est contrôlé par l'État et il a la même valeur qu'une licence. Avec lui, on peut candidater en master, à l'université comme en école (RNCP40810, S2). Mot officiel, à ne donner que si l'élève le demande : diplôme visé, conférant le grade de licence.
+- Ce que vaut le diplôme : il est contrôlé par l'État et il a la même valeur qu'une licence. Avec lui, on peut candidater en master, à l'université comme en école (RNCP40810, S2). Mot officiel et date, à ne donner que si l'élève le demande : diplôme visé, conférant le grade de licence, visa et grade accordés jusqu'au 31 août 2030.
 - Prix : 72 253 euros pour les 4 ans (selon l'Onisep, tarif 2026, S1), soit environ 18 000 euros par an en moyenne (calcul de Claire : le total divisé par 4).
 - Places de la session 2026 par porte d'entrée, pour ce programme (document du ministère du 20/02/2026, qui ne précise pas le campus, S3) : après le bac, concours Sésame, 620 places ; candidats internationaux, 265 places ; admission sur titres, 10 places. Claire ne connaît ni les épreuves ni les dates : elles sont publiées par la banque Sésame ou par l'école.
 - Places : 290 places pour ce vœu Parcoursup (session 2025, S4) ; Taux d'accès : 12 % (session 2025, S4).
@@ -150,7 +150,7 @@ viennent des mesures citées ; les `univ:e…` sont calculés à la construction
 ```
 [fiche univ:e…] Programme grande école de l'ESSEC, entrée après une prépa ou un bac+2 | ESSEC Business School | Cergy (Val-d'Oise) | Privé | hors Parcoursup
 - On y entre après une classe prépa ou un bac+2, pour 3 ans ; on en sort à bac+5 (Onisep, S1).
-- Ce que vaut le diplôme : il est contrôlé par l'État et il a la même valeur qu'un master (RNCP41200, S2). Mot officiel, à ne donner que si l'élève le demande : diplôme visé, conférant le grade de master.
+- Ce que vaut le diplôme : il est contrôlé par l'État et il a la même valeur qu'un master (RNCP41200, S2). Mot officiel et date, à ne donner que si l'élève le demande : diplôme visé, conférant le grade de master, jusqu'au 31 août 2030.
 - Prix : 66 940 euros pour les 3 ans (selon l'Onisep, tarif 2026, S1), soit environ 22 000 euros par an en moyenne.
 - Places de la session 2026 par porte d'entrée (document du ministère du 20/02/2026, S3) : après une prépa, banque BCE, 445 places ; admission sur titres en 2e année : AST France 175, AST International 355, One Year Intensive Track 15. Claire ne connaît ni les épreuves ni les dates : elles sont publiées par la banque BCE ou par l'école.
 - Que deviennent les diplômés, 12 mois après (InserSup, promotion 2024, 867 diplômés, S5) : 56 % ont un emploi salarié en France ; 6 % continuent leurs études en France ; 38 % sont dans une autre situation que la source ne détaille pas (par exemple un emploi à l'étranger ou à son compte, ou une recherche d'emploi). Salaire net mensuel médian de ceux qui ont un emploi salarié en France : 3 450 euros (promotion 2022, la plus récente publiée).
@@ -161,7 +161,7 @@ viennent des mesures citées ; les `univ:e…` sont calculés à la construction
 [fiche psup:26224] Formation des écoles supérieure d'art Bac + 5 - Designer | Strate - Ecole de design | Sèvres (Hauts-de-Seine) | Privé | formation sélective | ...
 - Diplôme préparé : designer industriel (Onisep, S1).
 - On y entre après le bac, pour 5 ans (Onisep, S1).
-- Ce que vaut le diplôme : il est contrôlé par l'État, au niveau bac+5, mais il n'a pas la valeur d'un master. Pour reprendre des études à l'université, il faut demander une validation de ses études : l'université examine le dossier, parfois avec un entretien, et décide (RNCP38670, S2 ; Code de l'éducation, D. 613-38 à D. 613-45). Mot officiel, à ne donner que si l'élève le demande : diplôme visé, sans grade.   [décision D3]
+- Ce que vaut le diplôme : il est contrôlé par l'État, au niveau bac+5, mais il n'a pas la valeur d'un master. Pour reprendre des études à l'université, il faut demander une validation de ses études : l'université examine le dossier, parfois avec un entretien, et décide (RNCP38670, S2 ; Code de l'éducation, D. 613-38 à D. 613-45). Mot officiel et date, à ne donner que si l'élève le demande : diplôme visé, sans grade, jusqu'au 31 août 2028.   [décision D3]
 - Prix : 54 760 euros pour les 5 ans (selon l'Onisep, tarif 2025, S1), soit environ 11 000 euros par an en moyenne.
 - Places de la session 2026 par porte d'entrée (document du ministère du 20/02/2026, S3) : après le bac, concours propre, 150 places à Sèvres ; candidats internationaux, 15 ; admission sur titres : 30 en 2e année, 30 en 3e, 30 en 4e. Claire ne connaît ni les épreuves ni les dates : elles sont publiées par l'école.
 - Places : 135 places pour ce vœu Parcoursup (session 2025) ; Taux d'accès : 63 % (session 2025).
@@ -173,7 +173,7 @@ viennent des mesures citées ; les `univ:e…` sont calculés à la construction
 [fiche psup:29429] Formation des écoles de commerce et de management Bac + 3 - Bachelor Management du Tourisme (BMT) | École Supérieure de Tourisme - Troyes (Y SCHOOLS) | Troyes (Aube) | Privé | formation sélective | ...
 - Diplôme préparé : diplôme en management du tourisme (Onisep, S1).
 - On y entre après le bac, pour 3 ans (Onisep, S1).
-- Ce que vaut le diplôme : il est contrôlé par l'État, au niveau bac+3, mais il n'a pas la valeur d'une licence. Pour entrer en master à l'université, il faut demander une validation de ses études : l'université examine le dossier, parfois avec un entretien, et décide (RNCP41049, S2 ; Code de l'éducation, D. 613-38 à D. 613-45). Mot officiel, à ne donner que si l'élève le demande : diplôme visé, sans grade.   [décision D3]
+- Ce que vaut le diplôme : il est contrôlé par l'État, au niveau bac+3, mais il n'a pas la valeur d'une licence. Pour entrer en master à l'université, il faut demander une validation de ses études : l'université examine le dossier, parfois avec un entretien, et décide (RNCP41049, S2 ; Code de l'éducation, D. 613-38 à D. 613-45). Mot officiel et date, à ne donner que si l'élève le demande : diplôme visé, sans grade, jusqu'au 31 août 2030.   [décision D3]
 - Prix : 25 000 euros pour les 3 ans (selon l'Onisep, tarif 2026, S1), soit environ 8 300 euros par an en moyenne.
 - Places de la session 2026 par porte d'entrée (document du ministère du 20/02/2026, S3) : après le bac, concours propre, 60 places ; candidats internationaux, 10 ; admission sur titres en 2e année : 30 (France), 15 (international). Claire ne connaît ni les épreuves ni les dates : elles sont publiées par l'école.
 - Places : 35 places pour ce vœu Parcoursup (session 2025) ; Taux d'accès : 67 % (session 2025).
@@ -182,15 +182,14 @@ viennent des mesures citées ; les `univ:e…` sont calculés à la construction
 Aujourd'hui la même fiche dit « Frais de scolarité par an : 8000 euros », lu dans « 8000 euros par an en 1re et 2e
 années, 9000 euros en 3e année » : un « par an » partiel rendu comme annuel (B510, 35 fiches de la base par motif).
 
-**Cas 5, diplôme délivré par un autre organisme, reconnaissance qui finit avant l'entrée** : Sports Management School
+**Cas 5, diplôme délivré par un autre organisme, visa qui finit avant la fin d'un cursus commencé en 2027** : Sports Management School
 Paris, « bachelor en management (EDC) » (fiche neuve, N2, RNCP39442, visé grade de licence jusqu'au 31/08/2027 au RNCP
 comme au BO n° 28 ; certificateur : EDC Paris Business School)
 ```
 [fiche univ:e…] Bachelor en management (EDC), préparé à Sports Management School | Sports Management School | Paris | Privé | hors Parcoursup
 - On y entre après le bac, pour 3 ans (Onisep, S1).
 - Le diplôme est délivré par EDC Paris Business School ; la formation a lieu à Sports Management School (Onisep et RNCP39442, S1, S2).
-- Ce que vaut le diplôme : il est contrôlé par l'État et il a la même valeur qu'une licence (RNCP39442, S2). Mot officiel, à ne donner que si l'élève le demande : diplôme visé, conférant le grade de licence.
-- Attention : cette reconnaissance court jusqu'au 31 août 2027. Son renouvellement pour les élèves qui entrent à la rentrée 2027 n'est pas encore publié : à demander à l'école avant de s'inscrire.   [décision D2]
+- Ce que vaut le diplôme : il est contrôlé par l'État et il a la même valeur qu'une licence (RNCP39442, S2). Mot officiel et date, à ne donner que si l'élève le demande : diplôme visé, conférant le grade de licence, visa et grade accordés jusqu'au 31 août 2027.   [décision D2 : aucune alerte]
 - Prix : 29 700 euros pour les 3 ans (selon l'Onisep, tarif 2026, S1), soit environ 9 900 euros par an en moyenne.
 - Places : le document du ministère publie les places d'EDC Paris Business School pour ce diplôme, sans dire combien sont ouvertes à Sports Management School ; Claire ne les connaît pas pour ce lieu.   [décision D5]
 ```
@@ -259,6 +258,7 @@ pour les cases « contient la valeur du diplôme ». Falsifiés : le test doit r
 | Contrôle (bloquant à la construction) | Levier de sabotage |
 |---|---|
 | T-V3B-RECO : toute valeur de diplôme vient d'un code RNCP présent dans l'export daté, de type visé ou grade, avec sa date de fin | `reco_sans_rncp` |
+| T-V3B-ECHEANCE (D2) : chaque valeur de diplôme porte sa date de fin en base ; dans la sortie des outils, la date n'apparaît que dans la partie « à ne donner que si l'élève le demande », jamais dans une autre ligne ni comme alerte | `echeance_affichee` |
 | T-V3B-RATTACHE : rattachement seulement par la table relue ; une fiche Parcoursup reçoit au plus un diplôme | `rattache_par_lieu` |
 | T-V3B-DOUBLON : aucune fiche neuve au même lieu, même diplôme, même porte qu'une fiche enrichie | `doublon_neuve` |
 | T-V3B-MOTS : aucune sortie d'outil ne contient « reconnue par l'État », « école reconnue » | `mot_reconnue` |
@@ -289,12 +289,18 @@ l'avocat si Matteo le souhaite.
 
 Tranchées par Jarvis par délégation le 18/11 : **D1** oui, hors lot ; **D5** ne pas prêter les places, le dire ; **D6** ne
 pas afficher l'emploi du certificateur sur un lieu partenaire ; **D7** arrondi comme proposé ; **D8** une fiche par porte
-d'entrée ; recouvrement (section 11) comme proposé. **Restent à Matteo : D2, D3, D4, D9.**
+d'entrée ; recouvrement (section 11) comme proposé.
+
+Tranchée par Matteo (15698, 18/11) : **D2, option C, aucune alerte**, ni avant la fin des études ni avant la rentrée
+d'entrée (« personne ne connaît ce genre de détail »). La date de fin reste en base et Claire la donne seulement si l'élève
+la demande. Les 4 fiches RNCP déjà échues restent exclues (section 2).
+
+**Restent à Matteo : D3, la forme de la ligne emploi (section 6), D4, D9.**
 
 | | Question | Mesure | Ma proposition |
 |---|---|---|---|
 | D1 | Les 99 diplômes à grade d'établissements publics hors écoles de commerce (CPES, PSL, écoles publiques) restent hors du lot ? | section 2 | oui, hors lot |
-| D2 | Quand prévenir que la reconnaissance s'arrête ? La règle « avant la fin des études » touche **236 fiches sur 342** (69 %), dont le bachelor de l'ESSEC (visa au 31/08/2030, fin d'un cursus commencé en 2027 en 2031) : les visas se renouvellent par arrêté, au plus tous les 6 ans | `m7` | prévenir seulement quand la reconnaissance finit **avant la rentrée d'entrée** (103 fiches, fin au plus tard le 31/08/2027), phrase du cas 5 ; sinon la date reste en base et se dit si l'élève demande |
+| D2 | Quand prévenir que la reconnaissance s'arrête ? La règle « avant la fin des études » touchait **236 fiches sur 342** (69 %), dont le bachelor de l'ESSEC ; « avant la rentrée d'entrée », 103 | `m7` | **tranchée par Matteo (15698) : aucune alerte** ; date en base, dite seulement sur demande |
 | D3 | Phrase d'un visé sans grade (138 actions) | cas 3 et 4 ; Code de l'éducation lu en entier : L. 612-6, D. 612-33 à D. 612-36-2-1, R. 613-32 à R. 613-37, D. 613-38 à D. 613-50 | « contrôlé par l'État, au niveau bac+N, mais il n'a pas la valeur d'une licence (d'un master). Pour entrer en master (reprendre des études) à l'université, il faut demander une validation de ses études : l'université examine le dossier, parfois avec un entretien, et décide. » Ce que les textes permettent : la validation des études ouvre l'accès « aux différents niveaux » des formations post-bac (D. 613-38, D. 613-39), sur dossier examiné par une commission, entretien possible, décision du président (D. 613-44, D. 613-45). Ce qu'ils ne permettent pas : dire qu'un visé bac+3 « sanctionne le premier cycle » au sens de L. 612-6 (non défini dans les textes lus). Autre fait sourcé, utile à Q9 : se voir proposer une inscription en master après plusieurs refus, sur demande (L. 612-6, 3e alinéa), est réservé aux titulaires de la **licence nationale** ; un bachelor ne l'ouvre pas, même avec le grade |
 | D4 | Les bachelors qui ont la valeur d'une licence sortent-ils dans une recherche « licence » ? | test d'accès | non : une recherche « licence » reste celle des licences ; la valeur du bachelor se dit sur sa fiche et dans les comparaisons (Q1, Q9) |
 | D5 | Places d'un diplôme délivré par une autre école (EDC à Sports Management School) | cas 5 | ne pas les prêter, le dire |
@@ -316,7 +322,7 @@ d'entrée ; recouvrement (section 11) comme proposé. **Restent à Matteo : D2, 
 5. **Relecture indépendante de l'affichage** : un agent qui n'a pas construit lit 30 sorties de `lire_fiche` et des
    recherches tirées au hasard, contre la fiche type et les mots interdits.
 6. **Revue de 20 fiches par Matteo au format message** (comme le train 1) : tirage stratifié, graine écrite (enrichies 8,
-   neuves après prépa 5, neuves post-bac 2, visé sans grade 3, tiers ou échéance 2).
+   neuves après prépa 5, neuves post-bac 2, visé sans grade 3, diplôme délivré par un autre organisme 2).
 7. **Banc après** des 10 questions, sur go, même lecture.
 8. Prod sur go de Matteo, base et moteur ensemble, QG mis à jour.
 
