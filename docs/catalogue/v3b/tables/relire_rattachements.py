@@ -279,6 +279,12 @@ DECISIONS.update(APRES_RELECTURE)
 
 # InserSup : corrections de la proposition (`insersup_propose`), clé « AF|UAI ». Valeur : (UAI, code) ou None, et motif.
 INSERSUP = {
+    # Après la seconde passe du relecteur des 144 (Jarvis, 18/11) : liens à un autre UAI dont la ligne ne nomme pas
+    # l'école. EUR de Cannes : ligne « même action », sans fiche ; la ligne de l'ESRA ne lui revient pas.
+    "AF.40459|0062226M": (None, "même action que la ligne ESRA Nice, sans fiche ; aucune ligne InserSup de l'école du lieu"),
+    "AF.115805|0923011Y": (("0332818J", "M000004"), "libellé « DIPLOME DE MANAGER INTERNATIONAL DE L'ECOLE DE COMMERCE "
+                           "EUROPEENE (ECE) » : nom de l'école du lieu (« INSEEC - École de Commerce Européenne ») écrit avec une "
+                           "faute d'InserSup ; certificateurs « Centre d'études européen » du même groupe (table des tiers)"),
     "AF.75626|0951266K": (("0951214D", "M000231"), "libellé « ... (GLOBAL BBA) DE L'ESSEC », UAI de l'ESSEC dans "
                           "InserSup"),
     "AF.73685|0820822Y": (("0121367W", "M000021"), "libellé « ... DE L'EGC OCCITANIE »"),
