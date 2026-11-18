@@ -173,3 +173,61 @@ def test_m9_definitions_lues_par_le_moteur():
     assert "reçu leur proposition dès l'ouverture" in part and "non la part de ceux qui l'ont acceptée" in part
     # M19 : plus de double négation sous « Ne dit pas : »
     assert not champs["taux_acces"]["ne_dit_pas"].lower().startswith("pas ")
+
+
+# ── M13 : « nouvelle au catalogue » sur des formations qui ont un historique ─────────────────────────────────
+NOUVELLE = "formation absente du jeu Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ..."
+PAGE_NEUVE = "formation nouvelle au catalogue 2026 : pas encore de session, donc pas de chiffres de candidats"
+
+
+def _base_m13(tmp_path, monkeypatch, raisons: dict[str, str], pages: dict[str, str], anciennes: set[str]):
+    import sqlite3
+    c25 = _ecrire(tmp_path / "c25.csv", ["gta", "code_formation"], [{"gta": "46", "code_formation": "1"}])
+    monkeypatch.setattr(sc, "chemin_verifie", lambda nom: c25)
+    monkeypatch.setattr(sc, "fiches_du_catalogue", lambda *_: {"neuves": set(raisons), "sorties": set(),
+                                                             "sans_chiffres_publies": set()})
+    con = sqlite3.connect(tmp_path / "b.sqlite")
+    con.execute("CREATE TABLE valeur (id TEXT, session TEXT, statut TEXT, raison TEXT, source_id TEXT)")
+    con.executemany("INSERT INTO valeur VALUES (?, '2025', 'non_disponible', ?, 'parcoursup_2025')", raisons.items())
+    con.executemany("INSERT INTO valeur VALUES (?, '2025', 'non_disponible', ?, 'page_publique_parcoursup')",
+                    pages.items())
+    con.executemany("INSERT INTO valeur VALUES (?, '2024', 'disponible', NULL, 'parcoursup_2024')",
+                    [(i,) for i in anciennes])
+    return con
+
+
+def test_m13_raison_d_une_neuve_presente_avant():
+    from src.collect.base_etape_c import raison_absente_presente_avant, raison_page
+    r = raison_absente_presente_avant("2025", ["2023", "2024"])
+    assert r.startswith("formation absente du jeu Parcoursup 2025") and "présente dans celui de 2023 et 2024" in r
+    assert "nouvelle" not in r and "première session" not in r
+    assert raison_page("page non relevée", "2025", True, False, ["2024"]) == raison_absente_presente_avant("2025", ["2024"])
+    assert raison_page("page non relevée", "2025", True, False, []) == PAGE_NEUVE
+
+
+def test_m13_controle_attend_presente_avant(tmp_path, monkeypatch):
+    from src.collect.base_etape_c import raison_absente_presente_avant
+    juste = raison_absente_presente_avant("2025", ["2024"])
+    con = _base_m13(tmp_path, monkeypatch, {"psup:40": NOUVELLE, "psup:41": juste},
+                    {"psup:40": PAGE_NEUVE, "psup:41": juste}, anciennes={"psup:41"})
+    assert sc.controler_raisons(con) == {}
+    con.close()
+    (tmp_path / "b.sqlite").unlink()
+    faux = _base_m13(tmp_path, monkeypatch, {"psup:40": NOUVELLE, "psup:41": NOUVELLE},
+                     {"psup:40": PAGE_NEUVE, "psup:41": PAGE_NEUVE}, anciennes={"psup:41"})
+    assert {f[0] for f in sc.controler_raisons(faux)["T-CATALOGUE-RAISON"]} == {"psup:41"}
+
+
+def test_m13_oui_d_alternance_tire_du_catalogue(sabotage=None):
+    from src.collect.base_etape_c import source_alternance_du_catalogue as s
+    neuves = {"psup_app:53773", "psup_app:1"}
+    assert s(["psup_app:53773"], neuves, "2026", sabotage) == ("cartographie_parcoursup_2026", "catalogue Parcoursup 2026")
+    assert s(["psup_app:53773", "psup_app:9"], neuves, "2026", sabotage) is None   # un lien de 2025 suffit
+    assert s([], neuves, "2026", sabotage) is None and s(["psup_app:1"], neuves, None, sabotage) is None
+
+
+def test_m13_falsification():
+    from src.collect.base_etape_c import SABOTAGES
+    assert {"ancienne_dite_nouvelle", "alternance_catalogue_datee_2025"} <= set(SABOTAGES)
+    with pytest.raises(AssertionError):
+        test_m13_oui_d_alternance_tire_du_catalogue(sabotage="alternance_catalogue_datee_2025")

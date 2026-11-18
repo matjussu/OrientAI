@@ -49,7 +49,7 @@ from src.collect import (controles_eco, graphe_annees_ouvertes, graphe_debouches
 from src.collect.communes import ReferentielCommunes, cle_nom
 from src.collect import session_catalogue
 from src.collect.session_catalogue import catalogue_demande, chemin_session, paysage_par_gta
-from src.collect.sources_officielles import RACINE, charger_verrou, chemin_verifie
+from src.collect.sources_officielles import RACINE, SOURCES, charger_verrou, chemin_verifie
 from src.collect.inclusion import TABLE as TABLE_INCLUSION, Inclusion
 from src.collect.mentions_decidees import MentionsDecidees
 from src.collect.valeur_sourcee import SOURCES_LUES
@@ -95,6 +95,8 @@ SABOTAGES = {
     "absent": "une ligne non disponible supprimée",
     "insee": "normalisation « 0NN » des départements d'apprentissage retirée",
     "departement_vide": "M20 : le nom du département d'un lieu n'est pas rempli depuis son code",
+    "ancienne_dite_nouvelle": "M13 : une neuve à chiffres 2023 ou 2024 dite « nouvelle au catalogue »",
+    "alternance_catalogue_datee_2025": "M13 : un « oui » d'alternance tiré du catalogue daté de la session 2025",
     "null_muet": "une valeur NULL sans raison insérée (doit être refusée par les contraintes)",
     "insertion": "un taux d'emploi InserSup à 6 mois modifié (+1) : psup:7596, ligne 1",
     "indicateur_inconnu": "un indicateur d'insertion sans colonne ajouté (doit être refusé à la construction)",
@@ -269,16 +271,40 @@ def alternance_non_fondee(neuve: bool, existe_en_apprentissage: bool) -> bool:
     return neuve and not existe_en_apprentissage
 
 
+# M13 (G6-13) de la relecture de la prod : 44 fiches disaient « oui (session 2025) » par un lien vers une formation en
+# apprentissage neuve du catalogue, absente de la session 2025 (psup:53190 -> psup_app:53773). Quand tous les liens sont
+# des neuves, le « oui » vient du catalogue : il en porte la source et l'année. Levier
+# ORIENTIA_SABOTAGE_C=alternance_catalogue_datee_2025.
+def source_alternance_du_catalogue(liens: list[str], neuves: set[str], annee: str | None,
+                                   sabotage: str | None = None) -> tuple[str, str] | None:
+    """(source_id, millesime) du catalogue si chaque lien `psup_app:` est une neuve du catalogue, sinon None."""
+    if not annee or not liens or sabotage == "alternance_catalogue_datee_2025":
+        return None
+    if all(i in neuves for i in liens):
+        return f"cartographie_parcoursup_{annee}", f"catalogue Parcoursup {annee}"
+    return None
+
+
 # Revue des 20 fiches du 17/11 (décision de Jarvis) : un chiffre de session 2025 d'une page publique, sur une formation
 # NOUVELLE au catalogue 2026, n'est pas « page non relevée » : il n'existe pas. Une formation « sans chiffres publiés »
 # (déjà au catalogue 2025) garde la raison du relevé. Levier ORIENTIA_SABOTAGE_C=page_neuve_non_relevee.
 RAISON_PAGE_NEUVE = "formation nouvelle au catalogue 2026 : pas encore de session, donc pas de chiffres de candidats"
 
 
-def raison_page(raison_absente: str | None, session: str, neuve: bool, non_publiee: bool) -> str | None:
+def raison_page(raison_absente: str | None, session: str, neuve: bool, non_publiee: bool,
+                anterieures: list[str] | None = None) -> str | None:
     if raison_absente and session == "2025" and neuve and not non_publiee:
-        return RAISON_PAGE_NEUVE
+        return raison_absente_presente_avant(session, anterieures) if anterieures else RAISON_PAGE_NEUVE
     return raison_absente
+
+
+# M13 de la relecture de la prod : 26 fiches dites « nouvelle au catalogue 2026 » portaient des chiffres 2023 ou 2024
+# disponibles (base 0cf2d76283bc). Absente du catalogue et du jeu 2025, présente avant : elle n'est pas nouvelle, et sa
+# session 2025 n'a pas de chiffres. Contrôle : T-CATALOGUE-RAISON (session_catalogue.controler_raisons). Levier
+# ORIENTIA_SABOTAGE_C=ancienne_dite_nouvelle.
+def raison_absente_presente_avant(session: str, anterieures: list[str]) -> str:
+    return (f"formation absente du jeu Parcoursup {session}, présente dans celui de {' et '.join(anterieures)} : pas de "
+            f"chiffres de la session {session}")
 
 
 # C5 de la revue d'affichage du 17/11 (défaut aussi en prod : 243 doubles licences dont la fiche ne portait que la
@@ -381,7 +407,7 @@ class Constructeur:
     # témoin : 5 pages pleines sur 5 dans la cartographie 2026 (results/concordance/pages_vides.json).
     _EN_TETE_SESSION = re.compile(r"\d+\s+places en 20\d\d")
 
-    def page_postbac(self, id_: str, espace: str, cod: str) -> None:
+    def page_postbac(self, id_: str, espace: str, cod: str, f: dict | None = None) -> None:
         lu, releve_le = self.pages_psup.get(cod, (None, None))
         raison_absente = None if lu is not None else self._raison_page_absente(f"psup/{cod}.html")
         if not hasattr(self, "_neuves_catalogue"):
@@ -392,6 +418,7 @@ class Constructeur:
         neuve, non_publiee = id_ in self._neuves_catalogue, id_ in self._non_publiees_catalogue
         if self.sabotage == "page_neuve_non_relevee":
             neuve = False
+        anterieures = self.sessions_anterieures(f) if f and neuve and not non_publiee else []
         for nom, c in self.champs.items():
             officiel = par_espace(c["nom_officiel"]).get(espace, "")
             if not officiel.startswith(PREFIXE_PAGE) or nom.startswith("sante."):   # santé : sante_page (lot PASS/LAS)
@@ -412,7 +439,7 @@ class Constructeur:
                             millesime=f"session {s}, page relevée le {releve_le[:10]}" if releve_le else f"session {s}",
                             identifiant=f"g_ta_cod={cod};libelle={c['libelle_page']}")
                 if v is None:
-                    raison = raison_page(raison_absente, s, neuve, non_publiee) or \
+                    raison = raison_page(raison_absente, s, neuve, non_publiee, anterieures) or \
                         "la page publique n'affiche pas ce chiffre pour cette formation"
                     self.l.valeur.append(_v(id_, nom, s, statut="non_disponible", raison=raison, **base))
                     continue
@@ -687,7 +714,7 @@ class Constructeur:
         })
         self.lieu_postbac(f, id_, espace)
         self.admission(f, id_, espace, type_)
-        self.page_postbac(id_, espace, cod)
+        self.page_postbac(id_, espace, cod, f)
         self.enveloppe("cout", f.get("cout"), id_, espace, type_)
         if espace == "psup":
             self.alternance(f, id_)
@@ -781,6 +808,7 @@ class Constructeur:
         neuve = id_ in self._neuves_catalogue
         non_publiee = id_ in self._non_publiees_catalogue
         hist = (f.get("admission") or {}).get("historique") or {}
+        anterieures = self.sessions_anterieures(f) if neuve and not non_publiee else []
         for nom, c in self.champs.items():
             if c["parent"] or c["type_valeur"] in ("groupe", "booleen") or not champ_s_applique(c, espace, type_):
                 continue
@@ -805,6 +833,7 @@ class Constructeur:
                     # donc pas d'identifiant (sinon il pointerait vers une ligne qui n'existe pas).
                     raison = (f"formation absente du jeu Parcoursup {s} : chiffres non publiés par Parcoursup pour "
                               "cette formation" if neuve and non_publiee and s == "2025" else
+                              raison_absente_presente_avant(s, anterieures) if anterieures and s == "2025" else
                               f"formation absente du jeu Parcoursup {s} : nouvelle au catalogue "
                               f"{os.environ.get('ORIENTIA_CATALOGUE')}, les chiffres de sa première session ne sont pas "
                               "encore publiés" if neuve and s == "2025" else
@@ -819,6 +848,14 @@ class Constructeur:
                     v = v + 1
                 self.l.valeur.append(_v(id_, nom, s, num=v, unite=c["unite"], source_id=source_s,
                                         millesime=f"session {s}", identifiant=ident))
+
+    def sessions_anterieures(self, f: dict) -> list[str]:
+        """Sessions avant 2025 où la formation a au moins un chiffre publié (historique du corpus). M13."""
+        if self.sabotage == "ancienne_dite_nouvelle":
+            return []
+        hist = (f.get("admission") or {}).get("historique") or {}
+        return sorted(s for s, h in hist.items() if s < "2025" and isinstance(h, dict)
+                      and any(_num(h.get(k)) is not None for k in self.CHEMINS_HISTORIQUE.values()))
 
     def _source_enveloppe(self, env: dict) -> str | None:
         src = env.get("source")
@@ -897,8 +934,17 @@ class Constructeur:
             self.l.valeur.append(_v(id_, "alternance", SANS_SESSION, statut="non_disponible", raison=RAISON_ALTERNANCE_NEUVE,
                                     source_id=sid, millesime=env.get("millesime")))
             return
+        millesime = env.get("millesime")
+        du_catalogue = source_alternance_du_catalogue(
+            [f"psup_app:{x['cod_aff_form']}" for x in val.get("formations") or []], self._neuves_catalogue,
+            os.environ.get("ORIENTIA_CATALOGUE"), self.sabotage)
+        if du_catalogue:
+            sid, millesime = du_catalogue
+            s = SOURCES[sid]
+            self.l.sources_citees.setdefault(sid, {"id": sid, "libelle": s.producteur, "url": s.url, "licence": s.licence})
+            self.l.compte("alternance_oui_par_le_catalogue")
         self.l.valeur.append(_v(id_, "alternance", SANS_SESSION, num=1 if val.get("existe_en_apprentissage") else 0,
-                                unite="0/1", source_id=sid, millesime=env.get("millesime"),
+                                unite="0/1", source_id=sid, millesime=millesime,
                                 rattachement=env.get("rattachement")))
         for form in val.get("formations") or []:
             self.l.alternance_lien.append({

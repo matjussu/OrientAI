@@ -167,6 +167,10 @@ def controler_raisons(con) -> dict[str, list]:
     if not fc:
         return {}
     prec = {li["gta"] for li in lire(chemin_verifie(f"cartographie_parcoursup_{SESSION_SOURCE}"))[1] if li.get("gta")}
+    # M13 de la relecture de la prod : une neuve qui a des chiffres publiés avant 2025, lus dans la base elle-même,
+    # n'est pas « nouvelle » ; sa raison dit qu'elle était présente avant.
+    anciennes = {i for (i,) in con.execute("SELECT DISTINCT id FROM valeur WHERE statut = 'disponible' "
+                                           "AND session IN ('2023', '2024')")}
     fautes, vues = [], set()
     for id_, raison in con.execute(
             "SELECT id, raison FROM valeur WHERE statut = 'non_disponible' AND session = ? "
@@ -174,7 +178,8 @@ def controler_raisons(con) -> dict[str, list]:
         if id_ not in fc["neuves"]:
             continue
         vues.add(id_)
-        attendu = "chiffres non publiés" if id_.split(":", 1)[1] in prec else "nouvelle au catalogue"
+        attendu = ("chiffres non publiés" if id_.split(":", 1)[1] in prec else
+                   "présente dans celui de" if id_ in anciennes else "nouvelle au catalogue")
         if attendu not in raison:
             fautes.append((id_, f"raison {raison!r}, attendu « {attendu} »"))
     if fc["neuves"] and not vues:     # une preuve portant sur zéro fiche doit échouer
@@ -188,8 +193,9 @@ def controler_raisons(con) -> dict[str, list]:
         if id_ not in fc["neuves"] or id_.split(":", 1)[1] in prec:
             continue
         vues_page.add(id_)
-        if "pas encore de session" not in (raison or ""):
-            fautes.append((id_, f"page publique : raison {raison!r}, attendu « pas encore de session »"))
+        attendu = "présente dans celui de" if id_ in anciennes else "pas encore de session"
+        if attendu not in (raison or ""):
+            fautes.append((id_, f"page publique : raison {raison!r}, attendu « {attendu} »"))
     if fc["neuves"] and not vues_page:
         fautes.append(("*", "aucune nouvelle en base ne porte de chiffre de page publique absent"))
     return {"T-CATALOGUE-RAISON": fautes[:5] + ([("...", f"{len(fautes)} fautes")] if len(fautes) > 5 else [])} \
