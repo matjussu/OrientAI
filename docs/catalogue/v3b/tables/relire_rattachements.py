@@ -280,7 +280,7 @@ DECISIONS.update(APRES_RELECTURE)
 # Fiches hors du lieu de l'action (Jarvis, 18/11, après R-30 : une fiche ne s'enrichit avec les données d'une action que
 # si elle est au lieu de cette action ; sinon ni prix, ni places, ni emploi). Mesure : `mesurer_lieux_fiches.py`
 # (`mesure_lieux_fiches.json`), adresse Onisep géocodée par l'IGN. Les autres fiches à plus de 300 m des coordonnées
-# Onisep (49) sont au même UAI, sous l'unique adresse Onisep de cet UAI, et le nom du catalogue nomme la commune du lieu.
+# Onisep (48 sur 54) sont au même UAI, sous l'unique adresse Onisep de cet UAI, et le nom du catalogue nomme la commune du lieu.
 EMLYON = ("aucune action Onisep du Global BBA hors de Lyon (une seule, AF.109421 ; le lieu emlyon de Paris, 0755975M, "
           "ne l'a pas) ; fiche publique Parcoursup introuvable (404, lue le 18/11)")
 DISTANCE = "l'action Onisep est « cours en présentiel » : un vœu entièrement à distance n'est pas au lieu de l'action"
