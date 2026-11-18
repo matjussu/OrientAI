@@ -179,3 +179,19 @@ garde disque 10 Go (`garde_mem_300.sh` de Claudette 1, copié), pic par `/usr/bi
   `--ecrire-reference-derive` (s'il rougit, je m'arrête et je remonte).
 - **Après** : relecture de l'affichage sur cette base (`relecture_affichage/generer.py`, graine 20261124), test d'accès
   après (C5) ; le banc reste sur go.
+
+### 5.5 Résultat (18/11, 20h28 à 21h45)
+
+Base candidate : `~/projets/_orientai-ref/v3b-construction-2026-11-18/out/base_etape_c.sqlite`, code 63515c2c (src/collect
+et data identiques à c114bf5f, qui ajoute R1 et R2 du prix au moteur), empreinte canonique **79210ffe1ff4**, fichier
+27360f1a9cf6, 441 Mo. Mesures (`out/temps.txt`, `out/garde.log`) : corpus 2 min 20 (B-2 2,25 Go, empreintes égales à la
+PR B, deux fois) ; C réelle 222 s, 3,05 Go ; C à blanc 219 s, 3,03 Go ; contrôles 138 s, 0,90 Go ; témoins 513 s, 0,23 Go ;
+canonique 33 s. Mémoire disponible jamais sous 715 Mo, C: jamais sous 12,1 Go.
+- Deux premiers essais refusés ou arrêtés : export de code sans `docs/` (échec à 318 s) ; base refusée par 4 contrôles
+  globaux (`construction/REFUS-2026-11-18.md`). Puis un défaut sans contrôle trouvé au relevé : 10 écoles non calculées
+  rangées par les règles « * » (corrigé, testé).
+- Témoin canonique : identiques hors couche 1 contre la base à blanc ; contre la base de contrôle de la PR B, seule
+  `valeur.raison` diffère (29 876 raisons, retouche M19 de 46764645), table `valeur` identique hors raison.
+- Test d'accès après sur cette base : 46 sur 54, case pour case comme la base de travail (`acces/apres_base_reelle/`).
+- Ouvert : les 6 règles V3B-NSF de `regles_par_type.csv` sont en « propose » (aucun relecteur) ; tant qu'elles ne sont pas
+  relues, `rangement_lu` ne montre pas le domaine de 144 écoles neuves.

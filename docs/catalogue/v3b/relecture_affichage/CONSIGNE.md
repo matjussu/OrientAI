@@ -1,6 +1,6 @@
 # Consigne de la relecture indépendante de l'affichage (V3b couche 1)
 
-Tu lis 30 sorties d'outils de Claire, l'assistant d'orientation : le texte que lit le modèle avant de répondre à un
+Tu lis 38 sorties d'outils de Claire, l'assistant d'orientation : le texte que lit le modèle avant de répondre à un
 élève. Chaque fichier `S-*.md` donne l'appel (outil, arguments) et la sortie en entier. Tu n'as accès ni au dépôt ni aux
 tables. Pour chaque sortie, dis si elle respecte les règles ci-dessous. Cite la ligne fautive et la règle qu'elle
 enfreint, ou réponds « conforme ».
@@ -48,6 +48,28 @@ enfreint, ou réponds « conforme ».
    recrutent par lui, le total des places, ce qui n'est pas compté et pourquoi, et la phrase de renvoi du document pour
    les épreuves et les dates. Aucune adresse web, aucune épreuve, aucune date.
 10. **Style** : pas d'emoji ni de tiret long.
+11. **Un seul prix** (décision de Jarvis du 18/11) :
+   - une fiche d'école donne son prix sur sa seule ligne « Prix » ; aucune ligne « Frais de scolarité … » ni « Texte
+     publié par la source » à côté, et ces noms ne figurent pas non plus dans « autres chiffres » ;
+   - sur une fiche d'apprentissage gratuite pour l'apprenti, la ligne dit d'abord « gratuit pour l'apprenti », le prix
+     hors apprentissage seulement après ; jamais un prix seul ;
+   - dans une comparaison, la case de coût d'une école renvoie au prix de l'école donné plus bas.
+12. **Corrections de la base** (relecture de la prod, PR B, 18/11) :
+   - apprentissage : chaque lien dit « (même établissement) » ou « (autre établissement de la commune) » ;
+   - sélectivité : dite seulement quand la source la dit ; sinon rien, ni « sélective » ni « non sélective » ;
+   - coût : un montant dont la période n'est pas dite n'est jamais présenté comme « du cycle » ou « par an » ; un montant
+     soumis à une condition (prise en charge, financement, région) n'est pas donné comme le coût de la formation ;
+   - certificats de spécialisation : une recherche de ce type rend aussi les fiches « Certificat de Spécialisation - … » ;
+   - places de santé : LAS 1 et LAS 2 ou 3 se disent séparément avec leur somme ; des parts qui ne font pas le total le
+     disent (« ces parts ne font pas le total : le document compte aussi des places pour d'autres publics ») ;
+   - lieu : un lieu dont la ville et le point se contredisent se dit « lieu des cours à vérifier sur la fiche
+     officielle », sans distance ni ville composée ;
+   - données manquantes : jamais « page publique non relevée » ; un chiffre de la session 2025 absent de la page vient des
+     données ouvertes 2025, dit comme tel ;
+   - insertion absente : la raison dit ce qui est su (« aucune ligne InserSup trouvée pour ce diplôme sous l'identifiant
+     de cet établissement »), jamais une cause (effectif trop faible, diplôme absent) ;
+   - aucun mot de notre collecte dans un texte montré (« table », « jeu », « non relevé », « étape B », « UAI »,
+     « cartographie », « mesuré le », « collecté »).
 
 ## Format de réponse
 
