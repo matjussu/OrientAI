@@ -41,6 +41,17 @@
     "moyen_an": 8300,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "217 avenue Pierre Brossolette",
+    "code_postal": "10000",
+    "departement": "Aube",
+    "academie": "Reims",
+    "region": "Grand Est",
+    "lat": 48.2837,
+    "lon": 4.07876
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11907",
+   "page_action": "https://ecolesuperieuretourisme.fr/bachelor-management-du-tourisme",
    "rattachement": "rattache_nomme"
   },
   {
@@ -78,6 +89,17 @@
     "moyen_an": 19000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "5 quai Marcel Dassault",
+    "code_postal": "92150",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.861453929376,
+    "lon": 2.224468588829
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11728",
+   "page_action": "https://www.skema.edu/fr/programmes/master-science-msc",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -113,6 +135,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "30-32 rue Henri Barbusse",
+    "code_postal": "92110",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.89907820949,
+    "lon": 2.3047095537186
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11745",
+   "page_action": "https://www.em-normandie.com/programmes/programme-grande-ecole",
    "rattachement": "rattache_nomme"
   },
   {
@@ -147,6 +180,17 @@
     "moyen_an": 13000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "3 rue Fulton",
+    "code_postal": "44000",
+    "departement": "Loire-Atlantique",
+    "academie": "Nantes",
+    "region": "Pays de la Loire",
+    "lat": 47.2094855,
+    "lon": -1.5764135
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11694",
+   "page_action": "http://www.emlv.fr/programmes/grande-ecole/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -182,6 +226,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "40 avenue des Terroirs de France, Campus de Paris",
+    "code_postal": "75012",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.831906189938,
+    "lon": 2.3884856700897
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10399",
+   "page_action": "https://etudiant.kedge.edu/programmes/ibba",
    "rattachement": "rattache_nomme"
   },
   {
@@ -217,6 +272,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "95 rue Marietton",
+    "code_postal": "69009",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.7761928,
+    "lon": 4.7957183
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12748",
+   "page_action": "https://groupe-espi.fr/formations-en-immobilier/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -252,6 +318,17 @@
     "moyen_an": 8200,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "6 place Henri Russell",
+    "code_postal": "31400",
+    "departement": "Haute-Garonne",
+    "academie": "Toulouse",
+    "region": "Occitanie",
+    "lat": 43.614,
+    "lon": 1.43041
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10663",
+   "page_action": "https://www.brassart.fr/formations/mastere-formation-animation-3d-vfx-game-art",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -287,6 +364,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "680 cours de la Libération, Domaine de Raba",
+    "code_postal": "33405",
+    "departement": "Gironde",
+    "academie": "Bordeaux",
+    "region": "Nouvelle-Aquitaine",
+    "lat": 44.796424046437,
+    "lon": -0.60096502304077
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12872",
+   "page_action": "https://etudiant.kedge.edu/programmes/ebp-international",
    "rattachement": "rattache_nomme"
   },
   {
@@ -322,6 +410,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "5 place d'Armes, CS 11030",
+    "code_postal": "33081",
+    "departement": "Gironde",
+    "academie": "Bordeaux",
+    "region": "Nouvelle-Aquitaine",
+    "lat": 44.846711065884,
+    "lon": -0.556520819664
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8624",
+   "page_action": "https://www.essca.eu/programmes/formation-initiale/programme-grande-ecole/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -357,6 +456,17 @@
     "moyen_an": 8800,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "28-32 rue Amiral Mouchez",
+    "code_postal": "75014",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8242,
+    "lon": 2.34011
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11844",
+   "page_action": "https://ppa.fr/programmes/bachelor-management",
    "rattachement": "rattache_nomme"
   },
   {
@@ -392,6 +502,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "15 rue de Cambrai",
+    "code_postal": "75019",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8942759,
+    "lon": 2.3776586
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12868",
+   "page_action": "https://www.sportsmanagementschool.fr/mba",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -427,6 +548,17 @@
     "moyen_an": 7100,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "11 chemin du Petit Bois",
+    "code_postal": "69130",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.771536,
+    "lon": 4.805468
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12838",
+   "page_action": "https://www.eklya.fr/bachelor-in-business-development",
    "rattachement": "rattache_probable"
   },
   {
@@ -463,6 +595,17 @@
     "moyen_an": 7300,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "13 boulevard Henri Barbusse, BP 40074",
+    "code_postal": "10901",
+    "departement": "Aube",
+    "academie": "Reims",
+    "region": "Grand Est",
+    "lat": 48.302,
+    "lon": 4.08615
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12989",
+   "page_action": "",
    "rattachement": "rattache_nomme"
   },
   {
@@ -499,6 +642,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "60 rue Dostoïevski, CS 30085",
+    "code_postal": "06902",
+    "departement": "Alpes-Maritimes",
+    "academie": "Nice",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "lat": 43.6130825,
+    "lon": 7.056544919197
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11737",
+   "page_action": "https://www.skema.edu/fr/programmes/global-bba",
    "rattachement": "rattache_probable"
   },
   {
@@ -534,6 +688,17 @@
     "moyen_an": 15000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "10 rue René Cassin, CS 31996",
+    "code_postal": "33071",
+    "departement": "Gironde",
+    "academie": "Bordeaux",
+    "region": "Nouvelle-Aquitaine",
+    "lat": 44.875974219412,
+    "lon": -0.57403564453125
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.13023",
+   "page_action": "",
    "rattachement": "hors_base"
   },
   {
@@ -569,6 +734,17 @@
     "moyen_an": 5500,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "61 avenue Gambetta, BP 527",
+    "code_postal": "82065",
+    "departement": "Tarn-et-Garonne",
+    "academie": "Toulouse",
+    "region": "Occitanie",
+    "lat": 44.0205,
+    "lon": 1.3602
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10410",
+   "page_action": "https://www.egc-occitanie.fr/programme/",
    "rattachement": "rattache_probable"
   },
   {
@@ -601,6 +777,17 @@
     "min": 71850,
     "max": 74800
    },
+   "geo": {
+    "adresse": "1 rue de la Libération",
+    "code_postal": "78351",
+    "departement": "Yvelines",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.757101189816,
+    "lon": 2.1686089038849
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10401",
+   "page_action": "https://www.hec.edu/fr/grande-ecole-masters/grande-ecole-master-management",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -636,6 +823,17 @@
     "moyen_an": 5900,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "80 rue Henri de Boissieu, BP 48",
+    "code_postal": "01000",
+    "departement": "Ain",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 46.2148,
+    "lon": 5.24367
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11716",
+   "page_action": "https://www.egc-centrest.fr/bachelor-egc-centrest/",
    "rattachement": "rattache_probable"
   },
   {
@@ -671,6 +869,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "86 rue du Sergent Blandan, CS 70148",
+    "code_postal": "54003",
+    "departement": "Meurthe-et-Moselle",
+    "academie": "Nancy-Metz",
+    "region": "Grand Est",
+    "lat": 48.674232711485,
+    "lon": 6.1708027124405
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10402",
+   "page_action": "https://www.icn-artem.com/formation/programme-grande-ecole/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -706,6 +915,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "1 rue Joseph Lakanal, BP 40348",
+    "code_postal": "49003",
+    "departement": "Maine-et-Loire",
+    "academie": "Nantes",
+    "region": "Pays de la Loire",
+    "lat": 47.4764,
+    "lon": -0.600661
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8837",
+   "page_action": "https://www.essca.eu/programmes/formation-initiale/bachelor-en-management-international/",
    "rattachement": "rattache_probable"
   },
   {
@@ -741,6 +961,17 @@
     "moyen_an": 17000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "15 rue Saint-Lambert",
+    "code_postal": "75015",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8380044,
+    "lon": 2.2912584
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8192",
+   "page_action": "https://www.tbs-education.fr/formation/grande-ecole/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -776,6 +1007,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "74-80 rue Roque de Fillol",
+    "code_postal": "92807",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.884927886418,
+    "lon": 2.244628071785
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12868",
+   "page_action": "https://www.edcparis.edu/fr/nos-programmes/master-science-msc-innovation-entrepreneuriat",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -811,6 +1053,17 @@
     "moyen_an": 7600,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "18 place Saint-Michel, CS 53802",
+    "code_postal": "80038",
+    "departement": "Somme",
+    "academie": "Amiens",
+    "region": "Hauts-de-France",
+    "lat": 49.895221866712,
+    "lon": 2.3029124736786
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12860",
+   "page_action": "https://www.esc-amiens.com/formation/mgoe.html",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -846,6 +1099,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "14 rue Claire Pauilhac, Campus de Toulouse",
+    "code_postal": "31000",
+    "departement": "Haute-Garonne",
+    "academie": "Toulouse",
+    "region": "Occitanie",
+    "lat": 43.6124,
+    "lon": 1.42901
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.4198",
+   "page_action": "https://www.isg.fr/programmes/bmi/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -881,6 +1145,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "1 parvis de la Défense, Socle de la Grande Arche",
+    "code_postal": "92800",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.8925349,
+    "lon": 2.2367939
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8838",
+   "page_action": "https://www.ieseg.fr/programmes/bachelor-international-business/",
    "rattachement": "rattache_probable"
   },
   {
@@ -913,6 +1188,17 @@
     "min": 43200,
     "max": 46500
    },
+   "geo": {
+    "adresse": "1 A chemin de Calabert, Château du Vivier",
+    "code_postal": "69130",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.7776701,
+    "lon": 4.7676586
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.13027",
+   "page_action": "",
    "rattachement": "hors_base"
   },
   {
@@ -948,6 +1234,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "2300 avenue des Moulins",
+    "code_postal": "34185",
+    "departement": "Hérault",
+    "academie": "Montpellier",
+    "region": "Occitanie",
+    "lat": 43.6215,
+    "lon": 3.83339
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.13002",
+   "page_action": "https://www.montpellier-bs.com/programmes-formations/bachelor/",
    "rattachement": "rattache_probable"
   },
   {
@@ -983,6 +1280,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "2 rue Robert d'Arbrissel, CS 76522",
+    "code_postal": "35065",
+    "departement": "Ille-et-Vilaine",
+    "academie": "Rennes",
+    "region": "Bretagne",
+    "lat": 48.127264559936,
+    "lon": -1.6900169849396
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.9645",
+   "page_action": "https://www.rennes-sb.fr/programmes/master-of-science/msc-international-negotiation-business-development/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -1018,6 +1326,17 @@
     "moyen_an": 7500,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "9 rue Charles Fourier",
+    "code_postal": "91011",
+    "departement": "Essonne",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.625122634847,
+    "lon": 2.4430686235428
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8828",
+   "page_action": "https://www.imt-bs.eu/formations/bachelor-management-nouvelles-technologies/",
    "rattachement": "rattache_probable"
   },
   {
@@ -1053,6 +1372,17 @@
     "moyen_an": 6900,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "18 place Saint-Michel, CS 53802",
+    "code_postal": "80038",
+    "departement": "Somme",
+    "academie": "Amiens",
+    "region": "Hauts-de-France",
+    "lat": 49.895221866712,
+    "lon": 2.3029124736786
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10408",
+   "page_action": "https://www.esc-amiens.com/formation/bachelor.html",
    "rattachement": "rattache_probable"
   },
   {
@@ -1088,6 +1418,17 @@
     "moyen_an": 16000,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "2 rue Robert d'Arbrissel, CS 76522",
+    "code_postal": "35065",
+    "departement": "Ille-et-Vilaine",
+    "academie": "Rennes",
+    "region": "Bretagne",
+    "lat": 48.127264559936,
+    "lon": -1.6900169849396
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11748",
+   "page_action": "https://www.rennes-sb.fr/programmes/programme-grande-ecole/programme-grande-ecole/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -1123,6 +1464,17 @@
     "moyen_an": 4400,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "25 avenue Édouard Herriot, CS 60247",
+    "code_postal": "19109",
+    "departement": "Corrèze",
+    "academie": "Limoges",
+    "region": "Nouvelle-Aquitaine",
+    "lat": 45.1545,
+    "lon": 1.53383
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11715",
+   "page_action": "https://inisup.fr/ecole-de-gestion-et-de-commerce-egc/",
    "rattachement": "rattache_probable"
   },
   {
@@ -1157,6 +1509,17 @@
     "moyen_an": 13000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "61 rue Guillaume Dupuytren",
+    "code_postal": "34090",
+    "departement": "Hérault",
+    "academie": "Montpellier",
+    "region": "Occitanie",
+    "lat": 43.6431158,
+    "lon": 3.8405667
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11694",
+   "page_action": "http://www.emlv.fr/programmes/grande-ecole/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -1192,6 +1555,17 @@
     "moyen_an": 10000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "1 rue Félix Rollet",
+    "code_postal": "69003",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.7568,
+    "lon": 4.86576
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11397",
+   "page_action": "https://www.cohl.fr/formations/dessinateur-praticien/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -1228,6 +1602,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "3 place de la berline, CS 60042",
+    "code_postal": "93285",
+    "departement": "Seine-Saint-Denis",
+    "academie": "Créteil",
+    "region": "Ile-de-France",
+    "lat": 48.91758995,
+    "lon": 2.3437053515651
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11729",
+   "page_action": "https://www.eklore-ed.com/formation/master-grande-ecole",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -1263,6 +1648,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "6 place Saint-Nizier, Campus de Lyon",
+    "code_postal": "69002",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.7647151,
+    "lon": 4.8330207449279
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.4198",
+   "page_action": "https://www.isg.fr/programmes/bmi/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -1298,6 +1694,17 @@
     "moyen_an": 8900,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "2 avenue du Château de Gerland",
+    "code_postal": "69007",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.7259,
+    "lon": 4.84435
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10663",
+   "page_action": "https://www.brassart.fr/formations/mastere-formation-animation-3d-vfx-game-art",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -1333,6 +1740,17 @@
     "moyen_an": 5700,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "45 boulevard Marcelin Berthelot",
+    "code_postal": "13200",
+    "departement": "Bouches-du-Rhône",
+    "academie": "Aix-Marseille",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "lat": 43.672442518532,
+    "lon": 4.6298468112946
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11719",
+   "page_action": "https://campus-valence.fr/les-formations-EGC/diplome-superieur-en-marketing-commerce-et-gestion",
    "rattachement": "rattache_probable"
   },
   {
@@ -1368,6 +1786,17 @@
     "moyen_an": 6200,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "Caribbean Business Center, ZCI Pointe Jarry",
+    "code_postal": "97122",
+    "departement": "Guadeloupe",
+    "academie": "Guadeloupe",
+    "region": "Guadeloupe",
+    "lat": 16.226161057538,
+    "lon": -61.55052781105
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11708",
+   "page_action": "https://www.egc-martinique.com/bachelor-egc-martinique/",
    "rattachement": "rattache_probable"
   },
   {
@@ -1403,6 +1832,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "23 rue Paul Montrochet",
+    "code_postal": "69002",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.7388209,
+    "lon": 4.8207221
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.9920",
+   "page_action": "https://www.strate.design/formation/formation-designer-bac-5-lyon",
    "rattachement": "rattache_nomme"
   },
   {
@@ -1438,6 +1878,17 @@
     "moyen_an": 9500,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "22 boulevard du Fort de Vaux",
+    "code_postal": "75848",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8926,
+    "lon": 2.30122
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11710",
+   "page_action": "https://www.iscparis.com/program/formations-etudiantes-bachelor-isc-paris/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -1470,6 +1921,17 @@
     "min": 32500,
     "max": 35700
    },
+   "geo": {
+    "adresse": "9 rue d'Athènes",
+    "code_postal": "75009",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8779896,
+    "lon": 2.3289074
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8824",
+   "page_action": "https://www.rennes-sb.fr/programmes/bachelor/bachelor-in-management/",
    "rattachement": "rattache_probable"
   },
   {
@@ -1505,6 +1967,17 @@
     "moyen_an": 5700,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "52-74 rue Barthélémy de Laffemas, BP 1023",
+    "code_postal": "26010",
+    "departement": "Drôme",
+    "academie": "Grenoble",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 44.9154,
+    "lon": 4.91371
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11719",
+   "page_action": "https://campus-valence.fr/les-formations-EGC/diplome-superieur-en-marketing-commerce-et-gestion/",
    "rattachement": "rattache_probable"
   },
   {
@@ -1540,6 +2013,17 @@
     "moyen_an": 5900,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "6 rue Anne de Bretagne, CCI campus centre",
+    "code_postal": "41000",
+    "departement": "Loir-et-Cher",
+    "academie": "Orléans-Tours",
+    "region": "Centre-Val de Loire",
+    "lat": 47.5851475,
+    "lon": 1.3335567
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12839",
+   "page_action": "https://inisup.fr/ecole-de-gestion-et-de-commerce-egc/",
    "rattachement": "rattache_probable"
   },
   {
@@ -1575,6 +2059,17 @@
     "moyen_an": 10000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "122 boulevard Victor Hugo",
+    "code_postal": "93400",
+    "departement": "Seine-Saint-Denis",
+    "academie": "Créteil",
+    "region": "Ile-de-France",
+    "lat": 48.90582,
+    "lon": 2.323687
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8842",
+   "page_action": "https://www.audencia.com/les-formations/bachelors-bba/bachelor-in-management-post-bac/presentation",
    "rattachement": "rattache_nomme"
   },
   {
@@ -1609,6 +2104,17 @@
     "moyen_an": 8500,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "12 avenue Léonard de Vinci",
+    "code_postal": "92916",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.896479110934,
+    "lon": 2.2364741563797
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.9358",
+   "page_action": "https://www.emlv.fr/programmes/bachelor-digital-international-business/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -1644,6 +2150,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "90-102 esplanade du Général de Gaulle, Coeur Défense II",
+    "code_postal": "92400",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.890825,
+    "lon": 2.2442645402149
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12113",
+   "page_action": "https://www.esce.fr/program/programme-msc",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -1679,6 +2196,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "6 rue Vandrezanne",
+    "code_postal": "75013",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.82811349743,
+    "lon": 2.355392575264
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12842",
+   "page_action": "https://neoma-bs.fr/formations/global-bba/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -1714,6 +2242,17 @@
     "moyen_an": 9100,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "47 avenue Édouard Michelin",
+    "code_postal": "37200",
+    "departement": "Indre-et-Loire",
+    "academie": "Orléans-Tours",
+    "region": "Centre-Val de Loire",
+    "lat": 47.368800647665,
+    "lon": 0.68002437866601
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11812",
+   "page_action": "https://tourisme.excelia-group.fr/ecole-formations/bachelor-management-du-tourisme-et-de-lhotellerie-bac3",
    "rattachement": "rattache_nomme"
   },
   {
@@ -1749,6 +2288,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "8 rue de Lota",
+    "code_postal": "75116",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.867297867836,
+    "lon": 2.2760152816772
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.1367",
+   "page_action": "https://www.isg.fr/programmes/grande-ecole-master/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -1784,6 +2334,17 @@
     "moyen_an": 8700,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "11 rue de la Tuilerie",
+    "code_postal": "31130",
+    "departement": "Haute-Garonne",
+    "academie": "Toulouse",
+    "region": "Occitanie",
+    "lat": 43.6109667,
+    "lon": 1.4138049
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.13010",
+   "page_action": "https://www.ecoles-idrac.com/programme/bachelor-marketing-and-business",
    "rattachement": "rattache_probable"
   },
   {
@@ -1819,6 +2380,17 @@
     "moyen_an": 8900,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "76 route de la demi-lune, La Nef des collines de l'Arches - Immeuble Etoile",
+    "code_postal": "92800",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.893368478846,
+    "lon": 2.2355085611343
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8843",
+   "page_action": "https://www.icn-artem.com/formation/bachelor-en-management/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -1855,6 +2427,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "14 rue de Ticléni",
+    "code_postal": "59651",
+    "departement": "Nord",
+    "academie": "Lille",
+    "region": "Hauts-de-France",
+    "lat": 50.610872,
+    "lon": 3.151322
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10717",
+   "page_action": "https://www.skema.edu/fr/programmes/bachelor-en-management-et-sciences-de-lingenieur",
    "rattachement": "meme_action"
   },
   {
@@ -1891,6 +2474,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "Avenue Willy Brandt",
+    "code_postal": "59777",
+    "departement": "Nord",
+    "academie": "Lille",
+    "region": "Hauts-de-France",
+    "lat": 50.636472218764,
+    "lon": 3.0759358406067
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10717",
+   "page_action": "https://www.skema.edu/fr/programmes/bachelor-en-management-et-sciences-de-lingenieur",
    "rattachement": "rattache_nomme"
   },
   {
@@ -1926,6 +2520,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "1 parvis de la Défense, Socle de la Grande Arche",
+    "code_postal": "92800",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.8925349,
+    "lon": 2.2367939
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11744",
+   "page_action": "https://www.ieseg.fr/programmes/programme-grande-ecole/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -1961,6 +2566,17 @@
     "moyen_an": 5900,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "185 bis rue Henri Champion",
+    "code_postal": "72100",
+    "departement": "Sarthe",
+    "academie": "Nantes",
+    "region": "Pays de la Loire",
+    "lat": 47.9837438,
+    "lon": 0.2347793
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12839",
+   "page_action": "https://www.egc-lemans.com/formations/bachelor-en-marketing-commerce-et-gestion/",
    "rattachement": "rattache_probable"
   },
   {
@@ -1996,6 +2612,17 @@
     "moyen_an": 5500,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "5 rue Condorcet, CCI Nord-Isère parc technologique, CS 20312",
+    "code_postal": "38093",
+    "departement": "Isère",
+    "academie": "Grenoble",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.612739562988,
+    "lon": 5.1526899337769
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11714",
+   "page_action": "",
    "rattachement": "non_departage"
   },
   {
@@ -2031,6 +2658,17 @@
     "moyen_an": 9900,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "15 rue de Cambrai",
+    "code_postal": "75019",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8942759,
+    "lon": 2.3776586
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10404",
+   "page_action": "https://www.sportsmanagementschool.fr/bachelors/bachelor-management-du-sport-3-ans",
    "rattachement": "aucune_fiche"
   },
   {
@@ -2066,6 +2704,17 @@
     "moyen_an": 9600,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "16 rue Claude Bernard",
+    "code_postal": "75005",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8398239,
+    "lon": 2.3475856
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12327",
+   "page_action": "https://www.psbedu.paris/fr/programmes/bachelor-tech-management",
    "rattachement": "rattache_nomme"
   },
   {
@@ -2101,6 +2750,17 @@
     "moyen_an": 9100,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "57 avenue du président Wilson",
+    "code_postal": "94230",
+    "departement": "Val-de-Marne",
+    "academie": "Créteil",
+    "region": "Ile-de-France",
+    "lat": 48.788414947037,
+    "lon": 2.326604744418
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11812",
+   "page_action": "https://tourisme.excelia-group.fr/ecole-formations/bachelor-management-du-tourisme-et-de-lhotellerie-bac3",
    "rattachement": "rattache_nomme"
   },
   {
@@ -2136,6 +2796,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "2 avenue de Provence, CS 23812",
+    "code_postal": "29238",
+    "departement": "Finistère",
+    "academie": "Rennes",
+    "region": "Bretagne",
+    "lat": 48.4059326,
+    "lon": -4.5209493
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12942",
+   "page_action": "https://brest-bs.com/programmes/le-master-grande-ecole/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -2171,6 +2842,17 @@
     "moyen_an": 18000,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "3 avenue Bernard Hirsch, CS 50105",
+    "code_postal": "95021",
+    "departement": "Val-d'Oise",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 49.0342,
+    "lon": 2.07688
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11691",
+   "page_action": "https://www.essec.edu/en/program/global-bba-international/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -2206,6 +2888,17 @@
     "moyen_an": 8300,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "9 avenue Pierre de Coubertin",
+    "code_postal": "75013",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8184536,
+    "lon": 2.3445566
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12516",
+   "page_action": "https://www.ebs-paris.fr/programs/business-development/",
    "rattachement": "rattache_probable"
   },
   {
@@ -2241,6 +2934,17 @@
     "moyen_an": 8500,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "20 quai Frissard",
+    "code_postal": "76600",
+    "departement": "Seine-Maritime",
+    "academie": "Normandie",
+    "region": "Normandie",
+    "lat": 49.489284092549,
+    "lon": 0.1252269744873
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11713",
+   "page_action": "https://www.em-normandie.com/programmes/bachelor-management/bachelor-en-management-en-3-ans",
    "rattachement": "rattache_probable"
   },
   {
@@ -2276,6 +2980,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "76 route de la demi-lune, La Nef des collines de l'Arches - Immeuble Etoile",
+    "code_postal": "92800",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.893368478846,
+    "lon": 2.2355085611343
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10402",
+   "page_action": "https://www.icn-artem.com/formation/programme-grande-ecole/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -2311,6 +3026,17 @@
     "moyen_an": 5700,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "30-32 rue Henri Barbusse",
+    "code_postal": "92110",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.89907820949,
+    "lon": 2.3047095537186
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11713",
+   "page_action": "https://www.em-normandie.com/programmes/bachelor-management-international/alternance",
    "rattachement": "rattache_probable"
   },
   {
@@ -2348,6 +3074,17 @@
     "moyen_an": 9000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "1 rue Xavier Grall",
+    "code_postal": "35700",
+    "departement": "Ille-et-Vilaine",
+    "academie": "Rennes",
+    "region": "Bretagne",
+    "lat": 48.1288458,
+    "lon": -1.6420827419246
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.5610",
+   "page_action": "https://esra.edu/formations/cinema-television/esra-bac-3/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -2383,6 +3120,17 @@
     "moyen_an": 13000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "47 avenue Édouard Michelin",
+    "code_postal": "37200",
+    "departement": "Indre-et-Loire",
+    "academie": "Orléans-Tours",
+    "region": "Centre-Val de Loire",
+    "lat": 47.368800647665,
+    "lon": 0.68002437866601
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10870",
+   "page_action": "https://www.excelia-group.fr/les-formations-masters-of-science-bac5",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -2418,6 +3166,17 @@
     "moyen_an": 8500,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "15 rue de Cambrai",
+    "code_postal": "75019",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8942759,
+    "lon": 2.3776586
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10902",
+   "page_action": "https://www.eslsca.fr/bachelors/bachelor-finance-advanced",
    "rattachement": "rattache_nomme"
   },
   {
@@ -2453,6 +3212,17 @@
     "moyen_an": 9600,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "1 chemin du Val Fleuri",
+    "code_postal": "06800",
+    "departement": "Alpes-Maritimes",
+    "academie": "Nice",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "lat": 43.665935516357,
+    "lon": 7.1698966026306
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12667",
+   "page_action": "",
    "rattachement": "aucune_fiche"
   },
   {
@@ -2488,6 +3258,17 @@
     "moyen_an": 5500,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "31 quai Louis Blanc",
+    "code_postal": "03100",
+    "departement": "Allier",
+    "academie": "Clermont-Ferrand",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 46.345941,
+    "lon": 2.5994477
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11716",
+   "page_action": "https://www.egc-centrest.fr/bachelor-egc-centrest/",
    "rattachement": "rattache_probable"
   },
   {
@@ -2525,6 +3306,17 @@
     "moyen_an": 9100,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "9 quai des deux Emmanuel",
+    "code_postal": "06300",
+    "departement": "Alpes-Maritimes",
+    "academie": "Nice",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "lat": 43.6973,
+    "lon": 7.2865
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.5610",
+   "page_action": "https://esra.edu/formations/esra-cinema/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -2562,6 +3354,17 @@
     "moyen_an": 9100,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "230 avenue Francis Tonner",
+    "code_postal": "06150",
+    "departement": "Alpes-Maritimes",
+    "academie": "Nice",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "lat": 43.5497822,
+    "lon": 6.9723897
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.5610",
+   "page_action": "https://esra.edu/formations/esra-cinema/",
    "rattachement": "meme_action"
   },
   {
@@ -2597,6 +3400,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "3 rue de la Digue",
+    "code_postal": "59000",
+    "departement": "Nord",
+    "academie": "Lille",
+    "region": "Hauts-de-France",
+    "lat": 50.6355,
+    "lon": 3.04491
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11744",
+   "page_action": "https://www.ieseg.fr/programmes/programme-grande-ecole/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -2632,6 +3446,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "22 boulevard du Fort de Vaux",
+    "code_postal": "75848",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8926,
+    "lon": 2.30122
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12102",
+   "page_action": "https://www.iscparis.com/program/formations-professionnelles-bba/",
    "rattachement": "rattache_probable"
   },
   {
@@ -2667,6 +3492,17 @@
     "moyen_an": 9500,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "47 rue Sergent Berthet",
+    "code_postal": "69009",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.7685487,
+    "lon": 4.8062299000001
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.374",
+   "page_action": "https://www.ecoles-idrac.com/programme/programme-grande-ecole ",
    "rattachement": "rattache_nomme"
   },
   {
@@ -2702,6 +3538,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "74-80 rue Roque de Fillol",
+    "code_postal": "92807",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.884927886418,
+    "lon": 2.244628071785
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12865",
+   "page_action": "https://www.edcparis.edu/fr/nos-programmes/master-finance-entreprise",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -2737,6 +3584,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "74-80 rue Roque de Fillol",
+    "code_postal": "92807",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.884927886418,
+    "lon": 2.244628071785
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12862",
+   "page_action": "https://www.edcparis.edu/fr/nos-programmes/master-international-business",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -2769,6 +3627,17 @@
     "min": 50000,
     "max": 95600
    },
+   "geo": {
+    "adresse": "393 promenade des Anglais, BP 3116",
+    "code_postal": "06202",
+    "departement": "Alpes-Maritimes",
+    "academie": "Nice",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "lat": 43.6693885,
+    "lon": 7.2209290693074
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.13026",
+   "page_action": "https://www.edhec.edu/fr/programmes/bba/programmes",
    "rattachement": "rattache_probable"
   },
   {
@@ -2804,6 +3673,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "2 rue Robert d'Arbrissel, CS 76522",
+    "code_postal": "35065",
+    "departement": "Ille-et-Vilaine",
+    "academie": "Rennes",
+    "region": "Bretagne",
+    "lat": 48.127264559936,
+    "lon": -1.6900169849396
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11696",
+   "page_action": "https://www.rennes-sb.fr/programmes/masters/decouvrez-masters/master-of-science-in-logistics-supply-chain-and-purchasing/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -2840,6 +3720,17 @@
     "moyen_an": 21000,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "3 avenue Bernard Hirsch, CS 50105",
+    "code_postal": "95021",
+    "departement": "Val-d'Oise",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 49.0342,
+    "lon": 2.07688
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.9347",
+   "page_action": "https://www.essec.edu/fr/pages/bsc-artificial-intelligence-data-management-sciences/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -2872,6 +3763,17 @@
     "min": 28750,
     "max": 40800
    },
+   "geo": {
+    "adresse": "144 avenue Jean Jaurès",
+    "code_postal": "69007",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.7696253,
+    "lon": 4.9494665
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10787",
+   "page_action": "https://em-lyon.com/en/student/master/master-in-finance ",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -2907,6 +3809,17 @@
     "moyen_an": 9300,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "1 rue Félix Rollet",
+    "code_postal": "69003",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.7568,
+    "lon": 4.86576
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12827",
+   "page_action": "https://www.cohl.fr/formations/dessinateur-3d/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -2942,6 +3855,17 @@
     "moyen_an": 9800,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "29 rue Sambin, BP 50608",
+    "code_postal": "21006",
+    "departement": "Côte-d'Or",
+    "academie": "Dijon",
+    "region": "Bourgogne-Franche-Comté",
+    "lat": 47.3278,
+    "lon": 5.04106
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11712",
+   "page_action": "https://www.bsb-education.com/bsb-programmes/bachelor-in-management/",
    "rattachement": "rattache_probable"
   },
   {
@@ -2975,6 +3899,17 @@
     "min": 32600,
     "max": 60400
    },
+   "geo": {
+    "adresse": "144 avenue Jean Jaurès",
+    "code_postal": "69007",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.7696253,
+    "lon": 4.9494665
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12843",
+   "page_action": "https://em-lyon.com/fr/etudiant/bachelor/global-bba",
    "rattachement": "rattache_nomme"
   },
   {
@@ -3007,6 +3942,17 @@
     "min": 24000,
     "max": 36000
    },
+   "geo": {
+    "adresse": "1 rue du Maréchal Juin, BP 215",
+    "code_postal": "76825",
+    "departement": "Seine-Maritime",
+    "academie": "Normandie",
+    "region": "Normandie",
+    "lat": 49.463054899861,
+    "lon": 1.0638982057571
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11723",
+   "page_action": "https://neoma-bs.fr/formations/bachelor-en-management-des-services/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -3039,6 +3985,17 @@
     "min": 24000,
     "max": 36000
    },
+   "geo": {
+    "adresse": "4 place des faïenciers",
+    "code_postal": "76100",
+    "departement": "Seine-Maritime",
+    "academie": "Normandie",
+    "region": "Normandie",
+    "lat": 49.43267515,
+    "lon": 1.0791865868286
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11723",
+   "page_action": "https://neoma-bs.fr/formations/bachelor-en-management-des-services/",
    "rattachement": "meme_action"
   },
   {
@@ -3076,6 +4033,17 @@
     "moyen_an": 19000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "Avenue Willy Brandt",
+    "code_postal": "59777",
+    "departement": "Nord",
+    "academie": "Lille",
+    "region": "Hauts-de-France",
+    "lat": 50.636472218764,
+    "lon": 3.0759358406067
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11746",
+   "page_action": "https://www.skema.edu/fr/programmes/programme-grande-ecole",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -3111,6 +4079,17 @@
     "moyen_an": 9600,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "2 rue Peclet, Serre numérique",
+    "code_postal": "59300",
+    "departement": "Nord",
+    "academie": "Lille",
+    "region": "Hauts-de-France",
+    "lat": 50.3722806,
+    "lon": 3.5171772
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11968",
+   "page_action": "https://rubika-edu.com/formations/animation/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -3146,6 +4125,17 @@
     "moyen_an": 10000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "16 rue Olivier de Clisson",
+    "code_postal": "85002",
+    "departement": "Vendée",
+    "academie": "Nantes",
+    "region": "Pays de la Loire",
+    "lat": 46.6570961,
+    "lon": -1.4296624
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8842",
+   "page_action": "https://www.audencia.com/les-formations/bachelors-bba/bachelor-in-management-post-bac/presentation",
    "rattachement": "rattache_nomme"
   },
   {
@@ -3181,6 +4171,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "1 rue du Maréchal Juin, BP 215",
+    "code_postal": "76825",
+    "departement": "Seine-Maritime",
+    "academie": "Normandie",
+    "region": "Normandie",
+    "lat": 49.463054899861,
+    "lon": 1.0638982057571
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12842",
+   "page_action": "https://neoma-bs.fr/formations/global-bba/",
    "rattachement": "rattache_probable"
   },
   {
@@ -3216,6 +4217,17 @@
     "moyen_an": 9600,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "16 rue Claude Bernard",
+    "code_postal": "75005",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8398239,
+    "lon": 2.3475856
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8826",
+   "page_action": "https://www.psbedu.paris/fr/programmes/programme-bachelor-trois-ans",
    "rattachement": "non_departage"
   },
   {
@@ -3251,6 +4263,17 @@
     "moyen_an": 8900,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "86 rue du Sergent Blandan, CS 70148",
+    "code_postal": "54003",
+    "departement": "Meurthe-et-Moselle",
+    "academie": "Nancy-Metz",
+    "region": "Grand Est",
+    "lat": 48.674232711485,
+    "lon": 6.1708027124405
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8843",
+   "page_action": "https://www.icn-artem.com/formation/bachelor-en-management/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -3286,6 +4309,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "4 boulevard Carabacel",
+    "code_postal": "06000",
+    "departement": "Alpes-Maritimes",
+    "academie": "Nice",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "lat": 43.7035,
+    "lon": 7.27766
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12846",
+   "page_action": "https://www.ipag.edu/programme-grande-ecole-main-track?tab=onglet1",
    "rattachement": "rattache_nomme"
   },
   {
@@ -3322,6 +4356,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "122 boulevard Victor Hugo",
+    "code_postal": "93400",
+    "departement": "Seine-Saint-Denis",
+    "academie": "Créteil",
+    "region": "Ile-de-France",
+    "lat": 48.90582,
+    "lon": 2.323687
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12833",
+   "page_action": "https://www.audencia.com/les-formations/bachelors-bba/global-bba/presentation",
    "rattachement": "rattache_probable"
   },
   {
@@ -3359,6 +4404,17 @@
     "moyen_an": 19000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "60 rue Dostoïevski, CS 30085",
+    "code_postal": "06902",
+    "departement": "Alpes-Maritimes",
+    "academie": "Nice",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "lat": 43.6130825,
+    "lon": 7.056544919197
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11728",
+   "page_action": "https://www.skema.edu/fr/programmes/master-science-msc",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -3394,6 +4450,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "24 rue Jeanne d'Arc",
+    "code_postal": "45000",
+    "departement": "Loiret",
+    "academie": "Orléans-Tours",
+    "region": "Centre-Val de Loire",
+    "lat": 47.9016,
+    "lon": 1.90596
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12854",
+   "page_action": "https://www.iscparis.com/program/formations-etudiantes-master-grande-ecole/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -3429,6 +4496,17 @@
     "moyen_an": 5400,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "17 boulevard de Châteaudun",
+    "code_postal": "45000",
+    "departement": "Loiret",
+    "academie": "Orléans-Tours",
+    "region": "Centre-Val de Loire",
+    "lat": 47.907173,
+    "lon": 1.890606
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.9794",
+   "page_action": "https://communication.excelia-group.fr/formations/de-bac-bac5/bachelor-communication-et-strategies-digitales-bac3",
    "rattachement": "aucune_fiche"
   },
   {
@@ -3464,6 +4542,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "178 cours du Médoc",
+    "code_postal": "33300",
+    "departement": "Gironde",
+    "academie": "Bordeaux",
+    "region": "Nouvelle-Aquitaine",
+    "lat": 44.864042138717,
+    "lon": -0.57377205178839
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.4198",
+   "page_action": "https://www.isg.fr/programmes/bmi/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -3496,6 +4585,17 @@
     "min": 13850,
     "max": 22000
    },
+   "geo": {
+    "adresse": "24 rue Jeanne d'Arc",
+    "code_postal": "45000",
+    "departement": "Loiret",
+    "academie": "Orléans-Tours",
+    "region": "Centre-Val de Loire",
+    "lat": 47.9016,
+    "lon": 1.90596
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12871",
+   "page_action": "https://www.iscparis.com/program/formations-professionnelles-master-of-science",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -3531,6 +4631,17 @@
     "moyen_an": 5900,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "183 avenue Jean Lolive",
+    "code_postal": "93500",
+    "departement": "Seine-Saint-Denis",
+    "academie": "Créteil",
+    "region": "Ile-de-France",
+    "lat": 48.8932948,
+    "lon": 2.4138167
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10405",
+   "page_action": "https://www.grenoble-em.com/formations/bachelor-management",
    "rattachement": "aucune_fiche"
   },
   {
@@ -3568,6 +4679,17 @@
     "moyen_an": 8700,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "9 quai des deux Emmanuel",
+    "code_postal": "06300",
+    "departement": "Alpes-Maritimes",
+    "academie": "Nice",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "lat": 43.6973,
+    "lon": 7.2865
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.4076",
+   "page_action": "https://esra.edu/formations/esra-animation/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -3605,6 +4727,17 @@
     "moyen_an": 8700,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "230 avenue Francis Tonner",
+    "code_postal": "06150",
+    "departement": "Alpes-Maritimes",
+    "academie": "Nice",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "lat": 43.5497822,
+    "lon": 6.9723897
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.4076",
+   "page_action": "https://esra.edu/formations/esra-animation/",
    "rattachement": "meme_action"
   },
   {
@@ -3640,6 +4773,17 @@
     "moyen_an": 8000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "1 rue Adolphe Bobierre",
+    "code_postal": "44300",
+    "departement": "Loire-Atlantique",
+    "academie": "Nantes",
+    "region": "Pays de la Loire",
+    "lat": 47.2185067,
+    "lon": -1.562161
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10663",
+   "page_action": "https://www.brassart.fr/formations/mastere-formation-animation-3d-vfx-game-art",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -3675,6 +4819,17 @@
     "moyen_an": 3900,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "86 rue de l'Exode, BP 396",
+    "code_postal": "50006",
+    "departement": "Manche",
+    "academie": "Normandie",
+    "region": "Normandie",
+    "lat": 49.1103,
+    "lon": -1.0908
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11718",
+   "page_action": "https://egcnormandie.fr/formation_programme/",
    "rattachement": "rattache_probable"
   },
   {
@@ -3710,6 +4865,17 @@
     "moyen_an": 8700,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "11 rue du Tour de l'eau",
+    "code_postal": "38400",
+    "departement": "Isère",
+    "academie": "Grenoble",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.1875984,
+    "lon": 5.7779635
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.13010",
+   "page_action": "https://www.ecoles-idrac.com/programme/bachelor-marketing-and-business",
    "rattachement": "non_departage"
   },
   {
@@ -3745,6 +4911,17 @@
     "moyen_an": 9700,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "47 avenue Édouard Michelin",
+    "code_postal": "37200",
+    "departement": "Indre-et-Loire",
+    "academie": "Orléans-Tours",
+    "region": "Centre-Val de Loire",
+    "lat": 47.368800647665,
+    "lon": 0.68002437866601
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11711",
+   "page_action": "https://www.excelia-group.fr/nos-formations/excelia-business-school/bachelor-business-bac3",
    "rattachement": "rattache_nomme"
   },
   {
@@ -3780,6 +4957,17 @@
     "moyen_an": 9300,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "30-32 avenue de la République",
+    "code_postal": "94800",
+    "departement": "Val-de-Marne",
+    "academie": "Créteil",
+    "region": "Ile-de-France",
+    "lat": 48.7886,
+    "lon": 2.36402
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8245",
+   "page_action": "https://www.efrei.fr/formation/master-international-communication-management/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -3815,6 +5003,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "2 rue Robert d'Arbrissel, CS 76522",
+    "code_postal": "35065",
+    "departement": "Ille-et-Vilaine",
+    "academie": "Rennes",
+    "region": "Bretagne",
+    "lat": 48.127264559936,
+    "lon": -1.6900169849396
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10847",
+   "page_action": "https://www.rennes-sb.fr/programmes/masters/decouvrez-masters/master-of-science-in-financial-data-intelligence/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -3850,6 +5049,17 @@
     "moyen_an": 13000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "16 rue Claude Bernard",
+    "code_postal": "75005",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8398239,
+    "lon": 2.3475856
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12845",
+   "page_action": "https://www.psbedu.paris/fr/programmes/programme-grande-ecole",
    "rattachement": "rattache_nomme"
   },
   {
@@ -3888,6 +5098,17 @@
     "moyen_an": 6600,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "1 parvis de la Défense",
+    "code_postal": "92800",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.892483,
+    "lon": 2.236005
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11821",
+   "page_action": "https://www.ascencia-business-school.com/formations/commerce-vente/bachelor-developpement-commercial/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -3920,6 +5141,17 @@
     "min": 53800,
     "max": 62700
    },
+   "geo": {
+    "adresse": "1 parvis des Écoles, Les Arts décoratifs Maison de la créativité",
+    "code_postal": "83000",
+    "departement": "Var",
+    "academie": "Nice",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "lat": 43.128376,
+    "lon": 5.926784
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.1733",
+   "page_action": "https://www.ecolecamondo.fr/content/uploads/2023/09/230925-camondo-brochures-23-med-1-1.pdf",
    "rattachement": "rattache_nomme"
   },
   {
@@ -3955,6 +5187,17 @@
     "moyen_an": 7900,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "3 rue Armand Moisant",
+    "code_postal": "75015",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8424072,
+    "lon": 2.317612
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12840",
+   "page_action": "https://www.supdev.fr/formation/bachelor/marketing-vente-et-gestion-egc",
    "rattachement": "rattache_nomme"
   },
   {
@@ -3990,6 +5233,17 @@
     "moyen_an": 9700,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "102 rue de Coureilles",
+    "code_postal": "17024",
+    "departement": "Charente-Maritime",
+    "academie": "Poitiers",
+    "region": "Nouvelle-Aquitaine",
+    "lat": 46.140876,
+    "lon": -1.156282
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11711",
+   "page_action": "https://www.excelia-group.fr/nos-formations/excelia-business-school/bachelor-business-bac3",
    "rattachement": "rattache_nomme"
   },
   {
@@ -4025,6 +5279,17 @@
     "moyen_an": 9600,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "70 impasse des Damiers",
+    "code_postal": "92400",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.8953328,
+    "lon": 2.2561602
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12221",
+   "page_action": "https://www.esgf.com/bachelor-finance",
    "rattachement": "rattache_nomme"
   },
   {
@@ -4060,6 +5325,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "23 avenue Marcel Pagnol",
+    "code_postal": "13090",
+    "departement": "Bouches-du-Rhône",
+    "academie": "Aix-Marseille",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "lat": 43.514862,
+    "lon": 5.432177
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8837",
+   "page_action": "https://www.essca.eu/programmes/formation-initiale/bachelor-en-management-international/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -4092,6 +5368,17 @@
     "min": 52050,
     "max": 54000
    },
+   "geo": {
+    "adresse": "8 route de la Jonelière, Atlantic Campus, BP 31222",
+    "code_postal": "44312",
+    "departement": "Loire-Atlantique",
+    "academie": "Nantes",
+    "region": "Pays de la Loire",
+    "lat": 47.2468,
+    "lon": -1.55272
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.1540",
+   "page_action": "https://www.audencia.com/les-formations/programme-grande-ecole",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -4124,6 +5411,17 @@
     "min": 21800,
     "max": 25800
    },
+   "geo": {
+    "adresse": "3 rue de la Digue",
+    "code_postal": "59000",
+    "departement": "Nord",
+    "academie": "Lille",
+    "region": "Hauts-de-France",
+    "lat": 50.6355,
+    "lon": 3.04491
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11726",
+   "page_action": "https://www.ieseg.fr/programmes/masters-specialises/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -4159,6 +5457,17 @@
     "moyen_an": 17000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "680 cours de la Libération, Domaine de Raba",
+    "code_postal": "33405",
+    "departement": "Gironde",
+    "academie": "Bordeaux",
+    "region": "Nouvelle-Aquitaine",
+    "lat": 44.796424046437,
+    "lon": -0.60096502304077
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8199",
+   "page_action": "https://etudiant.kedge.edu/programmes/grande-ecole",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -4191,6 +5500,17 @@
     "min": 52000,
     "max": 54000
    },
+   "geo": {
+    "adresse": "1 A chemin de Calabert, Château du Vivier",
+    "code_postal": "69130",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.7776701,
+    "lon": 4.7676586
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.13029",
+   "page_action": "https://www.institutlyfe.com/niveau/bachelors/bachelor-management-international-de-lhotellerie/",
    "rattachement": "hors_base"
   },
   {
@@ -4226,6 +5546,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "12 rue Pierre Sémard",
+    "code_postal": "38000",
+    "departement": "Isère",
+    "academie": "Grenoble",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.190248893033,
+    "lon": 5.7131427526474
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12863",
+   "page_action": "https://www.grenoble-em.com/formations/msc-management-in-international-business-mib-1",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -4261,6 +5592,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "30 rue de l'Abbé Grégoire",
+    "code_postal": "75006",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8473913,
+    "lon": 2.3255263
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.13031",
+   "page_action": "",
    "rattachement": "hors_base"
   },
   {
@@ -4296,6 +5638,17 @@
     "moyen_an": 7300,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "32 chemin du Vieux Chêne",
+    "code_postal": "38240",
+    "departement": "Isère",
+    "academie": "Grenoble",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.2097,
+    "lon": 5.79884
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11439",
+   "page_action": "https://www.eklore-ed.com/fr/formation/bachelor-marketing-business",
    "rattachement": "rattache_probable"
   },
   {
@@ -4331,6 +5684,17 @@
     "moyen_an": 9800,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "99 rue du Professeur Beauvisage",
+    "code_postal": "69008",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.730418,
+    "lon": 4.8708599
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11712",
+   "page_action": "https://www.bsb-education.com/bsb-programmes/bachelor-in-management/",
    "rattachement": "non_departage"
   },
   {
@@ -4366,6 +5730,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "30-32 rue Henri Barbusse",
+    "code_postal": "92110",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.89907820949,
+    "lon": 2.3047095537186
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11692",
+   "page_action": "https://www.em-normandie.com/programmes/bba-bachelor-business-administration",
    "rattachement": "rattache_probable"
   },
   {
@@ -4401,6 +5776,17 @@
     "moyen_an": 18000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "59 rue Pierre Taittinger, BP 302",
+    "code_postal": "51061",
+    "departement": "Marne",
+    "academie": "Reims",
+    "region": "Grand Est",
+    "lat": 49.239,
+    "lon": 4.0030782
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.9154",
+   "page_action": "https://neoma-bs.fr/formations/programme-grande-ecole/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -4438,6 +5824,17 @@
     "moyen_an": 9300,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "135 avenue Félix Faure",
+    "code_postal": "75015",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8376,
+    "lon": 2.28001
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.4076",
+   "page_action": "https://www.esra.edu/formations/esra-animation/esra-bac-3-ecole-film-animation",
    "rattachement": "rattache_nomme"
   },
   {
@@ -4470,6 +5867,17 @@
     "min": 22800,
     "max": 31000
    },
+   "geo": {
+    "adresse": "73 boulevard Saint-Marcel",
+    "code_postal": "75013",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.837308,
+    "lon": 2.35345
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12985",
+   "page_action": "https://www.gobelins.fr/cinema-animation/formations/master-concepteur-realisateur-films-animation",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -4505,6 +5913,17 @@
     "moyen_an": 17000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "20 boulevard Lascrosses, BP 7010",
+    "code_postal": "31068",
+    "departement": "Haute-Garonne",
+    "academie": "Toulouse",
+    "region": "Occitanie",
+    "lat": 43.6097715,
+    "lon": 1.4318310048077
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8192",
+   "page_action": "https://www.tbs-education.fr/formation/grande-ecole/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -4540,6 +5959,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "183 avenue Jean Lolive",
+    "code_postal": "93500",
+    "departement": "Seine-Saint-Denis",
+    "academie": "Créteil",
+    "region": "Ile-de-France",
+    "lat": 48.8932948,
+    "lon": 2.4138167
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12866",
+   "page_action": "https://www.grenoble-em.com/formations/msc-finance-and-investment-banking-1",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -4575,6 +6005,17 @@
     "moyen_an": 13000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "37 quai de Grenelle, Campus Eiffel",
+    "code_postal": "75015",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8520256,
+    "lon": 2.2859175
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11693",
+   "page_action": "https://www.inseec.com/programmes-inseec/grande-ecole/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -4607,6 +6048,17 @@
     "min": 19500,
     "max": 33500
    },
+   "geo": {
+    "adresse": "59 rue Pierre Taittinger, BP 302",
+    "code_postal": "51061",
+    "departement": "Marne",
+    "academie": "Reims",
+    "region": "Grand Est",
+    "lat": 49.239,
+    "lon": 4.0030782
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.9155",
+   "page_action": "https://neoma-bs.fr/masters-of-science-msc",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -4642,6 +6094,17 @@
     "moyen_an": 8100,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "1 bis rue de Tenremonde",
+    "code_postal": "59000",
+    "departement": "Nord",
+    "academie": "Lille",
+    "region": "Hauts-de-France",
+    "lat": 50.6367682,
+    "lon": 3.0574694
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10663",
+   "page_action": "",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -4674,6 +6137,17 @@
     "min": 0,
     "max": 8000
    },
+   "geo": {
+    "adresse": "50 rue Gauthier de Châtillon",
+    "code_postal": "59046",
+    "departement": "Nord",
+    "academie": "Lille",
+    "region": "Hauts-de-France",
+    "lat": 50.629,
+    "lon": 3.06418
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8465",
+   "page_action": "https://esj-lille.fr/diplome-generaliste-niveau-master/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -4709,6 +6183,17 @@
     "moyen_an": 1500,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "3 rue du Docteur Fréry",
+    "code_postal": "90000",
+    "departement": "Territoire-de-Belfort",
+    "academie": "Besançon",
+    "region": "Bourgogne-Franche-Comté",
+    "lat": 47.6403,
+    "lon": 6.86085
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10790",
+   "page_action": "https://www.esta-groupe.fr/actualites/item/lancement-officiel-du-bachelor-commerce-techniques-et-innovation.html",
    "rattachement": "rattache_nomme"
   },
   {
@@ -4744,6 +6229,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "4 boulevard Trudaine",
+    "code_postal": "63000",
+    "departement": "Puy-de-Dôme",
+    "academie": "Clermont-Ferrand",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.7781276,
+    "lon": 3.0909208098222
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12857",
+   "page_action": "https://www.clermont-sb.fr/programme/master-grande-ecole/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -4779,6 +6275,17 @@
     "moyen_an": 15000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "99 rue du Professeur Beauvisage",
+    "code_postal": "69008",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.730418,
+    "lon": 4.8708599
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11747",
+   "page_action": "https://www.bsb-education.com/bsb-programmes/master-grande-ecole/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -4814,6 +6321,17 @@
     "moyen_an": 16000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "393 promenade des Anglais, BP 3116",
+    "code_postal": "06202",
+    "departement": "Alpes-Maritimes",
+    "academie": "Nice",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "lat": 43.6693885,
+    "lon": 7.2209290693074
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11736",
+   "page_action": "https://www.edhec.edu/en/programmes/masters-degree/msc-finance",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -4849,6 +6367,17 @@
     "moyen_an": 8200,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "40 avenue de Pont-Cher",
+    "code_postal": "37200",
+    "departement": "Indre-et-Loire",
+    "academie": "Orléans-Tours",
+    "region": "Centre-Val de Loire",
+    "lat": 47.3652,
+    "lon": 0.705058
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10663",
+   "page_action": "https://www.brassart.fr/formations/bachelor-formation-animation-3d-vfx",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -4884,6 +6413,17 @@
     "moyen_an": 8600,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "105 avenue de Genève, Bâtiment Geneviève Bellevue",
+    "code_postal": "74000",
+    "departement": "Haute-Savoie",
+    "academie": "Grenoble",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.8949,
+    "lon": 6.10938
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10663",
+   "page_action": "https://www.brassart.fr/formations/mastere-formation-animation-3d-vfx-game-art",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -4919,6 +6459,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "9 rue d'Athènes",
+    "code_postal": "75009",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8779896,
+    "lon": 2.3289074
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11733",
+   "page_action": "https://www.rennes-sb.fr/programmes/master-of-science/msc-international-finance/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -4955,6 +6506,17 @@
     "moyen_an": 15000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "144 avenue Jean Jaurès",
+    "code_postal": "69007",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.7696253,
+    "lon": 4.9494665
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10735",
+   "page_action": "https://em-lyon.com/fr/etudiant/bachelor/bsc-data-science",
    "rattachement": "rattache_nomme"
   },
   {
@@ -4987,6 +6549,17 @@
     "min": 19500,
     "max": 33500
    },
+   "geo": {
+    "adresse": "1 rue du Maréchal Juin, BP 215",
+    "code_postal": "76825",
+    "departement": "Seine-Maritime",
+    "academie": "Normandie",
+    "region": "Normandie",
+    "lat": 49.463054899861,
+    "lon": 1.0638982057571
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.9155",
+   "page_action": "https://neoma-bs.fr/masters-of-science-msc",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -5022,6 +6595,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "6 place Saint-Nizier, Campus de Lyon",
+    "code_postal": "69002",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.7647151,
+    "lon": 4.8330207449279
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10508",
+   "page_action": "https://www.isg.fr/programmes/msc-mba/msc-management-gestion-projet/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -5058,6 +6642,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "25 rue de l'Université",
+    "code_postal": "69007",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.750632469181,
+    "lon": 4.8399388790131
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12847",
+   "page_action": "https://www.esce.fr/program/programme-grande-ecole-grade-de-master-2/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -5090,6 +6685,17 @@
     "min": 48600,
     "max": 68580
    },
+   "geo": {
+    "adresse": "8 avenue de la Porte de Champerret",
+    "code_postal": "75017",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.886428,
+    "lon": 2.2855627
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.9151",
+   "page_action": "https://escp.eu/programmes/master-in-management",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -5125,6 +6731,17 @@
     "moyen_an": 9500,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "128 quai de Jemmapes",
+    "code_postal": "75010",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8758339,
+    "lon": 2.3646317
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.13009",
+   "page_action": "https://istec.fr/programmes/bachelor-management/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -5160,6 +6777,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "59 rue Pierre Taittinger, BP 302",
+    "code_postal": "51061",
+    "departement": "Marne",
+    "academie": "Reims",
+    "region": "Grand Est",
+    "lat": 49.239,
+    "lon": 4.0030782
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12844",
+   "page_action": "https://neoma-bs.fr/formations/tema/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -5195,6 +6823,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "178 cours du Médoc",
+    "code_postal": "33300",
+    "departement": "Gironde",
+    "academie": "Bordeaux",
+    "region": "Nouvelle-Aquitaine",
+    "lat": 44.864042138717,
+    "lon": -0.57377205178839
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10508",
+   "page_action": "https://www.isg.fr/programmes/msc-mba/msc-management-gestion-projet/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -5230,6 +6869,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "23 rue de la Haye, Immeuble Le Twins, CS 80045",
+    "code_postal": "67013",
+    "departement": "Bas-Rhin",
+    "academie": "Strasbourg",
+    "region": "Grand Est",
+    "lat": 48.612012151987,
+    "lon": 7.704484462738
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8624",
+   "page_action": "https://www.essca.eu/programmes/formation-initiale/programme-grande-ecole/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -5266,6 +6916,17 @@
     "moyen_an": 8700,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "217 avenue Pierre Brossolette, CS 20710",
+    "code_postal": "10002",
+    "departement": "Aube",
+    "academie": "Reims",
+    "region": "Grand Est",
+    "lat": 48.284392316884,
+    "lon": 4.0796077251434
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11794",
+   "page_action": "https://www.scbs-education.com/catalogue-formations/bachelor-en-management",
    "rattachement": "rattache_probable"
   },
   {
@@ -5301,6 +6962,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "8 rue de Lota",
+    "code_postal": "75116",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.867297867836,
+    "lon": 2.2760152816772
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.4198",
+   "page_action": "https://www.isg.fr/programmes/bmi/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -5336,6 +7008,17 @@
     "moyen_an": 16000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "2300 avenue des Moulins",
+    "code_postal": "34185",
+    "departement": "Hérault",
+    "academie": "Montpellier",
+    "region": "Occitanie",
+    "lat": 43.6215,
+    "lon": 3.83339
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12878",
+   "page_action": "https://www.mbs-education.com/programmes-formations/pge-grande-ecole/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -5371,6 +7054,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "23 avenue Marcel Pagnol",
+    "code_postal": "13090",
+    "departement": "Bouches-du-Rhône",
+    "academie": "Aix-Marseille",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "lat": 43.514862,
+    "lon": 5.432177
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8624",
+   "page_action": "https://www.essca.eu/programmes/formation-initiale/programme-grande-ecole/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -5406,6 +7100,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "60 boulevard de la Liberté, Campus de Lille",
+    "code_postal": "59000",
+    "departement": "Nord",
+    "academie": "Lille",
+    "region": "Hauts-de-France",
+    "lat": 50.6343,
+    "lon": 3.05684
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10508",
+   "page_action": "https://www.isg.fr/programmes/msc-mba/msc-management-gestion-projet/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -5441,6 +7146,17 @@
     "moyen_an": 4900,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "90 rue Victor Guichard, L'Amphi",
+    "code_postal": "89100",
+    "departement": "Yonne",
+    "academie": "Dijon",
+    "region": "Bourgogne-Franche-Comté",
+    "lat": 48.2093305,
+    "lon": 3.2857374
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8796",
+   "page_action": "https://egc-bs.fr/programme/preparer-un-bachelor-vise/",
    "rattachement": "rattache_probable"
   },
   {
@@ -5476,6 +7192,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "47 avenue Édouard Michelin",
+    "code_postal": "37200",
+    "departement": "Indre-et-Loire",
+    "academie": "Orléans-Tours",
+    "region": "Centre-Val de Loire",
+    "lat": 47.368800647665,
+    "lon": 0.68002437866601
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.9153",
+   "page_action": "https://www.excelia-group.fr/nos-formations/excelia-business-school/Master-Grande-Ecole-bac5",
    "rattachement": "rattache_nomme"
   },
   {
@@ -5508,6 +7235,17 @@
     "min": 19500,
     "max": 25650
    },
+   "geo": {
+    "adresse": "20 boulevard Lascrosses, BP 7010",
+    "code_postal": "31068",
+    "departement": "Haute-Garonne",
+    "academie": "Toulouse",
+    "region": "Occitanie",
+    "lat": 43.6097715,
+    "lon": 1.4318310048077
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10794",
+   "page_action": "https://www.tbs-education.com/programs/master-of-science-programs/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -5543,6 +7281,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "15 rue Saint-Lambert",
+    "code_postal": "75015",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8380044,
+    "lon": 2.2912584
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12836",
+   "page_action": "https://www.tbs-education.fr/formation/bachelor/",
    "rattachement": "rattache_probable"
   },
   {
@@ -5578,6 +7327,17 @@
     "moyen_an": 15000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "34 quai d'Austerlitz",
+    "code_postal": "75013",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8407663,
+    "lon": 2.3700676170402
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11845",
+   "page_action": "http://www.ifmparis.fr/fr/programmes/diplomant-certifiant-qualifiant/bachelor-fashion-design",
    "rattachement": "rattache_nomme"
   },
   {
@@ -5610,6 +7370,17 @@
     "min": 13500,
     "max": 17100
    },
+   "geo": {
+    "adresse": "9 rue Charles Fourier",
+    "code_postal": "91011",
+    "departement": "Essonne",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.625122634847,
+    "lon": 2.4430686235428
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12849",
+   "page_action": "https://www.imt-bs.eu/formations/programme-grande-ecole/programme/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -5642,6 +7413,17 @@
     "min": 19400,
     "max": 29800
    },
+   "geo": {
+    "adresse": "122 boulevard Victor Hugo",
+    "code_postal": "93400",
+    "departement": "Seine-Saint-Denis",
+    "academie": "Créteil",
+    "region": "Ile-de-France",
+    "lat": 48.90582,
+    "lon": 2.323687
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12864",
+   "page_action": "https://www.audencia.com/les-formations/formations-post-bac3-a-post-bac5/msc",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -5677,6 +7459,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "57 avenue du président Wilson",
+    "code_postal": "94230",
+    "departement": "Val-de-Marne",
+    "academie": "Créteil",
+    "region": "Ile-de-France",
+    "lat": 48.788414947037,
+    "lon": 2.326604744418
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8821",
+   "page_action": "https://www.excelia-group.fr/nos-formations/excelia-business-school/bba-international-bac4",
    "rattachement": "rattache_probable"
   },
   {
@@ -5712,6 +7505,17 @@
     "moyen_an": 19000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "1 rue de la Libération",
+    "code_postal": "78351",
+    "departement": "Yvelines",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.757101189816,
+    "lon": 2.1686089038849
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11739",
+   "page_action": "https://www.hec.edu/fr/grande-ecole-masters/programmes-masters/master-strategic-management",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -5747,6 +7551,17 @@
     "moyen_an": 18000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "1 rue du Maréchal Juin, BP 215",
+    "code_postal": "76825",
+    "departement": "Seine-Maritime",
+    "academie": "Normandie",
+    "region": "Normandie",
+    "lat": 49.463054899861,
+    "lon": 1.0638982057571
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.9154",
+   "page_action": "https://neoma-bs.fr/formations/programme-grande-ecole/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -5782,6 +7597,17 @@
     "moyen_an": 13000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "1 parvis des Écoles, CS 30599",
+    "code_postal": "83041",
+    "departement": "Var",
+    "academie": "Nice",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "lat": 43.128284944294,
+    "lon": 5.9273761510849
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12867",
+   "page_action": "https://etudiant.kedge.edu/programmes/ingenieur-affaires",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -5817,6 +7643,17 @@
     "moyen_an": 13000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "Quai de Bacalan, Hangar 18 et 19",
+    "code_postal": "33070",
+    "departement": "Gironde",
+    "academie": "Bordeaux",
+    "region": "Nouvelle-Aquitaine",
+    "lat": 44.858557286323,
+    "lon": -0.55692315101624
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11693",
+   "page_action": "https://www.inseec.com/programmes-inseec/grande-ecole/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -5852,6 +7689,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "3 rue de la Digue",
+    "code_postal": "59000",
+    "departement": "Nord",
+    "academie": "Lille",
+    "region": "Hauts-de-France",
+    "lat": 50.6355,
+    "lon": 3.04491
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8838",
+   "page_action": "http://www.ieseg.fr/programmes/bachelor-international-business/",
    "rattachement": "rattache_probable"
   },
   {
@@ -5887,6 +7735,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "1 rue du Maréchal Juin, BP 215",
+    "code_postal": "76825",
+    "departement": "Seine-Maritime",
+    "academie": "Normandie",
+    "region": "Normandie",
+    "lat": 49.463054899861,
+    "lon": 1.0638982057571
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12844",
+   "page_action": "https://neoma-bs.fr/formations/tema/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -5922,6 +7781,17 @@
     "moyen_an": 22000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "1 rue de la Libération",
+    "code_postal": "78351",
+    "departement": "Yvelines",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.757101189816,
+    "lon": 2.1686089038849
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11725",
+   "page_action": "https://www.hec.edu/fr/grande-ecole-masters/programmes-masters/master-international-finance",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -5960,6 +7830,17 @@
     "moyen_an": 6600,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "23 place Wicklow",
+    "code_postal": "78180",
+    "departement": "Yvelines",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.78871,
+    "lon": 2.044678
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11821",
+   "page_action": "https://www.ascencia-business-school.com/formations/commerce-vente/bachelor-developpement-commercial/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -5990,6 +7871,17 @@
     "annee_tarif": null,
     "statut": "non_publie"
    },
+   "geo": {
+    "adresse": "12 rue Belgrand",
+    "code_postal": "92300",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.89862823486,
+    "lon": 2.29309940338
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12748",
+   "page_action": "",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -6025,6 +7917,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "55 quai Alphonse le Gallo",
+    "code_postal": "92513",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.8401,
+    "lon": 2.22464
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8624",
+   "page_action": "https://www.essca.eu/programmes/formation-initiale/programme-grande-ecole/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -6060,6 +7963,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "74-80 rue Roque de Fillol",
+    "code_postal": "92807",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.884927886418,
+    "lon": 2.244628071785
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.379",
+   "page_action": "https://www.edcparis.edu/fr/nos-programmes/programme-grande-ecole",
    "rattachement": "rattache_nomme"
   },
   {
@@ -6092,6 +8006,17 @@
     "min": 17300,
     "max": 26400
    },
+   "geo": {
+    "adresse": "99 rue du Professeur Beauvisage",
+    "code_postal": "69008",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.730418,
+    "lon": 4.8708599
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12182",
+   "page_action": "https://www.bsb-education.com/fr/formation/bachelor-in-media-culture-communication",
    "rattachement": "non_departage"
   },
   {
@@ -6128,6 +8053,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "217 avenue Pierre Brossolette",
+    "code_postal": "10000",
+    "departement": "Aube",
+    "academie": "Reims",
+    "region": "Grand Est",
+    "lat": 48.2837,
+    "lon": 4.07876
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.1278",
+   "page_action": "https://ecolesuperieuretourisme.fr/programme-grande-ecole-innovation-in-tourism",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -6163,6 +8099,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "57 avenue du président Wilson",
+    "code_postal": "94230",
+    "departement": "Val-de-Marne",
+    "academie": "Créteil",
+    "region": "Ile-de-France",
+    "lat": 48.788414947037,
+    "lon": 2.326604744418
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.9153",
+   "page_action": "https://www.excelia-group.fr/nos-formations/excelia-business-school/Master-Grande-Ecole-bac5",
    "rattachement": "rattache_nomme"
   },
   {
@@ -6198,6 +8145,17 @@
     "moyen_an": 9600,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "2 rue Peclet, Serre numérique",
+    "code_postal": "59300",
+    "departement": "Nord",
+    "academie": "Lille",
+    "region": "Hauts-de-France",
+    "lat": 50.3722806,
+    "lon": 3.5171772
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.9564",
+   "page_action": "https://rubika-edu.com/formations/jeuxvideo/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -6230,6 +8188,17 @@
     "min": 27700,
     "max": 30100
    },
+   "geo": {
+    "adresse": "680 cours de la Libération, Domaine de Raba",
+    "code_postal": "33405",
+    "departement": "Gironde",
+    "academie": "Bordeaux",
+    "region": "Nouvelle-Aquitaine",
+    "lat": 44.796424046437,
+    "lon": -0.60096502304077
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10883",
+   "page_action": "https://etudiant.kedge.edu/programmes/eamd",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -6262,6 +8231,17 @@
     "min": 17200,
     "max": 27200
    },
+   "geo": {
+    "adresse": "98 rue Didot",
+    "code_postal": "75014",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8272675,
+    "lon": 2.3143236
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12869",
+   "page_action": "https://www.mbs-education.com/programmes-formations/programmes-master-of-science/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -6297,6 +8277,17 @@
     "moyen_an": 17000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "Rue Antoine Bourdelle, Domaine de Luminy, BP 921",
+    "code_postal": "13288",
+    "departement": "Bouches-du-Rhône",
+    "academie": "Aix-Marseille",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "lat": 43.232353197727,
+    "lon": 5.4341554641724
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8199",
+   "page_action": "https://etudiant.kedge.edu/programmes/grande-ecole",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -6332,6 +8323,17 @@
     "moyen_an": 22000,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "3 avenue Bernard Hirsch, CS 50105",
+    "code_postal": "95021",
+    "departement": "Val-d'Oise",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 49.0342,
+    "lon": 2.07688
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11731",
+   "page_action": "https://www.essec.edu/fr/pages/mim-master-in-management/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -6367,6 +8369,17 @@
     "moyen_an": 5900,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "12 rue Pierre Sémard",
+    "code_postal": "38000",
+    "departement": "Isère",
+    "academie": "Grenoble",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.190248893033,
+    "lon": 5.7131427526474
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10405",
+   "page_action": "https://www.grenoble-em.com/formations/bachelor-management",
    "rattachement": "rattache_nomme"
   },
   {
@@ -6402,6 +8415,17 @@
     "moyen_an": 6500,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "58 rue de l'hôpital militaire",
+    "code_postal": "59000",
+    "departement": "Nord",
+    "academie": "Lille",
+    "region": "Hauts-de-France",
+    "lat": 50.6350047,
+    "lon": 3.0604237
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12837",
+   "page_action": "https://egc-lille.com/bac3-diplome-superieur-en-marketing-commerce-et-gestion/",
    "rattachement": "rattache_probable"
   },
   {
@@ -6438,6 +8462,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "90-102 esplanade du Général de Gaulle, Coeur Défense II",
+    "code_postal": "92400",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.890825,
+    "lon": 2.2442645402149
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12847",
+   "page_action": "https://www.esce.fr/program/programme-grande-ecole-grade-de-master-2/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -6473,6 +8508,17 @@
     "moyen_an": 13000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "25 rue de l'Université, Bâtiment New Deal",
+    "code_postal": "69007",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.751276295404,
+    "lon": 4.8402124643326
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11693",
+   "page_action": "https://www.inseec.com/programmes-inseec/grande-ecole/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -6508,6 +8554,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "266 boulevard Raspail",
+    "code_postal": "75014",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.837,
+    "lon": 2.33118
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.1733",
+   "page_action": "",
    "rattachement": "rattache_nomme"
   },
   {
@@ -6543,6 +8600,17 @@
     "moyen_an": 8700,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "47 rue Sergent Berthet",
+    "code_postal": "69009",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.7685487,
+    "lon": 4.8062299000001
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.13010",
+   "page_action": "https://www.ecoles-idrac.com/programme/bachelor-marketing-and-business",
    "rattachement": "rattache_probable"
   },
   {
@@ -6578,6 +8646,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "73 avenue Thiers",
+    "code_postal": "33100",
+    "departement": "Gironde",
+    "academie": "Bordeaux",
+    "region": "Nouvelle-Aquitaine",
+    "lat": 44.8427724,
+    "lon": -0.5553608
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12748",
+   "page_action": "",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -6614,6 +8693,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "61 avenue de la Forêt Noire",
+    "code_postal": "67085",
+    "departement": "Bas-Rhin",
+    "academie": "Strasbourg",
+    "region": "Grand Est",
+    "lat": 48.5829503,
+    "lon": 7.7728654
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12848",
+   "page_action": "https://www.em-strasbourg.com/fr/etudiant/formations/programme-grande-ecole",
    "rattachement": "rattache_nomme"
   },
   {
@@ -6649,6 +8739,17 @@
     "moyen_an": 5500,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "15 bis boulevard Président Bertrand, La fabrique",
+    "code_postal": "43000",
+    "departement": "Haute-Loire",
+    "academie": "Clermont-Ferrand",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.036155309023,
+    "lon": 3.884031721214
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10410",
+   "page_action": "https://egc-bs.fr/programme",
    "rattachement": "rattache_probable"
   },
   {
@@ -6684,6 +8785,17 @@
     "moyen_an": 13000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "57 avenue du président Wilson",
+    "code_postal": "94230",
+    "departement": "Val-de-Marne",
+    "academie": "Créteil",
+    "region": "Ile-de-France",
+    "lat": 48.788414947037,
+    "lon": 2.326604744418
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10870",
+   "page_action": "https://www.excelia-group.fr/les-formations-masters-of-science-bac5",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -6719,6 +8831,17 @@
     "moyen_an": 5400,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "102 rue de Coureilles",
+    "code_postal": "17024",
+    "departement": "Charente-Maritime",
+    "academie": "Poitiers",
+    "region": "Nouvelle-Aquitaine",
+    "lat": 46.140876,
+    "lon": -1.156282
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.9794",
+   "page_action": "https://communication.excelia-group.fr/formations/de-bac-bac5/bachelor-communication-et-strategies-digitales-bac3",
    "rattachement": "aucune_fiche"
   },
   {
@@ -6754,6 +8877,17 @@
     "moyen_an": 8100,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "26 boulevard du Président Wilson, Immeuble L'Avancée",
+    "code_postal": "67000",
+    "departement": "Bas-Rhin",
+    "academie": "Strasbourg",
+    "region": "Grand Est",
+    "lat": 48.5875809,
+    "lon": 7.7393298
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10663",
+   "page_action": "https://www.brassart.fr/formations/mastere-formation-animation-3d-vfx-game-art",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -6789,6 +8923,17 @@
     "moyen_an": 5000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "76 route de la demi-lune, La Nef des collines de l'Arches - Immeuble Etoile",
+    "code_postal": "92800",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.893368478846,
+    "lon": 2.2355085611343
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12128",
+   "page_action": "https://www.icn-artem.com/formation/international-bba/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -6821,6 +8966,17 @@
     "min": 32500,
     "max": 35700
    },
+   "geo": {
+    "adresse": "2 rue Robert d'Arbrissel, CS 76522",
+    "code_postal": "35065",
+    "departement": "Ille-et-Vilaine",
+    "academie": "Rennes",
+    "region": "Bretagne",
+    "lat": 48.127264559936,
+    "lon": -1.6900169849396
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8824",
+   "page_action": "https://www.rennes-sb.fr/programmes/bachelor/bachelor-in-management/",
    "rattachement": "rattache_probable"
   },
   {
@@ -6856,6 +9012,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "2 avenue de Mercure, Écoparc 1",
+    "code_postal": "31130",
+    "departement": "Haute-Garonne",
+    "academie": "Toulouse",
+    "region": "Occitanie",
+    "lat": 43.5783,
+    "lon": 1.51164
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12836",
+   "page_action": "https://www.tbs-education.fr/formation/bachelor/",
    "rattachement": "rattache_probable"
   },
   {
@@ -6891,6 +9058,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "86 rue du Sergent Blandan, CS 70148",
+    "code_postal": "54003",
+    "departement": "Meurthe-et-Moselle",
+    "academie": "Nancy-Metz",
+    "region": "Grand Est",
+    "lat": 48.674232711485,
+    "lon": 6.1708027124405
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12870",
+   "page_action": "",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -6928,6 +9106,17 @@
     "moyen_an": 19000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "Avenue Willy Brandt",
+    "code_postal": "59777",
+    "departement": "Nord",
+    "academie": "Lille",
+    "region": "Hauts-de-France",
+    "lat": 50.636472218764,
+    "lon": 3.0759358406067
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11728",
+   "page_action": "https://www.skema.edu/fr/programmes/master-science-msc",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -6964,6 +9153,17 @@
     "moyen_an": 8500,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "61 avenue de la Forêt Noire",
+    "code_postal": "67085",
+    "departement": "Bas-Rhin",
+    "academie": "Strasbourg",
+    "region": "Grand Est",
+    "lat": 48.5829503,
+    "lon": 7.7728654
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12835",
+   "page_action": "https://www.em-strasbourg.com/fr/etudiant/formations/bachelor-affaires-internationales",
    "rattachement": "rattache_nomme"
   },
   {
@@ -6996,6 +9196,17 @@
     "min": 26000,
     "max": 38400
    },
+   "geo": {
+    "adresse": "1 rue de la Libération",
+    "code_postal": "78351",
+    "departement": "Yvelines",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.757101189816,
+    "lon": 2.1686089038849
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10603",
+   "page_action": "https://www.hec.edu/fr/grande-ecole-masters/programmes-masters/master-science-data-science-ai-business-x-hec",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -7028,6 +9239,17 @@
     "min": 9000,
     "max": 26000
    },
+   "geo": {
+    "adresse": "10 avenue Thiers",
+    "code_postal": "06000",
+    "departement": "Alpes-Maritimes",
+    "academie": "Nice",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "lat": 43.7266566,
+    "lon": 7.2710901
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.13010",
+   "page_action": "https://www.ecoles-idrac.com/programme/bachelor-marketing-and-business",
    "rattachement": "rattache_probable"
   },
   {
@@ -7063,6 +9285,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "186 route de Grenade, Campus IGS",
+    "code_postal": "31700",
+    "departement": "Haute-Garonne",
+    "academie": "Toulouse",
+    "region": "Occitanie",
+    "lat": 43.6438,
+    "lon": 1.38671
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11727",
+   "page_action": "https://www.icd-ecoles.com/programme/diplome-vise-bac5",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -7098,6 +9331,17 @@
     "moyen_an": 20000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "8 avenue de la Porte de Champerret",
+    "code_postal": "75017",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.886428,
+    "lon": 2.2855627
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8822",
+   "page_action": "https://escp.eu/programmes/bachelor-in-management-BSc",
    "rattachement": "rattache_nomme"
   },
   {
@@ -7133,6 +9377,17 @@
     "moyen_an": 10000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "74-80 rue Roque de Fillol",
+    "code_postal": "92807",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.884927886418,
+    "lon": 2.244628071785
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10404",
+   "page_action": "https://www.edcparis.edu/fr/nos-programmes/bachelor-en-management",
    "rattachement": "rattache_probable"
   },
   {
@@ -7169,6 +9424,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "Avenue Willy Brandt",
+    "code_postal": "59777",
+    "departement": "Nord",
+    "academie": "Lille",
+    "region": "Hauts-de-France",
+    "lat": 50.636472218764,
+    "lon": 3.0759358406067
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11737",
+   "page_action": "https://www.skema.edu/fr/programmes/global-bba",
    "rattachement": "rattache_nomme"
   },
   {
@@ -7204,6 +9470,17 @@
     "moyen_an": 8700,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "114 rue Lucien Faure",
+    "code_postal": "33300",
+    "departement": "Gironde",
+    "academie": "Bordeaux",
+    "region": "Nouvelle-Aquitaine",
+    "lat": 44.8652,
+    "lon": -0.559983
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.13010",
+   "page_action": "https://www.ecoles-idrac.com/programme/bachelor-marketing-and-business",
    "rattachement": "rattache_probable"
   },
   {
@@ -7239,6 +9516,17 @@
     "moyen_an": 8700,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "499 rue de la Croix Verte, Parc Euromédecine",
+    "code_postal": "34090",
+    "departement": "Hérault",
+    "academie": "Montpellier",
+    "region": "Occitanie",
+    "lat": 43.6481,
+    "lon": 3.83899
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.13010",
+   "page_action": "https://www.ecoles-idrac.com/programme/bachelor-marketing-and-business",
    "rattachement": "rattache_probable"
   },
   {
@@ -7271,6 +9559,17 @@
     "min": 28750,
     "max": 38500
    },
+   "geo": {
+    "adresse": "15 boulevard Diderot",
+    "code_postal": "75012",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.845644350667,
+    "lon": 2.3712927103043
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10788",
+   "page_action": "https://em-lyon.com/fr/programmes-master",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -7306,6 +9605,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "15 rue Lamoricière, Campus de Nantes",
+    "code_postal": "44000",
+    "departement": "Loire-Atlantique",
+    "academie": "Nantes",
+    "region": "Pays de la Loire",
+    "lat": 47.2113,
+    "lon": -1.56571
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.4198",
+   "page_action": "https://www.isg.fr/programmes/bmi/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -7341,6 +9651,17 @@
     "moyen_an": 9100,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "50 rue du Gond",
+    "code_postal": "16000",
+    "departement": "Charente",
+    "academie": "Poitiers",
+    "region": "Nouvelle-Aquitaine",
+    "lat": 45.658459,
+    "lon": 0.1613193
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11397",
+   "page_action": "",
    "rattachement": "aucune_fiche"
   },
   {
@@ -7376,6 +9697,17 @@
     "moyen_an": 5400,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "47 avenue Édouard Michelin",
+    "code_postal": "37200",
+    "departement": "Indre-et-Loire",
+    "academie": "Orléans-Tours",
+    "region": "Centre-Val de Loire",
+    "lat": 47.368800647665,
+    "lon": 0.68002437866601
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.9794",
+   "page_action": "https://communication.excelia-group.fr/formations/de-bac-bac5/bachelor-communication-et-strategies-digitales-bac3",
    "rattachement": "aucune_fiche"
   },
   {
@@ -7411,6 +9743,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "2 rue Robert d'Arbrissel, CS 76522",
+    "code_postal": "35065",
+    "departement": "Ille-et-Vilaine",
+    "academie": "Rennes",
+    "region": "Bretagne",
+    "lat": 48.127264559936,
+    "lon": -1.6900169849396
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11733",
+   "page_action": "https://www.rennes-sb.fr/programmes/master-of-science/msc-international-finance/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -7446,6 +9789,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "6 rue Vandrezanne",
+    "code_postal": "75013",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.82811349743,
+    "lon": 2.355392575264
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12844",
+   "page_action": "https://neoma-bs.fr/formations/tema/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -7478,6 +9832,17 @@
     "min": 19500,
     "max": 33500
    },
+   "geo": {
+    "adresse": "6 rue Vandrezanne",
+    "code_postal": "75013",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.82811349743,
+    "lon": 2.355392575264
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.9155",
+   "page_action": "https://neoma-bs.fr/masters-of-science-msc",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -7513,6 +9878,17 @@
     "moyen_an": 9200,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "10 place des Archives, Campus Saint-Paul",
+    "code_postal": "69288",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.7473,
+    "lon": 4.82555
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8832",
+   "page_action": "https://www.esdes.fr/accueil/programmes/tous-les-programmes/bachelor-in-business-bac-3/",
    "rattachement": "rattache_probable"
   },
   {
@@ -7548,6 +9924,17 @@
     "moyen_an": 9000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "12 rue Alexandre Parodi",
+    "code_postal": "75010",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8798,
+    "lon": 2.36572
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8830",
+   "page_action": "https://www.icd-ecoles.com/formation/bachelor-icd",
    "rattachement": "rattache_nomme"
   },
   {
@@ -7583,6 +9970,17 @@
     "moyen_an": 16000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "1 rue de la Libération",
+    "code_postal": "78351",
+    "departement": "Yvelines",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.757101189816,
+    "lon": 2.1686089038849
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11738",
+   "page_action": "https://www.hec.edu/fr/grande-ecole-masters/programmes-masters/master-marketing",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -7618,6 +10016,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "Rue Antoine Bourdelle, Domaine de Luminy, BP 921",
+    "code_postal": "13288",
+    "departement": "Bouches-du-Rhône",
+    "academie": "Aix-Marseille",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "lat": 43.232353197727,
+    "lon": 5.4341554641724
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10399",
+   "page_action": "https://etudiant.kedge.edu/programmes/ibba",
    "rattachement": "rattache_nomme"
   },
   {
@@ -7653,6 +10062,17 @@
     "moyen_an": 4800,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "35 quai André Citroën",
+    "code_postal": "75015",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8473123,
+    "lon": 2.2794065
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12429",
+   "page_action": "",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -7688,6 +10108,17 @@
     "moyen_an": 5500,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "78 avenue d'Azereix, Site Purple Campus",
+    "code_postal": "65000",
+    "departement": "Hautes-Pyrénées",
+    "academie": "Toulouse",
+    "region": "Occitanie",
+    "lat": 43.2230177,
+    "lon": 0.0509906
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10410",
+   "page_action": "https://www.egc-occitanie.fr/programme/",
    "rattachement": "rattache_probable"
   },
   {
@@ -7723,6 +10154,17 @@
     "moyen_an": 17000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "12 rue Pierre Sémard",
+    "code_postal": "38000",
+    "departement": "Isère",
+    "academie": "Grenoble",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.190248893033,
+    "lon": 5.7131427526474
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10720",
+   "page_action": "https://www.grenoble-em.com/programme-grande-ecole",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -7758,6 +10200,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "12 rue Pierre Sémard",
+    "code_postal": "38000",
+    "departement": "Isère",
+    "academie": "Grenoble",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.190248893033,
+    "lon": 5.7131427526474
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10723",
+   "page_action": "https://www.grenoble-em.com/formations/international-bba-1",
    "rattachement": "rattache_probable"
   },
   {
@@ -7793,6 +10246,17 @@
     "moyen_an": 9100,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "2 rue Yvan Audouard, CS 60004",
+    "code_postal": "13637",
+    "departement": "Bouches-du-Rhône",
+    "academie": "Aix-Marseille",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "lat": 43.6731,
+    "lon": 4.63983
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10663",
+   "page_action": "",
    "rattachement": "rattache_nomme"
   },
   {
@@ -7830,6 +10294,17 @@
     "moyen_an": 9700,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "135 avenue Félix Faure",
+    "code_postal": "75015",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8376,
+    "lon": 2.28001
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.5547",
+   "page_action": "https://esra.edu/formations/esra-son/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -7865,6 +10340,17 @@
     "moyen_an": 15000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "2 rue de Brest",
+    "code_postal": "35000",
+    "departement": "Ille-et-Vilaine",
+    "academie": "Rennes",
+    "region": "Bretagne",
+    "lat": 48.1124206,
+    "lon": -1.6877652
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.13023",
+   "page_action": "https://www.ferrandi-paris.com/fr/entrepreneuriat/bachelor-arts-culinaires-et-entrepreneuriat",
    "rattachement": "hors_base"
   },
   {
@@ -7897,6 +10383,17 @@
     "min": 21800,
     "max": 25800
    },
+   "geo": {
+    "adresse": "1 parvis de la Défense, Socle de la Grande Arche",
+    "code_postal": "92800",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.8925349,
+    "lon": 2.2367939
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11726",
+   "page_action": "https://www.ieseg.fr/programmes/masters-specialises/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -7932,6 +10429,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "23 rue de la Haye, Immeuble Le Twins, CS 80045",
+    "code_postal": "67013",
+    "departement": "Bas-Rhin",
+    "academie": "Strasbourg",
+    "region": "Grand Est",
+    "lat": 48.612012151987,
+    "lon": 7.704484462738
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8837",
+   "page_action": "https://www.essca.eu/programmes/formation-initiale/bachelor-en-management-international/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -7967,6 +10475,17 @@
     "moyen_an": 1800,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "2 rue de l'industrie, PAE Degrad des Cannes",
+    "code_postal": "97354",
+    "departement": "Guyane",
+    "academie": "Guyane",
+    "region": "Guyane",
+    "lat": 4.8682568,
+    "lon": -52.2778756
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8798",
+   "page_action": "https://www.egc-guyane.fr/le-bachelor/",
    "rattachement": "rattache_probable"
   },
   {
@@ -8002,6 +10521,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "12 rue Alexandre Parodi",
+    "code_postal": "75010",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8798,
+    "lon": 2.36572
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11727",
+   "page_action": "https://www.icd-ecoles.com/programme/diplome-vise-bac5",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -8037,6 +10567,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "10-12 rue du Théâtre",
+    "code_postal": "75015",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8502314,
+    "lon": 2.2846529
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12846",
+   "page_action": "https://www.ipag.edu/programme-grande-ecole-main-track?tab=onglet1",
    "rattachement": "rattache_nomme"
   },
   {
@@ -8072,6 +10613,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "2 rue de Brest",
+    "code_postal": "35000",
+    "departement": "Ille-et-Vilaine",
+    "academie": "Rennes",
+    "region": "Bretagne",
+    "lat": 48.1124206,
+    "lon": -1.6877652
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.13031",
+   "page_action": "https://www.ferrandi-paris.com/fr/hospitality-management/bachelor-management-hotelier-restauration",
    "rattachement": "hors_base"
   },
   {
@@ -8107,6 +10659,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "1 rue Joseph Lakanal, BP 40348",
+    "code_postal": "49003",
+    "departement": "Maine-et-Loire",
+    "academie": "Nantes",
+    "region": "Pays de la Loire",
+    "lat": 47.4764,
+    "lon": -0.600661
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8624",
+   "page_action": "https://www.essca.eu/programmes/formation-initiale/programme-grande-ecole/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -8142,6 +10705,17 @@
     "moyen_an": 26000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "3 rue Joliot-Curie, Plateau de Moulon",
+    "code_postal": "91192",
+    "departement": "Essonne",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.6965,
+    "lon": 2.13457
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.13000",
+   "page_action": "https://www.centralesupelec.fr/fr/msc-industry-transformation-management",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -8177,6 +10751,17 @@
     "moyen_an": 5700,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "12 rue Gabriel de Kerveguen",
+    "code_postal": "97495",
+    "departement": "La Réunion",
+    "academie": "La Réunion",
+    "region": "La Réunion",
+    "lat": -20.8910177,
+    "lon": 55.4965775
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11717",
+   "page_action": "https://www.egc-reunion.re/programme-bachelor-egc/programme-pedagogique/",
    "rattachement": "rattache_probable"
   },
   {
@@ -8212,6 +10797,17 @@
     "moyen_an": 9200,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "231 rue de la Garenne",
+    "code_postal": "92000",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.8996027,
+    "lon": 2.2278339
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12446",
+   "page_action": "https://igensia-rh.com/formations/post-bac/bachelor-vise-rh-et-transformation-digitale",
    "rattachement": "aucune_fiche"
   },
   {
@@ -8247,6 +10843,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "183 avenue Jean Lolive",
+    "code_postal": "93500",
+    "departement": "Seine-Saint-Denis",
+    "academie": "Créteil",
+    "region": "Ile-de-France",
+    "lat": 48.8932948,
+    "lon": 2.4138167
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12863",
+   "page_action": "https://www.grenoble-em.com/formations/msc-management-in-international-business-mib-1",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -8285,6 +10892,17 @@
     "moyen_an": 6600,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "98 allée des Champs-Élysées, Ascencia Business school - Evry",
+    "code_postal": "91080",
+    "departement": "Essonne",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.6301219,
+    "lon": 2.4242683
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11821",
+   "page_action": "https://www.ascencia-business-school.com/formations/commerce-vente/bachelor-developpement-commercial/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -8320,6 +10938,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "128 quai de Jemmapes",
+    "code_postal": "75010",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8758339,
+    "lon": 2.3646317
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12855",
+   "page_action": "https://istec.fr/programmes/programme-grande-ecole/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -8355,6 +10984,17 @@
     "moyen_an": 8700,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "16 boulevard Général De Gaulle",
+    "code_postal": "44200",
+    "departement": "Loire-Atlantique",
+    "academie": "Nantes",
+    "region": "Pays de la Loire",
+    "lat": 47.2084,
+    "lon": -1.54055
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.13010",
+   "page_action": "https://www.ecoles-idrac.com/programme/bachelor-marketing-and-business",
    "rattachement": "rattache_probable"
   },
   {
@@ -8390,6 +11030,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "76 route de la demi-lune, La Nef des collines de l'Arches - Immeuble Etoile",
+    "code_postal": "92800",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.893368478846,
+    "lon": 2.2355085611343
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12870",
+   "page_action": "",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -8425,6 +11076,17 @@
     "moyen_an": 8100,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "300 avenue Nina Simone",
+    "code_postal": "34000",
+    "departement": "Hérault",
+    "academie": "Montpellier",
+    "region": "Occitanie",
+    "lat": 43.6005923,
+    "lon": 3.9121304
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10663",
+   "page_action": "https://www.brassart.fr/formations/mastere-formation-animation-3d-vfx-game-art",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -8460,6 +11122,17 @@
     "moyen_an": 18000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "34 quai d'Austerlitz",
+    "code_postal": "75013",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8407663,
+    "lon": 2.3700676170402
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12996",
+   "page_action": "https://www.ifmparis.fr/en/programs/degree-certificate/msc-fashion-luxury",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -8495,6 +11168,17 @@
     "moyen_an": 17000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "183 avenue Jean Lolive",
+    "code_postal": "93500",
+    "departement": "Seine-Saint-Denis",
+    "academie": "Créteil",
+    "region": "Ile-de-France",
+    "lat": 48.8932948,
+    "lon": 2.4138167
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10720",
+   "page_action": "https://www.grenoble-em.com/programme-grande-ecole",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -8530,6 +11214,17 @@
     "moyen_an": 16000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "Rue du docteur Schweitzer, CS 60319",
+    "code_postal": "60203",
+    "departement": "Oise",
+    "academie": "Amiens",
+    "region": "Hauts-de-France",
+    "lat": 49.3999,
+    "lon": 2.79993
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.13026",
+   "page_action": "https://www.utc.fr/formations/bachelor-ingenierie-digitale-et-management-idm/",
    "rattachement": "rattache_probable"
   },
   {
@@ -8565,6 +11260,17 @@
     "moyen_an": 8300,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "13 rue Scipion",
+    "code_postal": "75005",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8386056,
+    "lon": 2.3534087
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10663",
+   "page_action": "",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -8600,6 +11306,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "102 rue de Coureilles",
+    "code_postal": "17024",
+    "departement": "Charente-Maritime",
+    "academie": "Poitiers",
+    "region": "Nouvelle-Aquitaine",
+    "lat": 46.140876,
+    "lon": -1.156282
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.9153",
+   "page_action": "https://www.excelia-group.fr/nos-formations/excelia-business-school/Master-Grande-Ecole-bac5",
    "rattachement": "rattache_nomme"
   },
   {
@@ -8635,6 +11352,17 @@
     "moyen_an": 8100,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "159-161 rue Guillaume Leblanc",
+    "code_postal": "33300",
+    "departement": "Gironde",
+    "academie": "Bordeaux",
+    "region": "Nouvelle-Aquitaine",
+    "lat": 44.8577749,
+    "lon": -0.5600641
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10663",
+   "page_action": "https://www.brassart.fr/formations/mastere-formation-animation-3d-vfx-game-art",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -8667,6 +11395,17 @@
     "min": 13850,
     "max": 22000
    },
+   "geo": {
+    "adresse": "22 boulevard du Fort de Vaux",
+    "code_postal": "75848",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8926,
+    "lon": 2.30122
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12871",
+   "page_action": "https://www.iscparis.com/program/formations-professionnelles-master-of-science",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -8702,6 +11441,17 @@
     "moyen_an": 9000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "25 rue de la cité",
+    "code_postal": "74000",
+    "departement": "Haute-Savoie",
+    "academie": "Grenoble",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.8920577,
+    "lon": 6.1188646
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8832",
+   "page_action": "https://www.esdes.fr/accueil/programmes/tous-les-programmes/bachelor-in-business-bac-3-esdes-a-annecy/",
    "rattachement": "rattache_probable"
   },
   {
@@ -8737,6 +11487,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "34 quai d'Austerlitz",
+    "code_postal": "75013",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8407663,
+    "lon": 2.3700676170402
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.4077",
+   "page_action": "https://www.ifmparis.fr/en/programs/degree-certificate/master-of-arts-in-fashion-design",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -8772,6 +11533,17 @@
     "moyen_an": 9500,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "2 rue Peclet, Serre numérique",
+    "code_postal": "59300",
+    "departement": "Nord",
+    "academie": "Lille",
+    "region": "Hauts-de-France",
+    "lat": 50.3722806,
+    "lon": 3.5171772
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12203",
+   "page_action": "https://rubika-edu.com/formations/design/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -8807,6 +11579,17 @@
     "moyen_an": 13000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "102 rue de Coureilles",
+    "code_postal": "17024",
+    "departement": "Charente-Maritime",
+    "academie": "Poitiers",
+    "region": "Nouvelle-Aquitaine",
+    "lat": 46.140876,
+    "lon": -1.156282
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10870",
+   "page_action": "https://www.excelia-group.fr/les-formations-masters-of-science-bac5",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -8840,6 +11623,17 @@
     "min": 30000,
     "max": 30500
    },
+   "geo": {
+    "adresse": "13 boulevard Henri Barbusse, BP 40074",
+    "code_postal": "10901",
+    "departement": "Aube",
+    "academie": "Reims",
+    "region": "Grand Est",
+    "lat": 48.302,
+    "lon": 4.08615
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11965",
+   "page_action": "",
    "rattachement": "rattache_probable"
   },
   {
@@ -8875,6 +11669,17 @@
     "moyen_an": 19000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "1 rue de la Libération",
+    "code_postal": "78351",
+    "departement": "Yvelines",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.757101189816,
+    "lon": 2.1686089038849
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11732",
+   "page_action": "https://www.hec.edu/fr/grande-ecole-masters/programmes-masters/master-economics-finance",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -8910,6 +11715,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "22 boulevard du Fort de Vaux",
+    "code_postal": "75848",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8926,
+    "lon": 2.30122
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12854",
+   "page_action": "https://www.iscparis.com/program/formations-etudiantes-master-grande-ecole/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -8945,6 +11761,17 @@
     "moyen_an": 8100,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "25 avenue Henri Poncet",
+    "code_postal": "13090",
+    "departement": "Bouches-du-Rhône",
+    "academie": "Aix-Marseille",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "lat": 43.4938,
+    "lon": 5.34766
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10663",
+   "page_action": "https://www.brassart.fr/formations/mastere-formation-animation-3d-vfx-game-art",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -8980,6 +11807,17 @@
     "moyen_an": 8200,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "13 rue Antoine Cavelier",
+    "code_postal": "14000",
+    "departement": "Calvados",
+    "academie": "Normandie",
+    "region": "Normandie",
+    "lat": 49.2048,
+    "lon": -0.359297
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10663",
+   "page_action": "",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -9015,6 +11853,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "9 rue d'Athènes",
+    "code_postal": "75009",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8779896,
+    "lon": 2.3289074
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11740",
+   "page_action": "https://www.rennes-sb.fr/programmes/masters/decouvrez-masters/master-of-science-in-digital-marketing-management/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -9047,6 +11896,17 @@
     "min": 30140,
     "max": 43830
    },
+   "geo": {
+    "adresse": "3 avenue Bernard Hirsch, CS 50105",
+    "code_postal": "95021",
+    "departement": "Val-d'Oise",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 49.0342,
+    "lon": 2.07688
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12278",
+   "page_action": "https://www.essec.edu/en/program/master-in-finance/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -9082,6 +11942,17 @@
     "moyen_an": 16000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "1 rue de la Libération",
+    "code_postal": "78351",
+    "departement": "Yvelines",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.757101189816,
+    "lon": 2.1686089038849
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11734",
+   "page_action": "https://www.hec.edu/fr/grande-ecole-masters/programmes-masters/master-sustainability-and-social-innovation",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -9117,6 +11988,17 @@
     "moyen_an": 7900,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "51 boulevard de la Paix, ZA Bel Air",
+    "code_postal": "78100",
+    "departement": "Yvelines",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.89568305,
+    "lon": 2.071496922724
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12840",
+   "page_action": "https://www.supdev.fr/formation/bachelor/marketing-vente-et-gestion-egc",
    "rattachement": "rattache_nomme"
   },
   {
@@ -9152,6 +12034,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "9 avenue Pierre de Coubertin",
+    "code_postal": "75013",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8184536,
+    "lon": 2.3445566
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12851",
+   "page_action": "https://www.ebs-paris.fr/programs/grande-ecole/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -9184,6 +12077,17 @@
     "min": 17500,
     "max": 33000
    },
+   "geo": {
+    "adresse": "3 rue Armand Moisant",
+    "code_postal": "75015",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8424072,
+    "lon": 2.317612
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.13000",
+   "page_action": "https://escp.eu/programmes/specialised-masters-MSc",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -9219,6 +12123,17 @@
     "moyen_an": 5300,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "30-32 rue Henri Barbusse",
+    "code_postal": "92110",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.89907820949,
+    "lon": 2.3047095537186
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10400",
+   "page_action": "https://www.em-normandie.com/programmes/msc-two-year-programme",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -9251,6 +12166,17 @@
     "min": 17000,
     "max": 25500
    },
+   "geo": {
+    "adresse": "4 boulevard Trudaine",
+    "code_postal": "63000",
+    "departement": "Puy-de-Dôme",
+    "academie": "Clermont-Ferrand",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.7781276,
+    "lon": 3.0909208098222
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.13003",
+   "page_action": "https://www.clermont-sb.fr/programme/bachelor-en-management-international/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -9287,6 +12213,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "217 avenue Pierre Brossolette, CS 20710",
+    "code_postal": "10002",
+    "departement": "Aube",
+    "academie": "Reims",
+    "region": "Grand Est",
+    "lat": 48.284392316884,
+    "lon": 4.0796077251434
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.1278",
+   "page_action": "https://www.scbs-education.com/catalogue-formations/programme-grande-ecole",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -9322,6 +12259,17 @@
     "moyen_an": 8600,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "61 boulevard de la prairie au duc",
+    "code_postal": "44200",
+    "departement": "Loire-Atlantique",
+    "academie": "Nantes",
+    "region": "Pays de la Loire",
+    "lat": 47.2043141,
+    "lon": -1.5631279
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12667",
+   "page_action": "https://lecolededesign.com/fr/formations/jintegre-une-formation-post-bac/integrer-le-diplome-de-design-bac-5",
    "rattachement": "rattache_probable"
   },
   {
@@ -9357,6 +12305,17 @@
     "moyen_an": 8800,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "17 rue du Tour de l'Eau",
+    "code_postal": "38400",
+    "departement": "Isère",
+    "academie": "Grenoble",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.1871068,
+    "lon": 5.7745013
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10663",
+   "page_action": "https://www.brassart.fr/formations/mastere-formation-animation-3d-vfx-game-art",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -9392,6 +12351,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "9 rue Claude Bloch",
+    "code_postal": "14052",
+    "departement": "Calvados",
+    "academie": "Normandie",
+    "region": "Normandie",
+    "lat": 49.2108,
+    "lon": -0.356719
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11745",
+   "page_action": "https://www.em-normandie.com/programmes/programme-grande-ecole",
    "rattachement": "rattache_nomme"
   },
   {
@@ -9429,6 +12399,17 @@
     "moyen_an": 9100,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "9 quai des deux Emmanuel",
+    "code_postal": "06300",
+    "departement": "Alpes-Maritimes",
+    "academie": "Nice",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "lat": 43.6973,
+    "lon": 7.2865
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.5547",
+   "page_action": "https://esra.edu/formations/esra-son/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -9464,6 +12445,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "8 rue de Lota",
+    "code_postal": "75116",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.867297867836,
+    "lon": 2.2760152816772
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10508",
+   "page_action": "https://www.isg.fr/programmes/msc-mba/msc-management-gestion-projet/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -9496,6 +12488,17 @@
     "min": 17200,
     "max": 27200
    },
+   "geo": {
+    "adresse": "2300 avenue des Moulins",
+    "code_postal": "34185",
+    "departement": "Hérault",
+    "academie": "Montpellier",
+    "region": "Occitanie",
+    "lat": 43.6215,
+    "lon": 3.83339
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12869",
+   "page_action": "https://www.mbs-education.com/programmes-formations/programmes-master-of-science/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -9531,6 +12534,17 @@
     "moyen_an": 20000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "144 avenue Jean Jaurès",
+    "code_postal": "69007",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.7696253,
+    "lon": 4.9494665
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.9224",
+   "page_action": "https://em-lyon.com/fr/programme-grande-ecole-pge",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -9566,6 +12580,17 @@
     "moyen_an": 9700,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "135 avenue Félix Faure",
+    "code_postal": "75015",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8376,
+    "lon": 2.28001
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.9930",
+   "page_action": "https://esra.edu/formations/cinema-television/dhec-bac-5/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -9601,6 +12626,17 @@
     "moyen_an": 6800,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "210 rue du Faubourg Saint-Antoine",
+    "code_postal": "75012",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8496901,
+    "lon": 2.3862108
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8466",
+   "page_action": "https://www.cfjparis.com/fr/formation/le-diplome/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -9635,6 +12671,17 @@
     "moyen_an": 13000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "12 avenue Léonard de Vinci",
+    "code_postal": "92916",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.896479110934,
+    "lon": 2.2364741563797
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11694",
+   "page_action": "http://www.emlv.fr/programmes/grande-ecole/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -9670,6 +12717,17 @@
     "moyen_an": 9700,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "17 boulevard de Châteaudun",
+    "code_postal": "45000",
+    "departement": "Loiret",
+    "academie": "Orléans-Tours",
+    "region": "Centre-Val de Loire",
+    "lat": 47.907173,
+    "lon": 1.890606
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11711",
+   "page_action": "https://www.excelia-group.fr/nos-formations/excelia-business-school/bachelor-business-bac3",
    "rattachement": "rattache_nomme"
   },
   {
@@ -9705,6 +12763,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "24 avenue Gustave Delory, CS 50411",
+    "code_postal": "59057",
+    "departement": "Nord",
+    "academie": "Lille",
+    "region": "Hauts-de-France",
+    "lat": 50.6734,
+    "lon": 3.167
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11735",
+   "page_action": "https://www.edhec.edu/en/programmes/masters-degree/business-degrees",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -9740,6 +12809,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "59 rue Pierre Taittinger, BP 302",
+    "code_postal": "51061",
+    "departement": "Marne",
+    "academie": "Reims",
+    "region": "Grand Est",
+    "lat": 49.239,
+    "lon": 4.0030782
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12842",
+   "page_action": "https://neoma-bs.fr/formations/global-bba/",
    "rattachement": "rattache_probable"
   },
   {
@@ -9775,6 +12855,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "39 bis rue d'Assas",
+    "code_postal": "75006",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8478792,
+    "lon": 2.329518
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8245",
+   "page_action": "https://www.isit-paris.fr/formation/programme-grande-ecole/",
    "rattachement": "non_departage"
   },
   {
@@ -9810,6 +12901,17 @@
     "moyen_an": 19000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "1 rue de la Libération",
+    "code_postal": "78351",
+    "departement": "Yvelines",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.757101189816,
+    "lon": 2.1686089038849
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12861",
+   "page_action": "https://www.hec.edu/fr/grande-ecole-masters/programmes-masters/master-accounting-finance-management",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -9845,6 +12947,17 @@
     "moyen_an": 22000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "16-18 rue du 4 septembre",
+    "code_postal": "75002",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.869647955022,
+    "lon": 2.3363649845123
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11743",
+   "page_action": "https://www.edhec.edu/fr/programmes/grande-ecole",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -9880,6 +12993,17 @@
     "moyen_an": 9000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "186 route de Grenade, Campus IGS",
+    "code_postal": "31700",
+    "departement": "Haute-Garonne",
+    "academie": "Toulouse",
+    "region": "Occitanie",
+    "lat": 43.6438,
+    "lon": 1.38671
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8830",
+   "page_action": "https://www.icd-ecoles.com/formation/bachelor-icd",
    "rattachement": "rattache_nomme"
   },
   {
@@ -9913,6 +13037,17 @@
     "min": 29240,
     "max": 42630
    },
+   "geo": {
+    "adresse": "3 avenue Bernard Hirsch, CS 50105",
+    "code_postal": "95021",
+    "departement": "Val-d'Oise",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 49.0342,
+    "lon": 2.07688
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12841",
+   "page_action": "https://www.essec.edu/en/program/master-data-sciences-business-analytics/?tab=overview",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -9948,6 +13083,17 @@
     "moyen_an": 8900,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "65 rue des Aqueducs",
+    "code_postal": "69005",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.7595,
+    "lon": 4.78934
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10405",
+   "page_action": "https://www.grenoble-em.com/formations/bachelor-management",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -9983,6 +13129,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "60 boulevard de la Liberté, Campus de Lille",
+    "code_postal": "59000",
+    "departement": "Nord",
+    "academie": "Lille",
+    "region": "Hauts-de-France",
+    "lat": 50.6343,
+    "lon": 3.05684
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.4198",
+   "page_action": "https://www.isg.fr/programmes/bmi/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -10018,6 +13175,17 @@
     "moyen_an": 5400,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "14 rue de Verdun, BP M3",
+    "code_postal": "98849",
+    "departement": "Nouvelle-Calédonie",
+    "academie": "Collectivités d'Outre Mer",
+    "region": "Collectivités d'outre-mer",
+    "lat": -22.2725435,
+    "lon": 166.4406857
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11720",
+   "page_action": "https://www.egc.cci.nc/diplome-egc/le-programme-bachelor",
    "rattachement": "aucune_fiche"
   },
   {
@@ -10053,6 +13221,17 @@
     "moyen_an": 9100,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "102 rue de Coureilles",
+    "code_postal": "17024",
+    "departement": "Charente-Maritime",
+    "academie": "Poitiers",
+    "region": "Nouvelle-Aquitaine",
+    "lat": 46.140876,
+    "lon": -1.156282
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11812",
+   "page_action": "https://tourisme.excelia-group.fr/ecole-formations/bachelor-management-du-tourisme-et-de-lhotellerie-bac3",
    "rattachement": "rattache_nomme"
   },
   {
@@ -10089,6 +13268,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "82 esplanade du Général de Gaulle, Campus Coeur Défense",
+    "code_postal": "92400",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.8905903,
+    "lon": 2.2440293
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11730",
+   "page_action": "https://www.inseec.com/programmes-inseec/bba",
    "rattachement": "rattache_probable"
   },
   {
@@ -10124,6 +13314,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "2 rue Robert d'Arbrissel, CS 76522",
+    "code_postal": "35065",
+    "departement": "Ille-et-Vilaine",
+    "academie": "Rennes",
+    "region": "Bretagne",
+    "lat": 48.127264559936,
+    "lon": -1.6900169849396
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10846",
+   "page_action": "https://www.rennes-sb.fr/programmes/master-of-science/msc-luxury-marketing-brand-management/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -10156,6 +13357,17 @@
     "min": 43200,
     "max": 46500
    },
+   "geo": {
+    "adresse": "1 A chemin de Calabert, Château du Vivier",
+    "code_postal": "69130",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.7776701,
+    "lon": 4.7676586
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.13028",
+   "page_action": "https://www.institutlyfe.com/niveau/bachelors/bachelor-management-international-des-arts-culinaires/",
    "rattachement": "hors_base"
   },
   {
@@ -10191,6 +13403,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "2 rue Robert d'Arbrissel, CS 76522",
+    "code_postal": "35065",
+    "departement": "Ille-et-Vilaine",
+    "academie": "Rennes",
+    "region": "Bretagne",
+    "lat": 48.127264559936,
+    "lon": -1.6900169849396
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11740",
+   "page_action": "https://www.rennes-sb.fr/programmes/master-of-science/digital-marketing-management/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -10226,6 +13449,17 @@
     "moyen_an": 5900,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "1 avenue de Verdun, BP 60190",
+    "code_postal": "71100",
+    "departement": "Saône-et-Loire",
+    "academie": "Dijon",
+    "region": "Bourgogne-Franche-Comté",
+    "lat": 46.7769,
+    "lon": 4.85312
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11716",
+   "page_action": "https://egc-bs.fr/programme/preparer-un-bachelor-vise/",
    "rattachement": "rattache_probable"
   },
   {
@@ -10261,6 +13495,17 @@
     "moyen_an": 20000,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "24 avenue Gustave Delory, CS 50411",
+    "code_postal": "59057",
+    "departement": "Nord",
+    "academie": "Lille",
+    "region": "Hauts-de-France",
+    "lat": 50.6734,
+    "lon": 3.167
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11743",
+   "page_action": "https://www.edhec.edu/fr/programmes/grande-ecole",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -10296,6 +13541,17 @@
     "moyen_an": 15000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "30 rue de l'Abbé Grégoire",
+    "code_postal": "75006",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8473913,
+    "lon": 2.3255263
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.13023",
+   "page_action": "",
    "rattachement": "hors_base"
   },
   {
@@ -10328,6 +13584,17 @@
     "min": 19400,
     "max": 29800
    },
+   "geo": {
+    "adresse": "8 route de la Jonelière, Atlantic Campus, BP 31222",
+    "code_postal": "44312",
+    "departement": "Loire-Atlantique",
+    "academie": "Nantes",
+    "region": "Pays de la Loire",
+    "lat": 47.2468,
+    "lon": -1.55272
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12864",
+   "page_action": "https://www.audencia.com/les-formations/formations-post-bac3-a-post-bac5/msc",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -10363,6 +13630,17 @@
     "moyen_an": 7100,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "57 cours Fauriel, CS 30227",
+    "code_postal": "42013",
+    "departement": "Loire",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.4272491,
+    "lon": 4.4046315
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12838",
+   "page_action": "https://www.eklya.fr/bachelor-in-business-development",
    "rattachement": "rattache_probable"
   },
   {
@@ -10395,6 +13673,17 @@
     "min": 28200,
     "max": 34500
    },
+   "geo": {
+    "adresse": "4 rue Blaise Pascal",
+    "code_postal": "78990",
+    "departement": "Yvelines",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.793273,
+    "lon": 1.979007
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11921",
+   "page_action": "",
    "rattachement": "rattache_nomme"
   },
   {
@@ -10430,6 +13719,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "4 Pont Pasteur, CS 90257",
+    "code_postal": "69007",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.732748351293,
+    "lon": 4.8226118087769
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8837",
+   "page_action": "https://www.essca.eu/programmes/formation-initiale/bachelor-en-management-international/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -10465,6 +13765,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "9 rue d'Athènes",
+    "code_postal": "75009",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8779896,
+    "lon": 2.3289074
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11696",
+   "page_action": "https://www.rennes-sb.fr/programmes/masters/decouvrez-masters/master-of-science-in-logistics-supply-chain-and-purchasing/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -10500,6 +13811,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "5 rue Gustave Adolphe Hirn, Campus de Strasbourg",
+    "code_postal": "67000",
+    "departement": "Bas-Rhin",
+    "academie": "Strasbourg",
+    "region": "Grand Est",
+    "lat": 48.5835,
+    "lon": 7.75003
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.4198",
+   "page_action": "https://www.isg.fr/programmes/bmi/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -10535,6 +13857,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "99 rue du Professeur Beauvisage",
+    "code_postal": "69008",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.730418,
+    "lon": 4.8708599
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12181",
+   "page_action": "https://www.bsb-education.com/fr/formation/msc-media-culture-communication",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -10570,6 +13903,17 @@
     "moyen_an": 6800,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "3 rue du Docteur Fréry",
+    "code_postal": "90000",
+    "departement": "Territoire-de-Belfort",
+    "academie": "Besançon",
+    "region": "Bourgogne-Franche-Comté",
+    "lat": 47.6403,
+    "lon": 6.86085
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.2553",
+   "page_action": "https://www.esta-groupe.fr/formation/nos-parcours/parcours-grande-ecole.html",
    "rattachement": "rattache_nomme"
   },
   {
@@ -10605,6 +13949,17 @@
     "moyen_an": 15000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "12 rue de la Rochefoucauld",
+    "code_postal": "75009",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8777,
+    "lon": 2.33433
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10525",
+   "page_action": "https://www.esmod.com/formation/directeur-de-creation/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -10640,6 +13995,17 @@
     "moyen_an": 8400,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "2 avenue de Provence, CS 23812",
+    "code_postal": "29238",
+    "departement": "Finistère",
+    "academie": "Rennes",
+    "region": "Bretagne",
+    "lat": 48.4059326,
+    "lon": -4.5209493
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11827",
+   "page_action": "https://brest-bs.com/programmes/bachelor-management/",
    "rattachement": "rattache_probable"
   },
   {
@@ -10675,6 +14041,17 @@
     "moyen_an": 9500,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "24 rue Jeanne d'Arc",
+    "code_postal": "45000",
+    "departement": "Loiret",
+    "academie": "Orléans-Tours",
+    "region": "Centre-Val de Loire",
+    "lat": 47.9016,
+    "lon": 1.90596
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11710",
+   "page_action": "https://www.iscparis.com/program/formations-etudiantes-bachelor-isc-paris/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -10707,6 +14084,17 @@
     "min": 19500,
     "max": 25650
    },
+   "geo": {
+    "adresse": "15 rue Saint-Lambert",
+    "code_postal": "75015",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8380044,
+    "lon": 2.2912584
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10794",
+   "page_action": "https://www.tbs-education.com/programs/master-of-science-programs/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -10742,6 +14130,17 @@
     "moyen_an": 6500,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "47 rue Sergent Michel Berthet, CP 608",
+    "code_postal": "69258",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.768248917914,
+    "lon": 4.8057943582535
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.4059",
+   "page_action": "https://www.ecole3a.edu/programme/bachelor-coordination-de-projets-de-developpement-international-et-societal",
    "rattachement": "rattache_nomme"
   },
   {
@@ -10777,6 +14176,17 @@
     "moyen_an": 15000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "29 rue Sambin, BP 50608",
+    "code_postal": "21006",
+    "departement": "Côte-d'Or",
+    "academie": "Dijon",
+    "region": "Bourgogne-Franche-Comté",
+    "lat": 47.3278,
+    "lon": 5.04106
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11747",
+   "page_action": "https://www.bsb-education.com/bsb-programmes/master-grande-ecole/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -10812,6 +14222,17 @@
     "moyen_an": 10000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "4 rue Bisson, City Campus, CS 38602",
+    "code_postal": "44105",
+    "departement": "Loire-Atlantique",
+    "academie": "Nantes",
+    "region": "Pays de la Loire",
+    "lat": 47.2056963,
+    "lon": -1.5754572
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8842",
+   "page_action": "https://www.audencia.com/les-formations/bachelors-bba/bachelor-in-management-post-bac/presentation",
    "rattachement": "rattache_nomme"
   },
   {
@@ -10844,6 +14265,17 @@
     "min": 17500,
     "max": 32200
    },
+   "geo": {
+    "adresse": "40 avenue des Terroirs de France, Campus de Paris",
+    "code_postal": "75012",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.831906189938,
+    "lon": 2.3884856700897
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10883",
+   "page_action": "https://etudiant.kedge.edu/programmes/eamd",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -10876,6 +14308,17 @@
     "min": 17500,
     "max": 29200
    },
+   "geo": {
+    "adresse": "Rue Antoine Bourdelle, Domaine de Luminy, BP 921",
+    "code_postal": "13288",
+    "departement": "Bouches-du-Rhône",
+    "academie": "Aix-Marseille",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "lat": 43.232353197727,
+    "lon": 5.4341554641724
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10883",
+   "page_action": "https://etudiant.kedge.edu/programmes/eamd",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -10911,6 +14354,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "13 rue Saint-François de Paule",
+    "code_postal": "06300",
+    "departement": "Alpes-Maritimes",
+    "academie": "Nice",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "lat": 43.7062594,
+    "lon": 7.2879652
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.4198",
+   "page_action": "https://www.isg.fr/programmes/bmi/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -10946,6 +14400,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "27 avenue de la division Leclerc",
+    "code_postal": "92310",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.8229,
+    "lon": 2.22514
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.9920",
+   "page_action": "https://www.strate.design/formation/design",
    "rattachement": "rattache_nomme"
   },
   {
@@ -10981,6 +14446,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "55 quai Alphonse le Gallo",
+    "code_postal": "92513",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.8401,
+    "lon": 2.22464
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8837",
+   "page_action": "https://www.essca.eu/programmes/formation-initiale/bachelor-en-management-international/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -11016,6 +14492,17 @@
     "moyen_an": 6200,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "Rue Aubin Edmond - Case Navire, Pôle consulaire de formation",
+    "code_postal": "97233",
+    "departement": "Martinique",
+    "academie": "Martinique",
+    "region": "Martinique",
+    "lat": 14.62231,
+    "lon": -61.094483
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11708",
+   "page_action": "https://www.egc-martinique.com/bachelor-egc-martinique/",
    "rattachement": "rattache_probable"
   },
   {
@@ -11051,6 +14538,17 @@
     "moyen_an": 8700,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "1 rue Sainte-Marie",
+    "code_postal": "92400",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.8933194,
+    "lon": 2.2584099
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.13010",
+   "page_action": "https://www.ecoles-idrac.com/programme/bachelor-marketing-and-business",
    "rattachement": "rattache_probable"
   },
   {
@@ -11088,6 +14586,17 @@
     "moyen_an": 19000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "5 quai Marcel Dassault",
+    "code_postal": "92150",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.861453929376,
+    "lon": 2.224468588829
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11746",
+   "page_action": "https://www.skema.edu/fr/programmes/programme-grande-ecole",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -11125,6 +14634,17 @@
     "moyen_an": 8100,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "1 rue Xavier Grall",
+    "code_postal": "35700",
+    "departement": "Ille-et-Vilaine",
+    "academie": "Rennes",
+    "region": "Bretagne",
+    "lat": 48.1288458,
+    "lon": -1.6420827419246
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.4076",
+   "page_action": "https://esra.edu/formations/animation-3d/esra-animation/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -11160,6 +14680,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "20 quai Frissard",
+    "code_postal": "76600",
+    "departement": "Seine-Maritime",
+    "academie": "Normandie",
+    "region": "Normandie",
+    "lat": 49.489284092549,
+    "lon": 0.1252269744873
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11745",
+   "page_action": "https://www.em-normandie.com/programmes/programme-grande-ecole",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -11195,6 +14726,17 @@
     "moyen_an": 22000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "393 promenade des Anglais, BP 3116",
+    "code_postal": "06202",
+    "departement": "Alpes-Maritimes",
+    "academie": "Nice",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "lat": 43.6693885,
+    "lon": 7.2209290693074
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11743",
+   "page_action": "https://www.edhec.edu/fr/programmes/grande-ecole",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -11233,6 +14775,17 @@
     "moyen_an": 6600,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "20 rue du suffrage universel",
+    "code_postal": "77185",
+    "departement": "Seine-et-Marne",
+    "academie": "Créteil",
+    "region": "Ile-de-France",
+    "lat": 48.837708,
+    "lon": 2.630548
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11821",
+   "page_action": "https://www.ascencia-business-school.com/formations/commerce-vente/bachelor-developpement-commercial/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -11268,6 +14821,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "102 rue de Coureilles",
+    "code_postal": "17024",
+    "departement": "Charente-Maritime",
+    "academie": "Poitiers",
+    "region": "Nouvelle-Aquitaine",
+    "lat": 46.140876,
+    "lon": -1.156282
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8821",
+   "page_action": "https://www.excelia-group.fr/nos-formations/excelia-business-school/bba-international-bac4#presentation",
    "rattachement": "rattache_nomme"
   },
   {
@@ -11303,6 +14867,17 @@
     "moyen_an": 13000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "17 boulevard de Châteaudun",
+    "code_postal": "45000",
+    "departement": "Loiret",
+    "academie": "Orléans-Tours",
+    "region": "Centre-Val de Loire",
+    "lat": 47.907173,
+    "lon": 1.890606
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10870",
+   "page_action": "https://www.excelia-group.fr/les-formations-masters-of-science-bac5",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -11335,6 +14910,17 @@
     "min": 50000,
     "max": 95600
    },
+   "geo": {
+    "adresse": "24 avenue Gustave Delory, CS 50411",
+    "code_postal": "59057",
+    "departement": "Nord",
+    "academie": "Lille",
+    "region": "Hauts-de-France",
+    "lat": 50.6734,
+    "lon": 3.167
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.13026",
+   "page_action": "https://www.edhec.edu/fr/programmes/bba/programmes",
    "rattachement": "rattache_probable"
   },
   {
@@ -11370,6 +14956,17 @@
     "moyen_an": 5500,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "5 rue de Bruxelles, Campus XIIe avenue",
+    "code_postal": "12000",
+    "departement": "Aveyron",
+    "academie": "Toulouse",
+    "region": "Occitanie",
+    "lat": 44.3511,
+    "lon": 2.57614
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10410",
+   "page_action": "https://www.egc-occitanie.fr/programme/",
    "rattachement": "rattache_probable"
   },
   {
@@ -11407,6 +15004,17 @@
     "moyen_an": 9000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "1 rue Xavier Grall",
+    "code_postal": "35700",
+    "departement": "Ille-et-Vilaine",
+    "academie": "Rennes",
+    "region": "Bretagne",
+    "lat": 48.1288458,
+    "lon": -1.6420827419246
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.5547",
+   "page_action": "https://esra.edu/formations/son/ists-bac-3/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -11442,6 +15050,17 @@
     "moyen_an": 23000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "3 avenue Bernard Hirsch, CS 50105",
+    "code_postal": "95021",
+    "departement": "Val-d'Oise",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 49.0342,
+    "lon": 2.07688
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12281",
+   "page_action": "https://www.essec.edu/en/program/master-in-luxury-management/",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -11477,6 +15096,17 @@
     "moyen_an": 4900,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "Campus n° 1 Agropole Estillac, CS 20053",
+    "code_postal": "47901",
+    "departement": "Lot-et-Garonne",
+    "academie": "Bordeaux",
+    "region": "Nouvelle-Aquitaine",
+    "lat": 44.1673181,
+    "lon": 0.5950011
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8804",
+   "page_action": "https://www.sudmanagement.fr/diplome_bs/bac-3-ecole-de-gestion-et-de-commerce-egc/",
    "rattachement": "rattache_probable"
   },
   {
@@ -11514,6 +15144,17 @@
     "moyen_an": 9700,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "135 avenue Félix Faure",
+    "code_postal": "75015",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8376,
+    "lon": 2.28001
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.5610",
+   "page_action": "https://www.esra.edu/formations/cinema-television/esra-bac-3-ecole-de-cinema/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -11544,6 +15185,17 @@
     "annee_tarif": null,
     "statut": "non_publie"
    },
+   "geo": {
+    "adresse": "23-25 avenue Jeanne d'Arc",
+    "code_postal": "94110",
+    "departement": "Val-de-Marne",
+    "academie": "Créteil",
+    "region": "Ile-de-France",
+    "lat": 48.8103226,
+    "lon": 2.3330531
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8245",
+   "page_action": "",
    "rattachement": "aucune_fiche"
   },
   {
@@ -11576,6 +15228,17 @@
     "min": 17000,
     "max": 25500
    },
+   "geo": {
+    "adresse": "4 boulevard Trudaine",
+    "code_postal": "63000",
+    "departement": "Puy-de-Dôme",
+    "academie": "Clermont-Ferrand",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.7781276,
+    "lon": 3.0909208098222
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10409",
+   "page_action": "https://www.clermont-sb.fr/programme/bachelor-digital-marketing-ecommerce-management/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -11612,6 +15275,17 @@
     "moyen_an": 11000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "3 rue Saint-John Perse, CS 17512",
+    "code_postal": "64075",
+    "departement": "Pyrénées-Atlantiques",
+    "academie": "Bordeaux",
+    "region": "Nouvelle-Aquitaine",
+    "lat": 43.3168541,
+    "lon": -0.3662972
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.11729",
+   "page_action": "https://www.eklore-ed.com/formation/master-grande-ecole",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -11647,6 +15321,17 @@
     "moyen_an": 13000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "10 place des Archives, Campus Saint-Paul",
+    "code_postal": "69288",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.7473,
+    "lon": 4.82555
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12856",
+   "page_action": "https://www.esdes.fr/accueil/programmes/tous-les-programmes/programme-grande-ecole-grade-de-master-bac-5/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -11682,6 +15367,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "12 rue Pierre Sémard",
+    "code_postal": "38000",
+    "departement": "Isère",
+    "academie": "Grenoble",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.190248893033,
+    "lon": 5.7131427526474
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12866",
+   "page_action": "https://www.grenoble-em.com/formations/msc-finance-and-investment-banking-1",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -11717,6 +15413,17 @@
     "moyen_an": 14000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "4 Pont Pasteur, CS 90257",
+    "code_postal": "69007",
+    "departement": "Rhône",
+    "academie": "Lyon",
+    "region": "Auvergne-Rhône-Alpes",
+    "lat": 45.732748351293,
+    "lon": 4.8226118087769
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8624",
+   "page_action": "https://www.essca.eu/programmes/formation-initiale/programme-grande-ecole/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -11752,6 +15459,17 @@
     "moyen_an": 8500,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "12 avenue Léonard de Vinci",
+    "code_postal": "92916",
+    "departement": "Hauts-de-Seine",
+    "academie": "Versailles",
+    "region": "Ile-de-France",
+    "lat": 48.896479110934,
+    "lon": 2.2364741563797
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.13001",
+   "page_action": "https://emlv.fr/programmes/bachelor-affaires-relations-internationales/",
    "rattachement": "rattache_nomme"
   },
   {
@@ -11787,6 +15505,17 @@
     "moyen_an": 5500,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "153 chemin de la Tour de l'Evêque, Site maison des entreprises",
+    "code_postal": "30000",
+    "departement": "Gard",
+    "academie": "Montpellier",
+    "region": "Occitanie",
+    "lat": 43.823164597935,
+    "lon": 4.3712818622589
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.10410",
+   "page_action": "https://www.egc-occitanie.fr/programme/",
    "rattachement": "rattache_probable"
   },
   {
@@ -11819,6 +15548,17 @@
     "min": 52050,
     "max": 54000
    },
+   "geo": {
+    "adresse": "122 boulevard Victor Hugo",
+    "code_postal": "93400",
+    "departement": "Seine-Saint-Denis",
+    "academie": "Créteil",
+    "region": "Ile-de-France",
+    "lat": 48.90582,
+    "lon": 2.323687
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.1540",
+   "page_action": "https://www.audencia.com/les-formations/programme-grande-ecole",
    "rattachement": "entree_en_cours_d_etudes"
   },
   {
@@ -11854,6 +15594,17 @@
     "moyen_an": 9500,
     "par_an_partiel_ignore": true
    },
+   "geo": {
+    "adresse": "34 quai d'Austerlitz",
+    "code_postal": "75013",
+    "departement": "Paris",
+    "academie": "Paris",
+    "region": "Ile-de-France",
+    "lat": 48.8407663,
+    "lon": 2.3700676170402
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.12983",
+   "page_action": "https://www.ifmparis.fr/fr/programmes/diplomant-certifiant-qualifiant/bsc-management-de-la-mode-et-des-industries-creatives",
    "rattachement": "rattache_nomme"
   },
   {
@@ -11889,6 +15640,17 @@
     "moyen_an": 12000,
     "par_an_partiel_ignore": false
    },
+   "geo": {
+    "adresse": "5 place d'Armes, CS 11030",
+    "code_postal": "33081",
+    "departement": "Gironde",
+    "academie": "Bordeaux",
+    "region": "Nouvelle-Aquitaine",
+    "lat": 44.846711065884,
+    "lon": -0.556520819664
+   },
+   "page_onisep_formation": "https://www.onisep.fr/http/redirection/formation/slug/FOR.8837",
+   "page_action": "https://www.essca.eu/programmes/formation-initiale/bachelor-en-management-international/",
    "rattachement": "rattache_probable"
   }
  ]
