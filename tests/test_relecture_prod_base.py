@@ -568,3 +568,14 @@ def test_m16_falsification(monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "lieu_compose")
     with pytest.raises(AssertionError):
         test_m16_affichage_neutre()
+
+
+def test_m13_source_du_catalogue_a_un_statut():
+    """Base de contrôle du 18/11 : la construction C refusait (« sources sans niveau ni statut de licence :
+    cartographie_parcoursup_2026 »), la source que M13 cite n'avait pas de ligne dans sources_statut.csv ; les tests du
+    constructeur réduit ne passent pas par `colonnes_source`."""
+    from src.collect import graphe_debouches
+    from src.collect.base_etape_c import source_alternance_du_catalogue
+    sid, _ = source_alternance_du_catalogue(["psup_app:1"], {"psup_app:1"}, "2026")
+    refs = graphe_debouches.References.charger()
+    assert graphe_debouches.colonnes_source([{"source_id": sid}], refs)[0]["licence_statut"] == "ouverte"
