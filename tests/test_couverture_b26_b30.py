@@ -121,8 +121,10 @@ def test_m2_type_cs_filtre_toutes_les_fiches(v2i):
 def test_m2_lister_valeurs(v2i):
     assert "cs (1061)" in v2i.executer("lister_valeurs", {"champ": "type"}).texte  # M6c (test_m1)
     t = v2i.executer("lister_valeurs", {"champ": "filiere", "types": ["cs"]}).texte
-    # Base P2 (7bcdbbe0b031, 29/10, B246) : 24 filières de CS ; les deux de B16 gardent leurs comptes.
-    assert "Cybersécurité (50)" in t and f"{SNO} (37)" in t and len(re.findall(r" \(\d+\)", t)) == 24
+    # M6c (Matteo 15720, base de contrôle du 18/11) : 58 filières de CS dont les comptes font les 1 061 fiches (les entrées par l'intitulé comprises ; 28 avant
+    # la correction de lister_valeurs, sous le levier cs_par_lien_seul) ; les deux de B16 gardent leurs comptes.
+    assert "Cybersécurité (50)" in t and f"{SNO} (37)" in t and len(re.findall(r" \(\d+\)", t)) == 58
+    assert sum(int(n) for n in re.findall(r" \((\d+)\)", t)) == 1061
 
 
 def test_m2_autre_reste_refuse_et_libelle_d_etape():

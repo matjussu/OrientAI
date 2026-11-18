@@ -239,9 +239,10 @@ def test_c6_fiches_reliees_atteignables():
 
 
 def test_c6_temoin_sans_type_calcule():
+    # M6c (Matteo 15720, base de contrôle du 18/11) : 1 088 licences pro + 791 CS reliés (619 + 172 de M6c) + 195 DCG = 2 074.
     # Base du train 1 (17/11, feat/train-1, base refusée par le seul T-DERIVE) : 1 088 licences pro + 619 CS + 195 DCG.
     # Avant : 768 sur la base P2 (7bcdbbe0b031, 29/10, B246) : 568 CS + 200 DCG (282 sur L3 : 82 + 200).
-    assert len(_hors_filtre({}) - EXCEPTIONS_TYPE_RELIE) == 1902
+    assert len(_hors_filtre({}) - EXCEPTIONS_TYPE_RELIE) == 2074
 
 
 # ── C9 (T3) : refus générique de metiers avec les diplômes proches ────────────────────────

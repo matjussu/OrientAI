@@ -98,8 +98,10 @@ def trouver_commune(base: Base, nom: str, departement: str | None = None) -> lis
     return [dict(r) for r in base.con.execute(sql + " ORDER BY code_insee", args)]
 
 
-def lister_valeurs(base: Base, champ: str, types: list[str] | None = None) -> list[tuple[str, int]]:
-    """Valeurs exactes admises par un filtre, avec le nombre de formations."""
+def lister_valeurs(base: Base, champ: str, types: list[str] | None = None,
+                   types_en_plus: dict[str, str] | None = None) -> list[tuple[str, int]]:
+    """Valeurs exactes admises par un filtre, avec le nombre de formations. `types_en_plus` : comme pour la recherche
+    (`_filtre_types`), une condition de plus par type passée par l'appelant."""
     colonnes = {"type": "f.type", "filiere": "f.filiere", "region": "l.region", "departement": "l.code_departement",
                 "region_academique": "f.region_academique", "secteur_master": "f.domaine_regle"}
     if champ not in colonnes:
@@ -108,7 +110,7 @@ def lister_valeurs(base: Base, champ: str, types: list[str] | None = None) -> li
     sql = f"SELECT {col} AS v, COUNT(DISTINCT f.id) AS n FROM formation f JOIN lieu l ON l.id = f.id WHERE {col} IS NOT NULL"
     args: list = []
     if types:
-        cond, stockes = _filtre_types(base, types)
+        cond, stockes = _filtre_types(base, types, types_en_plus)
         sql += f" AND {cond}"
         args += stockes
     return [(r["v"], r["n"]) for r in base.con.execute(sql + f" GROUP BY {col} ORDER BY {col}", args)]

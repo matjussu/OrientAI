@@ -283,6 +283,9 @@ def test_chaque_option_et_parcours_garde_un_metier_et_les_rejetes_sont_injoignab
         sans -= {x["noeud"] for x in relues if x["message"] == "13739"}
     # Train 1 : les attendus dont le diplôme n'a plus de noeud (DEJEPS tennis, titre pro « Responsable en développement
     # commercial et marketing ECORIS », sortis du catalogue 2026) sortent aussi de la comparaison.
+    # M6c (Matteo 15720, base de contrôle du 18/11) : les 4 CS reliés n'ont encore que des liens métier au statut « propose » (9, B546) : sans métier montré
+    # tant qu'ils ne sont pas relus.
+    attendus |= {x["noeud"] for x in relues if x["message"] == "15720"}
     attendus &= presents
     assert attendus and sans == attendus
     # Injoignables depuis les noeuds du lot 4 (informatique) ; depuis le lot 1 éco-gestion, MET.489 est atteint par une

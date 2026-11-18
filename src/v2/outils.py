@@ -2174,7 +2174,10 @@ class Outils:
         return Resultat(texte=texte, meta={"nb": len(c) + len(composees)})
 
     def lister_valeurs(self, p: ListerValeurs, etat=None) -> Resultat:
-        v = bc.lister_valeurs(self.base, p.champ, p.types)
+        # M6c : les filières d'un type « cs » comptent aussi les fiches entrées par leur intitulé (CS_PAR_INTITULE), comme
+        # la recherche ; sans cela la liste ne nommait que les 28 filières reliées à un diplôme (base de contrôle, 18/11).
+        en_plus = _cs_par_intitule() if p.types and "cs" in p.types else None
+        v = bc.lister_valeurs(self.base, p.champ, p.types, en_plus)
         if p.champ == "type" and sabotage() != "types_figes":
             # B29 : seulement les valeurs que le filtre `types` de cette version admet (« autre » et « master » étaient
             # annoncés et refusés ; MESURE-b24-b29 du 08/10).
