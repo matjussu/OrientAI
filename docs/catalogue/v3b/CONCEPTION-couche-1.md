@@ -35,9 +35,9 @@ La reconnaissance se lit au **RNCP** (export du 17/11), jamais à l'étiquette O
 | Sort a : établissement public hors école de commerce, diplôme non visé | 99 | lycées des CPES, PSL, Mines-Télécom, ENS, INSA : grades d'établissements publics, autre question. Restent les écoles de commerce publiques (EM Strasbourg, IMT-BS, cadrage « écoles de commerce comprises ») et les visés publics (CentraleSupélec, UTC, ITEEM, EUR arts et humanités) |
 | Sort b : aucun code RNCP | 22 | Kedge 8, IPAG 5, SKEMA 3, Éklore 2... reconnaissance non lisible au RNCP (B520) |
 | Sort c : fiche RNCP échue | 4 | EMLV, Audencia SciencesCom, École de design Nantes, ESILV |
-| **Retenues** | **342** | **191 diplômes RNCP distincts, 185 lieux** |
+| **Retenues** | **342** | **191 diplômes RNCP distincts, 185 lieux ; 338 actions Onisep** (erratum du 18/11, B524 : 4 actions sont listées à deux lieux) |
 
-Les 342 : commerce 266, visé spécialisé 72, grade de master 3, grade de licence 1. Types RNCP : visé 138, visé grade de
+Les 342 lignes (une par action et par lieu ; « actions » ci-dessous compte ces lignes, donc 4 lieux partenaires deux fois : ESRA Nice et EUR de Cannes pour deux diplômes, NEOMA et École Fauchon, SKEMA et ITEEM ; une action à deux lieux n'a jamais deux fiches, `RELECTURE-tables-couche1.md`, section 1) : commerce 266, visé spécialisé 72, grade de master 3, grade de licence 1. Types RNCP : visé 138, visé grade de
 master 123, visé grade de licence 74, grade de master 4, grade de licence 3. Entrée : après le bac 198, bac+2 39,
 bac+3 102, bac+1 1, bac+4 2. Les écoles d'ingénieurs n'y sont pas (lot « après prépa » de Claudette 1).
 
@@ -141,7 +141,7 @@ Texte de `lire_fiche` en mode court, ce que le modèle lit. Les phrases du « ce
 fiche type validée par Matteo ; le mot officiel et la date de fin du visa suivent, marqués « à ne donner que si l'élève le demande » (date lue au RNCP, décision D2 de Matteo). Les chiffres
 viennent des mesures citées ; les `univ:e…` sont calculés à la construction.
 
-**Cas 1, bachelor de l'ESSEC** (enrichi, `psup:26156` ; rattachement à lever entre 26156 et 26157, section 3)
+**Cas 1, bachelor de l'ESSEC** (enrichi, `psup:26156` ; rattachement levé le 18/11 : 26156 et 26157 sont les deux voies du Global BBA, catalogue Parcoursup 2026 et InserSup ; le diplôme avec CentraleSupélec a sa fiche `psup:40511`, `RELECTURE-tables-couche1.md`)
 ```
 [fiche psup:26156] Formation des écoles de commerce et de management | ESSEC Business School | Cergy (Val-d'oise) | Privé | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/...g_ta_cod=26156...
 - Diplôme préparé : bachelor en sciences du management, diplôme d'études supérieures de management international (Global BBA) (Onisep, S1).
@@ -398,4 +398,4 @@ Toutes les décisions sont tranchées.
 
 ## 12. Backlog ouvert
 
-B509 à B521 dans `docs/couverture/BACKLOG.md`, section « V3b, couche 1 ».
+B509 à B525 dans `docs/couverture/BACKLOG.md`, section « V3b, couche 1 ».
