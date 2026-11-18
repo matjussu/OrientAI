@@ -29,6 +29,8 @@ S_RNCP = "rncp_export_2026_11_17"
 S_PLACES = "mesr_places_concours_2026"
 S_INSERSUP = "insersup_vises_2026_11_18"
 NEUVES = {"aucune_fiche", "entree_en_cours_d_etudes"}
+INCOHERENT = ("Le document officiel des places 2026 donne des chiffres qui se contredisent pour ce programme : "
+              "à vérifier auprès de l'école.")
 ENTREE = {"L1": "après le bac", "L2": "après un bac+1", "L3": "après une prépa ou un bac+2", "M1": "après un bac+3",
           "M2": "après un bac+4"}
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre",
@@ -157,6 +159,9 @@ class EcolesV3b:
         self.sabotage = sabotage()
         self.comptes: Counter = Counter()
         self.alias: list[tuple[str, str, str]] = []
+        # Nœud de chaque fiche neuve (le moteur ne charge les fiches `univ` que par `JOIN noeud`, mesure du 18/11 dans
+        # `outils.py`) : écrit dans le graphe de la construction, et gardé ici pour la base de travail.
+        self.noeuds: list[dict] = []
         self.ids_par_cle: dict[str, list[str]] = {}
 
     # ── fiches et valeurs
@@ -211,6 +216,13 @@ class EcolesV3b:
             "specialite": None, "apprentissage": 0, "selectivite": None, "domaine": dom, "domaine_regle": regle,
             "region_academique": None, "lien_officiel": a["page_onisep_formation"], "derniere_session": "-"})
         self.par_id[id_] = self.formations[-1]
+        attributs = {"nature": "ecole", "annee": porte, "selon": "selon l'Onisep et le RNCP", "cle": cle}
+        self.noeuds.append({"noeud_id": id_, "type_noeud": "formation", "libelle": self.formations[-1]["intitule"],
+                            "type_formation": "autre", "formation_id": id_, "cree_par_regle": "V3B_COUCHE1",
+                            "attributs_json": json.dumps(attributs, ensure_ascii=False, sort_keys=True)})
+        if self.g is not None:
+            self.g.ajouter_noeud(id_, "formation", self.formations[-1]["intitule"], "V3B_COUCHE1", type_formation="autre",
+                                 formation_id=id_, attributs=attributs)
         geo, com = a["geo"], self._commune(a)
         self.lieux.append({"id": id_, "rang": 1, "libelle": a["lieu"], "commune": a["commune"],
                            "code_insee": com and com["code_insee"], "arrondissement": None,
@@ -226,11 +238,17 @@ class EcolesV3b:
         out = []
         for n, ec in self.t["places_ecoles"].items():
             lignes = self.t["places"][n]
+            incoherent = lignes[0].get("incoherent") and self.sabotage != "incoherent_affiche"
             if lignes[0]["statut"] != "lie" or lignes[0]["rncp"] != a["rncp"]:
                 continue
             if self.sabotage != "places_autre_ecole" and not (
                     re.search(ec["motif_lieu"], a["lieu"])
                     and (not ec["motif_commune"] or re.match(ec["motif_commune"], a["commune"]))):
+                continue
+            if incoherent:
+                # Décision de Jarvis (18/11) : le document officiel se contredit pour ce programme (une partie dépasse le
+                # nombre déclaré) ; aucun de ses nombres n'est affiché, la fiche renvoie à l'école.
+                out.append({"n": n, "page": int(lignes[0]["page"]), "incoherent": True, "texte": INCOHERENT})
                 continue
             for x in lignes:
                 # B528 : une porte qui nomme un campus ne va qu'à la fiche de ce campus (levier `places_autre_campus`).
@@ -368,4 +386,5 @@ def appliquer_sqlite(con, ecoles: "EcolesV3b", nouvelles_formations: list[dict],
     inserer("formation", nouvelles_formations)
     inserer("lieu", nouveaux_lieux)
     inserer("valeur", [v for v in ecoles.valeurs if v["champ"].startswith("ecole_")])
+    inserer("noeud", ecoles.noeuds)
     con.commit()

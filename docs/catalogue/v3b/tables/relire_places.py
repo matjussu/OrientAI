@@ -180,6 +180,14 @@ TOTAUX_DECIDES = {162: ("Concours propre", ("Campus Paris", "Campus Orléans"),
                         "page 33 : 200 (Campus Paris) + 100 (Campus Orléans) = 300 (concours propre) ; répartition par campus")}
 
 
+# Lignes dont le document se contredit (décision de Jarvis, 18/11) : aucun nombre affiché, la fiche renvoie à l'école.
+# Sœurs cherchées : « une partie dépasse le total déclaré » n'est défini que sur une ligne dont la porte principale est un
+# total (rôle « total ») ; sur les 42, aucune (la somme tombe juste par construction). L'autre lecture, « une admission sur
+# titres dépasse le nombre de la porte principale », sort 24 lignes (dont 6 en 1re année) qui sont, pour la plupart, des
+# voies distinctes (admissions en 4e année de programmes grande école) : non étendue, rendue à Jarvis.
+INCOHERENTS = {237: "page 48 : « France : 50 » en 1re année pour « Concours propre 40 » (relecture indépendante, P-29)"}
+
+
 def roles(lignes: list[dict]) -> None:
     par_n = defaultdict(list)
     for x in lignes:
@@ -279,6 +287,8 @@ def main() -> None:
     if sans:
         raise SystemExit(f"lignes sans décision : {sans}")
     roles(lignes)
+    for x in lignes:
+        x["incoherent"] = INCOHERENTS.get(x["n"], "")
     # Une ligne de places ne va qu'à un diplôme (par construction) ; un diplôme peut recevoir plusieurs lignes (portes).
     with open(SORTIE, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(lignes[0]), delimiter=";")
