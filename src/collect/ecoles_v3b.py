@@ -240,6 +240,10 @@ class EcolesV3b:
                 if x["nombre"]:
                     out.append({"n": n, "page": int(x["page"]), "colonne": x["porte_colonne"],
                                 "libelle": x["porte_libelle"], "nombre": int(x["nombre"])})
+                    # Total et répartition (relecture indépendante du 18/11, règle de Jarvis) : le rôle suit la porte,
+                    # jamais un total et ses parties présentés comme des portes distinctes (levier `total_et_parties`).
+                    if x.get("role") and self.sabotage != "total_et_parties":
+                        out[-1]["role"] = x["role"]
                 elif x["porte_libelle"].startswith("non communiqué"):
                     # « NC » du document : l'école ne communique pas ce chiffre ; ni zéro ni blanc (Jarvis, 18/11).
                     out.append({"n": n, "page": int(x["page"]), "colonne": x["porte_colonne"],

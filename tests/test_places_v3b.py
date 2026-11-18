@@ -62,3 +62,23 @@ def test_recoupement_independant_sans_ecart_inexplique():
     assert r["reperees"] == r["rangees"] == 252 and not r["non_reperees"]
     assert all(not e["absents_du_document"] for e in r["ecarts"])
     assert {e["n"] for e in r["ecarts"]} == set(RP.ECARTS_EXPLIQUES)
+
+
+def test_total_et_parties_marques_par_la_regle():
+    """Règle écrite dans `relire_places.roles` : une porte principale chiffrée égale à la somme de toutes les admissions
+    sur titres chiffrées de sa ligne est le total, les autres ses parties ; et un rôle n'existe que là (ou décidé)."""
+    from collections import defaultdict
+    par_n = defaultdict(list)
+    for r in TABLE:
+        par_n[int(r["n"])].append(r)
+    for n, xs in par_n.items():
+        ch = [x for x in xs if x["nombre"]]
+        princ = [x for x in ch if x["porte_colonne"] == "principale"]
+        ast = [x for x in ch if x["porte_colonne"].startswith("ast")]
+        egal = len(princ) == 1 and ast and sum(int(x["nombre"]) for x in ast) == int(princ[0]["nombre"])
+        if n in RP.TOTAUX_DECIDES:
+            continue
+        assert ({x["role"] for x in xs} - {""} != set()) == bool(egal), n
+        if egal:
+            assert princ[0]["role"] == "total" and all(x["role"] == "partie" for x in ast), n
+    assert sum(1 for r in TABLE if r["role"] == "total") == 42      # mesure du 18/11 : 41 par la règle, plus 162

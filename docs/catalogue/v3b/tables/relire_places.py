@@ -168,6 +168,42 @@ CAMPUS = [(r"\bMarrakech\b", "Marrakech"), (r"\bYaoundé\b", "Yaoundé"), (r"\bD
           (r"\bcampus Clermont\b", "Clermont-Ferrand")]
 
 
+# Totaux (relecture indépendante du 18/11, P-02 et sœurs ; règle de Jarvis : une fiche n'affiche jamais à la fois un
+# total et ses parties comme des portes distinctes). Règle écrite : quand une ligne a UNE porte principale chiffrée et
+# que la somme de TOUTES ses admissions sur titres chiffrées (au moins une) lui est égale, la principale est le total
+# (« total ») et les admissions sur titres sa répartition par année (« partie »). Mesure du 18/11 sur les 252 lignes :
+# 41 lignes par la règle (30 à plusieurs parties, dont 13 des 18 lignes EGC ; 11 à une seule), plus 162 décidée, soit 42.
+# Égalités sur une partie seulement d'une colonne,
+# lues une à une : 13 (BCE 100 = AST 1 50 + 50, colonnes différentes, coïncidence) et 111 (30 = « Voie FR » 15 + « Voie »
+# 15 en 3e année) ne sont pas des totaux ; 162 (ISC Paris) l'est, décidé ci-dessous.
+TOTAUX_DECIDES = {162: ("Concours propre", ("Campus Paris", "Campus Orléans"),
+                        "page 33 : 200 (Campus Paris) + 100 (Campus Orléans) = 300 (concours propre) ; répartition par campus")}
+
+
+def roles(lignes: list[dict]) -> None:
+    par_n = defaultdict(list)
+    for x in lignes:
+        x["role"] = ""
+        par_n[x["n"]].append(x)
+    for n, xs in par_n.items():
+        chiffre = [x for x in xs if x["nombre"] != ""]
+        princ = [x for x in chiffre if x["porte_colonne"] == "principale"]
+        if n in TOTAUX_DECIDES:
+            lib, parties, _ = TOTAUX_DECIDES[n]
+            tot = [x for x in princ if x["porte_libelle"] == lib]
+            parts = [x for x in chiffre if x["porte_libelle"] in parties]
+            if len(tot) != 1 or sum(int(x["nombre"]) for x in parts) != int(tot[0]["nombre"]):
+                raise SystemExit(f"total décidé de la ligne {n} : la somme ne tombe plus juste")
+        else:
+            parts = [x for x in chiffre if x["porte_colonne"].startswith("ast")]
+            tot = princ
+            if len(tot) != 1 or not parts or sum(int(x["nombre"]) for x in parts) != int(tot[0]["nombre"]):
+                continue
+        tot[0]["role"] = "total"
+        for x in parts:
+            x["role"] = "partie"
+
+
 def campus(libelle: str) -> str:
     return next((c for motif, c in CAMPUS if re.search(motif, libelle)), "")
 
@@ -242,6 +278,7 @@ def main() -> None:
                            "source": SOURCE, "relecteur": RELECTEUR})
     if sans:
         raise SystemExit(f"lignes sans décision : {sans}")
+    roles(lignes)
     # Une ligne de places ne va qu'à un diplôme (par construction) ; un diplôme peut recevoir plusieurs lignes (portes).
     with open(SORTIE, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(lignes[0]), delimiter=";")
