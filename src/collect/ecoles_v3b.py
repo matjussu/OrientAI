@@ -232,8 +232,18 @@ class EcolesV3b:
                     re.search(ec["motif_lieu"], a["lieu"])
                     and (not ec["motif_commune"] or re.match(ec["motif_commune"], a["commune"]))):
                 continue
-            out += [{"n": n, "page": int(x["page"]), "colonne": x["porte_colonne"], "libelle": x["porte_libelle"],
-                     "nombre": int(x["nombre"])} for x in lignes if x["nombre"]]
+            for x in lignes:
+                # B528 : une porte qui nomme un campus ne va qu'à la fiche de ce campus (levier `places_autre_campus`).
+                if x.get("campus") and not C.meme_campus(x["campus"], a["commune"]) \
+                        and self.sabotage != "places_autre_campus":
+                    continue
+                if x["nombre"]:
+                    out.append({"n": n, "page": int(x["page"]), "colonne": x["porte_colonne"],
+                                "libelle": x["porte_libelle"], "nombre": int(x["nombre"])})
+                elif x["porte_libelle"].startswith("non communiqué"):
+                    # « NC » du document : l'école ne communique pas ce chiffre ; ni zéro ni blanc (Jarvis, 18/11).
+                    out.append({"n": n, "page": int(x["page"]), "colonne": x["porte_colonne"],
+                                "libelle": x["porte_libelle"], "nombre": None, "non_communique": True})
         return out
 
     def _devenir(self, cle: str, a: dict) -> dict | None:

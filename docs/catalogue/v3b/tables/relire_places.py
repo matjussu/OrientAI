@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -129,6 +130,48 @@ DECISIONS = {
     207: ("ESD Troyes Diplôme de designer concepteur de projets", lie("RNCP41146", "titre RNCP « Designer Concepteur de "
                                                                                     "projet » nommé")),
 }
+# B528 (18/11) : rangées corrigées après le recoupement indépendant (`recouper_places.py`), chacune relue sur l'IMAGE de sa
+# page (`pdftoppm`). Clé n -> (début du nom, colonne remplacée, [(libellé, nombre)], motif). Les portes de cette colonne
+# sont remplacées ; les autres colonnes de la rangée restent celles de l'extracteur.
+CORRECTIONS = {
+    4: ("EDHEC", "ast_1re_annee", [("Concours propre, prépas scientifiques (maths spé)", 60),
+                                   ("Concours propre, prépa ENS D1 et D2", 105)],
+        "page 3, image : « Concours propres : maths spé et prépa ENS D1 D2) » / « 60 (scientifiques) et 105 (ENS D1 et D2) »"),
+    13: ("ICN", "ast_1re_annee", [("Concours AST 1 (concours propre)", 50), ("Concours Lorrain (concours propre)", 50)],
+         "page 5, image : deux cases de 50 ; « Institut de l'Engagement : 3 » est une case sur deux colonnes, sans année"),
+    146: ("ICN", "principale", [("Concours propre", 350), ("Concours propre, entrée décalée", 50)],
+          "page 30, image : « 350 » puis « Entrée décalée : 50 » dans la même case"),
+    194: ("Télécom", "principale", [("Concours propre", 70), ("Passerelle", 40)],
+          "page 39, image : banque « Concours propre » 70 et « Passerelle » 40, deux lignes de la case"),
+    242: ("ESPI", "principale", [("Concours propre", 800), ("Concours propre, étudiants internationaux", 20)],
+          "page 49, image : « 800 + 20 étudiants internationaux »"),
+}
+# Portes sans année d'admission dite (case sur plusieurs colonnes) : colonne `ast`.
+AJOUTS = {13: [("ast", "Institut de l'Engagement", 3, "page 5, image : case qui couvre les colonnes AST 1 et AST 2")]}
+# Écarts du recoupement expliqués sans défaut de la table (relus sur le texte et l'image de la page).
+ECARTS_EXPLIQUES = {
+    5: "« Passerelle 1 (Bac+2) », « Passerelle 2 (Bac+3) » : chiffres du libellé (page 3)",
+    14: "« Concours Evolution 1 (AST 1) », « Evolution 2 » : chiffres du libellé (page 5)",
+    35: "« Concours AST » / « 4 : 250 » coupé sur deux lignes : le 4 est celui du libellé (page 8)",
+    98: "« programme en 2 ans » : durée, pas des places (page 18)",
+    109: "« (Bac+3 - niveau 6) » : niveau du diplôme (page 23)",
+    192: "« (Bac + 4 - Niveau 6) » : niveau du diplôme (page 38)",
+    199: "« 90 dont en entrée décalée : 20 » : compris dans les 90 (page 39)",
+    222: "« 60 dont entrée décalée : 12 » : compris dans les 60 (page 45)",
+}
+# Campus nommé par la porte (B528, exigence de Jarvis du 18/11) : la porte ne va qu'à la fiche de ce campus ; un campus
+# sans fiche chez nous (Marrakech, Yaoundé, Douala) n'est rattaché à rien. Sœurs cherchées sur les 252 lignes : libellés
+# qui nomment une commune de la table `commune` de la base servie, puis lecture des 137 libellés distincts (villes
+# étrangères). « ENS Paris-Saclay » nomme une école d'origine, pas un campus.
+CAMPUS = [(r"\bMarrakech\b", "Marrakech"), (r"\bYaoundé\b", "Yaoundé"), (r"\bDouala\b", "Douala"),
+          (r"\bSèvres\b", "Sèvres"), (r"\bLyon\b", "Lyon"), (r"\bOrléans\b", "Orléans"), (r"^Campus Paris$", "Paris"),
+          (r"\bcampus Clermont\b", "Clermont-Ferrand")]
+
+
+def campus(libelle: str) -> str:
+    return next((c for motif, c in CAMPUS if re.search(motif, libelle)), "")
+
+
 MOTIF_DEFAUT = {"nomme": "la ligne nomme le diplôme (titre RNCP inclus, ou programme grande école), même niveau",
                 "seul_du_niveau": "la ligne ne nomme pas le diplôme ; preuve écrite : le certificateur RNCP de l'école n'a "
                                   "qu'un diplôme visé ou à grade actif de ce niveau européen (export RNCP du 17/11)",
@@ -179,12 +222,23 @@ def main() -> None:
         else:
             sans.append(r["n"])
             continue
-        for p in r["portes"] or [{"colonne": "", "libelle": "", "places_texte": "", "nombre": None,
-                                  "page": r["pages"][0]}]:
+        portes = r["portes"]
+        if r["n"] in CORRECTIONS:
+            debut, col, nouvelles, cmotif = CORRECTIONS[r["n"]]
+            if not r["ecole_programme"].startswith(debut):
+                raise SystemExit(f"correction {r['n']} : texte inattendu {r['ecole_programme'][:50]!r}")
+            page = next((p["page"] for p in portes if p["colonne"] == col), r["pages"][0])
+            portes = [p for p in portes if p["colonne"] != col] + [
+                {"colonne": col, "libelle": l, "places_texte": cmotif, "nombre": nb, "page": page} for l, nb in nouvelles]
+        for col, l, nb, amotif in AJOUTS.get(r["n"], []):
+            portes = portes + [{"colonne": col, "libelle": l, "places_texte": amotif, "nombre": nb, "page": r["pages"][0]}]
+        for p in portes or [{"colonne": "", "libelle": "", "places_texte": "", "nombre": None,
+                             "page": r["pages"][0]}]:
             lignes.append({"n": r["n"], "annexe": r["annexe"], "rubrique": r["rubrique"], "pages": " ".join(map(str, r["pages"])),
                            "ecole_programme": r["ecole_programme"], "statut": statut, "rncp": rncp, "motif": motif,
                            "porte_colonne": p["colonne"], "porte_libelle": p["libelle"], "places_texte": p["places_texte"],
                            "nombre": "" if p["nombre"] is None else p["nombre"], "page": p["page"],
+                           "campus": campus(p["libelle"]),
                            "source": SOURCE, "relecteur": RELECTEUR})
     if sans:
         raise SystemExit(f"lignes sans décision : {sans}")

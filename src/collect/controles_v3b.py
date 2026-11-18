@@ -27,6 +27,7 @@ import csv
 import json
 import re
 import sqlite3
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
@@ -49,6 +50,9 @@ LEVIERS = {
     "T-V3B-MOTS": "mot_reconnue",
     "T-V3B-PRIX": "prix_incoherent_garde",
     "T-V3B-PLACES": "places_autre_ecole",
+    # B528 (Jarvis, 18/11) : une porte qui nomme un campus ne va qu'à la fiche de ce campus (Strate Sèvres / Lyon, ISC
+    # Paris / Orléans) ; un campus sans fiche chez nous (Marrakech, Yaoundé, Douala) n'est rattaché à rien.
+    "T-V3B-CAMPUS": "places_autre_campus",
     "T-V3B-TIERS": "tiers_par_siren",
     "T-V3B-EMPLOI": "taux_brut_seul",
     "T-V3B-BLOC": "bloc_melange",          # et bloc_sans_grade, bloc_master_porte (sorties d'outils, sorties_v3b.py)
@@ -238,9 +242,33 @@ def t_places(con, t, fs) -> list[str]:
             if a is None or not re.search(ec["motif_lieu"], a["lieu"]) or (
                     ec["motif_commune"] and not re.match(ec["motif_commune"], a["commune"])):
                 out.append(f"{id_} : places de « {ec['ecole_programme'][:40]} » prêtées au lieu {a and a['lieu']!r}")
-            if not any(str(x["nombre"]) == str(e.get("nombre")) and x["porte_colonne"] == e.get("colonne")
+            if not any(str(x["nombre"]) == ("" if e.get("nombre") is None else str(e.get("nombre")))
+                       and x["porte_colonne"] == e.get("colonne")
                        and x["page"] == str(e.get("page")) for x in lignes):
                 out.append(f"{id_} : nombre {e.get('nombre')} ({e.get('colonne')}) absent de la ligne {e.get('n')}")
+    return out
+
+
+def meme_campus(campus: str, commune: str) -> bool:
+    """Le campus nommé par une porte de places est-il la commune du lieu ? (« Clermont-Ferrand » / « Clermont-Ferrand »,
+    « Paris » / « Paris » ; accents et casse ignorés.)"""
+    def plat(x):
+        return unicodedata.normalize("NFKD", x).encode("ascii", "ignore").decode().lower().strip()
+    return plat(commune).startswith(plat(campus))
+
+
+def t_campus(con, t, fs) -> list[str]:
+    """B528 : chaque porte qui nomme un campus est sur une fiche dont le lieu est ce campus."""
+    out = []
+    for id_, f in fs.items():
+        txt = _txt(f, "ecole_places_2026")
+        a = t["actions"].get(_txt(f, "ecole_cle") or "")
+        for e in json.loads(txt) if txt else []:
+            for x in t["places"].get(int(e.get("n", -1)), []):
+                if (x.get("campus") and x["porte_colonne"] == e.get("colonne") and x["porte_libelle"] == e.get("libelle")
+                        and (a is None or not meme_campus(x["campus"], a["commune"]))):
+                    out.append(f"{id_} : places du campus {x['campus']} (ligne {e.get('n')}) sur le lieu "
+                               f"{a and a['commune']!r}")
     return out
 
 
@@ -326,7 +354,7 @@ def canonique(avant: sqlite3.Connection, apres: sqlite3.Connection) -> list[str]
 
 CONTROLES = {"T-V3B-RECO": t_reco, "T-V3B-ECHEANCE": t_echeance, "T-V3B-RATTACHE": t_rattache,
              "T-V3B-DOUBLON": t_doublon, "T-V3B-MOTS": t_mots, "T-V3B-PRIX": t_prix, "T-V3B-PLACES": t_places,
-             "T-V3B-TIERS": t_tiers, "T-V3B-EMPLOI": t_emploi}
+             "T-V3B-TIERS": t_tiers, "T-V3B-EMPLOI": t_emploi, "T-V3B-CAMPUS": t_campus}
 
 
 def controler(con: sqlite3.Connection, t: dict | None = None, cles: set | None = None) -> dict[str, list]:
