@@ -63,14 +63,16 @@ def prix(a: dict) -> dict:
 
 def main() -> None:
     m7 = json.loads(M7.read_text(encoding="utf-8"))
-    actions = {r["Action de Formation (AF) identifiant Onisep"]: r for r in lire_csv("actions")}
+    # Index par (action, UAI) : 4 actions sont listées à deux lieux (B524 ; défaut vu par la relecture indépendante).
+    actions = {(r["Action de Formation (AF) identifiant Onisep"], r["ENS code UAI"].strip()): r for r in lire_csv("actions")}
     xml = fiches_xml()
     with open(REF / "v3b_rattachements.csv", encoding="utf-8") as f:
         rat = {r["cle"]: r for r in csv.DictReader(f, delimiter=";")}
     sortie = []
     for a in m7:
         cle = f"{a['AF']}|{a['uai']}"
-        fx = xml.get(for_id(actions[a["AF"]]["FOR URL et ID Onisep"]))
+        brut = actions[(a["AF"], a["uai"])]
+        fx = xml.get(for_id(brut["FOR URL et ID Onisep"]))
         sortie.append({"cle": cle, "AF": a["AF"], "uai": a["uai"], "lieu": a["lieu"], "commune": a["commune"],
                        "statut_lieu": a["statut"], "famille_onisep": a["famille"], "classe": a["classe"],
                        "intitule_onisep": a["intitule_onisep"],
@@ -79,6 +81,11 @@ def main() -> None:
                        "porte": PORTE.get(a["entree"]), "rncp": a["rncp"], "rncp_type": a["rncp_type"],
                        "rncp_intitule": a["rncp_intitule"], "rncp_fin": a["rncp_fin"],
                        "certificateurs": a["certificateurs"], "prix": prix(a),
+                       "geo": {"adresse": brut["ENS adresse"], "code_postal": brut["ENS code postal"],
+                               "departement": brut["ENS département"], "academie": brut["ENS académie"],
+                               "region": brut["ENS région"], "lat": float(brut["ENS latitude"]) if brut["ENS latitude"] else None,
+                               "lon": float(brut["ENS longitude"]) if brut["ENS longitude"] else None},
+                       "page_onisep_formation": brut["FOR URL et ID Onisep"], "page_action": brut["AF page web"],
                        "rattachement": rat[cle]["statut"] if cle in rat else "entree_en_cours_d_etudes"})
     if len(sortie) != 342 or len({x["AF"] for x in sortie}) != 338:
         raise SystemExit(f"périmètre inattendu : {len(sortie)} lignes, {len({x['AF'] for x in sortie})} actions")
