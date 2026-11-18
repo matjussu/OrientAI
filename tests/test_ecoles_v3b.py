@@ -118,3 +118,15 @@ def test_domaines_des_fiches_neuves(monkeypatch):
     for cle in ("AF.43242|0783054W", "AF.74074|0754566F", "AF.79545|0754107G"):
         assert par_cle[cle]["domaine"] == "non_precise"
     assert e.bilan()["comptes"]["domaine_par_nsf"] == 19
+
+
+def test_prix_de_la_premiere_annee(monkeypatch):
+    """Revue des 20 fiches (18/11) : « 4 500 euros la 1re année, gratuit en apprentissage la 2e et 3e années » se dit tel
+    quel, sans total ni moyenne ; le levier `prix_premiere_annee_moyenne` (la lecture d'avant) fait rougir T-V3B-PRIX."""
+    e, con = construire(monkeypatch)
+    v = {(i, c): (n, t) for i, c, _, n, t in con.execute("SELECT * FROM valeur")}
+    esta = e.ids_par_cle["AF.133371|0900362E"][0]
+    assert v[(esta, "ecole_prix")][0] == 4500 and "1re année" in v[(esta, "ecole_prix")][1]
+    assert (esta, "ecole_prix_total") not in v
+    _, con = construire(monkeypatch, "prix_premiere_annee_moyenne")
+    assert "T-V3B-PRIX" in C.controler(con, T)

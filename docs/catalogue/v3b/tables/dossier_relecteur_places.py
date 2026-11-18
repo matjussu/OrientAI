@@ -62,10 +62,17 @@ def main() -> None:
     par_n = defaultdict(list)
     for r in apres:
         par_n[int(r["n"])].append(r)
+    # Page de l'EN-TÊTE de chaque annexe : celle qui porte le titre « Annexe N » (défaut du 18/11 : la première page
+    # portant une ligne de l'annexe donnait 41 et 50, alors que les en-têtes des annexes 4 et 5 sont en bas des pages 40
+    # et 49).
     annexe_premiere_page = {}
-    for r in apres:
-        p = min(int(x) for x in r["pages"].split())
-        annexe_premiere_page[r["annexe"]] = min(p, annexe_premiere_page.get(r["annexe"], 10_000))
+    texte_pdf = subprocess.run(["pdftotext", "-layout", str(PDF), "-"], capture_output=True, text=True,
+                               check=True).stdout.split("\f")
+    for i, page_txt in enumerate(texte_pdf, 1):
+        for m in re.finditer(r"^Annexe ([2-5])\s*$", page_txt, re.M):
+            annexe_premiere_page.setdefault(m.group(1), i)
+    if sorted(annexe_premiere_page) != ["2", "3", "4", "5"]:
+        raise SystemExit(f"en-têtes d'annexes introuvables : {annexe_premiere_page}")
     pages = sorted({int(p) for n in ech for p in par_n[n][0]["pages"].split()} | set(annexe_premiere_page.values()))
     SORTIE.mkdir(parents=True, exist_ok=True)
     (SORTIE / "pages").mkdir()

@@ -234,6 +234,17 @@ class EcolesV3b:
         self.comptes["fiches_neuves"] += 1
         return id_
 
+    def communes_de_ligne(self, n: int, ec: dict) -> set[str]:
+        """Communes des lieux de la couche 1 qui reçoivent la ligne de places n (même diplôme, école de la ligne)."""
+        if not hasattr(self, "_communes_ligne"):
+            self._communes_ligne = {}
+        if n not in self._communes_ligne:
+            rncp = self.t["places"][n][0]["rncp"]
+            self._communes_ligne[n] = {a["commune"] for a in self.t["actions"].values() if a["rncp"] == rncp
+                                       and re.search(ec["motif_lieu"], a["lieu"])
+                                       and (not ec["motif_commune"] or re.match(ec["motif_commune"], a["commune"]))}
+        return self._communes_ligne[n]
+
     def _places(self, a: dict) -> list[dict]:
         out = []
         for n, ec in self.t["places_ecoles"].items():
@@ -258,10 +269,18 @@ class EcolesV3b:
                 if x["nombre"]:
                     out.append({"n": n, "page": int(x["page"]), "colonne": x["porte_colonne"],
                                 "libelle": x["porte_libelle"], "nombre": int(x["nombre"])})
+                    # Revue des 20 fiches (Jarvis, 18/11) : une ligne qui va à plusieurs lieux de l'école sans nommer de
+                    # campus donne les places du programme pour toute l'école ; la fiche le dit (levier
+                    # `places_portee_tue`).
+                    if (not x.get("campus") and len(self.communes_de_ligne(n, ec)) > 1
+                            and self.sabotage != "places_portee_tue"):
+                        out[-1]["toute_ecole"] = True
                     # Total et répartition (relecture indépendante du 18/11, règle de Jarvis) : le rôle suit la porte,
                     # jamais un total et ses parties présentés comme des portes distinctes (levier `total_et_parties`).
                     if x.get("role") and self.sabotage != "total_et_parties":
                         out[-1]["role"] = x["role"]
+                    if x.get("campus"):
+                        out[-1]["campus"] = x["campus"]
                 elif x["porte_libelle"].startswith("non communiqué"):
                     # « NC » du document : l'école ne communique pas ce chiffre ; ni zéro ni blanc (Jarvis, 18/11).
                     out.append({"n": n, "page": int(x["page"]), "colonne": x["porte_colonne"],
@@ -306,6 +325,15 @@ class EcolesV3b:
                          texte=f"{_euros(p['total'])} euros pour les {p['duree']} {an} (selon l'Onisep, tarif "
                                f"{p['annee_tarif']}), soit environ {_euros(moyen)} euros par an en moyenne (le total "
                                f"divisé par {p['duree']})")
+        elif p["statut"] == "premiere_annee":
+            if sab == "prix_premiere_annee_moyenne":
+                # Levier : la lecture d'avant, le prix de la 1re année pris pour le total du cursus.
+                self._valeur(id_, "ecole_prix_total", num=p["premiere_annee"], unite="eur", ident=a["AF"])
+                self._valeur(id_, "ecole_prix", num=round(p["premiere_annee"] / p["duree"]), unite="eur", ident=a["AF"])
+            else:
+                self._valeur(id_, "ecole_prix", num=p["premiere_annee"], unite="eur", ident=a["AF"],
+                             selon="selon l'Onisep", texte=f"{_euros(p['premiere_annee'])} euros la 1re année ; "
+                             f"{p['suite']} (selon l'Onisep, tarif {p['annee_tarif']})")
         elif p["statut"] == "fourchette":
             self._valeur(id_, "ecole_prix", unite="eur", ident=a["AF"], selon="selon l'Onisep",
                          texte=f"entre {_euros(p['min'])} et {_euros(p['max'])} euros pour le cursus, selon le parcours "

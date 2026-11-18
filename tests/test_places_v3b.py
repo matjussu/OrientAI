@@ -80,5 +80,7 @@ def test_total_et_parties_marques_par_la_regle():
             continue
         assert ({x["role"] for x in xs} - {""} != set()) == bool(egal), n
         if egal:
-            assert princ[0]["role"] == "total" and all(x["role"] == "partie" for x in ast), n
-    assert sum(1 for r in TABLE if r["role"] == "total") == 42      # mesure du 18/11 : 41 par la règle, plus 162
+            attendu = ("total", "partie") if n in RP.TOTAUX_ECRITS else ("egalite", "egalite_partie")
+            assert princ[0]["role"] == attendu[0] and all(x["role"] == attendu[1] for x in ast), n
+    assert sum(1 for r in TABLE if r["role"] == "total") == 1        # seul total écrit : ligne 31 (en-tête lu le 18/11)
+    assert sum(1 for r in TABLE if r["role"] == "egalite") == 41     # 40 par la règle, plus 162

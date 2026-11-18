@@ -6176,12 +6176,10 @@
    "prix": {
     "texte_source": "4500 euros en 2026 (4500 euros la 1re année, gratuit en apprentissage la 2e et 3e années)",
     "annee_tarif": "2026",
-    "statut": "total",
-    "total": 4500,
+    "statut": "premiere_annee",
+    "premiere_annee": 4500,
     "duree": 3,
-    "moyen_an_brut": 1500.0,
-    "moyen_an": 1500,
-    "par_an_partiel_ignore": false
+    "suite": "gratuit en apprentissage la 2e et 3e années"
    },
    "geo": {
     "adresse": "3 rue du Docteur Fréry",
@@ -10468,12 +10466,10 @@
    "prix": {
     "texte_source": "5500 euros en 2026 (5500 euros en 1re année, 2e et 3e années gratuits en apprentissage)",
     "annee_tarif": "2026",
-    "statut": "total",
-    "total": 5500,
+    "statut": "premiere_annee",
+    "premiere_annee": 5500,
     "duree": 3,
-    "moyen_an_brut": 1833.3,
-    "moyen_an": 1800,
-    "par_an_partiel_ignore": false
+    "suite": "2e et 3e années gratuits en apprentissage"
    },
    "geo": {
     "adresse": "2 rue de l'industrie, PAE Degrad des Cannes",
@@ -12116,12 +12112,10 @@
    "prix": {
     "texte_source": "10500 euros en 2026 (10500 euros la 1re année, tarif année 2 en fonction du MSc choisi)",
     "annee_tarif": "2026",
-    "statut": "total",
-    "total": 10500,
+    "statut": "premiere_annee",
+    "premiere_annee": 10500,
     "duree": 2,
-    "moyen_an_brut": 5250.0,
-    "moyen_an": 5300,
-    "par_an_partiel_ignore": false
+    "suite": "tarif année 2 en fonction du MSc choisi"
    },
    "geo": {
     "adresse": "30-32 rue Henri Barbusse",

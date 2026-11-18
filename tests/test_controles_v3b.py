@@ -151,6 +151,9 @@ TEMOINS = {
     "incoherent_affiche": ("T-V3B-INCOHERENT", ajouter(
         ("psup:26157", "ecole_places_2026", None, json.dumps(
             [{"n": 237, "page": 48, "colonne": "principale", "libelle": "Concours propre", "nombre": 40}])))),
+    # INSEEC Grande École (ligne 14, lieux à Bordeaux, Lyon et Paris) sans « pour toute l'école ».
+    "places_portee_tue": ("T-V3B-PORTEE", ajouter(
+        ("psup:26157", "ecole_places_2026", None, json.dumps(_places(14, T["places"][14][0]["rncp"]))))),
     "tiers_par_siren": ("T-V3B-TIERS", ajouter(
         ("psup:26156", "ecole_delivre_par", None, "Le diplôme est délivré par CentraleSupélec."))),
     "taux_brut_seul": ("T-V3B-EMPLOI", remplacer(
@@ -251,4 +254,4 @@ def test_leviers_tous_temoins():
     """Chaque contrôle nommé a son levier, et chaque levier de base a son témoin fautif ici."""
     base_ = {v for k, v in C.LEVIERS.items() if k in C.CONTROLES}
     assert base_ == set(TEMOINS), base_ ^ set(TEMOINS)
-    assert len(C.LEVIERS) == 15          # 14 contrôles (dont CAMPUS, TOTAL, INCOHERENT) et la garde de licence
+    assert len(C.LEVIERS) == 16          # 15 contrôles (dont CAMPUS, TOTAL, INCOHERENT, PORTEE) et la garde de licence
