@@ -129,6 +129,7 @@ SABOTAGES = {
     "taux_brut_seul": "V3b T-V3B-EMPLOI : taux d'emploi brut seul",
     "construction_a_blanc": "V3b T-V3B-CANONIQUE : couche 1 non construite (témoin canonique)",
     "source_non_exposee": "V3b T-V3B-LICENCE : source du lot hors des licences exposées (la construction échoue)",
+    "programme_debut_porte": "V3b T-V3B-ANNEE : début du programme pris à l'entrée de la fiche",
 }
 
 
@@ -323,6 +324,21 @@ class EcolesV3b:
                                        and (not ec["motif_commune"] or re.match(ec["motif_commune"], a["commune"]))}
         return self._communes_ligne[n]
 
+    def programme(self, n: int, ec: dict) -> tuple[int | None, int | None]:
+        """(début, sortie) du programme de la ligne de places n, en années après le bac. Relecture d'affichage du 18/11
+        (E-03) : le document numérote les admissions sur titres par année DU PROGRAMME. Annexe 2 (programmes grande
+        école, voie des prépas) : l'année 1 suit une prépa, début à bac+2. Annexes 3 à 5 : la plus petite entrée des
+        actions de la couche 1 qui reçoivent la ligne (même diplôme, école de la ligne). Mesure du 18/11 sur la base
+        79210ffe1ff4 : 21 libellés du document qui écrivent « Bac+N » sur 21 retombent sur début + année - 1 (4 faux
+        avec la plus petite entrée seule, tous à l'annexe 2). Levier `programme_debut_porte` : l'entrée de la fiche."""
+        actions = [x for x in self.t["actions"].values() if x["rncp"] == self.t["places"][n][0]["rncp"]
+                   and re.search(ec["motif_lieu"], x["lieu"])
+                   and (not ec["motif_commune"] or re.match(ec["motif_commune"], x["commune"]))]
+        entrees = [x["entree_bac_plus"] for x in actions if x.get("entree_bac_plus") is not None]
+        sorties = [x["sortie_bac_plus"] for x in actions if x.get("sortie_bac_plus") is not None]
+        debut = 2 if int(self.t["places"][n][0]["annexe"]) == 2 else (min(entrees) if entrees else None)
+        return debut, (max(sorties) if sorties else None)
+
     def _places(self, a: dict) -> list[dict]:
         out = []
         for n, ec in self.t["places_ecoles"].items():
@@ -345,8 +361,11 @@ class EcolesV3b:
                         and self.sabotage != "places_autre_campus":
                     continue
                 if x["nombre"]:
+                    debut, sortie = ((a.get("entree_bac_plus"), a.get("sortie_bac_plus"))
+                                     if self.sabotage == "programme_debut_porte" else self.programme(n, ec))
                     out.append({"n": n, "page": int(x["page"]), "colonne": x["porte_colonne"],
-                                "libelle": x["porte_libelle"], "nombre": int(x["nombre"]), "annexe": int(x["annexe"])})
+                                "libelle": x["porte_libelle"], "nombre": int(x["nombre"]), "annexe": int(x["annexe"]),
+                                "debut_programme": debut, "sortie_programme": sortie})
                     # Revue des 20 fiches (Jarvis, 18/11) : une ligne qui va à plusieurs lieux de l'école sans nommer de
                     # campus donne les places du programme pour toute l'école ; la fiche le dit (levier
                     # `places_portee_tue`).

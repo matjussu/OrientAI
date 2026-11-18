@@ -65,6 +65,8 @@ LEVIERS = {
     "T-V3B-ENTREE": "entree_absente",
     # Décision 14 de Matteo (option B, 18/11) : fiches des concours communs, depuis l'annexe 1 et la table seules.
     "T-V3B-CONCOURS": "concours_compte_large",
+    # Relecture d'affichage du 18/11 (E-03) : l'année d'une admission sur titres est celle du programme.
+    "T-V3B-ANNEE": "programme_debut_porte",
     "T-V3B-TIERS": "tiers_par_siren",
     "T-V3B-EMPLOI": "taux_brut_seul",
     "T-V3B-BLOC": "bloc_melange",          # et bloc_sans_grade, bloc_master_porte (sorties d'outils, sorties_v3b.py)
@@ -358,6 +360,25 @@ def t_entree(con, t, fs) -> list[str]:
     return out
 
 
+def t_annee(con, t, fs) -> list[str]:
+    """Relecture d'affichage du 18/11 (E-03) : une admission sur titres dont le libellé du document écrit « Bac+N » tombe
+    sur début du programme + année - 1. Une preuve sur zéro libellé échoue (la donnée ne porterait plus le début)."""
+    out, vus = [], 0
+    for id_, f in fs.items():
+        for x in json.loads(_txt(f, "ecole_places_2026") or "[]"):
+            m = re.search(r"(?i)bac\s*\+\s*(\d)", x.get("libelle") or "")
+            col = x.get("colonne") or ""
+            if not (m and re.fullmatch(r"ast_\de_annee|ast_1re_annee", col)):
+                continue
+            vus += 1
+            d = x.get("debut_programme")
+            if d is None or d + int(col[4]) - 1 != int(m.group(1)):
+                out.append(f"{id_} : « {x['libelle']} » en {col}, début du programme {d}")
+    if fs and not vus:
+        out.append("aucune admission sur titres « Bac+N » lue : le début du programme n'est plus vérifié")
+    return out
+
+
 def t_concours(con, t, fs, cles: set | None = None) -> list[str]:
     """Chaque banque de l'annexe 1 a son nœud `concours:<clé>` (sur une vraie construction, `cles` None), et son contenu
     est celui que la règle de rattachement donne sur la table relue : écoles, places, portes non comptées."""
@@ -507,7 +528,8 @@ CONTROLES = {"T-V3B-RECO": t_reco, "T-V3B-ECHEANCE": t_echeance, "T-V3B-RATTACHE
              "T-V3B-DOUBLON": t_doublon, "T-V3B-MOTS": t_mots, "T-V3B-PRIX": t_prix, "T-V3B-PLACES": t_places,
              "T-V3B-TIERS": t_tiers, "T-V3B-EMPLOI": t_emploi, "T-V3B-CAMPUS": t_campus,
              "T-V3B-TOTAL": t_total, "T-V3B-INCOHERENT": t_incoherent,
-             "T-V3B-PORTEE": t_portee, "T-V3B-ENTREE": t_entree, "T-V3B-CONCOURS": t_concours}
+             "T-V3B-PORTEE": t_portee, "T-V3B-ENTREE": t_entree, "T-V3B-CONCOURS": t_concours,
+             "T-V3B-ANNEE": t_annee}
 
 
 def controler(con: sqlite3.Connection, t: dict | None = None, cles: set | None = None) -> dict[str, list]:

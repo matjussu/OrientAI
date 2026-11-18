@@ -21,7 +21,8 @@ from src.eval.couverture import sorties_v3b as S
 
 T = C.tables()
 ESSEC, EST, PGE, SMS = "AF.75626|0951266K", "AF.56649|0101117K", "AF.29836|0951266K", "AF.57525|0756500H"
-CLES = {ESSEC, EST, PGE, SMS}
+KED = "AF.58311|0333326L"       # Kedge, programme grande école (ligne 21 : « Ecricome Tremplin Bac+2 » en 1re année)
+CLES = {ESSEC, EST, PGE, SMS, KED}
 BASE_SERVIE = Path.home() / "projets/_orientai-ref/train1-2026-11-17-d/base_etape_c.sqlite"
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre",
         "décembre"]
@@ -60,10 +61,16 @@ def _valeurs(fid: str, cle: str, neuve: bool = False) -> list[tuple]:
 
 
 def _places(n: int, rncp_attendu: str) -> list[dict]:
+    from src.collect.ecoles_v3b import EcolesV3b
     lignes = T["places"][n]
     assert lignes[0]["rncp"] == rncp_attendu
+    e = EcolesV3b([], [], [], T)
+    debut, sortie = e.programme(n, T["places_ecoles"][n])
+    toute = len(e.communes_de_ligne(n, T["places_ecoles"][n])) > 1      # comme la construction (ligne sans campus)
     return [{"n": n, "page": int(x["page"]), "colonne": x["porte_colonne"], "libelle": x["porte_libelle"],
-             "nombre": int(x["nombre"]), **({"role": x["role"]} if x.get("role") else {})}
+             "nombre": int(x["nombre"]), "debut_programme": debut, "sortie_programme": sortie,
+             **({"toute_ecole": True} if toute and not x.get("campus") else {}),
+             **({"role": x["role"]} if x.get("role") else {})}
             for x in lignes if x["nombre"]]
 
 
@@ -75,6 +82,8 @@ def base(tmp_path: Path, nom: str = "juste", modifier=None) -> sqlite3.Connectio
     lignes = []
     lignes += _valeurs("psup:26156", ESSEC) + _valeurs("psup:26157", ESSEC) + _valeurs("psup:29429", EST)
     lignes += _valeurs("univ:ePGE000001", PGE, neuve=True) + _valeurs("univ:eSMS000001", SMS, neuve=True)
+    lignes += _valeurs("univ:eKED000001", KED, neuve=True)
+    lignes.append(("univ:eKED000001", "ecole_places_2026", None, json.dumps(_places(21, "RNCP36419"))))
     lignes.append(("psup:26156", "ecole_places_2026", None, json.dumps(_places(36, "RNCP40810"))))
     lignes.append(("univ:ePGE000001", "ecole_places_2026", None, json.dumps(_places(9, "RNCP41200"))))
     if modifier:
@@ -154,13 +163,20 @@ TEMOINS = {
             [{"n": 237, "page": 48, "colonne": "principale", "libelle": "Concours propre", "nombre": 40}])))),
     # INSEEC Grande École (ligne 14, lieux à Bordeaux, Lyon et Paris) sans « pour toute l'école ».
     "places_portee_tue": ("T-V3B-PORTEE", ajouter(
-        ("psup:26157", "ecole_places_2026", None, json.dumps(_places(14, T["places"][14][0]["rncp"]))))),
+        ("psup:26157", "ecole_places_2026", None, json.dumps([{k: v for k, v in x.items() if k != "toute_ecole"}
+                                                             for x in _places(14, T["places"][14][0]["rncp"])])))),
     "entree_absente": ("T-V3B-ENTREE", lambda lignes: [x for x in lignes if not (x[0] == "psup:26156"
                                                                                    and x[1] == "ecole_entree")]),
     # Fiches de concours : toute porte qui nomme la banque compte (Passerelle Bachelor, le total écrit d'emlyon).
     "concours_compte_large": ("T-V3B-CONCOURS", lambda lignes: lignes),
     "tiers_par_siren": ("T-V3B-TIERS", ajouter(
         ("psup:26156", "ecole_delivre_par", None, "Le diplôme est délivré par CentraleSupélec."))),
+    # Relecture d'affichage du 18/11 (E-03) : le début du programme pris à l'entrée de la fiche (Kedge, L3 : bac+2
+    # pour la 1re année, juste par hasard ; la 2e année « Tremplin Bac+3 » donne alors bac+3, juste aussi) : on le
+    # prend à 0, comme la plus petite entrée d'une ligne de l'annexe 2 qui a aussi une entrée après le bac (lignes 5, 20).
+    "programme_debut_porte": ("T-V3B-ANNEE", lambda lignes: [
+        (i, c, n, json.dumps([{**x, "debut_programme": 0} for x in json.loads(t)]) if c == "ecole_places_2026"
+         and i == "univ:eKED000001" else t) for i, c, n, t in lignes]),
     "taux_brut_seul": ("T-V3B-EMPLOI", remplacer(
         "psup:26156", "ecole_devenir_12m",
         texte=json.dumps({"taux_brut_sortants": 23.36, "uai": "0951214D", "diplome": "M000231"}))),
@@ -269,4 +285,4 @@ def test_leviers_tous_temoins():
     """Chaque contrôle nommé a son levier, et chaque levier de base a son témoin fautif ici."""
     base_ = {v for k, v in C.LEVIERS.items() if k in C.CONTROLES}
     assert base_ == set(TEMOINS), base_ ^ set(TEMOINS)
-    assert len(C.LEVIERS) == 18          # 17 contrôles (dont CAMPUS, TOTAL, INCOHERENT, PORTEE, ENTREE, CONCOURS) et la licence
+    assert len(C.LEVIERS) == 19          # 18 contrôles (dont CAMPUS, TOTAL, INCOHERENT, PORTEE, ENTREE, CONCOURS, ANNEE) et la licence
