@@ -470,17 +470,20 @@ class EcolesV3b:
                          ident=f"{d['uai']}|{d['diplome']}", selon="selon InserSup")
         # Noms de recherche (B517 ; retour de Matteo 15742) : intitulé Onisep, titre RNCP, sigle du diplôme, sigle de
         # l'établissement, sous-domaines et métiers liés de l'Onisep (gelés par `geler.py`, aucun mot tapé).
-        noms = {a["intitule_onisep"], a["rncp_intitule"], a["sigle_onisep"], a.get("sigle_etablissement", ""),
+        noms = {a["intitule_onisep"], a["rncp_intitule"], a["sigle_onisep"],
                 *a.get("domaines_onisep", []), *a.get("metiers_onisep", [])}
-        # D (relecture d'affichage du 18/11, S-37) : le nom du lieu Onisep. Une fiche Parcoursup enrichie garde son nom
-        # Parcoursup (« ISG Paris ») ; mesure du 18/11 sur la base 79210ffe1ff4, 11 noms d'établissement sur 105 introuvables
-        # par trouver_formation (« Institut Supérieur de Gestion », EGC, EM Strasbourg...). Levier `alias_sans_lieu`.
-        if sab != "alias_sans_lieu":
-            noms.add(a["lieu"])
-        for nom in sorted(noms - {""}):
-            self.alias.append((id_, "alias_recherche_ecole", nom))
-            if self.g is not None:
-                self.g.ajouter_identifiant(id_, "alias_recherche_ecole", nom, S_ONISEP)
+        # Noms DE L'ÉTABLISSEMENT, à part (système `alias_nom_ecole`) : le nom du lieu Onisep (D, relecture d'affichage du
+        # 18/11, S-37 : une fiche Parcoursup enrichie garde son nom Parcoursup, « ISG Paris » ; 11 noms d'établissement
+        # sur 105 introuvables le 18/11) et le sigle de l'établissement. Seuls ces noms départagent une égalité par
+        # l'expression entière (outils.trouver_formation) : mesure du 18/11, les métiers liés de l'Onisep mettaient EDHEC
+        # en tête de « Génie mécanique » à Villeneuve-d'Ascq (« chargé d'affaires en génie mécanique »). Levier
+        # `alias_sans_lieu` : le nom du lieu n'est pas posé.
+        noms_ecole = {a.get("sigle_etablissement", "")} | ({a["lieu"]} if sab != "alias_sans_lieu" else set())
+        for systeme, ensemble in (("alias_recherche_ecole", noms), ("alias_nom_ecole", noms_ecole)):
+            for nom in sorted(ensemble - {""}):
+                self.alias.append((id_, systeme, nom))
+                if self.g is not None:
+                    self.g.ajouter_identifiant(id_, systeme, nom, S_ONISEP)
 
     def construire(self) -> None:
         if self.sabotage == "construction_a_blanc":

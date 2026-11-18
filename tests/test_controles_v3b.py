@@ -93,7 +93,7 @@ def base(tmp_path: Path, nom: str = "juste", modifier=None) -> sqlite3.Connectio
                     [(i, i.split(":")[0], "") for i in sorted({x[0] for x in lignes})])
     # Noms de recherche (T-V3B-ALIAS) : le nom du lieu de chaque fiche, comme la construction.
     con.execute("CREATE TABLE identifiant (noeud_id TEXT, systeme TEXT, valeur TEXT, source_id TEXT)")
-    con.executemany("INSERT INTO identifiant VALUES (?, 'alias_recherche_ecole', ?, 'onisep')",
+    con.executemany("INSERT INTO identifiant VALUES (?, 'alias_nom_ecole', ?, 'onisep')",
                     [(i, T["actions"][t]["lieu"]) for i, c, n, t in lignes if c == "ecole_cle"
                      and not (modifier is TEMOINS_ALIAS and i == "psup:26156")])
     con.commit()

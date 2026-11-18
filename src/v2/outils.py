@@ -145,7 +145,7 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # V3b couche 1, C3 (src/v2/ecoles.py) : écoles privées et concours communs.
              "jointure_ecole_eteinte", "bloc_melange", "bloc_sans_grade", "bloc_master_porte", "mot_reconnue",
              "echeance_affichee", "concours_ignores", "prix_double", "titres_cours_de_cursus",
-             "places_parcoursup_confondues", "borne_cout_base", "prix_unite_apres", "insertion_double",
+             "places_parcoursup_confondues", "borne_cout_base", "prix_unite_apres", "insertion_double", "egalite_phrase_ignoree",
              "sante_arrondi_flottant",
              # B72 (ordre 2026-10-13-0836) : mots de discipline ignorés ; littéral non départagé avant l'enrichissement.
              "enrichissement_ignore", "litteral_apres",
@@ -1105,12 +1105,15 @@ class Outils:
         # Lot Dauphine (B332 (a), Jarvis 30/10) : alias de recherche relus d'un site d'université (« MIDO »), comptés comme
         # des mots enrichis (une correspondance littérale passe avant, comme pour B72), jamais affichés.
         alias: dict[str, str] = {}
+        alias_un: dict[str, list[str]] = {}       # chaque nom de recherche à part (départage par l'expression entière)
         if sabotage() != "alias_site_ignore":
             # V3b couche 1, C3 : les noms de recherche des écoles (intitulé Onisep, titre RNCP, sigles, domaines et métiers
             # liés de l'Onisep) comptent comme ceux d'un site d'université (B517 ; retour de Matteo 15742).
-            for fid, val in b.con.execute("SELECT noeud_id, valeur FROM identifiant WHERE systeme IN "
-                                          "('alias_recherche_site', 'alias_recherche_ecole')"):
+            for fid, sy, val in b.con.execute("SELECT noeud_id, systeme, valeur FROM identifiant WHERE systeme IN "
+                                              "('alias_recherche_site', 'alias_recherche_ecole', 'alias_nom_ecole')"):
                 alias[fid] = f"{alias.get(fid, '')} {normaliser(val)}".strip()
+                if sy == "alias_nom_ecole":         # noms de l'établissement seulement (départage par l'expression)
+                    alias_un.setdefault(fid, []).append(normaliser(val))
         out = []
         for f in b.con.execute("SELECT id, intitule, etablissement, filiere, specialite, type, type_libelle, espace, "
                                "domaine_regle FROM formation ORDER BY id"):
@@ -1125,6 +1128,7 @@ class Outils:
                         "enrichi_norm": enrichi, "mots_enrichis": mots | set(enrichi.split()),
                         "coords": [(x["lat"], x["lon"]) for x in ls if x["lat"] is not None],
                         "etab_norm": normaliser(f["etablissement"] or ""), "specialite": f["specialite"],
+                        "alias_norms": alias_un.get(f["id"], []),
                         "filiere": f["filiere"], "domaine_regle": f["domaine_regle"],   # B212 (prepas.py)
                         "type_libelle": f["type_libelle"],     # M6b, M6e (relecture de la prod) : _designation
                         "intitule_norm": normaliser(f["intitule"] or "")})
@@ -2687,7 +2691,18 @@ class Outils:
         nommes = [m for m in mots_demandes if m in self._types_index]
         types_du_texte = (set(bc._deplier_types(self.base, nommes))
                           if nommes and sabotage() != "type_du_texte_apres_commune" else set())
-        cands.sort(key=lambda x: (-x[0], apres and x[1]["id"] in par_enrichi,
+        # Relecture d'affichage V3b du 18/11 (S-37, décision de Jarvis) : « Institut Supérieur de Gestion » rendait 10 BTS
+        # et un master au score 1,0, aucune fiche de l'ISG ; les siennes, trouvées par leur nom de recherche (enrichi),
+        # passaient derrière les correspondances littérales (B72) et le groupe était coupé par id. À score égal, une fiche
+        # où l'expression demandée ENTIÈRE (au moins deux mots) se lit telle quelle dans le nom de l'établissement (le sien,
+        # ou un nom d'établissement de la couche 1, `alias_nom_ecole`) passe devant ; jamais par un métier ou un domaine lié
+        # (EDHEC devant « Génie mécanique », mesure du 18/11). Levier `egalite_phrase_ignoree`.
+        phrase = normaliser(p.texte)
+        par_phrase = sabotage() != "egalite_phrase_ignoree" and len(phrase.split()) >= 2
+
+        def sans_phrase(f: dict) -> bool:
+            return not any(f" {phrase} " in f" {n} " for n in [f["etab_norm"], *f.get("alias_norms", [])])
+        cands.sort(key=lambda x: (-x[0], par_phrase and sans_phrase(x[1]), apres and x[1]["id"] in par_enrichi,
                                   exact and not set(x[1]["intitule_norm"].split()) <= mots_demandes,
                                   bool(types_du_texte) and x[1]["type"] not in types_du_texte,
                                   par_commune and hors_commune(x[1]), x[3], x[1]["id"]))

@@ -1,10 +1,10 @@
 id;type;domaine_regle;motif;nomenclature;niveau;code;nomenclature_2;niveau_2;code_2;sec_nomenclature;sec_niveau;sec_code;regle;statut;relu_par;relu_le;note
-V3B-NSF-310;autre;V3B-NSF-310;.;nsf;grp;310;;;;;;;domaine_par_type;propose;;;V3b couche 1, fiches neuves d'écoles, à relire : écoles de commerce neuves, même groupe que la règle EG-ECOLE
-V3B-NSF-313;autre;V3B-NSF-313;.;nsf;grp;313;;;;;;;domaine_par_type;propose;;;V3b couche 1, fiches neuves d'écoles, à relire : finances, banque, assurances (table v3b_domaines_neuves.csv)
-V3B-NSF-315;autre;V3B-NSF-315;.;nsf;grp;315;;;;;;;domaine_par_type;propose;;;V3b couche 1, fiches neuves d'écoles, à relire : ressources humaines (table v3b_domaines_neuves.csv)
-V3B-NSF-321;autre;V3B-NSF-321;.;nsf;grp;321;;;;;;;domaine_par_type;propose;;;V3b couche 1, fiches neuves d'écoles, à relire : journalisme et communication (table v3b_domaines_neuves.csv)
-V3B-NSF-323;autre;V3B-NSF-323;.;nsf;grp;323;;;;;;;domaine_par_type;propose;;;V3b couche 1, fiches neuves d'écoles, à relire : image et son, spectacle (table v3b_domaines_neuves.csv)
-V3B-NSF-134;autre;V3B-NSF-134;.;nsf;grp;134;;;;;;;domaine_par_type;propose;;;V3b couche 1, fiches neuves d'écoles, à relire : disciplines artistiques, groupe des fiches Parcoursup du même UAI
+V3B-NSF-310;autre;V3B-NSF-310;.;nsf;grp;310;;;;;;;domaine_par_type;valide;Matteo;2026-11-18;V3b couche 1, fiches neuves d'écoles : écoles de commerce neuves, même groupe que la règle EG-ECOLE (Telegram 15782)
+V3B-NSF-313;autre;V3B-NSF-313;.;nsf;grp;313;;;;;;;domaine_par_type;valide;Matteo;2026-11-18;V3b couche 1, fiches neuves d'écoles : finances, banque, assurances (table v3b_domaines_neuves.csv) (Telegram 15782)
+V3B-NSF-315;autre;V3B-NSF-315;.;nsf;grp;315;;;;;;;domaine_par_type;valide;Matteo;2026-11-18;V3b couche 1, fiches neuves d'écoles : ressources humaines (table v3b_domaines_neuves.csv) (Telegram 15782)
+V3B-NSF-321;autre;V3B-NSF-321;.;nsf;grp;321;;;;;;;domaine_par_type;valide;Matteo;2026-11-18;V3b couche 1, fiches neuves d'écoles : journalisme et communication (table v3b_domaines_neuves.csv) (Telegram 15782)
+V3B-NSF-323;autre;V3B-NSF-323;.;nsf;grp;323;;;;;;;domaine_par_type;valide;Matteo;2026-11-18;V3b couche 1, fiches neuves d'écoles : image et son, spectacle (table v3b_domaines_neuves.csv) (Telegram 15782)
+V3B-NSF-134;autre;V3B-NSF-134;.;nsf;grp;134;;;;;;;domaine_par_type;valide;Matteo;2026-11-18;V3b couche 1, fiches neuves d'écoles : disciplines artistiques, groupe des fiches Parcoursup du même UAI (Telegram 15782)
 EG-CPGE;cpge;E05;.;nsf;grp;310;;;;;;;domaine_par_type;valide;Matteo (13393, « Ok relecture », relayé par Jarvis);2026-10-22;lot 1 éco-gestion (ordre 2026-10-22-1450) : prépas ECG, ECT, ENS D1 et D2, groupe 310 (spécialités plurivalentes des échanges et de la gestion), affiché Économie et gestion par le sous-domaine 31 (valide), à relire
 EG-CUPGE;cupge;E09;.;nsf;grp;310;;;;;;;domaine_par_type;valide;Matteo (13393, « Ok relecture », relayé par Jarvis);2026-10-22;lot 1 éco-gestion : CUPGE des écoles de commerce, même groupe que les prépas ECG, à relire
 EG-PREPA;autre;E09;.;nsf;grp;310;;;;;;;domaine_par_type;valide;Matteo (13393, « Ok relecture », relayé par Jarvis);2026-10-22;lot 1 éco-gestion : CPES économie, préparations aux concours des écoles de commerce, groupe 310, à relire

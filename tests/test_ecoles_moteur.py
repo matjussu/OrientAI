@@ -176,3 +176,34 @@ def test_insertion_generique_absente_a_cote_du_devenir(outils, monkeypatch):
     assert "Que deviennent les diplômés" in t and "Insertion professionnelle : non disponible" not in t
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "insertion_double")
     assert "Insertion professionnelle : non disponible" in jouer(outils, "lire_fiche", {"id": "psup:47629"}).texte
+
+
+@avec_base
+def test_ecoles_neuves_sous_leur_domaine(outils, monkeypatch):
+    """Les 6 règles V3B-NSF validées par Matteo (15782, 18/11) : les 144 écoles neuves rangées sont dans la vue
+    rangement_lu (elle ne lit que exact_code et valide), et une recherche filtrée par leur domaine les rend."""
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    con = outils.base.con
+    rangees = dict(con.execute("SELECT id, cle FROM rangement_lu WHERE role = 'principal' AND id LIKE 'univ:e%'"))
+    assert len(rangees) == 144
+    fid, cle = sorted(rangees.items())[0]
+    commune = con.execute("SELECT commune FROM lieu WHERE id = ? AND rang = 1", (fid,)).fetchone()[0]
+    t = jouer(outils, "chercher_formations", {"domaines": [cle], "communes": [commune]}).texte
+    assert fid in t, (fid, cle, commune)
+
+
+@avec_base
+def test_nom_complet_d_une_ecole_en_tete(outils, monkeypatch):
+    """S-37 de la relecture d'affichage du 18/11 : « Institut Supérieur de Gestion » rend une fiche de l'ISG en tête
+    (expression entière dans le nom de l'établissement, départage des égalités) ; levier egalite_phrase_ignoree."""
+    import re as _re
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    tete = lambda: _re.search(r"^- \[([^\]]+)\]", jouer(outils, "trouver_formation",  # noqa: E731
+                                                       {"texte": "Institut Supérieur de Gestion"}).texte, _re.M).group(1)
+    nom = outils.base.con.execute("SELECT etablissement FROM formation WHERE id = ?", (tete(),)).fetchone()[0]
+    alias = [v for (v,) in outils.base.con.execute(
+        "SELECT valeur FROM identifiant WHERE noeud_id = ? AND systeme = 'alias_nom_ecole'", (tete(),))]
+    assert "Institut Supérieur de Gestion" in [nom, *alias]
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "egalite_phrase_ignoree")
+    assert tete() not in [i for (i,) in outils.base.con.execute(
+        "SELECT noeud_id FROM identifiant WHERE systeme = 'alias_nom_ecole' AND valeur = 'Institut Supérieur de Gestion'")]
