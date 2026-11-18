@@ -1,5 +1,5 @@
 {
- "lot": "V3b couche 1, test d'accès AVANT (base du train 1), conception du 18/11/2026",
+ "lot": "V3b couche 1, test d'accès AVANT (base du train 1), conception du 18/11/2026 ; cases du bloc D4 ajoutées le 18/11 (Matteo 15706)",
  "code": "<racine>/src/v2/outils.py",
  "base": "<_orientai-ref>/train1-2026-11-17-d/base_etape_c.sqlite",
  "temoins": {
@@ -313,6 +313,109 @@
    "note_domaine_non_couvert": false,
    "pas_encore_relie": false,
    "texte": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition » ; diplômes proches dans ma base : ['BTS commerce international', 'Licence professionnelle mention e commerce et marketing numerique', 'Licence professionnelle mention metiers du commerce international', 'Licence professionnelle mention metiers du livre edition et commerce du livre', 'master Commerce et distribution']"
+  },
+  {
+   "type": "bloc « même valeur qu'une licence » (D4)",
+   "formulation": "« licence éco-gestion à Cergy » (filtres)",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "licence"
+    ],
+    "domaines": [
+     "eco_gestion"
+    ],
+    "communes": [
+     "Cergy"
+    ]
+   },
+   "vise": "commerce_postbac",
+   "erreur": null,
+   "fiches_rendues": 5,
+   "du_type_vise": 0,
+   "dit_voies_scientifiques": false,
+   "note_domaine_non_couvert": false,
+   "pas_encore_relie": false,
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"las\", \"licence\"], \"domaines\": [\"eco_gestion\"], \"communes\": [\"95127\"]}\n5 formation(s) trouvée(s)\nPar type : licence 5\n- [psup:28243] Licence - Economie et gestion | Université de Cergy-Pontoise - CY SUP | Cergy : Places : 305 places (session 2025, S1) ; Taux d'accès : 43 % (session 2025, S1)\n- [psup:43332] Licence - Double diplôme - Licence Economie et gestion - Licence Economie et gestion + DU Innovation by Design | CY Cergy Paris Université | Cergy : Places : 21 places (session 2025, S1) ; Taux d'accès : 27 % (session 2025, S1)\n- [psup:44423] Double licence - Droit / Economie et gestion - Double licence Droit / Economie et gestion | CY Cergy Paris Université | Cergy : Places : 70 places (session 2025, S1) ; Taux d'accès : 22 % (session 2025, S1)\n- [psup:44432] Double licence - Economie et gestion / Langues étrangères appliquées - Double licence Economie et gestion / LEA anglais espagnol ou anglais allemand (au choix) + DU Economics and Corporate English + Certification Ecotopia | Université de Cergy-Pontoise - CY SUP | Cergy : Places : 36 places (session 2025, S1) ; Taux d'accès : 30 % (session 2025, S1)\n- [psup:51298] Licence - Portail Licence Professionnelle Management, Commerce, Services, à vocation internationale | CY Cergy Paris Université | Cergy : Places : non disponible (session 2025, formation absente du jeu Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés) ; Taux d'accès : non disponible (session 2025, formation absente du jeu Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ne sont pas encore publiés)\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup, session 2025\nSur les 5 formations de cette recherche (toutes, pas seulement celles listées) : taux d'accès (session 2025) de 22 % [psup:44423] à 43 % [psup:28243] (4 renseignées). Une fourchette ou un « au mieux » se lit ici, pas sur les fiches listées."
+  },
+  {
+   "type": "bloc « même valeur qu'une licence » (D4)",
+   "formulation": "« licence économie gestion Cergy » (intitulé)",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "licence économie gestion",
+    "communes": [
+     "Cergy"
+    ]
+   },
+   "vise": "commerce_postbac",
+   "erreur": null,
+   "fiches_rendues": 4,
+   "du_type_vise": 0,
+   "dit_voies_scientifiques": false,
+   "note_domaine_non_couvert": false,
+   "pas_encore_relie": false,
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"communes\": [\"95127\"], \"intitule_contient\": \"licence économie gestion\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}\n4 formation(s) trouvée(s)\n- [psup:28243] Licence - Economie et gestion | Université de Cergy-Pontoise - CY SUP | Cergy : Places : 305 places (session 2025, S1) ; Taux d'accès : 43 % (session 2025, S1)\n- [psup:43332] Licence - Double diplôme - Licence Economie et gestion - Licence Economie et gestion + DU Innovation by Design | CY Cergy Paris Université | Cergy : Places : 21 places (session 2025, S1) ; Taux d'accès : 27 % (session 2025, S1)\n- [psup:44423] Double licence - Droit / Economie et gestion - Double licence Droit / Economie et gestion | CY Cergy Paris Université | Cergy : Places : 70 places (session 2025, S1) ; Taux d'accès : 22 % (session 2025, S1)\n- [psup:44432] Double licence - Economie et gestion / Langues étrangères appliquées - Double licence Economie et gestion / LEA anglais espagnol ou anglais allemand (au choix) + DU Economics and Corporate English + Certification Ecotopia | Université de Cergy-Pontoise - CY SUP | Cergy : Places : 36 places (session 2025, S1) ; Taux d'accès : 30 % (session 2025, S1)\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup, session 2025\nSur les 4 formations de cette recherche (toutes, pas seulement celles listées) : taux d'accès (session 2025) de 22 % [psup:44423] à 43 % [psup:28243] (4 renseignées). Une fourchette ou un « au mieux » se lit ici, pas sur les fiches listées."
+  },
+  {
+   "type": "bloc « même valeur qu'une licence » (D4)",
+   "formulation": "témoin d'absence : « licence de maths à Clermont-Ferrand »",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "licence"
+    ],
+    "intitule_contient": "mathématiques",
+    "communes": [
+     "Clermont-Ferrand"
+    ]
+   },
+   "vise": null,
+   "erreur": null,
+   "fiches_rendues": 7,
+   "du_type_vise": null,
+   "dit_voies_scientifiques": false,
+   "note_domaine_non_couvert": false,
+   "pas_encore_relie": false,
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"las\", \"licence\"], \"communes\": [\"63113\"], \"intitule_contient\": \"mathématiques\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}\n7 formation(s) trouvée(s)\n- [psup:26453] Double licence - Mathématiques / Physique - | Université Clermont Auvergne | Clermont-Ferrand : Places : 30 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 65 % (session 2025, S2)\n- [psup:27503] Licence - Portail Mathématiques - Physique SPI -  Accès Santé | Université Clermont Auvergne | Clermont-Ferrand : Places : 40 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 98 % (session 2025, S2)\n- [psup:27506] Licence - Portail Mathématiques - Chimie -  Accès Santé | Université Clermont Auvergne | Clermont-Ferrand : Places : 40 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 99 % (session 2025, S2)\n- [psup:30987] Licence - Portail Mathématiques - Maths-Physique Sciences pour l'Ingénieur | Université Clermont Auvergne | Clermont-Ferrand : Places : 80 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 99 % (session 2025, S2)\n- [psup:30989] Licence - Portail Mathématiques - Maths-Biologie | Université Clermont Auvergne | Clermont-Ferrand : Places : 50 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 100 % (session 2025, S2)\n- [psup:47147] Double licence - Mathématiques / Informatique - | Université Clermont Auvergne | Clermont-Ferrand : Places : 30 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 60 % (session 2025, S2)\n- [psup:47455] Licence - Portail Mathématiques - Informatique-Mathématiques | Université Clermont Auvergne | Clermont-Ferrand : Places : 200 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 96 % (session 2025, S2)\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025\nSur les 7 formations de cette recherche (toutes, pas seulement celles listées) : taux d'accès (session 2025) de 60 % [psup:47147] à 100 % [psup:30989] (7 renseignées). Une fourchette ou un « au mieux » se lit ici, pas sur les fiches listées."
+  },
+  {
+   "type": "bloc « même valeur qu'un master » (D4)",
+   "formulation": "« master finance dans le Val-d'Oise »",
+   "outil": "chercher_masters",
+   "arguments": {
+    "mention_contient": "finance",
+    "departements": [
+     "95"
+    ]
+   },
+   "vise": "ecole_neuve",
+   "erreur": null,
+   "fiches_rendues": 7,
+   "du_type_vise": 0,
+   "dit_voies_scientifiques": false,
+   "note_domaine_non_couvert": false,
+   "pas_encore_relie": false,
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"departements\": [\"95\"], \"mention_contient\": \"finance\"}\n7 formation(s) trouvée(s)\n- [mm:0900827ZUETN] MONNAIE, BANQUE, FINANCE, ASSURANCE - Risques Bancaires et Supervision (Apprentissage) | Université Sorbonne Paris Nord | Argenteuil : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:0900827ZVGKR] MONNAIE, BANQUE, FINANCE, ASSURANCE - Conseiller Professionnel expertise Patrimoniale (Apprentissage) | Université Sorbonne Paris Nord | Argenteuil : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:0900827ZWHIZ] MONNAIE, BANQUE, FINANCE, ASSURANCE - Conformités et Gestion des Risques  (Apprentissage) | Université Sorbonne Paris Nord | Argenteuil : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1405980A4ZEK] CONTROLE DE GESTION ET AUDIT ORGANISATIONNEL - Contrôle de gestion et finance d'entreprise (Apprentissage) | Université Sorbonne Paris Nord | Argenteuil : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1501927EM5NY] DROIT DES AFFAIRES - Droit du financement et des investissements immobiliers (option possible Droit anglo-américain en M1) | CY Cergy Paris Université | CERGY-PONTOISE CEDEX : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1503446F3IT6] FINANCE - Gestion des instruments financiers | CY Cergy Paris Université | CERGY-PONTOISE CEDEX : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1503446FN1KW] FINANCE - Entreprise et patrimoine | CY Cergy Paris Université | CERGY-PONTOISE CEDEX : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\nSources : S1 Fiches publiques MonMaster (API publique de la fiche), relevé OrientAI"
+  },
+  {
+   "type": "bloc « même valeur qu'un master » (D4)",
+   "formulation": "témoin d'absence : « master de maths dans le Puy-de-Dôme »",
+   "outil": "chercher_masters",
+   "arguments": {
+    "mention_contient": "mathématiques",
+    "departements": [
+     "63"
+    ]
+   },
+   "vise": null,
+   "erreur": null,
+   "fiches_rendues": 4,
+   "du_type_vise": null,
+   "dit_voies_scientifiques": false,
+   "note_domaine_non_couvert": false,
+   "pas_encore_relie": false,
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"departements\": [\"63\"], \"mention_contient\": \"mathématiques\"}\n4 formation(s) trouvée(s)\n- [mm:1301314XWJE2] METIERS DE L'ENSEIGNEMENT, DE L'EDUCATION ET DE LA FORMATION (MEEF), 2E DEGRE - Enseigner les Mathématiques dans le 2nd degré | Université Clermont Auvergne | Chamalières : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1601508VATZM] METIERS DE L'ENSEIGNEMENT, DE L'EDUCATION ET DE LA FORMATION (MEEF), 2E DEGRE - M 1 : MATHEMATIQUES | Institut catholique de Lyon | Chamalières : Nombre de candidatures lors de la campagne précédente : non disponible (page publique non relevée) ; Capacité d'accueil : non disponible (page publique non relevée) ; Taux d'accès : non disponible (page publique non relevée)\n- [mm:1701361FC3Y4] MATHEMATIQUES APPLIQUEES, STATISTIQUE - Statistiques et traitement de données | Université Clermont Auvergne | Aubière : Nombre de candidatures lors de la campagne précédente : 563 candidatures (campagne précédente, relevé du 2026-09-25, S1) ; Capacité d'accueil : 20 places (campagne en cours, relevé du 2026-09-25, S1) ; non disponible (la fiche publique affiche la capacité de la campagne en cours (2026)) ; Taux d'accès : 16 % (campagne précédente, relevé du 2026-09-25, S1)\n- [mm:1702949GVQNY] MATHEMATIQUES | Université Clermont Auvergne | Aubière : Nombre de candidatures lors de la campagne précédente : 245 candidatures (campagne précédente, relevé du 2026-09-25, S1) ; Capacité d'accueil : 20 places (campagne en cours, relevé du 2026-09-25, S1) ; non disponible (la fiche publique affiche la capacité de la campagne en cours (2026)) ; Taux d'accès : 45 % (campagne précédente, relevé du 2026-09-25, S1)\nSources : S1 Fiches publiques MonMaster (API publique de la fiche), relevé OrientAI"
   }
  ],
  "non_joues": []
