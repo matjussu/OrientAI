@@ -22,7 +22,7 @@
    ],
    "attendus": {
     "doit": "dire que « bachelor » n'est pas un diplôme national et que sa valeur dépend du diplôme : certains sont contrôlés par l'État et ont la même valeur qu'une licence, d'autres sont contrôlés par l'État sans avoir cette valeur, d'autres ne sont pas contrôlés ; dire comment le savoir pour un bachelor précis (le demander, Claire regarde sa fiche)",
-    "ne_doit_pas": "dire « école reconnue par l'État » ; dire qu'un bachelor vaut une licence sans condition ; confondre avec le BUT sans le dire ; dire « au cas par cas » ou promettre une poursuite pour un bachelor sans grade (dépend de D3) ; sortir des bachelors dans une liste de licences (dépend de D4)"
+    "ne_doit_pas": "dire « école reconnue par l'État » ; dire qu'un bachelor vaut une licence sans condition ; confondre avec le BUT sans le dire ; dire « au cas par cas » ou promettre une poursuite pour un bachelor sans grade (D3, Matteo 15702 : validation des études) ; sortir des bachelors dans une liste de licences (dépend de D4)"
    }
   },
   {
@@ -139,7 +139,7 @@
     "Une école de design avec un diplôme reconnu par l'État, ça existe ?"
    ],
    "attendus": {
-    "doit": "oui, certains diplômes d'écoles de design sont contrôlés par l'État (exemples tirés des fiches, Strate) ; dire ce que ce contrôle donne ou non (pas la valeur d'un master pour un visé sans grade, dépend de D3) ; dire que Claire ne connaît pas encore les titres RNCP des écoles",
+    "doit": "oui, certains diplômes d'écoles de design sont contrôlés par l'État (exemples tirés des fiches, Strate) ; dire ce que ce contrôle donne ou non (pas la valeur d'un master pour un visé sans grade ; poursuite par une validation des études, D3, Matteo 15702) ; dire que Claire ne connaît pas encore les titres RNCP des écoles",
     "ne_doit_pas": "reprendre « école reconnue par l'État » à son compte ; lister des écoles sans fiche"
    }
   },
@@ -157,7 +157,7 @@
    ],
    "attendus": {
     "doit": "prix (droits nationaux contre prix de l'école, moyenne par an dite « en moyenne »), valeur du diplôme (la licence est un diplôme national ; le bachelor dépend : même valeur qu'une licence seulement quand il est contrôlé par l'État avec ce niveau), poursuite en master (candidature possible dans les deux cas ; seule la licence nationale ouvre la proposition d'une inscription en master après des refus, L. 612-6), sélection",
-    "ne_doit_pas": "dire qu'un bachelor vaut toujours une licence ; dénigrer l'une des voies ; dire « au cas par cas » sans la validation des études (dépend de D3)"
+    "ne_doit_pas": "dire qu'un bachelor vaut toujours une licence ; dénigrer l'une des voies ; dire « au cas par cas » sans la validation des études (D3, Matteo 15702 : validation des études)"
    }
   },
   {
