@@ -58,6 +58,9 @@ LEVIERS = {
     "T-V3B-TOTAL": "total_et_parties",
     # Décision de Jarvis (18/11, RUBIKA) : une ligne dont le document se contredit n'affiche aucun de ses nombres.
     "T-V3B-INCOHERENT": "incoherent_affiche",
+    # Revue des 20 fiches (Jarvis, 18/11) : des places sans campus données à plusieurs lieux de l'école se disent
+    # « pour toute l'école, le document ne précise pas le campus ».
+    "T-V3B-PORTEE": "places_portee_tue",
     "T-V3B-TIERS": "tiers_par_siren",
     "T-V3B-EMPLOI": "taux_brut_seul",
     "T-V3B-BLOC": "bloc_melange",          # et bloc_sans_grade, bloc_master_porte (sorties d'outils, sorties_v3b.py)
@@ -225,6 +228,10 @@ def t_prix(con, t, fs) -> list[str]:
         if p["statut"] == "total":
             if tot != p["total"] or num != arrondi_d7(p["total"] / p["duree"]):
                 out.append(f"{id_} : prix {tot}/{num} au lieu de {p['total']}/{arrondi_d7(p['total'] / p['duree'])}")
+        elif p["statut"] == "premiere_annee":
+            # Prix de la seule 1re année : jamais de total ni de moyenne (revue des 20 fiches, 18/11).
+            if tot is not None or num != p["premiere_annee"] or "1re année" not in (_txt(f, "ecole_prix") or ""):
+                out.append(f"{id_} : prix de la 1re année {p['premiere_annee']} rendu {tot}/{num}")
         elif num is not None or tot is not None:
             out.append(f"{id_} : prix chiffré alors que la source donne « {p['statut']} »")
     return out
@@ -302,6 +309,26 @@ def t_incoherent(con, t, fs) -> list[str]:
             lignes = t["places"].get(int(e.get("n", -1)), [])
             if lignes and lignes[0].get("incoherent") and not e.get("incoherent"):
                 out.append(f"{id_} : nombre {e.get('nombre')} de la ligne {e.get('n')}, que le document contredit")
+    return out
+
+
+def t_portee(con, t, fs) -> list[str]:
+    """Une porte sans campus, sur une ligne de places que reçoivent plusieurs communes, porte `toute_ecole`."""
+    from src.collect import ecoles_v3b as E
+    e_ = E.EcolesV3b([], [], [], t)
+    out = []
+    for id_, f in fs.items():
+        txt = _txt(f, "ecole_places_2026")
+        for e in json.loads(txt) if txt else []:
+            n = int(e.get("n", -1))
+            ec = t["places_ecoles"].get(n)
+            if ec is None or e.get("incoherent") or e.get("campus"):
+                continue
+            camp = {x["porte_libelle"] for x in t["places"].get(n, []) if x.get("campus")}
+            if e.get("libelle") in camp:
+                continue
+            if len(e_.communes_de_ligne(n, ec)) > 1 and not e.get("toute_ecole"):
+                out.append(f"{id_} : places de la ligne {n} données à plusieurs lieux, sans « toute l'école »")
     return out
 
 
@@ -390,7 +417,8 @@ def canonique(avant: sqlite3.Connection, apres: sqlite3.Connection) -> list[str]
 CONTROLES = {"T-V3B-RECO": t_reco, "T-V3B-ECHEANCE": t_echeance, "T-V3B-RATTACHE": t_rattache,
              "T-V3B-DOUBLON": t_doublon, "T-V3B-MOTS": t_mots, "T-V3B-PRIX": t_prix, "T-V3B-PLACES": t_places,
              "T-V3B-TIERS": t_tiers, "T-V3B-EMPLOI": t_emploi, "T-V3B-CAMPUS": t_campus,
-             "T-V3B-TOTAL": t_total, "T-V3B-INCOHERENT": t_incoherent}
+             "T-V3B-TOTAL": t_total, "T-V3B-INCOHERENT": t_incoherent,
+             "T-V3B-PORTEE": t_portee}
 
 
 def controler(con: sqlite3.Connection, t: dict | None = None, cles: set | None = None) -> dict[str, list]:

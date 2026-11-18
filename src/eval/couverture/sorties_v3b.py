@@ -94,3 +94,37 @@ def bloc(avant: str, apres: str, types: dict[str, str], portes: dict[str, str], 
         if "prix :" not in l:
             out.append(f"{i} sans prix ni « à lire sur la fiche »")
     return out
+
+
+# ── Rendu de la fiche type (revue des 20 fiches, Jarvis, 18/11 ; `rendu_v3b.py`) ──
+
+def moitie(texte: str) -> list[str]:
+    """À 50 % ou plus d'« autre situation », la ligne du devenir dit que la source ne suit pas la moitié des diplômés."""
+    from src.eval.couverture.rendu_v3b import MOITIE
+    out = []
+    for l in texte.splitlines():
+        m = re.search(r"(\d+) % sont dans une autre situation", l)
+        if m and int(m.group(1)) >= 50 and MOITIE not in l:
+            out.append(f"autre situation à {m.group(1)} % sans la phrase des 50 % : {l[:80]}")
+    return out
+
+
+def epreuves(texte: str) -> list[str]:
+    """Toute ligne de places chiffrées dit que Claire ne connaît ni les épreuves ni les dates (décision 4)."""
+    from src.eval.couverture.rendu_v3b import EPREUVES
+    return [f"places sans « {EPREUVES} » : {l[:80]}" for l in texte.splitlines()
+            if l.startswith("Places de la session 2026") and EPREUVES not in l]
+
+
+def portee(texte: str, toute_ecole: bool) -> list[str]:
+    """Des places données à plusieurs lieux de l'école disent qu'elles valent pour toute l'école."""
+    return [f"places pour toute l'école sans le dire : {l[:80]}" for l in texte.splitlines()
+            if toute_ecole and l.startswith("Places de la session 2026") and "pour toute l'école" not in l]
+
+
+def egalite(texte: str, avec_egalite: bool) -> list[str]:
+    """Une égalité sans « dont » se dit non additionnée, jamais en portes à ajouter ni en total."""
+    from src.eval.couverture.rendu_v3b import NON_ADDITIONNE
+    return [f"égalité rendue en portes à additionner : {l[:80]}" for l in texte.splitlines()
+            if avec_egalite and l.startswith("Places de la session 2026") and NON_ADDITIONNE not in l
+            and "pour les deux campus" not in l]

@@ -169,22 +169,24 @@ CAMPUS = [(r"\bMarrakech\b", "Marrakech"), (r"\bYaoundé\b", "Yaoundé"), (r"\bD
 
 
 # Totaux (relecture indépendante du 18/11, P-02 et sœurs ; règle de Jarvis : une fiche n'affiche jamais à la fois un
-# total et ses parties comme des portes distinctes). Règle écrite : quand une ligne a UNE porte principale chiffrée et
-# que la somme de TOUTES ses admissions sur titres chiffrées (au moins une) lui est égale, la principale est le total
-# (« total ») et les admissions sur titres sa répartition par année (« partie »). Mesure du 18/11 sur les 252 lignes :
-# 41 lignes par la règle (30 à plusieurs parties, dont 13 des 18 lignes EGC ; 11 à une seule), plus 162 décidée, soit 42.
-# Égalités sur une partie seulement d'une colonne,
-# lues une à une : 13 (BCE 100 = AST 1 50 + 50, colonnes différentes, coïncidence) et 111 (30 = « Voie FR » 15 + « Voie »
-# 15 en 3e année) ne sont pas des totaux ; 162 (ISC Paris) l'est, décidé ci-dessous.
+# total et ses parties comme des portes distinctes). L'en-tête du document (annexes 3 à 5, lu le 18/11) sépare
+# « ADMISSIONS PRINCIPALES : Nb de places » et « ADMISSIONS SUR TITRES (CONCOURS PROPRE) : Nb de places en 1ère ...
+# 4ème année » : le nombre principal n'est PAS le total du programme. Donc :
+# - « total » / « partie » : seulement là où le document l'écrit (ligne 31, « nombre total de places toutes voies
+#   confondues », page 8) ;
+# - « egalite » / « egalite_partie » : la porte principale chiffrée égale la somme de toutes les admissions sur titres
+#   chiffrées de la ligne, sans que le document dise si elles s'ajoutent. Mesure du 18/11 : 40 lignes par la règle (dont
+#   13 des 18 lignes EGC), plus ISC Paris (162 : 200 « Campus Paris » + 100 « Campus Orléans » = 300), décidée. La fiche
+#   les dit sans les additionner ni les donner pour un total.
+# Égalités sur une partie seulement d'une colonne, lues une à une : 13 et 111 ne sont rien de tel.
+TOTAUX_ECRITS = {31: "page 8 : « 1072 (nombre total de places toutes voies confondues) »"}
 TOTAUX_DECIDES = {162: ("Concours propre", ("Campus Paris", "Campus Orléans"),
                         "page 33 : 200 (Campus Paris) + 100 (Campus Orléans) = 300 (concours propre) ; répartition par campus")}
 
 
 # Lignes dont le document se contredit (décision de Jarvis, 18/11) : aucun nombre affiché, la fiche renvoie à l'école.
-# Sœurs cherchées : « une partie dépasse le total déclaré » n'est défini que sur une ligne dont la porte principale est un
-# total (rôle « total ») ; sur les 42, aucune (la somme tombe juste par construction). L'autre lecture, « une admission sur
-# titres dépasse le nombre de la porte principale », sort 24 lignes (dont 6 en 1re année) qui sont, pour la plupart, des
-# voies distinctes (admissions en 4e année de programmes grande école) : non étendue, rendue à Jarvis.
+# À REVOIR (18/11, en-tête lu) : le nombre principal n'est pas le total du programme, donc « 50 en 1re année pour 40 »
+# n'est pas une contradiction écrite ; décision rendue à Jarvis. Les 24 lignes de la lecture large sont dans le même cas.
 INCOHERENTS = {237: "page 48 : « France : 50 » en 1re année pour « Concours propre 40 » (relecture indépendante, P-29)"}
 
 
@@ -207,9 +209,10 @@ def roles(lignes: list[dict]) -> None:
             tot = princ
             if len(tot) != 1 or not parts or sum(int(x["nombre"]) for x in parts) != int(tot[0]["nombre"]):
                 continue
-        tot[0]["role"] = "total"
+        ecrit = n in TOTAUX_ECRITS
+        tot[0]["role"] = "total" if ecrit else "egalite"
         for x in parts:
-            x["role"] = "partie"
+            x["role"] = "partie" if ecrit else "egalite_partie"
 
 
 def campus(libelle: str) -> str:

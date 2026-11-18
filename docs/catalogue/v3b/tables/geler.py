@@ -54,6 +54,14 @@ def prix(a: dict) -> dict:
         return {**base, "statut": "fourchette", "min": fourchette[0], "max": fourchette[1]}
     if total and annuel and annuel > total:
         return {**base, "statut": "ecarte", "raison": "un « par an » écrit dépasse le total"}
+    # Revue des 20 fiches (Jarvis, 18/11) : « 4 500 euros la 1re année, gratuit en apprentissage la 2e et 3e années »
+    # donnait 4 500 pour 3 ans, soit « environ 1 500 euros par an ». Quand le total écrit égale le prix de la seule 1re
+    # année d'un cursus de plus d'un an, la fiche dit ce prix et la phrase de l'Onisep pour la suite, sans moyenne.
+    # Mesure du 18/11 sur les 342 lignes : 3 cas (ESTA Belfort, AF.35526, AF.125152).
+    m = re.search(r"(\d[\d ]*) euros (?:la|en) 1re année", a["cout_texte"] or "")
+    if total and duree and duree > 1 and m and int(m.group(1).replace(" ", "")) == total:
+        suite = re.sub(r"^.*?1re année\s*[,;.]?\s*", "", re.search(r"\((.*)\)", a["cout_texte"]).group(1)).strip(" .")
+        return {**base, "statut": "premiere_annee", "premiere_annee": total, "duree": duree, "suite": suite}
     if total and duree:
         return {**base, "statut": "total", "total": total, "duree": duree, "moyen_an_brut": round(total / duree, 1),
                 "moyen_an": arrondi_d7(total / duree),
