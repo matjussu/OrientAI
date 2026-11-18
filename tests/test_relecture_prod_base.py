@@ -121,3 +121,36 @@ def test_m4_falsification(jeu_m4, monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_CATALOGUE", "selection")
     with pytest.raises(AssertionError):
         test_m4_selective_seulement_sur_la_mention_du_catalogue(jeu_m4)
+
+
+# ── M20 : nom du département rempli depuis son code ──────────────────────────────────────────────────────
+def _lignes_m20():
+    from src.collect.base_etape_c import Lignes
+    l = Lignes()
+    l.lieu = [
+        {"id": "psup:1", "code_departement": "75", "departement": "Paris"},
+        {"id": "psup:2", "code_departement": "79", "departement": "Deux-Sèvres"},
+        {"id": "psup:3", "code_departement": "79", "departement": "Deux-sèvres"},
+        {"id": "psup:4", "code_departement": "79", "departement": "Deux-Sèvres"},
+        {"id": "mm:1", "code_departement": "75", "departement": None},
+        {"id": "univ:1", "code_departement": "79", "departement": None},
+        {"id": "mm:2", "code_departement": "98", "departement": None},      # code qu'aucun lieu ne nomme
+        {"id": "mm:3", "code_departement": None, "departement": None},
+    ]
+    return l
+
+
+def test_m20_departement_rempli_depuis_son_code(sabotage=None):
+    from src.collect.base_etape_c import Constructeur
+    l = _lignes_m20()
+    Constructeur.remplir_departements(l, sabotage)
+    dep = {li["id"]: li["departement"] for li in l.lieu}
+    assert (dep["mm:1"], dep["univ:1"], dep["mm:2"], dep["mm:3"]) == ("Paris", "Deux-Sèvres", None, None)
+    assert l.comptes == {"lieux_departement_nomme_par_son_code": 2, "lieux_departement_sans_nom": 1}
+
+
+def test_m20_falsification():
+    from src.collect.base_etape_c import SABOTAGES
+    assert "departement_vide" in SABOTAGES
+    with pytest.raises(AssertionError):
+        test_m20_departement_rempli_depuis_son_code(sabotage="departement_vide")

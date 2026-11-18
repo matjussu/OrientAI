@@ -33,6 +33,7 @@ import re
 import sqlite3
 import sys
 import time
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -93,6 +94,7 @@ SABOTAGES = {
     "perimetre": "périmètre remplacé par le classement par mots-clés de l'explorateur",
     "absent": "une ligne non disponible supprimée",
     "insee": "normalisation « 0NN » des départements d'apprentissage retirée",
+    "departement_vide": "M20 : le nom du département d'un lieu n'est pas rempli depuis son code",
     "null_muet": "une valeur NULL sans raison insérée (doit être refusée par les contraintes)",
     "insertion": "un taux d'emploi InserSup à 6 mois modifié (+1) : psup:7596, ligne 1",
     "indicateur_inconnu": "un indicateur d'insertion sans colonne ajouté (doit être refusé à la construction)",
@@ -1078,6 +1080,28 @@ class Constructeur:
         if not vus:
             self.l.compte("masters_sans_lieu")
 
+    @staticmethod
+    def remplir_departements(l: Lignes, sabotage: str | None) -> None:
+        """M20 de la relecture de la prod : un lieu MonMaster ou né d'un site d'université a son code de département
+        mais pas son nom (8 283 fiches de la base 0cf2d76283bc, en-tête « Paris (None) »). Le nom vient des lieux
+        Parcoursup de la même base, par la règle de `src.api.fiches.noms_departements` (le plus fréquent par code, à
+        égalité le premier dans l'ordre alphabétique). Appelée après toutes les étapes qui posent des lieux. Un code
+        qu'aucun lieu ne nomme reste vide, compté."""
+        freq: dict[str, Counter] = defaultdict(Counter)
+        for li in l.lieu:
+            if li.get("code_departement") and li.get("departement"):
+                freq[li["code_departement"]][li["departement"]] += 1
+        noms = {code: max(sorted(f), key=f.get) for code, f in freq.items()}
+        for li in l.lieu:
+            if li.get("departement") or not li.get("code_departement"):
+                continue
+            nom = noms.get(li["code_departement"]) if sabotage != "departement_vide" else None
+            if nom:
+                li["departement"] = nom
+                l.compte("lieux_departement_nomme_par_son_code")
+            else:
+                l.compte("lieux_departement_sans_nom")
+
     def _commune_par_nom(self, nom: str, dep: str | None):
         """Lieu MonMaster qui ne tombe pas du premier coup sur une commune (mesure du 23/09/2026 : 29 lieux).
 
@@ -1442,6 +1466,8 @@ def main(argv: list[str] | None = None) -> int:
                                                 c.affichage_sise, c.inclusion, annees.servies, lignes.valeur,
                                                 lire_csv(chemin_verifie("insersup")))
     fiches_sise.construire()
+    # M20 (relecture de la prod) : après toutes les étapes qui posent un lieu.
+    Constructeur.remplir_departements(lignes, sabotage)
     # Vague 2 : poursuites d'études nationales de l'Onisep, après les licences pro nées de SISE (arrivées dn:lp).
     onisep_brut = graphe_poursuites_onisep.lire_poursuites(chemin_verifie(graphe_poursuites_onisep.SOURCE))
     poursuites = graphe_poursuites_onisep.PoursuitesOnisep(constructeur_graphe, lignes.formation, onisep_brut)
