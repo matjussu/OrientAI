@@ -174,10 +174,23 @@ entrées après le bac, 517 à bac+2), sinon le script s'arrête.
 entrée, ce que Parcoursup décrit déjà ; 273 cycles ont un UAI qui porte une fiche ingénieur de la base. Qu'une action
 Onisep et une fiche Parcoursup soient **le même** cursus n'est pas mesuré : il faut une table relue (ci-dessous).
 
-**Écart avec l'ordre** : l'ordre cite « 608 dans un établissement connu par sa seule entrée après le bac ». Je ne le
-retrouve pas : avec ma règle (UAI qui porte une fiche ingénieur de la base), 334 des 517 entrées à bac+2, 619 si l'on
-compte toutes les actions (334 + 273 cycles + 12 post-bac). La définition qui donne 608 n'est pas écrite dans
-`MESURES-cadrage.md` de la V3b : à demander.
+**Le « 608 » de l'ordre** vient de la carte de couverture (`docs/couverture/carte_v0/PLAN-vagues.md`, vague 3 ;
+`mesures/compare_onisep.json`). Rejoué (`rejouer_608.py`, sorties `rejouer_608.txt` et `rejouer_608_v2t.txt`), même
+brut `a0aa9c8070aa` :
+
+| Base | Règle de la carte (même famille au même UAI : fiche ingénieur post-bac **ou CPGE**) | Ma règle (UAI porteur d'une fiche `ecole_ingenieur`) |
+|---|---|---|
+| v2t `2e86c1b31161` (celle de la carte, 16/11) | **608** (retrouvé) | 593 |
+| servie `0cf2d76283bc` (train 1) | 633 | 621 |
+
+Le 608 est exact pour sa base. L'écart vient de deux causes : la base a changé (train 1 : +25 avec la règle de la
+carte, +28 avec la mienne) ; et la règle de la carte compte aussi un UAI qui ne porte qu'une prépa (lycées qui
+accueillent un cycle préparatoire intégré, La Salle, Nazareth Haffreingue...) : 12 actions sur la base servie, 15 sur la
+v2t. Pour « un établissement que la base connaît par son entrée d'école d'ingénieurs après le bac », c'est la mienne qui
+répond à la question ; celle de la carte répond à « la base a quelque chose à cet UAI ». Aucune des deux ne dit que
+l'action elle-même est en base. Correction : dans une première version de cette note, j'écrivais « 619 toutes actions
+comprises » ; c'était la somme de trois sous-ensembles (334 + 273 + 12) qui oubliait les 2 actions à entrée bac+3, 4 ou
+5 rattachées ; le compte sur toutes les actions est 621.
 
 **Méthode de rattachement, ce qu'elle aurait à relire** (volumes, sans choix de périmètre) :
 - table **école vers ligne SCEI** : les lignes école des 9 pages 2025 (1 064 de plus que les 3 servies : PC 414, PT 263,
