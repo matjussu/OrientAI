@@ -272,25 +272,41 @@ def t_emploi(con, t, fs) -> list[str]:
 
 
 def canonique(avant: sqlite3.Connection, apres: sqlite3.Connection) -> list[str]:
-    """Témoin canonique : la base construite, privée des lignes de la couche 1 (fiches `univ:e…`, champs `ecole_*`),
-    est celle d'avant, table par table. À jouer sur une construction à blanc (levier `construction_a_blanc`)."""
+    """Témoin canonique : la base construite, privée des lignes de la couche 1 (fiches `univ:e…`, champs `ecole_*`,
+    sources et champs déclarés par `ecoles_v3b`), est celle d'avant, table par table. Empreinte calculée au fil de la
+    lecture (1,18 million de valeurs dans la base servie : rien n'est chargé en mémoire). À jouer sur une construction
+    à blanc (levier `construction_a_blanc`) et sur la construction réelle."""
+    import hashlib
+    from src.collect import ecoles_v3b as E
+    sources = tuple(s["source_id"] for s in E.SOURCES)
+    champs = tuple(c["champ"] for c in E.CHAMPS)
     out = []
-    noms = [r[0] for r in avant.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")]
-    for nom in noms:
+    for (nom,) in avant.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").fetchall():
         cols = [c[1] for c in avant.execute(f"PRAGMA table_info({nom})")]
-        filtre = ""
+        conds = []
         if "id" in cols:
-            filtre = " WHERE id NOT LIKE 'univ:e%'"
-        if nom == "valeur":
-            filtre += " AND champ NOT LIKE 'ecole\\_%' ESCAPE '\\'" if filtre else ""
-        q = f"SELECT * FROM {nom}{filtre} ORDER BY 1, 2" if len(cols) > 1 else f"SELECT * FROM {nom}{filtre} ORDER BY 1"
-        try:
-            a, b = avant.execute(q).fetchall(), apres.execute(q).fetchall()
-        except sqlite3.OperationalError as e:
-            out.append(f"{nom} : {e}")
-            continue
-        if a != b:
-            out.append(f"{nom} : {len(a)} lignes avant, {len(b)} après hors couche 1, contenus différents")
+            conds.append("id NOT LIKE 'univ:e%'")
+        if nom == "valeur" or nom == "champ":
+            conds.append(f"champ NOT IN ({','.join('?' * len(champs))})")
+        if nom == "source":
+            conds.append(f"source_id NOT IN ({','.join('?' * len(sources))})")
+        args = champs if nom in ("valeur", "champ") else sources if nom == "source" else ()
+        q = f"SELECT * FROM {nom}" + (" WHERE " + " AND ".join(conds) if conds else "") + \
+            f" ORDER BY {', '.join(str(i + 1) for i in range(len(cols)))}"
+        empreintes, comptes = [], []
+        for con in (avant, apres):
+            h, n = hashlib.sha256(), 0
+            try:
+                for row in con.execute(q, args):
+                    h.update(repr(row).encode())
+                    n += 1
+            except sqlite3.OperationalError as e:
+                out.append(f"{nom} : {e}")
+                break
+            empreintes.append(h.hexdigest())
+            comptes.append(n)
+        if len(empreintes) == 2 and empreintes[0] != empreintes[1]:
+            out.append(f"{nom} : {comptes[0]} lignes avant, {comptes[1]} après hors couche 1, contenus différents")
     return out
 
 
