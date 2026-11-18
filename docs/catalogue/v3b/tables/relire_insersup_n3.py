@@ -9,7 +9,8 @@ Règles de la proposition, toutes écrites : le libellé InserSup contient tous 
 parenthèses ôtés ; un titre réduit au nom de l'école ne compte pas), ou « PGE » des deux côtés, ou le sigle ; et
 l'école est la même : même UAI, UAI d'un certificateur RNCP, nom de l'école dans la ligne, ou UAI InserSup déjà établi
 pour ce lieu par la table relue des 198. Une règle de plus, ici, décision par décision : `seul`, le certificateur RNCP
-n'a qu'un diplôme visé ou à grade de ce niveau et l'UAI n'a qu'une ligne InserSup de ce niveau.
+n'a qu'un diplôme visé ou à grade de ce niveau, l'UAI n'a qu'une ligne InserSup de ce niveau, ET le libellé de la ligne
+nomme l'école (arbitrage de Jarvis, 18/11). ESC Amiens et Éklore Pau : non établis, sans emploi (même arbitrage).
 Sortie : `data/reference/v3b_insersup_n3.csv`.
 """
 from __future__ import annotations
@@ -28,10 +29,11 @@ SEUL = ("le certificateur RNCP n'a qu'un diplôme visé ou à grade de ce niveau
 
 # clé -> (statut, (uai, diplome) ou None, motif)
 DECISIONS = {
-    "AF.69822|0593207R": ("lieu", ("0593207R", "8000191"), SEUL + " ; la ligne « Diplôme de l'École supérieure de "
-                          "journalisme de Lille » porte le seul diplôme bac+5 de l'école"),
-    "AF.79545|0754107G": ("lieu", ("0754107G", "8000384"), SEUL + " ; « Diplôme de directeur-directrice de la création "
-                          "de ESMOD »"),
+    # Règle « seul » gardée seulement si le libellé de la ligne nomme l'école (arbitrage de Jarvis, 18/11).
+    "AF.69822|0593207R": ("lieu", ("0593207R", "8000191"), SEUL + " ; et le libellé nomme l'école : « Diplôme de l'École "
+                          "supérieure de journalisme de Lille »"),
+    "AF.79545|0754107G": ("lieu", ("0754107G", "8000384"), SEUL + " ; et le libellé nomme l'école : « Diplôme de "
+                          "directeur-directrice de la création de ESMOD »"),
     "AF.99894|0800080C": ("non_etabli", None, "la seule ligne bac+5 du lieu (M000181) s'appelle « management et gestion "
                           "opérationnelle d'entreprise » ; la règle « seul » la lierait au programme grande école, mais la "
                           "ligne de places 100 du même nom est restée non départagée dans les tables arrêtées : décision "
