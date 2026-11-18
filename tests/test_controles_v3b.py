@@ -147,6 +147,10 @@ TEMOINS = {
     "total_et_parties": ("T-V3B-TOTAL", ajouter(
         ("psup:26157", "ecole_places_2026", None, json.dumps(
             [{k: v for k, v in e.items() if k != "role"} for e in _places(31, T["places"][31][0]["rncp"])])))),
+    # RUBIKA (ligne 237) : le document se contredit, ses nombres affichés quand même.
+    "incoherent_affiche": ("T-V3B-INCOHERENT", ajouter(
+        ("psup:26157", "ecole_places_2026", None, json.dumps(
+            [{"n": 237, "page": 48, "colonne": "principale", "libelle": "Concours propre", "nombre": 40}])))),
     "tiers_par_siren": ("T-V3B-TIERS", ajouter(
         ("psup:26156", "ecole_delivre_par", None, "Le diplôme est délivré par CentraleSupélec."))),
     "taux_brut_seul": ("T-V3B-EMPLOI", remplacer(
@@ -247,4 +251,4 @@ def test_leviers_tous_temoins():
     """Chaque contrôle nommé a son levier, et chaque levier de base a son témoin fautif ici."""
     base_ = {v for k, v in C.LEVIERS.items() if k in C.CONTROLES}
     assert base_ == set(TEMOINS), base_ ^ set(TEMOINS)
-    assert len(C.LEVIERS) == 14          # 13 contrôles (T-V3B-CAMPUS, T-V3B-TOTAL) et la garde de licence de la construction
+    assert len(C.LEVIERS) == 15          # 14 contrôles (dont CAMPUS, TOTAL, INCOHERENT) et la garde de licence

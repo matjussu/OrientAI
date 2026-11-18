@@ -168,6 +168,7 @@ def main() -> None:
     ap.add_argument("--base", type=Path)
     ap.add_argument("--a-blanc", action="store_true")
     ap.add_argument("--sortie", type=Path, required=True)
+    ap.add_argument("--telegram", type=Path, help="écrit aussi les 5 messages pour Matteo")
     a = ap.parse_args()
     if bool(a.base) == a.a_blanc:
         raise SystemExit("--base OU --a-blanc")
@@ -181,7 +182,110 @@ def main() -> None:
     if re.search("[–—]", sortie):
         raise SystemExit("tiret long dans le message (règle 11)")
     a.sortie.write_text(sortie, encoding="utf-8")
+    if a.telegram:
+        tg = telegram(fiches, valeurs, ech)
+        annexe = "\n".join(f"{k}. {i} ({nom.replace('_', ' ')})" for k, (nom, i) in enumerate(ech, 1))
+        a.telegram.write_text(tg + "\n\n===== (pour Jarvis, pas pour Matteo) identifiants et strates\n" + annexe + "\n",
+                              encoding="utf-8")
     print(json.dumps({"fiches": [i for _, i in ech], "caracteres": len(sortie), "sortie": str(a.sortie)}, ensure_ascii=False))
+
+
+
+# ── Messages Telegram pour Matteo (demande de Jarvis du 18/11) : 5 messages de 4 fiches, sans tableau, sans jargon,
+# sans tiret long. Mêmes valeurs que `rendre`, dites en mots d'élève ; le code RNCP et la référence au Code de
+# l'éducation restent dans la fiche, pas dans le message (point discutable rendu à Jarvis).
+ANNEE = {"principale": "", "prepa": "après une prépa", "ast_1re_annee": "en 1re année", "ast_2e_annee": "en 2e année",
+         "ast_3e_annee": "en 3e année", "ast_4e_annee": "en 4e année", "ast": "année non précisée"}
+
+
+def _nom(f: dict) -> str:
+    n = f["intitule"]
+    if " - " in n and n.startswith("Formation"):
+        n = n.split(" - ", 1)[1]
+    elif n.startswith("Formation"):
+        n = re.sub(r"^Formation (des )?", "", n)
+    return n[0].upper() + n[1:]
+
+
+def _porte(p: dict) -> str:
+    an = ANNEE.get(p.get("colonne"), "")
+    lib = re.sub(r"\s+", " ", p.get("libelle") or "").replace("Bac+ ", "Bac+")
+    if lib and an:
+        return f"{p['nombre']} ({lib}, {an})"
+    return f"{p['nombre']} ({lib or an or 'voie principale'})"
+
+
+def places_eleve(places: list[dict]) -> str | None:
+    if not places:
+        return None
+    if any(p.get("incoherent") for p in places):
+        return next(p["texte"] for p in places if p.get("incoherent"))
+    tot = [p for p in places if p.get("role") == "total"]
+    parts = [p for p in places if p.get("role") == "partie"]
+    autres = [p for p in places if not p.get("role") and not p.get("non_communique")]
+    nc = [ANNEE.get(p["colonne"], "") for p in places if p.get("non_communique")]
+    morceaux = []
+    for t in tot:
+        morceaux.append(f"{t['nombre']} places en tout ({t['libelle'] or 'voie principale'}), dont "
+                        + ", ".join(_porte(p) for p in parts))
+    lus = [_porte(p) for p in autres]
+    if lus:
+        reste = len(lus) - 4
+        morceaux.append(", ".join(lus[:4]) + (f", et {reste} autre{'s' if reste > 1 else ''} voie{'s' if reste > 1 else ''}"
+                                               f" d'entrée" if reste > 0 else ""))
+    if nc:
+        morceaux.append("l'école ne communique pas les places " + " et ".join(x for x in nc if x))
+    return "Places 2026 : " + " ; ".join(morceaux) + "."
+
+
+def fiche_eleve(i: int, f: dict, v: dict) -> str:
+    t = lambda c: (v.get(c) or (None, None))[1]          # noqa: E731
+    num = lambda c: (v.get(c) or (None, None))[0]        # noqa: E731
+    lignes = [f"{i}. {_nom(f)}, {f['etablissement']}, {f.get('commune') or '?'}."]
+    valeur = re.sub(r"\s*\(RNCP\d+\)", "", phrase_valeur(t("ecole_valeur_diplome") or ""))
+    valeur = re.sub(r"\s*\(Code de l'éducation[^)]*\)", "", valeur)
+    dit = [valeur]
+    if num("ecole_prix") is not None:
+        dit.append(f"Prix : environ {euros(num('ecole_prix'))} euros par an"
+                   + (f", {euros(num('ecole_prix_total'))} euros pour toute la formation" if num("ecole_prix_total") else "")
+                   + ".")
+    if t("ecole_delivre_par"):
+        dit.append(t("ecole_delivre_par"))
+    lignes.append(" ".join(x if x.endswith(".") else x + "." for x in dit if x))
+    sait_pas = [] if num("ecole_prix") is not None else ["le prix"]
+    pl = places_eleve(json.loads(t("ecole_places_2026")) if t("ecole_places_2026") else [])
+    if pl:
+        lignes.append(pl)
+    else:
+        sait_pas.append("le nombre de places")
+    dev = json.loads(t("ecole_devenir_12m")) if t("ecole_devenir_12m") else None
+    if dev:
+        sal = dev.get("salaire_median_12")
+        lignes.append(f"Un an après le diplôme : {round(dev['part_emploi_sal_fr'])} % ont un emploi salarié en France, "
+                      f"{round(dev['part_poursuite'])} % continuent leurs études, {round(dev['part_autre'])} % sont dans une "
+                      f"autre situation ({dev['diplomes']} diplômés"
+                      + (" ; chiffres de toute l'école, tous campus confondus" if dev.get("mention") else "") + ")"
+                      + (f". Salaire médian : {euros(sal['valeur'])} euros nets par mois (diplômés {sal['promo']})" if sal
+                         else "") + ".")
+        if not sal:
+            sait_pas.append("le salaire")
+    else:
+        sait_pas.append("ce que deviennent les diplômés")
+    lignes.append("Ce qu'elle ne sait pas : " + (", ".join(sait_pas) if sait_pas else "rien de l'essentiel") + ".")
+    return "\n".join(lignes)
+
+
+def telegram(fiches: dict, valeurs: dict, ech: list[tuple[str, str]]) -> str:
+    blocs = []
+    for m in range(5):
+        tete = (f"Revue des écoles privées, message {m + 1} sur 5. Voici ce que dit la fiche de 4 formations tirées au "
+                "hasard. Pour chacune : juste, faux, ou à reformuler ?")
+        corps = [fiche_eleve(4 * m + k + 1, fiches[i], valeurs[i]) for k, (_, i) in enumerate(ech[4 * m:4 * m + 4])]
+        blocs.append(tete + "\n\n" + "\n\n".join(corps))
+    texte = "\n\n=====\n\n".join(blocs)
+    if re.search("[–—|]", texte):
+        raise SystemExit("tiret long ou barre dans les messages")
+    return texte
 
 
 if __name__ == "__main__":

@@ -56,6 +56,8 @@ LEVIERS = {
     # Relecture indépendante du 18/11 (P-02 et sœurs) : un total (« 1072, toutes voies confondues », ou nombre principal
     # égal à la somme des admissions par année) et ses parties ne sont jamais des portes distinctes.
     "T-V3B-TOTAL": "total_et_parties",
+    # Décision de Jarvis (18/11, RUBIKA) : une ligne dont le document se contredit n'affiche aucun de ses nombres.
+    "T-V3B-INCOHERENT": "incoherent_affiche",
     "T-V3B-TIERS": "tiers_par_siren",
     "T-V3B-EMPLOI": "taux_brut_seul",
     "T-V3B-BLOC": "bloc_melange",          # et bloc_sans_grade, bloc_master_porte (sorties d'outils, sorties_v3b.py)
@@ -239,6 +241,8 @@ def t_places(con, t, fs) -> list[str]:
         a = t["actions"].get(_txt(f, "ecole_cle") or "")
         for e in json.loads(txt):
             lignes, ec = t["places"].get(int(e.get("n", -1)), []), t["places_ecoles"].get(int(e.get("n", -1)))
+            if e.get("incoherent") and lignes and lignes[0].get("incoherent"):
+                continue
             if not lignes or ec is None or lignes[0]["statut"] != "lie" or lignes[0]["rncp"] != _txt(f, "ecole_rncp"):
                 out.append(f"{id_} : ligne de places {e.get('n')} absente ou d'un autre diplôme")
                 continue
@@ -286,6 +290,18 @@ def t_total(con, t, fs) -> list[str]:
                         and str(x["nombre"]) == str(e.get("nombre")) and e.get("role") != x["role"]):
                     out.append(f"{id_} : {e.get('nombre')} ({e.get('libelle') or e.get('colonne')}, ligne {e.get('n')}) "
                                f"est un {x['role']} de la ligne, présenté comme une porte distincte")
+    return out
+
+
+def t_incoherent(con, t, fs) -> list[str]:
+    """Aucun nombre d'une ligne de places marquée incohérente sur une fiche."""
+    out = []
+    for id_, f in fs.items():
+        txt = _txt(f, "ecole_places_2026")
+        for e in json.loads(txt) if txt else []:
+            lignes = t["places"].get(int(e.get("n", -1)), [])
+            if lignes and lignes[0].get("incoherent") and not e.get("incoherent"):
+                out.append(f"{id_} : nombre {e.get('nombre')} de la ligne {e.get('n')}, que le document contredit")
     return out
 
 
@@ -345,6 +361,8 @@ def canonique(avant: sqlite3.Connection, apres: sqlite3.Connection) -> list[str]
         conds = []
         if "id" in cols:
             conds.append("id NOT LIKE 'univ:e%'")
+        if nom == "noeud":
+            conds.append("noeud_id NOT LIKE 'univ:e%'")
         if nom == "valeur" or nom == "champ":
             conds.append(f"champ NOT IN ({','.join('?' * len(champs))})")
         if nom == "source":
@@ -372,7 +390,7 @@ def canonique(avant: sqlite3.Connection, apres: sqlite3.Connection) -> list[str]
 CONTROLES = {"T-V3B-RECO": t_reco, "T-V3B-ECHEANCE": t_echeance, "T-V3B-RATTACHE": t_rattache,
              "T-V3B-DOUBLON": t_doublon, "T-V3B-MOTS": t_mots, "T-V3B-PRIX": t_prix, "T-V3B-PLACES": t_places,
              "T-V3B-TIERS": t_tiers, "T-V3B-EMPLOI": t_emploi, "T-V3B-CAMPUS": t_campus,
-             "T-V3B-TOTAL": t_total}
+             "T-V3B-TOTAL": t_total, "T-V3B-INCOHERENT": t_incoherent}
 
 
 def controler(con: sqlite3.Connection, t: dict | None = None, cles: set | None = None) -> dict[str, list]:
