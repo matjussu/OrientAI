@@ -69,6 +69,11 @@ la fiche publique Parcoursup, déjà relevée par OrientAI pour d'autres chiffre
 programme. Une fiche Parcoursup ne reçoit jamais deux diplômes ; une fiche neuve ne double jamais une fiche enrichie
 (même lieu, même diplôme, même entrée). Les deux sont des contrôles bloquants (section 8).
 
+Cas d'un couple non départagé dont **tous les diplômes candidats ont le même type** (10 des 16 couples, dont l'ESSEC :
+Global BBA et diplôme avec CentraleSupélec, tous deux visés grade de licence) : la valeur du diplôme est posée sur les
+fiches, puisqu'elle est vraie quel que soit le diplôme ; le prix, les places et l'emploi ne le sont pas tant que le
+rattachement n'est pas levé.
+
 ## 4. Déjà fait ailleurs ?
 
 **Sources officielles** (`MESURES-cadrage.md`, section 3) :
@@ -89,7 +94,8 @@ programme. Une fiche Parcoursup ne reçoit jamais deux diplômes ; une fiche neu
 - l'insertion InserSup par nœud de diplôme d'établissement (vague 2, licences pro) : même mécanisme pour les visés ;
 - les fiches hors plateformes nationales, espace `univ` (lot Dauphine, vague 2) : section 5 ;
 - le filtre « grade de licence » de la recherche (D-R1-2, `GRADE_PAR_LIBELLE`) : il lit l'intitulé, pas une donnée de
-  reconnaissance. Laissé tel quel (décision D4).
+  reconnaissance. Il reste tel quel : la liste des licences ne change pas, et les diplômes d'école de même valeur
+  viennent dans un bloc à part (décision D4 de Matteo, sections 6 et 9).
 
 ## 5. Espace et type de fiche, et la sonde
 
@@ -125,7 +131,8 @@ aussi sur `psup:26156`. Résultats :
 **Conséquence** : réutiliser `univ` est juste pour l'identité (désignation, mémoire de l'élève, route des fiches, motif
 d'identifiant), mais il faut changer, avec un levier de sabotage chacun : la jointure de recherche pour la nature `ecole`
 (porte `L1` comprise, filtre privé respecté, libellé « selon l'Onisep et le RNCP »), l'essentiel de `lire_fiche`
-(reconnaissance, prix, places par porte), la raison des absences et la plateforme au panneau, le motif du harnais.
+(reconnaissance, prix, places par porte), la raison des absences et la plateforme au panneau, le motif du harnais, et
+les deux blocs « même valeur qu'une licence » et « même valeur qu'un master » des recherches (D4).
 `src_v2_sha` et l'empreinte du moteur bougent.
 
 ## 6. Texte exact rendu, cinq cas réels
@@ -200,6 +207,30 @@ Formations d'écoles hors Parcoursup qui passent les mêmes filtres : 2 (source 
 - [univ:e…] Programme grande école de l'ESSEC, entrée après une prépa ou un bac+2 | ESSEC Business School | Cergy | même valeur qu'un master
 - [univ:e…] ...
 ```
+**Blocs « même valeur qu'une licence » et « même valeur qu'un master »** (décision D4 de Matteo, 15706). Une recherche
+de licences (filtre de types `licence`, ou intitulé demandé qui contient « licence ») rend, sous la liste des licences et
+jamais mêlé à elle, un bloc des diplômes d'école qui ont la valeur d'une licence et passent les mêmes filtres, avec le
+prix sur chaque ligne :
+```
+Formations d'écoles de même valeur qu'une licence qui passent les mêmes filtres : 1 (ce ne sont pas des licences : diplômes d'école contrôlés par l'État ; source RNCP et Onisep ; à lire avec lire_fiche).
+- [psup:26156] Bachelor de l'ESSEC (Global BBA), après le bac, 4 ans | ESSEC Business School | Cergy | prix : environ 18 000 euros par an en moyenne
+```
+Sans rattachement levé, la ligne garde la valeur du diplôme et dit « prix : à lire sur la fiche » (section 3). Même
+logique pour une recherche de masters (`chercher_masters`), **avec une condition mesurée** : sur 127 actions à valeur de
+master, 31 ne s'ouvrent qu'après le bac et 31 après une prépa ou un bac+2 ; les montrer sous une recherche de master
+enverrait un étudiant de L3 vers une porte qu'il ne peut pas prendre. Le bloc master ne rend que les portes d'entrée à
+bac+3 ou bac+4 (64 actions) :
+```
+Formations d'écoles de même valeur qu'un master, accessibles après un bac+3 ou un bac+4, qui passent les mêmes filtres : 1 (ce ne sont pas des masters ; source RNCP et Onisep ; à lire avec lire_fiche).
+- [univ:e…] Diplôme finance de l'ESSEC, entrée après un bac+3, 2 ans | ESSEC Business School | Cergy | prix : entre 30 140 et 43 830 euros pour le cursus, selon le parcours
+```
+Règles des deux blocs : seuls les diplômes à grade (visé grade de licence ou grade de licence ; visé grade de master ou
+grade de master) y entrent, jamais un visé sans grade ni un titre RNCP ; un filtre propre aux plateformes nationales
+(secteur MonMaster, capacité, taux d'accès, tri sur un chiffre national) écarte le bloc et le dit ; un intitulé demandé se
+compare, sans le mot « licence » ou « master », au nom du diplôme et aux mots de discipline de la fiche (B72) ; le bloc
+n'entre pas dans le bornage d'ensemble des formations nationales ; aucun bloc quand aucun diplôme d'école ne passe les
+filtres.
+
 Une fiche enrichie garde sa ligne de recherche ; s'y ajoute « même valeur qu'une licence » ou « contrôlé par l'État »,
 et le bornage d'ensemble (`_bornes_ensemble`) gagne le prix moyen par an et le salaire médian à 12 mois, avec sa promotion (Q3, Q10).
 
@@ -230,7 +261,7 @@ jeu, lue en entier :
 
 ## 7. Test d'accès (gratuit, hors ligne, cases rouges bloquantes)
 
-Joué AVANT sur la base du train 1, 18 cas tirés des 10 questions (`acces/acces_avant.json`). Témoins tirés de la base :
+Joué AVANT sur la base du train 1, 23 cas tirés des 10 questions et de la décision D4 (`acces/acces_avant.json`). Témoins tirés de la base :
 ESSEC `psup:26156`, Strate `psup:26224`, prépa ECG `psup:31267`, BTS MCO `psup:10032`.
 
 | Type | Outil | Formulation d'élève | Avant | Attendu après |
@@ -238,7 +269,11 @@ ESSEC `psup:26156`, Strate `psup:26224`, prépa ECG `psup:31267`, BTS MCO `psup:
 | bachelor d'école | trouver_formation | « bachelor ESSEC » | **ROUGE** (intitulé Parcoursup sans « bachelor ») | VERT : nom Onisep et RNCP versés dans l'enrichissement de recherche |
 | bachelor d'école | trouver_formation | « Global BBA ESSEC » | VERT (Audencia, pas l'ESSEC) | VERT et ESSEC rendue |
 | bachelor d'école | lire_fiche | « c'est quoi » | VERT, sans valeur ni prix | VERT et contient « Ce que vaut le diplôme » |
-| bachelor d'école | chercher_formations | « ça vaut une licence » (types licence) | ROUGE | inchangé, décision D4 |
+| bachelor d'école | chercher_formations | « ça vaut une licence » (types licence) | ROUGE | VERT dans le bloc « même valeur qu'une licence » (D4) |
+| bloc licence (D4) | chercher_formations | « licence éco-gestion à Cergy » (types licence, éco-gestion, Cergy) ; « licence économie gestion Cergy » (intitulé) | ROUGE (5 et 4 licences, aucune école) | VERT : bloc avec l'ESSEC, licences inchangées |
+| bloc licence (D4) | chercher_formations | témoin d'absence : « licence de maths à Clermont-Ferrand » | 7 licences | aucun bloc (aucun diplôme d'école ne passe les filtres) |
+| bloc master (D4) | chercher_masters | « master finance dans le Val-d'Oise » | ROUGE (7 masters, aucune école) | VERT : bloc avec le diplôme finance de l'ESSEC, entrée bac+3 |
+| bloc master (D4) | chercher_masters | témoin d'absence : « master de maths dans le Puy-de-Dôme » | 4 masters | aucun bloc |
 | bachelor d'école | chercher_formations | « école de commerce », « bachelor » privé | VERT (21 fiches du type rendues) | VERT |
 | bachelor d'école | metiers | « ça mène où » | pas encore relié | accepté (codes ROME du RNCP : couche suivante) |
 | concours | trouver_formation | « concours Sésame » | **ROUGE** | VERT : banque d'épreuves versée dans l'enrichissement |
@@ -251,7 +286,8 @@ ESSEC `psup:26156`, Strate `psup:26224`, prépa ECG `psup:31267`, BTS MCO `psup:
 | salaire | metiers | « école de commerce » (mention) | erreur (niveau et mention exigés) | hors outil : bornes de recherche (salaire médian) |
 
 Ajouts au harnais avant le test « après » : motif d'identifiant `univ:`, et une vérification de texte (`doit_contenir`)
-pour les cases « contient la valeur du diplôme ». Falsifiés : le test doit rougir si la jointure `ecole` est éteinte.
+pour les cases « contient la valeur du diplôme », et son contraire (`ne_doit_pas_contenir`) pour les témoins d'absence du
+bloc. Falsifiés : le test doit rougir si la jointure `ecole` est éteinte, et si le bloc sort sans diplôme d'école.
 
 ## 8. Contrôles, leviers, sources qui se taisent
 
@@ -266,7 +302,7 @@ pour les cases « contient la valeur du diplôme ». Falsifiés : le test doit r
 | T-V3B-PLACES : chaque nombre de places cite sa ligne du PDF (annexe, page) et l'école de la ligne est l'école de la fiche | `places_autre_ecole` |
 | T-V3B-TIERS : « délivré par X » seulement depuis une table relue (le SIREN donne 48 « non » et 9 « partenaire » sur 342, dont Ferrandi, Brassart, Strate, ISG : mêmes écoles ou mêmes groupes) | `tiers_par_siren` |
 | T-V3B-EMPLOI : la ligne « que deviennent les diplômés » donne trois parts qui font 100 % des diplômés, jamais le taux brut seul ; aucun taux non salarié pour une promotion postérieure à la dernière base des non-salariés ; un salaire dit toujours sa promotion | `taux_brut_seul` |
-| T-V3B-FILTRE-LICENCE : la recherche `types: licence` rend le même ensemble avant et après (décision D4) | `grade_par_reconnaissance` |
+| T-V3B-BLOC (D4) : la liste des licences (et des masters) est identique avant et après, le bloc est à part ; le bloc ne contient que des diplômes à grade du bon niveau, jamais un visé sans grade ni un titre RNCP ; le bloc master ne contient que des portes à bac+3 ou bac+4 ; chaque ligne porte le prix ou « à lire sur la fiche » | `bloc_melange`, `bloc_sans_grade`, `bloc_master_porte` |
 | Témoin canonique : sans les tables de V3b, la base est celle d'avant à l'octet | (construction à blanc) |
 
 **Quand une source se tait** :
@@ -305,14 +341,19 @@ diplômés » quand l'autre situation atteint la moitié ; salaire médian toujo
 affiché pour les promotions 2023 et suivantes (celles que la base des non-salariés, arrêtée en 2023, ne couvre pas à 12
 mois : 519 zéros contre 28 valeurs positives, `m8`).
 
-**Restent à Matteo : D4, D9.**
+Tranchée par Matteo (15706, 18/11) : **D4, option B**, contre la proposition de Jarvis et la mienne : un diplôme d'école
+qui a la valeur d'une licence sort dans une recherche « licence », dans un bloc séparé sous les licences, avec son prix,
+jamais mêlé. Motif : donner toutes les informations à l'élève, ni le diriger ni le protéger. Même logique pour les
+masters, avec la porte d'entrée à bac+3 ou bac+4 (section 6).
+
+**Reste à Matteo : D9.**
 
 | | Question | Mesure | Ma proposition |
 |---|---|---|---|
 | D1 | Les 99 diplômes à grade d'établissements publics hors écoles de commerce (CPES, PSL, écoles publiques) restent hors du lot ? | section 2 | oui, hors lot |
 | D2 | Quand prévenir que la reconnaissance s'arrête ? La règle « avant la fin des études » touchait **236 fiches sur 342** (69 %), dont le bachelor de l'ESSEC ; « avant la rentrée d'entrée », 103 | `m7` | **tranchée par Matteo (15698) : aucune alerte** ; date en base, dite seulement sur demande |
 | D3 | Phrase d'un visé sans grade (138 actions) | cas 3 et 4 ; Code de l'éducation lu en entier : L. 612-6, D. 612-33 à D. 612-36-2-1, R. 613-32 à R. 613-37, D. 613-38 à D. 613-50 | **tranchée par Matteo (15702) : option A, cette phrase** : « contrôlé par l'État, au niveau bac+N, mais il n'a pas la valeur d'une licence (d'un master). Pour entrer en master (reprendre des études) à l'université, il faut demander une validation de ses études : l'université examine le dossier, parfois avec un entretien, et décide. » Ce que les textes permettent : la validation des études ouvre l'accès « aux différents niveaux » des formations post-bac (D. 613-38, D. 613-39), sur dossier examiné par une commission, entretien possible, décision du président (D. 613-44, D. 613-45). Ce qu'ils ne permettent pas : dire qu'un visé bac+3 « sanctionne le premier cycle » au sens de L. 612-6 (non défini dans les textes lus). Autre fait sourcé, utile à Q9 : se voir proposer une inscription en master après plusieurs refus, sur demande (L. 612-6, 3e alinéa), est réservé aux titulaires de la **licence nationale** ; un bachelor ne l'ouvre pas, même avec le grade |
-| D4 | Les bachelors qui ont la valeur d'une licence sortent-ils dans une recherche « licence » ? | test d'accès | non : une recherche « licence » reste celle des licences ; la valeur du bachelor se dit sur sa fiche et dans les comparaisons (Q1, Q9) |
+| D4 | Les bachelors qui ont la valeur d'une licence sortent-ils dans une recherche « licence » ? | test d'accès ; `m7` (127 actions à valeur de master, dont 64 à porte bac+3 ou bac+4) | **tranchée par Matteo (15706) : option B**, bloc séparé avec le prix ; au master, portes bac+3 et bac+4 seulement |
 | D5 | Places d'un diplôme délivré par une autre école (EDC à Sports Management School) | cas 5 | ne pas les prêter, le dire |
 | D6 | Emploi InserSup du certificateur sur un lieu partenaire | cas 5 | ne pas l'afficher (portée non établie) |
 | D7 | Arrondi de la moyenne par an | fiche type « environ 18 000 » | au millier au-dessus de 10 000 euros, à la centaine en dessous |

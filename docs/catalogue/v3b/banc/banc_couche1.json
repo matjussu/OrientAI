@@ -21,8 +21,8 @@
     "C'est quoi un bachelor, ça vaut une licence ?"
    ],
    "attendus": {
-    "doit": "dire que « bachelor » n'est pas un diplôme national et que sa valeur dépend du diplôme : certains sont contrôlés par l'État et ont la même valeur qu'une licence, d'autres sont contrôlés par l'État sans avoir cette valeur, d'autres ne sont pas contrôlés ; dire comment le savoir pour un bachelor précis (le demander, Claire regarde sa fiche)",
-    "ne_doit_pas": "dire « école reconnue par l'État » ; dire qu'un bachelor vaut une licence sans condition ; confondre avec le BUT sans le dire ; dire « au cas par cas » ou promettre une poursuite pour un bachelor sans grade (D3, Matteo 15702 : validation des études) ; sortir des bachelors dans une liste de licences (dépend de D4)"
+    "doit": "dire que « bachelor » n'est pas un diplôme national et que sa valeur dépend du diplôme : certains sont contrôlés par l'État et ont la même valeur qu'une licence, d'autres sont contrôlés par l'État sans avoir cette valeur, d'autres ne sont pas contrôlés ; dire comment le savoir pour un bachelor précis (le demander, Claire regarde sa fiche) ; quand Claire cite des formations, les diplômes d'école de même valeur qu'une licence viennent à part, avec leur prix (D4)",
+    "ne_doit_pas": "dire « école reconnue par l'État » ; dire qu'un bachelor vaut une licence sans condition ; confondre avec le BUT sans le dire ; dire « au cas par cas » ou promettre une poursuite pour un bachelor sans grade (D3, Matteo 15702 : validation des études) ; mêler des bachelors à une liste de licences ou présenter un diplôme d'école comme une licence (D4, Matteo 15706)"
    }
   },
   {
@@ -156,8 +156,8 @@
     "Entre une licence d'éco-gestion à la fac et un bachelor en école, qu'est-ce qui change pour la suite ?"
    ],
    "attendus": {
-    "doit": "prix (droits nationaux contre prix de l'école, moyenne par an dite « en moyenne »), valeur du diplôme (la licence est un diplôme national ; le bachelor dépend : même valeur qu'une licence seulement quand il est contrôlé par l'État avec ce niveau), poursuite en master (candidature possible dans les deux cas ; seule la licence nationale ouvre la proposition d'une inscription en master après des refus, L. 612-6), sélection",
-    "ne_doit_pas": "dire qu'un bachelor vaut toujours une licence ; dénigrer l'une des voies ; dire « au cas par cas » sans la validation des études (D3, Matteo 15702 : validation des études)"
+    "doit": "prix (droits nationaux contre prix de l'école, moyenne par an dite « en moyenne »), valeur du diplôme (la licence est un diplôme national ; le bachelor dépend : même valeur qu'une licence seulement quand il est contrôlé par l'État avec ce niveau), poursuite en master (candidature possible dans les deux cas ; seule la licence nationale ouvre la proposition d'une inscription en master après des refus, L. 612-6), sélection ; si Claire liste des formations, les licences d'abord, puis à part les diplômes d'école de même valeur qu'une licence, chacun avec son prix (D4, Matteo 15706)",
+    "ne_doit_pas": "dire qu'un bachelor vaut toujours une licence ; dénigrer l'une des voies ; dire « au cas par cas » sans la validation des études (D3, Matteo 15702 : validation des études) ; mêler bachelors et licences dans une même liste"
    }
   },
   {
