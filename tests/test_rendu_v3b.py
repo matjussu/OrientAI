@@ -28,7 +28,7 @@ def test_rendu_juste_est_vert(monkeypatch):
     monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
     t = rendu()
     assert fautes(t) == []
-    assert "admission directe en 2e année : 20" in t and "Concours EGC : 70" in t and "concours commun" in t
+    assert "admission sur titres (entrée en cours de cursus par un concours de l'école) : 35 places en 1re année, 20 en 2e année" in t and "Concours EGC : 70 places" in t and "concours commun" in t
 
 
 @pytest.mark.parametrize("levier,controle", [("emploi_sans_moitie", S.moitie), ("places_sans_epreuves", S.epreuves),

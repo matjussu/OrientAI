@@ -74,6 +74,26 @@ def main() -> None:
     # Index par (action, UAI) : 4 actions sont listées à deux lieux (B524 ; défaut vu par la relecture indépendante).
     actions = {(r["Action de Formation (AF) identifiant Onisep"], r["ENS code UAI"].strip()): r for r in lire_csv("actions")}
     xml = fiches_xml()
+    # Noms de recherche (retour de Matteo 15742, décision de Jarvis du 18/11) : sigle de l'établissement (structures
+    # Onisep, colonne « sigle »), sous-domaines du « FOR indexation domaine web Onisep » de l'action, métiers liés de la
+    # fiche formation Onisep (nom, formes masculine et féminine, synonymes). Mesure du 18/11 : 94 lignes sur 342 ont un
+    # sigle, 165 ont des métiers liés. Aucun mot tapé.
+    sigles = {r["code UAI"].strip(): r["sigle"].strip() for r in lire_csv("structures") if r["code UAI"].strip()}
+
+    def domaines(texte: str) -> list[str]:
+        return sorted({d.split("/")[-1].strip() for d in (texte or "").split("|") if d.strip()})
+
+    def metiers(fx) -> list[str]:
+        mf = fx.find("metiers_formation") if fx is not None else None
+        noms = set()
+        for m in (mf if mf is not None else []):
+            for tag in ("nom_metier", "libelle_masculin", "libelle_feminin"):
+                if (m.findtext(tag) or "").strip():
+                    noms.add(m.findtext(tag).strip())
+            for syn in m.iter("synonyme"):
+                if (syn.text or "").strip():
+                    noms.add(syn.text.strip())
+        return sorted(noms)
     with open(REF / "v3b_rattachements.csv", encoding="utf-8") as f:
         rat = {r["cle"]: r for r in csv.DictReader(f, delimiter=";")}
     sortie = []
@@ -85,6 +105,9 @@ def main() -> None:
                        "statut_lieu": a["statut"], "famille_onisep": a["famille"], "classe": a["classe"],
                        "intitule_onisep": a["intitule_onisep"],
                        "sigle_onisep": (fx.findtext("sigle") or "").strip() if fx is not None else "",
+                       "sigle_etablissement": sigles.get(a["uai"], ""),
+                       "domaines_onisep": domaines(brut["FOR indexation domaine web Onisep"]),
+                       "metiers_onisep": metiers(fx),
                        "sortie_bac_plus": a["sortie"], "duree_ans": a["duree"], "entree_bac_plus": a["entree"],
                        "porte": PORTE.get(a["entree"]), "rncp": a["rncp"], "rncp_type": a["rncp_type"],
                        "rncp_intitule": a["rncp_intitule"], "rncp_fin": a["rncp_fin"],

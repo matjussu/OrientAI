@@ -18,6 +18,22 @@
    "classe": "D1",
    "intitule_onisep": "diplôme en management du tourisme",
    "sigle_onisep": "BMT",
+   "sigle_etablissement": "EST",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "communication",
+    "hôtellerie",
+    "marketing, vente",
+    "tourisme"
+   ],
+   "metiers_onisep": [
+    "chargé de projet événementiel",
+    "chargé/e de projet événementiel",
+    "chargée de projet événementiel",
+    "chef des ventes",
+    "chef/fe des ventes",
+    "cheffe des ventes"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -65,6 +81,13 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études spécialisées en management international (SKEMA)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "finances"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -113,6 +136,30 @@
    "classe": "D1",
    "intitule_onisep": "diplôme du programme grande école de l'EM Normandie",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "finances",
+    "logistique",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "commercial (relation clientèle et réseaux)",
+    "commercial export",
+    "commercial/e (relation clientèle et réseaux)",
+    "commercial/e export",
+    "commerciale (relation clientèle et réseaux)",
+    "commerciale export",
+    "consultant en management de l'innovation",
+    "consultant/e en management de l'innovation",
+    "consultante en management de l'innovation",
+    "contrôleur de gestion",
+    "contrôleur/euse de gestion",
+    "contrôleuse de gestion",
+    "fiscaliste (conformité et contrôle interne)",
+    "responsable e-CRM (gestion de la relation client digitale)",
+    "yield manager (gestionnaire de rendement)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -159,6 +206,23 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de l'EMLV",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "EMLV",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "chef de produit marketing (mercatique)",
+    "chef de rayon",
+    "chef/fe de produit marketing (mercatique)",
+    "chef/fe de rayon",
+    "cheffe de produit marketing (mercatique)",
+    "cheffe de rayon",
+    "contrôleur de gestion",
+    "contrôleur/euse de gestion",
+    "contrôleuse de gestion",
+    "responsable e-CRM (gestion de la relation client digitale)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 1,
    "entree_bac_plus": 4,
@@ -204,6 +268,11 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme de gestion et commerce international",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 4,
    "duree_ans": 4,
    "entree_bac_plus": 0,
@@ -250,6 +319,11 @@
    "classe": "N3",
    "intitule_onisep": "diplôme supérieur en immobilier",
    "sigle_onisep": "",
+   "sigle_etablissement": "ESPI",
+   "domaines_onisep": [
+    "immobilier"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -296,6 +370,16 @@
    "classe": "N3",
    "intitule_onisep": "expert en conception, réalisation et animation 3D",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "arts graphiques",
+    "audiovisuel"
+   ],
+   "metiers_onisep": [
+    "concepteur de jeux vidéo",
+    "concepteur/trice de jeux vidéo",
+    "conceptrice de jeux vidéo"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -342,6 +426,19 @@
    "classe": "D1",
    "intitule_onisep": "diplôme EBP International de l'École multinationale des affaires",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "ressources humaines"
+   ],
+   "metiers_onisep": [
+    "commercial export",
+    "commercial/e export",
+    "commerciale export",
+    "veilleur stratégique",
+    "veilleur/euse stratégique",
+    "veilleuse stratégique"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -388,6 +485,22 @@
    "classe": "D1",
    "intitule_onisep": "diplôme du programme grande école de l'ESSCA",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise"
+   ],
+   "metiers_onisep": [
+    "chargé d'études ressources humaines",
+    "chargé/e d'études ressources humaines",
+    "chargée d'études ressources humaines",
+    "chef de projet communication digitale",
+    "chef/fe de projet communication digitale",
+    "cheffe de projet communication digitale",
+    "manager de risques (risk manager)",
+    "manager/euse de risques (risk manager)",
+    "manageuse de risques (risk manager)",
+    "responsable e-CRM (gestion de la relation client digitale)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -434,6 +547,13 @@
    "classe": "N1",
    "intitule_onisep": "diplôme supérieur en management ",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "comptabilité",
+    "marketing, vente",
+    "ressources humaines"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -480,6 +600,12 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures spécialisées en développement des entreprises et transformation digitale",
    "sigle_onisep": "",
+   "sigle_etablissement": "SMS",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "multimédia"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -526,6 +652,11 @@
    "classe": "D1",
    "intitule_onisep": "diplôme supérieur en commerce et marketing opérationnel",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -572,6 +703,15 @@
    "classe": "D1",
    "intitule_onisep": "designer graphique (École supérieure de design de Troyes)",
    "sigle_onisep": "",
+   "sigle_etablissement": "ESD",
+   "domaines_onisep": [
+    "arts graphiques"
+   ],
+   "metiers_onisep": [
+    "designer graphique",
+    "designer/euse graphique",
+    "designeuse graphique"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -619,6 +759,14 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures en management international des entreprises (SKEMA)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "comptabilité",
+    "secrétariat"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 4,
    "duree_ans": 4,
    "entree_bac_plus": 0,
@@ -666,6 +814,12 @@
    "classe": "N2",
    "intitule_onisep": "diplôme arts culinaires et entrepreneuriat",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "hôtellerie",
+    "restauration"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -712,6 +866,19 @@
    "classe": "D1",
    "intitule_onisep": "diplôme d'études supérieures en commerce et gestion (EGC Occitanie)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "acheteur",
+    "acheteur/euse",
+    "acheteuse",
+    "directeur de magasin à grande surface",
+    "directeur/trice de magasin à grande surface",
+    "directrice de magasin à grande surface"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -758,6 +925,43 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école d'HEC Paris",
    "sigle_onisep": "",
+   "sigle_etablissement": "HEC Paris",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international"
+   ],
+   "metiers_onisep": [
+    "analyste financier et ESG",
+    "analyste financier/ère et ESG",
+    "analyste financière et ESG",
+    "auditeur externe",
+    "auditeur interne",
+    "auditeur/trice externe",
+    "auditeur/trice interne",
+    "auditrice externe",
+    "auditrice interne",
+    "chargé d'affaires en génie mécanique",
+    "chargé d'études en marketing (mercatique)",
+    "chargé d'études économiques",
+    "chargé de communication interne",
+    "chargé/e d'affaires en génie mécanique",
+    "chargé/e d'études en marketing (mercatique)",
+    "chargé/e d'études économiques",
+    "chargé/e de communication interne",
+    "chargée d'affaires en génie mécanique",
+    "chargée d'études en marketing (mercatique)",
+    "chargée d'études économiques",
+    "chargée de communication interne",
+    "chef de produit marketing (mercatique)",
+    "chef de produit marketing (mercatique) mode",
+    "chef/fe de produit marketing (mercatique)",
+    "chef/fe de produit marketing (mercatique) mode",
+    "cheffe de produit marketing (mercatique)",
+    "cheffe de produit marketing (mercatique) mode",
+    "consultant",
+    "consultant/e",
+    "consultante"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -801,6 +1005,16 @@
    "classe": "D1",
    "intitule_onisep": "diplôme supérieur en marketing, commerce et gestion (EGC Centre Est)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "assistant commercial",
+    "assistant/e commercial/e",
+    "assistante commerciale"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -847,6 +1061,32 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école d'ICN",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "auditeur externe",
+    "auditeur interne",
+    "auditeur/trice externe",
+    "auditeur/trice interne",
+    "auditrice externe",
+    "auditrice interne",
+    "chef de produit marketing (mercatique)",
+    "chef/fe de produit marketing (mercatique)",
+    "cheffe de produit marketing (mercatique)",
+    "commercial (relation clientèle et réseaux)",
+    "commercial export",
+    "commercial/e (relation clientèle et réseaux)",
+    "commercial/e export",
+    "commerciale (relation clientèle et réseaux)",
+    "commerciale export",
+    "directeur d'agence bancaire",
+    "directeur/trice d'agence bancaire",
+    "directrice d'agence bancaire",
+    "responsable des ressources humaines"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -893,6 +1133,13 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme de management international (ESSCA)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -939,6 +1186,33 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de TBS Education",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "ressources humaines"
+   ],
+   "metiers_onisep": [
+    "analyste financier et ESG",
+    "analyste financier/ère et ESG",
+    "analyste financière et ESG",
+    "chargé d'études ressources humaines",
+    "chargé/e d'études ressources humaines",
+    "chargée d'études ressources humaines",
+    "community manager (animateur de communauté en ligne)",
+    "community manager (animateur/trice de communauté en ligne)",
+    "community manager (animatrice de communauté en ligne)",
+    "consultant",
+    "consultant/e",
+    "consultante",
+    "courtier",
+    "courtier/ère",
+    "courtière",
+    "manager de risques (risk manager)",
+    "manager/euse de risques (risk manager)",
+    "manageuse de risques (risk manager)",
+    "responsable des produits structurés actions",
+    "yield manager (gestionnaire de rendement)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -985,6 +1259,12 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures spécialisées en développement des entreprises et transformation digitale",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "multimédia"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -1031,6 +1311,24 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de l'ESC Amiens",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise"
+   ],
+   "metiers_onisep": [
+    "acheteur",
+    "acheteur/euse",
+    "acheteuse",
+    "chef de produit marketing (mercatique)",
+    "chef/fe de produit marketing (mercatique)",
+    "cheffe de produit marketing (mercatique)",
+    "contrôleur de gestion",
+    "contrôleur/euse de gestion",
+    "contrôleuse de gestion",
+    "directeur d'agence bancaire",
+    "directeur/trice d'agence bancaire",
+    "directrice d'agence bancaire"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -1077,6 +1375,13 @@
    "classe": "N3",
    "intitule_onisep": "diplôme en management international (ISG)",
    "sigle_onisep": "",
+   "sigle_etablissement": "ISG",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "logistique"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 1,
    "entree_bac_plus": 2,
@@ -1123,6 +1428,13 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures en affaires internationales",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "commerce international",
+    "logistique",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -1169,6 +1481,12 @@
    "classe": "N2",
    "intitule_onisep": "diplôme en management international de la pâtisserie",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "agroalimentaire"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -1212,6 +1530,13 @@
    "classe": "D1",
    "intitule_onisep": "diplôme en management international des affaires",
    "sigle_onisep": "",
+   "sigle_etablissement": "MBS",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -1258,6 +1583,24 @@
    "classe": "N3",
    "intitule_onisep": "diplôme supérieur en affaires internationales, négociation et géopolitique",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "analyste financier et ESG",
+    "analyste financier/ère et ESG",
+    "analyste financière et ESG",
+    "commercial (relation clientèle et réseaux)",
+    "commercial export",
+    "commercial/e (relation clientèle et réseaux)",
+    "commercial/e export",
+    "commerciale (relation clientèle et réseaux)",
+    "commerciale export",
+    "responsable des achats"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -1304,6 +1647,13 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme en management et nouvelles technologies",
    "sigle_onisep": "",
+   "sigle_etablissement": "IMT-BS",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "logistique",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -1350,6 +1700,14 @@
    "classe": "D1",
    "intitule_onisep": "diplôme en gestion et marketing",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "banque",
+    "marketing, vente",
+    "ressources humaines"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -1396,6 +1754,25 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de Rennes School of Business",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "logistique",
+    "ressources humaines"
+   ],
+   "metiers_onisep": [
+    "chef de produit touristique",
+    "chef/fe de produit touristique",
+    "cheffe de produit touristique",
+    "commercial export",
+    "commercial/e export",
+    "commerciale export",
+    "directeur de magasin à grande surface",
+    "directeur/trice de magasin à grande surface",
+    "directrice de magasin à grande surface",
+    "responsable des produits structurés actions",
+    "responsable des ressources humaines"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -1442,6 +1819,12 @@
    "classe": "D1",
    "intitule_onisep": "diplôme supérieur en marketing, commerce et gestion (EGC Brive)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -1488,6 +1871,23 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de l'EMLV",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "EMLV",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "chef de produit marketing (mercatique)",
+    "chef de rayon",
+    "chef/fe de produit marketing (mercatique)",
+    "chef/fe de rayon",
+    "cheffe de produit marketing (mercatique)",
+    "cheffe de rayon",
+    "contrôleur de gestion",
+    "contrôleur/euse de gestion",
+    "contrôleuse de gestion",
+    "responsable e-CRM (gestion de la relation client digitale)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -1533,6 +1933,12 @@
    "classe": "D2",
    "intitule_onisep": "dessinateur praticien",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "arts graphiques",
+    "arts plastiques"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -1579,6 +1985,36 @@
    "classe": "N3",
    "intitule_onisep": "diplôme supérieur en management",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "finances"
+   ],
+   "metiers_onisep": [
+    "analyste financier et ESG",
+    "analyste financier/ère et ESG",
+    "analyste financière et ESG",
+    "auditeur externe",
+    "auditeur interne",
+    "auditeur/trice externe",
+    "auditeur/trice interne",
+    "auditrice externe",
+    "auditrice interne",
+    "chef de produit marketing (mercatique) mode",
+    "chef de projet communication digitale",
+    "chef/fe de produit marketing (mercatique) mode",
+    "chef/fe de projet communication digitale",
+    "cheffe de produit marketing (mercatique) mode",
+    "cheffe de projet communication digitale",
+    "collaborateur de cabinet d'expertise comptable",
+    "collaborateur/rice de cabinet d'expertise comptable",
+    "collaboratrice de cabinet d'expertise comptable",
+    "community manager (animateur de communauté en ligne)",
+    "community manager (animateur/trice de communauté en ligne)",
+    "community manager (animatrice de communauté en ligne)",
+    "responsable des produits structurés actions",
+    "traffic manager (responsable de la promotion en ligne)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -1626,6 +2062,13 @@
    "classe": "N3",
    "intitule_onisep": "diplôme en management international (ISG)",
    "sigle_onisep": "",
+   "sigle_etablissement": "ISG",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "logistique"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 1,
    "entree_bac_plus": 2,
@@ -1672,6 +2115,16 @@
    "classe": "N3",
    "intitule_onisep": "expert en conception, réalisation et animation 3D",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "arts graphiques",
+    "audiovisuel"
+   ],
+   "metiers_onisep": [
+    "concepteur de jeux vidéo",
+    "concepteur/trice de jeux vidéo",
+    "conceptrice de jeux vidéo"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -1718,6 +2171,16 @@
    "classe": "D1",
    "intitule_onisep": "diplôme supérieur en marketing, commerce et gestion (EGC Valence)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "conseiller en assurances",
+    "conseiller/ère en assurances",
+    "conseillère en assurances"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -1764,6 +2227,12 @@
    "classe": "D1",
    "intitule_onisep": "diplôme supérieur en marketing, commerce et gestion (EGC Martinique)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -1810,6 +2279,18 @@
    "classe": "D1",
    "intitule_onisep": "designer industriel",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "arts graphiques"
+   ],
+   "metiers_onisep": [
+    "designer d'objets sportifs",
+    "designer industriel",
+    "designer/euse d'objets sportifs",
+    "designer/euse industriel/le",
+    "designeuse d'objets sportifs",
+    "designeuse industrielle"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -1856,6 +2337,14 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures en management (ISC)",
    "sigle_onisep": "",
+   "sigle_etablissement": "ISC",
+   "domaines_onisep": [
+    "achat, approvisionnement",
+    "administration de l'entreprise",
+    "finances",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -1902,6 +2391,20 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en sciences du management - diplôme de gestion et de management des entreprises",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "banque",
+    "logistique",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "chargé de clientèle banque",
+    "chargé/e de clientèle banque",
+    "chargée de clientèle banque",
+    "commercial export",
+    "commercial/e export",
+    "commerciale export"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -1945,6 +2448,16 @@
    "classe": "D1",
    "intitule_onisep": "diplôme supérieur en marketing, commerce et gestion (EGC Valence)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "conseiller en assurances",
+    "conseiller/ère en assurances",
+    "conseillère en assurances"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -1991,6 +2504,12 @@
    "classe": "D1",
    "intitule_onisep": "diplôme supérieur en marketing, commerce et gestion (EGC Le Mans)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -2037,6 +2556,14 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en sciences du management - programme de gestion et de management des entreprises",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "achat, approvisionnement",
+    "administration de l'entreprise",
+    "commerce international",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -2083,6 +2610,13 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en sciences du management - digital et business international",
    "sigle_onisep": "",
+   "sigle_etablissement": "EMLV",
+   "domaines_onisep": [
+    "commerce international",
+    "marketing, vente",
+    "transport"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -2128,6 +2662,12 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études avancées en commerce international - diplôme de manager international ",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -2174,6 +2714,12 @@
    "classe": "N3",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures en développement international et entrepreneuriat",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 4,
    "duree_ans": 2,
    "entree_bac_plus": 2,
@@ -2220,6 +2766,12 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en management du tourisme et de l'hôtellerie",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "hôtellerie",
+    "tourisme"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -2266,6 +2818,13 @@
    "classe": "D2",
    "intitule_onisep": "diplôme du programme grande école de l'ISG Paris",
    "sigle_onisep": "",
+   "sigle_etablissement": "ISG",
+   "domaines_onisep": [
+    "achat, approvisionnement",
+    "finances",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -2312,6 +2871,15 @@
    "classe": "D1",
    "intitule_onisep": "bachelor marketing and business - diplôme de responsable du marketing et du développement commercial",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "chef des ventes",
+    "chef/fe des ventes",
+    "cheffe des ventes"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -2358,6 +2926,15 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise"
+   ],
+   "metiers_onisep": [
+    "chef des ventes",
+    "chef/fe des ventes",
+    "cheffe des ventes"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -2404,6 +2981,16 @@
    "classe": "N2",
    "intitule_onisep": "bachelor en management et sciences de l'ingénieur (SKEMA - ITEEM)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "bases de données",
+    "fonction production (généralités)",
+    "génie industriel",
+    "informatique (généralités)",
+    "énergies"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 4,
    "duree_ans": 4,
    "entree_bac_plus": 0,
@@ -2451,6 +3038,16 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en management et sciences de l'ingénieur (SKEMA - ITEEM)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "bases de données",
+    "fonction production (généralités)",
+    "génie industriel",
+    "informatique (généralités)",
+    "énergies"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 4,
    "duree_ans": 4,
    "entree_bac_plus": 0,
@@ -2498,6 +3095,37 @@
    "classe": "D1",
    "intitule_onisep": "diplôme du programme grande école de l'IESEG",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "finances",
+    "marketing, vente",
+    "ressources humaines"
+   ],
+   "metiers_onisep": [
+    "analyste financier et ESG",
+    "analyste financier/ère et ESG",
+    "analyste financière et ESG",
+    "chargé d'études ressources humaines",
+    "chargé/e d'études ressources humaines",
+    "chargée d'études ressources humaines",
+    "conseiller en fusion-acquisition",
+    "conseiller/ère en fusion-acquisition",
+    "conseillère en fusion-acquisition",
+    "credit manager (responsable du crédit)",
+    "directeur de magasin de sport",
+    "directeur/trice de magasin de sport",
+    "directrice de magasin de sport",
+    "développeur économique",
+    "développeur/euse économique",
+    "développeuse économique",
+    "gérant de portefeuille",
+    "gérant/e de portefeuille",
+    "gérante de portefeuille",
+    "responsable de la rémunération (payroll manager)",
+    "responsable du recrutement",
+    "traffic manager (responsable de la promotion en ligne)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -2544,6 +3172,12 @@
    "classe": "D1",
    "intitule_onisep": "diplôme supérieur en marketing, commerce et gestion (EGC Le Mans)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -2590,6 +3224,19 @@
    "classe": "N1",
    "intitule_onisep": "diplôme supérieur en marketing, commerce et gestion (EGC Villefontaine)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "assistant de gestion en PME",
+    "assistant/e de gestion en PME",
+    "assistante de gestion en PME",
+    "commercial sédentaire",
+    "commercial/e sédentaire",
+    "commerciale sédentaire"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -2636,6 +3283,14 @@
    "classe": "N2",
    "intitule_onisep": "bachelor en management (EDC)",
    "sigle_onisep": "",
+   "sigle_etablissement": "SMS",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "responsable de la promotion des ventes"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -2682,6 +3337,12 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en management technologique",
    "sigle_onisep": "",
+   "sigle_etablissement": "PSB",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "bibliothèque, documentation"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -2728,6 +3389,12 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en management du tourisme et de l'hôtellerie",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "hôtellerie",
+    "tourisme"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -2774,6 +3441,28 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de BBS",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "BBS",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "logistique"
+   ],
+   "metiers_onisep": [
+    "chargé de communication interne",
+    "chargé/e de communication interne",
+    "chargée de communication interne",
+    "commercial export",
+    "commercial/e export",
+    "commerciale export",
+    "directeur de magasin à grande surface",
+    "directeur/trice de magasin à grande surface",
+    "directrice de magasin à grande surface",
+    "gérant de portefeuille",
+    "gérant/e de portefeuille",
+    "gérante de portefeuille",
+    "salesman (vendeur salle de marché)",
+    "salesman (vendeur/euse salle de marché)",
+    "salesman (vendeuse salle de marché)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -2820,6 +3509,14 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures de management international (ESSEC)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "finances",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 4,
    "duree_ans": 4,
    "entree_bac_plus": 0,
@@ -2866,6 +3563,12 @@
    "classe": "D1",
    "intitule_onisep": "diplôme en gestion et développement des entreprises",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -2912,6 +3615,13 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'enseignement supérieur en management",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "achat, approvisionnement",
+    "logistique",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -2958,6 +3668,32 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école d'ICN",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "auditeur externe",
+    "auditeur interne",
+    "auditeur/trice externe",
+    "auditeur/trice interne",
+    "auditrice externe",
+    "auditrice interne",
+    "chef de produit marketing (mercatique)",
+    "chef/fe de produit marketing (mercatique)",
+    "cheffe de produit marketing (mercatique)",
+    "commercial (relation clientèle et réseaux)",
+    "commercial export",
+    "commercial/e (relation clientèle et réseaux)",
+    "commercial/e export",
+    "commerciale (relation clientèle et réseaux)",
+    "commerciale export",
+    "directeur d'agence bancaire",
+    "directeur/trice d'agence bancaire",
+    "directrice d'agence bancaire",
+    "responsable des ressources humaines"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -3004,6 +3740,13 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'enseignement supérieur en management",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "achat, approvisionnement",
+    "logistique",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -3050,6 +3793,18 @@
    "classe": "D2",
    "intitule_onisep": "diplôme d'études supérieures de réalisation audiovisuelle",
    "sigle_onisep": "DESRA",
+   "sigle_etablissement": "ESRA",
+   "domaines_onisep": [
+    "audiovisuel"
+   ],
+   "metiers_onisep": [
+    "assistant réalisateur",
+    "assistant/e réalisateur/trice",
+    "assistante réalisatrice",
+    "truqueur, truquiste",
+    "truqueur/euse, truquiste",
+    "truqueuse, truquiste"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -3098,6 +3853,12 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures spécialisées en management global - MSc en Business Management ",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "banque",
+    "finances"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -3144,6 +3905,14 @@
    "classe": "D1",
    "intitule_onisep": "bachelor finance",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "banque",
+    "comptabilité",
+    "finances"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -3190,6 +3959,22 @@
    "classe": "N2",
    "intitule_onisep": "designer",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "arts appliqués",
+    "arts graphiques"
+   ],
+   "metiers_onisep": [
+    "designer d'interaction",
+    "designer d'objets sportifs",
+    "designer industriel",
+    "designer/euse d'interaction",
+    "designer/euse d'objets sportifs",
+    "designer/euse industriel/le",
+    "designeuse d'interaction",
+    "designeuse d'objets sportifs",
+    "designeuse industrielle"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -3236,6 +4021,16 @@
    "classe": "D1",
    "intitule_onisep": "diplôme supérieur en marketing, commerce et gestion (EGC Centre Est)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "assistant commercial",
+    "assistant/e commercial/e",
+    "assistante commerciale"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -3282,6 +4077,18 @@
    "classe": "D2",
    "intitule_onisep": "diplôme d'études supérieures de réalisation audiovisuelle",
    "sigle_onisep": "DESRA",
+   "sigle_etablissement": "ESRA",
+   "domaines_onisep": [
+    "audiovisuel"
+   ],
+   "metiers_onisep": [
+    "assistant réalisateur",
+    "assistant/e réalisateur/trice",
+    "assistante réalisatrice",
+    "truqueur, truquiste",
+    "truqueur/euse, truquiste",
+    "truqueuse, truquiste"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -3330,6 +4137,18 @@
    "classe": "N2",
    "intitule_onisep": "diplôme d'études supérieures de réalisation audiovisuelle",
    "sigle_onisep": "DESRA",
+   "sigle_etablissement": "CREATES",
+   "domaines_onisep": [
+    "audiovisuel"
+   ],
+   "metiers_onisep": [
+    "assistant réalisateur",
+    "assistant/e réalisateur/trice",
+    "assistante réalisatrice",
+    "truqueur, truquiste",
+    "truqueur/euse, truquiste",
+    "truqueuse, truquiste"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -3378,6 +4197,37 @@
    "classe": "D1",
    "intitule_onisep": "diplôme du programme grande école de l'IESEG",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "finances",
+    "marketing, vente",
+    "ressources humaines"
+   ],
+   "metiers_onisep": [
+    "analyste financier et ESG",
+    "analyste financier/ère et ESG",
+    "analyste financière et ESG",
+    "chargé d'études ressources humaines",
+    "chargé/e d'études ressources humaines",
+    "chargée d'études ressources humaines",
+    "conseiller en fusion-acquisition",
+    "conseiller/ère en fusion-acquisition",
+    "conseillère en fusion-acquisition",
+    "credit manager (responsable du crédit)",
+    "directeur de magasin de sport",
+    "directeur/trice de magasin de sport",
+    "directrice de magasin de sport",
+    "développeur économique",
+    "développeur/euse économique",
+    "développeuse économique",
+    "gérant de portefeuille",
+    "gérant/e de portefeuille",
+    "gérante de portefeuille",
+    "responsable de la rémunération (payroll manager)",
+    "responsable du recrutement",
+    "traffic manager (responsable de la promotion en ligne)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -3424,6 +4274,13 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures en management des affaires internationales",
    "sigle_onisep": "",
+   "sigle_etablissement": "ISC",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "finances"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 4,
    "duree_ans": 4,
    "entree_bac_plus": 0,
@@ -3470,6 +4327,45 @@
    "classe": "D1",
    "intitule_onisep": "diplôme d'études supérieures en marketing, gestion commerciale et management international (PGE) de l'IDRAC",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "achat, approvisionnement",
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "chargé d'études en marketing (mercatique)",
+    "chargé/e d'études en marketing (mercatique)",
+    "chargée d'études en marketing (mercatique)",
+    "chef de produit marketing (mercatique)",
+    "chef de projet communication digitale",
+    "chef de rayon",
+    "chef/fe de produit marketing (mercatique)",
+    "chef/fe de projet communication digitale",
+    "chef/fe de rayon",
+    "cheffe de produit marketing (mercatique)",
+    "cheffe de projet communication digitale",
+    "cheffe de rayon",
+    "collecteur de fonds",
+    "collecteur/trice de fonds",
+    "collectrice de fonds",
+    "commercial itinérant",
+    "commercial/e itinérant/e",
+    "commerciale itinérante",
+    "conseiller en fusion-acquisition",
+    "conseiller/ère en fusion-acquisition",
+    "conseillère en fusion-acquisition",
+    "consultant web analytique",
+    "consultant/e web analytique",
+    "consultante web analytique",
+    "contrôleur de gestion",
+    "contrôleur/euse de gestion",
+    "contrôleuse de gestion",
+    "responsable de la promotion des ventes",
+    "responsable e-commerce",
+    "spécialiste pricing (tarification)",
+    "yield manager (gestionnaire de rendement)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -3516,6 +4412,12 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures spécialisées en audit, finance et contrôle de gestion",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "finances"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -3562,6 +4464,12 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures spécialisées en management international (EDC)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -3608,6 +4516,12 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en sciences du management - diplôme supérieur de management international de l'entreprise (EDHEC)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 4,
    "duree_ans": 4,
    "entree_bac_plus": 0,
@@ -3651,6 +4565,17 @@
    "classe": "N3",
    "intitule_onisep": "diplôme supérieur en logistique et gestion de la chaîne d'approvisionnement",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "achat, approvisionnement",
+    "logistique"
+   ],
+   "metiers_onisep": [
+    "ingénieur logistique",
+    "ingénieur/e logistique",
+    "ingénieure logistique",
+    "responsable des achats"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -3697,6 +4622,13 @@
    "classe": "D2",
    "intitule_onisep": "diplôme d'études supérieures en IA, Data et management (CentraleSupelec - ESSEC)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "bases de données",
+    "informatique (généralités)"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 4,
    "duree_ans": 4,
    "entree_bac_plus": 0,
@@ -3744,6 +4676,21 @@
    "classe": "N3",
    "intitule_onisep": "diplôme spécialisé en finance - Master in Finance",
    "sigle_onisep": "",
+   "sigle_etablissement": "emlyon",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "finances"
+   ],
+   "metiers_onisep": [
+    "commercial (relation clientèle et réseaux)",
+    "commercial/e (relation clientèle et réseaux)",
+    "commerciale (relation clientèle et réseaux)",
+    "comptable fonds d’investissement",
+    "gestionnaire reporting (rapports financiers)",
+    "ingénieur financier",
+    "ingénieur/e financier/ère",
+    "ingénieure financière"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -3787,6 +4734,11 @@
    "classe": "D2",
    "intitule_onisep": "dessinateur 3d",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "arts graphiques"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -3833,6 +4785,12 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures de gestion et commerce international",
    "sigle_onisep": "",
+   "sigle_etablissement": "BSB",
+   "domaines_onisep": [
+    "commerce international",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -3879,6 +4837,15 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures en management international (emlyon)",
    "sigle_onisep": "",
+   "sigle_etablissement": "emlyon",
+   "domaines_onisep": [
+    "administration de l'entreprise"
+   ],
+   "metiers_onisep": [
+    "commercial export",
+    "commercial/e export",
+    "commerciale export"
+   ],
    "sortie_bac_plus": 4,
    "duree_ans": 4,
    "entree_bac_plus": 0,
@@ -3923,6 +4890,15 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en management des services",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "grande distribution et petits commerces",
+    "hôtellerie",
+    "marketing, vente",
+    "restauration"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -3966,6 +4942,15 @@
    "classe": "N2",
    "intitule_onisep": "bachelor en management des services",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "grande distribution et petits commerces",
+    "hôtellerie",
+    "marketing, vente",
+    "restauration"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -4009,6 +4994,39 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de SKEMA",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "achat, approvisionnement",
+    "administration de l'entreprise",
+    "commerce international",
+    "marketing, vente",
+    "ressources humaines"
+   ],
+   "metiers_onisep": [
+    "analyste financier et ESG",
+    "analyste financier/ère et ESG",
+    "analyste financière et ESG",
+    "auditeur externe",
+    "auditeur interne",
+    "auditeur/trice externe",
+    "auditeur/trice interne",
+    "auditrice externe",
+    "auditrice interne",
+    "chef de projet communication digitale",
+    "chef de publicité",
+    "chef/fe de projet communication digitale",
+    "chef/fe de publicité",
+    "cheffe de projet communication digitale",
+    "cheffe de publicité",
+    "ingénieur logistique",
+    "ingénieur/e logistique",
+    "ingénieure logistique",
+    "inspecteur de banque",
+    "inspecteur/trice de banque",
+    "inspectrice de banque",
+    "responsable approvisionnement",
+    "responsable des achats"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -4057,6 +5075,17 @@
    "classe": "D2",
    "intitule_onisep": "réalisateur de films d'animation",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "arts graphiques",
+    "audiovisuel",
+    "multimédia"
+   ],
+   "metiers_onisep": [
+    "directeur des effets spéciaux",
+    "directeur/trice des effets spéciaux",
+    "directrice des effets spéciaux"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -4103,6 +5132,14 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - programme de gestion et de management des entreprises",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "achat, approvisionnement",
+    "administration de l'entreprise",
+    "commerce international",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -4149,6 +5186,12 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures en développement international et entrepreneuriat",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 4,
    "duree_ans": 4,
    "entree_bac_plus": 0,
@@ -4195,6 +5238,13 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en sciences du management - diplôme en management général et international",
    "sigle_onisep": "",
+   "sigle_etablissement": "PSB",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "finances"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -4241,6 +5291,15 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise"
+   ],
+   "metiers_onisep": [
+    "chef des ventes",
+    "chef/fe des ventes",
+    "cheffe des ventes"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -4287,6 +5346,34 @@
    "classe": "D2",
    "intitule_onisep": "diplôme du programme grande école de l'IPAG",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "chef comptable",
+    "chef/fe comptable",
+    "cheffe comptable",
+    "consultant en conduite de changement",
+    "consultant/e en conduite de changement",
+    "consultante en conduite de changement",
+    "contrôleur de gestion",
+    "contrôleur/euse de gestion",
+    "contrôleuse de gestion",
+    "courtier",
+    "courtier/ère",
+    "courtière",
+    "directeur de golf",
+    "directeur/trice de golf",
+    "directrice de golf",
+    "gérant de portefeuille",
+    "gérant/e de portefeuille",
+    "gérante de portefeuille",
+    "salesman (vendeur salle de marché)",
+    "salesman (vendeur/euse salle de marché)",
+    "salesman (vendeuse salle de marché)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -4333,6 +5420,14 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures de management international (Audencia)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "finances",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 4,
    "duree_ans": 4,
    "entree_bac_plus": 0,
@@ -4380,6 +5475,13 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études spécialisées en management international (SKEMA)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "finances"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -4428,6 +5530,26 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de l'ISC",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "ISC",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "finances"
+   ],
+   "metiers_onisep": [
+    "chargé d'études ressources humaines",
+    "chargé/e d'études ressources humaines",
+    "chargée d'études ressources humaines",
+    "commercial (relation clientèle et réseaux)",
+    "commercial/e (relation clientèle et réseaux)",
+    "commerciale (relation clientèle et réseaux)",
+    "credit manager (responsable du crédit)",
+    "responsable des produits structurés actions",
+    "traffic manager (responsable de la promotion en ligne)",
+    "veilleur stratégique",
+    "veilleur/euse stratégique",
+    "veilleuse stratégique",
+    "yield manager (gestionnaire de rendement)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -4474,6 +5596,12 @@
    "classe": "D1",
    "intitule_onisep": "diplôme d'études supérieures en communication multimédia",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "communication",
+    "multimédia"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -4520,6 +5648,13 @@
    "classe": "N3",
    "intitule_onisep": "diplôme en management international (ISG)",
    "sigle_onisep": "",
+   "sigle_etablissement": "ISG",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "logistique"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 1,
    "entree_bac_plus": 2,
@@ -4566,6 +5701,12 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études avancées en management international des entreprises (ISC)",
    "sigle_onisep": "",
+   "sigle_etablissement": "ISC",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -4609,6 +5750,12 @@
    "classe": "N1",
    "intitule_onisep": "bachelor en sciences du management - diplôme supérieur en développement digital et commercial",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "grande distribution et petits commerces",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -4655,6 +5802,11 @@
    "classe": "D2",
    "intitule_onisep": "diplôme d'études supérieures du film d'animation (DESFA)",
    "sigle_onisep": "",
+   "sigle_etablissement": "ESRA",
+   "domaines_onisep": [
+    "arts graphiques"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -4703,6 +5855,11 @@
    "classe": "N2",
    "intitule_onisep": "diplôme d'études supérieures du film d'animation (DESFA)",
    "sigle_onisep": "",
+   "sigle_etablissement": "CREATES",
+   "domaines_onisep": [
+    "arts graphiques"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -4751,6 +5908,16 @@
    "classe": "N3",
    "intitule_onisep": "expert en conception, réalisation et animation 3D",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "arts graphiques",
+    "audiovisuel"
+   ],
+   "metiers_onisep": [
+    "concepteur de jeux vidéo",
+    "concepteur/trice de jeux vidéo",
+    "conceptrice de jeux vidéo"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -4797,6 +5964,16 @@
    "classe": "D1",
    "intitule_onisep": "diplôme supérieur en marketing, commerce et gestion (EGC Normandie)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "chef de rayon",
+    "chef/fe de rayon",
+    "cheffe de rayon"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -4843,6 +6020,15 @@
    "classe": "N2",
    "intitule_onisep": "bachelor marketing and business - diplôme de responsable du marketing et du développement commercial",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "chef des ventes",
+    "chef/fe des ventes",
+    "cheffe des ventes"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -4889,6 +6075,13 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures en commerce et management opérationnel (Excelia)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "finances",
+    "logistique",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -4935,6 +6128,17 @@
    "classe": "N3",
    "intitule_onisep": "management international et communication interculturelle",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "communication",
+    "droit (généralités)",
+    "langues",
+    "marketing, vente",
+    "ressources humaines",
+    "sciences humaines et sociales (généralités)",
+    "sciences politiques"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -4981,6 +6185,14 @@
    "classe": "N3",
    "intitule_onisep": "diplôme supérieur en analyse, intelligence et sécurité des données",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "assurances",
+    "bases de données",
+    "bibliothèque, documentation",
+    "systèmes et réseaux"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -5027,6 +6239,24 @@
    "classe": "D2",
    "intitule_onisep": "diplôme du programme grande école de PSB",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "PSB",
+   "domaines_onisep": [
+    "achat, approvisionnement",
+    "administration de l'entreprise",
+    "commerce international"
+   ],
+   "metiers_onisep": [
+    "acheteur",
+    "acheteur/euse",
+    "acheteuse",
+    "analyste financier et ESG",
+    "analyste financier/ère et ESG",
+    "analyste financière et ESG",
+    "chef de produit marketing (mercatique)",
+    "chef/fe de produit marketing (mercatique)",
+    "cheffe de produit marketing (mercatique)",
+    "gestionnaire actif/passif"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -5073,6 +6303,12 @@
    "classe": "D2",
    "intitule_onisep": "bachelor gestion et développement commercial",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -5122,6 +6358,13 @@
    "classe": "D1",
    "intitule_onisep": "architecte d'intérieur - designer (Camondo)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "arts appliqués"
+   ],
+   "metiers_onisep": [
+    "architecte d'intérieur"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -5165,6 +6408,12 @@
    "classe": "D1",
    "intitule_onisep": "diplôme supérieur en marketing, vente et gestion (Sup de V)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -5211,6 +6460,13 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures en commerce et management opérationnel (Excelia)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "finances",
+    "logistique",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -5257,6 +6513,12 @@
    "classe": "D1",
    "intitule_onisep": "diplôme de finance",
    "sigle_onisep": "",
+   "sigle_etablissement": "ESG Finance",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "finances"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -5303,6 +6565,13 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme de management international (ESSCA)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -5349,6 +6618,35 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école d'Audencia",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "finances"
+   ],
+   "metiers_onisep": [
+    "chargé d'affaires en génie mécanique",
+    "chargé d'études média",
+    "chargé/e d'affaires en génie mécanique",
+    "chargé/e d'études média",
+    "chargée d'affaires en génie mécanique",
+    "chargée d'études média",
+    "chef de produit marketing (mercatique)",
+    "chef/fe de produit marketing (mercatique)",
+    "cheffe de produit marketing (mercatique)",
+    "collecteur de fonds",
+    "collecteur/trice de fonds",
+    "collectrice de fonds",
+    "commercial (relation clientèle et réseaux)",
+    "commercial/e (relation clientèle et réseaux)",
+    "commerciale (relation clientèle et réseaux)",
+    "credit manager (responsable du crédit)",
+    "manager de risques (risk manager)",
+    "manager/euse de risques (risk manager)",
+    "manageuse de risques (risk manager)",
+    "responsable de la rémunération (payroll manager)",
+    "responsable des achats",
+    "responsable des ressources humaines"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -5392,6 +6690,13 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études spécialisées en management international (IESEG)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "finances"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -5435,6 +6740,20 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de Kedge",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise"
+   ],
+   "metiers_onisep": [
+    "acheteur",
+    "acheteur/euse",
+    "acheteuse",
+    "gestionnaire de contrats informatiques",
+    "ingénieur logistique",
+    "ingénieur/e logistique",
+    "ingénieure logistique",
+    "responsable de la rémunération (payroll manager)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -5481,6 +6800,17 @@
    "classe": "N2",
    "intitule_onisep": "diplôme en management international de l'hôtellerie, de la restauration et des vins et boissons",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "hôtellerie",
+    "restauration"
+   ],
+   "metiers_onisep": [
+    "directeur d'hôtel",
+    "directeur/trice d'hôtel",
+    "directrice d'hôtel"
+   ],
    "sortie_bac_plus": 4,
    "duree_ans": 4,
    "entree_bac_plus": 0,
@@ -5524,6 +6854,13 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures de management stratégique d'activités internationales",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "bibliothèque, documentation",
+    "commerce international"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -5570,6 +6907,15 @@
    "classe": "N2",
    "intitule_onisep": "management dans l'hôtellerie restauration",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "hôtellerie"
+   ],
+   "metiers_onisep": [
+    "directeur de restaurant",
+    "directeur/trice de restaurant",
+    "directrice de restaurant"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -5616,6 +6962,12 @@
    "classe": "D1",
    "intitule_onisep": "bachelor responsable développement commercial et marketing (éklore-ed School of Management)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -5662,6 +7014,12 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures de gestion et commerce international",
    "sigle_onisep": "",
+   "sigle_etablissement": "BSB",
+   "domaines_onisep": [
+    "commerce international",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -5708,6 +7066,13 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'enseignement supérieur en management des affaires internationales",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 4,
    "duree_ans": 4,
    "entree_bac_plus": 0,
@@ -5754,6 +7119,24 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de NEOMA",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "achat, approvisionnement",
+    "finances"
+   ],
+   "metiers_onisep": [
+    "analyste financier et ESG",
+    "analyste financier/ère et ESG",
+    "analyste financière et ESG",
+    "commercial (relation clientèle et réseaux)",
+    "commercial/e (relation clientèle et réseaux)",
+    "commerciale (relation clientèle et réseaux)",
+    "directeur de magasin à grande surface",
+    "directeur/trice de magasin à grande surface",
+    "directrice de magasin à grande surface",
+    "responsable approvisionnement",
+    "responsable des achats"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -5800,6 +7183,11 @@
    "classe": "D2",
    "intitule_onisep": "diplôme d'études supérieures du film d'animation (DESFA)",
    "sigle_onisep": "",
+   "sigle_etablissement": "ESRA",
+   "domaines_onisep": [
+    "arts graphiques"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -5848,6 +7236,19 @@
    "classe": "N3",
    "intitule_onisep": "concepteur et réalisateur de films d'animation",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "arts graphiques",
+    "audiovisuel"
+   ],
+   "metiers_onisep": [
+    "animateur 2D et 3D",
+    "animateur/trice 2D et 3D",
+    "animatrice 2D et 3D",
+    "truqueur, truquiste",
+    "truqueur/euse, truquiste",
+    "truqueuse, truquiste"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -5891,6 +7292,33 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de TBS Education",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "ressources humaines"
+   ],
+   "metiers_onisep": [
+    "analyste financier et ESG",
+    "analyste financier/ère et ESG",
+    "analyste financière et ESG",
+    "chargé d'études ressources humaines",
+    "chargé/e d'études ressources humaines",
+    "chargée d'études ressources humaines",
+    "community manager (animateur de communauté en ligne)",
+    "community manager (animateur/trice de communauté en ligne)",
+    "community manager (animatrice de communauté en ligne)",
+    "consultant",
+    "consultant/e",
+    "consultante",
+    "courtier",
+    "courtier/ère",
+    "courtière",
+    "manager de risques (risk manager)",
+    "manager/euse de risques (risk manager)",
+    "manageuse de risques (risk manager)",
+    "responsable des produits structurés actions",
+    "yield manager (gestionnaire de rendement)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -5937,6 +7365,20 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures d'analyste financier",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "banque",
+    "finances"
+   ],
+   "metiers_onisep": [
+    "analyste financier et ESG",
+    "analyste financier/ère et ESG",
+    "analyste financière et ESG",
+    "conseiller en fusion-acquisition",
+    "conseiller/ère en fusion-acquisition",
+    "conseillère en fusion-acquisition",
+    "gestionnaire actif/passif"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -5983,6 +7425,34 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de l'INSEEC",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "finances",
+    "marketing, vente",
+    "ressources humaines"
+   ],
+   "metiers_onisep": [
+    "chargé d'études ressources humaines",
+    "chargé/e d'études ressources humaines",
+    "chargée d'études ressources humaines",
+    "chef de projet communication digitale",
+    "chef/fe de projet communication digitale",
+    "cheffe de projet communication digitale",
+    "directeur de magasin de sport",
+    "directeur/trice de magasin de sport",
+    "directrice de magasin de sport",
+    "gestionnaire de contrats informatiques",
+    "gestionnaire de patrimoine",
+    "inspecteur de banque",
+    "inspecteur/trice de banque",
+    "inspectrice de banque",
+    "responsable de la rémunération (payroll manager)",
+    "responsable des ressources humaines",
+    "responsable e-CRM (gestion de la relation client digitale)",
+    "trader (opérateur de marché)",
+    "trader (opérateur/trice de marché)",
+    "trader (opératrice de marché)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -6029,6 +7499,12 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures spécialisées en management international (NEOMA)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "finances"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -6072,6 +7548,16 @@
    "classe": "N3",
    "intitule_onisep": "expert en conception, réalisation et animation 3D",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "arts graphiques",
+    "audiovisuel"
+   ],
+   "metiers_onisep": [
+    "concepteur de jeux vidéo",
+    "concepteur/trice de jeux vidéo",
+    "conceptrice de jeux vidéo"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -6118,6 +7604,17 @@
    "classe": "N3",
    "intitule_onisep": "diplôme de l'École supérieure de journalisme de Lille",
    "sigle_onisep": "",
+   "sigle_etablissement": "ESJ Lille",
+   "domaines_onisep": [
+    "journalisme, édition, publicité"
+   ],
+   "metiers_onisep": [
+    "journaliste",
+    "journaliste radio et TV",
+    "reporter-photographe",
+    "reporter/trice-photographe",
+    "reportrice-photographe"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -6161,6 +7658,13 @@
    "classe": "D1",
    "intitule_onisep": "bachelor commerce, techniques et innovation",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "fonction production (généralités)",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -6205,6 +7709,32 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de Clermont School of Business",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "comptabilité",
+    "finances",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "acheteur",
+    "acheteur/euse",
+    "acheteuse",
+    "assistant commercial",
+    "assistant/e commercial/e",
+    "assistante commerciale",
+    "chargé d'études ressources humaines",
+    "chargé/e d'études ressources humaines",
+    "chargée d'études ressources humaines",
+    "chef de projet communication digitale",
+    "chef/fe de projet communication digitale",
+    "cheffe de projet communication digitale",
+    "commercial (relation clientèle et réseaux)",
+    "commercial/e (relation clientèle et réseaux)",
+    "commerciale (relation clientèle et réseaux)",
+    "responsable achats en chimie",
+    "responsable e-CRM (gestion de la relation client digitale)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -6251,6 +7781,25 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de BSB",
    "sigle_onisep": "",
+   "sigle_etablissement": "BSB",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente",
+    "ressources humaines"
+   ],
+   "metiers_onisep": [
+    "chef de publicité",
+    "chef/fe de publicité",
+    "cheffe de publicité",
+    "conseiller en assurances",
+    "conseiller/ère en assurances",
+    "conseillère en assurances",
+    "fiscaliste (conformité et contrôle interne)",
+    "juriste d'entreprise",
+    "responsable de la rémunération (payroll manager)",
+    "responsable des achats",
+    "responsable des ressources humaines"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -6297,6 +7846,18 @@
    "classe": "N3",
    "intitule_onisep": "diplôme supérieur en finance des marchés et des entreprises",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "assurances",
+    "banque",
+    "finances"
+   ],
+   "metiers_onisep": [
+    "ingénieur financier",
+    "ingénieur/e financier/ère",
+    "ingénieure financière"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -6343,6 +7904,16 @@
    "classe": "N3",
    "intitule_onisep": "expert en conception, réalisation et animation 3D",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "arts graphiques",
+    "audiovisuel"
+   ],
+   "metiers_onisep": [
+    "concepteur de jeux vidéo",
+    "concepteur/trice de jeux vidéo",
+    "conceptrice de jeux vidéo"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -6389,6 +7960,16 @@
    "classe": "N3",
    "intitule_onisep": "expert en conception, réalisation et animation 3D",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "arts graphiques",
+    "audiovisuel"
+   ],
+   "metiers_onisep": [
+    "concepteur de jeux vidéo",
+    "concepteur/trice de jeux vidéo",
+    "conceptrice de jeux vidéo"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -6435,6 +8016,14 @@
    "classe": "N3",
    "intitule_onisep": "diplôme supérieur en finance internationale (Rennes School of Business)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "assurances",
+    "banque",
+    "commerce international",
+    "finances"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -6481,6 +8070,14 @@
    "classe": "D2",
    "intitule_onisep": "bachelor science des données pour une entreprise responsable (École centrale de Lyon - emlyon)",
    "sigle_onisep": "",
+   "sigle_etablissement": "emlyon",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "bases de données",
+    "environnement (généralités)",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 4,
    "duree_ans": 4,
    "entree_bac_plus": 0,
@@ -6528,6 +8125,12 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures spécialisées en management international (NEOMA)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "finances"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -6571,6 +8174,22 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études spécialisées en management et gestion de projets",
    "sigle_onisep": "DESMAP",
+   "sigle_etablissement": "ISG",
+   "domaines_onisep": [
+    "logistique",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "chef de produit marketing (mercatique)",
+    "chef/fe de produit marketing (mercatique)",
+    "cheffe de produit marketing (mercatique)",
+    "commercial export",
+    "commercial/e export",
+    "commerciale export",
+    "manager d'unité opérationnelle",
+    "manager/euse d'unité opérationnelle",
+    "manageuse d'unité opérationnelle"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -6617,6 +8236,12 @@
    "classe": "D2",
    "intitule_onisep": "diplôme du programme grande école de l'ESCE",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -6664,6 +8289,13 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de l'ESCP",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "finances"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -6707,6 +8339,17 @@
    "classe": "D2",
    "intitule_onisep": "diplôme de développeur commercial et marketing",
    "sigle_onisep": "",
+   "sigle_etablissement": "ISTEC",
+   "domaines_onisep": [
+    "marketing, vente",
+    "multimédia"
+   ],
+   "metiers_onisep": [
+    "chef des ventes",
+    "chef/fe des ventes",
+    "cheffe des ventes",
+    "responsable de la promotion des ventes"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -6753,6 +8396,13 @@
    "classe": "D1",
    "intitule_onisep": "diplôme d'études supérieures en tech et management - programme TEMA",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "commerce international",
+    "multimédia",
+    "systèmes et réseaux"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -6799,6 +8449,22 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études spécialisées en management et gestion de projets",
    "sigle_onisep": "DESMAP",
+   "sigle_etablissement": "ISG",
+   "domaines_onisep": [
+    "logistique",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "chef de produit marketing (mercatique)",
+    "chef/fe de produit marketing (mercatique)",
+    "cheffe de produit marketing (mercatique)",
+    "commercial export",
+    "commercial/e export",
+    "commerciale export",
+    "manager d'unité opérationnelle",
+    "manager/euse d'unité opérationnelle",
+    "manageuse d'unité opérationnelle"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -6845,6 +8511,22 @@
    "classe": "D1",
    "intitule_onisep": "diplôme du programme grande école de l'ESSCA",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise"
+   ],
+   "metiers_onisep": [
+    "chargé d'études ressources humaines",
+    "chargé/e d'études ressources humaines",
+    "chargée d'études ressources humaines",
+    "chef de projet communication digitale",
+    "chef/fe de projet communication digitale",
+    "cheffe de projet communication digitale",
+    "manager de risques (risk manager)",
+    "manager/euse de risques (risk manager)",
+    "manageuse de risques (risk manager)",
+    "responsable e-CRM (gestion de la relation client digitale)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -6891,6 +8573,13 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme de gestion et management des entreprises",
    "sigle_onisep": "",
+   "sigle_etablissement": "SCBS",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "grande distribution et petits commerces",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -6938,6 +8627,13 @@
    "classe": "D2",
    "intitule_onisep": "diplôme en management international (ISG)",
    "sigle_onisep": "",
+   "sigle_etablissement": "ISG",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "logistique"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -6984,6 +8680,28 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de MBS",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "MBS",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "logistique"
+   ],
+   "metiers_onisep": [
+    "auditeur externe",
+    "auditeur interne",
+    "auditeur/trice externe",
+    "auditeur/trice interne",
+    "auditrice externe",
+    "auditrice interne",
+    "chargé d'études média",
+    "chargé/e d'études média",
+    "chargée d'études média",
+    "community manager (animateur de communauté en ligne)",
+    "community manager (animateur/trice de communauté en ligne)",
+    "community manager (animatrice de communauté en ligne)",
+    "responsable approvisionnement",
+    "responsable des produits structurés actions",
+    "yield manager (gestionnaire de rendement)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -7030,6 +8748,22 @@
    "classe": "D1",
    "intitule_onisep": "diplôme du programme grande école de l'ESSCA",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise"
+   ],
+   "metiers_onisep": [
+    "chargé d'études ressources humaines",
+    "chargé/e d'études ressources humaines",
+    "chargée d'études ressources humaines",
+    "chef de projet communication digitale",
+    "chef/fe de projet communication digitale",
+    "cheffe de projet communication digitale",
+    "manager de risques (risk manager)",
+    "manager/euse de risques (risk manager)",
+    "manageuse de risques (risk manager)",
+    "responsable e-CRM (gestion de la relation client digitale)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -7076,6 +8810,22 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études spécialisées en management et gestion de projets",
    "sigle_onisep": "DESMAP",
+   "sigle_etablissement": "ISG",
+   "domaines_onisep": [
+    "logistique",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "chef de produit marketing (mercatique)",
+    "chef/fe de produit marketing (mercatique)",
+    "cheffe de produit marketing (mercatique)",
+    "commercial export",
+    "commercial/e export",
+    "commerciale export",
+    "manager d'unité opérationnelle",
+    "manager/euse d'unité opérationnelle",
+    "manageuse d'unité opérationnelle"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -7122,6 +8872,12 @@
    "classe": "D1",
    "intitule_onisep": "diplôme supérieur en marketing, commerce et gestion (EGC Sens)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -7168,6 +8924,32 @@
    "classe": "D1",
    "intitule_onisep": "diplôme du programme grande école d'Excelia",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "achat, approvisionnement",
+    "ressources humaines"
+   ],
+   "metiers_onisep": [
+    "chargé de communication interne",
+    "chargé/e de communication interne",
+    "chargée de communication interne",
+    "chef de publicité",
+    "chef des ventes",
+    "chef/fe de publicité",
+    "chef/fe des ventes",
+    "cheffe de publicité",
+    "cheffe des ventes",
+    "commercial (relation clientèle et réseaux)",
+    "commercial sédentaire",
+    "commercial/e (relation clientèle et réseaux)",
+    "commercial/e sédentaire",
+    "commerciale (relation clientèle et réseaux)",
+    "commerciale sédentaire",
+    "responsable des produits structurés actions",
+    "responsable e-CRM (gestion de la relation client digitale)",
+    "traffic manager (responsable de la promotion en ligne)",
+    "yield manager (gestionnaire de rendement)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -7214,6 +8996,12 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures en management stratégique international",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "commerce international",
+    "finances"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -7257,6 +9045,12 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures en management (TBS Education)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -7303,6 +9097,15 @@
    "classe": "D2",
    "intitule_onisep": "designer concepteur de mode ",
    "sigle_onisep": "",
+   "sigle_etablissement": "IFM",
+   "domaines_onisep": [
+    "arts graphiques"
+   ],
+   "metiers_onisep": [
+    "designer d'objet de mode",
+    "designer/euse d'objet de mode",
+    "designeuse d'objet de mode"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -7349,6 +9152,33 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures de gestion (PGE) d'IMT-BS",
    "sigle_onisep": "",
+   "sigle_etablissement": "IMT-BS",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "fonction production (généralités)",
+    "marketing, vente",
+    "systèmes et réseaux",
+    "télécommunications"
+   ],
+   "metiers_onisep": [
+    "chargé d'études média",
+    "chargé/e d'études média",
+    "chargée d'études média",
+    "chef de projet web-mobile",
+    "chef/fe de projet web-mobile",
+    "cheffe de projet web-mobile",
+    "consultant en systèmes d'information",
+    "consultant/e en systèmes d'information",
+    "consultante en systèmes d'information",
+    "gestionnaire de contrats informatiques",
+    "ingénieur technico-commercial en informatique",
+    "ingénieur/e technico-commercial/e en informatique",
+    "ingénieure technico-commerciale en informatique",
+    "responsable des ressources humaines",
+    "veilleur stratégique",
+    "veilleur/euse stratégique",
+    "veilleuse stratégique"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -7392,6 +9222,12 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures en management global",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -7435,6 +9271,17 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme de management global et coopérations interculturelles",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "commercial export",
+    "commercial/e export",
+    "commerciale export"
+   ],
    "sortie_bac_plus": 4,
    "duree_ans": 4,
    "entree_bac_plus": 0,
@@ -7481,6 +9328,18 @@
    "classe": "N3",
    "intitule_onisep": "diplôme en management stratégique",
    "sigle_onisep": "",
+   "sigle_etablissement": "HEC Paris",
+   "domaines_onisep": [
+    "administration de l'entreprise"
+   ],
+   "metiers_onisep": [
+    "chef de produit marketing (mercatique) mode",
+    "chef/fe de produit marketing (mercatique) mode",
+    "cheffe de produit marketing (mercatique) mode",
+    "consultant en management de l'innovation",
+    "consultant/e en management de l'innovation",
+    "consultante en management de l'innovation"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -7527,6 +9386,24 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de NEOMA",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "achat, approvisionnement",
+    "finances"
+   ],
+   "metiers_onisep": [
+    "analyste financier et ESG",
+    "analyste financier/ère et ESG",
+    "analyste financière et ESG",
+    "commercial (relation clientèle et réseaux)",
+    "commercial/e (relation clientèle et réseaux)",
+    "commerciale (relation clientèle et réseaux)",
+    "directeur de magasin à grande surface",
+    "directeur/trice de magasin à grande surface",
+    "directrice de magasin à grande surface",
+    "responsable approvisionnement",
+    "responsable des achats"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -7573,6 +9450,12 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme ingénieur d'affaires",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "banque",
+    "commerce international"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -7619,6 +9502,34 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de l'INSEEC",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "finances",
+    "marketing, vente",
+    "ressources humaines"
+   ],
+   "metiers_onisep": [
+    "chargé d'études ressources humaines",
+    "chargé/e d'études ressources humaines",
+    "chargée d'études ressources humaines",
+    "chef de projet communication digitale",
+    "chef/fe de projet communication digitale",
+    "cheffe de projet communication digitale",
+    "directeur de magasin de sport",
+    "directeur/trice de magasin de sport",
+    "directrice de magasin de sport",
+    "gestionnaire de contrats informatiques",
+    "gestionnaire de patrimoine",
+    "inspecteur de banque",
+    "inspecteur/trice de banque",
+    "inspectrice de banque",
+    "responsable de la rémunération (payroll manager)",
+    "responsable des ressources humaines",
+    "responsable e-CRM (gestion de la relation client digitale)",
+    "trader (opérateur de marché)",
+    "trader (opérateur/trice de marché)",
+    "trader (opératrice de marché)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -7665,6 +9576,13 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures en affaires internationales",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "commerce international",
+    "logistique",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -7711,6 +9629,13 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures en tech et management - programme TEMA",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "commerce international",
+    "multimédia",
+    "systèmes et réseaux"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -7757,6 +9682,12 @@
    "classe": "N3",
    "intitule_onisep": "diplôme en finance internationale (HEC Paris)",
    "sigle_onisep": "",
+   "sigle_etablissement": "HEC Paris",
+   "domaines_onisep": [
+    "banque",
+    "finances"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -7803,6 +9734,12 @@
    "classe": "D2",
    "intitule_onisep": "bachelor gestion et développement commercial",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -7852,6 +9789,11 @@
    "classe": "N3",
    "intitule_onisep": "diplôme supérieur en immobilier",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "immobilier"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -7893,6 +9835,22 @@
    "classe": "D1",
    "intitule_onisep": "diplôme du programme grande école de l'ESSCA",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise"
+   ],
+   "metiers_onisep": [
+    "chargé d'études ressources humaines",
+    "chargé/e d'études ressources humaines",
+    "chargée d'études ressources humaines",
+    "chef de projet communication digitale",
+    "chef/fe de projet communication digitale",
+    "cheffe de projet communication digitale",
+    "manager de risques (risk manager)",
+    "manager/euse de risques (risk manager)",
+    "manageuse de risques (risk manager)",
+    "responsable e-CRM (gestion de la relation client digitale)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -7939,6 +9897,28 @@
    "classe": "D2",
    "intitule_onisep": "diplôme du programme grande école de l'EDC Paris",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "assurances",
+    "finances"
+   ],
+   "metiers_onisep": [
+    "analyste de crédit",
+    "chef de produit marketing (mercatique)",
+    "chef/fe de produit marketing (mercatique)",
+    "cheffe de produit marketing (mercatique)",
+    "conseiller en assurances",
+    "conseiller/ère en assurances",
+    "conseillère en assurances",
+    "e-merchandiser (marchandiseur) en mode",
+    "e-merchandiser (marchandiseur/euse) en mode",
+    "e-merchandiser (marchandiseuse) en mode",
+    "fiscaliste (conformité et contrôle interne)",
+    "souscripteur",
+    "souscripteur/trice",
+    "souscriptrice"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -7985,6 +9965,13 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures en management des industries créatives",
    "sigle_onisep": "",
+   "sigle_etablissement": "BSB",
+   "domaines_onisep": [
+    "activités culturelles",
+    "marketing, vente",
+    "multimédia"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -8028,6 +10015,21 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de SCBS",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "EST",
+   "domaines_onisep": [
+    "administration de l'entreprise"
+   ],
+   "metiers_onisep": [
+    "contrôleur de gestion",
+    "contrôleur/euse de gestion",
+    "contrôleuse de gestion",
+    "credit manager (responsable du crédit)",
+    "expert en assurances",
+    "expert/e en assurances",
+    "experte en assurances",
+    "gestionnaire du sport",
+    "responsable des produits structurés actions"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -8075,6 +10077,32 @@
    "classe": "D1",
    "intitule_onisep": "diplôme du programme grande école d'Excelia",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "achat, approvisionnement",
+    "ressources humaines"
+   ],
+   "metiers_onisep": [
+    "chargé de communication interne",
+    "chargé/e de communication interne",
+    "chargée de communication interne",
+    "chef de publicité",
+    "chef des ventes",
+    "chef/fe de publicité",
+    "chef/fe des ventes",
+    "cheffe de publicité",
+    "cheffe des ventes",
+    "commercial (relation clientèle et réseaux)",
+    "commercial sédentaire",
+    "commercial/e (relation clientèle et réseaux)",
+    "commercial/e sédentaire",
+    "commerciale (relation clientèle et réseaux)",
+    "commerciale sédentaire",
+    "responsable des produits structurés actions",
+    "responsable e-CRM (gestion de la relation client digitale)",
+    "traffic manager (responsable de la promotion en ligne)",
+    "yield manager (gestionnaire de rendement)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -8121,6 +10149,16 @@
    "classe": "D2",
    "intitule_onisep": "réalisateur de jeu vidéo",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "arts graphiques",
+    "multimédia"
+   ],
+   "metiers_onisep": [
+    "concepteur de jeux vidéo",
+    "concepteur/trice de jeux vidéo",
+    "conceptrice de jeux vidéo"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -8167,6 +10205,11 @@
    "classe": "N3",
    "intitule_onisep": "programme d'études avancées en management durable",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -8210,6 +10253,16 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures spécialisées en management des organisations",
    "sigle_onisep": "DESSMO",
+   "sigle_etablissement": "MBS",
+   "domaines_onisep": [
+    "administration de l'entreprise"
+   ],
+   "metiers_onisep": [
+    "manager d'unité opérationnelle",
+    "manager/euse d'unité opérationnelle",
+    "manageuse d'unité opérationnelle",
+    "responsable des achats"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -8253,6 +10306,20 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de Kedge",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise"
+   ],
+   "metiers_onisep": [
+    "acheteur",
+    "acheteur/euse",
+    "acheteuse",
+    "gestionnaire de contrats informatiques",
+    "ingénieur logistique",
+    "ingénieur/e logistique",
+    "ingénieure logistique",
+    "responsable de la rémunération (payroll manager)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -8299,6 +10366,34 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de l'ESSEC",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise"
+   ],
+   "metiers_onisep": [
+    "analyste de crédit",
+    "auditeur externe",
+    "auditeur interne",
+    "auditeur/trice externe",
+    "auditeur/trice interne",
+    "auditrice externe",
+    "auditrice interne",
+    "chargé d'études économiques",
+    "chargé/e d'études économiques",
+    "chargée d'études économiques",
+    "chef de produit marketing (mercatique)",
+    "chef/fe de produit marketing (mercatique)",
+    "cheffe de produit marketing (mercatique)",
+    "consultant",
+    "consultant/e",
+    "consultante",
+    "credit manager (responsable du crédit)",
+    "data scientist (expert en mégadonnées)",
+    "data scientist (experte en mégadonnées)",
+    "souscripteur",
+    "souscripteur/trice",
+    "souscriptrice"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -8345,6 +10440,12 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en sciences du management - diplôme supérieur en développement digital et commercial",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "grande distribution et petits commerces",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -8391,6 +10492,14 @@
    "classe": "N2",
    "intitule_onisep": "diplôme supérieur en marketing, commerce et gestion (EGC Lille)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "responsable achats en chimie"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -8437,6 +10546,12 @@
    "classe": "D2",
    "intitule_onisep": "diplôme du programme grande école de l'ESCE",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -8484,6 +10599,34 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de l'INSEEC",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "finances",
+    "marketing, vente",
+    "ressources humaines"
+   ],
+   "metiers_onisep": [
+    "chargé d'études ressources humaines",
+    "chargé/e d'études ressources humaines",
+    "chargée d'études ressources humaines",
+    "chef de projet communication digitale",
+    "chef/fe de projet communication digitale",
+    "cheffe de projet communication digitale",
+    "directeur de magasin de sport",
+    "directeur/trice de magasin de sport",
+    "directrice de magasin de sport",
+    "gestionnaire de contrats informatiques",
+    "gestionnaire de patrimoine",
+    "inspecteur de banque",
+    "inspecteur/trice de banque",
+    "inspectrice de banque",
+    "responsable de la rémunération (payroll manager)",
+    "responsable des ressources humaines",
+    "responsable e-CRM (gestion de la relation client digitale)",
+    "trader (opérateur de marché)",
+    "trader (opérateur/trice de marché)",
+    "trader (opératrice de marché)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -8530,6 +10673,13 @@
    "classe": "D1",
    "intitule_onisep": "architecte d'intérieur - designer (Camondo)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "arts appliqués"
+   ],
+   "metiers_onisep": [
+    "architecte d'intérieur"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -8576,6 +10726,15 @@
    "classe": "D1",
    "intitule_onisep": "bachelor marketing and business - diplôme de responsable du marketing et du développement commercial",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "chef des ventes",
+    "chef/fe des ventes",
+    "cheffe des ventes"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -8622,6 +10781,11 @@
    "classe": "N3",
    "intitule_onisep": "diplôme supérieur en immobilier",
    "sigle_onisep": "",
+   "sigle_etablissement": "ESPI",
+   "domaines_onisep": [
+    "immobilier"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -8668,6 +10832,32 @@
    "classe": "D1",
    "intitule_onisep": "diplôme du programme grande école de l'EM Strasbourg",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "achat, approvisionnement",
+    "administration de l'entreprise"
+   ],
+   "metiers_onisep": [
+    "chargé des relations publiques",
+    "chargé/e des relations publiques",
+    "chargée des relations publiques",
+    "chef comptable",
+    "chef de produit marketing (mercatique)",
+    "chef/fe comptable",
+    "chef/fe de produit marketing (mercatique)",
+    "cheffe comptable",
+    "cheffe de produit marketing (mercatique)",
+    "directeur d'agence bancaire",
+    "directeur d'office de tourisme",
+    "directeur de magasin de sport",
+    "directeur/trice d'agence bancaire",
+    "directeur/trice d'office de tourisme",
+    "directeur/trice de magasin de sport",
+    "directrice d'agence bancaire",
+    "directrice d'office de tourisme",
+    "directrice de magasin de sport",
+    "responsable du recrutement"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -8715,6 +10905,19 @@
    "classe": "D1",
    "intitule_onisep": "diplôme d'études supérieures en commerce et gestion (EGC Occitanie)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "acheteur",
+    "acheteur/euse",
+    "acheteuse",
+    "directeur de magasin à grande surface",
+    "directeur/trice de magasin à grande surface",
+    "directrice de magasin à grande surface"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -8761,6 +10964,12 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures spécialisées en management global - MSc en Business Management ",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "banque",
+    "finances"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -8807,6 +11016,12 @@
    "classe": "D2",
    "intitule_onisep": "diplôme d'études supérieures en communication multimédia",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "communication",
+    "multimédia"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -8853,6 +11068,16 @@
    "classe": "N3",
    "intitule_onisep": "expert en conception, réalisation et animation 3D",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "arts graphiques",
+    "audiovisuel"
+   ],
+   "metiers_onisep": [
+    "concepteur de jeux vidéo",
+    "concepteur/trice de jeux vidéo",
+    "conceptrice de jeux vidéo"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -8899,6 +11124,13 @@
    "classe": "D1",
    "intitule_onisep": "diplôme de manager international (ICN)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "commerce international",
+    "finances",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 4,
    "duree_ans": 4,
    "entree_bac_plus": 0,
@@ -8945,6 +11177,20 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en sciences du management - diplôme de gestion et de management des entreprises",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "banque",
+    "logistique",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "chargé de clientèle banque",
+    "chargé/e de clientèle banque",
+    "chargée de clientèle banque",
+    "commercial export",
+    "commercial/e export",
+    "commerciale export"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -8988,6 +11234,12 @@
    "classe": "N2",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures en management (TBS Education)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -9034,6 +11286,14 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures spécialisées en management par l'innovation (ICN)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "finances",
+    "fonction production (généralités)",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -9080,6 +11340,13 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études spécialisées en management international (SKEMA)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "finances"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -9128,6 +11395,12 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'affaires internationales",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -9175,6 +11448,17 @@
    "classe": "N3",
    "intitule_onisep": "Master of Science and Technology",
    "sigle_onisep": "",
+   "sigle_etablissement": "HEC Paris",
+   "domaines_onisep": [
+    "bases de données",
+    "informatique (généralités)",
+    "systèmes et réseaux"
+   ],
+   "metiers_onisep": [
+    "expert en sécurité informatique",
+    "expert/e en sécurité informatique",
+    "experte en sécurité informatique"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -9218,6 +11502,15 @@
    "classe": "D1",
    "intitule_onisep": "bachelor marketing and business - diplôme de responsable du marketing et du développement commercial",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "chef des ventes",
+    "chef/fe des ventes",
+    "cheffe des ventes"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -9261,6 +11554,27 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de l'ICD",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "grande distribution et petits commerces",
+    "journalisme, édition, publicité",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "chef de produit marketing (mercatique)",
+    "chef/fe de produit marketing (mercatique)",
+    "cheffe de produit marketing (mercatique)",
+    "community manager (animateur de communauté en ligne)",
+    "community manager (animateur/trice de communauté en ligne)",
+    "community manager (animatrice de communauté en ligne)",
+    "directeur de golf",
+    "directeur/trice de golf",
+    "directrice de golf",
+    "marchandiseur",
+    "marchandiseur/euse",
+    "marchandiseuse"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -9307,6 +11621,12 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures en commerce et en entrepreneuriat",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "finances"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -9353,6 +11673,14 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en management (EDC)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "responsable de la promotion des ventes"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -9399,6 +11727,14 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures en management international des entreprises (SKEMA)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "comptabilité",
+    "secrétariat"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 4,
    "duree_ans": 4,
    "entree_bac_plus": 0,
@@ -9446,6 +11782,15 @@
    "classe": "D1",
    "intitule_onisep": "bachelor marketing and business - diplôme de responsable du marketing et du développement commercial",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "chef des ventes",
+    "chef/fe des ventes",
+    "cheffe des ventes"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -9492,6 +11837,15 @@
    "classe": "D1",
    "intitule_onisep": "bachelor marketing and business - diplôme de responsable du marketing et du développement commercial",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "chef des ventes",
+    "chef/fe des ventes",
+    "cheffe des ventes"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -9538,6 +11892,13 @@
    "classe": "N3",
    "intitule_onisep": "diplôme spécialisé en management de l'innovation (emlyon)",
    "sigle_onisep": "",
+   "sigle_etablissement": "emlyon",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "fonction production (généralités)",
+    "sciences économiques"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -9581,6 +11942,13 @@
    "classe": "N3",
    "intitule_onisep": "diplôme en management international (ISG)",
    "sigle_onisep": "",
+   "sigle_etablissement": "ISG",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "logistique"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 1,
    "entree_bac_plus": 2,
@@ -9627,6 +11995,12 @@
    "classe": "N2",
    "intitule_onisep": "dessinateur praticien",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "arts graphiques",
+    "arts plastiques"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -9673,6 +12047,12 @@
    "classe": "D2",
    "intitule_onisep": "diplôme d'études supérieures en communication multimédia",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "communication",
+    "multimédia"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -9719,6 +12099,14 @@
    "classe": "N3",
    "intitule_onisep": "diplôme supérieur en finance internationale (Rennes School of Business)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "assurances",
+    "banque",
+    "commerce international",
+    "finances"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -9765,6 +12153,13 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures en tech et management - programme TEMA",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "commerce international",
+    "multimédia",
+    "systèmes et réseaux"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -9811,6 +12206,12 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures spécialisées en management international (NEOMA)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "finances"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -9854,6 +12255,12 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures en commerce et management opérationnel (ESDES)",
    "sigle_onisep": "",
+   "sigle_etablissement": "ESDES",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -9900,6 +12307,18 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en sciences du management - diplôme de responsable du développement commercial et marketing",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "commercial itinérant",
+    "commercial sédentaire",
+    "commercial/e itinérant/e",
+    "commercial/e sédentaire",
+    "commerciale itinérante",
+    "commerciale sédentaire"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -9946,6 +12365,18 @@
    "classe": "N3",
    "intitule_onisep": "diplôme en marketing",
    "sigle_onisep": "",
+   "sigle_etablissement": "HEC Paris",
+   "domaines_onisep": [
+    "journalisme, édition, publicité",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "responsable de la promotion des ventes",
+    "responsable de marque",
+    "responsable e-commerce",
+    "responsable marketing (mercatique) (mode)",
+    "spécialiste pricing (tarification)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -9992,6 +12423,11 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme de gestion et commerce international",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 4,
    "duree_ans": 4,
    "entree_bac_plus": 0,
@@ -10038,6 +12474,12 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures en marketing du luxe",
    "sigle_onisep": "",
+   "sigle_etablissement": "EIML",
+   "domaines_onisep": [
+    "arts graphiques",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -10084,6 +12526,19 @@
    "classe": "D1",
    "intitule_onisep": "diplôme d'études supérieures en commerce et gestion (EGC Occitanie)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "acheteur",
+    "acheteur/euse",
+    "acheteuse",
+    "directeur de magasin à grande surface",
+    "directeur/trice de magasin à grande surface",
+    "directrice de magasin à grande surface"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -10130,6 +12585,25 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures en management (PGE) de GEM",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "commerce international",
+    "finances"
+   ],
+   "metiers_onisep": [
+    "acheteur",
+    "acheteur/euse",
+    "acheteuse",
+    "analyste financier et ESG",
+    "analyste financier/ère et ESG",
+    "analyste financière et ESG",
+    "chargé d'études en marketing (mercatique)",
+    "chargé/e d'études en marketing (mercatique)",
+    "chargée d'études en marketing (mercatique)",
+    "chef comptable",
+    "chef/fe comptable",
+    "cheffe comptable"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -10176,6 +12650,12 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures en management international (GEM Alpine)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 4,
    "duree_ans": 4,
    "entree_bac_plus": 0,
@@ -10222,6 +12702,16 @@
    "classe": "D1",
    "intitule_onisep": "expert en conception, réalisation et animation 3D",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "arts graphiques",
+    "audiovisuel"
+   ],
+   "metiers_onisep": [
+    "concepteur de jeux vidéo",
+    "concepteur/trice de jeux vidéo",
+    "conceptrice de jeux vidéo"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -10268,6 +12758,18 @@
    "classe": "D2",
    "intitule_onisep": "diplôme d'études supérieures des techniques du son",
    "sigle_onisep": "DESTS",
+   "sigle_etablissement": "ESRA",
+   "domaines_onisep": [
+    "audiovisuel"
+   ],
+   "metiers_onisep": [
+    "ingénieur du son",
+    "ingénieur/e du son",
+    "ingénieure du son",
+    "technicien réalisateur radio",
+    "technicien/ne réalisateur/trice radio",
+    "technicienne réalisatrice radio"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -10316,6 +12818,12 @@
    "classe": "N1",
    "intitule_onisep": "diplôme arts culinaires et entrepreneuriat",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "hôtellerie",
+    "restauration"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -10362,6 +12870,13 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études spécialisées en management international (IESEG)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "finances"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -10405,6 +12920,13 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme de management international (ESSCA)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -10451,6 +12973,12 @@
    "classe": "D1",
    "intitule_onisep": "diplôme supérieur en marketing, commerce et gestion (EGC Guyane)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -10495,6 +13023,27 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de l'ICD",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "grande distribution et petits commerces",
+    "journalisme, édition, publicité",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "chef de produit marketing (mercatique)",
+    "chef/fe de produit marketing (mercatique)",
+    "cheffe de produit marketing (mercatique)",
+    "community manager (animateur de communauté en ligne)",
+    "community manager (animateur/trice de communauté en ligne)",
+    "community manager (animatrice de communauté en ligne)",
+    "directeur de golf",
+    "directeur/trice de golf",
+    "directrice de golf",
+    "marchandiseur",
+    "marchandiseur/euse",
+    "marchandiseuse"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -10541,6 +13090,34 @@
    "classe": "D2",
    "intitule_onisep": "diplôme du programme grande école de l'IPAG",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "chef comptable",
+    "chef/fe comptable",
+    "cheffe comptable",
+    "consultant en conduite de changement",
+    "consultant/e en conduite de changement",
+    "consultante en conduite de changement",
+    "contrôleur de gestion",
+    "contrôleur/euse de gestion",
+    "contrôleuse de gestion",
+    "courtier",
+    "courtier/ère",
+    "courtière",
+    "directeur de golf",
+    "directeur/trice de golf",
+    "directrice de golf",
+    "gérant de portefeuille",
+    "gérant/e de portefeuille",
+    "gérante de portefeuille",
+    "salesman (vendeur salle de marché)",
+    "salesman (vendeur/euse salle de marché)",
+    "salesman (vendeuse salle de marché)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -10587,6 +13164,15 @@
    "classe": "N1",
    "intitule_onisep": "management dans l'hôtellerie restauration",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "hôtellerie"
+   ],
+   "metiers_onisep": [
+    "directeur de restaurant",
+    "directeur/trice de restaurant",
+    "directrice de restaurant"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -10633,6 +13219,22 @@
    "classe": "D1",
    "intitule_onisep": "diplôme du programme grande école de l'ESSCA",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise"
+   ],
+   "metiers_onisep": [
+    "chargé d'études ressources humaines",
+    "chargé/e d'études ressources humaines",
+    "chargée d'études ressources humaines",
+    "chef de projet communication digitale",
+    "chef/fe de projet communication digitale",
+    "cheffe de projet communication digitale",
+    "manager de risques (risk manager)",
+    "manager/euse de risques (risk manager)",
+    "manageuse de risques (risk manager)",
+    "responsable e-CRM (gestion de la relation client digitale)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -10679,6 +13281,12 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études avancées en management international des entreprises (ESCP - CentraleSupélec)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 1,
    "entree_bac_plus": 4,
@@ -10725,6 +13333,12 @@
    "classe": "D1",
    "intitule_onisep": "diplôme supérieur en marketing, commerce et gestion (EGC La Réunion)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -10771,6 +13385,15 @@
    "classe": "N1",
    "intitule_onisep": "bachelor RH et transformation digitale",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "ressources humaines"
+   ],
+   "metiers_onisep": [
+    "assistant en ressources humaines",
+    "assistant/e en ressources humaines",
+    "assistante en ressources humaines"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -10817,6 +13440,13 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures de management stratégique d'activités internationales",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "bibliothèque, documentation",
+    "commerce international"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -10863,6 +13493,12 @@
    "classe": "D2",
    "intitule_onisep": "bachelor gestion et développement commercial",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -10912,6 +13548,29 @@
    "classe": "D1",
    "intitule_onisep": "diplôme du programme grande école de l'ISTEC",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "ISTEC",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "chef de produit touristique",
+    "chef/fe de produit touristique",
+    "cheffe de produit touristique",
+    "commercial (relation clientèle et réseaux)",
+    "commercial/e (relation clientèle et réseaux)",
+    "commerciale (relation clientèle et réseaux)",
+    "directeur d'office de tourisme",
+    "directeur/trice d'office de tourisme",
+    "directrice d'office de tourisme",
+    "e-merchandiser (marchandiseur) en mode",
+    "e-merchandiser (marchandiseur/euse) en mode",
+    "e-merchandiser (marchandiseuse) en mode",
+    "marchandiseur",
+    "marchandiseur/euse",
+    "marchandiseuse",
+    "responsable de la promotion des ventes"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -10958,6 +13617,15 @@
    "classe": "D1",
    "intitule_onisep": "bachelor marketing and business - diplôme de responsable du marketing et du développement commercial",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "chef des ventes",
+    "chef/fe des ventes",
+    "cheffe des ventes"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -11004,6 +13672,14 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures spécialisées en management par l'innovation (ICN)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "finances",
+    "fonction production (généralités)",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -11050,6 +13726,16 @@
    "classe": "N3",
    "intitule_onisep": "expert en conception, réalisation et animation 3D",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "arts graphiques",
+    "audiovisuel"
+   ],
+   "metiers_onisep": [
+    "concepteur de jeux vidéo",
+    "concepteur/trice de jeux vidéo",
+    "conceptrice de jeux vidéo"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -11096,6 +13782,13 @@
    "classe": "N3",
    "intitule_onisep": "manager international mode et luxe",
    "sigle_onisep": "",
+   "sigle_etablissement": "IFM",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "arts graphiques",
+    "textile, habillement"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -11142,6 +13835,25 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures en management (PGE) de GEM",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "commerce international",
+    "finances"
+   ],
+   "metiers_onisep": [
+    "acheteur",
+    "acheteur/euse",
+    "acheteuse",
+    "analyste financier et ESG",
+    "analyste financier/ère et ESG",
+    "analyste financière et ESG",
+    "chargé d'études en marketing (mercatique)",
+    "chargé/e d'études en marketing (mercatique)",
+    "chargée d'études en marketing (mercatique)",
+    "chef comptable",
+    "chef/fe comptable",
+    "cheffe comptable"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -11188,6 +13900,12 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme supérieur de management international de l'entreprise (EDHEC)",
    "sigle_onisep": "",
+   "sigle_etablissement": "UTC",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 4,
    "duree_ans": 4,
    "entree_bac_plus": 0,
@@ -11234,6 +13952,16 @@
    "classe": "N3",
    "intitule_onisep": "expert en conception, réalisation et animation 3D",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "arts graphiques",
+    "audiovisuel"
+   ],
+   "metiers_onisep": [
+    "concepteur de jeux vidéo",
+    "concepteur/trice de jeux vidéo",
+    "conceptrice de jeux vidéo"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -11280,6 +14008,32 @@
    "classe": "D1",
    "intitule_onisep": "diplôme du programme grande école d'Excelia",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "achat, approvisionnement",
+    "ressources humaines"
+   ],
+   "metiers_onisep": [
+    "chargé de communication interne",
+    "chargé/e de communication interne",
+    "chargée de communication interne",
+    "chef de publicité",
+    "chef des ventes",
+    "chef/fe de publicité",
+    "chef/fe des ventes",
+    "cheffe de publicité",
+    "cheffe des ventes",
+    "commercial (relation clientèle et réseaux)",
+    "commercial sédentaire",
+    "commercial/e (relation clientèle et réseaux)",
+    "commercial/e sédentaire",
+    "commerciale (relation clientèle et réseaux)",
+    "commerciale sédentaire",
+    "responsable des produits structurés actions",
+    "responsable e-CRM (gestion de la relation client digitale)",
+    "traffic manager (responsable de la promotion en ligne)",
+    "yield manager (gestionnaire de rendement)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -11326,6 +14080,16 @@
    "classe": "N3",
    "intitule_onisep": "expert en conception, réalisation et animation 3D",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "arts graphiques",
+    "audiovisuel"
+   ],
+   "metiers_onisep": [
+    "concepteur de jeux vidéo",
+    "concepteur/trice de jeux vidéo",
+    "conceptrice de jeux vidéo"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -11372,6 +14136,12 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études avancées en management international des entreprises (ISC)",
    "sigle_onisep": "",
+   "sigle_etablissement": "ISC",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -11415,6 +14185,12 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures en commerce et management opérationnel (ESDES)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -11461,6 +14237,15 @@
    "classe": "N3",
    "intitule_onisep": "créateur-concepteur de mode",
    "sigle_onisep": "",
+   "sigle_etablissement": "IFM",
+   "domaines_onisep": [
+    "arts graphiques"
+   ],
+   "metiers_onisep": [
+    "designer d'objet de mode",
+    "designer/euse d'objet de mode",
+    "designeuse d'objet de mode"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -11507,6 +14292,15 @@
    "classe": "D2",
    "intitule_onisep": "designer industriel",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "arts graphiques"
+   ],
+   "metiers_onisep": [
+    "designer industriel",
+    "designer/euse industriel/le",
+    "designeuse industrielle"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -11553,6 +14347,12 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures spécialisées en management global - MSc en Business Management ",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "banque",
+    "finances"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -11599,6 +14399,11 @@
    "classe": "D1",
    "intitule_onisep": "designer concepteur de projet",
    "sigle_onisep": "",
+   "sigle_etablissement": "ESD",
+   "domaines_onisep": [
+    "arts graphiques"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -11643,6 +14448,20 @@
    "classe": "N3",
    "intitule_onisep": "diplôme en économie et finance",
    "sigle_onisep": "",
+   "sigle_etablissement": "HEC Paris",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "comptabilité",
+    "finances",
+    "sciences économiques"
+   ],
+   "metiers_onisep": [
+    "commercial (relation clientèle et réseaux)",
+    "commercial/e (relation clientèle et réseaux)",
+    "commerciale (relation clientèle et réseaux)",
+    "comptable fonds d’investissement",
+    "gestionnaire reporting (rapports financiers)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -11689,6 +14508,26 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de l'ISC",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "ISC",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "finances"
+   ],
+   "metiers_onisep": [
+    "chargé d'études ressources humaines",
+    "chargé/e d'études ressources humaines",
+    "chargée d'études ressources humaines",
+    "commercial (relation clientèle et réseaux)",
+    "commercial/e (relation clientèle et réseaux)",
+    "commerciale (relation clientèle et réseaux)",
+    "credit manager (responsable du crédit)",
+    "responsable des produits structurés actions",
+    "traffic manager (responsable de la promotion en ligne)",
+    "veilleur stratégique",
+    "veilleur/euse stratégique",
+    "veilleuse stratégique",
+    "yield manager (gestionnaire de rendement)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -11735,6 +14574,16 @@
    "classe": "N3",
    "intitule_onisep": "expert en conception, réalisation et animation 3D",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "arts graphiques",
+    "audiovisuel"
+   ],
+   "metiers_onisep": [
+    "concepteur de jeux vidéo",
+    "concepteur/trice de jeux vidéo",
+    "conceptrice de jeux vidéo"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -11781,6 +14630,16 @@
    "classe": "N3",
    "intitule_onisep": "expert en conception, réalisation et animation 3D",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "arts graphiques",
+    "audiovisuel"
+   ],
+   "metiers_onisep": [
+    "concepteur de jeux vidéo",
+    "concepteur/trice de jeux vidéo",
+    "conceptrice de jeux vidéo"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -11827,6 +14686,27 @@
    "classe": "N3",
    "intitule_onisep": "diplôme supérieur en management du marketing digital",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "communication",
+    "journalisme, édition, publicité",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "animateur de site Web",
+    "animateur/trice de site Web",
+    "animatrice de site Web",
+    "chargé d'études média",
+    "chargé/e d'études média",
+    "chargée d'études média",
+    "community manager (animateur de communauté en ligne)",
+    "community manager (animateur/trice de communauté en ligne)",
+    "community manager (animatrice de communauté en ligne)",
+    "data scientist (expert en mégadonnées)",
+    "data scientist (experte en mégadonnées)",
+    "responsable e-CRM (gestion de la relation client digitale)",
+    "traffic manager (responsable de la promotion en ligne)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -11873,6 +14753,17 @@
    "classe": "N3",
    "intitule_onisep": "diplôme finance",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "banque",
+    "finances"
+   ],
+   "metiers_onisep": [
+    "ingénieur financier",
+    "ingénieur/e financier/ère",
+    "ingénieure financière"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -11916,6 +14807,15 @@
    "classe": "N3",
    "intitule_onisep": "diplôme en développement durable et innovation sociale",
    "sigle_onisep": "",
+   "sigle_etablissement": "HEC Paris",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "environnement (généralités)",
+    "fonction production (généralités)",
+    "sciences politiques",
+    "travail social"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -11962,6 +14862,12 @@
    "classe": "D1",
    "intitule_onisep": "diplôme supérieur en marketing, vente et gestion (Sup de V)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -12008,6 +14914,27 @@
    "classe": "D2",
    "intitule_onisep": "diplôme du programme grande école de l'EBS",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "chargé des relations publiques",
+    "chargé/e des relations publiques",
+    "chargée des relations publiques",
+    "consultant web analytique",
+    "consultant/e web analytique",
+    "consultante web analytique",
+    "gestionnaire de patrimoine",
+    "responsable de la promotion des ventes",
+    "responsable de marque",
+    "responsable du recrutement",
+    "responsable e-commerce",
+    "responsable marketing (mercatique) (mode)",
+    "traffic manager (responsable de la promotion en ligne)",
+    "yield manager (gestionnaire de rendement)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -12054,6 +14981,12 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études avancées en management international des entreprises (ESCP - CentraleSupélec)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -12097,6 +15030,12 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études spécialisées en management international (EM Normandie)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -12141,6 +15080,13 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en sciences du management - diplôme en management international (Clermont School of Business)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "banque",
+    "commerce international",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -12184,6 +15130,21 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de SCBS",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "SCBS",
+   "domaines_onisep": [
+    "administration de l'entreprise"
+   ],
+   "metiers_onisep": [
+    "contrôleur de gestion",
+    "contrôleur/euse de gestion",
+    "contrôleuse de gestion",
+    "credit manager (responsable du crédit)",
+    "expert en assurances",
+    "expert/e en assurances",
+    "experte en assurances",
+    "gestionnaire du sport",
+    "responsable des produits structurés actions"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -12231,6 +15192,22 @@
    "classe": "D1",
    "intitule_onisep": "designer",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "arts appliqués",
+    "arts graphiques"
+   ],
+   "metiers_onisep": [
+    "designer d'interaction",
+    "designer d'objets sportifs",
+    "designer industriel",
+    "designer/euse d'interaction",
+    "designer/euse d'objets sportifs",
+    "designer/euse industriel/le",
+    "designeuse d'interaction",
+    "designeuse d'objets sportifs",
+    "designeuse industrielle"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -12277,6 +15254,16 @@
    "classe": "N3",
    "intitule_onisep": "expert en conception, réalisation et animation 3D",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "arts graphiques",
+    "audiovisuel"
+   ],
+   "metiers_onisep": [
+    "concepteur de jeux vidéo",
+    "concepteur/trice de jeux vidéo",
+    "conceptrice de jeux vidéo"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -12323,6 +15310,30 @@
    "classe": "D1",
    "intitule_onisep": "diplôme du programme grande école de l'EM Normandie",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "finances",
+    "logistique",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "commercial (relation clientèle et réseaux)",
+    "commercial export",
+    "commercial/e (relation clientèle et réseaux)",
+    "commercial/e export",
+    "commerciale (relation clientèle et réseaux)",
+    "commerciale export",
+    "consultant en management de l'innovation",
+    "consultant/e en management de l'innovation",
+    "consultante en management de l'innovation",
+    "contrôleur de gestion",
+    "contrôleur/euse de gestion",
+    "contrôleuse de gestion",
+    "fiscaliste (conformité et contrôle interne)",
+    "responsable e-CRM (gestion de la relation client digitale)",
+    "yield manager (gestionnaire de rendement)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -12369,6 +15380,18 @@
    "classe": "D2",
    "intitule_onisep": "diplôme d'études supérieures des techniques du son",
    "sigle_onisep": "DESTS",
+   "sigle_etablissement": "ESRA",
+   "domaines_onisep": [
+    "audiovisuel"
+   ],
+   "metiers_onisep": [
+    "ingénieur du son",
+    "ingénieur/e du son",
+    "ingénieure du son",
+    "technicien réalisateur radio",
+    "technicien/ne réalisateur/trice radio",
+    "technicienne réalisatrice radio"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -12417,6 +15440,22 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études spécialisées en management et gestion de projets",
    "sigle_onisep": "DESMAP",
+   "sigle_etablissement": "ISG",
+   "domaines_onisep": [
+    "logistique",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "chef de produit marketing (mercatique)",
+    "chef/fe de produit marketing (mercatique)",
+    "cheffe de produit marketing (mercatique)",
+    "commercial export",
+    "commercial/e export",
+    "commerciale export",
+    "manager d'unité opérationnelle",
+    "manager/euse d'unité opérationnelle",
+    "manageuse d'unité opérationnelle"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -12463,6 +15502,16 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures spécialisées en management des organisations",
    "sigle_onisep": "DESSMO",
+   "sigle_etablissement": "MBS",
+   "domaines_onisep": [
+    "administration de l'entreprise"
+   ],
+   "metiers_onisep": [
+    "manager d'unité opérationnelle",
+    "manager/euse d'unité opérationnelle",
+    "manageuse d'unité opérationnelle",
+    "responsable des achats"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -12506,6 +15555,39 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de l'emlyon",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "emlyon",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "auditeur externe",
+    "auditeur interne",
+    "auditeur/trice externe",
+    "auditeur/trice interne",
+    "auditrice externe",
+    "auditrice interne",
+    "chef de produit marketing (mercatique)",
+    "chef de produit technique en informatique",
+    "chef/fe de produit marketing (mercatique)",
+    "chef/fe de produit technique en informatique",
+    "cheffe de produit marketing (mercatique)",
+    "conseiller en fusion-acquisition",
+    "conseiller/ère en fusion-acquisition",
+    "conseillère en fusion-acquisition",
+    "gestionnaire actif/passif",
+    "gestionnaire de patrimoine",
+    "gérant de portefeuille",
+    "gérant/e de portefeuille",
+    "gérante de portefeuille",
+    "responsable de la rémunération (payroll manager)",
+    "salesman (vendeur salle de marché)",
+    "salesman (vendeur/euse salle de marché)",
+    "salesman (vendeuse salle de marché)",
+    "veilleur stratégique",
+    "veilleur/euse stratégique",
+    "veilleuse stratégique"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -12552,6 +15634,16 @@
    "classe": "N3",
    "intitule_onisep": "diplôme des hautes études cinématographiques",
    "sigle_onisep": "DHEC",
+   "sigle_etablissement": "ESRA",
+   "domaines_onisep": [
+    "audiovisuel"
+   ],
+   "metiers_onisep": [
+    "producteur",
+    "producteur/trice",
+    "productrice",
+    "scénariste"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -12598,6 +15690,17 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du centre de formation des journalistes (CFJ)",
    "sigle_onisep": "",
+   "sigle_etablissement": "CFJ",
+   "domaines_onisep": [
+    "journalisme, édition, publicité"
+   ],
+   "metiers_onisep": [
+    "journaliste",
+    "journaliste radio et TV",
+    "reporter-photographe",
+    "reporter/trice-photographe",
+    "reportrice-photographe"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -12644,6 +15747,23 @@
    "classe": "D2",
    "intitule_onisep": "diplôme du programme grande école de l'EMLV",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "EMLV",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "chef de produit marketing (mercatique)",
+    "chef de rayon",
+    "chef/fe de produit marketing (mercatique)",
+    "chef/fe de rayon",
+    "cheffe de produit marketing (mercatique)",
+    "cheffe de rayon",
+    "contrôleur de gestion",
+    "contrôleur/euse de gestion",
+    "contrôleuse de gestion",
+    "responsable e-CRM (gestion de la relation client digitale)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -12689,6 +15809,13 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures en commerce et management opérationnel (Excelia)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "finances",
+    "logistique",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -12735,6 +15862,12 @@
    "classe": "N3",
    "intitule_onisep": "diplôme supérieur en stratégie et gestion des entreprises",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -12781,6 +15914,12 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures en développement international et entrepreneuriat",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 4,
    "duree_ans": 4,
    "entree_bac_plus": 0,
@@ -12827,6 +15966,17 @@
    "classe": "D2",
    "intitule_onisep": "management international et communication interculturelle",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "communication",
+    "droit (généralités)",
+    "langues",
+    "marketing, vente",
+    "ressources humaines",
+    "sciences humaines et sociales (généralités)",
+    "sciences politiques"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -12873,6 +16023,12 @@
    "classe": "N3",
    "intitule_onisep": "diplôme en comptabilité et gestion financière",
    "sigle_onisep": "",
+   "sigle_etablissement": "HEC Paris",
+   "domaines_onisep": [
+    "banque",
+    "finances"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -12919,6 +16075,40 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de l'EDHEC",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "finances"
+   ],
+   "metiers_onisep": [
+    "chargé d'affaires en génie mécanique",
+    "chargé/e d'affaires en génie mécanique",
+    "chargée d'affaires en génie mécanique",
+    "collecteur de fonds",
+    "collecteur/trice de fonds",
+    "collectrice de fonds",
+    "consultant",
+    "consultant/e",
+    "consultante",
+    "contrôleur de gestion",
+    "contrôleur/euse de gestion",
+    "contrôleuse de gestion",
+    "courtier",
+    "courtier/ère",
+    "courtière",
+    "e-merchandiser (marchandiseur) en mode",
+    "e-merchandiser (marchandiseur/euse) en mode",
+    "e-merchandiser (marchandiseuse) en mode",
+    "manager de risques (risk manager)",
+    "manager/euse de risques (risk manager)",
+    "manageuse de risques (risk manager)",
+    "responsable du back office (service d'appui)",
+    "responsable du back-office (service d'appui)",
+    "trader (opérateur de marché)",
+    "trader (opérateur/trice de marché)",
+    "trader (opératrice de marché)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -12965,6 +16155,18 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en sciences du management - diplôme de responsable du développement commercial et marketing",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "commercial itinérant",
+    "commercial sédentaire",
+    "commercial/e itinérant/e",
+    "commercial/e sédentaire",
+    "commerciale itinérante",
+    "commerciale sédentaire"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -13011,6 +16213,15 @@
    "classe": "N3",
    "intitule_onisep": "diplôme sciences des données et techniques analytiques pour la gestion (ESSEC - CentraleSupélec)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "bases de données",
+    "informatique (généralités)",
+    "marketing, vente",
+    "mathématiques"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -13055,6 +16266,12 @@
    "classe": "N3",
    "intitule_onisep": "bachelor en sciences du management - diplôme supérieur en développement digital et commercial",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "grande distribution et petits commerces",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 2,
    "entree_bac_plus": 1,
@@ -13101,6 +16318,13 @@
    "classe": "N3",
    "intitule_onisep": "diplôme en management international (ISG)",
    "sigle_onisep": "",
+   "sigle_etablissement": "ISG",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "logistique"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 1,
    "entree_bac_plus": 2,
@@ -13147,6 +16371,11 @@
    "classe": "N2",
    "intitule_onisep": "diplôme de responsable en marketing, commercialisation et gestion (EGC Pacifique Sud)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -13193,6 +16422,12 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en management du tourisme et de l'hôtellerie",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "hôtellerie",
+    "tourisme"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -13239,6 +16474,14 @@
    "classe": "D2",
    "intitule_onisep": "diplôme de manager international",
    "sigle_onisep": "",
+   "sigle_etablissement": "ECE",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "finances",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 4,
    "duree_ans": 4,
    "entree_bac_plus": 0,
@@ -13286,6 +16529,13 @@
    "classe": "N3",
    "intitule_onisep": "diplôme supérieur en management des industries culturelles, créatives et du luxe",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "activités culturelles",
+    "marketing, vente",
+    "tourisme"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -13332,6 +16582,16 @@
    "classe": "N2",
    "intitule_onisep": "diplôme en management international des arts culinaires",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "restauration"
+   ],
+   "metiers_onisep": [
+    "directeur de restaurant",
+    "directeur/trice de restaurant",
+    "directrice de restaurant"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -13375,6 +16635,27 @@
    "classe": "N3",
    "intitule_onisep": "diplôme supérieur en management du marketing digital",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "communication",
+    "journalisme, édition, publicité",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "animateur de site Web",
+    "animateur/trice de site Web",
+    "animatrice de site Web",
+    "chargé d'études média",
+    "chargé/e d'études média",
+    "chargée d'études média",
+    "community manager (animateur de communauté en ligne)",
+    "community manager (animateur/trice de communauté en ligne)",
+    "community manager (animatrice de communauté en ligne)",
+    "data scientist (expert en mégadonnées)",
+    "data scientist (experte en mégadonnées)",
+    "responsable e-CRM (gestion de la relation client digitale)",
+    "traffic manager (responsable de la promotion en ligne)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -13421,6 +16702,16 @@
    "classe": "D1",
    "intitule_onisep": "diplôme supérieur en marketing, commerce et gestion (EGC Centre Est)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "assistant commercial",
+    "assistant/e commercial/e",
+    "assistante commerciale"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -13467,6 +16758,40 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de l'EDHEC",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "finances"
+   ],
+   "metiers_onisep": [
+    "chargé d'affaires en génie mécanique",
+    "chargé/e d'affaires en génie mécanique",
+    "chargée d'affaires en génie mécanique",
+    "collecteur de fonds",
+    "collecteur/trice de fonds",
+    "collectrice de fonds",
+    "consultant",
+    "consultant/e",
+    "consultante",
+    "contrôleur de gestion",
+    "contrôleur/euse de gestion",
+    "contrôleuse de gestion",
+    "courtier",
+    "courtier/ère",
+    "courtière",
+    "e-merchandiser (marchandiseur) en mode",
+    "e-merchandiser (marchandiseur/euse) en mode",
+    "e-merchandiser (marchandiseuse) en mode",
+    "manager de risques (risk manager)",
+    "manager/euse de risques (risk manager)",
+    "manageuse de risques (risk manager)",
+    "responsable du back office (service d'appui)",
+    "responsable du back-office (service d'appui)",
+    "trader (opérateur de marché)",
+    "trader (opérateur/trice de marché)",
+    "trader (opératrice de marché)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -13513,6 +16838,12 @@
    "classe": "N2",
    "intitule_onisep": "diplôme arts culinaires et entrepreneuriat",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "hôtellerie",
+    "restauration"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -13559,6 +16890,12 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures en management global",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -13602,6 +16939,11 @@
    "classe": "D1",
    "intitule_onisep": "diplôme supérieur en commerce et marketing opérationnel",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -13648,6 +16990,11 @@
    "classe": "D2",
    "intitule_onisep": "diplôme d'études supérieures en techniques de l'image et du son",
    "sigle_onisep": "",
+   "sigle_etablissement": "3IS",
+   "domaines_onisep": [
+    "audiovisuel"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -13691,6 +17038,13 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme de management international (ESSCA)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -13737,6 +17091,17 @@
    "classe": "N3",
    "intitule_onisep": "diplôme supérieur en logistique et gestion de la chaîne d'approvisionnement",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "achat, approvisionnement",
+    "logistique"
+   ],
+   "metiers_onisep": [
+    "ingénieur logistique",
+    "ingénieur/e logistique",
+    "ingénieure logistique",
+    "responsable des achats"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -13783,6 +17148,13 @@
    "classe": "N3",
    "intitule_onisep": "diplôme en management international (ISG)",
    "sigle_onisep": "",
+   "sigle_etablissement": "ISG",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "logistique"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 1,
    "entree_bac_plus": 2,
@@ -13829,6 +17201,13 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études spécialisées en management des industries créatives",
    "sigle_onisep": "",
+   "sigle_etablissement": "BSB",
+   "domaines_onisep": [
+    "activités culturelles",
+    "multimédia",
+    "études et développement"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -13875,6 +17254,20 @@
    "classe": "D1",
    "intitule_onisep": "diplôme d'ingénieur d'affaires industrielles",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "achat, approvisionnement",
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "chef de produit technique en informatique",
+    "chef/fe de produit technique en informatique",
+    "ingénieur technico-commercial",
+    "ingénieur/e technico-commercial/e",
+    "ingénieure technico-commerciale",
+    "responsable achats en chimie"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -13921,6 +17314,18 @@
    "classe": "N3",
    "intitule_onisep": "directeur de création mode et industries créatives",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "textile, habillement"
+   ],
+   "metiers_onisep": [
+    "créateur textile",
+    "créateur/trice textile",
+    "créatrice textile",
+    "directeur de création",
+    "directeur/trice de création",
+    "directrice de création"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -13967,6 +17372,12 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures en management",
    "sigle_onisep": "",
+   "sigle_etablissement": "BBS",
+   "domaines_onisep": [
+    "achat, approvisionnement",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -14013,6 +17424,14 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures en management (ISC)",
    "sigle_onisep": "",
+   "sigle_etablissement": "ISC",
+   "domaines_onisep": [
+    "achat, approvisionnement",
+    "administration de l'entreprise",
+    "finances",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -14059,6 +17478,12 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures en management stratégique international",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "commerce international",
+    "finances"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -14102,6 +17527,13 @@
    "classe": "D1",
    "intitule_onisep": "bachelor coordinateur de projets de développement international et sociétal",
    "sigle_onisep": "",
+   "sigle_etablissement": "ESCD",
+   "domaines_onisep": [
+    "commerce international",
+    "marketing, vente",
+    "travail social"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -14148,6 +17580,25 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de BSB",
    "sigle_onisep": "",
+   "sigle_etablissement": "BSB",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente",
+    "ressources humaines"
+   ],
+   "metiers_onisep": [
+    "chef de publicité",
+    "chef/fe de publicité",
+    "cheffe de publicité",
+    "conseiller en assurances",
+    "conseiller/ère en assurances",
+    "conseillère en assurances",
+    "fiscaliste (conformité et contrôle interne)",
+    "juriste d'entreprise",
+    "responsable de la rémunération (payroll manager)",
+    "responsable des achats",
+    "responsable des ressources humaines"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -14194,6 +17645,14 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en sciences du management - programme de gestion et de management des entreprises",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "achat, approvisionnement",
+    "administration de l'entreprise",
+    "commerce international",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -14240,6 +17699,11 @@
    "classe": "N3",
    "intitule_onisep": "programme d'études avancées en management durable",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -14283,6 +17747,11 @@
    "classe": "N3",
    "intitule_onisep": "programme d'études avancées en management durable",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -14326,6 +17795,13 @@
    "classe": "D1",
    "intitule_onisep": "diplôme en management international (ISG)",
    "sigle_onisep": "",
+   "sigle_etablissement": "ISG",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "logistique"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -14372,6 +17848,18 @@
    "classe": "D1",
    "intitule_onisep": "designer industriel",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "arts graphiques"
+   ],
+   "metiers_onisep": [
+    "designer d'objets sportifs",
+    "designer industriel",
+    "designer/euse d'objets sportifs",
+    "designer/euse industriel/le",
+    "designeuse d'objets sportifs",
+    "designeuse industrielle"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -14418,6 +17906,13 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme de management international (ESSCA)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -14464,6 +17959,12 @@
    "classe": "D1",
    "intitule_onisep": "diplôme supérieur en marketing, commerce et gestion (EGC Martinique)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -14510,6 +18011,15 @@
    "classe": "D1",
    "intitule_onisep": "bachelor marketing and business - diplôme de responsable du marketing et du développement commercial",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "chef des ventes",
+    "chef/fe des ventes",
+    "cheffe des ventes"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -14556,6 +18066,39 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de SKEMA",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "achat, approvisionnement",
+    "administration de l'entreprise",
+    "commerce international",
+    "marketing, vente",
+    "ressources humaines"
+   ],
+   "metiers_onisep": [
+    "analyste financier et ESG",
+    "analyste financier/ère et ESG",
+    "analyste financière et ESG",
+    "auditeur externe",
+    "auditeur interne",
+    "auditeur/trice externe",
+    "auditeur/trice interne",
+    "auditrice externe",
+    "auditrice interne",
+    "chef de projet communication digitale",
+    "chef de publicité",
+    "chef/fe de projet communication digitale",
+    "chef/fe de publicité",
+    "cheffe de projet communication digitale",
+    "cheffe de publicité",
+    "ingénieur logistique",
+    "ingénieur/e logistique",
+    "ingénieure logistique",
+    "inspecteur de banque",
+    "inspecteur/trice de banque",
+    "inspectrice de banque",
+    "responsable approvisionnement",
+    "responsable des achats"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -14604,6 +18147,11 @@
    "classe": "D2",
    "intitule_onisep": "diplôme d'études supérieures du film d'animation (DESFA)",
    "sigle_onisep": "",
+   "sigle_etablissement": "ESRA",
+   "domaines_onisep": [
+    "arts graphiques"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -14652,6 +18200,30 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de l'EM Normandie",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "finances",
+    "logistique",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "commercial (relation clientèle et réseaux)",
+    "commercial export",
+    "commercial/e (relation clientèle et réseaux)",
+    "commercial/e export",
+    "commerciale (relation clientèle et réseaux)",
+    "commerciale export",
+    "consultant en management de l'innovation",
+    "consultant/e en management de l'innovation",
+    "consultante en management de l'innovation",
+    "contrôleur de gestion",
+    "contrôleur/euse de gestion",
+    "contrôleuse de gestion",
+    "fiscaliste (conformité et contrôle interne)",
+    "responsable e-CRM (gestion de la relation client digitale)",
+    "yield manager (gestionnaire de rendement)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -14698,6 +18270,40 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école de l'EDHEC",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "finances"
+   ],
+   "metiers_onisep": [
+    "chargé d'affaires en génie mécanique",
+    "chargé/e d'affaires en génie mécanique",
+    "chargée d'affaires en génie mécanique",
+    "collecteur de fonds",
+    "collecteur/trice de fonds",
+    "collectrice de fonds",
+    "consultant",
+    "consultant/e",
+    "consultante",
+    "contrôleur de gestion",
+    "contrôleur/euse de gestion",
+    "contrôleuse de gestion",
+    "courtier",
+    "courtier/ère",
+    "courtière",
+    "e-merchandiser (marchandiseur) en mode",
+    "e-merchandiser (marchandiseur/euse) en mode",
+    "e-merchandiser (marchandiseuse) en mode",
+    "manager de risques (risk manager)",
+    "manager/euse de risques (risk manager)",
+    "manageuse de risques (risk manager)",
+    "responsable du back office (service d'appui)",
+    "responsable du back-office (service d'appui)",
+    "trader (opérateur de marché)",
+    "trader (opérateur/trice de marché)",
+    "trader (opératrice de marché)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -14744,6 +18350,12 @@
    "classe": "D2",
    "intitule_onisep": "bachelor gestion et développement commercial",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -14793,6 +18405,17 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme de management global et coopérations interculturelles",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "commercial export",
+    "commercial/e export",
+    "commerciale export"
+   ],
    "sortie_bac_plus": 4,
    "duree_ans": 4,
    "entree_bac_plus": 0,
@@ -14839,6 +18462,12 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures spécialisées en management global - MSc en Business Management ",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "banque",
+    "finances"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -14885,6 +18514,12 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en sciences du management - diplôme supérieur de management international de l'entreprise (EDHEC)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 4,
    "duree_ans": 4,
    "entree_bac_plus": 0,
@@ -14928,6 +18563,19 @@
    "classe": "D1",
    "intitule_onisep": "diplôme d'études supérieures en commerce et gestion (EGC Occitanie)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "acheteur",
+    "acheteur/euse",
+    "acheteuse",
+    "directeur de magasin à grande surface",
+    "directeur/trice de magasin à grande surface",
+    "directrice de magasin à grande surface"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -14974,6 +18622,18 @@
    "classe": "D2",
    "intitule_onisep": "diplôme d'études supérieures des techniques du son",
    "sigle_onisep": "DESTS",
+   "sigle_etablissement": "ESRA",
+   "domaines_onisep": [
+    "audiovisuel"
+   ],
+   "metiers_onisep": [
+    "ingénieur du son",
+    "ingénieur/e du son",
+    "ingénieure du son",
+    "technicien réalisateur radio",
+    "technicien/ne réalisateur/trice radio",
+    "technicienne réalisatrice radio"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -15022,6 +18682,11 @@
    "classe": "N3",
    "intitule_onisep": "diplôme en gestion du luxe",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -15068,6 +18733,16 @@
    "classe": "D1",
    "intitule_onisep": "responsable en marketing, commercialisation et gestion (EGC Agen)",
    "sigle_onisep": "",
+   "sigle_etablissement": "EGC SMBS",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "conseiller relation client à distance",
+    "conseiller/ère relation client à distance",
+    "conseillère relation client à distance"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -15114,6 +18789,18 @@
    "classe": "D2",
    "intitule_onisep": "diplôme d'études supérieures de réalisation audiovisuelle",
    "sigle_onisep": "DESRA",
+   "sigle_etablissement": "ESRA",
+   "domaines_onisep": [
+    "audiovisuel"
+   ],
+   "metiers_onisep": [
+    "assistant réalisateur",
+    "assistant/e réalisateur/trice",
+    "assistante réalisatrice",
+    "truqueur, truquiste",
+    "truqueur/euse, truquiste",
+    "truqueuse, truquiste"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -15162,6 +18849,17 @@
    "classe": "N2",
    "intitule_onisep": "management international et communication interculturelle",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "communication",
+    "droit (généralités)",
+    "langues",
+    "marketing, vente",
+    "ressources humaines",
+    "sciences humaines et sociales (généralités)",
+    "sciences politiques"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -15203,6 +18901,13 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en sciences du management - diplôme en digital marketing et e-commerce management",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "communication",
+    "marketing, vente",
+    "multimédia"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -15246,6 +18951,36 @@
    "classe": "N3",
    "intitule_onisep": "diplôme supérieur en management",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "finances"
+   ],
+   "metiers_onisep": [
+    "analyste financier et ESG",
+    "analyste financier/ère et ESG",
+    "analyste financière et ESG",
+    "auditeur externe",
+    "auditeur interne",
+    "auditeur/trice externe",
+    "auditeur/trice interne",
+    "auditrice externe",
+    "auditrice interne",
+    "chef de produit marketing (mercatique) mode",
+    "chef de projet communication digitale",
+    "chef/fe de produit marketing (mercatique) mode",
+    "chef/fe de projet communication digitale",
+    "cheffe de produit marketing (mercatique) mode",
+    "cheffe de projet communication digitale",
+    "collaborateur de cabinet d'expertise comptable",
+    "collaborateur/rice de cabinet d'expertise comptable",
+    "collaboratrice de cabinet d'expertise comptable",
+    "community manager (animateur de communauté en ligne)",
+    "community manager (animateur/trice de communauté en ligne)",
+    "community manager (animatrice de communauté en ligne)",
+    "responsable des produits structurés actions",
+    "traffic manager (responsable de la promotion en ligne)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -15293,6 +19028,27 @@
    "classe": "D2",
    "intitule_onisep": "diplôme en management et gestion des entreprises (PGE) de l'ESDES",
    "sigle_onisep": "",
+   "sigle_etablissement": "ESDES",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "auditeur externe",
+    "auditeur interne",
+    "auditeur/trice externe",
+    "auditeur/trice interne",
+    "auditrice externe",
+    "auditrice interne",
+    "développeur économique",
+    "développeur/euse économique",
+    "développeuse économique",
+    "juriste d'entreprise",
+    "responsable approvisionnement",
+    "responsable de la rémunération (payroll manager)",
+    "responsable du back office (service d'appui)",
+    "responsable du back-office (service d'appui)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -15339,6 +19095,20 @@
    "classe": "N3",
    "intitule_onisep": "diplôme d'études supérieures d'analyste financier",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "banque",
+    "finances"
+   ],
+   "metiers_onisep": [
+    "analyste financier et ESG",
+    "analyste financier/ère et ESG",
+    "analyste financière et ESG",
+    "conseiller en fusion-acquisition",
+    "conseiller/ère en fusion-acquisition",
+    "conseillère en fusion-acquisition",
+    "gestionnaire actif/passif"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 2,
    "entree_bac_plus": 3,
@@ -15385,6 +19155,22 @@
    "classe": "D1",
    "intitule_onisep": "diplôme du programme grande école de l'ESSCA",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise"
+   ],
+   "metiers_onisep": [
+    "chargé d'études ressources humaines",
+    "chargé/e d'études ressources humaines",
+    "chargée d'études ressources humaines",
+    "chef de projet communication digitale",
+    "chef/fe de projet communication digitale",
+    "cheffe de projet communication digitale",
+    "manager de risques (risk manager)",
+    "manager/euse de risques (risk manager)",
+    "manageuse de risques (risk manager)",
+    "responsable e-CRM (gestion de la relation client digitale)"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 5,
    "entree_bac_plus": 0,
@@ -15431,6 +19217,13 @@
    "classe": "D2",
    "intitule_onisep": "bachelor en sciences du management - affaires et relations internationales",
    "sigle_onisep": "",
+   "sigle_etablissement": "EMLV",
+   "domaines_onisep": [
+    "commerce international",
+    "communication",
+    "transport"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -15477,6 +19270,19 @@
    "classe": "N2",
    "intitule_onisep": "diplôme d'études supérieures en commerce et gestion (EGC Occitanie)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [
+    "acheteur",
+    "acheteur/euse",
+    "acheteuse",
+    "directeur de magasin à grande surface",
+    "directeur/trice de magasin à grande surface",
+    "directrice de magasin à grande surface"
+   ],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -15523,6 +19329,35 @@
    "classe": "N3",
    "intitule_onisep": "diplôme du programme grande école d'Audencia",
    "sigle_onisep": "PGE",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "finances"
+   ],
+   "metiers_onisep": [
+    "chargé d'affaires en génie mécanique",
+    "chargé d'études média",
+    "chargé/e d'affaires en génie mécanique",
+    "chargé/e d'études média",
+    "chargée d'affaires en génie mécanique",
+    "chargée d'études média",
+    "chef de produit marketing (mercatique)",
+    "chef/fe de produit marketing (mercatique)",
+    "cheffe de produit marketing (mercatique)",
+    "collecteur de fonds",
+    "collecteur/trice de fonds",
+    "collectrice de fonds",
+    "commercial (relation clientèle et réseaux)",
+    "commercial/e (relation clientèle et réseaux)",
+    "commerciale (relation clientèle et réseaux)",
+    "credit manager (responsable du crédit)",
+    "manager de risques (risk manager)",
+    "manager/euse de risques (risk manager)",
+    "manageuse de risques (risk manager)",
+    "responsable de la rémunération (payroll manager)",
+    "responsable des achats",
+    "responsable des ressources humaines"
+   ],
    "sortie_bac_plus": 5,
    "duree_ans": 3,
    "entree_bac_plus": 2,
@@ -15566,6 +19401,13 @@
    "classe": "D2",
    "intitule_onisep": "chef de projet mode et industries créatives",
    "sigle_onisep": "",
+   "sigle_etablissement": "IFM",
+   "domaines_onisep": [
+    "arts graphiques",
+    "chimie",
+    "grande distribution et petits commerces"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
@@ -15612,6 +19454,13 @@
    "classe": "D1",
    "intitule_onisep": "bachelor en sciences du management - diplôme de management international (ESSCA)",
    "sigle_onisep": "",
+   "sigle_etablissement": "",
+   "domaines_onisep": [
+    "administration de l'entreprise",
+    "commerce international",
+    "marketing, vente"
+   ],
+   "metiers_onisep": [],
    "sortie_bac_plus": 3,
    "duree_ans": 3,
    "entree_bac_plus": 0,
