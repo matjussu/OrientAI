@@ -266,8 +266,19 @@ def _places(con, fid: str, voie: str, enrs: dict, valeurs: list) -> list[str]:
             if k == "las" and all(x in d for x in parts_las) and parts_las:
                 return f"{d[k]} {libelle[k]} (dont {d['las1']} {libelle['las1']} et {d['las23']} {libelle['las23']})"
             return f"{d[k]} {libelle[k]}"
-        detail = " ; ".join(f"{NOMS_FILIERES.get(f, f)} " + ", ".join(dit(d, k) for k in parts if k in d)
-                            + (f" (sur {d['total']} en tout)" if "total" in d else "")
+        def sur(d: dict) -> str:
+            if "total" not in d:
+                return ""
+            # M17b (G3-13, relecture de la prod ; arbitrage de Jarvis du 18/11 : « réglé ou dit ») : les parts publiées
+            # ne font pas toujours le total (Lille 2027-2028 : 554 sur 560 en médecine, 215 sur 235 en pharmacie ; le
+            # reste va aux candidats de l'UE et hors UE et à l'Institut catholique). L'élève ne doit pas pouvoir les
+            # additionner en croyant obtenir le total. Le chiffre du reste n'est pas en base (B545) : on le dit sans
+            # l'inventer. Levier `sante_parts_sans_ecart`.
+            montrees = [d[k] for k in ("pass", "las", "passerelles") if k in d]
+            ecart = len(parts) > 1 and sum(montrees) != d["total"] and sabotage() != "sante_parts_sans_ecart"
+            return (f" (sur {d['total']} en tout ; ces parts ne font pas le total : le document compte aussi des places "
+                    "pour d'autres publics)") if ecart else f" (sur {d['total']} en tout)"
+        detail = " ; ".join(f"{NOMS_FILIERES.get(f, f)} " + ", ".join(dit(d, k) for k in parts if k in d) + sur(d)
                             for f, d in par.items())
         out.append(f"[[{i}]] {detail} ; {mill}")
     return out

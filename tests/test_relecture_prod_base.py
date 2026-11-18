@@ -604,3 +604,25 @@ def test_m15c_falsification(monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_INSERTION", "paramedical_ignore")
     with pytest.raises(AssertionError):
         test_m15c_construction_insertion()
+
+
+# ── M17b (G3-13) : des parts qui ne font pas le total sont dites comme telles ─────────────────────────────────────────
+def test_m17b_parts_qui_ne_font_pas_le_total(tmp_path):
+    from src.v2.sante import _places
+    (ligne,) = _places(_base_places(tmp_path), "psup:1", "LAS", {}, [])      # 276 + 244 + 34 = 554 pour 560
+    assert "(sur 560 en tout ; ces parts ne font pas le total" in ligne
+
+
+def test_m17b_parts_qui_font_le_total_rien_de_plus(tmp_path):
+    import sqlite3
+    from src.v2.sante import _places
+    con = _base_places(tmp_path)
+    con.execute("UPDATE fait_expose SET valeur_num = 554 WHERE indicateur = 'capacites_mmopk_medecine_total'")
+    (ligne,) = _places(con, "psup:1", "LAS", {}, [])
+    assert "(sur 554 en tout)" in ligne and "ne font pas le total" not in ligne
+
+
+def test_m17b_falsification(tmp_path, monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "sante_parts_sans_ecart")
+    with pytest.raises(AssertionError):
+        test_m17b_parts_qui_ne_font_pas_le_total(tmp_path)
