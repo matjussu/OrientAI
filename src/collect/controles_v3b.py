@@ -53,6 +53,9 @@ LEVIERS = {
     # B528 (Jarvis, 18/11) : une porte qui nomme un campus ne va qu'à la fiche de ce campus (Strate Sèvres / Lyon, ISC
     # Paris / Orléans) ; un campus sans fiche chez nous (Marrakech, Yaoundé, Douala) n'est rattaché à rien.
     "T-V3B-CAMPUS": "places_autre_campus",
+    # Relecture indépendante du 18/11 (P-02 et sœurs) : un total (« 1072, toutes voies confondues », ou nombre principal
+    # égal à la somme des admissions par année) et ses parties ne sont jamais des portes distinctes.
+    "T-V3B-TOTAL": "total_et_parties",
     "T-V3B-TIERS": "tiers_par_siren",
     "T-V3B-EMPLOI": "taux_brut_seul",
     "T-V3B-BLOC": "bloc_melange",          # et bloc_sans_grade, bloc_master_porte (sorties d'outils, sorties_v3b.py)
@@ -272,6 +275,20 @@ def t_campus(con, t, fs) -> list[str]:
     return out
 
 
+def t_total(con, t, fs) -> list[str]:
+    """Toute porte que la table relue marque « total » ou « partie » porte ce rôle sur la fiche."""
+    out = []
+    for id_, f in fs.items():
+        txt = _txt(f, "ecole_places_2026")
+        for e in json.loads(txt) if txt else []:
+            for x in t["places"].get(int(e.get("n", -1)), []):
+                if (x.get("role") and x["porte_colonne"] == e.get("colonne") and x["porte_libelle"] == e.get("libelle")
+                        and str(x["nombre"]) == str(e.get("nombre")) and e.get("role") != x["role"]):
+                    out.append(f"{id_} : {e.get('nombre')} ({e.get('libelle') or e.get('colonne')}, ligne {e.get('n')}) "
+                               f"est un {x['role']} de la ligne, présenté comme une porte distincte")
+    return out
+
+
 def t_tiers(con, t, fs) -> list[str]:
     """« Délivré par » seulement depuis la table relue, verdict `autre_ecole`."""
     out = []
@@ -354,7 +371,8 @@ def canonique(avant: sqlite3.Connection, apres: sqlite3.Connection) -> list[str]
 
 CONTROLES = {"T-V3B-RECO": t_reco, "T-V3B-ECHEANCE": t_echeance, "T-V3B-RATTACHE": t_rattache,
              "T-V3B-DOUBLON": t_doublon, "T-V3B-MOTS": t_mots, "T-V3B-PRIX": t_prix, "T-V3B-PLACES": t_places,
-             "T-V3B-TIERS": t_tiers, "T-V3B-EMPLOI": t_emploi, "T-V3B-CAMPUS": t_campus}
+             "T-V3B-TIERS": t_tiers, "T-V3B-EMPLOI": t_emploi, "T-V3B-CAMPUS": t_campus,
+             "T-V3B-TOTAL": t_total}
 
 
 def controler(con: sqlite3.Connection, t: dict | None = None, cles: set | None = None) -> dict[str, list]:

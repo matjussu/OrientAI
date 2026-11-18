@@ -127,7 +127,9 @@ def couples(cellule: str) -> list[list]:
     cellule = proteger(cellule)
     if re.fullmatch(r"(NC\b\s*\S*\s*)+", cellule.strip()) and os.environ.get("ORIENTIA_SABOTAGE_C") != "places_ordinal":
         return [[NC, None]]
-    for m in re.finditer(r"([^\d:]*?)\s*:?\s*(\d+(?: \d{3})*)(?=\D|$)", cellule):
+    # « Unframed France: : 68 » (deux-points doublés, Rennes, ligne 27 ; relecture indépendante du 18/11) : le libellé
+    # passe les deux-points répétés, sinon il est perdu.
+    for m in re.finditer(r"([^\d:]*?)\s*(?::\s*)*(\d+(?: \d{3})*)(?=\D|$)", cellule):
         lib, n = rendre(report + m.group(1)).strip(" ,;-–()"), int(m.group(2).replace(" ", ""))
         if lib.count("(") > lib.count(")"):
             lib += ")"                    # « Accords de partenariat (5ème année) : 40 » : la parenthèse fermante rendue

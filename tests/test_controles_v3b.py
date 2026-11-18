@@ -62,7 +62,8 @@ def _places(n: int, rncp_attendu: str) -> list[dict]:
     lignes = T["places"][n]
     assert lignes[0]["rncp"] == rncp_attendu
     return [{"n": n, "page": int(x["page"]), "colonne": x["porte_colonne"], "libelle": x["porte_libelle"],
-             "nombre": int(x["nombre"])} for x in lignes if x["nombre"]]
+             "nombre": int(x["nombre"]), **({"role": x["role"]} if x.get("role") else {})}
+            for x in lignes if x["nombre"]]
 
 
 def base(tmp_path: Path, nom: str = "juste", modifier=None) -> sqlite3.Connection:
@@ -142,6 +143,10 @@ TEMOINS = {
     "places_autre_campus": ("T-V3B-CAMPUS", ajouter(
         ("psup:26156", "ecole_places_2026", None, json.dumps(
             [{"n": 240, "page": 49, "colonne": "ast_2e_annee", "libelle": "Sèvres", "nombre": 30}])))),
+    # Le total « 1072, toutes voies confondues » d'emlyon (ligne 31) et ses parties, sans rôle : portes distinctes.
+    "total_et_parties": ("T-V3B-TOTAL", ajouter(
+        ("psup:26157", "ecole_places_2026", None, json.dumps(
+            [{k: v for k, v in e.items() if k != "role"} for e in _places(31, T["places"][31][0]["rncp"])])))),
     "tiers_par_siren": ("T-V3B-TIERS", ajouter(
         ("psup:26156", "ecole_delivre_par", None, "Le diplôme est délivré par CentraleSupélec."))),
     "taux_brut_seul": ("T-V3B-EMPLOI", remplacer(
@@ -242,4 +247,4 @@ def test_leviers_tous_temoins():
     """Chaque contrôle nommé a son levier, et chaque levier de base a son témoin fautif ici."""
     base_ = {v for k, v in C.LEVIERS.items() if k in C.CONTROLES}
     assert base_ == set(TEMOINS), base_ ^ set(TEMOINS)
-    assert len(C.LEVIERS) == 13          # 12 contrôles (T-V3B-CAMPUS, B528) et la garde de licence de la construction
+    assert len(C.LEVIERS) == 14          # 13 contrôles (T-V3B-CAMPUS, T-V3B-TOTAL) et la garde de licence de la construction
