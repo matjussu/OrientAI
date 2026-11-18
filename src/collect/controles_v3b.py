@@ -1,0 +1,315 @@
+"""V3b couche 1 : contrôles T-V3B de la BASE (CONCEPTION-couche-1.md, section 8 ; PLAN-construction-couche1.md, section 2).
+
+Écrits AVANT la construction (arbitrage de Jarvis du 18/11) : ce module n'est branché nulle part. La construction (C2)
+l'appellera depuis `base_etape_c.controler` ; d'ici là, sur la base servie, les contrôles de présence sont ROUGES
+(la donnée n'est pas là), et c'est le témoin qu'ils voient l'absence.
+
+Contrat de données que C2 doit produire (table `valeur`, session « - ») sur chaque fiche de la couche 1, fiche
+Parcoursup enrichie ou fiche neuve `univ:e…` :
+- `ecole_cle` (texte « AF|UAI », clé de `data/reference/v3b_actions.json`) ; `ecole_porte` sur les fiches neuves ;
+- `ecole_rncp`, `ecole_rncp_type`, `ecole_rncp_fin` (« JJ/MM/AAAA ») ; `ecole_valeur_diplome` (phrase D3 ou D4, puis la
+  partie « Mot officiel et date, à ne donner que si l'élève le demande : ... ») ;
+- `ecole_prix_total` (nombre), `ecole_prix` (nombre = moyenne par an arrondie D7, ou vide pour une fourchette ; texte) ;
+- `ecole_places_2026` (texte JSON : liste de {n, page, colonne, libelle, nombre} tirés de `v3b_places_2026.csv`) ;
+- `ecole_delivre_par` (texte, seulement pour un verdict `autre_ecole` de `v3b_tiers.csv`) ;
+- `ecole_devenir_12m` (texte JSON : part_emploi_sal_fr, part_poursuite, part_autre, diplomes, promo, uai, diplome, et
+  `mention` = MENTION_TOUS_CAMPUS dès que l'UAI de la ligne InserSup n'est pas celui du lieu : décision B523 de Matteo,
+  15724, option A).
+
+Leviers : `LEVIERS` nomme, pour chaque contrôle, le sabotage `ORIENTIA_SABOTAGE_C` que C2 devra câbler DANS la
+construction (règle 9 : on casse la propriété par un levier explicite et le contrôle doit rougir). Tant que C2 n'existe
+pas, les témoins positifs sont des bases fautives construites par les tests (`tests/test_controles_v3b.py`).
+Une preuve sur zéro élément échoue : sans aucune fiche de la couche 1, `controler` rend une faute.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import re
+import sqlite3
+from collections import defaultdict
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parents[2]
+REF = RACINE / "data/reference"
+TYPES_RECONNUS = {"Diplôme visé", "Diplôme visé grade de licence", "Diplôme visé grade de master",
+                  "Diplôme conférant le grade de Licence", "Diplôme conférant le grade de Master"}
+MARQUE_DEMANDE = "à ne donner que si l'élève le demande"
+MOTS_INTERDITS = re.compile(r"reconnue?s? par l['’]\s*[ée]tat|[ée]coles? reconnues?", re.I)
+RATTACHE = {"rattache_nomme", "rattache_probable"}
+NEUVE_PERMISE = {"aucune_fiche", "entree_en_cours_d_etudes"}
+DERNIERE_PROMO_NON_SALARIES = "2022"
+MENTION_TOUS_CAMPUS = "chiffres de l'école, tous campus confondus"
+
+LEVIERS = {
+    "T-V3B-RECO": "reco_sans_rncp",
+    "T-V3B-ECHEANCE": "echeance_affichee",
+    "T-V3B-RATTACHE": "rattache_par_lieu",
+    "T-V3B-DOUBLON": "doublon_neuve",
+    "T-V3B-MOTS": "mot_reconnue",
+    "T-V3B-PRIX": "prix_incoherent_garde",
+    "T-V3B-PLACES": "places_autre_ecole",
+    "T-V3B-TIERS": "tiers_par_siren",
+    "T-V3B-EMPLOI": "taux_brut_seul",
+    "T-V3B-BLOC": "bloc_melange",          # et bloc_sans_grade, bloc_master_porte (sorties d'outils, sorties_v3b.py)
+    "T-V3B-CANONIQUE": "construction_a_blanc",
+}
+
+
+def arrondi_d7(x: float) -> int:
+    pas = 1000 if x >= 10_000 else 100
+    return int(x / pas + 0.5) * pas
+
+
+def tables(ref: Path = REF) -> dict:
+    """Les tables relues et gelées (C1), indexées pour les contrôles."""
+    def csv_(nom):
+        with open(ref / nom, encoding="utf-8") as f:
+            return list(csv.DictReader(f, delimiter=";"))
+    actions = {x["cle"]: x for x in json.loads((ref / "v3b_actions.json").read_text(encoding="utf-8"))["lignes"]}
+    rat = {r["cle"]: r for r in csv_("v3b_rattachements.csv")}
+    places = defaultdict(list)
+    for r in csv_("v3b_places_2026.csv"):
+        places[int(r["n"])].append(r)
+    return {"actions": actions, "rattachements": rat, "tiers": {r["cle"]: r for r in csv_("v3b_tiers.csv")},
+            "places": places, "places_ecoles": {int(r["n"]): r for r in csv_("v3b_places_ecoles.csv")},
+            "insersup": json.loads((ref / "v3b_insersup.json").read_text(encoding="utf-8"))["couples"]}
+
+
+def fiches(con: sqlite3.Connection) -> dict[str, dict]:
+    """{id : {champ : (valeur_num, valeur_texte)}} des fiches qui portent un champ `ecole_*`."""
+    out: dict[str, dict] = defaultdict(dict)
+    for id_, champ, num, txt in con.execute(
+            "SELECT id, champ, valeur_num, valeur_texte FROM valeur WHERE champ LIKE 'ecole\\_%' ESCAPE '\\'"):
+        out[id_][champ] = (num, txt)
+    return dict(out)
+
+
+def _txt(f: dict, champ: str) -> str | None:
+    return f.get(champ, (None, None))[1]
+
+
+def _num(f: dict, champ: str):
+    return f.get(champ, (None, None))[0]
+
+
+def t_reco(con, t, fs, cles: set | None = None) -> list[str]:
+    """Toute valeur de diplôme vient d'un code RNCP de l'export daté (via la clé), de type visé ou grade, avec sa date
+    de fin ; et la donnée est LÀ : chaque fiche rattachée et chaque fiche neuve attendue porte son code."""
+    out = []
+    for id_, f in fs.items():
+        cle, code = _txt(f, "ecole_cle"), _txt(f, "ecole_rncp")
+        a = t["actions"].get(cle or "")
+        if not code or a is None or code != a["rncp"]:
+            out.append(f"{id_} : code RNCP {code!r} absent ou différent de celui de la clé {cle!r}")
+        elif _txt(f, "ecole_rncp_type") not in TYPES_RECONNUS or not _txt(f, "ecole_rncp_fin"):
+            out.append(f"{id_} : type RNCP ni visé ni grade, ou date de fin absente")
+    portees = {i for i, f in fs.items() if _txt(f, "ecole_rncp")}
+    for cle, r in t["rattachements"].items():
+        if cles is not None and cle not in cles:
+            continue
+        if r["statut"] in RATTACHE:
+            for fid in r["fiches"].split():
+                if fid not in portees:
+                    out.append(f"donnée absente : {fid} (rattachée à {cle}) ne porte pas de code RNCP")
+    neuves = {_txt(f, "ecole_cle") for i, f in fs.items() if i.startswith("univ:e")}
+    for cle, a in t["actions"].items():
+        if cles is not None and cle not in cles:
+            continue
+        if a["rattachement"] in NEUVE_PERMISE and cle not in neuves:
+            out.append(f"donnée absente : aucune fiche neuve pour {cle} ({a['rattachement']})")
+    return out
+
+
+def _formes_date(fin: str) -> list[str]:
+    j, m, a = fin.split("/")
+    mois = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre",
+            "novembre", "décembre"][int(m) - 1]
+    return [fin, f"{int(j)} {mois} {a}", f"{int(j)}er {mois} {a}" if j == "01" else f"{int(j)} {mois} {a}", f"{a}-{m}-{j}"]
+
+
+def t_echeance(con, t, fs) -> list[str]:
+    """D2 : la date de fin est en base ; dans le texte, elle n'apparaît qu'après la marque « à ne donner que si l'élève
+    le demande », jamais dans un autre champ ni avant la marque."""
+    out = []
+    for id_, f in fs.items():
+        fin = _txt(f, "ecole_rncp_fin")
+        if not fin:
+            out.append(f"{id_} : date de fin absente")
+            continue
+        formes = _formes_date(fin)
+        for champ, (_, txt) in f.items():
+            if not txt or champ in ("ecole_rncp_fin",):
+                continue
+            avant = txt.split(MARQUE_DEMANDE)[0] if champ == "ecole_valeur_diplome" else txt
+            if any(x in avant for x in formes):
+                out.append(f"{id_} : date de fin dite hors de la partie « si l'élève le demande » ({champ})")
+        if MARQUE_DEMANDE not in (_txt(f, "ecole_valeur_diplome") or ""):
+            out.append(f"{id_} : valeur du diplôme sans la partie « si l'élève le demande »")
+    return out
+
+
+def t_rattache(con, t, fs) -> list[str]:
+    """Rattachement par la table relue seulement ; une fiche Parcoursup, un diplôme."""
+    out = []
+    for id_, f in fs.items():
+        if id_.startswith("univ:"):
+            continue
+        cle = _txt(f, "ecole_cle")
+        r = t["rattachements"].get(cle or "")
+        if r is None or r["statut"] not in RATTACHE or id_ not in r["fiches"].split():
+            out.append(f"{id_} : enrichie par {cle!r}, que la table relue ne rattache pas à cette fiche")
+    deux = defaultdict(set)
+    for id_, cle, in con.execute("SELECT id, valeur_texte FROM valeur WHERE champ = 'ecole_cle'"):
+        deux[id_].add(cle)
+    out += [f"{i} : deux diplômes {sorted(v)}" for i, v in deux.items() if len(v) > 1]
+    return out
+
+
+def t_doublon(con, t, fs) -> list[str]:
+    """Aucune fiche neuve pour une ligne hors base, même action ou non départagée ; aucune au même lieu, même diplôme et
+    même porte qu'une fiche enrichie."""
+    out, enrichies = [], set()
+    for id_, f in fs.items():
+        if not id_.startswith("univ:"):
+            a = t["actions"].get(_txt(f, "ecole_cle") or "")
+            if a:
+                enrichies.add((a["uai"], a["rncp"], a["porte"]))
+    for id_, f in fs.items():
+        if not id_.startswith("univ:"):
+            continue
+        a = t["actions"].get(_txt(f, "ecole_cle") or "")
+        if a is None or a["rattachement"] not in NEUVE_PERMISE:
+            out.append(f"{id_} : fiche neuve pour une ligne « {a and a['rattachement']} »")
+        elif (a["uai"], a["rncp"], _txt(f, "ecole_porte") or a["porte"]) in enrichies:
+            out.append(f"{id_} : double une fiche enrichie (même lieu, diplôme, porte)")
+    return out
+
+
+def t_mots(con, t, fs) -> list[str]:
+    return [f"{i} : mot interdit dans {c}" for i, f in fs.items() for c, (_, txt) in f.items()
+            if txt and MOTS_INTERDITS.search(txt)]
+
+
+def t_prix(con, t, fs) -> list[str]:
+    """Moyenne = total de la source / durée, arrondie D7 ; fourchette sans moyenne ; prix écarté ou non publié : rien."""
+    out = []
+    for id_, f in fs.items():
+        a = t["actions"].get(_txt(f, "ecole_cle") or "")
+        if a is None:
+            continue
+        p, num, tot = a["prix"], _num(f, "ecole_prix"), _num(f, "ecole_prix_total")
+        if p["statut"] == "total":
+            if tot != p["total"] or num != arrondi_d7(p["total"] / p["duree"]):
+                out.append(f"{id_} : prix {tot}/{num} au lieu de {p['total']}/{arrondi_d7(p['total'] / p['duree'])}")
+        elif num is not None or tot is not None:
+            out.append(f"{id_} : prix chiffré alors que la source donne « {p['statut']} »")
+    return out
+
+
+def t_places(con, t, fs) -> list[str]:
+    """Chaque nombre cite sa ligne du PDF, la ligne porte le diplôme de la fiche, l'école de la ligne est celle du lieu
+    de la fiche (D5 : jamais prêtée à un lieu partenaire), le nombre est celui de la table relue."""
+    out = []
+    for id_, f in fs.items():
+        txt = _txt(f, "ecole_places_2026")
+        if not txt:
+            continue
+        a = t["actions"].get(_txt(f, "ecole_cle") or "")
+        for e in json.loads(txt):
+            lignes, ec = t["places"].get(int(e.get("n", -1)), []), t["places_ecoles"].get(int(e.get("n", -1)))
+            if not lignes or ec is None or lignes[0]["statut"] != "lie" or lignes[0]["rncp"] != _txt(f, "ecole_rncp"):
+                out.append(f"{id_} : ligne de places {e.get('n')} absente ou d'un autre diplôme")
+                continue
+            if a is None or not re.search(ec["motif_lieu"], a["lieu"]) or (
+                    ec["motif_commune"] and not re.match(ec["motif_commune"], a["commune"])):
+                out.append(f"{id_} : places de « {ec['ecole_programme'][:40]} » prêtées au lieu {a and a['lieu']!r}")
+            if not any(str(x["nombre"]) == str(e.get("nombre")) and x["porte_colonne"] == e.get("colonne")
+                       and x["page"] == str(e.get("page")) for x in lignes):
+                out.append(f"{id_} : nombre {e.get('nombre')} ({e.get('colonne')}) absent de la ligne {e.get('n')}")
+    return out
+
+
+def t_tiers(con, t, fs) -> list[str]:
+    """« Délivré par » seulement depuis la table relue, verdict `autre_ecole`."""
+    out = []
+    for id_, f in fs.items():
+        cle, dit = _txt(f, "ecole_cle"), _txt(f, "ecole_delivre_par")
+        v = t["tiers"].get(cle or "")
+        if dit and (v is None or v["verdict"] != "autre_ecole" or v["delivre_par"] not in dit):
+            out.append(f"{id_} : « délivré par » sans verdict relu autre_ecole")
+        if not dit and v is not None and v["verdict"] == "autre_ecole" and not id_.startswith("psup"):
+            out.append(f"{id_} : diplôme d'une autre école ({v['delivre_par']}) sans la phrase")
+    return out
+
+
+def t_emploi(con, t, fs) -> list[str]:
+    """Trois parts qui font 100, jamais le taux brut seul ; aucun taux non salarié après la dernière base des
+    non-salariés ; couple InserSup de la table relue ; B523 (option A) : l'UAI InserSup différent de celui du lieu
+    exige la mention « tous campus confondus » ; jamais l'emploi d'une autre école sur un lieu partenaire (D6)."""
+    out = []
+    for id_, f in fs.items():
+        txt = _txt(f, "ecole_devenir_12m")
+        if not txt:
+            continue
+        d = json.loads(txt)
+        cle = _txt(f, "ecole_cle")
+        r, v = t["rattachements"].get(cle or ""), t["tiers"].get(cle or "")
+        parts = [d.get("part_emploi_sal_fr"), d.get("part_poursuite"), d.get("part_autre")]
+        if None in parts or abs(sum(parts) - 100) > 0.5:
+            out.append(f"{id_} : les trois parts ne font pas 100 ({parts})")
+        if "taux_brut_sortants" in d:
+            out.append(f"{id_} : taux brut exposé")
+        if d.get("taux_non_salarie") is not None and max(d.get("promo") or ["9999"]) > DERNIERE_PROMO_NON_SALARIES:
+            out.append(f"{id_} : taux non salarié pour une promotion sans base des non-salariés")
+        if r is None or (d.get("uai"), d.get("diplome")) != (r["insersup_uai"], r["insersup_diplome"]):
+            out.append(f"{id_} : couple InserSup hors de la table relue")
+        elif d.get("uai") != r["uai"] and d.get("mention") != MENTION_TOUS_CAMPUS:
+            out.append(f"{id_} : chiffres d'un autre UAI que le lieu sans « {MENTION_TOUS_CAMPUS} » (B523)")
+        if v is not None and v["verdict"] == "autre_ecole":
+            out.append(f"{id_} : emploi d'une autre école affiché sur un lieu partenaire (D6)")
+    return out
+
+
+def canonique(avant: sqlite3.Connection, apres: sqlite3.Connection) -> list[str]:
+    """Témoin canonique : la base construite, privée des lignes de la couche 1 (fiches `univ:e…`, champs `ecole_*`),
+    est celle d'avant, table par table. À jouer sur une construction à blanc (levier `construction_a_blanc`)."""
+    out = []
+    noms = [r[0] for r in avant.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")]
+    for nom in noms:
+        cols = [c[1] for c in avant.execute(f"PRAGMA table_info({nom})")]
+        filtre = ""
+        if "id" in cols:
+            filtre = " WHERE id NOT LIKE 'univ:e%'"
+        if nom == "valeur":
+            filtre += " AND champ NOT LIKE 'ecole\\_%' ESCAPE '\\'" if filtre else ""
+        q = f"SELECT * FROM {nom}{filtre} ORDER BY 1, 2" if len(cols) > 1 else f"SELECT * FROM {nom}{filtre} ORDER BY 1"
+        try:
+            a, b = avant.execute(q).fetchall(), apres.execute(q).fetchall()
+        except sqlite3.OperationalError as e:
+            out.append(f"{nom} : {e}")
+            continue
+        if a != b:
+            out.append(f"{nom} : {len(a)} lignes avant, {len(b)} après hors couche 1, contenus différents")
+    return out
+
+
+CONTROLES = {"T-V3B-RECO": t_reco, "T-V3B-ECHEANCE": t_echeance, "T-V3B-RATTACHE": t_rattache,
+             "T-V3B-DOUBLON": t_doublon, "T-V3B-MOTS": t_mots, "T-V3B-PRIX": t_prix, "T-V3B-PLACES": t_places,
+             "T-V3B-TIERS": t_tiers, "T-V3B-EMPLOI": t_emploi}
+
+
+def controler(con: sqlite3.Connection, t: dict | None = None, cles: set | None = None) -> dict[str, list]:
+    """{contrôle : fautes} ; vide = vert. Sans aucune fiche de la couche 1, faute (une preuve sur zéro élément échoue).
+    `cles` restreint le contrôle de présence à un sous-ensemble des lignes (bases témoins des tests) ; sur une vraie
+    construction, il reste à None : toutes les lignes."""
+    t = t or tables()
+    fs = fiches(con)
+    out = {}
+    if not fs:
+        out["T-V3B-PRESENCE"] = ["aucune fiche de la couche 1 dans la base (donnée absente)"]
+    for nom, f in CONTROLES.items():
+        fautes = f(con, t, fs, cles) if nom == "T-V3B-RECO" else f(con, t, fs)
+        if fautes:
+            out[nom] = fautes
+    return out
