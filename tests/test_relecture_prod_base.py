@@ -351,3 +351,18 @@ def test_m2_falsification():
     for t in (test_m2_page_non_relevee_reprend_l_open_data, test_m2_master_non_releve_reprend_l_open_data):
         with pytest.raises((AssertionError, KeyError)):
             t(sabotage="repli_open_data_ignore")
+
+
+# ── M12a : un double diplôme n'est pas relié par sa filière au diplôme simple ─────────────────────────────────────────
+def test_m12a_double_hors_correspondance():
+    from src.collect.graphe_metiers import double_hors_correspondance as d
+    assert d("Double diplôme Sciences Po - Hong Kong University")
+    assert d("Sciences Po - Grade Licence - Double diplôme Sciences Po (Europe-Asia programme)")
+    assert d("Double licence - Droit / Philosophie")
+    assert not d("Sciences Po - Bachelor de Sciences Po") and not d(None)
+
+
+def test_m12a_falsification(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_SOCLE", "metier_double_relie_au_simple")
+    with pytest.raises(AssertionError):
+        test_m12a_double_hors_correspondance()
