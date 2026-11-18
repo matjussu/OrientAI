@@ -142,3 +142,37 @@ def test_comparer_un_seul_prix(outils, monkeypatch):
     assert "8950" not in t.replace(" ", "") and "voir le prix de l'école ci-dessous" in t
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "prix_double")       # levier : le coût de la base revient
     assert "8950" in jouer(outils, "comparer", {"ids": ["psup:23905", "psup:26156"]}).texte.replace(" ", "")
+
+
+@avec_base
+def test_borne_de_cout_lit_le_prix_de_l_ecole(outils, monkeypatch):
+    """C1 (relecture d'affichage du 18/11, E-02) : dans la borne de coût d'une recherche, une fiche d'école compte par son
+    prix annuel d'école, jamais par le coût de la base ; une école sans prix annuel est dite hors du compte."""
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    r = outils.executer("chercher_formations", json.dumps({"communes": ["Paris"]}), __import__(
+        "src.v2.pipeline", fromlist=["EtatConversation"]).EtatConversation())
+    fiches_ecole = [v for v in r.valeurs if v["id"] in outils.ecole_val and v["cle"].startswith("cout.")]
+    assert fiches_ecole == [] and "pour une école, son prix moyen par an" in r.texte
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "borne_cout_base")
+    r = jouer(outils, "chercher_formations", {"communes": ["Paris"]})
+    assert "pour une école, son prix moyen par an" not in r.texte
+
+
+@avec_base
+def test_prix_des_listes_dit_son_unite(outils, monkeypatch):
+    from src.eval.couverture import sorties_v3b as S
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    t = jouer(outils, "chercher_formations", {"communes": ["Lyon"]}).texte
+    assert "prix par an : " in t and S.prix_unite(t) == []
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "prix_unite_apres")
+    assert S.prix_unite(jouer(outils, "chercher_formations", {"communes": ["Lyon"]}).texte)
+
+
+@avec_base
+def test_insertion_generique_absente_a_cote_du_devenir(outils, monkeypatch):
+    """S-12 : psup:47629 (EGC Guadeloupe) porte le devenir InserSup de l'école ; pas de « non disponible » à côté."""
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    t = jouer(outils, "lire_fiche", {"id": "psup:47629"}).texte
+    assert "Que deviennent les diplômés" in t and "Insertion professionnelle : non disponible" not in t
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "insertion_double")
+    assert "Insertion professionnelle : non disponible" in jouer(outils, "lire_fiche", {"id": "psup:47629"}).texte

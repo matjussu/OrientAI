@@ -91,7 +91,7 @@ def bloc(avant: str, apres: str, types: dict[str, str], portes: dict[str, str], 
             out.append(f"{i} dans le bloc sans le grade ({types.get(i)})")
         if niveau == "master" and portes.get(i) not in ("M1", "M2"):
             out.append(f"{i} dans le bloc master avec la porte {portes.get(i)}")
-        if "prix :" not in l:
+        if not re.search(r"\bprix\b[^:|;]*:", l):
             out.append(f"{i} sans prix ni « à lire sur la fiche »")
     return out
 
@@ -117,9 +117,29 @@ def epreuves(texte: str) -> list[str]:
 
 
 def portee(texte: str, toute_ecole: bool) -> list[str]:
-    """Des places données à plusieurs lieux de l'école disent qu'elles valent pour toute l'école."""
-    return [f"places pour toute l'école sans le dire : {l[:80]}" for l in texte.splitlines()
-            if toute_ecole and l.startswith("Places offertes en 2026") and "pour toute l'école" not in l]
+    """Des places données à plusieurs lieux de l'école disent qu'elles sont celles du programme, tous campus confondus
+    (relecture d'affichage du 18/11, E-01 : « pour toute l'école » se lisait « toutes les places de l'école »)."""
+    return [f"places du programme sans « tous campus » : {l[:80]}" for l in texte.splitlines()
+            if toute_ecole and l.startswith("Places offertes en 2026") and "tous campus de l'école confondus" not in l]
+
+
+def prix_unite(texte: str) -> list[str]:
+    """E-09 : dans une liste, un prix dit son unité avant le nombre (par an, du cursus, de la 1re année)."""
+    return [f"prix sans son unité d'abord : {l[:80]}" for l in texte.splitlines()
+            if re.search(r"prix : (environ|entre|\d)", l)]
+
+
+def titres_annee(texte: str) -> list[str]:
+    """E-03 : une admission sur titres dit l'année du programme, jamais « en cours de cursus »."""
+    return [f"admission sur titres glosée « en cours de cursus » : {l[:80]}" for l in texte.splitlines()
+            if "en cours de cursus" in l]
+
+
+def parcoursup_distinct(texte: str) -> list[str]:
+    """E-01 (S-25) : sur une fiche Parcoursup, les places du programme se distinguent des places Parcoursup."""
+    from src.eval.couverture.rendu_v3b import PAS_PARCOURSUP
+    return [f"places du programme sans la distinction Parcoursup : {l[:80]}" for l in texte.splitlines()
+            if l.startswith("Places offertes en 2026") and PAS_PARCOURSUP not in l]
 
 
 def egalite(texte: str, avec_egalite: bool) -> list[str]:

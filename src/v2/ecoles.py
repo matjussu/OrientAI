@@ -60,7 +60,7 @@ def charger(o, con) -> None:
     o.ecole_val = {}
     for fid, champ, num, txt in con.execute(
             "SELECT id, champ, valeur_num, valeur_texte FROM valeur WHERE champ IN ('ecole_cle', 'ecole_rncp_type', "
-            "'ecole_prix', 'ecole_porte', 'ecole_places_2026')"):
+            "'ecole_prix', 'ecole_prix_total', 'ecole_porte', 'ecole_places_2026', 'ecole_entree')"):
         o.ecole_val.setdefault(fid, {})[champ] = (num, txt)
     o.concours, o.concours_alias = {}, {}
     try:
@@ -74,13 +74,24 @@ def charger(o, con) -> None:
 
 # ── Listes ────────────────────────────────────────────────────────────────────────────────────
 def prix_court(v: dict) -> str:
+    """Prix d'une ligne de liste, l'unité d'abord (relecture d'affichage du 18/11, E-09 : « entre 28 750 et 40 800 euros
+    pour le cursus » à côté d'« environ 20 000 euros par an » inversait l'ordre des prix ; une fourchette n'a pas de
+    moyenne, D7). Levier `prix_unite_apres` : la forme d'avant."""
     num, txt = v.get("ecole_prix", (None, None))
+    avant = _sab() == "prix_unite_apres"
     if num is not None and txt and "1re année" in txt:
-        return f"prix : {_euros(num)} euros la 1re année"
+        return f"prix : {_euros(num)} euros la 1re année" if avant else f"prix de la 1re année : {_euros(num)} euros"
     if num is not None:
-        return f"prix : environ {_euros(num)} euros par an"
+        return f"prix : environ {_euros(num)} euros par an" if avant else f"prix par an : environ {_euros(num)} euros"
     if txt and txt.startswith("entre"):
-        return "prix : " + re.sub(r"\s*\(selon l'Onisep[^)]*\)", "", txt)
+        fourchette = re.sub(r"\s*\(selon l'Onisep[^)]*\)", "", txt)
+        if avant:
+            return "prix : " + fourchette
+        m = re.search(r"entre ([\d ]+) et ([\d ]+) euros", fourchette)
+        d = re.search(r"pour (\d+) ans?\b", (v.get("ecole_entree") or (None, None))[1] or "")
+        duree = f" ({d.group(1)} an{'s' if d.group(1) != '1' else ''})" if d else ""
+        return (f"prix du cursus{duree} : entre {m.group(1).strip()} et {m.group(2).strip()} euros, selon le parcours"
+                if m else "prix du cursus : " + fourchette)
     return "prix : à lire sur la fiche"
 
 
@@ -239,6 +250,15 @@ def bloc_d4(o, r, p, commun: dict, niveau: str):
 
 
 # ── Fiche ─────────────────────────────────────────────────────────────────────────────────────
+def devenir_ecole(o, fid: str) -> bool:
+    """S-12 de la relecture d'affichage (18/11) : la fiche porte « Que deviennent les diplômés » (InserSup de l'école),
+    donc une absence générique d'insertion (« non disponible : aucune source… ») la contredirait. Levier
+    `insertion_double` : les deux sortent."""
+    return _sab() != "insertion_double" and o.base.con.execute(
+        "SELECT 1 FROM valeur WHERE id = ? AND champ = 'ecole_devenir_12m' AND statut = 'disponible'", (fid,)).fetchone() \
+        is not None
+
+
 def prix_ecole(o, fid: str) -> bool:
     """R1 du prix (Jarvis, 18/11) : la fiche porte un prix de la couche 1 (nombre ou fourchette), donc c'est lui seul qui
     sort ; le coût Onisep de la base (`cout.*`) est retiré du rendu. Levier `prix_double` : les deux sortent."""
@@ -298,7 +318,7 @@ def lignes_ecole(o, fiche: dict) -> tuple[list[str], list[dict]]:
                             "libelle": "Prix du cursus (selon l'Onisep)"})
     if txt("ecole_places_2026"):
         pl = json.loads(txt("ecole_places_2026"))
-        lignes.append("- " + R.ligne_places(pl))
+        lignes.append("- " + R.ligne_places(pl, parcoursup=fiche["formation"]["espace"] in ("psup", "psup_app")))
         structurees += [{"valeur": float(x["nombre"]), "unite": "places", "id": fid, "cle": "ecole_places_2026",
                          "source_id": (v.get("ecole_places_2026") or (0, 0, None))[2],
                          "libelle": f"Places 2026, {x.get('libelle') or x.get('colonne')}"}

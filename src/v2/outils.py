@@ -144,7 +144,8 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              "sante_places_voie_seule", "sante_las_somme_seule", "cs_par_lien_seul", "lieu_compose", "sante_parts_sans_ecart", "non_selective_sans_definition", "sante_point6_pass_seul", "sante_phrases_avant",
              # V3b couche 1, C3 (src/v2/ecoles.py) : écoles privées et concours communs.
              "jointure_ecole_eteinte", "bloc_melange", "bloc_sans_grade", "bloc_master_porte", "mot_reconnue",
-             "echeance_affichee", "concours_ignores", "prix_double",
+             "echeance_affichee", "concours_ignores", "prix_double", "titres_cours_de_cursus",
+             "places_parcoursup_confondues", "borne_cout_base", "prix_unite_apres", "insertion_double",
              "sante_arrondi_flottant",
              # B72 (ordre 2026-10-13-0836) : mots de discipline ignorés ; littéral non départagé avant l'enrichissement.
              "enrichissement_ignore", "litteral_apres",
@@ -1635,6 +1636,13 @@ class Outils:
             lib_ens = lib
             champs = (champ,) + (("cout.droits_inscription_eur",) if champ == "cout.scolarite_annuel_eur"
                                  and sabotage() != "cout_borne_scolarite_seule" else ())
+            # V3b, relecture d'affichage du 18/11 (E-02, C1 de Jarvis) : une fiche d'école n'a qu'un prix, celui de sa
+            # fiche type (R1) ; la borne lisait le coût de la base (psup:35963 : 14 200 dans la borne, 9 500 sur sa
+            # ligne). Son prix annuel d'école compte ; une école sans prix annuel (fourchette du cursus, non publié) sort
+            # du compte, et la phrase dit combien. Levier `borne_cout_base` : la borne d'avant.
+            ecoles_prix = champ == "cout.scolarite_annuel_eur" and sabotage() != "borne_cout_base"
+            if ecoles_prix:
+                champs = champs + ("ecole_prix",)
             lus = []
             for i in range(0, len(ids), 900):
                 lot = ids[i:i + 900]
@@ -1643,21 +1651,32 @@ class Outils:
                     f"AND statut = 'disponible' AND valeur_num IS NOT NULL AND (? IS NULL OR session = ?) "
                     f"AND id IN ({','.join('?' * len(lot))})",
                     (*champs, session, session, *lot)).fetchall()
+            hors_ecoles = 0
             if len(champs) > 1:
                 par_id: dict[str, tuple] = {}
-                for x in lus:       # les frais de scolarité de la fiche passent avant ses droits d'inscription
-                    if x[0] not in par_id or x[3] == champ:
+                # Le prix de l'école passe avant les frais de scolarité, qui passent avant les droits d'inscription.
+                rang = {"ecole_prix": 0, champ: 1}
+                for x in lus:
+                    if x[0] not in par_id or rang.get(x[3], 2) < rang.get(par_id[x[0]][3], 2):
                         par_id[x[0]] = x
+                if ecoles_prix:
+                    ecoles = [i for i in ids if i in getattr(self, "ecole_val", {})]
+                    for i in ecoles:
+                        if i in par_id and par_id[i][3] != "ecole_prix":
+                            del par_id[i]          # R1 : jamais le coût de la base pour une école
+                    hors_ecoles = sum(1 for i in ecoles if i not in par_id)
                 lus = list(par_id.values())
                 lib_ens = "coût annuel (frais de scolarité, ou à défaut droits d'inscription ; fourchettes sans " \
-                          "période non comptées)"
+                          "période non comptées" + ("; pour une école, son prix moyen par an" if ecoles_prix else "") + ")"
             if len({x[0] for x in lus}) < 2:
                 continue
             bas, haut = min(lus, key=lambda x: (x[1], x[0])), max(lus, key=lambda x: (x[1], x[0]))
             n = len({x[0] for x in lus})
             portee = f"ensemble : sur les {len(ids)} formations de cette recherche, {n} renseignées"
+            hors = (f" ; {hors_ecoles} école{'s' if hors_ecoles > 1 else ''} sans prix annuel publié (fourchette du "
+                    f"cursus ou non publié), hors du compte" if hors_ecoles else "")
             morceaux.append(f"{lib_ens} de {_fr(bas[1])} {symbole} [{bas[0]}]{self._marque_borne(bas[0])} à "
-                            f"{_fr(haut[1])} {symbole} [{haut[0]}]{self._marque_borne(haut[0])} ({n} renseignées)")
+                            f"{_fr(haut[1])} {symbole} [{haut[0]}]{self._marque_borne(haut[0])} ({n} renseignées{hors})")
             cle = champ if session is None else f"{champ}@{session}"
             for borne, x in (("min", bas), ("max", haut)):
                 libelle = f"{lib[0].upper()}{lib[1:]}, {'minimum' if borne == 'min' else 'maximum'} sur les {len(ids)} formations de cette recherche"
@@ -2288,6 +2307,10 @@ class Outils:
             # R1 (Jarvis, 18/11) : une fiche d'école n'affiche qu'un prix, celui de sa fiche type ; le coût Onisep de la
             # base (`cout.*`, 52 fiches, mesure du 18/11) sort du rendu et du compte des autres chiffres.
             tout = {k: v for k, v in tout.items() if not notion(k).startswith("cout")}
+        if ec.devenir_ecole(self, fiche["formation"]["id"]):
+            # S-12 (relecture d'affichage du 18/11) : l'absence générique d'insertion ne sort pas à côté du devenir des
+            # diplômés de l'école ; un chiffre d'insertion disponible, lui, reste.
+            tout = {k: v for k, v in tout.items() if not (notion(k) == "insertion" and v["statut"] != "disponible")}
         gardees = tout if detail else {k: v for k, v in tout.items() if notion(k) in _essentiel()}
         sources: list[str] = []
         l_ecole, v_ecole = ec.lignes_ecole(self, fiche)

@@ -17,7 +17,7 @@ Règles, chacune avec sa source :
   pas » ; à 50 % ou plus d'autre situation, « La source ne suit pas plus de la moitié des diplômés : ces chiffres disent
   peu de leur emploi réel » ; salaire avec sa promotion, sinon « non publié pour ce diplôme ».
 Leviers (règle 9), `ORIENTIA_SABOTAGE_V2` : `emploi_sans_moitie`, `places_sans_epreuves`, `places_portee_tue_rendu`,
-`egalite_additionnee` ; les contrôles de `sorties_v3b.py` doivent rougir.
+`egalite_additionnee`, `titres_cours_de_cursus`, `places_parcoursup_confondues` ; les contrôles de `sorties_v3b.py` doivent rougir.
 """
 from __future__ import annotations
 
@@ -29,8 +29,15 @@ COMMUNS = [(r"\bBCE\b", "BCE"), (r"(?i)\becricome\b", "Ecricome"), (r"(?i)\bs[é
            (r"(?i)\bpasserelle\b", "Passerelle"), (r"(?i)\bacc[eè]s\b", "ACCÈS"), (r"\bEGC\b", "EGC")]
 MOITIE = "La source ne suit pas plus de la moitié des diplômés : ces chiffres disent peu de leur emploi réel."
 EPREUVES = "Claire ne connaît ni les épreuves ni les dates"
-TOUTE_ECOLE = "Places valables pour toute l'école (campus non précisé)."
-TOUTE_ECOLE_AUTRES = "Autres places valables pour toute l'école (campus non précisé)."
+# Relecture d'affichage du 18/11 (E-01, arbitrage de Jarvis) : « pour toute l'école » se lisait « toutes les places de
+# l'école » sur la fiche d'UN diplôme (Rennes : 500 et 350, lignes 182 et 184 du document, deux programmes). Chaque ligne
+# du document est un programme ; mesure du même jour, 70 lignes sur 197 posées sur des fiches de plusieurs communes, toutes
+# d'une même école ou d'un même réseau nommé par la ligne (D5 tenu).
+TOUTE_ECOLE = "Places de ce programme, tous campus de l'école confondus (le document ne précise pas le campus)."
+TOUTE_ECOLE_AUTRES = "Autres places de ce programme, tous campus de l'école confondus (le document ne précise pas le campus)."
+# Fiche Parcoursup enrichie : sa ligne « Places » nationale est celle de la formation dans cette ville (E-01, S-25).
+PAS_PARCOURSUP = ("Ce ne sont pas les places Parcoursup de cette formation dans cette ville, données plus haut sur la "
+                  "fiche.")
 NON_ADDITIONNE = "le document ne dit pas si elles s'ajoutent à la voie principale"
 
 
@@ -58,12 +65,32 @@ EXPLICATION_TITRES = ("admission sur titres : entrée en cours de cursus avec un
                       "pas lequel, sauf quand l'école le précise")
 
 
-def porte(p: dict) -> str:
+def niveau(col: str, debut: int | None, sortie: int | None) -> str:
+    """Relecture d'affichage du 18/11 (E-03, arbitrage de Jarvis). L'en-tête des annexes 2 à 5 du document dit « Nb de
+    places en 1ère / 2ème / 3ème / 4ème année » sous « Admissions sur titres » : l'année DU PROGRAMME (relu le 18/11 dans
+    `textes/annexes/places_2026.txt`, lignes 56 à 60, 216 à 223, 1271 à 1277, 1550 à 1556). Le niveau d'entrée de l'année
+    k est début + k - 1 (`debut_programme`, `sortie_programme` posés à la construction, ecoles_v3b.programme) ; sans
+    eux, ou si l'on entrerait à la sortie ou au-delà (3 cas le 18/11), la fiche dit que le document ne le précise pas.
+    Levier `titres_cours_de_cursus` : la glose d'avant."""
+    k = int(ANNEE[col][0])
+    if debut is None or sortie is None or debut + k - 1 >= sortie:
+        return f"{ANNEE[col]} année du programme (le document ne dit pas à quel niveau d'études elle correspond)"
+    b = debut + k - 1
+    return f"{ANNEE[col]} année du programme (entrée après {'le bac' if b == 0 else f'un bac+{b}'})"
+
+
+def _titre_sab() -> bool:
+    return _sab() == "titres_cours_de_cursus"
+
+
+def porte(p: dict, entree: int | None = None, duree: int | None = None) -> str:
     lib, col, n = _lib(p), p.get("colonne"), p["nombre"]
     if col in ANNEE:
-        voie = f"admission sur titres en {ANNEE[col]} année"
-        if p.get("annexe") != 2:
-            voie += " (entrée en cours de cursus par un concours de l'école)"
+        if _titre_sab():
+            voie = f"admission sur titres en {ANNEE[col]} année" + (
+                " (entrée en cours de cursus par un concours de l'école)" if p.get("annexe") != 2 else "")
+        else:
+            voie = f"admission sur titres en {niveau(col, entree, duree)}"
         return f"{lib}, {voie} : {n} places" if lib else f"{voie} : {n} places"
     if col == "prepa":
         return f"après une prépa, {lib or 'voie principale'} : {n} places"
@@ -72,27 +99,29 @@ def porte(p: dict) -> str:
     return f"{lib or 'voie principale'} : {n} places"
 
 
-def titres(parts: list[dict]) -> list[str]:
+def titres(parts: list[dict], entree: int | None = None, duree: int | None = None) -> list[str]:
     """Admissions sur titres : la phrase une seule fois par groupe, puis les nombres par année (revue, Jarvis, 18/11 :
     messages sous 4 000 caractères). Annexes 3 à 5 : « (entrée en cours de cursus par un concours de l'école) » ;
     annexe 2 : la case nomme la banque, la phrase ne dit pas « de l'école »."""
     out = []
-    for groupe, tete in ((lambda p: p.get("annexe") != 2,
-                          "admission sur titres (entrée en cours de cursus par un concours de l'école) : "),
+    an = (lambda c: f"{ANNEE[c]} année") if _titre_sab() else (lambda c: niveau(c, entree, duree))  # noqa: E731
+    propre = ("admission sur titres (entrée en cours de cursus par un concours de l'école) : " if _titre_sab()
+              else "admission sur titres (concours propre de l'école) : ")
+    for groupe, tete in ((lambda p: p.get("annexe") != 2, propre),
                          (lambda p: p.get("annexe") == 2, "admission sur titres : ")):
         cp = [p for p in parts if p.get("colonne") in ANNEE and groupe(p)]
-        if cp and tete.startswith("admission sur titres (entrée"):
+        if cp and tete == propre:
             # Le nombre d'abord, la précision de l'école entre parenthèses : « Internationaux, 75, 50 » se lisait comme
             # si « Internationaux » valait pour toute la suite (revue 3).
-            out.append(tete + ", ".join(f"{p['nombre']}{' places' if k == 0 else ''} en {ANNEE[p['colonne']]} année"
+            out.append(tete + ", ".join(f"{p['nombre']}{' places' if k == 0 else ''} en {an(p['colonne'])}"
                                         + (f" ({_lib(p)})" if _lib(p) else "") for k, p in enumerate(cp)))
         elif cp:
-            out.append(tete + " ; ".join(f"{_lib(p) or 'sans nom'} : {p['nombre']} places en {ANNEE[p['colonne']]} année"
+            out.append(tete + " ; ".join(f"{_lib(p) or 'sans nom'} : {p['nombre']} places en {an(p['colonne'])}"
                                          for p in cp))
-    return out + [porte(p) for p in parts if p.get("colonne") not in ANNEE]
+    return out + [porte(p, entree, duree) for p in parts if p.get("colonne") not in ANNEE]
 
 
-def _bloc_total(tot: dict, parts: list[dict], ecrit: bool) -> str:
+def _bloc_total(tot: dict, parts: list[dict], ecrit: bool, entree=None, duree=None) -> str:
     campus = [p for p in parts if p.get("campus")]
     if not ecrit and campus:
         # ISC Paris (ligne 162, décidée) : places du concours pour les campus, dont celles de ce campus (Jarvis, 18/11).
@@ -100,14 +129,21 @@ def _bloc_total(tot: dict, parts: list[dict], ecrit: bool) -> str:
                 + ", ".join(f"{p['nombre']} à {p['campus']}" for p in campus))
     if ecrit:
         return (f"{tot['nombre']} places en tout, toutes voies confondues ({_lib(tot)}), dont " +
-                " ; ".join(titres(parts)))
+                " ; ".join(titres(parts, entree, duree)))
     if _sab() == "egalite_additionnee":
-        return "; ".join([porte(tot)] + [porte(p) for p in parts])
-    return (f"{porte(tot)} ; " + " ; ".join(titres(parts))
-            + f" ({NON_ADDITIONNE} ; leur somme fait aussi {tot['nombre']})")
+        return "; ".join([porte(tot, entree, duree)] + [porte(p, entree, duree) for p in parts])
+    # Une seule partie (S-21, Kedge : 530 et 530) : « leur somme » ne se dit pas d'un seul nombre.
+    meme = "le même nombre" if len(parts) == 1 else f"leur somme fait aussi {tot['nombre']}"
+    return (f"{porte(tot, entree, duree)} ; " + " ; ".join(titres(parts, entree, duree))
+            + f" ({NON_ADDITIONNE} ; {meme})")
 
 
-def ligne_places(places: list[dict], max_voies: int | None = None) -> str | None:
+def ligne_places(places: list[dict], max_voies: int | None = None, entree: int | None = None,
+                 duree: int | None = None, parcoursup: bool = False) -> str | None:
+    """`entree`, `duree` : début et sortie du programme ; lus par défaut dans les entrées (`debut_programme`,
+    `sortie_programme`). `parcoursup` : la fiche porte aussi des places Parcoursup (A)."""
+    if entree is None and places:
+        entree, duree = places[0].get("debut_programme"), places[0].get("sortie_programme")
     if not places:
         return None
     if any(p.get("incoherent") for p in places):
@@ -117,7 +153,7 @@ def ligne_places(places: list[dict], max_voies: int | None = None) -> str | None
     for t in tot:
         ecrit = t["role"] == "total"
         parts = [p for p in places if p.get("role") == ("partie" if ecrit else "egalite_partie")]
-        morceaux.append(_bloc_total(t, parts, ecrit))
+        morceaux.append(_bloc_total(t, parts, ecrit, entree, duree))
     autres = [p for p in places if not p.get("role") and not p.get("non_communique")]
     if max_voies is not None and len(autres) > max_voies:
         # Revue (Jarvis, 18/11) : les plus grosses voies, la liste complète reste dans la fiche.
@@ -125,17 +161,21 @@ def ligne_places(places: list[dict], max_voies: int | None = None) -> str | None
         garde = sorted(autres, key=lambda p: -p["nombre"])[:max_voies]
         autres = [p for p in autres if p in garde]
         principales = [p for p in autres if p.get("colonne") not in ANNEE]
-        morceaux += [porte(p) for p in principales] + titres([p for p in autres if p not in principales])
+        morceaux += [porte(p, entree, duree) for p in principales] + titres(
+            [p for p in autres if p not in principales], entree, duree)
         morceaux.append(f"et {reste} autre{'s' if reste > 1 else ''} voie{'s' if reste > 1 else ''}")
     else:
         principales = [p for p in autres if p.get("colonne") not in ANNEE]
-        morceaux += [porte(p) for p in principales] + titres([p for p in autres if p not in principales])
+        morceaux += [porte(p, entree, duree) for p in principales] + titres(
+            [p for p in autres if p not in principales], entree, duree)
     nc = [ANNEE.get(p["colonne"], "") for p in places if p.get("non_communique")]
     if nc:
         morceaux.append("l'école ne communique pas les places en " + " et ".join(f"{x} année" for x in nc if x))
     texte = "Places offertes en 2026 (ministère) : " + " ; ".join(morceaux) + "."
     if any(p.get("toute_ecole") for p in places) and _sab() != "places_portee_tue_rendu":
         texte += " " + (TOUTE_ECOLE_AUTRES if any(p.get("campus") for p in places) else TOUTE_ECOLE)
+    if parcoursup and _sab() != "places_parcoursup_confondues":
+        texte += " " + PAS_PARCOURSUP
     communs = sorted({nom for p in places for motif, nom in COMMUNS if re.search(motif, _lib(p))})
     if _sab() != "places_sans_epreuves":
         par = f" ou le concours commun {', '.join(communs)}" if communs else ""
