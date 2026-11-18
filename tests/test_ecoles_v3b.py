@@ -154,3 +154,66 @@ def test_incoherent_temoin_sans_nombre(monkeypatch):
     assert "T-V3B-INCOHERENT" not in C.controler(con, t)
     txt = [x for (x,) in con.execute("SELECT valeur_texte FROM valeur WHERE champ = 'ecole_places_2026'")]
     assert any('"incoherent": true' in x for x in txt)
+
+
+# ── Branchement dans base_etape_c (rejeu sur la PR B de Claudette 1, 46764645) ──────────────────────────────────────
+
+def _premiere_neuve_metropole() -> tuple[str, dict]:
+    for cle, a in sorted(T["actions"].items()):
+        cp = (a["geo"]["code_postal"] or "").strip()
+        if a["rattachement"] in E.NEUVES and a["geo"]["lat"] is not None and cp[:2] not in ("20", "97", "98"):
+            return cle, a
+    raise AssertionError("aucune fiche neuve en métropole avec coordonnées : le témoin porterait sur zéro élément")
+
+
+@pytest.mark.parametrize("decalage_lon, levier, attendu", [
+    (1.0, None, "a_verifier"),                      # environ 75 km : M16 marque le lieu
+    (1.0, "lieu_incoherent_ignore", "formation"),   # levier M16 de la base : la règle n'est plus passée, il doit le voir
+    (0.0, None, "formation"),                       # point sur sa commune : rien n'est marqué
+])
+def test_m16_passe_aux_fiches_neuves(monkeypatch, decalage_lon, levier, attendu):
+    """La règle M16 de la PR B ne vit qu'à la création des lieux Parcoursup (`Constructeur`) : les lieux neufs de la
+    couche 1 la passent dans le module, avec le même seuil et le même levier."""
+    cle, a = _premiere_neuve_metropole()
+    cp = a["geo"]["code_postal"].strip()
+    communes = [{"code_insee": "99999", "nom": a["commune"], "code_departement": cp[:2]}]
+    centres = {"99999": {"centre": {"coordinates": [a["geo"]["lon"] + decalage_lon, a["geo"]["lat"]]}}}
+    if levier:
+        monkeypatch.setenv("ORIENTIA_SABOTAGE_C", levier)
+    else:
+        monkeypatch.delenv("ORIENTIA_SABOTAGE_C", raising=False)
+    lieux: list[dict] = []
+    e = E.EcolesV3b(formations_existantes(), lieux, [], T, communes=communes, centres=centres)
+    e.construire()
+    ids = set(e.ids_par_cle[cle])
+    assert ids and {li["precision_geo"] for li in lieux if li["id"] in ids} == {attendu}
+
+
+def test_leviers_du_module_declares_dans_la_base():
+    """Un levier lu par le module mais absent de `base_etape_c.SABOTAGES` serait refusé par `main` : le test de
+    falsification de la construction réelle ne pourrait pas être joué. Les leviers sont relevés dans le source."""
+    import inspect
+    import re
+    from src.collect import base_etape_c as B, concours_v3b as K
+    lus = set()
+    for m in (E, K):
+        lus |= set(re.findall(r'(?:sab(?:otage)?(?:\(\))?|self\.sabotage)\s*[!=]=\s*"([a-z_]+)"', inspect.getsource(m)))
+    assert len(lus) >= 15, sorted(lus)       # une preuve sur zéro levier ne prouve rien
+    assert lus - set(B.SABOTAGES) == set()
+    assert set(E.SABOTAGES) <= set(B.SABOTAGES)
+    # Les leviers de contrôle des tables (hors sorties d'outils, joués par sorties_v3b.py) sont des leviers de la base.
+    moteur = {"bloc_melange"}
+    assert {v for v in C.LEVIERS.values()} - moteur - set(B.SABOTAGES) == set()
+
+
+def test_champs_ecole_sans_mot_interne():
+    """T-JARGON (M19, PR B) lit les définitions de champ dans la base construite : un champ `ecole_*` qui parle de notre
+    collecte ferait refuser la base. Relevé du 18/11 : « clé de la table relue » sur `ecole_cle`."""
+    from src.collect import jargon
+    fautes = [(c["champ"], k, jargon.mots_internes(c[k])) for c in E.CHAMPS for k in ("libelle", "definition", "ne_dit_pas")
+              if jargon.mots_internes(c[k])]
+    assert len(E.CHAMPS) >= 10 and fautes == []
+
+
+def test_entrees_du_manifeste_existent():
+    assert all(p.exists() for p in C.entrees()) and len(C.entrees()) == len(C.FICHIERS)

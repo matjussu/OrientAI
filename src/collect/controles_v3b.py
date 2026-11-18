@@ -80,6 +80,15 @@ def arrondi_d7(x: float) -> int:
     return int(x / pas + 0.5) * pas
 
 
+# Fichiers de data/reference/ que lit la couche 1 (tables gelées en C1) : leurs sha256 vont au manifeste de la base.
+FICHIERS = ("v3b_actions.json", "v3b_rattachements.csv", "v3b_places_2026.csv", "v3b_places_ecoles.csv", "v3b_tiers.csv",
+            "v3b_insersup.json", "v3b_insersup_n3.csv", "v3b_domaines_neuves.csv", "v3b_annexe1.txt")
+
+
+def entrees(ref: Path = REF) -> list[Path]:
+    return [ref / n for n in FICHIERS]
+
+
 def tables(ref: Path = REF) -> dict:
     """Les tables relues et gelées (C1), indexées pour les contrôles."""
     def csv_(nom):
@@ -415,17 +424,21 @@ def t_emploi(con, t, fs) -> list[str]:
     return out
 
 
-def canonique(avant: sqlite3.Connection, apres: sqlite3.Connection) -> list[str]:
+def canonique(avant: sqlite3.Connection, apres: sqlite3.Connection, sauf: tuple[str, ...] = ("meta",)) -> list[str]:
     """Témoin canonique : la base construite, privée des lignes de la couche 1 (fiches `univ:e…`, champs `ecole_*`,
     sources et champs déclarés par `ecoles_v3b`), est celle d'avant, table par table. Empreinte calculée au fil de la
     lecture (1,18 million de valeurs dans la base servie : rien n'est chargé en mémoire). À jouer sur une construction
-    à blanc (levier `construction_a_blanc`) et sur la construction réelle."""
+    à blanc (levier `construction_a_blanc`) et sur la construction réelle. `meta` est hors comparaison par défaut, comme
+    dans `base_etape_c.empreinte_canonique` : elle porte le levier, les comptes et le bilan de la construction elle-même,
+    qui diffèrent par nature entre la construction à blanc et la réelle."""
     import hashlib
     from src.collect import ecoles_v3b as E
     sources = tuple(s["source_id"] for s in E.SOURCES)
     champs = tuple(c["champ"] for c in E.CHAMPS)
     out = []
     for (nom,) in avant.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").fetchall():
+        if nom in sauf:
+            continue
         cols = [c[1] for c in avant.execute(f"PRAGMA table_info({nom})")]
         conds = []
         if "id" in cols:

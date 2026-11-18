@@ -75,7 +75,7 @@ def _champ(champ, unite, type_valeur, libelle, definition, ne_dit_pas, espaces="
 
 # Une seule définition par champ ; la phrase propre à la fiche vit dans la valeur (sonde du 18/11).
 CHAMPS = [
-    _champ("ecole_cle", "", "texte", "Clé V3b", "Action Onisep et lieu (clé de la table relue).", "Rien d'affichable."),
+    _champ("ecole_cle", "", "texte", "Clé V3b", "Identifiant de l'action de formation Onisep et de son lieu.", "Rien d'affichable."),
     _champ("ecole_porte", "", "texte", "Porte d'entrée", "Année d'entrée dans le cursus (L1 à M2).", "Le niveau de sortie.",
            espaces="univ"),
     _champ("ecole_entree", "", "texte", "Entrée et durée", "Après quoi on y entre, pour combien d'années, à quel niveau "
@@ -104,6 +104,32 @@ CHAMPS = [
 
 def sabotage() -> str | None:
     return os.environ.get("ORIENTIA_SABOTAGE_C") or None
+
+
+# Leviers de la construction (ORIENTIA_SABOTAGE_C), ajoutés à `base_etape_c.SABOTAGES` au branchement (sans quoi
+# `main` refuse le levier). Le contrôle qui doit rougir est dans `controles_v3b.LEVIERS` ; `tests/test_ecoles_v3b.py`
+# vérifie que chaque levier lu par ce module et par `concours_v3b` figure ici. `lieu_incoherent_ignore` (M16) est déjà
+# un levier de la base : ce module le lit aussi, pour ses fiches neuves.
+SABOTAGES = {
+    "reco_sans_rncp": "V3b T-V3B-RECO : valeur du diplôme posée sans code RNCP",
+    "echeance_affichee": "V3b T-V3B-ECHEANCE : date de fin du RNCP écrite dans la phrase de valeur",
+    "mot_reconnue": "V3b T-V3B-MOTS : « reconnue par l'État » dans la phrase de valeur",
+    "rattache_par_lieu": "V3b T-V3B-RATTACHE : fiche Parcoursup rattachée par le lieu seul",
+    "doublon_neuve": "V3b T-V3B-DOUBLON : fiche neuve pour une ligne hors base",
+    "prix_incoherent_garde": "V3b T-V3B-PRIX : prix incohérent gardé",
+    "prix_premiere_annee_moyenne": "V3b T-V3B-PRIX : prix de première année pris pour la moyenne annuelle",
+    "places_autre_ecole": "V3b T-V3B-PLACES : places d'une autre école prêtées au lieu",
+    "places_autre_campus": "V3b T-V3B-CAMPUS : places d'un campus nommé données à un autre campus",
+    "total_et_parties": "V3b T-V3B-TOTAL : un total et ses parties rendus comme portes distinctes",
+    "incoherent_affiche": "V3b T-V3B-INCOHERENT : nombres d'une ligne qui se contredit affichés",
+    "places_portee_tue": "V3b T-V3B-PORTEE : places pour toute l'école sans le dire",
+    "entree_absente": "V3b T-V3B-ENTREE : fiche sans « après quoi on y entre »",
+    "concours_compte_large": "V3b T-V3B-CONCOURS : porte comptée dans la banque sans la nommer",
+    "tiers_par_siren": "V3b T-V3B-TIERS : « délivré par » tiré du SIREN",
+    "taux_brut_seul": "V3b T-V3B-EMPLOI : taux d'emploi brut seul",
+    "construction_a_blanc": "V3b T-V3B-CANONIQUE : couche 1 non construite (témoin canonique)",
+    "source_non_exposee": "V3b T-V3B-LICENCE : source du lot hors des licences exposées (la construction échoue)",
+}
 
 
 def _date_longue(fin: str) -> str:
@@ -150,11 +176,15 @@ class EcolesV3b:
     `self.alias` (base de travail, tests)."""
 
     def __init__(self, formations: list[dict], lieux: list[dict], valeurs: list[dict], t: dict | None = None, g=None,
-                 communes: list[dict] | None = None):
+                 communes: list[dict] | None = None, centres: dict[str, dict] | None = None):
         """`communes` : lignes de la table `commune` de la construction (code_insee, nom, code_departement) ; la recherche
         par ville et par département lit `lieu.code_insee` et `lieu.code_departement` (outils.py) : sans eux, une fiche
-        neuve ne sortirait d'aucune recherche par lieu."""
+        neuve ne sortirait d'aucune recherche par lieu.
+        `centres` : communes de geo.api.gouv.fr par code INSEE (Constructeur.centres), pour la règle M16 de la PR B
+        (`base_etape_c.lieu_a_verifier`) : elle n'est appliquée qu'aux lieux Parcoursup, à leur création ; une fiche
+        neuve de la couche 1 la passe ici. Sans `centres` (base de travail, tests), aucun lieu n'est marqué."""
         self.formations, self.lieux, self.valeurs, self.g = formations, lieux, valeurs, g
+        self.centres = centres or {}
         self.communes = {(cle_nom(c["nom"]), c["code_departement"]): c for c in (communes or [])}
         self.t = t or C.tables()
         self.par_id = {f["id"]: f for f in formations}
@@ -230,12 +260,17 @@ class EcolesV3b:
             self.g.ajouter_noeud(id_, "formation", self.formations[-1]["intitule"], "V3B_COUCHE1", type_formation="autre",
                                  formation_id=id_, attributs=attributs)
         geo, com = a["geo"], self._commune(a)
+        precision = "formation" if geo["lat"] is not None else "non_disponible"
+        if precision == "formation" and com and self.sabotage != "lieu_incoherent_ignore":
+            from src.collect.base_etape_c import PRECISION_A_VERIFIER, lieu_a_verifier     # M16 (PR B), seuil 30 km
+            if lieu_a_verifier(geo["lat"], geo["lon"], self.centres.get(com["code_insee"]), com["code_departement"]):
+                precision = PRECISION_A_VERIFIER
+                self.comptes["lieux_point_loin_de_la_commune"] += 1
         self.lieux.append({"id": id_, "rang": 1, "libelle": a["lieu"], "commune": a["commune"],
                            "code_insee": com and com["code_insee"], "arrondissement": None,
                            "code_departement": com and com["code_departement"], "departement": geo["departement"],
                            "region": geo["region"], "academie": geo["academie"], "lat": geo["lat"], "lon": geo["lon"],
-                           "precision_geo": "formation" if geo["lat"] is not None else "non_disponible",
-                           "source_id": S_ONISEP})
+                           "precision_geo": precision, "source_id": S_ONISEP})
         self._valeur(id_, "ecole_porte", texte=porte, ident=a["AF"], selon="selon l'Onisep")
         self.comptes["fiches_neuves"] += 1
         return id_

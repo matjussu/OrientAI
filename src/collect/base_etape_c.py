@@ -46,6 +46,7 @@ from src.collect import (controles_eco, graphe_annees_ouvertes, graphe_debouches
                          graphe_fil_maths,
                          graphe_insertion_nationale,
                          graphe_metiers, controles_domaine, sites_universite)
+from src.collect import controles_v3b, ecoles_v3b
 from src.collect.communes import ReferentielCommunes, cle_nom
 from src.collect import jargon, session_catalogue
 from src.collect.session_catalogue import catalogue_demande, chemin_session, paysage_par_gta
@@ -118,6 +119,8 @@ SABOTAGES = {
     **controles_eco.SABOTAGES,
     # Lot L1 (ordre 2026-10-27-1200) : src.collect.controles_domaine (contrôle par fiche des BTS).
     **controles_domaine.SABOTAGES,
+    # V3b couche 1 (ordre 2026-11-16-1340) : src.collect.ecoles_v3b.
+    **ecoles_v3b.SABOTAGES,
 }
 
 # Noms officiels des enveloppes d'insertion du corpus (contrat B v1.2) : InserJeunes (lycée pro, BTS) et
@@ -1684,6 +1687,17 @@ def main(argv: list[str] | None = None) -> int:
                                                 c.affichage_sise, c.inclusion, annees.servies, lignes.valeur,
                                                 lire_csv(chemin_verifie("insersup")))
     fiches_sise.construire()
+    # V3b couche 1 (ordre 2026-11-16-1340, docs/catalogue/v3b/PLAN-construction-couche1.md, C2) : enrichissement des
+    # fiches Parcoursup des écoles, fiches neuves `univ:e…`, fiches des concours, depuis les seules tables relues de
+    # data/reference/v3b_*. AVANT remplir_departements (M20), qui nomme aussi le département de leurs lieux ; la règle
+    # M16 est passée par le module à ses lieux neufs (elle ne vit qu'à la création des lieux Parcoursup).
+    ecoles = ecoles_v3b.EcolesV3b(lignes.formation, lignes.lieu, lignes.valeur, g=constructeur_graphe.g,
+                                  communes=lignes.commune, centres=c.centres)
+    ecoles.construire()
+    for ch in ecoles_v3b.CHAMPS if ecoles.sabotage != "construction_a_blanc" else ():
+        if ch["champ"] in c.champs:
+            raise ValueError(f"V3b : champ {ch['champ']} déjà déclaré dans {TABLE_CHAMPS.name}")
+        c.champs[ch["champ"]] = ch
     # M20 (relecture de la prod) : après toutes les étapes qui posent un lieu.
     Constructeur.remplir_departements(lignes, sabotage)
     # Vague 2 : poursuites d'études nationales de l'Onisep, après les licences pro nées de SISE (arrivées dn:lp).
@@ -1695,6 +1709,7 @@ def main(argv: list[str] | None = None) -> int:
     metiers.licences_pro()
     metiers.vague_metiers()
     sources += site.sources(refs.sources[sites_universite.FAMILLE])
+    sources += [] if ecoles.sabotage == "construction_a_blanc" else [dict(s) for s in ecoles_v3b.SOURCES]
     graphe["noeud"] = list(constructeur_graphe.g.noeud.values())
     graphe["identifiant"] = list(constructeur_graphe.g.identifiant.values())
     graphe["fait"] = list(constructeur_graphe.g.fait.values())
@@ -1721,6 +1736,7 @@ def main(argv: list[str] | None = None) -> int:
         "bruts_metiers": {k: c.verrou[k]["sha256"] for k in (graphe_metiers.SOURCE_FICHES, graphe_metiers.SOURCE_ROME,
                                                              graphe_metiers.SOURCE_RNCP)},
         "site_dauphine": {p.relative_to(RACINE).as_posix(): sha256_fichier(p) for p in sites_universite.entrees()},
+        "ecoles_v3b": {p.relative_to(RACINE).as_posix(): sha256_fichier(p) for p in controles_v3b.entrees()},
         "pages_publiques": {"manifeste": str(MANIFESTE_PAGES.relative_to(RACINE)),
                             "sha256": sha256_fichier(MANIFESTE_PAGES),
                             "empreinte_cache": c.releve_pages.get("empreinte_cache")},
@@ -1728,7 +1744,8 @@ def main(argv: list[str] | None = None) -> int:
     meta = {"commande": "python -m src.collect.base_etape_c", "contrat": "results/donnee_etape_c/CONTRACT.md v1.2",
             "sabotage": sabotage, "entrees": entrees, "comptes_construction": dict(sorted(lignes.comptes.items())),
             "exclusions": c.inclusion.exclusions_postbac, "fil_maths": fil.meta(),
-            "metiers": metiers.meta(), "insertion_nationale": nationale.meta(), "annees_ouvertes": annees.meta(), "fiches_sise": fiches_sise.meta(), "poursuites_onisep": poursuites.meta(), "site_dauphine": site.meta()}
+            "metiers": metiers.meta(), "insertion_nationale": nationale.meta(), "annees_ouvertes": annees.meta(), "fiches_sise": fiches_sise.meta(), "poursuites_onisep": poursuites.meta(), "site_dauphine": site.meta(),
+            "ecoles_v3b": ecoles.bilan()}
     # Ce que les contrôles lisent de la construction elle-même (et non du fichier) : écrit dans le fichier, relu puis
     # retiré par controler_et_promouvoir, dans ce processus comme dans un autre.
     meta[CLE_ETAT] = {"fautes_lot": {k: v[:5] for k, v in c.fautes_lot.items() if v},   # lot PASS/LAS : B31, bloc santé
@@ -1794,6 +1811,7 @@ def controler_et_promouvoir(provisoire: Path, base: Path, manifeste: Path, sabot
         fautes.update(controles_domaine.controler_tous(con))   # un lot par ligne de controles_lots.csv (L0), dont l'éco
         fautes.update(etat["fautes_lot"])                       # lot PASS/LAS : B31, bloc santé, vus à la construction
         fautes.update({k: v[:5] for k, v in sites_universite.controler(con).items()})   # lot Dauphine
+        fautes.update({k: v[:5] for k, v in controles_v3b.controler(con).items()})      # V3b couche 1
         fautes.update(graphe_annees_ouvertes.controler(con))                              # vague 2, années ouvertes
         fautes.update(graphe_fiches_sise.controler(con))                                  # vague 2, fiches neuves
         fautes.update(graphe_poursuites_onisep.controler(con, onisep_brut))              # vague 2, poursuites Onisep
