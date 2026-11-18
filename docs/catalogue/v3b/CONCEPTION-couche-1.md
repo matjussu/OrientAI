@@ -143,7 +143,7 @@ viennent des mesures citées ; les `univ:e…` sont calculés à la construction
 - Prix : 72 253 euros pour les 4 ans (selon l'Onisep, tarif 2026, S1), soit environ 18 000 euros par an en moyenne (calcul de Claire : le total divisé par 4).
 - Places de la session 2026 par porte d'entrée, pour ce programme (document du ministère du 20/02/2026, qui ne précise pas le campus, S3) : après le bac, concours Sésame, 620 places ; candidats internationaux, 265 places ; admission sur titres, 10 places. Claire ne connaît ni les épreuves ni les dates : elles sont publiées par la banque Sésame ou par l'école.
 - Places : 290 places pour ce vœu Parcoursup (session 2025, S4) ; Taux d'accès : 12 % (session 2025, S4).
-- Emploi (InserSup, promotion 2024, S5) : 214 diplômés sortis des études ; 23,36 % en emploi salarié en France à 12 mois ; 382 autres ont poursuivi leurs études et ne comptent pas dans ce taux ; salaire non publié.
+- Que deviennent les diplômés, 12 mois après (InserSup, promotion 2024, 596 diplômés, S5) : 64 % continuent leurs études en France ; 8 % ont un emploi salarié en France ; 28 % sont dans une autre situation que la source ne détaille pas (par exemple un emploi à l'étranger ou à son compte, ou une recherche d'emploi). Salaire : non publié pour ce diplôme.
 ```
 
 **Cas 2, programme grande école de l'ESSEC, après prépa** (fiche neuve, classe N3, RNCP41200)
@@ -153,7 +153,7 @@ viennent des mesures citées ; les `univ:e…` sont calculés à la construction
 - Ce que vaut le diplôme : il est contrôlé par l'État et il a la même valeur qu'un master (RNCP41200, S2). Mot officiel, à ne donner que si l'élève le demande : diplôme visé, conférant le grade de master.
 - Prix : 66 940 euros pour les 3 ans (selon l'Onisep, tarif 2026, S1), soit environ 22 000 euros par an en moyenne.
 - Places de la session 2026 par porte d'entrée (document du ministère du 20/02/2026, S3) : après une prépa, banque BCE, 445 places ; admission sur titres en 2e année : AST France 175, AST International 355, One Year Intensive Track 15. Claire ne connaît ni les épreuves ni les dates : elles sont publiées par la banque BCE ou par l'école.
-- Emploi (InserSup, S5) : promotion 2024, 818 diplômés sortis des études, 59,17 % en emploi salarié en France à 12 mois, salaire non publié ; promotion 2022, 60,15 % et salaire net mensuel médian à 12 mois de 3 450 euros.
+- Que deviennent les diplômés, 12 mois après (InserSup, promotion 2024, 867 diplômés, S5) : 56 % ont un emploi salarié en France ; 6 % continuent leurs études en France ; 38 % sont dans une autre situation que la source ne détaille pas (par exemple un emploi à l'étranger ou à son compte, ou une recherche d'emploi). Salaire net mensuel médian de ceux qui ont un emploi salarié en France : 3 450 euros (promotion 2022, la plus récente publiée).
 ```
 
 **Cas 3, Strate, Sèvres** (enrichi, `psup:26224`, RNCP38670, diplôme visé sans grade)
@@ -161,11 +161,11 @@ viennent des mesures citées ; les `univ:e…` sont calculés à la construction
 [fiche psup:26224] Formation des écoles supérieure d'art Bac + 5 - Designer | Strate - Ecole de design | Sèvres (Hauts-de-Seine) | Privé | formation sélective | ...
 - Diplôme préparé : designer industriel (Onisep, S1).
 - On y entre après le bac, pour 5 ans (Onisep, S1).
-- Ce que vaut le diplôme : il est contrôlé par l'État, au niveau bac+5, mais il n'a pas la valeur d'un master : pour continuer à l'université, l'admission se décide au cas par cas (RNCP38670, S2). Mot officiel, à ne donner que si l'élève le demande : diplôme visé, sans grade.   [phrase à valider, décision D3]
+- Ce que vaut le diplôme : il est contrôlé par l'État, au niveau bac+5, mais il n'a pas la valeur d'un master. Pour reprendre des études à l'université, il faut demander une validation de ses études : l'université examine le dossier, parfois avec un entretien, et décide (RNCP38670, S2 ; Code de l'éducation, D. 613-38 à D. 613-45). Mot officiel, à ne donner que si l'élève le demande : diplôme visé, sans grade.   [décision D3]
 - Prix : 54 760 euros pour les 5 ans (selon l'Onisep, tarif 2025, S1), soit environ 11 000 euros par an en moyenne.
 - Places de la session 2026 par porte d'entrée (document du ministère du 20/02/2026, S3) : après le bac, concours propre, 150 places à Sèvres ; candidats internationaux, 15 ; admission sur titres : 30 en 2e année, 30 en 3e, 30 en 4e. Claire ne connaît ni les épreuves ni les dates : elles sont publiées par l'école.
 - Places : 135 places pour ce vœu Parcoursup (session 2025) ; Taux d'accès : 63 % (session 2025).
-- Emploi (InserSup, Strate Sèvres, S5) : promotion 2024, 99 diplômés sortis des études, 28,28 % en emploi salarié en France à 12 mois ; promotion 2022, 50 % et salaire net mensuel médian à 12 mois de 2 380 euros.
+- Que deviennent les diplômés, 12 mois après (InserSup, Strate Sèvres, promotion 2024, 109 diplômés, S5) : 26 % ont un emploi salarié en France ; 9 % continuent leurs études en France ; 65 % sont dans une autre situation que la source ne détaille pas. La source ne suit pas plus de la moitié des diplômés : ces chiffres disent peu de leur emploi réel. Salaire net mensuel médian de ceux qui ont un emploi salarié en France : 2 380 euros (promotion 2022, la plus récente publiée).
 ```
 
 **Cas 4, un visé sans grade en commerce : EST Troyes, management du tourisme** (enrichi, `psup:29429`, RNCP41049)
@@ -173,11 +173,11 @@ viennent des mesures citées ; les `univ:e…` sont calculés à la construction
 [fiche psup:29429] Formation des écoles de commerce et de management Bac + 3 - Bachelor Management du Tourisme (BMT) | École Supérieure de Tourisme - Troyes (Y SCHOOLS) | Troyes (Aube) | Privé | formation sélective | ...
 - Diplôme préparé : diplôme en management du tourisme (Onisep, S1).
 - On y entre après le bac, pour 3 ans (Onisep, S1).
-- Ce que vaut le diplôme : il est contrôlé par l'État, au niveau bac+3, mais il n'a pas la valeur d'une licence : pour continuer en master à l'université, l'admission se décide au cas par cas (RNCP41049, S2). Mot officiel, à ne donner que si l'élève le demande : diplôme visé, sans grade.   [décision D3]
+- Ce que vaut le diplôme : il est contrôlé par l'État, au niveau bac+3, mais il n'a pas la valeur d'une licence. Pour entrer en master à l'université, il faut demander une validation de ses études : l'université examine le dossier, parfois avec un entretien, et décide (RNCP41049, S2 ; Code de l'éducation, D. 613-38 à D. 613-45). Mot officiel, à ne donner que si l'élève le demande : diplôme visé, sans grade.   [décision D3]
 - Prix : 25 000 euros pour les 3 ans (selon l'Onisep, tarif 2026, S1), soit environ 8 300 euros par an en moyenne.
 - Places de la session 2026 par porte d'entrée (document du ministère du 20/02/2026, S3) : après le bac, concours propre, 60 places ; candidats internationaux, 10 ; admission sur titres en 2e année : 30 (France), 15 (international). Claire ne connaît ni les épreuves ni les dates : elles sont publiées par l'école.
 - Places : 35 places pour ce vœu Parcoursup (session 2025) ; Taux d'accès : 67 % (session 2025).
-- Emploi (InserSup, promotion 2024, S5) : 24 diplômés sortis des études ; 70,83 % en emploi salarié en France à 12 mois ; 13 autres ont poursuivi leurs études ; salaire non publié.
+- Que deviennent les diplômés, 12 mois après (InserSup, promotion 2024, 37 diplômés, S5) : 46 % ont un emploi salarié en France ; 35 % continuent leurs études en France ; 19 % sont dans une autre situation que la source ne détaille pas. Salaire : non publié pour ce diplôme.
 ```
 Aujourd'hui la même fiche dit « Frais de scolarité par an : 8000 euros », lu dans « 8000 euros par an en 1re et 2e
 années, 9000 euros en 3e année » : un « par an » partiel rendu comme annuel (B510, 35 fiches de la base par motif).
@@ -202,7 +202,32 @@ Formations d'écoles hors Parcoursup qui passent les mêmes filtres : 2 (source 
 - [univ:e…] ...
 ```
 Une fiche enrichie garde sa ligne de recherche ; s'y ajoute « même valeur qu'une licence » ou « contrôlé par l'État »,
-et le bornage d'ensemble (`_bornes_ensemble`) gagne le prix moyen par an et le salaire médian à 12 mois (Q3, Q10).
+et le bornage d'ensemble (`_bornes_ensemble`) gagne le prix moyen par an et le salaire médian à 12 mois, avec sa promotion (Q3, Q10).
+
+**La ligne « Que deviennent les diplômés »** (retour de Jarvis du 18/11 : « 23,36 % en emploi salarié en France » se
+lit « 23 % trouvent un emploi »). Mesure `mesures/m8_insersup_lisibilite.py`, sur l'export InserSup du 18/11 des
+diplômes visés et à grade d'écoles (2 864 lignes, 700 couples établissement et diplôme), et la note méthodologique du
+jeu, lue en entier :
+- le taux porte sur les seuls **sortants** : les diplômés qui ne poursuivent pas d'études, repérées dans des fichiers
+  français seulement (Sise, Sifa, BPBac, DSN des apprentis). Il ne compte ni l'emploi à l'étranger (mesuré seulement par
+  l'enquête des universités), ni l'emploi à son compte (taux à part). Les études à l'étranger tombent, par
+  construction, parmi les sortants (inférence de la liste des fichiers, la note ne l'écrit pas) ;
+- sur 339 diplômes publiables (dernière promotion avec un taux), la part qui poursuit ses études a pour médiane 15 % et
+  dépasse 50 % pour 87 diplômes (26 %), surtout les bac+3 (médiane 61 à 63 %) ; la part en « autre situation » a pour
+  médiane 32 % et atteint 50 % pour 62 diplômes (18 %). Le taux brut dépasse la part réelle des diplômés en emploi
+  salarié en France de 8,6 points en médiane, jusqu'à 52 ;
+- le taux d'emploi non salarié vaut 0,0 pour 519 lignes des promotions 2023 et suivantes contre 28 positives (320 contre
+  528 avant 2023) : la base des non-salariés s'arrête à 2023 (description du jeu). Il n'est jamais affiché pour ces
+  promotions ;
+- le salaire médian à 12 mois n'est publié que jusqu'à la promotion 2022 (145 couples) : il se dit avec sa promotion ;
+- la forme retenue est celle que le ministère expose lui-même sur Parcoursup (note méthodologique) : trois parts qui
+  font 100 % des diplômés, emploi salarié en France, poursuite d'études, autre situation ; pourcentages entiers ; jamais
+  le taux brut seul. Quand l'autre situation atteint 50 %, la ligne ajoute « la source ne suit pas plus de la moitié des
+  diplômés : ces chiffres disent peu de leur emploi réel ». Sous 20 diplômés, InserSup ne publie pas de taux (361
+  couples sur 700) : rien n'est dit ;
+- rattachement : 139 des 342 actions ont au moins une ligne InserSup plausible au même UAI et au même niveau (approché,
+  non relu). L'ESSEC n'en fait pas partie (UAI 0951214D dans InserSup, 0951266K à l'Onisep) : la table relue du
+  rattachement porte aussi la ligne InserSup (B504).
 
 ## 7. Test d'accès (gratuit, hors ligne, cases rouges bloquantes)
 
@@ -240,6 +265,7 @@ pour les cases « contient la valeur du diplôme ». Falsifiés : le test doit r
 | T-V3B-PRIX : moyenne = total de la source / durée, arrondie ; un « par an » plus grand que le total, ou un total qui ne se lit pas, est écarté, jamais corrigé ; un « par an » partiel n'est jamais rendu comme annuel | `prix_incoherent_garde` |
 | T-V3B-PLACES : chaque nombre de places cite sa ligne du PDF (annexe, page) et l'école de la ligne est l'école de la fiche | `places_autre_ecole` |
 | T-V3B-TIERS : « délivré par X » seulement depuis une table relue (le SIREN donne 48 « non » et 9 « partenaire » sur 342, dont Ferrandi, Brassart, Strate, ISG : mêmes écoles ou mêmes groupes) | `tiers_par_siren` |
+| T-V3B-EMPLOI : la ligne « que deviennent les diplômés » donne trois parts qui font 100 % des diplômés, jamais le taux brut seul ; aucun taux non salarié pour une promotion postérieure à la dernière base des non-salariés ; un salaire dit toujours sa promotion | `taux_brut_seul` |
 | T-V3B-FILTRE-LICENCE : la recherche `types: licence` rend le même ensemble avant et après (décision D4) | `grade_par_reconnaissance` |
 | Témoin canonique : sans les tables de V3b, la base est celle d'avant à l'octet | (construction à blanc) |
 
@@ -259,13 +285,17 @@ tous les contenus de ce site sont sous licence etalab-2.0 » (lu le 17/11). Supp
 vérifié pour ce fichier : chaque ligne de places cite le document et sa date, et la question rejoint la liste de
 l'avocat si Matteo le souhaite.
 
-## 9. Décisions qui restent à Matteo
+## 9. Décisions
+
+Tranchées par Jarvis par délégation le 18/11 : **D1** oui, hors lot ; **D5** ne pas prêter les places, le dire ; **D6** ne
+pas afficher l'emploi du certificateur sur un lieu partenaire ; **D7** arrondi comme proposé ; **D8** une fiche par porte
+d'entrée ; recouvrement (section 11) comme proposé. **Restent à Matteo : D2, D3, D4, D9.**
 
 | | Question | Mesure | Ma proposition |
 |---|---|---|---|
 | D1 | Les 99 diplômes à grade d'établissements publics hors écoles de commerce (CPES, PSL, écoles publiques) restent hors du lot ? | section 2 | oui, hors lot |
 | D2 | Quand prévenir que la reconnaissance s'arrête ? La règle « avant la fin des études » touche **236 fiches sur 342** (69 %), dont le bachelor de l'ESSEC (visa au 31/08/2030, fin d'un cursus commencé en 2027 en 2031) : les visas se renouvellent par arrêté, au plus tous les 6 ans | `m7` | prévenir seulement quand la reconnaissance finit **avant la rentrée d'entrée** (103 fiches, fin au plus tard le 31/08/2027), phrase du cas 5 ; sinon la date reste en base et se dit si l'élève demande |
-| D3 | Phrase d'un visé sans grade (138 actions) : « contrôlé par l'État, au niveau bac+N, mais il n'a pas la valeur d'une licence (d'un master) ; l'admission se décide au cas par cas » | cas 3 et 4 | à valider ; « au cas par cas » n'est pas sourcé par un texte lu (validation des études, à lire si Matteo veut la citer) |
+| D3 | Phrase d'un visé sans grade (138 actions) | cas 3 et 4 ; Code de l'éducation lu en entier : L. 612-6, D. 612-33 à D. 612-36-2-1, R. 613-32 à R. 613-37, D. 613-38 à D. 613-50 | « contrôlé par l'État, au niveau bac+N, mais il n'a pas la valeur d'une licence (d'un master). Pour entrer en master (reprendre des études) à l'université, il faut demander une validation de ses études : l'université examine le dossier, parfois avec un entretien, et décide. » Ce que les textes permettent : la validation des études ouvre l'accès « aux différents niveaux » des formations post-bac (D. 613-38, D. 613-39), sur dossier examiné par une commission, entretien possible, décision du président (D. 613-44, D. 613-45). Ce qu'ils ne permettent pas : dire qu'un visé bac+3 « sanctionne le premier cycle » au sens de L. 612-6 (non défini dans les textes lus). Autre fait sourcé, utile à Q9 : se voir proposer une inscription en master après plusieurs refus, sur demande (L. 612-6, 3e alinéa), est réservé aux titulaires de la **licence nationale** ; un bachelor ne l'ouvre pas, même avec le grade |
 | D4 | Les bachelors qui ont la valeur d'une licence sortent-ils dans une recherche « licence » ? | test d'accès | non : une recherche « licence » reste celle des licences ; la valeur du bachelor se dit sur sa fiche et dans les comparaisons (Q1, Q9) |
 | D5 | Places d'un diplôme délivré par une autre école (EDC à Sports Management School) | cas 5 | ne pas les prêter, le dire |
 | D6 | Emploi InserSup du certificateur sur un lieu partenaire | cas 5 | ne pas l'afficher (portée non établie) |
@@ -296,8 +326,8 @@ l'avocat si Matteo le souhaite.
   `comparer`, `suites` et de la ligne alternance. La couche 1 touche les mêmes endroits : `comparer` (prix et places par
   porte), `suites` (prépa ECG vers les programmes grande école, BTS vers les admissions en cours d'études) et
   l'alternance (« gratuit en apprentissage » des textes Onisep). Et la chaîne ECG vers les écoles est le pendant
-  commerce du lot « après prépa ». **À arbitrer par Jarvis** : qui câble la suite des prépas ECG (je propose : la couche
-  1 fournit les fiches et les places par banque, le lot « après prépa » câble la chaîne) ; ma construction partira de
+  commerce du lot « après prépa ». **Arbitré par Jarvis le 18/11** : la couche 1 fournit les fiches et les places par
+  banque, le lot « après prépa » de Claudette 1 câble la chaîne ECG vers les écoles ; ma construction partira de
   `main` après la fusion de #341.
 - **Front** (`OrientAI_Platform`) : le panneau ne montre rien de neuf sans une rubrique « ce que vaut le diplôme », le
   prix moyen et les places par porte, ni un libellé de plateforme pour la nature `ecole`.

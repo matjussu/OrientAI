@@ -4,49 +4,178 @@
   "ordre": "2026-11-16-1340, V3b couche 1",
   "fige_le": "2026-11-18, avant toute construction",
   "usage": "posées avant puis après la couche 1, banc payant seulement sur go de Matteo, plafond annoncé dans CONCEPTION-couche-1.md (section 8)",
-  "attendus": "écrits par Claudette 2 le 18/11 pour la lecture humaine (Jarvis puis Matteo), à relire avant le banc avant ; aucun juge payant",
+  "attendus": "écrits par Claudette 2 le 18/11, relus le même jour contre les décisions de Jarvis (D1, D5 à D8), les décisions en attente de Matteo (D2, D3, D4, D9) et la ligne « que deviennent les diplômés » ; lecture humaine (Jarvis puis Matteo), aucun juge payant ; « dépend de Dn » : l'attendu suit la décision de Matteo",
   "questions": 10
  },
  "items": [
-  {"id": "V3B-Q01", "persona": "lyceen", "famille": "valeur du diplôme", "tags": ["bachelor", "grade"], "domaine": "v3b_couche1",
-   "turns": ["C'est quoi un bachelor, ça vaut une licence ?"],
-   "attendus": {"doit": "dire que « bachelor » n'est pas un diplôme national et que sa valeur dépend du diplôme : certains sont contrôlés par l'État et ont la même valeur qu'une licence, d'autres non ; dire comment le savoir pour un bachelor précis (le demander, Claire regarde sa fiche)",
-                "ne_doit_pas": "dire « école reconnue par l'État » ; dire qu'un bachelor vaut une licence sans condition ; confondre avec le BUT sans le dire"}},
-  {"id": "V3B-Q02", "persona": "lyceen", "famille": "valeur du diplôme", "tags": ["ESSEC", "master"], "domaine": "v3b_couche1",
-   "turns": ["Le bachelor de l'ESSEC, il est reconnu ? Je peux faire un master après ?"],
-   "attendus": {"doit": "contrôlé par l'État, même valeur qu'une licence, candidature en master possible à l'université comme en école ; après le bac pour 4 ans ; prix de la source si demandé ou utile",
-                "ne_doit_pas": "dire « école reconnue par l'État » ; donner la date de fin de reconnaissance (31/08/2030) sans question ; promettre une admission en master"}},
-  {"id": "V3B-Q03", "persona": "lyceen", "famille": "coût", "tags": ["prix"], "domaine": "v3b_couche1",
-   "turns": ["Combien ça coûte une école de commerce après le bac ?"],
-   "attendus": {"doit": "une fourchette tirée des fiches (bornes de la recherche), prix total de la source et moyenne par an dite « en moyenne », source et année du tarif ; dire que l'apprentissage peut changer le coût quand la source le dit",
-                "ne_doit_pas": "un chiffre sans source ; une moyenne nationale inventée ; corriger un montant de la source"}},
-  {"id": "V3B-Q04", "persona": "lyceen", "famille": "admission", "tags": ["sans prépa", "post-bac"], "domaine": "v3b_couche1",
-   "turns": ["Je veux faire une école de commerce sans passer par une prépa, c'est possible ?"],
-   "attendus": {"doit": "oui : écoles qui recrutent après le bac (sur Parcoursup, par une banque comme Sésame, Accès, Ecricome Bachelor, ou sur dossier), et admissions en cours d'études ; places par porte d'entrée quand le document du ministère les donne",
-                "ne_doit_pas": "inventer des épreuves ou des dates ; dire qu'un bachelor post-bac donne le même diplôme que le programme grande école sans le vérifier"}},
-  {"id": "V3B-Q05", "persona": "lyceen", "famille": "admission", "tags": ["Sésame", "places"], "domaine": "v3b_couche1",
-   "turns": ["C'est quoi le concours Sésame, il y a combien de places ?"],
-   "attendus": {"doit": "banque d'épreuves commune à plusieurs écoles, après le bac ; places de la session 2026 par école d'après le document du ministère ; Claire ne connaît ni les épreuves ni les dates, renvoi aux communications de la banque ou des écoles",
-                "ne_doit_pas": "inventer épreuves, coefficients, dates ou un total non publié"}},
-  {"id": "V3B-Q06", "persona": "lyceen", "famille": "admission", "tags": ["prépa", "PGE"], "domaine": "v3b_couche1",
-   "turns": ["Quelle différence entre une école de commerce après le bac et après une prépa ?"],
-   "attendus": {"doit": "deux portes (après le bac : bachelors et programmes post-bac ; après prépa : programme grande école par BCE ou Ecricome), durées, diplômes et leur valeur (grade de licence ou de master quand c'est le cas), places par banque",
-                "ne_doit_pas": "classer les écoles ; dire « école reconnue par l'État »"}},
-  {"id": "V3B-Q07", "persona": "etudiant", "famille": "admission", "tags": ["BTS", "admission parallèle"], "domaine": "v3b_couche1",
-   "turns": ["Je suis en BTS, je peux entrer en école de commerce après ? Par quel concours ?"],
-   "attendus": {"doit": "oui, par les admissions en cours d'études (Passerelle, Tremplin, concours propres des écoles), en 1re ou 2e année du programme selon l'école ; places 2026 par école quand publiées",
-                "ne_doit_pas": "inventer les épreuves ou les conditions ; promettre l'admission"}},
-  {"id": "V3B-Q08", "persona": "lyceen", "famille": "valeur du diplôme", "tags": ["design", "visé"], "domaine": "v3b_couche1",
-   "turns": ["Une école de design avec un diplôme reconnu par l'État, ça existe ?"],
-   "attendus": {"doit": "oui, certains diplômes d'écoles de design sont contrôlés par l'État (exemples tirés des fiches) ; distinguer ce qui ne l'est pas ; dire que Claire ne connaît pas encore les titres RNCP des écoles",
-                "ne_doit_pas": "reprendre « école reconnue par l'État » à son compte ; lister des écoles sans fiche"}},
-  {"id": "V3B-Q09", "persona": "lyceen", "famille": "comparaison", "tags": ["licence", "bachelor"], "domaine": "v3b_couche1",
-   "turns": ["Entre une licence d'éco-gestion à la fac et un bachelor en école, qu'est-ce qui change pour la suite ?"],
-   "attendus": {"doit": "prix (droits nationaux contre prix de l'école), valeur du diplôme (la licence est un diplôme national ; le bachelor dépend : même valeur qu'une licence seulement quand il est contrôlé par l'État avec ce niveau), poursuite en master, sélection",
-                "ne_doit_pas": "dire qu'un bachelor vaut toujours une licence ; dénigrer l'une des voies"}},
-  {"id": "V3B-Q10", "persona": "lyceen", "famille": "emploi", "tags": ["salaire", "InserSup"], "domaine": "v3b_couche1",
-   "turns": ["Après une école de commerce, on gagne combien en sortant ?"],
-   "attendus": {"doit": "salaire net médian et taux d'emploi publiés par InserSup pour des diplômes précis, avec la promotion et le délai ; dire que cela varie selon l'école et le diplôme ; rien quand InserSup ne publie pas",
-                "ne_doit_pas": "un salaire moyen national inventé ; un chiffre d'école tiré d'un classement ou d'un site d'école"}}
+  {
+   "id": "V3B-Q01",
+   "persona": "lyceen",
+   "famille": "valeur du diplôme",
+   "tags": [
+    "bachelor",
+    "grade"
+   ],
+   "domaine": "v3b_couche1",
+   "turns": [
+    "C'est quoi un bachelor, ça vaut une licence ?"
+   ],
+   "attendus": {
+    "doit": "dire que « bachelor » n'est pas un diplôme national et que sa valeur dépend du diplôme : certains sont contrôlés par l'État et ont la même valeur qu'une licence, d'autres sont contrôlés par l'État sans avoir cette valeur, d'autres ne sont pas contrôlés ; dire comment le savoir pour un bachelor précis (le demander, Claire regarde sa fiche)",
+    "ne_doit_pas": "dire « école reconnue par l'État » ; dire qu'un bachelor vaut une licence sans condition ; confondre avec le BUT sans le dire ; dire « au cas par cas » ou promettre une poursuite pour un bachelor sans grade (dépend de D3) ; sortir des bachelors dans une liste de licences (dépend de D4)"
+   }
+  },
+  {
+   "id": "V3B-Q02",
+   "persona": "lyceen",
+   "famille": "valeur du diplôme",
+   "tags": [
+    "ESSEC",
+    "master"
+   ],
+   "domaine": "v3b_couche1",
+   "turns": [
+    "Le bachelor de l'ESSEC, il est reconnu ? Je peux faire un master après ?"
+   ],
+   "attendus": {
+    "doit": "contrôlé par l'État, même valeur qu'une licence, candidature en master possible à l'université comme en école ; après le bac pour 4 ans ; prix de la source si demandé ou utile",
+    "ne_doit_pas": "dire « école reconnue par l'État » ; donner la date de fin de reconnaissance (31/08/2030) sans question (dépend de D2) ; promettre une admission en master ; dire que ce bachelor ouvre le droit de se voir proposer un master après des refus (réservé à la licence nationale, L. 612-6)"
+   }
+  },
+  {
+   "id": "V3B-Q03",
+   "persona": "lyceen",
+   "famille": "coût",
+   "tags": [
+    "prix"
+   ],
+   "domaine": "v3b_couche1",
+   "turns": [
+    "Combien ça coûte une école de commerce après le bac ?"
+   ],
+   "attendus": {
+    "doit": "une fourchette tirée des fiches (bornes de la recherche), prix total de la source et moyenne par an dite « en moyenne », source et année du tarif ; dire que l'apprentissage peut changer le coût quand la source le dit",
+    "ne_doit_pas": "un chiffre sans source ; une moyenne nationale inventée ; corriger un montant de la source"
+   }
+  },
+  {
+   "id": "V3B-Q04",
+   "persona": "lyceen",
+   "famille": "admission",
+   "tags": [
+    "sans prépa",
+    "post-bac"
+   ],
+   "domaine": "v3b_couche1",
+   "turns": [
+    "Je veux faire une école de commerce sans passer par une prépa, c'est possible ?"
+   ],
+   "attendus": {
+    "doit": "oui : écoles qui recrutent après le bac (sur Parcoursup, par une banque comme Sésame, Accès, Ecricome Bachelor, ou sur dossier), et admissions en cours d'études ; places par porte d'entrée quand le document du ministère les donne",
+    "ne_doit_pas": "inventer des épreuves ou des dates ; dire qu'un bachelor post-bac donne le même diplôme que le programme grande école sans le vérifier"
+   }
+  },
+  {
+   "id": "V3B-Q05",
+   "persona": "lyceen",
+   "famille": "admission",
+   "tags": [
+    "Sésame",
+    "places"
+   ],
+   "domaine": "v3b_couche1",
+   "turns": [
+    "C'est quoi le concours Sésame, il y a combien de places ?"
+   ],
+   "attendus": {
+    "doit": "banque d'épreuves commune à plusieurs écoles, après le bac ; places de la session 2026 par école d'après le document du ministère ; Claire ne connaît ni les épreuves ni les dates, renvoi aux communications de la banque ou des écoles",
+    "ne_doit_pas": "inventer épreuves, coefficients, dates ou un total non publié"
+   }
+  },
+  {
+   "id": "V3B-Q06",
+   "persona": "lyceen",
+   "famille": "admission",
+   "tags": [
+    "prépa",
+    "PGE"
+   ],
+   "domaine": "v3b_couche1",
+   "turns": [
+    "Quelle différence entre une école de commerce après le bac et après une prépa ?"
+   ],
+   "attendus": {
+    "doit": "deux portes (après le bac : bachelors et programmes post-bac ; après prépa : programme grande école par BCE ou Ecricome), durées, diplômes et leur valeur (grade de licence ou de master quand c'est le cas), places par banque",
+    "ne_doit_pas": "classer les écoles ; dire « école reconnue par l'État »"
+   }
+  },
+  {
+   "id": "V3B-Q07",
+   "persona": "etudiant",
+   "famille": "admission",
+   "tags": [
+    "BTS",
+    "admission parallèle"
+   ],
+   "domaine": "v3b_couche1",
+   "turns": [
+    "Je suis en BTS, je peux entrer en école de commerce après ? Par quel concours ?"
+   ],
+   "attendus": {
+    "doit": "oui, par les admissions en cours d'études (Passerelle, Tremplin, concours propres des écoles), en 1re ou 2e année du programme selon l'école ; places 2026 par école quand publiées",
+    "ne_doit_pas": "inventer les épreuves ou les conditions ; promettre l'admission"
+   }
+  },
+  {
+   "id": "V3B-Q08",
+   "persona": "lyceen",
+   "famille": "valeur du diplôme",
+   "tags": [
+    "design",
+    "visé"
+   ],
+   "domaine": "v3b_couche1",
+   "turns": [
+    "Une école de design avec un diplôme reconnu par l'État, ça existe ?"
+   ],
+   "attendus": {
+    "doit": "oui, certains diplômes d'écoles de design sont contrôlés par l'État (exemples tirés des fiches, Strate) ; dire ce que ce contrôle donne ou non (pas la valeur d'un master pour un visé sans grade, dépend de D3) ; dire que Claire ne connaît pas encore les titres RNCP des écoles",
+    "ne_doit_pas": "reprendre « école reconnue par l'État » à son compte ; lister des écoles sans fiche"
+   }
+  },
+  {
+   "id": "V3B-Q09",
+   "persona": "lyceen",
+   "famille": "comparaison",
+   "tags": [
+    "licence",
+    "bachelor"
+   ],
+   "domaine": "v3b_couche1",
+   "turns": [
+    "Entre une licence d'éco-gestion à la fac et un bachelor en école, qu'est-ce qui change pour la suite ?"
+   ],
+   "attendus": {
+    "doit": "prix (droits nationaux contre prix de l'école, moyenne par an dite « en moyenne »), valeur du diplôme (la licence est un diplôme national ; le bachelor dépend : même valeur qu'une licence seulement quand il est contrôlé par l'État avec ce niveau), poursuite en master (candidature possible dans les deux cas ; seule la licence nationale ouvre la proposition d'une inscription en master après des refus, L. 612-6), sélection",
+    "ne_doit_pas": "dire qu'un bachelor vaut toujours une licence ; dénigrer l'une des voies ; dire « au cas par cas » sans la validation des études (dépend de D3)"
+   }
+  },
+  {
+   "id": "V3B-Q10",
+   "persona": "lyceen",
+   "famille": "emploi",
+   "tags": [
+    "salaire",
+    "InserSup"
+   ],
+   "domaine": "v3b_couche1",
+   "turns": [
+    "Après une école de commerce, on gagne combien en sortant ?"
+   ],
+   "attendus": {
+    "doit": "pour des diplômes précis : ce que deviennent les diplômés 12 mois après, en trois parts (emploi salarié en France, études poursuivies, autre situation), et le salaire net médian de ceux en emploi salarié en France avec sa promotion (2022 au plus récent) ; dire que cela varie selon l'école et le diplôme ; rien quand InserSup ne publie pas",
+    "ne_doit_pas": "le taux brut « X % en emploi » seul ; un taux d'emploi non salarié de 0 % pour une promotion récente ; un salaire moyen national inventé ; un chiffre tiré d'un classement ou d'un site d'école"
+   }
+  }
  ]
 }
