@@ -224,6 +224,60 @@ DECISIONS = {
                            "sans nom de programme ; seule fiche EGC de Nîmes"),
 }
 
+# Après la relecture indépendante (18/11, comparaison de Jarvis) : règle « non départagé sauf preuve écrite citée ».
+# - Fiche d'un AUTRE UAI que le lieu : gardée seulement si une source écrit le même site (coordonnées Onisep et catalogue
+#   Parcoursup 2026 à moins de 100 m, ou UAI du catalogue égal à celui du lieu) ;
+# - « probable » avec un autre diplôme au même lieu et au même niveau : gardé seulement si une source écrit le lien
+#   (page de l'action dans l'export Onisep, champ « AF page web », qui nomme le programme de la fiche).
+ONISEP_PAGE = "page de l'action dans l'export Onisep (« AF page web ») : "
+APRES_RELECTURE = {
+    "AF.94383|0383551D": d("non_departage", [], "fiche 12042 sous un autre UAI (0380272Z) ; coordonnées Onisep et "
+                           "Parcoursup à 2 009 m : le même site n'est pas écrit (relecture indépendante, R-03 et sœurs)"),
+    "AF.55326|0383504C": d("non_departage", [], "fiche 446 sous un autre UAI (0383384X) ; coordonnées à 407 m, adresse "
+                           "non concordante : le même site n'est pas écrit (relecture indépendante, R-10)"),
+    "AF.94760|0597001P": d("rattache_probable", ["psup:30793"], "fiche 30793 sous un autre UAI (0596163D) ; même site "
+                           "écrit : coordonnées Onisep et catalogue Parcoursup 2026 à 15 m ; seule fiche EGC de Lille"),
+    "AF.24855|0312012U": d("rattache_probable", ["psup:26098"], "fiche 26098 sous un autre UAI (0310156B) ; même site "
+                           "écrit : coordonnées Onisep et catalogue Parcoursup 2026 à 42 m ; « Bachelor en Management »"),
+    "AF.20692|0301829A": d("rattache_probable", ["psup:18261"], "le catalogue Parcoursup 2026 donne à la fiche 18261 "
+                           "l'UAI du lieu (0301829A ; la base porte 0300112E) ; « EGC de Nîmes », sans nom de programme"),
+    "AF.109421|0690197P": d("rattache_nomme", ["psup:26203", "psup:31992", "psup:31997", "psup:39326", "psup:39327"],
+                            ONISEP_PAGE + "em-lyon.com/fr/etudiant/bachelor/global-bba ; les cinq fiches nomment « Global "
+                            "BBA » ; l'autre diplôme du lieu a pour page « bsc-data-science » et sa fiche 45550"),
+    "AF.119679|0690197P": d("rattache_nomme", ["psup:45550"], ONISEP_PAGE + "em-lyon.com/fr/etudiant/bachelor/"
+                            "bsc-data-science ; fiche 45550 « Bachelor Data science for responsible business » (École "
+                            "centrale de Lyon et emlyon, UAI 0690187D)"),
+    "AF.104781|0590346F": d("rattache_nomme", ["psup:31991"], ONISEP_PAGE + "skema.edu/fr/programmes/global-bba ; la "
+                            "fiche nomme « Global BBA » ; l'autre diplôme du lieu a pour page « bachelor-en-management-et-"
+                            "sciences-de-lingenieur » et sa fiche 45549"),
+    "AF.55206|0451493D": d("rattache_nomme", ["psup:32466"], ONISEP_PAGE + "excelia-group.fr/.../excelia-business-school/"
+                           "bachelor-business-bac3 ; la fiche nomme « BACHELOR BUSINESS » ; la communication multimédia "
+                           "a pour page « bachelor-communication-et-strategies-digitales » (Excelia Communication School ; "
+                           "document des places, page 46)"),
+    "AF.94351|0371790V": d("rattache_nomme", ["psup:31887"], ONISEP_PAGE + "excelia-group.fr/.../bachelor-business-bac3 ; "
+                           "la fiche nomme « BACHELOR BUSINESS » ; la communication multimédia a une autre page"),
+    "AF.87732|0171427J": d("rattache_nomme", ["psup:31885"], ONISEP_PAGE + "excelia-group.fr/.../bachelor-business-bac3 ; "
+                           "la fiche nomme « BACHELOR BUSINESS » ; la communication multimédia a une autre page"),
+    "AF.143823|0753111Z": d("rattache_nomme", ["psup:49582"], ONISEP_PAGE + "psbedu.paris/fr/programmes/"
+                            "bachelor-tech-management ; la fiche nomme « Tech for Management » ; le document des places "
+                            "écrit « PSB Programme en Tech for Management (Bac+3) » (ligne 180)"),
+    "AF.78412|0753111Z": d("rattache_probable", ["psup:26223", "psup:39862"], "fiches « Bachelor Management International » "
+                           "et « International Bachelor in Management » ; le document des places écrit « Programme en "
+                           "management général et international (Bac+3) » (ligne 179) ; l'autre diplôme du lieu a sa "
+                           "fiche par écrit (49582, page Onisep « bachelor-tech-management »). Lien par le nom partiel : "
+                           "le plus faible des rattachements gardés"),
+    "AF.78881|0754566F": d("rattache_nomme", ["psup:35964"], ONISEP_PAGE + "ifmparis.fr/.../bachelor-fashion-design ; la "
+                           "fiche nomme « Bachelor of Arts in Fashion Design » ; 35963 va au chef de projet mode (page "
+                           "« bsc-management-de-la-mode-et-des-industries-creatives »)"),
+    "AF.61860|0595953A": d("rattache_nomme", ["psup:47377", "psup:47378", "psup:47379"], ONISEP_PAGE + "rubika-edu.com/"
+                           "formations/design/ ; les trois fiches nomment le design (produit, transport, 3D) ; les autres "
+                           "diplômes du lieu ont pour pages « animation » et « jeuxvideo »"),
+    "AF.101680|0763564L": d("meme_action", [], "même action Onisep que la ligne NEOMA (0760167U) ; la fiche du parcours "
+                            "Gastronomie (35461) nomme FAUCHON ; la fiche 35795 (parcours Distribution, ECAL) porte le "
+                            "même diplôme à NEOMA, jamais l'École Fauchon"),
+}
+DECISIONS.update(APRES_RELECTURE)
+
 # InserSup : corrections de la proposition (`insersup_propose`), clé « AF|UAI ». Valeur : (UAI, code) ou None, et motif.
 INSERSUP = {
     "AF.75626|0951266K": (("0951214D", "M000231"), "libellé « ... (GLOBAL BBA) DE L'ESSEC », UAI de l'ESSEC dans "

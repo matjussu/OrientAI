@@ -54,7 +54,7 @@ def main() -> None:
             json.loads((ICI / "proposition_rattachements.json").read_text(encoding="utf-8"))["lignes"]}
     with open(DEPOT / "data/reference/v3b_rattachements.csv", encoding="utf-8") as f:
         rat = {r["cle"]: r for r in csv.DictReader(f, delimiter=";")}
-    actions = {r["Action de Formation (AF) identifiant Onisep"]: r for r in lire_csv("actions")}
+    actions = {(r["Action de Formation (AF) identifiant Onisep"], r["ENS code UAI"].strip()): r for r in lire_csv("actions")}
     std = {r["Numero_Fiche"]: r for r in lire_csv("rncp_standard")}
     cert, part = defaultdict(list), defaultdict(list)
     for r in lire_csv("rncp_certificateurs"):
@@ -111,7 +111,7 @@ def main() -> None:
                 f"Graine {GRAINE}. Témoins glissés : {', '.join(TEMOINS)} (rattachement par lieu et niveau seuls faux).", ""]
 
     for i, k in enumerate(echantillon, 1):
-        l, a = prop[k], actions[prop[k]["AF"]]
+        l, a = prop[k], actions[(prop[k]["AF"], prop[k]["uai"])]
         lieu = a["Lieu d'enseignement (ENS) libellé"]
         s = std.get(l["rncp"], {})
         lignes = [f"# R-{i:02d}", "", "## Action Onisep (Idéo-Actions, version du 20/10/2026)", "",
@@ -187,7 +187,7 @@ def main() -> None:
         raise SystemExit(f"tiers partenaires attendus 9, lus {len(ti)}")
     for j, r in enumerate(ti, 1):
         af, uai = r["cle"].split("|")
-        a = actions[af]
+        a = actions[(af, uai)]
         lignes = [f"# T-{j:02d}", "", f"- lieu (Onisep) : {r['lieu']} ; UAI {uai} ; SIRET du lieu (Onisep structures) "
                   f": {siret_uai.get(uai, 'inconnu')} ; commune {a['ENS commune']}",
                   f"- formation (Onisep) : {r['intitule_onisep']}",
