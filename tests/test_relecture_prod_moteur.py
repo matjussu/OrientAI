@@ -499,3 +499,32 @@ def test_m19_compte_et_type_brut(o, sabote):
 def test_m19_levier_rougit(o, sabote):
     sabote("jargon_moteur_avant")
     assert not _temoin_m19(o)
+
+
+# ── R5 (contre-relecture de la PR A, 18/11) : deux recherches anciennes (présentes avant la PR A) ─────────────────────
+TEXTE_PASS_PARIS = "PASS (parcours d'accès spécifique santé) Parcours d'Accès Spécifique Santé (PASS) à Paris"
+
+
+def _temoin_r5(o) -> bool:
+    """« PASS à Paris » sans commune : Orsay (Paris-Saclay) et Bobigny (Sorbonne Paris Nord) passaient devant Paris, les
+    29 ex aequo départagés par id (G3 N1). Licences de Lille : le coût annuel ne lisait que les frais de scolarité de 3
+    fiches privées, « de 4620 € » pour 160 licences dont 111 publiques à 178 € de droits (G2 N-01)."""
+    t = o.executer("trouver_formation", {"texte": TEXTE_PASS_PARIS}).texte
+    montres = [l for l in t.splitlines() if l.startswith("- [")]
+    lille = o.executer("chercher_formations", {"types": ["licence"], "communes": ["59350"]}).texte
+    return (len(montres) == 10 and all(l.endswith("| Paris (score 1.0)") for l in montres)
+            and "de 178 € [psup:15007] à 6850 € [psup:39089] (114 renseignées)" in lille)
+
+
+def test_r5_recherches_commune_du_texte_et_cout_annuel(o, sabote):
+    assert _temoin_r5(o)
+
+
+def test_r5_leviers_rendent_les_recherches_d_avant_et_rougissent(o, sabote):
+    sabote("commune_du_texte_ignoree")
+    assert not _temoin_r5(o)
+    assert "Orsay (score 1.0)" in o.executer("trouver_formation", {"texte": TEXTE_PASS_PARIS}).texte
+    sabote("cout_borne_scolarite_seule")
+    assert not _temoin_r5(o)
+    assert "de 4620 € [psup:12503]" in o.executer("chercher_formations", {"types": ["licence"],
+                                                                         "communes": ["59350"]}).texte

@@ -179,7 +179,8 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              "las_compte_national", "sante_ligatures_perdues", "intitule_exact_apres", "duree_repartition",
              "dauphine_avant", "jargon_moteur_avant",
              # Contre-relecture de la PR A (18/11), retouches R1 à R10.
-             "homonyme_par_liste", "alternance_phrase_pr_a", "las_a_mi_chemin", "comparer_a_mi_chemin")
+             "homonyme_par_liste", "alternance_phrase_pr_a", "las_a_mi_chemin", "comparer_a_mi_chemin",
+             "commune_du_texte_ignoree", "cout_borne_scolarite_seule")
 # R2 (contre-relecture de la PR A, 18/11) : la définition unique de la ligne « Existe en alternance » d'une fiche
 # Parcoursup, que la valeur soit disponible ou non (`Outils._ligne_alternance`).
 DEFINITION_ALTERNANCE_PSUP = ("Pour une formation Parcoursup : une entrée en apprentissage en 1re année du même diplôme, "
@@ -1575,27 +1576,47 @@ class Outils:
         ens = "ens:" + hashlib.sha256(json.dumps(filtres, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:8]
         morceaux = []
         for champ, session, lib, unite, symbole in BORNES_RECHERCHE:
+            # R5 (contre-relecture de la PR A, 18/11 ; ancien, B241) : le coût annuel ne lisait que les frais de
+            # scolarité. Licences de Lille : « de 4620 € à 6850 € (3 renseignées) » sur 160, alors que 111 fiches
+            # publiques portent 178 € de droits d'inscription (G2 N-01). Une fiche sans frais de scolarité annuels
+            # compte par ses droits d'inscription annuels ; les fourchettes de l'Onisep, sans période, restent hors du
+            # compte et le libellé le dit. Levier `cout_borne_scolarite_seule`.
+            lib_ens = lib
+            champs = (champ,) + (("cout.droits_inscription_eur",) if champ == "cout.scolarite_annuel_eur"
+                                 and sabotage() != "cout_borne_scolarite_seule" else ())
             lus = []
             for i in range(0, len(ids), 900):
                 lot = ids[i:i + 900]
                 lus += self.base.con.execute(
-                    f"SELECT id, valeur_num, source_id FROM valeur WHERE champ = ? AND statut = 'disponible' "
-                    f"AND valeur_num IS NOT NULL AND (? IS NULL OR session = ?) AND id IN ({','.join('?' * len(lot))})",
-                    (champ, session, session, *lot)).fetchall()
+                    f"SELECT id, valeur_num, source_id, champ FROM valeur WHERE champ IN ({','.join('?' * len(champs))}) "
+                    f"AND statut = 'disponible' AND valeur_num IS NOT NULL AND (? IS NULL OR session = ?) "
+                    f"AND id IN ({','.join('?' * len(lot))})",
+                    (*champs, session, session, *lot)).fetchall()
+            if len(champs) > 1:
+                par_id: dict[str, tuple] = {}
+                for x in lus:       # les frais de scolarité de la fiche passent avant ses droits d'inscription
+                    if x[0] not in par_id or x[3] == champ:
+                        par_id[x[0]] = x
+                lus = list(par_id.values())
+                lib_ens = "coût annuel (frais de scolarité, ou à défaut droits d'inscription ; fourchettes sans " \
+                          "période non comptées)"
             if len({x[0] for x in lus}) < 2:
                 continue
             bas, haut = min(lus, key=lambda x: (x[1], x[0])), max(lus, key=lambda x: (x[1], x[0]))
             n = len({x[0] for x in lus})
             portee = f"ensemble : sur les {len(ids)} formations de cette recherche, {n} renseignées"
-            morceaux.append(f"{lib} de {_fr(bas[1])} {symbole} [{bas[0]}]{self._marque_borne(bas[0])} à "
+            morceaux.append(f"{lib_ens} de {_fr(bas[1])} {symbole} [{bas[0]}]{self._marque_borne(bas[0])} à "
                             f"{_fr(haut[1])} {symbole} [{haut[0]}]{self._marque_borne(haut[0])} ({n} renseignées)")
             cle = champ if session is None else f"{champ}@{session}"
             for borne, x in (("min", bas), ("max", haut)):
                 libelle = f"{lib[0].upper()}{lib[1:]}, {'minimum' if borne == 'min' else 'maximum'} sur les {len(ids)} formations de cette recherche"
                 r.valeurs.append({"valeur": float(x[1]), "unite": unite, "id": ens, "cle": f"{cle}:{borne}",
                                   "source_id": x[2], "portee": portee, "libelle": libelle})
-                r.valeurs.append({"valeur": float(x[1]), "unite": unite, "id": x[0], "cle": cle, "source_id": x[2],
-                                  "portee": None, "libelle": f"{lib[0].upper()}{lib[1:]}"})
+                cle_fiche = x[3] if session is None else f"{x[3]}@{session}"     # R5 : le champ lu pour cette fiche
+                r.valeurs.append({"valeur": float(x[1]), "unite": unite, "id": x[0], "cle": cle_fiche,
+                                  "source_id": x[2], "portee": None,
+                                  "libelle": (self.libelles.get(x[3]) if x[3] != champ else None)
+                                  or f"{lib[0].upper()}{lib[1:]}"})
             r.valeurs.append({"valeur": float(n), "unite": "effectif", "id": ens, "cle": f"{cle}:n",
                               "source_id": None, "portee": portee, "libelle": f"Formations renseignées pour {lib}"})
         if morceaux:
@@ -2537,8 +2558,18 @@ class Outils:
         # groupe d'égalité étant coupé par id. Levier `intitule_exact_apres`.
         exact = sabotage() != "intitule_exact_apres"
         mots_demandes = set(normaliser(p.texte).split())
+        # R5 (contre-relecture de la PR A, 18/11 ; ancien, présent avant la PR A) : « PASS à Paris » sans paramètre de
+        # commune trouvait « paris » dans le nom d'établissement d'Orsay (Paris-Saclay) et de Bobigny (Sorbonne Paris
+        # Nord) ; les 29 ex aequo étaient départagés par id, Orsay en tête (G3 N1). À score égal, une fiche dont la
+        # commune est nommée par le texte passe devant. Levier `commune_du_texte_ignoree`.
+        par_commune = sabotage() != "commune_du_texte_ignoree"
+
+        def hors_commune(f: dict) -> bool:
+            c = normaliser(f.get("commune") or "").split()
+            return not (c and set(c) <= mots_demandes)
         cands.sort(key=lambda x: (-x[0], apres and x[1]["id"] in par_enrichi,
-                                  exact and not set(x[1]["intitule_norm"].split()) <= mots_demandes, x[3], x[1]["id"]))
+                                  exact and not set(x[1]["intitule_norm"].split()) <= mots_demandes,
+                                  par_commune and hors_commune(x[1]), x[3], x[1]["id"]))
         groupe = sum(1 for c in cands if cands and c[0] == cands[0][0])
         n = groupe if CANDIDATS < groupe <= GROUPE_MAX and sabotage() != "ex_aequo_coupes" else CANDIDATS
         garde = cands[:n]

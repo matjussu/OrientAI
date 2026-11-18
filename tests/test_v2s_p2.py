@@ -198,6 +198,9 @@ def test_commune_francaise_ne_signale_pas_les_autres_sites_en_france():
 class _StubBornes:
     l4 = True
 
+    def _marque_borne(self, fid):       # R3 (18/11) : marque LAS d'une borne, sans objet pour ces fiches fictives
+        return ""
+
 
 @pytest.mark.parametrize("sabotage", [None, "bornes_ignorees"])
 def test_bornes_lues_sur_au_moins_deux_fiches(monkeypatch, sabotage):
