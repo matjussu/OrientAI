@@ -203,7 +203,7 @@ Formations d'écoles hors Parcoursup qui passent les mêmes filtres : 2 (source 
 Une fiche enrichie garde sa ligne de recherche ; s'y ajoute « même valeur qu'une licence » ou « contrôlé par l'État »,
 et le bornage d'ensemble (`_bornes_ensemble`) gagne le prix moyen par an et le salaire médian à 12 mois, avec sa promotion (Q3, Q10).
 
-**La ligne « Que deviennent les diplômés »** (retour de Jarvis du 18/11 : « 23,36 % en emploi salarié en France » se
+**La ligne « Que deviennent les diplômés »** (forme validée par Matteo, 15704 ; retour de Jarvis du 18/11 : « 23,36 % en emploi salarié en France » se
 lit « 23 % trouvent un emploi »). Mesure `mesures/m8_insersup_lisibilite.py`, sur l'export InserSup du 18/11 des
 diplômes visés et à grade d'écoles (2 864 lignes, 700 couples établissement et diplôme), et la note méthodologique du
 jeu, lue en entier :
@@ -299,7 +299,13 @@ Tranchée par Matteo (15702, 18/11) : **D3, option A**, la phrase complète des 
 licence. Pour entrer en master à l'université, il faut demander une validation de ses études : l'université examine le
 dossier, parfois avec un entretien, et décide »), même forme au niveau bac+5 pour le master.
 
-**Restent à Matteo : la forme de la ligne emploi (section 6), D4, D9.**
+Tranchée par Matteo (15704, 18/11) : **forme de la ligne emploi, option A**, telle que proposée en section 6 : trois
+parts entières qui font 100 % des diplômés, jamais le taux brut seul ; la phrase « la source ne suit pas assez de
+diplômés » quand l'autre situation atteint la moitié ; salaire médian toujours avec sa promotion ; taux non salarié jamais
+affiché pour les promotions 2023 et suivantes (celles que la base des non-salariés, arrêtée en 2023, ne couvre pas à 12
+mois : 519 zéros contre 28 valeurs positives, `m8`).
+
+**Restent à Matteo : D4, D9.**
 
 | | Question | Mesure | Ma proposition |
 |---|---|---|---|
