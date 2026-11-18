@@ -1,0 +1,61 @@
+"""V3b : fiches des concours communs (décision 14 de Matteo, option B ; `src/collect/concours_v3b.py`). Règle de
+rattachement écrite, contrôle T-V3B-CONCOURS et son levier `concours_compte_large`, rendu de la fiche."""
+from __future__ import annotations
+
+import json
+import sqlite3
+
+from src.collect import concours_v3b as K
+from src.collect import controles_v3b as C
+from src.eval.couverture import rendu_v3b as R
+
+T = C.tables()
+
+
+def base(fiches) -> sqlite3.Connection:
+    con = sqlite3.connect(":memory:")
+    con.execute("CREATE TABLE noeud (noeud_id TEXT, type_noeud TEXT, libelle TEXT, type_formation TEXT, formation_id TEXT, "
+                "cree_par_regle TEXT, attributs_json TEXT)")
+    con.execute("CREATE TABLE valeur (id TEXT, champ TEXT, session TEXT, valeur_num NUMERIC, valeur_texte TEXT, statut TEXT)")
+    noeuds, _ = K.lignes_sqlite(fiches)
+    con.executemany("INSERT INTO noeud VALUES (?, ?, ?, ?, ?, ?, ?)", [tuple(n.values()) for n in noeuds])
+    return con
+
+
+def test_huit_banques_et_la_regle(monkeypatch):
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_C", raising=False)
+    f = {x["cle"]: x for x in K.construire()}
+    assert len(f) == 8                                   # annexe 1 : Ecricome y a trois entrées
+    assert any(n["libelle"] == "Passerelle Bachelor" for n in f["passerelle"]["non_comptees"])
+    n_bachelor = next(n["n"] for n in f["passerelle"]["non_comptees"] if n["libelle"] == "Passerelle Bachelor")
+    assert n_bachelor not in {e["n"] for e in f["passerelle"]["ecoles"]}
+    assert any("total écrit" in n["raison"] for n in f["sesame"]["non_comptees"])     # le 1 072 d'emlyon
+    assert f["sesame"]["places"] == sum(e["places"] for e in f["sesame"]["ecoles"])
+
+
+def test_controle_vert_puis_levier_rouge(monkeypatch):
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_C", raising=False)
+    assert C.t_concours(base(K.construire()), T, {}) == []
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_C", "concours_compte_large")
+    assert C.t_concours(base(K.construire()), T, {})
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_C")
+
+
+def test_absence_rougit_sur_une_vraie_construction():
+    con = sqlite3.connect(":memory:")
+    con.execute("CREATE TABLE noeud (noeud_id TEXT, type_noeud TEXT, attributs_json TEXT)")
+    assert len(C.t_concours(con, T, {}, None)) == 8
+
+
+def test_rendu_de_la_fiche(monkeypatch):
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    f = {x["cle"]: x for x in K.construire()}
+    t = R.fiche_concours(f["passerelle"])
+    assert "concours commun à plusieurs écoles" in t and K.PHRASE_ANNEXE1 in t and R.EPREUVES in t
+    assert "« Passerelle Bachelor » (230 places, le document ne dit pas que c'est le Concours Passerelle)" in t
+
+
+def test_cas_du_test_d_acces_ecrits():
+    cas = json.loads(open("docs/catalogue/v3b/acces/cas_concours.json", encoding="utf-8").read())["cas"]
+    assert {c["vise"] for c in cas} == {f["id"] for f in K.construire()}
+    assert len(cas) == 16

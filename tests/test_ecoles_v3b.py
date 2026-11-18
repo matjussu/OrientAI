@@ -47,6 +47,9 @@ def construire(monkeypatch, levier: str | None = None, t: dict | None = None):
     e.construire()
     con = sqlite3.connect(":memory:")
     con.execute("CREATE TABLE valeur (id TEXT, champ TEXT, session TEXT, valeur_num NUMERIC, valeur_texte TEXT)")
+    con.execute("CREATE TABLE noeud (noeud_id TEXT, type_noeud TEXT, libelle TEXT, type_formation TEXT, "
+                "formation_id TEXT, cree_par_regle TEXT, attributs_json TEXT)")
+    con.executemany("INSERT INTO noeud VALUES (?, ?, ?, ?, ?, ?, ?)", [tuple(n.values()) for n in e.concours_noeuds])
     con.executemany("INSERT INTO valeur VALUES (?, ?, ?, ?, ?)",
                     [(v["id"], v["champ"], v["session"], v["valeur_num"], v["valeur_texte"]) for v in valeurs])
     return e, con

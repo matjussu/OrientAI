@@ -164,6 +164,8 @@ class EcolesV3b:
         # Nœud de chaque fiche neuve (le moteur ne charge les fiches `univ` que par `JOIN noeud`, mesure du 18/11 dans
         # `outils.py`) : écrit dans le graphe de la construction, et gardé ici pour la base de travail.
         self.noeuds: list[dict] = []
+        self.concours_noeuds: list[dict] = []
+        self.concours_ids: list[dict] = []
         self.ids_par_cle: dict[str, list[str]] = {}
 
     # ── fiches et valeurs
@@ -377,6 +379,16 @@ class EcolesV3b:
     def construire(self) -> None:
         if self.sabotage == "construction_a_blanc":
             return
+        # Fiches des concours communs (décision 14 de Matteo, option B) : nœuds `concours:*` et leurs noms de recherche.
+        from src.collect import concours_v3b as K
+        table = [x for lignes in self.t["places"].values() for x in lignes]
+        self.concours_noeuds, self.concours_ids = K.lignes_sqlite(K.construire(table, sabotage=self.sabotage or ""))
+        if self.g is not None:
+            for n in self.concours_noeuds:
+                self.g.ajouter_noeud(n["noeud_id"], "concours", n["libelle"], "V3B_CONCOURS",
+                                     attributs=json.loads(n["attributs_json"]))
+            for i in self.concours_ids:
+                self.g.ajouter_identifiant(i["noeud_id"], i["systeme"], i["valeur"], i["source_id"])
         rat = self.t["rattachements"]
         for cle, a in self.t["actions"].items():
             r = rat.get(cle)
@@ -429,7 +441,8 @@ def appliquer_sqlite(con, ecoles: "EcolesV3b", nouvelles_formations: list[dict],
     inserer("formation", nouvelles_formations)
     inserer("lieu", nouveaux_lieux)
     inserer("valeur", [v for v in ecoles.valeurs if v["champ"].startswith("ecole_")])
-    inserer("noeud", ecoles.noeuds)
+    inserer("noeud", ecoles.noeuds + ecoles.concours_noeuds)
+    inserer("identifiant", ecoles.concours_ids)
     # Alias de recherche (B517) : lus par l'index du moteur à C3 ; écrits ici pour que la base de travail les porte.
     inserer("identifiant", [{"noeud_id": i, "systeme": sy, "valeur": v, "source_id": S_ONISEP} for i, sy, v in ecoles.alias])
     con.commit()

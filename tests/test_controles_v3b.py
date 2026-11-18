@@ -157,6 +157,8 @@ TEMOINS = {
         ("psup:26157", "ecole_places_2026", None, json.dumps(_places(14, T["places"][14][0]["rncp"]))))),
     "entree_absente": ("T-V3B-ENTREE", lambda lignes: [x for x in lignes if not (x[0] == "psup:26156"
                                                                                    and x[1] == "ecole_entree")]),
+    # Fiches de concours : toute porte qui nomme la banque compte (Passerelle Bachelor, le total écrit d'emlyon).
+    "concours_compte_large": ("T-V3B-CONCOURS", lambda lignes: lignes),
     "tiers_par_siren": ("T-V3B-TIERS", ajouter(
         ("psup:26156", "ecole_delivre_par", None, "Le diplôme est délivré par CentraleSupélec."))),
     "taux_brut_seul": ("T-V3B-EMPLOI", remplacer(
@@ -171,7 +173,15 @@ def test_chaque_levier_rougit_son_controle(tmp_path, levier):
     assert C.LEVIERS[controle] == levier
     from tests.test_ecoles_v3b import avec_incoherent
     t = avec_incoherent(T) if levier == "incoherent_affiche" else T
-    out = C.controler(base(tmp_path, levier, modifier), t, cles=CLES)
+    con = base(tmp_path, levier, modifier)
+    if levier == "concours_compte_large":
+        from src.collect import concours_v3b as K
+        table = [x for lignes in T["places"].values() for x in lignes]
+        noeuds, _ = K.lignes_sqlite(K.construire(table, sabotage=levier))
+        con.execute("CREATE TABLE noeud (noeud_id TEXT, type_noeud TEXT, libelle TEXT, type_formation TEXT, "
+                    "formation_id TEXT, cree_par_regle TEXT, attributs_json TEXT)")
+        con.executemany("INSERT INTO noeud VALUES (?, ?, ?, ?, ?, ?, ?)", [tuple(n.values()) for n in noeuds])
+    out = C.controler(con, t, cles=CLES)
     assert controle in out, out
 
 
@@ -259,4 +269,4 @@ def test_leviers_tous_temoins():
     """Chaque contrôle nommé a son levier, et chaque levier de base a son témoin fautif ici."""
     base_ = {v for k, v in C.LEVIERS.items() if k in C.CONTROLES}
     assert base_ == set(TEMOINS), base_ ^ set(TEMOINS)
-    assert len(C.LEVIERS) == 17          # 16 contrôles (dont CAMPUS, TOTAL, INCOHERENT, PORTEE, ENTREE) et la licence
+    assert len(C.LEVIERS) == 18          # 17 contrôles (dont CAMPUS, TOTAL, INCOHERENT, PORTEE, ENTREE, CONCOURS) et la licence

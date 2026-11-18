@@ -63,6 +63,8 @@ LEVIERS = {
     "T-V3B-PORTEE": "places_portee_tue",
     # Retour de Matteo (15742) : chaque fiche dit après quoi on y entre et pour combien d'années.
     "T-V3B-ENTREE": "entree_absente",
+    # Décision 14 de Matteo (option B, 18/11) : fiches des concours communs, depuis l'annexe 1 et la table seules.
+    "T-V3B-CONCOURS": "concours_compte_large",
     "T-V3B-TIERS": "tiers_par_siren",
     "T-V3B-EMPLOI": "taux_brut_seul",
     "T-V3B-BLOC": "bloc_melange",          # et bloc_sans_grade, bloc_master_porte (sorties d'outils, sorties_v3b.py)
@@ -347,6 +349,31 @@ def t_entree(con, t, fs) -> list[str]:
     return out
 
 
+def t_concours(con, t, fs, cles: set | None = None) -> list[str]:
+    """Chaque banque de l'annexe 1 a son nœud `concours:<clé>` (sur une vraie construction, `cles` None), et son contenu
+    est celui que la règle de rattachement donne sur la table relue : écoles, places, portes non comptées."""
+    from src.collect import concours_v3b as K
+    table = [x for lignes in t["places"].values() for x in lignes]
+    attendu = {f["id"]: f for f in K.construire(table, sabotage="")}
+    try:
+        lus = {i: json.loads(a) for i, a in con.execute("SELECT noeud_id, attributs_json FROM noeud WHERE type_noeud = 'concours'")}
+    except sqlite3.OperationalError:
+        lus = {}
+    out = []
+    for i, f in attendu.items():
+        x = lus.get(i)
+        if x is None:
+            if cles is None:
+                out.append(f"{i} : fiche de concours absente")
+            continue
+        if (x.get("places"), [e["n"] for e in x.get("ecoles", [])]) != (f["places"], [e["n"] for e in f["ecoles"]]):
+            out.append(f"{i} : {x.get('places')} places sur {len(x.get('ecoles', []))} lignes, attendu {f['places']} sur "
+                       f"{len(f['ecoles'])} (règle de rattachement)")
+        if sorted(e["n"] for e in x.get("non_comptees", [])) != sorted(e["n"] for e in f["non_comptees"]):
+            out.append(f"{i} : portes non comptées différentes de la règle")
+    return out
+
+
 def t_tiers(con, t, fs) -> list[str]:
     """« Délivré par » seulement depuis la table relue, verdict `autre_ecole`."""
     out = []
@@ -404,9 +431,9 @@ def canonique(avant: sqlite3.Connection, apres: sqlite3.Connection) -> list[str]
         if "id" in cols:
             conds.append("id NOT LIKE 'univ:e%'")
         if nom == "noeud":
-            conds.append("noeud_id NOT LIKE 'univ:e%'")
+            conds.append("noeud_id NOT LIKE 'univ:e%' AND noeud_id NOT LIKE 'concours:%'")
         if nom == "identifiant":
-            conds.append("systeme != 'alias_recherche_ecole'")
+            conds.append("systeme NOT IN ('alias_recherche_ecole', 'alias_recherche_concours')")
         if nom == "valeur" or nom == "champ":
             conds.append(f"champ NOT IN ({','.join('?' * len(champs))})")
         if nom == "source":
@@ -435,7 +462,7 @@ CONTROLES = {"T-V3B-RECO": t_reco, "T-V3B-ECHEANCE": t_echeance, "T-V3B-RATTACHE
              "T-V3B-DOUBLON": t_doublon, "T-V3B-MOTS": t_mots, "T-V3B-PRIX": t_prix, "T-V3B-PLACES": t_places,
              "T-V3B-TIERS": t_tiers, "T-V3B-EMPLOI": t_emploi, "T-V3B-CAMPUS": t_campus,
              "T-V3B-TOTAL": t_total, "T-V3B-INCOHERENT": t_incoherent,
-             "T-V3B-PORTEE": t_portee, "T-V3B-ENTREE": t_entree}
+             "T-V3B-PORTEE": t_portee, "T-V3B-ENTREE": t_entree, "T-V3B-CONCOURS": t_concours}
 
 
 def controler(con: sqlite3.Connection, t: dict | None = None, cles: set | None = None) -> dict[str, list]:
@@ -448,7 +475,7 @@ def controler(con: sqlite3.Connection, t: dict | None = None, cles: set | None =
     if not fs:
         out["T-V3B-PRESENCE"] = ["aucune fiche de la couche 1 dans la base (donnée absente)"]
     for nom, f in CONTROLES.items():
-        fautes = f(con, t, fs, cles) if nom == "T-V3B-RECO" else f(con, t, fs)
+        fautes = f(con, t, fs, cles) if nom in ("T-V3B-RECO", "T-V3B-CONCOURS") else f(con, t, fs)
         if fautes:
             out[nom] = fautes
     return out
