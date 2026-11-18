@@ -27,7 +27,7 @@ procédure (section 7 si un geste de prod a déjà eu lieu).
 | C6 sur la tête finale : `src_v2_sha` (git archive), base fichier et canonique, `corpus_sha` dans `ATTENDU_V2W` et `docs/prod/empreintes_attendues.json` | après l'index | `tests/api` verts hors base locale |
 | Contre-relecture ciblée de l'affichage (nouveau tirage forçant R2, « en tout », un « par an » publié) | après la reconstruction | rendue par Jarvis |
 | Test d'accès après, rejoué sur la base finale | après la reconstruction | au moins 46 sur 54, case pour case relue |
-| Banc « après » (10 questions, `docs/catalogue/v3b/lanceurs/`) | sur go de Jarvis après les relecteurs | `entree_max.json` écrit (le lanceur des témoins de prod en a besoin, §6) |
+| Banc « après » (10 questions, `docs/catalogue/v3b/lanceurs/`), joué AVANT la prod (décision de Jarvis du 18/11 ; go de Matteo déjà donné, plafond restant 2,95 USD) | après le test d'accès | `entree_max.json` écrit (le lanceur des témoins de prod en a besoin, §6 ; aucun seuil fixé à la main) |
 | Front, PR `OrientAI_Platform` `feat/v3b-ecoles` (0b3827f) | poussée, vérification du kit web à faire | `/verify-web` vert, baselines inchangées |
 
 Base candidate : **à relever après la reconstruction** (le 18/11 : 27360f1a9cf6 / 79210ffe1ff4, AVANT les corrections de
@@ -41,8 +41,8 @@ la relecture : elle ne part pas).
 | Déploiement actif | `railway deployment list $P --json` : id COMPLET du déploiement SUCCESS servi, noté ici : c'est l'**ancre de retour** (section 7) |
 | Variables (noms seulement) | `ORIENTIA_BASE_C_PATH` (valeur notée : c'est la valeur de retour) ; ni `ORIENTIA_V2_VERSION`, ni `ORIENTIA_SABOTAGE_*` |
 | Volume | au moins 500 Mo libres ; dossier `base_c_<date>_v3b/` absent avant la section 4 |
-| PR du back | #343 (PR B) et la PR de `feat/v3b-couche1-c3` MERGEABLE, CI « pytest deterministe » verte sur leurs têtes ; `origin/main` ancêtre des deux ; dépôt PRIVATE |
-| Têtes | sha COMPLETS notés ; `src_v2_sha` de `git archive <tête V3b>` = celui de C6 |
+| PR du back | la PR de `feat/v3b-couche1-c3` MERGEABLE, CI « pytest deterministe » verte sur sa tête ; `origin/main` ancêtre ; tête de #343 ancêtre de la tête V3b (`git merge-base --is-ancestor`) ; dépôt PRIVATE |
+| Tête | sha COMPLET noté ; `src_v2_sha` de `git archive <tête V3b>` = celui de C6 |
 | PR du front | `feat/v3b-ecoles` MERGEABLE, vérification du kit web jointe |
 | Tour en cours | aucune ligne `POST /v2/answer/stream` des 3 dernières minutes sans ligne de tour après elle |
 | Heure | hors des minutes :15 à :35 (canary à :23) pour les sections 5 et 7 |
@@ -58,8 +58,10 @@ la relecture : elle ne part pas).
 
 ## 3. PR du back (aucun déploiement)
 
-Ordre de fusion décidé par Jarvis : **#343, puis la PR V3b**. La PR V3b contient #343 (fusion de sa branche, §0) ; sa
-base est `main`. Description pour la prod par l'API (`gh api -X PATCH repos/matjussu/OrientAI/pulls/<n> -F body=@<f>`).
+**Une seule fusion côté back : la PR V3b** (décision de Jarvis du 18/11). Elle contient #343 (fusion de sa branche, §0),
+qui n'est pas fusionnée à part : aucune fenêtre où le code de #343 servirait seul sur une autre base. Sa base est
+`main`. Description pour la prod par l'API (`gh api -X PATCH repos/matjussu/OrientAI/pulls/<n> -F body=@<f>`), avec le
+paragraphe sur #343 relu par Claudette 1 (`docs/catalogue/v3b/PR-couche1.md`).
 
 ## 4. Base sur le volume (aucun déploiement)
 
@@ -87,12 +89,10 @@ Hors des minutes :15 à :35. Relire juste avant « Tour en cours », « Têtes �
    ```
    Témoin : variable relue (ce nom) ; aucun déploiement nouveau ; `/health` inchangé (la variable n'est lue qu'au
    démarrage).
-2. `gh pr ready 343` puis `gh pr merge 343 --merge --match-head-commit <sha COMPLET de #343>`. Aussitôt :
-   `railway deployment list $P --json`. **Si un déploiement du commit de fusion de #343 démarre** (contraire au
-   principe), il servirait #343 seule sur la base V3b et le v2 refuserait de démarrer : variable remise à sa valeur du §1
-   en `--skip-deploys`, rapport à Jarvis, arrêt (§7 si le déploiement a abouti).
-3. PR V3b : `gh pr ready <n>` puis `gh pr merge <n> --merge --match-head-commit <sha COMPLET V3b>`. Témoin : sha de la
-   fusion ; aucun déploiement parti seul (même règle qu'au 2).
+2. PR V3b : `gh pr ready <n>` puis `gh pr merge <n> --merge --match-head-commit <sha COMPLET V3b>`. Témoins : sha de la
+   fusion ; #343 marquée fusionnée par GitHub ; `railway deployment list $P --json` : aucun déploiement parti seul (s'il
+   en part un, il sert la base V3b avec le bon code : on le laisse aller à son terme et on passe au §6, sans `railway up`).
+3. (sans objet : une seule fusion)
 4. `railway up` depuis le commit de fusion (voie du 15/11) :
    ```
    D=<dossier jetable> ; rm -rf "${D:?}" ; mkdir -p "$D"
@@ -115,8 +115,8 @@ Hors des minutes :15 à :35. Relire juste avant « Tour en cours », « Têtes �
    fiche Parcoursup enrichie (section présente, Parcoursup gardé), une fiche d'apprentissage gratuite (« gratuit pour
    l'apprenti » d'abord), une fiche de Dauphine (inchangée). Captures relues avant d'écrire « fait ».
 4. Trois vraies questions : `docs/catalogue/v3b/lanceurs/temoins_prod_v3b.py tours --entree-max <entree_max.json>`
-   (`railway run $P -- ...`). **Le lanceur refuse de partir sans `VERSION` nommée (v2w, à poser dans le lanceur à C6) et
-   sans `entree_max.json` du banc « après »** : si le banc n'est pas joué, décision de Jarvis avant ce point.
+   (`railway run $P -- ...`). Le lanceur refuse de partir sans `VERSION` nommée (v2w, posée dans le lanceur à C6) et
+   sans `entree_max.json` du banc « après », joué avant la prod (§0).
 5. Lignes de journal (`railway logs $P --json -n 500`), puis `temoins_prod_v3b.py lignes` ; `/health` après les tours :
    0 écart.
 
@@ -137,18 +137,17 @@ UNE phrase, tapée dans le terminal de Claudette 2 (le classifieur refuse ces ge
 tient lieu de merge-approval pour les trois PR :
 
 « J'autorise Claudette 2 à mettre en prod le train V3b : fusionner la PR du front feat/v3b-ecoles à sa tête vérifiée,
-puis envoyer la base reconstruite sur le volume Railway, poser ORIENTIA_BASE_C_PATH, fusionner #343 puis la PR V3b à
-leurs têtes vérifiées, déployer le commit de fusion avec la commande railway up préparée, et jouer les témoins jusqu'à
+puis envoyer la base reconstruite sur le volume Railway, poser ORIENTIA_BASE_C_PATH, fusionner la PR V3b (qui porte
+#343) à sa tête vérifiée, déployer le commit de fusion avec la commande railway up préparée, et jouer les témoins jusqu'à
 0,40 USD. »
 
 Retour arrière (section 7), s'il le faut : Matteo clique lui-même « Redeploy » sur l'ancre.
 
 ## 9. Ce qui n'est pas établi
 
-- Que la fusion d'une PR du back ne déploie pas : **supposé** d'après les 12/11, 15/11 et 17/11 ; relu au geste (§5.2).
-  Si ce n'est plus vrai, l'ordre « #343 puis V3b » laisse une fenêtre où #343 seule serait déployée sur la base V3b et
-  refuserait de démarrer. Alternative à trancher par Jarvis : ne fusionner que la PR V3b (elle contient #343, que
-  GitHub marque alors fusionnée).
+- Que la fusion de la PR du back ne déploie pas : **supposé** d'après les 12/11, 15/11 et 17/11 ; relu au geste (§5.2).
+  Avec une seule fusion (décision de Jarvis du 18/11), un déploiement parti seul servirait déjà le bon code sur la bonne
+  base : il n'y a plus de fenêtre dangereuse, seulement un `railway up` devenu inutile.
 - Le pic de mémoire en prod avec la base V3b (441 Mo contre 440 pour la PR B) : supposé égal, pas mesuré.
 - La marge du 1er appel au cerveau : la couche 1 n'ajoute aucun caractère au catalogue d'outils (18 204, mesuré le
   18/11) ; les corrections de Claudette 1 et les miennes ne le touchent pas (à remesurer à C6 sur la tête finale).

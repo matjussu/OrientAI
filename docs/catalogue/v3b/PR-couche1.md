@@ -1,7 +1,32 @@
 # PR : V3b couche 1, écoles privées (diplômes visés et à grade) et concours communs
 
-Branche `feat/v3b-couche1-c2` (ordre 2026-11-16-1340). **Ne pas fusionner avant la PR B de Claudette 1** : rebase sur
-`main` après elle, puis branchement de C2 dans `base_etape_c.py` (un commit) et C6. Rien n'est servi par cette PR seule.
+Branche `feat/v3b-couche1-c3` (ordre 2026-11-16-1340), vers `main`. **C'est la SEULE fusion du back pour ce train**
+(décision de Jarvis du 18/11) : elle contient la PR B de Claudette 1 (#343), qui n'est pas fusionnée à part. Une fusion,
+un déploiement ; aucune fenêtre où le code de #343 servirait seul. Base et code ensemble : à fusionner avec l'envoi de
+la base reconstruite sur le volume et `ORIENTIA_BASE_C_PATH`, jamais avant, sur la phrase de Matteo
+(`docs/catalogue/v3b/PROCEDURE-prod-v3b.md`).
+
+> **Texte À METTRE À JOUR après la fusion de la branche de Claudette 1 et la reconstruction** : les chiffres des
+> sections suivantes datent de C2 et de la base 79210ffe1ff4 ; les corrections de la relecture d'affichage du 18/11
+> (A, B, C1, C2, D, E-09, S-12, départage des égalités, faux voisins, C4, C6) y seront décrites avec leurs mesures.
+
+## Ce que cette PR porte de #343 (relecture de la prod, PR B, Claudette 1)
+
+Les commits de `feat/relecture-affichage-prod-base` sont dans cette branche (rebasée sur sa tête 46764645 le 18/11,
+puis fusion de ses corrections suivantes, `git merge`, jamais de rejeu). Leur description, leurs mesures et leurs leviers
+restent ceux de **#343**, qui fait foi ; détail dans `docs/catalogue/revue/RAPPORT-relecture-prod.md` et
+`docs/catalogue/revue/relecture-prod/M*.md`. Mécanismes portés :
+- base : R2 (département du jeu d'apprentissage), M4 (sélectivité vide), M20 (nom du département), M9 (définitions),
+  M13 (neuves présentes avant, alternance datée), M5 (coût sans période, montants sous condition), M2 option A et M8
+  (données ouvertes 2025, parts sur zéro), M12a (doubles diplômes), M19 (T-JARGON), M17a à M17c (places de santé),
+  M6c (type « cs » par l'intitulé), M15a à M15c (insertion), M16 (lieux à vérifier) ;
+- moteur, sous `src_v2_sha` : `sante.py` (raison de page non lue, parts LAS, écart au total) et `outils.py`
+  (`CS_PAR_INTITULE`, `lieu_a_verifier`, `lister_valeurs` des CS) ;
+- corrections du 18/11 au soir de la relecture d'affichage (sept constats : raison InserJeunes sans cause, taux national
+  seul, homonymes, lien de Lille, « non disponible ; N places », « jeu » dans les libellés de source avec T-JARGON
+  étendu, tirets longs) : **liste et mesures à reprendre de #343 au moment de la fusion** ;
+- **#343 sera fermée comme portée par cette PR** (GitHub la marque fusionnée quand ses commits entrent dans `main`).
+Ce paragraphe est relu par Claudette 1.
 
 ## Ce que la PR apporte
 
