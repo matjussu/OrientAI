@@ -138,6 +138,10 @@ TEMOINS = {
                                                       texte="8000 euros par an")),
     "places_autre_ecole": ("T-V3B-PLACES", ajouter(
         ("univ:eSMS000001", "ecole_places_2026", None, json.dumps(_places(77, "RNCP39442"))))),
+    # B528 : les places du campus de Sèvres (Strate, ligne 240) sur une fiche de Cergy.
+    "places_autre_campus": ("T-V3B-CAMPUS", ajouter(
+        ("psup:26156", "ecole_places_2026", None, json.dumps(
+            [{"n": 240, "page": 49, "colonne": "ast_2e_annee", "libelle": "Sèvres", "nombre": 30}])))),
     "tiers_par_siren": ("T-V3B-TIERS", ajouter(
         ("psup:26156", "ecole_delivre_par", None, "Le diplôme est délivré par CentraleSupélec."))),
     "taux_brut_seul": ("T-V3B-EMPLOI", remplacer(
@@ -238,4 +242,4 @@ def test_leviers_tous_temoins():
     """Chaque contrôle nommé a son levier, et chaque levier de base a son témoin fautif ici."""
     base_ = {v for k, v in C.LEVIERS.items() if k in C.CONTROLES}
     assert base_ == set(TEMOINS), base_ ^ set(TEMOINS)
-    assert len(C.LEVIERS) == 12          # 11 contrôles et la garde de licence de la construction (T-V3B-LICENCE)
+    assert len(C.LEVIERS) == 13          # 12 contrôles (T-V3B-CAMPUS, B528) et la garde de licence de la construction

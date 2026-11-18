@@ -191,14 +191,24 @@
       200
      ]
     ],
-    "ast1_banque": [],
+    "ast1_banque": [
+     [
+      "Passerelle (Bac+)",
+      2
+     ]
+    ],
     "ast1_places": [
      [
       "",
       50
      ]
     ],
-    "ast2_banque": [],
+    "ast2_banque": [
+     [
+      "Passerelle (Bac+)",
+      3
+     ]
+    ],
     "ast2_places": [
      [
       "",
@@ -272,16 +282,7 @@
       55
      ]
     ],
-    "ast1_banque": [
-     [
-      "maths spé et prépa ENS D",
-      1
-     ],
-     [
-      "D",
-      2
-     ]
-    ],
+    "ast1_banque": [],
     "ast1_places": [
      [
       "",
@@ -290,14 +291,6 @@
      [
       "scientifiques) et",
       105
-     ],
-     [
-      "ENS D",
-      1
-     ],
-     [
-      "et D",
-      2
      ]
     ],
     "ast2_banque": [],
@@ -339,9 +332,9 @@
     },
     {
      "colonne": "ast_1re_annee",
-     "libelle": "D1 D2)",
+     "libelle": "D1 D2), et",
      "places_texte": "et 105 (ENS D1 et D2)",
-     "nombre": null,
+     "nombre": 105,
      "page": 3
     },
     {
@@ -482,7 +475,7 @@
    "portes": [
     {
      "colonne": "prepa",
-     "libelle": "BCE",
+     "libelle": "BCE, ECG+ECT",
      "places_texte": "525 (ECG+ECT)",
      "nombre": 525,
      "page": 3
@@ -1246,7 +1239,12 @@
       5
      ]
     ],
-    "ast1_banque": [],
+    "ast1_banque": [
+     [
+      "Passerelle (Bac+)",
+      2
+     ]
+    ],
     "ast1_places": [
      [
       "",
@@ -1257,7 +1255,16 @@
       30
      ]
     ],
-    "ast2_banque": [],
+    "ast2_banque": [
+     [
+      "Passerelle (Bac+)",
+      3
+     ],
+     [
+      "Admissions AST2 (Bac+)",
+      3
+     ]
+    ],
     "ast2_places": [
      [
       "",
@@ -1677,16 +1684,7 @@
       15
      ]
     ],
-    "ast1_banque": [
-     [
-      "Ecricome Tremplin Bac+ 2  Profils scientifiques ENS D",
-      1
-     ],
-     [
-      "/D",
-      2
-     ]
-    ],
+    "ast1_banque": [],
     "ast1_places": [
      [
       "",
@@ -1782,16 +1780,7 @@
       50
      ]
     ],
-    "ast1_banque": [
-     [
-      "Ecricome Tremplin Bac+ 2  Prépa scientifiques Prépa D",
-      1
-     ],
-     [
-      "/D",
-      2
-     ]
-    ],
+    "ast1_banque": [],
     "ast1_places": [
      [
       "",
@@ -1894,16 +1883,7 @@
       10
      ]
     ],
-    "ast1_banque": [
-     [
-      "Ecricome Tremplin Bac+ 2  Profils scientifiques Concours MBS Bac+ 2  Prépas D",
-      1
-     ],
-     [
-      "/D",
-      2
-     ]
-    ],
+    "ast1_banque": [],
     "ast1_places": [
      [
       "",
@@ -2014,16 +1994,7 @@
       705100
      ]
     ],
-    "ast1_banque": [
-     [
-      "Ecricome Tremplin Bac+ 2  Prépas D",
-      1
-     ],
-     [
-      "/D",
-      2
-     ]
-    ],
+    "ast1_banque": [],
     "ast1_places": [
      [
       "",
@@ -2126,16 +2097,7 @@
       20
      ]
     ],
-    "ast1_banque": [
-     [
-      "Ecricome Tremplin Bac+ 2  Prépas D",
-      1
-     ],
-     [
-      "/D",
-      2
-     ]
-    ],
+    "ast1_banque": [],
     "ast1_places": [
      [
       "",
@@ -2802,7 +2764,7 @@
     "principale_banque": [],
     "principale_places": [
      [
-      "",
+      "nombre total de places toutes voies confondues",
       1072
      ]
     ],
@@ -2836,7 +2798,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "SESAME",
+     "libelle": "SESAME, nombre total de places toutes voies confondues",
      "places_texte": "1072 (nombre total de places toutes voies confondues)",
      "nombre": 1072,
      "page": 8
@@ -2910,11 +2872,7 @@
       90
      ],
      [
-      "Accords de partenariat",
-      5
-     ],
-     [
-      "ème année",
+      "Accords de partenariat (5ème année)",
       40
      ]
     ]
@@ -2943,14 +2901,7 @@
     },
     {
      "colonne": "ast_4e_annee",
-     "libelle": "Accords de partenariat",
-     "places_texte": "",
-     "nombre": 5,
-     "page": 8
-    },
-    {
-     "colonne": "ast_4e_annee",
-     "libelle": "ème année",
+     "libelle": "Accords de partenariat (5ème année)",
      "places_texte": "",
      "nombre": 40,
      "page": 8
@@ -3545,7 +3496,7 @@
     ],
     "ast_3e_annee": [
      [
-      "AST (candidats issus de BTS/DUT",
+      "AST (candidats issus de BTS/DUT)",
       10
      ]
     ]
@@ -3567,7 +3518,7 @@
     },
     {
      "colonne": "ast_3e_annee",
-     "libelle": "AST (candidats issus de BTS/DUT",
+     "libelle": "AST (candidats issus de BTS/DUT)",
      "places_texte": "",
      "nombre": 10,
      "page": 10
@@ -7705,9 +7656,9 @@
     },
     {
      "colonne": "principale",
-     "libelle": "Propre",
+     "libelle": "Propre, nationale",
      "places_texte": "nationale : 300",
-     "nombre": null,
+     "nombre": 300,
      "page": 23
     },
     {
@@ -9645,11 +9596,7 @@
     ],
     "ast_1re_annee": [
      [
-      "Internationaux",
-      1
-     ],
-     [
-      "ère année",
+      "Internationaux 1ère année",
       350
      ],
      [
@@ -9659,29 +9606,13 @@
     ],
     "ast_2e_annee": [
      [
-      "Bachelor",
-      2
-     ],
-     [
-      "ème &",
-      3
-     ],
-     [
-      "ème années",
+      "Bachelor 2ème & 3ème années",
       150
      ]
     ],
     "ast_3e_annee": [
      [
-      "Internationaux",
-      2
-     ],
-     [
-      "ème &",
-      3
-     ],
-     [
-      "ème années",
+      "Internationaux 2ème & 3ème années",
       350
      ]
     ]
@@ -9696,14 +9627,7 @@
     },
     {
      "colonne": "ast_1re_annee",
-     "libelle": "Internationaux",
-     "places_texte": "",
-     "nombre": 1,
-     "page": 30
-    },
-    {
-     "colonne": "ast_1re_annee",
-     "libelle": "ère année",
+     "libelle": "Internationaux 1ère année",
      "places_texte": "",
      "nombre": 350,
      "page": 30
@@ -9717,42 +9641,14 @@
     },
     {
      "colonne": "ast_2e_annee",
-     "libelle": "Bachelor",
-     "places_texte": "",
-     "nombre": 2,
-     "page": 30
-    },
-    {
-     "colonne": "ast_2e_annee",
-     "libelle": "ème &",
-     "places_texte": "",
-     "nombre": 3,
-     "page": 30
-    },
-    {
-     "colonne": "ast_2e_annee",
-     "libelle": "ème années",
+     "libelle": "Bachelor 2ème & 3ème années",
      "places_texte": "",
      "nombre": 150,
      "page": 30
     },
     {
      "colonne": "ast_3e_annee",
-     "libelle": "Internationaux",
-     "places_texte": "",
-     "nombre": 2,
-     "page": 30
-    },
-    {
-     "colonne": "ast_3e_annee",
-     "libelle": "ème &",
-     "places_texte": "",
-     "nombre": 3,
-     "page": 30
-    },
-    {
-     "colonne": "ast_3e_annee",
-     "libelle": "ème années",
+     "libelle": "Internationaux 2ème & 3ème années",
      "places_texte": "",
      "nombre": 350,
      "page": 30
@@ -9834,11 +9730,7 @@
     ],
     "ast_2e_annee": [
      [
-      "IBBA",
-      2
-     ],
-     [
-      "ème année",
+      "IBBA 2ème année",
       20
      ]
     ]
@@ -9860,14 +9752,7 @@
     },
     {
      "colonne": "ast_2e_annee",
-     "libelle": "IBBA",
-     "places_texte": "",
-     "nombre": 2,
-     "page": 30
-    },
-    {
-     "colonne": "ast_2e_annee",
-     "libelle": "ème année",
+     "libelle": "IBBA 2ème année",
      "places_texte": "",
      "nombre": 20,
      "page": 30
@@ -12910,9 +12795,16 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concours propre",
+     "libelle": "Concours propre, National",
      "places_texte": "National : 610 International : 330",
-     "nombre": null,
+     "nombre": 610,
+     "page": 39
+    },
+    {
+     "colonne": "principale",
+     "libelle": "Concours propre, International",
+     "places_texte": "National : 610 International : 330",
+     "nombre": 330,
      "page": 39
     },
     {
@@ -13171,16 +13063,9 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour",
-     "places_texte": "90 dont en",
+     "libelle": "Concours propre",
+     "places_texte": "90 dont en entrée décalée : 20",
      "nombre": 90,
-     "page": 41
-    },
-    {
-     "colonne": "principale",
-     "libelle": "s propre",
-     "places_texte": "entrée décalée : 20",
-     "nombre": null,
      "page": 41
     },
     {
@@ -13244,7 +13129,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "45",
      "nombre": 45,
      "page": 41
@@ -13282,7 +13167,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "110",
      "nombre": 110,
      "page": 41
@@ -13334,7 +13219,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "104",
      "nombre": 104,
      "page": 42
@@ -13414,7 +13299,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "370",
      "nombre": 370,
      "page": 42
@@ -13480,7 +13365,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "220",
      "nombre": 220,
      "page": 42
@@ -13525,7 +13410,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "28",
      "nombre": 28,
      "page": 42
@@ -13588,7 +13473,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "950",
      "nombre": 950,
      "page": 42
@@ -13687,7 +13572,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "40",
      "nombre": 40,
      "page": 42
@@ -13796,7 +13681,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "40",
      "nombre": 40,
      "page": 43
@@ -13869,7 +13754,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "90",
      "nombre": 90,
      "page": 43
@@ -13914,7 +13799,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "75",
      "nombre": 75,
      "page": 43
@@ -13959,7 +13844,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "50",
      "nombre": 50,
      "page": 43
@@ -14018,7 +13903,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "150",
      "nombre": 150,
      "page": 43
@@ -14092,7 +13977,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "80",
      "nombre": 80,
      "page": 43
@@ -14165,7 +14050,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "150",
      "nombre": 150,
      "page": 44
@@ -14238,7 +14123,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "750",
      "nombre": 750,
      "page": 44
@@ -14311,7 +14196,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "100",
      "nombre": 100,
      "page": 44
@@ -14384,7 +14269,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "500",
      "nombre": 500,
      "page": 44
@@ -14450,7 +14335,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "150",
      "nombre": 150,
      "page": 44
@@ -14516,7 +14401,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "150",
      "nombre": 150,
      "page": 45
@@ -14589,7 +14474,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "50",
      "nombre": 50,
      "page": 45
@@ -14662,7 +14547,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "150",
      "nombre": 150,
      "page": 45
@@ -14739,16 +14624,9 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour",
-     "places_texte": "60",
+     "libelle": "Concours propre",
+     "places_texte": "60 dont entrée décalée : 12",
      "nombre": 60,
-     "page": 45
-    },
-    {
-     "colonne": "principale",
-     "libelle": "s propre",
-     "places_texte": "dont entrée décalée : 12",
-     "nombre": null,
      "page": 45
     },
     {
@@ -14798,59 +14676,37 @@
     ],
     "ast_2e_annee": [
      [
-      "NC",
-      25
-     ],
-     [
-      "/",
-      26
+      "non communiqué par l'école",
+      null
      ]
     ],
     "ast_3e_annee": [
      [
-      "NC",
-      25
-     ],
-     [
-      "/",
-      26
+      "non communiqué par l'école",
+      null
      ]
     ]
    },
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "30",
      "nombre": 30,
      "page": 45
     },
     {
      "colonne": "ast_2e_annee",
-     "libelle": "NC",
+     "libelle": "non communiqué par l'école",
      "places_texte": "",
-     "nombre": 25,
-     "page": 45
-    },
-    {
-     "colonne": "ast_2e_annee",
-     "libelle": "/",
-     "places_texte": "",
-     "nombre": 26,
+     "nombre": null,
      "page": 45
     },
     {
      "colonne": "ast_3e_annee",
-     "libelle": "NC",
+     "libelle": "non communiqué par l'école",
      "places_texte": "",
-     "nombre": 25,
-     "page": 45
-    },
-    {
-     "colonne": "ast_3e_annee",
-     "libelle": "/",
-     "places_texte": "",
-     "nombre": 26,
+     "nombre": null,
      "page": 45
     }
    ]
@@ -14886,7 +14742,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "45",
      "nombre": 45,
      "page": 46
@@ -14953,7 +14809,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "60",
      "nombre": 60,
      "page": 46
@@ -15019,7 +14875,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "30",
      "nombre": 30,
      "page": 46
@@ -15051,7 +14907,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "60",
      "nombre": 60,
      "page": 46
@@ -15082,7 +14938,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "115",
      "nombre": 115,
      "page": 47
@@ -15120,7 +14976,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "75",
      "nombre": 75,
      "page": 47
@@ -15172,7 +15028,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "100",
      "nombre": 100,
      "page": 47
@@ -15231,7 +15087,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "110",
      "nombre": 110,
      "page": 47
@@ -15277,7 +15133,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "90",
      "nombre": 90,
      "page": 47
@@ -15315,7 +15171,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "75",
      "nombre": 75,
      "page": 48
@@ -15374,7 +15230,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "320",
      "nombre": 320,
      "page": 48
@@ -15433,7 +15289,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "60",
      "nombre": 60,
      "page": 48
@@ -15499,7 +15355,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "58",
      "nombre": 58,
      "page": 48
@@ -15590,7 +15446,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "40",
      "nombre": 40,
      "page": 48
@@ -15689,7 +15545,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "49",
      "nombre": 49,
      "page": 48
@@ -15787,7 +15643,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "48",
      "nombre": 48,
      "page": 49
@@ -15901,16 +15757,16 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour",
-     "places_texte": "Sèvres : 150",
-     "nombre": null,
+     "libelle": "Concours propre, Sèvres",
+     "places_texte": "Sèvres : 150 Lyon : 150",
+     "nombre": 150,
      "page": 49
     },
     {
      "colonne": "principale",
-     "libelle": "s propre",
-     "places_texte": "Lyon : 150",
-     "nombre": null,
+     "libelle": "Concours propre, Lyon",
+     "places_texte": "Sèvres : 150 Lyon : 150",
+     "nombre": 150,
      "page": 49
     },
     {
@@ -16016,7 +15872,7 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour s propre",
+     "libelle": "Concours propre",
      "places_texte": "200",
      "nombre": 200,
      "page": 49
@@ -16079,16 +15935,9 @@
    "portes": [
     {
      "colonne": "principale",
-     "libelle": "Concour",
-     "places_texte": "800",
+     "libelle": "Concours propre",
+     "places_texte": "800 + 20 étudiants internationa ux",
      "nombre": 800,
-     "page": 49
-    },
-    {
-     "colonne": "principale",
-     "libelle": "s propre",
-     "places_texte": "+ 20 étudiants internationa ux",
-     "nombre": null,
      "page": 49
     },
     {

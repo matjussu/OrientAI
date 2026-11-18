@@ -21,6 +21,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import os
 import re
 import subprocess
 import tempfile
@@ -90,16 +91,54 @@ def filets(page: int, dossier: Path, y_min: float = 0, y_max: float = 10_000) ->
     return hs, vs
 
 
+# Défaut du 18/11 (B528) : un ordinal (« 1ère », « 2ème & 3ème années », « (5ème année) ») ou une année
+# (« NC 25/26 ») était lu comme un nombre de places : 11 nombres faux sur 799. Ces chiffres sont protégés (passés dans
+# une plage de caractères qui n'est pas un chiffre) avant la lecture, puis rendus au libellé. Mesure du 18/11 sur le
+# texte du PDF : 19 ordinaux (« Nème », « Nère »), 2 « 25/26 », 1 « NC », 1 « N/A ».
+ORDINAL = re.compile(r"(\d+)(?=\s?(?:ème|ère|er)\b)|(?<!\d)(\d{2})/(\d{2})(?!\d)|(?<=\b[A-Z])\d\b|(?<=\bAST)\d\b")
+PROTEGE = {str(i): chr(0xE000 + i) for i in range(10)}
+RENDU = {v: k for k, v in PROTEGE.items()}
+NC = "non communiqué par l'école"
+
+
+def proteger(t: str) -> str:
+    t = re.sub(r"\bConcour s\b", "Concours", t)           # mot coupé en fin de ligne de cellule (« Concour » / « s »)
+    if os.environ.get("ORIENTIA_SABOTAGE_C") == "places_ordinal":
+        return t                                            # levier (règle 9) : la lecture d'avant B528
+    return ORDINAL.sub(lambda m: "".join(PROTEGE.get(c, c) for c in m.group(0)), t)
+
+
+def jeton_propre(n: int, texte: str) -> bool:
+    """Contrôle B528 : le nombre figure dans le texte de sa rangée comme un nombre de places, pas comme un ordinal
+    (« 1ère »), une année (« 25/26 »), un niveau (« Bac+3 ») ou un chiffre collé à une lettre (« D1 », « AST2 »)."""
+    propre = ORDINAL.sub(" ", re.sub(r"[Bb]ac\s?\+\s?\d", " ", texte))
+    formes = [str(n)] + ([f"{n:,}".replace(",", " ")] if n >= 1000 else [])     # « 1 100 »
+    return any(re.search(rf"(?<![\w/+]){re.escape(f)}(?![\w/])", propre) for f in formes)
+
+
+def rendre(t: str) -> str:
+    return "".join(RENDU.get(c, c) for c in t)
+
+
 def couples(cellule: str) -> list[list]:
-    """(libellé, nombre) lus dans une cellule : « Internationaux : 25 », « BCE 445 », « 1 100 », « AST : 10 »."""
+    """(libellé, nombre) lus dans une cellule : « Internationaux : 25 », « BCE 445 », « 1 100 », « AST : 10 ».
+    « NC » donne (libellé, None) : l'école ne communique pas ce chiffre, ce n'est ni zéro ni un blanc."""
     out, report = [], ""
+    cellule = proteger(cellule)
+    if re.fullmatch(r"(NC\b\s*\S*\s*)+", cellule.strip()) and os.environ.get("ORIENTIA_SABOTAGE_C") != "places_ordinal":
+        return [[NC, None]]
     for m in re.finditer(r"([^\d:]*?)\s*:?\s*(\d+(?: \d{3})*)(?=\D|$)", cellule):
-        lib, n = (report + m.group(1)).strip(" ,;-–()"), int(m.group(2).replace(" ", ""))
+        lib, n = rendre(report + m.group(1)).strip(" ,;-–()"), int(m.group(2).replace(" ", ""))
+        if lib.count("(") > lib.count(")"):
+            lib += ")"                    # « Accords de partenariat (5ème année) : 40 » : la parenthèse fermante rendue
         if re.search(r"(Bac|bac|AST|année|ans?)\s*\+?$", lib) and n < 10:
             report = f"{lib} {n} "        # « Bac+3 », « AST 4 », « 2 ans » : pas un nombre de places, garde le libellé
             continue
         report = ""
         out.append([lib, n])
+    reste = rendre(re.sub(r".*\d(?: \d{3})*", "", cellule, flags=re.S)).strip(" ,;-–()")
+    if out and reste and not re.search(r"\d", reste):
+        out[-1][0] = (out[-1][0] + " " + reste).strip() if not out[-1][0] else out[-1][0]
     return out
 
 
@@ -117,7 +156,11 @@ def portes(r: dict) -> list[dict]:
         bl, pl = r["lignes"][ib], list(r["lignes"][ip])
         entrees = []
         for (pg, y, t) in bl:
-            if entrees and not any(pg == q and abs(y - yy) <= 2 for q, yy, _ in pl):
+            # « Concour » / « s propre » (mot coupé par la colonne, B528) : la seconde ligne continue le libellé même si
+            # une ligne de places est à sa hauteur (Strate, page 49). Règle étroite : une règle large (toute minuscule)
+            # a cassé EDHEC et IMT au premier essai du 18/11.
+            coupe = bool(entrees) and entrees[-1]["libelle"].endswith("Concour") and re.match(r"s\b", t)
+            if entrees and (not any(pg == q and abs(y - yy) <= 2 for q, yy, _ in pl) or coupe):
                 entrees[-1]["libelle"] += " " + t
             else:
                 entrees.append({"page": pg, "y": y, "libelle": t, "places": ""})
@@ -126,8 +169,17 @@ def portes(r: dict) -> list[dict]:
             (cand[-1] if cand else entrees.append({"page": pg, "y": y, "libelle": "", "places": ""}) or entrees[-1]
              )["places"] += (" " + t)
         for e in entrees:
-            n = re.match(r"\s*(\d+(?: \d{3})*)", e["places"])
-            out.append({"colonne": nom, "libelle": e["libelle"].strip(), "places_texte": e["places"].strip(),
+            # Places écrites par campus (« Sèvres : 150 Lyon : 150 », Strate, B528) : une porte par couple, le campus dans
+            # le libellé. Un premier nombre sans libellé garde la lecture d'avant (« 60 dont entrée décalée : 12 » : le
+            # « dont » est compris dans les 60, il n'est pas une porte de plus).
+            paires = couples(e["places"])
+            if paires and all(lib and nb is not None for lib, nb in paires):
+                for lib, nb in paires:
+                    out.append({"colonne": nom, "libelle": f"{rendre(proteger(e['libelle'])).strip()}, {lib}",
+                                "places_texte": e["places"].strip(), "nombre": nb, "page": e["page"]})
+                continue
+            n = re.match(r"\s*(\d+(?: \d{3})*)", proteger(e["places"]))
+            out.append({"colonne": nom, "libelle": rendre(proteger(e["libelle"])).strip(), "places_texte": e["places"].strip(),
                         "nombre": int(n.group(1).replace(" ", "")) if n else None, "page": e["page"]})
     if a in (3, 4, 5):
         for j, nom in ((3, "ast_1re_annee"), (4, "ast_2e_annee"), (5, "ast_3e_annee"), (6, "ast_4e_annee")):
