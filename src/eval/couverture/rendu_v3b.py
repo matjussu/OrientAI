@@ -165,3 +165,19 @@ def ligne_devenir(dev: dict | None) -> str | None:
     t += (f" Salaire net mensuel médian des salariés en France : {euros(sal['valeur'])} euros (promotion {sal['promo']}, "
           f"la plus récente publiée)." if sal else " Salaire : non publié pour ce diplôme.")
     return t
+
+
+def fiche_concours(x: dict, max_ecoles: int = 8) -> str:
+    """Fiche d'un concours commun (décision 14 de Matteo, option B) : ce qu'il est, qui recrute par lui, ses places 2026,
+    ce que la règle n'a pas compté, et la phrase de renvoi de l'annexe 1 pour les épreuves et les dates."""
+    ec = sorted(x["ecoles"], key=lambda e: -e["places"])
+    lignes = [f"{x['nom']} : concours commun à plusieurs écoles (document du ministère des places 2026, annexe 1 "
+              "« Banques et concours communs »).",
+              f"Écoles et programmes du document qui recrutent par lui : {len(ec)}, pour {euros(x['places'])} places "
+              "offertes à la session 2026 : " + " ; ".join(f"{e['ecole_programme']} : {e['places']}" for e in ec[:max_ecoles])
+              + (f" ; et {len(ec) - max_ecoles} autres" if len(ec) > max_ecoles else "") + "."]
+    if x.get("non_comptees"):
+        lignes.append("Le document cite aussi, sans les compter ici : " + " ; ".join(
+            f"« {n['libelle']} » ({n['nombre']} places, {n['raison']})" for n in x["non_comptees"]) + ".")
+    lignes.append(f"{EPREUVES}. Le document dit : « {x['phrase']} »")
+    return "\n".join(lignes)

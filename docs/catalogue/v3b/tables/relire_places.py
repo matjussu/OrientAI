@@ -143,6 +143,10 @@ CORRECTIONS = {
           "page 30, image : « 350 » puis « Entrée décalée : 50 » dans la même case"),
     194: ("Télécom", "principale", [("Concours propre", 70), ("Passerelle", 40)],
           "page 39, image : banque « Concours propre » 70 et « Passerelle » 40, deux lignes de la case"),
+    15: ("Institut Mines", "ast_2e_annee", [("Passerelle (Bac+3)", 300), ("Admissions AST2 (Bac+3), France", 30),
+                                            ("Admissions AST2 (Bac+3), international", 80)],
+         "page 5, image : deux cases, « Passerelle (Bac+3) : 300 » et « Admissions AST2 (Bac+3) : France 30, international "
+         "80 » ; l'extracteur réunissait les libellés (vu le 18/11 en écrivant la fiche du Concours Passerelle)"),
     242: ("ESPI", "principale", [("Concours propre", 800), ("Concours propre, étudiants internationaux", 20)],
           "page 49, image : « 800 + 20 étudiants internationaux »"),
 }
