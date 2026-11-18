@@ -59,10 +59,7 @@ REGLE_SANTE = "correspondance_for_sante_2026"
 # (correspondance_lot4.py). Raisons écrites dans la preuve du lien, lues par l'outil `metiers`.
 REGLE_LOT4 = "correspondance_for_lot4_2026"
 REGLE_AJOUT = "programme_national_metier"
-# M6c (relecture de la prod, Matteo 15720) : 3 fiches « Certificat de Spécialisation Agricole - Technicien spécialisé en
-# transformation laitière » sont typées « titre_pro » (base 0cf2d76283bc, mesure du 18/11 ; B541) ; l'intitulé CS reste
-# exigé (INTITULE_CS), donc aucun titre professionnel n'entre par là.
-TYPES_LOT4 = {"bts": ("bts", "autre"), "but": ("but",), "cs": ("autre", "titre_pro"), "dcg": ("autre",),
+TYPES_LOT4 = {"bts": ("bts", "autre"), "but": ("but",), "cs": ("autre",), "dcg": ("autre",),
               # B225 (train P2) : formations spécifiques du lot L4, par leur type stocké (correspondance proposée le 28/10).
               "efts": ("efts",), "dn_made": ("dn_made",), "dna": ("dna",), "deust": ("deust",), "dejeps": ("dejeps",),
               "titre_pro": ("titre_pro",), "iep": ("iep",)}

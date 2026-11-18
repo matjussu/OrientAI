@@ -8,6 +8,9 @@ de Spécialisation ... »), le libellé de la FOR et les métiers qui la citent 
 (`graphe_metiers.Sources`, `fiches_brutes`, comme `correspondance_lot4.construire`), le noeud de `norme_libelle` (comme
 B225). Une filière déjà dans la table n'est jamais réécrite. Les 12 filières sans CS de l'Onisep au même nom n'ont pas
 de ligne (décision 15720 : elles entrent dans le type « cs » par leur intitulé, `src/v2/outils.CS_PAR_INTITULE`).
+Base de contrôle du 18/11 : la construction refuse une FOR sans action Idéo-Actions (B16, « rien à dire du diplôme ») ;
+18 des 22 sont des CS agricoles dans ce cas (191 fiches). Décision de Jarvis du 18/11 (option a) : pas de ligne pour
+elles, elles restent dans « cs » par l'intitulé, comme les 12 ; 4 lignes versées (172 fiches). B544.
 
 Usage : PYTHONPATH=. python -I docs/catalogue/revue/relecture-prod/mesures/M6c_ecrire_table.py <M6c-CS-a-valider.md> <base>
 """
@@ -54,7 +57,7 @@ def main(md: str, base: str) -> int:
         r = csv.DictReader(fh, delimiter=";")
         colonnes, lignes = list(r.fieldnames or []), list(r)
     deja = {x["filiere"] for x in lignes}
-    versees = 0
+    versees, sans_actions = 0, []
     for p in props:
         n = con.execute("SELECT count(*) FROM formation WHERE type IN ('autre', 'titre_pro') AND filiere = ? "
                         "AND intitule LIKE 'Certificat de Spécialisation%'", (p["filiere"],)).fetchone()[0]
@@ -62,6 +65,9 @@ def main(md: str, base: str) -> int:
             raise SystemExit(f"« {p['filiere']} » : {n} fiches CS en base, {p['fiches']} dans la relecture")
         if p["filiere"] in deja:
             raise SystemExit(f"« {p['filiere']} » déjà dans la table : rien n'est réécrit")
+        if not s.for_actions.get(p["FOR"]):
+            sans_actions.append(p["filiere"])
+            continue
         lib = s.for_libelle[p["FOR"]].strip()
         lignes.append({"niveau": "cs", "filiere": p["filiere"], "fiches": str(n), "mode": "diplome",
                        "noeud": f"dn:cs:{norme_libelle(lib)}", "FOR": p["FOR"], "libelle_for": lib, "parcours": "",
@@ -75,7 +81,7 @@ def main(md: str, base: str) -> int:
         w = csv.DictWriter(fh, fieldnames=colonnes, delimiter=";", lineterminator="\n")
         w.writeheader()
         w.writerows(lignes)
-    print(f"{versees} lignes versées, {sum(p['fiches'] for p in props)} fiches")
+    print(f"{versees} lignes versées ; {len(sans_actions)} sans action Idéo-Actions, sans ligne (B16) : {sans_actions}")
     return 0
 
 
