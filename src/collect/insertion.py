@@ -264,7 +264,7 @@ class CalculInsertion:
         pid = self.paysage.get(str(fiche.get("cod_aff_form")))
         if not pid:
             return self.ref.non_disponible(
-                "établissement de la formation non identifié dans la cartographie Parcoursup",
+                "établissement de la formation non identifié dans les données Parcoursup",
                 INSERSUP, rattachement="paysage_etablissement",
             )
         rattachement = "paysage_etablissement"
@@ -429,7 +429,7 @@ class CalculInsertion:
         if not lignes:
             return self.ref.non_disponible(
                 "InserJeunes publie ce CFA en apprentissage, mais pas ce BTS" if uai in self.cfa_uai
-                else "InserJeunes n'a aucune ligne d'apprentissage sous l'identifiant (UAI) de cet établissement",
+                else "InserJeunes ne publie aucun chiffre d'apprentissage pour cet établissement",
                 INSERJEUNES_CFA, INSERJEUNES_ANNEE, RATTACHEMENT_CFA,
             )
         return self._publiees(lignes, RATTACHEMENT_CFA, regime="apprentissage")
@@ -440,7 +440,7 @@ class CalculInsertion:
             if fili == "BTS":
                 return self._cfa(fiche)
             return self.ref.non_disponible(
-                "l'insertion des formations en apprentissage n'est pas dans les jeux ouverts utilisés "
+                "l'insertion des formations en apprentissage n'est pas dans les données ouvertes utilisées "
                 "(InserJeunes lycée ne couvre que la voie scolaire)"
             )
         if fili in SANS_SOURCE:

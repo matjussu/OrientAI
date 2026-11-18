@@ -285,8 +285,8 @@ def _catalogue_precedent(monkeypatch, tmp_path, neuves):
                                                              "sans_chiffres_publies": set()})
 
 
-NOUVELLE = "formation absente du jeu Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ..."
-NON_PUBLIES = "formation absente du jeu Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation"
+NOUVELLE = "formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ..."
+NON_PUBLIES = "formation absente des données Parcoursup 2025 : chiffres non publiés par Parcoursup pour cette formation"
 
 
 def test_controle_raison_juste(monkeypatch, tmp_path):

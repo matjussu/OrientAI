@@ -443,7 +443,7 @@ def _temoin_m17(o) -> bool:
     suites = o.executer("suites", {"id": "psup:50641"}).texte          # PASS ou LAS neuve, page non relevée
     fiche = o.executer("lire_fiche", {"id": "psup:50641"}).texte
     note = o.executer("trouver_formation", {"texte": "PASS à Lille"}).texte.splitlines()[0]
-    return ("non indiqué sur la fiche" not in suites + fiche and "page Parcoursup de cette formation non relevée" in fiche
+    return ("non indiqué sur la fiche" not in suites + fiche and "page Parcoursup de cette formation pas encore reprise ici" in fiche
             and "dans des conditions fixées par arrêté" in suites and "sauf la kinésithérapie" not in suites
             and "rentrée 2027" in note and "licence portail santé" in note)
 

@@ -315,7 +315,7 @@ class CalculCout:
         lignes = self.par_uai.get((fiche.get("cod_uai") or "").strip(), [])
         if not lignes:
             return self.ref.non_disponible(
-                "aucune formation de ce lieu d'enseignement dans le jeu Onisep",
+                "aucune formation de ce lieu d'enseignement dans les données de l'Onisep",
                 "onisep_ideo_actions_es", rattachement="onisep_uai",
             )
         famille = FAMILLES_ONISEP.get(fiche.get("fili_code"))

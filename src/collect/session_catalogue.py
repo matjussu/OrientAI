@@ -174,12 +174,12 @@ def controler_raisons(con) -> dict[str, list]:
     fautes, vues = [], set()
     for id_, raison in con.execute(
             "SELECT id, raison FROM valeur WHERE statut = 'non_disponible' AND session = ? "
-            "AND raison LIKE 'formation absente du jeu Parcoursup %'", (SESSION_SOURCE,)):
+            "AND raison LIKE 'formation absente des données Parcoursup %'", (SESSION_SOURCE,)):
         if id_ not in fc["neuves"]:
             continue
         vues.add(id_)
         attendu = ("chiffres non publiés" if id_.split(":", 1)[1] in prec else
-                   "présente dans celui de" if id_ in anciennes else "nouvelle au catalogue")
+                   "présente dans celles de" if id_ in anciennes else "nouvelle au catalogue")
         if attendu not in raison:
             fautes.append((id_, f"raison {raison!r}, attendu « {attendu} »"))
     if fc["neuves"] and not vues:     # une preuve portant sur zéro fiche doit échouer
@@ -193,7 +193,7 @@ def controler_raisons(con) -> dict[str, list]:
         if id_ not in fc["neuves"] or id_.split(":", 1)[1] in prec:
             continue
         vues_page.add(id_)
-        attendu = "présente dans celui de" if id_ in anciennes else "pas encore de session"
+        attendu = "présente dans celles de" if id_ in anciennes else "pas encore de session"
         if attendu not in (raison or ""):
             fautes.append((id_, f"page publique : raison {raison!r}, attendu « {attendu} »"))
     if fc["neuves"] and not vues_page:

@@ -47,7 +47,7 @@ from src.collect import (controles_eco, graphe_annees_ouvertes, graphe_debouches
                          graphe_insertion_nationale,
                          graphe_metiers, controles_domaine, sites_universite)
 from src.collect.communes import ReferentielCommunes, cle_nom
-from src.collect import session_catalogue
+from src.collect import jargon, session_catalogue
 from src.collect.session_catalogue import catalogue_demande, chemin_session, paysage_par_gta
 from src.collect.sources_officielles import RACINE, SOURCES, charger_verrou, chemin_verifie
 from src.collect.inclusion import TABLE as TABLE_INCLUSION, Inclusion
@@ -98,6 +98,7 @@ SABOTAGES = {
     "ancienne_dite_nouvelle": "M13 : une neuve à chiffres 2023 ou 2024 dite « nouvelle au catalogue »",
     "alternance_catalogue_datee_2025": "M13 : un « oui » d'alternance tiré du catalogue daté de la session 2025",
     "part_sur_zero": "M8 : une part sur un dénominateur nul gardée à 0 %",
+    "jargon_affiche": "M19 : une raison d'absence remise à « page publique non relevée » avant les contrôles",
     "repli_open_data_ignore": "M2 : page publique non relevée, l'open data 2025 n'est pas reprise",
     "null_muet": "une valeur NULL sans raison insérée (doit être refusée par les contraintes)",
     "insertion": "un taux d'emploi InserSup à 6 mois modifié (+1) : psup:7596, ligne 1",
@@ -265,8 +266,8 @@ def _num(x):
 # C4 de la revue d'affichage du 17/11 : le jeu apprentissage de la session 2025 ne dit rien d'une formation qui n'y
 # figure pas (neuve du catalogue, ou chiffres non publiés) ; « pas en alternance » serait affirmé sans source. Un « oui »
 # reste : il cite une formation en apprentissage réelle de la session 2025.
-RAISON_ALTERNANCE_NEUVE = ("formation absente de la session 2025 : le jeu apprentissage de cette session ne dit pas si "
-                           "elle existe en alternance")
+RAISON_ALTERNANCE_NEUVE = ("formation absente de la session 2025 : les données d'apprentissage de cette session ne disent "
+                           "pas si elle existe en alternance")
 
 
 def alternance_non_fondee(neuve: bool, existe_en_apprentissage: bool) -> bool:
@@ -346,6 +347,10 @@ MILLESIME_REPLI_PSUP = "session 2025, données ouvertes 2025"
 # NOUVELLE au catalogue 2026, n'est pas « page non relevée » : il n'existe pas. Une formation « sans chiffres publiés »
 # (déjà au catalogue 2025) garde la raison du relevé. Levier ORIENTIA_SABOTAGE_C=page_neuve_non_relevee.
 RAISON_PAGE_NEUVE = "formation nouvelle au catalogue 2026 : pas encore de session, donc pas de chiffres de candidats"
+# M19 de la relecture de la prod : « page publique non relevée » (29 826 fiches sur la base 0cf2d76283bc) disait l'état de
+# notre collecte et se lisait « la formation n'a pas de page ». Le moteur reconnaît cette raison (`src/v2/sante.py`,
+# filieres_absentes) : la changer, c'est changer aussi ce lecteur. Contrôle T-JARGON (`src/collect/jargon.py`).
+RAISON_PAGE_NON_LUE = "chiffre publié sur la page officielle de la formation, pas encore repris ici"
 
 
 def raison_page(raison_absente: str | None, session: str, neuve: bool, non_publiee: bool,
@@ -360,7 +365,7 @@ def raison_page(raison_absente: str | None, session: str, neuve: bool, non_publi
 # session 2025 n'a pas de chiffres. Contrôle : T-CATALOGUE-RAISON (session_catalogue.controler_raisons). Levier
 # ORIENTIA_SABOTAGE_C=ancienne_dite_nouvelle.
 def raison_absente_presente_avant(session: str, anterieures: list[str]) -> str:
-    return (f"formation absente du jeu Parcoursup {session}, présente dans celui de {' et '.join(anterieures)} : pas de "
+    return (f"formation absente des données Parcoursup {session}, présente dans celles de {' et '.join(anterieures)} : pas de "
             f"chiffres de la session {session}")
 
 
@@ -446,8 +451,7 @@ class Constructeur:
 
     def _raison_page_absente(self, nom: str) -> str:
         e = self.manifeste_pages.get(nom)
-        return ("page publique non relevée" if e is None
-                else f"page publique en échec au relevé (statut {e.get('statut')})")
+        return (RAISON_PAGE_NON_LUE if e is None else f"{RAISON_PAGE_NON_LUE} (page indisponible lors de sa lecture)")
 
     # ── valeurs des pages publiques
     PAGE_PSUP = {  # champ -> clé lue par pages_publiques.lire_psup
@@ -915,13 +919,13 @@ class Constructeur:
                 if v is None:
                     # Formation absente du jeu de la session : aucune ligne source ne porte ce chiffre,
                     # donc pas d'identifiant (sinon il pointerait vers une ligne qui n'existe pas).
-                    raison = (f"formation absente du jeu Parcoursup {s} : chiffres non publiés par Parcoursup pour "
+                    raison = (f"formation absente des données Parcoursup {s} : chiffres non publiés par Parcoursup pour "
                               "cette formation" if neuve and non_publiee and s == "2025" else
                               raison_absente_presente_avant(s, anterieures) if anterieures and s == "2025" else
-                              f"formation absente du jeu Parcoursup {s} : nouvelle au catalogue "
+                              f"formation absente des données Parcoursup {s} : nouvelle au catalogue "
                               f"{os.environ.get('ORIENTIA_CATALOGUE')}, les chiffres de sa première session ne sont pas "
                               "encore publiés" if neuve and s == "2025" else
-                              f"formation absente du jeu Parcoursup {s}" if not present
+                              f"formation absente des données Parcoursup {s}" if not present
                               else "la source ne publie pas cette valeur pour cette formation (champ vide)")
                     self.l.valeur.append(_v(id_, nom, s, unite=c["unite"], statut="non_disponible", raison=raison,
                                             source_id=source_s, millesime=f"session {s}",
@@ -1178,7 +1182,7 @@ class Constructeur:
                 self.l.valeur.append(_v(id_, nom, "2025", num=brut, unite=c["unite"], source_id="monmaster_2025",
                                         millesime="session 2025", identifiant=f"{ident};champ={officiel}"))
             self.page_master(id_, m)
-            for groupe, raison in (("cout", "coût des masters non collecté (l'étape B-1 couvre le post-bac)"),
+            for groupe, raison in (("cout", "coût des masters non renseigné"),
                                    ("insertion", graphe_fil_maths.RAISON_MASTER_B1)):
                 self.l.valeur.append(_v(id_, groupe, SANS_SESSION, statut="non_disponible", raison=raison))
 
@@ -1702,6 +1706,8 @@ def controler_et_promouvoir(provisoire: Path, base: Path, manifeste: Path, sabot
             controles_eco.saboter(con, sabotage)
         if sabotage in controles_domaine.SABOTAGES:
             controles_domaine.saboter(con, sabotage)
+        if sabotage == "jargon_affiche":
+            jargon.saboter(con)
         fautes, alarmes = graphe_debouches.controler(con, refs)
         fautes.update(controles_domaine.controler_tous(con))   # un lot par ligne de controles_lots.csv (L0), dont l'éco
         fautes.update(etat["fautes_lot"])                       # lot PASS/LAS : B31, bloc santé, vus à la construction
@@ -1710,6 +1716,7 @@ def controler_et_promouvoir(provisoire: Path, base: Path, manifeste: Path, sabot
         fautes.update(graphe_fiches_sise.controler(con))                                  # vague 2, fiches neuves
         fautes.update(graphe_poursuites_onisep.controler(con, onisep_brut))              # vague 2, poursuites Onisep
         fautes.update(session_catalogue.controler_raisons(con))                           # B445, raison des chiffres absents
+        fautes.update(jargon.controler(con))                                              # M19, aucun mot de la collecte
         alarmes = etat["alarmes"] + alarmes
         if not refs.derive:
             fautes["T-DERIVE"] = [("référence de dérive absente : la construire par --ecrire-reference-derive",)]

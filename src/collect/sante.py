@@ -250,7 +250,7 @@ def _date_fr(iso: str) -> str:
 
 
 # ── calcul du champ `sante` d'une fiche ─────────────────────────────────────────────────────
-RAISON_HORS_PANEL = "hors du panel de 10 universités dont les pages ont été collectées à la main"
+RAISON_HORS_PANEL = "université hors des 10 dont les places publiées sont reprises ici"
 RAISON_PASSAGE_NON_PUBLIE = "l'université ne publie pas de taux de passage sur les pages consultées"
 
 

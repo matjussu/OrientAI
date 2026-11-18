@@ -176,7 +176,7 @@ def test_m9_definitions_lues_par_le_moteur():
 
 
 # ── M13 : « nouvelle au catalogue » sur des formations qui ont un historique ─────────────────────────────────
-NOUVELLE = "formation absente du jeu Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ..."
+NOUVELLE = "formation absente des données Parcoursup 2025 : nouvelle au catalogue 2026, les chiffres de sa première session ..."
 PAGE_NEUVE = "formation nouvelle au catalogue 2026 : pas encore de session, donc pas de chiffres de candidats"
 
 
@@ -199,7 +199,7 @@ def _base_m13(tmp_path, monkeypatch, raisons: dict[str, str], pages: dict[str, s
 def test_m13_raison_d_une_neuve_presente_avant():
     from src.collect.base_etape_c import raison_absente_presente_avant, raison_page
     r = raison_absente_presente_avant("2025", ["2023", "2024"])
-    assert r.startswith("formation absente du jeu Parcoursup 2025") and "présente dans celui de 2023 et 2024" in r
+    assert r.startswith("formation absente des données Parcoursup 2025") and "présente dans celles de 2023 et 2024" in r
     assert "nouvelle" not in r and "première session" not in r
     assert raison_page("page non relevée", "2025", True, False, ["2024"]) == raison_absente_presente_avant("2025", ["2024"])
     assert raison_page("page non relevée", "2025", True, False, []) == PAGE_NEUVE
@@ -366,3 +366,55 @@ def test_m12a_falsification(monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_SOCLE", "metier_double_relie_au_simple")
     with pytest.raises(AssertionError):
         test_m12a_double_hors_correspondance()
+
+
+# ── M19 base : aucun texte montré au modèle ne parle de notre collecte ───────────────────────────────────────────────
+# Témoin positif du 18/11 : `jargon.controler` sur la base servie 0cf2d76283bc (train 1) rend 23 textes fautifs (9
+# définitions de champ, 2 définitions santé « panel », 12 raisons), dont « page publique non relevée » sur 192 723 lignes.
+def _base_textes(tmp_path, champ_def: str, raison: str):
+    import sqlite3
+    con = sqlite3.connect(tmp_path / "b.sqlite")
+    con.execute("CREATE TABLE champ (champ TEXT, libelle TEXT, definition TEXT, ne_dit_pas TEXT)")
+    con.execute("CREATE TABLE valeur (id TEXT, champ TEXT, raison TEXT)")
+    con.execute("INSERT INTO champ VALUES ('x', 'Coût', ?, 'Le tableau comptable.')", (champ_def,))
+    con.executemany("INSERT INTO valeur VALUES (?, 'x', ?)", [("psup:1", raison), ("psup:2", None)])
+    return con
+
+
+def test_m19_textes_du_constructeur_sans_jargon():
+    from src.collect import base_etape_c as bc, graphe_fil_maths, sante
+    from src.collect.jargon import mots_internes
+    c = _constructeur_nu()
+    c.manifeste_pages = {"psup_2.html": {"statut": 404}}
+    textes = [bc.RAISON_PAGE_NON_LUE, bc.RAISON_PAGE_NEUVE, bc.RAISON_ALTERNANCE_NEUVE, graphe_fil_maths.RAISON_MASTER_B1,
+              sante.RAISON_HORS_PANEL, bc.raison_absente_presente_avant("2025", ["2023", "2024"]),
+              c._raison_page_absente("psup_1.html"), c._raison_page_absente("psup_2.html")]
+    textes += [r[k] or "" for r in csv.DictReader((Path(__file__).parents[1] / "data/reference/champs_etape_c.csv")
+                                                  .open(encoding="utf-8"), delimiter=";")
+               for k in ("libelle", "definition", "ne_dit_pas")]
+    assert [(t, mots_internes(t)) for t in textes if mots_internes(t)] == []
+    assert c._raison_page_absente("psup_2.html").startswith(bc.RAISON_PAGE_NON_LUE)
+
+
+def test_m19_controle_sur_une_base(tmp_path):
+    from src.collect.jargon import controler, mots_internes
+    assert controler(_base_textes(tmp_path, "Frais par an.", "coût des masters non renseigné")) == {}
+    assert mots_internes("formation absente du jeu Parcoursup 2023") == ["jeu"]
+    assert mots_internes("le tableau, un enjeu comptable, relevé le 2026-09-25") == []
+
+
+def test_m19_controle_vide_rougit(tmp_path):
+    import sqlite3
+    from src.collect.jargon import controler
+    con = sqlite3.connect(tmp_path / "v.sqlite")
+    con.execute("CREATE TABLE valeur (id TEXT, raison TEXT)")
+    assert controler(con)["T-JARGON"][0][0] == "*"
+
+
+def test_m19_falsification(tmp_path):
+    from src.collect.base_etape_c import SABOTAGES
+    from src.collect.jargon import controler, saboter
+    assert "jargon_affiche" in SABOTAGES
+    con = _base_textes(tmp_path, "Frais par an.", "coût des masters non renseigné")
+    saboter(con)
+    assert [f[1] for f in controler(con)["T-JARGON"]] == ["non relevé"]

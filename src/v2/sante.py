@@ -195,9 +195,11 @@ def pour_qui(niveau: str | None, enrs: dict | None) -> str:
 def filieres_absentes(raison: str | None) -> str:
     """M17f (relecture de la prod) : « non indiqué sur la fiche Parcoursup » affirmait une absence sur 25 fiches dont la
     page n'a pas été lue (raison « page publique non relevée », mesure du 17/11, relecture-prod/M17.md) ; la raison le dit
-    maintenant. Levier `sante_phrases_avant`."""
-    if raison and "non relev" in raison and sabotage() != "sante_phrases_avant":
-        return "page Parcoursup de cette formation non relevée : à lire sur sa fiche officielle"
+    maintenant. Levier `sante_phrases_avant`. M19 (PR B) : la base dit « pas encore repris ici » au lieu de « page
+    publique non relevée » ; les deux sont reconnues, pour que le moteur reste juste sur la base d'avant comme sur la
+    neuve (un retour arrière ne change qu'une des deux)."""
+    if raison and ("non relev" in raison or "pas encore repris" in raison) and sabotage() != "sante_phrases_avant":
+        return "page Parcoursup de cette formation pas encore reprise ici : à lire sur sa fiche officielle"
     return f"non indiqué sur la fiche Parcoursup ({raison or 'champ absent'})"
 
 

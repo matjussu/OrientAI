@@ -166,7 +166,7 @@ def test_k_outil_2_sans_bloc_dit_non_indique(v2i):
                              "ORDER BY v.id").fetchone()
     sources = [i for i in sans if i in v2i.par_id] or ([temoin[0]] if temoin else [])
     # M17f (relecture de la prod) : la page n'a pas été lue, la sortie le dit au lieu de « non indiqué ».
-    assert sources and "page Parcoursup de cette formation non relevée" in _t(v2i, "suites", id=sources[0])
+    assert sources and "page Parcoursup de cette formation pas encore reprise ici" in _t(v2i, "suites", id=sources[0])
 
 
 @base_du_lot
