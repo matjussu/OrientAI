@@ -81,8 +81,8 @@ def trouver(x, **a):
 def test_m1_lire_fiche_dit_la_duree_des_deux_cs(v2i):
     sno = lire(v2i, id="psup:33625")
     assert ("- Diplôme : CS services numériques aux organisations (certificat de spécialisation ; Diplôme national ou "
-            "diplôme d'État ; niveau de sortie : bac + 1 ; durée : 1 an (32 formations), 2 ans (1 formation) ; Onisep, "
-            "Idéo-Actions)") in sno.splitlines()
+            "diplôme d'État ; années d'études après le bac : 1 an ; durée habituelle : 1 an (la plus fréquente ; quelques "
+            "formations de ce diplôme ont une autre durée) ; Onisep, Idéo-Actions)") in sno.splitlines()   # M12b/c, 17/11
     assert "durée : 1 an ; Onisep" in lire(v2i, id="psup:40058", detail=True)
     assert lire(v2i, ids=["psup:33625", "psup:10118"]).count("- Diplôme :") == 1
 

@@ -370,6 +370,8 @@ def phrase_resultat(nom: str, res, n: int | None) -> str:
     if nom == "suites":
         if n == 0 and _chaine_servie(res, "prepa"):
             return "suite déclarée par l'établissement"
+        if n and (res.meta or {}).get("poursuites_onisep"):     # M11 (relecture de la prod) : poursuites Onisep
+            return f"{n} poursuite{'s' if n > 1 else ''} citée{'s' if n > 1 else ''} par l'Onisep"
         return "aucune suite connue dans mes sources" if n == 0 else f"{n} mention{'s' if n > 1 else ''} de master"
     if nom == "metiers":
         # v0.5 (contrat 17, audit C m3) : un nom porté par plusieurs fiches, ou proche de noms reliés, n'est pas

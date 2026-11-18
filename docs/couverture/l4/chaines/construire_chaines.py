@@ -97,8 +97,10 @@ def regle(cle: str, phrase: str, source: str, ou: str, debut: str, fin: str) -> 
 
 def chaines() -> dict[str, dict]:
     ts = [
-        regle("grade_licence", "Les quatre diplômes d'État du travail social (assistant de service social, éducateur spécialisé, "
-              "éducateur de jeunes enfants, éducateur technique spécialisé) confèrent le grade de licence",
+        # M10f (relecture de la prod, 17/11) : D612-32-2 7° renvoie à cinq articles du CASF, D451-57-1 est le DECESF.
+        regle("grade_licence", "Les cinq diplômes d'État du travail social (assistant de service social, éducateur spécialisé, "
+              "éducateur de jeunes enfants, éducateur technique spécialisé, conseiller en économie sociale familiale) "
+              "confèrent le grade de licence",
               "code_education", "D612-32-2", "7° Des diplômes du travail social", "du code de l'action sociale et des familles"),
         regle("voies", "Ils se préparent en formation initiale, en apprentissage ou en formation continue, et par la VAE",
               "casf", "D451-28-1", "1° Par la voie de la formation initiale",
@@ -161,8 +163,13 @@ def chaines() -> dict[str, dict]:
                                     "bruts": {BRUTS[k][0]: hashlib.sha256(_brut(k).read_bytes()).hexdigest()}}
                                 for k in utilisees},
                     "regles": regles}
-    out["travail_social"]["note"] = ("D451-28-1 du CASF renvoie au « 16° » de l'article D612-32-2 du code de l'éducation ; la "
-                                     "version en vigueur (copie du 16/10/2026) range ces diplômes au 7° : citée telle quelle")
+    # M10f (relecture de la prod) : la note de lecture sur le 16° et le 7° était du jargon de relecture, servi à l'élève ;
+    # retirée. Les règles d'un seul diplôme ne sont servies qu'aux fiches de ce diplôme (`cibles`, intitulé normalisé).
+    for r in out["travail_social"]["regles"]:
+        if r["cle"] == "duree_es":
+            r["cibles"] = ["educateur specialise"]
+        if r["cle"] == "titre_ass":
+            r["cibles"] = ["assistant de service social"]
     return out
 
 

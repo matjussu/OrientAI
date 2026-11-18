@@ -67,7 +67,7 @@ AIDE_STRUCTUREE = {'titre': "Besoin d'en parler ?",
 TYPES_SINGULIER = {"pass": "PASS", "las": "LAS", "licence": "licence", "but": "BUT", "bts": "BTS",
                    "cpge": "prépa (CPGE)", "cupge": "prépa universitaire", "ifsi": "IFSI",
                    "diplome_sante": "diplôme paramédical", "ecole_ingenieur": "école d'ingénieurs",
-                   "titre_pro": "titre professionnel", "cs": "certificat de spécialisation",
+                   "titre_pro": "formation professionnelle", "cs": "certificat de spécialisation",   # M6d
                    "dcg": "DCG"}           # lot 1 éco-gestion : type calculé du diplôme de comptabilité et de gestion
 RECHERCHES = ("chercher_formations", "chercher_masters", "trouver_formation")
 # Filtres que le libellé sait dire ; tout autre filtre posé rend le libellé nul (le site montre alors la phrase de

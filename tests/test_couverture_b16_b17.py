@@ -107,7 +107,7 @@ def test_aucun_certificat_ne_releve_d_un_bts():
 def test_cs_cybersecurite_atteint_ses_deux_metiers_et_dit_ce_qu_il_est():
     t = fiche(lecture(), "psup:40058")
     assert "installateur/trice en télécoms" in t and "technicien/ne de maintenance en informatique" in t
-    assert "certificat de spécialisation" in t and "niveau de sortie : bac + 1" in t and "Idéo-Actions" in t
+    assert "certificat de spécialisation" in t and "années d'études après le bac : 1 an" in t and "Idéo-Actions" in t
     assert "BTS" not in t
 
 
@@ -115,7 +115,7 @@ def test_cs_cybersecurite_atteint_ses_deux_metiers_et_dit_ce_qu_il_est():
 def test_cs_sno_atteint_seulement_la_maintenance_et_dit_sa_duree():
     t = fiche(lecture(), "psup:33625")
     assert "technicien/ne de maintenance en informatique" in t and "installateur" not in t
-    assert "1 an (32 formations), 2 ans (1 formation)" in t
+    assert "durée habituelle : 1 an (la plus fréquente" in t      # M12b (relecture de la prod) : plus la répartition
 
 
 @SANS_BASE
@@ -129,7 +129,7 @@ def test_levier_cs_sans_nature_fait_taire_la_nature(monkeypatch):
     t = fiche(lecture(), "psup:40058")
     # Lot prépas (B36) : la ligne d'accès cite le décret qui renomme la mention complémentaire en « certificat de
     # spécialisation » ; ce levier fait taire la NATURE (son marqueur : le niveau de sortie), pas l'accès (cs_sans_acces).
-    assert "installateur/trice en télécoms" in t and "niveau de sortie" not in t
+    assert "installateur/trice en télécoms" in t and "années d'études après le bac" not in t   # M12c : nouveau marqueur
 
 
 @SANS_BASE
@@ -337,7 +337,7 @@ def test_b1a_certificat_de_specialisation_par_son_nom():
     assert mt.cs_demande(con, "certificat de spécialisation cybersécurité")[0] == ["dn:cs:CYBERSECURITE"]
     assert [m for m, _ in mt._metiers_de(con, "dn:cs:CYBERSECURITE")] == ["met:MET.298", "met:MET.554"]
     assert "installateur/trice en télécoms" in texte and "technicien/ne de maintenance en informatique" in texte
-    assert "niveau de sortie : bac + 1" in texte
+    assert "années d'études après le bac : 1 an" in texte
 
 
 @SANS_BASE
@@ -346,7 +346,7 @@ def test_b1b_cs_par_son_sigle():
     assert mt.cs_demande(con, "CS services numériques aux organisations")[0] == [
         "dn:cs:SERVICES NUMERIQUES AUX ORGANISATIONS"]
     assert "technicien/ne de maintenance en informatique" in texte
-    assert "durée : 1 an (32 formations), 2 ans (1 formation)" in texte
+    assert "durée habituelle : 1 an (la plus fréquente" in texte   # M12b (relecture de la prod)
 
 
 @SANS_BASE
@@ -428,7 +428,7 @@ def test_b3a_la_phrase_nomme_ce_que_la_base_relie():
                                      "licences professionnelles")
     # Vague métiers, L3 (Matteo 15603, 17/11) : + les licences pro reliées par la règle de niveau (mesuré sur base_vm4).
     # Train P2 (B225, 13739) : la phrase n'est plus montrée au modèle (jargon de base) ; elle reste calculée et vérifiée.
-    assert mt.pas_relie(con) == mt.PAS_DE_METIERS and "relié" not in mt.PAS_DE_METIERS.split("ni de")[0]
+    assert mt.pas_relie(con) == mt.PAS_DE_METIERS_SOURCE and "relié" not in mt.PAS_DE_METIERS_SOURCE.split("ni de")[0]
 
 
 @SANS_BASE

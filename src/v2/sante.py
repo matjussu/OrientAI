@@ -28,7 +28,13 @@ LEVIERS = ("sante_metiers", "sante_filiere_en_trop", "sante_sans_pour_qui", "san
            "sante_deux_ans_redoublement", "sante_national_altere", "sante_acces_ignore", "sante_valeurs_partielles",
            "sante_kine_sans_exception", "sante_kine_sans_condition", "sante_regles_connaissance_absentes",
            "sante_kine_jointe_partout", "sante_places_voie_seule",
-           "non_selective_sans_definition")
+           "non_selective_sans_definition",
+           # M10e (relecture de la prod) : le point 6 de la PASS servi à la LAS.
+           "sante_point6_pass_seul",
+           # M17d, M17f, M17g (relecture de la prod) : les phrases d'avant (kiné, « non indiqué », note sans réforme).
+           "sante_phrases_avant",
+           # R6 (contre-relecture de la PR A, 18/11) : l'arrondi flottant de _pct.
+           "sante_arrondi_flottant")
 
 
 def sabotage() -> str | None:
@@ -48,7 +54,13 @@ LYCEENS = {"seconde", "premiere", "terminale"}
 
 
 def _norme(texte: str | None) -> str:
-    s = unicodedata.normalize("NFKD", (texte or "").lower()).encode("ascii", "ignore").decode("ascii")
+    """M6a (relecture de la prod) : « œ » et « æ » deviennent « oe » et « ae », comme dans `outils.normaliser` et
+    `communes.cle_nom` ; NFKD seul les effaçait (« Schœlcher » -> « schlcher » : 31 PASS et LAS de Schœlcher et de
+    Vandœuvre introuvables par une demande santé, mesure du 17/11). Levier `sante_ligatures_perdues`."""
+    t = (texte or "").lower()
+    if sabotage() != "sante_ligatures_perdues":
+        t = t.replace("œ", "oe").replace("æ", "ae")
+    s = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode("ascii")
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9]+", " ", s)).strip()
 
 
@@ -144,7 +156,14 @@ def _val_citation(valeurs: list, citation: str, id_: str, prefixe: str, portee: 
 
 
 def _pct(x: float) -> str:
-    return f"{round(x, 1):g} %".replace(".", ",")
+    """R6 (contre-relecture de la PR A, 18/11 ; M17e) : au demi supérieur sur la valeur décimale. La cellule SIES
+    `Tableau 1!F8` (odontologie, LAS) vaut 2.15 ; `round(2.15, 1)` rend 2,1 (2.15 vaut 2.1499... en flottant) quand la
+    Note Flash, lire_fiche et la base disent 2,2. Mesure du 17/11 (M17_arrondi.py) : 1 écart sur 28 valeurs. Levier
+    `sante_arrondi_flottant`."""
+    if sabotage() == "sante_arrondi_flottant":
+        return f"{round(x, 1):g} %".replace(".", ",")
+    from decimal import ROUND_HALF_UP, Decimal
+    return f"{float(Decimal(str(x)).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)):g} %".replace(".", ",")
 
 
 def _taux(cellule: dict) -> float:
@@ -171,6 +190,24 @@ def pour_qui(niveau: str | None, enrs: dict | None) -> str:
                  "s'applique comme prévu, il entrera dans ce nouveau système et non en PASS ou en LAS ; ce qui suit sur "
                  "PASS et LAS est un repère, pas son parcours.")
     return base
+
+
+def filieres_absentes(raison: str | None) -> str:
+    """M17f (relecture de la prod) : « non indiqué sur la fiche Parcoursup » affirmait une absence sur 25 fiches dont la
+    page n'a pas été lue (raison « page publique non relevée », mesure du 17/11, relecture-prod/M17.md) ; la raison le dit
+    maintenant. Levier `sante_phrases_avant`."""
+    if raison and "non relev" in raison and sabotage() != "sante_phrases_avant":
+        return "page Parcoursup de cette formation non relevée : à lire sur sa fiche officielle"
+    return f"non indiqué sur la fiche Parcoursup ({raison or 'champ absent'})"
+
+
+def note_reforme() -> str:
+    """M17g (relecture de la prod) : la note des recherches PASS/LAS disait le système au présent, sans la réforme
+    annoncée pour 2027 que `lire_fiche` et `suites` disent (pour_qui). Vide sous le levier `sante_phrases_avant`."""
+    if sabotage() == "sante_phrases_avant":
+        return ""
+    return (" Pour une entrée en 1re année à la rentrée 2027, le ministère annonce une « licence portail santé » ; "
+            + DONNEES["reforme"]["statut"] + ".")
 
 
 def _voie_fiche(fiche: dict) -> str:
@@ -262,14 +299,17 @@ def regles_acces(enrs: dict, voies: list[str], kine: bool) -> list[str]:
 
 
 def chaine(fid: str | None = None, fiche: dict | None = None, voie: str | None = None, con=None,
-           niveau: str | None = None, profil: bool = False) -> tuple[str, dict, list[dict]]:
+           niveau: str | None = None, profil: bool = False, nom: str | None = None) -> tuple[str, dict, list[dict]]:
     """(texte, meta, valeurs) : la chaîne d'une fiche PASS ou LAS (`fid`, `fiche`, `con`) ou d'une voie (« PASS »,
     « LAS », « PASS ou LAS »). `niveau` : niveau du profil (maillon 0). `profil` : l'annexe 6 du SIES (bac, mention,
-    origine sociale), seulement sur demande explicite de l'élève sur son profil (D6)."""
+    origine sociale), seulement sur demande explicite de l'élève sur son profil (D6). `nom` : la désignation de la fiche
+    telle que les listes la rendent (R3 du 18/11 : la marque LAS), à défaut l'intitulé et la spécialité."""
     enrs: dict[str, dict] = {}
     valeurs: list[dict] = []
     voies = [_voie_fiche(fiche)] if fiche else (["PASS", "LAS"] if voie == "PASS ou LAS" else [voie])
-    if fiche:
+    if fiche and nom:
+        quoi = f"[{fid}] {nom}"
+    elif fiche:
         quoi = f"[{fid}] {fiche['intitule']}" + (f" ({fiche['specialite']})" if fiche.get("specialite") else "")
     else:
         quoi = " et ".join(voies)
@@ -303,8 +343,7 @@ def chaine(fid: str | None = None, fiche: dict | None = None, voie: str | None =
             lignes.append(f"2. D'après sa fiche Parcoursup 2026 (bloc « Accès santé », relevé du 25/09/2026), cette "
                           f"formation permet de candidater en : {', '.join(filieres)}.")
         else:
-            lignes.append(f"2. Filières où cette formation permet de candidater : non indiqué sur la fiche Parcoursup "
-                          f"({raison or 'champ absent'}).")
+            lignes.append(f"2. Filières où cette formation permet de candidater : {filieres_absentes(raison)}.")
         if lien:
             lignes.append(f"   Places en 2e année publiées par l'université (lien de la fiche Parcoursup, non vérifié "
                           f"par OrientAI) : {lien}")
@@ -377,11 +416,33 @@ def chaine(fid: str | None = None, fiche: dict | None = None, voie: str | None =
         dev = n["devenir"]
         i_dev = _enr(enrs, "sies|devenir", "devenir_national", "sies", " ".join(dev["citations"]))
         _val_citation(valeurs, dev["citations"][0], i_dev, "sies.citation.devenir", dev["portee"])
-        lignes.append(f"6. Si on n'est pas admis : après un PASS validé, l'université propose une poursuite en LAS dans "
-                      f"la mention suivie (celle de la mineure), sous réserve de places [[{ids['poursuite_apres_pass']}]] ; "
-                      f"une 1re année non validée ne se redouble pas en PASS (réorientation, sans candidature à l'issue) "
-                      f"[[{ids['pas_de_redoublement_pass']}]] ; une 1re année validée ouvre aussi des formations "
-                      f"paramédicales, sauf la kinésithérapie [[{ids['auxiliaire_medical']}]]. Observé ({dev['portee']}) "
+        pass_ = (f"après un PASS validé, l'université propose une poursuite en LAS dans la mention suivie (celle de la "
+                 f"mineure), sous réserve de places [[{ids['poursuite_apres_pass']}]] ; une 1re année non validée ne se "
+                 f"redouble pas en PASS (réorientation, sans candidature à l'issue) [[{ids['pas_de_redoublement_pass']}]]")
+        # M10e (relecture de la prod) : la conception prévoyait la branche LAS (CONCEPTION-lot-pass-las.md, maillon 6 :
+        # « la licence continue, 2e chance en L2 ou L3 ») ; le code servait le texte du PASS aux 463 LAS, alors que la
+        # règle citée (R631-1) ouvre le redoublement de la LAS dans sa mention.
+        las_ = (f"après une LAS validée, les études continuent dans la licence (2e année) [[{regle('las')}]], et une "
+                f"seconde candidature reste possible avec au moins 60 crédits de plus [[{regle('deux_candidatures')}]] ; "
+                f"une 1re année de LAS non validée peut se redoubler dans la mention de licence, sans crédits de santé et "
+                f"sans candidature à l'issue [[{ids['pas_de_redoublement_pass']}]]")
+        if sabotage() == "sante_point6_pass_seul" or voies == ["PASS"]:
+            cas = pass_
+        elif voies == ["LAS"]:
+            cas = las_
+        else:
+            cas = f"pour un PASS, {pass_} ; pour une LAS, {las_}"
+        # M17d (relecture de la prod) : « ouvre aussi des formations paramédicales, sauf la kinésithérapie » perdait
+        # « peuvent être admis, dans des conditions prévues par arrêté » (R631-1) et semblait contredire la ligne 2, où la
+        # kinésithérapie figure parmi les filières candidatables. Levier `sante_phrases_avant`.
+        if sabotage() == "sante_phrases_avant":
+            para = (f"une 1re année validée ouvre aussi des formations paramédicales, sauf la kinésithérapie "
+                    f"[[{ids['auxiliaire_medical']}]]")
+        else:
+            para = (f"une 1re année validée permet aussi d'être admis, dans des conditions fixées par arrêté, dans "
+                    f"d'autres formations paramédicales ; ce dispositif exclut la kinésithérapie, qui a sa propre voie "
+                    f"d'accès par le PASS ou la LAS [[{ids['auxiliaire_medical']}]]")
+        lignes.append(f"6. Si on n'est pas admis : {cas} ; {para}. Observé ({dev['portee']}) "
                       f"[[{i_dev}]] : « {dev['citations'][0]} »")
     # 7. après l'admission
     if sabotage() == "sante_metiers":
@@ -465,7 +526,7 @@ def ligne_fiche(con, fid: str, fiche: dict, niveau: str | None = None) -> list[s
     out = [f"- {pour_qui(niveau, None)[3:]}"] if sabotage() != "sante_sans_pour_qui" else []
     filieres, lien, raison = _filieres_fiche(con, fid)
     out.append("- " + (f"Permet de candidater en (fiche Parcoursup 2026) : {', '.join(filieres)}" if filieres else
-                       f"Filières où candidater : non indiqué sur la fiche Parcoursup ({raison or 'champ absent'})")
+                       f"Filières où candidater : {filieres_absentes(raison)}")
                + (f" ; places en 2e année, page de l'université : {lien}" if lien else "") + ".")
     st = DONNEES["strasbourg"]
     if (fiche.get("etablissement") or "").startswith(st["etablissement"]):

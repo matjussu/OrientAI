@@ -61,6 +61,34 @@ def _unite(u: str | None) -> str:
     return {"EUR": "euros", "%": "%", None: "", "": ""}.get(u, u or "")
 
 
+# R9 (contre-relecture de la PR A, 18/11) : « 1 places » (psup:44300, G5 N6), « 1 métiers » (Dauphine, G8 N3). Un
+# nombre égal à 1 prend l'unité au singulier. Levier `pluriel_sur_un` (ORIENTIA_SABOTAGE_V2).
+SINGULIER = {"places": "place", "métiers": "métier", "candidats": "candidat", "candidatures": "candidature",
+             "étudiants": "étudiant", "propositions": "proposition", "vœux": "vœu", "diplômés": "diplômé",
+             "euros": "euro", "formations": "formation", "fiches": "fiche", "masters": "master"}
+
+
+def accorder(nombre, unite: str) -> str:
+    if os.environ.get("ORIENTIA_SABOTAGE_V2") == "pluriel_sur_un":
+        return unite
+    try:
+        un = float(nombre) == 1
+    except (TypeError, ValueError):
+        return unite
+    return SINGULIER.get(unite, unite) if un else unite
+
+
+def _apprentissage_entete(form: dict) -> str | None:
+    """M18a (relecture de la prod) : une fiche née d'un site d'université (espace `univ`) est marquée « apprentissage »
+    dès que le site cite une alternance ; 26 sur 55 à Dauphine sont aussi en formation initiale (mesure du 17/11,
+    relecture-prod/M18.md). L'en-tête le dit selon l'université, sans « en apprentissage » seul. Levier `dauphine_avant`."""
+    if not form.get("apprentissage"):
+        return None
+    if form.get("espace") == "univ" and os.environ.get("ORIENTIA_SABOTAGE_V2") != "dauphine_avant":
+        return "alternance possible (selon l'université)"
+    return "en apprentissage"
+
+
 def _definition_courte(champ: dict) -> str:
     d = champ.get("definition") or ""
     if "En clair :" in d:
@@ -117,9 +145,12 @@ class Formats:
         if specialite and specialite.lower() in form["intitule"].lower():
             specialite = None
         morceaux = [form["intitule"], specialite, form.get("etablissement"),
-                    f"{lieu.get('commune')} ({lieu.get('departement')})" if lieu.get("commune") else None,
+                    # M20 (relecture de la prod) : pas de « (None) » quand le département manque (8 283 fiches, 17/11).
+                    (f"{lieu.get('commune')} ({lieu.get('departement')})" if lieu.get("departement")
+                     or os.environ.get("ORIENTIA_SABOTAGE_V2") == "departement_none"
+                     else lieu.get("commune")) if lieu.get("commune") else None,
                     form.get("statut"), form.get("selectivite"),
-                    "en apprentissage" if form.get("apprentissage") else None]
+                    _apprentissage_entete(form)]
         lien = f" | fiche officielle : {form['lien_officiel']}" if form.get("lien_officiel") else ""
         return f"[fiche {form['id']}] " + " | ".join(m for m in morceaux if m) + lien
 
@@ -127,7 +158,7 @@ class Formats:
     def _valeur_lisible(v: dict) -> str:
         if v.get("unite") == "0/1":
             return "oui" if v["valeur"] else "non"
-        return f"{_fmt(v['valeur'])} {_unite(v.get('unite'))}".rstrip()
+        return f"{_fmt(v['valeur'])} {accorder(v['valeur'], _unite(v.get('unite')))}".rstrip()
 
     def _renvoi(self, sources: list[str], sid: str | None) -> str:
         if not sid:

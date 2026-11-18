@@ -125,8 +125,8 @@ def test_suites_d_une_fiche_suit_ses_mentions_rendues(fil):
     hors = fil.executer("suites", {"id": next(i for i in fil.par_id if i.startswith("mm:"))})
     assert hors.meta["nb"] == 0 and "aucune suite connue dans ma base" in hors.texte
     # Couverture, lot 1 (revérification du 07/10 soir) : « seules les licences rangées en maths » était devenu faux.
-    # Lot 1 éco-gestion : l'économie et la gestion entrent dans le fil, mesuré le 22/10 sur 83e045a43393 et 3bf1c42f6f27.
-    assert "(seules les licences rangées en maths, en informatique ou en économie et gestion sont reliées" in hors.texte
+    # Relecture de la prod (M11, 17/11) : la phrase figée de périmètre était périmée ; un master dit ce qu'il est.
+    assert "C'est un master" in hors.texte and "seules les licences rangées" not in hors.texte
 
 
 @SANS_BASE

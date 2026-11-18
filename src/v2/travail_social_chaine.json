@@ -25,7 +25,7 @@
  "regles": [
   {
    "cle": "grade_licence",
-   "phrase": "Les quatre diplômes d'État du travail social (assistant de service social, éducateur spécialisé, éducateur de jeunes enfants, éducateur technique spécialisé) confèrent le grade de licence",
+   "phrase": "Les cinq diplômes d'État du travail social (assistant de service social, éducateur spécialisé, éducateur de jeunes enfants, éducateur technique spécialisé, conseiller en économie sociale familiale) confèrent le grade de licence",
    "source": "code_education",
    "article": "D612-32-2",
    "citation": "7° Des diplômes du travail social mentionnés aux articles D. 451-29 , D. 451-41 , D. 451-47 , D. 451-52 et D. 451-57-1 du code de l'action sociale et des familles"
@@ -42,14 +42,20 @@
    "phrase": "Éducateur spécialisé : six semestres, 180 crédits européens",
    "source": "casf",
    "article": "D451-41",
-   "citation": "La formation est organisée en six semestres. Le jury du diplôme est nommé par le recteur d'académie. Le diplôme est délivré par le recteur de région académique. Il sanctionne un niveau correspondant à l'obtention de 180 crédits européens au-delà du baccalauréat."
+   "citation": "La formation est organisée en six semestres. Le jury du diplôme est nommé par le recteur d'académie. Le diplôme est délivré par le recteur de région académique. Il sanctionne un niveau correspondant à l'obtention de 180 crédits européens au-delà du baccalauréat.",
+   "cibles": [
+    "educateur specialise"
+   ]
   },
   {
    "cle": "titre_ass",
    "phrase": "Assistant de service social : diplôme d'État exigé pour porter le titre ou occuper l'emploi",
    "source": "casf",
    "article": "L411-1",
-   "citation": "Peuvent porter le titre professionnel ou occuper un emploi d'assistant de service social les titulaires du diplôme d'Etat français d'assistant de service social."
+   "citation": "Peuvent porter le titre professionnel ou occuper un emploi d'assistant de service social les titulaires du diplôme d'Etat français d'assistant de service social.",
+   "cibles": [
+    "assistant de service social"
+   ]
   },
   {
    "cle": "duree_variable",
@@ -58,6 +64,5 @@
    "article": "D451-28-7",
    "citation": "La durée de la formation et son contenu peuvent varier en fonction de l'expérience professionnelle et des diplômes détenus par les candidats."
   }
- ],
- "note": "D451-28-1 du CASF renvoie au « 16° » de l'article D612-32-2 du code de l'éducation ; la version en vigueur (copie du 16/10/2026) range ces diplômes au 7° : citée telle quelle"
+ ]
 }
