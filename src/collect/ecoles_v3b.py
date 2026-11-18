@@ -78,6 +78,8 @@ CHAMPS = [
     _champ("ecole_cle", "", "texte", "Clé V3b", "Action Onisep et lieu (clé de la table relue).", "Rien d'affichable."),
     _champ("ecole_porte", "", "texte", "Porte d'entrée", "Année d'entrée dans le cursus (L1 à M2).", "Le niveau de sortie.",
            espaces="univ"),
+    _champ("ecole_entree", "", "texte", "Entrée et durée", "Après quoi on y entre, pour combien d'années, à quel niveau "
+           "on en sort (Onisep).", "Les conditions d'admission ; les épreuves."),
     _champ("ecole_rncp", "", "texte", "Code RNCP", "Code de la fiche RNCP du diplôme.", "Une note de qualité."),
     _champ("ecole_rncp_type", "", "texte", "Type RNCP", "Diplôme visé, avec ou sans grade, ou conférant un grade.",
            "Un classement de l'école."),
@@ -308,6 +310,13 @@ class EcolesV3b:
         sab = self.sabotage
         rncp = "RNCP00000" if sab == "reco_sans_rncp" else a["rncp"]
         self._valeur(id_, "ecole_cle", texte=cle, ident=a["AF"], selon="selon l'Onisep")
+        # Retour de Matteo (15742) : la durée manquait à la revue ; la fiche type dit d'abord « on y entre après le bac,
+        # pour 4 ans ». Levier `entree_absente` (T-V3B-ENTREE).
+        if sab != "entree_absente":
+            an = "an" if a["duree_ans"] == 1 else "ans"
+            self._valeur(id_, "ecole_entree", ident=a["AF"], selon="selon l'Onisep",
+                         texte=f"On y entre {ENTREE[a['porte']]}, pour {a['duree_ans']} {an} ; on en sort à "
+                               f"bac+{a['sortie_bac_plus']}.")
         self._valeur(id_, "ecole_rncp", texte=rncp, source=S_RNCP, ident=a["rncp"], selon="selon le RNCP")
         self._valeur(id_, "ecole_rncp_type", texte=a["rncp_type"], source=S_RNCP, ident=a["rncp"], selon="selon le RNCP")
         self._valeur(id_, "ecole_rncp_fin", texte=a["rncp_fin"], source=S_RNCP, ident=a["rncp"], selon="selon le RNCP")
@@ -415,4 +424,6 @@ def appliquer_sqlite(con, ecoles: "EcolesV3b", nouvelles_formations: list[dict],
     inserer("lieu", nouveaux_lieux)
     inserer("valeur", [v for v in ecoles.valeurs if v["champ"].startswith("ecole_")])
     inserer("noeud", ecoles.noeuds)
+    # Alias de recherche (B517) : lus par l'index du moteur à C3 ; écrits ici pour que la base de travail les porte.
+    inserer("identifiant", [{"noeud_id": i, "systeme": sy, "valeur": v, "source_id": S_ONISEP} for i, sy, v in ecoles.alias])
     con.commit()

@@ -61,6 +61,8 @@ LEVIERS = {
     # Revue des 20 fiches (Jarvis, 18/11) : des places sans campus données à plusieurs lieux de l'école se disent
     # « pour toute l'école, le document ne précise pas le campus ».
     "T-V3B-PORTEE": "places_portee_tue",
+    # Retour de Matteo (15742) : chaque fiche dit après quoi on y entre et pour combien d'années.
+    "T-V3B-ENTREE": "entree_absente",
     "T-V3B-TIERS": "tiers_par_siren",
     "T-V3B-EMPLOI": "taux_brut_seul",
     "T-V3B-BLOC": "bloc_melange",          # et bloc_sans_grade, bloc_master_porte (sorties d'outils, sorties_v3b.py)
@@ -332,6 +334,19 @@ def t_portee(con, t, fs) -> list[str]:
     return out
 
 
+def t_entree(con, t, fs) -> list[str]:
+    """Chaque fiche de la couche 1 porte `ecole_entree`, avec la durée et le niveau de sortie de son action."""
+    out = []
+    for id_, f in fs.items():
+        a = t["actions"].get(_txt(f, "ecole_cle") or "")
+        if a is None:
+            continue
+        txt = _txt(f, "ecole_entree") or ""
+        if f"pour {a['duree_ans']} an" not in txt or f"bac+{a['sortie_bac_plus']}" not in txt:
+            out.append(f"{id_} : entrée et durée absentes ou fausses ({txt[:60]!r})")
+    return out
+
+
 def t_tiers(con, t, fs) -> list[str]:
     """« Délivré par » seulement depuis la table relue, verdict `autre_ecole`."""
     out = []
@@ -390,6 +405,8 @@ def canonique(avant: sqlite3.Connection, apres: sqlite3.Connection) -> list[str]
             conds.append("id NOT LIKE 'univ:e%'")
         if nom == "noeud":
             conds.append("noeud_id NOT LIKE 'univ:e%'")
+        if nom == "identifiant":
+            conds.append("systeme != 'alias_recherche_ecole'")
         if nom == "valeur" or nom == "champ":
             conds.append(f"champ NOT IN ({','.join('?' * len(champs))})")
         if nom == "source":
@@ -418,7 +435,7 @@ CONTROLES = {"T-V3B-RECO": t_reco, "T-V3B-ECHEANCE": t_echeance, "T-V3B-RATTACHE
              "T-V3B-DOUBLON": t_doublon, "T-V3B-MOTS": t_mots, "T-V3B-PRIX": t_prix, "T-V3B-PLACES": t_places,
              "T-V3B-TIERS": t_tiers, "T-V3B-EMPLOI": t_emploi, "T-V3B-CAMPUS": t_campus,
              "T-V3B-TOTAL": t_total, "T-V3B-INCOHERENT": t_incoherent,
-             "T-V3B-PORTEE": t_portee}
+             "T-V3B-PORTEE": t_portee, "T-V3B-ENTREE": t_entree}
 
 
 def controler(con: sqlite3.Connection, t: dict | None = None, cles: set | None = None) -> dict[str, list]:

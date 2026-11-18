@@ -128,3 +128,13 @@ def egalite(texte: str, avec_egalite: bool) -> list[str]:
     return [f"égalité rendue en portes à additionner : {l[:80]}" for l in texte.splitlines()
             if avec_egalite and l.startswith("Places de la session 2026") and NON_ADDITIONNE not in l
             and "pour les deux campus" not in l]
+
+
+def entree(texte: str) -> list[str]:
+    """Une fiche d'école dit l'entrée et la durée (ou leur absence) AVANT la valeur du diplôme (retour de Matteo, 15742)."""
+    l = texte.splitlines()
+    i = next((k for k, x in enumerate(l) if x.startswith("On y entre") or x.startswith("Durée et niveau d'entrée")), None)
+    j = next((k for k, x in enumerate(l) if "contrôlé par l'État" in x), None)
+    if j is not None and (i is None or i > j):
+        return ["valeur du diplôme sans l'entrée et la durée avant elle"]
+    return []
