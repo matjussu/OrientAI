@@ -46,7 +46,7 @@ def test_construction_passe_les_controles(monkeypatch):
     assert C.controler(con, T) == {}
     b = e.bilan()
     assert b["comptes"]["fiches_neuves"] == 154          # 144 entrées en cours d'études + 10 sans fiche
-    assert b["comptes"]["lignes_ecrites"] == 170 + 154   # 170 lignes rattachées (232 fiches) + 154 neuves
+    assert b["comptes"]["lignes_ecrites"] == 170 + 154   # 170 lignes rattachées (225 fiches) + 154 neuves
 
 
 def test_chiffres_des_cas_de_la_conception(monkeypatch):
