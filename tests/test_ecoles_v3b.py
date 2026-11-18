@@ -16,6 +16,17 @@ from src.collect import ecoles_v3b as E
 T = C.tables()
 
 
+def avec_incoherent(t: dict, n: int = 237) -> dict:
+    """Copie des tables où la ligne de places n est marquée incohérente : TÉMOIN SYNTHÉTIQUE du contrôle
+    T-V3B-INCOHERENT, qui n'a aucun cas réel depuis le 18/11 (RUBIKA retirée, en-tête lu). Une preuve sur zéro élément
+    ne prouve rien : le levier se joue sur ce témoin."""
+    import copy
+    t2 = copy.deepcopy(t)
+    for x in t2["places"][n]:
+        x["incoherent"] = "témoin synthétique"
+    return t2
+
+
 def formations_existantes() -> list[dict]:
     """Les fiches Parcoursup que la table relue rattache (et celle d'Orléans, pour le levier du lieu)."""
     ids = {}
@@ -26,13 +37,13 @@ def formations_existantes() -> list[dict]:
     return [{"id": i, "espace": i.split(":")[0], "uai": u, "domaine": "eco_gestion"} for i, u in sorted(ids.items())]
 
 
-def construire(monkeypatch, levier: str | None = None):
+def construire(monkeypatch, levier: str | None = None, t: dict | None = None):
     if levier:
         monkeypatch.setenv("ORIENTIA_SABOTAGE_C", levier)
     else:
         monkeypatch.delenv("ORIENTIA_SABOTAGE_C", raising=False)
     formations, lieux, valeurs = formations_existantes(), [], []
-    e = E.EcolesV3b(formations, lieux, valeurs, T)
+    e = E.EcolesV3b(formations, lieux, valeurs, t or T)
     e.construire()
     con = sqlite3.connect(":memory:")
     con.execute("CREATE TABLE valeur (id TEXT, champ TEXT, session TEXT, valeur_num NUMERIC, valeur_texte TEXT)")
@@ -81,8 +92,9 @@ LEVIERS_BASE = sorted(v for k, v in C.LEVIERS.items() if k in C.CONTROLES)
 @pytest.mark.parametrize("levier", LEVIERS_BASE)
 def test_chaque_levier_de_construction_rougit_son_controle(monkeypatch, levier):
     controle = next(k for k, v in C.LEVIERS.items() if v == levier)
-    _, con = construire(monkeypatch, levier)
-    out = C.controler(con, T)
+    t = avec_incoherent(T) if levier == "incoherent_affiche" else T
+    _, con = construire(monkeypatch, levier, t)
+    out = C.controler(con, t)
     assert controle in out, (levier, out.keys())
 
 
@@ -130,3 +142,12 @@ def test_prix_de_la_premiere_annee(monkeypatch):
     assert (esta, "ecole_prix_total") not in v
     _, con = construire(monkeypatch, "prix_premiere_annee_moyenne")
     assert "T-V3B-PRIX" in C.controler(con, T)
+
+
+def test_incoherent_temoin_sans_nombre(monkeypatch):
+    """Sur le témoin synthétique, la fiche n'a aucun nombre de la ligne et le contrôle est vert."""
+    t = avec_incoherent(T)
+    e, con = construire(monkeypatch, None, t)
+    assert "T-V3B-INCOHERENT" not in C.controler(con, t)
+    txt = [x for (x,) in con.execute("SELECT valeur_texte FROM valeur WHERE champ = 'ecole_places_2026'")]
+    assert any('"incoherent": true' in x for x in txt)

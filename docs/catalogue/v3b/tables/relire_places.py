@@ -184,10 +184,12 @@ TOTAUX_DECIDES = {162: ("Concours propre", ("Campus Paris", "Campus Orléans"),
                         "page 33 : 200 (Campus Paris) + 100 (Campus Orléans) = 300 (concours propre) ; répartition par campus")}
 
 
-# Lignes dont le document se contredit (décision de Jarvis, 18/11) : aucun nombre affiché, la fiche renvoie à l'école.
-# À REVOIR (18/11, en-tête lu) : le nombre principal n'est pas le total du programme, donc « 50 en 1re année pour 40 »
-# n'est pas une contradiction écrite ; décision rendue à Jarvis. Les 24 lignes de la lecture large sont dans le même cas.
-INCOHERENTS = {237: "page 48 : « France : 50 » en 1re année pour « Concours propre 40 » (relecture indépendante, P-29)"}
+# Lignes dont le document se contredit PAR ÉCRIT : aucun nombre affiché, la fiche renvoie à l'école (contrôle
+# T-V3B-INCOHERENT). Aucune aujourd'hui. RUBIKA (237) y a été mise puis retirée le 18/11 (Jarvis) : l'en-tête des
+# annexes 3 à 5 (pages 7, 40, 49) sépare la voie principale des admissions sur titres, donc « 40 au concours propre, 50 en
+# admission directe en 1re année » sont deux voies, pas une partie qui dépasse un total ; de même pour les 24 lignes de la
+# lecture large et pour EGC Valence.
+INCOHERENTS: dict[int, str] = {}
 
 
 def roles(lignes: list[dict]) -> None:

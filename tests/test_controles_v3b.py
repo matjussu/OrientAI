@@ -147,7 +147,7 @@ TEMOINS = {
     "total_et_parties": ("T-V3B-TOTAL", ajouter(
         ("psup:26157", "ecole_places_2026", None, json.dumps(
             [{k: v for k, v in e.items() if k != "role"} for e in _places(31, T["places"][31][0]["rncp"])])))),
-    # RUBIKA (ligne 237) : le document se contredit, ses nombres affichés quand même.
+    # Témoin synthétique (aucun cas réel depuis le 18/11) : la ligne 237 marquée incohérente, ses nombres affichés.
     "incoherent_affiche": ("T-V3B-INCOHERENT", ajouter(
         ("psup:26157", "ecole_places_2026", None, json.dumps(
             [{"n": 237, "page": 48, "colonne": "principale", "libelle": "Concours propre", "nombre": 40}])))),
@@ -166,7 +166,9 @@ TEMOINS = {
 def test_chaque_levier_rougit_son_controle(tmp_path, levier):
     controle, modifier = TEMOINS[levier]
     assert C.LEVIERS[controle] == levier
-    out = C.controler(base(tmp_path, levier, modifier), T, cles=CLES)
+    from tests.test_ecoles_v3b import avec_incoherent
+    t = avec_incoherent(T) if levier == "incoherent_affiche" else T
+    out = C.controler(base(tmp_path, levier, modifier), t, cles=CLES)
     assert controle in out, out
 
 
