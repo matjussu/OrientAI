@@ -124,6 +124,10 @@ SANS_SOURCE = {
     ),
 }
 
+RAISON_INSERSUP_SANS_LIGNE = "aucune ligne InserSup trouvée pour ce diplôme sous l'identifiant de cet établissement"
+RAISON_SANTE_HORS_PARAMEDICAL = "aucune source nationale ne publie l'insertion de cette formation"
+
+
 def norme_libelle(texte: str | None) -> str:
     """Majuscules sans accents ni ponctuation ; le parcours d'un BUT est retiré (InserSup publie
     la spécialité, pas le parcours)."""
@@ -288,9 +292,12 @@ class CalculInsertion:
                 None,
             )
             if ligne is None:
+                # M15a de la relecture de la prod : la raison affirmait une cause (effectif trop faible, diplôme absent)
+                # sur 350 fiches, dont des composantes (IUT) dont InserSup publie la ligne au nom de l'université (2 cas
+                # établis le 18/11 : psup:4096, psup:3985). Sans la relation Paysage composante -> établissement (B542),
+                # la raison dit ce qui est su : aucune ligne sous cet identifiant.
                 return self.ref.non_disponible(
-                    "InserSup ne publie pas ce diplôme pour cet établissement (effectif trop faible "
-                    "ou diplôme absent du dispositif)",
+                    RAISON_INSERSUP_SANS_LIGNE,
                     INSERSUP, rattachement="paysage_etablissement",
                 )
         n = self.par_secteur[(ligne.get("diplome"), ligne.get("etablissement"), ligne.get("libelle_diplome"),
@@ -446,7 +453,10 @@ class CalculInsertion:
         if fili in SANS_SOURCE:
             return self.ref.non_disponible(SANS_SOURCE[fili])
         if fili == "Autre formation" and fiche.get("domaine") == "sante":
-            return self.ref.non_disponible(SANS_SOURCE["IFSI"])
+            # M15c de la relecture de la prod : ces fiches (6 « Formation Bac+6 » vétérinaires, 9 FCIL de secrétariat
+            # médical ou de parapharmacie, mesure du 18/11 sur 0cf2d76283bc) recevaient la raison des formations
+            # paramédicales, qu'elles ne sont pas.
+            return self.ref.non_disponible(RAISON_SANTE_HORS_PARAMEDICAL)
         if fili == "BTS":
             return self._inserjeunes(fiche)
         if fili in TYPES_INSERSUP:

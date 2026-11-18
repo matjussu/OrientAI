@@ -141,7 +141,7 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # Correctifs de l'éclaireur (RAPPORT.md du 10/10, D-1 à D-3).
              "sante_valeurs_partielles", "sante_kine_sans_exception", "sante_kine_sans_condition",
              "sante_regles_connaissance_absentes", "sante_kine_jointe_partout",
-             "sante_places_voie_seule", "sante_las_somme_seule", "cs_par_lien_seul", "non_selective_sans_definition", "sante_point6_pass_seul", "sante_phrases_avant",
+             "sante_places_voie_seule", "sante_las_somme_seule", "cs_par_lien_seul", "lieu_compose", "non_selective_sans_definition", "sante_point6_pass_seul", "sante_phrases_avant",
              "sante_arrondi_flottant",
              # B72 (ordre 2026-10-13-0836) : mots de discipline ignorés ; littéral non départagé avant l'enrichissement.
              "enrichissement_ignore", "litteral_apres",
@@ -648,6 +648,16 @@ CUPGE_PAR_INTITULE = {"cupge": "f.intitule LIKE 'CUPGE - %'"}
 # `cs_par_lien_seul` : le type d'avant.
 CS_PAR_INTITULE = {"cs": "(f.intitule LIKE 'Certificat de Spécialisation - %' "
                          "OR f.intitule LIKE 'Certificat de Spécialisation Agricole - %')"}
+
+
+# M16 de la relecture de la prod : un lieu dont le point est à plus de 30 km de sa commune (seuil choisi, pas mesuré) est
+# marqué « a_verifier » à la construction de la base (base_etape_c.lieu_a_verifier) ; on n'écrit plus « Paris (1,1 km) »
+# pour un point à Valence. Levier `lieu_compose` : la composition d'avant.
+LIEU_A_VERIFIER = "lieu des cours à vérifier sur la fiche officielle"
+
+
+def lieu_a_verifier(lieux: list[dict] | None) -> bool:
+    return bool(lieux) and lieux[0].get("precision_geo") == "a_verifier" and sabotage() != "lieu_compose"
 
 
 def _cs_par_intitule() -> dict[str, str]:
@@ -1190,6 +1200,8 @@ class Outils:
         for it in res["resultats"]:
             ids.append(it["id"])
             dist = f" | {str(it['distance_km']).replace('.', ',')} km" if it.get("distance_km") is not None else ""
+            if lieu_a_verifier(it.get("lieux")):         # M16 : ville et point se contredisent, rien n'est composé
+                dist = f" | {LIEU_A_VERIFIER}"
             chiffres = [f._ligne_champ(ch, ent, sources, avec_definition=False)[2:]
                         for ch, ent in f._par_champ(it["valeurs"]).items()]
             lignes.append(f"- [{it['id']}] {self._nom_liste(it['id'], it['intitule'])} | {it['etablissement']} | "

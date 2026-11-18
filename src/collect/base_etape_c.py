@@ -39,7 +39,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from src.base_c import (
-    ALIAS_REGIONS, CLES, CLES_GRAPHE, REGIONS, SANS_SESSION, SCHEMA, SCHEMA_GRAPHE, normaliser_departement,
+    ALIAS_REGIONS, CLES, CLES_GRAPHE, REGIONS, SANS_SESSION, SCHEMA, SCHEMA_GRAPHE, haversine_km, normaliser_departement,
 )
 from src.collect import (controles_eco, graphe_annees_ouvertes, graphe_debouches, graphe_domaines, graphe_fiches_sise,
                          graphe_poursuites_onisep,
@@ -99,6 +99,8 @@ SABOTAGES = {
     "alternance_catalogue_datee_2025": "M13 : un « oui » d'alternance tiré du catalogue daté de la session 2025",
     "part_sur_zero": "M8 : une part sur un dénominateur nul gardée à 0 %",
     "jargon_affiche": "M19 : une raison d'absence remise à « page publique non relevée » avant les contrôles",
+    "jumelles_gardees": "M15b : les lignes d'insertion vides jumelles d'une ligne pleine sont gardées",
+    "lieu_incoherent_ignore": "M16 : un lieu dont le point est à plus de 30 km de sa commune n'est pas marqué",
     "repli_open_data_ignore": "M2 : page publique non relevée, l'open data 2025 n'est pas reprise",
     "null_muet": "une valeur NULL sans raison insérée (doit être refusée par les contraintes)",
     "insertion": "un taux d'emploi InserSup à 6 mois modifié (+1) : psup:7596, ligne 1",
@@ -374,6 +376,59 @@ def raison_absente_presente_avant(session: str, anterieures: list[str]) -> str:
 # mentions. Le rangement du graphe lit la table, pas ce texte ; une « licence + autre » garde sa spécialité, d'où le graphe
 # tire la mention. Levier ORIENTIA_SABOTAGE_C=double_une_mention.
 DOUBLES = RACINE / "data/reference/domaines/doubles_licences.csv"
+
+
+# M16 de la relecture de la prod (arbitrage de Jarvis du 18/11) : la commune vient de la ville de l'établissement, le point
+# de la géolocalisation de la formation, sans contrôle de cohérence ; « Paris (1,1 km) » pour un point à Valence. Mesure du
+# 18/11 sur 0cf2d76283bc : 25 lieux hors outre-mer à plus de 30 km du centre de leur commune, tous au point « formation ».
+# On ne sait pas lequel des deux est juste : le lieu est marqué, le moteur ne compose plus ville et distance, et la liste
+# va en relecture. SEUIL_LIEU_KM est un seuil CHOISI (M16.md), pas mesuré. Outre-mer (97x, 98x) et étranger (99) exclus.
+# Levier ORIENTIA_SABOTAGE_C=lieu_incoherent_ignore.
+SEUIL_LIEU_KM = 30
+PRECISION_A_VERIFIER = "a_verifier"
+
+
+def lieu_a_verifier(lat, lon, centre: dict | None, dep: str | None) -> bool:
+    if lat is None or not centre or not centre.get("centre") or (dep or "").startswith(("97", "98", "99")):
+        return False
+    clon, clat = centre["centre"]["coordinates"]
+    return haversine_km(lat, lon, clat, clon) > SEUIL_LIEU_KM
+
+
+# M15b de la relecture de la prod (arbitrage de Jarvis du 18/11, option 1) : InserJeunes publie parfois deux lignes au même
+# établissement, diplôme et promotion, sous deux codes que la fiche ne rend pas. Mesure du 18/11 sur 0cf2d76283bc
+# (`M15b_paires.csv`, 154 groupes sur 143 fiches) : 79 où une ligne est entièrement vide et sa jumelle pleine, 6 tous vides,
+# 2 doublons exacts, 67 où les deux portent des chiffres différents. Les trois premiers cas ne gardent qu'une ligne ; les
+# 67 ne sont pas touchés (B543 : ce qui distingue les codes n'est pas établi). Levier ORIENTIA_SABOTAGE_C=jumelles_gardees.
+def _ligne_vide(lg: dict) -> bool:
+    return (lg.get("effectif_sortants") is None and lg.get("effectif_poursuivants") is None
+            and all(v is None for v in (lg.get("indicateurs") or {}).values()))
+
+
+def _chiffres(lg: dict) -> tuple:
+    return (lg.get("effectif_sortants"), lg.get("effectif_poursuivants"), tuple(sorted((lg.get("indicateurs") or {}).items())))
+
+
+def lignes_jumelles_retirees(lignes: list[dict]) -> list[dict]:
+    """Les lignes d'insertion d'une fiche, sans la ligne vide jumelle d'une ligne pleine, sans doublon exact, et une
+    seule ligne d'un groupe tout vide ; un groupe de lignes pleines aux chiffres différents est gardé entier."""
+    groupes: dict[tuple, list[int]] = defaultdict(list)
+    for i, lg in enumerate(lignes):
+        per = lg.get("perimetre") or {}
+        groupes[(per.get("etablissement"), per.get("diplome"), per.get("granularite"))].append(i)
+    retirees: set[int] = set()
+    for idx in groupes.values():
+        if len(idx) < 2:
+            continue
+        vides = [i for i in idx if _ligne_vide(lignes[i])]
+        pleines = [i for i in idx if i not in vides]
+        if pleines:
+            retirees.update(vides)
+            if len({_chiffres(lignes[i]) for i in pleines}) == 1:
+                retirees.update(pleines[1:])
+        else:
+            retirees.update(vides[1:])
+    return [lg for i, lg in enumerate(lignes) if i not in retirees]
 
 
 def charger_doubles(chemin: Path = DOUBLES) -> dict[str, dict]:
@@ -841,6 +896,10 @@ class Constructeur:
             self.l.compte("lieux_sans_coordonnees")
         if self.sabotage == "geo" and id_ == "psup:7596" and lat is not None:
             lat += 1.0
+        if precision == "formation" and lieu_a_verifier(lat, lon, centre, dep_norm) \
+                and self.sabotage != "lieu_incoherent_ignore":
+            precision = PRECISION_A_VERIFIER
+            self.l.compte("lieux_point_loin_de_la_commune")
         self.l.lieu.append({
             "id": id_, "rang": 1, "libelle": f.get("etablissement"), "commune": commune, "code_insee": code_insee,
             "arrondissement": arr, "code_departement": dep_norm, "departement": f.get("departement"),
@@ -1057,6 +1116,11 @@ class Constructeur:
             return
         val = env["valeur"]
         lignes = val.get("lignes") or []
+        if self.sabotage != "jumelles_gardees":
+            avant = len(lignes)
+            lignes = lignes_jumelles_retirees(lignes)
+            if len(lignes) < avant:
+                self.l.compte("insertion_lignes_jumelles_retirees", avant - len(lignes))
         self.l.valeur.append(_v(id_, "insertion", SANS_SESSION, num=len(lignes), unite="lignes",
                                 texte=val.get("dispositif"), **commun))
         for rang, lg in enumerate(lignes, 1):

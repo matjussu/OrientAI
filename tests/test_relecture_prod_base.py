@@ -495,3 +495,76 @@ def test_m17c_lille_document_2027_2028():
     assert charger_verrou()[c.source_id]["sha256"].startswith("1f758f3ea9a1")   # téléchargé le 18/11 (verrou)
     if (RACINE / SOURCES[c.source_id].chemin).exists():                         # brut hors git : contrôlé s'il est là
         assert chemin_verifie(c.source_id).name == "lille_mmopk_2027_2028.pdf"
+
+
+# ── M15 : insertion (lignes jumelles, raisons) ───────────────────────────────────────────────────────────────────────
+def _lg(etab, sortants=None, taux=None):
+    return {"perimetre": {"etablissement": etab, "diplome": "BTS X", "granularite": "diplome_etablissement"},
+            "effectif_sortants": sortants, "indicateurs": {"taux_poursuite_etudes": taux}}
+
+
+def test_m15b_lignes_jumelles():
+    from src.collect.base_etape_c import lignes_jumelles_retirees as r
+    pleine, vide = _lg("L", 44, 30.0), _lg("L")
+    assert r([vide, pleine]) == [pleine]                                  # 79 groupes du 18/11
+    assert r([pleine, dict(pleine)]) == [pleine]                          # doublon exact (2 groupes)
+    assert len(r([vide, _lg("L")])) == 1                                  # tous vides : une seule reste (6 groupes)
+    autre = _lg("L", 12, 50.0)
+    assert r([pleine, autre]) == [pleine, autre]                          # chiffres différents : intouchés (67, B543)
+    assert r([vide, _lg("M", 5, 1.0)]) == [vide, _lg("M", 5, 1.0)]        # établissements différents : pas jumelles
+
+
+def test_m15b_construction(sabotage=None):
+    c = _constructeur_nu(sabotage)
+    f = {"insertion": {"statut": "disponible", "source": {"id": "inserjeunes_bts"},
+                       "valeur": {"dispositif": "InserJeunes", "promotion": "cumul 2023-2024", "regime": "voie scolaire",
+                                  "lignes": [_lg("L"), _lg("L", 44, 30.0)]}}}
+    c.insertion(f, "psup:10131")
+    assert len(c.l.insertion_ligne) == 1 and c.l.insertion_ligne[0]["taux_poursuite_etudes"] == 30.0
+    assert c.l.comptes["insertion_lignes_jumelles_retirees"] == 1
+
+
+def test_m15b_falsification():
+    from src.collect.base_etape_c import SABOTAGES
+    assert "jumelles_gardees" in SABOTAGES
+    with pytest.raises((AssertionError, KeyError)):
+        test_m15b_construction(sabotage="jumelles_gardees")
+
+
+def test_m15ac_raisons_sans_cause_inventee():
+    from src.collect.insertion import RAISON_INSERSUP_SANS_LIGNE, RAISON_SANTE_HORS_PARAMEDICAL, SANS_SOURCE
+    from src.collect.jargon import mots_internes
+    assert "effectif trop faible" not in RAISON_INSERSUP_SANS_LIGNE and "paramédic" not in RAISON_SANTE_HORS_PARAMEDICAL
+    assert RAISON_SANTE_HORS_PARAMEDICAL != SANS_SOURCE["IFSI"]
+    assert mots_internes(RAISON_INSERSUP_SANS_LIGNE) == mots_internes(RAISON_SANTE_HORS_PARAMEDICAL) == []
+
+
+# ── M16 : ville contredite par le point ──────────────────────────────────────────────────────────────────────────────
+PARIS = {"centre": {"coordinates": [2.3488, 48.8534]}}
+
+
+def test_m16_lieu_loin_de_sa_commune():
+    from src.collect.base_etape_c import SEUIL_LIEU_KM, lieu_a_verifier
+    assert SEUIL_LIEU_KM == 30
+    assert lieu_a_verifier(44.919, 4.917, PARIS, "75")                  # psup:53120 : Paris affiché, point à Valence
+    assert not lieu_a_verifier(48.86, 2.35, PARIS, "75")
+    assert not lieu_a_verifier(44.919, 4.917, PARIS, "974") and not lieu_a_verifier(44.919, 4.917, PARIS, "987")
+    assert not lieu_a_verifier(44.919, 4.917, PARIS, "99") and not lieu_a_verifier(None, None, PARIS, "75")
+
+
+def test_m16_affichage_neutre(monkeypatch=None):
+    from src.eval.format_d import Formats
+    from src.v2.outils import LIEU_A_VERIFIER, lieu_a_verifier
+    lieux = [{"commune": "Paris", "departement": "Paris", "precision_geo": "a_verifier"}]
+    assert lieu_a_verifier(lieux) and not lieu_a_verifier([{"precision_geo": "formation"}])
+    entete = Formats._entete(None, {"formation": {"id": "psup:53120", "intitule": "Licence X", "statut": "public"},
+                                    "lieux": lieux})
+    assert LIEU_A_VERIFIER in entete
+
+
+def test_m16_falsification(monkeypatch):
+    from src.collect.base_etape_c import SABOTAGES
+    assert "lieu_incoherent_ignore" in SABOTAGES
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "lieu_compose")
+    with pytest.raises(AssertionError):
+        test_m16_affichage_neutre()

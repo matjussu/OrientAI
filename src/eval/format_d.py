@@ -149,6 +149,9 @@ class Formats:
                     (f"{lieu.get('commune')} ({lieu.get('departement')})" if lieu.get("departement")
                      or os.environ.get("ORIENTIA_SABOTAGE_V2") == "departement_none"
                      else lieu.get("commune")) if lieu.get("commune") else None,
+                    # M16 (relecture de la prod) : point à plus de 30 km de la commune, lieu à vérifier.
+                    "lieu des cours à vérifier sur la fiche officielle" if lieu.get("precision_geo") == "a_verifier"
+                    and os.environ.get("ORIENTIA_SABOTAGE_V2") != "lieu_compose" else None,
                     form.get("statut"), form.get("selectivite"),
                     _apprentissage_entete(form)]
         lien = f" | fiche officielle : {form['lien_officiel']}" if form.get("lien_officiel") else ""
