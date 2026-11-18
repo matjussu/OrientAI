@@ -1,0 +1,310 @@
+# V3b, couche 1 : diplômes visés et à grade des écoles privées, conception (18/11/2026)
+
+Ordre 2026-11-16-1340, cadrage arrêté par Matteo (messages 15662 à 15686, relayés par Jarvis le 18/11). Claudette 2.
+**Conception seulement** : rien n'est construit, la base et le moteur n'ont pas été touchés. Gratuit, sources ouvertes,
+aucun site d'école lu. Part de `main` (6f0c6b1a). Règle 13 : chaque chiffre cite sa mesure.
+
+- Mesures : `MESURES-cadrage.md` (sections 1 à 7) et, pour cette conception, `mesures/m7_perimetre_couche1.py` (sortie
+  `m7_perimetre_couche1.json`, détail par action `m7_detail.json`), `RELECTURE-doublons-couche1.md`.
+- Base mesurée : celle du train 1 servie en prod, fichier `0cf2d76283bc` (`_orientai-ref/train1-2026-11-17-d`), lue en
+  immuable. Sonde du moteur sur une **copie en mémoire vive** (`/dev/shm`), jamais sur la base servie.
+- Test d'accès « avant » : `acces/spec_couche1.json`, sortie `acces/acces_avant.json`.
+- Les 10 questions, figées avant la construction : `banc/banc_couche1.json`.
+
+## 1. Ce que fait la couche 1, en deux gestes
+
+La mesure change la forme du lot : **la moitié du périmètre est déjà en base**, par Parcoursup, sans sa valeur.
+Le bachelor de l'ESSEC est la fiche `psup:26156` (concours Sésame, 290 places en 2025, taux d'accès 12 %). Elle ne dit
+ni ce que vaut le diplôme, ni son prix : « Coût : non disponible (aucune formation Onisep de ce lieu ne correspond à cet
+intitulé) ». Même raison pour 223 des 276 fiches « École de commerce, recrutement post-bac » de la base.
+
+1. **Enrichir** les fiches Parcoursup des écoles (bachelors et programmes post-bac) : ce que vaut le diplôme, prix,
+   places 2026 par porte d'entrée, emploi et salaire quand InserSup les publie.
+2. **Créer** une fiche pour ce que Parcoursup ne porte pas : les entrées en cours d'études (programme grande école après
+   prépa, admissions après un bac+2 ou un bac+3) et les quelques écoles post-bac absentes de Parcoursup.
+
+## 2. Périmètre exact compté
+
+Source de départ : Onisep Idéo-Actions (une ligne = une formation dans un lieu), familles « école de commerce » (visé
+bac+3 et bac+4/5), « école spécialisée, diplôme visé », « école spécialisée, grade de licence » et « grade de master ».
+La reconnaissance se lit au **RNCP** (export du 17/11), jamais à l'étiquette Onisep (cadrage, point 2 ; B500).
+
+| Étape | Actions | Ce que c'est |
+|---|---|---|
+| Départ | **467** | commerce 284, visé 76, grade de licence 75, grade de master 32 (le « environ 470 » du cadrage) |
+| Sort a : établissement public hors école de commerce, diplôme non visé | 99 | lycées des CPES, PSL, Mines-Télécom, ENS, INSA : grades d'établissements publics, autre question. Restent les écoles de commerce publiques (EM Strasbourg, IMT-BS, cadrage « écoles de commerce comprises ») et les visés publics (CentraleSupélec, UTC, ITEEM, EUR arts et humanités) |
+| Sort b : aucun code RNCP | 22 | Kedge 8, IPAG 5, SKEMA 3, Éklore 2... reconnaissance non lisible au RNCP (B520) |
+| Sort c : fiche RNCP échue | 4 | EMLV, Audencia SciencesCom, École de design Nantes, ESILV |
+| **Retenues** | **342** | **191 diplômes RNCP distincts, 185 lieux** |
+
+Les 342 : commerce 266, visé spécialisé 72, grade de master 3, grade de licence 1. Types RNCP : visé 138, visé grade de
+master 123, visé grade de licence 74, grade de master 4, grade de licence 3. Entrée : après le bac 198, bac+2 39,
+bac+3 102, bac+1 1, bac+4 2. Les écoles d'ingénieurs n'y sont pas (lot « après prépa » de Claudette 1).
+
+## 3. Doublons avec la base : règle mesurée
+
+Classe de chaque action contre la base servie (même UAI) :
+
+| Classe | Actions | Geste |
+|---|---|---|
+| D1 : après le bac, une fiche Parcoursup du même lieu et du même niveau | 101 | enrichir, après relecture |
+| D2 : après le bac, plusieurs candidates | 72 | enrichir les fiches retenues à la relecture |
+| N1 : après le bac, lieu en base, aucune fiche du même niveau | 6 | créer, après relecture |
+| N2 : après le bac, lieu absent de la base | 19 | créer, après relecture (7 ont un nom d'établissement proche sur Parcoursup sous un autre UAI : TBS, IDRAC, ISIT, deux EGC, Fauchon, ITEEM) |
+| N3 : entrée en cours d'études | 144 | créer : Parcoursup ne recrute pas à ce niveau, et aucune n'a de fiche MonMaster au même lieu (0 sur 144, mesure du 18/11) |
+
+Relecture de 20 actions D1 et D2 tirées au hasard (`RELECTURE-doublons-couche1.md`) : 12 justes par le nom, **7
+seulement « probables »** (la fiche Parcoursup ne nomme pas le programme), 1 juste mais en conflit (Excelia Orléans :
+la fiche 32466 est aussi la seule candidate d'un autre diplôme du lieu). Un premier tirage avait montré deux faux
+rattachements à Orléans et à Tours, par le lieu et le niveau seuls. 4 actions sur 20 couvrent plusieurs vœux du même
+diplôme. Et **16 couples (lieu, niveau) portent plusieurs diplômes** (38 actions, 45 fiches Parcoursup) : au même lieu, les deux
+fiches Sésame de l'ESSEC (`psup:26156`, 290 places ; `psup:26157`, 180 places) ont le même intitulé, la même filière
+et la même banque ; l'Onisep y a deux diplômes post-bac de 4 ans (Global BBA, RNCP40810, et le diplôme avec
+CentraleSupélec, RNCP38068).
+
+**Règle** : proposition automatique (lieu, niveau, mots de l'intitulé), puis **table relue ligne à ligne**
+(`data/reference/v3b_rattachements.csv`, une ligne par action, fiches retenues ou « aucune », motif, relecteur) pour les
+198 actions post-bac. Un « probable » sans nom n'est rattaché que si aucun autre diplôme du lieu et du niveau ne le réclame. Un couple que les jeux ouverts ne départagent pas reste **non rattaché** (raison écrite), sauf si
+la fiche publique Parcoursup, déjà relevée par OrientAI pour d'autres chiffres (source S2 de la base), nomme le
+programme. Une fiche Parcoursup ne reçoit jamais deux diplômes ; une fiche neuve ne double jamais une fiche enrichie
+(même lieu, même diplôme, même entrée). Les deux sont des contrôles bloquants (section 8).
+
+## 4. Déjà fait ailleurs ?
+
+**Sources officielles** (`MESURES-cadrage.md`, section 3) :
+
+| Source | Pris ? | Pourquoi |
+|---|---|---|
+| RNCP, export ouvert (France compétences) | **pris** | seule source ouverte qui porte le type exact (visé, grade) et la date de fin pour chaque diplôme ; lien Onisep vers RNCP juste sur 182 actions tirées sur 182 |
+| Onisep Idéo-Actions | **pris** | lieu, durée, niveau de sortie, prix ; jamais pour la reconnaissance (sous-déclare le grade, B500) |
+| Places 2026 du ministère (PDF du 20/02/2026) | **pris, ligne par ligne relue** | seule source des places par porte d'entrée ; sans identifiant de diplôme (B508) |
+| InserSup | **pris** | emploi et salaire des visés et grades (123 des 204 INF du BO n° 28 y sont, 59 avec un salaire) |
+| BO n° 28 (arrêté du 25/06/2026) et n° 10 (arrêté du 12/02/2026) | **contrôle seulement** | dates de visa et de grade relues contre le RNCP : ESSEC Global BBA, visa et grade du 01/09/2025 au 31/08/2030, comme RNCP40810 ; EDC bachelor, jusqu'au 31/08/2027 des deux côtés. Non pris comme base : PDF sans tableau lisible, et la gestion seulement |
+| BO spécial du 16/01/2025, annexes épreuves | **non pris** | 403 ; si Matteo les dépose, je mesure ce qu'elles ajoutent (épreuves), la conception n'en dépend pas |
+| Arrêté CTI, EESPIG, CEFDG, data.gouv | non pris | ingénieurs hors lot ; pas de fichier ; rien à prendre |
+
+**Mécanismes déjà dans le dépôt**, réutilisés :
+- le coût Onisep des fiches Parcoursup (`src/collect/couts.py`, champ `cout.*`) : on lui donne le rattachement relu au
+  lieu de son appariement par intitulé, qui échoue sur les noms génériques de Parcoursup ;
+- l'insertion InserSup par nœud de diplôme d'établissement (vague 2, licences pro) : même mécanisme pour les visés ;
+- les fiches hors plateformes nationales, espace `univ` (lot Dauphine, vague 2) : section 5 ;
+- le filtre « grade de licence » de la recherche (D-R1-2, `GRADE_PAR_LIBELLE`) : il lit l'intitulé, pas une donnée de
+  reconnaissance. Laissé tel quel (décision D4).
+
+## 5. Espace et type de fiche, et la sonde
+
+**Choix** : les fiches neuves vont dans l'espace `univ`, nature `ecole` (conception V2, choix 2 A : un espace commun,
+un attribut `nature` qui choisit libellés et raisons). Identifiant `univ:e` + 10 caractères tirés de
+`action Onisep|RNCP`, déterministe. Type `autre`, libellé de type « École de commerce, admission après le bac / après une
+prépa ou un bac+2 / après un bac+3 », ou « École spécialisée, diplôme visé » (ou « à grade »). Attribut `annee` = la porte d'entrée
+(`L1`, `L3`, `M1`, `M2`). Les enrichissements de fiches Parcoursup ne créent aucun espace : des champs neufs.
+
+**Ce que l'espace `univ` fait déjà, relevé dans le code de `main`** (`src/v2/outils.py`, `src/api/fiches.py`) :
+- recherche : ses fiches ne sont jointes qu'aux années `L2`, `L3` (`chercher_formations`), `M1`, `M2`
+  (`chercher_masters`) et `LP` ; **un filtre `statut: prive` les écarte toutes** (« les fiches du site sont publiques ») ;
+- libellé de source : « lues sur le site d'une université » sauf nature `sise` ;
+- panneau du site (`GET /v2/fiches`) : `plateforme: universite`, et chaque rubrique absente, **coût compris**, dit
+  « non publié : formation propre à l'université, hors Parcoursup et MonMaster » ;
+- harnais du test d'accès : `MOTIF_ID` ne reconnaît que `psup`, `psup_app`, `mm` ; une fiche `univ` rendue ne compte
+  jamais (B512).
+
+**Sonde du 18/11** (`sonde.py` dans mon brouillon, copie en `/dev/shm`) : une fiche `univ:eSONDE00001` « Programme
+Grande École de l'ESSCA » (Bordeaux, privé, nature `ecole_reconnue` dans la sonde ; nommée `ecole` dans la conception, « reconnue » étant un mot interdit) et un champ neuf « Ce que vaut le diplôme » posé
+aussi sur `psup:26156`. Résultats :
+
+| Appel | Résultat |
+|---|---|
+| `trouver_formation` « ESSCA Bordeaux », « programme grande école ESSCA » | **trouvée** (score 1.0) |
+| `chercher_formations` « grande école », privé ; « école de commerce », Bordeaux ; éco-gestion, Bordeaux, privé | **jamais rendue** (années, filtre privé) |
+| `lire_fiche` de la fiche neuve | en-tête juste ; le champ neuf sort en détail ; en mode court, seulement « 1 autre chiffre » |
+| `lire_fiche` de `psup:26156`, mode court | le champ neuf n'est pas dans l'essentiel (`ESSENTIEL`) |
+| `comparer` ESSEC et fiche neuve | places et taux d'accès « sans objet pour cette formation » |
+| route du panneau | `plateforme: universite`, six absences « formation propre à l'université », coût compris |
+| champ neuf, sa « Définition » | une seule par champ : la phrase par fiche doit vivre dans la valeur, pas dans la définition |
+
+**Conséquence** : réutiliser `univ` est juste pour l'identité (désignation, mémoire de l'élève, route des fiches, motif
+d'identifiant), mais il faut changer, avec un levier de sabotage chacun : la jointure de recherche pour la nature `ecole`
+(porte `L1` comprise, filtre privé respecté, libellé « selon l'Onisep et le RNCP »), l'essentiel de `lire_fiche`
+(reconnaissance, prix, places par porte), la raison des absences et la plateforme au panneau, le motif du harnais.
+`src_v2_sha` et l'empreinte du moteur bougent.
+
+## 6. Texte exact rendu, cinq cas réels
+
+Texte de `lire_fiche` en mode court, ce que le modèle lit. Les phrases du « ce que vaut le diplôme » sont celles de la
+fiche type validée par Matteo ; le mot officiel suit, marqué « à ne donner que si l'élève le demande ». Les chiffres
+viennent des mesures citées ; les `univ:e…` sont calculés à la construction.
+
+**Cas 1, bachelor de l'ESSEC** (enrichi, `psup:26156` ; rattachement à lever entre 26156 et 26157, section 3)
+```
+[fiche psup:26156] Formation des écoles de commerce et de management | ESSEC Business School | Cergy (Val-d'oise) | Privé | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/...g_ta_cod=26156...
+- Diplôme préparé : bachelor en sciences du management, diplôme d'études supérieures de management international (Global BBA) (Onisep, S1).
+- On y entre après le bac, pour 4 ans (Onisep, S1).
+- Ce que vaut le diplôme : il est contrôlé par l'État et il a la même valeur qu'une licence. Avec lui, on peut candidater en master, à l'université comme en école (RNCP40810, S2). Mot officiel, à ne donner que si l'élève le demande : diplôme visé, conférant le grade de licence.
+- Prix : 72 253 euros pour les 4 ans (selon l'Onisep, tarif 2026, S1), soit environ 18 000 euros par an en moyenne (calcul de Claire : le total divisé par 4).
+- Places de la session 2026 par porte d'entrée, pour ce programme (document du ministère du 20/02/2026, qui ne précise pas le campus, S3) : après le bac, concours Sésame, 620 places ; candidats internationaux, 265 places ; admission sur titres, 10 places. Claire ne connaît ni les épreuves ni les dates : elles sont publiées par la banque Sésame ou par l'école.
+- Places : 290 places pour ce vœu Parcoursup (session 2025, S4) ; Taux d'accès : 12 % (session 2025, S4).
+- Emploi (InserSup, promotion 2024, S5) : 214 diplômés sortis des études ; 23,36 % en emploi salarié en France à 12 mois ; 382 autres ont poursuivi leurs études et ne comptent pas dans ce taux ; salaire non publié.
+```
+
+**Cas 2, programme grande école de l'ESSEC, après prépa** (fiche neuve, classe N3, RNCP41200)
+```
+[fiche univ:e…] Programme grande école de l'ESSEC, entrée après une prépa ou un bac+2 | ESSEC Business School | Cergy (Val-d'Oise) | Privé | hors Parcoursup
+- On y entre après une classe prépa ou un bac+2, pour 3 ans ; on en sort à bac+5 (Onisep, S1).
+- Ce que vaut le diplôme : il est contrôlé par l'État et il a la même valeur qu'un master (RNCP41200, S2). Mot officiel, à ne donner que si l'élève le demande : diplôme visé, conférant le grade de master.
+- Prix : 66 940 euros pour les 3 ans (selon l'Onisep, tarif 2026, S1), soit environ 22 000 euros par an en moyenne.
+- Places de la session 2026 par porte d'entrée (document du ministère du 20/02/2026, S3) : après une prépa, banque BCE, 445 places ; admission sur titres en 2e année : AST France 175, AST International 355, One Year Intensive Track 15. Claire ne connaît ni les épreuves ni les dates : elles sont publiées par la banque BCE ou par l'école.
+- Emploi (InserSup, S5) : promotion 2024, 818 diplômés sortis des études, 59,17 % en emploi salarié en France à 12 mois, salaire non publié ; promotion 2022, 60,15 % et salaire net mensuel médian à 12 mois de 3 450 euros.
+```
+
+**Cas 3, Strate, Sèvres** (enrichi, `psup:26224`, RNCP38670, diplôme visé sans grade)
+```
+[fiche psup:26224] Formation des écoles supérieure d'art Bac + 5 - Designer | Strate - Ecole de design | Sèvres (Hauts-de-Seine) | Privé | formation sélective | ...
+- Diplôme préparé : designer industriel (Onisep, S1).
+- On y entre après le bac, pour 5 ans (Onisep, S1).
+- Ce que vaut le diplôme : il est contrôlé par l'État, au niveau bac+5, mais il n'a pas la valeur d'un master : pour continuer à l'université, l'admission se décide au cas par cas (RNCP38670, S2). Mot officiel, à ne donner que si l'élève le demande : diplôme visé, sans grade.   [phrase à valider, décision D3]
+- Prix : 54 760 euros pour les 5 ans (selon l'Onisep, tarif 2025, S1), soit environ 11 000 euros par an en moyenne.
+- Places de la session 2026 par porte d'entrée (document du ministère du 20/02/2026, S3) : après le bac, concours propre, 150 places à Sèvres ; candidats internationaux, 15 ; admission sur titres : 30 en 2e année, 30 en 3e, 30 en 4e. Claire ne connaît ni les épreuves ni les dates : elles sont publiées par l'école.
+- Places : 135 places pour ce vœu Parcoursup (session 2025) ; Taux d'accès : 63 % (session 2025).
+- Emploi (InserSup, Strate Sèvres, S5) : promotion 2024, 99 diplômés sortis des études, 28,28 % en emploi salarié en France à 12 mois ; promotion 2022, 50 % et salaire net mensuel médian à 12 mois de 2 380 euros.
+```
+
+**Cas 4, un visé sans grade en commerce : EST Troyes, management du tourisme** (enrichi, `psup:29429`, RNCP41049)
+```
+[fiche psup:29429] Formation des écoles de commerce et de management Bac + 3 - Bachelor Management du Tourisme (BMT) | École Supérieure de Tourisme - Troyes (Y SCHOOLS) | Troyes (Aube) | Privé | formation sélective | ...
+- Diplôme préparé : diplôme en management du tourisme (Onisep, S1).
+- On y entre après le bac, pour 3 ans (Onisep, S1).
+- Ce que vaut le diplôme : il est contrôlé par l'État, au niveau bac+3, mais il n'a pas la valeur d'une licence : pour continuer en master à l'université, l'admission se décide au cas par cas (RNCP41049, S2). Mot officiel, à ne donner que si l'élève le demande : diplôme visé, sans grade.   [décision D3]
+- Prix : 25 000 euros pour les 3 ans (selon l'Onisep, tarif 2026, S1), soit environ 8 300 euros par an en moyenne.
+- Places de la session 2026 par porte d'entrée (document du ministère du 20/02/2026, S3) : après le bac, concours propre, 60 places ; candidats internationaux, 10 ; admission sur titres en 2e année : 30 (France), 15 (international). Claire ne connaît ni les épreuves ni les dates : elles sont publiées par l'école.
+- Places : 35 places pour ce vœu Parcoursup (session 2025) ; Taux d'accès : 67 % (session 2025).
+- Emploi (InserSup, promotion 2024, S5) : 24 diplômés sortis des études ; 70,83 % en emploi salarié en France à 12 mois ; 13 autres ont poursuivi leurs études ; salaire non publié.
+```
+Aujourd'hui la même fiche dit « Frais de scolarité par an : 8000 euros », lu dans « 8000 euros par an en 1re et 2e
+années, 9000 euros en 3e année » : un « par an » partiel rendu comme annuel (B510, 35 fiches de la base par motif).
+
+**Cas 5, diplôme délivré par un autre organisme, reconnaissance qui finit avant l'entrée** : Sports Management School
+Paris, « bachelor en management (EDC) » (fiche neuve, N2, RNCP39442, visé grade de licence jusqu'au 31/08/2027 au RNCP
+comme au BO n° 28 ; certificateur : EDC Paris Business School)
+```
+[fiche univ:e…] Bachelor en management (EDC), préparé à Sports Management School | Sports Management School | Paris | Privé | hors Parcoursup
+- On y entre après le bac, pour 3 ans (Onisep, S1).
+- Le diplôme est délivré par EDC Paris Business School ; la formation a lieu à Sports Management School (Onisep et RNCP39442, S1, S2).
+- Ce que vaut le diplôme : il est contrôlé par l'État et il a la même valeur qu'une licence (RNCP39442, S2). Mot officiel, à ne donner que si l'élève le demande : diplôme visé, conférant le grade de licence.
+- Attention : cette reconnaissance court jusqu'au 31 août 2027. Son renouvellement pour les élèves qui entrent à la rentrée 2027 n'est pas encore publié : à demander à l'école avant de s'inscrire.   [décision D2]
+- Prix : 29 700 euros pour les 3 ans (selon l'Onisep, tarif 2026, S1), soit environ 9 900 euros par an en moyenne.
+- Places : le document du ministère publie les places d'EDC Paris Business School pour ce diplôme, sans dire combien sont ouvertes à Sports Management School ; Claire ne les connaît pas pour ce lieu.   [décision D5]
+```
+
+**Dans les recherches**, une fiche neuve sort dans le bloc propre à sa nature, après les fiches nationales :
+```
+Formations d'écoles hors Parcoursup qui passent les mêmes filtres : 2 (source : Onisep et RNCP ; à lire avec lire_fiche).
+- [univ:e…] Programme grande école de l'ESSEC, entrée après une prépa ou un bac+2 | ESSEC Business School | Cergy | même valeur qu'un master
+- [univ:e…] ...
+```
+Une fiche enrichie garde sa ligne de recherche ; s'y ajoute « même valeur qu'une licence » ou « contrôlé par l'État »,
+et le bornage d'ensemble (`_bornes_ensemble`) gagne le prix moyen par an et le salaire médian à 12 mois (Q3, Q10).
+
+## 7. Test d'accès (gratuit, hors ligne, cases rouges bloquantes)
+
+Joué AVANT sur la base du train 1, 18 cas tirés des 10 questions (`acces/acces_avant.json`). Témoins tirés de la base :
+ESSEC `psup:26156`, Strate `psup:26224`, prépa ECG `psup:31267`, BTS MCO `psup:10032`.
+
+| Type | Outil | Formulation d'élève | Avant | Attendu après |
+|---|---|---|---|---|
+| bachelor d'école | trouver_formation | « bachelor ESSEC » | **ROUGE** (intitulé Parcoursup sans « bachelor ») | VERT : nom Onisep et RNCP versés dans l'enrichissement de recherche |
+| bachelor d'école | trouver_formation | « Global BBA ESSEC » | VERT (Audencia, pas l'ESSEC) | VERT et ESSEC rendue |
+| bachelor d'école | lire_fiche | « c'est quoi » | VERT, sans valeur ni prix | VERT et contient « Ce que vaut le diplôme » |
+| bachelor d'école | chercher_formations | « ça vaut une licence » (types licence) | ROUGE | inchangé, décision D4 |
+| bachelor d'école | chercher_formations | « école de commerce », « bachelor » privé | VERT (21 fiches du type rendues) | VERT |
+| bachelor d'école | metiers | « ça mène où » | pas encore relié | accepté (codes ROME du RNCP : couche suivante) |
+| concours | trouver_formation | « concours Sésame » | **ROUGE** | VERT : banque d'épreuves versée dans l'enrichissement |
+| programme grande école | trouver_formation | « programme grande école HEC », « PGE ESSEC » | **ROUGE** | VERT (fiches neuves) |
+| programme grande école | chercher_formations | « grande école » | **ROUGE** | VERT (jointure `ecole`) |
+| programme grande école | suites | « après une prépa ECG » | **ROUGE** (« pas encore relue ») | VERT, par le lot « après prépa » (section 11) |
+| admission parallèle | suites | « après un BTS » | **ROUGE** | VERT ou accepté, à décider avec Claudette 1 (section 11) |
+| admission parallèle | chercher_formations | « école de commerce » privé | **ROUGE** pour les fiches neuves | VERT (porte `L3`) |
+| école de design visée | trouver_formation, chercher_formations, lire_fiche | « Strate », « design » privé | VERT (fiches Parcoursup) | VERT et valeur du diplôme |
+| salaire | metiers | « école de commerce » (mention) | erreur (niveau et mention exigés) | hors outil : bornes de recherche (salaire médian) |
+
+Ajouts au harnais avant le test « après » : motif d'identifiant `univ:`, et une vérification de texte (`doit_contenir`)
+pour les cases « contient la valeur du diplôme ». Falsifiés : le test doit rougir si la jointure `ecole` est éteinte.
+
+## 8. Contrôles, leviers, sources qui se taisent
+
+| Contrôle (bloquant à la construction) | Levier de sabotage |
+|---|---|
+| T-V3B-RECO : toute valeur de diplôme vient d'un code RNCP présent dans l'export daté, de type visé ou grade, avec sa date de fin | `reco_sans_rncp` |
+| T-V3B-RATTACHE : rattachement seulement par la table relue ; une fiche Parcoursup reçoit au plus un diplôme | `rattache_par_lieu` |
+| T-V3B-DOUBLON : aucune fiche neuve au même lieu, même diplôme, même porte qu'une fiche enrichie | `doublon_neuve` |
+| T-V3B-MOTS : aucune sortie d'outil ne contient « reconnue par l'État », « école reconnue » | `mot_reconnue` |
+| T-V3B-PRIX : moyenne = total de la source / durée, arrondie ; un « par an » plus grand que le total, ou un total qui ne se lit pas, est écarté, jamais corrigé ; un « par an » partiel n'est jamais rendu comme annuel | `prix_incoherent_garde` |
+| T-V3B-PLACES : chaque nombre de places cite sa ligne du PDF (annexe, page) et l'école de la ligne est l'école de la fiche | `places_autre_ecole` |
+| T-V3B-TIERS : « délivré par X » seulement depuis une table relue (le SIREN donne 48 « non » et 9 « partenaire » sur 342, dont Ferrandi, Brassart, Strate, ISG : mêmes écoles ou mêmes groupes) | `tiers_par_siren` |
+| T-V3B-FILTRE-LICENCE : la recherche `types: licence` rend le même ensemble avant et après (décision D4) | `grade_par_reconnaissance` |
+| Témoin canonique : sans les tables de V3b, la base est celle d'avant à l'octet | (construction à blanc) |
+
+**Quand une source se tait** :
+- RNCP sans code, ou type ni visé ni grade : aucune valeur de diplôme posée ; l'action sort du lot (section 2) ;
+- Onisep sans prix lisible : « Prix : non publié par l'Onisep pour ce lieu » ; une fourchette (46 actions sur 342) se
+  dit « entre X et Y euros pour le cursus, selon le parcours », sans moyenne ;
+- pas de ligne de places : « le ministère ne publie pas de places pour ce diplôme dans son document 2026 » ; une ligne
+  d'une autre école n'est jamais prêtée (cas 5) ;
+- InserSup muet : rien n'est dit de l'emploi (cadrage, point 6), la fiche garde sa raison d'absence ;
+- les annexes d'épreuves n'arrivent pas : la phrase de renvoi vient du PDF des places lui-même (« Les candidats sont
+  invités à se reporter aux communications des banques d'épreuves ou des écoles... »), aucune adresse web n'est écrite
+  (le PDF n'en donne pas).
+
+**Licence du PDF des places** : aucune mention dans le PDF ; le pied du site du ministère dit « Sauf mention contraire,
+tous les contenus de ce site sont sous licence etalab-2.0 » (lu le 17/11). Supposé réutilisable avec citation, non
+vérifié pour ce fichier : chaque ligne de places cite le document et sa date, et la question rejoint la liste de
+l'avocat si Matteo le souhaite.
+
+## 9. Décisions qui restent à Matteo
+
+| | Question | Mesure | Ma proposition |
+|---|---|---|---|
+| D1 | Les 99 diplômes à grade d'établissements publics hors écoles de commerce (CPES, PSL, écoles publiques) restent hors du lot ? | section 2 | oui, hors lot |
+| D2 | Quand prévenir que la reconnaissance s'arrête ? La règle « avant la fin des études » touche **236 fiches sur 342** (69 %), dont le bachelor de l'ESSEC (visa au 31/08/2030, fin d'un cursus commencé en 2027 en 2031) : les visas se renouvellent par arrêté, au plus tous les 6 ans | `m7` | prévenir seulement quand la reconnaissance finit **avant la rentrée d'entrée** (103 fiches, fin au plus tard le 31/08/2027), phrase du cas 5 ; sinon la date reste en base et se dit si l'élève demande |
+| D3 | Phrase d'un visé sans grade (138 actions) : « contrôlé par l'État, au niveau bac+N, mais il n'a pas la valeur d'une licence (d'un master) ; l'admission se décide au cas par cas » | cas 3 et 4 | à valider ; « au cas par cas » n'est pas sourcé par un texte lu (validation des études, à lire si Matteo veut la citer) |
+| D4 | Les bachelors qui ont la valeur d'une licence sortent-ils dans une recherche « licence » ? | test d'accès | non : une recherche « licence » reste celle des licences ; la valeur du bachelor se dit sur sa fiche et dans les comparaisons (Q1, Q9) |
+| D5 | Places d'un diplôme délivré par une autre école (EDC à Sports Management School) | cas 5 | ne pas les prêter, le dire |
+| D6 | Emploi InserSup du certificateur sur un lieu partenaire | cas 5 | ne pas l'afficher (portée non établie) |
+| D7 | Arrondi de la moyenne par an | fiche type « environ 18 000 » | au millier au-dessus de 10 000 euros, à la centaine en dessous |
+| D8 | Une fiche par porte d'entrée pour un même diplôme (programme post-bac sur Parcoursup et entrée en cours d'études en fiche neuve, ex. EM Normandie, EMLV) | section 3 | oui, comme l'Onisep : l'élève cherche par où il entre |
+| D9 | Banc des 10 questions : 2 passages (avant, après) | plan : 1,00 USD pour l'éclaireur de V3b | plafond annoncé 3,50 USD pour les deux (~0,15 USD par question et par passage, marge comprise) |
+
+## 10. Plan de recette
+
+1. **Avant la construction** : banc avant des 10 questions (sur go, D9), lu par Jarvis puis Matteo contre les attendus
+   de `banc/banc_couche1.json` (aucun juge payant).
+2. **Tables relues avant tout ajout** : rattachements (198 lignes), tiers, lignes de places (une par programme et par
+   école, page du PDF citée). Une erreur trouvée : on cherche toutes ses sœurs et on ajoute le contrôle qui l'aurait
+   vue.
+3. **Construction** au premier plan, verrou `clairiere-lourd`, garde du disque (11 Go libres sur C: le 18/11 : une
+   construction complète écrit environ 1 Go), base à blanc supprimée après son diff.
+4. **Test d'accès après**, cases rouges bloquantes.
+5. **Relecture indépendante de l'affichage** : un agent qui n'a pas construit lit 30 sorties de `lire_fiche` et des
+   recherches tirées au hasard, contre la fiche type et les mots interdits.
+6. **Revue de 20 fiches par Matteo au format message** (comme le train 1) : tirage stratifié, graine écrite (enrichies 8,
+   neuves après prépa 5, neuves post-bac 2, visé sans grade 3, tiers ou échéance 2).
+7. **Banc après** des 10 questions, sur go, même lecture.
+8. Prod sur go de Matteo, base et moteur ensemble, QG mis à jour.
+
+## 11. Recouvrements et effort
+
+- **Claudette 1** (`OrientIA-wt-relecture`, PR #341 moteur, PR de base) : ses corrections changent le rendu de
+  `comparer`, `suites` et de la ligne alternance. La couche 1 touche les mêmes endroits : `comparer` (prix et places par
+  porte), `suites` (prépa ECG vers les programmes grande école, BTS vers les admissions en cours d'études) et
+  l'alternance (« gratuit en apprentissage » des textes Onisep). Et la chaîne ECG vers les écoles est le pendant
+  commerce du lot « après prépa ». **À arbitrer par Jarvis** : qui câble la suite des prépas ECG (je propose : la couche
+  1 fournit les fiches et les places par banque, le lot « après prépa » câble la chaîne) ; ma construction partira de
+  `main` après la fusion de #341.
+- **Front** (`OrientAI_Platform`) : le panneau ne montre rien de neuf sans une rubrique « ce que vaut le diplôme », le
+  prix moyen et les places par porte, ni un libellé de plateforme pour la nature `ecole`.
+- **Prompt** : aucun changement prévu ; les règles de mots passent par la sortie des outils. Si le banc après montre
+  « école reconnue par l'État » dans une réponse, la question du prompt se pose à ce moment-là, mesure en main.
+- Effort, supposé : 6 à 8 jours (tables relues 2, construction et contrôles 2, moteur et sonde 2, recette 1 à 2).
+
+## 12. Backlog ouvert
+
+B509 à B521 dans `docs/couverture/BACKLOG.md`, section « V3b, couche 1 ».

@@ -1,0 +1,611 @@
+{
+ "entrees": {
+  "actions": "a0aa9c8070aa",
+  "formations": "355d7dd55f37",
+  "structures": "1e2349d6e7fc",
+  "rncp_standard": "bbd59cd5f6bd",
+  "rncp_certificateurs": "45338ba07069",
+  "rncp_partenaires": "b79647bc3cf4",
+  "base": "0cf2d76283bc"
+ },
+ "date_mesure": "2026-11-18",
+ "depart": {
+  "actions": 467,
+  "par_famille": {
+   "école de commerce": 284,
+   "école spécialisée, diplôme visé": 76,
+   "école spécialisée, grade de licence": 75,
+   "école spécialisée, grade de master": 32
+  }
+ },
+ "sorties": {
+  "a. établissement public hors écoles de commerce, diplôme sans visa (grade seul ou rien)": 99,
+  "b. aucun code RNCP": 22,
+  "c. fiche RNCP échue": 4
+ },
+ "sorties_exemples": {
+  "a. établissement public hors écoles de commerce, diplôme sans visa (grade seul ou rien)": [
+   "école spécialisée, grade de master | École nationale supérieure Mines-Télécom Atla (8)",
+   "école spécialisée, grade de licence | Université Paris Sciences et Lettres (5)",
+   "école spécialisée, grade de licence | Département licence sciences des organisation (4)",
+   "école spécialisée, grade de master | ENS d'électrotechnique, électronique, informa (3)",
+   "école spécialisée, grade de licence | Lycée Joffre (3)",
+   "école spécialisée, grade de licence | Lycée Henri-IV (3)"
+  ],
+  "b. aucun code RNCP": [
+   "école de commerce | Kedge Business School (8)",
+   "école de commerce | IPAG Business School (5)",
+   "école spécialisée, grade de licence | SKEMA Business School (3)",
+   "école de commerce | Éklore-ed School of Management (2)",
+   "école de commerce | South Champagne Business School - Y SCHOOLS T (1)",
+   "école spécialisée, diplôme visé | Aivancity School for Technology Business and  (1)"
+  ],
+  "c. fiche RNCP échue": [
+   "école de commerce | École supérieure d'ingénieurs Léonard de Vinc (1)",
+   "école spécialisée, diplôme visé | Audencia SciencesCom (1)",
+   "école spécialisée, diplôme visé | L'École de design Nantes Atlantique - site de (1)",
+   "école de commerce | École de management Léonard de Vinci (1)"
+  ]
+ },
+ "retenues": {
+  "actions": 342,
+  "formations_distinctes_RNCP": 191,
+  "lieux_UAI": 185,
+  "par_famille": {
+   "école de commerce": 266,
+   "école spécialisée, diplôme visé": 72,
+   "école spécialisée, grade de master": 3,
+   "école spécialisée, grade de licence": 1
+  },
+  "par_type_RNCP": {
+   "Diplôme visé": 138,
+   "Diplôme visé grade de master": 123,
+   "Diplôme visé grade de licence": 74,
+   "Diplôme conférant le grade de Master": 4,
+   "Diplôme conférant le grade de Licence": 3
+  },
+  "par_entree": {
+   "après le bac": 198,
+   "bac+3": 102,
+   "bac+2": 39,
+   "bac+4": 2,
+   "bac+1": 1
+  },
+  "classes_doublon": {
+   "D1": 101,
+   "D2": 72,
+   "N1": 6,
+   "N2": 19,
+   "N3": 144
+  },
+  "cout": {
+   "total_lisible": "294 / 342",
+   "annuel_ecrit": "200 / 342",
+   "fourchette_seule": "46 / 342",
+   "texte_present_ni_total_ni_fourchette": "0 / 342",
+   "sans_texte": "2 / 342",
+   "annuel_superieur_au_total (incohérent)": []
+  },
+  "echeance_RNCP_avant_fin_d_un_cursus_commence_en_2027": "236 / 342",
+  "ecole_certificatrice": {
+   "oui": 276,
+   "non": 48,
+   "partenaire": 9,
+   "inconnu": 9
+  }
+ },
+ "echantillon_doublons": [
+  {
+   "AF": "AF.101605",
+   "classe": "D2",
+   "intitule_onisep": "bachelor en sciences du management - diplôme en digital marketing et e-commerce management",
+   "lieu": "Clermont School of Business (ESC Clermont)",
+   "uai": "0630109B",
+   "sortie": 3,
+   "duree": 3,
+   "rncp": "RNCP39421",
+   "rncp_intitule": "Diplôme en digital marketing & E-commerce management",
+   "candidats": [
+    {
+     "id": "psup:23473",
+     "type": "autre",
+     "intitule": "Formation des écoles de commerce et de management Bac + 3 - Bachelor en Management International",
+     "etablissement": "CLERMONT SCHOOL OF BUSINESS (Ex ESC Clermont)"
+    },
+    {
+     "id": "psup:33551",
+     "type": "autre",
+     "intitule": "Formation des écoles de commerce et de management Bac + 3 - Bachelor Digital Marketing et E-Commerce Management",
+     "etablissement": "CLERMONT SCHOOL OF BUSINESS (Ex ESC Clermont)"
+    }
+   ]
+  },
+  {
+   "AF": "AF.93157",
+   "classe": "D2",
+   "intitule_onisep": "réalisateur de films d'animation",
+   "lieu": "Établissement d'enseignement supérieur technique privé Rubika",
+   "uai": "0595953A",
+   "sortie": 5,
+   "duree": 5,
+   "rncp": "RNCP40325",
+   "rncp_intitule": "Réalisateur de films d’animation",
+   "candidats": [
+    {
+     "id": "psup:39636",
+     "type": "ecole_art",
+     "intitule": "Formation des écoles supérieure d'art Bac + 5 - Réalisateur de films d'animation",
+     "etablissement": "Etablissement d'enseignement supérieur technique privé RUBIKA de VALENCIENNES"
+    },
+    {
+     "id": "psup:39646",
+     "type": "ecole_art",
+     "intitule": "Formation des écoles supérieure d'art Bac + 5 - Réalisateur de films d'animation",
+     "etablissement": "Etablissement d'enseignement supérieur technique privé RUBIKA de VALENCIENNES"
+    },
+    {
+     "id": "psup:44887",
+     "type": "ecole_art",
+     "intitule": "Formation des écoles supérieure d'art Bac + 5 - Réalisateur de jeu vidéo - Spécialisation Game Art",
+     "etablissement": "Etablissement d'enseignement supérieur technique privé RUBIKA de VALENCIENNES"
+    },
+    {
+     "id": "psup:44894",
+     "type": "ecole_art",
+     "intitule": "Formation des écoles supérieure d'art Bac + 5 - Réalisateur de jeu vidéo - Spécialisation Game Design, Game programming",
+     "etablissement": "Etablissement d'enseignement supérieur technique privé RUBIKA de VALENCIENNES"
+    },
+    {
+     "id": "psup:44896",
+     "type": "ecole_art",
+     "intitule": "Formation des écoles supérieure d'art Bac + 5 - Réalisateur de jeu vidéo - Spécialisation Game Design, Game programming",
+     "etablissement": "Etablissement d'enseignement supérieur technique privé RUBIKA de VALENCIENNES"
+    },
+    {
+     "id": "psup:47377",
+     "type": "ecole_art",
+     "intitule": "Formation des écoles supérieure d'art Bac + 5 - Designer Industriel",
+     "etablissement": "Etablissement d'enseignement supérieur technique privé RUBIKA de VALENCIENNES"
+    },
+    {
+     "id": "psup:47378",
+     "type": "ecole_art",
+     "intitule": "Formation des écoles supérieure d'art Bac + 5 - Designer Industriel",
+     "etablissement": "Etablissement d'enseignement supérieur technique privé RUBIKA de VALENCIENNES"
+    },
+    {
+     "id": "psup:47379",
+     "type": "ecole_art",
+     "intitule": "Formation des écoles supérieure d'art Bac + 5 - Designer Industriel",
+     "etablissement": "Etablissement d'enseignement supérieur technique privé RUBIKA de VALENCIENNES"
+    }
+   ]
+  },
+  {
+   "AF": "AF.116304",
+   "classe": "D1",
+   "intitule_onisep": "bachelor en sciences du management - diplôme de management global et coopérations interculturelles",
+   "lieu": "Excelia",
+   "uai": "0942524H",
+   "sortie": 4,
+   "duree": 4,
+   "rncp": "RNCP41010",
+   "rncp_intitule": "Management global et coopérations interculturelles",
+   "candidats": [
+    {
+     "id": "psup:50523",
+     "type": "autre",
+     "intitule": "Formation des écoles de commerce et de management Bac + 4",
+     "etablissement": "EXCELIA Campus Cachan"
+    }
+   ]
+  },
+  {
+   "AF": "AF.127971",
+   "classe": "D1",
+   "intitule_onisep": "designer industriel",
+   "lieu": "Strate École de design - Campus Lyon",
+   "uai": "0694426L",
+   "sortie": 5,
+   "duree": 5,
+   "rncp": "RNCP38670",
+   "rncp_intitule": "Designer Industriel",
+   "candidats": [
+    {
+     "id": "psup:40123",
+     "type": "ecole_art",
+     "intitule": "Formation des écoles supérieure d'art Bac + 5",
+     "etablissement": "Strate Ecole de design - Lyon"
+    }
+   ]
+  },
+  {
+   "AF": "AF.101714",
+   "classe": "D1",
+   "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures en affaires internationales",
+   "lieu": "IESEG School of Management",
+   "uai": "0922663V",
+   "sortie": 3,
+   "duree": 3,
+   "rncp": "RNCP41013",
+   "rncp_intitule": "Diplôme d’études supérieures en affaires internationales (DESAI)",
+   "candidats": [
+    {
+     "id": "psup:31742",
+     "type": "autre",
+     "intitule": "Formation des écoles de commerce et de management Bac + 3 - Bachelor in International Business",
+     "etablissement": "IESEG School of Management - Paris La Défense"
+    }
+   ]
+  },
+  {
+   "AF": "AF.79713",
+   "classe": "D1",
+   "intitule_onisep": "diplôme du programme grande école de l'ESSCA",
+   "lieu": "ESSCA School of Management",
+   "uai": "0333363B",
+   "sortie": 5,
+   "duree": 5,
+   "rncp": "RNCP36352",
+   "rncp_intitule": "Diplôme - Programme Grande Ecole (ESSCA)",
+   "candidats": [
+    {
+     "id": "psup:26008",
+     "type": "autre",
+     "intitule": "Formation des écoles de commerce et de management Bac + 5",
+     "etablissement": "ESSCA School of Management - Bordeaux"
+    }
+   ]
+  },
+  {
+   "AF": "AF.58470",
+   "classe": "D2",
+   "intitule_onisep": "diplôme du programme grande école de l'IPAG",
+   "lieu": "IPAG Business School",
+   "uai": "0061715G",
+   "sortie": 5,
+   "duree": 5,
+   "rncp": "RNCP42567",
+   "rncp_intitule": "Programme Grande école",
+   "candidats": [
+    {
+     "id": "psup:26113",
+     "type": "autre",
+     "intitule": "Formation des écoles de commerce et de management",
+     "etablissement": "IPAG Business School - Campus de Nice"
+    },
+    {
+     "id": "psup:26115",
+     "type": "autre",
+     "intitule": "Formation des écoles de commerce et de management",
+     "etablissement": "IPAG Business School - Campus de Nice"
+    },
+    {
+     "id": "psup:26117",
+     "type": "autre",
+     "intitule": "Formation des écoles de commerce et de management",
+     "etablissement": "IPAG Business School - Campus de Nice"
+    }
+   ]
+  },
+  {
+   "AF": "AF.53528",
+   "classe": "D1",
+   "intitule_onisep": "architecte d'intérieur - designer (Camondo)",
+   "lieu": "École Camondo Paris",
+   "uai": "0754032A",
+   "sortie": 5,
+   "duree": 5,
+   "rncp": "RNCP39543",
+   "rncp_intitule": "Architecte d’intérieur-designer",
+   "candidats": [
+    {
+     "id": "psup:26163",
+     "type": "ecole_art",
+     "intitule": "Formation des écoles supérieure d'art Bac + 5 - Architecte d’intérieur – designer",
+     "etablissement": "Ecole Camondo"
+    }
+   ]
+  },
+  {
+   "AF": "AF.66901",
+   "classe": "D1",
+   "intitule_onisep": "bachelor en sciences du management - diplôme de gestion et management des entreprises",
+   "lieu": "South Champagne Business School - Y SCHOOLS TROYES",
+   "uai": "0101059X",
+   "sortie": 3,
+   "duree": 3,
+   "rncp": "RNCP40712",
+   "rncp_intitule": "Diplôme de Gestion et Management des entreprises",
+   "candidats": [
+    {
+     "id": "psup:28974",
+     "type": "autre",
+     "intitule": "Formation des écoles de commerce et de management Bac + 3 - Bachelor en Management (BeM)",
+     "etablissement": "SCBS - South Champagne Business School - Troyes (Y SCHOOLS)"
+    }
+   ]
+  },
+  {
+   "AF": "AF.72504",
+   "classe": "D1",
+   "intitule_onisep": "bachelor marketing and business - diplôme de responsable du marketing et du développement commercial",
+   "lieu": "IDRAC Business School",
+   "uai": "0442126X",
+   "sortie": 3,
+   "duree": 3,
+   "rncp": "RNCP42388",
+   "rncp_intitule": "Diplôme de responsable du marketing et du développement commercial ",
+   "candidats": [
+    {
+     "id": "psup:444",
+     "type": "autre",
+     "intitule": "Formation des écoles de commerce et de management Bac + 3",
+     "etablissement": "IDRAC Business School - Campus de NANTES"
+    }
+   ]
+  },
+  {
+   "AF": "AF.104781",
+   "classe": "D2",
+   "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures en management international des entreprises (SKEMA)",
+   "lieu": "SKEMA Business School",
+   "uai": "0590346F",
+   "sortie": 4,
+   "duree": 4,
+   "rncp": "RNCP40811",
+   "rncp_intitule": "Diplôme d'études supérieures en management international des entreprises (DESMIE)",
+   "candidats": [
+    {
+     "id": "psup:31991",
+     "type": "autre",
+     "intitule": "Formation des écoles de commerce et de management",
+     "etablissement": "SKEMA Business School - Campus de Lille"
+    },
+    {
+     "id": "psup:45549",
+     "type": "autre",
+     "intitule": "Formation des écoles de commerce et de management Bac + 4 - Bachelor en Management et Sciences de l'Ingénieur cursus anglophone",
+     "etablissement": "SKEMA Business School - Campus de Lille"
+    }
+   ]
+  },
+  {
+   "AF": "AF.40459",
+   "classe": "D2",
+   "intitule_onisep": "diplôme d'études supérieures de réalisation audiovisuelle",
+   "lieu": "École supérieure de réalisation audiovisuelle",
+   "uai": "0061690E",
+   "sortie": 3,
+   "duree": 3,
+   "rncp": "RNCP41242",
+   "rncp_intitule": "Diplôme d’études supérieures de réalisation audiovisuelle (Desra)",
+   "candidats": [
+    {
+     "id": "psup:26439",
+     "type": "ecole_art",
+     "intitule": "Formation des écoles supérieure d'art Bac + 3 - Etudes Supérieures en Réalisation Audiovisuelle",
+     "etablissement": "ESRA - Nice"
+    },
+    {
+     "id": "psup:26442",
+     "type": "ecole_art",
+     "intitule": "Formation des écoles supérieure d'art Bac + 3 - Etudes Supérieures des Techniques du Son",
+     "etablissement": "ESRA - Nice"
+    },
+    {
+     "id": "psup:26445",
+     "type": "ecole_art",
+     "intitule": "Formation des écoles supérieure d'art Bac + 3 - Etudes Supérieures en Film d'Animation",
+     "etablissement": "ESRA - Nice"
+    }
+   ]
+  },
+  {
+   "AF": "AF.78412",
+   "classe": "D2",
+   "intitule_onisep": "bachelor en sciences du management - diplôme en management général et international",
+   "lieu": "Paris School of Business",
+   "uai": "0753111Z",
+   "sortie": 3,
+   "duree": 3,
+   "rncp": "RNCP38754",
+   "rncp_intitule": "Diplôme en management général et international",
+   "candidats": [
+    {
+     "id": "psup:26223",
+     "type": "autre",
+     "intitule": "Formation des écoles de commerce et de management Bac + 3 - International Bachelor in Management",
+     "etablissement": "PSB Paris School of Business"
+    },
+    {
+     "id": "psup:39862",
+     "type": "autre",
+     "intitule": "Formation des écoles de commerce et de management Bac + 3 - International Bachelor in Management",
+     "etablissement": "PSB Paris School of Business"
+    },
+    {
+     "id": "psup:49582",
+     "type": "autre",
+     "intitule": "Formation des écoles de commerce et de management Bac + 3 - Tech for Management",
+     "etablissement": "PSB Paris School of Business"
+    }
+   ]
+  },
+  {
+   "AF": "AF.56649",
+   "classe": "D1",
+   "intitule_onisep": "diplôme en management du tourisme",
+   "lieu": "École Supérieure de Tourisme - Y SCHOOLS TROYES",
+   "uai": "0101117K",
+   "sortie": 3,
+   "duree": 3,
+   "rncp": "RNCP41049",
+   "rncp_intitule": "Diplôme de management en tourisme",
+   "candidats": [
+    {
+     "id": "psup:29429",
+     "type": "autre",
+     "intitule": "Formation des écoles de commerce et de management Bac + 3 - Bachelor Management du Tourisme (BMT)",
+     "etablissement": "École Supérieure de Tourisme - Troyes (Y SCHOOLS)"
+    }
+   ]
+  },
+  {
+   "AF": "AF.142938",
+   "classe": "D1",
+   "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures de management international (Audencia)",
+   "lieu": "Audencia",
+   "uai": "0932857A",
+   "sortie": 4,
+   "duree": 4,
+   "rncp": "RNCP42387",
+   "rncp_intitule": "Diplôme d’études supérieures de management international",
+   "candidats": [
+    {
+     "id": "psup:50576",
+     "type": "autre",
+     "intitule": "Formation des écoles de commerce et de management Bac + 4 - Global BBA",
+     "etablissement": "AUDENCIA - SAINT-OUEN"
+    }
+   ]
+  },
+  {
+   "AF": "AF.55206",
+   "classe": "D1",
+   "intitule_onisep": "bachelor en sciences du management - diplôme d'études supérieures en commerce et management opérationnel (Excelia)",
+   "lieu": "Excelia",
+   "uai": "0451493D",
+   "sortie": 3,
+   "duree": 3,
+   "rncp": "RNCP41009",
+   "rncp_intitule": "Diplôme d'Etudes Supérieures en Commerce et Management Opérationnel",
+   "candidats": [
+    {
+     "id": "psup:32466",
+     "type": "autre",
+     "intitule": "Formation des écoles de commerce et de management Bac + 3 - BACHELOR BUSINESS",
+     "etablissement": "EXCELIA - Campus d'Orléans"
+    }
+   ]
+  },
+  {
+   "AF": "AF.79555",
+   "classe": "D1",
+   "intitule_onisep": "bachelor en sciences du management - diplôme en management et nouvelles technologies",
+   "lieu": "Institut Mines-Télécom Business School",
+   "uai": "0912255G",
+   "sortie": 3,
+   "duree": 3,
+   "rncp": "RNCP39439",
+   "rncp_intitule": "Management et nouvelles technologies",
+   "candidats": [
+    {
+     "id": "psup:23476",
+     "type": "autre",
+     "intitule": "Formation des écoles de commerce et de management Bac + 3 - Bachelor",
+     "etablissement": "Institut Mines-Télécom Business School"
+    }
+   ]
+  },
+  {
+   "AF": "AF.63986",
+   "classe": "D2",
+   "intitule_onisep": "réalisateur de jeu vidéo",
+   "lieu": "Établissement d'enseignement supérieur technique privé Rubika",
+   "uai": "0595953A",
+   "sortie": 5,
+   "duree": 5,
+   "rncp": "RNCP42021",
+   "rncp_intitule": "Réalisateur de jeu vidéo",
+   "candidats": [
+    {
+     "id": "psup:39636",
+     "type": "ecole_art",
+     "intitule": "Formation des écoles supérieure d'art Bac + 5 - Réalisateur de films d'animation",
+     "etablissement": "Etablissement d'enseignement supérieur technique privé RUBIKA de VALENCIENNES"
+    },
+    {
+     "id": "psup:39646",
+     "type": "ecole_art",
+     "intitule": "Formation des écoles supérieure d'art Bac + 5 - Réalisateur de films d'animation",
+     "etablissement": "Etablissement d'enseignement supérieur technique privé RUBIKA de VALENCIENNES"
+    },
+    {
+     "id": "psup:44887",
+     "type": "ecole_art",
+     "intitule": "Formation des écoles supérieure d'art Bac + 5 - Réalisateur de jeu vidéo - Spécialisation Game Art",
+     "etablissement": "Etablissement d'enseignement supérieur technique privé RUBIKA de VALENCIENNES"
+    },
+    {
+     "id": "psup:44894",
+     "type": "ecole_art",
+     "intitule": "Formation des écoles supérieure d'art Bac + 5 - Réalisateur de jeu vidéo - Spécialisation Game Design, Game programming",
+     "etablissement": "Etablissement d'enseignement supérieur technique privé RUBIKA de VALENCIENNES"
+    },
+    {
+     "id": "psup:44896",
+     "type": "ecole_art",
+     "intitule": "Formation des écoles supérieure d'art Bac + 5 - Réalisateur de jeu vidéo - Spécialisation Game Design, Game programming",
+     "etablissement": "Etablissement d'enseignement supérieur technique privé RUBIKA de VALENCIENNES"
+    },
+    {
+     "id": "psup:47377",
+     "type": "ecole_art",
+     "intitule": "Formation des écoles supérieure d'art Bac + 5 - Designer Industriel",
+     "etablissement": "Etablissement d'enseignement supérieur technique privé RUBIKA de VALENCIENNES"
+    },
+    {
+     "id": "psup:47378",
+     "type": "ecole_art",
+     "intitule": "Formation des écoles supérieure d'art Bac + 5 - Designer Industriel",
+     "etablissement": "Etablissement d'enseignement supérieur technique privé RUBIKA de VALENCIENNES"
+    },
+    {
+     "id": "psup:47379",
+     "type": "ecole_art",
+     "intitule": "Formation des écoles supérieure d'art Bac + 5 - Designer Industriel",
+     "etablissement": "Etablissement d'enseignement supérieur technique privé RUBIKA de VALENCIENNES"
+    }
+   ]
+  },
+  {
+   "AF": "AF.84300",
+   "classe": "D1",
+   "intitule_onisep": "diplôme du programme grande école de l'EM Normandie",
+   "lieu": "EM Normandie Business School",
+   "uai": "0922973G",
+   "sortie": 5,
+   "duree": 5,
+   "rncp": "RNCP41053",
+   "rncp_intitule": "EM Normandie - Programme Grande Ecole",
+   "candidats": [
+    {
+     "id": "psup:26109",
+     "type": "autre",
+     "intitule": "Formation des écoles de commerce et de management",
+     "etablissement": "Ecole de management de Normandie - Campus de Paris Clichy"
+    }
+   ]
+  },
+  {
+   "AF": "AF.30500",
+   "classe": "D1",
+   "intitule_onisep": "bachelor en sciences du management - programme de gestion et de management des entreprises",
+   "lieu": "Audencia",
+   "uai": "0851689Z",
+   "sortie": 3,
+   "duree": 3,
+   "rncp": "RNCP37975",
+   "rncp_intitule": "Diplôme de gestion et de management des entreprises",
+   "candidats": [
+    {
+     "id": "psup:35510",
+     "type": "autre",
+     "intitule": "Formation des écoles de commerce et de management Bac + 3 - Bachelor in Management",
+     "etablissement": "AUDENCIA BUSINESS SCHOOL - LA ROCHE SUR YON"
+    }
+   ]
+  }
+ ]
+}
