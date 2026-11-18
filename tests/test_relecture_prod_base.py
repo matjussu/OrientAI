@@ -626,3 +626,23 @@ def test_m17b_falsification(tmp_path, monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "sante_parts_sans_ecart")
     with pytest.raises(AssertionError):
         test_m17b_parts_qui_ne_font_pas_le_total(tmp_path)
+
+
+# ── M19, retouche (relecture de Jarvis du 18/11) : la raison de page non lue ne parle d'un chiffre que sur un nombre ──
+def test_m19_raison_de_page_selon_le_type_du_champ(sabotage=None):
+    from src.collect import base_etape_c as bc
+    c = _constructeur_nu(sabotage)
+    c.page_postbac("psup:7", "psup", "7", None)                          # page psup/7.html jamais lue
+    v = {li["champ"]: li for li in c.l.valeur}
+    assert v["fiche_publique_annee_en_cours"]["raison"] == bc.RAISON_PAGE_NON_LUE_TEXTE          # texte
+    assert v["places_annee_en_cours"]["raison"] == bc.RAISON_PAGE_NON_LUE                       # nombre
+    assert "pas encore repris" in bc.RAISON_PAGE_NON_LUE_TEXTE      # le moteur (sante.filieres_absentes) la reconnaît
+    assert bc.raison_page_pour_champ(f"{bc.RAISON_PAGE_NON_LUE} (page indisponible lors de sa lecture)", "texte") == \
+        f"{bc.RAISON_PAGE_NON_LUE_TEXTE} (page indisponible lors de sa lecture)"
+
+
+def test_m19_raison_de_page_falsification():
+    from src.collect.base_etape_c import SABOTAGES
+    assert "raison_page_chiffre_partout" in SABOTAGES
+    with pytest.raises(AssertionError):
+        test_m19_raison_de_page_selon_le_type_du_champ(sabotage="raison_page_chiffre_partout")

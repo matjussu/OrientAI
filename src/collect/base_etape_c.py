@@ -100,6 +100,7 @@ SABOTAGES = {
     "part_sur_zero": "M8 : une part sur un dénominateur nul gardée à 0 %",
     "jargon_affiche": "M19 : une raison d'absence remise à « page publique non relevée » avant les contrôles",
     "jumelles_gardees": "M15b : les lignes d'insertion vides jumelles d'une ligne pleine sont gardées",
+    "raison_page_chiffre_partout": "M19 : la raison « chiffre publié... » aussi sur un champ texte",
     "lieu_incoherent_ignore": "M16 : un lieu dont le point est à plus de 30 km de sa commune n'est pas marqué",
     "repli_open_data_ignore": "M2 : page publique non relevée, l'open data 2025 n'est pas reprise",
     "null_muet": "une valeur NULL sans raison insérée (doit être refusée par les contraintes)",
@@ -353,6 +354,18 @@ RAISON_PAGE_NEUVE = "formation nouvelle au catalogue 2026 : pas encore de sessio
 # notre collecte et se lisait « la formation n'a pas de page ». Le moteur reconnaît cette raison (`src/v2/sante.py`,
 # filieres_absentes) : la changer, c'est changer aussi ce lecteur. Contrôle T-JARGON (`src/collect/jargon.py`).
 RAISON_PAGE_NON_LUE = "chiffre publié sur la page officielle de la formation, pas encore repris ici"
+# Relu par Jarvis le 18/11 sur la base de contrôle : la raison parlait d'un chiffre sur 3 champs texte
+# (fiche_publique_annee_en_cours 29 826 fiches, sante.filieres_candidatables et sante.lien_places_mmopk 25 chacun). Un champ
+# qui n'est pas un nombre reçoit la raison sans « chiffre » ; le moteur la reconnaît pareil (« pas encore repris »).
+# Levier ORIENTIA_SABOTAGE_C=raison_page_chiffre_partout.
+RAISON_PAGE_NON_LUE_TEXTE = "page officielle de la formation pas encore reprise ici"
+
+
+def raison_page_pour_champ(raison: str | None, type_valeur: str | None, sabotage: str | None = None) -> str | None:
+    if (raison and raison.startswith(RAISON_PAGE_NON_LUE) and type_valeur != "nombre"
+            and sabotage != "raison_page_chiffre_partout"):
+        return RAISON_PAGE_NON_LUE_TEXTE + raison[len(RAISON_PAGE_NON_LUE):]
+    return raison
 
 
 def raison_page(raison_absente: str | None, session: str, neuve: bool, non_publiee: bool,
@@ -541,7 +554,8 @@ class Constructeur:
                 continue
             if nom == "fiche_publique_annee_en_cours":
                 if lu is None:
-                    self.l.valeur.append(_v(id_, nom, "2026", statut="non_disponible", raison=raison_absente,
+                    self.l.valeur.append(_v(id_, nom, "2026", statut="non_disponible",
+                                            raison=raison_page_pour_champ(raison_absente, c["type_valeur"], self.sabotage),
                                             source_id="page_publique_parcoursup", identifiant=f"g_ta_cod={cod}"))
                 else:
                     self.l.valeur.append(_v(id_, nom, "2026", texte="présente" if self.presentes.get(cod) else "absente",
@@ -601,14 +615,17 @@ class Constructeur:
                 for nom, c in self.champs.items():
                     if par_espace(c["nom_officiel"]).get("mm", "").startswith(PREFIXE_PAGE):
                         self.l.valeur.append(_v(id_, nom, "2026" if nom in ("capacite_accueil", "fiche_publique_annee_en_cours") else "2025",
-                                                statut="non_disponible", raison=raison, source_id="page_publique_monmaster",
+                                                statut="non_disponible",
+                                                raison=raison_page_pour_champ(raison, c["type_valeur"], self.sabotage),
+                                                source_id="page_publique_monmaster",
                                                 identifiant=ident))
                 return
             # M2, option A de Matteo (15675) : la règle du master absent (open data 2025, règle de la page), étendue au
             # master dont la page n'a pas été relevée (7 687 masters de la base 0cf2d76283bc). Capacité dite campagne
             # 2025, jamais 2026.
             for nom in ("fiche_publique_annee_en_cours", "capacite_accueil"):
-                self.l.valeur.append(_v(id_, nom, "2026", statut="non_disponible", raison=raison,
+                self.l.valeur.append(_v(id_, nom, "2026", statut="non_disponible",
+                                        raison=raison_page_pour_champ(raison, self.champs[nom]["type_valeur"], self.sabotage),
                                         source_id="page_publique_monmaster", identifiant=ident))
             self.l.compte("repli_open_data_page_mm_non_relevee")
             self._master_depuis_open_data(id_, m, ident, self.MOTIF_MM_OPEN_DATA)
@@ -1177,7 +1194,8 @@ class Constructeur:
             raison = ("la fiche Parcoursup n'a pas de bloc « Accès santé »" if releve_le
                       else self._raison_page_absente(f"psup/{cod}.html"))
             for champ in ("sante.filieres_candidatables", "sante.lien_places_mmopk"):
-                self.l.valeur.append(_v(id_, champ, "2026", statut="non_disponible", raison=raison,
+                self.l.valeur.append(_v(id_, champ, "2026", statut="non_disponible",
+                                        raison=raison_page_pour_champ(raison, self.champs[champ]["type_valeur"], self.sabotage),
                                         source_id="page_publique_parcoursup", identifiant=ident))
             return
         mill = f"relevé du {releve_le[:10]}"
