@@ -121,6 +121,7 @@ SABOTAGES = {
     **controles_domaine.SABOTAGES,
     # V3b couche 1 (ordre 2026-11-16-1340) : src.collect.ecoles_v3b.
     **ecoles_v3b.SABOTAGES,
+    **controles_v3b.SABOTAGES_CONTROLE,
 }
 
 # Noms officiels des enveloppes d'insertion du corpus (contrat B v1.2) : InserJeunes (lycée pro, BTS) et
@@ -1694,6 +1695,9 @@ def main(argv: list[str] | None = None) -> int:
     ecoles = ecoles_v3b.EcolesV3b(lignes.formation, lignes.lieu, lignes.valeur, g=constructeur_graphe.g,
                                   communes=lignes.commune, centres=c.centres)
     ecoles.construire()
+    # Refus du 18/11 (T-PRINCIPAL, T-ECO-AFFICHAGE) : les fiches neuves sont rangées par le même mécanisme que les autres
+    # (Rangement.ranger, regles_par_type.csv, règles V3B-NSF-*), après le rangement de tout le reste.
+    rangement.ranger(ecoles.nouvelles)
     for ch in ecoles_v3b.CHAMPS if ecoles.sabotage != "construction_a_blanc" else ():
         if ch["champ"] in c.champs:
             raise ValueError(f"V3b : champ {ch['champ']} déjà déclaré dans {TABLE_CHAMPS.name}")
@@ -1773,6 +1777,36 @@ def leviers_sabotage() -> dict[str, str]:
     return {k: v for k, v in sorted(os.environ.items()) if k.startswith("ORIENTIA_SABOTAGE_") and v}
 
 
+def controles_globaux(con: sqlite3.Connection, refs, onisep_brut, sabotage: str | None = None,
+                      sabotage_socle: str | None = None) -> tuple[dict, list]:
+    """Les contrôles bloquants qui lisent la base écrite (hors fautes vues à la construction), leviers de la base
+    appliqués d'abord. Sortie de `controler_et_promouvoir` le 18/11 (refus de la base V3b par T-PRINCIPAL, T-UNIV-CLE,
+    T-ECO-PERIMETRE et T-ECO-AFFICHAGE, que les tests de la couche 1 ne jouaient pas) : la construction et
+    `tests/test_v3b_controles_globaux.py` appellent la même liste."""
+    if sabotage_socle:
+        graphe_debouches.saboter(con, sabotage_socle)
+    if sabotage in controles_eco.SABOTAGES:
+        controles_eco.saboter(con, sabotage)
+    if sabotage in controles_domaine.SABOTAGES:
+        controles_domaine.saboter(con, sabotage)
+    if sabotage in controles_v3b.SABOTAGES_CONTROLE:
+        controles_v3b.saboter(con, sabotage)
+    if sabotage == "jargon_affiche":
+        jargon.saboter(con)
+    fautes, alarmes = graphe_debouches.controler(con, refs)
+    fautes.update(controles_domaine.controler_tous(con))   # un lot par ligne de controles_lots.csv (L0), dont l'éco
+    fautes.update({k: v[:5] for k, v in sites_universite.controler(con).items()})   # lot Dauphine
+    fautes.update({k: v[:5] for k, v in controles_v3b.controler(con).items()})      # V3b couche 1
+    fautes.update(graphe_annees_ouvertes.controler(con))                              # vague 2, années ouvertes
+    fautes.update(graphe_fiches_sise.controler(con))                                  # vague 2, fiches neuves
+    fautes.update(graphe_poursuites_onisep.controler(con, onisep_brut))              # vague 2, poursuites Onisep
+    fautes.update(session_catalogue.controler_raisons(con))                           # B445, raison des chiffres absents
+    fautes.update(jargon.controler(con))                                              # M19, aucun mot de la collecte
+    if not refs.derive:
+        fautes["T-DERIVE"] = [("référence de dérive absente : la construire par --ecrire-reference-derive",)]
+    return fautes, alarmes
+
+
 def controler_et_promouvoir(provisoire: Path, base: Path, manifeste: Path, sabotage: str | None, sortie: Path,
                             suffixe: str, *, ecrire_reference_derive: bool, sans_copie_resultats: bool) -> int:
     """Contrôles bloquants sur le fichier écrit, puis promotion (base, exports, manifeste) ou refus (`.refusee`).
@@ -1799,27 +1833,9 @@ def controler_et_promouvoir(provisoire: Path, base: Path, manifeste: Path, sabot
             n = graphe_debouches.ecrire_reference_derive(con, graphe_debouches.REFERENCES / "derive_reference.csv")
             print(f"référence de dérive figée : {n} faits")
             refs = graphe_debouches.References.charger()
-        if sabotage_socle:
-            graphe_debouches.saboter(con, sabotage_socle)
-        if sabotage in controles_eco.SABOTAGES:
-            controles_eco.saboter(con, sabotage)
-        if sabotage in controles_domaine.SABOTAGES:
-            controles_domaine.saboter(con, sabotage)
-        if sabotage == "jargon_affiche":
-            jargon.saboter(con)
-        fautes, alarmes = graphe_debouches.controler(con, refs)
-        fautes.update(controles_domaine.controler_tous(con))   # un lot par ligne de controles_lots.csv (L0), dont l'éco
+        fautes, alarmes = controles_globaux(con, refs, onisep_brut, sabotage, sabotage_socle)
         fautes.update(etat["fautes_lot"])                       # lot PASS/LAS : B31, bloc santé, vus à la construction
-        fautes.update({k: v[:5] for k, v in sites_universite.controler(con).items()})   # lot Dauphine
-        fautes.update({k: v[:5] for k, v in controles_v3b.controler(con).items()})      # V3b couche 1
-        fautes.update(graphe_annees_ouvertes.controler(con))                              # vague 2, années ouvertes
-        fautes.update(graphe_fiches_sise.controler(con))                                  # vague 2, fiches neuves
-        fautes.update(graphe_poursuites_onisep.controler(con, onisep_brut))              # vague 2, poursuites Onisep
-        fautes.update(session_catalogue.controler_raisons(con))                           # B445, raison des chiffres absents
-        fautes.update(jargon.controler(con))                                              # M19, aucun mot de la collecte
         alarmes = etat["alarmes"] + alarmes
-        if not refs.derive:
-            fautes["T-DERIVE"] = [("référence de dérive absente : la construire par --ecrire-reference-derive",)]
         meta["controles_socle"] = {"fautes": {k: [list(map(str, x)) for x in v] for k, v in fautes.items()},
                                    "alarmes": alarmes}
         con.execute("INSERT OR REPLACE INTO meta VALUES ('controles_socle', ?)",

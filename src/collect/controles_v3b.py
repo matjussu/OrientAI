@@ -424,6 +424,36 @@ def t_emploi(con, t, fs) -> list[str]:
     return out
 
 
+# Leviers des contrôles GLOBAUX de la base sur les fiches de la couche 1 (refus du 18/11, arbitrage de Jarvis) : appliqués
+# en SQL à la base écrite, avant ses contrôles (`base_etape_c.controles_globaux`) ; le contrôle nommé doit rougir.
+SABOTAGES_CONTROLE = {
+    "v3b_ecole_en_trop": "T-ECO-PERIMETRE : une fiche d'école en éco-gestion hors de v3b_eco_perimetre.csv",
+    "v3b_ecole_absente": "T-ECO-PERIMETRE : une fiche d'école de v3b_eco_perimetre.csv absente de la base",
+    "v3b_ecole_sans_cle": "T-UNIV-CLE : une fiche d'école sans sa clé cle_ecole_v3b",
+    "v3b_ecole_sans_rangement": "T-PRINCIPAL : une fiche d'école sans rangement principal",
+}
+TEMOINS_CONTROLE = {"v3b_ecole_en_trop": "T-ECO-PERIMETRE", "v3b_ecole_absente": "T-ECO-PERIMETRE",
+                    "v3b_ecole_sans_cle": "T-UNIV-CLE", "v3b_ecole_sans_rangement": "T-PRINCIPAL"}
+
+
+def saboter(con: sqlite3.Connection, nom: str) -> None:
+    un = lambda sql: con.execute(sql).fetchone()[0]  # noqa: E731
+    fid = un("SELECT id FROM formation WHERE id LIKE 'univ:e%' AND domaine = 'eco_gestion' ORDER BY id")
+    if nom == "v3b_ecole_en_trop":
+        cols = [r[1] for r in con.execute("PRAGMA table_info(formation)")]
+        sel = ", ".join("'univ:eSABOTAGE0'" if c == "id" else c for c in cols)
+        con.execute(f"INSERT INTO formation ({', '.join(cols)}) SELECT {sel} FROM formation WHERE id = ?", (fid,))
+    elif nom == "v3b_ecole_absente":
+        con.execute("PRAGMA foreign_keys = OFF")
+        con.execute("DELETE FROM formation WHERE id = ?", (fid,))
+    elif nom == "v3b_ecole_sans_cle":
+        con.execute("DELETE FROM identifiant WHERE noeud_id = ? AND systeme = 'cle_ecole_v3b'", (fid,))
+    elif nom == "v3b_ecole_sans_rangement":
+        con.execute("DELETE FROM lien WHERE de = ? AND nature = 'rangee_dans' AND role = 'principal'", (fid,))
+    else:
+        raise ValueError(f"sabotage {nom!r} inconnu")
+
+
 def canonique(avant: sqlite3.Connection, apres: sqlite3.Connection, sauf: tuple[str, ...] = ("meta",)) -> list[str]:
     """Témoin canonique : la base construite, privée des lignes de la couche 1 (fiches `univ:e…`, champs `ecole_*`,
     sources et champs déclarés par `ecoles_v3b`), est celle d'avant, table par table. Empreinte calculée au fil de la
@@ -445,8 +475,10 @@ def canonique(avant: sqlite3.Connection, apres: sqlite3.Connection, sauf: tuple[
             conds.append("id NOT LIKE 'univ:e%'")
         if nom == "noeud":
             conds.append("noeud_id NOT LIKE 'univ:e%' AND noeud_id NOT LIKE 'concours:%'")
+        if nom == "lien":
+            conds.append("de NOT LIKE 'univ:e%'")       # rangement des fiches neuves (graphe_domaines.Rangement)
         if nom == "identifiant":
-            conds.append("systeme NOT IN ('alias_recherche_ecole', 'alias_recherche_concours')")
+            conds.append("systeme NOT IN ('alias_recherche_ecole', 'alias_recherche_concours', 'cle_ecole_v3b')")
         if nom == "valeur" or nom == "champ":
             conds.append(f"champ NOT IN ({','.join('?' * len(champs))})")
         if nom == "source":

@@ -451,11 +451,22 @@ class Rangement:
                 aff[de].add(vers)
         self.aff = {k: frozenset(v) for k, v in aff.items()}
         self.sans_supplementaire: list[str] = []
-        for f in self.formations:
+        self.ranger(self.formations)
+        if self.sans_secondaire:
+            self.alarmes.append(f"{len(self.sans_secondaire)} PASS ou LAS sans secondaire (option ou majeure hors "
+                                f"mention de licence), ex. {self.sans_secondaire[:3]}")
+
+    def ranger(self, formations: list[dict]) -> None:
+        """Rangements principaux et secondaires de `formations`. Appelée par `construire` sur toutes les fiches, puis par
+        la construction sur les fiches neuves posées après elle (V3b couche 1, refus du 18/11 par T-PRINCIPAL : les
+        écoles neuves passent par le même mécanisme, `regles_par_type.csv`, pas par un chemin à part)."""
+        for f in formations:
             ps = self.principaux(f)
             marque = "double_diplome" if len(ps) == 2 else None
             if not ps and (f.get("domaine_regle") or "").startswith("SPEC:") and ":aucun:" in f["domaine_regle"]:
                 marque = "domaine_non_precise"         # B263 : exemptée de T-PRINCIPAL, elle seule
+            if not ps and f.get("domaine_regle") == "V3B-AUCUN":
+                marque = "domaine_non_precise"         # V3b : école neuve au domaine non calculé (arbitrage du 18/11)
             sup = self.refs.principal_supplementaire.get(f.get("filiere") or "")
             if sup and marque and (self.refs.doubles.get(f["id"]) or {}).get("statut") == "valide":
                 # Relecture L4, section 6 bis (Matteo 13712) : une double relue garde ses deux principaux, sans le principal
@@ -486,9 +497,6 @@ class Rangement:
                 self._lien(f["id"], s["poste"], "rangee_dans", s["regle"], statut=s["statut"], role="secondaire",
                            ordre=i, relu_par=s.get("relu_par"), relu_le=s.get("relu_le"), preuve=s.get("preuve"),
                            motif=s.get("motif"))
-        if self.sans_secondaire:
-            self.alarmes.append(f"{len(self.sans_secondaire)} PASS ou LAS sans secondaire (option ou majeure hors "
-                                f"mention de licence), ex. {self.sans_secondaire[:3]}")
 
 
 # ── Contrôles bloquants (contrat 16.4) ─────────────────────────────────────────────────────

@@ -7,6 +7,8 @@
 #   reelle     étape C sans contrôles -> base_etape_c.sqlite.a_controler (b2.json gardé)
 #   blanc      étape C, levier construction_a_blanc, sans contrôles (témoin canonique) ; puis b2.json supprimé
 #   controles  contrôles seuls de la base réelle, puis promotion ; exports supprimés
+#   temoins    contrôles globaux verts sur la base promue, puis un levier par contrôle sur une copie jetable
+#              (tests/test_v3b_controles_globaux.py, refus du 18/11) ; copie supprimée
 #   canonique  témoin canonique (blanc contre réelle) et écart à la base de contrôle de la PR B ; blanc supprimé
 # Chaque étape lourde : flock -n sur /tmp/clairiere-lourd.lock, garde.sh (celle de Claudette 1, seuil mémoire en
 # argument) : mémoire 300 Mo pour reelle et blanc seulement (accord Matteo 15767, précision de Jarvis du 18/11), 1 Go
@@ -63,6 +65,14 @@ controles)
   lourd C2 1024 timeout --foreground -s KILL 900 "$PY" -m src.collect.base_etape_c --sortie "$OUT" --sans-copie-resultats \
     --controler-seulement > "$OUT/c2.log" 2>&1 || code=$?
   rm -f "$OUT/base_etape_c.explorateur.json" "$OUT/base_etape_c_formations.csv"
+  exit "${code:-0}" ;;
+temoins)
+  cp "$OUT/base_etape_c.sqlite" "$OUT/copie_temoins.sqlite"
+  cd "$WT"
+  lourd TEMOINS 1024 env V3B_BASE_CONSTRUITE="$OUT/base_etape_c.sqlite" V3B_COPIE_TEMOINS="$OUT/copie_temoins.sqlite" \
+    timeout --foreground -s KILL 900 "$PY" -m pytest tests/test_v3b_controles_globaux.py -q -p no:cacheprovider \
+    --basetemp="$OUT/bt" > "$OUT/temoins.log" 2>&1 || code=$?
+  rm -rf "${OUT:?}/copie_temoins.sqlite" "${OUT:?}/bt"
   exit "${code:-0}" ;;
 canonique)
   cd "$CODE"

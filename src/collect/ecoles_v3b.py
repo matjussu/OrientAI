@@ -191,6 +191,8 @@ class EcolesV3b:
         self.sabotage = sabotage()
         self.comptes: Counter = Counter()
         self.alias: list[tuple[str, str, str]] = []
+        self.cles: list[tuple[str, str, str]] = []
+        self.nouvelles: list[dict] = []                 # fiches neuves, à ranger par graphe_domaines
         # Nœud de chaque fiche neuve (le moteur ne charge les fiches `univ` que par `JOIN noeud`, mesure du 18/11 dans
         # `outils.py`) : écrit dans le graphe de la construction, et gardé ici pour la base de travail.
         self.noeuds: list[dict] = []
@@ -208,19 +210,47 @@ class EcolesV3b:
                              "millesime": None, "identifiant_source": ident if dispo else None,
                              "rattachement": selon, "portee": "formation"})
 
-    def _domaine(self, a: dict) -> tuple[str, str]:
+    # Rangement des fiches neuves (refus du 18/11 par T-PRINCIPAL, arbitrage de Jarvis du 18/11) : le domaine donne un
+    # code de règle `V3B-NSF-<groupe>` que `graphe_domaines.Rangement` range par `regles_par_type.csv`, comme toute fiche
+    # « autre » ; `V3B-AUCUN` porte la marque domaine_non_precise (B263). Le motif lisible va dans les attributs du noeud.
+    REGLE_AUCUN = "V3B-AUCUN"
+
+    def _groupe_uai(self, uai: str) -> str | None:
+        """Groupe NSF du rangement principal des fiches Parcoursup du même UAI, s'il est unique (graphe déjà rangé)."""
+        if self.g is None:
+            return None
+        if not hasattr(self, "_principaux"):
+            self._principaux: dict[str, set] = defaultdict(set)
+            for (de, vers, nature), r in self.g.lien.items():
+                if nature == "rangee_dans" and r.get("role") == "principal" and r.get("statut") != "rejete":
+                    self._principaux[de].add(vers)
+        postes = set().union(*[self._principaux.get(f["id"], set()) for f in self.formations
+                               if f.get("uai") == uai and f["espace"] == "psup"])
+        if len(postes) == 1 and next(iter(postes)).startswith("dom:nsf:grp:"):
+            return next(iter(postes)).rsplit(":", 1)[1]
+        return None
+
+    def _domaine(self, a: dict) -> tuple[str, str, str]:
+        """(domaine, code de règle, motif)."""
         if a["famille_onisep"] == "école de commerce":
-            return "eco_gestion", "V3B:école de commerce (Onisep)"
+            return "eco_gestion", "V3B-NSF-310", "école de commerce (Onisep) : groupe 310, celui de la règle EG-ECOLE"
         doms = Counter(f["domaine"] for f in self.formations if f.get("uai") == a["uai"] and f["espace"] == "psup")
         if len(doms) == 1:
             d = next(iter(doms))
-            return d, f"V3B:domaine des fiches Parcoursup du même UAI ({d})"
+            grp = self._groupe_uai(a["uai"])
+            if self.g is not None and grp is None:
+                raise ValueError(f"{a['cle']} : domaine {d} tiré du même UAI, sans groupe NSF unique pour le ranger")
+            return d, f"V3B-NSF-{grp}" if grp else self.REGLE_AUCUN, \
+                f"domaine et groupe NSF des fiches Parcoursup du même UAI ({d}, {grp})"
         dec = self.t["domaines_neuves"].get(f"{a['AF']}|{a['uai']}")
         if dec and dec["domaine"] != "non_precise":
             self.comptes["domaine_par_nsf"] += 1
-            return dec["domaine"], f"V3B:nsf:{dec['motif'][:80]} (table relue, arbitrage de Jarvis du 18/11)"
+            m = re.search(r"\((\d{3})", dec["motif"])
+            if not m:
+                raise ValueError(f"{a['cle']} : motif de v3b_domaines_neuves.csv sans groupe NSF : {dec['motif']!r}")
+            return dec["domaine"], f"V3B-NSF-{m.group(1)}", f"{dec['motif'][:120]} (table relue, arbitrage de Jarvis du 18/11)"
         self.comptes["domaine_non_calcule"] += 1
-        return "non_precise", "V3B:domaine non calculé (" + (dec["motif"][:120] if dec else "aucune règle") + ")"
+        return "non_precise", self.REGLE_AUCUN, "domaine non calculé (" + (dec["motif"][:120] if dec else "aucune règle") + ")"
 
     def _commune(self, a: dict) -> dict | None:
         """Commune du lieu Onisep : nom et département tiré du code postal (97x, 98x sur trois chiffres ; Corse 2A ou
@@ -237,7 +267,7 @@ class EcolesV3b:
     def _neuve(self, cle: str, a: dict) -> str:
         porte = a["porte"]
         id_ = "univ:e" + hashlib.sha1(f"{a['AF']}|{a['uai']}|{a['rncp']}|{porte}".encode()).hexdigest()[:10]
-        dom, regle = self._domaine(a)
+        dom, regle, motif = self._domaine(a)
         commerce = a["famille_onisep"] == "école de commerce"
         tl = (f"École de commerce, admission {ENTREE[porte]}" if commerce else
               "École spécialisée, diplôme à grade" if "grade" in a["rncp_type"].lower() else
@@ -252,13 +282,20 @@ class EcolesV3b:
             "specialite": None, "apprentissage": 0, "selectivite": None, "domaine": dom, "domaine_regle": regle,
             "region_academique": None, "lien_officiel": a["page_onisep_formation"], "derniere_session": "-"})
         self.par_id[id_] = self.formations[-1]
-        attributs = {"nature": "ecole", "annee": porte, "selon": "selon l'Onisep et le RNCP", "cle": cle}
+        self.nouvelles.append(self.formations[-1])
+        attributs = {"nature": "ecole", "annee": porte, "selon": "selon l'Onisep et le RNCP", "cle": cle,
+                     "domaine_motif": motif}
         self.noeuds.append({"noeud_id": id_, "type_noeud": "formation", "libelle": self.formations[-1]["intitule"],
                             "type_formation": "autre", "formation_id": id_, "cree_par_regle": "V3B_COUCHE1",
                             "attributs_json": json.dumps(attributs, ensure_ascii=False, sort_keys=True)})
         if self.g is not None:
             self.g.ajouter_noeud(id_, "formation", self.formations[-1]["intitule"], "V3B_COUCHE1", type_formation="autre",
                                  formation_id=id_, attributs=attributs)
+        # T-UNIV-CLE (refus du 18/11, arbitrage de Jarvis) : une fiche `univ` porte sa clé ; celle d'une école est la
+        # ligne de la table relue et sa porte. Levier `v3b_ecole_sans_cle` (controles_v3b.SABOTAGES_CONTROLE).
+        self.cles.append((id_, "cle_ecole_v3b", f"{a['AF']}|{a['uai']}|{a['rncp']}|{porte}"))
+        if self.g is not None:
+            self.g.ajouter_identifiant(id_, "cle_ecole_v3b", self.cles[-1][2], S_ONISEP)
         geo, com = a["geo"], self._commune(a)
         precision = "formation" if geo["lat"] is not None else "non_disponible"
         if precision == "formation" and com and self.sabotage != "lieu_incoherent_ignore":
@@ -479,5 +516,6 @@ def appliquer_sqlite(con, ecoles: "EcolesV3b", nouvelles_formations: list[dict],
     inserer("noeud", ecoles.noeuds + ecoles.concours_noeuds)
     inserer("identifiant", ecoles.concours_ids)
     # Alias de recherche (B517) : lus par l'index du moteur à C3 ; écrits ici pour que la base de travail les porte.
-    inserer("identifiant", [{"noeud_id": i, "systeme": sy, "valeur": v, "source_id": S_ONISEP} for i, sy, v in ecoles.alias])
+    inserer("identifiant", [{"noeud_id": i, "systeme": sy, "valeur": v, "source_id": S_ONISEP}
+                            for i, sy, v in ecoles.alias + ecoles.cles])
     con.commit()
