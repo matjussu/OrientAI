@@ -142,6 +142,9 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              "sante_valeurs_partielles", "sante_kine_sans_exception", "sante_kine_sans_condition",
              "sante_regles_connaissance_absentes", "sante_kine_jointe_partout",
              "sante_places_voie_seule", "non_selective_sans_definition", "sante_point6_pass_seul", "sante_phrases_avant",
+             # V3b couche 1, C3 (src/v2/ecoles.py) : écoles privées et concours communs.
+             "jointure_ecole_eteinte", "bloc_melange", "bloc_sans_grade", "bloc_master_porte", "mot_reconnue",
+             "echeance_affichee", "concours_ignores",
              "sante_arrondi_flottant",
              # B72 (ordre 2026-10-13-0836) : mots de discipline ignorés ; littéral non départagé avant l'enrichissement.
              "enrichissement_ignore", "litteral_apres",
@@ -942,6 +945,9 @@ class Outils:
                 "FROM formation f JOIN noeud n ON n.noeud_id = f.id WHERE f.espace = 'univ'"):
             self.site[fid] = {"annee": annee, "cle": _REGLES_PERIMETRE["inclusion"].get(dom) if dom else None,
                               "departement": dep, "region": region, "nature": nature_, "millesime": millesime}
+        # V3b couche 1, C3 : les fiches d'école (nature « ecole ») ont leur bloc, pas celui des sites d'université.
+        from src.v2 import ecoles as ec
+        ec.charger(self, b.con)
         # D-R1-2 : fiches « autre » qui disent le grade de licence ou de master (GRADE_PAR_LIBELLE).
         self.grade = {t: frozenset(r[0] for r in b.con.execute(f"SELECT f.id FROM formation f WHERE {c}"))
                       for t, c in _grade_par_libelle().items()}
@@ -1076,7 +1082,10 @@ class Outils:
         # des mots enrichis (une correspondance littérale passe avant, comme pour B72), jamais affichés.
         alias: dict[str, str] = {}
         if sabotage() != "alias_site_ignore":
-            for fid, val in b.con.execute("SELECT noeud_id, valeur FROM identifiant WHERE systeme = 'alias_recherche_site'"):
+            # V3b couche 1, C3 : les noms de recherche des écoles (intitulé Onisep, titre RNCP, sigles, domaines et métiers
+            # liés de l'Onisep) comptent comme ceux d'un site d'université (B517 ; retour de Matteo 15742).
+            for fid, val in b.con.execute("SELECT noeud_id, valeur FROM identifiant WHERE systeme IN "
+                                          "('alias_recherche_site', 'alias_recherche_ecole')"):
                 alias[fid] = f"{alias.get(fid, '')} {normaliser(val)}".strip()
         out = []
         for f in b.con.execute("SELECT id, intitule, etablissement, filiere, specialite, type, type_libelle, espace, "
@@ -1131,8 +1140,11 @@ class Outils:
             return Resultat(texte=f"erreur : {texte}", erreur="parametres_invalides")
         try:
             if nom == "chercher_connaissance":
-                return self.chercher_connaissance(params, etat, embed)
+                from src.v2 import ecoles as ec
+                return ec.apres_outil(self, nom, params, self.chercher_connaissance(params, etat, embed))
             r = getattr(self, nom)(params, etat)
+            from src.v2 import ecoles as ec
+            r = ec.apres_outil(self, nom, params, r)
         except bc.FiltreInvalide as e:
             r = Resultat(texte=f"erreur : {e}", erreur="filtre_invalide")
         note = self._note_perimetre(nom, params)
@@ -1439,12 +1451,19 @@ class Outils:
                     self.base, intitule_contient=p.intitule_contient, limite=None, **kw)["resultats"]]
                        if res["tronque"] else [x["id"] for x in res["resultats"]])
             self._bornes_ensemble(r, ids, res["filtres_appliques"])
-        return self._avec_fiches_site(r, ("L2", "L3"), types=p.types, filieres=p.filieres, intitule=p.intitule_contient,
-                                      apprentissage=p.apprentissage, statut=p.statut, communes=kw["communes"],
-                                      departements=p.departements, regions=p.regions, pres_de=kw["pres_de"],
-                                      domaines=getattr(p, "domaines", None), limite=p.limite,
-                                      chiffres=[p.taux_acces_min, p.taux_acces_max, p.places_min, p.part_bac_techno_min,
-                                                p.part_bac_pro_min, p.tri])
+        r = self._avec_fiches_site(r, ("L2", "L3"), types=p.types, filieres=p.filieres, intitule=p.intitule_contient,
+                                   apprentissage=p.apprentissage, statut=p.statut, communes=kw["communes"],
+                                   departements=p.departements, regions=p.regions, pres_de=kw["pres_de"],
+                                   domaines=getattr(p, "domaines", None), limite=p.limite,
+                                   chiffres=[p.taux_acces_min, p.taux_acces_max, p.places_min, p.part_bac_techno_min,
+                                             p.part_bac_pro_min, p.tri])
+        # V3b couche 1, C3 : fiches d'école dans leur bloc ; D4, bloc « même valeur qu'une licence » à part.
+        from src.v2 import ecoles as ec
+        commun = {"communes": kw["communes"], "pres_de": kw["pres_de"]}
+        r = ec.bloc_ecoles(self, r, p, commun)
+        if p.types and "licence" in p.types:
+            r = ec.bloc_d4(self, r, p, commun, "licence")
+        return r
 
     # Lot Dauphine, F1 (CONCEPTION-F1.md, B329, décision de Jarvis du 30/10) : les fiches d'un site d'université qui
     # passent les mêmes filtres, rendues dans la même sortie, chacune marquée « selon l'université ». La requête
@@ -1778,10 +1797,12 @@ class Outils:
             # C4 : la mention d'un master rendu est une suite adossée (contrat du cerveau, section F2).
             r.meta["mentions_master"] = sorted({self.mention_de[i] for i in r.ids if i in self.mention_de})
         pres = self._pres_de(p.pres_de)
-        return self._avec_fiches_site(r, ("M1", "M2"), intitule=p.mention_contient, apprentissage=p.alternance,
-                                      departements=p.departements, pres_de=pres, domaines=getattr(p, "domaines", None),
-                                      limite=p.limite, chiffres=[p.capacite_min, p.tri],
-                                      exclusifs=[p.secteurs, p.regions_academiques])
+        r = self._avec_fiches_site(r, ("M1", "M2"), intitule=p.mention_contient, apprentissage=p.alternance,
+                                   departements=p.departements, pres_de=pres, domaines=getattr(p, "domaines", None),
+                                   limite=p.limite, chiffres=[p.capacite_min, p.tri],
+                                   exclusifs=[p.secteurs, p.regions_academiques])
+        from src.v2 import ecoles as ec                 # V3b couche 1, C3 : D4, bloc « même valeur qu'un master »
+        return ec.bloc_d4(self, r, p, {"communes": None, "pres_de": pres}, "master")
 
     def _sante(self, fid: str | None, mention: str | None, etat=None, profil: bool = False) -> Resultat | None:
         """Lot PASS/LAS (D2, Matteo 12041) : la chaîne d'un PASS ou d'une LAS (src/v2/sante.py), rendue par `suites` et
@@ -2172,7 +2193,12 @@ class Outils:
         if len(demandes) > 5:
             raise bc.FiltreInvalide("au plus 5 fiches par appel")
         definies: set[str] = set()   # T4 : une définition par notion et par appel (CONTRAT-etape4, section 7)
-        res = [self._lire_une(i.strip().strip("[]"), p.detail, definies) for i in dict.fromkeys(demandes)]
+        from src.v2 import ecoles as ec                 # V3b : fiches des concours communs (`concours:<clé>`)
+        res = [ec.lire_concours(self, i.strip().strip("[]")) if i.strip().strip("[]").startswith("concours:")
+               else self._lire_une(i.strip().strip("[]"), p.detail, definies) for i in dict.fromkeys(demandes)]
+        for x in res:
+            x.meta.setdefault("valeurs_rendues", 0)
+            x.meta.setdefault("valeurs_fiche", 0)
         # B278 (Matteo 13784) : la chaîne d'une fiche du lot L4 lue (pas celle du droit, comme `metiers`), une fois par
         # chaîne et par appel, après les fiches.
         chaines = [] if not self.l4 else [c for c in (self._chaine_l4(i.strip().strip("[]"))
@@ -2221,9 +2247,14 @@ class Outils:
         fiche = bc.lire_fiche(self.base, id_)
         tout = fiche["valeurs"]
         detail = detail_demande or sabotage() == "essentiel_tout"
+        # V3b couche 1, C3 : les champs `ecole_*` se rendent par la fiche type (src/v2/ecoles.py), jamais par le rendu
+        # générique (leur valeur est une phrase ou un JSON) ; ils ne comptent pas dans les « autres chiffres ».
+        from src.v2 import ecoles as ec
+        tout = {k: v for k, v in tout.items() if not ec.est_champ_ecole(k)}
         gardees = tout if detail else {k: v for k, v in tout.items() if notion(k) in _essentiel()}
         sources: list[str] = []
-        lignes = ([f._entete(fiche)] + self._nature_diplome(fiche["formation"]["id"])
+        l_ecole, v_ecole = ec.lignes_ecole(self, fiche)
+        lignes = ([f._entete(fiche)] + l_ecole + self._nature_diplome(fiche["formation"]["id"])
                   + self._ligne_prepa(fiche["formation"]["id"]) + self._ligne_sante(fiche["formation"]["id"]))
         definies = set() if definies is None else definies
         if ("non_selective" not in definies and sabotage() != "non_selective_sans_definition"
@@ -2238,7 +2269,7 @@ class Outils:
             lignes.append(alt or f._ligne_champ(champ, entrees, sources, avec_definition=definir))
             lignes += self._textes_site(fiche["formation"]["id"], champ, entrees)
             definies.add(champ)
-        valeurs = _valeurs_structurees(fiche["formation"]["id"], gardees, self.libelles)
+        valeurs = _valeurs_structurees(fiche["formation"]["id"], gardees, self.libelles) + v_ecole
         if detail or "insertion" in gardees:
             for lg in fiche["insertion"]:
                 master_du_fil = self.fil and fiche["formation"]["espace"] == "mm"
