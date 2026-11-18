@@ -28,7 +28,8 @@ Leviers de falsification (règle 9), `ORIENTIA_SABOTAGE_CATALOGUE`, jamais posé
 - `classement` : un code ambigu est tranché au premier candidat ;
 - `mention_commune` : la règle du groupe le plus fréquent s'applique même quand filière ou mention diffèrent ;
 - `table` : une ligne de classement non relue est appliquée ;
-- `raison` : une neuve déjà au catalogue précédent n'est pas reconnue (sa raison dirait « nouvelle »).
+- `raison` : une neuve déjà au catalogue précédent n'est pas reconnue (sa raison dirait « nouvelle ») ;
+- `selection` : la mention « épreuves de sélection » du catalogue n'est pas lue (la neuve reste sans sélectivité).
 
 Usage :
     python -m src.collect.session_catalogue --annee 2026 [--sortie data/processed]
@@ -63,6 +64,10 @@ RAISON_NEUVE = ("formation nouvelle du catalogue {annee} : les chiffres de sa pr
 # B445 (défaut trouvé le 17/11, décision Jarvis du 16/11) : 106 neuves du catalogue 2026 étaient déjà au catalogue 2025,
 # absentes des chiffres de la session 2025. Elles ne sont pas nouvelles : Parcoursup n'a pas publié leurs chiffres.
 RAISON_NON_PUBLIES = "chiffres non publiés par Parcoursup pour cette formation (session {session})"
+# Valeur « sélective » de `select_form` dans chaque jeu de session, et mention du catalogue qui la porte (sans accents,
+# comparée par `norme`).
+SELECTIVE = {"psup": "formation sélective", "app": "True"}
+EPREUVES_DE_SELECTION = "epreuves de selection"
 
 
 def sabotage() -> str | None:
@@ -419,6 +424,12 @@ def construire(annee: str, catalogue: Path, sessions: dict[str, Path], precedent
                           "contrat_etab": contrat_du_catalogue(c["tc"])})
             if "etablissement_id_paysage" in ligne:
                 ligne["etablissement_id_paysage"] = c["etablissement_id_paysage"]
+        # M4 de la relecture de la prod : le catalogue ne dit la sélectivité que par « Des épreuves de sélection sont
+        # mises en place » (colonne `aut`, parfois accolée à une autre mention). Mesure du 18/11/2026 sur les gta
+        # présents aux deux années : 3 399 lignes ainsi marquées, toutes « sélective » en 2025 (2 174 Parcoursup,
+        # 1 225 apprentissage), aucune « non sélective ». Sans la mention, rien n'est dit : la colonne reste vide.
+        if "select_form" in ligne and EPREUVES_DE_SELECTION in norme(c.get("aut")) and sabotage() != "selection":
+            ligne["select_form"] = SELECTIVE[espace]
         if sabotage() == "chiffre":
             soeur = next((li for (cc, li) in communes if cc["code_formation"] == c["code_formation"]), None)
             if soeur and "taux_acces_ens" in ligne:

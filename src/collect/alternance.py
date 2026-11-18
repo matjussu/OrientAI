@@ -86,6 +86,15 @@ def _texte(v) -> str | None:
     return s or None
 
 
+def selectivite(select_form) -> str | None:
+    """`select_form` du jeu apprentissage (« True » / « False ») ; vide = rien n'est dit (None, comme côté Parcoursup).
+
+    M4 de la relecture de la prod (17/11/2026) : la valeur vide tombait dans « formation non sélective », posé ainsi sur
+    les 1 732 formations neuves du catalogue 2026, dont la source ne dit jamais « non sélective »."""
+    v = str(select_form or "").strip().lower()
+    return {"true": "formation sélective", "false": "formation non sélective"}.get(v)
+
+
 class Alternance:
     """`lignes` : lignes du CSV apprentissage session 2025 (dict par colonne, valeurs texte)."""
 
@@ -183,8 +192,7 @@ class Alternance:
                 "phase": "initial",
                 "domaine": classe[0],
                 "domaine_regle": classe[1],
-                "selectivite_code": "formation sélective" if str(ligne.get("select_form")).lower() == "true"
-                else "formation non sélective",
+                "selectivite_code": selectivite(ligne.get("select_form")),
                 "lien_form_psup": _texte(ligne.get("lien_form_psup")),
                 # Absent du jeu apprentissage, jamais recalculé (propositions / candidats n'est pas
                 # un taux d'accès : définition officielle à l'étape A).
