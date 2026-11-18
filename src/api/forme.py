@@ -27,7 +27,7 @@ import sqlite3
 from src.api import domaines
 
 SABOTAGES = ("chiffre_bloc_invente", "lien_invente", "sources_brutes", "forme_ignoree", "univ_en_parcoursup",
-             "ecole_en_universite")
+             "ecole_en_universite", "annee_ecole_envoyee")
 logger = logging.getLogger("orientia.api.forme")
 URL_MM = "https://monmaster.gouv.fr/formation/{uai}/{ifc}/detail"   # vérifié au navigateur le 01/10 (faisabilité, 3)
 SEUIL_TABLEAU = 6
@@ -88,6 +88,11 @@ def fiche(con: sqlite3.Connection, id_: str) -> dict | None:
         f["annee"] = a[0] if a and a[0] not in (None, "?") else None
         f["site_nom"] = a[1] if a else None
         f["nature"] = a[2] if a else None     # « sise » (vague 2) ou « site_universite » (Dauphine) : libellé de source
+        if f["nature"] == NATURE_ECOLE and _sabotage() != "annee_ecole_envoyee":
+            # V3b (B536) : l'« annee » d'une école est sa porte d'entrée (L1, L3, M1), pas une année d'études ; la frise du
+            # front la lirait comme UNE année sourcée « Site de l'université » (lib/panneau/durees.ts, ANNEE_SITE). Sans
+            # elle, pas de barre (K3 : jamais une durée sans source). Levier `annee_ecole_envoyee`.
+            f["annee"] = None
     return f
 
 

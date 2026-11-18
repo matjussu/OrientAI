@@ -105,3 +105,14 @@ def test_panneau_sans_consigne_du_modele_ni_jargon(con, monkeypatch):
     assert any(l.startswith("Ce que vaut le diplôme") for l in lignes)
     monkeypatch.setenv("ORIENTIA_SABOTAGE_PROD", "consigne_au_panneau")
     assert any(MARQUE_DEMANDE in l for f in F.lire(con, ids)["fiches"] for l in f["selon_ecole"]["lignes"])
+
+
+@avec_base
+def test_ecole_sans_annee_pour_la_frise(con, monkeypatch):
+    """B536 : l'année d'une école (sa porte, L1 à M2) n'est pas envoyée au front, qui la lirait comme une année d'études."""
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_PROD", raising=False)
+    fid = _une(con, "SELECT id FROM formation WHERE id LIKE 'univ:e%' ORDER BY id")
+    assert "annee" not in F.lire(con, [fid])["fiches"][0]
+    assert "annee" not in forme.formations({"designees": [fid]}, con)["blocs"][0]["formations"][0]
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_PROD", "annee_ecole_envoyee")
+    assert F.lire(con, [fid])["fiches"][0].get("annee")
