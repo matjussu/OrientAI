@@ -45,6 +45,22 @@ def test_controles_globaux_verts_sur_la_base_construite(monkeypatch):
     assert fautes == {}
 
 
+@avec_base
+def test_rangement_des_ecoles_neuves_par_leur_regle():
+    """Une école neuve au domaine calculé est rangée par SA règle V3B-NSF-* ; une école au domaine non calculé n'est
+    rangée par rien et porte la marque. T-PRINCIPAL ne voit pas la différence : le 18/11, les règles « * » A-DEFAUT et
+    A-DATA-BUSINESS rangeaient 10 écoles non calculées en « valide » (mode et design au groupe 326), contrôles verts."""
+    con = sqlite3.connect(f"file:{BASE}?mode=ro", uri=True)
+    lignes = con.execute("""SELECT f.id, f.domaine_regle, l.preuve,
+            json_extract(n.attributs_json, '$.domaine_non_precise') FROM formation f JOIN noeud n ON n.noeud_id = f.id
+            LEFT JOIN lien l ON l.de = f.id AND l.nature = 'rangee_dans' AND l.role = 'principal'
+            WHERE f.id LIKE 'univ:e%'""").fetchall()
+    aucun = [x for x in lignes if x[1] == "V3B-AUCUN"]
+    assert len(lignes) == 154 and len(aucun) == 10
+    assert [x for x in aucun if x[2] is not None or x[3] != 1] == []
+    assert [x for x in lignes if x[1] != "V3B-AUCUN" and x[2] != f"regles_par_type.csv:{x[1]}"] == []
+
+
 def test_un_temoin_par_levier():
     assert set(C.TEMOINS_CONTROLE) == set(C.SABOTAGES_CONTROLE) and len(C.TEMOINS_CONTROLE) == 4
 

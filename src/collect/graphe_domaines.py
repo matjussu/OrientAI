@@ -269,6 +269,11 @@ class Rangement:
     def principaux(self, f: dict) -> list[dict]:
         """Liens principaux d'une formation : [{poste, regle, statut, ...}]."""
         t, fid = f["type"], f["id"]
+        if f.get("domaine_regle") == "V3B-AUCUN":
+            # V3b : école neuve au domaine non calculé, jamais rangée (marque domaine_non_precise). Mesure du 18/11 sur la
+            # base reconstruite : sans ce retour, les règles « * » A-DEFAUT et A-DATA-BUSINESS rangeaient 10 de ces
+            # fiches (ESMOD, Institut Français de la Mode...) au groupe 326 ou 310, en « valide ».
+            return []
         if (f.get("domaine_regle") or "").startswith("SPEC:"):
             # Lot L4 (ordre 2026-10-27-1555) : poste écrit par la construction (« SPEC:type:nomenclature:niveau:code »),
             # statut de la ligne de specifiques_nsf.csv (type d'un bloc, sinon spécialité), comme les BTS (bts_nsf.csv).
