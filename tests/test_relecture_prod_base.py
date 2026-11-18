@@ -231,3 +231,39 @@ def test_m13_falsification():
     assert {"ancienne_dite_nouvelle", "alternance_catalogue_datee_2025"} <= set(SABOTAGES)
     with pytest.raises(AssertionError):
         test_m13_oui_d_alternance_tire_du_catalogue(sabotage="alternance_catalogue_datee_2025")
+
+
+# ── M5 : montant unique sans période, montant sous condition ──────────────────────────────────────────────────────
+TEXTE_CONDITION = ("8500 euros en 2025 (pour les personnes en reconversion professionnelle ; formation prise en charge "
+                   "par la Région pour les étudiants en voie initiale)")
+
+
+def test_m5_condition_lue_dans_la_precision():
+    from src.collect.couts import lire_cout_onisep
+    assert lire_cout_onisep(TEXTE_CONDITION).sous_condition is True
+    assert lire_cout_onisep("6600 euros en 2025 (3300 euros par an)").sous_condition is False
+
+
+def test_m5_montant_sous_condition_hors_du_champ_chiffre():
+    from src.collect.couts import CalculCout
+    ref = Referentiel({"onisep_ideo_actions_es": {"telecharge_le": "2026-09-23"}})
+    c = CalculCout([], ref, doubles={})
+    v = c._depuis_onisep({CalculCout.COL_COUT: TEXTE_CONDITION, CalculCout.COL_ID: "AF.1"}, "onisep_uai")["valeur"]
+    assert (v["scolarite_total_eur"], v["scolarite_annuel_eur"], v["fourchette_eur"]) == (None, None, None)
+    assert v["montant_sous_condition"] is True and v["texte_source"] == TEXTE_CONDITION
+    simple = c._depuis_onisep({CalculCout.COL_COUT: "6600 euros en 2025", CalculCout.COL_ID: "AF.2"}, "onisep_uai")
+    assert simple["valeur"]["scolarite_total_eur"] == 6600 and simple["valeur"]["montant_sous_condition"] is None
+
+
+def test_m5_falsification(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_COUTS", "condition_montree")
+    with pytest.raises(AssertionError):
+        test_m5_montant_sous_condition_hors_du_champ_chiffre()
+
+
+def test_m5_jamais_du_cycle_sans_la_source():
+    champs = _champs()
+    t = champs["cout.scolarite_total_eur"]
+    assert "cycle" not in t["libelle"] and "période non précisée" in t["libelle"]
+    c = champs["cout.montant_sous_condition"]
+    assert c["parent"] == "cout" and c["type_valeur"] == "booleen" and c["montre_au_modele"] == "1"
