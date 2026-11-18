@@ -130,6 +130,7 @@ SABOTAGES = {
     "construction_a_blanc": "V3b T-V3B-CANONIQUE : couche 1 non construite (témoin canonique)",
     "source_non_exposee": "V3b T-V3B-LICENCE : source du lot hors des licences exposées (la construction échoue)",
     "programme_debut_porte": "V3b T-V3B-ANNEE : début du programme pris à l'entrée de la fiche",
+    "prix_couverture_ignoree": "V3b T-V3B-PRIX : total qui ne couvre pas le cursus divisé par la durée",
 }
 
 
@@ -418,7 +419,15 @@ class EcolesV3b:
         self._valeur(id_, "ecole_valeur_diplome", texte=phrase_valeur(a, sab), source=S_RNCP, ident=a["rncp"],
                      selon="selon le RNCP")
         p = a["prix"]
-        if p["statut"] == "total":
+        cv = C.couverture(p, a.get("duree_ans")) if sab != "prix_couverture_ignoree" else None
+        if cv:
+            # C2 (relecture d'affichage du 18/11) : le total publié ne couvre que k années ; le montant annuel publié est
+            # le prix, le total est dit pour ce qu'il couvre, et aucun « prix du cursus » n'est posé.
+            k, x = cv
+            self._valeur(id_, "ecole_prix", num=x, unite="eur", ident=a["AF"], selon="selon l'Onisep",
+                         texte=C.phrase_couverture(p, a["duree_ans"], k, x))
+            self.comptes["prix_total_partiel"] += 1
+        elif p["statut"] == "total":
             moyen = p["moyen_an"]
             if sab == "prix_incoherent_garde" and p.get("par_an_partiel_ignore"):
                 m = re.search(r"(\d[\d ]*) euros par an", p["texte_source"])

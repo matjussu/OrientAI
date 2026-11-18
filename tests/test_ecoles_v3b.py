@@ -217,3 +217,19 @@ def test_champs_ecole_sans_mot_interne():
 
 def test_entrees_du_manifeste_existent():
     assert all(p.exists() for p in C.entrees()) and len(C.entrees()) == len(C.FICHIERS)
+
+
+def test_total_qui_ne_couvre_pas_le_cursus(monkeypatch):
+    """C2 (relecture d'affichage du 18/11) : 8 actions dont le total publié ne couvre que 2 années (IFM, GEM x2,
+    EM Normandie, Excelia x3, ICN) ; le prix est le montant annuel publié, jamais le total divisé par la durée."""
+    cles = sorted(k for k, a in T["actions"].items() if C.couverture(a.get("prix") or {}, a.get("duree_ans")))
+    assert len(cles) == 8
+    e, con = construire(monkeypatch)
+    assert C.controler(con, T) == {} and e.bilan()["comptes"]["prix_total_partiel"] == len(
+        [i for k in cles for i in e.ids_par_cle.get(k, [])])
+    ifm = next(k for k in cles if T["actions"][k]["lieu"].startswith("Institut Français de la Mode"))
+    v = {c: (n, t) for i, c, _, n, t in con.execute("SELECT * FROM valeur") if i == e.ids_par_cle[ifm][0]}
+    assert v["ecole_prix"][0] == 14200 and "ne couvre que 2 années sur les 3 du cursus" in v["ecole_prix"][1]
+    assert "ecole_prix_total" not in v
+    _, con = construire(monkeypatch, "prix_couverture_ignoree")
+    assert "T-V3B-PRIX" in C.controler(con, T)

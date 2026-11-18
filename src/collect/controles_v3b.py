@@ -232,6 +232,38 @@ def t_mots(con, t, fs) -> list[str]:
             if txt and MOTS_INTERDITS.search(txt)]
 
 
+_PAR_ANNEES = re.compile(r"(\d[\d ]*) euros(?: par an)? en (?:1re|1ère|1ere)( et (?:2e|2ème))?( et (?:3e|3ème))? ann")
+_PAR_AN = re.compile(r"(\d[\d ]*) euros par an")
+
+
+def couverture(p: dict, duree: int | None) -> tuple[int, int] | None:
+    """(k, montant annuel) quand le total publié ne couvre que k années d'un cursus de `duree` ans ; sinon None.
+    Relecture d'affichage du 18/11 (E-02, C2 de Jarvis) : IFM, « 28 400 euros (14 200 euros par an) » sur 3 ans, était
+    rendu « environ 9 500 euros par an ». Deux formes lues dans les textes de prix de l'Onisep (relevé du 18/11 sur les
+    291 prix « total ») : un « X euros par an » unique dont le total est un nombre entier de fois (2 sur 3 : IFM, GEM x2) ;
+    « X euros (par an) en 1re et 2e années » dont la somme fait le total (EM Normandie, Excelia x3, ICN 2 sur 4). Mesure :
+    8 actions. Un détail qui couvre toute la durée, ou un « /an » d'une autre forme, ne déclenche rien."""
+    t, total = p.get("texte_source") or "", p.get("total")
+    if p.get("statut") != "total" or not total or not duree:
+        return None
+    m = _PAR_ANNEES.search(t)
+    if m:
+        x, n = int(m.group(1).replace(" ", "")), 1 + bool(m.group(2)) + bool(m.group(3))
+        return (n, x) if abs(x * n - total) <= 0.01 * total and n < duree else None
+    m = _PAR_AN.search(t)
+    if m:
+        x = int(m.group(1).replace(" ", ""))
+        k = total / x if x else 0
+        if abs(k - round(k)) < 0.05 and 1 <= round(k) < duree:
+            return round(k), x
+    return None
+
+
+def phrase_couverture(p: dict, duree: int, k: int, x: int) -> str:
+    return (f"{x:,} euros par an (selon l'Onisep, tarif {p['annee_tarif']}) ; le total publié, {p['total']:,} euros, "
+            f"ne couvre que {k} années sur les {duree} du cursus").replace(",", " ")
+
+
 def t_prix(con, t, fs) -> list[str]:
     """Moyenne = total de la source / durée, arrondie D7 ; fourchette sans moyenne ; prix écarté ou non publié : rien."""
     out = []
@@ -240,7 +272,14 @@ def t_prix(con, t, fs) -> list[str]:
         if a is None:
             continue
         p, num, tot = a["prix"], _num(f, "ecole_prix"), _num(f, "ecole_prix_total")
-        if p["statut"] == "total":
+        cv = couverture(p, a.get("duree_ans"))
+        if cv:
+            # C2 : le montant annuel publié, et le total dit pour k années sur N (jamais divisé par la durée).
+            k, x = cv
+            if num != x or tot is not None or \
+                    f"ne couvre que {k} années sur les {a['duree_ans']}" not in (_txt(f, "ecole_prix") or ""):
+                out.append(f"{id_} : total pour {k} années sur {a['duree_ans']}, rendu {num} ({_txt(f, 'ecole_prix')!r})")
+        elif p["statut"] == "total":
             if tot != p["total"] or num != arrondi_d7(p["total"] / p["duree"]):
                 out.append(f"{id_} : prix {tot}/{num} au lieu de {p['total']}/{arrondi_d7(p['total'] / p['duree'])}")
         elif p["statut"] == "premiere_annee":
