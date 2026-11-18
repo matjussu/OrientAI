@@ -28,6 +28,14 @@ SEUL = ("le certificateur RNCP n'a qu'un diplôme visé ou à grade de ce niveau
         "ligne InserSup de ce niveau")
 
 # clé -> (statut, (uai, diplome) ou None, motif)
+# Arbitrages de Jarvis après la seconde passe du relecteur (18/11).
+ESSEC_PGE = ("La preuve écrite existe dans InserSup lui-même : d'autres lignes du même UAI 0951214D écrivent « DE L'ESSEC », "
+             "et le libellé de M000060 est le nom de l'école en toutes lettres avec « PGE » (arbitrage de Jarvis, 18/11)")
+CAMPUS = "le lieu est celui d'une action Onisep de ce diplôme, sous le nom de l'école"
+# Ligne qui nomme l'école en toutes lettres sans son nom court (le nom court est fait de mots génériques).
+NOM_EN_TOUTES_LETTRES = {"AF.75515|0451779P": "le libellé nomme l'école en toutes lettres (« INSTITUT SUPERIEUR DU COMMERCE "
+                                              "DE PARIS - PGE ») ; lien confirmé par le relecteur (seconde passe, I-23)"}
+
 DECISIONS = {
     # Règle « seul » gardée seulement si le libellé de la ligne nomme l'école (arbitrage de Jarvis, 18/11).
     "AF.69822|0593207R": ("lieu", ("0593207R", "8000191"), SEUL + " ; et le libellé nomme l'école : « Diplôme de l'École "
@@ -79,6 +87,38 @@ def main() -> None:
                        "rncp_intitule": x["rncp_intitule"], "statut": statut,
                        "insersup_uai": couple[0] if couple else "", "insersup_diplome": couple[1] if couple else "",
                        "motif": motif, "relecteur": RELECTEUR})
+    # Exigence de Jarvis (18/11) sur les liens à un autre UAI que le lieu : la ligne nomme l'école, ou une autre ligne du
+    # même UAI la nomme ; sinon non établi. Toujours : le lieu est celui d'une action Onisep de ce diplôme.
+    import sys
+    sys.path.insert(0, str(ICI))
+    sys.path.insert(0, str(ICI.parent / "mesures"))
+    from proposer_insersup_n3 import ecole_tokens
+    from proposer_rattachements import mots
+    from communs import BRUTS
+    brut = json.loads((BRUTS / "insersup_vises_2026-11-18.json").read_bytes())
+    lib, par_uai = {}, {}
+    for r in brut:
+        lib[(r["etablissement"], r["diplome"])] = r["libelle_diplome"]
+        par_uai.setdefault(r["etablissement"], set()).add(r["libelle_diplome"])
+    actions = {x["cle"]: x for x in json.loads((DEPOT / "data/reference/v3b_actions.json").read_text(encoding="utf-8"))["lignes"]}
+    for x in lignes:
+        if x["statut"] != "ecole_certificatrice":
+            continue
+        tok = ecole_tokens(actions[x["cle"]])
+        l = lib[(x["insersup_uai"], x["insersup_diplome"])]
+        if x["cle"] == "AF.29836|0951266K":
+            x["motif"] += " ; " + ESSEC_PGE
+        elif x["cle"] in NOM_EN_TOUTES_LETTRES:
+            x["motif"] += " ; " + NOM_EN_TOUTES_LETTRES[x["cle"]]
+        elif not (tok & mots(l)):
+            autre = sorted(y for y in par_uai[x["insersup_uai"]] if y != l and tok & mots(y))
+            if autre:
+                x["motif"] += f" ; la ligne ne nomme pas l'école par son nom court, une autre ligne du même UAI le fait : « {autre[0]} »"
+            else:
+                x.update(statut="non_etabli", insersup_uai="", insersup_diplome="",
+                         motif=x["motif"] + " ; aucune ligne de l'UAI InserSup ne nomme l'école : non établi (Jarvis, 18/11)")
+                continue
+        x["motif"] += " ; " + CAMPUS
     with open(SORTIE, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(lignes[0]), delimiter=";")
         w.writeheader()
