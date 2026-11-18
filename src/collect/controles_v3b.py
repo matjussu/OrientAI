@@ -556,8 +556,8 @@ def canonique(avant: sqlite3.Connection, apres: sqlite3.Connection, sauf: tuple[
         if nom == "lien":
             conds.append("de NOT LIKE 'univ:e%'")       # rangement des fiches neuves (graphe_domaines.Rangement)
         if nom == "identifiant":
-            conds.append("systeme NOT IN ('alias_recherche_ecole', 'alias_nom_ecole', 'alias_recherche_concours', "
-                         "'cle_ecole_v3b')")
+            conds.append("systeme NOT IN ('alias_recherche_ecole', 'alias_nom_ecole', 'alias_metier_ecole', "
+                         "'alias_recherche_concours', 'cle_ecole_v3b')")
         if nom == "valeur" or nom == "champ":
             conds.append(f"champ NOT IN ({','.join('?' * len(champs))})")
         if nom == "source":

@@ -470,8 +470,13 @@ class EcolesV3b:
                          ident=f"{d['uai']}|{d['diplome']}", selon="selon InserSup")
         # Noms de recherche (B517 ; retour de Matteo 15742) : intitulé Onisep, titre RNCP, sigle du diplôme, sigle de
         # l'établissement, sous-domaines et métiers liés de l'Onisep (gelés par `geler.py`, aucun mot tapé).
-        noms = {a["intitule_onisep"], a["rncp_intitule"], a["sigle_onisep"],
-                *a.get("domaines_onisep", []), *a.get("metiers_onisep", [])}
+        noms = {a["intitule_onisep"], a["rncp_intitule"], a["sigle_onisep"]}
+        # Domaines et métiers liés de l'Onisep, à part (système `alias_metier_ecole`, arbitrage de Jarvis du 18/11) : ils
+        # servent à trouver une école par des mots d'élève (trouver_formation, B517, retour de Matteo 15742), jamais au
+        # filtre de discipline des recherches. Mesure du 18/11 sur 79210ffe1ff4 : « informatique » rendait 3 programmes
+        # d'écoles de commerce (« informatique (généralités) ») et 9 écoles neuves (« gestionnaire de contrats
+        # informatiques ») ; test B72 test_faux_voisins_inchanges[informatique] rouge (1 200 contre 1 197).
+        metiers = {*a.get("domaines_onisep", []), *a.get("metiers_onisep", [])}
         # Noms DE L'ÉTABLISSEMENT, à part (système `alias_nom_ecole`) : le nom du lieu Onisep (D, relecture d'affichage du
         # 18/11, S-37 : une fiche Parcoursup enrichie garde son nom Parcoursup, « ISG Paris » ; 11 noms d'établissement
         # sur 105 introuvables le 18/11) et le sigle de l'établissement. Seuls ces noms départagent une égalité par
@@ -479,7 +484,8 @@ class EcolesV3b:
         # en tête de « Génie mécanique » à Villeneuve-d'Ascq (« chargé d'affaires en génie mécanique »). Levier
         # `alias_sans_lieu` : le nom du lieu n'est pas posé.
         noms_ecole = {a.get("sigle_etablissement", "")} | ({a["lieu"]} if sab != "alias_sans_lieu" else set())
-        for systeme, ensemble in (("alias_recherche_ecole", noms), ("alias_nom_ecole", noms_ecole)):
+        for systeme, ensemble in (("alias_recherche_ecole", noms), ("alias_nom_ecole", noms_ecole),
+                                  ("alias_metier_ecole", metiers)):
             for nom in sorted(ensemble - {""}):
                 self.alias.append((id_, systeme, nom))
                 if self.g is not None:

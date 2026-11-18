@@ -145,7 +145,7 @@ SABOTAGES = ("lp_avec_licences", "source_site_pour_sise", "alternance_sise_exclu
              # V3b couche 1, C3 (src/v2/ecoles.py) : écoles privées et concours communs.
              "jointure_ecole_eteinte", "bloc_melange", "bloc_sans_grade", "bloc_master_porte", "mot_reconnue",
              "echeance_affichee", "concours_ignores", "prix_double", "titres_cours_de_cursus",
-             "places_parcoursup_confondues", "borne_cout_base", "prix_unite_apres", "insertion_double", "egalite_phrase_ignoree",
+             "places_parcoursup_confondues", "borne_cout_base", "prix_unite_apres", "insertion_double", "egalite_phrase_ignoree", "metiers_dans_filtre",
              "sante_arrondi_flottant",
              # B72 (ordre 2026-10-13-0836) : mots de discipline ignorés ; littéral non départagé avant l'enrichissement.
              "enrichissement_ignore", "litteral_apres",
@@ -1106,11 +1106,19 @@ class Outils:
         # des mots enrichis (une correspondance littérale passe avant, comme pour B72), jamais affichés.
         alias: dict[str, str] = {}
         alias_un: dict[str, list[str]] = {}       # chaque nom de recherche à part (départage par l'expression entière)
+        # Domaines et métiers liés des écoles (`alias_metier_ecole`, arbitrage de Jarvis du 18/11) : lus par
+        # trouver_formation seulement, jamais par le filtre de discipline (faux voisins de B72, « informatique » rendait
+        # des écoles de commerce). Levier `metiers_dans_filtre` : comptés comme les autres noms, comme avant.
+        metiers_ecole: dict[str, str] = {}
         if sabotage() != "alias_site_ignore":
             # V3b couche 1, C3 : les noms de recherche des écoles (intitulé Onisep, titre RNCP, sigles, domaines et métiers
             # liés de l'Onisep) comptent comme ceux d'un site d'université (B517 ; retour de Matteo 15742).
             for fid, sy, val in b.con.execute("SELECT noeud_id, systeme, valeur FROM identifiant WHERE systeme IN "
-                                              "('alias_recherche_site', 'alias_recherche_ecole', 'alias_nom_ecole')"):
+                                              "('alias_recherche_site', 'alias_recherche_ecole', 'alias_nom_ecole', "
+                                              "'alias_metier_ecole')"):
+                if sy == "alias_metier_ecole" and sabotage() != "metiers_dans_filtre":
+                    metiers_ecole[fid] = f"{metiers_ecole.get(fid, '')} {normaliser(val)}".strip()
+                    continue
                 alias[fid] = f"{alias.get(fid, '')} {normaliser(val)}".strip()
                 if sy == "alias_nom_ecole":         # noms de l'établissement seulement (départage par l'expression)
                     alias_un.setdefault(fid, []).append(normaliser(val))
@@ -1126,6 +1134,7 @@ class Outils:
                         "type": f["type"], "espace": f["espace"], "commune": (ls or [{}])[0].get("commune"),
                         "codes_insee": {x["code_insee"] for x in ls}, "mots": mots,
                         "enrichi_norm": enrichi, "mots_enrichis": mots | set(enrichi.split()),
+                        "mots_trouver": mots | set(enrichi.split()) | set(metiers_ecole.get(f["id"], "").split()),
                         "coords": [(x["lat"], x["lon"]) for x in ls if x["lat"] is not None],
                         "etab_norm": normaliser(f["etablissement"] or ""), "specialite": f["specialite"],
                         "alias_norms": alias_un.get(f["id"], []),
@@ -2641,7 +2650,7 @@ class Outils:
         for f in self.index:
             if exclure_lp and f["id"] in self.lp_ids:
                 continue
-            mots = f["mots_enrichis"] if enrichir and f["enrichi_norm"] else f["mots"]
+            mots = f["mots_trouver"] if enrichir else f["mots"]     # sans nom de recherche : les mêmes mots
             if types and f["type"] not in types and not ("cs" in types and f["id"] in self.cs_filiere) \
                     and not ("cupge" in types and self._cupge_par_intitule(f)) \
                     and not ("dcg" in types and f["id"] in self.dcg_ids) and f["id"] not in grade \
